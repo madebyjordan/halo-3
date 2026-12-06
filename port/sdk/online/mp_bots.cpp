@@ -58,6 +58,7 @@
 #include "game/game_engine_territories_types.h"
 #include "game/game_engine_team.h"
 #include "game/game_engine.h"
+#include "game/game_engine_oddball.h"
 #include "game/game_engine_variant.h"
 #include "game/game_engine_area_set_types.h"
 #include "game/game_engine_ctf_variant.h"
@@ -4370,7 +4371,17 @@ static void obj_choose_assault(int abs, long my_handle, const real_point3d &my_p
 
 // Oddball. Holding the ball scores. Whoever has it cannot shoot (the ball is a club): it keeps out of the way,
 // among its teammates if it has any, and they stay round it. Everyone else goes for the carrier.
-static void obj_choose_oddball(int abs, long my_handle, const real_point3d &my_pos, s_bot_task *t)
+static bool obj_oddball_can_locate_carrier(long viewer, int carrier_slot, unsigned short seen_players)
+{
+    if (carrier_slot < 0 || carrier_slot >= 16)
+        return false;
+    const s_obj_player &carrier = g_obj_players[carrier_slot];
+    return carrier.present && carrier.alive &&
+        ((seen_players & (1u << carrier_slot)) || internal_oddball_engine.player_has_waypoint(viewer, carrier.handle));
+}
+
+static void obj_choose_oddball(int abs, long my_handle, const real_point3d &my_pos,
+    unsigned short seen_players, s_bot_task *t)
 {
     s_game_engine_globals *ge = game_engine_globals;
     const s_obj_player &me = g_obj_players[abs];
@@ -4392,6 +4403,9 @@ static void obj_choose_oddball(int abs, long my_handle, const real_point3d &my_p
             t->shy = true;
             return;
         }
+        if (tr.carrier_player_index != NONE &&
+            !obj_oddball_can_locate_carrier(my_handle, tr.carrier_player_index & 0xffff, seen_players))
+            continue;
         real_point3d p;
         if (!obj_tracker_pos(tr, &p))
             continue;
@@ -4409,6 +4423,7 @@ static void obj_choose_oddball(int abs, long my_handle, const real_point3d &my_p
         if (c >= 0 && c < 16 && g_obj_players[c].present && g_obj_players[c].side == me.side) {
             obj_task(t, _bot_task_escort, 1, best_pos);
             t->object_index = best->carrier_unit_index;
+            t->player_abs = c;
             t->radius = 7.0f;
         } else {
             obj_task(t, _bot_task_hunt, best_d < 12.0f ? 2 : 1, best_pos);
@@ -4676,7 +4691,7 @@ static void obj_choose_infection(int abs, const real_point3d &my_pos, s_bot_task
     t->shy = true;
 }
 
-static void bot_choose_task(int abs, long my_handle, const real_point3d &my_pos, s_bot_task *t)
+static void bot_choose_task(int abs, long my_handle, const real_point3d &my_pos, unsigned short seen_players, s_bot_task *t)
 {
     obj_task(t, _bot_task_none, 0, my_pos);
     s_game_engine_globals *ge = game_engine_globals;
@@ -4685,7 +4700,7 @@ static void bot_choose_task(int abs, long my_handle, const real_point3d &my_pos,
     switch (ge->game_engine_index) {
     case _game_engine_ctf: obj_choose_ctf(abs, my_handle, my_pos, t); break;
     case _game_engine_assault: obj_choose_assault(abs, my_handle, my_pos, t); break;
-    case _game_engine_oddball: obj_choose_oddball(abs, my_handle, my_pos, t); break;
+    case _game_engine_oddball: obj_choose_oddball(abs, my_handle, my_pos, seen_players, t); break;
     case _game_engine_king: obj_choose_king(abs, my_pos, t); break;
     case _game_engine_territories: obj_choose_territories(abs, my_pos, t); break;
     case _game_engine_vip: obj_choose_vip(abs, my_handle, my_pos, t); break;
@@ -6855,6 +6870,8 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
     // ---- 1. Target Acquisition & Teammate Awareness ----
     bool team_game = game_engine_has_teams();
     brain.side = team_game ? (int)me->configuration.host.team_index : -1;
+    const bool oddball = game_engine_globals && game_engine_globals->game_engine_index == _game_engine_oddball;
+    unsigned short seen_players = 0;
     long best_enemy_handle = NONE;
     long best_enemy_unit_index = NONE;
     unit_datum *best_enemy_unit = 0;
@@ -6913,16 +6930,17 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
             object_get_origin(other->unit_index, &epos); // (riding in something)
         float dist = vec_dist(my_pos, epos);
 
-        if (!is_enemy_player(me, other, team_game))
-            continue; // a teammate's fight is heard like any other (the action spots below)
-        if (dist < enemy_area_dist) {
+        const bool enemy = is_enemy_player(me, other, team_game);
+        if (!enemy && !oddball)
+            continue; // In Oddball, also notice allies visibly carrying the ball.
+        if (enemy && dist < enemy_area_dist) {
             enemy_area_dist = dist;
             enemy_area_pos = epos;
             has_enemy_area = true;
         }
         // What the motion tracker shows of them, on the ticks the bot glances at it.
         real_point3d dot = epos;
-        bool on_tracker = (radar_read && bot_radar_shows(other->unit_index, my_pos, radar_range, radar_always, &dot));
+        bool on_tracker = (enemy && radar_read && bot_radar_shows(other->unit_index, my_pos, radar_range, radar_always, &dot));
 
         // Seeing them: near enough, in front of the bot, and nothing in between.
         bool in_view = false;
@@ -6958,6 +6976,11 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                 break;
             in_view = true;
         } while (0);
+        const unsigned int other_slot = other_handle & 0xffff;
+        if (in_view && other_slot < 16)
+            seen_players |= 1u << other_slot;
+        if (!enemy)
+            continue;
         if (!in_view) {
             // Not seen, but a dot on the tracker: the nearest such is the one the bot minds (and it keeps to the
             // dot it is already minding unless another is a good deal nearer).
@@ -7300,7 +7323,7 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
         task.shy = false;
     } else if (now_tick >= brain.task_tick || (carried != 0) != brain.task_carrying) {
         s_bot_task chosen;
-        bot_choose_task((int)player_absolute_index, my_player_index, my_pos, &chosen);
+        bot_choose_task((int)player_absolute_index, my_player_index, my_pos, seen_players, &chosen);
         if (chosen.kind != task.kind || chosen.key != task.key || chosen.player_abs != task.player_abs) {
             tele_event(now_tick, player_absolute_index, "task", (long)(chosen.kind * 10 + chosen.weight),
                 chosen.kind == _bot_task_hunt ? chosen.player_abs : (long)chosen.key);
@@ -7314,9 +7337,20 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
     }
     // Something that moves is followed from tick to tick.
     if (task.kind == _bot_task_escort || task.kind == _bot_task_hunt) {
-        if (task.object_index != NONE && object_try_and_get_unsafe_and_verify_type(task.object_index, _object_mask_unit)) {
+        bool can_follow = task.object_index != NONE;
+        bool can_predict_motion = true;
+        if (oddball) {
+            can_follow = obj_oddball_can_locate_carrier(my_player_index, task.player_abs, seen_players);
+            if (can_follow) {
+                const s_obj_player &carrier = g_obj_players[task.player_abs];
+                can_follow = carrier.unit == task.object_index && bot_carried_objective(carrier.handle);
+                // A visible waypoint gives a location, but only sight reveals the carrier's motion.
+                can_predict_motion = (seen_players & (1u << task.player_abs)) != 0;
+            }
+        }
+        if (can_follow && object_try_and_get_unsafe_and_verify_type(task.object_index, _object_mask_unit)) {
             object_get_origin(task.object_index, &task.pos);
-            if (task.kind == _bot_task_hunt) {
+            if (task.kind == _bot_task_hunt && can_predict_motion) {
                 // Not where they are but where they will be: a player runs to head someone off, not at their back.
                 // Knowing where they are making for (a carrier's goal), and nearer to it than they are, the bot cuts
                 // across to a point on their way there.
