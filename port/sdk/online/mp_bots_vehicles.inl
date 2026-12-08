@@ -1882,7 +1882,8 @@ static bool bot_vehicle_act(const s_veh_ctx &c)
     }
 
     // ---- Aiming at whoever is in sight, as on foot: a reaction time, a slightly old read of them, a hand that drifts
-    bool reaction_ready = (c.enemy_unit != 0 && (now_tick - brain.target_spotted_tick) >= skill.reaction_ticks);
+    bool reaction_ready = (c.enemy_unit != 0 && (now_tick - brain.target_spotted_tick) >=
+        (brain.react_ticks > 0 ? brain.react_ticks : skill.reaction_ticks));
     if (now_tick >= brain.aim_drift_next_tick) {
         brain.aim_drift_goal_yaw = bot_rand_signed() * skill.aim_jitter;
         brain.aim_drift_goal_pitch = bot_rand_signed() * skill.aim_jitter * 0.55f;
@@ -1898,7 +1899,7 @@ static bool bot_vehicle_act(const s_veh_ctx &c)
     float enemy_yaw = brain.yaw, enemy_pitch = 0.0f;
     real_point3d aim_pt = c.enemy_pos;
     if (c.enemy_unit && reaction_ready) {
-        int delay = skill.track_delay_ticks;
+        int delay = skill.track_delay_ticks + bot_reflex_lag_ticks(abs);
         if (delay > brain.track_count - 1)
             delay = brain.track_count - 1;
         if (delay < 0)

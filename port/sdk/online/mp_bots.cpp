@@ -1175,6 +1175,10 @@ struct s_bot_task {
 };
 
 // Per-player (0..15) runtime AI brain state.
+// A button prompt the bot has seen (mp_bots_reflex.inl): what it is, when it was last in reach, when the bot can
+// answer it.
+struct s_bot_prompt { long key; long seen_tick; long ready_tick; };
+
 struct s_bot_brain {
     long last_unit_index;
     long last_tick;
@@ -1203,6 +1207,7 @@ struct s_bot_brain {
     long target_player_index;
     long recent_target_player_index; // last player this bot had in sight (kept after losing them)
     long target_spotted_tick;
+    long react_ticks;                // how long this sighting takes it to answer (mp_bots_reflex.inl)
     long target_lost_tick;           // last tick any enemy was in sight
     // What the bot has seen of its target over the last few ticks (newest at track_head). Aim works from a
     // slightly old sample so the bot reacts to direction changes late, like a person.
@@ -1388,6 +1393,9 @@ struct s_bot_brain {
     // Grenades and other things about to explode nearby
     long hazard_object;
     long hazard_seen_tick;
+    long hazard_notice_ticks;        // how long that grenade takes it to notice
+    s_bot_prompt prompt;             // the action prompt in reach (mp_bots_reflex.inl)
+    long empty_since_tick, empty_ready_tick; // its gun ran dry then, and it answers that then
     // Motion tracker
     long radar_next_read_tick;        // when the bot next glances at its motion tracker
     long radar_player;                // whose dot the bot is minding (NONE: nobody's)
@@ -6240,6 +6248,7 @@ enum {
     _bot_ab_break = 262144,   // out of a fight it is well behind in while there is shield left, if cover is near (off: as before)
     _bot_ab_character = 524288, // each bot its own leanings, form and mood (mp_bots_character.inl; off: all alike, as before)
     _bot_ab_blade = 1048576,  // the sword by the game's own lunge rule: swing when the game gives the lunge (off: from 2.4 wu, as before)
+    _bot_ab_reflex = 4194304, // reaction times that differ by bot and each time, a ping, prompts answered late (mp_bots_reflex.inl)
     _bot_ab_places = 2097152, // the map as places and a picture of where the enemy is (mp_bots_places.inl, mp_bots_picture.inl; off: as before)
 };
 
@@ -7202,6 +7211,7 @@ static bool g_sim_round_over_logged = false;
 
 // Work shared by every bot, done once per tick by whichever bot runs first: the waypoint graph, where the
 // fighting is, live explosives, and the simulation log's match-level lines.
+#include "mp_bots_reflex.inl"
 #include "mp_bots_game.inl"
 #include "mp_bots_vehicles.inl"
 #include "mp_bots_terrain.inl"
@@ -8264,7 +8274,8 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                     float raw_yaw = atan2f(au->position.y - my_pos.y, au->position.x - my_pos.x);
                     float jitter = bot_rand_signed() * (0.26f + 0.12f * (float)(3 - brain.skill_tier));
                     brain.hurt_yaw = wrap_yaw(raw_yaw + jitter);
-                    long react = 2 + skill.reaction_ticks / 2;
+                    long react = bot_react_ticks(player_absolute_index, brain.skill_tier, _bot_react_hurt,
+                        2 + skill.reaction_ticks / 2, now_tick);
                     brain.hurt_react_tick = now_tick + react;
                     brain.hurt_turn_until_tick = now_tick + react + 28;
                     // Synthetic directional threat probe clamped at nearest wall along hurt_yaw (8..12 wu) for cover geometry.
@@ -8742,8 +8753,13 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
             if (expected)
                 tele_event(now_tick, player_absolute_index, "rsight", (long)(best_enemy_dist * 100.0f),
                     (long)(now_tick - brain.radar_first_tick));
+            // (Its own time for this one, drawn afresh: mp_bots_reflex.inl. Ping included.)
+            long react = (same_as_before || !bot_reflex_on(player_absolute_index)) ? skill.reaction_ticks
+                : bot_react_ticks(player_absolute_index, brain.skill_tier, _bot_react_sight, skill.reaction_ticks,
+                    now_tick);
             long head_start = same_as_before ? (skill.reaction_ticks - 2)
-                : ((being_shot || expected) ? skill.reaction_ticks / 2 : 0);
+                : ((being_shot || expected) ? react / 2 : 0);
+            brain.react_ticks = react;
             if (brain.recent_target_player_index != NONE && best_enemy_handle != brain.recent_target_player_index &&
                 now_tick - brain.target_lost_tick <= 90)
             {
@@ -10644,7 +10660,8 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
 
     // ---- 4. Aiming ----
     // The bot does nothing about an enemy until its reaction time has passed since first seeing them.
-    bool reaction_ready = (best_enemy_unit != 0 && (now_tick - brain.target_spotted_tick) >= skill.reaction_ticks);
+    bool reaction_ready = (best_enemy_unit != 0 && (now_tick - brain.target_spotted_tick) >=
+        (brain.react_ticks > 0 ? brain.react_ticks : skill.reaction_ticks));
     if (now_tick >= brain.aim_drift_next_tick) {
         // Pick a tiny new steady offset every 0.55..1.0s — smooth, natural, never shakes side to side!
         brain.aim_drift_goal_yaw = bot_rand_signed() * skill.aim_jitter;
@@ -10793,7 +10810,7 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
         // Aim from a slightly old sighting of the target, carried forward along the way it was moving then. On a
         // target moving steadily that lands exactly on them. When they reverse a strafe or jump, the bot keeps
         // aiming where they would have been until its read catches up, and misses for that moment.
-        int delay = hand_on ? hand.track_delay : skill.track_delay_ticks;
+        int delay = (hand_on ? hand.track_delay : skill.track_delay_ticks) + bot_reflex_lag_ticks(player_absolute_index);
         if (delay > brain.track_count - 1)
             delay = brain.track_count - 1;
         if (delay < 0)
@@ -11185,8 +11202,10 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
         if (brain.hazard_object != hazard->object_index) {
             brain.hazard_object = hazard->object_index;
             brain.hazard_seen_tick = now_tick;
+            brain.hazard_notice_ticks = bot_react_ticks(player_absolute_index, brain.skill_tier, _bot_react_hazard,
+                3 + skill.reaction_ticks / 2, now_tick);
         }
-        long notice = 3 + skill.reaction_ticks / 2;
+        long notice = brain.hazard_notice_ticks;
         if (now_tick - brain.hazard_seen_tick == notice)
             tele_event(now_tick, player_absolute_index, "dodge", (long)(vec_dist_2d(my_pos, hazard->pos) * 100.0f), brain.mode);
         dodging = (now_tick - brain.hazard_seen_tick >= notice);
@@ -12487,7 +12506,9 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                     // the swing comes on the next pull after the game allows it, not a full reaction time later, and
                     // not on the very tick either.)
                     brain.melee_press_tick = now_tick + (back_smack_ready ? 1
-                        : blade_sense ? 2 + (long)(bot_rand() % 5u) : (skill.reaction_ticks / 2 + (long)(bot_rand() % 5u)));
+                        : blade_sense ? 2 + (long)(bot_rand() % 5u)
+                        : bot_react_ticks(player_absolute_index, brain.skill_tier, _bot_react_melee,
+                            skill.reaction_ticks / 2 + (long)(bot_rand() % 5u), now_tick));
                 }
                 brain.melee_seen_tick = now_tick;
                 if (blade_sense && now_tick >= brain.melee_press_tick && now_tick < brain.melee_cooldown_tick) {
@@ -12878,8 +12899,19 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
         }
     }
 
+    // A gun gone dry is answered a reaction time later, not on the tick (mp_bots_reflex.inl).
+    bool dry = (needs_reload || primary_empty);
+    if (!dry) {
+        brain.empty_since_tick = 0;
+    } else if (brain.empty_since_tick == 0) {
+        brain.empty_since_tick = now_tick;
+        brain.empty_ready_tick = now_tick + bot_react_ticks(player_absolute_index, brain.skill_tier, _bot_react_empty,
+            0, now_tick);
+    }
+    const bool dry_seen = (!dry || now_tick >= brain.empty_ready_tick);
+
     // Reload when mag is empty (or low while out of combat).
-    if ((needs_reload || (low_mag && !best_enemy_unit)) && now_tick >= brain.reload_cooldown_tick) {
+    if ((needs_reload || (low_mag && !best_enemy_unit)) && dry_seen && now_tick >= brain.reload_cooldown_tick) {
         button_flags |= (1 << 2); // Tap reload
         flags |= (1UL << 29);
         brain.reload_cooldown_tick = now_tick + 55;
@@ -12926,7 +12958,7 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
             swap_rest = 90;
         }
     }
-    if (swap_now && now_tick >= brain.swap_cooldown_tick) {
+    if (swap_now && dry_seen && now_tick >= brain.swap_cooldown_tick) {
         short next_w = (weapon_sense && other_wslot >= 0) ? other_wslot
             : unit_weapon_next_index(me->unit_index, -1, cur_wslot, 1);
         if (next_w >= 0 && next_w != cur_wslot) {
@@ -12950,9 +12982,18 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
     {
         action->action_context.melee_target_unit = best_enemy_unit_index;
     }
+    // The action prompt in reach. A person reads it before pressing: nothing is pressed for it until the bot has
+    // had a reaction time to take it in (mp_bots_reflex.inl).
+    const long prompt_key = (action->action_context.interaction.object_index == NONE) ? NONE
+        : (long)((unsigned long)action->action_context.interaction.object_index * 31u +
+            (unsigned long)action->action_context.interaction.type * 8u +
+            (unsigned long)(action->action_context.interaction.seat_index & 7));
+    const bool prompt_seen = bot_prompt_ready(player_absolute_index, brain.skill_tier, brain.prompt, prompt_key,
+        action->action_context.interaction.type == 8 ? _bot_react_board : _bot_react_prompt, now_tick);
+
     // (Only when what the action button would do is take a weapon or deployable equipment: next to a vehicle it would climb in.)
     // (And, trading a weapon in, only once the worse of the two is the one in hand.)
-    if (want_pickup && !in_vehicle && action->action_context.interaction.object_index != NONE &&
+    if (want_pickup && !in_vehicle && action->action_context.interaction.object_index != NONE && prompt_seen &&
         now_tick >= brain.pickup_cooldown_tick)
     {
         int my_side_p = g_obj_players[player_absolute_index & 15].side;
@@ -12984,7 +13025,7 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
     bool juggle_regrab = (now_tick < brain.juggle_regrab_until && task.weight >= 3);
     if (task.kind == _bot_task_take && !in_vehicle && action->action_context.interaction.type == 9 &&
         action->action_context.interaction.object_index == task.object_index &&
-        (juggle_regrab || now_tick >= brain.pickup_cooldown_tick))
+        (juggle_regrab || (prompt_seen && now_tick >= brain.pickup_cooldown_tick)))
     {
         button_flags |= (1 << 1);
         brain.pickup_cooldown_tick = now_tick + (juggle_regrab ? 4 : 20);
@@ -12997,19 +13038,20 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
     if (task.kind == _bot_task_board && !in_vehicle &&
         (action->action_context.interaction.type == 4 || action->action_context.interaction.type == 5) &&
         action->action_context.interaction.object_index == task.object_index &&
-        (int)action->action_context.interaction.seat_index == task.key && now_tick >= brain.pickup_cooldown_tick)
+        (int)action->action_context.interaction.seat_index == task.key && prompt_seen &&
+        now_tick >= brain.pickup_cooldown_tick)
     {
         button_flags |= (1 << 1);
         brain.pickup_cooldown_tick = now_tick + 10;
     }
     // A vehicle on its roof, within reach: turn it over (a press of the action button, not a hold).
-    if (vehicles_on && !in_vehicle && action->action_context.interaction.type == 10 && !best_enemy_unit &&
+    if (vehicles_on && !in_vehicle && action->action_context.interaction.type == 10 && !best_enemy_unit && prompt_seen &&
         ((now_tick >> 1) & 1) != 0)
     {
         button_flags |= (1 << 0) | (1 << 2);
     }
     // An enemy's vehicle slow enough and close enough to board: board it.
-    if (vehicles_on && !in_vehicle && !carried && action->action_context.interaction.type == 8 &&
+    if (vehicles_on && !in_vehicle && !carried && action->action_context.interaction.type == 8 && prompt_seen &&
         now_tick >= brain.pickup_cooldown_tick)
     {
         button_flags |= (1 << 1);
