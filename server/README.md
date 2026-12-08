@@ -71,6 +71,33 @@ manifest, network configuration, map signature list, playlist list and descripti
 with its game set, game variants and map variants. Files are Bungie BLF files; the game checks variant hashes against
 the game set and playlist files, not signatures. It is not kept in git.
 
+## Beta builds (invite only)
+
+A player with an access code can pick a beta version in the Windows launcher's **Version** box and is kept on its
+newest build. Everyone else sees only "Release". The server's part is `/beta/v1` in `server.js`:
+
+- **Codes** are made with `deploy/beta.js`, one per person, and name the build lines they open. A code belongs to the
+  first account that uses it (the launcher proves which account with the sign-in the game saved on that PC), so a code
+  that is passed on does not work for anyone else. Each can be switched off by itself.
+- **Builds** are pre-releases tagged `vX.Y.Z-<line>.N` in a *private* GitHub repository, published with
+  `port/tools/beta/publish-beta.js`. The server only lists them and, for a player whose code is good, asks GitHub for
+  a link to the file that works for a short while (about an hour) and passes that on. The file itself never comes
+  through this server, so it does not count against a data cap.
+- The server needs a token that can read that repository: a fine-grained personal access token with read-only
+  "Contents" on that one repository. `beta.js token` saves it as `DATA_DIR/beta-github.token`.
+
+```sh
+node deploy/beta.js channel bots "Bots beta"   # a build line, and the name players see for it
+node deploy/beta.js invite "Steven" bots       # prints the code to give to Steven
+node deploy/beta.js list                       # who has used which code, and the build they were offered
+node deploy/beta.js off Steven                 # switch his code off; nobody else is affected
+node deploy/beta.js log                        # what happened lately
+```
+
+`beta.js` edits `DATA_DIR/beta.json`, which the server reads again whenever it changes: no restart. Run it on the
+server, or from your own PC with `--ssh "<user@host and any ssh options>"` (or `HALO3_BETA_SSH`), which sends the
+script over each time. `node deploy/beta.js` alone lists every command.
+
 ## Testing
 
 `node test/smoke.js` runs two simulated consoles against a temporary server.

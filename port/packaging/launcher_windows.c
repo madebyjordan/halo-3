@@ -8,6 +8,8 @@
 //   - Stores all user game data in %LOCALAPPDATA%\halo3 (OS-standard; matches storage_windows.c)
 //     and config in %APPDATA%\Halo3\halo3.ini (matches config_windows.c)
 //   - Hold Shift while launching (or pass --setup) to open Setup / Maintenance anytime
+//   - Beta versions for invited players: an access code, typed once, adds the test versions it opens to the
+//     Version box under the version number. Without a code there is only "Release", and nothing else changes.
 //   - Full CLI compatibility (--iso, --disc, --res, --scale, --fps, --raw-mouse, --lan, --live, etc.)
 
 #define UNICODE
@@ -46,14 +48,23 @@ __declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
 #define IDC_STATUS_GAME   1012
 #define IDC_BTN_UPDATE    1013
 #define IDC_LNK_NOTES     1014
+#define IDC_SEL_VERSION   1015
+#define IDC_LNK_CODE      1016
+#define IDC_EDIT_CODE     1017
+#define IDC_BTN_CODE_OK   1018
+#define IDC_LNK_CODE_BACK 1019
+#define IDC_BTN_SWITCH    1020
 #define IDM_PROF_BASE     2000
 #define IDM_PROF_NEW      2100
+#define IDM_CHAN_BASE     2200  // "Release", then the beta versions the access code opens
+#define IDM_CHAN_CODE     2290
 
 #define WM_APP_PROGRESS (WM_APP + 1)
 #define WM_APP_DONE     (WM_APP + 2)
 #define WM_APP_UPDATED  (WM_APP + 3)
 #define WM_APP_LAYOUT   (WM_APP + 4)
 #define WM_APP_CHECKED  (WM_APP + 5)
+#define WM_APP_REDEEMED (WM_APP + 6)
 
 // How far an update has got. Only a download can be cancelled.
 enum { UPDATE_IDLE, UPDATE_STARTING, UPDATE_DOWNLOADING, UPDATE_INSTALLING };
@@ -65,6 +76,17 @@ enum { UPDATE_IDLE, UPDATE_STARTING, UPDATE_DOWNLOADING, UPDATE_INSTALLING };
 #define CMD_CAP 12288
 #define GAMERTAG_MAX 15
 #define PROFILE_LIST_MAX 32
+#define BETA_CODE_CAP 33
+#define CHANNEL_ID_CAP 17
+#define CHANNEL_NAME_CAP 25
+#define CHANNEL_MAX 8
+
+// A line of beta builds an access code opens: the word in its builds' versions (v1.2.3-<id>.<n>) and the
+// name the player sees.
+typedef struct {
+    char id[CHANNEL_ID_CAP];
+    char name[CHANNEL_NAME_CAP];
+} BetaChannel;
 
 typedef struct {
     wchar_t here_dir[PATH_CAP];
@@ -81,6 +103,12 @@ typedef struct {
     char    profiles[PROFILE_LIST_MAX][GAMERTAG_MAX + 1];
     int     profile_count;
     int     profile_from_cli;
+    // Beta versions. All empty unless this player has entered an access code.
+    char    beta_code[BETA_CODE_CAP];           // the code, capitals and digits
+    char    beta_gamertag[GAMERTAG_MAX + 1];    // the gamertag that entered it, whose code it now is
+    char    channel[CHANNEL_ID_CAP];            // the beta version this copy follows, "" for the releases
+    BetaChannel channels[CHANNEL_MAX];          // the beta versions the code opens, as the server last said
+    int     channel_count;
     int     skip_launcher;
     int     custom_shader_pack;
     int     portable_mode;
@@ -137,6 +165,12 @@ typedef struct {
     int      notes_scroll; // how far down they are scrolled, in pixels
     volatile int updating; // it is being installed now: one of UPDATE_*
     HANDLE   update_cancel; // set to ask the updater to stop
+    HWND     edit_code;    // where an access code is typed
+    int      code_open;    // the access code screen: one of CODE_*
+    wchar_t  code_err[200]; // why the code was not taken
+    int      switching;    // another version was chosen: what the look for it finds is installed at once
+    int      look_again;   // a version was chosen while a look was under way: look again when it is over
+    char     beta_ended[16]; // set by an install whose access code no longer opens the version it followed
 
     int      busy;
     int      publishing;
@@ -155,6 +189,8 @@ typedef struct {
     HANDLE   active_child;
     volatile LONG cancel_requested;
 } UiState;
+
+enum { CODE_CLOSED, CODE_TYPING, CODE_CHECKING, CODE_UNLOCKED };
 
 static LauncherConfig g_cfg;
 static int prepare_only, direct_play;
@@ -423,6 +459,45 @@ static void add_profile_unique(const char *tag) {
     g_cfg.profile_count++;
 }
 
+// Whether text is a word of `least` to `most` capitals and digits (an access code), or of small letters
+// and digits starting with a letter (the id of a beta version).
+static int plain_word(const char *text, size_t least, size_t most, int capitals) {
+    size_t n = 0;
+    for (; text[n]; ++n) {
+        char c = text[n];
+        int letter = capitals ? (c >= 'A' && c <= 'Z') : (c >= 'a' && c <= 'z');
+        if (n >= most || !(letter || (c >= '0' && c <= '9' && (capitals || n > 0)))) return 0;
+    }
+    return n >= least;
+}
+
+// The name a player sees for a beta version, or NULL when the access code does not open it.
+static const char *channel_name(const char *id) {
+    for (int i = 0; i < g_cfg.channel_count; ++i)
+        if (strcmp(g_cfg.channels[i].id, id) == 0) return g_cfg.channels[i].name;
+    return NULL;
+}
+
+static void add_channel(const char *id, const char *name) {
+    if (g_cfg.channel_count >= CHANNEL_MAX || !plain_word(id, 1, CHANNEL_ID_CAP - 1, 0) || channel_name(id)) return;
+    BetaChannel *channel = &g_cfg.channels[g_cfg.channel_count];
+    size_t n = 0;
+    for (; *name && n < CHANNEL_NAME_CAP - 1; ++name)
+        if (*name >= 0x20 && *name < 0x7F) channel->name[n++] = *name;
+    while (n > 0 && channel->name[n - 1] == ' ') --n;
+    channel->name[n] = 0;
+    if (!n) return;
+    snprintf(channel->id, sizeof(channel->id), "%s", id);
+    g_cfg.channel_count++;
+}
+
+static void forget_beta_code(void) {
+    g_cfg.beta_code[0] = 0;
+    g_cfg.beta_gamertag[0] = 0;
+    g_cfg.channel[0] = 0;
+    g_cfg.channel_count = 0;
+}
+
 static void load_launcher_prefs(void) {
     g_cfg.profile_count = 0;
     char saved_profile[GAMERTAG_MAX + 1] = {0};
@@ -444,10 +519,28 @@ static void load_launcher_prefs(void) {
                 wchar_t path[PATH_CAP];
                 if (MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, line + 10, -1, path, PATH_CAP))
                     wcscpy(g_cfg.saved_disc_path, path);
+            } else if (strncmp(line, "beta_code=", 10) == 0) {
+                if (plain_word(line + 10, 6, BETA_CODE_CAP - 1, 1))
+                    snprintf(g_cfg.beta_code, sizeof(g_cfg.beta_code), "%s", line + 10);
+            } else if (strncmp(line, "beta_gamertag=", 14) == 0) {
+                if (gamertag_valid(line + 14))
+                    snprintf(g_cfg.beta_gamertag, sizeof(g_cfg.beta_gamertag), "%s", line + 14);
+            } else if (strncmp(line, "channel=", 8) == 0) {
+                if (plain_word(line + 8, 1, CHANNEL_ID_CAP - 1, 0))
+                    snprintf(g_cfg.channel, sizeof(g_cfg.channel), "%s", line + 8);
+            } else if (strncmp(line, "beta_channel=", 13) == 0) {
+                char *name = strchr(line + 13, '|');
+                if (name) {
+                    *name++ = 0;
+                    add_channel(line + 13, name);
+                }
             }
         }
         fclose(f);
     }
+    // Without the code, or the version it was following, there is nothing to follow but the releases.
+    if (!g_cfg.beta_code[0] || !g_cfg.beta_gamertag[0]) forget_beta_code();
+    if (g_cfg.channel[0] && !channel_name(g_cfg.channel)) g_cfg.channel[0] = 0;
 
     wchar_t cat_path[PATH_CAP];
     join_path(cat_path, PATH_CAP, g_cfg.data_dir, L"profiles\\catalog.txt");
@@ -502,6 +595,13 @@ static int write_launcher_prefs(const wchar_t *path, const wchar_t *disc) {
         ok = ok && WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, disc, -1,
                                        utf8, sizeof(utf8), NULL, NULL) &&
              fprintf(f, "disc_path=%s\n", utf8) >= 0;
+    }
+    // Only a player who has entered an access code has these lines.
+    if (g_cfg.beta_code[0]) {
+        ok = ok && fprintf(f, "beta_code=%s\nbeta_gamertag=%s\nchannel=%s\n", g_cfg.beta_code, g_cfg.beta_gamertag,
+                           g_cfg.channel) >= 0;
+        for (int i = 0; i < g_cfg.channel_count; ++i)
+            ok = ok && fprintf(f, "beta_channel=%s|%s\n", g_cfg.channels[i].id, g_cfg.channels[i].name) >= 0;
     }
     return fclose(f) == 0 && ok;
 }
@@ -1506,17 +1606,68 @@ static int updater_path(wchar_t ps1[PATH_CAP]) {
     return join_path(ps1, PATH_CAP, g_cfg.bin_dir, L"update.ps1") && file_exists(ps1);
 }
 
+// What the updater is told about beta versions: the one this copy follows ("" for the releases), and the
+// access code and gamertag that open it. A copy is taken for each run, as a run is on a thread of its own.
+typedef struct {
+    char channel[CHANNEL_ID_CAP];
+    char code[BETA_CODE_CAP];
+    char gamertag[GAMERTAG_MAX + 1];
+} BetaFollow;
+
+static BetaFollow beta_follow(void) {
+    BetaFollow follow;
+    ZeroMemory(&follow, sizeof(follow));
+    if (g_cfg.channel[0] && g_cfg.beta_code[0]) {
+        snprintf(follow.channel, sizeof(follow.channel), "%s", g_cfg.channel);
+        snprintf(follow.code, sizeof(follow.code), "%s", g_cfg.beta_code);
+        snprintf(follow.gamertag, sizeof(follow.gamertag), "%s", g_cfg.beta_gamertag);
+    }
+    return follow;
+}
+
+// The access code no longer opens the beta version this copy followed (the updater's BETA_ENDED): it follows
+// the releases again. A version that has finished goes from the list; anything else, and the code goes too.
+static void beta_ended(const char *why) {
+    if (strcmp(why, "finished") == 0) {
+        for (int i = 0; i < g_cfg.channel_count; ++i) {
+            if (strcmp(g_cfg.channels[i].id, g_cfg.channel) != 0) continue;
+            for (int j = i + 1; j < g_cfg.channel_count; ++j) g_cfg.channels[j - 1] = g_cfg.channels[j];
+            g_cfg.channel_count--;
+            break;
+        }
+        g_cfg.channel[0] = 0;
+        if (!g_cfg.channel_count) forget_beta_code();
+    } else {
+        forget_beta_code();
+    }
+    save_launcher_prefs();
+}
+
 // What a look for a newer release found: its version and, in plain text, what its release notes say.
 typedef struct {
     wchar_t version[64];
     wchar_t *notes;  // from malloc, or NULL
+    char ended[16];  // why the access code no longer opens the beta version that was followed, or ""
+    int empty;       // the beta version that is followed has no build yet
 } UpdateFound;
+
+// What a check of an access code found: the beta versions it opens.
+typedef struct {
+    char code[BETA_CODE_CAP];
+    char gamertag[GAMERTAG_MAX + 1];
+    BetaChannel channels[CHANNEL_MAX];
+    int count;
+} CodeFound;
 
 // One line the updater printed while only looking (see update-windows.ps1). The notes arrive as base64.
 static void update_check_said(const char *line, void *ctx) {
     UpdateFound *found = ctx;
     if (strncmp(line, "LATEST ", 7) == 0) {
         MultiByteToWideChar(CP_UTF8, 0, line + 7, -1, found->version, 63);
+    } else if (strncmp(line, "BETA_ENDED ", 11) == 0) {
+        snprintf(found->ended, sizeof(found->ended), "%s", line + 11);
+    } else if (strcmp(line, "BETA_EMPTY") == 0) {
+        found->empty = 1;
     } else if (strncmp(line, "NOTES ", 6) == 0 && !found->notes) {
         static const char digits[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
         const char *in = line + 6;
@@ -1559,7 +1710,43 @@ static void update_install_said(const char *line, void *ctx) {
     } else if (strcmp(line, "INSTALLING") == 0) {
         g_ui.updating = UPDATE_INSTALLING;
         if (g_ui.hwnd) PostMessageW(g_ui.hwnd, WM_APP_LAYOUT, 0, 0);
+    } else if (strncmp(line, "BETA_ENDED ", 11) == 0) {
+        // Read by the window once the updater is over.
+        snprintf(g_ui.beta_ended, sizeof(g_ui.beta_ended), "%s", line + 11);
     }
+}
+
+// One line the updater printed while checking an access code: "CHANNEL <id> <name>".
+static void code_check_said(const char *line, void *ctx) {
+    CodeFound *found = ctx;
+    if (strncmp(line, "CHANNEL ", 8) != 0 || found->count >= CHANNEL_MAX) return;
+    const char *id = line + 8, *name = strchr(id, ' ');
+    BetaChannel *channel = &found->channels[found->count];
+    if (!name || (size_t)(name - id) >= sizeof(channel->id)) return;
+    memcpy(channel->id, id, (size_t)(name - id));
+    channel->id[name - id] = 0;
+    snprintf(channel->name, sizeof(channel->name), "%s", name + 1);
+    if (plain_word(channel->id, 1, CHANNEL_ID_CAP - 1, 0) && channel->name[0]) found->count++;
+}
+
+// This process's environment with HALO3_BETA_CODE added, for the updater alone: the access code is not put
+// on a command line, and the game never sees it. From malloc; NULL if there was no room.
+static wchar_t *environment_with_code(const char *code) {
+    wchar_t *mine = GetEnvironmentStringsW();
+    if (!mine) return NULL;
+    size_t len = 0;
+    while (mine[len]) len += wcslen(mine + len) + 1;
+    wchar_t entry[32 + BETA_CODE_CAP];
+    format_wide(entry, 32 + BETA_CODE_CAP, L"HALO3_BETA_CODE=%hs", code);
+    size_t extra = wcslen(entry) + 1;
+    wchar_t *block = malloc((len + extra + 1) * sizeof(wchar_t));
+    if (block) {
+        wmemcpy(block, mine, len);
+        wmemcpy(block + len, entry, extra);
+        block[len + extra] = 0;
+    }
+    FreeEnvironmentStringsW(mine);
+    return block;
 }
 
 // Runs the updater script and waits until it is over. Returns the script's answer: 10 = a newer version
@@ -1567,9 +1754,12 @@ static void update_install_said(const char *line, void *ctx) {
 // not be read, 12 = a newer version exists but could not be installed, 13 = this copy is a test build,
 // which is never updated, 14 = cancelled; and with `check_only` it installs nothing and answers 20 when a
 // newer version is there to install. `said` is given each line the script prints. `cancel_event` names the
-// event that asks the script to stop, or is NULL.
+// event that asks the script to stop, or is NULL. `follow` says which beta version this copy follows, if
+// any; NULL and the releases are the same. With `redeem` the script installs nothing: it asks what the
+// access code in `follow` opens, and answers 30 when it opens something (see update-windows.ps1 for the rest).
 #define UPDATE_LINE_CAP (64 * 1024)
 static int run_update_script(int force, int report, int check_only, const wchar_t *cancel_event,
+                             const BetaFollow *follow, int redeem,
                              void (*said)(const char *line, void *ctx), void *ctx) {
     int failed = report ? 11 : 0;
     wchar_t ps1[PATH_CAP];
@@ -1580,8 +1770,8 @@ static int run_update_script(int force, int report, int check_only, const wchar_
     if (!system_len || system_len >= PATH_CAP ||
         !join_path(powershell, PATH_CAP, system_dir, L"WindowsPowerShell\\v1.0\\powershell.exe")) return failed;
 
-    wchar_t cmd[CMD_CAP];
-    const wchar_t *argv[20];
+    wchar_t cmd[CMD_CAP], channel[CHANNEL_ID_CAP], gamertag[GAMERTAG_MAX + 1];
+    const wchar_t *argv[32];
     int n = 0;
     argv[n++] = powershell;
     argv[n++] = L"-NoProfile";
@@ -1603,8 +1793,28 @@ static int run_update_script(int force, int report, int check_only, const wchar_
         argv[n++] = L"-CancelEvent";
         argv[n++] = cancel_event;
     }
+    wchar_t *environment = NULL;
+    if (follow && follow->code[0] && (redeem || follow->channel[0])) {
+        format_wide(channel, CHANNEL_ID_CAP, L"%hs", follow->channel);
+        format_wide(gamertag, GAMERTAG_MAX + 1, L"%hs", follow->gamertag);
+        if (redeem) {
+            argv[n++] = L"-Redeem";
+        } else {
+            argv[n++] = L"-Channel";
+            argv[n++] = channel;
+        }
+        argv[n++] = L"-DataDir";
+        argv[n++] = g_cfg.data_dir;
+        argv[n++] = L"-Gamertag";
+        argv[n++] = gamertag;
+        environment = environment_with_code(follow->code);
+        if (!environment) return failed;
+    }
     argv[n] = NULL;
-    if (!build_command_line(cmd, CMD_CAP, argv)) return failed;
+    if (!build_command_line(cmd, CMD_CAP, argv)) {
+        free(environment);
+        return failed;
+    }
 
     // What the script prints comes back through a pipe, when someone is listening.
     HANDLE read_pipe = NULL, write_pipe = NULL;
@@ -1613,6 +1823,7 @@ static int run_update_script(int force, int report, int check_only, const wchar_
     if (said) {
         if (!line || !CreatePipe(&read_pipe, &write_pipe, &sa, 0)) {
             free(line);
+            free(environment);
             return failed;
         }
         SetHandleInformation(read_pipe, HANDLE_FLAG_INHERIT, 0);
@@ -1627,7 +1838,11 @@ static int run_update_script(int force, int report, int check_only, const wchar_
     si.hStdError = write_pipe;
     PROCESS_INFORMATION pi;
     ZeroMemory(&pi, sizeof(pi));
-    if (!CreateProcessW(powershell, cmd, NULL, NULL, said ? TRUE : FALSE, CREATE_NO_WINDOW, NULL, g_cfg.here_dir, &si, &pi)) {
+    BOOL started = CreateProcessW(powershell, cmd, NULL, NULL, said ? TRUE : FALSE,
+                                  CREATE_NO_WINDOW | (environment ? CREATE_UNICODE_ENVIRONMENT : 0), environment,
+                                  g_cfg.here_dir, &si, &pi);
+    free(environment);
+    if (!started) {
         if (said) {
             CloseHandle(read_pipe);
             CloseHandle(write_pipe);
@@ -1717,7 +1932,16 @@ static void maybe_auto_update(int window_will_open) {
         g_cfg.offer_update = 1;
         return;
     }
-    if (run_update_script(g_cfg.do_update > 0, 0, 0, NULL, NULL, NULL) == 10) relaunch_after_update(NULL);
+    // A copy that follows a beta version also listens to the updater, to hear that its access code has ended.
+    BetaFollow follow = beta_follow();
+    UpdateFound found;
+    ZeroMemory(&found, sizeof(found));
+    int code = follow.channel[0]
+        ? run_update_script(g_cfg.do_update > 0, 1, 0, NULL, &follow, 0, update_check_said, &found)
+        : run_update_script(g_cfg.do_update > 0, 0, 0, NULL, NULL, 0, NULL, NULL);
+    free(found.notes);
+    if (found.ended[0]) beta_ended(found.ended);
+    if (code == 10) relaunch_after_update(NULL);
 }
 
 #include "launcher_windows_ui.h"

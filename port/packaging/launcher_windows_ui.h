@@ -6,7 +6,10 @@
 //   work  - setup is running: what it is doing, a progress bar and Cancel
 //   ready - "Play", what has been added, and a row of maintenance links
 //   notes - what is new in a version that is waiting to be installed
+//   code  - an invited player types an access code, which adds beta versions to the Version box
 // Every screen has the same top row: the gamertag on the left, the title, and the version on the right.
+// Under the version are the Version box (which version this copy follows: "Release", or a beta version an
+// access code has opened) and "Check for update".
 // Positions and sizes below are for a 1280 x 720 window at 100% display scale; ui_px() scales them.
 
 #include <math.h>
@@ -19,6 +22,7 @@
 #define UI_LEFT    83    // where the gamertag starts
 #define UI_RIGHT   1240  // where the version ends
 #define UI_LINKS_Y 690   // the middle of the row of links along the bottom
+#define UI_BOX_X1  1074  // where the Version box ends: left of "Check for update" and of "Update available"
 #define NOTES_X0   320   // where the release notes are shown
 #define NOTES_Y0   214
 #define NOTES_X1   960
@@ -39,8 +43,8 @@
 #define COL_UPDATE_DOWN RGB(212, 150, 38)
 #define COL_UPDATE_TEXT RGB(0, 0, 0)
 
-enum { SCREEN_START, SCREEN_WORK, SCREEN_READY, SCREEN_NOTES };
-enum { WIDGET_CARD, WIDGET_LINK, WIDGET_CHECK, WIDGET_EDIT, WIDGET_STATUS, WIDGET_BUTTON };
+enum { SCREEN_START, SCREEN_WORK, SCREEN_READY, SCREEN_NOTES, SCREEN_CODE };
+enum { WIDGET_CARD, WIDGET_LINK, WIDGET_CHECK, WIDGET_EDIT, WIDGET_STATUS, WIDGET_BUTTON, WIDGET_SELECT };
 
 typedef struct {
     int id, kind;
@@ -50,7 +54,7 @@ typedef struct {
     int passive;  // shown, but not something to click or move to
 } Widget;
 
-static Widget g_widgets[16];
+static Widget g_widgets[24];
 static int g_widget_count;
 
 static const wchar_t k_start_note[] =
@@ -62,6 +66,7 @@ static int ui_px(double v) {
 
 static int ui_screen(void) {
     if (g_ui.busy) return SCREEN_WORK;
+    if (g_ui.code_open) return SCREEN_CODE;
     if (g_ui.notes_open && g_ui.update_version[0] && g_ui.update_notes) return SCREEN_NOTES;
     return g_ui.ready_to_play ? SCREEN_READY : SCREEN_START;
 }
@@ -393,10 +398,40 @@ static void add_link_row(const Widget *links, int count) {
     }
 }
 
+// What the Version box says: the beta version this copy follows, or "Release".
+static const wchar_t *version_choice(void) {
+    static wchar_t name[CHANNEL_NAME_CAP];
+    const char *beta = g_cfg.channel[0] ? channel_name(g_cfg.channel) : NULL;
+    if (!beta) return L"Release";
+    format_wide(name, CHANNEL_NAME_CAP, L"%hs", beta);
+    return name;
+}
+
+// The access code screen: the code and "Continue"; once the code is taken, what it opened and "Switch now".
+static void layout_code_screen(void) {
+    if (g_ui.code_open == CODE_UNLOCKED) {
+        add_widget(IDC_BTN_SWITCH, WIDGET_CARD, 540, 330, 740, 386, L"Switch now", NULL);
+        Widget later = { IDC_LNK_CODE_BACK, WIDGET_LINK, 0, 0, 0, 0, L"Not now", NULL, 0, 0, 0 };
+        add_link_row(&later, 1);
+        return;
+    }
+    add_widget(IDC_EDIT_CODE, WIDGET_EDIT, 500, 286, 780, 326, NULL, NULL);
+    add_widget(IDC_BTN_CODE_OK, WIDGET_CARD, 560, 352, 720, 404,
+               g_ui.code_open == CODE_CHECKING ? L"Checking..." : L"Continue", NULL)->passive = g_ui.code_open == CODE_CHECKING;
+    if (g_ui.code_open == CODE_TYPING) {
+        Widget back = { IDC_LNK_CODE_BACK, WIDGET_LINK, 0, 0, 0, 0, L"Back", NULL, 0, 0, 0 };
+        add_link_row(&back, 1);
+    }
+}
+
 static void ui_layout(void) {
     static wchar_t update_hint[160];
     int screen = ui_screen();
     g_widget_count = 0;
+    if (screen == SCREEN_CODE) {
+        layout_code_screen();
+        return;
+    }
 
     if (screen == SCREEN_WORK) {
         if (g_ui.updating ? g_ui.updating == UPDATE_DOWNLOADING : !g_ui.publishing) {
@@ -476,6 +511,21 @@ static void ui_layout(void) {
         add_widget(IDC_LNK_UPDATE, WIDGET_LINK, UI_RIGHT - w, UI_SUB_Y - 12, UI_RIGHT, UI_SUB_Y + 12, label,
                    L"Look for a newer version of Halo 3.")->passive = g_ui.update_check != 0;
     }
+
+    // The Version box, to the left of those: which version this copy follows. Everyone has "Release"; an
+    // access code adds the beta versions it opens. Until a code is entered there is a link to enter one.
+    if (g_ui.can_update && screen != SCREEN_NOTES) {
+        const wchar_t *choice = version_choice();
+        double x0 = UI_BOX_X1 - text_width(g_ui.font_small, choice) - 36;
+        add_widget(IDC_SEL_VERSION, WIDGET_SELECT, x0, UI_SUB_Y - 12, UI_BOX_X1, UI_SUB_Y + 12, choice,
+                   g_cfg.channel[0] ? L"This PC follows a test version. Choose Release to go back to the released version."
+                                    : L"Choose the version of Halo 3 this PC uses.");
+        if (!g_cfg.beta_code[0]) {
+            double w = text_width(g_ui.font_small, L"Have an access code?");
+            add_widget(IDC_LNK_CODE, WIDGET_LINK, x0 - 18 - w, UI_SUB_Y - 12, x0 - 18, UI_SUB_Y + 12, L"Have an access code?",
+                       L"For players invited to try a version of Halo 3 before it is released.");
+        }
+    }
 }
 
 static const Widget *find_widget(int id) {
@@ -520,6 +570,23 @@ static void ui_refresh(void) {
         }
         ShowWindow(g_ui.edit_profile, field ? SW_SHOW : SW_HIDE);
     }
+    // The access code is typed in the middle of its frame.
+    const Widget *code = find_widget(IDC_EDIT_CODE);
+    if (g_ui.edit_code) {
+        if (code) {
+            TEXTMETRICW tm;
+            HGDIOBJ old = SelectObject(g_ui.back_dc, g_ui.font_name);
+            GetTextMetricsW(g_ui.back_dc, &tm);
+            SelectObject(g_ui.back_dc, old);
+            int top = ui_px(code->y0) + (ui_px(code->y1) - ui_px(code->y0) - tm.tmHeight) / 2;
+            MoveWindow(g_ui.edit_code, ui_px(code->x0 + 12), top, ui_px(code->x1 - 12) - ui_px(code->x0 + 12), tm.tmHeight, TRUE);
+            // While the code is being checked it can be read but not changed.
+            SendMessageW(g_ui.edit_code, EM_SETREADONLY, g_ui.code_open != CODE_TYPING, 0);
+        } else if (GetFocus() == g_ui.edit_code) {
+            SetFocus(g_ui.hwnd);
+        }
+        ShowWindow(g_ui.edit_code, code ? SW_SHOW : SW_HIDE);
+    }
     InvalidateRect(g_ui.hwnd, NULL, FALSE);
 }
 
@@ -537,7 +604,8 @@ static void widget_shapes(const Widget *w) {
     double cy = (w->y0 + w->y1) / 2;
     switch (w->kind) {
     case WIDGET_CARD: {
-        int n = cut_box(p, w->x0, w->y0, w->x1, w->y1, w->primary ? 43 : 40);
+        // The small buttons of the access code screen have a corner cut to their own size.
+        int n = cut_box(p, w->x0, w->y0, w->x1, w->y1, w->y1 - w->y0 < 80 ? 16 : w->primary ? 43 : 40);
         double glow = down ? 0.14 : hot ? 0.07 : 0.0;
         if (glow > 0) fill(p, n, COL_LABEL, glow);
         stroke(p, n, 1, hot ? (w->primary ? COL_TEXT : COL_LABEL) : COL_OUTLINE, 1.0, line);
@@ -549,8 +617,21 @@ static void widget_shapes(const Widget *w) {
     }
     case WIDGET_EDIT: {
         int n = cut_box(p, w->x0, w->y0, w->x1, w->y1, 9);
+        int wrong = w->id == IDC_EDIT_CODE ? g_ui.code_err[0] != 0 : g_ui.profile_err[0] != 0;
         fill(p, n, COL_FIELD, 1.0);
-        stroke(p, n, 1, g_ui.profile_err[0] ? COL_ERR : COL_LABEL, 1.0, line);
+        stroke(p, n, 1, wrong ? COL_ERR : COL_LABEL, 1.0, line);
+        break;
+    }
+    case WIDGET_SELECT: {
+        // A small box with what is chosen, and a mark at its right end showing that it opens.
+        int n = cut_box(p, w->x0, w->y0, w->x1, w->y1, 6);
+        double ax = w->x1 - 14;
+        UiPoint mark[3] = { { (float)((ax - 4.5) * g_ui.scale), (float)((cy - 2) * g_ui.scale) },
+                            { (float)(ax * g_ui.scale), (float)((cy + 2.5) * g_ui.scale) },
+                            { (float)((ax + 4.5) * g_ui.scale), (float)((cy - 2) * g_ui.scale) } };
+        if (down) fill(p, n, COL_LABEL, 0.14);
+        stroke(p, n, 1, hot ? COL_LABEL : COL_OUTLINE, 1.0, line);
+        stroke(mark, 3, 0, hot ? COL_TEXT : COL_TITLE, 1.0, (float)(1.4 * g_ui.scale));
         break;
     }
     case WIDGET_STATUS:
@@ -612,6 +693,9 @@ static void widget_text(HDC dc, const Widget *w) {
         break;
     case WIDGET_BUTTON:
         draw_text(dc, g_ui.font_small, COL_UPDATE_TEXT, w->label, w->x0 + 10, w->y0, w->x1 - 28, w->y1, DT_LEFT);
+        break;
+    case WIDGET_SELECT:
+        draw_text(dc, g_ui.font_small, hot ? COL_TEXT : COL_TITLE, w->label, w->x0 + 10, w->y0, w->x1 - 24, w->y1, DT_LEFT);
         break;
     }
 }
@@ -711,6 +795,28 @@ static void ui_render(void) {
         return;
     }
 
+    if (screen == SCREEN_CODE) {
+        if (g_ui.code_open == CODE_UNLOCKED) {
+            wchar_t heading[96];
+            format_wide(heading, 96, L"%hs unlocked", g_cfg.channel_count ? g_cfg.channels[0].name : "Test version");
+            draw_text(dc, g_ui.font_heading, COL_TEXT, heading, 100, 174, UI_W - 100, 224, DT_CENTER | DT_END_ELLIPSIS);
+            draw_text(dc, g_ui.font_text, COL_TITLE, L"Switch now to download it and play it. It is kept up to date by itself.",
+                      100, 250, UI_W - 100, 280, DT_CENTER);
+            draw_text(dc, g_ui.font_text, COL_TITLE,
+                      L"To go back at any time, choose Release in the box under the version number.",
+                      100, 430, UI_W - 100, 460, DT_CENTER);
+        } else {
+            draw_text(dc, g_ui.font_heading, COL_TEXT, L"Enter your access code", 100, 174, UI_W - 100, 224, DT_CENTER);
+            draw_text(dc, g_ui.font_text, COL_TITLE,
+                      L"An access code lets this PC use a test version of Halo 3 before it is released.",
+                      100, 236, UI_W - 100, 266, DT_CENTER);
+            draw_text(dc, g_ui.font_text, g_ui.code_err[0] ? COL_ERR : COL_TITLE,
+                      g_ui.code_err[0] ? g_ui.code_err : g_ui.code_open == CODE_CHECKING ? L"Checking your code" : L"",
+                      40, 430, UI_W - 40, 470, DT_CENTER | DT_END_ELLIPSIS);
+        }
+        return;
+    }
+
     // One line says what matters most: a problem, else what the target under the pointer does, else a note
     // from the last thing done.
     const Widget *about = find_widget(g_ui.hover ? g_ui.hover : g_ui.focus_keys ? g_ui.focus : 0);
@@ -801,12 +907,18 @@ static void show_profile_menu(HWND hwnd) {
 
 // Looking for a newer version happens on a thread of its own while the window stays in use: when the
 // window opens, and when "Check for update" is clicked. Nothing is installed by it.
-static DWORD WINAPI update_check_proc(LPVOID window) {
-    UpdateFound *found = calloc(1, sizeof(*found));
-    int code = found ? run_update_script(0, 1, 1, NULL, update_check_said, found) : 11;
-    if (!PostMessageW((HWND)window, WM_APP_CHECKED, (WPARAM)code, (LPARAM)found) && found) {
-        free(found->notes);
-        free(found);
+typedef struct {
+    HWND window;
+    BetaFollow follow;
+    UpdateFound found;
+} UpdateLook;
+
+static DWORD WINAPI update_check_proc(LPVOID param) {
+    UpdateLook *look = param;
+    int code = run_update_script(0, 1, 1, NULL, &look->follow, 0, update_check_said, &look->found);
+    if (!PostMessageW(look->window, WM_APP_CHECKED, (WPARAM)code, (LPARAM)look)) {
+        free(look->found.notes);
+        free(look);
     }
     return 0;
 }
@@ -815,23 +927,195 @@ static void start_update_check(int asked) {
     if (g_ui.update_check || g_ui.busy || !g_ui.can_update || g_ui.update_version[0]) return;
     g_ui.update_check = asked ? 2 : 1;
     if (asked) ui_set_status(-1, 0, L"", L"");
-    HANDLE thread = CreateThread(NULL, 0, update_check_proc, g_ui.hwnd, 0, NULL);
+    UpdateLook *look = calloc(1, sizeof(*look));
+    HANDLE thread = NULL;
+    if (look) {
+        look->window = g_ui.hwnd;
+        look->follow = beta_follow();
+        thread = CreateThread(NULL, 0, update_check_proc, look, 0, NULL);
+    }
     if (thread) {
         CloseHandle(thread);
     } else {
+        free(look);
         g_ui.update_check = 0;
+        g_ui.switching = 0;
         if (asked) ui_set_status(-1, 0, L"", L"The update check could not start.");
     }
     ui_refresh();
 }
 
+static int end_name_edit(int keep);
+
+// The Version box opens a list: "Release", the beta versions the access code opens, and a way to enter a code.
+static void show_version_menu(HWND hwnd) {
+    const Widget *box = find_widget(IDC_SEL_VERSION);
+    HMENU menu = box ? CreatePopupMenu() : NULL;
+    if (!menu) return;
+    AppendMenuW(menu, MF_STRING | (g_cfg.channel[0] ? 0 : MF_CHECKED), IDM_CHAN_BASE, L"Release");
+    for (int i = 0; i < g_cfg.channel_count; ++i) {
+        wchar_t name[CHANNEL_NAME_CAP];
+        format_wide(name, CHANNEL_NAME_CAP, L"%hs", g_cfg.channels[i].name);
+        UINT flags = MF_STRING | (strcmp(g_cfg.channels[i].id, g_cfg.channel) == 0 ? MF_CHECKED : 0);
+        AppendMenuW(menu, flags, (UINT_PTR)(IDM_CHAN_BASE + 1 + i), name);
+    }
+    AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(menu, MF_STRING, IDM_CHAN_CODE, g_cfg.beta_code[0] ? L"Enter another access code..." : L"Enter an access code...");
+    POINT at = { ui_px(box->x0), ui_px(box->y1) + 2 };
+    ClientToScreen(hwnd, &at);
+    TrackPopupMenu(menu, TPM_LEFTALIGN | TPM_TOPALIGN, at.x, at.y, 0, hwnd, NULL);
+    DestroyMenu(menu);
+}
+
+// Another version was chosen: `id` is a beta version the access code opens, or "" for the releases. This
+// copy follows it from now on, and its newest build is looked for and installed straight away.
+static void choose_version(const char *id) {
+    if (g_ui.busy || strcmp(g_cfg.channel, id) == 0 || (id[0] && !channel_name(id))) return;
+    end_name_edit(0);
+    snprintf(g_cfg.channel, sizeof(g_cfg.channel), "%s", id);
+    save_launcher_prefs();
+    // Whatever was on offer belonged to the version followed until now.
+    g_ui.update_version[0] = 0;
+    free(g_ui.update_notes);
+    g_ui.update_notes = NULL;
+    g_ui.notes_open = 0;
+    g_ui.switching = 1;
+    if (g_ui.update_check) {
+        g_ui.look_again = 1;  // a look for the old version is under way: this one starts when it is over
+        ui_set_status(-1, 0, L"", L"");
+        ui_refresh();
+    } else {
+        start_update_check(1);
+    }
+}
+
+// The access code screen.
+static void open_code_screen(void) {
+    if (g_ui.busy || !g_ui.edit_code) return;
+    end_name_edit(0);
+    g_ui.code_open = CODE_TYPING;
+    g_ui.code_err[0] = 0;
+    g_ui.notes_open = 0;
+    SetWindowTextW(g_ui.edit_code, L"");
+    ui_refresh();
+    g_ui.focus = IDC_EDIT_CODE;
+    SetFocus(g_ui.edit_code);
+}
+
+static void close_code_screen(void) {
+    if (g_ui.code_open == CODE_CHECKING) return;
+    g_ui.code_open = CODE_CLOSED;
+    g_ui.code_err[0] = 0;
+    ui_refresh();
+}
+
+typedef struct {
+    HWND window;
+    BetaFollow follow;
+    CodeFound found;
+} CodeLook;
+
+// Asking the server what a code opens, on a thread of its own.
+static DWORD WINAPI code_check_proc(LPVOID param) {
+    CodeLook *look = param;
+    int code = run_update_script(0, 0, 0, NULL, &look->follow, 1, code_check_said, &look->found);
+    if (!PostMessageW(look->window, WM_APP_REDEEMED, (WPARAM)code, (LPARAM)look)) free(look);
+    return 0;
+}
+
+// "Continue": what was typed is tidied into a code (capitals and digits, so dashes and spaces do not matter)
+// and the server is asked about it, for the gamertag shown at the top.
+static void submit_code(void) {
+    if (g_ui.code_open != CODE_TYPING) return;
+    wchar_t typed[64] = {0};
+    char code[BETA_CODE_CAP];
+    size_t n = 0;
+    GetWindowTextW(g_ui.edit_code, typed, 63);
+    for (const wchar_t *p = typed; *p && n < BETA_CODE_CAP - 1; ++p) {
+        wchar_t c = (wchar_t)towupper(*p);
+        if ((c >= L'A' && c <= L'Z') || (c >= L'0' && c <= L'9')) code[n++] = (char)c;
+    }
+    code[n] = 0;
+    if (n < 6) {
+        format_wide(g_ui.code_err, 200, n ? L"That code is too short. Check it and try again." : L"Type the access code you were given.");
+        InvalidateRect(g_ui.hwnd, NULL, FALSE);
+        return;
+    }
+    CodeLook *look = calloc(1, sizeof(*look));
+    HANDLE thread = NULL;
+    if (look) {
+        look->window = g_ui.hwnd;
+        snprintf(look->follow.code, sizeof(look->follow.code), "%s", code);
+        snprintf(look->follow.gamertag, sizeof(look->follow.gamertag), "%s", g_cfg.profile_name[0] ? g_cfg.profile_name : "Player 1");
+        snprintf(look->found.code, sizeof(look->found.code), "%s", code);
+        snprintf(look->found.gamertag, sizeof(look->found.gamertag), "%s", look->follow.gamertag);
+        thread = CreateThread(NULL, 0, code_check_proc, look, 0, NULL);
+    }
+    if (!thread) {
+        free(look);
+        format_wide(g_ui.code_err, 200, L"The code could not be checked. Try again.");
+        InvalidateRect(g_ui.hwnd, NULL, FALSE);
+        return;
+    }
+    CloseHandle(thread);
+    g_ui.code_open = CODE_CHECKING;
+    g_ui.code_err[0] = 0;
+    ui_refresh();
+}
+
+// The server's answer about a code (the updater's -Redeem). With 30 the code is this player's: it is saved,
+// with the beta versions it opens. Anything else is said in plain words and the code can be typed again.
+static void code_checked(int answer, const CodeFound *found) {
+    if (g_ui.code_open != CODE_CHECKING) return;
+    if (answer == 30 && found && found->count > 0) {
+        snprintf(g_cfg.beta_code, sizeof(g_cfg.beta_code), "%s", found->code);
+        snprintf(g_cfg.beta_gamertag, sizeof(g_cfg.beta_gamertag), "%s", found->gamertag);
+        g_cfg.channel_count = 0;
+        for (int i = 0; i < found->count; ++i) add_channel(found->channels[i].id, found->channels[i].name);
+        if (g_cfg.channel[0] && !channel_name(g_cfg.channel)) g_cfg.channel[0] = 0;
+        save_launcher_prefs();
+        // A code for the version this copy already follows has nothing to switch to.
+        g_ui.code_open = g_cfg.channel_count && !g_cfg.channel[0] ? CODE_UNLOCKED : CODE_CLOSED;
+        if (!g_ui.code_open) ui_set_status(-1, 0, L"", L"Your access code was accepted.");
+        ui_refresh();
+        return;
+    }
+    g_ui.code_open = CODE_TYPING;
+    if (answer == 35)
+        format_wide(g_ui.code_err, 200,
+                    L"%hs has not played online from this PC yet. Play a game on Halo 3 Online, then enter the code again.",
+                    found ? found->gamertag : "This gamertag");
+    else
+        format_wide(g_ui.code_err, 200,
+                    answer == 31 ? L"The code could not be checked. Is this PC connected to the internet?" :
+                    answer == 32 ? L"That code isn’t right. Check it and try again." :
+                    answer == 33 ? L"This access code has been switched off." :
+                    answer == 34 ? L"This access code belongs to another player. Ask for one of your own." :
+                    answer == 36 ? L"Test versions are not available yet. Try again later." :
+                    answer == 37 ? L"Too many wrong codes. Wait an hour and try again." :
+                    answer == 38 ? L"The test this code was for has finished." :
+                                   L"The code could not be checked. Try again later.");
+    ui_refresh();
+    SetFocus(g_ui.edit_code);
+    SendMessageW(g_ui.edit_code, EM_SETSEL, 0, -1);
+}
+
+// What to say when the access code stopped opening the beta version this copy followed.
+static const wchar_t *beta_ended_text(const char *why) {
+    return strcmp(why, "off") == 0      ? L"Your access code has been switched off. This PC follows the released version again." :
+           strcmp(why, "taken") == 0    ? L"Your access code belongs to another player. This PC follows the released version again." :
+           strcmp(why, "finished") == 0 ? L"That test has finished. This PC follows the released version again." :
+                                          L"Your access code no longer works. This PC follows the released version again.";
+}
+
 // "Update available": the updater downloads the new version (which can be cancelled) and installs it, on
 // a thread of its own, and the window shows how far it is.
-static DWORD WINAPI update_install_proc(LPVOID unused) {
-    (void)unused;
+static DWORD WINAPI update_install_proc(LPVOID param) {
+    BetaFollow *follow = param;
     wchar_t name[64];
     format_wide(name, 64, L"Local\\Halo3UpdateCancel-%lu", GetCurrentProcessId());
-    int code = run_update_script(1, 1, 0, g_ui.update_cancel ? name : NULL, update_install_said, NULL);
+    int code = run_update_script(1, 1, 0, g_ui.update_cancel ? name : NULL, follow, 0, update_install_said, NULL);
+    free(follow);
     PostMessageW(g_ui.hwnd, WM_APP_UPDATED, (WPARAM)code, 0);
     return 0;
 }
@@ -844,12 +1128,20 @@ static void start_update_install(void) {
     format_wide(stage, 128, L"Updating to %ls", g_ui.update_version);
     g_ui.update_cancel = CreateEventW(NULL, TRUE, FALSE, name);
     g_ui.notes_open = 0;
+    g_ui.code_open = CODE_CLOSED;
+    g_ui.beta_ended[0] = 0;
     g_ui.busy = 1;
     g_ui.updating = UPDATE_STARTING;
     ui_set_status(0, 0, stage, L"Starting the download");
     ui_refresh();
-    HANDLE thread = CreateThread(NULL, 0, update_install_proc, NULL, 0, NULL);
+    BetaFollow *follow = malloc(sizeof(*follow));
+    HANDLE thread = NULL;
+    if (follow) {
+        *follow = beta_follow();
+        thread = CreateThread(NULL, 0, update_install_proc, follow, 0, NULL);
+    }
     if (!thread) {
+        free(follow);
         if (g_ui.update_cancel) CloseHandle(g_ui.update_cancel);
         g_ui.update_cancel = NULL;
         g_ui.busy = 0;
@@ -910,6 +1202,8 @@ static void move_focus(int step) {
     if (id == IDC_EDIT_PROFILE) {
         SetFocus(g_ui.edit_profile);
         SendMessageW(g_ui.edit_profile, EM_SETSEL, 0, -1);
+    } else if (id == IDC_EDIT_CODE) {
+        SetFocus(g_ui.edit_code);
     } else {
         SetFocus(g_ui.hwnd);
     }
@@ -921,8 +1215,8 @@ static void move_focus(int step) {
 // Keys are read before the window sees them, so they work the same with the gamertag field in use.
 // Returns nonzero when the key was used.
 static int ui_key(const MSG *m) {
-    if (m->hwnd != g_ui.hwnd && m->hwnd != g_ui.edit_profile) return 0;
-    int typing = m->hwnd == g_ui.edit_profile;
+    if (m->hwnd != g_ui.hwnd && m->hwnd != g_ui.edit_profile && m->hwnd != g_ui.edit_code) return 0;
+    int typing = m->hwnd != g_ui.hwnd;
     switch (m->wParam) {
     case VK_TAB:
         move_focus(GetKeyState(VK_SHIFT) < 0 ? -1 : 1);
@@ -951,13 +1245,16 @@ static int ui_key(const MSG *m) {
         SendMessageW(g_ui.hwnd, WM_COMMAND, MAKEWPARAM(g_ui.focus, 0), 0);
         return 1;
     case VK_RETURN:
-        if (typing) end_name_edit(1);
+        if (m->hwnd == g_ui.edit_code) submit_code();
+        else if (typing) end_name_edit(1);
         else if (g_ui.focus && g_ui.focus_keys) SendMessageW(g_ui.hwnd, WM_COMMAND, MAKEWPARAM(g_ui.focus, 0), 0);
         else if (ui_screen() == SCREEN_READY) SendMessageW(g_ui.hwnd, WM_COMMAND, MAKEWPARAM(IDC_BTN_PLAY, 0), 0);
         return 1;
     case VK_ESCAPE:
         if (g_ui.editing_name) {
             end_name_edit(0);
+        } else if (ui_screen() == SCREEN_CODE) {
+            close_code_screen();
         } else if (ui_screen() == SCREEN_NOTES) {
             g_ui.notes_open = 0;
             ui_refresh();
@@ -978,6 +1275,7 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
     case WM_ERASEBKGND:
         return 1;
 
+    case WM_CTLCOLORSTATIC: // a field that cannot be changed just now asks with this one
     case WM_CTLCOLOREDIT:
         SetTextColor((HDC)wp, COL_TEXT);
         SetBkColor((HDC)wp, COL_FIELD);
@@ -1023,6 +1321,12 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         if (field && pt.x >= ui_px(field->x0) && pt.x <= ui_px(field->x1) && pt.y >= ui_px(field->y0) &&
             pt.y <= ui_px(field->y1)) {
             SetFocus(g_ui.edit_profile);
+            return 0;
+        }
+        field = find_widget(IDC_EDIT_CODE);
+        if (field && pt.x >= ui_px(field->x0) && pt.x <= ui_px(field->x1) && pt.y >= ui_px(field->y0) &&
+            pt.y <= ui_px(field->y1)) {
+            SetFocus(g_ui.edit_code);
             return 0;
         }
         // The keyboard moves first: taking it from the gamertag field ends the edit and lays the window out again.
@@ -1084,6 +1388,20 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             begin_name_edit();
             return 0;
         }
+        if (id == IDC_EDIT_CODE) {
+            if (HIWORD(wp) == EN_CHANGE) g_ui.code_err[0] = 0;
+            if (HIWORD(wp) == EN_SETFOCUS) g_ui.focus = IDC_EDIT_CODE;
+            InvalidateRect(hwnd, NULL, FALSE);
+            return 0;
+        }
+        if (id >= IDM_CHAN_BASE && id <= IDM_CHAN_BASE + g_cfg.channel_count) {
+            choose_version(id == IDM_CHAN_BASE ? "" : g_cfg.channels[id - IDM_CHAN_BASE - 1].id);
+            return 0;
+        }
+        if (id == IDM_CHAN_CODE) {
+            open_code_screen();
+            return 0;
+        }
         if (id == IDC_BTN_CANCEL) {
             if (g_ui.busy) PostMessageW(hwnd, WM_CLOSE, 0, 0);
             return 0;
@@ -1098,6 +1416,24 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             return 0;
         case IDC_LNK_UPDATE:
             start_update_check(1);
+            return 0;
+        case IDC_SEL_VERSION:
+            show_version_menu(hwnd);
+            return 0;
+        case IDC_LNK_CODE:
+            open_code_screen();
+            return 0;
+        case IDC_BTN_CODE_OK:
+            submit_code();
+            return 0;
+        case IDC_LNK_CODE_BACK:
+            close_code_screen();
+            return 0;
+        case IDC_BTN_SWITCH:
+            // "Switch now", once a code is taken: the first beta version it opens.
+            g_ui.code_open = CODE_CLOSED;
+            if (g_cfg.channel_count) choose_version(g_cfg.channels[0].id);
+            ui_refresh();
             return 0;
         case IDC_BTN_UPDATE:
             start_update_install();
@@ -1153,26 +1489,71 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
 
     case WM_APP_CHECKED: {
         // A look for a newer version is over. One that was not asked for says nothing unless it found one.
-        UpdateFound *found = (UpdateFound *)lp;
-        int asked = g_ui.update_check == 2;
+        UpdateLook *look = (UpdateLook *)lp;
+        UpdateFound *found = look ? &look->found : NULL;
+        int asked = g_ui.update_check == 2, switching = g_ui.switching;
         g_ui.update_check = 0;
+        g_ui.switching = 0;
+        if (g_ui.look_again) {
+            // Another version was chosen meanwhile: what this look found is about the old one.
+            g_ui.look_again = 0;
+            if (found) free(found->notes);
+            free(look);
+            g_ui.switching = 1;
+            start_update_check(1);
+            return 0;
+        }
+        // The access code stopped opening the beta version that was followed: back to the releases, which
+        // the updater has looked at instead.
+        const wchar_t *ended = NULL;
+        if (found && found->ended[0]) {
+            ended = beta_ended_text(found->ended);
+            beta_ended(found->ended);
+            asked = 1;
+        }
         if (wp == 20 && found && found->version[0]) {
             wcscpy(g_ui.update_version, found->version);
             free(g_ui.update_notes);
             g_ui.update_notes = found->notes;
             found->notes = NULL;
+            if (ended) ui_set_status(-1, 0, L"", ended);
         } else if (asked && !g_ui.busy) {
-            ui_set_status(-1, 0, L"",
+            static wchar_t text[200];
+            const wchar_t *said =
                           wp == 0  ? L"You have the latest version." :
                           wp == 13 ? L"This is a test build, so it does not update itself." :
                           wp == 11 ? L"Could not check for an update. Is this PC connected to the internet?" :
-                                     L"The update check did not work. Try again later.");
+                                     L"The update check did not work. Try again later.";
+            if (wp == 35) {
+                format_wide(text, 200, L"Test versions go with the gamertag %hs. Play a game on Halo 3 Online as %hs from this PC.",
+                            g_cfg.beta_gamertag, g_cfg.beta_gamertag);
+                said = text;
+            } else if (wp == 0 && found && found->empty) {
+                said = L"That version has no build yet. This PC gets it as soon as there is one.";
+            } else if (switching && wp == 11) {
+                said = L"That version could not be reached. Is this PC connected to the internet? It is tried again next time.";
+            }
+            ui_set_status(-1, 0, L"", ended ? ended : said);
         }
-        if (found) {
-            free(found->notes);
-            free(found);
+        if (found) free(found->notes);
+        free(look);
+        // A version chosen in the Version box is downloaded without being asked for a second time. So is a
+        // newer build of the beta version this copy follows: its players are kept on the newest one.
+        int keep_up = 0;
+        if (wp == 20 && g_cfg.channel[0] && g_ui.update_version[0]) {
+            wchar_t mark[CHANNEL_ID_CAP + 2];
+            format_wide(mark, CHANNEL_ID_CAP + 2, L"-%hs.", g_cfg.channel);
+            keep_up = wcsstr(g_ui.update_version, mark) != NULL;
         }
+        if ((switching || keep_up) && g_ui.update_version[0] && !g_ui.busy) start_update_install();
         ui_refresh();
+        return 0;
+    }
+
+    case WM_APP_REDEEMED: {
+        CodeLook *look = (CodeLook *)lp;
+        code_checked((int)wp, look ? &look->found : NULL);
+        free(look);
         return 0;
     }
 
@@ -1186,6 +1567,11 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         if (wp == 10) relaunch_after_update(L"--setup");
         // Nothing newer after all (it was installed some other way meanwhile): the offer goes.
         if (wp == 0 || wp == 10) g_ui.update_version[0] = 0;
+        // The access code stopped working between the look and the install.
+        if (g_ui.beta_ended[0]) {
+            beta_ended(g_ui.beta_ended);
+            g_ui.beta_ended[0] = 0;
+        }
         ui_set_status(0, 0, L"",
                       wp == 10 ? L"The update is installed. Close this window and start Halo 3 again." :
                       wp == 11 ? L"The update could not be downloaded. Is this PC connected to the internet?" :
@@ -1257,7 +1643,8 @@ static HFONT ui_font(double size, int weight, const wchar_t *face) {
 #ifndef HALO3_RELEASE_BUILD
 // Development: HALO3_LAUNCHER_PREVIEW shows a screen without doing any setup. It is a list of words:
 // start, work, ready, error, dlc, hover=<id>, keys, profiles, skip, edit, noupdate, looking, checked, update,
-// notes, starting, downloading, installing. With
+// notes, starting, downloading, installing; and for beta versions: beta (an access code is in), onbeta (and
+// its version is followed), code (the access code screen), codeerr, codecheck, unlocked, ended. With
 // HALO3_LAUNCHER_SHOT=<file.bmp> the screen is written to that file and the launcher exits without showing a
 // window.
 static int ui_preview(void) {
@@ -1287,6 +1674,18 @@ static int ui_preview(void) {
         if (scroll) g_ui.notes_scroll = _wtoi(scroll + 7);
     }
     g_ui.busy = g_ui.updating || wcsstr(words, L"work") != NULL;
+    if (wcsstr(words, L"beta") || wcsstr(words, L"unlocked")) {
+        snprintf(g_cfg.beta_code, sizeof(g_cfg.beta_code), "PREVIEWCODE");
+        snprintf(g_cfg.beta_gamertag, sizeof(g_cfg.beta_gamertag), "%s", g_cfg.profile_name);
+        g_cfg.channel_count = 0;
+        add_channel("bots", "Bots beta");
+        snprintf(g_cfg.channel, sizeof(g_cfg.channel), "%s", wcsstr(words, L"onbeta") ? "bots" : "");
+    }
+    g_ui.code_open = wcsstr(words, L"unlocked") ? CODE_UNLOCKED : wcsstr(words, L"codecheck") ? CODE_CHECKING :
+                     wcsstr(words, L"code") ? CODE_TYPING : CODE_CLOSED;
+    if (g_ui.code_open && g_ui.edit_code) SetWindowTextW(g_ui.edit_code, wcsstr(words, L"codeerr") ? L"JYFHM-NTUVX" :
+                                                         g_ui.code_open == CODE_CHECKING ? L"JYFHM-NTUVZ" : L"");
+    if (wcsstr(words, L"codeerr")) format_wide(g_ui.code_err, 200, L"That code isn\u2019t right. Check it and try again.");
     g_ui.editing_name = wcsstr(words, L"edit") != NULL;
     g_ui.can_update = wcsstr(words, L"noupdate") == NULL;
     g_ui.dlc_loaded = wcsstr(words, L"dlc") != NULL;
@@ -1300,6 +1699,7 @@ static int ui_preview(void) {
     else if (g_ui.updating) ui_set_status(96, 0, L"Updating to v0.13.0", L"Installing");
     else if (g_ui.busy) ui_set_status(42, 0, L"Building shaders", L"Reading Halo 3 and DLC map files...");
     else if (wcsstr(words, L"checked")) ui_set_status(0, 0, L"", L"You have the latest version.");
+    else if (wcsstr(words, L"ended")) ui_set_status(0, 0, L"", beta_ended_text("off"));
     else if (wcsstr(words, L"error")) ui_set_status(0, 1, L"That file is not a Halo 3 disc",
                                                      L"Choose the .iso of a retail Halo 3 disc for Xbox 360.");
     else ui_set_status(0, 0, L"", L"");
@@ -1444,6 +1844,14 @@ static int run_setup_gui(HINSTANCE hInst, int auto_start) {
         SendMessageW(g_ui.edit_profile, WM_SETFONT, (WPARAM)g_ui.font_name, TRUE);
         SendMessageW(g_ui.edit_profile, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, 0);
         SendMessageW(g_ui.edit_profile, EM_SETLIMITTEXT, GAMERTAG_MAX, 0);
+    }
+
+    g_ui.edit_code = CreateWindowExW(0, L"EDIT", L"", WS_CHILD | ES_AUTOHSCROLL | ES_UPPERCASE | ES_CENTER, 0, 0, 10, 10, hwnd,
+                                     (HMENU)IDC_EDIT_CODE, hInst, NULL);
+    if (g_ui.edit_code) {
+        SendMessageW(g_ui.edit_code, WM_SETFONT, (WPARAM)g_ui.font_name, TRUE);
+        SendMessageW(g_ui.edit_code, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, 0);
+        SendMessageW(g_ui.edit_code, EM_SETLIMITTEXT, 24, 0);
     }
 
     wchar_t updater[PATH_CAP];

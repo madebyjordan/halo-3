@@ -15,6 +15,7 @@ const zlib = require('zlib');
 const API = +(process.env.SMOKE_API_PORT || 18080);
 const RELAY = +(process.env.SMOKE_RELAY_PORT || 13075);
 const STORAGE = +(process.env.SMOKE_STORAGE_PORT || 18000);
+const GITHUB = +(process.env.SMOKE_GITHUB_PORT || 18081); // a stand-in for GitHub, for the beta builds
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'h3srv-'));
 const storageDir = path.join(dir, 'ts');
 fs.mkdirSync(path.join(storageDir, 'default_hoppers', '00109'), { recursive: true });
@@ -107,7 +108,8 @@ fs.writeFileSync(path.join(storageDir, 'default_hoppers', 'manifest_001.bin'),
 
 const start = () => spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
     env: { ...process.env, SKILL_SETTLE_MS: '1000', BOT_TELEMETRY_MIN_INTERVAL_MS: '250', API_PORT: API, RELAY_PORT: RELAY,
-        STORAGE_PORT: STORAGE, DATA_DIR: path.join(dir, 'data'), STORAGE_DIR: storageDir, PUBLIC_IP: '127.0.0.1' },
+        STORAGE_PORT: STORAGE, DATA_DIR: path.join(dir, 'data'), STORAGE_DIR: storageDir, PUBLIC_IP: '127.0.0.1',
+        BETA_GITHUB_API: 'http://127.0.0.1:' + GITHUB, BETA_GITHUB_TOKEN: 'smoke-github-token', BETA_REPO: 'tester/builds' },
     stdio: ['ignore', 'inherit', 'inherit'],
 });
 let server = start();
@@ -1145,6 +1147,178 @@ async function main() {
         assert.strictEqual(s0, 200);
         assert.strictEqual(hb.notice, undefined, 'expired notice is not returned');
         fs.unlinkSync(noticeFile);
+    }
+
+    // beta builds: access codes made with deploy/beta.js, each kept by the first account that uses it, and
+    // files in a private GitHub repository that are handed out as short-lived links
+    {
+        const dataDir = path.join(dir, 'data');
+        const admin = (...args) => {
+            const r = require('child_process').spawnSync(process.execPath,
+                [path.join(__dirname, '..', 'deploy', 'beta.js'), '--data-dir', dataDir, ...args], { encoding: 'utf8' });
+            assert.strictEqual(r.status, 0, r.stderr);
+            return r.stdout;
+        };
+        const asset = (id, name) => ({ id, name, size: 100 + id, state: 'uploaded' });
+        const build = (tag, assets, more = {}) => ({ tag_name: tag, name: tag, body: 'notes of ' + tag, draft: false,
+            prerelease: true, published_at: '2026-12-08T10:00:00Z', assets, ...more });
+        const package_ = (n) => [asset(n + 1, 'Halo3-Windows-Portable.zip'), asset(n + 2, 'Halo3-Windows-Portable.zip.sha256'),
+            asset(n + 3, 'Halo3-Setup.exe'), asset(n + 4, 'Halo3-Setup.exe.sha256')];
+        const releases = [
+            build('v0.20.0-bots.1', package_(10)),
+            build('v0.20.0-bots.2', package_(20)),
+            build('v0.20.0-bots.3', package_(30), { draft: true }), // not published yet
+            build('v0.21.0-forge.1', package_(40)),
+            build('v0.19.0', package_(50)),                         // not a beta build
+            build('v0.20.0-BOTS.9', package_(60)),                  // not a tag a beta build has
+        ];
+        const asked = [];
+        const github = http.createServer((req, res) => {
+            asked.push(req.url);
+            if (req.headers.authorization !== 'Bearer smoke-github-token') {
+                res.writeHead(404).end(); // what GitHub says about a private repository without its token
+                return;
+            }
+            const file = /^\/repos\/tester\/builds\/releases\/assets\/(\d+)$/.exec(req.url);
+            if (req.url === '/repos/tester/builds/releases?per_page=100') {
+                res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(releases));
+            } else if (file && req.headers.accept === 'application/octet-stream') {
+                res.writeHead(302, { Location: `http://127.0.0.1:${GITHUB}/signed/${file[1]}?sig=once` }).end();
+            } else {
+                res.writeHead(404).end();
+            }
+        });
+        await new Promise((r) => github.listen(GITHUB, '127.0.0.1', r));
+        try {
+            const code = (c) => ({ 'X-Halo3-Beta-Code': c, 'X-Halo3-Launcher': 'v0.19.0' });
+
+            // nothing is set up yet: a refusal, never a 404 (that is what a server without the beta service says)
+            let [s0, r0] = await call('POST', '/beta/v1/redeem', { code: 'ABCDE-FGHJK' }, a.token);
+            assert.strictEqual(s0, 403);
+            assert.strictEqual(r0.error, 'code_unknown');
+            [s0, r0] = await call('POST', '/beta/v1/redeem', { code: 'ABCDE-FGHJK' });
+            assert.strictEqual(s0, 401, 'a code is only for a signed-in account');
+            [s0] = await call('GET', '/beta/v1/nothing', undefined, a.token);
+            assert.strictEqual(s0, 404);
+
+            admin('channel', 'bots', 'Bots beta');
+            admin('channel', 'forge', 'Forge beta');
+            const made = admin('invite', 'Steven', 'bots');
+            const steven = /([A-Z0-9]{5}-[A-Z0-9]{5})/.exec(made)[1];
+            const other = /([A-Z0-9]{5}-[A-Z0-9]{5})/.exec(admin('invite', 'Someone Else', 'bots,forge'))[1];
+            assert.notStrictEqual(steven, other);
+
+            // the first account to use a code keeps it; typed without its dash and in small letters is the same code
+            [s0, r0] = await call('POST', '/beta/v1/redeem', { code: steven.replace('-', '').toLowerCase() }, a.token,
+                { 'X-Halo3-Launcher': 'v0.19.0' });
+            assert.strictEqual(s0, 200);
+            assert.deepStrictEqual(r0, { gamertag: a.name, channels: [{ id: 'bots', name: 'Bots beta' }] });
+            [s0, r0] = await call('POST', '/beta/v1/redeem', { code: steven }, b.token);
+            assert.strictEqual(s0, 403);
+            assert.strictEqual(r0.error, 'code_taken', 'a code passed on to another player is refused');
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, b.token, code(steven));
+            assert.strictEqual(s0, 403);
+            assert.strictEqual(r0.error, 'code_taken');
+            [s0] = await call('POST', '/beta/v1/redeem', { code: steven }, a.token);
+            assert.strictEqual(s0, 200, 'and keeps working for its own player');
+
+            // the newest published build of the line, and nothing of any other line
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, a.token, code(steven));
+            assert.strictEqual(s0, 200);
+            assert.deepStrictEqual(r0.channel, { id: 'bots', name: 'Bots beta' });
+            assert.strictEqual(r0.release.tag_name, 'v0.20.0-bots.2');
+            assert.strictEqual(r0.release.body, 'notes of v0.20.0-bots.2');
+            assert.deepStrictEqual(r0.release.assets.map((x) => x.name), package_(0).map((x) => x.name));
+            assert.strictEqual(r0.release.assets[0].path, '/beta/v1/asset?channel=bots&id=21');
+            assert.ok(!JSON.stringify(r0).includes('http'), 'no address of a file is given out with the list');
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=forge', undefined, a.token, code(steven));
+            assert.strictEqual(s0, 403);
+            assert.strictEqual(r0.error, 'beta_closed', "Steven's code does not open the Forge line");
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=forge', undefined, b.token, code(other));
+            assert.strictEqual(s0, 200);
+            assert.strictEqual(r0.release.tag_name, 'v0.21.0-forge.1');
+
+            // a file: the server asks GitHub for a short-lived link and passes that on; the file never comes through here
+            [s0, r0] = await call('GET', r0.release.assets[0].path, undefined, b.token, code(other));
+            assert.strictEqual(s0, 200);
+            assert.deepStrictEqual(r0, { url: `http://127.0.0.1:${GITHUB}/signed/41?sig=once`,
+                name: 'Halo3-Windows-Portable.zip', size: 141 });
+            [s0, r0] = await call('GET', '/beta/v1/asset?channel=bots&id=21', undefined, a.token, code(steven));
+            assert.strictEqual(s0, 200);
+            assert.ok(r0.url.endsWith('/signed/21?sig=once'));
+            for (const id of [11, 31, 41, 51, 999]) { // an older build, a draft, another line, a release, nothing
+                [s0, r0] = await call('GET', '/beta/v1/asset?channel=bots&id=' + id, undefined, a.token, code(steven));
+                assert.strictEqual(s0, 403, 'file ' + id);
+                assert.strictEqual(r0.error, 'gone');
+            }
+            assert.ok(!asked.some((u) => /assets\/(11|31|51|999)$/.test(u)), 'GitHub is never asked for those');
+
+            // a newer build: found when one of its files is asked for, and from then on the one on offer
+            releases.push(build('v0.20.0-bots.10', package_(70)));
+            [s0, r0] = await call('GET', '/beta/v1/asset?channel=bots&id=71', undefined, a.token, code(steven));
+            assert.strictEqual(s0, 200);
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, a.token, code(steven));
+            assert.strictEqual(r0.release.tag_name, 'v0.20.0-bots.10', 'build 10 comes after build 2');
+
+            // switched off: that code only, and at once (no restart)
+            assert.match(admin('off', 'Steven'), /switched off/);
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, a.token, code(steven));
+            assert.strictEqual(s0, 403);
+            assert.strictEqual(r0.error, 'code_revoked');
+            [s0, r0] = await call('POST', '/beta/v1/redeem', { code: steven }, a.token);
+            assert.strictEqual(r0.error, 'code_revoked');
+            [s0] = await call('GET', '/beta/v1/release?channel=bots', undefined, b.token, code(other));
+            assert.strictEqual(s0, 200, 'the other code is not affected');
+            admin('on', steven);
+            [s0] = await call('GET', '/beta/v1/release?channel=bots', undefined, a.token, code(steven));
+            assert.strictEqual(s0, 200);
+
+            // who used what
+            await new Promise((r) => setTimeout(r, 400));
+            const list = admin('list');
+            assert.match(list, new RegExp(`${steven}  for Steven  \\[bots\\]  in use\\s+gamertag ${a.name}, first used`));
+            assert.match(list, /launcher on v0\.19\.0, newest build offered v0\.20\.0-bots\.10, downloads 2/);
+            const happened = admin('log', '50');
+            assert.match(happened, /first use/);
+            assert.match(happened, /refused: belongs to another player/);
+            assert.match(happened, /download/);
+
+            // unlocked: the next account to use it keeps it
+            admin('unlock', 'Steven');
+            [s0, r0] = await call('POST', '/beta/v1/redeem', { code: steven }, b.token);
+            assert.strictEqual(s0, 200);
+            [s0, r0] = await call('POST', '/beta/v1/redeem', { code: steven }, a.token);
+            assert.strictEqual(r0.error, 'code_taken');
+
+            // a line that has finished opens for nobody
+            admin('close', 'forge');
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=forge', undefined, b.token, code(other));
+            assert.strictEqual(s0, 403);
+            assert.strictEqual(r0.error, 'beta_closed');
+            [s0, r0] = await call('POST', '/beta/v1/redeem', { code: other }, b.token);
+            assert.deepStrictEqual(r0.channels, [{ id: 'bots', name: 'Bots beta' }]);
+
+            // GitHub away: the last list of builds still answers, a file does not
+            await new Promise((r) => github.close(r));
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, b.token, code(other));
+            assert.strictEqual(s0, 200);
+            assert.strictEqual(r0.release.tag_name, 'v0.20.0-bots.10');
+            [s0, r0] = await call('GET', '/beta/v1/asset?channel=bots&id=71', undefined, b.token, code(other));
+            assert.strictEqual(s0, 503);
+
+            // guessing is slowed down, but not the player whose code it is
+            for (let i = 0; i < 12; i++)
+                [s0, r0] = await call('POST', '/beta/v1/redeem', { code: 'WRONG' + i + 'XXXXX' }, a.token);
+            assert.strictEqual(s0, 429);
+            assert.strictEqual(r0.error, 'slow_down');
+            [s0] = await call('POST', '/beta/v1/redeem', { code: other }, a.token);
+            assert.strictEqual(s0, 429, 'not even a real code, once guessing');
+            [s0] = await call('GET', '/beta/v1/release?channel=bots', undefined, b.token, code(other));
+            assert.strictEqual(s0, 200, 'the owner of a code is never held up');
+        } finally {
+            if (github.listening)
+                github.close();
+        }
     }
 
     console.log('smoke test passed');

@@ -595,10 +595,11 @@ EOF
       mkdir -p "$rcdir" "$WIN_STAGE/bin"
 
       cp "$ICON_DIR/halo3.ico" /src/port/packaging/halo3.rc /src/port/packaging/halo3.manifest "$rcdir/"
-      # the release as the four numbers of a Windows file version (v0.14.0 is 0,14,0,0; anything else 0,0,0,0)
+      # the release as the four numbers of a Windows file version (v0.14.0 is 0,14,0,0; a beta build
+      # v0.20.0-bots.3 is 0,20,0,3; anything else 0,0,0,0)
       local vernum="0,0,0,0"
-      if [[ $version =~ ^v?([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
-        vernum="${BASH_REMATCH[1]},${BASH_REMATCH[2]},${BASH_REMATCH[3]},0"
+      if [[ $version =~ ^v?([0-9]+)\.([0-9]+)\.([0-9]+)(-[a-z][a-z0-9]*\.([0-9]+))?$ ]]; then
+        vernum="${BASH_REMATCH[1]},${BASH_REMATCH[2]},${BASH_REMATCH[3]},${BASH_REMATCH[5]:-0}"
       fi
       llvm-rc -I /opt/mingw64/include -I "$rcdir" -DHALO3_RC_VER_STR="\"$version\"" -DHALO3_RC_VER_NUM="$vernum" \
         /FO "$rcdir/halo3_launcher.res" "$rcdir/halo3.rc"

@@ -53,6 +53,11 @@ jobs:
                   print("Draft release; skipping.")
                   sys.exit(0)
               tag = rel.get("tag_name") or tag
+              # Only a finished release is announced: never a pre-release, and never a beta build
+              # (tagged vX.Y.Z-<line>.N), whatever repository it was published in.
+              if rel.get("prerelease") or not re.fullmatch(r"v?[0-9]+\.[0-9]+\.[0-9]+", tag or ""):
+                  print(f"{tag or 'untagged'} is not a release for everyone; skipping.")
+                  sys.exit(0)
 
           api_url = (
               f"https://api.github.com/repos/{repo}/releases/tags/{tag}"
@@ -68,6 +73,10 @@ jobs:
           )
           with urllib.request.urlopen(req, timeout=20) as resp:
               rel = json.loads(resp.read().decode("utf-8"))
+          if rel.get("draft") or rel.get("prerelease") or not re.fullmatch(
+                  r"v?[0-9]+\.[0-9]+\.[0-9]+", rel.get("tag_name") or ""):
+              print(f"{rel.get('tag_name') or 'untagged'} is not a release for everyone; skipping.")
+              sys.exit(0)
 
           tag_name = rel.get("tag_name") or tag or "release"
           title = (rel.get("name") or f"Halo 3 Reloaded {tag_name}").strip()

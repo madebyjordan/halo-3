@@ -286,6 +286,10 @@ for (const signal of ['SIGTERM', 'SIGINT'])
             clearTimeout(careersTimer);
             writeCareersFile();
         }
+        if (betaUseTimer) {
+            clearTimeout(betaUseTimer);
+            writeBetaUseFile();
+        }
         process.exit(0);
     });
 
@@ -1929,6 +1933,305 @@ function routeAchievements(req, body) {
     return [200, { count: Object.keys(earned).length }];
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Beta builds: unreleased builds of the game for invited players only. The Windows launcher asks for them
+// (port/packaging/update-windows.ps1); the game itself never does, and a launcher without a code never calls these.
+//
+// A player is invited with an access code, made with deploy/beta.js. A code names the build lines ("channels") it
+// opens, and belongs to the first account that uses it: the launcher sends the player's own sign-in token (the one
+// the game keeps on their PC), so a code that is passed on does not work for anyone else.
+//
+// The builds are the releases of a private GitHub repository, tagged vX.Y.Z-<channel>.<N>. This server reads that
+// repository with a token of its own and, for a player whose code is good, hands out GitHub's own short-lived link
+// to a file (about five minutes to start the download). The file itself goes from GitHub to the player and never
+// through this server.
+//
+//   POST /beta/v1/redeem   {"code":"..."}            -> {"gamertag","channels":[{"id","name"}]}
+//   GET  /beta/v1/release?channel=<id>               -> {"channel":{"id","name"},"release":null | {"tag_name","body",
+//                                                        "assets":[{"name","size","path"}]}}
+//   GET  /beta/v1/asset?channel=<id>&id=<asset id>   -> {"url","name","size"}
+// Every one takes "Authorization: Bearer <account token>"; the two GETs take the code in "X-Halo3-Beta-Code".
+// A refusal is a 401, 403, 429 or 503 with {"error","detail"}; the detail is shown to the player as it is.
+//
+// Files in DATA_DIR:
+//   beta.json          the build lines and the codes. Only deploy/beta.js writes it; it is read again when it changes.
+//   beta-use.json      which account each code belongs to and when it was last used. Only this server writes it.
+//   beta-log.ndjson    one line for everything that happened to a code
+//   beta-github.token  the token that reads the private repository (or BETA_GITHUB_TOKEN)
+// Environment: BETA_REPO (default below; beta.json's "repo" wins), BETA_GITHUB_API (a stand-in for GitHub, for tests).
+const BETA_FILE = path.join(DATA_DIR, 'beta.json');
+const BETA_USE_FILE = path.join(DATA_DIR, 'beta-use.json');
+const BETA_LOG_FILE = path.join(DATA_DIR, 'beta-log.ndjson');
+const BETA_TOKEN_FILE = path.join(DATA_DIR, 'beta-github.token');
+const BETA_REPO = process.env.BETA_REPO || 'madebyjordan/halo-3-reloaded-beta';
+const BETA_GITHUB_API = (process.env.BETA_GITHUB_API || 'https://api.github.com').replace(/\/+$/, '');
+const BETA_LIST_MS = 60000; // how long the list of builds is trusted before GitHub is asked again
+const BETA_GUESSES = 10; // wrong codes one address or one account may try in an hour
+const BETA_TAG = /^v(\d{1,4})\.(\d{1,4})\.(\d{1,4})-([a-z][a-z0-9]{0,15})\.(\d{1,5})$/;
+const BETA_CHANNEL = /^[a-z][a-z0-9]{0,15}$/;
+const BETA_ASSET_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+
+let betaAdminCache = { stamp: '', data: { repo: BETA_REPO, channels: {}, codes: {} } };
+function betaAdmin() {
+    let st;
+    try {
+        st = fs.statSync(BETA_FILE);
+    } catch {
+        return { repo: BETA_REPO, channels: {}, codes: {} };
+    }
+    const stamp = `${st.mtimeMs}:${st.size}`;
+    if (stamp !== betaAdminCache.stamp) {
+        let data = { repo: BETA_REPO, channels: {}, codes: {} };
+        try {
+            const raw = JSON.parse(fs.readFileSync(BETA_FILE, 'utf8'));
+            if (raw && typeof raw === 'object') {
+                if (/^[\w.-]{1,64}\/[\w.-]{1,64}$/.test(String(raw.repo || '')))
+                    data.repo = raw.repo;
+                if (raw.channels && typeof raw.channels === 'object')
+                    data.channels = raw.channels;
+                if (raw.codes && typeof raw.codes === 'object')
+                    data.codes = raw.codes;
+            }
+        } catch (e) {
+            log('beta: beta.json could not be read:', e.message); // nobody gets in until it is mended
+        }
+        betaAdminCache = { stamp, data };
+    }
+    return betaAdminCache.data;
+}
+
+const betaUse = new Map(); // code -> { xuid, gamertag, firstUsed, lastUsed, launcher, tag, downloads }
+try {
+    for (const [code, use] of Object.entries(JSON.parse(fs.readFileSync(BETA_USE_FILE, 'utf8'))))
+        betaUse.set(code, use);
+} catch (e) {
+    if (e.code !== 'ENOENT')
+        throw e;
+}
+let betaUseTimer = null;
+function writeBetaUseFile() {
+    betaUseTimer = null;
+    const tmp = BETA_USE_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(Object.fromEntries(betaUse), null, 1), { mode: 0o600 });
+    fs.renameSync(tmp, BETA_USE_FILE);
+}
+function saveBetaUse() {
+    if (!betaUseTimer)
+        betaUseTimer = setTimeout(writeBetaUseFile, 200);
+}
+
+function betaLog(event, fields) {
+    const line = JSON.stringify({ at: new Date().toISOString(), event, ...fields }) + '\n';
+    try {
+        if (fs.existsSync(BETA_LOG_FILE) && fs.statSync(BETA_LOG_FILE).size > 1048576)
+            fs.renameSync(BETA_LOG_FILE, BETA_LOG_FILE + '.1');
+        fs.appendFileSync(BETA_LOG_FILE, line, { mode: 0o600 });
+    } catch (e) {
+        log('beta: log not written:', e.message);
+    }
+    log('beta', event, JSON.stringify(fields));
+}
+
+// A code as it is kept: capitals and digits only, so it can be typed with or without its dashes.
+const betaCode = (text) => String(text || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32);
+
+const betaWrong = new Map(); // address or xuid -> times of wrong codes
+function betaGuessing(key, add) {
+    const list = (betaWrong.get(key) || []).filter((t) => now() - t < 3600000);
+    if (add)
+        list.push(now());
+    if (list.length)
+        betaWrong.set(key, list);
+    else
+        betaWrong.delete(key);
+    return list.length;
+}
+
+// The channels a code opens now: [{ id, name }].
+function betaChannels(admin, entry) {
+    return (Array.isArray(entry.channels) ? entry.channels : [])
+        .filter((id) => BETA_CHANNEL.test(String(id)) && admin.channels[id] && !admin.channels[id].closed)
+        .map((id) => ({ id, name: String(admin.channels[id].name || id).slice(0, 24) }));
+}
+
+// The account and the code of a request, or a refusal. The first account to use a code keeps it.
+function betaAccess(req, rawCode) {
+    // Not authAccount: that notes which game an account plays with, and a launcher is not a game.
+    const bearer = /^Bearer (\S+)$/.exec(req.headers.authorization || '');
+    const account = bearer && byToken.get(sha256(bearer[1]));
+    if (!account)
+        throw new HttpError(401, 'unauthorized', 'Play Halo 3 Online once with this gamertag, then enter the code again.');
+    const code = betaCode(rawCode);
+    const admin = betaAdmin();
+    const entry = code.length >= 6 && Object.prototype.hasOwnProperty.call(admin.codes, code) ? admin.codes[code] : null;
+    // Guessing is slowed down, but never the player whose code it already is (somebody else on their
+    // network may be the one guessing).
+    const theirs = entry && betaUse.has(code) && betaUse.get(code).xuid === account.xuid;
+    if (!theirs && (betaGuessing(req.clientIp, false) >= BETA_GUESSES || betaGuessing(account.xuid, false) >= BETA_GUESSES))
+        throw new HttpError(429, 'slow_down', 'Too many wrong codes. Wait an hour and try again.');
+    if (!entry) {
+        betaGuessing(req.clientIp, true);
+        betaGuessing(account.xuid, true);
+        betaLog('wrong code', { gamertag: account.gamertag, xuid: account.xuid });
+        throw new HttpError(403, 'code_unknown', "That code isn't right. Check it and try again.");
+    }
+    const who = { code, for: entry.for || '', gamertag: account.gamertag, xuid: account.xuid };
+    if (entry.revoked) {
+        betaLog('refused: switched off', who);
+        throw new HttpError(403, 'code_revoked', 'This access code has been switched off.');
+    }
+    let use = betaUse.get(code);
+    if (use && entry.reset && !(use.firstUsed > entry.reset))
+        use = undefined; // unlocked since: whoever uses it next keeps it
+    if (use && use.xuid !== account.xuid) {
+        betaLog('refused: belongs to another player', { ...who, owner: use.gamertag });
+        throw new HttpError(403, 'code_taken', 'This access code belongs to another player. Ask for one of your own.');
+    }
+    if (!use) {
+        use = { xuid: account.xuid, gamertag: account.gamertag, firstUsed: now(), downloads: 0 };
+        betaUse.set(code, use);
+        betaLog('first use', who);
+    }
+    use.gamertag = account.gamertag;
+    use.lastUsed = now();
+    const launcher = String(req.headers['x-halo3-launcher'] || '').trim();
+    if (/^[0-9A-Za-z_.+-]{1,40}$/.test(launcher))
+        use.launcher = launcher; // the build this player's launcher is on
+    saveBetaUse();
+    return { account, code, entry, use, admin, who };
+}
+
+function betaToken() {
+    if (process.env.BETA_GITHUB_TOKEN)
+        return process.env.BETA_GITHUB_TOKEN.trim();
+    try {
+        return fs.readFileSync(BETA_TOKEN_FILE, 'utf8').trim();
+    } catch {
+        return '';
+    }
+}
+
+async function betaGitHub(pathAndQuery, accept) {
+    const token = betaToken();
+    if (!token)
+        throw new HttpError(503, 'unavailable', 'Beta builds are not set up on this server yet.');
+    const control = new AbortController();
+    const timer = setTimeout(() => control.abort(), 8000);
+    try {
+        return await fetch(BETA_GITHUB_API + pathAndQuery, {
+            headers: { Authorization: 'Bearer ' + token, Accept: accept, 'User-Agent': 'halo3-online-server',
+                'X-GitHub-Api-Version': '2022-11-28' },
+            redirect: 'manual', signal: control.signal,
+        });
+    } catch (e) {
+        log('beta: GitHub did not answer:', e.message);
+        throw new HttpError(503, 'unavailable', 'The beta builds could not be reached. Try again in a minute.');
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+// The newest build of every channel: channel id -> { tag_name, name, body, published_at, assets: [{ id, name, size }] }.
+// Kept a minute; when GitHub does not answer, the last list is used for up to an hour.
+let betaList = { repo: '', at: 0, builds: new Map() };
+async function betaBuilds(repo, fresh) {
+    if (betaList.repo === repo && !fresh && now() - betaList.at < BETA_LIST_MS)
+        return betaList.builds;
+    let res;
+    try {
+        res = await betaGitHub(`/repos/${repo}/releases?per_page=100`, 'application/vnd.github+json');
+        if (res.status !== 200) {
+            log('beta: GitHub answered', res.status, 'to the list of builds');
+            throw new HttpError(503, 'unavailable', 'The beta builds could not be reached. Try again in a minute.');
+        }
+    } catch (e) {
+        if (betaList.repo === repo && now() - betaList.at < 3600000)
+            return betaList.builds;
+        throw e;
+    }
+    const builds = new Map();
+    const order = new Map();
+    for (const r of await res.json()) {
+        const m = !r.draft && BETA_TAG.exec(String(r.tag_name || ''));
+        if (!m)
+            continue;
+        // version first, then the build number within it
+        const key = [+m[1], +m[2], +m[3], +m[5]];
+        const best = order.get(m[4]);
+        const differs = best ? key.findIndex((n, i) => n !== best[i]) : 0;
+        if (best && (differs < 0 || key[differs] < best[differs]))
+            continue;
+        order.set(m[4], key);
+        builds.set(m[4], {
+            tag_name: r.tag_name, name: String(r.name || ''), body: String(r.body || ''), published_at: r.published_at || '',
+            assets: (Array.isArray(r.assets) ? r.assets : [])
+                .filter((a) => a && a.state !== 'new' && BETA_ASSET_NAME.test(String(a.name)) && Number.isInteger(a.id))
+                .map((a) => ({ id: a.id, name: a.name, size: +a.size || 0 })),
+        });
+    }
+    betaList = { repo, at: now(), builds };
+    return builds;
+}
+
+async function routeBeta(req, m, p, url, body) {
+    if (m === 'POST' && p === '/beta/v1/redeem') {
+        const { account, entry, admin, who } = betaAccess(req, body.code);
+        const channels = betaChannels(admin, entry);
+        if (!channels.length) {
+            betaLog('refused: beta finished', who);
+            throw new HttpError(403, 'beta_closed', 'The beta this code was for has finished.');
+        }
+        betaLog('code checked', { ...who, channels: channels.map((c) => c.id) });
+        return [200, { gamertag: account.gamertag, channels }];
+    }
+    if (m === 'GET' && (p === '/beta/v1/release' || p === '/beta/v1/asset')) {
+        const { entry, use, admin, who } = betaAccess(req, req.headers['x-halo3-beta-code']);
+        const channel = betaChannels(admin, entry).find((c) => c.id === url.searchParams.get('channel'));
+        if (!channel) {
+            betaLog('refused: beta finished', { ...who, channel: String(url.searchParams.get('channel') || '').slice(0, 16) });
+            throw new HttpError(403, 'beta_closed', 'This beta has finished.');
+        }
+        let build = (await betaBuilds(admin.repo, false)).get(channel.id);
+        if (p === '/beta/v1/release') {
+            if (build && use.tag !== build.tag_name) {
+                use.tag = build.tag_name; // the newest build this player has been told of
+                saveBetaUse();
+            }
+            return [200, {
+                channel,
+                release: build ? {
+                    tag_name: build.tag_name, name: build.name, body: build.body, published_at: build.published_at,
+                    assets: build.assets.map((a) => ({ name: a.name, size: a.size,
+                        path: `/beta/v1/asset?channel=${channel.id}&id=${a.id}` })),
+                } : null,
+            }];
+        }
+        // Only a file of the channel's newest build is handed out: a code never reaches another channel's files.
+        const id = +url.searchParams.get('id');
+        let asset = build && build.assets.find((a) => a.id === id);
+        if (!asset) {
+            build = (await betaBuilds(admin.repo, true)).get(channel.id);
+            asset = build && build.assets.find((a) => a.id === id);
+        }
+        if (!asset)
+            throw new HttpError(403, 'gone', 'That build has been replaced by a newer one. Check for an update again.');
+        const res = await betaGitHub(`/repos/${admin.repo}/releases/assets/${asset.id}`, 'application/octet-stream');
+        const link = res.headers.get('location') || '';
+        const allowed = BETA_GITHUB_API.startsWith('http://') ? /^https?:\/\//i : /^https:\/\//i;
+        if (res.status !== 302 || !allowed.test(link)) {
+            log('beta: GitHub answered', res.status, 'to a request for', asset.name);
+            throw new HttpError(503, 'unavailable', 'The beta build could not be fetched. Try again in a minute.');
+        }
+        if (!/\.sha256$/.test(asset.name)) {
+            use.downloads = (use.downloads || 0) + 1;
+            saveBetaUse();
+            betaLog('download', { ...who, channel: channel.id, tag: build.tag_name, file: asset.name });
+        }
+        return [200, { url: link, name: asset.name, size: asset.size }];
+    }
+    throw new HttpError(404, 'not_found', 'No such route.');
+}
+
 function routeWeb(p, url) {
     if (p === '/web/v1/players') {
         // gamertag search: names that start with the text first, then names that contain it
@@ -2082,6 +2385,8 @@ async function handleApi(req, res, raw) {
     const im = /^\/xlive\/v1\/invites\/(send|ack)$/.exec(p);
     if (im && m === 'POST')
         return routeInvites(req, im[1], body);
+    if (p.startsWith('/beta/v1/'))
+        return routeBeta(req, m, p, url, body);
     throw new HttpError(404, 'not_found', 'No such route.');
 }
 
