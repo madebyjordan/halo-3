@@ -3,20 +3,20 @@
 #include "phys/phys_dynamics.h"
 #include "physics/havok_halo_external.h"
 #include "phys/phys_constraint.h"
-// @address 0x64e008 ?destroy_loaded_constraint@@YAXPAX@Z
-// @address 0x64e020 ?on_entity_added@phys_constraint@@UAAXPAVphys_entity@@@Z
-// @address 0x64e028 ?on_entity_deleted@phys_constraint@@UAAXPAVphys_entity@@@Z
-// @address 0x64e030 ?on_entity_removed@phys_constraint@@UAAXPAVphys_entity@@@Z
-// @address 0x64e058 ??1phys_constraint@@UAA@XZ
-// @address 0x64e128 ?fixup_loaded_constraint@@YAXPAX@Z
-// @address 0x64e148 ?get_constraint_vtable@@YAPBXXZ
-// @address 0x64e158 ??0phys_constraint@@QAA@PAVphys_entity@@0PAVphys_constraint_data@@W4constraint_priority@0@@Z
-// @address 0x64e1f8 ??0phys_constraint@@IAA@W4constraint_priority@0@@Z
-// @address 0x64e230 ?set_constraint_priority@phys_constraint@@QAAXW4constraint_priority@1@@Z
-// @address 0x64e250 ?get_island@phys_constraint@@QAAPAVphys_island@@XZ
-// @address 0x64e270 ?clone@phys_constraint@@QBAPAV1@PAVphys_entity@@0@Z
-// @address 0x64e2c8 ?bind_nulls_to_fixed_body@phys_constraint@@QAAXXZ
-// @address 0x64e338 ??_Gphys_constraint@@UAAPAXI@Z
+// @address 0x664208 ?destroy_loaded_constraint@@YAXPAX@Z
+// @address 0x664220 ?on_entity_added@phys_constraint@@UAAXPAVphys_entity@@@Z
+// @address 0x664228 ?on_entity_deleted@phys_constraint@@UAAXPAVphys_entity@@@Z
+// @address 0x664230 ?on_entity_removed@phys_constraint@@UAAXPAVphys_entity@@@Z
+// @address 0x664258 ??1phys_constraint@@UAA@XZ
+// @address 0x6654e0 ?fixup_loaded_constraint@@YAXPAX@Z
+// @address 0x665500 ?get_constraint_vtable@@YAPBXXZ
+// @address 0x664358 ??0phys_constraint@@QAA@PAVphys_entity@@0PAVphys_constraint_data@@W4constraint_priority@0@@Z
+// @address 0x6643f8 ??0phys_constraint@@IAA@W4constraint_priority@0@@Z
+// @address 0x664430 ?set_constraint_priority@phys_constraint@@QAAXW4constraint_priority@1@@Z
+// @address 0x664450 ?get_island@phys_constraint@@QAAPAVphys_island@@XZ
+// @address 0x664470 ?clone@phys_constraint@@QBAPAV1@PAVphys_entity@@0@Z
+// @address 0x6644c8 ?bind_nulls_to_fixed_body@phys_constraint@@QAAXXZ
+// @address 0x664538 ??_Gphys_constraint@@UAAPAXI@Z
 class phys_constraint_modifier;
 #include "phys/phys_world_op_util.h"
 #include "phys/phys_constraint_owner.h"

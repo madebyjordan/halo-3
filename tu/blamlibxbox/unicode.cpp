@@ -1,11 +1,11 @@
 // blamlibxbox/unicode.obj: from the records 0x8a3c0 0x189a68 0x189b28 0x191970 0x191a28 0x1ab008 0x1ab068 0x1ab128 0x1ab178 0x1ab1f0 0x1ab328 0x1ab390 0x1ab440 0x1ab5c0 0x1ab630 0x1ac1a8 0x1ac628
 // @flags /TP /O2 /Oc
 #include "cseries/cseries_unicode.h"
-// @address 0x1ab008 ?ustrnzcat@@YAPA_WPA_WPB_WJ@Z
-// @address 0x1ab068 ?ustrnupr@@YAPA_WPA_WJ@Z
-// @address 0x8a3c0 ?ustrnzcpy@@YAPA_WPA_WPB_WJ@Z
-// @address 0x187780 _vsnwprintf_s
-// @address 0x80608 GetTickCount
+// @address 0x1bafe8 ?ustrnzcat@@YAPA_WPA_WPB_WJ@Z
+// @address 0x1bb048 ?ustrnupr@@YAPA_WPA_WJ@Z
+// @address 0x9a3c0 ?ustrnzcpy@@YAPA_WPA_WPB_WJ@Z
+// @address 0x1975a8 _vsnwprintf_s
+// @address 0x90608 GetTickCount
 
 #include <stdarg.h>
 #include <string.h>
@@ -18,7 +18,7 @@
 #include "text/escape_table_types.h"
 #include "text/unicode_tables.h"
 #include "text/draw_string.h"
-// @address 0x330b8 k_unicode_escape_table
+// @address 0x336b8 k_unicode_escape_table
 #if !defined(_XBOX) || defined(__clang__)
 const s_escape_table k_unicode_escape_table[10] = {
     { '|', 0x007C, 0, 0 },
@@ -33,8 +33,8 @@ const s_escape_table k_unicode_escape_table[10] = {
     { 0xFFFF, 0xFFFFFFFF, 0, 0 },
 };
 #endif
-// @rdata 0x8203b548..0x8203b578
-// @address 0x3b548 k_unicode_line_break_ranges
+// @rdata 0x8203bb48..0x8203bb78
+// @address 0x3bb48 k_unicode_line_break_ranges
 const s_utf32_range k_unicode_line_break_ranges[12] = {
     { 0x0009, 0x000D },
     { 0x0020, 0x0020 },
@@ -109,7 +109,7 @@ wchar_t *ustrnupr(wchar_t *text, long count)
     return text;
 }
 
-// @address 0x1ab128 usnprintf
+// @address 0x1bb108 usnprintf
 int usnprintf(wchar_t *buffer, int count, const wchar_t *format, ...)
 {
     va_list args;
@@ -117,7 +117,7 @@ int usnprintf(wchar_t *buffer, int count, const wchar_t *format, ...)
     return _vsnwprintf_s(buffer, count, _TRUNCATE, format, args);
 }
 
-// @address 0x1ab178 ?usnzprintf@@YAHPA_WJPB_WZZ
+// @address 0x1bb158 ?usnzprintf@@YAHPA_WJPB_WZZ
 int usnzprintf(wchar_t *buffer, long size, const wchar_t *format, ...)
 {
     va_list args;
@@ -149,7 +149,7 @@ static __forceinline int utf8_lead_byte(unsigned int character, unsigned int *le
     return 0;
 }
 
-// @address 0x1ab1f0 wchar_string_to_utf8_string
+// @address 0x1bb1d0 wchar_string_to_utf8_string
 extern "C" void wchar_string_to_utf8_string(const unsigned short *source, unsigned char *destination, int size, int unused)
 {
     int length = 0;
@@ -174,12 +174,12 @@ extern "C" void wchar_string_to_utf8_string(const unsigned short *source, unsign
     }
 }
 
-// @address 0x1ab328 ?utf32_in_list@@YA_NUutf32@@PBUs_utf32_range@@J@Z
+// @address 0x1bb308 ?utf32_in_list@@YA_NUutf32@@PBUs_utf32_range@@J@Z
 bool utf32_in_list(utf32 character, const s_utf32_range *ranges, long count)
 {
-    // match: 0x1ab328: value range assumption guides branch lowering
+    // match: 0x1bb308: value range assumption guides branch lowering
     __assume(ranges == k_unicode_line_break_ranges);
-    // match: 0x1ab328: value range assumption guides branch lowering
+    // match: 0x1bb308: value range assumption guides branch lowering
     __assume(count == 12);
     unsigned short value = (unsigned short)character.character;
     bool result = false;
@@ -203,7 +203,7 @@ bool utf32_in_list(utf32 character, const s_utf32_range *ranges, long count)
 /* Converts a UTF-8 string to UTF-16 in a sized buffer, always terminating it; the last argument is unused. */
 struct utf8;
 
-// @address 0x1ab440 ?utf8_string_to_wchar_string@@YAXPBUutf8@@PA_WJPAJ@Z
+// @address 0x1bb420 ?utf8_string_to_wchar_string@@YAXPBUutf8@@PA_WJPAJ@Z
 void utf8_string_to_wchar_string(const utf8 *source_utf8, wchar_t *destination_wchar, long count, long *unused)
 {
   const unsigned char *source = (const unsigned char *)source_utf8;
@@ -243,7 +243,7 @@ void utf8_string_to_wchar_string(const utf8 *source_utf8, wchar_t *destination_w
     else
       index++;
     total += valid ? length : 1;
-    // match: 0x1ab440: value range assumption guides branch lowering
+    // match: 0x1bb420: value range assumption guides branch lowering
     __assume(total >= 0);
     if (valid && written < count) {
       if (code <= (unsigned long)-1)
@@ -260,7 +260,7 @@ void utf8_string_to_wchar_string(const utf8 *source_utf8, wchar_t *destination_w
 }
 
 
-// @address 0x1ab5c0 utf32_is_east_asian_character
+// @address 0x1bb5a0 utf32_is_east_asian_character
 unsigned char utf32_is_east_asian_character(int c)
 {
     int v;
@@ -272,7 +272,7 @@ unsigned char utf32_is_east_asian_character(int c)
 }
 
 
-// @address 0x1ab630 utf32_is_non_beginning_character
+// @address 0x1bb610 utf32_is_non_beginning_character
 bool utf32_is_non_beginning_character(unsigned int character_code)
 {
     bool result = false;
@@ -363,7 +363,7 @@ bool utf32_is_non_beginning_character(unsigned int character_code)
 }
 
 
-// @address 0x1ac1a8 utf32_is_non_ending_character
+// @address 0x1bc188 utf32_is_non_ending_character
 bool utf32_is_non_ending_character(unsigned int codepoint)
 {
     bool result = false;
@@ -399,11 +399,11 @@ bool utf32_is_non_ending_character(unsigned int codepoint)
     return result;
 }
 
-// @address 0x119a3e8 g_unicode_next_escape_warning_time
+// @address 0x11bcb7c g_unicode_next_escape_warning_time
 extern "C" {
 unsigned int g_unicode_next_escape_warning_time;
 }
-// @address 0x1ac628 wchar_escape_character_to_utf32
+// @address 0x1bc608 wchar_escape_character_to_utf32
 unsigned int wchar_escape_character_to_utf32(unsigned short c, const s_escape_table *table, bool *found,
     t_unicode_char_sequence_parser *out_ascii_parser, t_unicode_sequence_parser *out_wchar_parser)
 {
@@ -433,7 +433,7 @@ unsigned int wchar_escape_character_to_utf32(unsigned short c, const s_escape_ta
     return unicode;
 }
 
-// @address 0x189b28 ?wchar_string_to_utf32_characters@@YA?AUutf32@@PB_WPBUs_escape_table@@PAPB_WPAJPAU1@J3@Z
+// @address 0x199950 ?wchar_string_to_utf32_characters@@YA?AUutf32@@PB_WPBUs_escape_table@@PAPB_WPAJPAU1@J3@Z
 utf32 wchar_string_to_utf32_characters(
     const wchar_t *string, const s_escape_table *table, const wchar_t **end, long *consumed, utf32 *out, long max, long *length)
 {
@@ -457,7 +457,7 @@ utf32 wchar_string_to_utf32_characters(
     return *out;
 }
 
-// @address 0x191a28 ?ascii_string_to_utf32_characters@@YA?AUutf32@@PBDPBUs_escape_table@@PAPBDPAJPAU1@J3@Z
+// @address 0x1a1708 ?ascii_string_to_utf32_characters@@YA?AUutf32@@PBDPBUs_escape_table@@PAPBDPAJPAU1@J3@Z
 utf32 ascii_string_to_utf32_characters(const char *string, const s_escape_table *table, const char **end, long *consumed, utf32 *out, long max, long *length)
 {
     const char *next = string + 1;
@@ -482,7 +482,7 @@ utf32 ascii_string_to_utf32_characters(const char *string, const s_escape_table 
     return *out;
 }
 
-// @address 0x1ab390 ?utf32_can_line_break@@YA_NUutf32@@0@Z
+// @address 0x1bb370 ?utf32_can_line_break@@YA_NUutf32@@0@Z
 bool utf32_can_line_break(utf32 c1, utf32 c2)
 {
     int first_character_code = c1.character;
@@ -528,11 +528,11 @@ void string_to_utf32_string(const t_character *string, const s_escape_table *esc
     *characters_consumed = consumed;
 }
 
-// @address 0x189a68 ?wchar_string_to_utf32_string@@YAXPB_WPBUs_escape_table@@PAUutf32@@JPAJ@Z
+// @address 0x199890 ?wchar_string_to_utf32_string@@YAXPB_WPBUs_escape_table@@PAUutf32@@JPAJ@Z
 void wchar_string_to_utf32_string(
     const wchar_t *string, const s_escape_table *escape_table, utf32 *destination, long destination_count, long *characters_consumed)
 {
-    // match: 0x189a68: value range assumption guides branch lowering
+    // match: 0x199890: value range assumption guides branch lowering
     __assume(escape_table == k_unicode_escape_table);
     long consumed;
     string_to_utf32_string<wchar_t, 8>(string, escape_table, destination, wchar_string_to_utf32_characters, destination_count, &consumed);
@@ -540,12 +540,12 @@ void wchar_string_to_utf32_string(
         *characters_consumed = consumed;
 }
 
-// @address 0x191970 ?ascii_string_to_utf32_string@@YAXPBDPBUs_escape_table@@PAUutf32@@JPAJ@Z
+// @address 0x1a1650 ?ascii_string_to_utf32_string@@YAXPBDPBUs_escape_table@@PAUutf32@@JPAJ@Z
 void ascii_string_to_utf32_string(const char *string, const s_escape_table *escape_table, utf32 *destination, long destination_count, long *characters_consumed)
 {
-    // match: 0x191970: value range assumption guides branch lowering
+    // match: 0x1a1650: value range assumption guides branch lowering
     __assume(escape_table == k_unicode_escape_table);
-    // match: 0x191970: value range assumption guides branch lowering
+    // match: 0x1a1650: value range assumption guides branch lowering
     __assume(destination_count == 256);
     long consumed;
     string_to_utf32_string<char, 8>(string, escape_table, destination, ascii_string_to_utf32_characters, destination_count, &consumed);

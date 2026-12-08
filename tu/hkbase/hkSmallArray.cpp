@@ -1,7 +1,7 @@
 // hkbase/hkSmallArray.obj: from the records 0x6ffff8 0x700088
 // @flags /TP /O2 /Oc
-// @address 0x6ffff8 ?reserve_array_storage@phys_small_array_util@@YAXPAXHH@Z
-// @address 0x700088 ?grow_array_storage@phys_small_array_util@@YAXPAXH@Z
+// @address 0x7161c0 ?reserve_array_storage@phys_small_array_util@@YAXPAXHH@Z
+// @address 0x716250 ?grow_array_storage@phys_small_array_util@@YAXPAXH@Z
 #include "cseries/crt_xdk.h"
 #include "phys/phys_base.h"
 

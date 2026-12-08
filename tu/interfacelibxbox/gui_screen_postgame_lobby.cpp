@@ -59,15 +59,15 @@ static bool parse_xml_hopper_name(void *context, wchar_t *buffer, long count);
 static bool parse_xml_hopper_population(void *context, wchar_t *buffer, long count);
 static bool parse_xml_party_leader(void *context, wchar_t *buffer, long count);
 enum e_user_interface_sound_effect;
-// @address 0x4cb9a0 ?initialize@c_gui_screen_postgame_lobby@@UAAXXZ
-// @address 0x4cbb18 ?post_initialize@c_gui_screen_postgame_lobby@@UAAXXZ
-// @address 0x4cbf70 gui_screen_postgame_lobby_has_leader_rematch_request
-// @address 0x4cbff0 ?update_timer@c_gui_screen_postgame_lobby@@AAAXKGPAUs_hopper_information@@PAUs_life_cycle_matchmaking_progress@@@Z
-// @address 0x4cc260 ?handle_dialog_result@c_gui_screen_postgame_lobby@@UAA_NPBVc_dialog_result_message@@@Z
-// @address 0x4cc598 ?handle_list_item_chosen@c_gui_screen_postgame_lobby@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
-// @address 0x4cc6e0 ?parse_xml_hopper_name@@YA_NPAXPA_WJ@Z
-// @address 0x4cc770 ?parse_xml_hopper_population@@YA_NPAXPA_WJ@Z
-// @address 0x4cc880 gui_screen_postgame_lobby_get_session_value_text
+// @address 0x4e3b88 ?initialize@c_gui_screen_postgame_lobby@@UAAXXZ
+// @address 0x4e3d00 ?post_initialize@c_gui_screen_postgame_lobby@@UAAXXZ
+// @address 0x4e40c8 gui_screen_postgame_lobby_has_leader_rematch_request
+// @address 0x4e4148 ?update_timer@c_gui_screen_postgame_lobby@@AAAXKGPAUs_hopper_information@@PAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x4e43b8 ?handle_dialog_result@c_gui_screen_postgame_lobby@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4e46f0 ?handle_list_item_chosen@c_gui_screen_postgame_lobby@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4e4838 ?parse_xml_hopper_name@@YA_NPAXPA_WJ@Z
+// @address 0x4e48c8 ?parse_xml_hopper_population@@YA_NPAXPA_WJ@Z
+// @address 0x4e49d8 gui_screen_postgame_lobby_get_session_value_text
 
 static __forceinline wchar_t *gui_screen_postgame_lobby_ustrncpy(wchar_t *dest,const wchar_t *source,long count) {
  for(long index=0;index<=count;index++) { if(!(dest[index]=*source)) break; ++source; }
@@ -75,7 +75,7 @@ static __forceinline wchar_t *gui_screen_postgame_lobby_ustrncpy(wchar_t *dest,c
 }
 
 
-// @address 0x7c341c g_lobby_location_manager
+// @address 0x7e3e7c g_lobby_location_manager
 class c_gui_screen_postgame_lobby;
 template<typename t_blf_type> class c_http_blf_simple_downloader;
 struct s_dynamic_matchmaking_hopper_statistics;
@@ -109,7 +109,7 @@ void c_gui_screen_postgame_lobby::post_initialize()
  g_lobby_location_manager.set_show_postgame_stats_upon_lobby_entrance(false);
 }
 
-// @address 0x4cbb48 ?create_list_widget@c_gui_screen_postgame_lobby@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
+// @address 0x4f2878 ?create_list_widget@c_gui_screen_postgame_lobby@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
 c_gui_list_widget *c_gui_screen_postgame_lobby::create_list_widget(const s_list_widget_block *definition)
 {
     if (definition->definition.core.name == _postgame_lobby_string_roster) {
@@ -124,13 +124,13 @@ c_gui_list_widget *c_gui_screen_postgame_lobby::create_list_widget(const s_list_
     return 0;
 }
 
-// @address 0x499198 ?get_render_data_size@c_gui_screen_postgame_lobby@@MAA?AW4e_render_data_size@@XZ
+// @address 0x4b0488 ?get_render_data_size@c_gui_screen_postgame_lobby@@MAA?AW4e_render_data_size@@XZ
 e_render_data_size c_gui_screen_postgame_lobby::get_render_data_size()
 {
     return k_render_data_size_large;
 }
 
-// @address 0x4da478 ?initialize_datasource@c_gui_screen_postgame_lobby@@UAAXXZ
+// @address 0x4f4778 ?initialize_datasource@c_gui_screen_postgame_lobby@@UAAXXZ
 void c_gui_screen_postgame_lobby::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -146,7 +146,7 @@ void c_gui_screen_postgame_lobby::initialize_datasource()
     }
 }
 
-// @address 0x4cbbd8 ?update@c_gui_screen_postgame_lobby@@UAAXK@Z
+// @address 0x4e3d30 ?update@c_gui_screen_postgame_lobby@@UAAXK@Z
 void c_gui_screen_postgame_lobby::update(unsigned long current_milliseconds)
 {
  c_gui_widget *party_list = this->get_child_widget(_gui_list_widget, _postgame_lobby_string_roster);
@@ -240,7 +240,7 @@ static __forceinline bool gui_screen_postgame_lobby_widget_handle_dialog_result(
  return result;
 }
 
-// @address 0x4cc260 ?handle_dialog_result@c_gui_screen_postgame_lobby@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4e43b8 ?handle_dialog_result@c_gui_screen_postgame_lobby@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_gui_screen_postgame_lobby::handle_dialog_result(const c_dialog_result_message *message) {
  bool handled=false;
  switch(message->get_dialog_name()) {
@@ -286,7 +286,7 @@ static bool parse_xml_hopper_population(void *context, wchar_t *buffer, long cou
  return true;
 }
 
-// @address 0x4cc818 ?parse_xml_party_leader@@YA_NPAXPA_WJ@Z
+// @address 0x4e4970 ?parse_xml_party_leader@@YA_NPAXPA_WJ@Z
 static bool parse_xml_party_leader(void *context, wchar_t *buffer, long count)
 {
  bool success = false;
@@ -327,7 +327,7 @@ bool gui_screen_postgame_lobby_get_session_value_text(void *context, wchar_t *bu
  return result;
 }
 
-// @address 0x4cbe70 ?update_status@c_gui_screen_postgame_lobby@@AAAXGPAUs_hopper_information@@PAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x4e3fc8 ?update_status@c_gui_screen_postgame_lobby@@AAAXGPAUs_hopper_information@@PAUs_life_cycle_matchmaking_progress@@@Z
 void c_gui_screen_postgame_lobby::update_status(unsigned short hopper_id, s_hopper_information *hopper, s_life_cycle_matchmaking_progress *progress)
 {
  bool local_peer_is_leader = ::network_life_cycle_squad_local_peer_is_leader();
@@ -425,7 +425,7 @@ bool gui_screen_postgame_lobby_has_leader_rematch_request(s_life_cycle_matchmaki
 
 
 
-// @address 0x4cc598 ?handle_list_item_chosen@c_gui_screen_postgame_lobby@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4e46f0 ?handle_list_item_chosen@c_gui_screen_postgame_lobby@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_postgame_lobby::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *list_item, c_gui_data *data)
 {
@@ -462,7 +462,7 @@ bool c_gui_screen_postgame_lobby::handle_list_item_chosen(
 
 class c_game_results;
 
-// @address 0x4cc310 ?handle_controller_input_message@c_gui_screen_postgame_lobby@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4e4468 ?handle_controller_input_message@c_gui_screen_postgame_lobby@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_postgame_lobby::handle_controller_input_message(const c_controller_input_message *message) {
  bool handled = false;
  if (message->get_event_type() == _event_type_button_press) {

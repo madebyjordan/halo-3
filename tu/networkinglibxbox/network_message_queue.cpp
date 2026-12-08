@@ -13,28 +13,28 @@
 #include "networking/network_memory_types.h"
 #include "networking/messages/network_message_queue.h"
 #include "networking/delivery/network_channel.h"
-// @address 0x4163c0 ?handle_fragment@c_network_message_queue@@AAA_NJ_NJJPBX@Z
-// @address 0x415740 ?write_to_packet@c_network_message_queue@@UAA_NJPAVc_bitstream@@JJ@Z
-// @address 0x415938 ?read_from_packet@c_network_message_queue@@UAA?AW4e_network_read_result@@PAJPAVc_bitstream@@@Z
-// @address 0x416048 ?retrieve_message@c_network_message_queue@@QAA_NPAW4e_network_message_type@@PAJJPAX@Z
-// @address 0x4155c8 ?reset_for_channel_connection@c_network_message_queue@@QAAXXZ
-// @address 0x3eec58 ?decode_message_header@c_network_message_type_collection@@QBA_NPAVc_bitstream@@PAW4e_network_message_type@@PAJ@Z
-// @address 0x183ef0 ?crc_checksum_buffer@@YAKKPBXJ@Z
-// @address 0x2210e8 ?reset@c_bitstream@@QAAXJ@Z
-// @address 0x2212e0 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x3eebb8 ?decode_message@c_network_message_type_collection@@QBA_NPAVc_bitstream@@PAW4e_network_message_type@@PAJPAX@Z
-// @address 0x3eeb48 ?encode_message@c_network_message_type_collection@@QBAXPAVc_bitstream@@W4e_network_message_type@@JPBX@Z
-// @address 0xa2788 ?begin_writing@c_bitstream@@QAAXJJ_N@Z
-// @address 0xa2dc0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
-// @address 0x57ead8 ?allocate@c_rockall_heap@@QAAPAXJ@Z
-// @address 0x57eb80 ?deallocate@c_rockall_heap@@QAAXPAX@Z
-// @address 0x415e18 ?send_message@c_network_message_queue@@QAAXW4e_network_message_type@@JPBX@Z
+// @address 0x42cec8 ?handle_fragment@c_network_message_queue@@AAA_NJ_NJJPBX@Z
+// @address 0x42c248 ?write_to_packet@c_network_message_queue@@UAA_NJPAVc_bitstream@@JJ@Z
+// @address 0x42c440 ?read_from_packet@c_network_message_queue@@UAA?AW4e_network_read_result@@PAJPAVc_bitstream@@@Z
+// @address 0x42cb50 ?retrieve_message@c_network_message_queue@@QAA_NPAW4e_network_message_type@@PAJJPAX@Z
+// @address 0x42c0d0 ?reset_for_channel_connection@c_network_message_queue@@QAAXXZ
+// @address 0x407960 ?decode_message_header@c_network_message_type_collection@@QBA_NPAVc_bitstream@@PAW4e_network_message_type@@PAJ@Z
+// @address 0x193f68 ?crc_checksum_buffer@@YAKKPBXJ@Z
+// @address 0x231c30 ?reset@c_bitstream@@QAAXJ@Z
+// @address 0x231e28 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x4078c0 ?decode_message@c_network_message_type_collection@@QBA_NPAVc_bitstream@@PAW4e_network_message_type@@PAJPAX@Z
+// @address 0x407850 ?encode_message@c_network_message_type_collection@@QBAXPAVc_bitstream@@W4e_network_message_type@@JPBX@Z
+// @address 0xb2568 ?begin_writing@c_bitstream@@QAAXJJ_N@Z
+// @address 0xb2ba0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
+// @address 0x594bc8 ?allocate@c_rockall_heap@@QAAPAXJ@Z
+// @address 0x594c70 ?deallocate@c_rockall_heap@@QAAXPAX@Z
+// @address 0x42c920 ?send_message@c_network_message_queue@@QAAXW4e_network_message_type@@JPBX@Z
 #if defined(_XBOX) && !defined(__clang__)
 #include "networking/network_memory_storage.h"
-// @address 0x80877c network_shared_memory_storage
-// match: 0x415b50: byte storage preserves heap reloads across fragment stores.
+// @address 0x829884 network_shared_memory_storage
+// match: 0x42c658: byte storage preserves heap reloads across fragment stores.
 #define NETWORK_MESSAGE_QUEUE_HEAP (*(c_rockall_heap **)(network_shared_memory_storage + 36))
 #else
 #define NETWORK_MESSAGE_QUEUE_HEAP (network_shared_memory_globals.heap)
@@ -76,13 +76,13 @@ static __forceinline void network_message_queue_begin_writing(c_bitstream *packe
     packet->m_number_of_position_resets = zero;
 }
 
-// @address 0x11cb040 ?g_network_connect_establish_buffer@@3Us_network_message_queue_buffer@@A
+// @address 0x11ed7d8 ?g_network_connect_establish_buffer@@3Us_network_message_queue_buffer@@A
 s_network_message_queue_buffer g_network_connect_establish_buffer;
-// @address 0x11bb038 ?g_network_message_send_buffer@@3Us_network_message_queue_buffer@@A
+// @address 0x11dd7d0 ?g_network_message_send_buffer@@3Us_network_message_queue_buffer@@A
 s_network_message_queue_buffer g_network_message_send_buffer;
-// @address 0x119b030 ?g_network_message_receive_buffer@@3Us_network_message_queue_buffer@@A
+// @address 0x11bd7c8 ?g_network_message_receive_buffer@@3Us_network_message_queue_buffer@@A
 s_network_message_queue_buffer g_network_message_receive_buffer;
-// @address 0x11ab038 ?g_network_message_decode_buffer@@3Us_network_message_queue_buffer@@A
+// @address 0x11cd7d0 ?g_network_message_decode_buffer@@3Us_network_message_queue_buffer@@A
 
 void c_network_message_queue::reset() {
     if (m_initialized) {
@@ -214,7 +214,7 @@ bool c_network_message_queue::has_data_to_transmit(bool *urgent) const {
         *urgent = true;
     return result;
 }
-// @address 0x415b50 ?notify_packet_retired@c_network_message_queue@@UAAXJ_N@Z
+// @address 0x42c658 ?notify_packet_retired@c_network_message_queue@@UAAXJ_N@Z
 void c_network_message_queue::notify_packet_retired(long identifier, bool acknowledged) {
     if (!m_outgoing_window.empty()) {
         c_network_message_queue::s_outgoing_fragment_record *fragment = m_first_outgoing_fragment;
@@ -253,7 +253,7 @@ void c_network_message_queue::notify_packet_retired(long identifier, bool acknow
         m_outgoing_window.close(sequence);
     }
 }
-// @address 0x415d00 network_message_queue_send_connect_establish
+// @address 0x42c808 network_message_queue_send_connect_establish
 void network_message_queue_send_connect_establish(c_network_message_queue *queue, long a, long b, const void *args) {
     if (queue->m_connect_establish_pending) {
         c_network_message_queue::s_outgoing_fragment_record *fragment = queue->m_first_outgoing_fragment;
@@ -335,7 +335,7 @@ void c_network_message_queue::send_message(e_network_message_type network_messag
         }
     }
 }
-// @address 0x416338 network_message_queue_allocate_outgoing_fragment
+// @address 0x42ce40 network_message_queue_allocate_outgoing_fragment
 c_network_message_queue::s_outgoing_fragment_record *network_message_queue_allocate_outgoing_fragment(c_network_message_queue *queue, long size) {
 #ifdef HALO3_64BIT
     long total_size = (long)offsetof(c_network_message_queue::s_outgoing_fragment_record, data) + size;

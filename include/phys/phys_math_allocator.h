@@ -5,7 +5,7 @@
 #include "phys/phys_thread_memory.h"
 
 // hkVector4 array allocator using the math memory class.
-// match: 0x689130 (getMeanAndCovariance): the allocator reaches the thread memory through Havok's own getInstance
+// match: 0x69f450 (getMeanAndCovariance): the allocator reaches the thread memory through Havok's own getInstance
 // body, which names the pointer before dereferencing it; hkThreadMemory::getInstance() here reads the slot directly
 // (kept for hkSimulation 0x6520d8), and that shape swaps two stack slots in the caller.
 __forceinline void *phys_vec4::operator new[](size_t nbytes) {

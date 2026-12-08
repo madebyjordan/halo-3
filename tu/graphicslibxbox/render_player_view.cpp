@@ -1,20 +1,20 @@
-// @address 0x16f100 ?render_decorators@c_structure_renderer@@SAXXZ
-// @address 0x16f0a8 ?rasterizer_set_packed_blend_state@@YAXPAUD3DDevice@@KUblend_state_value@@@Z
-// @address 0x88e354 g_dynamic_render_target_indices
+// @address 0x17f178 ?render_decorators@c_structure_renderer@@SAXXZ
+// @address 0x17f120 ?rasterizer_set_packed_blend_state@@YAXPAUD3DDevice@@KUblend_state_value@@@Z
+// @address 0x8afed0 g_dynamic_render_target_indices
 // graphicslibxbox/render_player_view.obj: from the records 0x147098 0x148240 0x152610 0x1528d0 0x152d40 0x153208 0x153830 0x153ac8 0x153b90 0x153c40 0x162838 0x16ad08 0x16bce0 0x16e730 0x16eb28 0x16edb0 0x170090 0x170730 0x175fb0 0x1764e0 0x177218 0x1787a8 0x1788b0 0x178b68 0x178d90 0x179140 0x1798d0 0x17bd18 0x17be18 0x17c010 0x17c680 0x17f490 0x17f7c8 0x17fdd0 0x17fe30 0x180018 0x180130 0x180eb0 0x44cc78 0x44ccb8 0x44cd20 0x44cdc0 0x44ce98 0x44d0b8 0x44d1f0 0x44d200 0x44d248 0x44d308 0x44d370 0x44d3c8 0x44d4b0 0x44d548 0x44d5e8 0x44d600 0x44f9d8
-// @address 0x73042c g_interface_aspect_ratio_scaling
-// @address 0x81da20 g_rasterizer_last_rectangles
-// @address 0x8c46e4 g_rasterizer_distortion_visible
-// @address 0x8c482e g_render_method_submit_cache_bypass
-// @address 0x8c482f g_render_method_submit_cached_state_enabled
+// @address 0x75042c g_interface_aspect_ratio_scaling
+// @address 0x83f590 g_rasterizer_last_rectangles
+// @address 0x8e6740 g_rasterizer_distortion_visible
+// @address 0x8e688a g_render_method_submit_cache_bypass
+// @address 0x8e688b g_render_method_submit_cached_state_enabled
 // @flags /TP /O2 /Oc
-// @address 0x8c4694 g_rasterizer_device
-// @address 0x81dab8 g_rasterizer_alpha_blend_mode
+// @address 0x8e66f0 g_rasterizer_device
+// @address 0x83f624 g_rasterizer_alpha_blend_mode
 #include "rasterizer/rasterizer_device_state.h"
 #include "game/player_control_globals.h"
 #include "rasterizer/rasterizer_surface_globals.h"
-// @address 0x72cd3a g_rasterizer_using_albedo_sampler
-// @address 0x832a88 g_rasterizer_surface_groups
+// @address 0x74cd3a g_rasterizer_using_albedo_sampler
+// @address 0x8545f0 g_rasterizer_surface_groups
 #include "game/game_engine_waypoint_constants.h"
 #include "camera/observer_globals_types.h"
 #include "camera/saved_film_director_storage.h"
@@ -55,14 +55,14 @@ class c_player_view;
 #include "rasterizer/rasterizer_video_mode_types.h"
 #include "render/render_player_view_observer_flags_types.h"
 #include "render/render_visibility_collection_globals.h"
-// @address 0x153830 ?get_player_render_camera_orientation@c_player_view@@SAXPAUreal_matrix4x3@@@Z
-// @address 0x153b90 render_player_view_compute_pixel_scale
-// @address 0x17fdd0 render_player_view_initialize_window_bounds
-// @address 0x44cc78 ?disown_vertex_shader_constants@c_rasterizer@@SAXJJ@Z
-// @address 0x44ccb8 render_player_view_compute_exposure_multiplier
-// @address 0x44d1f0 ?__tls_set_g_render_texture_camera_globals_allocator@@YAXPAX@Z
-// @address 0x44d308 render_texture_camera_set_position_object
-// @address 0x167948 ?set_sampler_texture@c_rasterizer@@SAXJABVc_rasterizer_texture_ref@@@Z
+// @address 0x1638a0 ?get_player_render_camera_orientation@c_player_view@@SAXPAUreal_matrix4x3@@@Z
+// @address 0x163c00 render_player_view_compute_pixel_scale
+// @address 0x18fe48 render_player_view_initialize_window_bounds
+// @address 0x463a90 ?disown_vertex_shader_constants@c_rasterizer@@SAXJJ@Z
+// @address 0x463ad0 render_player_view_compute_exposure_multiplier
+// @address 0x464008 ?__tls_set_g_render_texture_camera_globals_allocator@@YAXPAX@Z
+// @address 0x464120 render_texture_camera_set_position_object
+// @address 0x1779b8 ?set_sampler_texture@c_rasterizer@@SAXJABVc_rasterizer_texture_ref@@@Z
 #include "render/structure_renderer.h"
 class c_object_renderer;
 #include "render/object_renderer.h"
@@ -129,7 +129,7 @@ typedef real_vector3d vector3;
 
 
 #include "render/camera_fx_globals_types.h"
-// @address 0x8c4704 g_postprocess_exposure_offset
+// @address 0x8e6760 g_postprocess_exposure_offset
 float g_postprocess_exposure_offset;
 
 
@@ -153,18 +153,18 @@ class c_rasterizer;
 struct s_observer_result;
 extern "C" {
 
-// @address 0x416f8 k_default_particle_block_view
-// @rdata 0x820416f8..0x82041768
+// @address 0x41d30 k_default_particle_block_view
+// @rdata 0x82041d30..0x82041da0
 const s_observer_result k_default_particle_block_view = { 0 };
 // @rdata-end
-// @address 0x7f1a10 g_particle_system_lists
-// @address 0x8c43b0 g_particle_render_camera
+// @address 0x812a90 g_particle_system_lists
+// @address 0x8e640c g_particle_render_camera
 const s_observer_result *g_particle_render_camera;
 
 }
 
-// @address 0x11df6a4 g_render_texture_camera_globals
-// @address 0x11df894 g_player_view_camera_settings
+// @address 0x1201ea4 g_render_texture_camera_globals
+// @address 0x1202094 g_player_view_camera_settings
 extern "C" {
 __declspec(thread) s_render_texture_camera_globals *g_render_texture_camera_globals;
 __declspec(thread) render_player_view_camera_settings *g_player_view_camera_settings;
@@ -230,7 +230,7 @@ struct s_transparent_sort_workspace {
 typedef char render_view_zoom_offset[(offsetof(s_player_control_globals, states) + offsetof(s_player_control_state, action) + offsetof(control,
     zoom) == 0x3ea) ? 1 : -1];
 
-// @address 0x152610 render_player_view_update_particle_systems
+// @address 0x162680 render_player_view_update_particle_systems
 extern "C" void render_player_view_update_particle_systems(int particle_user)
 {
     int visibility_bucket;
@@ -291,7 +291,7 @@ void c_player_view::get_player_render_camera_orientation(real_matrix4x3 *camera)
 // match: this caller retains its pointer view of the player argument.
 
 
-// @address 0x153ac8 ?static_lighting_setup_internals@c_player_view@@KAXJ@Z
+// @address 0x163b38 ?static_lighting_setup_internals@c_player_view@@KAXJ@Z
 void c_player_view::static_lighting_setup_internals(long user_index)
 {
     long light_count = light_data->first_unallocated;
@@ -327,7 +327,7 @@ float render_player_view_compute_pixel_scale(void)
     return result;
 }
 
-// @address 0x153c40 ?compute_visibility@c_player_view@@UAAXXZ
+// @address 0x163cb0 ?compute_visibility@c_player_view@@UAAXXZ
 
 static __forceinline void render_player_view_game_clusters_set(s_game_cluster_bit_vectors *v, s_cluster_reference r, bool value)
 {
@@ -356,7 +356,7 @@ void c_player_view::compute_visibility()
 
 
 
-// @address 0x16eb28 render_player_view_setup_albedo_targets
+// @address 0x17eba0 render_player_view_setup_albedo_targets
 void render_player_view_setup_albedo_targets(bool unused)
 {
     c_rasterizer::set_depth_stencil_surface((c_rasterizer::e_surface)3);
@@ -379,7 +379,7 @@ void render_player_view_setup_albedo_targets(bool unused)
     c_rasterizer::clear(2, 0x8080ff, 1.0f, 0);
 }
 
-// @address 0x16edb0 render_player_view_set_exposure_constants
+// @address 0x17ee28 render_player_view_set_exposure_constants
 void render_player_view_set_exposure_constants(float exposure, float multiplier, float stops, bool disable)
 {
     real_vector4d constants;
@@ -405,7 +405,7 @@ void render_player_view_set_exposure_constants(float exposure, float multiplier,
 }
 
 
-// @address 0x16bce0 render_player_view_compute_exposure
+// @address 0x17bd58 render_player_view_compute_exposure
 float render_player_view_compute_exposure(c_camera_fx_values *camera_fx_values)
 {
     float blend = camera_fx_globals->current_b;
@@ -416,7 +416,7 @@ float render_player_view_compute_exposure(c_camera_fx_values *camera_fx_values)
     return c_screen_postprocess::x_editable_settings.exposure * scale * 0.66943294f;
 }
 
-// @address 0x179140 ?setup_targets_static_lighting@c_rasterizer@@SAXMM_NM0@Z
+// @address 0x1891b8 ?setup_targets_static_lighting@c_rasterizer@@SAXMM_NM0@Z
 void c_rasterizer::setup_targets_static_lighting(float exposure, float multiplier, bool hdr_alpha_blend, float stops, bool clear_targets)
 {
     stops = c_camera_fx_values::g_HDR_target_stops;
@@ -442,10 +442,10 @@ void c_rasterizer::setup_targets_static_lighting(float exposure, float multiplie
 
 // 0x17fdd0
 extern "C" {
-// @address 0x8c4843 g_active_camo_capture_pending
-// @address 0x8c4848 g_active_camo_resolve_pending
-// @address 0x86531c g_active_camo_texture_bounds
-// @address 0x86532c g_active_camo_resolve_bounds
+// @address 0x8e689f g_active_camo_capture_pending
+// @address 0x8e68a4 g_active_camo_resolve_pending
+// @address 0x886ea4 g_active_camo_texture_bounds
+// @address 0x886eb4 g_active_camo_resolve_bounds
 }
 extern "C" void render_player_view_initialize_window_bounds(const rectangle2d *window, const rectangle2d *render_bounds)
 {
@@ -460,7 +460,7 @@ extern "C" void render_player_view_initialize_window_bounds(const rectangle2d *w
     }
 }
 
-// @address 0x180018 render_player_view_find_transparent_boundary
+// @address 0x190090 render_player_view_find_transparent_boundary
 extern "C" void render_player_view_find_transparent_boundary(void *buffer, unsigned short first, unsigned short last, unsigned short *boundary)
 {
     unsigned short *indices = (unsigned short *)buffer;
@@ -523,14 +523,14 @@ void __tls_set_g_render_texture_camera_globals_allocator(void *allocator)
 }
 
 
-// @address 0x44d200 ?render_texture_camera_initialize@@YAXXZ
+// @address 0x464018 ?render_texture_camera_initialize@@YAXXZ
 void render_texture_camera_initialize(void)
 {
     g_render_texture_camera_globals = (s_render_texture_camera_globals *)g_render_texture_camera_globals_allocator.reserve_memory(
         "render texture globals", 0, sizeof(s_render_texture_camera_globals), 0);
 }
 
-// @address 0x5bec98 ?render_texture_camera_dispose@@YAXXZ
+// @address 0x233de8 ?render_texture_camera_dispose@@YAXXZ
 void render_texture_camera_dispose(void)
 {
 }
@@ -550,7 +550,7 @@ void render_texture_camera_set_position_object(long object_index, long marker_in
 
 static const float render_player_view_radians_per_degree = 0.017453292f;
 
-// @address 0x44d370 render_texture_camera_set_field_of_view
+// @address 0x464188 render_texture_camera_set_field_of_view
 void render_texture_camera_set_field_of_view(float field_of_view_degrees)
 {
     g_render_texture_camera_globals->field_of_view_type = 0;
@@ -571,7 +571,7 @@ static __forceinline void render_player_view_texture_camera_off()
     g_render_texture_camera_globals->dynamic_lights = false;
 }
 
-// @address 0x44d3c8 ?render_texture_camera_set_object_marker@@YAXJJM@Z
+// @address 0x4641e0 ?render_texture_camera_set_object_marker@@YAXJJM@Z
 void render_texture_camera_set_object_marker(long object_index, long marker_name, float field_of_view_degrees)
 {
     object_marker marker;
@@ -597,14 +597,14 @@ void render_texture_camera_set_object_marker(long object_index, long marker_name
     }
 }
 
-// @address 0x44d4b0 render_texture_camera_set_position_and_direction
+// @address 0x4642c8 render_texture_camera_set_position_and_direction
 void render_texture_camera_set_position_and_direction(bool enable, const real_point3d *position, const real_vector3d *forward,
     const real_vector3d *up, float field_of_view)
 {
     s_render_texture_camera_globals *texture_camera_globals = g_render_texture_camera_globals;
     real_vector3d *camera_forward = &texture_camera_globals->camera_forward;
     real_vector3d *camera_up = &texture_camera_globals->camera_up;
-    // match: 0x44d4b0: the first store goes through the thread-local global to keep the address-register order
+    // match: 0x4642c8: the first store goes through the thread-local global to keep the address-register order
     g_render_texture_camera_globals->position_type = 1;
     texture_camera_globals->target_type = 1;
     real_point3d *camera_position = &texture_camera_globals->position;
@@ -624,7 +624,7 @@ void render_texture_camera_set_position_and_direction(bool enable, const real_po
 // only in the layout index, the update callback and the thread-local pointer.
 
 
-// @address 0x44d548 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_texture_camera_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x464360 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_texture_camera_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_render_texture_camera_globals_allocator>::reserve_memory(
@@ -643,13 +643,13 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 
 extern "C" {
 
-// @address 0x8c46b8 g_antialiasing_mode
+// @address 0x8e6714 g_antialiasing_mode
 }
 
 
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
-// @address 0x44d600 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_texture_camera_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x464418 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_texture_camera_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_render_texture_camera_globals_allocator>::deallocate(void *memory)
@@ -659,7 +659,7 @@ void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(3, value);
 }
 
-// @address 0x44d5e8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_texture_camera_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x464400 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_texture_camera_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_render_texture_camera_globals_allocator>::allocate(unsigned int size, const char *name)
@@ -667,7 +667,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x44f9d8 render_texture_slot_get_surface
+// @address 0x4667f0 render_texture_slot_get_surface
 extern "C" c_render_surface *render_texture_slot_get_surface(const c_render_surface_group *slot, long surface, long resolution, long unused)
 {
     long flags = slot->description.flags;
@@ -683,7 +683,7 @@ extern "C" c_render_surface *render_texture_slot_get_surface(const c_render_surf
     return &slot->surfaces[value];
 }
 
-// @address 0x162838 ?render_submit_visibility@c_player_view@@UAAXXZ
+// @address 0x1728a8 ?render_submit_visibility@c_player_view@@UAAXXZ
 
 static __forceinline void render_player_view_structure_reset()
 {
@@ -725,7 +725,7 @@ static __forceinline void render_player_view_object_pop()
 }
 
 
-// @address 0x1764e0 player_view_render_transparent_objects
+// @address 0x186558 player_view_render_transparent_objects
 /* __real@3f800000 (a literal pool owned by another object): 1.0f at [0] */
 
 extern "C" void player_view_render_transparent_objects(bool render_objects, bool render_decals)
@@ -745,10 +745,10 @@ extern "C" void player_view_render_transparent_objects(bool render_objects, bool
 }
 
 extern "C" {
-// @address 0x8c448c g_rasterizer_resolve_samples
+// @address 0x8e66e0 g_rasterizer_resolve_samples
 }
 
-// @address 0x1787a8 player_view_resolve_albedo_surfaces
+// @address 0x188820 player_view_resolve_albedo_surfaces
 extern "C" bool player_view_resolve_albedo_surfaces(const rectangle2d *rectangle)
 {
     if (D3DDevice_GetDeviceState(g_rasterizer_device) & 1) {
@@ -761,7 +761,7 @@ extern "C" bool player_view_resolve_albedo_surfaces(const rectangle2d *rectangle
     return true;
 }
 
-// @address 0x178b68 ?submit_occlusion_tests@c_player_view@@IAAX_N0@Z
+// @address 0x188be0 ?submit_occlusion_tests@c_player_view@@IAAX_N0@Z
 void c_player_view::submit_occlusion_tests(bool render_objects, bool render_decals)
 {
     if (rasterizer_tiling_get_state()->enabled) return;
@@ -780,7 +780,7 @@ void c_player_view::submit_occlusion_tests(bool render_objects, bool render_deca
 // the render view state the shadow-map pass and the static lighting pass read
 
 
-// @address 0x44ce98 player_view_draw_static_lighting_composite
+// @address 0x463cb0 player_view_draw_static_lighting_composite
 extern "C" void player_view_draw_static_lighting_composite(const c_player_view *params)
 {
     if (c_rasterizer::set_explicit_shaders(68, _vertex_type_screen, _transfer_vector_vertex_none, _entry_point_default)) {
@@ -811,7 +811,7 @@ extern "C" void player_view_draw_static_lighting_composite(const c_player_view *
             (c_rasterizer::e_sampler_address_mode)(1));
         c_rasterizer::set_sampler_filter_mode(2, c_rasterizer::_sampler_filter_mode_point);
         c_rasterizer::draw_fullscreen_quad();
-        // match: 0x44ce98: preserve accepted sampler temporary lifetimes through the canonical ABI adapter.
+        // match: 0x463cb0: preserve accepted sampler temporary lifetimes through the canonical ABI adapter.
         rasterizer_set_sampler_texture_reference(0, c_rasterizer_texture_ref());
         rasterizer_set_sampler_texture_reference(1, c_rasterizer_texture_ref());
         rasterizer_set_sampler_texture_reference(2, c_rasterizer_texture_ref());
@@ -831,7 +831,7 @@ extern "C" void player_view_draw_static_lighting_composite(const c_player_view *
 struct structure_camera_fx_palette_entry;
 
 
-// @address 0x148240 ?setup_camera@c_player_view@@QAAXJJJJPBUs_observer_result@@_N@Z
+// @address 0x1582b0 ?setup_camera@c_player_view@@QAAXJJJJPBUs_observer_result@@_N@Z
 void c_player_view::setup_camera(long user, long count, long index, long controller, const s_observer_result *observer, bool unused)
 {
     render_camera *camera = &rasterizer_camera;
@@ -900,7 +900,7 @@ void c_player_view::setup_camera(long user, long count, long index, long control
     controller_index = user_interface_controller_get_rumble_enabled(view_index);
     camera_settings = &g_player_view_camera_settings[user];
 }
-// @address 0x16ad08 ?setup_camera_fx_parameters@c_player_view@@QAAXM@Z
+// @address 0x17ad80 ?setup_camera_fx_parameters@c_player_view@@QAAXM@Z
 void c_player_view::setup_camera_fx_parameters(float value)
 {
     struct scenario *scenario = global_scenario;
@@ -931,7 +931,7 @@ void c_player_view::setup_camera_fx_parameters(float value)
 
 
 
-// @address 0x44cd20 player_view_handle_occlusion_callback
+// @address 0x463b38 player_view_handle_occlusion_callback
 extern "C" void player_view_handle_occlusion_callback(long)
 {
     s_main_render_view_layout layout;
@@ -946,7 +946,7 @@ extern "C" void player_view_handle_occlusion_callback(long)
 
 
 extern "C" {
-// @address 0x8c4850 g_transparent_sort_partition_count
+// @address 0x8e68ac g_transparent_sort_partition_count
 long g_transparent_sort_partition_count;
 
 }
@@ -972,7 +972,7 @@ static __forceinline float render_player_view_plane_distance(const real_point3d 
 {
     return point->x * plane->normal.i + point->y * plane->normal.j + point->z * plane->normal.k - plane->distance;
 }
-// @address 0x180130 render_player_view_sort_transparents_recursive
+// @address 0x1901a8 render_player_view_sort_transparents_recursive
 extern "C" void render_player_view_sort_transparents_recursive(void *buffer, unsigned short first, unsigned short last,
     unsigned short boundary, void *scratch, unsigned short original_boundary, unsigned short depth)
 {
@@ -1040,11 +1040,11 @@ extern "C" void render_player_view_sort_transparents_recursive(void *buffer, uns
 
 extern "C" {
 
-// @address 0x8c484c g_transparent_sort_mode
+// @address 0x8e68a8 g_transparent_sort_mode
 unsigned short g_transparent_sort_mode;
 
 }
-// @address 0x17fe30 render_player_view_sort_transparents
+// @address 0x18fea8 render_player_view_sort_transparents
 extern "C" void render_player_view_sort_transparents()
 {
     unsigned short buckets[4];
@@ -1085,8 +1085,8 @@ extern "C" void render_player_view_sort_transparents()
     }
 }
 
-// @address 0x2588c k_widescreen_aspect_ratio
-// @address 0x44d248 ?render_texture_camera_initialize_for_new_map@@YAXXZ
+// @address 0x258ec k_widescreen_aspect_ratio
+// @address 0x464060 ?render_texture_camera_initialize_for_new_map@@YAXXZ
 void render_texture_camera_initialize_for_new_map()
 {
     memset(g_render_texture_camera_globals, 0, sizeof(*g_render_texture_camera_globals));
@@ -1108,19 +1108,19 @@ void render_texture_camera_initialize_for_new_map()
     g_render_texture_camera_globals->height = 384;
 }
 
-// @address 0x5bec98 ?render_texture_camera_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?render_texture_camera_dispose_from_old_map@@YAXXZ
 void render_texture_camera_dispose_from_old_map(void)
 {
 }
 
-// @address 0x73a1a8 ?m_fov_scale@c_first_person_view@@2MA
+// @address 0x75a1a8 ?m_fov_scale@c_first_person_view@@2MA
 float c_first_person_view::m_fov_scale = 0.88f;
 
-// @address 0x7c61e0 ?k_first_person_far_clip_scale@@3MA
+// @address 0x7e6c60 ?k_first_person_far_clip_scale@@3MA
 float k_first_person_far_clip_scale = 3.2f;
 
 
-// @address 0x170730 render_player_view_setup_first_person_camera
+// @address 0x1807a8 render_player_view_setup_first_person_camera
 extern "C" void render_player_view_setup_first_person_camera(c_first_person_view *first_person_view, bool scale_far)
 {
     render_camera *camera = &first_person_view->rasterizer_camera;
@@ -1179,14 +1179,14 @@ void c_player_view::render_submit_visibility()
 extern "C" {
 
 
-// @address 0x8c482d g_decorator_albedo_active
+// @address 0x8e6889 g_decorator_albedo_active
 
 
-// @address 0x10f5d70 g_rasterizer_xenon_memory
+// @address 0x1152710 g_rasterizer_xenon_memory
 
 }
 
-// @address 0x1798d0 player_view_render_opaque_objects
+// @address 0x189948 player_view_render_opaque_objects
 extern "C" void player_view_render_opaque_objects(long p1)
 {
     c_rasterizer::set_z_buffer_mode(g_rasterizer_using_albedo_sampler ? c_rasterizer::_z_buffer_mode_read_only : c_rasterizer::_z_buffer_mode_normal);
@@ -1208,7 +1208,7 @@ extern "C" void player_view_render_opaque_objects(long p1)
     c_object_renderer::render_unattached_widgets(_entry_point_static_sh);
 }
 
-// @address 0x17f7c8 player_view_render_first_person_albedo
+// @address 0x18f840 player_view_render_first_person_albedo
 extern "C" void player_view_render_first_person_albedo(c_first_person_view *first_person_view, long view_index)
 {
     player_view_render_opaque_objects(0x100);
@@ -1218,7 +1218,7 @@ extern "C" void player_view_render_first_person_albedo(c_first_person_view *firs
 
 
 
-// @address 0x17bd18 render_player_view_set_atmosphere_index
+// @address 0x18bd90 render_player_view_set_atmosphere_index
 extern "C" void render_player_view_set_atmosphere_index(long atmosphere_index)
 {
     if (atmosphere_constants_index != atmosphere_index) {
@@ -1260,7 +1260,7 @@ static __forceinline float render_player_view_distance3d(const real_point3d *a, 
 }
 
 
-// @address 0x152d40 render_texture_camera_try_and_get
+// @address 0x162db0 render_texture_camera_try_and_get
 extern "C" bool render_texture_camera_try_and_get(long camera_type, s_render_texture_camera *camera, c_player_view *player_view)
 {
     s_render_texture_camera_globals *globals = g_render_texture_camera_globals;
@@ -1415,7 +1415,7 @@ extern "C" bool render_texture_camera_try_and_get(long camera_type, s_render_tex
 }
 
 
-// @address 0x17c680 ?render_submit_visibility@c_occlusion_view@@UAAXXZ
+// @address 0x18c6f8 ?render_submit_visibility@c_occlusion_view@@UAAXXZ
 void c_occlusion_view::render_submit_visibility()
 {
     ::c_structure_renderer::submit_visibility(0);
@@ -1429,9 +1429,9 @@ inline void c_lightmap_shadows_view::render_submit_visibility()
 }
 
 
-// @address 0x72ce7a ?render_lightmap_shadows_enabled@@3_NA
+// @address 0x74ce7a ?render_lightmap_shadows_enabled@@3_NA
 bool render_lightmap_shadows_enabled = true;
-// @address 0x17be18 player_view_render_lightmap_shadows
+// @address 0x18be90 player_view_render_lightmap_shadows
 extern "C" void player_view_render_lightmap_shadows(c_player_view *p0)
 {
     bool use_second = c_screen_postprocess::x_editable_settings.enabled || (rasterizer_tiling_get_state()->enabled != 0);
@@ -1455,7 +1455,7 @@ extern "C" void player_view_render_lightmap_shadows(c_player_view *p0)
     D3DDevice_FlushHiZStencil(g_rasterizer_device, static_cast<D3DFHZS_FLUSHTYPE>(0));
 }
 
-// @address 0x180eb0 ?render_patchy_fog@c_player_view@@IAAXXZ
+// @address 0x190f28 ?render_patchy_fog@c_player_view@@IAAXXZ
 void c_player_view::render_patchy_fog()
 {
     const render_camera *camera = get_rasterizer_camera();
@@ -1467,7 +1467,7 @@ void c_player_view::render_patchy_fog()
 
 
 
-// @address 0x44d0b8 ?submit_attachments@c_player_view@@IAAXXZ
+// @address 0x463ed0 ?submit_attachments@c_player_view@@IAAXXZ
 void c_player_view::submit_attachments()
 {
     long view = this->view_index;
@@ -1488,7 +1488,7 @@ void c_player_view::submit_attachments()
 }
 
 extern "C" {
-// @address 0x72cd3f g_cinematic_letterbox_enabled
+// @address 0x74cd3f g_cinematic_letterbox_enabled
 // match: existing callers retain distinct point and vector views.
 
 
@@ -1510,7 +1510,7 @@ static __forceinline rectangle2d render_player_view_get_scissor_bounds(const ren
     return scissor_bounds;
 }
 
-// @address 0x44cdc0 ?render_setup@c_player_view@@UAAXXZ
+// @address 0x463bd8 ?render_setup@c_player_view@@UAAXXZ
 void c_player_view::render_setup()
 {
     c_rasterizer::begin(get_rasterizer_camera()->window_pixel_bounds, render_player_view_get_scissor_bounds(get_rasterizer_camera()));
@@ -1523,7 +1523,7 @@ struct c_view;
 
 extern "C" {
 
-// @address 0x81dc04 g_view_stack
+// @address 0x83f770 g_view_stack
 
 }
 
@@ -1534,12 +1534,12 @@ class c_texture_camera_view;
 
 extern "C" {
 
-// @address 0x8c46cc g_rasterizer_max_ps_gprs
+// @address 0x8e6728 g_rasterizer_max_ps_gprs
 
 
 
-// @address 0x8c4874 g_frame_texture_flags
-// @address 0x049f90 k_reflection_view_vftable
+// @address 0x8e6910 g_frame_texture_flags
+// @address 0x4a77c k_reflection_view_vftable
 
 }
 
@@ -1609,7 +1609,7 @@ static __forceinline void render_player_view_set_texture_camera_rendered()
 
 
 
-// @address 0x1528d0 ?create_frame_textures@c_player_view@@QAAXJ@Z
+// @address 0x162940 ?create_frame_textures@c_player_view@@QAAXJ@Z
 void c_player_view::create_frame_textures(long view_index)
 {
     render_player_view_set_texture_camera_gprs_allocation();
@@ -1676,7 +1676,7 @@ void c_player_view::create_frame_textures(long view_index)
     }
 }
 
-// @address 0x147098 player_view_render_frame
+// @address 0x157108 player_view_render_frame
 extern "C" void player_view_render_frame(c_player_view *frame, long p1)
 {
     c_view *view = (c_view *)frame;
@@ -1693,16 +1693,16 @@ extern "C" void player_view_render_frame(c_player_view *frame, long p1)
 }
 
 extern "C" {
-// @address 0x8c48bc g_scene_texture_flags
-// @address 0x8c48c0 g_uses_scene_texture
+// @address 0x8e6918 g_scene_texture_flags
+// @address 0x8e691c g_uses_scene_texture
 unsigned long g_uses_scene_texture;
-// @address 0x8c48c4 g_scene_texture_flags_per_view
+// @address 0x8e6920 g_scene_texture_flags_per_view
 unsigned long g_scene_texture_flags_per_view[4];
-// @address 0x8c48d4 g_last_lighting_view_index
+// @address 0x8e6930 g_last_lighting_view_index
 long g_last_lighting_view_index;
 }
 
-// @address 0x153208 player_view_setup_lighting
+// @address 0x163278 player_view_setup_lighting
 extern "C" void player_view_setup_lighting(long view_index, long user_index)
 {
     c_lightmap_shadows_view::setup_camera(user_index);
@@ -1719,7 +1719,7 @@ extern "C" void player_view_setup_lighting(long view_index, long user_index)
 
 
 
-// @address 0x17c010 lightmap_shadows_view_render_object
+// @address 0x18c088 lightmap_shadows_view_render_object
 extern "C" void lightmap_shadows_view_render_object(c_lightmap_shadows_view *view, long object_index, long user_index)
 {
     if (TEST_BIT(g_player_render_tuning.flags, 2))
@@ -1742,7 +1742,7 @@ extern "C" void lightmap_shadows_view_render_object(c_lightmap_shadows_view *vie
 
 
 
-// @address 0x175fb0 player_view_render_pass
+// @address 0x186028 player_view_render_pass
 // match: preserve this caller's unsigned visibility mask.
 
 
@@ -1784,13 +1784,13 @@ extern "C" void player_view_render_pass(unsigned int p0, unsigned int p1)
 
 
 extern "C" {
-// @address 0x8c46ea g_render_first_person_active
+// @address 0x8e6746 g_render_first_person_active
 unsigned char g_render_first_person_active;
 
 
 }
 
-// @address 0x170090 ?render_first_person@c_player_view@@IAAXXZ
+// @address 0x180108 ?render_first_person@c_player_view@@IAAXXZ
 void c_player_view::render_first_person()
 {
     short zoom = -1;
@@ -1830,7 +1830,7 @@ void c_player_view::render_first_person()
 
 // 0x177218
 
-// @address 0x177218 player_view_resolve_depth_of_field_source
+// @address 0x187290 player_view_resolve_depth_of_field_source
 
 #if !defined(_XBOX) || defined(__clang__)
 // PC (port/GAME-CHANGES.md, "Custom resolutions"): the window's depth-of-field source (the scope screens' scene
@@ -2011,7 +2011,7 @@ extern "C" void player_view_resolve_depth_of_field_source(long user_index, const
 
 extern "C" {
 
-// @address 0x73a180 g_distortion_occlusion_context
+// @address 0x75a180 g_distortion_occlusion_context
 long g_distortion_occlusion_context = -1;
 }
 static __forceinline void render_player_view_set_distortion_visible(bool visible) { g_rasterizer_distortion_visible = visible; }
@@ -2025,7 +2025,7 @@ static __forceinline bool render_player_view_get_distortion_active()
 }
 static __forceinline bool render_player_view_get_distortion_visible() { return g_rasterizer_distortion_visible; }
 
-// @address 0x1788b0 player_view_render_distortion
+// @address 0x188928 player_view_render_distortion
 extern "C" void player_view_render_distortion(c_player_view *player_view)
 {
     if (!render_player_view_get_distortion_active() || !c_screen_postprocess::x_editable_settings.enabled)
@@ -2112,9 +2112,9 @@ void render_player_view_build_lighting(
 
 extern "C" {
 
-// @address 0x72cb02 g_motion_blur_enabled
+// @address 0x74cb02 g_motion_blur_enabled
 
-// @address 0x832a68 g_rasterizer_resolved_surface_mask
+// @address 0x84790c g_rasterizer_resolved_surface_mask
 
 }
 
@@ -2151,7 +2151,7 @@ static __forceinline void render_player_view_submit_albedo_lights(c_lights_view 
     }
 }
 
-// @address 0x16e730 ?render_albedo@c_player_view@@IAA_NXZ
+// @address 0x17e7a8 ?render_albedo@c_player_view@@IAA_NXZ
 bool c_player_view::render_albedo()
 {
     bool result = false;
@@ -2233,15 +2233,15 @@ bool c_player_view::render_albedo()
 }
 
 extern "C" {
-// @address 0x8c46c8 g_rasterizer_max_vs_gprs
-// @address 0x8c46fc g_depth_render_mode
+// @address 0x8e6724 g_rasterizer_max_vs_gprs
+// @address 0x8e6758 g_depth_render_mode
 }
 
-// @address 0x73a174 ?render_debug_depth_render_scale_r@@3MA
+// @address 0x75a174 ?render_debug_depth_render_scale_r@@3MA
 float render_debug_depth_render_scale_r = 9.0f;
-// @address 0x73a178 ?render_debug_depth_render_scale_g@@3MA
+// @address 0x75a178 ?render_debug_depth_render_scale_g@@3MA
 float render_debug_depth_render_scale_g = 10.0f;
-// @address 0x73a17c ?render_debug_depth_render_scale_b@@3MA
+// @address 0x75a17c ?render_debug_depth_render_scale_b@@3MA
 float render_debug_depth_render_scale_b = 9.0f;
 
 static __forceinline void render_player_view_set_static_lighting_gprs_allocation()
@@ -2276,7 +2276,7 @@ static const long *render_player_view_get_depth_render_address()
     return &g_depth_render_mode;
 }
 
-// @address 0x178d90 ?render_static_lighting@c_player_view@@IAAXXZ
+// @address 0x188e08 ?render_static_lighting@c_player_view@@IAAXXZ
 void c_player_view::render_static_lighting()
 {
     real_matrix4x3 camera;
@@ -2367,7 +2367,7 @@ static __forceinline void render_player_view_first_person_push_objects()
     globals->stack_b[*marker] = globals->current_b;
 }
 
-// @address 0x17f490 player_view_render_first_person_effects
+// @address 0x18f508 player_view_render_first_person_effects
 extern "C" void player_view_render_first_person_effects(c_player_view *view, unsigned char render_effects)
 {
     short zoom = -1;

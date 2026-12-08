@@ -1,11 +1,11 @@
 // hkvisualize/hkDisplayCylinder.obj: from the records 0x6b8000 0x6b8008 0x6b80b0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x6b8000 ?get_wireframe_geometry@phys_display_cylinder@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
-// @address 0x6b8008 ??0phys_display_cylinder@@QAA@ABVphys_vec4@@0MHH@Z
-// @address 0x6b80b0 ?build_display_geometry@phys_display_cylinder@@UAAXXZ
-// @address 0x6f4ca4 __restvmx_123
-// @address 0x6f4a0c __savevmx_123
+// @address 0x6ce258 ?get_wireframe_geometry@phys_display_cylinder@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6ce260 ??0phys_display_cylinder@@QAA@ABVphys_vec4@@0MHH@Z
+// @address 0x6ce308 ?build_display_geometry@phys_display_cylinder@@UAAXXZ
+// @address 0x70ae64 __restvmx_123
+// @address 0x70abcc __savevmx_123
 #include "physics/havok_memory.h"
 #include "phys/phys_display_cylinder.h"
 

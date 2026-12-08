@@ -38,8 +38,8 @@ namespace D3DX {
  * exclude worst case performance for pathological files. Better values may be
  * found for specific files.
  */
-// @address 0x10680 ?configuration_table@D3DX@@3QBUconfig_s@1@B
-// @rdata 0x82010680..0x820106f8
+// @address 0x10660 ?configuration_table@D3DX@@3QBUconfig_s@1@B
+// @rdata 0x82010660..0x820106d8
 const config configuration_table[10] = {
 /*      good lazy nice chain */
 /* 0 */ {0,    0,  0,    0, deflate_stored},  /* store only */
@@ -55,7 +55,7 @@ const config configuration_table[10] = {
 /* 9 */ {32, 258, 258, 4096, deflate_slow}}; /* maximum compression */
 // @rdata-end
 
-// @address 0x11894 ?z_errmsg@D3DX@@3QBQBDB
+// @address 0x11874 ?z_errmsg@D3DX@@3QBQBDB
 
 static void deflate_put_short_msb(deflate_state *s, uInt b)
 {

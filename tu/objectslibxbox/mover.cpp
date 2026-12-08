@@ -27,16 +27,16 @@
 #include <stddef.h>
 #include <string.h>
 
-// @address 0x79dbcc ?biped_mover_definition_data@@3Vc_mover_definition_data@@A
+// @address 0x7bdc14 ?biped_mover_definition_data@@3Vc_mover_definition_data@@A
 c_mover_definition_data biped_mover_definition_data = { 4, 0xf0, 2 };
-// @address 0x79dbd4 ?vehicle_mover_definition_data@@3Vc_mover_definition_data@@A
+// @address 0x7bdc1c ?vehicle_mover_definition_data@@3Vc_mover_definition_data@@A
 c_mover_definition_data vehicle_mover_definition_data = { 4, 0x18, 2 };
-// @address 0x79dbdc ?creature_mover_definition_data@@3Vc_mover_definition_data@@A
+// @address 0x7bdc24 ?creature_mover_definition_data@@3Vc_mover_definition_data@@A
 c_mover_definition_data creature_mover_definition_data = { 4, 0x0c, 2 };
-// @address 0x79dbe4 ?giant_mover_definition_data@@3Vc_mover_definition_data@@A
+// @address 0x7bdc2c ?giant_mover_definition_data@@3Vc_mover_definition_data@@A
 c_mover_definition_data giant_mover_definition_data = { 4, 0x18, 2 };
 
-// @address 0xdc030 ?mover_post_update@@YA_NJ@Z
+// @address 0xebe80 ?mover_post_update@@YA_NJ@Z
 bool mover_post_update(long object_index)
 {
     return motor_system_update(object_index);
@@ -61,7 +61,7 @@ bool mover_is_in_entering_state(long object_index)
     return found;
 }
 
-// @address 0x107fd0 ?mover_move@@YAXJ@Z
+// @address 0x117e98 ?mover_move@@YAXJ@Z
 void mover_move(long object_index)
 {
     mover_datum *object = (mover_datum *)object_get_and_verify_type(object_index, NONE);
@@ -92,7 +92,7 @@ void mover_move(long object_index)
     }
 }
 
-// @address 0x353488 ?mover_delete@@YAXJ@Z
+// @address 0x369360 ?mover_delete@@YAXJ@Z
 void mover_delete(long object_index)
 {
     mover_datum *object = (mover_datum *)object_get_and_verify_type(object_index, NONE);
@@ -110,7 +110,7 @@ void mover_delete(long object_index)
 }
 
 
-// @address 0x3532c0 ?mover_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x369198 ?mover_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool mover_new(long mover_index, object_placement_data *placement, bool *out_of_memory)
 {
     mover_datum *mover = (mover_datum *)object_get_and_verify_type(mover_index, NONE);
@@ -150,7 +150,7 @@ static __forceinline c_motor_program_state *mover_get_program_state(mover_datum 
 }
 }
 
-// @address 0x3534f8 ?mover_fix_transform_from_physics@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x3693d0 ?mover_fix_transform_from_physics@@YAXJPAUreal_matrix4x3@@@Z
 void mover_fix_transform_from_physics(long object_index, real_matrix4x3 *matrix)
 {
     mover_datum *object = mover_get_object(object_index);
@@ -160,7 +160,7 @@ void mover_fix_transform_from_physics(long object_index, real_matrix4x3 *matrix)
         definition->fix_transform_from_physics(object_index, matrix);
 }
 
-// @address 0x353558 ?mover_preprocess_root_node_matrix@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x369430 ?mover_preprocess_root_node_matrix@@YAXJPAUreal_matrix4x3@@@Z
 void mover_preprocess_root_node_matrix(long object_index, real_matrix4x3 *matrix)
 {
     mover_datum *object = mover_get_object(object_index);
@@ -210,7 +210,7 @@ static __forceinline c_animation_channel *mover_update_channel3_get(long object_
     return channel;
 }
 
-// @address 0xd65f0 ?mover_update@@YA_NJ@Z
+// @address 0xe6440 ?mover_update@@YA_NJ@Z
 bool mover_update(long object_index)
 {
     bool result = false;

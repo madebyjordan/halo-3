@@ -22,10 +22,10 @@
 #include "interface/user_interface_window_manager.h"
 #include <new>
 #include <string.h>
-// @address 0xf283c8 g_network_session_interface_local_users
-// @address 0x74b540 g_current_language
-// @address 0x7c1c34 g_marketplace_http_downloader
-// @address 0x1bec80 ?get_language_suffix@@YAPBDW4e_language@@_N@Z
+// @address 0xf84c08 g_network_session_interface_local_users
+// @address 0x76b578 g_current_language
+// @address 0x7e2694 g_marketplace_http_downloader
+// @address 0x1ceb08 ?get_language_suffix@@YAPBDW4e_language@@_N@Z
 
 // Both asset records carry the same XDK payload.
 typedef char marketplace_asset_copy_layout[(sizeof(XMARKETPLACE_ASSET) == sizeof(s_marketplace_asset)
@@ -40,7 +40,7 @@ c_marketplace_request_consume_assets_task g_marketplace_consume_assets_task;
 c_http_stored_buffer_downloader<4096> g_marketplace_http_downloader;
 #endif
 
-// @address 0x4a42b8 player_marketplace_request_user_catalog
+// @address 0x4bb758 player_marketplace_request_user_catalog
 extern "C" bool player_marketplace_request_user_catalog(s_player_marketplace_user *user, c_controller_interface *controller)
 {
     s_network_http_buffer_url url;
@@ -76,7 +76,7 @@ static __forceinline unsigned __int64 c_player_marketplace_xuid(c_controller_int
     return xuid;
 }
 
-// @address 0x4a3fc0 player_marketplace_handle_request_state
+// @address 0x4bb560 player_marketplace_handle_request_state
 extern "C" void player_marketplace_handle_request_state(s_player_marketplace_user *user, c_controller_interface *controller, long unused, long state)
 {
     bool success = false;
@@ -165,7 +165,7 @@ extern "C" void player_marketplace_handle_request_state(s_player_marketplace_use
 
 
 
-// @address 0x315ba30 g_player_marketplace_users
+// @tu0-address 0x315ba30 g_player_marketplace_users
 extern "C" {
 s_player_marketplace_user g_player_marketplace_users[4];
 }

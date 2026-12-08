@@ -1,26 +1,26 @@
 // blamlibxbox/effects.obj: from the records 0xf6a10 0xf6d30 0xf6dd8 0xf75e8 0xf76e0 0xf7848 0xf7998 0xf7ad8 0xf7e08 0xf7ef0 0xf8140 0x112048 0x1120e8 0x116060 0x116310 0x116680 0x122888 0x142b10 0x1460c0 0x1461c0 0x1467f0 0x146870 0x14b810 0x1795a8 0x179708 0x1797e0 0x1807b0 0x180890 0x1841a0 0x22e638 0x232c40 0x232cb8 0x232d20 0x232d30 0x232d60 0x233040 0x233230 0x233310 0x233438 0x233588 0x233748 0x233750 0x233b10 0x233c90 0x233d30 0x233e08 0x233f30 0x234020 0x234120 0x234198 0x234268 0x2342d8 0x234360 0x234438 0x2345b0 0x234688 0x234870 0x2349b8 0x234b98 0x234c90 0x234d78 0x234e78 0x234f10 0x234fb0 0x235058 0x2351e0 0x235450 0x2355c0 0x235650 0x235728 0x235da0 0x235f80 0x236068 0x2360e0 0x236150 0x236260 0x236820 0x2369a0 0x236c78 0x236ef8 0x237028 0x2372a0 0x2373f0 0x2374e8 0x237650 0x237768 0x237860 0x2379d8 0x237af0 0x237f70 0x238100 0x2382e8 0x238408 0x238510 0x238618 0x238708 0x2388a0 0x238a60 0x238b20 0x238d10 0x238ed8 0x239048 0x239350 0x239528 0x239590 0x239928 0x239c80 0x239ce8 0x239db0 0x23a398 0x23aeb0 0x23af38 0x23afa0 0x23b178 0x23b1e0 0x23b460 0x23b560 0x23b668 0x23b788 0x23b868 0x23b938 0x23bc40 0x23bd20 0x23bf78 0x23c4e0 0x23c530 0x23c598 0x23c638 0x23c658 0x23c6f8 0x23c718 0x23c7b8 0x23c7d8 0x23c878 0x23c898 0x23c938 0x23c950 0x23c970 0x23ca10 0x23ca28 0x23ca48 0x23cae8 0x23cb00 0x23cb20 0x23cb78 0x23cc18 0x23cc98 0x23cd08 0x23d658 0x2b8600 0x31fa68 0x33dea8 0x33dff8 0x33e100 0x33e1a0 0x4fb848 0x708088 0x708098 0x7080a8 0x7080b8 0x7080c8 0x7080d8 0x7080e8 0x70bbf0 0x70bc08 0x70bc20 0x70bc38 0x70bc50 0x70bc68 0x70bc80
 #include "effects/effect_message_queue_tls.h"
-// @address 0x11df688 effect_data
+// @address 0x1201e88 effect_data
 #include "effects/effect_data.h"
 __declspec(thread) s_data_array *effect_data;
-// @address 0x11df864 g_effect_message_queue
+// @address 0x1202064 g_effect_message_queue
 extern "C" {
 __declspec(thread) void *g_effect_message_queue;
 }
 #include "effects/particle_array_globals.h"
 // @flags /TP /O2 /Oc
 #include "game/players_globals_types.h"
-// @address 0x11df6ec g_effect_location_data
+// @address 0x1201eec g_effect_location_data
 #include "effects/effect_location_data.h"
 __declspec(thread) s_data_array *g_effect_location_data;
 #include "effects/effect_array_globals.h"
 #include "physics/breakable_surface_event_data.h"
-// @address 0x11df7b8 g_effect_lightprobe_slot_data
+// @address 0x1201fb8 g_effect_lightprobe_slot_data
 #include "effects/effect_event_data.h"
 #include "effects/effect_lightprobe_memory.h"
 #include "effects/effect_lightprobe_slot_data.h"
 __declspec(thread) s_data_array *g_effect_lightprobe_slot_data;
-// @address 0x11df6c8 g_event_data
+// @address 0x1201ec8 g_event_data
 __declspec(thread) s_data_array *g_event_data;
 #include "memory/data_types.h"
 #include "units/unit_types.h"
@@ -66,7 +66,7 @@ __declspec(thread) s_data_array *g_event_data;
 #include "camera/observer_proximity.h"
 #include "physics/water_physics_types.h"
 #include "cseries/cseries.h"
-// match: 0x325f28: this unit has to declare effect_damage_batch_add_request before object_new (found by image check)
+// match: 0x33bd78: this unit has to declare effect_damage_batch_add_request before object_new (found by image check)
 #include "effects/effect_damage_batch.h"
 #include "objects/objects.h"
 #include "scenario/scenario.h"
@@ -115,31 +115,31 @@ __declspec(thread) s_data_array *g_event_data;
 #include "structures/structures.h"
 #include "structures/cluster_bit_vectors.h"
 #include "effects/effects_globals.h"
-// @address 0x11df838 g_light_volume_gpu_row_data
-// @address 0x11df71c g_effect_render_globals
+// @address 0x1202038 g_light_volume_gpu_row_data
+// @address 0x1201f1c g_effect_render_globals
 // @address 0xb34 k_random_word_normalization
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 const float k_random_word_normalization = 0.000015259022f;
 }
 #endif
-// @address 0x2251c k_real_zero_storage
-// @address 0x11df8d8 g_first_person_weapon_data
-// @address 0x221fc k_real_constant_pool
-// @address 0x11df7dc g_static_lighting_effect_attachments
-// @address 0x11df70c g_director_globals
-// @address 0x9e7ea0 g_visibility_globals
-// @address 0x361a8 k_random_direction_table
-// @address 0x8c43a8 g_effect_budget_limits
-// @address 0x11df790 g_particle_instance_owner_data
-// @address 0x11df794 g_light_volume_system_data
-// @address 0x11df7a4 g_particle_gpu_block_data
-// @address 0x11df7e4 g_contrail_chain_data
-// @address 0x11df7e8 g_light_volume_gpu_data
-// @address 0x11df7f4 g_particle_instance_location_data
-// @address 0x11df7f8 g_light_volume_location_data
-// @address 0x11df814 g_particle_instance_data
-// @address 0x11df818 g_light_volume_data
+// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x12020d8 g_first_person_weapon_data
+// @address 0x23124 k_real_constant_pool
+// @address 0x1201fdc g_static_lighting_effect_attachments
+// @address 0x1201f0c g_director_globals
+// @address 0xa09f50 g_visibility_globals
+// @address 0x367a0 k_random_direction_table
+// @address 0x8e6404 g_effect_budget_limits
+// @address 0x1201f90 g_particle_instance_owner_data
+// @address 0x1201f94 g_light_volume_system_data
+// @address 0x1201fa4 g_particle_gpu_block_data
+// @address 0x1201fe4 g_contrail_chain_data
+// @address 0x1201fe8 g_light_volume_gpu_data
+// @address 0x1201ff4 g_particle_instance_location_data
+// @address 0x1201ff8 g_light_volume_location_data
+// @address 0x1202014 g_particle_instance_data
+// @address 0x1202018 g_light_volume_data
 __declspec(thread) s_effect_render_globals *g_effect_render_globals;
 __declspec(thread) fpw_first_person *g_first_person_weapon_data;
 __declspec(thread) s_data_array *g_static_lighting_effect_attachments;
@@ -158,12 +158,12 @@ __declspec(thread) s_effect_counts *g_effect_counts;
 #include "geometry/geometry_sampling.h"
 #include "cache/restricted_memory_regions_inline.h"
 #include "multithreading/thread_tls.h"
-// @address 0x142b10 ?effect_get_event@@YAPBUevent_datum@@PBUeffect_datum@@J@Z
-// @address 0x23cc98 ?set_bit@?$c_synchronized_bitvector@$0CAA@@@QAAXJ_N@Z
-// @address 0x234b98 ?effect_detach@@YAXJ@Z
-// @address 0x23aeb0 ?effect_location_find_next_of_type@@YAJPBUeffect_datum@@JF@Z
-// @address 0x23c898 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x23c970 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x152b80 ?effect_get_event@@YAPBUevent_datum@@PBUeffect_datum@@J@Z
+// @address 0x243738 ?set_bit@?$c_synchronized_bitvector@$0CAA@@@QAAXJ_N@Z
+// @address 0x2457b8 ?effect_detach@@YAXJ@Z
+// @address 0x24bad0 ?effect_location_find_next_of_type@@YAJPBUeffect_datum@@JF@Z
+// @address 0x24d4b8 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x24d590 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 #include "cseries/crt_xdk.h"
 #include <ppcintrinsics.h>
 #include <string.h>
@@ -303,49 +303,49 @@ struct s_particle_instance;
 struct effect_vector_field;
 
 extern "C" {
-// @address 0x745cc8 g_effect_last_particle_system_index
+// @address 0x765d00 g_effect_last_particle_system_index
 long g_effect_last_particle_system_index = -1;
-// @address 0x745ccc g_effect_last_contrail_system_index
+// @address 0x765d04 g_effect_last_contrail_system_index
 long g_effect_last_contrail_system_index = -1;
-// @address 0x745cd0 g_effect_last_contrail_profile_index
+// @address 0x765d08 g_effect_last_contrail_profile_index
 long g_effect_last_contrail_profile_index = -1;
-// @address 0x745cd4 g_effect_last_light_volume_system_index
+// @address 0x765d0c g_effect_last_light_volume_system_index
 long g_effect_last_light_volume_system_index = -1;
-// @address 0x783120 k_effect_non_looping_death_delay
+// @address 0x7a3160 k_effect_non_looping_death_delay
 float k_effect_non_looping_death_delay = 0.0333366692066192626953125f;
-// @address 0x7e8c58 g_effect_render_locations
+// @address 0x809cd8 g_effect_render_locations
 s_effect_render_location g_effect_render_locations[128];
-// @address 0x7f1a10 g_particle_system_lists
+// @address 0x812a90 g_particle_system_lists
 s_effects_particle_system_list g_particle_system_lists[4];
-// @address 0x8c29ce g_effect_cull_nonviolent_corpses
+// @address 0x8e4a26 g_effect_cull_nonviolent_corpses
 bool g_effect_cull_nonviolent_corpses;
-// @address 0x8c3fe8 g_effect_damage_batch
+// @address 0x8e6040 g_effect_damage_batch
 c_render_batch *g_effect_damage_batch;
-// @address 0x8c3fec g_effect_location_warning_count
+// @address 0x8e6044 g_effect_location_warning_count
 int g_effect_location_warning_count;
-// @address 0x8c3ff0 g_effect_camera_info
+// @address 0x8e6048 g_effect_camera_info
 s_effect_camera_info g_effect_camera_info;
-// @address 0x8c4030 g_effect_limit_count_index
+// @address 0x8e6088 g_effect_limit_count_index
 long g_effect_limit_count_index;
-// @address 0x8c4034 g_effect_render_location_count
+// @address 0x8e608c g_effect_render_location_count
 unsigned long g_effect_render_location_count;
-// @address 0x8c4038 g_effect_render_message_count
+// @address 0x8e6090 g_effect_render_message_count
 unsigned int g_effect_render_message_count;
-// @address 0x8c46e8 g_effect_camera_active
+// @address 0x8e6744 g_effect_camera_active
 unsigned char g_effect_camera_active;
-// @address 0x8c4878 g_effect_camera_world_info
+// @address 0x8e68d0 g_effect_camera_world_info
 s_effect_camera_info g_effect_camera_world_info;
-// @address 0x119a420 g_effect_limit_reached
+// @address 0x11bcbb8 g_effect_limit_reached
 bool g_effect_limit_reached[3];
-// @address 0x119a424 g_event_limit_reached
+// @address 0x11bcbbc g_event_limit_reached
 bool g_event_limit_reached[3];
-// @address 0x119a428 g_effect_location_limit_reached
+// @address 0x11bcbc0 g_effect_location_limit_reached
 bool g_effect_location_limit_reached[3];
-// @address 0x119a42b g_effect_scenery_limit_reached
+// @address 0x11bcbc3 g_effect_scenery_limit_reached
 bool g_effect_scenery_limit_reached;
-// @address 0x119a42c g_effect_lightprobe_limit_reached
+// @address 0x11bcbc4 g_effect_lightprobe_limit_reached
 bool g_effect_lightprobe_limit_reached[3];
-// @address 0x119a448 g_effect_contrail_profile_limit_reached
+// @address 0x11bcbe0 g_effect_contrail_profile_limit_reached
 bool g_effect_contrail_profile_limit_reached[3];
 }
 
@@ -395,14 +395,14 @@ const event_datum *effect_get_event(const effect_datum *effect, long event_count
     }
     return event;
 }
-// @address 0x22e638 ?__tls_set_g_effect_lightprobe_slot_data_allocator@@YAXPAX@Z
+// @address 0x23f1e8 ?__tls_set_g_effect_lightprobe_slot_data_allocator@@YAXPAX@Z
 void __tls_set_g_effect_lightprobe_slot_data_allocator(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_decal_system_data, (s_data_array *)object);
 }
 
-// @address 0x23c530 ?adopt_old_effect_render_message_queue@@YAXPAX@Z
-// @address 0x232d20 ?__tls_set_g_effect_message_queue_allocator@@YAXPAX@Z
+// @address 0x24d150 ?adopt_old_effect_render_message_queue@@YAXPAX@Z
+// @address 0x243940 ?__tls_set_g_effect_message_queue_allocator@@YAXPAX@Z
 
 namespace {
 static __forceinline long restricted_region_add_effect_member(const char *name, const char *type, unsigned int size, long alignment)
@@ -498,7 +498,7 @@ __forceinline void c_contrail_system::dispose_from_game() {
     c_contrail_location::dispose_from_game();
     g_contrail_system_data = 0;
 }
-// @address 0x8c43b4 k_contrail_default_used_flags
+// @address 0x8e6410 k_contrail_default_used_flags
 
 __forceinline void c_particle_location::dispose_from_game() { g_particle_location_data_array = 0; }
 
@@ -528,12 +528,12 @@ static __forceinline void effects_add_render_message(const s_effect_message *mes
     }
 }
 
-// @address 0x232c40 ?effects_particle_try_and_get@@YAPAXJ@Z
+// @address 0x243860 ?effects_particle_try_and_get@@YAPAXJ@Z
 inline void *effects_particle_try_and_get(long particle_index)
 {
     return effect_datum_try_and_get((const s_data_array *)g_particle_data, particle_index);
 }
-// @address 0x232cb8 ?__tls_set_g_event_data_allocator@@YAXPAX@Z
+// @address 0x2438d8 ?__tls_set_g_event_data_allocator@@YAXPAX@Z
 void __tls_set_g_event_data_allocator(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_event_data, (s_data_array *)object);
@@ -542,7 +542,7 @@ void __tls_set_g_effect_message_queue_allocator(void *address)
 {
     g_effect_message_queue = address;
 }
-// @address 0x232d30 ?effect_is_looping@@YA_NPBUeffect_datum@@@Z
+// @address 0x243950 ?effect_is_looping@@YA_NPBUeffect_datum@@@Z
 bool effect_is_looping(const effect_datum *effect)
 {
     return effect->is_looping();
@@ -551,7 +551,7 @@ bool effect_is_looping(const effect_datum *effect)
 
 static const real_matrix4x3 effects_gravity_identity = {1.0f, {{ {1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f} }}, {0.0f, 0.0f, 0.0f}};
 static const real_matrix4x3 effects_gravity_negative_identity = {1.0f, {{ {-1.0f, 0.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f, -1.0f} }}, {0.0f, 0.0f, 0.0f}};
-// @address 0x233c90 ?build_gravity_effect_vectors@@YAXPBTreal_point3d@@QAUs_effect_vector@@@Z
+// @address 0x2448b0 ?build_gravity_effect_vectors@@YAXPBTreal_point3d@@QAUs_effect_vector@@@Z
 void build_gravity_effect_vectors(const real_point3d *point, s_effect_vector vectors[2])
 {
     const real_vector3d *down = global_down3d;
@@ -566,7 +566,7 @@ void build_gravity_effect_vectors(const real_point3d *point, s_effect_vector vec
     vectors[1].marker_name = _string_id_up;
 }
 
-// @address 0x233040 ?effects_dispose@@YAXXZ
+// @address 0x243c60 ?effects_dispose@@YAXXZ
 void effects_dispose()
 {
     c_light_volume_system::dispose_from_game();
@@ -580,19 +580,19 @@ void effects_dispose()
     if ((void *)g_effect_counts) g_effect_counts = 0;
     g_effect_render_message_count = 0;
 }
-// @address 0x23b178 ?effect_get_valid@@YA_NJ@Z
+// @address 0x24bd98 ?effect_get_valid@@YA_NJ@Z
 bool effect_get_valid(long effect_index)
 {
     return effect_datum_try_and_get(::effect_data, effect_index) != 0;
 }
 
-// @address 0x23c4e0 effect_send_render_message
+// @address 0x24d100 effect_send_render_message
 extern "C" void effect_send_render_message(const s_effect_message *message)
 {
     effects_add_render_message(message);
 }
 
-// @address 0x23c598 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x24d1b8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     __tls_set_g_effect_data_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -606,13 +606,13 @@ template<> __forceinline void t_restricted_allocation_manager<3, static_cast<fie
     ::effect_data = 0;
     restricted_region_free_member(3, m_member_index);
 }
-// @address 0x23c638 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x24d258 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     __tls_set_g_effect_data_allocator>::deallocate(void *allocation)
 {
     free_memory();
 }
-// @address 0x23c658 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_event_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x24d278 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_event_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     __tls_set_g_event_data_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -626,13 +626,13 @@ template<> __forceinline void t_restricted_allocation_manager<3, static_cast<fie
     g_event_data = 0;
     restricted_region_free_member(3, m_member_index);
 }
-// @address 0x23c6f8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_event_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x24d318 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_event_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     __tls_set_g_event_data_allocator>::deallocate(void *allocation)
 {
     free_memory();
 }
-// @address 0x23c718 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_impact_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x24d338 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_impact_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     &__tls_set_g_impact_data_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -646,13 +646,13 @@ template<> __forceinline void t_restricted_allocation_manager<3, static_cast<fie
     g_effect_location_data = 0;
     restricted_region_free_member(3, m_member_index);
 }
-// @address 0x23c7b8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_impact_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x24d3d8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_impact_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     &__tls_set_g_impact_data_allocator>::deallocate(void *allocation)
 {
     free_memory();
 }
-// @address 0x23c7d8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_contrail_location_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x24d3f8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_contrail_location_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     __tls_set_g_contrail_location_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -666,23 +666,23 @@ template<> __forceinline void t_restricted_allocation_manager<3, static_cast<fie
     g_effect_lightprobe_slot_data = 0;
     restricted_region_free_member(3, m_member_index);
 }
-// @address 0x23c878 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_contrail_location_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x24d498 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_contrail_location_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     __tls_set_g_contrail_location_allocator>::deallocate(void *allocation)
 {
     free_memory();
 }
-// @address 0x23c898 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x24d4b8 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<> void *t_restricted_allocation_manager<2, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     &__tls_set_g_havok_game_state_allocator>::reserve_memory(const char *name, const char *type, unsigned int size, long alignment)
 {
-    // match: 0x23c898: value range assumption guides branch lowering
+    // match: 0x24d4b8: value range assumption guides branch lowering
     __assume(alignment == 0);
     m_member_index = effects_restricted_region_add_counts_member(name, type, size, alignment);
     m_thread_id = get_current_thread_index();
     return restricted_region_get_member_address(2, m_member_index);
 }
-// @address 0x23c938 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x24d558 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<2, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     &__tls_set_g_havok_game_state_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -694,25 +694,25 @@ template<> __forceinline void t_restricted_allocation_manager<2, static_cast<fie
     g_effect_lightprobe_memory = 0;
     restricted_region_free_member(2, m_member_index);
 }
-// @address 0x23c950 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x24d570 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     &__tls_set_g_havok_game_state_allocator>::deallocate(void *allocation)
 {
     free_memory();
 }
-// @address 0x23c970 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x24d590 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     &__tls_set_g_player_control_globals_deterministic_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment)
 {
-    // match: 0x23c970: value range assumption guides branch lowering
+    // match: 0x24d590: value range assumption guides branch lowering
     __assume(alignment == 0);
     m_member_index = effects_restricted_region_add_effect_counts_member(name, type, size, alignment);
     m_thread_id = get_current_thread_index();
     return restricted_region_get_member_address(1, m_member_index);
 }
-// @address 0x23ca10 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x24d630 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     &__tls_set_g_player_control_globals_deterministic_allocator>::allocate(
@@ -726,13 +726,13 @@ template<> __forceinline void t_restricted_allocation_manager<1, static_cast<fie
     g_effect_counts = 0;
     restricted_region_free_member(1, m_member_index);
 }
-// @address 0x23ca28 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x24d648 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<field_proc_t>(0), static_cast<field_proc_t>(0),
     &__tls_set_g_player_control_globals_deterministic_allocator>::deallocate(void *allocation)
 {
     free_memory();
 }
-// @address 0x23ca48 ?reserve_memory@?$t_restricted_allocation_manager@$02$1?adopt_old_effect_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_effect_message_queue_allocator@@YAX0@Z@@QAAPAXPBD0IJ@Z
+// @address 0x24d668 ?reserve_memory@?$t_restricted_allocation_manager@$02$1?adopt_old_effect_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_effect_message_queue_allocator@@YAX0@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *
 t_restricted_allocation_manager<3, adopt_old_effect_render_message_queue, static_cast<field_proc_t>(0),
@@ -743,7 +743,7 @@ t_restricted_allocation_manager<3, adopt_old_effect_render_message_queue, static
     m_thread_id = get_current_thread_index();
     return restricted_region_get_member_address(3, m_member_index);
 }
-// @address 0x23cae8 ?allocate@?$t_restricted_allocation_manager@$02$1?adopt_old_effect_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_effect_message_queue_allocator@@YAX0@Z@@UAAPAXIPBD@Z
+// @address 0x24d708 ?allocate@?$t_restricted_allocation_manager@$02$1?adopt_old_effect_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_effect_message_queue_allocator@@YAX0@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, adopt_old_effect_render_message_queue, static_cast<field_proc_t>(0),
     __tls_set_g_effect_message_queue_allocator>::allocate(
@@ -760,7 +760,7 @@ t_restricted_allocation_manager<3, adopt_old_effect_render_message_queue, static
     g_effect_message_queue = 0;
     restricted_region_free_member(3, member);
 }
-// @address 0x23cb00 ?deallocate@?$t_restricted_allocation_manager@$02$1?adopt_old_effect_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_effect_message_queue_allocator@@YAX0@Z@@UAAXPAX@Z
+// @address 0x24d720 ?deallocate@?$t_restricted_allocation_manager@$02$1?adopt_old_effect_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_effect_message_queue_allocator@@YAX0@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3, adopt_old_effect_render_message_queue, static_cast<field_proc_t>(0),
     __tls_set_g_effect_message_queue_allocator>::deallocate(
@@ -768,7 +768,7 @@ void t_restricted_allocation_manager<3, adopt_old_effect_render_message_queue, s
 {
     free_memory();
 }
-// @address 0x23cb20 ?clear@?$t_message_queue@Us_effect_message@@$0CAA@@@QAAXXZ
+// @address 0x24d740 ?clear@?$t_message_queue@Us_effect_message@@$0CAA@@@QAAXXZ
 template<class message, long count>
 void t_message_queue<message, count>::clear()
 {
@@ -785,7 +785,7 @@ template<> __forceinline void t_message_queue<s_effect_message, 512>::add_messag
     memcpy(&messages[index], new_message, sizeof(s_effect_message));
     in_use.set_bit(index, true);
 }
-// @address 0x23cb78 ?try_add_message@?$t_message_queue@Us_effect_message@@$0CAA@@@QAA_NPBUs_effect_message@@@Z
+// @address 0x24d798 ?try_add_message@?$t_message_queue@Us_effect_message@@$0CAA@@@QAA_NPBUs_effect_message@@@Z
 template<> bool t_message_queue<s_effect_message, 512>::try_add_message(const s_effect_message *new_message)
 {
     if (message_count.peek() + 1 < 512) {
@@ -794,7 +794,7 @@ template<> bool t_message_queue<s_effect_message, 512>::try_add_message(const s_
     }
     return false;
 }
-// @address 0x23cc18 ?process_messages@?$t_message_queue@Us_effect_message@@$0CAA@@@QAAXP6AXPAUs_effect_message@@J@ZJ@Z
+// @address 0x24d838 ?process_messages@?$t_message_queue@Us_effect_message@@$0CAA@@@QAAXP6AXPAUs_effect_message@@J@ZJ@Z
 template<> void t_message_queue<s_effect_message, 512>::process_messages(void (*callback)(s_effect_message *, long), long parameter)
 {
     long message_limit = message_count.peek();
@@ -815,7 +815,7 @@ template<long k_bit_count> void c_synchronized_bitvector<k_bit_count>::set_bit(l
 #if !defined(_XBOX) || defined(__clang__)
 template void c_synchronized_bitvector<512>::set_bit(long index, bool set);
 #endif
-// @address 0x4fb848 ?__tls_set_g_effect_data_allocator@@YAXPAX@Z
+// @address 0x515688 ?__tls_set_g_effect_data_allocator@@YAXPAX@Z
 void __tls_set_g_effect_data_allocator(void *object)
 {
     data_set_new_base_address((s_data_array **)&command_script_data, (s_data_array *)object);
@@ -854,7 +854,7 @@ static __forceinline void effects_stop_looping_sound(effect_datum *effect)
     }
 }
 
-// @address 0x2345b0 ?effect_stop@@YAXJ_N@Z
+// @address 0x2451d0 ?effect_stop@@YAXJ_N@Z
 void effect_stop(long effect_index, bool detach)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -877,7 +877,7 @@ static __forceinline void effects_datum_initialize_isolated(s_data_array *data, 
     data->isolated_next_identifier++;
 }
 
-// @address 0xf7848 ?datum_new_in_range@@YAJPAUs_data_array@@JJ_N@Z
+// @address 0x107710 ?datum_new_in_range@@YAJPAUs_data_array@@JJ_N@Z
 long datum_new_in_range(s_data_array *data, long minimum_index, long count, bool isolated)
 {
     long result = -1;
@@ -907,7 +907,7 @@ long datum_new_in_range(s_data_array *data, long minimum_index, long count, bool
     return result;
 }
 
-// @address 0xf8140 ?effect_delete_internal@@YAXJ_N@Z
+// @address 0x108008 ?effect_delete_internal@@YAXJ_N@Z
 void effect_delete_internal(long effect_index, bool detach)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -931,7 +931,7 @@ static __forceinline unsigned long *effect_get_random_seed_address(bool determin
     return (unsigned long *)&effect->random_seed;
 }
 
-// @address 0x234d78 ?effect_update_first_person_user_flags@@YAXJJ_N@Z
+// @address 0x245998 ?effect_update_first_person_user_flags@@YAXJJ_N@Z
 void effect_update_first_person_user_flags(long object_index, long user_index, bool first_person)
 {
     for (long effect_index = ::data_next_index(effect_data, -1); effect_index != -1;
@@ -947,7 +947,7 @@ void effect_update_first_person_user_flags(long object_index, long user_index, b
     }
 }
 
-// @address 0x234e78 ?effect_real_random_range@@YAMPBD_NPBUeffect_datum@@MM@Z
+// @address 0x245a98 ?effect_real_random_range@@YAMPBD_NPBUeffect_datum@@MM@Z
 float effect_real_random_range(const char *name, bool deterministic, const effect_datum *effect, float minimum, float maximum)
 {
     unsigned long *seed = effect_get_random_seed_address(deterministic, effect);
@@ -963,7 +963,7 @@ static __forceinline float effects_scale_random_range_value(const effect_datum *
     return value;
 }
 
-// @address 0x234f10 ?effect_real_random_range@@YAMPBD_NPBUeffect_datum@@MMKKF@Z
+// @address 0x245b30 ?effect_real_random_range@@YAMPBD_NPBUeffect_datum@@MMKKF@Z
 float effect_real_random_range(const char *name, bool deterministic, const effect_datum *effect, float minimum, float maximum,
     unsigned long mask_a, unsigned long mask_b, short index)
 {
@@ -974,7 +974,7 @@ float effect_real_random_range(const char *name, bool deterministic, const effec
 
 
 
-// @address 0x234fb0 ?effect_random_direction3d@@YAXPBD_NPBUeffect_datum@@PATreal_vector3d@@@Z
+// @address 0x245bd0 ?effect_random_direction3d@@YAXPBD_NPBUeffect_datum@@PATreal_vector3d@@@Z
 void effect_random_direction3d(const char *name, bool deterministic, const effect_datum *effect, real_vector3d *direction)
 {
     unsigned long *seed = effect_get_random_seed_address(deterministic, effect);
@@ -983,7 +983,7 @@ void effect_random_direction3d(const char *name, bool deterministic, const effec
 }
 
 // event_allocate (0x235450)
-// @address 0x235450 event_allocate
+// @address 0x246070 event_allocate
 extern "C" long event_allocate(const s_effect_definition *definition)
 {
     bool deterministic = definition->flags.test(_effect_definition_first_person_visibility_bit);
@@ -1017,7 +1017,7 @@ extern "C" long event_allocate(const s_effect_definition *definition)
     return result;
 }
 
-// @address 0x2355c0 ?event_destroy@@YAXJE@Z
+// @address 0x2461e0 ?event_destroy@@YAXJE@Z
 void event_destroy(long event_index, unsigned char count_index)
 {
     if (event_index != -1) {
@@ -1029,7 +1029,7 @@ void event_destroy(long event_index, unsigned char count_index)
     }
 }
 
-// @address 0x235650 ?effect_set_event@@YAXJF@Z
+// @address 0x246270 ?effect_set_event@@YAXJF@Z
 void effect_set_event(long effect_index, short event_block_index)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -1102,7 +1102,7 @@ static __forceinline bool effect_should_skip_event(const effect_datum *effect, l
     return skip;
 }
 
-// @address 0x238708 ?effect_get_next_event_index@@YAJPAUeffect_datum@@@Z
+// @address 0x249328 ?effect_get_next_event_index@@YAJPAUeffect_datum@@@Z
 long effect_get_next_event_index(effect_datum *effect)
 {
     const s_effect_definition *definition = TAG_GET('effe', const s_effect_definition, effect->definition_index);
@@ -1126,7 +1126,7 @@ long effect_get_next_event_index(effect_datum *effect)
 }
 
 
-// @address 0x2388a0 ?effect_start_event@@YAXJJ@Z
+// @address 0x2494c0 ?effect_start_event@@YAXJJ@Z
 void effect_start_event(long effect_index, long event_index)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -1163,7 +1163,7 @@ void effect_start_event(long effect_index, long event_index)
     }
 }
 
-// @address 0x238a60 ?effect_restart_all_events@@YAXJ@Z
+// @address 0x249680 ?effect_restart_all_events@@YAXJ@Z
 void effect_restart_all_events(long effect_index)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -1182,7 +1182,7 @@ static __forceinline effect_location_datum *effects_location_get(long location_i
     return datum_get<effect_location_datum>(g_effect_location_data, location_index);
 }
 
-// @address 0x234870 ?effect_delete_locations@@YAXJ@Z
+// @address 0x245490 ?effect_delete_locations@@YAXJ@Z
 void effect_delete_locations(long effect_index)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -1207,7 +1207,7 @@ void effect_delete_locations(long effect_index)
 }
 
 
-// @address 0x2382e8 ?effect_add_render_location@@YAXPBUs_effect_message@@@Z
+// @address 0x248f08 ?effect_add_render_location@@YAXPBUs_effect_message@@@Z
 void effect_add_render_location(const s_effect_message *message)
 {
     const s_effect_message *location_message = message;
@@ -1237,7 +1237,7 @@ void effect_add_render_location(const s_effect_message *message)
     }
 }
 
-// @address 0x234c90 ?effect_delete_first_person_locations@@YAXPAUeffect_datum@@@Z
+// @address 0x2458b0 ?effect_delete_first_person_locations@@YAXPAUeffect_datum@@@Z
 void effect_delete_first_person_locations(effect_datum *effect)
 {
     const s_effect_definition *definition = TAG_GET('effe', const s_effect_definition, effect->definition_index);
@@ -1330,7 +1330,7 @@ bool event_update_time(long effect_index, long event_index, float delta_time)
     return finished;
 }
 
-// @address 0x23af38 ?effect_location_get_next_instance@@YAPAUeffect_location_datum@@PBUeffect_datum@@PAJF@Z
+// @address 0x24bb58 ?effect_location_get_next_instance@@YAPAUeffect_location_datum@@PBUeffect_datum@@PAJF@Z
 effect_location_datum *effect_location_get_next_instance(const effect_datum *effect, long *location_index, short type)
 {
     long next_location_index = effect_location_find_next_of_type(effect, *location_index, type);
@@ -1355,7 +1355,7 @@ static __forceinline bool effects_cluster_visibility_valid(const effect_datum *e
     return cluster_reference_valid(&effect->cluster_reference) || inl_cinematic_in_progress();
 }
 
-// @address 0x239350 ?effect_update_visibility@@YA_NJ@Z
+// @address 0x249f70 ?effect_update_visibility@@YA_NJ@Z
 bool effect_update_visibility(long effect_index)
 {
     effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -1381,7 +1381,7 @@ bool effect_update_visibility(long effect_index)
     return effect == 0;
 }
 
-// @address 0x238d10 ?effect_update_time@@YA_NJM@Z
+// @address 0x249930 ?effect_update_time@@YA_NJM@Z
 bool effect_update_time(long effect_index, float delta_time)
 {
     effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -1416,7 +1416,7 @@ bool effect_update_time(long effect_index, float delta_time)
     return effect == 0;
 }
 
-// @address 0x239528 ?effect_update@@YAXJM@Z
+// @address 0x24a148 ?effect_update@@YAXJM@Z
 void effect_update(long effect_index, float time_step)
 {
     unsigned char done = effect_update_object(effect_index);
@@ -1427,7 +1427,7 @@ void effect_update(long effect_index, float time_step)
 }
 
 
-// @address 0x23b460 ?effect_set_location_vector@@YAXJPBTreal_vector3d@@@Z
+// @address 0x24c080 ?effect_set_location_vector@@YAXJPBTreal_vector3d@@@Z
 void effect_set_location_vector(long effect_index, const real_vector3d *vector)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -1445,7 +1445,7 @@ void effect_set_location_vector(long effect_index, const real_vector3d *vector)
 }
 
 
-// @address 0x23b560 ?effect_ping@@YA_NJJMM_N@Z
+// @address 0x24c180 ?effect_ping@@YA_NJJMM_N@Z
 bool effect_ping(long effect_index, long definition_index, float scale_a, float scale_b, bool force_restart)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -1462,13 +1462,13 @@ bool effect_ping(long effect_index, long definition_index, float scale_a, float 
 }
 
 
-// @address 0x113cec0 ?render_visibility_collection_globals@@3Us_render_visibility_collection_globals@@A
+// @address 0x1199860 ?render_visibility_collection_globals@@3Us_render_visibility_collection_globals@@A
 static __forceinline const s_damage_owner &effects_creation_default_damage_owner()
 {
     return *damage_owner_unknown();
 }
 
-// @address 0xf6d30 ?effect_creation_data_initialize@@YAXPAUs_effect_creation_data@@@Z
+// @address 0x106bf8 ?effect_creation_data_initialize@@YAXPAUs_effect_creation_data@@@Z
 void effect_creation_data_initialize(s_effect_creation_data *creation_data)
 {
     memset(creation_data, 0, sizeof(*creation_data));
@@ -1489,7 +1489,7 @@ void effect_creation_data_initialize(s_effect_creation_data *creation_data)
     creation_data->location_index = -1;
     creation_data->particle_system_index = -1;
 }
-// @address 0x233b10 ?effect_in_player_range@@YA_NPBUs_effect_creation_data@@@Z
+// @address 0x244730 ?effect_in_player_range@@YA_NPBUs_effect_creation_data@@@Z
 bool effect_in_player_range(const s_effect_creation_data *creation_data)
 {
     bool in_range = true;
@@ -1521,7 +1521,7 @@ bool effect_in_player_range(const s_effect_creation_data *creation_data)
 }
 
 
-// @address 0x23b788 ?effect_initialize_lightprobe_slot@@YAXJPBUs_effect_creation_data@@@Z
+// @address 0x24c3a8 ?effect_initialize_lightprobe_slot@@YAXJPBUs_effect_creation_data@@@Z
 void effect_initialize_lightprobe_slot(long effect_index, const s_effect_creation_data *creation_data)
 {
     const effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -1538,7 +1538,7 @@ void effect_initialize_lightprobe_slot(long effect_index, const s_effect_creatio
     slot->weight = 0.0f;
 }
 
-// @address 0x23b868 ?effect_allocate_lightprobe_slot@@YAXPAUeffect_datum@@PBUs_effect_creation_data@@@Z
+// @address 0x24c488 ?effect_allocate_lightprobe_slot@@YAXPAUeffect_datum@@PBUs_effect_creation_data@@@Z
 void effect_allocate_lightprobe_slot(effect_datum *effect, const s_effect_creation_data *creation_data)
 {
     const s_effect_definition *definition = TAG_GET('effe', const s_effect_definition, effect->definition_index);
@@ -1569,7 +1569,7 @@ static __forceinline const s_geometry_sample *effect_get_geometry_sample(long li
     return sample;
 }
 
-// @address 0x23bc40 effect_set_camera_info
+// @address 0x24c860 effect_set_camera_info
 extern "C" void effect_set_camera_info(const s_effect_camera_source *source)
 {
     g_effect_camera_info.matrix.scale = 1.0f;
@@ -1587,14 +1587,14 @@ extern "C" void effect_set_camera_info(const s_effect_camera_source *source)
 
 
 extern "C" {
-// @address 0x7bf420 g_contrail_frame_shader_pair
-// @address 0x7bf690 g_light_volume_gpu_update_shader
+// @address 0x7dfe80 g_contrail_frame_shader_pair
+// @address 0x7e00f0 g_light_volume_gpu_update_shader
 
-// @address 0x7bf724 g_light_volume_gpu_render_shader
+// @address 0x7e0184 g_light_volume_gpu_render_shader
 
 }
 
-// @address 0x7bf4b4 g_effect_shader_cache
+// @address 0x7dff14 g_effect_shader_cache
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_gpu_global_vertex_shader<c_light_volume_gpu::s_render_vertex_shader_constant_list> g_effect_shader_cache =
@@ -1604,7 +1604,7 @@ s_gpu_global_vertex_shader<c_light_volume_gpu::s_render_vertex_shader_constant_l
 };
 }
 #endif
-// @address 0x233230 ?effects_initialize_for_new_map@@YAXXZ
+// @address 0x243e50 ?effects_initialize_for_new_map@@YAXXZ
 void effects_initialize_for_new_map(void)
 {
     int particle_limits_definition_index;
@@ -1650,7 +1650,7 @@ void effects_initialize_for_new_map(void)
     g_effect_location_warning_count = reset_count;
     effect_counts[0].location_count = 0;
 }
-// @address 0x233310 ?effects_dispose_from_old_map@@YAXXZ
+// @address 0x243f30 ?effects_dispose_from_old_map@@YAXXZ
 void effects_dispose_from_old_map(void)
 {
  ((s_data_array *)g_light_volume_gpu_row_data)->valid = 0;
@@ -1686,7 +1686,7 @@ static __forceinline float effects_random_fraction(const char *name, bool determ
     random_seed_next(seed);
     return (float)(double)(*seed >> 16) * k_random_word_normalization;
 }
-// @address 0x235058 ?effect_random_translational_velocity@@YAXPBD_NPBUeffect_datum@@PBTreal_vector3d@@PAT2@4MMMKK@Z
+// @address 0x245c78 ?effect_random_translational_velocity@@YAXPBD_NPBUeffect_datum@@PBTreal_vector3d@@PAT2@4MMMKK@Z
 void effect_random_translational_velocity(const char *name, bool deterministic, const effect_datum *effect,
     const real_vector3d *base_direction, real_vector3d *direction, real_vector3d *velocity, float minimum, float maximum, float angle,
     unsigned long mask_a, unsigned long mask_b)
@@ -1705,7 +1705,7 @@ void effect_random_translational_velocity(const char *name, bool deterministic, 
     velocity->k = direction->k * speed;
 }
 
-// @address 0x239c80 ?effect_get_part_to_node@@YAXPBUeffect_part_definition@@PBUreal_matrix4x3@@PAU2@@Z
+// @address 0x24a8a0 ?effect_get_part_to_node@@YAXPBUeffect_part_definition@@PBUreal_matrix4x3@@PAU2@@Z
 void effect_get_part_to_node(const effect_part_definition *part, const real_matrix4x3 *node_matrix, real_matrix4x3 *part_to_node)
 {
     matrix4x3_rotation_from_angles(part_to_node, part->relative_orientation.yaw, part->relative_orientation.pitch, 0.0f);
@@ -1713,7 +1713,7 @@ void effect_get_part_to_node(const effect_part_definition *part, const real_matr
     matrix4x3_compute_product(node_matrix, part_to_node, part_to_node);
 }
 
-// @address 0x239048 ?effect_update_object@@YA_NJ@Z
+// @address 0x249c68 ?effect_update_object@@YA_NJ@Z
 bool effect_update_object(long effect_index)
 {
     effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -1817,7 +1817,7 @@ static __forceinline effect_location_datum *effects_accelerate_next_location(con
     }
     return location;
 }
-// @address 0x239928 effect_apply_accelerations
+// @address 0x24a548 effect_apply_accelerations
 extern "C" void effect_apply_accelerations(effect_datum *effect, long event_index, float elapsed_time)
 {
     if (elapsed_time <= 0.0f)
@@ -1875,7 +1875,7 @@ extern "C" void effect_apply_accelerations(effect_datum *effect, long event_inde
     }
 }
 
-// @address 0x23afa0 ?effect_get_node_matrix@@YAXPBUeffect_datum@@FPAUreal_matrix4x3@@@Z
+// @address 0x24bbc0 ?effect_get_node_matrix@@YAXPBUeffect_datum@@FPAUreal_matrix4x3@@@Z
 void effect_get_node_matrix(const effect_datum *effect, short node_index, real_matrix4x3 *matrix)
 {
     if (node_index != -1 && (node_index & 0x8000) && effect->first_person) {
@@ -1918,7 +1918,7 @@ static __forceinline long game_looping_sound_new(long definition_index, long eff
     }
     return looping_sound_index;
 }
-// @address 0x234688 ?effect_start@@YAXJ@Z
+// @address 0x2452a8 ?effect_start@@YAXJ@Z
 void effect_start(long effect_index)
 {
     c_render_batch batch;
@@ -1962,7 +1962,7 @@ static __forceinline effect_location_datum *effects_next_location_instance(const
     }
     return location;
 }
-// @address 0x235f80 effect_get_first_location_matrix
+// @address 0x246ba0 effect_get_first_location_matrix
 extern "C" const real_matrix4x3 *effect_get_first_location_matrix(const effect_datum *effect, real_matrix4x3 *matrix)
 {
     const s_effect_definition *definition = TAG_GET('effe', const s_effect_definition, effect->definition_index);
@@ -1985,8 +1985,8 @@ extern "C" const real_matrix4x3 *effect_get_first_location_matrix(const effect_d
     }
     return 0;
 }
-// @address 0xbab88 ?scenario_location_from_point@@YAXPAUs_location@@PBTreal_point3d@@@Z
-// @address 0x236068 ?effect_get_location_from_object@@YA_NPAUeffect_datum@@@Z
+// @address 0xca978 ?scenario_location_from_point@@YAXPAUs_location@@PBTreal_point3d@@@Z
+// @address 0x246c88 ?effect_get_location_from_object@@YA_NPAUeffect_datum@@@Z
 bool effect_get_location_from_object(effect_datum *effect)
 {
     real_matrix4x3 matrix;
@@ -1999,7 +1999,7 @@ bool effect_get_location_from_object(effect_datum *effect)
     return effect->cluster_reference.bsp_index != -1;
 }
 
-// @address 0x2360e0 ?effect_get_transformed_location@@YAPBUreal_matrix4x3@@PBUeffect_datum@@PBUeffect_location_datum@@PAU1@@Z
+// @address 0x246d00 ?effect_get_transformed_location@@YAPBUreal_matrix4x3@@PBUeffect_datum@@PBUeffect_location_datum@@PAU1@@Z
 const real_matrix4x3 *effect_get_transformed_location(const effect_datum *effect, const effect_location_datum *location, real_matrix4x3 *matrix)
 {
     if (location->node_index != 0xffff && effect->object_index != -1) {
@@ -2030,7 +2030,7 @@ static __forceinline void effects_build_location(const effect_datum *effect, sho
         effect_get_node_matrix(effect, node_index, matrix);
     }
 }
-// @address 0x236150 ?effect_get_transformed_location_world_or_local@@YAPBUreal_matrix4x3@@PBUeffect_datum@@PBUeffect_location_datum@@PAU1@_N@Z
+// @address 0x246d70 ?effect_get_transformed_location_world_or_local@@YAPBUreal_matrix4x3@@PBUeffect_datum@@PBUeffect_location_datum@@PAU1@_N@Z
 const real_matrix4x3 *effect_get_transformed_location_world_or_local(
     const effect_datum *effect, const effect_location_datum *location, real_matrix4x3 *matrix, bool first_person)
 {
@@ -2049,14 +2049,14 @@ const real_matrix4x3 *effect_get_transformed_location_world_or_local(
 }
 
 
-// @address 0x8c43ac g_particle_default_used_states
+// @address 0x8e6408 g_particle_default_used_states
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 unsigned long g_particle_default_used_states;
 }
 #endif
 
-// @address 0x2369a0 ?effect_update_particle_locations@@YAXPBUeffect_datum@@PAVc_particle_system@@PBUreal_matrix4x3@@@Z
+// @address 0x2475c0 ?effect_update_particle_locations@@YAXPBUeffect_datum@@PAVc_particle_system@@PBUreal_matrix4x3@@@Z
 void effect_update_particle_locations(const effect_datum *effect, c_particle_system *particle_system, const real_matrix4x3 *matrix)
 {
     const c_particle_system_definition *definition = particle_system->get_particle_system_definition();
@@ -2108,7 +2108,7 @@ void effect_update_particle_locations(const effect_datum *effect, c_particle_sys
     }
 }
 
-// @address 0x122888 effect_spawn_impact_effects
+// @address 0x132760 effect_spawn_impact_effects
 extern "C" int effect_spawn_impact_effects(const long *effect_indices, const real_point3d *position, const real_vector3d *normal,
     const real_vector3d *direction, const s_location *location, const real_plane3d *plane)
 {
@@ -2130,7 +2130,7 @@ extern "C" int effect_spawn_impact_effects(const long *effect_indices, const rea
     } while ((unsigned int)count != 0);
     return result;
 }
-// @address 0x2374e8 ?event_request_light_volume_system_location@@YAXJJPBUeffect_part_definition@@PBUreal_matrix4x3@@_N@Z
+// @address 0x248108 ?event_request_light_volume_system_location@@YAXJJPBUeffect_part_definition@@PBUreal_matrix4x3@@_N@Z
 void event_request_light_volume_system_location(
     long effect_index, long event_index, const effect_part_definition *part, const real_matrix4x3 *matrix, bool local_space)
 {
@@ -2153,7 +2153,7 @@ void event_request_light_volume_system_location(
     }
 }
 
-// @address 0x23d658 ?effect_attachment_update_position@@YA_NPAUeffects_node_attachment@@@Z
+// @address 0x24e208 ?effect_attachment_update_position@@YA_NPAUeffects_node_attachment@@@Z
 bool effect_attachment_update_position(effects_node_attachment *attachment)
 {
     bool result = true;
@@ -2166,7 +2166,7 @@ bool effect_attachment_update_position(effects_node_attachment *attachment)
     return result;
 }
 
-// @address 0x23cd08 ?try_to_append_message_queue@?$t_message_queue@Us_effect_message@@$0CAA@@@QAAJPAV1@@Z
+// @address 0x24d8b8 ?try_to_append_message_queue@?$t_message_queue@Us_effect_message@@$0CAA@@@QAAJPAV1@@Z
 template<> long t_message_queue<s_effect_message, 512>::try_to_append_message_queue(t_message_queue *source)
 {
     long count = source->message_count.peek();
@@ -2187,13 +2187,13 @@ static __forceinline long effects_prepend_message_queue(t_message_queue<s_effect
     source->message_count.set(count);
     return failed;
 }
-// @address 0x23c530 ?adopt_old_effect_render_message_queue@@YAXPAX@Z
+// @address 0x24d150 ?adopt_old_effect_render_message_queue@@YAXPAX@Z
 void adopt_old_effect_render_message_queue(void *allocation)
 {
     effects_prepend_message_queue((t_message_queue<s_effect_message, 512> *)g_effect_message_queue, (t_message_queue<s_effect_message, 512> *)allocation);
 }
 
-// @address 0x238408 effect_refresh_particles
+// @address 0x249028 effect_refresh_particles
 extern "C" void effect_refresh_particles(long effect_index)
 {
     const effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -2204,7 +2204,7 @@ extern "C" void effect_refresh_particles(long effect_index)
     effect_generate_lens_flares(effect_index, true);
 }
 
-// @address 0x238510 event_refresh_particles
+// @address 0x249130 event_refresh_particles
 extern "C" void event_refresh_particles(long effect_index, long event_index)
 {
     const effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -2220,7 +2220,7 @@ extern "C" void event_refresh_particles(long effect_index, long event_index)
 
 }
 
-// @address 0x238618 ?effect_send_sample_lightmap_message@@YAXJ@Z
+// @address 0x249238 ?effect_send_sample_lightmap_message@@YAXJ@Z
 void effect_send_sample_lightmap_message(long effect_index)
 {
     const effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -2230,7 +2230,7 @@ void effect_send_sample_lightmap_message(long effect_index)
     effects_add_render_message(&message);
 }
 
-// @address 0x23b668 ?effect_update_attached_sound@@YA_NJPATreal_point3d@@PATreal_vector3d@@PAM@Z
+// @address 0x24c288 ?effect_update_attached_sound@@YA_NJPATreal_point3d@@PATreal_vector3d@@PAM@Z
 bool effect_update_attached_sound(long effect_index, real_point3d *point, real_vector3d *vector, float *scale)
 {
     bool result = false;
@@ -2244,7 +2244,7 @@ bool effect_update_attached_sound(long effect_index, real_point3d *point, real_v
                 real_matrix4x3 matrix;
                 const real_matrix4x3 *transform = effect_get_transformed_location(effect, location, &matrix);
                 *point = transform->position;
-                // match: 0x23b668: pointer __restrict qualifier prevents alias reload
+                // match: 0x24c288: pointer __restrict qualifier prevents alias reload
                 real_vector3d *__restrict forward = vector;
                 *forward = transform->forward;
                 if (definition->sound_scale_source != 0xff)
@@ -2277,7 +2277,7 @@ static __forceinline void effects_handle_deleted_localize_location(const effect_
         matrix4x3_compute_product(&node_matrix, &location->matrix, &location->matrix);
     }
 }
-// @address 0xf7998 ?effect_handle_deleted_object@@YAXJ@Z
+// @address 0x107860 ?effect_handle_deleted_object@@YAXJ@Z
 void effect_handle_deleted_object(long effect_index)
 {
     effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -2293,7 +2293,7 @@ void effect_handle_deleted_object(long effect_index)
         effect_location_datum *location;
         while ((location = effects_handle_deleted_next_location(effect, &location_index)) != 0) {
             effects_handle_deleted_localize_location(effect, location);
-            // match: 0xf7998: short pun keeps li -1 + sth; plain -1/0xffff folds to lis+ori+sth with an RA cascade.
+            // match: 0x107860: short pun keeps li -1 + sth; plain -1/0xffff folds to lis+ori+sth with an RA cascade.
             *(short *)&location->node_index = -1;
         }
     }
@@ -2331,7 +2331,7 @@ static __forceinline e_event_status effects_get_event_status_internal(long effec
         bool may_finish = !effects_status_flag_test(flags, _effect_cannot_be_restarted_bit);
         bool active = event->flags.test(_event_started_bit) && !event->flags.test(_event_finished_bit);
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x146870: the 0.0f is read at +0x320 off the k_real_constant_pool base (lis/addi/lfs); a literal is one lis/lfs and shifts the function
+        // match: 0x1568e0: the 0.0f is read at +0x320 off the k_real_constant_pool base (lis/addi/lfs); a literal is one lis/lfs and shifts the function
         *fraction = event->flags.test(_event_started_bit) ? event->time / event->duration : k_real_constant_pool[200];
 #else
         *fraction = event->flags.test(_event_started_bit) ? event->time / event->duration : 0.0f;
@@ -2343,13 +2343,13 @@ static __forceinline e_event_status effects_get_event_status_internal(long effec
     *fraction = 1.0f;
     return _event_status_invalid;
 }
-// @address 0x146870 ?effect_get_event_status@@YA?AW4e_event_status@@JJGPAM@Z
+// @address 0x1568e0 ?effect_get_event_status@@YA?AW4e_event_status@@JJGPAM@Z
 e_event_status effect_get_event_status(long effect_index, long event_block_index, unsigned short event_counter, float *fraction)
 {
     return effects_get_event_status_internal(effect_index, event_block_index, event_counter, fraction);
 }
 
-// @address 0x112048 ?effects_handle_deleted_object@@YAXJ@Z
+// @address 0x121f10 ?effects_handle_deleted_object@@YAXJ@Z
 void effects_handle_deleted_object(long object_index)
 {
     for (long effect_index = ::data_next_index(effect_data, -1); effect_index != -1;
@@ -2361,7 +2361,7 @@ void effects_handle_deleted_object(long object_index)
     }
 }
 
-// @address 0xf7ef0 effect_update_particle_query_record
+// @address 0x107db8 effect_update_particle_query_record
 extern "C" void effect_update_particle_query_record(c_particle_system *record)
 {
     s_data_array *effect_data = ::effect_data;
@@ -2425,7 +2425,7 @@ extern "C" void effect_update_particle_query_record(c_particle_system *record)
     }
     record->m_effect_index = -1;
 }
-// @address 0xf75e8 effect_get_reuse_mode
+// @address 0x1074b0 effect_get_reuse_mode
 extern "C" long effect_get_reuse_mode(const s_effect_creation_data *creation_data, long effect_index)
 {
     const effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -2444,7 +2444,7 @@ extern "C" long effect_get_reuse_mode(const s_effect_creation_data *creation_dat
     return 0;
 }
 
-// @address 0x2349b8 ?effect_destroy@@YAXJ_N@Z
+// @address 0x2455d8 ?effect_destroy@@YAXJ_N@Z
 void effect_destroy(long effect_index, bool delete_messages)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -2485,7 +2485,7 @@ static __forceinline bool effects_allocate_events(long effect_index)
     effect->event_index = event_allocate(TAG_GET('effe', const s_effect_definition, effect->definition_index));
     return effect->event_index != -1;
 }
-// @address 0x2351e0 ?effect_allocate@@YAJPBUs_effect_creation_data@@@Z
+// @address 0x245e00 ?effect_allocate@@YAJPBUs_effect_creation_data@@@Z
 long effect_allocate(const s_effect_creation_data *creation_data)
 {
     long effect_index = -1;
@@ -2533,7 +2533,7 @@ long effect_allocate(const s_effect_creation_data *creation_data)
 
 }
 
-// @address 0x239ce8 effect_get_part_to_world_matrix
+// @address 0x24a908 effect_get_part_to_world_matrix
 extern "C" void effect_get_part_to_world_matrix(
     const effect_datum *effect, const effect_part_definition *part, const effect_location_datum *location, real_matrix4x3 *part_to_world)
 {
@@ -2550,7 +2550,7 @@ extern "C" void effect_get_part_to_world_matrix(
     }
 }
 
-// @address 0x1460c0 effect_new_contrail_profile
+// @address 0x156130 effect_new_contrail_profile
 extern "C" long effect_new_contrail_profile(unsigned char limit_type, c_tag_index effect_index, long definition_index,
     unsigned char event_block_index, long event_counter, long unused, unsigned char render_type)
 {
@@ -2578,7 +2578,7 @@ extern "C" long effect_new_contrail_profile(unsigned char limit_type, c_tag_inde
     }
     return profile_index;
 }
-// @address 0x1461c0 effect_contrail_profile_add_location
+// @address 0x156230 effect_contrail_profile_add_location
 extern "C" long effect_contrail_profile_add_location(s_effect_contrail_profile *profile, s_effects_contrail_spawn_parameters *spawn, long seed)
 {
     long node_index = particle_new_location_from_spawn(profile->limit_type,
@@ -2603,20 +2603,20 @@ extern "C" long effect_contrail_profile_add_location(s_effect_contrail_profile *
     }
     return node_index;
 }
-// @address 0x232ce8 ?__tls_set_g_contrail_location_allocator@@YAXPAX@Z
-// @address 0x232d10 ?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z
-// @address 0x232ca0 ?__tls_set_g_prop_data_allocator@@YAXPAX@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x2b46d8 ?dispose_from_map@c_contrail_system@@SAXXZ
-// @address 0x2b3fc0 ?dispose_from_map@c_particle_system@@SAXXZ
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x116558 ?matrix4x3_rotation_from_angles@@YAXPAUreal_matrix4x3@@MMM@Z
-// @address 0xade58 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x88cd0 ?observer_try_and_get_camera@@YAPBUs_observer_result@@J@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x9b278 ?rotate_vector_about_axis@@YAPATreal_vector3d@@PAT1@PBT1@MM@Z
-// @address 0x473b48 ?first_person_weapon_get_weapon_slot@@YAJJJ@Z
+// @address 0x243908 ?__tls_set_g_contrail_location_allocator@@YAXPAX@Z
+// @address 0x243930 ?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z
+// @address 0x2438c0 ?__tls_set_g_prop_data_allocator@@YAXPAX@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x2ca018 ?dispose_from_map@c_contrail_system@@SAXXZ
+// @address 0x2c9900 ?dispose_from_map@c_particle_system@@SAXXZ
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x126420 ?matrix4x3_rotation_from_angles@@YAXPAUreal_matrix4x3@@MMM@Z
+// @address 0xbdc38 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x98cd0 ?observer_try_and_get_camera@@YAPBUs_observer_result@@J@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0xab050 ?rotate_vector_about_axis@@YAPATreal_vector3d@@PAT1@PBT1@MM@Z
+// @address 0x48aac0 ?first_person_weapon_get_weapon_slot@@YAJJJ@Z
 static __forceinline long effects_attachment_next_index(s_data_array *array, long index)
 {
     long next_absolute_index = ::data_next_absolute_index(array, (unsigned short)(index + 1));
@@ -2627,7 +2627,7 @@ static __forceinline long effects_attachment_next_index(s_data_array *array, lon
     }
     return next_index;
 }
-// @address 0x116680 effect_update_attachments
+// @address 0x126548 effect_update_attachments
 extern "C" void effect_update_attachments(float delta_time)
 {
     for (long attachment_index = ::data_next_index(g_static_lighting_effect_attachments, -1); attachment_index != -1;
@@ -2652,8 +2652,8 @@ extern "C" void effect_update_attachments(float delta_time)
 }
 
 
-// @address 0xc1510 ?game_test_cluster_activation@@YA_NPBUs_cluster_reference@@@Z
-// @address 0x238ed8 effect_update_location_from_object
+// @address 0xd1338 ?game_test_cluster_activation@@YA_NPBUs_cluster_reference@@@Z
+// @address 0x249af8 effect_update_location_from_object
 extern "C" void effect_update_location_from_object(effect_datum *effect)
 {
     long object_index = effect->object_index;
@@ -2721,7 +2721,7 @@ static __forceinline void effects_marker_copy_point_words(const real_point3d * s
     effects_marker_copy_component(&destination->y,&source->y);
     effects_marker_copy_component(&destination->z,&source->z);
 }
-// @address 0x235da0 ?effect_marker_list_get_marker@@YAXPAUobject_marker@@PBUeffect_marker_list@@FPBUreal_plane3d@@@Z
+// @address 0x2469c0 ?effect_marker_list_get_marker@@YAXPAUobject_marker@@PBUeffect_marker_list@@FPBUreal_plane3d@@@Z
 void effect_marker_list_get_marker(object_marker *marker, const effect_marker_list *list, short marker_index, const real_plane3d *plane)
 {
     real_point3d position;
@@ -2753,7 +2753,7 @@ void effect_marker_list_get_marker(object_marker *marker, const effect_marker_li
 
 }
 
-// @address 0x33dea8 effect_damage_batch_find_or_create_entry
+// @address 0x353d78 effect_damage_batch_find_or_create_entry
 extern "C" long effect_damage_batch_find_or_create_entry(c_render_batch *cache, const s_damage_data *request)
 {
     long result = -1;
@@ -2782,7 +2782,7 @@ extern "C" long effect_damage_batch_find_or_create_entry(c_render_batch *cache, 
     return result;
 }
 
-// @address 0x33dff8 effect_damage_batch_add_record
+// @address 0x353ec8 effect_damage_batch_add_record
 extern "C" void effect_damage_batch_add_record(
     c_render_batch *cache, long record_index, long entry_index, const s_damage_data *request)
 {
@@ -2812,7 +2812,7 @@ static __forceinline long effects_damage_batch_new_record(c_render_batch *cache)
     }
     return -1;
 }
-// @address 0x33e100 effect_damage_batch_add_request
+// @address 0x353fd0 effect_damage_batch_add_request
 extern "C" bool effect_damage_batch_add_request(c_render_batch *cache, const s_damage_data *request)
 {
     bool success = false;
@@ -2852,7 +2852,7 @@ static __forceinline void effects_request_system(long effect_index, long event_i
         effect_send_render_message(&message);
     }
 }
-// @address 0x236c78 ?event_request_contrail_system@@YAXJJPBUeffect_part_definition@@J@Z
+// @address 0x247898 ?event_request_contrail_system@@YAXJJPBUeffect_part_definition@@J@Z
 void event_request_contrail_system(long effect_index, long event_index, const effect_part_definition *part, long part_index)
 {
     const effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -2880,7 +2880,7 @@ static __forceinline unsigned char effect_cinematic_update_active()
         active = cinematics->in_progress;
     return active;
 }
-// @address 0x2372a0 effect_update_contrail_system
+// @address 0x247ec0 effect_update_contrail_system
 extern "C" void effect_update_contrail_system(s_effect_update_location *record, float value)
 {
     s_data_array *array = ::effect_data;
@@ -2911,7 +2911,7 @@ extern "C" void effect_update_contrail_system(s_effect_update_location *record, 
     }
     record->effect_index = -1;
 }
-// @address 0x2373f0 ?event_request_light_volume_system@@YAXJJPBUeffect_part_definition@@J@Z
+// @address 0x248010 ?event_request_light_volume_system@@YAXJJPBUeffect_part_definition@@J@Z
 void event_request_light_volume_system(long effect_index, long event_index, const effect_part_definition *part, long part_index)
 {
     const effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -2929,7 +2929,7 @@ void event_request_light_volume_system(long effect_index, long event_index, cons
         effect_send_render_message(&message);
     }
 }
-// @address 0x237768 event_request_beam_system
+// @address 0x248388 event_request_beam_system
 extern "C" void event_request_beam_system(long effect_index, long event_index, const effect_part_definition *part, long part_index)
 {
     const effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -2948,7 +2948,7 @@ extern "C" void event_request_beam_system(long effect_index, long event_index, c
     }
 }
 
-// @address 0x236820 ?event_create_particle_system@@YAXPBUs_effect_message@@@Z
+// @address 0x247440 ?event_create_particle_system@@YAXPBUs_effect_message@@@Z
 void event_create_particle_system(const s_effect_message *message)
 {
     const s_effect_message_particle *parameters = &message->particle;
@@ -2977,11 +2977,11 @@ void event_create_particle_system(const s_effect_message *message)
 
 }
 
-// @address 0x2b4840 ?create@c_contrail_system@@SAJEJJEJJE@Z
-// @address 0x236ef8 event_create_contrail_system
+// @address 0x2ca180 ?create@c_contrail_system@@SAJEJJEJJE@Z
+// @address 0x247b18 event_create_contrail_system
 extern "C" void event_create_contrail_system(const s_effect_message *message)
 {
-    // match: 0x236ef8: pointer __restrict qualifier prevents alias reload
+    // match: 0x247b18: pointer __restrict qualifier prevents alias reload
     const s_effect_message *__restrict source = message;
     unsigned short event_block_index = message->event_block_index;
     const s_effect_message_system *parameters = &message->system;
@@ -3005,10 +3005,10 @@ extern "C" void event_create_contrail_system(const s_effect_message *message)
 
 }
 
-// @address 0x237650 event_create_contrail_profile
+// @address 0x248270 event_create_contrail_profile
 extern "C" void event_create_contrail_profile(const s_effect_message *message)
 {
-    // match: 0x237650: pointer __restrict qualifier prevents alias reload
+    // match: 0x248270: pointer __restrict qualifier prevents alias reload
     const s_effect_message *__restrict source = message;
     unsigned short event_block_index = message->event_block_index;
     const s_effect_message_system *parameters = &message->system;
@@ -3029,10 +3029,10 @@ extern "C" void event_create_contrail_profile(const s_effect_message *message)
     } else g_effect_last_contrail_profile_index = -1;
 
 }
-// @address 0x2379d8 ?event_create_light_volume_system@@YAXPBUs_effect_message@@@Z
+// @address 0x2485f8 ?event_create_light_volume_system@@YAXPBUs_effect_message@@@Z
 void event_create_light_volume_system(const s_effect_message *message)
 {
-    // match: 0x2379d8: pointer __restrict qualifier prevents alias reload
+    // match: 0x2485f8: pointer __restrict qualifier prevents alias reload
     const s_effect_message *__restrict source = message;
     unsigned short event_block_index = message->event_block_index;
     const s_effect_message_system *parameters = &message->system;
@@ -3070,7 +3070,7 @@ static __forceinline void effects_reset_make_invalid(s_data_array *array)
 {
     array->valid = false;
 }
-// @address 0x233438 ?effects_reset@@YAXXZ
+// @address 0x244058 ?effects_reset@@YAXXZ
 void effects_reset()
 {
     s_iterator it;
@@ -3105,7 +3105,7 @@ void effects_reset()
     effects_reset_make_invalid((s_data_array *)g_light_volume_system_data);
     c_light_volume_system::initialize_for_map();
 }
-// @address 0x233588 ?effects_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x2441a8 ?effects_initialize_for_new_structure_bsp@@YAXK@Z
 void effects_initialize_for_new_structure_bsp(unsigned long structure_bsp_mask)
 {
     long index = ::data_next_index(effect_data, -1);
@@ -3136,16 +3136,16 @@ void effects_initialize_for_new_structure_bsp(unsigned long structure_bsp_mask)
 }
 
 // March body is empty; the release image folds it into the shared bare blr at 0x5bec98.
-// @address 0x5bec98 ?effects_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x233de8 ?effects_dispose_from_old_structure_bsp@@YAXK@Z
 void effects_dispose_from_old_structure_bsp(unsigned long structure_bsp_mask)
 {
 }
-// @address 0x233748 effects_process_pending_effects
+// @address 0x244368 effects_process_pending_effects
 extern "C" void effects_process_pending_effects(unsigned long structure_bsp_mask)
 {
     effects_flush_pending_effects();
 }
-// @address 0x233750 effects_delete_unused_for_new_map
+// @address 0x244370 effects_delete_unused_for_new_map
 extern "C" void effects_delete_unused_for_new_map(const s_game_non_bsp_zone_set *old_zone_set, const s_game_non_bsp_zone_set *new_zone_set,
     c_scenario_resource_registry *pending_zone_registry)
 {
@@ -3301,7 +3301,7 @@ static __forceinline const long &effects_lens_first_location(const effect_datum 
 }
 
 
-// @address 0x239590 effect_create_lens_flares
+// @address 0x24a1b0 effect_create_lens_flares
 extern "C" void effect_create_lens_flares(long effect_index, long user_index)
 {
     effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -3375,7 +3375,7 @@ extern "C" void effect_create_lens_flares(long effect_index, long user_index)
 }
 
 
-// @address 0x237860 event_request_beam_system_location
+// @address 0x248480 event_request_beam_system_location
 extern "C" void event_request_beam_system_location(
     long effect_index, long event_index, const effect_part_definition *part, const real_matrix4x3 *matrix, unsigned char local_space)
 {
@@ -3397,7 +3397,7 @@ extern "C" void event_request_beam_system_location(
     }
 }
 
-// @address 0x238100 ?effect_generate_lens_flares@@YAXJ_N@Z
+// @address 0x248d20 ?effect_generate_lens_flares@@YAXJ_N@Z
 void effect_generate_lens_flares(long effect_index, bool local_space)
 {
     effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -3433,7 +3433,7 @@ void effect_generate_lens_flares(long effect_index, bool local_space)
 
 }
 
-// @address 0x237f70 ?event_request_decal_system@@YAXJJPBUeffect_part_definition@@PBUreal_matrix4x3@@@Z
+// @address 0x248b90 ?event_request_decal_system@@YAXJJPBUeffect_part_definition@@PBUreal_matrix4x3@@@Z
 void event_request_decal_system(long effect_index, long event_index, const effect_part_definition *part, const real_matrix4x3 *matrix)
 {
     const effect_datum *effect = datum_get<effect_datum>(::effect_data, effect_index);
@@ -3455,9 +3455,9 @@ void event_request_decal_system(long effect_index, long event_index, const effec
     effects_add_render_message(&message);
 }
 
-// @address 0x23b1e0 ?effect_ping_from_impact@@YA_NJMMPBUreal_matrix4x3@@PBTreal_vector3d@@PBTreal_point2d@@PBUreal_plane3d@@@Z
+// @address 0x24be00 ?effect_ping_from_impact@@YA_NJMMPBUreal_matrix4x3@@PBTreal_vector3d@@PBTreal_point2d@@PBUreal_plane3d@@@Z
 bool effect_ping_from_impact(long effect_index, float scale_a, float scale_b, const real_matrix4x3 *matrix, const real_vector3d *velocity,
-    // match: 0x23b1e0: pointer __restrict qualifier prevents alias reload
+    // match: 0x24be00: pointer __restrict qualifier prevents alias reload
     const real_point2d *__restrict coordinates, const real_plane3d *plane)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, effect_index);
@@ -3492,9 +3492,9 @@ bool effect_ping_from_impact(long effect_index, float scale_a, float scale_b, co
 
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_effects_common_epsilon = 0.0001f;
-// @address 0x16b908 ?half_to_real@@YAMG@Z
+// @address 0x17b980 ?half_to_real@@YAMG@Z
 static __forceinline float effects_lightprobe_normalize(real_vector3d *vector, float one, float epsilon)
 {
     float length = sqrtf(vector->i * vector->i + vector->j * vector->j + vector->k * vector->k);
@@ -3507,7 +3507,7 @@ static __forceinline float effects_lightprobe_normalize(real_vector3d *vector, f
     }
     return 0.0f;
 }
-// @address 0x2b8600 effect_sample_lightprobes
+// @address 0x2cdf40 effect_sample_lightprobes
 extern "C" e_geometry_sample_result effect_sample_lightprobes(const real_point3d *point, s_geometry_sample *result)
 {
     e_geometry_sample_result sample_result = _geometry_sample_result_no_lightprobes;
@@ -3610,7 +3610,7 @@ extern "C" e_geometry_sample_result effect_sample_lightprobes(const real_point3d
     return sample_result;
 }
 
-// @rdata 0x8203385c
+// @rdata 0x82033e58
 static const float k_effect_lightprobe_sample_height = 0.2f;
 static __forceinline e_geometry_sample_result effect_sample_lighting(const real_point3d *point, const real_vector3d *direction,
     const s_effect_definition *definition, s_geometry_sample *sample)
@@ -3621,7 +3621,7 @@ static __forceinline e_geometry_sample_result effect_sample_lighting(const real_
         result = effect_sample_lightprobes(point, (s_geometry_sample *)sample);
     return result;
 }
-// @address 0x23b938 ?effect_update_lighting_samples@@YAXPBUeffect_datum@@@Z
+// @address 0x24c558 ?effect_update_lighting_samples@@YAXPBUeffect_datum@@@Z
 void effect_update_lighting_samples(const effect_datum *effect)
 {
     if (effect->lightprobe_slot_index != -1)
@@ -3696,7 +3696,7 @@ static __forceinline unsigned char effects_system_test_render_flag(unsigned shor
     unsigned char result = (value >> 2) & 1;
     return result;
 }
-// @address 0x1795a8 effect_submit_contrail_systems
+// @address 0x189620 effect_submit_contrail_systems
 extern "C" void effect_submit_contrail_systems(long user_index, long pass)
 {
     if (pass == 1) {
@@ -3726,7 +3726,7 @@ extern "C" void effect_submit_contrail_systems(long user_index, long pass)
         }
     }
 }
-// @address 0x180890 effect_queue_contrail_element
+// @address 0x190908 effect_queue_contrail_element
 extern "C" void effect_queue_contrail_element(s_particle_instance *element)
 {
     const real_point3d *center =
@@ -3744,7 +3744,7 @@ extern "C" void effect_queue_contrail_element(s_particle_instance *element)
             (void (*)(const void *, long))light_volume_submit_particle_instance, element, -1, 0.0f);
     }
 }
-// @address 0x1807b0 effect_submit_contrail_volumes
+// @address 0x190828 effect_submit_contrail_volumes
 extern "C" void effect_submit_contrail_volumes(c_light_volume_system *system, long user)
 {
     long first_person_type = system->first_person_type;
@@ -3765,7 +3765,7 @@ extern "C" void effect_submit_contrail_volumes(c_light_volume_system *system, lo
         }
     }
 }
-// @address 0x179708 effect_submit_contrail_profiles
+// @address 0x189780 effect_submit_contrail_profiles
 extern "C" void effect_submit_contrail_profiles(int user_index, int render_pass)
 {
     unsigned char viewer_valid;
@@ -3792,7 +3792,7 @@ extern "C" void effect_submit_contrail_profiles(int user_index, int render_pass)
     }
     return;
 }
-// @address 0x1797e0 effects_render
+// @address 0x189858 effects_render
 extern "C" void effects_render(int user_index, int render_pass)
 {
     unsigned char valid_effect_user;
@@ -3819,7 +3819,7 @@ extern "C" void effects_render(int user_index, int render_pass)
     }
     return;
 }
-// @address 0x1841a0 effect_update_camera
+// @address 0x194218 effect_update_camera
 extern "C" void effect_update_camera(c_player_view *context)
 {
     bool active;
@@ -3852,10 +3852,10 @@ static __forceinline unsigned char effects_particle_quality_bit(unsigned long fl
 }
 
 
-// @address 0x236260 ?event_create_particle_systems@@YAXJJ@Z
+// @address 0x246e80 ?event_create_particle_systems@@YAXJJ@Z
 void event_create_particle_systems(long effect_index, long event_index)
 {
-    // match: 0x236260: manual index keeps r9/r10 colors; datum_get renumbers IL and swaps them.
+    // match: 0x246e80: manual index keeps r9/r10 colors; datum_get renumbers IL and swaps them.
     const effect_datum *effect =
         &((const effect_datum *)::effect_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(effect_index)];
     const event_datum *event = &((event_datum *)g_event_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(event_index)];
@@ -3879,7 +3879,7 @@ void event_create_particle_systems(long effect_index, long event_index)
         case 1: environment_allowed = !effect->flags.test(_effect_underwater_bit); break;
         case 2: environment_allowed = effect->flags.test(_effect_underwater_bit); break;
         case 3: environment_allowed = false; break;
-        // match: 0x236260: unreachable hint omits dead branch check
+        // match: 0x246e80: unreachable hint omits dead branch check
         default: __assume(0);
         }
         if (environment_allowed) {
@@ -3931,12 +3931,12 @@ void event_create_particle_systems(long effect_index, long event_index)
 
     }
 }
-// @address 0x74b70c ?global_forward3d@@3PBTreal_vector3d@@B
-// @address 0x74b720 ?global_down3d@@3PBTreal_vector3d@@B
-// @address 0x74b710 ?global_left3d@@3PBTreal_vector3d@@B
-// @address 0x74b700 ?global_origin3d@@3PBTreal_point3d@@B
+// @address 0x76b744 ?global_forward3d@@3PBTreal_vector3d@@B
+// @address 0x76b758 ?global_down3d@@3PBTreal_vector3d@@B
+// @address 0x76b748 ?global_left3d@@3PBTreal_vector3d@@B
+// @address 0x76b738 ?global_origin3d@@3PBTreal_point3d@@B
 
-// @address 0x23bd20 ?effect_get_lightmap_tint@@YA?BTreal_argb_color@@J@Z
+// @address 0x24c940 ?effect_get_lightmap_tint@@YA?BTreal_argb_color@@J@Z
 const real_argb_color effect_get_lightmap_tint(long lightprobe_index)
 {
     const s_geometry_sample *sample = effect_get_geometry_sample(lightprobe_index);
@@ -3965,7 +3965,7 @@ static __forceinline bool effects_contrail_attachment_valid(const effect_datum *
     bool valid = effect->attachment_index == -1 || effects_particle_try_and_get(effect->attachment_index) != 0;
     return valid;
 }
-// @address 0x14b810 effect_update_contrail_profile_locations
+// @address 0x15b880 effect_update_contrail_profile_locations
 extern "C" void effect_update_contrail_profile_locations(s_effect_contrail_profile *system)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, system->definition_index);
@@ -4025,7 +4025,7 @@ static __forceinline bool effects_light_volume_location_attached(const effect_lo
     bool attached = location->node_index != 0xffff && (location->node_index & 0x8000);
     return attached;
 }
-// @address 0x237af0 ?effect_update_light_volume_system@@YAXPAVc_light_volume_system@@M@Z
+// @address 0x248710 ?effect_update_light_volume_system@@YAXPAVc_light_volume_system@@M@Z
 void effect_update_light_volume_system(c_light_volume_system *system, float delta_time)
 {
     effect_datum *effect = (effect_datum *)effect_datum_try_and_get(::effect_data, system->effect_index);
@@ -4123,9 +4123,9 @@ void effect_update_light_volume_system(c_light_volume_system *system, float delt
     }
 }
 
-// @address 0xa31760 g_effect_pending_pool
+// @address 0xa53820 g_effect_pending_pool
 s_effect_pool g_effect_pending_pool;
-// @address 0x232d60 effects_initialize
+// @address 0x243980 effects_initialize
 extern "C" void effects_initialize()
 {
     ::effect_data = data_new("effect", 640, sizeof(effect_datum), 0, (c_allocation_base *)&g_effect_data_allocator);
@@ -4162,7 +4162,7 @@ extern "C" void effects_initialize()
     counts[1].event_count = 0;
     counts[0].event_count = 0;
     counts[1].location_count = 0;
-    // match: 0x232d60: int pun keeps the zero-store scheduled after the pool stores; a plain store hoists it 4 insns.
+    // match: 0x243980: int pun keeps the zero-store scheduled after the pool stores; a plain store hoists it 4 insns.
     *reinterpret_cast<int *>(&g_effect_render_message_count) = 0;
     counts[0].location_count = 0;
     particle_system_create_data_arrays();
@@ -4180,7 +4180,7 @@ extern "C" void effects_initialize()
     beam_gpu_initialize();
 }
 
-// @address 0x1467f0 effect_update_contrail_profile
+// @address 0x156860 effect_update_contrail_profile
 extern "C" void effect_update_contrail_profile(s_effect_contrail_profile *profile, float delta_time)
 {
     if (!(delta_time <= 0.0f))
@@ -4196,7 +4196,7 @@ extern "C" void effect_update_contrail_profile(s_effect_contrail_profile *profil
     }
 }
 
-// @address 0x234120 effect_creation_data_initialize_from_vectors
+// @address 0x244d40 effect_creation_data_initialize_from_vectors
 extern "C" void effect_creation_data_initialize_from_vectors(s_effect_creation_data *creation_data, c_tag_index definition_index,
     long vector_count, const s_effect_vector *vectors, const real_plane3d *plane, const s_location *hint,
     e_effect_deterministic deterministic)
@@ -4212,7 +4212,7 @@ extern "C" void effect_creation_data_initialize_from_vectors(s_effect_creation_d
     if (hint)
         creation_data->location_hint = *hint;
 }
-// @address 0x234268 effect_new_impact_effect
+// @address 0x244e88 effect_new_impact_effect
 extern "C" long effect_new_impact_effect(c_tag_index definition_index, long, long structure_bsp_index, long,
     long vector_count, const s_effect_vector *vectors, const real_plane3d *plane, const s_location *hint, float scale,
     e_effect_deterministic deterministic)
@@ -4225,7 +4225,7 @@ extern "C" long effect_new_impact_effect(c_tag_index definition_index, long, lon
     creation_data.scale_b = scale;
     return effect_new_from_creation_data(&creation_data);
 }
-// @address 0x2342d8 effect_new_with_damage_owner
+// @address 0x244ef8 effect_new_with_damage_owner
 extern "C" long effect_new_with_damage_owner(c_tag_index definition_index, const s_damage_owner *damage_owner,
     unsigned char damage_reporting_type, long vector_count, const s_effect_vector *vectors, const real_plane3d *plane,
     const s_location *hint, e_effect_deterministic deterministic)
@@ -4238,7 +4238,7 @@ extern "C" long effect_new_with_damage_owner(c_tag_index definition_index, const
     creation_data.damage_reporting_type = damage_reporting_type;
     return effect_new_from_creation_data(&creation_data);
 }
-// @address 0x234198 effect_create_damage_effect
+// @address 0x244db8 effect_create_damage_effect
 // PC: parameter order of the caller (effect_creation.h; retail 0x33a4e0 passes plane = 0 in r9, scales in f1/f2, color, field, flags,
 // deterministic in slots 11-14). With scale_a in slot 7 the x86 build read the caller's null plane as scale_a. GAME-CHANGES F147.
 extern "C" void effect_create_damage_effect(c_tag_index definition_index, const s_damage_owner *damage_owner, long parent_effect_index,
@@ -4271,7 +4271,7 @@ static __forceinline effect_location_datum *effects_danger_next_location(const e
     }
     return location;
 }
-// @address 0xf7ad8 ?dangerous_effects_near_player@@YA_NXZ
+// @address 0x1079a0 ?dangerous_effects_near_player@@YA_NXZ
 bool dangerous_effects_near_player()
 {
     bool result = false;
@@ -4300,7 +4300,7 @@ bool dangerous_effects_near_player()
                         }
                         if (point_in_sphere(&unit->bounding_center, &point, unit->bounding_radius + definition->danger_radius)) {
                             result = true;
-                            // match: 0xf7ad8: goto keeps result in r21 with one shared epilogue;
+                            // match: 0x1079a0: goto keeps result in r21 with one shared epilogue;
                             // an early return drops r21 and emits a second __restgprlr epilogue.
                             goto done;
                         }
@@ -4345,7 +4345,7 @@ static __forceinline long effects_location_new(effect_datum *effect, short locat
     effect->location_indices[location_block_index] = location_index;
     return location_index;
 }
-// @address 0x235728 effect_update_locations
+// @address 0x246348 effect_update_locations
 extern "C" void effect_update_locations(long effect_index, long object_index, bool first_person, const s_effect_vector *vectors,
     long vector_count, long marker_index, bool keep_locations)
 {
@@ -4485,7 +4485,7 @@ static __forceinline effect_datum *effects_model_effect_try_and_get(long effect_
     }
     return result;
 }
-// @address 0x31fa68 ?effects_object_model_state_changed@@YAXJ@Z
+// @address 0x335890 ?effects_object_model_state_changed@@YAXJ@Z
 void effects_object_model_state_changed(long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -4537,7 +4537,7 @@ static __forceinline long effects_notify_lowest_user(long users)
         result = effects_notify_trailing_zeros(users);
     return result;
 }
-// @address 0x1120e8 ?effects_notify_first_person@@YAXJJ_N@Z
+// @address 0x121fb0 ?effects_notify_first_person@@YAXJJ_N@Z
 void effects_notify_first_person(long user_index, long object_index, bool first_person)
 {
     for (long effect_index = ::data_next_index(effect_data, -1); effect_index != -1;
@@ -4562,7 +4562,7 @@ void effects_notify_first_person(long user_index, long object_index, bool first_
     }
 }
 
-// @address 0x233f30 effect_create_on_object
+// @address 0x244b50 effect_create_on_object
 // PC: parameter order of the caller (effect_creation.h; retail 0x34d410 passes owner = 0 in r4, the object in r5, scales in f1/f2,
 // the marker in slot 9). With the floats in slots 2 and 4 the x86 build read scale_a = 0 and scale_b = scale_a. GAME-CHANGES F147.
 extern "C" void effect_create_on_object(
@@ -4595,7 +4595,7 @@ extern "C" void effect_create_on_object(
 
 
 
-// @address 0xf76e0 effects_render_pass
+// @address 0x1075a8 effects_render_pass
 extern "C" void effects_render_pass(long user_index, long pass)
 {
     c_rasterizer::set_z_buffer_mode(pass != 0 ? c_rasterizer::_z_buffer_mode_read_only : c_rasterizer::_z_buffer_mode_normal);
@@ -4621,7 +4621,7 @@ extern "C" void effects_render_pass(long user_index, long pass)
 }
 
 
-// @address 0x33e1a0 effect_damage_batch_flush
+// @address 0x354070 effect_damage_batch_flush
 extern "C" void effect_damage_batch_flush(c_render_batch *batch)
 {
     c_render_batch *cache = batch;
@@ -4683,7 +4683,7 @@ static __forceinline real_point3d *effects_common_point_from_line(
     result->z = point->z + distance * direction->k;
     return result;
 }
-// @address 0xf6a10 ?build_common_effect_vectors@@YAXPBTreal_point3d@@PBTreal_vector3d@@1PAUs_effect_vector@@@Z
+// @address 0x1068d8 ?build_common_effect_vectors@@YAXPBTreal_point3d@@PBTreal_vector3d@@1PAUs_effect_vector@@@Z
 void build_common_effect_vectors(const real_point3d *point, const real_vector3d *forward, const real_vector3d *up, s_effect_vector *effect_vectors)
 {
     s_water_physics_test_sphere_result water_result;
@@ -4712,8 +4712,8 @@ void build_common_effect_vectors(const real_point3d *point, const real_vector3d 
 }
 
 
-// @address 0x234438 effect_update_from_attached_particle
-// match: 0x234438: pointer __restrict qualifier prevents alias reload
+// @address 0x245058 effect_update_from_attached_particle
+// match: 0x245058: pointer __restrict qualifier prevents alias reload
 extern "C" void effect_update_from_attached_particle(effect_datum *__restrict effect)
 {
     if (effect->attachment_index != -1)
@@ -4762,7 +4762,7 @@ extern "C" void effect_update_from_attached_particle(effect_datum *__restrict ef
 }
 
 
-// @address 0xf7e08 ?effects_frame_advance@@YAXM@Z
+// @address 0x107cd0 ?effects_frame_advance@@YAXM@Z
 void effects_frame_advance(float p0)
 {
     csmemset(&g_effect_camera_info, 0, sizeof(g_effect_camera_info));
@@ -4781,7 +4781,7 @@ void effects_frame_advance(float p0)
     c_decal_system::frame_advance_all(p0);
 }
 
-// @address 0x233e08 ?effect_new_from_object@@YAJVc_tag_index@@PBUs_damage_owner@@JJMMPBTreal_rgb_color@@PBUeffect_vector_field@@J@Z
+// @address 0x244a28 ?effect_new_from_object@@YAJVc_tag_index@@PBUs_damage_owner@@JJMMPBTreal_rgb_color@@PBUeffect_vector_field@@J@Z
 long effect_new_from_object(class c_tag_index p0, struct s_damage_owner const *p1, long p2, long p3, float p4, float p5,
     union real_rgb_color const *p6, struct effect_vector_field const *p7, long p8)
 {
@@ -4818,7 +4818,7 @@ long effect_new_from_object(class c_tag_index p0, struct s_damage_owner const *p
     return effect_new_from_creation_data(&creation_data);
 }
 
-// @address 0x116060 ?effects_update@@YAXXZ
+// @address 0x125f28 ?effects_update@@YAXXZ
 void effects_update()
 {
     g_effect_damage_batch = 0;
@@ -4864,8 +4864,8 @@ void effects_update()
     effect_update_attachments(delta_time);
 }
 
-// @address 0x3e820 k_effect_creation_random_name
-// @address 0x237028 effect_update_contrail_locations
+// @address 0x3ee60 k_effect_creation_random_name
+// @address 0x247c48 effect_update_contrail_locations
 extern "C" void effect_update_contrail_locations(const effect_datum *effect, s_effect_update_location *record, float value)
 {
     c_contrail_states states;
@@ -4992,7 +4992,7 @@ static __forceinline bool effects_test_underwater(const real_point3d *point)
     s_water_physics_test_sphere_result water_result;
     return water_physics_test_sphere(true, point, 0.0f, &water_result);
 }
-// @address 0xf6dd8 ?effect_new_from_creation_data@@YAJPBUs_effect_creation_data@@@Z
+// @address 0x106ca0 ?effect_new_from_creation_data@@YAJPBUs_effect_creation_data@@@Z
 long effect_new_from_creation_data(const s_effect_creation_data *creation_data)
 {
     long effect_index = -1;
@@ -5001,7 +5001,7 @@ long effect_new_from_creation_data(const s_effect_creation_data *creation_data)
         object_datum *object = 0;
         const s_object_definition *object_definition = 0;
         if (creation_data->structure_bsp_index != -1) {
-            // match: 0xf6dd8: manual header index keeps the lwz+rlwinm+lwzx flow; object_get CSEs the index load away.
+            // match: 0x106ca0: manual header index keeps the lwz+rlwinm+lwzx flow; object_get CSEs the index load away.
             object =
                 ((s_object_header *)object_header_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(creation_data->structure_bsp_index)].datum;
             if (object)
@@ -5137,11 +5137,11 @@ static __forceinline long effect_new_unattached_from_markers_lite(c_tag_index de
     return effect_new_from_creation_data(&creation_data);
 }
 
-// @address 0x233d30 effect_new_unattached_from_point
+// @address 0x244950 effect_new_unattached_from_point
 extern "C" int effect_new_unattached_from_point(c_tag_index definition_index, char *point_ptr, char *forward_ptr, char *up_ptr,
     int match_all_markers, int deterministic, char *plane_ptr, char *hint_ptr)
 {
-    // match: 0x233d30: char* params; typed point/plane/location params grow the caller unit_cause_melee_damage_response from 532 to 536 bytes.
+    // match: 0x244950: char* params; typed point/plane/location params grow the caller unit_cause_melee_damage_response from 532 to 536 bytes.
     const real_point3d *point = (const real_point3d *)point_ptr;
     const real_vector3d *forward = (const real_vector3d *)forward_ptr;
     const real_vector3d *up = (const real_vector3d *)up_ptr;
@@ -5164,7 +5164,7 @@ extern "C" int effect_new_unattached_from_point(c_tag_index definition_index, ch
     return effect_index;
 }
 
-// @address 0x234020 ?effect_new_attached_from_marker_name@@YAJVc_tag_index@@PBUs_damage_owner@@JJFJMMPBTreal_rgb_color@@PBUeffect_vector_field@@JJ@Z
+// @address 0x244c40 ?effect_new_attached_from_marker_name@@YAJVc_tag_index@@PBUs_damage_owner@@JJFJMMPBTreal_rgb_color@@PBUeffect_vector_field@@JJ@Z
 long effect_new_attached_from_marker_name(c_tag_index definition_index, const s_damage_owner *damage_owner, long damage_reporting_type,
     long object_index, short node_index, long marker_name, float scale_a, float scale_b, const real_rgb_color *change_color,
     const effect_vector_field *vector_field, long region_permutation_index, long deterministic)
@@ -5202,7 +5202,7 @@ long effect_new_attached_from_marker_name(c_tag_index definition_index, const s_
 }
 
 
-// @address 0x234360 effect_new_from_breakable_surface
+// @address 0x244f80 effect_new_from_breakable_surface
 extern "C" long effect_new_from_breakable_surface(c_tag_index definition_index, long event_index, float unused_scale, float scale)
 {
     s_breakable_surfaces_broken_event *event =
@@ -5240,7 +5240,7 @@ static __forceinline s_effect_pool_node *effects_async_reverse_list(s_effect_poo
     }
     return result;
 }
-// @address 0x116310 effects_flush_pending_effects
+// @address 0x1261d8 effects_flush_pending_effects
 extern "C" void effects_flush_pending_effects()
 {
     s_effect_pool_node *list = (s_effect_pool_node *)InterlockedFlushSList(&g_effect_pending_pool.pending);
@@ -5332,7 +5332,7 @@ static __forceinline void effects_handle_create_decal_system(const s_effect_mess
     effects_create_decal_system(c_tag_index(parameters->definition_index), parameters);
 }
 
-// @address 0x23bf78 ?handle_effect_render_message@@YAXPAUs_effect_message@@J@Z
+// @address 0x24cb98 ?handle_effect_render_message@@YAXPAUs_effect_message@@J@Z
 void handle_effect_render_message(s_effect_message *message, long parameter)
 {
     switch (message->type)
@@ -5480,7 +5480,7 @@ void handle_effect_render_message(s_effect_message *message, long parameter)
         }
         break;
     default:
-        // match: 0x23bf78: unreachable hint omits dead branch check
+        // match: 0x24cb98: unreachable hint omits dead branch check
         __assume(0);
     }
 }
@@ -5543,10 +5543,10 @@ static __forceinline void effects_finish_beam_system(long effect_index, long eve
     }
 }
 
-// @address 0x239db0 ?event_generate_parts@@YAXJJ_N@Z
+// @address 0x24a9d0 ?event_generate_parts@@YAXJJ_N@Z
 void event_generate_parts(long effect_index, long event_index, bool create)
 {
-    // match: 0x239db0: manual index keeps r9/r10 colors; datum_get renumbers IL and swaps them.
+    // match: 0x24a9d0: manual index keeps r9/r10 colors; datum_get renumbers IL and swaps them.
     const effect_datum *effect =
         &((const effect_datum *)::effect_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(effect_index)];
     const s_effect_definition *definition = TAG_GET('effe', const s_effect_definition, effect->definition_index);
@@ -5566,7 +5566,7 @@ void event_generate_parts(long effect_index, long event_index, bool create)
             case 1: environment_allowed = !effect->flags.test(_effect_underwater_bit); break;
             case 2: environment_allowed = effect->flags.test(_effect_underwater_bit); break;
             case 3: environment_allowed = false; break;
-            // match: 0x239db0: unreachable hint omits dead branch check
+            // match: 0x24a9d0: unreachable hint omits dead branch check
             default: __assume(0);
             }
             if (environment_allowed && effects_generate_disposition_allowed(effect->flags.test(_effect_nonviolent_bit), part->disposition))
@@ -5628,7 +5628,7 @@ void event_generate_parts(long effect_index, long event_index, bool create)
     }
 }
 
-// @address 0x23a398 ?event_generate_part@@YAXJJPAEPBUeffect_part_definition@@J_NPBUreal_matrix4x3@@M@Z
+// @address 0x24afb8 ?event_generate_part@@YAXJJPAEPBUeffect_part_definition@@J_NPBUreal_matrix4x3@@M@Z
 void event_generate_part(long effect_index, long event_index, unsigned char *part_counter, const effect_part_definition *part,
     long location_index, bool unattached, const real_matrix4x3 *matrix, float scale)
 {
@@ -5851,5 +5851,5 @@ t_effect_counts_allocator g_effect_counts_allocator;
 t_effect_message_queue_allocator g_effect_message_queue_allocator;
 
 
-// @address 0x3e97c ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@6B@
-// @address 0x783160 ?g_effect_lightprobe_allocator@@3V?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@A
+// @address 0x3efbc ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@6B@
+// @address 0x7a31a0 ?g_effect_lightprobe_allocator@@3V?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_havok_game_state_allocator@@YAXPAX@Z@@A

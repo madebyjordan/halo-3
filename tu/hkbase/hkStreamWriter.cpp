@@ -1,9 +1,9 @@
 // hkbase/hkStreamWriter.obj: from the records 0x60f4b8 0x60f4c0 0x60f4c8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x60f4b8 ?seek@phys_writer@@UAA?AW4phys_result@@HW4seek_whence@1@@Z
-// @address 0x60f4c0 ?tell@phys_writer@@UBAHXZ
-// @address 0x60f4c8 ?seek_tell_supported@phys_writer@@UBA?AVphys_bool@@XZ
+// @address 0x6256b8 ?seek@phys_writer@@UAA?AW4phys_result@@HW4seek_whence@1@@Z
+// @address 0x6256c0 ?tell@phys_writer@@UBAHXZ
+// @address 0x6256c8 ?seek_tell_supported@phys_writer@@UBA?AVphys_bool@@XZ
 #include "phys/phys_base_types.h"
 #include "phys/phys_base.h"
 #include "phys/phys_writer.h"

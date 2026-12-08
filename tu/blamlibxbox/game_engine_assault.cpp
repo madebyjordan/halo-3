@@ -77,15 +77,15 @@
 #include "cseries/language.h"
 #include "effects/effect_creation.h"
 // @flags /TP /O2 /Oc
-// @address 0x2a30c0 team_in_own_goal_area
-// @address 0x2a21e0 ?player_killed_player@c_assault_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
-// @address 0x2a37f8 assault_initialize_area_set
-// @address 0x2a2c28 ?assault_bomb_get_arming_theta@@YAMJ@Z
-// @address 0x2a1678 ?allow_weapon_pickup@c_assault_engine@@UBA_NJJ@Z
-// @address 0x2a1c70 ?apply_game_engine_traits_for_player@c_assault_engine@@UBAXJPAVc_player_traits@@@Z
-// @address 0x2a38a8 ?find_selected_area@?$c_area_set@Vc_area@@$02@@QAAPAVc_area@@XZ
-// @address 0x2e0e18 ?game_get_powerup_traits@@YAXW4e_multiplayer_powerup_flavor@@PAVc_player_traits@@@Z
-// @address 0x2a2f60 ?assault_find_bomb_placed_post_team_designator@@YA?AW4e_multiplayer_team_designator@@JPAPAVc_area@@@Z
+// @address 0x2b49e0 team_in_own_goal_area
+// @address 0x2b3b00 ?player_killed_player@c_assault_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x2b5118 assault_initialize_area_set
+// @address 0x2b4548 ?assault_bomb_get_arming_theta@@YAMJ@Z
+// @address 0x2b2e18 ?allow_weapon_pickup@c_assault_engine@@UBA_NJJ@Z
+// @address 0x2b3590 ?apply_game_engine_traits_for_player@c_assault_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x2b51c8 ?find_selected_area@?$c_area_set@Vc_area@@$02@@QAAPAVc_area@@XZ
+// @address 0x2f6768 ?game_get_powerup_traits@@YAXW4e_multiplayer_powerup_flavor@@PAVc_player_traits@@@Z
+// @address 0x2b4880 ?assault_find_bomb_placed_post_team_designator@@YA?AW4e_multiplayer_team_designator@@JPAPAVc_area@@@Z
 
 enum e_game_results_statistic;
 
@@ -110,7 +110,7 @@ static __forceinline long ctf_get_initial_defensive_team_index() {
     }
     return result;
 }
-// @address 0x8c429c g_assault_variant
+// @address 0x8e62f4 g_assault_variant
 extern "C" {
   c_game_engine_assault_variant *g_assault_variant;
 }
@@ -118,7 +118,7 @@ static const float k_one = 1.0f;
 static const float k_zero = 0.0f;
 
 
-// @address 0x2a0ad0 ?get_object_definition_index@c_ctf_engine@@UBAJXZ
+// @address 0x2b2270 ?get_object_definition_index@c_ctf_engine@@UBAJXZ
 long c_ctf_engine::get_object_definition_index() const
 {
     long result = -1;
@@ -134,29 +134,29 @@ long c_ctf_engine::get_object_definition_index() const
     return result;
 }
 
-// @address 0x41188 ??_7c_assault_engine@@6B@
-// @address 0x793a48 ?internal_assault_engine@@3Vc_assault_engine@@A
+// @address 0x417c8 ??_7c_assault_engine@@6B@
+// @address 0x7b3a88 ?internal_assault_engine@@3Vc_assault_engine@@A
 c_assault_engine internal_assault_engine;
 
-// @address 0x42e810 ?get_type@c_assault_engine@@UBAJXZ
+// @address 0x43fd28 ?get_type@c_assault_engine@@UBAJXZ
 long c_assault_engine::get_type() const
 {
     return _game_engine_type_assault;
 }
 
-// @address 0x3fc598 ?get_simulation_entity_type@c_assault_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x415268 ?get_simulation_entity_type@c_assault_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_assault_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_assault_engine_globals;
 }
 
-// @address 0x5e15a8 ?assemble_spawn_influencers_for_player@c_assault_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
+// @address 0x5f76e8 ?assemble_spawn_influencers_for_player@c_assault_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
 void c_assault_engine::assemble_spawn_influencers_for_player(long player_index, s_netgame_goal_influencer *influencers, long *influencer_count) const
 {
     c_game_engine::assemble_spawn_influencers_for_player(player_index, influencers, influencer_count);
 }
 
-// @address 0x2a0b58 ?get_object_definition_index@c_assault_engine@@UBAJXZ
+// @address 0x2b22f8 ?get_object_definition_index@c_assault_engine@@UBAJXZ
 long c_assault_engine::get_object_definition_index() const
 {
     long result = -1;
@@ -179,13 +179,13 @@ static __forceinline short assault_variant_get_sudden_death_time(const c_game_en
 }
 }
 
-// @address 0x2a17a8 ?get_sudden_death_time@c_assault_engine@@UBAFXZ
+// @address 0x2b2f48 ?get_sudden_death_time@c_assault_engine@@UBAFXZ
 short c_assault_engine::get_sudden_death_time() const
 {
     return assault_variant_get_sudden_death_time(g_assault_variant);
 }
 
-// @address 0x2a1868 ?initialize_object_data@c_assault_engine@@UBAXJ@Z
+// @address 0x2b3008 ?initialize_object_data@c_assault_engine@@UBAXJ@Z
 static __forceinline s_game_engine_globals *assault_object_globals()
 {
     return (s_game_engine_globals *)tls_game_engine_globals();
@@ -201,7 +201,7 @@ void c_assault_engine::initialize_object_data(long object_index) const
     simulation_action_game_engine_globals_update(0x4000);
 }
 
-// @address 0x2a1a88 ?dispose_from_old_map@c_assault_engine@@UBAXXZ
+// @address 0x2b3228 ?dispose_from_old_map@c_assault_engine@@UBAXXZ
 void c_assault_engine::dispose_from_old_map() const
 {
     g_assault_variant = 0;
@@ -228,7 +228,7 @@ static __forceinline bool assault_player_has_bomb(long player_index)
 
 struct s_game_engine_event_data;
 
-// @address 0x2a0be0 ?emit_game_start_event@c_assault_engine@@UBAXJ@Z
+// @address 0x2b2380 ?emit_game_start_event@c_assault_engine@@UBAXJ@Z
 void c_assault_engine::emit_game_start_event(long player_index) const
 {
     struct {
@@ -256,7 +256,7 @@ void c_assault_engine::emit_game_start_event(long player_index) const
     game_engine_send_event((s_game_engine_event_data *)&game_start_event_data);
 }
 
-// @address 0x2a0c38 ?emit_object_returned_event@c_assault_engine@@UBAXJ_N@Z
+// @address 0x2b23d8 ?emit_object_returned_event@c_assault_engine@@UBAXJ_N@Z
 void c_assault_engine::emit_object_returned_event(long object_index, bool dropped) const
 {
     s_game_engine_event_data request;
@@ -279,7 +279,7 @@ void c_assault_engine::emit_object_returned_event(long object_index, bool droppe
     game_engine_send_event((s_game_engine_event_data *)&request);
 }
 
-// @address 0x2a12d8 ?build_player_nav_point@c_assault_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
+// @address 0x2b2a78 ?build_player_nav_point@c_assault_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
 bool c_assault_engine::build_player_nav_point(long user_index, long player_index, long target_player_index, bool target, s_chud_navpoint *navpoint) const
 {
     bool result = c_game_engine::build_player_nav_point(user_index, player_index, target_player_index, target, navpoint);
@@ -323,7 +323,7 @@ void c_assault_engine::apply_game_engine_traits_for_player(long player_index, c_
     }
 }
 
-// @address 0x2a2358 ?build_simulation_baseline@c_assault_engine@@UBAXJPAX@Z
+// @address 0x2b3c78 ?build_simulation_baseline@c_assault_engine@@UBAXJPAX@Z
 void c_assault_engine::build_simulation_baseline(long state_data_size, void *state_data) const {
     s_assault_engine_state_data *data = (s_assault_engine_state_data *)state_data;
     memset(data, 0, sizeof(*data));
@@ -333,7 +333,7 @@ void c_assault_engine::build_simulation_baseline(long state_data_size, void *sta
     memset(data->player_that_placed_bombs, -1, sizeof(data->player_that_placed_bombs));
 }
 
-// @address 0x2a2430 ?build_simulation_update@c_assault_engine@@UBAXPAKJPAX@Z
+// @address 0x2b3d50 ?build_simulation_update@c_assault_engine@@UBAXPAKJPAX@Z
 void c_assault_engine::build_simulation_update(unsigned long *flags, long state_data_size, void *state_data) const
 {
   s_assault_engine_state_data *cache = (s_assault_engine_state_data *)state_data;
@@ -420,7 +420,7 @@ static __forceinline long assault_datum_absolute_index_to_index(const s_data_arr
         result = (*(unsigned short *)((char *)data->data + data->size * absolute_index) << 16) | absolute_index;
     return result;
 }
-// @address 0x2a26b0 ?apply_simulation_update@c_assault_engine@@UBA_NKJPBX@Z
+// @address 0x2b3fd0 ?apply_simulation_update@c_assault_engine@@UBA_NKJPBX@Z
 bool c_assault_engine::apply_simulation_update(unsigned long update_mask, long state_data_size, const void *state_data) const
 {
     const s_assault_engine_state_data *state = (const s_assault_engine_state_data *)state_data;
@@ -489,7 +489,7 @@ static __forceinline bool assault_side_switch()
 {
     return assault_shared_globals()->assault_variant_flags & 1;
 }
-// @address 0x2a2258 ?object_should_exist@c_assault_engine@@UBA_NJ@Z
+// @address 0x2b3b78 ?object_should_exist@c_assault_engine@@UBA_NJ@Z
 bool c_assault_engine::object_should_exist(long team) const
 {
     bool result = false;
@@ -507,7 +507,7 @@ bool c_assault_engine::object_should_exist(long team) const
     return result;
 }
 
-// @address 0x2a2180 ?player_killed_player_get_kill_message@c_assault_engine@@UBAJJJ_N@Z
+// @address 0x2b3aa0 ?player_killed_player_get_kill_message@c_assault_engine@@UBAJJJ_N@Z
 long c_assault_engine::player_killed_player_get_kill_message(long killer_player_index, long killed_player_index, bool is_betrayal) const
 {
     int result = -1;
@@ -518,7 +518,7 @@ long c_assault_engine::player_killed_player_get_kill_message(long killer_player_
     return result;
 }
 
-// @address 0x2a21e0 ?player_killed_player@c_assault_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x2b3b00 ?player_killed_player@c_assault_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 void c_assault_engine::player_killed_player(long killer_player_index, long object_index, long victim_player_index, bool betrayal,
     c_flags<e_game_engine_kill_flags, long, 24> kill_flags, long damage) const
 {
@@ -620,7 +620,7 @@ static __forceinline void assault_event_set_cause_player_and_team(long player_in
     event->cause_team_index = assault_player_get(player_index)->configuration.host.team_index;
 }
 
-// @address 0x2a1360 ?multiplayer_weapon_picked_up@c_assault_engine@@UBAXJJ@Z
+// @address 0x2b2b00 ?multiplayer_weapon_picked_up@c_assault_engine@@UBAXJJ@Z
 void c_assault_engine::multiplayer_weapon_picked_up(long weapon_index, long unit_index) const
 {
     if (!assault_game_is_predicted() && assault_weapon_get_multiplayer_type(weapon_index) == 1) {
@@ -650,7 +650,7 @@ void c_assault_engine::multiplayer_weapon_picked_up(long weapon_index, long unit
     }
 }
 
-// @address 0x2a1508 ?multiplayer_weapon_dropped@c_assault_engine@@UBAXJJ@Z
+// @address 0x2b2ca8 ?multiplayer_weapon_dropped@c_assault_engine@@UBAXJJ@Z
 void c_assault_engine::multiplayer_weapon_dropped(long weapon_index, long unit_index) const
 {
     if (!assault_game_is_predicted() && assault_weapon_get_multiplayer_type(weapon_index) == 1) {
@@ -674,7 +674,7 @@ void c_assault_engine::multiplayer_weapon_dropped(long weapon_index, long unit_i
     }
 }
 
-// @address 0x2a18e8 ?initialize_for_new_map@c_assault_engine@@UBA_NXZ
+// @address 0x2b3088 ?initialize_for_new_map@c_assault_engine@@UBA_NXZ
 bool c_assault_engine::initialize_for_new_map() const
 {
     game_options *options = &tls_game_globals()->options;
@@ -717,7 +717,7 @@ static __forceinline void game_engine_assault_initialize_area_array(c_area_set<c
     }
 }
 
-// @address 0x2a1a28 game_engine_initialize_team_area_sets
+// @address 0x2b31c8 game_engine_initialize_team_area_sets
 extern "C" c_area_set<c_area, 3> *game_engine_initialize_team_area_sets(c_area_set<c_area, 3> *area_sets)
 {
     game_engine_assault_initialize_area_array(area_sets);
@@ -821,7 +821,7 @@ static __forceinline const s_multiplayer_constants *assault_get_constants()
     return (const s_multiplayer_constants *)((const s_multiplayer_runtime_globals_definition *)definition->runtime.address)->multiplayer_constants.address;
 }
 
-// @address 0x2a0cd0 ?is_team_near_object@c_assault_engine@@UBA_NJM@Z
+// @address 0x2b2470 ?is_team_near_object@c_assault_engine@@UBA_NJM@Z
 bool c_assault_engine::is_team_near_object(long object_index, float distance) const
 {
     float range = distance;
@@ -859,7 +859,7 @@ static __forceinline void assault_adjust_player_results_statistic(long player_in
     game_results_statistic_increment(absolute_player_index, team, statistic, amount);
 }
 
-// @address 0x2a34a0 assault_reset_bomb
+// @address 0x2b4dc0 assault_reset_bomb
 extern "C" void assault_reset_bomb(long bomb_index)
 {
     const s_multiplayer_constants *constants = assault_get_constants();
@@ -880,7 +880,7 @@ extern "C" void assault_reset_bomb(long bomb_index)
     }
 }
 
-// @address 0x2a3578 ?explode_bomb@@YAXJ@Z
+// @address 0x2b4e98 ?explode_bomb@@YAXJ@Z
 void explode_bomb(long bomb_index)
 {
     const s_multiplayer_constants *constants = assault_get_constants();
@@ -943,7 +943,7 @@ void explode_bomb(long bomb_index)
     }
 }
 
-// @address 0x2a17b8 ?verify_state@c_assault_engine@@UBA_NXZ
+// @address 0x2b2f58 ?verify_state@c_assault_engine@@UBA_NXZ
 bool c_assault_engine::verify_state() const
 {
     bool result = ensure_all_flags_exist();
@@ -956,7 +956,7 @@ bool c_assault_engine::verify_state() const
     return result;
 }
 
-// @address 0x2a1a98 ?process_player_holding_object@c_assault_engine@@UBAXJJ@Z
+// @address 0x2b3238 ?process_player_holding_object@c_assault_engine@@UBAXJJ@Z
 void c_assault_engine::process_player_holding_object(long player_index, long object_index) const
 {
     c_area *area;
@@ -1042,7 +1042,7 @@ void bomb_place_on_enemy_post(long weapon_index, long player_index, c_area *area
 
 enum e_game_results_event_carry_type;
 
-// @address 0x2a1d20 ?update_object@c_assault_engine@@UBA_NPBUs_multiplayer_weapon_tracker@@@Z
+// @address 0x2b3640 ?update_object@c_assault_engine@@UBA_NPBUs_multiplayer_weapon_tracker@@@Z
 bool c_assault_engine::update_object(const s_multiplayer_weapon_tracker *object_tracker) const
 {
     bool result = false;
@@ -1178,7 +1178,7 @@ static __forceinline bool assault_bomb_armed(const s_game_engine_globals *global
     return (globals->bomb_weapon_flags[bomb_index] & 4) != 0;
 }
 
-// @address 0x2a0da0 ?submit_nav_points@c_assault_engine@@UBAXJJ@Z
+// @address 0x2b2540 ?submit_nav_points@c_assault_engine@@UBAXJJ@Z
 void c_assault_engine::submit_nav_points(long user_index, long target_player_index) const
 {
     c_game_engine::submit_nav_points(user_index, target_player_index);
@@ -1305,7 +1305,7 @@ static __forceinline unsigned long assault_interface_color_to_pixel32(const real
     return ((((0xff00 | red) << 8) | green) << 8) | blue;
 }
 
-// @address 0x2a28e8 ?get_hud_interface_state@c_assault_engine@@UBAXJPAUgame_engine_interface_state@@@Z
+// @address 0x2b4208 ?get_hud_interface_state@c_assault_engine@@UBAXJPAUgame_engine_interface_state@@@Z
 void c_assault_engine::get_hud_interface_state(long player_index, game_engine_interface_state *state) const
 {
     player_datum *player = assault_player_get(player_index);
@@ -1365,7 +1365,7 @@ static __forceinline const s_damage_owner *assault_object_get_damage_owner(long 
     return &((const object_datum *)assault_weapon_get(object_index))->damage_owner;
 }
 
-// @address 0x2a31c8 assault_trigger_bomb_effect
+// @address 0x2b4ae8 assault_trigger_bomb_effect
 extern "C" void assault_trigger_bomb_effect(long weapon_index, long effect_index, long sound_index, long damage_index, long effect_type)
 {
     if (effect_index != -1)

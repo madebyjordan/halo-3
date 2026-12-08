@@ -19,7 +19,7 @@
 #include "phys/phys_statistics_collector.h"
 #include "phys/phys_writer.h"
 
-// match: 0x67a0a8: the sphere query objects take the squared length straight from __vmsum3fp; the
+// match: 0x6903c8: the sphere query objects take the squared length straight from __vmsum3fp; the
 // lengthSquared3 in havok/hk_math.h (with its named result) moves three registers in the sphere tree walk.
 static __forceinline phys_simd_scalar phys_bvh_vm_length_squared3(const phys_vec4 &v)
 {

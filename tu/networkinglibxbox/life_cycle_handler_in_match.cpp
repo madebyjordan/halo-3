@@ -1,9 +1,9 @@
 // networkinglibxbox/life_cycle_handler_in_match.obj: from the records 0x3ea680 0x3ea990 0x3eaa38 0x3eab30
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x8c447c g_network_time_globals
-// @address 0x95e608 main_game_globals
-// @address 0x808560 g_simulation_globals
+// @address 0x8e64d8 g_network_time_globals
+// @address 0x980668 main_game_globals
+// @address 0x8295e0 g_simulation_globals
 #include <string.h>
 #include "game/game_globals_storage.h"
 #include "memory/tls_globals.h"
@@ -51,7 +51,7 @@ static __forceinline bool life_cycle_handler_in_match_in_group_session(c_network
 }
 }
 
-// @address 0x3ea990 ?update_for_state_transition@c_life_cycle_state_handler_in_match@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x4036e8 ?update_for_state_transition@c_life_cycle_state_handler_in_match@@UAA?AW4e_life_cycle_state_transition_type@@XZ
 e_life_cycle_state_transition_type c_life_cycle_state_handler_in_match::update_for_state_transition()
 {
     e_life_cycle_state_transition_type transition = _life_cycle_state_transition_none;
@@ -79,7 +79,7 @@ e_life_cycle_state_transition_type c_life_cycle_state_handler_in_match::update_f
     return transition;
 }
 
-// @address 0x3eaa38 ?enter@c_life_cycle_state_handler_in_match@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x403790 ?enter@c_life_cycle_state_handler_in_match@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_in_match::enter(c_life_cycle_state_handler *previous, long entry_data_size, void *entry_data)
 {
     c_life_cycle_state_handler::enter(previous, 0, 0);
@@ -102,7 +102,7 @@ void c_life_cycle_state_handler_in_match::enter(c_life_cycle_state_handler *prev
     g_network_join_data.join_queue_mode = _network_join_queue_closed_while_in_matchmaking;
 }
 
-// @address 0x3eab30 ?exit@c_life_cycle_state_handler_in_match@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x403888 ?exit@c_life_cycle_state_handler_in_match@@UAAXPAVc_life_cycle_state_handler@@@Z
 void c_life_cycle_state_handler_in_match::exit(c_life_cycle_state_handler *next)
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -139,7 +139,7 @@ __forceinline bool c_life_cycle_state_handler_in_match::group_has_required_sessi
     return session->get_session_parameters()->parameters_valid(0x15c0609dULL << 6);
 }
 
-// @address 0x3ea680 ?update@c_life_cycle_state_handler_in_match@@UAAXXZ
+// @address 0x4033d8 ?update@c_life_cycle_state_handler_in_match@@UAAXXZ
 void c_life_cycle_state_handler_in_match::update()
 {
     bool leave_group = false;

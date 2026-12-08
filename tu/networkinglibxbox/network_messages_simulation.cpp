@@ -2,7 +2,7 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
 #include "memory/bitstream.h"
-// @address 0x3f3058 ?encode@c_network_message_view_establishment@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x40bd60 ?encode@c_network_message_view_establishment@@SAXPAVc_bitstream@@JPBX@Z
 
 #include "networking/messages/network_messages_simulation.h"
 void c_network_message_view_establishment::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
@@ -25,7 +25,7 @@ void c_network_message_view_establishment::encode(c_bitstream *stream, long mess
     }
 }
 
-// @address 0x3f30f0 ?decode@c_network_message_view_establishment@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40bdf8 ?decode@c_network_message_view_establishment@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_view_establishment::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_view_establishment *message = (s_network_message_view_establishment *)message_storage;
@@ -49,7 +49,7 @@ bool c_network_message_view_establishment::decode(c_bitstream *stream, long mess
     return success;
 }
 
-// @address 0x3f32e8 ?decode@c_network_message_player_acknowledge@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40bff0 ?decode@c_network_message_player_acknowledge@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_player_acknowledge::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_player_acknowledge *message = (s_network_message_player_acknowledge *)message_storage;
@@ -66,7 +66,7 @@ bool c_network_message_player_acknowledge::decode(c_bitstream *stream, long mess
     return success;
 }
 
-// @address 0x3f3278 ?encode@c_network_message_player_acknowledge@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x40bf80 ?encode@c_network_message_player_acknowledge@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_player_acknowledge::encode(c_bitstream *stream, long size, const void *storage)
 {
     const s_network_message_player_acknowledge *message = (const s_network_message_player_acknowledge *)storage;

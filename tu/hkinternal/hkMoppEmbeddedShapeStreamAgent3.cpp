@@ -1,12 +1,12 @@
 // hkinternal/hkMoppEmbeddedShapeStreamAgent3.obj: from the records 0x68cf70 0x68cf80 0x68cfd0 0x68d370 0x68d7b8 0x68d808
 // @flags /TP /O2 /Oc
 // @compiler xdk5632
-// @address 0x68cf70 ?destroy@phys_bvh_embedded_stream_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
-// @address 0x68cf80 ?create@phys_bvh_embedded_stream_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
-// @address 0x68cfd0 ?bvh_compute_bounds_query_tree@@YA?AW4phys_result@@ABVphys_collision_proxy@@0ABVphys_transform@@ABVphys_vec4@@ABUphys_process_collision_input@@PAVphys_aabb@@PAIAAH@Z
-// @address 0x68d370 ?process@phys_bvh_embedded_stream_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
-// @address 0x68d7b8 ?init_agent_funcs@phys_bvh_embedded_stream_narrow_agent@@YAXAAUnarrow_agent_funcs@phys_dispatcher@@@Z
-// @address 0x68d808 ?register_narrow_agent@phys_bvh_embedded_stream_narrow_agent@@YAXPAVphys_dispatcher@@@Z
+// @address 0x6a3290 ?destroy@phys_bvh_embedded_stream_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
+// @address 0x6a32a0 ?create@phys_bvh_embedded_stream_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
+// @address 0x6a32f0 ?bvh_compute_bounds_query_tree@@YA?AW4phys_result@@ABVphys_collision_proxy@@0ABVphys_transform@@ABVphys_vec4@@ABUphys_process_collision_input@@PAVphys_aabb@@PAIAAH@Z
+// @address 0x6a3690 ?process@phys_bvh_embedded_stream_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
+// @address 0x6a3ad8 ?init_agent_funcs@phys_bvh_embedded_stream_narrow_agent@@YAXAAUnarrow_agent_funcs@phys_dispatcher@@@Z
+// @address 0x6a3b28 ?register_narrow_agent@phys_bvh_embedded_stream_narrow_agent@@YAXPAVphys_dispatcher@@@Z
 
 #include "phys/phys_dynamics.h"
 #include "phys/phys_batch_agent_machine.h"
@@ -67,7 +67,7 @@ static __forceinline void phys_bvh_embedded_stream_set_neg4(phys_vec4 &out, cons
     out.m_simd_quad = __vxor(x.m_simd_quad, g_phys_quad_sign_mask);
 }
 
-// @address 0x68cfd0
+// @address 0x6a32f0
 __forceinline phys_result bvh_compute_bounds_query_tree(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, const phys_transform &b_from_a,
                                 const phys_vec4 &lin_sweep_info, const phys_process_collision_input &input,
@@ -172,7 +172,7 @@ __forceinline phys_result bvh_compute_bounds_query_tree(const phys_collision_pro
     return PHYS_SUCCESS;
 }
 
-// @address 0x68d370
+// @address 0x6a3690
 void *phys_bvh_embedded_stream_narrow_agent::process(
     const phys_narrow_agent_process_input &input, phys_agent_entry *entry, void *agent_data, phys_vec4 *simplex_separating_normal,
         phys_process_collision_output &output)

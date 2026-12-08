@@ -38,7 +38,7 @@
 #include "game/game_types.h"
 #include "game/player_mapping_types.h"
 #include "memory/data_types.h"
-// @address 0x133a60 ?update_tracked_entity@c_chud_motion_sensor@@AAAXJPBTreal_point3d@@@Z
+// @address 0x1439d0 ?update_tracked_entity@c_chud_motion_sensor@@AAAXJPBTreal_point3d@@@Z
 #include "game/game_engine_team_relationships.h"
 #include "game/player_access.h"
 #include "game/player_mapping_inlines.h"
@@ -136,7 +136,7 @@ static __forceinline unit_definition *boardable_tag_get(long index)
     return TAG_GET(0, unit_definition, index);
 }
 
-// @address 0x4a3c20 ?slow_moving_boardable_enemy_vehicles_nearby@c_chud_motion_sensor@@QAA_NXZ
+// @address 0x4bb1c0 ?slow_moving_boardable_enemy_vehicles_nearby@c_chud_motion_sensor@@QAA_NXZ
 bool c_chud_motion_sensor::slow_moving_boardable_enemy_vehicles_nearby()
 {
     long player_index = player_index_from_user_index_render(m_user_index);
@@ -197,7 +197,7 @@ bool c_chud_motion_sensor::slow_moving_boardable_enemy_vehicles_nearby()
     return result;
 }
 
-// @address 0x1189a8 ?object_get_blip_type@c_chud_motion_sensor@@AAA?AW4e_blip_type@1@J@Z
+// @address 0x128870 ?object_get_blip_type@c_chud_motion_sensor@@AAA?AW4e_blip_type@1@J@Z
 c_chud_motion_sensor::e_blip_type c_chud_motion_sensor::object_get_blip_type(long object_index)
 {
     e_blip_type result = _blip_none;
@@ -260,7 +260,7 @@ __forceinline bool c_chud_motion_sensor::get_sensor_origin(real_point3d *origin)
     return result;
 }
 
-// @address 0x133470 ?update_user_properties@c_chud_motion_sensor@@AAAXXZ
+// @address 0x1433e0 ?update_user_properties@c_chud_motion_sensor@@AAAXXZ
 void c_chud_motion_sensor::update_user_properties()
 {
     if (game_is_multiplayer() && m_user_index >= 0 && m_user_index < 4)
@@ -292,7 +292,7 @@ void c_chud_motion_sensor::update_user_properties()
     }
 }
 
-// @address 0x133660 ?update_tracked_entities@c_chud_motion_sensor@@AAAX_N@Z
+// @address 0x1435d0 ?update_tracked_entities@c_chud_motion_sensor@@AAAX_N@Z
 void c_chud_motion_sensor::update_tracked_entities(bool)
 {
     real_point3d origin;
@@ -334,7 +334,7 @@ void c_chud_motion_sensor::update_tracked_entities(bool)
     }
 }
 
-// @address 0x133868 ?object_should_be_tracked@c_chud_motion_sensor@@AAA_NJPBTreal_point3d@@@Z
+// @address 0x1437d8 ?object_should_be_tracked@c_chud_motion_sensor@@AAA_NJPBTreal_point3d@@@Z
 bool c_chud_motion_sensor::object_should_be_tracked(long object_index, const real_point3d *position)
 {
     bool result = false;
@@ -372,7 +372,7 @@ bool c_chud_motion_sensor::object_should_be_tracked(long object_index, const rea
 void c_chud_motion_sensor::update_tracked_entity(long entity_index, const real_point3d *position)
 {
     c_chud_motion_sensor * sensor = this;
-    // match: 0x133a60: __restrict keeps the entity->delay lwz below the origin.x lfs (removal hoists it above)
+    // match: 0x1439d0: __restrict keeps the entity->delay lwz below the origin.x lfs (removal hoists it above)
     const real_point3d *__restrict observer_position = position;
     s_tracked_entity *entity = &sensor->m_tracked_entities[entity_index];
     real_point3d origin;
@@ -381,7 +381,7 @@ void c_chud_motion_sensor::update_tracked_entity(long entity_index, const real_p
     if (entity->delay > 0) --entity->delay;
 }
 
-// @address 0x1370d8 ?new_tracked_entity@c_chud_motion_sensor@@AAAJJ@Z
+// @address 0x147048 ?new_tracked_entity@c_chud_motion_sensor@@AAAJJ@Z
 long c_chud_motion_sensor::new_tracked_entity(long object_index) {
     float greatest_age = 0.0f;
     long slot = -1;
@@ -451,7 +451,7 @@ bool c_chud_motion_sensor::enemies_nearby()
     return enemies;
 }
 
-// @address 0x4a3e58 ?create_custom_blip@c_chud_motion_sensor@@AAA_NPBTreal_point3d@@PAUs_motion_sensor_blip@1@PAT2@MM@Z
+// @address 0x4bb3f8 ?create_custom_blip@c_chud_motion_sensor@@AAA_NPBTreal_point3d@@PAUs_motion_sensor_blip@1@PAT2@MM@Z
 bool c_chud_motion_sensor::create_custom_blip(const real_point3d *origin, s_motion_sensor_blip *blip, real_point3d *point, float forward_x, float forward_y)
 {
     bool result = true;
@@ -471,7 +471,7 @@ bool c_chud_motion_sensor::create_custom_blip(const real_point3d *origin, s_moti
     return result;
 }
 
-// @address 0x1342c8 ?object_velocity_exceeds_threshold@@YA_NJ@Z
+// @address 0x144238 ?object_velocity_exceeds_threshold@@YA_NJ@Z
 bool object_velocity_exceeds_threshold(long object_index)
 {
     bool result = false;
@@ -540,8 +540,8 @@ __forceinline bool c_chud_motion_sensor::object_is_moving(long object_index) {
 }
 
 
-// @address 0x11df75c g_chud_scripting_globals
-// @address 0x133ae8 ?build_new_history@c_chud_motion_sensor@@AAAXPAVc_chud_navpoint_manager@@@Z
+// @address 0x1201f5c g_chud_scripting_globals
+// @address 0x143a58 ?build_new_history@c_chud_motion_sensor@@AAAXPAVc_chud_navpoint_manager@@@Z
 void c_chud_motion_sensor::build_new_history(c_chud_navpoint_manager *chud_navpoint_manager)
 {
     real_point3d head_position;
@@ -626,7 +626,7 @@ void c_chud_motion_sensor::build_new_history(c_chud_navpoint_manager *chud_navpo
     m_valid_index = contact_index;
 }
 
-// @address 0x133e80 ?entity_create_blip@c_chud_motion_sensor@@AAA_NJPAUs_motion_sensor_blip@1@PATreal_point3d@@PATreal_point2d@@MM@Z
+// @address 0x143df0 ?entity_create_blip@c_chud_motion_sensor@@AAA_NJPAUs_motion_sensor_blip@1@PATreal_point3d@@PATreal_point2d@@MM@Z
 bool c_chud_motion_sensor::entity_create_blip(
     long entity_index, s_motion_sensor_blip *blip, real_point3d *origin, real_point2d *override_position, float forward_x, float forward_y)
 {

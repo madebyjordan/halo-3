@@ -25,8 +25,8 @@ public:
             g_font_cache_globals = &g_internal_font_cache_globals;
         }
     }
-    // match: 0x491af8: retain the direct font_cache_unlock call under inline_depth(0).
-    // match: 0x492c20: keep the member cleanup inline under the same caller pragma.
+    // match: 0x4a8d70: retain the direct font_cache_unlock call under inline_depth(0).
+    // match: 0x4a9f00: keep the member cleanup inline under the same caller pragma.
     __forceinline ~c_font_cache_scope_lock() { font_cache_unlock(&m_state); }
 private:
     s_font_cache_thread_state m_state;
@@ -36,8 +36,8 @@ class c_font_cache
 {
 public:
     c_font_cache();
-    // match: 0x491af8: inline cleanup across the caller's inline_depth(0) region.
-    // match: 0x492c20: retain inline vtable reset and scope-lock cleanup here too.
+    // match: 0x4a8d70: inline cleanup across the caller's inline_depth(0) region.
+    // match: 0x4a9f00: retain inline vtable reset and scope-lock cleanup here too.
     __forceinline ~c_font_cache() {}
     virtual long character_data_get_hardware_block_index(e_character_data_index character_data_index);
     virtual void character_data_set_hardware_block_index(e_character_data_index character_data_index, long hardware_block_index);

@@ -1,7 +1,7 @@
 // blamlibxbox/game_state_xenon.obj: from the records 0x1d6308 0x1f3318 0x1f35f8 0x1f3730 0x1f3798 0x1f5428 0x1f5530 0x1f55f0 0x1f56e0 0x1f5bc0 0x707c88
 // @flags /TP /O2 /Oc
-// @address 0x1f5530 game_state_read_from_file
-// @address 0x1f5bc0 game_state_xenon_write_file
+// @address 0x205ac0 game_state_read_from_file
+// @address 0x206150 game_state_xenon_write_file
 #include "saved_games/game_state_xenon_externs.h"
 #include "saved_games/game_state.h"
 #include <ppcintrinsics.h>
@@ -26,17 +26,17 @@
 #include "cache/cache_files_pending_load_types.h"
 #include "cseries/crt_xdk.h"
 #include "main/main_halt.h"
-// @address 0x1f5af0 ?cached_map_file_get_path@@YAXW4e_map_file_index@@PADI@Z
+// @address 0x206080 ?cached_map_file_get_path@@YAXW4e_map_file_index@@PADI@Z
 
-// @address 0x84f90 ?simple_yield_function@@YA_NPAVc_synchronized_long@@@Z
-// @address 0x59eb68 CompareFileTime
-// @address 0x1f3318 ??0s_xenon_game_state_globals@@QAA@XZ
+// @address 0x94f90 ?simple_yield_function@@YA_NPAVc_synchronized_long@@@Z
+// @address 0x5b4d08 CompareFileTime
+// @address 0x2037e8 ??0s_xenon_game_state_globals@@QAA@XZ
 s_xenon_game_state_globals::s_xenon_game_state_globals()
     : s_xenon_game_state_globals_base(this)
 {
 }
 
-// @address 0x9ae8c0 ?xenon_game_state_globals@@3Us_xenon_game_state_globals@@A
+// @address 0x9d0920 ?xenon_game_state_globals@@3Us_xenon_game_state_globals@@A
 s_xenon_game_state_globals xenon_game_state_globals;
 
 static __forceinline bool game_state_xenon_header_matches(long file_index)
@@ -49,7 +49,7 @@ static __forceinline bool game_state_xenon_header_matches(long file_index)
     return result;
 }
 
-// @address 0x1f35f8 game_state_xenon_open_file
+// @address 0x203b00 game_state_xenon_open_file
 extern "C" bool game_state_xenon_open_file(long file_index, const char *path)
 {
     unsigned long start_time = GetTickCount();
@@ -78,7 +78,7 @@ extern "C" bool game_state_xenon_open_file(long file_index, const char *path)
     return success;
 }
 
-// @address 0x1f3730 game_state_xenon_try_and_get_data
+// @address 0x203c58 game_state_xenon_try_and_get_data
 extern "C" char *game_state_xenon_try_and_get_data(const char *path)
 {
     char *result = NULL;
@@ -97,7 +97,7 @@ static __forceinline bool game_state_xenon_file_index_valid(long file_index)
     return file_index >= 0 && file_index <= 14;
 }
 
-// @address 0x1f3798 game_state_xenon_is_file_valid
+// @address 0x203cc0 game_state_xenon_is_file_valid
 bool game_state_xenon_is_file_valid(long file_index)
 {
     bool result = false;
@@ -115,9 +115,9 @@ bool game_state_xenon_is_file_valid(long file_index)
     return result;
 }
 
-// @address 0x9dc200 g_cache_files_windows_pending_load
+// @address 0x9fe260 g_cache_files_windows_pending_load
 
-// @address 0x1f5428 game_state_xenon_get_file_version
+// @address 0x2059b8 game_state_xenon_get_file_version
 extern "C" long game_state_xenon_get_file_version(const char *path)
 {
     long result = 0;
@@ -147,7 +147,7 @@ bool game_state_read_from_file(long file_index)
     return success;
 }
 
-// @address 0x1f55f0 game_state_xenon_compare_file_times
+// @address 0x205b80 game_state_xenon_compare_file_times
 bool game_state_xenon_compare_file_times(const s_cache_file_header *snapshot, unsigned long *mismatch_mask)
 {
     bool all_match = true;
@@ -181,7 +181,7 @@ bool game_state_xenon_compare_file_times(const s_cache_file_header *snapshot, un
     return all_match;
 }
 
-// @address 0x1f56e0 game_state_xenon_find_file_by_path
+// @address 0x205c70 game_state_xenon_find_file_by_path
 long game_state_xenon_find_file_by_path(const char *path)
 {
     long result = -1;
@@ -215,9 +215,9 @@ extern "C" long game_state_xenon_write_file(long file_index, long category, long
         (e_async_completion (*)(s_async_task *))async_write_file_callback, (c_synchronized_long *)done, true);
 }
 
-// @address 0x94a4ac g_game_state_async_file_state
+// @address 0x96c50c g_game_state_async_file_state
 
-// @address 0x1d6308 ?game_state_create_or_open_file@@YAXXZ
+// @address 0x1e6160 ?game_state_create_or_open_file@@YAXXZ
 void game_state_create_or_open_file(void)
 {
     char filename[256];

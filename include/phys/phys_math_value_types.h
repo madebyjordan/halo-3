@@ -326,7 +326,7 @@ public:
     }
 
     __forceinline void set_int24_w(int value) {
-        // match: 0x623ec0: storing through a float-element pointer keeps the w stw after the z stfs; a u[3] store is hoisted above it (also 0x624080)
+        // match: 0x63a1a0: storing through a float-element pointer keeps the w stw after the z stfs; a u[3] store is hoisted above it (also 0x624080)
         unsigned int *w_component = reinterpret_cast<unsigned int *>(&m_simd_quad.v[3]);
         *w_component = static_cast<unsigned int>(value) | 0x3f000000u;
     }
@@ -378,7 +378,7 @@ public:
     }
 
     __forceinline void set_lerp4(const phys_vec4 &a, const phys_vec4 &b, const phys_simd_scalar &t) {
-        // match: 0x69ddd0: March (0x83476ce8) reads t.getQuad(); that extra inline call moves registers in
+        // match: 0x6b40f0: March (0x83476ce8) reads t.getQuad(); that extra inline call moves registers in
         // hkMoppAabbCastVirtualMachine, so this one reads the member.
         __vector4 x = __vspltw(t.m_simd_scalar, 0);
         __vector4 s = __vsubfp(phys_simd_vec_1111, x);

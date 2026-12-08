@@ -28,8 +28,8 @@
 #include "objects/object_node_matrices_inline.h"
 #include "math/real_math_trigonometry.h"
 #include "math/point_math.h"
-// @address 0x579d18 ?calculate_law_off_cosines_angle@@YAMMMM@Z
-// @address 0x57a408?change_leg_group_stuck_state@c_walker_physics@@SAJPBUs_walker_physics_definition@@JJ_N@Z
+// @address 0x593ae0 ?calculate_law_off_cosines_angle@@YAMMMM@Z
+// @address 0x5941d0?change_leg_group_stuck_state@c_walker_physics@@SAJPBUs_walker_physics_definition@@JJ_N@Z
 
 float calculate_law_off_cosines_angle(float a, float b, float c)
 {
@@ -63,7 +63,7 @@ long c_walker_physics::change_leg_group_stuck_state(const s_walker_physics_defin
     return result;
 }
 
-// @address 0x57a590 ?calculate_foot_group_center_matrix@c_walker_physics@@SA_NPBUs_walker_physics_definition@@JJPAUreal_matrix4x3@@@Z
+// @address 0x594358 ?calculate_foot_group_center_matrix@c_walker_physics@@SA_NPBUs_walker_physics_definition@@JJPAUreal_matrix4x3@@@Z
 bool c_walker_physics::calculate_foot_group_center_matrix(const s_walker_physics_definition *definition, long object_index, long group, real_matrix4x3 *matrix)
 {
     long front_min_height = -1;
@@ -151,7 +151,7 @@ bool c_walker_physics::calculate_foot_group_center_matrix(const s_walker_physics
     return result;
 }
 
-// @address 0x579db8 ?keyframe_leg@c_walker_physics@@CAXPBUs_walker_physics_definition@@JJ_NPBUreal_matrix4x3@@2PBTreal_vector3d@@M@Z
+// @address 0x593b80 ?keyframe_leg@c_walker_physics@@CAXPBUs_walker_physics_definition@@JJ_NPBUreal_matrix4x3@@2PBTreal_vector3d@@M@Z
 void c_walker_physics::keyframe_leg(const s_walker_physics_definition *definition, long object_index, long leg_index, bool unused,
     const real_matrix4x3 *matrix_a, const real_matrix4x3 *matrix_b, const real_vector3d *vector, float angle)
 {
@@ -269,7 +269,7 @@ void c_walker_physics::keyframe_leg(const s_walker_physics_definition *definitio
     }
 }
 
-// @address 0x579af8 ?keyframe_leg_group@c_walker_physics@@SAXPBUs_walker_physics_definition@@PBUreal_matrix3x3@@JJJPBJPBTreal_vector3d@@M@Z
+// @address 0x5938c0 ?keyframe_leg_group@c_walker_physics@@SAXPBUs_walker_physics_definition@@PBUreal_matrix3x3@@JJJPBJPBTreal_vector3d@@M@Z
 void c_walker_physics::keyframe_leg_group(const s_walker_physics_definition *definition, const real_matrix3x3 *orientation,
     long object_index, long group_a, long group_b, const long *flags, const real_vector3d *vector, float angle)
 {

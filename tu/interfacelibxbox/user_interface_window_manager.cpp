@@ -1,9 +1,9 @@
 // interfacelibxbox/user_interface_window_manager.obj: from the records 0x8b958 0x8c860 0x8c9a8 0x8ca78 0x8cce8 0x8d8e8 0x8dbd0 0xa0198 0x18e918 0x18ec50 0x1913a0 0x2119c0 0x46f610 0x47a4e8 0x47ec30 0x47f008 0x47f168 0x47f500 0x47f640 0x47f6d8 0x47fb10 0x4818d0 0x481e40 0x482078 0x4820f8 0x482250 0x482418 0x482480 0x4825a8 0x482628 0x482698 0x4827b8 0x4829c0 0x482a40 0x499c08 0x4ae088 0x70a550 0x70cc60
-// @address 0x73a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
-// @address 0x11401e8 g_controller_globals
-// @address 0xf283c8 g_network_session_interface_local_users
-// @address 0x1143b50 g_gui_error_manager
-// @address 0x7c341c g_lobby_location_manager
+// @address 0x75a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
+// @address 0x119cb88 g_controller_globals
+// @address 0xf84c08 g_network_session_interface_local_users
+// @address 0x11a0910 g_gui_error_manager
+// @address 0x7e3e7c g_lobby_location_manager
 #define XVIDEO_MODE XDK_VIDEO_MODE
 #include "interface/gui_screens/start_menu/panes/settings_appearance_emblem/start_menu_settings_appearance_emblem.h"
 #include "interface/gui_screens/start_menu/panes/settings_appearance_colors/start_menu_settings_appearance_colors.h"
@@ -107,8 +107,8 @@
 #include "interface/c_player_profile.h"
 #include "multithreading/thread_tls.h"
 static const float k_window_manager_depth_epsilon = 0.0001f;
-// @address 0x4825a8 ?get_screen_below@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@PAV2@@Z
-// @address 0x47fb10 ?allocate_named_screen@c_window_manager@@AAAPAVc_gui_screen_widget@@J@Z
+// @address 0x499880 ?get_screen_below@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@PAV2@@Z
+// @address 0x496d58 ?allocate_named_screen@c_window_manager@@AAAPAVc_gui_screen_widget@@J@Z
 #include <ppcintrinsics.h>
 
 #include "interface/gui_widget_types.h"
@@ -145,7 +145,7 @@ static __forceinline void window_manager_critical_section_leave(long index);
 template<typename t_type> static __forceinline void store_ordered(t_type *destination, t_type value);
 
 
-// @address 0x8973c0 g_loading_cache_controller_storage
+// @address 0x8b8f38 g_loading_cache_controller_storage
 
 #include "saved_games/content_catalogue_types.h"
 #include "interface/user_interface_controller.h"
@@ -351,7 +351,7 @@ static __forceinline bool window_game_is_ui_shell()
     return tls_game_globals()->options.game_mode == 3;
 }
 
-// @address 0x8c860 ?get_responding_screen@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_controller_index@@PAW4e_window_index@@@Z
+// @address 0x9c7e8 ?get_responding_screen@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_controller_index@@PAW4e_window_index@@@Z
 c_gui_screen_widget *c_window_manager::get_responding_screen(e_controller_index controller_index, e_window_index *window_index)
 {
     c_gui_screen_widget *screen = 0;
@@ -385,7 +385,7 @@ c_gui_screen_widget *c_window_manager::get_responding_screen(e_controller_index 
     return screen;
 }
 
-// @address 0x8c9a8 ?get_responding_screen_in_window@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_controller_index@@W4e_window_index@@@Z
+// @address 0x9c930 ?get_responding_screen_in_window@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_controller_index@@W4e_window_index@@@Z
 c_gui_screen_widget *c_window_manager::get_responding_screen_in_window(e_controller_index controller_index, e_window_index window_index)
 {
     c_window_manager *screen_stacks = this;
@@ -404,7 +404,7 @@ c_gui_screen_widget *c_window_manager::get_responding_screen_in_window(e_control
     return result;
 }
 
-// @address 0x8d8e8 window_manager_get_alert_screen
+// @address 0x9d870 window_manager_get_alert_screen
 extern "C" c_gui_screen_widget *window_manager_get_alert_screen(e_window_index window_index)
 {
     c_gui_screen_widget *result = 0;
@@ -423,7 +423,7 @@ extern "C" c_gui_screen_widget *window_manager_get_alert_screen(e_window_index w
     return result;
 }
 
-// @address 0x8dbd0 ?get_screen_by_name@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@J@Z
+// @address 0x9db58 ?get_screen_by_name@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@J@Z
 c_gui_screen_widget *c_window_manager::get_screen_by_name(e_window_index window_index, long name)
 {
     c_window_manager *screen_stacks = this;
@@ -442,7 +442,7 @@ c_gui_screen_widget *c_window_manager::get_screen_by_name(e_window_index window_
 typedef char window_manager_bitmap_item_offset[(sizeof(void *) != 4 || ((offsetof(gui_custom_bitmap_storage_slot, item) == 12))) ? 1 : -1];
 typedef char window_manager_bitmap_initialized_offset[(sizeof(void *) != 4 || ((offsetof(c_gui_custom_bitmap_storage_item, m_initialized) == 60))) ? 1 : -1];
 
-// @address 0x18e918 window_manager_dispose_unused_bitmaps
+// @address 0x19e530 window_manager_dispose_unused_bitmaps
 extern "C" void window_manager_dispose_unused_bitmaps(s_data_array **bitmap_data)
 {
     bool needs_rescan = true;
@@ -473,7 +473,7 @@ extern "C" void window_manager_dispose_unused_bitmaps(s_data_array **bitmap_data
     }
 }
 
-// @address 0x18ec50 ?is_screen_queued_to_be_loaded@c_window_manager@@SA_NJW4e_window_index@@@Z
+// @address 0x19e898 ?is_screen_queued_to_be_loaded@c_window_manager@@SA_NJW4e_window_index@@@Z
 bool c_window_manager::is_screen_queued_to_be_loaded(long screen_name, e_window_index window_index)
 {
     bool result = false;
@@ -536,7 +536,7 @@ static __forceinline e_controller_index window_manager_controller_next(e_control
     return next;
 }
 
-// @address 0x1913a0 window_manager_render_fade_overlay
+// @address 0x1a1080 window_manager_render_fade_overlay
 extern "C" void window_manager_render_fade_overlay(c_window_manager *window_manager)
 {
     float fade = window_manager->m_fade;
@@ -567,7 +567,7 @@ extern "C" void window_manager_render_fade_overlay(c_window_manager *window_mana
     }
 }
 
-// @address 0x2119c0 window_manager_is_profile_screen_present
+// @address 0x222310 window_manager_is_profile_screen_present
 extern "C" unsigned char window_manager_is_profile_screen_present(void)
 {
     c_gui_screen_widget *rank_dialog = g_window_manager.get_screen_by_name(_console_window, _string_id_spartan_rank_dialog);
@@ -582,11 +582,11 @@ extern "C" unsigned char window_manager_is_profile_screen_present(void)
     return result;
 }
 
-// @address 0x46f610 ?user_interface_controller_initialize@@YAXXZ
+// @address 0x486560 ?user_interface_controller_initialize@@YAXXZ
 void user_interface_controller_initialize()
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x46f610: use r28 for the cache stores and controller stores at r28+0x110 and r28+0x1c4
+    // match: 0x486560: use r28 for the cache stores and controller stores at r28+0x110 and r28+0x1c4
     loading_map_path_cache &cache = g_loading_cache_controller_storage.cache;
     s_user_interface_controller_globals *controller_globals = &g_loading_cache_controller_storage.controllers;
 #else
@@ -623,7 +623,7 @@ void user_interface_controller_initialize()
     memset(cache.path, 0, sizeof(cache.path));
 }
 
-// @address 0x47f008 window_manager_play_input_sound
+// @address 0x496250 window_manager_play_input_sound
 extern "C" void window_manager_play_input_sound(int override_index, int input_type, unsigned int input_component)
 {
     switch (input_type) {
@@ -698,7 +698,7 @@ static __forceinline int window_manager_read_count(volatile long *count)
     __lwsync();
     return result;
 }
-// @address 0x47f500 window_manager_is_controller_ui_active
+// @address 0x496748 window_manager_is_controller_ui_active
 extern "C" bool window_manager_is_controller_ui_active(c_window_manager *window_manager, e_controller_index controller_index)
 {
     bool found = false;
@@ -731,7 +731,7 @@ static __forceinline bool window_manager_bink_playback_active()
     return bink_globals.active && bink_globals.enabled;
 }
 static const float k_window_manager_sound_class_fade_time = 0.0f;
-// @address 0x8cce8 window_manager_update_sound_fade
+// @address 0x9cc70 window_manager_update_sound_fade
 extern "C" void window_manager_update_sound_fade(c_window_manager *state, unsigned long time)
 {
     float gain = 0.0f;
@@ -760,7 +760,7 @@ extern "C" void window_manager_update_sound_fade(c_window_manager *state, unsign
     }
 }
 
-// @address 0x47f640 ?locate_screen_definition_tag_by_name@c_window_manager@@SAJJ@Z
+// @address 0x496888 ?locate_screen_definition_tag_by_name@c_window_manager@@SAJJ@Z
 long c_window_manager::locate_screen_definition_tag_by_name(long identifier)
 {
     long result = -1;
@@ -779,7 +779,7 @@ long c_window_manager::locate_screen_definition_tag_by_name(long identifier)
     return result;
 }
 
-// @address 0x47a4e8 window_manager_add_widgets_to_render_list_recursive
+// @address 0x491460 window_manager_add_widgets_to_render_list_recursive
 extern "C" void window_manager_add_widgets_to_render_list_recursive(void)
 {
     long name = -1;
@@ -814,7 +814,7 @@ extern "C" void window_manager_add_widgets_to_render_list_recursive(void)
     }
 }
 
-// @address 0x482078 ?get_screen_by_screen_index@c_window_manager@@QAAPAVc_gui_screen_widget@@J@Z
+// @address 0x499350 ?get_screen_by_screen_index@c_window_manager@@QAAPAVc_gui_screen_widget@@J@Z
 c_gui_screen_widget *c_window_manager::get_screen_by_screen_index(long screen_index)
 {
     c_gui_screen_widget *result = 0;
@@ -828,7 +828,7 @@ c_gui_screen_widget *c_window_manager::get_screen_by_screen_index(long screen_in
     return result;
 }
 
-// @address 0x4820f8 window_manager_close_screen_animated
+// @address 0x4993d0 window_manager_close_screen_animated
 extern "C" void window_manager_close_screen_animated(c_window_manager *window_manager, c_gui_screen_widget *screen, int animation_mode)
 {
     if (!screen->transitioning_out()) {
@@ -851,7 +851,7 @@ extern "C" void window_manager_close_screen_animated(c_window_manager *window_ma
     }
 }
 
-// @address 0x482250 ?dispose_screen@c_window_manager@@QAAXPAVc_gui_screen_widget@@@Z
+// @address 0x499528 ?dispose_screen@c_window_manager@@QAAXPAVc_gui_screen_widget@@@Z
 void c_window_manager::dispose_screen(c_gui_screen_widget *screen)
 {
     bool screen_found = false;
@@ -885,7 +885,7 @@ void c_window_manager::dispose_screen(c_gui_screen_widget *screen)
     user_interface_free(screen);
 }
 
-// @address 0x482418 ?reset_screens@c_window_manager@@QAAXXZ
+// @address 0x4996f0 ?reset_screens@c_window_manager@@QAAXXZ
 void c_window_manager::reset_screens()
 {
     c_window_manager *screen_stacks = this;
@@ -895,7 +895,7 @@ void c_window_manager::reset_screens()
     }
 }
 
-// @address 0x482480 ?close_all_screens@c_window_manager@@QAAXPBQAVc_gui_screen_widget@@J@Z
+// @address 0x499758 ?close_all_screens@c_window_manager@@QAAXPBQAVc_gui_screen_widget@@J@Z
 void c_window_manager::close_all_screens(c_gui_screen_widget *const *excluded_screens, long excluded_screen_count)
 {
     for (long window_index = 0; window_index < k_number_of_windows; ++window_index) {
@@ -934,7 +934,7 @@ c_gui_screen_widget *c_window_manager::get_screen_below(e_window_index window_in
     return result;
 }
 
-// @address 0x482628 ?get_screen_above@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@PAV2@@Z
+// @address 0x499900 ?get_screen_above@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@PAV2@@Z
 c_gui_screen_widget *c_window_manager::get_screen_above(e_window_index window_index, c_gui_screen_widget *screen)
 {
     c_window_manager *screen_stacks = this;
@@ -981,7 +981,7 @@ static __forceinline bool window_manager_storage_device_selection_handle_dialog_
     return handled;
 }
 
-// @address 0x482698 ?window_manager_handle_dialog_result_message@@YA_NPBVc_dialog_result_message@@@Z
+// @address 0x499970 ?window_manager_handle_dialog_result_message@@YA_NPBVc_dialog_result_message@@@Z
 bool window_manager_handle_dialog_result_message(const c_dialog_result_message *dialog_result_message)
 {
     bool handled = false;
@@ -1005,7 +1005,7 @@ static __forceinline short window_manager_get_render_depth_bias(c_gui_widget *wi
 {
     return (short)widget->get_core_definition()->font;
 }
-// @address 0x4827b8 window_manager_assemble_widget_render_data
+// @address 0x499a90 window_manager_assemble_widget_render_data
 extern "C" void window_manager_assemble_widget_render_data(const rectangle2d *viewport_bounds, c_gui_widget *widget,
     s_window_manager_screen_render_data *render_data, long controller_index)
 {
@@ -1058,7 +1058,7 @@ static __forceinline s_window_manager_screen_render_data *window_manager_screen_
 {
     return screen->m_render_data.valid() ? &screen->m_render_data : 0;
 }
-// @address 0x47f168 window_manager_render_window
+// @address 0x4963b0 window_manager_render_window
 extern "C" void window_manager_render_window(
     c_window_manager *window_manager, e_window_index window_index, long user_index, const rectangle2d *window_bounds, bool is_screenshot)
 {
@@ -1122,13 +1122,13 @@ extern "C" void window_manager_render_window(
         window_manager_render_fade_overlay(window_manager);
 }
 
-// @address 0x482a40 ?get_render_data_size@c_gui_screen_widget@@MAA?AW4e_render_data_size@@XZ
+// @address 0x499d18 ?get_render_data_size@c_gui_screen_widget@@MAA?AW4e_render_data_size@@XZ
 e_render_data_size c_gui_screen_widget::get_render_data_size()
 {
     return _render_data_size_normal;
 }
 
-// @address 0x4818d0 ?named_screen_defined_in_code@c_window_manager@@CA_NJ@Z
+// @address 0x498b98 ?named_screen_defined_in_code@c_window_manager@@CA_NJ@Z
 bool c_window_manager::named_screen_defined_in_code(long name)
 {
     bool result = false;
@@ -1222,7 +1222,7 @@ bool c_window_manager::named_screen_defined_in_code(long name)
     return result;
 }
 
-// @address 0x481e40 ?insert_screen_after_named_screen@c_window_manager@@AAAXW4e_window_index@@PAVc_gui_screen_widget@@J@Z
+// @address 0x499118 ?insert_screen_after_named_screen@c_window_manager@@AAAXW4e_window_index@@PAVc_gui_screen_widget@@J@Z
 void c_window_manager::insert_screen_after_named_screen(e_window_index window_index, c_gui_screen_widget *screen, long name)
 {
     c_window_manager *screen_stacks = &g_window_manager;
@@ -1255,177 +1255,177 @@ void c_window_manager::insert_screen_after_named_screen(e_window_index window_in
     }
 }
 
-// @address 0x518f0 k_file_share_keyboard_task_name
-// @address 0x51ce8 k_gui_start_menu_hq_screenshots_submenu_source_file
+// @address 0x520d0 k_file_share_keyboard_task_name
+// @address 0x524c8 k_gui_start_menu_hq_screenshots_submenu_source_file
 
-// @address 0x1ff8 ??_7c_gui_game_details@@6B@
-// @address 0x499c08 ??_Gc_gui_game_details@@UAAPAXI@Z
-// @address 0x42d298 ?can_receive_focus@c_gui_widget@@UAA_NXZ
-// @address 0x42d298 ?handle_widget_back_out@c_gui_widget@@UAA_NXZ
-// @address 0x42d298 ?handle_widget_selected@c_gui_widget@@UAA_NXZ
-// @address 0x42d298 ?can_receive_focus@c_gui_screen_widget@@UBA_NXZ
-// @address 0x5bec98 ?submenu_invoked@c_gui_screen_widget@@UAAXPAVc_gui_list_widget@@@Z
-// @address 0x50b20 ??_7c_error_dialog_ok_screen_widget@@6B@
-// @address 0x4a8838 ??_Ec_error_dialog_ok_screen_widget@@UAAPAXI@Z
-// @address 0x42d380 ?handle_focused_widget_selected@c_error_dialog_ok_screen_widget@@UAA_NPBVc_controller_input_message@@PAVc_gui_widget@@@Z
-// @address 0x50be8 ??_7c_main_menu_screen_widget@@6B@
-// @address 0x4a8838 ??_Ec_main_menu_screen_widget@@UAAPAXI@Z
-// @address 0x42d298 ?get_gui_location@c_main_menu_screen_widget@@UBA?AW4e_gui_location@@XZ
-// @address 0x50d38 ??_7c_start_menu_game_campaign@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_game_campaign@@UAAPAXI@Z
-// @address 0x50e48 ??_7c_start_menu_game_multiplayer@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_game_multiplayer@@UAAPAXI@Z
-// @address 0x510c0 ??_7c_start_menu_game_saved_film@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_game_saved_film@@UAAPAXI@Z
-// @address 0x511d8 ??_7c_gui_start_menu_hq_service_record@@6B@
-// @address 0x4ae088 ??_Gc_gui_start_menu_hq_service_record@@UAAPAXI@Z
-// @address 0x51308 ??_7c_gui_start_menu_hq_service_record_pane@@6B@
-// @address 0x4a8838 ??_Ec_gui_start_menu_hq_service_record_pane@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_start_menu_hq_service_record_pane@@UAAPAXI@Z
-// @address 0x51668 ??_7c_gui_start_menu_hq_service_record_file_share_choose_category@@6B@
-// @address 0x4b2ba8 ?initialize@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAAXXZ
-// @address 0x517b8 ??_7c_gui_start_menu_hq_service_record_file_share_choose_item@@6B@
-// @address 0x4b2af8 ??_Ec_gui_start_menu_hq_service_record_file_share_choose_item@@UAAPAXI@Z
-// @address 0x51988 ??_7c_gui_start_menu_hq_service_record_file_share_item_selected@@6B@
-// @address 0x4b42b0 ??_Ec_gui_start_menu_hq_service_record_file_share_item_selected@@UAAPAXI@Z
-// @address 0x51b98 ??_7s_gui_start_menu_settings_screenshots@@6B@
-// @address 0x4a8838 ??_Es_gui_start_menu_settings_screenshots@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gs_gui_start_menu_settings_screenshots@@UAAPAXI@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@s_gui_start_menu_settings_screenshots@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x51d50 ??_7c_gui_start_menu_hq_screenshots_submenu@@6B@
-// @address 0x4a8838 ??_Ec_gui_start_menu_hq_screenshots_submenu@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_start_menu_hq_screenshots_submenu@@UAAPAXI@Z
-// @address 0x51e18 ??_7c_gui_start_menu_hq_transfers@@6B@
-// @address 0x4a8838 ??_Ec_gui_start_menu_hq_transfers@@UAAPAXI@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_gui_start_menu_hq_transfers@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x51f58 ??_7c_gui_start_menu_hq_transfers_item_selected@@6B@
-// @address 0x4a8838 ??_Ec_gui_start_menu_hq_transfers_item_selected@@UAAPAXI@Z
-// @address 0x4c0e90 ?get_render_data_size@c_gui_start_menu_hq_transfers_item_selected@@MAA?AW4e_render_data_size@@XZ
-// @address 0x52090 ??_7c_start_menu_settings@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings@@UAAPAXI@Z
-// @address 0x42d380 ?controller_event_should_go_to_parent@c_start_menu_settings@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x521d0 ??_7c_start_menu_settings_controls@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_controls@@UAAPAXI@Z
-// @address 0x52310 ??_7c_start_menu_settings_controls_button@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_controls_button@@UAAPAXI@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_start_menu_settings_controls_button@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x523e0 ??_7c_start_menu_settings_controls_thumbstick@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_controls_thumbstick@@UAAPAXI@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_start_menu_settings_controls_thumbstick@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_start_menu_settings_appearance@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x52540 ??_7c_start_menu_settings_appearance@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_appearance@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_start_menu_settings_appearance@@UAAPAXI@Z
-// @address 0x52680 ??_7c_start_menu_settings_appearance_model@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_appearance_model@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_start_menu_settings_appearance_model@@UAAPAXI@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_start_menu_settings_appearance_model@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x52830 ??_7c_start_menu_settings_appearance_emblem@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_appearance_emblem@@UAAPAXI@Z
-// @address 0x529b0 ??_7c_start_menu_settings_appearance_colors@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_appearance_colors@@UAAPAXI@Z
-// @address 0x52b40 ??_7c_start_menu_settings_voice@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_voice@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_start_menu_settings_voice@@UAAPAXI@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_start_menu_settings_voice@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x52cb8 ??_7c_start_menu_settings_camera@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_camera@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_start_menu_settings_camera@@UAAPAXI@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_start_menu_settings_camera@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x52e38 ??_7c_start_menu_settings_display@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_display@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_start_menu_settings_display@@UAAPAXI@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_start_menu_settings_display@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x52fc0 ??_7c_start_menu_settings_film_autosave@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_settings_film_autosave@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_start_menu_settings_film_autosave@@UAAPAXI@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_start_menu_settings_film_autosave@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x53130 ??_7c_gui_screen_campaign_options@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_campaign_options@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_screen_campaign_options@@UAAPAXI@Z
-// @address 0x53200 ??_7c_gui_screen_download_widget@@6B@
-// @address 0x4c0310 ??_Ec_gui_screen_download_widget@@UAAPAXI@Z
-// @address 0x4c0310 ??_Gc_gui_screen_download_widget@@UAAPAXI@Z
-// @address 0x532d0 ??_7c_gui_alert_screen_widget@@6B@
-// @address 0x4a8838 ??_Ec_gui_alert_screen_widget@@UAAPAXI@Z
-// @address 0x4c0f98 ?post_initialize@c_gui_alert_screen_widget@@UAAXXZ
-// @address 0x534d0 ??_7c_gui_screen_in_progress@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_in_progress@@UAAPAXI@Z
-// @address 0x53598 ??_7c_gui_screen_spartan_milestone_dialog@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_spartan_milestone_dialog@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_screen_spartan_milestone_dialog@@UAAPAXI@Z
-// @address 0x53660 ??_7c_gui_screen_spartan_rank_dialog@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_spartan_rank_dialog@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_screen_spartan_rank_dialog@@UAAPAXI@Z
-// @address 0x53728 ??_7c_gui_screen_campaign_settings@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_campaign_settings@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_screen_campaign_settings@@UAAPAXI@Z
-// @address 0x538d0 ??_7c_gui_screen_campaign_select_difficulty@@6B@
-// @address 0x53998 ??_7c_gui_screen_campaign_select_level@@6B@
-// @address 0x53b68 ??_7c_gui_screen_pregame_lobby_campaign@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_pregame_lobby_campaign@@UAAPAXI@Z
-// @address 0x53d30 ??_7c_gui_screen_pregame_lobby_matchmaking@@6B@
-// @address 0x4c5708 ??_Gc_gui_screen_pregame_lobby_matchmaking@@UAAPAXI@Z
-// @address 0x4c5708 ??_Ec_gui_screen_pregame_lobby_matchmaking@@UAAPAXI@Z
-// @address 0x53e80 ??_7c_gui_screen_pregame_lobby_multiplayer@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_pregame_lobby_multiplayer@@UAAPAXI@Z
-// @address 0x3fc598 ?get_gui_game_mode@c_gui_screen_pregame_lobby_multiplayer@@UAAJXZ
-// @address 0x53f98 ??_7c_gui_screen_pregame_lobby_mapeditor@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_pregame_lobby_mapeditor@@UAAPAXI@Z
-// @address 0x45fc28 ?get_gui_game_mode@c_gui_screen_pregame_lobby_mapeditor@@UAAJXZ
-// @address 0x54138 ??_7c_gui_screen_pregame_lobby_theater@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_pregame_lobby_theater@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_screen_pregame_lobby_theater@@UAAPAXI@Z
-// @address 0x42d298 ?team_switching_allowed@c_gui_screen_pregame_lobby_theater@@MAA_NXZ
-// @address 0x42d298 ?advanced_options_enabled@c_gui_screen_pregame_lobby_theater@@UAA_NXZ
-// @address 0x3fc550 ?get_gui_game_mode@c_gui_screen_pregame_lobby_theater@@UAAJXZ
-// @address 0x54228 ??_7c_gui_screen_pregame_switch_lobby@@6B@
-// @address 0x544e0 ??_7c_gui_screen_matchmaking_advanced_options@@6B@
-// @address 0x4cad10 ??_Ec_gui_screen_matchmaking_advanced_options@@UAAPAXI@Z
-// @address 0x545e8 ??_7c_gui_screen_postgame_lobby@@6B@
-// @address 0x4cb920 ??_Ec_gui_screen_postgame_lobby@@UAAPAXI@Z
-// @address 0x54b08 ??_7c_gui_game_browser@@6B@
-// @address 0x4a8838 ??_Ec_gui_game_browser@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_game_browser@@UAAPAXI@Z
-// @address 0x54c58 ??_7c_gui_screen_maximum_party_size@@6B@
-// @address 0x54f60 ??_7c_gui_screen_alpha_legal@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_alpha_legal@@UAAPAXI@Z
-// @address 0x55028 ??_7c_gui_screen_alpha_motd@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_alpha_motd@@UAAPAXI@Z
-// @address 0x550f0 ??_7c_gui_screen_alpha_locked_down@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_alpha_locked_down@@UAAPAXI@Z
-// @address 0x551b8 ??_7c_gui_screen_alpha_motd_editor@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_alpha_motd_editor@@UAAPAXI@Z
-// @address 0x5bec98 ?post_initialize@c_gui_screen_alpha_motd_editor@@UAAXXZ
-// @address 0x554c0 ??_7c_gui_screen_carnage_report@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_carnage_report@@UAAPAXI@Z
-// @address 0x4ebb8 ??_7c_gui_screen_scoreboard@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_scoreboard@@UAAPAXI@Z
-// @address 0x499198 ?get_render_data_size@c_gui_screen_scoreboard@@MAA?AW4e_render_data_size@@XZ
-// @address 0x55730 ??_7c_gui_screen_matchmaking_searching@@6B@
-// @address 0x4d9e70 ??_Ec_gui_screen_matchmaking_searching@@UAAPAXI@Z
-// @address 0x3fc598 ?get_gui_location@c_gui_screen_matchmaking_searching@@UBA?AW4e_gui_location@@XZ
-// @address 0x45fc28 ?get_gui_location@c_gui_screen_matchmaking_match_found@@UBA?AW4e_gui_location@@XZ
-// @address 0x55988 ??_7c_gui_screen_matchmaking_match_found@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_matchmaking_match_found@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_screen_matchmaking_match_found@@UAAPAXI@Z
-// @address 0x50818 ??_7c_sandbox_budget_summary_screen_widget@@6B@
-// @address 0x508e0 ??_7c_sandbox_object_menu_screen_widget@@6B@
-// @address 0x4a8838 ??_Ec_sandbox_object_menu_screen_widget@@UAAPAXI@Z
-// @address 0x55a50 ??_7c_sandbox_object_properties_screen_widget@@6B@
-// @address 0x4e800 ??_7c_observer_camera_list_screen@@6B@
-// @address 0x4a8838 ??_Ec_observer_camera_list_screen@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_observer_camera_list_screen@@UAAPAXI@Z
-// @address 0x55bf8 ??_7c_saved_film_control_pad@@6B@
-// @address 0x4a8838 ??_Ec_saved_film_control_pad@@UAAPAXI@Z
-// @address 0x55d28 ??_7c_gui_screen_take_screenshot@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_take_screenshot@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_screen_take_screenshot@@UAAPAXI@Z
-// @address 0x55df0 ??_7c_gui_screen_saved_film_snippet@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_saved_film_snippet@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_gui_screen_saved_film_snippet@@UAAPAXI@Z
-// @address 0x4e3b8 ??_7c_gui_screen_terminal@@6B@
-// @address 0x4a8838 ??_Ec_gui_screen_terminal@@UAAPAXI@Z
+// @address 0x1fe8 ??_7c_gui_game_details@@6B@
+// @address 0x4b0ef8 ??_Gc_gui_game_details@@UAAPAXI@Z
+// @address 0x1c3400 ?can_receive_focus@c_gui_widget@@UAA_NXZ
+// @address 0x1c3400 ?handle_widget_back_out@c_gui_widget@@UAA_NXZ
+// @address 0x1c3400 ?handle_widget_selected@c_gui_widget@@UAA_NXZ
+// @address 0x1c3400 ?can_receive_focus@c_gui_screen_widget@@UBA_NXZ
+// @address 0x233de8 ?submenu_invoked@c_gui_screen_widget@@UAAXPAVc_gui_list_widget@@@Z
+// @address 0x51310 ??_7c_error_dialog_ok_screen_widget@@6B@
+// @address 0x4a91a8 ??_Ec_error_dialog_ok_screen_widget@@UAAPAXI@Z
+// @address 0x55a910 ?handle_focused_widget_selected@c_error_dialog_ok_screen_widget@@UAA_NPBVc_controller_input_message@@PAVc_gui_widget@@@Z
+// @address 0x513d8 ??_7c_main_menu_screen_widget@@6B@
+// @address 0x4a91a8 ??_Ec_main_menu_screen_widget@@UAAPAXI@Z
+// @address 0x1c3400 ?get_gui_location@c_main_menu_screen_widget@@UBA?AW4e_gui_location@@XZ
+// @address 0x51518 ??_7c_start_menu_game_campaign@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_game_campaign@@UAAPAXI@Z
+// @address 0x51628 ??_7c_start_menu_game_multiplayer@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_game_multiplayer@@UAAPAXI@Z
+// @address 0x518a0 ??_7c_start_menu_game_saved_film@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_game_saved_film@@UAAPAXI@Z
+// @address 0x519b8 ??_7c_gui_start_menu_hq_service_record@@6B@
+// @address 0x4c5e08 ??_Gc_gui_start_menu_hq_service_record@@UAAPAXI@Z
+// @address 0x51ae8 ??_7c_gui_start_menu_hq_service_record_pane@@6B@
+// @address 0x4a91a8 ??_Ec_gui_start_menu_hq_service_record_pane@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_start_menu_hq_service_record_pane@@UAAPAXI@Z
+// @address 0x51e48 ??_7c_gui_start_menu_hq_service_record_file_share_choose_category@@6B@
+// @address 0x4ca150 ?initialize@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAAXXZ
+// @address 0x51f98 ??_7c_gui_start_menu_hq_service_record_file_share_choose_item@@6B@
+// @address 0x4caa58 ??_Ec_gui_start_menu_hq_service_record_file_share_choose_item@@UAAPAXI@Z
+// @address 0x52168 ??_7c_gui_start_menu_hq_service_record_file_share_item_selected@@6B@
+// @address 0x4cc0d8 ??_Ec_gui_start_menu_hq_service_record_file_share_item_selected@@UAAPAXI@Z
+// @address 0x52378 ??_7s_gui_start_menu_settings_screenshots@@6B@
+// @address 0x4a91a8 ??_Es_gui_start_menu_settings_screenshots@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gs_gui_start_menu_settings_screenshots@@UAAPAXI@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@s_gui_start_menu_settings_screenshots@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x52530 ??_7c_gui_start_menu_hq_screenshots_submenu@@6B@
+// @address 0x4a91a8 ??_Ec_gui_start_menu_hq_screenshots_submenu@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_start_menu_hq_screenshots_submenu@@UAAPAXI@Z
+// @address 0x525f8 ??_7c_gui_start_menu_hq_transfers@@6B@
+// @address 0x4a91a8 ??_Ec_gui_start_menu_hq_transfers@@UAAPAXI@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_gui_start_menu_hq_transfers@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x52738 ??_7c_gui_start_menu_hq_transfers_item_selected@@6B@
+// @address 0x4a91a8 ??_Ec_gui_start_menu_hq_transfers_item_selected@@UAAPAXI@Z
+// @address 0x4d8d40 ?get_render_data_size@c_gui_start_menu_hq_transfers_item_selected@@MAA?AW4e_render_data_size@@XZ
+// @address 0x52870 ??_7c_start_menu_settings@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings@@UAAPAXI@Z
+// @address 0x55a910 ?controller_event_should_go_to_parent@c_start_menu_settings@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x529b0 ??_7c_start_menu_settings_controls@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_controls@@UAAPAXI@Z
+// @address 0x52af0 ??_7c_start_menu_settings_controls_button@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_controls_button@@UAAPAXI@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_start_menu_settings_controls_button@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x52bc0 ??_7c_start_menu_settings_controls_thumbstick@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_controls_thumbstick@@UAAPAXI@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_start_menu_settings_controls_thumbstick@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_start_menu_settings_appearance@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x52d20 ??_7c_start_menu_settings_appearance@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_appearance@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_start_menu_settings_appearance@@UAAPAXI@Z
+// @address 0x52e60 ??_7c_start_menu_settings_appearance_model@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_appearance_model@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_start_menu_settings_appearance_model@@UAAPAXI@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_start_menu_settings_appearance_model@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x53010 ??_7c_start_menu_settings_appearance_emblem@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_appearance_emblem@@UAAPAXI@Z
+// @address 0x53190 ??_7c_start_menu_settings_appearance_colors@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_appearance_colors@@UAAPAXI@Z
+// @address 0x53320 ??_7c_start_menu_settings_voice@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_voice@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_start_menu_settings_voice@@UAAPAXI@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_start_menu_settings_voice@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x53498 ??_7c_start_menu_settings_camera@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_camera@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_start_menu_settings_camera@@UAAPAXI@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_start_menu_settings_camera@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x53618 ??_7c_start_menu_settings_display@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_display@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_start_menu_settings_display@@UAAPAXI@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_start_menu_settings_display@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x537a0 ??_7c_start_menu_settings_film_autosave@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_settings_film_autosave@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_start_menu_settings_film_autosave@@UAAPAXI@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_start_menu_settings_film_autosave@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x53910 ??_7c_gui_screen_campaign_options@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_campaign_options@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_screen_campaign_options@@UAAPAXI@Z
+// @address 0x539e0 ??_7c_gui_screen_download_widget@@6B@
+// @address 0x4d8150 ??_Ec_gui_screen_download_widget@@UAAPAXI@Z
+// @address 0x4d8150 ??_Gc_gui_screen_download_widget@@UAAPAXI@Z
+// @address 0x53ab0 ??_7c_gui_alert_screen_widget@@6B@
+// @address 0x4a91a8 ??_Ec_gui_alert_screen_widget@@UAAPAXI@Z
+// @address 0x4d87f0 ?post_initialize@c_gui_alert_screen_widget@@UAAXXZ
+// @address 0x53cb0 ??_7c_gui_screen_in_progress@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_in_progress@@UAAPAXI@Z
+// @address 0x53d78 ??_7c_gui_screen_spartan_milestone_dialog@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_spartan_milestone_dialog@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_screen_spartan_milestone_dialog@@UAAPAXI@Z
+// @address 0x53e40 ??_7c_gui_screen_spartan_rank_dialog@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_spartan_rank_dialog@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_screen_spartan_rank_dialog@@UAAPAXI@Z
+// @address 0x53f08 ??_7c_gui_screen_campaign_settings@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_campaign_settings@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_screen_campaign_settings@@UAAPAXI@Z
+// @address 0x540b0 ??_7c_gui_screen_campaign_select_difficulty@@6B@
+// @address 0x54178 ??_7c_gui_screen_campaign_select_level@@6B@
+// @address 0x54908 ??_7c_gui_screen_pregame_lobby_campaign@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_pregame_lobby_campaign@@UAAPAXI@Z
+// @address 0x54ad8 ??_7c_gui_screen_pregame_lobby_matchmaking@@6B@
+// @address 0x4dd800 ??_Gc_gui_screen_pregame_lobby_matchmaking@@UAAPAXI@Z
+// @address 0x4dd800 ??_Ec_gui_screen_pregame_lobby_matchmaking@@UAAPAXI@Z
+// @address 0x54c28 ??_7c_gui_screen_pregame_lobby_multiplayer@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_pregame_lobby_multiplayer@@UAAPAXI@Z
+// @address 0x415268 ?get_gui_game_mode@c_gui_screen_pregame_lobby_multiplayer@@UAAJXZ
+// @address 0x54d48 ??_7c_gui_screen_pregame_lobby_mapeditor@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_pregame_lobby_mapeditor@@UAAPAXI@Z
+// @address 0x55abc8 ?get_gui_game_mode@c_gui_screen_pregame_lobby_mapeditor@@UAAJXZ
+// @address 0x54ee8 ??_7c_gui_screen_pregame_lobby_theater@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_pregame_lobby_theater@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_screen_pregame_lobby_theater@@UAAPAXI@Z
+// @address 0x1c3400 ?team_switching_allowed@c_gui_screen_pregame_lobby_theater@@MAA_NXZ
+// @address 0x1c3400 ?advanced_options_enabled@c_gui_screen_pregame_lobby_theater@@UAA_NXZ
+// @address 0x415240 ?get_gui_game_mode@c_gui_screen_pregame_lobby_theater@@UAAJXZ
+// @address 0x54fd8 ??_7c_gui_screen_pregame_switch_lobby@@6B@
+// @address 0x55290 ??_7c_gui_screen_matchmaking_advanced_options@@6B@
+// @address 0x4e2ef8 ??_Ec_gui_screen_matchmaking_advanced_options@@UAAPAXI@Z
+// @address 0x55398 ??_7c_gui_screen_postgame_lobby@@6B@
+// @address 0x4e3b08 ??_Ec_gui_screen_postgame_lobby@@UAAPAXI@Z
+// @address 0x55908 ??_7c_gui_game_browser@@6B@
+// @address 0x4a91a8 ??_Ec_gui_game_browser@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_game_browser@@UAAPAXI@Z
+// @address 0x55a58 ??_7c_gui_screen_maximum_party_size@@6B@
+// @address 0x55d60 ??_7c_gui_screen_alpha_legal@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_alpha_legal@@UAAPAXI@Z
+// @address 0x55e28 ??_7c_gui_screen_alpha_motd@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_alpha_motd@@UAAPAXI@Z
+// @address 0x55ef0 ??_7c_gui_screen_alpha_locked_down@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_alpha_locked_down@@UAAPAXI@Z
+// @address 0x55fb8 ??_7c_gui_screen_alpha_motd_editor@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_alpha_motd_editor@@UAAPAXI@Z
+// @address 0x233de8 ?post_initialize@c_gui_screen_alpha_motd_editor@@UAAXXZ
+// @address 0x562c0 ??_7c_gui_screen_carnage_report@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_carnage_report@@UAAPAXI@Z
+// @address 0x4f3a8 ??_7c_gui_screen_scoreboard@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_scoreboard@@UAAPAXI@Z
+// @address 0x4b0488 ?get_render_data_size@c_gui_screen_scoreboard@@MAA?AW4e_render_data_size@@XZ
+// @address 0x56530 ??_7c_gui_screen_matchmaking_searching@@6B@
+// @address 0x4f2270 ??_Ec_gui_screen_matchmaking_searching@@UAAPAXI@Z
+// @address 0x415268 ?get_gui_location@c_gui_screen_matchmaking_searching@@UBA?AW4e_gui_location@@XZ
+// @address 0x55abc8 ?get_gui_location@c_gui_screen_matchmaking_match_found@@UBA?AW4e_gui_location@@XZ
+// @address 0x56788 ??_7c_gui_screen_matchmaking_match_found@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_matchmaking_match_found@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_screen_matchmaking_match_found@@UAAPAXI@Z
+// @address 0x51008 ??_7c_sandbox_budget_summary_screen_widget@@6B@
+// @address 0x510d0 ??_7c_sandbox_object_menu_screen_widget@@6B@
+// @address 0x4a91a8 ??_Ec_sandbox_object_menu_screen_widget@@UAAPAXI@Z
+// @address 0x56850 ??_7c_sandbox_object_properties_screen_widget@@6B@
+// @address 0x4eff0 ??_7c_observer_camera_list_screen@@6B@
+// @address 0x4a91a8 ??_Ec_observer_camera_list_screen@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_observer_camera_list_screen@@UAAPAXI@Z
+// @address 0x569f8 ??_7c_saved_film_control_pad@@6B@
+// @address 0x4a91a8 ??_Ec_saved_film_control_pad@@UAAPAXI@Z
+// @address 0x56b28 ??_7c_gui_screen_take_screenshot@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_take_screenshot@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_screen_take_screenshot@@UAAPAXI@Z
+// @address 0x56bf0 ??_7c_gui_screen_saved_film_snippet@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_saved_film_snippet@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_gui_screen_saved_film_snippet@@UAAPAXI@Z
+// @address 0x4eba8 ??_7c_gui_screen_terminal@@6B@
+// @address 0x4a91a8 ??_Ec_gui_screen_terminal@@UAAPAXI@Z
 
 template<typename t_type> static __forceinline void store_ordered(t_type *destination, t_type value)
 {
@@ -1687,7 +1687,7 @@ static __forceinline float user_interface_window_manager_absolute(const float &v
     return value;
 }
 
-// @address 0x4829c0 ?gui_widget_depth_sort_proc@@YAHPBX0@Z
+// @address 0x499c98 ?gui_widget_depth_sort_proc@@YAHPBX0@Z
 int gui_widget_depth_sort_proc(const void *first_entry, const void *second_entry)
 {
     const s_window_manager_render_list_entry *first = static_cast<const s_window_manager_render_list_entry *>(first_entry);
@@ -1707,7 +1707,7 @@ int gui_widget_depth_sort_proc(const void *first_entry, const void *second_entry
     }
     return first_depth < second_depth ? 1 : (first_depth > second_depth ? -1 : 0);
 }
-// @address 0xa0198 window_manager_is_controller_input_suppressed
+// @address 0xaff78 window_manager_is_controller_input_suppressed
 extern "C" bool window_manager_is_controller_input_suppressed(c_window_manager *window_manager, e_controller_index controller_index)
 {
     c_gui_screen_widget *responding_screen = window_manager->get_responding_screen(controller_index, 0);
@@ -1758,7 +1758,7 @@ static __forceinline bool window_manager_screen_accepts_any_controller(long scre
     return result;
 }
 
-// @address 0x47ec30 ?handle_global_controller_event@c_window_manager@@QAAXPAUs_event_record@@@Z
+// @address 0x495e78 ?handle_global_controller_event@c_window_manager@@QAAXPAUs_event_record@@@Z
 void c_window_manager::handle_global_controller_event(s_event_record *event)
 {
     c_window_manager *screen_stacks = this;
@@ -1822,7 +1822,7 @@ void c_window_manager::handle_global_controller_event(s_event_record *event)
 }
 
 
-// @address 0x4e710 ??_7c_gui_screen_codeless_widget@@6B@
+// @address 0x4ef00 ??_7c_gui_screen_codeless_widget@@6B@
 
 static __forceinline long window_manager_transition_in_animation_state(long transition_type)
 {
@@ -1847,7 +1847,7 @@ static __forceinline c_gui_screen_widget *window_manager_allocate_codeless_scree
     return screen;
 }
 
-// @address 0x47f6d8 ?load_screen@c_window_manager@@AAAPAVc_gui_screen_widget@@W4e_controller_index@@_NPBVc_load_screen_message@@W4e_window_index@@@Z
+// @address 0x496920 ?load_screen@c_window_manager@@AAAPAVc_gui_screen_widget@@W4e_controller_index@@_NPBVc_load_screen_message@@W4e_window_index@@@Z
 c_gui_screen_widget *c_window_manager::load_screen(
     e_controller_index controller_index, bool unused, const c_load_screen_message *message, e_window_index window_index)
 {
@@ -1909,7 +1909,7 @@ c_gui_screen_widget *c_window_manager::load_screen(
             long animation_state = NONE;
             if (screen) {
                 long screen_index = datum_new(screen_stacks->m_active_screens);
-                // match: 0x47f6d8: value range assumption guides branch lowering
+                // match: 0x496920: value range assumption guides branch lowering
                 __assume(screen_index != NONE);
                 datum_get<s_screen_handle>(screen_stacks->m_active_screens, screen_index)->screen = screen;
                 screen->set_screen_index(screen_index);
@@ -1963,7 +1963,7 @@ static __forceinline long window_manager_game_time_get()
 {
     return game_time_globals->time;
 }
-// @address 0x8ca78 ?process_unhandled_events@c_window_manager@@AAAXK@Z
+// @address 0x9ca00 ?process_unhandled_events@c_window_manager@@AAAXK@Z
 void c_window_manager::process_unhandled_events(unsigned long current_milliseconds)
 {
     if (user_interface_message_queue_is_empty())
@@ -2046,14 +2046,14 @@ static __forceinline bool window_manager_session_established(const c_network_ses
     case _network_session_state_host_reestablish:
     case _network_session_state_election:
         return true;
-    // match: 0x8b958: the switch assumes a valid session state (0..10).
+    // match: 0x9b8e0: the switch assumes a valid session state (0..10).
     default: __assume(0);
     }
 }
 
 
 
-// @address 0x8c492c g_user_interface_memory_pool
+// @address 0x8e6988 g_user_interface_memory_pool
 static __forceinline void window_manager_ui_heap_free(s_memory_pool *heap, long handle)
 {
     long header_offset = handle - 16;
@@ -2105,7 +2105,7 @@ static void window_manager_rescale_widget_tree(c_gui_widget *widget)
     }
 }
 #endif
-// @address 0x8b958 ?update@c_window_manager@@QAAXK@Z
+// @address 0x9b8e0 ?update@c_window_manager@@QAAXK@Z
 void c_window_manager::update(unsigned long current_milliseconds)
 {
     c_window_manager *screen_stacks = this;

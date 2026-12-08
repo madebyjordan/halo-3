@@ -1,13 +1,13 @@
 // graphicslibxbox/render_water.obj: from the records 0x165ca8 0x3306d0 0x3306e0 0x330728 0x330740 0x330758 0x330868 0x330908 0x4491c8 0x44a9e8 0x44ac48 0x44ace8 0x44ad40 0x44ad78 0x44ae08 0x44b5c0 0x44b7c0 0x44ba60 0x44bd40 0x44bf08 0x44c170 0x44c3a8 0x44c8f0 0x44c990 0x44c9a8 0x44c9c8
-// @address 0x81dab0 g_rasterizer_current_z_buffer_mode
-// @address 0x8c4694 g_rasterizer_device
-// @address 0x81dab8 g_rasterizer_alpha_blend_mode
-// @address 0x7e7cb0 g_water_composite_shading_constants
-// @address 0x11df7e0 g_water_interaction_events
-// @address 0x11df7b0 g_water_interaction_data_address
-// @address 0x32938 k_real_constants_minus_one
+// @address 0x83f61c g_rasterizer_current_z_buffer_mode
+// @address 0x8e66f0 g_rasterizer_device
+// @address 0x83f624 g_rasterizer_alpha_blend_mode
+// @address 0x808d30 g_water_composite_shading_constants
+// @address 0x1201fe0 g_water_interaction_events
+// @address 0x1201fb0 g_water_interaction_data_address
+// @address 0x32f30 k_real_constants_minus_one
 // @compiler xdk6021
-// @address 0x5a42f8 D3DArrayTexture_GetArraySize
+// @address 0x5ba480 D3DArrayTexture_GetArraySize
 // @flags /TP /O2 /Oc
 
 union real_vector4d;
@@ -282,7 +282,7 @@ void __tls_set_g_water_interaction_event_allocator(void *address)
     g_water_interaction_data_address = (s_water_interaction_data *)address;
 }
 
-// @address 0x3306e0 ?water_interaction_ripples_initialize@@YAXXZ
+// @address 0x3465a8 ?water_interaction_ripples_initialize@@YAXXZ
 void water_interaction_ripples_initialize(void)
 {
     g_water_interaction_data_address = (s_water_interaction_data *)g_water_interaction_event_allocator.reserve_memory(
@@ -290,22 +290,22 @@ void water_interaction_ripples_initialize(void)
 }
 
 extern "C" {
-// @address 0x58e5c0 memset
+// @address 0x5a4760 memset
 }
 
-// @address 0x330728 ?water_interaction_ripples_clear@@YAXXZ
+// @address 0x3465f0 ?water_interaction_ripples_clear@@YAXXZ
 void water_interaction_ripples_clear(void)
 {
     memset(g_water_interaction_data_address, 0, sizeof(*g_water_interaction_data_address));
 }
 
-// @address 0x330740 ?water_interaction_ripples_dispose@@YAXXZ
+// @address 0x346608 ?water_interaction_ripples_dispose@@YAXXZ
 void water_interaction_ripples_dispose(void)
 {
     g_water_interaction_data_address = 0;
 }
 
-// @address 0x330758 water_interaction_ripples_find_best_offset
+// @address 0x346620 water_interaction_ripples_find_best_offset
 extern "C" int water_interaction_ripples_find_best_offset(int current_offset, int offset_count, float reuse_bias)
 {
     int candidate_offset;
@@ -391,15 +391,15 @@ void c_water_renderer::dispose_from_old_map()
     water_interaction_events_dispose();
 }
 
-// @address 0x82553c g_water_camera_position
+// @address 0x8478c8 g_water_camera_position
 static real_point3d g_water_camera_position;
-// @address 0x825548 g_water_cluster_part_indices
+// @tu0-address 0x825548 g_water_cluster_part_indices
 #if defined(_XBOX) && !defined(__clang__)
 static long g_water_cluster_part_indices[512];
 #else
 long g_water_render_structure_part_indices[512];
 #endif
-// @address 0x825d48 g_water_ripple_event_counts
+// @address 0x8478a8 g_water_ripple_event_counts
 static long g_water_ripple_event_counts[2];
 #if defined(_XBOX) && !defined(__clang__)
 #define WATER_RIPPLE_DEPTH_BIAS g_water_ripple_render_state.depth_bias
@@ -411,20 +411,20 @@ static long g_water_ripple_buffer_index;
 #define WATER_RIPPLE_WRITE_INDEX g_water_ripple_write_index
 #define WATER_RIPPLE_BUFFER_INDEX g_water_ripple_buffer_index
 #endif
-// @address 0x825d50 g_water_ripple_event_vertex_buffers
+// @address 0x8478b0 g_water_ripple_event_vertex_buffers
 static c_rasterizer_vertex_buffer g_water_ripple_event_vertex_buffers[2];
-// @address 0x825d60 g_water_ripple_globals
+// @address 0x8478c0 g_water_ripple_globals
 static s_water_ripple_globals g_water_ripple_globals;
-// @address 0x825d68 g_water_ripple_apply_constants
+// @address 0x8478d4 g_water_ripple_apply_constants
 static s_water_ripple_apply_constants g_water_ripple_apply_constants;
-// @address 0x825d78 g_water_ripple_view_forward_dot
+// @address 0x8478e4 g_water_ripple_view_forward_dot
 static float g_water_ripple_view_forward_dot;
-// @address 0x825d7c g_water_underwater_color
+// @address 0x8478e8 g_water_underwater_color
 static real_rgb_color g_water_underwater_color;
-// @address 0x825d88 g_water_underwater_murkiness
+// @address 0x8478f4 g_water_underwater_murkiness
 static real_vector4d g_water_underwater_murkiness;
 
-// @address 0x44ac48 ?dispose@c_water_renderer@@SAXXZ
+// @address 0x461a60 ?dispose@c_water_renderer@@SAXXZ
 void c_water_renderer::dispose()
 {
     water_interaction_events_dispose();
@@ -447,15 +447,15 @@ void c_water_renderer::dispose()
 }
 
 extern "C" {
-// @address 0x73a184 g_water_interaction_last_time
+// @address 0x75a184 g_water_interaction_last_time
 long g_water_interaction_last_time = -1;
 
-// @address 0x81dc64 g_water_part_count
-// @address 0x8c46f0 g_water_ripple_write_index
+// @address 0x8470a4 g_water_part_count
+// @address 0x8e674c g_water_ripple_write_index
 int g_water_ripple_write_index;
 }
 
-// @address 0x44ace8 ?initialize_for_new_map@c_water_renderer@@SAXXZ
+// @address 0x461b00 ?initialize_for_new_map@c_water_renderer@@SAXXZ
 void c_water_renderer::initialize_for_new_map()
 {
     water_interaction_events_dispose();
@@ -482,7 +482,7 @@ void c_water_renderer::game_interation_event_add(long type, const real_point3d *
 
 
 extern "C" {
-// @address 0x119a49c g_water_ripple_update_buffer_address
+// @address 0x11bcc34 g_water_ripple_update_buffer_address
 void *g_water_ripple_update_buffer_address;
 }
 
@@ -520,7 +520,7 @@ static __forceinline void water_renderer_set_z_buffer_mode(e_z_buffer_mode z_buf
     if (g_rasterizer_use_floating_point_z_buffer) {
         z_function = 7;
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x44b5c0: shared constant-pool base register; the -1.0 lfs reuses the ripple threshold base
+        // match: 0x4623d8: shared constant-pool base register; the -1.0 lfs reuses the ripple threshold base
         scale = k_real_constants_minus_one[0];
 #else
         scale = -1.0f;
@@ -565,7 +565,7 @@ void c_water_renderer::ripple_update()
 {
     float ripple_rate = g_main_render_timing_data->total;
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x44b5c0: shared constant-pool base register; the threshold base is reused by the inlined z-buffer -1.0 lfs
+    // match: 0x4623d8: shared constant-pool base register; the threshold base is reused by the inlined z-buffer -1.0 lfs
     float minimum_ripple_rate = k_real_constants_minus_one[1175];
 #else
     float minimum_ripple_rate = 0.00001f;
@@ -612,7 +612,7 @@ static __forceinline void water_renderer_set_alpha_blend_mode(long alpha_blend_m
     }
 }
 
-// @address 0x44ba60 ?ripple_slope@c_water_renderer@@SAXXZ
+// @address 0x462878 ?ripple_slope@c_water_renderer@@SAXXZ
 void c_water_renderer::ripple_slope()
 {
     water_renderer_set_z_buffer_mode(_z_buffer_mode_off);
@@ -636,14 +636,14 @@ void c_water_renderer::ripple_slope()
 }
 
 
-// @address 0x330868 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x346730 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<
     1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_water_interaction_event_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x330868: add_member gets alignment_bits re-materialized as li r7,0 instead of the incoming r7
+    // match: 0x346730: add_member gets alignment_bits re-materialized as li r7,0 instead of the incoming r7
     __assume(alignment_bits == 0);
     long index = g_restricted_regions[1].add_member(name, type, size, alignment_bits, __tls_set_g_water_interaction_event_allocator, 0, 0);
     void *address = restricted_region_get_member_address(1, index);
@@ -653,7 +653,7 @@ void *t_restricted_allocation_manager<
     return restricted_region_get_member_address(1, m_member_index);
 }
 
-// @address 0x330908 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x3467d0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<
     1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -701,7 +701,7 @@ void *t_restricted_allocation_manager<
     &__tls_set_g_water_interaction_event_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x44c8f0: add_member gets alignment_bits re-materialized as li r7,0 instead of the incoming r7
+    // match: 0x463708: add_member gets alignment_bits re-materialized as li r7,0 instead of the incoming r7
     __assume(alignment_bits == 0);
 #if !defined(_XBOX) || defined(__clang__)
     long index = g_restricted_regions[3].add_member(name, type, size, alignment_bits,
@@ -862,7 +862,7 @@ inline XMMATRIX XMMatrixInverse(XMVECTOR *pDeterminant, XMMATRIX M)
 }
 
 
-// @address 0x44c990 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x4637a8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<
     3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -871,7 +871,7 @@ void *t_restricted_allocation_manager<
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x44c9a8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x4637c0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<
     3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -931,7 +931,7 @@ static __forceinline void water_vertex_buffer_unlock(c_rasterizer_vertex_buffer 
 }
 
 
-// @address 0x4491c8 ?water_renderer_set_fetch_constant@@YAXPAHPAXIIIII@Z
+// @address 0x45ff78 ?water_renderer_set_fetch_constant@@YAXPAHPAXIIIII@Z
 void water_renderer_set_fetch_constant(int *fetch_constant_words, void *fetch_vertex_buffer, unsigned int fetch_max_index,
     unsigned int fetch_component_swap, unsigned int fetch_numeric_type, unsigned int fetch_format, unsigned int fetch_endian_swap)
 {
@@ -945,9 +945,9 @@ void water_renderer_set_fetch_constant(int *fetch_constant_words, void *fetch_ve
     c_rasterizer_vertex_buffer_factory_interface::unlock((c_rasterizer_vertex_buffer *)fetch_vertex_buffer);
 }
 
-// @address 0x73a15c g_render_method_submit_cached_definition_index
+// @address 0x75a15c g_render_method_submit_cached_definition_index
 
-// @rdata 0x82025088..0x820254ac
+// @rdata 0x820250e8..0x8202550c
 static const s_water_extern_block render_water_shader_parameters = {
     {
         {0, -1, 6, 0, "_render_method_extern_none"},
@@ -1012,8 +1012,8 @@ static const s_water_pool_suffix render_water_pooled_suffix = {{
 }};
 static const float render_water_ripple_spread_scale = 0.033f;
 #if defined(_XBOX) && !defined(__clang__)
-// @address 0x2549c k_ripple_buffer_radius
-// match: 0x44bf08: float initializers hoist the three trailing loads out of the register 133 upload.
+// @address 0x254fc k_ripple_buffer_radius
+// match: 0x462d20: float initializers hoist the three trailing loads out of the register 133 upload.
 static const s_water_ripple_register k_ripple_buffer_radius = {{
     10.0f,
     {
@@ -1026,7 +1026,7 @@ static const s_water_ripple_register k_ripple_buffer_radius = {{
 // @rdata-end
 
 extern "C" {
-// @address 0x7bba54 g_water_memexport_stream_constants
+// @address 0x7dc4b4 g_water_memexport_stream_constants
 const real_vector4d *g_water_memexport_stream_constants = &render_water_pooled_suffix.shader_constant;
 }
 
@@ -1073,7 +1073,7 @@ static __forceinline void render_water_submit_data(bool valid, long definition_i
     }
 }
 
-// @address 0x44c170 ?render_cluster_parts@c_water_renderer@@CAXW4e_entry_point@@J@Z
+// @address 0x462f88 ?render_cluster_parts@c_water_renderer@@CAXW4e_entry_point@@J@Z
 void c_water_renderer::render_cluster_parts(e_entry_point entry_point, long)
 {
     for (long part_list_index = 0; part_list_index < g_water_part_count; part_list_index++)
@@ -1090,7 +1090,7 @@ void c_water_renderer::render_cluster_parts(e_entry_point entry_point, long)
             long bsp_index = part->cluster_reference.bsp_index;
             const scenario_structure_bsp_reference *scenario_bsp = (const scenario_structure_bsp_reference *)tag_block_get_element_with_size(
                 &global_scenario->structure_bsps, bsp_index, sizeof(scenario_structure_bsp_reference));
-            // match: 0x44c170: tag_get changes constant-base register allocation.
+            // match: 0x462f88: tag_get changes constant-base register allocation.
             const structure_bsp *definition = (const structure_bsp *)
                 global_tag_instances[datum_index_to_absolute_index(scenario_bsp->structure_bsp.index)].definition;
             int lightmap_available = (g_render_structure_globals.lightmap_bsp_data[bsp_index] != 0);
@@ -1109,15 +1109,15 @@ void c_water_renderer::render_cluster_parts(e_entry_point entry_point, long)
 }
 
 extern "C" {
-// @address 0x72cdca g_water_refraction_enabled
+// @address 0x74cdca g_water_refraction_enabled
 #if !defined(_XBOX) || defined(__clang__)
 byte g_water_refraction_enabled = 1;
 #endif
-// @address 0x72cdcb g_water_interaction_enabled
+// @address 0x74cdcb g_water_interaction_enabled
 bool g_water_interaction_enabled = true;
-// @address 0x7372f8 g_water_tessellation_primitive_type
+// @address 0x7572f8 g_water_tessellation_primitive_type
 long g_water_tessellation_primitive_type = 17;
-// @address 0x21388 k_water_tessellation_primitive_counts
+// @address 0x213e8 k_water_tessellation_primitive_counts
 #if !defined(_XBOX) || defined(__clang__)
 const unsigned int k_water_tessellation_primitive_counts[][2] =
 {
@@ -1224,14 +1224,14 @@ static __forceinline bool render_water_interaction_recent()
 }
 
 extern "C" {
-// @address 0x10f5ce0 g_water_inverse_view_projection_matrix
+// @address 0x1152680 g_water_inverse_view_projection_matrix
 real_vector4d g_water_inverse_view_projection_matrix[4];
-// @address 0x73a244 g_render_far_plane
-// @address 0x825d8c g_water_camera_in_water
+// @address 0x75a244 g_render_far_plane
+// @address 0x8478f8 g_water_camera_in_water
 #if !defined(_XBOX) || defined(__clang__)
 int g_water_camera_in_water = 0;
 #endif
-// @address 0x8c46e9 g_water_wireframe_enabled
+// @address 0x8e6745 g_water_wireframe_enabled
 unsigned char g_water_wireframe_enabled;
 
 }
@@ -1267,7 +1267,7 @@ static __forceinline void render_water_set_pixel_shader_constant_f(D3DDevice *de
     }
 }
 
-// @address 0x44bd40 water_renderer_draw_composite
+// @address 0x462b58 water_renderer_draw_composite
 extern "C" void water_renderer_draw_composite()
 {
     if (g_water_camera_in_water)
@@ -1301,7 +1301,7 @@ extern "C" void water_renderer_draw_composite()
     }
 }
 
-// @address 0x44bf08 ?render_shading@c_water_renderer@@SAXXZ
+// @address 0x462d20 ?render_shading@c_water_renderer@@SAXXZ
 void c_water_renderer::render_shading()
 {
     render_water_set_pixel_shader_constant_f(g_rasterizer_device, 213, g_water_inverse_view_projection_matrix[0].n, 4);
@@ -1347,7 +1347,7 @@ void c_water_renderer::render_shading()
 }
 
 
-// @address 0x44c3a8 ?render_water_part@c_water_renderer@@CAXPBUs_render_geometry@@JJW4e_entry_point@@PBUgeometry_material@@@Z
+// @address 0x4631c0 ?render_water_part@c_water_renderer@@CAXPBUs_render_geometry@@JJW4e_entry_point@@PBUgeometry_material@@@Z
 void c_water_renderer::render_water_part(const s_render_geometry *render_geometry, long mesh_index, long part_index,
     e_entry_point entry_point, const geometry_material *materials)
 {
@@ -1443,7 +1443,7 @@ void c_water_renderer::render_water_part(const s_render_geometry *render_geometr
     }
 }
 
-// @address 0x44a9e8 ?initialize@c_water_renderer@@SAXXZ
+// @address 0x461800 ?initialize@c_water_renderer@@SAXXZ
 void c_water_renderer::initialize()
 {
     g_water_interaction_events = (s_water_interaction_event *)
@@ -1479,7 +1479,7 @@ static __forceinline float water_renderer_ripple_apply_set_z_buffer_mode()
     union { float as_float; unsigned long as_dword; } depth_bias = { WATER_RIPPLE_DEPTH_BIAS };
     if (g_rasterizer_use_floating_point_z_buffer)
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x44b7c0: shared constant-pool base register; one base feeds the -1.0 scale and the 1.0 lfs
+        // match: 0x4625d8: shared constant-pool base register; one base feeds the -1.0 scale and the 1.0 lfs
         scale = k_real_constants_minus_one[0];
 #else
         scale = -1.0f;
@@ -1499,7 +1499,7 @@ static __forceinline float water_renderer_ripple_apply_set_z_buffer_mode()
 }
 
 
-// @address 0x44b7c0
+// @address 0x4625d8
 void c_water_renderer::ripple_apply()
 {
     float one = water_renderer_ripple_apply_set_z_buffer_mode();
@@ -1549,7 +1549,7 @@ void c_water_renderer::ripple_apply()
 
 
 extern "C" {
-// @address 0x119a498 g_water_ripple_append_buffer_address
+// @address 0x11bcc30 g_water_ripple_append_buffer_address
 void *g_water_ripple_append_buffer_address;
 }
 
@@ -1557,10 +1557,10 @@ void *g_water_ripple_append_buffer_address;
 // @address 0xb34 k_random_word_normalization
 
 
-// @rdata 0x820249c8
+// @rdata 0x82024a28
 static const float render_water_ripple_two_pi = 6.2831855f;
 
-// @rdata 0x82042914
+// @rdata 0x82042f54
 static const float render_water_ripple_motion_scale = 0.03f;
 
 static __forceinline void water_renderer_set_z_buffer_off()
@@ -1581,14 +1581,14 @@ static __forceinline void water_renderer_set_z_buffer_off()
     }
 }
 
-// @address 0x44ae08 water_renderer_handle_interaction_events
+// @address 0x461c20 water_renderer_handle_interaction_events
 extern "C" void water_renderer_handle_interaction_events(unsigned long event_count)
 {
     if (event_count == 0)
         return;
 
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x44ae08: the append upload uses 80(r1) in block scope and 84(r1) in function scope.
+    // match: 0x461c20: the append upload uses 80(r1) in block scope and 84(r1) in function scope.
     float copy_particle_index;
     float append_particle_index;
 #endif
@@ -1601,7 +1601,7 @@ extern "C" void water_renderer_handle_interaction_events(unsigned long event_cou
     {
         s_water_ripple_vertex *ripple = &ripples[event_index];
         s_water_interaction_event *event = &g_water_interaction_events[event_index];
-        // match: 0x44ae08: tag_get changes constant-base register allocation.
+        // match: 0x461c20: tag_get changes constant-base register allocation.
         const s_water_ripple_definition *definition =
             (const s_water_ripple_definition *)global_tag_instances[datum_index_to_absolute_index(event->type)].definition;
         if (definition)
@@ -1740,11 +1740,11 @@ extern "C" void water_renderer_handle_interaction_events(unsigned long event_cou
 }
 
 extern "C" {
-// @address 0x72cd4a g_water_interaction_requested
+// @address 0x74cd4a g_water_interaction_requested
 static bool g_water_interaction_requested = true;
-// @address 0x72cd4b g_water_refraction_requested
+// @address 0x74cd4b g_water_refraction_requested
 static bool g_water_refraction_requested = true;
-// @address 0x10f5ca0 g_water_view_projection_matrix
+// @address 0x1152640 g_water_view_projection_matrix
 XMMATRIX g_water_view_projection_matrix;
 
 
@@ -1813,18 +1813,18 @@ static __forceinline XMVECTOR render_water_vector3_dot(XMVECTOR first, XMVECTOR 
     return result;
 }
 
-// @rdata 0x8202215c distinct
+// @rdata 0x820221b8 distinct
 static const float render_water_pool_anchor = 0.95f;
 
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0x165ca8: 1.0/0.0/-0.5/0.8 load at fixed offsets from the 0x8202215c anchor base register; plain literals
+// match: 0x175d18: 1.0/0.0/-0.5/0.8 load at fixed offsets from the 0x8202215c anchor base register; plain literals
 // load each from its own __real@ address and 7 words of update_water_part_list change
 #define RENDER_WATER_POOLED_REAL(value, address) ((&render_water_pool_anchor)[((address) - 0x8202215c) / sizeof(float)])
 #else
 #define RENDER_WATER_POOLED_REAL(value, address) (value)
 #endif
 
-// @address 0x165ca8 ?update_water_part_list@c_water_renderer@@SA_NXZ
+// @address 0x175d18 ?update_water_part_list@c_water_renderer@@SA_NXZ
 bool c_water_renderer::update_water_part_list()
 {
     bool interaction_enabled = g_water_interaction_requested != 0;
@@ -1924,8 +1924,8 @@ void render_water_set_enabled_flags(bool interaction, bool refraction)
 water_interaction_allocation_manager g_water_interaction_event_allocator;
 water_allocation_manager g_water_interaction_events_allocator;
 
-// match: 0x44ae08: ripple counters share one base at +0x20/+0x24.
+// match: 0x461c20: ripple counters share one base at +0x20/+0x24.
 // The extern overlay emits no storage; rasterizer_main owns the scalar at +0.
-// @address 0x8c46d0 g_water_ripple_render_state
+// @address 0x8e672c g_water_ripple_render_state
 
-// @address 0x8c46bc g_rasterizer_use_floating_point_z_buffer
+// @address 0x8e6718 g_rasterizer_use_floating_point_z_buffer

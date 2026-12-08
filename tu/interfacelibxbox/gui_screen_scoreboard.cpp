@@ -1,18 +1,18 @@
 // interfacelibxbox/gui_screen_scoreboard.obj: from the records 0x8b1e0 0x8b288 0x8b8e8 0x18eba8 0x1e2f00 0x244198 0x482b68 0x48e200 0x48e250 0x48e260 0x48e268 0x48e420 0x48e488 0x48ecd8 0x48eeb0 0x48f040 0x48f198 0x48f250 0x48f2b8 0x48f4c8 0x48f4d8 0x48f600 0x48f6c8 0x48f730 0x48f9b8 0x48fab8 0x490108 0x490508 0x490910 0x4909d0 0x490b20 0x490c08 0x490ed0 0x490f48 0x491048
 // @flags /TP /O2 /Oc
-// @address 0x4ec80 ??_7c_load_scoreboard_screen_message@@6B@
-// @address 0x4c4bb8 ??_Gc_load_scoreboard_screen_message@@UAAPAXI@Z
-// @address 0x4c4bb8 ??_Ec_load_scoreboard_screen_message@@UAAPAXI@Z
-// @address 0x48eeb0 ?get_column_names@c_gui_scoreboard_data@@UAAXQAJPAJ@Z
-// @address 0x48f040 ?get_integer_value@c_gui_scoreboard_data@@UAA_NJJPAJ@Z
-// @address 0x48f198 ?get_text_value@c_gui_scoreboard_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x48f250 ?get_player_appearance@c_gui_scoreboard_data@@UAA_NJPAUs_player_appearance@@@Z
-// @address 0x48f4c8 gui_scoreboard_data_compare_names
-// @address 0x48f6c8 ?set_scoreboard_mode@c_gui_screen_scoreboard@@AAAXW4e_scoreboard_mode@1@@Z
-// @address 0x490ed0 gui_screen_scoreboard_is_starting_up
-// @address 0x482b68 ?user_interface_messaging_post@@YAXPBVc_message@@@Z
-// @address 0x48e200 gui_screen_scoreboard_is_interactive
-// @address 0x8c4948 g_user_interface_network_search_started
+// @address 0x4f470 ??_7c_load_scoreboard_screen_message@@6B@
+// @address 0x4bff10 ??_Gc_load_scoreboard_screen_message@@UAAPAXI@Z
+// @address 0x4bff10 ??_Ec_load_scoreboard_screen_message@@UAAPAXI@Z
+// @address 0x4a6128 ?get_column_names@c_gui_scoreboard_data@@UAAXQAJPAJ@Z
+// @address 0x4a62b8 ?get_integer_value@c_gui_scoreboard_data@@UAA_NJJPAJ@Z
+// @address 0x4a6410 ?get_text_value@c_gui_scoreboard_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4a64c8 ?get_player_appearance@c_gui_scoreboard_data@@UAA_NJPAUs_player_appearance@@@Z
+// @address 0x4a6740 gui_scoreboard_data_compare_names
+// @address 0x4a6940 ?set_scoreboard_mode@c_gui_screen_scoreboard@@AAAXW4e_scoreboard_mode@1@@Z
+// @address 0x4a8148 gui_screen_scoreboard_is_starting_up
+// @address 0x499e40 ?user_interface_messaging_post@@YAXPBVc_message@@@Z
+// @address 0x4a5478 gui_screen_scoreboard_is_interactive
+// @address 0x8e69a5 g_user_interface_network_search_started
 
 #include "cseries/cseries.h"
 #include "cseries/language.h"
@@ -133,7 +133,7 @@ void user_interface_messaging_post(class c_message const * message)
   }
 }
 
-// @address 0x48e250 ?apply_initial_state@c_load_scoreboard_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x4a54c8 ?apply_initial_state@c_load_scoreboard_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
 void c_load_scoreboard_screen_message::apply_initial_state(c_gui_screen_widget *screen) const
 {
     static_cast<c_gui_screen_scoreboard *>(screen)->m_interactive = m_interactive;
@@ -141,19 +141,19 @@ void c_load_scoreboard_screen_message::apply_initial_state(c_gui_screen_widget *
 
 
 
-// @address 0x244198 ?set@?$c_static_wchar_string@$0DA@@@QAAXPB_W@Z
+// @address 0x254d48 ?set@?$c_static_wchar_string@$0DA@@@QAAXPB_W@Z
 template<> void c_static_wchar_string<48>::set(const wchar_t *source)
 {
  ustrnzcpy_inline(m_string, source, 48);
 }
 
-// @address 0x48e260 ?get_current_item_count_internal@c_gui_scoreboard_data@@UAAJXZ
+// @address 0x4a54d8 ?get_current_item_count_internal@c_gui_scoreboard_data@@UAAJXZ
 long c_gui_scoreboard_data::get_current_item_count_internal()
 {
  return count;
 }
 
-// @address 0x48e268 gui_scoreboard_data_add_row
+// @address 0x4a54e0 gui_scoreboard_data_add_row
 extern "C" bool gui_scoreboard_data_add_row(c_gui_scoreboard_data *data, long type, long player_index, long team_index,
     const s_player_appearance *block, const wchar_t *text_2a, const wchar_t *text_8a, long rank, long score, unsigned char flag,
     long controller, long voice, long rating, const wchar_t *text_104, const wchar_t *text_164, const wchar_t *text_1c4,
@@ -263,7 +263,7 @@ bool c_gui_scoreboard_data::get_player_appearance(long element_handle, s_player_
  return result;
 }
 
-// @address 0x48f2b8 ?scoreboard_sort_proc@c_gui_scoreboard_data@@SAHPBX0@Z
+// @address 0x4a6530 ?scoreboard_sort_proc@c_gui_scoreboard_data@@SAHPBX0@Z
 int c_gui_scoreboard_data::scoreboard_sort_proc(const void *a, const void *b)
 {
  long result = 0;
@@ -332,7 +332,7 @@ extern "C" int gui_scoreboard_data_compare_names(const s_gui_scoreboard_player_r
  return wcscmp(a->text_2a.get_string(), b->text_2a.get_string());
 }
 
-// @address 0x48f4d8 ?initialize_datasource@c_gui_screen_scoreboard@@UAAXXZ
+// @address 0x4a6750 ?initialize_datasource@c_gui_screen_scoreboard@@UAAXXZ
 void c_gui_screen_scoreboard::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -347,7 +347,7 @@ void c_gui_screen_scoreboard::initialize_datasource()
     }
 }
 
-// @address 0x48f600 ?post_initialize@c_gui_screen_scoreboard@@UAAXXZ
+// @address 0x4a6878 ?post_initialize@c_gui_screen_scoreboard@@UAAXXZ
 void c_gui_screen_scoreboard::post_initialize()
 {
  c_gui_screen_widget::post_initialize();
@@ -379,7 +379,7 @@ void c_gui_screen_scoreboard::set_scoreboard_mode(e_scoreboard_mode scoreboard_m
  }
 }
 
-// @address 0x490910 ?translate_widget_recursive@c_gui_screen_scoreboard@@AAAXPAVc_gui_widget@@JJ@Z
+// @address 0x4a7b88 ?translate_widget_recursive@c_gui_screen_scoreboard@@AAAXPAVc_gui_widget@@JJ@Z
 void c_gui_screen_scoreboard::translate_widget_recursive(c_gui_widget *gui_widget, long x, long y)
 {
  s_animation_transform transform = *gui_widget->get_animated_state();
@@ -413,12 +413,12 @@ static __forceinline c_gui_screen_widget *scoreboard_table_last(c_window_manager
     }
     return result;
 }
-// @address 0x8c4934 ?m_scoreboard_alpha@c_gui_screen_scoreboard@@2PAMA
+// @address 0x8e6990 ?m_scoreboard_alpha@c_gui_screen_scoreboard@@2PAMA
 float c_gui_screen_scoreboard::m_scoreboard_alpha[k_number_of_controllers];
-// @address 0x8c4944 ?m_any_controller_scoreboard_alpha@c_gui_screen_scoreboard@@2MA
+// @address 0x8e69a0 ?m_any_controller_scoreboard_alpha@c_gui_screen_scoreboard@@2MA
 float c_gui_screen_scoreboard::m_any_controller_scoreboard_alpha;
 
-// @address 0x8b1e0 gui_screen_scoreboard_save_text_alpha
+// @address 0x9b168 gui_screen_scoreboard_save_text_alpha
 extern "C" void gui_screen_scoreboard_save_text_alpha(int index)
 {
  float value = 0.0f;
@@ -439,7 +439,7 @@ extern "C" void gui_screen_scoreboard_save_text_alpha(int index)
  }
 }
 
-// @address 0x8b288 ?get_scoreboard_screen@c_gui_screen_scoreboard@@SAPAV1@W4e_controller_index@@@Z
+// @address 0x9b210 ?get_scoreboard_screen@c_gui_screen_scoreboard@@SAPAV1@W4e_controller_index@@@Z
 c_gui_screen_scoreboard *c_gui_screen_scoreboard::get_scoreboard_screen(e_controller_index index)
 {
     long kind = player_get_user_from_controller(index);
@@ -455,7 +455,7 @@ c_gui_screen_scoreboard *c_gui_screen_scoreboard::get_scoreboard_screen(e_contro
     }
     return (c_gui_screen_scoreboard *)result;
 }
-// @address 0x8b8e8 ?hide_scoreboard@c_gui_screen_scoreboard@@SAXW4e_controller_index@@@Z
+// @address 0x9b870 ?hide_scoreboard@c_gui_screen_scoreboard@@SAXW4e_controller_index@@@Z
 void c_gui_screen_scoreboard::hide_scoreboard(e_controller_index index)
 {
     c_gui_screen_widget *node = (c_gui_screen_widget *)get_scoreboard_screen(index);
@@ -464,7 +464,7 @@ void c_gui_screen_scoreboard::hide_scoreboard(e_controller_index index)
 }
 
 
-// @address 0x18eba8 ?is_scoreboard_displayed@c_gui_screen_scoreboard@@SA_NW4e_controller_index@@@Z
+// @address 0x19e7c0 ?is_scoreboard_displayed@c_gui_screen_scoreboard@@SA_NW4e_controller_index@@@Z
 bool c_gui_screen_scoreboard::is_scoreboard_displayed(e_controller_index controller_index)
 {
     bool result = false;
@@ -487,7 +487,7 @@ static __forceinline bool gui_screen_scoreboard_coop_message_wanted(void)
     return result;
 }
 
-// @address 0x1e2f00 gui_screen_scoreboard_update_coop_message
+// @address 0x1f2e78 gui_screen_scoreboard_update_coop_message
 extern "C" void gui_screen_scoreboard_update_coop_message(void)
 {
     bool show = gui_screen_scoreboard_coop_message_wanted();
@@ -512,9 +512,9 @@ extern "C" void gui_screen_scoreboard_update_coop_message(void)
     }
 }
 
-// @address 0x4ec80 k_load_scoreboard_message_vtable
+// @address 0x4f470 k_load_scoreboard_message_vtable
 
-// @address 0x48f9b8 ?update_score_message@c_gui_screen_scoreboard@@AAAXXZ
+// @address 0x4a6c30 ?update_score_message@c_gui_screen_scoreboard@@AAAXXZ
 void c_gui_screen_scoreboard::update_score_message()
 {
     if (!gui_screen_scoreboard_is_starting_up(m_scoreboard_mode))
@@ -545,7 +545,7 @@ void c_gui_screen_scoreboard::update_score_message()
         ((c_gui_text_widget *)text_widget)->set_text(message);
 }
 
-// @address 0x491048 ?show_scoreboard@c_gui_screen_scoreboard@@SAXW4e_controller_index@@_N@Z
+// @address 0x4a82c0 ?show_scoreboard@c_gui_screen_scoreboard@@SAXW4e_controller_index@@_N@Z
 void c_gui_screen_scoreboard::show_scoreboard(e_controller_index controller_index, bool interactive)
 {
     if (is_scoreboard_displayed(controller_index)) {
@@ -575,7 +575,7 @@ void c_gui_screen_scoreboard::show_scoreboard(e_controller_index controller_inde
     }
 }
 
-// @address 0x490b20 ?select_player_in_scoreboard@c_gui_screen_scoreboard@@AAA_NW4e_controller_index@@PBUs_player_identifier@@@Z
+// @address 0x4a7d98 ?select_player_in_scoreboard@c_gui_screen_scoreboard@@AAA_NW4e_controller_index@@PBUs_player_identifier@@@Z
 bool c_gui_screen_scoreboard::select_player_in_scoreboard(e_controller_index controller_index, const s_player_identifier *player_identifier)
 {
     bool result = false;
@@ -604,7 +604,7 @@ bool c_gui_screen_scoreboard::select_player_in_scoreboard(e_controller_index con
     return result;
 }
 
-// @address 0x4909d0 ?handle_list_item_chosen@c_gui_screen_scoreboard@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4a7c48 ?handle_list_item_chosen@c_gui_screen_scoreboard@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_scoreboard::handle_list_item_chosen(const c_controller_input_message *message, long list_name, c_gui_list_item_widget *item, c_gui_data *data)
 {
     bool handled;
@@ -664,7 +664,7 @@ static __forceinline bool gui_screen_scoreboard_has_multiple_rounds()
     return gui_screen_scoreboard_get_multiplayer_variant() != 0 &&
         gui_screen_scoreboard_current_round_limit().value > 1;
 }
-// @address 0x490f48 gui_screen_scoreboard_is_rounds_visible
+// @address 0x4a81c0 gui_screen_scoreboard_is_rounds_visible
 extern "C" bool gui_screen_scoreboard_is_rounds_visible(c_gui_screen_scoreboard *screen, e_controller_index controller, long mode)
 {
     bool show = gui_screen_scoreboard_has_multiple_rounds() && gui_screen_scoreboard_is_starting_up(mode);
@@ -818,7 +818,7 @@ bool c_gui_screen_scoreboard::get_emblem_info_for_widget(c_gui_widget *widget, s
     return true;
 }
 
-// @address 0x48fab8 ?update_player_list@c_gui_screen_scoreboard@@AAAXXZ
+// @address 0x4a6d30 ?update_player_list@c_gui_screen_scoreboard@@AAAXXZ
 void c_gui_screen_scoreboard::update_player_list()
 {
     c_gui_widget *list = this->get_child_widget(_gui_list_widget, _string_id_scoreboard);
@@ -923,7 +923,7 @@ static __forceinline long gui_screen_scoreboard_pixel_coordinate(float value)
     return (long)value;
 }
 
-// @address 0x490c08 ?handle_controller_input_message@c_gui_screen_scoreboard@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4a7e80 ?handle_controller_input_message@c_gui_screen_scoreboard@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_scoreboard::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -982,7 +982,7 @@ bool c_gui_screen_scoreboard::handle_controller_input_message(const c_controller
         handled = c_gui_screen_widget::handle_controller_input_message(message);
     return handled;
 }
-// @address 0x48ecd8 ?get_voice_for_player@c_gui_scoreboard_data@@QAA?AW4e_voice_talking_state@1@J@Z
+// @address 0x4a5f50 ?get_voice_for_player@c_gui_scoreboard_data@@QAA?AW4e_voice_talking_state@1@J@Z
 c_gui_scoreboard_data::e_voice_talking_state c_gui_scoreboard_data::get_voice_for_player(long player_index)
 {
     e_voice_talking_state state = _voice_none;
@@ -1013,7 +1013,7 @@ c_gui_scoreboard_data::e_voice_talking_state c_gui_scoreboard_data::get_voice_fo
     return state;
 }
 
-// @address 0x490508 ?update_render_state@c_gui_screen_scoreboard@@UAAXK@Z
+// @address 0x4a7780 ?update_render_state@c_gui_screen_scoreboard@@UAAXK@Z
 void c_gui_screen_scoreboard::update_render_state(unsigned long current_milliseconds)
 {
     c_gui_widget *list = this->get_child_widget(_gui_list_widget, _string_id_scoreboard);
@@ -1173,7 +1173,7 @@ static __forceinline void scoreboard_get_team_name(long team_index, c_static_wch
     }
 }
 
-// @address 0x48e488 ?update_for_scoreboard_mode@c_gui_scoreboard_data@@QAAX_N0@Z
+// @address 0x4a5700 ?update_for_scoreboard_mode@c_gui_scoreboard_data@@QAAX_N0@Z
 void c_gui_scoreboard_data::update_for_scoreboard_mode(bool teams, bool round)
 {
     bool has_teams = round && game_engine_has_teams();
@@ -1350,7 +1350,7 @@ void c_gui_scoreboard_data::update_for_scoreboard_mode(bool teams, bool round)
         qsort(rows, count, sizeof(rows[0]), scoreboard_sort_proc);
 }
 
-// @address 0x48e420 ?update@c_gui_scoreboard_data@@UAAXXZ
+// @address 0x4a5698 ?update@c_gui_scoreboard_data@@UAAXXZ
 void c_gui_scoreboard_data::update()
 {
     long mode = m_scoreboard_mode;
@@ -1367,7 +1367,7 @@ static __forceinline void gui_screen_scoreboard_set_child_visible(c_gui_widget *
         child->set_visible(visible);
 }
 
-// @address 0x48f730 ?update@c_gui_screen_scoreboard@@UAAXK@Z
+// @address 0x4a69a8 ?update@c_gui_screen_scoreboard@@UAAXK@Z
 void c_gui_screen_scoreboard::update(unsigned long current_milliseconds)
 {
     c_gui_screen_widget::update(current_milliseconds);
@@ -1420,7 +1420,7 @@ static __forceinline bool scoreboard_session_mode(long mode)
         mode == c_gui_screen_scoreboard::_scoreboard_mode_session_film;
 }
 
-// @address 0x490108 ?update_button_key@c_gui_screen_scoreboard@@AAAXXZ
+// @address 0x4a7380 ?update_button_key@c_gui_screen_scoreboard@@AAAXXZ
 void c_gui_screen_scoreboard::update_button_key()
 {
     c_gui_screen_scoreboard *screen = this;

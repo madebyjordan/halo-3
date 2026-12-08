@@ -1,18 +1,18 @@
 // graphicslibxbox/rasterizer_render_targets.obj: from the records 0x14c8a8 0x14c918 0x151df0 0x168618 0x16b718 0x16cd20 0x16d238 0x16d278 0x16ef90 0x177748 0x178708 0x178860 0x17f900 0x17fd48 0x2a46e8 0x44fa48 0x450090 0x450168 0x4502d0 0x4504f8 0x450558 0x4505b0
 // @flags /TP /O2
-// @address 0x5a7618 D3DResource_Release
-// @address 0x5a4d88 D3DSurface_GetDesc
-// @address 0x86d80 XGSetTextureHeader
-// @address 0x177870 D3DDevice_Resolve
-// @address 0x58e5c0 memset
-// @address 0x8c469c ?g_color_surfaces@c_rasterizer@@0PAW4e_surface@1@A
+// @address 0x5bd7b8 D3DResource_Release
+// @address 0x5baf28 D3DSurface_GetDesc
+// @address 0x96d80 XGSetTextureHeader
+// @address 0x1878e8 D3DDevice_Resolve
+// @address 0x5a4760 memset
+// @address 0x8e66f8 ?g_color_surfaces@c_rasterizer@@0PAW4e_surface@1@A
 #include "rasterizer/xenon/rasterizer_d3d_calls.h"
 #include "rasterizer/rasterizer_main_globals.h"
 #include "rasterizer/rasterizer_render_targets.h"
-// @address 0x14c918 ?get_specialized_surface@c_render_surface_group@@QAAPAVc_render_surface@@W4e_surface@c_rasterizer@@@Z
-// @address 0x450090 ?release@c_render_surface_group@@QAAJXZ
-// @address 0x450168 ?create_resolve_resources@c_render_surface@@QAAXABUs_surface_description@@@Z
-// @address 0x177748 ?resolve_surface@c_rasterizer@@SAXW4e_surface@1@JPBTrectangle2d@@JJ@Z
+// @address 0x15c988 ?get_specialized_surface@c_render_surface_group@@QAAPAVc_render_surface@@W4e_surface@c_rasterizer@@@Z
+// @address 0x466ea8 ?release@c_render_surface_group@@QAAJXZ
+// @address 0x466f80 ?create_resolve_resources@c_render_surface@@QAAXABUs_surface_description@@@Z
+// @address 0x1877c0 ?resolve_surface@c_rasterizer@@SAXW4e_surface@1@JPBTrectangle2d@@JJ@Z
 #include "math/real_math.h"
 #include <string.h>
 #include <math.h>
@@ -32,11 +32,11 @@ class c_rasterizer_texture_ref;
 #include "rasterizer/rasterizer_device_globals.h"
 #endif
 extern "C" {
-// @address 0x8c46b8 g_antialiasing_mode
+// @address 0x8e6714 g_antialiasing_mode
 int g_antialiasing_mode;
-// @address 0x72cd3a g_rasterizer_using_albedo_sampler
+// @address 0x74cd3a g_rasterizer_using_albedo_sampler
 bool g_rasterizer_using_albedo_sampler = true;
-// @address 0x832a88 g_rasterizer_surface_groups
+// @address 0x8545f0 g_rasterizer_surface_groups
 c_render_surface_group g_rasterizer_surface_groups[68];
 }
 
@@ -79,7 +79,7 @@ struct s_resolve_point {
 
 
 
-// @address 0x14c8a8 ?set_render_target@c_rasterizer@@SAXJW4e_surface@1@@Z
+// @address 0x15c918 ?set_render_target@c_rasterizer@@SAXJW4e_surface@1@@Z
 void c_rasterizer::set_render_target(long index, e_surface surface)
 {
     g_color_surfaces[index] = surface;
@@ -135,7 +135,7 @@ c_render_surface *c_render_surface_group::get_specialized_surface(c_rasterizer::
     return &slot->surfaces[index];
 }
 
-// @address 0x168618 ?set_depth_stencil_surface@c_rasterizer@@SAXW4e_surface@1@@Z
+// @address 0x178690 ?set_depth_stencil_surface@c_rasterizer@@SAXW4e_surface@1@@Z
 void c_rasterizer::set_depth_stencil_surface(e_surface surface)
 {
     g_depth_stencil_surface = surface;
@@ -157,7 +157,7 @@ void c_rasterizer::set_depth_stencil_surface(e_surface surface)
     D3DSurface *d3d_surface = render_surface->get_d3d_surface();
     result = c_rasterizer::get_device()->SetDepthStencilSurface(d3d_surface);
 }
-// @address 0x16b718 ?lock_surface_as_texture@c_rasterizer@@SA_NW4e_surface@1@KPAPADPAJ@Z
+// @address 0x17b790 ?lock_surface_as_texture@c_rasterizer@@SA_NW4e_surface@1@KPAPADPAJ@Z
 bool c_rasterizer::lock_surface_as_texture(e_surface surface, unsigned long flags, char **pixels, long *pitch)
 {
     c_render_surface *render_surface = c_render_surfaces_interface::get_render_surface(surface);
@@ -173,7 +173,7 @@ bool c_rasterizer::lock_surface_as_texture(e_surface surface, unsigned long flag
     return result == 0;
 }
 
-// @address 0x16cd20 rasterizer_set_default_render_targets
+// @address 0x17cd98 rasterizer_set_default_render_targets
 extern "C" void rasterizer_set_default_render_targets(void)
 {
     c_rasterizer::set_depth_stencil_surface((c_rasterizer::e_surface)3);
@@ -183,21 +183,21 @@ extern "C" void rasterizer_set_default_render_targets(void)
     c_rasterizer::set_render_target(3, (c_rasterizer::e_surface)0);
 }
 
-// @address 0x16d238 ?get_surface_height@c_rasterizer@@SAJW4e_surface@1@@Z
+// @address 0x17d2b0 ?get_surface_height@c_rasterizer@@SAJW4e_surface@1@@Z
 long c_rasterizer::get_surface_height(e_surface surface)
 {
     c_render_surface *render_surface = c_render_surfaces_interface::get_render_surface(surface);
     return render_surface->get_surface_description().width;
 }
 
-// @address 0x16d278 ?get_surface_width@c_rasterizer@@SAJW4e_surface@1@@Z
+// @address 0x17d2f0 ?get_surface_width@c_rasterizer@@SAJW4e_surface@1@@Z
 long c_rasterizer::get_surface_width(e_surface surface)
 {
     c_render_surface *render_surface = c_render_surfaces_interface::get_render_surface(surface);
     return render_surface->get_surface_description().height;
 }
 
-// @address 0x16ef90 ?get_render_target_alpha_multiplier@c_rasterizer@@SAMJ@Z
+// @address 0x17f008 ?get_render_target_alpha_multiplier@c_rasterizer@@SAMJ@Z
 float c_rasterizer::get_render_target_alpha_multiplier(long render_target)
 {
     c_render_surface *render_surface = c_render_surfaces_interface::get_render_surface(g_color_surfaces[render_target]);
@@ -205,7 +205,7 @@ float c_rasterizer::get_render_target_alpha_multiplier(long render_target)
 }
 
 extern "C" {
-// @address 0x832a68 g_rasterizer_resolved_surface_mask
+// @address 0x84790c g_rasterizer_resolved_surface_mask
 }
 
 void c_rasterizer::resolve_surface(e_surface slot_index, long target, const rectangle2d *bounds, long x, long y)
@@ -239,7 +239,7 @@ void c_rasterizer::resolve_surface(e_surface slot_index, long target, const rect
         D3DDevice_SetRenderTarget_External(c_rasterizer::get_device(), target, handle->surface);
 }
 
-// @address 0x178708 rasterizer_mark_surface_resolved
+// @address 0x188780 rasterizer_mark_surface_resolved
 void rasterizer_mark_surface_resolved(c_render_surface *surface)
 {
     for (long word = 0; word < 7; word++)
@@ -247,7 +247,7 @@ void rasterizer_mark_surface_resolved(c_render_surface *surface)
     g_rasterizer_resolved_surface_mask[surface->index >> 5] |= 1 << (surface->index & 31);
 }
 
-// @address 0x178860 ?set_using_albedo_sampler@c_rasterizer@@SAX_N@Z
+// @address 0x1888d8 ?set_using_albedo_sampler@c_rasterizer@@SAX_N@Z
 void c_rasterizer::set_using_albedo_sampler(bool using_albedo_sampler)
 {
     g_rasterizer_using_albedo_sampler = using_albedo_sampler;
@@ -255,7 +255,7 @@ void c_rasterizer::set_using_albedo_sampler(bool using_albedo_sampler)
     set_pixel_shader_constant_bool(0, 1, &sampler_value);
 }
 
-// @address 0x17f900 rasterizer_is_surface_resolved
+// @address 0x18f978 rasterizer_is_surface_resolved
 extern "C" bool rasterizer_is_surface_resolved(c_rasterizer::e_surface surface)
 {
     c_render_surface *handle = c_render_surfaces_interface::get_render_surface(surface);
@@ -263,14 +263,14 @@ extern "C" bool rasterizer_is_surface_resolved(c_rasterizer::e_surface surface)
     return (g_rasterizer_resolved_surface_mask[index >> 5] & (1 << (index & 31))) != 0;
 }
 
-// @address 0x17fd48 ?set_aliased_surface_as_texture@c_rasterizer@@SAXJW4e_surface@1@@Z
+// @address 0x18fdc0 ?set_aliased_surface_as_texture@c_rasterizer@@SAXJW4e_surface@1@@Z
 void c_rasterizer::set_aliased_surface_as_texture(long sampler_index, e_surface surface)
 {
     x_last_sampler_textures[sampler_index] = -1;
     c_render_surface *render_surface = c_render_surfaces_interface::get_render_surface(surface);
     c_rasterizer::get_device()->SetTexture(sampler_index, render_surface->get_d3d_texture());
 }
-// @address 0x2a46e8 rasterizer_clear_postprocess_target
+// @address 0x2b6008 rasterizer_clear_postprocess_target
 extern "C" void rasterizer_clear_postprocess_target(unsigned long color)
 {
     c_rasterizer::set_render_target(0, (c_rasterizer::e_surface)30);
@@ -287,7 +287,7 @@ long c_render_surface_group::release()
   surface_index = 0;
   if (0 < count) {
     do {
-      // match: 0x450090: retain the member-reference boundary for commutative add ordering.
+      // match: 0x466ea8: retain the member-reference boundary for commutative add ordering.
       c_render_surface *const &surface_array = surfaces;
       surface = &surface_array[surface_index];
       resource = (unsigned int *)surface->resource;
@@ -358,7 +358,7 @@ void c_render_surface::create_resolve_resources(const s_surface_description &des
         self->resolve = 0;
     }
 }
-// @address 0x4504f8 rasterizer_set_depth_stencil_surface_direct
+// @address 0x467310 rasterizer_set_depth_stencil_surface_direct
 extern "C" void rasterizer_set_depth_stencil_surface_direct(D3DSurface *surface)
 {
     s_render_targets_surface_desc desc;
@@ -367,7 +367,7 @@ extern "C" void rasterizer_set_depth_stencil_surface_direct(D3DSurface *surface)
     c_rasterizer::get_device()->SetDepthStencilSurface(surface);
 }
 
-// @address 0x450558 rasterizer_set_back_buffer_render_target
+// @address 0x467370 rasterizer_set_back_buffer_render_target
 extern "C" void rasterizer_set_back_buffer_render_target(long, long)
 {
     c_rasterizer::g_color_surfaces[0] = (c_rasterizer::e_surface)1;
@@ -388,7 +388,7 @@ inline unsigned long c_rasterizer_texture_ref::get_d3d_format()
     return format;
 }
 
-// @address 0x4505b0 ?resolve_entire_surface@c_rasterizer@@SAXVc_rasterizer_texture_ref@@J@Z
+// @address 0x4673c8 ?resolve_entire_surface@c_rasterizer@@SAXVc_rasterizer_texture_ref@@J@Z
 void c_rasterizer::resolve_entire_surface(c_rasterizer_texture_ref texture, long source_target)
 {
     unsigned long flags = source_target;
@@ -404,8 +404,8 @@ __forceinline void c_rasterizer::set_pixel_shader_constant_bool(long start, long
 }
 
 extern "C" {
-// @address 0x8c4714 g_rasterizer_surface_count
-// @address 0x8c485c g_d3d_resource_allocator_device
+// @address 0x8e6880 g_rasterizer_surface_count
+// @address 0x8e68b8 g_d3d_resource_allocator_device
 }
 
 static __forceinline int rasterizer_render_targets_srgb_format(int format)
@@ -432,7 +432,7 @@ static __forceinline long rasterizer_render_targets_create_depth(unsigned int wi
 extern "C" void port_write_error(const char *text);
 #endif
 
-// @address 0x4502d0 ?create@c_render_surface@@QAAJABUs_surface_description@@J@Z
+// @address 0x4670e8 ?create@c_render_surface@@QAAJABUs_surface_description@@J@Z
 long c_render_surface::create(const s_surface_description &description, long surface_index)
 {
     (void)surface_index;
@@ -466,7 +466,7 @@ long c_render_surface::create(const s_surface_description &description, long sur
         }
 #endif
         if (result >= 0) {
-            // match: 0x4502d0: restrict on d keeps exponent_bias in r9 with the exp_adjust destination in r10 across the rlwimi insert
+            // match: 0x4670e8: restrict on d keeps exponent_bias in r9 with the exp_adjust destination in r10 across the rlwimi insert
             const s_surface_description *__restrict d = &description; created->exp_adjust = d->exponent_bias;
             resource = created;
         } else {
@@ -508,11 +508,11 @@ long c_render_surface::create(const s_surface_description &description, long sur
     return result;
 }
 
-// @address 0x8293e8 ?g_surface_buffer@c_render_surface_group@@2PAVc_render_surface@@A
+// @address 0x84af70 ?g_surface_buffer@c_render_surface_group@@2PAVc_render_surface@@A
 c_render_surface c_render_surface_group::g_surface_buffer[224];
 
 
-// @rdata 0x820254f8..0x82025888
+// @rdata 0x82025558..0x820258e8
 static const s_rasterizer_tiling_settings k_rasterizer_render_targets_tiling_settings[6] = {
     {0x480, 0x280, 0x480, 0x280, 0x1, 0x0,
         {{0x0, 0x0, 0x480, 0x280}, {0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0},
@@ -793,7 +793,7 @@ static void rasterizer_render_targets_surface_description(const s_surface_group_
 }
 #endif
 
-// @address 0x44fa48 ?create@c_render_surface_group@@QAAJABUs_surface_group_description@@W4e_surface@c_rasterizer@@PAUD3DSurface@@@Z
+// @address 0x466860 ?create@c_render_surface_group@@QAAJABUs_surface_group_description@@W4e_surface@c_rasterizer@@PAUD3DSurface@@@Z
 long c_render_surface_group::create(const s_surface_group_description &surface_group_description, c_rasterizer::e_surface surface, D3DSurface *d3d_surface)
 {
     c_render_surface_group *group = this;
@@ -986,11 +986,11 @@ long c_render_surface_group::create(const s_surface_group_description &surface_g
 }
 
 extern "C" {
-// @address 0x8c4688 g_rasterizer_viewport_offset
+// @tu0-address 0x8c4688 g_rasterizer_viewport_offset
 real_vector2d g_rasterizer_viewport_offset;
-// @address 0x151ef0 D3DDevice_SetViewportF
+// @address 0x161f60 D3DDevice_SetViewportF
 }
-// @address 0x151df0 ?set_viewport@c_rasterizer@@SAXABTrectangle2d@@MM@Z
+// @address 0x161e60 ?set_viewport@c_rasterizer@@SAXABTrectangle2d@@MM@Z
 void c_rasterizer::set_viewport(union rectangle2d const &p0, float p1, float p2)
 {
     long vp[10];

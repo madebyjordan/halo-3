@@ -1,14 +1,14 @@
 // hkdynamics/hkSimpleContactConstraintData.obj: from the records 0x1060b8 0x663340 0x663350 0x663360 0x663368 0x663378 0x663380 0x663510 0x6635d8 0x6636b8 0x663820 0x663b30 0x663be8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x1060b8 ?alloc_contact_id@phys_contact_point_id_manager@@QAAHH@Z
-// @address 0x663340 ?get_constraint_info@phys_simple_contact_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
-// @address 0x663350 ?get_runtime_info@phys_simple_contact_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
-// @address 0x663360 ?get_solver_results@phys_simple_contact_data@@UAAPAVphys_solver_results@@PAX@Z
-// @address 0x663368 ?is_valid_aabb@phys_simple_contact_data@@UBA?AVphys_bool@@XZ
-// @address 0x663378 ?get_type_id@phys_simple_contact_data@@UBAHXZ
-// @address 0x663b30 ??0phys_simple_contact_data@@QAA@PAVphys_constraint@@@Z
-// @address 0x663be8 ??0phys_simple_contact_data@@QAA@XZ
+// @address 0x115f80 ?alloc_contact_id@phys_contact_point_id_manager@@QAAHH@Z
+// @address 0x679660 ?get_constraint_info@phys_simple_contact_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
+// @address 0x679670 ?get_runtime_info@phys_simple_contact_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
+// @address 0x679680 ?get_solver_results@phys_simple_contact_data@@UAAPAVphys_solver_results@@PAX@Z
+// @address 0x679688 ?is_valid_aabb@phys_simple_contact_data@@UBA?AVphys_bool@@XZ
+// @address 0x679698 ?get_type_id@phys_simple_contact_data@@UBAHXZ
+// @address 0x679e50 ??0phys_simple_contact_data@@QAA@PAVphys_constraint@@@Z
+// @address 0x679f08 ??0phys_simple_contact_data@@QAA@XZ
 #include "phys/phys_base.h"
 #include <vectorintrinsics.h>
 #include "phys/phys_simple_contact_data.h"
@@ -96,7 +96,7 @@ phys_simple_contact_data::phys_simple_contact_data()
     m_atom_size = m_contact_atom->m_all_atoms_size;
 }
 
-// @address 0x663510 ?collision_response_begin_callback@phys_simple_contact_data@@UAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x679830 ?collision_response_begin_callback@phys_simple_contact_data@@UAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
 void phys_simple_contact_data::collision_response_begin_callback(const phys_contact_point &cp, phys_simple_constraint_init_input &init_input_a,
     phys_body_vel &body_vel_a, phys_simple_constraint_init_input &init_input_b, phys_body_vel &body_vel_b)
 {
@@ -127,7 +127,7 @@ void phys_simple_contact_data::collision_response_begin_callback(const phys_cont
 }
 
 
-// @address 0x6635d8 ?collision_response_end_callback@phys_simple_contact_data@@UAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x6798f8 ?collision_response_end_callback@phys_simple_contact_data@@UAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
 void phys_simple_contact_data::collision_response_end_callback(class phys_contact_point const &p0, float p1,
     struct phys_simple_constraint_init_input &p2, struct phys_body_vel &p3, struct phys_simple_constraint_init_input &p4,
     struct phys_body_vel &p5)
@@ -161,7 +161,7 @@ void phys_simple_contact_data::collision_response_end_callback(class phys_contac
 class phys_constraint;
 struct phys_atom;
 
-// @address 0x663380 ?release_contact_point@phys_simple_contact_data@@QAAXAAVphys_constraint_owner@@G@Z
+// @address 0x6796a0 ?release_contact_point@phys_simple_contact_data@@QAAXAAVphys_constraint_owner@@G@Z
 void phys_simple_contact_data::release_contact_point(class phys_constraint_owner &constraint_owner_ref, unsigned short id)
 {
     int mid = int(id);
@@ -204,7 +204,7 @@ void phys_simple_contact_data::release_contact_point(class phys_constraint_owner
     local_atom->m_bvh_info.m_flags |= 5;
 }
 
-// @address 0x6636b8 ?allocate_contact_point@phys_simple_contact_data@@QAAGAAVphys_constraint_owner@@PAPAVphys_contact_point@@PAPAVphys_contact_point_props@@@Z
+// @address 0x6799d8 ?allocate_contact_point@phys_simple_contact_data@@QAAGAAVphys_constraint_owner@@PAPAVphys_contact_point@@PAPAVphys_contact_point_props@@@Z
 unsigned short phys_simple_contact_data::allocate_contact_point(
     class phys_constraint_owner &constraint_owner_ref, class phys_contact_point **contact_point_out, class phys_contact_point_props **contact_props_out)
 {
@@ -247,7 +247,7 @@ unsigned short phys_simple_contact_data::allocate_contact_point(
     }
     return (unsigned short)m_id_manager.alloc_contact_id(new_contact_idx);
 }
-// @address 0x663820 ?phys_simple_contact_fire_callbacks@@YAXPAVphys_simple_contact_data@@PBVphys_constraint_query_in@@PAUphys_simple_contact_atom@@@Z
+// @address 0x679b40 ?phys_simple_contact_fire_callbacks@@YAXPAVphys_simple_contact_data@@PBVphys_constraint_query_in@@PAUphys_simple_contact_atom@@@Z
 void phys_simple_contact_fire_callbacks(
     phys_simple_contact_data *contact_constraint_data, const phys_constraint_query_in *in, phys_simple_contact_atom *atom)
 {

@@ -30,10 +30,10 @@
 #include "cseries/long_sort.h"
 
 #include "cseries/cseries.h"
-// @address 0x207148 ?game_engine_get_score_to_win_round@@YAJXZ
-// @address 0x277ee8 ?game_engine_has_teams@@YA_NXZ
-// @address 0x209ef0 ?game_engine_player_is_out_of_lives@@YA_NJ@Z
-// @address 0xa0a10 ?current_game_engine@@YAPBVc_game_engine@@XZ
+// @address 0x217898 ?game_engine_get_score_to_win_round@@YAJXZ
+// @address 0x289310 ?game_engine_has_teams@@YA_NXZ
+// @address 0x21a640 ?game_engine_player_is_out_of_lives@@YA_NJ@Z
+// @address 0xb07f0 ?current_game_engine@@YAPBVc_game_engine@@XZ
 
 extern "C" {
 s_game_engine_score_cache g_game_engine_score_cache[2];
@@ -77,7 +77,7 @@ long game_engine_scoring_get_player_compound_rank(long player_index, long team)
     return rank;
 }
 
-// @address 0x29e418 game_engine_scoring_get_team_compound_rank
+// @address 0x2afbb8 game_engine_scoring_get_team_compound_rank
 extern "C" long game_engine_scoring_get_team_compound_rank(long team, long mode)
 {
     s_game_engine_score_list score_list;
@@ -94,9 +94,9 @@ extern "C" long game_engine_scoring_get_team_compound_rank(long team, long mode)
     return rank;
 }
 
-// @address 0x41002 k_game_engine_scoring_keys_default
-// @address 0x41004 k_game_engine_scoring_keys_mode0
-// @address 0x4100c k_game_engine_scoring_keys_mode1
+// @address 0x41642 k_game_engine_scoring_keys_default
+// @address 0x41644 k_game_engine_scoring_keys_mode0
+// @address 0x4164c k_game_engine_scoring_keys_mode1
 #if !defined(_XBOX) || defined(__clang__)
 const char k_game_engine_scoring_keys_default[] = {'\xff'};
 const char k_game_engine_scoring_keys_mode0[] = {
@@ -152,7 +152,7 @@ static __forceinline bool game_engine_scoring_is_team_ever_active(long team)
         && TEST_BIT(tls_game_engine_globals()->ever_active_teams, team);
 }
 
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
 
 // 0x29e4a8
 void game_engine_scoring_build_score_list(s_game_engine_score_list *score_list, long mode, bool include_inactive)
@@ -200,7 +200,7 @@ void game_engine_scoring_build_score_list(s_game_engine_score_list *score_list, 
     *score_list = g_game_engine_score_cache[mode].score_list;
 }
 
-// @address 0x29e7b0 ?game_engine_get_best_player_score@@YAJXZ
+// @address 0x2aff50 ?game_engine_get_best_player_score@@YAJXZ
 long game_engine_get_best_player_score(void)
 {
     long best_score = -32768;
@@ -415,13 +415,13 @@ bool game_engine_scoring_sort_players_compare_function(long player_a, long playe
     return result;
 }
 
-// @address 0x29f058 game_engine_scoring_sort_teams_compare
+// @address 0x2b07f8 game_engine_scoring_sort_teams_compare
 extern "C" bool game_engine_scoring_sort_teams_compare(e_game_team team_a, e_game_team team_b, const s_team_comparison *context)
 {
     return game_engine_scoring_compare_teams_by_key_set(team_a, team_b, context->keys, context->descending) > 0;
 }
 
-// @address 0x29f0c8 game_engine_scoring_compute_player_compound_rank
+// @address 0x2b0868 game_engine_scoring_compute_player_compound_rank
 extern "C" long game_engine_scoring_compute_player_compound_rank(long player, const s_game_engine_score_list *score_list, unsigned long mode)
 {
     long better = 0;
@@ -443,7 +443,7 @@ extern "C" long game_engine_scoring_compute_player_compound_rank(long player, co
     return (better << 1) + (tied > 0 ? 1 : 0);
 }
 
-// @address 0x29f1f8 game_engine_scoring_compute_team_compound_rank
+// @address 0x2b0998 game_engine_scoring_compute_team_compound_rank
 extern "C" long game_engine_scoring_compute_team_compound_rank(e_game_team team, const s_game_engine_score_list *teams, unsigned long mode)
 {
     long better = 0;
@@ -479,7 +479,7 @@ extern "C" long game_engine_scoring_compute_team_compound_rank(e_game_team team,
 }
 
 
-// @address 0x24fc40 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
+// @address 0x261080 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
 
 static __forceinline int game_engine_scoring_engine_index_out_of_range(long index)
 {
@@ -552,7 +552,7 @@ static __forceinline int game_engine_scoring_find_player_rank(const s_game_engin
     return rank;
 }
 
-// @address 0x29f300 ?game_engine_scoring_update_leaders_internal@@YAXPAUs_game_engine_score_list@@0@Z
+// @address 0x2b0aa0 ?game_engine_scoring_update_leaders_internal@@YAXPAUs_game_engine_score_list@@0@Z
 void game_engine_scoring_update_leaders_internal(s_game_engine_score_list *old_leaders, s_game_engine_score_list *new_leaders)
 {
     unsigned char teams = game_engine_has_teams();

@@ -29,7 +29,7 @@ public:
         void *context, c_animation_channel *channel, bool refresh);
 private:
   float trick_duration(long object_index);
-  // match: 0x373f00: static, so no unused this parameter is passed (March keeps one).
+  // match: 0x389e20: static, so no unused this parameter is passed (March keeps one).
   static e_vehicle_trick_type compute_new_trick_type(long object_index);
   bool compute_reference_and_trick_rotation(long object_index, const s_havok_vehicle_physics_instance *instance,
       real_matrix3x3 *reference_rotation, real_matrix3x3 *trick_rotation);

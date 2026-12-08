@@ -1,11 +1,11 @@
 // hkutilities/hkKeyFrameUtility.obj: from the records 0x612b30 0x612c18 0x612c88 0x612e00 0x6130c8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x612b30 ?fast_set_from_pos_orient@KeyFrameInfo@phys_keyframe_util@@QAAXABVphys_vec4@@ABVphys_quat@@01M@Z
-// @address 0x612c18 ??0accel_info@phys_keyframe_util@@QAA@XZ
-// @address 0x612c88 ?set_from_position_orientation@KeyFrameInfo@phys_keyframe_util@@QAAXABVphys_vec4@@ABVphys_quat@@01M@Z
-// @address 0x612e00 ?apply_soft_keyframe@phys_keyframe_util@@SAXABUKeyFrameInfo@1@AAUaccel_info@1@MMPAVphys_rigid_body@@@Z
-// @address 0x6130c8 ?apply_hard_keyframe@phys_keyframe_util@@SAXABVphys_vec4@@ABVphys_quat@@MPAVphys_rigid_body@@@Z
+// @address 0x628d30 ?fast_set_from_pos_orient@KeyFrameInfo@phys_keyframe_util@@QAAXABVphys_vec4@@ABVphys_quat@@01M@Z
+// @address 0x628e18 ??0accel_info@phys_keyframe_util@@QAA@XZ
+// @address 0x628e88 ?set_from_position_orientation@KeyFrameInfo@phys_keyframe_util@@QAAXABVphys_vec4@@ABVphys_quat@@01M@Z
+// @address 0x629000 ?apply_soft_keyframe@phys_keyframe_util@@SAXABUKeyFrameInfo@1@AAUaccel_info@1@MMPAVphys_rigid_body@@@Z
+// @address 0x6292c8 ?apply_hard_keyframe@phys_keyframe_util@@SAXABVphys_vec4@@ABVphys_quat@@MPAVphys_rigid_body@@@Z
 #define PHYS_CONFIG_SIMD 1
 #include "phys/phys_base.h"
 #include "phys/phys_dynamics.h"

@@ -1,13 +1,13 @@
 // interfacelibxbox/start_menu_game_saved_film.obj: from the records 0x4ab8a0 0x4adb48 0x4adc78 0x4add30 0x4ade58
 // @flags /TP /O2 /Oc
-// @address 0x4adb48 ?initialize_datasource@c_start_menu_game_saved_film@@UAAXXZ
+// @address 0x4c58c8 ?initialize_datasource@c_start_menu_game_saved_film@@UAAXXZ
 #include "interface/gui_network_session_advertisement_types.h"
 #include "interface/gui_screens/start_menu/start_menu_string_ids.h"
 #include "game/game_time_types.h"
 #include "interface/user_interface_networking.h"
-// @address 0x4adc78 ?update@c_start_menu_game_saved_film@@UAAXK@Z
-// @address 0x4add30 ?handle_dialog_result@c_start_menu_game_saved_film@@UAA_NPBVc_dialog_result_message@@@Z
-// @address 0x4ade58 ?handle_list_item_chosen@c_start_menu_game_saved_film@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4c59f8 ?update@c_start_menu_game_saved_film@@UAAXK@Z
+// @address 0x4c5ab0 ?handle_dialog_result@c_start_menu_game_saved_film@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4c5bd8 ?handle_list_item_chosen@c_start_menu_game_saved_film@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -24,19 +24,19 @@
 #include "interface/gui_screens/start_menu/panes/game_multiplayer/start_menu_game_multiplayer.h"
 #include "interface/gui_screens/start_menu/panes/game_saved_film/start_menu_game_saved_film_externs.h"
 #include "saved_games/saved_film_globals.h"
-// @address 0x94e3b0 g_saved_film_timer_globals
+// @address 0x970410 g_saved_film_timer_globals
 #include "saved_games/saved_film.h"
 #include "game/game.h"
 #include "interface/gui_screens/saved_film/gui_screen_saved_film_control_pad.h"
 
 #include "saved_games/saved_film_playback.h"
-// @address 0x8c29c0 g_saved_film_playback
+// @address 0x8e4a18 g_saved_film_playback
 #include "interface/ui_allocation_marker_types.h"
 #include "interface/user_interface_allocation.h"
 #include "interface/game_tag_parser.h"
 #include "interface/gui_screens/boot_betrayer/gui_screen_boot_betrayer.h"
 
-// @address 0x4ab8a0 ?initialize@c_start_menu_game_saved_film@@UAAXXZ
+// @address 0x4c34b8 ?initialize@c_start_menu_game_saved_film@@UAAXXZ
 void c_start_menu_game_saved_film::initialize()
 {
     c_gui_screen_widget::initialize();

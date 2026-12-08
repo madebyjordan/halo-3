@@ -29,9 +29,9 @@
 
 
 
-// @address 0x10b880 ?move@c_character_physics_component@@QAAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x10b600 ?character_physics_move_input_datum_initialize@@YAXPAUs_character_physics_move_input_datum@@PAVc_character_physics_component@@PBUs_character_physics_definition@@JJ_N3333333PBTreal_point3d@@PBTreal_vector3d@@55@Z
+// @address 0x11b748 ?move@c_character_physics_component@@QAAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x11b4c8 ?character_physics_move_input_datum_initialize@@YAXPAUs_character_physics_move_input_datum@@PAVc_character_physics_component@@PBUs_character_physics_definition@@JJ_N3333333PBTreal_point3d@@PBTreal_vector3d@@55@Z
 
 static __forceinline void motor_system_creature_move_input_initialize_ground(
     s_character_physics_move_input_datum *input, c_character_physics_component *component, bool enabled)
@@ -72,7 +72,7 @@ static __forceinline bool motor_system_creature_velocities_unknown(long object_i
     }
     return result;
 }
-// @address 0xe12a8 ?motor_system_creature_physics_update@@YA_NJPAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
+// @address 0xf1100 ?motor_system_creature_physics_update@@YA_NJPAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
 bool motor_system_creature_physics_update(long object_index, s_character_physics_update_input_datum *input,
     s_character_physics_update_output_datum *output)
 {
@@ -124,7 +124,7 @@ bool motor_system_creature_physics_update(long object_index, s_character_physics
     case c_character_physics_component::_mode_melee:
         break;
     default:
-        // match: 0xe12a8: __assume(0) closes the switch; break adds an edge flipping EXTRN order, r17-r26 colors, spill layout
+        // match: 0xf1100: __assume(0) closes the switch; break adds an edge flipping EXTRN order, r17-r26 colors, spill layout
         __assume(0);
     }
         break;
@@ -142,7 +142,7 @@ bool motor_system_creature_physics_update(long object_index, s_character_physics
         motor_system_creature_velocities_unknown(object_index));
     return true;
 }
-// @address 0x108098 ?motor_system_creature_move@@YA_NJPAUs_character_physics_move_output_datum@@@Z
+// @address 0x117f60 ?motor_system_creature_move@@YA_NJPAUs_character_physics_move_output_datum@@@Z
 bool motor_system_creature_move(long object_index, s_character_physics_move_output_datum *output)
 {
     creature_datum *creature = (creature_datum *)object_get_and_verify_type(object_index, 4096);

@@ -7,13 +7,13 @@
 #include "math/real_math_types.h"
 #include "memory/static_arrays.h"
 #include "cache/restricted_memory_regions.h"
-// @address 0x11df774 g_structure_seam_globals
+// @address 0x1201f74 g_structure_seam_globals
 #include "structures/structure_seams.h"
 #include "structures/structure_seam_types.h"
 #include "cache/cache_files.h"
 #include "scenario/scenario.h"
-// @address 0x1b6a28 ?structure_seams_disconnect@@YAXJJ@Z
-// @address 0x1b6d90 ?structure_seams_calculate_active_seams_mask@@YA?AV?$c_static_flags@$0EA@@@XZ
+// @address 0x1c6a00 ?structure_seams_disconnect@@YAXJJ@Z
+// @address 0x1c6d68 ?structure_seams_calculate_active_seams_mask@@YA?AV?$c_static_flags@$0EA@@@XZ
 
 #include "hs/hs_runtime_data.h"
 #include "structures/structure_bsp_tag.h"
@@ -45,7 +45,7 @@ void __tls_set_g_structure_seam_globals_allocator(void *allocator)
 
 
 
-// @address 0x9c078 structure_seams_connected_cluster_references_get
+// @address 0xabe50 structure_seams_connected_cluster_references_get
 bool structure_seams_connected_cluster_references_get(long scenario_tag, s_cluster_reference reference, bool include_self, s_cluster_stack *out)
 {
     scenario *scenario_data = (scenario *)tag_get(0, scenario_tag);
@@ -111,14 +111,14 @@ bool structure_seams_connected_cluster_references_get(long scenario_tag, s_clust
 }
 
 
-// @address 0x1b65b0 structure_seams_set_globals
+// @address 0x1c6588 structure_seams_set_globals
 void structure_seams_set_globals(void *value)
 {
     g_structure_seam_globals = (s_structure_seam_globals *)value;
 }
 
 
-// @address 0x1b65c0 structure_seams_compute_bsp_flags
+// @address 0x1c6598 structure_seams_compute_bsp_flags
 void structure_seams_compute_bsp_flags(long scenario_tag, c_static_flags<512> *flags, long bsp_index)
 {
     unsigned long *active_seam_flags = g_structure_seam_globals->active_seam_flags.m_storage;
@@ -194,7 +194,7 @@ c_static_flags<64> structure_seams_calculate_active_seams_mask()
 
 
 
-// @address 0x1b6e18 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_structure_seam_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x1c6df0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_structure_seam_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0), &__tls_set_g_structure_seam_globals_allocator>::reserve_memory(
@@ -212,7 +212,7 @@ void *t_restricted_allocation_manager<3,
 
 
 
-// @address 0x1b6eb8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_structure_seam_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x1c6e90 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_structure_seam_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_structure_seam_globals_allocator>::allocate(unsigned int size, const char *name)
@@ -221,7 +221,7 @@ template<> void *t_restricted_allocation_manager<3,
 }
 
 
-// @address 0x1b6ed0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_structure_seam_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x1c6ea8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_structure_seam_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0), &__tls_set_g_structure_seam_globals_allocator>::deallocate(void *address)
 {
@@ -250,8 +250,8 @@ static __forceinline long structure_seams_other_bsp(long first_bsp, long second_
         result = second_bsp;
     return result;
 }
-// @address 0x1b6c40 structure_seams_try_and_get_connected_edge
-// match: 0x1b6c40: pointer __restrict qualifier prevents alias reload
+// @address 0x1c6c18 structure_seams_try_and_get_connected_edge
+// match: 0x1c6c18: pointer __restrict qualifier prevents alias reload
 extern "C" bool structure_seams_try_and_get_connected_edge(long bsp_index, long edge_index, long * __restrict other_bsp_index, long *other_edge_index)
 {
     scenario_structure_bsp_reference *references = (scenario_structure_bsp_reference *)((scenario *)global_scenario)->structure_bsps.address;
@@ -308,7 +308,7 @@ static __forceinline float structure_seams_distance_squared(const real_point3d *
     structure_seams_vector_from_points(a, b, &delta);
     return structure_seams_magnitude_squared(&delta);
 }
-// @address 0x1b66c8 ?structure_seams_connect@@YAXJJ@Z
+// @address 0x1c66a0 ?structure_seams_connect@@YAXJJ@Z
 void structure_seams_connect(long scenario_index, long structure_bsp_index)
 {
     s_structure_seam_globals *globals = g_structure_seam_globals;
@@ -345,7 +345,7 @@ void structure_seams_connect(long scenario_index, long structure_bsp_index)
                     }
                 }
                 if (mapping.structure_indices[!above] != -1) {
-                        // match: 0x1b66c8: pointer __restrict qualifier prevents alias reload
+                        // match: 0x1c66a0: pointer __restrict qualifier prevents alias reload
                         s_structure_seam_cluster_mapping *__restrict matching_cluster = cluster;
                         long runtime_index = 0;
                         if (mapping.cluster_count > 0) {
@@ -377,7 +377,7 @@ void structure_seams_connect(long scenario_index, long structure_bsp_index)
     }
 }
 
-// @address 0x198b88 ?scenario_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x1a8af8 ?scenario_initialize_for_new_structure_bsp@@YAXK@Z
 void scenario_initialize_for_new_structure_bsp(unsigned long structure_bsp_mask)
 {
     unsigned long active_mask = g_active_structure_bsp_mask | structure_bsp_mask;

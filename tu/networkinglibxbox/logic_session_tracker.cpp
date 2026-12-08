@@ -10,13 +10,13 @@
 #include "memory/data_types.h"
 #include "memory/static_arrays.h"
 #include "cseries/cseries_wrapped.h"
-// @address 0x403198 ?allocate_storage@c_session_tracker@@QAA_NJJPAX@Z
-// @address 0x403278 ?release_storage@c_session_tracker@@QAAXXZ
-// @address 0x57ead8 ?allocate@c_rockall_heap@@QAAPAXJ@Z
-// @address 0x403518 ?clear@c_session_tracker@@QAAXXZ
-// @address 0x4039b0 ?update_qos_send@c_session_tracker@@AAAXJ@Z
-// @address 0x404028 ?update_sessions_for_refresh@c_session_tracker@@AAAXXZ
-// @address 0x4040f0 ?compare_session_desirability@@YAHPBX0@Z
+// @address 0x419ee0 ?allocate_storage@c_session_tracker@@QAA_NJJPAX@Z
+// @address 0x419fc0 ?release_storage@c_session_tracker@@QAAXXZ
+// @address 0x594bc8 ?allocate@c_rockall_heap@@QAAPAXJ@Z
+// @address 0x41a260 ?clear@c_session_tracker@@QAAXXZ
+// @address 0x41a6f8 ?update_qos_send@c_session_tracker@@AAAXJ@Z
+// @address 0x41ad70 ?update_sessions_for_refresh@c_session_tracker@@AAAXXZ
+// @address 0x41ae38 ?compare_session_desirability@@YAHPBX0@Z
 #include <string.h>
 #include "networking/network_game_definitions.h"
 #include "networking/network_memory.h"
@@ -45,7 +45,7 @@
 // v_data preserves independent access to the QoS datum array during deletion.
 extern "C" {
 #include "networking/logic/logic_qos_reply_globals.h"
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 // XNetQosRelease uses the transport QoS result layout.
 #include "xbox/xnet_services.h"
 
@@ -93,14 +93,14 @@ __forceinline void session_tracker_qos_delete(long qos_index)
         return result;
     }
 
-// @address 0x402f68 ?network_session_tracker_mark_session_unsuitable@@YA_NPBUs_transport_session_description@@W4e_network_session_tracker_session_unsuitable_reason@@@Z
+// @address 0x419cb0 ?network_session_tracker_mark_session_unsuitable@@YA_NPBUs_transport_session_description@@W4e_network_session_tracker_session_unsuitable_reason@@@Z
 bool network_session_tracker_mark_session_unsuitable(const s_transport_session_description *description,
     e_network_session_tracker_session_unsuitable_reason reason)
 {
     return ((c_session_tracker *)&session_tracker_globals)->mark_session_unsuitable(description, reason);
 }
 
-// @address 0x402fd8 ?network_session_tracker_mark_session_undesirable@@YA_NPBUs_transport_session_description@@W4e_network_session_tracker_session_undesirable_reason@@@Z
+// @address 0x419d20 ?network_session_tracker_mark_session_undesirable@@YA_NPBUs_transport_session_description@@W4e_network_session_tracker_session_undesirable_reason@@@Z
 bool network_session_tracker_mark_session_undesirable(const s_transport_session_description *description,
     e_network_session_tracker_session_undesirable_reason reason)
 {
@@ -109,7 +109,7 @@ bool network_session_tracker_mark_session_undesirable(const s_transport_session_
 
 bool c_session_tracker::initialize(bool initializing)
 {
-    // match: 0x403068: pins this to session_tracker_globals for direct global addressing
+    // match: 0x419db0: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     m_state = 0;
     m_session_count = 0;
@@ -129,7 +129,7 @@ bool c_session_tracker::initialize(bool initializing)
 
 bool c_session_tracker::allocate_storage(long sort_method, long qos_status_data_type, void *quality)
 {
-    // match: 0x403198: pins this to session_tracker_globals for direct global addressing
+    // match: 0x419ee0: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     bool result = false;
     m_state = 1;
@@ -158,7 +158,7 @@ bool c_session_tracker::allocate_storage(long sort_method, long qos_status_data_
 
 void c_session_tracker::release_storage()
 {
-    // match: 0x403278: pins this to session_tracker_globals for direct global addressing
+    // match: 0x419fc0: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     if (m_sessions) {
         ::network_heap_free_block((void *)(m_sessions));
@@ -172,9 +172,9 @@ void c_session_tracker::release_storage()
 
 void c_session_tracker::get_session_status(long session_index, s_network_session_tracker_session_status *status)
 {
-    // match: 0x4032d8: __restrict on output removes alias reloads across status stores
+    // match: 0x41a020: __restrict on output removes alias reloads across status stores
     s_network_session_tracker_session_status *__restrict output = status;
-    // match: 0x4032d8: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41a020: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     s_session_tracker_session_data *session = &m_sessions[session_index];
     memset(output, 0, sizeof(*output));
@@ -193,10 +193,10 @@ void c_session_tracker::get_session_status(long session_index, s_network_session
     }
 }
 
-// @address 0x403378 ?get_session_data@c_session_tracker@@QAA_NJPAUs_network_session_tracker_session_data@@@Z
+// @address 0x41a0c0 ?get_session_data@c_session_tracker@@QAA_NJPAUs_network_session_tracker_session_data@@@Z
 bool c_session_tracker::get_session_data(long session_index, s_network_session_tracker_session_data *data)
 {
-    // match: 0x403378: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41a0c0: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     bool result = false;
     s_network_session_tracker_session_status status;
@@ -213,10 +213,10 @@ bool c_session_tracker::get_session_data(long session_index, s_network_session_t
     return result;
 }
 
-// @address 0x403448 ?update@c_session_tracker@@QAAXXZ
+// @address 0x41a190 ?update@c_session_tracker@@QAAXXZ
 void c_session_tracker::update()
 {
-    // match: 0x403448: value range assumption guides branch lowering
+    // match: 0x41a190: value range assumption guides branch lowering
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     if (m_flags.test(_session_tracker_initialized_bit)) {
         update_sessions_for_refresh();
@@ -243,7 +243,7 @@ void c_session_tracker::update()
 
 void c_session_tracker::clear()
 {
-    // match: 0x403518: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41a260: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     for (long qos_attempt_index = 0; qos_attempt_index < m_qos_attempts.get_count(); ++qos_attempt_index) {
         release_qos_attempt(qos_attempt_index);
@@ -254,7 +254,7 @@ void c_session_tracker::clear()
 
 bool c_session_tracker::add_session(const char *name, const s_transport_session_description *description)
 {
-    // match: 0x403600: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41a348: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     bool result = false;
     if (m_session_count < 100) {
@@ -278,7 +278,7 @@ bool c_session_tracker::add_session(const char *name, const s_transport_session_
 
 long c_session_tracker::get_tracked_session_index(const s_transport_secure_identifier *session_id)
 {
-    // match: 0x4036f0: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41a438: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     long result = -1;
     for (long index = 0; index < m_session_count; ++index) {
@@ -295,7 +295,7 @@ long c_session_tracker::get_tracked_session_index(const s_transport_secure_ident
 
 bool c_session_tracker::session_is_unsuitable(const s_transport_secure_identifier *session_id)
 {
-    // match: 0x403770: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41a4b8: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     bool result = false;
     for (long index = 0; index < m_unsuitable_session_count; ++index) {
@@ -312,7 +312,7 @@ bool c_session_tracker::session_is_unsuitable(const s_transport_secure_identifie
 void c_session_tracker::mark_tracked_session_unsuitable(s_session_tracker_session_data *session,
     e_network_session_tracker_session_unsuitable_reason reason)
 {
-    // match: 0x4037f0: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41a538: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     if (!session->flags.test(_session_tracker_session_unsuitable_bit)) {
         add_session_to_unsuitable_sessions(&session->secure_identifier);
@@ -325,11 +325,11 @@ void c_session_tracker::mark_tracked_session_unsuitable(s_session_tracker_sessio
 void c_session_tracker::build_qos_target_list(e_transport_qos_type qos_type,
     long *target_indices, long maximum_count, long *target_count)
 {
-    // match: 0x4038a0: __restrict on targets removes alias reloads in target fill loop
+    // match: 0x41a5e8: __restrict on targets removes alias reloads in target fill loop
     long *__restrict targets = target_indices;
-    // match: 0x4038a0: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41a5e8: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
-    // match: 0x4038a0: fixes maximum_count bound so c2 folds count checks
+    // match: 0x41a5e8: fixes maximum_count bound so c2 folds count checks
     __assume(maximum_count == 64);
     long maximum_qos_target_count = get_maximum_qos_target_count(qos_type);
     long count = 0;
@@ -365,7 +365,7 @@ void c_session_tracker::build_qos_target_list(e_transport_qos_type qos_type,
 
 void c_session_tracker::update_qos_send(long qos_attempt_index)
 {
-    // match: 0x4039b0: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41a6f8: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     s_session_tracker_qos_attempt *qos_attempt = &m_qos_attempts[qos_attempt_index];
     if (qos_attempt->qos_index == -1) {
@@ -427,10 +427,10 @@ void c_matchmaking_quality::add_qos_result(
     }
 }
 
-// @address 0x403b60 ?update_qos_receive@c_session_tracker@@AAAXJ@Z
+// @address 0x41a8a8 ?update_qos_receive@c_session_tracker@@AAAXJ@Z
 void c_session_tracker::update_qos_receive(long qos_attempt_index)
 {
-    // match: 0x403b60: value range assumption guides branch lowering
+    // match: 0x41a8a8: value range assumption guides branch lowering
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     s_session_tracker_qos_attempt *qos_attempt = &m_qos_attempts[qos_attempt_index];
     if (qos_attempt->qos_index != -1) {
@@ -501,7 +501,7 @@ void c_session_tracker::update_qos_receive(long qos_attempt_index)
                         break;
                     }
                     default:
-                        // match: 0x403b60: unreachable hint omits dead branch check
+                        // match: 0x41a8a8: unreachable hint omits dead branch check
                         __assume(0);
                     }
                     if (finished) {
@@ -536,7 +536,7 @@ void c_session_tracker::update_qos_receive(long qos_attempt_index)
 
 void c_session_tracker::update_sessions_for_refresh()
 {
-    // match: 0x404028: pins this to session_tracker_globals for direct global addressing
+    // match: 0x41ad70: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     for (long session_index = 0; session_index < m_session_count; ++session_index) {
         s_session_tracker_session_data *session = &m_sessions[session_index];
@@ -572,7 +572,7 @@ int compare_session_desirability(const void *a, const void *b)
     return result;
 }
 
-// @address 0x404160 ?update_sort_by_desirability@c_session_tracker@@AAA_NXZ
+// @address 0x41aea8 ?update_sort_by_desirability@c_session_tracker@@AAA_NXZ
 bool c_session_tracker::update_sort_by_desirability()
 {
     bool result = false;
@@ -623,5 +623,5 @@ bool c_session_tracker::update_sort_by_desirability()
     return result;
 }
 
-// @address 0x830c8a00 ?session_tracker_globals@@3Us_session_tracker_globals@@A
+// @address 0x83125398 ?session_tracker_globals@@3Us_session_tracker_globals@@A
 s_session_tracker_globals session_tracker_globals;

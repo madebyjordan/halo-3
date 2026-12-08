@@ -1,11 +1,11 @@
 // hkdynamics/hkDefaultWorldMaintenanceMgr.obj: from the records 0x65a858 0x65a870 0x65a8a0 0x65a908 0x65a958 0x65aac0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x65a858 ?init@phys_default_maintenance_manager@@UAAXPAVphys_world@@@Z
-// @address 0x65a870 ??0phys_default_maintenance_manager@@QAA@XZ
-// @address 0x65a8a0 ?perform_maintenance@phys_default_maintenance_manager@@UAAXPAVphys_world@@AAVphys_step_info@@@Z
-// @address 0x65a908 ?perform_maintenance_no_split@phys_default_maintenance_manager@@UAAXPAVphys_world@@AAVphys_step_info@@@Z
-// @address 0x65aac0 ?mark_islands_sleep_legacy@phys_default_maintenance_manager@@AAAXPAVphys_world@@AAVphys_step_info@@@Z
+// @address 0x670ab8 ?init@phys_default_maintenance_manager@@UAAXPAVphys_world@@@Z
+// @address 0x670ad0 ??0phys_default_maintenance_manager@@QAA@XZ
+// @address 0x670b00 ?perform_maintenance@phys_default_maintenance_manager@@UAAXPAVphys_world@@AAVphys_step_info@@@Z
+// @address 0x670b68 ?perform_maintenance_no_split@phys_default_maintenance_manager@@UAAXPAVphys_world@@AAVphys_step_info@@@Z
+// @address 0x670d80 ?mark_islands_sleep_legacy@phys_default_maintenance_manager@@AAAXPAVphys_world@@AAVphys_step_info@@@Z
 #include "phys/phys_dynamics.h"
 
 
@@ -16,7 +16,7 @@
 
 #include "phys/phys_simulation.h"
 #include "phys/phys_world_op_util.h"
-// match: 0x65a958: external storage preserves hkDefaultWorldMaintenanceMgr::resetWorldTime code; owner: __real@3f800000
+// match: 0x670c18: external storage preserves hkDefaultWorldMaintenanceMgr::resetWorldTime code; owner: __real@3f800000
 // @address 0xafc k_world_time_inv_numerator
 #include "phys/phys_world_agent_util.h"
 #include "phys/phys_default_maintenance_manager.h"
@@ -54,7 +54,7 @@ void phys_default_maintenance_manager::perform_maintenance_no_split(phys_world *
         mark_islands_sleep_legacy(world, step_info);
 }
 
-// @address 0x65a958 ?reset_world_time@phys_default_maintenance_manager@@AAAXPAVphys_world@@AAVphys_step_info@@@Z
+// @address 0x670c18 ?reset_world_time@phys_default_maintenance_manager@@AAAXPAVphys_world@@AAVphys_step_info@@@Z
 void phys_default_maintenance_manager::reset_world_time(phys_world *world, phys_step_info &step_info)
 {
 

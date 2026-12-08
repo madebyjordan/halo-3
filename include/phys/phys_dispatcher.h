@@ -191,7 +191,7 @@ public:
   {
     const phys_shape_type shape_type_a = collider_a.get_shape()->get_type_id();
     const phys_shape_type shape_type_b = collider_b.get_shape()->get_type_id();
-    // match: 0x638918 et al.: keep the value snapshot formerly returned by hkPadSpu::val().
+    // match: 0x64eb18 et al.: keep the value snapshot formerly returned by hkPadSpu::val().
     const phys_bool want_predictive_agents = environment.m_create_pred_agents;
     agent_predictive agent_is_predictive = static_cast<agent_predictive>((int)want_predictive_agents);
     agent_funcs::agent_create_fn f = get_agent_create_fn(shape_type_a, shape_type_b, agent_is_predictive);

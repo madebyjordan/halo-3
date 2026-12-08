@@ -53,7 +53,7 @@ namespace phys_vec4_util {
     }
 }
 
-// @address 0x676c10 phys_simple_constraint_init_info
+// @address 0x68cf30 phys_simple_constraint_init_info
 extern "C" void phys_simple_constraint_init_info(const phys_simple_constraint_init_input &agent_body_a, const phys_simple_constraint_init_input &agent_body_b,
     const phys_mat3 &directions, phys_simple_constraint_info &out_constraint_info)
 {
@@ -94,7 +94,7 @@ extern "C" void phys_simple_constraint_init_info(const phys_simple_constraint_in
     out_constraint_info.m_inv_mass_mat.get_column(1)(3) = 1.0f / (1.1920929e-07f + det_12);
 }
 
-// @address 0x6770b8 phys_simple_constraint_point_vel
+// @address 0x68d3d8 phys_simple_constraint_point_vel
 extern "C" void phys_simple_constraint_point_vel(const phys_simple_constraint_info &info, phys_body_vel &body_vel_a, phys_body_vel &body_vel_b, phys_vec4 &out)
 {
     phys_vec4 jac_ang_a;
@@ -108,7 +108,7 @@ extern "C" void phys_simple_constraint_point_vel(const phys_simple_constraint_in
     out.set_add4(jac_ang_a, linear);
 }
 
-// @address 0x676f78 phys_simple_constraint_apply_impulse
+// @address 0x68d298 phys_simple_constraint_apply_impulse
 extern "C" void phys_simple_constraint_apply_impulse(const phys_simple_constraint_info &info, const phys_vec4 &impulse,
     phys_body_vel &body_vel_a, phys_body_vel &body_vel_b)
 {
@@ -132,7 +132,7 @@ extern "C" void phys_simple_constraint_apply_impulse(const phys_simple_constrain
 }
 
 
-// @address 0x677180 phys_simple_constraint_collide
+// @address 0x68d4a0 phys_simple_constraint_collide
 extern "C" float phys_simple_constraint_collide(
     const phys_simple_constraint_info &info, const phys_simple_collide_params &params, phys_body_vel &body_vel_a, phys_body_vel &body_vel_b)
 {

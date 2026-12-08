@@ -68,17 +68,17 @@
 #include "networking/session/network_session.h"
 #include "networking/session/network_session_parameters.h"
 #include "saved_games/saved_game_files_globals.h"
-// @address 0x82308 ?print@?$c_static_string@$0BAA@@@QAAPBDPBDZZ
+// @address 0x92308 ?print@?$c_static_string@$0BAA@@@QAAPBDPBDZZ
 #if defined(_XBOX) && !defined(__clang__)
-// @address 0x8c447c banhammer_network_time_globals
+// @address 0x8e64d8 banhammer_network_time_globals
 #define NETWORK_BANHAMMER_TIME_GLOBALS banhammer_network_time_globals
 #else
 #define NETWORK_BANHAMMER_TIME_GLOBALS g_network_time_globals
 #endif
 // @flags /TP /O2 /Oc
-// @address 0x400b98 ?network_banhammer_initialize@@YA_NXZ
-// @address 0x400df8 ?network_banhammer_remote_player_caught_cheating@@YAXPB_KPBUs_transport_secure_address@@PB_WPIB_KK@Z
-// @address 0x400c70 ?network_banhammer_loaded_for_controller@@YA?AW4e_hopper_load_status@@W4e_controller_index@@PA_N@Z
+// @address 0x3e8648 ?network_banhammer_initialize@@YA_NXZ
+// @address 0x3e88a8 ?network_banhammer_remote_player_caught_cheating@@YAXPB_KPBUs_transport_secure_address@@PB_WPIB_KK@Z
+// @address 0x3e8720 ?network_banhammer_loaded_for_controller@@YA?AW4e_hopper_load_status@@W4e_controller_index@@PA_N@Z
 
 
 struct utf8;
@@ -220,7 +220,7 @@ static __forceinline unsigned __int64 network_banhammer2_get_player_xuid(const c
 
 
 s_network_banhammer_globals g_network_banhammer_globals;
-// @address 0x8c446d g_network_banhammer_initialized
+// @address 0x8e64c9 g_network_banhammer_initialized
 extern "C" {
 bool g_network_banhammer_initialized;
 }
@@ -282,7 +282,7 @@ e_hopper_load_status network_banhammer_loaded_for_controller(e_controller_index 
 
 // 0x400df8
 void network_banhammer_remote_player_caught_cheating(const unsigned __int64 *player_xuid, const s_transport_secure_address *secure_address,
-    // match: 0x400df8: hoists the *player_identifier load above the trailing name NUL store (ld r11,0(r6) before sth r30,1Eh(r7))
+    // match: 0x3e88a8: hoists the *player_identifier load above the trailing name NUL store (ld r11,0(r6) before sth r30,1Eh(r7))
     const wchar_t *player_name, const unsigned __int64 *__restrict player_identifier, unsigned long cheat_flags)
 {
     for (long cheater_index = 0; cheater_index < 64; cheater_index++)
@@ -357,10 +357,10 @@ void network_banhammer_initialize_controller(e_controller_index controller_index
     g_network_banhammer_globals.controller_downloaders[controller_index].user_file.reset();
 }
 
-// @address 0x4025a8 network_banhammer_get_local_players
+// @address 0x3ea270 network_banhammer_get_local_players
 extern "C" void network_banhammer_get_local_players(s_network_web_event_local_player *players, long maximum, long *out_count)
 {
-    // match: 0x4025a8: value range assumption guides branch lowering
+    // match: 0x3ea270: value range assumption guides branch lowering
     __assume(maximum == 4);
     long count = 0;
     memset(players, 0, maximum * sizeof(s_network_web_event_local_player));
@@ -381,15 +381,15 @@ extern "C" void network_banhammer_get_local_players(s_network_web_event_local_pl
 }
 
 
-// @address 0x44674 ??_7?$c_http_stored_buffer_downloader@$0IIKB@@@6B@
-// @address 0x44674 ??_7?$c_http_stored_buffer_downloader@$0IHB@@@6B@
-// @address 0x44674 ??_7?$c_http_stored_buffer_downloader@$0CIKB@@@6B@
-// @address 0x44674 ??_7?$c_http_stored_buffer_downloader@$0EAA@@@6B@
-// @address 0x44674 ??_7?$c_http_stored_buffer_downloader@$0KNB@@@6B@
-// @address 0x44674 ??_7?$c_http_stored_buffer_downloader@$0BHKB@@@6B@
+// @address 0x4193c ??_7?$c_http_stored_buffer_downloader@$0IIKB@@@6B@
+// @address 0x4193c ??_7?$c_http_stored_buffer_downloader@$0IHB@@@6B@
+// @address 0x4193c ??_7?$c_http_stored_buffer_downloader@$0CIKB@@@6B@
+// @address 0x4193c ??_7?$c_http_stored_buffer_downloader@$0EAA@@@6B@
+// @address 0x4193c ??_7?$c_http_stored_buffer_downloader@$0KNB@@@6B@
+// @address 0x4193c ??_7?$c_http_stored_buffer_downloader@$0BHKB@@@6B@
 
 /* Appends formatted text to a 1156-byte buffer and always terminates it. */
-// @address 0x1ad4d8 ?append_print@?$c_static_string@$0EIE@@@QAAPADPBDZZ
+// @address 0x1bd4b8 ?append_print@?$c_static_string@$0EIE@@@QAAPADPBDZZ
 template<long k_maximum_count>
 char *c_static_string<k_maximum_count>::append_print(const char *format, ...)
 {
@@ -418,7 +418,7 @@ static __forceinline unsigned long network_banhammer_get_controller_cheat_flags(
         result = g_network_banhammer_globals.controllers[index].cheats | g_network_banhammer_globals.cheats;
     return result;
 }
-// @address 0x4026a8 ?network_banhammer_report_on_cheaters@@YAXXZ
+// @address 0x3ea370 ?network_banhammer_report_on_cheaters@@YAXXZ
 void network_banhammer_report_on_cheaters(void)
 {
     for (e_controller_index index = _controller0; index != -1; index = next_controller(index)) {
@@ -460,7 +460,7 @@ void network_banhammer_report_on_cheaters(void)
 
 // session types for find_cheaters_in_current_session and 0x46da20
 
-// @address 0x3e8d30 network_banhammer_test_local_player_xuids
+// @address 0x401a88 network_banhammer_test_local_player_xuids
 // 0x3e8d30 (no dev name): every local-peer player must hold a flagged controller with its xuid, at least one such player
 extern "C" bool network_banhammer_test_local_player_xuids(const c_life_cycle_state_handler *state_handler)
 {
@@ -489,7 +489,7 @@ extern "C" bool network_banhammer_test_local_player_xuids(const c_life_cycle_sta
 }
 
 
-// @address 0x4024a0 network_banhammer_find_cheaters_in_session
+// @address 0x3ea168 network_banhammer_find_cheaters_in_session
 extern "C" void network_banhammer_find_cheaters_in_session(void)
 {
     c_network_session *session = 0;
@@ -519,7 +519,7 @@ static __forceinline void network_banhammer_local_box_caught_cheating(unsigned l
         user_interface_controller_update_network_properties((e_controller_index)controller_index);
 }
 
-// @address 0x402888 network_banhammer_test_map_signature
+// @address 0x3ea828 network_banhammer_test_map_signature
 extern "C" bool network_banhammer_test_map_signature(const unsigned char *signature)
 {
     bool valid = true;
@@ -544,7 +544,7 @@ extern "C" bool network_banhammer_test_map_signature(const unsigned char *signat
 
 
 // Checks the session parameter getters.
-// @address 0x46da20 network_banhammer_find_cheaters_in_current_session
+// @address 0x484900 network_banhammer_find_cheaters_in_current_session
 extern "C" unsigned short network_banhammer_find_cheaters_in_current_session(void)
 {
     c_network_session *session = 0;
@@ -561,9 +561,9 @@ extern "C" unsigned short network_banhammer_find_cheaters_in_current_session(voi
 
 
 
-// match: 0x401828: keeps network_banhammer_format_xuid out-of-line at the url_user call (bl kept; else it inlines, frame shifts)
+// match: 0x3e9478: keeps network_banhammer_format_xuid out-of-line at the url_user call (bl kept; else it inlines, frame shifts)
 #pragma auto_inline(off)
-// @address 0x3c4a00 ?network_banhammer_format_xuid@@YAXPAUs_network_http_buffer_url@@_K@Z
+// @address 0x3daf30 ?network_banhammer_format_xuid@@YAXPAUs_network_http_buffer_url@@_K@Z
 void network_banhammer_format_xuid(s_network_http_buffer_url *url, unsigned __int64 value)
 {
     s_banhammer_identifier_bytes xuid;
@@ -577,17 +577,17 @@ void network_banhammer_format_xuid(s_network_http_buffer_url *url, unsigned __in
 }
 
 
-// @address 0x4009a0 ??0s_network_banhammer_globals@@QAA@XZ
+// @address 0x3e8450 ??0s_network_banhammer_globals@@QAA@XZ
 s_network_banhammer_globals::s_network_banhammer_globals() : s_network_banhammer_globals_base(this), flags(0)
 {
 }
 
-// @address 0x400b18 ??0s_network_banhammer_controller_downloaders@@QAA@XZ
+// @address 0x3e85c8 ??0s_network_banhammer_controller_downloaders@@QAA@XZ
 s_network_banhammer_controller_downloaders::s_network_banhammer_controller_downloaders()
 {
 }
 
-// @address 0x3d3428 network_banhammer_update_user_download
+// @address 0x3ec0e8 network_banhammer_update_user_download
 extern "C" void network_banhammer_update_user_download(c_online_service_record_manager *download)
 {
     if (download->xuid != 0)
@@ -695,7 +695,7 @@ static __forceinline unsigned __int64 network_banhammer7_player_xuid_get(
         result = slots.users[user_index].configuration.client.xuid;
     return result;
 }
-// @address 0x401828 ?network_banhammer_update_controllers@@YAXXZ
+// @address 0x3e9478 ?network_banhammer_update_controllers@@YAXXZ
 void network_banhammer_update_controllers()
 {
     for (e_controller_index controller_index = first_controller(); controller_index != -1;
@@ -1052,7 +1052,7 @@ static __forceinline long network_banhammer8_time_since(unsigned long time)
 {
  return (long)(network_time_get()-time);
 }
-// @address 0x4012c0 ?network_banhammer_update_machine@@YAXXZ
+// @address 0x3e8cd8 ?network_banhammer_update_machine@@YAXXZ
 void network_banhammer_update_machine(void)
 {
  s_network_banhammer_globals *globals=&g_network_banhammer_globals;
@@ -1139,7 +1139,7 @@ void network_banhammer_update_machine(void)
  }
 }
 
-// @address 0xffc k_banhammer_map_manifest_path
+// @address 0xfec k_banhammer_map_manifest_path
 const char k_banhammer_map_manifest_path[] = "rsa_manifest.bin";
 
 static __forceinline void network_banhammer_apply_map_manifest(const s_files_machine_banhammer_messages *manifest, long retry_count)
@@ -1177,12 +1177,12 @@ static __forceinline long network_banhammer_get_map_manifest(
         downloader->m_data = 0;
         downloader->m_data_size = 0;
     }
-    // match: 0x401108: null select keeps m_data store (stwx) after the m_data_size build; manifest null test (cmplwi r4,0) stays above the status bne
+    // match: 0x3e8bb8: null select keeps m_data store (stwx) after the m_data_size build; manifest null test (cmplwi r4,0) stays above the status bne
     *out_data = downloader->m_data == 0 ? 0 : downloader->m_data;
     return result;
 }
 
-// @address 0x401108 network_banhammer_update_map_manifest
+// @address 0x3e8bb8 network_banhammer_update_map_manifest
 extern "C" void network_banhammer_update_map_manifest()
 {
     network_banhammer8_url url;

@@ -70,15 +70,15 @@ struct s_game_engine_simulation_wchar_string
     wchar_t characters[256];
 };
 
-// @address 0x29ffd8 ?game_engine_events_compare@@YAHPBX0@Z
-// @address 0x2a01f8 ?notify_audience_member_of_event@@YAXPBUs_game_engine_event_data@@PAJJ0@Z
-// @address 0x2a02e0 ?audience_member_find_response@@YAPAUs_multiplayer_event_response_definition@@JPBUs_game_engine_event_data@@@Z
-// @address 0x2a03b8 ?find_event_response@@YAPAUs_multiplayer_event_response_definition@@JPBUs_game_engine_event_data@@J@Z
-// @address 0x29f860 ?game_engine_globals_get_player_gamestate_index@@YAJF@Z
-// @address 0x29fdf8 game_engine_event_build_player_response_list
-// @address 0x29fec0 game_engine_handle_event
-// @address 0x2a0068 ?game_engine_events_update@@YAXXZ
-// @address 0x74b540 g_current_language
+// @address 0x2b1778 ?game_engine_events_compare@@YAHPBX0@Z
+// @address 0x2b1998 ?notify_audience_member_of_event@@YAXPBUs_game_engine_event_data@@PAJJ0@Z
+// @address 0x2b1a80 ?audience_member_find_response@@YAPAUs_multiplayer_event_response_definition@@JPBUs_game_engine_event_data@@@Z
+// @address 0x2b1b58 ?find_event_response@@YAPAUs_multiplayer_event_response_definition@@JPBUs_game_engine_event_data@@J@Z
+// @address 0x2b1000 ?game_engine_globals_get_player_gamestate_index@@YAJF@Z
+// @address 0x2b1598 game_engine_event_build_player_response_list
+// @address 0x2b1660 game_engine_handle_event
+// @address 0x2b1808 ?game_engine_events_update@@YAXXZ
+// @address 0x76b578 g_current_language
 
 enum e_director_perspective;
 struct s_game_engine_state_data;
@@ -206,7 +206,7 @@ static __forceinline bool game_engine_simulation_is_predicted(void)
     return result;
 }
 
-// @address 0x29f968 ?game_engine_promote_to_simulation_authority@@YAXXZ
+// @address 0x2b1108 ?game_engine_promote_to_simulation_authority@@YAXXZ
 void game_engine_promote_to_simulation_authority(void)
 {
     long event_index = tls_game_engine_globals()->predicted_event + 1;
@@ -484,7 +484,7 @@ static __forceinline int game_engine_simulation_player_index_out_of_range(long p
     return 0;
 }
 
-// @address 0x2a0630 player_submit_event_response
+// @address 0x2b1dd0 player_submit_event_response
 extern "C" void player_submit_event_response(long player_index, const s_game_engine_event_data *event_data, s_multiplayer_event_response_definition *response)
 {
     s_multiplayer_runtime_globals_definition *runtime =
@@ -567,7 +567,7 @@ static __forceinline long game_engine_simulation_seconds_to_ticks_round(float se
     return (long)((float)tls_game_time_globals()->ticks_per_second * seconds + 0.5f);
 }
 
-// @address 0x2a0928 game_engine_simulation_play_event_sound
+// @address 0x2b20c8 game_engine_simulation_play_event_sound
 extern "C" void game_engine_simulation_play_event_sound(long player, const s_game_engine_event_data *event, s_multiplayer_event_response_definition *response)
 {
     bool localized = (response->sound_flags & 1) != 0;

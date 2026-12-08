@@ -3,10 +3,10 @@
 #include "memory/static_arrays.h"
 #include "interface/gui_data.h"
 #include "interface/user_interface_data.h"
-// @address 0xac7c0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
-// @address 0x1ec288 ?data_dispose@@YAXPAUs_data_array@@@Z
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0x7c1b88 g_user_interface_allocation
+// @address 0xbc5a0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
+// @address 0x1fc750 ?data_dispose@@YAXPAUs_data_array@@@Z
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0x7e25e8 g_user_interface_allocation
 #include <string.h>
 #include "memory/data_types.h"
 #include "tag_files/tag_groups.h"
@@ -58,7 +58,7 @@ static __forceinline long data_previous_index(s_data_array *data, long index)
     return result;
 }
 
-// @address 0x4a0c78 ?get_maximum_item_count@c_gui_data@@UAAJXZ
+// @address 0x4b81c0 ?get_maximum_item_count@c_gui_data@@UAAJXZ
 long c_gui_data::get_maximum_item_count()
 {
     return get_current_item_count();
@@ -146,7 +146,7 @@ void c_gui_data::set_element(long element_handle, const void *element, long elem
 {
 }
 
-// @address 0x4a0d98 ?initialize@c_gui_data_array@@UAA_NJ@Z
+// @address 0x4b8280 ?initialize@c_gui_data_array@@UAA_NJ@Z
 bool c_gui_data_array::initialize(long name)
 {
     if (m_list_data)
@@ -157,7 +157,7 @@ bool c_gui_data_array::initialize(long name)
     else
         return false;
 }
-// @address 0x4a0df8 ??1c_gui_data_array@@UAA@XZ
+// @address 0x4b82e0 ??1c_gui_data_array@@UAA@XZ
 c_gui_data_array::~c_gui_data_array()
 {
     if (m_list_data)
@@ -166,41 +166,41 @@ c_gui_data_array::~c_gui_data_array()
         m_list_data = 0;
     }
 }
-// @address 0x4a0e50 ?add_element@c_gui_data_array@@UAAJXZ
+// @address 0x4b8338 ?add_element@c_gui_data_array@@UAAJXZ
 long c_gui_data_array::add_element()
 {
     return datum_new(m_list_data);
 }
-// @address 0x4a0e58 ?delete_element@c_gui_data_array@@UAAXJ@Z
+// @address 0x4b8340 ?delete_element@c_gui_data_array@@UAAXJ@Z
 void c_gui_data_array::delete_element(long element_handle)
 {
     ::datum_delete(m_list_data, element_handle);
 }
-// @address 0x4a0e60 ?get_maximum_item_count@c_gui_data_array@@UAAJXZ
+// @address 0x4b8348 ?get_maximum_item_count@c_gui_data_array@@UAAJXZ
 long c_gui_data_array::get_maximum_item_count()
 {
     long result = m_list_data ? m_list_data->maximum_count : 0;
     return result;
 }
-// @address 0x4a0e80 ?get_current_item_count@c_gui_data_array@@UAAJXZ
+// @address 0x4b8368 ?get_current_item_count@c_gui_data_array@@UAAJXZ
 long c_gui_data_array::get_current_item_count()
 {
     long result = m_list_data ? m_list_data->actual_count : 0;
     return result;
 }
-// @address 0x4a0ea0 ?get_first_element_handle@c_gui_data_array@@UAAJXZ
+// @address 0x4b8388 ?get_first_element_handle@c_gui_data_array@@UAAJXZ
 long c_gui_data_array::get_first_element_handle()
 {
     long result = m_list_data ? ::data_next_index(m_list_data, -1) : -1;
     return result;
 }
-// @address 0x4a0ec0 ?get_next_element_handle@c_gui_data_array@@UAAJJ@Z
+// @address 0x4b83a8 ?get_next_element_handle@c_gui_data_array@@UAAJJ@Z
 long c_gui_data_array::get_next_element_handle(long element_handle)
 {
     long result = m_list_data ? ::data_next_index(m_list_data, element_handle) : -1;
     return result;
 }
-// @address 0x4a0ed8 ?get_previous_element_handle@c_gui_data_array@@UAAJJ@Z
+// @address 0x4b83c0 ?get_previous_element_handle@c_gui_data_array@@UAAJJ@Z
 long c_gui_data_array::get_previous_element_handle(long element_handle)
 {
     long result = -1;
@@ -208,7 +208,7 @@ long c_gui_data_array::get_previous_element_handle(long element_handle)
         result = data_previous_index(m_list_data, element_handle);
     return result;
 }
-// @address 0x4a0f58 ?get_element@c_gui_data_array@@UAA_NJPAXJ@Z
+// @address 0x4b8440 ?get_element@c_gui_data_array@@UAA_NJPAXJ@Z
 bool c_gui_data_array::get_element(long element_handle, void *element, long element_size)
 {
     bool result = false;
@@ -223,7 +223,7 @@ bool c_gui_data_array::get_element(long element_handle, void *element, long elem
     }
     return result;
 }
-// @address 0x4a0fc0 ?set_element@c_gui_data_array@@UAAXJPBXJ@Z
+// @address 0x4b84a8 ?set_element@c_gui_data_array@@UAAXJPBXJ@Z
 void c_gui_data_array::set_element(long element_handle, const void *element, long element_size)
 {
     long copy_size = element_size - sizeof(short);
@@ -233,7 +233,7 @@ void c_gui_data_array::set_element(long element_handle, const void *element, lon
         memcpy(datum + sizeof(short), (const char *)element + sizeof(short), copy_size);
     }
 }
-// @address 0x4a0ff8 ?initialize@c_gui_data_array_test@@UAA_NJ@Z
+// @address 0x4b8540 ?initialize@c_gui_data_array_test@@UAA_NJ@Z
 bool c_gui_data_array_test::initialize(long name)
 {
     internal_critical_section_enter(19);
@@ -245,7 +245,7 @@ bool c_gui_data_array_test::initialize(long name)
         return c_gui_data_array::initialize(name);
     return false;
 }
-// @address 0x4a1098 ?get_integer_value@c_gui_data_array_test@@UAA_NJJPAJ@Z
+// @address 0x4b85f0 ?get_integer_value@c_gui_data_array_test@@UAA_NJJPAJ@Z
 bool c_gui_data_array_test::get_integer_value(long element_handle, long value_name, long *value)
 {
     if (m_list_data && datum_try_and_get(m_list_data, element_handle))
@@ -260,8 +260,8 @@ static __forceinline const char *user_interface_data_string_id_get_string_const(
 {
     return "blah blah";
 }
-// @address 0x484d20 ?print@?$c_static_wchar_string@$0EAA@@@QAAPB_WPB_WZZ
-// @address 0x4a10f0 ?get_text_value@c_gui_data_array_test@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x49bfd0 ?print@?$c_static_wchar_string@$0EAA@@@QAAPB_WPB_WZZ
+// @address 0x4b8648 ?get_text_value@c_gui_data_array_test@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_data_array_test::get_text_value(long element_handle, long value_name, c_static_wchar_string<1024> *buffer)
 {
     if (m_list_data && datum_try_and_get(m_list_data, element_handle))
@@ -272,20 +272,20 @@ bool c_gui_data_array_test::get_text_value(long element_handle, long value_name,
     }
     return false;
 }
-// @address 0x4a1160 ?get_string_id_value@c_gui_data_array_test@@UAA_NJJPAJ@Z
+// @address 0x4b86b8 ?get_string_id_value@c_gui_data_array_test@@UAA_NJJPAJ@Z
 bool c_gui_data_array_test::get_string_id_value(long element_handle, long value_name, long *value)
 {
     bool result = true;
     *value = value_name;
     return result;
 }
-// @address 0x4a1170 ?initialize@c_gui_tag_datasource@@UAA_NJ@Z
+// @address 0x4b86c8 ?initialize@c_gui_tag_datasource@@UAA_NJ@Z
 bool c_gui_tag_datasource::initialize(long name)
 {
     bool result = m_definition_index != -1 ? c_gui_data::initialize(name) : false;
     return result;
 }
-// @address 0x4a1198 ?get_current_item_count_internal@c_gui_tag_datasource@@MAAJXZ
+// @address 0x4b86f0 ?get_current_item_count_internal@c_gui_tag_datasource@@MAAJXZ
 long c_gui_tag_datasource::get_current_item_count_internal()
 {
     long result = 0;
@@ -294,7 +294,7 @@ long c_gui_tag_datasource::get_current_item_count_internal()
         result = definition->elements.count();
     return result;
 }
-// @address 0x4a11d0 ?get_column_names@c_gui_tag_datasource@@UAAXQAJPAJ@Z
+// @address 0x4b8728 ?get_column_names@c_gui_tag_datasource@@UAAXQAJPAJ@Z
 void c_gui_tag_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -342,7 +342,7 @@ void c_gui_tag_datasource::get_column_names(long *const column_names, long *colu
         }
     }
 }
-// @address 0x4a1420 ?get_element@c_gui_tag_datasource@@UAA_NJPAXJ@Z
+// @address 0x4b8978 ?get_element@c_gui_tag_datasource@@UAA_NJPAXJ@Z
 bool c_gui_tag_datasource::get_element(long element_handle, void *element, long element_size)
 {
     const s_datasource_definition *definition = get_definition();
@@ -354,7 +354,7 @@ bool c_gui_tag_datasource::get_element(long element_handle, void *element, long 
     }
     return result;
 }
-// @address 0x4a14b0 ?get_integer_value@c_gui_tag_datasource@@UAA_NJJPAJ@Z
+// @address 0x4b8a08 ?get_integer_value@c_gui_tag_datasource@@UAA_NJJPAJ@Z
 bool c_gui_tag_datasource::get_integer_value(long element_handle, long value_name, long *value)
 {
     bool result = false;
@@ -374,7 +374,7 @@ bool c_gui_tag_datasource::get_integer_value(long element_handle, long value_nam
     }
     return result;
 }
-// @address 0x4a1540 ?get_text_value@c_gui_tag_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4b8a98 ?get_text_value@c_gui_tag_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_tag_datasource::get_text_value(long element_handle, long value_name, c_static_wchar_string<1024> *buffer)
 {
     bool result = false;
@@ -394,7 +394,7 @@ bool c_gui_tag_datasource::get_text_value(long element_handle, long value_name, 
     }
     return result;
 }
-// @address 0x4a15d8 ?get_string_id_value@c_gui_tag_datasource@@UAA_NJJPAJ@Z
+// @address 0x4b8b30 ?get_string_id_value@c_gui_tag_datasource@@UAA_NJJPAJ@Z
 bool c_gui_tag_datasource::get_string_id_value(long element_handle, long value_name, long *value)
 {
     bool result = false;
@@ -414,7 +414,7 @@ bool c_gui_tag_datasource::get_string_id_value(long element_handle, long value_n
     }
     return result;
 }
-// @address 0x4a1668 ?get_invoked_control@c_gui_tag_datasource@@UAA_NJPAJ@Z
+// @address 0x4b8bc0 ?get_invoked_control@c_gui_tag_datasource@@UAA_NJPAJ@Z
 bool c_gui_tag_datasource::get_invoked_control(long element_handle, long *control_name)
 {
     bool result = false;
@@ -426,7 +426,7 @@ bool c_gui_tag_datasource::get_invoked_control(long element_handle, long *contro
     }
     return result;
 }
-// @address 0x4a16e8 ?get_current_item_count@c_gui_ordered_data@@UAAJXZ
+// @address 0x4b8c40 ?get_current_item_count@c_gui_ordered_data@@UAAJXZ
 long c_gui_ordered_data::get_current_item_count()
 {
     long item_count = 0;
@@ -441,7 +441,7 @@ long c_gui_ordered_data::get_current_item_count()
     }
     return get_current_item_count_internal();
 }
-// @address 0x4a1780 ?get_first_element_handle@c_gui_ordered_data@@UAAJXZ
+// @address 0x4b8cd8 ?get_first_element_handle@c_gui_ordered_data@@UAAJXZ
 long c_gui_ordered_data::get_first_element_handle()
 {
     long element_handle = 0;
@@ -455,7 +455,7 @@ long c_gui_ordered_data::get_first_element_handle()
         element_handle = -1;
     return element_handle;
 }
-// @address 0x4a1818 ?get_next_element_handle@c_gui_ordered_data@@UAAJJ@Z
+// @address 0x4b8d70 ?get_next_element_handle@c_gui_ordered_data@@UAAJJ@Z
 long c_gui_ordered_data::get_next_element_handle(long element_handle)
 {
     long maximum_count = get_current_item_count_internal();
@@ -469,7 +469,7 @@ long c_gui_ordered_data::get_next_element_handle(long element_handle)
         element_handle = -1;
     return element_handle;
 }
-// @address 0x4a18b8 ?get_previous_element_handle@c_gui_ordered_data@@UAAJJ@Z
+// @address 0x4b8e10 ?get_previous_element_handle@c_gui_ordered_data@@UAAJJ@Z
 long c_gui_ordered_data::get_previous_element_handle(long element_handle)
 {
     long maximum_count = get_current_item_count_internal();
@@ -483,7 +483,7 @@ long c_gui_ordered_data::get_previous_element_handle(long element_handle)
         element_handle = -1;
     return element_handle;
 }
-// @address 0x4a1958 ?is_enabled@c_gui_ordered_data@@AAA_NJ@Z
+// @address 0x4b8eb0 ?is_enabled@c_gui_ordered_data@@AAA_NJ@Z
 bool c_gui_ordered_data::is_enabled(long element_handle)
 {
     bool result = true;
@@ -498,12 +498,12 @@ bool c_gui_ordered_data::is_enabled(long element_handle)
     }
     return result;
 }
-// @address 0x4a19f8 ?clear_disabled_elements@c_gui_ordered_data@@UAAXXZ
+// @address 0x4b8f50 ?clear_disabled_elements@c_gui_ordered_data@@UAAXXZ
 void c_gui_ordered_data::clear_disabled_elements()
 {
     m_disabled_element_count = 0;
 }
-// @address 0x4a1a08 ?set_disabled_element@c_gui_ordered_data@@UAAXJJ@Z
+// @address 0x4b8f60 ?set_disabled_element@c_gui_ordered_data@@UAAXJJ@Z
 void c_gui_ordered_data::set_disabled_element(long element_handle, long reason)
 {
     if (m_disabled_element_count + 1 >= 0 && (unsigned long)(m_disabled_element_count + 1) < k_maximum_ordered_elements)
@@ -513,7 +513,7 @@ void c_gui_ordered_data::set_disabled_element(long element_handle, long reason)
         m_disabled_element_count++;
     }
 }
-// @address 0x4a1a48 ?disable_all_elements@c_gui_ordered_data@@UAAXJ@Z
+// @address 0x4b8fa0 ?disable_all_elements@c_gui_ordered_data@@UAAXJ@Z
 void c_gui_ordered_data::disable_all_elements(long reason)
 {
     clear_disabled_elements();
@@ -524,7 +524,7 @@ void c_gui_ordered_data::disable_all_elements(long reason)
             set_disabled_element(reason, value);
     }
 }
-// @address 0x4a1b10 ?enable_element@c_gui_ordered_data@@UAAXJJ@Z
+// @address 0x4b9068 ?enable_element@c_gui_ordered_data@@UAAXJJ@Z
 void c_gui_ordered_data::enable_element(long element_handle, long reason)
 {
     for (long index = 0; index < m_disabled_element_count; index++)
@@ -537,14 +537,14 @@ void c_gui_ordered_data::enable_element(long element_handle, long reason)
         }
     }
 }
-// @address 0x4a1b88 ?initialize@c_gui_data_proxy@@UAA_NXZ
+// @address 0x4b90e0 ?initialize@c_gui_data_proxy@@UAA_NXZ
 bool c_gui_data_proxy::initialize()
 {
     bool result = c_gui_data::initialize(m_base_datasource->get_name());
     m_base_datasource->set_name(0x10008);
     return result;
 }
-// @address 0x4c2070 ?initialize@c_gui_data@@UAA_NJ@Z
+// @address 0x4d9f00 ?initialize@c_gui_data@@UAA_NJ@Z
 bool c_gui_data::initialize(long name)
 {
     set_name(name);

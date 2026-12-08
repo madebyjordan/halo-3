@@ -1,26 +1,26 @@
 // hkcollide/hkMoppEmbeddedShape.obj: from the records 0x7057b0 0x7057c8 0x705860 0x705868 0x705870 0x7058b8 0x705920 0x7059a0 0x705a70 0x705ac0 0x705af0 0x705c90 0x705d08 0x705e10 0x705e28 0x705ec8 0x705f48 0x706150 0x7061c8 0x7062b8 0x706460 0x706418 0x706430 0x706588 0x706688 0x706788 0x706790 0x7067a8 0x7067b0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x7057b0 ?destroy_loaded_bvh_embedded_shape@@YAXPAX@Z
-// @address 0x7057c8 ?gather_memory_stats@phys_bvh_embedded_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x705860 ?shape_query_sphere@phys_bvh_embedded_shape@@UBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
-// @address 0x705868 ?query_obb@phys_bvh_embedded_shape@@UBAXABVphys_transform@@ABVphys_vec4@@MAAV?$phys_array@I@@@Z
-// @address 0x705870 ?get_child_shape_count@phys_bvh_embedded_shape@@UBAHXZ
-// @address 0x7058b8 ?get_first_key@phys_bvh_embedded_shape@@UBAIXZ
-// @address 0x705920 ?get_next_key@phys_bvh_embedded_shape@@UBAII@Z
-// @address 0x7059a0 ?compute_edge_weld_info@phys_bvh_embedded_shape@@QAAXW4edge_weld_kind@phys_edge_weld_util@@@Z
-// @address 0x705a70 ?get_original_key@phys_bvh_embedded_shape@@QBAII@Z
-// @address 0x705ac0 ?initialize@phys_bvh_embedded_shape@@QAAXABUbytecode_info@phys_bvh_bytecode@@PBEI@Z
-// @address 0x705e10 ?get_aabb_impl@phys_bvh_embedded_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x706418 ?fixup_loaded_bvh_embedded_shape@@YAXPAX@Z
-// @address 0x706430 ?get_bvh_embedded_shape_vtable@@YAPBXXZ
-// @address 0x706688 ??$quick_sort_recursive@Uphys_bvh_reindexed_terminal@@V?$less@Uphys_bvh_reindexed_terminal@@@phys_algorithm@@@phys_algorithm@@YAXPAUphys_bvh_reindexed_terminal@@HHV?$less@Uphys_bvh_reindexed_terminal@@@0@@Z
-// @address 0x706788 ?compute_dma_size@phys_bvh_embedded_shape@@UBAHH@Z
-// @address 0x706790 ?get_shape_container@phys_bvh_embedded_shape@@UBAPBVphys_shape_container@@XZ
+// @address 0x71b978 ?destroy_loaded_bvh_embedded_shape@@YAXPAX@Z
+// @address 0x71b990 ?gather_memory_stats@phys_bvh_embedded_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x71ba28 ?shape_query_sphere@phys_bvh_embedded_shape@@UBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
+// @address 0x71ba30 ?query_obb@phys_bvh_embedded_shape@@UBAXABVphys_transform@@ABVphys_vec4@@MAAV?$phys_array@I@@@Z
+// @address 0x71ba38 ?get_child_shape_count@phys_bvh_embedded_shape@@UBAHXZ
+// @address 0x71ba80 ?get_first_key@phys_bvh_embedded_shape@@UBAIXZ
+// @address 0x71bae8 ?get_next_key@phys_bvh_embedded_shape@@UBAII@Z
+// @address 0x71bb68 ?compute_edge_weld_info@phys_bvh_embedded_shape@@QAAXW4edge_weld_kind@phys_edge_weld_util@@@Z
+// @address 0x71bc38 ?get_original_key@phys_bvh_embedded_shape@@QBAII@Z
+// @address 0x71bc88 ?initialize@phys_bvh_embedded_shape@@QAAXABUbytecode_info@phys_bvh_bytecode@@PBEI@Z
+// @address 0x71bfd8 ?get_aabb_impl@phys_bvh_embedded_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x71c5e0 ?fixup_loaded_bvh_embedded_shape@@YAXPAX@Z
+// @address 0x71c5f8 ?get_bvh_embedded_shape_vtable@@YAPBXXZ
+// @address 0x71c850 ??$quick_sort_recursive@Uphys_bvh_reindexed_terminal@@V?$less@Uphys_bvh_reindexed_terminal@@@phys_algorithm@@@phys_algorithm@@YAXPAUphys_bvh_reindexed_terminal@@HHV?$less@Uphys_bvh_reindexed_terminal@@@0@@Z
+// @address 0x71c950 ?compute_dma_size@phys_bvh_embedded_shape@@UBAHH@Z
+// @address 0x71c958 ?get_shape_container@phys_bvh_embedded_shape@@UBAPBVphys_shape_container@@XZ
 #include "phys/phys_base_types.h"
-// @address 0x706150 ??0phys_bvh_embedded_shape@@QAA@Vphys_fixup_tag@@@Z
-// @address 0x7067a8 ??_Ephys_bvh_embedded_shape@@WBA@AAPAXI@Z
-// @address 0x7067b0 ??_Gphys_bvh_embedded_shape@@UAAPAXI@Z
+// @address 0x71c318 ??0phys_bvh_embedded_shape@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x71c970 ??_Ephys_bvh_embedded_shape@@WBA@AAPAXI@Z
+// @address 0x71c978 ??_Gphys_bvh_embedded_shape@@UAAPAXI@Z
 #include <vectorintrinsics.h>
 #include "physics/havok_halo_external.h"
 #include "phys/phys_math.h"
@@ -194,9 +194,9 @@ phys_bvh_embedded_shape::phys_bvh_embedded_shape(phys_fixup_tag flag) : phys_bvh
 }
 int phys_bvh_embedded_shape::compute_dma_size(int) const { return 128; }
 const phys_shape_container *phys_bvh_embedded_shape::get_shape_container() const { return this; }
-// @address 0x705c90 ?get_collision_filter_info@phys_bvh_embedded_shape@@UBAII@Z
+// @address 0x71be58 ?get_collision_filter_info@phys_bvh_embedded_shape@@UBAII@Z
 unsigned int phys_bvh_embedded_shape::get_collision_filter_info(unsigned int key) const {
-    // match: 0x705c90: volatile pointer load preserves memory access order
+    // match: 0x71be58: volatile pointer load preserves memory access order
     const void *const volatile &material_table_base = m_material_base;
     if (material_table_base == 0) return 0;
     int chunk_idx = key >> 8;
@@ -205,7 +205,7 @@ unsigned int phys_bvh_embedded_shape::get_collision_filter_info(unsigned int key
     unsigned char tri_material = tri_material_idx(tri_idx, data);
     return ((const phys_mesh_material *)((const char *)m_material_base + m_material_stride * tri_material))->m_filter_info;
 }
-// @address 0x705ec8 ?trace_ray_with_collector@phys_bvh_embedded_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x71c090 ?trace_ray_with_collector@phys_bvh_embedded_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
 void phys_bvh_embedded_shape::trace_ray_with_collector(const phys_ray_input &input, const phys_collision_proxy &collision_proxy,
     phys_ray_hit_collector &collector) const {
     phys_bvh_long_ray_vm long_ray_vm;
@@ -219,7 +219,7 @@ void phys_bvh_embedded_shape::trace_ray_with_collector(const phys_ray_input &inp
     child_proxy.set_proxy_shape(this, 0);
     long_ray_vm.query_long_ray(this, aligned_code, input, child_proxy, collector);
 }
-// @address 0x705e28 ?trace_ray_impl@phys_bvh_embedded_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x71bff0 ?trace_ray_impl@phys_bvh_embedded_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_bvh_embedded_shape::trace_ray_impl(const phys_ray_input &input, phys_ray_output &output) const {
     char code_storage[60];
     phys_bvh_long_ray_vm vm;
@@ -233,7 +233,7 @@ phys_bool phys_bvh_embedded_shape::trace_ray_impl(const phys_ray_input &input, p
     if (hit) output.set_cached_key(0);
     return hit;
 }
-// @address 0x705af0 ?recompute_bounds_extents@phys_bvh_embedded_shape@@QAAXXZ
+// @address 0x71bcb8 ?recompute_bounds_extents@phys_bvh_embedded_shape@@QAAXXZ
 void phys_bvh_embedded_shape::recompute_bounds_extents() {
     phys_aabb aabb;
     aabb.m_min_limit.set_zero4();
@@ -258,9 +258,9 @@ void phys_bvh_embedded_shape::recompute_bounds_extents() {
     m_aabb_center.mul4(phys_simd_scalar(0.5f));
 }
 
-// @address 0x706588 ?insert_at@?$phys_array@Uphys_bvh_reindexed_terminal@@@@QAAXHPBUphys_bvh_reindexed_terminal@@H@Z
+// @address 0x71c750 ?insert_at@?$phys_array@Uphys_bvh_reindexed_terminal@@@@QAAXHPBUphys_bvh_reindexed_terminal@@H@Z
 
-// @address 0x705d08 ?query_aabb@phys_bvh_embedded_shape@@UBAXABVphys_aabb@@AAV?$phys_array@I@@@Z
+// @address 0x71bed0 ?query_aabb@phys_bvh_embedded_shape@@UBAXABVphys_aabb@@AAV?$phys_array@I@@@Z
 void phys_bvh_embedded_shape::query_aabb(class phys_aabb const &aabb, class phys_array<unsigned int> &hits) const
 {
     const int code_ptr_storage_bytes = 16 + sizeof(phys_bvh_bytecode);
@@ -286,7 +286,7 @@ void phys_bvh_embedded_shape::query_aabb(class phys_aabb const &aabb, class phys
     phys_bvh_obb_vm vm;
     vm.query_aabb(aligned_code, new_aabb, (phys_array<phys_bvh_primitive_info> *)&hits);
 }
-// @address 0x7062b8 ?query_aabb@phys_bvh_embedded_shape@@QBAIABVphys_aabb@@PAIH@Z
+// @address 0x71c480 ?query_aabb@phys_bvh_embedded_shape@@QBAIABVphys_aabb@@PAIH@Z
 unsigned int phys_bvh_embedded_shape::query_aabb(const phys_aabb &aabb, unsigned int *hits, int max_num_keys) const
 {
     const int code_ptr_storage_bytes = 16 + sizeof(phys_bvh_bytecode);
@@ -338,7 +338,7 @@ static __forceinline void build_tri_shape(phys_triangle_shape &tri_shape_out, in
     tri_shape_out.set_edge_weld_info(weld_info_base[index]);
 }
 }
-// @address 0x705f48 ?get_child_shape@phys_bvh_embedded_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
+// @address 0x71c110 ?get_child_shape@phys_bvh_embedded_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
 const phys_shape *phys_bvh_embedded_shape::get_child_shape(unsigned int key, char (&buffer)[512]) const {
     int chunk_id = key >> 8;
     int tri_idx = key & 0xff;
@@ -351,12 +351,12 @@ const phys_shape *phys_bvh_embedded_shape::get_child_shape(unsigned int key, cha
     triangle->set_extrusion_vec(self->m_triangle_extrusion);
     return triangle;
 }
-// @address 0x7061c8 ??1phys_bvh_embedded_shape@@UAA@XZ
+// @address 0x71c390 ??1phys_bvh_embedded_shape@@UAA@XZ
 phys_bvh_embedded_shape::~phys_bvh_embedded_shape()
 {
     m_bvh_code->object_remove_ref();
 }
-// @address 0x706460 ??0phys_bvh_embedded_shape@@QAA@PBVphys_bvh_bytecode@@PAV?$phys_array@Uphys_bvh_reindexed_terminal@@@@@Z
+// @address 0x71c628 ??0phys_bvh_embedded_shape@@QAA@PBVphys_bvh_bytecode@@PAV?$phys_array@Uphys_bvh_reindexed_terminal@@@@@Z
 phys_bvh_embedded_shape::phys_bvh_embedded_shape(const phys_bvh_bytecode *code, phys_array<phys_bvh_reindexed_terminal> *reindexed_terminals) :
     phys_bvh_shape(PHYS_SHAPE_BVH_EMBEDDED), m_bvh_code((phys_bvh_bytecode *)code)
 {

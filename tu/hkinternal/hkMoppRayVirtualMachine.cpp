@@ -9,7 +9,7 @@
 
 #include "phys/phys_bvh_vm.h"
 extern "C" {
-// @address 0x7ceb78 g_phys_bvh_ray_flying_colors_flag
+// @address 0x7efbf8 g_phys_bvh_ray_flying_colors_flag
 char g_phys_bvh_ray_flying_colors_flag;
 }
 
@@ -21,7 +21,7 @@ char g_phys_bvh_ray_flying_colors_flag;
 #include "phys/phys_statistics_collector.h"
 #include "phys/phys_writer.h"
 
-// @address 0x67ae58 ?query_ray_on_tree@phys_bvh_ray_vm@@IAAXPBUphys_bvh_ray_vm_query@@PBE@Z
+// @address 0x691178 ?query_ray_on_tree@phys_bvh_ray_vm@@IAAXPBUphys_bvh_ray_vm_query@@PBE@Z
 void phys_bvh_ray_vm::query_ray_on_tree(const phys_bvh_ray_vm_query *query, const unsigned char *PC)
 {
     phys_bvh_ray_vm_query scaled_query;
@@ -400,7 +400,7 @@ void phys_bvh_ray_vm::query_ray_on_tree(const phys_bvh_ray_vm_query *query, cons
         }
     }
 }
-// @address 0x67b930 ?query_ray@phys_bvh_ray_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_vec4@@1MPAV?$phys_array@Vphys_bvh_primitive_info@@@@@Z
+// @address 0x691c50 ?query_ray@phys_bvh_ray_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_vec4@@1MPAV?$phys_array@Vphys_bvh_primitive_info@@@@@Z
 void phys_bvh_ray_vm::query_ray(
     const phys_bvh_bytecode *code, const phys_vec4 &start, const phys_vec4 &end, float radius, phys_array<phys_bvh_primitive_info> *found_primitives)
 {

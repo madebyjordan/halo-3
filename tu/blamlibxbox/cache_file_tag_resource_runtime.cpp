@@ -58,58 +58,58 @@
 #include "cache/geometry_storage.h"
 #include "physics/collision_bsp_cache_types.h"
 
-// @address 0x74b898 g_geometry_globals
+// @address 0x76b8d0 g_geometry_globals
 extern "C" {
 s_geometry_globals g_geometry_globals = { 0, 0, 0, (c_cache_file_tag_resource_allocator *)&g_runtime_state_allocation };
 }
 
 #include "memory/physical_memory_map.h"
 #include "cache/cache_file_resource_gestalt.h"
-// @address 0x8a1ead g_utility_drive_mounted
-// @address 0x1af0e0 ?write@s_cache_file_tag_resource_cursor@@UAA_NV?$c_basic_buffer@X@@PAV2@@Z
-// @address 0x1b0230 ??0c_tag_resource_cache_new@@QAA@XZ
-// @address 0x1b4e00 ??$_Unguarded_partition@PAUs_cache_file_tag_resource_relocation@@Us_cache_file_tag_resource_sort_key_predicate@@@std@@YA?AU?$pair@PAUs_cache_file_tag_resource_relocation@@PAU1@@0@PAUs_cache_file_tag_resource_relocation@@0Us_cache_file_tag_resource_sort_key_predicate@@@Z
-// @address 0x1b5a78 ??$_Med3@PAUs_cache_file_tag_resource_relocation@@Us_cache_file_tag_resource_sort_key_predicate@@@std@@YAXPAUs_cache_file_tag_resource_relocation@@00Us_cache_file_tag_resource_sort_key_predicate@@@Z
-// @address 0x1b48f0 ??$_Unguarded_partition@PAUs_cache_file_tag_resource_relocation@@Us_cache_file_tag_resource_sort_predicate@@@std@@YA?AU?$pair@PAUs_cache_file_tag_resource_relocation@@PAU1@@0@PAUs_cache_file_tag_resource_relocation@@0Us_cache_file_tag_resource_sort_predicate@@@Z
-// @address 0x1b5750 ??$_Med3@PAUs_cache_file_tag_resource_relocation@@Us_cache_file_tag_resource_sort_predicate@@@std@@YAXPAUs_cache_file_tag_resource_relocation@@00Us_cache_file_tag_resource_sort_predicate@@@Z
-// @address 0x21bb78 ?find_with_offset@s_cache_file_resource_fixed_array@@QAAEJKJPAEPAK@Z
-// @address 0x1b2790 ?is_resource_required@c_cache_file_tag_resource_runtime_manager_storage@@UBA_NJJ@Z
-// @address 0x86410 ?get_control_data@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AV?$c_basic_buffer@X@@J_N@Z
-// @address 0x15fe58 ?tag_resource_available@@YAPAXPBUs_tag_resource@@@Z
-// @address 0x86ac8 ?get_interop_buffer@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AV?$c_basic_buffer@X@@J_N@Z
-// @address 0x1acb38 ?allocate@c_physical_memory_allocation@@UAAPAXIPBD@Z
-// @address 0x1b4298 ?tag_resources_unlock_render_access@@YAPAUs_resource_access_cookie@@XZ
-// @address 0x1b4308 ?scenario_active_zone_is_tag_available@@YA_NJ@Z
-// @address 0x86740 ?get_control_fixups@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AV?$c_wrapped_array@$$CBUs_tag_resource_fixup_location@@@@J@Z
-// @address 0x86b08 ?get_interop_locations@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AV?$c_wrapped_array@$$CBUs_tag_resource_interop_location@@@@J@Z
-// @address 0x879a0 ?get_root_address_fixup@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AVc_tag_resource_fixup@@J@Z
-// @address 0x879d8 ?get_resource_definition@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAJJ@Z
-// @address 0x87a10 ?get_resource_owner@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAJJ@Z
-// @address 0x87a40 ?register_resource@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NJJPAX@Z
-// @address 0x1b26e8 ?unregister_resource@c_cache_file_tag_resource_runtime_manager_storage@@UAAXJJPAX@Z
-// @address 0x21ba88 ?find_direct@s_cache_file_resource_fixed_array@@QAAEJKJPAEPAK@Z
-// @address 0x21bc58 ?find_span@s_cache_file_resource_fixed_array@@QAA_NJKJPAK@Z
-// @address 0x19a168 ?scenario_handle_tag_resource_lock@@YAXJ@Z
-// @address 0x21c490 cache_file_resource_get_first_handle_datum
-// @address 0x21c4f8 tag_resource_fixed_array_get_second_handle
-// @address 0x1b3428 ?get_required_page_index@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAJJ@Z
-// @address 0x1b3460 ?get_optional_page_index@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAJJ@Z
-// @address 0x1b44a0 cache_file_tag_resource_cursor_new
-// @address 0x1b4750 cache_file_tag_resource_sort_by_key
-// @address 0x866c8 ?any_pageable_data@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA_NJ@Z
-// @address 0x86918 ?any_optional_data@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA_NJ@Z
-// @address 0x1aefe0 ?allocate@c_cache_file_tag_resource_runtime_listener_storage@@UAAPAXIPBD@Z
-// @address 0x5bec98 ?deallocate@c_cache_file_tag_resource_runtime_listener_storage@@UAAXPAX@Z
-// @address 0x1af2b8 ?create@s_cache_file_tag_resource_page_state@@UAAPAUs_cache_file_tag_resource_reader@@_KJV?$c_basic_buffer@X@@@Z
-// @address 0x1af2c8 cache_file_tag_resource_open_reader
-// @address 0x1b5468 cache_file_tag_resource_sort_insertion_by_key
-// @address 0x1b4520 cache_file_tag_resource_sort_by_offset
-// @address 0x1b5670 cache_file_tag_resource_sort_heap_by_key
-// @address 0x21bfd8 cache_file_resource_get_datum_index
-// @address 0x21c168 cache_file_resource_get_page_offset
-// @address 0x21c278 cache_file_resource_get_element_by_index
-// @address 0x21c388 cache_file_resource_get_element_by_datum
-// @address 0x1b3c18 tag_resource_dispose_zone_data
+// @address 0x8c3f05 g_utility_drive_mounted
+// @address 0x1bf0c0 ?write@s_cache_file_tag_resource_cursor@@UAA_NV?$c_basic_buffer@X@@PAV2@@Z
+// @address 0x1c0210 ??0c_tag_resource_cache_new@@QAA@XZ
+// @address 0x1c4de0 ??$_Unguarded_partition@PAUs_cache_file_tag_resource_relocation@@Us_cache_file_tag_resource_sort_key_predicate@@@std@@YA?AU?$pair@PAUs_cache_file_tag_resource_relocation@@PAU1@@0@PAUs_cache_file_tag_resource_relocation@@0Us_cache_file_tag_resource_sort_key_predicate@@@Z
+// @address 0x1c5a58 ??$_Med3@PAUs_cache_file_tag_resource_relocation@@Us_cache_file_tag_resource_sort_key_predicate@@@std@@YAXPAUs_cache_file_tag_resource_relocation@@00Us_cache_file_tag_resource_sort_key_predicate@@@Z
+// @address 0x1c48d0 ??$_Unguarded_partition@PAUs_cache_file_tag_resource_relocation@@Us_cache_file_tag_resource_sort_predicate@@@std@@YA?AU?$pair@PAUs_cache_file_tag_resource_relocation@@PAU1@@0@PAUs_cache_file_tag_resource_relocation@@0Us_cache_file_tag_resource_sort_predicate@@@Z
+// @address 0x1c5730 ??$_Med3@PAUs_cache_file_tag_resource_relocation@@Us_cache_file_tag_resource_sort_predicate@@@std@@YAXPAUs_cache_file_tag_resource_relocation@@00Us_cache_file_tag_resource_sort_predicate@@@Z
+// @address 0x22c6c0 ?find_with_offset@s_cache_file_resource_fixed_array@@QAAEJKJPAEPAK@Z
+// @address 0x1c2770 ?is_resource_required@c_cache_file_tag_resource_runtime_manager_storage@@UBA_NJJ@Z
+// @address 0x96410 ?get_control_data@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AV?$c_basic_buffer@X@@J_N@Z
+// @address 0x16fec8 ?tag_resource_available@@YAPAXPBUs_tag_resource@@@Z
+// @address 0x96ac8 ?get_interop_buffer@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AV?$c_basic_buffer@X@@J_N@Z
+// @address 0x1bcb18 ?allocate@c_physical_memory_allocation@@UAAPAXIPBD@Z
+// @address 0x1c4278 ?tag_resources_unlock_render_access@@YAPAUs_resource_access_cookie@@XZ
+// @address 0x1c42e8 ?scenario_active_zone_is_tag_available@@YA_NJ@Z
+// @address 0x96740 ?get_control_fixups@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AV?$c_wrapped_array@$$CBUs_tag_resource_fixup_location@@@@J@Z
+// @address 0x96b08 ?get_interop_locations@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AV?$c_wrapped_array@$$CBUs_tag_resource_interop_location@@@@J@Z
+// @address 0x979a0 ?get_root_address_fixup@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA?AVc_tag_resource_fixup@@J@Z
+// @address 0x979d8 ?get_resource_definition@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAJJ@Z
+// @address 0x97a10 ?get_resource_owner@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAJJ@Z
+// @address 0x97a40 ?register_resource@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NJJPAX@Z
+// @address 0x1c26c8 ?unregister_resource@c_cache_file_tag_resource_runtime_manager_storage@@UAAXJJPAX@Z
+// @address 0x22c5d0 ?find_direct@s_cache_file_resource_fixed_array@@QAAEJKJPAEPAK@Z
+// @address 0x22c7a0 ?find_span@s_cache_file_resource_fixed_array@@QAA_NJKJPAK@Z
+// @address 0x1aa0d8 ?scenario_handle_tag_resource_lock@@YAXJ@Z
+// @address 0x22cfd8 cache_file_resource_get_first_handle_datum
+// @address 0x22d040 tag_resource_fixed_array_get_second_handle
+// @address 0x1c3408 ?get_required_page_index@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAJJ@Z
+// @address 0x1c3440 ?get_optional_page_index@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAJJ@Z
+// @address 0x1c4480 cache_file_tag_resource_cursor_new
+// @address 0x1c4730 cache_file_tag_resource_sort_by_key
+// @address 0x966c8 ?any_pageable_data@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA_NJ@Z
+// @address 0x96918 ?any_optional_data@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA_NJ@Z
+// @address 0x1befc0 ?allocate@c_cache_file_tag_resource_runtime_listener_storage@@UAAPAXIPBD@Z
+// @address 0x233de8 ?deallocate@c_cache_file_tag_resource_runtime_listener_storage@@UAAXPAX@Z
+// @address 0x1bf298 ?create@s_cache_file_tag_resource_page_state@@UAAPAUs_cache_file_tag_resource_reader@@_KJV?$c_basic_buffer@X@@@Z
+// @address 0x1bf2a8 cache_file_tag_resource_open_reader
+// @address 0x1c5448 cache_file_tag_resource_sort_insertion_by_key
+// @address 0x1c4500 cache_file_tag_resource_sort_by_offset
+// @address 0x1c5650 cache_file_tag_resource_sort_heap_by_key
+// @address 0x22cb20 cache_file_resource_get_datum_index
+// @address 0x22ccb0 cache_file_resource_get_page_offset
+// @address 0x22cdc0 cache_file_resource_get_element_by_index
+// @address 0x22ced0 cache_file_resource_get_element_by_datum
+// @address 0x1c3bf8 tag_resource_dispose_zone_data
 #include "cseries/cseries.h"
 #include <ppcintrinsics.h>
 #include <string.h>
@@ -541,7 +541,7 @@ c_basic_buffer<void> c_cache_file_tag_resource_runtime_manager::c_cache_file_tag
 {
     const s_cache_file_tag_resource_data *entry = get_entry(resource_handle);
     const c_basic_buffer<void> *buffer;
-    // match: 0x86410: only the selected buffer path is initialized.
+    // match: 0x96410: only the selected buffer path is initialized.
     c_basic_buffer<void> data(c_basic_buffer<void>::_uninitialized);
     if (page)
     {
@@ -557,7 +557,7 @@ c_basic_buffer<void> c_cache_file_tag_resource_runtime_manager::c_cache_file_tag
     return *buffer;
 }
 
-// @address 0x86628 ?get_pageable_offset@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAKJ@Z
+// @address 0x96628 ?get_pageable_offset@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAKJ@Z
 unsigned long c_cache_file_tag_resource_runtime_manager::c_cache_file_tag_resource_datum_handler::get_pageable_offset(long resource_handle)
 {
     if (any_pageable_data(resource_handle))
@@ -578,7 +578,7 @@ c_cache_file_tag_resource_runtime_manager::c_cache_file_tag_resource_datum_handl
         static_cast<const s_tag_resource_fixup_location *>(entry->fixups.elements), entry->fixups.count);
 }
 
-// @address 0x86878 ?get_optional_offset@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAKJ@Z
+// @address 0x96878 ?get_optional_offset@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAAKJ@Z
 unsigned long c_cache_file_tag_resource_runtime_manager::c_cache_file_tag_resource_datum_handler::get_optional_offset(long resource_handle)
 {
     if (any_optional_data(resource_handle))
@@ -660,7 +660,7 @@ bool c_cache_file_tag_resource_runtime_manager_storage::is_resource_unneeded(lon
         && bit_vector_test(m_active_resource_flags, DATUM_INDEX_TO_ABSOLUTE_INDEX(resource_handle));
 }
 
-// @address 0x1aefc8 ?allocate@c_tag_resource_page_range_allocator@@UAAXPAV?$c_basic_buffer@X@@K@Z
+// @address 0x1befa8 ?allocate@c_tag_resource_page_range_allocator@@UAAXPAV?$c_basic_buffer@X@@K@Z
 void c_tag_resource_page_range_allocator::allocate(c_basic_buffer<void> *buffer, unsigned long size)
 {
     resize(buffer, size, size, 0);
@@ -680,21 +680,21 @@ void *c_cache_file_tag_resource_runtime_listener_storage::allocate(unsigned int 
 }
 // <<< 0x1aefe0
 
-// @address 0x1af008 ?set_buffer@s_cache_file_tag_resource_memory_stream@@UAA_NV?$c_basic_buffer@X@@@Z
+// @address 0x1bf0b0 ?set_buffer@s_cache_file_tag_resource_memory_stream@@UAA_NV?$c_basic_buffer@X@@@Z
 bool s_cache_file_tag_resource_memory_stream::set_buffer(c_basic_buffer<void> buffer)
 {
     m_buffer = buffer;
     return true;
 }
 
-// @address 0x1af018 ?write@s_cache_file_tag_resource_memory_stream@@UAAHV?$c_basic_buffer@X@@PAV2@@Z
+// @address 0x1befe8 ?write@s_cache_file_tag_resource_memory_stream@@UAAHV?$c_basic_buffer@X@@PAV2@@Z
 int s_cache_file_tag_resource_memory_stream::write(c_basic_buffer<void> data, c_basic_buffer<void> *written)
 {
-    // match: 0x1af018: reading the size through a reference schedules its lwz from the homed argument before mr r28,r5
+    // match: 0x1befe8: reading the size through a reference schedules its lwz from the homed argument before mr r28,r5
     const c_basic_buffer<void> &source = data;
     unsigned long size = source.m_size;
     int result = false;
-    // match: 0x1af018: a named stream pointer orders the final position add as add r11,size,position
+    // match: 0x1befe8: a named stream pointer orders the final position add as add r11,size,position
     s_cache_file_tag_resource_memory_stream *stream = this;
     int &position = stream->m_position;
     if (position + size <= m_buffer.m_size) {
@@ -709,7 +709,7 @@ int s_cache_file_tag_resource_memory_stream::write(c_basic_buffer<void> data, c_
     return result;
 }
 
-// @address 0x1af0a0 ?is_at_end@s_cache_file_tag_resource_memory_stream@@UAAHPAV?$c_basic_buffer@X@@@Z
+// @address 0x1bf070 ?is_at_end@s_cache_file_tag_resource_memory_stream@@UAAHPAV?$c_basic_buffer@X@@@Z
 int s_cache_file_tag_resource_memory_stream::is_at_end(c_basic_buffer<void> *out)
 {
     if (out && (unsigned long)m_position == m_buffer.m_size)
@@ -724,7 +724,7 @@ STATIC_ASSERT_ABI32(sizeof(s_cache_file_tag_resource_cursor) == 0x18, runtime_cu
 STATIC_ASSERT_ABI32(offsetof(s_cache_file_tag_resource_cursor, m_buffer) == 8, runtime_cursor_buffer_offset);
 STATIC_ASSERT_ABI32(offsetof(s_cache_file_tag_resource_cursor, m_position) == 0x10, runtime_cursor_position_offset);
 
-// @address 0x1af1d0 ?is_at_end@s_cache_file_tag_resource_cursor@@UAAHPAV?$c_basic_buffer@X@@@Z
+// @address 0x1bf1b0 ?is_at_end@s_cache_file_tag_resource_cursor@@UAAHPAV?$c_basic_buffer@X@@@Z
 int s_cache_file_tag_resource_cursor::is_at_end(c_basic_buffer<void> *out)
 {
 
@@ -737,7 +737,7 @@ int s_cache_file_tag_resource_cursor::is_at_end(c_basic_buffer<void> *out)
 }
 
 
-// @address 0x1af210 ?initialize@s_cache_file_tag_resource_page_state@@QAAXPAVc_allocation_base@@V?$c_wrapped_array@$$CBUs_tag_persistent_identifier@@@@PAUs_cache_file_tag_resource_codec_resolver@@V?$c_wrapped_array@$$CBUs_cache_file_tag_resource_cursor_source_slot@@@@@Z
+// @address 0x1bf1f0 ?initialize@s_cache_file_tag_resource_page_state@@QAAXPAVc_allocation_base@@V?$c_wrapped_array@$$CBUs_tag_persistent_identifier@@@@PAUs_cache_file_tag_resource_codec_resolver@@V?$c_wrapped_array@$$CBUs_cache_file_tag_resource_cursor_source_slot@@@@@Z
 void s_cache_file_tag_resource_page_state::initialize(c_allocation_base *allocator,
     c_wrapped_array<const s_tag_persistent_identifier> block, s_cache_file_tag_resource_codec_resolver *resolver,
     c_wrapped_array<const s_cache_file_tag_resource_cursor_source_slot> source)
@@ -753,7 +753,7 @@ void s_cache_file_tag_resource_page_state::initialize(c_allocation_base *allocat
     this->buffer = buffer;
 }
 
-// @address 0x1af3b0 ?release@s_cache_file_tag_resource_page_state@@UAAX_KJPAVc_sound_cache_hash_source@@@Z
+// @address 0x1bf390 ?release@s_cache_file_tag_resource_page_state@@UAAX_KJPAVc_sound_cache_hash_source@@@Z
 void s_cache_file_tag_resource_page_state::release(unsigned long long position, long index, c_sound_cache_hash_source *source)
 {
     if (index == -1)
@@ -769,25 +769,25 @@ void s_cache_file_tag_resource_page_state::release(unsigned long long position, 
     cursor.object = 0;
 }
 
-// @address 0x1afa20 ?set_mode@s_cache_file_tag_resource_slots@@UAAXJPAUs_game_state_buffer_description@@@Z
+// @address 0x1bfa00 ?set_mode@s_cache_file_tag_resource_slots@@UAAXJPAUs_game_state_buffer_description@@@Z
 void s_cache_file_tag_resource_slots::set_mode(long mode, s_game_state_buffer_description *descriptions)
 {
     m_reclaim_expired = true;
 }
 
-// @address 0x1afa30 ?reset@s_cache_file_tag_resource_slots@@UAAXXZ
+// @address 0x1bfa10 ?reset@s_cache_file_tag_resource_slots@@UAAXXZ
 void s_cache_file_tag_resource_slots::reset()
 {
     m_reclaim_expired = false;
 }
 
-// @address 0x1afa40 ?game_state_proc_handler_allocate@s_cache_file_tag_resource_slots@@UAAPAXJJJPAUc_game_state_proc_listener@@@Z
+// @address 0x1bfa20 ?game_state_proc_handler_allocate@s_cache_file_tag_resource_slots@@UAAPAXJJJPAUc_game_state_proc_listener@@@Z
 void *s_cache_file_tag_resource_slots::game_state_proc_handler_allocate(long slot_index, long load_mode, long token, c_game_state_proc_listener *listener)
 {
     return try_and_get(slot_index, load_mode, token, listener);
 }
 
-// @address 0x1afa48 ?game_state_proc_handler_release@s_cache_file_tag_resource_slots@@UAAXJPAX@Z
+// @address 0x1bfa28 ?game_state_proc_handler_release@s_cache_file_tag_resource_slots@@UAAXJPAX@Z
 void s_cache_file_tag_resource_slots::game_state_proc_handler_release(long slot_index, void *resource)
 {
     request_data.requests[slot_index].owner = NULL;
@@ -810,7 +810,7 @@ static __forceinline void cache_file_tag_resource_runtime_bit_vector_clear(unsig
 {
     vector[bit >> 5] &= ~(1 << (bit & 31));
 }
-// @address 0x1afa68 ?try_and_get@s_cache_file_tag_resource_slots@@QAAPAXHHHPAUc_game_state_proc_listener@@@Z
+// @address 0x1bfa48 ?try_and_get@s_cache_file_tag_resource_slots@@QAAPAXHHHPAUc_game_state_proc_listener@@@Z
 void *s_cache_file_tag_resource_slots::try_and_get(int slot_index, int load_mode, int token, c_game_state_proc_listener *listener)
 {
     void *result = NULL;
@@ -833,7 +833,7 @@ void *s_cache_file_tag_resource_slots::try_and_get(int slot_index, int load_mode
     return result;
 }
 
-// @address 0x1afb50 ?try_and_load@s_cache_file_tag_resource_slots@@QAAXH@Z
+// @address 0x1bfb30 ?try_and_load@s_cache_file_tag_resource_slots@@QAAXH@Z
 void s_cache_file_tag_resource_slots::try_and_load(int slot_index)
 {
     if (request_data.requests[slot_index].resource == NULL && request_data.requests[slot_index].valid != 0)
@@ -857,7 +857,7 @@ void s_cache_file_tag_resource_slots::try_and_load(int slot_index)
     }
 }
 
-// @address 0x1afda8 ?next_tracked_resource_handle@c_cache_file_tag_resource_setup_iterator@@UAA_NPAJ@Z
+// @address 0x1bfd88 ?next_tracked_resource_handle@c_cache_file_tag_resource_setup_iterator@@UAA_NPAJ@Z
 bool c_cache_file_tag_resource_setup_iterator::next_tracked_resource_handle(long *out)
 {
     bool found = false;
@@ -877,8 +877,8 @@ bool c_cache_file_tag_resource_setup_iterator::next_tracked_resource_handle(long
     return found;
 }
 
-// @address 0x333b0 g_d3d_texture_interop_vtable
-// @rdata 0x820333b0..0x820333e0
+// @address 0x339ac g_d3d_texture_interop_vtable
+// @rdata 0x820339ac..0x820339dc
 static const s_tag_resource_interop_type g_d3d_texture_interop_vtable = {
     { 0x64017671, 0x437a46f0, 0x9a33c422, 0x517096e3 },
     { 0x9568e346, 0xb6c04fbc, 0xbffd7092, 0xfa348987 },
@@ -886,8 +886,8 @@ static const s_tag_resource_interop_type g_d3d_texture_interop_vtable = {
 };
 // @rdata-end
 
-// @address 0x333e0 g_d3d_texture_interleaved_interop_vtable
-// @rdata 0x820333e0..0x82033410
+// @address 0x339dc g_d3d_texture_interleaved_interop_vtable
+// @rdata 0x820339dc..0x82033a0c
 static const s_tag_resource_interop_type g_d3d_texture_interleaved_interop_vtable = {
     { 0x90486d0a, 0x944a4941, 0x9fe79af0, 0x39e2e611 },
     { 0x90486d0a, 0x944a4941, 0x9fe79af0, 0x39e2e611 },
@@ -895,8 +895,8 @@ static const s_tag_resource_interop_type g_d3d_texture_interleaved_interop_vtabl
 };
 // @rdata-end
 
-// @address 0x33410 g_d3d_vertex_buffer_interop_vtable
-// @rdata 0x82033410..0x82033440
+// @address 0x33a0c g_d3d_vertex_buffer_interop_vtable
+// @rdata 0x82033a0c..0x82033a3c
 static const s_tag_resource_interop_type g_d3d_vertex_buffer_interop_vtable = {
     { 0x12721193, 0x798f4648, 0xb08e254d, 0xfb5907df },
     { 0x12721193, 0x798f4648, 0xb08e254d, 0xfb5907df },
@@ -904,8 +904,8 @@ static const s_tag_resource_interop_type g_d3d_vertex_buffer_interop_vtable = {
 };
 // @rdata-end
 
-// @address 0x33440 g_d3d_index_buffer_interop_vtable
-// @rdata 0x82033440..0x82033470
+// @address 0x33a3c g_d3d_index_buffer_interop_vtable
+// @rdata 0x82033a3c..0x82033a6c
 static const s_tag_resource_interop_type g_d3d_index_buffer_interop_vtable = {
     { 0x08380d7d, 0xf14d4112, 0x82ce3471, 0x1e43a770 },
     { 0x08380d7d, 0xf14d4112, 0x82ce3471, 0x1e43a770 },
@@ -913,7 +913,7 @@ static const s_tag_resource_interop_type g_d3d_index_buffer_interop_vtable = {
 };
 // @rdata-end
 
-// @address 0x746030 k_tag_resource_interop_types
+// @address 0x766068 k_tag_resource_interop_types
 extern "C" {
 const s_tag_resource_interop_type *k_tag_resource_interop_types[4] = {
     &g_d3d_vertex_buffer_interop_vtable,
@@ -923,7 +923,7 @@ const s_tag_resource_interop_type *k_tag_resource_interop_types[4] = {
 };
 }
 
-// @address 0x1b12e0 cache_file_tag_resource_accumulate_interop_types
+// @address 0x1c12c0 cache_file_tag_resource_accumulate_interop_types
 extern "C" bool cache_file_tag_resource_accumulate_interop_types(const s_cache_file_tag_resource_data *resource_data,
     s_cache_file_tag_interop_bulk_sizer *sizer,
     unsigned long *offset, unsigned long *size)
@@ -962,7 +962,7 @@ static __forceinline long cache_file_tag_resource_find_tag(const tag_header *def
     return result;
 }
 
-// @address 0x1b1b68 cache_file_tag_resource_get_play_list_strings
+// @address 0x1c1b48 cache_file_tag_resource_get_play_list_strings
 extern "C" c_typed_tag_block<s_cache_file_resource_shared_file> *cache_file_tag_resource_get_play_list_strings(
     c_cache_file_tag_resource_runtime_manager_storage *manager)
 {
@@ -978,7 +978,7 @@ extern "C" c_typed_tag_block<s_cache_file_resource_shared_file> *cache_file_tag_
     return &default_block->layout_table.shared_files;
 }
 
-// @address 0x1b1bf8 cache_file_tag_resource_get_play_list_keys
+// @address 0x1c1bd8 cache_file_tag_resource_get_play_list_keys
 extern "C" c_typed_tag_block<s_tag_persistent_identifier> *cache_file_tag_resource_get_play_list_keys(
     c_cache_file_tag_resource_runtime_manager_storage *manager)
 {
@@ -1030,7 +1030,7 @@ static __forceinline void cache_file_tag_resource_definition_set_pending(long *f
     *flags |= 1;
 }
 
-// @address 0x1b1e38 cache_file_tag_resource_definition_initialize
+// @address 0x1c1e18 cache_file_tag_resource_definition_initialize
 void cache_file_tag_resource_definition_initialize(
     s_cache_file_runtime_handle_set *set, long index, const char *path, const s_cache_file_resource_shared_file *shared_file, bool pending)
 {
@@ -1071,7 +1071,7 @@ void cache_file_tag_resource_definition_initialize(
     definition->tag_data = (s_cache_file_tag_resource_file_header *)game_state_xenon_try_and_get_data(path);
 }
 
-// @address 0x1b2290 cache_file_tag_resource_find_paged_entry
+// @address 0x1c2270 cache_file_tag_resource_find_paged_entry
 extern "C" int cache_file_tag_resource_find_paged_entry(c_cache_file_tag_resource_runtime_manager_storage *manager)
 {
     int result = -1;
@@ -1088,7 +1088,7 @@ extern "C" int cache_file_tag_resource_find_paged_entry(c_cache_file_tag_resourc
     return result;
 }
 
-// @address 0x1b22f8 cache_file_tag_resource_find_handle_by_path
+// @address 0x1c22d8 cache_file_tag_resource_find_handle_by_path
 extern "C" int cache_file_tag_resource_find_handle_by_path(c_cache_file_tag_resource_runtime_manager_storage *manager, const char *path)
 {
     int result = -1;
@@ -1114,7 +1114,7 @@ extern "C" int cache_file_tag_resource_find_handle_by_path(c_cache_file_tag_reso
     return result;
 }
 
-// @address 0x1b27c8 ?is_resource_unneeded@c_cache_file_tag_resource_runtime_manager_storage@@UBA_NJJ@Z
+// @address 0x1c27a8 ?is_resource_unneeded@c_cache_file_tag_resource_runtime_manager_storage@@UBA_NJJ@Z
 
 static __forceinline c_basic_buffer<void> cache_file_tag_resource_buffer_get_range(c_basic_buffer<void> buffer, unsigned long offset, unsigned long size)
 {
@@ -1142,7 +1142,7 @@ static __forceinline void cache_file_tag_resource_slots_release_last(s_cache_fil
     }
 }
 
-// @address 0x1b2e68 ?allocate@c_cache_file_tag_resource_runtime_manager_storage@@UAAPAXK@Z
+// @address 0x1c2e48 ?allocate@c_cache_file_tag_resource_runtime_manager_storage@@UAAPAXK@Z
 void * c_cache_file_tag_resource_runtime_manager_storage::allocate(unsigned long size)
 {
     void *result = allocate_lruv(size);
@@ -1157,7 +1157,7 @@ void * c_cache_file_tag_resource_runtime_manager_storage::allocate(unsigned long
     return result;
 }
 
-// @address 0x1b2f18 ?advance_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXHJ@Z
+// @address 0x1c2ef8 ?advance_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXHJ@Z
 void c_cache_file_tag_resource_runtime_manager_storage::advance_window(int unused, long size)
 {
     c_basic_buffer<void> &window = m_window;
@@ -1165,7 +1165,7 @@ void c_cache_file_tag_resource_runtime_manager_storage::advance_window(int unuse
     window.m_size -= size;
 }
 
-// @address 0x1b3368 cache_file_tag_resource_get_slot_definition
+// @address 0x1c3340 cache_file_tag_resource_get_slot_definition
 extern "C" s_cache_file_runtime_definition *cache_file_tag_resource_get_slot_definition(
     c_cache_file_tag_resource_runtime_manager_storage *manager, long slot)
 {
@@ -1182,7 +1182,7 @@ extern "C" s_cache_file_runtime_definition *cache_file_tag_resource_get_slot_def
     return datum_get<s_cache_file_runtime_definition>(cache_file_tag_resource_definitions(manager), handle);
 }
 
-// @address 0x1b23d0 cache_file_tag_resource_reset_handle_set
+// @address 0x1c23b0 cache_file_tag_resource_reset_handle_set
 extern "C" void cache_file_tag_resource_reset_handle_set(c_cache_file_tag_resource_runtime_manager_storage *manager)
 {
     s_data_array **definitions = &cache_file_tag_resource_definitions(manager);
@@ -1203,7 +1203,7 @@ extern "C" void cache_file_tag_resource_reset_handle_set(c_cache_file_tag_resour
     manager->m_zone_names.reset();
 }
 
-// @address 0x1b33c0 ?is_streamed@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA_NJ@Z
+// @address 0x1c3398 ?is_streamed@c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@UAA_NJ@Z
 bool c_cache_file_tag_resource_runtime_manager::c_cache_file_tag_resource_datum_handler::is_streamed(long resource_handle)
 {
     const s_cache_file_resource_gestalt *gestalt = (const s_cache_file_resource_gestalt *)m_header->instances[(short)m_resource_gestalt_index].definition;
@@ -1213,7 +1213,7 @@ bool c_cache_file_tag_resource_runtime_manager::c_cache_file_tag_resource_datum_
         && !m_streaming;
 }
 
-// @address 0x1b4220 tag_resources_lock_render_access
+// @address 0x1c4200 tag_resources_lock_render_access
 extern "C" void tag_resources_lock_render_access(void)
 {
     c_cache_file_tag_resource_runtime_manager *storage = g_geometry_globals.manager;
@@ -1241,7 +1241,7 @@ bool scenario_active_zone_is_tag_available(long index)
         && bit_vector_test(g_geometry_globals.manager->m_active_tag_flags, DATUM_INDEX_TO_ABSOLUTE_INDEX(index));
 }
 
-// @address 0x1b4360 ?dispose@s_cache_file_tag_resource_buffer@@QAAXXZ
+// @address 0x1c4340 ?dispose@s_cache_file_tag_resource_buffer@@QAAXXZ
 void s_cache_file_tag_resource_buffer::dispose()
 {
     if (m_allocated) {
@@ -1252,7 +1252,7 @@ void s_cache_file_tag_resource_buffer::dispose()
     }
 }
 
-// @address 0x1b43c8 cache_file_tag_resource_runtime_dispose
+// @address 0x1c43a8 cache_file_tag_resource_runtime_dispose
 // shell_dispose passes &g_geometry_globals; the body works on the global itself.
 extern "C" int cache_file_tag_resource_runtime_dispose(s_geometry_globals *globals)
 {
@@ -1270,8 +1270,8 @@ extern "C" int cache_file_tag_resource_runtime_dispose(s_geometry_globals *globa
     return result;
 }
 
-// @address 0x3bbc8 ??_7s_cache_file_tag_resource_cursor@@6B@
-// @address 0x1af008 ?set_buffer@s_cache_file_tag_resource_cursor@@UAA_NV?$c_basic_buffer@X@@@Z
+// @address 0x3c1d4 ??_7s_cache_file_tag_resource_cursor@@6B@
+// @address 0x1bf0b0 ?set_buffer@s_cache_file_tag_resource_cursor@@UAA_NV?$c_basic_buffer@X@@@Z
 
 extern "C" inline s_cache_file_tag_resource_cursor *cache_file_tag_resource_cursor_new(
     s_cache_file_tag_resource_cursor_storage *storage, const s_cache_file_tag_resource_cursor_source *source)
@@ -1286,7 +1286,7 @@ static __forceinline c_basic_buffer<void> cache_file_tag_resource_buffer_range(c
     c_basic_buffer<void> result(c_basic_buffer<void>::_uninitialized);
     result.m_address = buffer.get_range(offset, size);
     result.m_size = size;
-    // match: 0x1af0e0: the explicit return copy keeps the pre-RA moves and register priorities.
+    // match: 0x1bf0c0: the explicit return copy keeps the pre-RA moves and register priorities.
     return c_basic_buffer<void>(result);
 }
 
@@ -1327,7 +1327,7 @@ bool s_cache_file_tag_resource_cursor::write(c_basic_buffer<void> data, c_basic_
 // other slot asks that slot's source
 // (the cursor is built by its out-of-line constructor)
 
-// @address 0x3bbbc ??_7s_cache_file_tag_resource_memory_stream@@6B@
+// @address 0x3c1c8 ??_7s_cache_file_tag_resource_memory_stream@@6B@
 
 extern "C" s_cache_file_tag_resource_reader *cache_file_tag_resource_open_reader(
     s_cache_file_tag_resource_page_state *state, long slot, c_basic_buffer<void> buffer)
@@ -1389,8 +1389,8 @@ static __forceinline void cache_file_tag_resource_push_heap(s_cache_file_tag_res
     }
     first[hole] = value;
 }
-// @address 0x1b58c8 cache_file_tag_resource_sort_adjust_heap
-// match: 0x1b4520: inline lets cl expand this into the make_heap loop of cache_file_tag_resource_sort_by_offset; plain, its frame drops to __savegprlr_29
+// @address 0x1c58a8 cache_file_tag_resource_sort_adjust_heap
+// match: 0x1c4500: inline lets cl expand this into the make_heap loop of cache_file_tag_resource_sort_by_offset; plain, its frame drops to __savegprlr_29
 #if defined(_XBOX) && !defined(__clang__)
 extern "C" inline
 #else
@@ -1415,8 +1415,8 @@ void cache_file_tag_resource_sort_adjust_heap(s_cache_file_tag_resource_relocati
     cache_file_tag_resource_push_heap(first, hole, top, value, predicate);
 }
 
-// @address 0x1b5c60 cache_file_tag_resource_sort_adjust_heap_by_key
-// match: 0x1b5670: inline lets cl expand this into cache_file_tag_resource_sort_heap_by_key; plain, the call stays and its frame and registers move
+// @address 0x1c5c40 cache_file_tag_resource_sort_adjust_heap_by_key
+// match: 0x1c5650: inline lets cl expand this into cache_file_tag_resource_sort_heap_by_key; plain, the call stays and its frame and registers move
 #if defined(_XBOX) && !defined(__clang__)
 extern "C" inline
 #else
@@ -1440,7 +1440,7 @@ void cache_file_tag_resource_sort_adjust_heap_by_key(s_cache_file_tag_resource_r
     cache_file_tag_resource_sort_push_heap_by_key(first, hole, top, value, predicate);
 }
 
-// @address 0x1b5d80 cache_file_tag_resource_sort_rotate
+// @address 0x1c5d60 cache_file_tag_resource_sort_rotate
 extern "C" inline void cache_file_tag_resource_sort_rotate(s_cache_file_tag_resource_relocation *first, s_cache_file_tag_resource_relocation *mid,
     s_cache_file_tag_resource_relocation *last, long *distance_type, s_cache_file_tag_resource_relocation *value_type)
 {
@@ -1637,7 +1637,7 @@ extern "C" void cache_file_tag_resource_sort_heap_by_key(s_cache_file_tag_resour
 }
 // <<< 0x1b5670
 
-// @address 0x1b5ef8 cache_file_tag_resource_sort_push_heap_by_key
+// @address 0x1c5ed8 cache_file_tag_resource_sort_push_heap_by_key
 extern "C" void cache_file_tag_resource_sort_push_heap_by_key(s_cache_file_tag_resource_relocation *first, long hole, long top,
     s_cache_file_tag_resource_relocation value, s_cache_file_tag_resource_sort_key_predicate predicate)
 {
@@ -1650,7 +1650,7 @@ extern "C" void cache_file_tag_resource_sort_push_heap_by_key(s_cache_file_tag_r
     first[hole] = value;
 }
 
-// @address 0x21ae60 cache_file_tag_resource_find_ready_slot
+// @address 0x22b9a8 cache_file_tag_resource_find_ready_slot
 extern "C" long cache_file_tag_resource_find_ready_slot(const s_cache_file_bulk_reader_slot_set *set)
 {
     long result = -1;
@@ -1716,7 +1716,7 @@ unsigned char s_cache_file_resource_fixed_array::find_direct(
 }
 
 unsigned char s_cache_file_resource_fixed_array::find_with_offset(
-    // match: 0x21bb78: without __restrict the found branches reorder li r3,1, the lwz of *result and the *alternate stb
+    // match: 0x22c6c0: without __restrict the found branches reorder li r3,1, the lwz of *result and the *alternate stb
     long index, unsigned long offset, long unused, unsigned char *__restrict alternate, unsigned long *__restrict result)
 {
     bool success = false;
@@ -1849,7 +1849,7 @@ static __forceinline s_cache_file_tag_resource_relocation *cache_file_tag_resour
     return first;
 }
 
-// @address 0x1af5e0 cache_file_tag_resource_try_and_get_relocation
+// @address 0x1bf5c0 cache_file_tag_resource_try_and_get_relocation
 extern "C" bool cache_file_tag_resource_try_and_get_relocation(s_cache_file_tag_resource_relocation_list *list,
     const s_cache_file_runtime_definition *file, const s_cache_file_tag_resource_element *page, c_basic_buffer<void> *buffer)
 {
@@ -1872,7 +1872,7 @@ extern "C" bool cache_file_tag_resource_try_and_get_relocation(s_cache_file_tag_
     return result;
 }
 
-// @address 0x1af798 cache_file_tag_resource_add_relocation
+// @address 0x1bf778 cache_file_tag_resource_add_relocation
 extern "C" void cache_file_tag_resource_add_relocation(s_cache_file_tag_resource_relocation_list *list,
     const s_cache_file_runtime_definition *file, const s_cache_file_tag_resource_element *page, c_basic_buffer<void> buffer)
 {
@@ -1934,7 +1934,7 @@ static __forceinline void cache_file_tag_resource_copy(void *destination, const 
     memcpy(destination, source.m_address, source.m_size);
 }
 
-// @address 0x1af880 cache_file_tag_resource_update_relocation_window
+// @address 0x1bf860 cache_file_tag_resource_update_relocation_window
 extern "C" void cache_file_tag_resource_update_relocation_window(
     s_cache_file_tag_resource_relocation_list *list, c_basic_buffer<void> old_buffer, c_basic_buffer<void> buffer)
 {
@@ -1972,54 +1972,54 @@ extern "C" void cache_file_tag_resource_update_relocation_window(
 // <<< 0x1b0230
 
 // @address 0xcc8 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_tag_resource_runtime_listener@@@
-// @address 0x3bb80 ??_7c_tag_resource_runtime_active_set@@6B@
-// @address 0x3bc00 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_tag_resource_runtime_active_set@@@
-// @address 0x42d380 ?any_resources_active@c_cache_file_tag_resource_runtime_manager_storage@@UBA_NXZ
-// @address 0x42d298 ?is_resource_deferred@c_cache_file_tag_resource_runtime_manager_storage@@UBA_NJJ@Z
-// @address 0x3bb90 ??_7c_tag_resource_paging_page_filter@@6B@
-// @address 0x3bc10 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_tag_resource_paging_page_filter@@@
-// @address 0x1b2838 ?page_is_necessary@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NJ@Z
-// @address 0x3bb94 ??_7c_tag_resource_page_range_allocator@@6B@
-// @address 0x42d298 ?set_window@c_tag_resource_page_range_allocator@@UAA_NV?$c_basic_buffer@X@@PAV2@@Z
-// @address 0x5bec98 ?get_window@c_tag_resource_page_range_allocator@@UAAXPAUs_cache_file_tag_resource_window@@@Z
-// @address 0x5bec98 ?set_locked_window@c_tag_resource_page_range_allocator@@UAAXV?$c_basic_buffer@X@@@Z
-// @address 0x5bec98 ?lock_window@c_tag_resource_page_range_allocator@@UAAXXZ
-// @address 0x3bc14 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_tag_resource_page_range_allocator@@@
-// @address 0x1b2ab0 ?resize@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NPAV?$c_basic_buffer@X@@KKJ@Z
-// @address 0x1b2c60 ?get_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXPAUs_cache_file_tag_resource_window@@@Z
-// @address 0x1b2d00 ?reset_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXPAUs_cache_file_tag_resource_window@@@Z
-// @address 0x1b2cc8 ?set_locked_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXV?$c_basic_buffer@X@@@Z
-// @address 0x1b2ce8 ?lock_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXXZ
-// @address 0x3bb80 ??_7c_tag_resource_cache_file_reader@@6B@
+// @address 0x3c180 ??_7c_tag_resource_runtime_active_set@@6B@
+// @address 0x3c200 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_tag_resource_runtime_active_set@@@
+// @address 0x55a910 ?any_resources_active@c_cache_file_tag_resource_runtime_manager_storage@@UBA_NXZ
+// @address 0x1c3400 ?is_resource_deferred@c_cache_file_tag_resource_runtime_manager_storage@@UBA_NJJ@Z
+// @address 0x3c190 ??_7c_tag_resource_paging_page_filter@@6B@
+// @address 0x3c210 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_tag_resource_paging_page_filter@@@
+// @address 0x1c2818 ?page_is_necessary@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NJ@Z
+// @address 0x3c194 ??_7c_tag_resource_page_range_allocator@@6B@
+// @address 0x1c3400 ?set_window@c_tag_resource_page_range_allocator@@UAA_NV?$c_basic_buffer@X@@PAV2@@Z
+// @address 0x233de8 ?get_window@c_tag_resource_page_range_allocator@@UAAXPAUs_cache_file_tag_resource_window@@@Z
+// @address 0x233de8 ?set_locked_window@c_tag_resource_page_range_allocator@@UAAXV?$c_basic_buffer@X@@@Z
+// @address 0x233de8 ?lock_window@c_tag_resource_page_range_allocator@@UAAXXZ
+// @address 0x3c214 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_tag_resource_page_range_allocator@@@
+// @address 0x1c2a90 ?resize@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NPAV?$c_basic_buffer@X@@KKJ@Z
+// @address 0x1c2c40 ?get_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXPAUs_cache_file_tag_resource_window@@@Z
+// @address 0x1c2ce0 ?reset_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXPAUs_cache_file_tag_resource_window@@@Z
+// @address 0x1c2ca8 ?set_locked_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXV?$c_basic_buffer@X@@@Z
+// @address 0x1c2cc8 ?lock_window@c_cache_file_tag_resource_runtime_manager_storage@@UAAXXZ
+// @address 0x3c180 ??_7c_tag_resource_cache_file_reader@@6B@
 // @address 0xdec ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_tag_resource_cache_file_reader@@@
-// @address 0x1b2f40 ?update_io_state@c_cache_file_tag_resource_runtime_manager_storage@@UAAXXZ
-// @address 0x1b2f48 ?wait_for_io@c_cache_file_tag_resource_runtime_manager_storage@@UAAXXZ
-// @address 0x1b2f50 ?request_data@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NPAVc_indirect_cache_file_bulk_read_iterator@@@Z
-// @address 0x1b2fc8 ?request_data_async@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NPBUs_indirect_cache_file_read_request@@PAVc_synchronized_long@@PAVc_asynchronous_io_marker@@@Z
-// @address 0x3bb90 ??_7c_indirect_cache_file_location_atlas@@6B@
+// @address 0x1c2f20 ?update_io_state@c_cache_file_tag_resource_runtime_manager_storage@@UAAXXZ
+// @address 0x200af8 ?wait_for_io@c_cache_file_tag_resource_runtime_manager_storage@@UAAXXZ
+// @address 0x1c2f28 ?request_data@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NPAVc_indirect_cache_file_bulk_read_iterator@@@Z
+// @address 0x1c2fa0 ?request_data_async@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NPBUs_indirect_cache_file_read_request@@PAVc_synchronized_long@@PAVc_asynchronous_io_marker@@@Z
+// @address 0x3c190 ??_7c_indirect_cache_file_location_atlas@@6B@
 // @address 0x998 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_indirect_cache_file_location_atlas@@@
-// @address 0x1019e0 ?get_location@c_cache_file_tag_resource_runtime_manager_storage@@UAA_N_KPAUs_indirect_cache_file_location@@@Z
-// @address 0x3bbdc ??_7c_physical_memory_contiguous_region_listener@@6B@
-// @address 0x3bc30 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_physical_memory_contiguous_region_listener@@@
-// @address 0x5bec98 ?initialize_resize_buffer@c_cache_file_tag_resource_runtime_manager_storage@@UAAXV?$c_basic_buffer@X@@@Z
-// @address 0x1b03a0 ?resize_no_fail@c_cache_file_tag_resource_runtime_manager_storage@@UAAXV?$c_basic_buffer@X@@0@Z
-// @address 0x5bec98 ?dispose_resize_buffer@c_cache_file_tag_resource_runtime_manager_storage@@UAAXV?$c_basic_buffer@X@@@Z
-// @address 0x3bb90 ??_7s_cache_file_tag_resource_graph_interface@@6B@
-// @address 0x3bc3c ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bs_cache_file_tag_resource_graph_interface@@@
-// @address 0x3bbdc ??_7c_cache_file_tag_resource_window_allocator@@6B@
-// @address 0x3bc40 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_cache_file_tag_resource_window_allocator@@@
-// @address 0x3bb80 ??_7c_game_state_proc_handler@@6B@
+// @address 0x1118a8 ?get_location@c_cache_file_tag_resource_runtime_manager_storage@@UAA_N_KPAUs_indirect_cache_file_location@@@Z
+// @address 0x3c1b4 ??_7c_physical_memory_contiguous_region_listener@@6B@
+// @address 0x3c230 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_physical_memory_contiguous_region_listener@@@
+// @address 0x233de8 ?initialize_resize_buffer@c_cache_file_tag_resource_runtime_manager_storage@@UAAXV?$c_basic_buffer@X@@@Z
+// @address 0x1c0380 ?resize_no_fail@c_cache_file_tag_resource_runtime_manager_storage@@UAAXV?$c_basic_buffer@X@@0@Z
+// @address 0x233de8 ?dispose_resize_buffer@c_cache_file_tag_resource_runtime_manager_storage@@UAAXV?$c_basic_buffer@X@@@Z
+// @address 0x3c190 ??_7s_cache_file_tag_resource_graph_interface@@6B@
+// @address 0x3c23c ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bs_cache_file_tag_resource_graph_interface@@@
+// @address 0x3c1b4 ??_7c_cache_file_tag_resource_window_allocator@@6B@
+// @address 0x3c240 ??_7c_cache_file_tag_resource_runtime_manager_storage@@6Bc_cache_file_tag_resource_window_allocator@@@
+// @address 0x3c180 ??_7c_game_state_proc_handler@@6B@
 
 
-// @address 0x1b88 ??_7c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@6B@
+// @address 0x1b78 ??_7c_cache_file_tag_resource_datum_handler@c_cache_file_tag_resource_runtime_manager@@6B@
 
-// @address 0x111c ??_7c_cache_file_tag_resource_runtime_window_allocator_storage@@6B@
+// @address 0x110c ??_7c_cache_file_tag_resource_runtime_window_allocator_storage@@6B@
 
-// @address 0x3bbb4 ??_7c_cache_file_tag_resource_runtime_listener_storage@@6B@
+// @address 0x3c1c0 ??_7c_cache_file_tag_resource_runtime_listener_storage@@6B@
 
-// @address 0x3bbd4 ??_7s_cache_file_tag_resource_page_state@@6B@
+// @address 0x3c1e0 ??_7s_cache_file_tag_resource_page_state@@6B@
 
-// @address 0x3bbe8 ??_7s_cache_file_tag_resource_slots@@6B@
+// @address 0x3c1e8 ??_7s_cache_file_tag_resource_slots@@6B@
 
 STATIC_ASSERT_ABI32(offsetof(c_cache_file_tag_resource_runtime_thread_access_storage, m_access_cache_storage) == 0x24, runtime_thread_access_storage_offset);
 STATIC_ASSERT_ABI32(offsetof(c_cache_file_tag_resource_runtime_thread_access_storage, m_views) == 0x48, runtime_thread_access_view_offset);
@@ -2053,7 +2053,7 @@ STATIC_ASSERT_ABI32(offsetof(c_cache_file_tag_resource_runtime_manager_storage, 
 STATIC_ASSERT_ABI32(offsetof(c_cache_file_tag_resource_runtime_manager_storage, m_element_set) == 0x2b0f4, runtime_elements_offset);
 STATIC_ASSERT_ABI32(offsetof(c_cache_file_tag_resource_runtime_manager_storage, m_zone_names) == 0x50, runtime_slot_state_offset);
 
-// @address 0x1b3e10 cache_file_tag_resource_compute_required_flags
+// @address 0x1c3df0 cache_file_tag_resource_compute_required_flags
 extern "C" void cache_file_tag_resource_compute_required_flags(c_cache_file_tag_resource_runtime_manager *runtime, void *buffer, void *buffer2)
 {
     s_cache_file_bit_vector_target target;
@@ -2072,7 +2072,7 @@ extern "C" void cache_file_tag_resource_compute_required_flags(c_cache_file_tag_
     }
 }
 
-// @address 0x1b3f00 cache_file_tag_resource_compute_zone_flags
+// @address 0x1c3ee0 cache_file_tag_resource_compute_zone_flags
 extern "C" void cache_file_tag_resource_compute_zone_flags(c_cache_file_tag_resource_runtime_manager *runtime, void *buffer)
 {
     s_cache_file_bit_vector_target target;
@@ -2104,7 +2104,7 @@ static __forceinline void cache_file_tag_resource_runtime_scratch_initialize(
         memset(scratch->bits1, 0, sizeof(unsigned long) * 625);
 }
 
-// @address 0x1b4130 cache_file_tag_resource_compute_scenario_flags
+// @address 0x1c4110 cache_file_tag_resource_compute_scenario_flags
 extern "C" void cache_file_tag_resource_compute_scenario_flags(c_cache_file_tag_resource_runtime_manager_storage *runtime, unsigned long mask0,
     unsigned long mask1, unsigned long mask2, unsigned long mask3, void *buffer2)
 {
@@ -2121,7 +2121,7 @@ extern "C" void cache_file_tag_resource_compute_scenario_flags(c_cache_file_tag_
     cache_file_tag_resource_update_all_bits(&target, &block->always);
 }
 
-// @address 0x1b13d8 ?get_buffer@s_cache_file_tag_resource_page_reader@@UBA?AV?$c_basic_buffer@X@@XZ
+// @address 0x1c13b8 ?get_buffer@s_cache_file_tag_resource_page_reader@@UBA?AV?$c_basic_buffer@X@@XZ
 c_basic_buffer<void> s_cache_file_tag_resource_page_reader::get_buffer() const
 {
     return m_manager->m_relocations.window;
@@ -2131,7 +2131,7 @@ STATIC_ASSERT_ABI32(offsetof(c_cache_file_tag_resource_runtime_manager_storage, 
 STATIC_ASSERT_ABI32(offsetof(c_cache_file_tag_resource_runtime_manager_storage, m_active_resource_flags) == 0x29294, runtime_active_flags_offset);
 STATIC_ASSERT_ABI32(offsetof(c_cache_file_tag_resource_runtime_manager_storage, m_active_tag_flags) == 0x2a294, runtime_active_tag_flags_offset);
 STATIC_ASSERT_ABI32(offsetof(c_cache_file_tag_resource_runtime_manager_storage, m_locked) == 0x8b61d, runtime_locked_offset);
-// @address 0x1aff08 ??0c_cache_file_tag_resource_runtime_manager_storage@@QAA@XZ
+// @address 0x1bfee8 ??0c_cache_file_tag_resource_runtime_manager_storage@@QAA@XZ
 c_cache_file_tag_resource_runtime_manager_storage::c_cache_file_tag_resource_runtime_manager_storage() :
     m_listener_link(&m_listener_storage),
     m_requested_buffer(), m_result_buffer(),
@@ -2167,7 +2167,7 @@ static __forceinline void cache_file_tag_resource_cursor_reset(s_cache_file_tag_
     cursor->m_name.clear();
 }
 
-// @address 0x1b0400 cache_file_tag_resource_runtime_initialize
+// @address 0x1c03e0 cache_file_tag_resource_runtime_initialize
 extern "C" void cache_file_tag_resource_runtime_initialize(c_cache_file_tag_resource_runtime_manager_storage *storage, c_allocation_base *allocator)
 {
     storage->m_streaming_enabled = CACHE_FILES_ENABLED && !g_utility_drive_mounted;
@@ -2194,9 +2194,9 @@ static __forceinline bool cache_file_tag_resource_active_state_second_differs(
     return a->flags != b->flags || a->mask14 != b->mask14 || a->mask18 != b->mask18 || a->mask1c != b->mask1c;
 }
 
-// @address 0x1b3d08 cache_file_tag_resource_set_active_state
+// @address 0x1c3ce8 cache_file_tag_resource_set_active_state
 extern "C" void cache_file_tag_resource_set_active_state(c_cache_file_tag_resource_runtime_manager_storage *manager, long, long,
-    // match: 0x1b3d08: without __restrict the lbz pair of the inlined active-state byte compare swaps r8/r9
+    // match: 0x1c3ce8: without __restrict the lbz pair of the inlined active-state byte compare swaps r8/r9
     const s_cache_file_tag_resource_active_state *__restrict state)
 {
     if (manager->m_locked)
@@ -2207,7 +2207,7 @@ extern "C" void cache_file_tag_resource_set_active_state(c_cache_file_tag_resour
     manager->m_zone_state.m_active_state = *state;
 }
 
-// @address 0x1b6ef0 cache_file_tag_resource_reset_active_state
+// @address 0x1c6ec8 cache_file_tag_resource_reset_active_state
 extern "C" void cache_file_tag_resource_reset_active_state(void)
 {
     s_cache_file_tag_resource_active_state state;
@@ -2246,7 +2246,7 @@ static __forceinline bool cache_file_tag_resource_file_key_list_find(const c_typ
     return found;
 }
 
-// @address 0x21bcd0 cache_file_tag_resource_page_table_initialize
+// @address 0x22c818 cache_file_tag_resource_page_table_initialize
 extern "C" void cache_file_tag_resource_page_table_initialize(s_data_array **table,
     const s_cache_file_tag_resource_file_header *header, const c_typed_tag_block<s_tag_persistent_identifier> *keys, long owner, long base_index)
 {
@@ -2301,7 +2301,7 @@ extern "C" void cache_file_tag_resource_page_table_initialize(s_data_array **tab
 static __forceinline long cache_file_resource_fixed_array_datum_index(const s_cache_file_resource_element_set *set, long index)
 {
     const s_cache_file_resource_fixed_array *array = set->first;
-    // match: 0x21bfd8: without it an index == -1 early-out (li r3,-1) appears and the array->elements subtraction drops
+    // match: 0x22cb20: without it an index == -1 early-out (li r3,-1) appears and the array->elements subtraction drops
     __assume(index >= 0 && index < array->count);
     if (index == -1)
         return -1;
@@ -2471,7 +2471,7 @@ extern "C" long cache_file_resource_get_first_handle_datum(const s_cache_file_re
     return (((element - reinterpret_cast<const char *>(array->elements)) / long(sizeof(s_cache_file_tag_resource_element))) << 16) | first;
 }
 
-// @address 0x21c6e8 cache_file_tag_resource_cache_initialize
+// @address 0x22d230 cache_file_tag_resource_cache_initialize
 void cache_file_tag_resource_cache_initialize(s_cache_file_tag_resource_runtime_cache_storage *storage)
 {
     c_tag_resource_cache_new *cache = &storage->m_cache;
@@ -2505,7 +2505,7 @@ void cache_file_tag_resource_cache_initialize(s_cache_file_tag_resource_runtime_
     access->m_resource_thread_access_lock = NULL;
 }
 
-// @address 0x88570 cache_file_tag_resource_requests_try_and_load
+// @address 0x98570 cache_file_tag_resource_requests_try_and_load
 extern "C" void cache_file_tag_resource_requests_try_and_load(s_cache_file_tag_resource_slots *slots, int request_index)
 {
     if (slots->request_data.requests[request_index].resource == NULL && slots->request_data.requests[request_index].valid != 0)
@@ -2529,7 +2529,7 @@ extern "C" void cache_file_tag_resource_requests_try_and_load(s_cache_file_tag_r
     }
 }
 
-// @address 0x88b10 ?tag_resources_lock_game@@YAJXZ
+// @address 0x98b10 ?tag_resources_lock_game@@YAJXZ
 long tag_resources_lock_game(void)
 {
     int result = 0;
@@ -2554,7 +2554,7 @@ long tag_resources_lock_game(void)
     return result;
 }
 
-// @address 0x88bd8 tag_resource_cache_thread_lock_lock_freeish_acquire
+// @address 0x98bd8 tag_resource_cache_thread_lock_lock_freeish_acquire
 extern "C" c_tag_resource_cache_file_access_cache *tag_resource_cache_thread_lock_lock_freeish_acquire(c_tag_resource_cache_thread_lock_lock_freeish *lock)
 {
     c_tag_resource_cache_file_access_cache *result = 0;
@@ -2570,7 +2570,7 @@ extern "C" c_tag_resource_cache_file_access_cache *tag_resource_cache_thread_loc
     return result;
 }
 
-// @address 0x88d50 ?tag_resources_unlock_game@@YAXAAJ@Z
+// @address 0x98d50 ?tag_resources_unlock_game@@YAXAAJ@Z
 void tag_resources_unlock_game(long & _sym_p0)
 {
     if (*((int *)&_sym_p0) == 1) {
@@ -2585,7 +2585,7 @@ void tag_resources_unlock_game(long & _sym_p0)
     }
 }
 
-// @address 0x101958 ?get_page_position@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAA_JJ@Z
+// @address 0x111820 ?get_page_position@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAA_JJ@Z
 __int64 c_cache_file_tag_resource_runtime_window_allocator_storage::get_page_position(long handle)
 {
     return handle;
@@ -2597,7 +2597,7 @@ static __forceinline void cache_file_tag_resource_bit_vector_or(long count, unsi
         dst[i] |= src[i];
 }
 
-// @address 0x220088 cache_file_tag_resource_update_bit_vector
+// @address 0x230bd0 cache_file_tag_resource_update_bit_vector
 extern "C" void cache_file_tag_resource_update_bit_vector(s_cache_file_bit_vector_target *target, const s_cache_file_zone_manifest *sources)
 {
     if (target->bits0)
@@ -2610,7 +2610,7 @@ extern "C" void cache_file_tag_resource_update_bit_vector(s_cache_file_bit_vecto
         cache_file_tag_resource_bit_vector_or(target->count1, target->bits1, (const unsigned long *)sources->active_resource_owners.address);
 }
 
-// @address 0x21ff58 cache_file_tag_resource_bit_vector_target_initialize
+// @address 0x230aa0 cache_file_tag_resource_bit_vector_target_initialize
 extern "C" s_cache_file_bit_vector_target *cache_file_tag_resource_bit_vector_target_initialize(
     s_cache_file_bit_vector_target *scratch, long resource_count, void *resource_bits,
     long tag_count, void *tag_bits, unsigned char include_streamed_resources)
@@ -2628,7 +2628,7 @@ extern "C" s_cache_file_bit_vector_target *cache_file_tag_resource_bit_vector_ta
     return scratch;
 }
 
-// @address 0x21ffc8 cache_file_tag_resource_update_masked_bits
+// @address 0x230b10 cache_file_tag_resource_update_masked_bits
 extern "C" void cache_file_tag_resource_update_masked_bits(s_cache_file_bit_vector_target *target, const s_tag_block *list, unsigned long mask)
 {
     for (long i = 0; i < list->count; i++) {
@@ -2637,7 +2637,7 @@ extern "C" void cache_file_tag_resource_update_masked_bits(s_cache_file_bit_vect
     }
 }
 
-// @address 0x220028 cache_file_tag_resource_update_all_bits
+// @address 0x230b70 cache_file_tag_resource_update_all_bits
 extern "C" void cache_file_tag_resource_update_all_bits(s_cache_file_bit_vector_target *target, const s_tag_block *list)
 {
     for (long i = 0; i < list->count; i++) {
@@ -2646,12 +2646,12 @@ extern "C" void cache_file_tag_resource_update_all_bits(s_cache_file_bit_vector_
     }
 }
 
-// @address 0x220168 ?get_permanent_resource_root_address@c_tag_resource_cache_file_datum_handler@@UAAPAXJ_N@Z
+// @address 0x230cb0 ?get_permanent_resource_root_address@c_tag_resource_cache_file_datum_handler@@UAAPAXJ_N@Z
 void *c_tag_resource_cache_file_datum_handler::get_permanent_resource_root_address(long resource_handle, bool optional)
 {
     c_tag_resource_fixup root_address_fixup = get_root_address_fixup(resource_handle);
     c_basic_buffer<void> control_data = get_control_data(resource_handle, optional);
-    // match: 0x220168: naming the control address before the fixup value puts the value first in the add (add r10,r10,r11)
+    // match: 0x230cb0: naming the control address before the fixup value puts the value first in the add (add r10,r10,r11)
     unsigned int control_address = address_from_pointer(control_data.m_address);
     unsigned int value = root_address_fixup.value & 0x1fffffff;
     void *result;
@@ -2670,13 +2670,13 @@ void *c_tag_resource_cache_file_datum_handler::get_permanent_resource_root_addre
         result = NULL;
         break;
     default:
-        // match: 0x220168: drops the cmplwi 3 / bgt bounds check in front of the fixup-type jump table
+        // match: 0x230cb0: drops the cmplwi 3 / bgt bounds check in front of the fixup-type jump table
         __assume(0);
     }
     return result;
 }
 
-// @address 0x35944 k_tag_resource_handler_table
+// @address 0x35f40 k_tag_resource_handler_table
 #if !defined(_XBOX) || defined(__clang__)
 // Codec identifiers of the two tag-resource paging handlers.
 static const s_tag_persistent_identifier k_tag_resource_paging_codec_identifier = { { 0x047adbec, 0x4bca4ea4, 0x9fc876f4, 0x520c8518 } };
@@ -2687,7 +2687,7 @@ const s_tag_resource_handler_entry k_tag_resource_handler_table[2] = {
 };
 #endif
 
-// @address 0x220218 ?resolve@s_cache_file_tag_resource_handler_table_resolver@@UAAPAXPBUs_tag_persistent_identifier@@@Z
+// @address 0x230d60 ?resolve@s_cache_file_tag_resource_handler_table_resolver@@UAAPAXPBUs_tag_persistent_identifier@@@Z
 void *s_cache_file_tag_resource_handler_table_resolver::resolve(const s_tag_persistent_identifier *codec)
 {
     void *context = NULL;
@@ -2749,14 +2749,14 @@ bool c_cache_file_tag_resource_runtime_manager::c_cache_file_tag_resource_datum_
 }
 // <<< 0x86918
 // 0x1b3508: a page's request priority is its element's page offset
-// @address 0x1b3508 ?get_request_priority@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAAKJ@Z
+// @address 0x1c34e8 ?get_request_priority@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAAKJ@Z
 unsigned long c_cache_file_tag_resource_runtime_window_allocator_storage::get_request_priority(long handle)
 {
     return cache_file_resource_get_page_offset(m_element_set, handle);
 }
 
 // 0x1b3498: copy the element's 64-byte hash pair when its tag is unclaimed and it is marked present
-// @address 0x1b3498 ?get_page_hash@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAA_NJPAUs_tag_resource_page_hash_pair@@@Z
+// @address 0x1c3478 ?get_page_hash@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAA_NJPAUs_tag_resource_page_hash_pair@@@Z
 bool c_cache_file_tag_resource_runtime_window_allocator_storage::get_page_hash(long handle, s_tag_resource_page_hash_pair *hash)
 {
     bool result = false;
@@ -2794,7 +2794,7 @@ static __forceinline long cache_file_tag_resource_runtime_23_range_end(const s_c
         return (*elements->third)->actual_count + cache_file_tag_resource_runtime_23_range_begin(elements, 2);
     }
 }
-// @address 0x1b3a50 tag_resource_reset_active_zone
+// @address 0x1c3a30 tag_resource_reset_active_zone
 extern "C" void tag_resource_reset_active_zone(c_cache_file_tag_resource_runtime_manager_storage *manager)
 {
     const s_cache_file_resource_element_set *set;
@@ -2838,7 +2838,7 @@ extern "C" void tag_resource_dispose_zone_data(c_cache_file_tag_resource_runtime
     if (zone_handle == -1)
         return;
     const s_cache_file_resource_element_set *set = &manager->m_element_set;
-    // match: 0x1b3c18: reading the range start through manager (not set) keeps the second load of set->first for the range end
+    // match: 0x1c3bf8: reading the range start through manager (not set) keeps the second load of set->first for the range end
     long index = manager->m_element_set.first->count;
     long limit = (*set->second)->actual_count + set->first->count;
     if (index != limit)
@@ -2861,7 +2861,7 @@ extern "C" void tag_resource_dispose_zone_data(c_cache_file_tag_resource_runtime
 
 
 // 0x21fe50: true when the tag's group is at least as deep under the model ancestors as under proj
-// @address 0x21fe50 tag_resource_is_model_family_tag
+// @address 0x230998 tag_resource_is_model_family_tag
 extern "C" unsigned char tag_resource_is_model_family_tag(long tag_index)
 {
     bool result = true;
@@ -2896,7 +2896,7 @@ extern "C" unsigned char tag_resource_is_model_family_tag(long tag_index)
     return result;
 }
 // 0x1afe48: find the next valid resource element in the owner's set
-// @address 0x1afe48 ?next_tracked_page_handle@s_cache_file_tag_resource_set_iterator@@UAA_NPAJ0@Z
+// @address 0x1bfe28 ?next_tracked_page_handle@s_cache_file_tag_resource_set_iterator@@UAA_NPAJ0@Z
 bool s_cache_file_tag_resource_set_iterator::next_tracked_page_handle(long *out_handle, long *out_first_index)
 {
     bool found = false;
@@ -2919,7 +2919,7 @@ bool s_cache_file_tag_resource_set_iterator::next_tracked_page_handle(long *out_
     } while (!found);
     return found;
 }
-// @address 0x1b1ac8 ?add_element_relocation@s_cache_file_tag_resource_page_visitor@@UAAXJV?$c_basic_buffer@X@@@Z
+// @address 0x1c1aa8 ?add_element_relocation@s_cache_file_tag_resource_page_visitor@@UAAXJV?$c_basic_buffer@X@@@Z
 void s_cache_file_tag_resource_page_visitor::add_element_relocation(long datum_index, c_basic_buffer<void> buffer)
 {
     const s_cache_file_tag_resource_element *element =
@@ -2934,7 +2934,7 @@ void s_cache_file_tag_resource_page_visitor::add_element_relocation(long datum_i
 }
 
 // 0x1b3b40: when the given path has a new index, bind its page table and mark its element range
-// @address 0x1b3b40 tag_resource_set_active_map_file
+// @address 0x1c3b20 tag_resource_set_active_map_file
 extern "C" void tag_resource_set_active_map_file(c_cache_file_tag_resource_runtime_manager_storage *manager, long index, const char *path)
 {
     if (index != -1)
@@ -2974,7 +2974,7 @@ static __forceinline bool cache_file_tag_resource_map_file_valid(const char *pat
         result = true;
     return result;
 }
-// @address 0x1b3828 tag_resource_update_active_map_file
+// @address 0x1c3808 tag_resource_update_active_map_file
 extern "C" void tag_resource_update_active_map_file(c_cache_file_tag_resource_runtime_manager_storage *manager)
 {
     if (!manager->m_zone_names.m_second.m_name.is_empty())
@@ -3090,7 +3090,7 @@ bool c_cache_file_tag_resource_runtime_manager_storage::page_is_necessary(long r
 }
 
 // 0x1b13f8: advance to the next element whose page location still matches its owning file
-// @address 0x1b13f8 ?next_matching_page@s_cache_file_tag_resource_page_reader@@UAA_NPAJPAV?$c_basic_buffer@X@@PA_N@Z
+// @address 0x1c13d8 ?next_matching_page@s_cache_file_tag_resource_page_reader@@UAA_NPAJPAV?$c_basic_buffer@X@@PA_N@Z
 bool s_cache_file_tag_resource_page_reader::next_matching_page(
     long *out_handle, c_basic_buffer<void> *buffer, bool *out_pending)
 {
@@ -3143,7 +3143,7 @@ bool s_cache_file_tag_resource_page_reader::next_matching_page(
     return found;
 }
 
-// @address 0x1b1c80 tag_resource_load_playlist_entry
+// @address 0x1c1c60 tag_resource_load_playlist_entry
 extern "C" bool tag_resource_load_playlist_entry(c_cache_file_tag_resource_runtime_manager_storage *manager, long index)
 {
     bool result = false;
@@ -3194,7 +3194,7 @@ static __forceinline bool cache_file_tag_resource_active_game_state_file_valid()
     long file_index = xenon_game_state_globals.active_file_index;
     return file_index >= 0 && (file_index >= 0 ? file_index < 15 : false);
 }
-// @address 0x1b1f80 tag_resource_initialize_map_definitions
+// @address 0x1c1f60 tag_resource_initialize_map_definitions
 extern "C" void tag_resource_initialize_map_definitions(c_cache_file_tag_resource_runtime_manager_storage *manager, long game_mode)
 {
     s_data_array *definitions = cache_file_tag_resource_definitions(manager);
@@ -3239,7 +3239,7 @@ extern "C" void tag_resource_initialize_map_definitions(c_cache_file_tag_resourc
 }
 
 // 0x1b21e0: load the play-list entries that are deferred (skipping slots that already have handles)
-// @address 0x1b21e0 tag_resource_load_deferred_entries
+// @address 0x1c21c0 tag_resource_load_deferred_entries
 extern "C" void tag_resource_load_deferred_entries(c_cache_file_tag_resource_runtime_manager_storage *manager)
 {
     c_typed_tag_block<s_cache_file_resource_shared_file> *block = cache_file_tag_resource_get_play_list_strings(manager);
@@ -3272,7 +3272,7 @@ static __forceinline bool cache_file_tag_resource_request_expired(const s_cache_
     }
     return false;
 }
-// @address 0x1b24b0 tag_resource_update
+// @address 0x1c2490 tag_resource_update
 extern "C" void tag_resource_update(c_cache_file_tag_resource_runtime_manager_storage *manager)
 {
     if (manager->m_cache_file_resource_gestalt_index != -1)
@@ -3317,7 +3317,7 @@ extern "C" void tag_resource_update(c_cache_file_tag_resource_runtime_manager_st
     }
 }
 
-// @address 0x1af400 tag_resource_load_element_data
+// @address 0x1bf3e0 tag_resource_load_element_data
 extern "C" bool tag_resource_load_element_data(s_cache_file_tag_resource_page_request *request,
     s_cache_file_tag_resource_page_state *state, s_cache_file_runtime_definition *definition, s_cache_file_tag_resource_element *element,
     const s_indirect_cache_file_read_request *query, c_synchronized_long *bytes_read, c_asynchronous_io_marker *marker)
@@ -3405,7 +3405,7 @@ bool c_cache_file_tag_resource_runtime_manager_storage::request_data_async(const
     return result;
 }
 
-// @address 0x75deb0 g_asynchronous_io_arena
+// @address 0x77dee0 g_asynchronous_io_arena
 
 static __forceinline void cache_file_tag_resource_runtime_file_reference_create(s_file_reference *reference, const char *name)
 {
@@ -3416,7 +3416,7 @@ static __forceinline void cache_file_tag_resource_runtime_file_reference_create(
     file_reference_set_name(reference, name);
 }
 
-// @address 0x21a688 asynchronous_io_arena_open_file
+// @address 0x22b1d0 asynchronous_io_arena_open_file
 // the arena is always g_asynchronous_io_arena
 extern "C" bool asynchronous_io_arena_open_file(c_asynchronous_io_arena *arena, long file_index, long flags, const char *file_name)
 {
@@ -3438,9 +3438,9 @@ extern "C" bool asynchronous_io_arena_open_file(c_asynchronous_io_arena *arena, 
     main_halt_and_display_errors();
 }
 
-// @address 0x21abb8 asynchronous_io_arena_handle_bulk_reads
+// @address 0x22b700 asynchronous_io_arena_handle_bulk_reads
 
-// @address 0x3e46c ??_7c_cache_file_tag_resource_bulk_reader@@6B@
+// @address 0x3ea84 ??_7c_cache_file_tag_resource_bulk_reader@@6B@
 
 extern "C" void asynchronous_io_arena_handle_bulk_reads(c_asynchronous_io_arena *p0, c_indirect_cache_file_location_atlas *p1,
     s_cache_file_tag_resource_page_state *p2, c_indirect_cache_file_bulk_read_iterator *p3, c_basic_buffer<void> p4)
@@ -3602,7 +3602,7 @@ void c_cache_file_tag_resource_runtime_manager_storage::wait_for_io()
     main_update_idle_tasks();
 }
 
-// @address 0x1b3fd8 ?commit_active_zones@c_cache_file_tag_resource_runtime_manager@@QAAXXZ
+// @address 0x1c3fb8 ?commit_active_zones@c_cache_file_tag_resource_runtime_manager@@QAAXXZ
 void c_cache_file_tag_resource_runtime_manager::commit_active_zones()
 {
     unsigned char changed[16];
@@ -3639,7 +3639,7 @@ void c_cache_file_tag_resource_runtime_manager::commit_active_zones()
         table->m_async_requests_idle = false;
     }
 }
-// @address 0x1b3270 tag_resource_iterate_dependencies
+// @address 0x1c3248 tag_resource_iterate_dependencies
 extern "C" void tag_resource_iterate_dependencies(s_cache_file_tag_dependency_visitor *visitor, const s_cache_file_tag_dependency *dependency)
 {
     long tag_index = dependency->tag.index;
@@ -3685,7 +3685,7 @@ static __forceinline const s_cache_file_tag_dependency *cache_file_tag_dependenc
     }
     return first;
 }
-// @address 0x1b30c8 ?visit_tag_resources@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NJPAXPAUs_cache_file_tag_resource_graph_visitor@@@Z
+// @address 0x1c30a0 ?visit_tag_resources@c_cache_file_tag_resource_runtime_manager_storage@@UAA_NJPAXPAUs_cache_file_tag_resource_graph_visitor@@@Z
 bool c_cache_file_tag_resource_runtime_manager_storage::visit_tag_resources(long tag_index, void *context, s_cache_file_tag_resource_graph_visitor *visitor)
 {
     const s_cache_file_resource_gestalt *graph = get_gestalt();
@@ -3719,7 +3719,7 @@ bool c_cache_file_tag_resource_runtime_manager_storage::visit_tag_resources(long
 // 0x141b80: the location of a datum index's resource element. A local element's location is its file index with
 // the high bit clear (NONE stays NONE); a shared element's location is its shared page index with the high bit set
 // and its size comes from the set's shared page table.
-// @address 0x141b80 ?get_page_location@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAA_NJPAUs_tag_resource_page_location@@@Z
+// @address 0x151bf0 ?get_page_location@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAA_NJPAUs_tag_resource_page_location@@@Z
 bool c_cache_file_tag_resource_runtime_window_allocator_storage::get_page_location(long handle, s_tag_resource_page_location *location)
 {
     const s_cache_file_tag_resource_element *element = cache_file_resource_get_element_by_datum(m_element_set, handle);
@@ -3757,7 +3757,7 @@ bool c_cache_file_tag_resource_runtime_window_allocator_storage::get_page_locati
 }
 
 // 0x141860: a local element's size, or its shared page's total size
-// @address 0x141860 ?get_page_size@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAAJI@Z
+// @address 0x1518d0 ?get_page_size@c_cache_file_tag_resource_runtime_window_allocator_storage@@UAAJI@Z
 long c_cache_file_tag_resource_runtime_window_allocator_storage::get_page_size(unsigned int handle)
 {
     const s_cache_file_tag_resource_element *element = cache_file_resource_get_element_by_datum(m_element_set, handle);
@@ -3770,7 +3770,7 @@ static __forceinline void cache_file_tag_resource_window_extend_start(c_basic_bu
     window->m_address = static_cast<char *>(window->m_address) - size;
     window->m_size += size;
 }
-// @address 0x1b2d40 ?allocate_lruv@c_cache_file_tag_resource_runtime_manager_storage@@UAAPAXK@Z
+// @address 0x1c2d20 ?allocate_lruv@c_cache_file_tag_resource_runtime_manager_storage@@UAAPAXK@Z
 void * c_cache_file_tag_resource_runtime_manager_storage::allocate_lruv(unsigned long size)
 {
     void *result = NULL;
@@ -3801,11 +3801,11 @@ void * c_cache_file_tag_resource_runtime_manager_storage::allocate_lruv(unsigned
 }
 
 // 0x1b1658: c_cache_file_tag_resource_runtime_manager::dispose_from_old_map
-// @address 0x3bc54 ??_7s_cache_file_tag_resource_page_visitor@@6B@
+// @address 0x3c254 ??_7s_cache_file_tag_resource_page_visitor@@6B@
 
-// @address 0x3bbf8 ??_7c_cache_file_tag_resource_setup_iterator@@6B@
+// @address 0x3c1f8 ??_7c_cache_file_tag_resource_setup_iterator@@6B@
 
-// @address 0x3bbfc ??_7s_cache_file_tag_resource_set_iterator@@6B@
+// @address 0x3c1fc ??_7s_cache_file_tag_resource_set_iterator@@6B@
 
 static __forceinline bool cache_file_tag_resource_page_is_ready(const s_tag_resource_page_datum *page) { return page->state >= 3; }
 __forceinline void c_tag_resource_cache_thread_lock_lock_freeish::lock_for_blocking_update()
@@ -3905,7 +3905,7 @@ static __forceinline void cache_file_tag_resource_visit_ready_pages(
             visitor->add_element_relocation(handle, page->buffer);
     }
 }
-// @address 0x1b1658 cache_file_tag_resource_runtime_manager_dispose_from_old_map
+// @address 0x1c1638 cache_file_tag_resource_runtime_manager_dispose_from_old_map
 extern "C" void cache_file_tag_resource_runtime_manager_dispose_from_old_map(c_cache_file_tag_resource_runtime_manager_storage *manager)
 {
     s_cache_file_runtime_definition_iterator page_iterator;
@@ -4027,7 +4027,7 @@ static __forceinline bool cache_file_tag_resource_flag_test(unsigned short flags
 {
     return (flags >> bit) & 1;
 }
-// @address 0x3bc4c ??_7s_cache_file_tag_resource_page_reader@@6B@
+// @address 0x3c24c ??_7s_cache_file_tag_resource_page_reader@@6B@
 
 static __forceinline void cache_file_tag_resource_read_page_table(c_tag_resource_cache_new *cache, s_cache_file_tag_resource_page_reader *reader)
 {
@@ -4137,7 +4137,7 @@ __forceinline void c_cache_file_tag_resource_runtime_manager_storage::initialize
         gestalt->external_access_blocks[0], gestalt->external_access_blocks[1],
         gestalt->external_access_blocks[2], gestalt->external_access_blocks[3]);
 }
-// @address 0x1b05d8 ?initialize_for_new_map@c_cache_file_tag_resource_runtime_manager@@QAAXPAUtag_header@@JJV?$c_wrapped_array@PBUs_cache_file_tag_resource_vtable@@@@PAUs_cache_file_tag_resource_codec_resolver@@@Z
+// @address 0x1c05b8 ?initialize_for_new_map@c_cache_file_tag_resource_runtime_manager@@QAAXPAUtag_header@@JJV?$c_wrapped_array@PBUs_cache_file_tag_resource_vtable@@@@PAUs_cache_file_tag_resource_codec_resolver@@@Z
 void c_cache_file_tag_resource_runtime_manager::initialize_for_new_map(tag_header *header, long game_mode, long cache_file_resource_gestalt_index,
     c_wrapped_array<const s_cache_file_tag_resource_vtable *> resource_vtables, s_cache_file_tag_resource_codec_resolver *codec_resolver)
 {
@@ -4204,7 +4204,7 @@ void c_cache_file_tag_resource_runtime_manager::initialize_for_new_map(tag_heade
         (s_cache_file_resource_fixed_array *)&manager->m_shared_files, &manager->m_runtime_locations, &manager->m_pending_locations);
     main_update_idle_tasks();
 
-    // match: 0x1b05d8: without the zero-bit rotates four later adds swap their operands (add r29,r11,r28)
+    // match: 0x1c05b8: without the zero-bit rotates four later adds swap their operands (add r29,r11,r28)
     unsigned long runtime_data_size = _rotl(_rotl((unsigned long)gestalt->resources.count, 0), 0) * sizeof(s_cache_file_resource_runtime_data_new);
     s_cache_file_resource_runtime_data_new *runtime_data = (s_cache_file_resource_runtime_data_new *)cache_file_tag_resource_allocate(
         &manager->m_listener_storage, runtime_data_size, "resource runtime data");
@@ -4256,7 +4256,7 @@ void c_cache_file_tag_resource_runtime_manager::initialize_for_new_map(tag_heade
         {
             unsigned long control_offset = runtime_sizer.get_next_offset_manual(resource->control_alignment_bits);
             runtime_sizer.add_type_manually(resource->control_alignment_bits, resource->data_size);
-            // match: 0x1b05d8: the copy helper takes the page-buffer address as its first operand.
+            // match: 0x1c05b8: the copy helper takes the page-buffer address as its first operand.
             cache_file_tag_resource_buffer_copy(manager->m_resource_runtime_data[resource_index].m_page_buffer,
                 cache_file_tag_resource_buffer_get_range(manager->m_interop_buffer, control_offset, runtime_sizer.get_size() - control_offset));
             memcpy(manager->m_resource_runtime_data[resource_index].m_page_buffer.m_address,

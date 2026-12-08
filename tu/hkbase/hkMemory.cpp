@@ -1,14 +1,14 @@
 // hkbase/hkMemory.obj: from the records 0x60c368 0x60c370 0x60c380 0x60c388 0x60c390 0x60c418 0x60c438 0x60c448
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x60c368 ?PHYS_ASSERT_OBJECT_SIZE_OK_FUNC@@YAXI@Z
-// @address 0x60c370 ??1phys_memory@@UAA@XZ
-// @address 0x60c380 ?phys_windows_malloc@@YAPAXHH@Z
-// @address 0x60c388 ?phys_windows_free@@YAXPAX@Z
-// @address 0x60c390 ?replace_singleton_instance@phys_memory@@SAXPAV1@@Z
-// @address 0x60c418 ?get_sector_allocated_size@phys_memory@@UAAHH@Z
-// @address 0x60c438 ?is_stream_ok@phys_memory@@UBA?AVphys_bool@@XZ
-// @address 0x60c448 ??0phys_memory@@QAA@XZ
+// @address 0x622500 ?PHYS_ASSERT_OBJECT_SIZE_OK_FUNC@@YAXI@Z
+// @address 0x622508 ??1phys_memory@@UAA@XZ
+// @address 0x622518 ?phys_windows_malloc@@YAPAXHH@Z
+// @address 0x622520 ?phys_windows_free@@YAXPAX@Z
+// @address 0x622528 ?replace_singleton_instance@phys_memory@@SAXPAV1@@Z
+// @address 0x6225b0 ?get_sector_allocated_size@phys_memory@@UAAHH@Z
+// @address 0x6225d0 ?is_stream_ok@phys_memory@@UBA?AVphys_bool@@XZ
+// @address 0x6225e0 ??0phys_memory@@QAA@XZ
 #include "phys/phys_memory.h"
 #include "physics/havok_shapes.h"
 
@@ -58,24 +58,24 @@ phys_bool phys_memory::is_stream_ok() const
 
 // The linker folds these base-class trivial virtuals: the two null-returning
 // bodies onto 0x42d298, the two empty bodies onto 0x5bec98.
-// @address 0x42d298 ?is_debug_memory@phys_memory@@UAA_NXZ
+// @address 0x1c3400 ?is_debug_memory@phys_memory@@UAA_NXZ
 bool phys_memory::is_debug_memory()
 {
     return false;
 }
 
-// @address 0x42d298 ?find_base_address@phys_memory@@UAAPAXPAXH@Z
+// @address 0x1c3400 ?find_base_address@phys_memory@@UAAPAXPAXH@Z
 void *phys_memory::find_base_address(void *, int)
 {
     return 0;
 }
 
-// @address 0x5bec98 ?lock_mem_block@phys_memory@@UAAXPAX@Z
+// @address 0x233de8 ?lock_mem_block@phys_memory@@UAAXPAX@Z
 void phys_memory::lock_mem_block(void *)
 {
 }
 
-// @address 0x5bec98 ?unlock_mem_block@phys_memory@@UAAXPAX@Z
+// @address 0x233de8 ?unlock_mem_block@phys_memory@@UAAXPAX@Z
 void phys_memory::unlock_mem_block(void *)
 {
 }
@@ -94,7 +94,7 @@ phys_memory::phys_memory()
     m_memory_limit = 0x7fffffff;
 }
 
-// @address 0x827244e0
+// @address 0x827444e0
 void *(*phys_system_malloc)(int, int) = phys_windows_malloc;
 void (*phys_system_free)(void *) = phys_windows_free;
 

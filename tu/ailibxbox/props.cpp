@@ -1,7 +1,7 @@
 // ailibxbox/props.obj: from the records 0xaf7d0 0xaf9f0 0xafa48 0xafaf0 0xb0f40 0xb15b0 0xb2c90 0xb3958 0xb47c8 0xbf508 0xc00c0 0xc3c40 0xc7fd0 0xc8040 0xcc240 0xd1a18 0xd23e0 0xd2f90 0x120020 0x120098 0x232ca0 0x24b9c8 0x24eb00 0x24eba0 0x514268 0x51bfb0 0x552d48 0x552d78 0x552e50 0x552fe0 0x5530f0 0x553698 0x553738 0x5537b8 0x5538a0 0x553a90 0x553c58 0x553fa8 0x554048 0x554068 0x554108 0x554128 0x5541c8 0x55c938 0x55ca40
-// @address 0x11df668 prop_ref_data
-// @address 0x11df690 prop_data
-// @address 0x11df768 tracking_data
+// @address 0x1201e68 prop_ref_data
+// @address 0x1201e90 prop_data
+// @address 0x1201f68 tracking_data
 #include "hs/hs_thread_deterministic_data.h"
 #include "ai/style_vector.h"
 // @flags /TP /O2 /Oc
@@ -87,39 +87,39 @@ __declspec(thread) s_data_array *prop_ref_data;
 __declspec(thread) s_data_array *prop_data;
 __declspec(thread) s_data_array *tracking_data;
 
-// @address 0xaf7d0 ?prop_should_refresh_status@@YA_NPAUprop_ref_datum@@@Z
-// @address 0xaf9f0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
-// @address 0xafa48 ?allow_orphanhood@@YA_NPAUprop_ref_datum@@@Z
-// @address 0xafaf0 ?prop_view_get@@YAPAUprop_view@@J@Z
-// @address 0xb0f40 ?prop_get_visibility@@YAFJJ_NFPAUactor_position_data@@1PA_N@Z
-// @address 0xb47c8 ?pref_unreachable@@YA_NJ@Z
-// @address 0xc00c0 ?prop_get_target_object_index@@YAJJ@Z
-// @address 0xc3c40 ?pref_unassailable@@YA_NJ@Z
-// @address 0xd2f90 ?pref_inspected_orphan@@YA_NPAUprop_ref_datum@@@Z
-// @address 0x120020 ?prop_remove_tracking@@YAXJJ@Z
-// @address 0x120098 ?prop_state_new@@YAXPAUprop_state@@@Z
-// @address 0x232ca0 ?__tls_set_g_prop_data_allocator@@YAXPAX@Z
-// @address 0x24b9c8 ?__tls_set_g_prop_ref_data_allocator@@YAXPAX@Z
-// @address 0x552d30 ?__tls_set_g_command_script_allocator@@YAXPAX@Z
-// @address 0x552d48 ?__tls_set_g_tracking_data_allocator@@YAXPAX@Z
-// @address 0x552d60 ?__tls_set_g_contrail_system_allocator@@YAXPAX@Z
-// @address 0x553738 ?prop_object_get_actor_index@@YAJJ@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0xd23e0 ?behavior_search_next@@YAFJPAVc_behavior_state@@0@Z
-// @address 0x24eba0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_prop_ref_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x552d78 ?prop_ref_reset_search@@YAXJ_N@Z
-// @address 0xbf508 prop_state_get_by_index
-// @address 0x553fa8 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_command_script_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x554048 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_command_script_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x554068 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracking_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x554108 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracking_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x554128 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_contrail_system_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x5541c8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_contrail_system_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x24eb00 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_prop_ref_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x55c938 prop_avoidance_add_object_repulsion
-// @address 0x552fe0 prop_get_battle_vector
-// @address 0xc7fd0 ?prop_unacknowledge@@YAXJJ@Z
+// @address 0xbf5b0 ?prop_should_refresh_status@@YA_NPAUprop_ref_datum@@@Z
+// @address 0xbf7d0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
+// @address 0xbf828 ?allow_orphanhood@@YA_NPAUprop_ref_datum@@@Z
+// @address 0xbf8d0 ?prop_view_get@@YAPAUprop_view@@J@Z
+// @address 0xc0d20 ?prop_get_visibility@@YAFJJ_NFPAUactor_position_data@@1PA_N@Z
+// @address 0xc45b0 ?pref_unreachable@@YA_NJ@Z
+// @address 0xcfee8 ?prop_get_target_object_index@@YAJJ@Z
+// @address 0xd3a68 ?pref_unassailable@@YA_NJ@Z
+// @address 0xe2d60 ?pref_inspected_orphan@@YA_NPAUprop_ref_datum@@@Z
+// @address 0x12fef8 ?prop_remove_tracking@@YAXJJ@Z
+// @address 0x12ff70 ?prop_state_new@@YAXPAUprop_state@@@Z
+// @address 0x2438c0 ?__tls_set_g_prop_data_allocator@@YAXPAX@Z
+// @address 0x25ce08 ?__tls_set_g_prop_ref_data_allocator@@YAXPAX@Z
+// @address 0x56cb98 ?__tls_set_g_command_script_allocator@@YAXPAX@Z
+// @address 0x56cbb0 ?__tls_set_g_tracking_data_allocator@@YAXPAX@Z
+// @address 0x56cbc8 ?__tls_set_g_contrail_system_allocator@@YAXPAX@Z
+// @address 0x56d5a0 ?prop_object_get_actor_index@@YAJJ@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0xe21b0 ?behavior_search_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x25ffe0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_prop_ref_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x56cbe0 ?prop_ref_reset_search@@YAXJ_N@Z
+// @address 0xcf2f8 prop_state_get_by_index
+// @address 0x56de10 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_command_script_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x56deb0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_command_script_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x56ded0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracking_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x56df70 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracking_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x56df90 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_contrail_system_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x56e030 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_contrail_system_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x25ff40 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_prop_ref_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x5767a0 prop_avoidance_add_object_repulsion
+// @address 0x56ce48 prop_get_battle_vector
+// @address 0xd7df0 ?prop_unacknowledge@@YAXJJ@Z
 
 
 
@@ -166,7 +166,7 @@ struct prop_prop_ref_iterator { long index; long next_index; };
 
 
 /* Data arrays live in thread-local storage; the elements start at data. */
-// @address 0x72d2b8 k_prop_type_info
+// @address 0x74d2b8 k_prop_type_info
 
 
 
@@ -351,7 +351,7 @@ static __forceinline float props_track_player_attenuation(long clump_index, floa
 }
 }
 /* the prop view, reset to its idle state: every handle -1, the modes 4, the flags 6 */
-// @address 0xc8040 prop_view_new
+// @address 0xd7e60 prop_view_new
 extern "C" void prop_view_new(prop_view *view)
 {
     memset(view, 0, sizeof(*view));
@@ -373,7 +373,7 @@ extern "C" void prop_view_new(prop_view *view)
     view->flags = 6;
 }
 
-// @address 0xcc240 ?prop_track_weight@@YAMJ@Z
+// @address 0xdc060 ?prop_track_weight@@YAMJ@Z
 float prop_track_weight(long prop_ref_index)
 {
     prop_ref_datum *prop_ref = datum_get<prop_ref_datum>(tls_prop_ref_data(), prop_ref_index);
@@ -553,7 +553,7 @@ static __forceinline void props_dialogue_abandoned(long actor_index, long prop_i
     prop_dialogue_event_internal(actor_index, prop_index, prop_dialogue_event_4, dialogue_index, 1.0f);
 }
 
-// @address 0x553698 ?actor_prop_abandon_search@@YAXJJF@Z
+// @address 0x56d500 ?actor_prop_abandon_search@@YAXJJF@Z
 void actor_prop_abandon_search(long actor_index, long prop_index, short mode)
 {
     if (prop_index != -1)
@@ -602,7 +602,7 @@ long prop_object_get_actor_index(long object_index)
     return actor_index;
 }
 
-// @address 0x226cc k_real_seven_tenths_storage
+// @address 0x22728 k_real_seven_tenths_storage
 namespace {
 static __forceinline unit_datum *props_battle_object_get(long index)
 {
@@ -632,7 +632,7 @@ extern "C" bool prop_get_battle_vector(long prop_ref_index, real_vector3d *battl
     return result;
 }
 
-// @address 0x5537b8 ?prop_ref_get_acknowledged_by_object_index@@YAJJJ@Z
+// @address 0x56d620 ?prop_ref_get_acknowledged_by_object_index@@YAJJJ@Z
 long prop_ref_get_acknowledged_by_object_index(long actor_index, long object_index)
 {
     long prop_ref_index = -1;
@@ -707,14 +707,14 @@ static __forceinline long props_clump_aquire_prop_ref(long actor_index, long obj
     return prop_ref_index;
 }
 
-// match: 0x5538a0: retain the original direct actor lookup; the shared iterator getter
+// match: 0x56d708: retain the original direct actor lookup; the shared iterator getter
 static __forceinline void props_object_index_iterator_new(actor_prop_ref_iterator *iterator, long actor_index)
 {
     iterator->index = -1;
     iterator->next_index = datum_get<actor_datum>(tls_actor_data(), actor_index)->first_prop_ref_index;
 }
 
-// @address 0x5538a0 ?prop_ref_get_by_object_index@@YAJJJ_NW4e_clump_importance@@@Z
+// @address 0x56d708 ?prop_ref_get_by_object_index@@YAJJJ_NW4e_clump_importance@@@Z
 long prop_ref_get_by_object_index(long actor_index, long object_index, bool create, e_clump_importance importance)
 {
     long prop_ref_index = -1;
@@ -899,11 +899,11 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
     restricted_region_free_member(1, m_member_index);
 }
 
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
 
-// @address 0x2251c k_real_zero_storage
-// @address 0x3aa90 k_real_math_origin3d
-// @rdata 0x820221fc
+// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x3b08c k_real_math_origin3d
+// @rdata 0x82023124
 static const float props_repulsion_one = 1.0f;
 
 static __forceinline real_vector3d *props_battle_direction(const real_point3d *from, const real_point3d *to, real_vector3d *direction)
@@ -915,7 +915,7 @@ static __forceinline real_vector3d *props_battle_direction(const real_point3d *f
 }
 extern "C" void prop_avoidance_add_object_repulsion(
     unsigned char inner_only, unsigned long object_index, float radius, const real_point3d *position, real_vector3d *vector,
-    // match: 0x55c938: pointer __restrict qualifier prevents alias reload
+    // match: 0x5767a0: pointer __restrict qualifier prevents alias reload
     float *__restrict aggregate)
 {
     real_point3d object_position;
@@ -957,7 +957,7 @@ void prop_unacknowledge(long actor_index, long prop_ref_index)
     actor_compute_prop_salience(actor_index, prop_ref_index, _prop_stimulus_none);
 }
 
-// @address 0x553a90 ?actor_flush_prop_tracks@@YAFJM@Z
+// @address 0x56d8f8 ?actor_flush_prop_tracks@@YAFJM@Z
 static __forceinline bool props3_prop_essential(unsigned short prop_ref_index)
 {
     prop_ref_datum *reference = datum_get<prop_ref_datum>(tls_prop_ref_data(), prop_ref_index);
@@ -1024,7 +1024,7 @@ short actor_flush_prop_tracks(long actor_index, float max_distance)
     return count;
 }
 
-// @address 0x552e50 ?prop_track@@YAJJJ@Z
+// @address 0x56ccb8 ?prop_track@@YAJJJ@Z
 
 long prop_track(long player_index, long unit_index)
 {
@@ -1088,13 +1088,13 @@ static __forceinline void props_actor_iterator_new(actor_iterator *const &iterat
 static __forceinline long props_seconds_to_ticks(float seconds, float rounding)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x553c58: the float loads through the constant-pool base register the function already holds
+    // match: 0x56dac0: the float loads through the constant-pool base register the function already holds
     return (long)((float)game_time_globals->ticks_per_second * (&k_real_zero_storage)[424] + rounding);
 #else
     return (long)((float)game_time_globals->ticks_per_second * 15.0f + rounding);
 #endif
 }
-// @address 0x553c58 prop_track_reclaim_inactive_tracks
+// @address 0x56dac0 prop_track_reclaim_inactive_tracks
 extern "C" bool prop_track_reclaim_inactive_tracks(long actor_index, float distance)
 {
     short freed = 0;
@@ -1105,7 +1105,7 @@ extern "C" bool prop_track_reclaim_inactive_tracks(long actor_index, float dista
         actor_datum *actor = actor_iterator_next(&iterator);
         // NOTE: 0.5f stays a shared-pool load: a literal breaks the shared pool-base addressing the shipped image uses.
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x553c58: the float loads through the constant-pool base register the function already holds
+        // match: 0x56dac0: the float loads through the constant-pool base register the function already holds
         const float rounding = (&k_real_zero_storage)[553];
 #else
         const float rounding = 0.5f;
@@ -1171,7 +1171,7 @@ static __forceinline float props_distance_squared(const real_point3d *const &a, 
     float dz = a->z - b->z;
     return dx * dx + (dz * dz + dy * dy);
 }
-// @address 0xb3958 actor_prop_update_new_position
+// @address 0xc3740 actor_prop_update_new_position
 extern "C" void actor_prop_update_new_position(long actor_index, long prop_ref_index, bool update_salience)
 {
     prop_ref_datum *reference = datum_get<prop_ref_datum>(prop_ref_data, prop_ref_index);
@@ -1198,7 +1198,7 @@ extern "C" void actor_prop_update_new_position(long actor_index, long prop_ref_i
     }
 }
 
-// @address 0xb15b0 ?prop_get_audibility@@YAFJJPAUactor_position_data@@PATreal_point3d@@PAUs_location@@F@Z
+// @address 0xc1398 ?prop_get_audibility@@YAFJJPAUactor_position_data@@PATreal_point3d@@PAUs_location@@F@Z
 namespace {
 static __forceinline s_object_header *props_audibility_object_header_get(long object_index)
 {
@@ -1255,7 +1255,7 @@ static __forceinline prop_datum *props_prop_iterator_next(clump_actor_cursor *it
     iterator->index = iterator->iterator.index;
     return result;
 }
-// @address 0x51bfb0 prop_perceive_target_for_trackers
+// @address 0x535e20 prop_perceive_target_for_trackers
 extern "C" void prop_perceive_target_for_trackers(long object_index, long target_object_index)
 {
     if (tls_actor_globals()->enabled) {
@@ -1337,7 +1337,7 @@ static __forceinline bool props_refresh_actor_is_noncombat(long actor_index)
 }
 }
 
-// @address 0xb2c90 ?prop_state_refresh@@YA_NPAUprop_state@@JFPAUactor_position_data@@@Z
+// @address 0xc2a78 ?prop_state_refresh@@YA_NPAUprop_state@@JFPAUactor_position_data@@@Z
 bool prop_state_refresh(prop_state *state, long object_index, short refresh_type, actor_position_data *position_data)
 {
     long time = tls_game_time_globals()->time;
@@ -1463,7 +1463,7 @@ bool prop_state_refresh(prop_state *state, long object_index, short refresh_type
     return refreshed;
 }
 
-// @address 0xd1a18 ?prop_acknowledge@@YA_NJJ_N@Z
+// @address 0xe17e8 ?prop_acknowledge@@YA_NJJ_N@Z
 bool prop_acknowledge(long actor_index, long prop_ref_index, bool p2)
 {
     bool result = true;
@@ -1509,13 +1509,13 @@ bool prop_acknowledge(long actor_index, long prop_ref_index, bool p2)
     return result;
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float props_avoidance_one = 1.0f;
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float props_avoidance_zero = 0.0f;
-// @rdata 0x820242d4
+// @rdata 0x82024330
 static const float props_avoidance_three = 3.0f;
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float props_avoidance_two = 2.0f;
 static __forceinline float props_avoidance_interpolate(const boid_flock_definition *properties, float aggregate, float one)
 {
@@ -1533,9 +1533,9 @@ static __forceinline void props_avoidance_add(real_vector3d *vector, const real_
  vector->j = dy * scale + y;
  vector->k = dz * scale + z;
 }
-// @address 0x55ca40 prop_compute_avoidance_vector
+// @address 0x5768a8 prop_compute_avoidance_vector
 extern "C" void prop_compute_avoidance_vector(flock_datum *group, s_flock_instance *flags, boid_flock_definition *properties,
-    // match: 0x55ca40: pointer __restrict qualifier prevents alias reload
+    // match: 0x5768a8: pointer __restrict qualifier prevents alias reload
     boid_state *actor, const real_point3d *position, float *__restrict strength, real_vector3d *vector, bool unused, float *result)
 {
  float aggregate = props_avoidance_zero;
@@ -1601,7 +1601,7 @@ extern "C" void prop_compute_avoidance_vector(flock_datum *group, s_flock_instan
  }
 }
 
-// @address 0x72d348 ?g_stimulus_clump_importance@@3PAW4e_clump_importance@@A
+// @address 0x74d348 ?g_stimulus_clump_importance@@3PAW4e_clump_importance@@A
 e_clump_importance g_stimulus_clump_importance[] = {
     _clump_importance_none,
     _clump_importance_none,
@@ -1619,7 +1619,7 @@ static __forceinline void actor_stimulus_prop_sound(long actor_index, long prop_
         prop_dialogue_heard(actor_index, prop_ref_index, -1);
 }
 
-// @address 0x5530f0 ?prop_perceive@@YA_NJJFW4e_prop_stimulus@@FJJJ@Z
+// @address 0x56cf58 ?prop_perceive@@YA_NJJFW4e_prop_stimulus@@FJJJ@Z
 bool prop_perceive(long actor_index, long object_index, short type, e_prop_stimulus stimulus, short stimulus_decay_ticks,
     long prop_ref_index, long swarm_index, long source_prop_ref_index)
 {
@@ -1713,7 +1713,7 @@ bool prop_perceive(long actor_index, long object_index, short type, e_prop_stimu
 }
 
 
-// @address 0x514268 ?prop_orphan@@YAXJJ_N@Z
+// @address 0x52e0a8 ?prop_orphan@@YAXJJ_N@Z
 void prop_orphan(long actor_index, long prop_ref_index, bool new_prop)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);

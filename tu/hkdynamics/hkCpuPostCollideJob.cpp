@@ -1,7 +1,7 @@
 // hkdynamics/hkCpuPostCollideJob.obj: from the records 0x65f868
 // @compiler xdk6130
 // @flags /TP /O2
-// @address 0x65f868 ?phys_cpu_post_collide_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@@Z
+// @address 0x675b88 ?phys_cpu_post_collide_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@@Z
 #include "phys/phys_cpu_post_collide_job.h"
 #include "phys/phys_dynamics.h"
 #include "phys/phys_physics_command_machine.h"

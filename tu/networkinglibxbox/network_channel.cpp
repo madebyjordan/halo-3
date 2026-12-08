@@ -1,10 +1,10 @@
 // networkinglibxbox/network_channel.obj: from the records 0x417e48 0x417fc0 0x418148 0x418210 0x418588 0x418658 0x4186d8 0x4189c8 0x418e00 0x418e60 0x419068 0x419160 0x4191c8 0x419330 0x419360
 // @flags /TP /O2 /Oc
-// @address 0x418148 ?establish@c_network_channel@@QAAXK@Z
-// @address 0x417e48 ?allocate@c_network_channel@@QAAXKPBDPAVc_network_link@@PAVc_network_observer@@PAVc_network_message_gateway@@PAVc_network_message_handler@@PAVc_network_message_type_collection@@PBUs_channel_configuration@@@Z
-// @address 0x418588 ?close@c_network_channel@@QAAXW4e_network_channel_closure_reason@@@Z
-// @address 0x418658 ?deallocate@c_network_channel@@QAAXXZ
-// @address 0x4191c8 ?iterator_next@c_network_channel@@ABA_NPAUs_client_iterator@1@@Z
+// @address 0x42ec50 ?establish@c_network_channel@@QAAXK@Z
+// @address 0x42e950 ?allocate@c_network_channel@@QAAXKPBDPAVc_network_link@@PAVc_network_observer@@PAVc_network_message_gateway@@PAVc_network_message_handler@@PAVc_network_message_type_collection@@PBUs_channel_configuration@@@Z
+// @address 0x42f090 ?close@c_network_channel@@QAAXW4e_network_channel_closure_reason@@@Z
+// @address 0x42f160 ?deallocate@c_network_channel@@QAAXXZ
+// @address 0x42fcd0 ?iterator_next@c_network_channel@@ABA_NPAUs_client_iterator@1@@Z
 
 #include <string.h>
 #include "networking/delivery/network_channel_activity_types.h"
@@ -24,7 +24,7 @@
 #include "networking/network_time_types.h"
 #include "networking/messages/network_messages_connect.h"
 #include "cseries/crt_xdk.h"
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 #include "networking/delivery/network_link.h"
 #include "networking/messages/network_message_handler.h"
 #include "networking/session/network_session_parameter_observer.h"
@@ -99,7 +99,7 @@ void c_network_channel::allocate(unsigned long flags, const char *name, c_networ
         register_base_client(1, (c_network_channel_client *)&m_gatekeeper);
 }
 
-// @address 0x417fc0 ?open@c_network_channel@@QAAXPBUtransport_address@@_NK@Z
+// @address 0x42eac8 ?open@c_network_channel@@QAAXPBUtransport_address@@_NK@Z
 void c_network_channel::open(const transport_address *remote_address, bool should_connect, unsigned long channel_identifier)
 {
     m_remote_address = *remote_address;
@@ -163,7 +163,7 @@ void c_network_channel::close(e_network_channel_closure_reason closure_reason)
     m_remote_identifier = 0xffffffff;
 }
 
-// @address 0x418658 ?deallocate@c_network_channel@@QAAXXZ
+// @address 0x42f160 ?deallocate@c_network_channel@@QAAXXZ
 void c_network_channel::deallocate()
 {
     if (!closed())
@@ -186,7 +186,7 @@ void c_network_channel::update_activity(e_network_channel_activity activity)
     m_activity_times[activity] = network_channel_time_get();
 }
 
-// @address 0x418e60 ?update_packet_delivery@c_network_channel@@AAAXXZ
+// @address 0x42f968 ?update_packet_delivery@c_network_channel@@AAAXXZ
 void c_network_channel::update_packet_delivery()
 {
     m_connection.update_packet_events();
@@ -230,7 +230,7 @@ static __forceinline long network_channel_time_since(unsigned long time)
     return network_channel_time_get() - time;
 }
 }
-// @address 0x419068 ?check_to_send_connect_packet@c_network_channel@@AAAXXZ
+// @address 0x42fb70 ?check_to_send_connect_packet@c_network_channel@@AAAXXZ
 void c_network_channel::check_to_send_connect_packet()
 {
     if (network_channel_time_since(m_connect_start_time) >= m_configuration->connect_timeout)
@@ -245,15 +245,15 @@ void c_network_channel::check_to_send_connect_packet()
     }
 }
 
-// @address 0x419160 ?complete_establishment@c_network_channel@@AAAXXZ
+// @address 0x42fc68 ?complete_establishment@c_network_channel@@AAAXXZ
 void c_network_channel::complete_establishment()
 {
     m_state = _network_channel_state_connected;
     m_connected_time = network_channel_time_get();
 }
 
-// @address 0x4191c8 ?iterator_next@c_network_channel@@ABA_NPAUs_client_iterator@1@@Z
-// match: 0x4191c8: pointer __restrict qualifier prevents alias reload
+// @address 0x42fcd0 ?iterator_next@c_network_channel@@ABA_NPAUs_client_iterator@1@@Z
+// match: 0x42fcd0: pointer __restrict qualifier prevents alias reload
 bool c_network_channel::iterator_next(s_client_iterator *__restrict iterator) const
 {
     const s_network_channel_client_info *current_client = 0;
@@ -337,7 +337,7 @@ bool c_network_channel_simulation_gatekeeper::write_to_packet(long, c_bitstream 
     return false;
 }
 
-// @address 0x419360 ?read_from_packet@c_network_channel_simulation_gatekeeper@@UAA?AW4e_network_read_result@@PAJPAVc_bitstream@@@Z
+// @address 0x42fe68 ?read_from_packet@c_network_channel_simulation_gatekeeper@@UAA?AW4e_network_read_result@@PAJPAVc_bitstream@@@Z
 e_network_read_result c_network_channel_simulation_gatekeeper::read_from_packet(long *sequence_number, c_bitstream *packet)
 {
     e_network_read_result result = _network_read_result_success;
@@ -368,10 +368,10 @@ __forceinline void c_network_observer::notify_channel_packet_sent(
     }
 }
 
-// @address 0x4189c8 ?send_packet@c_network_channel@@AAAXPAVc_bitstream@@_N1JPAXPAJ33@Z
+// @address 0x42f4d0 ?send_packet@c_network_channel@@AAAXPAVc_bitstream@@_N1JPAXPAJ33@Z
 void c_network_channel::send_packet(c_bitstream *packet, bool sequenced, bool force_fill, long voice_bytes, void *voice_data,
     long *out_size_on_wire, long *out_game_bytes, long *out_voice_bytes)
-// match: 0x4189c8: value range assumption guides branch lowering
+// match: 0x42f4d0: value range assumption guides branch lowering
 { __assume(packet != 0);
     long size_on_wire = 0;
     long sequence_number = -1;
@@ -470,11 +470,11 @@ void c_network_channel::send_packet(c_bitstream *packet, bool sequenced, bool fo
     if (out_voice_bytes) *out_voice_bytes = voice_bytes_sent;
 }
 
-// @address 0x11ab038 g_network_message_decode_buffer
+// @address 0x11cd7d0 g_network_message_decode_buffer
 // Initial contents are all zero across sizeof(s_network_message_queue_buffer).
 s_network_message_queue_buffer g_network_message_decode_buffer;
 
-// @address 0x4186d8 ?receive_packet@c_network_channel@@QAA_NPAVc_bitstream@@J_N@Z
+// @address 0x42f1e0 ?receive_packet@c_network_channel@@QAA_NPAVc_bitstream@@J_N@Z
 bool c_network_channel::receive_packet(c_bitstream *packet, long size_on_wire, bool consistency_check)
 {
     long problem = _network_read_result_success;
@@ -548,7 +548,7 @@ bool c_network_channel::receive_packet(c_bitstream *packet, long size_on_wire, b
     case _network_read_result_error:
         break;
     default:
-        // match: 0x4186d8: unreachable hint omits dead branch check
+        // match: 0x42f1e0: unreachable hint omits dead branch check
         __assume(0);
     }
     if (!closed() && !consistency_check)
@@ -556,7 +556,7 @@ bool c_network_channel::receive_packet(c_bitstream *packet, long size_on_wire, b
     return success;
 }
 
-// @address 0x418210 ?idle@c_network_channel@@QAA_NXZ
+// @address 0x42ed18 ?idle@c_network_channel@@QAA_NXZ
 bool c_network_channel::idle()
 {
     bool sent_packet = false;

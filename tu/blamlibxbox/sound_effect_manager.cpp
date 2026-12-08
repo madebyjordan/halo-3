@@ -62,7 +62,7 @@ bool sound_effect_update_origin_sound_output_properties(long sound_index, long p
 
 c_smart_data_array<s_sound_effect_datum> g_sound_effect_data;
 
-// @address 0x1fa9f0 sound_effect_new
+// @address 0x20b140 sound_effect_new
 long sound_effect_new(const sound_effect_manager_definition *definition)
 {
     long effect_index = -1;
@@ -95,7 +95,7 @@ static __forceinline const s_platform_sound_playback_definition *sound_effect_ma
     }
     return result;
 }
-// @address 0x1faad0 sound_playback_has_sound_effect_components
+// @address 0x20b220 sound_playback_has_sound_effect_components
 bool sound_playback_has_sound_effect_components(long sound_index, long playback_index, const sound_effect_manager_definition **out_definition)
 {
     bool result = false;
@@ -116,7 +116,7 @@ bool sound_playback_has_sound_effect_components(long sound_index, long playback_
     return result;
 }
 
-// @address 0x1f9f28 sound_effect_manager_stop_all
+// @address 0x20a678 sound_effect_manager_stop_all
 extern "C" void sound_effect_manager_stop_all(void)
 {
     sound_effect_manager_iterator iterator;
@@ -290,7 +290,7 @@ void sound_effect_get_source(long sound_effect_index, s_sound_source *sound_sour
         sound_source->name = 0;
         break;
     default:
-        // match: 0x1fa7d8: assume(0) omits cmplwi-3/bge upper range guard on the source_type dispatch
+        // match: 0x20af28: assume(0) omits cmplwi-3/bge upper range guard on the source_type dispatch
         __assume(0);
     }
 }
@@ -357,7 +357,7 @@ long sound_effect_manager_create_impulse(long sound_index, s_sound_impulse_defin
     return result;
 }
 
-// @address 0x1fa140 ?sound_effect_stop_internal@@YAXJ@Z
+// @address 0x20a890 ?sound_effect_stop_internal@@YAXJ@Z
 void sound_effect_stop_internal(long effect_index)
 {
     s_sound_effect_datum *effect = datum_get<s_sound_effect_datum>(((s_data_array *)g_sound_effect_data), effect_index);
@@ -372,7 +372,7 @@ static __forceinline void sound_effect_manager_set_scale_manual_internal(long ef
     s_sound_effect_datum *effect = datum_get<s_sound_effect_datum>(((s_data_array *)g_sound_effect_data), effect_index);
     effect->manual_volume = scale;
 }
-// @address 0x1f9e68 ?sound_effect_manager_create_manual@@YAJJM@Z
+// @address 0x20a5b8 ?sound_effect_manager_create_manual@@YAJJM@Z
 long sound_effect_manager_create_manual(long playback_index, float scale)
 {
     long effect_index = -1;
@@ -392,7 +392,7 @@ long sound_effect_manager_create_manual(long playback_index, float scale)
     return effect_index;
 }
 
-// match: 0x12a0b8: the update loop requires deletion to inline; the public function remains out of line.
+// match: 0x13a028: the update loop requires deletion to inline; the public function remains out of line.
 static __forceinline void sound_effect_manager_delete_internal(long index)
 {
     s_sound_effect_datum *datum = datum_get<s_sound_effect_datum>(((s_data_array *)g_sound_effect_data), index);
@@ -403,7 +403,7 @@ static __forceinline void sound_effect_manager_delete_internal(long index)
     }
     ::datum_delete((s_data_array *)g_sound_effect_data, index);
 }
-// @address 0x12a0b8 ?sound_effects_update@@YAXXZ
+// @address 0x13a028 ?sound_effects_update@@YAXXZ
 void sound_effects_update()
 {
     sound_effect_manager_iterator iterator;
@@ -423,8 +423,8 @@ void sound_effects_update()
     }
 }
 
-// @address 0x36084 k_sound_effect_impulse_callbacks
-// @rdata 0x82036084..0x820360e0
+// @address 0x36680 k_sound_effect_impulse_callbacks
+// @rdata 0x82036680..0x820366dc
 const s_sound_event_callbacks k_sound_effect_impulse_callbacks =
 {
     sound_effect_track_origin_sound,
@@ -444,7 +444,7 @@ static const long k_sound_effect_manager_effect_refresh_states[3] = { 0, 1, 2 };
 static const long k_sound_effect_manager_game_refresh_states[4] = { 0, 1, 2, 2 };
 // @rdata-end
 
-// @address 0x1fa1a8
+// @address 0x20a8f8
 void sound_effect_update_components_internal(long effect_index, e_sound_effect_refresh_state effect_refresh_state)
 {
     s_sound_effect_datum *sound_effect = datum_get<s_sound_effect_datum>(g_sound_effect_data, effect_index);
@@ -464,7 +464,7 @@ void sound_effect_update_components_internal(long effect_index, e_sound_effect_r
         loop_parameters.alternate = looping->flags.test(4);
         loop_parameters.loop_state = looping->state;
     }
-    // match: 0x1fa1a8: value range assumption guides branch lowering
+    // match: 0x20a8f8: value range assumption guides branch lowering
     __assume((unsigned long)effect_refresh_state < 3);
     const sound_effect_manager_definition *definition = sound_effect->definition;
     for (long component_index = 0; component_index < definition->components.count; ++component_index)

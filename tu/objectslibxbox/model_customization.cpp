@@ -6,8 +6,8 @@
 #include "game/game_engine_settings_definitions.h"
 #include "cache/cache_files.h"
 #include "scenario/scenario.h"
-// @address 0x354d48 ?get_multiplayer_customized_model_character@@YAPAUs_multiplayer_customized_model_character@@W4e_player_model_choice@@@Z
-// @address 0x354de0 ?model_customization_get_overrides_for_placement@@YAXPBUs_player_appearance@@PAUobject_placement_data@@@Z
+// @address 0x36ac20 ?get_multiplayer_customized_model_character@@YAPAUs_multiplayer_customized_model_character@@W4e_player_model_choice@@@Z
+// @address 0x36acb8 ?model_customization_get_overrides_for_placement@@YAXPBUs_player_appearance@@PAUobject_placement_data@@@Z
 
 #include "interface/player_model_choice.h"
 #include "objects/model_customization_types.h"

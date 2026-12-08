@@ -1,13 +1,13 @@
 // blamlibxbox/multiplayer_definitions.obj: from the records 0x2e08b8 0x2e0908 0x2e0990 0x2e0b68 0x2e0bf0 0x2e0ca0 0x2e0d18 0x2e0da0
 // @flags /TP /O2
-// @address 0x2e08b8 scenario_multiplayer_globals_try_and_get_universal_data
-// @address 0x2e0908 ?multiplayer_universal_data_get_weapon_selection_definition_index@@YAJJ@Z
-// @address 0x2e0990 ?multiplayer_universal_data_get_random_weapon_definition_index@@YAJXZ
-// @address 0x2e0b68 multiplayer_universal_data_get_vehicle_selection_definition_index
-// @address 0x2e0bf0 multiplayer_universal_data_get_weapon_set_absolute_index_from_string_id
-// @address 0x2e0ca0 ?multiplayer_universal_data_weapon_set_try_and_get@@YAPBUs_multiplayer_weapon_set@@F@Z
-// @address 0x2e0d18 multiplayer_universal_data_get_vehicle_set_absolute_index_from_string_id
-// @address 0x2e0da0 multiplayer_universal_data_vehicle_set_try_and_get
+// @address 0x2f6208 scenario_multiplayer_globals_try_and_get_universal_data
+// @address 0x2f6258 ?multiplayer_universal_data_get_weapon_selection_definition_index@@YAJJ@Z
+// @address 0x2f62e0 ?multiplayer_universal_data_get_random_weapon_definition_index@@YAJXZ
+// @address 0x2f64b8 multiplayer_universal_data_get_vehicle_selection_definition_index
+// @address 0x2f6540 multiplayer_universal_data_get_weapon_set_absolute_index_from_string_id
+// @address 0x2f65f0 ?multiplayer_universal_data_weapon_set_try_and_get@@YAPBUs_multiplayer_weapon_set@@F@Z
+// @address 0x2f6668 multiplayer_universal_data_get_vehicle_set_absolute_index_from_string_id
+// @address 0x2f66f0 multiplayer_universal_data_vehicle_set_try_and_get
 #include "game/multiplayer_definitions.h"
 #include "tag_files/tag_types.h"
 #include "game/game_engine_settings_definitions.h"

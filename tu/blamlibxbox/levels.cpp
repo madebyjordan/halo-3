@@ -63,8 +63,8 @@ struct levels_campaign_datum
 s_levels_globals g_level_globals;
 struct _bink_globals;
 struct s_synchronization_globals;
-// @address 0x74b80c g_runtime_state_allocation
-// @address 0x74b540 g_current_language
+// @address 0x76b844 g_runtime_state_allocation
+// @address 0x76b578 g_current_language
 
 
 
@@ -116,7 +116,7 @@ static __forceinline void levels_critical_section_leave(long index)
     RtlLeaveCriticalSection((_RTL_CRITICAL_SECTION *)&globals->objects[index].critical_section);
 }
 
-// @address 0xa6e18 levels_initialize
+// @address 0xb6bf8 levels_initialize
 extern "C" void levels_initialize()
 {
     memset(&g_level_globals, 0, sizeof(g_level_globals));
@@ -144,7 +144,7 @@ static __forceinline bool levels_enumeration_in_progress()
     return g_level_globals.enumeration_task_id != -1 && g_level_globals.enumeration_complete.peek() == 0;
 }
 
-// @address 0x1e50f8 levels_dispose
+// @address 0x1f5070 levels_dispose
 extern "C" void levels_dispose()
 {
     if (levels_enumeration_in_progress())
@@ -164,18 +164,18 @@ extern "C" void levels_dispose()
         data_dispose(g_level_globals.multiplayer_levels);
 }
 
-// @address 0x1e51e8 ?levels_dispose_from_old_map@@YAXXZ
+// @address 0x1f5160 ?levels_dispose_from_old_map@@YAXXZ
 void levels_dispose_from_old_map()
 {
     content_catalogue_update_active_map_items(game_globals->options.game_mode == 3);
 }
 
-// @address 0x5bec98 ?levels_initialize_for_new_map@@YAXXZ
+// @address 0x233de8 ?levels_initialize_for_new_map@@YAXXZ
 void levels_initialize_for_new_map(void)
 {
 }
 
-// @address 0x1e5330 levels_try_and_get_insertion
+// @address 0x1f52a8 levels_try_and_get_insertion
 extern "C" bool levels_try_and_get_insertion(long unique_id, levels_insertion_datum *result)
 {
     bool found = false;
@@ -195,7 +195,7 @@ extern "C" bool levels_try_and_get_insertion(long unique_id, levels_insertion_da
     return found;
 }
 
-// @address 0x1e53f0 levels_find_campaign_for_map_name
+// @address 0x1f5368 levels_find_campaign_for_map_name
 extern "C" long levels_find_campaign_for_map_name(const char *name)
 {
     long campaign_id = -1;
@@ -219,7 +219,7 @@ extern "C" long levels_find_campaign_for_map_name(const char *name)
     return campaign_id;
 }
 
-// @address 0x1e5500 levels_get_campaign_map_index
+// @address 0x1f5478 levels_get_campaign_map_index
 extern "C" short levels_get_campaign_map_index(long campaign_id, long map_id)
 {
     short result = -1;
@@ -245,7 +245,7 @@ extern "C" short levels_get_campaign_map_index(long campaign_id, long map_id)
     return result;
 }
 
-// @address 0x1e5620 levels_get_main_campaign_map_count
+// @address 0x1f5598 levels_get_main_campaign_map_count
 extern "C" long levels_get_main_campaign_map_count()
 {
     long map_count = 0;
@@ -270,7 +270,7 @@ extern "C" long levels_get_main_campaign_map_count()
 }
 
 
-// @address 0x1e5768 levels_get_default_multiplayer_map_id
+// @address 0x1f56e0 levels_get_default_multiplayer_map_id
 extern "C" long levels_get_default_multiplayer_map_id(void)
 {
     long smallest_map_id = -1;
@@ -292,7 +292,7 @@ extern "C" long levels_get_default_multiplayer_map_id(void)
 }
 
 
-// @address 0x1e5828 levels_is_map_type_allowed
+// @address 0x1f57a0 levels_is_map_type_allowed
 extern "C" bool levels_is_map_type_allowed(long type)
 {
     bool result = true;
@@ -303,7 +303,7 @@ extern "C" bool levels_is_map_type_allowed(long type)
     return result;
 }
 
-// @address 0x1e58e8 levels_get_multiplayer_map_ids
+// @address 0x1f5860 levels_get_multiplayer_map_ids
 extern "C" void levels_get_multiplayer_map_ids(long *unique_ids, long *count)
 {
     long written = 0;
@@ -329,7 +329,7 @@ extern "C" void levels_get_multiplayer_map_ids(long *unique_ids, long *count)
     *count = written;
 }
 
-// @address 0x1e5a18 levels_get_map_scenario_path
+// @address 0x1f5cb8 levels_get_map_scenario_path
 extern "C" char *levels_get_map_scenario_path(long campaign_id, long map_id, char *name, long name_size)
 {
     internal_critical_section_enter(22);
@@ -353,7 +353,7 @@ extern "C" char *levels_get_map_scenario_path(long campaign_id, long map_id, cha
     return name;
 }
 
-// @address 0x1e7238 levels_try_and_get_datum
+// @address 0x1f7700 levels_try_and_get_datum
 extern "C" bool levels_try_and_get_datum(s_data_array *data, int unique_id, s_datum *result)
 {
     bool found = false;
@@ -405,7 +405,7 @@ static __forceinline bool levels_index_in_range(long index, long base, long coun
     return index - base >= 0 && index - base < count;
 }
 
-// @address 0x21bed8 levels_is_index_in_range
+// @address 0x22ca20 levels_is_index_in_range
 extern "C" unsigned char levels_is_index_in_range(const s_cache_file_resource_element_set *set, long index)
 {
     bool result = false;
@@ -429,7 +429,7 @@ extern "C" unsigned char levels_is_index_in_range(const s_cache_file_resource_el
 
 
 
-// @address 0x4d8ca8 levels_get_campaign_map_display_name
+// @address 0x4f10a8 levels_get_campaign_map_display_name
 extern "C" bool levels_get_campaign_map_display_name(long unused, wchar_t *name, long name_size)
 {
     bool result = false;
@@ -452,7 +452,7 @@ static __forceinline unsigned char levels_campaign_map_list_busy()
     return busy;
 }
 
-// @address 0x1e5208 levels_get_campaign_map_ids
+// @address 0x1f5180 levels_get_campaign_map_ids
 extern "C" void levels_get_campaign_map_ids(long campaign_id, long *map_ids, long *count)
 {
     long map_count = 0;
@@ -485,7 +485,7 @@ extern "C" void levels_get_campaign_map_ids(long campaign_id, long *map_ids, lon
     *count = map_count;
 }
 
-// @address 0xa6cf8 levels_update
+// @address 0xb6ad8 levels_update
 extern "C" void levels_update(void)
 {
     long handle;
@@ -534,7 +534,7 @@ static __forceinline void levels_byte_swap_wide_string(wchar_t *string, long cou
     }
 }
 
-// @address 0x1e66a0 levels_add_campaign
+// @address 0x1f6ac0 levels_add_campaign
 extern "C" void levels_add_campaign(const s_levels_campaign_source *source, bool byte_swap, const char *map_directory, bool downloadable)
 {
     internal_critical_section_enter(22);
@@ -598,7 +598,7 @@ static __forceinline const char *levels_get_default_map_directory()
     return "d:\\maps\\";
 }
 
-// @address 0x1e6b28 levels_add_map
+// @address 0x1f6f48 levels_add_map
 extern "C" void levels_add_map(const s_levels_map_source *source, bool byte_swap, const char *map_directory, bool downloadable)
 {
     internal_critical_section_enter(22);

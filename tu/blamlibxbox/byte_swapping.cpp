@@ -1,7 +1,7 @@
 // blamlibxbox/byte_swapping.obj: from the records 0x21a128 0x21a188
 // @flags /TP /O2 /Oc
-// @address 0x21a128 byte_swap_array
-// @address 0x21a188 byte_swap_element
+// @address 0x22ac70 byte_swap_array
+// @address 0x22acd0 byte_swap_element
 #include <ppcintrinsics.h>
 #include "memory/byte_swapping.h"
 #include "memory/byte_swapping_types.h"

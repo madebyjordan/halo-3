@@ -1,9 +1,9 @@
 // blamlibxbox/havok_runtime_pool.obj: from the records 0x1039b0 0x103ae8 0x103d80 0x1040b0 0x1042e0 0x1043d8 0x104420 0x1044d8 0x260350 0x2e0168 0x2e04d0 0x2e0548 0x2e0558 0x2e05b0 0x2e0608
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x1044d8 ?free_chunk_batch@c_runtime_pool@@UAAXPAPAXHH@Z
-// @address 0x2e0548 ?print_memory_stats@c_runtime_pool@@UAAXPAVphys_out_stream@@@Z
-// @address 0x2e0608 ?deallocate_chunk_internal@c_runtime_pool@@QAAXPAXHW4phys_memory_class@@@Z
+// @address 0x1143a0 ?free_chunk_batch@c_runtime_pool@@UAAXPAPAXHH@Z
+// @address 0x2f5e98 ?print_memory_stats@c_runtime_pool@@UAAXPAVphys_out_stream@@@Z
+// @address 0x2f5f58 ?deallocate_chunk_internal@c_runtime_pool@@QAAXPAXHW4phys_memory_class@@@Z
 #include "structures/structure_seam_globals.h"
 #include "tag_files/tag_groups.h"
 #include "structures/structure_runtime_resources.h"
@@ -15,8 +15,8 @@
 #include "math/matrix_math_types.h"
 #include "cseries/cseries_wrapped.h"
 #include "cseries/cseries.h"
-// @address 0x1043d8 ?vertex_ids_to_vertices_impl@c_collision_surface_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
-// @address 0x104420 ?free_chunk_batch@c_havok_memory@@UAAXPAPAXHH@Z
+// @address 0x1142a0 ?vertex_ids_to_vertices_impl@c_collision_surface_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x1142e8 ?free_chunk_batch@c_havok_memory@@UAAXPAPAXHH@Z
 #include <vectorintrinsics.h>
 #include <string.h>
 #include "physics/breakable_surfaces.h"
@@ -47,7 +47,7 @@ struct phys_memory_stats;
 #include "phys/phys_critical_section.h"
 
 #include "physics/havok_runtime_pool_class.h"
-// @address 0x2e04d0 ??_Gc_runtime_pool@@UAAPAXI@Z
+// @address 0x2f5e20 ??_Gc_runtime_pool@@UAAPAXI@Z
 
 
 #include "scenario/scenario_tag.h"
@@ -82,7 +82,7 @@ static __forceinline const phys_shape *havok_runtime_pool_shape_result_get(c_chi
 }
 
 
-// @address 0x1039b0 ?allocate_chunk_batch@c_runtime_pool@@UAAXPAPAXHH@Z
+// @address 0x113878 ?allocate_chunk_batch@c_runtime_pool@@UAAXPAPAXHH@Z
 void c_runtime_pool::allocate_chunk_batch(void **blocks, int count, int size)
 {
     havok_critical_section_enter(&m_critical_section);
@@ -102,7 +102,7 @@ void c_runtime_pool::allocate_chunk_batch(void **blocks, int count, int size)
     m_critical_section.leave();
 }
 
-// @address 0x1040b0 havok_runtime_pool_is_surface_enabled
+// @address 0x113f78 havok_runtime_pool_is_surface_enabled
 extern "C" bool havok_runtime_pool_is_surface_enabled(long structure_bsp_index, long, long, long surface_key)
 {
     bool enabled = true;
@@ -156,12 +156,12 @@ extern "C" bool havok_runtime_pool_is_surface_enabled(long structure_bsp_index, 
 }
 
 extern "C" {
-// @address 0xee94e0 g_havok_runtime_pool_cache
+// @address 0xf0b5a0 g_havok_runtime_pool_cache
 
 }
 
 
-// @address 0x1042e0 havok_runtime_pool_cache_try_and_get
+// @address 0x1141a8 havok_runtime_pool_cache_try_and_get
 extern "C" bool havok_runtime_pool_cache_try_and_get(long type, unsigned long key, void **storage)
 {
     bool found = false;
@@ -210,7 +210,7 @@ static __forceinline const collision_bsp *havok_runtime_pool_collision_bsp_get(l
 
 
 
-// @address 0x103d80 ?get_child_shape@c_environment_surface_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
+// @address 0x113c48 ?get_child_shape@c_environment_surface_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
 const phys_shape *c_environment_surface_shape::get_child_shape(unsigned int key, char (&buffer)[512]) const
 {
     c_child_shape_result result;
@@ -267,7 +267,7 @@ const phys_shape *c_environment_surface_shape::get_child_shape(unsigned int key,
     return havok_runtime_pool_shape_result_get(result);
 }
 
-// @address 0xa430e0 g_havok_memory_globals
+// @address 0xa651a0 g_havok_memory_globals
 
 
 
@@ -339,7 +339,7 @@ namespace
 }
 
 
-// @address 0x103ae8 ?allocate_chunk_internal@c_runtime_pool@@QAAPAXHW4phys_memory_class@@@Z
+// @address 0x1139b0 ?allocate_chunk_internal@c_runtime_pool@@QAAPAXHW4phys_memory_class@@@Z
 void *c_runtime_pool::allocate_chunk_internal(int size, phys_memory_class memory_class)
 {
     void *block = 0;
@@ -360,7 +360,7 @@ void *c_runtime_pool::allocate_chunk_internal(int size, phys_memory_class memory
 }
 
 
-// @address 0x260350 havok_runtime_pool_cache_allocate_entry
+// @address 0x271810 havok_runtime_pool_cache_allocate_entry
 extern "C" void *havok_runtime_pool_cache_allocate_entry(long type, unsigned long key)
 {
     long hash = ((key >> (type + 12) | key << (type + 20)) + (key >> (type + 24) | key << (type + 8)) + (key << (type + 36) | key << (type - 4)) + key) & 4095;
@@ -394,7 +394,7 @@ extern "C" void *havok_runtime_pool_cache_allocate_entry(long type, unsigned lon
 }
 
 
-// @address 0x2e0168 ??0c_runtime_pool@@QAA@XZ
+// @address 0x2f5ab8 ??0c_runtime_pool@@QAA@XZ
 c_runtime_pool::c_runtime_pool() : m_critical_section(4000)
 {
     m_page_start = 0;
@@ -432,7 +432,7 @@ void c_runtime_pool::print_memory_stats(phys_out_stream *stream)
     stream->printf("Statistics are disabled, please enable them in hkbase/config/hkConfigMemoryStats.h\n");
 }
 
-// @address 0x2e0558 ?allocate_chunk@c_runtime_pool@@UAAPAXHW4phys_memory_class@@@Z
+// @address 0x2f5ea8 ?allocate_chunk@c_runtime_pool@@UAAPAXHW4phys_memory_class@@@Z
 void *c_runtime_pool::allocate_chunk(int size, phys_memory_class memory_class)
 {
     void *block = 0;
@@ -442,7 +442,7 @@ void *c_runtime_pool::allocate_chunk(int size, phys_memory_class memory_class)
     return block;
 }
 
-// @address 0x2e05b0 ?free_chunk@c_runtime_pool@@UAAXPAXHW4phys_memory_class@@@Z
+// @address 0x2f5f00 ?free_chunk@c_runtime_pool@@UAAXPAXHW4phys_memory_class@@@Z
 void c_runtime_pool::free_chunk(void *block, int size, phys_memory_class memory_class)
 {
     havok_critical_section_enter(&m_critical_section);
@@ -456,46 +456,46 @@ void c_runtime_pool::deallocate_chunk_internal(void *block, int size, phys_memor
 }
 
 // The runtime pool serves paged chunks only; runtime blocks trap if reached.
-// @address 0x1b65a8 ?allocate_runtime_block@c_runtime_pool@@UAAPAXHW4phys_memory_class@@@Z
+// @address 0x26fa68 ?allocate_runtime_block@c_runtime_pool@@UAAPAXHW4phys_memory_class@@@Z
 void *c_runtime_pool::allocate_runtime_block(int, phys_memory_class)
 {
     __debugbreak();
-    // match: 0x1b65a8: unreachable hint keeps the body a single trap word
+    // match: 0x26fa68: unreachable hint keeps the body a single trap word
     __assume(0);
 }
 
-// @address 0x1b65a8 ?free_runtime_block@c_runtime_pool@@UAAXPAXHW4phys_memory_class@@@Z
+// @address 0x26fa68 ?free_runtime_block@c_runtime_pool@@UAAXPAXHW4phys_memory_class@@@Z
 void c_runtime_pool::free_runtime_block(void *, int, phys_memory_class)
 {
     __debugbreak();
-    // match: 0x1b65a8: unreachable hint keeps the body a single trap word
+    // match: 0x26fa68: unreachable hint keeps the body a single trap word
     __assume(0);
 }
 
-// @address 0x1b65a8 ?preallocate_runtime_block@c_runtime_pool@@UAAXHW4phys_memory_class@@@Z
+// @address 0x26fa68 ?preallocate_runtime_block@c_runtime_pool@@UAAXHW4phys_memory_class@@@Z
 void c_runtime_pool::preallocate_runtime_block(int, phys_memory_class)
 {
     __debugbreak();
-    // match: 0x1b65a8: unreachable hint keeps the body a single trap word
+    // match: 0x26fa68: unreachable hint keeps the body a single trap word
     __assume(0);
 }
 
-// @address 0x1b65a8 ?provide_runtime_block@c_runtime_pool@@UAAXPAXHW4phys_memory_class@@@Z
+// @address 0x26fa68 ?provide_runtime_block@c_runtime_pool@@UAAXPAXHW4phys_memory_class@@@Z
 void c_runtime_pool::provide_runtime_block(void *, int, phys_memory_class)
 {
     __debugbreak();
-    // match: 0x1b65a8: unreachable hint keeps the body a single trap word
+    // match: 0x26fa68: unreachable hint keeps the body a single trap word
     __assume(0);
 }
 
-// @address 0x1b65a8 ?release_runtime_blocks@c_runtime_pool@@UAAXXZ
+// @address 0x26fa68 ?release_runtime_blocks@c_runtime_pool@@UAAXXZ
 void c_runtime_pool::release_runtime_blocks()
 {
     __debugbreak();
-    // match: 0x1b65a8: unreachable hint keeps the body a single trap word
+    // match: 0x26fa68: unreachable hint keeps the body a single trap word
     __assume(0);
 }
 
-// @address 0x5bec98 ?getStatSynopsis@c_runtime_pool@@UAAXPAUhkMemoryStatistics@@@Z
+// @address 0x233de8 ?getStatSynopsis@c_runtime_pool@@UAAXPAUhkMemoryStatistics@@@Z
 void c_runtime_pool::getStatSynopsis(phys_memory_stats *) {}
 

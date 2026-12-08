@@ -9,16 +9,16 @@
 #include "networking/session/network_session_peer_properties_status_flags_types.h"
 #include "networking/logic/life_cycle/peer_property_flag_test_types.h"
 #include "shell/shell.h"
-// @address 0x3e80d8 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_arbitration@@UAA?AW4e_life_cycle_state_transition_type@@XZ
-// @address 0x3e8250 ?enter@c_life_cycle_state_handler_matchmaking_arbitration@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
-// @address 0x3e8388 ?exit@c_life_cycle_state_handler_matchmaking_arbitration@@UAAXPAVc_life_cycle_state_handler@@@Z
-// @address 0x3e8530 ?update_arbitration@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
-// @address 0x3e86c0 ?session_membership_matches_arbitration_registration_results@c_life_cycle_state_handler_matchmaking_arbitration@@AAA_NXZ
-// @address 0x3e8890 ?mark_arbitration_complete@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
-// @address 0x3e8900 ?update_start_match@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
-// @address 0x3e8a48 ?update_initial_stats_write@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
-// @address 0x3e8c10 ?ready_to_start@c_life_cycle_state_handler_matchmaking_arbitration@@AAA_NXZ
-// @address 0x3e8e18 ?update_repeated_play@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
+// @address 0x400e30 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_arbitration@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x400fa8 ?enter@c_life_cycle_state_handler_matchmaking_arbitration@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x4010e0 ?exit@c_life_cycle_state_handler_matchmaking_arbitration@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x401288 ?update_arbitration@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
+// @address 0x401418 ?session_membership_matches_arbitration_registration_results@c_life_cycle_state_handler_matchmaking_arbitration@@AAA_NXZ
+// @address 0x4015e8 ?mark_arbitration_complete@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
+// @address 0x401658 ?update_start_match@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
+// @address 0x4017a0 ?update_initial_stats_write@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
+// @address 0x401968 ?ready_to_start@c_life_cycle_state_handler_matchmaking_arbitration@@AAA_NXZ
+// @address 0x401b70 ?update_repeated_play@c_life_cycle_state_handler_matchmaking_arbitration@@AAAXXZ
 #include "cseries/cseries_types.h"
 #include <string.h>
 #include "networking/logic/network_session_interface.h"
@@ -76,7 +76,7 @@ static __forceinline void life_cycle_arbitration_flag_set(unsigned int *flags, u
 }
 
 extern "C" {
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 }
 struct s_network_configuration;
 static __forceinline unsigned long arbitration_network_time_get() {
@@ -647,7 +647,7 @@ static __forceinline bool life_cycle_handler_matchmaking_arbitration_composition
     return valid;
 }
 
-// @address 0x3e7b48 ?update@c_life_cycle_state_handler_matchmaking_arbitration@@UAAXXZ
+// @address 0x4008a0 ?update@c_life_cycle_state_handler_matchmaking_arbitration@@UAAXXZ
 void c_life_cycle_state_handler_matchmaking_arbitration::update()
 {
     c_network_session *group_session = get_manager()->get_group_session();

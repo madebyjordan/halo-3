@@ -1,6 +1,6 @@
 // interfacelibxbox/gui_game_browser_search_criteria.obj: from the records 0x4e8238
 // @flags /TP /O2
-// @address 0x4e8238 ?get_current_model_element@c_gui_model_widget@@QAAPAUs_runtime_model_widget_element@@XZ
+// @address 0x501eb8 ?get_current_model_element@c_gui_model_widget@@QAAPAUs_runtime_model_widget_element@@XZ
 
 #include "interface/gui_screens/game_browser/gui_game_browser_search_criteria.h"
 #include "interface/gui_model_widget_types.h"

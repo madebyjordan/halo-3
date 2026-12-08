@@ -1,28 +1,28 @@
 // hkdynamics/hkPhysicsSystem.obj: from the records 0x6585f8 0x658610 0x658670 0x6586d0 0x658770 0x658810 0x658898 0x658920 0x6589b0 0x658a40 0x658a60 0x658a70 0x658ad0 0x658d28 0x658ff0 0x6595b0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x6585f8 ?destroy_loaded_physics_system@@YAXPAX@Z
-// @address 0x658610 ?remove_rigid_body@phys_physics_system@@QAAXH@Z
-// @address 0x658670 ?remove_volume@phys_physics_system@@QAAXH@Z
-// @address 0x6586d0 ?remove_constraint@phys_physics_system@@QAAXH@Z
-// @address 0x658770 ?remove_action@phys_physics_system@@QAAXH@Z
-// @address 0x658810 ?add_system_rigid_body@phys_physics_system@@QAAXPAVphys_rigid_body@@@Z
-// @address 0x658898 ?add_volume@phys_physics_system@@QAAXPAVphys_volume@@@Z
-// @address 0x658920 ?add_world_constraint@phys_physics_system@@QAAXPAVphys_constraint@@@Z
-// @address 0x6589b0 ?add_world_action@phys_physics_system@@QAAXPAVphys_action@@@Z
-// @address 0x658a40 ?fixup_loaded_physics_system@@YAXPAX@Z
-// @address 0x658a60 ?get_physics_system_vtable@@YAPBXXZ
-// @address 0x658a70 ??0phys_physics_system@@QAA@XZ
-// @address 0x658ad0 ??1phys_physics_system@@UAA@XZ
-// @address 0x658d28 ?copy@phys_physics_system@@QAAXABV1@@Z
-// @address 0x658ff0 ?clone@phys_physics_system@@QBAPAV1@XZ
-// @address 0x6595b0 ??_Gphys_physics_system@@UAAPAXI@Z
+// @address 0x66e858 ?destroy_loaded_physics_system@@YAXPAX@Z
+// @address 0x66e870 ?remove_rigid_body@phys_physics_system@@QAAXH@Z
+// @address 0x66e8d0 ?remove_volume@phys_physics_system@@QAAXH@Z
+// @address 0x66e930 ?remove_constraint@phys_physics_system@@QAAXH@Z
+// @address 0x66e9d0 ?remove_action@phys_physics_system@@QAAXH@Z
+// @address 0x66ea70 ?add_system_rigid_body@phys_physics_system@@QAAXPAVphys_rigid_body@@@Z
+// @address 0x66eaf8 ?add_volume@phys_physics_system@@QAAXPAVphys_volume@@@Z
+// @address 0x66eb80 ?add_world_constraint@phys_physics_system@@QAAXPAVphys_constraint@@@Z
+// @address 0x66ec10 ?add_world_action@phys_physics_system@@QAAXPAVphys_action@@@Z
+// @address 0x66eca0 ?fixup_loaded_physics_system@@YAXPAX@Z
+// @address 0x66ecc0 ?get_physics_system_vtable@@YAPBXXZ
+// @address 0x66ecd0 ??0phys_physics_system@@QAA@XZ
+// @address 0x66ed30 ??1phys_physics_system@@UAA@XZ
+// @address 0x66ef88 ?copy@phys_physics_system@@QAAXABV1@@Z
+// @address 0x66f250 ?clone@phys_physics_system@@QBAPAV1@XZ
+// @address 0x66f810 ??_Gphys_physics_system@@UAAPAXI@Z
 #include "phys/phys_physics_system.h"
 #include "phys/phys_dynamics.h"
 #include "phys/phys_action.h"
 #include "phys/phys_constraint.h"
 
-// match: 0x658ff0: clone inlines the constructor body; called out of line, clone shrinks 76 bytes
+// match: 0x66f250: clone inlines the constructor body; called out of line, clone shrinks 76 bytes
 // __forceinline is Xbox-only: the PC link needs an out-of-line copy for hkWorld's new hkPhysicsSystem calls.
 // The declarator is spelled twice so __forceinline stays glued to it: the xdk6130 link optimizer drops the inline
 // when a #if/#endif gap (and its #line) splits them across lines (lane-check showed -76B at 0x658ff0).

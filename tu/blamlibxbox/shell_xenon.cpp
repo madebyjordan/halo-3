@@ -1,11 +1,11 @@
 // blamlibxbox/shell_xenon.obj: from the records 0x197c70 0x197f30 0x1982e8 0x198338 0x198490 0x198670 0x1988a8 0x198970 0x198a18 0x1aeb68
 // @flags /TP /O2 /Oc
-// @shared_bss 0x828a1ee0..0x828a1ef8
-// @address 0x8a1eb8 g_shell_allocator_hook
-// @address 0x7db1d8 g_shell_timing_globals
-// @address 0x96e760 g_game_state_procs
-// @address 0x74b80c g_runtime_state_allocation
-// @address 0x7d1da0 input_globals
+// @shared_bss 0x828c3f38..0x828c3f50
+// @address 0x8c3f10 g_shell_allocator_hook
+// @address 0x7fc258 g_shell_timing_globals
+// @address 0x9907c0 g_game_state_procs
+// @address 0x76b844 g_runtime_state_allocation
+// @address 0x7f2e20 input_globals
 
 /* The game's XMemFree hook: frees through XMemFreeDefault unless the block belongs to an allocator the game
    handles itself (allocator id 130 with physical, protect-2 memory, or the id registered in g_shell_allocator_hook). */
@@ -78,9 +78,9 @@ void *g_shell_havok_memory;
 }
 #endif
 
-// @address 0x93ddf0 g_font_globals
-// @address 0x96e7b8 g_font_cache_channels
-// @address 0x8c46bd g_rasterizer_main_initialized
+// @address 0x95fe50 g_font_globals
+// @address 0x990818 g_font_cache_channels
+// @address 0x8e6719 g_rasterizer_main_initialized
 
 struct D3DDevice;
 
@@ -132,11 +132,11 @@ private:
     };
 };
 
-// @address 0x949a98 g_shell_physical_memory_stage
+// @address 0x96baf8 g_shell_physical_memory_stage
 
 enum memory_stage;
 
-// @address 0x1988a8 shell_alloc_memory
+// @address 0x1a8818 shell_alloc_memory
 void *shell_alloc_memory(unsigned long size, unsigned long attributes)
 {
   s_alloc_attributes *attr = (s_alloc_attributes *)&attributes;
@@ -156,7 +156,7 @@ void *shell_alloc_memory(unsigned long size, unsigned long attributes)
     result = shell_alloc_physical_memory(size, *attr);
   return result;
 }
-// @address 0x198970 shell_free_memory
+// @address 0x1a88e0 shell_free_memory
 void shell_free_memory(void *address, unsigned long attributes)
 {
   s_alloc_attributes *attr = (s_alloc_attributes *)&attributes;
@@ -169,10 +169,10 @@ void shell_free_memory(void *address, unsigned long attributes)
   XMemFreeDefault(address, attributes);
 }
 
-// @address 0x58d720 GetProcessHeap
+// @address 0x5a38c0 GetProcessHeap
 
 // The game's global operator delete: frees through the process heap.
-// @address 0x198a18 ??3@YAXPAX@Z
+// @address 0x1a8988 ??3@YAXPAX@Z
 void __cdecl operator delete(void *p)
 {
     if (p != 0) {
@@ -181,7 +181,7 @@ void __cdecl operator delete(void *p)
 }
 
 // The game's startup stub: runs main on a 640 KB thread, waits for it, then exits.
-// @address 0x1982e8 shell_start_main_thread
+// @address 0x1a8258 shell_start_main_thread
 int shell_start_main_thread(void)
 {
     void *thread = CreateThread(0, 0xA0000, reinterpret_cast<LPTHREAD_START_ROUTINE>(main), 0, 0, 0);
@@ -196,7 +196,7 @@ static __forceinline long shell_xenon_exception_filter(unsigned long exception_c
     return main_exception_handle_crash();
 }
 
-// @address 0x198338 main
+// @address 0x1a82a8 main
 int main(void)
 {
     physical_memory_system_malloc(0x1a790000, (void *)0xa5470000, 4);
@@ -233,12 +233,12 @@ int main(void)
 }
 
 extern "C" {
-// @address 0x8a1eaf g_cache_files_globals
+// @address 0x8c3f07 g_cache_files_globals
 }
 
 // Detects whether the game is running from the DVD: reads the disc header through the
 // library and checks its type string, then reports the result to the status console.
-// @address 0x198670 shell_test_dvd_presence
+// @address 0x1a85e0 shell_test_dvd_presence
 void shell_test_dvd_presence(void)
 {
     char buffer[256];
@@ -256,7 +256,7 @@ void shell_test_dvd_presence(void)
 
 /* ---- shell dispose: inlined dispose code of the subsystems torn down at shell exit ---- */
 
-// @address 0x197f30 shell_dispose
+// @address 0x1a7ea0 shell_dispose
 extern "C" void shell_dispose(void)
 {
     game_state_shell_dispose();
@@ -296,7 +296,7 @@ extern "C" void shell_dispose(void)
     cseries_dispose();
 }
 
-// @address 0x1aeb68 shell_alloc_physical_memory
+// @address 0x1beb48 shell_alloc_physical_memory
 void *shell_alloc_physical_memory(unsigned long size, s_alloc_attributes attributes)
 {
     if (attributes.physical_memory == 1 && attributes.memory_protect == 2) {
@@ -313,16 +313,16 @@ void *shell_alloc_physical_memory(unsigned long size, s_alloc_attributes attribu
 
 extern "C" {
 
-// @address 0x8e3dd8 g_global_preferences_storage
+// @address 0x905e38 g_global_preferences_storage
 }
 
-// @address 0x5bec98 ?shell_halt_on_pure_virtual_call@@YAXXZ
+// @address 0x233de8 ?shell_halt_on_pure_virtual_call@@YAXXZ
 void shell_halt_on_pure_virtual_call()
 {
     ASSERT("calling pure virtual function!");
 }
 
-// @address 0x197c70 shell_initialize
+// @address 0x1a7be0 shell_initialize
 extern "C" unsigned char shell_initialize(long parameter) {
     _set_purecall_handler(shell_halt_on_pure_virtual_call);
     QueryPerformanceFrequency((LARGE_INTEGER *)&g_shell_timing_globals.frequency);
@@ -403,8 +403,8 @@ extern "C" unsigned char shell_initialize(long parameter) {
     return true;
 }
 
-// @address 0x580c98 GetVolumeInformationA
-// @address 0x58dd40 _set_purecall_handler
+// @address 0x596e38 GetVolumeInformationA
+// @address 0x5a3ee0 _set_purecall_handler
 
 s_allocator_hook g_shell_allocator_hook;
 shell_xenon_timing_globals g_shell_timing_globals;

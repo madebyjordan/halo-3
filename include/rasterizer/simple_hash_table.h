@@ -72,7 +72,7 @@ public:
         return index % capacity;
     }
 
-    // match: 0x1835e0: keep iterator_next an ordinary inline COMDAT in the lens-flare loop.
+    // match: 0x193658: keep iterator_next an ordinary inline COMDAT in the lens-flare loop.
     inline long iterator_next(long index)
     {
         if (entry_count == 0)

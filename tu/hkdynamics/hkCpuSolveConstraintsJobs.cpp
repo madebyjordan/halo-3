@@ -1,11 +1,11 @@
 // hkdynamics/hkCpuSolveConstraintsJobs.obj: from the records 0x660430 0x660480 0x660538 0x6605a0 0x6605f8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x660430 ?phys_cpu_solve_apply_gravity_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
-// @address 0x660480 ?phys_cpu_solve_constraint_batch_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
-// @address 0x660538 ?phys_cpu_solve_integrate_vels_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
-// @address 0x6605a0 ?phys_cpu_solve_export_results_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
-// @address 0x6605f8 ?phys_cpu_solve_constraints_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
+// @address 0x676750 ?phys_cpu_solve_apply_gravity_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
+// @address 0x6767a0 ?phys_cpu_solve_constraint_batch_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
+// @address 0x676858 ?phys_cpu_solve_integrate_vels_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
+// @address 0x6768c0 ?phys_cpu_solve_export_results_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
+// @address 0x676918 ?phys_cpu_solve_constraints_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
 #include "phys/phys_cpu_solve_constraints_jobs.h"
 #include "phys/phys_dynamics.h"
 #include "phys/phys_job_queue.h"

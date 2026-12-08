@@ -13,7 +13,7 @@ typedef void (*rasterizer_sampler_texture_reference_call)(long, const c_rasteriz
 typedef void (*rasterizer_sampler_texture_reference_call)(long, c_rasterizer_texture_ref);
 #endif
 
-// match: 0x44b7c0, 0x1665f8, 0x488618: union conversion retains the reference
+// match: 0x4625d8, 0x176668, 0x49f8e8: union conversion retains the reference
 // call alive while invoking the canonical sampler setter.
 static __forceinline void rasterizer_set_sampler_texture_reference(long sampler, const c_rasterizer_texture_ref &texture)
 {

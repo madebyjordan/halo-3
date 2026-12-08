@@ -160,7 +160,7 @@ public:
     static phys_bool has_room_for_schemas(phys_solver_resources &resources, phys_constraint **constraints, int solver_constraint_count);
     static void integrate_one_step(const phys_solver_info &solver_info, const phys_step_info &step_info,
         const phys_vel_accum *accum_array, phys_entity *const *entities, int solver_entity_count);
-    // match: 0x65e720: retain the accepted noalias contract when moving the solver-setup declaration.
+    // match: 0x674a40: retain the accepted noalias contract when moving the solver-setup declaration.
     static __declspec(noalias) int compute_solve_buffer_offsets(class phys_island &p0, char *p1, int p2, struct phys_build_jacobian_task_header &p3);
     static int compute_solver_buffer_size(class phys_island &p0);
     static void add_schemas_internal(phys_solver_resources &s, phys_constraint **constraints, int solver_constraint_count,

@@ -1,7 +1,7 @@
 // hkconstraintsolver/hkSolverGetToiVelocities.obj: from the records 0x7070b0
 // @compiler xdk4314
 // @flags /TP /O2 /Oc /QVMXReserve
-// @address 0x7070b0 phys_solve_toi_violating_vel
+// @address 0x71d278 phys_solve_toi_violating_vel
 
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
@@ -33,7 +33,7 @@ namespace phys_solver
 }
 
 
-// @address 0x7070b0
+// @address 0x71d278
 extern "C" int phys_solve_toi_violating_vel(void *info, const phys_schema *schema_list,
     const phys_vel_accum *vel_accums, int max_num_velocities, phys_real *velocities_out)
 {

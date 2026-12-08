@@ -1,6 +1,6 @@
 // hkdynamics/hkCpuIntegrateMotionJob.obj: from the records 0x6603b0
 // @flags /TP /O1
-// @address 0x6603b0 ?phys_cpu_integrate_motion_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
+// @address 0x6766d0 ?phys_cpu_integrate_motion_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
 #include "phys/phys_cpu_integrate_motion_job.h"
 
 #include "phys/phys_job_queue.h"

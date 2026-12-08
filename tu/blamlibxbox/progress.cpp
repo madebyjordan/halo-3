@@ -1,9 +1,9 @@
 // blamlibxbox/progress.obj: from the records 0x1e4878 0x219d28 0x219dd8 0x219ed8
 // @flags /TP /O2 /Oc
-// @address 0x1e4878 progress_finish_crash_report
-// @address 0x219d28 progress_new
-// @address 0x219dd8 progress_update_with_description
-// @address 0x219ed8 progress_done
+// @address 0x1f47f0 progress_finish_crash_report
+// @address 0x22a870 progress_new
+// @address 0x22a920 progress_update_with_description
+// @address 0x22aa20 progress_done
 #include "cseries/crt_xdk.h"
 #include <ppcintrinsics.h>
 #include <math.h>
@@ -12,10 +12,10 @@
 #include "cseries/progress.h"
 #include "main/main_crash_report_progress.h"
 
-// @address 0x7e8788 progress_globals
+// @address 0x809808 progress_globals
 s_progress_globals progress_globals;
 
-// @address 0x96df30 g_main_crash_upload_progress
+// @address 0x98ff90 g_main_crash_upload_progress
 s_main_crash_report_progress g_main_crash_upload_progress;
 
 // 0x1e4878

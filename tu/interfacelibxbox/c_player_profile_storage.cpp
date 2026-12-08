@@ -136,8 +136,8 @@ typedef char profile_io_write_request_offset[(sizeof(void *) != 4 || ((offsetof(
 typedef char profile_io_write_storage_offset[(sizeof(void *) != 4 || ((offsetof(s_async_profile_io_storage, write_storage) == 0x38))) ? 1 : -1];
 typedef char profile_io_storage_size[(sizeof(void *) != 4 || ((sizeof(s_async_profile_io_storage) == 0x168))) ? 1 : -1];
 
-// @address 0x24684 g_xenon_profile_setting_ids
-// @address 0x897860 g_async_profile_io_storage
+// @address 0x246e0 g_xenon_profile_setting_ids
+// @address 0x8b93d8 g_async_profile_io_storage
 extern "C" {
 s_async_profile_io_storage g_async_profile_io_storage[k_number_of_controllers];
 }
@@ -171,7 +171,7 @@ static __forceinline unsigned long get_profile_read_buffer_size(e_controller_ind
     return buffer_size;
 }
 }
-// @address 0x4a4a20 ?success@c_profile_read_overlapped_task@@UAAXK@Z
+// @tu0-address 0x4a4a20 ?success@c_profile_read_overlapped_task@@UAAXK@Z
 void c_profile_read_overlapped_task::success(unsigned long return_result)
 {
     c_player_profile_storage_scope_lock lock;
@@ -232,7 +232,7 @@ void c_profile_read_overlapped_task::success(unsigned long return_result)
     overlapped_free(results);
 }
 
-// @address 0x4a4c80 ?failure@c_profile_read_overlapped_task@@UAAXKKK@Z
+// @address 0x4bc2f8 ?failure@c_profile_read_overlapped_task@@UAAXKKK@Z
 void c_profile_read_overlapped_task::failure(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error)
 {
     long error_name;
@@ -279,12 +279,12 @@ unsigned long c_profile_write_overlapped_task::start(void *overlapped)
 }
 
 // Empty body: the base failure is empty and March's event block compiles out in release.
-// @address 0x5bec98 ?failure@c_profile_write_overlapped_task@@UAAXKKK@Z
+// @address 0x233de8 ?failure@c_profile_write_overlapped_task@@UAAXKKK@Z
 void c_profile_write_overlapped_task::failure(unsigned long, unsigned long, unsigned long)
 {
 }
 
-// @address 0x4a4ef0 ?complete@c_profile_write_overlapped_task@@UAAXXZ
+// @tu0-address 0x4a4ef0 ?complete@c_profile_write_overlapped_task@@UAAXXZ
 void c_profile_write_overlapped_task::complete()
 {
     c_player_profile_interface *profile = controller_get((e_controller_index)controller_index)->get_player_profile_interface();
@@ -298,7 +298,7 @@ void c_profile_write_overlapped_task::complete()
     profile->propagate_settings();
 }
 
-// @address 0x4a4da0 ?complete@c_profile_read_overlapped_task@@UAAXXZ
+// @address 0x4bc418 ?complete@c_profile_read_overlapped_task@@UAAXXZ
 void c_profile_read_overlapped_task::complete()
 {
     c_player_profile_storage_scope_lock lock;
@@ -374,7 +374,7 @@ void read_player_profile_interface_from_xenon_profile(e_controller_index control
     }
 }
 
-// @address 0x4a55f8 player_profile_interface_apply_settings
+// @address 0x4bcef0 player_profile_interface_apply_settings
 void player_profile_interface_apply_settings(c_player_profile_interface *profile, XUSER_READ_PROFILE_SETTING_RESULT *results, const unsigned long *setting_ids)
 {
     for (unsigned int index = 0; index < results->dwSettingsLen; ++index) {
@@ -416,7 +416,7 @@ void player_profile_interface_apply_settings(c_player_profile_interface *profile
     }
 }
 
-// @address 0x4a5ce0 ?initialize_saved_game_block_from_profile_interface@@YAXPBVc_player_profile_interface@@PAUs_storage_block_version15@@@Z
+// @address 0x4bd5c8 ?initialize_saved_game_block_from_profile_interface@@YAXPBVc_player_profile_interface@@PAUs_storage_block_version15@@@Z
 void initialize_saved_game_block_from_profile_interface(const c_player_profile_interface *profile,
     s_storage_block_version15 *block)
 {
@@ -497,7 +497,7 @@ void initialize_saved_game_block_from_profile_interface(const c_player_profile_i
 }
 
 
-// @address 0x4a52a8 ?write_player_profile_interface_to_xenon_profile@@YAXW4e_controller_index@@PAVc_player_profile_interface@@@Z
+// @address 0x4bc9c0 ?write_player_profile_interface_to_xenon_profile@@YAXW4e_controller_index@@PAVc_player_profile_interface@@@Z
 void write_player_profile_interface_to_xenon_profile(e_controller_index controller_index, c_player_profile_interface *profile)
 {
     c_player_profile_storage_scope_lock lock;
@@ -525,7 +525,7 @@ void write_player_profile_interface_to_xenon_profile(e_controller_index controll
 #endif
 }
 
-// @address 0x4a57b8 initialize_interface_with_xenon_global_gamercard_settings
+// @address 0x4bd0b0 initialize_interface_with_xenon_global_gamercard_settings
 void initialize_interface_with_xenon_global_gamercard_settings(const s_storage_block_version15 *block, c_player_profile_interface *profile)
 {
     profile->set_controller_look_inverted(block->controller_look_inverted, false);

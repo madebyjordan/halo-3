@@ -1,7 +1,7 @@
 // LIBCMT/strncpy_s.obj: from the records 0x948e8
 // @compiler xdk6130
 // @flags /TC /O1 /Oc
-// @address 0x948e8 strncpy_s
+// @address 0xa4688 strncpy_s
 /* XDK CRT strncpy_s.c (strncpy_s); libcMT.lib builds it /O1 /Gy */
 #include <stdlib.h>
 #include "cseries/crt_internal.h"

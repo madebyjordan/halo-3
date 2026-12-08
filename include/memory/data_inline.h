@@ -1,7 +1,7 @@
 #ifndef MEMORY_DATA_INLINE_H
 #define MEMORY_DATA_INLINE_H
 
-// match: 0x85528: the shifted Boolean helper preserves the srwi/clrlwi pair; TEST_BIT resized datum_delete by -4 bytes.
+// match: 0x95528: the shifted Boolean helper preserves the srwi/clrlwi pair; TEST_BIT resized datum_delete by -4 bytes.
 static __forceinline bool flag_test(unsigned short flags, int bit)
 {
     return (flags >> bit) & 1;
@@ -13,7 +13,7 @@ static __forceinline bool flag_test(unsigned long flags, long bit)
     return (flags >> bit) & 1;
 }
 
-// match: 0x1ec3f8: March data_connect calls byte_swap_memory(&next_identifier, 1, -2); the case bodies must fold to the shift/or pair at 1-trip call sites.
+// match: 0x1fc8c0: March data_connect calls byte_swap_memory(&next_identifier, 1, -2); the case bodies must fold to the shift/or pair at 1-trip call sites.
 static __forceinline void byte_swap_memory(void *memory, long count, long code)
 {
     switch (code) {

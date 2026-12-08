@@ -11,13 +11,13 @@
 #include "game/game_engine_variant_definitions.h"
 #include "game/game_engine_assault_variant.h"
 #include "game/game_engine_traits.h"
-// @address 0x26bdf8 game_engine_juggernaut_variant_set_from_definition
-// @address 0x266b48 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
-// @address 0x2bc148 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
-// @address 0x26c678 ?validate@c_game_engine_assault_variant@@UAAXXZ
-// @address 0x26c8b0 ?set@c_game_engine_assault_variant@@QAAXPBV1@@Z
-// @address 0x26ca60 ?encode@c_game_engine_assault_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x27d210 game_engine_juggernaut_variant_set_from_definition
+// @address 0x277f98 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
+// @address 0x2d1a88 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
+// @address 0x27da90 ?validate@c_game_engine_assault_variant@@UAAXXZ
+// @address 0x27dcc8 ?set@c_game_engine_assault_variant@@QAAXPBV1@@Z
+// @address 0x27de78 ?encode@c_game_engine_assault_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
 
 struct s_assault_unit_definition
 {
@@ -132,7 +132,7 @@ static __forceinline void assault_traits_initialize_player_traits(c_player_trait
     assault_traits_initialize_sensor(&traits->m_sensor_traits);
 }
 
-// @address 0x26c4c8 ?initialize@c_game_engine_assault_variant@@UAAXXZ
+// @address 0x27d8e0 ?initialize@c_game_engine_assault_variant@@UAAXXZ
 void c_game_engine_assault_variant::initialize()
 {
     c_game_engine_base_variant::initialize();
@@ -152,7 +152,7 @@ void c_game_engine_assault_variant::initialize()
     assault_traits_initialize_player_traits(&m_arming_traits);
 }
 
-// @address 0x26c678 ?validate@c_game_engine_assault_variant@@UAAXXZ
+// @address 0x27da90 ?validate@c_game_engine_assault_variant@@UAAXXZ
 void c_game_engine_assault_variant::validate()
 {
     c_game_engine_assault_variant local;
@@ -160,7 +160,7 @@ void c_game_engine_assault_variant::validate()
     set(&local);
 }
 
-// @address 0x26c8b0 ?set@c_game_engine_assault_variant@@QAAXPBV1@@Z
+// @address 0x27dcc8 ?set@c_game_engine_assault_variant@@QAAXPBV1@@Z
 void c_game_engine_assault_variant::set(const c_game_engine_assault_variant *variant)
 {
     c_game_engine_base_variant::set(variant);
@@ -179,7 +179,7 @@ void c_game_engine_assault_variant::set(const c_game_engine_assault_variant *var
     set_arming_traits(variant->get_arming_traits(), true);
 }
 
-// @address 0x26ca60 ?encode@c_game_engine_assault_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27de78 ?encode@c_game_engine_assault_variant@@UBAXPAVc_bitstream@@@Z
 void c_game_engine_assault_variant::encode(c_bitstream *packet) const
 {
     c_game_engine_base_variant::encode(packet);
@@ -198,7 +198,7 @@ void c_game_engine_assault_variant::encode(c_bitstream *packet) const
 }
 
 
-// @address 0x26bdf8 game_engine_juggernaut_variant_set_from_definition
+// @address 0x27d210 game_engine_juggernaut_variant_set_from_definition
 extern "C" void game_engine_juggernaut_variant_set_from_definition(s_assault_unit_variant *variant, const s_assault_unit_definition *definition)
 {
     game_engine_base_variant_set((c_game_engine_base_variant *)variant, (const s_game_engine_base_variant_definition *)definition, _game_engine_juggernaut);
@@ -272,8 +272,8 @@ extern "C" void game_engine_juggernaut_variant_set_from_definition(s_assault_uni
     variant->m_juggernaut_traits.set(game_engine_settings_player_traits_get_by_name(definition->juggernaut_traits), true);
 }
 
-// @address 0x40700 k_game_variant_score_time_values
-// @rdata 0x82040700..0x82040710
+// @address 0x40d40 k_game_variant_score_time_values
+// @rdata 0x82040d40..0x82040d50
 const short k_game_variant_score_time_values[] = { 0, 15, 30, 60, 120, 300, -1, 0 };
 // @rdata-end
 
@@ -282,7 +282,7 @@ static __forceinline short assault_traits_lookup_sudden_death_time(short index)
     return k_game_variant_score_time_values[index];
 }
 
-// @address 0x26c6d0 game_engine_assault_variant_set_from_definition
+// @address 0x27dae8 game_engine_assault_variant_set_from_definition
 extern "C" void game_engine_assault_variant_set_from_definition(
     c_game_engine_assault_variant *variant, const s_game_engine_assault_variant_definition *definition)
 {
@@ -329,7 +329,7 @@ extern "C" void game_engine_assault_variant_set_from_definition(
     variant->m_arming_traits.set(game_engine_settings_player_traits_get_by_name(definition->arming_traits), true);
 }
 
-// @address 0x26cb50 ?decode@c_game_engine_assault_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27df68 ?decode@c_game_engine_assault_variant@@UAAXPAVc_bitstream@@@Z
 void c_game_engine_assault_variant::decode(c_bitstream *packet)
 {
     initialize();

@@ -7,47 +7,47 @@
 #include <string.h>
 #include <stdlib.h>
 #include "phys/phys_thread_memory.h"
-// @address 0x60e250 ?sprintf@phys_string@@SAHPADPBDZZ
-// @address 0x60e2d0 ?str_casecmp@phys_string@@SAHPBD0@Z
-// @address 0x60e3b8 ?str_ncasecmp@phys_string@@SAHPBD0H@Z
-// @address 0x60e4e8 ?str_len@phys_string@@SAHPBD@Z
-// @address 0x60e520 ?atof@phys_string@@SAMPBD@Z
-// @address 0x60e560 ?str_lwr@phys_string@@SAPADPAD@Z
-// @address 0x60e5a8 ?str_upr@phys_string@@SAPADPAD@Z
-// @address 0x60e608 ?mem_compare@phys_string@@SAHPBX0H@Z
-// @address 0x60e6d8 ?begins_with@phys_string@@QBA?AVphys_bool@@PBD@Z
-// @address 0x60e730 ?string_ends_with@phys_string@@QBA?AVphys_bool@@ABV1@@Z
-// @address 0x60e790 ?string_ends_with@phys_string@@QBA?AVphys_bool@@PBD@Z
-// @address 0x60e820 ?str_dup@phys_string@@SAPADPBD@Z
-// @address 0x60e930 ?release_string_memory@string_rep@phys_string@@QAAXXZ
-// @address 0x60e988 ?clone@string_rep@phys_string@@QBAPAU12@XZ
-// @address 0x60ea10 ?create@string_rep@phys_string@@SAPAU12@H@Z
-// @address 0x60f108 ?to_upper_case@phys_string@@QBA?AV1@XZ
-// @address 0x60f1a8 ?to_lower_case@phys_string@@QBA?AV1@XZ
-// @address 0x60ed90 ??Hphys_string@@QBA?AV0@PBD@Z
-// @address 0x60f248 ?replace@phys_string@@QBA?AV1@DDW4replace_mode@1@@Z
-// @address 0x60e1c0 ?string_to_upper@phys_string@@SADD@Z
-// @address 0x60e1e0 ?string_to_lower@phys_string@@SADD@Z
-// @address 0x60e200 ?vsnprintf@phys_string@@SAHPADHPBDPAX@Z
-// @address 0x60e298 ?str_cmp@phys_string@@SAHPBD0@Z
-// @address 0x60e2c8 ?str_ncmp@phys_string@@SAHPBD0H@Z
-// @address 0x60e4b8 ?str_cpy@phys_string@@SAXPADPBD@Z
-// @address 0x60e4d8 ?str_ncpy@phys_string@@SAXPADPBDH@Z
-// @address 0x60e510 ?atoi@phys_string@@SAHPBD@Z
-// @address 0x60e548 ?str_str@phys_string@@SAPBDPBD0@Z
-// @address 0x60e550 ?str_chr@phys_string@@SAPBDPBDH@Z
-// @address 0x60e558 ?str_rchr@phys_string@@SAPBDPBDH@Z
-// @address 0x60e5f0 ?mem_copy@phys_string@@SAXPAXPBXH@Z
-// @address 0x60e5f8 ?mem_move@phys_string@@SAXPAXPBXH@Z
-// @address 0x60e600 ?mem_fill@phys_string@@SAXPAXHH@Z
-// @address 0x60e648 ?array_index_of@phys_string@@QBAHDHH@Z
-// @address 0x60e690 ?last_index_of@phys_string@@QBAHDHH@Z
-// @address 0x60ea78 ?begins_with@phys_string@@QBA?AVphys_bool@@ABV1@@Z
-// @address 0x60ecf8 ??Hphys_string@@QBA?AV0@ABV0@@Z
-// @address 0x60ee48 ??Yphys_string@@QAAAAV0@ABV0@@Z
-// @address 0x60ef50 ??Yphys_string@@QAAAAV0@PBD@Z
-// @address 0x60f070 ?substr@phys_string@@QBA?AV1@HH@Z
-// @address 0x60f2d0 ?replace@phys_string@@QBA?AV1@ABV1@0W4replace_mode@1@@Z
+// @address 0x624450 ?sprintf@phys_string@@SAHPADPBDZZ
+// @address 0x6244d0 ?str_casecmp@phys_string@@SAHPBD0@Z
+// @address 0x6245b8 ?str_ncasecmp@phys_string@@SAHPBD0H@Z
+// @address 0x6246e8 ?str_len@phys_string@@SAHPBD@Z
+// @address 0x624720 ?atof@phys_string@@SAMPBD@Z
+// @address 0x624760 ?str_lwr@phys_string@@SAPADPAD@Z
+// @address 0x6247a8 ?str_upr@phys_string@@SAPADPAD@Z
+// @address 0x624808 ?mem_compare@phys_string@@SAHPBX0H@Z
+// @address 0x6248d8 ?begins_with@phys_string@@QBA?AVphys_bool@@PBD@Z
+// @address 0x624930 ?string_ends_with@phys_string@@QBA?AVphys_bool@@ABV1@@Z
+// @address 0x624990 ?string_ends_with@phys_string@@QBA?AVphys_bool@@PBD@Z
+// @address 0x624a20 ?str_dup@phys_string@@SAPADPBD@Z
+// @address 0x624b30 ?release_string_memory@string_rep@phys_string@@QAAXXZ
+// @address 0x624b88 ?clone@string_rep@phys_string@@QBAPAU12@XZ
+// @address 0x624c10 ?create@string_rep@phys_string@@SAPAU12@H@Z
+// @address 0x625308 ?to_upper_case@phys_string@@QBA?AV1@XZ
+// @address 0x6253a8 ?to_lower_case@phys_string@@QBA?AV1@XZ
+// @address 0x624f90 ??Hphys_string@@QBA?AV0@PBD@Z
+// @address 0x625448 ?replace@phys_string@@QBA?AV1@DDW4replace_mode@1@@Z
+// @address 0x6243c0 ?string_to_upper@phys_string@@SADD@Z
+// @address 0x6243e0 ?string_to_lower@phys_string@@SADD@Z
+// @address 0x624400 ?vsnprintf@phys_string@@SAHPADHPBDPAX@Z
+// @address 0x624498 ?str_cmp@phys_string@@SAHPBD0@Z
+// @address 0x6244c8 ?str_ncmp@phys_string@@SAHPBD0H@Z
+// @address 0x6246b8 ?str_cpy@phys_string@@SAXPADPBD@Z
+// @address 0x6246d8 ?str_ncpy@phys_string@@SAXPADPBDH@Z
+// @address 0x624710 ?atoi@phys_string@@SAHPBD@Z
+// @address 0x624748 ?str_str@phys_string@@SAPBDPBD0@Z
+// @address 0x624750 ?str_chr@phys_string@@SAPBDPBDH@Z
+// @address 0x624758 ?str_rchr@phys_string@@SAPBDPBDH@Z
+// @address 0x6247f0 ?mem_copy@phys_string@@SAXPAXPBXH@Z
+// @address 0x6247f8 ?mem_move@phys_string@@SAXPAXPBXH@Z
+// @address 0x624800 ?mem_fill@phys_string@@SAXPAXHH@Z
+// @address 0x624848 ?array_index_of@phys_string@@QBAHDHH@Z
+// @address 0x624890 ?last_index_of@phys_string@@QBAHDHH@Z
+// @address 0x624c78 ?begins_with@phys_string@@QBA?AVphys_bool@@ABV1@@Z
+// @address 0x624ef8 ??Hphys_string@@QBA?AV0@ABV0@@Z
+// @address 0x625048 ??Yphys_string@@QAAAAV0@ABV0@@Z
+// @address 0x625150 ??Yphys_string@@QAAAAV0@PBD@Z
+// @address 0x625270 ?substr@phys_string@@QBA?AV1@HH@Z
+// @address 0x6254d0 ?replace@phys_string@@QBA?AV1@ABV1@0W4replace_mode@1@@Z
 #pragma intrinsic(strcmp)
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
@@ -111,7 +111,7 @@ int phys_string::vsnprintf(char *buffer, int count, const char *format, void *ar
   return result;
 }
 
-// @address 0x60e208 ?format_string_n@phys_string@@SAHPADHPBDZZ
+// @address 0x624408 ?format_string_n@phys_string@@SAHPADHPBDZZ
 int phys_string::format_string_n(char *buffer, int count, const char *format, ...)
 {
     va_list arglist;
@@ -326,7 +326,7 @@ char *phys_string::str_dup(const char *string)
   return copy;
 }
 
-// @address 0x60e8a8 ?str_ndup@phys_string@@SAPADPBDH@Z
+// @address 0x624aa8 ?str_ndup@phys_string@@SAPADPBDH@Z
 char *phys_string::str_ndup(const char *string, int count)
 {
   int n = strlen(string);
@@ -338,7 +338,7 @@ char *phys_string::str_ndup(const char *string, int count)
   return copy;
 }
 
-// match: 0x60eaf8: inline expands the deallocation into printf, both operator+= and replace; out of line each calls it (28 to 84 bytes shorter)
+// match: 0x624cf8: inline expands the deallocation into printf, both operator+= and replace; out of line each calls it (28 to 84 bytes shorter)
 #if defined(_XBOX) && !defined(__clang__)
 inline void phys_string::string_rep::release_string_memory()
 #else
@@ -383,7 +383,7 @@ phys_bool phys_string::begins_with(const phys_string &prefix) const
   return begins_with(prefix.data);
 }
 
-// @address 0x60ea80 ?set_capacity@phys_string@@QAAXH@Z
+// @address 0x624c80 ?set_capacity@phys_string@@QAAXH@Z
 void phys_string::set_capacity(int capacity)
 {
   if (get_rep()->capacity < capacity) {
@@ -564,7 +564,7 @@ __forceinline void phys_string::set_string_length(int n)
   data = alloc_rep(n)->data;
 }
 
-// @address 0x60eaf8 ?printf@phys_string@@QAAXPBDZZ
+// @address 0x624cf8 ?printf@phys_string@@QAAXPBDZZ
 void phys_string::printf(const char *format_str, ...)
 {
   if (get_rep()->reference_count > 0 || get_rep()->capacity + 13 < 51) {

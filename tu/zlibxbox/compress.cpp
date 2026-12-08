@@ -33,9 +33,9 @@
 
 #define DEF_MEM_LEVEL 8
 
-// @address 0x397b98 z_deflate
+// @address 0x3adab8 z_deflate
 
-// @address 0x3975b8 compress3
+// @address 0x3ad4d8 compress3
 extern "C" int compress3(uLongf *destLen, int level, voidpf opaque, z_streamp stream)
 {
     int err;

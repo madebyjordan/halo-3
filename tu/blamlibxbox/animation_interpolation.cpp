@@ -9,7 +9,7 @@
 
 #include "cseries/cseries.h"
 
-// @address 0x2aee0 k_standard_interpolation_time
+// @address 0x2b438 k_standard_interpolation_time
 #if !defined(_XBOX) || defined(__clang__)
 const float k_standard_interpolation_time = 0.26666668f;
 #endif

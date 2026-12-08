@@ -1,7 +1,7 @@
 // objectslibxbox/units.obj: from the records 0x99650 0x99d70 0x9a2c8 0x9a6a8 0xa02a0 0xa0328 0xa1a18 0xa1cb8 0xa1d78 0xa1fd8 0xa8730 0xa8828 0xadef0 0xadf48 0xb5d30 0xbf368 0xc04a8 0xc17e8 0xd7830 0xd8058 0xd8120 0xd83c0 0xd84b0 0xd8688 0xd9170 0xd9308 0xd9470 0xd9970 0xd9cc8 0xda138 0xda2e8 0xda370 0xda660 0xe83c0 0xf52c8 0x1031d8 0x110d00 0x11e598 0x122b60 0x12ba38 0x12f438 0x12f520 0x130598 0x1dcbf0 0x20d080 0x321558 0x3216a8 0x3216e8 0x321898 0x3220e0 0x322150 0x322390 0x322500 0x322f40 0x3231b0 0x323978 0x323bc8 0x323d58 0x323f00 0x323fd8 0x324270 0x3243d8 0x3244b8 0x324588 0x324878 0x324a88 0x324c20 0x324f70 0x325000 0x325178 0x325260 0x325780 0x325898 0x3259f0 0x325ba8 0x325f28 0x3269b8 0x326df8 0x327258 0x3272c8 0x3273c0 0x327440 0x327610 0x327738 0x327838 0x3278a0 0x327ab0 0x327b38 0x327bb0 0x327e80 0x327fa0 0x328108 0x328220 0x3282f0 0x328378 0x328558 0x328738 0x3287f0 0x328908 0x329008 0x329148 0x3291b0 0x329390 0x329a20 0x329b30 0x329bf8 0x32a060 0x32a180 0x32a300 0x32a6b0 0x32a728 0x32a7f8 0x32a908 0x32a940 0x32abd8 0x32b010 0x32b298 0x32b440 0x32b820 0x32b890 0x32b900 0x32c598 0x32c7b0 0x32cb90 0x32ccc8 0x32cfe0 0x32d1d8 0x32d330 0x32d370 0x32d620 0x32d770 0x32d940 0x32dae0 0x32db50 0x32dbb8 0x32dc58 0x32dda8 0x32dfe0 0x32e0e0 0x32e1e0 0x32e278 0x32e350 0x32e440 0x32e608 0x32e728 0x32e838 0x32e920 0x32ead0 0x348600 0x353218 0x35be58 0x566488
 #include "game/players_global_data.h"
 #include "math/real_math_constant_pool.h"
-// @address 0x32938 k_real_constants_minus_one
+// @address 0x32f30 k_real_constants_minus_one
 #include "physics/havok.h"
 #include "ai/character_behavior_properties.h"
 // @flags /TP /O2 /Oc
@@ -64,8 +64,8 @@
 #include "simulation/game_interface/simulation_game_action.h"
 #include "sound/game_sound.h"
 #include "units/units.h"
-// @address 0x73d504 g_unit_entering_state_names
-// @address 0x74b910 g_havok_monitor_globals
+// @address 0x75d51c g_unit_entering_state_names
+// @address 0x76b940 g_havok_monitor_globals
 #include "interface/first_person_weapon_tls.h"
 #include "ai/actor_stimulus.h"
 #include "ai/ai.h"
@@ -160,57 +160,57 @@ struct unit_passenger_iterator;
 struct euler_axis_plan;
 struct s_game_sound_deterministic_permutation;
 #include "sound/game_sound_impulse.h"
-// @address 0xae678 ?normalize2d@@YAMPATreal_vector2d@@@Z
-// @address 0xa05d8 ?weapon_reloading@@YA_NJJPAF@Z
-// @address 0x34acb0 ?weapon_can_be_fired@@YA_NJ@Z
-// @address 0x3512d0 ?weapon_has_infinite_ammo@@YA_NJ@Z
-// @address 0xe2c20 ?object_wake@@YAXJ@Z
-// @address 0x323978 ?unit_update_active_camouflage@@YA_NJ@Z
-// @address 0x3259f0 ?unit_handle_weapon_state_change@@YAXJJJ@Z
-// @address 0x32e278 unit_update_dual_wield_weapons
-// @address 0x34b158 ?weapon_can_be_dual_wielded@@YA_NJ@Z
-// @address 0x325780 ?unit_check_ping_thresholds@@YAXJMMPAJ@Z
-// @address 0x325898 ?unit_compute_ping_type@@YAJJ_N00000MM@Z
-// @address 0x32e1e0 unit_get_boarding_progress
-// @address 0xd9470 ?unit_weapon_next_index@@YAFJJFF@Z
-// @address 0x32cb90 ?unit_start_running_blindly@@YAXJ@Z
-// @address 0x3291b0 ?unit_can_use_weapon_in_seat@@YA_NJJJ@Z
-// @address 0x328378 ?unit_can_pickup_equipment@@YA_NJJ@Z
-// @address 0xadef0 ?unit_get_head_position@@YAXJPATreal_point3d@@@Z
-// @address 0xadf48 ?unit_get_body_position@@YA_NJPATreal_point3d@@@Z
-// @address 0xa02a0 ?unit_inventory_get_must_be_readied_weapon@@YAFJ@Z
-// @address 0xa1a18 ?unit_inventory_next_grenade@@YAFJFF@Z
-// @address 0xa1cb8 ?begin@c_multi_unit_passenger_iterator@@QAAXJ@Z
-// @address 0xa1d78 ?next@c_multi_unit_passenger_iterator@@QAA_NXZ
-// @address 0xb5d30 ?unit_seat_get_occupant@@YAJJF@Z
-// @address 0xda2e8 ?unit_compute_boost_fraction@@YAMJ@Z
-// @address 0xda370 unit_vehicle_is_flying
-// @address 0xe83c0 ?limit3d@@YA_NPATreal_vector3d@@M@Z
-// @address 0xf52c8 ?unit_override_damage_info_material_type@@YA?AVc_global_material_type@@JV1@@Z
-// @address 0x1031d8 ?unit_passenger_iterator_next@@YAPAUunit_datum@@PAUunit_passenger_iterator@@@Z
-// @address 0x12f438 ?unit_build_unit_interface_state@@YAXJPAUunit_interface_state@@@Z
-// @address 0x12f520 chud_scripting_is_element_enabled
-// @address 0x130598 ?unit_get_current_backpack_weapon@@YAJJ@Z
-// @address 0x327838 ?unit_is_dying@@YA_NJ@Z
-// @address 0x327ab0 ?unit_get_driver_seat@@YAFJ@Z
-// @address 0x329a20 ?unit_test_pickup_with_mode@@YA_NJPBUunit_weapon_pickup_result@@W4e_weapon_addition_method@@PAF@Z
-// @address 0x32e920 ?unit_get_all_seats_internal@@YAXJPAUunit_seat_source@@PAFFE@Z
-// @address 0x327b38 ?unit_seat_test_flag@@YA_NJFW4e_unit_seat_flags@@@Z
-// @address 0x353218 unit_dialogue_set_variant
-// @address 0x9a2c8 ?unit_get_active_primary_weapon@@YAJJPAJ@Z
-// @address 0x20d080 ?set_wchar@?$c_static_string@$0CA@@@QAAXPB_W@Z
-// @address 0x324f70 ?unit_get_current_seat@@YAPAUunit_seat@@J@Z
-// @address 0x329148 ?unit_has_weapon_definition_index@@YA_NJJ@Z
-// @address 0x32a908 ?unit_handle_deleted_player@@YAXJJ@Z
-// @address 0x32d330 ?unit_detach_simulation_entity@@YAXJ@Z
-// @address 0x3269b8 ?unit_record_damage@@YAXJMF_NJW4e_game_team@@JE@Z
-// @address 0x3244b8 ?unit_has_seat_animation@@YA_NJJF@Z
-// @address 0x32dbb8 ?unit_active_camouflage_ding@@YAXJMM@Z
-// @address 0x32e0e0 ?unit_correct_dual_wield_state@@YAXJJ_N00@Z
-// @address 0x12ba38 ?unit_get_zoom_magnification@@YAMJF@Z
-// @address 0x329008 ?unit_put_away_weapon@@YA_NJF_N@Z
-// @address 0x32e440 ?data_mine_add_player_death_with_killer_data@@YAXPAVc_datamine@@JPBUs_damage_aftermath_result_data@@@Z
-// @address 0x32e608 ?data_mine_insert_sp_actor_death@@YAXJPBUs_damage_aftermath_result_data@@@Z
+// @address 0xbe458 ?normalize2d@@YAMPATreal_vector2d@@@Z
+// @address 0xb03b8 ?weapon_reloading@@YA_NJJPAF@Z
+// @address 0x360b88 ?weapon_can_be_fired@@YA_NJ@Z
+// @address 0x3671a8 ?weapon_has_infinite_ammo@@YA_NJ@Z
+// @address 0xf2a78 ?object_wake@@YAXJ@Z
+// @address 0x3397c0 ?unit_update_active_camouflage@@YA_NJ@Z
+// @address 0x33b840 ?unit_handle_weapon_state_change@@YAXJJJ@Z
+// @address 0x343cf0 unit_update_dual_wield_weapons
+// @address 0x361030 ?weapon_can_be_dual_wielded@@YA_NJ@Z
+// @address 0x33b5d0 ?unit_check_ping_thresholds@@YAXJMMPAJ@Z
+// @address 0x33b6e8 ?unit_compute_ping_type@@YAJJ_N00000MM@Z
+// @address 0x343c58 unit_get_boarding_progress
+// @address 0xe92c0 ?unit_weapon_next_index@@YAFJJFF@Z
+// @address 0x342608 ?unit_start_running_blindly@@YAXJ@Z
+// @address 0x33f000 ?unit_can_use_weapon_in_seat@@YA_NJJJ@Z
+// @address 0x33e1c8 ?unit_can_pickup_equipment@@YA_NJJ@Z
+// @address 0xbdcd0 ?unit_get_head_position@@YAXJPATreal_point3d@@@Z
+// @address 0xbdd28 ?unit_get_body_position@@YA_NJPATreal_point3d@@@Z
+// @address 0xb0080 ?unit_inventory_get_must_be_readied_weapon@@YAFJ@Z
+// @address 0xb17f8 ?unit_inventory_next_grenade@@YAFJFF@Z
+// @address 0xb1a98 ?begin@c_multi_unit_passenger_iterator@@QAAXJ@Z
+// @address 0xb1b58 ?next@c_multi_unit_passenger_iterator@@QAA_NXZ
+// @address 0xc5b18 ?unit_seat_get_occupant@@YAJJF@Z
+// @address 0xea138 ?unit_compute_boost_fraction@@YAMJ@Z
+// @address 0xea1c0 unit_vehicle_is_flying
+// @address 0xf8218 ?limit3d@@YA_NPATreal_vector3d@@M@Z
+// @address 0x105190 ?unit_override_damage_info_material_type@@YA?AVc_global_material_type@@JV1@@Z
+// @address 0x1130a0 ?unit_passenger_iterator_next@@YAPAUunit_datum@@PAUunit_passenger_iterator@@@Z
+// @address 0x13f3a8 ?unit_build_unit_interface_state@@YAXJPAUunit_interface_state@@@Z
+// @address 0x13f490 chud_scripting_is_element_enabled
+// @address 0x140508 ?unit_get_current_backpack_weapon@@YAJJ@Z
+// @address 0x33d688 ?unit_is_dying@@YA_NJ@Z
+// @address 0x33d900 ?unit_get_driver_seat@@YAFJ@Z
+// @address 0x33f870 ?unit_test_pickup_with_mode@@YA_NJPBUunit_weapon_pickup_result@@W4e_weapon_addition_method@@PAF@Z
+// @address 0x344398 ?unit_get_all_seats_internal@@YAXJPAUunit_seat_source@@PAFFE@Z
+// @address 0x33d988 ?unit_seat_test_flag@@YA_NJFW4e_unit_seat_flags@@@Z
+// @address 0x3690f0 unit_dialogue_set_variant
+// @address 0xaa0a0 ?unit_get_active_primary_weapon@@YAJJPAJ@Z
+// @address 0x21d7d0 ?set_wchar@?$c_static_string@$0CA@@@QAAXPB_W@Z
+// @address 0x33adc0 ?unit_get_current_seat@@YAPAUunit_seat@@J@Z
+// @address 0x33ef98 ?unit_has_weapon_definition_index@@YA_NJJ@Z
+// @address 0x340760 ?unit_handle_deleted_player@@YAXJJ@Z
+// @address 0x342da8 ?unit_detach_simulation_entity@@YAXJ@Z
+// @address 0x33c808 ?unit_record_damage@@YAXJMF_NJW4e_game_team@@JE@Z
+// @address 0x33a308 ?unit_has_seat_animation@@YA_NJJF@Z
+// @address 0x343630 ?unit_active_camouflage_ding@@YAXJMM@Z
+// @address 0x343b58 ?unit_correct_dual_wield_state@@YAXJJ_N00@Z
+// @address 0x13b9a8 ?unit_get_zoom_magnification@@YAMJF@Z
+// @address 0x33ee58 ?unit_put_away_weapon@@YA_NJF_N@Z
+// @address 0x343eb8 ?data_mine_add_player_death_with_killer_data@@YAXPAVc_datamine@@JPBUs_damage_aftermath_result_data@@@Z
+// @address 0x344080 ?data_mine_insert_sp_actor_death@@YAXJPBUs_damage_aftermath_result_data@@@Z
 #include <ppcintrinsics.h>
 #include <string.h>
 #include <stdlib.h>
@@ -460,7 +460,7 @@ static __forceinline bool unit_damage_ai_handle_killing_spree(long unit_index, s
 /* ---- game globals and action requests (shared by the functions below) ---- */
 
 /* Declarations shared by the natural additions. */
-// @address 0xed230 ?mover_is_in_entering_state@@YA_NJ@Z
+// @address 0xfd088 ?mover_is_in_entering_state@@YA_NJ@Z
 
 static __forceinline bool units_object_is_being_deleted(long index)
 {
@@ -468,20 +468,20 @@ static __forceinline bool units_object_is_being_deleted(long index)
 }
 
 
-// @address 0xedff8 ?action_submit@@YA_NJPBUaction_request@@@Z
-// @address 0xe9a90 ?character_definition_vitality_properties_get@@YAPAUcharacter_vitality_properties@@J@Z
-// @address 0x110a98 ?object_detach@@YAXJ@Z
-// @address 0x9cb80 ?object_get_velocities@@YAXJPATreal_vector3d@@0@Z
-// @address 0x329bf8 ?unit_seat_acceleration_update@@YAXJ@Z
-// @address 0x34ad70 ?weapon_is_zoomable@@YA_NJ@Z
+// @address 0xfdec0 ?action_submit@@YA_NJPBUaction_request@@@Z
+// @address 0xf98e8 ?character_definition_vitality_properties_get@@YAPAUcharacter_vitality_properties@@J@Z
+// @address 0x120960 ?object_detach@@YAXJ@Z
+// @address 0xac960 ?object_get_velocities@@YAXJPATreal_vector3d@@0@Z
+// @address 0x33fa48 ?unit_seat_acceleration_update@@YAXJ@Z
+// @address 0x360c48 ?weapon_is_zoomable@@YA_NJ@Z
 
-// @address 0x34b6b0 ?weapon_get_trigger_position@@YA_NJFPATreal_point3d@@@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x322500 ?unit_update_weapons@@YA_NJ@Z
-// @address 0xd9638 ?unit_dialogue_update@@YAXJ@Z
-// @address 0xa00b0 ?angle_between_normals3d@@YAMPBTreal_vector3d@@0@Z
-// @address 0xa7860 ?game_is_predicted@@YA_NXZ
-// @address 0x31ac78 ?object_disconnect_from_physics@@YAXJ@Z
+// @address 0x361588 ?weapon_get_trigger_position@@YA_NJFPATreal_point3d@@@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x338348 ?unit_update_weapons@@YA_NJ@Z
+// @address 0xe9488 ?unit_dialogue_update@@YAXJ@Z
+// @address 0xafe90 ?angle_between_normals3d@@YAMPBTreal_vector3d@@0@Z
+// @address 0xb7640 ?game_is_predicted@@YA_NXZ
+// @address 0x330aa0 ?object_disconnect_from_physics@@YAXJ@Z
 
 // 0x99650 natural source
 
@@ -519,7 +519,7 @@ bool unit_adjust_first_person_camera(long unit_index, real_vector3d *vector)
 }
 
 // 0x99d70 natural source
-// @address 0x99d70 ?unit_get_aiming_unit_index@@YAJJ@Z
+// @address 0xa9b48 ?unit_get_aiming_unit_index@@YAJJ@Z
 long unit_get_aiming_unit_index(long unit_index)
 {
     if (unit_index != NONE)
@@ -580,7 +580,7 @@ long unit_get_active_primary_weapon(long unit_index, long *owner_unit_index)
 }
 
 // 0x9a6a8 natural source
-// @address 0x9a6a8 ?unit_get_camera_position@@YAXJPATreal_point3d@@@Z
+// @address 0xaa480 ?unit_get_camera_position@@YAXJPATreal_point3d@@@Z
 static __forceinline long units_camera_motor_animation_get_state(long object_index)
 {
     unit_datum *unit = unit_get(object_index);
@@ -770,16 +770,16 @@ bool c_multi_unit_passenger_iterator::next()
     bool result = false;
     if (iterator->m_root_unit_index == iterator->m_unit_index) {
         if (iterator->m_next_object_index != NONE) {
-            // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+            // match: 0xb1b58: restrict prevents alias reloads across iterator writes
             s_object_header *__restrict headers = (s_object_header *)object_header_data->data;
             while (iterator->m_next_object_index != NONE) {
                 long object_index = iterator->m_next_object_index;
-                // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+                // match: 0xb1b58: restrict prevents alias reloads across iterator writes
                 unit_datum *__restrict object = (unit_datum *)headers[datum_index_to_absolute_index(object_index)].datum;
                 signed char type = object->object.object_type;
                 iterator->m_next_object_index = object->object.next_object_index;
                 if ((1 << type) & 0x1003) {
-                    // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+                    // match: 0xb1b58: restrict prevents alias reloads across iterator writes
                     unit_datum *__restrict unit = object;
                     result = true;
                     iterator->m_passenger_index = object_index;
@@ -790,11 +790,11 @@ bool c_multi_unit_passenger_iterator::next()
             }
         }
         if (!result) {
-            // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+            // match: 0xb1b58: restrict prevents alias reloads across iterator writes
             s_object_header *__restrict headers = (s_object_header *)object_header_data->data;
             long object_index = ((unit_datum *)headers[datum_index_to_absolute_index(iterator->m_root_unit_index)].datum)->object.first_child_object_index;
             while (object_index != NONE) {
-                // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+                // match: 0xb1b58: restrict prevents alias reloads across iterator writes
                 unit_datum *__restrict object = (unit_datum *)headers[datum_index_to_absolute_index(object_index)].datum;
                 if (((1 << object->object.object_type) & 0x1003) && FLAG_TEST(object->object.object_flags, 26))
                     break;
@@ -809,16 +809,16 @@ bool c_multi_unit_passenger_iterator::next()
     if (iterator->m_root_unit_index != iterator->m_unit_index) {
         while (iterator->m_unit_index != NONE) {
             if (iterator->m_next_object_index != NONE) {
-                // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+                // match: 0xb1b58: restrict prevents alias reloads across iterator writes
                 s_object_header *__restrict headers = (s_object_header *)object_header_data->data;
                 while (iterator->m_next_object_index != NONE) {
                     long object_index = iterator->m_next_object_index;
-                    // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+                    // match: 0xb1b58: restrict prevents alias reloads across iterator writes
                     unit_datum *__restrict object = (unit_datum *)headers[datum_index_to_absolute_index(object_index)].datum;
                     signed char type = object->object.object_type;
                     iterator->m_next_object_index = object->object.next_object_index;
                     if ((1 << type) & 0x1003) {
-                        // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+                        // match: 0xb1b58: restrict prevents alias reloads across iterator writes
                         unit_datum *__restrict unit = object;
                         result = true;
                         iterator->m_passenger_index = object_index;
@@ -831,11 +831,11 @@ bool c_multi_unit_passenger_iterator::next()
             if (result)
                 break;
             {
-                // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+                // match: 0xb1b58: restrict prevents alias reloads across iterator writes
                 s_object_header *__restrict headers = (s_object_header *)object_header_data->data;
                 long object_index = ((unit_datum *)headers[datum_index_to_absolute_index(iterator->m_unit_index)].datum)->object.next_object_index;
                 while (object_index != NONE) {
-                    // match: 0xa1d78: restrict prevents alias reloads across iterator writes
+                    // match: 0xb1b58: restrict prevents alias reloads across iterator writes
                     unit_datum *__restrict object = (unit_datum *)headers[datum_index_to_absolute_index(object_index)].datum;
                     if (((1 << object->object.object_type) & 0x1003) && FLAG_TEST(object->object.object_flags, 26))
                         break;
@@ -852,7 +852,7 @@ bool c_multi_unit_passenger_iterator::next()
 }
 
 // 0xa8730 natural source
-// @address 0xa8730 ?unit_control_clear@@YAXPAUunit_control_data@@@Z
+// @address 0xb8510 ?unit_control_clear@@YAXPAUunit_control_data@@@Z
 void unit_control_clear(unit_control_data *control)
 {
     memset(control, 0, sizeof(*control));
@@ -870,7 +870,7 @@ void unit_control_clear(unit_control_data *control)
 }
 
 // 0xa8828 natural source
-// @address 0xa8828 ?unit_control@@YAXJPBUunit_control_data@@@Z
+// @address 0xb8608 ?unit_control@@YAXJPBUunit_control_data@@@Z
 void unit_control(long unit_index, const unit_control_data *control)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -925,7 +925,7 @@ long unit_seat_get_occupant(long parent_index, short seat_index)
 
 
 // 0xbf368 natural source
-// @address 0xbf368 ?unit_get_aim_position@@YA_NJPATreal_point3d@@@Z
+// @address 0xcf158 ?unit_get_aim_position@@YA_NJPATreal_point3d@@@Z
 bool unit_get_aim_position(long unit_index, real_point3d *position)
 {
     object_marker marker;
@@ -946,7 +946,7 @@ bool unit_get_aim_position(long unit_index, real_point3d *position)
 }
 
 // 0xc04a8 natural source
-// @address 0xc04a8 ?unit_get_gun_position@@YA_NJ_NPATreal_point3d@@@Z
+// @address 0xd02d0 ?unit_get_gun_position@@YA_NJ_NPATreal_point3d@@@Z
 bool unit_get_gun_position(long unit_index, bool primary, real_point3d *position)
 {
     long weapon_index = unit_inventory_try_get_weapon(unit_index, unit_get(unit_index)->unit.current_weapon_index);
@@ -957,7 +957,7 @@ bool unit_get_gun_position(long unit_index, bool primary, real_point3d *position
 }
 
 
-// @address 0xda660 ?unit_post_update@@YA_NJ@Z
+// @address 0xea4b0 ?unit_post_update@@YA_NJ@Z
 bool unit_post_update(long unit_index)
 {
     unit_animation_update_mixing_board(unit_index);
@@ -965,7 +965,7 @@ bool unit_post_update(long unit_index)
 }
 
 // 0xd7830 natural source
-// @address 0xd7830 ?unit_update@@YA_NJ@Z
+// @address 0xe7680 ?unit_update@@YA_NJ@Z
 bool unit_update(long unit_index)
 {
     bool changed = false;
@@ -991,7 +991,7 @@ bool unit_update(long unit_index)
     return changed;
 }
 
-// @address 0xd8058 unit_set_facing
+// @address 0xe7ea8 unit_set_facing
 
 void unit_set_facing(long unit_index, const real_vector3d *a, const real_vector3d *b)
 {
@@ -1001,7 +1001,7 @@ void unit_set_facing(long unit_index, const real_vector3d *a, const real_vector3
     ::simulation_action_object_update(unit_index, 0x10000);
 }
 
-// @address 0xd8120 ?unit_delete@@YAXJ@Z
+// @address 0xe7f70 ?unit_delete@@YAXJ@Z
 void unit_delete(long unit_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -1015,7 +1015,7 @@ void unit_delete(long unit_index)
 
 // A 0..1 ratio of the object's +0x3e0 value: 0 when it is not positive; against its +0x3e4 limit, or the definition's
 // 0xd83c0 natural source
-// @address 0xd83c0 ?unit_get_weapon_dual_error_theta@@YAMJJ@Z
+// @address 0xe8210 ?unit_get_weapon_dual_error_theta@@YAMJJ@Z
 float unit_get_weapon_dual_error_theta(long unit_index, long weapon_index)
 {
     float theta = 1.0f;
@@ -1046,7 +1046,7 @@ float unit_get_weapon_dual_error_theta(long unit_index, long weapon_index)
 }
 
 // 0xd9308 natural source
-// @address 0xd9308 ?unit_has_seat_entrance_animation@@YA_NJJF@Z
+// @address 0xe9158 ?unit_has_seat_entrance_animation@@YA_NJJF@Z
 static __forceinline bool units_motor_animation_test_mode_and_state(long unit_index, long mode, long state)
 {
     const c_animation_manager *manager = (const c_animation_manager *)object_get_motor(unit_index);
@@ -1148,7 +1148,7 @@ c_global_material_type unit_override_damage_info_material_type(long unit_index, 
 }
 
 // the next object on the iterator's list whose type is 0, 1 or 12
-// match: 0x1031d8: restrict on the iterator prevents alias reloads across list writes
+// match: 0x1130a0: restrict on the iterator prevents alias reloads across list writes
 struct unit_datum * unit_passenger_iterator_next(struct unit_passenger_iterator * __restrict iterator)
 {
     unit_datum *result = 0;
@@ -1197,7 +1197,7 @@ float unit_get_zoom_magnification(long unit_index, short zoom_level)
     return magnification;
 }
 
-// match: 0x12f438: restrict on the state out-pointer prevents alias reloads across the fill
+// match: 0x13f3a8: restrict on the state out-pointer prevents alias reloads across the fill
 void unit_build_unit_interface_state(long unit_index, struct unit_interface_state * __restrict state)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -1270,7 +1270,7 @@ void c_static_string<32>::set_wchar(const wchar_t *string)
 }
 
 // 0x3216a8 natural source
-// @address 0x3216a8 ?unit_create_children@@YAXJ@Z
+// @address 0x3374d0 ?unit_create_children@@YAXJ@Z
 void unit_create_children(long unit_index)
 {
     unit_add_initial_weapons(unit_index);
@@ -1280,7 +1280,7 @@ void unit_create_children(long unit_index)
 
 struct effect_vector_field;
 
-// @address 0x3216e8 unit_apply_emp_stun
+// @address 0x337510 unit_apply_emp_stun
 extern "C" void unit_apply_emp_stun(long unit_index, bool discharge_shield)
 {
     s_emp_stun_globals *emp_globals = NULL;
@@ -1355,7 +1355,7 @@ static __forceinline bool units_control_driven_by_ai(long unit_index)
     return unit->unit.actor_index != NONE;
 }
 
-// @address 0x321898 ?unit_update_control@@YA_NJ@Z
+// @address 0x3376c0 ?unit_update_control@@YA_NJ@Z
 bool unit_update_control(long unit_index)
 {
     bool result = false;
@@ -1519,7 +1519,7 @@ bool unit_update_control(long unit_index)
 }
 
 // 0x322150 natural source
-// @address 0x322150 ?unit_update_vision_mode@@YAXJ@Z
+// @address 0x337f78 ?unit_update_vision_mode@@YAXJ@Z
 void unit_update_vision_mode(long unit_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -1567,7 +1567,7 @@ void unit_update_vision_mode(long unit_index)
 }
 
 // 0x322f40 natural source
-// @address 0x322f40 ?unit_update_seats@@YA_NJ@Z
+// @address 0x338d88 ?unit_update_seats@@YA_NJ@Z
 bool unit_update_seats(long unit_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -1628,7 +1628,7 @@ bool unit_update_seats(long unit_index)
 }
 
 // 0x323f00 natural source
-// @address 0x323f00 ?unit_test_seat_entrance_markers@@YA_NJJF@Z
+// @address 0x339d48 ?unit_test_seat_entrance_markers@@YA_NJJF@Z
 bool unit_test_seat_entrance_markers(long unit_index, long target_index, short seat_index)
 {
     bool found = false;
@@ -1663,7 +1663,7 @@ bool unit_has_seat_animation(long unit_index, long parent_index, short seat_inde
 }
 
 // 0x324a88 natural source
-// @address 0x324a88 ?unit_rotate_zoom_level@@YAFJF@Z
+// @address 0x33a8d8 ?unit_rotate_zoom_level@@YAFJF@Z
 short unit_rotate_zoom_level(long unit_index, short zoom_level)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -1723,7 +1723,7 @@ static __forceinline unit_seat *units_seat_element_get(unit_definition *definiti
 }
 
 // 0x325000 natural source
-// @address 0x325000 ?unit_can_use_seat_entry_marker@@YA_NJJFPBTreal_point3d@@PBTreal_vector3d@@@Z
+// @address 0x33ae50 ?unit_can_use_seat_entry_marker@@YA_NJJFPBTreal_point3d@@PBTreal_vector3d@@@Z
 bool unit_can_use_seat_entry_marker(long unit_index, long target_index, short seat_index, const real_point3d *position,
     const real_vector3d *forward)
 {
@@ -1776,7 +1776,7 @@ bool unit_seat_is_being_boarded(long unit_index, short seat_index)
 }
 
 // 0x325780 natural source
-// match: 0x325898: restrict on the output formal keeps the output writes in place.
+// match: 0x33b6e8: restrict on the output formal keeps the output writes in place.
 __declspec(noalias) void unit_check_ping_thresholds(long unit_index, float shield_damage, float body_damage, long *__restrict result)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -1961,7 +1961,7 @@ void unit_record_damage(long unit_index, float damage, short damage_type, bool k
     }
 }
 
-// @address 0x327258 unit_get_melee_target
+// @address 0x33d0a8 unit_get_melee_target
 extern "C" long unit_get_melee_target(long unit_index)
 {
     long result = NONE;
@@ -1976,7 +1976,7 @@ extern "C" long unit_get_melee_target(long unit_index)
 }
 
 // 0x327610 natural source
-// @address 0x327610 ?any_unit_is_dangerous@@YA_NPAJ@Z
+// @address 0x33d460 ?any_unit_is_dangerous@@YA_NPAJ@Z
 bool any_unit_is_dangerous(long *unit_index)
 {
     c_object_iterator<unit_datum> iterator;
@@ -2022,7 +2022,7 @@ short unit_get_driver_seat(long object_index)
 }
 
 // 0x327bb0 natural source
-// @address 0x327bb0 ?unit_update_driver_and_gunner@@YAXJ@Z
+// @address 0x33da00 ?unit_update_driver_and_gunner@@YAXJ@Z
 void unit_update_driver_and_gunner(long unit_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -2098,7 +2098,7 @@ void unit_update_driver_and_gunner(long unit_index)
 }
 
 // 0x328108 natural source
-// @address 0x328108 ?unit_add_equipment_to_inventory@@YAXJJ@Z
+// @address 0x33df58 ?unit_add_equipment_to_inventory@@YAXJJ@Z
 static __forceinline void units_player_notify_equipment_pickup(long player_index)
 {
     long user_index = player_mapping_globals->player_input_user_mapping[datum_index_to_absolute_index(player_index)];
@@ -2172,7 +2172,7 @@ bool unit_test_pickup_with_mode(long unit_index, struct unit_weapon_pickup_resul
     return result;
 }
 
-// @address 0x329b30 unit_seat_acceleration_reset_history
+// @address 0x33f980 unit_seat_acceleration_reset_history
 extern "C" void unit_seat_acceleration_reset_history(long unit_index, const real_point3d *position)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -2221,7 +2221,7 @@ void unit_get_all_seats_internal(long object_index, unit_seat_source *seats, sho
         child = child_object->object.next_object_index;
     } while (child != -1);
 }
-// @address 0x32a6b0 ?unit_inventory_cycle_weapon_set_identifier@@YAXJ@Z
+// @address 0x340508 ?unit_inventory_cycle_weapon_set_identifier@@YAXJ@Z
 void unit_inventory_cycle_weapon_set_identifier(long object_index)
 {
     bool skip = false;
@@ -2239,7 +2239,7 @@ void unit_inventory_cycle_weapon_set_identifier(long object_index)
 }
 
 // 0x32a7f8 natural source
-// @address 0x32a7f8 ?unit_drop_grenades@@YAXJ@Z
+// @address 0x340650 ?unit_drop_grenades@@YAXJ@Z
 static __forceinline void units_add_item_to_inventory(long unit_index, long item_index)
 {
     ::item_in_unit_inventory(item_index, unit_index);
@@ -2275,7 +2275,7 @@ void unit_drop_grenades(long unit_index)
 }
 
 // 0x327e80 natural source
-// @address 0x327e80 ?unit_add_initial_weapons@@YAXJ@Z
+// @address 0x33dcd0 ?unit_add_initial_weapons@@YAXJ@Z
 void unit_add_initial_weapons(long unit_index)
 {
     unit_definition *definition = (unit_definition *)tag_get(0, unit_get(unit_index)->object.definition_index);
@@ -2313,7 +2313,7 @@ static __forceinline s_global_material_definition *units_melee_get_material(c_gl
     return result;
 }
 
-// @address 0x32a940 unit_cause_melee_effects
+// @address 0x340798 unit_cause_melee_effects
 extern "C" void unit_cause_melee_effects(long unit_index, long definition_index, long target_index,
     e_sweetener_size sweetener_size, c_global_material_type material, const real_vector3d *normal,
     const real_point3d *position, const real_vector3d *direction)
@@ -2367,10 +2367,10 @@ extern "C" void unit_cause_melee_effects(long unit_index, long definition_index,
 }
 
 // 0x32b010 natural source
-// @address 0x32b010 unit_get_melee_effect_ids
-// match: 0x32b010: pointer __restrict qualifier prevents alias reload
+// @address 0x340e68 unit_get_melee_effect_ids
+// match: 0x340e68: pointer __restrict qualifier prevents alias reload
 extern "C" void unit_get_melee_effect_ids(long object_index, long type, long *__restrict a, long *__restrict b, long *__restrict c,
-    // match: 0x32b010: output pointers do not alias.
+    // match: 0x340e68: output pointers do not alias.
     long *__restrict d)
 {
     long parent_index = NONE;
@@ -2441,7 +2441,7 @@ extern "C" void unit_get_melee_effect_ids(long object_index, long type, long *__
     }
 }
 
-// @address 0x32b820 unit_update_melee_action_state
+// @address 0x341298 unit_update_melee_action_state
 extern "C" void unit_update_melee_action_state(long unit_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -2456,7 +2456,7 @@ static __forceinline signed char units_char_max(signed char a, signed char b)
 {
     return a > b ? a : b;
 }
-// @address 0x32b890 unit_set_player_melee_remaining
+// @address 0x341308 unit_set_player_melee_remaining
 extern "C" void unit_set_player_melee_remaining(long unit_index, long value)
 {
     long player_index = unit_get(unit_index)->unit.player_index;
@@ -2469,7 +2469,7 @@ extern "C" void unit_set_player_melee_remaining(long unit_index, long value)
 }
 
 // 0x32d1d8 natural source
-// @address 0x32d1d8 ?unit_show_weapon_from_inventory@@YAXJJW4e_unit_hand@@@Z
+// @address 0x342c50 ?unit_show_weapon_from_inventory@@YAXJJW4e_unit_hand@@@Z
 void unit_show_weapon_from_inventory(long weapon_index, long unit_index, e_unit_hand hand)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -2537,7 +2537,7 @@ static __forceinline void units_weapon_set_magazine_rounds(long weapon_index, sh
     }
 }
 
-// @address 0x32d620 ?unit_apply_predicted_weapon_state@@YAXJJ@Z
+// @address 0x343098 ?unit_apply_predicted_weapon_state@@YAXJJ@Z
 void unit_apply_predicted_weapon_state(long unit_index, long weapon_slot)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -2555,7 +2555,7 @@ void unit_apply_predicted_weapon_state(long unit_index, long weapon_slot)
 
 
 // 0x32d770 natural source
-// @address 0x32d770 ?unit_update_predicted_vehicle@@YAXJ@Z
+// @address 0x3431e8 ?unit_update_predicted_vehicle@@YAXJ@Z
 void unit_update_predicted_vehicle(long unit_index)
 {
     if (!game_simulation::game_is_predicted())
@@ -2582,7 +2582,7 @@ void unit_update_predicted_vehicle(long unit_index)
     }
     if (unit->object.parent_object_index == NONE && unit->unit.predicted_vehicle_index != NONE)
     {
-        // match: 0x32d770: pointer __restrict qualifier prevents alias reload
+        // match: 0x3431e8: pointer __restrict qualifier prevents alias reload
         const unit_datum * __restrict predicted_unit = unit;
         action_request request;
         units_action_request_new(&request, 17);
@@ -2628,7 +2628,7 @@ static __forceinline void units_simulation_request_actor_create(long unit_index,
         }
     }
 }
-// @address 0x32d940 ?unit_update_predicted_controller@@YAXJ@Z
+// @address 0x3433b8 ?unit_update_predicted_controller@@YAXJ@Z
 void unit_update_predicted_controller(long unit_index)
 {
     if (game_simulation::game_is_predicted())
@@ -2652,7 +2652,7 @@ void unit_update_predicted_controller(long unit_index)
     }
 }
 
-// @address 0x32dae0 unit_active_camouflage_enable
+// @address 0x343558 unit_active_camouflage_enable
 extern "C" void unit_active_camouflage_enable(long unit_index, float transition_time, bool hold)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -2665,7 +2665,7 @@ extern "C" void unit_active_camouflage_enable(long unit_index, float transition_
     ::simulation_action_object_update(unit_index, 0x8000000);
 }
 
-// @address 0x32db50 ?unit_active_camouflage_disable@@YAXJM@Z
+// @address 0x3435c8 ?unit_active_camouflage_disable@@YAXJM@Z
 void unit_active_camouflage_disable(long unit_index, float transition_time)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -2695,7 +2695,7 @@ void unit_active_camouflage_ding(long unit_index, float amount, float regrowth_s
 }
 
 // 0x32dc58 natural source
-// @address 0x32dc58 ?unit_evict_parent_seat_occupant@@YA_NJ_N0@Z
+// @address 0x3436d0 ?unit_evict_parent_seat_occupant@@YA_NJ_N0@Z
 bool unit_evict_parent_seat_occupant(long unit_index, bool force, bool immediate)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -2737,7 +2737,7 @@ bool unit_evict_parent_seat_occupant(long unit_index, bool force, bool immediate
 }
 
 // 0x32dda8 natural source
-// @address 0x32dda8 ?unit_get_acceleration_origin_and_data@@YA_NJPAUreal_matrix4x3@@PAUunit_seat_acceleration@@@Z
+// @address 0x343820 ?unit_get_acceleration_origin_and_data@@YA_NJPAUreal_matrix4x3@@PAUunit_seat_acceleration@@@Z
 bool unit_get_acceleration_origin_and_data(long unit_index, real_matrix4x3 *matrix, unit_seat_acceleration *acceleration)
 {
     bool result = false;
@@ -2746,7 +2746,7 @@ bool unit_get_acceleration_origin_and_data(long unit_index, real_matrix4x3 *matr
     {
         if (unit->unit.parent_seat_index != NONE)
         {
-            // match: 0x32dda8: unit_get() here moves the parent-index load below the seat-index test
+            // match: 0x343820: unit_get() here moves the parent-index load below the seat-index test
             unit_datum *parent = (unit_datum *)((s_object_header *)object_header_data->data)
                 [DATUM_INDEX_TO_ABSOLUTE_INDEX(unit->object.parent_object_index)].datum;
             unit_definition *parent_definition = (unit_definition *)tag_get(0, parent->object.definition_index);
@@ -2790,7 +2790,7 @@ bool unit_get_acceleration_origin_and_data(long unit_index, real_matrix4x3 *matr
 }
 
 // 0x32dfe0 natural source
-// @address 0x32dfe0 ?unit_seat_try_opening@@YAXJJ_N00@Z
+// @address 0x343a58 ?unit_seat_try_opening@@YAXJJ_N00@Z
 void unit_seat_try_opening(long unit_index, long seat_index, bool a, bool b, bool opening)
 {
     if (unit_index != NONE && seat_index != NONE)
@@ -2989,7 +2989,7 @@ bool unit_update_active_camouflage(long unit_index)
 }
 
 // moves the unit's active camouflage toward its target at the regrowth rate, and the second fade toward 0 or 1
-// @address 0x323bc8 unit_update_active_camouflage_fade
+// @address 0x339a10 unit_update_active_camouflage_fade
 extern "C" void unit_update_active_camouflage_fade(long unit_index)
 {
     bool changed = false;
@@ -3023,7 +3023,7 @@ extern "C" void unit_update_active_camouflage_fade(long unit_index)
 }
 
 
-// @address 0x323d58 ?unit_update_team_index@@YAXJ@Z
+// @address 0x339ba0 ?unit_update_team_index@@YAXJ@Z
 void unit_update_team_index(long unit_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -3086,7 +3086,7 @@ void unit_update_team_index(long unit_index)
 
 // 0x324270 natural source
 
-// @address 0x324270 ?unit_euler_axis_couple@@YAXPAUeuler_axis_plan@@0MM@Z
+// @address 0x33a0c0 ?unit_euler_axis_couple@@YAXPAUeuler_axis_plan@@0MM@Z
 void unit_euler_axis_couple(struct euler_axis_plan * plan1, struct euler_axis_plan * plan2, float max_velocity, float acceleration)
 {
     euler_axis_plan *adjust_plan = NULL;
@@ -3229,7 +3229,7 @@ void unit_set_actively_controlled(long unit_index, bool actively_controlled)
     ::unit_update_driver_and_gunner(unit_index);
 }
 
-// @address 0x3273c0 unit_is_player_controlled
+// @address 0x33d210 unit_is_player_controlled
 extern "C" bool unit_is_player_controlled(long unit_index)
 {
     bool result = false;
@@ -3293,7 +3293,7 @@ void unit_delete_all_weapons_internal(long unit_index)
     }
 }
 
-// @address 0x3287f0 ?unit_delete_all_weapons@@YAXJ@Z
+// @address 0x33e640 ?unit_delete_all_weapons@@YAXJ@Z
 void unit_delete_all_weapons(long unit_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -3399,7 +3399,7 @@ void unit_inventory_set_weapon_index(long unit_index, short inventory_index, lon
 }
 
 // 0x32e728 natural source
-// @address 0x32e728 ?unit_placement_try_to_put_unit_in_seat_using_marker_name@@YA_NJJJ@Z
+// @address 0x3441a0 ?unit_placement_try_to_put_unit_in_seat_using_marker_name@@YA_NJJJ@Z
 bool unit_placement_try_to_put_unit_in_seat_using_marker_name(long unit_index, long parent_index, long marker_name)
 {
     bool success = false;
@@ -3612,7 +3612,7 @@ static const real_vector3d k_units_up3d = { 0.0f, 0.0f, 1.0f };
 
 
 
-// @address 0x32ccc8 ?unit_running_blind@@YAXJPATreal_vector3d@@@Z
+// @address 0x342740 ?unit_running_blind@@YAXJPATreal_vector3d@@@Z
 void unit_running_blind(long unit_index, real_vector3d *run_vector)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -3716,7 +3716,7 @@ static __forceinline real_point3d *point_from_line3d(const real_point3d *point, 
 
 
 
-// @address 0x324588 ?unit_adjust_projectile_ray@@YAXJPATreal_point3d@@PATreal_vector3d@@10_N22@Z
+// @address 0x33a3d8 ?unit_adjust_projectile_ray@@YAXJPATreal_point3d@@PATreal_vector3d@@10_N22@Z
 void unit_adjust_projectile_ray(long unit_index, real_point3d *origin, real_vector3d *forward, real_vector3d *velocity,
     real_point3d *offset, bool snap_to_aim_line, bool use_aiming_vector, bool find_good_point)
 {
@@ -3760,7 +3760,7 @@ void unit_adjust_projectile_ray(long unit_index, real_point3d *origin, real_vect
 
 
 
-// @address 0x324878 ?unit_unzoom@@YAXJ_N@Z
+// @address 0x33a6c8 ?unit_unzoom@@YAXJ_N@Z
 void unit_unzoom(long unit_index, bool unknown)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -3818,7 +3818,7 @@ void unit_unzoom(long unit_index, bool unknown)
 
 
 // 0x3220e0 natural source
-// @address 0x3220e0 ?unit_arbiter_active_camouflage_play_sound@@YAXJF@Z
+// @address 0x337f08 ?unit_arbiter_active_camouflage_play_sound@@YAXJF@Z
 void unit_arbiter_active_camouflage_play_sound(long unit_index, short sound)
 {
     long definition_index =
@@ -3833,7 +3833,7 @@ static __forceinline float units_physics_offset_component(float origin, const fl
 {
     return offset + origin;
 }
-// @address 0x122b60 unit_calculate_is_in_illegal_position
+// @address 0x132a38 unit_calculate_is_in_illegal_position
 extern "C" int unit_calculate_is_in_illegal_position(int unit_index)
 {
     long parent_index = inl_object_get_ultimate_parent(unit_index);
@@ -3870,7 +3870,7 @@ extern "C" int unit_calculate_is_in_illegal_position(int unit_index)
 
 // whether the player should take the weapon automatically: an unarmed player always does, multiplayer asks the
 // game engine, otherwise only a player without a backpack weapon who is not already dual wielding
-// @address 0x1dcbf0 ?player_should_auto_pickup_weapon@@YA_NJJ@Z
+// @address 0x1eca48 ?player_should_auto_pickup_weapon@@YA_NJJ@Z
 bool player_should_auto_pickup_weapon(long player_index, long weapon_index)
 {
     player_datum *player = player_get(player_index);
@@ -3901,7 +3901,7 @@ bool player_should_auto_pickup_weapon(long player_index, long weapon_index)
 // inventory weapons (cycling the weapon set), equipment, predicted vehicle, dialogue subject and
 // its action's object and target (with unit_dialogue_handle_object_deleted and
 // unit_action_handle_deleted_object inlined).
-// @address 0x110d00 ?unit_handle_deleted_object@@YAXJJ@Z
+// @address 0x120bc8 ?unit_handle_deleted_object@@YAXJJ@Z
 void unit_handle_deleted_object(long unit_index, long object_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -3922,7 +3922,7 @@ void unit_handle_deleted_object(long unit_index, long object_index)
             if (slot == unit->unit.current_weapon_set.weapon_indices[1])
                 unit->unit.current_weapon_set.weapon_indices[1] = NONE;
             short inventory_index = (short)slot;
-            // match: 0x110d00: volatile header reload makes the slot-clearing stwx take the slot offset first
+            // match: 0x120bc8: volatile header reload makes the slot-clearing stwx take the slot offset first
             unit_datum *inventory_unit = (unit_datum *)((s_object_header *)*(char *volatile *)&object_header_data->data)
                 [DATUM_INDEX_TO_ABSOLUTE_INDEX(unit_index)].datum;
             inventory_unit->unit.weapon_object_indices[inventory_index] = NONE;
@@ -3966,7 +3966,7 @@ void unit_handle_deleted_object(long unit_index, long object_index)
 }
 
 // 0xd84b0 natural source
-// @address 0xd84b0 ?unit_inventory_drop_weapon@@YAXJFW4e_unit_drop_type@@_N@Z
+// @address 0xe8300 ?unit_inventory_drop_weapon@@YAXJFW4e_unit_drop_type@@_N@Z
 void unit_inventory_drop_weapon(long unit_index, short inventory_index, e_unit_drop_type drop_type, bool p3)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -4007,7 +4007,7 @@ void unit_inventory_drop_weapon(long unit_index, short inventory_index, e_unit_d
 }
 
 // 0x322390 natural source
-// @address 0x322390 ?unit_notify_of_tracking_or_locking@@YAXJJF@Z
+// @address 0x3381d8 ?unit_notify_of_tracking_or_locking@@YAXJJF@Z
 static __forceinline void units_player_notify_of_tracking_or_locking(long player_index, short flags)
 {
     if (game_simulation::game_is_predicted())
@@ -4049,7 +4049,7 @@ void unit_notify_of_tracking_or_locking(long unit_index, long object_index, shor
 }
 
 /* ---- 0x327440: is the unit unaware of a stimulus from the given direction? ---- */
-// @address 0x79dad0 k_unit_assassination_angle
+// @address 0x7bdb18 k_unit_assassination_angle
 float k_unit_assassination_angle = 1.30899692f;
 
 static __forceinline bool units_actor_is_unsuspecting(long actor_index)
@@ -4069,7 +4069,7 @@ static __forceinline bool units_actor_is_unsuspecting(long actor_index)
     }
     return result;
 }
-// @address 0x327440 unit_can_be_assassinated
+// @address 0x33d290 unit_can_be_assassinated
 bool unit_can_be_assassinated(long unit_index, const real_point3d *point, const real_vector3d *direction)
 {
     unit_datum *unit = (unit_datum *)object_try_and_get_and_verify_type(unit_index, 0x1003);
@@ -4106,8 +4106,8 @@ bool unit_can_be_assassinated(long unit_index, const real_point3d *point, const 
 }
 
 // 0x327738 natural source
-// @address 0x327738 ?unit_can_see_point@@YA_NJPBTreal_point3d@@M@Z
-// @address 0x9a590 ?first_person_camera_deterministic@@YAXJPATreal_point3d@@PATreal_vector3d@@@Z
+// @address 0x33d588 ?unit_can_see_point@@YA_NJPBTreal_point3d@@M@Z
+// @address 0xaa368 ?first_person_camera_deterministic@@YAXJPATreal_point3d@@PATreal_vector3d@@@Z
 bool unit_can_see_point(long unit_index, const real_point3d *point, float angle)
 {
     bool result = false;
@@ -4124,7 +4124,7 @@ bool unit_can_see_point(long unit_index, const real_point3d *point, float angle)
             unit_get_head_position(unit_index, &position);
             forward = unit->unit.looking_vector;
         }
-        // match: 0x327738: restrict on the target pointer preserves the direction schedule
+        // match: 0x33d588: restrict on the target pointer preserves the direction schedule
         const real_point3d *__restrict target = point;
         vector_from_points3d(&position, target, &direction);
         normalize3d(&direction);
@@ -4135,7 +4135,7 @@ bool unit_can_see_point(long unit_index, const real_point3d *point, float angle)
     return result;
 }
 
-// @address 0x32e350 unit_drop_unused_support_weapons
+// @address 0x343dc8 unit_drop_unused_support_weapons
 extern "C" void unit_drop_unused_support_weapons(long unit_index)
 {
     if (!game_simulation::game_is_predicted())
@@ -4156,8 +4156,8 @@ extern "C" void unit_drop_unused_support_weapons(long unit_index)
     }
 }
 
-// @address 0xd9170 ?unit_get_best_seat_entrance_animation@@YAJJJFPATreal_point3d@@0@Z
-// match: 0xd9170: time-favoring optimization preserves the entrance-animation frame layout
+// @address 0xe8fc0 ?unit_get_best_seat_entrance_animation@@YAJJJFPATreal_point3d@@0@Z
+// match: 0xe8fc0: time-favoring optimization preserves the entrance-animation frame layout
 #pragma optimize("t", on)
 long unit_get_best_seat_entrance_animation(long actor_unit_index, long unit_index, short seat_index, real_point3d *start, real_point3d *entrance)
 {
@@ -4169,7 +4169,7 @@ long unit_get_best_seat_entrance_animation(long actor_unit_index, long unit_inde
     unit_seat *seats = definition->seats.begin();
     unit_seat *seat = (unit_seat *)((char *)seats + seat_offset);
     unit_datum *actor_unit = (unit_datum *)headers[datum_index_to_absolute_index(actor_unit_index)].datum;
-    // match: 0xd9170: value range assumption guides branch lowering
+    // match: 0xe8fc0: value range assumption guides branch lowering
     __assume(actor_unit_index != NONE);
     bool flag = !FLAG_TEST(seat->flags, 5);
     object_marker marker;
@@ -4202,7 +4202,7 @@ long unit_get_best_seat_entrance_animation(long actor_unit_index, long unit_inde
 
 
 
-// @address 0x32b298 unit_validate_synchronized_melee_damage
+// @address 0x3410f0 unit_validate_synchronized_melee_damage
 extern "C" void unit_validate_synchronized_melee_damage(long attacker_unit_index, long attacker_effect_index, long attacker_clang_index,
     const s_damage_owner *damage_owner, const s_unit_player_melee_damage_target *melee_damage_target, bool *out_synchronized,
     bool *out_clang)
@@ -4272,7 +4272,7 @@ extern "C" void unit_validate_synchronized_melee_damage(long attacker_unit_index
     *(unsigned char *)out_clang = clang_valid;
 }
 
-// @address 0x327fa0 ?unit_add_grenade_to_inventory@@YA_NJJ@Z
+// @address 0x33ddf0 ?unit_add_grenade_to_inventory@@YA_NJJ@Z
 static __forceinline void units_player_notify_grenade_pickup(long player_index)
 {
     long user_index = player_mapping_globals->player_input_user_mapping[datum_index_to_absolute_index(player_index)];
@@ -4309,7 +4309,7 @@ bool unit_add_grenade_to_inventory(long unit_index, long equipment_index)
     return result;
 }
 
-// @address 0x35be58 unit_cause_random_idle_action
+// @address 0x371d38 unit_cause_random_idle_action
 extern "C" void unit_cause_random_idle_action(long unit_index)
 {
     if (unit_index == NONE)
@@ -4347,7 +4347,7 @@ extern "C" void unit_cause_random_idle_action(long unit_index)
         direction->k = sign * unit->object.forward.k;
     } else {
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x35be58: the direction table (0x820361a8) is addressed at +0x3870 off the k_real_constants_minus_one
+        // match: 0x371d38: the direction table (0x820361a8) is addressed at +0x3870 off the k_real_constants_minus_one
         // base register held for the -1.0 sign; naming the table loads its own base and swaps r26/r27
         const real_vector3d *table = (const real_vector3d *)&k_real_constants_minus_one[3612];
 #else
@@ -4388,7 +4388,7 @@ extern "C" void unit_cause_random_idle_action(long unit_index)
 
 
 
-// @address 0xc17e8 ?unit_clip_vector_to_aiming_screen_bounds@@YA_NJPATreal_vector3d@@_N@Z
+// @address 0xd1610 ?unit_clip_vector_to_aiming_screen_bounds@@YA_NJPATreal_vector3d@@_N@Z
 bool unit_clip_vector_to_aiming_screen_bounds(long unit_index, real_vector3d *vector, bool secondary)
 {
     bool clipped = false;
@@ -4462,7 +4462,7 @@ bool unit_clip_vector_to_aiming_screen_bounds(long unit_index, real_vector3d *ve
     return clipped;
 }
 
-// @address 0x3278a0 ?unit_detach_from_parent@@YAXJ@Z
+// @address 0x33d6f0 ?unit_detach_from_parent@@YAXJ@Z
 void unit_detach_from_parent(long unit_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -4498,7 +4498,7 @@ void unit_detach_from_parent(long unit_index)
 }
 
 
-// @address 0x32ead0 unit_detach_and_reset_motor_program
+// @address 0x344548 unit_detach_and_reset_motor_program
 extern "C" void unit_detach_and_reset_motor_program(long unit_index)
 {
     if (unit_index != -1)
@@ -4535,7 +4535,7 @@ static __forceinline void units_object_flags_set(unsigned long *flags, long bit,
 }
 
 
-// @address 0xa1fd8 ?unit_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0xb1db8 ?unit_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool unit_new(long unit_index, object_placement_data *placement, bool *out_of_memory)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -4680,8 +4680,8 @@ static __forceinline void units_set_death_node_acceleration(unit_datum *biped, l
 
 /* ---- 0x325f28 unit_damage_aftermath_apply support ---- */
 struct effect_vector_field;
-// @address 0x3d53c k_units_datamine_multiplayer
-// @rdata 0x8203d53c..0x8203d548
+// @address 0x3db44 k_units_datamine_multiplayer
+// @rdata 0x8203db44..0x8203db50
 const char k_units_datamine_multiplayer[] = "multiplayer";
 // @rdata-end
 
@@ -4695,7 +4695,7 @@ static __forceinline void units_object_get_damage_owner(long object_index, s_dam
     *owner = unit_get(object_index)->object.damage_owner;
 }
 
-// @address 0x325f28 ?unit_damage_aftermath_apply@@YAXJPBUs_damage_aftermath_result_data@@@Z
+// @address 0x33bd78 ?unit_damage_aftermath_apply@@YAXJPBUs_damage_aftermath_result_data@@@Z
 void unit_damage_aftermath_apply(long unit_index, const s_damage_aftermath_result_data *result)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -4912,7 +4912,7 @@ void unit_damage_aftermath_apply(long unit_index, const s_damage_aftermath_resul
     }
 }
 
-// @address 0x32e838 ?unit_perform_detach_and_damage@@YAXJJ@Z
+// @address 0x3442b0 ?unit_perform_detach_and_damage@@YAXJJ@Z
 void unit_perform_detach_and_damage(long unit_index, long object_index)
 {
     unit_definition *definition = (unit_definition *)tag_get(0, unit_get(object_index)->object.definition_index);
@@ -4933,7 +4933,7 @@ void unit_perform_detach_and_damage(long unit_index, long object_index)
     }
 }
 
-// @address 0x32c7b0 ?unit_cause_player_melee_damage@@YAXJJPBUs_damage_owner@@PBUs_unit_player_melee_damage_target@@@Z
+// @address 0x342228 ?unit_cause_player_melee_damage@@YAXJJPBUs_damage_owner@@PBUs_unit_player_melee_damage_target@@@Z
 void unit_cause_player_melee_damage(
     long unit_index, long damage_effect_index, const s_damage_owner *damage_owner, const s_unit_player_melee_damage_target *damage_target)
 {
@@ -4990,7 +4990,7 @@ void unit_cause_player_melee_damage(
                 {
                     scale_vector3d(&unit->unit.aiming_vector, k_melee_impulse_scale, &impulse);
                 }
-                // match: 0x32c7b0: measuring the copy starts the squared length with j*j at 0x32cac0 and adds i*i last.
+                // match: 0x342228: measuring the copy starts the squared length with j*j at 0x32cac0 and adds i*i last.
                 const real_vector3d unnormalized_impulse = impulse;
                 if (uber_dash && magnitude_squared3d(&unnormalized_impulse) < k_uber_dash_minimum_speed * k_uber_dash_minimum_speed)
                 {
@@ -5010,7 +5010,7 @@ void unit_cause_player_melee_damage(
     }
 }
 
-// @address 0x32b440 unit_handle_synchronized_melee_damage
+// @address 0x344628 unit_handle_synchronized_melee_damage
 extern "C" void unit_handle_synchronized_melee_damage(long unit_index, long damage_effect_index, long clang_effect_index,
     const s_damage_owner *damage_owner, const s_unit_player_melee_damage_target *damage_target, bool synchronized, bool clang)
 {
@@ -5181,7 +5181,7 @@ float i = a->j*b->k-a->k*b->j;
 float j = a->k*b->i-a->i*b->k;
 out->i=i; out->j=j; out->k=k;
 }
-// @address 0x329bf8 ?unit_seat_acceleration_update@@YAXJ@Z
+// @address 0x33fa48 ?unit_seat_acceleration_update@@YAXJ@Z
 void unit_seat_acceleration_update(long index)
 {
     unit_datum *unit = unit_get(index);
@@ -5234,7 +5234,7 @@ void unit_seat_acceleration_update(long index)
     units_seat_line(&unit->unit.seat_acceleration, &delta, 0.2f, &unit->unit.seat_acceleration);
 }
 
-// @address 0x328558 ?unit_add_starting_profile_equipment@@YAXJF_N0@Z
+// @address 0x33e3a8 ?unit_add_starting_profile_equipment@@YAXJF_N0@Z
 void unit_add_starting_profile_equipment(long p0, short p1, bool p2, bool p3)
 {
     if (p0 != NONE)
@@ -5297,8 +5297,8 @@ void unit_add_starting_profile_equipment(long p0, short p1, bool p2, bool p3)
 }
 
 
-// @address 0x323fd8 ?unit_euler_axis_buildplan@@YAXMMMMPAUeuler_axis_plan@@@Z
-// match: 0x323fd8: pointer __restrict qualifier prevents alias reload
+// @address 0x339e20 ?unit_euler_axis_buildplan@@YAXMMMMPAUeuler_axis_plan@@@Z
+// match: 0x339e20: pointer __restrict qualifier prevents alias reload
 void unit_euler_axis_buildplan(float position, float velocity, float maximum_velocity, float acceleration, euler_axis_plan *__restrict plan)
 {
     plan->position = position;
@@ -5385,7 +5385,7 @@ void unit_euler_axis_buildplan(float position, float velocity, float maximum_vel
     plan->coast_t = 0.0f;
 }
 
-// @address 0x32a180 unit_force_drop_inventory_weapon
+// @address 0x33ffd0 unit_force_drop_inventory_weapon
 extern "C" void unit_force_drop_inventory_weapon(long unit_index, long weapon_index, bool unknown, long zero)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -5424,7 +5424,7 @@ extern "C" void unit_force_drop_inventory_weapon(long unit_index, long weapon_in
 }
 
 
-// @address 0x32d370 ?unit_set_weapon_type@@YAXJJJFFPBUs_unit_weapon_set@@@Z
+// @address 0x342de8 ?unit_set_weapon_type@@YAXJJJFFPBUs_unit_weapon_set@@@Z
 void unit_set_weapon_type(long unit_index, long inventory_index, long definition_index, short unknown, short control_flags,
     const s_unit_weapon_set *unit_weapon_set)
 {
@@ -5507,7 +5507,7 @@ void unit_set_weapon_type(long unit_index, long inventory_index, long definition
 
 
 
-// @address 0xd8688 ?unit_euler_aiming_update@@YAXPBUreal_matrix4x3@@MPATreal_vector3d@@PBT2@M1PBTreal_rectangle2d@@MMPAM@Z
+// @address 0xe84d8 ?unit_euler_aiming_update@@YAXPBUreal_matrix4x3@@MPATreal_vector3d@@PBT2@M1PBTreal_rectangle2d@@MMPAM@Z
 void unit_euler_aiming_update(const real_matrix4x3 *matrix, float yaw, real_vector3d *aiming_vector, const real_vector3d *target_vector,
     float dt, real_vector3d *angular_velocity, const real_rectangle2d *input_aiming_bounds, float angular_velocity_limit,
     float angular_acceleration_limit, float *output_yaw)
@@ -5612,7 +5612,7 @@ void unit_euler_aiming_update(const real_matrix4x3 *matrix, float yaw, real_vect
     if (axis_length != 0.0f)
     {
         real_vector3d rotated_vector = local_aiming;
-        // match: 0xd8688: binding the float product by reference keeps dt in f16 through both trig calls.
+        // match: 0xe84d8: binding the float product by reference keeps dt in f16 through both trig calls.
         const float &scaled_angle = axis_length * dt;
         rotate_vector_about_axis(&rotated_vector, &rotation_axis, sine(scaled_angle), cosine(scaled_angle));
         real_euler_angles2d rotated_angles;
@@ -6079,7 +6079,7 @@ bool unit_update_weapons(long unit_index)
 }
 
 /* ---- 0x3231b0 unit_update_aiming (appended after the accepted bodies so their symbol order is untouched) ---- */
-// @address 0x239e0 k_behavior_posture_info
+// @address 0x23a38 k_behavior_posture_info
 
 static __forceinline bool units_parent_seat_blocks_aiming_clip(long unit_index)
 {
@@ -6113,7 +6113,7 @@ static __forceinline bool units_should_clip_aiming(long unit_index)
 }
 
 
-// @address 0x3231b0 ?unit_update_aiming@@YA_NJ@Z
+// @address 0x338ff8 ?unit_update_aiming@@YA_NJ@Z
 bool unit_update_aiming(long unit_index)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -6261,7 +6261,7 @@ bool unit_update_aiming(long unit_index)
 
 typedef char units_player_vehicle_usage_offset[(offsetof(player_datum, traits.m_movement_traits.m_vehicle_usage) == 0x2e2) ? 1 : -1];
 
-// @address 0x325260 ?unit_can_enter_seat@@YA_NJJFPAJPA_N1@Z
+// @address 0x33b0b0 ?unit_can_enter_seat@@YA_NJJFPAJPA_N1@Z
 bool unit_can_enter_seat(long unit_index, long parent_index, short seat_index, long *occupant_index, bool *boarding, bool *unknown)
 {
     unit_datum *parent = unit_get(parent_index);
@@ -6386,7 +6386,7 @@ bool unit_can_enter_seat(long unit_index, long parent_index, short seat_index, l
 }
 
 
-// @address 0x11e598 ?unit_estimate_position@@YAXJFPBTreal_point3d@@PBTreal_vector3d@@11PAT1@@Z
+// @address 0x12e468 ?unit_estimate_position@@YAXJFPBTreal_point3d@@PBTreal_vector3d@@11PAT1@@Z
 void unit_estimate_position(long object_index, short estimate_mode, const real_point3d *body_position, const real_vector3d *vector1,
     const real_vector3d *vector2, const real_vector3d *vector3, real_point3d *estimated_position)
 {
@@ -6435,10 +6435,10 @@ void unit_estimate_position(long object_index, short estimate_mode, const real_p
 }
 
 
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float units_seat_maximum_distance = 3.4028234663852886e+38f;
 
-// @address 0x324c20 ?unit_consider_nearby_seats@@YAXJJPAJPAF1PAMPA_N@Z
+// @address 0x33aa70 ?unit_consider_nearby_seats@@YAXJJPAJPAF1PAMPA_N@Z
 void unit_consider_nearby_seats(long unit_index, long target_index, long *out_unit, short *out_seat_a, short *out_seat_b,
     float *out_distance, bool *out_flag)
 {
@@ -6529,7 +6529,7 @@ void unit_consider_nearby_seats(long unit_index, long target_index, long *out_un
 }
 
 
-// @address 0x321558 ?unit_place@@YAXJPAUs_scenario_unit_datum@@@Z
+// @address 0x337380 ?unit_place@@YAXJPAUs_scenario_unit_datum@@@Z
 void unit_place(long unit_index, s_scenario_unit_datum *scenario_unit)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -6564,14 +6564,14 @@ static void units_physics_get_center(const c_havok_component *component, real_po
     center->z = body->get_contact_position()(2);
 }
 
-// @address 0x348600 unit_clamp_point_to_physics_shape
+// @address 0x35e4d8 unit_clamp_point_to_physics_shape
 extern "C" void unit_clamp_point_to_physics_shape(long object_index, real_point3d *point, float margin)
 {
     unit_datum *unit = unit_get(object_index);
     biped_definition *definition = (biped_definition *)tag_get(0, unit->object.definition_index);
     long component_index = unit->object.havok_component_index;
     s_character_physics_definition *physics = &definition->physics;
-    // match: 0x348600: value range assumption guides branch lowering
+    // match: 0x35e4d8: value range assumption guides branch lowering
     __assume(physics != 0);
     if (component_index == NONE || unit->object.parent_object_index != NONE || !flag_test(unit->object.physics_flags, 7L) ||
         flag_test(physics->flags, 0L))
@@ -6613,14 +6613,14 @@ extern "C" void unit_clamp_point_to_physics_shape(long object_index, real_point3
 }
 
 
-// @rdata 0x8202a1a4
+// @rdata 0x820227d4
 static const float k_unit_died_camouflage_duration = 4.0f;
 static __forceinline long unit_died_seconds_to_ticks(long seconds)
 {
     return game_time_globals->ticks_per_second * seconds;
 }
 
-// @address 0x326df8 ?unit_died@@YAXJJPBTreal_vector3d@@_N1@Z
+// @address 0x33cc48 ?unit_died@@YAXJJPBTreal_vector3d@@_N1@Z
 void unit_died(long unit_index, long damage_type, const real_vector3d *direction, bool alternate, bool force_weapon_drop)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -6730,7 +6730,7 @@ static __forceinline bool units_aftermath_test_mode_and_state(biped_datum *objec
 {
     return units_aftermath_get_animation_manager(object)->find_goal(mode, mode, mode, state, 0);
 }
-// @address 0x325ba8 ?unit_damage_aftermath_compute@@YAXJJPBUs_damage_data@@PAUs_damage_aftermath_result_data@@@Z
+// @address 0x33b9f8 ?unit_damage_aftermath_compute@@YAXJJPBUs_damage_data@@PAUs_damage_aftermath_result_data@@@Z
 void unit_damage_aftermath_compute(long index, long damage_flags, const s_damage_data *damage, s_damage_aftermath_result_data *result)
 {
     biped_datum *object = (biped_datum *)object_header_get(index)->datum;
@@ -6800,7 +6800,7 @@ static __forceinline long units_access_get_ultimate_parent(long object_index)
     return object_index;
 }
 
-// @address 0xd9cc8 ?unit_can_access_object@@YA_NJJ@Z
+// @address 0xe9b18 ?unit_can_access_object@@YA_NJJ@Z
 bool unit_can_access_object(long unit_index, long object_index)
 {
     bool can_access = true;
@@ -6863,7 +6863,7 @@ bool unit_can_access_object(long unit_index, long object_index)
 
 
 
-// @address 0xd9970 ?unit_fix_position@@YA_NJJPBTreal_point3d@@0PAT1@MM_N@Z
+// @address 0xe97c0 ?unit_fix_position@@YA_NJJPBTreal_point3d@@0PAT1@MM_N@Z
 bool unit_fix_position(long unit_index, long p1, real_point3d const *point, real_point3d const *point2, real_point3d *output_point,
     float minimum_search_radius, float maximum_search_radius, bool search_everywhere)
 {
@@ -6975,7 +6975,7 @@ static __forceinline bool units_game_simulation_is_predicted()
 
 
 
-// @rdata 0x8203385c
+// @rdata 0x82033e58
 static const float k_units_melee_attack_ray_offset = 0.2f;
 static __forceinline bool units_melee_attack_seat_allows_damage(const unit_seat *seat)
 {
@@ -7032,7 +7032,7 @@ static __forceinline unsigned char units_melee_attack_damage_reporting_info_buil
 }
 
 
-// @address 0x32b900 ?unit_cause_player_melee_attack@@YAXJJFM@Z
+// @address 0x341378 ?unit_cause_player_melee_attack@@YAXJJFM@Z
 void unit_cause_player_melee_attack(long unit_index, long animation, short mode, float scale)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -7305,7 +7305,7 @@ void unit_cause_player_melee_attack(long unit_index, long animation, short mode,
             clang ? clang_response_effect_index : response_effect_index, target_index, material, &position, &normal);
 }
 
-// @address 0x32c598 ?unit_cause_melee_damage_response@@YAXJJJJVc_global_material_type@@PBTreal_point3d@@PBTreal_vector3d@@@Z
+// @address 0x342010 ?unit_cause_melee_damage_response@@YAXJJJJVc_global_material_type@@PBTreal_point3d@@PBTreal_vector3d@@@Z
 void unit_cause_melee_damage_response(long unit_index, long effect_index, long damage_effect_index, long target_index,
     c_global_material_type material, const real_point3d *position, const real_vector3d *direction)
 {
@@ -7315,13 +7315,13 @@ void unit_cause_melee_damage_response(long unit_index, long effect_index, long d
     if (position)
     {
         melee_position = *position;
-        // match: 0x32c598: without this rotate the supplied x coordinate loads into r27 instead of r28.
+        // match: 0x342010: without this rotate the supplied x coordinate loads into r27 instead of r28.
         effect_index = (int)_rotl(effect_index, 32);
     }
     else
     {
         melee_position = unit->object.bounding_center;
-        // match: 0x32c598: without this rotate the TLS base takes r28 and bounding_center.z moves to r25.
+        // match: 0x342010: without this rotate the TLS base takes r28 and bounding_center.z moves to r25.
         target_index = (int)_rotl(target_index, 32);
     }
     if (direction)
@@ -7352,7 +7352,7 @@ void unit_cause_melee_damage_response(long unit_index, long effect_index, long d
     }
 }
 
-// @address 0x32cfe0 unit_cause_self_damage
+// @address 0x342a58 unit_cause_self_damage
 extern "C" void unit_cause_self_damage(long unit_index, long damage_index, float scale)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -7376,7 +7376,7 @@ extern "C" void unit_cause_self_damage(long unit_index, long damage_index, float
         object_cause_damage_simple(&damage_data, unit_index);
     }
 }
-// @address 0xda138 ?vehicle_update@@YA_NJ@Z
+// @address 0xe9f88 ?vehicle_update@@YA_NJ@Z
 bool vehicle_update(long vehicle_index)
 {
     vehicle_datum *unit = (vehicle_datum *)unit_get(vehicle_index);
@@ -7434,7 +7434,7 @@ static __forceinline unsigned char units_try_use_equipment(long unit_index)
     return result;
 }
 
-// @address 0x566488 unit_actor_try_use_equipment
+// @address 0x580318 unit_actor_try_use_equipment
 extern "C" unsigned char unit_actor_try_use_equipment(long actor_index, long unit_index)
 {
     unsigned char result = false;
@@ -7445,7 +7445,7 @@ extern "C" unsigned char unit_actor_try_use_equipment(long actor_index, long uni
     return result;
 }
 
-// @address 0x32abd8 ?unit_cause_ai_melee_attack@@YAXJF@Z
+// @address 0x340a30 ?unit_cause_ai_melee_attack@@YAXJF@Z
 void unit_cause_ai_melee_attack(long unit_index, short melee_type)
 {
     if (game_simulation::game_is_predicted())
@@ -7611,8 +7611,8 @@ static __forceinline bool units_pickup_game_engine_allow_weapon_pickup(long play
     return result;
 }
 
-// @address 0x329390 ?unit_can_pickup_weapon@@YA_NJJW4e_weapon_addition_method@@PAUunit_weapon_pickup_result@@@Z
-// match: 0x329390: pointer __restrict qualifier prevents alias reload
+// @address 0x33f1e0 ?unit_can_pickup_weapon@@YA_NJJW4e_weapon_addition_method@@PAUunit_weapon_pickup_result@@@Z
+// match: 0x33f1e0: pointer __restrict qualifier prevents alias reload
 bool unit_can_pickup_weapon(long unit_index, long weapon_index, e_weapon_addition_method mode, unit_weapon_pickup_result *__restrict result)
 {
     bool can_pickup = false;
@@ -7849,7 +7849,7 @@ static __forceinline void unit_generate_pickup_weapon_event(long unit_index, lon
     }
 }
 
-// @address 0x328908 ?unit_add_weapon_to_inventory@@YA_NJJW4e_weapon_addition_method@@@Z
+// @address 0x33e758 ?unit_add_weapon_to_inventory@@YA_NJJW4e_weapon_addition_method@@@Z
 bool unit_add_weapon_to_inventory(long unit_index, long object_index, e_weapon_addition_method addition_method)
 {
     item_datum *weapon = (item_datum *)unit_get(object_index);
@@ -7981,7 +7981,7 @@ bool unit_add_weapon_to_inventory(long unit_index, long object_index, e_weapon_a
                 break;
             }
             default:
-                // match: 0x328908: unreachable hint omits dead branch check
+                // match: 0x33e758: unreachable hint omits dead branch check
                 __assume(0);
             }
             if (unit->unit.player_index != NONE)
@@ -7998,7 +7998,7 @@ bool unit_add_weapon_to_inventory(long unit_index, long object_index, e_weapon_a
 
 // match: noalias declaration preserves caller live registers
 
-// @rdata 0x8202a1a4
+// @rdata 0x820227d4
 static const float units_toss_maximum_speed = 4.0f;
 
 static __forceinline long units_toss_accepted_physics_object(long object_index)
@@ -8016,7 +8016,7 @@ static __forceinline void units_toss_clear_early_mover_flag(unsigned long *flags
     *flags &= ~0x400;
 }
 
-// @address 0x32a300
+// @address 0x340150
 void unit_toss_item(long unit_index, long object_index, long marker_name, float magnitude, bool randomize)
 {
     unit_datum *unit = unit_get(unit_index);
@@ -8039,7 +8039,7 @@ void unit_toss_item(long unit_index, long object_index, long marker_name, float 
         object_index, &center_of_mass, &early_mover_velocity, &early_mover_angular_velocity, true, false);
     if (early_mover)
         subtract_vectors3d(&unit_velocity, &early_mover_velocity, &unit_velocity);
-    // match: 0x32a300: removing this calculation swaps f9 and f28 in the fmadds at 0x32a564.
+    // match: 0x340150: removing this calculation swaps f9 and f28 in the fmadds at 0x32a564.
     float velocity_squared = magnitude_squared3d(&unit_velocity);
     real_vector3d toss_velocity;
     float random_magnitude;

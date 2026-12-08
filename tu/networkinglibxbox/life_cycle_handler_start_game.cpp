@@ -3,9 +3,9 @@
 // @flags /TP /O2 /Oc
 #include "game/game_types.h"
 #include "networking/session/network_game_countdown_delayed_reason_types.h"
-// @address 0x3b5d90 ?set@c_peer_request_parameter@@QAA_NPBUs_peer_request@@@Z
-// @address 0x3e0d80 ?update_for_state_transition@c_life_cycle_state_handler_start_game@@UAA?AW4e_life_cycle_state_transition_type@@XZ
-// @address 0x3e1048 ?check_host@c_life_cycle_state_handler_start_game@@CA_NPAVc_network_session@@_NPA_N2@Z
+// @address 0x3cc1a8 ?set@c_peer_request_parameter@@QAA_NPBUs_peer_request@@@Z
+// @address 0x3f9ad8 ?update_for_state_transition@c_life_cycle_state_handler_start_game@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3f9da0 ?check_host@c_life_cycle_state_handler_start_game@@CA_NPAVc_network_session@@_NPA_N2@Z
 #include <string.h>
 #include "networking/transport/transport_security.h"
 #include "networking/logic/life_cycle/life_cycle_handler_start_game.h"
@@ -20,15 +20,15 @@
 #include "game/player_identifier_types.h"
 #include "networking/session/network_session.h"
 #include "networking/session/network_session_parameters.h"
-// @address 0x3e1140 ?set@?$c_generic_network_session_parameter@_K@@QAA_NPB_K@Z
-// @address 0x3e0f18 ?set_unique_game_parameters@c_life_cycle_state_handler_start_game@@AAAXXZ
-// @address 0x3e0e28 ?enter@c_life_cycle_state_handler_start_game@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
-// @address 0x3a1600 ?is_host@c_network_session@@QBA_NXZ
-// @address 0x3a1298 ?transport_secure_random@@YAXJPAE@Z
-// @address 0x3a2ec8 ?set@?$c_generic_network_session_parameter@_N@@QAA_NPB_N@Z
-// @address 0x3b5bf0 ?set@?$c_generic_network_session_parameter@W4e_campaign_difficulty_level@@@@QAA_NPBW4e_campaign_difficulty_level@@@Z
-// @address 0x1f6c58 ?generate_random_seed@@YAKXZ
-// @address 0x3e0c90 ?update@c_life_cycle_state_handler_start_game@@UAAXXZ
+// @address 0x3f9e98 ?set@?$c_generic_network_session_parameter@_K@@QAA_NPB_K@Z
+// @address 0x3f9c70 ?set_unique_game_parameters@c_life_cycle_state_handler_start_game@@AAAXXZ
+// @address 0x3f9b80 ?enter@c_life_cycle_state_handler_start_game@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3b7480 ?is_host@c_network_session@@QBA_NXZ
+// @address 0x3b7118 ?transport_secure_random@@YAXJPAE@Z
+// @address 0x3b8d48 ?set@?$c_generic_network_session_parameter@_N@@QAA_NPB_N@Z
+// @address 0x3cbf38 ?set@?$c_generic_network_session_parameter@W4e_campaign_difficulty_level@@@@QAA_NPBW4e_campaign_difficulty_level@@@Z
+// @address 0x2073a8 ?generate_random_seed@@YAKXZ
+// @address 0x3f99e8 ?update@c_life_cycle_state_handler_start_game@@UAAXXZ
 #include "networking/session/network_session_parameters_base.h"
 #include "networking/logic/life_cycle/life_cycle_handler_start_game_internals.h"
 #include "networking/session/network_session_parameters_generic.h"
@@ -45,7 +45,7 @@ bool c_peer_request_parameter::set(const s_peer_request *value)
     bool result = false;
     if (set_allowed())
     {
-        // match: 0x3b5bf0: pointer __restrict qualifier prevents alias reload
+        // match: 0x3cbf38: pointer __restrict qualifier prevents alias reload
         s_peer_request *__restrict current = &m_current;
         if (memcmp(current, value, sizeof(s_peer_request)) != 0 || !get_allowed())
         {
@@ -230,7 +230,7 @@ void c_life_cycle_state_handler_start_game::set_unique_game_parameters()
             transport_secure_random(8, (unsigned char *)&parameter_value.game_instance);
             parameters->game_instance.set(&parameter_value.game_instance);
             parameter_value.random_seed = generate_random_seed();
-            // match: 0x3e0f18: the unsigned-long random-seed setter shares this campaign-difficulty COMDAT.
+            // match: 0x3f9c70: the unsigned-long random-seed setter shares this campaign-difficulty COMDAT.
             ((c_generic_network_session_parameter<e_campaign_difficulty_level> *)&parameters->random_seed)
                 ->set((const e_campaign_difficulty_level *)&parameter_value.random_seed);
             long language = 0;

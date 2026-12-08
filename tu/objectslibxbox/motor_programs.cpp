@@ -11,9 +11,9 @@
 #include "objects/mover_datum.h"
 #include "motor/motor_programs.h"
 #include "motor/action_system.h"
-// @address 0x110ca0 ?motor_program_update@@YAXJ@Z
-// @address 0x36d448 ?generic_motor_program_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x36d508 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
+// @address 0x120b68 ?motor_program_update@@YAXJ@Z
+// @address 0x383330 ?generic_motor_program_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3833f0 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
 
 #include "motor/motor_program_definition.h"
 #include "units/biped_definitions.h"
@@ -828,7 +828,7 @@ c_motor_program_definition *g_program_definition[] = {
 // The per-action callback table indexed by the inlined action_get_definition
 // (84 entries; index 26, _action_token, has no definition). Entries point at the
 // s_action_definition structs packed at 0x8273c654..0x8273cac8.
-// @address 0x73cc38 g_action_definitions
+// @address 0x75cc50 g_action_definitions
 #ifdef HALO3_64BIT
 extern "C" s_action_definition *g_action_definitions[k_action_count];
 #else
@@ -929,7 +929,7 @@ c_motor_program_definition *c_motor_program_state::definition_get()
         return 0;
 }
 
-// @address 0xdc038 ?find_task_definition@c_motor_program_definition@@QAAPAUs_motor_task_definition@@W4e_motor_task@@@Z
+// @address 0xebe88 ?find_task_definition@c_motor_program_definition@@QAAPAUs_motor_task_definition@@W4e_motor_task@@@Z
 s_motor_task_definition *c_motor_program_definition::find_task_definition(e_motor_task task)
 {
     s_motor_task_definition *result = 0;
@@ -1005,7 +1005,7 @@ bool c_motor_program_state::set_program(long object_index, e_motor_program new_p
     return result;
 }
 
-// @address 0x36d598 ?mover_default_program@@YA?AW4e_motor_program@@J@Z
+// @address 0x383480 ?mover_default_program@@YA?AW4e_motor_program@@J@Z
 e_motor_program mover_default_program(long object_index)
 {
     mover_datum *object = (mover_datum *)object_get_and_verify_type(object_index, 0x3003);
@@ -1027,7 +1027,7 @@ e_motor_program mover_default_program(long object_index)
         program = _motor_program_effect_scenery;
         break;
     default:
-        // match: 0x36d598: unreachable hint omits dead branch check
+        // match: 0x383480: unreachable hint omits dead branch check
         __assume(0);
     }
     return program;

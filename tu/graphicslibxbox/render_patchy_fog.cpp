@@ -2,7 +2,7 @@
 // @flags /TP /O2 /Oc
 #include "tag_files/tag_types.h"
 #include "effects/effect_render_globals.h"
-// @address 0x4569e8 ?set_rasterizer_state@c_patchy_fog@@CAXPBUs_tag_reference@@@Z
+// @address 0x46d7f8 ?set_rasterizer_state@c_patchy_fog@@CAXPBUs_tag_reference@@@Z
 #define NOD3D
 #include <xtl.h>
 #include <d3d9.h>
@@ -52,7 +52,7 @@ static __forceinline XMVECTOR patchy_fog_vector_scale(XMVECTOR value,float scale
 
 
 
-// @address 0x8c4828 ?ms_dt@c_patchy_fog@@0MA
+// @address 0x8e6884 ?ms_dt@c_patchy_fog@@0MA
 float c_patchy_fog::ms_dt;
 
 
@@ -67,7 +67,7 @@ static __forceinline void patchy_fog_find_euler_angles(const real_vector3d *forw
     matrix4x3_rotation_to_angles(&quaternion, result);
 }
 
-// @address 0x456b20 ?get_relative_movement@c_patchy_fog@@AAAXPBTreal_point3d@@PBTreal_vector3d@@1PAT3@PATreal_euler_angles3d@@@Z
+// @address 0x46d930 ?get_relative_movement@c_patchy_fog@@AAAXPBTreal_point3d@@PBTreal_vector3d@@1PAT3@PATreal_euler_angles3d@@@Z
 void c_patchy_fog::get_relative_movement(const real_point3d *point, const real_vector3d *vector, const real_vector3d *vector2,
     real_vector3d *result, real_euler_angles3d *euler_angles)
 {
@@ -85,7 +85,7 @@ void c_patchy_fog::get_relative_movement(const real_point3d *point, const real_v
     vector_from_points3d(&m_data.position, point, result);
 }
 
-// @address 0x4569e8 ?set_rasterizer_state@c_patchy_fog@@CAXPBUs_tag_reference@@@Z
+// @address 0x46d7f8 ?set_rasterizer_state@c_patchy_fog@@CAXPBUs_tag_reference@@@Z
 void c_patchy_fog::set_rasterizer_state(const s_tag_reference *tag_reference)
 {
     if (c_rasterizer::g_current_alpha_blend_mode != 7) {
@@ -259,7 +259,7 @@ static __forceinline bool patchy_fog_populate(patchy_fog_atmosphere **atmosphere
     return enabled;
 }
 
-// @address 0x180f18 ?render_patchy_fog@c_patchy_fog@@QAAXPBTreal_point3d@@PBTreal_vector3d@@1PBTrectangle2d@@2PBUreal_matrix4x3@@MQAY03$$CBM@Z
+// @address 0x190f90 ?render_patchy_fog@c_patchy_fog@@QAAXPBTreal_point3d@@PBTreal_vector3d@@1PBTrectangle2d@@2PBUreal_matrix4x3@@MQAY03$$CBM@Z
 void c_patchy_fog::render_patchy_fog(const real_point3d *point, const real_vector3d *forward,
     const real_vector3d *up, const rectangle2d *viewport, const rectangle2d *surface,
     const real_matrix4x3 *view, float near_distance, const float (*const projection)[4])

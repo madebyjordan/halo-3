@@ -1,7 +1,7 @@
 // networkinglibxbox/simulation_queue.obj: from the records 0xa58d0 0x3d6a00 0x3d6b50
 // @flags /TP /O2 /Oc
-// @address 0x3d6b50 ?allocate@c_simulation_queue@@QAAXJPAPAUs_simulation_queue_element@@@Z
-// @address 0x3d6a00 ?compare@c_simulation_queue@@QBA_NPAV1@@Z
+// @address 0x3ef810 ?allocate@c_simulation_queue@@QAAXJPAPAUs_simulation_queue_element@@@Z
+// @address 0x3ef6c0 ?compare@c_simulation_queue@@QBA_NPAV1@@Z
 #include <string.h>
 
 #include "simulation/simulation_queue_types.h"
@@ -40,7 +40,7 @@ __forceinline void c_simulation_queue::deallocate(s_simulation_queue_element *el
     }
 }
 
-// @address 0xa58d0 ?clear@c_simulation_queue@@QAAXXZ
+// @address 0xb56b0 ?clear@c_simulation_queue@@QAAXXZ
 void c_simulation_queue::clear()
 {
     if (initialized)
@@ -82,10 +82,10 @@ bool c_simulation_queue::compare(c_simulation_queue *queue) const
     return equal;
 }
 
-// @address 0x3d6b50 ?allocate@c_simulation_queue@@QAAXJPAPAUs_simulation_queue_element@@@Z
+// @address 0x3ef810 ?allocate@c_simulation_queue@@QAAXJPAPAUs_simulation_queue_element@@@Z
 void c_simulation_queue::allocate(long size, s_simulation_queue_element **element_out_argument)
 {
-    // match: 0x3d6b50: pointer __restrict qualifier prevents alias reload
+    // match: 0x3ef810: pointer __restrict qualifier prevents alias reload
     s_simulation_queue_element ** __restrict element_out = element_out_argument;
     *element_out = 0;
     if (initialized)

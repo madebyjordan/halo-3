@@ -3,7 +3,7 @@
 #include "game/game_time_types.h"
 #include "memory/tls_globals.h"
 #include "objects/object_placement.h"
-// @address 0x35d3f0 ?crate_place@@YAXJPAUs_scenario_crate@@@Z
+// @address 0x3732d0 ?crate_place@@YAXJPAUs_scenario_crate@@@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -28,7 +28,7 @@ static __forceinline void crates_flags_set(unsigned long *flags, long bit, bool 
     else *flags &= ~(1 << bit);
 }
 
-// @address 0x35d258 ?crate_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x373138 ?crate_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool crate_new(long object_index, object_placement_data *placement_data, bool *out_of_memory)
 {
     bool result = false;

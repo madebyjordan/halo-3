@@ -7,10 +7,10 @@
 #include "phys/phys_box_box_detection.h"
 #include "phys/phys_box_box_detector.h"
 #include "phys/phys_vec4_util.h"
-// @address 0x694910 ?normal_sign_from_features@@YAMG@Z
-// @address 0x694938 ?set_terminals_from_vertex@@YAXAAHHH@Z
-// @address 0x694dc0 ?get_axis_map_from_feature_bits@@YAABVphys_vec4@@G@Z
-// @address 0x694fb8 ?max_plane_mask3@@YAHABVphys_vec4@@0AAH@Z
+// @address 0x6aac30 ?normal_sign_from_features@@YAMG@Z
+// @address 0x6aac58 ?set_terminals_from_vertex@@YAXAAHHH@Z
+// @address 0x6ab0e0 ?get_axis_map_from_feature_bits@@YAABVphys_vec4@@G@Z
+// @address 0x6ab2d8 ?max_plane_mask3@@YAHABVphys_vec4@@0AAH@Z
 #include <math.h>
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
@@ -84,7 +84,7 @@ int max_plane_mask3(const phys_vec4 &v, const phys_vec4 &unused, int &axis)
     return mask;
 }
 
-// @address 0x694a00 ?set_terminals_from_edge@@YAXAAHH@Z
+// @address 0x6aad20 ?set_terminals_from_edge@@YAXAAHH@Z
 void set_terminals_from_edge(int &edge_terminal_bits, int edge_bits)
 {
     int edge_axis = edge_bits & 0x000f;
@@ -298,7 +298,7 @@ __forceinline phys_result phys_box_box_detector::add_manifold_point(phys_box_box
     return PHYS_SUCCESS;
 }
 
-// @address 0x694aa0 ?check_manifold_completeness@phys_box_box_detector@@IBAXAAVphys_box_box_manifold@@HH@Z
+// @address 0x6aadc0 ?check_manifold_completeness@phys_box_box_detector@@IBAXAAVphys_box_box_manifold@@HH@Z
 void phys_box_box_detector::check_manifold_completeness(phys_box_box_manifold &box_manifold, int plane_mask_a, int plane_mask_b) const
 {
     if (box_manifold.get_manifold_point_count() < 3)
@@ -355,7 +355,7 @@ void phys_box_box_detector::check_manifold_completeness(phys_box_box_manifold &b
     box_manifold.set_complete(!has_terminal_bits);
 }
 
-// @address 0x694dd8 ?set_edge_feature_bits_from_axis_map@@YAXABVphys_vec4@@0HHAAVphys_feature_contact_point@@@Z
+// @address 0x6ab0f8 ?set_edge_feature_bits_from_axis_map@@YAXABVphys_vec4@@0HHAAVphys_feature_contact_point@@@Z
 void set_edge_feature_bits_from_axis_map(const phys_vec4 &axis_map_a_in, const phys_vec4 &axis_map_b_in, int feature_index_a,
     int feature_index_b, phys_feature_contact_point &feature_contact)
 {
@@ -372,7 +372,7 @@ void set_edge_feature_bits_from_axis_map(const phys_vec4 &axis_map_a_in, const p
 }
 
 
-// @address 0x695730 ?is_valid_edge_edge@phys_box_box_detector@@IBA?AVphys_bool@@AAVphys_feature_point_cache@1@@Z
+// @address 0x6aba50 ?is_valid_edge_edge@phys_box_box_detector@@IBA?AVphys_bool@@AAVphys_feature_point_cache@1@@Z
 phys_bool phys_box_box_detector::is_valid_edge_edge(phys_feature_point_cache &feature_point_cache) const
 {
     const int axis_dim_a = feature_point_cache.m_feature_idx_a & 0xf;
@@ -452,7 +452,7 @@ phys_bool phys_box_box_detector::is_valid_edge_edge(phys_feature_point_cache &fe
     return true;
 }
 
-// @address 0x6959f0 ?add_extra_edge_helper@phys_box_box_detector@@IBAXAAVphys_box_box_manifold@@AAVphys_feature_contact_point@@M@Z
+// @address 0x6abd10 ?add_extra_edge_helper@phys_box_box_detector@@IBAXAAVphys_box_box_manifold@@AAVphys_feature_contact_point@@M@Z
 void phys_box_box_detector::add_extra_edge_helper(phys_box_box_manifold &box_manifold, phys_feature_contact_point &feature_contact,
     float closest_point_dist) const
 {
@@ -486,7 +486,7 @@ static __forceinline void phys_box_box_set_edge_feature_bits(
     feature_contact.m_feature_b = (unsigned char)(feature_index_b + (sign_mask_b << 4));
 }
 
-// @address 0x695e00 ?try_add_edge_point@phys_box_box_detector@@IBAXAAVphys_box_box_manifold@@HHHHABVphys_vec4@@1M@Z
+// @address 0x6ac120 ?try_add_edge_point@phys_box_box_detector@@IBAXAAVphys_box_box_manifold@@HHHHABVphys_vec4@@1M@Z
 void phys_box_box_detector::try_add_edge_point(phys_box_box_manifold &box_manifold, int edge_a, int edge_b, int next_vert_a, int next_vert_b,
     const phys_vec4 &box_normal_a, const phys_vec4 &box_normal_b, float closest_point_dist) const
 {
@@ -673,7 +673,7 @@ __forceinline phys_bool phys_box_box_detector::is_valid_face_b_vertex_a(phys_fea
     return false;
 }
 
-// @address 0x696038 ?find_closest_point@phys_box_box_detector@@IBAHAAVphys_box_box_manifold@@AAVphys_feature_contact_point@@AAVphys_feature_point_cache@1@@Z
+// @address 0x6ac358 ?find_closest_point@phys_box_box_detector@@IBAHAAVphys_box_box_manifold@@AAVphys_feature_contact_point@@AAVphys_feature_point_cache@1@@Z
 int phys_box_box_detector::find_closest_point(phys_box_box_manifold &box_manifold, phys_feature_contact_point &feature_contact,
     phys_feature_point_cache &feature_point_cache) const
 {
@@ -761,7 +761,7 @@ int phys_box_box_detector::find_closest_point(phys_box_box_manifold &box_manifol
     return 0;
 }
 
-// @address 0x696b80 ?compute_closest_point@phys_box_box_detector@@QBA?AVphys_bool@@AAVphys_contact_point@@@Z
+// @address 0x6acea0 ?compute_closest_point@phys_box_box_detector@@QBA?AVphys_bool@@AAVphys_contact_point@@@Z
 phys_bool phys_box_box_detector::compute_closest_point(phys_contact_point &contact) const
 {
     phys_bool success = false;
@@ -1103,7 +1103,7 @@ __forceinline void phys_box_box_detector::find_extra_manifold_points(phys_box_bo
     check_manifold_completeness(box_manifold, plane_mask_a, plane_mask_b);
 }
 
-// @address 0x696e00 ?compute_box_manifold@phys_box_box_detector@@QBAXAAVphys_box_box_manifold@@@Z
+// @address 0x6ad120 ?compute_box_manifold@phys_box_box_detector@@QBAXAAVphys_box_box_manifold@@@Z
 void phys_box_box_detector::compute_box_manifold(phys_box_box_manifold &box_manifold) const
 {
     init_work_vars();
@@ -1167,7 +1167,7 @@ void phys_box_box_detector::compute_box_manifold(phys_box_box_manifold &box_mani
     }
 }
 
-// @address 0x694f20 ?compute_face_feature_bits@@YAGABVphys_vec4@@M@Z
+// @address 0x6ab240 ?compute_face_feature_bits@@YAGABVphys_vec4@@M@Z
 unsigned short compute_face_feature_bits(const phys_vec4 &axis_map, float normal_sign)
 {
     const int sign_mask_a = axis_map.compare_less_zero4().get_mask(phys_vec4_cmp::CMP_MASK_XYZ);
@@ -1197,7 +1197,7 @@ __forceinline void phys_box_box_detector::set_vd_proj(const phys_rotation &b_rot
     vd_proj.set_abs4(vd_proj);
 }
 
-// @address 0x695008 ?check_box_intersection@phys_box_box_detector@@QBA?AW4phys_result@@ABVphys_vec4@@@Z
+// @address 0x6ab328 ?check_box_intersection@phys_box_box_detector@@QBA?AW4phys_result@@ABVphys_vec4@@@Z
 phys_result phys_box_box_detector::check_box_intersection(const phys_vec4 &tolerance) const
 {
     const phys_simd_scalar PHYS_EDGE_IGNORE_TOLERANCE = phys_simd_scalar::create(1.0f / 0.001f);

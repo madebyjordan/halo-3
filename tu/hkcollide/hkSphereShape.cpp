@@ -1,31 +1,31 @@
 // hkcollide/hkSphereShape.obj: from the records 0x622ec8 0x622ee0 0x622f40 0x622f48 0x622f58 0x622f88 0x622f98 0x622fa8 0x622fe8 0x623018 0x623050 0x623078 0x623088
 // @flags /TP /O2 /Oc
 #include "phys/phys_base.h"
-// @address 0x622f48 ?get_support_vertex_impl@phys_sphere_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
-// @address 0x622f58 ?vertex_ids_to_vertices_impl@phys_sphere_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
-// @address 0x622f88 ?get_shape_centre_impl@phys_sphere_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x622f98 ?get_first_vertex@phys_sphere_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x622fa8 ?get_aabb_impl@phys_sphere_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x622fe8 ?get_collision_spheres_impl@phys_sphere_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x639228 ?get_support_vertex_impl@phys_sphere_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
+// @address 0x639238 ?vertex_ids_to_vertices_impl@phys_sphere_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x639268 ?get_shape_centre_impl@phys_sphere_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x639278 ?get_first_vertex@phys_sphere_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x639288 ?get_aabb_impl@phys_sphere_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x6392c8 ?get_collision_spheres_impl@phys_sphere_shape@@UBAPBVphys_sphere@@PAV2@@Z
 #include <vectorintrinsics.h>
 #include <math.h>
 #include "phys/phys_statistics_collector.h"
 #include "phys/phys_aabb.h"
 #include "phys/phys_collide.h"
-// @address 0x622ec8 ?destroy_loaded_sphere_shape@@YAXPAX@Z
-// @address 0x622ee0 ?gather_memory_stats@phys_sphere_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x622f40 ?get_collision_sphere_count_impl@phys_sphere_shape@@UBAHXZ
-// @address 0x623018 ?trace_ray_impl@phys_sphere_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x639398 ?destroy_loaded_sphere_shape@@YAXPAX@Z
+// @address 0x6391c0 ?gather_memory_stats@phys_sphere_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x639220 ?get_collision_sphere_count_impl@phys_sphere_shape@@UBAHXZ
+// @address 0x6392f8 ?trace_ray_impl@phys_sphere_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 
 #include "phys/phys_sphere_util.h"
 #include "phys/phys_collision_proxy.h"
 
 
 
-// @address 0x61ada8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
-// @address 0x42d298 ?get_shape_container@phys_shape@@UBAPBVphys_shape_container@@XZ
-// @address 0x61acb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
-// @address 0x623088 ??0phys_sphere_shape@@QAA@M@Z
+// @address 0x630fa8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x1c3400 ?get_shape_container@phys_shape@@UBAPBVphys_shape_container@@XZ
+// @address 0x630eb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
+// @address 0x639368 ??0phys_sphere_shape@@QAA@M@Z
 
 
 void destroy_loaded_sphere_shape(void *object)
@@ -108,7 +108,7 @@ phys_bool phys_sphere_shape::trace_ray_impl(const phys_ray_input &input, phys_ra
 
 
 
-// @address 0x623050 ?fixup_loaded_sphere_shape@@YAXPAX@Z
+// @address 0x639330 ?fixup_loaded_sphere_shape@@YAXPAX@Z
 void fixup_loaded_sphere_shape(void *object)
 {
     phys_fixup_tag flag;
@@ -118,7 +118,7 @@ void fixup_loaded_sphere_shape(void *object)
     }
 }
 
-// @address 0x623078 ?get_sphere_shape_vtable@@YAPBXXZ
+// @address 0x639358 ?get_sphere_shape_vtable@@YAPBXXZ
 const void *get_sphere_shape_vtable()
 {
     phys_fixup_tag flag;

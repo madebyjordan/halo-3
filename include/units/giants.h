@@ -29,7 +29,7 @@ void giant_find_pathfinding_location(long giant_index, short *, long *, c_sector
 
 struct s_buckling_map;
 
-// match: 0x3600d0: __restrict on this first declaration pins the I in the mangled name
+// match: 0x375fb0: __restrict on this first declaration pins the I in the mangled name
 float compute_score_of_buckle_angles(const s_buckling_map *__restrict map, float pitch, float roll,
     const real_matrix4x3 *max_depth_matrix, real_matrix4x3 *output_world_matrix);
 

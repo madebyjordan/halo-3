@@ -68,9 +68,9 @@ struct s_game_engine_globals;
 
 
 
-// @rdata 0x8202251c 4
+// @tu0-rdata 0x8202251c 4
 static const float k_teleporter_zero = 0.0f;
-// @rdata 0x820221fc 4
+// @rdata 0x82023124 4
 static const float k_teleporter_one = 1.0f;
 
 
@@ -96,7 +96,7 @@ struct c_teleporter_receiver_stack
     __forceinline void push_back(c_teleporter_area *const &element) { long index = count++; elements[index] = element; }
 };
 
-// match: 0x29dff8: the area count must be read again between the emptiness test and traversal.
+// match: 0x2af5a0: the area count must be read again between the emptiness test and traversal.
 struct s_teleporter_list { c_teleporter_area entries[32]; volatile int count; };
 
 static __forceinline unit_datum *teleporter_get_object_datum(long index)
@@ -142,7 +142,7 @@ static __forceinline long teleporter_seconds_to_ticks_round(float seconds)
     return (long)(seconds * (float)TLS_GAME_TIME_GLOBALS->ticks_per_second + 0.5f);
 }
 
-// @address 0x26f1f8 teleporter_update_players
+// @address 0x280610 teleporter_update_players
 extern "C" unsigned short teleporter_update_players(unsigned short player_mask)
 {
     unsigned short result = 0;
@@ -167,14 +167,14 @@ extern "C" unsigned short teleporter_update_players(unsigned short player_mask)
     return result;
 }
 
-// @address 0x22b14 literal_0_75f
+// @address 0x22adc literal_0_75f
 static __forceinline unsigned __int64 teleporter_pack_collision_test_flags(s_collision_test_flags flags)
 {
     unsigned __int64 packed;
     memcpy(&packed, &flags, sizeof(packed));
     return packed;
 }
-// @address 0x29d830 teleporter_area_is_blocked
+// @address 0x2aedb8 teleporter_area_is_blocked
 extern "C" unsigned char teleporter_area_is_blocked(c_teleporter_area *area, long unused)
 {
     bool result = false;
@@ -182,7 +182,7 @@ extern "C" unsigned char teleporter_area_is_blocked(c_teleporter_area *area, lon
     flags.collision_flags = 0x200;
     flags.object_flags = 7;
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x29d830: 0.5f (+0x2ac) and 0.75f load off one 0x82022b14 base; spelled literals move the flag stores after the float loads
+    // match: 0x2aedb8: 0.5f (+0x2ac) and 0.75f load off one 0x82022b14 base; spelled literals move the flag stores after the float loads
     float height = literal_0_75f[171];
     real_point3d center = area->m_boundary_geometry.matrix.position;
     collision_feature_list list;
@@ -209,7 +209,7 @@ static __forceinline s_game_engine_globals *teleporter_sandbox_globals()
     return (s_game_engine_globals *)tls_game_engine_globals();
 }
 
-// @address 0x26f308 ?teleporter_update@@YAXPAVc_teleporter_area@@JJ@Z
+// @address 0x280720 ?teleporter_update@@YAXPAVc_teleporter_area@@JJ@Z
 void teleporter_update(class c_teleporter_area * _sym_p0, long player_index, long mode)
 {
     long absolute_index = datum_index_to_absolute_index(player_index);
@@ -270,7 +270,7 @@ static __forceinline s_multiplayer_object_properties *teleporter_try_multiplayer
     return result;
 }
 }
-// @address 0x272f80 game_engine_sandbox_exit_edit_mode
+// @address 0x2843a8 game_engine_sandbox_exit_edit_mode
 extern "C" bool game_engine_sandbox_exit_edit_mode(long player_index)
 {
     player_datum *player = teleporter_get_player_datum(player_index);
@@ -332,7 +332,7 @@ extern "C" bool game_engine_sandbox_exit_edit_mode(long player_index)
     }
     return true;
 }
-// @address 0x29c920 teleporter_clear_object_area_flags
+// @address 0x2adea8 teleporter_clear_object_area_flags
 extern "C" void teleporter_clear_object_area_flags()
 {
     c_teleporter_object_iterator objects;
@@ -344,7 +344,7 @@ extern "C" void teleporter_clear_object_area_flags()
             properties->flags.set(_multiplayer_object_in_teleporter, false);
     }
 }
-// @address 0x29ca28 teleporter_clear_expired_teleport_flags
+// @address 0x2adfb0 teleporter_clear_expired_teleport_flags
 extern "C" void teleporter_clear_expired_teleport_flags()
 {
     c_teleporter_object_iterator objects;
@@ -357,7 +357,7 @@ extern "C" void teleporter_clear_expired_teleport_flags()
     }
 }
 
-// @address 0x29cb40 teleporter_update_area
+// @address 0x2ae0c8 teleporter_update_area
 extern "C" void teleporter_update_area(c_teleporter_area *area)
 {
     if (area->update_countdown == 0) {
@@ -390,10 +390,10 @@ extern "C" void teleporter_update_area(c_teleporter_area *area)
     area->refresh_countdown = 0;
 }
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float game_engine_teleporters_player_boundary_expansion = 0.5f;
 
-// @address 0x29ccc0 teleporter_update_players_in_area
+// @address 0x2ae248 teleporter_update_players_in_area
 extern "C" void teleporter_update_players_in_area(c_teleporter_area *area)
 {
     unit_datum *object = teleporter_get_area_object_datum(area);
@@ -535,7 +535,7 @@ void teleporter_update_vehicles(c_teleporter_area *area)
     }
 }
 
-// @address 0x29d280 teleporter_is_sender
+// @address 0x2ae808 teleporter_is_sender
 extern "C" bool teleporter_is_sender(const c_teleporter_area *entry)
 {
     s_multiplayer_object_properties *multiplayer = teleporter_entry_get_multiplayer(entry);
@@ -588,7 +588,7 @@ void game_engine_teleporters_update()
     teleporter_clear_expired_teleport_flags();
 }
 
-// @address 0x29d2d8 ?teleporter_try_and_get_random_available_receiver@@YAPAVc_teleporter_area@@PAV1@JPAJ@Z
+// @address 0x2ae860 ?teleporter_try_and_get_random_available_receiver@@YAPAVc_teleporter_area@@PAV1@JPAJ@Z
 class c_teleporter_area * teleporter_try_and_get_random_available_receiver(class c_teleporter_area * sender, long object_index, long * blocked_ticks)
 {
     c_teleporter_area *result = 0;
@@ -614,7 +614,7 @@ class c_teleporter_area * teleporter_try_and_get_random_available_receiver(class
     return result;
 }
 
-// @address 0x29d478 teleporter_has_sender_on_channel
+// @address 0x2aea00 teleporter_has_sender_on_channel
 extern "C" bool teleporter_has_sender_on_channel(c_teleporter_area *area)
 {
     bool result = false;
@@ -635,7 +635,7 @@ extern "C" bool teleporter_has_sender_on_channel(c_teleporter_area *area)
     return result;
 }
 
-// @address 0x29d558 teleporter_has_receiver_on_channel
+// @address 0x2aeae0 teleporter_has_receiver_on_channel
 extern "C" bool teleporter_has_receiver_on_channel(c_teleporter_area *area)
 {
     bool result = false;
@@ -695,7 +695,7 @@ static __forceinline float teleporters_real_abs(float value)
     return value < 0.0f ? -value : value;
 }
 
-// @address 0x29d8d8 teleporter_compute_destination
+// @address 0x2aee60 teleporter_compute_destination
 extern "C" void teleporter_compute_destination(c_teleporter_area *sender, c_teleporter_area *receiver, long object_index, real_point3d *destination)
 {
     real_point3d sender_origin;
@@ -721,7 +721,7 @@ extern "C" void teleporter_compute_destination(c_teleporter_area *sender, c_tele
     destination->z = teleporters_real_abs(offset.k) + teleporters_real_abs(object_height) + position.z;
 }
 
-// @address 0x29da00 teleporter_is_teleport_blocked
+// @address 0x2aef88 teleporter_is_teleport_blocked
 extern "C" bool teleporter_is_teleport_blocked(c_teleporter_area *sender, c_teleporter_area *area, long object_index)
 {
     bool ok;
@@ -799,7 +799,7 @@ void teleporter_flag_object_as_having_teleported_recursive(long object_index)
 }
 
 struct s_game_engine_event_data;
-// @address 0x29df00 teleporter_send_blocked_event
+// @address 0x2af4a8 teleporter_send_blocked_event
 extern "C" void teleporter_send_blocked_event(unsigned int blocked_player_index)
 {
     struct {
@@ -837,7 +837,7 @@ static __forceinline s_multiplayer_runtime_globals_definition *teleporter_try_an
                                                            .definition;
     return definition ? (s_multiplayer_runtime_globals_definition *)definition->runtime.address : 0;
 }
-// @address 0x29df60 ?get_teleporter_recharge_time_ticks@@YAJXZ
+// @address 0x2af508 ?get_teleporter_recharge_time_ticks@@YAJXZ
 long get_teleporter_recharge_time_ticks(void)
 {
     s_multiplayer_runtime_globals_definition *runtime = teleporter_try_and_get_runtime_globals();
@@ -889,12 +889,12 @@ static __forceinline c_teleporter_area *teleporter_slot_table_find_selected(c_ar
     }
     return result;
 }
-// @address 0x29e060 ?initialize@?$c_area_set@Vc_teleporter_area@@$0CA@@@QAAXJJW4e_multiplayer_team_designator@@@Z
+// @address 0x2af608 ?initialize@?$c_area_set@Vc_teleporter_area@@$0CA@@@QAAXJJW4e_multiplayer_team_designator@@@Z
 template<class t_area, long k_area_count>
 void c_area_set<t_area, k_area_count>::initialize(long type_mask, long flags_mask, e_multiplayer_team_designator owner)
 {
     c_area_set<c_teleporter_area, 32> *table = (c_area_set<c_teleporter_area, 32> *)this;
-    // match: 0x29e060: all callers use the same team, type mask and flags.
+    // match: 0x2af608: all callers use the same team, type mask and flags.
     table->m_team_designator = 8;
     table->m_area_type_flags = 0x440;
     table->m_area_flags = 112;
@@ -951,7 +951,7 @@ static __forceinline void teleporter_slot_calculate_boundary_geometry(c_teleport
     if ((int)wide != -1)
         calculate_influence_boundary_geometry((int)wide, &slot, 0);
 }
-// @address 0x29e140 ?update_areas@?$c_area_set@Vc_teleporter_area@@$0CA@@@IAAXXZ
+// @address 0x2af6e8 ?update_areas@?$c_area_set@Vc_teleporter_area@@$0CA@@@IAAXXZ
 template<class t_area, long k_area_count>
 void c_area_set<t_area, k_area_count>::update_areas()
 {
@@ -993,7 +993,7 @@ void c_area_set<t_area, k_area_count>::update_areas()
 
 template void c_area_set<c_teleporter_area, 32>::update_areas();
 
-// @address 0x29c658 teleporter_are_points_linked
+// @address 0x2adbe0 teleporter_are_points_linked
 extern "C" bool teleporter_are_points_linked(const real_point3d *sender_point, const real_point3d *receiver_point)
 {
     float rz = 0.0f;
@@ -1035,7 +1035,7 @@ extern "C" bool teleporter_are_points_linked(const real_point3d *sender_point, c
     return result;
 }
 
-// @address 0x29c820 teleporter_is_channel_linked
+// @address 0x2adda8 teleporter_is_channel_linked
 extern "C" float teleporter_is_channel_linked(long object_index)
 {
     c_teleporter_area *area = teleporter_try_and_get_from_object_index(object_index);
@@ -1043,7 +1043,7 @@ extern "C" float teleporter_is_channel_linked(long object_index)
     if (area != 0)
     {
         long doffset = (area->m_object_index << 4) & 0xffff0;
-        // match: 0x29c820: value range assumption guides branch lowering
+        // match: 0x2adda8: value range assumption guides branch lowering
         __assume(doffset != -1);
         s_object_header *dheader = (s_object_header *)((char *)object_header_data->data + doffset);
         unit_datum *object = (unit_datum *)dheader->datum;
@@ -1063,7 +1063,7 @@ extern "C" float teleporter_is_channel_linked(long object_index)
 }
 
 
-// @address 0x29dba0 teleporter_teleport_object
+// @address 0x2af128 teleporter_teleport_object
 extern "C" unsigned char teleporter_teleport_object(c_teleporter_area *area, c_teleporter_area *receiver, long object_index)
 {
     bool result = false;

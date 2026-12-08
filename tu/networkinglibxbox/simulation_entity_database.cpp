@@ -8,16 +8,16 @@
 #include "networking/simulation/simulation_view_telemetry.h"
 #include "memory/data_types.h"
 #include "memory/bitstream.h"
-// @address 0x409530 ?reset@c_simulation_entity_database@@QAAXXZ
-// @address 0x4096b8 ?entity_create@c_simulation_entity_database@@QAAJW4e_simulation_entity_type@@@Z
-// @address 0x409838 ?entity_capture_creation_data@c_simulation_entity_database@@QAAXJ@Z
-// @address 0x4098f0 ?entity_update@c_simulation_entity_database@@QAAXJK_N@Z
-// @address 0x409970 ?calculate_creation_requirements@c_simulation_entity_database@@QAAJJKPBXPAJ@Z
-// @address 0x409ad0 ?entity_write_update@c_simulation_entity_database@@QAA_NJKPBXPAVc_bitstream@@JPAK@Z
-// @address 0x409f80 ?process_creation@c_simulation_entity_database@@QAAXJJKJPAUs_replication_allocation_block@@@Z
-// @address 0x40a2c8 ?notify_mark_entity_for_deletion@c_simulation_entity_database@@QAAXJ_N@Z
-// @address 0x40a358 ?generate_current_entity_update_mask@c_simulation_entity_database@@QAAKJ@Z
-// @address 0x40a448 ?entity_delete_internal@c_simulation_entity_database@@AAAXJ@Z
+// @address 0x420020 ?reset@c_simulation_entity_database@@QAAXXZ
+// @address 0x4201a8 ?entity_create@c_simulation_entity_database@@QAAJW4e_simulation_entity_type@@@Z
+// @address 0x420328 ?entity_capture_creation_data@c_simulation_entity_database@@QAAXJ@Z
+// @address 0x4203e0 ?entity_update@c_simulation_entity_database@@QAAXJK_N@Z
+// @address 0x420460 ?calculate_creation_requirements@c_simulation_entity_database@@QAAJJKPBXPAJ@Z
+// @address 0x4205c0 ?entity_write_update@c_simulation_entity_database@@QAA_NJKPBXPAVc_bitstream@@JPAK@Z
+// @address 0x420a70 ?process_creation@c_simulation_entity_database@@QAAXJJKJPAUs_replication_allocation_block@@@Z
+// @address 0x420db8 ?notify_mark_entity_for_deletion@c_simulation_entity_database@@QAAXJ_N@Z
+// @address 0x420e48 ?generate_current_entity_update_mask@c_simulation_entity_database@@QAAKJ@Z
+// @address 0x420f38 ?entity_delete_internal@c_simulation_entity_database@@AAAXJ@Z
 
 #include <string.h>
 #include "networking/network_memory.h"
@@ -297,7 +297,7 @@ void c_simulation_entity_database::entity_delete_internal(long entity_index)
   entity->entity_type = -1;
 }
 
-// @address 0x4095c0 ?process_pending_updates@c_simulation_entity_database@@QAAXXZ
+// @address 0x4200b0 ?process_pending_updates@c_simulation_entity_database@@QAAXXZ
 void c_simulation_entity_database::process_pending_updates()
 {
   for (long i=0; i<1024; i++) {
@@ -318,9 +318,9 @@ void c_simulation_entity_database::process_pending_updates()
 }
 
 
-// @address 0x40a078 ?read_update_from_packet@c_simulation_entity_database@@QAA?AW4e_network_read_result@@JPAKJPAJPAUs_replication_allocation_block@@PAVc_bitstream@@@Z
+// @address 0x420b68 ?read_update_from_packet@c_simulation_entity_database@@QAA?AW4e_network_read_result@@JPAKJPAJPAUs_replication_allocation_block@@PAVc_bitstream@@@Z
 e_network_read_result c_simulation_entity_database::read_update_from_packet(long entity_index, unsigned long *out_update_mask,
-    // match: 0x40a078: pointer __restrict qualifier prevents alias reload
+    // match: 0x420b68: pointer __restrict qualifier prevents alias reload
     long maximum_block_count, long *__restrict block_count, s_replication_allocation_block *__restrict blocks,
     c_bitstream * packet)
 {
@@ -376,9 +376,9 @@ e_network_read_result c_simulation_entity_database::read_update_from_packet(long
   return _network_read_result_error;
 }
 
-// @address 0x409c08 ?read_creation_from_packet@c_simulation_entity_database@@QAA?AW4e_network_read_result@@JPAJPAKJ0PAUs_replication_allocation_block@@PAVc_bitstream@@@Z
+// @address 0x4206f8 ?read_creation_from_packet@c_simulation_entity_database@@QAA?AW4e_network_read_result@@JPAJPAKJ0PAUs_replication_allocation_block@@PAVc_bitstream@@@Z
 e_network_read_result c_simulation_entity_database::read_creation_from_packet(long entity_index, long *out_entity_type,
-    // match: 0x409c08: pointer __restrict qualifier prevents alias reload
+    // match: 0x4206f8: pointer __restrict qualifier prevents alias reload
     unsigned long *out_update_mask, long maximum_block_count, long *__restrict block_count,
     s_replication_allocation_block * blocks, c_bitstream * packet)
 {

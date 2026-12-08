@@ -19,10 +19,10 @@
 #include "render_methods/render_method_data.h"
 #include "effects/decals.h"
 #include "rasterizer/xenon/rasterizer_xenon_main_globals.h"
-// @address 0x8368d0 g_player_render_tuning
-// @address 0x8c46eb ?m_valid@c_render_method_data@@2_NA
-// @address 0x16fd28 rasterizer_set_alpha_test_enabled
-// @address 0x16f0a8 rasterizer_set_packed_blend_state
+// @address 0x85843c g_player_render_tuning
+// @address 0x8e6747 ?m_valid@c_render_method_data@@2_NA
+// @address 0x17fda0 rasterizer_set_alpha_test_enabled
+// @address 0x17f120 rasterizer_set_packed_blend_state
 #include "cache/cache_files.h"
 #include "cache/cache_file_tag_resource_runtime_interface.h"
 #include "cache/geometry_storage.h"
@@ -43,11 +43,11 @@
 #include "tag_files/tag_types.h"
 #include "render/shader_extern_info_types.h"
 
-// @address 0x81dc00 g_last_skinning_matrix_address
+// @address 0x83f76c g_last_skinning_matrix_address
 const s_model_skinning_matrix *g_last_skinning_matrix_address;
 
 
-// @address 0x81dacc g_last_skinning_matrix_count
+// @address 0x83f768 g_last_skinning_matrix_count
 
 
 #include "geometry/render_geometry_mesh_types.h"
@@ -84,7 +84,7 @@ void real_matrix4x3_to_s_model_skinning_matrix(s_model_skinning_matrix *skinning
     skinning->rows[2][3] = matrix->position.z;
 }
 
-// @address 0x175810 ?render_mesh_submit_rigid_matrix@@YAXPBUreal_matrix4x3@@@Z
+// @address 0x185888 ?render_mesh_submit_rigid_matrix@@YAXPBUreal_matrix4x3@@@Z
 void render_mesh_submit_rigid_matrix(struct real_matrix4x3 const * matrix)
 {
     s_model_skinning_matrix constants;
@@ -113,8 +113,8 @@ void render_mesh_submit_skinning(const s_model_skinning_matrix *matrices, long m
     g_last_skinning_matrix_count = matrix_count;
 }
 
-// @address 0x4aee0 k_mesh_part_type_entry_points
-// @rdata 0x8204aee0..0x8204aef0
+// @address 0x4b6d0 k_mesh_part_type_entry_points
+// @rdata 0x8204b6d0..0x8204b6e0
 const long k_mesh_part_type_entry_points[] = {
     _entry_point_static_sh, _entry_point_static_prt_ambient, _entry_point_static_prt_linear, _entry_point_static_prt_quadratic};
 // @rdata-end
@@ -130,7 +130,7 @@ __forceinline bool render_mesh_game_paused()
 }
 
 
-// @address 0x174580 render_mesh_part
+// @address 0x1845f8 render_mesh_part
 extern "C" void render_mesh_part(const s_render_geometry *geometry,
         const s_mesh *mesh,
         const s_part *part,
@@ -238,7 +238,7 @@ static __forceinline const c_decal_definition *render_mesh_decal_get_definition(
     return &system->decals[decal->m_definition_index];
 }
 
-// @address 0x230668 ?render@c_decal@@QBAXXZ
+// @address 0x241218 ?render@c_decal@@QBAXXZ
 void c_decal::render() const
 {
     const c_decal_definition *definition = render_mesh_decal_get_definition(this);
@@ -255,7 +255,7 @@ void c_decal::render() const
     if (pass == c_decal_definition::_pass_default) {
         if (definition->flags & 1) {
             D3DDevice_SetRenderState_ColorWriteEnable(c_rasterizer::get_device(), 15);
-            // match: 0x230668: the constant-mode blend setup is inlined here; a call to the shared method stays a call.
+            // match: 0x241218: the constant-mode blend setup is inlined here; a call to the shared method stays a call.
             if (c_rasterizer::g_current_separate_alpha_blend_mode != c_rasterizer::_separate_alpha_blend_constant_alpha) {
                 c_rasterizer::g_current_separate_alpha_blend_mode = c_rasterizer::_separate_alpha_blend_constant_alpha;
                 c_rasterizer::get_device()->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, 1);
@@ -289,7 +289,7 @@ void c_decal::render() const
 }
 
 
-// @address 0x459f78 ?render_dynamic_mesh@@YAXPAXJJJJPAUs_shader_extern_info@@_N@Z
+// @address 0x470df0 ?render_dynamic_mesh@@YAXPAXJJJJPAUs_shader_extern_info@@_N@Z
 void render_dynamic_mesh(void *vertices,
         long primitive_count,
         long render_method_index,

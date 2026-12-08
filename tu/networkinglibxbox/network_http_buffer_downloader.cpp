@@ -4,10 +4,10 @@
 #include <xtl.h>
 #include "memory/static_arrays.h"
 #include "math/random_math.h"
-// @address 0x8f7e8 ?get_data@c_http_buffer_downloader@@QAAXXZ
-// @address 0x932e8 ?get_data@c_http_buffer_downloader@@QAAJPAPBDPAJ@Z
-// @address 0x3c3690 ?stop_cache_submit@c_http_buffer_downloader@@AAAXXZ
-// @address 0x3c3690 ?stop_cache_retrieve@c_http_buffer_downloader@@AAAXXZ
+// @address 0x9f6b8 ?get_data@c_http_buffer_downloader@@QAAXXZ
+// @address 0xa3170 ?get_data@c_http_buffer_downloader@@QAAJPAPBDPAJ@Z
+// @address 0x3d9bc0 ?stop_cache_submit@c_http_buffer_downloader@@AAAXXZ
+// @address 0x3d9bc0 ?stop_cache_retrieve@c_http_buffer_downloader@@AAAXXZ
 #include "cseries/crt_xdk.h"
 #include <ppcintrinsics.h>
 #include "multithreading/synchronization.h"
@@ -29,14 +29,14 @@
 
 enum e_network_http_request_result;
 enum e_network_http_request_queue_failure_reason;
-// @address 0x7b0ecc g_network_storage_cache
+// @address 0x7d1930 g_network_storage_cache
 
-// @address 0x80618 ?simulation_starting_up@@YA_NXZ
+// @address 0x90618 ?simulation_starting_up@@YA_NXZ
 
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
-// @address 0x847d0 ?internal_critical_section_leave@@YAXJ@Z
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x947d0 ?internal_critical_section_leave@@YAXJ@Z
 
-// @address 0x3ada60 ?network_blf_find_chunk_in_file@@YAPAXPBDKJFW4e_blf_file_authentication_type@@PAK@Z
+// @address 0x3c3e70 ?network_blf_find_chunk_in_file@@YAPAXPBDKJFW4e_blf_file_authentication_type@@PAK@Z
 
 #include "networking/logic/storage/network_http_buffer_variant_queries.h"
 
@@ -64,8 +64,8 @@ struct s_network_http_buffer_blf_downloader_b
 };
 
 
-// @address 0x406198 ??0c_network_http_request_description@@QAA@PBDW4e_http_request_type@@@Z
-// @address 0x4064b8 ?cancel_request@c_network_http_request_queue@@QAAXJ@Z
+// @address 0x41cc78 ??0c_network_http_request_description@@QAA@PBDW4e_http_request_type@@@Z
+// @address 0x41cf98 ?cancel_request@c_network_http_request_queue@@QAAXJ@Z
 
 static __forceinline long network_http_buffer_downloader_synchronized_get(c_synchronized_long *value)
 {
@@ -174,7 +174,7 @@ void c_http_buffer_downloader::get_data()
     }
 }
 
-// @address 0x93218 network_http_buffer_downloader_get_game_variant
+// @address 0x2bbc20 network_http_buffer_downloader_get_game_variant
 extern "C" long network_http_buffer_downloader_get_game_variant(
     s_network_http_buffer_blf_downloader_a *downloader, void **out_data, unsigned long *out_data_size)
 {
@@ -222,7 +222,7 @@ long c_http_buffer_downloader::get_data(const char **buffer, long *buffer_size)
     }
     return network_http_buffer_downloader_get_public_status(m_internal_status);
 }
-// @address 0x210cb8 http_buffer_downloader_set_extra_headers
+// @address 0x2214f8 http_buffer_downloader_set_extra_headers
 extern "C" void http_buffer_downloader_set_extra_headers(c_http_buffer_downloader *downloader, const char *headers)
 {
     if (headers != 0)
@@ -251,7 +251,7 @@ __forceinline void c_http_buffer_downloader::stop_download()
         m_internal_status = _internal_status_none;
     }
 }
-// @address 0x3c3100 ?reset@c_http_buffer_downloader@@QAAXXZ
+// @address 0x3d9638 ?reset@c_http_buffer_downloader@@QAAXXZ
 void c_http_buffer_downloader::reset()
 {
     switch (m_internal_status)
@@ -317,7 +317,7 @@ void c_http_buffer_downloader::stop_cache_submit()
     m_cache_index = -1;
     m_internal_status = _internal_status_none;
 }
-// @address 0x3c3578 http_buffer_downloader_update_cache_retrieve
+// @address 0x3d9ab0 http_buffer_downloader_update_cache_retrieve
 extern "C" void http_buffer_downloader_update_cache_retrieve(c_http_buffer_downloader *downloader)
 {
     bool data_ready = false;
@@ -353,7 +353,7 @@ extern "C" void http_buffer_downloader_update_cache_retrieve(c_http_buffer_downl
     downloader->m_cache_index = -1;
     downloader->m_internal_status = c_http_buffer_downloader::_internal_status_download_pending;
 }
-// @address 0x3c3738 http_buffer_downloader_update_cache_submit
+// @address 0x3d9c68 http_buffer_downloader_update_cache_submit
 extern "C" void http_buffer_downloader_update_cache_submit(c_http_buffer_downloader *downloader)
 {
     bool in_flight = false;
@@ -388,7 +388,7 @@ extern "C" void http_buffer_downloader_update_cache_submit(c_http_buffer_downloa
         downloader->stop_cache_submit();
     }
 }
-// @address 0x93358 network_http_buffer_downloader_get_public_status
+// @address 0xa31e0 network_http_buffer_downloader_get_public_status
 extern "C" long network_http_buffer_downloader_get_public_status(unsigned long value)
 {
     long result = 0;
@@ -420,7 +420,7 @@ static __forceinline bool network_http_buffer_downloader_url_equal(const s_netwo
     return a->service_type == b->service_type && a->cache_mode == b->cache_mode && a->lifetime_seconds == b->lifetime_seconds &&
         strncmp(a->name, b->name, 256) == 0 && a->queue_type == b->queue_type;
 }
-// @address 0x933d8 http_buffer_downloader_set_url
+// @address 0xa3260 http_buffer_downloader_set_url
 extern "C" void http_buffer_downloader_set_url(c_http_buffer_downloader *downloader, const s_network_http_buffer_url *url)
 {
     s_network_http_buffer_url *current = (s_network_http_buffer_url *)&downloader->m_url;
@@ -436,7 +436,7 @@ extern "C" void http_buffer_downloader_set_url(c_http_buffer_downloader *downloa
     }
 }
 
-// @address 0x93568 network_http_buffer_downloader_get_map_variant
+// @address 0x2bbd00 network_http_buffer_downloader_get_map_variant
 extern "C" long network_http_buffer_downloader_get_map_variant(
     s_network_http_buffer_blf_downloader_b *downloader, void **out_data, unsigned long *out_data_size)
 {
@@ -467,7 +467,7 @@ extern "C" long network_http_buffer_downloader_get_map_variant(
 #if defined(__clang__)
         *out_data_size = downloader->m_data ? downloader->m_data_size : 0;
 #else
-        // match: 0x93568: int-typed null test keeps the two *out_data_size store/return tails apart (a pointer test merges them, function shrinks 232B -> 212B)
+        // match: 0x2bbd00: int-typed null test keeps the two *out_data_size store/return tails apart (a pointer test merges them, function shrinks 232B -> 212B)
         unsigned long cached_data = (unsigned long)downloader->m_data;
         *out_data_size = cached_data ? downloader->m_data_size : cached_data;
 #endif
@@ -476,7 +476,7 @@ extern "C" long network_http_buffer_downloader_get_map_variant(
 }
 
 
-// @address 0x8fe00 http_buffer_downloader_is_cache_invalid
+// @address 0x9fcd0 http_buffer_downloader_is_cache_invalid
 static __forceinline bool network_http_buffer_downloader_hash_equal(const s_network_http_request_hash *a, const s_network_http_request_hash *b)
 {
     return memcmp(a, b, sizeof(*a)) == 0;
@@ -554,7 +554,7 @@ __forceinline void c_http_buffer_downloader::start_cache_submit(const s_network_
         m_internal_status = _internal_status_cache_submitting;
 }
 
-// @address 0x3c31d8 ?update_download@c_http_buffer_downloader@@AAAXXZ
+// @address 0x3d9710 ?update_download@c_http_buffer_downloader@@AAAXXZ
 void c_http_buffer_downloader::update_download()
 {
     c_network_http_request_queue *queue = network_http_request_queue_get(this->m_url.m_queue_type);

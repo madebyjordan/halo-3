@@ -2,13 +2,13 @@
 // @flags /TP /O2
 #include "phys/phys_constraint.h"
 #include "phys/phys_base.h"
-// @address 0x65e3a0 ?destroy_loaded_constraint_chain_action@@YAXPAX@Z
-// @address 0x65e3b8 ?apply_action@phys_constraint_chain_action@@UAAXABVphys_step_info@@@Z
-// @address 0x65e3c0 ?clone@phys_constraint_chain_action@@UBAPAVphys_action@@ABV?$phys_array@PAVphys_entity@@@@ABV?$phys_array@PAVphys_volume@@@@@Z
-// @address 0x65e3c8 ?on_entity_removed@phys_constraint_chain_action@@UAAXPAVphys_entity@@@Z
-// @address 0x65e3e0 ?fixup_loaded_chain_action@@YAXPAX@Z
-// @address 0x65e400 ?get_constraint_chain_action_vtable@@YAPBXXZ
-// @address 0x65e410 ?get_entities@phys_constraint_chain_action@@UAAXAAV?$phys_array@PAVphys_entity@@@@@Z
+// @address 0x6746c0 ?destroy_loaded_constraint_chain_action@@YAXPAX@Z
+// @address 0x6746d8 ?apply_action@phys_constraint_chain_action@@UAAXABVphys_step_info@@@Z
+// @address 0x6746e0 ?clone@phys_constraint_chain_action@@UBAPAVphys_action@@ABV?$phys_array@PAVphys_entity@@@@ABV?$phys_array@PAVphys_volume@@@@@Z
+// @address 0x6746e8 ?on_entity_removed@phys_constraint_chain_action@@UAAXPAVphys_entity@@@Z
+// @address 0x674700 ?fixup_loaded_chain_action@@YAXPAX@Z
+// @address 0x674720 ?get_constraint_chain_action_vtable@@YAPBXXZ
+// @address 0x674730 ?get_entities@phys_constraint_chain_action@@UAAXAAV?$phys_array@PAVphys_entity@@@@@Z
 
 #include "phys/phys_constraint_chain.h"
 #include "phys/phys_constraint_chain_action.h"

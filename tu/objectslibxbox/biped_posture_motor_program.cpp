@@ -18,7 +18,7 @@
 #include "physics/character_physics_move_output.h"
 #include "ai/ai_postures.h"
 #include "units/motor_request.h"
-// @address 0xe0e80 ?biped_posture_deactivate@@YAXJ@Z
+// @address 0xf0cd8 ?biped_posture_deactivate@@YAXJ@Z
 
 
 
@@ -42,7 +42,7 @@ void biped_posture_deactivate(long object_index)
     ::havok_object_rebuild(object_index, 0);
 }
 
-// @address 0x38ea98 ?biped_posture_activate@@YA_NJ@Z
+// @address 0x3a49b8 ?biped_posture_activate@@YA_NJ@Z
 bool biped_posture_activate(long object_index)
 {
     biped_datum *datum = (biped_datum *)object_get_and_verify_type(object_index, _object_mask_biped);
@@ -55,24 +55,24 @@ bool biped_posture_activate(long object_index)
     return true;
 }
 
-// @address 0xdd5b0 ?motor_task_allow@@YA_NJW4e_action@@F@Z
-// @address 0xe2c20 ?object_wake@@YAXJ@Z
-// @address 0x356738 ?motor_task_set_posture@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@F2PA_N@Z
-// @address 0x36d508 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
+// @address 0xed400 ?motor_task_allow@@YA_NJW4e_action@@F@Z
+// @address 0xf2a78 ?object_wake@@YAXJ@Z
+// @address 0x36c610 ?motor_task_set_posture@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@F2PA_N@Z
+// @address 0x3833f0 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
 
 
 
 
 
 
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float biped_posture_disabled_interpolation_time = 0.0f;
 
 static __forceinline mover_datum *posture_object_datum_get(long index) {
     return (mover_datum *)object_get_and_verify_type(index, _object_mask_biped);
 }
 
-// @address 0x38e8e0 external_biped_posture_submit
+// @address 0x3a4800 external_biped_posture_submit
 extern "C" long external_biped_posture_submit(long object_index,const c_motor_request *request)
 {
     real_point3d position=request->m_posture.position;
@@ -113,7 +113,7 @@ extern "C" long external_biped_posture_submit(long object_index,const c_motor_re
 
 
 
-// @address 0x38eca8 ?biped_bunker_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x3a4bc8 ?biped_bunker_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 e_motor_program biped_bunker_move(long object_index, c_motor_request *request)
 {
     e_motor_program result = _motor_program_none;
@@ -130,7 +130,7 @@ e_motor_program biped_bunker_move(long object_index, c_motor_request *request)
 
 
 static __forceinline bool biped_posture_test_bit(unsigned long flags, long bit) { return (flags & (1UL << bit)) != 0; }
-// @address 0x38eb08 ?biped_posture_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a4a28 ?biped_posture_update@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_posture_update(long object_index, struct s_animation_control_data *control_data)
 {
     s_animation_control_data control;

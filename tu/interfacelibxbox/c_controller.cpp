@@ -2,8 +2,8 @@
 #include "interface/controller_runtime_storage.h"
 #include "interface/user_interface_clock.h"
 #include "shell/utility_drive.h"
-// @address 0x806460 g_online_cached_users
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8274e0 g_online_cached_users
+// @address 0x8c3f05 g_utility_drive_mounted
 #include "interface/controller_marketplace_types.h"
 #include "interface/user_interface_controller_globals.h"
 #include "networking/online/online_cached_user.h"
@@ -11,7 +11,7 @@
 // @split_bss
 #include "interface/controller_state_flags.h"
 #include "interface/c_player_profile.h"
-// @shared_bss 0x82806458..0x828086b8
+// @shared_bss 0x828274d8..0x82829748
 // @shared_bss_zero_gaps
 #include "cseries/cseries_wrapped.h"
 #include "game/player_types.h"
@@ -19,28 +19,28 @@
 #include "game/game_types.h"
 #include "game/game_globals_storage.h"
 #include "interface/user_interface_messages.h"
-// @address 0x8ad68 ?saved_game_files_update_controller@@YAHPAUs_controller_update@@PAUc_controller_interface@@H@Z
-// @address 0x8a698 ?is_guest@c_controller_interface@@QBA_NXZ
-// @address 0x8b050 ?is_silver_or_gold_live@c_controller_interface@@QBA_NXZ
-// @address 0x8ea58 controller_update_signin_cache
-// @address 0x968c8 ?have_users_changed@c_signed_in_users_watcher@@QAA_NXZ
-// @address 0x8a2c8 ?get_player_identifier@c_controller_interface@@QBAPBUs_player_identifier@@PAU2@@Z
-// @address 0x8a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
-// @address 0x132060 ?get_hash_bits@c_controller_interface@@QAA_KJ@Z
-// @address 0x47ba48 ?controller_get_first_signed_in_controller@@YA?AW4e_controller_index@@XZ
-// @address 0x47bd98 ?set_as_unsigned_in_user@c_controller_interface@@QAAX_N@Z
-// @address 0x47bf18 ?sign_in_controller@c_controller_interface@@AAAXPBUs_player_identifier@@_N@Z
-// @address 0x4a8ad0 controller_get_signed_in_player_identifiers
-// @address 0x4c1ec0 controller_get_signed_in_mask1
-// @address 0x4c1f50 controller_get_signed_in_mask
-// @address 0x580b90 ?start@c_marketplace_request_consume_assets_task@@UAAKPAX@Z
+// @address 0x9acf0 ?saved_game_files_update_controller@@YAHPAUs_controller_update@@PAUc_controller_interface@@H@Z
+// @address 0x9a698 ?is_guest@c_controller_interface@@QBA_NXZ
+// @address 0x9afd8 ?is_silver_or_gold_live@c_controller_interface@@QBA_NXZ
+// @address 0x2bbf50 controller_update_signin_cache
+// @address 0xa6678 ?have_users_changed@c_signed_in_users_watcher@@QAA_NXZ
+// @address 0x9a2c8 ?get_player_identifier@c_controller_interface@@QBAPBUs_player_identifier@@PAU2@@Z
+// @address 0x9a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
+// @address 0x141fd0 ?get_hash_bits@c_controller_interface@@QAA_KJ@Z
+// @address 0x4929c0 ?controller_get_first_signed_in_controller@@YA?AW4e_controller_index@@XZ
+// @address 0x492d10 ?set_as_unsigned_in_user@c_controller_interface@@QAAX_N@Z
+// @address 0x492e90 ?sign_in_controller@c_controller_interface@@AAAXPBUs_player_identifier@@_N@Z
+// @address 0x4c0448 controller_get_signed_in_player_identifiers
+// @address 0x4d9d50 controller_get_signed_in_mask1
+// @address 0x4d9de0 controller_get_signed_in_mask
+// @address 0x596d30 ?start@c_marketplace_request_consume_assets_task@@UAAKPAX@Z
 #include <ppcintrinsics.h>
 #include "memory/data.h"
 #include "interface/user_interface_error_manager.h"
 #include "networking/network_time_types.h"
 #include "networking/session/network_session_interface_types.h"
 #include "interface/controller_types.h"
-// @address 0x11401e8 g_controller_globals
+// @address 0x119cb88 g_controller_globals
 #include "input/input.h"
 #include "input/input_globals.h"
 #include "interface/c_signed_in_users_watcher.h"
@@ -68,7 +68,7 @@
 #include <xhv.h>
 #include <string.h>
 #include <wchar.h>
-// @address 0x58f5b0 wcsncmp
+// @address 0x5a5750 wcsncmp
 #include <stdlib.h>
 #include "interface/controller_signin_cache.h"
 #include "cseries/async_xoverlapped_types.h"
@@ -89,7 +89,7 @@ struct s_89910_error_manager;
 #if defined(_XBOX) && !defined(__clang__)
 class c_achievements_enumerate_overlapped_task;
 extern "C" {
-// @address 0x808684 g_achievement_enumerate_task
+// @address 0x829708 g_achievement_enumerate_task
 static c_achievements_enumerate_overlapped_task *g_achievement_enumerate_task;
 }
 #endif
@@ -105,7 +105,7 @@ static c_achievements_enumerate_overlapped_task *g_achievement_enumerate_task;
 
 
 #include "saved_games/content_catalogue_types.h"
-// @address 0x6bccc8 XMarketplaceConsumeAssets
+// @address 0x6d2f88 XMarketplaceConsumeAssets
 
 #include "networking/online/voice_engine_xenon.h"
 #include "interface/controller_inline.h"
@@ -117,14 +117,14 @@ static c_achievements_enumerate_overlapped_task *g_achievement_enumerate_task;
 static __forceinline s_achievement_globals &c_controller_achievement_storage()
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x47bb78: a unit-local object here hoists its address (r27) ahead of g_controller_globals (r28)
+    // match: 0x492af0: a unit-local object here hoists its address (r27) ahead of g_controller_globals (r28)
     return *reinterpret_cast<s_achievement_globals *>(&g_achievement_enumerate_task);
 #else
     return g_achievement_globals;
 #endif
 }
 
-// @address 0x119ae98 g_controller_silver_or_gold_live_cache
+// @address 0x11bd630 g_controller_silver_or_gold_live_cache
 bool g_controller_silver_or_gold_live_cache[4];
 
 static __forceinline long controller_window_value(c_enum<e_window_index, long, 0, 5> window)
@@ -132,7 +132,7 @@ static __forceinline long controller_window_value(c_enum<e_window_index, long, 0
     return window;
 }
 
-// @address 0x89640 controller_update_all
+// @address 0x99640 controller_update_all
 extern "C" void controller_update_all(unsigned long milliseconds)
 {
     game_globals_storage *game_globals = tls_game_globals();
@@ -167,7 +167,7 @@ extern "C" void controller_update_all(unsigned long milliseconds)
     controller_globals().controller_event_pending = false;
 }
 
-// @address 0x8a238 ?voice_device_is_connected@@YA_NW4e_controller_index@@@Z
+// @address 0x9a238 ?voice_device_is_connected@@YA_NW4e_controller_index@@@Z
 bool voice_device_is_connected(e_controller_index controller_index)
 {
     bool connected = false;
@@ -179,7 +179,7 @@ bool voice_device_is_connected(e_controller_index controller_index)
 
 // The owner's slot key (zeroed when the slot index is out of range or the slot is unused).
 // Without __restrict, update_controller_properties also reorders its presence/purchase_content stores.
-// match: 0x89ae8: without __restrict the inlined copy colours its zero register r14 instead of r24
+// match: 0x99ae8: without __restrict the inlined copy colours its zero register r14 instead of r24
 struct s_player_identifier const * c_controller_interface::get_player_identifier(struct s_player_identifier *__restrict key) const
 {
   const c_controller_interface *owner = this;
@@ -224,7 +224,7 @@ bool c_controller_interface::is_guest() const
     return result;
 }
 
-// @address 0x8af98 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
+// @address 0x9af20 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
 bool c_controller_interface::is_signed_in_to_live() const
 {
     bool result = false;
@@ -318,7 +318,7 @@ unsigned __int64 c_controller_interface::get_hash_bits(long)
 }
 
 extern "C" {
-// @address 0x9e7e60 g_controller_signin_cache
+// @address 0xa09ec0 g_controller_signin_cache
 
 
 }
@@ -362,7 +362,7 @@ e_controller_index controller_get_first_signed_in_controller()
 }
 
 // March has no pairing or decorated name for this added controller query.
-// @address 0x47bab8 controller_get_first_signed_in_non_guest
+// @address 0x492a30 controller_get_first_signed_in_non_guest
 extern "C" e_controller_index controller_get_first_signed_in_non_guest()
 {
     e_controller_index index;
@@ -376,7 +376,7 @@ extern "C" e_controller_index controller_get_first_signed_in_non_guest()
 }
 
 // March has no pairing or decorated name for this lazy user-slot allocation.
-// @address 0x47bcf8 controller_get_or_allocate_user_index
+// @address 0x492c70 controller_get_or_allocate_user_index
 extern "C" short controller_get_or_allocate_user_index(c_controller_interface *controller)
 {
     long user_index = controller->get_user_index();
@@ -470,7 +470,7 @@ __forceinline void c_controller_interface::controller_reset_achievements()
     memset(&achievements.get_writeable_bits_direct()[1], 0, sizeof(unsigned long));
 }
 
-// @address 0x47c1c8 ?sign_out_controller@c_controller_interface@@AAAX_N@Z
+// @address 0x493140 ?sign_out_controller@c_controller_interface@@AAAX_N@Z
 void c_controller_interface::sign_out_controller(bool)
 {
     e_controller_index controller_index = get_controller_index();
@@ -507,7 +507,7 @@ static __forceinline void c_controller_copy_display_name(wchar_t *dest, const wc
     dest[size - 1] = 0;
 }
 
-// @address 0x47c0d0 ?generate_random_display_name@c_controller_interface@@AAAXXZ
+// @address 0x493048 ?generate_random_display_name@c_controller_interface@@AAAXXZ
 void c_controller_interface::generate_random_display_name()
 {
     wchar_t name[16];
@@ -536,7 +536,7 @@ void c_controller_interface::generate_random_display_name()
     c_controller_copy_display_name(self->display_name, name, 16);
 }
 
-// @address 0x119aff0 g_controller_live_gold_nonguest_cache
+// @address 0x11bd788 g_controller_live_gold_nonguest_cache
 bool g_controller_live_gold_nonguest_cache[4];
 
 static __forceinline bool c_controller_online_enabled(e_controller_index controller_index)
@@ -553,7 +553,7 @@ static __forceinline bool c_controller_online_restricted(e_controller_index cont
     return result;
 }
 
-// @address 0x47be10 controller_is_live_gold_nonguest
+// @address 0x492d88 controller_is_live_gold_nonguest
 extern "C" bool controller_is_live_gold_nonguest(c_controller_interface *controller)
 {
     bool result = false;
@@ -588,7 +588,7 @@ extern "C" void controller_get_signed_in_player_identifiers(void *unused, s_play
     }
 }
 
-// @address 0x4b09e0 controller_is_live_content_available
+// @address 0x4c8828 controller_is_live_content_available
 extern "C" bool controller_is_live_content_available(e_controller_index controller_index, long *out_fallback)
 {
     bool result = false;
@@ -647,7 +647,7 @@ unsigned long c_marketplace_request_consume_assets_task::start(void *overlapped)
     return result;
 }
 
-// @address 0x47bb78 controller_handle_xenon_messages
+// @address 0x492af0 controller_handle_xenon_messages
 extern "C" void controller_handle_xenon_messages()
 {
     const c_message *message = 0;
@@ -703,11 +703,11 @@ extern "C" void controller_handle_xenon_messages()
 }
 
 extern "C" {
-// @address 0x8c494c g_marketplace_active_controller_count
-// @address 0x7c33f0 g_marketplace_asset_consume_task
+// @address 0x8e69a8 g_marketplace_active_controller_count
+// @address 0x7e3e50 g_marketplace_asset_consume_task
 }
 
-// @address 0x8ac48 controller_update_marketplace_state
+// @address 0x9abd0 controller_update_marketplace_state
 extern "C" void controller_update_marketplace_state(s_controller_update *update)
 {
     c_controller_interface *controller = controller_get(update->controller_index);
@@ -783,10 +783,10 @@ static __forceinline void user_interface_controller_attached(e_controller_index 
     user_interface_controller_update_network_properties(controller_index);
 }
 
-// @address 0x89ae8 ?update_controller_properties@c_controller_interface@@AAAXXZ
+// @address 0x99ae8 ?update_controller_properties@c_controller_interface@@AAAXXZ
 void c_controller_interface::update_controller_properties()
 {
-    // match: 0x89ae8: member-direct access folds address CSE and shrinks the function by 36B
+    // match: 0x99ae8: member-direct access folds address CSE and shrinks the function by 36B
     c_flags<e_controller_state_flags, short, 13> *flags = &this->flags;
     c_controller_interface *record = (c_controller_interface *)this;
     e_controller_index controller_index = get_controller_index();
@@ -914,7 +914,7 @@ void c_controller_interface::update_controller_properties()
     }
 }
 
-// @address 0x89910 ?update@c_controller_interface@@QAAXK@Z
+// @address 0x99910 ?update@c_controller_interface@@QAAXK@Z
 void c_controller_interface::update(unsigned long)
 {
     update_controller_properties();

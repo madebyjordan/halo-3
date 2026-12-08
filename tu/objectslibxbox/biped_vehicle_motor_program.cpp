@@ -26,12 +26,12 @@
 #include "animations/animation_control_data.h"
 #include "animations/animation_state_change_settings.h"
 #include "physics/character_physics_move_output.h"
-// @address 0x38a2c8 ?biped_vehicle_activate@@YA_NJ@Z
-// @address 0x38a028 ?biped_vehicle_board_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38a1c8 ?biped_vehicle_board_interrupted@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38a1f0 ?biped_vehicle_ejection_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x357718 ?motor_task_set_mode_and_state@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJMFJJ_N@Z
-// @address 0x3577d8 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
+// @address 0x3a0168 ?biped_vehicle_activate@@YA_NJ@Z
+// @address 0x39fec8 ?biped_vehicle_board_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a0068 ?biped_vehicle_board_interrupted@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a0090 ?biped_vehicle_ejection_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x36d5f0 ?motor_task_set_mode_and_state@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJMFJJ_N@Z
+// @address 0x36d6b0 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
 
 // The biped_vehicle program block (unit.motor_program): the common program state, then one word that
 // biped_vehicle_activate clears (biped_ground_activate clears its own activation_flags the same way).
@@ -44,7 +44,7 @@ typedef char biped_vehicle_motor_state_activation_flags_offset[(offsetof(biped_v
 #endif
 
 
-// @address 0xee7e0 biped_vehicle_ejection_end
+// @address 0xfe6a8 biped_vehicle_ejection_end
 extern "C" bool biped_vehicle_ejection_end(long object_index, c_motor_task *task)
 {
     unit_datum *object = OBJECT_GET(object_index, unit_datum, _object_mask_unit);
@@ -63,7 +63,7 @@ extern "C" bool biped_vehicle_ejection_end(long object_index, c_motor_task *task
     return true;
 }
 
-// @address 0x38a4d0 ?biped_vehicle_ejection_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a0370 ?biped_vehicle_ejection_finished@@YA_NJPAVc_motor_task@@@Z
 bool biped_vehicle_ejection_finished(long object_index, c_motor_task *task)
 {
     unit_datum *object = OBJECT_GET(object_index, unit_datum, _object_mask_unit);
@@ -121,7 +121,7 @@ e_motor_result biped_vehicle_ejection_submit(long object_index, const c_motor_re
     return result;
 }
 
-// @address 0x38a090 ?biped_vehicle_board_end@@YAXJ@Z
+// @address 0x39ff30 ?biped_vehicle_board_end@@YAXJ@Z
 void biped_vehicle_board_end(long object_index)
 {
     unit_datum *object = OBJECT_GET(object_index, unit_datum, _object_mask_unit);
@@ -154,7 +154,7 @@ void biped_vehicle_board_end(long object_index)
     }
 }
 
-// @address 0x38a308 ?biped_vehicle_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a01a8 ?biped_vehicle_update@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_vehicle_update(long object_index, s_animation_control_data *control_data)
 {
     s_state_changes_requested requested;
@@ -187,7 +187,7 @@ bool biped_vehicle_update(long object_index, s_animation_control_data *control_d
     return 0 != motor_task_execute_state_change_settings(object_index, _motor_task_default, _action_none, &settings, 1, control.moved);
 }
 
-// @address 0x38a458 ?biped_vehicle_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x3a02f8 ?biped_vehicle_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 enum e_motor_program biped_vehicle_move(long object_index, class c_motor_request *request)
 {
     e_motor_program result = _motor_program_none;

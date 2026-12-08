@@ -44,12 +44,12 @@
 #include "ai/pathfinding_data.h"
 #include "ai/ai_reference_frame.h"
 #include "math/projection_math.h"
-// @address 0x569990 ?obstacles_disc_neighborhood@@YAXPBUobstacles@@MFPAV?$c_static_flags_no_init@$0EA@@@@Z
-// @address 0xc7ce0 obstacle_profile_initialize
-// @address 0xc7d90 ?obstacle_profile_set_actor@@YAXJPBTreal_point3d@@PBTreal_vector3d@@F_NPAUs_obstacle_profile@@@Z
-// @address 0xc9240 ?obstacles_add_disc@@YA_NPAUobstacles@@JFPBTreal_point3d@@M@Z
-// @address 0xd0840 ?obstacles_recompute@@YAXPAUobstacles@@M@Z
-// @address 0xd0980 ?obstacles_disc_tangents@@YAXPBUobstacles@@FPBTreal_point2d@@MPATreal_vector2d@@2PAM@Z
+// @address 0x583820 ?obstacles_disc_neighborhood@@YAXPBUobstacles@@MFPAV?$c_static_flags_no_init@$0EA@@@@Z
+// @address 0xd7b00 obstacle_profile_initialize
+// @address 0xd7bb0 ?obstacle_profile_set_actor@@YAXJPBTreal_point3d@@PBTreal_vector3d@@F_NPAUs_obstacle_profile@@@Z
+// @address 0xd9060 ?obstacles_add_disc@@YA_NPAUobstacles@@JFPBTreal_point3d@@M@Z
+// @address 0xe0668 ?obstacles_recompute@@YAXPAUobstacles@@M@Z
+// @address 0xe07a8 ?obstacles_disc_tangents@@YAXPBUobstacles@@FPBTreal_point2d@@MPATreal_vector2d@@2PAM@Z
 
 struct path_obstacle_cluster {
     short count;
@@ -107,7 +107,7 @@ void obstacles_disc_neighborhood(const obstacles *list, float margin, short seed
     }
 }
 
-// match: 0xc7ce0: __restrict on profile keeps the no-alias schedule; without it the prologue spills an extra GPR and the copy loads recolor
+// match: 0xd7b00: __restrict on profile keeps the no-alias schedule; without it the prologue spills an extra GPR and the copy loads recolor
 extern "C" void obstacle_profile_initialize(s_obstacle_profile * __restrict profile, const real_point3d *position, float radius,
                              long flags, profile_source *source, const real_vector3d *direction,
                              long index1, long index2)
@@ -278,7 +278,7 @@ static void obstacle_disc_tangent_split(const real_vector2d *direction, float ce
 }
 
 void obstacles_disc_tangents(const obstacles *obs, short disc_index, const real_point2d *point, float radius, real_vector2d *tangent0,
-    // match: 0xd0980: __restrict on distance keeps its store hoisted above the tangent stores; without it the store sinks and tangents recolor to fr12
+    // match: 0xe07a8: __restrict on distance keeps its store hoisted above the tangent stores; without it the store sinks and tangents recolor to fr12
     real_vector2d *tangent1, float *__restrict distance)
 {
     const float k_tangent_epsilon = 0.00390625f;
@@ -334,7 +334,7 @@ static __forceinline float path_obstacles_cluster_score(const path_obstacle_clus
             path_obstacles_cluster_zero(), k_path_obstacles_cluster_one);
     return score;
 }
-// @address 0x5059d8 obstacles_cluster_add_point
+// @address 0x51f818 obstacles_cluster_add_point
 extern "C" void obstacles_cluster_add_point(path_obstacle_cluster *clusters, const real_point3d *point, float radius)
 {
     short best = -1;
@@ -396,7 +396,7 @@ static __forceinline real_point3d *path_obstacles_effect_position(
                         }
 return position;
 }
-// @address 0xd0228 obstacles_compute_effect_clusters
+// @address 0xe0050 obstacles_compute_effect_clusters
 extern "C" void obstacles_compute_effect_clusters(path_obstacle_cluster *clusters)
 {
     for (long effect_index = data_next_index(effect_data, -1); effect_index != -1;
@@ -408,7 +408,7 @@ extern "C" void obstacles_compute_effect_clusters(path_obstacle_cluster *cluster
             return;
         if (!effect->flags.test(_effect_stopping_bit) && definition->danger_radius != 0.0f) {
             if (effect->object_index != -1) {
-                // match: 0xd0228: manual header-table read; accessor calls here shift numbering and flip a downstream fmuls in this function
+                // match: 0xe0050: manual header-table read; accessor calls here shift numbering and flip a downstream fmuls in this function
                 object_datum *object = (object_datum *)((s_object_header *)object_header_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(effect->object_index)].datum;
                 if ((1 << object->type) & 0x1003)
                     continue;
@@ -434,7 +434,7 @@ extern "C" void obstacles_compute_effect_clusters(path_obstacle_cluster *cluster
     }
 }
 
-// @address 0xd0528 obstacles_add_nearby_discs
+// @address 0xe0350 obstacles_add_nearby_discs
 extern "C" void obstacles_add_nearby_discs(long p0, long p1, short p2, bool p3, special_movement *movement, obstacles *obs, obstacles *obs2,
     const real_point3d *point, const real_point3d *actor_position, float radius, const real_vector3d *vect, const real_vector3d *vect2,
     long p11, long p12)
@@ -467,9 +467,9 @@ extern "C" void obstacles_add_nearby_discs(long p0, long p1, short p2, bool p3, 
     }
 }
 
-// @address 0x50b200 ?get_sector_flags_normal@@YAXJPATreal_vector3d@@@Z
+// @address 0x525040 ?get_sector_flags_normal@@YAXJPATreal_vector3d@@@Z
 // sector.h inline (COMDAT, `f i` in the March map): out-of-line copy, register-opaque to every caller
-// match: 0xcf148: inline lets cl expand this into obstacles_find_avoidance_path; plain, 4 words of its normal loads change
+// match: 0xdef68: inline lets cl expand this into obstacles_find_avoidance_path; plain, 4 words of its normal loads change
 #if defined(_XBOX) && !defined(__clang__)
 inline void get_sector_flags_normal(long flags, real_vector3d *normal)
 #else
@@ -550,9 +550,9 @@ static __forceinline bool point_in_sphere_inline(const real_point3d *point, cons
     return result;
 }
 
-// @address 0xcf148 obstacles_find_avoidance_path
+// @address 0xdef68 obstacles_find_avoidance_path
 extern "C" bool obstacles_find_avoidance_path(long actor_index, const path_state *state, short point_count,
-    // match: 0xcf148: pointer __restrict qualifier prevents alias reload
+    // match: 0xdef68: pointer __restrict qualifier prevents alias reload
     const path_step *points, bool allow_partial, short *output_count, path_step *__restrict output_points,
     bool *final_point, long *ignorable_object_index, short *ignorable_flags, bool *blocked)
 {
@@ -632,7 +632,7 @@ extern "C" bool obstacles_find_avoidance_path(long actor_index, const path_state
         if (point->sector.valid())
         {
             c_sector_ref sector = point->sector;
-            // match: 0xcf148: pathfinding_get_sector takes a short, sign-extending the sector index.
+            // match: 0xdef68: pathfinding_get_sector takes a short, sign-extending the sector index.
             const pathfinding_sector *sector_data = &(
                 (pathfinding_sector *)pathfinding_data_get(sector.structure_bsp_index)->sectors.address)[(short)sector.sector_index];
             real_vector3d normal;

@@ -39,7 +39,7 @@ struct phys_build_jacobians_task_input {
 
 #include "phys/phys_solver_build_jacobian.h"
 
-// @address 0x660708 ?phys_cpu_build_jacobians_from_task@@YAXABUphys_build_jacobians_task_input@?A0xe40593d7@@AAVphys_constraint_query_in@@@Z
+// @address 0x676a28 ?phys_cpu_build_jacobians_from_task@@YAXABUphys_build_jacobians_task_input@?A0xe40593d7@@AAVphys_constraint_query_in@@@Z
 __forceinline void phys_cpu_build_jacobians_from_task(const phys_build_jacobians_task_input &input, phys_constraint_query_in &solver_query_in)
 {
     phys_constraint_query_out query_out;
@@ -96,7 +96,7 @@ __forceinline void phys_cpu_build_jacobians_from_task(const phys_build_jacobians
     }
 }
 
-// @address 0x660850 ?phys_cpu_build_jacobians_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
+// @address 0x676b70 ?phys_cpu_build_jacobians_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@W4job_wait_mode@2@@Z
 phys_job_queue::job_status phys_cpu_build_jacobians_job(phys_mt_thread_state &tl, phys_job_queue &shared_job_queue,
     phys_job_queue::job_queue_entry &solver_job_in_out, phys_job_queue::job_wait_mode queue_wait_status)
 {

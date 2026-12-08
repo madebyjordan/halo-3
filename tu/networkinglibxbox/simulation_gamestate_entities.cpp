@@ -7,21 +7,21 @@
 #include "memory/data_types.h"
 #include "objects/object_datum.h"
 #include "memory/data_typed_access.h"
-// @address 0x229af0 ?__tls_set_g_simulation_gamestate_entity_data_allocator@@YAXPAX@Z
-// @address 0x22d1b8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_simulation_gamestate_entity_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x22d258 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_simulation_gamestate_entity_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x3aefa0 ?simulation_gamestate_entities_build_clear_flags@@YAXPAUs_simulation_queue_gamestate_clear_data@@@Z
-// @address 0x3af058 ?simulation_gamestate_entities_notify_simulation_world_reset@@YAXXZ
-// @address 0x3af0d0 ?simulation_gamestate_entity_create@@YAJXZ
-// @address 0x3af138 ?simulation_gamestate_entity_get_object_index@@YAJJ@Z
-// @address 0x3af198 ?simulation_gamestate_entity_try_and_get_object_index@@YAJJK@Z
-// @address 0x3af200 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?tls_set_g_gamestate_entity_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x3af2a0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?tls_set_g_gamestate_entity_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x40dda0 ?apply_game_event@c_simulation_object_refresh_event_definition@@UAA_NJPBJJPBX@Z
-// @address 0x42d328 ?gameworld_attachment_valid@c_simulation_map_variant_group_entity_definition@@UAA_NJ@Z
-// @address 0x42d6a0 ?delete_game_entity@c_simulation_map_variant_group_entity_definition@@UAA_NJ@Z
-// @address 0x42d9b8 ?build_updated_state_data@c_simulation_map_variant_group_entity_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
-// @address 0x42da08 ?update_game_entity@c_simulation_map_variant_group_entity_definition@@UAA_NJKJPBX@Z
+// @address 0x23a6a0 ?__tls_set_g_simulation_gamestate_entity_data_allocator@@YAXPAX@Z
+// @address 0x23dd68 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_simulation_gamestate_entity_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x23de08 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_simulation_gamestate_entity_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x3c53b0 ?simulation_gamestate_entities_build_clear_flags@@YAXPAUs_simulation_queue_gamestate_clear_data@@@Z
+// @address 0x3c5468 ?simulation_gamestate_entities_notify_simulation_world_reset@@YAXXZ
+// @address 0x3c54e0 ?simulation_gamestate_entity_create@@YAJXZ
+// @address 0x3c5548 ?simulation_gamestate_entity_get_object_index@@YAJJ@Z
+// @address 0x3c55a8 ?simulation_gamestate_entity_try_and_get_object_index@@YAJJK@Z
+// @address 0x3c5610 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?tls_set_g_gamestate_entity_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x3c56b0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?tls_set_g_gamestate_entity_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x4248a8 ?apply_game_event@c_simulation_object_refresh_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x444068 ?gameworld_attachment_valid@c_simulation_map_variant_group_entity_definition@@UAA_NJ@Z
+// @address 0x4443d8 ?delete_game_entity@c_simulation_map_variant_group_entity_definition@@UAA_NJ@Z
+// @address 0x4446f0 ?build_updated_state_data@c_simulation_map_variant_group_entity_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
+// @address 0x444740 ?update_game_entity@c_simulation_map_variant_group_entity_definition@@UAA_NJKJPBX@Z
 #include <string.h>
 #include "cache/restricted_memory_regions.h"
 #include "simulation/game_interface/simulation_game_entities.h"
@@ -100,7 +100,7 @@ void t_restricted_allocation_manager<3,
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x3aef88 ?tls_set_g_gamestate_entity_data_allocator@@YAXPAX@Z
+// @address 0x3c5398 ?tls_set_g_gamestate_entity_data_allocator@@YAXPAX@Z
 void tls_set_g_gamestate_entity_data_allocator(void *object)
 {
     data_set_new_base_address(&tls_simulation_gamestate_entity_data_slot(), (s_data_array *)object);
@@ -254,7 +254,7 @@ bool c_simulation_map_variant_group_entity_definition::update_game_entity(long g
     long object_index = simulation_gamestate_entity_get_object_index(gamestate_index);
     if (object_index != NONE && gameworld_attachment_valid(gamestate_index))
     {
-        // match: 0x42da08: taking the map address directly gives this r30 and shifts the three saved decode arguments down one register.
+        // match: 0x444740: taking the map address directly gives this r30 and shifts the three saved decode arguments down one register.
         c_map_variant *const &map_variant = &tls_game_engine_globals()->map_info;
         result = map_variant_decode_simulation_chunk(map_variant, object_index, update_mask, state_size,
             static_cast<const s_map_variant_object_simulation_decode_state *>(state_data));

@@ -3,14 +3,14 @@
 // @flags /TP /O2 /J /Oc
 #include "phys/phys_base_types.h"
 #include "phys/phys_collide.h"
-// @address 0x68b188 ?bridge_remove_point@phys_box_box_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x68b210 ?commit_potential@phys_box_box_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x68b258 ?mark_zombie_entry@phys_box_box_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x68b260 ?create@phys_box_box_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
-// @address 0x68b2a0 ?cleanup@phys_box_box_narrow_agent@@YAPAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
-// @address 0x68b320 ?destroy@phys_box_box_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
-// @address 0x68b500 ?init_agent_funcs@phys_box_box_narrow_agent@@YAXAAUnarrow_agent_funcs@phys_dispatcher@@@Z
-// @address 0x68b568 ?register_narrow_agent@phys_box_box_narrow_agent@@YAXPAVphys_dispatcher@@@Z
+// @address 0x6a14a8 ?bridge_remove_point@phys_box_box_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x6a1530 ?commit_potential@phys_box_box_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x6a1578 ?mark_zombie_entry@phys_box_box_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x6a1580 ?create@phys_box_box_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
+// @address 0x6a15c0 ?cleanup@phys_box_box_narrow_agent@@YAPAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
+// @address 0x6a1640 ?destroy@phys_box_box_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
+// @address 0x6a1820 ?init_agent_funcs@phys_box_box_narrow_agent@@YAXAAUnarrow_agent_funcs@phys_dispatcher@@@Z
+// @address 0x6a1888 ?register_narrow_agent@phys_box_box_narrow_agent@@YAXPAVphys_dispatcher@@@Z
 #include <vectorintrinsics.h>
 #include "phys/phys_box_box_manifold.h"
 #include "phys/phys_dispatcher.h"
@@ -129,4 +129,4 @@ void *phys_box_box_narrow_agent::process(const phys_narrow_agent_process_input &
 
     return (char *)agent_data + 64;
 }
-// @address 0x68b328 ?process@phys_box_box_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
+// @address 0x6a1648 ?process@phys_box_box_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z

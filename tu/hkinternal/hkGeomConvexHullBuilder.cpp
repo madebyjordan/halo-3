@@ -1,53 +1,53 @@
 // hkinternal/hkGeomConvexHullBuilder.obj: from the records 0x6ac038 0x6ac078 0x6ac080 0x6ac3e8 0x6ac408 0x6ac428 0x6ac520 0x6ac528 0x6ac688 0x6ac708 0x6ac778 0x6ac7c0 0x6ac808 0x6ac9d8 0x6acbf8 0x6ace28 0x6acf58 0x6ad468 0x6ad5c8 0x6ad780 0x6ad9c0 0x6add70 0x6ae030 0x6ae7d8 0x6aecc8 0x6aefb0 0x6af768 0x6b0428 0x6b05a8 0x6b07b8 0x6b08a0 0x6b0930 0x6b0bb8 0x6b1130 0x6b12e8 0x6b1430 0x6b1598 0x6b1a50 0x6b1ba8 0x6b1d60 0x6b26e8 0x6b2c18 0x6b2e08 0x6b31f8 0x6b3348 0x6b3428
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x6ac808 ?weld_x_sorted_vertices@phys_hull_builder@@SAXMAAV?$phys_array@Vphys_vec4@@@@AAH@Z
-// @address 0x6ae030 ?generate_hull_from_planar_points@phys_hull_builder@@SAXABVphys_vec4@@PBV2@HAAV?$phys_array@Vphys_vec4@@@@2@Z
-// @address 0x6ae7d8 ?approx_hull_from_kdop@phys_hull_builder@@SAXPBVphys_vec4@@HAAV?$phys_array@Vphys_vec4@@@@1@Z
-// @address 0x6aefb0 ?post_filter_vertices@phys_hull_builder@@SAXAAVphys_geom_hull@@HHABUphys_hull_tolerances@@AAVphys_bool@@@Z
-// @address 0x6af768 ?build_plane_equations@phys_hull_builder@@SA?AVphys_bool@@ABUphys_hull_tolerances@@AAVphys_geom_hull@@ABV?$phys_array@Vphys_vec4@@@@AAVphys_vec4@@AAV2@AAV5@AAV?$phys_array@Vplane_and_points@phys_hull_builder@@@@@Z
-// @address 0x6b12e8 ?validate_neighbours@phys_hull_builder@@SAXABUphys_hull_tolerances@@PBVphys_vec4@@ABV3@GPAUweighted_line@1@11AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@4@Z
-// @address 0x6b1a50 ?find_weighted_neighbours@phys_hull_builder@@SAXABUphys_hull_tolerances@@AAVphys_geom_hull@@ABVphys_vec4@@GPBVphys_geom_edge@@PBV4@4AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@@Z
-// @address 0x6b26e8 ?build_convex_sub_hull@phys_hull_builder@@SAXABUphys_hull_tolerances@@AAV?$phys_array@Vphys_vec4@@@@HHAAVphys_geom_hull@@@Z
-// @address 0x6b2c18 ?build_convex_hull@phys_hull_builder@@SAXABUphys_hull_tolerances@@PBVphys_vec4@@HAAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6c2b28 ?weld_x_sorted_vertices@phys_hull_builder@@SAXMAAV?$phys_array@Vphys_vec4@@@@AAH@Z
+// @address 0x6c4350 ?generate_hull_from_planar_points@phys_hull_builder@@SAXABVphys_vec4@@PBV2@HAAV?$phys_array@Vphys_vec4@@@@2@Z
+// @address 0x6c4af8 ?approx_hull_from_kdop@phys_hull_builder@@SAXPBVphys_vec4@@HAAV?$phys_array@Vphys_vec4@@@@1@Z
+// @address 0x6c52d0 ?post_filter_vertices@phys_hull_builder@@SAXAAVphys_geom_hull@@HHABUphys_hull_tolerances@@AAVphys_bool@@@Z
+// @address 0x6c5a88 ?build_plane_equations@phys_hull_builder@@SA?AVphys_bool@@ABUphys_hull_tolerances@@AAVphys_geom_hull@@ABV?$phys_array@Vphys_vec4@@@@AAVphys_vec4@@AAV2@AAV5@AAV?$phys_array@Vplane_and_points@phys_hull_builder@@@@@Z
+// @address 0x6c7608 ?validate_neighbours@phys_hull_builder@@SAXABUphys_hull_tolerances@@PBVphys_vec4@@ABV3@GPAUweighted_line@1@11AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@4@Z
+// @address 0x6c7d70 ?find_weighted_neighbours@phys_hull_builder@@SAXABUphys_hull_tolerances@@AAVphys_geom_hull@@ABVphys_vec4@@GPBVphys_geom_edge@@PBV4@4AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@@Z
+// @address 0x6c8a08 ?build_convex_sub_hull@phys_hull_builder@@SAXABUphys_hull_tolerances@@AAV?$phys_array@Vphys_vec4@@@@HHAAVphys_geom_hull@@@Z
+// @address 0x6c8f38 ?build_convex_hull@phys_hull_builder@@SAXABUphys_hull_tolerances@@PBVphys_vec4@@HAAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@@Z
 #include "phys/phys_base_types.h"
 #include "physics/havok_memory.h"
 #include "phys/phys_math.h"
 #include "phys/phys_strided_vertices.h"
 #include "phys/phys_string.h"
 #include "phys/phys_memory_class.h"
-// @address 0x6ac038 ?get_pseudo_angle@phys_hull_builder@@SAMMM@Z
-// @address 0x6ac078 ?draw_plane@phys_hull_builder@@SAXABVphys_vec4@@0H@Z
-// @address 0x6ac080 ?find_edge_pair@plane_and_points@phys_hull_builder@@SA?AVphys_bool@@PAVphys_geom_edge@@0000AAV12@1@Z
-// @address 0x6ac3e8 ?weighted_neighbour_less@@YA?AVphys_bool@@ABUweighted_neighbour@phys_hull_builder@@0@Z
-// @address 0x6ac408 ?weighted_line_less@@YA?AVphys_bool@@ABUweighted_line@phys_hull_builder@@0@Z
-// @address 0x6ac428 ?get_handle_aabb@phys_hull_builder@@SAXABV?$phys_array@Vphys_vec4@@@@AAVphys_aabb@@@Z
-// @address 0x6ac520 ?print_hull_edges@phys_hull_builder@@SAXAAVphys_geom_hull@@@Z
-// @address 0x6ac528 ?convert_from_unit_cube@phys_hull_builder@@SAXAAV?$phys_array@Vphys_vec4@@@@AAVphys_vec4@@1@Z
-// @address 0x6ac688 ?sort@plane_and_points@phys_hull_builder@@QAAXXZ
-// @address 0x6ac778 ?vec4_add@@YAXABVphys_vec4@@0AAV1@@Z
-// @address 0x6ac7c0 ?vec4_sub@@YAXABVphys_vec4@@0AAV1@@Z
-// @address 0x6ac9d8 ?make_bevel_plane@phys_hull_builder@@SAXABVphys_vec4@@000AAV?$phys_array@Vphys_vec4@@@@@Z
-// @address 0x6acbf8 ?convert_to_unit_cube@phys_hull_builder@@SAXAAV?$phys_array@Vphys_vec4@@@@AAVphys_vec4@@1@Z
-// @address 0x6aecc8 ?remove_collinear_vertices@phys_hull_builder@@SAXAAV?$phys_array@Vphys_vec4@@@@M@Z
-// @address 0x6b0428 ?append_reindex_edges@phys_hull_builder@@SAXAAVphys_geom_hull@@Vphys_bool@@0AAV?$phys_array@G@@@Z
-// @address 0x6b07b8 ?build_display_geometry@phys_hull_builder@@SAXAAVphys_geom_hull@@AAUphys_geometry@@@Z
-// @address 0x6b1430 ?is_edge_check_valid@phys_hull_builder@@SA?AVphys_bool@@AAVphys_geom_hull@@PAVphys_geom_edge@@H@Z
-// @address 0x6b1598 ?is_valid_wrapping@phys_hull_builder@@SA?AVphys_bool@@AAVphys_geom_hull@@PAVphys_geom_edge@@V2@AAV?$phys_array@Uwrapping_line@phys_hull_builder@@@@@Z
-// @address 0x6b1ba8 ?find_wrapping@phys_hull_builder@@SAXAAVphys_geom_hull@@0ABV?$phys_array@Uweighted_line@phys_hull_builder@@@@AAV?$phys_array@Uwrapping_line@phys_hull_builder@@@@@Z
-// @address 0x6b31f8 ??$quick_sort_recursive@Uweighted_neighbour@phys_hull_builder@@P6A?AVphys_bool@@ABU12@0@Z@phys_algorithm@@YAXPAUweighted_neighbour@phys_hull_builder@@HHP6A?AVphys_bool@@ABU12@1@Z@Z
-// @address 0x6b3348 ??4?$phys_inline_array@Vphys_geom_edge@@$0IA@@@QAAAAV?$phys_array@Vphys_geom_edge@@@@ABV0@@Z
-// @address 0x6ac708 ?vec_less_merge_coords@phys_hull_builder@@SA?AVphys_bool@@AAVphys_vec4@@0@Z
-// @address 0x6b08a0 ?build_plane_equations@phys_hull_builder@@SA?AVphys_bool@@ABUphys_hull_tolerances@@AAVphys_geom_hull@@ABV?$phys_array@Vphys_vec4@@@@AAV5@@Z
-// @address 0x6b1130 ?remove_coplanar_neighbours@phys_hull_builder@@SAXABUphys_hull_tolerances@@AAVphys_geom_hull@@ABVphys_vec4@@PBVphys_geom_edge@@PBV4@4AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@@Z
-// @address 0x6b3428 ??_G?$phys_inline_array@Uweighted_line@phys_hull_builder@@$0BA@@@QAAPAXI@Z
+// @address 0x6c2358 ?get_pseudo_angle@phys_hull_builder@@SAMMM@Z
+// @address 0x6c2398 ?draw_plane@phys_hull_builder@@SAXABVphys_vec4@@0H@Z
+// @address 0x6c23a0 ?find_edge_pair@plane_and_points@phys_hull_builder@@SA?AVphys_bool@@PAVphys_geom_edge@@0000AAV12@1@Z
+// @address 0x6c2708 ?weighted_neighbour_less@@YA?AVphys_bool@@ABUweighted_neighbour@phys_hull_builder@@0@Z
+// @address 0x6c2728 ?weighted_line_less@@YA?AVphys_bool@@ABUweighted_line@phys_hull_builder@@0@Z
+// @address 0x6c2748 ?get_handle_aabb@phys_hull_builder@@SAXABV?$phys_array@Vphys_vec4@@@@AAVphys_aabb@@@Z
+// @address 0x6c2840 ?print_hull_edges@phys_hull_builder@@SAXAAVphys_geom_hull@@@Z
+// @address 0x6c2848 ?convert_from_unit_cube@phys_hull_builder@@SAXAAV?$phys_array@Vphys_vec4@@@@AAVphys_vec4@@1@Z
+// @address 0x6c29a8 ?sort@plane_and_points@phys_hull_builder@@QAAXXZ
+// @address 0x6c2a98 ?vec4_add@@YAXABVphys_vec4@@0AAV1@@Z
+// @address 0x6c2ae0 ?vec4_sub@@YAXABVphys_vec4@@0AAV1@@Z
+// @address 0x6c2cf8 ?make_bevel_plane@phys_hull_builder@@SAXABVphys_vec4@@000AAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6c2f18 ?convert_to_unit_cube@phys_hull_builder@@SAXAAV?$phys_array@Vphys_vec4@@@@AAVphys_vec4@@1@Z
+// @address 0x6c4fe8 ?remove_collinear_vertices@phys_hull_builder@@SAXAAV?$phys_array@Vphys_vec4@@@@M@Z
+// @address 0x6c6748 ?append_reindex_edges@phys_hull_builder@@SAXAAVphys_geom_hull@@Vphys_bool@@0AAV?$phys_array@G@@@Z
+// @address 0x6c6ad8 ?build_display_geometry@phys_hull_builder@@SAXAAVphys_geom_hull@@AAUphys_geometry@@@Z
+// @address 0x6c7750 ?is_edge_check_valid@phys_hull_builder@@SA?AVphys_bool@@AAVphys_geom_hull@@PAVphys_geom_edge@@H@Z
+// @address 0x6c78b8 ?is_valid_wrapping@phys_hull_builder@@SA?AVphys_bool@@AAVphys_geom_hull@@PAVphys_geom_edge@@V2@AAV?$phys_array@Uwrapping_line@phys_hull_builder@@@@@Z
+// @address 0x6c7ec8 ?find_wrapping@phys_hull_builder@@SAXAAVphys_geom_hull@@0ABV?$phys_array@Uweighted_line@phys_hull_builder@@@@AAV?$phys_array@Uwrapping_line@phys_hull_builder@@@@@Z
+// @address 0x6c9518 ??$quick_sort_recursive@Uweighted_neighbour@phys_hull_builder@@P6A?AVphys_bool@@ABU12@0@Z@phys_algorithm@@YAXPAUweighted_neighbour@phys_hull_builder@@HHP6A?AVphys_bool@@ABU12@1@Z@Z
+// @address 0x6c9668 ??4?$phys_inline_array@Vphys_geom_edge@@$0IA@@@QAAAAV?$phys_array@Vphys_geom_edge@@@@ABV0@@Z
+// @address 0x6c2a28 ?vec_less_merge_coords@phys_hull_builder@@SA?AVphys_bool@@AAVphys_vec4@@0@Z
+// @address 0x6c6bc0 ?build_plane_equations@phys_hull_builder@@SA?AVphys_bool@@ABUphys_hull_tolerances@@AAVphys_geom_hull@@ABV?$phys_array@Vphys_vec4@@@@AAV5@@Z
+// @address 0x6c7450 ?remove_coplanar_neighbours@phys_hull_builder@@SAXABUphys_hull_tolerances@@AAVphys_geom_hull@@ABVphys_vec4@@PBVphys_geom_edge@@PBV4@4AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@@Z
+// @address 0x6c9748 ??_G?$phys_inline_array@Uweighted_line@phys_hull_builder@@$0BA@@@QAAPAXI@Z
 #include "phys/phys_base.h"
 #include "phys/phys_local_array.h"
 #include "phys/phys_aabb_types.h"
 #include "phys/phys_geom_edge.h"
 #include "phys/phys_geom_hull.h"
 #include "phys/phys_geometry.h"
-// match: 0x6ae7d8: retain the implicit destructor's omitted vtable store in this unit.
+// match: 0x6c4af8: retain the implicit destructor's omitted vtable store in this unit.
 class __declspec(novtable) phys_convex_hull_shape;
 #include "phys/phys_convex_hull_shape.h"
 #include "phys/phys_algorithm.h"
@@ -55,7 +55,7 @@ class __declspec(novtable) phys_convex_hull_shape;
 #include "phys/phys_hull_tolerances.h"
 #include "phys/phys_hull_builder.h"
 #include "phys/phys_hull_tester.h"
-// match: 0x6ae7d8: retain the empty destructor body here so stack-shape cleanup remains inline.
+// match: 0x6c4af8: retain the empty destructor body here so stack-shape cleanup remains inline.
 inline phys_convex_hull_shape::~phys_convex_hull_shape()
 {
 }
@@ -236,7 +236,7 @@ void phys_hull_builder::weld_x_sorted_vertices(float tolerance, phys_array<phys_
 }
 
 
-// @address 0x6ad468 ?remove_flagged_vertices@phys_hull_builder@@SAXAAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6c3788 ?remove_flagged_vertices@phys_hull_builder@@SAXAAV?$phys_array@Vphys_vec4@@@@@Z
 void phys_hull_builder::remove_flagged_vertices(phys_array<phys_vec4> &vertices)
 {
     phys_vec4 *source = vertices.begin();
@@ -507,7 +507,7 @@ void phys_hull_builder::find_wrapping(phys_geom_hull &first_hull, phys_geom_hull
     }
     hull_wrapping.clear();
 }
-// @address 0x6b0bb8 ?stitch_hulls@phys_hull_builder@@SAXAAVphys_geom_hull@@0AAV?$phys_array@Uwrapping_line@phys_hull_builder@@@@0@Z
+// @address 0x6c6ed8 ?stitch_hulls@phys_hull_builder@@SAXAAVphys_geom_hull@@0AAV?$phys_array@Uwrapping_line@phys_hull_builder@@@@0@Z
 void phys_hull_builder::stitch_hulls(phys_geom_hull &left_hull, phys_geom_hull &right_hull, phys_array<wrapping_line> &hull_wrapping, phys_geom_hull &out_hull)
 {
     out_hull.m_hull_edges.clear();
@@ -579,7 +579,7 @@ void phys_hull_builder::stitch_hulls(phys_geom_hull &left_hull, phys_geom_hull &
     base[first_axis_idx].m_mirror_edge = (unsigned short)last_idx;
 }
 
-// @address 0x6b1d60 ?merge_hulls@phys_hull_builder@@SA?AW4phys_result@@ABUphys_hull_tolerances@@AAVphys_geom_hull@@11@Z
+// @address 0x6c8080 ?merge_hulls@phys_hull_builder@@SA?AW4phys_result@@ABUphys_hull_tolerances@@AAVphys_geom_hull@@11@Z
 phys_result phys_hull_builder::merge_hulls(const phys_hull_tolerances &hull_tolerances, phys_geom_hull &left_hull,
     phys_geom_hull &right_hull, phys_geom_hull &out_hull)
 {
@@ -734,7 +734,7 @@ namespace phys_algorithm {
         phys_bool (*)(const phys_hull_builder::weighted_neighbour &, const phys_hull_builder::weighted_neighbour &));
 }
 
-// @address 0x6b0930 ?remove_unused_vertices@phys_hull_builder@@SAXAAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6c6c50 ?remove_unused_vertices@phys_hull_builder@@SAXAAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@@Z
 void phys_hull_builder::remove_unused_vertices(phys_geom_hull &geom_hull, phys_array<phys_vec4> &vertices)
 {
     for (int i = 0; i < geom_hull.m_hull_edges.getSize(); i++)
@@ -760,7 +760,7 @@ void phys_hull_builder::remove_unused_vertices(phys_geom_hull &geom_hull, phys_a
         vertices[geom_hull.m_hull_edges[i].m_edge_vertex](3) = 0.0f;
 }
 
-// @address 0x6ace28 ?draw@phys_hull_builder@@SAXAAVphys_geom_hull@@HPAVphys_text_display@@@Z
+// @address 0x6c3148 ?draw@phys_hull_builder@@SAXAAVphys_geom_hull@@HPAVphys_text_display@@@Z
 void phys_hull_builder::draw(phys_geom_hull &geom_hull, int, class phys_text_display *text_display)
 {
     phys_text_display **pd = &text_display; (void)pd;
@@ -786,7 +786,7 @@ void phys_hull_builder::draw(phys_geom_hull &geom_hull, int, class phys_text_dis
 }
 
 
-// @address 0x6acf58 ?is_single_line@phys_hull_builder@@SA?AVphys_bool@@MAAVphys_geom_hull@@00@Z
+// @address 0x6c3278 ?is_single_line@phys_hull_builder@@SA?AVphys_bool@@MAAVphys_geom_hull@@00@Z
 phys_bool phys_hull_builder::is_single_line(float tolerance, phys_geom_hull &hull_a, phys_geom_hull &hull_b, phys_geom_hull &out_hull)
 {
     const phys_vec4 *verts = hull_a.m_vertex_base;
@@ -887,7 +887,7 @@ phys_bool phys_hull_builder::is_single_line(float tolerance, phys_geom_hull &hul
     }
     return true;
 }
-// @address 0x6add70 ?get_angle_between_vertex_and_plane@phys_hull_builder@@SAMABUphys_hull_tolerances@@ABVphys_vec4@@111@Z
+// @address 0x6c4090 ?get_angle_between_vertex_and_plane@phys_hull_builder@@SAMABUphys_hull_tolerances@@ABVphys_vec4@@111@Z
 float phys_hull_builder::get_angle_between_vertex_and_plane(const struct phys_hull_tolerances &hull_tol, const class phys_vec4 &vertex,
     const class phys_vec4 &normal, const class phys_vec4 &p1, const class phys_vec4 &p2)
 {
@@ -953,7 +953,7 @@ float phys_hull_builder::get_angle_between_vertex_and_plane(const struct phys_hu
     }
     return angle;
 }
-// @address 0x6b05a8 ?compute_new_neighbours@phys_hull_builder@@SAXPBVphys_vec4@@ABUphys_hull_tolerances@@MABV2@PBVphys_geom_edge@@00AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@@Z
+// @address 0x6c68c8 ?compute_new_neighbours@phys_hull_builder@@SAXPBVphys_vec4@@ABUphys_hull_tolerances@@MABV2@PBVphys_geom_edge@@00AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@@Z
 void phys_hull_builder::compute_new_neighbours(class phys_vec4 const *verts, struct phys_hull_tolerances const &hull_tol, float p2,
     class phys_vec4 const &vec, class phys_geom_edge const *edge, class phys_vec4 const *a, class phys_vec4 const *b,
     class phys_array<struct phys_hull_builder::weighted_neighbour> &out)
@@ -990,7 +990,7 @@ void phys_hull_builder::compute_new_neighbours(class phys_vec4 const *verts, str
     phys_algorithm::quick_sort(out.begin(), out.getSize(), weighted_neighbour_less);
 }
 
-// @address 0x6b2e08 ?generate_convex_hull@phys_hull_builder@@SAXPBVphys_vec4@@HAAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@W4phys_hull_mode@@@Z
+// @address 0x6c9128 ?generate_convex_hull@phys_hull_builder@@SAXPBVphys_vec4@@HAAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@W4phys_hull_mode@@@Z
 void phys_hull_builder::generate_convex_hull(
     const phys_vec4 *verts, int hull_vertex_count, phys_geom_hull &out_hull, phys_array<phys_vec4> &used_vertices_out, phys_hull_mode mode)
 {
@@ -1050,7 +1050,7 @@ void phys_hull_builder::generate_convex_hull(
     }
 }
 
-// @address 0x6ad5c8 ?get_plane_equation_z_axis@phys_hull_builder@@SAXABVphys_vec4@@0AAV2@@Z
+// @address 0x6c38e8 ?get_plane_equation_z_axis@phys_hull_builder@@SAXABVphys_vec4@@0AAV2@@Z
 void phys_hull_builder::get_plane_equation_z_axis(class phys_vec4 const &p0, class phys_vec4 const &p1, class phys_vec4 &plane_out)
 {
     const float float_epsilon = 1e-06f;
@@ -1076,7 +1076,7 @@ void phys_hull_builder::get_plane_equation_z_axis(class phys_vec4 const &p0, cla
     }
 }
 
-// @address 0x6ad780 ?find_common_tangent@phys_hull_builder@@SAXAAVphys_geom_hull@@0AAUweighted_line@1@AAVphys_vec4@@@Z
+// @address 0x6c3aa0 ?find_common_tangent@phys_hull_builder@@SAXAAVphys_geom_hull@@0AAUweighted_line@1@AAVphys_vec4@@@Z
 void phys_hull_builder::find_common_tangent(phys_geom_hull &left_hull, phys_geom_hull &right_hull, weighted_line &line, phys_vec4 &plane)
 {
     const phys_vec4 *base = left_hull.m_vertex_base;
@@ -1222,7 +1222,7 @@ void phys_hull_builder::remove_collinear_vertices(phys_array<phys_vec4> &vertice
     remove_flagged_vertices(vertices);
 }
 
-// @address 0x6ad9c0 ?add_wrapping_lines@phys_hull_builder@@SAXABUphys_hull_config@@PAUweighted_line@1@AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@2AAV?$phys_array@Uweighted_line@phys_hull_builder@@@@@Z
+// @address 0x6c3ce0 ?add_wrapping_lines@phys_hull_builder@@SAXABUphys_hull_config@@PAUweighted_line@1@AAV?$phys_array@Uweighted_neighbour@phys_hull_builder@@@@2AAV?$phys_array@Uweighted_line@phys_hull_builder@@@@@Z
 void phys_hull_builder::add_wrapping_lines(struct phys_hull_config const &config,
     struct phys_hull_builder::weighted_line *line, class phys_array<struct phys_hull_builder::weighted_neighbour> &left_neighbours,
     class phys_array<struct phys_hull_builder::weighted_neighbour> &right_neighbours,
@@ -1298,7 +1298,7 @@ void phys_hull_builder::add_wrapping_lines(struct phys_hull_config const &config
     }
 }
 
-// @address 0x6ae030
+// @address 0x6c4350
 void phys_hull_builder::generate_hull_from_planar_points(const phys_vec4 &plane_eqn, const phys_vec4 *input_vertices, int vert_cnt,
     phys_array<phys_vec4> &used_vertices, phys_array<phys_vec4> &plane_equations_out)
 {
@@ -1389,7 +1389,7 @@ void phys_hull_builder::generate_hull_from_planar_points(const phys_vec4 &plane_
             e0.set_sub4(input_vertices[walk_cur_vertex], input_vertices[prev_vertex]);
             phys_vec4 e1;
             e1.set_sub4(input_vertices[walk_cur_vertex], input_vertices[wrap_next_vertex]);
-            // match: 0x6ae030: direct m_data[m_size++] preserves the plane.mul4 store before normalize3;
+            // match: 0x6c4350: direct m_data[m_size++] preserves the plane.mul4 store before normalize3;
             // hk_base.h expandOne keeps the named reference for 0x67e120.
             if (plane_equations_out.m_size == plane_equations_out.get_sector_capacity())
             {
@@ -1452,7 +1452,7 @@ void phys_hull_builder::generate_hull_from_planar_points(const phys_vec4 &plane_
     plane(3) = -plane.dot3(input_vertices[wrap_next_vertex]);
 }
 
-// @address 0x6ae7d8
+// @address 0x6c4af8
 void phys_hull_builder::approx_hull_from_kdop(
     const phys_vec4 *verts, int hull_vertex_count, phys_array<phys_vec4> &plane_equations_out, phys_array<phys_vec4> &used_vertices_out)
 {
@@ -1500,7 +1500,7 @@ void phys_hull_builder::approx_hull_from_kdop(
     }
 }
 
-// @address 0x6aefb0
+// @address 0x6c52d0
 void phys_hull_builder::post_filter_vertices(
     phys_geom_hull &geom_hull, int hull_start_vertex, int hull_end_vertex, const phys_hull_tolerances &hull_tolerances, phys_bool &changed)
 {
@@ -1655,7 +1655,7 @@ void phys_hull_builder::post_filter_vertices(
     }
 }
 
-// @address 0x6b26e8
+// @address 0x6c8a08
 void phys_hull_builder::build_convex_sub_hull(
     const phys_hull_tolerances &hull_tolerances, phys_array<phys_vec4> &used_vertices, int hull_start_vertex, int hull_end_vertex, phys_geom_hull &geom_hull)
 {
@@ -1738,7 +1738,7 @@ void phys_hull_builder::build_convex_sub_hull(
     }
 }
 
-// @address 0x6af768
+// @address 0x6c5a88
 phys_bool phys_hull_builder::build_plane_equations(const phys_hull_tolerances &hull_tolerances, phys_geom_hull &geom_hull,
     const phys_array<phys_vec4> &used_vertices, phys_vec4 &plane, phys_bool &planar, phys_array<phys_vec4> &plane_equations_out,
     phys_array<plane_and_points> &planes)

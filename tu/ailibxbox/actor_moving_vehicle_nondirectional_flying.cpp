@@ -38,7 +38,7 @@ static __forceinline bool actor_moving_vehicle_flags_test(short flags, long bit)
     return (flags & (1 << bit)) != 0;
 }
 
-// @address 0xbacc8 ?stationary_steering_control@@YAXJJPATreal_vector3d@@00@Z
+// @address 0xcaab8 ?stationary_steering_control@@YAXJJPATreal_vector3d@@00@Z
 void stationary_steering_control(long actor_index, long object_index, real_vector3d *forward, real_vector3d *desired_direction, real_vector3d *result)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -65,7 +65,7 @@ void stationary_steering_control(long actor_index, long object_index, real_vecto
 }
 
 
-// @address 0xbae18 ?steering_control@@YAXJJPATreal_vector3d@@M00@Z
+// @address 0xcac08 ?steering_control@@YAXJJPATreal_vector3d@@M00@Z
 void steering_control(long actor_index, long object_index, real_vector3d *input, float scale, real_vector3d *forward, real_vector3d *result)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -146,10 +146,10 @@ extern "C" {
 // actor_moving_nondirectional_flying_vector_avoidance
 }
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_nondirectional_flying_maximum_vertical = 0.5f;
 
-// match: 0xb8f80: game_seconds_to_ticks_round with the product in a named local; the canonical one-expression
+// match: 0xc8d68: game_seconds_to_ticks_round with the product in a named local; the canonical one-expression
 // form reorders the frame slots of avoidance and direction
 static __forceinline long nondirectional_flying_seconds_to_ticks_round(float seconds)
 {
@@ -164,7 +164,7 @@ static __forceinline float nondirectional_flying_cosine(float angle)
     return (float)cos(angle);
 }
 
-// @address 0xb8f80 ?actor_move_calculate_nondirectional_flying_movement@@YA?AW4e_movement_result@@JJPBTreal_vector3d@@PAT2@1F@Z
+// @address 0xc8d68 ?actor_move_calculate_nondirectional_flying_movement@@YA?AW4e_movement_result@@JJPBTreal_vector3d@@PAT2@1F@Z
 e_movement_result actor_move_calculate_nondirectional_flying_movement(long actor_index, long object_index, const real_vector3d *movement,
     real_vector3d *desired_facing, real_vector3d *desired_throttle, short iteration)
 {

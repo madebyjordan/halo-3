@@ -1,15 +1,15 @@
 // hkdynamics/hkWorldConstraintUtil.obj: from the records 0x65ac18 0x65ac88 0x65af00 0x65afa0 0x65b0b0 0x65b0f0 0x65b118 0x65b258 0x65b6d0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x65ac18 ?update_moved_atom_parent@phys_world_constraint_util@@SAXPAVphys_constraint@@PBUphys_atom@@1H@Z
-// @address 0x65ac88 ?remove_constraint@phys_world_constraint_util@@SAXPAVphys_constraint@@@Z
-// @address 0x65af00 ?get_entity_constraint@phys_world_constraint_util@@SAPAVphys_constraint@@PBVphys_entity@@0@Z
-// @address 0x65afa0 ?remove_constraint_modifier@phys_world_constraint_util@@SAXPAVphys_constraint@@AAVphys_constraint_owner@@W4atom_kind@phys_atom@@@Z
-// @address 0x65b0b0 ?find_modifier@phys_world_constraint_util@@SAPAUphys_modifier_atom@@PAVphys_constraint@@W4atom_kind@phys_atom@@@Z
-// @address 0x65b0f0 ?find_last_modifier@phys_world_constraint_util@@SAPAUphys_modifier_atom@@PAVphys_constraint@@@Z
-// @address 0x65b118 ?add_modifier@phys_world_constraint_util@@SAXPAVphys_constraint@@AAVphys_constraint_owner@@PAUphys_modifier_atom@@@Z
-// @address 0x65b258 ?add_world_constraint@phys_world_constraint_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
-// @address 0x65b6d0 ?insert_at@?$phys_small_array@Uphys_constraint_internal@@@@QAAXHPBUphys_constraint_internal@@H@Z
+// @address 0x670ed8 ?update_moved_atom_parent@phys_world_constraint_util@@SAXPAVphys_constraint@@PBUphys_atom@@1H@Z
+// @address 0x670f48 ?remove_constraint@phys_world_constraint_util@@SAXPAVphys_constraint@@@Z
+// @address 0x6711c0 ?get_entity_constraint@phys_world_constraint_util@@SAPAVphys_constraint@@PBVphys_entity@@0@Z
+// @address 0x671260 ?remove_constraint_modifier@phys_world_constraint_util@@SAXPAVphys_constraint@@AAVphys_constraint_owner@@W4atom_kind@phys_atom@@@Z
+// @address 0x671370 ?find_modifier@phys_world_constraint_util@@SAPAUphys_modifier_atom@@PAVphys_constraint@@W4atom_kind@phys_atom@@@Z
+// @address 0x6713b0 ?find_last_modifier@phys_world_constraint_util@@SAPAUphys_modifier_atom@@PAVphys_constraint@@@Z
+// @address 0x6713d8 ?add_modifier@phys_world_constraint_util@@SAXPAVphys_constraint@@AAVphys_constraint_owner@@PAUphys_modifier_atom@@@Z
+// @address 0x671518 ?add_world_constraint@phys_world_constraint_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
+// @address 0x671990 ?insert_at@?$phys_small_array@Uphys_constraint_internal@@@@QAAXHPBUphys_constraint_internal@@H@Z
 #include "phys/phys_world_constraint_util.h"
 #include "phys/phys_dynamics.h"
 #include "phys/phys_constraint_owner.h"

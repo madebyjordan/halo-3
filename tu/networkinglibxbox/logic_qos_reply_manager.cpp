@@ -33,7 +33,7 @@
 
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x3ece50 ?desires_qos_reply_block_set@c_group_session_qos_reply_manager@@MAA_NXZ
+// @address 0x405b58 ?desires_qos_reply_block_set@c_group_session_qos_reply_manager@@MAA_NXZ
 
 namespace {
 static __forceinline e_life_cycle_state logic_qos_reply_manager_life_cycle_get_state()
@@ -93,11 +93,11 @@ static __forceinline void network_life_cycle_notify_qos_reply_block_set_for_grou
 }
 }
 
-// @address 0x5bec98 ?notify_qos_reply_block_set@c_session_qos_reply_manager@@MAAXXZ
-// @address 0xfd4 ??_7c_squad_session_qos_reply_manager@@6B@
-// @address 0x1c94 ??_7c_group_session_qos_reply_manager@@6B@
+// @address 0x233de8 ?notify_qos_reply_block_set@c_session_qos_reply_manager@@MAAXXZ
+// @address 0xfc4 ??_7c_squad_session_qos_reply_manager@@6B@
+// @address 0x1c84 ??_7c_group_session_qos_reply_manager@@6B@
 
-// @address 0x946b8 ?get_session_id@c_squad_session_qos_reply_manager@@MAA_NPAUs_transport_secure_identifier@@@Z
+// @address 0xa4458 ?get_session_id@c_squad_session_qos_reply_manager@@MAA_NPAUs_transport_secure_identifier@@@Z
 bool c_squad_session_qos_reply_manager::get_session_id(s_transport_secure_identifier *session_id)
 {
     c_network_session *session = 0;
@@ -112,7 +112,7 @@ bool c_squad_session_qos_reply_manager::get_session_id(s_transport_secure_identi
     }
     return result;
 }
-// @address 0x94768 ?get_session_id@c_group_session_qos_reply_manager@@MAA_NPAUs_transport_secure_identifier@@@Z
+// @address 0xa4508 ?get_session_id@c_group_session_qos_reply_manager@@MAA_NPAUs_transport_secure_identifier@@@Z
 bool c_group_session_qos_reply_manager::get_session_id(s_transport_secure_identifier *session_id)
 {
     c_network_session *session = 0;
@@ -137,7 +137,7 @@ long c_squad_session_qos_reply_manager::get_qos_reply_bandwidth_limit()
         bandwidth_limit = g_network_configuration.squad_qos_reply_bandwidth_limit;
     return bandwidth_limit;
 }
-// @address 0x3ecd28 ?desires_qos_reply_block_set@c_squad_session_qos_reply_manager@@MAA_NXZ
+// @address 0x405a30 ?desires_qos_reply_block_set@c_squad_session_qos_reply_manager@@MAA_NXZ
 bool c_squad_session_qos_reply_manager::desires_qos_reply_block_set()
 {
     c_network_session *session = 0;
@@ -164,7 +164,7 @@ void c_group_session_qos_reply_manager::notify_qos_reply_block_set()
     network_life_cycle_notify_qos_reply_block_set_for_group();
 }
 
-// @address 0x3ecc50 qos_reply_encode_status
+// @address 0x405958 qos_reply_encode_status
 extern "C" long qos_reply_encode_status(const s_network_squad_status_data *status_data, long buffer_size, unsigned char *buffer)
 {
     long result = 0;
@@ -185,9 +185,9 @@ extern "C" long qos_reply_encode_status(const s_network_squad_status_data *statu
     return result;
 }
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
-// @address 0x94470 ?update@c_session_qos_reply_manager@@QAAXXZ
+// @address 0xa4210 ?update@c_session_qos_reply_manager@@QAAXXZ
 void c_session_qos_reply_manager::update()
 {
     c_session_qos_reply_manager *self = this;
@@ -242,7 +242,7 @@ static __forceinline void logic_qos_reply_manager_status_initialize(s_network_sq
     status->version = 11855;
     status->state = 0;
 }
-// @address 0x3ece18 ?get_qos_status@c_squad_session_qos_reply_manager@@MAA_NPAUs_network_squad_status_data@@@Z
+// @tu0-address 0x3ece18 ?get_qos_status@c_squad_session_qos_reply_manager@@MAA_NPAUs_network_squad_status_data@@@Z
 bool c_squad_session_qos_reply_manager::get_qos_status(s_network_squad_status_data *status)
 {
     logic_qos_reply_manager_status_initialize(status);
@@ -263,7 +263,7 @@ static __forceinline bool logic_qos_reply_manager_gather_properties(s_matchmakin
     }
     return result;
 }
-// @address 0x3ecf90 ?get_qos_status@c_group_session_qos_reply_manager@@MAA_NPAUs_network_squad_status_data@@@Z
+// @address 0x405c98 ?get_qos_status@c_group_session_qos_reply_manager@@MAA_NPAUs_network_squad_status_data@@@Z
 bool c_group_session_qos_reply_manager::get_qos_status(s_network_squad_status_data *status)
 {
     bool success = false;
@@ -281,7 +281,7 @@ bool c_group_session_qos_reply_manager::get_qos_status(s_network_squad_status_da
 static __forceinline s_transport_qos_globals *transport_qos_globals_get()
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x941f0: retain the shared bandwidth base; direct transport_qos_globals access grows update by 8 bytes.
+    // match: 0xa3f90: retain the shared bandwidth base; direct transport_qos_globals access grows update by 8 bytes.
     return reinterpret_cast<s_transport_qos_globals *>(&network_bandwidth_globals) - 1;
 #else
     return &transport_qos_globals;
@@ -314,7 +314,7 @@ static __forceinline long transport_qos_service_new(void **qos)
     }
     return result;
 }
-// @address 0x941f0 ?update@c_live_service_qos_manager@@QAAXXZ
+// @address 0xa3f90 ?update@c_live_service_qos_manager@@QAAXXZ
 void c_live_service_qos_manager::update()
 {
     c_live_service_qos_manager *self = this;

@@ -45,12 +45,12 @@
 #include "objects/object_node_matrices_inline.h"
 #include "memory/data_absolute_index.h"
 #include "cache/render_model_region_types.h"
-// @address 0x242058 ?__tls_set_g_muffin_data_allocator@@YAXPAX@Z
+// @address 0x252c08 ?__tls_set_g_muffin_data_allocator@@YAXPAX@Z
 
 typedef s_visibility_cached_object_render_state muffins_render_state;
 
-// match: 0x36c160: reads the slot directly; the inlined tls_muffin_data() accessor moves the register choice
-// @address 0x11df800 g_muffin_data
+// match: 0x382048: reads the slot directly; the inlined tls_muffin_data() accessor moves the register choice
+// @address 0x1202000 g_muffin_data
 __declspec(thread) s_data_array *g_muffin_data;
 void muffins_dispose()
 {
@@ -101,13 +101,13 @@ static __forceinline void widget_transfer_objects(long widget_index, long old_ob
 }
 }
 
-// @address 0x36beb8 ?muffins_update_base_address@@YAXPAX@Z
+// @address 0x381da0 ?muffins_update_base_address@@YAXPAX@Z
 void muffins_update_base_address(void *object)
 {
     data_set_new_base_address(&tls_muffin_data(), (s_data_array *)object);
 }
 
-// @address 0x36bed0 ?muffins_transfer_to_new_object@@YAXJJ@Z
+// @address 0x381db8 ?muffins_transfer_to_new_object@@YAXJJ@Z
 void muffins_transfer_to_new_object(long old_object_index, long new_object_index)
 {
     long widget_index = object_get_first_widget(old_object_index);
@@ -141,25 +141,25 @@ bool object_has_muffins(long object_index)
     return result;
 }
 
-// @address 0x36c0e8 ?muffins_initialize@@YAXXZ
+// @address 0x381fd0 ?muffins_initialize@@YAXXZ
 void muffins_initialize(void)
 {
     tls_muffin_data() = data_new("muffin", 10, 6288, 0, (class c_allocation_base *)&g_muffin_data_allocator);
 }
 
-// @address 0x36c0d0 ?muffins_delete@@YAXJ@Z
+// @address 0x381fb8 ?muffins_delete@@YAXJ@Z
 void muffins_delete(long muffin_index)
 {
     ::datum_delete(tls_muffin_data(), muffin_index);
 }
 
-// @address 0x36c130 muffins_initialize_data_for_new_map
+// @address 0x382018 muffins_initialize_data_for_new_map
 void muffins_initialize_data_for_new_map()
 {
     data_make_valid(tls_muffin_data());
 }
 
-// @address 0x36c148 muffins_dispose_data_from_old_map
+// @address 0x382030 muffins_dispose_data_from_old_map
 void muffins_dispose_data_from_old_map()
 {
     tls_muffin_data()->valid = false;
@@ -173,7 +173,7 @@ __forceinline s_muffin_datum *s_muffin_datum::get(long muffin_index)
     return datum_get<s_muffin_datum>(tls_muffin_data(), muffin_index);
 }
 
-// @address 0x36c028 ?muffins_new@@YAJJJPAUreal_matrix4x3@@@Z
+// @address 0x381f10 ?muffins_new@@YAJJJPAUreal_matrix4x3@@@Z
 long muffins_new(long object_index, long widget_index, real_matrix4x3 *matrix)
 {
     long muffin_index = -1;
@@ -196,18 +196,18 @@ long muffins_new(long object_index, long widget_index, real_matrix4x3 *matrix)
     return muffin_index;
 }
 
-// @address 0x5bec98 ?muffins_render_debug@@YAXJJ@Z
+// @address 0x233de8 ?muffins_render_debug@@YAXJJ@Z
 void muffins_render_debug(long object_index, long muffin_index)
 {
 }
 
-// @address 0x42d298 ?muffins_get_is_transparent@@YA_NJ@Z
+// @address 0x1c3400 ?muffins_get_is_transparent@@YA_NJ@Z
 bool muffins_get_is_transparent(long muffin_index)
 {
     return false;
 }
 
-// @address 0x36c1b0 ?muffins_render_opaque@@YAXJJ@Z
+// @address 0x382098 ?muffins_render_opaque@@YAXJJ@Z
 void muffins_render_opaque(long muffin_index, long entry_point)
 {
     s_muffin_datum *muffin = s_muffin_datum::get(muffin_index);
@@ -278,7 +278,7 @@ void muffins_render_opaque(long muffin_index, long entry_point)
     }
 }
 
-// @address 0x36c5e0 ?muffin_check_for_delete@@YAXJ@Z
+// @address 0x3824c8 ?muffin_check_for_delete@@YAXJ@Z
 void muffin_check_for_delete(long muffin_index)
 {
     s_muffin_datum *muffin = s_muffin_datum::get(muffin_index);
@@ -311,7 +311,7 @@ void muffin_check_for_delete(long muffin_index)
         widget_delete_type_datum(object_index, muffin_index, true);
 }
 
-// @address 0x126ea0 ?muffins_update@@YAXM@Z
+// @address 0x136d88 ?muffins_update@@YAXM@Z
 void muffins_update(float dt)
 {
     long muffin_index = data_next_index(tls_muffin_data(), -1);
@@ -329,7 +329,7 @@ void muffins_update(float dt)
     }
 }
 
-// @address 0x36d388 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?muffins_update_base_address@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x383270 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?muffins_update_base_address@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0),
     static_cast<void (*)(void *)>(0), &muffins_update_base_address>::allocate(unsigned int size, const char *name)
@@ -340,7 +340,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0),
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x36d428 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?muffins_update_base_address@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x383310 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?muffins_update_base_address@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0),
     static_cast<void (*)(void *)>(0), &muffins_update_base_address>::deallocate(void *memory)
@@ -349,7 +349,7 @@ void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0),
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x36cfe8 muffins_destroy_piece_with_effect
+// @address 0x382ed0 muffins_destroy_piece_with_effect
 extern "C" void muffins_destroy_piece_with_effect(s_muffin_piece *piece, s_muffin_datum *muffin,
     const s_muffin_definition_piece *piece_definition)
 {
@@ -384,7 +384,7 @@ extern "C" void muffins_destroy_piece_with_effect(s_muffin_piece *piece, s_muffi
     }
 }
 
-// @address 0x36c420 ?muffins_transfer@@YAXJJJ@Z
+// @address 0x382308 ?muffins_transfer@@YAXJJJ@Z
 void muffins_transfer(long widget_index, long old_object_index, long new_object_index)
 {
     long widget_type;
@@ -423,7 +423,7 @@ void muffins_transfer(long widget_index, long old_object_index, long new_object_
     }
 }
 
-// @address 0x36c708 ?muffin_create@@YA_NJJ@Z
+// @address 0x3825f0 ?muffin_create@@YA_NJJ@Z
 bool muffin_create(long muffin_index, long widget_index)
 {
     s_muffin_datum *muffin = s_muffin_datum::get(muffin_index);

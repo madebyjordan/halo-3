@@ -31,7 +31,7 @@
 
 struct utf8;
 
-// @address 0xf11308 g_network_life_cycle_globals
+// @address 0xf6db48 g_network_life_cycle_globals
 
 struct s_matchmaking_wchar_string
 {
@@ -61,8 +61,8 @@ e_hopper_load_status user_interface_matchmaking_hopper_catalog_load_status(void)
 }
 
 
-// @address 0x494a08 user_interface_matchmaking_get_category_ids
-// match: 0x494a08: pointer __restrict qualifier prevents alias reload
+// @address 0x4abce8 user_interface_matchmaking_get_category_ids
+// match: 0x4abce8: pointer __restrict qualifier prevents alias reload
 long user_interface_matchmaking_get_category_ids(long *__restrict category_ids)
 {
     long count = 0;
@@ -81,7 +81,7 @@ long user_interface_matchmaking_get_category_ids(long *__restrict category_ids)
     return count;
 }
 
-// @address 0x494b00 user_interface_matchmaking_get_category_name
+// @address 0x4abde0 user_interface_matchmaking_get_category_name
 bool user_interface_matchmaking_get_category_name(long category_identifier, unsigned short *category_name)
 {
   bool result = false;
@@ -118,7 +118,7 @@ bool user_interface_matchmaking_get_category_name(long category_identifier, unsi
   return result;
 }
 
-// @address 0x494ce0 user_interface_matchmaking_get_category_description
+// @address 0x4abfc0 user_interface_matchmaking_get_category_description
 bool user_interface_matchmaking_get_category_description(long category_identifier, unsigned short *description)
 {
   bool result = false;
@@ -159,7 +159,7 @@ bool user_interface_matchmaking_get_category_description(long category_identifie
   return result;
 }
 
-// @address 0x494f08 user_interface_matchmaking_get_category_value
+// @address 0x4ac1e8 user_interface_matchmaking_get_category_value
 int user_interface_matchmaking_get_category_value(long category)
 {
     int result = -1;
@@ -221,7 +221,7 @@ e_matchmaking_search_preference user_interface_matchmaking_squad_get_search_pref
     return (e_matchmaking_search_preference)result;
 }
 
-// @address 0x3b1f10 user_interface_matchmaking_squad_set_search_preference
+// @address 0x3c8320 user_interface_matchmaking_squad_set_search_preference
 bool user_interface_matchmaking_squad_set_search_preference(long value)
 {
   bool result = false;
@@ -233,7 +233,7 @@ bool user_interface_matchmaking_squad_set_search_preference(long value)
   return result;
 }
 
-// @address 0x495220 ?user_interface_matchmaking_get_hopper_information@@YA_NGPAUs_hopper_information@@@Z
+// @address 0x4ac500 ?user_interface_matchmaking_get_hopper_information@@YA_NGPAUs_hopper_information@@@Z
 bool user_interface_matchmaking_get_hopper_information(unsigned short id, s_hopper_information *out)
 {
   bool result = false;
@@ -269,7 +269,7 @@ static __forceinline bool matchmaking_hopper_parameter_set(void *parameter, shor
   return ((c_generic_network_session_parameter<short> *)parameter)->request_change(&value);
 }
 
-// @address 0x4953b0 ?user_interface_matchmaking_set_hopper@@YA_NF@Z
+// @address 0x4ac690 ?user_interface_matchmaking_set_hopper@@YA_NF@Z
 bool user_interface_matchmaking_set_hopper(short value)
 {
   bool result = false;
@@ -321,7 +321,7 @@ extern "C" bool user_interface_matchmaking_get_cached_hopper_population(unsigned
   return false;
 }
 
-// @address 0x4955b0 ?user_interface_matchmaking_update_hopper_statistics_for_screen@@YAXPAV?$c_http_blf_simple_downloader@Us_dynamic_matchmaking_hopper_statistics@@@@PAGPAUs_matchmaking_single_hopper_statistics@@@Z
+// @address 0x4ac890 ?user_interface_matchmaking_update_hopper_statistics_for_screen@@YAXPAV?$c_http_blf_simple_downloader@Us_dynamic_matchmaking_hopper_statistics@@@@PAGPAUs_matchmaking_single_hopper_statistics@@@Z
 void user_interface_matchmaking_update_hopper_statistics_for_screen(
     c_http_blf_simple_downloader<s_dynamic_matchmaking_hopper_statistics> *downloader,
     unsigned short *last_hopper,

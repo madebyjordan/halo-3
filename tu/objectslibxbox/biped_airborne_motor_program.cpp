@@ -42,7 +42,7 @@
 #include "physics/collision_test_flags.h"
 #include "physics/collision_test_vector.h"
 #include "units/biped_definitions.h"
-// @address 0x385780 biped_airborne_reset_falling_cooldown
+// @address 0x39b620 biped_airborne_reset_falling_cooldown
 
 // The airborne program's state in the biped's motor program block (unit.motor_program).
 struct biped_airborne_motor_state : c_motor_program_state
@@ -98,7 +98,7 @@ static __forceinline bool biped_airborne_task_valid(const c_motor_task *task)
     return task->task != -1 && task->program != -1 && task->enabled;
 }
 
-// @address 0x385640 ?biped_airborne_activate@@YA_NJ@Z
+// @address 0x39b4e0 ?biped_airborne_activate@@YA_NJ@Z
 bool biped_airborne_activate(long object_index)
 {
     biped_datum *biped = biped_airborne_object_get(object_index);
@@ -132,7 +132,7 @@ bool biped_airborne_activate(long object_index)
     return true;
 }
 
-// @address 0x385780 biped_airborne_reset_falling_cooldown
+// @address 0x39b620 biped_airborne_reset_falling_cooldown
 void biped_airborne_reset_falling_cooldown(long object_index)
 {
     biped_datum *unit = (biped_datum *)object_header_get(object_index)->datum;
@@ -155,7 +155,7 @@ static __forceinline bool biped_airborne_physics_move(long biped_index, unsigned
     return moved;
 }
 
-// @address 0x3864b8 ?biped_airborne_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x39c358 ?biped_airborne_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 e_motor_program biped_airborne_move(long biped_index, c_motor_request *motor_request)
 {
     e_motor_program result = _motor_program_none;
@@ -206,7 +206,7 @@ static __forceinline bool biped_airborne_trace_ground(
     return hit;
 }
 
-// @address 0x385fa0 ?biped_airborne_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x39be40 ?biped_airborne_update@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_airborne_update(long object_index, s_animation_control_data *control_data)
 {
     s_animation_control_data control;
@@ -256,7 +256,7 @@ bool biped_airborne_update(long object_index, s_animation_control_data *control_
     return result;
 }
 
-// @address 0x386188 ?biped_falling_danger@@YAXJ@Z
+// @address 0x39c028 ?biped_falling_danger@@YAXJ@Z
 void biped_falling_danger(long object_index)
 {
     real_vector3d vector;
@@ -335,7 +335,7 @@ bool g_airborne_arc_enabled;
 
 static const float k_airborne_descent_test_duration = 1.0f;
 static const long k_airborne_descent_test_count = 4;
-// @address 0x385bc0 ?biped_airborne_update_moving@@YAXJPAUs_animation_control_data@@PAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
+// @address 0x39ba60 ?biped_airborne_update_moving@@YAXJPAUs_animation_control_data@@PAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
 void biped_airborne_update_moving(long object_index, s_animation_control_data *animation_control_data,
     s_character_physics_update_input_datum *input, s_character_physics_update_output_datum *output)
 {

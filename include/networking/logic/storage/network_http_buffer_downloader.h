@@ -114,7 +114,7 @@ public:
     __forceinline c_http_stored_buffer_downloader() : c_http_buffer_downloader(m_buffer, k_buffer_size) {}
     __forceinline virtual ~c_http_stored_buffer_downloader() {}
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x958c8: declared, the compiler emits no second implicit copy past the end of the image.
+    // match: 0xa5668: declared, the compiler emits no second implicit copy past the end of the image.
     c_http_stored_buffer_downloader &operator=(const c_http_stored_buffer_downloader &other);
 #endif
 private:

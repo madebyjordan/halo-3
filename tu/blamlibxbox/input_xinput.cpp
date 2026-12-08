@@ -9,7 +9,7 @@ struct debug_gamepad_data;
 
 // Masks are XINPUT_GAMEPAD_DPAD_UP/DOWN/LEFT/RIGHT, START, BACK, LEFT/RIGHT_THUMB,
 // A, B, X, Y, LEFT/RIGHT_SHOULDER (xinputdefs.h needs xtl.h, which conflicts here).
-// @address 0x3929c k_xinput_button_masks
+// @address 0x397d8 k_xinput_button_masks
 const long k_xinput_button_masks[14] = {
     0x0001, 0x0002, 0x0004, 0x0008, 0x0010, 0x0020, 0x0040, 0x0080,
     0x1000, 0x2000, 0x4000, 0x8000, 0x0100, 0x0200
@@ -55,7 +55,7 @@ void input_xinput_raw_sticks(unsigned long user_index, point2d sticks[2])
 }
 #endif
 
-// @address 0x803e0 ?input_xinput_update_gamepad@@YA_NKKPAUgamepad_state@@PAUdebug_gamepad_data@@@Z
+// @address 0x903e0 ?input_xinput_update_gamepad@@YA_NKKPAUgamepad_state@@PAUdebug_gamepad_data@@@Z
 bool input_xinput_update_gamepad(unsigned long user_index, unsigned long milliseconds,
     gamepad_state *out_state, debug_gamepad_data *out_debug_gamepad_data)
 {
@@ -95,7 +95,7 @@ bool input_xinput_update_gamepad(unsigned long user_index, unsigned long millise
     return result;
 }
 
-// @address 0x1f5f50 ?udpate_game_stick@@YAX_NPATpoint2d@@FF@Z
+// @address 0x206b90 ?udpate_game_stick@@YAX_NPATpoint2d@@FF@Z
 void udpate_game_stick(bool left_stick, point2d *stick, short x, short y)
 {
     short dead_zone = left_stick ? 7849 : 8689;

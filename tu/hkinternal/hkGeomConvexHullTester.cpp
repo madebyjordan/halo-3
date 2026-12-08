@@ -26,7 +26,7 @@
 
 #include "phys/phys_hull_tester.h"
 
-// @address 0x6b5040 ?find_same_edges@phys_hull_tester@@SA?AVphys_bool@@ABVplane_and_points@phys_hull_builder@@0AAV2@11@Z
+// @address 0x6cb300 ?find_same_edges@phys_hull_tester@@SA?AVphys_bool@@ABVplane_and_points@phys_hull_builder@@0AAV2@11@Z
 phys_bool phys_hull_tester::find_same_edges(const phys_hull_builder::plane_and_points &plane_points1,
     const phys_hull_builder::plane_and_points &plane_points2, phys_bool &found_edge01, phys_bool &found_edge02, phys_bool &found_edge12)
 {
@@ -72,7 +72,7 @@ phys_bool phys_hull_tester::find_same_edges(const phys_hull_builder::plane_and_p
     return result;
 }
 
-// @address 0x6b5158 ?check_plane_equations@phys_hull_tester@@SA?AVphys_bool@@AAV?$phys_array@Vphys_vec4@@@@00M@Z
+// @address 0x6cb418 ?check_plane_equations@phys_hull_tester@@SA?AVphys_bool@@AAV?$phys_array@Vphys_vec4@@@@00M@Z
 phys_bool phys_hull_tester::check_plane_equations(
     phys_array<phys_vec4> &initial_verts, phys_array<phys_vec4> &used_vertices, phys_array<phys_vec4> &hull_plane_equations, float coplanar_eps)
 {
@@ -93,7 +93,7 @@ phys_bool phys_hull_tester::check_plane_equations(
 }
 
 
-// @address 0x6b5298 ?is_valid_planar_hull@phys_hull_tester@@SA?AVphys_bool@@AAV?$phys_array@Vphys_vec4@@@@AAVphys_geom_hull@@00AAV?$phys_array@Vplane_and_points@phys_hull_builder@@@@M@Z
+// @address 0x6cb558 ?is_valid_planar_hull@phys_hull_tester@@SA?AVphys_bool@@AAV?$phys_array@Vphys_vec4@@@@AAVphys_geom_hull@@00AAV?$phys_array@Vplane_and_points@phys_hull_builder@@@@M@Z
 class phys_bool phys_hull_tester::is_valid_planar_hull(class phys_array<class phys_vec4> &p0, class phys_geom_hull &p1,
     class phys_array<class phys_vec4> &p2, class phys_array<class phys_vec4> &p3,
     class phys_array<class phys_hull_builder::plane_and_points> &p4, float p5)
@@ -113,7 +113,7 @@ class phys_bool phys_hull_tester::is_valid_planar_hull(class phys_array<class ph
     return result;
 }
 
-// @address 0x6b53a0 ?is_valid_nonplanar_hull@phys_hull_tester@@SA?AVphys_bool@@AAV?$phys_array@Vphys_vec4@@@@AAVphys_geom_hull@@00AAV?$phys_array@Vplane_and_points@phys_hull_builder@@@@M@Z
+// @address 0x6cb660 ?is_valid_nonplanar_hull@phys_hull_tester@@SA?AVphys_bool@@AAV?$phys_array@Vphys_vec4@@@@AAVphys_geom_hull@@00AAV?$phys_array@Vplane_and_points@phys_hull_builder@@@@M@Z
 phys_bool phys_hull_tester::is_valid_nonplanar_hull(phys_array<phys_vec4> &initial_verts, phys_geom_hull &geom_hull, phys_array<phys_vec4> &used_vertices,
     phys_array<phys_vec4> &hull_plane_equations, phys_array<phys_hull_builder::plane_and_points> &tangent_planes, float coplanar_eps)
 {
@@ -150,7 +150,7 @@ phys_bool phys_hull_tester::is_valid_nonplanar_hull(phys_array<phys_vec4> &initi
     return result;
 }
 
-// @address 0x6b5648 ?is_valid_hull@phys_hull_tester@@SA?AVphys_bool@@ABUphys_hull_tolerances@@PBVphys_vec4@@HAAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6cb908 ?is_valid_hull@phys_hull_tester@@SA?AVphys_bool@@ABUphys_hull_tolerances@@PBVphys_vec4@@HAAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@@Z
 phys_bool phys_hull_tester::is_valid_hull(const phys_hull_tolerances &hull_tolerances, const phys_vec4 *initial_verts,
     int initial_vertex_count, phys_geom_hull &geom_hull, phys_array<phys_vec4> &used_vertices)
 {

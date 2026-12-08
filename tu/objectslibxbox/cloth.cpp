@@ -51,13 +51,13 @@
 #include "math/random_math_range.h"
 #include "game/game_time_access.h"
 #include "effects/decal_types.h"
-// @address 0xa94d0 ?object_get_location@@YAPAUs_location@@JPAU1@@Z
-// @address 0x1ec288 ?data_dispose@@YAXPAUs_data_array@@@Z
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x3684d0 ?cloth_get_is_transparent@@YA_NJ@Z
-// @address 0x335a70 ?widget_delete_type_datum@@YAXJJ_N@Z
+// @address 0xb92b0 ?object_get_location@@YAPAUs_location@@JPAU1@@Z
+// @address 0x1fc750 ?data_dispose@@YAXPAUs_data_array@@@Z
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x37e3b8 ?cloth_get_is_transparent@@YA_NJ@Z
+// @address 0x34b940 ?widget_delete_type_datum@@YAXJJ_N@Z
 
 struct s_cloth_sim_vertex { real_point3d position; real_point3d previous_position; unsigned long normal; };
 struct s_cloth_attachment {
@@ -104,35 +104,35 @@ struct s_cloth_data_publisher
 
 enum { k_maximum_cloth_attachments = 6 };
 
-// @address 0x358518 ?cloth_dispose_from_old_map@@YAXXZ
+// @address 0x36e3f0 ?cloth_dispose_from_old_map@@YAXXZ
 void cloth_dispose_from_old_map()
 {
     g_device_groups_data->valid = false;
 }
 
-// @address 0x11df740 g_cloth_data
+// @address 0x1201f40 g_cloth_data
 extern "C" {
 __declspec(thread) s_data_array *g_cloth_data;
 }
 
-// @address 0x368220 ?cloth_initialize@@YAXXZ
+// @address 0x37e108 ?cloth_initialize@@YAXXZ
 void cloth_initialize(void)
 {
     g_cloth_data = (s_data_array *)data_new("cloth", 8, sizeof(s_cloth_datum), 0, (c_allocation_base *)&g_cloth_data_allocator);
 }
 
-// @address 0x368268 ?cloth_initialize_for_new_map@@YAXXZ
+// @address 0x37e150 ?cloth_initialize_for_new_map@@YAXXZ
 void cloth_initialize_for_new_map()
 {
     data_make_valid((s_data_array *)g_cloth_data);
 }
-// @address 0x368280 ?cloth_invalidate_all@@YAXXZ
+// @address 0x37e168 ?cloth_invalidate_all@@YAXXZ
 void cloth_invalidate_all()
 {
     g_cloth_data->valid = false;
 }
 
-// @address 0x368298 ?cloth_dispose@@YAXXZ
+// @address 0x37e180 ?cloth_dispose@@YAXXZ
 void cloth_dispose()
 {
     if (g_cloth_data != 0)
@@ -143,14 +143,14 @@ void cloth_dispose()
 }
 
 
-// @address 0x3aa90 k_real_math_origin3d
+// @address 0x3b08c k_real_math_origin3d
 
-// @address 0x5bec98 ?cloth_render_debug@@YAXJJ@Z
+// @address 0x233de8 ?cloth_render_debug@@YAXJJ@Z
 void cloth_render_debug(long object_index, long cloth_index)
 {
 }
 
-// @address 0x3682e8 ?cloth_render_opaque@@YAXJJ@Z
+// @address 0x37e1d0 ?cloth_render_opaque@@YAXJJ@Z
 void cloth_render_opaque(long cloth_index, long p1)
 {
     s_cloth_datum *cloth = datum_get<s_cloth_datum>(g_cloth_data, cloth_index);
@@ -195,13 +195,13 @@ bool cloth_get_is_transparent(long cloth_index)
     return result;
 }
 
-// @address 0x368540 ?cloth_render_transparent@@YAXPBXJ@Z
+// @address 0x37e428 ?cloth_render_transparent@@YAXPBXJ@Z
 void cloth_render_transparent(const void *user_data, long cloth_index)
 {
     cloth_render_opaque(cloth_index, 5);
 }
 
-// @address 0x368550 ?cloth_get_sorting_position@@YAXJPATreal_point3d@@PAUs_location@@PAJ@Z
+// @address 0x37e438 ?cloth_get_sorting_position@@YAXJPATreal_point3d@@PAUs_location@@PAJ@Z
 void cloth_get_sorting_position(long cloth_index, real_point3d *position, s_location *location, long *object_index)
 {
     s_cloth_datum *cloth = datum_get<s_cloth_datum>(g_cloth_data, cloth_index);
@@ -211,7 +211,7 @@ void cloth_get_sorting_position(long cloth_index, real_point3d *position, s_loca
 }
 
 static __forceinline bool cloth_object_flag_test(unsigned long flags, long bit) { return (flags & (1 << bit)) != 0; }
-// @address 0x368838 ?cloth_check_for_delete@@YAXJ@Z
+// @address 0x37e720 ?cloth_check_for_delete@@YAXJ@Z
 void cloth_check_for_delete(long cloth_index)
 {
     long object_index = datum_get<s_cloth_datum>(g_cloth_data, cloth_index)->object_index;
@@ -273,7 +273,7 @@ static __forceinline float cloth_normalize(real_point3d *v)
     }
     return length;
 }
-// @address 0x368bf8 ?cloth_calculate_normals@@YAXJ@Z
+// @address 0x37eae0 ?cloth_calculate_normals@@YAXJ@Z
 void cloth_calculate_normals(long cloth_index)
 {
     s_cloth_datum *cloth = datum_get<s_cloth_datum>(g_cloth_data, cloth_index);
@@ -295,7 +295,7 @@ void cloth_calculate_normals(long cloth_index)
         cloth_vector_from_points(p0, p2, &b);
         cloth_cross_product(&a, &b, &normal);
         cloth_normalize(&normal);
-        // match: 0x368bf8: dead normal.x scales hold the accumulate-loop fadds emission.
+        // match: 0x37eae0: dead normal.x scales hold the accumulate-loop fadds emission.
         float d1 = normal.x * (float)1;
         float d2 = normal.x * (float)2;
         float d3 = normal.x * (float)3;
@@ -316,24 +316,24 @@ void cloth_calculate_normals(long cloth_index)
     }
 }
 
-// @address 0x358398 ?device_groups_data_set_new_base_address@@YAXPAX@Z
+// @address 0x36e270 ?device_groups_data_set_new_base_address@@YAXPAX@Z
 void device_groups_data_set_new_base_address(void *object)
 {
     data_set_new_base_address(&g_device_groups_data, (s_data_array *)object);
 }
-// @address 0x368208 ?cloth_delete@@YAXJ@Z
+// @address 0x37e0f0 ?cloth_delete@@YAXJ@Z
 void cloth_delete(long cloth_index)
 {
     datum_delete(g_cloth_data, cloth_index);
 }
 
-// @address 0x3680f0 ?__tls_set_g_cloth_data_allocator@@YAXPAX@Z
+// @address 0x37dfd8 ?__tls_set_g_cloth_data_allocator@@YAXPAX@Z
 void __tls_set_g_cloth_data_allocator(void *address)
 {
     data_set_new_base_address((s_data_array **)&g_cloth_data, (s_data_array *)address);
 }
 
-// @address 0x36a0b8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cloth_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x37ffa0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cloth_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0),
@@ -345,7 +345,7 @@ void *t_restricted_allocation_manager<3,
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x36a158 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cloth_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x380040 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cloth_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0),
@@ -369,7 +369,7 @@ static __forceinline float cloth_distance(const real_point3d *a, const real_poin
     vector_from_points3d(b, a, &delta);
     return sqrtf(delta.i * delta.i + delta.j * delta.j + delta.k * delta.k);
 }
-// @address 0x3685a0 cloth_is_update_due
+// @address 0x37e488 cloth_is_update_due
 extern "C" bool cloth_is_update_due(long index)
 {
     long cloth_index = datum_index_to_absolute_index(index);
@@ -415,12 +415,12 @@ extern "C" bool cloth_is_update_due(long index)
     return result;
 }
 
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float cloth_collision_zero = 0.0f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float cloth_collision_epsilon = 0.0001f;
 static __forceinline float cloth_collision_minimum_distance_squared() { return cloth_collision_epsilon; }
-// @address 0x369298 ?cloth_collide@@YAXJ@Z
+// @address 0x37f180 ?cloth_collide@@YAXJ@Z
 void cloth_collide(long cloth_index)
 {
     s_cloth_datum *cloth = datum_get<s_cloth_datum>(g_cloth_data, cloth_index);
@@ -487,10 +487,10 @@ static __forceinline void cloth_enforce_attach_vertex(s_cloth_datum *cloth, long
 {
     cloth->attached_vertices.m_storage[vertex_index >> 5] |= 1 << (vertex_index & 31);
 }
-// @address 0x369468 ?cloth_enforce_attachments@@YAXJ@Z
+// @address 0x37f350 ?cloth_enforce_attachments@@YAXJ@Z
 void __cdecl cloth_enforce_attachments(long cloth_index)
 {
-    // match: 0x369468: 45 dead locals keep the attachment-edge add as add r11,r11,r8; 44 or fewer emit add r11,r8,r11.
+    // match: 0x37f350: 45 dead locals keep the attachment-edge add as add r11,r11,r8; 44 or fewer emit add r11,r8,r11.
     long il_slot_00 = cloth_index;
     long il_slot_01 = cloth_index;
     long il_slot_02 = cloth_index;
@@ -594,7 +594,7 @@ void __cdecl cloth_enforce_attachments(long cloth_index)
 
 
 
-// @address 0x369fc0 ?cloth_reset_flag_to_default_positions@@YAXJ@Z
+// @address 0x37fea8 ?cloth_reset_flag_to_default_positions@@YAXJ@Z
 void __cdecl cloth_reset_flag_to_default_positions(long cloth_index)
 {
     s_cloth_datum *cloth = datum_get<s_cloth_datum>(g_cloth_data, cloth_index);
@@ -610,7 +610,7 @@ void __cdecl cloth_reset_flag_to_default_positions(long cloth_index)
     cloth_enforce_attachments(cloth_index);
 }
 
-// @address 0x368108 ?cloth_new@@YAJJJPAUreal_matrix4x3@@@Z
+// @address 0x37dff0 ?cloth_new@@YAJJJPAUreal_matrix4x3@@@Z
 long __cdecl cloth_new(long tag_index, long object_index, real_matrix4x3 *)
 {
     long cloth_index = -1;
@@ -661,7 +661,7 @@ static __forceinline real_vector3d *cross_product3d_indexed(const real_vector3d 
     result->k = k;
     return result;
 }
-// @address 0x3697d8 ?real_vector3d_exclude_from_pole_by_angle@@YA_NPBTreal_vector3d@@MPAT1@@Z
+// @address 0x37f6c0 ?real_vector3d_exclude_from_pole_by_angle@@YA_NPBTreal_vector3d@@MPAT1@@Z
 bool real_vector3d_exclude_from_pole_by_angle(const real_vector3d *pole, float angle, real_vector3d *vector)
 {
     bool result = false;
@@ -689,13 +689,13 @@ bool real_vector3d_exclude_from_pole_by_angle(const real_vector3d *pole, float a
     return result;
 }
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float cloth_relax_half = 0.5f;
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float cloth_relax_two = 2.0f;
-// @rdata 0x82024264
+// @rdata 0x820242c0
 static const float cloth_relax_five = 5.0f;
-// @address 0x368e98 ?cloth_constrain_positions_relaxation@@YAXJ@Z
+// @address 0x37ed80 ?cloth_constrain_positions_relaxation@@YAXJ@Z
 void cloth_constrain_positions_relaxation(long cloth_index)
 {
     s_cloth_datum *cloth = datum_get<s_cloth_datum>(g_cloth_data, cloth_index);
@@ -803,7 +803,7 @@ void cloth_constrain_positions_relaxation(long cloth_index)
         } while (iteration < iteration_count);
     }
 }
-// @address 0x126ce0 ?cloth_update@@YAXM@Z
+// @address 0x136bc8 ?cloth_update@@YAXM@Z
 void cloth_update(float dt)
 {
     long cloth_index = data_next_index((s_data_array *)g_cloth_data, -1);
@@ -829,7 +829,7 @@ void cloth_update(float dt)
     }
 }
 
-// @address 0x368900 ?cloth_setup_attachments@@YA_NJ@Z
+// @address 0x37e7e8 ?cloth_setup_attachments@@YA_NJ@Z
 bool cloth_setup_attachments(long cloth_index)
 {
     s_cloth_datum *cloth = datum_get<s_cloth_datum>(g_cloth_data, cloth_index);
@@ -883,24 +883,24 @@ bool cloth_setup_attachments(long cloth_index)
     return cloth->attachment_count > 0;
 }
 extern "C" {
-// @address 0x11db068 g_cloth_wind_direction_guard
+// @address 0x11fd800 g_cloth_wind_direction_guard
 unsigned long g_cloth_wind_direction_guard;
-// @address 0x11db05c g_cloth_wind_direction
+// @address 0x11fd7f4 g_cloth_wind_direction
 real_vector3d g_cloth_wind_direction;
-// @address 0x119a470 g_cloth_wind_time
+// @address 0x11bcc08 g_cloth_wind_time
 float g_cloth_wind_time;
-// @address 0x119a474 g_cloth_wind_direction_valid
+// @address 0x11bcc0c g_cloth_wind_direction_valid
 bool g_cloth_wind_direction_valid;
-// @address 0x119a47c g_cloth_wind_last_gust_frame
+// @address 0x11bcc14 g_cloth_wind_last_gust_frame
 long g_cloth_wind_last_gust_frame;
-// @address 0x119a478 g_cloth_wind_oscillation
+// @address 0x11bcc10 g_cloth_wind_oscillation
 float g_cloth_wind_oscillation;
-// @address 0x7c882c g_cloth_wind_magnitude_bias
+// @address 0x7e98a4 g_cloth_wind_magnitude_bias
 float g_cloth_wind_magnitude_bias = 0.0075f;
 }
-// @rdata 0x820334a8
+// @rdata 0x82033aa4
 static const float cloth_wind_oscillation_step = 0.01f;
-// @address 0x369938 ?cloth_update_wind@@YAXPATreal_point3d@@PATreal_vector3d@@_N@Z
+// @address 0x37f820 ?cloth_update_wind@@YAXPATreal_point3d@@PATreal_vector3d@@_N@Z
 void cloth_update_wind(real_point3d *point, real_vector3d *vector, bool update)
 {
     if ((g_cloth_wind_direction_guard & 1) == 0) {
@@ -946,7 +946,7 @@ void cloth_update_wind(real_point3d *point, real_vector3d *vector, bool update)
     scale_vector3d(&g_cloth_wind_direction, scale, vector);
 }
 
-// @address 0x369cc0 ?cloth_update_positions_verlet@@YAXJ@Z
+// @address 0x37fba8 ?cloth_update_positions_verlet@@YAXJ@Z
 void __cdecl cloth_update_positions_verlet(long cloth_index)
 {
     s_cloth_datum *cloth = datum_get<s_cloth_datum>(g_cloth_data, cloth_index);

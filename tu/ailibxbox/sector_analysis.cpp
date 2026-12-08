@@ -4,7 +4,7 @@
 #include "ai/firing_position_ref.h"
 #include "math/real_math.h"
 #include "math/matrix_math_types.h"
-// @address 0x56a6b8 ?firing_position_get_normal@@YA_NPAUfiring_position_definition@@PATreal_vector3d@@@Z
+// @address 0x5844b0 ?firing_position_get_normal@@YA_NPAUfiring_position_definition@@PATreal_vector3d@@@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -56,7 +56,7 @@ static __forceinline float sector_analysis_accumulate_product(const float &sum, 
 {
     return value * scale + sum;
 }
-// @address 0x56aa10 ?runtime_cornering_get_info@@YA_NPAUpathfinding_data@@JPBVc_ai_point3d@@PATreal_vector3d@@PATreal_point3d@@2PAD@Z
+// @address 0x584808 ?runtime_cornering_get_info@@YA_NPAUpathfinding_data@@JPBVc_ai_point3d@@PATreal_vector3d@@PATreal_point3d@@2PAD@Z
 bool runtime_cornering_get_info(pathfinding_data *data, long link_index, const c_ai_point3d *ai_point, real_vector3d *direction,
     real_point3d *point, real_vector3d *out_normal, char *out_corner)
 {
@@ -206,7 +206,7 @@ static __forceinline bool sector_analysis_root_entry_point(
     }
     return result;
 }
-// @rdata 0x820271bc
+// @rdata 0x82027624
 static const float sector_analysis_ray_length = 0.35f;
 static __forceinline bool sector_analysis_get_forward(firing_position_definition *position, real_vector3d *forward)
 {
@@ -226,7 +226,7 @@ static __forceinline bool sector_analysis_get_forward(firing_position_definition
     }
     return result;
 }
-// @address 0x56a748 ?runtime_manual_cornering_get_info@@YA_NJUfiring_position_ref@@PAVc_ai_point3d@@PATreal_vector3d@@PAD@Z
+// @address 0x584540 ?runtime_manual_cornering_get_info@@YA_NJUfiring_position_ref@@PAVc_ai_point3d@@PATreal_vector3d@@PAD@Z
 bool runtime_manual_cornering_get_info(long actor_index, firing_position_ref reference, c_ai_point3d *point, real_vector3d *direction, char *cornering_type)
 {
     bool result = false;
@@ -284,7 +284,7 @@ bool runtime_manual_cornering_get_info(long actor_index, firing_position_ref ref
     }
     return result;
 }
-// @address 0x56ad78 ?runtime_cornering_get_entry@@YA_NJPBVc_ai_point3d@@Vc_sector_ref@@0PBTreal_vector3d@@F_NPAV1@PAV2@@Z
+// @address 0x584b70 ?runtime_cornering_get_entry@@YA_NJPBVc_ai_point3d@@Vc_sector_ref@@0PBTreal_vector3d@@F_NPAV1@PAV2@@Z
 bool runtime_cornering_get_entry(long actor_index, const c_ai_point3d *search, c_sector_ref search_sector, const c_ai_point3d *marker,
     const real_vector3d *direction, short type, bool alternate, c_ai_point3d *out, c_sector_ref *out_sector)
 {

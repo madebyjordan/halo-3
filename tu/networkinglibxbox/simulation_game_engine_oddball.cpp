@@ -24,33 +24,33 @@ struct s_oddball_compare_state
     c_static_array<real_point3d, 5> ball_positions;
 };
 }
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x3adbd8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
-// @address 0x3ade48 ?simulation_compare_quantized_positions@@YA_NPBTreal_point3d@@0JPBTreal_rectangle3d@@@Z
-// @address 0x43bbe8 ?global_update_encode@c_simulation_game_engine_globals_definition@@SA_NKPAKPBUs_game_engine_state_data@@PAVc_bitstream@@J@Z
-// @address 0x446800 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
-// @address 0x446e88 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
-// @address 0x446ef8 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
-// @address 0x446f80 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x43be48 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x3c3fe8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
+// @address 0x3c4258 ?simulation_compare_quantized_positions@@YA_NPBTreal_point3d@@0JPBTreal_rectangle3d@@@Z
+// @address 0x4529c8 ?global_update_encode@c_simulation_game_engine_globals_definition@@SA_NKPAKPBUs_game_engine_state_data@@PAVc_bitstream@@J@Z
+// @address 0x45d3d8 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
+// @address 0x45da60 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
+// @address 0x45dad0 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
+// @address 0x45db58 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x452c28 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
 
-// @address 0x47828 ??_7c_simulation_oddball_engine_globals_definition@@6B@
-// @address 0x709ea8 ??__Eg_simulation_oddball_engine_globals_definition@@YAXXZ
-// @address 0x70c730 ??__Fg_simulation_oddball_engine_globals_definition@@YAXXZ
-// @address 0x7bb42c g_simulation_oddball_engine_globals_definition
+// @address 0x48030 ??_7c_simulation_oddball_engine_globals_definition@@6B@
+// @address 0x7200a8 ??__Eg_simulation_oddball_engine_globals_definition@@YAXXZ
+// @address 0x7229a0 ??__Fg_simulation_oddball_engine_globals_definition@@YAXXZ
+// @address 0x7dbe90 g_simulation_oddball_engine_globals_definition
 c_simulation_oddball_engine_globals_definition g_simulation_oddball_engine_globals_definition;
 
-// @address 0x428168 ?entity_type_name@c_simulation_oddball_engine_globals_definition@@UAAPBDXZ
+// @address 0x43eeb0 ?entity_type_name@c_simulation_oddball_engine_globals_definition@@UAAPBDXZ
 const char *c_simulation_oddball_engine_globals_definition::entity_type_name()
 {
     return "oddball-engine-globals";
 }
 
-// @address 0x428180 ?update_minimum_required_bits@c_simulation_oddball_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x43eed0 ?update_minimum_required_bits@c_simulation_oddball_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
 long c_simulation_oddball_engine_globals_definition::update_minimum_required_bits(const s_simulation_entity *entity, const s_entity_update_data *update_data)
 {
   int minimum_bits;
@@ -74,7 +74,7 @@ long c_simulation_oddball_engine_globals_definition::update_minimum_required_bit
 }
 
 
-// @address 0x428210 ?write_update_description_to_string@c_simulation_oddball_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x43ef60 ?write_update_description_to_string@c_simulation_oddball_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_oddball_engine_globals_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -96,7 +96,7 @@ void c_simulation_oddball_engine_globals_definition::write_update_description_to
 
 
 
-// @address 0x428298 ?entity_update_encode@c_simulation_oddball_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x43efe8 ?entity_update_encode@c_simulation_oddball_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_oddball_engine_globals_definition::entity_update_encode(bool initial_update, unsigned long update_mask,
     unsigned long *written_update_mask, long state_data_size, const void *state_data,
     const s_simulation_view_telemetry_data *telemetry, c_bitstream *packet, long maximum_bits, bool flag)
@@ -149,7 +149,7 @@ bool c_simulation_oddball_engine_globals_definition::entity_update_encode(bool i
 }
 
 
-// @address 0x428530 ?entity_update_decode@c_simulation_oddball_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x43f280 ?entity_update_decode@c_simulation_oddball_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_oddball_engine_globals_definition::entity_update_decode(bool, unsigned long *out_flags, long, void *state_data, c_bitstream *stream, bool)
 {
     s_oddball_engine_state_data *state = static_cast<s_oddball_engine_state_data *>(state_data);
@@ -200,31 +200,31 @@ bool c_simulation_oddball_engine_globals_definition::entity_update_decode(bool, 
     }
 }
 
-// @address 0x45fc28 ?entity_type@c_simulation_oddball_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x55abc8 ?entity_type@c_simulation_oddball_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_oddball_engine_globals_definition::entity_type()
 {
     return _simulation_entity_type_oddball_engine_globals;
 }
 
-// @address 0x45fc50 ?update_flag_count@c_simulation_oddball_engine_globals_definition@@UAAJXZ
+// @address 0x43eec8 ?update_flag_count@c_simulation_oddball_engine_globals_definition@@UAAJXZ
 long c_simulation_oddball_engine_globals_definition::update_flag_count()
 {
     return 10;
 }
 
-// @address 0x428178 ?state_data_size@c_simulation_oddball_engine_globals_definition@@UAAJXZ
+// @address 0x43eec0 ?state_data_size@c_simulation_oddball_engine_globals_definition@@UAAJXZ
 long c_simulation_oddball_engine_globals_definition::state_data_size()
 {
     return 152;
 }
 
-// @address 0x427368 ?initial_update_mask@c_simulation_oddball_engine_globals_definition@@UAAKXZ
+// @address 0x43e0b0 ?initial_update_mask@c_simulation_oddball_engine_globals_definition@@UAAKXZ
 unsigned long c_simulation_oddball_engine_globals_definition::initial_update_mask()
 {
     return 63;
 }
 
-// @address 0x428740 ?entity_state_lossy_compare@c_simulation_oddball_engine_globals_definition@@UAA_NPAX0J@Z
+// @address 0x43f490 ?entity_state_lossy_compare@c_simulation_oddball_engine_globals_definition@@UAA_NPAX0J@Z
 bool c_simulation_oddball_engine_globals_definition::entity_state_lossy_compare(void *first_data, void *second_data, long size)
 {
     s_oddball_compare_state *first = (s_oddball_compare_state *)first_data;

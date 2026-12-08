@@ -155,42 +155,42 @@ struct unit_dialogue_information_packet;
 struct ai_information_packet;
 struct actor_position_data;
 struct actor_datum;
-// @address 0x538748 ?behavior_decide_shoot_corpse@@YAFJFPAVc_behavior_state@@@Z
-// @address 0xae5e0 ?actor_executing_layer@@YAFJF@Z
-// @address 0xc8248 ?behavior_formation_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0xc84a0 ?behavior_stunned_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x52ac98 ?behavior_go_to_next@@YAFJPAVc_behavior_state@@0@Z
-// @address 0x52c2a8 ?charge_children_next@@YAFJPAVc_behavior_state@@0@Z
-// @address 0x52d500 ?behavior_melee_charge_deactivate@@YAXJPAVc_behavior_state@@@Z
-// @address 0x52ee38 ?behavior_huddle_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x52f2d8 ?behavior_huddle_flush_firing_points@@YAXJPAVc_behavior_state@@_N@Z
-// @address 0x5305b8 ?behavior_cover_peek_activate@@YA_NJPAVc_behavior_state@@@Z
-// @address 0x531e10 ?impulse_proximity_ambush_get_impulse@@YAFJPAVc_behavior_state@@@Z
-// @address 0x532d40 ?behavior_engage_sync_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x532e10 ?behavior_engage_sync_next@@YAFJPAVc_behavior_state@@0@Z
-// @address 0x5340c8 ?behavior_flee_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x535400 ?behavior_formation_next@@YAFJPAVc_behavior_state@@0@Z
-// @address 0x536da8 ?behavior_investigate_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x5397e8 ?postcombat_flush_structure_indices@@YAXJPAVc_behavior_state@@@Z
-// @address 0x539800 ?behavior_postpostcombat_activate@@YA_NJPAVc_behavior_state@@@Z
-// @address 0x53a2b8 ?behavior_presearch_deactivate@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
-// @address 0x53a6b8 ?impulse_nowhere_to_run_ambush_get_impulse@@YAFJPAVc_behavior_state@@@Z
-// @address 0x53b4f0 ?behavior_postsearch_control@@YAXJPAVc_behavior_state@@@Z
-// @address 0x53b518 pursuit_area_discarded
-// @address 0x53bcc0 ?behavior_pursuit_sync_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
-// @address 0x53bce8 ?behavior_pursuit_sync_flush_object@@YAXJPAVc_behavior_state@@J@Z
-// @address 0x53bd20 ?behavior_pursuit_sync_flush_structure_indices@@YAXJPAVc_behavior_state@@@Z
-// @address 0x53c398 ?behavior_self_preserve_time_left@@YAFJ@Z
-// @address 0x53d9b8 ?behavior_uncover_activate@@YA_NJPAVc_behavior_state@@@Z
-// @address 0x53fb18 ?behavior_pickup_player_activate@@YA_NJPAVc_behavior_state@@@Z
-// @address 0x540438 ?behavior_board_flush_prop@@YAXJPAVc_behavior_state@@J@Z
-// @address 0x541fd0 ?behavior_vehicle_flip_flush_structure_indices@@YAXJPAVc_behavior_state@@@Z
-// @address 0x542268 ?behavior_destroy_obstacle_control@@YAXJPAVc_behavior_state@@@Z
-// @address 0x5427c8 ?behavior_leap_on_cover_deactivate@@YAXJPAVc_behavior_state@@@Z
-// @address 0x542f90 ?behavior_emerge_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
-// @address 0x543da0 ?behavior_deploy_turret_flush_object@@YAXJPAVc_behavior_state@@J@Z
-// @address 0x5455d8 ?behavior_grapple_flush_prop@@YAXJPAVc_behavior_state@@J@Z
-// @address 0x548fc0 behavior_perimeter_activate
+// @address 0x5525b8 ?behavior_decide_shoot_corpse@@YAFJFPAVc_behavior_state@@@Z
+// @address 0xbe3c0 ?actor_executing_layer@@YAFJF@Z
+// @address 0xd8068 ?behavior_formation_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0xd82c0 ?behavior_stunned_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x544a78 ?behavior_go_to_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x5460d8 ?charge_children_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x547330 ?behavior_melee_charge_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x548c10 ?behavior_huddle_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x5490b0 ?behavior_huddle_flush_firing_points@@YAXJPAVc_behavior_state@@_N@Z
+// @address 0x54a390 ?behavior_cover_peek_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54bbe8 ?impulse_proximity_ambush_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x54cb10 ?behavior_engage_sync_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x54cbe0 ?behavior_engage_sync_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x54def0 ?behavior_flee_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x54f268 ?behavior_formation_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x550c10 ?behavior_investigate_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x553660 ?postcombat_flush_structure_indices@@YAXJPAVc_behavior_state@@@Z
+// @address 0x553678 ?behavior_postpostcombat_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x554130 ?behavior_presearch_deactivate@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x554530 ?impulse_nowhere_to_run_ambush_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x555370 ?behavior_postsearch_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x555398 pursuit_area_discarded
+// @address 0x555b40 ?behavior_pursuit_sync_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x555b68 ?behavior_pursuit_sync_flush_object@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x555ba0 ?behavior_pursuit_sync_flush_structure_indices@@YAXJPAVc_behavior_state@@@Z
+// @address 0x556218 ?behavior_self_preserve_time_left@@YAFJ@Z
+// @address 0x557870 ?behavior_uncover_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5599d0 ?behavior_pickup_player_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a2f0 ?behavior_board_flush_prop@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55be68 ?behavior_vehicle_flip_flush_structure_indices@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55c100 ?behavior_destroy_obstacle_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55c660 ?behavior_leap_on_cover_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55ce28 ?behavior_emerge_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x55fa90 ?behavior_deploy_turret_flush_object@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55f418 ?behavior_grapple_flush_prop@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x562e20 behavior_perimeter_activate
 #include "cseries/cseries.h"
 #include "cseries/crt_xdk.h"
 #include <ppcintrinsics.h>
@@ -423,7 +423,7 @@ namespace { struct surprise_state_data : public c_behavior_state {  long joint_i
 #include "objects/object_ai_properties.h"
 struct emerge_state_data : public c_joint_behavior_data { short timer; };
 #include "units/action_request.h"
-// match: 0x544770, 0x547450, 0x547058: preserve the original constructor boundary and frame layout.
+// match: 0x55e5b0, 0x5612a8, 0x560eb0: preserve the original constructor boundary and frame layout.
 struct zeroed_action_request : action_request
 {
     __forceinline zeroed_action_request() { memset(this, 0, sizeof(*this)); }
@@ -703,17 +703,17 @@ namespace {
 
 typedef char behavior_child_entry_size[(sizeof(void *) != 4 || (sizeof(child_entry) == 40)) ? 1 : -1];
 typedef char behavior_custom_child_entry_size[(sizeof(void *) != 4 || (sizeof(custom_child_entry) == 44)) ? 1 : -1];
-// @address 0x897e68 ?global_condition_flags@@3JA
+// @address 0x8b9e7c ?global_condition_flags@@3JA
 long global_condition_flags;
-// @address 0x897e70 ?g_precomputed_child_entries@@3PAPAUchild_entry@@A
+// @address 0x8b9ec8 ?g_precomputed_child_entries@@3PAPAUchild_entry@@A
 child_entry *g_precomputed_child_entries[5120];
-// @address 0x89ce70 ?g_precomputed_child_list_indices@@3PAY0BJ@Uprecomputed_child_list@@A
+// @address 0x8beec8 ?g_precomputed_child_list_indices@@3PAY0BJ@Uprecomputed_child_list@@A
 precomputed_child_list g_precomputed_child_list_indices[197][25];
-// @address 0x72dfb4 ?g_action_selection_nonce@@3JA
+// @address 0x74dfb4 ?g_action_selection_nonce@@3JA
 long g_action_selection_nonce = NONE;
-// @address 0x72dfb8 ?g_current_actions_nonce@@3JA
+// @address 0x74dfb8 ?g_current_actions_nonce@@3JA
 long g_current_actions_nonce = NONE;
-// @address 0x8c4956 g_current_firing_position_valid
+// @address 0x8e69b1 g_current_firing_position_valid
 struct s_activity_info;
 static __forceinline bool pursuit_discard_area(long object_index)
 {
@@ -869,7 +869,7 @@ static __forceinline void behavior_actor_path_clear(long actor_index)
 
 static __forceinline void behavior_actor_path_clear_reload(long actor_index)
 {
-    // match: 0x536800: volatile reload of actor_data (also inlined at 0x545e88)
+    // match: 0x550668: volatile reload of actor_data (also inlined at 0x545e88)
     actor_datum *actor = BEHAVIOR_DATUM_GET((*(s_data_array *volatile *)&actor_data), actor_datum, actor_index);
     actor->path.valid = false;
     actor->path.obstacle_object_index = NONE;
@@ -945,7 +945,7 @@ static __forceinline bool behavior_obey_layer_valid(actor_datum *actor, short la
 {
     return layer >= 0 && layer < 8 && layer <= actor->layer_count;
 }
-// @address 0xb6ee8 ?behavior_obey_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0xc6cd0 ?behavior_obey_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_obey_decide(long actor_index, short layer, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -987,7 +987,7 @@ short behavior_obey_decide(long actor_index, short layer, c_behavior_state *stat
     return result;
 }
 
-// @address 0xb7348 ?behavior_change@@YA_NJFFPAVc_behavior_state@@@Z
+// @address 0xc7130 ?behavior_change@@YA_NJFFPAVc_behavior_state@@@Z
 bool behavior_change(long actor_index, short layer, short behavior_index, c_behavior_state *new_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -1066,7 +1066,7 @@ short behavior_engage_next(long actor_index, c_behavior_state *state, c_behavior
         return -1;
 }
 
-// @address 0xbf960 ?behavior_guard_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0xcf788 ?behavior_guard_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_guard_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -1076,7 +1076,7 @@ short behavior_guard_next(long actor_index, c_behavior_state *state, c_behavior_
     return result;
 }
 
-// @address 0xbf9a8 behavior_update_crouch_from_weapon
+// @address 0xcf7d0 behavior_update_crouch_from_weapon
 extern "C" void behavior_update_crouch_from_weapon(long actor_index)
 {
     long weapon_index = actor_get_weapon(actor_index);
@@ -1089,7 +1089,7 @@ extern "C" void behavior_update_crouch_from_weapon(long actor_index)
     }
 }
 
-// @address 0xc2848 behavior_update_look_and_timer
+// @address 0xd2670 behavior_update_look_and_timer
 extern "C" void behavior_update_look_and_timer(long actor_index, c_behavior_state *state)
 {
     posture_state *posture = (posture_state *)state;
@@ -1122,7 +1122,7 @@ extern "C" void behavior_update_look_and_timer(long actor_index, c_behavior_stat
 }
 
 
-// @address 0xc31c8 ?berserk_wander_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xd2ff0 ?berserk_wander_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short berserk_wander_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = -1;
@@ -1179,8 +1179,8 @@ static __forceinline short difficulty_level_from_globals()
         difficulty = 1;
     return (short)difficulty;
 }
-// @address 0x11d200 actor_get_weapon_range
-// @address 0xc3a78 self_preservation_get_impulse
+// @address 0x12d0c8 actor_get_weapon_range
+// @address 0xd38a0 self_preservation_get_impulse
 extern "C" short self_preservation_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = -1;
@@ -1218,7 +1218,7 @@ extern "C" short self_preservation_get_impulse(long actor_index, c_behavior_stat
     }
     return result;
 }
-// @address 0xc3cb0 behavior_update_grenade_throw
+// @address 0xd3ad8 behavior_update_grenade_throw
 extern "C" short behavior_update_grenade_throw(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -1251,7 +1251,7 @@ extern "C" short behavior_update_grenade_throw(long actor_index, c_behavior_stat
     }
     return NONE;
 }
-// @address 0xc3ec0 actor_grenade_get_throw_delay
+// @address 0xd3ce8 actor_grenade_get_throw_delay
 extern "C" float actor_grenade_get_throw_delay(long actor_index)
 {
     character_grenade_properties *properties = actor_grenade_properties_get(actor_index);
@@ -1299,7 +1299,7 @@ short overheated_weapon_retreat_get_impulse(long actor_index, c_behavior_state *
         result = 82;
     return result;
 }
-// @address 0xca5d0 ?impulse_danger_retreat_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xda3f0 ?impulse_danger_retreat_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short impulse_danger_retreat_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = -1;
@@ -1345,7 +1345,7 @@ bool behavior_engage_activate(long actor_index, c_behavior_state *state)
     data->attacking = false;
     return true;
 }
-// @address 0xcb250 ?behavior_presearch_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0xdb070 ?behavior_presearch_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_presearch_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -1386,7 +1386,7 @@ short behavior_presearch_get_desire(long actor_index, const s_behavior_input *in
     return desire;
 }
 
-// @address 0xcb558 ?guard_get_guard_state@@YAFJ@Z
+// @address 0xdb378 ?guard_get_guard_state@@YAFJ@Z
 short guard_get_guard_state(long actor_index)
 {
     short result = 0;
@@ -1405,7 +1405,7 @@ short guard_get_guard_state(long actor_index)
     return result;
 }
 
-// @address 0xd14b0 ?behavior_engage_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x54cd10 ?behavior_engage_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_engage_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -1424,7 +1424,7 @@ static __forceinline void behavior_search_decide_fail_child(c_search_state_data 
     state->execution_state = 3;
 }
 
-// @address 0xd2668 ?behavior_search_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0xe2438 ?behavior_search_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_search_decide(long actor_index, short layer, c_behavior_state *parent_state)
 {
     short result = NONE;
@@ -1462,7 +1462,7 @@ short behavior_search_decide(long actor_index, short layer, c_behavior_state *pa
     return result;
 }
 
-// @address 0xd28b0 ?actor_search_allowed@@YA_NJ@Z
+// @address 0xe2680 ?actor_search_allowed@@YA_NJ@Z
 bool actor_search_allowed(long actor_index)
 {
     bool result = true;
@@ -1504,9 +1504,9 @@ short behavior_uncover_next(long actor_index, c_behavior_state *state, c_behavio
 namespace {
 
 }
-// @address 0x231a8 k_behavior_posture_type_names
-// @address 0x23238 k_posture_variant_indices
-// @address 0x239e0 k_behavior_posture_info
+// @address 0x23200 k_behavior_posture_type_names
+// @address 0x23290 k_posture_variant_indices
+// @address 0x23a38 k_behavior_posture_info
 #if !defined(_XBOX) || defined(__clang__)
 long k_behavior_posture_type_names[35] = {
     271, _string_id_patrol, 877, _string_id_crouch, 1196, 1197,
@@ -1616,8 +1616,8 @@ behavior_posture_info k_behavior_posture_info[60] = {
     { 59, 922, 0, -1, true, { 0, 0, 0, 0, 0 } },
 };
 #endif
-// @address 0x897e20 g_behavior_posture_variant_counts
-// @address 0x519258 behavior_posture_find
+// @address 0x8b9e80 g_behavior_posture_variant_counts
+// @address 0x533098 behavior_posture_find
 extern "C" posture_entry *behavior_posture_find(long character_index, short type, short variant)
 {
     posture_entry *result = NULL;
@@ -1805,7 +1805,7 @@ static custom_child_list g_guardian_behavior[] = {
     { NONE, 0, 0 },
 };
 
-// @address 0x72ca98 ?global_custom_behavior_list@@3PAPAUcustom_child_list@@A
+// @address 0x74ca98 ?global_custom_behavior_list@@3PAPAUcustom_child_list@@A
 custom_child_list *global_custom_behavior_list[25] = {
     elite_behavior, jackal_behavior, grunt_behavior, 0, 0,
     0, 0, marine_behavior, 0, g_combatform_behavior,
@@ -1848,7 +1848,7 @@ void behaviors_initialize()
         }
     }
 }
-// @address 0x52a618 ?behavior_decide_internal@@YAFJPAPAUchild_entry@@FFPAVc_behavior_state@@1FPAF2@Z
+// @address 0x5443f8 ?behavior_decide_internal@@YAFJPAPAUchild_entry@@FFPAVc_behavior_state@@1FPAF2@Z
 short behavior_decide_internal(long actor_index, child_entry **children, short first_child, short last_child, c_behavior_state *state,
     c_behavior_state *child_state, short running_behavior, short *best_desire, short *best_child)
 {
@@ -1895,7 +1895,7 @@ static __forceinline child_entry **behavior_child_list_get(long actor_index, sho
 }
 
 
-// @address 0xb67e0 ?behavior_decide_prioritized@@YAFJFPAVc_behavior_state@@@Z
+// @address 0xc65c8 ?behavior_decide_prioritized@@YAFJFPAVc_behavior_state@@@Z
 short behavior_decide_prioritized(long actor_index, short layer, c_behavior_state *parent_state)
 {
     short result = NONE;
@@ -1922,7 +1922,7 @@ short behavior_decide_prioritized(long actor_index, short layer, c_behavior_stat
     return result;
 }
 
-// @address 0x52a740 ?behavior_decide_sequential@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x544520 ?behavior_decide_sequential@@YAFJFPAVc_behavior_state@@@Z
 short behavior_decide_sequential(long actor_index, short layer, c_behavior_state *parent_state)
 {
     short result = NONE;
@@ -1950,7 +1950,7 @@ short behavior_decide_sequential(long actor_index, short layer, c_behavior_state
     return result;
 }
 
-// @address 0xd2aa8 ?behavior_decide_sequential_looping@@YAFJFPAVc_behavior_state@@@Z
+// @address 0xe2878 ?behavior_decide_sequential_looping@@YAFJFPAVc_behavior_state@@@Z
 short behavior_decide_sequential_looping(long actor_index, short layer, c_behavior_state *parent_state)
 {
     short result = NONE;
@@ -1981,7 +1981,7 @@ short behavior_decide_sequential_looping(long actor_index, short layer, c_behavi
 }
 
 
-// @address 0xcac88 ?behavior_self_preservation_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0xdaaa8 ?behavior_self_preservation_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_self_preservation_decide(long actor_index, short layer, c_behavior_state *parent_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -2001,7 +2001,7 @@ short behavior_self_preservation_decide(long actor_index, short layer, c_behavio
     return result;
 }
 
-// @address 0x52ab28 ?actor_behavior_state_allocate@@YAPAVc_behavior_state@@PAUactor_datum@@F@Z
+// @address 0x544908 ?actor_behavior_state_allocate@@YAPAVc_behavior_state@@PAUactor_datum@@F@Z
 c_behavior_state *actor_behavior_state_allocate(actor_datum *actor, short layer)
 {
     if (layer == 0) {
@@ -2015,14 +2015,14 @@ c_behavior_state *actor_behavior_state_allocate(actor_datum *actor, short layer)
     return actor_behavior_state_get(actor, layer);
 }
 
-// @address 0x52ac08 ?setup_go_to_behavior@@YAXPAVc_behavior_state@@PBUs_behavior_arguments@@@Z
+// @address 0x5449e8 ?setup_go_to_behavior@@YAXPAVc_behavior_state@@PBUs_behavior_arguments@@@Z
 void setup_go_to_behavior(c_behavior_state *state, const s_behavior_arguments *arguments)
 {
     go_to_state_data *data = (go_to_state_data *)state;
     data->distance = arguments->distance;
 }
 
-// @address 0x52ac18 ?behavior_go_to_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5449f8 ?behavior_go_to_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_go_to_activate(long actor_index, c_behavior_state *state)
 {
     behavior_actor_path_clear(actor_index);
@@ -2037,7 +2037,7 @@ short behavior_go_to_next(long handle, c_behavior_state *state, c_behavior_state
     return result;
 }
 
-// @address 0x52aea8 ?behavior_ambush_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x544ce8 ?behavior_ambush_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_ambush_decide(long actor_index, short layer, c_behavior_state *state)
 {
     short result = behavior_decide_prioritized(actor_index, layer, state);
@@ -2046,7 +2046,7 @@ short behavior_ambush_decide(long actor_index, short layer, c_behavior_state *st
     return result;
 }
 
-// @address 0x52b8a0 ?behavior_avoid_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5456e0 ?behavior_avoid_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_avoid_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -2057,7 +2057,7 @@ bool behavior_avoid_activate(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0x52b8f0 ?behavior_avoid_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x545730 ?behavior_avoid_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_avoid_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = NONE;
@@ -2077,7 +2077,7 @@ static __forceinline void behavior_actor_move_freeze(long actor_index, short tic
     if (actor->move_freeze_ticks < ticks)
         actor->move_freeze_ticks = ticks;
 }
-// @address 0x52b988 ?behavior_avoid_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5457c8 ?behavior_avoid_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_avoid_control(long actor_index, c_behavior_state *state)
 {
     avoid_state_data *data = (avoid_state_data *)state;
@@ -2103,7 +2103,7 @@ void behavior_avoid_control(long actor_index, c_behavior_state *state)
     actor->combat_jump_allowed = true;
 }
 
-// @address 0x52bb08 ?behavior_vehicle_avoid_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x545948 ?behavior_vehicle_avoid_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_vehicle_avoid_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -2130,7 +2130,7 @@ bool behavior_vehicle_avoid_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x52bc08 ?behavior_vehicle_avoid_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x545a38 ?behavior_vehicle_avoid_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_vehicle_avoid_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     vehicle_avoid_state *data = (vehicle_avoid_state *)state;
@@ -2162,7 +2162,7 @@ static __forceinline short target_prop_class_from_view(actor_datum *actor)
     }
     return 0;
 }
-// @address 0x52bcf8 ?behavior_vehicle_avoid_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x545b28 ?behavior_vehicle_avoid_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_vehicle_avoid_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -2227,7 +2227,7 @@ short charge_children_next(long charge_actor_index, c_behavior_state *state, c_b
 }
 
 /* Charge movement helper: the move, failed, and unreachable outputs are the charge state's movement flags. */
-// @address 0x52c398 ?charge_movement_helper@@YAXJPAUs_charge_movement_state@@MPA_N11@Z
+// @address 0x5461c8 ?charge_movement_helper@@YAXJPAUs_charge_movement_state@@MPA_N11@Z
 void charge_movement_helper(long actor_index, s_charge_movement_state *state, float speed, bool *move, bool *failed, bool *unreachable)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -2286,7 +2286,7 @@ static __forceinline bool behavior_game_options_bit2()
     unsigned long options = game_globals->options.game_mode == 1 ? game_globals->options.primary_skulls : 0;
     return (bool)((options >> 2) & 1);
 }
-// @address 0x52d530 ?behavior_melee_leaping_charge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x547360 ?behavior_melee_leaping_charge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_melee_leaping_charge_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -2315,7 +2315,7 @@ short behavior_melee_leaping_charge_get_desire(long actor_index, const s_behavio
     return result;
 }
 
-// @address 0x52e118 ?behavior_melee_leaping_charge_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x547f48 ?behavior_melee_leaping_charge_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_melee_leaping_charge_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -2343,14 +2343,14 @@ void behavior_melee_leaping_charge_control(long actor_index, c_behavior_state *s
     }
 }
 
-// @address 0x52e270 ?behavior_melee_leaping_charge_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5480a0 ?behavior_melee_leaping_charge_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_melee_leaping_charge_deactivate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
     actor->child_test_times[3] = game_time_globals->time;
 }
 
-// @address 0x52e2a0 ?behavior_alert_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x544c88 ?behavior_alert_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_alert_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -2360,7 +2360,7 @@ bool behavior_alert_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x52e560 ?kamikaze_detonate_grenades@@YAXPAVc_kamikaze_state_data@@@Z
+// @address 0x548338 ?kamikaze_detonate_grenades@@YAXPAVc_kamikaze_state_data@@@Z
 void kamikaze_detonate_grenades(c_kamikaze_state_data *state)
 {
     for (short grenade = 0; grenade < 2; grenade++) {
@@ -2375,7 +2375,7 @@ void kamikaze_detonate_grenades(c_kamikaze_state_data *state)
     }
 }
 
-// @address 0x52e760 ?behavior_kamikaze_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x548538 ?behavior_kamikaze_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_kamikaze_activate(long actor_index, c_behavior_state *state)
 {
     kamikaze_state_data *kamikaze = (kamikaze_state_data *)state;
@@ -2387,7 +2387,7 @@ bool behavior_kamikaze_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x52e7f0 ?behavior_kamikaze_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5485c8 ?behavior_kamikaze_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_kamikaze_deactivate(long actor_index, c_behavior_state *state)
 {
     c_kamikaze_state_data *data = (c_kamikaze_state_data *)state;
@@ -2404,7 +2404,7 @@ void behavior_kamikaze_deactivate(long actor_index, c_behavior_state *state)
         }
     }
 }
-// @address 0x52e898 ?behavior_kamikaze_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x548670 ?behavior_kamikaze_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_kamikaze_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -2418,7 +2418,7 @@ short behavior_kamikaze_next(long actor_index, c_behavior_state *state, c_behavi
 
 struct s_dialogue_object;
 
-// @address 0x52ec90 ?broken_flee_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x548a68 ?broken_flee_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short broken_flee_impulse_get_impulse(long actor_index, c_behavior_state *)
 {
     short result = NONE;
@@ -2445,7 +2445,7 @@ short broken_scatter_get_impulse(long actor_index, c_behavior_state *state)
     }
     return result;
 }
-// @address 0x52ed80 ?huddle_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x548b58 ?huddle_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short huddle_impulse_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = NONE;
@@ -2474,7 +2474,7 @@ short behavior_huddle_get_desire(long handle, const s_behavior_input *input, con
     return result;
 }
 
-// @address 0x52ee70 ?behavior_huddle_activate@@YAJJPAVc_behavior_state@@@Z
+// @address 0x548c48 ?behavior_huddle_activate@@YAJJPAVc_behavior_state@@@Z
 long behavior_huddle_activate(long actor_index, c_behavior_state *state)
 {
     c_joint_behavior_data *data = (c_joint_behavior_data *)state;
@@ -2530,14 +2530,14 @@ void behavior_huddle_flush_firing_points(long huddle_actor_index, c_behavior_sta
     joint->huddle.firing_position = FP_REF_NONE;
 }
 
-// @address 0x52f308 ?behavior_stow_weapon@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5490e0 ?behavior_stow_weapon@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_stow_weapon(long actor_index, c_behavior_state *)
 {
     ::actor_stow_weapon(actor_index, false, false);
     return true;
 }
 
-// @address 0x52f338 ?behavior_vehicle_ram_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x549110 ?behavior_vehicle_ram_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_vehicle_ram_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -2562,7 +2562,7 @@ short behavior_vehicle_ram_get_desire(long actor_index, const s_behavior_input *
     return desire;
 }
 
-// @address 0x52f450 ?behavior_vehicle_ram_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x549228 ?behavior_vehicle_ram_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_vehicle_ram_activate(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -2596,7 +2596,7 @@ bool behavior_vehicle_ram_activate(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0x52f690 ?behavior_vehicle_ram_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x549468 ?behavior_vehicle_ram_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_vehicle_ram_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -2621,7 +2621,7 @@ short behavior_vehicle_ram_next(long actor_index, c_behavior_state *state, c_beh
     return result;
 }
 
-// @address 0x52f9e0 ?vehicle_charge_angle_valid@@YA_NJPAUcharacter_vehicle_properties@@MJ_N@Z
+// @address 0x5497b8 ?vehicle_charge_angle_valid@@YA_NJPAUcharacter_vehicle_properties@@MJ_N@Z
 bool vehicle_charge_angle_valid(long actor_index, character_vehicle_properties *properties, float distance, long prop_ref_index, bool restarting)
 {
     bool valid = false;
@@ -2643,7 +2643,7 @@ bool vehicle_charge_angle_valid(long actor_index, character_vehicle_properties *
     return valid;
 }
 
-// @address 0x52fd48 behavior_vehicle_charge_activate
+// @address 0x549b20 behavior_vehicle_charge_activate
 extern "C" float behavior_vehicle_charge_activate(long actor_index)
 {
     character_weapon_properties *properties = actor_weapon_properties_get(actor_index);
@@ -2668,7 +2668,7 @@ extern "C" float behavior_vehicle_charge_activate(long actor_index)
     return range;
 }
 
-// @address 0x530010 behavior_vehicle_charge_activate_with_duration
+// @address 0x549de8 behavior_vehicle_charge_activate_with_duration
 bool behavior_vehicle_charge_activate_with_duration(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -2693,7 +2693,7 @@ bool behavior_vehicle_charge_activate_with_duration(long actor_index, c_behavior
     return result;
 }
 
-// @address 0x530508 ?behavior_vehicle_charge_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x54a2e0 ?behavior_vehicle_charge_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_vehicle_charge_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -2732,7 +2732,7 @@ static __forceinline long cover_peek_seconds_to_ticks_round(float seconds)
 }
 }
 
-// @address 0x5306b0 ?behavior_cover_peek_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x54a488 ?behavior_cover_peek_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_cover_peek_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -2763,7 +2763,7 @@ short behavior_cover_peek_next(long actor_index, c_behavior_state *state, c_beha
     return result;
 }
 
-// @address 0x5308e0 ?behavior_cover_peek_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x54a6b8 ?behavior_cover_peek_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_cover_peek_deactivate(long actor_index, c_behavior_state *state)
 {
     cover_peek_state *cover_peek = (cover_peek_state *)state;
@@ -2776,7 +2776,7 @@ void behavior_cover_peek_deactivate(long actor_index, c_behavior_state *state)
     }
 }
 
-// @address 0x530998 ?behavior_cover_peek_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54a770 ?behavior_cover_peek_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_cover_peek_perform(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -2815,7 +2815,7 @@ short behavior_cover_get_desire(long actor_index, const s_behavior_input *input,
     return desire;
 }
 
-// @address 0x5316a0 ?behavior_cover_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x54b478 ?behavior_cover_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_cover_deactivate(long actor_index, c_behavior_state *state)
 {
     c_cover_state_data *cover = (c_cover_state_data *)state;
@@ -2829,7 +2829,7 @@ void behavior_cover_deactivate(long actor_index, c_behavior_state *state)
             actor_dynamic_firing_set_support_object(actor_index, NONE);
     }
 }
-// @address 0x531780 ?behavior_vehicle_cover_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54b558 ?behavior_vehicle_cover_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_vehicle_cover_activate(long actor_index, c_behavior_state *state)
 {
     vehicle_cover_state_data *data = (vehicle_cover_state_data *)state;
@@ -2851,7 +2851,7 @@ static __forceinline bool behavior_vehicle_target_lost(long actor_index, long pr
     }
     return lost;
 }
-// @address 0x531798 ?behavior_vehicle_cover_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x54b570 ?behavior_vehicle_cover_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_vehicle_cover_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -1;
@@ -2930,7 +2930,7 @@ short behavior_coordinated_ambush_next(long actor_index, c_behavior_state *state
         result = -1;
     return result;
 }
-// @address 0x531ce8 ?behavior_vehicle_cover_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x54bac0 ?behavior_vehicle_cover_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_vehicle_cover_control(long actor_index, c_behavior_state *state)
 {
     vehicle_cover_state_data *vehicle_cover = (vehicle_cover_state_data *)state;
@@ -2954,7 +2954,7 @@ void behavior_vehicle_cover_control(long actor_index, c_behavior_state *state)
     }
 }
 
-// @address 0x532000 ?behavior_coordinated_ambush_activate@@YAJJPAVc_behavior_state@@@Z
+// @address 0x54bdd8 ?behavior_coordinated_ambush_activate@@YAJJPAVc_behavior_state@@@Z
 long behavior_coordinated_ambush_activate(long actor_index, c_behavior_state *state)
 {
     bool success = true;
@@ -2973,7 +2973,7 @@ long behavior_coordinated_ambush_activate(long actor_index, c_behavior_state *st
     return joint_index;
 }
 
-// @address 0x532098 ?behavior_coordinated_ambush_select_actors@@YAFJJPAVc_behavior_state@@@Z
+// @address 0x54be70 ?behavior_coordinated_ambush_select_actors@@YAFJJPAVc_behavior_state@@@Z
 short behavior_coordinated_ambush_select_actors(long actor_index, long joint_index, c_behavior_state *state)
 {
     short count = 0;
@@ -3021,14 +3021,14 @@ bool behavior_cower_activate(long actor_index, c_behavior_state *state)
         success = false;
     return success;
 }
-// @address 0x5327d8 ?behavior_cower_flush_structure_indices@@YAXJPAVc_behavior_state@@@Z
+// @address 0x54c5b0 ?behavior_cower_flush_structure_indices@@YAXJPAVc_behavior_state@@@Z
 void behavior_cower_flush_structure_indices(long actor_index, c_behavior_state *state)
 {
     cower_state *data = (cower_state *)state;
     data->structure_valid = false;
 }
 
-// @address 0x5327e8 ?impulse_anti_vehicle_grenade_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x54c5c0 ?impulse_anti_vehicle_grenade_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short impulse_anti_vehicle_grenade_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3112,7 +3112,7 @@ short behavior_engage_sync_next(long engage_sync_actor_index, c_behavior_state *
 }
 
 
-// @address 0x532e58 ?behavior_engage_sync_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54cc28 ?behavior_engage_sync_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_engage_sync_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3134,7 +3134,7 @@ void behavior_engage_sync_control(long actor_index, c_behavior_state *state)
         actor->look_direction.to_target();
     }
 }
-// @address 0x533278 ?behavior_fight_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x54d0a0 ?behavior_fight_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_fight_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3149,7 +3149,7 @@ short behavior_fight_get_desire(long actor_index, const s_behavior_input *input,
 }
 // END 0x533278
 
-// @address 0x533350 ?behavior_fight_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54d178 ?behavior_fight_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_fight_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3173,7 +3173,7 @@ static __forceinline void behavior_guard_setup(c_behavior_state *state, short mo
     if (fire)
         data->moving = true;
 }
-// @address 0x533408 ?behavior_fight_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x54d230 ?behavior_fight_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_fight_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -1;
@@ -3192,7 +3192,7 @@ short behavior_fight_next(long actor_index, c_behavior_state *state, c_behavior_
     return result;
 }
 
-// @address 0x533728 ?fight_reset_firing_position_timer@@YAXJPAVc_fight_state_data@@@Z
+// @address 0x54d550 ?fight_reset_firing_position_timer@@YAXJPAVc_fight_state_data@@@Z
 void fight_reset_firing_position_timer(long actor_index, c_fight_state_data *state)
 {
     character_engage_properties *properties = character_definition_engage_multi_properties_get(actor_index);
@@ -3221,7 +3221,7 @@ short behavior_flee_get_desire(long actor_index, const s_behavior_input *input, 
     return result;
 }
 
-// @address 0x534168 ?behavior_flee_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54df90 ?behavior_flee_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_flee_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3250,7 +3250,7 @@ static __forceinline void actor_relinquish_pathfinding_timeslice(long actor_inde
 {
     BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index)->uncovering = false;
 }
-// @address 0x534268 ?behavior_flee_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54e090 ?behavior_flee_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_flee_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -3303,7 +3303,7 @@ static __forceinline bool flee_control_unit_is_speaking(long unit_index)
     flee_control_unit *unit = (flee_control_unit *)object_get_and_verify_type(unit_index, 0);
     return unit->speech[unit->speech_index] > 0;
 }
-// @address 0x5344d0 ?behavior_flee_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x54e2f8 ?behavior_flee_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_flee_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3373,7 +3373,7 @@ short behavior_flee_next(long actor_index, c_behavior_state *state, c_behavior_s
     }
     return result;
 }
-// @address 0x5347b8 ?flee_at_flee_position@@YA_NJPAVc_flee_state_data@@@Z
+// @address 0x54e5e0 ?flee_at_flee_position@@YA_NJPAVc_flee_state_data@@@Z
 bool flee_at_flee_position(long actor_index, c_flee_state_data *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3405,8 +3405,8 @@ bool flee_at_flee_position(long actor_index, c_flee_state_data *state)
     return result;
 }
 
-// @address 0x22ba0 k_behavior_follow_ranges
-// @address 0x534d70 ?actor_get_desired_follow_range@@YAXJJPAM0@Z
+// @address 0x22bfc k_behavior_follow_ranges
+// @address 0x54ebd8 ?actor_get_desired_follow_range@@YAXJJPAM0@Z
 void actor_get_desired_follow_range(long actor_index, long leader_unit_index, float *minimum_range, float *maximum_range)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3425,7 +3425,7 @@ void actor_get_desired_follow_range(long actor_index, long leader_unit_index, fl
 }
 
 
-// @address 0x534e08 ?behavior_follow_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x54ec70 ?behavior_follow_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_follow_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short result = 0;
@@ -3478,7 +3478,7 @@ short behavior_follow_get_desire(long actor_index, const s_behavior_input *input
 }
 
 
-// @address 0x5350d0 ?behavior_follow_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x54ef38 ?behavior_follow_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_follow_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = NONE;
@@ -3515,7 +3515,7 @@ short behavior_formation_next(long a, c_behavior_state *state, c_behavior_state 
     return result;
 }
 
-// @address 0x535438 ?behavior_formation_activate@@YAJJPAVc_behavior_state@@@Z
+// @address 0x54f2a0 ?behavior_formation_activate@@YAJJPAVc_behavior_state@@@Z
 long behavior_formation_activate(long actor_index, c_behavior_state *state)
 {
     long joint_index = NONE;
@@ -3557,9 +3557,9 @@ long behavior_formation_activate(long actor_index, c_behavior_state *state)
     return joint_index;
 }
 
-// @address 0x535570 ?formation_get_position@@YA_NJFFPBTreal_point2d@@PBTreal_vector2d@@1PAT1@@Z
+// @address 0x54f3d8 ?formation_get_position@@YA_NJFFPBTreal_point2d@@PBTreal_vector2d@@1PAT1@@Z
 bool formation_get_position(long actor_index, short formation, short member_index, const real_point2d *origin, const real_vector2d *forward,
-    // match: 0x535570: pointer __restrict qualifier prevents alias reload
+    // match: 0x54f3d8: pointer __restrict qualifier prevents alias reload
     const real_vector2d *__restrict right, real_point2d *position)
 {
     bool result = true;
@@ -3591,7 +3591,7 @@ static __forceinline float formation_dot_product(const real_vector2d *a, const r
 
 
 
-// @address 0x535808 ?formation_member_get_state@@YAPAVc_behavior_state@@PAUjoint_state_datum@@F@Z
+// @address 0x54f670 ?formation_member_get_state@@YAPAVc_behavior_state@@PAUjoint_state_datum@@F@Z
 c_behavior_state *formation_member_get_state(joint_state_datum *joint_state, short member_index)
 {
     c_behavior_state *result = 0;
@@ -3607,7 +3607,7 @@ c_behavior_state *formation_member_get_state(joint_state_datum *joint_state, sho
     return result;
 }
 
-// @address 0x536310 ?formation_can_fire_on_target@@YA_NJFFPATreal_vector2d@@0@Z
+// @address 0x550178 ?formation_can_fire_on_target@@YA_NJFFPATreal_vector2d@@0@Z
 bool formation_can_fire_on_target(long actor_index, short member_index, short formation, real_vector2d *forward, real_vector2d *right)
 {
     bool result = false;
@@ -3643,7 +3643,7 @@ bool formation_can_fire_on_target(long actor_index, short member_index, short fo
     return result;
 }
 
-// @address 0x536450 ?behavior_formation_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x5502b8 ?behavior_formation_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 void behavior_formation_control(long actor_index, c_behavior_state *behavior_state, joint_state_datum *joint_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3711,7 +3711,7 @@ void behavior_formation_control(long actor_index, c_behavior_state *behavior_sta
 }
 
 
-// @address 0x536800 ?behavior_guard_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x550668 ?behavior_guard_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_guard_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3727,7 +3727,7 @@ bool behavior_guard_activate(long actor_index, c_behavior_state *state)
     data->lower_weapon = false;
     return true;
 }
-// @address 0x536908 ?behavior_guard_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x550770 ?behavior_guard_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_guard_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3784,7 +3784,7 @@ void behavior_guard_flush_firing_position_indices(long actor_index, c_behavior_s
         data->current_firing_position = FP_REF_NONE;
 }
 
-// @address 0x536b40 ?behavior_idle_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5509a8 ?behavior_idle_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_idle_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3809,7 +3809,7 @@ short behavior_investigate_get_desire(long actor_index, const s_behavior_input *
 }
 
 #define BEHAVIOR_SET_FLAG(flags, bit, value) ((value) ? ((flags) |= (1 << (bit))) : ((flags) &= ~(1 << (bit))))
-// @address 0x536e48 ?behavior_investigate_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x550cb0 ?behavior_investigate_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_investigate_activate(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -3847,7 +3847,7 @@ bool behavior_investigate_activate(long actor_index, c_behavior_state *state)
     return result;
 }
 
-// @address 0x537010 ?behavior_investigate_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x550e78 ?behavior_investigate_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_investigate_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -3870,7 +3870,7 @@ short behavior_investigate_next(long actor_index, c_behavior_state *state, c_beh
     return result;
 }
 
-// @address 0x537798 ?action_investigate_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x551608 ?action_investigate_control@@YAXJPAVc_behavior_state@@@Z
 void action_investigate_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3907,7 +3907,7 @@ void action_investigate_control(long actor_index, c_behavior_state *state)
     actor->combat_jump_allowed = true;
 }
 
-// @address 0x537940 ?behavior_investigate_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
+// @address 0x5517b0 ?behavior_investigate_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
 void behavior_investigate_clear_non_deterministic_behavior_state(c_behavior_state *state)
 {
     investigate_state_data *data = (investigate_state_data *)state;
@@ -3924,7 +3924,7 @@ bool behavior_obey_activate(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0x537968 ?behavior_obey_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5517d8 ?behavior_obey_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_obey_deactivate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -3968,7 +3968,7 @@ short behavior_patrol_get_desire(long actor_index, const s_behavior_input *input
         desire = 3;
     return desire;
 }
-// @address 0x537ec0 ?behavior_patrol_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x551d30 ?behavior_patrol_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_patrol_activate(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -3982,9 +3982,9 @@ bool behavior_patrol_activate(long actor_index, c_behavior_state *state)
             actor->path.result_value = 0;
             actor->path_result_time = 0;
             actor->path_result_count = 0;
-            // match: 0x537ec0: volatile store keeps obstacle_object_index (stw 0x764) ahead of the path_state store (sth 0x724)
+            // match: 0x551d30: volatile store keeps obstacle_object_index (stw 0x764) ahead of the path_state store (sth 0x724)
             *(volatile long *)&actor->path.obstacle_object_index = NONE;
-            // match: 0x537ec0: volatile store keeps path_state (sth 0x724) after the obstacle_object_index store (stw 0x764)
+            // match: 0x551d30: volatile store keeps path_state (sth 0x724) after the obstacle_object_index store (stw 0x764)
             *(volatile short *)&actor->path_state = 0;
             (&actor->destination_orders)->clear();
             data->point_set_index = actor->activity_parameter;
@@ -4001,7 +4001,7 @@ bool behavior_patrol_activate(long actor_index, c_behavior_state *state)
     }
     return result;
 }
-// @address 0x537fb0 ?ready_to_move@@YA_NJPAVc_patrol_state_data@@@Z
+// @address 0x551e20 ?ready_to_move@@YA_NJPAVc_patrol_state_data@@@Z
 bool ready_to_move(long actor_index, c_patrol_state_data *state)
 {
     bool ready = true;
@@ -4010,7 +4010,7 @@ bool ready_to_move(long actor_index, c_patrol_state_data *state)
     return ready && state->pending_count == 0;
 }
 
-// @address 0x5384d0 ?behavior_shoot_corpse_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x552340 ?behavior_shoot_corpse_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_shoot_corpse_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4027,7 +4027,7 @@ short behavior_shoot_corpse_get_desire(long actor_index, const s_behavior_input 
     return desire;
 }
 
-// @address 0x5386d8 ?behavior_shoot_corpse_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x552548 ?behavior_shoot_corpse_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_shoot_corpse_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     shoot_corpse_state_data *data = (shoot_corpse_state_data *)state;
@@ -4061,7 +4061,7 @@ static __forceinline prop_ref_datum *prop_ref_chain_iterator_next(prop_ref_chain
     }
     return result;
 }
-// @address 0x538948 ?behavior_check_friend_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x5527b8 ?behavior_check_friend_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_check_friend_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -4102,7 +4102,7 @@ short post_combat_behavior_next(long actor_index, c_behavior_state *state, c_beh
     }
     return result;
 }
-// @address 0x539020 ?postcombat_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x552e98 ?postcombat_decide@@YAFJFPAVc_behavior_state@@@Z
 short postcombat_decide(long actor_index, short layer, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4116,7 +4116,7 @@ short postcombat_decide(long actor_index, short layer, c_behavior_state *state)
     return result;
 }
 
-// @address 0x5390c0 ?behavior_postombat_approach_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x552f38 ?behavior_postombat_approach_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_postombat_approach_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -4127,7 +4127,7 @@ short behavior_postombat_approach_get_desire(long actor_index, const s_behavior_
 }
 
 
-// @address 0x539110 ?behavior_postombat_approach_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x552f88 ?behavior_postombat_approach_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_postombat_approach_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4139,7 +4139,7 @@ bool behavior_postombat_approach_activate(long actor_index, c_behavior_state *st
     return true;
 }
 
-// @address 0x5391a0 ?behavior_postombat_approach_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x553018 ?behavior_postombat_approach_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_postombat_approach_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -4210,7 +4210,7 @@ bool behavior_postpostcombat_activate(long postcombat_actor_index, c_behavior_st
     return true;
 }
 
-// @address 0x539698 ?behavior_postcombat_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x553510 ?behavior_postcombat_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_postcombat_decide(long actor_index, short layer, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4237,7 +4237,7 @@ short behavior_postcombat_decide(long actor_index, short layer, c_behavior_state
     return result;
 }
 
-// @address 0x539840 ?presearch_uncover_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5536b8 ?presearch_uncover_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short presearch_uncover_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = -1;
@@ -4252,7 +4252,7 @@ short presearch_uncover_get_impulse(long actor_index, c_behavior_state *state)
     return result;
 }
 
-// @address 0x5398e0 ?impulse_grenade_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x553758 ?impulse_grenade_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short impulse_grenade_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4283,7 +4283,7 @@ short impulse_grenade_get_impulse(long actor_index, c_behavior_state *state)
     return NONE;
 }
 
-// @address 0x539b20 ?behavior_presearch_activate@@YAJJPAVc_behavior_state@@@Z
+// @address 0x553998 ?behavior_presearch_activate@@YAJJPAVc_behavior_state@@@Z
 long behavior_presearch_activate(long actor_index, c_behavior_state *state)
 {
     bool success = false;
@@ -4345,7 +4345,7 @@ long behavior_presearch_activate(long actor_index, c_behavior_state *state)
     return joint_index;
 }
 
-// @address 0x539e68 ?behavior_presearch_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x553ce0 ?behavior_presearch_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_presearch_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     presearch_state *presearch = (presearch_state *)state;
@@ -4430,7 +4430,7 @@ void behavior_presearch_flush_prop(long actor_index, c_behavior_state *state, lo
             joint->presearch.target = NONE;
     }
 }
-// @address 0x53a3c8 ?surprise_retreat_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x554240 ?surprise_retreat_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short surprise_retreat_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = -1;
@@ -4490,7 +4490,7 @@ short behavior_retreat_next(long actor_index, c_behavior_state *state, c_behavio
     }
     return result;
 }
-// @address 0x53aa28 ?behavior_retreat_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5548a0 ?behavior_retreat_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_retreat_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4516,7 +4516,7 @@ void behavior_retreat_deactivate(long actor_index, c_behavior_state *state)
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
     actor->handle = NONE;
 }
-// @address 0x53ab00 ?behavior_retreat_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x554978 ?behavior_retreat_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_retreat_decide(long actor_index, short layer, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4526,7 +4526,7 @@ short behavior_retreat_decide(long actor_index, short layer, c_behavior_state *s
 }
 
 
-// @address 0x53ab30 ?coverme_investigate_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5549a8 ?coverme_investigate_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short coverme_investigate_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4585,7 +4585,7 @@ static __forceinline prop_ref_datum *sense_target_prop_ref_iterator_next(actor_p
     }
     return result;
 }
-// @address 0x53ade8 ?sense_target_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x554c68 ?sense_target_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short sense_target_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4625,7 +4625,7 @@ short sense_target_get_impulse(long actor_index, c_behavior_state *state)
     return NONE;
 }
 
-// @address 0x53b018 ?actor_request_search@@YAXJ@Z
+// @address 0x554e98 ?actor_request_search@@YAXJ@Z
 void actor_request_search(long actor_index)
 {
     long standing = ::actor_get_standing(actor_index);
@@ -4638,7 +4638,7 @@ void actor_request_search(long actor_index)
 
 
 
-// @address 0x53b0f8 ?behavior_search_sync_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x554f78 ?behavior_search_sync_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_search_sync_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -4650,7 +4650,7 @@ short behavior_search_sync_get_desire(long actor_index, const s_behavior_input *
 }
 
 
-// @address 0x53b150 ?behavior_search_sync_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x554fd0 ?behavior_search_sync_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_search_sync_next(long actor_index, c_behavior_state *state, c_behavior_state *other)
 {
     short result = -2;
@@ -4665,7 +4665,7 @@ short behavior_search_sync_next(long actor_index, c_behavior_state *state, c_beh
 }
 
 
-// @address 0x53b1a0 ?behavior_search_sync_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x555020 ?behavior_search_sync_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_search_sync_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4674,7 +4674,7 @@ void behavior_search_sync_control(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0x53b368 ?behavior_postsearch_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x5551e8 ?behavior_postsearch_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_postsearch_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -4685,7 +4685,7 @@ short behavior_postsearch_next(long actor_index, c_behavior_state *state, c_beha
     return result;
 }
 
-// @address 0x53a758 ?impulse_grenade_uncover_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5545d0 ?impulse_grenade_uncover_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short impulse_grenade_uncover_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4733,7 +4733,7 @@ void behavior_postsearch_control(long handle, c_behavior_state *state)
     actor_data->data[(handle & 0xffff) * 2700 + 0x659] = 1;
 }
 
-// @address 0x53b338 ?behavior_search_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5551b8 ?behavior_search_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_search_deactivate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4757,7 +4757,7 @@ extern "C" bool pursuit_area_discarded(unsigned short index, short first, short 
   return result;
 }
 
-// @address 0x53b588 ?behavior_pursuit_sync_activate@@YAJJPAVc_behavior_state@@@Z
+// @address 0x555408 ?behavior_pursuit_sync_activate@@YAJJPAVc_behavior_state@@@Z
 long behavior_pursuit_sync_activate(long actor_index, c_behavior_state *state)
 {
     bool success = false;
@@ -4868,7 +4868,7 @@ short behavior_pursuit_sync_next(long actor_index, c_behavior_state *state, c_be
     }
     return result;
 }
-// @address 0x53bb50 ?behavior_pursuit_sync_select_actors@@YAFJJPAVc_behavior_state@@@Z
+// @address 0x5559d0 ?behavior_pursuit_sync_select_actors@@YAFJJPAVc_behavior_state@@@Z
 short behavior_pursuit_sync_select_actors(long actor_index, long joint_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4930,7 +4930,7 @@ bool behavior_pursuit_activate(long actor_index, c_behavior_state *state)
         success = false;
     return success;
 }
-// @address 0x53c248 ?behavior_pursuit_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5560c8 ?behavior_pursuit_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_pursuit_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -4977,7 +4977,7 @@ short behavior_self_preserve_time_left(long datum_index)
   return result;
 }
 
-// @address 0xc3658 ?danger_cover_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xd3480 ?danger_cover_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short danger_cover_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = NONE;
@@ -5024,7 +5024,7 @@ short danger_cover_get_impulse(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0xc3950 ?scary_target_self_preservation_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xd3778 ?scary_target_self_preservation_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short scary_target_self_preservation_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = NONE;
@@ -5073,7 +5073,7 @@ short proximity_self_preserve_get_impulse(long actor_index, c_behavior_state *st
     }
     return result;
 }
-// @address 0x53c640 ?damage_vehicle_cover_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5564c0 ?damage_vehicle_cover_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short damage_vehicle_cover_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = -1;
@@ -5099,7 +5099,7 @@ short damage_vehicle_cover_get_impulse(long actor_index, c_behavior_state *state
     return result;
 }
 
-// @address 0x53c780 ?shield_depleted_cover_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x556600 ?shield_depleted_cover_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short shield_depleted_cover_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = NONE;
@@ -5142,7 +5142,7 @@ short player_endangered_cover_get_impulse(long actor_index, c_behavior_state *st
 }
 
 
-// @address 0x53cb68 ?behavior_self_preservation_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5569e8 ?behavior_self_preservation_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_self_preservation_activate(long actor_index, c_behavior_state *state)
 {
     bool activated = false;
@@ -5177,7 +5177,7 @@ bool behavior_stunned_activate(long actor_index, c_behavior_state *state)
     }
     return success;
 }
-// @address 0x53cd38 ?behavior_stunned_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x556bb8 ?behavior_stunned_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_stunned_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5201,7 +5201,7 @@ short behavior_stunned_next(long actor_index, c_behavior_state *state, c_behavio
         result = -1;
     return (short)result;
 }
-// @address 0x53cdf8 ?behavior_suppress_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x556c78 ?behavior_suppress_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_suppress_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5223,7 +5223,7 @@ static __forceinline float suppress_random_range(unsigned long *seed, float lowe
     random_seed_next(seed);
     return (upper - lower) * ((float)(*seed >> 16) * 1.5259022e-05f) + lower;
 }
-// @address 0x53cf00 ?behavior_suppress_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x556d80 ?behavior_suppress_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_suppress_activate(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -5256,7 +5256,7 @@ bool behavior_suppress_activate(long actor_index, c_behavior_state *state)
     }
     return result;
 }
-// @address 0x53d188 ?behavior_suppress_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x557008 ?behavior_suppress_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_suppress_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = NONE;
@@ -5293,7 +5293,7 @@ void behavior_surprise_control(long actor_index, c_behavior_state *state, joint_
     actor->crouch = true;
     actor->moving_crouch = true;
 }
-// @address 0x53d298 ?behavior_suppress_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x557118 ?behavior_suppress_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_suppress_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5332,7 +5332,7 @@ void behavior_suppress_control(long actor_index, c_behavior_state *state)
     }
 }
 
-// @address 0x53d8d0 ?behavior_uncover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x557788 ?behavior_uncover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_uncover_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5363,7 +5363,7 @@ bool behavior_uncover_activate(long actor_index, c_behavior_state *state)
     return result;
 }
 
-// @address 0x53da28 ?action_uncover_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5578e0 ?action_uncover_control@@YAXJPAVc_behavior_state@@@Z
 void action_uncover_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5409,7 +5409,7 @@ void action_uncover_control(long actor_index, c_behavior_state *state)
     data->a = true;
 }
 
-// @address 0x53de50 ?vehicle_turtle_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x557d08 ?vehicle_turtle_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short vehicle_turtle_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5442,8 +5442,8 @@ short vehicle_turtle_get_impulse(long actor_index, c_behavior_state *state)
     return NONE;
 }
 
-// @address 0x53e230 ?vehicle_entry_engage_get_impulse@@YAFJPAVc_behavior_state@@@Z
-// @address 0x53e690 ?behavior_enter_vehicle_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5580e8 ?vehicle_entry_engage_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x558548 ?behavior_enter_vehicle_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_enter_vehicle_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5465,7 +5465,7 @@ bool behavior_enter_vehicle_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x53e790 ?behavior_enter_vehicle_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x558648 ?behavior_enter_vehicle_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_enter_vehicle_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -5485,7 +5485,7 @@ static __forceinline bool behavior_actor_path_has_path(long actor_index)
 {
     return BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index)->path.valid;
 }
-// @address 0x53eba0 ?behavior_enter_vehicle_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x558a58 ?behavior_enter_vehicle_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_enter_vehicle_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5518,7 +5518,7 @@ void behavior_enter_vehicle_control(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0x53fa18 ?behavior_pickup_player_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x5598d0 ?behavior_pickup_player_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_pickup_player_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -5535,7 +5535,7 @@ short behavior_pickup_player_get_desire(long actor_index, const s_behavior_input
     }
     return desire;
 }
-// @address 0x53fb18 behavior_pickup_player_activate
+// @address 0x5599d0 behavior_pickup_player_activate
 bool behavior_pickup_player_activate(long actor_index, c_behavior_state *state)
 {
     bool did_activate = false;
@@ -5548,13 +5548,13 @@ bool behavior_pickup_player_activate(long actor_index, c_behavior_state *state)
     return did_activate;
 }
 
-// @address 0x53fe80 ?behavior_vehicle_pickup_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x559d38 ?behavior_vehicle_pickup_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_vehicle_pickup_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     return pickup_find_passenger(actor_index) == NONE ? 0 : 3;
 }
 
-// @address 0x53feb8 ?behavior_vehicle_pickup_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x559d70 ?behavior_vehicle_pickup_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_vehicle_pickup_activate(long actor_index, c_behavior_state *state)
 {
     vehicle_pickup_state_data *data = (vehicle_pickup_state_data *)state;
@@ -5569,7 +5569,7 @@ bool behavior_vehicle_pickup_activate(long actor_index, c_behavior_state *state)
     }
     return result;
 }
-// @address 0x53ff48 ?behavior_vehicle_pickup_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x559e00 ?behavior_vehicle_pickup_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_vehicle_pickup_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -5595,7 +5595,7 @@ short behavior_vehicle_pickup_next(long actor_index, c_behavior_state *state, c_
     return result;
 }
 
-// @address 0x5403f0 ?behavior_vehicle_pickup_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55a2a8 ?behavior_vehicle_pickup_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_vehicle_pickup_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5628,7 +5628,7 @@ bool behavior_vehicle_fight_activate(long actor_index, c_behavior_state *state)
     data->attacking = false;
     return true;
 }
-// @address 0x5407d0 ?behavior_vehicle_fight_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55a690 ?behavior_vehicle_fight_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_vehicle_fight_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5658,10 +5658,10 @@ void behavior_vehicle_fight_control(long actor_index, c_behavior_state *state)
             actor_unit_control_boost(actor_index, true);
     }
 }
-// @address 0xcba08 ?squad_area_iterator_new@@YA_NPAUsquad_area_iterator@@FFF_NW4e_pureform@@@Z
-// @address 0xcbdb0 ?squad_area_iterator_next@@YAFPAUsquad_area_iterator@@@Z
+// @address 0xdb828 ?squad_area_iterator_new@@YA_NPAUsquad_area_iterator@@FFF_NW4e_pureform@@@Z
+// @address 0xdbbd0 ?squad_area_iterator_next@@YAFPAUsquad_area_iterator@@@Z
 
-// @address 0x5409a8 ?behavior_wander_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55a868 ?behavior_wander_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_wander_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -5678,7 +5678,7 @@ short behavior_wander_get_desire(long actor_index, const s_behavior_input *input
     return desire;
 }
 
-// @address 0x540c98 ?behavior_wander_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55ab60 ?behavior_wander_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_wander_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5687,7 +5687,7 @@ void behavior_wander_control(long actor_index, c_behavior_state *state)
     actor->throttle_override_valid = true;
 }
 
-// @address 0x540cc8 ?behavior_wander_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55ab90 ?behavior_wander_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_wander_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -5698,7 +5698,7 @@ short behavior_wander_next(long actor_index, c_behavior_state *state, c_behavior
 }
 
 
-// @address 0x540d00 ?behavior_flight_wander_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55abd0 ?behavior_flight_wander_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_flight_wander_activate(long actor_index, c_behavior_state *state)
 {
     flight_wander_state *flight_wander = (flight_wander_state *)state;
@@ -5709,7 +5709,7 @@ bool behavior_flight_wander_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x540d80 ?behavior_flight_wander_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55ac50 ?behavior_flight_wander_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_flight_wander_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     flight_wander_state *flight_wander = (flight_wander_state *)state;
@@ -5749,7 +5749,7 @@ short behavior_ready_next(long actor_index, c_behavior_state *state, c_behavior_
         result = -1;
     return result;
 }
-// @address 0x541148 ?behavior_ready_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x55b018 ?behavior_ready_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_ready_decide(long actor_index, short layer, c_behavior_state *parent_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5761,7 +5761,7 @@ short behavior_ready_decide(long actor_index, short layer, c_behavior_state *par
     }
     return result;
 }
-// @address 0x541688 ?behavior_vehicle_flip_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55b558 ?behavior_vehicle_flip_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_vehicle_flip_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -5779,7 +5779,7 @@ static __forceinline short pickup_unit_get_all_seats(long unit_index, unit_seat_
     ::unit_get_all_seats_internal(unit_index, (unit_seat_source *)seats, (short *)(&count), maximum_count, false);
     return count;
 }
-// @address 0x5416e8 ?behavior_vehicle_flip_activate@@YAJJPAVc_behavior_state@@@Z
+// @address 0x55b5b8 ?behavior_vehicle_flip_activate@@YAJJPAVc_behavior_state@@@Z
 long behavior_vehicle_flip_activate(long actor_index, c_behavior_state *state)
 {
     bool success = false;
@@ -5821,7 +5821,7 @@ long behavior_vehicle_flip_activate(long actor_index, c_behavior_state *state)
     return joint_index;
 }
 
-// @address 0x541860 ?behavior_vehicle_flip_select_actors@@YAFJJPAVc_behavior_state@@@Z
+// @address 0x55b730 ?behavior_vehicle_flip_select_actors@@YAFJJPAVc_behavior_state@@@Z
 short behavior_vehicle_flip_select_actors(long actor_index, long joint_index, c_behavior_state *state)
 {
     short invited_count = 0;
@@ -5846,7 +5846,7 @@ short behavior_vehicle_flip_select_actors(long actor_index, long joint_index, c_
     return invited_count;
 }
 
-// @address 0x5419c0 ?behavior_vehicle_flip_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55b890 ?behavior_vehicle_flip_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_vehicle_flip_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     bool finished = false;
@@ -5866,7 +5866,7 @@ short behavior_vehicle_flip_next(long actor_index, c_behavior_state *state, c_be
     return result;
 }
 
-// @address 0x541e80 ?behavior_vehicle_flip_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x55bd50 ?behavior_vehicle_flip_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 void behavior_vehicle_flip_control(long actor_index, c_behavior_state *state, joint_state_datum *joint_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5897,7 +5897,7 @@ void behavior_vehicle_flip_deactivate(long actor_index, c_behavior_state *state,
 }
 
 
-// @address 0x541ff8 ?behavior_destroy_obstacle_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55be90 ?behavior_destroy_obstacle_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_destroy_obstacle_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -5910,7 +5910,7 @@ short behavior_destroy_obstacle_get_desire(long actor_index, const s_behavior_in
     return desire;
 }
 
-// @address 0x541f98 ?behavior_surprise_flush_object@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x557750 ?behavior_surprise_flush_object@@YAXJPAVc_behavior_state@@J@Z
 void behavior_surprise_flush_object(long actor_index, c_behavior_state *state, long object_index)
 {
     surprise_state_data *data = (surprise_state_data *)state;
@@ -5919,7 +5919,7 @@ void behavior_surprise_flush_object(long actor_index, c_behavior_state *state, l
         joint_state->flush_object_index = NONE;
 }
 
-// @address 0x541f98 ?behavior_vehicle_flip_flush_object@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x557750 ?behavior_vehicle_flip_flush_object@@YAXJPAVc_behavior_state@@J@Z
 void behavior_vehicle_flip_flush_object(long actor_index, c_behavior_state *state, long object_index)
 {
     c_vehicle_flip_data *data = static_cast<c_vehicle_flip_data *>(state);
@@ -5930,14 +5930,14 @@ void behavior_vehicle_flip_flush_object(long actor_index, c_behavior_state *stat
 
 void behavior_vehicle_flip_flush_structure_indices(long unused, c_behavior_state *state)
 {
-    // match: 0x541fd0: Keep the flags store before the two sector-clear stores.
+    // match: 0x55be68: Keep the flags store before the two sector-clear stores.
     volatile c_vehicle_flip_data *rec = (volatile c_vehicle_flip_data *)state;
     rec->flags = rec->flags & ~4;
     rec->sector.structure_bsp_index = -1;
     rec->sector.sector_index = 0xffff;
 }
 
-// @address 0x542068 ?behavior_destroy_obstacle_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55bf00 ?behavior_destroy_obstacle_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_destroy_obstacle_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -5969,7 +5969,7 @@ void behavior_destroy_obstacle_control(long actor_index, c_behavior_state *state
 
 
 
-// @address 0x5420c0 ?behavior_destroy_obstacle_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55bf58 ?behavior_destroy_obstacle_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_destroy_obstacle_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -1;
@@ -5979,7 +5979,7 @@ short behavior_destroy_obstacle_next(long actor_index, c_behavior_state *state, 
 }
 // END 0x5420c0
 
-// @address 0x542338 ?behavior_destroy_cover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55c1d0 ?behavior_destroy_cover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_destroy_cover_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -5996,7 +5996,7 @@ short behavior_destroy_cover_get_desire(long actor_index, const s_behavior_input
     return desire;
 }
 
-// @address 0x5423e0 ?behavior_destroy_cover_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55c278 ?behavior_destroy_cover_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_destroy_cover_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -1;
@@ -6016,7 +6016,7 @@ void behavior_leap_on_cover_flush_structure_indices(long actor_index, c_behavior
     leap_perform_state *data = (leap_perform_state *)state;
     data->object_index = NONE;
 }
-// @address 0x542bb8 ?emerge_wait_for_actor@@YA_NJJPAMPAF@Z
+// @address 0x55ca50 ?emerge_wait_for_actor@@YA_NJJPAMPAF@Z
 bool emerge_wait_for_actor(long actor_index, long other_actor_index, float *out_distance, short *out_time)
 {
     bool wait = false;
@@ -6036,7 +6036,7 @@ bool emerge_wait_for_actor(long actor_index, long other_actor_index, float *out_
     return wait;
 }
 
-// @address 0x542ca0 ?behavior_emerge_activate@@YAJJPAVc_behavior_state@@@Z
+// @address 0x55cb38 ?behavior_emerge_activate@@YAJJPAVc_behavior_state@@@Z
 long behavior_emerge_activate(long actor_index, c_behavior_state *state)
 {
     bool joined = false;
@@ -6067,7 +6067,7 @@ long behavior_emerge_activate(long actor_index, c_behavior_state *state)
 
 
 
-// @address 0x542d88 ?behavior_emerge_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55cc20 ?behavior_emerge_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_emerge_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     emerge_state_data *data = (emerge_state_data *)state;
@@ -6138,7 +6138,7 @@ void behavior_emerge_control(long actor_index, c_behavior_state *state, joint_st
     actor->direction_dirty = true;
 }
 
-// @address 0x5430b8 ?behavior_emerge_select_actors@@YAFJJPAVc_behavior_state@@@Z
+// @address 0x55cf50 ?behavior_emerge_select_actors@@YAFJJPAVc_behavior_state@@@Z
 short behavior_emerge_select_actors(long actor_index, long joint_index, c_behavior_state *state)
 {
     short count = 0;
@@ -6160,7 +6160,7 @@ short behavior_emerge_select_actors(long actor_index, long joint_index, c_behavi
     return count;
 }
 
-// @address 0x5431d0 ?behavior_perch_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55d068 ?behavior_perch_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_perch_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6189,14 +6189,14 @@ void behavior_perch_control(long actor_index, c_behavior_state *state)
         }
     }
 }
-// @address 0x543878 ?behavior_perch_flush_firing_position_indices@@YAXJPAVc_behavior_state@@_N@Z
+// @address 0x54eb98 ?behavior_perch_flush_firing_position_indices@@YAXJPAVc_behavior_state@@_N@Z
 void behavior_perch_flush_firing_position_indices(long actor_index, c_behavior_state *state, bool bsp_only)
 {
     perch_state *data = (perch_state *)state;
     if (!bsp_only || (data->position.block & 0x8000) && !fp_ref_equals(data->position, FP_REF_CURRENT))
         data->position = FP_REF_NONE;
 }
-// @address 0x5438b8 ?cover_friend_continue@@YA_NJJF@Z
+// @address 0x55d710 ?cover_friend_continue@@YA_NJJF@Z
 bool cover_friend_continue(long actor_index, long other_actor_index, short behavior)
 {
     bool result = false;
@@ -6213,7 +6213,7 @@ bool cover_friend_continue(long actor_index, long other_actor_index, short behav
     return result;
 }
 
-// @address 0x543980 ?behavior_coverfriend_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55d7d8 ?behavior_coverfriend_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_coverfriend_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -6224,7 +6224,7 @@ short behavior_coverfriend_get_desire(long actor_index, const s_behavior_input *
     return desire;
 }
 
-// @address 0x5439f8 ?behavior_coverfriend_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55d850 ?behavior_coverfriend_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_coverfriend_activate(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -6246,7 +6246,7 @@ bool behavior_coverfriend_activate(long actor_index, c_behavior_state *state)
     return result;
 }
 
-// @address 0x543ad8 ?behavior_coverfriend_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55d930 ?behavior_coverfriend_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_coverfriend_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -1;
@@ -6255,7 +6255,7 @@ short behavior_coverfriend_next(long actor_index, c_behavior_state *state, c_beh
         result = -2;
     return result;
 }
-// @address 0x543b20 ?behavior_coverfriend_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55d978 ?behavior_coverfriend_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_coverfriend_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6306,7 +6306,7 @@ void behavior_deploy_turret_flush_object(long self, c_behavior_state *state, lon
 }
 
 
-// @address 0x544420 ?behavior_board_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55e260 ?behavior_board_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_board_deactivate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6344,7 +6344,7 @@ static __forceinline float behavior_board_distance2d(const real_point3d *a, cons
     j = b->y - a->y;
     return sqrtf(i * i + j * j);
 }
-// @address 0x544770 ?behavior_board_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55e5b0 ?behavior_board_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_board_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -6457,7 +6457,7 @@ bool behavior_board_perform(long actor_index, c_behavior_state *state)
     }
     return result;
 }
-// @address 0x544c30 ?behavior_board_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55ea70 ?behavior_board_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_board_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6479,9 +6479,9 @@ void behavior_board_flush_object(long actor_index, c_behavior_state *state, long
         data->vehicle_index = NONE;
 }
 
-// @address 0xfcf30 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
+// @address 0x10cdf8 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
 
-// @address 0x544cd0 ?actor_can_grapple@@YA_NJ@Z
+// @address 0x55eb10 ?actor_can_grapple@@YA_NJ@Z
 bool actor_can_grapple(long actor_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6503,7 +6503,7 @@ static __forceinline float behavior_grapple_distance2d(const real_point3d *a, co
     float j = b->y - a->y;
     return sqrtf(i * i + j * j);
 }
-// @address 0x544d78 ?behavior_grapple_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55ebb8 ?behavior_grapple_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_grapple_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6527,7 +6527,7 @@ short behavior_grapple_get_desire(long actor_index, const s_behavior_input *inpu
     return result;
 }
 
-// @address 0x544f08 ?behavior_grapple_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55ed48 ?behavior_grapple_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_grapple_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6541,7 +6541,7 @@ bool behavior_grapple_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x544fa0 ?behavior_grapple_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55ede0 ?behavior_grapple_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_grapple_next(long actor_index, c_behavior_state *state, c_behavior_state *parent_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6578,7 +6578,7 @@ void behavior_grapple_flush_prop(long self, c_behavior_state *state, long handle
         holder->prop_index = -1;
 }
 
-// @address 0x53a460 ?leader_dead_retreat_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5542d8 ?leader_dead_retreat_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short leader_dead_retreat_get_impulse(long retreating_actor_index, c_behavior_state *state)
 {
     short result = 82;
@@ -6612,7 +6612,7 @@ short leader_dead_retreat_get_impulse(long retreating_actor_index, c_behavior_st
     return result;
 }
 
-// @address 0xcb4a8 ?behavior_search_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0xdb2c8 ?behavior_search_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_search_get_desire(long search_actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short result = 0;
@@ -6649,7 +6649,7 @@ static __forceinline bool behavior_is_allowed(long behavior, Behavior_header *he
         && (bool)((global_style_vector[1] >> 27) & 1);
 }
 
-// @address 0x53b1d0 ?behavior_search_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x555050 ?behavior_search_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_search_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6669,7 +6669,7 @@ bool behavior_search_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x52a4a8 construct_child_list_internal
+// @address 0x544288 construct_child_list_internal
 extern "C" {
 short construct_child_list_internal(child_entry **output_child_list, custom_child_list *custom_children, child_entry *default_children,
     short number_of_default_children)
@@ -6724,7 +6724,7 @@ short construct_child_list_internal(child_entry **output_child_list, custom_chil
 
 }
 
-// @address 0x5455f0 ?behavior_deploy_turret_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55f430 ?behavior_deploy_turret_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_deploy_turret_activate(long actor_index, c_behavior_state *state)
 {
     behavior_actor_path_clear(actor_index);
@@ -6738,7 +6738,7 @@ bool behavior_deploy_turret_activate(long actor_index, c_behavior_state *state)
 /* moved above 0x544770: struct action_request + action_submit proto */
 
 
-// @address 0x545660 ?behavior_deploy_turret_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55f4a0 ?behavior_deploy_turret_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_deploy_turret_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     deploy_turret_state_data *data = (deploy_turret_state_data *)state;
@@ -6752,7 +6752,7 @@ short behavior_deploy_turret_next(long actor_index, c_behavior_state *state, c_b
                 bool facing = true;
                 if (data->deployed)
 #if defined(_XBOX) && !defined(__clang__)
-                    // match: 0x545660: 0.9f loads as lfs 0x40a0 off an addi-formed k_real_constant_pool_zero base (literal: one lis/lfs pair)
+                    // match: 0x55f4a0: 0.9f loads as lfs 0x40a0 off an addi-formed k_real_constant_pool_zero base (literal: one lis/lfs pair)
                     facing = dot_product3d(&data->facing, &actor->facing_vector) > k_real_constant_pool_zero[4136];
 #else
                     facing = dot_product3d(&data->facing, &actor->facing_vector) > 0.9f;
@@ -6796,7 +6796,7 @@ short behavior_deploy_turret_next(long actor_index, c_behavior_state *state, c_b
     return result;
 }
 
-// @address 0x545bd8 ?behavior_deploy_turret_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55fa18 ?behavior_deploy_turret_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_deploy_turret_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6836,7 +6836,7 @@ void behavior_stalk_deactivate(long actor_index, c_behavior_state *state)
     actor->target_flags &= ~4;
 }
 
-// @address 0xb3c10 ?actor_compute_prop_salience@@YAXJJW4e_prop_stimulus@@@Z
+// @address 0xc39f8 ?actor_compute_prop_salience@@YAXJJW4e_prop_stimulus@@@Z
 
 
 static __forceinline void behavior_stalk_compute_all_salience(long actor_index)
@@ -6852,7 +6852,7 @@ static __forceinline void behavior_stalk_compute_all_salience(long actor_index)
     }
 }
 
-// @address 0x545d90 ?behavior_stalk_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55fbe8 ?behavior_stalk_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_stalk_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6868,7 +6868,7 @@ bool behavior_stalk_activate(long actor_index, c_behavior_state *state)
 
 #define k_stalk_distance 2.5f
 
-// @address 0x545e88 ?behavior_stalk_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55fce0 ?behavior_stalk_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_stalk_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     stalk_state_data *stalk = (stalk_state_data *)state;
@@ -6897,7 +6897,7 @@ short behavior_stalk_next(long actor_index, c_behavior_state *state, c_behavior_
     return result;
 }
 
-// @address 0x546248 ?behavior_stalk_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5600a0 ?behavior_stalk_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_stalk_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -6916,7 +6916,7 @@ void behavior_stalk_control(long actor_index, c_behavior_state *state)
     }
 }
 
-// @address 0x5462f8 ?behavior_flank_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x560150 ?behavior_flank_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_flank_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -6926,7 +6926,7 @@ short behavior_flank_get_desire(long actor_index, const s_behavior_input *input,
     return desire;
 }
 
-// @address 0x546378 ?behavior_flank_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5601d0 ?behavior_flank_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_flank_activate(long actor_index, c_behavior_state *state)
 {
     flank_state_data *data = (flank_state_data *)state;
@@ -6934,7 +6934,7 @@ bool behavior_flank_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x547390 ?behavior_cure_isolation_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x5611e8 ?behavior_cure_isolation_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_cure_isolation_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -6944,7 +6944,7 @@ short behavior_cure_isolation_get_desire(long actor_index, const s_behavior_inpu
     return desire;
 }
 
-// @address 0x5473c8 ?behavior_cure_isolation_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x561220 ?behavior_cure_isolation_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_cure_isolation_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -6960,7 +6960,7 @@ short behavior_cure_isolation_next(long actor_index, c_behavior_state *state, c_
 
 
 
-// @address 0x547430 ?behavior_cure_isolation_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x561288 ?behavior_cure_isolation_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_cure_isolation_activate(long actor_index, c_behavior_state *state)
 {
     cure_isolation_state_data *data = (cure_isolation_state_data *)state;
@@ -6970,7 +6970,7 @@ bool behavior_cure_isolation_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x5479b0 ?behavior_cure_isolation_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x561808 ?behavior_cure_isolation_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_cure_isolation_control(long actor_index, c_behavior_state *state)
 {
     isolation_control_data *data = (isolation_control_data *)state;
@@ -6996,7 +6996,7 @@ void behavior_cure_isolation_control(long actor_index, c_behavior_state *state)
     }
 }
 
-// @address 0x547af8 ?behavior_posture_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x561950 ?behavior_posture_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_posture_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -7010,7 +7010,7 @@ short behavior_posture_get_desire(long actor_index, const s_behavior_input *inpu
 }
 
 
-// @address 0x547e48 ?behavior_posture_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x561ca0 ?behavior_posture_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_posture_deactivate(long actor_index, c_behavior_state *state)
 {
     ::actor_exit_posture(actor_index);
@@ -7031,7 +7031,7 @@ short behavior_sleep_get_desire(long actor_index, const s_behavior_input *input,
         desire = 3;
     return desire;
 }
-// @address 0x548178 ?behavior_sleep_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x561fd8 ?behavior_sleep_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_sleep_deactivate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -7052,7 +7052,7 @@ short behavior_activity_default_get_desire(long actor_index, const s_behavior_in
     return desire;
 }
 
-// @address 0x548308 ?behavior_activity_default_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x562168 ?behavior_activity_default_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_activity_default_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -7065,7 +7065,7 @@ bool behavior_activity_default_activate(long actor_index, c_behavior_state *stat
 }
 
 
-// @address 0x548380 ?behavior_activity_default_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5621e0 ?behavior_activity_default_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_activity_default_deactivate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -7097,7 +7097,7 @@ void behavior_activity_default_control(long actor_index, c_behavior_state *state
     }
 }
 
-// @address 0x5484d8 behavior_activity_can_execute
+// @address 0x562338 behavior_activity_can_execute
 extern "C" bool behavior_activity_can_execute(long actor_index)
 {
     bool result = true;
@@ -7110,7 +7110,7 @@ extern "C" bool behavior_activity_can_execute(long actor_index)
     }
     return result;
 }
-// @address 0x548568 ?behavior_activity_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x5623c8 ?behavior_activity_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_activity_get_desire(long actor_index, const s_behavior_input *, const s_behavior_arguments *)
 {
     short result = 0;
@@ -7121,8 +7121,8 @@ short behavior_activity_get_desire(long actor_index, const s_behavior_input *, c
 }
 
 extern "C" {
-// @address 0x72f78c k_movement_combat_status_index
-// @address 0x72c808 k_movement_combat_status_table
+// @address 0x74f78c k_movement_combat_status_index
+// @address 0x74c808 k_movement_combat_status_table
 }
 static __forceinline bool behavior_activity_command_allows(long actor_index)
 {
@@ -7139,7 +7139,7 @@ static __forceinline void behavior_activity_reset(long actor_index)
     actor->activity_variant = NONE;
     actor->activity_parameter = NONE;
 }
-// @address 0x548700 ?behavior_activity_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x562560 ?behavior_activity_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_activity_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     activity_state *activity_state_state = (activity_state *)state;
@@ -7220,7 +7220,7 @@ short behavior_activity_next(long actor_index, c_behavior_state *state, c_behavi
 }
 
 
-// @address 0x548fc0 behavior_perimeter_activate
+// @address 0x562e20 behavior_perimeter_activate
 extern "C" bool behavior_perimeter_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -7248,7 +7248,7 @@ static __forceinline void behavior_perimeter_look_at_target(actor_datum *actor, 
     actor->look_mode = look_mode;
     actor->look_direction.to_target();
 }
-// @address 0x549990 ?behavior_perimeter_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5637f0 ?behavior_perimeter_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_perimeter_control(long actor_index, c_behavior_state *state)
 {
     perimeter_state_data *data = (perimeter_state_data *)state;
@@ -7285,7 +7285,7 @@ void behavior_flight_wander_control(long actor_index, c_behavior_state *state)
     actor->look_direction.to_vector(&k_real_math_identity_matrix_storage.forward);
 }
 
-// @address 0x53dc98 ?vehicle_wants_to_move_at_all_costs@@YA_NJ@Z
+// @address 0x557b50 ?vehicle_wants_to_move_at_all_costs@@YA_NJ@Z
 bool vehicle_wants_to_move_at_all_costs(long actor_index)
 {
     bool result = false;
@@ -7345,7 +7345,7 @@ short vehicle_engage_patrol_get_impulse(long actor_index, c_behavior_state *stat
     return result;
 }
 
-// @address 0x53dde8 ?vehicle_engage_wander_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x557ca0 ?vehicle_engage_wander_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short vehicle_engage_wander_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = -1;
@@ -7357,7 +7357,7 @@ short vehicle_engage_wander_get_impulse(long actor_index, c_behavior_state *stat
     return result;
 }
 
-// @address 0x536ba0 ?behavior_allowed_to_investigate@@YA_NJJ@Z
+// @address 0x550a08 ?behavior_allowed_to_investigate@@YA_NJJ@Z
 bool behavior_allowed_to_investigate(long actor_index, long prop_ref_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -7405,7 +7405,7 @@ void actor_ready_to_flip(long actor_index, bool ready, c_vehicle_flip_data *vehi
 }
 
 
-// @address 0x5366b8 ?behavior_formation_select_actors@@YAFJJPAVc_behavior_state@@@Z
+// @address 0x550520 ?behavior_formation_select_actors@@YAFJJPAVc_behavior_state@@@Z
 short behavior_formation_select_actors(long actor_index, long joint_index, c_behavior_state *state)
 {
     short count = 0;
@@ -7436,7 +7436,7 @@ short behavior_formation_select_actors(long actor_index, long joint_index, c_beh
 }
 
 // 0xcad60: unlock6
-// @address 0xcad60 ?behavior_cover_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0xdab80 ?behavior_cover_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_cover_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     c_cover_state_data *cover = (c_cover_state_data *)state;
@@ -7460,7 +7460,7 @@ short behavior_cover_next(long actor_index, c_behavior_state *state, c_behavior_
 }
 
 // 0xb48c8: unlock6
-// @address 0xb48c8 unit_get_child_actor
+// @address 0xc46b0 unit_get_child_actor
 extern "C" long unit_get_child_actor(long unit_index, long *child_unit_index, bool driver_only)
 {
     long result = NONE;
@@ -7489,7 +7489,7 @@ extern "C" long unit_get_child_actor(long unit_index, long *child_unit_index, bo
 
 
 // 0xb6938: unlock6
-// @address 0xb6938 ?behavior_update_running_child@@YAFJFPAVc_behavior_state@@PAF@Z
+// @address 0xc6720 ?behavior_update_running_child@@YAFJFPAVc_behavior_state@@PAF@Z
 short behavior_update_running_child(long actor_index, short layer, c_behavior_state *state, short *running_child)
 {
     short result = -1;
@@ -7542,7 +7542,7 @@ short behavior_update_running_child(long actor_index, short layer, c_behavior_st
 
 // 0xb6c10: unlock6
 
-// @address 0xb6c10 ?test_child_entry@@YAXJPAUchild_entry@@PAF1PAVc_behavior_state@@2@Z
+// @address 0xc69f8 ?test_child_entry@@YAXJPAUchild_entry@@PAF1PAVc_behavior_state@@2@Z
 void test_child_entry(long actor_index, child_entry *entry, short *behavior_index, short *desire, c_behavior_state *state, c_behavior_state *child_state)
 {
     short index = entry->behavior_index;
@@ -7604,7 +7604,7 @@ void test_child_entry(long actor_index, child_entry *entry, short *behavior_inde
 }
 // 0x53fc58: unlock6
 const float k_behavior_pickup_real_max = 3.402823466e+38f;
-// @address 0x53fc58 ?pickup_find_passenger@@YAJJ@Z
+// @address 0x559b10 ?pickup_find_passenger@@YAJJ@Z
 long pickup_find_passenger(long actor_index)
 {
     long result = NONE;
@@ -7643,7 +7643,7 @@ long pickup_find_passenger(long actor_index)
 
 
 
-// @address 0x51e098 actor_is_firing_prolonged
+// @address 0x537f08 actor_is_firing_prolonged
 extern "C" unsigned char actor_is_firing_prolonged(long actor_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -7651,65 +7651,65 @@ extern "C" unsigned char actor_is_firing_prolonged(long actor_index)
     return result;
 }
 
-// @address 0x5622d8 ?actor_clear_discarded_firing_positions@@YAXJ_N@Z
-// @address 0x562330 ?actor_discard_firing_position@@YAXJUfiring_position_ref@@_N@Z
-// @address 0xae510 ?actor_get_weapon@@YAJJ@Z
-// @address 0xbefb0 ?actor_grenade_properties_get@@YAPAUcharacter_grenade_properties@@J@Z
-// @address 0xb4560 ?actor_has_ranged_weapon@@YA_NJ@Z
-// @address 0xc4968 ?actor_invited@@YA_NJF@Z
-// @address 0x553698 ?actor_prop_abandon_search@@YAXJJF@Z
-// @address 0x4ff018 ?actor_set_bring_forward@@YA_NJ_NMM@Z
-// @address 0x504c30 ?actor_unit_control_boost@@YAXJ_N@Z
-// @address 0xbf208 ?actor_unit_control_lower_weapon@@YAXJ_N@Z
-// @address 0xafb40 ?actor_weapon_properties_get@@YAPAUcharacter_weapon_properties@@J@Z
-// @address 0xc4370 ?ai_chance_this_tick@@YAMM@Z
-// @address 0xd4f60 ?ai_index_actor_iterator_new@@YAXJPAUai_index_actor_iterator@@@Z
-// @address 0xd5040 ?ai_index_actor_iterator_next@@YAPAUactor_datum@@PAUai_index_actor_iterator@@@Z
-// @address 0x51b568 ?ai_vehicle_get_num_flip_actors@@YAFJ@Z
-// @address 0xafa48 ?allow_orphanhood@@YA_NPAUprop_ref_datum@@@Z
-// @address 0xb4630 ?character_definition_charge_multi_properties_get@@YAPAUcharacter_charge_properties@@J@Z
-// @address 0xc3870 ?character_definition_cover_multi_properties_get@@YAPAUcharacter_cover_properties@@J@Z
-// @address 0xbf098 ?character_definition_engage_multi_properties_get@@YAPAUcharacter_engage_properties@@J@Z
-// @address 0x518ed8 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
-// @address 0xae150 ?character_definition_movement_properties_get@@YAPAUcharacter_movement_properties@@J@Z
-// @address 0xcb3c0 ?character_definition_presearch_multi_properties_get@@YAPAUcharacter_presearch_properties@@J@Z
-// @address 0x519000 ?character_definition_ready_multi_properties_get@@YAPAUcharacter_ready_properties@@J@Z
-// @address 0xc8f30 ?character_definition_retreat_multi_properties_get@@YAPAUcharacter_retreat_properties@@J@Z
-// @address 0xd2588 ?character_definition_search_multi_properties_get@@YAPAUcharacter_search_properties@@J@Z
-// @address 0xe9a90 ?character_definition_vitality_properties_get@@YAPAUcharacter_vitality_properties@@J@Z
-// @address 0xb6668 ?character_vehicle_properties_get@@YAPAUcharacter_vehicle_properties@@JJ@Z
-// @address 0xc0430 ?character_weapon_properties_get@@YAPAUcharacter_weapon_properties@@JJ@Z
-// @address 0x11eac8 ?clear@c_destination_orders@@QAAXXZ
-// @address 0x50aef8 ?cs_command_script_running@@YA_NJJ@Z
-// @address 0xac7c0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
-// @address 0x21a048 ?game_difficulty_get_value_by_difficulty@@YAMFF@Z
-// @address 0x558db0 ?invite_actor@@YA_NJJJFM@Z
-// @address 0x559018 ?joint_accept@@YAJJPAUinvitation_data@@PAVc_joint_behavior_data@@@Z
-// @address 0xc82c0 ?joint_invitation_iterator_next@@YAPAUinvitation_data@@PAUjoint_invitation_iterator@@@Z
-// @address 0x558f60 ?joint_new@@YAJJFPAVc_joint_behavior_data@@@Z
+// @address 0x57c168 ?actor_clear_discarded_firing_positions@@YAXJ_N@Z
+// @address 0x57c1c0 ?actor_discard_firing_position@@YAXJUfiring_position_ref@@_N@Z
+// @address 0xbe2f0 ?actor_get_weapon@@YAJJ@Z
+// @address 0xceda0 ?actor_grenade_properties_get@@YAPAUcharacter_grenade_properties@@J@Z
+// @address 0xc4348 ?actor_has_ranged_weapon@@YA_NJ@Z
+// @address 0xd4788 ?actor_invited@@YA_NJF@Z
+// @address 0x56d500 ?actor_prop_abandon_search@@YAXJJF@Z
+// @address 0x518e58 ?actor_set_bring_forward@@YA_NJ_NMM@Z
+// @address 0x51ea70 ?actor_unit_control_boost@@YAXJ_N@Z
+// @address 0xceff8 ?actor_unit_control_lower_weapon@@YAXJ_N@Z
+// @address 0xbf920 ?actor_weapon_properties_get@@YAPAUcharacter_weapon_properties@@J@Z
+// @address 0xd4190 ?ai_chance_this_tick@@YAMM@Z
+// @address 0xe4db0 ?ai_index_actor_iterator_new@@YAXJPAUai_index_actor_iterator@@@Z
+// @address 0xe4e90 ?ai_index_actor_iterator_next@@YAPAUactor_datum@@PAUai_index_actor_iterator@@@Z
+// @address 0x5353d8 ?ai_vehicle_get_num_flip_actors@@YAFJ@Z
+// @address 0xbf828 ?allow_orphanhood@@YA_NPAUprop_ref_datum@@@Z
+// @address 0xc4418 ?character_definition_charge_multi_properties_get@@YAPAUcharacter_charge_properties@@J@Z
+// @address 0xd3698 ?character_definition_cover_multi_properties_get@@YAPAUcharacter_cover_properties@@J@Z
+// @address 0xcee88 ?character_definition_engage_multi_properties_get@@YAPAUcharacter_engage_properties@@J@Z
+// @address 0x532d18 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
+// @address 0xbdf30 ?character_definition_movement_properties_get@@YAPAUcharacter_movement_properties@@J@Z
+// @address 0xdb1e0 ?character_definition_presearch_multi_properties_get@@YAPAUcharacter_presearch_properties@@J@Z
+// @address 0x532e40 ?character_definition_ready_multi_properties_get@@YAPAUcharacter_ready_properties@@J@Z
+// @address 0xd8d50 ?character_definition_retreat_multi_properties_get@@YAPAUcharacter_retreat_properties@@J@Z
+// @address 0xe2358 ?character_definition_search_multi_properties_get@@YAPAUcharacter_search_properties@@J@Z
+// @address 0xf98e8 ?character_definition_vitality_properties_get@@YAPAUcharacter_vitality_properties@@J@Z
+// @address 0xc6450 ?character_vehicle_properties_get@@YAPAUcharacter_vehicle_properties@@JJ@Z
+// @address 0xd0258 ?character_weapon_properties_get@@YAPAUcharacter_weapon_properties@@JJ@Z
+// @address 0x12e998 ?clear@c_destination_orders@@QAAXXZ
+// @address 0x524d38 ?cs_command_script_running@@YA_NJJ@Z
+// @address 0xbc5a0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
+// @address 0x22ab90 ?game_difficulty_get_value_by_difficulty@@YAMFF@Z
+// @address 0x572c18 ?invite_actor@@YA_NJJJFM@Z
+// @address 0x572e80 ?joint_accept@@YAJJPAUinvitation_data@@PAVc_joint_behavior_data@@@Z
+// @address 0xd80e0 ?joint_invitation_iterator_next@@YAPAUinvitation_data@@PAUjoint_invitation_iterator@@@Z
+// @address 0x572dc8 ?joint_new@@YAJJFPAVc_joint_behavior_data@@@Z
 
-// @address 0x3559c8 ?motor_animation_busy@@YA_NJ@Z
-// @address 0xae678 ?normalize2d@@YAMPATreal_vector2d@@@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x510e20 ?objective_task_get_direction@@YA_NFFPATreal_vector3d@@@Z
-// @address 0x5109f8 ?objective_task_request_engage@@YAXFF_N@Z
-// @address 0xd2f90 ?pref_inspected_orphan@@YA_NPAUprop_ref_datum@@@Z
-// @address 0xc3c40 ?pref_unassailable@@YA_NJ@Z
-// @address 0xb47c8 ?pref_unreachable@@YA_NJ@Z
-// @address 0xaf9f0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
-// @address 0xafaf0 ?prop_view_get@@YAPAUprop_view@@J@Z
-// @address 0x11ab20 ?squad_actor_iterator_new@@YAXPAUsquad_actor_iterator@@J_N@Z
-// @address 0xb4f70 ?stimulus_register@@YA_NJW4e_behavior_stimulus@@FF@Z
-// @address 0x11bb78 ?target_get_prop_class@@YAFPAUactor_datum@@@Z
-// @address 0xa1ad0 ?vehicle_is_flipped@@YA_NJ@Z
-// @address 0x347268 ?biped_get_current_weapon@@YAJJ@Z
-// @address 0x897e70 ?g_precomputed_child_entries@@3PAPAUchild_entry@@A
-// @address 0x89ce70 ?g_precomputed_child_list_indices@@3PAY0BJ@Uprecomputed_child_list@@A
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0x36b8a0 ?motor_animation_busy@@YA_NJ@Z
+// @address 0xbe458 ?normalize2d@@YAMPATreal_vector2d@@@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x52ac60 ?objective_task_get_direction@@YA_NFFPATreal_vector3d@@@Z
+// @address 0x52a838 ?objective_task_request_engage@@YAXFF_N@Z
+// @address 0xe2d60 ?pref_inspected_orphan@@YA_NPAUprop_ref_datum@@@Z
+// @address 0xd3a68 ?pref_unassailable@@YA_NJ@Z
+// @address 0xc45b0 ?pref_unreachable@@YA_NJ@Z
+// @address 0xbf7d0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
+// @address 0xbf8d0 ?prop_view_get@@YAPAUprop_view@@J@Z
+// @address 0x12a9e8 ?squad_actor_iterator_new@@YAXPAUsquad_actor_iterator@@J_N@Z
+// @address 0xc4d58 ?stimulus_register@@YA_NJW4e_behavior_stimulus@@FF@Z
+// @address 0x12ba40 ?target_get_prop_class@@YAFPAUactor_datum@@@Z
+// @address 0xb18b0 ?vehicle_is_flipped@@YA_NJ@Z
+// @address 0x35d140 ?biped_get_current_weapon@@YAJJ@Z
+// @address 0x8b9ec8 ?g_precomputed_child_entries@@3PAPAUchild_entry@@A
+// @address 0x8beec8 ?g_precomputed_child_list_indices@@3PAY0BJ@Uprecomputed_child_list@@A
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
 
 
 
-// @address 0xcabb8 ?behavior_self_preservation_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0xda9d8 ?behavior_self_preservation_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_self_preservation_next(long actor_index, c_behavior_state *state, c_behavior_state *child_state)
 {
     short result = NONE;
@@ -7748,7 +7748,7 @@ static __forceinline void behavior2_ai_scratch_free(void *memory)
             ::havok_memory_update_initialize();
     }
 }
-// @address 0x50c960 ??1c_path_state@@QAA@XZ
+// @address 0x5267a0 ??1c_path_state@@QAA@XZ
 inline c_path_state::~c_path_state()
 {
     behavior2_ai_scratch_free(m_data);
@@ -7759,7 +7759,7 @@ static const float k_behavior2_perch_force_time_maximum = 0.5f;
 
 static const float k_behavior2_flank_stimulus_seconds = 5.0f;
 static const float k_behavior2_flank_timeout_seconds = 3.0f;
-// @address 0x546388 ?behavior_flank_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x5601e0 ?behavior_flank_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_flank_next(long actor_index, c_behavior_state *state, c_behavior_state *child_state)
 {
     flank_state_data *flank = (flank_state_data *)state;
@@ -7779,7 +7779,7 @@ short behavior_flank_next(long actor_index, c_behavior_state *state, c_behavior_
     return result;
 }
 
-// @address 0x53ca48 ?exposed_rear_cover_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5568c8 ?exposed_rear_cover_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short exposed_rear_cover_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = NONE;
@@ -7799,7 +7799,7 @@ short exposed_rear_cover_get_impulse(long actor_index, c_behavior_state *state)
 
 static const float k_behavior2_scary_retreat_vitality = 0.8f;
 static const float k_behavior2_scary_retreat_recent_seconds = 10.0f;
-// @address 0xc9010 ?impulse_scary_target_retreat_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xd8e30 ?impulse_scary_target_retreat_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short impulse_scary_target_retreat_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = NONE;
@@ -7830,7 +7830,7 @@ short impulse_scary_target_retreat_get_impulse(long actor_index, c_behavior_stat
 
 
 
-// @address 0xd2028 ?proximity_melee_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xe1df8 ?proximity_melee_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short proximity_melee_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = NONE;
@@ -7863,7 +7863,7 @@ static __forceinline long behavior2_seconds_to_ticks_round(float seconds)
     float ticks = (float)game_time_globals->ticks_per_second * seconds;
     return (long)(ticks + 0.5f);
 }
-// @address 0x530ae8 ?behavior_cover_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54a8c0 ?behavior_cover_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_cover_activate(long actor_index, c_behavior_state *state)
 {
     character_cover_properties *properties = character_definition_cover_multi_properties_get(actor_index);
@@ -7908,7 +7908,7 @@ static __forceinline float behavior2_dot_product2d(const real_vector2d *a, const
 {
     return a->i * b->i + a->j * b->j;
 }
-// @address 0x545480 ?behavior_grapple_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55f2c0 ?behavior_grapple_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_grapple_control(long actor_index, c_behavior_state *state)
 {
     behavior2_grapple_state *grapple = (behavior2_grapple_state *)state;
@@ -7950,7 +7950,7 @@ static __forceinline bool behavior2_clump_kamikaze_allowed(long actor_index, lon
     }
     return kamikaze_count < max_kamikazes;
 }
-// @address 0x52e380 ?broken_kamikaze_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x548158 ?broken_kamikaze_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short broken_kamikaze_impulse_get_impulse(long actor_index, c_behavior_state *)
 {
     character_charge_properties *properties = character_definition_charge_multi_properties_get(actor_index);
@@ -7980,13 +7980,13 @@ static __forceinline void behavior_style_and_range(s_style_flags *result, const 
     } while (i < (count + 31) >> 5);
 }
 
-// @address 0x115fbb4 global_style_vector
+// @address 0x11bcacc global_style_vector
 unsigned long global_style_vector[7];
 static __forceinline s_style_flags *behavior2_global_style_vector()
 {
     return (s_style_flags *)global_style_vector;
 }
-// @address 0x52a8a0 ?generate_style_vector@@YAXJ@Z
+// @address 0x544680 ?generate_style_vector@@YAXJ@Z
 void generate_style_vector(long actor_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8036,7 +8036,7 @@ void generate_style_vector(long actor_index)
 }
 
 
-// @address 0x5433e8 ?behavior_perch_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55d280 ?behavior_perch_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_perch_next(long actor_index, c_behavior_state *state, c_behavior_state *child_state)
 {
     short result = -2;
@@ -8074,9 +8074,9 @@ short behavior_perch_next(long actor_index, c_behavior_state *state, c_behavior_
 }
 
 
-// @address 0xedff8 ?action_submit@@YA_NJPBUaction_request@@@Z
+// @address 0xfdec0 ?action_submit@@YA_NJPBUaction_request@@@Z
 static const float k_behavior2_posture_wait_seconds = 6.0f;
-// @address 0x547ff0 ?behavior_sleep_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x561e50 ?behavior_sleep_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_sleep_activate(long actor_index, c_behavior_state *state)
 {
     sleep_state *sleep = (sleep_state *)state;
@@ -8096,8 +8096,8 @@ bool behavior_sleep_activate(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0x110a98 ?object_detach@@YAXJ@Z
-// @address 0x548b68 behavior_posture_detach_attachment
+// @address 0x120960 ?object_detach@@YAXJ@Z
+// @address 0x5629c8 behavior_posture_detach_attachment
 extern "C" void behavior_posture_detach_attachment(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8120,7 +8120,7 @@ extern "C" void behavior_posture_detach_attachment(long actor_index, c_behavior_
 }
 
 
-// @address 0x533e68 ?behavior_fight_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x54dc90 ?behavior_fight_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_fight_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8164,7 +8164,7 @@ void behavior_fight_control(long actor_index, c_behavior_state *state)
     actor->combat_jump_allowed = true;
 }
 
-// @address 0x532f40 ?behavior_engage_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x54cd68 ?behavior_engage_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_engage_decide(long actor_index, short layer, c_behavior_state *parent_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8266,7 +8266,7 @@ static __forceinline cs_point_set *behavior2_cs_get_point_set(long index)
 {
     return TAG_BLOCK_GET_ELEMENT(&((cs_script_data *)global_scenario->script_data.address)->point_sets, index, cs_point_set);
 }
-// @address 0x535688 ?formation_get_facing@@YAXPAUjoint_state_datum@@PATreal_vector2d@@@Z
+// @address 0x54f4f0 ?formation_get_facing@@YAXPAUjoint_state_datum@@PATreal_vector2d@@@Z
 void formation_get_facing(joint_state_datum *joint_state, real_vector2d *facing)
 {
     if (valid_point_ref(joint_state->first_point_ref) && valid_point_ref(joint_state->second_point_ref)) {
@@ -8294,14 +8294,14 @@ typedef char behavior_patrol_point_command_script_name_offset[(offsetof(behavior
 typedef char behavior_patrol_point_script_offset[(offsetof(behavior2_patrol_point, script) == 0x34) ? 1 : -1];
 
 
-// @address 0x28eff0 ?find_goal@c_animation_manager@@QBA_NJJJJJ@Z
+// @address 0x2a04a0 ?find_goal@c_animation_manager@@QBA_NJJJJJ@Z
 
 
-// @address 0xa0538 ?action_executing@@YA_NJW4e_action@@@Z
+// @address 0xb0318 ?action_executing@@YA_NJW4e_action@@@Z
 
 
-// @address 0x4fd380 ?valid_point_ref@@YA_NJ@Z
-// @address 0x5661e0 ?grenade_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x5171c0 ?valid_point_ref@@YA_NJ@Z
+// @address 0x580070 ?grenade_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool grenade_start(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long script_index)
 {
     command_script_datum *script =
@@ -8334,7 +8334,7 @@ bool grenade_start(long actor_index, long unit_index, cs_command *command, s_ato
 
 
 /* ---------------------------------------------------------------- vehicle flip impulse (0xd1cd8) */
-// @address 0xd1cd8 ?vehicle_flip_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xe1aa8 ?vehicle_flip_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short vehicle_flip_get_impulse(long index, c_behavior_state *state)
 {
     short result = -1;
@@ -8364,7 +8364,7 @@ static __forceinline float behavior_vehicle_exit_separation_squared(const real_p
     return x*x + y*y + z*z;
 }
 
-// @address 0x53f220 ?vehicle_exit_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5590d8 ?vehicle_exit_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short vehicle_exit_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8522,7 +8522,7 @@ static __forceinline long behavior_danger_vehicle_exit_root_object(long object_i
     return root_index;
 }
 
-// @address 0x53f850 ?danger_vehicle_exit_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x559708 ?danger_vehicle_exit_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short danger_vehicle_exit_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8552,7 +8552,7 @@ short danger_vehicle_exit_get_impulse(long actor_index, c_behavior_state *state)
     }
     return NONE;
 }
-// @address 0xb6570 ?behavior_activity_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0xc6358 ?behavior_activity_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_activity_decide(long actor_index, short layer, c_behavior_state *parent_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8585,7 +8585,7 @@ short behavior_activity_decide(long actor_index, short layer, c_behavior_state *
 }
 
 
-// @address 0x5424e8 ?leap_on_cover_object_get_target_point@@YA_NJJPATreal_point3d@@@Z
+// @address 0x55c380 ?leap_on_cover_object_get_target_point@@YA_NJJPATreal_point3d@@@Z
 bool leap_on_cover_object_get_target_point(long actor_index, long object_index, union real_point3d * point)
 {
     object_datum *cover_object = (object_datum *)object_get_and_verify_type(object_index, NONE);
@@ -8603,7 +8603,7 @@ bool leap_on_cover_object_get_target_point(long actor_index, long object_index, 
 }
 // END 0x5424e8
 
-// @address 0x542aa0 ?behavior_leap_on_cover_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55c938 ?behavior_leap_on_cover_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_leap_on_cover_control(long actor_index, c_behavior_state *state)
 {
     leap_on_cover_state *data = (leap_on_cover_state *)state;
@@ -8650,7 +8650,7 @@ static __forceinline short behavior13_leaf_index_get(actor_datum *actor, short l
         result = behavior13_leaf_state_get(actor, layer)->behavior_index;
     return result;
 }
-// @address 0xae6c8 ?mark_executing_behaviors@@YAXJ@Z
+// @address 0xbe4a8 ?mark_executing_behaviors@@YAXJ@Z
 void mark_executing_behaviors(long actor_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8662,7 +8662,7 @@ void mark_executing_behaviors(long actor_index)
     }
 }
 
-// @address 0xb7250 ?behavior_find_layer@@YAFPAUactor_datum@@FF@Z
+// @address 0xc7038 ?behavior_find_layer@@YAFPAUactor_datum@@FF@Z
 short behavior_find_layer(actor_datum *actor, short layer, short behavior_index)
 {
     short result = -1;
@@ -8690,7 +8690,7 @@ static __forceinline bool behavior13_set_active_camo(long actor_index, bool camo
 {
     return ((bool (*)(long, bool, float))actor_set_active_camo)(actor_index, camo, transition_time);
 }
-// @address 0x532b08 ?unassailable_enemy_grenade_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x54c8e0 ?unassailable_enemy_grenade_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short unassailable_enemy_grenade_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8714,7 +8714,7 @@ short unassailable_enemy_grenade_get_impulse(long actor_index, c_behavior_state 
     }
     return NONE;
 }
-// @address 0x532c68 ?stalker_camo_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x54ca40 ?stalker_camo_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short stalker_camo_control_get_impulse(long actor_index, c_behavior_state *)
 {
     bool active = false;
@@ -8724,7 +8724,7 @@ short stalker_camo_control_get_impulse(long actor_index, c_behavior_state *)
     if (active) {
         if (!actor_get_active_camo_state(actor_index))
 #if defined(_XBOX) && !defined(__clang__)
-            // match: 0x532c68: 4.0f loads off the k_real_constant_pool_zero base kept in r30 with the shield test (literal: r30 not saved, frame 0x70->0x60)
+            // match: 0x54ca40: 4.0f loads off the k_real_constant_pool_zero base kept in r30 with the shield test (literal: r30 not saved, frame 0x70->0x60)
             behavior13_set_active_camo(actor_index, true, k_real_constant_pool_zero[7970]);
 #else
             behavior13_set_active_camo(actor_index, true, 4.0f);
@@ -8745,7 +8745,7 @@ static __forceinline void *behavior13_shoot_object_get(const long &object_index)
     return BEHAVIOR_DATUM_GET(object_header_data, s_object_header, object_index)->datum;
 }
 
-// @address 0x5385a0 ?behavior_shoot_corpse_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x552410 ?behavior_shoot_corpse_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_shoot_corpse_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -8762,7 +8762,7 @@ bool behavior_shoot_corpse_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// match: 0x543270: precise keeps the 1.5259022e-05f and 2.0f multiplies apart (fast mode folds them into one 3.0518e-05f constant)
+// match: 0x55d108: precise keeps the 1.5259022e-05f and 2.0f multiplies apart (fast mode folds them into one 3.0518e-05f constant)
 #pragma float_control(precise, on, push)
 
 static const float behavior13_perch_three = 3.0f;
@@ -8772,7 +8772,7 @@ static __forceinline float behavior13_perch_random(unsigned long *seed)
     random_seed_next(seed);
     return (float)(*seed >> 16) * 1.5259022e-05f;
 }
-// match: 0x543270: precise keeps the 1.5259022e-05f and 2.0f multiplies apart (fast mode folds them into one 3.0518e-05f constant)
+// match: 0x55d108: precise keeps the 1.5259022e-05f and 2.0f multiplies apart (fast mode folds them into one 3.0518e-05f constant)
 #pragma float_control(pop)
 static __forceinline long behavior13_perch_ticks_wide(float seconds)
 {
@@ -8806,7 +8806,7 @@ static __forceinline void behavior13_perch_path_clear(long actor_index)
     actor->path_state = 0;
     (&actor->destination_orders)->clear();
 }
-// @address 0x543270 ?behavior_perch_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55d108 ?behavior_perch_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_perch_activate(long actor_index, c_behavior_state *state)
 {
     float perch_time = behavior13_perch_three + behavior13_perch_random(get_random_seed_address()) * 2.0f;
@@ -8820,7 +8820,7 @@ bool behavior_perch_activate(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0x53d450 ?behavior_surprise_activate@@YAJJPAVc_behavior_state@@@Z
+// @address 0x5572d0 ?behavior_surprise_activate@@YAJJPAVc_behavior_state@@@Z
 long behavior_surprise_activate(long actor_index, c_behavior_state *state)
 {
     bool success = false;
@@ -8863,11 +8863,11 @@ long behavior_surprise_activate(long actor_index, c_behavior_state *state)
     return joint_index;
 }
 
-// @address 0x22518 k_behavior_surprise_movement_values
+// @address 0x22574 k_behavior_surprise_movement_values
 #if !defined(_XBOX) || defined(__clang__)
 const float k_behavior_surprise_movement_values[1] = { 0.3f };
 #endif
-// @address 0x53d758 ?behavior_surprise_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x5575d8 ?behavior_surprise_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 bool behavior_surprise_perform(long actor_index, c_behavior_state *state, joint_state_datum *joint_state)
 {
     bool result = true;
@@ -8887,7 +8887,7 @@ bool behavior_surprise_perform(long actor_index, c_behavior_state *state, joint_
             orders.f28 = k_behavior_surprise_movement_values[0];
         else {
 #if defined(_XBOX) && !defined(__clang__)
-            // match: 0x53d758: 2.5f shares the k_behavior_surprise_movement_values base with the 0.3f load (literal: r29/r30 allocation swaps)
+            // match: 0x5575d8: 2.5f shares the k_behavior_surprise_movement_values base with the 0.3f load (literal: r29/r30 allocation swaps)
             orders.f28 = k_behavior_surprise_movement_values[445];
             orders.f24 = k_behavior_surprise_movement_values[445];
 #else
@@ -8904,7 +8904,7 @@ bool behavior_surprise_perform(long actor_index, c_behavior_state *state, joint_
     return result;
 }
 
-// @address 0x53d600 ?behavior_surprise_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x557480 ?behavior_surprise_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_surprise_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -1;
@@ -8935,7 +8935,7 @@ static __forceinline biped_ground_program_state *behavior13_motor_get(unit_datum
 {
     return (biped_ground_program_state *)((char *)object + object->unit.motor_offset);
 }
-// @address 0x5427f0 ?behavior_leap_on_cover_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55c688 ?behavior_leap_on_cover_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_leap_on_cover_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -1;
@@ -8965,7 +8965,7 @@ short behavior_leap_on_cover_next(long actor_index, c_behavior_state *state, c_b
     return result;
 }
 
-// @address 0x542958 ?behavior_leap_on_cover_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55c7f0 ?behavior_leap_on_cover_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_leap_on_cover_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -9021,7 +9021,7 @@ static __forceinline behavior13_board_properties *behavior13_board_properties_ge
     return result;
 }
 /* moved above 0x544770: struct seat_entry_info */
-// @address 0x543db8 ?boarding_find_seat@@YA_NJJPAJPAF1PA_N@Z
+// @address 0x55dbf8 ?boarding_find_seat@@YA_NJJPAJPAF1PA_N@Z
 bool boarding_find_seat(long actor_index, long unit_index, long *vehicle_index, short *seat_index, short *occupant_seat_index, bool *use_3d)
 {
     float best_score = 0.0f;
@@ -9078,7 +9078,7 @@ bool boarding_find_seat(long actor_index, long unit_index, long *vehicle_index, 
     return found;
 }
 
-// @address 0x544260 ?board_activate_helper@@YA_NJPAVc_vehicle_board_data@@@Z
+// @address 0x55e0a0 ?board_activate_helper@@YA_NJPAVc_vehicle_board_data@@@Z
 bool board_activate_helper(long actor_index, c_vehicle_board_data *data)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -9106,7 +9106,7 @@ bool board_activate_helper(long actor_index, c_vehicle_board_data *data)
     }
     return result;
 }
-// @address 0x5443b0 ?behavior_board_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55e1f0 ?behavior_board_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_board_activate(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -9123,7 +9123,7 @@ bool behavior_board_activate(long actor_index, c_behavior_state *state)
     actor->target_flags |= 4;
     return result;
 }
-// @address 0x544090 ?behavior_board_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55ded0 ?behavior_board_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_board_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -9154,7 +9154,7 @@ short behavior_board_get_desire(long actor_index, const s_behavior_input *input,
     }
     return desire;
 }
-// @address 0x544550 ?behavior_board_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55e390 ?behavior_board_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_board_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -2;
@@ -9198,7 +9198,7 @@ static __forceinline long behavior13_posture_ticks(float seconds, float rounding
 {
     return (long)(seconds * (float)game_time_globals->ticks_per_second + rounding);
 }
-// match: 0x547ba8: precise keeps the 1.5259022e-05f fmuls and the 1.0f fadds apart (fast mode contracts them into one fmadds)
+// match: 0x561a00: precise keeps the 1.5259022e-05f fmuls and the 1.0f fadds apart (fast mode contracts them into one fmadds)
 #pragma float_control(precise, on, push)
 static const float behavior13_posture_four = 4.0f;
 static __forceinline float behavior13_posture_random(unsigned long *seed)
@@ -9207,9 +9207,9 @@ static __forceinline float behavior13_posture_random(unsigned long *seed)
     float fraction = (float)(*seed >> 16) * 1.5259022e-05f;
     return (fraction + 1.0f) * behavior13_posture_four;
 }
-// match: 0x547ba8: precise keeps the 1.5259022e-05f fmuls and the 1.0f fadds apart (fast mode contracts them into one fmadds)
+// match: 0x561a00: precise keeps the 1.5259022e-05f fmuls and the 1.0f fadds apart (fast mode contracts them into one fmadds)
 #pragma float_control(pop)
-// @address 0x547ba8 ?behavior_posture_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x561a00 ?behavior_posture_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_posture_activate(long actor_index, c_behavior_state *state)
 {
     posture_state *posture_state_state = (posture_state *)state;
@@ -9256,7 +9256,7 @@ static __forceinline bool behavior13_vehicle_seat_count_test(long vehicle_index,
 {
     return count > 0 && ai_vehicle_get_num_flip_actors(vehicle_index) - count == 1;
 }
-// @address 0xd1db8 ?vehicle_enter_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xe1b88 ?vehicle_enter_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short vehicle_enter_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -9319,7 +9319,7 @@ static __forceinline void behavior13_shoot_path_clear(actor_datum *actor)
     memcpy(&actor->path_state, &state, sizeof(state));
     (&actor->destination_orders)->clear();
 }
-// @address 0x538748 ?behavior_decide_shoot_corpse@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x5525b8 ?behavior_decide_shoot_corpse@@YAFJFPAVc_behavior_state@@@Z
 short behavior_decide_shoot_corpse(long actor_index, short layer, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -9372,7 +9372,7 @@ static __forceinline float behavior13_melee_dot(const real_vector3d *a, const re
     const float *a_components = a->n;
     return a_components[0] * b->i + (a_components[1] * b->j + a_components[2] * b->k);
 }
-// @address 0xc49e0 ?behavior_melee_charge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0xd4800 ?behavior_melee_charge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_melee_charge_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -9433,7 +9433,7 @@ short behavior_melee_charge_get_desire(long actor_index, const s_behavior_input 
     }
     return desire;
 }
-// @address 0x2215c literal_0_95f
+// @address 0x221b8 literal_0_95f
 static __forceinline bool behavior13_actor_path_finished(long actor_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -9447,22 +9447,22 @@ static __forceinline bool behavior13_actor_path_active(long actor_index)
         result = true;
     return result;
 }
-// match: 0x5310c8: precise keeps the ticks_per_second fmuls and the rounding fadds apart (fast mode contracts them into one fmadds)
+// match: 0x54aea0: precise keeps the ticks_per_second fmuls and the rounding fadds apart (fast mode contracts them into one fmadds)
 #pragma float_control(precise, on, push)
 static __forceinline long behavior13_round_ticks(float seconds)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x5310c8: 0.5f loads off the 0x8202215c base held in a GPR (literal: savegpr 21->22)
+    // match: 0x54aea0: 0.5f loads off the 0x8202215c base held in a GPR (literal: savegpr 21->22)
     return (long)((float)game_time_globals->ticks_per_second * seconds + literal_0_95f[793]);
 #else
     return (long)((float)game_time_globals->ticks_per_second * seconds + 0.5f);
 #endif
 }
-// match: 0x5310c8: precise keeps the ticks_per_second fmuls and the rounding fadds apart (fast mode contracts them into one fmadds)
+// match: 0x54aea0: precise keeps the ticks_per_second fmuls and the rounding fadds apart (fast mode contracts them into one fmadds)
 #pragma float_control(pop)
 static __forceinline unit_datum *behavior13_cover_unit_get(long index)
 {
-    // match: 0x5310c8: without it the aiming_vector lfs and the tick fcfid swap fr0/fr13
+    // match: 0x54aea0: without it the aiming_vector lfs and the tick fcfid swap fr0/fr13
     __assume(index != -1);
     s_object_header *data = (s_object_header *)object_header_data->data;
     s_object_header *header = &data[(unsigned short)index];
@@ -9515,7 +9515,7 @@ static __forceinline bool guard_firing_positions_in_range(
     }
     return result;
 }
-// @address 0xbfa40 ?behavior_guard_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0xcf868 ?behavior_guard_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_guard_perform(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -9656,7 +9656,7 @@ static __forceinline bool behavior_vehicle_fight_target_in_vehicle(long actor_in
     }
     return in_vehicle;
 }
-// @address 0x540a50 ?behavior_wander_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a918 ?behavior_wander_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_wander_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -9722,7 +9722,7 @@ bool behavior_wander_perform(long actor_index, c_behavior_state *state)
     return result;
 }
 
-// @address 0x540e08 ?behavior_flight_wander_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55acd8 ?behavior_flight_wander_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_flight_wander_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -9752,7 +9752,7 @@ bool behavior_flight_wander_perform(long actor_index, c_behavior_state *state)
     }
     return result;
 }
-// @address 0x5334d8 ?fight_choose_fight_point@@YA_NJPAVc_fight_state_data@@@Z
+// @address 0x54d300 ?fight_choose_fight_point@@YA_NJPAVc_fight_state_data@@@Z
 bool fight_choose_fight_point(long actor_index, c_fight_state_data *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -9818,7 +9818,7 @@ bool fight_choose_fight_point(long actor_index, c_fight_state_data *state)
         g_current_firing_position_valid = false;
     return result;
 }
-// @address 0x5404e8 ?behavior_vehicle_fight_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a3a8 ?behavior_vehicle_fight_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_vehicle_fight_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -9882,7 +9882,7 @@ bool behavior_vehicle_fight_perform(long actor_index, c_behavior_state *state)
     }
     return result;
 }
-// @address 0x546538 ?behavior_perimeter_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x560390 ?behavior_perimeter_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_perimeter_perform(long actor_index, c_behavior_state *state)
 {
     flank_state_data *data = (flank_state_data *)state;
@@ -9946,7 +9946,7 @@ bool behavior_perimeter_perform(long actor_index, c_behavior_state *state)
     } while (false);
     return result;
 }
-// @address 0x530f30 ?behavior_cover_find_cover_point@@YA_NJPAVc_cover_state_data@@@Z
+// @address 0x54ad08 ?behavior_cover_find_cover_point@@YA_NJPAVc_cover_state_data@@@Z
 bool behavior_cover_find_cover_point(long actor_index, c_cover_state_data *cover)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -9987,7 +9987,7 @@ bool behavior_cover_find_cover_point(long actor_index, c_cover_state_data *cover
     }
     return result;
 }
-// @address 0x5310c8 ?behavior_cover_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x54aea0 ?behavior_cover_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_cover_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -10005,7 +10005,7 @@ void behavior_cover_control(long actor_index, c_behavior_state *state)
             (target->awareness >= 1 ||
                 behavior13_cover_tick_seconds((float)(game_time_globals->time - view->last_visible_time), game_time_globals->tick_length) <
 #if defined(_XBOX) && !defined(__clang__)
-                    // match: 0x5310c8: cover floats share one 0x8202215c GPR base (literals: frame 0xE0->0xD0)
+                    // match: 0x54aea0: cover floats share one 0x8202215c GPR base (literals: frame 0xE0->0xD0)
                     literal_0_95f[40]))
 #else
                     1.0f))
@@ -10137,7 +10137,7 @@ static __forceinline prop_ref_datum *behavior13_prop_next(behavior13_prop_iterat
     }
     return result;
 }
-// @address 0x538a38 ?behavior_check_friend_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5528a8 ?behavior_check_friend_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_check_friend_activate(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -10178,7 +10178,7 @@ bool behavior_check_friend_activate(long actor_index, c_behavior_state *state)
     return result;
 }
 
-// @address 0x538ea0 ?behavior_check_friend_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x552d18 ?behavior_check_friend_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_check_friend_control(long actor_index, c_behavior_state *state)
 {
     behavior13_friend_state *data = (behavior13_friend_state *)state;
@@ -10222,7 +10222,7 @@ static __forceinline unsigned long behavior13_charge_object_type(long object_ind
         result = BEHAVIOR_DATUM_GET(object_header_data, s_object_header, object_index)->object_type;
     return result;
 }
-// @address 0x52faf8 ?vehicle_charge_range_valid@@YA_NJPAMJ@Z
+// @address 0x5498d0 ?vehicle_charge_range_valid@@YA_NJPAMJ@Z
 bool vehicle_charge_range_valid(long actor_index, float *distance, long prop_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -10263,7 +10263,7 @@ bool vehicle_charge_range_valid(long actor_index, float *distance, long prop_ind
     return result;
 }
 
-// @address 0x254e4 literal_neg_0_5f
+// @address 0x25544 literal_neg_0_5f
 
 static __forceinline float behavior13_dive_forward_dot(const real_vector2d *first, const real_vector2d *second)
 {
@@ -10309,9 +10309,9 @@ static __forceinline real_point3d *escape_point_from_line3d(const real_point3d *
     result->z = point->z + vector->k * t;
     return result;
 }
-// @address 0x52aed8 ?actor_action_find_escape_from_danger@@YA_NJPAFPAMPATreal_vector2d@@PA_N@Z
+// @address 0x544d18 ?actor_action_find_escape_from_danger@@YA_NJPAFPAMPATreal_vector2d@@PA_N@Z
 bool actor_action_find_escape_from_danger(long actor_index, short *escape_direction_reference, float *escape_distance_reference,
-    // match: 0x52aed8: pointer __restrict qualifier prevents alias reload
+    // match: 0x544d18: pointer __restrict qualifier prevents alias reload
     real_vector2d *__restrict alignment_vector_reference, bool *__restrict escape_blocked_reference)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -10405,7 +10405,7 @@ bool actor_action_find_escape_from_danger(long actor_index, short *escape_direct
     return success;
 }
 
-// @address 0x52b278 ?actor_action_try_to_dive@@YA_NJFMPATreal_vector2d@@M@Z
+// @address 0x5450b8 ?actor_action_try_to_dive@@YA_NJFMPATreal_vector2d@@M@Z
 bool actor_action_try_to_dive(long actor_index, short type, float velocity, real_vector2d *direction, float distance)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -10417,7 +10417,7 @@ bool actor_action_try_to_dive(long actor_index, short type, float velocity, real
         real_vector2d dive_direction;
         switch (type) {
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x52b278: -0.5f and the option table share one 0x820254e4 base register
+        // match: 0x5450b8: -0.5f and the option table share one 0x820254e4 base register
         case 0: dive_direction.i = -direction->j; dive_direction.j = direction->i; minimum=(const behavior13_dive_minimum_base *)literal_neg_0_5f; break;
         case 1: dive_direction.i = direction->j; dive_direction.j = -direction->i; minimum=(const behavior13_dive_minimum_base *)literal_neg_0_5f; break;
         case 2: dive_direction.i = direction->i; dive_direction.j = direction->j; minimum=(const behavior13_dive_minimum_base *)literal_neg_0_5f; break;
@@ -10428,7 +10428,7 @@ bool actor_action_try_to_dive(long actor_index, short type, float velocity, real
         case 2: dive_direction.i = direction->i; dive_direction.j = direction->j; break;
         case 3: dive_direction.i = direction->i; dive_direction.j = direction->j; break;
 #endif
-        // match: 0x52b278: unreachable hint omits dead branch check
+        // match: 0x5450b8: unreachable hint omits dead branch check
         default: __assume(0);
         }
         real_vector2d left;
@@ -10442,7 +10442,7 @@ bool actor_action_try_to_dive(long actor_index, short type, float velocity, real
         long impulse = NONE;
         short axis = NONE;
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x52b278: value range assumption guides branch lowering
+        // match: 0x5450b8: value range assumption guides branch lowering
         __assume(minimum != 0);
         const behavior13_dive_pool *constants = static_cast<const behavior13_dive_pool *>(minimum);
         float score = minimum->minimum;
@@ -10478,7 +10478,7 @@ bool actor_action_try_to_dive(long actor_index, short type, float velocity, real
     return result;
 }
 
-// @address 0x52b4b0 behavior_evasion_get_impulse
+// @address 0x5452f0 behavior_evasion_get_impulse
 extern "C" short behavior_evasion_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = NONE;
@@ -10597,7 +10597,7 @@ static __forceinline short behavior13_formation_find_position(long actor_index, 
     return closest_position;
 }
 
-// @address 0x5358b8 ?formation_find_position@@YAFJPAVc_formation_data@@PAUjoint_state_datum@@PATreal_point2d@@PATreal_vector2d@@32@Z
+// @address 0x54f720 ?formation_find_position@@YAFJPAVc_formation_data@@PAUjoint_state_datum@@PATreal_point2d@@PATreal_vector2d@@32@Z
 short formation_find_position(long actor_index, c_formation_data *data, joint_state_datum *joint, real_point2d *origin,
     real_vector2d *forward, real_vector2d *right, real_point2d *position)
 {
@@ -10607,13 +10607,13 @@ short formation_find_position(long actor_index, c_formation_data *data, joint_st
 static __forceinline cs_point_set *behavior13_patrol_point_set(long index)
 {
     cs_script_data *script_data = (cs_script_data *)global_scenario->script_data.address;
-    // match: 0x537ac0: without it the point_sets element add swaps operands and the 428h load issues later
+    // match: 0x551930: without it the point_sets element add swaps operands and the 428h load issues later
     __assume(script_data != 0);
     return TAG_BLOCK_GET_ELEMENT(&script_data->point_sets, index, cs_point_set);
 }
 
 
-// @address 0x52f7a8 ?behavior_vehicle_ram_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x549580 ?behavior_vehicle_ram_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_vehicle_ram_perform(long actor_index, c_behavior_state *state)
 {
     vehicle_ram_activate_state_data *data = (vehicle_ram_activate_state_data *)state;
@@ -10644,7 +10644,7 @@ bool behavior_vehicle_ram_perform(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x52f8e8 ?behavior_vehicle_ram_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5496c0 ?behavior_vehicle_ram_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_vehicle_ram_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -10665,8 +10665,8 @@ void behavior_vehicle_ram_control(long actor_index, c_behavior_state *state)
     }
 }
 
-// @address 0x537ac0 ?patrol_choose_next_point@@YA_NJPAVc_patrol_state_data@@PIAVc_ai_point3d@@PIAVc_sector_ref@@@Z
-// match: 0x537ac0: pointer __restrict qualifier prevents alias reload
+// @address 0x551930 ?patrol_choose_next_point@@YA_NJPAVc_patrol_state_data@@PIAVc_ai_point3d@@PIAVc_sector_ref@@@Z
+// match: 0x551930: pointer __restrict qualifier prevents alias reload
 bool patrol_choose_next_point(long actor_index, c_patrol_state_data *data, c_ai_point3d *__restrict position, c_sector_ref *__restrict sector)
 {
     scenario *scenario_data = (scenario *)global_scenario;
@@ -10761,7 +10761,7 @@ bool patrol_choose_next_point(long actor_index, c_patrol_state_data *data, c_ai_
     return result;
 }
 
-// @address 0x52fe60 ?behavior_vehicle_charge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x549c38 ?behavior_vehicle_charge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_vehicle_charge_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short result = 0;
@@ -10795,7 +10795,7 @@ short behavior_vehicle_charge_get_desire(long actor_index, const s_behavior_inpu
 namespace {
 
 }
-// @address 0xc21d8 actor_has_special_equipment
+// @address 0xd2000 actor_has_special_equipment
 extern "C" bool actor_has_special_equipment(long actor_index)
 {
     bool result = false;
@@ -10823,7 +10823,7 @@ static __forceinline bool behavior_flip_test_ray(
 {
     return pathfinding_test_vector(point, sector, g_sector_none, direction, distance, 0, collision);
 }
-// @address 0x541210 ?flip_try_direction@@YA_NJJPAVc_ai_point3d@@Vc_sector_ref@@PATreal_vector3d@@F_N0PAV2@@Z
+// @address 0x55b0e0 ?flip_try_direction@@YA_NJJPAVc_ai_point3d@@Vc_sector_ref@@PATreal_vector3d@@F_N0PAV2@@Z
 bool flip_try_direction(long actor_index, long vehicle_index, c_ai_point3d *position, c_sector_ref sector, real_vector3d *direction,
     short position_index, bool test_sides, c_ai_point3d * result_position, c_sector_ref * result_sector)
 {
@@ -10861,7 +10861,7 @@ bool flip_try_direction(long actor_index, long vehicle_index, c_ai_point3d *posi
     return result;
 }
 
-// match: 0x531930: preserve the behavior cross-product evaluation order.
+// match: 0x54b708: preserve the behavior cross-product evaluation order.
 static __forceinline real_vector3d *cross_product3d_buffered(const real_vector3d *a, const real_vector3d *b, real_vector3d *result)
 {
     float i = a->j * b->k - a->k * b->j;
@@ -10872,7 +10872,7 @@ static __forceinline real_vector3d *cross_product3d_buffered(const real_vector3d
     result->k = k;
     return result;
 }
-// @address 0x541420 ?vehicle_flip_find_target@@YA_NJPAVc_vehicle_flip_data@@PAUjoint_vehicle_flip_data@@@Z
+// @address 0x55b2f0 ?vehicle_flip_find_target@@YA_NJPAVc_vehicle_flip_data@@PAUjoint_vehicle_flip_data@@@Z
 bool vehicle_flip_find_target(long actor_index, c_vehicle_flip_data *vehicle_flip_data, joint_vehicle_flip_data *joint_data)
 {
     bool result = false;
@@ -10919,7 +10919,7 @@ static __forceinline Behavior_header *behavior_selection_get(long index)
     return (Behavior_header *)global_behavior_info[index].header;
 }
 
-// @address 0xb6130 ?action_selection@@YAXJ@Z
+// @address 0xc5f18 ?action_selection@@YAXJ@Z
 void action_selection(long actor_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11023,7 +11023,7 @@ struct path_debug_storage;
 struct flight_evaluation_cache;
 
 
-// @address 0x53e230 ?vehicle_entry_engage_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5580e8 ?vehicle_entry_engage_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short vehicle_entry_engage_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11152,7 +11152,7 @@ static __forceinline float behavior_fast_vector_intersection_with_sphere(
         return 3.4028234663852886e+38f;
     return (-b - sqrtf(disc)) / a;
 }
-// @address 0xc2288 ?actor_assess_danger@@YA_NJMPA_N000PAM@Z
+// @address 0xd20b0 ?actor_assess_danger@@YA_NJMPA_N000PAM@Z
 bool actor_assess_danger(long actor_index, float radius, bool *danger, bool *vehicle, bool *projectile, bool *p5, float *p6)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11265,7 +11265,7 @@ bool actor_assess_danger(long actor_index, float radius, bool *danger, bool *veh
 }
 
 
-// @address 0x52ce60 ?charge_get_melee_range_and_ticks@@YA_NJ_N000PAFPAM12@Z
+// @address 0x546c90 ?charge_get_melee_range_and_ticks@@YA_NJ_N000PAFPAM12@Z
 bool charge_get_melee_range_and_ticks(long actor_index, bool leaping, bool offhand, bool sprinting, bool lunging, short *ticks,
     float *range, short *secondary_ticks, float *secondary_range)
 {
@@ -11291,7 +11291,7 @@ static __forceinline bool behavior_melee_destination_matches(actor_datum *actor)
 {
     return actor->destination_orders.type == 4 && actor->destination_orders.firing_position_index == actor->target_prop_index;
 }
-// @address 0x52cf50 ?melee_activate_helper@@YA_NJPAVc_behavior_state@@_N@Z
+// @address 0x546d80 ?melee_activate_helper@@YA_NJPAVc_behavior_state@@_N@Z
 bool melee_activate_helper(long actor_index, c_behavior_state *state, bool leaping)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11377,7 +11377,7 @@ static __forceinline void behavior_melee_charge_flag_set(signed char *flags, int
     else
         *flags &= ~mask;
 }
-// @address 0x52d2a8 ?behavior_melee_charge_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5470d8 ?behavior_melee_charge_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_melee_charge_activate(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -11434,7 +11434,7 @@ v.i=b->x-a->x;v.j=b->y-a->y;v.k=b->z-a->z;
 float i2=v.i*v.i;
 return (v.k*v.k+i2)+v.j*v.j;
 }
-// @address 0x548c30 firing_position_test_point
+// @address 0x562a90 firing_position_test_point
 extern "C" bool firing_position_test_point(long actor_index, const real_point3d *point, float margin)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11484,7 +11484,7 @@ extern "C" bool firing_position_test_point(long actor_index, const real_point3d 
         final_result = result;
     return final_result;
 }
-// @address 0x548df8 ?behavior_perimeter_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x562c58 ?behavior_perimeter_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_perimeter_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11523,7 +11523,7 @@ short behavior_perimeter_get_desire(long actor_index, const s_behavior_input *in
     return result;
 }
 
-// @address 0x5348f0 ?action_flee_current_position_exposed@@YA_NJPAVc_flee_state_data@@@Z
+// @address 0x54e718 ?action_flee_current_position_exposed@@YA_NJPAVc_flee_state_data@@@Z
 bool action_flee_current_position_exposed(long actor_index, c_flee_state_data *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11589,7 +11589,7 @@ static __forceinline s_cluster_reference cluster_reference_from_point_or_invalid
     return cluster;
 }
 
-// @address 0x533828 ?fight_predict_visibility@@YAFJPBTreal_point3d@@JF@Z
+// @address 0x54d650 ?fight_predict_visibility@@YAFJPBTreal_point3d@@JF@Z
 short fight_predict_visibility(long actor_index, const real_point3d *point, long prop_ref_index, short ticks)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11623,7 +11623,7 @@ short fight_predict_visibility(long actor_index, const real_point3d *point, long
         ignored_object, actor_root, actor->root_vehicle_index != NONE, true, 0, 0);
 }
 
-// @address 0x5481a0 ?behavior_sleep_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x562000 ?behavior_sleep_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_sleep_perform(long actor_index, c_behavior_state *state)
 {
     sleep_state *sleep = (sleep_state *)state;
@@ -11638,7 +11638,7 @@ bool behavior_sleep_perform(long actor_index, c_behavior_state *state)
     }
     return 1;
 }
-// @address 0xc3578 ?behavior_avoid_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0xd33a0 ?behavior_avoid_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_avoid_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short desire = 0;
@@ -11658,7 +11658,7 @@ short behavior_avoid_get_desire(long actor_index, const s_behavior_input *input,
 }
 
 
-// @address 0x52e200 ?behavior_melee_leaping_charge_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x548030 ?behavior_melee_leaping_charge_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_melee_leaping_charge_activate(long actor_index, c_behavior_state *state)
 {
     leaping_charge_state *leaping_charge = (leaping_charge_state *)state;
@@ -11672,7 +11672,7 @@ bool behavior_melee_leaping_charge_activate(long actor_index, c_behavior_state *
     return result;
 }
 
-// @address 0x542420 ?behavior_destroy_cover_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x55c2b8 ?behavior_destroy_cover_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_destroy_cover_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11687,7 +11687,7 @@ void behavior_destroy_cover_control(long actor_index, c_behavior_state *state)
     }
 }
 
-// @address 0x547ea8 ?behavior_posture_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x561d08 ?behavior_posture_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_posture_perform(long actor_index, c_behavior_state *behavior_state)
 {
     posture_dialogue_state *state = static_cast<posture_dialogue_state *>(behavior_state);
@@ -11705,7 +11705,7 @@ bool behavior_posture_perform(long actor_index, c_behavior_state *behavior_state
     return 1;
 }
 
-// @address 0x53ad70 ?refresh_target_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x554bf0 ?refresh_target_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short refresh_target_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11719,22 +11719,22 @@ short refresh_target_get_impulse(long actor_index, c_behavior_state *state)
     return -1;
 }
 
-// match: 0xcae58: precise keeps the ticks_per_second fmuls and the 0.5f fadds apart (fast mode contracts them into one fmadds)
+// match: 0xdac78: precise keeps the ticks_per_second fmuls and the 0.5f fadds apart (fast mode contracts them into one fmadds)
 #pragma float_control(precise, on, push)
 static __forceinline long behavior_cover_round_ticks(float seconds)
 {
     return (long)(seconds * (float)game_time_globals->ticks_per_second + 0.5f);
 }
-// match: 0xcae58: precise keeps the ticks_per_second fmuls and the 0.5f fadds apart (fast mode contracts them into one fmadds)
+// match: 0xdac78: precise keeps the ticks_per_second fmuls and the 0.5f fadds apart (fast mode contracts them into one fmadds)
 #pragma float_control(pop)
 static __forceinline bool behavior_cover_path_finished(long actor_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
     return (short)(unsigned short)actor->path_state == 2;
 }
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float behavior_cover_recent_time = 2.0f;
-// @rdata 0x82022850
+// @rdata 0x820228ac
 static const float behavior_cover_failure_time = 10.0f;
 static __forceinline bool behavior_cover_should_leave(long actor_index, c_cover_state_data *cover, prop_ref_datum *reference)
 {
@@ -11751,7 +11751,7 @@ static __forceinline bool behavior_cover_should_leave(long actor_index, c_cover_
         result = (reference->flags & 4) == 0;
     return result;
 }
-// @address 0xcae58 ?behavior_cover_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0xdac78 ?behavior_cover_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_cover_perform(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -11841,7 +11841,7 @@ static __forceinline unsigned long behavior_obstacle_valid(const long &object_in
     return result;
 }
 
-// @address 0x542100 ?behavior_destroy_obstacle_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55bf98 ?behavior_destroy_obstacle_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_destroy_obstacle_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -11870,7 +11870,7 @@ bool behavior_destroy_obstacle_perform(long actor_index, c_behavior_state *state
     return result;
 }
 
-// @address 0x530130 ?behavior_vehicle_charge_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x549f08 ?behavior_vehicle_charge_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_vehicle_charge_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = NONE;
@@ -11919,7 +11919,7 @@ short behavior_vehicle_charge_next(long actor_index, c_behavior_state *state, c_
     return result;
 }
 
-// @address 0x52ec38 ?behavior_kamikaze_flush_object@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x548a10 ?behavior_kamikaze_flush_object@@YAXJPAVc_behavior_state@@J@Z
 void behavior_kamikaze_flush_object(long p0, class c_behavior_state *p1, long p2)
 {
     kamikaze_state_data *state = (kamikaze_state_data *)p1;
@@ -11935,7 +11935,7 @@ void behavior_kamikaze_flush_object(long p0, class c_behavior_state *p1, long p2
 }
 
 
-// @address 0x52be68 berserk_proximity_get_impulse
+// @address 0x545c98 berserk_proximity_get_impulse
 extern "C" short berserk_proximity_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = -1;
@@ -11969,7 +11969,7 @@ extern "C" short berserk_proximity_get_impulse(long actor_index, c_behavior_stat
 }
 
 
-// @address 0x52c218 ?stuck_with_grenade_berserk_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x546048 ?stuck_with_grenade_berserk_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short stuck_with_grenade_berserk_get_impulse(long obj, class c_behavior_state *B)
 {
     bool latch = real_random(TLS_RANDOM_SEED) < 0.5f;
@@ -11977,14 +11977,14 @@ short stuck_with_grenade_berserk_get_impulse(long obj, class c_behavior_state *B
     return -1;
 }
 
-// @address 0x52be38 ?berserk_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x545c68 ?berserk_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short berserk_get_impulse(long obj, class c_behavior_state *B)
 {
     actor_set_berserk(obj, 1, 0);
     return -1;
 }
 
-// @address 0xbf7e0 ?behavior_engage_sync_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0xcf608 ?behavior_engage_sync_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_engage_sync_perform(long obj, class c_behavior_state *B)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, obj);
@@ -12021,7 +12021,7 @@ bool behavior_engage_sync_perform(long obj, class c_behavior_state *B)
 }
 
 
-// @address 0x52e300 ?broken_berserk_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5480d8 ?broken_berserk_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short broken_berserk_impulse_get_impulse(long actor_index, c_behavior_state *)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -12030,7 +12030,7 @@ short broken_berserk_impulse_get_impulse(long actor_index, c_behavior_state *)
     return -1;
 }
 
-// @address 0x53b3e8 ?action_postsearch_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x555268 ?action_postsearch_perform@@YA_NJPAVc_behavior_state@@@Z
 bool action_postsearch_perform(long actor_index, class c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -12052,7 +12052,7 @@ bool action_postsearch_perform(long actor_index, class c_behavior_state *state)
     return true;
 }
 
-// @address 0x543690 ?behavior_perch_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55d528 ?behavior_perch_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_perch_perform(long actor_index, c_behavior_state *state)
 {
     perch_state *perch = (perch_state *)state;
@@ -12090,7 +12090,7 @@ bool behavior_perch_perform(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0x542708 ?behavior_leap_on_cover_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55c5a0 ?behavior_leap_on_cover_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_leap_on_cover_activate(long actor_index, class c_behavior_state *state)
 {
     bool result = false;
@@ -12109,7 +12109,7 @@ bool behavior_leap_on_cover_activate(long actor_index, class c_behavior_state *s
     return result;
 }
 
-// @address 0xc3238 ?dive_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xd3060 ?dive_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short dive_get_impulse(long obj, class c_behavior_state *B)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, obj);
@@ -12150,7 +12150,7 @@ short dive_get_impulse(long obj, class c_behavior_state *B)
     return NONE;
 }
 
-// @address 0x52c160 ?last_man_berserk_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x545f90 ?last_man_berserk_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short last_man_berserk_get_impulse(long actor_index, class c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -12174,7 +12174,7 @@ short last_man_berserk_get_impulse(long actor_index, class c_behavior_state *sta
     return NONE;
 }
 
-// @address 0x53dfb8 ?vehicle_enter_friendly_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x557e70 ?vehicle_enter_friendly_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short vehicle_enter_friendly_get_impulse(long obj, class c_behavior_state *B)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, obj);
@@ -12232,7 +12232,7 @@ short vehicle_enter_friendly_get_impulse(long obj, class c_behavior_state *B)
     return NONE;
 }
 
-// @address 0x53c158 ?behavior_pursuit_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x555fd8 ?behavior_pursuit_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_pursuit_next(long actor_index, c_behavior_state *state, c_behavior_state *other_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -12263,7 +12263,7 @@ short behavior_pursuit_next(long actor_index, c_behavior_state *state, c_behavio
     return result;
 }
 
-// @address 0x53a0c0 ?behavior_presearch_decide@@YAFJFPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x553f38 ?behavior_presearch_decide@@YAFJFPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 short behavior_presearch_decide(long actor_index, short layer, class c_behavior_state *behavior_state, struct joint_state_datum *joint_state)
 {
     short result = -1;
@@ -12320,7 +12320,7 @@ static __forceinline s_cluster_reference follow_invalid_cluster_reference_get()
     return result;
 }
 // cseries csmemset
-// @address 0x5351a8 ?behavior_follow_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54f010 ?behavior_follow_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_follow_perform(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -12390,7 +12390,7 @@ static __forceinline float behavior_kamikaze_random_range(unsigned long *seed, c
     float random = (float)behavior_kamikaze_random(seed);
     return minimum + (maximum - minimum) * (1.5259022e-05f * random);
 }
-// @address 0x52ea68 ?behavior_kamikaze_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x548840 ?behavior_kamikaze_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_kamikaze_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -12412,7 +12412,7 @@ void behavior_kamikaze_control(long actor_index, c_behavior_state *state)
     }
 }
 
-// @address 0x534b48 ?action_flee_find_flee_position@@YAXJ_NPAVc_flee_state_data@@@Z
+// @address 0x54e970 ?action_flee_find_flee_position@@YAXJ_NPAVc_flee_state_data@@@Z
 void action_flee_find_flee_position(long actor_index, bool unused, c_flee_state_data *state)
 {
     c_flee_state_data *flee = (c_flee_state_data *)state;
@@ -12467,7 +12467,7 @@ void action_flee_find_flee_position(long actor_index, bool unused, c_flee_state_
     flee->needs_position = false;
 }
 
-// @address 0xd2c68 ?action_uncover_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0xe2a38 ?action_uncover_perform@@YA_NJPAVc_behavior_state@@@Z
 bool action_uncover_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -12557,7 +12557,7 @@ bool action_uncover_perform(long actor_index, c_behavior_state *state)
     }
     return result;
 }
-// @address 0x52e8f0 ?behavior_kamikaze_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5486c8 ?behavior_kamikaze_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_kamikaze_perform(long actor_index, c_behavior_state *state)
 {
     kamikaze_state_data *behavior_kamikaze = (kamikaze_state_data *)state;
@@ -12604,7 +12604,7 @@ bool behavior_kamikaze_perform(long actor_index, c_behavior_state *state)
     return result;
 }
 
-// @address 0x5303e8 ?behavior_vehicle_charge_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54a1c0 ?behavior_vehicle_charge_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_vehicle_charge_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -12652,7 +12652,7 @@ static __forceinline float behavior_investigate_distance_squared3d(const real_po
 }
 }
 
-// @address 0x537140 ?action_investigate_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x550fa8 ?action_investigate_perform@@YA_NJPAVc_behavior_state@@@Z
 bool action_investigate_perform(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -12787,7 +12787,7 @@ bool action_investigate_perform(long actor_index, c_behavior_state *state)
     }
     return true;
 }
-// @address 0x52acd0 ?behavior_go_to_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x544ab0 ?behavior_go_to_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_go_to_perform(long actor_index, c_behavior_state *state)
 {
     bool result = false;
@@ -12843,7 +12843,7 @@ bool behavior_go_to_perform(long actor_index, c_behavior_state *state)
     return result;
 }
 static const float k_behavior_stalk_move_distance = 2.5f;
-// @address 0x545ff0 ?behavior_stalk_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55fe48 ?behavior_stalk_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_stalk_perform(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -12913,7 +12913,7 @@ static __forceinline float leap_cover_distance_squared3d(const real_point3d *a, 
     real_vector3d vector;
     return leap_cover_magnitude_squared3d(leap_cover_vector_from_points3d(a, b, &vector));
 }
-// @address 0x5425b8 ?behavior_leap_on_cover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55c450 ?behavior_leap_on_cover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_leap_on_cover_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -12950,7 +12950,7 @@ static __forceinline const real_point3d *behavior_leap_target_point(const real_p
     return result;
 }
 
-// @address 0x52d760 ?behavior_melee_leaping_charge_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x547590 ?behavior_melee_leaping_charge_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_melee_leaping_charge_perform(long actor_index, c_behavior_state *behavior_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -13175,7 +13175,7 @@ bool behavior_melee_leaping_charge_perform(long actor_index, c_behavior_state *b
     return result;
 }
 
-// match: 0x5491b0: plain inline leaves a call to the evaluator and shrinks the callback to 132 bytes.
+// match: 0x563010: plain inline leaves a call to the evaluator and shrinks the callback to 132 bytes.
 static __forceinline void perimeter_evaluate_next_behavior(long actor_index, const actor_datum *actor, perimeter_state_data *data,
     const character_charge_properties *properties, prop_ref_datum *target, short &result)
 {
@@ -13191,7 +13191,7 @@ static __forceinline void perimeter_evaluate_next_behavior(long actor_index, con
             {
                 actor_morph_impl(actor_index, form, false, false);
                 result = -1;
-                // match: 0x5491b0: breaking here redirects both firing-position branches from 0x54934c to 0x5492f8.
+                // match: 0x563010: breaking here redirects both firing-position branches from 0x54934c to 0x5492f8.
                 return;
             }
             form = form == _pureform_stalker ? _pureform_ranged : _pureform_stalker;
@@ -13264,7 +13264,7 @@ static __forceinline void perimeter_evaluate_next_behavior(long actor_index, con
     }
 }
 
-// @address 0x5491b0 behavior_perimeter_next
+// @address 0x563010 behavior_perimeter_next
 extern "C" short behavior_perimeter_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -13275,9 +13275,9 @@ extern "C" short behavior_perimeter_next(long actor_index, c_behavior_state *sta
     perimeter_evaluate_next_behavior(actor_index, actor, data, properties, target, result);
     return result;
 }
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float behavior_perimeter_minimum_distance = 0.1f;
-// @address 0x549618 behavior_perimeter_update
+// @address 0x563478 behavior_perimeter_update
 extern "C" bool behavior_perimeter_update(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -13363,7 +13363,7 @@ static __forceinline float formation_distance_squared2d(const real_point2d *a, c
     float dy = b->y - a->y;
     return dx * dx + dy * dy;
 }
-// @address 0x535b88 ?behavior_formation_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x54f9f0 ?behavior_formation_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 bool behavior_formation_perform(long actor_index, c_behavior_state *state, joint_state_datum *joint_state)
 {
     bool result = true;
@@ -13512,7 +13512,7 @@ bool behavior_formation_perform(long actor_index, c_behavior_state *state, joint
                     c_ai_point3d ai_point;
                     collision_result collision;
 #if defined(_XBOX) && !defined(__clang__)
-                    // match: 0x535b88: 0.5f loads off the k_real_constant_pool_zero base held in a GPR (literal: savegpr 18->19)
+                    // match: 0x54f9f0: 0.5f loads off the k_real_constant_pool_zero base held in a GPR (literal: savegpr 18->19)
                     c_sector_ref sector = pathfinding_find_ground_sector(&position, global_up3d, &ai_point, &collision, k_real_constant_pool_zero[553]);
 #else
                     c_sector_ref sector = pathfinding_find_ground_sector(&position, global_up3d, &ai_point, &collision, 0.5f);
@@ -13554,7 +13554,7 @@ static __forceinline void behavior_cower_path_destination(path_state *state, con
     state->goal = destination;
     state->has_goal = true;
 }
-// @address 0x532330 ?behavior_cower_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x54c108 ?behavior_cower_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_cower_decide(long actor_index, short layer, c_behavior_state *parent_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -13635,7 +13635,7 @@ short behavior_cower_decide(long actor_index, short layer, c_behavior_state *par
 }
 
 
-// @address 0x538048 ?behavior_patrol_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x551eb8 ?behavior_patrol_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_patrol_decide(long actor_index, short layer, c_behavior_state *parent_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -13733,7 +13733,7 @@ short behavior_patrol_decide(long actor_index, short layer, c_behavior_state *pa
     return result;
 }
 
-// @address 0x5458f8 behavior_deploy_turret_perform
+// @address 0x55f738 behavior_deploy_turret_perform
 extern "C" bool behavior_deploy_turret_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -13818,7 +13818,7 @@ static __forceinline void behavior_postcombat_path_input_new(path_input *input, 
     input->destination_object_index = NONE;
     input->hint_cost = danger_cost;
 }
-// @rdata 0x82026484
+// @rdata 0x820266e4
 static const float behavior_postcombat_approach_speed = 1.5f;
 static __forceinline void behavior_postcombat_path_input_set_start(path_input *input, const c_ai_point3d *point, c_sector_ref sector)
 {
@@ -13831,7 +13831,7 @@ static __forceinline void behavior_postcombat_path_input_set_search_bounds(path_
     input->bounded_search = true;
     input->maximum_distance = radius;
 }
-// @address 0x539248 ?behavior_postombat_approach_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5530c0 ?behavior_postombat_approach_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_postombat_approach_perform(long actor_index, class c_behavior_state *state)
 {
     bool result = true;
@@ -13929,7 +13929,7 @@ static __forceinline c_sector_ref &behavior_pursuit_sector_copy(c_sector_ref &se
     return sector;
 }
 
-// @address 0x53be58 ?find_pursuit_position@@YA_NJJ@Z
+// @address 0x555cd8 ?find_pursuit_position@@YA_NJJ@Z
 bool find_pursuit_position(long actor_index, long prop_ref_index)
 {
     bool result = false;
@@ -14010,7 +14010,7 @@ bool find_pursuit_position(long actor_index, long prop_ref_index)
     return result;
 }
 
-// @address 0x538d88 ?postcombat_behavior_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x552c00 ?postcombat_behavior_perform@@YA_NJPAVc_behavior_state@@@Z
 bool postcombat_behavior_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -14045,11 +14045,11 @@ bool postcombat_behavior_perform(long actor_index, c_behavior_state *state)
 }
 
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float behavior_huddle_one = 1.0f;
-// @rdata 0x82024338
+// @rdata 0x82024390
 static const float behavior_huddle_two = 2.0f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float behavior_huddle_round = 0.5f;
 static __forceinline long behavior_huddle_round_ticks(float seconds)
 {
@@ -14073,7 +14073,7 @@ static __forceinline void behavior_huddle_select_firing_position(long actor_inde
         joint->firing_position = actor_active_select_firing_position(actor_index, &context, &position, &index, (path_state *)path.m_data, &found);
     }
 }
-// @address 0x52efa0 ?behavior_huddle_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x548d78 ?behavior_huddle_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 bool behavior_huddle_perform(long actor_index, c_behavior_state *behavior_state, joint_state_datum *joint_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -14082,7 +14082,7 @@ bool behavior_huddle_perform(long actor_index, c_behavior_state *behavior_state,
     if (joint->actor_index == NONE)
         joint->actor_index = actor_index;
     long elapsed = game_time_globals->time - behavior_state->start_time;
-    // match: 0x52efa0: early failure returns merge the move-success and uncovering-clear restore paths.
+    // match: 0x548d78: early failure returns merge the move-success and uncovering-clear restore paths.
     do
     {
         if (elapsed > behavior_huddle_round_ticks(behavior_huddle_two))
@@ -14136,11 +14136,11 @@ bool behavior_huddle_perform(long actor_index, c_behavior_state *behavior_state,
     return result;
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float behavior_destination_height_offset = 1.0f;
 
 
-// @address 0x53ece8 ?vehicle_find_destination@@YA_NJJPATreal_point3d@@PAVc_ai_point3d@@PAVc_sector_ref@@PA_N_N@Z
+// @address 0x558ba0 ?vehicle_find_destination@@YA_NJJPATreal_point3d@@PAVc_ai_point3d@@PAVc_sector_ref@@PA_N_N@Z
 bool vehicle_find_destination(long actor_index, long vehicle_index, real_point3d *point, c_ai_point3d *ai_point, c_sector_ref *sector_ref,
     bool *destination_found, bool use_actor_position)
 {
@@ -14300,7 +14300,7 @@ bool vehicle_find_destination(long actor_index, long vehicle_index, real_point3d
     return result;
 }
 
-// @address 0x53e808 ?behavior_enter_vehicle_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5586c0 ?behavior_enter_vehicle_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_enter_vehicle_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -14387,11 +14387,11 @@ static __forceinline void behavior_equipment_placement_data_set_location(object_
     placement->location = *location;
     placement->placed_by_script = true;
 }
-// @address 0x22b74 k_equipment_activation_markers
+// @address 0x22bd0 k_equipment_activation_markers
 #if !defined(_XBOX) || defined(__clang__)
 const long k_equipment_activation_markers[2] = { 0xe1, 0x334 };
 #endif
-// @address 0x52e5d0 ?equipment_activate_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5483a8 ?equipment_activate_impulse_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short equipment_activate_impulse_get_impulse(long actor_index, c_behavior_state *state)
 {
     short result = 0;
@@ -14433,7 +14433,7 @@ short equipment_activate_impulse_get_impulse(long actor_index, c_behavior_state 
 }
 
 
-// @address 0x540010 ?behavior_vehicle_pickup_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x559ec8 ?behavior_vehicle_pickup_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_vehicle_pickup_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -14531,8 +14531,8 @@ bool behavior_vehicle_pickup_perform(long actor_index, c_behavior_state *state)
     return result;
 }
 
-static const float k_jump_probe_distance = 2.0f; // @rdata 0x820242d8
-// @address 0xc84e0 actor_try_jump_escape
+static const float k_jump_probe_distance = 2.0f; // @rdata 0x82024334
+// @address 0xd8300 actor_try_jump_escape
 extern "C" bool actor_try_jump_escape(long actor_index, path_state *path, float distance)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -14600,7 +14600,7 @@ extern "C" bool actor_try_jump_escape(long actor_index, path_state *path, float 
     }
     return true;
 }
-// @address 0x547450 ?behavior_cure_isolation_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x5612a8 ?behavior_cure_isolation_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_cure_isolation_perform(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -14739,12 +14739,12 @@ static __forceinline bool behavior_fight_air_destination(const c_destination_ord
     case 0:
     case 1:
     case 4: air = false; break;
-    // match: 0x533ab0: without it the switch gains a cmplwi 4/bgt bounds check and r25-r27 rotate
+    // match: 0x54d8d8: without it the switch gains a cmplwi 4/bgt bounds check and r25-r27 rotate
     default: __assume(0); break;
     }
     return air;
 }
-// @address 0x533ab0 ?behavior_fight_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54d8d8 ?behavior_fight_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_fight_perform(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -14818,10 +14818,10 @@ static __forceinline bool behavior_cure_isolation_mover_has_variable_camera_up(l
         result = true;
     return result;
 }
-// @address 0x546798 ?cure_isolation_test_vector@@YAFJPBTreal_vector3d@@0PAUpath_state@@MPAM@Z
+// @address 0x5605f0 ?cure_isolation_test_vector@@YAFJPBTreal_vector3d@@0PAUpath_state@@MPAM@Z
 short cure_isolation_test_vector(long actor_index, const real_vector3d *direction, const real_vector3d *up, path_state *path, float range, float *out_distance)
 {
-    // match: 0x546798: value range assumption guides branch lowering
+    // match: 0x5605f0: value range assumption guides branch lowering
     __assume(direction != 0);
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
     collision_result collision;
@@ -14893,7 +14893,7 @@ static __forceinline bool behavior_actor_set_persistent_movement_override(
     long actor_index, const real_point3d *point, const real_vector3d *direction, float speed, short ticks)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
-    // match: 0x546b70: the position copy makes the inlined dot_product3d fmadds take position in frA (using point directly swaps frA and frB)
+    // match: 0x5609c8: the position copy makes the inlined dot_product3d fmadds take position in frA (using point directly swaps frA and frB)
     const real_point3d *position = point;
     actor_persistent_movement *persistent = &actor->persistent_movement;
     persistent->direction = *direction;
@@ -14903,7 +14903,7 @@ static __forceinline bool behavior_actor_set_persistent_movement_override(
     actor->flags = (actor->flags & ~8) | 0x20;
     return true;
 }
-// @address 0x546b70 ?cure_isolation_visible_enemy@@YA_NJPAUpath_state@@M@Z
+// @address 0x5609c8 ?cure_isolation_visible_enemy@@YA_NJPAUpath_state@@M@Z
 bool cure_isolation_visible_enemy(long actor_index, path_state *path, float distance)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -14944,7 +14944,7 @@ bool cure_isolation_visible_enemy(long actor_index, path_state *path, float dist
     }
     return result;
 }
-// @address 0x546e50 ?cure_isolation_attached_vehicle@@YA_NJPAUseat_entry_info@@PAVc_cure_isolation_data@@PAUpath_state@@@Z
+// @address 0x560ca8 ?cure_isolation_attached_vehicle@@YA_NJPAUseat_entry_info@@PAVc_cure_isolation_data@@PAUpath_state@@@Z
 bool cure_isolation_attached_vehicle(long actor_index, seat_entry_info *seat, c_cure_isolation_data *data, path_state *path)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -14980,7 +14980,7 @@ static __forceinline real_vector3d *cure_isolation_point_from_line3d(const real_
     result->k = point->k + vector->k * t;
     return result;
 }
-// @address 0x547058 ?cure_isolation_undirected@@YA_NJPAUpath_state@@M@Z
+// @address 0x560eb0 ?cure_isolation_undirected@@YA_NJPAUpath_state@@M@Z
 bool cure_isolation_undirected(long actor_index, path_state *path, float distance)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -15018,7 +15018,7 @@ bool cure_isolation_undirected(long actor_index, path_state *path, float distanc
 }
 
 
-// @address 0x531930 ?behavior_vehicle_cover_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54b708 ?behavior_vehicle_cover_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_vehicle_cover_perform(long actor_index, c_behavior_state *state)
 {
     bool result = true;
@@ -15123,7 +15123,7 @@ static __forceinline unsigned char behavior_unit_use_equipment(long unit_index)
 }
 
 
-// @address 0x549ac0 ?bubbleshield_get_impulse@@YAXJ@Z
+// @address 0x563920 ?bubbleshield_get_impulse@@YAXJ@Z
 void bubbleshield_get_impulse(long actor_index)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -15149,7 +15149,7 @@ void bubbleshield_get_impulse(long actor_index)
     unit_delete_current_equipment(actor->unit_index);
 }
 
-// @address 0x549bd0 behavior_equipment_use_on_target
+// @address 0x563a30 behavior_equipment_use_on_target
 extern "C" void behavior_equipment_use_on_target(long actor_index, short mode)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -15262,7 +15262,7 @@ extern "C" void behavior_equipment_use_on_target(long actor_index, short mode)
         actor->equipment_target = target;
     }
 }
-// @address 0xc1e48 behavior_compute_avoid_vector
+// @address 0xd1c70 behavior_compute_avoid_vector
 extern "C" bool behavior_compute_avoid_vector(long actor_index, float minimum_magnitude, real_vector3d *avoid_vector)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -15341,7 +15341,7 @@ extern "C" bool behavior_compute_avoid_vector(long actor_index, float minimum_ma
     return result;
 }
 
-// @address 0x545198 ?behavior_grapple_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55efd8 ?behavior_grapple_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_grapple_perform(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -15415,7 +15415,7 @@ static __forceinline bool behavior_vehicle_flip_stationary(long vehicle_index)
     return result;
 }
 
-// @address 0x541a68
+// @address 0x55b938
 bool behavior_vehicle_flip_perform(long actor_index, c_behavior_state *state, joint_state_datum *joint_state)
 {
     bool result = true;
@@ -15470,7 +15470,7 @@ bool behavior_vehicle_flip_perform(long actor_index, c_behavior_state *state, jo
                 }
                 if (joint_flip->ready_count == joint_state->member_count)
                 {
-                    // match: 0x541a68: pointer __restrict qualifier prevents alias reload
+                    // match: 0x55b938: pointer __restrict qualifier prevents alias reload
                     const joint_vehicle_flip_data *__restrict action_joint = joint_flip;
                     zeroed_action_request request;
                     request.type = 21;
@@ -15530,7 +15530,7 @@ static __forceinline void behavior_melee_charge_actor_scream(long actor_index, s
     if (actor->unit_index != NONE)
         unit_scream(actor->unit_index, scream_type, -1, 13, 0, 0);
 }
-// @address 0x52c4e0
+// @address 0x546310
 bool behavior_melee_charge_perform(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -15775,7 +15775,7 @@ bool behavior_melee_charge_perform(long actor_index, c_behavior_state *state)
     return result;
 }
 
-// @address 0x5485d0 ?behavior_activity_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x562430 ?behavior_activity_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_activity_activate(long actor_index, c_behavior_state *behavior_state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -15833,7 +15833,7 @@ static __forceinline unit_datum *behavior_equipment_weapon_unit(long unit_index)
     return (unit_datum *)BEHAVIOR_DATUM_GET(object_header_data, s_object_header, (unsigned short)unit_index)->datum;
 }
 
-// @address 0xc2d80 behavior_equipment_get_impulse
+// @address 0xd2ba8 behavior_equipment_get_impulse
 extern "C" short behavior_equipment_get_impulse(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -15934,7 +15934,7 @@ extern "C" short behavior_equipment_get_impulse(long actor_index, const s_behavi
                 behavior_equipment_use_on_target(actor_index, 0);
                 break;
             default:
-                // match: 0xc2d80: unreachable hint omits dead branch check
+                // match: 0xd2ba8: unreachable hint omits dead branch check
                 __assume(0);
             }
         }
@@ -15954,7 +15954,7 @@ typedef char behavior_prop_view_pursuit_offset[(offsetof(prop_view, pursuit) == 
 typedef char behavior_prop_view_facing_offset[(offsetof(prop_view, saved_facing) == 0x6c) ? 1 : -1];
 typedef char behavior_prop_view_size[(sizeof(prop_view) == 0x8c) ? 1 : -1];
 
-// @address 0x72ec48 ?behavior_presearch_children@@3PAUchild_entry@@A
+// @address 0x74ec48 ?behavior_presearch_children@@3PAUchild_entry@@A
 child_entry behavior_presearch_children[6] = {
     { 51, 0, false, 2, NONE, 0.0f },
     { 50, 0, false, 1, 6, 1.0f },
@@ -16018,7 +16018,7 @@ typedef char behavior_sleep_idle_dialogue_ticks_offset[(offsetof(sleep_state, id
 typedef char behavior_vehicle_ram_direction_offset[(offsetof(vehicle_ram_activate_state_data, direction) == 0x28) ? 1 : -1];
 typedef char behavior_vehicle_ram_paralysis_ticks_offset[(offsetof(vehicle_ram_activate_state_data, paralysis_ticks) == 0x38) ? 1 : -1];
 
-// @address 0x543da0 ?behavior_coverfriend_flush_actor@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55fa90 ?behavior_coverfriend_flush_actor@@YAXJPAVc_behavior_state@@J@Z
 void behavior_coverfriend_flush_actor(long actor_index, c_behavior_state *state, long index)
 {
     natural_coverfriend_state *data = static_cast<natural_coverfriend_state *>(state);
@@ -16026,7 +16026,7 @@ void behavior_coverfriend_flush_actor(long actor_index, c_behavior_state *state,
         data->actor_index = NONE;
 }
 
-// @address 0x543da0 ?leap_on_cover_flush_object@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55fa90 ?leap_on_cover_flush_object@@YAXJPAVc_behavior_state@@J@Z
 void leap_on_cover_flush_object(long actor_index, c_behavior_state *state, long index)
 {
     leap_on_cover_state *data = static_cast<leap_on_cover_state *>(state);
@@ -16034,7 +16034,7 @@ void leap_on_cover_flush_object(long actor_index, c_behavior_state *state, long 
         data->object_index = NONE;
 }
 
-// @address 0x543da0 ?retreat_flush_prop@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55fa90 ?retreat_flush_prop@@YAXJPAVc_behavior_state@@J@Z
 void retreat_flush_prop(long actor_index, c_behavior_state *state, long index)
 {
     retreat_state *data = static_cast<retreat_state *>(state);
@@ -16042,7 +16042,7 @@ void retreat_flush_prop(long actor_index, c_behavior_state *state, long index)
         data->target = NONE;
 }
 
-// @address 0x543da0 ?flee_flush_actor@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55fa90 ?flee_flush_actor@@YAXJPAVc_behavior_state@@J@Z
 void flee_flush_actor(long actor_index, c_behavior_state *state, long index)
 {
     c_flee_state_data *data = static_cast<c_flee_state_data *>(state);
@@ -16050,7 +16050,7 @@ void flee_flush_actor(long actor_index, c_behavior_state *state, long index)
         data->target = NONE;
 }
 
-// @address 0x543da0 ?behavior_postcombat_approach_flush_actor@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55fa90 ?behavior_postcombat_approach_flush_actor@@YAXJPAVc_behavior_state@@J@Z
 void behavior_postcombat_approach_flush_actor(long actor_index, c_behavior_state *state, long index)
 {
     postcombat_approach_state *data = static_cast<postcombat_approach_state *>(state);
@@ -16058,7 +16058,7 @@ void behavior_postcombat_approach_flush_actor(long actor_index, c_behavior_state
         data->target = NONE;
 }
 
-// @address 0x540438 ?behavior_stalk_flush_prop@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55a2f0 ?behavior_stalk_flush_prop@@YAXJPAVc_behavior_state@@J@Z
 void behavior_stalk_flush_prop(long actor_index, c_behavior_state *state, long index)
 {
     stalk_state_data *data = static_cast<stalk_state_data *>(state);
@@ -16066,7 +16066,7 @@ void behavior_stalk_flush_prop(long actor_index, c_behavior_state *state, long i
         data->prop_index = NONE;
 }
 
-// @address 0x540438 ?vehicle_pickup_flush_object@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55a2f0 ?vehicle_pickup_flush_object@@YAXJPAVc_behavior_state@@J@Z
 void vehicle_pickup_flush_object(long actor_index, c_behavior_state *state, long index)
 {
     vehicle_pickup_state_data *data = static_cast<vehicle_pickup_state_data *>(state);
@@ -16074,7 +16074,7 @@ void vehicle_pickup_flush_object(long actor_index, c_behavior_state *state, long
         data->unit_index = NONE;
 }
 
-// @address 0x540438 ?behavior_postcombat_flush_prop@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x55a2f0 ?behavior_postcombat_flush_prop@@YAXJPAVc_behavior_state@@J@Z
 void behavior_postcombat_flush_prop(long actor_index, c_behavior_state *state, long index)
 {
     postcombat_state *data = static_cast<postcombat_state *>(state);
@@ -16082,7 +16082,7 @@ void behavior_postcombat_flush_prop(long actor_index, c_behavior_state *state, l
         data->target = NONE;
 }
 
-// @address 0x543878 ?flee_flush_firing_position_indices@@YAXJPAVc_behavior_state@@_N@Z
+// @address 0x54eb98 ?flee_flush_firing_position_indices@@YAXJPAVc_behavior_state@@_N@Z
 void flee_flush_firing_position_indices(long actor_index, c_behavior_state *state, bool bsp_only)
 {
     c_flee_state_data *data = static_cast<c_flee_state_data *>(state);
@@ -16090,13 +16090,13 @@ void flee_flush_firing_position_indices(long actor_index, c_behavior_state *stat
         data->firing_position = FP_REF_NONE;
 }
 
-// @address 0x52d500 ?behavior_grapple_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x547330 ?behavior_grapple_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_grapple_deactivate(long actor_index, c_behavior_state *state)
 {
     BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index)->child_test_times[2] = game_time_globals->time;
 }
 
-// @address 0x52e2a0 ?behavior_combat_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x544c88 ?behavior_combat_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_combat_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -16106,7 +16106,7 @@ bool behavior_combat_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x570968 ?behavior_pursuit_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0xcf560 ?behavior_pursuit_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_pursuit_get_desire(long actor_index, const s_behavior_input *, const s_behavior_arguments *)
 {
     short desire = 0;
@@ -16116,7 +16116,7 @@ short behavior_pursuit_get_desire(long actor_index, const s_behavior_input *, co
     return desire;
 }
 
-// @address 0x570968 ?behavior_vehicle_cover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0xcf560 ?behavior_vehicle_cover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_vehicle_cover_get_desire(long actor_index, const s_behavior_input *, const s_behavior_arguments *)
 {
     short desire = 0;
@@ -16126,324 +16126,324 @@ short behavior_vehicle_cover_get_desire(long actor_index, const s_behavior_input
     return desire;
 }
 
-// @address 0x570fd0 ?behavior_combat_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x5480d0 ?behavior_combat_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_combat_decide(long actor_index, short layer, c_behavior_state *state)
 {
     return behavior_decide_prioritized(actor_index, layer, state);
 }
 
-// @address 0x570fd0 ?behavior_broken_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x5480d0 ?behavior_broken_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_broken_decide(long actor_index, short layer, c_behavior_state *state)
 {
     return behavior_decide_prioritized(actor_index, layer, state);
 }
 
-// @address 0x535068 ?behavior_follow_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54eed0 ?behavior_follow_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_follow_activate(long actor_index, c_behavior_state *state)
 {
     behavior_actor_path_clear(actor_index);
     return true;
 }
 
-// @address 0x535068 ?behavior_postsearch_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54eed0 ?behavior_postsearch_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_postsearch_activate(long actor_index, c_behavior_state *state)
 {
     behavior_actor_path_clear(actor_index);
     return true;
 }
 
-// @address 0x42d380 ?behavior_root_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55a910 ?behavior_root_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_root_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 1;
 }
 
-// @address 0x572e60 ?behavior_root_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55a390 ?behavior_root_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_root_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -2;
 }
 
-// @address 0x42d380 ?behavior_null_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55a910 ?behavior_null_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_null_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 1;
 }
 
-// @address 0x572e60 ?behavior_null_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55a390 ?behavior_null_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_null_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -2;
 }
 
-// @address 0x1c1258 ?behavior_null_discrete_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x1d10f0 ?behavior_null_discrete_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_null_discrete_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -1;
 }
 
-// @address 0x42d380 ?behavior_guard_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55a910 ?behavior_guard_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_guard_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 1;
 }
 
-// @address 0x45fc28 ?behavior_ready_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55abc8 ?behavior_ready_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_ready_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 3;
 }
 
-// @address 0x5bec98 ?behavior_ready_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_ready_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_ready_deactivate(long, c_behavior_state *)
 {
 }
 
-// @address 0x45fc28 ?behavior_broken_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55abc8 ?behavior_broken_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_broken_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 3;
 }
 
-// @address 0x572e60 ?behavior_huddle_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55a390 ?behavior_huddle_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_huddle_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -2;
 }
 
-// @address 0x5bec98 ?behavior_huddle_debug@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x233de8 ?behavior_huddle_debug@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 void behavior_huddle_debug(long, c_behavior_state *, joint_state_datum *)
 {
 }
 
-// @address 0x5bec98 ?behavior_fight_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_fight_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
 void behavior_fight_clear_non_deterministic_behavior_state(c_behavior_state *)
 {
 }
 
-// @address 0x5bec98 ?behavior_flank_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_flank_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_flank_deactivate(long, c_behavior_state *)
 {
 }
 
-// @address 0x42d380 ?behavior_destroy_cover_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?behavior_destroy_cover_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_destroy_cover_activate(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x42d380 ?behavior_destroy_cover_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?behavior_destroy_cover_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_destroy_cover_perform(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x5bec98 ?behavior_suppress_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_suppress_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
 void behavior_suppress_clear_non_deterministic_behavior_state(c_behavior_state *)
 {
 }
 
-// @address 0x5bec98 ?behavior_leap_on_cover_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_leap_on_cover_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
 void behavior_leap_on_cover_clear_non_deterministic_behavior_state(c_behavior_state *)
 {
 }
 
-// @address 0x5bec98 ?behavior_uncover_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_uncover_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_uncover_deactivate(long, c_behavior_state *)
 {
 }
 
-// @address 0x5bec98 ?behavior_uncover_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_uncover_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
 void behavior_uncover_clear_non_deterministic_behavior_state(c_behavior_state *)
 {
 }
 
-// @address 0x45fc28 ?behavior_pursuit_sync_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55abc8 ?behavior_pursuit_sync_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_pursuit_sync_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 3;
 }
 
-// @address 0x5bec98 ?behavior_pursuit_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_pursuit_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
 void behavior_pursuit_clear_non_deterministic_behavior_state(c_behavior_state *)
 {
 }
 
-// @address 0x42d298 ?behavior_self_preservation_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x1c3400 ?behavior_self_preservation_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_self_preservation_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 0;
 }
 
-// @address 0x5bec98 ?behavior_cover_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_cover_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
 void behavior_cover_clear_non_deterministic_behavior_state(c_behavior_state *)
 {
 }
 
-// @address 0x42d380 ?behavior_avoid_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?behavior_avoid_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_avoid_perform(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x45fc28 ?behavior_emerge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55abc8 ?behavior_emerge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_emerge_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 3;
 }
 
-// @address 0x42d380 ?behavior_emerge_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x55a910 ?behavior_emerge_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 bool behavior_emerge_perform(long, c_behavior_state *, joint_state_datum *)
 {
     return true;
 }
 
-// @address 0x42d298 ?behavior_retreat_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x1c3400 ?behavior_retreat_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_retreat_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 0;
 }
 
-// @address 0x5bec98 ?behavior_flee_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_flee_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_flee_deactivate(long, c_behavior_state *)
 {
 }
 
-// @address 0x45fc28 ?behavior_cower_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55abc8 ?behavior_cower_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_cower_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 3;
 }
 
-// @address 0x5bec98 ?behavior_cower_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_cower_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
 void behavior_cower_clear_non_deterministic_behavior_state(c_behavior_state *)
 {
 }
 
-// @address 0x1c1258 ?behavior_ambush_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x1d10f0 ?behavior_ambush_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_ambush_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -1;
 }
 
-// @address 0x42d380 ?behavior_ambush_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?behavior_ambush_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_ambush_activate(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x5bec98 ?behavior_ambush_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_ambush_deactivate@@YAXJPAVc_behavior_state@@@Z
 void behavior_ambush_deactivate(long, c_behavior_state *)
 {
 }
 
-// @address 0x45fc28 ?behavior_coordinated_ambush_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55abc8 ?behavior_coordinated_ambush_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_coordinated_ambush_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 3;
 }
 
-// @address 0x572e60 ?behavior_vehicle_fight_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55a390 ?behavior_vehicle_fight_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_vehicle_fight_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -2;
 }
 
-// @address 0x42d380 ?behavior_vehicle_avoid_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?behavior_vehicle_avoid_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_vehicle_avoid_perform(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x42d380 ?behavior_pickup_player_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?behavior_pickup_player_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_pickup_player_perform(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x5bec98 ?behavior_pickup_player_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_pickup_player_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_pickup_player_control(long, c_behavior_state *)
 {
 }
 
-// @address 0x5bec98 ?behavior_vehicle_flip_debug@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x233de8 ?behavior_vehicle_flip_debug@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 void behavior_vehicle_flip_debug(long, c_behavior_state *, joint_state_datum *)
 {
 }
 
-// @address 0x5bec98 ?behavior_postcombat_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_postcombat_clear_non_deterministic_behavior_state@@YAXPAVc_behavior_state@@@Z
 void behavior_postcombat_clear_non_deterministic_behavior_state(c_behavior_state *)
 {
 }
 
-// @address 0x5bec98 ?behavior_postombat_approach_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_postombat_approach_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_postombat_approach_control(long, c_behavior_state *)
 {
 }
 
-// @address 0x42d380 ?behavior_alert_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55a910 ?behavior_alert_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_alert_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 1;
 }
 
-// @address 0x572e60 ?behavior_alert_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55a390 ?behavior_alert_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_alert_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -2;
 }
 
-// @address 0x42d380 ?behavior_idle_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55a910 ?behavior_idle_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_idle_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 1;
 }
 
-// @address 0x572e60 ?behavior_idle_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55a390 ?behavior_idle_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_idle_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -2;
 }
 
-// @address 0x42d380 ?behavior_wander_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?behavior_wander_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_wander_activate(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x5bec98 ?behavior_patrol_debug@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_patrol_debug@@YAXJPAVc_behavior_state@@@Z
 void behavior_patrol_debug(long, c_behavior_state *)
 {
 }
 
-// @address 0x572e60 ?behavior_sleep_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55a390 ?behavior_sleep_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_sleep_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -2;
 }
 
-// @address 0x5bec98 ?behavior_grapple_flush_object@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x233de8 ?behavior_grapple_flush_object@@YAXJPAVc_behavior_state@@J@Z
 void behavior_grapple_flush_object(long, c_behavior_state *, long)
 {
 }
 
-// @address 0x45fc28 ?behavior_go_to_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55abc8 ?behavior_go_to_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_go_to_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 3;
 }
 
-// @address 0x5bec98 ?behavior_posture_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_posture_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_posture_control(long, c_behavior_state *)
 {
 }
 
-// @address 0x5bec98 ?behavior_cure_isolation_debug@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_cure_isolation_debug@@YAXJPAVc_behavior_state@@@Z
 void behavior_cure_isolation_debug(long, c_behavior_state *)
 {
 }
 
-// @address 0x72edf8 ?behavior_root_children@@3PAUchild_entry@@A
+// @address 0x74edf8 ?behavior_root_children@@3PAUchild_entry@@A
 child_entry behavior_root_children[39] = {
     { 188, 0, true, 3, 12, 0.0f },
     { 4, 0, true, 0, -1, 0.0f },
@@ -16486,7 +16486,7 @@ child_entry behavior_root_children[39] = {
     { 134, 0, false, 0, -1, 0.0f },
 };
 
-// @address 0xd14b0 ?behavior_combat_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x54cd10 ?behavior_combat_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_combat_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     actor_datum *actor = BEHAVIOR_DATUM_GET(actor_data, actor_datum, actor_index);
@@ -16499,56 +16499,56 @@ short behavior_combat_get_desire(long actor_index, const s_behavior_input *input
     return desire;
 }
 
-// @address 0x7c4610 ?root_behavior@@3VMutex_group@@A
+// @address 0x7e5070 ?root_behavior@@3VMutex_group@@A
 Mutex_group root_behavior = Mutex_group(1, -1, behavior_root_get_desire, behavior_root_next, 0, 0, -1,
     behavior_decide_prioritized, 39, behavior_root_children);
 
-// @address 0x7c4200 ?null_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4c60 ?null_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior null_behavior = Primitive_behavior(2, -1, behavior_null_get_desire, behavior_null_next, 0, 0,
     -1, 0, 0);
 
-// @address 0x7c4250 ?null_discrete_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4cb0 ?null_discrete_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior null_discrete_behavior = Primitive_behavior(3, -1, behavior_null_get_desire,
     behavior_null_discrete_next, 0, 0, -1, 0, 0);
 
-// @address 0x7c42a0 ?obey_behavior@@3VMutex_group@@A
+// @address 0x7e4d00 ?obey_behavior@@3VMutex_group@@A
 Mutex_group obey_behavior = Mutex_group(4, -1, behavior_obey_get_desire, behavior_obey_next,
     behavior_obey_activate, behavior_obey_deactivate, -1, behavior_obey_decide, 0, 0);
 
-// @address 0x7c4110 ?guard_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4b70 ?guard_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior guard_behavior = Primitive_behavior(5, -1, behavior_guard_get_desire, behavior_guard_next,
     behavior_guard_activate, 0, -1, behavior_guard_perform, behavior_guard_control, 0, 0, 0, 0,
     behavior_guard_flush_firing_position_indices);
 
-// @address 0x7c4050 ?follow_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4ab0 ?follow_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior follow_behavior = Primitive_behavior(6, 0x3ff00fff, behavior_follow_get_desire,
     behavior_follow_next, behavior_follow_activate, 0, -1, behavior_follow_perform, behavior_follow_control);
 
-// @address 0x72f688 ?behavior_ready_children@@3PAUchild_entry@@A
+// @address 0x74f688 ?behavior_ready_children@@3PAUchild_entry@@A
 child_entry behavior_ready_children[1] = {
     { 2, 0, false, 0, -1, 0.0f },
 };
 
-// @address 0x7c4d48 ?ready_behavior@@3VMutex_group@@A
+// @address 0x7e57a8 ?ready_behavior@@3VMutex_group@@A
 Mutex_group ready_behavior = Mutex_group(7, 0x3ff017fc, behavior_ready_get_desire, behavior_ready_next,
     behavior_ready_activate, behavior_ready_deactivate, -1, behavior_ready_decide, 1, behavior_ready_children);
 
-// @address 0x7c4e20 ?destroy_obstacle_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5880 ?destroy_obstacle_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior destroy_obstacle_behavior = Primitive_behavior(9, 0x3ff007fe,
     behavior_destroy_obstacle_get_desire, behavior_destroy_obstacle_next, behavior_destroy_obstacle_activate, 0,
     -1, behavior_destroy_obstacle_perform, behavior_destroy_obstacle_control);
 
-// @address 0x7c4f80 ?perch_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e59e0 ?perch_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior perch_behavior = Primitive_behavior(10, 0x3ff007ff, behavior_perch_get_desire,
     behavior_perch_next, behavior_perch_activate, 0, -1, behavior_perch_perform, behavior_perch_control, 0, 0,
     0, 0, behavior_perch_flush_firing_position_indices);
 
-// @address 0x7c4fd0 ?coverfriend_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5a30 ?coverfriend_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior coverfriend_behavior = Primitive_behavior(11, 0x3ff00ffe, behavior_coverfriend_get_desire,
     behavior_coverfriend_next, behavior_coverfriend_activate, 0, -1, 0, behavior_coverfriend_control,
     behavior_coverfriend_flush_actor);
 
-// @address 0x72e0a0 ?behavior_combat_children@@3PAUchild_entry@@A
+// @address 0x74e0a0 ?behavior_combat_children@@3PAUchild_entry@@A
 child_entry behavior_combat_children[22] = {
     { 24, 0, true, 0, -1, 0.0f, true, { 5, 0, 0.0f } },
     { 24, 0, true, 0, -1, 0.0f, true, { 0, 0, 0.0f } },
@@ -16574,11 +16574,11 @@ child_entry behavior_combat_children[22] = {
     { 25, 0, true, 0, -1, 0.0f },
 };
 
-// @address 0x7c3a40 ?combat_behavior@@3VMutex_group@@A
+// @address 0x7e44a0 ?combat_behavior@@3VMutex_group@@A
 Mutex_group combat_behavior = Mutex_group(13, 0x3ff01ffc, behavior_combat_get_desire, behavior_combat_next,
     behavior_combat_activate, 0, 1, behavior_combat_decide, 22, behavior_combat_children);
 
-// @address 0x72e418 ?behavior_broken_children@@3PAUchild_entry@@A
+// @address 0x74e418 ?behavior_broken_children@@3PAUchild_entry@@A
 child_entry behavior_broken_children[6] = {
     { 16, 0, true, 0, -1, 0.0f },
     { 17, 0, true, 2, -1, 0.0f },
@@ -16588,41 +16588,41 @@ child_entry behavior_broken_children[6] = {
     { 22, 0, true, 0, -1, 0.0f },
 };
 
-// @address 0x7c3bb0 ?broken_behavior@@3VMutex_group@@A
+// @address 0x7e4610 ?broken_behavior@@3VMutex_group@@A
 Mutex_group broken_behavior = Mutex_group(15, 0x3f7007ff, behavior_broken_get_desire, 0, behavior_stow_weapon,
     0, 1, behavior_broken_decide, 6, behavior_broken_children);
 
-// @address 0x7c3b2c ?huddle_impulse@@3VBehavior_impulse@@A
+// @address 0x7e458c ?huddle_impulse@@3VBehavior_impulse@@A
 Behavior_impulse huddle_impulse = Behavior_impulse(16, 0x3ff007ff, huddle_impulse_get_impulse);
 
-// @address 0x7c3b40 ?huddle_behavior@@3VJoint_primitive_behavior@@A
+// @address 0x7e45a0 ?huddle_behavior@@3VJoint_primitive_behavior@@A
 Joint_primitive_behavior huddle_behavior = Joint_primitive_behavior(17, 0x3ff007ff, behavior_huddle_get_desire,
     behavior_huddle_next, behavior_huddle_activate, behavior_huddle_deactivate, -1, behavior_huddle_perform,
     behavior_huddle_control, _joint_type_blackboard, 0, 2, 10, -1.0f, 0, 0, 0, 0,
     behavior_huddle_flush_firing_points, behavior_huddle_debug, 0);
 
-// @address 0x7c3ab8 ?kamikaze_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4518 ?kamikaze_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior kamikaze_behavior = Primitive_behavior(18, 0x3ff007ff, 0, behavior_kamikaze_next,
     behavior_kamikaze_activate, behavior_kamikaze_deactivate, 1, behavior_kamikaze_perform,
     behavior_kamikaze_control, 0, 0, behavior_kamikaze_flush_object);
 
-// @address 0x7c3aa4 ?broken_kamikaze_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4504 ?broken_kamikaze_impulse@@3VBehavior_impulse@@A
 Behavior_impulse broken_kamikaze_impulse = Behavior_impulse(19, 0x3ff007ff, broken_kamikaze_impulse_get_impulse);
 
-// @address 0x7c3a90 ?broken_berserk_impulse@@3VBehavior_impulse@@A
+// @address 0x7e44f0 ?broken_berserk_impulse@@3VBehavior_impulse@@A
 Behavior_impulse broken_berserk_impulse = Behavior_impulse(20, 0x3ff007ff, broken_berserk_impulse_get_impulse);
 
-// @address 0x7c3b04 ?broken_flee_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4564 ?broken_flee_impulse@@3VBehavior_impulse@@A
 Behavior_impulse broken_flee_impulse = Behavior_impulse(21, 0x3ff007ff, broken_flee_impulse_get_impulse);
 
-// @address 0x7c3b18 ?broken_scatter_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4578 ?broken_scatter_impulse@@3VBehavior_impulse@@A
 Behavior_impulse broken_scatter_impulse = Behavior_impulse(22, 0x3ff007ff, broken_scatter_get_impulse);
 
-// @address 0x7c5390 ?equipment_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5df0 ?equipment_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior equipment_behavior = Primitive_behavior(24, 0x2bf007ff, behavior_equipment_get_impulse, 0, 0,
     0, -1, 0, 0);
 
-// @address 0x72e5e0 ?behavior_engage_children@@3PAUchild_entry@@A
+// @address 0x74e5e0 ?behavior_engage_children@@3PAUchild_entry@@A
 child_entry behavior_engage_children[26] = {
     { 33, 0, true, 0, -1, 0.0f },
     { 32, 0, true, 0, -1, 0.0f },
@@ -16652,112 +16652,112 @@ child_entry behavior_engage_children[26] = {
     { 5, 0, true, 0, -1, 0.0f },
 };
 
-// @address 0x7c3f58 ?engage_behavior@@3VMutex_group@@A
+// @address 0x7e49b8 ?engage_behavior@@3VMutex_group@@A
 Mutex_group engage_behavior = Mutex_group(25, 0x3ff01ffc, behavior_engage_get_desire, behavior_engage_next,
     behavior_engage_activate, 0, 13, behavior_engage_decide, 26, behavior_engage_children);
 
-// @address 0x7c3fb0 ?fight_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4a10 ?fight_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior fight_behavior = Primitive_behavior(26, 0x3ff017f8, behavior_fight_get_desire,
     behavior_fight_next, behavior_fight_activate, 0, -1, behavior_fight_perform, behavior_fight_control, 0, 0,
     0, 0, 0, 0, behavior_fight_clear_non_deterministic_behavior_state);
 
-// @address 0x7c39a0 ?melee_charge_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4400 ?melee_charge_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior melee_charge_behavior = Primitive_behavior(27, 0x3ff007f0, behavior_melee_charge_get_desire,
     charge_children_next, behavior_melee_charge_activate, behavior_melee_charge_deactivate, -1,
     behavior_melee_charge_perform, behavior_melee_charge_control);
 
-// @address 0x7c39f0 ?melee_leaping_charge_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4450 ?melee_leaping_charge_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior melee_leaping_charge_behavior = Primitive_behavior(28, 0x3fb007c0,
     behavior_melee_leaping_charge_get_desire, charge_children_next, behavior_melee_leaping_charge_activate,
     behavior_melee_leaping_charge_deactivate, -1, behavior_melee_leaping_charge_perform,
     behavior_melee_leaping_charge_control);
 
-// @address 0x7c4a08 ?surprise_behavior@@3VJoint_primitive_behavior@@A
+// @address 0x7e5468 ?surprise_behavior@@3VJoint_primitive_behavior@@A
 Joint_primitive_behavior surprise_behavior = Joint_primitive_behavior(29, 0x3ff00780,
     behavior_surprise_get_desire, behavior_surprise_next, behavior_surprise_activate, 0, -1,
     behavior_surprise_perform, behavior_surprise_control, _joint_type_blackboard, 0, 1, 10, -1.0f, 0, 0,
     behavior_surprise_flush_object, 0, 0, 0, 0);
 
-// @address 0x7c3ec8 ?grenade_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4928 ?grenade_impulse@@3VBehavior_impulse@@A
 Behavior_impulse grenade_impulse = Behavior_impulse(30, 0x3ff007fe, behavior_update_grenade_throw);
 
-// @address 0x7c3ea0 ?anti_vehicle_grenade_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4900 ?anti_vehicle_grenade_impulse@@3VBehavior_impulse@@A
 Behavior_impulse anti_vehicle_grenade_impulse = Behavior_impulse(31, 0x3ff007f0,
     impulse_anti_vehicle_grenade_get_impulse);
 
-// @address 0x7c5110 ?stalk_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5b70 ?stalk_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior stalk_behavior = Primitive_behavior(32, 0x3fd00780, behavior_stalk_get_desire,
     behavior_stalk_next, behavior_stalk_activate, behavior_stalk_deactivate, -1, behavior_stalk_perform,
     behavior_stalk_control, 0, behavior_stalk_flush_prop);
 
-// @address 0x7c5160 ?flank_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5bc0 ?flank_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior flank_behavior = Primitive_behavior(33, 0x3ff007f8, behavior_flank_get_desire,
     behavior_flank_next, behavior_flank_activate, behavior_flank_deactivate, -1, behavior_perimeter_perform,
     behavior_update_look_and_timer);
 
-// @address 0x7c3e78 ?berserk_wander_impulse@@3VBehavior_impulse@@A
+// @address 0x7e48d8 ?berserk_wander_impulse@@3VBehavior_impulse@@A
 Behavior_impulse berserk_wander_impulse = Behavior_impulse(34, -1, berserk_wander_get_impulse);
 
-// @address 0x7c3edc ?stalker_camo_control_impulse@@3VBehavior_impulse@@A
+// @address 0x7e493c ?stalker_camo_control_impulse@@3VBehavior_impulse@@A
 Behavior_impulse stalker_camo_control_impulse = Behavior_impulse(35, -1, stalker_camo_control_get_impulse);
 
-// @address 0x7c3960 ?leader_abandoned_berserk_impulse@@3VBehavior_impulse@@A
+// @address 0x7e43c0 ?leader_abandoned_berserk_impulse@@3VBehavior_impulse@@A
 Behavior_impulse leader_abandoned_berserk_impulse = Behavior_impulse(36, 0x3ff007ff,
     leader_abandoned_charge_get_impulse);
 
-// @address 0x7c3eb4 ?unassailable_enemy_grenade_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4914 ?unassailable_enemy_grenade_impulse@@3VBehavior_impulse@@A
 Behavior_impulse unassailable_enemy_grenade_impulse = Behavior_impulse(37, 0x3ff007c0,
     unassailable_enemy_grenade_get_impulse);
 
-// @address 0x7c5340 ?perimeter_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5da0 ?perimeter_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior perimeter_behavior = Primitive_behavior(38, 0x3ff007ff, behavior_perimeter_get_desire,
     behavior_perimeter_next, behavior_perimeter_activate, 0, -1, behavior_perimeter_update,
     behavior_perimeter_control);
 
-// @address 0x7c394c ?shield_depleted_berserk_impulse@@3VBehavior_impulse@@A
+// @address 0x7e43ac ?shield_depleted_berserk_impulse@@3VBehavior_impulse@@A
 Behavior_impulse shield_depleted_berserk_impulse = Behavior_impulse(42, 0x3ff007ff,
     berserk_proximity_get_impulse);
 
-// @address 0x7c3974 ?last_man_berserk_impulse@@3VBehavior_impulse@@A
+// @address 0x7e43d4 ?last_man_berserk_impulse@@3VBehavior_impulse@@A
 Behavior_impulse last_man_berserk_impulse = Behavior_impulse(43, 0x3ff007ff, last_man_berserk_get_impulse);
 
-// @address 0x7c3988 ?stuck_with_grenade_berserk_impulse@@3VBehavior_impulse@@A
+// @address 0x7e43e8 ?stuck_with_grenade_berserk_impulse@@3VBehavior_impulse@@A
 Behavior_impulse stuck_with_grenade_berserk_impulse = Behavior_impulse(44, 0x3ff007ff,
     stuck_with_grenade_berserk_get_impulse);
 
-// @address 0x7c44d0 ?presearch_uncover_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4f30 ?presearch_uncover_impulse@@3VBehavior_impulse@@A
 Behavior_impulse presearch_uncover_impulse = Behavior_impulse(47, 0x3ff007fc, presearch_uncover_get_impulse);
 
-// @address 0x7c4e70 ?destroy_cover_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e58d0 ?destroy_cover_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior destroy_cover_behavior = Primitive_behavior(48, 0x3ff01ff8,
     behavior_destroy_cover_get_desire, behavior_destroy_cover_next, behavior_destroy_cover_activate, 0, -1,
     behavior_destroy_cover_perform, behavior_destroy_cover_control);
 
-// @address 0x7c49b8 ?suppress_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5418 ?suppress_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior suppress_behavior = Primitive_behavior(49, 0x3ff01ff8, behavior_suppress_get_desire,
     behavior_suppress_next, behavior_suppress_activate, 0, -1, 0, behavior_suppress_control, 0, 0, 0, 0, 0, 0,
     behavior_suppress_clear_non_deterministic_behavior_state);
 
-// @address 0x7c44e4 ?grenade_uncover_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4f44 ?grenade_uncover_impulse@@3VBehavior_impulse@@A
 Behavior_impulse grenade_uncover_impulse = Behavior_impulse(50, 0x3ff007f0, impulse_grenade_get_impulse);
 
-// @address 0x7c4ec0 ?leap_on_cover_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5920 ?leap_on_cover_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior leap_on_cover_behavior = Primitive_behavior(51, 0x3ff01ff8,
     behavior_leap_on_cover_get_desire, behavior_leap_on_cover_next, behavior_leap_on_cover_activate,
     behavior_leap_on_cover_deactivate, -1, behavior_leap_on_cover_perform, behavior_leap_on_cover_control, 0, 0,
     leap_on_cover_flush_object, behavior_leap_on_cover_flush_structure_indices, 0, 0,
     behavior_leap_on_cover_clear_non_deterministic_behavior_state);
 
-// @address 0x7c46a0 ?search_sync_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5100 ?search_sync_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior search_sync_behavior = Primitive_behavior(53, -1, behavior_search_sync_get_desire,
     behavior_search_sync_next, 0, 0, -1, 0, behavior_search_sync_control);
 
-// @address 0x7c3f08 ?engage_sync_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4968 ?engage_sync_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior engage_sync_behavior = Primitive_behavior(54, 0x3fd01fff, behavior_engage_sync_get_desire,
     behavior_engage_sync_next, behavior_engage_sync_activate, 0, -1, behavior_engage_sync_perform,
     behavior_engage_sync_control);
 
-// @address 0x72f410 ?behavior_search_children@@3PAUchild_entry@@A
+// @address 0x74f410 ?behavior_search_children@@3PAUchild_entry@@A
 child_entry behavior_search_children[8] = {
     { 53, 0, false, 0, -1, 0.0f },
     { 62, 0, false, 0, -1, 0.0f },
@@ -16769,46 +16769,46 @@ child_entry behavior_search_children[8] = {
     { 60, 0, false, 0, -1, 0.0f },
 };
 
-// @address 0x7c46f0 ?search_behavior@@3VMutex_group@@A
+// @address 0x7e5150 ?search_behavior@@3VMutex_group@@A
 Mutex_group search_behavior = Mutex_group(56, 0x3ff00ffc, behavior_search_get_desire, behavior_search_next,
     behavior_search_activate, behavior_search_deactivate, -1, behavior_search_decide, 8,
     behavior_search_children);
 
-// @address 0x7c4a78 ?uncover_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e54d8 ?uncover_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior uncover_behavior = Primitive_behavior(57, 0x3ff00ffc, behavior_uncover_get_desire,
     behavior_uncover_next, behavior_uncover_activate, behavior_uncover_deactivate, -1, action_uncover_perform,
     action_uncover_control, 0, 0, 0, 0, 0, 0, behavior_uncover_clear_non_deterministic_behavior_state);
 
-// @address 0x7c41b0 ?investigate_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4c10 ?investigate_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior investigate_behavior = Primitive_behavior(58, 0x3ff00ffc, behavior_investigate_get_desire,
     behavior_investigate_next, behavior_investigate_activate, 0, -1, action_investigate_perform,
     action_investigate_control, 0, 0, 0, 0, 0, 0, behavior_investigate_clear_non_deterministic_behavior_state);
 
-// @address 0x7c4790 ?pursuit_sync_behavior@@3VJoint_primitive_behavior@@A
+// @address 0x7e51f0 ?pursuit_sync_behavior@@3VJoint_primitive_behavior@@A
 Joint_primitive_behavior pursuit_sync_behavior = Joint_primitive_behavior(59, 0x3ff007fc,
     behavior_pursuit_sync_get_desire, behavior_pursuit_sync_next, behavior_pursuit_sync_activate, 0, -1, 0,
     behavior_pursuit_sync_control, _joint_type_invitation, behavior_pursuit_sync_select_actors, 2, 10, 150.0f,
     0, 0, behavior_pursuit_sync_flush_object, behavior_pursuit_sync_flush_structure_indices, 0, 0, 0);
 
-// @address 0x7c4800 ?find_pursuit_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5260 ?find_pursuit_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior find_pursuit_behavior = Primitive_behavior(60, 0x3ff00ffc, behavior_pursuit_get_desire,
     behavior_pursuit_next, behavior_pursuit_activate, 0, -1, 0, behavior_pursuit_control, 0, 0, 0, 0, 0, 0,
     behavior_pursuit_clear_non_deterministic_behavior_state);
 
-// @address 0x7c4674 ?refresh_target_impulse@@3VBehavior_impulse@@A
+// @address 0x7e50d4 ?refresh_target_impulse@@3VBehavior_impulse@@A
 Behavior_impulse refresh_target_impulse = Behavior_impulse(61, 0x3ff007ff, refresh_target_get_impulse);
 
-// @address 0x7c4688 ?sense_target_impulse@@3VBehavior_impulse@@A
+// @address 0x7e50e8 ?sense_target_impulse@@3VBehavior_impulse@@A
 Behavior_impulse sense_target_impulse = Behavior_impulse(62, 0x3ff007ff, sense_target_get_impulse);
 
-// @address 0x7c4740 ?postsearch_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e51a0 ?postsearch_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior postsearch_behavior = Primitive_behavior(63, 0x3ff0047f, 0, behavior_postsearch_next,
     behavior_postsearch_activate, 0, -1, action_postsearch_perform, behavior_postsearch_control);
 
-// @address 0x7c4660 ?coverme_investigate_impulse@@3VBehavior_impulse@@A
+// @address 0x7e50c0 ?coverme_investigate_impulse@@3VBehavior_impulse@@A
 Behavior_impulse coverme_investigate_impulse = Behavior_impulse(64, 0x3ff007ff, coverme_investigate_get_impulse);
 
-// @address 0x72f570 ?behavior_self_preservation_children@@3PAUchild_entry@@A
+// @address 0x74f570 ?behavior_self_preservation_children@@3PAUchild_entry@@A
 child_entry behavior_self_preservation_children[6] = {
     { 69, 0, true, 0, -1, 0.0f },
     { 115, 0, true, 0, -1, 0.0f },
@@ -16818,67 +16818,67 @@ child_entry behavior_self_preservation_children[6] = {
     { 67, 0, false, 0, -1, 0.0f },
 };
 
-// @address 0x7c4918 ?self_preservation_behavior@@3VMutex_group@@A
+// @address 0x7e5378 ?self_preservation_behavior@@3VMutex_group@@A
 Mutex_group self_preservation_behavior = Mutex_group(66, 0x3ff01ffc, behavior_self_preservation_get_desire,
     behavior_self_preservation_next, behavior_self_preservation_activate, 0, 13,
     behavior_self_preservation_decide, 6, behavior_self_preservation_children);
 
-// @address 0x7c3cf0 ?cover_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4750 ?cover_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior cover_behavior = Primitive_behavior(67, 0x3ff00ffc, behavior_cover_get_desire,
     behavior_cover_next, behavior_cover_activate, behavior_cover_deactivate, -1, behavior_cover_perform,
     behavior_cover_control);
 
-// @address 0x7c3ca0 ?cover_peek_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4700 ?cover_peek_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior cover_peek_behavior = Primitive_behavior(68, 0x3ff00ffc, 0, behavior_cover_peek_next,
     behavior_cover_peek_activate, behavior_cover_peek_deactivate, -1, behavior_cover_peek_perform,
     behavior_cover_peek_control, 0, 0, 0, 0, 0, 0, behavior_cover_clear_non_deterministic_behavior_state);
 
-// @address 0x7c38b0 ?avoid_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4310 ?avoid_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior avoid_behavior = Primitive_behavior(69, 0x37f007fe, behavior_avoid_get_desire,
     behavior_avoid_next, behavior_avoid_activate, 0, -1, behavior_avoid_perform, behavior_avoid_control);
 
-// @address 0x7c3ef0 ?evasion_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4950 ?evasion_impulse@@3VBehavior_impulse@@A
 Behavior_impulse evasion_impulse = Behavior_impulse(70, 0x37f00780, dive_get_impulse);
 
-// @address 0x7c3898 ?dive_impulse@@3VBehavior_impulse@@A
+// @address 0x7e42f8 ?dive_impulse@@3VBehavior_impulse@@A
 Behavior_impulse dive_impulse = Behavior_impulse(71, 0x37f007fe, behavior_evasion_get_impulse);
 
-// @address 0x7c48c4 ?danger_cover_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5324 ?danger_cover_impulse@@3VBehavior_impulse@@A
 Behavior_impulse danger_cover_impulse = Behavior_impulse(72, 0x17f007e0, danger_cover_get_impulse);
 
-// @address 0x7c3e8c ?danger_crouch_impulse@@3VBehavior_impulse@@A
+// @address 0x7e48ec ?danger_crouch_impulse@@3VBehavior_impulse@@A
 Behavior_impulse danger_crouch_impulse = Behavior_impulse(73, 0x3ff007fe, danger_crouch_get_impulse);
 
-// @address 0x7c4888 ?proximity_melee_impulse@@3VBehavior_impulse@@A
+// @address 0x7e52e8 ?proximity_melee_impulse@@3VBehavior_impulse@@A
 Behavior_impulse proximity_melee_impulse = Behavior_impulse(74, 0x3ff00780, proximity_melee_get_impulse);
 
-// @address 0x7c489c ?proximity_self_preserve_impulse@@3VBehavior_impulse@@A
+// @address 0x7e52fc ?proximity_self_preserve_impulse@@3VBehavior_impulse@@A
 Behavior_impulse proximity_self_preserve_impulse = Behavior_impulse(75, 0x13f007ff,
     proximity_self_preserve_get_impulse);
 
-// @address 0x7c4860 ?unreachable_enemy_self_preservation_impulse@@3VBehavior_impulse@@A
+// @address 0x7e52c0 ?unreachable_enemy_self_preservation_impulse@@3VBehavior_impulse@@A
 Behavior_impulse unreachable_enemy_self_preservation_impulse = Behavior_impulse(76, 0xd7ffffff,
     unreachable_enemy_self_preservation_get_impulse);
 
-// @address 0x7c4874 ?unassailable_enemy_self_preservation_impulse@@3VBehavior_impulse@@A
+// @address 0x7e52d4 ?unassailable_enemy_self_preservation_impulse@@3VBehavior_impulse@@A
 Behavior_impulse unassailable_enemy_self_preservation_impulse = Behavior_impulse(77, 0x17f007ff,
     self_preservation_get_impulse);
 
-// @address 0x7c484c ?scary_target_self_preservation_impulse@@3VBehavior_impulse@@A
+// @address 0x7e52ac ?scary_target_self_preservation_impulse@@3VBehavior_impulse@@A
 Behavior_impulse scary_target_self_preservation_impulse = Behavior_impulse(78, 0x17f007ff,
     scary_target_self_preservation_get_impulse);
 
-// @address 0x7c4f10 ?group_emerge_behavior@@3VJoint_primitive_behavior@@A
+// @address 0x7e5970 ?group_emerge_behavior@@3VJoint_primitive_behavior@@A
 Joint_primitive_behavior group_emerge_behavior = Joint_primitive_behavior(79, 0x3ff007f8,
     behavior_emerge_get_desire, behavior_emerge_next, behavior_emerge_activate, 0, -1, behavior_emerge_perform,
     behavior_emerge_control, _joint_type_invitation, behavior_emerge_select_actors, 2, 3, 4.0f, 0, 0, 0, 0, 0,
     0, 0);
 
-// @address 0x7c48d8 ?shield_depleted_cover_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5338 ?shield_depleted_cover_impulse@@3VBehavior_impulse@@A
 Behavior_impulse shield_depleted_cover_impulse = Behavior_impulse(80, 0x13f007ff,
     shield_depleted_cover_get_impulse);
 
-// @address 0x72ed58 ?behavior_retreat_children@@3PAUchild_entry@@A
+// @address 0x74ed58 ?behavior_retreat_children@@3PAUchild_entry@@A
 child_entry behavior_retreat_children[4] = {
     { 83, 0, true, 2, -1, 0.0f },
     { 84, 0, false, 0, -1, 0.0f },
@@ -16886,21 +16886,21 @@ child_entry behavior_retreat_children[4] = {
     { 85, 0, false, 0, -1, 0.0f },
 };
 
-// @address 0x7c45c0 ?retreat_behavior@@3VMutex_group@@A
+// @address 0x7e5020 ?retreat_behavior@@3VMutex_group@@A
 Mutex_group retreat_behavior = Mutex_group(82, 0x3ff01ffc, behavior_retreat_get_desire, behavior_retreat_next,
     behavior_retreat_activate, behavior_retreat_deactivate, 1, behavior_retreat_decide, 4,
     behavior_retreat_children, 0, retreat_flush_prop);
 
-// @address 0x7c45ac ?retreat_grenade_impulse@@3VBehavior_impulse@@A
+// @address 0x7e500c ?retreat_grenade_impulse@@3VBehavior_impulse@@A
 Behavior_impulse retreat_grenade_impulse = Behavior_impulse(83, -1, impulse_grenade_uncover_get_impulse);
 
-// @address 0x7c4000 ?flee_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4a60 ?flee_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior flee_behavior = Primitive_behavior(84, 0x3ff00fff, behavior_flee_get_desire,
     behavior_flee_next, behavior_flee_activate, behavior_flee_deactivate, 82, behavior_flee_perform,
     behavior_flee_control, flee_flush_actor, 0, 0, 0,
     flee_flush_firing_position_indices);
 
-// @address 0x72e520 ?behavior_cower_children@@3PAUchild_entry@@A
+// @address 0x74e520 ?behavior_cower_children@@3PAUchild_entry@@A
 child_entry behavior_cower_children[4] = {
     { 99, 0, true, 0, -1, 0.0f },
     { 98, 0, true, 0, -1, 0.0f },
@@ -16908,145 +16908,145 @@ child_entry behavior_cower_children[4] = {
     { 97, 0, true, 1, 9, 2.0f },
 };
 
-// @address 0x7c3e28 ?cower_behavior@@3VMutex_group@@A
+// @address 0x7e4888 ?cower_behavior@@3VMutex_group@@A
 Mutex_group cower_behavior = Mutex_group(85, 0x3ff01ffc, behavior_cower_get_desire, behavior_cower_next,
     behavior_cower_activate, 0, -1, behavior_cower_decide, 4, behavior_cower_children, 0, 0, 0,
     behavior_cower_flush_structure_indices, 0, 0, behavior_cower_clear_non_deterministic_behavior_state);
 
-// @address 0x7c4548 ?low_shield_retreat_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4fa8 ?low_shield_retreat_impulse@@3VBehavior_impulse@@A
 Behavior_impulse low_shield_retreat_impulse = Behavior_impulse(86, 0x3ff00ff0,
     impulse_low_shield_retreat_get_impulse);
 
-// @address 0x7c4520 ?scary_target_retreat_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4f80 ?scary_target_retreat_impulse@@3VBehavior_impulse@@A
 Behavior_impulse scary_target_retreat_impulse = Behavior_impulse(87, 0x3ff00ff0,
     impulse_scary_target_retreat_get_impulse);
 
-// @address 0x7c4570 ?leader_dead_retreat_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4fd0 ?leader_dead_retreat_impulse@@3VBehavior_impulse@@A
 Behavior_impulse leader_dead_retreat_impulse = Behavior_impulse(88, 0x3ff007ff, leader_dead_retreat_get_impulse);
 
-// @address 0x7c4584 ?peer_dead_retreat_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4fe4 ?peer_dead_retreat_impulse@@3VBehavior_impulse@@A
 Behavior_impulse peer_dead_retreat_impulse = Behavior_impulse(89, 0x3ff007ff, peer_dead_retreat_get_impulse);
 
-// @address 0x7c4534 ?danger_retreat_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4f94 ?danger_retreat_impulse@@3VBehavior_impulse@@A
 Behavior_impulse danger_retreat_impulse = Behavior_impulse(90, 0x3ff00ff0, impulse_danger_retreat_get_impulse);
 
-// @address 0x7c455c ?proximity_retreat_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4fbc ?proximity_retreat_impulse@@3VBehavior_impulse@@A
 Behavior_impulse proximity_retreat_impulse = Behavior_impulse(91, 0x3ff00ff0,
     impulse_proximity_retreat_get_impulse);
 
-// @address 0x7c450c ?surprise_retreat_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4f6c ?surprise_retreat_impulse@@3VBehavior_impulse@@A
 Behavior_impulse surprise_retreat_impulse = Behavior_impulse(93, 0x3ff007ff, surprise_retreat_get_impulse);
 
-// @address 0x7c44f8 ?overheated_weapon_retreat_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4f58 ?overheated_weapon_retreat_impulse@@3VBehavior_impulse@@A
 Behavior_impulse overheated_weapon_retreat_impulse = Behavior_impulse(94, 0x3ff00780,
     overheated_weapon_retreat_get_impulse);
 
-// @address 0x72e060 ?behavior_ambush_children@@3PAUchild_entry@@A
+// @address 0x74e060 ?behavior_ambush_children@@3PAUchild_entry@@A
 child_entry behavior_ambush_children[1] = {
     { 2, 0, false, 0, -1, 0.0f },
 };
 
-// @address 0x7c3848 ?ambush_behavior@@3VMutex_group@@A
+// @address 0x7e42a8 ?ambush_behavior@@3VMutex_group@@A
 Mutex_group ambush_behavior = Mutex_group(96, 0x3ff01ffc, 0, behavior_ambush_next, behavior_ambush_activate,
     behavior_ambush_deactivate, 1, behavior_ambush_decide, 1, behavior_ambush_children);
 
-// @address 0x7c3db8 ?coordinated_ambush_behavior@@3VJoint_primitive_behavior@@A
+// @address 0x7e4818 ?coordinated_ambush_behavior@@3VJoint_primitive_behavior@@A
 Joint_primitive_behavior coordinated_ambush_behavior = Joint_primitive_behavior(97, 0x3ff00fff,
     behavior_coordinated_ambush_get_desire, behavior_coordinated_ambush_next,
     behavior_coordinated_ambush_activate, 0, -1, 0, 0, _joint_type_invitation,
     behavior_coordinated_ambush_select_actors, 2, 10, 1.0f);
 
-// @address 0x7c3d8c ?proximity_ambush_impulse@@3VBehavior_impulse@@A
+// @address 0x7e47ec ?proximity_ambush_impulse@@3VBehavior_impulse@@A
 Behavior_impulse proximity_ambush_impulse = Behavior_impulse(98, 0x3ff00ff0,
     impulse_proximity_ambush_get_impulse);
 
-// @address 0x7c3da0 ?vulnerable_enemy_ambush_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4800 ?vulnerable_enemy_ambush_impulse@@3VBehavior_impulse@@A
 Behavior_impulse vulnerable_enemy_ambush_impulse = Behavior_impulse(99, 0x3ff00ff0,
     impulse_vulnerable_enemy_ambush_get_impulse);
 
-// @address 0x7c4598 ?nowhere_to_run_ambush_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4ff8 ?nowhere_to_run_ambush_impulse@@3VBehavior_impulse@@A
 Behavior_impulse nowhere_to_run_ambush_impulse = Behavior_impulse(100, 0x3ff00ff0,
     impulse_nowhere_to_run_ambush_get_impulse);
 
-// @address 0x7c4b40 ?enter_vehicle_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e55a0 ?enter_vehicle_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior enter_vehicle_behavior = Primitive_behavior(102, 0x3ff01ffe,
     behavior_enter_vehicle_get_desire, behavior_enter_vehicle_next, behavior_enter_vehicle_activate, 0, 1,
     behavior_enter_vehicle_perform, behavior_enter_vehicle_control);
 
-// @address 0x7c4b00 ?vehicle_enter_friendly_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5560 ?vehicle_enter_friendly_impulse@@3VBehavior_impulse@@A
 Behavior_impulse vehicle_enter_friendly_impulse = Behavior_impulse(103, 0x37f007fe,
     vehicle_enter_friendly_get_impulse);
 
-// @address 0x7c4b14 ?vehicle_enter_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5574 ?vehicle_enter_impulse@@3VBehavior_impulse@@A
 Behavior_impulse vehicle_enter_impulse = Behavior_impulse(104, 0x37f007fe, vehicle_enter_get_impulse);
 
-// @address 0x7c4b28 ?vehicle_entry_engage_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5588 ?vehicle_entry_engage_impulse@@3VBehavior_impulse@@A
 Behavior_impulse vehicle_entry_engage_impulse = Behavior_impulse(105, 0x37f007fe,
     vehicle_entry_engage_get_impulse);
 
-// @address 0x7c5020 ?vehicle_board_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5a80 ?vehicle_board_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior vehicle_board_behavior = Primitive_behavior(106, 0x3ff01ff0, behavior_board_get_desire,
     behavior_board_next, behavior_board_activate, behavior_board_deactivate, -1, behavior_board_perform,
     behavior_board_control, 0, behavior_board_flush_prop, behavior_board_flush_object);
 
-// @address 0x7c4c58 ?vehicle_fight_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e56b8 ?vehicle_fight_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior vehicle_fight_behavior = Primitive_behavior(107, 0x3ff00b80,
     behavior_vehicle_fight_get_desire, behavior_vehicle_fight_next, behavior_vehicle_fight_activate, 0, -1,
     behavior_vehicle_fight_perform, behavior_vehicle_fight_control);
 
-// @address 0x7c3c50 ?vehicle_charge_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e46b0 ?vehicle_charge_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior vehicle_charge_behavior = Primitive_behavior(109, 0x3ff00bc0,
     behavior_vehicle_charge_get_desire, behavior_vehicle_charge_next,
     behavior_vehicle_charge_activate_with_duration, behavior_vehicle_charge_deactivate, -1,
     behavior_vehicle_charge_perform, behavior_vehicle_charge_control);
 
-// @address 0x7c3c00 ?vehicle_ram_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4660 ?vehicle_ram_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior vehicle_ram_behavior = Primitive_behavior(110, 0x3ff00bfe, behavior_vehicle_ram_get_desire,
     behavior_vehicle_ram_next, behavior_vehicle_ram_activate, 0, -1, behavior_vehicle_ram_perform,
     behavior_vehicle_ram_control);
 
-// @address 0x7c3d40 ?vehicle_cover_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e47a0 ?vehicle_cover_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior vehicle_cover_behavior = Primitive_behavior(111, 0x3ff00bfc, behavior_vehicle_cover_get_desire,
     behavior_vehicle_cover_next, behavior_vehicle_cover_activate, 0, -1, behavior_vehicle_cover_perform,
     behavior_vehicle_cover_control);
 
-// @address 0x7c48b0 ?damage_vehicle_cover_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5310 ?damage_vehicle_cover_impulse@@3VBehavior_impulse@@A
 Behavior_impulse damage_vehicle_cover_impulse = Behavior_impulse(112, 0x1ff00be0,
     damage_vehicle_cover_get_impulse);
 
-// @address 0x7c4900 ?exposed_rear_cover_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5360 ?exposed_rear_cover_impulse@@3VBehavior_impulse@@A
 Behavior_impulse exposed_rear_cover_impulse = Behavior_impulse(113, 0x3ff00be0, exposed_rear_cover_get_impulse);
 
-// @address 0x7c48ec ?player_endangered_cover_impulse@@3VBehavior_impulse@@A
+// @address 0x7e534c ?player_endangered_cover_impulse@@3VBehavior_impulse@@A
 Behavior_impulse player_endangered_cover_impulse = Behavior_impulse(114, 0x3ff00bff,
     player_endangered_cover_get_impulse);
 
-// @address 0x7c3900 ?vehicle_avoid_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4360 ?vehicle_avoid_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior vehicle_avoid_behavior = Primitive_behavior(115, 0x37f00bfe,
     behavior_vehicle_avoid_get_desire, behavior_vehicle_avoid_next, behavior_vehicle_avoid_activate, 0, -1,
     behavior_vehicle_avoid_perform, behavior_vehicle_avoid_control);
 
-// @address 0x7c4c08 ?vehicle_pickup_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5668 ?vehicle_pickup_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior vehicle_pickup_behavior = Primitive_behavior(116, 0x3ff00bff,
     behavior_vehicle_pickup_get_desire, behavior_vehicle_pickup_next, behavior_vehicle_pickup_activate, 0, -1,
     behavior_vehicle_pickup_perform, behavior_vehicle_pickup_control, 0, 0, vehicle_pickup_flush_object);
 
-// @address 0x7c4bb8 ?vehicle_player_pickup_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5618 ?vehicle_player_pickup_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior vehicle_player_pickup_behavior = Primitive_behavior(117, 0x3ff00bff,
     behavior_pickup_player_get_desire, behavior_pickup_player_next, behavior_pickup_player_activate, 0, -1,
     behavior_pickup_player_perform, behavior_pickup_player_control);
 
-// @address 0x7c4b8c ?vehicle_exit_impulse@@3VBehavior_impulse@@A
+// @address 0x7e55ec ?vehicle_exit_impulse@@3VBehavior_impulse@@A
 Behavior_impulse vehicle_exit_impulse = Behavior_impulse(118, 0x3ff01bfe, vehicle_exit_get_impulse);
 
-// @address 0x7c4ba0 ?danger_vehicle_exit_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5600 ?danger_vehicle_exit_impulse@@3VBehavior_impulse@@A
 Behavior_impulse danger_vehicle_exit_impulse = Behavior_impulse(119, 0x3ff01bfe,
     danger_vehicle_exit_get_impulse);
 
-// @address 0x7c4d98 ?vehicle_flip_impulse@@3VBehavior_impulse@@A
+// @address 0x7e57f8 ?vehicle_flip_impulse@@3VBehavior_impulse@@A
 Behavior_impulse vehicle_flip_impulse = Behavior_impulse(120, 0x37f007ff, vehicle_flip_get_impulse);
 
-// @address 0x7c4db0 ?vehicle_flip_behavior@@3VJoint_primitive_behavior@@A
+// @address 0x7e5810 ?vehicle_flip_behavior@@3VJoint_primitive_behavior@@A
 Joint_primitive_behavior vehicle_flip_behavior = Joint_primitive_behavior(121, 0x37f007ff,
     behavior_vehicle_flip_get_desire, behavior_vehicle_flip_next, behavior_vehicle_flip_activate,
     behavior_vehicle_flip_deactivate, 13, behavior_vehicle_flip_perform, behavior_vehicle_flip_control,
@@ -17054,63 +17054,63 @@ Joint_primitive_behavior vehicle_flip_behavior = Joint_primitive_behavior(121, 0
     behavior_vehicle_flip_flush_object, behavior_vehicle_flip_flush_structure_indices, 0,
     behavior_vehicle_flip_debug, 0);
 
-// @address 0x7c4aec ?vehicle_turtle_impulse@@3VBehavior_impulse@@A
+// @address 0x7e554c ?vehicle_turtle_impulse@@3VBehavior_impulse@@A
 Behavior_impulse vehicle_turtle_impulse = Behavior_impulse(122, 0x3ff00bfe, vehicle_turtle_get_impulse);
 
-// @address 0x7c4ac4 ?vehicle_engage_patrol_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5524 ?vehicle_engage_patrol_impulse@@3VBehavior_impulse@@A
 Behavior_impulse vehicle_engage_patrol_impulse = Behavior_impulse(123, 0x3ff00bff,
     vehicle_engage_patrol_get_impulse);
 
-// @address 0x7c4ad8 ?vehicle_engage_wander_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5538 ?vehicle_engage_wander_impulse@@3VBehavior_impulse@@A
 Behavior_impulse vehicle_engage_wander_impulse = Behavior_impulse(124, 0x3ff00bff,
     vehicle_engage_wander_get_impulse);
 
-// @address 0x72eba0 ?behavior_postcombat_children@@3PAUchild_entry@@A
+// @address 0x74eba0 ?behavior_postcombat_children@@3PAUchild_entry@@A
 child_entry behavior_postcombat_children[2] = {
     { 129, 0, false, 2, -1, 0.0f },
     { 5, 0, false, 0, -1, 0.0f },
 };
 
-// @address 0x7c4430 ?postcombat_behavior@@3VMutex_group@@A
+// @address 0x7e4e90 ?postcombat_behavior@@3VMutex_group@@A
 Mutex_group postcombat_behavior = Mutex_group(126, 0x3ff01c0f, behavior_postcombat_get_desire,
     behavior_postcombat_next, behavior_postcombat_activate, 0, -1, behavior_postcombat_decide, 2,
     behavior_postcombat_children, 0, behavior_postcombat_flush_prop, 0, postcombat_flush_structure_indices, 0, 0,
     behavior_postcombat_clear_non_deterministic_behavior_state);
 
-// @address 0x72ebf0 ?behavior_postpostcombat_children@@3PAUchild_entry@@A
+// @address 0x74ebf0 ?behavior_postpostcombat_children@@3PAUchild_entry@@A
 child_entry behavior_postpostcombat_children[2] = {
     { 128, 0, false, 0, -1, 0.0f },
     { 5, 0, false, 0, -1, 0.0f },
 };
 
-// @address 0x7c4480 ?postpostcombat_behavior@@3VMutex_group@@A
+// @address 0x7e4ee0 ?postpostcombat_behavior@@3VMutex_group@@A
 Mutex_group postpostcombat_behavior = Mutex_group(127, 0x3ff01c0f, 0, 0, behavior_postpostcombat_activate, 0,
     -1, postcombat_decide, 2, behavior_postpostcombat_children, 0, behavior_postcombat_flush_prop, 0,
     postcombat_flush_structure_indices);
 
-// @address 0x7c4390 ?check_friend_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4df0 ?check_friend_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior check_friend_behavior = Primitive_behavior(128, 0x3ff007fe, behavior_check_friend_get_desire,
     post_combat_behavior_next, behavior_check_friend_activate, 0, -1, postcombat_behavior_perform,
     behavior_check_friend_control, 0, behavior_postcombat_flush_prop);
 
-// @address 0x72eb48 ?behavior_shoot_corpse_children@@3PAUchild_entry@@A
+// @address 0x74eb48 ?behavior_shoot_corpse_children@@3PAUchild_entry@@A
 child_entry behavior_shoot_corpse_children[2] = {
     { 186, setup_go_to_behavior, true, 0, -1, 0.0f, true, { 0, 0, 1.0f } },
     { 2, 0, true, 0, -1, 0.0f },
 };
 
-// @address 0x7c4340 ?shoot_corpse_behavior@@3VMutex_group@@A
+// @address 0x7e4da0 ?shoot_corpse_behavior@@3VMutex_group@@A
 Mutex_group shoot_corpse_behavior = Mutex_group(129, 0x3ff007ff, behavior_shoot_corpse_get_desire,
     behavior_shoot_corpse_next, behavior_shoot_corpse_activate, 0, -1, behavior_decide_shoot_corpse, 2,
     behavior_shoot_corpse_children, 0, behavior_postcombat_flush_prop);
 
-// @address 0x7c43e0 ?postcombat_approach_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4e40 ?postcombat_approach_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior postcombat_approach_behavior = Primitive_behavior(130, 0x3ff007ff,
     behavior_postombat_approach_get_desire, behavior_postombat_approach_next,
     behavior_postombat_approach_activate, 0, -1, behavior_postombat_approach_perform,
     behavior_postombat_approach_control, behavior_postcombat_approach_flush_actor);
 
-// @address 0x72dfc0 ?behavior_alert_children@@3PAUchild_entry@@A
+// @address 0x74dfc0 ?behavior_alert_children@@3PAUchild_entry@@A
 child_entry behavior_alert_children[4] = {
     { 128, 0, true, 3, 2, 0.0f },
     { 123, 0, false, 0, -1, 0.0f },
@@ -17118,11 +17118,11 @@ child_entry behavior_alert_children[4] = {
     { 5, 0, false, 0, -1, 0.0f },
 };
 
-// @address 0x7c37f8 ?alert_behavior@@3VMutex_group@@A
+// @address 0x7e4258 ?alert_behavior@@3VMutex_group@@A
 Mutex_group alert_behavior = Mutex_group(132, 0x3ff01ffc, behavior_alert_get_desire, behavior_alert_next,
     behavior_alert_activate, 0, -1, behavior_decide_prioritized, 4, behavior_alert_children);
 
-// @address 0x72ea00 ?behavior_idle_children@@3PAUchild_entry@@A
+// @address 0x74ea00 ?behavior_idle_children@@3PAUchild_entry@@A
 child_entry behavior_idle_children[4] = {
     { 137, 0, true, 0, -1, 0.0f },
     { 135, 0, true, 0, -1, 0.0f },
@@ -17130,26 +17130,26 @@ child_entry behavior_idle_children[4] = {
     { 2, 0, true, 0, -1, 0.0f },
 };
 
-// @address 0x7c4160 ?idle_behavior@@3VMutex_group@@A
+// @address 0x7e4bc0 ?idle_behavior@@3VMutex_group@@A
 Mutex_group idle_behavior = Mutex_group(134, 0x3ff01c03, behavior_idle_get_desire, behavior_idle_next,
     behavior_idle_activate, 0, -1, behavior_decide_prioritized, 4, behavior_idle_children);
 
-// @address 0x7c4ca8 ?wander_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5708 ?wander_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior wander_behavior = Primitive_behavior(135, 0x3ff00fff, behavior_wander_get_desire,
     behavior_wander_next, behavior_wander_activate, 0, -1, behavior_wander_perform, behavior_wander_control);
 
-// @address 0x45fc28 ?behavior_flight_wander_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55abc8 ?behavior_flight_wander_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_flight_wander_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 3;
 }
 
-// @address 0x7c4cf8 ?flight_wander_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5758 ?flight_wander_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior flight_wander_behavior = Primitive_behavior(136, -1, behavior_flight_wander_get_desire,
     behavior_flight_wander_next, behavior_flight_wander_activate, 0, -1, behavior_flight_wander_perform,
     behavior_flight_wander_control);
 
-// @address 0x72eaa8 ?behavior_patrol_children@@3PAUchild_entry@@A
+// @address 0x74eaa8 ?behavior_patrol_children@@3PAUchild_entry@@A
 child_entry behavior_patrol_children[4] = {
     { 4, 0, true, 0, -1, 0.0f, true, { 1, 0, 0.0f } },
     { 138, 0, true, 0, -1, 0.0f },
@@ -17157,27 +17157,27 @@ child_entry behavior_patrol_children[4] = {
     { 190, 0, true, 0, -1, 0.0f },
 };
 
-// @address 0x7c42f0 ?patrol_behavior@@3VMutex_group@@A
+// @address 0x7e4d50 ?patrol_behavior@@3VMutex_group@@A
 Mutex_group patrol_behavior = Mutex_group(137, 0x3ff00fff, behavior_patrol_get_desire, 0,
     behavior_patrol_activate, 0, -1, behavior_patrol_decide, 4, behavior_patrol_children, 0, 0, 0, 0, 0,
     behavior_patrol_debug);
 
-// @address 0x7c5250 ?fall_sleep_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5cb0 ?fall_sleep_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior fall_sleep_behavior = Primitive_behavior(138, 0x3ff007ff, behavior_sleep_get_desire,
     behavior_sleep_next, behavior_sleep_activate, behavior_sleep_deactivate, -1, behavior_sleep_perform,
     behavior_sleep_control);
 
-// @address 0x7c5070 ?grapple_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5ad0 ?grapple_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior grapple_behavior = Primitive_behavior(152, -1, behavior_grapple_get_desire,
     behavior_grapple_next, behavior_grapple_activate, behavior_grapple_deactivate, -1,
     behavior_grapple_perform, behavior_grapple_control, 0, behavior_grapple_flush_prop,
     behavior_grapple_flush_object);
 
-// @address 0x7c37a8 ?go_to_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e4208 ?go_to_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior go_to_behavior = Primitive_behavior(186, -1, behavior_go_to_get_desire, behavior_go_to_next,
     behavior_go_to_activate, 0, -1, behavior_go_to_perform, 0);
 
-// @address 0x72f6d8 ?behavior_activity_children@@3PAUchild_entry@@A
+// @address 0x74f6d8 ?behavior_activity_children@@3PAUchild_entry@@A
 child_entry behavior_activity_children[4] = {
     { 137, 0, true, 0, -1, 0.0f },
     { 138, 0, true, 0, -1, 0.0f },
@@ -17185,43 +17185,43 @@ child_entry behavior_activity_children[4] = {
     { 190, 0, true, 0, -1, 0.0f },
 };
 
-// @address 0x7c52f0 ?activity_behavior@@3VMutex_group@@A
+// @address 0x7e5d50 ?activity_behavior@@3VMutex_group@@A
 Mutex_group activity_behavior = Mutex_group(188, -1, behavior_activity_get_desire, behavior_activity_next,
     behavior_activity_activate, behavior_posture_detach_attachment, -1, behavior_activity_decide, 4,
     behavior_activity_children);
 
-// @address 0x7c5200 ?posture_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5c60 ?posture_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior posture_behavior = Primitive_behavior(189, -1, behavior_posture_get_desire,
     behavior_posture_next, behavior_posture_activate, behavior_posture_deactivate, -1,
     behavior_posture_perform, behavior_posture_control);
 
-// @address 0x7c52a0 ?activity_default_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5d00 ?activity_default_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior activity_default_behavior = Primitive_behavior(190, -1, behavior_activity_default_get_desire,
     0, behavior_activity_default_activate, behavior_activity_default_deactivate, -1, 0,
     behavior_activity_default_control);
 
-// @address 0x7c40a0 ?formation_behavior@@3VJoint_primitive_behavior@@A
+// @address 0x7e4b00 ?formation_behavior@@3VJoint_primitive_behavior@@A
 Joint_primitive_behavior formation_behavior = Joint_primitive_behavior(192, 0x3ff007ff,
     behavior_formation_get_desire, behavior_formation_next, behavior_formation_activate, 0, -1,
     behavior_formation_perform, behavior_formation_control, _joint_type_invitation,
     behavior_formation_select_actors, 3, 10, 1.0f);
 
-// @address 0x7c4968 ?stunned_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e53c8 ?stunned_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior stunned_behavior = Primitive_behavior(194, 0x3ff007ff, behavior_stunned_get_desire,
     behavior_stunned_next, behavior_stunned_activate, 0, -1, 0, behavior_stunned_control);
 
-// @address 0x7c51b0 ?cure_isolation_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5c10 ?cure_isolation_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior cure_isolation_behavior = Primitive_behavior(195, 0x3ff00ffe,
     behavior_cure_isolation_get_desire, behavior_cure_isolation_next, behavior_cure_isolation_activate, 0, -1,
     behavior_cure_isolation_perform, behavior_cure_isolation_control, 0, 0, 0, 0, 0,
     behavior_cure_isolation_debug);
 
-// @address 0x7c50c0 ?deploy_turret_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5b20 ?deploy_turret_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior deploy_turret_behavior = Primitive_behavior(196, -1, behavior_deploy_turret_get_desire,
     behavior_deploy_turret_next, behavior_deploy_turret_activate, 0, -1, behavior_deploy_turret_perform,
     behavior_deploy_turret_control, 0, 0, behavior_deploy_turret_flush_object);
 
-// @address 0x72d358 ?global_behavior_info@@3PAUbehavior_info@@A
+// @address 0x74d358 ?global_behavior_info@@3PAUbehavior_info@@A
 behavior_info global_behavior_info[197] = {
     { 0, -1, 0, true }, // ------GENERAL------
     { &root_behavior, 36, 0, false },
@@ -17422,5 +17422,5 @@ behavior_info global_behavior_info[197] = {
     { &deploy_turret_behavior, 64, 0, false },
 };
 
-// @address 0x72dc94 ?behavior_input_type_compatibility@@3PAFA
+// @address 0x74dc94 ?behavior_input_type_compatibility@@3PAFA
 short behavior_input_type_compatibility[6] = { 0, 0x8f, 0xdf, 0x8f, 0x100, 0x200 };

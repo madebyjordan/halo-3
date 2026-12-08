@@ -19,7 +19,7 @@ enum
 
 #include "sound/sound_xaudio_xenon_3d_voice_types.h"
 
-// @address 0xf0608 ?interpolate_scalar@@YAXPAMMM@Z
+// @address 0x1004d0 ?interpolate_scalar@@YAXPAMMM@Z
 #include "render/render_objects_static_lighting.h"
 
 #include "sound/sound_xaudio_xenon_output_types.h"
@@ -82,7 +82,7 @@ void c_xaudio_voice_speaker_datum::calculate(const X3DAUDIO_HANDLE &handle, long
     m_doppler = settings.DopplerFactor;
 }
 
-// @address 0x205b58 ?calculate_simple_distance_attenuation@@YAMMMM@Z
+// @address 0x2162a0 ?calculate_simple_distance_attenuation@@YAMMMM@Z
 
 static __forceinline float sound_xaudio_xenon_3d_voice_calculate_fancy_distance_attenuation(const s_sound_transmission_transform *transform, float distance)
 {
@@ -100,7 +100,7 @@ static __forceinline double sound_xaudio_xenon_3d_voice_bend_to_octaves(double b
 static __forceinline void sound_xaudio_xenon_3d_voice_cross_mix(float *right, float *left, const s_xaudio_speaker_cross_mix *cross_mix)
 {
     float old_energy = (*left) * (*left) + (*right) * (*right);
-    // match: 0x2fa418: retain the existing nonnegative-energy assumption for the inline sqrt path.
+    // match: 0x3102a8: retain the existing nonnegative-energy assumption for the inline sqrt path.
     __assume(old_energy >= 0.0f);
     float new_right = (*right) * cross_mix->direct;
     new_right += (*left) * cross_mix->cross;
@@ -118,7 +118,7 @@ static __forceinline void sound_xaudio_xenon_3d_voice_cross_mix(float *right, fl
 static __forceinline void sound_xaudio_xenon_3d_voice_cross_mix_b(float *right, float *left, const s_xaudio_speaker_cross_mix *cross_mix)
 {
     float old_energy = (*left) * (*left) + (*right) * (*right);
-    // match: 0x2fa418: retain the existing nonnegative-energy assumption for the second inline sqrt path.
+    // match: 0x3102a8: retain the existing nonnegative-energy assumption for the second inline sqrt path.
     __assume(old_energy >= 0.0f);
     float cr = cross_mix->cross;
     float new_right = (*right) * cross_mix->direct;
@@ -172,11 +172,11 @@ static __forceinline void sound_xaudio_xenon_3d_voice_cross_mix_b(float *right, 
     SOUND_XAUDIO_3D_VOICE_PAD8 \
     SOUND_XAUDIO_3D_VOICE_PAD8 \
     SOUND_XAUDIO_3D_VOICE_PAD8
-// @address 0x2fa418 ?get_platform_output@c_xaudio_voice_speaker_datum@@QAAXJPBUs_xaudio_source_state@@PBUs_xaudio_speaker_cross_mix@@PAUs_xaudio_platform_output@@@Z
+// @address 0x3102a8 ?get_platform_output@c_xaudio_voice_speaker_datum@@QAAXJPBUs_xaudio_source_state@@PBUs_xaudio_speaker_cross_mix@@PAUs_xaudio_platform_output@@@Z
 void c_xaudio_voice_speaker_datum::get_platform_output(long channel_count, const s_xaudio_source_state *source_state,
     const s_xaudio_speaker_cross_mix *cross_mix, s_xaudio_platform_output *out_platform_output)
 {
-    // match: 0x2fa418: retain existing symbol-number padding until this tuned body is re-matched naturally.
+    // match: 0x3102a8: retain existing symbol-number padding until this tuned body is re-matched naturally.
     SOUND_XAUDIO_3D_VOICE_PAD312
     float volume = 1.0f;
     float attenuation = sound_xaudio_xenon_3d_voice_calculate_fancy_distance_attenuation(

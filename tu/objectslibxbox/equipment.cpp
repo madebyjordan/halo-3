@@ -1,6 +1,6 @@
 // objectslibxbox/equipment.obj: from the records 0xe5580 0xe55d8 0xeb108 0xeba28 0xec0f8 0x35a1f8 0x35a300 0x35a5e8 0x3648e0 0x471998 0x471a70
-// @address 0x11df75c g_chud_scripting_globals
-// @address 0x11df67c players_globals
+// @address 0x1201f5c g_chud_scripting_globals
+// @address 0x1201e7c players_globals
 // @flags /TP /O2 /Oc
 #include "render/camera_fx_globals_types.h"
 #include "game/player_control_globals.h"
@@ -68,9 +68,9 @@
 #include "memory/data_typed_access.h"
 #include "math/real_math.h"
 #include "tag_files/string_ids.h"
-// @address 0xe5580 ?equipment_remaining_charges@@YAJJ@Z
-// @address 0xeba28 ?equipment_active_fraction@@YAMJ@Z
-// @address 0x471998 equipment_find_slot
+// @address 0xf53d8 ?equipment_remaining_charges@@YAJJ@Z
+// @address 0xfb880 ?equipment_active_fraction@@YAMJ@Z
+// @address 0x488910 equipment_find_slot
 
 
 struct s_equipment_transition_data { float transition_scale; float transition_time; };
@@ -81,13 +81,13 @@ static __forceinline bool equipment_state_playback_complete(const c_animation_ma
     return complete;
 }
 
-// match: 0xeba28, 0xeb108: named half preserves the constant base and register allocation.
+// match: 0xfb880, 0xfaf60: named half preserves the constant base and register allocation.
 static __forceinline long equipment_seconds_to_ticks_round(float seconds)
 {
     return (long)(seconds * (float)game_time_globals->ticks_per_second + k_real_half);
 }
 
-// match: 0xeb108: retain the direct game-time TLS reads; tls_game_time_globals() changes the phantom-update schedule.
+// match: 0xfaf60: retain the direct game-time TLS reads; tls_game_time_globals() changes the phantom-update schedule.
 
 long equipment_remaining_charges(long equipment_index)
 {
@@ -114,7 +114,7 @@ float equipment_active_fraction(long equipment_index)
     return fraction;
 }
 
-// @address 0xec0f8 ?equipment_compute_function_value@@YA_NJJJPAMPA_N1@Z
+// @address 0xfbf50 ?equipment_compute_function_value@@YA_NJJJPAMPA_N1@Z
 bool equipment_compute_function_value(long equipment_index, long function_type, long unused, float *value_out, bool *active_out, bool *)
 {
     bool handled = false;
@@ -172,7 +172,7 @@ int equipment_find_slot(s_equipment_slot *slots, long identifier)
 }
 
 
-// @address 0x471a70 equipment_compute_orbit_point
+// @address 0x4889e8 equipment_compute_orbit_point
 extern "C" void equipment_compute_orbit_point(s_equipment_slot *slots, long index, long sub_index, real_point3d *point)
 {
     s_equipment_slot *slot = &slots[index];
@@ -191,7 +191,7 @@ extern "C" void equipment_compute_orbit_point(s_equipment_slot *slots, long inde
 }
 
 struct s_animation_event_data;
-// @address 0x35a1f8 ?equipment_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x3700d0 ?equipment_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool equipment_new(long equipment_index, object_placement_data *, bool *)
 {
     equipment_datum *datum = (equipment_datum *)object_get_and_verify_type(equipment_index, NONE);
@@ -217,7 +217,7 @@ bool equipment_new(long equipment_index, object_placement_data *, bool *)
     return true;
 }
 
-// @address 0x35a300 ?equipment_place@@YAXJPAUs_scenario_equipment@@@Z
+// @address 0x3701d8 ?equipment_place@@YAXJPAUs_scenario_equipment@@@Z
 void equipment_place(long equipment_index, s_scenario_equipment *scenario_equipment)
 {
     equipment_datum *equipment = (equipment_datum *)object_get(equipment_index);
@@ -234,10 +234,10 @@ struct s_animation_event_data;
 union real_rgb_color;
 struct effect_vector_field;
 
-// @rdata 0x8202a1a4
+// @rdata 0x820227d4
 static const float equipment_default_transition_time = 4.0f;
 
-// @address 0x35a5e8 equipment_activate
+// @address 0x3704c0 equipment_activate
 extern "C" unsigned char equipment_activate(long equipment_index, long unit_index, long flags)
 {
     bool result = false;
@@ -327,7 +327,7 @@ extern "C" unsigned char equipment_activate(long equipment_index, long unit_inde
                         result = true;
                         break;
                     default:
-                        // match: 0x35a5e8: unreachable hint omits dead branch check
+                        // match: 0x3704c0: unreachable hint omits dead branch check
                         __assume(0);
                         break;
                     }
@@ -360,7 +360,7 @@ extern "C" unsigned char equipment_activate(long equipment_index, long unit_inde
     return result;
 }
 
-// @address 0xe55d8 ?equipment_update@@YAXJJ@Z
+// @address 0xf5430 ?equipment_update@@YAXJJ@Z
 void equipment_update(long equipment_index, long unit_index)
 {
     equipment_datum *equipment = (equipment_datum *)object_get_and_verify_type(equipment_index, NONE);
@@ -433,7 +433,7 @@ void equipment_update(long equipment_index, long unit_index)
                     break;
                 }
                 case 8: break;
-                // match: 0xe55d8: unreachable hint omits dead branch check
+                // match: 0xf5430: unreachable hint omits dead branch check
                 default: __assume(0); break;
                 }
                 type = equipment_definition_get_type(equipment->item.object.definition_index, which);
@@ -500,7 +500,7 @@ static __forceinline const s_equipment_orbit_definition *equipment_get_orbit_def
     return (const s_equipment_orbit_definition *)((s_equipment_definition *)tag_get(0, definition_index))->equipment_types[4].address;
 }
 
-// @address 0xeb108 ?equipment_update@@YA_NJ@Z
+// @address 0xfaf60 ?equipment_update@@YA_NJ@Z
 bool equipment_update(long equipment_index)
 {
     s_equipment_datum *equipment = equipment_get(equipment_index);
@@ -696,13 +696,13 @@ bool equipment_update(long equipment_index)
     return phantoms_updated || proximity_armed || animation_updated || active_fraction != 0.0f;
 }
 
-// @rdata 0x82022514
+// @rdata 0x82022570
 static const float k_equipment_camera_up_offset = 0.6f;
-// @rdata 0x82035f08..0x82035f0c
+// @tu0-rdata 0x82035f08..0x82035f0c
 static const real_decibel k_equipment_zero_gain = { 0.0f };
 // @rdata-end
-// @address 0x3aa90 k_real_math_origin3d
-// @address 0x7c6050 g_terminal_camera_forward_offset
+// @address 0x3b08c k_real_math_origin3d
+// @address 0x7e6ad0 g_terminal_camera_forward_offset
 extern "C" { float g_terminal_camera_forward_offset = 0.29f; }
 static __forceinline s_terminal_datum *camera_owner_get(long object_index)
 {
@@ -712,10 +712,10 @@ static void camera_owner_clear_flag(short *flags)
 {
     *flags &= ~1;
 }
-// @address 0x3648e0 terminal_activate_camera
+// @address 0x37a7c0 terminal_activate_camera
 extern "C" void terminal_activate_camera(long object_index)
 {
-    // match: 0x3648e0: dead locals pin the fmuls fr0/fr12 sequencing in the offset multiplies below.
+    // match: 0x37a7c0: dead locals pin the fmuls fr0/fr12 sequencing in the offset multiplies below.
     float pad_a = 0.0f, pad_b = 0.0f, pad_c = 0.0f, pad_d = 0.0f;
     float pad_e = 0.0f, pad_f = 0.0f, pad_g = 0.0f, pad_h = 0.0f;
     float pad_i = 0.0f, pad_j = 0.0f, pad_k = 0.0f, pad_l = 0.0f;

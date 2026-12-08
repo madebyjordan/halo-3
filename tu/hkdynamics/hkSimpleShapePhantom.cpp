@@ -1,27 +1,27 @@
 // hkdynamics/hkSimpleShapePhantom.obj: from the records 0x64a6b8 0x64a6d0 0x64a6d8 0x64a720 0x64a7e8 0x64a9c8 0x64aa68 0x64ab18 0x64aba0 0x64ac58 0x64ac70 0x64aca0 0x64ad00 0x64ad78 0x64af40 0x64afc0 0x64b038 0x64b0a8 0x64b110 0x64b178
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x64a6b8 ?destroy_loaded_simple_shape_volume@@YAXPAX@Z
-// @address 0x64a6d0 ?get_type_id@phys_simple_shape_volume@@UBA?AW4phys_volume_type@@XZ
-// @address 0x64a6d8 ?has_overlapping_collider@phys_simple_shape_volume@@UAA?AVphys_bool@@PAVphys_collider@@@Z
-// @address 0x64a720 ?erase_overlapping_collider@phys_simple_shape_volume@@UAAXPAVphys_collider@@@Z
-// @address 0x64a7e8 ?set_position_and_sweep_cast@phys_simple_shape_volume@@UAAXABVphys_vec4@@ABUphys_linear_cast_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x64ab18 ?insert_overlapping_collider@phys_simple_shape_volume@@UAAXPAVphys_collider@@@Z
-// @address 0x64aba0 ?gather_memory_stats@phys_simple_shape_volume@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x64ac58 ?fixup_loaded_simple_shape_volume@@YAXPAX@Z
-// @address 0x64ac70 ?get_simple_shape_volume_vtable@@YAPBXXZ
-// @address 0x64aca0 ??0phys_simple_shape_volume@@QAA@PBVphys_shape@@ABVphys_transform@@I@Z
-// @address 0x64ad00 ??1phys_simple_shape_volume@@UAA@XZ
-// @address 0x64ad78 ?clone@phys_simple_shape_volume@@UBAPAVphys_volume@@XZ
-// @address 0x64af40 ?free_internal_arrays@phys_simple_shape_volume@@UAAXXZ
-// @address 0x64afc0 ?notify_collider_added@phys_volume@@IAA?AW4phys_collider_accept@@PBVphys_collider@@@Z
-// @address 0x64b038 ?notify_collider_removed@phys_volume@@IAAXPBVphys_collider@@Vphys_bool@@@Z
+// @address 0x6608b8 ?destroy_loaded_simple_shape_volume@@YAXPAX@Z
+// @address 0x6608d0 ?get_type_id@phys_simple_shape_volume@@UBA?AW4phys_volume_type@@XZ
+// @address 0x6608d8 ?has_overlapping_collider@phys_simple_shape_volume@@UAA?AVphys_bool@@PAVphys_collider@@@Z
+// @address 0x660920 ?erase_overlapping_collider@phys_simple_shape_volume@@UAAXPAVphys_collider@@@Z
+// @address 0x6609e8 ?set_position_and_sweep_cast@phys_simple_shape_volume@@UAAXABVphys_vec4@@ABUphys_linear_cast_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x660d18 ?insert_overlapping_collider@phys_simple_shape_volume@@UAAXPAVphys_collider@@@Z
+// @address 0x660da0 ?gather_memory_stats@phys_simple_shape_volume@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x660e58 ?fixup_loaded_simple_shape_volume@@YAXPAX@Z
+// @address 0x660e70 ?get_simple_shape_volume_vtable@@YAPBXXZ
+// @address 0x660ea0 ??0phys_simple_shape_volume@@QAA@PBVphys_shape@@ABVphys_transform@@I@Z
+// @address 0x660f00 ??1phys_simple_shape_volume@@UAA@XZ
+// @address 0x660f78 ?clone@phys_simple_shape_volume@@UBAPAVphys_volume@@XZ
+// @address 0x661140 ?free_internal_arrays@phys_simple_shape_volume@@UAAXXZ
+// @address 0x6611c0 ?notify_collider_added@phys_volume@@IAA?AW4phys_collider_accept@@PBVphys_collider@@@Z
+// @address 0x661238 ?notify_collider_removed@phys_volume@@IAAXPBVphys_collider@@Vphys_bool@@@Z
 // @address ??_Gphys_volume@@UAAPAXI@Z
-// @address 0x64b110 ??0phys_simple_shape_volume@@QAA@Vphys_fixup_tag@@@Z
-// @address 0x64b178 ??_Gphys_simple_shape_volume@@UAAPAXI@Z
-// @address 0x64a9c8 ?get_closest_points@phys_simple_shape_volume@@UAAXAAVphys_hit_collector@@@Z
-// @address 0x64aa68 ?get_penetrations@phys_simple_shape_volume@@UAAXAAVphys_proxy_pair_collector@@@Z
-// @address 0x64b0a8 ??_Gphys_shape_volume@@UAAPAXI@Z
+// @address 0x661310 ??0phys_simple_shape_volume@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x661378 ??_Gphys_simple_shape_volume@@UAAPAXI@Z
+// @address 0x660bc8 ?get_closest_points@phys_simple_shape_volume@@UAAXAAVphys_hit_collector@@@Z
+// @address 0x660c68 ?get_penetrations@phys_simple_shape_volume@@UAAXAAVphys_proxy_pair_collector@@@Z
+// @address 0x6612a8 ??_Gphys_shape_volume@@UAAPAXI@Z
 #include "phys/phys_dynamics.h"
 #include "phys/phys_aabb.h"
 #include "phys/phys_dispatcher.h"

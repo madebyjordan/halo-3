@@ -14,7 +14,7 @@
 #include "xbox/xnet_services.h"
 #include "xbox/online_services.h"
 
-// @address 0x80a300 ?g_online_lsp_globals@@3Us_online_lsp_globals@@A
+// @address 0x82bd90 ?g_online_lsp_globals@@3Us_online_lsp_globals@@A
 s_online_lsp_globals g_online_lsp_globals;
 
 namespace {
@@ -69,7 +69,7 @@ void c_lsp_search_task::reset() {
     m_server_address_count = 0;
 }
 
-// @address 0x3edc18 ?reset_immediate@@YAXXZ
+// @address 0x406920 ?reset_immediate@@YAXXZ
 void reset_immediate()
 {
     unregister_all_servers();
@@ -94,7 +94,7 @@ void unregister_all_servers()
     }
 }
 
-// @address 0x96bb8 ?online_lsp_update@@YAXXZ
+// @address 0xa6968 ?online_lsp_update@@YAXXZ
 void online_lsp_update(void)
 {
     if (!online_lsp_service_available())
@@ -149,7 +149,7 @@ void online_lsp_update(void)
                 }
                 break;
             default:
-                // match: 0x96bb8: unreachable hint omits dead branch check
+                // match: 0xa6968: unreachable hint omits dead branch check
                 __assume(0);
             }
         }

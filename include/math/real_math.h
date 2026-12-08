@@ -30,11 +30,11 @@ const float k_radians_to_degrees = 57.2957795130823208768f;
 
 #include "math/real_math_globals.h"
 
-// match: 0x512328: normalize2d writes only through vector; callers keep loaded values in registers across the call.
+// match: 0x52c168: normalize2d writes only through vector; callers keep loaded values in registers across the call.
 __declspec(noalias) float normalize2d(real_vector2d *vector);
 
 #ifndef REAL_MATH_DEFINING_TU
-// match: 0x300158: normalize3d writes only through vector; callers keep loaded values in registers across the call.
+// match: 0x316000: normalize3d writes only through vector; callers keep loaded values in registers across the call.
 __declspec(noalias) float normalize3d(real_vector3d *vector);
 #endif
 

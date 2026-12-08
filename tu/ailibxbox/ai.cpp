@@ -188,21 +188,21 @@ union u_ai_update_iterators {
     actor_iterator freeze;
 };
 
-// @address 0x11df670 ai_globals
+// @address 0x1201e70 ai_globals
 __declspec(thread) ai_globals_type *ai_globals;
-// @address 0x897e00 g_ai_scratch_buffers
+// @address 0x8b9e58 g_ai_scratch_buffers
 s_ai_scratch_block g_ai_scratch_buffers[2];
-// @address 0x8c4949 g_ai_scratch_flags
+// @address 0x8e69a6 g_ai_scratch_flags
 char g_ai_scratch_flags[2];
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x5025c8 ?actor_erase@@YAXJ_N@Z
-// @address 0xa8bf0 ?actor_iterator_next@@YAPAUactor_datum@@PAUactor_iterator@@@Z
-// @address 0x4fad58 ?ai_player_state_get@@YAPAUai_player_state@@J@Z
-// @address 0x223918 ?game_allegiance_provoke@@YAXW4e_game_team@@0@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x51c408 ?actor_erase@@YAXJ_N@Z
+// @address 0xb89d0 ?actor_iterator_next@@YAPAUactor_datum@@PAUactor_iterator@@@Z
+// @address 0x514b98 ?ai_player_state_get@@YAPAUai_player_state@@J@Z
+// @address 0x2344c8 ?game_allegiance_provoke@@YAXW4e_game_team@@0@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
 
-// @address 0x11c3d0 ?firing_position_ref_hash_compare@@YA_NPBX0@Z
+// @address 0x12c298 ?firing_position_ref_hash_compare@@YA_NPBX0@Z
 namespace {
 static __forceinline void hash_table_set_functions(s_hash_table *table, unsigned long (*hash)(void *),
     unsigned char (*equal)(void *, void *)) {
@@ -213,36 +213,36 @@ static __forceinline void hash_table_set_functions(s_hash_table *table, unsigned
 
 typedef void (*field_proc_t)(void *field);
 /* Ordering predicate: true when a sorts before b (by the word at +8 descending, then by the byte at +0 ascending). */
-// @address 0x11df714 g_game_allegiance_globals
-// @address 0x2251c k_real_zero_storage
-// @address 0x3aac8 k_real_math_identity_matrix_storage
+// @address 0x1201f14 g_game_allegiance_globals
+// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x3b0c4 k_real_math_identity_matrix_storage
 
 
-// @address 0xc4370 ?ai_chance_this_tick@@YAMM@Z
+// @address 0xd4190 ?ai_chance_this_tick@@YAMM@Z
 float ai_chance_this_tick(float chance) {
  chance = ((chance > 0.0f ? chance : 0.0f) < 1.0f) ? (chance > 0.0f ? chance : 0.0f) : 1.0f;
  return 1.0f - (float)pow((double)(1.0f - chance), (double)game_tick_length());
 }
 
 
-// @address 0x4f71c8 ?ai_globals_set_allocator_address@@YAXPAX@Z
+// @address 0x511008 ?ai_globals_set_allocator_address@@YAXPAX@Z
 void ai_globals_set_allocator_address(void *address)
 {
  ai_globals = (ai_globals_type *)address;
 }
 
-// @address 0x4f75d8 ?ai_dispose@@YAXXZ
+// @address 0x511418 ?ai_dispose@@YAXXZ
 void ai_dispose() {
  hash_table_dispose(g_actor_firing_position_hash);
 }
 
-// @address 0x4f7bb8 ?ai_initialize_for_saved_game@@YAXJ@Z
+// @address 0x5119f8 ?ai_initialize_for_saved_game@@YAXJ@Z
 void ai_initialize_for_saved_game(long saved_game_index) {
  hash_table_set_functions(g_actor_firing_position_hash, (unsigned long (*)(void *))firing_position_ref_hash_function,
      (unsigned char (*)(void *, void *))firing_position_ref_hash_compare);
 }
 
-// @address 0x4f7be0 ?ai_globals_initialize_for_new_map@@YAXXZ
+// @address 0x511a20 ?ai_globals_initialize_for_new_map@@YAXXZ
 void ai_globals_initialize_for_new_map()
 {
  memset(ai_globals, 0, sizeof(ai_globals_type));
@@ -268,7 +268,7 @@ void ai_globals_initialize_for_new_map()
  ai_globals->current_mission_critical = -1;
 }
 
-// @address 0x11ab20 ?squad_actor_iterator_new@@YAXPAUsquad_actor_iterator@@J_N@Z
+// @address 0x12a9e8 ?squad_actor_iterator_new@@YAXPAUsquad_actor_iterator@@J_N@Z
 
 // 0x4f80c0
 void ai_erase(long squad_index, bool immediately)
@@ -297,7 +297,7 @@ void ai_erase(long squad_index, bool immediately)
  }
 }
 
-// @address 0x4f82c8 compare_releasable_inactive_squads
+// @address 0x512108 compare_releasable_inactive_squads
 extern "C" int compare_releasable_inactive_squads(const s_ai_releasable_entry *a, const s_ai_releasable_entry *b)
 {
     long pa = a->release_index;
@@ -326,7 +326,7 @@ static __forceinline real_vector3d *ai_set_vector3d(real_vector3d *vector, float
     return vector;
 }
 }
-// @address 0x4f85f0 ?ai_generate_line_of_fire_pill@@YAXJJPAUline_of_fire_pill@@@Z
+// @address 0x512430 ?ai_generate_line_of_fire_pill@@YAXJJPAUline_of_fire_pill@@@Z
 void ai_generate_line_of_fire_pill(long object_index, long owner_index, line_of_fire_pill *pill)
 {
     biped_datum *object = ai_unit_get_and_verify_type(object_index, 1);
@@ -345,7 +345,7 @@ void ai_generate_line_of_fire_pill(long object_index, long owner_index, line_of_
 
 
 
-// @address 0x4f8f38 ?ai_get_unit_responsible_for_damage@@YAJJ_N@Z
+// @address 0x512d78 ?ai_get_unit_responsible_for_damage@@YAJJ_N@Z
 long ai_get_unit_responsible_for_damage(long object_index, bool prefer_vehicle)
 {
  long responsible_index = -1;
@@ -376,7 +376,7 @@ static __forceinline prop_view *ai_damage_prop_view_get(const prop_ref_datum *re
     }
     return view;
 }
-// match: 0x4f9dc0: the boolean helper preserves the parent-flag extraction before the root walk.
+// match: 0x513c00: the boolean helper preserves the parent-flag extraction before the root walk.
 static __forceinline bool ai_damage_object_has_parent(const object_datum *object)
 {
     return TEST_BIT(object->flags, _object_data_flag_26);
@@ -392,7 +392,7 @@ static __forceinline long ai_damage_object_get_root(long object_index)
     return object_index;
 }
 }
-// @address 0x4f9dc0 ?ai_handle_damage@@YAXJJFJMPBTreal_vector3d@@_N@Z
+// @address 0x513c00 ?ai_handle_damage@@YAXJJFJMPBTreal_vector3d@@_N@Z
 void ai_handle_damage(long object_index, long damaging_object_index, short damage_type, long damage_definition_index, float damage,
     const real_vector3d *direction, bool ignore_actor)
 {
@@ -427,7 +427,7 @@ void ai_handle_damage(long object_index, long damaging_object_index, short damag
     }
 }
 
-// @address 0x4fab48 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_ai_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x514988 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_ai_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_ai_globals_allocator>::reserve_memory(const char *name, const char *type, unsigned int size, long alignment_bits)
 {
@@ -441,16 +441,16 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
   return g_restricted_address[3] + g_restricted_regions[3].get_member_offset(member_index);
 }
 
-// @address 0x4fabe8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_ai_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x514a28 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_ai_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_ai_globals_allocator>::allocate(unsigned int size, const char *name)
 {
   return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
-// @address 0x4fac00 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_ai_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x514a40 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_ai_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_ai_globals_allocator>::deallocate(void *memory)
 {
@@ -492,10 +492,10 @@ static __forceinline float u_ai_distance(const real_point3d *a,const real_point3
 }
 
 
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xae510 ?actor_get_weapon@@YAJJ@Z
-// @address 0xb4838 ?actor_is_giant@@YA_NPAUactor_datum@@@Z
-// @address 0xc0430 ?character_weapon_properties_get@@YAPAUcharacter_weapon_properties@@JJ@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xbe2f0 ?actor_get_weapon@@YAJJ@Z
+// @address 0xc4620 ?actor_is_giant@@YA_NPAUactor_datum@@@Z
+// @address 0xd0258 ?character_weapon_properties_get@@YAPAUcharacter_weapon_properties@@JJ@Z
 namespace {
 static __forceinline actor_datum *u_ai_actor_get(long index) { return datum_get<actor_datum>(actor_data, index); }
 static __forceinline long u_ai_root_object(long object_index) {
@@ -513,11 +513,11 @@ static __forceinline bool u_ai_prop_next(u_ai_prop_iterator *iterator) {
 }
 static __forceinline long u_ai_seconds_to_ticks_round(float seconds) { return (long)((float)game_time_globals->ticks_per_second*seconds+0.5f); }
 }
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float ai_swarm_spawner_minimum_delay = 0.1f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float ai_swarm_spawner_maximum_delay = 0.5f;
-// @address 0x4fa480 ?ai_swarm_spawn_from_effect@@YAXHFHFMMPBUreal_matrix4x3@@@Z
+// @address 0x5142c0 ?ai_swarm_spawn_from_effect@@YAXHFHFMMPBUreal_matrix4x3@@@Z
 void ai_swarm_spawn_from_effect(int p0, short p1, int p2, short p3, float p7, float p8, const real_matrix4x3 *p6)
 {
     if (ai_globals->gate) {
@@ -548,7 +548,7 @@ void ai_swarm_spawn_from_effect(int p0, short p1, int p2, short p3, float p7, fl
         }
     }
 }
-// @address 0x4fa568 ?actor_endangering_player@@YAJ_N0PAK@Z
+// @address 0x5143a8 ?actor_endangering_player@@YAJ_N0PAK@Z
 long actor_endangering_player(bool require_target,bool all_players,unsigned long *player_mask) {
  long time=game_time_globals->time;
  long result=-1;
@@ -646,8 +646,8 @@ long actor_endangering_player(bool require_target,bool all_players,unsigned long
  }
  return all_players?result:-1;
 }
-// @address 0x4fa3a0 ?ai_handle_weapon_trade@@YAXJJJJ@Z
-// @address 0x564e60 ?actor_dialogue_event@@YA_NJFJPAUai_information_data@@@Z
+// @address 0x5141e0 ?ai_handle_weapon_trade@@YAXJJJJ@Z
+// @address 0x57ecf0 ?actor_dialogue_event@@YA_NJFJPAUai_information_data@@@Z
 static __forceinline void u_ai_actor_handle_weapon_trade(long actor_index, long player_index, long old_weapon, long new_weapon)
 {
  player_datum *player = datum_get<player_datum>(player_data, player_index);
@@ -672,7 +672,7 @@ void ai_handle_weapon_trade(long actor_index, long player_index, long old_weapon
   u_ai_actor_handle_weapon_trade(actor_index, player_index, old_weapon, new_weapon);
 }
 
-// @address 0x4faac8 ?ai_enemies_can_see_player@@YA_NPAJ@Z
+// @address 0x514908 ?ai_enemies_can_see_player@@YA_NPAJ@Z
 bool ai_enemies_can_see_player(long *unit_index) {
  long actor_index=actor_endangering_player(false,false,0);
  if(actor_index!=-1) {
@@ -682,7 +682,7 @@ bool ai_enemies_can_see_player(long *unit_index) {
  return false;
 }
 
-// @address 0xa430e0 g_havok_memory_globals
+// @address 0xa651a0 g_havok_memory_globals
 
 
 
@@ -717,7 +717,7 @@ static __forceinline float u_ai_normalize2d(real_vector2d *v)
         u_ai_scale_vector2d(v, 1.0f / length, v);
     return length;
 }
-// @address 0xa95b0 ai_can_resurrect_unit
+// @address 0xb9390 ai_can_resurrect_unit
 extern "C" bool ai_can_resurrect_unit(long index)
 {
  s_game_globals *g = global_game_globals;
@@ -768,10 +768,10 @@ extern "C" bool ai_can_resurrect_unit(long index)
  return result;
 }
 
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
-// @address 0x524e58 ?swarm_delete@@YAXJ@Z
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0x53ecc8 ?swarm_delete@@YAXJ@Z
 
-// @address 0x4f81a8 ?ai_release_inactive_swarms@@YAJJPAEJPA_NPADJ@Z
+// @address 0x511fe8 ?ai_release_inactive_swarms@@YAJJPAEJPA_NPADJ@Z
 static __forceinline void u_ai_swarm_iterator_new(clump_actor_cursor *it)
 {
  if (ai_globals->gate) {
@@ -820,7 +820,7 @@ long ai_release_inactive_swarms(
  return released_actor_count;
 }
 
-// @address 0x4f8528 ?ai_release_inactive_squads@@YAJJPAEJPA_NPADJ@Z
+// @address 0x512368 ?ai_release_inactive_squads@@YAJJPAEJPA_NPADJ@Z
 long ai_release_inactive_squads(
     long unused, unsigned char *working_memory, long working_memory_size, bool *more_to_release, char *description, long description_size)
 {
@@ -843,7 +843,7 @@ long ai_release_inactive_squads(
  return released_count;
 }
 
-// @address 0xcc3b8 ?ai_scratch_allocate@@YAPAXI@Z
+// @address 0xdc1d8 ?ai_scratch_allocate@@YAPAXI@Z
 void *ai_scratch_allocate(unsigned int size)
 {
     unsigned char *flags = (unsigned char *)g_ai_scratch_flags;
@@ -874,11 +874,11 @@ void *ai_scratch_allocate(unsigned int size)
 }
 
 
-// @address 0x10f7e8 ?damage_compute_damage_owner_from_object_index@@YAXJPAUs_damage_owner@@@Z
-// @address 0x3542a0 ?vehicle_set_auto_turret@@YAXJJMMMJ@Z
+// @address 0x11f6b0 ?damage_compute_damage_owner_from_object_index@@YAXJPAUs_damage_owner@@@Z
+// @address 0x36a178 ?vehicle_set_auto_turret@@YAXJJMMMJ@Z
 namespace {
 }
-// @address 0x4f9c80 ai_unit_setup_auto_turret
+// @address 0x513ac0 ai_unit_setup_auto_turret
 extern "C" void ai_unit_setup_auto_turret(long object_index, long owner_index)
 {
     s_object_header *header = datum_get<s_object_header>(object_header_data, object_index);
@@ -913,11 +913,11 @@ extern "C" void ai_unit_setup_auto_turret(long object_index, long owner_index)
 
 // ---- claim 001: easy four ----
 
-// @address 0x1f0ac0 ?qsort_elements@@YAXPAXIIP6A_NPBX11@Z1@Z
+// @address 0x200f90 ?qsort_elements@@YAXPAXIIP6A_NPBX11@Z1@Z
 
 
-// @address 0xbab88 ?scenario_location_from_point@@YAXPAUs_location@@PBTreal_point3d@@@Z
-// @address 0xc8960 ?ai_test_line_of_fire@@YA_NJJPBTreal_point3d@@PBTreal_vector3d@@PAJ@Z
+// @address 0xca978 ?scenario_location_from_point@@YAXPAUs_location@@PBTreal_point3d@@@Z
+// @address 0xd8780 ?ai_test_line_of_fire@@YA_NJJPBTreal_point3d@@PBTreal_vector3d@@PAJ@Z
 bool ai_test_line_of_fire(long p0, long p1, const real_point3d *p2, const real_vector3d *p3, long *p4)
 {
     line_of_fire_pill pills[32];
@@ -946,7 +946,7 @@ bool ai_test_line_of_fire(long p0, long p1, const real_point3d *p2, const real_v
     return success;
 }
 
-// @address 0xc8a60 ?ai_find_location@@YA_NPBTreal_point3d@@PAUs_location@@@Z
+// @address 0xd8880 ?ai_find_location@@YA_NPBTreal_point3d@@PAUs_location@@@Z
 bool ai_find_location(const real_point3d *point, s_location *location)
 {
     real_point3d p;
@@ -957,9 +957,9 @@ bool ai_find_location(const real_point3d *point, s_location *location)
     return location->cluster_reference.bsp_index != -1;
 }
 
-// @address 0x9c9f8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
-// @address 0x515070 ?actor_stimulus_vehicle_eviction@@YAXJJ@Z
-// @address 0x4f8e28 ?ai_try_vehicle_eviction@@YA_NJJ_N@Z
+// @address 0xac7d8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
+// @address 0x52eeb0 ?actor_stimulus_vehicle_eviction@@YAXJJ@Z
+// @address 0x512c68 ?ai_try_vehicle_eviction@@YA_NJJ_N@Z
 bool ai_try_vehicle_eviction(long actor_index, long unit_index, bool evict)
 {
     bool result = false;
@@ -984,7 +984,7 @@ bool ai_try_vehicle_eviction(long actor_index, long unit_index, bool evict)
     return result;
 }
 
-// @address 0xe9a90 ?character_definition_vitality_properties_get@@YAPAUcharacter_vitality_properties@@J@Z
+// @address 0xf98e8 ?character_definition_vitality_properties_get@@YAPAUcharacter_vitality_properties@@J@Z
 
 static __forceinline void u_ai_actor_handle_stun(long actor_index, float stun, const real_vector3d *direction)
 {
@@ -998,7 +998,7 @@ static __forceinline void u_ai_actor_handle_stun(long actor_index, float stun, c
             actor->stun_direction = k_real_math_identity_matrix_storage.forward;
     }
 }
-// @address 0x4f9fe0 ?ai_handle_stun@@YAXJMPBTreal_vector3d@@@Z
+// @address 0x513e20 ?ai_handle_stun@@YAXJMPBTreal_vector3d@@@Z
 void ai_handle_stun(long unit_index, float stun, const real_vector3d *direction)
 {
     if (ai_globals->gate) {
@@ -1007,10 +1007,10 @@ void ai_handle_stun(long unit_index, float stun, const real_vector3d *direction)
             u_ai_actor_handle_stun(unit->unit.actor_index, stun, direction);
     }
 }
-// @address 0xfcf30 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
-// @address 0xadf48 ?unit_get_body_position@@YA_NJPATreal_point3d@@@Z
-// @address 0x9fcb8 ?object_get_center_of_mass@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xb8070 ?ai_get_center_of_mass@@YAXJPATreal_point3d@@@Z
+// @address 0x10cdf8 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
+// @address 0xbdd28 ?unit_get_body_position@@YA_NJPATreal_point3d@@@Z
+// @address 0xafa98 ?object_get_center_of_mass@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xc7e58 ?ai_get_center_of_mass@@YAXJPATreal_point3d@@@Z
 void ai_get_center_of_mass(long object_index, real_point3d *point)
 {
     object_datum *object = datum_get<s_object_header>(object_header_data, object_index)->datum;
@@ -1067,7 +1067,7 @@ static __forceinline void u_ai7_squad_actor_iterator_new(squad_actor_iterator *i
     }
 }
 
-// @address 0x4f7a38 ?ai_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x511878 ?ai_dispose_from_old_structure_bsp@@YAXK@Z
 void ai_dispose_from_old_structure_bsp(unsigned long mask)
 {
     if (ai_globals->gate) {
@@ -1099,7 +1099,7 @@ void ai_dispose_from_old_structure_bsp(unsigned long mask)
         }
     }
 }
-// @address 0x4f77d8 ?ai_dispose_from_old_map@@YAXXZ
+// @address 0x511618 ?ai_dispose_from_old_map@@YAXXZ
 void ai_dispose_from_old_map()
 {
     if (ai_globals->gate) {
@@ -1122,8 +1122,8 @@ void ai_dispose_from_old_map()
 
 /* ---------------------------------------------------------------- team status (0x4f9908) */
 
-// @address 0x9ca90 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
-// @address 0xb3c10 ?actor_compute_prop_salience@@YAXJJW4e_prop_stimulus@@@Z
+// @address 0xac870 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
+// @address 0xc39f8 ?actor_compute_prop_salience@@YAXJJW4e_prop_stimulus@@@Z
 
 static __forceinline void u_ai10_actor_iterator_new(actor_iterator *iterator, bool active_only)
 {
@@ -1150,7 +1150,7 @@ static __forceinline prop_ref_datum *u_ai10_actor_prop_ref_iterator_next(actor_p
     return result;
 }
 
-// @address 0x4f9908 ?ai_update_team_status@@YAXXZ
+// @address 0x513748 ?ai_update_team_status@@YAXXZ
 void ai_update_team_status()
 {
     actor_iterator iterator;
@@ -1207,7 +1207,7 @@ static __forceinline actor_datum *u_ai11_clump_actor_iterator_next(clump_actor_i
 }
 
 
-// @address 0x4f86a8 ?ai_find_line_of_fire_friend_pills@@YAFJFPAUline_of_fire_pill@@@Z
+// @address 0x5124e8 ?ai_find_line_of_fire_friend_pills@@YAFJFPAUline_of_fire_pill@@@Z
 short ai_find_line_of_fire_friend_pills(long object_index, short maximum_count, line_of_fire_pill *shapes)
 {
     short count = 0;
@@ -1332,7 +1332,7 @@ static __forceinline prop_ref_datum *u_ai11_clump_prop_ref_iterator_next(actor_p
 
 
 
-// @address 0x4f96c8 ?ai_handle_allegiance_status_changed@@YAXW4e_game_team@@0_N11@Z
+// @address 0x513508 ?ai_handle_allegiance_status_changed@@YAXW4e_game_team@@0_N11@Z
 void ai_handle_allegiance_status_changed(e_game_team team_a, e_game_team team_b, bool broken, bool permanently, bool update)
 {
     if (ai_globals->gate) {
@@ -1383,20 +1383,20 @@ void ai_handle_allegiance_status_changed(e_game_team team_a, e_game_team team_b,
     }
 }
 
-// @address 0x7c3774 g_ai_dialogue_records_allocator
-// @address 0x7c3768 g_team_dialogue_state_layout
-// @address 0x7c3798 g_swarm_nondeterministic_counter_layout
-// @address 0x7c3780 g_swarm_data_allocator
-// @address 0x7c378c g_swarm_spawner_allocator
-// @address 0x7c5440 g_ai_clumps_allocator
-// @address 0x7c544c g_ai_joint_state_allocator
-// @address 0x7c5468 g_ai_flocks_allocator
-// @address 0x897e20 g_behavior_posture_variant_counts
-// @address 0x23238 k_posture_variant_indices
+// @address 0x7e41d4 g_ai_dialogue_records_allocator
+// @address 0x7e41c8 g_team_dialogue_state_layout
+// @address 0x7e41f8 g_swarm_nondeterministic_counter_layout
+// @address 0x7e41e0 g_swarm_data_allocator
+// @address 0x7e41ec g_swarm_spawner_allocator
+// @address 0x7e5ea0 g_ai_clumps_allocator
+// @address 0x7e5eac g_ai_joint_state_allocator
+// @address 0x7e5ec8 g_ai_flocks_allocator
+// @address 0x8b9e80 g_behavior_posture_variant_counts
+// @address 0x23290 k_posture_variant_indices
 
 
 
-// @address 0x4f78a0 ?ai_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x5116e0 ?ai_initialize_for_new_structure_bsp@@YAXK@Z
 void ai_initialize_for_new_structure_bsp(unsigned long mask)
 {
     if (ai_globals->gate) {
@@ -1425,7 +1425,7 @@ void ai_initialize_for_new_structure_bsp(unsigned long mask)
     }
 }
 
-// @address 0x4f71d8 ?ai_initialize@@YAXXZ
+// @address 0x511018 ?ai_initialize@@YAXXZ
 void ai_initialize()
 {
     ai_globals = (ai_globals_type *)g_ai_globals_layout_allocation.reserve_memory("ai globals", 0, 0x680, 0);
@@ -1476,7 +1476,7 @@ void ai_initialize()
     g_flocks_data = data_new("flocks", 10, 76, 0, (c_allocation_base *)&g_ai_flocks_allocator);
 }
 
-// @address 0x4f7608 ?ai_initialize_for_new_map@@YAXXZ
+// @address 0x511448 ?ai_initialize_for_new_map@@YAXXZ
 void ai_initialize_for_new_map()
 {
     ai_globals_type *r31_globals;
@@ -1507,7 +1507,7 @@ void ai_initialize_for_new_map()
     data_make_valid(joint_state_data());
     data_make_valid(dynamic_firing_set_data);
     data_make_valid(command_script_data);
-    // match: 0x4f7608: storing through global_script_context by name instead of this pointer changes
+    // match: 0x511448: storing through global_script_context by name instead of this pointer changes
     // hs_runtime_update, task_exhaust and task_update (36/106/261 bytes)
     ai_script_context *script_context = &global_script_context;
     script_context->ai_index = 0;
@@ -1543,7 +1543,7 @@ static __forceinline s_equipment_definition *ai_9a68_unit_definition_get(long ob
     biped_datum *unit = ai_unit_get_and_verify_type(object_index, 1);
     return (s_equipment_definition *)tag_get(0, unit->object.definition_index);
 }
-// @address 0x4f9a68 ai_break_squad_tasks_around_object
+// @address 0x5138a8 ai_break_squad_tasks_around_object
 extern "C" void ai_break_squad_tasks_around_object(long object_index)
 {
     squad_datum *squad = 0;
@@ -1615,7 +1615,7 @@ static __forceinline void ai_effect_message_initialize(s_effect_message *message
     message->event_counter = event->event_counter;
     message->location_index = 0;
 }
-// @address 0x236d90 ai_handle_effect_creation
+// @address 0x2479b0 ai_handle_effect_creation
 extern "C" void ai_handle_effect_creation(long effect_index, long event_index, const effect_part_definition *part,
     const real_matrix4x3 *matrix)
 {
@@ -1650,7 +1650,7 @@ static __forceinline bool ai_damage_mission_critical(long unit_index)
     }
     return result;
 }
-// @address 0xf4f78 ?ai_adjust_damage@@YA_NJJPAUs_damage_data@@PAM@Z
+// @address 0x104e40 ?ai_adjust_damage@@YA_NJJPAUs_damage_data@@PAM@Z
 bool ai_adjust_damage(long damaging_unit_index, long damaged_unit_index, s_damage_data *damage_data, float *damage)
 {
     actor_datum *actor = 0;
@@ -1741,7 +1741,7 @@ static __forceinline void ai_inactive_add(s_ai_releasable_storage *storage, bool
     storage->entries[storage->count].release_index = release_index;
     ++storage->count;
 }
-// @address 0x4f8308 ?ai_find_inactive_squads@@YAXJPAEJ@Z
+// @address 0x512148 ?ai_find_inactive_squads@@YAXJPAEJ@Z
 void ai_find_inactive_squads(long unused, unsigned char *working_memory, long working_memory_size)
 {
     s_ai_releasable_storage *storage = (s_ai_releasable_storage *)working_memory;
@@ -1875,7 +1875,7 @@ static __forceinline void ai_death_obsess(long unit_index)
             team->obsessed_object = unit_index;
     }
 }
-// @address 0x4f8fc8 ?ai_handle_death@@YAXJJFM@Z
+// @address 0x512e08 ?ai_handle_death@@YAXJJFM@Z
 void ai_handle_death(long unit_index, long damage_object, short damage_type, float damage)
 {
     biped_datum *unit = (biped_datum *)object_get(unit_index);
@@ -1964,7 +1964,7 @@ static __forceinline unit_datum *ai_effect_unit_get(long index)
     return (unit_datum *)datum_get<s_object_header>(object_header_data, index)->datum;
 }
 
-// @address 0x4fa238 ?ai_handle_unit_effect@@YAXJW4e_sound_type@@W4e_ai_sound_volume@@@Z
+// @address 0x514078 ?ai_handle_unit_effect@@YAXJW4e_sound_type@@W4e_ai_sound_volume@@@Z
 void ai_handle_unit_effect(long unit_index, e_sound_type effect_type, e_ai_sound_volume volume)
 {
     if (ai_globals->gate && unit_index != -1 && volume > 0) {
@@ -2016,7 +2016,7 @@ static __forceinline void ai_actor_handle_projectile_attach(long actor_index, lo
         stimulus_register(actor_index, _behavior_stimulus_stuck_with_grenade, 30, 3);
 }
 
-// @address 0x4fa0d8 ?ai_handle_projectile_attach@@YAXJJ@Z
+// @address 0x513f18 ?ai_handle_projectile_attach@@YAXJJ@Z
 void ai_handle_projectile_attach(long parent_index, long child_index)
 {
     if (ai_globals->gate) {
@@ -2049,7 +2049,7 @@ static __forceinline squad_datum *u_ai7_squad_iterator_next(clump_actor_cursor *
     return result;
 }
 
-// @address 0x54a620 ai_create_initial_squads
+// @address 0x564480 ai_create_initial_squads
 extern "C" void ai_create_initial_squads()
 {
     clump_actor_cursor iterator;
@@ -2068,7 +2068,7 @@ static __forceinline bool ai_los_bsp_active(long index)
 {
  return (unsigned long)index <= 15 && (g_active_structure_bsp_mask & (1UL << index)) != 0;
 }
-// @address 0xb01f0 ?ai_test_line_of_sight@@YAFPBTreal_point3d@@Us_cluster_reference@@01F_NJJ22PAJPA_N@Z
+// @address 0xbffd0 ?ai_test_line_of_sight@@YAFPBTreal_point3d@@Us_cluster_reference@@01F_NJJ22PAJPA_N@Z
 short ai_test_line_of_sight(const real_point3d *start, s_cluster_reference start_cluster, const real_point3d *end,
     s_cluster_reference end_cluster, short mode, bool transparent, long ignore_a, long ignore_b, bool skip_objects, bool alternate,
     long *hit_object, bool *transparent_hit)
@@ -2148,7 +2148,7 @@ short ai_test_line_of_sight(const real_point3d *start, s_cluster_reference start
  if (transparent_hit) *transparent_hit=passed_transparent;
  return result;
 }
-// @address 0x4f8a38 ai_test_short_line_of_sight
+// @address 0x512878 ai_test_short_line_of_sight
 extern "C" bool ai_test_short_line_of_sight(long actor_index, long ignore_object_index, const real_point3d *start, const real_point3d *end)
 {
     bool result = false;
@@ -2178,12 +2178,12 @@ extern "C" bool ai_test_short_line_of_sight(long actor_index, long ignore_object
 }
 
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_ai_sense_ray_weight = 1.0f;
-// @rdata 0x820226cc
+// @rdata 0x82022728
 static const float k_ai_avoidance_ray_weight = 0.7f;
 
-// @rdata 0x820226d0..0x82022770
+// @rdata 0x8202272c..0x82022460
 static const float k_ai_sense_distances[9] = { 0.0f, 0.5f, 0.5f, 0.5f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f };
 static const float k_ai_sense_elevations[9] = { 0.0f, 0.3f, 0.3f, 0.3f, 0.3f, 1.0f, 1.0f, 1.0f, 1.0f };
 static const float k_ai_sense_angles[10] = { 0.0f, 0.0f, 1.57079637f, 3.14159274f, 4.71238899f, 0.0f, 1.57079637f,
@@ -2193,15 +2193,15 @@ static const float k_ai_avoidance_angles[8] = { 0.0f, 0.785398185f, 1.57079637f,
 static const float k_ai_avoidance_distances[4] = { 0.7f, 1.0f, 3.402823466e+38f, 1.57079637f };
 // @rdata-end
 
-// @address 0x7c5464 sense_elevation_scale
+// @address 0x7e5ec4 sense_elevation_scale
 float sense_elevation_scale = 0.052359879f;
-// @address 0x7c5f84 avoidance_elevations
+// @address 0x7e6a04 avoidance_elevations
 float avoidance_elevations[2] = { 0.52359879f, 0.959931076f };
-// @address 0x8a1b68 avoidance_rays
+// @address 0x8c3bc0 avoidance_rays
 vector_avoidance_ray avoidance_rays[8][2];
-// @address 0x8a1d28 avoidance_directions
+// @address 0x8c3d80 avoidance_directions
 real_vector3d avoidance_directions[8];
-// @address 0x8a1d88 sense_rays
+// @address 0x8c3de0 sense_rays
 vector_avoidance_ray sense_rays[9];
 
 namespace {
@@ -2217,7 +2217,7 @@ static __forceinline float ai_avoidance_cosine(float angle)
 
 }
 
-// @address 0x55ac80 ai_initialize_avoidance_rays
+// @address 0x574ae8 ai_initialize_avoidance_rays
 extern "C" void ai_initialize_avoidance_rays(void)
 {
     for (short i = 0; i < 9; i++)
@@ -2267,7 +2267,7 @@ static __forceinline float ai_sound_square(const real_vector3d *value)
     return xx + value->k * value->k + value->j * value->j;
 }
 
-// @address 0xfac38 ai_sound_new_at_position
+// @address 0x10ab00 ai_sound_new_at_position
 extern "C" void ai_sound_new_at_position(long object_index, const real_point3d *position, short sound_type, short volume)
 {
     long time = game_time_globals->time;
@@ -2392,7 +2392,7 @@ static __forceinline void u_ai_freeze_iterator_new(actor_iterator *iterator)
     }
 }
 
-// @address 0xa8a60 ?ai_update@@YAXXZ
+// @address 0xb8840 ?ai_update@@YAXXZ
 void ai_update(void)
 {
     u_ai_update_iterators storage;
@@ -2439,7 +2439,7 @@ static __forceinline real_vector3d *ai_pill_cross_product3d(const real_vector3d 
 }
 
 
-// @address 0xc8ad8 ?vector_intersects_pill3d@@YA_NPBTreal_point3d@@PBTreal_vector3d@@01M@Z
+// @address 0xd88f8 ?vector_intersects_pill3d@@YA_NPBTreal_point3d@@PBTreal_vector3d@@01M@Z
 inline bool vector_intersects_pill3d(
     const real_point3d *point0, const real_vector3d *vector0, const real_point3d *point1, const real_vector3d *vector1, float radius)
 {
@@ -2505,7 +2505,7 @@ static __forceinline bool ai_ballistic_collision_test_line(s_collision_test_flag
     return collision_test_vector(flags, false, point0, &vector, first_ignore_object_index, second_ignore_object_index, -1, collision);
 }
 
-// @address 0x4f8bd8 ?ai_test_ballistic_line_of_fire@@YA_NJPBTreal_point3d@@MPBTreal_vector3d@@MJ_N@Z
+// @address 0x512a18 ?ai_test_ballistic_line_of_fire@@YA_NJPBTreal_point3d@@MPBTreal_vector3d@@MJ_N@Z
 bool ai_test_ballistic_line_of_fire(long actor_index, const real_point3d *origin, float speed, const real_vector3d *velocity, float gravity,
     long target_index, bool in_vehicle)
 {
@@ -2556,7 +2556,7 @@ bool ai_test_ballistic_line_of_fire(long actor_index, const real_point3d *origin
 // ---- 0x111030 ai_handle_deleted_object ----
 
 
-// @address 0x111030 ?ai_handle_deleted_object@@YAXJ@Z
+// @address 0x120ef8 ?ai_handle_deleted_object@@YAXJ@Z
 void ai_handle_deleted_object(long deleted_object_index)
 {
     ai_globals_type *globals = ai_globals;
@@ -2714,7 +2714,7 @@ static __forceinline void ai_globals_unit_get_head_position(long unit_index, rea
     *position = marker.matrix.position;
 }
 }
-// @address 0x4f7cb0 ?ai_globals_update@@YAXXZ
+// @address 0x511af0 ?ai_globals_update@@YAXXZ
 void ai_globals_update()
 {
     object_marker marker;
@@ -2812,7 +2812,7 @@ static inline s_collision_test_flags collisions_test_flags_new(unsigned long col
     return result;
 }
 
-// @address 0x7089b0 ??__Ek_ai_alternate_collision_flags@@YAXXZ
+// @address 0x71eb78 ??__Ek_ai_alternate_collision_flags@@YAXXZ
 s_collision_test_flags k_ai_alternate_collision_flags = collisions_test_flags_new(
     k_ai_line_of_sight_default_flags.collision_flags | 0x10000,
     k_ai_line_of_sight_default_flags.object_flags);

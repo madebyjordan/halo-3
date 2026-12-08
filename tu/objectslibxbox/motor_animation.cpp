@@ -1,5 +1,5 @@
 // objectslibxbox/motor_animation.obj: from the records 0xb38f0 0xc15d0 0xd76b8 0xd8188 0xdc7d8 0xdc840 0xdcd10 0xdd038 0xdd0d0 0xdd230 0xdd308 0xdd3a8 0xdd5b0 0xdd7a8 0xe8418 0xe8bf0 0xe8fe8 0x102240 0x354ee0 0x354fd8 0x3550d8 0x355460 0x355538 0x3556b0 0x3557a8 0x3558d0 0x3559c8 0x355a60 0x355b38 0x355e10 0x355ec8 0x355f60 0x356178 0x3561f8 0x356528 0x356738 0x356830 0x356e80 0x356fb8 0x357110 0x357610 0x357718 0x3577d8 0x357bb0 0x357ca0 0x357e48 0x357fc0 0x358270
-// @address 0x22dbc literal_0_1f
+// @address 0x22e18 literal_0_1f
 #include "math/real_constant_pool.h"
 // @flags /TP /O2 /Oc
 #include "units/unit_animation_storage_types.h"
@@ -85,31 +85,31 @@ class c_model_animation;
 #include "units/action_request.h"
 #include "tag_files/tag_groups.h"
 #include "memory/data_typed_access.h"
-// @address 0x355e10 ?motor_animation_set_mode_weapons_and_state@@YA_NJJJJJMJJ_N@Z
-// @address 0x355f60 ?motor_animation_fix_pill@@YA_NJJJ@Z
-// @address 0x356738 ?motor_task_set_posture@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@F2PA_N@Z
-// @address 0x357718 ?motor_task_set_mode_and_state@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJMFJJ_N@Z
-// @address 0x357bb0 ?motor_task_recursive_start_animation@@YA_NJW4e_motor_task@@W4e_action@@J_N@Z
-// @address 0x3577d8 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
-// @address 0x357ca0 ?motor_task_set_ping@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@W4e_motor_resource@@JJJFFPAF3@Z
-// @address 0x358270 ?motor_task_execute_state_change_settings@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@PBUs_animation_state_change_settings@@F_N@Z
-// @address 0xc15d0 ?motor_animation_action_loops@@YA_NJW4e_motor_resource@@@Z
-// @address 0xd76b8 ?motor_animation_resource_get_channel@@YAPAVc_animation_channel@@JW4e_motor_resource@@@Z
-// @address 0xdc7d8 ?clear@c_animation_channel_settings@@QAAXXZ
-// @address 0xdcd10 ??0c_animation_channel_settings@@QAA@XZ
-// @address 0xdd038 ?compare_goals@s_animation_goal_settings@@QBA?AV?$c_flags@W4e_goal_settings_comparison_bits@@K$03@@ABU1@@Z
-// @address 0xdd230 ?compare_base_settings@c_base_channel_settings@@QBA?AV?$c_flags@W4e_channel_settings_comparison_bits@@K$09@@ABV1@@Z
-// @address 0xdd0d0 ?compare_settings@c_animation_channel_settings@@QBA?AV?$c_flags@W4e_channel_settings_comparison_bits@@K$09@@ABV1@@Z
-// @address 0x102240 ?motor_animation_task_get_channel@@YAPAVc_animation_channel@@JPAVc_motor_task@@@Z
-// @address 0xe8418 ?motor_animation_test_mode@@YA_NJJJJ@Z
-// @address 0xe8bf0 ?motor_animation_test_mode@@YA_NJJ@Z
-// @address 0x354ee0 ?motor_animation_running@@YA_NJJ@Z
-// @address 0x355460 ?motor_animation_test_mode_and_impulse@@YA_NJJJJJ@Z
-// @address 0x3557a8 ?motor_animation_task_busy@@YA_NJPAVc_motor_task@@W4e_motor_resource@@_N2@Z
-// @address 0x3558d0 ?motor_animation_get_resource_owner@@YAPAVc_motor_task@@JW4e_motor_resource@@@Z
-// @address 0x355ec8 ?motor_task_find_by_action@@YAPAVc_motor_task@@JW4e_action@@@Z
-// @address 0x356178 ?motor_animation_default_ground_mode@@YAJJ@Z
-// @address 0x356e80 ?motor_animation_unit_entry_finished@@YAXJJ@Z
+// @address 0x36bce8 ?motor_animation_set_mode_weapons_and_state@@YA_NJJJJJMJJ_N@Z
+// @address 0x36be38 ?motor_animation_fix_pill@@YA_NJJJ@Z
+// @address 0x36c610 ?motor_task_set_posture@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@F2PA_N@Z
+// @address 0x36d5f0 ?motor_task_set_mode_and_state@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJMFJJ_N@Z
+// @address 0x36da88 ?motor_task_recursive_start_animation@@YA_NJW4e_motor_task@@W4e_action@@J_N@Z
+// @address 0x36d6b0 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
+// @address 0x36db78 ?motor_task_set_ping@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@W4e_motor_resource@@JJJFFPAF3@Z
+// @address 0x36e148 ?motor_task_execute_state_change_settings@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@PBUs_animation_state_change_settings@@F_N@Z
+// @address 0xd13f8 ?motor_animation_action_loops@@YA_NJW4e_motor_resource@@@Z
+// @address 0xe7508 ?motor_animation_resource_get_channel@@YAPAVc_animation_channel@@JW4e_motor_resource@@@Z
+// @address 0xec628 ?clear@c_animation_channel_settings@@QAAXXZ
+// @address 0xecb60 ??0c_animation_channel_settings@@QAA@XZ
+// @address 0xece88 ?compare_goals@s_animation_goal_settings@@QBA?AV?$c_flags@W4e_goal_settings_comparison_bits@@K$03@@ABU1@@Z
+// @address 0xed080 ?compare_base_settings@c_base_channel_settings@@QBA?AV?$c_flags@W4e_channel_settings_comparison_bits@@K$09@@ABV1@@Z
+// @address 0xecf20 ?compare_settings@c_animation_channel_settings@@QBA?AV?$c_flags@W4e_channel_settings_comparison_bits@@K$09@@ABV1@@Z
+// @address 0x112108 ?motor_animation_task_get_channel@@YAPAVc_animation_channel@@JPAVc_motor_task@@@Z
+// @address 0xf8270 ?motor_animation_test_mode@@YA_NJJJJ@Z
+// @address 0xf8a48 ?motor_animation_test_mode@@YA_NJJ@Z
+// @address 0x36adb8 ?motor_animation_running@@YA_NJJ@Z
+// @address 0x36b338 ?motor_animation_test_mode_and_impulse@@YA_NJJJJJ@Z
+// @address 0x36b680 ?motor_animation_task_busy@@YA_NJPAVc_motor_task@@W4e_motor_resource@@_N2@Z
+// @address 0x36b7a8 ?motor_animation_get_resource_owner@@YAPAVc_motor_task@@JW4e_motor_resource@@@Z
+// @address 0x36bda0 ?motor_task_find_by_action@@YAPAVc_motor_task@@JW4e_action@@@Z
+// @address 0x36c050 ?motor_animation_default_ground_mode@@YAJJ@Z
+// @address 0x36cd58 ?motor_animation_unit_entry_finished@@YAXJJ@Z
 
 
 // Forces walking animation regardless of movement speed.
@@ -249,13 +249,13 @@ c_animation_channel *motor_animation_resource_get_channel(long object_index, e_m
             result = &((char *)object_get_block(object)->get_mixing_board_animation_channel(0))[g_mixing_board_component_sizes[1]];
         break;
     default:
-        // match: 0xd76b8: default __assume(0) omits the resource>3 range check (cmplwi r4,3, early bgtlr) from the channel switch.
+        // match: 0xe7508: default __assume(0) omits the resource>3 range check (cmplwi r4,3, early bgtlr) from the channel switch.
         __assume(0);
     }
     return (c_animation_channel *)result;
 }
 
-// @address 0xd8188 ?motor_animation_resource_busy@@YA_NJW4e_motor_resource@@@Z
+// @address 0xe7fd8 ?motor_animation_resource_busy@@YA_NJW4e_motor_resource@@@Z
 bool motor_animation_resource_busy(long object_index, e_motor_resource resource)
 {
     unit_datum *object = (unit_datum *)object_get(object_index);
@@ -289,7 +289,7 @@ inline void c_animation_channel_settings::clear()
     }
 }
 
-// match: 0x355b38: auto_inline(off) keeps motor_animation_resource_get_channel a call in motor_animation_update_impulses_on_mode_change; removal inlines it.
+// match: 0x36ba10: auto_inline(off) keeps motor_animation_resource_get_channel a call in motor_animation_update_impulses_on_mode_change; removal inlines it.
 #pragma auto_inline(off)
 /* 0xdd038 */
 c_goal_settings_comparison_flags s_animation_goal_settings::compare_goals(const s_animation_goal_settings &other) const
@@ -332,10 +332,10 @@ c_flags<e_channel_settings_comparison_bits, unsigned long, 10> c_animation_chann
     }
     return result;
 }
-// match: 0x355b38: auto_inline(on) ends the off-region above so only the compare helpers are affected.
+// match: 0x36ba10: auto_inline(on) ends the off-region above so only the compare helpers are affected.
 #pragma auto_inline(on)
 
-// @address 0xdd308 ?compare_settings@s_animation_state_change_settings@@QBA_NABU1@PAUs_state_changes_requested@@@Z
+// @address 0xed158 ?compare_settings@s_animation_state_change_settings@@QBA_NABU1@PAUs_state_changes_requested@@@Z
 bool s_animation_state_change_settings::compare_settings(const s_animation_state_change_settings &other, s_state_changes_requested *change_flags) const
 {
     c_goal_settings_comparison_flags goal_changes;
@@ -390,7 +390,7 @@ static __forceinline void motor_animation_get_interruption_context(
     context->set(_action_interruption_keyframe_event_bit, event_flags.test(_animation_frame_event_type_4));
 }
 
-// @address 0xdd5b0 ?motor_task_allow@@YA_NJW4e_action@@F@Z
+// @address 0xed400 ?motor_task_allow@@YA_NJW4e_action@@F@Z
 bool motor_task_allow(long object_index, e_action action, short resource_mask)
 {
     unit_datum *object = (unit_datum *)object_get(object_index);
@@ -418,7 +418,7 @@ static __forceinline s_motor_program_data *motor_animation_program_get(unit_datu
 {
     return (s_motor_program_data *)((char *)object + object->unit.motor_program.offset);
 }
-// @address 0xdd7a8 ?motor_task_new@@YAPAVc_motor_task@@JW4e_motor_resource@@JJW4e_motor_task@@W4e_action@@@Z
+// @address 0xed5f8 ?motor_task_new@@YAPAVc_motor_task@@JW4e_motor_resource@@JJW4e_motor_task@@W4e_action@@@Z
 c_motor_task *motor_task_new(
     long object_index, e_motor_resource resource_type, long retained_resources, long resource_mask, e_motor_task task_type, e_action action)
 {
@@ -468,8 +468,8 @@ c_animation_channel *motor_animation_task_get_channel(long object_index, c_motor
     return (c_animation_channel *)result;
 }
 
-// @address 0xb38f0 ?motor_animation_get_mode_and_state@@YA_NJPAJ0@Z
-// match: 0xb38f0: pointer __restrict qualifier prevents alias reload
+// @address 0xc36d8 ?motor_animation_get_mode_and_state@@YA_NJPAJ0@Z
+// match: 0xc36d8: pointer __restrict qualifier prevents alias reload
 bool motor_animation_get_mode_and_state(long _sym_p0, long * __restrict _sym_p1, long * __restrict _sym_p2)
 {
   bool result = false;
@@ -513,7 +513,7 @@ static __forceinline bool motor_animation_channel_view_valid(const c_animation_c
     return channel->m_enabled && channel->m_graph_index != NONE && channel->m_animation_id.m_animation_index >= 0;
 }
 
-// @address 0x354fd8 ?motor_animation_base_channel_time@@YAMJPAM@Z
+// @address 0x36aeb0 ?motor_animation_base_channel_time@@YAMJPAM@Z
 float motor_animation_base_channel_time(long object_index, float *authored_duration)
 {
     unit_datum *object = (unit_datum *)object_get(object_index);
@@ -657,7 +657,7 @@ static __forceinline bool motor_animation_validate_animation_test_mode_and_state
     return ((const c_animation_manager *)manager)->find_goal(mode, weapon_class, weapon_type, state, 0);
 }
 
-// @address 0x355538 ?motor_animation_validate_animation@@YA_NJJJPA_N@Z
+// @address 0x36b410 ?motor_animation_validate_animation@@YA_NJJJPA_N@Z
 bool motor_animation_validate_animation(long object_index, long mode, long impulse, bool *used_default_mode)
 {
     bool valid = false;
@@ -679,8 +679,8 @@ bool motor_animation_validate_animation(long object_index, long mode, long impul
     return valid;
 }
 
-// @address 0x3556b0 motor_interrupability
-// match: 0x3556b0: pointer __restrict qualifier prevents alias reload
+// @address 0x36b588 motor_interrupability
+// match: 0x36b588: pointer __restrict qualifier prevents alias reload
 extern "C" void motor_interrupability(unsigned int unit_index, bool *__restrict current_empty, bool *__restrict valid)
 {
       *current_empty = false;
@@ -743,7 +743,7 @@ c_motor_task *motor_animation_get_resource_owner(long object_index, e_motor_reso
     return result;
 }
 
-// @address 0x3559c8 ?motor_animation_busy@@YA_NJ@Z
+// @address 0x36b8a0 ?motor_animation_busy@@YA_NJ@Z
 bool motor_animation_busy(long object_index)
 {
     unit_datum *object = (unit_datum *)object_get(object_index);
@@ -761,7 +761,7 @@ bool motor_animation_busy(long object_index)
     return busy;
 }
 
-// @address 0x355a60 ?motor_task_interrupt@@YAXJFF@Z
+// @address 0x36b938 ?motor_task_interrupt@@YAXJFF@Z
 void motor_task_interrupt(long object_index, short resource_mask, short allowed_resources)
 {
     unit_datum *object = (unit_datum *)object_get(object_index);
@@ -778,7 +778,7 @@ void motor_task_interrupt(long object_index, short resource_mask, short allowed_
     }
 }
 
-// @address 0x355b38 ?motor_animation_update_impulses_on_mode_change@@YAXJ@Z
+// @address 0x36ba10 ?motor_animation_update_impulses_on_mode_change@@YAXJ@Z
 void motor_animation_update_impulses_on_mode_change(long object_index)
 {
     s_object_header *header = object_header_get(object_index);
@@ -793,7 +793,7 @@ void motor_animation_update_impulses_on_mode_change(long object_index)
         count = (short)layout->component_types[1].count;
     }
     if (count > 1) {
-        // match: 0x355b38: volatile load preserves memory access order
+        // match: 0x36ba10: volatile load preserves memory access order
         c_animation_manager *manager = (c_animation_manager *)((char *)object + const_cast<volatile short &>(object->object.animation.offset));
         third_block = manager->get_mixing_board_animation_channel(1);
     }
@@ -962,7 +962,7 @@ static __forceinline void motor_animation_posture_quaternion_inverse(real_quater
 }
 
 
-// @address 0x3561f8 ?motor_animation_posture_exit_end@@YAXJJJJJ@Z
+// @address 0x36c0d0 ?motor_animation_posture_exit_end@@YAXJJJJJ@Z
 void motor_animation_posture_exit_end(long object_index, long mode, long exit_name, long exit_name2, long posture)
 {
     biped_datum *object = motor_animation_posture_object_get(object_index);
@@ -1026,7 +1026,7 @@ void motor_animation_posture_exit_end(long object_index, long mode, long exit_na
     object_compute_node_matrices(object_index);
 }
 
-// @address 0x356528 motor_animation_set_posture
+// @address 0x36c400 motor_animation_set_posture
 extern "C" bool motor_animation_set_posture(
     long object_index, long state, long mode, bool physics, const real_point3d *position, const real_vector3d *forward, bool *interruptible)
 {
@@ -1124,7 +1124,7 @@ void motor_animation_unit_entry_finished(long unit_index, long)
         ::unit_correct_dual_wield_state(unit->object.parent_object_index, unit->unit.parent_seat_index, false, false, false);
 }
 
-// match: 0x356830: the inline clear boundary and alignment cast preserve the 128-byte request storage.
+// match: 0x36c708: the inline clear boundary and alignment cast preserve the 128-byte request storage.
 static __forceinline void motor_animation_clear_action_request(action_request *request)
 {
     memset((__int64 *)request, 0, sizeof(*request));
@@ -1184,7 +1184,7 @@ static __forceinline void motor_enter_seat_unit_reset_seat_acceleration_data(lon
     unit->unit.seat_acceleration = *global_zero_vector3d;
 }
 
-// @address 0x356830 ?motor_task_enter_seat_internal@@YA_NJJF_NJPA_N0@Z
+// @address 0x36c708 ?motor_task_enter_seat_internal@@YA_NJJF_NJPA_N0@Z
 bool motor_task_enter_seat_internal(long unit_index, long vehicle_index, short seat_index, bool skip_entrance_animation, long state,
     bool *finished_out, bool evict_occupant)
 {
@@ -1487,7 +1487,7 @@ c_motor_task *motor_task_execute_state_change_settings(long object_index, e_moto
 }
 
 
-// @address 0xdd3a8 motor_task_start_custom_animation
+// @address 0xed1f8 motor_task_start_custom_animation
 extern "C" c_motor_task *motor_task_start_custom_animation(long object_index, e_motor_task motor_task, e_action action,
     long graph_tag_index, long animation_name, bool goal_flag, bool clear_custom)
 {
@@ -1559,7 +1559,7 @@ static __forceinline c_motor_program_definition *motor_animation13_program_defin
 }
 
 
-// @address 0x357e48 ?motor_animation_recommend_state_change_settings@@YA_NJJJJJMJJ_NPAUs_animation_state_change_settings@@@Z
+// @address 0x36dd20 ?motor_animation_recommend_state_change_settings@@YA_NJJJJJMJJ_NPAUs_animation_state_change_settings@@@Z
 bool motor_animation_recommend_state_change_settings(long object_index, long mode, long weapon_class, long weapon_type, long state,
     float interpolation_time, long flags, long playback_flags, bool force, s_animation_state_change_settings *settings)
 {
@@ -1584,7 +1584,7 @@ bool motor_animation_recommend_state_change_settings(long object_index, long mod
     return result;
 }
 
-// @address 0x357fc0 ?motor_animation_execute_state_change_settings@@YA_NJPBUs_animation_state_change_settings@@_N@Z
+// @address 0x36de98 ?motor_animation_execute_state_change_settings@@YA_NJPBUs_animation_state_change_settings@@_N@Z
 bool motor_animation_execute_state_change_settings(long object_index, const s_animation_state_change_settings *requested, bool force)
 {
     bool result = false;
@@ -1678,7 +1678,7 @@ static __forceinline long motor_animation_exit_unit_inventory_get_weapon(long un
     return weapon_index;
 }
 
-// @address 0x357110 motor_animation_exit_seat
+// @address 0x36cfe8 motor_animation_exit_seat
 extern "C" void motor_animation_exit_seat(long unit_index, long fast, long, long immediate, long *motor_program)
 {
     unit_datum *unit = motor_animation_exit_unit_get(unit_index);
@@ -1786,7 +1786,7 @@ extern "C" void motor_animation_exit_seat(long unit_index, long fast, long, long
     motor_enter_seat_unit_reset_seat_acceleration_data(unit_index);
 }
 
-// @address 0x357610 ?motor_animation_exit_seat_reset_velocity@@YAXJJJ_NJPAJ@Z
+// @address 0x36d4e8 ?motor_animation_exit_seat_reset_velocity@@YAXJJJ_NJPAJ@Z
 void motor_animation_exit_seat_reset_velocity(long object_index, long a, long b, bool c, long d, long *e)
 {
     real_vector3d velocity, camera_velocity;
@@ -1805,7 +1805,7 @@ void motor_animation_exit_seat_reset_velocity(long object_index, long a, long b,
 }
 
 
-// @address 0x356fb8 motor_animation_try_and_exit_seat
+// @address 0x36ce90 motor_animation_try_and_exit_seat
 extern "C" bool motor_animation_try_and_exit_seat(long unit_index, long state, bool *exited)
 {
     bool result = false;
@@ -1858,7 +1858,7 @@ inline bool s_animation_state_change_settings::changes_should_interpolate(const 
 }
 
 static __forceinline bool motor_animation_playback_flag_test(unsigned short flags, long bit) { return (flags & FLAG(bit)) != 0; }
-// @address 0xdc840 ?motor_animation_build_state_change_settings_from_control_data@@YA_NJPBUs_animation_control_data@@PAUs_state_changes_requested@@PAUs_animation_state_change_settings@@@Z
+// @address 0xec690 ?motor_animation_build_state_change_settings_from_control_data@@YA_NJPBUs_animation_control_data@@PAUs_state_changes_requested@@PAUs_animation_state_change_settings@@@Z
 bool motor_animation_build_state_change_settings_from_control_data(long object_index, const s_animation_control_data *control,
     s_state_changes_requested *state_changes, s_animation_state_change_settings *settings)
 {
@@ -1953,9 +1953,9 @@ bool motor_animation_build_state_change_settings_from_control_data(long object_i
     return current.compare_settings(*settings, state_changes) == 0;
 }
 /* 0xe8fe8: analog blend throttling */
-// @address 0x73cc30 ?g_animation_throttle_dampening_scale@@3MA
+// @address 0x75cc48 ?g_animation_throttle_dampening_scale@@3MA
 float g_animation_throttle_dampening_scale = 0.5f;
-// @address 0x8c443d ?g_force_unit_walking@@3_NA
+// @address 0x8e6499 ?g_force_unit_walking@@3_NA
 
 
 static __forceinline bool motor_animation_channel_valid(const c_animation_channel *channel)
@@ -2010,7 +2010,7 @@ static __forceinline real_vector3d *motor_animation_analog_point_from_line3d(
     return result;
 }
 
-// @address 0xe8fe8 ?motor_animation_update_analog_blending@@YAXJ@Z
+// @address 0xf8e40 ?motor_animation_update_analog_blending@@YAXJ@Z
 void motor_animation_update_analog_blending(long object_index)
 {
     unit_datum *object = motor_animation_analog_object_get(object_index);

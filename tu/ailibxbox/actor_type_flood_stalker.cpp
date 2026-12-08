@@ -32,7 +32,7 @@ struct s_behavior_arguments;
 
 
 #include "ai/firing_position_ref.h"
-// @address 0x11eac8 ?clear@c_destination_orders@@QAAXXZ
+// @address 0x12e998 ?clear@c_destination_orders@@QAAXXZ
 #include "ai/actor_moving.h"
 #include "ai/behavior_info.h"
 #include "ai/pureform_types.h"
@@ -67,10 +67,10 @@ namespace {
 }
 #include "ai/style_vector.h"
 #include "ai/pureform_types.h"
-// @address 0x518ed8 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
-// @address 0x50b430 ?actor_set_pending_form_impl@@YA_NJW4e_pureform@@_NW4e_morph_priority@@1@Z
-// @address 0xd2aa8 ?behavior_decide_sequential_looping@@YAFJFPAVc_behavior_state@@@Z
-// @address 0x50b5c8 ?character_get_form@@YA?AW4e_pureform@@J@Z
+// @address 0x532d18 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
+// @address 0x525270 ?actor_set_pending_form_impl@@YA_NJW4e_pureform@@_NW4e_morph_priority@@1@Z
+// @address 0xe2878 ?behavior_decide_sequential_looping@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x525408 ?character_get_form@@YA?AW4e_pureform@@J@Z
 namespace {
 static __forceinline actor_datum *stalker_actor_get(long index)
 {
@@ -161,7 +161,7 @@ static __forceinline void actor_type_flood_stalker_actor_path_clear(actor_datum 
     actor->destination_orders.clear();
 }
 }
-// @address 0x571b68 ?stealth_morph_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x58b928 ?stealth_morph_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short stealth_morph_get_desire(long actor_index, s_behavior_input const *input, s_behavior_arguments const *arguments)
 {
     short desire = 0;
@@ -185,7 +185,7 @@ short stealth_morph_get_desire(long actor_index, s_behavior_input const *input, 
     return desire;
 }
 
-// @address 0x571c08 ?stealth_morph_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58b9c8 ?stealth_morph_next@@YAFJPAVc_behavior_state@@0@Z
 short stealth_morph_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short next = -2;
@@ -229,7 +229,7 @@ static __forceinline long actor_type_flood_stalker_path_object_type(long index)
     return *(long *)((char *)unit + unit->unit.motor_offset);
 }
 }
-// @address 0x571c98 ?pathfind_to_tank@@YA_NJPA_N@Z
+// @address 0x58ba58 ?pathfind_to_tank@@YA_NJPA_N@Z
 bool pathfind_to_tank(long index, bool * finished)
 {
     actor_datum *a = actor_type_flood_stalker_path_actor_get(index);
@@ -276,7 +276,7 @@ bool pathfind_to_tank(long index, bool * finished)
         *finished = false;
     return result;
 }
-// @address 0x571ef0 ?stealth_morph_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58bcb0 ?stealth_morph_perform@@YA_NJPAVc_behavior_state@@@Z
 bool stealth_morph_perform(long actor_index, c_behavior_state *state)
 {
     bool should_morph = false;
@@ -295,13 +295,13 @@ bool stealth_morph_perform(long actor_index, c_behavior_state *state)
         actor_morph_impl(actor_index, (e_pureform)pending_form, actor->morph.force_morph, true);
     return true;
 }
-// @address 0x571fc0 ?pureform_stealth_active_camo_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58bd80 ?pureform_stealth_active_camo_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short pureform_stealth_active_camo_control_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_set_active_camo(actor_index);
     return -1;
 }
-// @address 0x572058 ?pureform_stealth_damage_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58be18 ?pureform_stealth_damage_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short pureform_stealth_damage_morph_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = &((actor_datum *)tls_actor_data()->data)[(unsigned short)actor_index];
@@ -347,7 +347,7 @@ short pureform_stealth_damage_morph_get_impulse(long actor_index, c_behavior_sta
 }
 
 
-// @address 0x572190 ?pureform_search_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58bf50 ?pureform_search_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short pureform_search_morph_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = stalker_actor_get(actor_index);
@@ -370,7 +370,7 @@ short pureform_search_morph_get_impulse(long actor_index, c_behavior_state *stat
     return -1;
 }
 
-// @address 0x5722d0 ?stealth_stalk_relevant@@YAFJ@Z
+// @address 0x58c090 ?stealth_stalk_relevant@@YAFJ@Z
 short stealth_stalk_relevant(long actor_index)
 {
     short result = 0;
@@ -387,13 +387,13 @@ short stealth_stalk_relevant(long actor_index)
     return result;
 }
 
-// @address 0x572350 ?behavior_stealth_stalk_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x58c110 ?behavior_stealth_stalk_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_stealth_stalk_get_desire(long actor_index, s_behavior_input const *input, s_behavior_arguments const *arguments)
 {
     return stealth_stalk_relevant(actor_index);
 }
 
-// @address 0x572358 ?behavior_stealth_stalk_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58c118 ?behavior_stealth_stalk_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_stealth_stalk_activate(long actor_index, c_behavior_state *behavior_state)
 {
     c_stealth_stalk_data *stalk = (c_stealth_stalk_data *)behavior_state;
@@ -414,7 +414,7 @@ namespace {
 
 
 }
-// @address 0x572418 ?behavior_stealth_stalk_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58c1d8 ?behavior_stealth_stalk_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_stealth_stalk_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short result = -1;
@@ -443,7 +443,7 @@ short behavior_stealth_stalk_next(long actor_index, c_behavior_state *state, c_b
     return result;
 }
 
-// @address 0x572978 ?behavior_stealth_stalk_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x58c738 ?behavior_stealth_stalk_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_stealth_stalk_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = stalker_actor_get(actor_index);
@@ -478,7 +478,7 @@ void behavior_stealth_stalk_control(long actor_index, c_behavior_state *state)
         }
     }
 }
-// @address 0x572aa0 ?behavior_charge_recover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x58c860 ?behavior_charge_recover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_charge_recover_get_desire(long actor_index, s_behavior_input const *input, s_behavior_arguments const *arguments)
 {
     short desire = 0;
@@ -491,13 +491,13 @@ short behavior_charge_recover_get_desire(long actor_index, s_behavior_input cons
     }
     return desire;
 }
-// @address 0x572b00 ?behavior_charge_recover_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58c8c0 ?behavior_charge_recover_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_charge_recover_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     short next = actor_type_flood_stalker_path_finished(actor_index) ? -1 : -2;
     return next;
 }
-// @address 0x572dd0 ?behavior_charge_recover_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x58cb90 ?behavior_charge_recover_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_charge_recover_control(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = stalker_actor_get(actor_index);
@@ -505,7 +505,7 @@ void behavior_charge_recover_control(long actor_index, c_behavior_state *state)
     actor->look_direction.to_movement();
 }
 
-// @address 0x572e00 ?behavior_stealth_stalk_group_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x58cbc0 ?behavior_stealth_stalk_group_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_stealth_stalk_group_get_desire(long actor_index, s_behavior_input const *input, s_behavior_arguments const *arguments)
 {
     actor_datum *actor = stalker_actor_get(actor_index);
@@ -518,13 +518,13 @@ short behavior_stealth_stalk_group_get_desire(long actor_index, s_behavior_input
     return desire;
 }
 
-// @address 0x572e60 ?behavior_stealth_stalk_group_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55a390 ?behavior_stealth_stalk_group_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_stealth_stalk_group_next(long actor_index, c_behavior_state *state, c_behavior_state *next_state)
 {
     return -2;
 }
 
-// @address 0x572e68 ?behavior_stealth_stalk_group_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x58cc30 ?behavior_stealth_stalk_group_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_stealth_stalk_group_decide(long actor_index, short state_index, c_behavior_state *state)
 {
     actor_datum *actor = &((actor_datum *)tls_actor_data()->data)[(unsigned short)actor_index];
@@ -570,7 +570,7 @@ short behavior_stealth_stalk_group_decide(long actor_index, short state_index, c
 namespace {
 
 }
-// @address 0x572b38 ?behavior_charge_recover_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58c8f8 ?behavior_charge_recover_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_charge_recover_activate(long actor_index, c_behavior_state *state)
 {
     c_charge_recover_data *recover = (c_charge_recover_data *)state;
@@ -601,7 +601,7 @@ bool behavior_charge_recover_activate(long actor_index, c_behavior_state *state)
 
 struct path_state;
 
-// @address 0x572c20 ?behavior_charge_recover_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58c9e0 ?behavior_charge_recover_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_charge_recover_perform(long actor_index, c_behavior_state *state)
 {
     c_charge_recover_data *recover = (c_charge_recover_data *)state;
@@ -637,7 +637,7 @@ bool behavior_charge_recover_perform(long actor_index, c_behavior_state *state)
 }
 
 static const float k_stalk_thwart_seconds = 3.0f;
-// @address 0x572580 ?behavior_stealth_stalk_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58c340 ?behavior_stealth_stalk_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_stealth_stalk_perform(long actor_index, c_behavior_state *behavior_state)
 {
     c_stealth_stalk_data *stalk = (c_stealth_stalk_data *)behavior_state;
@@ -710,14 +710,14 @@ bool behavior_stealth_stalk_perform(long actor_index, c_behavior_state *behavior
     return true;
 }
 
-// @address 0x535068 ?stealth_morph_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x54eed0 ?stealth_morph_activate@@YA_NJPAVc_behavior_state@@@Z
 bool stealth_morph_activate(long actor_index, c_behavior_state *state)
 {
     actor_type_flood_stalker_actor_path_clear(stalker_actor_get(actor_index));
     return true;
 }
 
-// @address 0x52bbf8 ?behavior_stealth_stalk_group_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58cc20 ?behavior_stealth_stalk_group_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_stealth_stalk_group_activate(long actor_index, c_behavior_state *state)
 {
     c_stealth_stalk_group_data *group = static_cast<c_stealth_stalk_group_data *>(state);
@@ -725,44 +725,44 @@ bool behavior_stealth_stalk_group_activate(long actor_index, c_behavior_state *s
     return true;
 }
 
-// @address 0x5bec98 ?stealth_morph_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?stealth_morph_control@@YAXJPAVc_behavior_state@@@Z
 void stealth_morph_control(long, c_behavior_state *)
 {
 }
 
-// @address 0x7c5824 ?pureform_search_morph_impulse@@3VBehavior_impulse@@A
+// @address 0x7e6284 ?pureform_search_morph_impulse@@3VBehavior_impulse@@A
 Behavior_impulse pureform_search_morph_impulse = Behavior_impulse(162, -1, pureform_search_morph_get_impulse);
 
-// @address 0x7c57fc ?pureform_stealth_active_camo_control_impulse@@3VBehavior_impulse@@A
+// @address 0x7e625c ?pureform_stealth_active_camo_control_impulse@@3VBehavior_impulse@@A
 Behavior_impulse pureform_stealth_active_camo_control_impulse = Behavior_impulse(163, -1,
     pureform_stealth_active_camo_control_get_impulse);
 
-// @address 0x7c5810 ?pureform_stealth_damage_morph_impulse@@3VBehavior_impulse@@A
+// @address 0x7e6270 ?pureform_stealth_damage_morph_impulse@@3VBehavior_impulse@@A
 Behavior_impulse pureform_stealth_damage_morph_impulse = Behavior_impulse(164, -1,
     pureform_stealth_damage_morph_get_impulse);
 
-// @address 0x7c5838 ?pureform_stealth_stalk_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e6298 ?pureform_stealth_stalk_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior pureform_stealth_stalk_behavior = Primitive_behavior(165, 0x3ff007f0,
     behavior_stealth_stalk_get_desire, behavior_stealth_stalk_next, behavior_stealth_stalk_activate, 0, -1,
     behavior_stealth_stalk_perform, behavior_stealth_stalk_control);
 
-// @address 0x72cd50 ?behavior_stealth_stalk_group_children@@3PAUchild_entry@@A
+// @address 0x74cd50 ?behavior_stealth_stalk_group_children@@3PAUchild_entry@@A
 child_entry behavior_stealth_stalk_group_children[3] = {
     { 165, 0, true, 0, -1, 0.0f },
     { 27, 0, true, 0, -1, 0.0f },
     { 168, 0, true, 0, -1, 0.0f },
 };
 
-// @address 0x7c58d8 ?pureform_stealth_stalk_group_behavior@@3VMutex_group@@A
+// @address 0x7e6338 ?pureform_stealth_stalk_group_behavior@@3VMutex_group@@A
 Mutex_group pureform_stealth_stalk_group_behavior = Mutex_group(167, 0x3ff007f0,
     behavior_stealth_stalk_group_get_desire, behavior_stealth_stalk_group_next, behavior_stealth_stalk_group_activate,
     0, -1, behavior_stealth_stalk_group_decide, 3, behavior_stealth_stalk_group_children);
 
-// @address 0x7c5888 ?pureform_stealth_charge_recover_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e62e8 ?pureform_stealth_charge_recover_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior pureform_stealth_charge_recover_behavior = Primitive_behavior(168, 0x3ff007f0,
     behavior_charge_recover_get_desire, behavior_charge_recover_next, behavior_charge_recover_activate, 0,
     -1, behavior_charge_recover_perform, behavior_charge_recover_control);
 
-// @address 0x7c57b0 ?pureform_stealth_morph_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e6210 ?pureform_stealth_morph_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior pureform_stealth_morph_behavior = Primitive_behavior(172, -1, stealth_morph_get_desire,
     stealth_morph_next, stealth_morph_activate, 0, -1, stealth_morph_perform, stealth_morph_control);

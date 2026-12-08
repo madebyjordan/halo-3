@@ -12,7 +12,7 @@ struct s_user_interface_main_menu_music_globals
 };
 
 
-// @address 0x4a0c28 user_interface_main_menu_music_get_delay
+// @address 0x4b8170 user_interface_main_menu_music_get_delay
 extern "C" int user_interface_main_menu_music_get_delay(void)
 {
     int delay = 0;

@@ -1,7 +1,7 @@
 // hkinternal/hkGskManifoldUtil.obj: from the records 0x698900 0x698b08 0x698d28 0x698f38 0x699120 0x6991a0 0x699210 0x6993a0 0x699510 0x699f08 0x69a0c8 0x69a160 0x69ac20 0x69afb0
 // @flags /TP /O2 /Oc
 // @compiler xdk5632
-// @address 0x699120 phys_simplex_manifold_cleanup
+// @address 0x6af440 phys_simplex_manifold_cleanup
 #include <xtl.h>
 #include <vectorintrinsics.h>
 #include "phys/phys_simplex_manifold_util.h"
@@ -35,7 +35,7 @@ extern "C" void phys_simplex_manifold_cleanup(phys_simplex_manifold *box_manifol
 }
 
 
-// @address 0x698f38 phys_simplex_manifold_point_exists_resort
+// @address 0x6af258 phys_simplex_manifold_point_exists_resort
 extern "C" unsigned char phys_simplex_manifold_point_exists_resort(phys_simplex_manifold &box_manifold,
     const phys_simplex_cache &manifold_new_point)
 {
@@ -74,7 +74,7 @@ extern "C" unsigned char phys_simplex_manifold_point_exists_resort(phys_simplex_
     return 0;
 }
 
-// @address 0x6991a0 ?phys_simplex_manifold_convert_point_point@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
+// @address 0x6af4c0 ?phys_simplex_manifold_convert_point_point@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
 __forceinline int phys_simplex_manifold_convert_point_point(const phys_simplex_manifold_work &work,
     phys_simplex_manifold::manifold_contact &cp, phys_simplex_manifold_convert_out &out)
 {
@@ -93,7 +93,7 @@ __forceinline int phys_simplex_manifold_convert_point_point(const phys_simplex_m
 
 extern "C" {
 }
-// @address 0x699210 ?phys_simplex_manifold_convert_point_edge@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
+// @address 0x6af530 ?phys_simplex_manifold_convert_point_edge@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
 __forceinline int phys_simplex_manifold_convert_point_edge(const phys_simplex_manifold_work &work, phys_simplex_manifold_point &cp,
     phys_simplex_manifold_convert_out &out)
 {
@@ -193,7 +193,7 @@ static __forceinline void phys_manifold_util_normalize3(__vector4 &v)
     scale = __vspltw(scale, 0);
     v = __vmulfp(v, scale);
 }
-// @address 0x698900 ?phys_simplex_manifold_convert_point_face@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
+// @address 0x6aec20 ?phys_simplex_manifold_convert_point_face@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
 __forceinline int phys_simplex_manifold_convert_point_face(const phys_simplex_manifold_work &work, phys_simplex_manifold_point &cp,
     phys_simplex_manifold_convert_out &out)
 {
@@ -232,7 +232,7 @@ __forceinline int phys_simplex_manifold_convert_point_face(const phys_simplex_ma
     return ~mask & 14;
 }
 
-// @address 0x698b08 ?phys_simplex_manifold_convert_face_point@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
+// @address 0x6aee28 ?phys_simplex_manifold_convert_face_point@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
 __forceinline int phys_simplex_manifold_convert_face_point(const phys_simplex_manifold_work &work, phys_simplex_manifold_point &cp,
     phys_simplex_manifold_convert_out &out)
 {
@@ -273,7 +273,7 @@ __forceinline int phys_simplex_manifold_convert_face_point(const phys_simplex_ma
     return ~mask & 14;
 }
 
-// @address 0x698d28 ?phys_simplex_manifold_convert_edge_edge@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
+// @address 0x6af048 ?phys_simplex_manifold_convert_edge_edge@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
 __forceinline int phys_simplex_manifold_convert_edge_edge(const phys_simplex_manifold_work &work, phys_simplex_manifold_point &cp,
     phys_simplex_manifold_convert_out &out)
 {
@@ -319,7 +319,7 @@ __forceinline int phys_simplex_manifold_convert_edge_edge(const phys_simplex_man
     return 0;
 }
 
-// @address 0x6993a0 ?phys_simplex_manifold_convert_edge_point@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
+// @address 0x6af6c0 ?phys_simplex_manifold_convert_edge_point@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
 __forceinline int phys_simplex_manifold_convert_edge_point(const phys_simplex_manifold_work &work, phys_simplex_manifold_point &cp,
     phys_simplex_manifold_convert_out &out)
 {
@@ -371,7 +371,7 @@ __forceinline int phys_simplex_manifold_convert_edge_point(const phys_simplex_ma
     return 0;
 }
 
-// @address 0x699510 ?phys_simplex_manifold_convert_feature@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
+// @address 0x6af830 ?phys_simplex_manifold_convert_feature@@YAHABUphys_simplex_manifold_work@@AAUmanifold_contact@phys_simplex_manifold@@AAUphys_simplex_manifold_convert_out@@@Z
 __forceinline int phys_simplex_manifold_convert_feature(const phys_simplex_manifold_work &work, phys_simplex_manifold_point &cp,
     phys_simplex_manifold_convert_out &out)
 {
@@ -395,7 +395,7 @@ __forceinline int phys_simplex_manifold_convert_feature(const phys_simplex_manif
     }
 }
 
-// @address 0x699f08 ?phys_simplex_manifold_compact@@YAXAAUphys_simplex_manifold@@@Z
+// @address 0x6b0228 ?phys_simplex_manifold_compact@@YAXAAUphys_simplex_manifold@@@Z
 void phys_simplex_manifold_compact(phys_simplex_manifold &box_manifold)
 {
     union {
@@ -446,7 +446,7 @@ void phys_simplex_manifold_compact(phys_simplex_manifold &box_manifold)
     }
 }
 
-// @address 0x69a0c8 phys_simplex_manifold_remove_point
+// @address 0x6b03e8 phys_simplex_manifold_remove_point
 extern "C" void phys_simplex_manifold_remove_point(phys_simplex_manifold *box_manifold, int index)
 {
     box_manifold->m_process_contact_points[index] = box_manifold->m_process_contact_points[--box_manifold->m_contact_point_count];
@@ -471,7 +471,7 @@ static __forceinline void phys_simplex_manifold_shift_verts(phys_simplex_manifol
     }
 }
 
-// @address 0x69a160 phys_simplex_manifold_verify_get_points
+// @address 0x6b0480 phys_simplex_manifold_verify_get_points
 extern "C" void phys_simplex_manifold_verify_get_points(phys_simplex_manifold &box_manifold, const phys_simplex_manifold_work &work,
     unsigned int first_point_idx, phys_process_collision_output &out, phys_contact_manager *agent_contact_manager)
 {
@@ -512,7 +512,7 @@ extern "C" void phys_simplex_manifold_verify_get_points(phys_simplex_manifold &b
     }
 }
 
-// @address 0x69ac20 ?phys_simplex_manifold_find_redundant_5th@@YAHPAUphys_process_hit_point@@@Z
+// @address 0x6b0f40 ?phys_simplex_manifold_find_redundant_5th@@YAHPAUphys_process_hit_point@@@Z
 int phys_simplex_manifold_find_redundant_5th(struct phys_process_hit_point *points)
 {
     const int contact_reserve_count = 5;
@@ -645,7 +645,7 @@ static __forceinline void phys_simplex_manifold_up_shift_verts(phys_simplex_mani
     }
 }
 
-// @address 0x69afb0 phys_simplex_manifold_add_point
+// @address 0x6b12d0 phys_simplex_manifold_add_point
 extern "C" int phys_simplex_manifold_add_point(phys_simplex_manifold &box_manifold, const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b,
     const phys_process_collision_input &input, phys_process_collision_output &output, const phys_simplex_cache &manifold_new_point,

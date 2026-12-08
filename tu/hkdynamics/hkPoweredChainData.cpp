@@ -2,18 +2,18 @@
 // @flags /TP /O2 /Oc
 // @compiler xdk6130
 #include "phys/phys_algorithm.h"
-// @address 0x64e3a0 ?destroy_loaded_powered_chain_data@@YAXPAX@Z
-// @address 0x64e3b8 ?get_type_id@phys_powered_chain_data@@UBAHXZ
-// @address 0x64e460 ?get_constraint_info@phys_powered_chain_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
-// @address 0x64e4b8 ?get_runtime_info@phys_powered_chain_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
-// @address 0x64e4f0 ?enable_motor@phys_powered_chain_data@@SAXPAVphys_constraint_chain@@HH@Z
-// @address 0x64e538 ?disable_chain_motor@phys_powered_chain_data@@SAXPAVphys_constraint_chain@@HH@Z
-// @address 0x64e580 ?add_info_in_body_space@phys_powered_chain_data@@QAAXABVphys_vec4@@0ABVphys_quat@@PAVphys_motor@@22@Z
-// @address 0x64e680 ?phys_1d_ang_vel_motor_commit_into_info@@YAXAAVphys_1d_motor_info@@ABVphys_constraint_query_in@@AAVphys_2ang_jacobian@@PAUphys_1d_motor_solver_info@@@Z
-// @address 0x64e778 ??0phys_powered_chain_data@@QAA@Vphys_fixup_tag@@@Z
-// @address 0x64e8f8 ?fixup_loaded_powered_chain_data@@YAXPAX@Z
-// @address 0x64e910 ?get_powered_chain_data_vtable@@YAPBXXZ
-// @address 0x64f120 ??_Gphys_powered_chain_data@@UAAPAXI@Z
+// @address 0x6645a0 ?destroy_loaded_powered_chain_data@@YAXPAX@Z
+// @address 0x6645b8 ?get_type_id@phys_powered_chain_data@@UBAHXZ
+// @address 0x664660 ?get_constraint_info@phys_powered_chain_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
+// @address 0x6646b8 ?get_runtime_info@phys_powered_chain_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
+// @address 0x6646f0 ?enable_motor@phys_powered_chain_data@@SAXPAVphys_constraint_chain@@HH@Z
+// @address 0x664738 ?disable_chain_motor@phys_powered_chain_data@@SAXPAVphys_constraint_chain@@HH@Z
+// @address 0x664780 ?add_info_in_body_space@phys_powered_chain_data@@QAAXABVphys_vec4@@0ABVphys_quat@@PAVphys_motor@@22@Z
+// @address 0x664880 ?phys_1d_ang_vel_motor_commit_into_info@@YAXAAVphys_1d_motor_info@@ABVphys_constraint_query_in@@AAVphys_2ang_jacobian@@PAUphys_1d_motor_solver_info@@@Z
+// @address 0x664978 ??0phys_powered_chain_data@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x664af8 ?fixup_loaded_powered_chain_data@@YAXPAX@Z
+// @address 0x664b10 ?get_powered_chain_data_vtable@@YAPBXXZ
+// @address 0x665330 ??_Gphys_powered_chain_data@@UAAPAXI@Z
 #include <vectorintrinsics.h>
 #include "physics/havok_halo_external.h"
 #include "phys/phys_chain_schemas.h"
@@ -38,7 +38,7 @@
 #include "phys/phys_type_desc.h"
 
 extern "C" {
-// @address 0x7ceb30 g_phys_soft_contact_body_vels
+// @address 0x7efbb0 g_phys_soft_contact_body_vels
 phys_body_vel g_phys_soft_contact_body_vels[2];
 }
 
@@ -137,12 +137,12 @@ const void *get_powered_chain_data_vtable()
     return buffer.pointer;
 }
 
-// @address 0x64f118 phys_constraint_get_runtime
+// @address 0x665328 phys_constraint_get_runtime
 extern "C" phys_constraint_runtime *phys_constraint_get_runtime(phys_constraint_internal *internal)
 {
     return internal->m_solver_runtime;
 }
-// @address 0x64e6d0 ??0phys_powered_chain_data@@QAA@XZ
+// @address 0x6648d0 ??0phys_powered_chain_data@@QAA@XZ
 phys_powered_chain_data::phys_powered_chain_data() : phys_chain_data(), m_chain_infos()
 {
     m_query_tau = 0.6f;
@@ -154,7 +154,7 @@ phys_powered_chain_data::phys_powered_chain_data() : phys_chain_data(), m_chain_
     m_max_error_dist = 0.1f;
     m_data_atoms.m_bridge_atom.init(this);
 }
-// @address 0x64e3c0 ?estimate_angle_to_local@@YAXABVphys_quat@@0AAVphys_vec4@@@Z
+// @address 0x6645c0 ?estimate_angle_to_local@@YAXABVphys_quat@@0AAVphys_vec4@@@Z
 void estimate_angle_to_local(const phys_quat &from, const phys_quat &to, phys_vec4 &angle_out)
 {
     angle_out.set_cross(from.get_imag(), to.get_imag());
@@ -164,7 +164,7 @@ void estimate_angle_to_local(const phys_quat &from, const phys_quat &to, phys_ve
     if (float(to.get_imag().dot4_simd(from.get_imag())) < 0.0f)
         angle_out.set_neg4(angle_out);
 }
-// @address 0x64e7e0 ??1phys_powered_chain_data@@UAA@XZ
+// @address 0x6649e0 ??1phys_powered_chain_data@@UAA@XZ
 phys_powered_chain_data::~phys_powered_chain_data()
 {
     for (int i = 0; i < m_chain_infos.getSize(); i++) {
@@ -174,7 +174,7 @@ phys_powered_chain_data::~phys_powered_chain_data()
         }
     }
 }
-// @address 0x64e940 ?build_jacobian@phys_powered_chain_data@@UAAXABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
+// @address 0x664b40 ?build_jacobian@phys_powered_chain_data@@UAAXABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
 void phys_powered_chain_data::build_jacobian(const phys_constraint_query_in &unused_query_in, phys_constraint_query_out &out)
 {
     phys_begin_constraints(unused_query_in, out, unused_query_in.m_constraint_runtime, sizeof(phys_solver_results));

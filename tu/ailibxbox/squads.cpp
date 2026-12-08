@@ -1,6 +1,6 @@
 // ailibxbox/squads.obj: from the records 0xa9858 0xa9a98 0xb4980 0xb57f0 0xcb800 0xcba08 0xcbdb0 0xcc120 0x11ab20 0x11ab80 0x302fc0 0x509868 0x54a078 0x54a0a8 0x54a2f0 0x54a408 0x54a6e8 0x54a780 0x54a8f8 0x54aa10 0x54aae8 0x54ac70 0x54ad28 0x54ada8 0x54ae80 0x54aff0 0x54b578 0x54bc78 0x54bd20 0x54bdd0 0x54c4e0 0x54c5d8 0x54c840 0x54ca40 0x54cf10 0x54d098 0x54d148 0x54d1c8 0x54d328 0x54d410 0x54d6a8 0x54d740 0x54d880 0x54d910 0x54da78 0x54dc60 0x54dcc0 0x54dd40 0x54e000 0x54e4f8 0x54e638 0x54e810 0x54e888 0x54e998 0x54ea08 0x54eaa8 0x54eac8 0x54eb68
-// @address 0x11df684 squad_data
-// @address 0x11df744 g_ai_squad_group_data
+// @address 0x1201e84 squad_data
+// @address 0x1201f44 g_ai_squad_group_data
 #include "ai/ai_tls_data.h"
 // @flags /TP /O2 /Oc
 #include "ai/squad_data.h"
@@ -55,31 +55,31 @@
 #include "game/game_globals.h"
 #include "units/unit_seat_source.h"
 #include "units/unit_definitions.h"
-// @address 0x54ac70 ?emitter_index_get_runtime_object_index@@YAJF@Z
-// @address 0xb57f0 ?squad_get_task@@YAPAUs_task@@PAUsquad_datum@@@Z
-// @address 0xcb800 squad_get_leader
-// @address 0x11ab80 ?squad_actor_iterator_next@@YAPAUactor_datum@@PAUsquad_actor_iterator@@@Z
-// @address 0x54a078 __tls_set_g_squad_data_allocator
-// @address 0xcc120 squad_test_area_type
-// @address 0x302fc0 ?set_range@?$c_static_flags_no_init@$0CA@@@QAAXJ@Z
-// @address 0x54d328 ?squad_consider_major_upgrade@@YA_NFM@Z
-// @address 0x54c4e0 ?squad_group_test_activation@@YAXJ@Z
-// @address 0x54c5d8 ?squad_group_update_status@@YAXJ@Z
-// @address 0x54d6a8 ?squad_force_activate@@YA_NJ@Z
-// @address 0x54cf10 major_upgrade_chance
-// @address 0x54a0a8 ?squads_build_hierarchy@@YAXXZ
-// @address 0x54bc78 ?squad_remove_vehicle@@YAXJJ@Z
-// @address 0x54bd20 squad_vehicle_change_squad
-// @address 0x54c840 ?squad_update_style@@YA_NJF@Z
-// @address 0x54d098 ?squad_get_actor_character_definition_index@@YAXFFFPAJ@Z
-// @address 0x54dc60 ?squadless_attach_actor@@YAXJ@Z
-// @address 0x54dcc0 squadless_detach_actor
-// @address 0x54e888 squad_group_squad_iterator_next
-// @address 0x54e998 squad_ancestor_of_squad_group
+// @address 0x564ad0 ?emitter_index_get_runtime_object_index@@YAJF@Z
+// @address 0xc55d8 ?squad_get_task@@YAPAUs_task@@PAUsquad_datum@@@Z
+// @address 0xdb620 squad_get_leader
+// @address 0x12aa48 ?squad_actor_iterator_next@@YAPAUactor_datum@@PAUsquad_actor_iterator@@@Z
+// @address 0x563ed8 __tls_set_g_squad_data_allocator
+// @address 0xdbf40 squad_test_area_type
+// @address 0xfddb0 ?set_range@?$c_static_flags_no_init@$0CA@@@QAAXJ@Z
+// @address 0x567188 ?squad_consider_major_upgrade@@YA_NFM@Z
+// @address 0x566340 ?squad_group_test_activation@@YAXJ@Z
+// @address 0x566438 ?squad_group_update_status@@YAXJ@Z
+// @address 0x567508 ?squad_force_activate@@YA_NJ@Z
+// @address 0x566d70 major_upgrade_chance
+// @address 0x563f08 ?squads_build_hierarchy@@YAXXZ
+// @address 0x565ad8 ?squad_remove_vehicle@@YAXJJ@Z
+// @address 0x565b80 squad_vehicle_change_squad
+// @address 0x5666a0 ?squad_update_style@@YA_NJF@Z
+// @address 0x566ef8 ?squad_get_actor_character_definition_index@@YAXFFFPAJ@Z
+// @address 0x567ac0 ?squadless_attach_actor@@YAXJ@Z
+// @address 0x567b20 squadless_detach_actor
+// @address 0x5686e8 squad_group_squad_iterator_next
+// @address 0x5687f8 squad_ancestor_of_squad_group
 #include "cseries/crt_xdk.h"
 #include <math.h>
 #include <stdlib.h>
-// @address 0x54eb68 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_squad_group_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x5689c8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_squad_group_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 #include <string.h>
 #include "cseries/cseries_wrapped.h"
 #include "memory/static_arrays.h"
@@ -177,7 +177,7 @@ extern "C" {
 
 __declspec(thread) s_data_array *g_ai_squad_group_data;
 __declspec(thread) s_data_array *squad_data;
-// @address 0x115fc40 style_all
+// @address 0x11bcb58 style_all
 s_style_flags style_all;
 
 const float k_real_max = FLT_MAX;
@@ -208,7 +208,7 @@ inline void style_flags_inhibit_behaviors(s_style_flags *flags, short inhibit) {
 /* area iterator view (records 0xcbdb0, 0x54e4f8) */
 
 
-// @address 0x54a408 ?squad_new@@YAXPAUsquad_definition@@@Z
+// @address 0x564268 ?squad_new@@YAXPAUsquad_definition@@@Z
 
 static __forceinline scenario *squads_rva_area_scenario_get(void)
 {
@@ -489,7 +489,7 @@ void squads_build_hierarchy(void)
         group->parent_index = ((squads_group_definition *)scenario->squad_groups.address)[(unsigned short)i].parent_index;
     }
     for (short i = 0; i < scenario->squads.count; ++i) {
-        // match: 0x54a0a8: datum_get<squad_datum> here schedules the squad_data->data load before the mulli 176, swapping r8/r11 in the second loop.
+        // match: 0x563f08: datum_get<squad_datum> here schedules the squad_data->data load before the mulli 176, swapping r8/r11 in the second loop.
         squad_datum *squad = &((squad_datum *)squad_data->data)[datum_index_to_absolute_index((unsigned short)i)];
         squad->next_squad_index = -1;
         squad->parent_index = ((squad_definition *)scenario->squads.address)[(unsigned short)i].parent_index;
@@ -638,7 +638,7 @@ void squads_initialize_for_new_map(void)
 
 
 
-// @address 0x54a6e8 ?starting_location_new@@YAXPAUactor_starting_location_definition@@@Z
+// @address 0x564548 ?starting_location_new@@YAXPAUactor_starting_location_definition@@@Z
 void starting_location_new(struct actor_starting_location_definition * starting_location)
 {
     memset(&starting_location->name, 0, sizeof(starting_location->name));
@@ -666,7 +666,7 @@ void starting_location_new(struct actor_starting_location_definition * starting_
     starting_location->script_name[0] = 0;
 }
 
-// @address 0x54a780 ?squad_placement_find_seat@@YAFJFPAJPAF@Z
+// @address 0x5645e0 ?squad_placement_find_seat@@YAFJFPAJPAF@Z
 short squad_placement_find_seat(long unit_index, short seat_type, long *selected_unit_index, short *occupied_seat_count)
 {
     short seat_count = 0;
@@ -736,7 +736,7 @@ static __forceinline s_scenario_object *squads_identifier_find_scenario_object(c
 {
     return identifier->find_scenario_object_from_scenario(global_scenario_get(), scenario_object_index);
 }
-// @address 0x54a8f8 ?squad_placement_find_vehicle@@YAJFFJPAF@Z
+// @address 0x564758 ?squad_placement_find_vehicle@@YAJFFJPAF@Z
 long squad_placement_find_vehicle(short vehicle_type, short seat_type, long first_vehicle, short * vehicle_seat_index)
 {
     long result = -1;
@@ -774,7 +774,7 @@ long squad_placement_find_vehicle(short vehicle_type, short seat_type, long firs
 namespace {
 }
 
-// @address 0x54aa10 ?ai_handle_squad_group_placement@@YAXJPAV?$c_static_flags@$0KA@@@@Z
+// @address 0x564870 ?ai_handle_squad_group_placement@@YAXJPAV?$c_static_flags@$0KA@@@@Z
 void ai_handle_squad_group_placement(long group_index, c_static_flags<160> *flags)
 {
     squad_group_datum *group = DATUM_GET_ABSOLUTE(squad_group_data, squad_group_datum, datum_index_to_absolute_index(group_index));
@@ -850,7 +850,7 @@ long emitter_index_get_runtime_object_index(short emitter_index)
     return result;
 }
 
-// @address 0x54ad28 ?emitter_is_usable@@YA_NJ@Z
+// @address 0x564b88 ?emitter_is_usable@@YA_NJ@Z
 bool emitter_is_usable(long emitter_object_index)
 {
     bool result = true;
@@ -862,7 +862,7 @@ bool emitter_is_usable(long emitter_object_index)
     return result;
 }
 
-// @address 0x54ada8 ?starting_location_emitter_is_usable@@YA_NFFF@Z
+// @address 0x564c08 ?starting_location_emitter_is_usable@@YA_NFFF@Z
 bool starting_location_emitter_is_usable(short squad_index, short member_index, short start_index)
 {
     bool usable = false;
@@ -889,7 +889,7 @@ static __forceinline squads_mark_squad *squads_mark_squad_get(short index)
     return &((squads_mark_squad *)global_scenario->squads.address)[(unsigned short)index];
 }
 static __forceinline squads_mark_fire_team *squads_mark_team_get(squads_mark_squad *squad, short index) { return &squad->fire_teams[index]; }
-// @address 0x54ae80 ?mark_unusable_starting_locations@@YAXFFPAV?$c_static_flags@$0CA@@@@Z
+// @address 0x564ce0 ?mark_unusable_starting_locations@@YAXFFPAV?$c_static_flags@$0CA@@@@Z
 void mark_unusable_starting_locations(short squad_index, short team_index, c_static_flags<32> *flags)
 {
     squads_mark_fire_team *team = squads_mark_team_get(squads_mark_squad_get(squad_index), team_index);
@@ -967,7 +967,7 @@ extern "C" void squad_vehicle_change_squad(unsigned int datum_index, int owner_i
   }
 }
 
-// @address 0x54bdd0 ?squad_run_placement_script@@YAXJFFF@Z
+// @address 0x565c30 ?squad_run_placement_script@@YAXJFFF@Z
 static __forceinline scenario *squads_script_scenario_get() { return (scenario *)global_scenario; }
 static __forceinline unsigned int squads_script_name_length(const char *s, unsigned int size)
 {
@@ -1122,7 +1122,7 @@ static __forceinline unsigned long squads_game_skull_flags()
     return flags;
 }
 extern "C" void major_upgrade_chance(
-    // match: 0x54cf10: without __restrict the *is_random/*force_major stb stores and *random_chance stfs reorder (extra stb, moved stfs)
+    // match: 0x566d70: without __restrict the *is_random/*force_major stb stores and *random_chance stfs reorder (extra stb, moved stfs)
     long character_index, short type, bool *__restrict force_major, bool *__restrict is_random, float *__restrict random_chance)
 {
     placement_properties *properties = squads_character_placement_properties_get(character_index);
@@ -1182,7 +1182,7 @@ void squad_get_actor_character_definition_index(short zone_index, short squad_in
  }
 }
 
-// @address 0x54d148 ?squad_set_actor_starting_location@@YAXJFFF@Z
+// @address 0x566fa8 ?squad_set_actor_starting_location@@YAXJFFF@Z
 void squad_set_actor_starting_location(long actor_index, short squad_index, short member_index, short start_index)
 {
  scenario *root=global_scenario_get();
@@ -1197,8 +1197,8 @@ void squad_set_actor_starting_location(long actor_index, short squad_index, shor
   ::simulation_action_object_update(actor->unit_index, 0x4000);
 }
 
-// @address 0x54d740 ?squad_activate@@YA_NJ@Z
-// @address 0x54d1c8 ?squad_place_actor@@YAJFFFJ_N0@Z
+// @address 0x5675a0 ?squad_activate@@YA_NJ@Z
+// @address 0x567028 ?squad_place_actor@@YAJFFFJ_N0@Z
 
 
 static __forceinline scenario *squads_place_scenario_get() { return (scenario *)global_scenario; }
@@ -1260,7 +1260,7 @@ static __forceinline short squads_fire_team_random_range(short minimum, short ma
     short result = (short)(((*seed >> 16) * (maximum - minimum)) >> 16);
     return minimum + result;
 }
-// @address 0x54d410 ?fire_team_pick_actor_starting_location@@YAFFFPAV?$c_static_flags@$0CA@@@0@Z
+// @address 0x567270 ?fire_team_pick_actor_starting_location@@YAFFFPAV?$c_static_flags@$0CA@@@0@Z
 short fire_team_pick_actor_starting_location(short squad_index, short team_index, c_static_flags<32> *available, c_static_flags<32> *used)
 {
     zone *squad_definition = &((zone *)global_scenario->squads.address)[(unsigned short)squad_index];
@@ -1362,7 +1362,7 @@ void squad_deactivate(long squad_index)
     }
 }
 
-// @address 0x54d910 ?squad_attach_actor@@YAXJF_N@Z
+// @address 0x567770 ?squad_attach_actor@@YAXJF_N@Z
 void squad_attach_actor(long actor_index, short squad_index, bool preserve_team)
 {
     if (ai_globals->enabled) {
@@ -1388,7 +1388,7 @@ void squad_attach_actor(long actor_index, short squad_index, bool preserve_team)
             objective_update_leadership(squad->objective, squad->task, 0, actor_index);
     }
 }
-// @address 0x54da78 ?squad_detach_actor@@YAXJ_N@Z
+// @address 0x5678d8 ?squad_detach_actor@@YAXJ_N@Z
 void squad_detach_actor(long actor_index, bool died)
 {
     if (ai_globals->enabled) {
@@ -1489,7 +1489,7 @@ float squad_adoption_distance_to_actor(long squad_index, long actor_index, short
     return result;
 }
 
-// @address 0x54e810 squad_iterator_next
+// @address 0x568670 squad_iterator_next
 extern "C" squad_datum *squad_iterator_next(squad_iterator *iterator)
 {
  squad_datum *result=0;
@@ -1568,7 +1568,7 @@ void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x54eaa8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_squad_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x568908 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_squad_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_squad_data_allocator>::deallocate(void *allocation)
 {
@@ -1576,7 +1576,7 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
     restricted_region_free_member(1, m_member_index);
 }
 
-// @address 0x54eac8 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_squad_group_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x568928 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_squad_group_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 
 template <>
 void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
@@ -1616,7 +1616,7 @@ static __forceinline squad_datum *squads_dirty_iterator_next(s_squads_dirty_iter
     }
     return result;
 }
-// @address 0xa9a98 ?squads_update_dirty_status@@YAXXZ
+// @address 0xb9878 ?squads_update_dirty_status@@YAXXZ
 void squads_update_dirty_status(void)
 {
     s_squads_dirty_iterator iterator;
@@ -1628,32 +1628,32 @@ void squads_update_dirty_status(void)
     }
 }
 
-// @address 0x54a090 ?__tls_set_g_leaf_system_data_allocator@@YAXPAX@Z
-// @address 0xa0538 ?action_executing@@YA_NJW4e_action@@@Z
-// @address 0x5006f0 ?actor_set_active@@YA_NJ_N@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0xc1a90 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
-// @address 0x319108 ?find_scenario_object_from_scenario@c_object_identifier@@QBAPAUs_scenario_object@@PAUscenario@@PAJ@Z
-// @address 0xfcf30 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x563ef0 ?__tls_set_g_leaf_system_data_allocator@@YAXPAX@Z
+// @address 0xb0318 ?action_executing@@YA_NJW4e_action@@@Z
+// @address 0x51a530 ?actor_set_active@@YA_NJ_N@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0xd18b8 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
+// @address 0x32ef40 ?find_scenario_object_from_scenario@c_object_identifier@@QBAPAUs_scenario_object@@PAUscenario@@PAJ@Z
+// @address 0x10cdf8 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
-// @address 0xcbdb0 ?squad_area_iterator_next@@YAFPAUsquad_area_iterator@@@Z
-// @address 0x54a2f0 ?squads_initialize_for_new_map@@YAXXZ
-// @address 0x54aae8 ?ai_handle_squad_placement@@YAXJ@Z
-// @address 0x54e4f8 ?squad_adoption_distance_to_actor@@YAMJJF@Z
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0x9c9f8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
-// @address 0xcba08 ?squad_area_iterator_new@@YA_NPAUsquad_area_iterator@@FFF_NW4e_pureform@@@Z
-// @address 0xcc0c0 ?zone_get_area@@YAPAUarea_definition@@FF@Z
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
-// @address 0x4fbb30 ?cs_attach_command_script@@YAJJFJ@Z
-// @address 0x501c08 ?actor_flush_position_indices@@YAXJ_N@Z
-// @address 0x500580 ?actor_set_team@@YAXJF@Z
-// @address 0xadcf0 ?character_definition_general_properties_get@@YAPAUcharacter_general_properties@@J@Z
-// @address 0x320050 ?find_object_index@c_object_identifier@@QBAJXZ
-// @address 0xaaca8 ?game_difficulty_level_get@@YAFXZ
-// @address 0x5103b8 ?objective_update_leadership@@YAXFFFJ@Z
+// @address 0xdbbd0 ?squad_area_iterator_next@@YAFPAUsquad_area_iterator@@@Z
+// @address 0x564150 ?squads_initialize_for_new_map@@YAXXZ
+// @address 0x564948 ?ai_handle_squad_placement@@YAXJ@Z
+// @address 0x568358 ?squad_adoption_distance_to_actor@@YAMJJF@Z
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0xac7d8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
+// @address 0xdb828 ?squad_area_iterator_new@@YA_NPAUsquad_area_iterator@@FFF_NW4e_pureform@@@Z
+// @address 0xdbee0 ?zone_get_area@@YAPAUarea_definition@@FF@Z
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0x515970 ?cs_attach_command_script@@YAJJFJ@Z
+// @address 0x51ba48 ?actor_flush_position_indices@@YAXJ_N@Z
+// @address 0x51a3c0 ?actor_set_team@@YAXJF@Z
+// @address 0xbdad0 ?character_definition_general_properties_get@@YAPAUcharacter_general_properties@@J@Z
+// @address 0x335e78 ?find_object_index@c_object_identifier@@QBAJXZ
+// @address 0xbaa88 ?game_difficulty_level_get@@YAFXZ
+// @address 0x52a1f8 ?objective_update_leadership@@YAXFFFJ@Z
 
 
 static __forceinline actor_datum *squads_status_actor_get(long index)
@@ -1662,7 +1662,7 @@ static __forceinline actor_datum *squads_status_actor_get(long index)
 }
 
 
-// @address 0xb4980 ?actor_update_squad_status@@YAXJ@Z
+// @address 0xc4768 ?actor_update_squad_status@@YAXJ@Z
 void actor_update_squad_status(long index)
 {
     actor_datum *a = squads_status_actor_get(index);
@@ -1690,14 +1690,14 @@ void actor_update_squad_status(long index)
 
 // 0x509868
 
-// @address 0x5063c0 ?ai_index_squad_iterator_next@@YAPAUsquad_datum@@PAUai_index_squad_iterator@@@Z
-// @address 0xadb80 ?actor_runtime_within_structure_bsp@@YA_NJ@Z
-// @address 0x500ab8 actor_switch_bsp
-// @address 0x110a98 ?object_detach@@YAXJ@Z
-// @address 0x318a80 ?object_set_position_direct@@YAXJPBTreal_point3d@@PBTreal_vector3d@@1PBUs_location@@_N@Z
-// @address 0x50ccc8 ?ai_reference_frame_transform_point@@YA_NFPBTreal_point3d@@PAT1@@Z
+// @address 0x520200 ?ai_index_squad_iterator_next@@YAPAUsquad_datum@@PAUai_index_squad_iterator@@@Z
+// @address 0xbd960 ?actor_runtime_within_structure_bsp@@YA_NJ@Z
+// @address 0x51a8f8 actor_switch_bsp
+// @address 0x120960 ?object_detach@@YAXJ@Z
+// @address 0x32e8b8 ?object_set_position_direct@@YAXJPBTreal_point3d@@PBTreal_vector3d@@1PBUs_location@@_N@Z
+// @address 0x526b08 ?ai_reference_frame_transform_point@@YA_NFPBTreal_point3d@@PAT1@@Z
 
-// @address 0x509868 ?squads_test_activation@@YAXJ@Z
+// @address 0x5236a8 ?squads_test_activation@@YAXJ@Z
 void squads_test_activation(long ai_index)
 {
     unsigned long ai_type = (unsigned long)ai_index >> 29;
@@ -1831,7 +1831,7 @@ static __forceinline squad_datum *squads_adopt_iterator_next(squad_iterator *ite
     return result;
 }
 
-// @address 0x54e638 ?squad_actor_adopt_squad@@YAJJF@Z
+// @address 0x568498 ?squad_actor_adopt_squad@@YAJJF@Z
 long squad_actor_adopt_squad(long actor_index, short area_type)
 {
     actor_datum *actor = &((actor_datum *)actor_data->data)[datum_index_to_absolute_index(actor_index)];
@@ -1875,7 +1875,7 @@ static __forceinline long squads_load_root_object(long index)
  }
  return index;
 }
-// @address 0x54dd40 ?squad_load_in_squad@@YAXJJ@Z
+// @address 0x567ba0 ?squad_load_in_squad@@YAXJJ@Z
 void squad_load_in_squad(long squad_index, long destination_index)
 {
     if (squad_index == -1 || destination_index == -1) return;
@@ -1935,7 +1935,7 @@ void squad_load_in_squad(long squad_index, long destination_index)
     }
 }
 
-// @address 0x54ca40 ?squad_update_status@@YAXJ@Z
+// @address 0x5668a0 ?squad_update_status@@YAXJ@Z
 void squad_update_status(long squad_index)
 {
     squad_datum *squad = DATUM_GET_ABSOLUTE(squad_data, squad_datum, squad_index);
@@ -2031,7 +2031,7 @@ void squad_update_status(long squad_index)
 
 }
 
-// @address 0x54e000 ?calculate_dynamic_areas@@YAXJPAUs_tag_block@@M@Z
+// @address 0x567e60 ?calculate_dynamic_areas@@YAXJPAUs_tag_block@@M@Z
 void calculate_dynamic_areas(long squad_index, s_tag_block *tag_block, float falloff)
 {
     squad_datum *squad = DATUM_GET_ABSOLUTE(squad_data, squad_datum, squad_index);
@@ -2066,7 +2066,7 @@ void calculate_dynamic_areas(long squad_index, s_tag_block *tag_block, float fal
     squad->follow_object_index = best_object;
     if (best_object != -1) {
         zone_area_ref fallback;
-        // match: 0x54e000: direct copy initialization lets c2 reuse the first sentinel load at the final comparison.
+        // match: 0x567e60: direct copy initialization lets c2 reuse the first sentinel load at the final comparison.
         memcpy(&fallback, &ZONE_AREA_REF_NONE, sizeof(fallback));
         float nearest_area_distance = k_real_max;
         areas->num_dynamic_areas = 0;
@@ -2225,7 +2225,7 @@ static __forceinline void squad_groups_update_status(s_squads_update_iterator *i
             squad_group_update_status(iterator->index);
     }
 }
-// @address 0xa9858 ?squads_update@@YAXXZ
+// @address 0xb9638 ?squads_update@@YAXXZ
 void squads_update(void)
 {
     long time = game_time_get();
@@ -2269,7 +2269,7 @@ static __forceinline void squads_create_add_vehicle(long squad_index, long vehic
     squad->first_vehicle_index = vehicle_index;
 }
 
-// @address 0x54b578 ?fire_team_create@@YAFJFFF_N00PA_N@Z
+// @address 0x5653d8 ?fire_team_create@@YAFJFFF_N00PA_N@Z
 short fire_team_create(long squad_index, short fire_team_index, short location_index, short count,
     bool force, bool collect, bool created_by_script, bool *all_actors_from_emitters)
 {
@@ -2333,7 +2333,7 @@ short fire_team_create(long squad_index, short fire_team_index, short location_i
                     if (vehicle_index == -1) {
                         const long &vehicle_offset = vehicle_type * 48;
                         scenario_object_palette_entry *vehicle_definition =
-                            // match: 0x54b578: zero-bit rotate preserves 32-bit GPR value
+                            // match: 0x5653d8: zero-bit rotate preserves 32-bit GPR value
                             (scenario_object_palette_entry *)((char *)scenario_data->vehicle_palette.address + _rotl(vehicle_offset, 0));
                         object_placement_data placement;
                         object_placement_data_new(&placement, vehicle_definition->object.index, -1, 0);
@@ -2431,7 +2431,7 @@ short fire_team_create(long squad_index, short fire_team_index, short location_i
     return placed_count;
 }
 
-// @address 0x54aff0
+// @address 0x564e50
 void squad_create(long squad_index, short fire_team_index, short location_index, short count,
     bool force, bool collect, bool created_by_script)
 {

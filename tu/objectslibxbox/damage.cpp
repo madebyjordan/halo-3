@@ -39,17 +39,17 @@
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" void port_bot_shot_landed(long owner_player_index, long victim_player_index, short shot_id);
 #endif
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x7832dc ?k_global_material_type_invalid@@3Vc_global_material_type@@B
-// @address 0xf58a8 ?bsearch_elements@@YAJPBX0JJP6AJ000@Z0@Z
-// @address 0x21a048 ?game_difficulty_get_value_by_difficulty@@YAMFF@Z
-// @address 0xfcf30 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
-// @address 0x262f60 ?model_find_region_by_name@@YAJJJ@Z
-// @address 0x263810 ?model_find_region_by_physics_region_index@@YAJJJ@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xde6a0 ?object_get_damage_info@@YAPBUs_model_damage_info@@J@Z
-// @address 0x250408 ?get_rigid_body_index@c_runtime_node_to_physics_model_rigid_body_index_mapping@@QBAJJJ@Z
-// @address 0x33b5c8 ?damage_section_damage_all_constraints@@YAXPBUs_model_damage_info@@PBUs_instantaneous_damage_response@@GPAG@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x7a331c ?k_global_material_type_invalid@@3Vc_global_material_type@@B
+// @address 0x105770 ?bsearch_elements@@YAJPBX0JJP6AJ000@Z0@Z
+// @address 0x22ab90 ?game_difficulty_get_value_by_difficulty@@YAMFF@Z
+// @address 0x10cdf8 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
+// @address 0x2743b0 ?model_find_region_by_name@@YAJJJ@Z
+// @address 0x274c60 ?model_find_region_by_physics_region_index@@YAJJJ@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xee4f0 ?object_get_damage_info@@YAPBUs_model_damage_info@@J@Z
+// @address 0x261848 ?get_rigid_body_index@c_runtime_node_to_physics_model_rigid_body_index_mapping@@QBAJJJ@Z
+// @address 0x351498 ?damage_section_damage_all_constraints@@YAXPBUs_model_damage_info@@PBUs_instantaneous_damage_response@@GPAG@Z
 #include <stdlib.h>
 #include "units/unit_seat_flags.h"
 #include "physics/collision_bsp_types.h"
@@ -235,7 +235,7 @@ static __forceinline bool damage_game_skull_is_active_primary(long skull)
 }
 }
 
-// @address 0xf5770 ?damage_armor_table_lookup@@YAMJJJJ@Z
+// @address 0x105638 ?damage_armor_table_lookup@@YAMJJJJ@Z
 float damage_armor_table_lookup(long material_type_a, long material_type_b, long armor_type_a, long armor_type_b)
 {
     float scale = 1.0f;
@@ -261,7 +261,7 @@ float damage_armor_table_lookup(long material_type_a, long material_type_b, long
     return scale;
 }
 
-// @address 0xf4ee8 ?object_scripting_vitality_pinned@@YA_NJ@Z
+// @address 0x104db0 ?object_scripting_vitality_pinned@@YA_NJ@Z
 namespace {
 static __forceinline bool object_damage_vitality_pinned(const s_damage_object_datum *object)
 {
@@ -283,7 +283,7 @@ bool object_scripting_vitality_pinned(long object_index)
 }
 
 
-// @address 0xf56d8 ?object_get_maximum_shield_vitality@@YAMJ_N@Z
+// @address 0x1055a0 ?object_get_maximum_shield_vitality@@YAMJ_N@Z
 float object_get_maximum_shield_vitality(long object_index, bool ignore_difficulty)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -293,7 +293,7 @@ float object_get_maximum_shield_vitality(long object_index, bool ignore_difficul
     return maximum_shield_vitality;
 }
 
-// @address 0xf5a58 ?object_get_maximum_body_vitality@@YAMJ_N@Z
+// @address 0x105920 ?object_get_maximum_body_vitality@@YAMJ_N@Z
 float object_get_maximum_body_vitality(long object_index, bool ignore_difficulty)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -322,7 +322,7 @@ inline long c_runtime_node_to_physics_model_rigid_body_index_mapping::get_rigid_
     return entries[node_index].indices[rigid_body_index];
 }
 
-// @address 0x3362d8 ?object_initialize_vitality@@YAXJPAM0@Z
+// @address 0x34c1a8 ?object_initialize_vitality@@YAXJPAM0@Z
 void object_initialize_vitality(long object_index, float *body_override, float *shield_override)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -345,7 +345,7 @@ void object_initialize_vitality(long object_index, float *body_override, float *
 
 namespace {
 }
-// @address 0x33c5d0 ?object_constraint_is_broken@@YA_NJW4e_physics_model_constraint_type@@J@Z
+// @address 0x3524a0 ?object_constraint_is_broken@@YA_NJW4e_physics_model_constraint_type@@J@Z
 bool object_constraint_is_broken(long object_index, e_physics_model_constraint_type constraint_type, long constraint_index)
 {
     const s_model_damage_info *damage_info = object_get_damage_info(object_index);
@@ -363,7 +363,7 @@ bool object_constraint_is_broken(long object_index, e_physics_model_constraint_t
     return result;
 }
 
-// @address 0x33c698 ?object_constraint_is_loosened@@YA_NJW4e_physics_model_constraint_type@@J@Z
+// @address 0x352568 ?object_constraint_is_loosened@@YA_NJW4e_physics_model_constraint_type@@J@Z
 bool object_constraint_is_loosened(long object_index, e_physics_model_constraint_type constraint_type, long constraint_index)
 {
     const s_model_damage_info *damage_info = object_get_damage_info(object_index);
@@ -389,7 +389,7 @@ static __forceinline bool game_uses_predicted_simulation()
     return result;
 }
 
-// @address 0x33c760 ?object_damage_handle_resurrection@@YAXJ@Z
+// @address 0x352630 ?object_damage_handle_resurrection@@YAXJ@Z
 void object_damage_handle_resurrection(long object_index)
 {
     if (!game_uses_predicted_simulation()) {
@@ -410,7 +410,7 @@ void object_damage_handle_resurrection(long object_index)
     }
 }
 
-// @address 0x33c850 ?damage_handle_vehicle_exit@@YAXJJ@Z
+// @address 0x352720 ?damage_handle_vehicle_exit@@YAXJJ@Z
 void damage_handle_vehicle_exit(long object_index, long vehicle_index)
 {
     s_object_header *headers = ((s_object_header *)object_header_data->data);
@@ -444,10 +444,10 @@ void damage_handle_vehicle_exit(long object_index, long vehicle_index)
 
 
 
-// match: 0x33b3a8: external storage preserves damage_section_damage_one_constraint code; owner: __real@37800080
+// match: 0x351278: external storage preserves damage_section_damage_one_constraint code; owner: __real@37800080
 // @address 0xb34 k_random_word_normalization
 
-// @address 0x33b3a8 ?damage_section_damage_one_constraint@@YAXPBUs_model_damage_info@@PBUs_instantaneous_damage_response@@GPAG@Z
+// @address 0x351278 ?damage_section_damage_one_constraint@@YAXPBUs_model_damage_info@@PBUs_instantaneous_damage_response@@GPAG@Z
 void damage_section_damage_one_constraint(struct s_model_damage_info const *_sym_p0, struct s_instantaneous_damage_response const *_sym_p1,
     unsigned short mask, unsigned short *chosen)
 {
@@ -474,7 +474,7 @@ void damage_section_damage_one_constraint(struct s_model_damage_info const *_sym
     }
 }
 
-// @address 0x336ba0 damage_compare_float
+// @address 0x34ca70 damage_compare_float
 extern "C" long damage_compare_float(const float *a, const float *b)
 {
     if (*a > *b)
@@ -484,7 +484,7 @@ extern "C" long damage_compare_float(const float *a, const float *b)
 
 
 
-// @address 0x337520 ?object_model_targets_destroyed@@YAFJJ@Z
+// @address 0x34d3f0 ?object_model_targets_destroyed@@YAFJJ@Z
 short object_model_targets_destroyed(long object_index, long marker_name)
 {
     short targets_destroyed = 0;
@@ -528,7 +528,7 @@ short object_model_targets_destroyed(long object_index, long marker_name)
     return targets_destroyed;
 }
 
-// @address 0x337698 ?armor_modifier_bsearch_proc@@YAJPBX00@Z
+// @address 0x34d568 ?armor_modifier_bsearch_proc@@YAJPBX00@Z
 long armor_modifier_bsearch_proc(const void *a, const void *b, const void *context)
 {
     return *(const long *)a - *(const long *)b;
@@ -541,7 +541,7 @@ static __forceinline bool damage_object_flag2_set(unsigned long object_index)
     return (_rotl(object->damage_flags, 30) & 1) != 0;
 }
 }
-// @address 0x337638 object_set_cannot_die
+// @address 0x34d508 object_set_cannot_die
 extern "C" void object_set_cannot_die(unsigned long object_index, bool pinned)
 {
     if (object_index == 0xffffffff)
@@ -569,7 +569,7 @@ static __forceinline bool damage_object_type_handle_parent_destroyed(long object
     return result;
 }
 }
-// @address 0x3376a8 ?object_destroy_notify_children@@YAXJ@Z
+// @address 0x34d578 ?object_destroy_notify_children@@YAXJ@Z
 void object_destroy_notify_children(long object_index)
 {
     const s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -584,7 +584,7 @@ void object_destroy_notify_children(long object_index)
 }
 
 
-// @address 0x33a760 ?damage_section_response_is_valid@@YA_NPBUs_model_damage_info@@JPBUs_damage_owner@@JJ@Z
+// @address 0x350630 ?damage_section_response_is_valid@@YA_NPBUs_model_damage_info@@JPBUs_damage_owner@@JJ@Z
 bool damage_section_response_is_valid(const s_model_damage_info *model_damage_info, long object_index, const s_damage_owner *damage_owner,
     long section_index, long response_index)
 {
@@ -632,7 +632,7 @@ extern "C" {
 
 }
 
-// @address 0x120570 ?object_list_get_first@@YAJJPAJ@Z
+// @address 0x130448 ?object_list_get_first@@YAJJPAJ@Z
 
 static __forceinline long list_iterator_next(long *iterator)
 {
@@ -651,7 +651,7 @@ static __forceinline long list_iterator_next(long *iterator)
     return result;
 }
 
-// @address 0x120488 object_set_damage_taking_internal
+// @address 0x130360 object_set_damage_taking_internal
 long object_set_damage_taking_internal(long list_index, short count)
 {
     long iterator;
@@ -679,7 +679,7 @@ static __forceinline c_havok_component *damage_component_get(long component_inde
 {
     return datum_get<c_havok_component>(g_havok_component_data, component_index);
 }
-// @address 0x33ccd8 ?object_find_constraint_search_initial_region@@YAJJ@Z
+// @address 0x352ba8 ?object_find_constraint_search_initial_region@@YAJJ@Z
 long object_find_constraint_search_initial_region(long object_index) {
  s_damage_object_datum *o=OBJECT_GET(object_index, s_damage_object_datum, ~0u);
  unit_definition *def=(unit_definition*)tag_get('obje',o->definition_index);
@@ -704,8 +704,8 @@ long object_find_constraint_search_initial_region(long object_index) {
  return initial_region;
 }
 
-// @address 0x33d538 ?damage_seat_get_transfer_info@@YAXJPAUs_damage_seat_info@@PAUs_damage_seat_region_state_setting@@@Z
-// match: 0x33d538: pointer __restrict qualifier prevents alias reload
+// @address 0x353408 ?damage_seat_get_transfer_info@@YAXJPAUs_damage_seat_info@@PAUs_damage_seat_region_state_setting@@@Z
+// match: 0x353408: pointer __restrict qualifier prevents alias reload
 void damage_seat_get_transfer_info(long index, struct s_damage_seat_info * info, struct s_damage_seat_region_state_setting * __restrict result){
  result->a=info->a;result->c=info->c;result->b=info->b;
  if(info->count>0){
@@ -734,7 +734,7 @@ void damage_seat_get_transfer_info(long index, struct s_damage_seat_info * info,
 }
 
 struct damage_proximity_object;
-// @address 0x33d3f0 ?object_determine_rider_damage_scale@@YAMPAUs_damage_data@@JJ@Z
+// @address 0x3532c0 ?object_determine_rider_damage_scale@@YAMPAUs_damage_data@@JJ@Z
 float object_determine_rider_damage_scale(struct s_damage_data * damage, long rider_index, long vehicle_index)
 {
     float result = 1.0f;
@@ -772,8 +772,8 @@ static __forceinline long damage_game_difficulty_get() {
     if (game_globals->options.game_mode == 1) return game_globals->options.campaign_difficulty;
     return 1;
 }
-// @address 0x337df0 ?area_effect_infection_form_damage@@YA_NJPAUs_damage_data@@PA_N@Z
-// match: 0x337df0: pointer __restrict qualifier prevents alias reload
+// @address 0x34dcc0 ?area_effect_infection_form_damage@@YA_NJPAUs_damage_data@@PA_N@Z
+// match: 0x34dcc0: pointer __restrict qualifier prevents alias reload
 bool area_effect_infection_form_damage(long index, struct s_damage_data * data, bool * __restrict damage_object) {
     s_damage_object_datum *datum = OBJECT_GET(index, s_damage_object_datum, ~0u);
     bool result = false;
@@ -804,7 +804,7 @@ static __forceinline float damage_proximity_saturate(float value) {
     return ((value > 0.0f ? value : 0.0f) < 1.0f) ? (value > 0.0f ? value : 0.0f) : 1.0f;
 }
 
-// @address 0x33e310 damage_proximity_find_nearest
+// @address 0x3541e0 damage_proximity_find_nearest
 extern "C" bool damage_proximity_find_nearest(damage_proximity_object *object, const real_point3d *point, real_point3d *nearest_point, float *out_weight) {
     bool result = false;
     if (object->selected >= 0 && object->selected < object->limit) {
@@ -844,8 +844,8 @@ extern "C" bool damage_proximity_find_nearest(damage_proximity_object *object, c
 }
 
 
-// @address 0xac7c0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
-// @address 0x265cf8 ?get_damage_resistance_percentage@c_player_trait_shield_vitality@@QBAMXZ
+// @address 0xbc5a0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
+// @address 0x277148 ?get_damage_resistance_percentage@c_player_trait_shield_vitality@@QBAMXZ
 
 static __forceinline bool damage_game_engine_vehicles_indestructible() {
     return ((game_globals->options.game_variant.variant_flags >> 1) & 1) != 0;
@@ -860,7 +860,7 @@ static __forceinline s_variant_object_datum *damage_variant_object_get(long inde
 }
 
 
-// @address 0x338d48 ?damage_set_object_list_flag@@YAXJE@Z
+// @address 0x34ec18 ?damage_set_object_list_flag@@YAXJE@Z
 // 0x338d48: matched with its callee tree (ltcg_component record)
 void damage_set_object_list_flag(long owner, unsigned char flag) {
     if (owner == -1) return;
@@ -881,7 +881,7 @@ void damage_set_object_list_flag(long owner, unsigned char flag) {
     }
 }
 
-// @address 0x339f48 damage_get_object_scale
+// @address 0x34fe18 damage_get_object_scale
 float damage_get_object_scale(int object_index)
 {
     object_datum *object = object_header_get(object_index)->datum;
@@ -899,12 +899,12 @@ float damage_get_object_scale(int object_index)
     return scale;
 }
 
-// @address 0x73d314 g_damage_acceleration_threshold
+// @address 0x75d32c g_damage_acceleration_threshold
 float g_damage_acceleration_threshold = 0.05f;
-// @address 0x73d40c g_damage_acceleration_threshold_biped
+// @address 0x75d424 g_damage_acceleration_threshold_biped
 float g_damage_acceleration_threshold_biped = 0.3f;
 
-// @address 0x339fb0 damage_handle_acceleration
+// @address 0x34fe80 damage_handle_acceleration
 extern "C" void damage_handle_acceleration(long object_index, long damage_effect_index, long node_index, const s_damage_owner *damage_owner, float damage_scale,
     const real_vector3d *direction, const real_point3d *point, bool apply_acceleration, bool ignore_acceleration, bool ignore_node_index)
 {
@@ -968,7 +968,7 @@ static __forceinline bool damage_vehicles_indestructible_variant()
     return ((variant->variant_flags >> 1) & 1) != 0;
 }
 
-// @address 0x3394d0 ?compute_adjusted_body_damage@@YAMJPBUdamage_definition@@PBUs_damage_data@@PAUs_damage_response_data@@@Z
+// @address 0x34f3a0 ?compute_adjusted_body_damage@@YAMJPBUdamage_definition@@PBUs_damage_data@@PAUs_damage_response_data@@@Z
 float compute_adjusted_body_damage(long object_index, const damage_definition *damage, const s_damage_data *data, s_damage_response_data *info)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -1008,12 +1008,12 @@ float compute_adjusted_body_damage(long object_index, const damage_definition *d
 }
 
 extern "C" {
-// @address 0x336398 object_kill
+// @address 0x34c268 object_kill
 
-// @address 0x5002b8 actor_new_child_from_object
-// @address 0x3309e0 object_activation_regions_update_for_object
+// @address 0x51a0f8 actor_new_child_from_object
+// @address 0x3468a8 object_activation_regions_update_for_object
 }
-// @address 0xfc560 ?object_delete@@YAXJ@Z
+// @address 0x10c428 ?object_delete@@YAXJ@Z
 namespace {
 static __forceinline void damage_destroy_unit_grenades(long object_index)
 {
@@ -1037,7 +1037,7 @@ static __forceinline void damage_destroy_biped_children(long object_index)
 }
 }
 
-// @address 0x336398 object_kill
+// @address 0x34c268 object_kill
 extern "C" void object_kill(long object_index, const s_damage_data *damage_data, const s_damage_owner *owner, s_damage_response_data *response,
     bool silent, unsigned char reporting_info)
 {
@@ -1107,7 +1107,7 @@ extern "C" void object_kill(long object_index, const s_damage_data *damage_data,
     }
 }
 
-// @address 0x336708 object_set_shield_depleted
+// @address 0x34c5d8 object_set_shield_depleted
 extern "C" void object_set_shield_depleted(long object_index, bool depleted)
 {
     if (depleted)
@@ -1127,7 +1127,7 @@ extern "C" void object_set_shield_depleted(long object_index, bool depleted)
         }
     }
 }
-// @address 0x336950 ?object_destroy_internal@@YAXJJJEE@Z
+// @address 0x34c820 ?object_destroy_internal@@YAXJJJEE@Z
 void object_destroy_internal(long object_index, long owner_player_index, long damage_owner_object_index, unsigned char argument, unsigned char silent)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -1162,7 +1162,7 @@ void object_destroy_internal(long object_index, long owner_player_index, long da
     object_delete(object_index);
 }
 
-// @address 0x1d1d38 compute_total_damage
+// @address 0x1e1b90 compute_total_damage
 extern "C" void compute_total_damage(long index) {
  s_variant_object_datum *object=damage_variant_object_get(index);
  if(object->helper_object_index!=-1) {
@@ -1188,7 +1188,7 @@ extern "C" void compute_total_damage(long index) {
 }
 
 
-// @address 0x33d9d8 object_submit_acceleration
+// @address 0x3538a8 object_submit_acceleration
 extern "C" void object_submit_acceleration(
     long object_index, bool ignore_node_index, long node_index, bool unused, bool set_biped_flag, const real_point3d *point, const real_vector3d *acceleration)
 {
@@ -1240,7 +1240,7 @@ extern "C" void object_submit_acceleration(
         object_apply_acceleration_info(&info);
 }
 
-// @address 0x33dc00 damage_handle_kill_achievements
+// @address 0x353ad0 damage_handle_kill_achievements
 extern "C" void damage_handle_kill_achievements(int object_index, int player_index, int other_team, unsigned char damage_type, unsigned char friendly)
 {
     int team;
@@ -1439,7 +1439,7 @@ static __forceinline bool damage_teams_are_enemies(e_game_team first, e_game_tea
     return enemies;
 }
 
-// @address 0x33bfa8 vehicle_has_passengers
+// @address 0x351e78 vehicle_has_passengers
 extern "C" bool vehicle_has_passengers(long object_index, bool players_only, bool include_protected_seats, long player_index,
     bool *driver_is_enemy, long *enemy_passenger_count)
 {
@@ -1517,8 +1517,8 @@ static __forceinline const s_physics_model_rigid_body *damage_physics_get_rigid_
 {
     return &((const s_physics_model_rigid_body *)bodies->address)[body_index];
 }
-// @address 0x33c980 damage_compute_connected_regions
-// match: 0x33c980: noalias declaration preserves caller live registers
+// @address 0x352850 damage_compute_connected_regions
+// match: 0x352850: noalias declaration preserves caller live registers
 extern "C" __declspec(noalias) long damage_compute_connected_regions(long object_index, long region_index, long *__restrict unattached_regions)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -1624,13 +1624,13 @@ static __forceinline long damage_mapping_body_index(const c_runtime_node_to_phys
 }
 
 
-// @address 0x338e98 ?object_damage_update_decay@@YA_NPBUcharacter_vitality_properties@@_NPAM2PAD@Z
+// @address 0x34ed68 ?object_damage_update_decay@@YA_NPBUcharacter_vitality_properties@@_NPAM2PAD@Z
 bool object_damage_update_decay(const character_vitality_properties *properties, bool dead, float *current_damage, float *recent_damage, char *decay_timer)
 {
     bool result = false;
     if (*decay_timer != -1) {
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x338e98: 0.0f, 2.0f, 0.0001f, 0.5f and 1.0f load off one 0x820221fc base register
+        // match: 0x34ed68: 0.0f, 2.0f, 0.0001f, 0.5f and 1.0f load off one 0x820221fc base register
         const float zero = k_real_constant_pool[200];
         float current_time = k_real_constant_pool[2103];
         float recent_delay = k_real_constant_pool[2103];
@@ -1651,7 +1651,7 @@ bool object_damage_update_decay(const character_vitality_properties *properties,
         if (timer > 127)
             timer = 127;
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x338e98: shared constant-pool base register (spelled literals reload a base per constant)
+        // match: 0x34ed68: shared constant-pool base register (spelled literals reload a base per constant)
         const float epsilon = k_real_constant_pool[2500];
         const float half = k_real_constant_pool[753];
         const float one = k_real_constant_pool[0];
@@ -1685,7 +1685,7 @@ bool object_damage_update_decay(const character_vitality_properties *properties,
     }
     return result;
 }
-// @address 0x337c40 ?area_effect_damage_consider_object@@YA_NJPBUs_damage_data@@@Z
+// @address 0x34db10 ?area_effect_damage_consider_object@@YA_NJPBUs_damage_data@@@Z
 bool area_effect_damage_consider_object(long object_index, const s_damage_data *damage_data)
 {
     const s_damage_effect_definition *effect = (const s_damage_effect_definition *)tag_get('jpt!', damage_data->effect);
@@ -1716,7 +1716,7 @@ static __forceinline long damage_unit_get_player_index(long unit_index)
         player_index = unit->unit.player_index;
     return player_index;
 }
-// @address 0x33a1f0 damage_compute_amount
+// @address 0x3500c0 damage_compute_amount
 extern "C" float damage_compute_amount(s_damage_data *data, const s_damage_effect_definition *effect, const damage_definition *bounds,
     long object_index, bool *difficulty_scaled)
 {
@@ -1774,7 +1774,7 @@ extern "C" float damage_compute_amount(s_damage_data *data, const s_damage_effec
     return damage;
 }
 
-// @address 0xf4318 ?damage_data_new@@YAXPAUs_damage_data@@J@Z
+// @address 0x1041e0 ?damage_data_new@@YAXPAUs_damage_data@@J@Z
 void damage_data_new(s_damage_data *damage, long definition_index)
 {
     memset(damage, 0, sizeof(*damage));
@@ -1799,7 +1799,7 @@ typedef long (c_runtime_node_to_physics_model_rigid_body_index_mapping::*damage_
 damage_mapping_count_member damage_mapping_count_odr_use() { return &c_runtime_node_to_physics_model_rigid_body_index_mapping::get_rigid_body_count; }
 damage_mapping_index_member damage_mapping_index_odr_use() { return &c_runtime_node_to_physics_model_rigid_body_index_mapping::get_rigid_body_index; }
 
-// @address 0x33a668 ?damage_spawn_damage_effect_from_marker_name@@YAXJJPBUs_damage_owner@@JE@Z
+// @address 0x350538 ?damage_spawn_damage_effect_from_marker_name@@YAXJJPBUs_damage_owner@@JE@Z
 void damage_spawn_damage_effect_from_marker_name(
     long damage_effect_index, long object_index, const s_damage_owner *owner, long marker_name, unsigned char reporting_info)
 {
@@ -1821,7 +1821,7 @@ void damage_spawn_damage_effect_from_marker_name(
     }
 }
 
-// @address 0x33d180 object_cause_default_damage
+// @address 0x353050 object_cause_default_damage
 extern "C" void object_cause_default_damage(
     long object_index, unsigned char a, unsigned char b, unsigned char c, const s_damage_owner *owner, unsigned char reporting_info)
 {
@@ -1862,7 +1862,7 @@ static __forceinline void damage_placement_data_set_location(object_placement_da
     placement->placed_by_script = true;
 }
 
-// @address 0x33ce18 ?object_damage_constraints@@YAXJGG@Z
+// @address 0x352ce8 ?object_damage_constraints@@YAXJGG@Z
 void object_damage_constraints(long object_index, unsigned short broken_constraints, unsigned short loosened_constraints)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -1951,7 +1951,7 @@ void object_damage_constraints(long object_index, unsigned short broken_constrai
     }
 }
 
-// @address 0x337350 ?damage_effect_new_on_weapon@@YAXJJ@Z
+// @address 0x34d220 ?damage_effect_new_on_weapon@@YAXJJ@Z
 void damage_effect_new_on_weapon(long weapon_index, long damage_effect)
 {
     s_damage_object_datum *weapon = OBJECT_GET(weapon_index, s_damage_object_datum, 4);
@@ -1990,7 +1990,7 @@ void damage_effect_new_on_weapon(long weapon_index, long damage_effect)
 #endif
 static const float k_damage_cone_epsilon = 0.0001f;
 
-// @address 0x337f80 damage_handle_area_effect
+// @address 0x34de50 damage_handle_area_effect
 extern "C" void damage_handle_area_effect(s_damage_data *damage, long object_index, long exclude_index, bool is_child, s_damage_best_choice *best)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -2176,10 +2176,10 @@ extern "C" void damage_handle_area_effect(s_damage_data *damage, long object_ind
     }
 }
 
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float damage_fatal_maximum_body_damage = FLT_MAX;
 
-// @address 0x33d2a8 ?object_cause_fatal_damage_aftermath@@YAXJ@Z
+// @address 0x353178 ?object_cause_fatal_damage_aftermath@@YAXJ@Z
 void object_cause_fatal_damage_aftermath(long object_index)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -2234,7 +2234,7 @@ static __forceinline void creature_damage_aftermath_apply(long object_index, con
     }
 }
 
-// @address 0xf5af0 ?object_apply_damage_aftermath@@YAXJPBUs_damage_aftermath_result_data@@@Z
+// @address 0x1059b8 ?object_apply_damage_aftermath@@YAXJPBUs_damage_aftermath_result_data@@@Z
 void object_apply_damage_aftermath(long object_index, const s_damage_aftermath_result_data *result)
 {
     long damage_definition_index = result->damage_definition_index;
@@ -2357,7 +2357,7 @@ void object_apply_damage_aftermath(long object_index, const s_damage_aftermath_r
     simulation_action_damage_aftermath(object_index, result);
 }
 
-// @address 0x3387d0 ?area_of_effect_cause_damage_to_object_targets@@YAXPAUs_damage_data@@MJPAUs_damage_response_data@@@Z
+// @address 0x34e6a0 ?area_of_effect_cause_damage_to_object_targets@@YAXPAUs_damage_data@@MJPAUs_damage_response_data@@@Z
 void area_of_effect_cause_damage_to_object_targets(s_damage_data *damage_data, float scale, long object_index, s_damage_response_data *damage_response_data)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -2415,7 +2415,7 @@ void area_of_effect_cause_damage_to_object_targets(s_damage_data *damage_data, f
             else
                 falloff = 1.0f;
 
-            // match: 0x3387d0: value range assumption guides branch lowering
+            // match: 0x34e6a0: value range assumption guides branch lowering
             __assume(affected_target_count < MAXIMUM_MODEL_TARGETS_PER_MODEL);
             target_indices[affected_target_count] = (unsigned char)target_index;
             target_weights[affected_target_count] = falloff;
@@ -2489,7 +2489,7 @@ void area_of_effect_cause_damage_to_object_targets(s_damage_data *damage_data, f
 
 
 
-// @rdata 0x82024078
+// @rdata 0x820240d4
 static const float damage_section_maximum_damage = 100000.0f;
 
 static __forceinline float damage_section_get_maximum_damage()
@@ -2497,7 +2497,7 @@ static __forceinline float damage_section_get_maximum_damage()
     return damage_section_maximum_damage;
 }
 
-// @address 0xf5930 ?object_damage_damage_section@@YAXJJM@Z
+// @address 0x1057f8 ?object_damage_damage_section@@YAXJJM@Z
 void object_damage_damage_section(long object_index, long section_name, float damage)
 {
     if (object_index == -1)
@@ -2568,7 +2568,7 @@ static __forceinline long damage_player_index_from_unit_index(long unit_index)
     return player_index;
 }
 
-// @address 0x336bc0 ?area_of_effect_cause_damage@@YAJPAUs_damage_data@@JJ@Z
+// @address 0x34ca90 ?area_of_effect_cause_damage@@YAJPAUs_damage_data@@JJ@Z
 long area_of_effect_cause_damage(s_damage_data *damage, long owner_index, long ignore_index)
 {
     long low_priority_damaged = 0;
@@ -2691,7 +2691,7 @@ long area_of_effect_cause_damage(s_damage_data *damage, long owner_index, long i
 
 struct effect_vector_field;
 
-// @address 0x3367c0 ?object_deplete_shield_internal@@YAXJPBUs_damage_owner@@PAUs_damage_response_data@@@Z
+// @address 0x34c690 ?object_deplete_shield_internal@@YAXJPBUs_damage_owner@@PAUs_damage_response_data@@@Z
 void object_deplete_shield_internal(long object_index, const s_damage_owner *damage_owner, s_damage_response_data *response)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -2759,7 +2759,7 @@ static __forceinline float apply_body_damage_to_damage_section(const s_model_dam
     return damage;
 }
 
-// @address 0x339050 ?object_damage_body@@YAXJPBUdamage_definition@@PAUs_damage_data@@PAUs_damage_response_data@@@Z
+// @address 0x34ef20 ?object_damage_body@@YAXJPBUdamage_definition@@PAUs_damage_data@@PAUs_damage_response_data@@@Z
 void object_damage_body(long object_index, const damage_definition *damage, s_damage_data *damage_data, s_damage_response_data *damage_response_data)
 {
     const s_model_damage_info *info = (const s_model_damage_info *)damage_response_data->definition;
@@ -2845,7 +2845,7 @@ void object_damage_body(long object_index, const damage_definition *damage, s_da
     damage_response_data->body_damage -= body_damage;
 }
 
-// @address 0x33a4e0 ?damage_spawn_effect_from_marker_name@@YAXJJPBUs_damage_owner@@J_N1@Z
+// @address 0x3503b0 ?damage_spawn_effect_from_marker_name@@YAXJJPBUs_damage_owner@@J_N1@Z
 void damage_spawn_effect_from_marker_name(long effect_index, long object_index, const s_damage_owner *damage_owner, long marker_name, bool detached, bool flags)
 {
     c_tag_index tag_storage;
@@ -2902,7 +2902,7 @@ static __forceinline const unit_definition *damage_transfer_get_definition(c_tag
     return (const unit_definition *)tag_get('vehi', index);
 }
 
-// @address 0x33c260 ?handle_vehicle_damage_transfer@@YAXPAUs_damage_data@@J@Z
+// @address 0x352130 ?handle_vehicle_damage_transfer@@YAXPAUs_damage_data@@J@Z
 void handle_vehicle_damage_transfer(s_damage_data *damage_data, long vehicle_index)
 {
     const cache_file_tag_instance *instances = global_tag_instances;
@@ -3042,7 +3042,7 @@ static __forceinline void damage_response_destroy_instance_group(long object_ind
     }
 }
 
-// @address 0x33a980 damage_handle_section_response
+// @address 0x350850 damage_handle_section_response
 extern "C" void damage_handle_section_response(const s_model_damage_info *model_damage_info, long object_index, const s_damage_owner *owner,
     unsigned char reporting_info, long section_index, long response_index, s_damage_response_data *response)
 {
@@ -3159,7 +3159,7 @@ extern "C" void damage_handle_section_response(const s_model_damage_info *model_
             case 0: break;
             case 1: case 2: response->first_constraint |= FLAG(constraint_index); break;
             case 3: case 4: response->second_constraint |= FLAG(constraint_index); break;
-            // match: 0x33a980: unreachable hint omits dead branch check
+            // match: 0x350850: unreachable hint omits dead branch check
             default: __assume(0);
             }
         } else {
@@ -3181,7 +3181,7 @@ extern "C" void damage_handle_section_response(const s_model_damage_info *model_
             damage_section_damage_one_constraint(model_damage_info, (const s_instantaneous_damage_response *)instantaneous_response,
                 object->loosened_constraints, &response->second_constraint);
             break;
-            // match: 0x33a980: unreachable hint omits dead branch check
+            // match: 0x350850: unreachable hint omits dead branch check
             default: __assume(0);
             }
         }
@@ -3222,7 +3222,7 @@ extern "C" void damage_handle_section_response(const s_model_damage_info *model_
     }
 }
 
-// @address 0x33b630 damage_update_section_damage
+// @address 0x351500 damage_update_section_damage
 extern "C" void damage_update_section_damage(const s_model_damage_info *info, long object_index, const s_damage_owner *owner,
     unsigned char reporting_info, long section_index, float damage, long definition, s_damage_response_data *damage_response_data)
 {
@@ -3370,7 +3370,7 @@ extern "C" void damage_update_section_damage(const s_model_damage_info *info, lo
     }
 }
 
-// @address 0x33bc50 ?damage_section_deplete@@YAXPBUs_model_damage_info@@JPBUs_damage_owner@@EJPAUs_damage_response_data@@@Z
+// @address 0x351b20 ?damage_section_deplete@@YAXPBUs_model_damage_info@@JPBUs_damage_owner@@EJPAUs_damage_response_data@@@Z
 void damage_section_deplete(const s_model_damage_info *model_damage_info, long object_index, const s_damage_owner *owner,
     unsigned char response_index, long section_index, s_damage_response_data *response)
 {
@@ -3438,9 +3438,9 @@ void damage_section_deplete(const s_model_damage_info *model_damage_info, long o
     state->damage = 255;
 }
 
-static const float damage_shield_max_resistance = 1000.0f; // @rdata 0x820336f0
-static const float damage_shield_quarter = 0.25f; // @rdata 0x82033bc0
-// @address 0x3396b8 ?object_damage_shield@@YAXJPBUdamage_definition@@PBUs_damage_data@@PAUs_damage_response_data@@@Z
+static const float damage_shield_max_resistance = 1000.0f; // @rdata 0x82033cec
+static const float damage_shield_quarter = 0.25f; // @rdata 0x820341bc
+// @address 0x34f588 ?object_damage_shield@@YAXJPBUdamage_definition@@PBUs_damage_data@@PAUs_damage_response_data@@@Z
 void object_damage_shield(long p0, const damage_definition *damage_definition_param, const s_damage_data *damage_data,
     s_damage_response_data *damage_response_data)
 {
@@ -3646,9 +3646,9 @@ void object_damage_shield(long p0, const damage_definition *damage_definition_pa
     damage_response_data->body_damage = body_damage;
 }
 
-// @address 0x339c80 ?object_compute_damage_aftermath@@YAXJPBUs_damage_data@@PBUs_damage_response_data@@PAUs_damage_aftermath_result_data@@@Z
+// @address 0x34fb50 ?object_compute_damage_aftermath@@YAXJPBUs_damage_data@@PBUs_damage_response_data@@PAUs_damage_aftermath_result_data@@@Z
 void object_compute_damage_aftermath(long object_index, const s_damage_data *damage_data, const s_damage_response_data *response,
-    // match: 0x339c80: pointer __restrict qualifier prevents alias reload
+    // match: 0x34fb50: pointer __restrict qualifier prevents alias reload
     s_damage_aftermath_result_data *__restrict result)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0u);
@@ -3697,7 +3697,7 @@ void object_compute_damage_aftermath(long object_index, const s_damage_data *dam
 }
 
 
-// @address 0x337798 ?area_effect_damage_test_obstruction@@YA_NJPBTreal_point3d@@PBUs_damage_data@@@Z
+// @address 0x34d668 ?area_effect_damage_test_obstruction@@YA_NJPBTreal_point3d@@PBUs_damage_data@@@Z
 bool area_effect_damage_test_obstruction(long object_index, const real_point3d *point, const s_damage_data *damage)
 {
     const s_damage_effect_definition *effect = (const s_damage_effect_definition *)tag_get('jpt!', damage->effect);
@@ -3821,7 +3821,7 @@ static __forceinline const s_model_damage_info *find_object_damage_info(long obj
 }
 }
 
-// @address 0xf43c8
+// @address 0x104290
 void object_cause_damage(s_damage_data *damage_data, long object_index, short node_index, short region_index, short material_index,
     const real_vector3d *direction)
 {
@@ -4078,7 +4078,7 @@ void object_cause_damage(s_damage_data *damage_data, long object_index, short no
 }
 
 
-// @address 0xf5460
+// @address 0x105328
 void object_damage_new(long object_index)
 {
     if (!game_uses_predicted_simulation())
@@ -4197,7 +4197,7 @@ static __forceinline void damage_update_restore_shield(long object_index)
 }
 }
 
-// @address 0xdd9e0
+// @address 0xed830
 bool object_damage_update(long object_index)
 {
     s_damage_object_datum *object = OBJECT_GET(object_index, s_damage_object_datum, ~0UL);

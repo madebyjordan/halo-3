@@ -2,12 +2,12 @@
 // @flags /TP /O2 /Oc
 #include "memory/tls_globals.h"
 #include "shell/shell.h"
-// @address 0x2a6618 ?game_grant_achievement_to_local_player@@YAXW4e_controller_index@@W4e_achievement@@_N@Z
-// @address 0x2a6760 ?game_conditions_allow_achievement@@YA_NJW4e_achievement@@@Z
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
-// @address 0x3a5458 ?gamer_grant_achievement@@YAXW4e_controller_index@@W4e_achievement@@@Z
-// @address 0x1b7030 ?in_use@c_controller_interface@@QBA_NXZ
-// @address 0x8a698 ?is_guest@c_controller_interface@@QBA_NXZ
+// @address 0x2bbf50 ?game_grant_achievement_to_local_player@@YAXW4e_controller_index@@W4e_achievement@@_N@Z
+// @address 0x2bc098 ?game_conditions_allow_achievement@@YA_NJW4e_achievement@@@Z
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
+// @address 0x3bb320 ?gamer_grant_achievement@@YAXW4e_controller_index@@W4e_achievement@@@Z
+// @address 0x1c6f80 ?in_use@c_controller_interface@@QBA_NXZ
+// @address 0x9a698 ?is_guest@c_controller_interface@@QBA_NXZ
 #include <string.h>
 #include <stdlib.h>
 #define TEST_BIT16(flags, bit) (_rotl((flags), 32 - (bit)) & 1)

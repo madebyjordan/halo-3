@@ -22,19 +22,19 @@
 #include "game/game_globals_storage.h"
 #include "shell/shell.h"
 #include "memory/static_arrays.h"
-// @address 0x95140 ?copy_narrow_to_wide@@YAXPBDPAFHH@Z
-// @address 0x4991a8 ?get_string_id_value@c_gui_game_details_menu_datasource@@UAA_NJJPAJ@Z
-// @address 0x499410 ?get_column_names@c_gui_game_details_info_datasource@@UAAXQAJPAJ@Z
-// @address 0x499448 ?get_string_id_value@c_gui_game_details_info_datasource@@UAA_NJJPAJ@Z
-// @address 0x499740 ?show_only_necessary_fields@c_gui_game_details_info_datasource@@QAAXPBUs_network_squad_status_data@@W4e_controller_index@@J@Z
-// @address 0x49acf8 ?parse_party_player_count@@YA_NPAXPA_WJ@Z
-// @address 0x49ad40 ?parse_party_player_max@@YA_NPAXPA_WJ@Z
-// @address 0x49b2e0 parse_first_detail_number
-// @address 0x49b320 parse_second_detail_number
-// @address 0x49b360 parse_campaign_name
-// @address 0x49b270 parse_time_remaining
-// @address 0x49b068 parse_map_name_alias
-// @address 0x49a680 ?create_list_widget@c_gui_game_details@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
+// @address 0xa4ee0 ?copy_narrow_to_wide@@YAXPBDPAFHH@Z
+// @address 0x4b0498 ?get_string_id_value@c_gui_game_details_menu_datasource@@UAA_NJJPAJ@Z
+// @address 0x4b0700 ?get_column_names@c_gui_game_details_info_datasource@@UAAXQAJPAJ@Z
+// @address 0x4b0738 ?get_string_id_value@c_gui_game_details_info_datasource@@UAA_NJJPAJ@Z
+// @address 0x4b0a30 ?show_only_necessary_fields@c_gui_game_details_info_datasource@@QAAXPBUs_network_squad_status_data@@W4e_controller_index@@J@Z
+// @address 0x4b1ff0 ?parse_party_player_count@@YA_NPAXPA_WJ@Z
+// @address 0x4b2038 ?parse_party_player_max@@YA_NPAXPA_WJ@Z
+// @address 0x4b25d8 parse_first_detail_number
+// @address 0x4b2618 parse_second_detail_number
+// @address 0x4b2658 parse_campaign_name
+// @address 0x4b2568 parse_time_remaining
+// @address 0x4b2360 parse_map_name_alias
+// @address 0x4b1978 ?create_list_widget@c_gui_game_details@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
 #include "interface/user_interface_messages.h"
 #include <string.h>
 #include "interface/gui_screens/scoreboard/gui_screen_scoreboard.h"
@@ -78,15 +78,15 @@
 #include "text/text_group.h"
 #include "tag_files/tag_groups.h"
 #include "game/game_engine_runtime_constants.h"
-// @address 0x11401e8 g_controller_globals
-// @address 0x96e058 ?g_level_globals@@3Us_levels_globals@@A
+// @address 0x119cb88 g_controller_globals
+// @address 0x9900b8 ?g_level_globals@@3Us_levels_globals@@A
 #include "interface/c_gui_list_item_widget.h"
 #include "interface/gui_data.h"
 
-// @address 0x563f0 ??_7c_gui_static_squad_roster_data@@6B@
-// @address 0x4c0ee0 ??_Gc_gui_static_squad_roster_data@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_gui_static_squad_roster_data@@UAAPAXI@Z
-// @address 0x5bec98 ?update@c_gui_static_squad_roster_data@@UAAXXZ
+// @address 0x572d8 ??_7c_gui_static_squad_roster_data@@6B@
+// @address 0x5040a8 ??_Gc_gui_static_squad_roster_data@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_gui_static_squad_roster_data@@UAAPAXI@Z
+// @address 0x233de8 ?update@c_gui_static_squad_roster_data@@UAAXXZ
 class c_gui_static_squad_roster_data : public c_gui_roster_data
 {
 public:
@@ -123,7 +123,7 @@ void copy_narrow_to_wide(const char *source, short *destination, int maximum_cou
     } while (count > 0);
 }
 
-// @address 0x499198 ?get_render_data_size@c_gui_game_details@@MAA?AW4e_render_data_size@@XZ
+// @address 0x4b0488 ?get_render_data_size@c_gui_game_details@@MAA?AW4e_render_data_size@@XZ
 e_render_data_size c_gui_game_details::get_render_data_size()
 {
   return k_render_data_size_large;
@@ -189,20 +189,20 @@ void c_gui_game_details_menu_datasource::show_only_necessary_fields(const s_netw
         set_disabled_element(_game_details_string_name, _game_details_string_option_message);
 }
 
-// @address 0x4b4128 ?get_column_names@c_gui_game_details_menu_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d0af8 ?get_column_names@c_gui_game_details_menu_datasource@@UAAXQAJPAJ@Z
 void c_gui_game_details_menu_datasource::get_column_names(long *const names, long *count)
 {
     *count = 0;
     add_name(names, count, _game_details_string_name);
 }
 
-// @address 0x3fc550 ?get_current_item_count_internal@c_gui_game_details_menu_datasource@@MAAJXZ
+// @address 0x415240 ?get_current_item_count_internal@c_gui_game_details_menu_datasource@@MAAJXZ
 long c_gui_game_details_menu_datasource::get_current_item_count_internal()
 {
     return 4;
 }
 
-// @address 0x42e678 ?get_current_item_count_internal@c_gui_game_details_info_datasource@@MAAJXZ
+// @address 0x476a90 ?get_current_item_count_internal@c_gui_game_details_info_datasource@@MAAJXZ
 long c_gui_game_details_info_datasource::get_current_item_count_internal()
 {
     return 15;
@@ -419,7 +419,7 @@ void c_gui_game_details_info_datasource::show_only_necessary_fields(const s_netw
 }
 
 
-// @address 0x499be8 ?apply_initial_state@c_load_game_details_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x4b0ed8 ?apply_initial_state@c_load_game_details_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
 void c_load_game_details_screen_message::apply_initial_state(c_gui_screen_widget *screen) const
 {
   c_gui_game_details *game_details = static_cast<c_gui_game_details *>(screen);
@@ -429,26 +429,26 @@ void c_load_game_details_screen_message::apply_initial_state(c_gui_screen_widget
 
 // 0x499cb8
 // Short tag strings are zero-padded to 4 bytes.
-// @address 0x4fff0 k_game_details_tag_selected_player_name
-// @address 0x5000c k_game_details_tag_squad_join_status
-// @address 0x5002c k_game_details_tag_party_player_count
-// @address 0x50048 k_game_details_tag_party_player_max
-// @address 0x50060 k_game_details_tag_first_player_name
-// @address 0x50088 k_game_details_tag_game_mode_name
-// @address 0x500a0 k_game_details_tag_game_status_text
-// @address 0x500bc k_game_details_tag_map_name_alias
-// @address 0x500d4 k_magic_string_difficulty
-// @address 0x500f8 k_game_details_tag_variant_name
-// @address 0x50110 k_game_details_tag_description_text
-// @address 0x50130 k_game_details_tag_time_remaining
-// @address 0x5015c k_game_details_tag_first_detail_number
-// @address 0x50184 k_game_details_tag_second_detail_number
-// @address 0x501ac k_game_details_tag_campaign_name
-// @address 0x501c4 k_game_details_tag_campaign_detail_text
-// @address 0x501ec k_magic_string_map_name
-// @address 0x50200 k_game_details_tag_variant_short_name
-// @address 0x50224 k_game_details_tag_team_count
-// @rdata 0x8204fff0..0x8205023c
+// @address 0x507e0 k_game_details_tag_selected_player_name
+// @address 0x507fc k_game_details_tag_squad_join_status
+// @address 0x5081c k_game_details_tag_party_player_count
+// @address 0x50838 k_game_details_tag_party_player_max
+// @address 0x50850 k_game_details_tag_first_player_name
+// @address 0x50878 k_game_details_tag_game_mode_name
+// @address 0x50890 k_game_details_tag_game_status_text
+// @address 0x508ac k_game_details_tag_map_name_alias
+// @address 0x508c4 k_magic_string_difficulty
+// @address 0x508e8 k_game_details_tag_variant_name
+// @address 0x50900 k_game_details_tag_description_text
+// @address 0x50920 k_game_details_tag_time_remaining
+// @address 0x5094c k_game_details_tag_first_detail_number
+// @address 0x50974 k_game_details_tag_second_detail_number
+// @address 0x5099c k_game_details_tag_campaign_name
+// @address 0x509b4 k_game_details_tag_campaign_detail_text
+// @address 0x509dc k_magic_string_map_name
+// @address 0x509f0 k_game_details_tag_variant_short_name
+// @address 0x50a14 k_game_details_tag_team_count
+// @rdata 0x820507e0..0x82050a2c
 extern "C" {
 const wchar_t k_game_details_tag_selected_player_name[] = {
     '<', 'p', 'l', 'a', 'y', 'e', 'r', '-', 'n', 'a', 'm', 'e', 0, 0
@@ -509,7 +509,7 @@ const wchar_t k_game_details_tag_team_count[] = {
 };
 }
 // @rdata-end
-// @address 0x499cb8 ?initialize@c_gui_game_details@@UAAXXZ
+// @address 0x4b0fa8 ?initialize@c_gui_game_details@@UAAXXZ
 void c_gui_game_details::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -553,7 +553,7 @@ void c_gui_game_details::initialize()
             c_magic_string_game_tag_parser(k_game_details_tag_team_count, this, (bool (*)(void *, wchar_t *, long))parse_team_count));
 }
 
-// @address 0x49a2e0 ?update_render_state@c_gui_game_details@@UAAXK@Z
+// @address 0x4b15d0 ?update_render_state@c_gui_game_details@@UAAXK@Z
 void c_gui_game_details::update_render_state(unsigned long current_milliseconds)
 {
   c_gui_widget::update_render_state(current_milliseconds);
@@ -587,7 +587,7 @@ void c_gui_game_details::update_render_state(unsigned long current_milliseconds)
 }
 
 
-// @address 0x49abc0 ?get_emblem_info_for_widget@c_gui_game_details@@UAA_NPAVc_gui_widget@@PAUs_emblem_info@@@Z
+// @address 0x4b1eb8 ?get_emblem_info_for_widget@c_gui_game_details@@UAA_NPAVc_gui_widget@@PAUs_emblem_info@@@Z
 bool c_gui_game_details::get_emblem_info_for_widget(c_gui_widget *widget, s_emblem_info *player_id)
 {
   bool result = false;
@@ -606,7 +606,7 @@ bool c_gui_game_details::get_emblem_info_for_widget(c_gui_widget *widget, s_embl
 }
 
 
-// @address 0x49ac40 parse_selected_player_name
+// @address 0x4b1f38 parse_selected_player_name
 extern "C" bool parse_selected_player_name(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   ustrnzcpy(destination, static_cast<c_gui_game_details *>(screen)->m_game_details.details.players[
@@ -614,7 +614,7 @@ extern "C" bool parse_selected_player_name(c_gui_screen_widget *screen, wchar_t 
   return true;
 }
 
-// @address 0x49ac80 parse_squad_join_status
+// @address 0x4b1f78 parse_squad_join_status
 extern "C" bool parse_squad_join_status(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   c_static_wchar_string<1024> text;
@@ -667,14 +667,14 @@ static __forceinline bool gui_game_details_global_string_get(long string_id, c_s
 
 }
 
-// @address 0x49ada8 parse_first_player_name
+// @address 0x4b20a0 parse_first_player_name
 extern "C" bool parse_first_player_name(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   ustrnzcpy(destination, static_cast<c_gui_game_details *>(screen)->m_game_details.details.players[0].configuration.host.player_name, count);
   return true;
 }
 
-// @address 0x49add8 parse_game_mode_name
+// @address 0x4b20d0 parse_game_mode_name
 extern "C" bool parse_game_mode_name(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   bool success = false;
@@ -706,7 +706,7 @@ extern "C" bool parse_game_mode_name(c_gui_screen_widget *screen, wchar_t *desti
   return success;
 }
 
-// @address 0x49af58 parse_game_status_text
+// @address 0x4b2250 parse_game_status_text
 extern "C" bool parse_game_status_text(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   c_static_wchar_string<1024> text;
@@ -751,7 +751,7 @@ extern "C" bool parse_map_name_alias(c_gui_screen_widget *screen, wchar_t *desti
   return parse_map_name(screen, destination, count);
 }
 
-// @address 0x49b070 parse_difficulty_name
+// @address 0x4b2368 parse_difficulty_name
 extern "C" bool parse_difficulty_name(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   c_static_wchar_string<1024> text;
@@ -780,7 +780,7 @@ extern "C" bool parse_difficulty_name(c_gui_screen_widget *screen, wchar_t *dest
   return success;
 }
 
-// @address 0x49b190 parse_variant_name
+// @address 0x4b2488 parse_variant_name
 extern "C" bool parse_variant_name(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   ustrnzcpy(destination, static_cast<c_gui_game_details *>(screen)->m_game_details.details.film_name, count);
@@ -794,7 +794,7 @@ static __forceinline unsigned int gui_game_details_ustrnlen(const wchar_t *text,
   return length;
 }
 
-// @address 0x49b1c0 parse_description_text
+// @address 0x4b24b8 parse_description_text
 extern "C" bool parse_description_text(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   copy_narrow_to_wide(static_cast<c_gui_game_details *>(screen)->m_game_details.details.hopper_name,
@@ -867,14 +867,14 @@ extern "C" bool parse_campaign_name(c_gui_screen_widget *screen, wchar_t *destin
   return success;
 }
 
-// @address 0x49b440 parse_campaign_detail_text
+// @address 0x4b2738 parse_campaign_detail_text
 extern "C" bool parse_campaign_detail_text(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   ustrnzcpy(destination, static_cast<c_gui_game_details *>(screen)->m_game_details.details.game_variant_name, count);
   return true;
 }
 
-// @address 0x49b470 parse_map_name
+// @address 0x4b2768 parse_map_name
 extern "C" bool parse_map_name(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   bool result = false;
@@ -898,14 +898,14 @@ extern "C" bool parse_map_name(c_gui_screen_widget *screen, wchar_t *destination
   return result;
 }
 
-// @address 0x49b528 parse_variant_short_name
+// @address 0x4b2820 parse_variant_short_name
 extern "C" bool parse_variant_short_name(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   ustrnzcpy(destination, static_cast<c_gui_game_details *>(screen)->m_game_details.details.map_variant_name, count);
   return true;
 }
 
-// @address 0x49b558 parse_team_count
+// @address 0x4b2850 parse_team_count
 extern "C" bool parse_team_count(c_gui_screen_widget *screen, wchar_t *destination, long count)
 {
   c_static_wchar_string<1024> text;
@@ -923,7 +923,7 @@ extern "C" bool parse_team_count(c_gui_screen_widget *screen, wchar_t *destinati
   return success;
 }
 
-// @address 0x4f3250 parse_lobby_delaying_player
+// @address 0x50d118 parse_lobby_delaying_player
 
 
 extern "C" bool parse_lobby_delaying_player(void *, wchar_t *buffer, long size)
@@ -957,7 +957,7 @@ c_gui_list_widget *c_gui_game_details::create_list_widget(const s_list_widget_bl
     return 0;
 }
 
-// @address 0x49a3e8 ?initialize_datasource@c_gui_game_details@@UAAXXZ
+// @address 0x4b16d8 ?initialize_datasource@c_gui_game_details@@UAAXXZ
 void c_gui_game_details::initialize_datasource()
 {
   c_gui_screen_widget::initialize_datasource();
@@ -1007,7 +1007,7 @@ void c_gui_game_details::initialize_datasource()
   }
 }
 
-// @address 0x49a710 ?handle_controller_input_message@c_gui_game_details@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4b1a08 ?handle_controller_input_message@c_gui_game_details@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_game_details::handle_controller_input_message(const c_controller_input_message *input) {
     bool handled = false;
     c_gui_widget *focused = get_focused_widget();
@@ -1063,9 +1063,9 @@ bool c_gui_game_details::handle_controller_input_message(const c_controller_inpu
         return c_gui_screen_widget::handle_controller_input_message(input);
     return handled;
 }
-// @address 0x4797f8 ?user_interface_join_remote_session@@YAX_NW4e_network_session_class@@PBUs_transport_secure_identifier@@PBUs_transport_secure_address@@PBUs_transport_secure_key@@@Z
-// @address 0x20e6a0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
-// @address 0x49a970 ?handle_list_item_chosen@c_gui_game_details@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x490770 ?user_interface_join_remote_session@@YAX_NW4e_network_session_class@@PBUs_transport_secure_identifier@@PBUs_transport_secure_address@@PBUs_transport_secure_key@@@Z
+// @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
+// @address 0x4b1c68 ?handle_list_item_chosen@c_gui_game_details@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_game_details::handle_list_item_chosen(const c_controller_input_message *input, long list_name, c_gui_list_item_widget *item, c_gui_data *data)
 {
     bool handled = false;

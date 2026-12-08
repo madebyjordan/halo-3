@@ -20,7 +20,7 @@ bool game_sound_distance_compare(long index_a, long index_b, const void *distanc
     return static_cast<const float *>(distances)[index_a] > static_cast<const float *>(distances)[index_b];
 }
 
-// @rdata 0x8202490c k_game_sound_normalize_epsilon
+// @rdata 0x8202496c k_game_sound_normalize_epsilon
 static const float k_game_sound_normalize_epsilon = 0.0001f;
 
 static __forceinline float game_sound_normalize_and_clamp_linear(float lower, float upper, float value, bool reverse)
@@ -47,7 +47,7 @@ static __forceinline float game_sound_interpolate_gain(float lower, float upper,
     return (upper - lower) * fraction + lower;
 }
 
-// @address 0x127618 ??$game_sound_find_cluster_attributes@V?$c_game_sound_structure_palette_helper@Us_scenario_acoustics_palette_entry@@$1?get_acoustic_ambience_background_sound@@YAABUs_tag_reference@@PBU1@@Z$1?get_acoustic_ambience_background_cutoff@@YAM0@Z$0BM@$0BAI@$0BO@$0CEM@@@$0EA@@@YAXJABUs_cluster_reference@@PBUreal_matrix4x3@@JMPAV?$c_static_array@J$0EA@@@PAV?$c_static_array@Ureal_decibel@@$0EA@@@22PAJ@Z
+// @address 0x137500 ??$game_sound_find_cluster_attributes@V?$c_game_sound_structure_palette_helper@Us_scenario_acoustics_palette_entry@@$1?get_acoustic_ambience_background_sound@@YAABUs_tag_reference@@PBU1@@Z$1?get_acoustic_ambience_background_cutoff@@YAM0@Z$0BM@$0BAI@$0BO@$0CEM@@@$0EA@@@YAXJABUs_cluster_reference@@PBUreal_matrix4x3@@JMPAV?$c_static_array@J$0EA@@@PAV?$c_static_array@Ureal_decibel@@$0EA@@@22PAJ@Z
 template <typename t_helper, long k_maximum_count>
 void game_sound_find_cluster_attributes(long scenario_index, const s_cluster_reference &cluster_reference,
     const real_matrix4x3 *matrix, long, float,
@@ -87,7 +87,7 @@ void game_sound_find_cluster_attributes(long scenario_index, const s_cluster_ref
             sound_clusters, sound_cluster_index, sizeof(s_structure_bsp_sound_cluster_definition)));
     for (long i = 0; i < sound_entry->enclosing_portal_designators.count; ++i)
     {
-        // match: 0x127618: const reference binding preserves temporary lifetime
+        // match: 0x137500: const reference binding preserves temporary lifetime
         const short *const &references = static_cast<const short *>(sound_entry->enclosing_portal_designators.address);
         long portal_ref = references[i];
         unsigned short portal_index = portal_ref & 0x7fff;
@@ -206,9 +206,9 @@ static __forceinline float game_sound_reverb_cutoff_distance(const structure_bsp
     return entries[index].reverb.cutoff_distance;
 }
 
-// @rdata 0x82021694 k_game_sound_maximum_distance
+// @rdata 0x82021784 k_game_sound_maximum_distance
 static const float k_game_sound_maximum_distance = 3.4028234663852886e+38f;
-// @address 0x127df0 ??$game_sound_find_cluster_attributes@V?$c_game_sound_structure_palette_helper@Us_scenario_acoustics_palette_entry@@$1?get_acoustic_reverb@@YAABUs_tag_reference@@PBU1@@Z$1?get_acoustic_reverb_cutoff@@YAM0@Z$0BM@$0BAI@$0BO@$0CEM@@@$01@@YAXJABUs_cluster_reference@@PBUreal_matrix4x3@@JMPAV?$c_static_array@J$01@@PAV?$c_static_array@Ureal_decibel@@$01@@22PAJ@Z
+// @address 0x137d60 ??$game_sound_find_cluster_attributes@V?$c_game_sound_structure_palette_helper@Us_scenario_acoustics_palette_entry@@$1?get_acoustic_reverb@@YAABUs_tag_reference@@PBU1@@Z$1?get_acoustic_reverb_cutoff@@YAM0@Z$0BM@$0BAI@$0BO@$0CEM@@@$01@@YAXJABUs_cluster_reference@@PBUreal_matrix4x3@@JMPAV?$c_static_array@J$01@@PAV?$c_static_array@Ureal_decibel@@$01@@22PAJ@Z
 template <>
 void game_sound_find_cluster_attributes<c_reverb_helper, 2>(long scenario_index, const s_cluster_reference &cluster_reference,
     const real_matrix4x3 *matrix, long, float,

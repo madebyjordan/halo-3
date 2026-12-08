@@ -10,9 +10,9 @@ static const wchar_t k_unicode_reversed_byte_order_mark = 0xFFFE;
 
 #define xml_is_space(c) ((c) == 160 || iswspace(c) != 0)
 
-// @address 0x57ff78 ??_G?$c_xml_parser@_W@@UAAPAXI@Z
+// @address 0x596068 ??_G?$c_xml_parser@_W@@UAAPAXI@Z
 
-// @address 0x57f628 ?xml_get_string_attribute@?$c_xml_tag_parser@_W@@SA_NPB_W0PA_WJ@Z
+// @address 0x595718 ?xml_get_string_attribute@?$c_xml_tag_parser@_W@@SA_NPB_W0PA_WJ@Z
 template<>
 bool c_xml_tag_parser<wchar_t>::xml_get_string_attribute(const wchar_t *stream, const wchar_t *name, wchar_t *value, long maximum_value_characters)
 {
@@ -88,9 +88,9 @@ bool c_xml_tag_parser<wchar_t>::xml_get_hexidecimal_attribute(const wchar_t *str
     return result;
 }
 
-// @address 0x57f8f8 ?html_get_special_character@?$c_xml_tag_parser@_W@@SADPB_WPAJ@Z
+// @address 0x5959e8 ?html_get_special_character@?$c_xml_tag_parser@_W@@SADPB_WPAJ@Z
 template<>
-// match: 0x57f8f8: stream cannot alias the parsed-character count; avoids a reload.
+// match: 0x5959e8: stream cannot alias the parsed-character count; avoids a reload.
 char c_xml_tag_parser<wchar_t>::html_get_special_character(const wchar_t *__restrict stream, long *out_text_stream_characters_parsed)
 {
     char result = 0;

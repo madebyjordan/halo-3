@@ -7,7 +7,7 @@
 #include "rasterizer/rasterizer_textures_cache.h"
 #include "bitmaps/bitmap_group.h"
 #include "bitmaps/bitmap_group_definitions.h"
-// @address 0x15fd00 bitmap_group_2d_get_real_pixel
+// @address 0x16fd70 bitmap_group_2d_get_real_pixel
 
 static __forceinline const bitmap_data *bitmap_xenon_get_bitmap(long group_index,short index){
  const bitmap_group *group=TAG_GET('bitm', bitmap_group, group_index);
@@ -34,7 +34,7 @@ static __forceinline bool bitmap_xenon_get_hardware_format(long group_index,long
  return success;
 }
 extern "C" real_argb_color *bitmap_group_2d_get_real_pixel(
-    // match: 0x15fd00: pixel copy into *result loads all words before storing; without __restrict c2 interleaves each load with its store
+    // match: 0x16fd70: pixel copy into *result loads all words before storing; without __restrict c2 interleaves each load with its store
     real_argb_color *__restrict result, long group_index, long bitmap_index, const real_point2d *point, long mip, long layer, bool linear)
 {
  c_rasterizer_texture_ref hardware_format;

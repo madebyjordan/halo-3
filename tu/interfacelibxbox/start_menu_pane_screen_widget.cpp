@@ -27,32 +27,32 @@
 #endif
 
 class c_message;
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x486578 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
-// @address 0x4e8e40 ?handle_controller_input_message@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x48b738 gui_widget_get_parent_list_widget
-// @address 0x489b58 ?get_element_handle@c_gui_widget@@UAAJXZ
-// @address 0x4898b8 ?get_enabled@c_gui_widget@@UBA_NXZ
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x49d848 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
+// @address 0x502ac0 ?handle_controller_input_message@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4a2918 gui_widget_get_parent_list_widget
+// @address 0x4a0e28 ?get_element_handle@c_gui_widget@@UAAJXZ
+// @address 0x4a0b88 ?get_enabled@c_gui_widget@@UBA_NXZ
 
-// @address 0x4e87a0 ??0c_xenon_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
+// @address 0x502420 ??0c_xenon_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
 
-// @address 0x486130 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x48b648 ?get_parent_screen@c_gui_widget@@QAAPAVc_gui_screen_widget@@XZ
-// @address 0x48b098 ?start_animation_at_time@c_gui_widget@@QAAXW4e_animation_state@@K_N@Z
-// @address 0x494790 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
-// @address 0x498698 ?load_pane@c_start_menu_screen_widget@@QAAXJ_NW4e_screen_transition_type@@JJMM@Z
+// @address 0x49d400 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4a2828 ?get_parent_screen@c_gui_widget@@QAAPAVc_gui_screen_widget@@XZ
+// @address 0x4a2278 ?start_animation_at_time@c_gui_widget@@QAAXW4e_animation_state@@K_N@Z
+// @address 0x4aba70 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
+// @address 0x4af988 ?load_pane@c_start_menu_screen_widget@@QAAXJ_NW4e_screen_transition_type@@JJMM@Z
 
 // The debug builds do not supply a name for this forwarding entry point.
-// @address 0x4b1ed8 start_menu_pane_screen_widget_handle_controller_input
+// @address 0x4c9d20 start_menu_pane_screen_widget_handle_controller_input
 extern "C" void start_menu_pane_screen_widget_handle_controller_input(c_start_menu_pane_screen_widget *screen,
                           const c_controller_input_message *message)
 {
     screen->c_start_menu_pane_screen_widget::handle_controller_input_message(message);
 }
 
-// @address 0x4e8828 ?update@c_start_menu_pane_screen_widget@@UAAXK@Z
+// @address 0x5024a8 ?update@c_start_menu_pane_screen_widget@@UAAXK@Z
 void c_start_menu_pane_screen_widget::update(unsigned long current_milliseconds)
 {
     c_gui_list_widget *list = (c_gui_list_widget *)get_child_widget(_gui_list_widget, 0x1010a);
@@ -87,7 +87,7 @@ void c_start_menu_pane_screen_widget::update(unsigned long current_milliseconds)
     c_gui_screen_widget::update(current_milliseconds);
 }
 
-// @address 0x4e89b8 ?close_current_subpane@c_start_menu_pane_screen_widget@@QAAXXZ
+// @address 0x502638 ?close_current_subpane@c_start_menu_pane_screen_widget@@QAAXXZ
 void c_start_menu_pane_screen_widget::close_current_subpane()
 {
     void *storage = user_interface_malloc_tracked(sizeof(c_xenon_message), 0, 0);
@@ -99,7 +99,7 @@ void c_start_menu_pane_screen_widget::close_current_subpane()
     }
 }
 
-// @address 0x4e8a28 ?close_start_menu@c_start_menu_pane_screen_widget@@QAAXXZ
+// @address 0x5026a8 ?close_start_menu@c_start_menu_pane_screen_widget@@QAAXXZ
 void c_start_menu_pane_screen_widget::close_start_menu()
 {
     void *storage = user_interface_malloc_tracked(sizeof(c_xenon_message), 0, 0);
@@ -111,7 +111,7 @@ void c_start_menu_pane_screen_widget::close_start_menu()
     }
 }
 
-// @address 0x4e8a98 ?controller_event_should_go_to_parent@c_start_menu_pane_screen_widget@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x502718 ?controller_event_should_go_to_parent@c_start_menu_pane_screen_widget@@MAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_pane_screen_widget::controller_event_should_go_to_parent(const c_controller_input_message *message)
 {
     bool result = false;
@@ -129,7 +129,7 @@ bool c_start_menu_pane_screen_widget::controller_event_should_go_to_parent(const
                 if (parent->m_pane != -1) {
                     c_gui_widget *child = parent->get_child_widget(_gui_screen_widget, parent->m_pane);
 #if defined(_XBOX) && !defined(__clang__)
-                    // match: 0x4e8a98: the slot-50 call leaves r4 as it is; passing message adds
+                    // match: 0x502718: the slot-50 call leaves r4 as it is; passing message adds
                     // `mr r4,r30` before the bctrl and a sixth saved register (__savegprlr_27).
                     if (child && ((bool (**)(c_gui_widget *))*(void **)child)[50](child))
 #else
@@ -138,16 +138,16 @@ bool c_start_menu_pane_screen_widget::controller_event_should_go_to_parent(const
                         handle = parent->m_breadcrumbs.count() == 1 && (event == 2 || event == 4);
                 }
                 result = handle;
-                // match: 0x4e8a98: && true forces clrlwi normalization of this |= step (bare form feeds cntlzw/rlwinm into or without it).
+                // match: 0x502718: && true forces clrlwi normalization of this |= step (bare form feeds cntlzw/rlwinm into or without it).
                 result |= component == _controller_component_button_start && true;
-                // match: 0x4e8a98: && true forces clrlwi normalization of this |= step (bare form feeds cntlzw/rlwinm into or without it).
+                // match: 0x502718: && true forces clrlwi normalization of this |= step (bare form feeds cntlzw/rlwinm into or without it).
                 result |= component == 1 && true;
             }
         }
     }
     return result;
 }
-// @address 0x4e8c08 ?handle_list_item_chosen@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x502888 ?handle_list_item_chosen@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_start_menu_pane_screen_widget::handle_list_item_chosen(const c_controller_input_message *message, long list,
     c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -178,7 +178,7 @@ bool c_start_menu_pane_screen_widget::handle_list_item_chosen(const c_controller
     return handled;
 }
 
-// @address 0x4e8e40 ?handle_controller_input_message@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x502ac0 ?handle_controller_input_message@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_pane_screen_widget::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -189,7 +189,7 @@ bool c_start_menu_pane_screen_widget::handle_controller_input_message(const c_co
     return handled;
 }
 
-// @address 0x4e8ed8 start_menu_pane_is_valid_type
+// @address 0x502b58 start_menu_pane_is_valid_type
 extern "C" unsigned char start_menu_pane_is_valid_type(const c_gui_widget *widget)
 {
     bool result = false;

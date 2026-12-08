@@ -13,7 +13,7 @@
 #include "networking/online/online_xenon.h"
 #include "networking/online/online_lsp_xenon.h"
 #include "cseries/async_xoverlapped_memory.h"
-// @address 0x8c4274 g_overlapped_memory_pool
+// @address 0x8e62cc g_overlapped_memory_pool
 struct s_memory_pool;
 #include "interface/virtual_keyboard_task.h"
 
@@ -22,12 +22,12 @@ struct s_memory_pool;
 #include "memory/memory_pool_types.h"
 #include "memory/normal_allocation.h"
 #include "cseries/xam_user_signin.h"
-// @address 0x70d394 RtlEnterCriticalSection
-// @address 0x70d444 XamUserGetSigninInfo
-// @address 0x74b80c g_runtime_state_allocation
-// @address 0x8c4448 g_virtual_keyboard_task_instance
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
-// @address 0x80608 GetTickCount
+// @address 0x723564 RtlEnterCriticalSection
+// @address 0x723614 XamUserGetSigninInfo
+// @address 0x76b844 g_runtime_state_allocation
+// @address 0x8e64a4 g_virtual_keyboard_task_instance
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x90608 GetTickCount
 #include "multithreading/synchronization_types.h"
 #include "cseries/async_xoverlapped_globals.h"
 namespace {
@@ -37,7 +37,7 @@ public:
     __forceinline ~c_async_xoverlapped_scope_lock() { internal_critical_section_leave(24); }
 };
 
-// match: 0x20e618: direct keyboard access emits a separate pool lis instead of sharing the r30 base for both slots.
+// match: 0x21ee58: direct keyboard access emits a separate pool lis instead of sharing the r30 base for both slots.
 struct s_overlapped_dispose_globals {
     s_memory_pool *memory_pool;
     // Address span contains other globals (including g_camera_globals), not object padding.
@@ -54,7 +54,7 @@ static __forceinline void async_xoverlapped_critical_section_enter(long index)
     _InterlockedIncrement(&globals->critical_sections[index].lock_count.value);
 }
 }
-// @address 0x7e7cc0 g_overlapped_globals
+// @address 0x808d40 g_overlapped_globals
 s_overlapped_globals g_overlapped_globals;
 
 namespace {
@@ -79,14 +79,14 @@ static __forceinline void overlapped_memory_dispose()
 }
 }
 
-// @address 0x20e4e8 ?reset@c_overlapped_task@@UAAXXZ
+// @address 0x21ed28 ?reset@c_overlapped_task@@UAAXXZ
 void c_overlapped_task::reset()
 {
     c_async_xoverlapped_scope_lock lock;
     set_task_state_internal(_overlapped_task_state_none);
 }
 
-// @address 0x20e550 ?is_result_successful@c_overlapped_task@@UAA_NKKK@Z
+// @address 0x21ed90 ?is_result_successful@c_overlapped_task@@UAA_NKKK@Z
 bool c_overlapped_task::is_result_successful(unsigned long calling_result, unsigned long overlapped_error,
     unsigned long overlapped_extended_error)
 {
@@ -112,8 +112,8 @@ void c_overlapped_task::complete()
 }
 
 
-// @address 0x39ebc8 ?get_instance@c_virtual_keyboard_task@@SAPAV1@PBDJW4e_controller_index@@PB_W22KK@Z
-// @address 0x20e580 ?overlapped_initialize@@YAXXZ
+// @address 0x3b4a48 ?get_instance@c_virtual_keyboard_task@@SAPAV1@PBDJW4e_controller_index@@PB_W22KK@Z
+// @address 0x21edc0 ?overlapped_initialize@@YAXXZ
 void overlapped_initialize()
 {
     memset(&g_overlapped_globals, 0, sizeof(g_overlapped_globals));
@@ -127,7 +127,7 @@ void overlapped_initialize()
     }
     c_virtual_keyboard_task::get_instance("..\\cseries\\async_xoverlapped.cpp", 178, k_any_controller, 0, 0, 0, 0, 0);
 }
-// @address 0x20e618 ?overlapped_dispose@@YAXXZ
+// @address 0x21ee58 ?overlapped_dispose@@YAXXZ
 void overlapped_dispose()
 {
     overlapped_task_wait_for_all_tasks_to_finish();
@@ -155,7 +155,7 @@ bool overlapped_task_start_internal(c_overlapped_task *task, const char *file, l
 }
 
 
-// @address 0x20e770 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
+// @address 0x21efb0 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
 void overlapped_task_block_until_finished(c_overlapped_task *task)
 {
     c_async_xoverlapped_scope_lock lock;
@@ -172,7 +172,7 @@ void overlapped_task_terminate(c_overlapped_task *task)
         slot->terminated = true;
 }
 
-// @address 0x20e860 ?overlapped_task_wait_for_all_tasks_to_finish@@YAXXZ
+// @address 0x21f0a0 ?overlapped_task_wait_for_all_tasks_to_finish@@YAXXZ
 void overlapped_task_wait_for_all_tasks_to_finish()
 {
     for (unsigned long slot_index = 0; slot_index < 64; slot_index++) {
@@ -184,10 +184,10 @@ void overlapped_task_wait_for_all_tasks_to_finish()
     }
 }
 
-// @address 0x20e9d0 ?task_is_complete@@YA_NPAUs_task_slot@@PAKPIAK22_N@Z
-// match: 0x20e9d0: pointer __restrict qualifier prevents alias reload
+// @address 0x21f210 ?task_is_complete@@YA_NPAUs_task_slot@@PAKPIAK22_N@Z
+// match: 0x21f210: pointer __restrict qualifier prevents alias reload
 bool task_is_complete(s_task_slot *task_slot, unsigned long *return_result, unsigned long *__restrict calling_result,
-    // match: 0x20e9d0: pointer __restrict qualifier prevents alias reload
+    // match: 0x21f210: pointer __restrict qualifier prevents alias reload
     unsigned long *__restrict overlapped_error, unsigned long *__restrict overlapped_extended_error, bool debug)
 {
     bool complete = false;
@@ -214,7 +214,7 @@ bool task_is_complete(s_task_slot *task_slot, unsigned long *return_result, unsi
     return complete;
 }
 
-// @address 0x20eab0 task_now_finished
+// @address 0x21f2f0 task_now_finished
 extern "C" void task_now_finished(s_task_slot *slot,unsigned long return_result,unsigned long calling_result,unsigned long error,unsigned long extended_error) {
  bool successful;
  if(slot->task->get_task_state() == 1) successful=false;
@@ -243,7 +243,7 @@ extern "C" void task_now_finished(s_task_slot *slot,unsigned long return_result,
 #endif
 }
 
-// @address 0x20ec38 find_task_slot
+// @address 0x21f478 find_task_slot
 extern "C" s_task_slot *find_task_slot(c_overlapped_task *task) {
  s_task_slot *result=0;
  for(unsigned long slot_index=0;slot_index<64;slot_index++) {
@@ -252,7 +252,7 @@ extern "C" s_task_slot *find_task_slot(c_overlapped_task *task) {
  return result;
 }
 
-// @address 0x20e938 ?task_block_until_finished@@YAXPAUs_task_slot@@@Z
+// @address 0x21f178 ?task_block_until_finished@@YAXPAUs_task_slot@@@Z
 void task_block_until_finished(s_task_slot *task_slot)
 {
     unsigned long return_result, calling_result, overlapped_error, overlapped_extended_error;
@@ -264,7 +264,7 @@ void task_block_until_finished(s_task_slot *task_slot)
         task_now_finished(task_slot, return_result, calling_result, overlapped_error, overlapped_extended_error);
 }
 
-// @address 0x88880 ?overlapped_update@@YAXXZ
+// @address 0x98880 ?overlapped_update@@YAXXZ
 void overlapped_update()
 {
     for (unsigned long slot_index = 0; slot_index < 64; slot_index++) {
@@ -328,7 +328,7 @@ void overlapped_update()
     }
 }
 
-// @address 0x96b40 ?online_lsp_service_available@@YA_NXZ
+// @address 0xa68f0 ?online_lsp_service_available@@YA_NXZ
 // 0x96b40: is any local user signed in with online enabled
 bool online_lsp_service_available()
 {
@@ -353,11 +353,11 @@ bool online_lsp_service_available()
     return result;
 }
 
-// match: 0x950f8: optimize pragma preserves function frame layout
+// match: 0xa4e98: optimize pragma preserves function frame layout
 #pragma optimize("s", on)
 // 0x950f8: XamUserGetSigninInfo's HRESULT as a Win32 error code
 
-// @address 0x950f8 overlapped_get_signin_info
+// @address 0xa4e98 overlapped_get_signin_info
 extern "C" unsigned long overlapped_get_signin_info(unsigned long user_index, unsigned long flags, void *signin_info)
 {
     unsigned long error;

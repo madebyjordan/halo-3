@@ -7,7 +7,7 @@
 #include "networking/session/network_session.h"
 #include "networking/logic/life_cycle/life_cycle_handler_none.h"
 
-// @address 0x3defa0 ?enter@c_life_cycle_state_handler_none@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3f7cf8 ?enter@c_life_cycle_state_handler_none@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_none::enter(c_life_cycle_state_handler *from_handler, long entry_data_size, void *entry_data)
 {
     c_life_cycle_state_handler::enter(from_handler, 0, 0);
@@ -22,7 +22,7 @@ void c_life_cycle_state_handler_none::enter(c_life_cycle_state_handler *from_han
     g_network_join_data.join_queue_mode = _network_join_closed_to_all_joins;
 }
 
-// @address 0x5bec98 ?exit@c_life_cycle_state_handler_none@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x233de8 ?exit@c_life_cycle_state_handler_none@@UAAXPAVc_life_cycle_state_handler@@@Z
 void c_life_cycle_state_handler_none::exit(c_life_cycle_state_handler *to_handler)
 {
     c_life_cycle_state_handler::exit(to_handler);

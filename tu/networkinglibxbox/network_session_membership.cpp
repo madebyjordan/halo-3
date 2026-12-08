@@ -34,44 +34,44 @@
 #include "networking/network_time_since_access.h"
 #include "networking/session/network_session_membership_queries.h"
 #include "networking/session/network_session_parameter_observer.h"
-// @address 0x45a5c k_network_peer_leave_quality_reason
+// @address 0x46284 k_network_peer_leave_quality_reason
 #include "networking/session/network_session_strings.h"
 #include "networking/transport/transport_security_globals.h"
 #include "networking/transport/transport_unique_identifier_accessors.h"
 #include "text/unicode.h"
-// @address 0x3a0e00 ?transport_secure_address_get@@YA_NPAUs_transport_secure_address@@@Z
-// @address 0x3a0fd8 ?transport_secure_address_compare@@YA_NPBUs_transport_secure_address@@0@Z
-// @address 0x3c96c8 ?set_slot_counts@c_network_session_membership@@QAAXJJ_N@Z
-// @address 0x3c9730 ?reset_membership@c_network_session_membership@@QAAXXZ
-// @address 0x3c9868 ?reset_transmitted_membership_state@c_network_session_membership@@QAAXXZ
-// @address 0x3c9c08 ?get_peer_from_observer_channel@c_network_session_membership@@QBAJJ@Z
-// @address 0x3c9d48 ?get_peer_from_unique_identifier@c_network_session_membership@@QBAJPBUs_transport_unique_identifier@@@Z
-// @address 0x3c9f90 ?get_first_peer@c_network_session_membership@@QBAJXZ
-// @address 0x3c9fe0 ?get_next_peer@c_network_session_membership@@QBAJJ@Z
-// @address 0x3ca038 network_session_membership_get_common_determinism_version
-// @address 0x3fda08 ?managed_session_modify_slot_counts@@YAXJJJ_N0@Z
-// @address 0x57b530 ?multiplayer_game_hopper_build_calculated_stats@@YAXPBUs_queried_player_global_statistics@@PBUs_queried_player_hopper_statistics@@PAUs_calculated_player_statistics@@@Z
-// @address 0x80608 GetTickCount
-// @address 0x827adcc8 ?online_session_manager_globals@@3Us_online_session_manager_globals@@A
-// @address 0x3ca0e0 ?add_peer_internal@c_network_session_membership@@AAA_NJW4e_network_session_peer_state@@JPBUs_transport_secure_address@@_K2K@Z
-// @address 0x3ca610 ?get_player_from_identifier@c_network_session_membership@@QBAJPBUs_player_identifier@@@Z
-// @address 0x3cabf8 ?does_player_exist@c_network_session_membership@@QBA_NPBUs_player_identifier@@JJ@Z
-// @address 0x3cac90 ?get_first_player@c_network_session_membership@@QBAJXZ
-// @address 0x3cace0 ?get_next_player@c_network_session_membership@@QBAJJ@Z
-// @address 0x3cbd38 ?peer_property_flag_test_any_peer@c_network_session_membership@@QBA_NW4e_network_session_peer_properties_status_flags@@@Z
-// @address 0x3cbfd8 ?update_player_configuration_from_host@c_network_session_membership@@AAAXJ@Z
-// @address 0x3cc6c0 ?find_player_in_player_add_queue@c_network_session_membership@@ABAJPBUs_player_identifier@@@Z
-// @address 0x3ca298 ?remove_peer_internal@c_network_session_membership@@AAAXJ@Z
-// @address 0x3ca8a0 ?remove_player@c_network_session_membership@@QAAXJ@Z
-// @address 0x3ca988 ?add_player_internal@c_network_session_membership@@AAAPAUs_network_session_player@@JPBUs_player_identifier@@JJJ_N@Z
-// @address 0x3caa48 ?remove_player_internal@c_network_session_membership@@AAAXJ@Z
-// @address 0x3caad8 ?set_player_properties@c_network_session_membership@@QAAXJJW4e_controller_index@@PBUs_player_configuration_from_client@@K@Z
-// @address 0x3cbc88 ?peer_property_flag_test@c_network_session_membership@@QBA_NW4e_peer_property_flag_test_type@@W4e_network_session_peer_properties_status_flags@@@Z
-// @address 0x58e090 memcpy
-// @address 0x3cc510 ?remove_player_from_player_add_queue@c_network_session_membership@@QAAXPBUs_player_identifier@@@Z
-// @address 0x3cc748 ??$fast_checksum@Us_network_session_shared_membership@@@@YAKKPBUs_network_session_shared_membership@@@Z
-// @address 0x3c99d8 ?remove_peer@c_network_session_membership@@QAAXJ@Z
-// @address 0x3ca6c8 ?find_or_add_player@c_network_session_membership@@QAAJJJPBUs_player_identifier@@_K_N2222@Z
+// @address 0x3b6c80 ?transport_secure_address_get@@YA_NPAUs_transport_secure_address@@@Z
+// @address 0x3b6e58 ?transport_secure_address_compare@@YA_NPBUs_transport_secure_address@@0@Z
+// @address 0x3dfce8 ?set_slot_counts@c_network_session_membership@@QAAXJJ_N@Z
+// @address 0x3dfd50 ?reset_membership@c_network_session_membership@@QAAXXZ
+// @address 0x3dfe88 ?reset_transmitted_membership_state@c_network_session_membership@@QAAXXZ
+// @address 0x3e0228 ?get_peer_from_observer_channel@c_network_session_membership@@QBAJJ@Z
+// @address 0x3e0368 ?get_peer_from_unique_identifier@c_network_session_membership@@QBAJPBUs_transport_unique_identifier@@@Z
+// @address 0x3e05b0 ?get_first_peer@c_network_session_membership@@QBAJXZ
+// @address 0x3e0600 ?get_next_peer@c_network_session_membership@@QBAJJ@Z
+// @address 0x3e0658 network_session_membership_get_common_determinism_version
+// @address 0x416738 ?managed_session_modify_slot_counts@@YAXJJJ_N0@Z
+// @address 0x2b8908 ?multiplayer_game_hopper_build_calculated_stats@@YAXPBUs_queried_player_global_statistics@@PBUs_queried_player_hopper_statistics@@PAUs_calculated_player_statistics@@@Z
+// @address 0x90608 GetTickCount
+// @address 0x827ce738 ?online_session_manager_globals@@3Us_online_session_manager_globals@@A
+// @address 0x3e0700 ?add_peer_internal@c_network_session_membership@@AAA_NJW4e_network_session_peer_state@@JPBUs_transport_secure_address@@_K2K@Z
+// @address 0x3e0c30 ?get_player_from_identifier@c_network_session_membership@@QBAJPBUs_player_identifier@@@Z
+// @address 0x3e1218 ?does_player_exist@c_network_session_membership@@QBA_NPBUs_player_identifier@@JJ@Z
+// @address 0x3e12b0 ?get_first_player@c_network_session_membership@@QBAJXZ
+// @address 0x3e1300 ?get_next_player@c_network_session_membership@@QBAJJ@Z
+// @address 0x3e2308 ?peer_property_flag_test_any_peer@c_network_session_membership@@QBA_NW4e_network_session_peer_properties_status_flags@@@Z
+// @address 0x3e25a8 ?update_player_configuration_from_host@c_network_session_membership@@AAAXJ@Z
+// @address 0x3e2c90 ?find_player_in_player_add_queue@c_network_session_membership@@ABAJPBUs_player_identifier@@@Z
+// @address 0x3e08b8 ?remove_peer_internal@c_network_session_membership@@AAAXJ@Z
+// @address 0x3e0ec0 ?remove_player@c_network_session_membership@@QAAXJ@Z
+// @address 0x3e0fa8 ?add_player_internal@c_network_session_membership@@AAAPAUs_network_session_player@@JPBUs_player_identifier@@JJJ_N@Z
+// @address 0x3e1068 ?remove_player_internal@c_network_session_membership@@AAAXJ@Z
+// @address 0x3e10f8 ?set_player_properties@c_network_session_membership@@QAAXJJW4e_controller_index@@PBUs_player_configuration_from_client@@K@Z
+// @address 0x3e2258 ?peer_property_flag_test@c_network_session_membership@@QBA_NW4e_peer_property_flag_test_type@@W4e_network_session_peer_properties_status_flags@@@Z
+// @address 0x5a4230 memcpy
+// @address 0x3e2ae0 ?remove_player_from_player_add_queue@c_network_session_membership@@QAAXPBUs_player_identifier@@@Z
+// @address 0x3e2d18 ??$fast_checksum@Us_network_session_shared_membership@@@@YAKKPBUs_network_session_shared_membership@@@Z
+// @address 0x3dfff8 ?remove_peer@c_network_session_membership@@QAAXJ@Z
+// @address 0x3e0ce8 ?find_or_add_player@c_network_session_membership@@QAAJJJPBUs_player_identifier@@_K_N2222@Z
 
 
 class c_network_session_membership;
@@ -93,7 +93,7 @@ static __forceinline bool test_peer_property(unsigned int flags, e_network_sessi
 }
 }
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
 __forceinline void c_network_session_membership::clear()
 {
@@ -165,7 +165,7 @@ void c_network_session_membership::reset_transmitted_membership_state()
     } while ((unsigned int)index < 16U);
 }
 
-// @address 0x3c9928 ?add_peer@c_network_session_membership@@QAA_NJW4e_network_session_peer_state@@JPBUs_transport_secure_address@@_K2@Z
+// @address 0x3dff48 ?add_peer@c_network_session_membership@@QAA_NJW4e_network_session_peer_state@@JPBUs_transport_secure_address@@_K2@Z
 // c_network_session_membership::add_peer
 bool c_network_session_membership::add_peer(long peer_index, e_network_session_peer_state connection_state, long peer_version,
     const s_transport_secure_address *secure_address, unsigned __int64 join_nonce, unsigned __int64 party_nonce)
@@ -269,7 +269,7 @@ long c_network_session_membership::get_peer_from_unique_identifier(const s_trans
     return result;
 }
 
-// @address 0x3c9e28 ?get_peer_from_secure_address@c_network_session_membership@@QBAJPBUs_transport_secure_address@@@Z
+// @address 0x3e0448 ?get_peer_from_secure_address@c_network_session_membership@@QBAJPBUs_transport_secure_address@@@Z
 long c_network_session_membership::get_peer_from_secure_address(const s_transport_secure_address *secure_address) const
 {
     long result = -1;
@@ -287,7 +287,7 @@ long c_network_session_membership::get_peer_from_secure_address(const s_transpor
     return result;
 }
 
-// @address 0x3c9ec8 ?host_exists_at_incoming_address@c_network_session_membership@@QBA_NPBUtransport_address@@@Z
+// @address 0x3e04e8 ?host_exists_at_incoming_address@c_network_session_membership@@QBA_NPBUtransport_address@@@Z
 bool c_network_session_membership::host_exists_at_incoming_address(const transport_address *incoming_address) const
 {
     bool result = false;
@@ -428,7 +428,7 @@ void c_network_session_membership::remove_peer_internal(long peer_index)
     --m_current_membership.peer_count;
 }
 
-// @address 0x3ca380 ?set_peer_address@c_network_session_membership@@QAAXJPBUs_transport_secure_address@@@Z
+// @address 0x3e09a0 ?set_peer_address@c_network_session_membership@@QAAXJPBUs_transport_secure_address@@@Z
 // c_network_session_membership::set_peer_address
 void c_network_session_membership::set_peer_address(long peer_index, const s_transport_secure_address *address)
 {
@@ -440,7 +440,7 @@ void c_network_session_membership::set_peer_address(long peer_index, const s_tra
     }
 }
 
-// @address 0x3ca410 network_session_membership_is_synchronized
+// @address 0x3e0a30 network_session_membership_is_synchronized
 extern "C" bool network_session_membership_is_synchronized(const c_network_session_membership *membership)
 {
     bool result = true;
@@ -663,7 +663,7 @@ bool c_network_session_membership::peer_property_flag_test(e_peer_property_flag_
                 if (host_peer_index() == peer_index) test = false;
                 break;
             default:
-                // match: 0x3cbc88: test type is 0..2; the hint omits the dead default branch
+                // match: 0x3e2258: test type is 0..2; the hint omits the dead default branch
                 __assume(0);
             }
             if (test && !test_peer_property(peer->properties.status_flags.m_storage, flags)) {
@@ -701,7 +701,7 @@ void c_network_session_membership::update_player_configuration_from_host(long pl
         increment_update();
     }
 }
-// @address 0x3cc438 ?add_player_to_player_add_queue@c_network_session_membership@@QAA_NPBUs_player_identifier@@JJJW4e_controller_index@@PBUs_player_configuration_from_client@@K@Z
+// @address 0x3e2a08 ?add_player_to_player_add_queue@c_network_session_membership@@QAA_NPBUs_player_identifier@@JJJW4e_controller_index@@PBUs_player_configuration_from_client@@K@Z
 bool c_network_session_membership::add_player_to_player_add_queue(const s_player_identifier *player_identifier, long peer_index, long peer_user_index,
     long local_user_index, e_controller_index controller_index,
     const s_player_configuration_from_client *player_data_from_client, unsigned long flags)
@@ -849,7 +849,7 @@ static __forceinline bool managed_session_get_security_information(long index, b
     }
     return result;
 }
-// @address 0x3c9c78 ?get_peer_from_incoming_address@c_network_session_membership@@QBAJPBUtransport_address@@@Z
+// @address 0x3e0298 ?get_peer_from_incoming_address@c_network_session_membership@@QBAJPBUtransport_address@@@Z
 long c_network_session_membership::get_peer_from_incoming_address(const transport_address *incoming_address) const
 {
     long peer_index = -1;
@@ -864,7 +864,7 @@ long c_network_session_membership::get_peer_from_incoming_address(const transpor
     }
     return peer_index;
 }
-// @address 0x3cbda0 ?apply_peer_properties_update@c_network_session_membership@@CAXPAUs_network_session_peer_properties@@PBUs_network_message_membership_update_peer_properties@@@Z
+// @address 0x3e2370 ?apply_peer_properties_update@c_network_session_membership@@CAXPAUs_network_session_peer_properties@@PBUs_network_message_membership_update_peer_properties@@@Z
 void c_network_session_membership::apply_peer_properties_update(
     s_network_session_peer_properties *properties, const s_network_message_membership_update_peer_properties *update)
 {
@@ -906,7 +906,7 @@ void c_network_session_membership::apply_peer_properties_update(
         properties->status_flags.m_storage = update->flags;
 }
 
-// @address 0x3cc0b0 ?build_peer_properties_update@c_network_session_membership@@CAXPBUs_network_session_peer_properties@@0PAUs_network_message_membership_update_peer_properties@@@Z
+// @address 0x3e2680 ?build_peer_properties_update@c_network_session_membership@@CAXPBUs_network_session_peer_properties@@0PAUs_network_message_membership_update_peer_properties@@@Z
 void c_network_session_membership::build_peer_properties_update(const s_network_session_peer_properties *properties,
     const s_network_session_peer_properties *previous, s_network_message_membership_update_peer_properties *update)
 {
@@ -965,7 +965,7 @@ void c_network_session_membership::build_peer_properties_update(const s_network_
     }
 }
 
-// @address 0x3c95c8 ?clone_for_connect@c_network_session_membership@@QAA_NPBV1@PAVc_network_session@@@Z
+// @address 0x3dfbe8 ?clone_for_connect@c_network_session_membership@@QAA_NPBV1@PAVc_network_session@@@Z
 bool c_network_session_membership::clone_for_connect(const c_network_session_membership *membership, c_network_session *network_session)
 {
     bool success = true;
@@ -992,7 +992,7 @@ bool c_network_session_membership::clone_for_connect(const c_network_session_mem
     return success;
 }
 
-// @address 0x3cbbb0 ?commit_players@c_network_session_membership@@QAA_NXZ
+// @address 0x3e2180 ?commit_players@c_network_session_membership@@QAA_NXZ
 bool c_network_session_membership::commit_players()
 {
     bool result = true;
@@ -1018,7 +1018,7 @@ static __forceinline unsigned __int64 network_session_membership_local_machine_n
     return g_transport_security_globals.local_machine_nonce;
 }
 
-// @address 0x3cad38 ?build_membership_update@c_network_session_membership@@QBAXPBUs_network_session_shared_membership@@0PAUs_network_message_membership_update@@@Z
+// @address 0x3e1358 ?build_membership_update@c_network_session_membership@@QBAXPBUs_network_session_shared_membership@@0PAUs_network_message_membership_update@@@Z
 void c_network_session_membership::build_membership_update(const s_network_session_shared_membership *current,
     const s_network_session_shared_membership *previous, s_network_message_membership_update *update) const
 {
@@ -1151,7 +1151,7 @@ void c_network_session_membership::build_membership_update(const s_network_sessi
     update->checksum = (long)fast_checksum<s_network_session_shared_membership>(-1, current);
 }
 
-// @address 0x3cb3f0 ?handle_membership_update@c_network_session_membership@@QAA_NPBUs_network_message_membership_update@@@Z
+// @address 0x3e1a10 ?handle_membership_update@c_network_session_membership@@QAA_NPBUs_network_message_membership_update@@@Z
 bool c_network_session_membership::handle_membership_update(const s_network_message_membership_update * message)
 {
     c_network_session *network_session = m_session;
@@ -1210,7 +1210,7 @@ bool c_network_session_membership::handle_membership_update(const s_network_mess
         m_current_membership.friends_only = friends_only;
         m_current_membership.public_slot_count = private_slot_count;
         m_current_membership.private_slot_count = public_slot_count;
-        // match: 0x3cb3f0: volatile reloads the just-stored count instead of forwarding the register
+        // match: 0x3e1a10: volatile reloads the just-stored count instead of forwarding the register
         volatile long *private_slot_count_field = &m_current_membership.private_slot_count;
         if (get_session() != 0)
             managed_session_modify_slot_counts(

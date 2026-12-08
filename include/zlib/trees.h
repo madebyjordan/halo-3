@@ -5,7 +5,7 @@
 
 // The bit-length alphabet's transmission order, defined by trees.obj.
 extern "C" {
-// @address 0x2741c k_bl_order
+// @address 0x27974 k_bl_order
 extern const uch k_bl_order[19];
 }
 

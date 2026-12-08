@@ -46,18 +46,18 @@
 #include "units/giants.h"
 #include "units/unit_animation.h"
 
-// @address 0x2251c k_real_zero_storage
-// @address 0x22dc0 k_real_half_pool
-// @address 0x3aa90 k_real_math_zero_vector3d_storage
+// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22e1c k_real_half_pool
+// @address 0x3b08c k_real_math_zero_vector3d_storage
 // @flags /TP /O2 /Oc /Ob1
 // Checker symbol hint for this const member: update_animation_channel_on_graph_change() {
-// @address 0x2fa908 ?jump_to_last_frame_and_stop@c_animation_channel@@QAAXXZ
-// @address 0xe8850 ?find_named_block_entry_with_size@@YAPAXPBUs_tag_block@@JJ@Z
-// @address 0xd63f8 ?update@c_interpolator_control@@QAA_NXZ
-// @address 0xe88e0 ?find_action@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJPAJ00@Z
-// @address 0x2fc468 ?find_weapon_class@c_model_animation_graph@@QBAPBVc_weapon_class@@JJ@Z
-// @address 0xdcfc8 ?paused@c_animation_channel@@QBA_NXZ
-// @address 0x79d458 ?g_mixing_board_definition_list@@3PAVc_mixing_board_definition@@A
+// @address 0x310798 ?jump_to_last_frame_and_stop@c_animation_channel@@QAAXXZ
+// @address 0xf86a8 ?find_named_block_entry_with_size@@YAPAXPBUs_tag_block@@JJ@Z
+// @address 0xe6248 ?update@c_interpolator_control@@QAA_NXZ
+// @address 0xf8738 ?find_action@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJPAJ00@Z
+// @address 0x3122f8 ?find_weapon_class@c_model_animation_graph@@QBAPBVc_weapon_class@@JJ@Z
+// @address 0xece18 ?paused@c_animation_channel@@QBA_NXZ
+// @address 0x7bd4a0 ?g_mixing_board_definition_list@@3PAVc_mixing_board_definition@@A
 #if !defined(_XBOX) || defined(__clang__)
 // The Xbox image fills this list at startup with the dynamic initializer 0x708c00 (stores, three fill loops and one
 // memset); other compilers take the same contents as a constant initializer.
@@ -100,24 +100,24 @@ c_mixing_board_definition g_mixing_board_definition_list[3] = {
     },
 };
 #endif
-// @address 0x11a238 ?state_channel_finished@c_animation_manager@@QBA_NXZ
-// @address 0x2fae20 ?contains_motion_data@c_animation_channel@@QBA_NXZ
-// @address 0x2fc4c8 ?find_damage_animation@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJJJPAJ00@Z
-// @address 0x2fd128 ?reset_mixing_board@@YAXPAVc_animation_manager@@JPBVc_mixing_board_definition@@@Z
-// @address 0xdb468 ??0c_animation_channel@@QAA@XZ
-// @address 0xdcd10 ??0c_animation_channel_settings@@QAA@XZ
-// @address 0x2fbc10 ?animation_allows_interpolation_out@c_channel_base@@QBA_NXZ
-// @address 0x2fc740 ?find_animation@c_model_animation_graph@@QBA?AVc_animation_id@@J@Z
-// @address 0x1214b0 ?find_overlay@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJPAJ00@Z
-// @address 0x2faf30 ?get_motion_data@c_animation_channel@@QBAXPATreal_vector3d@@PAM@Z
-// @address 0x120e88 ?object_start_interpolation@@YA_NJM@Z
-// @address 0xdf848 ?playing@c_animation_channel@@QBA_NXZ
-// @address 0x102318 ?recommend_state_change@c_animation_manager@@QBA_NJJJJJKPAUs_animation_state_change_settings@@@Z
-// @address 0xed798 ?setup_channel@c_animation_channel@@AAA_NPBVc_animation_channel_settings@@@Z
-// @address 0xdcdf0 ?get_channel_settings@c_animation_channel@@QBAXPAVc_animation_channel_settings@@@Z
-// @address 0xed968 ?setup_channel_base@c_channel_base@@IAA_NPBVc_base_channel_settings@@@Z
-// @address 0xdb528 ?reset@c_animation_channel@@QAAXXZ
-// @address 0x120980 ?find_transition@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJDDJJDDD@Z
+// @address 0x12a100 ?state_channel_finished@c_animation_manager@@QBA_NXZ
+// @address 0x310cb0 ?contains_motion_data@c_animation_channel@@QBA_NXZ
+// @address 0x312358 ?find_damage_animation@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJJJPAJ00@Z
+// @address 0x312fb8 ?reset_mixing_board@@YAXPAVc_animation_manager@@JPBVc_mixing_board_definition@@@Z
+// @address 0xeb2b8 ??0c_animation_channel@@QAA@XZ
+// @address 0xecb60 ??0c_animation_channel_settings@@QAA@XZ
+// @address 0x311aa0 ?animation_allows_interpolation_out@c_channel_base@@QBA_NXZ
+// @address 0x3125d0 ?find_animation@c_model_animation_graph@@QBA?AVc_animation_id@@J@Z
+// @address 0x131388 ?find_overlay@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJPAJ00@Z
+// @address 0x310dc0 ?get_motion_data@c_animation_channel@@QBAXPATreal_vector3d@@PAM@Z
+// @address 0x130d60 ?object_start_interpolation@@YA_NJM@Z
+// @address 0xef6a0 ?playing@c_animation_channel@@QBA_NXZ
+// @address 0x1121e0 ?recommend_state_change@c_animation_manager@@QBA_NJJJJJKPAUs_animation_state_change_settings@@@Z
+// @address 0xfd5f0 ?setup_channel@c_animation_channel@@AAA_NPBVc_animation_channel_settings@@@Z
+// @address 0xecc40 ?get_channel_settings@c_animation_channel@@QBAXPAVc_animation_channel_settings@@@Z
+// @address 0xfd7c0 ?setup_channel_base@c_channel_base@@IAA_NPBVc_base_channel_settings@@@Z
+// @address 0xeb378 ?reset@c_animation_channel@@QAAXXZ
+// @address 0x130858 ?find_transition@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJDDJJDDD@Z
 
 // Return the chained mixing-board slider value.
 class c_model_animation;
@@ -176,13 +176,13 @@ struct s_animation_event_data;
 typedef void (*animation_manager_channel_callback)(long, const c_model_animation_graph *, c_animation_id, const unsigned long *, float);
 
 
-// @address 0x2aaf4 k_facial_emotion_string_ids
+// @address 0x2b04c k_facial_emotion_string_ids
 
 
 class c_animation_manager;
 static __forceinline bool animation_manager_setup_animation_channel_by_index(
     const c_animation_manager *manager, c_animation_channel *channel, c_animation_id id, unsigned long flags);
-// match: 0xc0cc8: free-function form keeps the address arithmetic in integer registers; the method form reallocates them.
+// match: 0xd0af0: free-function form keeps the address arithmetic in integer registers; the method form reallocates them.
 static __forceinline const c_mixing_board_slider *animation_manager_get_mixing_board_slider(const c_animation_manager *object, long slider_index)
 {
  long slider_offset = mixing_board_definition_get_by_type(object->m_mixing_board_type)->component_types[0].offset;
@@ -198,7 +198,7 @@ typedef char c_aiming_channel_size[(sizeof(c_aiming_channel) == 52) ? 1 : -1];
 /* Compact auxilary settings view (base + yaw only) used by setup_auxilary_channel (0x1213a0). */
 
 
-// match: 0x28ee88: keep the setup path inlined here while 0xed738 stays an out-of-line body.
+// match: 0x2a0338: keep the setup path inlined here while 0xed738 stays an out-of-line body.
 static __forceinline bool animation_manager_setup_animation_channel_by_index(
     const c_animation_manager *manager, c_animation_channel *channel, c_animation_id id, unsigned long flags)
 {
@@ -238,7 +238,7 @@ static __forceinline bool animation_manager_setup_auxilary(c_auxilary_channel *c
 }
 
 
-// @address 0xc0cc8 ?get_slider_value_from_chain@c_animation_manager@@QBA?AV?$t_short_fixed@$0N@@@JW4e_mixing_board_parent_slider_type@@@Z
+// @address 0xd0af0 ?get_slider_value_from_chain@c_animation_manager@@QBA?AV?$t_short_fixed@$0N@@@JW4e_mixing_board_parent_slider_type@@@Z
 t_short_fixed<13> c_animation_manager::get_slider_value_from_chain(long slider_index, e_mixing_board_parent_slider_type parent_slider_type) const
 {
  const c_mixing_board_slider *slider = animation_manager_get_mixing_board_slider(this, slider_index);
@@ -258,7 +258,7 @@ t_short_fixed<13> c_animation_manager::get_slider_value_from_chain(long slider_i
  return value;
 }
 
-// @address 0xd6d80 ?update_state_animation@c_animation_manager@@QAA_NP6AXPBUs_animation_event_data@@J@ZJJPAUreal_orientation@@2@Z
+// @address 0xe6bd0 ?update_state_animation@c_animation_manager@@QAA_NP6AXPBUs_animation_event_data@@J@ZJJPAUreal_orientation@@2@Z
 bool c_animation_manager::update_state_animation(void (*event_callback)(const s_animation_event_data *, long), long event_data,
     long node_count, real_orientation *orientations, real_orientation *source)
 {
@@ -286,7 +286,7 @@ bool c_animation_manager::update_state_animation(void (*event_callback)(const s_
  return changed;
 }
 
-// @address 0xdba18 ?find_next_vehicle_suspension@c_animation_manager@@QBA_NPAVsuspension_animation_iterator@@@Z
+// @address 0xeb868 ?find_next_vehicle_suspension@c_animation_manager@@QBA_NPAVsuspension_animation_iterator@@@Z
 bool c_animation_manager::find_next_vehicle_suspension(suspension_animation_iterator *iterator) const {
     const c_model_animation_graph *graph = (const c_model_animation_graph *)tag_get(0, m_graph_tag_index);
     short suspension_index = (short)(iterator->cursor + 1);
@@ -316,7 +316,7 @@ bool c_animation_manager::find_next_vehicle_suspension(suspension_animation_iter
 struct cache_file_tag_instance;
 
 
-// @address 0xe8710 ?internal_determine_goal_state@c_animation_manager@@ABAXJJJJPAUs_animation_goal_settings@@@Z
+// @address 0xf8568 ?internal_determine_goal_state@c_animation_manager@@ABAXJJJJPAUs_animation_goal_settings@@@Z
 void c_animation_manager::internal_determine_goal_state(long mode, long weapon_class, long weapon_type, long set, s_animation_goal_settings
     *settings) const
 {
@@ -351,7 +351,7 @@ void c_animation_manager::internal_determine_goal_state(long mode, long weapon_c
         settings->state = 12;
 }
 
-// @address 0xdcd80 ?get_current_settings@c_animation_manager@@QBAXPAUs_animation_state_change_settings@@@Z
+// @address 0xecbd0 ?get_current_settings@c_animation_manager@@QBAXPAUs_animation_state_change_settings@@@Z
 void c_animation_manager::get_current_settings(s_animation_state_change_settings *settings) const
 {
  m_state_channel.get_channel_settings(&settings->primary);
@@ -359,7 +359,7 @@ void c_animation_manager::get_current_settings(s_animation_state_change_settings
  settings->goals = m_current_goal;
 }
 
-// @address 0xed108 ?pause_state_channel@c_animation_manager@@QAAX_N@Z
+// @address 0xfcf60 ?pause_state_channel@c_animation_manager@@QAAX_N@Z
 void c_animation_manager::pause_state_channel(bool paused)
 {
  if (m_transition_channel.valid())
@@ -368,12 +368,12 @@ void c_animation_manager::pause_state_channel(bool paused)
   animation_manager_pause_playback(&m_state_channel, paused);
 }
 
-// @address 0xed738 ?setup_animation_channel_by_index@c_animation_manager@@QBA_NPAVc_animation_channel@@Vc_animation_id@@K@Z
+// @address 0xfd590 ?setup_animation_channel_by_index@c_animation_manager@@QBA_NPAVc_animation_channel@@Vc_animation_id@@K@Z
 bool c_animation_manager::setup_animation_channel_by_index(c_animation_channel *channel, c_animation_id id, unsigned long flags) const
 {
  return animation_manager_setup_animation_channel_by_index(this, channel, id, flags);
 }
-// @address 0xedf58 ?state_channel_paused@c_animation_manager@@QBA_NXZ
+// @address 0xfde20 ?state_channel_paused@c_animation_manager@@QBA_NXZ
 bool c_animation_manager::state_channel_paused() const {
     bool result = (m_flags & 1) != 0;
     if (!result) {
@@ -387,7 +387,7 @@ bool c_animation_manager::state_channel_paused() const {
 
 
 // a valid id is replaced by the graph's resolved id when the graph has a definition.
-// @address 0x101f40 animation_manager_resolve_animation_id
+// @address 0x111e08 animation_manager_resolve_animation_id
 extern "C" c_animation_id animation_manager_resolve_animation_id(const c_animation_manager *manager, c_animation_id id)
 {
  c_animation_id result = id;
@@ -408,7 +408,7 @@ extern "C" c_animation_id animation_manager_resolve_animation_id(const c_animati
  return result;
 }
 
-// @address 0x102a20 ?apply_random_permutations_to_settings@c_animation_manager@@ABAXPAVc_animation_channel_settings@@@Z
+// @address 0x1128e8 ?apply_random_permutations_to_settings@c_animation_manager@@ABAXPAVc_animation_channel_settings@@@Z
 void c_animation_manager::apply_random_permutations_to_settings(c_animation_channel_settings *settings) const
 {
  if (settings->m_playback_flags.test(_animation_playback_unknown4_bit))
@@ -427,7 +427,7 @@ void c_animation_manager::apply_random_permutations_to_settings(c_animation_chan
  }
 }
 
-// @address 0x102ac0 ?get_authored_state_time@c_animation_manager@@QBAMXZ
+// @address 0x112988 ?get_authored_state_time@c_animation_manager@@QBAMXZ
 float c_animation_manager::get_authored_state_time() const
 {
     float result = 0.0f;
@@ -436,7 +436,7 @@ float c_animation_manager::get_authored_state_time() const
     return result;
 }
 
-// @address 0x10a968 ?current_state_contains_motion_data@c_animation_manager@@QBA_NXZ
+// @address 0x11a830 ?current_state_contains_motion_data@c_animation_manager@@QBA_NXZ
 bool c_animation_manager::current_state_contains_motion_data() const
 {
     bool result = false;
@@ -460,14 +460,14 @@ static __forceinline const c_model_animation_graph *animation_manager_get_graph(
 }
 
 
-// @address 0x744620 g_matched_animation_states
+// @address 0x764658 g_matched_animation_states
 static s_matched_animation_state g_matched_animation_states[4] = { { 0x15, 0x1be }, { 0x16, 0x1bf }, { 0x17, 0x1c0 }, { 0x18, 0x1c1 } };
-// @address 0x744640 g_matched_animation_state_names
+// @address 0x764678 g_matched_animation_state_names
 static long g_matched_animation_state_names[28] = {
     0x0c, 0x15, 0x16, 0x17, 0x18, 0x1d, 0x1e, 0x3f, 0x40, 0x41, 0x42, 0x19, 0x1a, 0x1b,
     0x1c, 0x5c, 0x5d, 0x5e, 0x5f, 0x1f, 0x4f, 0x4b, 0x4d, 0x62, 0x4a, 0x6a, 0x29a, 0x1de };
 
-// @address 0x7446b0 k_damage_region_fallback_table
+// @address 0x7646e8 k_damage_region_fallback_table
 extern "C" {
 short k_damage_region_fallback_table[14] = { 2, 0, 1, 1, 3, 0, 5, 1, 7, 0, 9, 0, 1, 0 };
 }
@@ -482,7 +482,7 @@ static __forceinline long animation_manager_find_matched_state(long name, const 
     return -1;
 }
 
-// @address 0x1205d0 ?locate_blend_animation@c_animation_manager@@QBA?AVc_animation_id@@JJJJPAJ@Z
+// @address 0x1304a8 ?locate_blend_animation@c_animation_manager@@QBA?AVc_animation_id@@JJJJPAJ@Z
 c_animation_id c_animation_manager::locate_blend_animation(long mode, long weapon_class, long weapon_type, long blend_state_name, long
     *blend_state) const
 {
@@ -502,8 +502,8 @@ c_animation_id c_animation_manager::locate_blend_animation(long mode, long weapo
     return result;
 }
 
-// @address 0x1206a0 ?locate_transition_animation@c_animation_manager@@QBA?AVc_animation_id@@JJJJPAJ@Z
-// match: 0x1206a0: pointer __restrict qualifier prevents alias reload
+// @address 0x130578 ?locate_transition_animation@c_animation_manager@@QBA?AVc_animation_id@@JJJJPAJ@Z
+// match: 0x130578: pointer __restrict qualifier prevents alias reload
 c_animation_id c_animation_manager::locate_transition_animation(long mode, long from_state, long next_mode, long next_state, long *__restrict
     frame_delay) const
 {
@@ -556,7 +556,7 @@ c_animation_id c_animation_manager::locate_transition_animation(long mode, long 
     return result;
 }
 
-// @address 0x120b80 ?execute_state_change@c_animation_manager@@QAA_NPBUs_animation_state_change_settings@@@Z
+// @address 0x130a58 ?execute_state_change@c_animation_manager@@QAA_NPBUs_animation_state_change_settings@@@Z
 bool c_animation_manager::execute_state_change(const s_animation_state_change_settings *settings)
 {
  m_transition_flags &= ~3;
@@ -622,7 +622,7 @@ bool c_animation_manager::execute_state_change(const s_animation_state_change_se
  return result;
 }
 
-// @address 0x120f60 ?start_interpolation@c_animation_manager@@QAA_NMJPAUreal_orientation@@0@Z
+// @address 0x130e38 ?start_interpolation@c_animation_manager@@QAA_NMJPAUreal_orientation@@0@Z
 bool c_animation_manager::start_interpolation(float duration, long node_count, real_orientation *orientations, real_orientation *source)
 {
  bool result = false;
@@ -641,7 +641,7 @@ bool c_animation_manager::start_interpolation(float duration, long node_count, r
 }
 
 
-// @address 0x1215c8 ?find_state_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJJ@Z
+// @address 0x1314a0 ?find_state_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJJ@Z
 c_animation_id c_animation_manager::find_state_animation_id(long weapon_class, long weapon_type, long state) const
 {
     c_animation_id result;
@@ -658,7 +658,7 @@ c_animation_id c_animation_manager::find_state_animation_id(long weapon_class, l
 /* channel limits as mixing_board_get_blend_screen_bounds returns them: scales and counts for the yaw and pitch pins */
 
 
-// @address 0x121910 ?setup_channel@c_aiming_channel@@AAA_NPBVc_aiming_channel_settings@@@Z
+// @address 0x1317e8 ?setup_channel@c_aiming_channel@@AAA_NPBVc_aiming_channel_settings@@@Z
 bool c_aiming_channel::setup_channel(const c_aiming_channel_settings *settings)
 {
  float zero = k_real_zero_storage;
@@ -698,7 +698,7 @@ bool c_aiming_channel::setup_channel(const c_aiming_channel_settings *settings)
  return this->m_enabled && this->m_graph_index != -1 && (unsigned short)this->m_animation_id.m_animation_index < 0x8000;
 }
 
-// @address 0x122200 ?setup_animation_channel_by_parallel_impulse@c_animation_manager@@QBA_NPAVc_animation_channel@@JJJK@Z
+// @address 0x1320d8 ?setup_animation_channel_by_parallel_impulse@c_animation_manager@@QBA_NPAVc_animation_channel@@JJJK@Z
 bool c_animation_manager::setup_animation_channel_by_parallel_impulse(
     c_animation_channel *channel, long weapon_class, long weapon_type, long impulse, unsigned long flags) const
 {
@@ -728,7 +728,7 @@ bool c_animation_manager::setup_animation_channel_by_parallel_impulse(
  return result;
 }
 
-// @address 0x1213a0 ?setup_auxilary_channel@c_animation_manager@@QBA_NPAVc_auxilary_channel@@JJJK@Z
+// @address 0x131278 ?setup_auxilary_channel@c_animation_manager@@QBA_NPAVc_auxilary_channel@@JJJK@Z
 bool c_animation_manager::setup_auxilary_channel(c_auxilary_channel *channel, long weapon_class, long weapon_type, long overlay, unsigned long
     flags) const
 {
@@ -758,13 +758,13 @@ bool c_animation_manager::setup_auxilary_channel(c_auxilary_channel *channel, lo
  return result;
 }
 
-// @address 0x28e078 ??0c_animation_manager@@QAA@XZ
+// @address 0x29f528 ??0c_animation_manager@@QAA@XZ
 c_animation_manager::c_animation_manager()
 {
  initialize(-1, -1);
 }
 
-// @address 0x28e0e0 ?initialize@c_animation_manager@@QAAXJJ@Z
+// @address 0x29f590 ?initialize@c_animation_manager@@QAAXJJ@Z
 void c_animation_manager::initialize(long object_index, long mixing_board_index)
 {
     m_object_index = object_index;
@@ -792,8 +792,8 @@ void c_animation_manager::initialize(long object_index, long mixing_board_index)
     }
 }
 
-// @address 0x331f4 k_damage_direction_fallback_table
-// @rdata 0x820331f4..0x820331fc
+// @address 0x337f4 k_damage_direction_fallback_table
+// @tu0-rdata 0x820331f4..0x820331fc
 const short k_damage_direction_fallback_table[4] = { 1, 3, 0, 2 };
 // @rdata-end
 
@@ -808,7 +808,7 @@ static __forceinline bool animation_manager_validate_graph(long graph_tag_index,
  }
  return result;
 }
-// @address 0x28e1a8 ?reset_graph@c_animation_manager@@QAA_NJJ_N@Z
+// @address 0x29f658 ?reset_graph@c_animation_manager@@QAA_NJJ_N@Z
 bool c_animation_manager::reset_graph(long graph_tag_index, long model_tag_index, bool keep)
 {
  bool result = false;
@@ -854,7 +854,7 @@ static __forceinline const s_animation_entry *animation_manager_find_object_over
  return (const s_animation_entry *)find_named_block_entry_with_size(&graph->m_object_overlays, key, sizeof(s_object_overlay));
 }
 
-// @address 0x28e350 ?locate_new_animation_id_on_graph_change@c_animation_manager@@QBA?AVc_animation_id@@V2@JW4e_animation_graph_location@@JJ@Z
+// @address 0x29f800 ?locate_new_animation_id_on_graph_change@c_animation_manager@@QBA?AVc_animation_id@@V2@JW4e_animation_graph_location@@JJ@Z
 c_animation_id c_animation_manager::locate_new_animation_id_on_graph_change(
     c_animation_id previous, long key, e_animation_graph_location location, long weapon_class, long weapon_type) const
 {
@@ -893,7 +893,7 @@ c_animation_id c_animation_manager::locate_new_animation_id_on_graph_change(
  return result;
 }
 
-// @address 0x28e698 ?internal_setup_animation_channel@c_animation_manager@@ABA_NPAVc_animation_channel@@PAVc_animation_channel_settings@@@Z
+// @address 0x29fb48 ?internal_setup_animation_channel@c_animation_manager@@ABA_NPAVc_animation_channel@@PAVc_animation_channel_settings@@@Z
 bool c_animation_manager::internal_setup_animation_channel(c_animation_channel *channel, c_animation_channel_settings *settings) const
 {
  bool result = false;
@@ -906,7 +906,7 @@ bool c_animation_manager::internal_setup_animation_channel(c_animation_channel *
  return result;
 }
 
-// @address 0x121648 ?internal_setup_auxilary_channel@c_animation_manager@@ABA_NPAVc_auxilary_channel@@PAVc_auxilary_channel_settings@@@Z
+// @address 0x131520 ?internal_setup_auxilary_channel@c_animation_manager@@ABA_NPAVc_auxilary_channel@@PAVc_auxilary_channel_settings@@@Z
 static __forceinline void animation_manager_auxilary_clear(c_auxilary_channel *channel, float zero)
 {
  channel->m_graph_index = -1;
@@ -938,7 +938,7 @@ bool c_animation_manager::internal_setup_auxilary_channel(c_auxilary_channel *ch
  return result;
 }
 
-// @address 0x28e6f8 ?setup_animation_channel_by_name@c_animation_manager@@QBA_NPAVc_animation_channel@@JK@Z
+// @address 0x29fba8 ?setup_animation_channel_by_name@c_animation_manager@@QBA_NPAVc_animation_channel@@JK@Z
 bool c_animation_manager::setup_animation_channel_by_name(c_animation_channel *channel, long name, unsigned long flags) const
 {
  bool result = false;
@@ -961,7 +961,7 @@ bool c_animation_manager::setup_animation_channel_by_name(c_animation_channel *c
  return result;
 }
 
-// @address 0x28e7a8 ?find_parallel_impulse_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJJ@Z
+// @address 0x29fc58 ?find_parallel_impulse_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJJ@Z
 c_animation_id c_animation_manager::find_parallel_impulse_animation_id(long weapon_class, long weapon_type, long impulse) const
 {
  c_animation_id result;
@@ -975,7 +975,7 @@ c_animation_id c_animation_manager::find_parallel_impulse_animation_id(long weap
  return result;
 }
 
-// @address 0x28e838 animation_manager_get_auxilary_animation
+// @address 0x29fce8 animation_manager_get_auxilary_animation
 extern "C" const c_model_animation *animation_manager_get_auxilary_animation(
     const c_animation_manager *manager, long weapon_class, long weapon_type, long impulse)
 {
@@ -986,7 +986,7 @@ extern "C" const c_model_animation *animation_manager_get_auxilary_animation(
  return animation;
 }
 
-// @address 0x28e8c0 ?find_impulse_or_state_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJJ@Z
+// @address 0x29fd70 ?find_impulse_or_state_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJJ@Z
 c_animation_id c_animation_manager::find_impulse_or_state_animation_id(long weapon_class, long weapon_type, long impulse) const
 {
  c_animation_id animation;
@@ -1000,7 +1000,7 @@ c_animation_id c_animation_manager::find_impulse_or_state_animation_id(long weap
  return animation;
 }
 
-// @address 0x28e980 ?find_death_or_damage_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJFFPAF0@Z
+// @address 0x29fe30 ?find_death_or_damage_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJFFPAF0@Z
 c_animation_id c_animation_manager::find_death_or_damage_animation_id(
     long mode, long damage, short desired_direction, short desired_region, short *actual_direction, short *actual_region) const
 {
@@ -1056,7 +1056,7 @@ c_animation_id c_animation_manager::find_death_or_damage_animation_id(
 
 // (name unknown) true when the graph has a damage animation for one of the three damage kinds (modes 81, 82, 83).
 
-// @address 0x28eb20 ?setup_animation_channel_by_death_or_damage@c_animation_manager@@QBA_NPAVc_animation_channel@@JJFFPAF1@Z
+// @address 0x29ffd0 ?setup_animation_channel_by_death_or_damage@c_animation_manager@@QBA_NPAVc_animation_channel@@JJFFPAF1@Z
 bool c_animation_manager::setup_animation_channel_by_death_or_damage(c_animation_channel *channel, long mode, long damage,
     short desired_direction, short desired_region, short *actual_direction, short *actual_region) const
 {
@@ -1078,7 +1078,7 @@ bool c_animation_manager::setup_animation_channel_by_death_or_damage(c_animation
  return result;
 }
 
-// @address 0x28ebc8 ?build_model_mapping_table@c_animation_manager@@QAA_NJPAJ0J@Z
+// @address 0x2a0078 ?build_model_mapping_table@c_animation_manager@@QAA_NJPAJ0J@Z
 bool c_animation_manager::build_model_mapping_table(long model_tag_index, long *node_count, long *mapping, long maximum_node_count)
 {
  struct c_model_animation_graph_node { long name; char pad[28]; };
@@ -1108,7 +1108,7 @@ bool c_animation_manager::build_model_mapping_table(long model_tag_index, long *
  }
  return result;
 }
-// @address 0x28ec88 animation_manager_has_acceleration_overlay
+// @address 0x2a0138 animation_manager_has_acceleration_overlay
 bool animation_manager_has_acceleration_overlay(const c_animation_manager *manager)
 {
  const c_model_animation_graph *definition = (const c_model_animation_graph *)tag_get(0, manager->m_graph_tag_index);
@@ -1135,8 +1135,8 @@ static __forceinline const c_animation_id *animation_manager_overlay_address(con
 }
 #endif
 
-// @address 0x28ed80 animation_manager_find_acceleration_overlay_id
-// match: 0x28ed80: pointer __restrict qualifier prevents alias reload
+// @address 0x2a0230 animation_manager_find_acceleration_overlay_id
+// match: 0x2a0230: pointer __restrict qualifier prevents alias reload
 extern "C" short *animation_manager_find_acceleration_overlay_id(short *__restrict out, const c_animation_manager *request, int mode)
 {
 #if defined(_XBOX) && !defined(__clang__)
@@ -1183,7 +1183,7 @@ extern "C" short *animation_manager_find_acceleration_overlay_id(short *__restri
 }
 
 // (name unknown) the playback ratio of a valid channel, 0 otherwise.
-// @address 0x28ee88 ?set_custom_goal@c_animation_manager@@QAA_NVc_animation_id@@J@Z
+// @address 0x2a0338 ?set_custom_goal@c_animation_manager@@QAA_NVc_animation_id@@J@Z
 bool c_animation_manager::set_custom_goal(c_animation_id id, long flags)
 {
  set_goal(226, 226, 226, 182, 4, 29);
@@ -1193,7 +1193,7 @@ bool c_animation_manager::set_custom_goal(c_animation_id id, long flags)
  return result;
 }
 
-// @address 0x28ef18 animation_channel_get_playback_ratio
+// @address 0x2a03c8 animation_channel_get_playback_ratio
 float animation_channel_get_playback_ratio(const c_animation_channel *channel)
 {
  float result = 0.0f;
@@ -1205,14 +1205,14 @@ float animation_channel_get_playback_ratio(const c_animation_channel *channel)
  return result;
 }
 
-// @address 0x28ef98 ?set_playback_speed@c_animation_channel@@QAAXM@Z
+// @address 0x2a0448 ?set_playback_speed@c_animation_channel@@QAAXM@Z
 void c_animation_channel::set_playback_speed(float speed)
 {
  if (valid())
   m_playback_speed = speed > 0.0001f ? speed : 0.0001f;
 }
 
-// @address 0x28eff0 ?find_goal@c_animation_manager@@QBA_NJJJJJ@Z
+// @address 0x2a04a0 ?find_goal@c_animation_manager@@QBA_NJJJJJ@Z
 bool c_animation_manager::find_goal(long mode, long weapon_class, long weapon_type, long state, long flags) const
 {
     c_animation_id animation_id;
@@ -1225,7 +1225,7 @@ bool c_animation_manager::find_goal(long mode, long weapon_class, long weapon_ty
 
 
 // (name unknown) the fraction of the way value lies from start to end, where the range may wrap around length.
-// @address 0x28fa80 animation_manager_compute_wrapped_range_fraction
+// @address 0x2a0f30 animation_manager_compute_wrapped_range_fraction
 bool animation_manager_compute_wrapped_range_fraction(float value, float start, float end, float length, float *fraction)
 {
     bool result = false;
@@ -1259,7 +1259,7 @@ bool animation_manager_compute_wrapped_range_fraction(float value, float start, 
     return result;
 }
 
-// @address 0x28f1a8 ?set_state_position_to_last_frame@c_animation_manager@@QAAXXZ
+// @address 0x2a0658 ?set_state_position_to_last_frame@c_animation_manager@@QAAXXZ
 void c_animation_manager::set_state_position_to_last_frame()
 {
  m_transition_channel.reset();
@@ -1269,7 +1269,7 @@ void c_animation_manager::set_state_position_to_last_frame()
  pause_state_channel(true);
 }
 
-// @address 0x28f938 animation_manager_update_facial_channels
+// @address 0x2a0de8 animation_manager_update_facial_channels
 
 
 static __forceinline bool animation_manager_facial_has_frames(const c_facial_animation_channel *channel)
@@ -1278,7 +1278,7 @@ static __forceinline bool animation_manager_facial_has_frames(const c_facial_ani
 }
 static __forceinline bool animation_manager_facial_needs_update(const c_facial_animation_channel *channel)
 {
-    // match: 0x28f938: the guarded flag tests extract the gesture bit before the branch on the emotion bit.
+    // match: 0x2a0de8: the guarded flag tests extract the gesture bit before the branch on the emotion bit.
     bool emotion_in_progress = channel->m_state_flags.valid_bit(_facial_animation_state_emotion_bit) &&
         channel->m_state_flags.test(_facial_animation_state_emotion_bit);
     bool gesture_in_progress = channel->m_state_flags.valid_bit(_facial_animation_state_gesture_bit) &&
@@ -1312,7 +1312,7 @@ extern "C" int animation_manager_update_facial_channels(c_animation_manager *man
 }
 
 
-// @address 0xd6f50 ?update_mixing_board_components@c_animation_manager@@QBA_NP6AXPBUs_animation_event_data@@J@ZJ@Z
+// @address 0xe6da0 ?update_mixing_board_components@c_animation_manager@@QBA_NP6AXPBUs_animation_event_data@@J@ZJ@Z
 bool c_animation_manager::update_mixing_board_components(void (*event_callback)(const s_animation_event_data *, long), long event_data) const
 {
  event_callback = object_animation_callback;
@@ -1377,7 +1377,7 @@ bool c_animation_manager::update_mixing_board_components(void (*event_callback)(
  return result;
 }
 
-// @address 0x28f240 ?get_mixing_board_node_orientations@c_animation_manager@@QAAXPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
+// @address 0x2a06f0 ?get_mixing_board_node_orientations@c_animation_manager@@QAAXPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
 void c_animation_manager::get_mixing_board_node_orientations(const render_model_definition *render_model, float blend_ratio,
     const c_static_flags<255> *node_mask, long node_orientations_count, real_orientation *node_orientations,
     animation_manager_channel_callback callback, long user_data)
@@ -1431,7 +1431,7 @@ void c_animation_manager::get_mixing_board_node_orientations(const render_model_
             {
                 float playback_ratio = ((const c_auxilary_channel *)aux_channel)->get_playback_ratio();
 #if defined(_XBOX) && !defined(__clang__)
-                // match: 0x28f240: 0.5f and 0.0001f load off one 0x82022dc0 GPR base (literal: a second lis in the loop)
+                // match: 0x2a06f0: 0.5f and 0.0001f load off one 0x82022dc0 GPR base (literal: a second lis in the loop)
                 if (fabsf(playback_ratio - half) < k_real_half_pool[1747])
 #else
                 if (fabsf(playback_ratio - half) < 0.0001f)
@@ -1485,7 +1485,7 @@ static __forceinline t_short_fixed<13> animation_manager_slider_value_from_chain
     t_short_fixed<13> value = manager->get_slider_value_from_chain(slider_index, type);
     return value;
 }
-// @address 0x28f788 ?apply_facial_node_orientations@c_animation_manager@@QAAXPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
+// @address 0x2a0c38 ?apply_facial_node_orientations@c_animation_manager@@QAAXPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
 void c_animation_manager::apply_facial_node_orientations(const render_model_definition *render_model, float blend_ratio,
     const c_static_flags<255> *node_mask, long node_orientations_count, real_orientation *node_orientations,
     animation_node_orientations_callback animation_function, long user_data)
@@ -1512,7 +1512,7 @@ void c_animation_manager::apply_facial_node_orientations(const render_model_defi
     }
 }
 
-// @address 0x28fb38 ?get_current_foot_tracking_state@c_animation_manager@@QBA_NJPAV?$c_enum@W4e_foot_tracking_state@@E$0A@$03@@PAMPAF@Z
+// @address 0x2a0fe8 ?get_current_foot_tracking_state@c_animation_manager@@QBA_NJPAV?$c_enum@W4e_foot_tracking_state@@E$0A@$03@@PAMPAF@Z
 bool c_animation_manager::get_current_foot_tracking_state(
     long type, c_enum<e_foot_tracking_state, unsigned char, 0, 4> *state, float *fraction, short *frame) const
 {
@@ -1572,7 +1572,7 @@ bool c_animation_manager::get_current_foot_tracking_state(
     return result;
 }
 
-// @address 0x28ff10 ?set_goal@c_animation_manager@@QAA_NJJJJJK@Z
+// @address 0x2a13c0 ?set_goal@c_animation_manager@@QAA_NJJJJJK@Z
 bool c_animation_manager::set_goal(long mode, long weapon_class, long weapon_type, long state, long flags, unsigned long playback_flags)
 {
  bool result = false;
@@ -1583,7 +1583,7 @@ bool c_animation_manager::set_goal(long mode, long weapon_class, long weapon_typ
  return result;
 }
 
-// @address 0x28ffa0 ?set_target_emotion_by_name@c_animation_manager@@QAAXJMM@Z
+// @address 0x2a1450 ?set_target_emotion_by_name@c_animation_manager@@QAAXJMM@Z
 void c_animation_manager::set_target_emotion_by_name(long name, float value, float time)
 {
     c_facial_animation_channel *channel = get_mixing_board_facial_animation_channel();
@@ -1591,7 +1591,7 @@ void c_animation_manager::set_target_emotion_by_name(long name, float value, flo
         channel->set_target_emotion_by_name(name, value, time);
 }
 
-// @address 0xd63a0 animation_manager_update_interpolator
+// @address 0xe61f0 animation_manager_update_interpolator
 
 bool animation_manager_update_interpolator(c_animation_manager *manager)
 {
@@ -1601,7 +1601,7 @@ bool animation_manager_update_interpolator(c_animation_manager *manager)
     return result;
 }
 
-// @address 0xe84a8 ?internal_validate_goal_state@c_animation_manager@@ABA_NJJJJJPAUs_animation_goal_settings@@0PAVc_animation_id@@@Z
+// @address 0xf8300 ?internal_validate_goal_state@c_animation_manager@@ABA_NJJJJJPAUs_animation_goal_settings@@0PAVc_animation_id@@@Z
 static __forceinline void *animation_manager_find_weapon_type(const c_model_animation_graph *graph, long mode, long weapon_class, long weapon_type)
 {
     const c_weapon_class *weapon_class_definition = graph->find_weapon_class(mode, weapon_class);
@@ -1611,7 +1611,7 @@ static __forceinline void *animation_manager_find_weapon_type(const c_model_anim
 }
 
 bool c_animation_manager::internal_validate_goal_state(long mode, long weapon_class, long weapon_type, long state, long flags,
-    // match: 0xe84a8: __restrict keeps filtered_settings live in registers across find_action instead of spilling
+    // match: 0xf8300: __restrict keeps filtered_settings live in registers across find_action instead of spilling
     struct s_animation_goal_settings *__restrict filtered_settings, struct s_animation_goal_settings *__restrict actual_settings,
     class c_animation_id *animation_id) const
 {
@@ -1665,7 +1665,7 @@ bool c_animation_manager::internal_validate_goal_state(long mode, long weapon_cl
     return valid;
 }
 
-// @address 0x110730 ?apply_transition_delta@c_animation_manager@@AAAXMPAUreal_orientation@@@Z
+// @address 0x1205f8 ?apply_transition_delta@c_animation_manager@@AAAXMPAUreal_orientation@@@Z
 static __forceinline bool transition_channel_valid(const c_channel_base *channel)
 {
     return channel->m_enabled && channel->m_graph_index != -1 && (unsigned short)channel->m_animation_id.m_animation_index < 0x8000;
@@ -1698,12 +1698,12 @@ void c_animation_manager::apply_transition_delta(float scale, real_orientation *
     animation_manager_apply_root_delta(&m_transition_translation, ratio, scale, orientation);
 }
 
-// @address 0x28f050 ?get_node_orientations@c_animation_manager@@QAAXPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
+// @address 0x2a0500 ?get_node_orientations@c_animation_manager@@QAAXPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
 void c_animation_manager::get_node_orientations(const render_model_definition *render_model, float blend_ratio,
     const c_static_flags<255> *node_mask, long node_orientations_count, real_orientation *node_orientations,
     animation_manager_channel_callback callback, long user_data)
 {
-    // match: 0x28f050: the channels get no callback (every caller passes 0; March forwards callback): the image loads li 0
+    // match: 0x2a0500: the channels get no callback (every caller passes 0; March forwards callback): the image loads li 0
     if (m_graph_tag_index == -1)
         return;
     if (transition_channel_valid(&m_transition_channel))
@@ -1738,7 +1738,7 @@ static __forceinline bool animation_manager_channel_valid_on_graph_change(const 
  return channel->m_enabled && channel->m_graph_index != -1 && (unsigned short)channel->m_animation_id.m_animation_index < 0x8000;
 }
 
-// @address 0x2fa988 ?set_frame_position_from_playback_ratio@c_animation_channel@@QAAXM@Z
+// @address 0x310818 ?set_frame_position_from_playback_ratio@c_animation_channel@@QAAXM@Z
 static __forceinline float animation_manager_channel_playback_ratio(const c_animation_channel *channel)
 {
  float result = 0.0f;
@@ -1747,7 +1747,7 @@ static __forceinline float animation_manager_channel_playback_ratio(const c_anim
  return result;
 }
 
-// match: 0x28e4c8: keep the setup path inlined here while 0x28e698 and 0xed798 stay out of line.
+// match: 0x29f978: keep the setup path inlined here while 0x28e698 and 0xed798 stay out of line.
 static __forceinline bool animation_manager_setup_on_graph_change(
     const c_animation_manager *manager, c_animation_channel *channel, c_animation_channel_settings *settings)
 {
@@ -1761,7 +1761,7 @@ static __forceinline bool animation_manager_setup_on_graph_change(
  return result;
 }
 
-// @address 0x28e4c8 ?update_animation_channel_on_graph_change@c_animation_manager@@QBA_NPAVc_animation_channel@@JJ@Z
+// @address 0x29f978 ?update_animation_channel_on_graph_change@c_animation_manager@@QBA_NPAVc_animation_channel@@JJ@Z
 bool c_animation_manager::update_animation_channel_on_graph_change(c_animation_channel *channel, long weapon_class, long weapon_type) const
 {
  bool result = false;
@@ -1801,7 +1801,7 @@ bool c_animation_manager::update_animation_channel_on_graph_change(c_animation_c
 // an object's identity in a scenario (unique id, origin bsp, type and source)
 
 
-// @address 0x1d38f0 map_variant_ensure_required_objects
+// @address 0x1e3748 map_variant_ensure_required_objects
 extern "C" void map_variant_ensure_required_objects(c_map_variant *map_variant)
 {
   map_variant_update_flag_bomb_placements(map_variant, 0);
@@ -1962,7 +1962,7 @@ for (long index = first; index < scenario_count; index++) {
   }
 }
 
-// @address 0xe1ce8 ?read_state_motion_data@c_animation_manager@@QBAXJPATreal_vector3d@@PAM@Z
+// @address 0xf1b40 ?read_state_motion_data@c_animation_manager@@QBAXJPATreal_vector3d@@PAM@Z
 void c_animation_manager::read_state_motion_data(long node_count, real_vector3d *velocity, float *yaw_rate) const
 {
  if (m_transition_channel.valid()) {
@@ -1972,7 +1972,7 @@ void c_animation_manager::read_state_motion_data(long node_count, real_vector3d 
  } else {
   float zero = k_real_zero_storage;
   const volatile real_vector3d &zero_velocity = k_real_math_zero_vector3d_storage;
-  // match: 0xe1ce8: word stores emit stw instead of stfs, and the volatile load keeps the pool base in r10 instead of r9.
+  // match: 0xf1b40: word stores emit stw instead of stfs, and the volatile load keeps the pool base in r10 instead of r9.
   long x = zero_velocity.words[0];
   *yaw_rate = zero;
   velocity->words[0] = x;
@@ -1997,7 +1997,7 @@ static __forceinline void animation_manager_capture_angles(const c_aiming_channe
  }
 }
 
-// @address 0x121790 ?setup_aiming_channel@c_animation_manager@@QBA_NPAVc_aiming_channel@@JJJK@Z
+// @address 0x131668 ?setup_aiming_channel@c_animation_manager@@QBA_NPAVc_aiming_channel@@JJJK@Z
 bool c_animation_manager::setup_aiming_channel(c_aiming_channel *channel, long weapon_class, long weapon_type, long overlay, unsigned long
     playback_flags) const
 {
@@ -2022,7 +2022,7 @@ bool c_animation_manager::setup_aiming_channel(c_aiming_channel *channel, long w
   settings.m_animation_id = animation;
   settings.m_definition_index = overlay;
   settings.m_location = (e_animation_graph_location)location;
-  // match: 0x121790: the image ignores playback_flags (every caller passes 0; March sets the flags from it): +4 bytes otherwise
+  // match: 0x131668: the image ignores playback_flags (every caller passes 0; March sets the flags from it): +4 bytes otherwise
   settings.m_playback_flags.set_unsafe(0);
   bool setup = false;
   if (m_graph_tag_index != -1)
@@ -2087,7 +2087,7 @@ static __forceinline bool animation_manager_setup_object_overlay(const c_animati
  }
  return result;
 }
-// @address 0x31e108 ?object_apply_function_overlay_node_orientations@@YAXJPBUrender_model_definition@@PAVc_animation_manager@@PBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
+// @address 0x333f30 ?object_apply_function_overlay_node_orientations@@YAXJPBUrender_model_definition@@PAVc_animation_manager@@PBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
 void object_apply_function_overlay_node_orientations(long object_index, const render_model_definition *render_model,
     c_animation_manager *manager, const c_static_flags<255> *node_mask, long node_count, real_orientation *orientations)
 {
@@ -2115,7 +2115,7 @@ void object_apply_function_overlay_node_orientations(long object_index, const re
 }
 
 
-// @address 0xdf7d8 ?update_animation_channel@c_animation_manager@@QBA_NPAVc_animation_channel@@P6AXPBUs_animation_event_data@@J@ZJ@Z
+// @address 0xef630 ?update_animation_channel@c_animation_manager@@QBA_NPAVc_animation_channel@@P6AXPBUs_animation_event_data@@J@ZJ@Z
 bool c_animation_manager::update_animation_channel(
     c_animation_channel *channel, void (*event_callback)(const s_animation_event_data *, long), long event_data) const
 {
@@ -2128,7 +2128,7 @@ bool c_animation_manager::update_animation_channel(
 struct real_matrix4x3;
 
 
-// @address 0x3482c0 animation_manager_apply_vehicle_ik
+// @address 0x35e198 animation_manager_apply_vehicle_ik
 extern "C" void animation_manager_apply_vehicle_ik(long object_index, long marker_name, long ik_index, real_matrix4x3 *matrix)
 {
  object_datum *object = ((object_header_datum *)object_header_data->data)[datum_index_to_absolute_index(object_index)].datum;
@@ -2156,7 +2156,7 @@ static __forceinline bool animation_manager_locomotion_state(long state)
  return state == 21 || state == 22 || state == 23 || state == 24;
 }
 
-// @address 0xe9298 animation_manager_update_analog_blending
+// @address 0xf90f0 animation_manager_update_analog_blending
 extern "C" bool animation_manager_update_analog_blending(
     c_animation_manager *manager, long object_index, const real_vector3d *velocity, float blend_ratio, bool limited)
 {

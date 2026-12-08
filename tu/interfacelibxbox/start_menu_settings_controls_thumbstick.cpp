@@ -13,7 +13,7 @@
 #include "interface/c_gui_widget.h"
 
 
-// @address 0x4b9e50 ?post_initialize@c_start_menu_settings_controls_thumbstick@@UAAXXZ
+// @address 0x4d1bf8 ?post_initialize@c_start_menu_settings_controls_thumbstick@@UAAXXZ
 void c_start_menu_settings_controls_thumbstick::post_initialize()
 {
     e_controller_index controller = get_any_responding_controller();
@@ -27,7 +27,7 @@ void c_start_menu_settings_controls_thumbstick::post_initialize()
     c_gui_screen_widget::post_initialize();
 }
 
-// @address 0x4b9ed0 ?handle_controller_input_message@c_start_menu_settings_controls_thumbstick@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d1c78 ?handle_controller_input_message@c_start_menu_settings_controls_thumbstick@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_settings_controls_thumbstick::handle_controller_input_message(const c_controller_input_message *message)
 {
     c_gui_screen_widget *screen = this;

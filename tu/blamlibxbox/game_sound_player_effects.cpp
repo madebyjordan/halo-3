@@ -27,12 +27,12 @@
 
 
 #include "objects/damage_effect_definitions.h"
-// @address 0x11df868 g_player_effects_globals
+// @address 0x1202068 g_player_effects_globals
 extern "C" {
 __declspec(thread) s_player_effects_globals *g_player_effects_globals;
 }
 
-// @address 0x23e2f8 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_effects_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x24eea8 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_effects_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<1,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -57,7 +57,7 @@ void game_sound_player_effects_initialize(void)
 }
 
 // The March release map folds this empty game-system callback into the shared blr at 0x5bec98.
-// @address 0x5bec98 ?game_sound_player_effects_dispose@@YAXXZ
+// @address 0x233de8 ?game_sound_player_effects_dispose@@YAXXZ
 void game_sound_player_effects_dispose(void)
 {
 }
@@ -67,7 +67,7 @@ void game_sound_player_effects_initialize_for_new_map(void)
     memset(g_player_effects_globals, 0, sizeof(s_player_effects_globals));
 }
 
-// @address 0x5bec98 ?game_sound_player_effects_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?game_sound_player_effects_dispose_from_old_map@@YAXXZ
 void game_sound_player_effects_dispose_from_old_map(void)
 {
 }
@@ -81,7 +81,7 @@ void *t_restricted_allocation_manager<1,
 }
 
 // Clears the thread's slot 0x120, then restricted_region_free_member(1) with the object's word 4.
-// @address 0x23e3b0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_effects_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x24ef60 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_player_effects_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<1,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -101,7 +101,7 @@ static __forceinline void game_sound_player_effects_set_scale(int index, float s
     datum->manual_volume = scale;
 }
 
-// @address 0x1281d0 ?game_sound_player_effects_update@@YAXM@Z
+// @address 0x138140 ?game_sound_player_effects_update@@YAXM@Z
 void game_sound_player_effects_update(float elapsed)
 {
     float scale;

@@ -1,13 +1,13 @@
 // hkdynamics/hkPrismaticConstraintData.obj: from the records 0x64d800 0x64d818 0x64d8c8 0x64d8d8 0x64d8f0 0x64d8f8 0x64d9a8 0x64db18 0x64dbb8 0x64dc00 0x64dc20 0x64dc30 0x64dd80 0x64dfa0
 // @flags /TP /O2
 #include "phys/phys_base.h"
-// @address 0x64d800 ?destroy_loaded_prismatic_data@@YAXPAX@Z
-// @address 0x64d818 ?set_hinge_motor@phys_prismatic_data@@QAAXPAVphys_motor@@@Z
-// @address 0x64d8c8 ?get_constraint_info@phys_prismatic_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
-// @address 0x64d8d8 ?get_runtime_info@phys_prismatic_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
-// @address 0x64d8f0 ?get_type_id@phys_prismatic_data@@UBAHXZ
-// @address 0x64dc00 ?fixup_loaded_prismatic_data@@YAXPAX@Z
-// @address 0x64dc20 ?get_prismatic_data_vtable@@YAPBXXZ
+// @address 0x663a00 ?destroy_loaded_prismatic_data@@YAXPAX@Z
+// @address 0x663a18 ?set_hinge_motor@phys_prismatic_data@@QAAXPAVphys_motor@@@Z
+// @address 0x663ac8 ?get_constraint_info@phys_prismatic_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
+// @address 0x663ad8 ?get_runtime_info@phys_prismatic_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
+// @address 0x663af0 ?get_type_id@phys_prismatic_data@@UBAHXZ
+// @address 0x664328 ?fixup_loaded_prismatic_data@@YAXPAX@Z
+// @address 0x664348 ?get_prismatic_data_vtable@@YAPBXXZ
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include <math.h>
@@ -41,7 +41,7 @@ static __forceinline void remove_motor_ref(phys_ref_object *object)
 }
 }
 
-// @address 0x64dc30 ??0phys_prismatic_data@@QAA@XZ
+// @address 0x663e30 ??0phys_prismatic_data@@QAA@XZ
 phys_prismatic_data::phys_prismatic_data()
 {
     m_data_atoms.m_transform_atom.m_transform_a.set_to_identity();
@@ -102,14 +102,14 @@ int phys_prismatic_data::get_type_id() const
     return 6;
 }
 
-// @address 0x64d8f8 ??1phys_prismatic_data@@UAA@XZ
+// @address 0x663af8 ??1phys_prismatic_data@@UAA@XZ
 phys_prismatic_data::~phys_prismatic_data()
 {
     if (m_data_atoms.m_schema_motor.m_schema_motor) {
         remove_motor_ref(m_data_atoms.m_schema_motor.m_schema_motor);
     }
 }
-// match: 0x242920: Direct reciprocal square root preserves the shared constant anchor.
+// match: 0x2534d0: Direct reciprocal square root preserves the shared constant anchor.
 static __forceinline void phys_prismatic_data_normalize3(phys_vec4 &v)
 {
     __vector4 temp = __vmsum3fp(v.m_simd_quad, v.m_simd_quad);
@@ -119,7 +119,7 @@ static __forceinline void phys_prismatic_data_normalize3(phys_vec4 &v)
     v.m_simd_quad = __vmulfp(v.m_simd_quad, scale);
 }
 
-// @address 0x64d9a8 ?set_in_body_space@phys_prismatic_data@@QAAXABVphys_vec4@@00000@Z
+// @address 0x663ba8 ?set_in_body_space@phys_prismatic_data@@QAAXABVphys_vec4@@00000@Z
 void phys_prismatic_data::set_in_body_space(const phys_vec4 &joint_pivot_a, const phys_vec4 &joint_pivot_b, const phys_vec4 &axis_a,
     const phys_vec4 &axis_b, const phys_vec4 &axis_a_perp, const phys_vec4 &axis_b_perp)
 {
@@ -134,7 +134,7 @@ void phys_prismatic_data::set_in_body_space(const phys_vec4 &joint_pivot_a, cons
     base_b[1] = axis_b_perp; phys_prismatic_data_normalize3(base_b[1]);
     base_b[2].set_cross(base_b[0], base_b[1]);
 }
-// @address 0x64db18 ?is_valid_aabb@phys_prismatic_data@@UBA?AVphys_bool@@XZ
+// @address 0x663d18 ?is_valid_aabb@phys_prismatic_data@@UBA?AVphys_bool@@XZ
 phys_bool phys_prismatic_data::is_valid_aabb() const
 {
     return phys_bool(
@@ -142,7 +142,7 @@ phys_bool phys_prismatic_data::is_valid_aabb() const
         m_data_atoms.m_transform_atom.m_transform_b.get_rotation().is_orthonormal(0.001f) &&
         m_data_atoms.m_lin_limit.m_min_limit <= m_data_atoms.m_lin_limit.m_max_limit);
 }
-// @address 0x64dbb8 ?set_motor_active@phys_prismatic_data@@QAAXPAVphys_constraint@@Vphys_bool@@@Z
+// @address 0x663db8 ?set_motor_active@phys_prismatic_data@@QAAXPAVphys_constraint@@Vphys_bool@@@Z
 void phys_prismatic_data::set_motor_active(phys_constraint *instance, phys_bool to_be_enabled)
 {
     m_data_atoms.m_schema_motor.m_limit_enabled = to_be_enabled;
@@ -155,7 +155,7 @@ void phys_prismatic_data::set_motor_active(phys_constraint *instance, phys_bool 
         runtime->m_solver_results[PRISMATIC_RESULT_FRICTION].m_internal_solver_data = 0.0f;
     }
 }
-// @address 0x64dfa0 ??_Gphys_prismatic_data@@UAAPAXI@Z
+// @address 0x6641a0 ??_Gphys_prismatic_data@@UAAPAXI@Z
 namespace {
 __forceinline void prismatic_perp_vec(const phys_vec4 &direction, phys_vec4 &perpendicular)
 {
@@ -194,7 +194,7 @@ __forceinline void prismatic_inv_rotate_points(const phys_rotation &rotation, co
     } while (--i >= 0);
 }
 }
-// @address 0x64dd80 ?set_in_world_space@phys_prismatic_data@@QAAXABVphys_transform@@0ABVphys_vec4@@1@Z
+// @address 0x663f80 ?set_in_world_space@phys_prismatic_data@@QAAXABVphys_transform@@0ABVphys_vec4@@1@Z
 void phys_prismatic_data::set_in_world_space(
     const phys_transform &body_a_transform, const phys_transform &body_b_transform, const phys_vec4 &pivot, const phys_vec4 &axis)
 {

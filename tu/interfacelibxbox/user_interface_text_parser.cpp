@@ -1,12 +1,12 @@
 // interfacelibxbox/user_interface_text_parser.obj: from the records 0x4872e0 0x487390 0x487450 0x4874c0 0x4874d8
 // @flags /TP /O2 /Oc
-// @address 0x4872e0 ?user_interface_text_parser_unregister@@YAXPAVc_game_tag_parser@@J@Z
+// @address 0x49e5b0 ?user_interface_text_parser_unregister@@YAXPAVc_game_tag_parser@@J@Z
 #include <string.h>
 #include "interface/user_interface_text_parser.h"
 
-// @address 0x57fbe8 ?parse_text@?$c_xml_parser@_W@@QAA_NPB_WPA_WJ@Z
-// @address 0x57fe90 ?parse_non_tag@?$c_xml_parser@_W@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x57ff78 ??_G?$c_xml_parser@_W@@UAAPAXI@Z
+// @address 0x595cd8 ?parse_text@?$c_xml_parser@_W@@QAA_NPB_WPA_WJ@Z
+// @address 0x595f80 ?parse_non_tag@?$c_xml_parser@_W@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x596068 ??_G?$c_xml_parser@_W@@UAAPAXI@Z
 #include "interface/game_tag_parser.h"
 
 class c_user_interface_text_parser_flags
@@ -62,13 +62,13 @@ void user_interface_text_parser_unregister(c_game_tag_parser *parser, long id)
         g_parse_manager.unregister_parser(parser, id);
 }
 
-// @address 0x487390 ?user_interface_text_parse_xml@@YA_NPB_WPA_WJPA_NJ@Z
+// @address 0x49e660 ?user_interface_text_parse_xml@@YA_NPB_WPA_WJPA_NJ@Z
 bool user_interface_text_parse_xml(const wchar_t *text, wchar_t *output, long capacity, bool *overflowed, long id)
 {
     return g_parse_manager.parse_xml_text(text, output, capacity, overflowed, id);
 }
 
-// @address 0x487450 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x49e720 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
 bool c_magic_string_game_tag_parser::parse_tag(const wchar_t *text, long *parsed, wchar_t *output, long capacity, long *written)
 {
     bool result = false;
@@ -83,13 +83,13 @@ bool c_magic_string_game_tag_parser::parse_tag(const wchar_t *text, long *parsed
     return result;
 }
 
-// @address 0x4874c0 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
+// @address 0x49e790 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
 bool c_magic_string_game_tag_parser::get_magic_string(wchar_t *output, long capacity)
 {
     return m_game_data_function(m_context, output, capacity);
 }
 
-// @address 0x4874d8 ?register_parser@c_user_interface_text_parse_manager@@QAAXPAVc_game_tag_parser@@J@Z
+// @address 0x49e7a8 ?register_parser@c_user_interface_text_parse_manager@@QAAXPAVc_game_tag_parser@@J@Z
 void c_user_interface_text_parse_manager::register_parser(c_game_tag_parser *parser, long id)
 {
     if ((unsigned long)g_parse_manager.m_count < 256)

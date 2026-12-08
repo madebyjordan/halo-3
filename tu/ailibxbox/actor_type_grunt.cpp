@@ -7,10 +7,10 @@
 #include "ai/ai_point3d.h"
 #include "ai/joint_behavior.h"
 #include "ai/joint_behavior_types.h"
-// @address 0x5755f8 ?behavior_scared_by_leader_deactivate@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
-// @address 0x575770 ?behavior_scared_by_leader_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
-// @address 0x575878 ?behavior_scared_by_leader_select_actors@@YAFJJPAVc_behavior_state@@@Z
-// @address 0x5758e8 ?behavior_scared_by_leader_flush_actor@@YAXJPAVc_behavior_state@@J@Z
+// @address 0x58f3c0 ?behavior_scared_by_leader_deactivate@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x58f538 ?behavior_scared_by_leader_control@@YAXJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x58f640 ?behavior_scared_by_leader_select_actors@@YAFJJPAVc_behavior_state@@@Z
+// @address 0x58f6b0 ?behavior_scared_by_leader_flush_actor@@YAXJPAVc_behavior_state@@J@Z
 
 /* Clears both leader references when either refers to the flushed actor. */
 #include "memory/tls_slot_aliases.h"
@@ -121,7 +121,7 @@ short behavior_scared_by_leader_select_actors(long actor_index, long joint_index
     return invited_count;
 }
 
-// @address 0x575650 ?behavior_scared_by_leader_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
+// @address 0x58f418 ?behavior_scared_by_leader_perform@@YA_NJPAVc_behavior_state@@PAUjoint_state_datum@@@Z
 bool behavior_scared_by_leader_perform(long actor_index, c_behavior_state *behavior_state, joint_state_datum *joint_state)
 {
     c_joint_behavior_data *joint_data = (c_joint_behavior_data *)behavior_state;
@@ -161,7 +161,7 @@ bool behavior_scared_by_leader_perform(long actor_index, c_behavior_state *behav
     return result;
 }
 
-// @address 0x575428 ?behavior_scared_by_leader_activate@@YAJJPAVc_behavior_state@@@Z
+// @address 0x58f1f0 ?behavior_scared_by_leader_activate@@YAJJPAVc_behavior_state@@@Z
 long behavior_scared_by_leader_activate(long actor_index, c_behavior_state *behavior_state)
 {
     long result = -1;
@@ -190,7 +190,7 @@ long behavior_scared_by_leader_activate(long actor_index, c_behavior_state *beha
                     joint_state_datum *joint = datum_get<joint_state_datum>(tls_joint_state_data(), result);
                     joint->scared_actor_index = actor_index;
                     joint->leader_actor_index = nearest_index;
-                    // match: 0x575428: reading the game time slot directly here (not through tls_game_time_globals()) keeps the
+                    // match: 0x58f1f0: reading the game time slot directly here (not through tls_game_time_globals()) keeps the
                     // distance3d fmuls/fmadds operand tie in the loop above (one more inline expansion shifts c2's rank keys)
                     clump->last_scared_time = TLS_GAME_TIME_GLOBALS->time;
                 }
@@ -215,13 +215,13 @@ long behavior_scared_by_leader_activate(long actor_index, c_behavior_state *beha
     return result;
 }
 
-// @address 0x42d298 ?behavior_scared_by_leader_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x1c3400 ?behavior_scared_by_leader_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_scared_by_leader_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 0;
 }
 
-// @address 0x7c5c90 ?scared_by_leader_behavior@@3VJoint_primitive_behavior@@A
+// @address 0x7e66f0 ?scared_by_leader_behavior@@3VJoint_primitive_behavior@@A
 Joint_primitive_behavior scared_by_leader_behavior = Joint_primitive_behavior(193, 0x3ff00402,
     behavior_scared_by_leader_get_desire, behavior_scared_by_leader_next, behavior_scared_by_leader_activate,
     behavior_scared_by_leader_deactivate, -1, behavior_scared_by_leader_perform,

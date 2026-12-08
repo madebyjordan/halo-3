@@ -2,7 +2,7 @@
 // @flags /TP /O2 /Oc
 #include "render/render_camera_types.h"
 #include "objects/object_reference_types.h"
-// @address 0x153fb8 ?render_visibility_build_projection@@YAXPBUrender_camera@@PBUrender_projection@@Us_cluster_reference@@PAUvisibility_projection@@@Z
+// @address 0x164028 ?render_visibility_build_projection@@YAXPBUrender_camera@@PBUrender_projection@@Us_cluster_reference@@PAUvisibility_projection@@@Z
 #include <xtl.h>
 #include "math/matrix_math.h"
 #include "visibility/visibility_projections_and_volumes.h"

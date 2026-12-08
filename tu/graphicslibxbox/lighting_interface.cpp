@@ -20,7 +20,7 @@
 #include "visibility/visibility_collection.h"
 
 extern "C" {
-// @address 0x8c483c g_lighting_debug_mode
+// @address 0x8e6898 g_lighting_debug_mode
 long g_lighting_debug_mode;
 }
 
@@ -31,7 +31,7 @@ struct s_debug_sh_probe
     float blue[36];
 };
 
-// @address 0x730e88 g_lighting_debug_sh_probes
+// @address 0x750e88 g_lighting_debug_sh_probes
 static s_debug_sh_probe g_lighting_debug_sh_probes[5] = {
     {
         {
@@ -110,7 +110,7 @@ static s_debug_sh_probe g_lighting_debug_sh_probes[5] = {
 
 #include "visibility/visible_items_types.h"
 
-// @address 0x1799d0 ?calculate_and_set_ravi_constants@c_lighting_interface@@SAXPBM00M@Z
+// @address 0x189a48 ?calculate_and_set_ravi_constants@c_lighting_interface@@SAXPBM00M@Z
 void c_lighting_interface::calculate_and_set_ravi_constants(const float *red,const float *green,const float *blue,float scale) {
  if (g_lighting_debug_mode == _lighting_debug_disabled) {
   float local_red[9];
@@ -205,9 +205,9 @@ void c_lighting_interface::calculate_and_set_ravi_constants(const float *red,con
  }
 }
 
-// @address 0x119aff4 ?sqrt_pi@?1??calculate_and_set_ravi_constants_internal@c_lighting_interface@@CAXPBM00M@Z@4MA
-// @address 0x119aff8 ?$S1@?1??calculate_and_set_ravi_constants_internal@c_lighting_interface@@CAXPBM00M@Z@4IA
-// @address 0x179f40 ?calculate_and_set_ravi_constants_internal@c_lighting_interface@@CAXPBM00M@Z
+// @address 0x11bd78c ?sqrt_pi@?1??calculate_and_set_ravi_constants_internal@c_lighting_interface@@CAXPBM00M@Z@4MA
+// @address 0x11bd790 ?$S1@?1??calculate_and_set_ravi_constants_internal@c_lighting_interface@@CAXPBM00M@Z@4IA
+// @address 0x189fb8 ?calculate_and_set_ravi_constants_internal@c_lighting_interface@@CAXPBM00M@Z
 void c_lighting_interface::calculate_and_set_ravi_constants_internal(const float *red,const float *green,const float *blue,float scale) {
  float root3=sqrt(3.0);
  static float sqrt_pi = sqrt(k_pi);
@@ -233,7 +233,7 @@ void c_lighting_interface::calculate_and_set_ravi_constants_internal(const float
  c_rasterizer::get_device()->SetVertexShaderConstantF(240, (const float *)constants, 10);
 }
 
-// @address 0x17a270 ?set_object_dominant_light_direction_and_intensity@c_lighting_interface@@SAXPBTreal_vector3d@@PBTreal_rgb_color@@@Z
+// @address 0x18a2e8 ?set_object_dominant_light_direction_and_intensity@c_lighting_interface@@SAXPBTreal_vector3d@@PBTreal_rgb_color@@@Z
 void c_lighting_interface::set_object_dominant_light_direction_and_intensity(const real_vector3d *direction,const real_rgb_color *intensity) {
  real_vector4d constant;
  constant.x=direction->i; constant.y=direction->j; constant.z=direction->k; constant.w=1.0f;
@@ -242,7 +242,7 @@ void c_lighting_interface::set_object_dominant_light_direction_and_intensity(con
  c_rasterizer::get_device()->SetPixelShaderConstantF(13,(const float *)&constant,1);
 }
 
-// @address 0x45c340 lighting_interface_get_visible_sky_lighting
+// @address 0x4731c0 lighting_interface_get_visible_sky_lighting
 extern "C" unsigned char lighting_interface_get_visible_sky_lighting(long *dst0, long *dst1, long *dst2, real_vector3d *dir, real_rgb_color *intensity)
 {
     bool result = false;
@@ -279,7 +279,7 @@ static __forceinline const real_vector3d *lighting_interface_get_default_directi
 {
     return global_down3d;
 }
-// @address 0x45c1f0 ?setup_default_lighting@c_lighting_interface@@SAXXZ
+// @address 0x473070 ?setup_default_lighting@c_lighting_interface@@SAXXZ
 void c_lighting_interface::setup_default_lighting()
 {
     real_vector3d light_direction;

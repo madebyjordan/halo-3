@@ -70,18 +70,18 @@
 #include "scenario/scenario.h"
 #include "scenario/scenario_tag.h"
 // @flags /TP /O2
-// @address 0x2e1bd8 ?team_is_enemy@c_game_engine@@UBA_NW4e_game_team@@0@Z
-// @address 0x2e1d18 ?score_header_string@c_game_engine@@UBAXPAV?$c_static_wchar_string@$0BAA@@@@Z
-// @address 0x2e1a38 ?assemble_baseline_traits_for_player@c_game_engine@@UBAXJPAVc_player_traits@@@Z
-// @address 0x2e1a70 ?get_player_team_designator@c_game_engine@@UBA?AW4e_multiplayer_team_designator@@J@Z
-// @address 0x278110 ?game_engine_team_index_to_team_designator@@YA?AW4e_multiplayer_team_designator@@W4e_game_team@@@Z
-// @address 0x2e1de8 ?get_message_chud_reference@c_game_engine@@UBAJXZ
-// @address 0x2e29a8 ?build_global_baseline@c_game_engine@@UBAXPAUs_game_engine_state_data@@@Z
-// @address 0x2e5cf0 ?get_player_state_index@c_game_engine@@UBAJJPA_N@Z
-// @address 0x2e0f20 ?get_score_to_win_round@c_game_engine@@UBAJXZ
-// @address 0x2e1c60 game_engine_handle_player_killed
-// @address 0x2e2f50 game_engine_update_respawn_growth
-// @address 0x2e3038 game_engine_grant_kill_achievements
+// @address 0x2f7520 ?team_is_enemy@c_game_engine@@UBA_NW4e_game_team@@0@Z
+// @address 0x2f7660 ?score_header_string@c_game_engine@@UBAXPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x2f7370 ?assemble_baseline_traits_for_player@c_game_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x2f73a8 ?get_player_team_designator@c_game_engine@@UBA?AW4e_multiplayer_team_designator@@J@Z
+// @address 0x289538 ?game_engine_team_index_to_team_designator@@YA?AW4e_multiplayer_team_designator@@W4e_game_team@@@Z
+// @address 0x2f7730 ?get_message_chud_reference@c_game_engine@@UBAJXZ
+// @address 0x2f82f0 ?build_global_baseline@c_game_engine@@UBAXPAUs_game_engine_state_data@@@Z
+// @address 0x282870 ?get_player_state_index@c_game_engine@@UBAJJPA_N@Z
+// @address 0x2f6870 ?get_score_to_win_round@c_game_engine@@UBAJXZ
+// @address 0x2f75a8 game_engine_handle_player_killed
+// @address 0x2f8898 game_engine_update_respawn_growth
+// @address 0x2f8980 game_engine_grant_kill_achievements
 
 enum e_director_perspective;
 
@@ -212,7 +212,7 @@ static __forceinline c_game_statborg *default_game_engine_get_statborg()
 }
 }
 
-// @address 0x2e0f78 ?recompute_team_score@c_game_engine@@UBAXW4e_game_team@@JW4e_team_scoring_method@@@Z
+// @address 0x2f68c8 ?recompute_team_score@c_game_engine@@UBAXW4e_game_team@@JW4e_team_scoring_method@@@Z
 void c_game_engine::recompute_team_score(e_game_team team, long score_delta, e_team_scoring_method scoring_method) const
 {
     c_game_statborg *statborg = default_game_engine_get_statborg();
@@ -247,7 +247,7 @@ void c_game_engine::recompute_team_score(e_game_team team, long score_delta, e_t
     }
 }
 
-// @address 0x2e11d0 ?player_activated@c_game_engine@@UBAXJ@Z
+// @address 0x2f6b08 ?player_activated@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_activated(long player_index) const
 {
     emit_game_start_event(player_index);
@@ -295,7 +295,7 @@ static __forceinline long default_game_seconds_integer_to_ticks(long seconds)
 }
 }
 
-// @address 0x2e1300 ?build_player_nav_point@c_game_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
+// @address 0x2f6c38 ?build_player_nav_point@c_game_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
 bool c_game_engine::build_player_nav_point(long user_index, long player_index, long target_player_index, bool target,
     s_chud_navpoint *navpoint) const
 {
@@ -361,7 +361,7 @@ nav_point_complete:
     return result;
 }
 
-// @address 0x2e16a8 ?should_draw_nav_point@c_game_engine@@UBA_NJJ@Z
+// @address 0x2f6fe0 ?should_draw_nav_point@c_game_engine@@UBA_NJJ@Z
 bool c_game_engine::should_draw_nav_point(long user_index, long player_index) const
 {
     long viewing_player_index = player_index_from_user_index_render(user_index);
@@ -390,7 +390,7 @@ e_multiplayer_team_designator c_game_engine::get_player_team_designator(long pla
     return game_engine_team_index_to_team_designator((e_game_team)player->configuration.host.team_index);
 }
 
-// @address 0x2e1a98 ?get_defending_team_index@c_game_engine@@UBA?AW4e_game_team@@XZ
+// @address 0x2f73d0 ?get_defending_team_index@c_game_engine@@UBA?AW4e_game_team@@XZ
 e_game_team c_game_engine::get_defending_team_index() const
 {
     long team_count = 0;
@@ -430,7 +430,7 @@ bool c_game_engine::team_is_enemy(e_game_team team, e_game_team other_team) cons
     return enemy;
 }
 
-// @address 0x2e1c00 ?allow_weapon_pickup@c_game_engine@@UBA_NJJ@Z
+// @address 0x2f7548 ?allow_weapon_pickup@c_game_engine@@UBA_NJJ@Z
 bool c_game_engine::allow_weapon_pickup(long player_index, long object_index) const
 {
     bool result = game_engine_in_round();
@@ -441,7 +441,7 @@ bool c_game_engine::allow_weapon_pickup(long player_index, long object_index) co
     return result;
 }
 
-// @address 0x2e1d18 ?score_header_string@c_game_engine@@UBAXPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x2f7660 ?score_header_string@c_game_engine@@UBAXPAV?$c_static_wchar_string@$0BAA@@@@Z
 void c_game_engine::score_header_string(c_static_wchar_string<256> *static_wchar_string) const
 {
     game_engine_get_universal_string(227, static_wchar_string);
@@ -474,7 +474,7 @@ static __forceinline unsigned char default_global_status()
 }
 }
 
-// @address 0x2e2a00 ?build_global_update@c_game_engine@@UBAXKPAKPAUs_game_engine_state_data@@@Z
+// @address 0x2f8348 ?build_global_update@c_game_engine@@UBAXKPAKPAUs_game_engine_state_data@@@Z
 void c_game_engine::build_global_update(unsigned long update_mask, unsigned long *actual_update_mask, s_game_engine_state_data *state_data) const
 {
     if (update_mask & 1) {
@@ -518,7 +518,7 @@ void c_game_engine::build_global_update(unsigned long update_mask, unsigned long
     }
 }
 
-// @address 0x2e2cb8 ?apply_global_update@c_game_engine@@UBA_NKPBUs_game_engine_state_data@@@Z
+// @address 0x2f8600 ?apply_global_update@c_game_engine@@UBA_NKPBUs_game_engine_state_data@@@Z
 bool c_game_engine::apply_global_update(unsigned long update_mask, const s_game_engine_state_data *state_data) const
 {
     bool result = true;
@@ -550,7 +550,7 @@ bool c_game_engine::apply_global_update(unsigned long update_mask, const s_game_
     return result;
 }
 
-// @address 0x2e2e28 ?player_killed_player_perform_respawn_on_kill_check@@YAXJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x2f8770 ?player_killed_player_perform_respawn_on_kill_check@@YAXJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 void player_killed_player_perform_respawn_on_kill_check(long killer_player_index,
     long victim_player_index, bool suicide, c_flags<e_game_engine_kill_flags, long, 24> kill_flags, long damage_reporting_type)
 {
@@ -592,7 +592,7 @@ static __forceinline long game_engine_default_seconds_to_ticks(float seconds)
 }
 }
 
-// @address 0x2e2f50 game_engine_update_respawn_growth
+// @address 0x2f8898 game_engine_update_respawn_growth
 extern "C" void game_engine_update_respawn_growth(long killer, long victim, bool betrayal, c_flags<e_game_engine_kill_flags, long,
     24> flags, long damage)
 {
@@ -608,7 +608,7 @@ extern "C" void game_engine_update_respawn_growth(long killer, long victim, bool
     }
 }
 
-// @address 0x2e3038 game_engine_grant_kill_achievements
+// @address 0x2f8980 game_engine_grant_kill_achievements
 extern "C" void game_engine_grant_kill_achievements(long killer, long object_index, long victim, bool betrayal, long flags, long damage)
 {
     if (killer == victim || betrayal || killer == -1)
@@ -699,7 +699,7 @@ extern "C" void game_engine_grant_kill_achievements(long killer, long object_ind
         game_results_try_and_grant_achievement(killer, 46);
 }
 
-// @address 0x2e1c60 game_engine_handle_player_killed
+// @address 0x2f75a8 game_engine_handle_player_killed
 extern "C" void game_engine_handle_player_killed(void *engine, long killer, long object_index, long victim, bool betrayal,
     c_flags<e_game_engine_kill_flags, long, 24> flags, long damage)
 {
@@ -725,7 +725,7 @@ static __forceinline real_vector3d *game_engine_default_copy_vector3d(const real
 }
 }
 
-// @address 0x2e1e50 ?build_player_baseline@c_game_engine@@UBAXFJPAX@Z
+// @address 0x2f7798 ?build_player_baseline@c_game_engine@@UBAXFJPAX@Z
 void c_game_engine::build_player_baseline(short player_index, long state_data_size, void *state_data) const
 {
     s_game_engine_player_state_data *baseline = (s_game_engine_player_state_data *)state_data;
@@ -745,13 +745,13 @@ void c_game_engine::build_player_baseline(short player_index, long state_data_si
     memset(baseline->l4c, 0, sizeof(baseline->l4c));
 }
 
-// @address 0x2e1120 ?get_score_string@c_game_engine@@UBAXJPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x2fd2d0 ?get_score_string@c_game_engine@@UBAXJPAV?$c_static_wchar_string@$0BAA@@@@Z
 void c_game_engine::get_score_string(long score, c_static_wchar_string<256> *string) const
 {
     string->print(L"%d", score);
 }
 
-// @address 0x2e1138 ?validate_team_designator_for_new_map@c_game_engine@@UBA_NW4e_multiplayer_team_designator@@@Z
+// @address 0x2f6a70 ?validate_team_designator_for_new_map@c_game_engine@@UBA_NW4e_multiplayer_team_designator@@@Z
 bool c_game_engine::validate_team_designator_for_new_map(e_multiplayer_team_designator designator) const
 {
     s_datum datum;
@@ -759,7 +759,7 @@ bool c_game_engine::validate_team_designator_for_new_map(e_multiplayer_team_desi
         || designator < datum.maximum_teams[get_type()];
 }
 
-// @address 0x2e1d20 ?leader_event_enabled@c_game_engine@@UBA_NXZ
+// @address 0x2f7668 ?leader_event_enabled@c_game_engine@@UBA_NXZ
 bool c_game_engine::leader_event_enabled() const
 {
     bool result = true;
@@ -812,7 +812,7 @@ static __forceinline s_game_globals *game_engine_default_player_update_get_globa
     return (s_game_globals *)global_game_globals;
 }
 
-// @address 0x2e1798 ?player_update@c_game_engine@@UBAXJ@Z
+// @address 0x2f70d0 ?player_update@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_update(long player_index) const
 {
     bool predicted = false;
@@ -875,7 +875,7 @@ static __forceinline s_game_engine_globals *game_engine_default_waypoint_globals
 }
 }
 
-// @address 0x2e1ef8 ?build_player_update@c_game_engine@@UBAXFPAKJPAX@Z
+// @address 0x2f7840 ?build_player_update@c_game_engine@@UBAXFPAKJPAX@Z
 void c_game_engine::build_player_update(short player_index, unsigned long *update_mask, long state_data_size, void *state_data) const
 {
     player_datum *player = (player_datum *)datum_try_and_get_absolute(tls_player_data(), player_index);
@@ -977,7 +977,7 @@ void c_game_engine::build_player_update(short player_index, unsigned long *updat
     }
     *update_mask = result_mask;
 }
-// @address 0x2e24f0 ?apply_player_update@c_game_engine@@UBA_NFKJPBX@Z
+// @address 0x2f7e38 ?apply_player_update@c_game_engine@@UBA_NFKJPBX@Z
 bool c_game_engine::apply_player_update(short player_index, unsigned long update_mask, long state_data_size, const void *state_data) const
 {
     const s_game_engine_player_update_data *update = (const s_game_engine_player_update_data *)state_data;
@@ -1069,281 +1069,281 @@ bool c_game_engine::apply_player_update(short player_index, unsigned long update
     return result;
 }
 
-// @address 0x42d298 ?get_type@c_game_engine@@UBAJXZ
+// @address 0x1c3400 ?get_type@c_game_engine@@UBAJXZ
 long c_game_engine::get_type() const
 {
     return _game_engine_type_none;
 }
 
-// @address 0x5bec98 ?get_hud_interface_state@c_game_engine@@UBAXJPAUgame_engine_interface_state@@@Z
+// @address 0x233de8 ?get_hud_interface_state@c_game_engine@@UBAXJPAUgame_engine_interface_state@@@Z
 void c_game_engine::get_hud_interface_state(long player_index, game_engine_interface_state *state) const
 {
 }
 
-// @address 0x42d380 ?initialize_for_new_map@c_game_engine@@UBA_NXZ
+// @address 0x55a910 ?initialize_for_new_map@c_game_engine@@UBA_NXZ
 bool c_game_engine::initialize_for_new_map() const
 {
     return true;
 }
 
-// @address 0x5bec98 ?dispose_from_old_map@c_game_engine@@UBAXXZ
+// @address 0x233de8 ?dispose_from_old_map@c_game_engine@@UBAXXZ
 void c_game_engine::dispose_from_old_map() const
 {
 }
 
-// @address 0x42d380 ?initialize_for_new_round@c_game_engine@@UBA_NXZ
+// @address 0x55a910 ?initialize_for_new_round@c_game_engine@@UBA_NXZ
 bool c_game_engine::initialize_for_new_round() const
 {
     return true;
 }
 
-// @address 0x5bec98 ?stats_reset_for_round_switch@c_game_engine@@UBAXXZ
+// @address 0x233de8 ?stats_reset_for_round_switch@c_game_engine@@UBAXXZ
 void c_game_engine::stats_reset_for_round_switch() const
 {
 }
 
-// @address 0x5bec98 ?player_added@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?player_added@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_added(long player_index) const
 {
 }
 
-// @address 0x5bec98 ?player_left@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?player_left@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_left(long player_index) const
 {
 }
 
-// @address 0x5bec98 ?player_rejoined@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?player_rejoined@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_rejoined(long player_index) const
 {
 }
 
-// @address 0x5bec98 ?player_changed_indices@c_game_engine@@UBAXJJ@Z
+// @address 0x233de8 ?player_changed_indices@c_game_engine@@UBAXJJ@Z
 void c_game_engine::player_changed_indices(long old_player_index, long new_player_index) const
 {
 }
 
-// @address 0x5bec98 ?player_changed_teams@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?player_changed_teams@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_changed_teams(long player_index) const
 {
 }
 
-// @address 0x5bec98 ?player_just_spawned@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?player_just_spawned@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_just_spawned(long player_index) const
 {
 }
 
-// @address 0x5bec98 ?game_ending@c_game_engine@@UBAXXZ
+// @address 0x233de8 ?game_ending@c_game_engine@@UBAXXZ
 void c_game_engine::game_ending() const
 {
 }
 
-// @address 0x5bec98 ?game_starting@c_game_engine@@UBAXXZ
+// @address 0x233de8 ?game_starting@c_game_engine@@UBAXXZ
 void c_game_engine::game_starting() const
 {
 }
 
-// @address 0x5bec98 ?render@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?render@c_game_engine@@UBAXJ@Z
 void c_game_engine::render(long user_index) const
 {
 }
 
-// @address 0x5bec98 ?render_debug@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?render_debug@c_game_engine@@UBAXJ@Z
 void c_game_engine::render_debug(long user_index) const
 {
 }
 
-// @address 0x5bec98 ?update@c_game_engine@@UBAXXZ
+// @address 0x233de8 ?update@c_game_engine@@UBAXXZ
 void c_game_engine::update() const
 {
 }
 
-// @address 0x5bec98 ?apply_game_engine_traits_for_player@c_game_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x233de8 ?apply_game_engine_traits_for_player@c_game_engine@@UBAXJPAVc_player_traits@@@Z
 void c_game_engine::apply_game_engine_traits_for_player(long player_index, c_player_traits *traits) const
 {
     ASSERT(traits != NULL);
 }
 
-// @address 0x5e15a8 ?assemble_spawn_influencers_for_player@c_game_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
+// @address 0x5f76e8 ?assemble_spawn_influencers_for_player@c_game_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
 void c_game_engine::assemble_spawn_influencers_for_player(long player_index, s_netgame_goal_influencer *influencers, long *influencer_count) const
 {
     *influencer_count = 0;
 }
 
-// @address 0x42d298 ?compare_players@c_game_engine@@UBAJJJ@Z
+// @address 0x1c3400 ?compare_players@c_game_engine@@UBAJJJ@Z
 long c_game_engine::compare_players(long player_index, long other_player_index) const
 {
     return 0;
 }
 
-// @address 0x42d298 ?compare_teams@c_game_engine@@UBAJW4e_game_team@@0@Z
+// @address 0x1c3400 ?compare_teams@c_game_engine@@UBAJW4e_game_team@@0@Z
 long c_game_engine::compare_teams(e_game_team team, e_game_team other_team) const
 {
     return 0;
 }
 
-// @address 0x42d298 ?should_auto_pickup_weapon@c_game_engine@@UBA_NJJ@Z
+// @address 0x1c3400 ?should_auto_pickup_weapon@c_game_engine@@UBA_NJJ@Z
 bool c_game_engine::should_auto_pickup_weapon(long player_index, long object_index) const
 {
     return false;
 }
 
-// @address 0x5bec98 ?player_nearby_multiplayer_weapon@c_game_engine@@UBAXJJ@Z
+// @address 0x233de8 ?player_nearby_multiplayer_weapon@c_game_engine@@UBAXJJ@Z
 void c_game_engine::player_nearby_multiplayer_weapon(long player_index, long object_index) const
 {
 }
 
-// @address 0x1c1258 ?object_get_emblem_player@c_game_engine@@UBAJJ@Z
+// @address 0x1d10f0 ?object_get_emblem_player@c_game_engine@@UBAJJ@Z
 long c_game_engine::object_get_emblem_player(long object_index) const
 {
     return NONE;
 }
 
-// @address 0x42cc30 ?compute_object_function@c_game_engine@@UBAMJJ@Z
+// @address 0x2f7510 ?compute_object_function@c_game_engine@@UBAMJJ@Z
 float c_game_engine::compute_object_function(long object_index, long function_name) const
 {
     return 0.0f;
 }
 
-// @address 0x5bec98 ?multiplayer_weapon_register@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?multiplayer_weapon_register@c_game_engine@@UBAXJ@Z
 void c_game_engine::multiplayer_weapon_register(long object_index) const
 {
 }
 
-// @address 0x5bec98 ?multiplayer_weapon_deregister@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?multiplayer_weapon_deregister@c_game_engine@@UBAXJ@Z
 void c_game_engine::multiplayer_weapon_deregister(long object_index) const
 {
 }
 
-// @address 0x5bec98 ?multiplayer_weapon_picked_up@c_game_engine@@UBAXJJ@Z
+// @address 0x233de8 ?multiplayer_weapon_picked_up@c_game_engine@@UBAXJJ@Z
 void c_game_engine::multiplayer_weapon_picked_up(long object_index, long player_index) const
 {
 }
 
-// @address 0x5bec98 ?multiplayer_weapon_dropped@c_game_engine@@UBAXJJ@Z
+// @address 0x233de8 ?multiplayer_weapon_dropped@c_game_engine@@UBAXJJ@Z
 void c_game_engine::multiplayer_weapon_dropped(long object_index, long player_index) const
 {
 }
 
-// @address 0x5bec98 ?handle_deleted_object@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?handle_deleted_object@c_game_engine@@UBAXJ@Z
 void c_game_engine::handle_deleted_object(long object_index) const
 {
 }
 
-// @address 0x19a838 ?get_time_left_in_ticks@c_game_engine@@UBAJJ_N0@Z
+// @address 0x1aa8b0 ?get_time_left_in_ticks@c_game_engine@@UBAJJ_N0@Z
 long c_game_engine::get_time_left_in_ticks(long user_index, bool a, bool b) const
 {
     return user_index;
 }
 
-// @address 0x42d380 ?is_multiplayer_object_type_allowed@c_game_engine@@UBA_NJ@Z
+// @address 0x55a910 ?is_multiplayer_object_type_allowed@c_game_engine@@UBA_NJ@Z
 bool c_game_engine::is_multiplayer_object_type_allowed(long type) const
 {
     return true;
 }
 
-// @address 0x5bec98 ?player_damaged_player@c_game_engine@@UBAXJJJ_N@Z
+// @address 0x233de8 ?player_damaged_player@c_game_engine@@UBAXJJJ_N@Z
 void c_game_engine::player_damaged_player(long player_index, long damage_index, long damaged_player_index, bool dead) const
 {
 }
 
-// @address 0x5bec98 ?player_assisted_with_kill@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?player_assisted_with_kill@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_assisted_with_kill(long player_index) const
 {
 }
 
-// @address 0x1c1258 ?player_killed_player_get_kill_message@c_game_engine@@UBAJJJ_N@Z
+// @address 0x1d10f0 ?player_killed_player_get_kill_message@c_game_engine@@UBAJJJ_N@Z
 long c_game_engine::player_killed_player_get_kill_message(long killer, long victim, bool betrayal) const
 {
     return NONE;
 }
 
-// @address 0x42d298 ?test_flag@c_game_engine@@UBA_NJ@Z
+// @address 0x1c3400 ?test_flag@c_game_engine@@UBA_NJ@Z
 bool c_game_engine::test_flag(long flag) const
 {
     return false;
 }
 
-// @address 0x5bec98 ?adjust_object_gravity@c_game_engine@@UBAXJPATreal_vector3d@@@Z
+// @address 0x233de8 ?adjust_object_gravity@c_game_engine@@UBAXJPATreal_vector3d@@@Z
 void c_game_engine::adjust_object_gravity(long object_index, real_vector3d *gravity) const
 {
 }
 
-// @address 0x5bec98 ?prepare_for_new_state@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?prepare_for_new_state@c_game_engine@@UBAXJ@Z
 void c_game_engine::prepare_for_new_state(long state) const
 {
 }
 
-// @address 0x42d298 ?should_end_round@c_game_engine@@UBA_NPAJ@Z
+// @address 0x1c3400 ?should_end_round@c_game_engine@@UBA_NPAJ@Z
 bool c_game_engine::should_end_round(long *reason) const
 {
     return false;
 }
 
-// @address 0x42d298 ?should_purge_multiplayer_item@c_game_engine@@UBA_NJ@Z
+// @address 0x1c3400 ?should_purge_multiplayer_item@c_game_engine@@UBA_NJ@Z
 bool c_game_engine::should_purge_multiplayer_item(long object_index) const
 {
     return false;
 }
 
-// @address 0x5bec98 ?player_hump@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?player_hump@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_hump(long player_index) const
 {
 }
 
-// @address 0x1c1258 ?get_simulation_entity_type@c_game_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x1d10f0 ?get_simulation_entity_type@c_game_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_game_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_none;
 }
 
-// @address 0x5bec98 ?promote_to_simulation_authority@c_game_engine@@UBAXXZ
+// @address 0x233de8 ?promote_to_simulation_authority@c_game_engine@@UBAXXZ
 void c_game_engine::promote_to_simulation_authority() const
 {
 }
 
-// @address 0x5bec98 ?recover_state_before_promotion@c_game_engine@@UBAXXZ
+// @address 0x233de8 ?recover_state_before_promotion@c_game_engine@@UBAXXZ
 void c_game_engine::recover_state_before_promotion() const
 {
 }
 
-// @address 0x5bec98 ?build_simulation_baseline@c_game_engine@@UBAXJPAX@Z
+// @address 0x233de8 ?build_simulation_baseline@c_game_engine@@UBAXJPAX@Z
 void c_game_engine::build_simulation_baseline(long state_data_size, void *state_data) const
 {
 }
 
-// @address 0x42d298 ?parse_multiplayer_string_token@c_game_engine@@UBAJJPB_WJPBUs_game_engine_event_data@@PA_WJ@Z
+// @address 0x1c3400 ?parse_multiplayer_string_token@c_game_engine@@UBAJJPB_WJPBUs_game_engine_event_data@@PA_WJ@Z
 long c_game_engine::parse_multiplayer_string_token(long player_index, const wchar_t *token, long token_length,
                                                    const s_game_engine_event_data *event, wchar_t *buffer, long buffer_size) const
 {
     return 0;
 }
 
-// @address 0x42d298 ?handle_incoming_simulation_event@c_game_engine@@UBA_NW4e_simulation_event_type@@PBX@Z
+// @address 0x1c3400 ?handle_incoming_simulation_event@c_game_engine@@UBA_NW4e_simulation_event_type@@PBX@Z
 bool c_game_engine::handle_incoming_simulation_event(e_simulation_event_type event_type, const void *payload) const
 {
     return false;
 }
 
-// @address 0x42d380 ?leader_event_lead_enabled@c_game_engine@@UBA_NXZ
+// @address 0x55a910 ?leader_event_lead_enabled@c_game_engine@@UBA_NXZ
 bool c_game_engine::leader_event_lead_enabled() const
 {
     return true;
 }
 
-// @address 0x1c1258 ?get_none_index@c_game_engine@@UBAJXZ
+// @address 0x1d10f0 ?get_none_index@c_game_engine@@UBAJXZ
 long c_game_engine::get_none_index() const
 {
     return NONE;
 }
 
-// @address 0x5bec98 ?player_changed_crouch_state@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?player_changed_crouch_state@c_game_engine@@UBAXJ@Z
 void c_game_engine::player_changed_crouch_state(long player_index) const
 {
 }
 
-// @address 0x5bec98 ?emit_game_start_event@c_game_engine@@UBAXJ@Z
+// @address 0x233de8 ?emit_game_start_event@c_game_engine@@UBAXJ@Z
 void c_game_engine::emit_game_start_event(long player_index) const
 {
 }
 
-// @address 0x11df664 game_engine_globals
+// @address 0x1201e64 game_engine_globals

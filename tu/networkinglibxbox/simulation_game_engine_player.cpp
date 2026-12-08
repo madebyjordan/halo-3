@@ -24,8 +24,8 @@
 #include "simulation/simulation_entity_types.h"
 #include "simulation/simulation_game_entity_definitions.h"
 #include "simulation/game_interface/simulation_game_internal.h"
-// @address 0x221fc k_real_constant_pool
-// @address 0x42abe0 simulation_game_engine_player_index_from_gamestate_index
+// @address 0x23124 k_real_constant_pool
+// @address 0x441950 simulation_game_engine_player_index_from_gamestate_index
 
 #include "game/game_engine_default.h"
 #include "game/game_engine_event_data.h"
@@ -35,10 +35,10 @@
 #include "game/game_engine_list.h"
 #include "simulation/game_interface/simulation_game_engine_player_types.h"
 
-// match: 0x42af58, 0x42b3c0: named bounds preserve the shared 1.0f constant-pool base.
-// @rdata 0x8202251c pooled
+// match: 0x441cc8, 0x442130: named bounds preserve the shared 1.0f constant-pool base.
+// @tu0-rdata 0x8202251c pooled
 static const float k_player_editor_minimum_distance = 0.0f;
-// @rdata 0x82022ba4 pooled
+// @rdata 0x82022c00 pooled
 static const float k_player_editor_maximum_boundary = 100.0f;
 
 static __forceinline c_game_engine *current_engine(void)
@@ -130,38 +130,38 @@ static __forceinline void game_engine_globals_set_player_gamestate_index(short p
     tls_game_engine_globals()->player_gamestate_indices[player_index] = gamestate_index;
 }
 
-// @address 0x429c18 ?event_type@c_simulation_player_respawn_request_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x429c20 ?event_type_name@c_simulation_player_respawn_request_event_definition@@UAAPBDXZ
-// @address 0x429c48 ?event_type_name@c_simulation_player_editor_request_event_definition@@UAAPBDXZ
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x265bc8 ?encode@c_player_trait_shield_vitality@@QBAXPAVc_bitstream@@@Z
-// @address 0x266110 ?encode@c_player_trait_weapons@@QBAXPAVc_bitstream@@@Z
-// @address 0x446e88 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
-// @address 0x446ef8 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
-// @address 0x446f80 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
-// @address 0x446800 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0xa0a10 ?current_game_engine@@YAPBVc_game_engine@@XZ
-// @address 0x29f860 ?game_engine_globals_get_player_gamestate_index@@YAJF@Z
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x42ad20 ?event_payload_decode@c_simulation_player_respawn_request_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
-// @address 0x42ae68 ?payload_size@c_simulation_player_editor_request_event_definition@@UAAJXZ
+// @address 0x440988 ?event_type@c_simulation_player_respawn_request_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x440990 ?event_type_name@c_simulation_player_respawn_request_event_definition@@UAAPBDXZ
+// @address 0x4409b8 ?event_type_name@c_simulation_player_editor_request_event_definition@@UAAPBDXZ
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x277018 ?encode@c_player_trait_shield_vitality@@QBAXPAVc_bitstream@@@Z
+// @address 0x277560 ?encode@c_player_trait_weapons@@QBAXPAVc_bitstream@@@Z
+// @address 0x45da60 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
+// @address 0x45dad0 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
+// @address 0x45db58 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
+// @address 0x45d3d8 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0xb07f0 ?current_game_engine@@YAPBVc_game_engine@@XZ
+// @address 0x2b1000 ?game_engine_globals_get_player_gamestate_index@@YAJF@Z
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x441a90 ?event_payload_decode@c_simulation_player_respawn_request_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x441bd8 ?payload_size@c_simulation_player_editor_request_event_definition@@UAAJXZ
 
-// @address 0x1d9b70 ?player_try_and_get_player_index_from_absolute_player_index@@YAJJ@Z
-// @address 0x2212e0 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x265c30 ?decode@c_player_trait_shield_vitality@@QAAXPAVc_bitstream@@@Z
-// @address 0x266198 player_trait_weapons_decode
-// @address 0x266610 ?decode@c_player_trait_movement@@QAAXPAVc_bitstream@@@Z
-// @address 0x266780 ?decode@c_player_trait_appearance@@QAAXPAVc_bitstream@@@Z
-// @address 0x2668a0 ?decode@c_player_trait_sensors@@QAAXPAVc_bitstream@@@Z
-// @address 0x2afc18 bitstream_decode_unit_vector
-// @address 0x42ac60 ?write_description_to_string@c_simulation_player_respawn_request_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
-// @address 0x42acc0 ?event_payload_encode@c_simulation_player_respawn_request_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
-// @address 0x42aef8 ?write_description_to_string@c_simulation_player_editor_request_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
-// @address 0x42b768 ?apply_game_event@c_simulation_player_editor_request_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x1e99c8 ?player_try_and_get_player_index_from_absolute_player_index@@YAJJ@Z
+// @address 0x231e28 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x277080 ?decode@c_player_trait_shield_vitality@@QAAXPAVc_bitstream@@@Z
+// @address 0x2775e8 player_trait_weapons_decode
+// @address 0x277a60 ?decode@c_player_trait_movement@@QAAXPAVc_bitstream@@@Z
+// @address 0x277bd0 ?decode@c_player_trait_appearance@@QAAXPAVc_bitstream@@@Z
+// @address 0x277cf0 ?decode@c_player_trait_sensors@@QAAXPAVc_bitstream@@@Z
+// @address 0x2c54f0 bitstream_decode_unit_vector
+// @address 0x4419d0 ?write_description_to_string@c_simulation_player_respawn_request_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x441a30 ?event_payload_encode@c_simulation_player_respawn_request_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x441c68 ?write_description_to_string@c_simulation_player_editor_request_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x4424d8 ?apply_game_event@c_simulation_player_editor_request_event_definition@@UAA_NJPBJJPBX@Z
 e_simulation_event_type c_simulation_player_respawn_request_event_definition::event_type()
 {
     return _simulation_event_type_player_respawn_request;
@@ -174,17 +174,17 @@ const char *c_simulation_player_editor_request_event_definition::event_type_name
 {
     return "player_editor_request";
 }
-// @address 0x429ca8 ?entity_type_name@c_simulation_game_engine_player_entity_definition@@UAAPBDXZ
+// @address 0x440a18 ?entity_type_name@c_simulation_game_engine_player_entity_definition@@UAAPBDXZ
 const char *c_simulation_game_engine_player_entity_definition::entity_type_name()
 {
     return "game-engine-player";
 }
-// @address 0x429cb8 ?state_data_size@c_simulation_game_engine_player_entity_definition@@UAAJXZ
+// @address 0x440a28 ?state_data_size@c_simulation_game_engine_player_entity_definition@@UAAJXZ
 long c_simulation_game_engine_player_entity_definition::state_data_size()
 {
     return 92;
 }
-// @address 0x429cc0 ?promote_game_entity_to_authority@c_simulation_game_engine_player_entity_definition@@UAA_NJ@Z
+// @address 0x440a30 ?promote_game_entity_to_authority@c_simulation_game_engine_player_entity_definition@@UAA_NJ@Z
 bool c_simulation_game_engine_player_entity_definition::promote_game_entity_to_authority(long gamestate_index)
 {
     bool result = false;
@@ -197,7 +197,7 @@ bool c_simulation_game_engine_player_entity_definition::promote_game_entity_to_a
     }
     return result;
 }
-// @address 0x429d30 ?gameworld_attachment_valid@c_simulation_game_engine_player_entity_definition@@UAA_NJ@Z
+// @address 0x440aa0 ?gameworld_attachment_valid@c_simulation_game_engine_player_entity_definition@@UAA_NJ@Z
 bool c_simulation_game_engine_player_entity_definition::gameworld_attachment_valid(long gamestate_index)
 {
     bool result = false;
@@ -211,7 +211,7 @@ bool c_simulation_game_engine_player_entity_definition::gameworld_attachment_val
     }
     return result;
 }
-// @address 0x429df0 ?update_minimum_required_bits@c_simulation_game_engine_player_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x440b60 ?update_minimum_required_bits@c_simulation_game_engine_player_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
 long c_simulation_game_engine_player_entity_definition::update_minimum_required_bits(const s_simulation_entity *entity,
     const s_entity_update_data *update)
 {
@@ -256,7 +256,7 @@ long c_simulation_game_engine_player_entity_definition::update_minimum_required_
         return result;
     return 36;
 }
-// @address 0x429f90 ?write_update_description_to_string@c_simulation_game_engine_player_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x440d00 ?write_update_description_to_string@c_simulation_game_engine_player_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_game_engine_player_entity_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -266,14 +266,14 @@ void c_simulation_game_engine_player_entity_definition::write_update_description
     csnzprintf(buffer, buffer_size, "player update: relevance=%5.3f: period=%d", relevance, period);
 }
 
-// @address 0x42a010 ?build_creation_data@c_simulation_game_engine_player_entity_definition@@UAAXJJPAX@Z
+// @address 0x440d80 ?build_creation_data@c_simulation_game_engine_player_entity_definition@@UAAXJJPAX@Z
 void c_simulation_game_engine_player_entity_definition::build_creation_data(
     long gamestate_index, long creation_data_size, void *creation_data)
 {
     s_simulation_game_engine_player_creation_data *data = (s_simulation_game_engine_player_creation_data *)creation_data;
     data->absolute_player_index = (short)simulation_game_engine_player_index_from_gamestate_index(gamestate_index);
 }
-// @address 0x42a048 ?entity_creation_encode@c_simulation_game_engine_player_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
+// @address 0x440db8 ?entity_creation_encode@c_simulation_game_engine_player_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
 void c_simulation_game_engine_player_entity_definition::entity_creation_encode(
     long creation_data_size, const void *creation_data, const s_simulation_view_telemetry_data *telemetry,
     c_bitstream *packet, bool encoding_is_for_debug)
@@ -281,7 +281,7 @@ void c_simulation_game_engine_player_entity_definition::entity_creation_encode(
     const s_simulation_game_engine_player_creation_data *data = (const s_simulation_game_engine_player_creation_data *)creation_data;
     packet->write_integer("absolute-player-index", data->absolute_player_index, 5);
 }
-// @address 0x42a060 ?entity_creation_decode@c_simulation_game_engine_player_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x440dd0 ?entity_creation_decode@c_simulation_game_engine_player_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_game_engine_player_entity_definition::entity_creation_decode(
     long creation_data_size, void *creation_data, c_bitstream *packet, bool decoding_is_for_debug)
 {
@@ -290,7 +290,7 @@ bool c_simulation_game_engine_player_entity_definition::entity_creation_decode(
     bool result = data->absolute_player_index >= 0 && data->absolute_player_index < 16;
     return result;
 }
-// @address 0x42a0c0 ?create_game_entity@c_simulation_game_engine_player_entity_definition@@UAA_NJJPBXKJ0@Z
+// @address 0x440e30 ?create_game_entity@c_simulation_game_engine_player_entity_definition@@UAA_NJJPBXKJ0@Z
 bool c_simulation_game_engine_player_entity_definition::create_game_entity(
     long gamestate_index, long creation_data_size, const void *creation_data,
     unsigned long initial_update_mask, long state_data_size, const void *state_data)
@@ -301,7 +301,7 @@ bool c_simulation_game_engine_player_entity_definition::create_game_entity(
     return true;
 }
 
-// @address 0x42a0e8 ?delete_game_entity@c_simulation_game_engine_player_entity_definition@@UAA_NJ@Z
+// @address 0x440e58 ?delete_game_entity@c_simulation_game_engine_player_entity_definition@@UAA_NJ@Z
 bool c_simulation_game_engine_player_entity_definition::delete_game_entity(long gamestate_index)
 {
     bool result = false;
@@ -315,7 +315,7 @@ bool c_simulation_game_engine_player_entity_definition::delete_game_entity(long 
     }
     return result;
 }
-// @address 0x42a168 ?build_baseline_state_data@c_simulation_game_engine_player_entity_definition@@UAA_NJPBXJPAX@Z
+// @address 0x440ed8 ?build_baseline_state_data@c_simulation_game_engine_player_entity_definition@@UAA_NJPBXJPAX@Z
 bool c_simulation_game_engine_player_entity_definition::build_baseline_state_data(
     long creation_data_size, const void *creation_data, long state_data_size, void *state_data)
 {
@@ -324,7 +324,7 @@ bool c_simulation_game_engine_player_entity_definition::build_baseline_state_dat
     game_engine_globals_build_player_baseline(data->absolute_player_index, state_data_size, state_data);
     return result;
 }
-// @address 0x42a1e8 ?build_updated_state_data@c_simulation_game_engine_player_entity_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
+// @address 0x440f58 ?build_updated_state_data@c_simulation_game_engine_player_entity_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
 bool c_simulation_game_engine_player_entity_definition::build_updated_state_data(
     const s_simulation_entity *entity, unsigned long *update_mask, long state_data_size, void *state_data)
 {
@@ -336,7 +336,7 @@ bool c_simulation_game_engine_player_entity_definition::build_updated_state_data
     }
     return result;
 }
-// @address 0x42a290 ?update_game_entity@c_simulation_game_engine_player_entity_definition@@UAA_NJKJPBX@Z
+// @address 0x441000 ?update_game_entity@c_simulation_game_engine_player_entity_definition@@UAA_NJKJPBX@Z
 bool c_simulation_game_engine_player_entity_definition::update_game_entity(
     long gamestate_index, unsigned long update_mask, long state_data_size, const void *state_data)
 {
@@ -371,7 +371,7 @@ static __forceinline void simulation_game_engine_player_encode_sensors(const c_p
 }
 }
 // 0x42a360
-// @address 0x42a360 ?entity_update_encode@c_simulation_game_engine_player_entity_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x4410d0 ?entity_update_encode@c_simulation_game_engine_player_entity_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_game_engine_player_entity_definition::entity_update_encode(bool initial_update, unsigned long update_mask,
     unsigned long *written_update_mask, long state_data_size, const void *state_data,
     const s_simulation_view_telemetry_data *telemetry, c_bitstream *packet, long maximum_bits, bool final_update)
@@ -454,7 +454,7 @@ bool c_simulation_game_engine_player_entity_definition::entity_update_encode(boo
     return result;
 }
 // 0x42a858
-// @address 0x42a858 ?entity_update_decode@c_simulation_game_engine_player_entity_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x4415c8 ?entity_update_decode@c_simulation_game_engine_player_entity_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_game_engine_player_entity_definition::entity_update_decode(bool initial_update, unsigned long *update_mask,
     long state_data_size, void *state_data, c_bitstream *packet, bool final_update)
 {
@@ -568,7 +568,7 @@ bool c_simulation_game_engine_player_entity_definition::entity_update_decode(boo
 }
 // 0x429d80: the "player creation" debug line with the object's relevance
 
-// @address 0x429d80 ?write_creation_description_to_string@c_simulation_game_engine_player_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
+// @address 0x440af0 ?write_creation_description_to_string@c_simulation_game_engine_player_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
 void c_simulation_game_engine_player_entity_definition::write_creation_description_to_string(
     const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry, long buffer_size, char *buffer)
 {
@@ -609,7 +609,7 @@ bool c_simulation_player_respawn_request_event_definition::event_payload_decode(
     data->desired_respawn_player = (short)(packet->read_integer("desired-respawn-player", 16) - 1);
     return true;
 }
-// @address 0x42ad88 ?apply_game_event@c_simulation_player_respawn_request_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x441af8 ?apply_game_event@c_simulation_player_respawn_request_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_player_respawn_request_event_definition::apply_game_event(long reference_gamestate_count,
     const long *gamestate_indices, long payload_size, const void *payload)
 {
@@ -638,7 +638,7 @@ long c_simulation_player_editor_request_event_definition::payload_size()
     return sizeof(s_player_editor_request_event_data);
 }
 
-// @address 0x42ae70 ?minimum_required_bits@c_simulation_player_editor_request_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x441be0 ?minimum_required_bits@c_simulation_player_editor_request_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_player_editor_request_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -705,7 +705,7 @@ static __forceinline void simulation_game_engine_player_write_optional_axes(c_bi
         packet->write_bool("axes-exist", false);
     }
 }
-// @address 0x42af58 ?event_payload_encode@c_simulation_player_editor_request_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x441cc8 ?event_payload_encode@c_simulation_player_editor_request_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_player_editor_request_event_definition::event_payload_encode(
     long payload_size, const void *payload, c_bitstream *packet, bool encoding_is_for_debug)
 {
@@ -783,7 +783,7 @@ void c_simulation_player_editor_request_event_definition::event_payload_encode(
 }
 
 
-// @address 0x42b3c0 ?event_payload_decode@c_simulation_player_editor_request_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x442130 ?event_payload_decode@c_simulation_player_editor_request_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_player_editor_request_event_definition::event_payload_decode(
     long payload_size, void *payload, c_bitstream *packet, bool decoding_is_for_debug)
 {
@@ -828,7 +828,7 @@ bool c_simulation_player_editor_request_event_definition::event_payload_decode(
             data->properties = object.properties;
             if (packet->read_bool("shape-data-exists")) {
                 long shape = packet->read_integer("shape-type", 4);
-                // match: 0x42b3c0: pointer __restrict qualifier prevents alias reload
+                // match: 0x442130: pointer __restrict qualifier prevents alias reload
                 char * __restrict shape_out = &data->properties.boundary_shape.m_storage;
                 const float minimum = k_player_editor_minimum_distance;
                 const float maximum = k_player_editor_maximum_boundary;
@@ -861,65 +861,65 @@ bool c_simulation_player_editor_request_event_definition::event_payload_decode(
     return true;
 }
 
-// @address 0x480e8 ??_7c_simulation_game_engine_player_entity_definition@@6B@
-// @address 0x709ee8 ??__Eg_simulation_game_engine_player_entity_definition@@YAXXZ
-// @address 0x70c790 ??__Fg_simulation_game_engine_player_entity_definition@@YAXXZ
-// @address 0x7bb444 g_simulation_game_engine_player_entity_definition
+// @address 0x488f0 ??_7c_simulation_game_engine_player_entity_definition@@6B@
+// @address 0x7200e8 ??__Eg_simulation_game_engine_player_entity_definition@@YAXXZ
+// @address 0x722a00 ??__Fg_simulation_game_engine_player_entity_definition@@YAXXZ
+// @address 0x7dbea8 g_simulation_game_engine_player_entity_definition
 c_simulation_game_engine_player_entity_definition g_simulation_game_engine_player_entity_definition;
 
 extern "C" {
-// @address 0x48160 ??_7c_simulation_player_respawn_request_event_definition@@6B@
-// @address 0x7bb448 g_simulation_player_respawn_request_event_definition
+// @address 0x48968 ??_7c_simulation_player_respawn_request_event_definition@@6B@
+// @address 0x7dbeac g_simulation_player_respawn_request_event_definition
 c_simulation_player_respawn_request_event_definition g_simulation_player_respawn_request_event_definition;
-// @address 0x48198 ??_7c_simulation_player_editor_request_event_definition@@6B@
-// @address 0x7bb44c g_simulation_player_editor_request_event_definition
+// @address 0x489a0 ??_7c_simulation_player_editor_request_event_definition@@6B@
+// @address 0x7dbeb0 g_simulation_player_editor_request_event_definition
 c_simulation_player_editor_request_event_definition g_simulation_player_editor_request_event_definition;
 }
 
-// @address 0x45fc50 ?entity_type@c_simulation_game_engine_player_entity_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x43eec8 ?entity_type@c_simulation_game_engine_player_entity_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_game_engine_player_entity_definition::entity_type()
 {
     return _simulation_entity_type_game_engine_player;
 }
 
-// @address 0x3fc598 ?creation_data_size@c_simulation_game_engine_player_entity_definition@@UAAJXZ
+// @address 0x415268 ?creation_data_size@c_simulation_game_engine_player_entity_definition@@UAAJXZ
 long c_simulation_game_engine_player_entity_definition::creation_data_size()
 {
     return sizeof(s_simulation_game_engine_player_creation_data);
 }
 
-// @address 0x45fca8 ?update_flag_count@c_simulation_game_engine_player_entity_definition@@UAAJXZ
+// @address 0x43f840 ?update_flag_count@c_simulation_game_engine_player_entity_definition@@UAAJXZ
 long c_simulation_game_engine_player_entity_definition::update_flag_count()
 {
     return 17;
 }
 
-// @address 0x42d298 ?initial_update_mask@c_simulation_game_engine_player_entity_definition@@UAAKXZ
+// @address 0x1c3400 ?initial_update_mask@c_simulation_game_engine_player_entity_definition@@UAAKXZ
 unsigned long c_simulation_game_engine_player_entity_definition::initial_update_mask()
 {
     return 0;
 }
 
-// @address 0x42d380 ?entity_replication_required_for_view_activation@c_simulation_game_engine_player_entity_definition@@UAA_NPBUs_simulation_entity@@@Z
+// @address 0x55a910 ?entity_replication_required_for_view_activation@c_simulation_game_engine_player_entity_definition@@UAA_NPBUs_simulation_entity@@@Z
 bool c_simulation_game_engine_player_entity_definition::entity_replication_required_for_view_activation(const s_simulation_entity *entity)
 {
     return true;
 }
 
-// @address 0x42d298 ?entity_type_is_gameworld_object@c_simulation_game_engine_player_entity_definition@@UAA_NXZ
+// @address 0x1c3400 ?entity_type_is_gameworld_object@c_simulation_game_engine_player_entity_definition@@UAA_NXZ
 bool c_simulation_game_engine_player_entity_definition::entity_type_is_gameworld_object()
 {
     return false;
 }
 
-// @address 0x42d380 ?entity_can_be_created@c_simulation_game_engine_player_entity_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?entity_can_be_created@c_simulation_game_engine_player_entity_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_game_engine_player_entity_definition::entity_can_be_created(const s_simulation_entity *entity,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x428ad0 ?creation_minimum_required_bits@c_simulation_game_engine_player_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x43f820 ?creation_minimum_required_bits@c_simulation_game_engine_player_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_game_engine_player_entity_definition::creation_minimum_required_bits(const s_simulation_entity *entity,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -927,73 +927,73 @@ long c_simulation_game_engine_player_entity_definition::creation_minimum_require
 }
 
 
-// @address 0x42d380 ?entity_state_lossy_compare@c_simulation_game_engine_player_entity_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_state_lossy_compare@c_simulation_game_engine_player_entity_definition@@UAA_NPAX0J@Z
 bool c_simulation_game_engine_player_entity_definition::entity_state_lossy_compare(void *first, void *second, long size)
 {
     return true;
 }
 
-// @address 0x42d380 ?entity_creation_lossy_compare@c_simulation_game_engine_player_entity_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_creation_lossy_compare@c_simulation_game_engine_player_entity_definition@@UAA_NPAX0J@Z
 bool c_simulation_game_engine_player_entity_definition::entity_creation_lossy_compare(void *first, void *second, long size)
 {
     return true;
 }
 
-// @address 0x5bec98 ?rotate_entity_indices@c_simulation_game_engine_player_entity_definition@@UAAXPBUs_simulation_entity@@@Z
+// @address 0x233de8 ?rotate_entity_indices@c_simulation_game_engine_player_entity_definition@@UAAXPBUs_simulation_entity@@@Z
 void c_simulation_game_engine_player_entity_definition::rotate_entity_indices(const s_simulation_entity *entity)
 {
 }
 
-// @address 0x5bec98 ?prepare_creation_data_for_gameworld@c_simulation_game_engine_player_entity_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_creation_data_for_gameworld@c_simulation_game_engine_player_entity_definition@@UAAXJPAX@Z
 void c_simulation_game_engine_player_entity_definition::prepare_creation_data_for_gameworld(long size, void *creation_data)
 {
 }
 
-// @address 0x5bec98 ?prepare_state_data_for_gameworld@c_simulation_game_engine_player_entity_definition@@UAAXKJPAX@Z
+// @address 0x233de8 ?prepare_state_data_for_gameworld@c_simulation_game_engine_player_entity_definition@@UAAXKJPAX@Z
 void c_simulation_game_engine_player_entity_definition::prepare_state_data_for_gameworld(unsigned long update_mask, long size, void *state)
 {
 }
 
-// @address 0x3fc550 ?payload_size@c_simulation_player_respawn_request_event_definition@@UAAJXZ
+// @address 0x415240 ?payload_size@c_simulation_player_respawn_request_event_definition@@UAAJXZ
 long c_simulation_player_respawn_request_event_definition::payload_size()
 {
     return sizeof(s_player_respawn_target_request_event_data);
 }
 
-// @address 0x42d298 ?number_of_entity_references@c_simulation_player_respawn_request_event_definition@@UAAJXZ
+// @address 0x1c3400 ?number_of_entity_references@c_simulation_player_respawn_request_event_definition@@UAAJXZ
 long c_simulation_player_respawn_request_event_definition::number_of_entity_references()
 {
     return 0;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_player_respawn_request_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_player_respawn_request_event_definition@@UAA_NXZ
 bool c_simulation_player_respawn_request_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_player_respawn_request_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_player_respawn_request_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_player_respawn_request_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x426e90 ?minimum_required_bits@c_simulation_player_respawn_request_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x43dbd0 ?minimum_required_bits@c_simulation_player_respawn_request_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_player_respawn_request_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 11;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_player_respawn_request_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_player_respawn_request_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_player_respawn_request_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x429c30 ?event_requirements@c_simulation_player_respawn_request_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4409a0 ?event_requirements@c_simulation_player_respawn_request_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_player_respawn_request_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -1005,44 +1005,44 @@ s_simulation_event_requirements c_simulation_player_respawn_request_event_defini
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_player_respawn_request_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_player_respawn_request_event_definition@@UAAXJPAX@Z
 void c_simulation_player_respawn_request_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x429c40 ?event_type@c_simulation_player_editor_request_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x4409b0 ?event_type@c_simulation_player_editor_request_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_player_editor_request_event_definition::event_type()
 {
     return _simulation_event_type_player_editor_request;
 }
 
-// @address 0x42d298 ?number_of_entity_references@c_simulation_player_editor_request_event_definition@@UAAJXZ
+// @address 0x1c3400 ?number_of_entity_references@c_simulation_player_editor_request_event_definition@@UAAJXZ
 long c_simulation_player_editor_request_event_definition::number_of_entity_references()
 {
     return 0;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_player_editor_request_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_player_editor_request_event_definition@@UAA_NXZ
 bool c_simulation_player_editor_request_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_player_editor_request_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_player_editor_request_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_player_editor_request_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_player_editor_request_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_player_editor_request_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_player_editor_request_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x429c58 ?event_requirements@c_simulation_player_editor_request_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4409c8 ?event_requirements@c_simulation_player_editor_request_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_player_editor_request_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -1054,7 +1054,7 @@ s_simulation_event_requirements c_simulation_player_editor_request_event_definit
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_player_editor_request_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_player_editor_request_event_definition@@UAAXJPAX@Z
 void c_simulation_player_editor_request_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }

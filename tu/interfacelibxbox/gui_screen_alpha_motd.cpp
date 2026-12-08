@@ -26,7 +26,7 @@
 #include "interface/gui_screens/alpha/gui_screen_alpha_motd.h"
 
 
-// @address 0x4d66d8 ?start_timeout@c_gui_screen_alpha_legal@@QAAXXZ
+// @address 0x4eeb60 ?start_timeout@c_gui_screen_alpha_legal@@QAAXXZ
 void c_gui_screen_alpha_legal::start_timeout()
 {
     m_timeout_time = GetTickCount() + 2000;
@@ -37,7 +37,7 @@ void c_gui_screen_alpha_legal::start_timeout()
     }
 }
 
-// @address 0x4d6760 ?update@c_gui_screen_alpha_legal@@UAAXK@Z
+// @address 0x4eebe8 ?update@c_gui_screen_alpha_legal@@UAAXK@Z
 void c_gui_screen_alpha_legal::update(unsigned long current_milliseconds)
 {
     long now = GetTickCount();
@@ -72,7 +72,7 @@ void c_gui_screen_alpha_legal::update(unsigned long current_milliseconds)
     }
 }
 
-// @address 0x4d68c0 ?handle_controller_input_message@c_gui_screen_alpha_legal@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4eed48 ?handle_controller_input_message@c_gui_screen_alpha_legal@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_alpha_legal::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -110,7 +110,7 @@ static __forceinline void gui_screen_alpha_motd_ascii_to_wchar(const char *sourc
     }
 }
 
-// @address 0x4d6950 ?post_initialize@c_gui_screen_alpha_motd@@UAAXXZ
+// @address 0x4eedd8 ?post_initialize@c_gui_screen_alpha_motd@@UAAXXZ
 void c_gui_screen_alpha_motd::post_initialize()
 {
     c_gui_screen_widget::post_initialize();
@@ -126,7 +126,7 @@ void c_gui_screen_alpha_motd::post_initialize()
     }
 }
 
-// @address 0x4d6a38 ?handle_controller_input_message@c_gui_screen_alpha_motd@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4eeec0 ?handle_controller_input_message@c_gui_screen_alpha_motd@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_alpha_motd::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -139,13 +139,13 @@ bool c_gui_screen_alpha_motd::handle_controller_input_message(const c_controller
     return handled;
 }
 
-// @address 0x4d6ac0 ?post_initialize@c_gui_screen_alpha_locked_down@@UAAXXZ
+// @address 0x4eef48 ?post_initialize@c_gui_screen_alpha_locked_down@@UAAXXZ
 void c_gui_screen_alpha_locked_down::post_initialize()
 {
     m_timeout_time = GetTickCount() + 2000;
 }
 
-// @address 0x4d6af8 ?handle_controller_input_message@c_gui_screen_alpha_locked_down@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4eef80 ?handle_controller_input_message@c_gui_screen_alpha_locked_down@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_alpha_locked_down::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -163,7 +163,7 @@ bool c_gui_screen_alpha_locked_down::handle_controller_input_message(const c_con
 
 
 
-// @address 0x4d6b80 ?handle_controller_input_message@c_gui_screen_alpha_motd_editor@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4ef008 ?handle_controller_input_message@c_gui_screen_alpha_motd_editor@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_alpha_motd_editor::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;

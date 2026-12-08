@@ -1,13 +1,13 @@
 // hkcollide/hkMoppBvTreeShape.obj: from the records 0x6205c8 0x6205e0 0x620618 0x6206c8 0x6206e0 0x620718 0x620810 0x6208a0 0x620908 0x6209c8 0x620a00 0x620a10
 // @flags /TP /O2 /Oc
-// @address 0x6205e0 ?shape_query_sphere@phys_bvh_tree_shape@@UBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
-// @address 0x6206c8 ?get_aabb_impl@phys_bvh_tree_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x6206e0 ?query_obb@phys_bvh_tree_shape@@UBAXABVphys_transform@@ABVphys_vec4@@MAAV?$phys_array@I@@@Z
-// @address 0x620810 ?trace_ray_impl@phys_bvh_tree_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
-// @address 0x6208a0 ?trace_ray_with_collector@phys_bvh_tree_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
-// @address 0x620908 ?gather_memory_stats@phys_bvh_tree_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x620a00 ?get_bvh_tree_shape_vtable@@YAPBXXZ
-// @address 0x6209c8 ?fixup_loaded_bvh_tree_shape@@YAXPAX@Z
+// @address 0x6368c0 ?shape_query_sphere@phys_bvh_tree_shape@@UBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
+// @address 0x6369a8 ?get_aabb_impl@phys_bvh_tree_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x6369c0 ?query_obb@phys_bvh_tree_shape@@UBAXABVphys_transform@@ABVphys_vec4@@MAAV?$phys_array@I@@@Z
+// @address 0x636af0 ?trace_ray_impl@phys_bvh_tree_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x636b80 ?trace_ray_with_collector@phys_bvh_tree_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x636be8 ?gather_memory_stats@phys_bvh_tree_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x636ce0 ?get_bvh_tree_shape_vtable@@YAPBXXZ
+// @address 0x636ca8 ?fixup_loaded_bvh_tree_shape@@YAXPAX@Z
 #include "phys/phys_base.h"
 #include "phys/phys_aabb.h"
 #include "physics/havok_halo_external.h"
@@ -25,7 +25,7 @@ extern "C" {
 }
 
 
-// @address 0x620a10 ??0phys_bvh_tree_shape@@QAA@PBVphys_compound_shape@@PBVphys_bvh_bytecode@@@Z
+// @address 0x636cf0 ??0phys_bvh_tree_shape@@QAA@PBVphys_compound_shape@@PBVphys_bvh_bytecode@@@Z
 phys_bvh_tree_shape::phys_bvh_tree_shape(const phys_compound_shape *collection, const phys_bvh_bytecode *code)
   : phys_bvh_shape(PHYS_SHAPE_BVH_TREE), m_child_shape(collection), m_bvh_code(code)
 {
@@ -92,20 +92,20 @@ const void *get_bvh_tree_shape_vtable()
     return *(const void **)buffer.storage;
 }
 
-// @address 0x6205c8 ?destroy_loaded_bvh_tree_shape@@YAXPAX@Z
+// @address 0x6368a8 ?destroy_loaded_bvh_tree_shape@@YAXPAX@Z
 void destroy_loaded_bvh_tree_shape(void *object)
 {
     static_cast<phys_bvh_tree_shape *>(object)->~phys_bvh_tree_shape();
 }
 
 
-// @address 0x620618 ??1phys_bvh_tree_shape@@UAA@XZ
+// @address 0x6368f8 ??1phys_bvh_tree_shape@@UAA@XZ
 phys_bvh_tree_shape::~phys_bvh_tree_shape()
 {
     m_bvh_code->object_remove_ref();
 }
 
-// @address 0x620718 ?query_aabb@phys_bvh_tree_shape@@UBAXABVphys_aabb@@AAV?$phys_array@I@@@Z
+// @address 0x6369f8 ?query_aabb@phys_bvh_tree_shape@@UBAXABVphys_aabb@@AAV?$phys_array@I@@@Z
 void phys_bvh_tree_shape::query_aabb(class phys_aabb const &aabb, class phys_array<unsigned int> &hits) const
 {
     phys_vec4 offset = m_bvh_code->m_bvh_info.m_offset;

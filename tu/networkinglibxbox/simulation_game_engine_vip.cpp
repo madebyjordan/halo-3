@@ -9,21 +9,21 @@
 #include "memory/bitstream.h"
 #include "cseries/cseries.h"
 #include "simulation/simulation_entity_types.h"
-// @address 0x4297d0 ?update_minimum_required_bits@c_simulation_vip_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0x43be48 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
-// @address 0x446e88 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
-// @address 0x446ef8 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
-// @address 0x446f80 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
+// @address 0x440540 ?update_minimum_required_bits@c_simulation_vip_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0x452c28 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
+// @address 0x45da60 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
+// @address 0x45dad0 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
+// @address 0x45db58 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
 
 
 #include "game/game_types.h"
 
-// @address 0x4297b0 ?entity_type_name@c_simulation_vip_engine_globals_definition@@UAAPBDXZ
+// @address 0x440518 ?entity_type_name@c_simulation_vip_engine_globals_definition@@UAAPBDXZ
 const char *c_simulation_vip_engine_globals_definition::entity_type_name() {
     return "vip-engine-globals";
 }
-// @address 0x4297c0 ?initial_update_mask@c_simulation_vip_engine_globals_definition@@UAAKXZ
+// @address 0x440530 ?initial_update_mask@c_simulation_vip_engine_globals_definition@@UAAKXZ
 unsigned long c_simulation_vip_engine_globals_definition::initial_update_mask() {
     return 0x1fffffff;
 }
@@ -49,31 +49,31 @@ long c_simulation_vip_engine_globals_definition::update_minimum_required_bits(co
     }
     return minimum_bits;
 }
-// @address 0x42e860 ?update_flag_count@c_simulation_vip_engine_globals_definition@@UAAJXZ
+// @address 0x440528 ?update_flag_count@c_simulation_vip_engine_globals_definition@@UAAJXZ
 long c_simulation_vip_engine_globals_definition::update_flag_count() {
     return 29;
 }
 
-// @address 0x42e810 ?entity_type@c_simulation_vip_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x43fd28 ?entity_type@c_simulation_vip_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_vip_engine_globals_definition::entity_type()
 {
     return _simulation_entity_type_vip_engine_globals;
 }
 
-// @address 0x3faeb8 ?state_data_size@c_simulation_vip_engine_globals_definition@@UAAJXZ
+// @address 0x413b40 ?state_data_size@c_simulation_vip_engine_globals_definition@@UAAJXZ
 long c_simulation_vip_engine_globals_definition::state_data_size()
 {
     return 76;
 }
 
-// @address 0x42d380 ?entity_state_lossy_compare@c_simulation_vip_engine_globals_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_state_lossy_compare@c_simulation_vip_engine_globals_definition@@UAA_NPAX0J@Z
 bool c_simulation_vip_engine_globals_definition::entity_state_lossy_compare(void *, void *, long)
 {
     return true;
 }
 
 
-// @address 0x429878 ?write_update_description_to_string@c_simulation_vip_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x4405e8 ?write_update_description_to_string@c_simulation_vip_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_vip_engine_globals_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -89,10 +89,10 @@ void c_simulation_vip_engine_globals_definition::write_update_description_to_str
 }
 
 
-// @address 0x47d98 k_vip_team_vip_component_name
-// @address 0x47dac k_vip_zone_data_component_name
-// @address 0x47dc4 k_vip_defending_team_component_name
-// @rdata 0x82047d98..0x82047de0
+// @address 0x485a0 k_vip_team_vip_component_name
+// @address 0x485b4 k_vip_zone_data_component_name
+// @address 0x485cc k_vip_defending_team_component_name
+// @rdata 0x820485a0..0x820485e8
 extern "C" {
 const char k_vip_team_vip_component_name[20] = "vip-team-vip-exists";
 const char k_vip_zone_data_component_name[24] = "vip-zone-data-exists";
@@ -100,12 +100,12 @@ const char k_vip_defending_team_component_name[28] = "vip-defending-team-exists"
 }
 // @rdata-end
 
-// @address 0x47de0 ??_7c_simulation_vip_engine_globals_definition@@6B@
-// @address 0x7bb440 g_simulation_vip_engine_globals_definition
+// @address 0x485e8 ??_7c_simulation_vip_engine_globals_definition@@6B@
+// @address 0x7dbea4 g_simulation_vip_engine_globals_definition
 c_simulation_vip_engine_globals_definition g_simulation_vip_engine_globals_definition;
 
 
-// @address 0x429900 ?entity_update_encode@c_simulation_vip_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x440670 ?entity_update_encode@c_simulation_vip_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_vip_engine_globals_definition::entity_update_encode(bool initial_update, unsigned long update_mask,
     unsigned long *updated_mask, long state_data_size, const void *state_data,
     const s_simulation_view_telemetry_data *telemetry, c_bitstream *packet, long maximum_bits, bool final_update)
@@ -146,7 +146,7 @@ bool c_simulation_vip_engine_globals_definition::entity_update_encode(bool initi
     return result;
 }
 
-// @address 0x429a88 ?entity_update_decode@c_simulation_vip_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x4407f8 ?entity_update_decode@c_simulation_vip_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_vip_engine_globals_definition::entity_update_decode(bool initial, unsigned long *update_mask, long state_size,
                  void *state_data, c_bitstream *stream, bool unknown)
 {

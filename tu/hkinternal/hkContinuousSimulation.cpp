@@ -57,7 +57,7 @@ class phys_island;
 class phys_step_info;
 struct phys_solver_info;
 class phys_constraint_query_in;
-// match: 0x6a38f0, 0x6a4878: the canonical hkInplaceArray has an outlined implicit destructor;
+// match: 0x6b9c10, 0x6bab98: the canonical hkInplaceArray has an outlined implicit destructor;
 // retain the inline array lifetime here until hk_base.h can declare its destructor inline.
 template <typename T, unsigned N> class phys_continuous_sim_inline_array : public phys_array<T> {
 public:
@@ -93,21 +93,21 @@ template <typename T> class phys_fixed_array;
 #include "phys/phys_constraint_query_in.h"
 #include "phys/phys_constraint_query_in_solver.h"
 
-// @address 0x7ceb7e g_phys_toi_simulation_enabled
+// @address 0x7efbfe g_phys_toi_simulation_enabled
 char g_phys_toi_simulation_enabled;
 
-// @address 0x6a11e8 ?assert_no_entity_collision_info@phys_continuous_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@@Z
+// @address 0x6b7508 ?assert_no_entity_collision_info@phys_continuous_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@@Z
 void phys_continuous_simulation::assert_no_entity_collision_info(phys_entity **entities, int count, phys_world *world)
 {
 }
 
-// @address 0x6a11f0 ?less_entity_ptr@@YA?AVphys_bool@@PBVphys_entity@@0@Z
+// @address 0x6b7510 ?less_entity_ptr@@YA?AVphys_bool@@PBVphys_entity@@0@Z
 phys_bool less_entity_ptr(const phys_entity *left, const phys_entity *right)
 {
     return phys_bool(left->get_uid() < right->get_uid());
 }
 
-// @address 0x6a1210 ?less_constraint_ptr@@YA?AVphys_bool@@PBVphys_constraint@@0@Z
+// @address 0x6b7530 ?less_constraint_ptr@@YA?AVphys_bool@@PBVphys_constraint@@0@Z
 phys_bool less_constraint_ptr(const phys_constraint *left, const phys_constraint *right)
 {
     phys_constraint_internal *left_internal = left->m_constraint_internal;
@@ -121,12 +121,12 @@ phys_bool less_constraint_ptr(const phys_constraint *left, const phys_constraint
     return phys_bool(false);
 }
 
-// @address 0x6a12a8 ?assert_no_agent_collision_info@phys_continuous_simulation@@UAAXPAUphys_pair_agent_entry@@@Z
+// @address 0x6b75c8 ?assert_no_agent_collision_info@phys_continuous_simulation@@UAAXPAUphys_pair_agent_entry@@@Z
 void phys_continuous_simulation::assert_no_agent_collision_info(phys_pair_agent_entry *pair_agent_entry)
 {
 }
 
-// @address 0x6a12b0 ?warp_time@phys_continuous_simulation@@UAAXM@Z
+// @address 0x6b75d0 ?warp_time@phys_continuous_simulation@@UAAXM@Z
 void phys_continuous_simulation::warp_time(float time)
 {
     phys_continuous_simulation *simulation = static_cast<phys_continuous_simulation *>(m_world->m_world_simulation);
@@ -136,7 +136,7 @@ void phys_continuous_simulation::warp_time(float time)
     }
 }
 
-// @address 0x6a1588 ?phys_toi_are_velocities_ok@@YAHMABUphys_constraint_schema_info@@PBMHABUphys_process_collision_input@@@Z
+// @address 0x6b78a8 ?phys_toi_are_velocities_ok@@YAHMABUphys_constraint_schema_info@@PBMHABUphys_process_collision_input@@@Z
 int phys_toi_are_velocities_ok(float body_delta_time, const phys_constraint_schema_info &schema_desc,
     const float *velocities, int count, const phys_process_collision_input &input)
 {
@@ -158,7 +158,7 @@ int phys_toi_are_velocities_ok(float body_delta_time, const phys_constraint_sche
     return result;
 }
 
-// @address 0x6a1850 ?phys_toi_reset_entity_vel_accums@@YAXAAUphys_solver_resources@@ABV?$phys_array@PAVphys_entity@@@@@Z
+// @address 0x6b7b70 ?phys_toi_reset_entity_vel_accums@@YAXAAUphys_solver_resources@@ABV?$phys_array@PAVphys_entity@@@@@Z
 void phys_toi_reset_entity_vel_accums(phys_solver_resources &resources, const phys_array<phys_entity *> &entities)
 {
     int i = 0;
@@ -178,7 +178,7 @@ void phys_toi_reset_entity_vel_accums(phys_solver_resources &resources, const ph
     }
 }
 
-// @address 0x6a19b0 ?handle_all_tois_till@phys_continuous_simulation@@IAA?AW4phys_step_result@@M@Z
+// @address 0x6b7cd0 ?handle_all_tois_till@phys_continuous_simulation@@IAA?AW4phys_step_result@@M@Z
 phys_step_result phys_continuous_simulation::handle_all_tois_till(float min_toi_time)
 {
     while (1) {
@@ -219,8 +219,8 @@ phys_step_result phys_continuous_simulation::handle_all_tois_till(float min_toi_
     }
 }
 
-// @address 0x650fc0 ?recollide_after_step_fail@phys_simulation@@IAA?AW4phys_step_result@@XZ
-// @address 0x6a1c50 ?advance_time_internal@phys_continuous_simulation@@IAA?AW4phys_step_result@@XZ
+// @address 0x667240 ?recollide_after_step_fail@phys_simulation@@IAA?AW4phys_step_result@@XZ
+// @address 0x6b7f70 ?advance_time_internal@phys_continuous_simulation@@IAA?AW4phys_step_result@@XZ
 phys_step_result phys_continuous_simulation::advance_time_internal()
 {
     if (m_prev_step_result != PHYS_STEP_RESULT_SUCCESS) {
@@ -242,7 +242,7 @@ phys_step_result phys_continuous_simulation::advance_time_internal()
     return PHYS_STEP_RESULT_SUCCESS;
 }
 
-// @address 0x6a1da0 ?add_toi_event@phys_continuous_simulation@@QAAXABUphys_process_collision_output@@ABUphys_pair_agent_entry@@@Z
+// @address 0x6b80c0 ?add_toi_event@phys_continuous_simulation@@QAAXABUphys_process_collision_output@@ABUphys_pair_agent_entry@@@Z
 void phys_continuous_simulation::add_toi_event(const phys_process_collision_output &output, const phys_pair_agent_entry &pair_agent_entry)
 {
     if (m_toi_events.getSize() == m_toi_events.get_sector_capacity()) {
@@ -263,7 +263,7 @@ void phys_continuous_simulation::add_toi_event(const phys_process_collision_outp
     event.m_contact_manager = pair_agent_entry.m_contact_manager;
 }
 
-// @address 0x6a2e58 ??0phys_continuous_simulation@@QAA@PAVphys_world@@@Z
+// @address 0x6b9178 ??0phys_continuous_simulation@@QAA@PAVphys_world@@@Z
 phys_continuous_simulation::phys_continuous_simulation(phys_world *world) : phys_simulation(world)
 {
     m_frame_counter = 1;
@@ -272,7 +272,7 @@ phys_continuous_simulation::phys_continuous_simulation(phys_world *world) : phys
     m_toi_events.reserve(world->m_toi_event_queue_size);
 }
 
-// @address 0x6a2fa0 ?advance_time@phys_continuous_simulation@@UAA?AW4phys_step_result@@XZ
+// @address 0x6b92c0 ?advance_time@phys_continuous_simulation@@UAA?AW4phys_step_result@@XZ
 phys_step_result phys_continuous_simulation::advance_time()
 {
     phys_step_result result = advance_time_internal();
@@ -284,7 +284,7 @@ phys_step_result phys_continuous_simulation::advance_time()
     return result;
 }
 
-// @address 0x6a3000 ?reset_collision_info_for_entities@phys_continuous_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@Vphys_bool@@@Z
+// @address 0x6b9320 ?reset_collision_info_for_entities@phys_continuous_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@Vphys_bool@@@Z
 void phys_continuous_simulation::reset_collision_info_for_entities(phys_entity **entities, int count, phys_world *world, phys_bool skip_reinit)
 {
     phys_simulation::reset_collision_info_for_entities(entities, count, world, skip_reinit);
@@ -294,7 +294,7 @@ void phys_continuous_simulation::reset_collision_info_for_entities(phys_entity *
         remove_toi_events_of_entity(entities[0]);
 }
 
-// @address 0x6a31f0 ?collide_agent_continuous@phys_continuous_simulation@@IAAXPAUphys_pair_agent_entry@@ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x6b9510 ?collide_agent_continuous@phys_continuous_simulation@@IAAXPAUphys_pair_agent_entry@@ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_continuous_simulation::collide_agent_continuous(phys_pair_agent_entry *pair_agent_entry,
     const phys_process_collision_input &input, phys_process_collision_output &output)
 {
@@ -313,7 +313,7 @@ void phys_continuous_simulation::collide_agent_continuous(phys_pair_agent_entry 
         add_toi_event(output, *pair_agent_entry);
 }
 
-// @address 0x6a38e0 ?collide_entities_narrowphase_ccd@phys_continuous_simulation@@QAAXPAPAVphys_entity@@HABUphys_process_collision_input@@@Z
+// @address 0x6b9c00 ?collide_entities_narrowphase_ccd@phys_continuous_simulation@@QAAXPAPAVphys_entity@@HABUphys_process_collision_input@@@Z
 void phys_continuous_simulation::collide_entities_narrowphase_ccd(phys_entity **entities, int count, const phys_process_collision_input &input)
 {
     process_entity_agents(entities, count, input,
@@ -322,7 +322,7 @@ void phys_continuous_simulation::collide_entities_narrowphase_ccd(phys_entity **
             CONTACT_SEARCH_DEFAULT);
 }
 
-// @address 0x6a5148 ??4phys_solver_info@@QAAAAU0@ABU0@@Z
+// @address 0x6bb468 ??4phys_solver_info@@QAAAAU0@ABU0@@Z
 phys_solver_info &phys_solver_info::operator=(const phys_solver_info &other)
 {
     m_one_const = other.m_one_const;
@@ -353,22 +353,22 @@ phys_solver_info &phys_solver_info::operator=(const phys_solver_info &other)
     return *this;
 }
 
-// @address 0x6a52f8 ??_Gphys_continuous_simulation@@UAAPAXI@Z
-// @address 0x650e50 ??0phys_simulation@@QAA@PAVphys_world@@@Z
-// @address 0x650ea0 ??1phys_simulation@@UAA@XZ
-// @address 0x6b3dd0 ??0phys_default_toi_resource_manager@@QAA@XZ
-// @address 0x6b3dc0 ??1phys_default_toi_resource_manager@@UAA@XZ
-// @address 0x60a298 ?allocate_chunk@phys_thread_memory@@QAAPAXHW4phys_memory_class@@@Z
-// @address 0x60a380 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
-// @address 0x60c180 ?reserve_array_storage@phys_array_util@@YAXPAXHH@Z
-// @address 0x5bec98 ?__first_virtual_table_function__@phys_object@@UAAXXZ
-// @address 0x650ef0 ?step_delta_time@phys_simulation@@UAA?AW4phys_step_result@@M@Z
-// @address 0x651f60 ?integrate_world@phys_simulation@@UAA?AW4phys_step_result@@M@Z
-// @address 0x651320 ?collide@phys_simulation@@UAA?AW4phys_step_result@@XZ
-// @address 0x652798 ?collide_entities_discrete@phys_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@ABVphys_step_info@@W4find_contacts_mode@1@@Z
-// @address 0x6a4878 ?simulate_toi@phys_continuous_simulation@@MAAXPAVphys_world@@AAUphys_toi_event@@M@Z
-// @address 0x648cb0 ??$quick_sort_recursive@PAVphys_constraint@@P6A?AVphys_bool@@PBV1@0@Z@phys_algorithm@@YAXPAPAVphys_constraint@@HHP6A?AVphys_bool@@PBV1@1@Z@Z
-// @address 0x648cb0 ??$quick_sort_recursive@PAVphys_entity@@P6A?AVphys_bool@@PBV1@0@Z@phys_algorithm@@YAXPAPAVphys_entity@@HHP6A?AVphys_bool@@PBV1@1@Z@Z
+// @address 0x6bb618 ??_Gphys_continuous_simulation@@UAAPAXI@Z
+// @address 0x6670d0 ??0phys_simulation@@QAA@PAVphys_world@@@Z
+// @address 0x667120 ??1phys_simulation@@UAA@XZ
+// @address 0x6ca0f0 ??0phys_default_toi_resource_manager@@QAA@XZ
+// @address 0x6ca0e0 ??1phys_default_toi_resource_manager@@UAA@XZ
+// @address 0x620448 ?allocate_chunk@phys_thread_memory@@QAAPAXHW4phys_memory_class@@@Z
+// @address 0x620530 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
+// @address 0x622318 ?reserve_array_storage@phys_array_util@@YAXPAXHH@Z
+// @address 0x233de8 ?__first_virtual_table_function__@phys_object@@UAAXXZ
+// @address 0x667170 ?step_delta_time@phys_simulation@@UAA?AW4phys_step_result@@M@Z
+// @address 0x6681e0 ?integrate_world@phys_simulation@@UAA?AW4phys_step_result@@M@Z
+// @address 0x6675a0 ?collide@phys_simulation@@UAA?AW4phys_step_result@@XZ
+// @address 0x668a18 ?collide_entities_discrete@phys_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@ABVphys_step_info@@W4find_contacts_mode@1@@Z
+// @address 0x6bab98 ?simulate_toi@phys_continuous_simulation@@MAAXPAVphys_world@@AAUphys_toi_event@@M@Z
+// @address 0x65eeb0 ??$quick_sort_recursive@PAVphys_constraint@@P6A?AVphys_bool@@PBV1@0@Z@phys_algorithm@@YAXPAPAVphys_constraint@@HHP6A?AVphys_bool@@PBV1@1@Z@Z
+// @address 0x65eeb0 ??$quick_sort_recursive@PAVphys_entity@@P6A?AVphys_bool@@PBV1@0@Z@phys_algorithm@@YAXPAPAVphys_entity@@HHP6A?AVphys_bool@@PBV1@1@Z@Z
 
 static __forceinline phys_bool is_fixed_or_keyframed(const phys_entity *entity)
 {
@@ -376,7 +376,7 @@ static __forceinline phys_bool is_fixed_or_keyframed(const phys_entity *entity)
     return phys_bool(type == 7 || type == 6);
 }
 
-// @address 0x6a1688 ?phys_toi_activate_fixed_constraints@@YAXAAV?$phys_array@Uphys_constraint_schema_info@@@@AAHH@Z
+// @address 0x6b79a8 ?phys_toi_activate_fixed_constraints@@YAXAAV?$phys_array@Uphys_constraint_schema_info@@@@AAHH@Z
 void phys_toi_activate_fixed_constraints(
     phys_array<phys_constraint_schema_info> &constraint_status, int &first_inactive_status, int tail_check_cnt)
 {
@@ -395,7 +395,7 @@ void phys_toi_activate_fixed_constraints(
     }
 }
 
-// @address 0x6a1780 ?phys_toi_activate_linked_constraints@@YAXAAV?$phys_array@Uphys_constraint_schema_info@@@@AAHAAV?$phys_fixed_array@E@@@Z
+// @address 0x6b7aa0 ?phys_toi_activate_linked_constraints@@YAXAAV?$phys_array@Uphys_constraint_schema_info@@@@AAHAAV?$phys_fixed_array@E@@@Z
 void phys_toi_activate_linked_constraints(
     phys_array<phys_constraint_schema_info> &constraint_status, int &first_inactive_status, phys_fixed_array<unsigned char> &entity_state)
 {
@@ -434,7 +434,7 @@ __forceinline void phys_continuous_simulation::notify_toi_event_removed(phys_toi
         event.m_properties);
 }
 
-// @address 0x6a1ed8 ?remove_toi_events_of_entities@phys_continuous_simulation@@IAAXPAPAVphys_entity@@H@Z
+// @address 0x6b81f8 ?remove_toi_events_of_entities@phys_continuous_simulation@@IAAXPAPAVphys_entity@@H@Z
 void phys_continuous_simulation::remove_toi_events_of_entities(phys_entity **entities, int count)
 {
     if (m_toi_events.getSize() == 0)
@@ -456,7 +456,7 @@ void phys_continuous_simulation::remove_toi_events_of_entities(phys_entity **ent
     }
 }
 
-// @address 0x6a2098 ?remove_toi_events_of_entity@phys_continuous_simulation@@IAAXPAVphys_entity@@@Z
+// @address 0x6b83b8 ?remove_toi_events_of_entity@phys_continuous_simulation@@IAAXPAVphys_entity@@@Z
 void phys_continuous_simulation::remove_toi_events_of_entity(phys_entity *entity)
 {
     for (int i = 0; i < m_toi_events.getSize(); i++)
@@ -470,7 +470,7 @@ void phys_continuous_simulation::remove_toi_events_of_entity(phys_entity *entity
     }
 }
 
-// @address 0x6a2bb8 ?phys_toi_backstep_freeze_island@@YAXMPAVphys_island@@AAV?$phys_fixed_array@E@@AAV?$phys_array@PAVphys_entity@@@@@Z
+// @address 0x6b8ed8 ?phys_toi_backstep_freeze_island@@YAXMPAVphys_island@@AAV?$phys_fixed_array@E@@AAV?$phys_array@PAVphys_entity@@@@@Z
 void phys_toi_backstep_freeze_island(float time, phys_island *island, phys_fixed_array<unsigned char> &entity_state, phys_array<phys_entity *> &active_entities)
 {
     for (int e = 0; e < island->m_island_entities.m_size; ++e)
@@ -495,7 +495,7 @@ void phys_toi_backstep_freeze_island(float time, phys_island *island, phys_fixed
     }
 }
 
-// @address 0x6a1cd8 ?remove_agent_collision_info@phys_continuous_simulation@@UAAXPAUphys_pair_agent_entry@@@Z
+// @address 0x6b7ff8 ?remove_agent_collision_info@phys_continuous_simulation@@UAAXPAUphys_pair_agent_entry@@@Z
 void phys_continuous_simulation::remove_agent_collision_info(phys_pair_agent_entry *pair_agent_entry)
 {
     for (int i = m_toi_events.getSize() - 1; i >= 0; i--)
@@ -507,7 +507,7 @@ void phys_continuous_simulation::remove_agent_collision_info(phys_pair_agent_ent
     }
 }
 
-// @address 0x6a2cc8 ?phys_toi_check_critical_final@@YA?AVphys_bool@@AAUphys_solver_resources@@ABV?$phys_array@Uphys_constraint_schema_info@@@@AAUphys_process_collision_input@@PAV?$phys_array@Uconstraint_violation_info@phys_toi_resource_manager@@@@@Z
+// @address 0x6b8fe8 ?phys_toi_check_critical_final@@YA?AVphys_bool@@AAUphys_solver_resources@@ABV?$phys_array@Uphys_constraint_schema_info@@@@AAUphys_process_collision_input@@PAV?$phys_array@Uconstraint_violation_info@phys_toi_resource_manager@@@@@Z
 class phys_bool phys_toi_check_critical_final(struct phys_solver_resources &p0,
     class phys_array<struct phys_constraint_schema_info> const &p1, struct phys_process_collision_input &p2,
     class phys_array<struct phys_toi_resource_manager::constraint_violation_info> *p3)
@@ -567,7 +567,7 @@ static __forceinline phys_bool phys_toi_is_constraint_interesting(phys_constrain
     return min_priority <= constraint->m_priority;
 }
 
-// @address 0x6a23b8 ?phys_toi_check_constraints@@YAXAAUphys_solver_resources@@AAUphys_process_collision_input@@AAV?$phys_array@Uphys_constraint_schema_info@@@@AAHW4constraint_priority@phys_constraint@@AAV?$phys_fixed_array@E@@ABV?$phys_array@PAVphys_entity@@@@AAV7@@Z
+// @address 0x6b86d8 ?phys_toi_check_constraints@@YAXAAUphys_solver_resources@@AAUphys_process_collision_input@@AAV?$phys_array@Uphys_constraint_schema_info@@@@AAHW4constraint_priority@phys_constraint@@AAV?$phys_fixed_array@E@@ABV?$phys_array@PAVphys_entity@@@@AAV7@@Z
 void phys_toi_check_constraints(phys_solver_resources &solver_resources, phys_process_collision_input &bridge_process_input,
     phys_array<phys_constraint_schema_info> &constraint_status, int &first_inactive_status,
     phys_constraint::constraint_priority min_priority, phys_fixed_array<unsigned char> &entity_state,
@@ -639,7 +639,7 @@ void phys_toi_check_constraints(phys_solver_resources &solver_resources, phys_pr
     phys_free_stack<phys_vec4>(orig_vel_stack);
 }
 
-// @address 0x6a2f08 ??1phys_continuous_simulation@@UAA@XZ
+// @address 0x6b9228 ??1phys_continuous_simulation@@UAA@XZ
 phys_continuous_simulation::~phys_continuous_simulation()
 {
     if (m_default_toi_resource_manager != 0)
@@ -647,7 +647,7 @@ phys_continuous_simulation::~phys_continuous_simulation()
 
 }
 
-// @address 0x6a3050 ?collide_island_narrowphase_ccd@phys_continuous_simulation@@QAAXPAVphys_island@@ABUphys_process_collision_input@@@Z
+// @address 0x6b9370 ?collide_island_narrowphase_ccd@phys_continuous_simulation@@QAAXPAVphys_island@@ABUphys_process_collision_input@@@Z
 void phys_continuous_simulation::collide_island_narrowphase_ccd(phys_island *toi_island, const phys_process_collision_input &input)
 {
     phys_process_collision_output process_output(toi_island);
@@ -682,7 +682,7 @@ void phys_continuous_simulation::collide_island_narrowphase_ccd(phys_island *toi
     }
 }
 
-// @address 0x6a18f0 ?phys_toi_restore_updated_transforms@@YAXPAVphys_island@@AAV?$phys_fixed_array@E@@@Z
+// @address 0x6b7c10 ?phys_toi_restore_updated_transforms@@YAXPAVphys_island@@AAV?$phys_fixed_array@E@@@Z
 void phys_toi_restore_updated_transforms(phys_island *island, phys_fixed_array<unsigned char> &entity_state)
 {
     for (int i = 0; i < island->m_island_entities.m_size; i++)
@@ -697,7 +697,7 @@ void phys_toi_restore_updated_transforms(phys_island *island, phys_fixed_array<u
 }
 
 class phys_dynamics_contact_manager;
-// @address 0x6a12f8 ?phys_toi_simple_collision_response@@YAXPAVphys_world@@ABUphys_toi_event@@MAAV?$phys_array@PAVphys_entity@@@@@Z
+// @address 0x6b7618 ?phys_toi_simple_collision_response@@YAXPAVphys_world@@ABUphys_toi_event@@MAAV?$phys_array@PAVphys_entity@@@@@Z
 void phys_toi_simple_collision_response(class phys_world *p0, struct phys_toi_event const &p1, float p2, class phys_array<class phys_entity *> &p3)
 {
     phys_entity *body[2] = { p1.m_island_entities[0], p1.m_island_entities[1] };
@@ -772,7 +772,7 @@ static __forceinline void phys_toi_update_manifold(phys_pair_agent_entry *entry,
         entry->m_contact_manager->process_contact(*entry->m_collider[0], *entry->m_collider[1], input, process_output);
 }
 
-// @address 0x6a21c8 ?phys_toi_update_entity_manifolds@@YAXPAVphys_entity@@W4constraint_priority@phys_constraint@@AAUphys_process_collision_input@@MAAV?$phys_fixed_array@E@@@Z
+// @address 0x6b84e8 ?phys_toi_update_entity_manifolds@@YAXPAVphys_entity@@W4constraint_priority@phys_constraint@@AAUphys_process_collision_input@@MAAV?$phys_fixed_array@E@@@Z
 void phys_toi_update_entity_manifolds(phys_entity *entity, phys_constraint::constraint_priority min_priority,
     phys_process_collision_input &input, float time, phys_fixed_array<unsigned char> &entity_state)
 {
@@ -805,7 +805,7 @@ void phys_toi_update_entity_manifolds(phys_entity *entity, phys_constraint::cons
 extern template void phys_algorithm::quick_sort_recursive(phys_constraint **, int, int, phys_bool (*)(const phys_constraint *, const phys_constraint *));
 extern template void phys_algorithm::quick_sort_recursive(phys_entity **, int, int, phys_bool (*)(const phys_entity *, const phys_entity *));
 
-// @address 0x6a2760 ?phys_toi_activate_entities_check@@YAXAAUphys_process_collision_input@@W4constraint_priority@phys_constraint@@MABV?$phys_array@PAVphys_entity@@@@AAV?$phys_fixed_array@E@@AAV4@AAV?$phys_array@PAVphys_constraint@@@@@Z
+// @address 0x6b8a80 ?phys_toi_activate_entities_check@@YAXAAUphys_process_collision_input@@W4constraint_priority@phys_constraint@@MABV?$phys_array@PAVphys_entity@@@@AAV?$phys_fixed_array@E@@AAV4@AAV?$phys_array@PAVphys_constraint@@@@@Z
 void phys_toi_activate_entities_check(phys_process_collision_input &collision_input,
     phys_constraint::constraint_priority min_priority, float time, const phys_array<phys_entity *> &to_be_activated,
     phys_fixed_array<unsigned char> &entity_state, phys_array<phys_entity *> &new_touched_bodies,
@@ -880,7 +880,7 @@ void phys_toi_activate_entities_check(phys_process_collision_input &collision_in
 }
 
 
-// @address 0x6a4458 ?reintegrate_recollide@phys_continuous_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@@Z
+// @address 0x6ba778 ?reintegrate_recollide@phys_continuous_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@@Z
 void phys_continuous_simulation::reintegrate_recollide(phys_entity **entities, int solver_entity_count, phys_world *world)
 {
     if (world->critical_ops_locked())
@@ -916,7 +916,7 @@ void phys_continuous_simulation::reintegrate_recollide(phys_entity **entities, i
 static __forceinline phys_bool phys_continuous_simulation_out_of_memory() {
     return phys_memory::get_singleton_instance().m_memory_state == phys_memory::MEMORY_STATE_EXHAUSTED; }
 
-// @address 0x6a4610 ?collide_internal@phys_continuous_simulation@@MAAXABVphys_step_info@@@Z
+// @address 0x6ba930 ?collide_internal@phys_continuous_simulation@@MAAXABVphys_step_info@@@Z
 void phys_continuous_simulation::collide_internal(const phys_step_info &step_info_in)
 {
     if (m_prev_step_result != PHYS_STEP_RESULT_SUCCESS)
@@ -976,7 +976,7 @@ void phys_continuous_simulation::collide_internal(const phys_step_info &step_inf
 
 
 
-// @address 0x6a3300 ?collide_entities_broadphase_ccd@phys_continuous_simulation@@QAAXPAPAVphys_entity@@HPAVphys_world@@PAC@Z
+// @address 0x6b9620 ?collide_entities_broadphase_ccd@phys_continuous_simulation@@QAAXPAPAVphys_entity@@HPAVphys_world@@PAC@Z
 void phys_continuous_simulation::collide_entities_broadphase_ccd(phys_entity **entities, int solver_entity_count, phys_world *world,
     signed char *export_finished)
 {
@@ -1163,7 +1163,7 @@ __forceinline void phys_continuous_simulation::collide_island_entities_ccd(
     }
 }
 
-// @address 0x6a4878 ?simulate_toi@phys_continuous_simulation@@MAAXPAVphys_world@@AAUphys_toi_event@@M@Z
+// @address 0x6bab98 ?simulate_toi@phys_continuous_simulation@@MAAXPAVphys_world@@AAUphys_toi_event@@M@Z
 void phys_continuous_simulation::simulate_toi(phys_world *world, phys_toi_event &event, float physics_delta_time)
 {
     if (!g_phys_toi_simulation_enabled)
@@ -1231,7 +1231,7 @@ static __forceinline phys_array<phys_pair_agent_sector *> &phys_continuous_simul
     return reinterpret_cast<phys_array<phys_pair_agent_sector *> &>(arr);
 }
 
-// @address 0x6a38f0 ?phys_toi_localized_solve@@YA?AW4phys_result@@ABUphys_toi_resources@@AAUphys_solver_resources@@AAUphys_toi_event@@AAVphys_toi_resource_manager@@PAVphys_world@@AAV?$phys_array@PAVphys_entity@@@@AAV?$phys_fixed_array@E@@@Z
+// @address 0x6b9c10 ?phys_toi_localized_solve@@YA?AW4phys_result@@ABUphys_toi_resources@@AAUphys_solver_resources@@AAUphys_toi_event@@AAVphys_toi_resource_manager@@PAVphys_world@@AAV?$phys_array@PAVphys_entity@@@@AAV?$phys_fixed_array@E@@@Z
 phys_result phys_toi_localized_solve(const phys_toi_resources &toi_resources, phys_solver_resources &solver_resources, phys_toi_event &event,
     phys_toi_resource_manager &toi_resource_manager, phys_world *world, phys_array<phys_entity *> &active_entities,
         phys_fixed_array<unsigned char> &entity_state)
@@ -1374,7 +1374,7 @@ phys_result phys_toi_localized_solve(const phys_toi_resources &toi_resources, ph
                 {
                     for (int i = 0; i < touched_bodies.getSize(); i++)
                     {
-                        // match: 0x6a38f0: named array bases preserve the indexed-load operand ranks.
+                        // match: 0x6b9c10: named array bases preserve the indexed-load operand ranks.
                         phys_entity **entities = touched_bodies.m_data;
                         if (entity_state[phys_continuous_simulation_entity(entities[i])->m_storage_idx] == 8)
                         {

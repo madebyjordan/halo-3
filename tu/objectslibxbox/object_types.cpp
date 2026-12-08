@@ -4,11 +4,11 @@
 #include "scenario/scenario_objects.h"
 #include "tag_files/tag_groups.h"
 #include "objects/object_header.h"
-// @address 0x349058 ?object_types_initialize@@YAXXZ
-// @address 0x112830 ?object_type_delete@@YAXJ@Z
-// @address 0x349448 ?object_type_new@@YA_NJPAUobject_placement_data@@PA_N@Z
-// @address 0x349560 ?object_type_place@@YAXJPBUs_scenario_object@@@Z
-// @address 0x3496a8 ?object_type_preprocess_node_orientations@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
+// @address 0x35ef30 ?object_types_initialize@@YAXXZ
+// @address 0x1226f8 ?object_type_delete@@YAXJ@Z
+// @address 0x35f320 ?object_type_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x35f438 ?object_type_place@@YAXJPBUs_scenario_object@@@Z
+// @address 0x35f580 ?object_type_preprocess_node_orientations@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
 #include <string.h>
 #include <math.h>
 #include "animations/animation_interpolation.h"
@@ -18,14 +18,14 @@
 #include "tag_files/string_ids.h"
 
 
-// @address 0x7fc360 first_object_type_definition
+// @address 0x81d3e0 first_object_type_definition
 object_type_definition *first_object_type_definition;
 extern "C" {
-// @address 0x73cc34 g_object_types_deleted_object_mask
+// @address 0x75cc4c g_object_types_deleted_object_mask
 unsigned long g_object_types_deleted_object_mask = 0xFFFFFFFF;
-// @address 0x73d028 g_object_types_deleted_player_mask
+// @address 0x75d040 g_object_types_deleted_player_mask
 unsigned long g_object_types_deleted_player_mask = 0xFFFFFFFF;
-// @address 0x73d504 g_unit_entering_state_names
+// @address 0x75d51c g_unit_entering_state_names
 // 660-663 are entering-state string ids with no string_ids.h names yet.
 long g_unit_entering_state_names[5] = { _string_id_enter, 660, 661, 662, 663 };
 }
@@ -693,9 +693,9 @@ void object_type_preprocess_node_orientations(long object_index, const c_static_
   if (type->preprocess_node_orientations) type->preprocess_node_orientations(object_index, node_mask, node_count, node_orientations);
  }
 }
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_object_types_ratio_epsilon = 0.0001f;
-// @address 0x2fbf28 object_type_preprocess_node_orientations
+// @address 0x311db8 object_type_preprocess_node_orientations
 extern "C" void object_type_preprocess_node_orientations(const c_interpolator_control *control, long node_count,
     const c_static_flags<255> *flags, const real_orientation *orientations, real_orientation *result_orientations)
 {

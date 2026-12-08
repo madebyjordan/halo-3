@@ -4,8 +4,8 @@
 #include "cseries/sort.h"
 #include "cseries/long_sort.h"
 #include "ai/ai_releasable_entry.h"
-// @address 0x115a00 ?qsort@?$templated_sort@J@@SAXPAJKP6A_NJJPBX@Z1@Z
-// @address 0x163258 ?qsort@?$templated_sort@F@@SAXPAFKP6A_NFFPBX@Z1@Z
+// @address 0x1258c8 ?qsort@?$templated_sort@J@@SAXPAJKP6A_NJJPBX@Z1@Z
+// @address 0x1732c8 ?qsort@?$templated_sort@F@@SAXPAFKP6A_NFFPBX@Z1@Z
 
 // shortsort of 12-byte records; its caller 0x1f0ac0 passes width 12 and the
 // ai priority compare
@@ -19,7 +19,7 @@ template <class T> static __forceinline void shortsort(T *lo, T *hi, bool (*comp
  }
 }
 
-// @address 0xf58a8 ?bsearch_elements@@YAJPBX0JJP6AJ000@Z0@Z
+// @address 0x105770 ?bsearch_elements@@YAJPBX0JJP6AJ000@Z0@Z
 long bsearch_elements(const void *key, const void *base, long count, long element_size,
                       long (*compare)(const void *, const void *, const void *), const void *context)
 {
@@ -107,7 +107,7 @@ template<> void templated_sort<short>::qsort(short *base, unsigned long count, b
  }
 }
 
-// @address 0x1f0ac0 ?qsort_elements@@YAXPAXIIP6A_NPBX11@Z1@Z
+// @address 0x200f90 ?qsort_elements@@YAXPAXIIP6A_NPBX11@Z1@Z
 static __forceinline bool sort_compare_entries(const void *first, const void *second, const void *context) {
  const s_ai_releasable_entry *a=(const s_ai_releasable_entry *)first,*b=(const s_ai_releasable_entry *)second;
  long pa=a->release_index,pb=b->release_index;
@@ -128,7 +128,7 @@ static __forceinline void sort_swap_elements(char *first,char *second,unsigned i
  }
 }
 void qsort_elements(void *base,unsigned int count,unsigned int width,bool (*compare)(const void *, const void *, const void *),const void *context) {
- // match: 0x1f0ac0: width==12 folds span divwu to mulhwu magic + li r5,12; removal emits divwu, mr args, width==0/align guard branches.
+ // match: 0x200f90: width==12 folds span divwu to mulhwu magic + li r5,12; removal emits divwu, mr args, width==0/align guard branches.
  __assume(width==12);
  bool (*volatile *home_compare)(const void *, const void *, const void *)=&compare;
  *home_compare=compare;
@@ -167,7 +167,7 @@ void qsort_elements(void *base,unsigned int count,unsigned int width,bool (*comp
  }
 }
 
-// @address 0x1f0dd8 shortsort_elements
+// @address 0x2012a8 shortsort_elements
 extern "C" void shortsort_elements(char *first,char *last,unsigned int width,bool aligned) {
  while(last>first) {
   char *it=first+12;

@@ -31,7 +31,7 @@ class c_gui_list_widget;
 class c_gui_list_item_widget;
 class c_gui_model_widget;
 
-// match: 0x48b028: preserve the owner's existing setter helper boundary; direct stores change its schedule.
+// match: 0x4a2208: preserve the owner's existing setter helper boundary; direct stores change its schedule.
 static __forceinline real_rgb_color *c_gui_widget_set_real_rgb_color(real_rgb_color *color, float red, float green, float blue)
 {
     color->red = red;
@@ -39,14 +39,14 @@ static __forceinline real_rgb_color *c_gui_widget_set_real_rgb_color(real_rgb_co
     color->blue = blue;
     return color;
 }
-// match: 0x48b028: preserve the owner's existing color setter boundary.
+// match: 0x4a2208: preserve the owner's existing color setter boundary.
 static __forceinline real_argb_color *c_gui_widget_set_real_argb_color(real_argb_color *color, float alpha, float red, float green, float blue)
 {
     color->alpha = alpha;
     c_gui_widget_set_real_rgb_color(&color->rgb, red, green, blue);
     return color;
 }
-// match: 0x48b028: preserve the owner's existing point setter boundary.
+// match: 0x4a2208: preserve the owner's existing point setter boundary.
 static __forceinline real_point3d *c_gui_widget_set_real_point3d(real_point3d *point, float x, float y, float z)
 {
     point->x = x;
@@ -54,14 +54,14 @@ static __forceinline real_point3d *c_gui_widget_set_real_point3d(real_point3d *p
     point->z = z;
     return point;
 }
-// match: 0x48b028: preserve the owner's existing vector setter boundary.
+// match: 0x4a2208: preserve the owner's existing vector setter boundary.
 static __forceinline real_vector2d *c_gui_widget_set_real_vector2d(real_vector2d *vector, float i, float j)
 {
     vector->i = i;
     vector->j = j;
     return vector;
 }
-// match: 0x48b028: preserve the owner's existing point setter boundary.
+// match: 0x4a2208: preserve the owner's existing point setter boundary.
 static __forceinline real_point2d *c_gui_widget_set_real_point2d(real_point2d *point, float x, float y)
 {
     point->x = x;
@@ -92,7 +92,7 @@ public:
     virtual s_runtime_core_widget_definition *get_core_definition() = 0; // slot 9
     virtual real_rectangle2d *get_current_bounds(real_rectangle2d *out); // slot 10
     virtual real_rectangle2d *get_container_current_bounds(real_rectangle2d *out); // slot 11
-    // match: 0x48bd90: the inline definition in c_gui_widget.cpp also supplies the vtable entry.
+    // match: 0x4a2f70: the inline definition in c_gui_widget.cpp also supplies the vtable entry.
     virtual __forceinline bool should_render(bool *render_with_bounds);
     virtual real_argb_color *get_cumulative_color_tint(real_argb_color *tint); // slot 13
     virtual bool can_receive_focus() { return false; } // slot 14
@@ -106,7 +106,7 @@ public:
     virtual c_gui_model_widget *create_model_widget(const s_model_widget_block *definition); // slot 22
     virtual void update(unsigned long current_milliseconds); // slot 23
     virtual void update_render_state(unsigned long current_milliseconds); // slot 24
-    // match: 0x48b028: shared inline baseline initialization also supplies the vtable entry.
+    // match: 0x4a2208: shared inline baseline initialization also supplies the vtable entry.
     virtual __forceinline void set_animated_state_baseline(s_animation_transform *baseline)
     {
         c_gui_widget_set_real_argb_color(&baseline->color, 1.0f, 1.0f, 1.0f, 1.0f);

@@ -1,7 +1,7 @@
 // interfacelibxbox/user_interface_objectives.obj: from the records 0x211d60 0x495878 0x495888 0x4959c8 0x495b10 0x495c00 0x495cf0 0x495d90 0x495da8
 // @compiler xdk6130
 #include "scenario/scenario.h"
-// @address 0x11df83c g_objectives_state
+// @address 0x120203c g_objectives_state
 extern "C" {
 __declspec(thread) signed char *g_objectives_state;
 }
@@ -24,12 +24,12 @@ __declspec(thread) signed char *g_objectives_state;
 #include "cache/restricted_memory_registration.h"
 #include "cache/restricted_memory_regions_inline.h"
 
-// @address 0x1ab008 ?ustrnzcat@@YAPA_WPA_WPB_WJ@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1bafe8 ?ustrnzcat@@YAPA_WPA_WPB_WJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
 
-// @address 0x4fd78 k_objectives_line_break
-// @rdata 0x8204fd78..0x8204fd80
+// @address 0x50568 k_objectives_line_break
+// @rdata 0x82050568..0x82050570
 const wchar_t k_objectives_line_break[] = { 0x000d, 0x000a, 0x0000, 0x0000 };
 // @rdata-end
 
@@ -40,13 +40,13 @@ void __tls_set_g_objectives_allocator(void *allocation)
     g_player_control_globals_deterministic = (s_player_control_deterministic_globals *)allocation;
 }
 
-// @address 0x495878 __tls_set_g_objectives_state_allocator
+// @address 0x4acb68 __tls_set_g_objectives_state_allocator
 void __tls_set_g_objectives_state_allocator(void *address)
 {
     g_objectives_state = (signed char *)address;
 }
 
-// @address 0x495b10 ?primary_objectives_string_id_from_index@@YAJJ@Z
+// @address 0x4ace00 ?primary_objectives_string_id_from_index@@YAJJ@Z
 long primary_objectives_string_id_from_index(long index)
 {
     long result = 0;
@@ -85,7 +85,7 @@ long primary_objectives_string_id_from_index(long index)
     return result;
 }
 
-// @address 0x495c00 ?secondary_objectives_string_id_from_index@@YAJJ@Z
+// @address 0x4acef0 ?secondary_objectives_string_id_from_index@@YAJJ@Z
 long secondary_objectives_string_id_from_index(long index)
 {
     long result = 0;
@@ -124,7 +124,7 @@ long secondary_objectives_string_id_from_index(long index)
     return result;
 }
 
-// @address 0x495cf0 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x4acfe0 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0), &__tls_set_g_objectives_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
@@ -141,7 +141,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
 }
 
 
-// @address 0x495da8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x4ad098 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_objectives_allocator>::deallocate(void *memory)
 {
@@ -150,14 +150,14 @@ template <> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)
     restricted_region_free_member(1, value);
 }
 
-// @address 0x495d90 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x4ad080 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_objectives_allocator>::allocate(unsigned int size, const char *name)
 {
     return (void *)reserve_memory(name, "", size, 0);
 }
 
-// @address 0x4959c8 ?user_interface_build_secondary_objectives_text@@YAXPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x4accb8 ?user_interface_build_secondary_objectives_text@@YAXPAV?$c_static_wchar_string@$0BAA@@@@Z
 void user_interface_build_secondary_objectives_text(c_static_wchar_string<256> *text)
 {
     long list = user_interface_objectives_scenario()->objectives_string_list.index;
@@ -212,7 +212,7 @@ void user_interface_build_secondary_objectives_text(c_static_wchar_string<256> *
     }
 }
 
-// @address 0x495888 ?user_interface_build_primary_objectives_text@@YAXPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x4acb78 ?user_interface_build_primary_objectives_text@@YAXPAV?$c_static_wchar_string@$0BAA@@@@Z
 void user_interface_build_primary_objectives_text(c_static_wchar_string<256> *text)
 {
     long list = user_interface_objectives_scenario()->objectives_string_list.index;
@@ -269,5 +269,5 @@ void user_interface_build_primary_objectives_text(c_static_wchar_string<256> *te
 c_objectives_allocation_manager g_objectives_allocator;
 
 // 0x827c341c bytes: 01 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF 00 00 00 1E
-// @address 0x7c341c g_lobby_location_manager
+// @address 0x7e3e7c g_lobby_location_manager
 c_gui_location_manager g_lobby_location_manager = { true, 0, false, 0xFFFFFFFF, 30 };

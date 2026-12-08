@@ -25,7 +25,7 @@ extern "C" {
 #include "networking/online/online_rich_presence_constants.h"
 #include "cseries/crt_xdk.h"
 #include "xbox/online_services.h"
-// @address 0x73a7ac k_rich_presence_context_ids
+// @address 0x75a7bc k_rich_presence_context_ids
 unsigned long k_rich_presence_context_ids[6] = { 0x17, 0x1b, 0x1a, 0x1c, 0x1d, 0x8001 };
 }
 
@@ -67,7 +67,7 @@ static __forceinline bool online_rich_presence_in_squad_session(c_network_sessio
     }
     return in_session;
 }
-// @address 0x405aa8 ?update@c_online_rich_presence_manager@@QAAXXZ
+// @address 0x41c588 ?update@c_online_rich_presence_manager@@QAAXXZ
 void c_online_rich_presence_manager::update()
 {
     const bool initialized = online_presence_life_cycle_globals().initialized;
@@ -163,7 +163,7 @@ void c_online_rich_presence_manager::update()
     }
 }
 
-// @address 0x405e80 ?set_presence_state_to_game@c_online_rich_presence_manager@@AAAXXZ
+// @address 0x41c960 ?set_presence_state_to_game@c_online_rich_presence_manager@@AAAXXZ
 void c_online_rich_presence_manager::set_presence_state_to_game()
 {
     long game_mode = ((long)::network_life_cycle_squad_session_get_ui_game_mode());

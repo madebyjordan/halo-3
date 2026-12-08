@@ -37,12 +37,12 @@
 #include "memory/data.h"
 #include "objects/object_type_access.h"
 #include "ai/firing_position_ref_inline.h"
-// @address 0x56e590 ?flight_evaluation_cache_add_area@@YAXPAUflight_evaluation_cache@@FF@Z
-// @address 0x56e7f0 ?flight_test_points@@YA_NPBTreal_point3d@@0JJ@Z
-// @address 0x56e9f8 ?test_cache_entry_internal@@YAFPBTreal_point3d@@JFPAUflight_evaluation_cache@@@Z
-// @address 0x56eac0 ?flight_hint_any_point_visible@@YA_NJPBTreal_point3d@@JPAUflight_evaluation_cache@@@Z
-// @address 0x56ebc8 ?firing_position_path_3d_available@@YA_NPBTreal_point3d@@JUfiring_position_ref@@PAUflight_evaluation_cache@@@Z
-// @address 0x56ed30 ?path_3d_available@@YA_NPBTreal_point3d@@PBVc_ai_point3d@@JUfiring_position_ref@@PAUflight_evaluation_cache@@@Z
+// @address 0x588390 ?flight_evaluation_cache_add_area@@YAXPAUflight_evaluation_cache@@FF@Z
+// @address 0x5885f0 ?flight_test_points@@YA_NPBTreal_point3d@@0JJ@Z
+// @address 0x5887f8 ?test_cache_entry_internal@@YAFPBTreal_point3d@@JFPAUflight_evaluation_cache@@@Z
+// @address 0x5888c0 ?flight_hint_any_point_visible@@YA_NJPBTreal_point3d@@JPAUflight_evaluation_cache@@@Z
+// @address 0x5889c8 ?firing_position_path_3d_available@@YA_NPBTreal_point3d@@JUfiring_position_ref@@PAUflight_evaluation_cache@@@Z
+// @address 0x588b30 ?path_3d_available@@YA_NPBTreal_point3d@@PBVc_ai_point3d@@JUfiring_position_ref@@PAUflight_evaluation_cache@@@Z
 
 
 
@@ -231,9 +231,9 @@ static __forceinline const real_point3d *path_flying_hint_point(const s_flight_p
 {
   return &(hint->data)[point_index];
 }
-// @rdata 0x82021694 path_flying_maximum_distance
+// @rdata 0x82021784 path_flying_maximum_distance
 static const float path_flying_maximum_distance = 3.402823466e38f;
-// @address 0x56ee00 ?flight_hint_build_3d_path@@YA_NPBTreal_point3d@@JUfiring_position_ref@@PAUflight_evaluation_cache@@PAUpath_result@@@Z
+// @address 0x588c00 ?flight_hint_build_3d_path@@YA_NPBTreal_point3d@@JUfiring_position_ref@@PAUflight_evaluation_cache@@PAUpath_result@@@Z
 bool flight_hint_build_3d_path(const real_point3d *start, long unit_index, firing_position_ref reference, flight_evaluation_cache *cache, path_result *result)
 {
   float best_distance = path_flying_maximum_distance;
@@ -409,7 +409,7 @@ static __forceinline long object_get_ultimate_parent_inline(long object_index)
   return ultimate_index;
 }
 
-// @address 0x56f510 ?path_3d_build_path@@YA_NJPAVc_destination_orders@@PBTreal_point3d@@PBVc_path_destination@@Ufiring_position_ref@@PAUflight_evaluation_cache@@JPAUpath_result@@@Z
+// @address 0x589310 ?path_3d_build_path@@YA_NJPAVc_destination_orders@@PBTreal_point3d@@PBVc_path_destination@@Ufiring_position_ref@@PAUflight_evaluation_cache@@JPAUpath_result@@@Z
 bool path_3d_build_path(long actor_index, c_destination_orders *destination_orders, const real_point3d *point,
     const c_path_destination *path_destination, firing_position_ref reference, flight_evaluation_cache *cache,
     long second_ignore_object_index, path_result *result)

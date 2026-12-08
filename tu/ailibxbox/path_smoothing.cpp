@@ -35,7 +35,7 @@ static __forceinline float path_smoothing_normalize2d(real_vector2d *v)
     return length;
 }
 
-// @address 0x11efd8 ?find_turning_point@@YA_NFPBTreal_point3d@@MJ_NF11PAT1@@Z
+// @address 0x12eea8 ?find_turning_point@@YA_NFPBTreal_point3d@@MJ_NF11PAT1@@Z
 bool find_turning_point(short structure_bsp_index, const real_point3d *point, float radius, long link_index, bool clockwise,
     short projection, bool sign, bool unused, real_point3d *turning_point)
 {
@@ -243,7 +243,7 @@ bool find_turning_point(short structure_bsp_index, const real_point3d *point, fl
     return valid;
 }
 
-// @address 0x11f8d0 ?find_avoidance_point@@YAXPBTreal_point3d@@00M_NF1PAT1@@Z
+// @address 0x12f7a0 ?find_avoidance_point@@YAXPBTreal_point3d@@00M_NF1PAT1@@Z
 void find_avoidance_point(union real_point3d const *a, union real_point3d const *center, union real_point3d const *b, float radius,
     bool left, short index, bool flag, union real_point3d *out)
 {
@@ -275,7 +275,7 @@ void find_avoidance_point(union real_point3d const *a, union real_point3d const 
         point_from_line2d(&tangents[0], &direction, distance, &out->xy);
     }
 }
-// @address 0x575930 ?find_tangent_point@@YAXPBTreal_point2d@@0M_NPAT1@@Z
+// @address 0x58f6f8 ?find_tangent_point@@YAXPBTreal_point2d@@0M_NPAT1@@Z
 void find_tangent_point(const real_point2d *point, const real_point2d *center, float radius, bool left, real_point2d *tangent)
 {
     const float zero = 0.0f;
@@ -310,7 +310,7 @@ void find_tangent_point(const real_point2d *point, const real_point2d *center, f
 
 static const float k_path_smoothing_two_pi = 6.2831855f;
 
-// @address 0x575ab0 ?choose_turning_point@@YA_NPBTreal_point3d@@0000@Z
+// @address 0x58f878 ?choose_turning_point@@YA_NPBTreal_point3d@@0000@Z
 bool choose_turning_point(const real_point3d *start, const real_point3d *left, const real_point3d *right, const real_point3d *middle, const real_point3d *end)
 {
     bool result;
@@ -366,7 +366,7 @@ static __forceinline bool path_smoothing_process_step(const path_step *step)
     return step->type == NONE && step->sector.valid();
 }
 
-// @address 0xce208 ?path_smooth@@YAXPAUpath_state@@FPBUpath_step@@PAFPAU2@PA_N@Z
+// @address 0xde028 ?path_smooth@@YAXPAUpath_state@@FPBUpath_step@@PAFPAU2@PA_N@Z
 void path_smooth(path_state *state, short raw_step_count, const path_step *raw_steps, short *smoothed_step_count, path_step *smoothed_steps,
     bool *steps_finish_path)
 {

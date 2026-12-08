@@ -12,7 +12,7 @@
 
 #include "ai/zone_access.h"
 
-// @address 0x72cfbc ?ZONE_AREA_REF_NONE@@3Uzone_area_ref@@A
+// @address 0x74cfbc ?ZONE_AREA_REF_NONE@@3Uzone_area_ref@@A
 zone_area_ref ZONE_AREA_REF_NONE = { { { NONE, NONE } } };
 
 area_definition *zone_get_area(short zone_index, short area_index)

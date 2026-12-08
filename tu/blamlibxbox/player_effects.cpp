@@ -2,13 +2,13 @@
 #include "interface/chud/chud_dispose_state_types.h"
 // @flags /TP /O2 /Oc
 #include "game/player_control_globals.h"
-// @address 0x361a8 k_random_direction_table
+// @address 0x367a0 k_random_direction_table
 #include "math/random_math.h"
 #include "memory/tls_data_arrays.h"
 #include "effects/player_effect_tls.h"
 #include "memory/tls_globals.h"
 #include "multithreading/thread_tls.h"
-// @address 0x23e428 ?player_effect_initialize_for_new_map@@YAXXZ
+// @address 0x24efd8 ?player_effect_initialize_for_new_map@@YAXXZ
 #include "cseries/crt_xdk.h"
 #include "math/real_math_types.h"
 #include "math/real_math.h"
@@ -47,7 +47,7 @@
 #include "effects/player_effect_types.h"
 #include "effects/player_effect_globals_types.h"
 extern "C" {
-// @address 0x7ea8d4 g_scripted_player_effect_screen_fade_color
+// @address 0x80b954 g_scripted_player_effect_screen_fade_color
 }
 
 #include "game/game_time_inline.h"
@@ -110,7 +110,7 @@ static __forceinline void rumble_player_clear(long user_index)
         player->entries[index].intensity = 1.0f;
     }
 }
-// @address 0x11a8c0 ?player_effect_update@@YAXXZ
+// @address 0x12a788 ?player_effect_update@@YAXXZ
 void player_effect_update()
 {
     if (((s_player_effect_globals *)g_player_effect_globals)->player_effect_index != NONE &&
@@ -149,7 +149,7 @@ void player_effect_update()
     }
 }
 
-// @address 0x23e3e0 ?player_effect_initialize@@YAXXZ
+// @address 0x24ef90 ?player_effect_initialize@@YAXXZ
 void player_effect_initialize(void)
 {
     g_player_effect_globals = (s_player_effect_globals *)g_player_effect_globals_allocator.reserve_memory(
@@ -169,12 +169,12 @@ void player_effect_initialize_for_new_map()
     g_scripted_player_effect_screen_fade_color = *black;
 }
 
-// @address 0x5bec98 ?player_effect_dispose@@YAXXZ
+// @address 0x233de8 ?player_effect_dispose@@YAXXZ
 void player_effect_dispose(void)
 {
 }
 
-// @address 0x5bec98 ?player_effect_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?player_effect_dispose_from_old_map@@YAXXZ
 void player_effect_dispose_from_old_map(void)
 {
 }
@@ -195,7 +195,7 @@ static __forceinline long player_effect_unit_player(long index)
 }
 
 
-// @address 0x23e4b8 player_effect_start
+// @address 0x24f068 player_effect_start
 extern "C" void player_effect_start(long unit_index, long user_index, long effect_index, const s_damage_owner *owner,
     const real_vector3d *direction, float magnitude, float duration, long flags, bool extra)
 {
@@ -229,13 +229,13 @@ extern "C" void player_effect_start(long unit_index, long user_index, long effec
 // per-thread address. One of a family of identical allocators that differ
 // only in the layout index, the update callback and the thread-local pointer.
 
-// @address 0x23e3d0 ?__tls_set_g_player_effect_globals_allocator@@YAXPAX@Z
+// @address 0x24ef80 ?__tls_set_g_player_effect_globals_allocator@@YAXPAX@Z
 
 
 
 
 
-// @address 0x12c528 ?matrix4x3_rotation_from_axis_and_angle@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@MM@Z
+// @address 0x13c498 ?matrix4x3_rotation_from_axis_and_angle@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@MM@Z
 
 static __forceinline float player_effect_ticks_to_seconds(float ticks)
 {
@@ -290,7 +290,7 @@ static __forceinline void player_effect_start_chud_directional_damage(long user,
         chud_persistent_user_data()[user].m_directional_damage.start(direction, duration, type, intensity, first, second, color);
 }
 
-// @address 0x23e610 player_effect_start_response
+// @address 0x24f1c0 player_effect_start_response
 extern "C" void player_effect_start_response(long unit_index, long user_index, long response_index, const s_damage_owner *owner,
     const real_vector3d *direction, float magnitude, float scale, long apply_flash, bool extra)
 {
@@ -320,7 +320,7 @@ extern "C" void player_effect_start_response(long unit_index, long user_index, l
     }
 }
 
-// @address 0x23ed80 player_effect_update_screen_tint
+// @address 0x24f930 player_effect_update_screen_tint
 extern "C" void player_effect_update_screen_tint(long user_index, player_effect_datum *effect, const void *tint, float scale)
 {
     const s_damage_response_screen_tint_definition *definition = (const s_damage_response_screen_tint_definition *)tint;
@@ -342,7 +342,7 @@ extern "C" void player_effect_update_screen_tint(long user_index, player_effect_
     effect->tint_ticks = (short)ticks;
 }
 
-// @address 0x23e7e0 ?scripted_player_effect_screen_fade_in@@YAXMMMF@Z
+// @address 0x24f390 ?scripted_player_effect_screen_fade_in@@YAXMMMF@Z
 void scripted_player_effect_screen_fade_in(float red, float green, float blue, short ticks)
 {
     if (player_effects_time_initialized()) {
@@ -356,7 +356,7 @@ void scripted_player_effect_screen_fade_in(float red, float green, float blue, s
     }
 }
 
-// @address 0x23e908 ?scripted_player_effect_screen_fade_out@@YAXMMMF@Z
+// @address 0x24f4b8 ?scripted_player_effect_screen_fade_out@@YAXMMMF@Z
 void scripted_player_effect_screen_fade_out(float red, float green, float blue, short ticks)
 {
     if (player_effects_time_initialized()) {
@@ -379,7 +379,7 @@ static __forceinline float player_effect_tint_multiplier(float amount, float sca
     return value;
 }
 
-// @address 0x23ea30 ?player_effect_get_screen_tint_multiplier@@YAXJPATreal_rgb_color@@@Z
+// @address 0x24f5e0 ?player_effect_get_screen_tint_multiplier@@YAXJPATreal_rgb_color@@@Z
 void player_effect_get_screen_tint_multiplier(long user_index, real_rgb_color *multiplier)
 {
     multiplier->red = 1.0f;
@@ -387,7 +387,7 @@ void player_effect_get_screen_tint_multiplier(long user_index, real_rgb_color *m
     multiplier->blue = 1.0f;
     if (user_index != NONE) {
         player_effect_datum *effect = player_effect_get(user_index);
-        // match: 0x23ea30: pointer __restrict qualifier prevents alias reload
+        // match: 0x24f5e0: pointer __restrict qualifier prevents alias reload
         s_damage_response_screen_tint_definition * __restrict tint = &effect->tint;
         if (effect->tint_ticks > 0 || (effect->flags & 2)) {
             float scale = 1.0f;
@@ -400,8 +400,8 @@ void player_effect_get_screen_tint_multiplier(long user_index, real_rgb_color *m
     }
 }
 
-// @address 0x179248 ?player_effect_get_screen_flash@@YAXJPAUrender_screen_flash@@@Z
-// match: 0x179248: pointer __restrict qualifier prevents alias reload
+// @address 0x1892c0 ?player_effect_get_screen_flash@@YAXJPAUrender_screen_flash@@@Z
+// match: 0x1892c0: pointer __restrict qualifier prevents alias reload
 void player_effect_get_screen_flash(long user_index, render_screen_flash *__restrict flash)
 {
     s_player_effect_globals *globals = (s_player_effect_globals *)g_player_effect_globals;
@@ -432,7 +432,7 @@ void player_effect_get_screen_flash(long user_index, render_screen_flash *__rest
     }
 }
 
-// @address 0x23eb20 ?get_shake_matrix@@YAXMMPAUreal_matrix4x3@@@Z
+// @address 0x24f6d0 ?get_shake_matrix@@YAXMMPAUreal_matrix4x3@@@Z
 void get_shake_matrix(float translation, float rotation, real_matrix4x3 *matrix)
 {
     s_player_effect_globals *globals = (s_player_effect_globals *)g_player_effect_globals;
@@ -454,7 +454,7 @@ void get_shake_matrix(float translation, float rotation, real_matrix4x3 *matrix)
     }
 }
 
-// @address 0x23ec88 ?player_effect_update_screen_flash@@YAXJPAUplayer_effect_datum@@PBUs_damage_response_screen_flash_definition@@M@Z
+// @address 0x24f838 ?player_effect_update_screen_flash@@YAXJPAUplayer_effect_datum@@PBUs_damage_response_screen_flash_definition@@M@Z
 void player_effect_update_screen_flash(
     long user_index, player_effect_datum *effect, const s_damage_response_screen_flash_definition *definition, float magnitude)
 {
@@ -472,7 +472,7 @@ void player_effect_update_screen_flash(
     }
 }
 
-// @address 0x23f188 player_effect_update_camera_shake
+// @address 0x24fd38 player_effect_update_camera_shake
 void player_effect_update_camera_shake(long user_index, player_effect_datum *effect, const s_damage_response_camera_shake_definition *definition, float scale)
 {
     float shake_scale = scale;
@@ -485,7 +485,7 @@ void player_effect_update_camera_shake(long user_index, player_effect_datum *eff
     }
 }
 
-// @address 0x23f258 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_effect_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x24fe08 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_effect_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_player_effect_globals_allocator>::reserve_memory(
@@ -503,7 +503,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 }
 
 
-// @address 0x23f2f8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_effect_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x24fea8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_effect_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_player_effect_globals_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -721,7 +721,7 @@ static void player_effect_apply_camera_effect_matrix_eased(long user_index, real
 }
 #endif
 
-// @address 0x12bf98 ?player_effect_apply_camera_effect_matrix@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x13bf08 ?player_effect_apply_camera_effect_matrix@@YAXJPAUreal_matrix4x3@@@Z
 void player_effect_apply_camera_effect_matrix(long user_index, real_matrix4x3 *matrix)
 {
     if (user_index == -1) return;
@@ -802,12 +802,12 @@ void player_effect_apply_camera_effect_matrix(long user_index, real_matrix4x3 *m
     matrix4x3_compute_product(matrix, &effect, matrix);
 }
 
-// @address 0x72d076 ?g_render_enable_screen_flashes@@3_NA
+// @address 0x74d076 ?g_render_enable_screen_flashes@@3_NA
 bool g_render_enable_screen_flashes = true;
-// @address 0x72d077 ?player_effects_enabled@@3_NA
+// @tu0-address 0x72d077 ?player_effects_enabled@@3_NA
 bool player_effects_enabled = true;
 
-// @address 0x18ee00 ?player_effect_render@@YAXJ@Z
+// @address 0x19ea48 ?player_effect_render@@YAXJ@Z
 void player_effect_render(long user_index)
 {
     render_screen_flash flash;
@@ -911,7 +911,7 @@ static __forceinline const real_euler_angles2d *player_effects_control_get_facin
 }
 
 
-// @address 0x23ee80
+// @address 0x24fa30
 void player_effect_update_camera_impulse(long user_index, player_effect_datum *effect,
     const s_damage_response_camera_impulse_definition *impulse, const real_vector3d *direction, float scale)
 {
@@ -950,7 +950,7 @@ void player_effect_update_camera_impulse(long user_index, player_effect_datum *e
     }
 }
 
-// @address 0x11df6cc g_player_effect_globals
+// @address 0x1201ecc g_player_effect_globals
 __declspec(thread) s_player_effect_globals *g_player_effect_globals;
 
 t_player_effect_globals_allocator g_player_effect_globals_allocator;

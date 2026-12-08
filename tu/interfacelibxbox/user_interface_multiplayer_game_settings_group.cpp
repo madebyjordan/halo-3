@@ -13,7 +13,7 @@
 #include "game/game_engine_base_variant.h"
 #include "interface/text_value_pair_types.h"
 
-// @address 0x4f41f8 ?get_sandbox_object_property_values@@YAPBUs_object_properties_tag_block_definition@@XZ
+// @address 0x50e038 ?get_sandbox_object_property_values@@YAPBUs_object_properties_tag_block_definition@@XZ
 const s_object_properties_tag_block_definition *get_sandbox_object_property_values(void)
 {
     void *result = 0;
@@ -28,7 +28,7 @@ const s_object_properties_tag_block_definition *get_sandbox_object_property_valu
     return (const s_object_properties_tag_block_definition *)result;
 }
 
-// @address 0x4f4198 multiplayer_variant_settings_interface_definition_try_and_get_master
+// @address 0x50dfd8 multiplayer_variant_settings_interface_definition_try_and_get_master
 const s_multiplayer_variant_settings_interface_definition *multiplayer_variant_settings_interface_definition_try_and_get_master(void)
 {
     const s_multiplayer_variant_settings_interface_definition *result = 0;
@@ -39,7 +39,7 @@ const s_multiplayer_variant_settings_interface_definition *multiplayer_variant_s
     return result;
 }
 
-// @address 0x4f4400 ?get_player_trait_parameter_from_template_parameter@@YA?AW4e_game_variant_parameter@@W4e_game_engine_category@@W41@@Z
+// @address 0x50e240 ?get_player_trait_parameter_from_template_parameter@@YA?AW4e_game_variant_parameter@@W4e_game_engine_category@@W41@@Z
 e_game_variant_parameter get_player_trait_parameter_from_template_parameter(
     e_game_engine_category category, e_game_variant_parameter template_parameter)
 {
@@ -227,7 +227,7 @@ e_game_variant_parameter get_player_trait_parameter_from_template_parameter(
 }
 
 
-// @address 0x4f47a0 text_value_pair_definition_try_and_get_recursive
+// @address 0x50e5e0 text_value_pair_definition_try_and_get_recursive
 void *text_value_pair_definition_try_and_get_recursive(const s_multiplayer_variant_settings_interface_definition *node, int key)
 {
     void *result = 0;
@@ -272,7 +272,7 @@ void *text_value_pair_definition_try_and_get_recursive(const s_multiplayer_varia
     return result;
 }
 
-// @address 0x4f4908 variant_setting_edit_reference_try_and_get_by_setting_recursive
+// @address 0x50e748 variant_setting_edit_reference_try_and_get_by_setting_recursive
 const s_variant_setting_edit_reference *variant_setting_edit_reference_try_and_get_by_setting_recursive(
     const s_multiplayer_variant_settings_interface_definition *definition, long category)
 {
@@ -311,9 +311,9 @@ const s_variant_setting_edit_reference *variant_setting_edit_reference_try_and_g
     return result;
 }
 
-// @address 0x4f4260 ?get_text_value_pair_value_from_variant_parameter_value@@YA_NPBVc_game_variant@@W4e_game_variant_parameter@@1PAUs_text_value_pair@@PAFPAPBUs_text_value_pair_definition@@@Z
+// @address 0x50e0a0 ?get_text_value_pair_value_from_variant_parameter_value@@YA_NPBVc_game_variant@@W4e_game_variant_parameter@@1PAUs_text_value_pair@@PAFPAPBUs_text_value_pair_definition@@@Z
 bool get_text_value_pair_value_from_variant_parameter_value(const c_game_variant *variant, e_game_variant_parameter parameter,
-    // match: 0x4f4260: pointer __restrict qualifier prevents alias reload
+    // match: 0x50e0a0: pointer __restrict qualifier prevents alias reload
     e_game_variant_parameter template_parameter, s_text_value_pair *pair, short *__restrict out_index,
     const s_text_value_pair_definition **definition)
 {

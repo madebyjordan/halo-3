@@ -24,11 +24,11 @@
 #include "math/real_math_trigonometry.h"
 #include "cseries/cseries.h"
 #include "tag_files/string_ids.h"
-// @address 0x375980 ?compute_throttle@c_vehicle_type_vtol@@CAXJPIATreal_vector3d@@@Z
-// @address 0x3768d8 ?interpolate_lift_angles@c_vehicle_type_vtol@@CAXJPAM0PBM_N@Z
-// @address 0x376c58 ?update_rotor_damping@c_vehicle_type_vtol@@CAXJ@Z
-// @address 0x376da0 ?process_animation_channels@c_vehicle_type_vtol@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
-// @address 0x376f48 ?compute_function_value@c_vehicle_type_vtol@@QAA_NJJPAMPA_N@Z
+// @address 0x38b8a0 ?compute_throttle@c_vehicle_type_vtol@@CAXJPIATreal_vector3d@@@Z
+// @address 0x38c7f8 ?interpolate_lift_angles@c_vehicle_type_vtol@@CAXJPAM0PBM_N@Z
+// @address 0x38cb78 ?update_rotor_damping@c_vehicle_type_vtol@@CAXJ@Z
+// @address 0x38ccc0 ?process_animation_channels@c_vehicle_type_vtol@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
+// @address 0x38ce68 ?compute_function_value@c_vehicle_type_vtol@@QAA_NJJPAMPA_N@Z
 #include <math.h>
 #include <float.h>
 #include "animations/mixing_board/channels/animation_channel.h"
@@ -74,7 +74,7 @@ static __forceinline float vehicle_type_vtol_desired_acceleration(float velocity
 }
 }
 
-// match: 0x375980: without restrict the *throttle store forces a second datum-table walk reloading vehicle instead of reusing r11
+// match: 0x38b8a0: without restrict the *throttle store forces a second datum-table walk reloading vehicle instead of reusing r11
 void c_vehicle_type_vtol::compute_throttle(long vehicle_index, real_vector3d *__restrict throttle)
 {
     vehicle_datum *vehicle = (vehicle_datum *)object_get_and_verify_type(vehicle_index, 2);
@@ -120,10 +120,10 @@ void c_vehicle_type_vtol::interpolate_lift_angles(long object_index, float *angl
 }
 
 
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float k_vehicle_type_vtol_turn_max_velocity = FLT_MAX;
 
-// @address 0x376a28 vehicle_type_vtol_compute_turn_output
+// @address 0x38c948 vehicle_type_vtol_compute_turn_output
 extern "C" float vehicle_type_vtol_compute_turn_output(long object_index, const s_havok_vehicle_physics_instance *input)
 {
     vehicle_datum *unit = (vehicle_datum *)object_get_and_verify_type(object_index, 2);
@@ -235,7 +235,7 @@ bool c_vehicle_type_vtol::compute_function_value(long vehicle_index, long functi
     return result;
 }
 
-// @address 0x377030 ?compute_engine_scales@c_vehicle_type_vtol@@ABAXPAM0@Z
+// @address 0x38cf50 ?compute_engine_scales@c_vehicle_type_vtol@@ABAXPAM0@Z
 void c_vehicle_type_vtol::compute_engine_scales(float * scale_a, float * scale_b) const
 {
     float a = 0.0f;
@@ -253,7 +253,7 @@ void c_vehicle_type_vtol::compute_engine_scales(float * scale_a, float * scale_b
 const float k_real_max = FLT_MAX;
 const float k_real_min = -FLT_MAX;
 
-// @address 0x377118 vehicle_type_vtol_compute_altitude_acceleration
+// @address 0x38d038 vehicle_type_vtol_compute_altitude_acceleration
 extern "C" float vehicle_type_vtol_compute_altitude_acceleration(float velocity, float acceleration, float minimum, float maximum, float distance)
 {
     float tick_length = game_tick_length();
@@ -281,7 +281,7 @@ extern "C" float vehicle_type_vtol_compute_altitude_acceleration(float velocity,
     desired_velocity = MIN(MAX(desired_velocity, lower_limit), upper_limit);
     return MIN(MAX((desired_velocity - velocity) / game_tick_length(), minimum), maximum);
 }
-// @address 0x3772d0 vehicle_type_vtol_compute_damped_response
+// @address 0x38d1f0 vehicle_type_vtol_compute_damped_response
 extern "C" float vehicle_type_vtol_compute_damped_response(bool clamp_to_infinity, bool scale_by_time, float time, float target,
     float acceleration, float velocity, float max_velocity, float friction, float exponent, bool instant, float *scale)
 {
@@ -316,9 +316,9 @@ extern "C" float vehicle_type_vtol_compute_damped_response(bool clamp_to_infinit
 }
 
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_vehicle_type_vtol_normalization_epsilon = 0.0001f;
-// match: 0x3761e0: the lift-direction normalize is expanded in place; the shared normalize3d_with_default stays a call there
+// match: 0x38c100: the lift-direction normalize is expanded in place; the shared normalize3d_with_default stays a call there
 static __forceinline float vehicle_type_vtol_normalize3d_with_default(real_vector3d *vector, const real_vector3d *fallback)
 {
     float length = sqrtf(vector->i * vector->i + vector->j * vector->j + vector->k * vector->k);
@@ -331,7 +331,7 @@ static __forceinline float vehicle_type_vtol_normalize3d_with_default(real_vecto
     }
 }
 
-// @address 0x3761e0 ?update_lift_vector@c_vehicle_type_vtol@@AAAXJPBUs_havok_vehicle_physics_instance@@PBTreal_vector3d@@MJPAT3@PATreal_point3d@@PATreal_euler_angles2d@@4PATreal_vector2d@@5PAM@Z
+// @address 0x38c100 ?update_lift_vector@c_vehicle_type_vtol@@AAAXJPBUs_havok_vehicle_physics_instance@@PBTreal_vector3d@@MJPAT3@PATreal_point3d@@PATreal_euler_angles2d@@4PATreal_vector2d@@5PAM@Z
 void c_vehicle_type_vtol::update_lift_vector(long object_index, const s_havok_vehicle_physics_instance *havok,
     const real_vector3d *input_vector, float scale, long marker_name, real_vector3d *lift_vector, real_point3d *position,
     real_euler_angles2d *angles, real_euler_angles2d *angles2, real_vector2d *velocity, real_vector2d *velocity2, float *out_value)
@@ -450,7 +450,7 @@ static __forceinline void vehicle_type_vtol_apply_upright_torque(
         axis, magnitude, torque);
 }
 
-// @address 0x375b18 ?update_physics@c_vehicle_type_vtol@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
+// @address 0x38ba38 ?update_physics@c_vehicle_type_vtol@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
 void c_vehicle_type_vtol::update_physics(long object_index, s_havok_vehicle_physics_instance *instance)
 {
     vehicle_datum *unit = (vehicle_datum *)object_get_and_verify_type(object_index, 2);
@@ -479,11 +479,11 @@ void c_vehicle_type_vtol::update_physics(long object_index, s_havok_vehicle_phys
     object_get_velocities(object_index, &linear_velocity, &angular_velocity);
     float vertical_velocity = linear_velocity.k;
     float drag_scale = 0.0f;
-    // match: 0x375b18: value range assumption guides branch lowering
+    // match: 0x38ba38: value range assumption guides branch lowering
     __assume(vertical_velocity == vertical_velocity &&
         linear_velocity.i == linear_velocity.i &&
         linear_velocity.j == linear_velocity.j);
-    // match: 0x375b18: value range assumption guides branch lowering
+    // match: 0x38ba38: value range assumption guides branch lowering
     __assume(instance != 0);
     float acceleration = vehicle_type_vtol_compute_altitude_acceleration(vertical_velocity, -global_gravity_get(),
         definition->minimum_acceleration, definition->maximum_acceleration, altitude_delta);

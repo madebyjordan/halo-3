@@ -1,7 +1,7 @@
 // zlibxbox/zutil.obj: from the records 0x39b4b0 0x39b4c0
 // @flags /TP /O2
-// @address 0x39b4b0 zcalloc
-// @address 0x39b4c0 zcfree
+// @address 0x3b13d0 zcalloc
+// @address 0x3b13e0 zcfree
 #include <string.h>
 #include <stdlib.h>
 

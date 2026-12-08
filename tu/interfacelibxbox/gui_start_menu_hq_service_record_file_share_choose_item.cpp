@@ -45,43 +45,43 @@
 #include "cseries/async.h"
 #include "interface/gui_screens/start_menu/panes/game_editor/start_menu_game_editor.h"
 class c_message;
-// @address 0x4b2800 ?get_current_item_count_internal@c_gui_content_item_datasource@@UAAJXZ
-// @address 0x4b2810 ?get_column_names@c_gui_content_item_datasource@@UAAXQAJPAJ@Z
-// @address 0x4b2ba8 ?initialize@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXXZ
-// @address 0x4b2cd0 ?dispose@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXXZ
-// @address 0x4b2d48 ?initialize_datasource@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXXZ
-// @address 0x4b2e50 ?create_bitmap_widget@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
-// @address 0x4b3d20 ?update_prepare_to_upload@c_gui_start_menu_hq_service_record_file_share_choose_item@@AAAXXZ
-// @address 0x4b3f70 parse_quota_used
-// @address 0x4b3fe0 parse_quota_total
-// @address 0x3b7708 ?enqueue_for_transfer@c_online_file_manager@@QAAXW4e_queued_work_item_type@@PBUs_online_file_description@@PBD2_K3J_N@Z
-// @address 0x494790 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
-// @address 0x484370 ?user_interface_get_bytes_size_string@@YA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x8a3c0 ?ustrnzcpy@@YAPA_WPA_WPB_WJ@Z
-// @address 0x4b4050 ?set_wchar@?$c_static_string@$0BAA@@@QAAXPB_W@Z
-// @address 0x284b30 content_catalogue_item_metadata_matches
-// @address 0x4b2588 ?gui_start_menu_hq_service_record_file_share_choose_category_remaining_size_text@@YA_NPBVc_gui_start_menu_hq_service_record_file_share_choose_category@@PA_WK@Z
-// @address 0x4b36e0 ?handle_dialog_result@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAA_NPBVc_dialog_result_message@@@Z
-// @address 0x4e6438 ??0c_gui_bitmap_widget@@QAA@XZ
-// @address 0x491eb0 ??0c_gui_custom_bitmap_widget@@QAA@XZ
-// @address 0x483428 ??0c_load_in_progress_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJ@Z
-// @address 0x486f08 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
-// @address 0x485350 ?dispose@c_gui_screen_widget@@UAAXXZ
-// @address 0x1aed20 ?file_reference_get_name@@YAPADPBUs_file_reference@@KPADJ@Z
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x4874c0 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
-// @address 0x48b648 ?get_parent_screen@c_gui_widget@@QAAPAVc_gui_screen_widget@@XZ
-// @address 0x20e770 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
-// @address 0x20e7e8 ?overlapped_task_terminate@@YAXPAVc_overlapped_task@@@Z
-// @address 0x487450 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x1eba98 ?set_char@?$c_static_wchar_string@$0EAA@@@QAAXPBD@Z
-// @address 0x20e6a0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
-// @address 0x282ce8 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
-// @address 0x39ed28 ?set_default_text@c_virtual_keyboard_task@@QAAXPB_W@Z
-// @address 0x39edb8 ?set_title_text@c_virtual_keyboard_task@@QAAXPB_W@Z
-// @address 0x39ee48 ?set_description_text@c_virtual_keyboard_task@@QAAXPB_W@Z
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x4ca760 ?get_current_item_count_internal@c_gui_content_item_datasource@@UAAJXZ
+// @address 0x4ca770 ?get_column_names@c_gui_content_item_datasource@@UAAXQAJPAJ@Z
+// @address 0x4ca150 ?initialize@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXXZ
+// @address 0x4cab08 ?dispose@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXXZ
+// @address 0x4cab80 ?initialize_datasource@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXXZ
+// @address 0x4cac88 ?create_bitmap_widget@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4cbb58 ?update_prepare_to_upload@c_gui_start_menu_hq_service_record_file_share_choose_item@@AAAXXZ
+// @address 0x4cbda8 parse_quota_used
+// @address 0x4ca4f8 parse_quota_total
+// @address 0x3cdb20 ?enqueue_for_transfer@c_online_file_manager@@QAAXW4e_queued_work_item_type@@PBUs_online_file_description@@PBD2_K3J_N@Z
+// @address 0x4aba70 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
+// @address 0x49b620 ?user_interface_get_bytes_size_string@@YA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x9a3c0 ?ustrnzcpy@@YAPA_WPA_WPB_WJ@Z
+// @address 0x4cbe98 ?set_wchar@?$c_static_string@$0BAA@@@QAAXPB_W@Z
+// @address 0x295f80 content_catalogue_item_metadata_matches
+// @address 0x4cbe18 ?gui_start_menu_hq_service_record_file_share_choose_category_remaining_size_text@@YA_NPBVc_gui_start_menu_hq_service_record_file_share_choose_category@@PA_WK@Z
+// @address 0x4cb518 ?handle_dialog_result@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x5000a8 ??0c_gui_bitmap_widget@@QAA@XZ
+// @address 0x4a9128 ??0c_gui_custom_bitmap_widget@@QAA@XZ
+// @address 0x49a700 ??0c_load_in_progress_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJ@Z
+// @address 0x49e1d8 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
+// @address 0x49c600 ?dispose@c_gui_screen_widget@@UAAXXZ
+// @address 0x1bed00 ?file_reference_get_name@@YAPADPBUs_file_reference@@KPADJ@Z
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x49e790 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
+// @address 0x4a2828 ?get_parent_screen@c_gui_widget@@QAAPAVc_gui_screen_widget@@XZ
+// @address 0x21efb0 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
+// @address 0x21f028 ?overlapped_task_terminate@@YAXPAVc_overlapped_task@@@Z
+// @address 0x49e720 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x1fbf60 ?set_char@?$c_static_wchar_string@$0EAA@@@QAAXPBD@Z
+// @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
+// @address 0x294128 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
+// @address 0x3b4ba8 ?set_default_text@c_virtual_keyboard_task@@QAAXPB_W@Z
+// @address 0x3b4c38 ?set_title_text@c_virtual_keyboard_task@@QAAXPB_W@Z
+// @address 0x3b4cc8 ?set_description_text@c_virtual_keyboard_task@@QAAXPB_W@Z
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
 
 #include "cseries/crt_xdk.h"
 
@@ -112,7 +112,7 @@ template<long k_maximum_count> class c_static_wchar_string;
 #include "interface/controller_types.h"
 #include "interface/controller_inline.h"
 #include "interface/file_share_category_dependencies.h"
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f05 g_utility_drive_mounted
 
 struct s_saved_game_metadata_update_task
 {
@@ -160,7 +160,7 @@ bool c_gui_content_item_datasource::get_text_value(long element_handle, long val
     return result;
 }
 
-// @address 0x4b2a68 ?get_integer_value@c_gui_content_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x4ca9c8 ?get_integer_value@c_gui_content_item_datasource@@UAA_NJJPAJ@Z
 bool c_gui_content_item_datasource::get_integer_value(long element_handle, long value_name, long *value)
 {
     bool result = false;
@@ -233,7 +233,7 @@ void c_gui_start_menu_hq_service_record_file_share_choose_item::dispose()
     }
 }
 
-// @address 0x51880 ??_7c_gui_content_item_datasource@@6B@
+// @address 0x52060 ??_7c_gui_content_item_datasource@@6B@
 
 // 0x4b2d48
 void c_gui_start_menu_hq_service_record_file_share_choose_item::initialize_datasource()
@@ -442,7 +442,7 @@ template<> void c_static_string<256>::set_wchar(const wchar_t *string)
     }
 }
 
-// @address 0x4b2608 ?update_enumeration@c_gui_content_item_datasource@@AAAXXZ
+// @address 0x4ca568 ?update_enumeration@c_gui_content_item_datasource@@AAAXXZ
 void c_gui_content_item_datasource::update_enumeration()
 {
     if (m_enumeration_complete)
@@ -479,9 +479,9 @@ void c_gui_content_item_datasource::update_enumeration()
     m_enumeration_complete = true;
 }
 
-// @address 0x59f080 XTLGetLanguage
+// @address 0x5b5220 XTLGetLanguage
 
-// @address 0x4b3348 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4cb180 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_start_menu_hq_service_record_file_share_choose_item::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -529,11 +529,11 @@ bool c_gui_start_menu_hq_service_record_file_share_choose_item::handle_list_item
     return result;
 }
 
-// @address 0x486130 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x486578 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
-// @address 0x483310 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
+// @address 0x49d400 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x49d848 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
+// @address 0x49a5e8 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
 
-// @address 0x4b35e8 ?handle_controller_input_message@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4cb420 ?handle_controller_input_message@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_start_menu_hq_service_record_file_share_choose_item::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -571,7 +571,7 @@ bool c_gui_start_menu_hq_service_record_file_share_choose_item::handle_controlle
     return result;
 }
 
-// @address 0x4b31f8 ?update_render_state@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXK@Z
+// @address 0x4cb030 ?update_render_state@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXK@Z
 void c_gui_start_menu_hq_service_record_file_share_choose_item::update_render_state(unsigned long current_milliseconds)
 {
     c_gui_widget::update_render_state(current_milliseconds);
@@ -591,9 +591,9 @@ static __forceinline c_content_catalogue *gui_start_menu_hq_service_record_file_
 {
     return &content_catalogues().catalogues[controller];
 }
-// @address 0x1ea490 saved_game_files_update_metadata_callback
-// @address 0x1bfe40 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
-// @address 0x1aec40 ?file_reference_create_from_path@@YAPAUs_file_reference@@PAU1@PBD_N@Z
+// @address 0x1fa958 saved_game_files_update_metadata_callback
+// @address 0x1cfcc8 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
+// @address 0x1bec20 ?file_reference_create_from_path@@YAPAUs_file_reference@@PAU1@PBD_N@Z
 
 // saved_game_files_update_metadata_async with no description, inlined at its rename call
 static __forceinline long rename_content_item_async(e_controller_index controller_index, long content_item_index,
@@ -618,7 +618,7 @@ static __forceinline long rename_content_item_async(e_controller_index controlle
     }
     return result;
 }
-// @address 0x4b39a8 file_share_choose_item_update_rename
+// @address 0x4cb7e0 file_share_choose_item_update_rename
 extern "C" void file_share_choose_item_update_rename(c_gui_start_menu_hq_service_record_file_share_choose_item *screen)
 {
     if ((screen->m_pending_action == 2 || screen->m_pending_action == 3) && screen->m_keyboard != 0 && !screen->m_keyboard->busy())
@@ -713,7 +713,7 @@ static __forceinline void gui_start_menu_hq_service_record_file_share_choose_ite
         child->set_visible(visible);
 }
 
-// @address 0x4b2ed0 ?update@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXK@Z
+// @address 0x4cad08 ?update@c_gui_start_menu_hq_service_record_file_share_choose_item@@UAAXK@Z
 void c_gui_start_menu_hq_service_record_file_share_choose_item::update(unsigned long milliseconds)
 {
     bool no_items = !m_datasource || (m_datasource->m_enumeration_complete && m_datasource->get_current_item_count() == 0);

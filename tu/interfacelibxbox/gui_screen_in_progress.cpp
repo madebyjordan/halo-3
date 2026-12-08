@@ -41,7 +41,7 @@ class c_gui_selected_item;
 #include "interface/user_interface_global_string_inlines.h"
 
 
-// @address 0x4c1548 ?update@c_gui_screen_in_progress@@UAAXK@Z
+// @address 0x4d9398 ?update@c_gui_screen_in_progress@@UAAXK@Z
 void c_gui_screen_in_progress::update(unsigned long current_milliseconds)
 {
     c_gui_screen_widget::update(current_milliseconds);
@@ -49,7 +49,7 @@ void c_gui_screen_in_progress::update(unsigned long current_milliseconds)
     set_text_widget_string_id(0x10005, m_message);
 }
 
-// @address 0x4c1598 ?update@c_gui_screen_spartan_milestone_dialog@@UAAXK@Z
+// @address 0x4d93e8 ?update@c_gui_screen_spartan_milestone_dialog@@UAAXK@Z
 void c_gui_screen_spartan_milestone_dialog::update(unsigned long current_milliseconds)
 {
     c_gui_screen_widget::update(current_milliseconds);
@@ -103,7 +103,7 @@ void c_gui_screen_spartan_milestone_dialog::update(unsigned long current_millise
     gui_screen_widget_set_display_group(this, 1, name);
 }
 
-// @address 0x4c1770 gui_screen_in_progress_update_player_display
+// @address 0x4d9670 gui_screen_in_progress_update_player_display
 extern "C" void gui_screen_in_progress_update_player_display(c_gui_screen_widget *screen)
 {
     int index;
@@ -192,7 +192,7 @@ extern "C" void gui_screen_in_progress_update_player_display(c_gui_screen_widget
     }
 }
 
-// @address 0x4c1a60 ?handle_controller_input_message@c_gui_screen_spartan_milestone_dialog@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d9970 ?handle_controller_input_message@c_gui_screen_spartan_milestone_dialog@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_spartan_milestone_dialog::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -207,14 +207,14 @@ bool c_gui_screen_spartan_milestone_dialog::handle_controller_input_message(cons
     return handled;
 }
 
-// @address 0x4c1af0 ?initialize@c_gui_screen_spartan_rank_dialog@@UAAXXZ
+// @address 0x4d9a00 ?initialize@c_gui_screen_spartan_rank_dialog@@UAAXXZ
 void c_gui_screen_spartan_rank_dialog::initialize()
 {
     c_gui_screen_widget::initialize();
     ::user_interface_play_sound(_ui_sound_screen_in_progress, m_core_definition.sound_override_index);
 }
 
-// @address 0x4c1b28 ?update@c_gui_screen_spartan_rank_dialog@@UAAXK@Z
+// @address 0x4d9a38 ?update@c_gui_screen_spartan_rank_dialog@@UAAXK@Z
 void c_gui_screen_spartan_rank_dialog::update(unsigned long current_milliseconds)
 {
     c_gui_screen_widget::update(current_milliseconds);
@@ -231,7 +231,7 @@ void c_gui_screen_spartan_rank_dialog::update(unsigned long current_milliseconds
         transition_out_with_transition_type(0, _screen_transition_normal);
 }
 
-// @address 0x4c1bf8 ?update_render_state@c_gui_screen_spartan_dialog@@UAAXK@Z
+// @address 0x4d95e8 ?update_render_state@c_gui_screen_spartan_dialog@@UAAXK@Z
 void c_gui_screen_spartan_dialog::update_render_state(unsigned long current_milliseconds)
 {
     c_gui_widget::update_render_state(current_milliseconds);
@@ -251,7 +251,7 @@ void c_gui_screen_spartan_dialog::update_render_state(unsigned long current_mill
     }
 }
 
-// @address 0x4c1c80 gui_screen_in_progress_update_title
+// @address 0x4d9b08 gui_screen_in_progress_update_title
 extern "C" void gui_screen_in_progress_update_title(c_gui_screen_widget *screen)
 {
     int index;
@@ -285,7 +285,7 @@ extern "C" void gui_screen_in_progress_update_title(c_gui_screen_widget *screen)
     }
 }
 
-// @address 0x4c1dc0 gui_screen_in_progress_update_rank_widget
+// @address 0x4d9c48 gui_screen_in_progress_update_rank_widget
 extern "C" void gui_screen_in_progress_update_rank_widget(c_gui_widget *widget, unsigned int row, unsigned int column)
 {
     wchar_t text[1024];

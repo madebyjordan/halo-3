@@ -1,21 +1,21 @@
 // blamlibxbox/real_math.obj: from the records 0x995c8 0x9aed0 0x9b278 0x9b308 0x9c2f8 0x9e400 0x9f098 0xa00b0 0xa2b80 0xa31c8 0xbb210 0xbb2a8 0xbbcf0 0xc1a90 0xd1230 0xd8608 0xd93f8 0xed2d8 0xf26b0 0xf7d68 0xf82a8 0xfe1f0 0x10aa60 0x10ae98 0x10fc30 0x10fcb0 0x10fd50 0x11a078 0x127d60 0x143bb0 0x155718 0x156290 0x17ca00 0x18ecd8 0x19c938 0x19ca28 0x19cc18 0x19cca8 0x19cde0 0x19ce70 0x19d018 0x19d0c8 0x19d1f8 0x19d2e8 0x19d360 0x19d3e0 0x19d448 0x19d4e0 0x19d880 0x19dd48 0x19dec0 0x19dfe8 0x19e068 0x19e0f0 0x19e158 0x19e328 0x19e430 0x19e818 0x19e8c8
 // @flags /TP /O2 /Oc
-// @address 0x9b278 ?rotate_vector_about_axis@@YAPATreal_vector3d@@PAT1@PBT1@MM@Z
-// @address 0x9f098 ?fast_vector_intersects_sphere@@YA_NPBTreal_point3d@@PBTreal_vector3d@@0M@Z
-// @address 0xbb210 ?signed_angle_between_vectors2d@@YAMPBTreal_vector2d@@0@Z
-// @address 0xd1230 ?point_to_line_distance_squared3d@@YAMPBTreal_point3d@@0PBTreal_vector3d@@@Z
-// @address 0xf82a8 ?quaternion_from_unit_vectors@@YAXPAUreal_quaternion@@PBTreal_vector3d@@1@Z
-// @address 0x10fc30 orientation_interpolate
-// @address 0x11a078 real_update_smooth_value
-// @address 0x17ca00 ?rectangle3d_build_edges@@YAJPBTreal_rectangle3d@@JQAY01Treal_point3d@@@Z
-// @address 0x18ecd8 vectors_interpolate_toward
-// @address 0x19ca28 ?real_vector3d_build_axes_from_vectors_using_up@@YAXPBTreal_vector3d@@0PAT1@11@Z
-// @address 0x19cca8 ?normals_interpolate@@YAXPBTreal_vector3d@@0MPAT1@@Z
-// @address 0x19cde0 ?quaternions_interpolate_long_and_normalize@@YAXPBUreal_quaternion@@0MPAU1@@Z
-// @address 0x19ce70 ?quaternions_slerp_interpolate@@YAXPBUreal_quaternion@@0MPAU1@@Z
-// @address 0x19d448 ?point_in_pill2d@@YA_NPBTreal_point2d@@0PBTreal_vector2d@@M@Z
-// @address 0x19dd48 planes_try_and_get_intersection_point
-// @address 0x19dec0 planes_try_and_get_intersection_line
+// @address 0xab050 ?rotate_vector_about_axis@@YAPATreal_vector3d@@PAT1@PBT1@MM@Z
+// @address 0xaee78 ?fast_vector_intersects_sphere@@YA_NPBTreal_point3d@@PBTreal_vector3d@@0M@Z
+// @address 0xcb000 ?signed_angle_between_vectors2d@@YAMPBTreal_vector2d@@0@Z
+// @address 0xe1058 ?point_to_line_distance_squared3d@@YAMPBTreal_point3d@@0PBTreal_vector3d@@@Z
+// @address 0x108170 ?quaternion_from_unit_vectors@@YAXPAUreal_quaternion@@PBTreal_vector3d@@1@Z
+// @address 0x11faf8 orientation_interpolate
+// @address 0x129f40 real_update_smooth_value
+// @address 0x18ca78 ?rectangle3d_build_edges@@YAJPBTreal_rectangle3d@@JQAY01Treal_point3d@@@Z
+// @address 0x19e920 vectors_interpolate_toward
+// @address 0x1ac998 ?real_vector3d_build_axes_from_vectors_using_up@@YAXPBTreal_vector3d@@0PAT1@11@Z
+// @address 0x1acc18 ?normals_interpolate@@YAXPBTreal_vector3d@@0MPAT1@@Z
+// @address 0x1acd50 ?quaternions_interpolate_long_and_normalize@@YAXPBUreal_quaternion@@0MPAU1@@Z
+// @address 0x1acde0 ?quaternions_slerp_interpolate@@YAXPBUreal_quaternion@@0MPAU1@@Z
+// @address 0x1ad3b8 ?point_in_pill2d@@YA_NPBTreal_point2d@@0PBTreal_vector2d@@M@Z
+// @address 0x1adcb8 planes_try_and_get_intersection_point
+// @address 0x1ade30 planes_try_and_get_intersection_line
 #include "math/real_math_globals.h"
 #include "math/real_math_constants.h"
 #include "math/point_math.h"
@@ -69,7 +69,7 @@ static __forceinline float real_math_spawn_interpolate_x(float a, float inverse,
 {
     return a * inverse + b * fraction;
 }
-// match: 0x1440c8: __restrict on result schedules the point loads ahead of the lerp stores
+// match: 0x154138: __restrict on result schedules the point loads ahead of the lerp stores
 template<class t_point> void real_math_interpolate_points(const t_point *a, const t_point *b, float fraction, t_point *__restrict result)
 {
     float inverse = 1.0f - fraction;
@@ -78,38 +78,38 @@ template<class t_point> void real_math_interpolate_points(const t_point *a, cons
     result->y = a->y * inverse + b->y * fraction;
     result->z = a->z * inverse + b->z * fraction;
 }
-// match: 0x1440c8: __restrict on result schedules the point loads ahead of the lerp stores (as declared)
+// match: 0x154138: __restrict on result schedules the point loads ahead of the lerp stores (as declared)
 template void real_math_interpolate_points<real_point3d>(const real_point3d *, const real_point3d *, float, real_point3d *__restrict);
 
 extern "C" {
-// @address 0x221fc k_real_constant_pool
+// @address 0x23124 k_real_constant_pool
 #if !defined(_XBOX) || defined(__clang__)
 extern const float k_real_constant_pool[] = { 1.0f };
 #endif
-// @address 0x221fc k_real_constant_pool_one
-// @address 0x2251c k_real_zero_storage
-// @address 0x2251c k_real_constant_pool_zero
-// @address 0x74b810 k_two_pi_global
+// @address 0x23124 k_real_constant_pool_one
+// @tu0-address 0x2251c k_real_zero_storage
+// @tu0-address 0x2251c k_real_constant_pool_zero
+// @address 0x76b848 k_two_pi_global
 float k_two_pi_global = 6.28318530717958647692f;
-// @address 0x74b814 k_pi_global
+// @address 0x76b84c k_pi_global
 float k_pi_global = 3.14159265358979323846f;
 }
 
 extern "C" {
 
-// @rdata 0x8203aa90..0x8203ab78
-// @address 0x3aa90 k_real_math_zero_storage
+// @rdata 0x8203b08c..0x8203b174
+// @address 0x3b08c k_real_math_zero_storage
 static const u_zero_storage k_real_math_zero_storage = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-// @address 0x3aaa8 k_real_math_identity_orientation_storage
+// @address 0x3b0a4 k_real_math_identity_orientation_storage
 #if defined(_XBOX) && !defined(__clang__)
 static const real_orientation k_real_math_identity_orientation_storage = { { { 0.0f, 0.0f, 0.0f }, 1.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f };
 #else // tmp/probe (GAME-CHANGES F46): animation_definitions, objects and giants read it (animation_definition_storage.h)
 extern "C" const real_orientation k_real_math_identity_orientation_storage = { { { 0.0f, 0.0f, 0.0f }, 1.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f };
 #endif
-// @address 0x3aac8 k_real_math_identity_matrix_storage
+// @address 0x3b0c4 k_real_math_identity_matrix_storage
 static const u_identity_matrix_storage k_real_math_identity_matrix_storage =
     { 1.0f, { { {1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f} } }, {0.0f, 0.0f, 0.0f} };
-// @address 0x3aafc k_negative_identity4x3
+// @address 0x3b0f8 k_negative_identity4x3
 #if defined(_XBOX) && !defined(__clang__)
 static const real_matrix4x3 k_negative_identity4x3 = { 1.0f, { { {-1.0f, 0.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f, -1.0f} } }, {0.0f, 0.0f, 0.0f} };
 #else // tmp/probe (GAME-CHANGES F46): atmosphere and vehicle_type_alien_fighter read it (real_math_constant_storage.h)
@@ -132,12 +132,12 @@ const short global_projection3d_inverse_mappings[3][2][3] =
 };
 }
 // @rdata-end
-// @address 0x217c k_real_three_fortieths_storage
+// @address 0x2170 k_real_three_fortieths_storage
 const float k_real_three_fortieths_storage = 0.075f;
 }
 
 // The empty bounds: each axis holds (+FLT_MAX, -FLT_MAX), so any enclosed point shrinks it.
-// @address 0x7c5d34 k_null_rectangle3d_storage
+// @address 0x7e67ac k_null_rectangle3d_storage
 real_rectangle3d k_null_rectangle3d_storage =
 {
     { 3.402823466e+38f, -3.402823466e+38f,
@@ -166,8 +166,8 @@ const real_orientation *global_identity_orientation = &k_real_math_identity_orie
 const real_rectangle2d *global_null_rectangle2d = (const real_rectangle2d *)&k_null_rectangle3d_storage;
 const real_rectangle3d *global_null_rectangle3d = &k_null_rectangle3d_storage;
 
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// match: 0xbbcf0: inline lets real_vector3d_build_axes_from_vectors inline the body; out of line it calls and saves r29-r31/fr30-fr31
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// match: 0xcbae0: inline lets real_vector3d_build_axes_from_vectors inline the body; out of line it calls and saves r29-r31/fr30-fr31
 #if defined(_XBOX) && !defined(__clang__)
 inline float normalize3d(real_vector3d *vector)
 #else
@@ -204,7 +204,7 @@ __forceinline real_vector3d *fast_normalize3d_inline(real_vector3d *v)
 static __forceinline float real_math_arccosine_clamped(float x) { return (float)acos((double)PIN(x, -1.0f, 1.0f)); }
 
 
-// @address 0x995c8 ?vector3d_from_euler_angles2d@@YAPATreal_vector3d@@PAT1@PBTreal_euler_angles2d@@@Z
+// @address 0xa93a0 ?vector3d_from_euler_angles2d@@YAPATreal_vector3d@@PAT1@PBTreal_euler_angles2d@@@Z
 real_vector3d *vector3d_from_euler_angles2d(real_vector3d *vector, const real_euler_angles2d *angles)
 {
     float pitch_cosine = cosine(angles->pitch);
@@ -214,7 +214,7 @@ real_vector3d *vector3d_from_euler_angles2d(real_vector3d *vector, const real_eu
     return vector;
 }
 
-// @address 0x9aed0 ?generate_up_vector3d@@YAPATreal_vector3d@@PBT1@PAT1@@Z
+// @address 0xaaca8 ?generate_up_vector3d@@YAPATreal_vector3d@@PBT1@PAT1@@Z
 real_vector3d *generate_up_vector3d(const real_vector3d *forward, real_vector3d *up)
 {
     real_vector3d left;
@@ -233,7 +233,7 @@ real_vector3d *generate_up_vector3d(const real_vector3d *forward, real_vector3d 
     return up;
 }
 
-// @address 0x9c2f8 ?sphere_intersects_cone3d@@YA_NPBTreal_point3d@@M0PBTreal_vector3d@@MMM@Z
+// @address 0xac0d0 ?sphere_intersects_cone3d@@YA_NPBTreal_point3d@@M0PBTreal_vector3d@@MMM@Z
 bool sphere_intersects_cone3d(const real_point3d *point, float radius, const real_point3d *cone_point, const real_vector3d *cone_direction,
     float cone_height, float cone_sine, float cone_cosine)
 {
@@ -361,7 +361,7 @@ void real_vector3d_build_axes_from_vectors(const real_vector3d *forward_vector, 
     normalize3d(out_up);
 }
 
-// @address 0xc1a90 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
+// @address 0xd18b8 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
 real_euler_angles2d *euler_angles2d_from_vector3d(real_euler_angles2d *angles, const real_vector3d *vector)
 {
     angles->yaw = arctangent(vector->j, vector->i);
@@ -391,7 +391,7 @@ float point_to_line_distance_squared3d(const real_point3d *point, const real_poi
     return result;
 }
 
-// @address 0xd8608 ?signed_angle_between_normals3d@@YAMPBTreal_vector3d@@00@Z
+// @address 0xe8458 ?signed_angle_between_normals3d@@YAMPBTreal_vector3d@@00@Z
 float signed_angle_between_normals3d(const real_vector3d *a, const real_vector3d *b, const real_vector3d *axis)
 {
     float angle = angle_between_normals3d(a, b);
@@ -420,21 +420,21 @@ float normalize3d_with_default(real_vector3d *v, const real_vector3d *fallback)
     return length;
 }
 
-// @address 0xf26b0 ?quaternion_to_angle_and_vector@@YAXPBUreal_quaternion@@PAMPATreal_vector3d@@@Z
+// @address 0x102578 ?quaternion_to_angle_and_vector@@YAXPBUreal_quaternion@@PAMPATreal_vector3d@@@Z
 void quaternion_to_angle_and_vector(const real_quaternion *quaternion, float *angle, real_vector3d *vector)
 {
     *vector = quaternion->v;
     *angle = 2.0f * arctangent(normalize3d(vector), quaternion->w);
     if (*angle > k_pi_global)
     {
-        // match: 0xf26b0: __restrict on v removes a vector reload across the negate
+        // match: 0x102578: __restrict on v removes a vector reload across the negate
         real_vector3d *__restrict v = vector;
         negate_vector3d(v, v);
         *angle = k_two_pi_global - *angle;
     }
 }
 
-// @address 0xf7d68 ?perpendicular3d@@YAPATreal_vector3d@@PBT1@PAT1@@Z
+// @address 0x107c30 ?perpendicular3d@@YAPATreal_vector3d@@PBT1@PAT1@@Z
 real_vector3d *perpendicular3d(const real_vector3d *vector, real_vector3d *result)
 {
     float abs_i = fabsf(vector->i);
@@ -500,7 +500,7 @@ bool pin_normal_to_cone3d(const real_vector3d *normal, const real_vector3d *cone
     return true;
 }
 
-// @address 0x10ae98 ?real_vector3d_build_axes_from_forward_and_left@@YAXPBTreal_vector3d@@0PAT1@11@Z
+// @address 0x11ad60 ?real_vector3d_build_axes_from_forward_and_left@@YAXPBTreal_vector3d@@0PAT1@11@Z
 void real_vector3d_build_axes_from_forward_and_left(const real_vector3d *forward_vector, const real_vector3d *left_vector,
     real_vector3d *out_forward, real_vector3d *out_left, real_vector3d *out_up)
 {
@@ -616,7 +616,7 @@ extern "C" bool real_update_smooth_value(float *value, float *velocity, float ta
         else if (delta < -half_range)
             delta += half_range * 2.0f;
     }
-    // match: 0x11a078: retain the acceleration product evaluation order.
+    // match: 0x129f40: retain the acceleration product evaluation order.
     float max_delta = (acceleration * (dt * dt) > dt * max_speed) ? dt * max_speed : dt * dt * acceleration;
     float new_velocity;
     float new_value;
@@ -656,7 +656,7 @@ extern "C" bool real_update_smooth_value(float *value, float *velocity, float ta
     return snapped;
 }
 
-// @address 0x127d60 ?component_vectors_from_normal3d@@YAXPBTreal_vector3d@@0PAT1@1@Z
+// @address 0x137cd0 ?component_vectors_from_normal3d@@YAXPBTreal_vector3d@@0PAT1@1@Z
 void component_vectors_from_normal3d(const real_vector3d *vector, const real_vector3d *normal,
                                    real_vector3d *parallel, real_vector3d *perpendicular)
 {
@@ -768,7 +768,7 @@ void normals_interpolate(const real_vector3d *a, const real_vector3d *b, float t
 }
 
 
-// match: 0x19cde0: __restrict on result pairs the quaternion loads ahead of the blend stores
+// match: 0x1acd50: __restrict on result pairs the quaternion loads ahead of the blend stores
 __forceinline void quaternions_interpolate_long(const real_quaternion *a, const real_quaternion *b, float t, real_quaternion *__restrict result)
 {
     float s = 1.0f - t;
@@ -780,10 +780,10 @@ __forceinline void quaternions_interpolate_long(const real_quaternion *a, const 
     result->w = s * a->w + t * b->w;
 }
 
-// match: 0x19cde0: restricted output preserves input loads before stores.
+// match: 0x1acd50: restricted output preserves input loads before stores.
 void quaternions_interpolate_long_and_normalize(const real_quaternion *a, const real_quaternion *b, float t, real_quaternion *result)
 {
-    // match: 0x19cde0: __restrict on out keeps the input loads ahead of the normalize stores
+    // match: 0x1acd50: __restrict on out keeps the input loads ahead of the normalize stores
     real_quaternion *__restrict out = result;
     quaternions_interpolate_long(a, b, t, out);
     quaternion_normalize(out);
@@ -855,7 +855,7 @@ static __forceinline void real_math_matrix4x3_forward_and_up(const real_matrix4x
     *up = matrix->up;
 }
 
-// @address 0x19d2e8 ?vectors3d_from_euler_angles3d@@YAXPATreal_vector3d@@0PBTreal_euler_angles3d@@@Z
+// @address 0x1ad258 ?vectors3d_from_euler_angles3d@@YAXPATreal_vector3d@@0PBTreal_euler_angles3d@@@Z
 void vectors3d_from_euler_angles3d(real_vector3d *forward, real_vector3d *up, const real_euler_angles3d *angles)
 {
     real_matrix4x3 matrix;
@@ -863,7 +863,7 @@ void vectors3d_from_euler_angles3d(real_vector3d *forward, real_vector3d *up, co
     real_math_matrix4x3_forward_and_up(&matrix, forward, up);
 }
 
-// @address 0x19d360 ?vectors3d_from_euler_angles2d@@YAXPATreal_vector3d@@0PBTreal_euler_angles2d@@@Z
+// @address 0x1ad2d0 ?vectors3d_from_euler_angles2d@@YAXPATreal_vector3d@@0PBTreal_euler_angles2d@@@Z
 void vectors3d_from_euler_angles2d(real_vector3d *forward, real_vector3d *up, const real_euler_angles2d *angles)
 {
     real_matrix4x3 matrix;
@@ -921,7 +921,7 @@ static __forceinline void real_math_distance_cross(const real_vector3d *a, const
     float i = a->j * b->k - a->k * b->j;
     result->i = i; result->j = j; result->k = k;
 }
-// @address 0x19d4e0 ?vector_to_line_distance_squared3d@@YAMPBTreal_point3d@@PBTreal_vector3d@@01@Z
+// @address 0x1ad450 ?vector_to_line_distance_squared3d@@YAMPBTreal_point3d@@PBTreal_vector3d@@01@Z
 float vector_to_line_distance_squared3d(const real_point3d *point0, const real_vector3d *vector0, const real_point3d *point1, const real_vector3d *vector1)
 {
     real_vector3d difference;
@@ -992,7 +992,7 @@ static __forceinline float real_math_triangle_parameters(float edge0_dot_edge0, 
         + (edge0_dot_edge1 * diff_dot_edge1 - edge1_dot_edge1 * diff_dot_edge0);
 }
 
-// @address 0x19d880 real_compute_point_triangle_distance
+// @address 0x1ad7f0 real_compute_point_triangle_distance
 extern "C" float real_compute_point_triangle_distance(const real_point3d *point, const real_point3d *triangle, real_point3d *closest_point)
 {
     real_vector3d edge0;
@@ -1277,12 +1277,12 @@ extern "C" bool planes_try_and_get_intersection_line(const real_plane3d *p0, con
     return false;
 }
 
-// @address 0x19dfe8 ?quantize_real_to_byte_lower_bound@@YAEMMM@Z
+// @address 0x1adf58 ?quantize_real_to_byte_lower_bound@@YAEMMM@Z
 byte quantize_real_to_byte_lower_bound(float min_value, float max_value, float test)
 {
-    // match: 0x19dfe8: value range assumption guides branch lowering
+    // match: 0x1adf58: value range assumption guides branch lowering
     __assume(min_value == 0.0f);
-    // match: 0x19dfe8: value range assumption guides branch lowering
+    // match: 0x1adf58: value range assumption guides branch lowering
     __assume(max_value == 1.0f);
     byte value = 0;
     if (max_value - min_value > k_real_epsilon)
@@ -1344,7 +1344,7 @@ static __forceinline float real_math_ik_minimum_distance(const float &maximum, c
     return maximum > minimum ? minimum : maximum;
 }
 
-// @address 0x19e430 ?matrix4x3_inverse_kinematics_adjust_matrices_new@@YAXPAUreal_matrix4x3@@000@Z
+// @address 0x1ae3a0 ?matrix4x3_inverse_kinematics_adjust_matrices_new@@YAXPAUreal_matrix4x3@@000@Z
 void matrix4x3_inverse_kinematics_adjust_matrices_new(real_matrix4x3 *target, real_matrix4x3 *root, real_matrix4x3 *joint, real_matrix4x3 *end)
 {
     real_vector3d upper_direction;
@@ -1409,7 +1409,7 @@ void matrix4x3_inverse_kinematics_adjust_matrices_new(real_matrix4x3 *target, re
 }
 
 
-// match: 0x28c640: inline keeps collision_get_unobstructed_point at 1812 bytes; out of line it links 8 bytes short
+// match: 0x29daf0: inline keeps collision_get_unobstructed_point at 1812 bytes; out of line it links 8 bytes short
 #if defined(_XBOX) && !defined(__clang__)
 inline real_point3d *project_point2d(const real_point2d *point, const real_plane3d *plane, short projection, bool sign, real_point3d *result)
 #else
@@ -1429,8 +1429,8 @@ real_point3d *project_point2d(const real_point2d *point, const real_plane3d *pla
     return result;
 }
 
-// @address 0x19e8c8 ?fast_normalize3d@@YAPATreal_vector3d@@PAT1@@Z
-// match: 0x2b1ef8: inline keeps collision_point_in_cylinder's pdata length; out of line .text links 0x40 bytes short from here on
+// @address 0x1ae838 ?fast_normalize3d@@YAPATreal_vector3d@@PAT1@@Z
+// match: 0x2c7838: inline keeps collision_point_in_cylinder's pdata length; out of line .text links 0x40 bytes short from here on
 #if defined(_XBOX) && !defined(__clang__)
 inline real_vector3d *fast_normalize3d(real_vector3d *vector)
 #else
@@ -1570,7 +1570,7 @@ static __forceinline void real_math_intersection_point(const real_point3d *a, co
     real_math_clip_point_on_line(a, &difference, fraction, result);
 }
 
-// @address 0x155718 ?plane3d_clip_polygon@@YAJPBUreal_plane3d@@_NMJPBTreal_point3d@@JPAT2@@Z
+// @address 0x165788 ?plane3d_clip_polygon@@YAJPBUreal_plane3d@@_NMJPBTreal_point3d@@JPAT2@@Z
 long plane3d_clip_polygon(const real_plane3d *plane, bool keep_positive, float tolerance, long point_count, const real_point3d *points,
     long maximum_count, real_point3d *clipped_points)
 {
@@ -1610,7 +1610,7 @@ long plane3d_clip_polygon(const real_plane3d *plane, bool keep_positive, float t
     return clipped_count;
 }
 
-// @address 0xed2d8 ?angular_accelerate_to_position@@YAXPATreal_vector3d@@PBT1@M0MM@Z
+// @address 0xfd130 ?angular_accelerate_to_position@@YAXPATreal_vector3d@@PBT1@M0MM@Z
 void angular_accelerate_to_position(real_vector3d *direction, const real_vector3d *target, float dt, real_vector3d *angular_velocity,
     float maximum_velocity, float maximum_acceleration)
 {
@@ -1672,7 +1672,7 @@ real_vector3d *real_math_emit_header_inlines(real_vector3d *vector)
 }
 
 
-// @address 0x11df78c g_particle_location_data_array
+// @address 0x1201f8c g_particle_location_data_array
 
 class c_particle_system;
 
@@ -1705,7 +1705,7 @@ __forceinline float c_particle_emitter::calc_matrix(
     set_matrix_initialized(true);
     return scale;
 }
-// @address 0x143bb0 particle_emitter_compute_matrix
+// @address 0x153c20 particle_emitter_compute_matrix
 extern "C" float particle_emitter_compute_matrix(c_particle_emitter *emitter, const c_particle_emitter_definition *definition,
     const c_particle_system *system, const c_particle_state_list *states)
 {
@@ -1718,11 +1718,11 @@ static inline s_collision_test_flags real_math_test_flags_new(unsigned long coll
     return result;
 }
 
-// @address 0x7088e0 ??__Ek_biped_ground_collision_flags@@YAXXZ
+// @address 0x71eaa8 ??__Ek_biped_ground_collision_flags@@YAXXZ
 s_collision_test_flags k_biped_ground_collision_flags = real_math_test_flags_new(0x849, 1);
-// @address 0x708900 ??__Ek_biped_structure_collision_flags@@YAXXZ
+// @address 0x71eac8 ??__Ek_biped_structure_collision_flags@@YAXXZ
 s_collision_test_flags k_biped_structure_collision_flags = real_math_test_flags_new(0x801, 0);
-// @address 0x708920 ??__Ek_biped_footstep_collision_flags@@YAXXZ
+// @address 0x71eae8 ??__Ek_biped_footstep_collision_flags@@YAXXZ
 s_collision_test_flags k_biped_footstep_collision_flags = k_biped_ground_collision_flags;
-// @address 0x708938 ??__Ek_placement_test_collision_flags@@YAXXZ
+// @address 0x71eb00 ??__Ek_placement_test_collision_flags@@YAXXZ
 s_collision_test_flags k_placement_test_collision_flags = real_math_test_flags_new(0x14809, 0x81);

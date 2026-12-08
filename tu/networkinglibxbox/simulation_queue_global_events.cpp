@@ -137,7 +137,7 @@ extern "C" void simulation_queue_game_global_event_apply(const s_simulation_queu
         }
     }
 }
-// @address 0x3af6a8 simulation_queue_game_simulation_insert
+// @address 0x3c5ab8 simulation_queue_game_simulation_insert
 void simulation_queue_game_simulation_insert(void)
 {
     if (!game_is_cooperative())
@@ -190,7 +190,7 @@ void simulation_queue_player_event_insert(e_simulation_queue_player_event_type t
             packet.write_integer("respawn_target_absolute_player_index", data->respawn_target_absolute_player_index + 1, 5);
             break;
         default:
-            // match: 0x3af800: type is 0..1; without the hint the switch keeps a bounds branch and repeats the packet setup
+            // match: 0x3c5c10: type is 0..1; without the hint the switch keeps a bounds branch and repeats the packet setup
             __assume(0);
         }
         packet.finish_writing(0);
@@ -545,7 +545,7 @@ static __forceinline void simulation_queue_sandbox_event_execute(const game_engi
                 case 4:
                     break;
                 default:
-                    // match: 0x3b01d0: action is 0..7; without the hint the switch gains a range check and the 7/4 tail drops below a branch
+                    // match: 0x3c65e0: action is 0..7; without the hint the switch gains a range check and the 7/4 tail drops below a branch
                     __assume(0);
                 }
             }
@@ -567,33 +567,33 @@ void simulation_queue_sandbox_event_apply(const s_simulation_queue_element *elem
         simulation_queue_sandbox_event_execute(&action);
     packet.finish_reading();
 }
-// @address 0x3afe30 simulation_queue_editor_action_insert
-// @address 0x3af2c0 ?simulation_queue_game_global_event_insert@@YAXW4e_simulation_queue_game_global_event_type@@@Z
-// @address 0x3af9a8 ?simulation_queue_player_event_apply@@YAXPBUs_simulation_queue_element@@@Z
-// @address 0x3afb60 ?simulation_queue_player_update_insert@@YAXPBUsimulation_player_update@@@Z
-// @address 0x3afcc0 ?simulation_queue_player_update_apply@@YAXPBUs_simulation_queue_element@@@Z
-// @address 0x3b01d0 ?simulation_queue_sandbox_event_apply@@YAXPBUs_simulation_queue_element@@@Z
-// @address 0x3b0658 ?simulation_queue_gamestates_delete_insert@@YAXPBUs_simulation_queue_gamestate_clear_data@@@Z
-// @address 0x3b07d0 ?simulation_queue_gamestates_delete_apply@@YAXPBUs_simulation_queue_element@@@Z
-// @address 0xa2788 ?begin_writing@c_bitstream@@QAAXJJ_N@Z
-// @address 0xa2dc0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
-// @address 0xa2b80 ?quantize_real@@YAJMMMJ_N0@Z
-// @address 0x2210e8 ?reset@c_bitstream@@QAAXJ@Z
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x3ae320 ?simulation_player_update_encode@@YAXPAVc_bitstream@@PBUsimulation_player_update@@@Z
-// @address 0x3bfe40 ?simulation_queue_allocate@c_simulation_world@@QAAXW4e_simulation_queue_element_type@@JPAPAUs_simulation_queue_element@@@Z
-// @address 0x3c0018 ?simulation_queue_enqueue@c_simulation_world@@QAAXPAUs_simulation_queue_element@@@Z
-// @address 0x40eb58 ?simulation_write_definition_index@@YAXPBDPAVc_bitstream@@J@Z
-// @address 0x3adbd8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x3af420 simulation_queue_game_global_event_apply
-// @address 0x3bee08 ?send_player_acknowledgements@c_simulation_world@@QAAX_N@Z
-// @address 0x1b8ca0 ?game_simulation_set@@YAXW4e_game_simulation_type@@@Z
-// @address 0x1b9010 ?game_won@@YAXXZ
-// @address 0x98818 ?game_campaign_is_multiplayer@@YA_NXZ
-// @address 0xa86b0 ?players_update_for_checkpoint@@YAXXZ
-// @address 0x3af800 ?simulation_queue_player_event_insert@@YAXW4e_simulation_queue_player_event_type@@JPBUs_simulation_queue_player_event_data@@@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x3c6240 simulation_queue_editor_action_insert
+// @address 0x3c56d0 ?simulation_queue_game_global_event_insert@@YAXW4e_simulation_queue_game_global_event_type@@@Z
+// @address 0x3c5db8 ?simulation_queue_player_event_apply@@YAXPBUs_simulation_queue_element@@@Z
+// @address 0x3c5f70 ?simulation_queue_player_update_insert@@YAXPBUsimulation_player_update@@@Z
+// @address 0x3c60d0 ?simulation_queue_player_update_apply@@YAXPBUs_simulation_queue_element@@@Z
+// @address 0x3c65e0 ?simulation_queue_sandbox_event_apply@@YAXPBUs_simulation_queue_element@@@Z
+// @address 0x3c6a68 ?simulation_queue_gamestates_delete_insert@@YAXPBUs_simulation_queue_gamestate_clear_data@@@Z
+// @address 0x3c6be0 ?simulation_queue_gamestates_delete_apply@@YAXPBUs_simulation_queue_element@@@Z
+// @address 0xb2568 ?begin_writing@c_bitstream@@QAAXJJ_N@Z
+// @address 0xb2ba0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
+// @address 0xb2960 ?quantize_real@@YAJMMMJ_N0@Z
+// @address 0x231c30 ?reset@c_bitstream@@QAAXJ@Z
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x3c4730 ?simulation_player_update_encode@@YAXPAVc_bitstream@@PBUsimulation_player_update@@@Z
+// @address 0x3d6378 ?simulation_queue_allocate@c_simulation_world@@QAAXW4e_simulation_queue_element_type@@JPAPAUs_simulation_queue_element@@@Z
+// @address 0x3d6550 ?simulation_queue_enqueue@c_simulation_world@@QAAXPAUs_simulation_queue_element@@@Z
+// @address 0x425660 ?simulation_write_definition_index@@YAXPBDPAVc_bitstream@@J@Z
+// @address 0x3c3fe8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x3c5830 simulation_queue_game_global_event_apply
+// @address 0x3d5340 ?send_player_acknowledgements@c_simulation_world@@QAAX_N@Z
+// @address 0x1c8c00 ?game_simulation_set@@YAXW4e_game_simulation_type@@@Z
+// @address 0x1c8f70 ?game_won@@YAXXZ
+// @address 0xa85c8 ?game_campaign_is_multiplayer@@YA_NXZ
+// @address 0xb8490 ?players_update_for_checkpoint@@YAXXZ
+// @address 0x3c5c10 ?simulation_queue_player_event_insert@@YAXW4e_simulation_queue_player_event_type@@JPBUs_simulation_queue_player_event_data@@@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z

@@ -281,7 +281,7 @@ write_marker_header (j_compress_ptr cinfo, int marker, unsigned int datalen)
   emit_2bytes(cinfo, (int) (datalen + 2));	
 }
 
-// @address 0x5d7ac8 ?write_marker_byte@D3DX@@YAXPAUjpeg_compress_struct@1@H@Z
+// @address 0x5edc08 ?write_marker_byte@D3DX@@YAXPAUjpeg_compress_struct@1@H@Z
 GLOBAL(void)
 write_marker_byte (j_compress_ptr cinfo, int val)
 {

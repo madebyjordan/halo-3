@@ -27,22 +27,22 @@
 #include "game/player_configuration.h"
 #include "game/game_results_incremental_update.h"
 struct s_multiplayer_weapon_set;
-// @address 0x1e97e0 saved_game_files_decode_metadata
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x266ea8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
-// @address 0x265048 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x265748 game_engine_base_variant_set
-// @address 0x1e8578 ?game_engine_index_to_saved_game_file_type@@YA?AW4e_saved_game_file_type@@W4e_game_engine_type@@@Z
-// @address 0x264120 game_engine_respawn_options_copy
-// @address 0x264418 ?set@c_game_engine_social_options@@QAAXPBUs_game_engine_social_options_definition@@@Z
-// @address 0x264500 game_engine_social_options_copy
-// @address 0x2648f8 game_engine_map_override_options_copy
-// @address 0x264bc0 ?get_weapon_set@c_game_engine_map_override_options@@QBAJXZ
-// @address 0x264c58 ?set_weapon_set_absolute_index@c_game_engine_map_override_options@@QAAXF@Z
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x266b48 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
-// @address 0x2bc148 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
+// @address 0x1f9ca8 saved_game_files_decode_metadata
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x2782f8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
+// @address 0x276498 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x276b98 game_engine_base_variant_set
+// @address 0x1f8a40 ?game_engine_index_to_saved_game_file_type@@YA?AW4e_saved_game_file_type@@W4e_game_engine_type@@@Z
+// @address 0x275570 game_engine_respawn_options_copy
+// @address 0x275868 ?set@c_game_engine_social_options@@QAAXPBUs_game_engine_social_options_definition@@@Z
+// @address 0x275950 game_engine_social_options_copy
+// @address 0x275d48 game_engine_map_override_options_copy
+// @address 0x276010 ?get_weapon_set@c_game_engine_map_override_options@@QBAJXZ
+// @address 0x2760a8 ?set_weapon_set_absolute_index@c_game_engine_map_override_options@@QAAXF@Z
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x277f98 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
+// @address 0x2d1a88 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
 
 struct s_game_engine_zone_variant_definition {
     char base[56];
@@ -59,7 +59,7 @@ struct s_game_engine_zone_variant : c_game_engine_base_variant {
     c_player_traits m_traits;
 };
 
-// @address 0x263fb8 ?set@c_game_engine_miscellaneous_options@@QAAXPBUs_game_engine_miscellaneous_options_definition@@@Z
+// @address 0x275408 ?set@c_game_engine_miscellaneous_options@@QAAXPBUs_game_engine_miscellaneous_options_definition@@@Z
 void c_game_engine_miscellaneous_options::set(const s_game_engine_miscellaneous_options_definition *definition)
 {
     m_flags.set(_game_engine_miscellaneous_option_teams_enabled, (definition->flags & 1) != 0);
@@ -72,7 +72,7 @@ void c_game_engine_miscellaneous_options::set(const s_game_engine_miscellaneous_
 
 struct s_game_engine_player_traits;
 
-// @address 0x264088 ?initialize@c_game_engine_respawn_options@@QAAXXZ
+// @address 0x2754d8 ?initialize@c_game_engine_respawn_options@@QAAXXZ
 void c_game_engine_respawn_options::initialize()
 {
     m_flags.m_storage = 0;
@@ -125,7 +125,7 @@ static __forceinline bool respawn_definition_flag(unsigned short flags, long bit
     unsigned char result = (flags >> bit) & 1;
     return result;
 }
-// @address 0x264280 ?set@c_game_engine_respawn_options@@QAAXPBUs_game_engine_respawn_options_definition@@@Z
+// @address 0x2756d0 ?set@c_game_engine_respawn_options@@QAAXPBUs_game_engine_respawn_options_definition@@@Z
 void c_game_engine_respawn_options::set(const s_game_engine_respawn_options_definition *definition)
 {
     m_flags.set(_game_engine_respawn_option_inherit_respawn_time, (definition->flags & 1) != 0);
@@ -199,7 +199,7 @@ static long weapon_set_name(short absolute_index, long fallback)
     return name;
 }
 
-// @address 0x2645f0 ?initialize@c_game_engine_map_override_options@@QAAXXZ
+// @address 0x275a40 ?initialize@c_game_engine_map_override_options@@QAAXXZ
 void c_game_engine_map_override_options::initialize()
 {
     m_flags.m_storage = 0;
@@ -246,7 +246,7 @@ void game_engine_map_override_options_copy(
     game_engine_traits_set_yellow(&destination->m_yellow_powerup_duration_seconds, source->m_yellow_powerup_duration_seconds);
 }
 
-// @address 0x264a40 ?set@c_game_engine_map_override_options@@QAAXPBUs_game_engine_map_override_options_definition@@@Z
+// @address 0x275e90 ?set@c_game_engine_map_override_options@@QAAXPBUs_game_engine_map_override_options_definition@@@Z
 void c_game_engine_map_override_options::set(const s_game_engine_map_override_options_definition *definition)
 {
     m_flags.set(_game_engine_map_override_option_grenades_on_map, (definition->flags & 1) != 0);
@@ -278,7 +278,7 @@ void c_game_engine_map_override_options::set_weapon_set_absolute_index(short abs
     m_weapon_set_absolute_index = absolute_index;
 }
 
-// @address 0x264cd0 ?set_vehicle_set_absolute_index@c_game_engine_map_override_options@@QAAXF@Z
+// @address 0x276120 ?set_vehicle_set_absolute_index@c_game_engine_map_override_options@@QAAXF@Z
 void c_game_engine_map_override_options::set_vehicle_set_absolute_index(short absolute_index)
 {
     if (absolute_index == -1 || main_game_globals.status != 2 || multiplayer_universal_data_vehicle_set_try_and_get(absolute_index)) {
@@ -288,7 +288,7 @@ void c_game_engine_map_override_options::set_vehicle_set_absolute_index(short ab
     }
 }
 
-// @address 0x2655f0 ?set@c_game_engine_base_variant@@QAAXPBV1@@Z
+// @address 0x276a40 ?set@c_game_engine_base_variant@@QAAXPBV1@@Z
 void c_game_engine_base_variant::set(const c_game_engine_base_variant *variant)
 {
     unsigned char round_time_limit_minutes;
@@ -379,7 +379,7 @@ void game_engine_base_variant_set(c_game_engine_base_variant *variant, const s_g
     variant->m_team_scoring_method = 0;
 }
 
-// @address 0x264d40 ?initialize@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276190 ?initialize@c_game_engine_base_variant@@UAAXXZ
 void c_game_engine_base_variant::initialize()
 {
     memset(&m_metadata, 0, sizeof(m_metadata));
@@ -395,7 +395,7 @@ void c_game_engine_base_variant::initialize()
     m_team_scoring_method = 0;
 }
 
-// @address 0x264dc8 ?validate@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276218 ?validate@c_game_engine_base_variant@@UAAXXZ
 void c_game_engine_base_variant::validate()
 {
     c_game_engine_base_variant variant;
@@ -404,7 +404,7 @@ void c_game_engine_base_variant::validate()
     set(&variant);
 }
 
-// @address 0x1c1258 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x1d10f0 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
 long c_game_engine_base_variant::get_game_engine_default_description_string_id() const
 {
     return -1;
@@ -514,7 +514,7 @@ static __forceinline const s_game_results_packet_player *game_results_packet_pla
     return (const s_game_results_packet_player *)(identifier - offsetof(s_game_results_packet_player, definition.identifier));
 }
 
-// @address 0x2454a8 game_results_encode_packet
+// @address 0x256058 game_results_encode_packet
 extern "C" void game_results_encode_packet(c_bitstream *stream, const s_game_results_incremental_update *results)
 {
     stream->write_bool("started", results->summary_valid);
@@ -524,7 +524,7 @@ extern "C" void game_results_encode_packet(c_bitstream *stream, const s_game_res
     if (results->finish_valid)
         stream->write_raw_data("finish-time", &results->finish_value, 32);
     stream->write_bool("finalized", results->finalized);
-    // match: 0x2454a8: the loop walks the player identifiers, the address every player field access is based on.
+    // match: 0x256058: the loop walks the player identifiers, the address every player field access is based on.
     const unsigned char *player_identifier = results->players[0].definition.identifier;
     for (long player_index = 0; player_index < 16; ++player_index, player_identifier += sizeof(s_game_results_packet_player))
     {
@@ -631,14 +631,14 @@ extern "C" void game_results_encode_packet(c_bitstream *stream, const s_game_res
     }
 }
 
-// @address 0x40710 k_game_engine_zone_variant_times
-// @rdata 0x82040710..0x82040728
+// @address 0x40d50 k_game_engine_zone_variant_times
+// @rdata 0x82040d50..0x82040d68
 extern "C" {
 const short k_game_engine_zone_variant_times[12] = { 0, 3, 4, 5, 6, 7, 8, 9, 10, 15, 30, 60 };
 }
 // @rdata-end
 
-// @address 0x244238 game_engine_zone_variant_set
+// @address 0x254de8 game_engine_zone_variant_set
 extern "C" void game_engine_zone_variant_set(const s_game_engine_zone_variant_definition *definition, s_game_engine_zone_variant *variant)
 {
     game_engine_base_variant_set(variant, (const s_game_engine_base_variant_definition *)definition, _game_engine_sandbox);

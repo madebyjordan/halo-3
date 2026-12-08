@@ -6,8 +6,8 @@
 #include "tag_files/tag_groups.h"
 #include "game/game_globals.h"
 #include "game/materials_definitions.h"
-// @address 0x21efe8 predicted_resources_add_resources_from_render_geometry_parts
-// @address 0x21f088 predicted_resources_add_resources_from_render_geometry_instances
+// @address 0x22fb30 predicted_resources_add_resources_from_render_geometry_parts
+// @address 0x22fbd0 predicted_resources_add_resources_from_render_geometry_instances
 #include "cseries/cseries.h"
 #include <string.h>
 #include "models/models.h"
@@ -58,8 +58,8 @@ struct s_render_method_definition {
 typedef char predicted_resources_material_offset[(offsetof(s_render_method_definition, material_ids) == 0x40) ? 1 : -1];
 
 // Records each visited global material index as a bit (256 materials).
-// @address 0x3e4a4 ??_7c_predicted_resources_index_visitor@@6B@
-// @address 0x21f6e0 ?visit@c_predicted_resources_index_visitor@@UAAXF@Z
+// @address 0x3eabc ??_7c_predicted_resources_index_visitor@@6B@
+// @address 0x230228 ?visit@c_predicted_resources_index_visitor@@UAAXF@Z
 class c_predicted_resources_index_visitor
 {
 public:
@@ -76,9 +76,9 @@ public:
     {
         if (index != -1)
         {
-            // match: 0x21f6e0: words keeps this+4 as the lwzx/stwx base; bits[] folds +4 into the index
+            // match: 0x230228: words keeps this+4 as the lwzx/stwx base; bits[] folds +4 into the index
             unsigned long *words = bits;
-            // match: 0x21f6e0: long bit puts the mask in r8, the 1 in r9; using index swaps them
+            // match: 0x230228: long bit puts the mask in r8, the 1 in r9; using index swaps them
             long bit = index;
             words[bit >> 5] |= 1 << (bit & 31);
         }
@@ -99,7 +99,7 @@ static __forceinline s_global_material_definition *material_effects_global_mater
     return result;
 }
 
-// @address 0x21ee60 predicted_resources_find_material_index
+// @address 0x22f9a8 predicted_resources_find_material_index
 void predicted_resources_find_material_index(long material_id, s_index_array array, long *count)
 {
     long n = *count;
@@ -124,7 +124,7 @@ void predicted_resources_find_material_index(long material_id, s_index_array arr
     *count = n + 1;
 }
 
-// @address 0x21eee0 predicted_resources_get_shader_materials
+// @address 0x22fa28 predicted_resources_get_shader_materials
 long predicted_resources_get_shader_materials(long tag_index, s_index_array array)
 {
     long count = 0;
@@ -199,7 +199,7 @@ void predicted_resources_add_resources_from_render_geometry_instances(c_visitor 
 }
 
 
-// @address 0x21f4a0 predicted_resources_iterate_bsp_permutation
+// @address 0x22ffe8 predicted_resources_iterate_bsp_permutation
 extern "C" void predicted_resources_iterate_bsp_permutation(c_predicted_resources_index_visitor *visitor, long tag_index, s_cluster_reference key)
 {
     signed char bsp_index = key.bsp_index;
@@ -225,7 +225,7 @@ extern "C" void predicted_resources_iterate_bsp_permutation(c_predicted_resource
     }
 }
 
-// @address 0x21f580 predicted_resources_iterate_material_resources
+// @address 0x2300c8 predicted_resources_iterate_material_resources
 void predicted_resources_iterate_material_resources(c_visitor *visitor, long unused, c_global_material_type material_type)
 {
     if (material_type.m_index != -1)
@@ -263,7 +263,7 @@ void predicted_resources_iterate_material_resources(c_visitor *visitor, long unu
         }
     }
 }
-// @address 0x21f718 ?predicted_resources_iterate_bsp_materials@@YAXPAUc_visitor@@JJUs_cluster_reference@@@Z
+// @address 0x230260 ?predicted_resources_iterate_bsp_materials@@YAXPAUc_visitor@@JJUs_cluster_reference@@@Z
 void predicted_resources_iterate_bsp_materials(c_visitor *visitor, long tag_index, long tag_datum, s_cluster_reference key)
 {
     if (key.bsp_index != -1) {
@@ -292,7 +292,7 @@ void predicted_resources_iterate_bsp_materials(c_visitor *visitor, long tag_inde
         }
     }
 }
-// @address 0x21f888 predicted_resources_iterate_model_permutation
+// @address 0x2303d0 predicted_resources_iterate_model_permutation
 void predicted_resources_iterate_model_permutation(c_visitor *visitor, long tag_index, long region_index, long permutation_index)
 {
     if (permutation_index != -1)
@@ -330,7 +330,7 @@ void predicted_resources_iterate_model_permutation(c_visitor *visitor, long tag_
     }
 }
 
-// @address 0x21f3b8 predicted_resources_iterate_geometry_group
+// @address 0x22ff00 predicted_resources_iterate_geometry_group
 extern "C" void predicted_resources_iterate_geometry_group(c_predicted_resources_index_visitor *visitor,
     const void *geometry, const void *auxiliary, long group_index)
 {
@@ -353,7 +353,7 @@ extern "C" void predicted_resources_iterate_geometry_group(c_predicted_resources
     }
 }
 
-// @address 0x21f9c0 predicted_resources_iterate_model_variant
+// @address 0x230508 predicted_resources_iterate_model_variant
 extern "C" void predicted_resources_iterate_model_variant(c_visitor *visitor, long tag_index, long variant_index)
 {
     long handle = visitor->begin(tag_index, 16, variant_index);
@@ -402,7 +402,7 @@ extern "C" void predicted_resources_iterate_model_variant(c_visitor *visitor, lo
 }
 
 
-// @address 0x21fb88 predicted_resources_iterate_object_instance
+// @address 0x2306d0 predicted_resources_iterate_object_instance
 extern "C" void predicted_resources_iterate_object_instance(c_visitor *visitor, long object_index)
 {
     if (object_index == -1) return;
@@ -434,7 +434,7 @@ extern "C" void predicted_resources_iterate_object_instance(c_visitor *visitor, 
         predicted_resources_iterate_model_variant(visitor, tag_index, object->variant_index);
 }
 
-// @address 0x21fcc0 predicted_resources_iterate_object_definition
+// @address 0x230808 predicted_resources_iterate_object_definition
 extern "C" void predicted_resources_iterate_object_definition(c_visitor *visitor, long object_index)
 {
     if (object_index == -1) return;
@@ -453,9 +453,9 @@ extern "C" void predicted_resources_iterate_object_definition(c_visitor *visitor
     }
     main_render_predict_tag_resources(visitor, object_index);
 }
-// @address 0x7cf604 ?global_game_globals@@3PAUs_game_globals@@A
-// @address 0x945f50 ?g_cache_file_globals@@3Us_cache_file_globals@@A
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x25e2d8 ?material_effect_find_material_internal@@YAPAUs_material_effect_material@@PBUs_material_effect@@W4e_material_effect_search@@Vc_global_material_type@@@Z
-// @address 0x263118 ?model_instance_group_calculate_all_possible_instances@@YAXJJPAK@Z
-// @address 0x1a1b68 ?tag_iterator_next@@YAJPAUtag_iterator@@@Z
+// @address 0x7f0684 ?global_game_globals@@3PAUs_game_globals@@A
+// @address 0x967fb0 ?g_cache_file_globals@@3Us_cache_file_globals@@A
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x26f790 ?material_effect_find_material_internal@@YAPAUs_material_effect_material@@PBUs_material_effect@@W4e_material_effect_search@@Vc_global_material_type@@@Z
+// @address 0x274568 ?model_instance_group_calculate_all_possible_instances@@YAXJJPAK@Z
+// @address 0x1b1b18 ?tag_iterator_next@@YAJPAUtag_iterator@@@Z

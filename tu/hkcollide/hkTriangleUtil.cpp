@@ -1,8 +1,8 @@
 // hkcollide/hkTriangleUtil.obj: from the records 0x706e78 0x706fd0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x706e78 ?ray_intersect@phys_triangle_util@@SA?AVphys_bool@@AAM00ABVphys_vec4@@1111V2@@Z
-// @address 0x706fd0 ?is_degenerate@phys_triangle_util@@SA?AVphys_bool@@ABVphys_vec4@@00M@Z
+// @address 0x71d040 ?ray_intersect@phys_triangle_util@@SA?AVphys_bool@@AAM00ABVphys_vec4@@1111V2@@Z
+// @address 0x71d198 ?is_degenerate@phys_triangle_util@@SA?AVphys_bool@@ABVphys_vec4@@00M@Z
 #include "phys/phys_triangle_util.h"
 
 phys_bool phys_triangle_util::ray_intersect(float &t, float &u, float &v, const phys_vec4 &origin, const phys_vec4 &direction,

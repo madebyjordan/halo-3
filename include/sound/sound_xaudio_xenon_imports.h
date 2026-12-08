@@ -6,7 +6,7 @@ struct s_platform_sound_status;
 struct sound_xaudio_waves_import_globals;
 namespace waves_ext {
 #if defined(_MSC_VER) && !defined(__clang__)
-// match: 0x2f7a00: a view over the bss from 0x828c43ba, linked by C name to the byte there. It crosses globals
+// match: 0x30d878: a view over the bss from 0x828c43ba, linked by C name to the byte there. It crosses globals
 // of other units, so other compilers get a C++ name and storage of their own.
 extern "C" sound_xaudio_waves_import_globals g_xaudio_waves_procedures_imported;
 #else

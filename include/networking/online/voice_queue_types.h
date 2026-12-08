@@ -45,7 +45,7 @@ public:
         memset(packets, 0, sizeof(packets));
         memset(peers, 0, sizeof(peers));
     }
-    // match: 0x41e480: __restrict keeps the I in the decorated name (JPIBUs_voice_route); without it the emitter drops the I and the 0x41e480 tag misses
+    // match: 0x434f88: __restrict keeps the I in the decorated name (JPIBUs_voice_route); without it the emitter drops the I and the 0x41e480 tag misses
     void add_packet(long player, const void *data, long size, const s_voice_route *__restrict voice_route, const s_voice_packet_header *voice_packet_header);
 
     __forceinline bool has_packets_to_transmit(long peer)

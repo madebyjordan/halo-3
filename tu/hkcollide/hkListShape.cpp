@@ -1,10 +1,10 @@
 // hkcollide/hkListShape.obj: from the records 0x61fc60 0x61fc78 0x61fc80 0x61fe00 0x61ff40 0x61ff48 0x61ff68 0x61ff78 0x61ff90 0x61ffa8 0x620048 0x620138 0x620238 0x620320 0x6203c8 0x620400 0x620508 0x620548 0x620558 0x620560
 // @flags /TP /O2 /Oc
 #include "phys/phys_base_types.h"
-// @address 0x61ff78 ?get_collision_filter_info@phys_list_shape@@UBAII@Z
-// @address 0x61ff90 ?set_collision_filter_info@phys_list_shape@@QAAXII@Z
-// @address 0x6203c8 ??0phys_list_shape@@QAA@Vphys_fixup_tag@@@Z
-// @address 0x620508 ?fixup_loaded_list_shape@@YAXPAX@Z
+// @address 0x636258 ?get_collision_filter_info@phys_list_shape@@UBAII@Z
+// @address 0x636270 ?set_collision_filter_info@phys_list_shape@@QAAXII@Z
+// @address 0x6366a8 ??0phys_list_shape@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x6367e8 ?fixup_loaded_list_shape@@YAXPAX@Z
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
 #include <math.h>
@@ -14,26 +14,26 @@
 #include "phys/phys_collide.h"
 #include "phys/phys_statistics_collector.h"
 
-// @address 0x1264 ??_7phys_list_shape@@6Bphys_shape@@@
-// @address 0x12cc ??_7phys_list_shape@@6Bphys_shape_container@@@
+// @address 0x1254 ??_7phys_list_shape@@6Bphys_shape@@@
+// @address 0x12bc ??_7phys_list_shape@@6Bphys_shape_container@@@
 // @address 0x150c8 ??_7phys_shape_container@@6B@
 #include "phys/phys_thread_memory.h"
-// @address 0x620aa0 ?get_child_shape_count@phys_shape_container@@UBAHXZ
-// @address 0x620a98 ?get_collision_filter_info@phys_shape_container@@UBAII@Z
+// @address 0x636d80 ?get_child_shape_count@phys_shape_container@@UBAHXZ
+// @address 0x636d78 ?get_collision_filter_info@phys_shape_container@@UBAII@Z
 
-// @address 0x61fc78 ?get_first_key@phys_list_shape@@UBAIXZ
+// @address 0x635f58 ?get_first_key@phys_list_shape@@UBAIXZ
 unsigned int phys_list_shape::get_first_key() const
 {
     return 0;
 }
 
-// @address 0x61ff40 ?get_child_shape_count@phys_list_shape@@UBAHXZ
+// @address 0x636220 ?get_child_shape_count@phys_list_shape@@UBAHXZ
 int phys_list_shape::get_child_shape_count() const
 {
     return m_child_info.getSize();
 }
 
-// @address 0x61ff48 ?get_next_key@phys_list_shape@@UBAII@Z
+// @address 0x636228 ?get_next_key@phys_list_shape@@UBAII@Z
 unsigned int phys_list_shape::get_next_key(unsigned int key) const
 {
     if (int(key + 1) < m_child_info.getSize())
@@ -42,13 +42,13 @@ unsigned int phys_list_shape::get_next_key(unsigned int key) const
         return 0xffffffff;
 }
 
-// @address 0x61ff68 ?get_child_shape@phys_list_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
+// @address 0x636248 ?get_child_shape@phys_list_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
 const phys_shape *phys_list_shape::get_child_shape(unsigned int key, char (&buffer)[512]) const
 {
     return m_child_info[key].m_proxy_shape;
 }
 
-// @address 0x61fc80 ?trace_ray_impl@phys_list_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x635f60 ?trace_ray_impl@phys_list_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_list_shape::trace_ray_impl(const phys_ray_input &input, phys_ray_output &output) const
 {
     __declspec(align(16)) char shape_scratch_buffer[512];
@@ -86,7 +86,7 @@ void phys_list_shape::set_collision_filter_info(unsigned int key, unsigned int i
     m_child_info.m_data[key].m_collision_filter_info = info;
 }
 
-// @address 0x61ffa8 ?compute_dma_size@phys_list_shape@@UBAHH@Z
+// @address 0x636288 ?compute_dma_size@phys_list_shape@@UBAHH@Z
 int phys_list_shape::compute_dma_size(int solver_buffer_size) const
 {
     if (m_child_info.getSize() >= 511) {
@@ -103,7 +103,7 @@ int phys_list_shape::compute_dma_size(int solver_buffer_size) const
     }
 }
 
-// @address 0x620138 ?get_aabb_impl@phys_list_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x636418 ?get_aabb_impl@phys_list_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
 void phys_list_shape::get_aabb_impl(const phys_transform &tr, float hull_tol, phys_aabb &out) const
 {
     __vector4 zero = phys_simd_vec_0000;
@@ -119,7 +119,7 @@ void phys_list_shape::get_aabb_impl(const phys_transform &tr, float hull_tol, ph
         out.m_max_limit.m_simd_quad = __vmaxfp(out.m_max_limit.m_simd_quad, tmp.m_max_limit.m_simd_quad);
     }
 }
-// @address 0x620238 ?gather_memory_stats@phys_list_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x636518 ?gather_memory_stats@phys_list_shape@@UBAXPAVphys_statistics_collector@@@Z
 void phys_list_shape::gather_memory_stats(phys_statistics_collector *collector) const
 {
     collector->begin_stats_object("ListShape", phys_statistics_collector::stat_category_shared, this);
@@ -140,7 +140,7 @@ phys_list_shape::phys_list_shape(phys_fixup_tag flag)
     m_type = PHYS_SHAPE_LIST;
 }
 
-// @address 0x620400 ??1phys_list_shape@@UAA@XZ
+// @address 0x6366e0 ??1phys_list_shape@@UAA@XZ
 phys_list_shape::~phys_list_shape()
 {
     for (int i = 0; i < m_child_info.getSize(); ++i)
@@ -151,7 +151,7 @@ void fixup_loaded_list_shape(void *p)
     new (p) phys_list_shape(phys_fixup_tag());
 }
 
-// @address 0x620548 ?get_list_shape_vtable@@YAPBXXZ
+// @address 0x636828 ?get_list_shape_vtable@@YAPBXXZ
 const void *get_list_shape_vtable()
 {
     char storage[sizeof(phys_list_shape)];
@@ -161,7 +161,7 @@ const void *get_list_shape_vtable()
     return *(const void **)storage;
 }
 
-// @address 0x620048 ?set_child_shapes@phys_list_shape@@IAAXPBQBVphys_shape@@HPBI@Z
+// @address 0x636328 ?set_child_shapes@phys_list_shape@@IAAXPBQBVphys_shape@@HPBI@Z
 void phys_list_shape::set_child_shapes(const phys_shape *const *child_shape_array, int list_shape_count, const unsigned int *list_filter_info)
 {
     m_child_info.set_array_size(list_shape_count);
@@ -176,17 +176,17 @@ void phys_list_shape::set_child_shapes(const phys_shape *const *child_shape_arra
     recompute_bounds_extents();
 }
 
-// @address 0x620558 ??_Ephys_list_shape@@WBA@AAPAXI@Z
-// @address 0x620560 ??_Gphys_list_shape@@UAAPAXI@Z
+// @address 0x636838 ??_Ephys_list_shape@@WBA@AAPAXI@Z
+// @address 0x636840 ??_Gphys_list_shape@@UAAPAXI@Z
 
-// @address 0x61fc60 ?destroy_loaded_list_shape@@YAXPAX@Z
+// @address 0x635f40 ?destroy_loaded_list_shape@@YAXPAX@Z
 void destroy_loaded_list_shape(void *object)
 {
     static_cast<phys_list_shape *>(object)->~phys_list_shape();
 }
 
 
-// @address 0x620320 ??0phys_list_shape@@QAA@PBQBVphys_shape@@H@Z
+// @address 0x636600 ??0phys_list_shape@@QAA@PBQBVphys_shape@@H@Z
 phys_list_shape::phys_list_shape(const phys_shape *const *child_shape_array, int list_shape_count)
     : phys_compound_shape(PHYS_SHAPE_LIST)
 {
@@ -195,7 +195,7 @@ phys_list_shape::phys_list_shape(const phys_shape *const *child_shape_array, int
     recompute_bounds_extents();
 }
 
-// @address 0x61fe00 ?recompute_bounds_extents@phys_list_shape@@QAAXXZ
+// @address 0x6360e0 ?recompute_bounds_extents@phys_list_shape@@QAAXXZ
 void phys_list_shape::recompute_bounds_extents()
 {
     phys_aabb aabb;

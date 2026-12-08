@@ -13,18 +13,18 @@
 #include "objects/object_header.h"
 #include "objects/object_placement.h"
 #include "simulation/game_interface/simulation_game_internal.h"
-// @address 0x43a720 ?event_type@c_simulation_device_touch_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x43a728 ?event_type_name@c_simulation_device_touch_event_definition@@UAAPBDXZ
-// @address 0x43a738 ?entity_type_name@c_simulation_device_entity_definition@@UAAPBDXZ
-// @address 0x435c88 simulation_device_initialize_update_mask
-// @address 0x43a7c0 ?build_baseline_state_data@c_simulation_device_entity_definition@@UAA_NJPBXJPAX@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x40d840 ?object_state_compare@c_simulation_object_entity_definition@@KA_NPAUs_simulation_object_state_data@@0@Z
-// @address 0x40cb38 ?object_update_encode@c_simulation_object_entity_definition@@KA_N_NKPAKPBUs_simulation_view_telemetry_data@@PBUs_simulation_object_state_data@@PAVc_bitstream@@J00@Z
-// @address 0x40d178 ?object_update_decode@c_simulation_object_entity_definition@@KA_N_NPAKPAUs_simulation_object_state_data@@PAVc_bitstream@@0@Z
-// @address 0x43ae18 ?entity_creation_encode@c_simulation_device_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
-// @address 0x43b3e8 ?write_description_to_string@c_simulation_device_touch_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x451630 ?event_type@c_simulation_device_touch_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x451638 ?event_type_name@c_simulation_device_touch_event_definition@@UAAPBDXZ
+// @address 0x451650 ?entity_type_name@c_simulation_device_entity_definition@@UAAPBDXZ
+// @address 0x44cb18 simulation_device_initialize_update_mask
+// @address 0x451668 ?build_baseline_state_data@c_simulation_device_entity_definition@@UAA_NJPBXJPAX@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x424340 ?object_state_compare@c_simulation_object_entity_definition@@KA_NPAUs_simulation_object_state_data@@0@Z
+// @address 0x423628 ?object_update_encode@c_simulation_object_entity_definition@@KA_N_NKPAKPBUs_simulation_view_telemetry_data@@PBUs_simulation_object_state_data@@PAVc_bitstream@@J00@Z
+// @address 0x423c70 ?object_update_decode@c_simulation_object_entity_definition@@KA_N_NPAKPAUs_simulation_object_state_data@@PAVc_bitstream@@0@Z
+// @address 0x44ae78 ?entity_creation_encode@c_simulation_device_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
+// @address 0x4521c8 ?write_description_to_string@c_simulation_device_touch_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 #include <string.h>
 #include "cache/cache_files.h"
 #include "devices/devices.h"
@@ -51,23 +51,23 @@
 #endif
 
 extern "C" {
-// @address 0x49a18 ??_7c_simulation_device_entity_definition@@6B@
-// @address 0x709f98 ??__Eg_simulation_device_entity_definition@@YAXXZ
-// @address 0x70c898 ??__Fg_simulation_device_entity_definition@@YAXXZ
-// @address 0x7bb520 g_simulation_device_entity_definition
+// @address 0x4a220 ??_7c_simulation_device_entity_definition@@6B@
+// @address 0x720198 ??__Eg_simulation_device_entity_definition@@YAXXZ
+// @address 0x722b08 ??__Fg_simulation_device_entity_definition@@YAXXZ
+// @address 0x7dbf84 g_simulation_device_entity_definition
 c_simulation_device_entity_definition g_simulation_device_entity_definition;
-// @address 0x49aac ??_7c_simulation_device_touch_event_definition@@6B@
-// @address 0x7bb524 g_simulation_device_touch_event_definition
+// @address 0x4a2b4 ??_7c_simulation_device_touch_event_definition@@6B@
+// @address 0x7dbf88 g_simulation_device_touch_event_definition
 c_simulation_device_touch_event_definition g_simulation_device_touch_event_definition;
 }
 
-// @address 0x427490 ?state_data_size@c_simulation_device_entity_definition@@UAAJXZ
+// @address 0x43e1d8 ?state_data_size@c_simulation_device_entity_definition@@UAAJXZ
 long c_simulation_device_entity_definition::state_data_size()
 {
   return sizeof(s_simulation_device_state_data);
 }
 
-// @address 0x42e7e8 ?entity_type@c_simulation_device_entity_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x451648 ?entity_type@c_simulation_device_entity_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_device_entity_definition::entity_type()
 {
   return _simulation_entity_type_device;
@@ -118,7 +118,7 @@ bool c_simulation_device_entity_definition::build_baseline_state_data(
 
 // 0x43acd0: the "device creation" debug line with the object's relevance
 
-// @address 0x43acd0 ?write_creation_description_to_string@c_simulation_device_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
+// @address 0x451b78 ?write_creation_description_to_string@c_simulation_device_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
 void c_simulation_device_entity_definition::write_creation_description_to_string(
     const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry, long buffer_size, char *buffer)
 {
@@ -127,7 +127,7 @@ void c_simulation_device_entity_definition::write_creation_description_to_string
     csnzprintf(buffer, buffer_size, "device creation: relevance=%5.3f", relevance);
 }
 
-// @address 0x43ad40 ?update_minimum_required_bits@c_simulation_device_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x451be8 ?update_minimum_required_bits@c_simulation_device_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
 long c_simulation_device_entity_definition::update_minimum_required_bits(const s_simulation_entity *entity,
     const s_entity_update_data *update)
 {
@@ -162,7 +162,7 @@ void c_simulation_device_entity_definition::entity_creation_encode(long creation
 const real k_device_compare_minimum = 0.0f;
 const real k_device_compare_maximum = 1.0f;
 
-// @address 0x43b290 ?entity_state_lossy_compare@c_simulation_device_entity_definition@@UAA_NPAX0J@Z
+// @address 0x452070 ?entity_state_lossy_compare@c_simulation_device_entity_definition@@UAA_NPAX0J@Z
 bool c_simulation_device_entity_definition::entity_state_lossy_compare(void *first, void *second, long state_data_size)
 {
     s_simulation_device_state_data *first_state = (s_simulation_device_state_data *)first;
@@ -190,7 +190,7 @@ bool c_simulation_device_entity_definition::entity_state_lossy_compare(void *fir
 // 0x43b0f0
 const float k_one = 1.0f;
 const float k_zero = 0.0f;
-// @address 0x43b0f0 ?entity_update_decode@c_simulation_device_entity_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x451ed0 ?entity_update_decode@c_simulation_device_entity_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_device_entity_definition::entity_update_decode(
     bool initial_update, unsigned long *update_mask, long state_data_size, void *state_data, c_bitstream *packet, bool unknown)
 {
@@ -219,7 +219,7 @@ bool c_simulation_device_entity_definition::entity_update_decode(
     return success;
 }
 
-// @address 0x43a810 ?handle_object_update@c_simulation_device_entity_definition@@UAAKJKJPAX@Z
+// @address 0x4516b8 ?handle_object_update@c_simulation_device_entity_definition@@UAAKJKJPAX@Z
 unsigned long c_simulation_device_entity_definition::handle_object_update(long object_index, unsigned long update_mask, long state_data_size, void *state_data)
 {
     s_simulation_device_state_data *state = (s_simulation_device_state_data *)state_data;
@@ -254,7 +254,7 @@ unsigned long c_simulation_device_entity_definition::handle_object_update(long o
 
 
 
-// @address 0x43b448 ?apply_game_event@c_simulation_device_touch_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x452228 ?apply_game_event@c_simulation_device_touch_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_device_touch_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     long device_index = simulation_gamestate_entity_try_and_get_object_index(references[0], 0x190);
@@ -334,7 +334,7 @@ bool gear_predicted_position(long object_index, const device_datum *device, real
 } // namespace
 #endif
 
-// @address 0x43aae8 ?apply_device_position_update@c_simulation_device_entity_definition@@SAXJ_N0M0M0M0M@Z
+// @address 0x451990 ?apply_device_position_update@c_simulation_device_entity_definition@@SAXJ_N0M0M0M0M@Z
 void c_simulation_device_entity_definition::apply_device_position_update(long object_index, bool force, bool position_changed,
     float position, bool position_group_changed, float position_group_position, bool power_changed, float power, bool power_group_changed,
     float power_group_power)
@@ -396,7 +396,7 @@ void c_simulation_device_entity_definition::apply_device_position_update(long ob
 }
 
 
-// @address 0x43a940 ?create_object@c_simulation_device_entity_definition@@UAAJJPBXPAKJ0@Z
+// @address 0x4517e8 ?create_object@c_simulation_device_entity_definition@@UAAJJPBXPAKJ0@Z
 long c_simulation_device_entity_definition::create_object(long p1, const void *p2, unsigned long *p3, long p4, const void *p5)
 {
     const s_simulation_object_creation_data *creation = (const s_simulation_object_creation_data *)p2;
@@ -423,7 +423,7 @@ long c_simulation_device_entity_definition::create_object(long p1, const void *p
     return result;
 }
 
-// @address 0x43aa50 ?apply_object_update@c_simulation_device_entity_definition@@UAAXJKJPBX@Z
+// @address 0x4518f8 ?apply_object_update@c_simulation_device_entity_definition@@UAAXJKJPBX@Z
 void c_simulation_device_entity_definition::apply_object_update(long p0, unsigned long p1, long p2, void const *p3)
 {
     const s_simulation_device_state_data *state_data = (const s_simulation_device_state_data *)p3;
@@ -438,7 +438,7 @@ void c_simulation_device_entity_definition::apply_object_update(long p0, unsigne
 
 
 
-// @address 0x43aea0 ?entity_update_encode@c_simulation_device_entity_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x451c80 ?entity_update_encode@c_simulation_device_entity_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_device_entity_definition::entity_update_encode(bool initial_update, unsigned long update_mask,
     unsigned long *update_mask_written, long state_data_size, const void *state_data, const s_simulation_view_telemetry_data *telemetry,
     c_bitstream *packet, long minimum_bits, bool force)
@@ -476,144 +476,144 @@ bool c_simulation_device_entity_definition::entity_update_encode(bool initial_up
     return result;
 }
 
-// @address 0x42e748 ?creation_data_size@c_simulation_device_entity_definition@@UAAJXZ
+// @address 0x414ef8 ?creation_data_size@c_simulation_device_entity_definition@@UAAJXZ
 long c_simulation_device_entity_definition::creation_data_size()
 {
     return sizeof(s_simulation_object_creation_data);
 }
 
-// @address 0x433b30 ?update_flag_count@c_simulation_device_entity_definition@@UAAJXZ
+// @address 0x451660 ?update_flag_count@c_simulation_device_entity_definition@@UAAJXZ
 long c_simulation_device_entity_definition::update_flag_count()
 {
     return 18;
 }
 
-// @address 0x43a748 ?initial_update_mask@c_simulation_device_entity_definition@@UAAKXZ
+// @address 0x44a8e0 ?initial_update_mask@c_simulation_device_entity_definition@@UAAKXZ
 unsigned long c_simulation_device_entity_definition::initial_update_mask()
 {
     return 0x3db3f;
 }
 
-// @address 0x42d380 ?entity_type_is_gameworld_object@c_simulation_device_entity_definition@@UAA_NXZ
+// @address 0x55a910 ?entity_type_is_gameworld_object@c_simulation_device_entity_definition@@UAA_NXZ
 bool c_simulation_device_entity_definition::entity_type_is_gameworld_object()
 {
     return true;
 }
 
-// @address 0x433fa0 ?entity_can_be_created@c_simulation_device_entity_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x44f048 ?entity_can_be_created@c_simulation_device_entity_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_device_entity_definition::entity_can_be_created(const s_simulation_entity *entity,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return object_entity_can_be_created(entity, telemetry);
 }
 
-// @address 0x433fc0 ?creation_minimum_required_bits@c_simulation_device_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x44ae00 ?creation_minimum_required_bits@c_simulation_device_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_device_entity_definition::creation_minimum_required_bits(const s_simulation_entity *entity,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 110;
 }
 
-// @address 0x43ae28 ?entity_creation_decode@c_simulation_device_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x44ae88 ?entity_creation_decode@c_simulation_device_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_device_entity_definition::entity_creation_decode(long creation_data_size, void *creation_data, c_bitstream *packet,
     bool final_update)
 {
     return object_entity_creation_decode(creation_data_size, creation_data, packet, final_update);
 }
 
-// @address 0x42d380 ?entity_creation_lossy_compare@c_simulation_device_entity_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_creation_lossy_compare@c_simulation_device_entity_definition@@UAA_NPAX0J@Z
 bool c_simulation_device_entity_definition::entity_creation_lossy_compare(void *first, void *second, long size)
 {
     return true;
 }
 
-// @address 0x43add8 ?rotate_entity_indices@c_simulation_device_entity_definition@@UAAXPBUs_simulation_entity@@@Z
+// @address 0x44f1a8 ?rotate_entity_indices@c_simulation_device_entity_definition@@UAAXPBUs_simulation_entity@@@Z
 void c_simulation_device_entity_definition::rotate_entity_indices(const s_simulation_entity *entity)
 {
     object_entity_rotate_indices(entity);
 }
 
-// @address 0x5bec98 ?prepare_creation_data_for_gameworld@c_simulation_device_entity_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_creation_data_for_gameworld@c_simulation_device_entity_definition@@UAAXJPAX@Z
 void c_simulation_device_entity_definition::prepare_creation_data_for_gameworld(long size, void *creation_data)
 {
 }
 
-// @address 0x434748 ?prepare_state_data_for_gameworld@c_simulation_device_entity_definition@@UAAXKJPAX@Z
+// @address 0x44ab88 ?prepare_state_data_for_gameworld@c_simulation_device_entity_definition@@UAAXKJPAX@Z
 void c_simulation_device_entity_definition::prepare_state_data_for_gameworld(unsigned long update_mask, long size, void *state)
 {
     object_entity_prepare_state_data(update_mask, size, state);
 }
 
-// @address 0x43a758 ?build_object_creation_data@c_simulation_device_entity_definition@@UAAXJJPAX@Z
+// @address 0x44a8f0 ?build_object_creation_data@c_simulation_device_entity_definition@@UAAXJJPAX@Z
 void c_simulation_device_entity_definition::build_object_creation_data(long object_index, long creation_data_size, void *creation_data)
 {
     object_entity_build_creation_data(object_index, creation_data_size, creation_data);
 }
 
-// @address 0x42d380 ?object_required_to_join_game@c_simulation_device_entity_definition@@UAA_NJ@Z
+// @address 0x55a910 ?object_required_to_join_game@c_simulation_device_entity_definition@@UAA_NJ@Z
 bool c_simulation_device_entity_definition::object_required_to_join_game(long object_index)
 {
     return true;
 }
 
-// @address 0x42d298 ?handle_delete_object@c_simulation_device_entity_definition@@UAA_NJ@Z
+// @address 0x1c3400 ?handle_delete_object@c_simulation_device_entity_definition@@UAA_NJ@Z
 bool c_simulation_device_entity_definition::handle_delete_object(long object_index)
 {
     return false;
 }
 
-// @address 0x42d380 ?promote_object_to_authority@c_simulation_device_entity_definition@@UAA_NJ@Z
+// @address 0x55a910 ?promote_object_to_authority@c_simulation_device_entity_definition@@UAA_NJ@Z
 bool c_simulation_device_entity_definition::promote_object_to_authority(long object_index)
 {
     return true;
 }
 
-// @address 0x42d298 ?ensure_object_position_update_quantization_inside_bsp@c_simulation_device_entity_definition@@UAA_NXZ
+// @address 0x1c3400 ?ensure_object_position_update_quantization_inside_bsp@c_simulation_device_entity_definition@@UAA_NXZ
 bool c_simulation_device_entity_definition::ensure_object_position_update_quantization_inside_bsp()
 {
     return false;
 }
 
-// @address 0x42d298 ?payload_size@c_simulation_device_touch_event_definition@@UAAJXZ
+// @address 0x1c3400 ?payload_size@c_simulation_device_touch_event_definition@@UAAJXZ
 long c_simulation_device_touch_event_definition::payload_size()
 {
     return 0;
 }
 
-// @address 0x3fc598 ?number_of_entity_references@c_simulation_device_touch_event_definition@@UAAJXZ
+// @address 0x415268 ?number_of_entity_references@c_simulation_device_touch_event_definition@@UAAJXZ
 long c_simulation_device_touch_event_definition::number_of_entity_references()
 {
     return 2;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_device_touch_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_device_touch_event_definition@@UAA_NXZ
 bool c_simulation_device_touch_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_device_touch_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_device_touch_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_device_touch_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x42d298 ?minimum_required_bits@c_simulation_device_touch_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x1c3400 ?minimum_required_bits@c_simulation_device_touch_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_device_touch_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 0;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_device_touch_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_device_touch_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_device_touch_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e7d8 ?event_requirements@c_simulation_device_touch_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4454e0 ?event_requirements@c_simulation_device_touch_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_device_touch_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -625,18 +625,18 @@ s_simulation_event_requirements c_simulation_device_touch_event_definition::even
     return requirements;
 }
 
-// @address 0x5bec98 ?event_payload_encode@c_simulation_device_touch_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x233de8 ?event_payload_encode@c_simulation_device_touch_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_device_touch_event_definition::event_payload_encode(long payload_size, const void *payload, c_bitstream *packet, bool quantize)
 {
 }
 
-// @address 0x42d380 ?event_payload_decode@c_simulation_device_touch_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x55a910 ?event_payload_decode@c_simulation_device_touch_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_device_touch_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool quantize)
 {
     return true;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_device_touch_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_device_touch_event_definition@@UAAXJPAX@Z
 void c_simulation_device_touch_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }

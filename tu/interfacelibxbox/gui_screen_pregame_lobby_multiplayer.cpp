@@ -8,7 +8,7 @@
 #include "memory/static_arrays.h"
 #include "interface/user_interface_messages.h"
 #include <new>
-// @address 0x4c6788 parse_xml_pregame_map_name
+// @address 0x4de858 parse_xml_pregame_map_name
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -43,27 +43,27 @@ enum e_pregame_selection_name
 
 
 
-// @address 0x4c63e8 ?get_start_status_text@c_gui_screen_pregame_lobby_multiplayer@@UAAJ_N@Z
+// @address 0x4de548 ?get_start_status_text@c_gui_screen_pregame_lobby_multiplayer@@UAAJ_N@Z
 long c_gui_screen_pregame_lobby_multiplayer::get_start_status_text(bool flag) {
  return flag ? 0x102c1 : 0x102c6;
 }
 
-// @address 0x4c6408 ?get_lobby_header@c_gui_screen_pregame_lobby_multiplayer@@UAAJXZ
+// @address 0x4de568 ?get_lobby_header@c_gui_screen_pregame_lobby_multiplayer@@UAAJXZ
 long c_gui_screen_pregame_lobby_multiplayer::get_lobby_header() {
  return 0x102b0;
 }
 
-// @address 0x4c6418 ?get_lobby_title@c_gui_screen_pregame_lobby_multiplayer@@UAAJXZ
+// @address 0x4de578 ?get_lobby_title@c_gui_screen_pregame_lobby_multiplayer@@UAAJXZ
 long c_gui_screen_pregame_lobby_multiplayer::get_lobby_title() {
  return 0x102ab;
 }
 
-// @address 0x4c6428 ?get_start_button_name@c_gui_screen_pregame_lobby_multiplayer@@UAAJXZ
+// @address 0x4de588 ?get_start_button_name@c_gui_screen_pregame_lobby_multiplayer@@UAAJXZ
 long c_gui_screen_pregame_lobby_multiplayer::get_start_button_name() {
  return 0x102b9;
 }
 
-// @address 0x4c65b0 ?handle_list_item_chosen@c_gui_screen_pregame_lobby_multiplayer@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4de710 ?handle_list_item_chosen@c_gui_screen_pregame_lobby_multiplayer@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_pregame_lobby_multiplayer::handle_list_item_chosen(const c_controller_input_message *message,
     long list_name, c_gui_list_item_widget *list_item, c_gui_data *data) {
  bool handled=false;
@@ -113,7 +113,7 @@ extern "C" bool parse_xml_pregame_map_name(void *context, wchar_t *buffer, unsig
 
 
 
-// @address 0x4c66f8 ?handle_controller_input_message@c_gui_screen_pregame_lobby_multiplayer@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4debc0 ?handle_controller_input_message@c_gui_screen_pregame_lobby_multiplayer@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_pregame_lobby_multiplayer::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -131,7 +131,7 @@ bool c_gui_screen_pregame_lobby_multiplayer::handle_controller_input_message(con
     return handled;
 }
 
-// @address 0x4c6530 ?update@c_gui_screen_pregame_lobby_multiplayer@@UAAXK@Z
+// @address 0x4de690 ?update@c_gui_screen_pregame_lobby_multiplayer@@UAAXK@Z
 void c_gui_screen_pregame_lobby_multiplayer::update(unsigned long milliseconds)
 {
     c_gui_screen_pregame_lobby::update(milliseconds);
@@ -145,7 +145,7 @@ void c_gui_screen_pregame_lobby_multiplayer::update(unsigned long milliseconds)
     }
 }
 
-// @address 0x4c6438 ?initialize@c_gui_screen_pregame_lobby_multiplayer@@UAAXXZ
+// @address 0x4de598 ?initialize@c_gui_screen_pregame_lobby_multiplayer@@UAAXXZ
 void c_gui_screen_pregame_lobby_multiplayer::initialize(void)
 {
     c_gui_screen_pregame_lobby::initialize();
@@ -156,7 +156,7 @@ void c_gui_screen_pregame_lobby_multiplayer::initialize(void)
             c_magic_string_game_tag_parser(L"<lobby-multiplayer-map", this, (bool (*)(void *, wchar_t *, long))user_interface_text_get_map_name));
 }
 
-// @address 0x4c52c8 ?handle_controller_input_message@c_gui_screen_pregame_lobby_campaign@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4dd108 ?handle_controller_input_message@c_gui_screen_pregame_lobby_campaign@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_pregame_lobby_campaign::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -192,7 +192,7 @@ bool c_gui_screen_pregame_lobby_campaign::handle_controller_input_message(const 
 
 
 
-// @address 0x4c6800 ?get_start_status_text@c_gui_screen_pregame_lobby_mapeditor@@UAAJ_N@Z
+// @address 0x4de8d0 ?get_start_status_text@c_gui_screen_pregame_lobby_mapeditor@@UAAJ_N@Z
 long c_gui_screen_pregame_lobby_mapeditor::get_start_status_text(bool is_leader)
 {
     return is_leader ? 0x102c2 : 0x102c7;

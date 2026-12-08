@@ -3,7 +3,7 @@
 #include <wchar.h>
 #include "cseries/crt_xdk.h"
 #include "text/draw_string_types.h"
-// @address 0x187780 _vsnwprintf_s
+// @address 0x1975a8 _vsnwprintf_s
 #include "saved_games/saved_game_item_metadata.h"
 #include "saved_games/saved_game_files.h"
 // @flags /TP /O2 /Oc
@@ -34,31 +34,31 @@
 #include "cseries/language_types.h"
 #include "interface/user_interface_sound_effect_types.h"
 #include "shell/shell_types.h"
-// @address 0x73e2dc ?object_type_definitions@@3PAPAUobject_type_definition@@A
-// @address 0x1e92b0 ?get_metadata_text@s_saved_game_item_metadata@@QBA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4e3bc8 parse_current_day_of_week
-// @address 0x483d68 user_interface_show_device_selection_dialog
-// @address 0x483a10 user_interface_find_menu_character
-// @address 0x4845f0 ?user_interface_get_date_string@@YA_N_JPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x484370 ?user_interface_get_bytes_size_string@@YA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4e3cb8 user_interface_get_month_day_name
-// @address 0x4835a0 user_interface_global_string_get
-// @address 0x483608 user_interface_get_formatted_string
-// @address 0x483fa8 ?user_interface_get_player_rank_string@@YA_NW4e_experience_rank@@W4e_experience_grade@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x484068 ?user_interface_get_player_grade_string@@YA_NW4e_experience_rank@@W4e_experience_grade@@_N2PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x484158 ?user_interface_get_player_rank_and_grade_string@@YA_NW4e_experience_rank@@W4e_experience_grade@@_NPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x484240 ?user_interface_get_player_total_xp@@YA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x484520 ?user_interface_get_percentage_string@@YA_NMPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x484b50 get_tint_color
-// @address 0x484c40 user_interface_get_day_number
-// @address 0x484c80 user_interface_get_month_number
-// @address 0x484cc0 user_interface_get_year_number
-// @address 0x4842c0 ?tint_widget_to_change_color@@YAXPAVc_gui_widget@@J_N@Z
-// @address 0x484d20 ?print@?$c_static_wchar_string@$0EAA@@@QAAPB_WPB_WZZ
-// @address 0x4dfa10 user_interface_parse_date_string
-// @address 0x4838c0 user_interface_precache_font_charset
-// @address 0x189498 ??0c_draw_string@@QAA@XZ
-// @address 0x189960 ??0c_font_cache@@QAA@XZ
+// @address 0x75e2f4 ?object_type_definitions@@3PAPAUobject_type_definition@@A
+// @address 0x1f9778 ?get_metadata_text@s_saved_game_item_metadata@@QBA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4fd7d8 parse_current_day_of_week
+// @address 0x49b018 user_interface_show_device_selection_dialog
+// @address 0x49acc0 user_interface_find_menu_character
+// @address 0x49b8a0 ?user_interface_get_date_string@@YA_N_JPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x49b620 ?user_interface_get_bytes_size_string@@YA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4fd8c8 user_interface_get_month_day_name
+// @address 0x49a850 user_interface_global_string_get
+// @address 0x49a8b8 user_interface_get_formatted_string
+// @address 0x49b258 ?user_interface_get_player_rank_string@@YA_NW4e_experience_rank@@W4e_experience_grade@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x49b318 ?user_interface_get_player_grade_string@@YA_NW4e_experience_rank@@W4e_experience_grade@@_N2PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x49b408 ?user_interface_get_player_rank_and_grade_string@@YA_NW4e_experience_rank@@W4e_experience_grade@@_NPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x49b4f0 ?user_interface_get_player_total_xp@@YA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x49b7d0 ?user_interface_get_percentage_string@@YA_NMPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x49be00 get_tint_color
+// @address 0x49bef0 user_interface_get_day_number
+// @address 0x49bf30 user_interface_get_month_number
+// @address 0x49bf70 user_interface_get_year_number
+// @address 0x49b570 ?tint_widget_to_change_color@@YAXPAVc_gui_widget@@J_N@Z
+// @address 0x49bfd0 ?print@?$c_static_wchar_string@$0EAA@@@QAAPB_WPB_WZZ
+// @address 0x4f7eb8 user_interface_parse_date_string
+// @address 0x49ab70 user_interface_precache_font_charset
+// @address 0x1992c0 ??0c_draw_string@@QAA@XZ
+// @address 0x199788 ??0c_font_cache@@QAA@XZ
 
 #include <stdarg.h>
 #include "interface/gui_screens/scoreboard/gui_screen_scoreboard.h"
@@ -92,12 +92,12 @@ struct utf8;
 #include "text/unicode_constants.h"
 #include "cseries/language.h"
 #include "ai/squad_definitions.h"
-// @address 0x11401e8 g_controller_globals
-// @address 0x1143b50 g_gui_error_manager
+// @address 0x119cb88 g_controller_globals
+// @address 0x11a0910 g_gui_error_manager
 // @address 0xa74 k_empty_wide_string
-// @address 0x10b0 k_font_cache_vtable
-// @address 0x7e3640 g_sound_cache_file_gestalt
-// @address 0x74b540 g_current_language
+// @address 0x10a0 k_font_cache_vtable
+// @address 0x8046c0 g_sound_cache_file_gestalt
+// @address 0x76b578 g_current_language
 
 
 #include "interface/experience_rank_types.h"
@@ -119,7 +119,7 @@ struct utf8;
 #include "memory/datum_index.h"
 
 // Element handles of the experience-rank icons by rank and grade (-1 where a rank has no icon at that grade).
-// @address 0x7c8748 g_experience_rank_icon_element_handles
+// @address 0x7e97c0 g_experience_rank_icon_element_handles
 long g_experience_rank_icon_element_handles[k_experience_rank_count][k_experience_grade_count] = {
     { 0, -1, -1, -1 },
     { 1, -1, -1, -1 },
@@ -179,7 +179,7 @@ real_argb_color *get_tint_color(int tint_type, int color_index, real_argb_color 
         case 1: list += 1; break;
         case 2: list += 2; break;
         case 3: list += 3; break;
-        // match: 0x484b50: __assume(0) keeps the 4-case jump table instead of compare chains
+        // match: 0x49be00: __assume(0) keeps the 4-case jump table instead of compare chains
         default: __assume(0);
         }
         if (list && color_index >= 0 && color_index < list->count)
@@ -700,7 +700,7 @@ extern "C" bool user_interface_parse_date_string(void *context, wchar_t *buffer,
 }
 
 extern "C" {
-// @address 0x59f080 XTLGetLanguage
+// @address 0x5b5220 XTLGetLanguage
 }
 static __forceinline long user_interface_utilities_pitch_range_count(const s_cache_file_sound_definition *sound) {
     return sound->pitch_range_count;
@@ -720,7 +720,7 @@ static __forceinline long user_interface_utilities_pitch_range_name(const s_cach
 } while (0)
 
 // 0x483698
-// @address 0x483698 ?user_interface_play_sound@@YAXW4e_user_interface_sound_effect@@J@Z
+// @address 0x49a948 ?user_interface_play_sound@@YAXW4e_user_interface_sound_effect@@J@Z
 void user_interface_play_sound(enum e_user_interface_sound_effect sound_effect, long override_index)
 {
     const s_user_interface_shared_globals *globals = ::user_interface_shared_tag_globals_try_and_get();
@@ -780,7 +780,7 @@ void user_interface_play_sound(enum e_user_interface_sound_effect sound_effect, 
 
 
 
-// @address 0x483e80 user_interface_build_local_machine_and_players
+// @address 0x49b130 user_interface_build_local_machine_and_players
 extern "C" void user_interface_build_local_machine_and_players(
     s_machine_identifier *local_machine_identifier, long *local_player_count, game_player_options *local_players)
 {
@@ -808,7 +808,7 @@ extern "C" void user_interface_build_local_machine_and_players(
     *local_player_count = player_count;
 }
 
-// @address 0x484760 user_interface_get_timespan_string
+// @address 0x49ba10 user_interface_get_timespan_string
 extern "C" bool user_interface_get_timespan_string(long seconds, long format, bool leading_zero, c_static_wchar_string<1024> *output)
 {
     bool result = false;

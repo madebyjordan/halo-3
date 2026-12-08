@@ -1,4 +1,4 @@
-// @address 0x50428 k_gui_data_vtable
+// @address 0x50c18 k_gui_data_vtable
 #include "interface/gui_location_manager.h"
 #include "memory/runtime_state_allocation.h"
 // interfacelibxbox/user_interface.obj: from the records 0x88fa0 0x89550 0x895b0 0x8b188 0x8dcf8 0x8df10 0x8dff0 0x8e108 0x909d8 0x46e778 0x46e980 0x46eab8 0x46ec40 0x46edf0 0x46eec8 0x46f0b0 0x46f138 0x46f190 0x46f1f0 0x46f290 0x46f3a8 0x4a6330
@@ -30,10 +30,10 @@
 #include "game/game_globals_interface_types.h"
 #include "math/real_math_types.h"
 #include "interface/interface_constants.h"
-// @address 0x895b0 ?user_interface_tag_globals_try_and_get@@YAPBUs_user_interface_tag_globals@@XZ
-// @address 0x8b188 ?interface_get_global_datasource@@YAPAVc_gui_data@@J@Z
-// @address 0x909d8 ?get_alpha_is_locked_down@@YA_NXZ
-// @address 0x46f190 ?get_alpha_is_internal_beta@@YA_NXZ
+// @address 0x995b0 ?user_interface_tag_globals_try_and_get@@YAPBUs_user_interface_tag_globals@@XZ
+// @address 0x9b110 ?interface_get_global_datasource@@YAPAVc_gui_data@@J@Z
+// @address 0xa08c8 ?get_alpha_is_locked_down@@YA_NXZ
+// @address 0x486018 ?get_alpha_is_internal_beta@@YA_NXZ
 #include "cseries/cseries.h"
 #include <ppcintrinsics.h>
 #include "multithreading/synchronization.h"
@@ -98,9 +98,9 @@
 #include "interface/user_interface_externs.h"
 #include "visibility/visibility_projections_and_volumes.h"
 #include "shell/utility_drive.h"
-// @address 0x8a1ead g_utility_drive_mounted
-// @address 0x73a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
-// @address 0x74b80c g_runtime_state_allocation
+// @address 0x8c3f05 g_utility_drive_mounted
+// @address 0x75a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
+// @address 0x76b844 g_runtime_state_allocation
 
 /* Finds the entry (of 32, 272 bytes each) whose identifier matches; null when none does. */
 
@@ -113,18 +113,18 @@ extern "C" {
 
 
 
-// @address 0x8c484f g_main_halt_requested
+// @address 0x8e68ab g_main_halt_requested
 
 
 
-// match: 0x581930: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
+// match: 0x597ad0: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
 
-// match: 0x5a0378: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
+// match: 0x5b6518: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
 
 }
 // match: intrinsic pragma selects hardware instruction form
-// @address 0x70db04 XCustomRegisterDynamicActions
-// @address 0x70db14 XCustomUnregisterDynamicActions
+// @address 0x723cd4 XCustomRegisterDynamicActions
+// @address 0x723ce4 XCustomUnregisterDynamicActions
 static __forceinline bool user_interface_online_dialog_active();
 
 
@@ -166,7 +166,7 @@ float user_interface_pass_console_frames()
 }
 #endif
 
-// @address 0x88fa0 ?user_interface_update@@YAXM@Z
+// @address 0x98fa0 ?user_interface_update@@YAXM@Z
 void user_interface_update(float elapsed_seconds)
 {
     s_user_interface_globals *clock = &g_user_interface_globals;
@@ -293,23 +293,23 @@ c_gui_data *interface_get_global_datasource(long identifier)
 }
 
 extern "C" {
-// @address 0x72c4e1 g_user_interface_main_menu_music_active
+// @address 0x74c4e1 g_user_interface_main_menu_music_active
 #if !defined(_XBOX) || defined(__clang__)
 bool g_user_interface_main_menu_music_active = true;
 #endif
-// @address 0x730434 g_interface_authoring_to_target_dimensions_scaling
+// @address 0x750434 g_interface_authoring_to_target_dimensions_scaling
 real_vector2d g_interface_authoring_to_target_dimensions_scaling = { 1.0f, 1.0f };
 }
 
-// @address 0x8c48d8 ?g_user_interface_is_alpha@@3_NA
+// @address 0x8e6934 ?g_user_interface_is_alpha@@3_NA
 bool g_user_interface_is_alpha;
 
-// @address 0x72c4e3 ?g_eula_accepted@@3_NA
+// @address 0x74c4e3 ?g_eula_accepted@@3_NA
 #if !defined(_XBOX) || defined(__clang__)
 bool g_eula_accepted = true;
 #endif
 
-// @address 0x8df10 ?update@c_user_interface_main_menu_music@@QAAXXZ
+// @address 0x9deb0 ?update@c_user_interface_main_menu_music@@QAAXXZ
 void c_user_interface_main_menu_music::update()
 {
   update_game_shell_music_state();
@@ -333,7 +333,7 @@ void c_user_interface_main_menu_music::update()
 
 
 
-// @address 0x8e108 ?change_state_update@c_user_interface_main_menu_music@@AAAXXZ
+// @address 0x9e0a8 ?change_state_update@c_user_interface_main_menu_music@@AAAXXZ
 void c_user_interface_main_menu_music::change_state_update()
 {
   if (m_current_state == m_requested_state)
@@ -364,7 +364,7 @@ void c_user_interface_main_menu_music::change_state_update()
 
 
 
-// @address 0x8dff0 ?update_game_shell_music_state@c_user_interface_main_menu_music@@AAAXXZ
+// @address 0x9df90 ?update_game_shell_music_state@c_user_interface_main_menu_music@@AAAXXZ
 void c_user_interface_main_menu_music::update_game_shell_music_state()
 {
   if (global_scenario == 0 || global_scenario->type != 2) {
@@ -419,7 +419,7 @@ static __forceinline bool user_interface_online_dialog_active()
 
 
 
-// @address 0x46ec40 user_interface_dispose_from_old_map
+// @address 0x485ac8 user_interface_dispose_from_old_map
 extern "C" void user_interface_dispose_from_old_map(void)
 {
   c_message_globals *messages = &g_message_globals;
@@ -466,7 +466,7 @@ extern "C" void user_interface_dispose_from_old_map(void)
 }
 
 extern "C" {
-// @address 0x8c4928 g_bink_last_activity_time
+// @address 0x8e6984 g_bink_last_activity_time
 
 }
 static __forceinline bool user_interface_idle_screen_is_open()
@@ -478,7 +478,7 @@ static __forceinline bool user_interface_idle_screen_is_open()
         && screen->get_name() == 0x10080;
 }
 
-// @address 0x8dcf8 user_interface_is_idle_timeout_expired
+// @address 0x9dc80 user_interface_is_idle_timeout_expired
 extern "C" bool user_interface_is_idle_timeout_expired(void)
 {
     bool timeout_expired = false;
@@ -549,7 +549,7 @@ static __forceinline long user_interface_unit_pick_index()
   return 7;
 }
 
-// @address 0x46edf0 user_interface_set_player_count_mode
+// @address 0x485c78 user_interface_set_player_count_mode
 extern "C" void user_interface_set_player_count_mode(void)
 {
   long index = user_interface_unit_pick_index();
@@ -557,7 +557,7 @@ extern "C" void user_interface_set_player_count_mode(void)
   XNotifyPositionUI(values[index]);
 }
 
-// @address 0x46f0b0 user_interface_get_projection_plane_distances
+// @address 0x485f38 user_interface_get_projection_plane_distances
 extern "C" void user_interface_get_projection_plane_distances(float *first, float *second, float *third)
 {
   const s_user_interface_shared_globals *globals = ::user_interface_shared_tag_globals_try_and_get();
@@ -566,7 +566,7 @@ extern "C" void user_interface_get_projection_plane_distances(float *first, floa
   *third = globals ? globals->third : 1000.0f;
 }
 
-// @address 0x46f138 get_alpha_is_external_beta
+// @address 0x485fc0 get_alpha_is_external_beta
 extern "C" bool get_alpha_is_external_beta(void)
 {
   long mode = g_network_configuration.alpha_locked_down;
@@ -581,7 +581,7 @@ bool get_alpha_is_internal_beta(void)
 
 inline bool get_is_alpha_version() { return g_user_interface_is_alpha; }
 
-// @address 0x46f1f0 get_alpha_custom_games_disabled
+// @address 0x486078 get_alpha_custom_games_disabled
 extern "C" bool get_alpha_custom_games_disabled(void)
 {
   bool result = false;
@@ -592,7 +592,7 @@ extern "C" bool get_alpha_custom_games_disabled(void)
   return result;
 }
 
-// @address 0x89550 ?user_interface_shared_tag_globals_try_and_get@@YAPBUs_user_interface_shared_globals@@XZ
+// @address 0x99550 ?user_interface_shared_tag_globals_try_and_get@@YAPBUs_user_interface_shared_globals@@XZ
 struct s_user_interface_shared_globals const * user_interface_shared_tag_globals_try_and_get(void)
 {
   const s_user_interface_shared_globals *result = 0;
@@ -602,7 +602,7 @@ struct s_user_interface_shared_globals const * user_interface_shared_tag_globals
   return result;
 }
 
-// @address 0x46f290 ?user_interface_initialize_global_datasources@@YAXXZ
+// @address 0x486118 ?user_interface_initialize_global_datasources@@YAXXZ
 void user_interface_initialize_global_datasources(void)
 {
     const s_user_interface_shared_globals *tag = ::user_interface_shared_tag_globals_try_and_get();
@@ -622,7 +622,7 @@ void user_interface_initialize_global_datasources(void)
 
 // match: intrinsic pragma selects hardware instruction form
 
-// @address 0x46eab8 ?user_interface_initialize_for_new_map@@YAXXZ
+// @address 0x485938 ?user_interface_initialize_for_new_map@@YAXXZ
 void user_interface_initialize_for_new_map(void)
 {
     unsigned char zero;
@@ -637,13 +637,13 @@ void user_interface_initialize_for_new_map(void)
     g_window_manager.m_fade = visibility_projections_and_volumes_zero;
     g_window_manager.m_fade_in = zero;
     g_window_manager.m_fade_held = zero;
-    // match: 0x46eab8: volatile pointer cast preserves memory access order
+    // match: 0x485938: volatile pointer cast preserves memory access order
     clock_value = g_user_interface_globals.milliseconds.peek();
     __lwsync();
-    // match: 0x46eab8: volatile pointer cast preserves memory access order
+    // match: 0x485938: volatile pointer cast preserves memory access order
     _InterlockedExchange(&g_user_interface_globals.new_map_milliseconds.value, clock_value);
     __lwsync();
-    // match: 0x46eab8: volatile pointer cast preserves memory access order
+    // match: 0x485938: volatile pointer cast preserves memory access order
     _InterlockedExchange(&g_user_interface_globals.shell_last_input.value, 0);
     user_interface_initialize_global_datasources();
     user_interface_set_player_count_mode();
@@ -653,7 +653,7 @@ void user_interface_initialize_for_new_map(void)
     content_catalogue_close_items_for_scenario();
 }
 
-// @address 0x46e778 ?user_interface_initialize@@YAXXZ
+// @address 0x4855f8 ?user_interface_initialize@@YAXXZ
 void user_interface_initialize(void)
 {
     s_data_array *first_array;
@@ -699,8 +699,8 @@ void user_interface_initialize(void)
     g_user_interface_globals.flags.set_bit(3, true);
 }
 
-// @address 0x46f3a8 user_interface_get_number_of_render_windows
-// match: 0x46f3a8: pointer __restrict qualifier prevents alias reload
+// @address 0x486230 user_interface_get_number_of_render_windows
+// match: 0x486230: pointer __restrict qualifier prevents alias reload
 extern "C" void user_interface_get_number_of_render_windows(long user,long *__restrict horizontal,long *vertical) {
  long count = players_get_active_user_count();
  if(count>1) {
@@ -717,7 +717,7 @@ extern "C" void user_interface_get_number_of_render_windows(long user,long *__re
 
 struct s_synchronization_globals;
 // match: intrinsic pragma selects hardware instruction form
-// @address 0x4a6330 user_interface_dispose_custom_bitmaps
+// @address 0x4bdc10 user_interface_dispose_custom_bitmaps
 extern "C" void user_interface_dispose_custom_bitmaps(s_gui_custom_bitmap_storage_globals *storage)
 {
   c_data_iterator<gui_custom_bitmap_storage_slot> iterator;
@@ -755,7 +755,7 @@ extern "C" void user_interface_dispose_custom_bitmaps(s_gui_custom_bitmap_storag
   }
 }
 
-// @address 0x46e980 ?user_interface_dispose@@YAXXZ
+// @address 0x485800 ?user_interface_dispose@@YAXXZ
 struct s_memory_pool;
 void user_interface_dispose(void)
 {
@@ -802,7 +802,7 @@ void user_interface_dispose(void)
 extern "C" void lobby_friends_render(long user_index, const rectangle2d *window_bounds, bool is_screenshot);
 #endif
 
-// @address 0x46eec8 user_interface_render_windows
+// @address 0x485d50 user_interface_render_windows
 extern "C" void user_interface_render_windows(
     long user_index, long controller_index, long render_flags, const rectangle2d *window_bounds, long render_target, bool is_screenshot)
 {
@@ -854,6 +854,6 @@ typedef char ui_datasource_registry_count_offset[(sizeof(void *) != 4 || (offset
 s_user_interface_globals g_user_interface_globals;
 
 extern "C" {
-// @address 0x115fb70 g_gui_custom_bitmap_storage_data
+// @address 0x11bc930 g_gui_custom_bitmap_storage_data
 s_gui_custom_bitmap_storage_globals g_gui_custom_bitmap_storage_data;
 }

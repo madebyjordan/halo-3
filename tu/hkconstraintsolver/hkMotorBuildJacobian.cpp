@@ -1,7 +1,7 @@
 // hkconstraintsolver/hkMotorBuildJacobian.obj: from the records 0x666598 0x666790 0x666918
 // @compiler xdk4314
 // @flags /TP /O2 /Oc
-// @address 0x666918 phys_1d_lin_vel_motor_commit_jacobian
+// @address 0x67cc38 phys_1d_lin_vel_motor_commit_jacobian
 #include <math.h>
 #include "phys/phys_1d_motor_solver_info.h"
 #include "phys/phys_1d_lin_motor_schema.h"
@@ -43,7 +43,7 @@ static __forceinline float phys_motor_clamp(float x, float mi, float ma)
     if (x > ma) return ma;
     return x;
 }
-// @address 0x666598 phys_compute_motor_data
+// @address 0x67c8b8 phys_compute_motor_data
 extern "C" void phys_compute_motor_data(const phys_motor *generic_motor, const phys_motor_input *input, phys_motor_output *output)
 {
     float target_vel;
@@ -183,7 +183,7 @@ static __forceinline void phys_motor_build_lin_begin(const phys_vel_accum *agent
     lin_ang_jac.m_ang_jacobian[1](3) = diag_mass;
     lin_ang_jac.m_ang_jacobian[0](3) = inv_jac_factor / diag_mass;
 }
-// @address 0x666790 phys_1d_lin_vel_motor_begin_jacobian
+// @address 0x67cab0 phys_1d_lin_vel_motor_begin_jacobian
 extern "C" void phys_1d_lin_vel_motor_begin_jacobian(const phys_vec4 &constraint_dir, const phys_vec4 &pivot,
     const phys_constraint_query_in &in, phys_1lin2ang_jacobian &lin_ang_jac, phys_motor_input &status_out)
 {

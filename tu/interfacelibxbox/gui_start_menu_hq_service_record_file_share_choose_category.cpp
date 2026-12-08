@@ -9,13 +9,13 @@
 #include "interface/user_interface_utilities.h"
 #include "memory/static_arrays.h"
 #include "cseries/cseries.h"
-// @address 0x4b2588 ?gui_start_menu_hq_service_record_file_share_choose_category_remaining_size_text@@YA_NPBVc_gui_start_menu_hq_service_record_file_share_choose_category@@PA_WK@Z
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
-// @address 0x486ba0 ?set_text_widget_string_id_from_datasource@c_gui_screen_widget@@QAAXJJJJ@Z
+// @address 0x4cbe18 ?gui_start_menu_hq_service_record_file_share_choose_category_remaining_size_text@@YA_NPBVc_gui_start_menu_hq_service_record_file_share_choose_category@@PA_WK@Z
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x49de70 ?set_text_widget_string_id_from_datasource@c_gui_screen_widget@@QAAXJJJJ@Z
 #include <string.h>
 #include "interface/file_share_category_dependencies.h"
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f05 g_utility_drive_mounted
 #include "interface/gui_screen_widget_legacy.h"
 
 #define SLOT(n) virtual void slot##n();
@@ -43,8 +43,8 @@
 
 class c_font_cache;
 
-// @address 0x515c4 ??_7c_load_file_share_choose_item_screen_message@@6B@
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x51da4 ??_7c_load_file_share_choose_item_screen_message@@6B@
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
 
 enum
 {
@@ -95,7 +95,7 @@ static __forceinline bool gui_start_menu_hq_service_record_file_share_choose_cat
     long state = g_player_marketplace_users[controller_index].catalogue_state;
     return state == 2 || state == 3;
 }
-// @address 0x4b0a90 file_share_is_available
+// @address 0x4c88d8 file_share_is_available
 extern "C" bool file_share_is_available(e_controller_index controller_index)
 {
     bool result = false;
@@ -112,7 +112,7 @@ extern "C" bool file_share_is_available(e_controller_index controller_index)
     return result;
 }
 
-// @address 0x4b2ba8 ?initialize@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAAXXZ
+// @address 0x4ca150 ?initialize@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAAXXZ
 void c_gui_start_menu_hq_service_record_file_share_choose_category::initialize()
 {
     gui_screen_widget_initialize(this);
@@ -124,7 +124,7 @@ void c_gui_start_menu_hq_service_record_file_share_choose_category::initialize()
         (bool (*)(void *, wchar_t *, long))gui_start_menu_hq_service_record_file_share_choose_category_remaining_size_text));
 }
 
-// @address 0x4b2308 ?update@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAAXK@Z
+// @address 0x4ca278 ?update@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAAXK@Z
 void c_gui_start_menu_hq_service_record_file_share_choose_category::update(unsigned long current_milliseconds)
 {
     gui_screen_widget_update(this, current_milliseconds);
@@ -139,7 +139,7 @@ void c_gui_start_menu_hq_service_record_file_share_choose_category::update(unsig
 }
 
 // 0x4b23a8: choosing a category opens its file share choose-item screen, or the device guide when no catalogue is ready
-// @address 0x4b23a8 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4ca318 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_start_menu_hq_service_record_file_share_choose_category::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *list_item_widget, c_gui_data *data)
 {
@@ -215,7 +215,7 @@ bool gui_start_menu_hq_service_record_file_share_choose_category_remaining_size_
     return result;
 }
 
-// @address 0x4b31f8 ?update_render_state@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAAXK@Z
+// @address 0x4cb030 ?update_render_state@c_gui_start_menu_hq_service_record_file_share_choose_category@@UAAXK@Z
 void c_gui_start_menu_hq_service_record_file_share_choose_category::update_render_state(unsigned long current_milliseconds)
 {
     c_gui_widget::update_render_state(current_milliseconds);

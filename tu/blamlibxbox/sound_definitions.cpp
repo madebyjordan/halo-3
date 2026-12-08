@@ -5,9 +5,9 @@
 #include "math/random_math.h"
 #include "math/random_math_range.h"
 #include "memory/datum_index.h"
-// @address 0xfa068 ?sound_definition_find_pitch_range_by_pitch@@YAFPAUs_cache_file_sound_definition@@MF@Z
-// @address 0xfa280 ?sound_definition_next_permutation@@YAFPAUs_cache_file_sound_definition@@F@Z
-// @address 0x1f6820 ?set_discarded_permutation_index@s_cache_file_sound_pitch_range@@QAAXPAUs_cache_file_sound_definition@@F@Z
+// @address 0x109f30 ?sound_definition_find_pitch_range_by_pitch@@YAFPAUs_cache_file_sound_definition@@MF@Z
+// @address 0x10a148 ?sound_definition_next_permutation@@YAFPAUs_cache_file_sound_definition@@F@Z
+// @address 0x206890 ?set_discarded_permutation_index@s_cache_file_sound_pitch_range@@QAAXPAUs_cache_file_sound_definition@@F@Z
 #include "game/game_globals.h"
 #include "sound/sound_cache_file_definitions.h"
 #include "sound/sound_definitions.h"
@@ -21,8 +21,8 @@
 #include "sound/sound_cache_file_gestalt_globals.h"
 #include "sound/sound_definition_inline.h"
 
-// @address 0x39274 ?sound_sample_rate_samples_per_second@@3QBJB
-// @rdata 0x82039274..0x82039280
+// @address 0x39814 ?sound_sample_rate_samples_per_second@@3QBJB
+// @rdata 0x82039814..0x820398b4
 const long sound_sample_rate_samples_per_second[] = { 22050, 44100, 32000 };
 // @rdata-end
 static __forceinline long entry_value(const s_cache_file_sound_pitch_range *e, unsigned char flag)
@@ -32,13 +32,13 @@ static __forceinline long entry_value(const s_cache_file_sound_pitch_range *e, u
     return (e->permutation_info >> 20) & 63;
 }
 
-// @address 0xf8c08 ?sound_definition_get_silence_distance@@YAMJ@Z
-// @address 0xf9298 ?sound_definition_get_minimum_distance@@YAMJ@Z
+// @address 0x108ad0 ?sound_definition_get_silence_distance@@YAMJ@Z
+// @address 0x109160 ?sound_definition_get_minimum_distance@@YAMJ@Z
 static __forceinline s_cache_file_sound_definition *sound_tag_get(unsigned long group, long index)
 {
     return (s_cache_file_sound_definition *)global_tag_instances[datum_index_to_absolute_index(index)].definition;
 }
-// @address 0xf8b88 ?sound_definition_get_maximum_distance@@YAMJ@Z
+// @address 0x108a50 ?sound_definition_get_maximum_distance@@YAMJ@Z
 float sound_definition_get_maximum_distance(long sound_index)
 {
     s_cache_file_sound_definition *definition = sound_tag_get('snd!', sound_index);
@@ -143,7 +143,7 @@ short sound_definition_next_permutation(struct s_cache_file_sound_definition * d
     return permutation;
 }
 
-// @address 0xfa480 ?get_last_permutation_index@s_cache_file_sound_pitch_range@@QBAFPAUs_cache_file_sound_definition@@@Z
+// @address 0x10a348 ?get_last_permutation_index@s_cache_file_sound_pitch_range@@QBAFPAUs_cache_file_sound_definition@@@Z
 short s_cache_file_sound_pitch_range::get_last_permutation_index(s_cache_file_sound_definition *owning_sound) const
 {
     bool deterministic = sound_definition_detail::sound_class_get(owning_sound->sound_class)->is_deterministic();
@@ -168,7 +168,7 @@ static __forceinline s_cache_file_sound_permutation *sound_definitions_get_permu
     return &g_sound_cache_file_gestalt.data->permutations[range->first_permutation_index + index];
 }
 
-// @address 0x129aa8 ?set_last_permutation_index@s_cache_file_sound_pitch_range@@QAAXPAUs_cache_file_sound_definition@@F@Z
+// @address 0x139a18 ?set_last_permutation_index@s_cache_file_sound_pitch_range@@QAAXPAUs_cache_file_sound_definition@@F@Z
 void s_cache_file_sound_pitch_range::set_last_permutation_index(s_cache_file_sound_definition *sound_definition, short new_permutation_index)
 
 {
@@ -176,7 +176,7 @@ void s_cache_file_sound_pitch_range::set_last_permutation_index(s_cache_file_sou
 
   // match: preserve the original volatile reads and their memory access order.
   flag = ((const sound_classes *)global_tag_instances[
-      // match: 0x129aa8: volatile tag-reference read preserves access order.
+      // match: 0x139a18: volatile tag-reference read preserves access order.
       DATUM_INDEX_TO_ABSOLUTE_INDEX(((const volatile sound_globals_reference *)(
           global_game_globals->sound_globals.count() ? global_game_globals->sound_globals.begin() : 0))->sound_classes.index)].definition)
       ->classes[sound_definition->sound_class].flags >> 5 & 1;
@@ -208,7 +208,7 @@ static __forceinline float sound_definitions_pitch_from_cents(float cents)
 {
     return (float)exp((double)(cents * 0.0005776227f));
 }
-// @address 0x1f6488 ?sound_pitch_range_get_default_sample_time@@YAMPAUs_cache_file_sound_definition@@PAUs_cache_file_sound_pitch_range@@K@Z
+// @address 0x2064f8 ?sound_pitch_range_get_default_sample_time@@YAMPAUs_cache_file_sound_definition@@PAUs_cache_file_sound_pitch_range@@K@Z
 static __forceinline const s_sound_cache_file_gestalt_definition *sound_definitions_gestalt_get()
 {
     return (const s_sound_cache_file_gestalt_definition *)g_sound_cache_file_gestalt.data;
@@ -226,7 +226,7 @@ float sound_pitch_range_get_default_sample_time(s_cache_file_sound_definition *d
         ((float)sound_sample_rate_samples_per_second[sound_definitions_gestalt_get()->codecs[definition->platform_index].sample_rate] * minimum_pitch);
 }
 
-// @address 0x1f6600 ?sound_definition_get_permutation_play_time@@YAMJJJ@Z
+// @address 0x206670 ?sound_definition_get_permutation_play_time@@YAMJJJ@Z
 float sound_definition_get_permutation_play_time(long sound_index, long pitch_range_index, long permutation_index)
 {
     s_cache_file_sound_definition *definition = sound_tag_get('snd!', sound_index);
@@ -237,7 +237,7 @@ float sound_definition_get_permutation_play_time(long sound_index, long pitch_ra
     return sample_time * (float)exp((double)((float)natural_pitch * -0.0005776227f));
 }
 
-// @address 0x1f66e0 ?sound_permutation_get_real_mouth_aperture@@YAMJFFF@Z
+// @address 0x206750 ?sound_permutation_get_real_mouth_aperture@@YAMJFFF@Z
 float sound_permutation_get_real_mouth_aperture(long sound_index, short pitch_range_index, short permutation_index, short mouth_aperture_index)
 {
     s_cache_file_sound_definition *definition = sound_tag_get('snd!', sound_index);
@@ -270,9 +270,9 @@ void s_cache_file_sound_pitch_range::set_discarded_permutation_index(s_cache_fil
     globals_reference = 0;
   }
   // match: preserve the original volatile reads and their memory access order.
-  // match: 0x1f6820: volatile class flags read preserves access order.
+  // match: 0x206890: volatile class flags read preserves access order.
   flag = ((const volatile sound_classes *)global_tag_instances[
-      // match: 0x1f6820: volatile tag-reference read preserves access order.
+      // match: 0x206890: volatile tag-reference read preserves access order.
       ((const volatile sound_globals_reference *)globals_reference)->sound_classes.index & 0xffffU].definition)
       ->classes[((const s_cache_file_sound_definition *)parent_sound)->sound_class].flags >> 5 & 1;
   if (flag != 0) {
@@ -282,7 +282,7 @@ void s_cache_file_sound_pitch_range::set_discarded_permutation_index(s_cache_fil
   return;
 }
 
-// @address 0x1f6888 ?get_discarded_permutation_index@s_cache_file_sound_pitch_range@@QBAFPAUs_cache_file_sound_definition@@@Z
+// @address 0x2068f8 ?get_discarded_permutation_index@s_cache_file_sound_pitch_range@@QBAFPAUs_cache_file_sound_definition@@@Z
 short s_cache_file_sound_pitch_range::get_discarded_permutation_index(s_cache_file_sound_definition *owning_sound) const
 {
     bool deterministic = sound_definition_detail::sound_class_get(owning_sound->sound_class)->is_deterministic();
@@ -294,7 +294,7 @@ short s_cache_file_sound_pitch_range::get_discarded_permutation_index(s_cache_fi
     return (short)result;
 }
 
-// @address 0x1f6900 ?get_first_deterministic_flag_index@s_cache_file_sound_pitch_range@@QBAJPAUs_cache_file_sound_definition@@@Z
+// @address 0x206970 ?get_first_deterministic_flag_index@s_cache_file_sound_pitch_range@@QBAJPAUs_cache_file_sound_definition@@@Z
 long s_cache_file_sound_pitch_range::get_first_deterministic_flag_index(s_cache_file_sound_definition *owning_sound) const
 
 {
@@ -308,9 +308,9 @@ long s_cache_file_sound_pitch_range::get_first_deterministic_flag_index(s_cache_
   else {
     sound_globals_entry = 0;
   }
-  // match: 0x1f6900: preserve the original volatile tag-reference read.
+  // match: 0x206970: preserve the original volatile tag-reference read.
   flags = ((const sound_classes *)global_tag_instances[
-      // match: 0x1f6900: volatile tag-reference read preserves access order.
+      // match: 0x206970: volatile tag-reference read preserves access order.
       DATUM_INDEX_TO_ABSOLUTE_INDEX(((const volatile sound_globals_reference *)sound_globals_entry)->sound_classes.index)].definition)
       ->classes[owning_sound->sound_class].flags;
   b = (flags >> 5) & 1;
@@ -320,7 +320,7 @@ long s_cache_file_sound_pitch_range::get_first_deterministic_flag_index(s_cache_
   return 0xffffffffffffffff;
 }
 
-// @address 0x1f6a88 sound_definition_get_permutation_play_time_for_language
+// @address 0x2071d8 sound_definition_get_permutation_play_time_for_language
 extern "C" {
 float sound_definition_get_permutation_play_time_for_language(long sound_index, long pitch_range_index, long permutation_index, long block_index)
 {
@@ -337,7 +337,7 @@ float sound_definition_get_permutation_play_time_for_language(long sound_index, 
 }
 
 extern "C" {
-// @address 0xfa4f8 ?sound_definition_next_permutation_deterministic@@YAFPAUs_cache_file_sound_definition@@FFPAK1PA_N_N@Z
+// @address 0x10a3c0 ?sound_definition_next_permutation_deterministic@@YAFPAUs_cache_file_sound_definition@@FFPAK1PA_N_N@Z
 
 }
 // PowerPC slw gives 0 for a shift count of 32..63; x86 shl takes the count mod 32, so 1 << 32 is 1 there. A pitch

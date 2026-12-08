@@ -28,13 +28,13 @@
 #include "units/vehicle_datum.h"
 #include "units/unit_seat.h"
 #include "ai/squad_types.h"
-// @address 0xbf180 ?actor_should_lower_weapon@@YA_NJ@Z
-// @address 0xafb40 ?actor_weapon_properties_get@@YAPAUcharacter_weapon_properties@@J@Z
-// @address 0xbf268 ?actor_get_gun_position@@YAXJ_NPATreal_point3d@@@Z
-// @address 0xc16f8 ?actor_get_weapon_bounds@@YA_NJPAUcharacter_weapon_properties@@PAM11@Z
-// @address 0xc1b00 ?character_firing_pattern_calculate@@YA_NJMPIAUcharacter_firing_pattern@@@Z
-// @address 0xc4510 ?actor_request_grenade_throw@@YA_NJ_N@Z
-// @address 0x51df08 ?actor_handle_projectile_impact@@YAXJJ@Z
+// @address 0xcef70 ?actor_should_lower_weapon@@YA_NJ@Z
+// @address 0xbf920 ?actor_weapon_properties_get@@YAPAUcharacter_weapon_properties@@J@Z
+// @address 0xcf058 ?actor_get_gun_position@@YAXJ_NPATreal_point3d@@@Z
+// @address 0xd1520 ?actor_get_weapon_bounds@@YA_NJPAUcharacter_weapon_properties@@PAM11@Z
+// @address 0xd1928 ?character_firing_pattern_calculate@@YA_NJMPIAUcharacter_firing_pattern@@@Z
+// @address 0xd4330 ?actor_request_grenade_throw@@YA_NJ_N@Z
+// @address 0x537d78 ?actor_handle_projectile_impact@@YAXJJ@Z
 #include <math.h>
 
 #include "math/real_math.h"
@@ -103,19 +103,19 @@ extern "C" {
 #include "ai/character_firing_pattern_properties.h"
 
 struct character_firing_pattern_properties;
-// @address 0xc1cd0 ?actor_firing_pattern_properties_get@@YAPAUcharacter_firing_pattern_properties@@J@Z
+// @address 0xd1af8 ?actor_firing_pattern_properties_get@@YAPAUcharacter_firing_pattern_properties@@J@Z
 
 
 
 
 
-// @address 0xbf368 ?unit_get_aim_position@@YA_NJPATreal_point3d@@@Z
-// @address 0xc04a8 ?unit_get_gun_position@@YA_NJ_NPATreal_point3d@@@Z
-// @address 0x9a6a8 ?unit_get_camera_position@@YAXJPATreal_point3d@@@Z
+// @address 0xcf158 ?unit_get_aim_position@@YA_NJPATreal_point3d@@@Z
+// @address 0xd02d0 ?unit_get_gun_position@@YA_NJ_NPATreal_point3d@@@Z
+// @address 0xaa480 ?unit_get_camera_position@@YAXJPATreal_point3d@@@Z
 
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xc00c0 ?prop_get_target_object_index@@YAJJ@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xcfee8 ?prop_get_target_object_index@@YAJJ@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
 
 
 
@@ -199,7 +199,7 @@ void actor_get_gun_position(long actor_index, bool unknown, real_point3d *positi
  }
 }
 
-// @address 0xb4710 ?actor_get_task_style@@YAPAUstyle_definition@@J@Z
+// @address 0xc44f8 ?actor_get_task_style@@YAPAUstyle_definition@@J@Z
 
 bool actor_get_weapon_bounds(long actor_index, character_weapon_properties *properties, float *minimum, float *maximum, float *distance)
 {
@@ -241,7 +241,7 @@ bool actor_get_weapon_bounds(long actor_index, character_weapon_properties *prop
  return result;
 }
 
-// match: 0xc1b00: __restrict lets the blend reuse pattern fields across output stores without alias reloads
+// match: 0xd1928: __restrict lets the blend reuse pattern fields across output stores without alias reloads
 bool character_firing_pattern_calculate(long actor_index, float weight, character_firing_pattern *__restrict output)
 {
  bool result = false;
@@ -370,13 +370,13 @@ void actor_handle_projectile_impact(long projectile_index, long object_index)
  }
 }
 
-// @address 0x9c9f8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
+// @address 0xac7d8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
 
-// @address 0x505260 ?actor_nearby_actors_iterator_new@@YAXPAUactor_nearby_actors_iterator@@PBTreal_point3d@@MFF@Z
-// @address 0x5052d0 ?actor_nearby_actors_iterator_next@@YAPAUactor_datum@@PAUactor_nearby_actors_iterator@@@Z
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0x51f0a0 ?actor_nearby_actors_iterator_new@@YAXPAUactor_nearby_actors_iterator@@PBTreal_point3d@@MFF@Z
+// @address 0x51f110 ?actor_nearby_actors_iterator_next@@YAPAUactor_datum@@PAUactor_nearby_actors_iterator@@@Z
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
 
-// @address 0x51da98 ?actor_combat_check_collateral_damage@@YA_NJMMPBTreal_point3d@@PAF1@Z
+// @address 0x537908 ?actor_combat_check_collateral_damage@@YA_NJMMPBTreal_point3d@@PAF1@Z
 bool actor_combat_check_collateral_damage(long actor_index, float radius, float distance, const real_point3d *point, short *count, short *flags)
 {
  float search_radius;
@@ -458,10 +458,10 @@ bool actor_combat_check_collateral_damage(long actor_index, float radius, float 
  return result;
 }
 
-// @address 0x11bb78 ?target_get_prop_class@@YAFPAUactor_datum@@@Z
+// @address 0x12ba40 ?target_get_prop_class@@YAFPAUactor_datum@@@Z
 
 
-// @address 0x51c120 ?actor_combat_enable_special_fire_situation@@YA_NJF@Z
+// @address 0x535f90 ?actor_combat_enable_special_fire_situation@@YA_NJF@Z
 bool actor_combat_enable_special_fire_situation(long actor_index, short situation)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -477,10 +477,10 @@ bool actor_combat_enable_special_fire_situation(long actor_index, short situatio
  return result;
 }
 
-// @address 0xaf9f0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
+// @address 0xbf7d0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
 
 
-// @address 0x51c230 ?actor_combat_allow_special_fire_situation@@YA_NJF@Z
+// @address 0x5360a0 ?actor_combat_allow_special_fire_situation@@YA_NJF@Z
 static __forceinline prop_datum *actor_combat_prop_get(long prop_index)
 {
  return &((prop_datum *)prop_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(prop_index)];
@@ -535,7 +535,7 @@ static __forceinline bool actor_combat_uninspected_orphan(prop_ref_datum *ref)
  return result;
 }
 
-// @address 0x51d8e8 ?actor_combat_find_grenade_target@@YA_NJPBTreal_point3d@@JPAJ@Z
+// @address 0x537758 ?actor_combat_find_grenade_target@@YA_NJPBTreal_point3d@@JPAJ@Z
 bool actor_combat_find_grenade_target(long actor_index, const real_point3d *position, long target_index, long *object_index)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -565,7 +565,7 @@ bool actor_combat_find_grenade_target(long actor_index, const real_point3d *posi
  return result;
 }
 
-// @address 0x51cf68 ?actor_start_pause@@YAXJPAUcharacter_weapon_properties@@PAUcharacter_firing_pattern@@@Z
+// @address 0x536dd8 ?actor_start_pause@@YAXJPAUcharacter_weapon_properties@@PAUcharacter_firing_pattern@@@Z
 void actor_start_pause(long actor_index, character_weapon_properties *weapon, character_firing_pattern *pattern)
 {
  float leading = pattern->leading;
@@ -585,7 +585,7 @@ static __forceinline float actor_combat_game_difficulty_value_get(short value_ty
  return game_difficulty_get_value_by_difficulty(value_type, difficulty);
 }
 
-// @address 0x51d068 ?actor_start_first_burst_delay@@YA_NJPAUcharacter_weapon_properties@@PAUcharacter_firing_pattern@@@Z
+// @address 0x536ed8 ?actor_start_first_burst_delay@@YA_NJPAUcharacter_weapon_properties@@PAUcharacter_firing_pattern@@@Z
 bool actor_start_first_burst_delay(long actor_index, character_weapon_properties *properties, character_firing_pattern *pattern)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -600,7 +600,7 @@ bool actor_start_first_burst_delay(long actor_index, character_weapon_properties
   actor->delay = 0;
  else
  {
-  // match: 0x51d068: pointer __restrict qualifier prevents alias reload
+  // match: 0x536ed8: pointer __restrict qualifier prevents alias reload
   character_weapon_properties *__restrict weapon = (character_weapon_properties *)properties;
   float lower = weapon->first_delay_lower;
   float upper = weapon->first_delay_upper;
@@ -633,11 +633,11 @@ static __forceinline float actor_combat_projectile_get_ballistic_acceleration(lo
 }
 
 
-// @address 0x51d400 ?actor_combat_build_grenade_trajectory@@YA_NFPBTreal_point3d@@MM0PAM_NPATreal_vector3d@@1131@Z
+// @address 0x537270 ?actor_combat_build_grenade_trajectory@@YA_NFPBTreal_point3d@@MM0PAM_NPATreal_vector3d@@1131@Z
 bool actor_combat_build_grenade_trajectory(short grenade_type, const real_point3d *origin, float speed, float speed_limit,
- // match: 0x51d400: pointer __restrict qualifier prevents alias reload
+ // match: 0x537270: pointer __restrict qualifier prevents alias reload
  const real_point3d *target, float *maximum_time_scale, bool high_arc, real_vector3d *__restrict velocity, float *time,
- // match: 0x51d400: pointer __restrict qualifier prevents alias reload
+ // match: 0x537270: pointer __restrict qualifier prevents alias reload
  float *ballistic_speed, real_vector3d *__restrict ballistic_velocity, float *gravity)
 {
  bool result = false;
@@ -674,7 +674,7 @@ static __forceinline bool actor_combat_game_skull_is_active_primary(long skull)
 
 
 
-// @address 0x51dce8 ?actor_combat_plan_grenade_trajectory@@YA_NJFPBVc_ai_point3d@@JJF@Z
+// @address 0x537b58 ?actor_combat_plan_grenade_trajectory@@YA_NJFPBVc_ai_point3d@@JJF@Z
 bool actor_combat_plan_grenade_trajectory(long actor_index, short grenade_type, const c_ai_point3d *point, long target_type, long target_index, short flags)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -720,7 +720,7 @@ bool actor_combat_plan_grenade_trajectory(long actor_index, short grenade_type, 
 }
 
 
-// @address 0x51c6d0 ?actor_combat_find_nearby_target@@YAXPATreal_point3d@@M@Z
+// @address 0x536540 ?actor_combat_find_nearby_target@@YAXPATreal_point3d@@M@Z
 void actor_combat_find_nearby_target(real_point3d *point, float distance)
 {
     real_point3d origin;
@@ -751,7 +751,7 @@ static __forceinline real_point3d *actor_combat_prop_get_position(long prop_inde
 }
 
 static __forceinline float actor_combat_dot_vec(const real_vector3d *a,const real_vector3d *b){return a->i*b->i+a->j*b->j+a->k*b->k;}
-// @address 0x51e0f8 actor_combat_try_and_get_throw_velocity
+// @address 0x537f68 actor_combat_try_and_get_throw_velocity
 extern "C" bool actor_combat_try_and_get_throw_velocity(long actor_index, long object_index, real_vector3d *velocity)
 {
     bool result = false;
@@ -869,10 +869,10 @@ static __forceinline float actor_combat_sine(float angle)
 }
 
 
-// @address 0x51c8a0 ?actor_start_burst@@YAXJJPAUcharacter_weapon_properties@@PAUcharacter_firing_pattern@@@Z
-// match: 0x51c8a0: pointer __restrict qualifier prevents alias reload
+// @address 0x536710 ?actor_start_burst@@YAXJJPAUcharacter_weapon_properties@@PAUcharacter_firing_pattern@@@Z
+// match: 0x536710: pointer __restrict qualifier prevents alias reload
 void actor_start_burst(long actor_index, long weapon_object_index, character_weapon_properties *__restrict weapon_properties,
-    // match: 0x51c8a0: pointer __restrict qualifier prevents alias reload
+    // match: 0x536710: pointer __restrict qualifier prevents alias reload
     character_firing_pattern *__restrict pattern)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -986,7 +986,7 @@ static __forceinline object_header_datum *actor_combat_weapon_header(long index)
 {
     return datum_get<s_object_header>(object_header_data, index);
 }
-// @address 0x51c5c8 ?actor_get_weapon_vector@@YAXJPATreal_vector3d@@@Z
+// @address 0x536438 ?actor_get_weapon_vector@@YAXJPATreal_vector3d@@@Z
 void actor_get_weapon_vector(long actor_index, real_vector3d *weapon_vector)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1014,7 +1014,7 @@ void actor_get_weapon_vector(long actor_index, real_vector3d *weapon_vector)
  }
 }
 
-// @address 0x51c360 ?actor_aim_projectile@@YA_NJPBTreal_point3d@@PATreal_vector3d@@PAM2PAJ@Z
+// @address 0x5361d0 ?actor_aim_projectile@@YA_NJPBTreal_point3d@@PATreal_vector3d@@PAM2PAJ@Z
 bool actor_aim_projectile(long actor_index, const real_point3d *point, real_vector3d *vector, float *error, float *velocity, long *target_object_index)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1074,7 +1074,7 @@ bool actor_aim_projectile(long actor_index, const real_point3d *point, real_vect
 }
 
 
-// @address 0x51d1e8 ?actor_combat_reaim_grenade@@YA_NJPBTreal_point3d@@@Z
+// @address 0x537058 ?actor_combat_reaim_grenade@@YA_NJPBTreal_point3d@@@Z
 bool actor_combat_reaim_grenade(long actor_index, const real_point3d *point)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1127,7 +1127,7 @@ static bool actor_combat_update_grenade_target(long actor_index, const c_ai_poin
  return result;
 }
 
-// @address 0x51d5f8 ?actor_aim_grenade@@YAJJPBTreal_point3d@@PATreal_vector3d@@@Z
+// @address 0x537468 ?actor_aim_grenade@@YAJJPBTreal_point3d@@PATreal_vector3d@@@Z
 long actor_aim_grenade(long actor_index, const real_point3d *point, real_vector3d *vector)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1180,13 +1180,13 @@ long actor_aim_grenade(long actor_index, const real_point3d *point, real_vector3
 }
 
 
-// @address 0xa9548 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
-// @address 0xc1188 ?prop_find_pathfinding_location@@YAXJJ@Z
-// @address 0xc1300 ?ai_reference_frame_inverse_transform_point@@YA_NFPBTreal_point3d@@PAT1@@Z
-// @address 0xc14a8 ?scenario_structure_index_from_point@@YAFPBTreal_point3d@@@Z
-// @address 0xfcf30 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
+// @address 0xb9328 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
+// @address 0xd0fb0 ?prop_find_pathfinding_location@@YAXJJ@Z
+// @address 0xd1128 ?ai_reference_frame_inverse_transform_point@@YA_NFPBTreal_point3d@@PAT1@@Z
+// @address 0xd12d0 ?scenario_structure_index_from_point@@YAFPBTreal_point3d@@@Z
+// @address 0x10cdf8 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
 
-// @address 0xc0dd8 actor_get_target_position
+// @address 0xd0c00 actor_get_target_position
 bool actor_get_target_position(long actor_index, long prop_ref_index, real_point3d *position, c_ai_point3d *ref_frame)
 {
  prop_ref_datum *prop_ref = actor_combat_prop_ref_get(prop_ref_index);
@@ -1303,7 +1303,7 @@ static __forceinline void *actor_combat_tag_definition_get(long definition_index
  void *definition = tag_get(NONE, definition_index);
  return definition;
 }
-// @address 0xc01a8 ?actor_target_choose_target_marker@@YA_NJJ@Z
+// @address 0xcffd0 ?actor_target_choose_target_marker@@YA_NJJ@Z
 bool actor_target_choose_target_marker(long actor_index, long object_index)
 {
  bool result = false;
@@ -1380,7 +1380,7 @@ bool actor_target_choose_target_marker(long actor_index, long object_index)
 }
 
 
-// @address 0xc05e8 ?actor_weapon_aim@@YA_NJJFPBTreal_point3d@@0_NPATreal_vector3d@@PAM33PA_N@Z
+// @address 0xd0410 ?actor_weapon_aim@@YA_NJJFPBTreal_point3d@@0_NPATreal_vector3d@@PAM33PA_N@Z
 bool actor_weapon_aim(long actor_index, long weapon_index, short barrel_index, const real_point3d *origin,
  const real_point3d *target, bool high_arc, real_vector3d *aim_vector, float *unused, float *result_distance,
  float *result_speed, bool *linear)
@@ -1459,9 +1459,9 @@ static __forceinline long actor_combat_update_ultimate_parent(long object_index)
  return result;
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_actor_combat_update_one = 1.0f;
-// @rdata 0x8202974c
+// @rdata 0x82029ca4
 static const float k_actor_combat_update_sqrt_half = 0.70710677f;
 
 static __forceinline bool actor_combat_update_flag_test(unsigned long flags, long bit)
@@ -1529,7 +1529,7 @@ static __forceinline short actor_combat_update_difficulty(void)
  return game_globals->options.game_mode == 1 ? game_globals->options.campaign_difficulty : 1;
 }
 
-// @address 0xbd378 ?actor_combat_update@@YAXJ@Z
+// @address 0xcd168 ?actor_combat_update@@YAXJ@Z
 void actor_combat_update(long actor_index)
 {
  actor_datum *actor = actor_get_direct(actor_index);

@@ -1,7 +1,7 @@
 // hkinternal/hkCollideCapsuleUtil.obj: from the records 0x693588 0x693b20 0x693c68 0x693eb8
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// match: 0x693588, 0x693eb8: omit constructors to preserve vector expression evaluation.
+// match: 0x6a98a8, 0x6aa1d8: omit constructors to preserve vector expression evaluation.
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 #include "phys/phys_base_types.h"
 #include <vectorintrinsics.h>
@@ -16,7 +16,7 @@
 #include "phys/phys_algorithm.h"
 #define PHYS_REAL_EPSILON 1.192092896e-07f
 
-// @address 0x693588 phys_capsule_util_manifold_caps_vs_caps
+// @address 0x6a98a8 phys_capsule_util_manifold_caps_vs_caps
 extern "C" void phys_capsule_util_manifold_caps_vs_caps(
     const phys_vec4 *caps_a, float caps_a_radius, const phys_vec4 *caps_b_points, float caps_b_radius, phys_contact_point *capsule_points_out)
 {
@@ -153,7 +153,7 @@ extern "C" void phys_capsule_util_manifold_caps_vs_caps(
             {
                 dist = 0.0f;
                 {
-                    // match: 0x693588: perpendicular through the float overload of fabs; widening to double changes codegen.
+                    // match: 0x6a98a8: perpendicular through the float overload of fabs; widening to double changes codegen.
                     phys_vec4 &simplex_separating_normal = capsule_closest_point.get_separating_normal();
                     int min = 0;
                     int ok_flag1 = 1;
@@ -300,7 +300,7 @@ extern "C" void phys_capsule_util_manifold_caps_vs_caps(
     }
 }
 
-// @address 0x693b20 ?phys_capsule_util_tri_plane_dirs@@YAXPBVphys_vec4@@ABUpoint_tri_distance_cache@phys_collide_triangle_util@@AAVphys_transform@@AAV1@@Z
+// @address 0x6a9e40 ?phys_capsule_util_tri_plane_dirs@@YAXPBVphys_vec4@@ABUpoint_tri_distance_cache@phys_collide_triangle_util@@AAVphys_transform@@AAV1@@Z
 void phys_capsule_util_tri_plane_dirs(const phys_vec4 *tri_corners, const phys_collide_triangle_util::point_tri_distance_cache &cache,
     phys_transform &plane_equations_out, phys_vec4 &normal_out)
 {
@@ -333,7 +333,7 @@ void phys_capsule_util_tri_plane_dirs(const phys_vec4 *tri_corners, const phys_c
     plane_equations_out(0, 3) = -(cache.m_normal_len * cache.m_inv_edge_len[0]);
 }
 
-// @address 0x693c68 phys_capsule_util_closest_caps_vs_caps
+// @address 0x6a9f88 phys_capsule_util_closest_caps_vs_caps
 extern "C" phys_result phys_capsule_util_closest_caps_vs_caps(
     const phys_vec4 *caps_a, float caps_a_radius, const phys_vec4 *caps_b, float caps_b_radius, float capsule_tri_tolerance,
         phys_contact_point &capsule_closest_point)
@@ -379,7 +379,7 @@ extern "C" phys_result phys_capsule_util_closest_caps_vs_caps(
             }
         }
         {
-            // match: 0x693c68: perpendicular through the float overload of fabs; widening to double changes codegen.
+            // match: 0x6a9f88: perpendicular through the float overload of fabs; widening to double changes codegen.
             phys_vec4 &simplex_separating_normal = capsule_closest_point.get_separating_normal();
             int min = 0;
             int ok_flag1 = 1;
@@ -428,7 +428,7 @@ static __forceinline void phys_capsule_util_tri_plane_dirs_inline(const phys_vec
     plane_equations_out(0, 3) = -(cache.m_normal_len * cache.m_inv_edge_len[0]);
 }
 
-// @address 0x693eb8 phys_capsule_util_caps_vs_tri
+// @address 0x6aa1d8 phys_capsule_util_caps_vs_tri
 extern "C" void phys_capsule_util_caps_vs_tri(const phys_vec4 *caps_a_points, float caps_a_radius, const phys_vec4 *tri_vertices, float triangle_b_radius,
     const phys_collide_triangle_util::point_tri_distance_cache &cache, float capsule_tri_tolerance, int search_manifold, phys_contact_point *points)
 {
@@ -469,7 +469,7 @@ extern "C" void phys_capsule_util_caps_vs_tri(const phys_vec4 *caps_a_points, fl
             {
                 if ((mask[i] & phys_vec4_cmp::CMP_MASK_XYZ) == phys_vec4_cmp::CMP_MASK_XYZ)
                 {
-                    // match: 0x693eb8: the float overload of fabs (March hkMath::fabs calls fabsf), see above
+                    // match: 0x6aa1d8: the float overload of fabs (March hkMath::fabs calls fabsf), see above
                     const float dist = -::fabs(distances[i](3)) - capsule_radius_sum;
                     if (dist > point->get_distance())
                     {

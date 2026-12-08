@@ -11,10 +11,10 @@
 #include "simulation/simulation_queue_events.h"
 #include "simulation/game_interface/simulation_game_events.h"
 #include "simulation/simulation_event_handler_types.h"
-// @address 0x40a4d8 ?simulation_event_generate@@YAXW4e_simulation_event_type@@JPBJJJPBXJ@Z
-// @address 0x40a6c8 ?simulation_event_generate_exclusive@@YAXW4e_simulation_event_type@@JPBJJJPBXJ@Z
-// @address 0x40a800 ?simulation_event_generate_exclusive_list@@YAXW4e_simulation_event_type@@JPBJPAJJJPBXJ@Z
-// @address 0x40a638 ?simulation_event_generate_for_simulation_queue@@YAXW4e_simulation_event_type@@JPBJJPAX@Z
+// @address 0x420fc8 ?simulation_event_generate@@YAXW4e_simulation_event_type@@JPBJJJPBXJ@Z
+// @address 0x4211b8 ?simulation_event_generate_exclusive@@YAXW4e_simulation_event_type@@JPBJJJPBXJ@Z
+// @address 0x4212f0 ?simulation_event_generate_exclusive_list@@YAXW4e_simulation_event_type@@JPBJPAJJJPBXJ@Z
+// @address 0x421128 ?simulation_event_generate_for_simulation_queue@@YAXW4e_simulation_event_type@@JPBJJPAX@Z
 
 class c_simulation_watcher;
 class c_simulation_distributed_world;
@@ -23,8 +23,8 @@ class c_simulation_distributed_world;
 #include "simulation/simulation_watcher_types.h"
 #include "game/players_globals.h"
 
-// @address 0x808560 g_simulation_globals
-// @address 0x11df67c players_globals
+// @address 0x8295e0 g_simulation_globals
+// @address 0x1201e7c players_globals
 
 static __forceinline c_simulation_world *simulation_game_events_get_world()
 {
@@ -151,7 +151,7 @@ void simulation_event_generate_exclusive_list(e_simulation_event_type event_type
 }
 
 // 0x40a970: resolve each reference to an entity index, the authoritative entity on the authority and the predictive one elsewhere.
-// @address 0x40a970 ?simulation_event_build_entity_reference_indices@@YAXJPBJPAJJ@Z
+// @address 0x421460 ?simulation_event_build_entity_reference_indices@@YAXJPBJPAJJ@Z
 void simulation_event_build_entity_reference_indices(long count, const long *references, long *indices, long index_count)
 {
     if (count > 0)

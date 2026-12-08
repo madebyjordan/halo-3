@@ -16,7 +16,7 @@ __forceinline void c_xaudio_output_ring_buffer::register_engine_callbacks()
     XAudioRegisterEngineCallback(XAUDIOENGINECALLBACKTYPE_FRAMESTART, xaudio_frame_start_callback, this, &m_callback_handle);
 }
 
-// @address 0x2f8a40 ?initialize@c_xaudio_output_ring_buffer@@QAAXPBDJ@Z
+// @address 0x30e8a8 ?initialize@c_xaudio_output_ring_buffer@@QAAXPBDJ@Z
 void c_xaudio_output_ring_buffer::initialize(const char *name, long ring_count)
 {
     m_ring_count = ring_count;
@@ -29,7 +29,7 @@ void c_xaudio_output_ring_buffer::initialize(const char *name, long ring_count)
     register_engine_callbacks();
 }
 
-// @address 0x2f8ae8 ?accumulate_current_frame_output@c_xaudio_output_ring_buffer@@QBAXJV?$c_wrapped_array@$$CBM@@@Z
+// @address 0x30e950 ?accumulate_current_frame_output@c_xaudio_output_ring_buffer@@QBAXJV?$c_wrapped_array@$$CBM@@@Z
 void c_xaudio_output_ring_buffer::accumulate_current_frame_output(long channel, c_wrapped_array<const float> samples) const
 {
     if (m_next_ring && m_next_ring->valid_index(channel))
@@ -41,7 +41,7 @@ void c_xaudio_output_ring_buffer::accumulate_current_frame_output(long channel, 
     }
 }
 
-// @address 0x2f8bc0 ?xaudio_frame_start_callback@c_xaudio_output_ring_buffer@@CAXPAX@Z
+// @address 0x30ea28 ?xaudio_frame_start_callback@c_xaudio_output_ring_buffer@@CAXPAX@Z
 void c_xaudio_output_ring_buffer::xaudio_frame_start_callback(void *context)
 {
     c_xaudio_output_ring_buffer *ring_buffer = (c_xaudio_output_ring_buffer *)context;

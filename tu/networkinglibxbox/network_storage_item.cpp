@@ -2,9 +2,9 @@
 // @flags /TP /O2 /J /Oc
 #include "networking/logic/storage/network_storage_queue.h"
 #include "networking/logic/storage/network_storage_item.h"
-// @address 0x446308 ?notify_task_completed@c_network_storage_item_interface@@QAAXW4e_network_storage_queue_task_result@@@Z
+// @address 0x45cee0 ?notify_task_completed@c_network_storage_item_interface@@QAAXW4e_network_storage_queue_task_result@@@Z
 
-// @address 0x119a494 g_network_storage_default_data_failures
+// @address 0x11bcc2c g_network_storage_default_data_failures
 extern "C" {
 long g_network_storage_default_data_failures;
 }
@@ -21,7 +21,7 @@ __forceinline bool c_network_storage_item_interface::use_default_data_proc() {
     return result;
 }
 
-// @address 0x4461b0 ?begin_download@c_network_storage_item_interface@@QAA_NW4e_controller_index@@_KJ@Z
+// @address 0x45cd88 ?begin_download@c_network_storage_item_interface@@QAA_NW4e_controller_index@@_KJ@Z
 bool c_network_storage_item_interface::begin_download(
     e_controller_index controller, unsigned __int64 identifier, long operation_flags)
 {
@@ -46,7 +46,7 @@ bool c_network_storage_item_interface::begin_download(
     return result;
 }
 
-// @address 0x446288 ?begin_upload@c_network_storage_item_interface@@QAA_NW4e_controller_index@@_KJ@Z
+// @address 0x45ce60 ?begin_upload@c_network_storage_item_interface@@QAA_NW4e_controller_index@@_KJ@Z
 bool c_network_storage_item_interface::begin_upload(e_controller_index controller, unsigned __int64 identifier, long operation_flags)
 {
     bool result = false;

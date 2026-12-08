@@ -8,15 +8,15 @@
 #include "cseries/pointer_utilities.h"
 #include "multithreading/thread_tls.h"
 #include "visibility/visibility_projection_types.h"
-// @address 0x157a88 ?get_part_bitvector_space@c_visibility_collection@@SAPAKJ@Z
-// @address 0x745d38 ?m_marker_count@c_visible_items@@0JA
-// @address 0x761558 ?m_items@c_visible_items@@2Us_visible_items@@A
-// @address 0x7cf608 ?g_collision_bsp_cache@@3Us_collision_bsp_cache@@A
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x7e88b8 ?m_markers@c_visible_items@@0PAUs_marker_indices@1@A
-// @address 0x81dc68 ?g_render_structure_globals@@3Urender_structure_globals@@A
-// @address 0x8368d0 g_player_render_tuning
+// @address 0x167af8 ?get_part_bitvector_space@c_visibility_collection@@SAPAKJ@Z
+// @address 0x765d70 ?m_marker_count@c_visible_items@@0JA
+// @address 0x781598 ?m_items@c_visible_items@@2Us_visible_items@@A
+// @address 0x7f0688 ?g_collision_bsp_cache@@3Us_collision_bsp_cache@@A
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x809938 ?m_markers@c_visible_items@@0PAUs_marker_indices@1@A
+// @address 0x83f7d0 ?g_render_structure_globals@@3Urender_structure_globals@@A
+// @address 0x85843c g_player_render_tuning
 
 #include "cseries/cseries.h"
 #include "tag_files/tag_groups.h"
@@ -34,7 +34,7 @@
 
 #include "phys/phys_thread_memory.h"
 #include "structures/structure_bsp_tag.h"
-// @address 0x60a380 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
+// @address 0x620530 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
 
 #include "phys/phys_collide.h"
 #include "phys/phys_bvh_float_aabb_vm.h"
@@ -47,9 +47,9 @@ struct s_per_mesh_mopp {
     s_tag_data code;
     s_tag_block part_indices;
 };
-// @address 0x677d10 phys_bvh_float_aabb_vm_query_planes_opt
+// @address 0x68e030 phys_bvh_float_aabb_vm_query_planes_opt
 
-// @address 0x678160 phys_bvh_float_aabb_vm_query_sphere_opt
+// @address 0x68e480 phys_bvh_float_aabb_vm_query_sphere_opt
 
 
 #include "visibility/visibility_region_types.h"
@@ -81,7 +81,7 @@ struct s_scenario_lightmap_bsp_data;
 #include "visibility/visibility_collection.h"
 
 namespace {
-// match: 0x156478: two-layer forwarding preserves the inlined call shape that
+// match: 0x1664e8: two-layer forwarding preserves the inlined call shape that
 // downstream register allocation in collect_structure_elements_from_regions needs.
 static __forceinline void *tag_block_element_at(const s_tag_block *block, long index, long element_size)
 {
@@ -203,7 +203,7 @@ static __forceinline const s_render_geometry *visibility_collection_structure_re
     return g_render_structure_globals.render_geometry[bsp_index];
 }
 
-// @address 0x156478 ?collect_structure_elements_from_regions@c_visibility_collection@@IAAXXZ
+// @address 0x1664e8 ?collect_structure_elements_from_regions@c_visibility_collection@@IAAXXZ
 void c_visibility_collection::collect_structure_elements_from_regions()
 {
     structure_instanced_geometry_marker_begin();
@@ -320,7 +320,7 @@ void c_visibility_collection::collect_structure_elements_from_regions()
     visibility_collection_structure_instance_marker_end();
 }
 
-// @address 0x157248 ?generate_structure_visible_subparts@c_visibility_collection@@IAAXXZ
+// @address 0x1672b8 ?generate_structure_visible_subparts@c_visibility_collection@@IAAXXZ
 void c_visibility_collection::generate_structure_visible_subparts()
 {
     s_visible_items &items = c_visible_items::get_global_items();
@@ -353,7 +353,7 @@ void c_visibility_collection::generate_structure_visible_subparts()
     }
 }
 
-// @address 0x157498 ?generate_cluster_visible_parts@c_visibility_collection@@IAAXPAUs_visible_clusters@@@Z
+// @address 0x167508 ?generate_cluster_visible_parts@c_visibility_collection@@IAAXPAUs_visible_clusters@@@Z
 void c_visibility_collection::generate_cluster_visible_parts(s_visible_clusters *visible)
 {
     phys_bvh_bytecode *mopp_code = 0;
@@ -443,7 +443,7 @@ void c_visibility_collection::generate_cluster_visible_parts(s_visible_clusters 
         visible->flags &= ~8;
 }
 
-// @address 0x158c30 ?generate_instance_visible_parts@c_visibility_collection@@IAAXPAUs_visible_instances@@@Z
+// @address 0x168ca0 ?generate_instance_visible_parts@c_visibility_collection@@IAAXPAUs_visible_instances@@@Z
 void c_visibility_collection::generate_instance_visible_parts(s_visible_instances *visible)
 {
     bool success = false;
@@ -469,7 +469,7 @@ void c_visibility_collection::generate_instance_visible_parts(s_visible_instance
         visible->flags &= ~8;
 }
 
-// @address 0x156ed0 ?compute_instance_alpha@c_visibility_collection@@KAMPAUstructure_instanced_geometry_instance@@J@Z
+// @address 0x166f40 ?compute_instance_alpha@c_visibility_collection@@KAMPAUstructure_instanced_geometry_instance@@J@Z
 float c_visibility_collection::compute_instance_alpha(structure_instanced_geometry_instance *geometry,long bsp_index){
  c_player_view *view=c_player_view::get_current();
  long fade_start=instance_default_fade_start_pixels;
@@ -493,7 +493,7 @@ float c_visibility_collection::compute_instance_alpha(structure_instanced_geomet
  return alpha;
 }
 
-// @address 0x2aff48 ?convert_part_keys_to_bitvector@@YA_NPBUs_render_geometry@@JPAKJJAAV?$phys_array@I@@2@Z
+// @address 0x2c5888 ?convert_part_keys_to_bitvector@@YA_NPBUs_render_geometry@@JPAKJJAAV?$phys_array@I@@2@Z
 bool convert_part_keys_to_bitvector(const s_render_geometry *render_geometry, long mesh_index, unsigned long *part_visibility_bitvector,
     long part_offset, long row, phys_array<unsigned int> &hits, phys_array<unsigned int> &part_indices)
 {

@@ -18,9 +18,9 @@ struct D3DDevice;
 
 #include "rasterizer/rasterizer.h"
 #include "rasterizer/rasterizer_device_states.h"
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
 
 struct bitmap_group_sprite
 {
@@ -49,7 +49,7 @@ enum
 };
 
 
-// match: 0x4679b8: inline sampler update preserves the device-state call sequence.
+// match: 0x47e7d8: inline sampler update preserves the device-state call sequence.
 static __forceinline void render_sprite_set_sampler_filter_mode(long sampler, c_rasterizer::e_sampler_filter_mode mode)
 {
     if (g_rasterizer_sampler_filter_modes[sampler] != mode)
@@ -63,7 +63,7 @@ static __forceinline void render_sprite_set_sampler_filter_mode(long sampler, c_
 
 
 
-// match: 0x4679b8: inline transform preserves vertex-loop code generation.
+// match: 0x47e7d8: inline transform preserves vertex-loop code generation.
 static __forceinline real_point3d *render_sprite_matrix4x3_transform_point(const real_matrix4x3 *matrix, const real_point3d *point, real_point3d *result)
 {
     float x = point->x;
@@ -96,14 +96,14 @@ static __forceinline unsigned long render_sprite_real_argb_color_to_pixel32(cons
 
 static __forceinline bool bitmap_group_get_bitmap_hardware_format(long bitmap_group_index, long bitmap_index, c_rasterizer_texture_ref *out_hardware_format)
 {
-    // match: 0x4679b8: non-null output preserves the build_sprite schedule
+    // match: 0x47e7d8: non-null output preserves the build_sprite schedule
     __assume(out_hardware_format != NULL);
-    // match: 0x4679b8: valid group index preserves the build_sprite schedule
+    // match: 0x47e7d8: valid group index preserves the build_sprite schedule
     __assume(bitmap_group_index != NONE);
     const bitmap_group *group = TAG_GET('bitm', const bitmap_group, bitmap_group_index);
-    // match: 0x4679b8: non-null group preserves the build_sprite schedule
+    // match: 0x47e7d8: non-null group preserves the build_sprite schedule
     __assume(group != NULL);
-    // match: 0x4679b8: known interop flag preserves the build_sprite schedule
+    // match: 0x47e7d8: known interop flag preserves the build_sprite schedule
     __assume(TEST_BIT(group->flags, bitmap_group::_using_interop_resource_bit));
     const bitmap_data *bitmap;
     bool result = bitmap_group_get_xenon_hardware_format(bitmap_group_index, bitmap_index, out_hardware_format, &bitmap, NULL) != 0;
@@ -115,11 +115,11 @@ static __forceinline bool bitmap_group_get_bitmap_hardware_format(long bitmap_gr
 static void build_sprite_transform_input(unsigned long flags, const real_point3d *untransformed_origin, const real_vector3d *untransformed_direction,
     real_point3d *transformed_origin, real_vector3d *transformed_direction, real_vector3d *world_direction)
 {
-    // match: 0x4679b8: non-null origin input settles link-time schedule ties
+    // match: 0x47e7d8: non-null origin input settles link-time schedule ties
     __assume(untransformed_origin != NULL);
-    // match: 0x4679b8: non-null transformed origin settles link-time schedule ties
+    // match: 0x47e7d8: non-null transformed origin settles link-time schedule ties
     __assume(transformed_origin != NULL);
-    // match: 0x4679b8: non-null direction outputs settle link-time schedule ties
+    // match: 0x47e7d8: non-null direction outputs settle link-time schedule ties
     __assume(transformed_direction != NULL);
     const render_projection *projection = c_player_view::get_current()->get_rasterizer_projection();
     if (TEST_BIT(flags, _sprite_input_in_view_space_bit))
@@ -142,7 +142,7 @@ static void build_sprite_transform_input(unsigned long flags, const real_point3d
 
 static void build_sprite_basis(short orientation, unsigned long flags, const real_point3d *origin, const real_vector3d *direction, real_matrix4x3 *basis)
 {
-    // match: 0x4679b8: non-null origin settles link-time schedule ties
+    // match: 0x47e7d8: non-null origin settles link-time schedule ties
     __assume(origin != NULL);
     const render_camera *camera = c_player_view::get_current()->get_rasterizer_camera();
     if (orientation == _sprite_orientation_screen_facing)
@@ -182,7 +182,7 @@ static void build_sprite_basis(short orientation, unsigned long flags, const rea
     }
     else
     {
-        // match: 0x4679b8: unreachable hint omits the orientation range check
+        // match: 0x47e7d8: unreachable hint omits the orientation range check
         __assume(0);
     }
 }
@@ -195,7 +195,7 @@ static void build_sprite_scale(short orientation, unsigned long flags, const rea
     *scale *= (float)bitmap->width;
 }
 
-// @address 0x4679b8
+// @address 0x47e7d8
 void build_sprite(long bitmap_tag_index, short orientation, short sequence_index, short sprite_index, const real_point3d *point, const real_vector3d *vector,
     float rotation, float width, unsigned long flags, real_argb_color *color)
 {
@@ -208,7 +208,7 @@ void build_sprite(long bitmap_tag_index, short orientation, short sequence_index
     const bitmap_group *bitmap = TAG_GET('bitm', const bitmap_group, bitmap_tag_index);
     const bitmap_sequence *sequence = TAG_BLOCK_GET_ELEMENT(&bitmap->sequences, sequence_index, const bitmap_sequence);
     const bitmap_group_sprite *sprite = TAG_BLOCK_GET_ELEMENT(&sequence->sprites, sprite_index, const bitmap_group_sprite);
-    // match: 0x4679b8: value range assumption guides branch lowering
+    // match: 0x47e7d8: value range assumption guides branch lowering
     __assume(VALID_INDEX(sprite->bitmap_index, bitmap->bitmaps.count));
     const bitmap_data *bitmap_entry = TAG_BLOCK_GET_ELEMENT(&bitmap->bitmaps, sprite->bitmap_index, const bitmap_data);
     const render_projection *projection = c_player_view::get_current()->get_rasterizer_projection();

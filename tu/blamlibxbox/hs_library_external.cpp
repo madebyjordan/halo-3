@@ -24,20 +24,20 @@
 #include "physics/collision_types.h"
 #include "physics/collision_test_vector.h"
 #include "scenario/scenario_tag.h"
-// @address 0x2bb190 ?hs_object_iterate_names_containing@@YAXPBDP6AXF@Z@Z
-// @address 0x2bb210 hs_object_teleport_to_position
-// @address 0x2bb518 ?hs_objects_predict@@YAXJ_N@Z
-// @address 0x2ba1d8 ?hs_teleport_players_not_in_trigger_volume@@YAXFF@Z
-// @address 0x2ba710 ?hs_objects_distance_to_object@@YAMJJ@Z
-// @address 0x2bad20 ?hs_object_destroy_all_type_mask@@YAXJ@Z
-// @address 0x2ba9b8 ?hs_object_create@@YAXF@Z
-// @address 0x2ba9d8 ?hs_object_create_clone@@YAXF@Z
-// @address 0x2ba9f8 ?hs_object_create_anew@@YAXF@Z
-// @address 0x2bbc98 ?hs_damage_object_effect@@YAXJJ@Z
-// @address 0x2bbe88 ?hs_damage_object@@YAXJJM@Z
-// @address 0x2bbff8 ?hs_damage_players@@YAXJ@Z
-// @address 0x2baca8 ?hs_object_destroy_by_name@@YAXF@Z
-// @address 0x2bae68 hs_objects_delete_by_name_in_table
+// @address 0x2d0ad0 ?hs_object_iterate_names_containing@@YAXPBDP6AXF@Z@Z
+// @address 0x2d0b50 hs_object_teleport_to_position
+// @address 0x2d0e58 ?hs_objects_predict@@YAXJ_N@Z
+// @address 0x2cfb18 ?hs_teleport_players_not_in_trigger_volume@@YAXFF@Z
+// @address 0x2d0050 ?hs_objects_distance_to_object@@YAMJJ@Z
+// @address 0x2d0660 ?hs_object_destroy_all_type_mask@@YAXJ@Z
+// @address 0x2d02f8 ?hs_object_create@@YAXF@Z
+// @address 0x2d0318 ?hs_object_create_clone@@YAXF@Z
+// @address 0x2d0338 ?hs_object_create_anew@@YAXF@Z
+// @address 0x2d15d8 ?hs_damage_object_effect@@YAXJJ@Z
+// @address 0x2d17c8 ?hs_damage_object@@YAXJJM@Z
+// @address 0x2d1938 ?hs_damage_players@@YAXJ@Z
+// @address 0x2d05e8 ?hs_object_destroy_by_name@@YAXF@Z
+// @address 0x2d07a8 hs_objects_delete_by_name_in_table
 #include <ppcintrinsics.h>
 #include <math.h>
 #include "game/players.h"
@@ -130,7 +130,7 @@ void hs_teleport_players_not_in_trigger_volume(short volume, short flag)
     }
 }
 
-// @address 0x2ba2c8 hs_trigger_volume_test_objects
+// @address 0x2cfc08 hs_trigger_volume_test_objects
 extern "C" signed char hs_trigger_volume_test_objects(short trigger_volume_index, int test_object_list, unsigned char require_all)
 {
     object_datum *object_data;
@@ -233,7 +233,7 @@ float hs_objects_distance_to_object(long object_list_index, long object_index)
     return result;
 }
 
-// @address 0x2ba858 hs_objects_distance_to_flag
+// @address 0x2d0198 hs_objects_distance_to_flag
 extern "C" float hs_objects_distance_to_flag(long object_list, short flag_index) {
     float result = 3.4028234663852886e38f;
     if (flag_index >= 0 && flag_index < global_scenario->cutscene_flags.count()) {
@@ -339,7 +339,7 @@ void hs_object_iterate_names_containing(const char *substring,void (*callback)(s
   }
 }
 
-// @address 0x2bb210 hs_object_teleport_to_position
+// @address 0x2d0b50 hs_object_teleport_to_position
 
 static __forceinline bool hs_library_external_object_test_flag(const unit_datum *object, long bit)
 {
@@ -415,7 +415,7 @@ extern "C" void hs_object_teleport_to_position(
     }
 }
 
-// @address 0x2bb498 hs_object_teleport
+// @address 0x2d0dd8 hs_object_teleport
 extern "C" void hs_object_teleport(long object_index, short flag_index)
 {
     scenario_cutscene_flag *flag = &global_scenario->cutscene_flags[flag_index];
@@ -441,7 +441,7 @@ void hs_objects_predict(long object_list_index,bool low_priority)
   }
 }
 
-// @address 0x2bb8f8 hs_effect_new_from_object_marker
+// @address 0x2d1238 hs_effect_new_from_object_marker
 extern "C" void hs_effect_new_from_object_marker(long effect_index, long object_index, long marker_name)
 {
     object_marker markers;
@@ -503,7 +503,7 @@ void hs_damage_object(long object_index, long region_name, float damage_amount)
     }
 }
 
-// @address 0x2bb998 ?hs_effect_new_on_ground@@YAXJJ@Z
+// @address 0x2d12d8 ?hs_effect_new_on_ground@@YAXJJ@Z
 void hs_effect_new_on_ground(long effect_index, long object_index)
 {
     if (effect_index != -1 && object_index != -1) {
@@ -552,7 +552,7 @@ static __forceinline long hs_library_external_object_get_root_parent(long object
     return root;
 }
 
-// @address 0x2baa90 hs_objects_create_by_name_in_table
+// @address 0x2d03d0 hs_objects_create_by_name_in_table
 extern "C" void hs_objects_create_by_name_in_table(int id, s_tag_block *table, s_tag_block *palette, long stride)
 {
     for (short i = 0; i < table->count; i++) {
@@ -568,7 +568,7 @@ extern "C" void hs_objects_create_by_name_in_table(int id, s_tag_block *table, s
     }
 }
 
-// @address 0x2bab68 hs_objects_create_by_name
+// @address 0x2d04a8 hs_objects_create_by_name
 extern "C" void hs_objects_create_by_name(int id)
 {
     if (id != -1) {
@@ -644,7 +644,7 @@ static __forceinline float hs_library_external_angle_to_radians(float angle)
     return angle * k_hs_library_external_radians_per_degree;
 }
 
-// @address 0x2ba420 ?hs_objects_can_see_object@@YA_NJJM@Z
+// @address 0x2cfd60 ?hs_objects_can_see_object@@YA_NJJM@Z
 // 0x2ba420
 bool hs_objects_can_see_object(long object_list_index, long target_object_index, float angle)
 {
@@ -696,7 +696,7 @@ bool hs_objects_can_see_object(long object_list_index, long target_object_index,
     return result;
 }
 
-// @address 0x2ba5b0 ?hs_objects_can_see_flag@@YA_NJFM@Z
+// @address 0x2cfef0 ?hs_objects_can_see_flag@@YA_NJFM@Z
 // 0x2ba5b0
 bool hs_objects_can_see_flag(long object_list_index, short flag_index, float angle)
 {
@@ -746,7 +746,7 @@ bool hs_objects_can_see_flag(long object_list_index, short flag_index, float ang
     return result;
 }
 
-// @address 0x2bb050 hs_objects_delete_by_name
+// @address 0x2d0990 hs_objects_delete_by_name
 // 0x2bb050
 extern "C" void hs_objects_delete_by_name(int id)
 {
@@ -777,7 +777,7 @@ extern "C" void hs_objects_delete_by_name(int id)
     }
 }
 
-// @address 0x2bbab0 ?hs_damage_new@@YAXJF@Z
+// @address 0x2d13f0 ?hs_damage_new@@YAXJF@Z
 void hs_damage_new(long p0, short p1)
 {
     bool is_predicted = false;
@@ -795,7 +795,7 @@ void hs_damage_new(long p0, short p1)
     }
 }
 
-// @address 0x2bb5c8 ?hs_effect_new@@YAXJF@Z
+// @address 0x2d0f08 ?hs_effect_new@@YAXJF@Z
 void hs_effect_new(long effect_index, short flag_index)
 {
     if (effect_index != -1 && flag_index != -1) {
@@ -822,7 +822,7 @@ void hs_effect_new(long effect_index, short flag_index)
     }
 }
 
-// @address 0x2bb750 ?hs_effect_new_at_ai_point@@YAXJJ@Z
+// @address 0x2d1090 ?hs_effect_new_at_ai_point@@YAXJJ@Z
 void hs_effect_new_at_ai_point(long effect_index, long point_reference)
 {
     if (valid_point_ref(point_reference)) {

@@ -72,7 +72,7 @@ static __forceinline XMMATRIX rasterizer_hue_multiply(XMMATRIX a, XMMATRIX b)
     return result;
 }
 
-// @address 0x184e60 ?build_hue_matrix@@YAXMPAU_XMMATRIX@@@Z
+// @address 0x194ed8 ?build_hue_matrix@@YAXMPAU_XMMATRIX@@@Z
 void build_hue_matrix(float angle, _XMMATRIX *result)
 {
     XMMATRIX temporary, matrix;
@@ -124,7 +124,7 @@ static __forceinline void build_saturation_matrix(float saturation, XMMATRIX *ma
     matrix->_41 = 0.0f; matrix->_42 = 0.0f; matrix->_43 = 0.0f; matrix->_44 = 1.0f;
 }
 
-// @address 0x1849e8 rasterizer_set_hue_saturation_constants
+// @address 0x194a60 rasterizer_set_hue_saturation_constants
 extern "C" void rasterizer_set_hue_saturation_constants(
     const s_render_postprocess_color_tweaking *parameters, float hue_delta, float saturation_delta,
     float brightness, const real_rgb_color *filter, const real_rgb_color *offset)
@@ -154,8 +154,8 @@ extern "C" void rasterizer_set_hue_saturation_constants(
     c_rasterizer::get_device()->SetPixelShaderConstantF(229, &matrix._11, 3);
 }
 
-// @address 0x73a194 g_default_hue_saturation_parameters
+// @address 0x75a194 g_default_hue_saturation_parameters
 s_render_postprocess_color_tweaking g_default_hue_saturation_parameters = { 0.0f, 1.0f, { 1.0f, 1.0f, 1.0f } };
-// @address 0x10f5c80 g_render_postprocess_color_tweaking
+// @address 0x1152620 g_render_postprocess_color_tweaking
 s_render_postprocess_color_tweaking g_render_postprocess_color_tweaking = g_default_hue_saturation_parameters;
 

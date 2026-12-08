@@ -15,10 +15,10 @@
 #include "cache/restricted_memory_regions_inline.h"
 #include "cache/restricted_memory_registration.h"
 
-// @address 0x11df82c g_scenario_kill_trigger_volumes_state
+// @address 0x120202c g_scenario_kill_trigger_volumes_state
 extern "C" { __declspec(thread) s_kill_trigger_volume_runtime_state *g_scenario_kill_trigger_volumes_state; }
 
-// @address 0xe0cc8 ?scenario_kill_trigger_volumes_test_object@@YA_NJPA_N@Z
+// @address 0xf0b20 ?scenario_kill_trigger_volumes_test_object@@YA_NJPA_N@Z
 bool scenario_kill_trigger_volumes_test_object(long object_index, bool *always_kill)
 {
     scenario *scenario = global_scenario;
@@ -58,7 +58,7 @@ bool scenario_kill_trigger_volumes_test_object(long object_index, bool *always_k
     return result;
 }
 
-// @address 0x2263e8 ?scenario_kill_trigger_volumes_initialize@@YAXXZ
+// @address 0x236f98 ?scenario_kill_trigger_volumes_initialize@@YAXXZ
 void scenario_kill_trigger_volumes_initialize(void)
 {
     s_kill_trigger_volume_runtime_state *state = (s_kill_trigger_volume_runtime_state *)
@@ -68,13 +68,13 @@ void scenario_kill_trigger_volumes_initialize(void)
     state->map_initialized = false;
 }
 
-// @address 0x226438 ?scenario_kill_trigger_volumes_dispose@@YAXXZ
+// @address 0x236fe8 ?scenario_kill_trigger_volumes_dispose@@YAXXZ
 void scenario_kill_trigger_volumes_dispose(void)
 {
     g_scenario_kill_trigger_volumes_state = 0;
 }
 
-// @address 0x226450 ?scenario_kill_trigger_volumes_initialize_for_new_map@@YAXXZ
+// @address 0x237000 ?scenario_kill_trigger_volumes_initialize_for_new_map@@YAXXZ
 void scenario_kill_trigger_volumes_initialize_for_new_map()
 {
     s_kill_trigger_volume_runtime_state *state = g_scenario_kill_trigger_volumes_state;
@@ -82,13 +82,13 @@ void scenario_kill_trigger_volumes_initialize_for_new_map()
     state->map_initialized = true;
 }
 
-// @address 0x226498 ?scenario_kill_trigger_volumes_dispose_from_old_map@@YAXXZ
+// @address 0x237048 ?scenario_kill_trigger_volumes_dispose_from_old_map@@YAXXZ
 void scenario_kill_trigger_volumes_dispose_from_old_map()
 {
     g_scenario_kill_trigger_volumes_state->map_initialized = false;
 }
 
-// @address 0x2264b0 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_scenario_kill_trigger_volumes_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x237060 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_scenario_kill_trigger_volumes_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_scenario_kill_trigger_volumes_state_allocator>::reserve_memory(
@@ -105,7 +105,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
   return restricted_region_get_base_address(1) + g_restricted_regions[1].get_member_offset(member_index);
 }
 
-// @address 0x226550 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_scenario_kill_trigger_volumes_state_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x237100 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_scenario_kill_trigger_volumes_state_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_scenario_kill_trigger_volumes_state_allocator>::allocate(unsigned int size, const char *name)

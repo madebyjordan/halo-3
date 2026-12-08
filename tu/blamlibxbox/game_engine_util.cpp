@@ -43,23 +43,23 @@
 #include "game/game_results_statistic_globals.h"
 #include "game/game_results_storage_types.h"
 #include "game/game_engine_display.h"
-// @address 0x8a410 wcslen
+// @address 0x9a410 wcslen
 
-// @address 0xa0a10 ?current_game_engine@@YAPBVc_game_engine@@XZ
-// @address 0x24f120 game_engine_util_compare_token
-// @address 0x24fb40 ?game_engine_get_player_name@@YAXJPAV?$c_static_wchar_string@$0BAA@@@@Z
-// @address 0x24fe90 ?game_engine_weapon_item_definition_index_from_absolute_weapons_selection_block_index@@YAJFW4e_weapon_set@@@Z
-// @address 0x250160 game_engine_get_current_variant
-// @address 0x24fce0 ?game_engine_get_multiplayer_weapon_selection_absolute_index@@YAFJ@Z
-// @address 0x250040 ?game_engine_get_game_object_definition_index@@YAJJ@Z
-// @address 0x250188 ?game_engine_get_carried_multiplayer_weapon_index@@YAJJJ@Z
-// @address 0x24fdd8 ?game_engine_get_multiplayer_weapon_selection_name@@YAJF@Z
-// @address 0x278088 game_engine_get_active_team_mask
-// @address 0x24ef98 ?build_multiplayer_string@@YAXJPB_WPBUs_game_engine_event_data@@JPA_W@Z
-// @address 0x24fc40 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
-// @address 0x277c80 ?game_engine_handle_time_messages@@YAXHHJJPAH@Z
-// @address 0x250230 ?player_get_composite_score@@YAJJ@Z
-// @address 0x58f570 wcschr
+// @address 0xb07f0 ?current_game_engine@@YAPBVc_game_engine@@XZ
+// @address 0x260560 game_engine_util_compare_token
+// @address 0x260f80 ?game_engine_get_player_name@@YAXJPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x2612d0 ?game_engine_weapon_item_definition_index_from_absolute_weapons_selection_block_index@@YAJFW4e_weapon_set@@@Z
+// @address 0x2615a0 game_engine_get_current_variant
+// @address 0x261120 ?game_engine_get_multiplayer_weapon_selection_absolute_index@@YAFJ@Z
+// @address 0x261480 ?game_engine_get_game_object_definition_index@@YAJJ@Z
+// @address 0x2615c8 ?game_engine_get_carried_multiplayer_weapon_index@@YAJJJ@Z
+// @address 0x261218 ?game_engine_get_multiplayer_weapon_selection_name@@YAJF@Z
+// @address 0x2894b0 game_engine_get_active_team_mask
+// @address 0x2603d8 ?build_multiplayer_string@@YAXJPB_WPBUs_game_engine_event_data@@JPA_W@Z
+// @address 0x261080 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
+// @address 0x2890a8 ?game_engine_handle_time_messages@@YAXHHJJPAH@Z
+// @address 0x261670 ?player_get_composite_score@@YAJJ@Z
+// @address 0x5a5710 wcschr
 
 
 
@@ -152,7 +152,7 @@ extern "C" long game_engine_util_compare_token(const wchar_t *name, const wchar_
 
 
 namespace {
-// match: 0x24fb40: typed validation keeps the original player-load register allocation.
+// match: 0x260f80: typed validation keeps the original player-load register allocation.
 static __forceinline player_datum *game_engine_util_try_player(const s_data_array *array, long player_index)
 {
     player_datum *result = 0;
@@ -311,7 +311,7 @@ long game_engine_get_game_object_definition_index(long type)
         if (definition) {
             s_multiplayer_runtime_globals_definition *references = (s_multiplayer_runtime_globals_definition *)definition->runtime.address;
             switch (type) {
-            // match: 0x250040: default __assume(0) omits the cmplwi type,5 / bgt default guard before the jump table
+            // match: 0x261480: default __assume(0) omits the cmplwi type,5 / bgt default guard before the jump table
             default: __assume(0);
             case 2: result = references->ball.index; break;
             case 3: result = references->flag.index; break;
@@ -371,7 +371,7 @@ static __forceinline int game_engine_util_range_check(int x) { if (x < 1) return
 static __forceinline int game_engine_util_bit_out_of_range(int x) { if (x < 0) return 1; if (x >= 25) return 1; return 0; }
 class c_game_results;
 extern "C" {
-// @address 0x744ce0 g_game_engine_time_message_lookup
+// @address 0x764d18 g_game_engine_time_message_lookup
 s_lookup g_game_engine_time_message_lookup[55] =
 {
     { 0, 0, 23 },
@@ -431,7 +431,7 @@ s_lookup g_game_engine_time_message_lookup[55] =
     { 54, 54, -1 },
 };
 }
-// @address 0x745480 ?g_game_results_medal_statistic_definitions@@3PAUs_integer_statistic_definition@@A
+// @address 0x7654b8 ?g_game_results_medal_statistic_definitions@@3PAUs_integer_statistic_definition@@A
 
 void game_engine_handle_time_messages(
     int time_message_index, int results_absolute_index, long cause_player_datum, long effect_player_datum, int *message_flags)
@@ -504,7 +504,7 @@ static __forceinline c_game_variant *game_engine_util_current_session(void)
     const wchar_t *s = (value); for (long i = 0; i <= result; ++s, ++i) { wchar_t c = *s; (buffer)[i] = c; if (!c) break; } }
 
 
-// @address 0x24f198 ?parse_multiplayer_string_token@@YAJJPB_WJPBUs_game_engine_event_data@@PA_WJ@Z
+// @address 0x2605d8 ?parse_multiplayer_string_token@@YAJJPB_WJPBUs_game_engine_event_data@@PA_WJ@Z
 long parse_multiplayer_string_token(long player_index, const wchar_t *token, long token_length, const s_game_engine_event_data *event,
                              wchar_t *buffer, long buffer_size)
 {

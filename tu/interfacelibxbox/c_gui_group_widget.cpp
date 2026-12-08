@@ -28,16 +28,16 @@
 #include "interface/user_interface_text_character_types.h"
 #include "text/unicode.h"
 #endif
-// @address 0x4e1460 ?create_and_add_children_from_definition@c_gui_group_widget@@IAAXXZ
-// @address 0x4e1668 ?contains_submenu_control_definition@c_gui_group_widget@@QAA_NJPAUs_list_widget_block@@@Z
-// @address 0x4e1750 ?initialize@c_gui_button_key_widget@@UAAXPBUs_button_key_block@@_N@Z
-// @address 0x4e1868 ?get_string_by_string_id@c_gui_button_key_widget@@UAA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4e18b8 ??0s_runtime_group_widget_definition@@QAA@XZ
-// @address 0x48a150 ?create_and_add_child_text_widget@c_gui_widget@@QAAPAVc_gui_text_widget@@PBUs_text_widget_block@@@Z
-// @address 0x48a288 ?create_and_add_child_bitmap_widget@c_gui_widget@@QAAPAVc_gui_bitmap_widget@@PBUs_bitmap_widget_block@@@Z
-// @address 0x48b648 ?get_parent_screen@c_gui_widget@@QAAPAVc_gui_screen_widget@@XZ
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x4e8138 ?get_core_definition@c_gui_group_widget@@UAAPAUs_runtime_core_widget_definition@@XZ
+// @address 0x4fb038 ?create_and_add_children_from_definition@c_gui_group_widget@@IAAXXZ
+// @address 0x4fb240 ?contains_submenu_control_definition@c_gui_group_widget@@QAA_NJPAUs_list_widget_block@@@Z
+// @address 0x4fb328 ?initialize@c_gui_button_key_widget@@UAAXPBUs_button_key_block@@_N@Z
+// @address 0x4fb440 ?get_string_by_string_id@c_gui_button_key_widget@@UAA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4fb490 ??0s_runtime_group_widget_definition@@QAA@XZ
+// @address 0x4a1330 ?create_and_add_child_text_widget@c_gui_widget@@QAAPAVc_gui_text_widget@@PBUs_text_widget_block@@@Z
+// @address 0x4a1468 ?create_and_add_child_bitmap_widget@c_gui_widget@@QAAPAVc_gui_bitmap_widget@@PBUs_bitmap_widget_block@@@Z
+// @address 0x4a2828 ?get_parent_screen@c_gui_widget@@QAAPAVc_gui_screen_widget@@XZ
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x501db8 ?get_core_definition@c_gui_group_widget@@UAAPAUs_runtime_core_widget_definition@@XZ
 
 
 struct s_text_widget_block;
@@ -60,7 +60,7 @@ static __forceinline void group_widget_create_and_add_child_list_widget(c_gui_wi
 }
 }
 
-// @address 0x4e12b8 ?initialize@c_gui_group_widget@@UAAXPBUs_group_widget_block@@_N@Z
+// @address 0x4fae90 ?initialize@c_gui_group_widget@@UAAXPBUs_group_widget_block@@_N@Z
 void c_gui_group_widget::initialize(const s_group_widget_block *group_widget_block, bool create_children)
 {
     if (group_widget_block != 0)
@@ -118,7 +118,7 @@ void c_gui_group_widget::create_and_add_children_from_definition()
     }
 }
 
-// @address 0x4e1628 ?create_list_item_widget@c_gui_group_widget@@UAAPAVc_gui_list_item_widget@@PBUs_list_item_widget_block@@@Z
+// @address 0x501610 ?create_list_item_widget@c_gui_group_widget@@UAAPAVc_gui_list_item_widget@@PBUs_list_item_widget_block@@@Z
 c_gui_list_item_widget *c_gui_group_widget::create_list_item_widget(const s_list_item_widget_block *list_item_widget_block)
 {
     return get_parent_screen()->create_list_item_widget(list_item_widget_block);
@@ -158,7 +158,7 @@ bool c_gui_group_widget::contains_submenu_control_definition(long submenu_name,
     return found;
 }
 
-// @address 0x4e1750 ?initialize@c_gui_button_key_widget@@UAAXPBUs_button_key_block@@_N@Z
+// @address 0x4fb328 ?initialize@c_gui_button_key_widget@@UAAXPBUs_button_key_block@@_N@Z
 void c_gui_button_key_widget::initialize(const s_button_key_block *button_key_block, bool create_children)
 {
     if (button_key_block && button_key_block->button_key_template.index != -1)
@@ -216,7 +216,7 @@ s_runtime_group_widget_definition::s_runtime_group_widget_definition()
     model_widgets.address = 0;
 }
 
-// @address 0x4e2588 ?add_definition_fields@c_gui_list_widget@@QAAXPBUs_list_widget_definition@@_N@Z
+// @address 0x4fc160 ?add_definition_fields@c_gui_list_widget@@QAAXPBUs_list_widget_definition@@_N@Z
 void c_gui_list_widget::add_definition_fields(const s_list_widget_definition *definition, bool use_defaults)
 {
     real_rectangle2d parent_bounds;
@@ -249,37 +249,37 @@ void c_gui_list_widget::add_definition_fields(const s_list_widget_definition *de
     }
 }
 
-// @address 0x4e7890 ?create_text_widget@c_gui_group_widget@@UAAPAVc_gui_text_widget@@PBUs_runtime_text_widget_definition@@@Z
+// @address 0x4fb200 ?create_text_widget@c_gui_group_widget@@UAAPAVc_gui_text_widget@@PBUs_runtime_text_widget_definition@@@Z
 c_gui_text_widget *c_gui_group_widget::create_text_widget(const s_runtime_text_widget_definition *definition)
 {
     return get_parent_screen()->create_text_widget(definition);
 }
 
-// @address 0x4e78d0 ?create_bitmap_widget@c_gui_group_widget@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x501510 ?create_bitmap_widget@c_gui_group_widget@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_gui_group_widget::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     return get_parent_screen()->create_bitmap_widget(definition);
 }
 
-// @address 0x4e7910 ?create_group_widget@c_gui_group_widget@@UAAPAV1@PBUs_group_widget_definition@@@Z
+// @address 0x501550 ?create_group_widget@c_gui_group_widget@@UAAPAV1@PBUs_group_widget_definition@@@Z
 c_gui_group_widget *c_gui_group_widget::create_group_widget(const s_group_widget_definition *definition)
 {
     return get_parent_screen()->create_group_widget(definition);
 }
 
-// @address 0x4e7950 ?create_button_key_widget@c_gui_group_widget@@UAAPAVc_gui_button_key_widget@@PBUs_button_key_definition@@@Z
+// @address 0x501590 ?create_button_key_widget@c_gui_group_widget@@UAAPAVc_gui_button_key_widget@@PBUs_button_key_definition@@@Z
 c_gui_button_key_widget *c_gui_group_widget::create_button_key_widget(const s_button_key_definition *definition)
 {
     return get_parent_screen()->create_button_key_widget(definition);
 }
 
-// @address 0x4e7990 ?create_list_widget@c_gui_group_widget@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
+// @address 0x5015d0 ?create_list_widget@c_gui_group_widget@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
 c_gui_list_widget *c_gui_group_widget::create_list_widget(const s_list_widget_block *definition)
 {
     return get_parent_screen()->create_list_widget(definition);
 }
 
-// @address 0x4e79d0 ?create_model_widget@c_gui_group_widget@@UAAPAVc_gui_model_widget@@PBUs_model_widget_block@@@Z
+// @address 0x501650 ?create_model_widget@c_gui_group_widget@@UAAPAVc_gui_model_widget@@PBUs_model_widget_block@@@Z
 c_gui_model_widget *c_gui_group_widget::create_model_widget(const s_model_widget_block *definition)
 {
     return get_parent_screen()->create_model_widget(definition);

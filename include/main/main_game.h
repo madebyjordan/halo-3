@@ -36,7 +36,7 @@ struct s_main_game_globals
     game_options options;
 };
 
-// @address 0x95e608 main_game_globals
+// @address 0x980668 main_game_globals
 extern "C" s_main_game_globals main_game_globals;
 
 __forceinline bool main_game_reset_in_progress() { return main_game_globals.reset_in_progress; }

@@ -31,10 +31,10 @@
 #include "ai/swarms.h"
 #include "ai/sector_geometry.h"
 #include "physics/collision_types.h"
-// @address 0xae198 ?actor_pathfinding_available@@YA_NJ@Z
-// @address 0xb33d8 ?actor_find_pathfinding_location@@YAXJ@Z
-// @address 0xb35e0 ?object_pathfinding_available@@YA_NJ@Z
-// @address 0xc1188 ?prop_find_pathfinding_location@@YAXJJ@Z
+// @address 0xbdf78 ?actor_pathfinding_available@@YA_NJ@Z
+// @address 0xc31c0 ?actor_find_pathfinding_location@@YAXJ@Z
+// @address 0xc33c8 ?object_pathfinding_available@@YA_NJ@Z
+// @address 0xd0fb0 ?prop_find_pathfinding_location@@YAXJJ@Z
 
 #define actor_data tls_actor_data()
 
@@ -242,7 +242,7 @@ static __forceinline long pathfinding_actor_index_from_object(long object_index)
     return actor_index;
 }
 
-// @address 0xb3248 ?prop_find_pathfinding_location_internal@@YAXJJPAUprop_state@@@Z
+// @address 0xc3030 ?prop_find_pathfinding_location_internal@@YAXJJPAUprop_state@@@Z
 void prop_find_pathfinding_location_internal(long actor_index, long object_index, prop_state *state)
 {
     if (actor_index != NONE && actor_is_giant(actor_get(actor_index)))
@@ -318,7 +318,7 @@ static __forceinline c_sector_ref pathfinding_sector_from_point(const real_point
     return pathfinding_find_ground_sector(position, global_up3d, point, &collision, 0.5f);
 }
 
-// @address 0xb19d8 ?object_get_pathfinding_location@@YAXJPAVc_sector_ref@@PAVc_ai_point3d@@@Z
+// @address 0xc17c0 ?object_get_pathfinding_location@@YAXJPAVc_sector_ref@@PAVc_ai_point3d@@@Z
 void object_get_pathfinding_location(long object_index, c_sector_ref *sector, c_ai_point3d *point)
 {
     long parent = pathfinding_ultimate_parent_inline(object_index);
@@ -379,7 +379,7 @@ void object_get_pathfinding_location(long object_index, c_sector_ref *sector, c_
         *sector = location;
 }
 
-// @address 0x569818 ?object_get_giant_pathfinding_location@@YAXJPAVc_sector_ref@@PAVc_ai_point3d@@@Z
+// @address 0x5836a8 ?object_get_giant_pathfinding_location@@YAXJPAVc_sector_ref@@PAVc_ai_point3d@@@Z
 void object_get_giant_pathfinding_location(long object_index, c_sector_ref *sector, c_ai_point3d *point)
 {
     long parent = pathfinding_ultimate_parent_inline(object_index);

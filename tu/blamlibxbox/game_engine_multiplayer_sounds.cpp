@@ -2,7 +2,7 @@
 // @compiler xdk6130
 #include "game/game_time_inline.h"
 // @flags /TP /O2 /Oc
-// @address 0x28de08 game_engine_initialize_multiplayer_sounds
+// @address 0x29f2b8 game_engine_initialize_multiplayer_sounds
 
 #include <string.h>
 #include "sound/game_sound.h"
@@ -14,13 +14,13 @@
 #include "game/game_time_types.h"
 #include "game/game_engine_event_data.h"
 #include "sound/sound_tracker.h"
-// @address 0x1fd070 ?unspatialized_impulse_sound_new@@YAJJM@Z
-// @address 0x1fda88 ?game_sound_impulse_new_internal@@YAJJPAUs_game_sound_impulse_internal_parameters@@@Z
+// @address 0x20d7c0 ?unspatialized_impulse_sound_new@@YAJJM@Z
+// @address 0x20e1d8 ?game_sound_impulse_new_internal@@YAJJPAUs_game_sound_impulse_internal_parameters@@@Z
 
-// @address 0x7f1958 g_game_engine_multiplayer_sound_queue
+// @address 0x8129d8 g_game_engine_multiplayer_sound_queue
 s_game_engine_multiplayer_sound_queue g_game_engine_multiplayer_sound_queue;
-// @address 0x3602c k_game_engine_multiplayer_sound_tracker
-// @rdata 0x8203602c..0x8203604c
+// @address 0x36628 k_game_engine_multiplayer_sound_tracker
+// @rdata 0x82036628..0x82036648
 const s_sound_tracker k_game_engine_multiplayer_sound_tracker =
 {
     { 0, 0, 0, 0, (void *)game_engine_on_announcer_sound_stop_proc, 0, 0, 0 }
@@ -29,7 +29,7 @@ const s_sound_tracker k_game_engine_multiplayer_sound_tracker =
 
 // 0x28da88: records sound_index as a listener of the event's recent-sound slot, then queues the sound
 // (or plays it now when queue is false) if it is new and valid.
-// @address 0x28da88 game_engine_queue_multiplayer_sound
+// @address 0x29ef38 game_engine_queue_multiplayer_sound
 extern "C" void game_engine_queue_multiplayer_sound(long sound_index, long sound_param, const s_game_engine_event_data *event, bool queue)
 {
     s_recent_sound_event *recent = get_sound_event(event);
@@ -71,7 +71,7 @@ extern "C" void game_engine_queue_multiplayer_sound(long sound_index, long sound
     }
 }
 
-// @address 0x28dbc0 game_engine_delete_queued_multiplayer_sound
+// @address 0x29f070 game_engine_delete_queued_multiplayer_sound
 extern "C" long game_engine_delete_queued_multiplayer_sound(long index)
 {
     g_game_engine_multiplayer_sound_queue.count--;
@@ -81,7 +81,7 @@ extern "C" long game_engine_delete_queued_multiplayer_sound(long index)
 }
 
 // 0x28dc28: the queued sounds that have waited out their delay are dropped.
-// @address 0x28dc28 game_engine_remove_expired_queued_sounds
+// @address 0x29f0d8 game_engine_remove_expired_queued_sounds
 extern "C" void game_engine_remove_expired_queued_sounds()
 {
     long index = 0;
@@ -120,7 +120,7 @@ void game_engine_on_announcer_sound_stop_proc(long sound_index, long sound_event
     }
 }
 
-// @address 0x28df00 ?get_sound_event@@YAPAUs_recent_sound_event@@PBUs_game_engine_event_data@@@Z
+// @address 0x29f3b0 ?get_sound_event@@YAPAUs_recent_sound_event@@PBUs_game_engine_event_data@@@Z
 
 
 static __forceinline long get_event_hash(const s_game_engine_event_data *event)
@@ -180,7 +180,7 @@ static __forceinline long game_engine_multiplayer_sound_impulse_new(long sound_i
     return game_sound_impulse_new_internal(sound_index, &parameters);
 }
 
-// @address 0x28dd08 ?game_engine_update_multiplayer_sound@@YAXXZ
+// @address 0x29f1b8 ?game_engine_update_multiplayer_sound@@YAXXZ
 void game_engine_update_multiplayer_sound(void)
 {
     game_engine_remove_expired_queued_sounds();

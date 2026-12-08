@@ -27,7 +27,7 @@ static __forceinline long scenario_sky_cluster_attached_sky_index_get(const scen
     return ((const signed char *)bsp_pvs->cluster_attached_sky_indices.address)[cluster_index];
 }
 
-// @address 0x2266a8 ?calculate_sky_object_cluster_visibility@c_scenerio_sky_objects_helper@@SAPBUs_game_cluster_bit_vectors@@JPAU2@@Z
+// @address 0x237258 ?calculate_sky_object_cluster_visibility@c_scenerio_sky_objects_helper@@SAPBUs_game_cluster_bit_vectors@@JPAU2@@Z
 const s_game_cluster_bit_vectors *c_scenerio_sky_objects_helper::calculate_sky_object_cluster_visibility(long object_index,
     s_game_cluster_bit_vectors *cluster_visibility)
 {
@@ -50,7 +50,7 @@ const s_game_cluster_bit_vectors *c_scenerio_sky_objects_helper::calculate_sky_o
     return cluster_visibility;
 }
 
-// @address 0x226588 ?create_sky_object@c_scenerio_sky_objects_helper@@SAJJ@Z
+// @address 0x237138 ?create_sky_object@c_scenerio_sky_objects_helper@@SAJJ@Z
 long c_scenerio_sky_objects_helper::create_sky_object(long sky_index)
 {
     scenario_sky_reference *sky = TAG_BLOCK_GET_ELEMENT(&global_scenario_get()->skies, sky_index, scenario_sky_reference);
@@ -81,22 +81,22 @@ long c_scenerio_sky_objects_helper::create_sky_object(long sky_index)
     return object_index;
 }
 
-// @address 0x5bec98 ?scenario_sky_objects_initialize@@YAXXZ
+// @address 0x233de8 ?scenario_sky_objects_initialize@@YAXXZ
 void scenario_sky_objects_initialize(void)
 {
 }
 
-// @address 0x5bec98 ?scenario_sky_objects_dispose@@YAXXZ
+// @address 0x233de8 ?scenario_sky_objects_dispose@@YAXXZ
 void scenario_sky_objects_dispose(void)
 {
 }
 
-// @address 0x5bec98 ?scenario_sky_objects_initialize_for_new_map@@YAXXZ
+// @address 0x233de8 ?scenario_sky_objects_initialize_for_new_map@@YAXXZ
 void scenario_sky_objects_initialize_for_new_map(void)
 {
 }
 
-// @address 0x5bec98 ?scenario_sky_objects_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?scenario_sky_objects_dispose_from_old_map@@YAXXZ
 void scenario_sky_objects_dispose_from_old_map(void)
 {
 }

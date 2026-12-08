@@ -6,14 +6,14 @@
 #include "math/real_math_types.h"
 #include "math/real_math.h"
 #include "memory/static_arrays.h"
-// @address 0x205bf8 ?calculate_positional_speaker_gain_internal@@YAXPBTreal_vector3d@@PAV?$c_static_array@M$04@@_NJ@Z
+// @address 0x216340 ?calculate_positional_speaker_gain_internal@@YAXPBTreal_vector3d@@PAV?$c_static_array@M$04@@_NJ@Z
 
 #include "cseries/cseries.h"
 #include "sound/sound_manager.h"
 #include "sound/sound_math.h"
 
-// @address 0x35cfc k_positional_speaker_positions
-// @rdata 0x82035cfc..0x82035d38
+// @address 0x362f8 k_positional_speaker_positions
+// @tu0-rdata 0x82035cfc..0x82035d38
 extern "C" {
 const real_vector3d k_positional_speaker_positions[k_number_of_positional_speakers_plus_center] =
 {
@@ -53,7 +53,7 @@ void calculate_positional_speaker_gain_internal(const real_vector3d *localized_a
             localized_and_normalized_sound_position, (e_sound_speaker)speaker_index, true);
 }
 
-// @address 0x205b58 ?calculate_simple_distance_attenuation@@YAMMMM@Z
+// @address 0x2162a0 ?calculate_simple_distance_attenuation@@YAMMMM@Z
 float calculate_simple_distance_attenuation(float minimum_distance, float maximum_distance, float distance)
 {
     float scale = normalize_and_clamp_linear(maximum_distance, minimum_distance, distance, false);

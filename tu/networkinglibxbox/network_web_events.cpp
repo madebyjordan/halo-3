@@ -1,7 +1,7 @@
 // networkinglibxbox/network_web_events.obj: from the records 0x445178 0x445278
 // @flags /TP /O2 /Oc
-// @address 0x445178 network_web_event_report_local_cheater
-// @address 0x445278 network_web_event_report_remote_cheater
+// @address 0x43d9a8 network_web_event_report_local_cheater
+// @address 0x43daa8 network_web_event_report_remote_cheater
 #include <string.h>
 #include <ppcintrinsics.h>
 #include <math.h>

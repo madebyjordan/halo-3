@@ -9,8 +9,8 @@
 #include "cseries/cseries.h"
 #include "simulation/simulation_game_entity_definitions.h"
 #include "simulation/simulation_entity_types.h"
-// @address 0x4274a0 ?update_minimum_required_bits@c_simulation_ctf_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
-// @address 0x427888 ?entity_update_decode@c_simulation_ctf_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x43e1e8 ?update_minimum_required_bits@c_simulation_ctf_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x43e5d0 ?entity_update_decode@c_simulation_ctf_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 
 
 
@@ -27,25 +27,25 @@ long c_simulation_ctf_engine_globals_definition::state_data_size()
     return 176;
 }
 
-// @address 0x42d380 ?entity_type@c_simulation_ctf_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x55a910 ?entity_type@c_simulation_ctf_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_ctf_engine_globals_definition::entity_type()
 {
     return _simulation_entity_type_ctf_engine_globals;
 }
 
-// @address 0x42e628 ?update_flag_count@c_simulation_ctf_engine_globals_definition@@UAAJXZ
+// @address 0x414d60 ?update_flag_count@c_simulation_ctf_engine_globals_definition@@UAAJXZ
 long c_simulation_ctf_engine_globals_definition::update_flag_count()
 {
     return 12;
 }
 
-// @address 0x42d380 ?entity_state_lossy_compare@c_simulation_ctf_engine_globals_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_state_lossy_compare@c_simulation_ctf_engine_globals_definition@@UAA_NPAX0J@Z
 bool c_simulation_ctf_engine_globals_definition::entity_state_lossy_compare(void *, void *, long)
 {
     return true;
 }
 
-// @address 0x427498 ?initial_update_mask@c_simulation_ctf_engine_globals_definition@@UAAKXZ
+// @address 0x43e1e0 ?initial_update_mask@c_simulation_ctf_engine_globals_definition@@UAAKXZ
 unsigned long c_simulation_ctf_engine_globals_definition::initial_update_mask()
 {
     return 127;
@@ -90,7 +90,7 @@ long c_simulation_ctf_engine_globals_definition::update_minimum_required_bits(
 }
 
 
-// @address 0x427560 ?write_update_description_to_string@c_simulation_ctf_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x43e2a8 ?write_update_description_to_string@c_simulation_ctf_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_ctf_engine_globals_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -102,10 +102,10 @@ void c_simulation_ctf_engine_globals_definition::write_update_description_to_str
     csnzprintf(buffer, buffer_size, "ctf update: %s relevance=%5.3f: period=%d", name, relevance, period);
 }
 
-// @address 0x475f8 ??_7c_simulation_ctf_engine_globals_definition@@6B@
-// @address 0x709e88 ??__Eg_simulation_ctf_engine_globals_definition@@YAXXZ
-// @address 0x70c700 ??__Fg_simulation_ctf_engine_globals_definition@@YAXXZ
-// @address 0x7bb424 g_simulation_ctf_engine_globals_definition
+// @address 0x47e00 ??_7c_simulation_ctf_engine_globals_definition@@6B@
+// @address 0x720088 ??__Eg_simulation_ctf_engine_globals_definition@@YAXXZ
+// @address 0x7228b8 ??__Fg_simulation_ctf_engine_globals_definition@@YAXXZ
+// @address 0x7dbe88 g_simulation_ctf_engine_globals_definition
 c_simulation_ctf_engine_globals_definition g_simulation_ctf_engine_globals_definition;
 
 
@@ -114,7 +114,7 @@ c_simulation_ctf_engine_globals_definition g_simulation_ctf_engine_globals_defin
 
 #define SYMBOL_PAD(k) long symbol_pad##k = (long)update_mask * (k + 2);
 
-// @address 0x4275e8 ?entity_update_encode@c_simulation_ctf_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x43e330 ?entity_update_encode@c_simulation_ctf_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_ctf_engine_globals_definition::entity_update_encode(bool initial_update,
     unsigned long update_mask, unsigned long *written_update_mask, long state_data_size,
     void const *state_data, const s_simulation_view_telemetry_data *telemetry,

@@ -91,8 +91,8 @@
 
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x2e53c0 ?get_defending_team_index@c_ctf_engine@@UBA?AW4e_game_team@@XZ
-// @address 0x2e6ad8 ?team_flag_is_at_home@c_ctf_engine@@SA_NW4e_multiplayer_team_designator@@PAJ@Z
+// @address 0x2fad08 ?get_defending_team_index@c_ctf_engine@@UBA?AW4e_game_team@@XZ
+// @address 0x2fc410 ?team_flag_is_at_home@c_ctf_engine@@SA_NW4e_multiplayer_team_designator@@PAJ@Z
 
 #ifndef GAME_ENGINE_CTF_UNIT_H
 #define GAME_ENGINE_CTF_UNIT_H
@@ -142,7 +142,7 @@ extern "C" {
 struct s_game_engine_globals;
 extern "C" {
 }
-// match: 0x2e4f58: direct TLS access retains the shared-state base materialization.
+// match: 0x2fa8a0: direct TLS access retains the shared-state base materialization.
 #define ctf_state ((s_ctf_game_engine_globals *)game_engine_globals)
 extern "C" {
   /* ctf_state */
@@ -279,38 +279,38 @@ static __forceinline T &ctf_array_element(T (&array)[N], long index)
 }
 
 
-// @address 0x8c43bc ctf_variant
+// @address 0x8e6418 ctf_variant
 static const c_game_engine_ctf_variant *ctf_variant;
 
-// @address 0x41020 ??_7c_ctf_engine@@6B@
-// @address 0x79d420 ?internal_ctf_engine@@3Vc_ctf_engine@@A
+// @address 0x41660 ??_7c_ctf_engine@@6B@
+// @address 0x7bd46c ?internal_ctf_engine@@3Vc_ctf_engine@@A
 c_ctf_engine internal_ctf_engine;
 
-// @address 0x42d380 ?get_type@c_ctf_engine@@UBAJXZ
+// @address 0x55a910 ?get_type@c_ctf_engine@@UBAJXZ
 long c_ctf_engine::get_type() const
 {
     return _game_engine_type_ctf;
 }
 
-// @address 0x42d380 ?get_simulation_entity_type@c_ctf_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x55a910 ?get_simulation_entity_type@c_ctf_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_ctf_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_ctf_engine_globals;
 }
 
-// @address 0x42d298 ?leader_event_enabled@c_ctf_engine@@UBA_NXZ
+// @address 0x1c3400 ?leader_event_enabled@c_ctf_engine@@UBA_NXZ
 bool c_ctf_engine::leader_event_enabled() const
 {
     return false;
 }
 
-// @address 0x2e3498 ?get_sudden_death_time@c_ctf_engine@@UBAFXZ
+// @address 0x2f8de0 ?get_sudden_death_time@c_ctf_engine@@UBAFXZ
 short c_ctf_engine::get_sudden_death_time() const
 {
     return ctf_variant->m_option_e;
 }
 
-// @address 0x2e34a8 ?initialize_object_data@c_ctf_engine@@UBAXJ@Z
+// @address 0x2f8df0 ?initialize_object_data@c_ctf_engine@@UBAXJ@Z
 void c_ctf_engine::initialize_object_data(long identifier) const
 {
     ctf_array_element(ctf_globals_get()->timers_f7fc, identifier) = -1;
@@ -322,7 +322,7 @@ void c_ctf_engine::initialize_object_data(long identifier) const
     simulation_action_game_engine_globals_update(1024);
 }
 
-// @address 0x2e3528 ?initialize_for_new_round@c_ctf_engine@@UBA_NXZ
+// @address 0x2f8e70 ?initialize_for_new_round@c_ctf_engine@@UBA_NXZ
 bool c_ctf_engine::initialize_for_new_round() const
 {
     for (long team = 0; team < 9; team++) {
@@ -343,7 +343,7 @@ void c_ctf_engine::dispose_from_old_map() const
 }
 
 
-// @address 0x2e35f8 ?initialize_for_new_map@c_ctf_engine@@UBA_NXZ
+// @address 0x2f8f40 ?initialize_for_new_map@c_ctf_engine@@UBA_NXZ
 bool c_ctf_engine::initialize_for_new_map() const
 {
     game_options *options = &tls_game_globals()->options;
@@ -376,7 +376,7 @@ bool c_ctf_engine::initialize_for_new_map() const
     return true;
 }
 
-// @address 0x2e3758 ?game_starting@c_ctf_engine@@UBAXXZ
+// @address 0x2f90a0 ?game_starting@c_ctf_engine@@UBAXXZ
 void c_ctf_engine::game_starting() const
 {
     if (game_engine_ctf_is_predicted())
@@ -389,8 +389,8 @@ void c_ctf_engine::game_starting() const
     ctf_globals_get()->sudden_death_timer = 0;
 }
 
-// @address 0x24fc40 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
-// @address 0x2e6d50 ?team_near_object@@YA_NJM_N@Z
+// @address 0x261080 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
+// @address 0x2fc688 ?team_near_object@@YA_NJM_N@Z
 static __forceinline void game_engine_ctf_initialize_event(long event_type, long type, s_game_engine_event_data *event_data)
 {
     event_data->type = event_type;
@@ -409,7 +409,7 @@ static __forceinline void game_engine_ctf_set_event_cause_player_and_team(long p
     event_data->cause_player_index = player_index;
     event_data->cause_team_index = ctf_player_get(player_index)->configuration.host.team_index;
 }
-// @address 0x2e3830 ?emit_game_start_event@c_ctf_engine@@UBAXJ@Z
+// @address 0x2f9178 ?emit_game_start_event@c_ctf_engine@@UBAXJ@Z
 void c_ctf_engine::emit_game_start_event(long player_index) const
 {
     s_game_engine_event_data event;
@@ -425,7 +425,7 @@ static __forceinline e_game_team game_engine_ctf_flag_identifier_to_team_index(s
     return (e_game_team)identifier;
 }
 
-// @address 0x2e3888 ?emit_object_returned_event@c_ctf_engine@@UBAXJ_N@Z
+// @address 0x2f91d0 ?emit_object_returned_event@c_ctf_engine@@UBAXJ_N@Z
 void c_ctf_engine::emit_object_returned_event(long identifier, bool returned) const
 {
     s_game_engine_event_data event;
@@ -434,7 +434,7 @@ void c_ctf_engine::emit_object_returned_event(long identifier, bool returned) co
     game_engine_send_event(&event);
 }
 
-// @address 0x2e3900 ?player_activated@c_ctf_engine@@UBAXJ@Z
+// @address 0x2f9248 ?player_activated@c_ctf_engine@@UBAXJ@Z
 void c_ctf_engine::player_activated(long player_index) const
 {
     player_datum *player = ctf_player_get(player_index);
@@ -478,7 +478,7 @@ static __forceinline long game_engine_ctf_inventory_weapon(long unit_index, shor
     return weapon_index;
 }
 
-// @address 0x2e39b0 ?process_player_holding_object@c_ctf_engine@@UBAXJJ@Z
+// @address 0x2f92f8 ?process_player_holding_object@c_ctf_engine@@UBAXJJ@Z
 void c_ctf_engine::process_player_holding_object(long player_index, long identifier) const
 {
     long player_team = 0;
@@ -531,7 +531,7 @@ void c_ctf_engine::process_player_holding_object(long player_index, long identif
 }
 
 
-// @address 0x2e3e78 ?update_flag_emblem@@YAXJ@Z
+// @address 0x2f97c0 ?update_flag_emblem@@YAXJ@Z
 void update_flag_emblem(long weapon_index)
 {
     int leading_player = -1;
@@ -553,7 +553,7 @@ void update_flag_emblem(long weapon_index)
         ctf_state->flag_emblem_player[flag_team] = leading_player;
 }
 
-// @address 0x2e3f48 game_engine_ctf_update_sudden_death_state
+// @address 0x2f9890 game_engine_ctf_update_sudden_death_state
 extern "C" void game_engine_ctf_update_sudden_death_state(long player_index, game_engine_interface_state *state)
 {
     bool sudden_death = (ctf_globals_get()->flags_f7d4 & 2) != 0;
@@ -604,7 +604,7 @@ static __forceinline unsigned long game_engine_ctf_color_to_pixel32(const real_r
     unsigned long blue = (long)(color->blue * 255.0f);
     return ((((0xff00 | red) << 8) | green) << 8) | blue;
 }
-// @address 0x2e3ff0 ?get_hud_interface_state@c_ctf_engine@@UBAXJPAUgame_engine_interface_state@@@Z
+// @address 0x2f9938 ?get_hud_interface_state@c_ctf_engine@@UBAXJPAUgame_engine_interface_state@@@Z
 void c_ctf_engine::get_hud_interface_state(long player_index, game_engine_interface_state *state) const
 {
     long team = ctf_player_get(player_index)->configuration.host.team_index;
@@ -647,9 +647,9 @@ void c_ctf_engine::get_hud_interface_state(long player_index, game_engine_interf
     }
 }
 
-// @address 0x2e42a8 ?update_object@c_ctf_engine@@UBA_NPBUs_multiplayer_weapon_tracker@@@Z
+// @address 0x2f9bf0 ?update_object@c_ctf_engine@@UBA_NPBUs_multiplayer_weapon_tracker@@@Z
 bool c_ctf_engine::update_object(const s_multiplayer_weapon_tracker *tracker) const
-// match: 0x2e42a8: value range assumption guides branch lowering
+// match: 0x2f9bf0: value range assumption guides branch lowering
 { __assume(this != 0);
     long touch_return_ticks = ((short)ctf_variant->m_option_d) * tls_game_time_globals()->ticks_per_second;
     long reset_timeout = ctf_variant->m_option_g;
@@ -708,7 +708,7 @@ bool c_ctf_engine::update_object(const s_multiplayer_weapon_tracker *tracker) co
     return reset;
 }
 
-// @address 0x2e47b8 ?object_get_emblem_player@c_ctf_engine@@UBAJJ@Z
+// @address 0x2fa100 ?object_get_emblem_player@c_ctf_engine@@UBAJJ@Z
 long c_ctf_engine::object_get_emblem_player(long object_index) const
 {
     long result = -1;
@@ -720,7 +720,7 @@ long c_ctf_engine::object_get_emblem_player(long object_index) const
     }
     return result;
 }
-// @address 0x2e4940 ?player_killed_player_get_kill_message@c_ctf_engine@@UBAJJJ_N@Z
+// @address 0x2fa288 ?player_killed_player_get_kill_message@c_ctf_engine@@UBAJJJ_N@Z
 long c_ctf_engine::player_killed_player_get_kill_message(long killer_player_index, long killed_player_index, bool is_betrayal) const
 {
     int result = -1;
@@ -731,7 +731,7 @@ long c_ctf_engine::player_killed_player_get_kill_message(long killer_player_inde
     return result;
 }
 
-// @address 0x2e49a0 ?assemble_spawn_influencers_for_player@c_ctf_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
+// @address 0x2fa2e8 ?assemble_spawn_influencers_for_player@c_ctf_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
 void c_ctf_engine::assemble_spawn_influencers_for_player(long player_index, s_netgame_goal_influencer *influencers,
     long *influencer_count) const
 {
@@ -748,7 +748,7 @@ void c_ctf_engine::assemble_spawn_influencers_for_player(long player_index, s_ne
         }
     }
 }
-// @address 0x2e4a30 ?compare_teams@c_ctf_engine@@UBAJW4e_game_team@@0@Z
+// @address 0x2fa378 ?compare_teams@c_ctf_engine@@UBAJW4e_game_team@@0@Z
 long c_ctf_engine::compare_teams(e_game_team team_a, e_game_team team_b) const
 {
     long result = 0;
@@ -756,7 +756,7 @@ long c_ctf_engine::compare_teams(e_game_team team_a, e_game_team team_b) const
         result = game_results_statistic_get_current(-1, team_b, 16) - game_results_statistic_get_current(-1, team_a, 16);
     return result;
 }
-// @address 0x2e4b00 ?multiplayer_weapon_register@c_ctf_engine@@UBAXJ@Z
+// @address 0x2fa448 ?multiplayer_weapon_register@c_ctf_engine@@UBAXJ@Z
 static __forceinline void game_engine_ctf_flag_update_color(long weapon_index)
 {
     s_ctf_object_datum *weapon = ctf_object_get(weapon_index);
@@ -780,7 +780,7 @@ static __forceinline short ctf_weapon_get_multiplayer_type(long weapon_index)
             *)global_tag_instances[datum_index_to_absolute_index(ctf_object_get(weapon_index)->definition_index)].definition;
     return definition->multiplayer_weapon_type;
 }
-// @address 0x2e4b98 ?multiplayer_weapon_picked_up@c_ctf_engine@@UBAXJJ@Z
+// @address 0x2fa4e0 ?multiplayer_weapon_picked_up@c_ctf_engine@@UBAXJJ@Z
 void c_ctf_engine::multiplayer_weapon_picked_up(long weapon_index, long unit_index) const
 {
     if (!game_engine_ctf_is_predicted() && ctf_weapon_get_multiplayer_type(weapon_index) == 1) {
@@ -817,7 +817,7 @@ void c_ctf_engine::multiplayer_weapon_picked_up(long weapon_index, long unit_ind
         }
     }
 }
-// @address 0x2e4d98 ?multiplayer_weapon_dropped@c_ctf_engine@@UBAXJJ@Z
+// @address 0x2fa6e0 ?multiplayer_weapon_dropped@c_ctf_engine@@UBAXJJ@Z
 void c_ctf_engine::multiplayer_weapon_dropped(long weapon_index, long unit_index) const
 {
     if (!game_engine_ctf_is_predicted() && ctf_weapon_get_multiplayer_type(weapon_index) == 1) {
@@ -843,7 +843,7 @@ void c_ctf_engine::multiplayer_weapon_dropped(long weapon_index, long unit_index
         }
     }
 }
-// @address 0x2e4f10 ?is_team_near_object@c_ctf_engine@@UBA_NJM@Z
+// @address 0x2fa858 ?is_team_near_object@c_ctf_engine@@UBA_NJM@Z
 bool c_ctf_engine::is_team_near_object(long object_index, float distance) const
 {
     bool result = false;
@@ -861,7 +861,7 @@ e_game_team c_ctf_engine::get_defending_team_index() const
         result = (e_game_team)ctf_state->defending_team;
     return result;
 }
-// @address 0x2e5438 ?static_spawn_zone_is_valid_for_player@c_ctf_engine@@UBA_NJPBUs_static_spawn_zone@@@Z
+// @address 0x2fad80 ?static_spawn_zone_is_valid_for_player@c_ctf_engine@@UBA_NJPBUs_static_spawn_zone@@@Z
 bool c_ctf_engine::static_spawn_zone_is_valid_for_player(long player_index, const s_static_spawn_zone *zone) const
 {
     bool result = true;
@@ -887,7 +887,7 @@ static __forceinline long ctf_object_get_ultimate_parent(long object_index)
     }
     return ultimate_parent_index;
 }
-// @address 0x2e5520 ?allow_weapon_pickup@c_ctf_engine@@UBA_NJJ@Z
+// @address 0x2fae68 ?allow_weapon_pickup@c_ctf_engine@@UBA_NJJ@Z
 bool c_ctf_engine::allow_weapon_pickup(long player_index, long object_index) const
 {
     bool result = true;
@@ -903,7 +903,7 @@ bool c_ctf_engine::allow_weapon_pickup(long player_index, long object_index) con
     return result;
 }
 
-// @address 0x2e5600 ?player_is_helping_flag_carrier@@YA_NJ@Z
+// @address 0x2faf48 ?player_is_helping_flag_carrier@@YA_NJ@Z
 bool player_is_helping_flag_carrier(long player_index)
 {
     player_datum *player = ctf_player_get(player_index);
@@ -930,7 +930,7 @@ bool player_is_helping_flag_carrier(long player_index)
     }
     return helping;
 }
-// @address 0x2e5720 game_engine_ctf_team_has_flag_carrier
+// @address 0x2fb068 game_engine_ctf_team_has_flag_carrier
 extern "C" bool game_engine_ctf_team_has_flag_carrier(long team_index)
 {
     bool result = false;
@@ -980,7 +980,7 @@ static __forceinline void ctf_engine_build_goal_nav_point(s_chud_navpoint *navpo
     navpoint->position = *position;
 }
 
-// @address 0x2e57c8 ?submit_nav_points@c_ctf_engine@@UBAXJJ@Z
+// @address 0x2fb110 ?submit_nav_points@c_ctf_engine@@UBAXJJ@Z
 void c_ctf_engine::submit_nav_points(long user_index, long target_player_index) const
 {
     c_game_engine::submit_nav_points(user_index, target_player_index);
@@ -1027,7 +1027,7 @@ void c_ctf_engine::submit_nav_points(long user_index, long target_player_index) 
     }
 }
 
-// @address 0x2e5a48 ?build_player_nav_point@c_ctf_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
+// @address 0x2fb390 ?build_player_nav_point@c_ctf_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
 bool c_ctf_engine::build_player_nav_point(long user_index, long player_index, long target_player_index, bool target,
     s_chud_navpoint *navpoint) const
 {
@@ -1044,7 +1044,7 @@ bool c_ctf_engine::build_player_nav_point(long user_index, long player_index, lo
     return result;
 }
 
-// @address 0x2e5ad0 ?prepare_for_new_state@c_ctf_engine@@UBAXJ@Z
+// @address 0x2fb418 ?prepare_for_new_state@c_ctf_engine@@UBAXJ@Z
 void c_ctf_engine::prepare_for_new_state(long state) const
 {
     if (state == 1) {
@@ -1058,7 +1058,7 @@ void c_ctf_engine::prepare_for_new_state(long state) const
     }
 }
 
-// @address 0x2e5b78 ?test_flag@c_ctf_engine@@UBA_NJ@Z
+// @address 0x2fb4c0 ?test_flag@c_ctf_engine@@UBA_NJ@Z
 bool c_ctf_engine::test_flag(long flag) const
 {
     bool result = false;
@@ -1068,7 +1068,7 @@ bool c_ctf_engine::test_flag(long flag) const
     return result;
 }
 
-// @address 0x2e5b90 ?apply_game_engine_traits_for_player@c_ctf_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x2fb4d8 ?apply_game_engine_traits_for_player@c_ctf_engine@@UBAXJPAVc_player_traits@@@Z
 void c_ctf_engine::apply_game_engine_traits_for_player(long player_index, c_player_traits *traits) const
 {
     if (ctf_player_has_flag(player_index))
@@ -1077,7 +1077,7 @@ void c_ctf_engine::apply_game_engine_traits_for_player(long player_index, c_play
     }
 }
 
-// @address 0x2e5be8 ?validate_team_designator_for_new_map@c_ctf_engine@@UBA_NW4e_multiplayer_team_designator@@@Z
+// @address 0x2fb530 ?validate_team_designator_for_new_map@c_ctf_engine@@UBA_NW4e_multiplayer_team_designator@@@Z
 bool c_ctf_engine::validate_team_designator_for_new_map(e_multiplayer_team_designator team_designator) const
 {
     if (!ctf_globals_get()->goal_areas[team_designator].exist())
@@ -1090,8 +1090,8 @@ bool c_ctf_engine::validate_team_designator_for_new_map(e_multiplayer_team_desig
 
 extern "C" {
 }
-// @address 0x2e5d00 get_flag_spawn_position
-// match: 0x2e5d00: __restrict loads the area point's y and z before storing y to out_position (lwz r8/r10, then stw)
+// @address 0x2fb638 get_flag_spawn_position
+// match: 0x2fb638: __restrict loads the area point's y and z before storing y to out_position (lwz r8/r10, then stw)
 extern "C" unsigned char get_flag_spawn_position(int team, real_point3d *__restrict out_position, c_area **out_point)
 {
     c_area_set<c_area, 3> *areas = &ctf_state->flag_spawn_areas[team];
@@ -1114,7 +1114,7 @@ static __forceinline const c_ctf_engine *ctf_current_game_engine()
         return static_cast<const c_ctf_engine *>(game_engines[ctf_state->game_engine_index]);
     return 0;
 }
-// @address 0x2e5f20 ?create_all_flags@@YAXXZ
+// @address 0x2fb858 ?create_all_flags@@YAXXZ
 void create_all_flags(void)
 {
     for (long flag_index = 0; flag_index < 9; flag_index++) {
@@ -1128,7 +1128,7 @@ static __forceinline bool ctf_flag_should_exist(long flag_index)
     return ctf_current_game_engine()->object_should_exist(flag_index);
 }
 
-// @address 0x2e5fb0 ?ensure_all_flags_exist@@YA_NXZ
+// @address 0x2fb8e8 ?ensure_all_flags_exist@@YA_NXZ
 bool ensure_all_flags_exist(void)
 {
     bool result = true;
@@ -1168,7 +1168,7 @@ bool ensure_all_flags_exist(void)
     return result;
 }
 
-// @address 0x2e61a8 ?flag_reset@@YAXJ_N@Z
+// @address 0x2fbae0 ?flag_reset@@YAXJ_N@Z
 void flag_reset(long flag_object_index, bool returned)
 {
     s_ctf_object_datum *flag = ctf_object_get(flag_object_index);
@@ -1191,7 +1191,7 @@ void flag_reset(long flag_object_index, bool returned)
     }
 }
 
-// @address 0x2e62a8 ?player_score@@YAXJW4e_game_team@@@Z
+// @address 0x2fbbe0 ?player_score@@YAXJW4e_game_team@@@Z
 void player_score(long player_index, e_game_team team)
 {
     if (::game_engine_adjust_player_score(player_index, 1)) {
@@ -1209,7 +1209,7 @@ void player_score(long player_index, e_game_team team)
     game_engine_send_event(&event);
 }
 
-// @address 0x2e6390 ?side_switch_ctf_generate_side_event@@YAXJ@Z
+// @address 0x2fbcc8 ?side_switch_ctf_generate_side_event@@YAXJ@Z
 void side_switch_ctf_generate_side_event(long player_index)
 {
     if (!game_engine_ctf_is_predicted() && side_switch_ctf()) {
@@ -1221,7 +1221,7 @@ void side_switch_ctf_generate_side_event(long player_index)
     }
 }
 
-// @address 0x2e6450 ?side_switch_ctf_switch_sides@@YAXW4e_game_team@@@Z
+// @address 0x2fbd88 ?side_switch_ctf_switch_sides@@YAXW4e_game_team@@@Z
 void side_switch_ctf_switch_sides(e_game_team team)
 {
     if (!game_engine_ctf_is_predicted())
@@ -1235,7 +1235,7 @@ void side_switch_ctf_switch_sides(e_game_team team)
     }
 }
 
-// @address 0x2e64e8 ?promote_to_simulation_authority@c_ctf_engine@@UBAXXZ
+// @address 0x2fbe20 ?promote_to_simulation_authority@c_ctf_engine@@UBAXXZ
 void c_ctf_engine::promote_to_simulation_authority() const
 {
     for (long team = 0; team < 9; team++) {
@@ -1245,7 +1245,7 @@ void c_ctf_engine::promote_to_simulation_authority() const
     verify_state();
 }
 
-// @address 0x2e6580?recover_state_before_promotion@c_ctf_engine@@UBAXXZ
+// @address 0x2fbeb8?recover_state_before_promotion@c_ctf_engine@@UBAXXZ
 void c_ctf_engine::recover_state_before_promotion() const
 {
     if (side_switch_ctf() && ctf_globals_get()->round_count_e10a > 0) {
@@ -1260,7 +1260,7 @@ void c_ctf_engine::recover_state_before_promotion() const
     }
 }
 
-// @address 0x2e6658 ?build_simulation_baseline@c_ctf_engine@@UBAXJPAX@Z
+// @address 0x2fbf90 ?build_simulation_baseline@c_ctf_engine@@UBAXJPAX@Z
 void c_ctf_engine::build_simulation_baseline(long state_data_size, void *state_data) const
 {
     s_ctf_engine_state_data *state = (s_ctf_engine_state_data *)state_data;
@@ -1271,7 +1271,7 @@ void c_ctf_engine::build_simulation_baseline(long state_data_size, void *state_d
     memset(state->touch_return_timers, -1, sizeof(state->touch_return_timers));
     memset(state->flag_emblem_player, -1, sizeof(state->flag_emblem_player));
 }
-// @address 0x2e6748 ?build_simulation_update@c_ctf_engine@@UBAXPAKJPAX@Z
+// @address 0x2fc080 ?build_simulation_update@c_ctf_engine@@UBAXPAKJPAX@Z
 void c_ctf_engine::build_simulation_update(unsigned long *flags, long state_data_size, void *state_data) const
 {
     s_ctf_engine_state_data *state = (s_ctf_engine_state_data *)state_data;
@@ -1317,7 +1317,7 @@ void c_ctf_engine::build_simulation_update(unsigned long *flags, long state_data
     }
     *flags = changed;
 }
-// @address 0x2e6958 ?apply_simulation_update@c_ctf_engine@@UBA_NKJPBX@Z
+// @address 0x2fc290 ?apply_simulation_update@c_ctf_engine@@UBA_NKJPBX@Z
 bool c_ctf_engine::apply_simulation_update(unsigned long update_mask, long state_data_size, const void *state_data) const
 {
     const s_ctf_engine_state_data *state = (const s_ctf_engine_state_data *)state_data;
@@ -1345,7 +1345,7 @@ bool c_ctf_engine::apply_simulation_update(unsigned long update_mask, long state
         ctf_globals_get()->flags_f7d4 = state->helper_flags;
     return success;
 }
-// match: 0x2e6ad8: __restrict issues the `*flag_weapon_index = -1` store ahead of the tracker table lwzx
+// match: 0x2fc410: __restrict issues the `*flag_weapon_index = -1` store ahead of the tracker table lwzx
 bool c_ctf_engine::team_flag_is_at_home(e_multiplayer_team_designator team_designator, long *__restrict flag_weapon_index)
 {
     bool result = false;
@@ -1360,7 +1360,7 @@ bool c_ctf_engine::team_flag_is_at_home(e_multiplayer_team_designator team_desig
     }
     return result;
 }
-// @address 0x2e6b68 ?object_should_exist@c_ctf_engine@@UBA_NJ@Z
+// @address 0x2fc4a0 ?object_should_exist@c_ctf_engine@@UBA_NJ@Z
 bool c_ctf_engine::object_should_exist(long identifier) const
 {
     bool result = false;
@@ -1387,7 +1387,7 @@ static __forceinline void game_engine_ctf_item_get_position_even_if_in_inventory
         *position = item->object.bounding_center;
 }
 
-// @address 0x2e6c68 ?ctf_engine_build_flag_nav_point@@YA_NPAUs_chud_navpoint@@J_N11@Z
+// @address 0x2fc5a0 ?ctf_engine_build_flag_nav_point@@YA_NPAUs_chud_navpoint@@J_N11@Z
 bool ctf_engine_build_flag_nav_point(s_chud_navpoint *navpoint, long object_index, bool carried, bool at_home, bool away)
 {
     navpoint->flags = 193;
@@ -1426,7 +1426,7 @@ bool team_near_object(long object_index, float distance, bool include_all)
     return result;
 }
 
-// @address 0x2e6e48 player_within_distance_of_position
+// @address 0x2fc780 player_within_distance_of_position
 bool player_within_distance_of_position(long player_index, const real_point3d *point, float distance_squared)
 {
     player_datum *player = ctf_player_get(player_index);
@@ -1441,7 +1441,7 @@ bool player_within_distance_of_position(long player_index, const real_point3d *p
     return result;
 }
 
-// @address 0x2e6ee0 ?verify_state@c_ctf_engine@@UBA_NXZ
+// @address 0x2fc818 ?verify_state@c_ctf_engine@@UBA_NXZ
 bool c_ctf_engine::verify_state() const
 {
     bool result = ensure_all_flags_exist();
@@ -1492,7 +1492,7 @@ static __forceinline s_object_header *game_engine_ctf_object_get_header(long obj
     return &((s_object_header *)tls_object_header_data()->data)[datum_index_to_absolute_index(object_index)];
 }
 
-// @address 0x2e7020 player_in_enemy_area
+// @address 0x2fc958 player_in_enemy_area
 extern "C" bool player_in_enemy_area(long player_index, c_area **area)
 {
     bool result = false;
@@ -1509,7 +1509,7 @@ extern "C" bool player_in_enemy_area(long player_index, c_area **area)
     return result;
 }
 
-// @address 0x2e70d0 ?initialize@?$c_area_set@Vc_area@@$02@@QAAXJJW4e_multiplayer_team_designator@@@Z
+// @address 0x2fca08 ?initialize@?$c_area_set@Vc_area@@$02@@QAAXJJW4e_multiplayer_team_designator@@@Z
 template <typename t_area_type, long k_area_count>
 void c_area_set<t_area_type, k_area_count>::initialize(long type_flags, long area_flags, e_multiplayer_team_designator team_designator)
 {
@@ -1533,7 +1533,7 @@ static __forceinline void game_engine_ctf_area_calculate_boundary_geometry(c_are
         calculate_influence_boundary_geometry((int)wide, &area, 0);
 }
 
-// @address 0x2e7208 ?update_areas@?$c_area_set@Vc_area@@$02@@IAAXXZ
+// @address 0x2fcb40 ?update_areas@?$c_area_set@Vc_area@@$02@@IAAXXZ
 template <typename t_area_type, long k_area_count>
 void c_area_set<t_area_type, k_area_count>::update_areas()
 {
@@ -1575,7 +1575,7 @@ void c_area_set<t_area_type, k_area_count>::update_areas()
 template void c_area_set<c_area, 3>::initialize(long, long, e_multiplayer_team_designator);
 template void c_area_set<c_area, 3>::update_areas();
 
-// @address 0x2e45a8 ?update@c_ctf_engine@@UBAXXZ
+// @address 0x2f9ef0 ?update@c_ctf_engine@@UBAXXZ
 void c_ctf_engine::update() const
 {
     if (game_engine_in_round()) {
@@ -1610,7 +1610,7 @@ void c_ctf_engine::update() const
 
 
 
-// @address 0x2e4828 ?player_killed_player@c_ctf_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x2fa170 ?player_killed_player@c_ctf_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 void c_ctf_engine::player_killed_player(long killer_player_index, long object_index, long victim_player_index, bool betrayal,
     c_flags<e_game_engine_kill_flags, long, 24> kill_flags, long damage) const
 {
@@ -1659,7 +1659,7 @@ static __forceinline long ctf_unit_inventory_get_weapon(long unit_index, short i
         weapon_index = ctf_unit_get(unit_index)->weapons[inventory_index];
     return weapon_index;
 }
-// @address 0x2e3d08 ?player_update@c_ctf_engine@@UBAXJ@Z
+// @address 0x2f9650 ?player_update@c_ctf_engine@@UBAXJ@Z
 void c_ctf_engine::player_update(long player_index) const
 {
     c_game_engine::player_update(player_index);
@@ -1681,7 +1681,7 @@ void c_ctf_engine::player_update(long player_index) const
 
 struct s_damage_owner;
 
-// @address 0x2e5db0 ?create_flag@@YAXJ@Z
+// @address 0x2fb6e8 ?create_flag@@YAXJ@Z
 void create_flag(long flag_index)
 {
     ctf_current_game_engine()->initialize_object_data(flag_index);
@@ -1704,10 +1704,10 @@ void create_flag(long flag_index)
             game_engine_multiplayer_weapon_register(flag_object_index, (short)flag_index);
     }
 }
-// match: 0x2e4f58: retain the shared timer view's base address calculation.
+// match: 0x2fa8a0: retain the shared timer view's base address calculation.
 
 static __forceinline s_ctf_shared_globals *get_shared_globals() { return (s_ctf_shared_globals *)ctf_state->goal_areas; }
-// @address 0x2e4f58 ?get_time_left_in_ticks@c_ctf_engine@@UBAJJ_N0@Z
+// @address 0x2fa8a0 ?get_time_left_in_ticks@c_ctf_engine@@UBAJJ_N0@Z
 long c_ctf_engine::get_time_left_in_ticks(long time, bool advance, bool sudden_death) const
 {
     long time_left = time;

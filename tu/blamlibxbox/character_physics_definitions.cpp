@@ -55,8 +55,8 @@ static void unpack_character_pill_block_64(s_tag_block *block)
 }
 #endif
 
-// @address 0x1c00d8 ??0c_transform_shape@@QAA@Vphys_fixup_tag@@JPAVphys_shape@@@Z
-// @address 0x2df710 ?character_physics_definition_fixup@@YAXPAUs_character_physics_definition@@@Z
+// @address 0x1cff68 ??0c_transform_shape@@QAA@Vphys_fixup_tag@@JPAVphys_shape@@@Z
+// @address 0x2f5060 ?character_physics_definition_fixup@@YAXPAUs_character_physics_definition@@@Z
 void character_physics_definition_fixup(s_character_physics_definition *definition)
 {
 #ifdef HALO3_64BIT

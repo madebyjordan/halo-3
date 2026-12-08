@@ -34,14 +34,14 @@ public:
 struct s_behavior_input;
 struct s_behavior_arguments;
 
-// @address 0x569b40 ?behavior_flood_eject_parasite_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x5839d0 ?behavior_flood_eject_parasite_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_flood_eject_parasite_get_desire(long actor_index, const s_behavior_input *input, const s_behavior_arguments *arguments)
 {
     short result = 0;
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
     if (actor->unit_index != -1)
     {
-        // match: 0x569b40: volatile forces the second lwz of unit_index@0x14 for the header lookup; plain read reuses the compared register.
+        // match: 0x5839d0: volatile forces the second lwz of unit_index@0x14 for the header lookup; plain read reuses the compared register.
         volatile actor_datum &volatile_actor = *actor;
         s_object_header *header = object_header_get(volatile_actor.unit_index);
         object_datum *datum = header->datum;
@@ -57,7 +57,7 @@ short behavior_flood_eject_parasite_get_desire(long actor_index, const s_behavio
     return result;
 }
 
-// @address 0x569bb8 ?behavior_flood_eject_parasite_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x583a48 ?behavior_flood_eject_parasite_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_flood_eject_parasite_activate(long actor_index, c_behavior_state *behavior_state)
 {
     c_flood_eject_parasite_data *eject_data = (c_flood_eject_parasite_data *)behavior_state;
@@ -84,7 +84,7 @@ static __forceinline void actor_type_flood_swarm_iterator_new(clump_actor_cursor
     }
 }
 
-// @address 0x569c60 actor_type_flood_handle_eject_parasite
+// @address 0x583af0 actor_type_flood_handle_eject_parasite
 extern "C" void actor_type_flood_handle_eject_parasite(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -128,7 +128,7 @@ extern "C" void actor_type_flood_handle_eject_parasite(long actor_index)
 }
 
 
-// @address 0x569e00 ?behavior_flood_eject_parasite_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x583c90 ?behavior_flood_eject_parasite_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_flood_eject_parasite_next(long actor_index, c_behavior_state *behavior_state, c_behavior_state *)
 {
     c_flood_eject_parasite_data *eject_data = (c_flood_eject_parasite_data *)behavior_state;
@@ -143,7 +143,7 @@ short behavior_flood_eject_parasite_next(long actor_index, c_behavior_state *beh
     return result;
 }
 
-// @address 0x569e60 ?behavior_flood_eject_parasite_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x583cf0 ?behavior_flood_eject_parasite_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_flood_eject_parasite_control(long actor_index, c_behavior_state *behavior_state)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -153,7 +153,7 @@ void behavior_flood_eject_parasite_control(long actor_index, c_behavior_state *b
 }
 
 
-// @address 0x569eb0 ?combatform_berserk_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x583d40 ?combatform_berserk_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short combatform_berserk_control_get_impulse(long actor_index, c_behavior_state *behavior_state)
 {
     actor_datum *actor;
@@ -211,11 +211,11 @@ short combatform_berserk_control_get_impulse(long actor_index, c_behavior_state 
     return -1;
 }
 
-// @address 0x7c54e4 ?combatform_berserk_control_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5f44 ?combatform_berserk_control_impulse@@3VBehavior_impulse@@A
 Behavior_impulse combatform_berserk_control_impulse = Behavior_impulse(148, 0x37f007ff,
     combatform_berserk_control_get_impulse);
 
-// @address 0x7c5498 ?flood_eject_parasite_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5ef8 ?flood_eject_parasite_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior flood_eject_parasite_behavior = Primitive_behavior(149, -1,
     behavior_flood_eject_parasite_get_desire, behavior_flood_eject_parasite_next,
     behavior_flood_eject_parasite_activate, 0, -1, 0, behavior_flood_eject_parasite_control);

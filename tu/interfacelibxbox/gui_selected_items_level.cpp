@@ -9,19 +9,19 @@
 #include "text/unicode.h"
 #include "interface/gui_selected_items_level.h"
 #include "memory/data_types.h"
-// @address 0x491d68 ??0c_gui_simple_selected_item@@QAA@W4e_gui_selected_item_type@@PB_W1W4e_special_item_type@c_gui_selected_item@@W4e_gui_selected_item_location@@JJ@Z
-// @address 0x4f0098 ??0c_gui_level_selected_item@@QAA@PB_W0JW4e_map_id@@EJ@Z
-// @address 0x4f0270 ??4c_gui_level_selected_item@@QAAAAV0@ABV0@@Z
-// @address 0x4f0310 ?get_text_value@c_gui_level_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4f0308 ?get_current_item_count_internal@c_gui_level_category_datasource@@MAAJXZ
-// @address 0x4f03a8 ?get_integer_value@c_gui_level_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f03f0 ??0c_gui_level_subitem_selectable_item_datasource@@QAA@XZ
-// @address 0x4f0758 ?get_current_item_count_internal@c_gui_level_subitem_selectable_item_datasource@@MAAJXZ
-// @address 0x4f0768 ?get_integer_value@c_gui_level_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f07c0 ?get_text_value@c_gui_level_subitem_selectable_item_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4f0858 ?get_string_id_value@c_gui_level_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f0880 ?get_gui_selected_item@c_gui_level_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
-// @address 0x4f08b8 level_selected_item_sort_proc
+// @address 0x4a8fe0 ??0c_gui_simple_selected_item@@QAA@W4e_gui_selected_item_type@@PB_W1W4e_special_item_type@c_gui_selected_item@@W4e_gui_selected_item_location@@JJ@Z
+// @address 0x509ea0 ??0c_gui_level_selected_item@@QAA@PB_W0JW4e_map_id@@EJ@Z
+// @address 0x50a078 ??4c_gui_level_selected_item@@QAAAAV0@ABV0@@Z
+// @address 0x50a168 ?get_text_value@c_gui_level_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x50a110 ?get_current_item_count_internal@c_gui_level_category_datasource@@MAAJXZ
+// @address 0x50a200 ?get_integer_value@c_gui_level_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x50a248 ??0c_gui_level_subitem_selectable_item_datasource@@QAA@XZ
+// @address 0x50a5b0 ?get_current_item_count_internal@c_gui_level_subitem_selectable_item_datasource@@MAAJXZ
+// @address 0x50a5f8 ?get_integer_value@c_gui_level_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x50a650 ?get_text_value@c_gui_level_subitem_selectable_item_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x50a6e8 ?get_string_id_value@c_gui_level_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x50a710 ?get_gui_selected_item@c_gui_level_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
+// @address 0x50a748 level_selected_item_sort_proc
 
 
 #include "interface/gui_simple_selected_item.h"
@@ -242,7 +242,7 @@ int __cdecl level_selected_item_sort_proc(const void *element_a, const void *ele
     return result;
 }
 
-// @address 0x4f0968 gui_selected_items_level_compare_entries
+// @address 0x50a7f8 gui_selected_items_level_compare_entries
 extern "C" int __cdecl gui_selected_items_level_compare_entries(const void *element_a, const void *element_b)
 {
     const s_gui_level_list_entry *a = (const s_gui_level_list_entry *)element_a;
@@ -260,7 +260,7 @@ extern "C" int __cdecl gui_selected_items_level_compare_entries(const void *elem
     return result;
 }
 
-// @address 0x4f0100 ?initialize@c_gui_level_category_datasource@@UAA_NJ@Z
+// @address 0x509f08 ?initialize@c_gui_level_category_datasource@@UAA_NJ@Z
 bool c_gui_level_category_datasource::initialize(long name)
 {
     const wchar_t *empty = L" ";
@@ -278,10 +278,10 @@ bool c_gui_level_category_datasource::initialize(long name)
 }
 
 
-// @address 0x1e5208 levels_get_campaign_map_ids
-// @address 0x1e7238 levels_try_and_get_datum
-// @address 0x1bfa40 text_group_get_string
-// @address 0x8d430 qsort
+// @address 0x1f5180 levels_get_campaign_map_ids
+// @address 0x1f7700 levels_try_and_get_datum
+// @address 0x1cf8c8 text_group_get_string
+// @address 0x9d3b8 qsort
 static __forceinline bool gui_selected_items_level_is_campaign_level(unsigned short flags)
 {
     return ((flags >> 2) & 1) != 0;
@@ -307,7 +307,7 @@ static __forceinline bool gui_selected_items_level_global_string_get(long string
         result = text_group_get_string(globals->global_strings.index, string_id, string);
     return result;
 }
-// @address 0x4f0498 ?initialize_levels@c_gui_level_subitem_selectable_item_datasource@@UAA_NJJJ@Z
+// @address 0x50a2f0 ?initialize_levels@c_gui_level_subitem_selectable_item_datasource@@UAA_NJJJ@Z
 bool c_gui_level_subitem_selectable_item_datasource::initialize_levels(long controller, long name, long campaign)
 {
     m_name = name;
@@ -362,7 +362,7 @@ bool c_gui_level_subitem_selectable_item_datasource::initialize_levels(long cont
     return true;
 }
 
-// @address 0x4f4038 ?get_column_names@c_gui_level_category_datasource@@UAAXQAJPAJ@Z
+// @address 0x50a118 ?get_column_names@c_gui_level_category_datasource@@UAAXQAJPAJ@Z
 void c_gui_level_category_datasource::get_column_names(long *const column_names, long *count)
 {
     *count = 0;

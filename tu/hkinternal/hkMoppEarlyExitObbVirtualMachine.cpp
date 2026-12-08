@@ -6,7 +6,7 @@
 #include "phys/phys_solver_check.h"
 
 extern "C" {
-// @address 0x7ceb7f g_phys_bvh_early_exit_obb_enabled
+// @address 0x7efbff g_phys_bvh_early_exit_obb_enabled
 char g_phys_bvh_early_exit_obb_enabled;
 }
 
@@ -35,7 +35,7 @@ static __forceinline phys_simd_scalar phys_bvh_early_exit_obb_vm_length3(const p
     return res;
 }
 
-// @address 0x6a5600 ?query_obb_on_tree@phys_bvh_early_exit_obb_vm@@IAAXPBUphys_bvh_early_exit_obb_vm_query@@PBE@Z
+// @address 0x6bb920 ?query_obb_on_tree@phys_bvh_early_exit_obb_vm@@IAAXPBUphys_bvh_early_exit_obb_vm_query@@PBE@Z
 void phys_bvh_early_exit_obb_vm::query_obb_on_tree(const phys_bvh_early_exit_obb_vm_query *query, const unsigned char *PC)
 {
     phys_bvh_early_exit_obb_vm_query scaled_query;
@@ -434,7 +434,7 @@ copy_properties:
     }
 }
 
-// @address 0x6a5f18 ?generate_query_from_node@phys_bvh_early_exit_obb_vm@@IAAXABVphys_vec4@@ABVphys_transform@@ABMAAUphys_bvh_early_exit_obb_vm_query@@@Z
+// @address 0x6bc238 ?generate_query_from_node@phys_bvh_early_exit_obb_vm@@IAAXABVphys_vec4@@ABVphys_transform@@ABMAAUphys_bvh_early_exit_obb_vm_query@@@Z
 void phys_bvh_early_exit_obb_vm::generate_query_from_node(
     const phys_vec4 &extent, const phys_transform &bounding_to_world, const float &radius, phys_bvh_early_exit_obb_vm_query &query)
 {
@@ -502,7 +502,7 @@ void phys_bvh_early_exit_obb_vm::generate_query_from_node(
     }
 }
 
-// @address 0x6a6238 ?query_obb@phys_bvh_early_exit_obb_vm@@QAA?AVphys_bool@@PBVphys_bvh_bytecode@@ABVphys_transform@@ABVphys_vec4@@ABM@Z
+// @address 0x6bc558 ?query_obb@phys_bvh_early_exit_obb_vm@@QAA?AVphys_bool@@PBVphys_bvh_bytecode@@ABVphys_transform@@ABVphys_vec4@@ABM@Z
 phys_bool phys_bvh_early_exit_obb_vm::query_obb(const phys_bvh_bytecode *code, const phys_transform &bounding_to_world,
     const phys_vec4 &extent, const float &radius)
 {

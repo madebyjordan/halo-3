@@ -1,12 +1,12 @@
 // hkconstraintsolver/hkSolver.obj: from the records 0x66ce30 0x66ce38 0x66ce40 0x66ced0 0x66d270 0x66da48 0x66db30 0x66e040 0x66e730 0x670858 0x672fd0
 // @compiler xdk4314
 // @flags /TP /O2 /Oc /QVMXReserve
-// @address 0x66ce30 phys_solve_upload
-// @address 0x66ce38 ?phys_debug_print_accums@@YAXHABUphys_solver_info@@PAVphys_vel_accum@@1@Z
-// @address 0x66ced0 phys_solver_stiff_spring_chain
-// @address 0x66d270 phys_solver_ball_socket_chain
-// @address 0x66e040 phys_solver_powered_chain
-// @address 0x66e730 phys_solve_step_jacobians
+// @address 0x683150 phys_solve_upload
+// @address 0x683158 ?phys_debug_print_accums@@YAXHABUphys_solver_info@@PAVphys_vel_accum@@1@Z
+// @address 0x6831f0 phys_solver_stiff_spring_chain
+// @address 0x683590 phys_solver_ball_socket_chain
+// @address 0x684360 phys_solver_powered_chain
+// @address 0x684a50 phys_solve_step_jacobians
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 #include "phys/phys_base_types.h"
 
@@ -57,7 +57,7 @@ static __forceinline const phys_vec4& solver_max_vel_get()
 }
 
 
-// @address 0x66ce40 ?update_sum_velocities@@YAXABUphys_solver_info@@ABVphys_vec4@@_N1PAVphys_vel_accum@@@Z
+// @address 0x683160 ?update_sum_velocities@@YAXABUphys_solver_info@@ABVphys_vec4@@_N1PAVphys_vel_accum@@@Z
 void update_sum_velocities(const phys_solver_info& info, const phys_vec4& vel_field, bool is_last_step,
     const phys_vec4& factor, phys_vel_accum*vel_accum)
 {
@@ -162,7 +162,7 @@ namespace phys_solver
 
         phys_vec4 one; one.set_all3(info.m_one_const);
 
-        // match: 0x66da48: establish callee global symbol IDs (positiveMask, identity, invMask, maxVel) for loop preheader hoisting
+        // match: 0x683d68: establish callee global symbol IDs (positiveMask, identity, invMask, maxVel) for loop preheader hoisting
         touch_xform_identity();
         touch_inv_mask_table();
 
@@ -235,7 +235,7 @@ namespace phys_solver
     }
 }
 
-// @address 0x66da48 phys_solve_apply_gravity_steps
+// @address 0x683d68 phys_solve_apply_gravity_steps
 extern "C" int phys_solve_apply_gravity_steps(const phys_solver_info& info,
     phys_vel_accum* accum_array, phys_vel_accum* accums_end)
 {
@@ -245,7 +245,7 @@ extern "C" int phys_solve_apply_gravity_steps(const phys_solver_info& info,
     return 1;
 }
 
-// @address 0x66db30 phys_solve_integrate_vel_steps
+// @address 0x683e50 phys_solve_integrate_vel_steps
 extern "C" int phys_solve_integrate_vel_steps(const phys_solver_info& info, int cur_solver_step,
     phys_vel_accum* accum_array, phys_vel_accum* accums_end, phys_bool& out_solve_finished)
 {
@@ -351,7 +351,7 @@ namespace phys_solver
 
 
 
-// @address 0x66ced0
+// @address 0x6831f0
 extern "C" void phys_solver_stiff_spring_chain(const phys_solver_info& info, const void* step_temp,
     phys_vel_accum* accum_array, phys_stiff_spring_chain_schema* jacobian_schema, phys_solver_elem_temp* temp)
 {
@@ -377,9 +377,9 @@ extern "C" void phys_solver_stiff_spring_chain(const phys_solver_info& info, con
     for (int i = solver_constraint_count - 1; i >= 0; i--)
     {
         impulse = schema_temp_buf[i] - matrix[i].m_upper * impulse;
-        // match: 0x66ced0: pointer __restrict qualifier prevents alias reload
+        // match: 0x6831f0: pointer __restrict qualifier prevents alias reload
         phys_vel_accum* __restrict accum_a = &accum_offsets[i].get_accumulator(accum_array);
-        // match: 0x66ced0: pointer __restrict qualifier prevents alias reload
+        // match: 0x6831f0: pointer __restrict qualifier prevents alias reload
         phys_vel_accum* __restrict accum_b = &accum_offsets[i + 1].get_accumulator(accum_array);
         phys_solver::load_vel_accums(*accum_a, *accum_b);
         phys_solver::apply_impulse(phys_simd_scalar(impulse), jacobian_list[i], *accum_a, *accum_b, temp[i]);
@@ -387,7 +387,7 @@ extern "C" void phys_solver_stiff_spring_chain(const phys_solver_info& info, con
     }
 }
 
-// @address 0x66d270
+// @address 0x683590
 extern "C" void phys_solver_ball_socket_chain(const phys_solver_info& info, const void* step_temp,
     phys_vel_accum* accum_array, phys_schema* schema_in, phys_solver_elem_temp* temp)
 {
@@ -402,9 +402,9 @@ extern "C" void phys_solver_ball_socket_chain(const phys_solver_info& info, cons
 
     for (int i = 0; i < solver_constraint_count; lin_ang_jac += 3, i++)
     {
-        // match: 0x66d270: pointer __restrict qualifier prevents alias reload
+        // match: 0x683590: pointer __restrict qualifier prevents alias reload
         phys_vel_accum* __restrict accum_a = &accum_offsets[i].get_accumulator(accum_base);
-        // match: 0x66d270: pointer __restrict qualifier prevents alias reload
+        // match: 0x683590: pointer __restrict qualifier prevents alias reload
         phys_vel_accum* __restrict accum_b = &accum_offsets[i + 1].get_accumulator(accum_base);
         phys_solver::load_vel_accums(*accum_a, *accum_b);
         phys_vec4 dv;
@@ -427,9 +427,9 @@ extern "C" void phys_solver_ball_socket_chain(const phys_solver_info& info, cons
     lin_ang_jac = phys_ball_socket_chain_schema::get_jacobians(schema_in);
     for (int i = solver_constraint_count - 1; i >= 0; i--)
     {
-        // match: 0x66d270: pointer __restrict qualifier prevents alias reload
+        // match: 0x683590: pointer __restrict qualifier prevents alias reload
         phys_vel_accum* __restrict accum_a = &accum_offsets[i].get_accumulator(accum_array);
-        // match: 0x66d270: pointer __restrict qualifier prevents alias reload
+        // match: 0x683590: pointer __restrict qualifier prevents alias reload
         phys_vel_accum* __restrict accum_b = &accum_offsets[i + 1].get_accumulator(accum_array);
         int j = i * 3;
         phys_vec4 tmp;
@@ -465,7 +465,7 @@ namespace phys_solver
 }
 
 
-// @address 0x66e040
+// @address 0x684360
 extern "C" void phys_solver_powered_chain(const phys_solver_info& solver_info, const solver_step_temp& step_temp,
     phys_vel_accum* accum_array, phys_powered_chain_schema* jacobian_schema, phys_solver_elem_temp* elem_temp)
 {
@@ -564,9 +564,9 @@ extern "C" void phys_solver_powered_chain(const phys_solver_info& solver_info, c
         phys_vec8 chain_scratch2;
         chain_scratch2.set_mul_mat6(info.m_chain_triples[i].m_upper, tmp);
         tmp.set_sub8(velocities[i], chain_scratch2);
-        // match: 0x66e040: pointer __restrict qualifier prevents alias reload
+        // match: 0x684360: pointer __restrict qualifier prevents alias reload
         phys_vel_accum* __restrict mA = &info.m_vel_accum_offsets[i].get_accumulator(accum_array);
-        // match: 0x66e040: pointer __restrict qualifier prevents alias reload
+        // match: 0x684360: pointer __restrict qualifier prevents alias reload
         phys_vel_accum* __restrict mB = &info.m_vel_accum_offsets[i + 1].get_accumulator(accum_array);
         phys_solver::load_vel_accums(*mA, *mB);
         phys_solver::apply_impulse(tmp.m_lin_block.get_simd_at(0), info.m_lin_ang_jacs[row3_idx + 0], *mA, *mB, elem_temp[row6_idx + 0]);
@@ -1366,11 +1366,11 @@ namespace phys_solver
     }
 }
 
-// @address 0x66e730
+// @address 0x684a50
 extern "C" void phys_solve_step_jacobians(const phys_solver_info& info, const phys_schema* schema_list,
     phys_vel_accum* accum_array, phys_solver_elem_temp* temp)
 {
-    // match: 0x66e730: this register read keeps f12 first in the 3D friction multiply at 0x66f080.
+    // match: 0x684a50: this register read keeps f12 first in the 3D friction multiply at 0x66f080.
     __VMXGetReg(94);
     phys_solver::load_fixed_regs();
     solver_step_temp t;
@@ -1383,13 +1383,13 @@ extern "C" void phys_solve_step_jacobians(const phys_solver_info& info, const ph
 phys_bool PHYS_FLYINGCOLORS_SOLVER;
 
 extern "C" {
-// @address 0x7ceb74 g_phys_solver_check_count
+// @address 0x7efbf4 g_phys_solver_check_count
 int g_phys_solver_check_count;
 }
 
 namespace phys_solver
 {
-    // match: 0x670858: the trailing arguments keep f13 first in both coupled multiplies of the second contact pair.
+    // match: 0x686b78: the trailing arguments keep f13 first in both coupled multiplies of the second contact pair.
     static __forceinline void solve_constraints(const phys_solver_info& info, const phys_schema* schema_list,
         phys_vel_accum* accum_array, phys_solver_elem_temp* temp, int, int)
     {
@@ -1425,7 +1425,7 @@ namespace phys_solver
     }
 }
 
-// @address 0x670858 phys_solve_constraints
+// @address 0x686b78 phys_solve_constraints
 extern "C" int phys_solve_constraints(const phys_solver_info& info, const phys_schema* schema_list,
     phys_vel_accum* accum_array, phys_solver_elem_temp* temp)
 {
@@ -1439,7 +1439,7 @@ extern "C" int phys_solve_constraints(const phys_solver_info& info, const phys_s
     return 1;
 }
 
-// @address 0x672fd0 phys_solve_constraints_steps
+// @address 0x6892f0 phys_solve_constraints_steps
 extern "C" int phys_solve_constraints_steps(const phys_solver_info& info, int cur_solver_step, int cur_micro_step,
     const phys_schema* schema_list, phys_vel_accum* accum_array, phys_solver_elem_temp* temp)
 {

@@ -1,6 +1,6 @@
 // blamlibxbox/havok_halo_external.obj: from the records 0x25e550
 // @flags /TP /O2
-// @address 0x25e550 ?halo_managed_memory_address@@YA_NPBVphys_ref_object@@@Z
+// @address 0x26fa08 ?halo_managed_memory_address@@YA_NPBVphys_ref_object@@@Z
 #include "physics/havok_halo_external.h"
 #include "cache/cache_file_globals.h"
 #include "cseries/pointer_utilities.h"

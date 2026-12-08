@@ -1,7 +1,7 @@
 #ifndef GAME_CAMPAIGN_METAGAME_PLAYER_TYPES_H
 #define GAME_CAMPAIGN_METAGAME_PLAYER_TYPES_H
 #include <stddef.h>
-// match: 0x2195d8: byte alignment preserves the identifier-table memcpy codegen.
+// match: 0x22a0c8: byte alignment preserves the identifier-table memcpy codegen.
 #pragma pack(push, 1)
 struct s_campaign_metagame_player_slot
 {

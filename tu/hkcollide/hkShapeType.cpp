@@ -1,8 +1,8 @@
 // hkcollide/hkShapeType.obj: from the records 0x627868 0x6279a0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x627868 ?phys_register_alt_shape_types@@YAXPAVphys_dispatcher@@@Z
-// @address 0x6279a0 ?phys_get_shape_type_name@@YAPBDW4phys_shape_type@@@Z
+// @address 0x63db48 ?phys_register_alt_shape_types@@YAXPAVphys_dispatcher@@@Z
+// @address 0x63dc80 ?phys_get_shape_type_name@@YAPBDW4phys_shape_type@@@Z
 
 #include "phys/phys_collide.h"
 #include "phys/phys_shape_type.h"

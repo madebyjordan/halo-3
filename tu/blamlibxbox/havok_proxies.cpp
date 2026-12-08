@@ -1,6 +1,6 @@
 // blamlibxbox/havok_proxies.obj: from the records 0x102c08 0x1031c0 0x1032b8 0x1075a0 0x242070 0x2420b8 0x2420c8 0x2420e0 0x242238 0x2422e0 0x242650 0x242710 0x2427c8 0x242868 0x2428b8 0x242920 0x242938 0x242970 0x242978 0x2429d8 0x242a28
 // @flags /TP /O2 /Oc
-// @address 0x2428b8 ?get_rotation_axis@phys_quat@@QBAXAAVphys_vec4@@@Z
+// @address 0x253468 ?get_rotation_axis@phys_quat@@QBAXAAVphys_vec4@@@Z
 #include "math/matrix_math.h"
 #include "memory/data.h"
 #include "objects/object_iterator.h"
@@ -32,7 +32,7 @@ struct s_data_array;
 class c_allocation_base;
 
 #include "physics/havok_proxies_globals.h"
-// @address 0x11df7a0 g_havok_proxy_data
+// @address 0x1201fa0 g_havok_proxy_data
 __declspec(thread) s_data_array *g_havok_proxy_data;
 
 #include "cache/restricted_memory_registration.h"
@@ -55,11 +55,11 @@ struct s_data_array;
 namespace {
 }
 
-// @address 0x783210 g_havok_proxy_data_allocator
+// @address 0x7a3250 g_havok_proxy_data_allocator
 t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_havok_proxy_data_allocator> g_havok_proxy_data_allocator;
 
-// @address 0x8c29cf ?g_havok_proxy_rigid_bodies_active@@3_NA
+// @address 0x8e4a27 ?g_havok_proxy_rigid_bodies_active@@3_NA
 bool g_havok_proxy_rigid_bodies_active;
 
 // @address 0x14d90 ?phys_simd_vec_minus_half@@3U__vector4@@B
@@ -67,25 +67,25 @@ bool g_havok_proxy_rigid_bodies_active;
 const __vector4 phys_simd_vec_minus_half = { -0.5f, -0.5f, -0.5f, -0.5f };
 // @rdata-end
 
-// @address 0x242070 ?havok_proxies_initialize@@YAXXZ
+// @address 0x252c20 ?havok_proxies_initialize@@YAXXZ
 void havok_proxies_initialize(void)
 {
     g_havok_proxy_data = data_new("havok proxies", 16, sizeof(s_havok_proxy_datum), 0, (c_allocation_base *)&g_havok_proxy_data_allocator);
 }
 
-// @address 0x2420b8 ?havok_proxies_dispose@@YAXXZ
+// @address 0x252c68 ?havok_proxies_dispose@@YAXXZ
 void havok_proxies_dispose(void)
 {
     data_dispose(g_havok_proxy_data);
 }
 
-// @address 0x2420c8 ?havok_proxies_initialize_for_new_map@@YAXXZ
+// @address 0x252c78 ?havok_proxies_initialize_for_new_map@@YAXXZ
 void havok_proxies_initialize_for_new_map(void)
 {
     data_make_valid(g_havok_proxy_data);
 }
 
-// @address 0x1031c0 ?havok_proxies_dispose_from_old_map@@YAXXZ
+// @address 0x113088 ?havok_proxies_dispose_from_old_map@@YAXXZ
 void havok_proxies_dispose_from_old_map(void)
 {
     g_havok_proxy_data->valid = false;
@@ -95,7 +95,7 @@ void havok_proxies_dispose_from_old_map(void)
 
 
 
-// @address 0x2420e0 ?havok_proxy_aquire_internal@@YA_NJ_N@Z
+// @address 0x252c90 ?havok_proxy_aquire_internal@@YA_NJ_N@Z
 bool havok_proxy_aquire_internal(long object_index, bool create_record)
 {
     object_datum *object = (object_datum *)object_get_and_verify_type(object_index, -1);
@@ -131,7 +131,7 @@ bool havok_proxy_aquire_internal(long object_index, bool create_record)
     return result;
 }
 
-// @address 0x242238 ?havok_proxy_release_internal@@YAXJ_N@Z
+// @address 0x252de8 ?havok_proxy_release_internal@@YAXJ_N@Z
 void havok_proxy_release_internal(long object_index, bool delete_record)
 {
     long havok_proxy_index = object_get_havok_proxy_index(object_index);
@@ -151,7 +151,7 @@ void havok_proxy_release_internal(long object_index, bool delete_record)
     }
 }
 
-// @address 0x242650 ?is_player_controlled_object@@YA_NJ@Z
+// @address 0x253200 ?is_player_controlled_object@@YA_NJ@Z
 bool is_player_controlled_object(long object_index)
 {
     bool result = false;
@@ -179,7 +179,7 @@ bool is_player_controlled_object(long object_index)
 }
 
 
-// @address 0x242710 ?object_get_havok_proxy_index@@YAJJ@Z
+// @address 0x2532c0 ?object_get_havok_proxy_index@@YAJJ@Z
 long object_get_havok_proxy_index(long object_index)
 {
     object_datum *object = (object_datum *)object_get_and_verify_type(object_index, -1);
@@ -209,7 +209,7 @@ template<> void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>
 }
 
 
-// @address 0x1032b8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_havok_proxy_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x113180 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_havok_proxy_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_havok_proxy_data_allocator>::deallocate(void *allocation)
 {
@@ -217,8 +217,8 @@ template<> void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(
     restricted_region_free_member(1, m_member_index);
 }
 
-// @address 0x242868 ?set_angular_velocity@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// match: 0x242868: plain inline preserves the summary consumed by havok_component's velocity setter.
+// @address 0x253418 ?set_angular_velocity@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// match: 0x253418: plain inline preserves the summary consumed by havok_component's velocity setter.
 #if defined(_XBOX) && !defined(__clang__)
 inline void phys_rigid_body::set_angular_velocity(const phys_vec4 &body_new_lin_vel)
 #else
@@ -229,7 +229,7 @@ void phys_rigid_body::set_angular_velocity(const phys_vec4 &body_new_lin_vel)
     get_rigid_motion()->set_angular_velocity(body_new_lin_vel);
 }
 
-// @address 0x242938 ?get_rotation_angle@phys_quat@@QBAMXZ
+// @address 0x2534e8 ?get_rotation_angle@phys_quat@@QBAMXZ
 float phys_quat::get_rotation_angle() const
 {
     return phys_math::acos(phys_math::fabs(m_quat_vec(3))) * 2.0f;
@@ -237,9 +237,9 @@ float phys_quat::get_rotation_angle() const
 
 namespace phys_math {
 
-// @address 0x242970 ?fabs@phys_math@@YAMM@Z
-// @address 0x242920 ?inv_sqrt@phys_math@@YAMM@Z
-// @address 0x242978 ?acos@phys_math@@YAMM@Z
+// @address 0x253520 ?fabs@phys_math@@YAMM@Z
+// @address 0x2534d0 ?inv_sqrt@phys_math@@YAMM@Z
+// @address 0x253528 ?acos@phys_math@@YAMM@Z
 float acos(float value)
 {
     if (!(phys_math::fabs(value) < 1.0f)) {
@@ -251,9 +251,9 @@ float acos(float value)
 }
 
 }
-// @address 0x242a28 ??Bphys_simd_scalar@@QBAMXZ
-// @address 0x2429d8 ?set_linear_velocity@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// match: 0x2429d8: plain inline preserves the summary consumed by havok_component's velocity setter.
+// @address 0x2535d8 ??Bphys_simd_scalar@@QBAMXZ
+// @address 0x253588 ?set_linear_velocity@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// match: 0x253588: plain inline preserves the summary consumed by havok_component's velocity setter.
 #if defined(_XBOX) && !defined(__clang__)
 inline void phys_rigid_body::set_linear_velocity(const phys_vec4 &body_new_lin_vel)
 #else
@@ -269,7 +269,7 @@ float havok_proxies_simd_real_to_float(const phys_simd_scalar &value)
     return value;
 }
 
-// match: 0x1075a0: preload each column before its three stores, preserving the column copy boundary.
+// match: 0x117468: preload each column before its three stores, preserving the column copy boundary.
 static __forceinline void havok_proxies_rotation_from_columns(real_matrix3x3 *matrix, const phys_vec4 *columns)
 {
     const float *c0 = (const float *)&columns[0];
@@ -288,7 +288,7 @@ static __forceinline void havok_proxies_matrix_from_transform(real_matrix4x3 *ma
     set_real_point3d(&matrix->position, position[0], position[1], position[2]);
 }
 
-// @address 0x1075a0 ?havok_proxies_move@@YAXXZ
+// @address 0x117468 ?havok_proxies_move@@YAXXZ
 void havok_proxies_move() {
  c_data_iterator<s_havok_proxy_datum> iterator;
  iterator.begin(g_havok_proxy_data);
@@ -300,9 +300,9 @@ void havok_proxies_move() {
 
 
 
-// @rdata 0x82024f00
+// @rdata 0x82024f60
 static const float havok_proxies_maximum_angular_speed = 3.1415927f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const s_havok_proxies_tolerances havok_proxies_tolerances = { 0.0001f };
 static __forceinline float havok_proxies_get_angle_epsilon() { return havok_proxies_tolerances.angle; }
 
@@ -345,7 +345,7 @@ static __forceinline void havok_proxies_normalize_quaternion(phys_quat &rotation
         havok_proxies_inverse_length(__vmsum4fp(rotation.m_quat_vec.m_simd_quad, rotation.m_quat_vec.m_simd_quad)));
 }
 
-// @address 0x2422e0 ?havok_proxies_apply_hard_key_frame@@YAXABVphys_vec4@@ABVphys_quat@@M0PAVphys_rigid_body@@@Z
+// @address 0x252e90 ?havok_proxies_apply_hard_key_frame@@YAXABVphys_vec4@@ABVphys_quat@@M0PAVphys_rigid_body@@@Z
 void havok_proxies_apply_hard_key_frame(const phys_vec4 &next_position, const phys_quat &next_orientation,
     float inverse_delta_time, const phys_vec4 &velocity_limits, phys_rigid_body *rigid_body)
 {
@@ -396,9 +396,9 @@ void havok_proxies_apply_hard_key_frame(const phys_vec4 &next_position, const ph
     rigid_body->set_angular_velocity(angular_velocity);
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float havok_proxies_normalize_one = 1.0f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float havok_proxies_normalize_epsilon = 0.0001f;
 
 static __forceinline void havok_proxies_vector_from_real(phys_vec4 *vector, const real_vector3d *value)
@@ -459,7 +459,7 @@ static __forceinline float havok_proxies_normalize3d(real_vector3d *vector)
     return length;
 }
 
-// @address 0x102c08 ?havok_proxies_update@@YAXXZ
+// @address 0x112ad0 ?havok_proxies_update@@YAXXZ
 void havok_proxies_update()
 {
     {

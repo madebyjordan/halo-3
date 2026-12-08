@@ -4,29 +4,29 @@
 #include "memory/bitstream.h"
 #include "game/game_types.h"
 #include "game/player_traits.h"
-// @address 0x269fa8 ?validate@c_game_engine_king_variant@@UAAXXZ
-// @address 0x26a000 ?set@c_game_engine_king_variant@@QAAXPBV1@@Z
-// @address 0x26a158 ?set@c_game_engine_king_variant@@QAAXPBUs_game_engine_king_variant_definition@@@Z
-// @address 0x26a7c8 ?validate@c_game_engine_territories_variant@@UAAXXZ
-// @address 0x26aae8 ?encode@c_game_engine_territories_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x1c1258 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
-// @address 0x1c1258 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
-// @address 0x1c25a0 ?get_game_engine_name_string_id@c_game_engine_territories_variant@@MBAJXZ
-// @address 0x1c25a8 ?get_game_engine_default_description_string_id@c_game_engine_territories_variant@@MBAJXZ
-// @address 0x1c25b0 ?can_be_cast_to@c_game_engine_territories_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
-// @address 0x264d40 ?initialize@c_game_engine_base_variant@@UAAXXZ
-// @address 0x264dc8 ?validate@c_game_engine_base_variant@@UAAXXZ
-// @address 0x264e28 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x265048 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x2655e0 ?can_be_cast_to@c_game_engine_base_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
-// @address 0x26a658 ?initialize@c_game_engine_territories_variant@@UAAXXZ
-// @address 0x26ab88 ?decode@c_game_engine_territories_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x42d298 ?get_score_to_win_round@c_game_engine_base_variant@@UBAJXZ
-// @address 0x42d380 ?can_add_to_recent_list@c_game_engine_base_variant@@UBA_NXZ
-// @address 0x5bec98 ?custom_team_score_stats@c_game_engine_base_variant@@UBAXJJJ@Z
-// @address 0x26a820 ?set@c_game_engine_territories_variant@@QAAXPBV1@@Z
-// @address 0x3ca1c ??_7c_game_engine_king_variant@@6B@
+// @address 0x27b3c0 ?validate@c_game_engine_king_variant@@UAAXXZ
+// @address 0x27b418 ?set@c_game_engine_king_variant@@QAAXPBV1@@Z
+// @address 0x27b570 ?set@c_game_engine_king_variant@@QAAXPBUs_game_engine_king_variant_definition@@@Z
+// @address 0x27bbe0 ?validate@c_game_engine_territories_variant@@UAAXXZ
+// @address 0x27bf00 ?encode@c_game_engine_territories_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x1d10f0 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x1d10f0 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x1d23c0 ?get_game_engine_name_string_id@c_game_engine_territories_variant@@MBAJXZ
+// @address 0x1d23c8 ?get_game_engine_default_description_string_id@c_game_engine_territories_variant@@MBAJXZ
+// @address 0x1d23d0 ?can_be_cast_to@c_game_engine_territories_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x276190 ?initialize@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276218 ?validate@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276278 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x276498 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x276a30 ?can_be_cast_to@c_game_engine_base_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x27ba70 ?initialize@c_game_engine_territories_variant@@UAAXXZ
+// @address 0x27bfa0 ?decode@c_game_engine_territories_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x1c3400 ?get_score_to_win_round@c_game_engine_base_variant@@UBAJXZ
+// @address 0x55a910 ?can_add_to_recent_list@c_game_engine_base_variant@@UBA_NXZ
+// @address 0x233de8 ?custom_team_score_stats@c_game_engine_base_variant@@UBAXJJJ@Z
+// @address 0x27bc38 ?set@c_game_engine_territories_variant@@QAAXPBV1@@Z
+// @address 0x3d01c ??_7c_game_engine_king_variant@@6B@
 #include <string.h>
 #include "game/game_engine_group.h"
 #include "game/game_engine_traits.h"

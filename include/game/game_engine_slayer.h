@@ -14,7 +14,7 @@ protected:
     virtual long get_game_engine_name_string_id() const;
     virtual long get_game_engine_default_description_string_id() const;
 public:
-    // @address 0x267a58 ?set@c_game_engine_slayer_variant@@QAAXPBV1@@Z
+    // @address 0x278e70 ?set@c_game_engine_slayer_variant@@QAAXPBV1@@Z
     void set(const c_game_engine_slayer_variant *variant);
     virtual void initialize();
     virtual void validate();

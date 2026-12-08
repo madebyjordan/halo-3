@@ -22,7 +22,7 @@
 
 #include "d3dx9/jpeg_types.h"
 #include "d3dx9/jcmarker.h"
-// @address 0x5d7f78 ?jinit_marker_writer@D3DX@@YAXPAUjpeg_compress_struct@1@@Z
+// @address 0x5ee0b8 ?jinit_marker_writer@D3DX@@YAXPAUjpeg_compress_struct@1@@Z
 namespace D3DX {
 EXTERN(void) jinit_compress_master JPP((j_compress_ptr cinfo));
 EXTERN(void) jinit_c_master_control JPP((j_compress_ptr cinfo,
@@ -46,7 +46,7 @@ EXTERN(void) jinit_phuff_encoder JPP((j_compress_ptr cinfo));
  * which modules will be used and give them appropriate initialization calls.
  */
 
-// @address 0x5d8018 ?jinit_compress_master@D3DX@@YAXPAUjpeg_compress_struct@1@@Z
+// @address 0x5ee158 ?jinit_compress_master@D3DX@@YAXPAUjpeg_compress_struct@1@@Z
 GLOBAL(void)
 jinit_compress_master (j_compress_ptr cinfo)
 {

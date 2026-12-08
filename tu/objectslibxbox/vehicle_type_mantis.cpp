@@ -5,7 +5,7 @@
 #include "units/vehicle_utilities.h"
 #include "physics/havok_component.h"
 #include "objects/object_datum.h"
-// @address 0x3749f0 ?calculate_throttle@c_vehicle_type_mantis@@AAAXJPATreal_vector3d@@@Z
+// @address 0x38a910 ?calculate_throttle@c_vehicle_type_mantis@@AAAXJPATreal_vector3d@@@Z
 #include <math.h>
 #include "math/matrix_math.h"
 #include "math/real_math_limit.h"
@@ -50,7 +50,7 @@ static __forceinline long mantis_sign(float value)
 {
     return value == 0.0f ? 0 : (value < 0.0f ? -1 : 1);
 }
-// @address 0x3743c0 ?update_control@c_vehicle_type_mantis@@QAAXJ@Z
+// @address 0x38a2e0 ?update_control@c_vehicle_type_mantis@@QAAXJ@Z
 void c_vehicle_type_mantis::update_control(long vehicle_index)
 {
     s_vehicle_mantis_definition *definition = get_type_definition(vehicle_index);
@@ -71,9 +71,9 @@ void c_vehicle_type_mantis::update_control(long vehicle_index)
             facing_angle, definition->turning_control.turn_rate, mantis_tick_length());
     }
 }
-// @address 0x374eb0 ?update_movement_leg_turn_and_displacment@c_vehicle_type_mantis@@AAAXJPAMPATreal_vector3d@@@Z
+// @address 0x38add0 ?update_movement_leg_turn_and_displacment@c_vehicle_type_mantis@@AAAXJPAMPATreal_vector3d@@@Z
 void c_vehicle_type_mantis::update_movement_leg_turn_and_displacment(long vehicle_index,
-    // match: 0x374eb0: pointer __restrict qualifier prevents alias reload
+    // match: 0x38add0: pointer __restrict qualifier prevents alias reload
     float *__restrict final_turn, real_vector3d *__restrict final_leg_displacement)
 {
     float zero = 0.0f;
@@ -133,9 +133,9 @@ static __forceinline long mantis_game_time_get()
 {
     return tls_game_time_globals()->time;
 }
-// @address 0x374a88 ?update_leg_turn_and_displacment@c_vehicle_type_mantis@@AAAXJPAMPATreal_vector3d@@1PA_N@Z
+// @address 0x38a9a8 ?update_leg_turn_and_displacment@c_vehicle_type_mantis@@AAAXJPAMPATreal_vector3d@@1PA_N@Z
 void c_vehicle_type_mantis::update_leg_turn_and_displacment(long vehicle_index, float * turn,
-    // match: 0x374a88: pointer __restrict qualifier prevents alias reload
+    // match: 0x38a9a8: pointer __restrict qualifier prevents alias reload
     real_vector3d * movement, real_vector3d *__restrict jump_displacement, bool *__restrict jumping)
 {
     vehicle_datum *vehicle = (vehicle_datum *)object_get_and_verify_type(vehicle_index, _object_mask_vehicle);
@@ -208,7 +208,7 @@ static __forceinline float mantis_absolute(float value)
 }
 static __forceinline long mantis_game_seconds_to_ticks_round(float seconds)
 { return (long)(seconds * (float)tls_game_time_globals()->ticks_per_second + 0.5f); }
-// @address 0x374528 ?update_physics@c_vehicle_type_mantis@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
+// @address 0x38a448 ?update_physics@c_vehicle_type_mantis@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
 void c_vehicle_type_mantis::update_physics(long vehicle_index, s_havok_vehicle_physics_instance *)
 {
     s_vehicle_mantis_definition *definition = get_type_definition(vehicle_index);

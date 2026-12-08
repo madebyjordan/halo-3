@@ -41,9 +41,9 @@
 #include "items/weapon_definitions.h"
 #include "camera/camera_field_of_view_setting.h"
 #include "camera/camera_crosshair_setting.h"
-// @address 0x9a590 ?first_person_camera_deterministic@@YAXJPATreal_point3d@@PATreal_vector3d@@@Z
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
-// @address 0x761454 ?g_observer_default_field_of_view@@3MA
+// @address 0xaa368 ?first_person_camera_deterministic@@YAXJPATreal_point3d@@PATreal_vector3d@@@Z
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x781494 ?g_observer_default_field_of_view@@3MA
 
 // 0x9a590 natural source
 void first_person_camera_deterministic(long unit_index, real_point3d *position, real_vector3d *forward)
@@ -71,13 +71,13 @@ void first_person_camera_deterministic(long unit_index, real_point3d *position, 
 }
 
 extern "C" {
-// @address 0x587d4 k_first_person_zoom_distance_min
+// @address 0x596a4 k_first_person_zoom_distance_min
 const float k_first_person_zoom_distance_min = 0.03141593f;
-// @address 0x587d0 k_first_person_zoom_distance_max
+// @address 0x596a0 k_first_person_zoom_distance_max
 const float k_first_person_zoom_distance_max = 3.1101768f;
 }
 
-// @address 0x12b9d0 ?first_person_camera_zoom_scaled_distance@@YAMJMF@Z
+// @address 0x13b940 ?first_person_camera_zoom_scaled_distance@@YAMJMF@Z
 float first_person_camera_zoom_scaled_distance(long unit_index, float distance, short zoom_level)
 {
     float zoom = ::unit_get_zoom_magnification(unit_index, zoom_level);
@@ -90,7 +90,7 @@ float first_person_camera_zoom_scaled_distance(long unit_index, float distance, 
     return distance;
 }
 
-// @address 0x2026e8 ?first_person_camera_for_unit_and_vector@@YAXJPBTreal_vector3d@@PAUs_observer_command@@@Z
+// @address 0x212e30 ?first_person_camera_for_unit_and_vector@@YAXJPBTreal_vector3d@@PAUs_observer_command@@@Z
 void first_person_camera_for_unit_and_vector(long unit_index, const real_vector3d *forward, s_observer_command *result)
 {
     result->timer = 0.0f;
@@ -168,9 +168,9 @@ void first_person_camera_for_unit_and_vector(long unit_index, const real_vector3
 }
 
 extern "C" {
-// @address 0x76144c g_first_person_camera_fov_min
+// @address 0x78148c g_first_person_camera_fov_min
 float g_first_person_camera_fov_min = 0.017453292f;
-// @address 0x761450 g_first_person_camera_fov_max
+// @address 0x781490 g_first_person_camera_fov_max
 float g_first_person_camera_fov_max = 2.6179938f;
 }
 static __forceinline long first_person_camera_player_get_unit(long user_index)
@@ -210,7 +210,7 @@ static __forceinline unit_datum *first_person_camera_unit_get_absolute(long obje
     s_object_header *headers = (s_object_header *)tls_object_header_data()->data;
     return (unit_datum *)headers[datum_index_to_absolute_index(object_index)].datum;
 }
-// @address 0x12af98 ?update@c_first_person_camera@@UAAXJMPAUs_observer_command@@@Z
+// @address 0x13af08 ?update@c_first_person_camera@@UAAXJMPAUs_observer_command@@@Z
 void c_first_person_camera::update(long user_index, float elapsed_time, s_observer_command *command)
 {
     long target = first_person_camera_player_get_unit(user_index);

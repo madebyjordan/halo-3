@@ -9,50 +9,50 @@
 #include "cseries/cseries.h"
 #include "simulation/simulation_priority.h"
 #include "simulation/simulation_entity_types.h"
-// @address 0x4287f0 ?entity_type_name@c_simulation_king_engine_globals_definition@@UAAPBDXZ
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0x43be48 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
-// @address 0x446800 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
-// @address 0x446e88 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
-// @address 0x446ef8 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
-// @address 0x446f80 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
-// @address 0x4288f0 ?entity_update_encode@c_simulation_king_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x43f540 ?entity_type_name@c_simulation_king_engine_globals_definition@@UAAPBDXZ
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0x452c28 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
+// @address 0x45d3d8 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
+// @address 0x45da60 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
+// @address 0x45dad0 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
+// @address 0x45db58 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
+// @address 0x43f640 ?entity_update_encode@c_simulation_king_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 
 const char *c_simulation_king_engine_globals_definition::entity_type_name() {
     return "king-engine-globals";
 }
 
-// @address 0x3fc550 ?entity_type@c_simulation_king_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x415240 ?entity_type@c_simulation_king_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_king_engine_globals_definition::entity_type()
 {
     return _simulation_entity_type_king_engine_globals;
 }
 
-// @address 0x42e650 ?update_flag_count@c_simulation_king_engine_globals_definition@@UAAJXZ
+// @address 0x415190 ?update_flag_count@c_simulation_king_engine_globals_definition@@UAAJXZ
 long c_simulation_king_engine_globals_definition::update_flag_count()
 {
     return 8;
 }
 
-// @address 0x1c1248 ?state_data_size@c_simulation_king_engine_globals_definition@@UAAJXZ
+// @address 0x1d10d8 ?state_data_size@c_simulation_king_engine_globals_definition@@UAAJXZ
 long c_simulation_king_engine_globals_definition::state_data_size()
 {
     return 48;
 }
 
-// @address 0x428800 ?initial_update_mask@c_simulation_king_engine_globals_definition@@UAAKXZ
+// @address 0x43f550 ?initial_update_mask@c_simulation_king_engine_globals_definition@@UAAKXZ
 unsigned long c_simulation_king_engine_globals_definition::initial_update_mask()
 {
     return 255;
 }
 
-// @address 0x42d380 ?entity_state_lossy_compare@c_simulation_king_engine_globals_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_state_lossy_compare@c_simulation_king_engine_globals_definition@@UAA_NPAX0J@Z
 bool c_simulation_king_engine_globals_definition::entity_state_lossy_compare(void *, void *, long)
 {
     return true;
 }
 
-// @address 0x428808 ?update_minimum_required_bits@c_simulation_king_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x43f558 ?update_minimum_required_bits@c_simulation_king_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
 long c_simulation_king_engine_globals_definition::update_minimum_required_bits(const s_simulation_entity *entity, const s_entity_update_data *update_data)
 {
     unsigned int bits = update_data->update_mask;
@@ -68,7 +68,7 @@ long c_simulation_king_engine_globals_definition::update_minimum_required_bits(c
 }
 
 
-// @address 0x428868 ?write_update_description_to_string@c_simulation_king_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x43f5b8 ?write_update_description_to_string@c_simulation_king_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_king_engine_globals_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -88,19 +88,19 @@ void c_simulation_king_engine_globals_definition::write_update_description_to_st
 struct s_game_engine_state_data;
 
 
-// @address 0x478e0 k_king_players_in_hill_component_name
-// @address 0x478f8 k_king_hill_timer_component_name
-// @rdata 0x820478e0..0x8204790c
+// @address 0x480e8 k_king_players_in_hill_component_name
+// @address 0x48100 k_king_hill_timer_component_name
+// @rdata 0x820480e8..0x82048114
 extern "C" {
 const char k_king_players_in_hill_component_name[24] = "players-in-hill-exists";
 const char k_king_hill_timer_component_name[20] = "hill-timer-exists";
 }
 // @rdata-end
 
-// @address 0x47910 ??_7c_simulation_king_engine_globals_definition@@6B@
-// @address 0x709eb8 ??__Eg_simulation_king_engine_globals_definition@@YAXXZ
-// @address 0x70c748 ??__Fg_simulation_king_engine_globals_definition@@YAXXZ
-// @address 0x7bb430 g_simulation_king_engine_globals_definition
+// @address 0x48118 ??_7c_simulation_king_engine_globals_definition@@6B@
+// @address 0x7200b8 ??__Eg_simulation_king_engine_globals_definition@@YAXXZ
+// @address 0x7229b8 ??__Fg_simulation_king_engine_globals_definition@@YAXXZ
+// @address 0x7dbe94 g_simulation_king_engine_globals_definition
 c_simulation_king_engine_globals_definition g_simulation_king_engine_globals_definition;
 
 bool c_simulation_king_engine_globals_definition::entity_update_encode(bool initial_update,
@@ -135,7 +135,7 @@ bool c_simulation_king_engine_globals_definition::entity_update_encode(bool init
     return result;
 }
 
-// @address 0x428a00 ?entity_update_decode@c_simulation_king_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x43f750 ?entity_update_decode@c_simulation_king_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_king_engine_globals_definition::entity_update_decode(bool initial, unsigned long *update_mask, long state_data_size,
     void *state_data, c_bitstream *packet, bool flag)
 {

@@ -2,7 +2,7 @@
 // @flags /TP /O2 /Oc
 
 #include "tag_files/tag_types.h"
-// @address 0x2fd4f8 ?initialize@c_facial_animation_channel@@QAAXXZ
+// @address 0x313388 ?initialize@c_facial_animation_channel@@QAAXXZ
 #include "cseries/cseries.h"
 #include "cseries/crt_xdk.h"
 #include "animations/animation_id.h"
@@ -18,12 +18,12 @@
 
 const float k_aiming_channel_epsilon = 0.0001f;
 
-// @address 0x79d44c ?k_aiming_interpolation_stop_delta@@3MA
+// @address 0x7bd498 ?k_aiming_interpolation_stop_delta@@3MA
 float k_aiming_interpolation_stop_delta = 0.08726646f;
-// @address 0x79d450 ?k_aiming_interpolation_start_delta@@3MA
+// @tu0-address 0x79d450 ?k_aiming_interpolation_start_delta@@3MA
 float k_aiming_interpolation_start_delta = 1.3089969f;
 
-// @address 0xdbb78 ?set_yaw@c_aiming_channel@@QAAXM@Z
+// @address 0xeb9c8 ?set_yaw@c_aiming_channel@@QAAXM@Z
 void c_aiming_channel::set_yaw(float yaw)
 {
     float pinned = (yaw > m_yaw_min ? yaw : m_yaw_min) < m_yaw_max
@@ -64,7 +64,7 @@ void c_aiming_channel::set_yaw(float yaw)
     }
 }
 
-// @address 0xdbca0 ?set_pitch@c_aiming_channel@@QAAXM@Z
+// @address 0xebaf0 ?set_pitch@c_aiming_channel@@QAAXM@Z
 void c_aiming_channel::set_pitch(float pitch)
 {
     float pinned = (pitch > m_pitch_min ? pitch : m_pitch_min) < m_pitch_max
@@ -112,7 +112,7 @@ static __forceinline c_animation_id aiming_channel_find_facial_animation_overlay
     return graph->find_animation(0x3d1);
 }
 
-// @address 0x290098 ?reset_facial_animation_channels@c_animation_manager@@QAAXXZ
+// @address 0x2a1548 ?reset_facial_animation_channels@c_animation_manager@@QAAXXZ
 void c_animation_manager::reset_facial_animation_channels()
 {
     long board_index = this->m_mixing_board_type;

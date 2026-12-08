@@ -3,7 +3,7 @@
 // @flags /TP /O2 /Oc
 #include "rasterizer/rasterizer_shader_definitions.h"
 
-// @address 0x447c70 ?get_compiled_shader@c_rasterizer_vertex_shader@@QBAPBVc_rasterizer_compiled_vertex_shader@@W4e_vertex_type@@W4e_entry_point@@J@Z
+// @address 0x45e848 ?get_compiled_shader@c_rasterizer_vertex_shader@@QBAPBVc_rasterizer_compiled_vertex_shader@@W4e_vertex_type@@W4e_entry_point@@J@Z
 const c_rasterizer_compiled_vertex_shader *c_rasterizer_vertex_shader::get_compiled_shader(
     e_vertex_type vertex_type, e_entry_point entry, long permutation) const
 {

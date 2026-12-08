@@ -6,7 +6,7 @@
 static inline bool is_negative_gain(const real_decibel &a) { return a.value < 0.0f; }
 static const real_decibel k_minimum_gain_db = { -64.0f };
 
-// @address 0xf9528 ?real_gain_to_decibels@@YA?AUreal_decibel@@M@Z
+// @address 0x1093f0 ?real_gain_to_decibels@@YA?AUreal_decibel@@M@Z
 real_decibel real_gain_to_decibels(float gain)
 {
     float clamped_gain = ((gain > 0.0f ? gain : 0.0f) < 1.0f)

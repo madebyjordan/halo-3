@@ -19,7 +19,7 @@ extern "C" {
 // actor_moving_nondirectional_flying_vector_avoidance
 }
 
-// @address 0x56ca38 ?actor_move_calculate_directional_flying_movement@@YA?AW4e_movement_result@@JJPATreal_vector3d@@00F@Z
+// @address 0x586830 ?actor_move_calculate_directional_flying_movement@@YA?AW4e_movement_result@@JJPATreal_vector3d@@00F@Z
 e_movement_result actor_move_calculate_directional_flying_movement(long actor_index, long object_index, real_vector3d *movement,
     real_vector3d *desired_facing, real_vector3d *desired_throttle, short iteration)
 {

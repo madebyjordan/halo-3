@@ -45,14 +45,14 @@
 #include <new>
 #include "effects/effect_creation_noalias.h"
 #include "objects/damage.h"
-// @address 0x20a338 ?game_engine_multiplayer_weapon_drop_internal@@YAXJJ@Z
-// @address 0x35d0a8 ?item_adjust_scale@@YAXJJ@Z
+// @address 0x21aa88 ?game_engine_multiplayer_weapon_drop_internal@@YAXJJ@Z
+// @address 0x372f88 ?item_adjust_scale@@YAXJJ@Z
 
 extern "C" {
 class c_game_engine;
 }
 
-// @address 0x1ce2e8 variant_object_datum_initialize
+// @address 0x1de118 variant_object_datum_initialize
 void variant_object_datum_initialize(s_variant_object_datum *datum)
 {
     memset(datum, 0, sizeof(*datum));
@@ -122,7 +122,7 @@ static __forceinline c_havok_contact_point *items_gravity_contact_get(const c_ha
         it->rigid_body_index, it->contact_point_index);
 }
 
-// @address 0xebe68 item_adjust_gravity
+// @address 0xfbcc0 item_adjust_gravity
 void item_adjust_gravity(long item_index, real_vector3d *gravity)
 {
     item_datum *item = items_gravity_item_get(item_index);
@@ -214,7 +214,7 @@ static __forceinline void items_mark_relevance(long item_index)
     item->relevance_time = TLS_GAME_TIME_GLOBALS->time;
 }
 
-// @address 0x35c168 ?item_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x372048 ?item_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool item_new(long item_index, object_placement_data *placement, bool *out_of_memory)
 {
     item_datum *item = items_object_datum_get(item_index);
@@ -232,7 +232,7 @@ static __forceinline bool items_object_flag_test(const item_datum *item, long bi
     return ((item->object.object_flags >> bit) & 1) != 0;
 }
 
-// @address 0x35c1e8 ?item_maintain_z_up@@YAXJ@Z
+// @address 0x3720c8 ?item_maintain_z_up@@YAXJ@Z
 void item_maintain_z_up(long item_index)
 {
     item_datum *item = items_object_datum_get(item_index);
@@ -249,14 +249,14 @@ void item_maintain_z_up(long item_index)
     }
 }
 
-// @address 0x35c360 item_adjust_scale_to_unit
+// @address 0x372240 item_adjust_scale_to_unit
 void item_adjust_scale_to_unit(long unit_index, long unused_parameter, long item_index)
 {
     item_adjust_scale(item_index, unit_index);
     return;
 }
 
-// @address 0x35c370 ?item_attach_to_node@@YAXJJF@Z
+// @address 0x372250 ?item_attach_to_node@@YAXJJF@Z
 #if !defined(_XBOX) || defined(__clang__)
 void item_attach_to_node(long parent_object_index, long item_index, short node_index)
 {
@@ -264,7 +264,7 @@ void item_attach_to_node(long parent_object_index, long item_index, short node_i
 }
 #endif
 
-// @address 0x35c380 ?item_detach_from_parent@@YAXJ@Z
+// @address 0x372260 ?item_detach_from_parent@@YAXJ@Z
 #if !defined(_XBOX) || defined(__clang__)
 void item_detach_from_parent(long item_index)
 {
@@ -279,7 +279,7 @@ static __forceinline bool items_unit_does_not_show_readied_weapon(long unit_inde
     return (bool)((definition->flags >> 5) & 1);
 }
 
-// @address 0x35ce88 ?item_unstow_inventory@@YAXJJJJ@Z
+// @address 0x372d68 ?item_unstow_inventory@@YAXJJJJ@Z
 void item_unstow_inventory(long item_index, long parent_object_index, long parent_marker_name, long child_marker_name)
 {
     item_datum *item = items_object_datum_get(item_index);
@@ -295,11 +295,11 @@ void item_unstow_inventory(long item_index, long parent_object_index, long paren
     }
 }
 
-// @rdata 0x820224f4
+// @rdata 0x82022550
 static const float items_reposition_cast_scale = 1.1f;
-// @rdata 0x8202974c
+// @rdata 0x82029ca4
 static const float items_reposition_diagonal = 0.70710677f;
-// @rdata 0x8202b10c
+// @rdata 0x8202b664
 static const float items_reposition_minimum_radius = 0.15f;
 
 static __forceinline bool items_gravity_item_flag_test(const item_datum *item, long bit)
@@ -307,7 +307,7 @@ static __forceinline bool items_gravity_item_flag_test(const item_datum *item, l
     return ((item->inventory_flags >> bit) & 1) != 0;
 }
 
-// @address 0x35c768 item_update_position
+// @address 0x372648 item_update_position
 extern "C" void item_update_position(long object_index)
 {
     item_datum *item = items_gravity_item_get(object_index);
@@ -342,7 +342,7 @@ extern "C" void item_update_position(long object_index)
                     cross_product3d(&matrix.left, &matrix.up, &matrix.forward);
                     break;
                 default:
-                    // match: 0x35c768: unreachable hint omits dead branch check
+                    // match: 0x372648: unreachable hint omits dead branch check
                     __assume(0);
                 }
                 for (long direction_index = 0; direction_index < 5; direction_index++)
@@ -382,7 +382,7 @@ extern "C" void item_update_position(long object_index)
     }
 }
 
-// @address 0x35cda0 ?item_hide_inventory@@YAXJ@Z
+// @address 0x372c80 ?item_hide_inventory@@YAXJ@Z
 void item_hide_inventory(long item_index)
 {
     item_datum *item = items_object_datum_get(item_index);
@@ -395,7 +395,7 @@ void item_hide_inventory(long item_index)
     object_activate(item_index);
 }
 
-// @address 0x35ce28 ?item_show_inventory_unattached@@YAXJJ@Z
+// @address 0x372d08 ?item_show_inventory_unattached@@YAXJJ@Z
 void item_show_inventory_unattached(long item_index, long unit_index)
 {
     item_datum *item = items_object_datum_get(item_index);
@@ -404,7 +404,7 @@ void item_show_inventory_unattached(long item_index, long unit_index)
     ::object_set_hidden(item_index, false);
 }
 
-// @address 0x10df30 ?item_move@@YAXJ@Z
+// @address 0x11ddf8 ?item_move@@YAXJ@Z
 void item_move(long item_index)
 {
     object_in_early_mover_physics_move(item_index, 0);
@@ -417,7 +417,7 @@ static __forceinline void items_object_get_damage_owner(long object_index, s_dam
     *damage_owner = items_object_datum_get(object_index)->object.damage_owner;
 }
 
-// @address 0x35cf48 ?item_detonate@@YAXJ@Z
+// @address 0x372e28 ?item_detonate@@YAXJ@Z
 void item_detonate(long item_index)
 {
     item_datum *item = items_object_datum_get(item_index);
@@ -472,7 +472,7 @@ static __forceinline void item_update_damp_velocity(real_vector3d *velocity, flo
     scale_vector3d(velocity, 1.0f - damping, velocity);
 }
 
-// @address 0xeaa88 ?item_update@@YA_NJ@Z
+// @address 0xfa8e0 ?item_update@@YA_NJ@Z
 bool item_update(long item_index)
 {
     item_datum *item = (item_datum *)items_object_datum_get(item_index);
@@ -581,9 +581,9 @@ static __forceinline void items_inventory_flags_set(unsigned char *flags, long b
     else
         *flags &= ~(1 << bit);
 }
-// @rdata 0x82029738
+// @rdata 0x82029c90
 static const float items_inventory_extended_lifetime = 300.0f;
-// @address 0x35c440 ?item_in_unit_inventory@@YAXJJ@Z
+// @address 0x372320 ?item_in_unit_inventory@@YAXJJ@Z
 void item_in_unit_inventory(long item_index, long unit_index)
 {
     item_datum *item = items_object_datum_get(item_index);

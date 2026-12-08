@@ -1,7 +1,7 @@
 // graphicslibxbox/rasterizer_geometry.obj: from the records 0x14cec0 0x150210 0x15ec70 0x15f828 0x45a200 0x45a268 0x45a2d0
 // @flags /TP /O2
-// @address 0x74b898 g_geometry_globals
-// @address 0x15ec70 render_geometry_get_index_buffer
+// @address 0x76b8d0 g_geometry_globals
+// @address 0x16ece0 render_geometry_get_index_buffer
 #include <xtl.h>
 #include "cache/cache_file_tag_resource_runtime_interface.h"
 #include "cache/geometry_storage.h"
@@ -27,7 +27,7 @@
 #include "memory/tls_data_arrays.h"
 #include "memory/datum_index.h"
 #include "geometry/render_geometry_types.h"
-// @address 0x11df630 g_restricted_address
+// @address 0x1201e30 g_restricted_address
 
 
 
@@ -137,7 +137,7 @@ bool c_rasterizer_vertex_buffer_factory_interface::unlock(c_rasterizer_vertex_bu
 }
 
 
-// @address 0x45a2d0 ?create@c_rasterizer_vertex_buffer@@QAA_NW4e_vertex_buffer_declaration@1@J@Z
+// @address 0x471148 ?create@c_rasterizer_vertex_buffer@@QAA_NW4e_vertex_buffer_declaration@1@J@Z
 bool c_rasterizer_vertex_buffer::create(e_vertex_buffer_declaration declaration, long count)
 
 {

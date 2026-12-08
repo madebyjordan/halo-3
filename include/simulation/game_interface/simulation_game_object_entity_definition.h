@@ -76,7 +76,7 @@ private:
         const s_simulation_object_creation_data *creation_data, const s_simulation_object_state_data *state_data);
 protected:
     bool object_entity_can_be_created(const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry);
-    // match: 0x43ae28: Keep object_creation_decode and the overflow test in the virtual decoder. An out-of-line helper leaves a tail branch here.
+    // match: 0x44ae88: Keep object_creation_decode and the overflow test in the virtual decoder. An out-of-line helper leaves a tail branch here.
     __forceinline bool object_entity_creation_decode(long creation_data_size, void *creation_data, c_bitstream *packet, bool quantize)
     {
         bool decoded = c_simulation_object_entity_definition::object_creation_decode((s_simulation_object_creation_data *)creation_data, packet, quantize);

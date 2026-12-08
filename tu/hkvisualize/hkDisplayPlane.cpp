@@ -1,13 +1,13 @@
 // hkvisualize/hkDisplayPlane.obj: from the records 0x6bb688 0x6bb690 0x6bb698 0x6bb6a8 0x6bb768 0x6bb7a0 0x6bb8b8 0x6bb980 0x6bba88
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x6bb688 ?get_contact_normal@phys_display_plane@@QAAAAVphys_vec4@@XZ
-// @address 0x6bb690 ?get_plane_center@phys_display_plane@@QAAAAVphys_vec4@@XZ
-// @address 0x6bb698 ?get_perp_to_normal@phys_display_plane@@QAAAAVphys_vec4@@XZ
+// @address 0x6d18e0 ?get_contact_normal@phys_display_plane@@QAAAAVphys_vec4@@XZ
+// @address 0x6d18e8 ?get_plane_center@phys_display_plane@@QAAAAVphys_vec4@@XZ
+// @address 0x6d18f0 ?get_perp_to_normal@phys_display_plane@@QAAAAVphys_vec4@@XZ
 #include <vectorintrinsics.h>
 #include "physics/havok_memory.h"
-// @address 0x6bb768 ?set_box_params@phys_display_plane@@QAAXABVphys_vec4@@000@Z
-// @address 0x6bba88 ?build_display_geometry@phys_display_plane@@UAAXXZ
+// @address 0x6d19c0 ?set_box_params@phys_display_plane@@QAAXABVphys_vec4@@000@Z
+// @address 0x6d1ce0 ?build_display_geometry@phys_display_plane@@UAAXXZ
 
 #include "phys/phys_base.h"
 #include "phys/phys_display_geometry.h"
@@ -50,7 +50,7 @@ void phys_display_plane::build_display_geometry()
     m_geometry->m_triangle_list.expand_by(1)->set(3, 4, 1);
 }
 
-// @address 0x6bb6a8 ?make_plane_points@phys_display_plane@@IAAXPAVphys_vec4@@@Z
+// @address 0x6d1900 ?make_plane_points@phys_display_plane@@IAAXPAVphys_vec4@@@Z
 void phys_display_plane::make_plane_points(phys_vec4 *points)
 {
     phys_vec4 other_dir;
@@ -80,7 +80,7 @@ void phys_display_plane::make_plane_points(phys_vec4 *points)
     points[3].sub4(plane_offset2);
 }
 
-// @address 0x6bb980 ?get_wireframe_geometry@phys_display_plane@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6d1bd8 ?get_wireframe_geometry@phys_display_plane@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
 void phys_display_plane::get_wireframe_geometry(phys_array<phys_vec4> &lines)
 {
   lines.set_array_size(12);
@@ -108,7 +108,7 @@ void phys_display_plane::get_wireframe_geometry(phys_array<phys_vec4> &lines)
   lines[11] = points[3];
 }
 
-// @address 0x6bb7a0 ??0phys_display_plane@@QAA@ABVphys_vec4@@000@Z
+// @address 0x6d19f8 ??0phys_display_plane@@QAA@ABVphys_vec4@@000@Z
 phys_display_plane::phys_display_plane(const phys_vec4 &normal, const phys_vec4 &perp_to_normal, const phys_vec4 &center, const phys_vec4 &extent)
     : phys_display_geometry(PHYS_DISPLAY_PLANE),
       m_normal(normal),
@@ -118,7 +118,7 @@ phys_display_plane::phys_display_plane(const phys_vec4 &normal, const phys_vec4 
 {
 }
 
-// @address 0x6bb8b8 ??0phys_display_plane@@QAA@XZ
+// @address 0x6d1b10 ??0phys_display_plane@@QAA@XZ
 phys_display_plane::phys_display_plane()
     : phys_display_geometry(PHYS_DISPLAY_PLANE)
 {

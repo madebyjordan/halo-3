@@ -92,7 +92,7 @@ bool bitmap_format_is_default_srgb(short format) {
  return result;
 }
 
-// @address 0x2a6e60 bitmap_2d_initialize
+// @address 0x2bc7a0 bitmap_2d_initialize
 extern "C" void bitmap_2d_initialize(bitmap_data *bitmap, short width, short height, short mipmap_count,
                   short format, unsigned short flags, unsigned char external, unsigned char tiled)
 {
@@ -128,7 +128,7 @@ static __forceinline void bitmaps_clear_handle(long *handle)
     if (bitmaps_handle_valid(*handle))
         *handle = -1;
 }
-// @address 0x2a6f68 bitmaps_dispose_resource
+// @address 0x2bc8a8 bitmaps_dispose_resource
 extern "C" void bitmaps_dispose_resource(bitmap_data *resource)
 {
     if (resource) {

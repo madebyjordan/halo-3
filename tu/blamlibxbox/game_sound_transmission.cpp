@@ -36,7 +36,7 @@ public:
     unsigned long m_count;
 };
 
-// @address 0x13b680 game_sound_transmission_get_cluster_count
+// @address 0x14b600 game_sound_transmission_get_cluster_count
 extern "C" long game_sound_transmission_get_cluster_count(const game_sound_transmission_map *map)
 {
     unsigned long scratch;
@@ -57,7 +57,7 @@ static __forceinline long game_sound_transmission_index_get(const game_sound_tra
 }
 
 
-// @address 0x1fbd20 compute_sound_portal_propagation
+// @address 0x20c470 compute_sound_portal_propagation
 extern "C" void compute_sound_portal_propagation(const game_sound_transmission_map *map, const float *values, const real_point3d *point,
     s_cluster_reference cluster, const real_point3d *point2, s_cluster_reference cluster2, float *output)
 {
@@ -100,7 +100,7 @@ static __forceinline bool game_sound_transmission_location_valid(const s_locatio
     return (unsigned char)location->cluster_reference.bsp_index != 255;
 }
 
-// @address 0x1fb868 game_sound_transmission_compute_source
+// @address 0x20bfb8 game_sound_transmission_compute_source
 extern "C" void game_sound_transmission_compute_source(
     const game_sound_transmission_map *map, const float *values, const s_game_sound_transmission_listener *listener, s_game_sound_transmission_source *source)
 {
@@ -269,7 +269,7 @@ static __forceinline float game_sound_transmission_door_occlusion(long bsp_index
     return dequantize_real(((unsigned short *)g_game_sound_globals)[occlusion_index + 28], 0.0f, 1.0f, 16, false);
 }
 
-// @address 0x1fb3d0 game_sound_transmission_update_sources
+// @address 0x20bb20 game_sound_transmission_update_sources
 extern "C" void game_sound_transmission_update_sources(
     const game_sound_transmission_map *map, const s_game_sound_transmission_listener *listener, s_game_sound_obstruction_parameters *parameters)
 {
@@ -329,7 +329,7 @@ extern "C" void game_sound_transmission_update_sources(
 // Address 0x5bec98 holds a bare blr shared by the folded empty tracker callbacks: the impulse channel
 // probe is an empty body (the March release map merges it with the other stubs; the four tracker-table
 // slots in game_sound.cpp all point at 0x825bec98).
-// @address 0x5bec98 ?object_impulse_playing_in_channel@@YAXJJJPAX@Z
+// @address 0x233de8 ?object_impulse_playing_in_channel@@YAXJJJPAX@Z
 void object_impulse_playing_in_channel(long, long, long, void *)
 {
 }

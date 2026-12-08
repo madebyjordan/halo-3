@@ -3,7 +3,7 @@
 #include "tag_files/files_windows_types.h"
 #include "tag_files/tag_types.h"
 #include "shell/utility_drive.h"
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f05 g_utility_drive_mounted
 #include <string.h>
 #include "game/game_types.h"
 #include "shell/shell.h"
@@ -31,41 +31,41 @@
 #include "text/string_list_strings.h"
 #include "cseries/crt_xdk.h"
 #include "interface/gui_selected_items_game_variant_dependencies.h"
-// @address 0x243ad8 ?get_game_engine_item_count@c_gui_game_variant_selected_item@@SAJW4e_game_engine_type@@@Z
-// @address 0x4ed180 ?get_file_path@c_gui_game_variant_selected_item@@UBA_NPADJ@Z
-// @address 0x4ed368 ?add_game_engine@c_gui_game_variant_category_datasource@@AAAXPAVc_gui_data@@W4e_game_engine_type@@@Z
-// @address 0x4ed4f0 ?get_game_engine_sort_order@c_gui_game_variant_category_datasource@@KAJPAVc_gui_data@@J@Z
-// @address 0x4ed5d8 ?get_current_item_count_internal@c_gui_game_variant_category_datasource@@MAAJXZ
-// @address 0x4ed5e0 ?get_text_value@c_gui_game_variant_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4ed6f8 ?get_string_id_value@c_gui_game_variant_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4ed960 ??4c_gui_game_variant_selected_item@@QAAAAV0@ABV0@@Z
-// @address 0x4eda50 ?update@c_gui_game_variant_subitem_selectable_item_datasource@@UAAXXZ
-// @address 0x4eda68 ?get_integer_value@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x4edcd0 ?get_string_id_value@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x4ede00 ?begin_saved_game_files_enumeration@c_gui_game_variant_subitem_selectable_item_datasource@@QAAXXZ
-// @address 0x4edf88 gui_game_variant_begin_autosave_queue_enumeration
-// @address 0x4ece70 ??0c_gui_game_variant_selected_item@@QAA@PBUs_gui_selected_items_block@@W4e_gui_selected_item_location@@JPBUs_file_reference@@JJ_N3@Z
-// @address 0x4ee130 ?is_busy@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NXZ
-// @address 0x4eddb8 ?get_gui_selected_item@c_gui_game_variant_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
-// @address 0x4eddf0 ?get_current_item_count_internal@c_gui_game_variant_subitem_selectable_item_datasource@@MAAJXZ
-// @address 0x4ed720 ??_Gc_gui_game_variant_subitem_selectable_item_datasource@@UAAPAXI@Z
-// @address 0x4ed720 ??_Ec_gui_game_variant_subitem_selectable_item_datasource@@UAAPAXI@Z
-// @address 0x4ee148 ?game_variant_category_sort_proc@@YAHPBX0@Z
-// @address 0x4ee178 game_variant_selected_item_sort_proc
-// @address 0x4f4038 ?get_column_names@c_gui_game_variant_category_datasource@@UAAXQAJPAJ@Z
-// @address 0x1aea50 ?file_location_get_full_path@@YAXFPBDPADJ@Z
-// @address 0x2bc0e8 ?game_engine_settings_try_and_get@@YAPBUs_game_engine_settings_definition@@XZ
-// @address 0x58e5c0 memset
-// @address 0x1ebb00 ?length@?$c_static_wchar_string@$0EAA@@@QBAJXZ
-// @address 0x1bfe40 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
-// @address 0x1bfeb8 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
-// @address 0x7cf604 ?global_game_globals@@3PAUs_game_globals@@A
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x4ecdf0 ??0c_gui_game_variant_selected_item@@QAA@XZ
-// @address 0x566e4 ??_7c_gui_game_variant_selected_item@@6B@
-// @address 0x4ed200 ?initialize@c_gui_game_variant_category_datasource@@UAA_NJ@Z
-// @address 0x4edc48 ?get_text_value@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x8b188 ?interface_get_global_datasource@@YAPAVc_gui_data@@J@Z
+// @address 0x254688 ?get_game_engine_item_count@c_gui_game_variant_selected_item@@SAJW4e_game_engine_type@@@Z
+// @address 0x506e80 ?get_file_path@c_gui_game_variant_selected_item@@UBA_NPADJ@Z
+// @address 0x507068 ?add_game_engine@c_gui_game_variant_category_datasource@@AAAXPAVc_gui_data@@W4e_game_engine_type@@@Z
+// @address 0x5071f0 ?get_game_engine_sort_order@c_gui_game_variant_category_datasource@@KAJPAVc_gui_data@@J@Z
+// @address 0x5072d8 ?get_current_item_count_internal@c_gui_game_variant_category_datasource@@MAAJXZ
+// @address 0x5072e0 ?get_text_value@c_gui_game_variant_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x5073f8 ?get_string_id_value@c_gui_game_variant_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x507660 ??4c_gui_game_variant_selected_item@@QAAAAV0@ABV0@@Z
+// @address 0x507750 ?update@c_gui_game_variant_subitem_selectable_item_datasource@@UAAXXZ
+// @address 0x5078a0 ?get_integer_value@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x507b08 ?get_string_id_value@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x507c38 ?begin_saved_game_files_enumeration@c_gui_game_variant_subitem_selectable_item_datasource@@QAAXXZ
+// @address 0x507dc0 gui_game_variant_begin_autosave_queue_enumeration
+// @address 0x506b70 ??0c_gui_game_variant_selected_item@@QAA@PBUs_gui_selected_items_block@@W4e_gui_selected_item_location@@JPBUs_file_reference@@JJ_N3@Z
+// @address 0x507f68 ?is_busy@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NXZ
+// @address 0x507bf0 ?get_gui_selected_item@c_gui_game_variant_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
+// @address 0x507c28 ?get_current_item_count_internal@c_gui_game_variant_subitem_selectable_item_datasource@@MAAJXZ
+// @address 0x507420 ??_Gc_gui_game_variant_subitem_selectable_item_datasource@@UAAPAXI@Z
+// @address 0x507420 ??_Ec_gui_game_variant_subitem_selectable_item_datasource@@UAAPAXI@Z
+// @address 0x506988 ?game_variant_category_sort_proc@@YAHPBX0@Z
+// @address 0x507f80 game_variant_selected_item_sort_proc
+// @address 0x50a118 ?get_column_names@c_gui_game_variant_category_datasource@@UAAXQAJPAJ@Z
+// @address 0x1bea30 ?file_location_get_full_path@@YAXFPBDPADJ@Z
+// @address 0x2d1a28 ?game_engine_settings_try_and_get@@YAPBUs_game_engine_settings_definition@@XZ
+// @address 0x5a4760 memset
+// @address 0x1fbfc8 ?length@?$c_static_wchar_string@$0EAA@@@QBAJXZ
+// @address 0x1cfcc8 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
+// @address 0x1cfd40 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
+// @address 0x7f0684 ?global_game_globals@@3PAUs_game_globals@@A
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x506af0 ??0c_gui_game_variant_selected_item@@QAA@XZ
+// @address 0x575cc ??_7c_gui_game_variant_selected_item@@6B@
+// @address 0x506f00 ?initialize@c_gui_game_variant_category_datasource@@UAA_NJ@Z
+// @address 0x507a80 ?get_text_value@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x9b110 ?interface_get_global_datasource@@YAPAVc_gui_data@@J@Z
 #include "game/game_engine_settings_definitions.h"
 #include "tag_files/file_reference.h"
 #include "interface/gui_simple_selected_item.h"
@@ -331,7 +331,7 @@ bool c_gui_game_variant_category_datasource::get_string_id_value(long context, l
     return found;
 }
 
-// @address 0x84f90 ?simple_yield_function@@YA_NPAVc_synchronized_long@@@Z
+// @address 0x94f90 ?simple_yield_function@@YA_NPAVc_synchronized_long@@@Z
 
 static __forceinline void gui_selected_items_game_variant_internal_async_yield_until_done(
     c_synchronized_long *done, bool with_spinner, bool with_idle, long file, long line)
@@ -339,7 +339,7 @@ static __forceinline void gui_selected_items_game_variant_internal_async_yield_u
     async_block_until_done(done, simple_yield_function, with_spinner, with_idle, file, line);
 }
 
-// @address 0x4eda00 ?dispose@c_gui_game_variant_subitem_selectable_item_datasource@@UAAXXZ
+// @address 0x507700 ?dispose@c_gui_game_variant_subitem_selectable_item_datasource@@UAAXXZ
 void c_gui_game_variant_subitem_selectable_item_datasource::dispose()
 {
     m_queue.cancel_and_wait();
@@ -645,7 +645,7 @@ bool c_gui_game_variant_selected_item::get_game_variant(c_game_variant *game_var
     return result;
 }
 
-// @address 0x4ed7d0 ?initialize@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NJW4e_game_engine_type@@W4e_controller_index@@@Z
+// @address 0x5074d0 ?initialize@c_gui_game_variant_subitem_selectable_item_datasource@@UAA_NJW4e_game_engine_type@@W4e_controller_index@@@Z
 bool c_gui_game_variant_subitem_selectable_item_datasource::initialize(long name, e_game_engine_type game_engine_type, e_controller_index controller_index)
 {
     m_name = name;
@@ -685,7 +685,7 @@ bool c_gui_game_variant_subitem_selectable_item_datasource::initialize(long name
     return true;
 }
 
-// @address 0x4ec4b0 ?get_column_names@c_gui_game_variant_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
+// @address 0x507768 ?get_column_names@c_gui_game_variant_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
 void c_gui_game_variant_subitem_selectable_item_datasource::get_column_names(long *const names, long *count)
 {
     *count = 0;

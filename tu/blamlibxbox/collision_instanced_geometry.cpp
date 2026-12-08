@@ -2,7 +2,7 @@
 // @flags /TP /O2 /Oc
 #include "objects/object_reference_types.h"
 #include "physics/collision_types.h"
-// @address 0xb0ab0 ?add_ray_hit@c_instanced_geometry_ray_hit_collector@@MAAXABVphys_collision_proxy@@ABUphys_ray_collector_output@@@Z
+// @address 0xc0890 ?add_ray_hit@c_instanced_geometry_ray_hit_collector@@MAAXABVphys_collision_proxy@@ABUphys_ray_collector_output@@@Z
 
 #include "math/real_math.h"
 #include "structures/structures.h"

@@ -4,18 +4,18 @@
 #include <string.h>
 #include "game/player_traits.h"
 #include "memory/bitstream.h"
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x266df0 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x264e28 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x265048 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x266ea8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
-// @address 0x1c1258 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
-// @address 0x1c1258 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
-// @address 0x264d40 ?initialize@c_game_engine_base_variant@@UAAXXZ
-// @address 0x264dc8 ?validate@c_game_engine_base_variant@@UAAXXZ
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x278240 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x276278 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x276498 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x2782f8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
+// @address 0x1d10f0 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x1d10f0 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x276190 ?initialize@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276218 ?validate@c_game_engine_base_variant@@UAAXXZ
 
 
 
@@ -52,7 +52,7 @@ static __forceinline void game_engine_slayer_traits_initialize_player_traits(c_p
     traits->m_sensor_traits.m_motion_tracker_range = _motion_tracker_range_setting_unchanged;
 }
 
-// @address 0x267920 ?initialize@c_game_engine_slayer_variant@@UAAXXZ
+// @address 0x278d38 ?initialize@c_game_engine_slayer_variant@@UAAXXZ
 void c_game_engine_slayer_variant::initialize()
 {
     c_game_engine_base_variant::initialize();
@@ -73,7 +73,7 @@ void c_game_engine_slayer_variant::initialize()
     game_engine_slayer_traits_initialize_player_traits(&m_leader_traits);
 }
 
-// @address 0x267a00 ?validate@c_game_engine_slayer_variant@@UAAXXZ
+// @address 0x278e18 ?validate@c_game_engine_slayer_variant@@UAAXXZ
 void c_game_engine_slayer_variant::validate()
 {
     c_game_engine_slayer_variant local_variant;
@@ -101,7 +101,7 @@ void c_game_engine_slayer_variant::set(const c_game_engine_slayer_variant *varia
     set_leader_traits(variant->get_leader_traits(), true);
 }
 
-// @address 0x267f08 ?encode@c_game_engine_slayer_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x279320 ?encode@c_game_engine_slayer_variant@@UBAXPAVc_bitstream@@@Z
 void c_game_engine_slayer_variant::encode(c_bitstream *packet) const
 {
     this->c_game_engine_base_variant::encode(packet);
@@ -122,7 +122,7 @@ void c_game_engine_slayer_variant::encode(c_bitstream *packet) const
     m_leader_traits.encode(packet);
 }
 
-// @address 0x268030 ?decode@c_game_engine_slayer_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x279448 ?decode@c_game_engine_slayer_variant@@UAAXPAVc_bitstream@@@Z
 void c_game_engine_slayer_variant::decode(c_bitstream *packet)
 {
     initialize();

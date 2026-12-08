@@ -1,8 +1,8 @@
 // networkinglibxbox/network_statistics.obj: from the records 0x43c8b0 0x43c960 0x43c9d0 0x43cbf0 0x43cc78
 // @flags /TP /O2 /Oc
-// @address 0x43c8b0 ?initialize@c_network_time_statistics@@QAAXJ@Z
-// @address 0x43c960 ?add_event@c_network_time_statistics@@QAAXJ@Z
-// @address 0x43cc78 ?add_event@c_network_window_statistics@@QAAXJ@Z
+// @address 0x453690 ?initialize@c_network_time_statistics@@QAAXJ@Z
+// @address 0x453740 ?add_event@c_network_time_statistics@@QAAXJ@Z
+// @address 0x453a58 ?add_event@c_network_window_statistics@@QAAXJ@Z
 #define NOD3D
 #include "multithreading/synchronization_types.h"
 #include "cseries/cseries_types.h"
@@ -38,7 +38,7 @@ void c_network_time_statistics::add_event(long value)
     m_current.total_values = value + m_current.total_values;
 }
 
-// @address 0x43c9d0 ?check_interval_rollover@c_network_time_statistics@@AAAXXZ
+// @address 0x4537b0 ?check_interval_rollover@c_network_time_statistics@@AAAXXZ
 void c_network_time_statistics::check_interval_rollover()
 {
     unsigned long last = m_interval_start;
@@ -94,7 +94,7 @@ void c_network_window_statistics::add_event(long value)
     m_window_total_values += value;
     m_window_next_entry = (m_window_next_entry + 1) % m_window_size;
 }
-// @address 0x43cbf0 ?reset@c_network_window_statistics@@QAAXXZ
+// @address 0x4539d0 ?reset@c_network_window_statistics@@QAAXXZ
 void c_network_window_statistics::reset()
 {
     unsigned long time_now = NS_NETWORK_TIME_GET();

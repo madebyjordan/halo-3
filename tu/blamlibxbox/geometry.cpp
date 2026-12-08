@@ -11,7 +11,7 @@
 void geometry_compute_points_minimum_bounding_sphere(real_point3d *points, long point_count,
                                                      real_point3d *sphere_center, float *sphere_radius)
 {
-    // match: 0x577aa8: count pinned to 8 drops the guard ble, folds li r31,7, keeps center$ at -32
+    // match: 0x591870: count pinned to 8 drops the guard ble, folds li r31,7, keeps center$ at -32
     __assume(point_count == 8);
     long first_endpoint = 0;
     long second_endpoint = 0;

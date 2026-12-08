@@ -39,35 +39,35 @@
 #include "visibility/visibility_collection.h"
 #include "visibility/visibility_globals.h"
 #include "effects/light_volume_allocator_globals.h"
-// @address 0x11df794 g_light_volume_system_data
+// @address 0x1201f94 g_light_volume_system_data
 __declspec(thread) s_data_array *g_light_volume_system_data;
-// @address 0x11df818 g_light_volume_data
+// @address 0x1202018 g_light_volume_data
 __declspec(thread) s_data_array *g_light_volume_data;
-// @address 0x11df7e8 g_light_volume_gpu_data
-// @address 0x11df838 g_light_volume_gpu_row_data
-// @address 0x11df7f4 g_particle_instance_location_data
-// @address 0x11df814 g_particle_instance_data
+// @address 0x1201fe8 g_light_volume_gpu_data
+// @address 0x1202038 g_light_volume_gpu_row_data
+// @address 0x1201ff4 g_particle_instance_location_data
+// @address 0x1202014 g_particle_instance_data
 // @flags /TP /O2
-// @address 0x2b7278 ?__tls_set_g_light_volume_allocator@@YAXPAX@Z
-// @address 0x2b7420 ?destroy@c_light_volume@@SAXJ@Z
+// @address 0x2ccc70 ?__tls_set_g_light_volume_allocator@@YAXPAX@Z
+// @address 0x2cce18 ?destroy@c_light_volume@@SAXJ@Z
 
 class c_light_volume_system;
 class c_light_volume_states;
 
-// @address 0x119a454 g_light_volume_system_allocation_succeeded
-// @address 0x119a458 g_light_volume_location_allocation_succeeded
-// @address 0x119a45c g_light_volume_allocation_succeeded
+// @address 0x11bcbec g_light_volume_system_allocation_succeeded
+// @address 0x11bcbf0 g_light_volume_location_allocation_succeeded
+// @address 0x11bcbf4 g_light_volume_allocation_succeeded
 extern "C" {
 char g_light_volume_system_allocation_succeeded[4];
 bool g_light_volume_location_allocation_succeeded[4];
 bool g_light_volume_allocation_succeeded[4];
 }
 
-// @address 0x8c43a8 g_effect_budget_limits
-// @address 0x11df7f8 g_light_volume_location_data
+// @address 0x8e6404 g_effect_budget_limits
+// @address 0x1201ff8 g_light_volume_location_data
 
 
-// @address 0x2b6938 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_location_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2cc330 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_location_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_location_allocator>::allocate(unsigned int size, const char *name)
@@ -75,7 +75,7 @@ template<> void *t_restricted_allocation_manager<2,
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x2b69d8 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_location_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2cc3d0 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_location_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_location_allocator>::deallocate(void *memory)
@@ -84,7 +84,7 @@ template<> void t_restricted_allocation_manager<2,
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x2b69f8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2cc3f0 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_allocator>::allocate(unsigned int size, const char *name)
@@ -92,7 +92,7 @@ template<> void *t_restricted_allocation_manager<2,
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x2b6a98 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2cc490 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_allocator>::deallocate(void *memory)
@@ -101,13 +101,13 @@ template<> void t_restricted_allocation_manager<2,
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x2b6ab8 ?__tls_set_g_light_volume_system_allocator@@YAXPAX@Z
+// @address 0x2cc4b0 ?__tls_set_g_light_volume_system_allocator@@YAXPAX@Z
 void __tls_set_g_light_volume_system_allocator(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_light_volume_system_data, (s_data_array *)object);
 }
 
-// @address 0x2b6ad0 ?initialize_for_map@c_light_volume_system@@SAXXZ
+// @address 0x2cc4c8 ?initialize_for_map@c_light_volume_system@@SAXXZ
 void c_light_volume_system::initialize_for_map()
 {
     data_make_valid((s_data_array *)g_light_volume_system_data);
@@ -118,7 +118,7 @@ void c_light_volume_system::initialize_for_map()
     data_make_valid((s_data_array *)g_light_volume_gpu_row_data);
 }
 
-// @address 0x2b6b58 light_volume_system_new
+// @address 0x2cc550 light_volume_system_new
 extern "C" long light_volume_system_new(unsigned char type, long effect_index, long handle, unsigned char pad8, long pad_a, long unused, unsigned char pad_1a)
 {
     long index = -1;
@@ -151,7 +151,7 @@ extern "C" long light_volume_system_new(unsigned char type, long effect_index, l
     return index;
 }
 
-// @address 0x2b6c58 ?add_light_volume_location@c_light_volume_system@@QAAJPBUreal_matrix4x3@@K@Z
+// @address 0x2cc650 ?add_light_volume_location@c_light_volume_system@@QAAJPBUreal_matrix4x3@@K@Z
 long c_light_volume_system::add_light_volume_location(struct real_matrix4x3 const * matrix, unsigned long value)
 {
     s_data_array *systems = (s_data_array *)g_light_volume_system_data;
@@ -182,7 +182,7 @@ __forceinline const c_light_volume_location *c_light_volume::get_parent_location
     return c_light_volume_location::get(m_location_index);
 }
 
-// @address 0x2b71b8 ?destroy@c_light_volume_location@@SAXJ@Z
+// @address 0x2ccbb0 ?destroy@c_light_volume_location@@SAXJ@Z
 void c_light_volume_location::destroy(long location_index)
 {
     c_light_volume_location *location = get(location_index);
@@ -193,7 +193,7 @@ void c_light_volume_location::destroy(long location_index)
     ::datum_delete((s_data_array *)g_light_volume_location_data, location_index);
 }
 
-// @address 0x2b7220 ?add_sibling@c_light_volume_location@@QAAXJ@Z
+// @address 0x2ccc18 ?add_sibling@c_light_volume_location@@QAAXJ@Z
 void c_light_volume_location::add_sibling(long sibling_index)
 {
     if (m_sibling_index == -1)
@@ -216,7 +216,7 @@ static __forceinline void light_volumes_set_uninitialized(float *value)
 }
 
 
-// @address 0x2b7290 ?create@c_light_volume@@SAJEJJK@Z
+// @address 0x2ccc88 ?create@c_light_volume@@SAJEJJK@Z
 long c_light_volume::create(unsigned char type, long location, long definition, unsigned long seed)
 {
     long result = -1;
@@ -250,7 +250,7 @@ long c_light_volume::create(unsigned char type, long location, long definition, 
     return result;
 }
 
-// @address 0x2b7420 ?destroy@c_light_volume@@SAXJ@Z
+// @address 0x2cce18 ?destroy@c_light_volume@@SAXJ@Z
 void c_light_volume::destroy(long light_volume_index)
 {
     c_light_volume *light_volume = get(light_volume_index);
@@ -262,7 +262,7 @@ void c_light_volume::destroy(long light_volume_index)
 }
 
 struct s_function_definition;
-// @address 0x8c442c k_light_volume_states_initial_flags
+// @address 0x8e6488 k_light_volume_states_initial_flags
 extern "C" {
 unsigned long k_light_volume_states_initial_flags;
 }
@@ -270,7 +270,7 @@ unsigned long k_light_volume_states_initial_flags;
 
 
 
-// @address 0x2b6d40 ?query_effect@c_light_volume_system@@QAAXM@Z
+// @address 0x2cc738 ?query_effect@c_light_volume_system@@QAAXM@Z
 void c_light_volume_system::query_effect(float dt)
 {
     if (!(dt <= 0.0f))
@@ -286,7 +286,7 @@ void c_light_volume_system::query_effect(float dt)
     }
 }
 
-// @address 0x2b6dc0 ?frame_advance@c_light_volume_system@@QAAXM@Z
+// @address 0x2cc7b8 ?frame_advance@c_light_volume_system@@QAAXM@Z
 void c_light_volume_system::frame_advance(float dt)
 {
     c_light_volume_states states;
@@ -306,7 +306,7 @@ void c_light_volume_system::frame_advance(float dt)
     set_ever_frame_advanced(true);
 }
 
-// @address 0x2b6ec8 light_volume_system_render
+// @address 0x2cc8c0 light_volume_system_render
 extern "C" void light_volume_system_render(c_light_volume_system *system, long user_index, long pass)
 {
     bool visible = true;
@@ -357,7 +357,7 @@ __forceinline void c_light_volume_system::destroy(long system_index)
     }
 }
 
-// @address 0x14bf30 ?frame_advance_all@c_light_volume_system@@SAXM@Z
+// @address 0x15bfa0 ?frame_advance_all@c_light_volume_system@@SAXM@Z
 void c_light_volume_system::frame_advance_all(float dt)
 {
     if (dt > 0.0f)
@@ -377,7 +377,7 @@ void c_light_volume_system::frame_advance_all(float dt)
 
 
 
-// @address 0x2b7010 light_volume_location_new
+// @address 0x2cca08 light_volume_location_new
 extern "C" long light_volume_location_new(unsigned char type, unsigned long handle, const real_matrix4x3 *matrix, unsigned long value)
 {
     long index = -1;
@@ -414,7 +414,7 @@ extern "C" long light_volume_location_new(unsigned char type, unsigned long hand
     return index;
 }
 
-// @address 0x2b7480 ?frame_advance@c_light_volume@@QAAXMPAVc_light_volume_states@@@Z
+// @address 0x2cce78 ?frame_advance@c_light_volume@@QAAXMPAVc_light_volume_states@@@Z
 void c_light_volume::frame_advance(float dt, c_light_volume_states *states)
 {
     states->set_light_volume(this);
@@ -447,7 +447,7 @@ static __forceinline __vector4 visibility_test_replicate(float value)
     return __vspltw(result, 0);
 }
 
-// @address 0x156d30 visibility_volume_test_sphere_planes
+// @address 0x166da0 visibility_volume_test_sphere_planes
 #ifdef HALO3_64BIT
 __attribute__((used))
 #endif
@@ -459,20 +459,20 @@ extern "C" inline long visibility_volume_test_sphere_planes(const __vector4 *pla
 }
 
 
-// @address 0x9e7ea0 g_visibility_globals
+// @address 0xa09f50 g_visibility_globals
 
 static __forceinline c_visibility_collection *light_volumes_get_global_camera_collection()
 {
     return (c_visibility_collection *)&g_visibility_globals.collection_input;
 }
 
-// @address 0x2b7600 ?render_callback@c_light_volume@@CAXPBXJ@Z
+// @address 0x2ccff8 ?render_callback@c_light_volume@@CAXPBXJ@Z
 void c_light_volume::render_callback(const void *light_volume, long user_data)
 {
     static_cast<const c_light_volume *>(light_volume)->render();
 }
 
-// @address 0x2b7730 ?submit@c_light_volume@@QBAXXZ
+// @address 0x2cd128 ?submit@c_light_volume@@QBAXXZ
 void c_light_volume::submit() const
 {
     const c_light_volume_location *location = c_light_volume_location::get(m_location_index);
@@ -484,7 +484,7 @@ void c_light_volume::submit() const
     }
 }
 
-// @address 0x2b7830 ?evaluate@?$c_editable_property@Vc_light_volume_states@@@@QBAMPBVc_light_volume_states@@@Z
+// @address 0x2cc1b8 ?evaluate@?$c_editable_property@Vc_light_volume_states@@@@QBAMPBVc_light_volume_states@@@Z
 float c_editable_property<c_light_volume_states>::evaluate(const c_light_volume_states *states) const
 {
     return c_editable_property_base::evaluate(states);
@@ -492,7 +492,7 @@ float c_editable_property<c_light_volume_states>::evaluate(const c_light_volume_
 
 
 
-// @address 0x2b78e8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_system_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2cd228 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_system_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_system_allocator>::allocate(unsigned int size, const char *name)
@@ -500,7 +500,7 @@ template<> void *t_restricted_allocation_manager<2,
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x2b7988 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_system_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2cd2c8 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_system_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_system_allocator>::deallocate(void *memory)
@@ -509,7 +509,7 @@ template<> void t_restricted_allocation_manager<2,
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x2b79a8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_location_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2cd2e8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_location_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_location_data_allocator>::allocate(unsigned int size, const char *name)
@@ -520,7 +520,7 @@ template<> void *t_restricted_allocation_manager<2,
     return restricted_region_get_member_address(2, m_member_index);
 }
 
-// @address 0x2b7a48 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_location_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2cd388 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_location_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_location_data_allocator>::deallocate(void *memory)
@@ -529,7 +529,7 @@ template<> void t_restricted_allocation_manager<2,
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x2b7a68 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2cd3a8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_data_allocator>::allocate(unsigned int size, const char *name)
@@ -540,7 +540,7 @@ template<> void *t_restricted_allocation_manager<2,
     return restricted_region_get_member_address(2, m_member_index);
 }
 
-// @address 0x2b7b08 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2cd448 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_data_allocator>::deallocate(void *memory)
@@ -549,7 +549,7 @@ template<> void t_restricted_allocation_manager<2,
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x2b7608 ?render@c_light_volume@@QBAXXZ
+// @address 0x2cd000 ?render@c_light_volume@@QBAXXZ
 void c_light_volume::render() const
 {
     c_light_volume_states states;
@@ -560,7 +560,7 @@ void c_light_volume::render() const
     gpu->render(&states);
 }
 
-// @address 0xea4f8 ?evaluate_scalar@c_function_definition@@QBAMMM@Z
+// @address 0xfa350 ?evaluate_scalar@c_function_definition@@QBAMMM@Z
 
 
 t_light_volume_location_allocator g_light_volume_location_allocator;

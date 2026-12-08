@@ -1,4 +1,4 @@
-// @address 0x8c4488 g_network_session_parameter_message_types
+// @address 0x8e64e4 g_network_session_parameter_message_types
 // networkinglibxbox/network_globals.obj: from the records 0x8efe8 0x8f2b8 0x8f578 0x94ac8 0x122e40 0x3a3cb8 0x3a46e8 0x3a4b10 0x3a4b38
 // @flags /TP /O2 /J /Oc
 #include <xtl.h>
@@ -83,7 +83,7 @@
 #include "networking/transport/transport_security_globals.h"
 #include "networking/network_configuration_globals.h"
 #include "interface/gui_screens/start_menu/gui_start_menu_hq_transfers_item_selected.h"
-// match: 0x8f2b8: the canonical lifecycle header currently collides with online search task types.
+// match: 0x9f178: the canonical lifecycle header currently collides with online search task types.
 #include "networking/logic/life_cycle/life_cycle_globals_types.h"
 #include "main/main_flag_state.h"
 #include "main/main_runtime_globals.h"
@@ -121,20 +121,20 @@
 #include "networking/messages/network_messages_session_parameters.h"
 #include "networking/messages/network_messages_synchronous_results.h"
 // @split_bss
-// @shared_bss 0x82806460..0x8280a3b8
-// @shared_bss 0x828c4448..0x828c446c
+// @shared_bss 0x828274e0..0x8282be60
+// @shared_bss 0x828e64a4..0x828e64c8
 // Tail 0x828c446c..0x828c4470 unpooled: g_webstats_enabled is defined
 // native-extern in network_webstats.cpp (shared ranges forbid native
 // storage); wpl places it by name via data-owners.tsv.
 // @shared_bss_zero_gaps
 
-// @address 0x948f78 main_globals
-// @address 0xf283c8 g_network_session_interface_local_users
-// @address 0x47090 ??_7c_arbitration_overlapped_task@@6B@
-// @address 0x45c54 ??_7c_lsp_search_task@@6B@
-// @address 0x44674 ??_7?$c_http_stored_buffer_downloader@$0DKKB@@@6B@
-// @address 0x96df48 g_game_state_pending_request
-// @address 0x7b0ecc g_network_storage_cache
+// @address 0x96afd8 main_globals
+// @address 0xf84c08 g_network_session_interface_local_users
+// @address 0x47880 ??_7c_arbitration_overlapped_task@@6B@
+// @address 0x4647c ??_7c_lsp_search_task@@6B@
+// @address 0x4193c ??_7?$c_http_stored_buffer_downloader@$0DKKB@@@6B@
+// @address 0x98ffa8 g_game_state_pending_request
+// @address 0x7d1930 g_network_storage_cache
 struct s_online_session_manager_globals;
 
 
@@ -156,7 +156,7 @@ struct s_network_send_state {
     c_network_observer *observer;
     c_network_session *sessions;
 };
-// @address 0x8c4454 g_network_send_state
+// @address 0x8e64b0 g_network_send_state
 
 struct s_network_interfaces
 {
@@ -170,9 +170,9 @@ struct s_network_interfaces
     c_network_session_manager *manager;
 };
 // Xbox groups the eight interface pointers from network_globals.obj and network_life_cycle.obj.
-// @address 0x8c444c g_network_interfaces
+// @address 0x8e64a8 g_network_interfaces
 
-// match: 0x3a3cb8: pooled online globals must share g_online_cached_users as their base anchor.
+// match: 0x3b9b48: pooled online globals must share g_online_cached_users as their base anchor.
 struct network_globals_online_initialization_view
 {
     online_xenon_user_state users[4];
@@ -219,12 +219,12 @@ struct s_network_observer_setup_result
     c_network_observer *observer;
 };
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
 class c_network_message_handler;
 
 
-// @address 0x3a4b10 ?network_startup_transport@@YAXPAX@Z
+// @address 0x3baa00 ?network_startup_transport@@YAXPAX@Z
 void network_startup_transport(void *)
 {
     if (!network_globals.initialized) return;
@@ -244,7 +244,7 @@ void network_shutdown_transport(void *)
   return;
 }
 
-// @address 0x8efe8 ?network_receive@@YAXXZ
+// @address 0x9eea8 ?network_receive@@YAXXZ
 void network_receive(void)
 {
     if (network_globals.initialized)
@@ -292,7 +292,7 @@ void network_send(void)
                 session->m_distributed_world->m_entity_database.process_pending_updates();
         }
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x4097d0: the link loads at -8 from the g_network_send_state base register
+        // match: 0x4202c0: the link loads at -8 from the g_network_send_state base register
         ((c_network_link *)*(void **)((char *)&g_network_send_state - 8))->process_all_channels();
         interfaces.gateway->send_all_pending_messages();
 #else
@@ -308,7 +308,7 @@ void network_send(void)
 // --- 0x8f578 transport transition ---
 
 
-// @address 0x8f578 network_update_transport
+// @address 0x9f440 network_update_transport
 
 void network_update_transport(void)
 {
@@ -326,18 +326,18 @@ void network_update_transport(void)
 }
 
 extern "C" {
-// match: 0x3a3cb8: this unit owns the shared cache that anchors the pooled online initialization globals.
-// @address 0x806460 g_online_cached_users
+// match: 0x3b9b48: this unit owns the shared cache that anchors the pooled online initialization globals.
+// @address 0x8274e0 g_online_cached_users
 online_xenon_user_state g_online_cached_users[4];
 }
 
 // XUSER_SIGNIN_INFO
 
 
-// @address 0x7fc4f8 ?network_globals@@3Us_network_globals@@A
+// @address 0x81d578 ?network_globals@@3Us_network_globals@@A
 s_network_globals network_globals;
 
-// @address 0x7fc368 g_transport_security_globals
+// @address 0x81d3e8 g_transport_security_globals
 s_transport_security_globals g_transport_security_globals;
 
 static __forceinline const s_machine_identifier *transport_unique_identifier_get()
@@ -417,9 +417,9 @@ static __forceinline unsigned __int64 online_user_make_identifier(unsigned long 
     return ((unsigned __int64)c << 32) | low;
 }
 
-// @address 0x94ac8 network_update_online_users
+// @address 0xa4868 network_update_online_users
 
-// @address 0x94ac8
+// @address 0xa4868
 void network_update_online_users(void)
 {
     if (!network_globals.initialized)
@@ -516,7 +516,7 @@ void network_update_online_users(void)
     }
 }
 
-// @address 0x8f2b8 network_update
+// @address 0x9f178 network_update
 extern "C" void network_update(void)
 {
     network_update_transport();
@@ -578,7 +578,7 @@ extern "C" void network_update(void)
                 network_arbitration_globals.status = 2 + !online_arbitration_registration_get_result(&network_arbitration_globals.result);
                 break;
             default:
-                // match: 0x8f2b8: unreachable hint omits dead branch check
+                // match: 0x9f178: unreachable hint omits dead branch check
                 __assume(0);
             }
         }
@@ -613,9 +613,9 @@ extern "C" void network_update(void)
     }
 }
 
-// @address 0x8c444c g_network_link
+// @address 0x8e64a8 g_network_link
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0x8c444c: @shared_bss 0x828c4448..0x828c446c places these pointers only as static datums
+// match: 0x8e64a8: @shared_bss 0x828c4448..0x828c446c places these pointers only as static datums
 static c_network_link *network_globals_link;
 static c_network_message_type_collection *network_globals_message_types;
 #else
@@ -650,11 +650,11 @@ c_network_message_handler *&network_globals_handler_storage()
     return network_globals_message_handler;
 }
 
-// @address 0x80a238 g_online_url_name_globals
+// @address 0x10ed580 g_online_url_name_globals
 #if !defined(_XBOX) || defined(__clang__)
 // The Xbox image places these globals in its shared BSS pool.
 s_online_url_name_globals g_online_url_name_globals;
-// @address 0x808560 g_simulation_globals
+// @address 0x8295e0 g_simulation_globals
 s_simulation_globals g_simulation_globals;
 #endif
 
@@ -684,7 +684,7 @@ static __forceinline network_globals_online_initialization_view &network_globals
     return interfaces;
 #endif
 }
-// @address 0x79e228 g_network_configuration_state
+// @address 0x7be270 g_network_configuration_state
 
 static __forceinline void network_globals_register_message(c_network_message_type_collection *collection, e_network_message_type index, const char *name,
     long flags, long minimum_size, long maximum_size,
@@ -843,7 +843,7 @@ static s_network_observer_setup_result network_globals_observer_setup(bool initi
     return result;
 }
 
-// @address 0x3a3cb8 ?network_initialize@@YAXXZ
+// @address 0x3b9b48 ?network_initialize@@YAXXZ
 void network_initialize()
 {
     bool initialize = network_globals_can_initialize();
@@ -998,7 +998,7 @@ void network_initialize()
     }
 }
 
-// @address 0x3a46e8 ?network_dispose@@YAXXZ
+// @address 0x3ba5d8 ?network_dispose@@YAXXZ
 void network_dispose()
 {
     if (network_globals.initialized)

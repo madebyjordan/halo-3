@@ -10,21 +10,21 @@
 #include "units/motor_task.h"
 #include "units/motor_program_state.h"
 #include "units/motor_request.h"
-// @address 0x38ed88 ?vehicle_surge_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38ee70 ?vehicle_surge_update@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38eec0 ?vehicle_surge_finished@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38eef8 ?unit_phase_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38f020 ?unit_phase_update@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38f258 ?vehicle_close_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38f5f8 ?vehicle_animation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38f698 ?vehicle_animation_finished@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38ed38 ?vehicle_program_default_finished@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38f1f0 ?vehicle_open_finished@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38f3f0 ?vehicle_close_finished@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38f6d0 ?vehicle_program_activate@@YA_NJ@Z
-// @address 0x38f458 ?vehicle_flip_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0xa1ad0 ?vehicle_is_flipped@@YA_NJ@Z
-// @address 0x10f7e8 ?damage_compute_damage_owner_from_object_index@@YAXJPAUs_damage_owner@@@Z
+// @address 0x3a4ca8 ?vehicle_surge_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a4d90 ?vehicle_surge_update@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a4de0 ?vehicle_surge_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a4e18 ?unit_phase_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a4f40 ?unit_phase_update@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a5178 ?vehicle_close_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a5518 ?vehicle_animation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a55b8 ?vehicle_animation_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a4c58 ?vehicle_program_default_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a5110 ?vehicle_open_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a5310 ?vehicle_close_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a55f0 ?vehicle_program_activate@@YA_NJ@Z
+// @address 0x3a5378 ?vehicle_flip_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0xb18b0 ?vehicle_is_flipped@@YA_NJ@Z
+// @address 0x11f6b0 ?damage_compute_damage_owner_from_object_index@@YAXJPAUs_damage_owner@@@Z
 #include <math.h>
 #include "cseries/cseries.h"
 #include "cseries/bit_operations.h"
@@ -73,8 +73,8 @@ struct s_vehicle_phase_motor_state : c_motor_program_state {
 
 #include "game/game_time_access.h"
 
-// @address 0xdd5b0 ?motor_task_allow@@YA_NJW4e_action@@F@Z
-// @address 0xdd7a8 ?motor_task_new@@YAPAVc_motor_task@@JW4e_motor_resource@@JJW4e_motor_task@@W4e_action@@@Z
+// @address 0xed400 ?motor_task_allow@@YA_NJW4e_action@@F@Z
+// @address 0xed5f8 ?motor_task_new@@YAPAVc_motor_task@@JW4e_motor_resource@@JJW4e_motor_task@@W4e_action@@@Z
 
 /* the vehicle-type component embedded in the vehicle datum (0x458) */
 #include "units/vehicle_type_component_internals.h"
@@ -193,7 +193,7 @@ bool unit_phase_update(long object_index, c_motor_task *motor_task)
 }
 
 
-// @address 0x3577d8 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
+// @address 0x36d6b0 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
 
 static __forceinline s_vehicle_close_object *vehicle_close_object_get(long object_index)
 {
@@ -376,8 +376,8 @@ e_motor_result vehicle_flip_submit(long object_index, const c_motor_request *mot
 
 /* the vehicle tag definition (tag_instances[datum->definition_index]); flags bit 0 at 0x388 */
 
-// @address 0x33e620 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x357718 ?motor_task_set_mode_and_state@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJMFJJ_N@Z
+// @address 0x3544f0 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x36d5f0 ?motor_task_set_mode_and_state@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJMFJJ_N@Z
 
 // 0x38f6d0
 bool vehicle_program_activate(long object_index)
@@ -407,7 +407,7 @@ static __forceinline void vehicle_motor_program_open_pause(s_vehicle_close_objec
         state->animation_state = 2;
     }
 }
-// @address 0x38f058 ?vehicle_open_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a4f78 ?vehicle_open_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result vehicle_open_submit(long object_index, const c_motor_request *motor_request)
 {
     e_motor_result result = _motor_result_none;
@@ -430,7 +430,7 @@ e_motor_result vehicle_open_submit(long object_index, const c_motor_request *mot
     return result;
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float vehicle_motor_program_suspension_epsilon = 0.0001f;
 extern "C" {
 
@@ -473,7 +473,7 @@ static __forceinline object_region_information *vehicle_motor_program_suspension
     vehicle_datum *vehicle = (vehicle_datum *)object_get(object_index);
     return (object_region_information *)((char *)vehicle + vehicle->object.region_information.offset);
 }
-// @address 0x38feb0 ?update_suspension@@YA_NJ_N@Z
+// @address 0x3a5dd0 ?update_suspension@@YA_NJ_N@Z
 bool update_suspension(long object_index, bool update)
 {
     bool played_sound = false;
@@ -571,7 +571,7 @@ const float k_vehicle_impulse_airborne_decay = 0.25f;
 
 
 
-// @address 0x38f7c0 vehicle_impulse_update
+// @address 0x3a56e0 vehicle_impulse_update
 extern "C" bool vehicle_impulse_update(long object_index)
 {
     bool result = false;
@@ -651,9 +651,9 @@ static __forceinline short vehicle_motor_program_flip_body_index(const c_havok_c
     return VALID_INDEX(index, component->m_rigid_bodies.getSize()) ? index : NONE;
 }
 
-// match: 0x38f9e0: precise mode is required for fenv_access(on) to compile (C3198); the pair blocks FP reassociation in the flip-speed inline.
+// match: 0x3a5900: precise mode is required for fenv_access(on) to compile (C3198); the pair blocks FP reassociation in the flip-speed inline.
 #pragma float_control(precise, on, push)
-// match: 0x38f9e0: fenv_access(on) blocks FP reassociation in the flip-speed inline; removing the block reassociates caller fdiv/fmuls (xsame: +103 lines).
+// match: 0x3a5900: fenv_access(on) blocks FP reassociation in the flip-speed inline; removing the block reassociates caller fdiv/fmuls (xsame: +103 lines).
 #pragma fenv_access(on)
 static __forceinline float vehicle_motor_program_flip_speed(float height, float seconds_per_tick, const real_bounds *bounds)
 {
@@ -662,9 +662,9 @@ static __forceinline float vehicle_motor_program_flip_speed(float height, float 
     float maximum = bounds->upper;
     return minimum_result < maximum ? MAX(height / seconds_per_tick * -2.0f, minimum) : maximum;
 }
-// match: 0x38f9e0: restores default FP contraction after the flip-speed inline.
+// match: 0x3a5900: restores default FP contraction after the flip-speed inline.
 #pragma fenv_access(off)
-// match: 0x38f9e0: pops the precise mode pushed above.
+// match: 0x3a5900: pops the precise mode pushed above.
 #pragma float_control(pop)
 
 static __forceinline real_vector3d *vehicle_motor_program_flip_cross(const real_vector3d *a, const real_vector3d *b, real_vector3d *result)
@@ -710,7 +710,7 @@ static __forceinline void vehicle_motor_program_flip_adjust_axis(
     axis->k += scale * k;
 }
 
-// @address 0x38f9e0
+// @address 0x3a5900
 bool vehicle_update_flipping(long vehicle_index)
 {
     bool result = false;
@@ -844,13 +844,13 @@ __forceinline bool c_vehicle_type_component::vector_is_upsides_down(long vehicle
         result = vehicle_type_vector_is_upsides_down(up, 0.0f);
         break;
     default:
-        // match: 0x390358: unreachable default omits the switch bounds guard inlined into the caller; without it the caller grows by 12B.
+        // match: 0x3a6278: unreachable default omits the switch bounds guard inlined into the caller; without it the caller grows by 12B.
         __assume(0);
     }
     return result;
 }
 
-// @address 0x390358
+// @address 0x3a6278
 void compute_airborne_ticks(long vehicle_index, s_havok_vehicle_physics_instance *instance)
 {
     vehicle_datum *vehicle = (vehicle_datum *)object_get(vehicle_index);
@@ -919,7 +919,7 @@ static __forceinline vehicle_datum *vehicle_motor_program_update_get(long object
 }
 static __forceinline c_animation_manager *vehicle_motor_program_animation_get(vehicle_datum *vehicle)
 {
-    // match: 0x390550: vehicle_program_update reloads the animation block offset at 0x390e7c after valid().
+    // match: 0x3a6470: vehicle_program_update reloads the animation block offset at 0x390e7c after valid().
     const volatile short &offset = vehicle->object.animation.offset;
     return (c_animation_manager *)((char *)vehicle + offset);
 }
@@ -933,7 +933,7 @@ static __forceinline void vehicle_motor_program_rebuild_phantom(c_havok_componen
                 havok_object_rebuild(component->m_object_index, 0);
         } else if (TEST_BIT(component->m_flags, 14)) {
             havok_object_rebuild(component->m_object_index,
-                // match: 0x390550: identity rotate keeps the shift-and-mask extract separate.
+                // match: 0x3a6470: identity rotate keeps the shift-and-mask extract separate.
                 _rotl(object_flags, 0) & 1);
         }
     }
@@ -959,7 +959,7 @@ static __forceinline bool vehicle_motor_program_animation_active(c_animation_man
     return manager && manager->valid() && !bit_test(manager->m_flags, 0) &&
         !manager->state_channel_paused();
 }
-// @address 0x390550
+// @address 0x3a6470
 bool vehicle_program_update(long vehicle_index, s_animation_control_data *control_data)
 {
     s_animation_control_data control;
@@ -1079,7 +1079,7 @@ bool vehicle_program_update(long vehicle_index, s_animation_control_data *contro
                     }
                 }
             }
-            // match: 0x390550: zero-bit rotate preserves 32-bit GPR value
+            // match: 0x3a6470: zero-bit rotate preserves 32-bit GPR value
             if (TEST_BIT(_rotl(_rotl(vehicle->unit.control_flags, 0), 0), 0))
                 vehicle->unit.unit_flags |= FLAG(22);
             else

@@ -56,31 +56,31 @@ enum e_infection_initial_zombie_count_settings {
     _initial_zombies_one
 };
 }
-// @address 0x2f2b70 ?player_left@c_infection_engine@@UBAXJ@Z
-// @address 0x2f2dd0 ?apply_game_engine_traits_for_player@c_infection_engine@@UBAXJPAVc_player_traits@@@Z
-// @address 0x2ef358 ?find_selected_area@?$c_area_set@Vc_area@@$0M@@@QAAPAVc_area@@XZ
-// @address 0x351e38 ?player_in_multiplayer_object_boundary@@YA_NJPBUs_multiplayer_object_boundary_geometry_data@@@Z
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x29b5e8 ?adjust_player_stat@c_game_statborg@@QAAXJW4e_statborg_entry@@FJ_N@Z
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
-// @address 0xf6048 ?game_engine_get_statborg@@YAPAVc_game_statborg@@XZ
-// @address 0x206e50 ?game_engine_get_player_kills@@YAJJ@Z
-// @address 0x208758 ?game_engine_end_round_with_winner@@YAXJ_NW4e_game_engine_end_condition@@@Z
-// @address 0x27b730 ?game_engine_limited_lives_active@@YA_NXZ
-// @address 0x209ef0 ?game_engine_player_is_out_of_lives@@YA_NJ@Z
-// @address 0x29e4a8 ?game_engine_scoring_build_score_list@@YAXPAUs_game_engine_score_list@@J_N@Z
-// @address 0x24fc40 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
-// @address 0x244bb8 ?game_results_statistic_increment@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
-// @address 0xa7970 ?next@c_player_in_game_iterator@@QAA_NXZ
-// @address 0x3a97c0 ?simulation_action_game_engine_globals_update@@YAXK@Z
-// @address 0x3a9a60 ?simulation_action_game_statborg_update@@YAXK@Z
-// @address 0x2f3b40 ?apply_simulation_update@c_infection_engine@@UBA_NKJPBX@Z
-// @address 0x2f4088 ?compute_zombie_team_bitvector@@YAXXZ
-// @address 0x2f42d0 ?human_count@@YAJXZ
-// @address 0x2f43b8 ?get_last_human_player_index@@YAJXZ
-// @address 0x2f4490 ?get_round_seconds_elapsed@@YAJXZ
-// @address 0x2f4658 ?get_winner_player_index@@YAJXZ
-// @address 0x8c43d8 g_infection_variant
+// @address 0x3089b8 ?player_left@c_infection_engine@@UBAXJ@Z
+// @address 0x308c18 ?apply_game_engine_traits_for_player@c_infection_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x305198 ?find_selected_area@?$c_area_set@Vc_area@@$0M@@@QAAPAVc_area@@XZ
+// @address 0x367d10 ?player_in_multiplayer_object_boundary@@YA_NJPBUs_multiplayer_object_boundary_geometry_data@@@Z
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x2aca78 ?adjust_player_stat@c_game_statborg@@QAAXJW4e_statborg_entry@@FJ_N@Z
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0x105f10 ?game_engine_get_statborg@@YAPAVc_game_statborg@@XZ
+// @address 0x2175a0 ?game_engine_get_player_kills@@YAJJ@Z
+// @address 0x218ea8 ?game_engine_end_round_with_winner@@YAXJ_NW4e_game_engine_end_condition@@@Z
+// @address 0x28cb58 ?game_engine_limited_lives_active@@YA_NXZ
+// @address 0x21a640 ?game_engine_player_is_out_of_lives@@YA_NJ@Z
+// @address 0x2afc48 ?game_engine_scoring_build_score_list@@YAXPAUs_game_engine_score_list@@J_N@Z
+// @address 0x261080 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
+// @address 0x255768 ?game_results_statistic_increment@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
+// @address 0xb7750 ?next@c_player_in_game_iterator@@QAA_NXZ
+// @address 0x3bfbd0 ?simulation_action_game_engine_globals_update@@YAXK@Z
+// @address 0x3bfe70 ?simulation_action_game_statborg_update@@YAXK@Z
+// @address 0x309988 ?apply_simulation_update@c_infection_engine@@UBA_NKJPBX@Z
+// @address 0x309ed0 ?compute_zombie_team_bitvector@@YAXXZ
+// @address 0x30a118 ?human_count@@YAJXZ
+// @address 0x30a200 ?get_last_human_player_index@@YAJXZ
+// @address 0x30a2d8 ?get_round_seconds_elapsed@@YAJXZ
+// @address 0x30a4a0 ?get_winner_player_index@@YAJXZ
+// @address 0x8e6434 g_infection_variant
 #if !defined(_XBOX) || defined(__clang__)
 // The port links the variant pointer by its C name (game/game_engine_infection_globals.h): game_results.cpp
 // reads it for medal scoring, so this unit owns the one external definition.
@@ -91,17 +91,17 @@ c_game_engine_infection_variant *g_infection_variant;
 
 struct s_game_engine_globals;
 
-// @address 0x42208 ??_7c_infection_engine@@6B@
-// @address 0x79d43c ?internal_infection_engine@@3Vc_infection_engine@@A
+// @address 0x42840 ??_7c_infection_engine@@6B@
+// @address 0x7bd488 ?internal_infection_engine@@3Vc_infection_engine@@A
 c_infection_engine internal_infection_engine;
 
-// @address 0x45fc50 ?get_type@c_infection_engine@@UBAJXZ
+// @address 0x43eec8 ?get_type@c_infection_engine@@UBAJXZ
 long c_infection_engine::get_type() const
 {
     return _game_engine_infection;
 }
 
-// @address 0x2f22d8 ?initialize_for_new_map@c_infection_engine@@UBA_NXZ
+// @address 0x308120 ?initialize_for_new_map@c_infection_engine@@UBA_NXZ
 bool c_infection_engine::initialize_for_new_map() const
 {
     game_options *options = &((game_globals_storage *)tls_game_globals())->options;
@@ -134,7 +134,7 @@ static __forceinline game_engine_infection_state *infection_globals()
 }
 }
 
-// @address 0x2f2290 ?get_player_team_designator@c_infection_engine@@UBA?AW4e_multiplayer_team_designator@@J@Z
+// @address 0x3080d8 ?get_player_team_designator@c_infection_engine@@UBA?AW4e_multiplayer_team_designator@@J@Z
 e_multiplayer_team_designator c_infection_engine::get_player_team_designator(long player_index) const
 {
     e_multiplayer_team_designator result = _multiplayer_team_designator_defender;
@@ -143,7 +143,7 @@ e_multiplayer_team_designator c_infection_engine::get_player_team_designator(lon
     return result;
 }
 
-// @address 0x2f23b8 ?dispose_from_old_map@c_infection_engine@@UBAXXZ
+// @address 0x308200 ?dispose_from_old_map@c_infection_engine@@UBAXXZ
 void c_infection_engine::dispose_from_old_map() const
 {
     g_infection_variant = 0;
@@ -156,14 +156,14 @@ static __forceinline long infection_game_engine_round_time_get()
     return game_time_get() - ((s_game_engine_globals *)tls_game_engine_globals())->round_start_time;
 }
 
-// @address 0x2f38b8 ?team_is_enemy@c_infection_engine@@UBA_NW4e_game_team@@0@Z
+// @address 0x309700 ?team_is_enemy@c_infection_engine@@UBA_NW4e_game_team@@0@Z
 bool c_infection_engine::team_is_enemy(e_game_team team, e_game_team other_team) const
 {
     return ((infection_globals()->zombie_teams & (1 << other_team)) != 0) -
            ((infection_globals()->zombie_teams & (1 << team)) != 0) != 0;
 }
 
-// @address 0x2f3910 ?test_flag@c_infection_engine@@UBA_NJ@Z
+// @address 0x309758 ?test_flag@c_infection_engine@@UBA_NJ@Z
 bool c_infection_engine::test_flag(long flag) const
 {
     bool result = false;
@@ -176,7 +176,7 @@ bool c_infection_engine::test_flag(long flag) const
     return result;
 }
 
-// @address 0x2f3928 ?build_simulation_baseline@c_infection_engine@@UBAXJPAX@Z
+// @address 0x309770 ?build_simulation_baseline@c_infection_engine@@UBAXJPAX@Z
 void c_infection_engine::build_simulation_baseline(long state_data_size, void *state_data) const
 {
     s_infection_engine_state_data *state = (s_infection_engine_state_data *)state_data;
@@ -184,7 +184,7 @@ void c_infection_engine::build_simulation_baseline(long state_data_size, void *s
     build_global_baseline((s_game_engine_state_data *)state);
 }
 
-// @address 0x2f3988 ?build_simulation_update@c_infection_engine@@UBAXPAKJPAX@Z
+// @address 0x3097d0 ?build_simulation_update@c_infection_engine@@UBAXPAKJPAX@Z
 void c_infection_engine::build_simulation_update(unsigned long *update_mask, long state_data_size, void *state_data) const
 {
     s_infection_engine_state_data *state = (s_infection_engine_state_data *)state_data;
@@ -265,7 +265,7 @@ long get_round_seconds_elapsed()
     return (long)game_ticks_to_seconds((float)infection_game_engine_round_time_get());
 }
 
-// @address 0x42e650 ?get_simulation_entity_type@c_infection_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x415190 ?get_simulation_entity_type@c_infection_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_infection_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_infection_engine_globals;
@@ -275,7 +275,7 @@ class c_game_engine;
 static __forceinline c_game_statborg *infection_get_statborg() {
     return current_game_engine() ? &((s_game_engine_globals *)tls_game_engine_globals())->statborg : 0;
 }
-// @address 0x2f2580 ?stats_reset_for_round_switch@c_infection_engine@@UBAXXZ
+// @address 0x3083c8 ?stats_reset_for_round_switch@c_infection_engine@@UBAXXZ
 void c_infection_engine::stats_reset_for_round_switch() const {
     c_game_statborg *statborg=infection_get_statborg();
     if(statborg) {
@@ -287,7 +287,7 @@ void c_infection_engine::stats_reset_for_round_switch() const {
         }
     }
 }
-// @address 0x2f28e8 ?is_multiplayer_object_type_allowed@c_infection_engine@@UBA_NJ@Z
+// @address 0x308730 ?is_multiplayer_object_type_allowed@c_infection_engine@@UBA_NJ@Z
 bool c_infection_engine::is_multiplayer_object_type_allowed(long type) const
 {
     bool result = true;
@@ -299,7 +299,7 @@ static __forceinline bool infection_is_predicted() { bool result=false; if(tls_g
 static __forceinline bool infection_is_authoritative() { return !infection_is_predicted(); }
 static __forceinline game_engine_infection_engine_globals *infection_engine_globals() { return (game_engine_infection_engine_globals
     *)tls_game_engine_globals(); }
-// @address 0x2f2a10 ?player_added@c_infection_engine@@UBAXJ@Z
+// @address 0x308858 ?player_added@c_infection_engine@@UBAXJ@Z
 void c_infection_engine::player_added(long player_index) const
 {
     if (infection_is_authoritative()) {
@@ -315,7 +315,7 @@ void c_infection_engine::player_added(long player_index) const
     }
 }
 struct s_game_engine_event_data;
-// @address 0x2f2ae8 ?emit_game_start_event@c_infection_engine@@UBAXJ@Z
+// @address 0x308930 ?emit_game_start_event@c_infection_engine@@UBAXJ@Z
 void c_infection_engine::emit_game_start_event(long player_index) const
 {
     if (!infection_is_predicted()) {
@@ -342,7 +342,7 @@ void c_infection_engine::player_left(long player_index) const
         game_engine_get_statborg()->adjust_player_stat(player_index, _statborg_entry_infection_time_as_human, (short)get_round_seconds_elapsed(), -1, false);
     }
 }
-// @address 0x2f2c10 ?player_changed_indices@c_infection_engine@@UBAXJJ@Z
+// @address 0x308a58 ?player_changed_indices@c_infection_engine@@UBAXJJ@Z
 void c_infection_engine::player_changed_indices(long old_index, long new_index) const {
     if(infection_is_authoritative()) {
         long old_absolute=datum_index_to_absolute_index(old_index);
@@ -359,7 +359,7 @@ static __forceinline player_datum *infection_player_get(long player_index) {
     return &((player_datum *)tls_player_data()->data)[datum_index_to_absolute_index(player_index)];
 }
 }
-// @address 0x2f2ce8 ?player_about_to_spawn@c_infection_engine@@UBAXJ@Z
+// @address 0x308b30 ?player_about_to_spawn@c_infection_engine@@UBAXJ@Z
 void c_infection_engine::player_about_to_spawn(long player_index) const {
     long absolute_index=datum_index_to_absolute_index(player_index);
     infection_engine_globals()->infection.infection_kills[absolute_index]=0;
@@ -384,7 +384,7 @@ static __forceinline bool infection_player_is_human(long player_index) {
     long absolute_index=datum_index_to_absolute_index(player_index);
     return player_index!=-1 && !infection_engine_globals()->infection.zombie_flags.test(absolute_index) && !game_engine_player_is_out_of_lives(player_index);
 }
-// @address 0x2f3e48 player_is_zombie
+// @address 0x309c90 player_is_zombie
 extern "C" bool player_is_zombie(long player_index) { return infection_player_is_zombie(player_index); }
 
 static __forceinline bool infection_safe_havens_enabled()
@@ -421,7 +421,7 @@ void c_infection_engine::apply_game_engine_traits_for_player(long player_index, 
     }
 }
 
-// @address 0x2f2f28 ?assemble_spawn_influencers_for_player@c_infection_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
+// @address 0x308d70 ?assemble_spawn_influencers_for_player@c_infection_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
 void c_infection_engine::assemble_spawn_influencers_for_player(long player_index, s_netgame_goal_influencer *influencers, long *influencer_count) const
 {
     *influencer_count = 0;
@@ -440,7 +440,7 @@ void c_infection_engine::assemble_spawn_influencers_for_player(long player_index
     }
 }
 
-// @address 0x2f3340 ?player_update@c_infection_engine@@UBAXJ@Z
+// @address 0x309188 ?player_update@c_infection_engine@@UBAXJ@Z
 void c_infection_engine::player_update(long player_index) const
 {
     this->c_game_engine::player_update(player_index);
@@ -467,7 +467,7 @@ void c_infection_engine::player_update(long player_index) const
     }
 }
 
-// @address 0x2f3480 ?get_hud_interface_state@c_infection_engine@@UBAXJPAUgame_engine_interface_state@@@Z
+// @address 0x3092c8 ?get_hud_interface_state@c_infection_engine@@UBAXJPAUgame_engine_interface_state@@@Z
 void c_infection_engine::get_hud_interface_state(long player_index, game_engine_interface_state *view) const
 {
     if (player_is_zombie(player_index))
@@ -541,7 +541,7 @@ static __forceinline long infection_total_players_in_game()
     return tls_players_globals()->count;
 }
 }
-// @address 0x2f44f0 ?get_initial_zombie_count@@YAJXZ
+// @address 0x30a338 ?get_initial_zombie_count@@YAJXZ
 long get_initial_zombie_count()
 {
     long zombie_count = 0;
@@ -599,7 +599,7 @@ long get_winner_player_index(void)
     }
     return tied ? -1 : winner;
 }
-// match: 0x2f47b0: canonical const accessor changes narrowing; keep the original non-const read locally.
+// match: 0x30a5f8: canonical const accessor changes narrowing; keep the original non-const read locally.
 static __forceinline short infection_get_player_stat(c_game_statborg *statborg, long player, long stat)
 {
     return statborg->m_player_stats[(unsigned short)player][stat];
@@ -632,10 +632,10 @@ int compare_by_infection_time(const void *a, const void *b) {
         return a_infection_time-b_infection_time;
     }
 }
-// @address 0x8d430 qsort
+// @address 0x9d3b8 qsort
 struct s_game_engine_event_data;
 
-// @address 0x2f2670 ?prepare_for_new_state@c_infection_engine@@UBAXJ@Z
+// @address 0x3084b8 ?prepare_for_new_state@c_infection_engine@@UBAXJ@Z
 void c_infection_engine::prepare_for_new_state(long new_state) const
 {
     if (infection_is_authoritative() && new_state == 3) {
@@ -693,7 +693,7 @@ void c_infection_engine::prepare_for_new_state(long new_state) const
     }
 }
 
-// @address 0x2f3ca0 ?choose_new_zombies@@YAXJ@Z
+// @address 0x309ae8 ?choose_new_zombies@@YAXJ@Z
 void choose_new_zombies(long desired)
 {
     long total = 0, non_zombies = 0;
@@ -727,7 +727,7 @@ void choose_new_zombies(long desired)
     }
 }
 
-// @address 0x2f3f28 ?player_set_zombie_status@@YAXJ_N0@Z
+// @address 0x309d70 ?player_set_zombie_status@@YAXJ_N0@Z
 void player_set_zombie_status(long player_index, bool zombie, bool starting)
 {
     long absolute_index = datum_index_to_absolute_index(player_index);
@@ -742,7 +742,7 @@ void player_set_zombie_status(long player_index, bool zombie, bool starting)
     }
 }
 
-// @address 0x2f3fe8 infection_handle_player_infection
+// @address 0x309e30 infection_handle_player_infection
 void infection_handle_player_infection(long p0, bool p1)
 {
     int tr11;
@@ -767,7 +767,7 @@ void infection_handle_player_infection(long p0, bool p1)
     return;
 }
 
-// @address 0x2f4170 ?end_round@@YAXXZ
+// @address 0x309fb8 ?end_round@@YAXXZ
 void end_round()
 {
     c_game_statborg *stats = infection_get_statborg();
@@ -804,7 +804,7 @@ static __forceinline void infection_initialize_event(long type, long index, s_ga
 }
 }
 
-// @address 0x2f2fb8 ?player_killed_player@c_infection_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x308e00 ?player_killed_player@c_infection_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 void c_infection_engine::player_killed_player(long killer, long assistant, long victim, bool betrayal, c_flags<e_game_engine_kill_flags,
     long, 24> flags, long damage) const
 {
@@ -930,7 +930,7 @@ static __forceinline void game_engine_infection_announce_last_human(long player_
     game_engine_send_event(&event);
 }
 }
-// @address 0x2f3500 ?update@c_infection_engine@@UBAXXZ
+// @address 0x309348 ?update@c_infection_engine@@UBAXXZ
 void c_infection_engine::update() const
 {
     if (infection_is_authoritative()) {
@@ -1002,7 +1002,7 @@ void c_infection_engine::update() const
     }
 }
 
-// @address 0x2f23c8 ?initialize_for_new_round@c_infection_engine@@UBA_NXZ
+// @address 0x308210 ?initialize_for_new_round@c_infection_engine@@UBA_NXZ
 bool c_infection_engine::initialize_for_new_round() const
 {
     if (infection_safe_havens_enabled())

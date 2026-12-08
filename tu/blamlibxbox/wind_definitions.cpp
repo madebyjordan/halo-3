@@ -3,22 +3,22 @@
 
 
 #include <math.h>
-// @address 0x81dc34 ?g_wind_values@@3Us_wind_values@@A
+// @address 0x83f7a0 ?g_wind_values@@3Us_wind_values@@A
 #include "scenario/wind_definitions.h"
 #include "main/game_tick_time_samples.h"
-// @address 0x58968 k_wind_texture_offset_scale
-// @rdata 0x82058968..0x8205896c
+// @address 0x59830 k_wind_texture_offset_scale
+// @rdata 0x82059830..0x82059834
 extern "C" {
 const float k_wind_texture_offset_scale = 1048576.0f;
 }
 // @rdata-end
-// @address 0x5896c k_wind_speed_to_feet_per_second
-// @rdata 0x8205896c..0x82058970
+// @address 0x59834 k_wind_speed_to_feet_per_second
+// @rdata 0x82059834..0x82059838
 extern "C" {
 const float k_wind_speed_to_feet_per_second = 0.14666666f;
 }
 // @rdata-end
-// @address 0x57ed30 ?update@s_wind_definition@@QBAXPAUs_wind_values@@@Z
+// @address 0x594e20 ?update@s_wind_definition@@QBAXPAUs_wind_values@@@Z
 void s_wind_definition::update(s_wind_values *values) const
 {
     s_wind_values *state = &g_wind_values;

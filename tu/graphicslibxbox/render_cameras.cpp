@@ -2,8 +2,8 @@
 // @flags /TP /O2 /Oc
 #include "render/render_camera_types.h"
 #include "render/render_camera_projection.h"
-// @address 0x148950 ?render_camera_build_viewport_frustum_bounds@@YA_NPBUrender_camera@@PATreal_rectangle2d@@@Z
-// @address 0x4470d0 ?rasterizer_main_get_video_mode@@YAPAUXVIDEO_MODE@@XZ
+// @address 0x1589c0 ?render_camera_build_viewport_frustum_bounds@@YA_NPBUrender_camera@@PATreal_rectangle2d@@@Z
+// @address 0x45dca8 ?rasterizer_main_get_video_mode@@YAPAUXVIDEO_MODE@@XZ
 
 #include "math/real_math.h"
 #include "math/matrix_math.h"
@@ -29,7 +29,7 @@
 #include "interface/interface_globals.h"
 extern "C" {
 // 32 view configs: index 0 selects standard aspect, index 1 widescreen.
-// @address 0x730bb8 k_interface_splitscreen_view_configs
+// @address 0x750bb8 k_interface_splitscreen_view_configs
 const view_config k_interface_splitscreen_view_configs[2][4][4] = {
     {
         { { 0.0f, 0.0f, 1.0f, 1.0f, 0 }, { 0.0f, 0.0f, 0.0f, 0.0f, 0 },
@@ -53,7 +53,7 @@ const view_config k_interface_splitscreen_view_configs[2][4][4] = {
     }
 };
 }
-// @address 0x25888 k_observer_default_aspect_ratio
+// @address 0x258e8 k_observer_default_aspect_ratio
 
 union rectangle2d;
 union rectangle2d;
@@ -91,7 +91,7 @@ static __forceinline void get_fullscreen_render_pixel_bounds(rectangle2d *bounds
  bounds->x1 = (short)c_rasterizer::render_globals.width;
  bounds->y1 = (short)c_rasterizer::render_globals.height;
 }
-// @address 0x148468 ?render_view_compute_fullscreen_bounds@@YAXPAUrender_camera@@@Z
+// @address 0x1584d8 ?render_view_compute_fullscreen_bounds@@YAXPAUrender_camera@@@Z
 void render_view_compute_fullscreen_bounds(struct render_camera * camera) {
  get_fullscreen_render_pixel_bounds(&camera->fullscreen_pixel_bounds);
  ::c_rasterizer::get_fullscreen_render_title_safe_pixel_bounds(&camera->fullscreen_title_safe_pixel_bounds);
@@ -100,7 +100,7 @@ void render_view_compute_fullscreen_bounds(struct render_camera * camera) {
  camera->window_title_safe_pixel_bounds = camera->fullscreen_title_safe_pixel_bounds;
 }
 
-// match: 0x148950: __restrict on camera hoists the frustum_adjustment load above the frustum_bounds stores (sinks below + recolors r8->r11 without it)
+// match: 0x1589c0: __restrict on camera hoists the frustum_adjustment load above the frustum_bounds stores (sinks below + recolors r8->r11 without it)
 bool render_camera_build_viewport_frustum_bounds(const render_camera * __restrict camera, real_rectangle2d *frustum_bounds)
 {
     rectangle2d window_bounds = camera->window_pixel_bounds;
@@ -135,8 +135,8 @@ bool render_camera_build_viewport_frustum_bounds(const render_camera * __restric
 }
 
 // Scale interface bounds for the Xenon scaler.
-// @address 0x148bc8 rectangle2d_scale_around_origin
-// match: 0x148bc8: __restrict on scale pins the scale.x/scale.y loads above the bounds stores (short-convert chain recolors + reorders without it)
+// @address 0x158c38 rectangle2d_scale_around_origin
+// match: 0x158c38: __restrict on scale pins the scale.x/scale.y loads above the bounds stores (short-convert chain recolors + reorders without it)
 extern "C" void rectangle2d_scale_around_origin(rectangle2d *bounds, const real_point2d * __restrict scale)
 {
     bounds->x0 = (short)((float)bounds->x0 * scale->x);
@@ -145,7 +145,7 @@ extern "C" void rectangle2d_scale_around_origin(rectangle2d *bounds, const real_
     bounds->y1 = (short)((float)bounds->y1 * scale->y);
 }
 
-// @address 0x1570a8 render_camera_compute_projected_diameter
+// @address 0x167118 render_camera_compute_projected_diameter
 float render_camera_compute_projected_diameter(const render_projection *projection, const real_point3d *center, float radius)
 {
     float depth = projection->world_to_view.forward.k * center->x +
@@ -182,7 +182,7 @@ const view_config &splitscreen_view_config(bool widescreen, long count, long scr
     return k_interface_splitscreen_view_configs[widescreen][count - 1][screen];
 }
 
-// @address 0x148608 ?render_view_compute_window_bounds@@YAXJJPATrectangle2d@@0@Z
+// @address 0x158678 ?render_view_compute_window_bounds@@YAXJJPATrectangle2d@@0@Z
 void render_view_compute_window_bounds(long screen, long arrangement, rectangle2d *bounds, rectangle2d *clipped)
 {
     rectangle2d fullscreen_bounds;
@@ -211,8 +211,8 @@ void render_view_compute_window_bounds(long screen, long arrangement, rectangle2
     render_cameras_calculate_safe_bounds(bounds, &safe_bounds, clipped);
 }
 
-// @address 0x8977a0 g_chud_draw_globals
-// @rdata 0x8202490c
+// @address 0x8b9318 g_chud_draw_globals
+// @rdata 0x8202496c
 static const float k_render_cameras_normalize_epsilon = 0.0001f;
 static __forceinline void render_cameras_normalize3d(real_vector3d *vector)
 {
@@ -225,7 +225,7 @@ static __forceinline void render_cameras_normalize3d(real_vector3d *vector)
         vector->k *= inverse;
     }
 }
-// @address 0x167268 ??0c_curved_hud_test@@QAA@XZ
+// @address 0x1772d8 ??0c_curved_hud_test@@QAA@XZ
 c_curved_hud_test::c_curved_hud_test()
 {
     memset(this, 0, sizeof(*this));
@@ -258,9 +258,9 @@ c_curved_hud_test::c_curved_hud_test()
 }
 
 extern "C" {
-// @address 0x72cafe g_render_camera_cinematic_widescreen_scale_enabled
+// @address 0x74cafe g_render_camera_cinematic_widescreen_scale_enabled
 bool g_render_camera_cinematic_widescreen_scale_enabled = true;
-// @address 0x58840 k_render_camera_cinematic_widescreen_scale
+// @address 0x59708 k_render_camera_cinematic_widescreen_scale
 const float k_render_camera_cinematic_widescreen_scale = 0.5625f;
 }
 static __forceinline float render_cameras_half_field_of_view(const render_camera *camera)
@@ -274,9 +274,9 @@ static __forceinline bool render_cameras_cinematic_active()
         result = cinematic_globals->in_progress;
     return result;
 }
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float render_cameras_projection_epsilon = 0.0001f;
-// match: 0x148ff8: aggregate helper retains the tangent operand rank.
+// match: 0x159068: aggregate helper retains the tangent operand rank.
 static __forceinline render_cameras_projection_factors render_cameras_compute_projection_factors(
     const render_camera_projection *projection, float half_field_of_view)
 {
@@ -285,7 +285,7 @@ static __forceinline render_cameras_projection_factors render_cameras_compute_pr
     factors.aspect = projection->width / projection->height;
     return factors;
 }
-// match: 0x148ff8: aggregate helper retains the vertical-scale operand rank.
+// match: 0x159068: aggregate helper retains the vertical-scale operand rank.
 static __forceinline render_cameras_vertical_factors render_cameras_compute_vertical_factors(
     const render_camera_projection *projection, short display_height)
 {
@@ -299,10 +299,10 @@ static __forceinline render_cameras_vertical_factors render_cameras_compute_vert
 extern "C" {
 // @address 0xb84 k_render_camera_width_scale
 const float k_render_camera_width_scale = 1280.0f;
-// @address 0x588d0 k_render_camera_height_scale
+// @address 0x59798 k_render_camera_height_scale
 const float k_render_camera_height_scale = 720.0f;
 }
-// @address 0x148c88 render_camera_build_projection
+// @address 0x158cf8 render_camera_build_projection
 extern "C" void render_camera_build_projection(const render_camera *camera, const real_rectangle2d *bounds,
     render_projection *projection, float depth)
 {
@@ -369,9 +369,9 @@ extern "C" void render_camera_build_projection(const render_camera *camera, cons
     projection->projection_matrix[2][3] = -1.0f;
     projection->projection_matrix[3][2] = plane.d;
 }
-// @address 0x148ff8 render_camera_compute_projection_parameters
+// @address 0x159068 render_camera_compute_projection_parameters
 extern "C" void render_camera_compute_projection_parameters(
-    // match: 0x148ff8: __restrict on projection keeps camera bounds loads above projection stores (frame 0xC0->0xB0 + reorder without it)
+    // match: 0x159068: __restrict on projection keeps camera bounds loads above projection stores (frame 0xC0->0xB0 + reorder without it)
     const render_camera *camera, const real_rectangle2d *bounds, render_camera_projection *__restrict projection, float aspect_override)
 {
     real_point2d scale;
@@ -483,7 +483,7 @@ static __forceinline void render_cameras_first_person_copy_model(long object_ind
     memcpy(model->nodes, nodes, node_count * sizeof(real_matrix4x3));
 }
 
-// @address 0x1534c0 render_camera_build_first_person_models
+// @address 0x163530 render_camera_build_first_person_models
 extern "C" long render_camera_build_first_person_models(long user_index, long object_index, long maximum_model_count, render_first_person_model *models)
 {
     maximum_model_count = 4;

@@ -1,16 +1,16 @@
 // networkinglibxbox/network_configuration.obj: from the records 0x8f698 0x2114b0 0x3a5518 0x3a6238 0x3a6498 0x3a6578 0x3a68f8 0x3a6ac8 0x3a7200 0x4f32b8 0x4f3360 0x4f33a0
 // @flags /TP /O2 /Oc
 #include "cseries/cseries_unicode.h"
-// @address 0x94a58 ?append_print@?$c_static_string@$0BAA@@@QAAPADPBDZZ
-// @address 0x2114b0 network_configuration_get_player_class
-// @address 0x3a6ac8 ?network_configuration_initialize_observer_constants@@YAXXZ
-// @address 0x3a7200 network_configuration_try_and_get_data
-// @address 0x4f32b8 network_configuration_parse_lobby_film_max_players
-// @address 0x4f3360 network_configuration_parse_lobby_forge_max_players
-// @address 0x4f33a0 network_configuration_parse_lobby_coop_max_players
-// @address 0x3a6238 ?network_configuration_initialize_simulation_event_constants@@YAXXZ
-// @address 0x3a6498 ?network_configuration_initialize_simulation_entity_creation_constants@@YAXXZ
-// @address 0x3a68f8 ?network_configuration_initialize_simulation_constants@@YAXXZ
+// @address 0xa47f8 ?append_print@?$c_static_string@$0BAA@@@QAAPADPBDZZ
+// @tu0-address 0x2114b0 network_configuration_get_player_class
+// @address 0x3bcec8 ?network_configuration_initialize_observer_constants@@YAXXZ
+// @address 0x3bd600 network_configuration_try_and_get_data
+// @address 0x50d180 network_configuration_parse_lobby_film_max_players
+// @address 0x50d228 network_configuration_parse_lobby_forge_max_players
+// @address 0x50d268 network_configuration_parse_lobby_coop_max_players
+// @address 0x3bc630 ?network_configuration_initialize_simulation_event_constants@@YAXXZ
+// @address 0x3bc890 ?network_configuration_initialize_simulation_entity_creation_constants@@YAXXZ
+// @address 0x3bccf8 ?network_configuration_initialize_simulation_constants@@YAXXZ
 #include "cseries/crt_xdk.h"
 #include "math/real_math_types.h"
 #include "memory/static_arrays.h"
@@ -24,13 +24,13 @@
 
 
 #include "networking/network_configuration_globals.h"
-// @address 0x79e228 g_network_configuration_state
+// @address 0x7be270 g_network_configuration_state
 // Other compilers only: the Xbox link takes this object's constant-initialized .data words and its initializer from the image.
 #if !defined(_XBOX) || defined(__clang__)
 s_network_configuration_state g_network_configuration_state;
 #endif
 #include "networking/network_configuration_dependencies.h"
-// @address 0x11db094 g_network_configuration_update_version
+// @address 0x11fd830 g_network_configuration_update_version
 long g_network_configuration_update_version;
 
 
@@ -38,7 +38,7 @@ long g_network_configuration_update_version;
 
 #include "networking/tools/blf_authentication_types.h"
 
-// @address 0x3ada60 ?network_blf_find_chunk_in_file@@YAPAXPBDKJFW4e_blf_file_authentication_type@@PAK@Z
+// @address 0x3c3e70 ?network_blf_find_chunk_in_file@@YAPAXPBDKJFW4e_blf_file_authentication_type@@PAK@Z
 
 #include "networking/logic/storage/network_http_buffer_downloader.h"
 
@@ -50,13 +50,13 @@ long g_network_configuration_update_version;
 #include "networking/logic/storage/network_http_buffer_url_api.h"
 #include "networking/logic/storage/network_http_buffer_url.h"
 
-// @address 0x58674 k_projectile_attached_minimum_relevance
+// @address 0x59534 k_projectile_attached_minimum_relevance
 const float k_projectile_attached_minimum_relevance = 0.27f;
 
-// @address 0x5867c k_player_respawn_request_relevance
+// @address 0x5953c k_player_respawn_request_relevance
 const float k_player_respawn_request_relevance = 0.61f;
 
-// @address 0x8087a8 ?g_network_configuration@@3Us_network_configuration@@A
+// @address 0x8298b0 ?g_network_configuration@@3Us_network_configuration@@A
 #if !defined(_XBOX) || defined(__clang__)
 // Other compilers only: the Xbox link takes this object from the image (absolute 0x8087a8).
 s_network_configuration g_network_configuration;
@@ -233,7 +233,7 @@ static __forceinline void simulation_entity_update_initialize_defaults(s_network
         updates->records[i].update.relevance_radius = 100.0f;
     }
 }
-// @address 0x3a6578 ?network_configuration_initialize_simulation_entity_update_constants@@YAXXZ
+// @address 0x3bc978 ?network_configuration_initialize_simulation_entity_update_constants@@YAXXZ
 void network_configuration_initialize_simulation_entity_update_constants()
 {
     s_network_configuration *updates = &g_network_configuration;
@@ -375,7 +375,7 @@ void network_configuration_initialize_simulation_entity_update_constants()
     updates->records[17].update.relevance_radius = 100.0f;
 }
 
-// @address 0x3a68f8 ?network_configuration_initialize_simulation_constants@@YAXXZ
+// @address 0x3bccf8 ?network_configuration_initialize_simulation_constants@@YAXXZ
 void network_configuration_initialize_simulation_constants(void)
 {
     s_network_configuration *block = &g_network_configuration;
@@ -1448,7 +1448,7 @@ static void apply_pc_broadband_network_configuration(s_network_configuration *co
     config->position_update_distance_remote = 1.25f;
 }
 
-// @address 0x8f698 network_configuration_update
+// @address 0x9f560 network_configuration_update
 extern "C" void network_configuration_update(void)
 {
     bool changed = false;
@@ -1504,7 +1504,7 @@ extern "C" void network_configuration_update(void)
     g_network_configuration_state.last_processed_retry_count = g_network_configuration_state.download.m_downloader.m_retry_count;
 }
 
-// @address 0x3a5518 ?network_configuration_initialize_private@@YAX_N@Z
+// @address 0x3bb3e8 ?network_configuration_initialize_private@@YAX_N@Z
 void network_configuration_initialize_private(bool unused)
 {
     s_network_configuration *block = &g_network_configuration;

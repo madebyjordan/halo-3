@@ -3,11 +3,11 @@
 #include "gpu_particle/shared_gpu_storage.h"
 #include "gpu_particle/target_table_types.h"
 #include "rasterizer/rasterizer_sampler_filter_state.h"
-// @address 0x8c43a8 g_effect_budget_limits
-// @address 0x737664 g_light_volume_gpu_layout
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
-// @address 0x3aac8 k_real_math_identity_matrix_storage
+// @address 0x8e6404 g_effect_budget_limits
+// @address 0x757664 g_light_volume_gpu_layout
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
+// @address 0x3b0c4 k_real_math_identity_matrix_storage
 
 #include "gpu_particle/contrail_chain_types.h"
 #include "effects/light_volume_types.h"
@@ -39,21 +39,21 @@ struct particle_block_queue_system;
 #include "tag_files/tag_index.h"
 #include <string.h>
 #include "game/game_time_types.h"
-// @address 0x14d8e0 ?set_constants@c_rasterizer_constant_table_ref@@QBAXPBVc_rasterizer_constant_desc@@PBX@Z
-// @address 0x460330 particle_block_bind_render_slot_set
-// @address 0x460408 ?initialize@?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@@QAAXVc_rasterizer_constant_table_ref@@@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x14c8a8 ?set_render_target@c_rasterizer@@SAXJW4e_surface@1@@Z
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
-// @address 0x14cec0 ?set_vertex_stream@c_rasterizer@@SA_NPBVc_rasterizer_vertex_buffer@@@Z
-// @address 0x150210 ?clear_vertex_stream@c_rasterizer@@SA_NPBVc_rasterizer_vertex_buffer@@@Z
-// @address 0x14d118 ?set_vertex_shader@c_rasterizer@@SA_NPBVc_rasterizer_vertex_shader@@W4e_vertex_type@@W4e_transfer_vector_vertex_types@@W4e_entry_point@@@Z
-// @address 0x14d4b8 ?set_pixel_shader@c_rasterizer@@SA_NPBVc_rasterizer_pixel_shader@@W4e_entry_point@@@Z
-// @address 0x14e9b8 ?draw_primitive@c_rasterizer@@SAXW4e_primitive_type@c_rasterizer_index_buffer@@JJ@Z
-// @address 0x14e850 ??$set_shader_strip@Us_particle_block_contrail_vertex_shader_constant_list@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_particle_block_contrail_vertex_shader_constant_list@@@@J@Z
-// @address 0x182520 ??$set_shader_strip@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@J@Z
-// @address 0x182718 ??$set_shader_variants@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@@@Z
+// @address 0x15d950 ?set_constants@c_rasterizer_constant_table_ref@@QBAXPBVc_rasterizer_constant_desc@@PBX@Z
+// @address 0x477148 particle_block_bind_render_slot_set
+// @address 0x477220 ?initialize@?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@@QAAXVc_rasterizer_constant_table_ref@@@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x15c918 ?set_render_target@c_rasterizer@@SAXJW4e_surface@1@@Z
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0x15cf30 ?set_vertex_stream@c_rasterizer@@SA_NPBVc_rasterizer_vertex_buffer@@@Z
+// @address 0x160280 ?clear_vertex_stream@c_rasterizer@@SA_NPBVc_rasterizer_vertex_buffer@@@Z
+// @address 0x15d188 ?set_vertex_shader@c_rasterizer@@SA_NPBVc_rasterizer_vertex_shader@@W4e_vertex_type@@W4e_transfer_vector_vertex_types@@W4e_entry_point@@@Z
+// @address 0x15d528 ?set_pixel_shader@c_rasterizer@@SA_NPBVc_rasterizer_pixel_shader@@W4e_entry_point@@@Z
+// @address 0x15ea28 ?draw_primitive@c_rasterizer@@SAXW4e_primitive_type@c_rasterizer_index_buffer@@JJ@Z
+// @address 0x15e8c0 ??$set_shader_strip@Us_particle_block_contrail_vertex_shader_constant_list@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_particle_block_contrail_vertex_shader_constant_list@@@@J@Z
+// @address 0x192598 ??$set_shader_strip@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@J@Z
+// @address 0x192790 ??$set_shader_variants@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@@@Z
 #include "rasterizer/rasterizer.h"
 #include "cache/restricted_memory_regions.h"
 #include "cseries/string_literal_pool.h"
@@ -147,10 +147,10 @@ struct s_particle_block_owner_datum { short identifier; long element_index; };
 #include "gpu_particle/constant_table_types.h"
 #include "gpu_particle/particle_emitter_gpu.h"
 
-// @address 0x24cd0 ?x_in_place@s_update_vertex_shader_constant_list@c_particle_emitter_gpu@@2QB_NB
-// @address 0x24cd8 ?x_in_place@s_render_vertex_shader_constant_list@c_particle_emitter_gpu@@2QB_NB
-// @address 0x24ce4 ?x_keys@s_update_vertex_shader_constant_list@c_particle_emitter_gpu@@2QBHB
-// @address 0x24cfc ?x_keys@s_render_vertex_shader_constant_list@c_particle_emitter_gpu@@2QBHB
+// @address 0x24d30 ?x_in_place@s_update_vertex_shader_constant_list@c_particle_emitter_gpu@@2QB_NB
+// @address 0x24d38 ?x_in_place@s_render_vertex_shader_constant_list@c_particle_emitter_gpu@@2QB_NB
+// @address 0x24d44 ?x_keys@s_update_vertex_shader_constant_list@c_particle_emitter_gpu@@2QBHB
+// @address 0x24d5c ?x_keys@s_render_vertex_shader_constant_list@c_particle_emitter_gpu@@2QBHB
 #if !defined(_XBOX) || defined(__clang__)
 const bool c_particle_emitter_gpu::s_update_vertex_shader_constant_list::x_in_place[slot_count] = { false, false, true, true, true, false };
 const bool c_particle_emitter_gpu::s_render_vertex_shader_constant_list::x_in_place[slot_count] = { false, false, false, false, false };
@@ -241,9 +241,9 @@ static __forceinline s_particle_block_element *particle_block_get(long block_ind
     return (s_particle_block_element *)((s_data_array *)g_particle_emitter_gpu_data)->data + (block_index & 0xffff);
 }
 
-// match: 0x145a70: the full integer argument passes without byte narrowing.
+// match: 0x155ae0: the full integer argument passes without byte narrowing.
 
-// @address 0x145a70 ?particle_block_allocate_element_slot@@YAHPAUs_particle_emitter_gpu_block@@HM@Z
+// @address 0x155ae0 ?particle_block_allocate_element_slot@@YAHPAUs_particle_emitter_gpu_block@@HM@Z
 int particle_block_allocate_element_slot(s_particle_emitter_gpu_block *reference, int type, float value)
 {
     int result;
@@ -271,7 +271,7 @@ int particle_block_allocate_element_slot(s_particle_emitter_gpu_block *reference
     return result;
 }
 
-// @address 0x14aaa0 particle_block_delete_element
+// @address 0x15ab10 particle_block_delete_element
 extern "C" void particle_block_delete_element(long block_index, bool delete_following)
 {
     if (block_index != -1)
@@ -287,7 +287,7 @@ extern "C" void particle_block_delete_element(long block_index, bool delete_foll
     }
 }
 
-// @address 0x14d060 ?own_constants@s_gpu_constant_table_base@@QBAXXZ
+// @address 0x15d0d0 ?own_constants@s_gpu_constant_table_base@@QBAXXZ
 void s_gpu_constant_table_base::own_constants() const
 {
     if (this->valid) {
@@ -305,7 +305,7 @@ void s_gpu_constant_table_base::own_constants() const
 
 // 0x14d8e0: c_rasterizer_constant_table_ref::set_constants
 
-// @address 0x14dde0 ?disown_constants@s_gpu_constant_table_base@@QBAXXZ
+// @address 0x15de50 ?disown_constants@s_gpu_constant_table_base@@QBAXXZ
 void s_gpu_constant_table_base::disown_constants() const
 {
     if (this->valid) {
@@ -345,15 +345,15 @@ static __forceinline c_rasterizer_constant_table_ref get_shader_constant_table(c
 }
 
 extern "C" {
-// @address 0x119a4ec g_particle_element_alloc_success
+// @address 0x11bcc84 g_particle_element_alloc_success
 unsigned char g_particle_element_alloc_success[4];
-// @address 0x119a4f8 g_contrail_element_alloc_success
+// @address 0x11bcc90 g_contrail_element_alloc_success
 unsigned char g_contrail_element_alloc_success[4];
-// @address 0x119a4fc g_contrail_link_alloc_success
+// @address 0x11bcc94 g_contrail_link_alloc_success
 unsigned char g_contrail_link_alloc_success[4];
 }
 
-// @address 0x145b68 ?particle_block_element_allocate@@YAHHH@Z
+// @address 0x155bd8 ?particle_block_element_allocate@@YAHHH@Z
 // 0x145b68
 int particle_block_element_allocate(int type, int owner)
 {
@@ -425,7 +425,7 @@ static __forceinline void particle_block_contrail_chain_element_delete(long inde
         ::datum_delete(g_contrail_chain_data, index);
     }
 }
-// @address 0x1465d0 particle_block_new_contrail_element
+// @address 0x156640 particle_block_new_contrail_element
 extern "C" long particle_block_new_contrail_element(unsigned char type, long instance_index)
 {
     long element_index = datum_new(g_contrail_chain_data);
@@ -470,7 +470,7 @@ class c_particle_state_list;
 class c_particle_location;
 struct s_particle_emitter_gpu_block;
 class c_constant_table;
-// @address 0x7be7d0 g_particle_spawn_shaders
+// @address 0x7df230 g_particle_spawn_shaders
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_particle_spawn_shader_pair g_particle_spawn_shaders =
@@ -500,7 +500,7 @@ __forceinline void s_gpu_vertex_shader<ConstantList>::initialize_shader(c_raster
             constants.any_required = constants.any_required || constants.slots[index].required;
         }
     }
-// @address 0x7be820 g_particle_update_shaders
+// @address 0x7df280 g_particle_update_shaders
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_update_shader_pair g_particle_update_shaders =
@@ -510,8 +510,8 @@ s_update_shader_pair g_particle_update_shaders =
 };
 }
 #endif
-// @address 0x7be8a8 g_particle_render_vertex_shader
-// @address 0x7be900 g_particle_render_model_vertex_shader
+// @address 0x7df308 g_particle_render_vertex_shader
+// @address 0x7df360 g_particle_render_model_vertex_shader
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_gpu_global_vertex_shader<c_particle_emitter_gpu::s_render_vertex_shader_constant_list> g_particle_render_vertex_shader =
@@ -527,9 +527,9 @@ s_gpu_global_vertex_shader<c_particle_emitter_gpu::s_render_vertex_shader_consta
 class c_rasterizer_vertex_buffer;
 class c_rasterizer_vertex_shader;
 class c_rasterizer_pixel_shader;
-// @address 0x7be978 g_contrail_gpu_vertex_buffer
-// @address 0x8c4842 g_contrail_gpu_block_until_idle
-// @address 0x8c4841 g_particle_gpu_block_until_idle
+// @address 0x7df3d8 g_contrail_gpu_vertex_buffer
+// @address 0x8e689e g_contrail_gpu_block_until_idle
+// @address 0x8e689d g_particle_gpu_block_until_idle
 
 static __forceinline void particle_block_emitter_set_spawn_gprs()
 {
@@ -571,7 +571,7 @@ static __forceinline void particle_block_emitter_set_spawn_memexport()
     ((c_rasterizer_constant_table_ref const *)table)
         ->set_constants(table->descs, (void const *)(&c_contrail_gpu::x_layout.bounds[0].bounds));
 }
-// @address 0x14ded0 ?spawn_all@c_particle_emitter_gpu@@SAXXZ
+// @address 0x15df40 ?spawn_all@c_particle_emitter_gpu@@SAXXZ
 void c_particle_emitter_gpu::spawn_all()
 {
     if (c_contrail_gpu::x_queued_buffer_system.next->count > 0) {
@@ -604,12 +604,12 @@ void c_particle_emitter_gpu::spawn_all()
 }
 // (the update shader pair of the contrail GPU, whose counter block owns the u4 memexport values)
 class c_contrail_states;
-// @address 0x7bea08 g_contrail_update_shaders
-// @address 0x8c43b4 k_contrail_default_used_flags
+// @address 0x7df468 g_contrail_update_shaders
+// @address 0x8e6410 k_contrail_default_used_flags
 
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
 class c_contrail_gpu;
-// @address 0x14e138 ?frame_advance_all@c_particle_emitter_gpu@@SAXM@Z
+// @address 0x15e1a8 ?frame_advance_all@c_particle_emitter_gpu@@SAXM@Z
 void c_particle_emitter_gpu::frame_advance_all(float elapsed_time)
 {
     if (((s_data_array *)g_contrail_gpu_data)->first_unallocated > 0) {
@@ -647,56 +647,56 @@ void c_particle_emitter_gpu::frame_advance_all(float elapsed_time)
     }
 }
 // The s_gpu_storage vtables and virtuals the particle layouts instantiate.
-// @address 0x4b89c ??_7?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@6B@
-// @address 0x4604e0 ?layout@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAXKK@Z
-// @address 0x4604f8 ?refresh@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAXXZ
-// @address 0x42e748 ?size@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAKXZ
-// @address 0x45fc28 ?kind@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAJXZ
-// @address 0x45fc30 ?declaration_type@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAKXZ
-// @address 0x4b8b0 ??_7?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@6B@
-// @address 0x460528 ?layout@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAXKK@Z
-// @address 0x460540 ?refresh@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAXXZ
-// @address 0x42e650 ?size@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAKXZ
-// @address 0x42e748 ?kind@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAJXZ
-// @address 0x45fc40 ?declaration_type@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAKXZ
-// @address 0x4b8c4 ??_7?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@6B@
-// @address 0x460528 ?layout@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAXKK@Z
-// @address 0x460570 ?refresh@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAXXZ
-// @address 0x42e650 ?size@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAKXZ
-// @address 0x45fc50 ?kind@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAJXZ
-// @address 0x45fc58 ?declaration_type@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAKXZ
-// @address 0x4b8d8 ??_7?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@6B@
-// @address 0x4605a0 ?layout@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAXKK@Z
-// @address 0x4605b8 ?refresh@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAXXZ
-// @address 0x3fc550 ?size@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAKXZ
-// @address 0x4313c8 ?kind@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAJXZ
-// @address 0x45fc68 ?declaration_type@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAKXZ
-// @address 0x4b8ec ??_7?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@6B@
-// @address 0x4605a0 ?layout@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAXKK@Z
-// @address 0x4605e8 ?refresh@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAXXZ
-// @address 0x3fc550 ?size@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAKXZ
-// @address 0x42e810 ?kind@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAJXZ
-// @address 0x45fc78 ?declaration_type@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAKXZ
-// @address 0x4b900 ??_7?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@6B@
-// @address 0x4605a0 ?layout@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAXKK@Z
-// @address 0x460618 ?refresh@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAXXZ
-// @address 0x3fc550 ?size@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAKXZ
-// @address 0x42e678 ?kind@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAJXZ
-// @address 0x45fc88 ?declaration_type@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAKXZ
-// @address 0x4b914 ??_7?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@6B@
-// @address 0x4605a0 ?layout@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAXKK@Z
-// @address 0x460648 ?refresh@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAXXZ
-// @address 0x3fc550 ?size@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAKXZ
-// @address 0x4311b0 ?kind@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAJXZ
-// @address 0x45fc98 ?declaration_type@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAKXZ
-// @address 0x4b928 ??_7?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@6B@
-// @address 0x4605a0 ?layout@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAXKK@Z
-// @address 0x460678 ?refresh@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAXXZ
-// @address 0x3fc550 ?size@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAKXZ
-// @address 0x45fca8 ?kind@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAJXZ
-// @address 0x45fcb0 ?declaration_type@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAKXZ
+// @address 0x4c08c ??_7?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@6B@
+// @address 0x4772f8 ?layout@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAXKK@Z
+// @address 0x477310 ?refresh@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAXXZ
+// @address 0x414ef8 ?size@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAKXZ
+// @address 0x55abc8 ?kind@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAJXZ
+// @address 0x476a40 ?declaration_type@?$s_gpu_storage@Treal_vector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAKXZ
+// @address 0x4c0a0 ??_7?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@6B@
+// @address 0x477340 ?layout@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAXKK@Z
+// @address 0x477358 ?refresh@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAXXZ
+// @address 0x415190 ?size@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAKXZ
+// @address 0x414ef8 ?kind@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAJXZ
+// @address 0x476a50 ?declaration_type@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAKXZ
+// @address 0x4c0b4 ??_7?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@6B@
+// @address 0x477340 ?layout@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAXKK@Z
+// @address 0x477388 ?refresh@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAXXZ
+// @address 0x415190 ?size@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAKXZ
+// @address 0x43eec8 ?kind@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAJXZ
+// @address 0x476a60 ?declaration_type@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$03@@UAAKXZ
+// @address 0x4c0c8 ??_7?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@6B@
+// @address 0x4773b8 ?layout@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAXKK@Z
+// @address 0x4773d0 ?refresh@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAXXZ
+// @address 0x415240 ?size@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAKXZ
+// @address 0x43dbb0 ?kind@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAJXZ
+// @address 0x476a70 ?declaration_type@?$s_gpu_storage@K$0A@$0BJ@$01$00$06$0CMCCFJ@$00@@UAAKXZ
+// @address 0x4c0dc ??_7?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@6B@
+// @address 0x4773b8 ?layout@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAXKK@Z
+// @address 0x477400 ?refresh@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAXXZ
+// @address 0x415240 ?size@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAKXZ
+// @address 0x43fd28 ?kind@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAJXZ
+// @address 0x476a80 ?declaration_type@?$s_gpu_storage@K$0A@$0BJ@$0A@$00$08$0CMCAFJ@$00@@UAAKXZ
+// @address 0x4c0f0 ??_7?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@6B@
+// @address 0x4773b8 ?layout@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAXKK@Z
+// @address 0x477430 ?refresh@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAXXZ
+// @address 0x415240 ?size@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAKXZ
+// @address 0x476a90 ?kind@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAJXZ
+// @address 0x476a98 ?declaration_type@?$s_gpu_storage@K$0A@$0BP@$06$00$0P@$0CMCDFP@$02@@UAAKXZ
+// @address 0x4c104 ??_7?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@6B@
+// @address 0x4773b8 ?layout@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAXKK@Z
+// @address 0x477460 ?refresh@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAXXZ
+// @address 0x415240 ?size@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAKXZ
+// @address 0x43e0a8 ?kind@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAJXZ
+// @address 0x476aa8 ?declaration_type@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAKXZ
+// @address 0x4c118 ??_7?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@6B@
+// @address 0x4773b8 ?layout@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAXKK@Z
+// @address 0x477490 ?refresh@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAXXZ
+// @address 0x415240 ?size@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAKXZ
+// @address 0x43f840 ?kind@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAJXZ
+// @address 0x476ab8 ?declaration_type@?$s_gpu_storage@K$0A@$06$00$01$0BB@$0CKCBIH@$01@@UAAKXZ
 
-// @address 0x45f390 ??0s_layout@c_particle_emitter_gpu@@QAA@XZ
+// @address 0x4761a8 ??0s_layout@c_particle_emitter_gpu@@QAA@XZ
 inline c_particle_emitter_gpu::s_layout::s_layout() :
     position(0, 1),
     velocity(0, 2),
@@ -723,14 +723,14 @@ inline c_particle_emitter_gpu::s_layout::s_layout() :
     slots[10] = &color;
 }
 
-// @address 0x45f5b8 ?initialize_shaders@c_particle_emitter_gpu@@CAXXZ
+// @address 0x4763d0 ?initialize_shaders@c_particle_emitter_gpu@@CAXXZ
 void c_particle_emitter_gpu::initialize_shaders()
 {
     g_particle_spawn_shaders.initialize();
     g_particle_update_shaders.initialize();
 }
 
-// @address 0x460078 ??0particle_block_queue_frame@@QAA@XZ
+// @address 0x476e90 ??0particle_block_queue_frame@@QAA@XZ
 particle_block_queue_frame::particle_block_queue_frame()
 {
     first.format = 16;
@@ -741,10 +741,10 @@ particle_block_queue_frame::particle_block_queue_frame()
     second.element_size = 1;
 }
 
-// @address 0x460108 ?initialize@?$s_gpu_vertex_shader@Us_spawn_vertex_shader_constant_list@c_particle_emitter_gpu@@@@QAAXXZ
+// @address 0x476f20 ?initialize@?$s_gpu_vertex_shader@Us_spawn_vertex_shader_constant_list@c_particle_emitter_gpu@@@@QAAXXZ
 template<> void s_gpu_vertex_shader<c_particle_emitter_gpu::s_spawn_vertex_shader_constant_list>::initialize()
 {
-    // match: 0x460108: value range assumption guides branch lowering
+    // match: 0x476f20: value range assumption guides branch lowering
     __assume(this == &g_particle_spawn_shaders.vertex_shader);
     s_game_globals *game_globals = global_game_globals;
     c_rasterizer_globals *rasterizer_globals;
@@ -766,7 +766,7 @@ template<> void s_gpu_vertex_shader<c_particle_emitter_gpu::s_spawn_vertex_shade
 }
 
 
-// @address 0x460210 ?initialize@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list@@@@QAAXXZ
+// @address 0x477028 ?initialize@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list@@@@QAAXXZ
 template<> void s_gpu_pixel_shader<s_gpu_empty_constant_list>::initialize() {
     s_game_globals *game_globals = global_game_globals;
     c_rasterizer_globals *rasterizer_globals = game_globals->rasterizer_globals_ref.index != -1
@@ -780,7 +780,7 @@ static __forceinline const s_render_method_shader_definition *particle_render_me
     return (const s_render_method_shader_definition *)tag_get('rmdf', index);
 }
 }
-// @address 0x4602b8 ?initialize_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@@AAAPAUs_entry_table@@XZ
+// @address 0x4770d0 ?initialize_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@@AAAPAUs_entry_table@@XZ
 template<> inline s_entry_table *s_gpu_global_vertex_shader<c_particle_emitter_gpu::s_render_vertex_shader_constant_list>::initialize_constant_table()
 {
     const s_render_method_shader_definition *render_method = particle_render_method_get(shader_reference->index);
@@ -828,12 +828,12 @@ void s_gpu_shader<c_particle_emitter_gpu::s_update_vertex_shader_constant_list>:
   }
 }
 
-// @address 0x335648 ?__tls_set_g_particle_emitter_gpu_data_array_allocator@@YAXPAX@Z
+// @address 0x34b518 ?__tls_set_g_particle_emitter_gpu_data_array_allocator@@YAXPAX@Z
 void __tls_set_g_particle_emitter_gpu_data_array_allocator(void *object)
 {
     data_set_new_base_address(&g_widget_data, (s_data_array *)object);
 }
-// @address 0x559760 ?__tls_set_g_particle_row_data_array_allocator@@YAXPAX@Z
+// @address 0x5735c8 ?__tls_set_g_particle_row_data_array_allocator@@YAXPAX@Z
 void __tls_set_g_particle_row_data_array_allocator(void *object)
 {
     data_set_new_base_address(&dynamic_firing_set_data, (s_data_array *)object);
@@ -861,7 +861,7 @@ __forceinline void set_struct(const s_gpu_constant_table_base *table, long index
 
 
 
-// @address 0x8c43ac g_particle_default_used_states
+// @address 0x8e6408 g_particle_default_used_states
 
 // Bit test in mask spelling; the shifted flag_test compiles differently at these sites.
 static __forceinline bool flag_test_mask(unsigned long flags, long bit)
@@ -880,7 +880,7 @@ static __forceinline s_particle_block_element *particle_block_element_try_get(lo
     return result;
 }
 
-// @address 0x150508 particle_block_frame_advance_emitter
+// @address 0x160578 particle_block_frame_advance_emitter
 extern "C" void particle_block_frame_advance_emitter(s_particle_emitter_gpu_block *object, float dt, c_constant_table *table, c_particle_state_list *states)
 {
     c_particle_emitter *emitter = emitter_get(object->emitter_index);
@@ -929,7 +929,7 @@ extern "C" void particle_block_frame_advance_emitter(s_particle_emitter_gpu_bloc
         }
     }
 }
-// @address 0x150820 particle_block_set_emitter_args
+// @address 0x160890 particle_block_set_emitter_args
 extern "C" void particle_block_set_emitter_args(s_particle_emitter_gpu_block *object, c_constant_table *table)
 {
     c_particle_system *system = system_get(object->source);
@@ -939,7 +939,7 @@ extern "C" void particle_block_set_emitter_args(s_particle_emitter_gpu_block *ob
     table->set(3, (unsigned char)emitter->count_a, emitter->arg_a);
     table->set(4, (unsigned char)emitter->count_b, emitter->arg_b);
 }
-// @address 0x182818 ??$set_shader_render_state@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@@K@Z
+// @address 0x192890 ??$set_shader_render_state@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@@K@Z
 template<> void c_particle_emitter_gpu::set_shader_render_state<c_particle_emitter_gpu::s_render_vertex_shader_constant_list>(
  const s_gpu_constant_table<s_render_vertex_shader_constant_list> *table, unsigned long flags) const {
  c_particle_system *system=system_get(m_system_index);
@@ -969,7 +969,7 @@ static __forceinline s_particle_block_element *particle_block_link_get(long datu
     return (s_particle_block_element *)((s_data_array *)g_contrail_gpu_row_data)->data + (datum_index & 0xffff);
 }
 
-// @address 0x4613f0 particle_block_delete_contrail_block
+// @address 0x478208 particle_block_delete_contrail_block
 // 0x4613f0: unlinks a block from its neighbours and deletes it, and with delete_following the blocks after it too
 extern "C" void particle_block_delete_contrail_block(long block_index, bool delete_following)
 {
@@ -986,23 +986,23 @@ extern "C" void particle_block_delete_contrail_block(long block_index, bool dele
     }
 }
 
-// @address 0x463828 particle_block_set_contrail_link_array
+// @address 0x47a640 particle_block_set_contrail_link_array
 extern "C" void particle_block_set_contrail_link_array(void *address)
 {
     data_set_new_base_address(&g_contrail_gpu_link_data, (s_data_array *)address);
 }
 
 
-// @address 0x7bf420 g_contrail_frame_shader_pair
+// @address 0x7dfe80 g_contrail_frame_shader_pair
 
-// @address 0x463af0 particle_block_initialize_contrail_shaders
+// @address 0x47a908 particle_block_initialize_contrail_shaders
 extern "C" void particle_block_initialize_contrail_shaders(void)
 {
     g_contrail_frame_shader_pair.initialize();
 }
 
 
-// @address 0x463df8 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x47ac10 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_animation_threads_allocator>::deallocate(void *memory)
@@ -1011,7 +1011,7 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x463eb8 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_set_contrail_link_array@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x47acd0 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_set_contrail_link_array@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &particle_block_set_contrail_link_array>::deallocate(void *memory)
@@ -1022,12 +1022,12 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
 
 // (restricted memory members: field layout 2)
 
-// @address 0x463840 particle_block_update_entry_bounds
+// @address 0x47a658 particle_block_update_entry_bounds
 // 0x463840: sets the thread's current value (nothing when unchanged or zero), passes it on, then refreshes
 // each of the 3 entries and keeps a copy of its bounds
 class common_gpu_vertex_buffer;
 
-// @address 0x7bf2f4 g_contrail_frame_vertex_buffer
+// @address 0x7dfd54 g_contrail_frame_vertex_buffer
 
 void particle_block_update_entry_bounds(void *value)
 {
@@ -1044,7 +1044,7 @@ void particle_block_update_entry_bounds(void *value)
     }
 }
 
-// @address 0x463ed8 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_update_entry_bounds@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x47acf0 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_update_entry_bounds@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &particle_block_update_entry_bounds>::reserve_memory(const char *name, const char *type, unsigned int size,
@@ -1059,7 +1059,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
     return g_restricted_address[2] + g_restricted_regions[2].get_member_offset(member_index);
 }
 
-// @address 0x463f60 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_update_entry_bounds@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x47ad78 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_update_entry_bounds@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &particle_block_update_entry_bounds>::allocate(unsigned int size, const char *name)
@@ -1067,7 +1067,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x463f78 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_update_entry_bounds@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x476ce8 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_update_entry_bounds@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &particle_block_update_entry_bounds>::deallocate(void *)
@@ -1076,19 +1076,19 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
 }
 
 extern "C" {
-// @address 0x4b9f8 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_update_entry_bounds@@YAXPAX@Z@@6B@
-// @address 0x70a300 ??__Eg_light_volume_emitter_allocation@@YAXXZ
-// @address 0x70ca50 ??__Fg_light_volume_emitter_allocation@@YAXXZ
-// @address 0x7bf2e8 g_light_volume_emitter_allocation
+// @address 0x4c1e8 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_update_entry_bounds@@YAXPAX@Z@@6B@
+// @address 0x720500 ??__Eg_light_volume_emitter_allocation@@YAXXZ
+// @address 0x722cc0 ??__Fg_light_volume_emitter_allocation@@YAXXZ
+// @address 0x7dfd48 g_light_volume_emitter_allocation
 t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &particle_block_update_entry_bounds> g_light_volume_emitter_allocation;
 }
 
-// @address 0x4640e0 ?initialize@?$s_gpu_shader@Us_particle_block_contrail_vertex_shader_constant_list@@@@QAAXVc_rasterizer_constant_table_ref@@@Z
+// @address 0x47aee8 ?initialize@?$s_gpu_shader@Us_particle_block_contrail_vertex_shader_constant_list@@@@QAAXVc_rasterizer_constant_table_ref@@@Z
 // 0x4640e0: binds the slot set to a table (the seven-slot member of the template family of 0x460330)
-// @address 0x24bd0 k_particle_block_7slot_required
-// @address 0x24bdc k_particle_block_7slot_keys
-// @address 0x2490c k_real_math_epsilon_storage
+// @address 0x24c30 k_particle_block_7slot_required
+// @address 0x24c3c k_particle_block_7slot_keys
+// @address 0x2496c k_real_math_epsilon_storage
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 const float k_real_math_epsilon_storage = 0.0001f;
@@ -1111,7 +1111,7 @@ void s_gpu_shader<s_particle_block_contrail_vertex_shader_constant_list>::initia
   }
 }
 
-// @address 0x14e850 ??$set_shader_strip@Us_particle_block_contrail_vertex_shader_constant_list@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_particle_block_contrail_vertex_shader_constant_list@@@@J@Z
+// @address 0x15e8c0 ??$set_shader_strip@Us_particle_block_contrail_vertex_shader_constant_list@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_particle_block_contrail_vertex_shader_constant_list@@@@J@Z
 template<>
 void c_contrail_gpu::set_shader_strip<s_particle_block_contrail_vertex_shader_constant_list>(
     const s_gpu_constant_table<s_particle_block_contrail_vertex_shader_constant_list> *table, long value) const
@@ -1138,7 +1138,7 @@ void c_contrail_gpu::set_shader_strip<s_particle_block_contrail_vertex_shader_co
     ((c_rasterizer_constant_table_ref const *)(s_gpu_constant_table_base *)table)
         ->set_constants(&table->descs[1], (void const *)(all));
 }
-// @address 0x182520 ??$set_shader_strip@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@J@Z
+// @address 0x192598 ??$set_shader_strip@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@J@Z
 template<>
 void c_light_volume_gpu::set_shader_strip<c_light_volume_gpu::s_render_vertex_shader_constant_list>(
     const s_gpu_constant_table<s_render_vertex_shader_constant_list> *table, long value) const
@@ -1174,7 +1174,7 @@ static __forceinline const c_particle_system *particle_block_gpu_system_get(long
 }
 
 
-// @address 0x182718 ??$set_shader_variants@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@@@Z
+// @address 0x192790 ??$set_shader_variants@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_particle_emitter_gpu@@@@@Z
 template<>
 void c_particle_emitter_gpu::set_shader_variants<c_particle_emitter_gpu::s_render_vertex_shader_constant_list>(
     const s_gpu_constant_table<s_render_vertex_shader_constant_list> *table) const
@@ -1201,7 +1201,7 @@ void c_particle_emitter_gpu::set_shader_variants<c_particle_emitter_gpu::s_rende
 // ---- 0x150940 set_shader_state (27-entry conditional copy) ----
 
 
-// @address 0x150940 ??$set_shader_state@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@@PBVc_particle_state_list@@@Z
+// @address 0x1609b0 ??$set_shader_state@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@@PBVc_particle_state_list@@@Z
 template<>
 void c_particle_emitter_gpu::set_shader_state<c_particle_emitter_gpu::s_update_vertex_shader_constant_list>(
     const s_gpu_constant_table<s_update_vertex_shader_constant_list> *table, const c_particle_state_list *states) const
@@ -1243,7 +1243,7 @@ static __forceinline c_contrail_gpu::s_row *particle_block_try_get_row(long inde
     }
     return result;
 }
-// @address 0x461a08 particle_block_frame_advance_contrail
+// @address 0x478820 particle_block_frame_advance_contrail
 extern "C" void particle_block_frame_advance_contrail(void *datum, float elapsed, void *states_in)
 {
     c_contrail_gpu *self = (c_contrail_gpu *)datum;
@@ -1289,7 +1289,7 @@ extern "C" void particle_block_frame_advance_contrail(void *datum, float elapsed
 }
 
 
-// @address 0x150bb0 ??$set_shader_update_state@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@@PBVc_particle_state_list@@@Z
+// @address 0x160c20 ??$set_shader_update_state@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@c_particle_emitter_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_particle_emitter_gpu@@@@PBVc_particle_state_list@@@Z
 template<>
 void c_particle_emitter_gpu::set_shader_update_state<c_particle_emitter_gpu::s_update_vertex_shader_constant_list>(
     const s_gpu_constant_table<s_update_vertex_shader_constant_list> *table_ref, const c_particle_state_list *states) const
@@ -1339,7 +1339,7 @@ static __forceinline void particle_block_scale_direction(const float *source, fl
     dest[1] = source[1] * scale;
     dest[2] = source[2] * scale;
 }
-// @address 0x460ac0 particle_block_set_direction_constants
+// @address 0x4778d8 particle_block_set_direction_constants
 extern "C" void particle_block_set_direction_constants(const c_particle_emitter_gpu *emitter, s_gpu_constant_table_base *table)
 {
     struct { real_vector4d forward, up, depth; } constants;
@@ -1356,13 +1356,13 @@ extern "C" void particle_block_set_direction_constants(const c_particle_emitter_
 
 // (frame advance of every gpu particle emitter through the update shader pair)
 
-// @address 0x7be794 g_particle_gpu_vertex_buffer
+// @address 0x7df1f4 g_particle_gpu_vertex_buffer
 #if !defined(_XBOX) || defined(__clang__)
 common_gpu_vertex_buffer g_particle_gpu_vertex_buffer = { 0x10, 0x10, 0x1c0 };
 #endif
-// @address 0x8c46e8 g_effect_camera_active
+// @address 0x8e6744 g_effect_camera_active
 
-// @address 0x150288 particle_block_frame_advance_all
+// @address 0x1602f8 particle_block_frame_advance_all
 extern "C" void particle_block_frame_advance_all(float dt)
 {
     if (g_particle_gpu_block_data->first_unallocated > 0) {
@@ -1414,7 +1414,7 @@ extern "C" void particle_block_frame_advance_all(float dt)
 
 struct s_weighted_atmosphere_parameters;
 #include "effects/particle_system_globals.h" // tmp/probe (GAME-CHANGES F63): g_particle_render_model_vertex_shader (0x827be900)
-// @address 0x7c8728 g_particle_model_gpu_variant
+// @address 0x7e97a0 g_particle_model_gpu_variant
 extern "C" {
 s_gpu_variant_data g_particle_model_gpu_variant =
 {
@@ -1430,7 +1430,7 @@ s_gpu_variant_data g_particle_model_gpu_variant =
     0
 };
 }
-// @address 0x4b884 k_particle_default_gpu_variant
+// @address 0x4c074 k_particle_default_gpu_variant
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_gpu_variant_data k_particle_default_gpu_variant =
@@ -1502,7 +1502,7 @@ static __forceinline const real_matrix4x3 *particle_block_get_render_matrix(c_pa
     return matrix;
 }
 
-// @address 0x45f680 ?render@c_particle_emitter_gpu@@QBAXXZ
+// @address 0x476498 ?render@c_particle_emitter_gpu@@QBAXXZ
 void c_particle_emitter_gpu::render() const
 {
     if (m_first_row_index == -1)
@@ -1585,7 +1585,7 @@ void c_particle_emitter_gpu::render() const
 
 
 
-// @address 0x460bd8 particle_block_add_vertex_declaration
+// @address 0x4779f0 particle_block_add_vertex_declaration
 extern "C" void particle_block_add_vertex_declaration(s_gpu_target_table<1> *build, long row, void *owner)
 {
     s_gpu_storage_interface *entry = *build->entries;
@@ -1623,7 +1623,7 @@ extern "C" void particle_block_add_vertex_declaration(s_gpu_target_table<1> *bui
         padding_type = 0xffffffff;
         break;
     default:
-        // match: 0x460bd8: unreachable hint omits dead branch check
+        // match: 0x4779f0: unreachable hint omits dead branch check
         __assume(0);
     }
     rasterizer_vertex_declaration *vertex_declaration = &g_rasterizer_vertex_buffer_declarations[17];
@@ -1683,7 +1683,7 @@ particle_block_queue_system g_particle_block_queue_system;
 c_particle_emitter_gpu::s_layout c_particle_emitter_gpu::x_layout;
 
 extern "C" {
-// @address 0x119a4f0 g_particle_queue_alloc_success
+// @address 0x11bcc88 g_particle_queue_alloc_success
 unsigned char g_particle_queue_alloc_success[4];
 }
 
@@ -1723,7 +1723,7 @@ static __forceinline void particle_block_queue_address(s_gpu_storage_ushort2 *st
     storage->set_value(index, packed.i32);
 }
 
-// @address 0x145588 particle_block_queue_gpu_particle
+// @address 0x1555f8 particle_block_queue_gpu_particle
 extern "C" unsigned long particle_block_queue_gpu_particle(
     s_particle_emitter_gpu_block *reference, int type, const c_particle *particle, float elapsed_time, bool temporary)
 {
@@ -1801,7 +1801,7 @@ extern "C" unsigned long particle_block_queue_gpu_particle(
     return particle_address;
 }
 
-// @address 0x7bf860 g_gpu_particle_default_constants
+// @address 0x7e02c0 g_gpu_particle_default_constants
 #if defined(_XBOX) && !defined(__clang__)
 extern "C" {
 const float *g_gpu_particle_default_constants = (const float *)0x820249f4;
@@ -1814,8 +1814,8 @@ const float *g_gpu_particle_default_constants = k_gpu_particle_default_constant_
 }
 #endif
 
-// @rdata 0x82024684..0x820246bc
-// @address 0x24684 g_xenon_profile_setting_ids
+// @rdata 0x820246e0..0x8202471c
+// @address 0x246e0 g_xenon_profile_setting_ids
 extern "C" {
 const unsigned long g_xenon_profile_setting_ids[14] = {
     XPROFILE_TITLE_SPECIFIC1,

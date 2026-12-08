@@ -4,7 +4,7 @@
 #include "memory/bitstream.h"
 #include "networking/messages/network_messages_test.h"
 
-// @address 0x3f4038 network_message_test_encode
+// @address 0x40cd40 network_message_test_encode
 extern "C" void network_message_test_encode(c_bitstream *packet, long message_storage_size, const void *message_storage)
 {
     const s_network_message_test *message = (const s_network_message_test *)message_storage;

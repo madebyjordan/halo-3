@@ -2,9 +2,9 @@
 // interfacelibxbox/interface_constants.obj: from the records 0x18e730 0x18e800 0x1896f8 0x488ab0 0x488b10 0x488c80
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
-// @address 0x730434 g_interface_authoring_to_target_dimensions_scaling
-// @address 0x73042c g_interface_aspect_ratio_scaling
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0x750434 g_interface_authoring_to_target_dimensions_scaling
+// @address 0x75042c g_interface_aspect_ratio_scaling
 #include "math/real_math_types.h"
 #include "interface/gui_widget_types.h"
 #include "interface/user_interface.h"
@@ -17,19 +17,19 @@
 #include "interface/user_interface_shared_globals.h"
 
 extern "C" {
-// @address 0x7c5f4c k_authored_ui_dimensions
+// @address 0x7e69cc k_authored_ui_dimensions
 point2d k_authored_ui_dimensions[2] = { { 1152, 640 }, { 640, 480 } };
-// @address 0x119a540 g_interface_display_width
+// @address 0x11bccd8 g_interface_display_width
 long g_interface_display_width;
-// @address 0x119a544 g_interface_display_height
+// @address 0x11bccdc g_interface_display_height
 long g_interface_display_height;
-// @address 0x119a548 g_interface_render_width
+// @address 0x11bcce0 g_interface_render_width
 long g_interface_render_width;
-// @address 0x119a54c g_interface_render_height
+// @address 0x11bcce4 g_interface_render_height
 long g_interface_render_height;
-// @address 0x119a550 g_interface_authoring_target_width
+// @address 0x11bcce8 g_interface_authoring_target_width
 int g_interface_authoring_target_width;
-// @address 0x119a554 g_interface_authoring_target_height
+// @address 0x11bccec g_interface_authoring_target_height
 int g_interface_authoring_target_height;
 }
 
@@ -50,7 +50,7 @@ void interface_get_current_window_settings(rectangle2d *bounds, rectangle2d *, r
     }
 }
 
-// @address 0x18e800 interface_scale_bounds
+// @address 0x19e418 interface_scale_bounds
 extern "C" void interface_scale_bounds(rectangle2d *bounds, const real_vector2d *scale)
 {
     float scale_x = scale->i;

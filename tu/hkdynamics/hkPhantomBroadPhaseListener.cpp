@@ -4,8 +4,8 @@
 #include "phys/phys_base.h"
 #include "phys/phys_collide.h"
 #include "phys/phys_dynamics.h"
-// @address 0x655780 ?add_collision_pair@phys_volume_broadphase_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
-// @address 0x655838 ?remove_collision_pair@phys_volume_broadphase_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x66ba60 ?add_collision_pair@phys_volume_broadphase_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x66bb18 ?remove_collision_pair@phys_volume_broadphase_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
 
 #include "phys/phys_typed_broadphase_handle_pair.h"
 #include "phys/phys_volume_broadphase_listener.h"

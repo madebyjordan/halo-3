@@ -11,7 +11,7 @@
 #include "game/player_types.h"
 #include "memory/datum_index.h"
 #include "game/game_state_accessors.h"
-// @address 0x21a048 ?game_difficulty_get_value_by_difficulty@@YAMFF@Z
+// @address 0x22ab90 ?game_difficulty_get_value_by_difficulty@@YAMFF@Z
 
 #include "scenario/scenario.h"
 
@@ -55,7 +55,7 @@ long game_get_grenade_type_index_from_item_defintion(long item_definition_index)
 
 
 
-// @rdata 0x820359c0..0x820359e8
+// @rdata 0x82035fc0..0x82035fe8
 const short k_game_difficulty_friendly_remap[] =
 {
     4, 5, 6, 7,
@@ -64,7 +64,7 @@ const short k_game_difficulty_friendly_remap[] =
 };
 // @rdata-end
 
-// @address 0xc3ff0 ?game_difficulty_get_value@@YAMF@Z
+// @address 0xd3e10 ?game_difficulty_get_value@@YAMF@Z
 float game_difficulty_get_value(short value_type)
 {
     int difficulty;
@@ -74,7 +74,7 @@ float game_difficulty_get_value(short value_type)
         difficulty = 1;
     return game_difficulty_get_value_by_difficulty(value_type, (short)difficulty);
 }
-// @address 0xca4e0 ?game_difficulty_get_team_value@@YAMFW4e_game_team@@@Z
+// @address 0xda300 ?game_difficulty_get_team_value@@YAMFW4e_game_team@@@Z
 float game_difficulty_get_team_value(short value_type, enum e_game_team team)
 {
   short difficulty = tls_game_globals()->options.game_mode == 1 ? tls_game_globals()->options.campaign_difficulty : 1;
@@ -92,7 +92,7 @@ float game_difficulty_get_team_value(short value_type, enum e_game_team team)
   return game_difficulty_get_value_by_difficulty(value_type, difficulty);
 }
 
-// @address 0x119ea0 game_get_player_character_type
+// @address 0x129d68 game_get_player_character_type
 extern "C" int game_get_player_character_type(long player_index)
 {
     game_globals_storage *globals = (game_globals_storage *)tls_game_globals();

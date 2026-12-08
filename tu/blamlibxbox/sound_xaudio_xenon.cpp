@@ -4,12 +4,12 @@
 #include "multithreading/synchronized_value.h"
 #include "multithreading/threads.h"
 #include "multithreading/thread_tls.h"
-// @address 0x949aa8 g_thread_should_exit
+// @address 0x96bb08 g_thread_should_exit
 #include "sound/sound_manager_types.h"
 #include "math/real_math_types.h"
 #include "math/real_math_constants.h"
-// @address 0x288730 ?initialize@c_xenon_audio_reverb_manager@@QAAXPAVc_xenon_audio_dsp_manager@@@Z
-// @address 0x139768 ?platform_sound_listener_set_properties@@YAXPBUplatform_sound_listener_properties@@@Z
+// @address 0x299bf8 ?initialize@c_xenon_audio_reverb_manager@@QAAXPAVc_xenon_audio_dsp_manager@@@Z
+// @address 0x149730 ?platform_sound_listener_set_properties@@YAXPBUplatform_sound_listener_properties@@@Z
 #include <xtl.h>
 #include <xaudio.h>
 #include <x3daudio.h>
@@ -23,12 +23,12 @@
 #include "sound/sound_classes.h"
 #include "sound/sound_classes_types.h"
 #include "sound/sound_xaudio_xenon_imports.h"
-// @address 0x582740 XMemFreeDefault
-// @address 0x582760 sound_xaudio_waves_allocation_size
-// @address 0x59e4a8 LoadLibraryA
-// @address 0x59e468 GetProcAddress
-// @address 0x73e718 k_waves_library_names
-// @address 0x2b040 k_waves_library_versions
+// @address 0x5988e0 XMemFreeDefault
+// @address 0x598900 sound_xaudio_waves_allocation_size
+// @address 0x5b4648 LoadLibraryA
+// @address 0x5b4608 GetProcAddress
+// @address 0x75e730 k_waves_library_names
+// @address 0x2b598 k_waves_library_versions
 #include "sound/sound_xaudio_xenon_source.h"
 #include "cseries/cseries_wrapped.h"
 #include "sound/sound_xaudio_xenon_voice_manager.h"
@@ -37,8 +37,8 @@
 #include "cseries/system_memory_information_types.h"
 #include "sound/platform_sound_listener_reverb_types.h"
 #include "sound/sound_xaudio_xenon_packet_events.h"
-// @address 0x75e2c0 g_xaudio_packet_completion_queue
-// @address 0x119a3f5 g_xaudio_voice_frame_timing_enabled
+// @address 0x77e300 g_xaudio_packet_completion_queue
+// @address 0x11bcb89 g_xaudio_voice_frame_timing_enabled
 unsigned char g_xaudio_voice_frame_timing_enabled;
 
 #include "main/main_halt.h"
@@ -87,7 +87,7 @@ struct sound_xaudio_waves_import_slot
 #if defined(_MSC_VER) && defined(_M_PPCBE) && !defined(__clang__)
         // Removing the rotate collapses the 19 imports[] address computations from
         // parallel saved regs (frame 0x110) into serial r11 stores (frame 0xD0).
-        // match: 0x2f7a00: zero-bit rotate keeps the imports[] addresses in saved regs
+        // match: 0x30d878: zero-bit rotate keeps the imports[] addresses in saved regs
         return (void **)_rotl((unsigned int)&procedure, 0);
 #else
         return &procedure;
@@ -132,11 +132,11 @@ __forceinline void update_voice_status(s_platform_sound_status *sound_status)
 c_xenon_audio_source_manager g_xaudio_source_manager;
 c_xenon_audio_reverb_manager g_xaudio_reverb_manager;
 c_xenon_audio_voice_manager g_xaudio_voice_manager;
-// @address 0x9e4b08 g_xaudio_dsp_manager
+// @address 0xa06b68 g_xaudio_dsp_manager
 c_xenon_audio_dsp_manager g_xaudio_dsp_manager;
-// @address 0x7e3658 g_xaudio_output_manager
+// @address 0x8046d8 g_xaudio_output_manager
 c_xenon_audio_output_manager g_xaudio_output_manager;
-// @address 0x7e3838 g_xaudio_mix_master
+// @address 0x8048b8 g_xaudio_mix_master
 c_sound_xaudio_xenon_mix_master g_xaudio_mix_master;
 
 void platform_sound_xaudio_xenon_source_callback(const XAUDIOVOICEPACKETCALLBACK *callback)
@@ -157,7 +157,7 @@ void platform_sound_xaudio_xenon_source_callback(const XAUDIOVOICEPACKETCALLBACK
     }
 }
 
-// @address 0x139578 platform_sound_get_status
+// @address 0x149540 platform_sound_get_status
 void platform_sound_get_status(s_platform_sound_status *volatile incoming)
 {
     s_platform_sound_status *volatile *home = &incoming;
@@ -178,7 +178,7 @@ void platform_sound_listener_set_properties(const platform_sound_listener_proper
     for (long i = 0; i < 4; i++)
         listeners[i] = listener;
     c_flags_no_init<unsigned long, unsigned long, 4> listener_flags;
-    // match: 0x139768: the mask is stored to a stack slot and reloaded through a pointer
+    // match: 0x149730: the mask is stored to a stack slot and reloaded through a pointer
     // (March passes c_flags<...>(mask)); written plainly the store folds away (-12 B)
     c_flags_no_init<unsigned long, unsigned long, 4> *listener_flags_pointer = &listener_flags;
     listener_flags_pointer->set_unsafe(15);
@@ -197,7 +197,7 @@ static __forceinline long sound_xaudio_xenon_source_count()
 {
     return g_xaudio_source_manager.source_count;
 }
-// @address 0x1a8760 sound_xaudio_xenon_run_source_update_loop
+// @address 0x1b8710 sound_xaudio_xenon_run_source_update_loop
 bool sound_xaudio_xenon_run_source_update_loop(void)
 {
     while (!sound_xaudio_xenon_current_thread_should_exit())
@@ -213,8 +213,8 @@ bool sound_xaudio_xenon_run_source_update_loop(void)
     return true;
 }
 
-// @address 0x5826a8 XMemAllocDefault
-// @address 0x6c0738 XAudioCreateSubmixVoice
+// @address 0x598848 XMemAllocDefault
+// @address 0x6d69a0 XAudioCreateSubmixVoice
 
 // The entry gain member is spelled through token pasting so its name never
 // appears as a whole word in this file: buildbus attributes an unrelated bad
@@ -222,14 +222,14 @@ bool sound_xaudio_xenon_run_source_update_loop(void)
 // member name collides with one. The preprocessed source is unchanged.
 #define SOUND_XAUDIO_ENTRY_GAIN(e, v) e.V##olume = (v)
 
-// @rdata 0x82033384..0x820333b0
+// @rdata 0x82033980..0x820339ac
 static const char sound_xaudio_xenon_master_effect_name[12] = "mix_l360";
 static const char sound_xaudio_xenon_obstruction_effect_name[12] = "obstr_qn";
 static const char sound_xaudio_xenon_occlusion_effect_name[8] = "occl_qn";
 static const char sound_xaudio_xenon_radio_effect_name[12] = "radio_qn";
 // @rdata-end
 
-// @address 0x287ad0 sound_xaudio_xenon_create_obstruction_voices
+// @address 0x298f98 sound_xaudio_xenon_create_obstruction_voices
 extern "C" void sound_xaudio_xenon_create_obstruction_voices(IXAudioSubmixVoice **mix_voice, s_xaudio_obstruction_voices obstruction,
     IXAudioVoice *destination, XAUDIOFXID effect_id, const char *effect_name, long effect_count)
 {
@@ -301,7 +301,7 @@ extern "C" void sound_xaudio_xenon_create_obstruction_voices(IXAudioSubmixVoice 
     }
 }
 
-// @address 0x288428 sound_xaudio_xenon_create_occlusion_voice
+// @address 0x2998f0 sound_xaudio_xenon_create_occlusion_voice
 extern "C" void sound_xaudio_xenon_create_occlusion_voice(c_xenon_audio_dsp_manager *dsp_manager, c_xenon_audio_reverb_manager *reverb_manager)
 {
     XAUDIOFXINIT occlusion_effect = { g_xaudio_dsp_manager.m_effects[_xaudio_dsp_effect_occlusion].EffectId, (void *)sound_xaudio_xenon_occlusion_effect_name };
@@ -337,11 +337,11 @@ extern "C" void sound_xaudio_xenon_create_occlusion_voice(c_xenon_audio_dsp_mana
 }
 
 extern "C" {
-// @address 0x8c4280 g_sound_xaudio_global_gain
+// @address 0x8e62d8 g_sound_xaudio_global_gain
 float g_sound_xaudio_global_gain;
 }
 
-// @address 0x28a720 sound_xaudio_xenon_set_global_gain
+// @address 0x29bbd0 sound_xaudio_xenon_set_global_gain
 extern "C" void sound_xaudio_xenon_set_global_gain(float value)
 {
     if (fabsf(g_sound_xaudio_global_gain - value) >= 0.0001f)
@@ -352,19 +352,19 @@ extern "C" void sound_xaudio_xenon_set_global_gain(float value)
     }
 }
 
-// @address 0x2f7b10 sound_xaudio_xenon_waves_allocate
+// @address 0x30d988 sound_xaudio_xenon_waves_allocate
 extern "C" void *sound_xaudio_xenon_waves_allocate(int size)
 {
     return XMemAllocDefault(size, 0x20824000);
 }
 
-// @address 0x2f7b20 sound_xaudio_xenon_waves_free
+// @address 0x30d998 sound_xaudio_xenon_waves_free
 extern "C" void sound_xaudio_xenon_waves_free(void *ptr)
 {
     XMemFreeDefault(ptr, 0x20824000);
 }
 
-// @address 0x2f7b30 sound_xaudio_xenon_waves_reallocate
+// @address 0x30d9a8 sound_xaudio_xenon_waves_reallocate
 extern "C" void *sound_xaudio_xenon_waves_reallocate(void *ptr, int size)
 {
     void *new_ptr = XMemAllocDefault(size, 0x20824000);
@@ -378,7 +378,7 @@ extern "C" void *sound_xaudio_xenon_waves_reallocate(void *ptr, int size)
     return new_ptr;
 }
 
-// @address 0x2f7d08 sound_xaudio_xenon_load_waves_library
+// @address 0x30db80 sound_xaudio_xenon_load_waves_library
 extern "C" void *sound_xaudio_xenon_load_waves_library(long library_index)
 {
     HMODULE module = LoadLibraryA(k_waves_library_names[library_index]);
@@ -396,7 +396,7 @@ extern "C" void *sound_xaudio_xenon_load_waves_library(long library_index)
     return module;
 }
 
-// @address 0x2f9058 sound_xaudio_xenon_initialize_parameters
+// @address 0x30eee8 sound_xaudio_xenon_initialize_parameters
 extern "C" void sound_xaudio_xenon_initialize_parameters(s_parameters *p)
 {
     p->bypass = true;
@@ -418,8 +418,8 @@ extern "C" void sound_xaudio_xenon_initialize_parameters(s_parameters *p)
     p->band_pass[2] = 0.0f;
 }
 
-// @address 0x425cc ??_7c_xaudio_voice_effect@@6B@
-// @address 0x425a0 ??_7c_xaudio_reverb_voice_effect@@6B@
+// @address 0x42c04 ??_7c_xaudio_voice_effect@@6B@
+// @address 0x42bd8 ??_7c_xaudio_reverb_voice_effect@@6B@
 
 inline c_xaudio_voice_effect::c_xaudio_voice_effect()
 {
@@ -430,7 +430,7 @@ inline c_xaudio_voice_effect::c_xaudio_voice_effect()
     RtlInitializeCriticalSectionAndSpinCount(&lock, 5);
 }
 
-// @address 0x2f9118 ??0c_xaudio_reverb_voice_effect@@QAA@XZ
+// @address 0x30efa8 ??0c_xaudio_reverb_voice_effect@@QAA@XZ
 c_xaudio_reverb_voice_effect::c_xaudio_reverb_voice_effect()
 {
     s_voice_biquad *block_a = &filter_a;
@@ -455,20 +455,20 @@ c_xaudio_reverb_voice_effect::c_xaudio_reverb_voice_effect()
     } while (i < 256);
 }
 
-// @address 0x70b958 sound_xaudio_xenon_noop_callback
+// @address 0x721b28 sound_xaudio_xenon_noop_callback
 extern "C" void sound_xaudio_xenon_noop_callback(void)
 {
 }
 
-// @address 0x2f9250 ??_Gc_xaudio_voice_effect@@UAAPAXI@Z
-// @address 0x2f9250 ??_Gc_xaudio_reverb_voice_effect@@UAAPAXI@Z
-// @address 0x6c0948 ?AddRef@c_xaudio_voice_effect@@UAAKXZ
+// @address 0x310060 ??_Gc_xaudio_voice_effect@@UAAPAXI@Z
+// @address 0x310060 ??_Gc_xaudio_reverb_voice_effect@@UAAPAXI@Z
+// @address 0x5e0170 ?AddRef@c_xaudio_voice_effect@@UAAKXZ
 unsigned long STDMETHODCALLTYPE c_xaudio_voice_effect::AddRef()
 {
     return ++reference_count;
 }
 
-// @address 0x42d298 ?Initialize@c_xaudio_voice_effect@@UAAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@@Z
+// @address 0x1c3400 ?Initialize@c_xaudio_voice_effect@@UAAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@@Z
 
 static __forceinline s_sound_xaudio_packet_completion_entry *sound_xaudio_xenon_reverse_callback_list(s_sound_xaudio_packet_completion_entry *list)
 {
@@ -502,7 +502,7 @@ static const int k_reverb_target_stride =
     ((int)offsetof(sound_class_datum, target_gain_db) - (int)offsetof(sound_class_datum, time)) / (int)sizeof(float);
 static const int k_reverb_gain_stride =
     ((int)offsetof(sound_class_datum, gain_db) - (int)offsetof(sound_class_datum, time)) / (int)sizeof(float);
-// @address 0x139698 sound_xaudio_xenon_update_reverb_levels
+// @address 0x149660 sound_xaudio_xenon_update_reverb_levels
 extern "C" void sound_xaudio_xenon_update_reverb_levels(float p0)
 {
     float tf30;
@@ -547,13 +547,13 @@ extern "C" void sound_xaudio_xenon_update_reverb_levels(float p0)
     return;
 }
 
-// @address 0x2f9ea0 ?copy_parameters@c_xaudio_voice_effect@@UAAXPAXPBX@Z
+// @address 0x30fd20 ?copy_parameters@c_xaudio_voice_effect@@UAAXPAXPBX@Z
 void c_xaudio_voice_effect::copy_parameters(void *destination, const void *source)
 {
     XMemCpy(destination, source, sizeof(s_parameters));
 }
 
-// @address 0x2f9eb0 ?Release@c_xaudio_voice_effect@@UAAKXZ
+// @address 0x30fd30 ?Release@c_xaudio_voice_effect@@UAAKXZ
 unsigned long STDMETHODCALLTYPE c_xaudio_voice_effect::Release()
 {
     if (--reference_count == 0) {
@@ -563,7 +563,7 @@ unsigned long STDMETHODCALLTYPE c_xaudio_voice_effect::Release()
     return reference_count;
 }
 
-// @address 0x2f9f08 ?GetInfo@c_xaudio_voice_effect@@UAAJPAUXAUDIOFXINFO@@@Z
+// @address 0x30fd88 ?GetInfo@c_xaudio_voice_effect@@UAAJPAUXAUDIOFXINFO@@@Z
 long STDMETHODCALLTYPE c_xaudio_voice_effect::GetInfo(XAUDIOFXINFO *info)
 {
     long result = 0;
@@ -577,7 +577,7 @@ long STDMETHODCALLTYPE c_xaudio_voice_effect::GetInfo(XAUDIOFXINFO *info)
     return result;
 }
 
-// @address 0x2fa050 ?GetContext@c_xaudio_voice_effect@@UAAJPAPAX@Z
+// @address 0x30fed0 ?GetContext@c_xaudio_voice_effect@@UAAJPAPAX@Z
 long STDMETHODCALLTYPE c_xaudio_voice_effect::GetContext(void **context)
 {
     long result;
@@ -593,14 +593,14 @@ long STDMETHODCALLTYPE c_xaudio_voice_effect::GetContext(void **context)
     return result;
 }
 
-// @address 0x2f8fd8 sound_xaudio_xenon_compute_biquad_coefficients
+// @address 0x30ee68 sound_xaudio_xenon_compute_biquad_coefficients
 
-// @address 0x1fad80 ?sound_xaudio_xenon_process_events@@YAXXZ
+// @address 0x20b4d0 ?sound_xaudio_xenon_process_events@@YAXXZ
 void sound_xaudio_xenon_process_events(void)
 {
     s_sound_xaudio_packet_completion_entry *chain = (s_sound_xaudio_packet_completion_entry *)InterlockedFlushSList(&g_xaudio_packet_completion_queue.pending);
     __lwsync();
-    // match: 0x1fad80: pointer __restrict qualifier prevents alias reload
+    // match: 0x20b4d0: pointer __restrict qualifier prevents alias reload
     s_sound_xaudio_packet_completion_entry *__restrict entry = sound_xaudio_xenon_reverse_callback_list(chain);
     while (entry)
     {
@@ -612,7 +612,7 @@ void sound_xaudio_xenon_process_events(void)
     }
 }
 
-// @address 0x2f8fd8 sound_xaudio_xenon_compute_biquad_coefficients
+// @address 0x30ee68 sound_xaudio_xenon_compute_biquad_coefficients
 extern "C" void sound_xaudio_xenon_compute_biquad_coefficients(
     float *coefficients, float a_zero, float a_one, float a_two, float b_zero, float b_one, float b_two)
 {
@@ -628,13 +628,13 @@ extern "C" void sound_xaudio_xenon_compute_biquad_coefficients(
 
 extern "C" {
 
-// @address 0x59fa48 QueryPerformanceCounter
+// @address 0x5b5be8 QueryPerformanceCounter
 
-// @address 0x119a3f8 g_xaudio_voice_frame_timing_stats
+// @address 0x11bcb90 g_xaudio_voice_frame_timing_stats
 s_xaudio_voice_frame_timing_stats g_xaudio_voice_frame_timing_stats;
 }
 
-// @address 0x2fa078 ?Process@c_xaudio_voice_effect@@UAAJPAUIXAudioFrameBuffer@@0@Z
+// @address 0x30fef8 ?Process@c_xaudio_voice_effect@@UAAJPAUIXAudioFrameBuffer@@0@Z
 long STDMETHODCALLTYPE c_xaudio_voice_effect::Process(IXAudioFrameBuffer *input, IXAudioFrameBuffer *output)
 {
     long result;
@@ -683,7 +683,7 @@ long STDMETHODCALLTYPE c_xaudio_voice_effect::Process(IXAudioFrameBuffer *input,
 const float k_shaper_curve_unity = 1.0f;
 const float k_shaper_curve_zero = 0.0f;
 
-// @address 0x2f9ab8 ?apply_shaper_curve@c_xaudio_reverb_voice_effect@@QAAXPAM0PAUs_parameters@@@Z
+// @address 0x30f938 ?apply_shaper_curve@c_xaudio_reverb_voice_effect@@QAAXPAM0PAUs_parameters@@@Z
 void c_xaudio_reverb_voice_effect::apply_shaper_curve(float *input, float *output, s_parameters *params)
 {
     float one = k_shaper_curve_unity;
@@ -709,7 +709,7 @@ void c_xaudio_reverb_voice_effect::apply_shaper_curve(float *input, float *outpu
     }
 }
 
-// @address 0x2f9d08 ?compute_shaper_curve@c_xaudio_reverb_voice_effect@@QAAXMMM@Z
+// @address 0x30fb88 ?compute_shaper_curve@c_xaudio_reverb_voice_effect@@QAAXMMM@Z
 void c_xaudio_reverb_voice_effect::compute_shaper_curve(float x, float y, float z)
 {
     float xz = x * z;
@@ -741,7 +741,7 @@ void c_xaudio_reverb_voice_effect::compute_shaper_curve(float x, float y, float 
         - xz8 + z2_6) / denominator;
 }
 
-// @address 0x2f9f38 ?GetParam@c_xaudio_voice_effect@@UAAJEEPATXAUDIOFXPARAM@@@Z
+// @address 0x30fdb8 ?GetParam@c_xaudio_voice_effect@@UAAJEEPATXAUDIOFXPARAM@@@Z
 long STDMETHODCALLTYPE c_xaudio_voice_effect::GetParam(unsigned char parameter_id, unsigned char parameter_type, XAUDIOFXPARAM *parameter)
 {
     long result = 0;
@@ -763,7 +763,7 @@ long STDMETHODCALLTYPE c_xaudio_voice_effect::GetParam(unsigned char parameter_i
     return result;
 }
 
-// @address 0x2f9fb8 ?SetParam@c_xaudio_voice_effect@@UAAJEEPBTXAUDIOFXPARAM@@@Z
+// @address 0x30fe38 ?SetParam@c_xaudio_voice_effect@@UAAJEEPBTXAUDIOFXPARAM@@@Z
 long STDMETHODCALLTYPE c_xaudio_voice_effect::SetParam(unsigned char parameter_id, unsigned char parameter_type, const XAUDIOFXPARAM *parameter)
 {
     long result = 0;
@@ -806,10 +806,10 @@ static __forceinline void sound_xaudio_xenon_initialize_packet_completion_queue(
 }
 
 extern "C" {
-// @address 0x744ba0 g_xaudio_master_channel_maps
-// @address 0x744bc8 g_xaudio_reverb_channel_maps
-// @address 0x744bf0 g_xaudio_source_channel_maps
-// @address 0x744c18 g_xaudio_environment_channel_maps
+// @address 0x764bd8 g_xaudio_master_channel_maps
+// @address 0x764c00 g_xaudio_reverb_channel_maps
+// @address 0x764c28 g_xaudio_source_channel_maps
+// @address 0x764c50 g_xaudio_environment_channel_maps
 static XAUDIOCHANNELMAP g_xaudio_master_channel_maps[5] = {
     {6, k_xaudio_master_entries_6}, {12, k_xaudio_master_entries_12}, {24, k_xaudio_master24_reverb4_entries}, {36, k_xaudio_master36_reverb6_entries}, {0, 0}
 };
@@ -824,21 +824,21 @@ static XAUDIOCHANNELMAP g_xaudio_environment_channel_maps[5] = {
 };
 }
 extern "C" {
-// @address 0x7446c8 k_xaudio_master_entries_6
-// @address 0x7446f8 k_xaudio_master_entries_12
-// @address 0x744758 k_xaudio_master24_reverb4_entries
-// @address 0x744818 k_xaudio_master36_reverb6_entries
-// @address 0x744938 k_xaudio_reverb_entries_1
-// @address 0x744940 k_xaudio_reverb_entries_2
-// @address 0x7449a0 k_xaudio_source_entries_4
-// @address 0x7449c0 k_xaudio_source_entries_8
-// @address 0x744a00 k_xaudio_source_entries_16
-// @address 0x744a80 k_xaudio_source_entries_24
-// @address 0x8c4278 k_xaudio_environment_entries_1
+// @address 0x764700 k_xaudio_master_entries_6
+// @address 0x764730 k_xaudio_master_entries_12
+// @address 0x764790 k_xaudio_master24_reverb4_entries
+// @address 0x764850 k_xaudio_master36_reverb6_entries
+// @address 0x764970 k_xaudio_reverb_entries_1
+// @address 0x764978 k_xaudio_reverb_entries_2
+// @address 0x7649d8 k_xaudio_source_entries_4
+// @address 0x7649f8 k_xaudio_source_entries_8
+// @address 0x764a38 k_xaudio_source_entries_16
+// @address 0x764ab8 k_xaudio_source_entries_24
+// @address 0x8e62d0 k_xaudio_environment_entries_1
 XAUDIOCHANNELMAPENTRY k_xaudio_environment_entries_1[1];
-// @address 0x744b40 k_xaudio_environment_entries_2
-// @address 0x744b50 k_xaudio_environment_entries_4
-// @address 0x744b70 k_xaudio_environment_entries_6
+// @address 0x764b78 k_xaudio_environment_entries_2
+// @address 0x764b88 k_xaudio_environment_entries_4
+// @address 0x764ba8 k_xaudio_environment_entries_6
 }
 #if !defined(_XBOX) || defined(__clang__)
 // Input/output channel pairs and default gains used by the voice channel maps.
@@ -930,7 +930,7 @@ static __forceinline XAUDIOVOICEOUTPUTENTRY sound_xaudio_xenon_make_voice_output
     entry.pChannelMap = map;
     return entry;
 }
-// @address 0x288870 sound_xaudio_xenon_initialize_voice_routing
+// @address 0x299d38 sound_xaudio_xenon_initialize_voice_routing
 extern "C" void sound_xaudio_xenon_initialize_voice_routing(c_xenon_audio_output_manager *, c_xenon_audio_reverb_manager *, c_xenon_audio_dsp_manager *)
 {
     IXAudioSubmixVoice *reverb0 = g_xaudio_reverb_manager.voices[0];
@@ -953,7 +953,7 @@ extern "C" void sound_xaudio_xenon_initialize_voice_routing(c_xenon_audio_output
     }
 }
 
-// @address 0x1fac18 sound_xaudio_xenon_initialize
+// @address 0x20b368 sound_xaudio_xenon_initialize
 extern "C" bool sound_xaudio_xenon_initialize(const s_sound_preferences *preferences)
 {
     {
@@ -992,10 +992,10 @@ extern "C" bool sound_xaudio_xenon_initialize(const s_sound_preferences *prefere
 }
 
 namespace waves_ext {
-// @address 0x8c43ba g_xaudio_waves_procedures_imported
+// @address 0x8e6416 g_xaudio_waves_procedures_imported
 }
 
-// @address 0x2f7a00 sound_xaudio_xenon_import_waves_procedures
+// @address 0x30d878 sound_xaudio_xenon_import_waves_procedures
 extern "C" long sound_xaudio_xenon_import_waves_procedures()
 {
     using namespace waves_ext;
@@ -1034,12 +1034,12 @@ extern "C" long sound_xaudio_xenon_import_waves_procedures()
 }
 
 // @split_bss
-// @sparse_bss 0x828c43b8..0x828c4420
+// @sparse_bss 0x828e6414..0x828e647c
 // @sparse_bss_padding __wpl_sxx_0_4436,__wpl_sxx_1_1801,__wpl_sxx_3_1723,__wpl_sxx_4_956,__wpl_sxx_5_1819,__wpl_sxx_6_120,__wpl_sxx_8_3731,__wpl_sparse_pool_430,__wpl_sparse_pool_397,__wpl_sparse_pool_99,__wpl_sparse_pool_402,__wpl_sparse_pool_163,__wpl_sparse_pool_22,__wpl_sparse_pool_93,__wpl_sparse_pool_359,__wpl_sparse_pool_303,__wpl_sparse_pool_459,__wpl_sparse_pool_508,__wpl_sparse_pool_377
 // @bss_escape g_xaudio_waves_set_memory_procedures
-// @address 0x8c43ba g_xaudio_waves_procedures_imported
-// @address 0x8c43bb g_xaudio_waves_memory_procedures_set
-// @address 0x8c43dc g_xaudio_waves_set_memory_procedures
+// @address 0x8e6416 g_xaudio_waves_procedures_imported
+// @address 0x8e6417 g_xaudio_waves_memory_procedures_set
+// @address 0x8e6438 g_xaudio_waves_set_memory_procedures
 #if defined(_MSC_VER) && !defined(__clang__)
 static unsigned char g_xaudio_waves_procedures_imported;
 static unsigned char g_xaudio_waves_memory_procedures_set;
@@ -1059,10 +1059,10 @@ static __forceinline XAUDIOFXID sound_xaudio_xenon_register_effect(LPFNXAUDIOQUE
     XAudioRegisterEffects(&effect_register);
     return effect_entry.EffectId;
 }
-// @address 0x58c68 k_xaudio_environment_values2_4
-// @address 0x58c6c k_xaudio_environment_values2_3
-// @address 0x58c74 k_xaudio_environment_values2_0
-// @address 0x58c78 k_xaudio_environment_scalar1
+// @address 0x59af0 k_xaudio_environment_values2_4
+// @address 0x59af4 k_xaudio_environment_values2_3
+// @address 0x59afc k_xaudio_environment_values2_0
+// @address 0x59b00 k_xaudio_environment_scalar1
 #if !defined(_XBOX) || defined(__clang__)
 // Normalize level and shaper curve of the environment effect.
 const float k_xaudio_environment_values2_4 = 1.26f;
@@ -1080,7 +1080,7 @@ long c_voice_headset_ring_buffer_effect::Initialize(const XAUDIOFXINIT *init, IX
     return 0;
 }
 
-// @address 0x287cf8 sound_xaudio_xenon_initialize_dsp_manager
+// @address 0x2991c0 sound_xaudio_xenon_initialize_dsp_manager
 extern "C" void sound_xaudio_xenon_initialize_dsp_manager(c_xenon_audio_dsp_manager *dsp_manager)
 {
     sound_xaudio_xenon_import_waves_procedures();
@@ -1275,7 +1275,7 @@ extern "C" void sound_xaudio_xenon_initialize_dsp_manager(c_xenon_audio_dsp_mana
     }
 }
 
-// @address 0x2f9260 ?process_samples@c_xaudio_reverb_voice_effect@@UAAXPAMJPAUs_parameters@@_N@Z
+// @address 0x30f0e0 ?process_samples@c_xaudio_reverb_voice_effect@@UAAXPAMJPAUs_parameters@@_N@Z
 void c_xaudio_reverb_voice_effect::process_samples(float *samples, long channel_count, s_parameters *params, bool reset)
 {
     float average[256];

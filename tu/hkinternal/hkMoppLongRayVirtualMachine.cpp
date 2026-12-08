@@ -31,7 +31,7 @@ typedef __declspec(align(16)) char phys_shape_buffer[512];
 #include "phys/phys_writer.h"
 
 extern "C" {
-// @address 0x7ceb7c g_phys_bvh_long_ray_flying_colors_flag
+// @address 0x7efbfc g_phys_bvh_long_ray_flying_colors_flag
 char g_phys_bvh_long_ray_flying_colors_flag;
 }
 
@@ -114,7 +114,7 @@ __forceinline void phys_bvh_long_ray_vm::add_cast_hit(unsigned int key, const un
     }
 }
 
-// @address 0x68f220 ?query_ray_on_tree@phys_bvh_long_ray_vm@@IAAXPBUquery_int@1@PBEQAUquery_float@1@H@Z
+// @address 0x6a5540 ?query_ray_on_tree@phys_bvh_long_ray_vm@@IAAXPBUquery_int@1@PBEQAUquery_float@1@H@Z
 void phys_bvh_long_ray_vm::query_ray_on_tree(const query_int *query, const unsigned char *PC, query_float *const float_query, int bvh_chunk_offset)
 {
     if (!g_phys_bvh_long_ray_flying_colors_flag)
@@ -593,7 +593,7 @@ __forceinline void phys_bvh_long_ray_vm::query_long_ray_sub(const phys_bvh_bytec
     query_ray_on_tree(&query, bvh_commands, &float_query, 0);
 }
 
-// @address 0x690438 ?query_long_ray@phys_bvh_long_ray_vm@@QAAXPBVphys_shape_container@@PBVphys_bvh_bytecode@@ABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x6a6758 ?query_long_ray@phys_bvh_long_ray_vm@@QAAXPBVphys_shape_container@@PBVphys_bvh_bytecode@@ABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
 void phys_bvh_long_ray_vm::query_long_ray(const phys_shape_container *collection, const phys_bvh_bytecode *code, const phys_ray_input &input,
     const phys_collision_proxy &body, phys_ray_hit_collector &collector)
 {
@@ -604,7 +604,7 @@ void phys_bvh_long_ray_vm::query_long_ray(const phys_shape_container *collection
     m_early_out_hit_frac = collector.m_early_out_hit_frac;
     query_long_ray_sub(code, input);
 }
-// @address 0x690310 ?query_long_ray@phys_bvh_long_ray_vm@@QAA?AVphys_bool@@PBVphys_shape_container@@PBVphys_bvh_bytecode@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x6a6630 ?query_long_ray@phys_bvh_long_ray_vm@@QAA?AVphys_bool@@PBVphys_shape_container@@PBVphys_bvh_bytecode@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_bvh_long_ray_vm::query_long_ray(
     const phys_shape_container *collection, const phys_bvh_bytecode *code, const phys_ray_input &input, phys_ray_output &ray_result)
 {

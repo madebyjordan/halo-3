@@ -2,14 +2,14 @@
 // @flags /TP /O2 /Oc
 #include "cseries/crt_xdk.h"
 #include "memory/bitstream.h"
-// @address 0x3ee730 ?push_position@c_bitstream@@QAAXXZ
+// @address 0x407438 ?push_position@c_bitstream@@QAAXXZ
 #include "networking/transport/transport_address.h"
 #include "networking/messages/network_message_type_collection.h"
 #include "networking/delivery/network_link.h"
 #include "networking/messages/network_message_handler.h"
 #include "networking/messages/network_message_gateway.h"
 
-// @address 0x126ac8 ?send_all_pending_messages@c_network_message_gateway@@QAAXXZ
+// @address 0x1369b0 ?send_all_pending_messages@c_network_message_gateway@@QAAXXZ
 void c_network_message_gateway::send_all_pending_messages()
 {
     if (m_outgoing_packet_pending)
@@ -21,7 +21,7 @@ void c_network_message_gateway::send_all_pending_messages()
     }
 }
 
-// @address 0x3ee788 ?receive_out_of_band_packet@c_network_message_gateway@@UAA_NPBUtransport_address@@PAVc_bitstream@@@Z
+// @address 0x407490 ?receive_out_of_band_packet@c_network_message_gateway@@UAA_NPBUtransport_address@@PAVc_bitstream@@@Z
 bool c_network_message_gateway::receive_out_of_band_packet(const transport_address *address, c_bitstream *packet)
 {
     bool success = true;
@@ -51,7 +51,7 @@ bool c_network_message_gateway::receive_out_of_band_packet(const transport_addre
     return success;
 }
 
-// @address 0x3ee8a8 ?send_message_directed@c_network_message_gateway@@QAA_NPBUtransport_address@@W4e_network_message_type@@JPBX@Z
+// @address 0x4075b0 ?send_message_directed@c_network_message_gateway@@QAA_NPBUtransport_address@@W4e_network_message_type@@JPBX@Z
 bool c_network_message_gateway::send_message_directed(
     const transport_address *outgoing, e_network_message_type message_type, long message_size, const void *message)
 {

@@ -22,17 +22,17 @@
 #include "interface/gui_screens/start_menu/start_menu_string_ids.h"
 #include "game/game_time_types.h"
 #include "shell/shell.h"
-// @address 0x48a6d8 ?get_ambient_state@c_gui_widget@@MAA?AW4e_animation_state@@XZ
-// @address 0x489b58 ?get_element_handle@c_gui_widget@@UAAJXZ
-// @address 0x489ba8 ?get_datasource_index@c_gui_widget@@UAAJXZ
-// @address 0x4898c0 ?set_enabled@c_gui_widget@@UAAX_N@Z
-// @address 0x48b8d8 ?get_unprojected_bounds@c_gui_widget@@QAAPATgui_real_rectangle2d@@PAT2@_N11@Z
-// @address 0x48b9f8 ?get_container_current_bounds@c_gui_widget@@UAAPATreal_rectangle2d@@PAT2@@Z
-// @address 0x48bd90 ?should_render@c_gui_widget@@UAA_NPA_N@Z
-// @address 0x48bdf8 ?within_focus_chain@c_gui_widget@@UAA_NXZ
-// @address 0x48baf0 ?handle_tab@c_gui_widget@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x48bb58 ?handle_alt_tab@c_gui_widget@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x48b028 ?set_animated_state_baseline@c_gui_widget@@UAAXPAUs_animation_transform@@@Z
+// @address 0x4a18b8 ?get_ambient_state@c_gui_widget@@MAA?AW4e_animation_state@@XZ
+// @address 0x4a0e28 ?get_element_handle@c_gui_widget@@UAAJXZ
+// @address 0x4a0e78 ?get_datasource_index@c_gui_widget@@UAAJXZ
+// @address 0x4a0b90 ?set_enabled@c_gui_widget@@UAAX_N@Z
+// @address 0x4a2ab8 ?get_unprojected_bounds@c_gui_widget@@QAAPATgui_real_rectangle2d@@PAT2@_N11@Z
+// @address 0x4a2bd8 ?get_container_current_bounds@c_gui_widget@@UAAPATreal_rectangle2d@@PAT2@@Z
+// @address 0x4a2f70 ?should_render@c_gui_widget@@UAA_NPA_N@Z
+// @address 0x4a2fd8 ?within_focus_chain@c_gui_widget@@UAA_NXZ
+// @address 0x4a2cd0 ?handle_tab@c_gui_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4a2d38 ?handle_alt_tab@c_gui_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4a2208 ?set_animated_state_baseline@c_gui_widget@@UAAXPAUs_animation_transform@@@Z
 #include <ppcintrinsics.h>
 #include <stdlib.h>
 #include <math.h>
@@ -53,15 +53,15 @@
 #include "interface/c_gui_button_key_widget.h"
 #include "interface/gui_widget_types.h"
 #include "interface/c_gui_widget.h"
-// @address 0x56368 ??_7c_gui_model_widget@@6B@
-// @address 0x4a8838 ??_Ec_gui_model_widget@@UAAPAXI@Z
-// @address 0x4e9c0 ??_7?$c_gui_sized_text_widget@$0EAA@@@6B@
-// @address 0x4ea68 ??_7?$c_gui_sized_text_widget@$0BAA@@@6B@
-// @address 0x4eb10 ??_7?$c_gui_sized_text_widget@$0DA@@@6B@
-// @address 0x48dd18 ??_G?$c_gui_sized_text_widget@$0DA@@@UAAPAXI@Z
-// @address 0x55eb8 ??_7c_gui_group_widget@@6B@
-// @address 0x55f40 ??_7c_gui_button_key_widget@@6B@
-// @address 0x119a560 ?frame_period@?1??c_gui_widget_verify_animation_period@@YA_NJ@Z@4MB
+// @address 0x57248 ??_7c_gui_model_widget@@6B@
+// @address 0x4a91a8 ??_Ec_gui_model_widget@@UAAPAXI@Z
+// @address 0x4f1b0 ??_7?$c_gui_sized_text_widget@$0EAA@@@6B@
+// @address 0x4f258 ??_7?$c_gui_sized_text_widget@$0BAA@@@6B@
+// @address 0x4f300 ??_7?$c_gui_sized_text_widget@$0DA@@@6B@
+// @address 0x4a4ef8 ??_G?$c_gui_sized_text_widget@$0DA@@@UAAPAXI@Z
+// @address 0x56d90 ??_7c_gui_group_widget@@6B@
+// @address 0x56e18 ??_7c_gui_button_key_widget@@6B@
+// @address 0x11bccf8 ?frame_period@?1??c_gui_widget_verify_animation_period@@YA_NJ@Z@4MB
 #include "interface/list_widget_definition.h"
 #include "math/function_definitions.h"
 #include "text/font_cache_types.h"
@@ -162,9 +162,9 @@ inline bool c_gui_widget::should_render(bool *render_with_bounds)
         *render_with_bounds = type == _gui_text_widget || type == _gui_bitmap_widget || type == _gui_model_widget;
     return visible;
 }
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x4e6438 ??0c_gui_bitmap_widget@@QAA@XZ
-// @address 0x491eb0 ??0c_gui_custom_bitmap_widget@@QAA@XZ
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x5000a8 ??0c_gui_bitmap_widget@@QAA@XZ
+// @address 0x4a9128 ??0c_gui_custom_bitmap_widget@@QAA@XZ
 
 
 
@@ -173,7 +173,7 @@ extern "C" {
  
  
 }
-// @address 0x48e160 ??0s_core_widget_definition@@QAA@XZ
+// @address 0x4a5340 ??0s_core_widget_definition@@QAA@XZ
 #if defined(_XBOX) && !defined(__clang__)
 inline s_core_widget_definition::s_core_widget_definition() : flags(0), name(0), unknown(0), font(0), bounds()
 #else
@@ -198,7 +198,7 @@ __forceinline s_text_widget_block::s_text_widget_block()
     s_gui_tag_reference defaults('txt3');
     text_widget_template = defaults;
 }
-// @address 0x48e0a8 ??0s_bitmap_widget_block@@QAA@XZ
+// @address 0x4a5288 ??0s_bitmap_widget_block@@QAA@XZ
 #if defined(_XBOX) && !defined(__clang__)
 inline s_bitmap_widget_block::s_bitmap_widget_block()
 #else
@@ -240,7 +240,7 @@ static __forceinline void c_gui_widget_robust_pointer_store(c_robust_pointer<c_g
     } while (!c_gui_widget_robust_pointer_valid(pointer));
 }
 
-// @address 0x482a48 robust_pointer_get_repaired_value
+// @address 0x499d20 robust_pointer_get_repaired_value
 extern "C" c_gui_widget *robust_pointer_get_repaired_value(c_robust_pointer<c_gui_widget> *pointer)
 {
     if (!c_gui_widget_robust_values_consistent(pointer->m_values))
@@ -248,7 +248,7 @@ extern "C" c_gui_widget *robust_pointer_get_repaired_value(c_robust_pointer<c_gu
     return static_cast<c_gui_widget *>(pointer->m_values[0]);
 }
 
-// @address 0x482ad8 ??$c_gui_widget_robust_pointer_valid@Vc_gui_widget@@@@YA_NPAV?$c_robust_pointer@Vc_gui_widget@@@@@Z
+// @address 0x499db0 ??$c_gui_widget_robust_pointer_valid@Vc_gui_widget@@@@YA_NPAV?$c_robust_pointer@Vc_gui_widget@@@@@Z
 template<typename t_type> bool c_gui_widget_robust_pointer_valid(c_robust_pointer<t_type> *pointer)
 {
     return c_gui_widget_robust_values_consistent(pointer->m_values);
@@ -258,7 +258,7 @@ template bool c_gui_widget_robust_pointer_valid<c_gui_widget>(c_robust_pointer<c
 
 
 
-// @address 0x483540 ?apply_initial_state@c_saved_film_load_in_progress_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @tu0-address 0x483540 ?apply_initial_state@c_saved_film_load_in_progress_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
 void c_saved_film_load_in_progress_screen_message::apply_initial_state(c_gui_screen_widget *screen) const
 {
     c_gui_screen_in_progress *in_progress_screen = static_cast<c_gui_screen_in_progress *>(screen);
@@ -289,7 +289,7 @@ __forceinline void c_gui_widget::apply_relative_positioning(real_rectangle2d *bo
 }
 
 
-// @address 0x485fb0 ?update@c_gui_screen_widget@@UAAXK@Z
+// @address 0x49d280 ?update@c_gui_screen_widget@@UAAXK@Z
 void c_gui_screen_widget::update(unsigned long current_milliseconds)
 {
     c_gui_widget *widget = this;
@@ -300,7 +300,7 @@ void c_gui_screen_widget::update(unsigned long current_milliseconds)
         static_cast<c_gui_screen_widget *>(widget)->transition_out_with_transition_type(0, _screen_transition_normal);
 }
 
-// @address 0x489570 ??0c_gui_widget@@QAA@W4e_gui_widget_type@@@Z
+// @address 0x4a0840 ??0c_gui_widget@@QAA@W4e_gui_widget_type@@@Z
 c_gui_widget::c_gui_widget(e_gui_widget_type type) :
     m_type(type), m_visible(true), m_enabled(true), m_animation_looping(false), m_unknown(false),
     m_parent(0), m_children(0), m_next(0), m_previous(0),
@@ -320,7 +320,7 @@ void c_gui_widget::initialize()
     definition->current_bounds = bounds;
 }
 
-// @address 0x4896b0 ?post_initialize@c_gui_widget@@UAAXXZ
+// @address 0x4a0980 ?post_initialize@c_gui_widget@@UAAXXZ
 void c_gui_widget::post_initialize()
 {
     for (c_gui_widget *child = get_children(); child != 0; child = child->get_next()) {
@@ -331,7 +331,7 @@ void c_gui_widget::post_initialize()
 }
 
 
-// @address 0x489738 ?dispose@c_gui_widget@@UAAXXZ
+// @address 0x4a0a08 ?dispose@c_gui_widget@@UAAXXZ
 void c_gui_widget::dispose()
 {
     c_gui_screen_widget *screen = m_type == _gui_screen_widget ? (c_gui_screen_widget *)this : get_parent_screen();
@@ -352,7 +352,7 @@ void c_gui_widget::dispose()
     }
 }
 
-// @address 0x489840 ?set_visible@c_gui_widget@@QAAX_N@Z
+// @address 0x4a0b10 ?set_visible@c_gui_widget@@QAAX_N@Z
 void c_gui_widget::set_visible(bool visible)
 {
     m_visible = visible;
@@ -362,20 +362,20 @@ void c_gui_widget::set_visible(bool visible)
     }
 }
 
-// @address 0x4898b8 ?get_enabled@c_gui_widget@@UBA_NXZ
+// @address 0x4a0b88 ?get_enabled@c_gui_widget@@UBA_NXZ
 bool c_gui_widget::get_enabled() const
 {
     return m_enabled;
 }
 
 // March c_gui_widget.obj 0x8369c598 (/Od returns constant 0): the base string lookup never resolves.
-// @address 0x42d298 ?get_string_by_string_id@c_gui_widget@@UAA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x1c3400 ?get_string_by_string_id@c_gui_widget@@UAA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_widget::get_string_by_string_id(long string_identifier, c_static_wchar_string<1024> *buffer)
 {
     return false;
 }
 
-// @address 0x4898c0 ?set_enabled@c_gui_widget@@UAAX_N@Z
+// @address 0x4a0b90 ?set_enabled@c_gui_widget@@UAAX_N@Z
 void c_gui_widget::set_enabled(bool enabled)
 {
     m_enabled = enabled;
@@ -385,7 +385,7 @@ void c_gui_widget::set_enabled(bool enabled)
     }
 }
 
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
 e_controller_index c_gui_widget::get_any_responding_controller() const
 {
     long controller_mask = get_controller_mask();
@@ -439,7 +439,7 @@ static __forceinline unsigned long c_gui_widget_count_driving_bits(long value)
     return bits;
 }
 
-// @address 0x489a40 ?get_driving_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x4a0d10 ?get_driving_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
 e_controller_index c_gui_widget::get_driving_controller() const
 {
     e_controller_index result = _controller_index_none;
@@ -451,7 +451,7 @@ e_controller_index c_gui_widget::get_driving_controller() const
     return result;
 }
 
-// @address 0x489af0 ?controller_can_drive@c_gui_widget@@QAA_NW4e_controller_index@@@Z
+// @address 0x4a0dc0 ?controller_can_drive@c_gui_widget@@QAA_NW4e_controller_index@@@Z
 bool c_gui_widget::controller_can_drive(e_controller_index controller_index)
 {
     return controller_index == 255 || get_driving_controller() == 255 || get_driving_controller() == controller_index;
@@ -506,7 +506,7 @@ void c_gui_widget::add_definition_fields(e_gui_widget_type widget_type, const s_
         dest_definition->animation_definition_index = source_definition->animation.index;
 }
 
-// @address 0x489f08 ?create_and_add_children_from_skin_definition@c_gui_widget@@QAAXPBUs_gui_skin_definition@@JF@Z
+// @address 0x4a11d8 ?create_and_add_children_from_skin_definition@c_gui_widget@@QAAXPBUs_gui_skin_definition@@JF@Z
 void c_gui_widget::create_and_add_children_from_skin_definition(const s_gui_skin_definition *skin_definition, long animation_index, short font_index)
 {
     for (long text_widget_index = 0; text_widget_index < skin_definition->text_widgets.count; text_widget_index++)
@@ -572,7 +572,7 @@ c_gui_text_widget *c_gui_widget::create_and_add_child_text_widget(const s_text_w
 
 
 
-// @address 0x4ae6d8 ?create_bitmap_widget@c_gui_start_menu_hq_service_record@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4c64b0 ?create_bitmap_widget@c_gui_start_menu_hq_service_record@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_gui_start_menu_hq_service_record::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     if (definition->name == _string_id_flavor_image)
@@ -590,7 +590,7 @@ c_gui_bitmap_widget *c_gui_start_menu_hq_service_record::create_bitmap_widget(co
     return 0;
 }
 
-// @address 0x48ade8 ?create_bitmap_widget@c_gui_widget@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4a1fc8 ?create_bitmap_widget@c_gui_widget@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_gui_widget::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     void *memory = user_interface_malloc_tracked(sizeof(c_gui_bitmap_widget), 0, 0);
@@ -599,7 +599,7 @@ c_gui_bitmap_widget *c_gui_widget::create_bitmap_widget(const s_runtime_bitmap_w
 
 
 
-// @address 0x48ae38 ?create_group_widget@c_gui_widget@@UAAPAVc_gui_group_widget@@PBUs_group_widget_definition@@@Z
+// @address 0x4a2018 ?create_group_widget@c_gui_widget@@UAAPAVc_gui_group_widget@@PBUs_group_widget_definition@@@Z
 c_gui_group_widget *c_gui_widget::create_group_widget(const s_group_widget_definition *definition)
 {
     void *memory = user_interface_malloc_tracked(sizeof(c_gui_group_widget), 0, 0);
@@ -612,7 +612,7 @@ c_gui_group_widget *c_gui_widget::create_group_widget(const s_group_widget_defin
 
 
 
-// @address 0x48aeb8 ?create_button_key_widget@c_gui_widget@@UAAPAVc_gui_button_key_widget@@PBUs_button_key_definition@@@Z
+// @address 0x4a2098 ?create_button_key_widget@c_gui_widget@@UAAPAVc_gui_button_key_widget@@PBUs_button_key_definition@@@Z
 c_gui_button_key_widget *c_gui_widget::create_button_key_widget(const s_button_key_definition *definition)
 {
     void *memory = user_interface_malloc_tracked(sizeof(c_gui_button_key_widget), 0, 0);
@@ -623,14 +623,14 @@ c_gui_button_key_widget *c_gui_widget::create_button_key_widget(const s_button_k
     return 0;
 }
 
-// @address 0x48af38 ?create_list_widget@c_gui_widget@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
+// @address 0x4a2118 ?create_list_widget@c_gui_widget@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
 c_gui_list_widget *c_gui_widget::create_list_widget(const s_list_widget_block *definition)
 {
     void *memory = user_interface_malloc_tracked(sizeof(c_gui_list_widget), 0, 0);
     return memory ? new(memory) c_gui_list_widget : 0;
 }
 
-// @address 0x48af88 ?create_list_item_widget@c_gui_widget@@UAAPAVc_gui_list_item_widget@@PBUs_list_item_widget_block@@@Z
+// @address 0x4a2168 ?create_list_item_widget@c_gui_widget@@UAAPAVc_gui_list_item_widget@@PBUs_list_item_widget_block@@@Z
 c_gui_list_item_widget *c_gui_widget::create_list_item_widget(const s_list_item_widget_block *definition)
 {
     void *memory = user_interface_malloc_tracked(sizeof(c_gui_list_item_widget), 0, 0);
@@ -638,7 +638,7 @@ c_gui_list_item_widget *c_gui_widget::create_list_item_widget(const s_list_item_
 }
 
 
-// @address 0x48afd8 ?create_model_widget@c_gui_widget@@UAAPAVc_gui_model_widget@@PBUs_model_widget_block@@@Z
+// @address 0x4a21b8 ?create_model_widget@c_gui_widget@@UAAPAVc_gui_model_widget@@PBUs_model_widget_block@@@Z
 c_gui_model_widget *c_gui_widget::create_model_widget(const s_model_widget_block *definition)
 {
     void *memory = user_interface_malloc_tracked(sizeof(c_gui_model_widget), 0, 0);
@@ -671,7 +671,7 @@ c_gui_bitmap_widget *c_gui_widget::create_and_add_child_bitmap_widget(const s_bi
     return bitmap_widget;
 }
 
-// @address 0x48a3b0 gui_widget_create_and_add_child_list_widget
+// @address 0x4a1590 gui_widget_create_and_add_child_list_widget
 extern "C" c_gui_widget *gui_widget_create_and_add_child_list_widget(c_gui_widget *parent, const void *source)
 {
     c_gui_widget *child = parent->create_list_widget((const s_list_widget_block *)source);
@@ -682,7 +682,7 @@ extern "C" c_gui_widget *gui_widget_create_and_add_child_list_widget(c_gui_widge
     return child;
 }
 
-// @address 0x48a410 ?create_and_add_child_list_item_widgets@c_gui_widget@@QAAXPBUs_tag_block@@J@Z
+// @address 0x4a15f0 ?create_and_add_child_list_item_widgets@c_gui_widget@@QAAXPBUs_tag_block@@J@Z
 void c_gui_widget::create_and_add_child_list_item_widgets(const s_tag_block *list_items_block, long gui_skin_tag_index)
 {
     if (gui_skin_tag_index != -1)
@@ -708,7 +708,7 @@ void c_gui_widget::create_and_add_child_list_item_widgets(const s_tag_block *lis
     }
 }
 
-// @address 0x48a510 ?update@c_gui_widget@@UAAXK@Z
+// @address 0x4a16f0 ?update@c_gui_widget@@UAAXK@Z
 void c_gui_widget::update(unsigned long current_milliseconds)
 {
     c_gui_widget *child = get_children();
@@ -720,7 +720,7 @@ void c_gui_widget::update(unsigned long current_milliseconds)
     }
 }
 
-// @address 0x48a580 ?update_render_state@c_gui_widget@@UAAXK@Z
+// @address 0x4a1760 ?update_render_state@c_gui_widget@@UAAXK@Z
 void c_gui_widget::update_render_state(unsigned long current_milliseconds)
 {
     if (m_visible) {
@@ -731,7 +731,7 @@ void c_gui_widget::update_render_state(unsigned long current_milliseconds)
     }
 }
 
-// @address 0x48a608 ?update_animation@c_gui_widget@@QAAXK@Z
+// @address 0x4a17e8 ?update_animation@c_gui_widget@@QAAXK@Z
 void c_gui_widget::update_animation(unsigned long current_milliseconds)
 {
     for (c_gui_widget *child = get_children(); child != 0; child = child->get_next()) {
@@ -896,7 +896,7 @@ void c_gui_widget::animate(unsigned long current_milliseconds)
     }
 }
 
-// @address 0x48ac58 ?animate_recursively@c_gui_widget@@IAAXK@Z
+// @address 0x4a1e38 ?animate_recursively@c_gui_widget@@IAAXK@Z
 void c_gui_widget::animate_recursively(unsigned long current_milliseconds)
 {
     animate(current_milliseconds);
@@ -913,7 +913,7 @@ static __forceinline float c_gui_widget_get_rendered_depth(c_gui_widget *widget)
     return widget->get_animated_state()->position.z;
 }
 
-// @address 0x48b420 ?assemble_render_data@c_gui_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
+// @address 0x4a2600 ?assemble_render_data@c_gui_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
 void c_gui_widget::assemble_render_data(s_gui_widget_render_data *render_data, const rectangle2d *window_bounds,
     e_controller_index local_controller_index, bool a, bool b, bool c)
 {
@@ -926,7 +926,7 @@ void c_gui_widget::assemble_render_data(s_gui_widget_render_data *render_data, c
     unsigned int remaining = 4;
     do {
         real_point3d point = { corner->x, corner->y, c_gui_widget_get_rendered_depth(this) };
-        // match: 0x48b420: pointer __restrict qualifier prevents alias reload
+        // match: 0x4a2600: pointer __restrict qualifier prevents alias reload
         real_point2d *__restrict out = corner;
         gui_real_rectangle2d::transform_real_point3d(&point, window_bounds);
         out->x = point.x;
@@ -955,7 +955,7 @@ void c_gui_widget::assemble_render_data(s_gui_widget_render_data *render_data, c
 
 
 
-// @address 0x48b540 gui_widget_render_data
+// @address 0x4a2720 gui_widget_render_data
 extern "C" void gui_widget_render_data(long user_index, const s_gui_widget_render_data *render_data, const rectangle2d *window_bounds, bool is_screenshot)
 {
     bool render = true;
@@ -990,7 +990,7 @@ extern "C" void gui_widget_render_data(long user_index, const s_gui_widget_rende
     }
 }
 
-// @address 0x48b098 ?start_animation_at_time@c_gui_widget@@QAAXW4e_animation_state@@K_N@Z
+// @address 0x4a2278 ?start_animation_at_time@c_gui_widget@@QAAXW4e_animation_state@@K_N@Z
 void c_gui_widget::start_animation_at_time(e_animation_state animation_state, unsigned long milliseconds, bool recursive)
 {
     struct s_time_field {
@@ -1033,7 +1033,7 @@ void c_gui_widget::start_animation_at_time(e_animation_state animation_state, un
     animate(m_last_animated_milliseconds);
 }
 
-// @address 0x48b228 ?set_full_animation_state@c_gui_widget@@QAAXPBUs_animation_transform@@_N@Z
+// @address 0x4a2408 ?set_full_animation_state@c_gui_widget@@QAAXPBUs_animation_transform@@_N@Z
 void c_gui_widget::set_full_animation_state(const s_animation_transform *state, bool recursive)
 {
     m_animated_state = *state;
@@ -1043,7 +1043,7 @@ void c_gui_widget::set_full_animation_state(const s_animation_transform *state, 
     }
 }
 
-// @address 0x48b298 ?can_be_disposed@c_gui_widget@@QAA?B_NXZ
+// @address 0x4a2478 ?can_be_disposed@c_gui_widget@@QAA?B_NXZ
 const bool c_gui_widget::can_be_disposed()
 {
     bool result = m_animation_looping;
@@ -1054,7 +1054,7 @@ const bool c_gui_widget::can_be_disposed()
     return result;
 }
 
-// @address 0x48b310 ?can_all_children_be_disposed@c_gui_widget@@QAA?B_NXZ
+// @address 0x4a24f0 ?can_all_children_be_disposed@c_gui_widget@@QAA?B_NXZ
 const bool c_gui_widget::can_all_children_be_disposed()
 {
     bool result = true;
@@ -1079,7 +1079,7 @@ const s_widget_animation_definition *c_gui_widget::get_widget_animation_definiti
     return result;
 }
 
-// @address 0x48b648 ?get_parent_screen@c_gui_widget@@QAAPAVc_gui_screen_widget@@XZ
+// @address 0x4a2828 ?get_parent_screen@c_gui_widget@@QAAPAVc_gui_screen_widget@@XZ
 c_gui_screen_widget *c_gui_widget::get_parent_screen()
 {
     c_gui_widget *widget = get_parent();
@@ -1090,7 +1090,7 @@ c_gui_screen_widget *c_gui_widget::get_parent_screen()
     return m_type == _gui_screen_widget ? (c_gui_screen_widget *)this : (c_gui_screen_widget *)widget;
 }
 
-// @address 0x48b6d0 gui_widget_get_parent_group_widget
+// @address 0x4a28b0 gui_widget_get_parent_group_widget
 extern "C" c_gui_widget *gui_widget_get_parent_group_widget(c_gui_widget *widget)
 {
     c_gui_widget *ancestor;
@@ -1103,7 +1103,7 @@ extern "C" c_gui_widget *gui_widget_get_parent_group_widget(c_gui_widget *widget
     return ancestor;
 }
 
-// @address 0x48b738 gui_widget_get_parent_list_widget
+// @address 0x4a2918 gui_widget_get_parent_list_widget
 extern "C" c_gui_list_widget *gui_widget_get_parent_list_widget(c_gui_widget *widget)
 {
     c_gui_widget *ancestor;
@@ -1117,7 +1117,7 @@ extern "C" c_gui_list_widget *gui_widget_get_parent_list_widget(c_gui_widget *wi
     return (c_gui_list_widget *)ancestor;
 }
 
-// @address 0x48b7a0 gui_widget_get_parent_list_item_widget
+// @address 0x4a2980 gui_widget_get_parent_list_item_widget
 extern "C" c_gui_list_item_widget *gui_widget_get_parent_list_item_widget(c_gui_widget *widget)
 {
     c_gui_widget *ancestor;
@@ -1137,14 +1137,14 @@ real_rectangle2d *c_gui_widget::get_authored_bounds(real_rectangle2d *out) {
     return out;
 }
 
-// @address 0x48b870 ?get_current_bounds@c_gui_widget@@UAAPATreal_rectangle2d@@PAT2@@Z
+// @address 0x4a2a50 ?get_current_bounds@c_gui_widget@@UAAPATreal_rectangle2d@@PAT2@@Z
 real_rectangle2d *c_gui_widget::get_current_bounds(real_rectangle2d *out) {
     s_runtime_core_widget_definition *source = get_core_definition();
     *out = source->current_bounds;
     return out;
 }
 
-// @address 0x48b8d8 ?get_unprojected_bounds@c_gui_widget@@QAAPATgui_real_rectangle2d@@PAT2@_N11@Z
+// @address 0x4a2ab8 ?get_unprojected_bounds@c_gui_widget@@QAAPATgui_real_rectangle2d@@PAT2@_N11@Z
 gui_real_rectangle2d *c_gui_widget::get_unprojected_bounds(gui_real_rectangle2d *bounds, bool apply_translation, bool apply_scale, bool apply_rotation)
 {
     s_animation_transform *transform = get_animated_state();
@@ -1175,7 +1175,7 @@ gui_real_rectangle2d *c_gui_widget::get_unprojected_bounds(gui_real_rectangle2d 
     return bounds;
 }
 
-// @address 0x48b9f8 ?get_container_current_bounds@c_gui_widget@@UAAPATreal_rectangle2d@@PAT2@@Z
+// @address 0x4a2bd8 ?get_container_current_bounds@c_gui_widget@@UAAPATreal_rectangle2d@@PAT2@@Z
 real_rectangle2d *c_gui_widget::get_container_current_bounds(real_rectangle2d *bounds)
 {
     get_current_bounds(bounds);
@@ -1192,7 +1192,7 @@ real_rectangle2d *c_gui_widget::get_container_current_bounds(real_rectangle2d *b
     return bounds;
 }
 
-// @address 0x48baf0 ?handle_tab@c_gui_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4a2cd0 ?handle_tab@c_gui_widget@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_widget::handle_tab(const c_controller_input_message *message)
 {
     if (get_parent() != 0)
@@ -1200,7 +1200,7 @@ bool c_gui_widget::handle_tab(const c_controller_input_message *message)
     return 0;
 }
 
-// @address 0x48bb58 ?handle_alt_tab@c_gui_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4a2d38 ?handle_alt_tab@c_gui_widget@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_widget::handle_alt_tab(const c_controller_input_message *message)
 {
     if (get_parent() != 0)
@@ -1208,7 +1208,7 @@ bool c_gui_widget::handle_alt_tab(const c_controller_input_message *message)
     return 0;
 }
 
-// @address 0x48bbc0 gui_widget_append_child
+// @address 0x4a2da0 gui_widget_append_child
 extern "C" void gui_widget_append_child(c_gui_widget *parent, c_gui_widget *child)
 {
     if (parent->get_children()) {
@@ -1223,9 +1223,9 @@ extern "C" void gui_widget_append_child(c_gui_widget *parent, c_gui_widget *chil
     child->set_parent(parent);
 }
 
-// match: 0x48bc60: optimize("s") keeps the 0x70 manual-save frame (default emits __savegprlr + 0x80 frame)
+// match: 0x4a2e40: optimize("s") keeps the 0x70 manual-save frame (default emits __savegprlr + 0x80 frame)
 #pragma optimize("s", on)
-// @address 0x48bc60 gui_widget_remove_child
+// @address 0x4a2e40 gui_widget_remove_child
 extern "C" void gui_widget_remove_child(c_gui_widget *parent, c_gui_widget *child)
 {
     c_gui_widget *previous = child->get_previous();
@@ -1238,12 +1238,12 @@ extern "C" void gui_widget_remove_child(c_gui_widget *parent, c_gui_widget *chil
         parent->set_children(next);
     child->set_parent(0);
 }
-// match: 0x48bc60: restores default optimization after the size-tuned function above
+// match: 0x4a2e40: restores default optimization after the size-tuned function above
 #pragma optimize("t", on)
 
-// match: 0x48bce8: optimize("s") keeps the 0x70 manual-save frame (default emits __savegprlr + 0x80 frame)
+// match: 0x4a2ec8: optimize("s") keeps the 0x70 manual-save frame (default emits __savegprlr + 0x80 frame)
 #pragma optimize("s", on)
-// @address 0x48bce8 ?delete_all_children@c_gui_widget@@QAAXXZ
+// @address 0x4a2ec8 ?delete_all_children@c_gui_widget@@QAAXXZ
 void c_gui_widget::delete_all_children()
 {
     c_gui_widget *child = get_children();
@@ -1257,10 +1257,10 @@ void c_gui_widget::delete_all_children()
         child = next;
     }
 }
-// match: 0x48bce8: restores default optimization after the size-tuned function above
+// match: 0x4a2ec8: restores default optimization after the size-tuned function above
 #pragma optimize("t", on)
 
-// @address 0x48bdc8 ?get_cumulative_color_tint@c_gui_widget@@UAAPATreal_argb_color@@PAT2@@Z
+// @address 0x4a2fa8 ?get_cumulative_color_tint@c_gui_widget@@UAAPATreal_argb_color@@PAT2@@Z
 real_argb_color *c_gui_widget::get_cumulative_color_tint(real_argb_color *tint)
 {
     *tint = m_animated_state.color;
@@ -1269,7 +1269,7 @@ real_argb_color *c_gui_widget::get_cumulative_color_tint(real_argb_color *tint)
 
 
 
-// @address 0x48bdf8 ?within_focus_chain@c_gui_widget@@UAA_NXZ
+// @address 0x4a2fd8 ?within_focus_chain@c_gui_widget@@UAA_NXZ
 bool c_gui_widget::within_focus_chain()
 {
     bool result = false;
@@ -1288,7 +1288,7 @@ bool c_gui_widget::within_focus_chain()
     return result;
 }
 
-// @address 0x48be98 gui_widget_is_descendant_or_self
+// @address 0x4a3078 gui_widget_is_descendant_or_self
 extern "C" bool gui_widget_is_descendant_or_self(c_gui_widget *object, c_gui_widget *target)
 {
     bool result;
@@ -1306,7 +1306,7 @@ extern "C" bool gui_widget_is_descendant_or_self(c_gui_widget *object, c_gui_wid
     return result;
 }
 
-// @address 0x48bf08 ?get_deepest_widget_that_can_receive_focus@c_gui_widget@@QAAPAV1@XZ
+// @address 0x4a30e8 ?get_deepest_widget_that_can_receive_focus@c_gui_widget@@QAAPAV1@XZ
 c_gui_widget *c_gui_widget::get_deepest_widget_that_can_receive_focus()
 {
     c_gui_widget *result = 0;
@@ -1319,7 +1319,7 @@ c_gui_widget *c_gui_widget::get_deepest_widget_that_can_receive_focus()
     return result;
 }
 
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
 c_gui_widget *c_gui_widget::get_child_widget(e_gui_widget_type type, long name)
 {
     if (m_type == type && m_name == name)
@@ -1344,7 +1344,7 @@ c_gui_widget *c_gui_widget::get_child_widget(e_gui_widget_type type, long name)
     return result;
 }
 
-// @address 0x48c0c8 gui_widget_get_previous_sibling_of_type
+// @address 0x4a32a8 gui_widget_get_previous_sibling_of_type
 extern "C" c_gui_widget *gui_widget_get_previous_sibling_of_type(c_gui_widget *widget, e_gui_widget_type type)
 {
     c_gui_widget *previous = widget->get_previous();
@@ -1353,7 +1353,7 @@ extern "C" c_gui_widget *gui_widget_get_previous_sibling_of_type(c_gui_widget *w
     return previous;
 }
 
-// @address 0x48c120 gui_widget_get_next_sibling_of_type
+// @address 0x4a3300 gui_widget_get_next_sibling_of_type
 extern "C" c_gui_widget *gui_widget_get_next_sibling_of_type(c_gui_widget *widget, e_gui_widget_type type)
 {
     c_gui_widget *next;
@@ -1365,7 +1365,7 @@ extern "C" c_gui_widget *gui_widget_get_next_sibling_of_type(c_gui_widget *widge
     return next;
 }
 
-// @address 0x48c178 gui_widget_get_previous_list_item
+// @address 0x4a3358 gui_widget_get_previous_list_item
 extern "C" c_gui_widget *gui_widget_get_previous_list_item(c_gui_widget *widget, bool require_valid)
 {
     c_gui_widget *result = gui_widget_get_previous_sibling_of_type(widget, _gui_list_item_widget);
@@ -1378,7 +1378,7 @@ extern "C" c_gui_widget *gui_widget_get_previous_list_item(c_gui_widget *widget,
     return result;
 }
 
-// @address 0x48c1e8 gui_widget_get_next_list_item
+// @address 0x4a33c8 gui_widget_get_next_list_item
 extern "C" c_gui_widget *gui_widget_get_next_list_item(c_gui_widget *widget, bool require_valid)
 {
     c_gui_widget *result = gui_widget_get_next_sibling_of_type(widget, _gui_list_item_widget);
@@ -1391,7 +1391,7 @@ extern "C" c_gui_widget *gui_widget_get_next_list_item(c_gui_widget *widget, boo
     return result;
 }
 
-// @address 0x48c258 gui_widget_set_alternate_state
+// @address 0x4a3438 gui_widget_set_alternate_state
 extern "C" void gui_widget_set_alternate_state(c_gui_widget *widget, unsigned char value)
 {
     widget->m_unknown = value;
@@ -1399,7 +1399,7 @@ extern "C" void gui_widget_set_alternate_state(c_gui_widget *widget, unsigned ch
         gui_widget_set_alternate_state(child, value);
 }
 
-// @address 0x48c890 ?get_animation_state_timer@c_gui_widget@@AAAKW4e_animation_state@@@Z
+// @address 0x4a3a70 ?get_animation_state_timer@c_gui_widget@@AAAKW4e_animation_state@@@Z
 unsigned long c_gui_widget::get_animation_state_timer(e_animation_state state)
 {
     unsigned __int64 state_mask = 1ui64 << state;
@@ -1427,7 +1427,7 @@ static __forceinline void c_gui_widget_scale_real_rectangle2d_for_xenon_scaler(r
     rectangle->y1 *= g_interface_authoring_to_target_dimensions_scaling.j;
 }
 
-// @address 0x48c970 ?scale_and_position_rectangle_for_display_resolution@@YAXW4e_gui_widget_type@@PATreal_rectangle2d@@W4e_widget_anchoring@@@Z
+// @address 0x4a3b50 ?scale_and_position_rectangle_for_display_resolution@@YAXW4e_gui_widget_type@@PATreal_rectangle2d@@W4e_widget_anchoring@@@Z
 void scale_and_position_rectangle_for_display_resolution(e_gui_widget_type widget_type, real_rectangle2d *rectangle, e_widget_anchoring anchoring)
 {
     real_rectangle2d scaled_rectangle = *rectangle;
@@ -1471,7 +1471,7 @@ void scale_and_position_rectangle_for_display_resolution(e_gui_widget_type widge
     c_gui_widget_offset_real_rectangle2d(&scaled_rectangle, x_offset, y_offset);
     *rectangle = scaled_rectangle;
 }
-// @address 0x48cb08 gui_widget_get_anchor_offset
+// @address 0x4a3ce8 gui_widget_get_anchor_offset
 extern "C" void gui_widget_get_anchor_offset(c_gui_widget *widget, unsigned long anchoring, real_point2d *offset)
 {
     real_rectangle2d bounds;
@@ -1515,7 +1515,7 @@ static __forceinline void gui_keyframe_anchor_point(c_gui_widget *widget, short 
         *point = *authored_point;
 }
 
-// @address 0x48cf68 gui_widget_apply_scale_animation
+// @address 0x4a4148 gui_widget_apply_scale_animation
 extern "C" void gui_widget_apply_scale_animation(c_gui_widget *widget, s_animation_transform *transform, float time, bool combine,
     const s_gui_scale_keyframe *start, const s_gui_scale_keyframe *end, const c_function_definition *function)
 {
@@ -1534,7 +1534,7 @@ extern "C" void gui_widget_apply_scale_animation(c_gui_widget *widget, s_animati
         (end_origin.y - start_origin.y) * progress + (combine ? transform->rotation_origin.y : 0.0f) + start_origin.y;
 }
 
-// @address 0x48ce38 gui_widget_apply_position_animation
+// @address 0x4a4018 gui_widget_apply_position_animation
 extern "C" void gui_widget_apply_position_animation(s_animation_transform *transform, float time, bool combine,
     const real_vector2d *aspect_ratio_scale, const s_gui_position_keyframe *start, const s_gui_position_keyframe *end,
     const c_function_definition *function)
@@ -1543,11 +1543,11 @@ extern "C" void gui_widget_apply_position_animation(s_animation_transform *trans
 
     transform->position.x = (end->position.x - start->position.x) * progress + start->position.x + (combine ? transform->position.x : 0.0f);
     transform->position.y = (end->position.y - start->position.y) * progress + start->position.y + (combine ? transform->position.y : 0.0f);
-    // match: 0x48ce38: storing z through a local pointer keeps the x and y reloads after the z store
+    // match: 0x4a4018: storing z through a local pointer keeps the x and y reloads after the z store
     float *position_z = &transform->position.z;
     *position_z = (end->position.z - start->position.z) * progress + start->position.z + (combine ? transform->position.z : 0.0f);
 
-    // match: 0x48ce38: pointer __restrict qualifier prevents alias reload
+    // match: 0x4a4018: pointer __restrict qualifier prevents alias reload
     const real_vector2d *__restrict scale = aspect_ratio_scale;
     transform->position.x = scale->i * transform->position.x;
     transform->position.y = scale->j * transform->position.y;
@@ -1555,9 +1555,9 @@ extern "C" void gui_widget_apply_position_animation(s_animation_transform *trans
 
 
 
-// @rdata 0x8202867c
+// @rdata 0x82028bd4
 static const float k_c_gui_widget_radians_to_degrees = 57.295779513f;
-// @rdata 0x82024fd4
+// @rdata 0x82025034
 static const float k_c_gui_widget_degrees_to_radians = 0.017453292519943295f;
 static __forceinline float c_gui_widget_rotation_progress(const s_gui_rotation_keyframe *start, const c_function_definition *function, float time)
 {
@@ -1567,7 +1567,7 @@ static __forceinline float c_gui_widget_rotation_progress(const s_gui_rotation_k
         progress = function->map_to_output_range_legacy(function->evaluate_legacy(time, 1.0f));
     return progress;
 }
-// @address 0x48d128 gui_widget_apply_rotation_animation
+// @address 0x4a4308 gui_widget_apply_rotation_animation
 extern "C" void gui_widget_apply_rotation_animation(c_gui_widget *widget, s_animation_transform *transform, float time, bool combine,
     const s_gui_rotation_keyframe *start, const s_gui_rotation_keyframe *end, const c_function_definition *function)
 {
@@ -1599,7 +1599,7 @@ extern "C" void gui_widget_apply_rotation_animation(c_gui_widget *widget, s_anim
     transform->rotation_pivot.y = (end_origin.y - start_origin.y) * progress + (combine ? transform->rotation_pivot.y : 0.0f) + start_origin.y;
 }
 
-// @address 0x48cc38 gui_widget_apply_color_animation
+// @address 0x4a3e18 gui_widget_apply_color_animation
 extern "C" void gui_widget_apply_color_animation(s_animation_transform *transform, float time, bool combine,
     const s_gui_color_keyframe *start, const s_gui_color_keyframe *end, const c_function_definition *function)
 {
@@ -1633,7 +1633,7 @@ static __forceinline unsigned long c_gui_widget_ustrnlen(const wchar_t *string, 
 
 
 
-// @address 0x48d4c0 robust_pointer_initialize_to_null
+// @address 0x4a46a0 robust_pointer_initialize_to_null
 extern "C" c_robust_pointer<c_gui_widget> *robust_pointer_initialize_to_null(c_robust_pointer<c_gui_widget> *pointer, c_gui_widget *value)
 {
     c_gui_widget_robust_pointer_store(pointer, 0);
@@ -1641,7 +1641,7 @@ extern "C" c_robust_pointer<c_gui_widget> *robust_pointer_initialize_to_null(c_r
     return pointer;
 }
 
-// @address 0x48d538 ?set_string@?$c_sized_user_interface_text@$0EAA@@@UAAXPB_W_NJ@Z
+// @address 0x4a4718 ?set_string@?$c_sized_user_interface_text@$0EAA@@@UAAXPB_W_NJ@Z
 template<> void c_sized_user_interface_text<1024>::set_string(const wchar_t *string, bool parse, long parameter)
 {
     m_flags &= ~(1 << 3);
@@ -1670,7 +1670,7 @@ template<> void c_sized_user_interface_text<1024>::set_string(const wchar_t *str
     }
 }
 
-// @address 0x48d6c0 ?update@?$c_sized_user_interface_text@$0EAA@@@UAAXJ@Z
+// @address 0x4a48a8 ?update@?$c_sized_user_interface_text@$0EAA@@@UAAXJ@Z
 template<> void c_sized_user_interface_text<1024>::update(long user_index)
 {
     if (m_text.length() > 0) {
@@ -1688,7 +1688,7 @@ template<> void c_sized_user_interface_text<1024>::update(long user_index)
     }
 }
 
-// @address 0x48d7b8 ?set_string@?$c_sized_user_interface_text@$0BAA@@@UAAXPB_W_NJ@Z
+// @address 0x4a49a0 ?set_string@?$c_sized_user_interface_text@$0BAA@@@UAAXPB_W_NJ@Z
 template<> void c_sized_user_interface_text<256>::set_string(const wchar_t *string, bool parse, long parameter)
 {
     m_flags &= ~(1 << 3);
@@ -1719,7 +1719,7 @@ template<> void c_sized_user_interface_text<256>::set_string(const wchar_t *stri
 
 
 
-// @address 0x48d940 ?update@?$c_sized_user_interface_text@$0BAA@@@UAAXJ@Z
+// @address 0x4a4b28 ?update@?$c_sized_user_interface_text@$0BAA@@@UAAXJ@Z
 template<> void c_sized_user_interface_text<256>::update(long user_index)
 {
     if (m_text.length() > 0) {
@@ -1737,7 +1737,7 @@ template<> void c_sized_user_interface_text<256>::update(long user_index)
     }
 }
 
-// @address 0x48da38 ?set_string@?$c_sized_user_interface_text@$0DA@@@UAAXPB_W_NJ@Z
+// @address 0x4a4c20 ?set_string@?$c_sized_user_interface_text@$0DA@@@UAAXPB_W_NJ@Z
 template<> void c_sized_user_interface_text<48>::set_string(const wchar_t *string, bool parse, long parameter)
 {
     m_flags &= ~(1 << 3);
@@ -1778,7 +1778,7 @@ static __forceinline long c_gui_widget32_wchar_length(const wchar_t *string, uns
     } while (length < maximum);
     return length;
 }
-// @address 0x48dbf0 ?update@?$c_sized_user_interface_text@$0DA@@@UAAXJ@Z
+// @address 0x4a4dd0 ?update@?$c_sized_user_interface_text@$0DA@@@UAAXJ@Z
 template<> void c_sized_user_interface_text<48>::update(long user_index)
 {
     if (c_gui_widget32_wchar_length(m_text, 48) > 0) {
@@ -1796,26 +1796,26 @@ template<> void c_sized_user_interface_text<48>::update(long user_index)
     }
 }
 
-// @address 0x48dd88 ??0?$c_sized_user_interface_text@$0EAA@@@QAA@XZ
+// @address 0x4a4f68 ??0?$c_sized_user_interface_text@$0EAA@@@QAA@XZ
 template<> c_sized_user_interface_text<1024>::c_sized_user_interface_text()
 {
     set_string(L"", false, -1);
 }
 
-// @address 0x48de58 ??0?$c_sized_user_interface_text@$0BAA@@@QAA@XZ
+// @address 0x4a5038 ??0?$c_sized_user_interface_text@$0BAA@@@QAA@XZ
 template<> c_sized_user_interface_text<256>::c_sized_user_interface_text()
 {
     set_string(L"", false, -1);
 }
 
-// @address 0x48df28 ??0?$c_sized_user_interface_text@$0DA@@@QAA@XZ
+// @address 0x4a5108 ??0?$c_sized_user_interface_text@$0DA@@@QAA@XZ
 template<> c_sized_user_interface_text<48>::c_sized_user_interface_text()
 {
     set_string(L"", false, -1);
 }
 
 
-// @address 0x48acd0 ?create_text_widget@c_gui_widget@@UAAPAVc_gui_text_widget@@PBUs_runtime_text_widget_definition@@@Z
+// @address 0x4a1eb0 ?create_text_widget@c_gui_widget@@UAAPAVc_gui_text_widget@@PBUs_runtime_text_widget_definition@@@Z
 c_gui_text_widget *c_gui_widget::create_text_widget(const s_runtime_text_widget_definition *definition)
 {
     if (definition->core.flags & 0x4000) {
@@ -1834,13 +1834,13 @@ c_gui_text_widget *c_gui_widget::create_text_widget(const s_runtime_text_widget_
     return 0;
 }
 
-// @address 0x48e050 robust_pointer_set_value
+// @address 0x4a5230 robust_pointer_set_value
 extern "C" void robust_pointer_set_value(c_robust_pointer<c_gui_widget> *pointer, c_gui_widget *value)
 {
     c_gui_widget_robust_pointer_store(pointer, value);
 }
 
-// @address 0x4e32e0 gui_list_widget_find_item_by_element_handle
+// @address 0x4fceb8 gui_list_widget_find_item_by_element_handle
 extern "C" c_gui_widget *gui_list_widget_find_item_by_element_handle(c_gui_widget *list_widget, long index)
 {
     c_gui_widget *result = 0;
@@ -1856,7 +1856,7 @@ extern "C" c_gui_widget *gui_list_widget_find_item_by_element_handle(c_gui_widge
     return result;
 }
 
-// @address 0x4e4c10 ??0s_animation_transform@@QAA@XZ
+// @address 0x4fe820 ??0s_animation_transform@@QAA@XZ
 s_animation_transform::s_animation_transform() :
     screen_transition_start_time(0), previous_control_start_time(0), next_control_start_time(0), indicator_start_time(0),
     animation_state_flags(0),
@@ -1875,13 +1875,13 @@ s_animation_transform::s_animation_transform() :
 
 
 
-// @address 0x4e87a0 ??0c_xenon_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
+// @address 0x502420 ??0c_xenon_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
 c_xenon_message::c_xenon_message(long value, e_controller_index controller, e_window_index window, long) :
     c_message(_ui_xenon_message, _start_menu_string_start_menu, controller, window), m_xenon_message_type((e_xenon_message_type)value), m_event_value(-1)
 {
 }
 
-// @address 0x57f558 robust_pointer_resolve_majority_value
+// @address 0x595648 robust_pointer_resolve_majority_value
 extern "C" void *robust_pointer_resolve_majority_value(void **values)
 {
     void *a = values[0];
@@ -1900,9 +1900,9 @@ extern "C" void *robust_pointer_resolve_majority_value(void **values)
         && (!c || count_bits<unsigned long>(reinterpret_cast<uintptr_t>(c)) == 1) ? 0 : a;
 }
 
-// match: 0x4e7d38: stores go through a local pointer to m_definition; direct member stores change the base register and scheduling.
+// match: 0x5019b8: stores go through a local pointer to m_definition; direct member stores change the base register and scheduling.
 
-// @address 0x4e7d38 ??0c_gui_model_widget@@QAA@XZ
+// @address 0x5019b8 ??0c_gui_model_widget@@QAA@XZ
 c_gui_model_widget::c_gui_model_widget() : c_gui_widget(_gui_model_widget)
 {
     s_runtime_model_widget_definition *definition;
@@ -1938,7 +1938,7 @@ c_gui_model_widget::c_gui_model_widget() : c_gui_widget(_gui_model_widget)
     memset(m_definition.elements, 0, sizeof(m_definition.elements));
 }
 
-// @address 0x485ee8 gui_screen_widget_reload_and_update_datasources
+// @address 0x49d1b8 gui_screen_widget_reload_and_update_datasources
 extern "C" void gui_screen_widget_reload_and_update_datasources(c_gui_screen_widget *p0)
 {
     int i = 0;
@@ -1972,7 +1972,7 @@ static __forceinline long c_gui_widget_get_animation_period(const s_widget_compo
 static __forceinline bool c_gui_widget_verify_animation_period(long period)
 {
     bool result = true;
-    // match: 0x48c2c8: a literal divisor makes frame_period a constant; the variable divisor keeps its one-time guarded initialization (guard 0x119a564)
+    // match: 0x4a34a8: a literal divisor makes frame_period a constant; the variable divisor keeps its one-time guarded initialization (guard 0x119a564)
     const real frames_per_second = 60.0f;
     static real const frame_period = 1000.0f / frames_per_second;
     if ((float)period <= frame_period)
@@ -1981,7 +1981,7 @@ static __forceinline bool c_gui_widget_verify_animation_period(long period)
 }
 
 
-// @address 0x48c2c8 gui_widget_apply_animation_state
+// @address 0x4a34a8 gui_widget_apply_animation_state
 extern "C" void gui_widget_apply_animation_state(c_gui_widget *widget, e_animation_state animation_state, unsigned long start_time,
     unsigned long current_milliseconds,
     const s_widget_animation_definition *animation_definition, s_animation_transform *transform, real_vector2d *aspect_ratio_scale,
@@ -2054,7 +2054,7 @@ extern "C" void gui_widget_apply_animation_state(c_gui_widget *widget, e_animati
                 keyframe_size = 20;
                 break;
             default:
-                // match: 0x48c2c8: unreachable hint omits dead branch check
+                // match: 0x4a34a8: unreachable hint omits dead branch check
                 __assume(0);
             }
             if (component == NULL)
@@ -2166,7 +2166,7 @@ extern "C" void gui_widget_apply_animation_state(c_gui_widget *widget, e_animati
                 transform->font = PIN(keyframes[0]->anchoring, 0, 10);
                 break;
             default:
-                // match: 0x48c2c8: unreachable hint omits dead branch check
+                // match: 0x4a34a8: unreachable hint omits dead branch check
                 __assume(0);
             }
 

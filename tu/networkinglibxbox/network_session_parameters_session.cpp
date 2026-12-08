@@ -1,20 +1,20 @@
 // networkinglibxbox/network_session_parameters_session.obj: from the records 0x3ed080 0x3ed118 0x3ed1e8 0x3ed2a0 0x3ed500 0x3ed5a0 0x3ed5e0 0x3ed6c8 0x3ed798 0x3ed808 0x3ed810 0x3ed860 0x3ed950 0x4151f0
 // @flags /TP /O2
-// @address 0x3ed080 ?request_change@c_network_session_parameter_requested_remote_join_data@@QAA_NPBUs_network_session_remote_session_join_data@@@Z
+// @address 0x405d88 ?request_change@c_network_session_parameter_requested_remote_join_data@@QAA_NPBUs_network_session_remote_session_join_data@@@Z
 // 0x3ed118: set of requested_remote_join_data and remote_join_data is one body, folded by the linker (ICF)
-// @address 0x3ed118 ?set@c_network_session_parameter_requested_remote_join_data@@QAA_NPBUs_network_session_remote_session_join_data@@@Z
-// @address 0x3ed500 ?set_max_player_count@c_network_session_parameter_session_size@@QAA_NJ@Z
-// @address 0x3ed5a0 ?session_size_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
-// @address 0x3ed5e0 ?session_size_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
-// @address 0x3ed6c8 ?set@c_network_session_parameter_session_mode@@QAA_NW4e_network_session_mode@@@Z
-// @address 0x3ed798 ?handle_update_payload@c_network_session_parameter_session_mode@@EAA_NPBX@Z
-// @address 0x3ed808 ?handle_change_request_payload@c_network_session_parameter_session_mode@@EAA_NPBX@Z
-// @address 0x3ed810 ?session_mode_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
-// @address 0x3ed860 ?session_mode_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
-// @address 0x3ed950 ?host_frame_quality_decode@@YA_NPAVc_bitstream@@PAK@Z
-// @address 0x4151f0 network_session_request_parameter_set_value
-// @address 0x3ed1e8 ?remote_join_data_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x405e20 ?set@c_network_session_parameter_requested_remote_join_data@@QAA_NPBUs_network_session_remote_session_join_data@@@Z
+// @address 0x406208 ?set_max_player_count@c_network_session_parameter_session_size@@QAA_NJ@Z
+// @address 0x4062a8 ?session_size_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x4062e8 ?session_size_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
+// @address 0x4063d0 ?set@c_network_session_parameter_session_mode@@QAA_NW4e_network_session_mode@@@Z
+// @address 0x4064a0 ?handle_update_payload@c_network_session_parameter_session_mode@@EAA_NPBX@Z
+// @address 0x406510 ?handle_change_request_payload@c_network_session_parameter_session_mode@@EAA_NPBX@Z
+// @address 0x406518 ?session_mode_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x406568 ?session_mode_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
+// @address 0x406658 ?host_frame_quality_decode@@YA_NPAVc_bitstream@@PAK@Z
+// @address 0x42bcf8 network_session_request_parameter_set_value
+// @address 0x405ef0 ?remote_join_data_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
 #include <string.h>
 #include "cseries/cseries_types.h"
 #include <ppcintrinsics.h>
@@ -33,7 +33,7 @@
 // block. Returns whether the game was active.
 
 #include "networking/network_time_access.h"
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
 struct s_network_session_remote_join_decode
 {
@@ -80,7 +80,7 @@ bool c_network_session_parameter_requested_remote_join_data::set(const s_network
     return success;
 }
 
-// @address 0x3ed118 ?set@c_network_session_parameter_remote_join_data@@QAA_NPBUs_network_session_remote_session_join_data@@@Z
+// @address 0x405e20 ?set@c_network_session_parameter_remote_join_data@@QAA_NPBUs_network_session_remote_session_join_data@@@Z
 // PC build only: on Xbox the image holds one body for this name, the requested_remote_join_data twin above.
 #if !defined(_XBOX) || defined(__clang__)
 bool c_network_session_parameter_remote_join_data::set(const s_network_session_remote_session_join_data *new_settings)
@@ -262,7 +262,7 @@ bool network_session_request_parameter_set_value(
     return result;
 }
 
-// @address 0x3b5bf0 ?set@?$c_generic_network_session_parameter@J@@QAA_NPBJ@Z
+// @address 0x3cbf38 ?set@?$c_generic_network_session_parameter@J@@QAA_NPBJ@Z
 // PC build only: on Xbox the image holds one body for this name, the <e_campaign_difficulty_level> twin
 // in network_session_interface.cpp.
 #if !defined(_XBOX) || defined(__clang__)

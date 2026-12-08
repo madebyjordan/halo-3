@@ -27,9 +27,9 @@
 #include "memory/tls_globals.h"
 #include "ai/actor_moving.h"
 #include "ai/path_state.h"
-// @address 0x571448 ?guardian_is_surging@@YA_NJ@Z
-// @address 0x5715d0 ?guardian_isolation_surge_get_impulse@@YAFJPAVc_behavior_state@@@Z
-// @address 0x571638 ?guardian_danger_surge_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58b208 ?guardian_is_surging@@YA_NJ@Z
+// @address 0x58b390 ?guardian_isolation_surge_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58b3f8 ?guardian_danger_surge_get_impulse@@YAFJPAVc_behavior_state@@@Z
 
 
 static const float actor_type_guardian_default_proximity(2.0f);
@@ -38,7 +38,7 @@ struct s_guardian_surge_behavior_state : public c_behavior_state {
   bool performed;
 };
 
-// @address 0x571390 ?guardian_check_surge_timer@@YA_NJ@Z
+// @address 0x58b150 ?guardian_check_surge_timer@@YA_NJ@Z
 bool guardian_check_surge_timer(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -71,7 +71,7 @@ bool guardian_is_surging(long actor_index)
   return action_executing(unit_index, _action_surge) || action_executing(unit_index, _action_phase);
 }
 
-// @address 0x5714c0 ?guardian_proximity_surge_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58b280 ?guardian_proximity_surge_get_impulse@@YAFJPAVc_behavior_state@@@Z
 inline character_guardian_properties *actor_type_guardian_proximity_properties_get(int handle)
 {
   while (handle != -1) {
@@ -134,7 +134,7 @@ short guardian_danger_surge_get_impulse(long actor_index, c_behavior_state *)
     return result;
 }
 
-// @address 0x571740 ?behavior_surge_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58b500 ?behavior_surge_activate@@YA_NJPAVc_behavior_state@@@Z
 static __forceinline character_guardian_properties *character_definition_guardian_properties_get(long index)
 {
   character_guardian_properties *result = 0;
@@ -185,7 +185,7 @@ bool behavior_surge_activate(long actor_index, c_behavior_state *state)
   return result;
 }
 
-// @address 0x571890 ?behavior_surge_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58b650 ?behavior_surge_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_surge_next(long surge_actor, c_behavior_state *surge_state, c_behavior_state *)
 {
   short result;
@@ -196,7 +196,7 @@ short behavior_surge_next(long surge_actor, c_behavior_state *surge_state, c_beh
   return result;
 }
 
-// @address 0x5718d8 ?behavior_surge_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58b698 ?behavior_surge_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_surge_perform(long actor_index, c_behavior_state *behavior_state)
 {
   s_guardian_surge_behavior_state *state = (s_guardian_surge_behavior_state *)behavior_state;
@@ -246,28 +246,28 @@ bool behavior_surge_perform(long actor_index, c_behavior_state *behavior_state)
   return result;
 }
 
-// @address 0x42d298 ?behavior_surge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x1c3400 ?behavior_surge_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_surge_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 0;
 }
 
-// @address 0x5bec98 ?behavior_surge_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?behavior_surge_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_surge_control(long, c_behavior_state *)
 {
 }
 
-// @address 0x7c5760 ?surge_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e61c0 ?surge_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior surge_behavior = Primitive_behavior(154, -1, behavior_surge_get_desire, behavior_surge_next,
     behavior_surge_activate, 0, -1, behavior_surge_perform, behavior_surge_control);
 
-// @address 0x7c5724 ?guardian_proximity_surge_impulse@@3VBehavior_impulse@@A
+// @address 0x7e6184 ?guardian_proximity_surge_impulse@@3VBehavior_impulse@@A
 Behavior_impulse guardian_proximity_surge_impulse = Behavior_impulse(155, -1,
     guardian_proximity_surge_get_impulse);
 
-// @address 0x7c574c ?guardian_danger_surge_impulse@@3VBehavior_impulse@@A
+// @address 0x7e61ac ?guardian_danger_surge_impulse@@3VBehavior_impulse@@A
 Behavior_impulse guardian_danger_surge_impulse = Behavior_impulse(156, -1, guardian_danger_surge_get_impulse);
 
-// @address 0x7c5738 ?guardian_isolation_surge_impulse@@3VBehavior_impulse@@A
+// @address 0x7e6198 ?guardian_isolation_surge_impulse@@3VBehavior_impulse@@A
 Behavior_impulse guardian_isolation_surge_impulse = Behavior_impulse(157, -1,
     guardian_isolation_surge_get_impulse);

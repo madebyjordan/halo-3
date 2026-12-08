@@ -1,23 +1,23 @@
 // objectslibxbox/object_scripting.obj: from the records 0xe4318 0xfccf8 0x32ebb0 0x32ec18 0x32fe28 0x32fe58 0x32fea8 0x32fec0 0x32fef8 0x32ff10 0x330028 0x3301b0 0x330210 0x330270 0x330378 0x330458 0x330508 0x3305f8 0x330698 0x3306b0
 // @flags /TP /O2
-// @address 0x11df72c g_object_scripting_state
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x32ebb0 ?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z
-// @address 0x32ec18 ?object_early_movers_dispose@@YAXXZ
-// @address 0xe4318 ?object_scripting_get_function_variable@@YA_NJJPAM@Z
-// @address 0x330028 ?object_scripting_set_function_variable@@YAXJJMM@Z
-// @address 0xfccf8 ?object_scripting_clear_all_function_variables@@YAXJ@Z
-// @address 0x32fe28 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x330698 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x3306b0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x32fef8 ?object_scripting_dispose_from_old_map@@YAXXZ
-// @address 0x3301b0 ?object_scripting_get_health@@YAMJ@Z
-// @address 0x330210 ?object_scripting_get_shield@@YAMJ@Z
-// @address 0x330270 ?object_scripting_set_shield_effect@@YAXJMM@Z
-// @address 0x330378 ?object_at_marker@@YAJJJ@Z
-// @address 0x32fec0 ?object_scripting_initialize_for_new_map@@YAXXZ
-// @address 0x32fe58 ?object_scripting_initialize@@YAXXZ
+// @address 0x1201f2c g_object_scripting_state
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x344a78 ?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z
+// @address 0x344ae0 ?object_early_movers_dispose@@YAXXZ
+// @address 0xf4170 ?object_scripting_get_function_variable@@YA_NJJPAM@Z
+// @address 0x345ef0 ?object_scripting_set_function_variable@@YAXJJMM@Z
+// @address 0x10cbc0 ?object_scripting_clear_all_function_variables@@YAXJ@Z
+// @address 0x345cf0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x346560 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x346578 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x345dc0 ?object_scripting_dispose_from_old_map@@YAXXZ
+// @address 0x346078 ?object_scripting_get_health@@YAMJ@Z
+// @address 0x3460d8 ?object_scripting_get_shield@@YAMJ@Z
+// @address 0x346138 ?object_scripting_set_shield_effect@@YAXJMM@Z
+// @address 0x346240 ?object_at_marker@@YAJJJ@Z
+// @address 0x345d88 ?object_scripting_initialize_for_new_map@@YAXXZ
+// @address 0x345d20 ?object_scripting_initialize@@YAXXZ
 #include "math/matrix_math_types.h"
 #include "math/real_math.h"
 #include "objects/object_placement.h"
@@ -102,7 +102,7 @@ void object_scripting_initialize(void)
 }
 
 // 0x32fea8
-// @address 0x32fea8 ?object_scripting_dispose@@YAXXZ
+// @address 0x345d70 ?object_scripting_dispose@@YAXXZ
 void object_scripting_dispose(void)
 {
     g_object_scripting_state = 0;
@@ -123,8 +123,8 @@ void object_scripting_dispose_from_old_map(void)
     g_object_scripting_state->map_initialized = false;
 }
 
-// @address 0x32ff10 ?object_scripting_get_function_variable@@YA_NJJPAMPAJ@Z
-// match: 0x32ff10: __restrict keeps the *result_variable_index store hoisted; without it stw r10,0(r6) sinks below the loop setup
+// @address 0x345dd8 ?object_scripting_get_function_variable@@YA_NJJPAMPAJ@Z
+// match: 0x345dd8: __restrict keeps the *result_variable_index store hoisted; without it stw r10,0(r6) sinks below the loop setup
 bool object_scripting_get_function_variable(long object_index, long function_variable_index, float *value, long *__restrict result_variable_index)
 {
     bool result = false;
@@ -237,7 +237,7 @@ void object_scripting_set_shield_effect(long object_index, float shield_effect, 
 }
 
 // 0x330378
-// @address 0x330378 ?object_at_marker@@YAJJJ@Z
+// @address 0x346240 ?object_at_marker@@YAJJJ@Z
 long object_at_marker(long object_index, long marker_name)
 {
     if (object_index != -1) {
@@ -258,7 +258,7 @@ long object_at_marker(long object_index, long marker_name)
 }
 
 // 0x330458
-// @address 0x330458 ?objects_scripting_set_scale@@YAXJMF@Z
+// @address 0x346320 ?objects_scripting_set_scale@@YAXJMF@Z
 void objects_scripting_set_scale(long object_index, float scale, short ticks)
 {
     if (object_index != -1) {
@@ -301,7 +301,7 @@ static __forceinline real_vector3d *object_scripting_velocity_add(const real_vec
 }
 
 // 0x330508
-// @address 0x330508 ?object_scripting_set_velocity2@@YAXJMMM@Z
+// @address 0x3463d0 ?object_scripting_set_velocity2@@YAXJMMM@Z
 void object_scripting_set_velocity2(long object_index, float forward_velocity, float left_velocity, float up_velocity)
 {
     if (object_index != -1) {
@@ -317,7 +317,7 @@ void object_scripting_set_velocity2(long object_index, float forward_velocity, f
     }
 }
 
-// @address 0x3305f8 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x3464c0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_object_scripting_state_allocator>::reserve_memory(

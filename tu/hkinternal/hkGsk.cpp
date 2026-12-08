@@ -1,19 +1,19 @@
 // hkinternal/hkGsk.obj: from the records 0x683cb8 0x683cc0 0x683cc8 0x683cd0 0x683e10 0x684050 0x684080 0x684148 0x684168 0x6842f8 0x684770 0x6849b0 0x684b08 0x684f90 0x6850e0 0x685158 0x685400 0x6860c0 0x6864d0 0x686610 0x6874d8
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x683cb8 ?print@phys_simplex@@QAAXXZ
-// @address 0x683cc0 ?simplex_code_begin@phys_simplex@@SAXXZ
-// @address 0x683cc8 ?simplex_code_end@phys_simplex@@SAXXZ
-// @address 0x6850e0 ?feature_to_closest_distance@phys_simplex@@QAAXABVphys_vec4@@AAUphys_simplex_out@@@Z
+// @address 0x699fd8 ?print@phys_simplex@@QAAXXZ
+// @address 0x699fe0 ?simplex_code_begin@phys_simplex@@SAXXZ
+// @address 0x699fe8 ?simplex_code_end@phys_simplex@@SAXXZ
+// @address 0x69b400 ?feature_to_closest_distance@phys_simplex@@QAAXABVphys_vec4@@AAUphys_simplex_out@@@Z
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 #include "phys/phys_base_types.h"
 #include "phys/phys_simplex.h"
 #include "phys/phys_convex_penetration_util.h"
 #include "phys/phys_simplex_types.h"
-// @address 0x684050 ?phys_simplex_support_dist_sq@@YAMABVphys_vec4@@00@Z
-// @address 0x684080 ?phys_simplex_recalc_point_tri@@YA?AVphys_simd_scalar@@ABVphys_vec4@@PAV2@0AAV2@@Z
-// @address 0x684148 ?phys_simplex_recalc_point_edge@@YA?AVphys_simd_scalar@@PAVphys_vec4@@0ABV2@AAV2@@Z
-// @address 0x684f90 ?exit_and_export_cache@phys_simplex@@QBAXAAVphys_simplex_cache@@@Z
+// @address 0x69a370 ?phys_simplex_support_dist_sq@@YAMABVphys_vec4@@00@Z
+// @address 0x69a3a0 ?phys_simplex_recalc_point_tri@@YA?AVphys_simd_scalar@@ABVphys_vec4@@PAV2@0AAV2@@Z
+// @address 0x69a468 ?phys_simplex_recalc_point_edge@@YA?AVphys_simd_scalar@@PAVphys_vec4@@0ABV2@AAV2@@Z
+// @address 0x69b2b0 ?exit_and_export_cache@phys_simplex@@QBAXAAVphys_simplex_cache@@@Z
 #include <vectorintrinsics.h>
 #include <math.h>
 
@@ -118,7 +118,7 @@ void phys_simplex::feature_to_closest_distance(const phys_vec4 &normal, phys_sim
 }
 
 
-// @address 0x6864d0 ?trace_ray@phys_simplex@@QAA?AVphys_bool@@PBVphys_convex_shape@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x69c7f0 ?trace_ray@phys_simplex@@QAA?AVphys_bool@@PBVphys_convex_shape@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_simplex::trace_ray(const phys_convex_shape *shape, const phys_ray_input &input, phys_ray_output &output)
 {
     phys_rotation identity;
@@ -140,7 +140,7 @@ phys_bool phys_simplex::trace_ray(const phys_convex_shape *shape, const phys_ray
     return phys_bool(false);
 }
 
-// @address 0x683cd0 ?find_closest_triangle_backup@@YAHABVphys_vec4@@PBV1@AAV1@M@Z
+// @address 0x699ff0 ?find_closest_triangle_backup@@YAHABVphys_vec4@@PBV1@AAV1@M@Z
 int find_closest_triangle_backup(const phys_vec4 &position, const phys_vec4 *triangle, phys_vec4 &edge_dists, float)
 {
     float f0, f3, f2, f1;
@@ -200,7 +200,7 @@ static __forceinline void phys_simplex_swap(T &x, T &y)
     y = t;
 }
 
-// @address 0x683e10 ?check_triangle_boundaries@phys_simplex@@IAAHABVphys_vec4@@PAV2@W4support_kind@1@@Z
+// @address 0x69a130 ?check_triangle_boundaries@phys_simplex@@IAAHABVphys_vec4@@PAV2@W4support_kind@1@@Z
 int phys_simplex::check_triangle_boundaries(const phys_vec4 &a, phys_vec4 *three_vertices, support_kind support)
 {
     phys_vec4 e0; e0.set_sub4(three_vertices[2], three_vertices[1]);
@@ -240,9 +240,9 @@ int phys_simplex::check_triangle_boundaries(const phys_vec4 &a, phys_vec4 *three
     return mask;
 }
 
-// @address 0x6849b0 ?handle_point_edge@@YAXPIAVphys_vec4@@0AAV?$phys_padded@H@@AAV1@W4support_kind@phys_simplex@@@Z
+// @address 0x69acd0 ?handle_point_edge@@YAXPIAVphys_vec4@@0AAV?$phys_padded@H@@AAV1@W4support_kind@phys_simplex@@@Z
 __forceinline void handle_point_edge(
-    // match: 0x6849b0: retains support_out[0] in vr11 across the simplex_dim store
+    // match: 0x69acd0: retains support_out[0] in vr11 across the simplex_dim store
     phys_vec4 *__restrict support_out, phys_vec4 *__restrict verts, phys_padded<int> &simplex_dim, phys_vec4 &sep_out, phys_simplex::support_kind support_type)
 {
     phys_vec4 ap;
@@ -278,7 +278,7 @@ __forceinline void handle_point_edge(
 }
 
 
-// @address 0x684168 ?phys_simplex_recalc_edge_edge@@YAXPAVphys_vec4@@0ABV1@AAV1@2@Z
+// @address 0x69a488 ?phys_simplex_recalc_edge_edge@@YAXPAVphys_vec4@@0ABV1@AAV1@2@Z
 void phys_simplex_recalc_edge_edge(
     class phys_vec4 *edge_a, class phys_vec4 *edge_b, class phys_vec4 const &ref, class phys_vec4 &capsule_point_out, class phys_vec4 &normal_out)
 {
@@ -371,7 +371,7 @@ static __forceinline void phys_simplex_edge_edge_i(
 }
 
 
-// @address 0x6842f8 phys_simplex_recalc_contact_internal
+// @address 0x69a618 phys_simplex_recalc_contact_internal
 extern "C" void phys_simplex_recalc_contact_internal(
     phys_vec4 *vertices_a, phys_vec4 *vertices_b, int dim_a, int dim_b, const phys_vec4 &master_normal, phys_vec4 &simplex_point_a, phys_vec4 &support)
 {
@@ -446,7 +446,7 @@ extern "C" void phys_simplex_recalc_contact_internal(
     }
 }
 
-// @address 0x684770 ?find_closest_triangle@@YAHABVphys_vec4@@PBV1@M@Z
+// @address 0x69aa90 ?find_closest_triangle@@YAHABVphys_vec4@@PBV1@M@Z
 int find_closest_triangle(const phys_vec4 &position, const phys_vec4 *vertices, float tolerance)
 {
     phys_vec4 e0; e0.set_sub4(vertices[2], vertices[1]);
@@ -528,11 +528,11 @@ static __forceinline void phys_simplex_set_lerp4(phys_vec4 &out, const phys_vec4
     out.m_simd_quad = __vmaddfp(x, b.m_simd_quad, temp);
 }
 
-// @address 0x684b08 ?process_edge_triangle@phys_simplex@@IAA?AW4next_case@1@PAVphys_vec4@@0AAV?$phys_padded@H@@1Vphys_bool@@W4support_kind@1@@Z
+// @address 0x69ae28 ?process_edge_triangle@phys_simplex@@IAA?AW4next_case@1@PAVphys_vec4@@0AAV?$phys_padded@H@@1Vphys_bool@@W4support_kind@1@@Z
 phys_simplex::next_case phys_simplex::process_edge_triangle(
-    // match: 0x684b08: loads dim_a before the two vertex stores on the mask == 14 break path
+    // match: 0x69ae28: loads dim_a before the two vertex stores on the mask == 14 break path
     phys_vec4 *__restrict capsule_vertex_a,
-    // match: 0x684b08: keeps the segment-pair path on its own return after decrementing dim_b
+    // match: 0x69ae28: keeps the segment-pair path on its own return after decrementing dim_b
     phys_vec4 *__restrict capsule_vertex_b, phys_padded<int> &dim_a,
     phys_padded<int> &dim_b, phys_bool from_edge_edge, support_kind support_type)
 {
@@ -664,7 +664,7 @@ phys_simplex::next_case phys_simplex::process_edge_triangle(
     return SIMPLEX_NEXT_EDGE_EDGE;
 }
 
-// @address 0x685158 ?reduce_dimension_ext@phys_simplex@@IAAXXZ
+// @address 0x69b478 ?reduce_dimension_ext@phys_simplex@@IAAXXZ
 void phys_simplex::reduce_dimension_ext()
 {
     if (m_dim_b == 3)
@@ -737,7 +737,7 @@ void phys_simplex::reduce_dimension_ext()
 
 
 
-// @address 0x6860c0 ?handle_penetration@phys_simplex@@IAAXPBVphys_convex_shape@@0ABVphys_transform@@@Z
+// @address 0x69c3e0 ?handle_penetration@phys_simplex@@IAAXPBVphys_convex_shape@@0ABVphys_transform@@@Z
 void phys_simplex::handle_penetration(const phys_convex_shape *penetration_shape_a, const phys_convex_shape *penetration_shape_b,
     const phys_transform &a_from_b)
 {
@@ -1076,7 +1076,7 @@ __forceinline phys_simplex::reduce_dim_result phys_simplex::reduce_dimension()
     }
 }
 
-// @address 0x686610 ?get_closest_feature@phys_simplex@@QAA?AW4phys_simplex_status@@PBVphys_convex_shape@@0ABVphys_transform@@AAVphys_vec4@@@Z
+// @address 0x69c930 ?get_closest_feature@phys_simplex@@QAA?AW4phys_simplex_status@@PBVphys_convex_shape@@0ABVphys_transform@@AAVphys_vec4@@@Z
 phys_simplex_status phys_simplex::get_closest_feature(const phys_convex_shape *penetration_shape_a,
     const phys_convex_shape *penetration_shape_b, const phys_transform &a_from_b, phys_vec4 &separating_normal_out)
 {
@@ -1192,7 +1192,7 @@ phys_simplex_status phys_simplex::get_closest_feature(const phys_convex_shape *p
     return PHYS_SIMPLEX_OK;
 }
 
-// @address 0x6874d8 ?get_closest_point@phys_simplex@@SA?AW4phys_result@@ABUclosest_point_input@1@AAVphys_simplex_cache@@AAVphys_vec4@@2@Z
+// @address 0x69d7f8 ?get_closest_point@phys_simplex@@SA?AW4phys_result@@ABUclosest_point_input@1@AAVphys_simplex_cache@@AAVphys_vec4@@2@Z
 phys_result phys_simplex::get_closest_point(const closest_point_input &input, phys_simplex_cache &cache,
     phys_vec4 &separating_normal_out, phys_vec4 &point_on_b_out)
 {
@@ -1230,7 +1230,7 @@ phys_result phys_simplex::get_closest_point(const closest_point_input &input, ph
 }
 
 
-// @address 0x685400 ?sweep_cast@phys_simplex@@QAA?AVphys_bool@@PBVphys_convex_shape@@0ABVphys_rotation@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x69b720 ?sweep_cast@phys_simplex@@QAA?AVphys_bool@@PBVphys_convex_shape@@0ABVphys_rotation@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_simplex::sweep_cast(const phys_convex_shape *penetration_shape_a, const phys_convex_shape *penetration_shape_b,
     const phys_rotation &a_from_b, const phys_ray_input &input,
     phys_ray_output &output)

@@ -1,12 +1,12 @@
 // hkcollide/hkMoppAgent.obj: from the records 0x637128 0x637168 0x637288 0x637348 0x637458 0x6374a8 0x6374f8 0x6375e8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x637128 ??0phys_bvh_tree_agent@@IAA@PAVphys_contact_manager@@@Z
-// @address 0x637348 ?register_agent@phys_bvh_tree_agent@@SAXPAVphys_dispatcher@@@Z
-// @address 0x637458 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_bvh_tree_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x6374a8 ?get_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_bvh_tree_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
-// @address 0x6374f8 ?sweep_cast@?$phys_symmetric_agent@Vphys_bvh_tree_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x6375e8 ??_Gphys_bvh_tree_agent@@UAAPAXI@Z
+// @address 0x64d1f8 ??0phys_bvh_tree_agent@@IAA@PAVphys_contact_manager@@@Z
+// @address 0x64d418 ?register_agent@phys_bvh_tree_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x64d528 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_bvh_tree_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x64d578 ?get_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_bvh_tree_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x64d678 ?sweep_cast@?$phys_symmetric_agent@Vphys_bvh_tree_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x64d768 ??_Gphys_bvh_tree_agent@@UAAPAXI@Z
 #include "phys/phys_base.h"
 #include "phys/phys_collectors.h"
 #include <vectorintrinsics.h>
@@ -92,7 +92,7 @@ void phys_symmetric_agent<phys_bvh_tree_agent>::sweep_cast(const phys_collision_
 }
 // @address 0x1624c k_hk_mopp_agent_vtable
 // @address 0x16284 k_hk_symmetric_mopp_agent_vtable
-// @address 0x637288 ?create_bvh_bvh_agent@phys_bvh_tree_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x64d358 ?create_bvh_bvh_agent@phys_bvh_tree_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
 phys_agent *phys_bvh_tree_agent::create_bvh_bvh_agent(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_contact_manager *pair_contact_manager)
 {
@@ -107,7 +107,7 @@ phys_agent *phys_bvh_tree_agent::create_bvh_bvh_agent(const phys_collision_proxy
     return new phys_symmetric_agent<phys_bvh_tree_agent>(pair_contact_manager);
   }
 }
-// @address 0x637168 ?static_sweep_cast@phys_bvh_tree_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x64d238 ?static_sweep_cast@phys_bvh_tree_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
 void phys_bvh_tree_agent::static_sweep_cast(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_linear_cast_collision_input &input,
     phys_hit_collector &collector, phys_hit_collector *start_collector)

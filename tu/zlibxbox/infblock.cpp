@@ -1,6 +1,6 @@
 // zlibxbox/infblock.obj: from the records 0x39b650
 // @flags /TP /O2
-// @address 0x39b650 inflate_blocks_reset
+// @address 0x3b1570 inflate_blocks_reset
 
 #include "zlib/infutil.h"
 enum { MODE_TYPE = 0, MODE_BTREE = 4, MODE_DTREE = 5, MODE_CODES = 6 };

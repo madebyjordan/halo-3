@@ -1,7 +1,7 @@
 // blamlibxbox/sound_xaudio_xenon_reverb_manager.obj: from the records 0x139a40 0x139d38 0x288660 0x288690 0x288730
 // @flags /TP /O2 /Oc
-// @address 0x139a40 ?update_reverb@c_xenon_audio_reverb_manager@@AAAXJPBUs_platform_sound_listener_reverb@@@Z
-// @address 0x139d38 ?reverb_calculate_speaker_volume@@YAMW4e_reverb_speaker@@PBUs_sound_azimuth_image@@@Z
+// @address 0x149a08 ?update_reverb@c_xenon_audio_reverb_manager@@AAAXJPBUs_platform_sound_listener_reverb@@@Z
+// @address 0x149d00 ?reverb_calculate_speaker_volume@@YAMW4e_reverb_speaker@@PBUs_sound_azimuth_image@@@Z
 #include "math/real_math_types.h"
 #include "sound/sound_manager_types.h"
 #include "memory/static_arrays.h"
@@ -15,7 +15,7 @@
 #include "math/real_math.h"
 #include "sound/xenon/dsp/xaudio_output_ring_buffer.h"
 
-// @rdata 0x82033310..0x82033380
+// @rdata 0x8203390c..0x8203397c
 static const real_bounds k_reverb_front_left_azimuth_bounds[3] = {
     { -0.785398185f, 2.3561945f }, { 5.49778748f, 6.28318548f }, { -6.28318548f, -3.92699099f }
 };
@@ -102,9 +102,9 @@ float reverb_calculate_speaker_volume(e_reverb_speaker speaker, const s_sound_az
     return volume;
 }
 
-// @address 0x6c0738 XAudioCreateSubmixVoice
+// @address 0x6d69a0 XAudioCreateSubmixVoice
 
-// @address 0x288660 reverb_effect_get_size
+// @address 0x299b28 reverb_effect_get_size
 extern "C" HRESULT reverb_effect_get_size(const XAUDIOFXINIT *init, DWORD *effect_size)
 {
     HRESULT result = S_OK;
@@ -117,7 +117,7 @@ extern "C" HRESULT reverb_effect_get_size(const XAUDIOFXINIT *init, DWORD *effec
     return result;
 }
 
-// @address 0x288690 reverb_effect_create
+// @address 0x299b58 reverb_effect_create
 extern "C" HRESULT reverb_effect_create(LPCXAUDIOFXINIT init, IXAudioBatchAllocator *allocator, IXAudioEffect **effect)
 {
     HRESULT result = S_OK;
@@ -135,10 +135,10 @@ extern "C" HRESULT reverb_effect_create(LPCXAUDIOFXINIT init, IXAudioBatchAlloca
     return result;
 }
 
-// @address 0x288730 ?initialize@c_xenon_audio_reverb_manager@@QAAXPAVc_xenon_audio_dsp_manager@@@Z
+// @address 0x299bf8 ?initialize@c_xenon_audio_reverb_manager@@QAAXPAVc_xenon_audio_dsp_manager@@@Z
 void c_xenon_audio_reverb_manager::initialize(c_xenon_audio_dsp_manager *dsp_manager)
 {
-    // match: 0x288730: value range assumption guides branch lowering
+    // match: 0x299bf8: value range assumption guides branch lowering
     __assume(this == &g_xaudio_reverb_manager);
     XAUDIOFXINIT reverb_effect = { 3, 0 };
     LPCXAUDIOFXINIT effects[] = { &reverb_effect };

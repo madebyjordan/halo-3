@@ -66,25 +66,25 @@
 #include "interface/window_manager_network_api.h"
 #include "networking/online/voice_observer_constants.h"
 // @flags /TP /O2 /Oc
-// @address 0x41ffc0 voice_observer_is_push_to_talk_active
-// @address 0x41ec00 ?add_packet@c_player_voice_queue@@QAAXJPBXJPIBUs_voice_route@@PBUs_voice_packet_header@@@Z
-// @address 0x421db0 ?get_proximity_voice_distance@c_voice_observer@@AAAMJJ@Z
-// @address 0x421e88 ?get_voice_actual_destination@c_voice_observer@@AAA?AW4e_voice_destination@@JJW42@@Z
-// @address 0x3c04b0 ?voice_get_mute@@YA_NJJ@Z
-// @address 0x3c0b90 ?voice_get_player_controller_index@@YA?AW4e_controller_index@@J@Z
-// @address 0x4229b0 ?player_is_alive_or_wounded@c_voice_observer@@CA_NJ@Z
-// @address 0x422a88 ?player_ever_alive@c_voice_observer@@CA_NJ@Z
-// @address 0x422d00 ?player_get_unit_body_position@c_voice_observer@@CA_NJPATreal_point3d@@_N@Z
-// @address 0x422af8 voice_observer_get_team_chat_mask
-// @address 0x809e78 ?g_voice_interface_globals@@3Us_voice_interface_globals@@A
-// @address 0x8087a8 ?g_network_configuration@@3Us_network_configuration@@A
-// @address 0x10909f0 ?g_voice_observer@@3Vc_voice_observer@@A
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xadf48 ?unit_get_body_position@@YA_NJPATreal_point3d@@@Z
-// @address 0x957f0 ?voice_enforcing_team_restrictions@@YA_NXZ
-// @address 0x3c0f10 ?voice_lifecycle_out_of_game@@YA_NXZ
-// @address 0x3c0748 ?voice_players_are_allies@@YA_NJJ@Z
-// @address 0x3c0648 ?voice_players_on_same_team@@YA_NJJ@Z
+// @address 0x436ac8 voice_observer_is_push_to_talk_active
+// @address 0x435708 ?add_packet@c_player_voice_queue@@QAAXJPBXJPIBUs_voice_route@@PBUs_voice_packet_header@@@Z
+// @address 0x4388b8 ?get_proximity_voice_distance@c_voice_observer@@AAAMJJ@Z
+// @address 0x438990 ?get_voice_actual_destination@c_voice_observer@@AAA?AW4e_voice_destination@@JJW42@@Z
+// @address 0x3d69e8 ?voice_get_mute@@YA_NJJ@Z
+// @address 0x3d70c8 ?voice_get_player_controller_index@@YA?AW4e_controller_index@@J@Z
+// @address 0x4394b8 ?player_is_alive_or_wounded@c_voice_observer@@CA_NJ@Z
+// @address 0x439590 ?player_ever_alive@c_voice_observer@@CA_NJ@Z
+// @address 0x439808 ?player_get_unit_body_position@c_voice_observer@@CA_NJPATreal_point3d@@_N@Z
+// @address 0x439600 voice_observer_get_team_chat_mask
+// @address 0x82b9a8 ?g_voice_interface_globals@@3Us_voice_interface_globals@@A
+// @address 0x8298b0 ?g_network_configuration@@3Us_network_configuration@@A
+// @address 0x10ed230 ?g_voice_observer@@3Vc_voice_observer@@A
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xbdd28 ?unit_get_body_position@@YA_NJPATreal_point3d@@@Z
+// @address 0xa5590 ?voice_enforcing_team_restrictions@@YA_NXZ
+// @address 0x3d7448 ?voice_lifecycle_out_of_game@@YA_NXZ
+// @address 0x3d6c80 ?voice_players_are_allies@@YA_NJJ@Z
+// @address 0x3d6b80 ?voice_players_on_same_team@@YA_NJJ@Z
 
 struct IXAudioVoice;
 
@@ -94,7 +94,7 @@ class c_xenon_voice_engine;
 struct s_voice_speaker_volume;
 struct s_remote_player_voice_destination;
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
 struct s_remote_player_voice_destination {
     long local_player_index;
@@ -103,13 +103,13 @@ struct s_remote_player_voice_destination {
 };
 
 
-// @address 0x80608 GetTickCount
+// @address 0x90608 GetTickCount
 
 
-// @address 0x41f8e0 ?initialize@c_voice_observer@@QAAXXZ
+// @address 0x4363e8 ?initialize@c_voice_observer@@QAAXXZ
 void c_voice_observer::initialize()
 {
-    // match: 0x41f8e0: value range assumption guides branch lowering
+    // match: 0x4363e8: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     m_player_proximity_mask.set_all(0);
     m_player_push_to_talk_mask.set_all(0);
@@ -127,7 +127,7 @@ void c_voice_observer::initialize()
     m_initialized = true;
 }
 
-// @address 0x41ffc0 voice_observer_is_push_to_talk_active
+// @address 0x436ac8 voice_observer_is_push_to_talk_active
 extern "C" bool voice_observer_is_push_to_talk_active(void *observer, long player_index)
 {
     bool allowed = false;
@@ -138,8 +138,8 @@ extern "C" bool voice_observer_is_push_to_talk_active(void *observer, long playe
     }
     return allowed;
 }
-// @address 0x3c04b0 ?voice_get_mute@@YA_NJJ@Z
-// @address 0x3c0b90 ?voice_get_player_controller_index@@YA?AW4e_controller_index@@J@Z
+// @address 0x3d69e8 ?voice_get_mute@@YA_NJJ@Z
+// @address 0x3d70c8 ?voice_get_player_controller_index@@YA?AW4e_controller_index@@J@Z
 bool c_voice_observer::players_can_team_chat(long local_player_index, long remote_player_index)
 {
     bool can_chat = false;
@@ -152,10 +152,10 @@ bool c_voice_observer::players_can_team_chat(long local_player_index, long remot
     }
     return can_chat;
 }
-// @address 0x41fdf8 ?get_player_out_of_game_mask@c_voice_observer@@QAAKJ@Z
+// @address 0x436900 ?get_player_out_of_game_mask@c_voice_observer@@QAAKJ@Z
 unsigned long c_voice_observer::get_player_out_of_game_mask(long player_index)
 {
-    // match: 0x41fdf8: value range assumption guides branch lowering
+    // match: 0x436900: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     unsigned long mask = 0;
     if (m_initialized) {
@@ -188,11 +188,11 @@ unsigned long c_voice_observer::get_player_out_of_game_mask(long player_index)
     }
     return mask;
 }
-// @address 0x3c04b0 ?voice_get_mute@@YA_NJJ@Z
-// @address 0x420500 ?update_player_team_masks@c_voice_observer@@AAAXXZ
+// @address 0x3d69e8 ?voice_get_mute@@YA_NJJ@Z
+// @address 0x437008 ?update_player_team_masks@c_voice_observer@@AAAXXZ
 void c_voice_observer::update_player_team_masks()
 {
-    // match: 0x420500: value range assumption guides branch lowering
+    // match: 0x437008: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     m_player_team_mask.set_all(0);
     for (long local_player_index = 0; local_player_index < 16; ++local_player_index) {
@@ -213,10 +213,10 @@ void c_voice_observer::update_player_team_masks()
     }
 }
 
-// @address 0x420658 ?update_local_player_proximity_masks@c_voice_observer@@AAAXXZ
+// @address 0x437160 ?update_local_player_proximity_masks@c_voice_observer@@AAAXXZ
 void c_voice_observer::update_local_player_proximity_masks()
 {
-    // match: 0x420658: value range assumption guides branch lowering
+    // match: 0x437160: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     m_player_proximity_mask.set_all(0);
     if (game_in_progress() && tls_game_globals()->options.game_mode == 2) {
@@ -240,7 +240,7 @@ void c_voice_observer::update_local_player_proximity_masks()
         }
     }
 }
-// @address 0x421db0 ?get_proximity_voice_distance@c_voice_observer@@AAAMJJ@Z
+// @address 0x4388b8 ?get_proximity_voice_distance@c_voice_observer@@AAAMJJ@Z
 float c_voice_observer::get_proximity_voice_distance(long local_player_index, long remote_player_index)
 {
     real_point3d local_position = {0.0f};
@@ -279,7 +279,7 @@ static __forceinline long voice_observer_controller_input_preference(long contro
         input_preference = g_voice_interface_globals.controller_states[controller_index].input_preference;
     return input_preference;
 }
-// @address 0x421e88 ?get_voice_actual_destination@c_voice_observer@@AAA?AW4e_voice_destination@@JJW42@@Z
+// @address 0x438990 ?get_voice_actual_destination@c_voice_observer@@AAA?AW4e_voice_destination@@JJW42@@Z
 e_voice_destination c_voice_observer::get_voice_actual_destination(long local_player_index, long remote_player_index, e_voice_destination desired_destination)
 {
     e_voice_destination actual_destination = _voice_destination_none;
@@ -323,14 +323,14 @@ e_voice_destination c_voice_observer::get_voice_actual_destination(long local_pl
     }
     return actual_destination;
 }
-// @address 0x4225d8 ?set_voice_destination_headset@c_voice_observer@@AAAXKJ@Z
+// @address 0x4390e0 ?set_voice_destination_headset@c_voice_observer@@AAAXKJ@Z
 void c_voice_observer::set_voice_destination_headset(unsigned long player_mask, long local_user_index)
 {
     int remote_user_mask;
     remote_user_mask = 0;
     int player_index;
     player_index = 0;
-    // match: 0x4225d8: retain the accepted controller-field cursor; a record-base cursor changes base materialization order.
+    // match: 0x4390e0: retain the accepted controller-field cursor; a record-base cursor changes base materialization order.
     char *player_voice_data;
     player_voice_data = (char *)&g_voice_interface_globals.player_states[0].controller_index;
     unsigned char voice_initialized;
@@ -413,7 +413,7 @@ void c_voice_observer::set_voice_destination_headset(unsigned long player_mask, 
 namespace {
 
 }
-// match: 0x41f8e0: Compiler intrinsic: the SDK has no declaration, and an undeclared use fails syntax; keep the prototype and intrinsic pragma.
+// match: 0x4363e8: Compiler intrinsic: the SDK has no declaration, and an undeclared use fails syntax; keep the prototype and intrinsic pragma.
 
 extern "C" {
 static __forceinline void voice_observer_compiler_barrier()
@@ -476,7 +476,7 @@ bool c_voice_observer::player_get_unit_body_position(long player_index, real_poi
     }
     return result;
 }
-// @address 0x422af8 voice_observer_get_team_chat_mask
+// @address 0x439600 voice_observer_get_team_chat_mask
 extern "C" unsigned long voice_observer_get_team_chat_mask(void *observer, long player_index)
 {
     int team_chat_mask;
@@ -583,7 +583,7 @@ extern "C" unsigned long voice_observer_get_team_chat_mask(void *observer, long 
     }
     return team_chat_mask;
 }
-// @address 0x420988 voice_observer_update_local_player_in_game_masks
+// @address 0x437490 voice_observer_update_local_player_in_game_masks
 extern "C" void voice_observer_update_local_player_in_game_masks(c_voice_observer *observer)
 {
     game_globals_storage *active_game_globals;
@@ -712,10 +712,10 @@ extern "C" void voice_observer_update_local_player_in_game_masks(c_voice_observe
     return;
 }
 
-// @address 0x4216b8 ?update_local_player_dead_masks@c_voice_observer@@AAAXXZ
+// @address 0x4381c0 ?update_local_player_dead_masks@c_voice_observer@@AAAXXZ
 void c_voice_observer::update_local_player_dead_masks()
 {
-    // match: 0x4216b8: value range assumption guides branch lowering
+    // match: 0x4381c0: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     m_voice_state.set_all(0);
     if (game_in_progress() && tls_game_globals()->options.game_mode == 1) {
@@ -773,10 +773,10 @@ static __forceinline bool voice_observer_player_is_voice_repeater(long player_in
         repeater = ((1 << player_index) & g_voice_observer.m_voice_repeater_mask) != 0;
     return repeater;
 }
-// @address 0x41fb28 ?get_player_in_game_mask@c_voice_observer@@QAAKJ@Z
+// @address 0x436630 ?get_player_in_game_mask@c_voice_observer@@QAAKJ@Z
 unsigned long c_voice_observer::get_player_in_game_mask(long player_index)
 {
-    // match: 0x41fb28: value range assumption guides branch lowering
+    // match: 0x436630: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     unsigned long mask = 0;
     if (m_initialized && voice_observer_lifecycle_in_game()) {
@@ -807,10 +807,10 @@ unsigned long c_voice_observer::get_player_in_game_mask(long player_index)
     }
     return mask;
 }
-// @address 0x4202b0 ?update_local_player_death_gurgles@c_voice_observer@@AAAXXZ
+// @address 0x436db8 ?update_local_player_death_gurgles@c_voice_observer@@AAAXXZ
 void c_voice_observer::update_local_player_death_gurgles()
 {
-    // match: 0x4202b0: value range assumption guides branch lowering
+    // match: 0x436db8: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     if (game_in_progress() && tls_game_globals()->options.game_mode == 2) {
         for (long player_index = 0; player_index < 16; ++player_index) {
@@ -831,10 +831,10 @@ void c_voice_observer::update_local_player_death_gurgles()
         }
     }
 }
-// @address 0x420b88 ?update_local_player_push_to_talk_masks@c_voice_observer@@AAAXXZ
+// @address 0x437690 ?update_local_player_push_to_talk_masks@c_voice_observer@@AAAXXZ
 void c_voice_observer::update_local_player_push_to_talk_masks()
 {
-    // match: 0x420b88: value range assumption guides branch lowering
+    // match: 0x437690: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     m_player_push_to_talk_mask.set_all(0);
     if (game_in_progress() && tls_game_globals()->options.game_mode == 2) {
@@ -858,10 +858,10 @@ void c_voice_observer::update_local_player_push_to_talk_masks()
         }
     }
 }
-// @address 0x4219d8 ?update_voice_repeater_mask@c_voice_observer@@AAAXXZ
+// @address 0x4384e0 ?update_voice_repeater_mask@c_voice_observer@@AAAXXZ
 void c_voice_observer::update_voice_repeater_mask()
 {
-    // match: 0x4219d8: value range assumption guides branch lowering
+    // match: 0x4384e0: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     m_voice_repeater_mask = 0;
     if (game_is_cooperative()) {
@@ -924,10 +924,10 @@ __forceinline e_voice_destination c_voice_observer::get_voice_desired_destinatio
         desired_destination = _voice_destination_everyone;
     return desired_destination;
 }
-// @address 0x420078 ?set_local_listeners_to_incoming_remote_player_voice@c_voice_observer@@QAAXJK@Z
+// @address 0x436b80 ?set_local_listeners_to_incoming_remote_player_voice@c_voice_observer@@QAAXJK@Z
 void c_voice_observer::set_local_listeners_to_incoming_remote_player_voice(long remote_player_index, unsigned long voice_flags)
 {
-    // match: 0x420078: value range assumption guides branch lowering
+    // match: 0x436b80: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     if (m_initialized && voice_observer_lifecycle_in_game() && !game_is_cooperative()) {
         unsigned char remote_valid = voice_observer_player_is_valid_in_game(remote_player_index);
@@ -967,10 +967,10 @@ static __forceinline void voice_observer_set_speaker_enabled(long player_index, 
         XAudioVoice_SetEffectState(g_voice_interface_globals.speaker_states[player_index].voice, 0, enabled);
     }
 }
-// @address 0x422070 ?set_voice_destination@c_voice_observer@@AAAXJPAUs_remote_player_voice_destination@@J@Z
+// @address 0x438b78 ?set_voice_destination@c_voice_observer@@AAAXJPAUs_remote_player_voice_destination@@J@Z
 void c_voice_observer::set_voice_destination(long remote_player_index, s_remote_player_voice_destination *destinations, long destination_count)
 {
-    // match: 0x422070: value range assumption guides branch lowering
+    // match: 0x438b78: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     bool headset_destination_found = false;
     long closest_destination_index = -1;
@@ -1024,10 +1024,10 @@ static __forceinline e_voice_destination voice_observer_desired_destination_out_
     }
     return desired_destination;
 }
-// @address 0x421840 ?update_local_players_out_of_game_incoming_voice_status@c_voice_observer@@AAAXXZ
+// @address 0x438348 ?update_local_players_out_of_game_incoming_voice_status@c_voice_observer@@AAAXXZ
 void c_voice_observer::update_local_players_out_of_game_incoming_voice_status()
 {
-    // match: 0x421840: value range assumption guides branch lowering
+    // match: 0x438348: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     m_incoming_voice_mask = 0;
     for (long remote_player_index = 0; remote_player_index < 16; ++remote_player_index) {
@@ -1061,10 +1061,10 @@ static __forceinline bool voice_observer_lifecycle_out_of_game()
     return out_of_game;
 }
 
-// @address 0x41fa38 ?update@c_voice_observer@@QAAXXZ
+// @address 0x436540 ?update@c_voice_observer@@QAAXXZ
 void c_voice_observer::update()
 {
-    // match: 0x41fa38: value range assumption guides branch lowering
+    // match: 0x436540: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     if (m_initialized) {
         update_player_team_masks();
@@ -1083,7 +1083,7 @@ void c_voice_observer::update()
     }
 }
 
-// @address 0x422770 ?build_speaker_volume_for_proximity_voice@c_voice_observer@@AAAXJPBTreal_point3d@@PAUs_voice_speaker_volume@@@Z
+// @address 0x439278 ?build_speaker_volume_for_proximity_voice@c_voice_observer@@AAAXJPBTreal_point3d@@PAUs_voice_speaker_volume@@@Z
 void c_voice_observer::build_speaker_volume_for_proximity_voice(
     long local_player_index, const real_point3d *remote_player_position, s_voice_speaker_volume *speaker_volume_out)
 {
@@ -1151,7 +1151,7 @@ static __forceinline bool voice_observer_sound_has_voice(long player_index)
 {
     return g_voice_interface_globals.player_states[player_index].status_flags.test(_voice_player_has_voice);
 }
-// @address 0x420e78 voice_observer_new_player_sound
+// @address 0x437980 voice_observer_new_player_sound
 extern "C" long voice_observer_new_player_sound(long player_index, long sound_index, bool looping)
 {
     long result = -1;
@@ -1170,7 +1170,7 @@ extern "C" long voice_observer_new_player_sound(long player_index, long sound_in
             case 1: effect_index = 246; break;
             case 2: effect_index = 247; break;
             case 3: effect_index = 248; break;
-            // match: 0x420e78: unreachable hint omits dead branch check
+            // match: 0x437980: unreachable hint omits dead branch check
             default: __assume(0);
             }
             if (looping) {
@@ -1184,7 +1184,7 @@ extern "C" long voice_observer_new_player_sound(long player_index, long sound_in
     }
     return result;
 }
-// @address 0x420db8 voice_observer_new_multiplayer_sound
+// @address 0x4378c0 voice_observer_new_multiplayer_sound
 extern "C" long voice_observer_new_multiplayer_sound(c_voice_observer *observer, long player_index, long sound_type)
 {
     long result = -1;
@@ -1204,7 +1204,7 @@ extern "C" long voice_observer_new_multiplayer_sound(c_voice_observer *observer,
     return result;
 }
 
-// @address 0x7bb404 g_voice_death_gurgle_time_limit
+// @address 0x7dbe68 g_voice_death_gurgle_time_limit
 float g_voice_death_gurgle_time_limit = 1.25f;
 static __forceinline void voice_observer_game_looping_sound_stop(long looping_sound_index)
 {
@@ -1240,10 +1240,10 @@ static __forceinline bool voice_observer_player_voice_flag(long player_index)
     }
     return result;
 }
-// @address 0x421000 ?update_local_player_push_to_talk_timers@c_voice_observer@@AAAXJW4e_controller_index@@@Z
+// @address 0x437b08 ?update_local_player_push_to_talk_timers@c_voice_observer@@AAAXJW4e_controller_index@@@Z
 void c_voice_observer::update_local_player_push_to_talk_timers(long player_index, e_controller_index controller_index)
 {
-    // match: 0x421000: value range assumption guides branch lowering
+    // match: 0x437b08: value range assumption guides branch lowering
     __assume(this == &g_voice_observer);
     s_game_input_state *input_state = &input_abstraction_globals.input_states[controller_index];
     const gamepad_state *gamepad = input_get_gamepad_state((short)controller_index);

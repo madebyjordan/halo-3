@@ -4,7 +4,7 @@
 #include "game/game_engine_variant_definitions.h"
 #include "game/game_engine_traits.h"
 
-// match: 0x2696b8, 0x2698a8: copy/set_from_definition storage holds the base
+// match: 0x27aad0, 0x27acc0: copy/set_from_definition storage holds the base
 // variant, packed hill bytes, and four trait blocks.
 struct s_king_variant_copy_storage
 {

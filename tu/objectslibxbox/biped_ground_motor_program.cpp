@@ -17,21 +17,21 @@
 #include "game/game_globals.h"
 #include "game/falling_damage_types.h"
 #include "math/real_math_constants.h"
-// @address 0x2251c k_real_zero_storage
+// @tu0-address 0x2251c k_real_zero_storage
 #include "animations/animation_id.h"
 #include "units/motor_task.h"
-// @address 0xd76b8 ?motor_animation_resource_get_channel@@YAPAVc_animation_channel@@JW4e_motor_resource@@@Z
-// @address 0x102240 ?motor_animation_task_get_channel@@YAPAVc_animation_channel@@JPAVc_motor_task@@@Z
-// @address 0xe8bf0 ?motor_animation_test_mode@@YA_NJJ@Z
-// @address 0xe8418 ?motor_animation_test_mode@@YA_NJJJJ@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x36d508 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
-// @address 0x356738 ?motor_task_set_posture@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@F2PA_N@Z
-// @address 0x354b38 ?unit_align_facing2d@@YAXJPBTreal_vector2d@@@Z
-// @address 0x355538 ?motor_animation_validate_animation@@YA_NJJJPA_N@Z
-// @address 0x3577d8 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
-// @address 0xe6660 ?biped_set_forward_vector@@YAXJPBTreal_vector3d@@@Z
-// @address 0x9cb80 ?object_get_velocities@@YAXJPATreal_vector3d@@0@Z
+// @address 0xe7508 ?motor_animation_resource_get_channel@@YAPAVc_animation_channel@@JW4e_motor_resource@@@Z
+// @address 0x112108 ?motor_animation_task_get_channel@@YAPAVc_animation_channel@@JPAVc_motor_task@@@Z
+// @address 0xf8a48 ?motor_animation_test_mode@@YA_NJJ@Z
+// @address 0xf8270 ?motor_animation_test_mode@@YA_NJJJJ@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x3833f0 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
+// @address 0x36c610 ?motor_task_set_posture@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@F2PA_N@Z
+// @address 0x36aa10 ?unit_align_facing2d@@YAXJPBTreal_vector2d@@@Z
+// @address 0x36b410 ?motor_animation_validate_animation@@YA_NJJJPA_N@Z
+// @address 0x36d6b0 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
+// @address 0xf64b8 ?biped_set_forward_vector@@YAXJPBTreal_vector3d@@@Z
+// @address 0xac960 ?object_get_velocities@@YAXJPATreal_vector3d@@0@Z
 #include <stdlib.h>
 #include <ppcintrinsics.h>
 #include "motor/action_system.h"
@@ -91,7 +91,7 @@ struct biped_bunker_program_state { c_motor_program_state motor; unsigned char f
 
 
 
-// @address 0x382378 ?biped_ground_land_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x398298 ?biped_ground_land_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result biped_ground_land_submit(long object_index, const c_motor_request *motor_request)
 {
     biped_start_landing(object_index, motor_request->m_land.scale);
@@ -112,7 +112,7 @@ static __forceinline biped_ground_program_state *biped_ground_state_get(biped_da
     return (biped_ground_program_state *)((char *)unit + unit->unit.motor_offset);
 }
 
-// @address 0x382128 ?biped_ground_default_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z
+// @address 0x398048 ?biped_ground_default_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z
 bool biped_ground_default_event(long object_index, c_motor_task *motor_task, e_motor_event motor_event)
 {
     bool result = false;
@@ -126,7 +126,7 @@ bool biped_ground_default_event(long object_index, c_motor_task *motor_task, e_m
     return result;
 }
 
-// @address 0x382198 ?biped_ground_default_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3980b8 ?biped_ground_default_finished@@YA_NJPAVc_motor_task@@@Z
 bool biped_ground_default_finished(long object_index, c_motor_task *motor_task)
 {
     bool result = false;
@@ -144,7 +144,7 @@ bool biped_ground_default_finished(long object_index, c_motor_task *motor_task)
     return result;
 }
 
-// @address 0x382248 ?biped_ground_jump_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x398168 ?biped_ground_jump_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result biped_ground_jump_submit(long object_index, const c_motor_request *motor_request)
 {
     e_motor_result result = _motor_result_failure;
@@ -165,7 +165,7 @@ e_motor_result biped_ground_jump_submit(long object_index, const c_motor_request
     return result;
 }
 
-// @address 0x382348 biped_ground_reset_jump
+// @address 0x398268 biped_ground_reset_jump
 extern "C" int biped_ground_reset_jump(int object_index)
 {
     biped_ground_unit_get(object_index)->biped.gravity_scale = 1.0f;
@@ -184,7 +184,7 @@ static __forceinline long biped_ground_motor_program_get(long index)
     return state->motor.program;
 }
 
-// @address 0x382420 ?biped_ground_takeoff_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3982c0 ?biped_ground_takeoff_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result biped_ground_takeoff_submit(long object_index, const c_motor_request *motor_request)
 {
     e_motor_result result = _motor_result_failure;
@@ -212,7 +212,7 @@ e_motor_result biped_ground_takeoff_submit(long object_index, const c_motor_requ
 }
 
 
-// @address 0x382530 ?biped_ground_takeoff_update@@YA_NJ@Z
+// @address 0x3983d0 ?biped_ground_takeoff_update@@YA_NJ@Z
 bool biped_ground_takeoff_update(long object_index)
 {
     bool result = true;
@@ -221,14 +221,14 @@ bool biped_ground_takeoff_update(long object_index)
     return result;
 }
 
-// @address 0x382578 ?biped_ground_takeoff_interrupted@@YA_NJPAVc_motor_task@@@Z
+// @address 0x398418 ?biped_ground_takeoff_interrupted@@YA_NJPAVc_motor_task@@@Z
 bool biped_ground_takeoff_interrupted(long object_index, c_motor_task *task)
 {
     biped_perch_takeoff_finished(object_index, task);
     return true;
 }
 
-// @address 0x3825a0 ?biped_bunker_close_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x398440 ?biped_bunker_close_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 static e_motor_result biped_bunker_close_submit(long object_index, const c_motor_request *motor_request)
 {
     real_point3d position = motor_request->m_bunker.position;
@@ -263,7 +263,7 @@ static e_motor_result biped_bunker_close_submit(long object_index, const c_motor
     return result;
 }
 
-// @address 0x3826f8 ?biped_bunker_open_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x398598 ?biped_bunker_open_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 static e_motor_result biped_bunker_open_submit(long object_index, const c_motor_request *motor_request)
 {
     real_point3d position = motor_request->m_bunker.position;
@@ -298,7 +298,7 @@ static e_motor_result biped_bunker_open_submit(long object_index, const c_motor_
     return result;
 }
 
-// @address 0x382850 ?animation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3986f0 ?animation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 static e_motor_result animation_task_submit(long object_index, const c_motor_request *motor_request)
 {
     e_motor_result result = _motor_result_failure;
@@ -334,7 +334,7 @@ static e_motor_result animation_task_submit(long object_index, const c_motor_req
     return result;
 }
 
-// @address 0x382968 ?transient_posture_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x398808 ?transient_posture_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result transient_posture_task_submit(long object_index, const c_motor_request *motor_request)
 {
     e_motor_result result = _motor_result_failure;
@@ -365,13 +365,13 @@ static __forceinline void biped_ground_clear_program(int index)
     unit->biped.landing_root_offset = k_real_zero_storage;
 }
 
-// @address 0x382f48 biped_ground_reset_motor_program
+// @address 0x398de8 biped_ground_reset_motor_program
 extern "C" void biped_ground_reset_motor_program(int index)
 {
     if (biped_ground_get_program(index) != 0xffff) biped_ground_clear_program(index);
 }
 
-// @address 0x382a00 ?transient_posture_task_update@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3988a0 ?transient_posture_task_update@@YA_NJPAVc_motor_task@@@Z
 bool transient_posture_task_update(long index, c_motor_task *task)
 {
     bool result = true;
@@ -392,7 +392,7 @@ bool transient_posture_task_update(long index, c_motor_task *task)
 }
 
 
-// @address 0xe63c0 ?biped_ground_jump_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0xf6218 ?biped_ground_jump_finished@@YA_NJPAVc_motor_task@@@Z
 bool biped_ground_jump_finished(long object_index, c_motor_task *task)
 {
     bool jumped = biped_jump(object_index);
@@ -404,7 +404,7 @@ bool biped_ground_jump_finished(long object_index, c_motor_task *task)
     return true;
 }
 
-// @address 0x3823a0 ?biped_perch_takeoff_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a1338 ?biped_perch_takeoff_finished@@YA_NJPAVc_motor_task@@@Z
 bool biped_perch_takeoff_finished(long object_index, c_motor_task *task)
 {
     c_motor_program_state *state = (c_motor_program_state *)biped_ground_state_get(biped_ground_unit_get(object_index));
@@ -413,14 +413,14 @@ bool biped_perch_takeoff_finished(long object_index, c_motor_task *task)
     return true;
 }
 
-// @address 0x382aa0 ?transient_posture_task_interrupted@@YA_NJPAVc_motor_task@@@Z
+// @address 0x398940 ?transient_posture_task_interrupted@@YA_NJPAVc_motor_task@@@Z
 bool transient_posture_task_interrupted(long object_index, c_motor_task *motor_task)
 {
     motor_animation_posture_exit_end(object_index, motor_animation_default_ground_mode(object_index), 226, 226, 12);
     return true;
 }
 
-// @address 0x382ae8 ?hoist_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x398988 ?hoist_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result hoist_task_submit(long object_index, const c_motor_request *motor_request)
 {
     e_motor_result result = _motor_result_failure;
@@ -459,7 +459,7 @@ static __forceinline float biped_ground_magnitude_squared3d(const real_vector3d 
     return v->i * v->i + v->j * v->j + v->k * v->k;
 }
 
-// @address 0x382c20 ?hoist_task_update@@YA_NJPAVc_motor_task@@@Z
+// @address 0x398ac0 ?hoist_task_update@@YA_NJPAVc_motor_task@@@Z
 bool hoist_task_update(long object_index, c_motor_task *task)
 {
     bool result = true;
@@ -489,7 +489,7 @@ bool hoist_task_update(long object_index, c_motor_task *task)
     return result;
 }
 
-// @address 0x383b50 ?biped_ground_get_desired_mode@@YAJJ@Z
+// @address 0x3999f0 ?biped_ground_get_desired_mode@@YAJJ@Z
 long biped_ground_get_desired_mode(long object_index)
 {
     long mode = _string_id_current;
@@ -559,7 +559,7 @@ long biped_ground_get_desired_mode(long object_index)
     return mode;
 }
 
-// @address 0x3846f8 ?get_biped_state_index_from_string@@YADPAVc_animation_manager@@J@Z
+// @address 0x39a598 ?get_biped_state_index_from_string@@YADPAVc_animation_manager@@J@Z
 char get_biped_state_index_from_string(c_animation_manager *animation_manager, long state)
 {
     char result = 2;
@@ -582,7 +582,7 @@ struct cache_file_tag_instance;
 
 static const float biped_ground_minimum_jump_hold_seconds = 0.16f;
 
-// @address 0x385110 ?biped_update_jumping@@YA_NJ@Z
+// @address 0x39afb0 ?biped_update_jumping@@YA_NJ@Z
 bool biped_update_jumping(long object_index)
 {
     bool result = false;
@@ -610,7 +610,7 @@ bool biped_update_jumping(long object_index)
     return result;
 }
 
-// @address 0x383eb8 ?biped_update_choose_seat_and_state_from_physics_animation_state@@YAXJW4e_animation_state@s_character_physics_update_output_datum@@_NPAJ2PA_N@Z
+// @address 0x399d58 ?biped_update_choose_seat_and_state_from_physics_animation_state@@YAXJW4e_animation_state@s_character_physics_update_output_datum@@_NPAJ2PA_N@Z
 static void biped_update_choose_seat_and_state_from_physics_animation_state(
     long object_index,
     s_character_physics_update_output_datum::e_animation_state animation_state,
@@ -671,7 +671,7 @@ static __forceinline bool biped_ground_is_running_invisible_crouched_uber_melee(
     return result;
 }
 
-// @address 0x384050 ?biped_ground_update_moving@@YA_NJPAUs_animation_control_data@@PAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
+// @address 0x399ef0 ?biped_ground_update_moving@@YA_NJPAUs_animation_control_data@@PAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
 bool biped_ground_update_moving(long object_index, s_animation_control_data *animation_control_data,
     s_character_physics_update_input_datum *input, s_character_physics_update_output_datum *output)
 {
@@ -734,7 +734,7 @@ bool biped_ground_update_moving(long object_index, s_animation_control_data *ani
 enum e_effect_type;
 enum e_contact_point;
 
-// @address 0x384620 ?biped_slipping_sounds@@YAXJPAUs_animation_control_data@@@Z
+// @address 0x39a4c0 ?biped_slipping_sounds@@YAXJPAUs_animation_control_data@@@Z
 void biped_slipping_sounds(long object_index, s_animation_control_data *animation_control_data)
 {
     real_vector3d velocity;
@@ -749,7 +749,7 @@ void biped_slipping_sounds(long object_index, s_animation_control_data *animatio
     }
 }
 
-// @address 0x385420 biped_ground_can_fall
+// @address 0x39b2c0 biped_ground_can_fall
 extern "C" bool biped_ground_can_fall(int object_index)
 {
     float scale = 0.18f;
@@ -781,17 +781,17 @@ static __forceinline float biped_ground_game_tick_length()
     return game_time_globals->tick_length;
 }
 
-// match: 0x382fb0: precise float keeps fsubs+fsqrts unfused in the pivot discriminant.
+// match: 0x398e50: precise float keeps fsubs+fsqrts unfused in the pivot discriminant.
 #pragma float_control(precise, on, push)
-// match: 0x382fb0: fenv access serializes the pivot discriminant FP evaluation.
+// match: 0x398e50: fenv access serializes the pivot discriminant FP evaluation.
 #pragma fenv_access(on)
 static __forceinline float biped_ground_pivot_discriminant(float determinant_term, float radius_term)
 {
     return radius_term - determinant_term;
 }
-// match: 0x382fb0: restores default fenv access after the pivot discriminant.
+// match: 0x398e50: restores default fenv access after the pivot discriminant.
 #pragma fenv_access(off)
-// match: 0x382fb0: restores default float control after the pivot discriminant.
+// match: 0x398e50: restores default float control after the pivot discriminant.
 #pragma float_control(pop)
 
 static __forceinline bool biped_ground_test_pivot_flag(unsigned short flags, long bit)
@@ -804,7 +804,7 @@ static __forceinline bool biped_ground_test_physics_flag(unsigned long flags, lo
     return (flags & (1UL << bit)) != 0;
 }
 
-// @address 0x382fb0 ?limit_moving_turn_amount_using_pivot@@YAMJM@Z
+// @address 0x398e50 ?limit_moving_turn_amount_using_pivot@@YAMJM@Z
 float limit_moving_turn_amount_using_pivot(long object_index, float turn_amount)
 {
     biped_datum *biped = biped_ground_unit_get(object_index);
@@ -924,10 +924,10 @@ static __forceinline real_vector3d *biped_ground_set_real_vector3d(real_vector3d
     return vector;
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_biped_ground_maximum_throttle = 1.0f;
 
-// @address 0x383248 ?biped_ground_update_turning@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3990e8 ?biped_ground_update_turning@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_ground_update_turning(long object_index, s_animation_control_data *animation_control_data)
 {
     biped_datum *biped = biped_ground_unit_get(object_index);
@@ -1125,9 +1125,9 @@ bool biped_ground_update_turning(long object_index, s_animation_control_data *an
 }
 
 
-// @address 0x3aa90 k_real_math_zero_vector3d_storage
+// @address 0x3b08c k_real_math_zero_vector3d_storage
 
-// @address 0x382e48 ?biped_ground_activate@@YA_NJ@Z
+// @address 0x398ce8 ?biped_ground_activate@@YA_NJ@Z
 bool biped_ground_activate(long object_index)
 {
     biped_datum *biped = biped_ground_unit_get(object_index);
@@ -1156,7 +1156,7 @@ bool biped_ground_activate(long object_index)
     return true;
 }
 
-// @address 0x385508 ?biped_ground_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x39b3a8 ?biped_ground_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 e_motor_program biped_ground_move(long object_index, c_motor_request *request)
 {
   e_motor_program result = _motor_program_none;
@@ -1187,7 +1187,7 @@ static __forceinline real_vector3d *biped_ground_vector_from_points(const real_p
     return v;
 }
 
-// @address 0x382d38 ?get_infected_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x398bd8 ?get_infected_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result get_infected_task_submit(long object_index, const c_motor_request *motor_request)
 {
     e_motor_result result = _motor_result_failure;
@@ -1215,14 +1215,14 @@ e_motor_result get_infected_task_submit(long object_index, const c_motor_request
     }
     return result;
 }
-// @address 0x8c443f ?g_biped_fake_hard_landing@@3_NA
+// @address 0x8e649b ?g_biped_fake_hard_landing@@3_NA
 bool g_biped_fake_hard_landing;
 
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_biped_ground_landing_absorbtion = 0.5f;
 
-// @address 0x3842b8 ?biped_landing_animation@@YAXJPAUs_animation_control_data@@@Z
+// @address 0x39a158 ?biped_landing_animation@@YAXJPAUs_animation_control_data@@@Z
 void biped_landing_animation(long object_index, s_animation_control_data *animation_control_data)
 {
     biped_datum *biped = biped_ground_unit_get(object_index);
@@ -1302,7 +1302,7 @@ void biped_landing_animation(long object_index, s_animation_control_data *animat
     }
 }
 
-// @address 0x384780 ?biped_try_to_make_footsteps@@YAXJ@Z
+// @address 0x39a620 ?biped_try_to_make_footsteps@@YAXJ@Z
 void biped_try_to_make_footsteps(long biped_index)
 {
     bool loud = false;
@@ -1353,7 +1353,7 @@ void biped_try_to_make_footsteps(long biped_index)
 }
 
 
-// @address 0x384e48 ?biped_jump@@YA_NJ@Z
+// @address 0x39ace8 ?biped_jump@@YA_NJ@Z
 bool biped_jump(long object_index)
 {
     bool result = false;
@@ -1450,7 +1450,7 @@ static __forceinline float biped_ground_landing_seconds_to_ticks_real(float seco
 }
 
 
-// @address 0x385230 ?biped_start_landing@@YAXJM@Z
+// @address 0x39b0d0 ?biped_start_landing@@YAXJM@Z
 void biped_start_landing(long object_index, float velocity)
 {
     const s_falling_damage_definition *effects =
@@ -1536,7 +1536,7 @@ static __forceinline long biped_ground_object_get_root_object(long object_index)
 
 
 
-// @address 0x384920 ?biped_ground_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x39a7c0 ?biped_ground_update@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_ground_update(long object_index, s_animation_control_data *animation_control_data)
 {
     s_animation_control_data control;

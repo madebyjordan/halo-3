@@ -17,7 +17,7 @@ public:
         return *reinterpret_cast<const phys_vel_accum *>(reinterpret_cast<const char *>(base) + m_offset);
     }
     __forceinline const phys_vel_accum &get_accumulator(const phys_vel_accum *base) {
-        // match: 0x665bb8: retain the byte-base local from the chain builder's original accessor.
+        // match: 0x67bed8: retain the byte-base local from the chain builder's original accessor.
         const char *bytes = reinterpret_cast<const char *>(base);
         return *reinterpret_cast<const phys_vel_accum *>(bytes + m_offset);
     }

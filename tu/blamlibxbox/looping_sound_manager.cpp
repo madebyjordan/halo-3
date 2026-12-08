@@ -1,6 +1,6 @@
 // blamlibxbox/looping_sound_manager.obj: from the records 0x1289e8 0x129770 0x129858 0x13a0e0 0x13aab8 0x13aba8 0x13d7f0 0x1f7c20 0x1f7df8 0x1f7e70 0x1f7f60 0x1f8030 0x1f80e0 0x1f81f8 0x1f8378 0x1f85c0 0x1f8620 0x1f86f8 0x1f8bd0 0x1f8d30 0x1f8e30 0x1f8f90 0x1f9290 0x1f92f0 0x1f9590 0x1f9618 0x1f96c8 0x1f9748 0x1f9aa0 0x1f9c00 0x1f9ca0
 // @flags /TP /O2 /Oc
-// @address 0x2251c k_real_zero_storage
+// @tu0-address 0x2251c k_real_zero_storage
 #include "render/render_objects_static_lighting.h"
 #include "sound/sound_source_types.h"
 #include "sound/looping_sound_definitions.h"
@@ -41,7 +41,7 @@ struct looping_sound_definition;
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <float.h>
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float k_looping_sound_maximum_audible_distance = FLT_MAX;
 #include <stdlib.h>
 #include <string.h>
@@ -49,26 +49,26 @@ static const float k_looping_sound_maximum_audible_distance = FLT_MAX;
 #include "sound/sound_class_definitions.h"
 #include "sound/sound_classes_types.h"
 #include "sound/sound_globals_reference_types.h"
-// @address 0x1f8bd0 ?loop_track_fade_out@@YAXW4sound_event_fade_reason@@MJ@Z
-// @address 0x1f8d30 ?loop_track_fade_in@@YAXFW4sound_event_fade_reason@@MJ@Z
-// @address 0x1f7f60 looping_sound_iterate_scripted
-// @address 0x1f8030 looping_sound_increment_pending_count
-// @address 0x1f81f8 ?looping_sound_stop@@YAXJJW4e_sound_event_stop_reason@@@Z
-// @address 0x1f7df8 ?next@c_track_sound_iterator@@QAA_NXZ
-// @address 0x1f7e70 ?looping_sound_manager_reset@@YAXXZ
-// @address 0x1f85c0 ?looping_sound_delete@@YAXJ@Z
-// @address 0x1f8620 ?looping_sound_find_sound@@YAJJJJF@Z
-// @address 0x1f8f90 ?track_loop_detail_impulse_sound@@YA_NJJPBUloop_impulse_sound_tracking_data@@PAUs_sound_source@@@Z
-// @address 0x1f9290 ?are_detail_sounds_equivalent@@YA_NPBUloop_impulse_sound_tracking_data@@0@Z
-// @address 0x1f9590 ?looping_sound_track_get_range_permutation_flags@@YAKPAUs_cache_file_sound_definition@@PAUlooping_sound_definition@@PAUlooping_sound_datum@@JF_N@Z
-// @address 0x1f9618 ?looping_sound_track_set_range_permutation_flags@@YAXPAUs_cache_file_sound_definition@@PAUlooping_sound_definition@@PAUlooping_sound_datum@@JFFK@Z
-// @address 0x1f96c8 ?looping_sound_track_get_last_playing_permutation_index@@YAJPAUs_cache_file_sound_definition@@PAUlooping_sound_definition@@J@Z
-// @address 0x1f9c00 ?looping_sound_find@@YAJJJ@Z
-// @address 0x1f9ca0 ?looping_sound_delete_all_of_sound_class@@YAXJ@Z
-// @address 0x129858 ?looping_sound_try_to_get_mouth_apeture@@YAMJJJPBUs_sound_source@@@Z
-// @address 0x13aba8 get_priority_cutoff_for_looping_sound_definition_index
-// @address 0x1f9aa0 ?detail_sound_random_offset@@YAXPAUlooping_sound_detail@@PATreal_vector3d@@@Z
-// @address 0x1f9748 ?detail_sound_build_impulse_definition@@YA_NPAUlooping_sound_detail@@JPAUs_sound_impulse_definition@@@Z
+// @address 0x209320 ?loop_track_fade_out@@YAXW4sound_event_fade_reason@@MJ@Z
+// @address 0x209480 ?loop_track_fade_in@@YAXFW4sound_event_fade_reason@@MJ@Z
+// @address 0x2086b0 looping_sound_iterate_scripted
+// @address 0x208780 looping_sound_increment_pending_count
+// @address 0x208948 ?looping_sound_stop@@YAXJJW4e_sound_event_stop_reason@@@Z
+// @address 0x208548 ?next@c_track_sound_iterator@@QAA_NXZ
+// @address 0x2085c0 ?looping_sound_manager_reset@@YAXXZ
+// @address 0x208d10 ?looping_sound_delete@@YAXJ@Z
+// @address 0x208d70 ?looping_sound_find_sound@@YAJJJJF@Z
+// @address 0x2096e0 ?track_loop_detail_impulse_sound@@YA_NJJPBUloop_impulse_sound_tracking_data@@PAUs_sound_source@@@Z
+// @address 0x2099e0 ?are_detail_sounds_equivalent@@YA_NPBUloop_impulse_sound_tracking_data@@0@Z
+// @address 0x209ce0 ?looping_sound_track_get_range_permutation_flags@@YAKPAUs_cache_file_sound_definition@@PAUlooping_sound_definition@@PAUlooping_sound_datum@@JF_N@Z
+// @address 0x209d68 ?looping_sound_track_set_range_permutation_flags@@YAXPAUs_cache_file_sound_definition@@PAUlooping_sound_definition@@PAUlooping_sound_datum@@JFFK@Z
+// @address 0x209e18 ?looping_sound_track_get_last_playing_permutation_index@@YAJPAUs_cache_file_sound_definition@@PAUlooping_sound_definition@@J@Z
+// @address 0x20a350 ?looping_sound_find@@YAJJJ@Z
+// @address 0x20a3f0 ?looping_sound_delete_all_of_sound_class@@YAXJ@Z
+// @address 0x1397c8 ?looping_sound_try_to_get_mouth_apeture@@YAMJJJPBUs_sound_source@@@Z
+// @address 0x14ab70 get_priority_cutoff_for_looping_sound_definition_index
+// @address 0x20a1f0 ?detail_sound_random_offset@@YAXPAUlooping_sound_detail@@PATreal_vector3d@@@Z
+// @address 0x209e98 ?detail_sound_build_impulse_definition@@YA_NPAUlooping_sound_detail@@JPAUs_sound_impulse_definition@@@Z
 
 struct looping_sound_datum;
 struct looping_sound_track_datum;
@@ -238,13 +238,13 @@ static __forceinline unsigned char looping_sound_source_test(const s_sound_sourc
 static __forceinline void detail_sound_initialize_orientation(s_sound_source *source);
 
 
-// @address 0x7e3650 ?g_looping_sound_data@@3V?$c_smart_data_array@Ulooping_sound_datum@@@@A
+// @address 0x8046d0 ?g_looping_sound_data@@3V?$c_smart_data_array@Ulooping_sound_datum@@@@A
 c_smart_data_array<looping_sound_datum> g_looping_sound_data;
 
 
 static __forceinline sound_datum *looping_sound_get_sound(long index)
 {
-    // match: 0x13a0e0: direct storage access preserves the original pointer-load boundary.
+    // match: 0x14a0a8: direct storage access preserves the original pointer-load boundary.
     s_data_array *array = g_sound_data.m_data;
     return &((sound_datum *)array->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(index)];
 }
@@ -301,7 +301,7 @@ inline bool c_track_sound_iterator::next()
 }
 
 // 0x1f7f60 (no record)
-// match: 0x1f7f60: __restrict on state keeps the definition_index store below the volume and alternate loads; without it c2 hoists it above them.
+// match: 0x2086b0: __restrict on state keeps the definition_index store below the volume and alternate loads; without it c2 hoists it above them.
 extern "C" bool looping_sound_iterate_scripted(game_sound_restore_iterator *iterator, game_sound_restore_state *__restrict state)
 {
     bool result = false;
@@ -379,7 +379,7 @@ struct s_sound_output_parameters;
 
 // 0x1f7c20
 
-// @rdata 0x820360e0..0x82036190
+// @rdata 0x820366dc..0x8203678c
 static const real_decibel k_looping_sound_zero_gain_db = { 0.0f };
 static const looping_sound_minimum_gain_constants k_looping_sound_minimum_gain_db = { { -64.0f }, 0.5f, 0x42df18dc, 0.75f };
 #if defined(_XBOX) && !defined(__clang__)
@@ -455,7 +455,7 @@ static __forceinline real_decibel scale_real_decibel(e_sound_gain_scale_type sca
     return looping_sound_real_decibel_interpolate(scale_type, k_looping_sound_minimum_gain_db.gain_db, decibel, scale);
 }
 
-// @address 0x1f7c20 ?sound_pitch_range_map_gain_db@@YA?AUreal_decibel@@PBUs_cache_file_sound_definition@@PBUs_cache_file_sound_pitch_range@@M@Z
+// @address 0x208370 ?sound_pitch_range_map_gain_db@@YA?AUreal_decibel@@PBUs_cache_file_sound_definition@@PBUs_cache_file_sound_pitch_range@@M@Z
 real_decibel sound_pitch_range_map_gain_db(const s_cache_file_sound_definition *cache_file_sound_definition,
     const s_cache_file_sound_pitch_range *cache_file_sound_pitch_range, float pitch)
 {
@@ -485,7 +485,7 @@ static __forceinline real_decibel looping_sound_add_decibels(real_decibel a, rea
     return result;
 }
 
-// @address 0x1f80e0 ?looping_sound_update_output_properties@@YA_NJJPBXPAUs_sound_output_parameters@@@Z
+// @address 0x208830 ?looping_sound_update_output_properties@@YA_NJJPBXPAUs_sound_output_parameters@@@Z
 bool looping_sound_update_output_properties(long loop_index, long definition_index, const void *source, s_sound_output_parameters *parameters)
 {
     bool result = false;
@@ -557,7 +557,7 @@ static __forceinline float looping_sound_new_random_delay(unsigned long *seed, f
     return (upper - lower) * fraction + lower;
 }
 
-// @address 0x1f8378 ?looping_sound_new@@YAJJKJJJPBUs_sound_source@@@Z
+// @address 0x208ac8 ?looping_sound_new@@YAJJKJJJPBUs_sound_source@@@Z
 long looping_sound_new(long definition_index, unsigned long salt, long sound_identifier, long owner_identifier, long flags, const s_sound_source *source)
 {
     long index = -1;
@@ -908,7 +908,7 @@ float looping_sound_try_to_get_mouth_apeture(long tag_index, long identifier, lo
     return result;
 }
 
-// @address 0x13aab8 looping_sound_get_active_sound_index
+// @address 0x14aa80 looping_sound_get_active_sound_index
 static __forceinline long looping_sound_manager_track_sound_index(const looping_sound_track_definition *track, signed char kind)
 {
     const s_tag_reference *reference = &(track->*k_looping_sound_reference_offsets.references[kind]);
@@ -933,11 +933,11 @@ extern "C" long looping_sound_get_active_sound_index(long looping_sound_index)
     return result;
 }
 
-// @address 0xf8c88 ?source_audible_internal@@YAJPBUs_sound_source@@MMPAM@Z
-// @address 0x1f8e30 ?track_loop_track_sound@@YA_NJJPBXPAUs_sound_source@@@Z
+// @address 0x108b50 ?source_audible_internal@@YAJPBUs_sound_source@@MMPAM@Z
+// @address 0x209580 ?track_loop_track_sound@@YA_NJJPBXPAUs_sound_source@@@Z
 
 
-// @address 0x129770 looping_sound_mark_distant_duplicates
+// @address 0x1396e0 looping_sound_mark_distant_duplicates
 extern "C" void looping_sound_mark_distant_duplicates(long index, long definition_index, float minimum_distance)
 {
     long current_index = index;
@@ -965,12 +965,12 @@ extern "C" void looping_sound_mark_distant_duplicates(long index, long definitio
 }
 
 extern "C" {
-// @address 0xfa7e8 sound_set_permutation
-// @address 0x13b140 sound_stop_and_unlock
+// @address 0x10a6b0 sound_set_permutation
+// @address 0x14b0c0 sound_stop_and_unlock
 }
-// @address 0x13b410 ?sound_channel_summary_build@@YAXPAUsound_channel_summary@@J@Z
-// @address 0x13b968 ?sound_find_like_channel@@YAFJPAFF@Z
-// @address 0x1a7cb8 ?sound_definition_hardware_formats_match@@YA_NJJ@Z
+// @address 0x14b390 ?sound_channel_summary_build@@YAXPAUsound_channel_summary@@J@Z
+// @address 0x14b8e8 ?sound_find_like_channel@@YAFJPAFF@Z
+// @address 0x1b7c68 ?sound_definition_hardware_formats_match@@YA_NJJ@Z
 static __forceinline sound_datum *sound_commit_get_sound(long index)
 {
     return datum_get<sound_datum>(g_sound_data, index);
@@ -985,7 +985,7 @@ static __forceinline void sound_commit_flag_set(unsigned short *flags, long bit,
     else *flags &= ~(1UL << bit);
 }
 
-// @address 0x1f92f0 ?sound_commit_looping_definition@@YA_NPAUlooping_sound_datum@@PAUlooping_sound_track_datum@@JPAK@Z
+// @address 0x209a40 ?sound_commit_looping_definition@@YA_NPAUlooping_sound_datum@@PAUlooping_sound_track_datum@@JPAK@Z
 bool sound_commit_looping_definition(struct looping_sound_datum * loop, struct looping_sound_track_datum * track, long index, unsigned long * random)
 {
     bool result = false;
@@ -1274,7 +1274,7 @@ static __forceinline void looping_sound_new_link(long loop_index, short track_in
     }
 }
 
-// @address 0x1f86f8 ?looping_sound_new_sound@@YAJJJJFFPAK@Z
+// @address 0x208e48 ?looping_sound_new_sound@@YAJJJJFFPAK@Z
 long looping_sound_new_sound(long loop_index, long sound_definition_index, long pitch_range_index, short track_index, short type, unsigned long *random_seed)
 {
     long result = -1;
@@ -1365,7 +1365,7 @@ long looping_sound_new_sound(long loop_index, long sound_definition_index, long 
     return result;
 }
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_looping_sound_default_fade_seconds = 0.5f;
 
 
@@ -1447,7 +1447,7 @@ static __forceinline unsigned long *looping_sound_refresh_get_random_seed(const 
         seed = &track->random_seed;
     return seed;
 }
-// @address 0x1289e8 ?sound_refresh_looping@@YA_NJKJJJPBUs_sound_source@@W4e_looping_sound_refresh_state@@KM@Z
+// @address 0x138958 ?sound_refresh_looping@@YA_NJKJJJPBUs_sound_source@@W4e_looping_sound_refresh_state@@KM@Z
 bool sound_refresh_looping(long definition_index, unsigned long playback_flags, long identifier, long controller, long owner,
     const s_sound_source *in_source, e_looping_sound_refresh_state refresh_state, unsigned long flags, float fade_seconds)
 {
@@ -1756,7 +1756,7 @@ static __forceinline void detail_sound_initialize_orientation(s_sound_source *so
 }
 
 static __forceinline void detail_sound_copy_tracking(loop_impulse_sound_tracking_data *, const loop_impulse_sound_tracking_data *);
-// match: 0x1f9748: __restrict on destination expands the 16-byte copy as grouped loads then stores; without it c2 interleaves each load with its store.
+// match: 0x209e98: __restrict on destination expands the 16-byte copy as grouped loads then stores; without it c2 interleaves each load with its store.
 static __forceinline void detail_sound_copy_tracking(loop_impulse_sound_tracking_data *__restrict destination, const loop_impulse_sound_tracking_data *source)
 {
     memcpy(destination, source, sizeof(*destination));
@@ -1853,9 +1853,9 @@ static __forceinline float looping_sound_process_map_pitch(const s_cache_file_so
 }
 
 
-// @rdata 0x82022b14
+// @rdata 0x82022adc
 static const float k_looping_sound_process_crossfade_seconds = 0.75f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_looping_sound_process_pitch_epsilon = 0.0001f;
 static __forceinline void process_looping_sounds_interpolate_scalar(float *value, float target, float rate)
 {
@@ -1892,7 +1892,7 @@ static __forceinline float looping_sound_process_random_range(unsigned long *see
     fraction *= 1.5259022e-05f;
     return looping_sound_process_interpolate_random(lower, upper, fraction);
 }
-// @address 0x13a0e0 ?process_looping_sounds@@YAX_N@Z
+// @address 0x14a0a8 ?process_looping_sounds@@YAX_N@Z
 void process_looping_sounds(bool p0)
 {
     long index;
@@ -2084,7 +2084,7 @@ static __forceinline sound_datum *looping_sound_channel_sound_get(long index)
 {
     s_data_array *data = g_sound_data;
     long datum_size = data->size;
-    // match: 0x1f8bd0: pins datum_size to 192: drops the size load, strength-reduces the multiply, keeps the data load below the index math.
+    // match: 0x209320: pins datum_size to 192: drops the size load, strength-reduces the multiply, keeps the data load below the index math.
     __assume(datum_size == sizeof(sound_datum));
     return (sound_datum *)(data->data + (unsigned short)index * datum_size);
 }
@@ -2256,15 +2256,15 @@ static __forceinline void looping_sound_channel_update_properties(short channel_
         channel->source_index, &properties->source_properties, &properties->submit_parameters, force);
 }
 
-// @address 0x13d7f0
+// @address 0x14d770
 void update_channel_for_looping_sound(short channel_index, real_decibel decibel, const s_sound_output_parameters *output)
 {
     sound_channel_datum *channel = looping_sound_channel_get(channel_index);
-    // match: 0x13d7f0: const reference binding preserves temporary lifetime
+    // match: 0x14d770: const reference binding preserves temporary lifetime
     const unsigned __int64 &lookup_offset = (unsigned long)(channel_index * sizeof(sound_channel_datum));
-    // match: 0x13d7f0: const reference binding preserves temporary lifetime
+    // match: 0x14d770: const reference binding preserves temporary lifetime
     const unsigned long &lookup_offset_value = (unsigned long)lookup_offset;
-    // match: 0x13d7f0: zero-bit rotate preserves 32-bit GPR value
+    // match: 0x14d770: zero-bit rotate preserves 32-bit GPR value
     long sound_index = ((sound_channel_datum *)((char *)g_sound_channels + _rotl(lookup_offset_value, 0)))->sound_index;
     sound_datum *sound = looping_sound_channel_sound_get(sound_index);
     track_context *context = (track_context *)sound->event_parameters;

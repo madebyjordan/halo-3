@@ -1,8 +1,8 @@
 // hkinternal/hkAgent1nMachineProcess.obj: from the records 0x691c90 0x691ce8 0x691da8
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x691c90 ?phys_batch_agent_flip_input@@YAXAAUphys_narrow_agent_process_input@@0@Z
-// @address 0x691ce8 ?phys_batch_agent_init_input_at_time@@YAXAAUphys_narrow_agent_input@@AAUphys_batch_agent_body_temp@@0@Z
+// @address 0x6a7fb0 ?phys_batch_agent_flip_input@@YAXAAUphys_narrow_agent_process_input@@0@Z
+// @address 0x6a8008 ?phys_batch_agent_init_input_at_time@@YAXAAUphys_narrow_agent_input@@AAUphys_batch_agent_body_temp@@0@Z
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include "physics/havok_memory.h"
@@ -82,7 +82,7 @@ namespace phys_math
 
 
 
-// @address 0x691da8 phys_batch_agent_process
+// @address 0x6a80c8 phys_batch_agent_process
 extern "C" void phys_batch_agent_process(phys_batch_agent_track &pair_agent_track, phys_batch_agent_track *agent_track_on_ppu,
     phys_narrow_agent_process_input &input,
     const phys_shape_container *shape_container_b, const unsigned int *hit_key_list, int bvh_hit_count, phys_process_collision_output &output)

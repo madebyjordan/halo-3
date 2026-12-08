@@ -12,11 +12,11 @@
 #include "ai/ai_point3d.h"
 #include "ai/sector_ref.h"
 #include "ai/special_movement_types.h"
-// @address 0xcd758 ?path_state_find@@YA_NPAUpath_state@@@Z
-// @address 0xce180 ?path_node_from_hash_table@@YAFPAUpath_state@@Vc_sector_ref@@@Z
-// @address 0x551f78 ?path_heap_bubble_up@@YAXPAUpath_state@@F@Z
-// @address 0x552058 ?path_heap_bubble_down@@YAXPAUpath_state@@F@Z
-// @address 0x552c50 ?closest_point_to_attractor@@YAXPBTreal_point3d@@00PAT1@@Z
+// @address 0xdd578 ?path_state_find@@YA_NPAUpath_state@@@Z
+// @address 0xddfa0 ?path_node_from_hash_table@@YAFPAUpath_state@@Vc_sector_ref@@@Z
+// @address 0x56bde0 ?path_heap_bubble_up@@YAXPAUpath_state@@F@Z
+// @address 0x56bec0 ?path_heap_bubble_down@@YAXPAUpath_state@@F@Z
+// @address 0x56cab8 ?closest_point_to_attractor@@YAXPBTreal_point3d@@00PAT1@@Z
 
 #include "cseries/cseries.h"
 #include "tag_files/tag_groups.h"
@@ -48,7 +48,7 @@ struct path_debug_storage;
 #include "ai/path_result.h"
 
 
-// @address 0xcd5f0 ?path_state_new@@YAXPBUpath_input@@PAUpath_state@@PAUpath_error_info@@PAUpath_debug_storage@@PAUspecial_movement@@PBUactor_moving_reserved_hints@@@Z
+// @address 0xdd410 ?path_state_new@@YAXPBUpath_input@@PAUpath_state@@PAUpath_error_info@@PAUpath_debug_storage@@PAUspecial_movement@@PBUactor_moving_reserved_hints@@@Z
 #include "ai/ai_hint_jump.h"
 #include "ai/path_obstacles.h"
 
@@ -125,7 +125,7 @@ static __forceinline path_node *path_state_get_node(path_state *state, short nod
     return &nodes[node_index];
 }
 
-// @address 0x5508c8 ?path_state_approach_point@@YA_NPAUpath_state@@PBVc_ai_point3d@@Vc_sector_ref@@PA_NPAV2@@Z
+// @address 0x56a730 ?path_state_approach_point@@YA_NPAUpath_state@@PBVc_ai_point3d@@Vc_sector_ref@@PA_NPAV2@@Z
 // Walks the parent chain from sector_ref's node toward the start while each segment to the parent is unobstructed.
 // Reports the start point (*p3 = true) when the chain reaches the root.
 bool path_state_approach_point(path_state *state, const c_ai_point3d *ai_point, c_sector_ref sector_ref, bool *p3, c_ai_point3d *ai_point2)
@@ -210,9 +210,9 @@ static __forceinline float path_traverse_distance(const c_ai_point3d *a, const c
     return sqrtf(ai_distance_squared3d(a, b));
 }
 
-// @rdata 0x820242d8 path_traverse_two
+// @rdata 0x82024334 path_traverse_two
 static const float path_traverse_two = 2.0f;
-// @rdata 0x82021694 path_begin_max_cost
+// @rdata 0x82021784 path_begin_max_cost
 static const float path_begin_max_cost = 3.402823466e+38f;
 
 static __forceinline float path_traverse_constant(const float *value)
@@ -254,7 +254,7 @@ static inline float path_traverse_attractor_weight(
     return weight;
 }
 
-// @address 0x551310 ?path_state_traverse@@YA_NPAUpath_state@@@Z
+// @address 0x56b178 ?path_state_traverse@@YA_NPAUpath_state@@@Z
 bool path_state_traverse(path_state *state)
 {
     float radius = state->input.radius < 0.2f ? 0.2f : state->input.radius;
@@ -622,9 +622,9 @@ static __forceinline void path_begin_heap_insert(path_state *state, short node_i
     }
 }
 
-// @rdata 0x8202251c path_begin_zero
+// @tu0-rdata 0x8202251c path_begin_zero
 static const float path_begin_zero = 0.0f;
-// @rdata 0x82022850 path_begin_cost_scale
+// @rdata 0x820228ac path_begin_cost_scale
 static const float path_begin_cost_scale = 10.0f;
 
 static __forceinline float path_begin_get_zero()
@@ -632,7 +632,7 @@ static __forceinline float path_begin_get_zero()
     return path_begin_zero;
 }
 
-// @address 0x11d450 ?path_state_estimated_distance@@YA_NPAUpath_state@@PBVc_ai_point3d@@Vc_sector_ref@@PAM3PATreal_vector3d@@@Z
+// @address 0x12d318 ?path_state_estimated_distance@@YA_NPAUpath_state@@PBVc_ai_point3d@@Vc_sector_ref@@PAM3PATreal_vector3d@@@Z
 bool path_state_estimated_distance(
     path_state *state, const c_ai_point3d *point, c_sector_ref sector_ref, float *distance, float *deviation, real_vector3d *direction)
 {
@@ -756,7 +756,7 @@ bool path_state_estimated_distance(
     return success;
 }
 
-// @address 0x5510c0 ?path_state_begin@@YA_NPAUpath_state@@@Z
+// @address 0x56af28 ?path_state_begin@@YA_NPAUpath_state@@@Z
 bool path_state_begin(path_state *state)
 {
     bool result = false;
@@ -839,7 +839,7 @@ static __forceinline void path_link_set_stationary(path_link *link, short &link_
     link->allow_narrow = true;
     link_count++;
 }
-// @address 0x552180 ?build_path_links_for_sector@@YAFPBUpath_node@@PAUpath_link@@PAUpath_state@@@Z
+// @address 0x56bfe8 ?build_path_links_for_sector@@YAFPBUpath_node@@PAUpath_link@@PAUpath_state@@@Z
 short build_path_links_for_sector(const path_node *node, path_link *links, path_state *state)
 {
     short structure_bsp_index = node->sector_ref.structure_bsp_index;
@@ -1076,9 +1076,9 @@ short build_path_links_for_sector(const path_node *node, path_link *links, path_
     return link_count;
 }
 
-// @address 0x550a78 ?build_raw_path@@YAFJPAUpath_state@@PAUpath_result@@FFPAUpath_step@@PA_NPAFPAUpath_step_source@@F@Z
+// @address 0x56a8e0 ?build_raw_path@@YAFJPAUpath_state@@PAUpath_result@@FFPAUpath_step@@PA_NPAFPAUpath_step_source@@F@Z
 short build_raw_path(long unit_index, path_state *state, path_result *result, short node_index, short max_steps, path_step *steps,
-    // match: 0x550a78: pointer __restrict qualifier prevents alias reload
+    // match: 0x56a8e0: pointer __restrict qualifier prevents alias reload
     bool *out_finished, short *out_source_count, path_step_source *__restrict sources, short max_sources)
 {
     (void)max_steps;
@@ -1280,7 +1280,7 @@ static __forceinline bool path_build_flag_test(short flags, long bit)
     return (flags & (1 << bit)) != 0;
 }
 
-// @address 0xcd968 ?path_state_build_path@@YA_NJPAUpath_state@@PAUpath_result@@@Z
+// @address 0xdd788 ?path_state_build_path@@YA_NJPAUpath_state@@PAUpath_result@@@Z
 bool path_state_build_path(long actor_index, path_state *state, path_result *result)
 {
     actor_datum *actor = 0;

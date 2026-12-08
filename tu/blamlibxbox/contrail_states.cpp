@@ -1,9 +1,9 @@
 // blamlibxbox/contrail_states.obj: from the records 0x14bc18 0x14bcf0 0x2b42b0 0x2b4450
 // @flags /TP /O2 /Oc
-// @address 0x14bc18 contrail_states_set_definition
-// @address 0x14bcf0 contrail_states_update_values
-// @address 0x2b42b0 ?update_states@c_contrail_states@@QAAXK@Z
-// @address 0x2b4450 ?set_contrail_system@c_contrail_states@@QAAXPBVc_contrail_system@@@Z
+// @address 0x15bc88 contrail_states_set_definition
+// @address 0x15bd60 contrail_states_update_values
+// @address 0x2c9bf0 ?update_states@c_contrail_states@@QAAXK@Z
+// @address 0x2c9d90 ?set_contrail_system@c_contrail_states@@QAAXPBVc_contrail_system@@@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>

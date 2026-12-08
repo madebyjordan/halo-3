@@ -1,15 +1,15 @@
 // hkbase/hkWin32Thread.obj: from the records 0x60c550 0x60c560 0x60c5a8 0x60c630 0x60c688 0x60c6b0 0x60c6c0
 // @flags /TP /O2 /Oc
-// @address 0x60c550 ??0phys_thread@@QAA@XZ
-// @address 0x60c560 ?stop_thread@phys_thread@@QAAXXZ
-// @address 0x60c5a8 ?worker_start_thread@phys_thread@@QAA?AW4phys_result@@P6APAXPAX@Z0@Z
-// @address 0x60c630 ?get_status@phys_thread@@QAA?AW4Status@1@XZ
-// @address 0x60c688 ?get_current_thread_id@phys_thread@@SA_KXZ
-// @address 0x60c6b0 ?get_child_thread_id@phys_thread@@QAA_KXZ
-// @address 0x60c6c0 ??1phys_thread@@QAA@XZ
-// @address 0x1b65a8 ?havok_next_thread_paramerters_get@@YAXJPAJPAK@Z
-// @address 0x1b65a8 ?havok_notify_thread_started@@YAXPAXJK0@Z
-// @address 0x1b65a8 ?havok_notify_thread_stopped@@YAXPAX@Z
+// @address 0x6226e8 ??0phys_thread@@QAA@XZ
+// @address 0x6226f8 ?stop_thread@phys_thread@@QAAXXZ
+// @address 0x622740 ?worker_start_thread@phys_thread@@QAA?AW4phys_result@@P6APAXPAX@Z0@Z
+// @address 0x6227c8 ?get_status@phys_thread@@QAA?AW4Status@1@XZ
+// @address 0x622820 ?get_current_thread_id@phys_thread@@SA_KXZ
+// @address 0x622848 ?get_child_thread_id@phys_thread@@QAA_KXZ
+// @address 0x622858 ??1phys_thread@@QAA@XZ
+// @address 0x26fa68 ?havok_next_thread_paramerters_get@@YAXJPAJPAK@Z
+// @address 0x26fa68 ?havok_notify_thread_started@@YAXPAXJK0@Z
+// @address 0x26fa68 ?havok_notify_thread_stopped@@YAXPAX@Z
 
 #include <xtl.h>
 #include "phys/phys_base.h"

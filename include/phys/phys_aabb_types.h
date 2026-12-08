@@ -10,7 +10,7 @@ class phys_aabb {
 public:
     PHYS_DECLARE_NONVIRTUAL_ALLOCATOR(PHYS_MEM_COLLISION_INFO, phys_aabb);
 
-    // match: 0x25a7d0: the SDK ordinary inline constructor preserves the world-load alias ordering.
+    // match: 0x26bce0: the SDK ordinary inline constructor preserves the world-load alias ordering.
     phys_aabb() {}
     __forceinline phys_aabb(const phys_vec4 &min, const phys_vec4 &max) : m_min_limit(min), m_max_limit(max) {}
 

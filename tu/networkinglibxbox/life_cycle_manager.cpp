@@ -67,18 +67,18 @@
 #include "networking/logic/network_session_interface_globals.h"
 #include "game/multiplayer_game_hopper.h" // multiplayer_game_hopper_check_required_files
 enum e_matchmaking_search_stage { _matchmaking_search_stage_none };
-// @address 0x93f18 ?current_state_ready_for_state_transition_or_query@c_life_cycle_state_manager@@QBA_NXZ
-// @address 0x3cc8b0 ?all_peers_established@c_network_session_membership@@QBA_NXZ
-// @address 0x3dd2e8 ?get_minimum_player_count@c_hopper_configuration@@QBAJXZ
-// @address 0x3dd348 ?get_maximum_player_count@c_hopper_configuration@@QBAJXZ
-// @address 0x3ddaa0 ?build_player_options@c_life_cycle_state_handler@@KAXPBUs_network_session_player@@KPBUs_machine_identifier@@PBVc_game_variant@@JJ_NJPAUgame_player_options@@@Z
-// @address 0x3de0c0 ?update_search_progress@c_life_cycle_state_handler@@IAAXPBVc_matchmaking_seeker@@_NK@Z
+// @address 0xa3cb8 ?current_state_ready_for_state_transition_or_query@c_life_cycle_state_manager@@QBA_NXZ
+// @address 0x3e2e80 ?all_peers_established@c_network_session_membership@@QBA_NXZ
+// @address 0x3f6050 ?get_minimum_player_count@c_hopper_configuration@@QBAJXZ
+// @address 0x2b7df8 ?get_maximum_player_count@c_hopper_configuration@@QBAJXZ
+// @address 0x3f67a8 ?build_player_options@c_life_cycle_state_handler@@KAXPBUs_network_session_player@@KPBUs_machine_identifier@@PBVc_game_variant@@JJ_NJPAUgame_player_options@@@Z
+// @address 0x3f6e18 ?update_search_progress@c_life_cycle_state_handler@@IAAXPBVc_matchmaking_seeker@@_NK@Z
 #define max(a,b) ((a) > (b) ? (a) : (b))
 #define min(a,b) ((a) < (b) ? (a) : (b))
 
 // Values are the 59 longs at 0x8273a6b0..0x8273a79b. Each entry is an XUSER_DATA_TYPE_* code: the map feeds
 // XUSER_DATA.type directly (network_leaderboard_build_property_from_statistic_and_results writes it into XUSER_PROPERTY).
-// @address 0x73a6b0 k_online_property_data_type_map
+// @address 0x75a6b8 k_online_property_data_type_map
 e_online_data_type k_online_property_data_type_map[] =
 {
     (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_UNICODE,
@@ -136,7 +136,7 @@ struct s_machine_identifier;
 struct game_player_options;
 
 
-// @address 0x93650 ?update@c_life_cycle_state_manager@@QAAXXZ
+// @address 0xa33f0 ?update@c_life_cycle_state_manager@@QAAXXZ
 void c_life_cycle_state_manager::update()
 {
     life_cycle_manager_handle_game_end_errors(this);
@@ -175,7 +175,7 @@ struct s_game_context;
 
 
 
-// @address 0x93e28 ?update_handle_session_parameters@c_life_cycle_state_manager@@AAAXXZ
+// @address 0xa3bc8 ?update_handle_session_parameters@c_life_cycle_state_manager@@AAAXXZ
 void c_life_cycle_state_manager::update_handle_session_parameters()
 {
     e_life_cycle_state current_state = get_current_state();
@@ -224,7 +224,7 @@ bool c_life_cycle_state_manager::current_state_ready_for_state_transition_or_que
     return ready;
 }
 
-// @address 0x94020 ?current_state_ready_for_update@c_life_cycle_state_manager@@QBA_NXZ
+// @address 0xa3dc0 ?current_state_ready_for_update@c_life_cycle_state_manager@@QBA_NXZ
 bool c_life_cycle_state_manager::current_state_ready_for_update() const
 {
     bool ready = current_state_ready_for_state_transition_or_query();
@@ -298,7 +298,7 @@ long c_hopper_configuration::get_maximum_player_count() const
 #endif
 {
 #if defined(_XBOX) && !defined(__clang__)
-  // match: 0x43e648: the address anchors emit the get_maximum_team_imbalance, get_team_count and get_maximum_team_size COMDATs that build_party_masks calls
+  // match: 0x455428: the address anchors emit the get_maximum_team_imbalance, get_team_count and get_maximum_team_size COMDATs that build_party_masks calls
   (void)&c_hopper_configuration::get_maximum_team_imbalance;
   (void)&c_hopper_configuration::get_team_count;
   (void)&c_hopper_configuration::get_maximum_team_size;
@@ -420,7 +420,7 @@ static __forceinline void life_cycle_manager_set_real_property(e_controller_inde
     managed_user_set_property(controller_index, (e_online_property_id)property_id, &data);
 }
 
-// @address 0x3dd538 ?update_advertised_session@c_life_cycle_state_handler@@KAXPBUs_matchmaking_session_properties@@@Z
+// @address 0x3f6240 ?update_advertised_session@c_life_cycle_state_handler@@KAXPBUs_matchmaking_session_properties@@@Z
 void c_life_cycle_state_handler::update_advertised_session(const s_matchmaking_session_properties *session_properties)
 {
     e_controller_index controller_index = user_interface_controller_get_first_xbox_live_signed_in_non_guest();
@@ -442,7 +442,7 @@ void c_life_cycle_state_handler::update_advertised_session(const s_matchmaking_s
     life_cycle_manager_set_real_property(controller_index, 49, session_properties->average_mu);
 }
 
-// @address 0x3dd748 ?squad_session_host_abort_matchmaking@c_life_cycle_state_handler@@IAAXXZ
+// @address 0x3f6450 ?squad_session_host_abort_matchmaking@c_life_cycle_state_handler@@IAAXXZ
 void c_life_cycle_state_handler::squad_session_host_abort_matchmaking()
 {
     c_network_session *squad_session = get_manager()->get_active_squad_session();
@@ -454,7 +454,7 @@ void c_life_cycle_state_handler::squad_session_host_abort_matchmaking()
     }
 }
 
-// @address 0x3dd4a8 ?enter@c_life_cycle_state_handler@@UAAXPAV1@JPAX@Z
+// @address 0x3f61b0 ?enter@c_life_cycle_state_handler@@UAAXPAV1@JPAX@Z
 void c_life_cycle_state_handler::enter(c_life_cycle_state_handler *from_handler, long entry_data_size, void *entry_data)
 {
     if (!test_flag(1) && !test_flag(2))
@@ -471,7 +471,7 @@ void c_life_cycle_state_handler::exit(c_life_cycle_state_handler *to_handler)
 {
 }
 
-// @address 0x5bec98 ?handle_missing_required_session_parameter@c_life_cycle_state_handler@@UAAXW4e_network_session_type@@@Z
+// @address 0x233de8 ?handle_missing_required_session_parameter@c_life_cycle_state_handler@@UAAXW4e_network_session_type@@@Z
 void c_life_cycle_state_handler::handle_missing_required_session_parameter(e_network_session_type session_type)
 {
 }
@@ -500,7 +500,7 @@ void c_life_cycle_state_handler::build_player_options(const s_network_session_pl
         options->configuration.host.team_index = player_index;
 }
 
-// @address 0x3ddc18 ?session_has_minimum_player_count_to_start_game_in_hopper@c_life_cycle_state_handler@@KA_NPBVc_network_session@@@Z
+// @address 0x3f6970 ?session_has_minimum_player_count_to_start_game_in_hopper@c_life_cycle_state_handler@@KA_NPBVc_network_session@@@Z
 bool c_life_cycle_state_handler::session_has_minimum_player_count_to_start_game_in_hopper(const c_network_session *session)
 {
     bool result = false;
@@ -622,7 +622,7 @@ static __forceinline bool life_cycle_manager_session_established(const c_network
     return (unsigned long)session->m_local_state >= 4 && (unsigned long)session->m_local_state < 10;
 }
 
-// @address 0x3de1e0 ?all_squad_peers_established_in_group@c_life_cycle_state_handler@@IAA_NXZ
+// @address 0x3f6f38 ?all_squad_peers_established_in_group@c_life_cycle_state_handler@@IAA_NXZ
 bool c_life_cycle_state_handler::all_squad_peers_established_in_group()
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -666,7 +666,7 @@ bool c_life_cycle_state_handler::all_squad_peers_established_in_group()
 
 
 
-// @address 0x3de348 ?get_searching_party_values@@YAXPBUs_network_session_matchmaking_composition@@PBVc_hopper_configuration@@PAJ2PA_N@Z
+// @address 0x3f70a0 ?get_searching_party_values@@YAXPBUs_network_session_matchmaking_composition@@PBVc_hopper_configuration@@PAJ2PA_N@Z
 void get_searching_party_values(const s_network_session_matchmaking_composition *composition,
     const c_hopper_configuration *hopper_configuration, long *minimum_party_size, long *maximum_party_size, bool *party_flag)
 {
@@ -692,8 +692,8 @@ void get_searching_party_values(const s_network_session_matchmaking_composition 
     *maximum_party_size = maximum;
     *party_flag = flag;
 }
-// @address 0x8c447c g_network_time_globals
-// @address 0x3de630 life_cycle_update_session_qos_address
+// @address 0x8e64d8 g_network_time_globals
+// @address 0x3f7388 life_cycle_update_session_qos_address
 extern "C" void life_cycle_update_session_qos_address(c_life_cycle_state_handler *handler, s_life_cycle_session_address_state *state)
 {
     unsigned long last_update = state->last_update;
@@ -714,7 +714,7 @@ extern "C" void life_cycle_update_session_qos_address(c_life_cycle_state_handler
     }
 }
 
-// @address 0x3de720 life_cycle_is_session_peers_ready
+// @address 0x3f7478 life_cycle_is_session_peers_ready
 extern "C" bool life_cycle_is_session_peers_ready(c_life_cycle_state_handler *handler, c_network_session *session)
 {
     bool result = true;
@@ -740,7 +740,7 @@ struct s_owner;
 
 
 
-// @address 0x3deeb8 ?set@?$c_generic_network_session_parameter@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@QAA_NPBUs_replicated_life_cycle_matchmaking_progress_search_criteria@@@Z
+// @address 0x3f7c10 ?set@?$c_generic_network_session_parameter@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@QAA_NPBUs_replicated_life_cycle_matchmaking_progress_search_criteria@@@Z
 template<> bool c_generic_network_session_parameter<s_replicated_life_cycle_matchmaking_progress_search_criteria>::set(const
     s_replicated_life_cycle_matchmaking_progress_search_criteria *settings)
 {
@@ -758,7 +758,7 @@ template<> bool c_generic_network_session_parameter<s_replicated_life_cycle_matc
     return success;
 }
 
-// @address 0x3dedd0 ?set@?$c_generic_network_session_parameter@Us_replicated_life_cycle_matchmaking_progress@@@@QAA_NPBUs_replicated_life_cycle_matchmaking_progress@@@Z
+// @address 0x3f7b28 ?set@?$c_generic_network_session_parameter@Us_replicated_life_cycle_matchmaking_progress@@@@QAA_NPBUs_replicated_life_cycle_matchmaking_progress@@@Z
 template<> bool c_generic_network_session_parameter<s_replicated_life_cycle_matchmaking_progress>::set(const
     s_replicated_life_cycle_matchmaking_progress *settings)
 {
@@ -776,7 +776,7 @@ template<> bool c_generic_network_session_parameter<s_replicated_life_cycle_matc
     return success;
 }
 
-// @address 0x3ebd18 ?disband_group_session@c_life_cycle_state_handler@@IAAXXZ
+// @address 0x3f6920 ?disband_group_session@c_life_cycle_state_handler@@IAAXXZ
 void c_life_cycle_state_handler::disband_group_session()
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -789,7 +789,7 @@ void c_life_cycle_state_handler::disband_group_session()
 
 
 
-// @address 0x3de7c0 life_cycle_precache_mainmenu_after_game
+// @address 0x3f7518 life_cycle_precache_mainmenu_after_game
 extern "C" void life_cycle_precache_mainmenu_after_game(void)
 {
     bool active = false;
@@ -840,7 +840,7 @@ static __forceinline bool life_cycle_manager_session_is_squad(long type)
     return result;
 }
 
-// @rdata 0x820266f4..0x820266fc
+// @rdata 0x82026950..0x82026958
 extern "C" {
 const long life_cycle_manager_skill_bounds[2] = { 1, 50 };
 }
@@ -914,7 +914,7 @@ static __forceinline bool life_cycle_manager_single_unranked_party(
 
 static __forceinline bool life_cycle_manager_not(const bool &value) { return !value; }
 
-// @address 0x3de8a0 ?pick_teams_for_group_internal@c_life_cycle_state_handler@@AAA_N_NK@Z
+// @address 0x3f75f8 ?pick_teams_for_group_internal@c_life_cycle_state_handler@@AAA_N_NK@Z
 bool c_life_cycle_state_handler::pick_teams_for_group_internal(bool update, unsigned long excluded_parties)
 {
     bool result = false;
@@ -992,7 +992,7 @@ static __forceinline void life_cycle_manager_join_local_squad()
     g_network_join_data.queued_group_join.session_class = _network_session_class_xbox_live;
 }
 
-// @address 0x3dd7a0 ?setup_initial_participants@c_life_cycle_state_handler@@IAA_NPAVc_network_session@@@Z
+// @address 0x3f64a8 ?setup_initial_participants@c_life_cycle_state_handler@@IAA_NPAVc_network_session@@@Z
 bool c_life_cycle_state_handler::setup_initial_participants(c_network_session *session)
 {
     bool result = false;
@@ -1057,7 +1057,7 @@ bool c_life_cycle_state_handler::setup_initial_participants(c_network_session *s
     return result;
 }
 
-// @address 0x93a80 ?update_handle_session_states@c_life_cycle_state_manager@@AAAXXZ
+// @address 0xa3820 ?update_handle_session_states@c_life_cycle_state_manager@@AAAXXZ
 void c_life_cycle_state_manager::update_handle_session_states()
 {
     c_network_session *group = get_group_session();
@@ -1124,7 +1124,7 @@ void c_life_cycle_state_manager::update_handle_session_states()
     }
 }
 
-// @address 0x3de3f0 ?update_matchmaking_search_criteria@c_life_cycle_state_handler@@IAAX_N@Z
+// @address 0x3f7148 ?update_matchmaking_search_criteria@c_life_cycle_state_handler@@IAAX_N@Z
 void c_life_cycle_state_handler::update_matchmaking_search_criteria(bool use_group)
 {
     const c_hopper_configuration *hopper = multiplayer_game_hoppers_get_current_hopper_configuration();
@@ -1176,7 +1176,7 @@ static __forceinline void life_cycle_manager_set_ready_hopper_identifier(unsigne
     g_network_session_interface_globals.peer.hopper_error = error;
 }
 
-// @address 0x3de560 ?matchmaking_update_required_files_for_hopper@c_life_cycle_state_handler@@IAAXXZ
+// @address 0x3f72b8 ?matchmaking_update_required_files_for_hopper@c_life_cycle_state_handler@@IAAXXZ
 void c_life_cycle_state_handler::matchmaking_update_required_files_for_hopper()
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -1191,7 +1191,7 @@ void c_life_cycle_state_handler::matchmaking_update_required_files_for_hopper()
     e_session_game_start_error error = multiplayer_game_hopper_compute_start_error(true, hopper_identifier != 0xffff);
     life_cycle_manager_set_ready_hopper_identifier(hopper_identifier, error);
 }
-// @address 0x93780 life_cycle_manager_handle_game_end_errors
+// @address 0xa3520 life_cycle_manager_handle_game_end_errors
 extern "C" void life_cycle_manager_handle_game_end_errors(c_life_cycle_state_manager *manager)
 {
     c_network_session *squad = manager->get_active_squad_session();
@@ -1246,4 +1246,4 @@ extern "C" void life_cycle_manager_handle_game_end_errors(c_life_cycle_state_man
         g_gui_error_manager.post_error_with_custom_message(0x2007d, 0, 0, k_any_controller, false, false);
 }
 
-// @address 0x266c0 k_matchmaking_start_entry_data
+// @address 0x2691c k_matchmaking_start_entry_data

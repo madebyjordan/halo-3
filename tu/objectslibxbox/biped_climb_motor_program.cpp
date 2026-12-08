@@ -39,8 +39,8 @@
 #include "units/unit_definitions.h"
 #include "units/biped_definitions.h"
 #include "tag_files/string_ids.h"
-// @address 0x38c100 ?biped_climb_default_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z
-// @address 0x38c5d0 ?biped_climb_get_state_animation_from_physics@@YAXJW4e_animation_state@s_character_physics_update_output_datum@@_NPAJPA_N@Z
+// @address 0x3a2020 ?biped_climb_default_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z
+// @address 0x3a24f0 ?biped_climb_get_state_animation_from_physics@@YAXJW4e_animation_state@s_character_physics_update_output_datum@@_NPAJPA_N@Z
 
 // The climb program's state in the biped's motor program block (unit.motor_program). biped_climb_update hands
 // facing_direction, movement_vector and snap_facing to biped_update_desired_facing.
@@ -63,7 +63,7 @@ static __forceinline biped_climb_motor_state *biped_climb_motor_state_get(biped_
     return (biped_climb_motor_state *)((char *)biped + biped->unit.motor_offset);
 }
 
-// @address 0x38c100 ?biped_climb_default_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z
+// @address 0x3a2020 ?biped_climb_default_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z
 bool biped_climb_default_event(long object_index, c_motor_task *motor_task, e_motor_event motor_event)
 {
     bool result = false;
@@ -73,7 +73,7 @@ bool biped_climb_default_event(long object_index, c_motor_task *motor_task, e_mo
     return result;
 }
 
-// @address 0x38c5d0 ?biped_climb_get_state_animation_from_physics@@YAXJW4e_animation_state@s_character_physics_update_output_datum@@_NPAJPA_N@Z
+// @address 0x3a24f0 ?biped_climb_get_state_animation_from_physics@@YAXJW4e_animation_state@s_character_physics_update_output_datum@@_NPAJPA_N@Z
 void biped_climb_get_state_animation_from_physics(long object_index,
     s_character_physics_update_output_datum::e_animation_state animation_state, bool moving, long *definition_index, bool *moved)
 {
@@ -103,7 +103,7 @@ void biped_climb_get_state_animation_from_physics(long object_index,
     }
 }
 
-// @address 0x38c148 ?biped_climb_activate@@YA_NJ@Z
+// @address 0x3a2068 ?biped_climb_activate@@YA_NJ@Z
 bool biped_climb_activate(long unit_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(unit_index, _object_mask_biped);
@@ -150,7 +150,7 @@ static __forceinline float biped_climb_ground_plane_k(biped_datum *biped)
     return biped->biped.physics.get_mode_ground()->get_ground_plane()->k;
 }
 
-// @address 0x38c1f8 ?biped_climb_update_turning@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a2118 ?biped_climb_update_turning@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_climb_update_turning(long object_index, s_animation_control_data *animation_control_data)
 {
     int _salloc_pad0 = 0; int _salloc_pad1 = 0; int _salloc_pad2 = 0;
@@ -224,7 +224,7 @@ static __forceinline long biped_climb_game_seconds_to_ticks_round(float seconds)
     return (long)((float)tls_game_time_globals()->ticks_per_second * seconds + 0.5f);
 }
 
-// @address 0x38c998 ?biped_climb_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x3a28b8 ?biped_climb_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 e_motor_program biped_climb_move(long object_index, c_motor_request *motor_request)
 {
     biped_datum *unit = biped_climb_biped_get(object_index);
@@ -247,7 +247,7 @@ e_motor_program biped_climb_move(long object_index, c_motor_request *motor_reque
     return result;
 }
 
-// @address 0x38c6f8 ?biped_climb_update@@YA_NJ@Z
+// @address 0x3a2618 ?biped_climb_update@@YA_NJ@Z
 bool biped_climb_update(long object_index)
 {
     s_animation_control_data control;
@@ -257,7 +257,7 @@ bool biped_climb_update(long object_index)
     c_animation_manager *animation = (c_animation_manager *)((char *)unit + unit->object.animation.offset);
     biped_climb_motor_state *state = biped_climb_motor_state_get(unit);
     bool result = false;
-    // match: 0x38c6f8: zero-bit rotate preserves 32-bit GPR value
+    // match: 0x3a2618: zero-bit rotate preserves 32-bit GPR value
     const long &no_task = _rotl(0, 0);
     if (unit->object.havok_component_index != -1)
     {
@@ -327,7 +327,7 @@ static __forceinline real_vector3d *biped_climb_finish_cross_product3d(const rea
     return result;
 }
 
-// @address 0x38ca78 biped_climb_submit
+// @address 0x3a2998 biped_climb_submit
 extern "C" e_motor_result biped_climb_submit(long object_index, const c_motor_request *request)
 {
     real_vector3d original_forward;

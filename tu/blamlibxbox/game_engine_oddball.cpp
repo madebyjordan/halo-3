@@ -56,15 +56,15 @@
 #include "game/game_engine_slayer_events.h"
 #include "game/player_in_game_iterator.h"
 
-// @address 0x8c43c4 ?g_oddball_variant@@3PAVc_game_engine_oddball_variant@@A
+// @address 0x8e6420 ?g_oddball_variant@@3PAVc_game_engine_oddball_variant@@A
 #if !defined(_XBOX) || defined(__clang__)
 // The shared .bss pool that holds the game-engine variant pointers cannot take a native definition on the
 // Xbox link (wpl: shared BSS range), so this unit owns the one external definition for the port.
 c_game_engine_oddball_variant *g_oddball_variant;
 #endif
-// @address 0x2e8478 ?assemble_spawn_influencers_for_player@c_oddball_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
-// @address 0x2e7a48 ?emit_game_start_event@c_oddball_engine@@UBAXJ@Z
-// @address 0x2e8260 ?player_killed_player@c_oddball_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x2fddc8 ?assemble_spawn_influencers_for_player@c_oddball_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
+// @address 0x2fd398 ?emit_game_start_event@c_oddball_engine@@UBAXJ@Z
+// @address 0x2fdbb0 ?player_killed_player@c_oddball_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 
 class c_oddball_object_iterator : public c_object_iterator_base {
 public:
@@ -75,23 +75,23 @@ public:
     bool next() { return object_iterator_next_with_match_flags_internal(); }
 };
 
-// @address 0x41ba8 ??_7c_oddball_engine@@6B@
-// @address 0x79d428 ?internal_oddball_engine@@3Vc_oddball_engine@@A
+// @address 0x421e0 ??_7c_oddball_engine@@6B@
+// @address 0x7bd474 ?internal_oddball_engine@@3Vc_oddball_engine@@A
 c_oddball_engine internal_oddball_engine;
 
-// @address 0x45fc28 ?get_type@c_oddball_engine@@UBAJXZ
+// @address 0x55abc8 ?get_type@c_oddball_engine@@UBAJXZ
 long c_oddball_engine::get_type() const
 {
     return _game_engine_type_oddball;
 }
 
-// @address 0x45fc28 ?get_simulation_entity_type@c_oddball_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x55abc8 ?get_simulation_entity_type@c_oddball_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_oddball_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_oddball_engine_globals;
 }
 
-// @address 0x42d298 ?leader_event_lead_enabled@c_oddball_engine@@UBA_NXZ
+// @address 0x1c3400 ?leader_event_lead_enabled@c_oddball_engine@@UBA_NXZ
 bool c_oddball_engine::leader_event_lead_enabled() const
 {
     return false;
@@ -104,13 +104,13 @@ static __forceinline bool player_has_ball(long player_index)
 }
 }
 
-// @address 0x2e1120 ?get_score_string@c_oddball_engine@@UBAXJPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x2fd2d0 ?get_score_string@c_oddball_engine@@UBAXJPAV?$c_static_wchar_string@$0BAA@@@@Z
 void c_oddball_engine::get_score_string(long score, c_static_wchar_string<256> *score_string) const
 {
     score_string->print(L"%d", score);
 }
 
-// @address 0x2e7998 ?initialize_for_new_map@c_oddball_engine@@UBA_NXZ
+// @address 0x2fd2e8 ?initialize_for_new_map@c_oddball_engine@@UBA_NXZ
 bool c_oddball_engine::initialize_for_new_map() const
 {
     game_options *options = &((game_globals_storage *)tls_game_globals())->options;
@@ -121,7 +121,7 @@ bool c_oddball_engine::initialize_for_new_map() const
     return 1;
 }
 
-// @address 0x2e8090 ?get_hud_interface_state@c_oddball_engine@@UBAXJPAUgame_engine_interface_state@@@Z
+// @address 0x2fd9e0 ?get_hud_interface_state@c_oddball_engine@@UBAXJPAUgame_engine_interface_state@@@Z
 void c_oddball_engine::get_hud_interface_state(long player_index, game_engine_interface_state *state) const
 {
     c_player_in_game_iterator iterator;
@@ -150,7 +150,7 @@ void c_oddball_engine::get_hud_interface_state(long player_index, game_engine_in
     }
 }
 
-// @address 0x2e8178 ?apply_game_engine_traits_for_player@c_oddball_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x2fdac8 ?apply_game_engine_traits_for_player@c_oddball_engine@@UBAXJPAVc_player_traits@@@Z
 void c_oddball_engine::apply_game_engine_traits_for_player(long player_index, c_player_traits *player_traits) const
 {
     if (game_engine_get_carried_multiplayer_weapon_index(player_index, 2) != -1)
@@ -162,7 +162,7 @@ void c_oddball_engine::dispose_from_old_map() const
     g_oddball_variant = 0;
 }
 
-// @address 0x2e7a38 ?prepare_for_new_state@c_oddball_engine@@UBAXJ@Z
+// @address 0x2fd388 ?prepare_for_new_state@c_oddball_engine@@UBAXJ@Z
 void c_oddball_engine::prepare_for_new_state(long incoming_state) const
 {
     if ((incoming_state != 1)) return;
@@ -185,7 +185,7 @@ bool c_oddball_engine::should_auto_pickup_weapon(long player_index, long weapon_
 }
 
 // unnamed vtable slot (allow_weapon_pickup on c_oddball_engine): calls the base engine's method when the weapon has no multiplayer identifier
-// @address 0x2e7b40 ?allow_weapon_pickup@c_oddball_engine@@UBA_NJJ@Z
+// @address 0x2fd490 ?allow_weapon_pickup@c_oddball_engine@@UBA_NJJ@Z
 bool c_oddball_engine::allow_weapon_pickup(long player_index, long object_index) const
 {
     bool result = true;
@@ -253,7 +253,7 @@ void c_oddball_engine::emit_game_start_event(long player_index) const
         game_engine_send_event(&e);
     }
 }
-// @address 0x2e7cb8 ?multiplayer_weapon_picked_up@c_oddball_engine@@UBAXJJ@Z
+// @address 0x2fd608 ?multiplayer_weapon_picked_up@c_oddball_engine@@UBAXJJ@Z
 void c_oddball_engine::multiplayer_weapon_picked_up(long picked_weapon_index, long picker_player_index) const
 {
     int ball_slot;
@@ -287,7 +287,7 @@ void c_oddball_engine::multiplayer_weapon_picked_up(long picked_weapon_index, lo
     game_engine_send_event(&e);
     return;
 }
-// @address 0x2e7de0 ?multiplayer_weapon_dropped@c_oddball_engine@@UBAXJJ@Z
+// @address 0x2fd730 ?multiplayer_weapon_dropped@c_oddball_engine@@UBAXJJ@Z
 void c_oddball_engine::multiplayer_weapon_dropped(long dropped_weapon_index, long unit_index) const
 {
     int ball_slot;
@@ -331,7 +331,7 @@ static __forceinline item_datum *oddball_nav_object_get(long index)
 {
     return OBJECT_GET(index, item_datum, _object_mask_all);
 }
-// @address 0x2e7ee8 ?submit_nav_points@c_oddball_engine@@UBAXJJ@Z
+// @address 0x2fd838 ?submit_nav_points@c_oddball_engine@@UBAXJJ@Z
 void c_oddball_engine::submit_nav_points(long user_index, long player_index) const
 {
     for (long ball_index = 0; ball_index < 5; ++ball_index) {
@@ -521,7 +521,7 @@ bool c_oddball_engine::apply_simulation_update(unsigned long update_mask, long s
     return success;
 }
 
-// @address 0x2e8b40 ?oddball_ball_is_away_from_spawn_position@@YA_NJ@Z
+// @address 0x2fe490 ?oddball_ball_is_away_from_spawn_position@@YA_NJ@Z
 bool oddball_ball_is_away_from_spawn_position(long ball_index)
 {
     const s_multiplayer_weapon_tracker *entry = game_engine_multiplayer_weapon_get((short)ball_index);
@@ -542,7 +542,7 @@ bool oddball_ball_is_away_from_spawn_position(long ball_index)
     return result;
 }
 
-// @address 0x2e90a0 ?oddball_reset_ball@@YA_NJ@Z
+// @address 0x2fe9f0 ?oddball_reset_ball@@YA_NJ@Z
 bool oddball_reset_ball(long ball_index)
 {
     const s_multiplayer_weapon_tracker *weapon = game_engine_multiplayer_weapon_get((short)ball_index);
@@ -594,7 +594,7 @@ void c_oddball_engine::player_killed_player(
     }
 }
 
-// @address 0x2e8a28 oddball_award_carry_points
+// @address 0x2fe378 oddball_award_carry_points
 extern "C" void oddball_award_carry_points(long player_index)
 {
     short points = g_oddball_variant->m_carrying_points;
@@ -718,7 +718,7 @@ static __forceinline float oddball_spawn_distance_squared(const real_point3d &a,
     float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
     return x * x + (z * z + y * y);
 }
-// @address 0x2e8c10 ?oddball_find_ball_spawn_position@@YA_NJPATreal_point3d@@PAJ1@Z
+// @address 0x2fe560 ?oddball_find_ball_spawn_position@@YA_NJPATreal_point3d@@PAJ1@Z
 bool oddball_find_ball_spawn_position(long ball_index, real_point3d *point, long *weapon_definition, long *object_index)
 {
     bool result = false;
@@ -773,7 +773,7 @@ bool oddball_find_ball_spawn_position(long ball_index, real_point3d *point, long
     return result;
 }
 
-// @address 0x2e8ef0 ?oddball_reset_all@@YAXXZ
+// @address 0x2fe840 ?oddball_reset_all@@YAXXZ
 void oddball_reset_all(void)
 {
     bool predicted = false;
@@ -799,7 +799,7 @@ static __forceinline bool oddball_game_is_predicted()
     return result;
 }
 
-// @address 0x2e81d0 ?update@c_oddball_engine@@UBAXXZ
+// @address 0x2fdb20 ?update@c_oddball_engine@@UBAXXZ
 void c_oddball_engine::update() const
 {
     if (!oddball_game_is_predicted()) {
@@ -821,7 +821,7 @@ static __forceinline long oddball_game_seconds_integer_to_ticks(long seconds)
 {
     return seconds * game_tick_rate();
 }
-// @address 0x2e9190 ?oddball_create_ball@@YAXJ@Z
+// @address 0x2feae0 ?oddball_create_ball@@YAXJ@Z
 void oddball_create_ball(long ball_index)
 {
     const s_multiplayer_weapon_tracker *weapon = game_engine_multiplayer_weapon_get((short)ball_index);

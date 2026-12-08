@@ -25,7 +25,7 @@
 #include "cache/cache_files_pending_load_types.h"
 
 
-// @address 0x19bb40 ?game_state_call_before_load_procs@@YAXXZ
+// @address 0x1abab0 ?game_state_call_before_load_procs@@YAXXZ
 void game_state_call_before_load_procs()
 {
     for (long region_index = 0; region_index < 5; region_index++) {
@@ -41,10 +41,10 @@ void game_state_call_before_load_procs()
 
 // The default handler game_state_procs_initialize installs as handlers[0]: its allocator hands out
 // memory stage 4, and set_mode builds its pool.
-// @address 0x75de54 ?g_game_state_proc_default_handler@@3Us_async_xoverlapped_memory@@A
+// @address 0x77de84 ?g_game_state_proc_default_handler@@3Us_async_xoverlapped_memory@@A
 s_async_xoverlapped_memory g_game_state_proc_default_handler = s_async_xoverlapped_memory((memory_stage)4);
 
-// @address 0x19c388 game_state_try_and_get_compressed_buffer
+// @address 0x1ac2f8 game_state_try_and_get_compressed_buffer
 extern "C" unsigned char game_state_try_and_get_compressed_buffer(s_game_state_compressed_buffer *buffer)
 {
     bool result = false;
@@ -63,7 +63,7 @@ extern "C" unsigned char game_state_try_and_get_compressed_buffer(s_game_state_c
     return result;
 }
 
-// @address 0x19c418 game_state_dispose_compressed_buffer
+// @address 0x1ac388 game_state_dispose_compressed_buffer
 extern "C" void game_state_dispose_compressed_buffer(s_game_state_compressed_buffer *buffer)
 {
     if (buffer->active != 0) {
@@ -76,7 +76,7 @@ extern "C" void game_state_dispose_compressed_buffer(s_game_state_compressed_buf
     }
 }
 
-// @address 0x19c7f0 ?dispose@c_game_state_compressor_listener@@UAAXPAX@Z
+// @address 0x1ac760 ?dispose@c_game_state_compressor_listener@@UAAXPAX@Z
 void c_game_state_compressor_listener::dispose(void *)
 {
     if (game_state_globals.compressed.active != 0) {
@@ -87,7 +87,7 @@ void c_game_state_compressor_listener::dispose(void *)
 // The image's three after-unlock procs in slot order (0x74b130..0x74b13c). March 2007's debug table
 // holds only the first two; the third slot is the shared empty body at 0x5bec98, a proc compiled
 // empty in release whose name did not survive.
-// @address 0x74b130 g_game_state_unlock_procs
+// @address 0x76b168 g_game_state_unlock_procs
 #if !defined(_XBOX) || defined(__clang__)
 static void game_state_unlock_proc_empty(long)
 {
@@ -102,9 +102,9 @@ void (*g_game_state_unlock_procs[3])(long) =
 };
 }
 #endif
-// @address 0x192420 ?unlock_resources_and_resume_render_thread@@YAXK@Z
+// @address 0x1a2178 ?unlock_resources_and_resume_render_thread@@YAXK@Z
 
-// @address 0x1d6890 game_state_unlock_and_resume_render_thread
+// @address 0x1e66e8 game_state_unlock_and_resume_render_thread
 extern "C" void game_state_unlock_and_resume_render_thread(long arg)
 {
     _InterlockedExchange(&g_game_state_lock.value, 0);
@@ -119,7 +119,7 @@ extern "C" void game_state_unlock_and_resume_render_thread(long arg)
 
 // The image's four before-save procs in slot order (0x74b120..0x74b130); March 2007's
 // game_state_procs.obj table holds the same four functions in the same order.
-// @address 0x74b120 g_game_state_lock_procs
+// @address 0x76b158 g_game_state_lock_procs
 extern "C" {
 void (*g_game_state_lock_procs[4])(long) =
 {
@@ -130,12 +130,12 @@ void (*g_game_state_lock_procs[4])(long) =
 };
 }
 
-// @address 0x1d67a0 game_state_lock_and_halt_render_thread
+// @address 0x1e65f8 game_state_lock_and_halt_render_thread
 extern "C" {
-// @address 0x85690 D3DDevice_IsFencePending
-// @address 0x1950c8 D3DDevice_BlockOnFence
-// @address 0x737664 g_game_state_render_fence
-// @address 0x96e760 g_game_state_procs
+// @address 0x95690 D3DDevice_IsFencePending
+// @address 0x1a4e20 D3DDevice_BlockOnFence
+// @address 0x757664 g_game_state_render_fence
+// @address 0x9907c0 g_game_state_procs
 }
 
 extern "C" void game_state_lock_and_halt_render_thread(int lock_mode)
@@ -163,7 +163,7 @@ extern "C" void game_state_lock_and_halt_render_thread(int lock_mode)
     }
 }
 
-// @address 0x1ebb68 game_state_procs_initialize
+// @address 0x1fc030 game_state_procs_initialize
 extern "C" void game_state_procs_initialize(void)
 {
     g_game_state_procs.handlers[0] = &g_game_state_proc_default_handler;
@@ -171,7 +171,7 @@ extern "C" void game_state_procs_initialize(void)
     g_game_state_procs.active[0] = 0;
 }
 
-// @address 0x1ebb90 game_state_procs_set_mode_handler
+// @address 0x1fc058 game_state_procs_set_mode_handler
 extern "C" void game_state_procs_set_mode_handler(e_map_memory_configuration configuration)
 {
     s_game_state_buffer_description descriptions[6];
@@ -197,7 +197,7 @@ extern "C" void game_state_procs_set_mode_handler(e_map_memory_configuration con
     g_game_state_procs.current->set_mode(configuration, descriptions);
 }
 
-// @address 0x1ebc40 game_state_procs_dispose_active_entries
+// @address 0x1fc108 game_state_procs_dispose_active_entries
 extern "C" void game_state_procs_dispose_active_entries(void)
 {
     for (long index = 0; index < 6; index++) {
@@ -207,7 +207,7 @@ extern "C" void game_state_procs_dispose_active_entries(void)
     }
 }
 
-// @address 0x1ebcb8 game_state_procs_reset_current_handler
+// @address 0x1fc180 game_state_procs_reset_current_handler
 extern "C" void game_state_procs_reset_current_handler(void)
 {
     game_state_procs_dispose_active_entries();
@@ -218,7 +218,7 @@ extern "C" void game_state_procs_reset_current_handler(void)
     }
 }
 
-// @address 0x1ebd10 game_state_procs_try_and_get_slot
+// @address 0x1fc1d8 game_state_procs_try_and_get_slot
 extern "C" void *game_state_procs_try_and_get_slot(long index, long allocation_parameter, long allocation_size, c_game_state_proc_listener *listener)
 {
     void *token = 0;
@@ -235,7 +235,7 @@ extern "C" void *game_state_procs_try_and_get_slot(long index, long allocation_p
     return token;
 }
 
-// @address 0x1ebda8 ?game_state_call_after_load_procs@@YAXJPAX@Z
+// @address 0x1fc270 ?game_state_call_after_load_procs@@YAXJPAX@Z
 void game_state_call_after_load_procs(long index, void *buffer)
 {
     g_game_state_procs.current->game_state_proc_handler_release(index, buffer);
@@ -244,11 +244,11 @@ void game_state_call_after_load_procs(long index, void *buffer)
 
 
 extern "C" {
-// @address 0x9dc200 g_cache_files_windows_pending_load
-// @address 0x75de68 g_cache_files_pending_load_listener
+// @address 0x9fe260 g_cache_files_windows_pending_load
+// @address 0x77de98 g_cache_files_pending_load_listener
 }
 
-// @address 0x1f4628 cache_files_windows_update_copy_buffer
+// @address 0x204b88 cache_files_windows_update_copy_buffer
 extern "C" void cache_files_windows_update_copy_buffer(long arg)
 {
     if (g_cache_files_windows_pending_load.copy_buffer_size != arg) {
@@ -261,13 +261,13 @@ extern "C" void cache_files_windows_update_copy_buffer(long arg)
     }
 }
 
-// @address 0x222d88 game_state_procs_set_autosave_listener
+// @address 0x233930 game_state_procs_set_autosave_listener
 extern "C" void game_state_procs_set_autosave_listener(void)
 {
     g_game_state_procs.entries[2].handler = &g_game_state_autosave_listener;
 }
 
-// @address 0x222da0 game_state_procs_reset_autosave_listener
+// @address 0x233948 game_state_procs_reset_autosave_listener
 extern "C" void game_state_procs_reset_autosave_listener(void)
 {
     g_game_state_procs.entries[2].handler = 0;
@@ -275,15 +275,15 @@ extern "C" void game_state_procs_reset_autosave_listener(void)
 
 
 extern "C" {
-// @address 0x58dec0 atexit
+// @address 0x5a4060 atexit
 }
 
 
 extern "C" {
-// @address 0x75de6c g_cache_files_windows_stream_state
+// @address 0x77de9c g_cache_files_windows_stream_state
 }
 
-// @address 0x707cc0 game_state_initialize_stream_state
+// @address 0x71de88 game_state_initialize_stream_state
 extern "C" void game_state_initialize_stream_state(void)
 {
     g_cache_files_windows_stream_state.bytes_done.value = 0;
@@ -296,7 +296,7 @@ extern "C" void game_state_initialize_stream_state(void)
     atexit(game_state_dispose_stream_state);
 }
 
-// @address 0x70b8c8 game_state_dispose_stream_state
+// @address 0x721a98 game_state_dispose_stream_state
 extern "C" void game_state_dispose_stream_state(void)
 {
 }

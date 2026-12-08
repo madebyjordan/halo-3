@@ -1,4 +1,4 @@
-// @address 0x761454 ?g_observer_default_field_of_view@@3MA
+// @address 0x781494 ?g_observer_default_field_of_view@@3MA
 #include "camera/observer.h"
 // interfacelibxbox/c_gui_model_widget.obj: from the records 0x4e7e60 0x4e7ef8 0x4e7f98 0x4e80b8 0x4e8138 0x4e8140 0x4e82b0 0x4e83d8
 // @compiler xdk6021
@@ -18,11 +18,11 @@
 #include "shell/shell.h"
 #include "game/player_types.h"
 #include "game/game_types.h"
-// @address 0x4e7e60 ?initialize@c_gui_model_widget@@UAAXPBUs_model_widget_block@@@Z
-// @address 0x4e8138 ?get_core_definition@c_gui_model_widget@@UAAPAUs_runtime_core_widget_definition@@XZ
-// @address 0x4e8140 ?add_definition_fields@c_gui_model_widget@@QAAXPBUs_model_widget_definition@@_N@Z
-// @address 0x4e83d8 ?assemble_render_data@c_gui_model_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x501ae0 ?initialize@c_gui_model_widget@@UAAXPBUs_model_widget_block@@@Z
+// @address 0x501db8 ?get_core_definition@c_gui_model_widget@@UAAPAUs_runtime_core_widget_definition@@XZ
+// @address 0x501dc0 ?add_definition_fields@c_gui_model_widget@@QAAXPBUs_model_widget_definition@@_N@Z
+// @address 0x502058 ?assemble_render_data@c_gui_model_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
 #include "math/real_math.h"
 #include "objects/object_header.h"
 #include "objects/objects.h"
@@ -113,7 +113,7 @@ void c_gui_model_widget::add_definition_fields(const s_model_widget_definition *
 float user_interface_pass_console_frames();
 #endif
 
-// @address 0x4e82b0 ?handle_camera_input@c_gui_model_widget@@QAA_NMM@Z
+// @address 0x501f30 ?handle_camera_input@c_gui_model_widget@@QAA_NMM@Z
 bool c_gui_model_widget::handle_camera_input(float angle_delta, float position_factor)
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -132,7 +132,7 @@ bool c_gui_model_widget::handle_camera_input(float angle_delta, float position_f
     float position = m_zoom + displacement;
     float angle = m_yaw + angle_delta;
     m_yaw = angle;
-    // match: 0x4e82b0: value range assumption guides branch lowering
+    // match: 0x501f30: value range assumption guides branch lowering
     __assume(m_yaw == angle);
     m_zoom = position;
     while (m_yaw > 360.0f)
@@ -171,7 +171,7 @@ bool c_gui_model_widget::handle_camera_input(float angle_delta, float position_f
     return true;
 }
 
-// @address 0x4e7ef8 ?post_initialize@c_gui_model_widget@@UAAXXZ
+// @address 0x501b78 ?post_initialize@c_gui_model_widget@@UAAXXZ
 void c_gui_model_widget::post_initialize()
 {
     float position = 0.0f;
@@ -192,7 +192,7 @@ void c_gui_model_widget::post_initialize()
 extern "C" {
 }
 
-// @address 0x4e7f98 ?reset_player_appearance@c_gui_model_widget@@QAAXXZ
+// @address 0x501c18 ?reset_player_appearance@c_gui_model_widget@@QAAXXZ
 void c_gui_model_widget::reset_player_appearance()
 {
     c_gui_screen_widget *screen = get_parent_screen();
@@ -230,7 +230,7 @@ void c_gui_model_widget::reset_player_appearance()
 extern "C" {
 }
 
-// @address 0x4e80b8 ?set_player_appearance@c_gui_model_widget@@QAAXPBUs_player_appearance@@J@Z
+// @address 0x501d38 ?set_player_appearance@c_gui_model_widget@@QAAXPBUs_player_appearance@@J@Z
 void c_gui_model_widget::set_player_appearance(const s_player_appearance *appearance, long appearance_index)
 {
     if (memcmp(&m_player_appearance, appearance, sizeof(s_player_appearance)) != 0 || m_appearance_index != appearance_index)
@@ -242,7 +242,7 @@ void c_gui_model_widget::set_player_appearance(const s_player_appearance *appear
 }
 
 
-// @address 0x74b910 g_havok_monitor_globals
+// @address 0x76b940 g_havok_monitor_globals
 
 
 
@@ -264,15 +264,15 @@ static __forceinline void c_gui_model_widget_set_biped_change_colors(long object
         object_set_base_change_color_by_index(object_index, 2, &colors[2]);
 }
 
-// @rdata 0x82024fd4
+// @rdata 0x82025034
 static const float k_model_degrees_to_radians = 0.017453292f;
-// @rdata 0x820334a8
+// @rdata 0x82033aa4
 static const float k_model_minimum_camera_distance = 0.01f;
-// @rdata 0x8203867c
+// @rdata 0x82038c74
 static const float k_model_radians_to_degrees = 57.29578f;
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_model_unit_range = 1.0f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_model_distance_epsilon = 0.0001f;
 
 void c_gui_model_widget::assemble_render_data(s_gui_widget_render_data *render_data, const rectangle2d *window_bounds,

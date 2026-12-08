@@ -1,260 +1,260 @@
 // networkinglibxbox/network_session_parameters.obj: from the records 0x3f66f8 0x3f6840 0x3f6968 0x3f78c0 0x3f7940 0x3f79c8 0x3f7a68 0x3f7ae0 0x3f7df0 0x3f8048 0x3f8a50 0x3f8ac0 0x3f8b20 0x3f8c08 0x3f8d68 0x3f8e70 0x3f8f78 0x3f9080 0x3f9098 0x3f90c0 0x3f9178 0x3f91b8 0x3f91d8 0x3f9200 0x3f9230 0x3f9258 0x3f92a0 0x3f92b0 0x3f92c8 0x3f92f8 0x3f9310 0x3f9318 0x3f93d0 0x3f9518 0x3f9688 0x3f97e0 0x3f97f8 0x3f9808 0x3f9830 0x3f9850 0x3f98d8 0x3f9ab0 0x3f9b30 0x3f9d88 0x3f9dc8 0x3f9de0 0x3f9e80 0x3f9f38 0x3fa010 0x3fa1b8 0x3fa350 0x3fa368 0x3fa380 0x3fa3b0 0x3fa3e0 0x3fa480 0x3fa688 0x3fa728 0x3fa9b0 0x3faa08 0x3faa20 0x3faa78 0x3faae0 0x3fab38 0x3fab50 0x3fab68 0x3fab98 0x3fabb8 0x3fabc8 0x3fac88 0x3facd0 0x3face0 0x3facf8 0x3fad28 0x3fad40 0x3fad48 0x3fae00 0x3fae48 0x3fae58 0x3fae70 0x3faea0 0x3faeb8 0x3faec0 0x3faf78 0x3fafc0 0x3fafd0 0x3fafe8 0x3fb018 0x3fb030 0x3fb038 0x3fb058 0x3fb078 0x3fb098 0x3fb170 0x3fb320 0x3fb4b8 0x3fb4d0 0x3fb4e8 0x3fb518 0x3fb548 0x3fb5e8 0x3fb7f0 0x3fb890 0x3fb898 0x3fbb20 0x3fbb78 0x3fbb90 0x3fbbe8 0x3fbc50 0x3fbca8 0x3fbcc0 0x3fbcd8 0x3fbd08 0x3fbd28 0x3fbd38 0x3fbdf8 0x3fbe90 0x3fbed8 0x3fbee8 0x3fbf00 0x3fbf30 0x3fbf48 0x3fbf50 0x3fc008 0x3fc020 0x3fc038 0x3fc050 0x3fc060 0x3fc080 0x3fc0a8 0x3fc0c0 0x3fc0e8 0x3fc118 0x3fc140 0x3fc200 0x3fc248 0x3fc258 0x3fc270 0x3fc2a0 0x3fc2b8 0x3fc2c0 0x3fc378 0x3fc388 0x3fc398 0x3fc3a8 0x3fc3c0 0x3fc3d0 0x3fc478 0x3fc520 0x3fc530 0x3fc540 0x3fc550 0x3fc558 0x3fc568 0x3fc578 0x3fc588 0x3fc598 0x3fc5a0 0x3fc5b8 0x3fc5c8 0x3fc670 0x3fc680 0x3fc690 0x3fc6a0 0x3fc6b0 0x3fc6c8 0x3fc770 0x3fc7b8 0x3fc7c8 0x3fc7e0 0x3fc7e8 0x3fc818 0x3fc830 0x3fc8e8 0x3fc930 0x3fc940 0x3fc958 0x3fc960 0x3fc990 0x3fc9a8 0x3fca60 0x3fcaa0 0x3fcac0 0x3fcae8 0x3fcb18 0x3fcb40 0x3fcc08 0x3fcc48 0x3fcc68 0x3fcc90 0x3fcc98 0x3fccc8 0x3fccf0 0x3fcdb8 0x3fcdd0 0x3fcdf0 0x3fce08 0x3fceb8 0x3fced0 0x3fcf80 0x3fcfc8 0x3fcfd8 0x3fcff0 0x3fd020 0x3fd038 0x3fd0f0 0x3fd158 0x3fd230 0x42b830 0x42d280 0x42e770
-// @address 0x468f0 ??_7c_network_session_parameter_language@@6B@
-// @address 0x468f0 ??_7c_network_session_parameter_host_frame_quality@@6B@
-// @address 0x4132f8 ?decode_change_request@c_network_session_parameter_game_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_game_variant@@@Z
-// @address 0x413130 ?decode_change_request@c_network_session_parameter_map_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_map_variant@@@Z
-// @address 0x413120 ?encode_change_request@c_network_session_parameter_map_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_map_variant@@@Z
-// @address 0x4132a8 ?encode_update@c_network_session_parameter_game_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_game_variant@@@Z
-// @address 0x412ff0 ?encode_update@c_network_session_parameter_map_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_map_variant@@@Z
-// @address 0x3fc540 ?get_change_request_payload@?$c_generic_network_session_parameter_data@J@@EBAXJPAX@Z
-// @address 0x3fc540 ?get_change_request_payload@?$c_generic_network_session_parameter_data@K@@EBAXJPAX@Z
-// @address 0x3fc990 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EBAXJPAX@Z
-// @address 0x3fc038 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EBAXJPAX@Z
-// @address 0x3fb078 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EBAXJPAX@Z
-// @address 0x3fd020 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EBAXJPAX@Z
-// @address 0x3fc2a0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EBAXJPAX@Z
-// @address 0x3fb078 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EBAXJPAX@Z
-// @address 0x3fc038 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EBAXJPAX@Z
-// @address 0x3fc818 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EBAXJPAX@Z
-// @address 0x3fcdf0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EBAXJPAX@Z
-// @address 0x3fc540 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EBAXJPAX@Z
-// @address 0x3fc118 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EBAXJPAX@Z
-// @address 0x3fc6a0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EBAXJPAX@Z
-// @address 0x3fc540 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EBAXJPAX@Z
-// @address 0x3fc540 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EBAXJPAX@Z
-// @address 0x3fc540 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EBAXJPAX@Z
-// @address 0x3fc540 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EBAXJPAX@Z
-// @address 0x3fc540 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EBAXJPAX@Z
-// @address 0x3fc6a0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@_N@@EBAXJPAX@Z
-// @address 0x3fc598 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@F@@EBAJXZ
-// @address 0x3fc550 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@J@@EBAJXZ
-// @address 0x3fc550 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@K@@EBAJXZ
-// @address 0x3fc958 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EBAJXZ
-// @address 0x42e650 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EBAJXZ
-// @address 0x3faeb8 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EBAJXZ
-// @address 0x42e628 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EBAJXZ
-// @address 0x1c1250 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EBAJXZ
-// @address 0x3fc2b8 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EBAJXZ
-// @address 0x42e628 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EBAJXZ
-// @address 0x3fb030 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EBAJXZ
-// @address 0x42e650 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EBAJXZ
-// @address 0x3fc7e0 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EBAJXZ
-// @address 0x42e628 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@EBAJXZ
-// @address 0x42e650 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EBAJXZ
-// @address 0x3fc598 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EBAJXZ
-// @address 0x3fc550 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EBAJXZ
-// @address 0x42e748 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EBAJXZ
-// @address 0x42d380 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EBAJXZ
-// @address 0x42d280 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EBAJXZ
-// @address 0x3fcc90 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EBAJXZ
-// @address 0x3fc550 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EBAJXZ
-// @address 0x3fc550 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EBAJXZ
-// @address 0x3fc550 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EBAJXZ
-// @address 0x3fc550 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EBAJXZ
-// @address 0x3fc550 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EBAJXZ
-// @address 0x42e650 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@_K@@EBAJXZ
-// @address 0x42d380 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@_N@@EBAJXZ
-// @address 0x3fc530 ?get_update_payload@?$c_generic_network_session_parameter_data@J@@EBAXJPAX@Z
-// @address 0x3fc530 ?get_update_payload@?$c_generic_network_session_parameter_data@K@@EBAXJPAX@Z
-// @address 0x3fc940 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EBAXJPAX@Z
-// @address 0x3fc020 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EBAXJPAX@Z
-// @address 0x3fcfd8 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EBAXJPAX@Z
-// @address 0x3fc258 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EBAXJPAX@Z
-// @address 0x3fb058 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EBAXJPAX@Z
-// @address 0x3fc020 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EBAXJPAX@Z
-// @address 0x3fc7c8 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EBAXJPAX@Z
-// @address 0x3fb058 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@EBAXJPAX@Z
-// @address 0x3fcdb8 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EBAXJPAX@Z
-// @address 0x3fc530 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EBAXJPAX@Z
-// @address 0x3fc0c0 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EBAXJPAX@Z
-// @address 0x3fc690 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EBAXJPAX@Z
-// @address 0x3fc530 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EBAXJPAX@Z
-// @address 0x3fc530 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EBAXJPAX@Z
-// @address 0x3fc530 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EBAXJPAX@Z
-// @address 0x3fc530 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EBAXJPAX@Z
-// @address 0x3fc530 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EBAXJPAX@Z
-// @address 0x3fc690 ?get_update_payload@?$c_generic_network_session_parameter_data@_N@@EBAXJPAX@Z
-// @address 0x3fc550 ?get_update_payload_size@?$c_generic_network_session_parameter_data@J@@EBAJXZ
-// @address 0x3fc550 ?get_update_payload_size@?$c_generic_network_session_parameter_data@K@@EBAJXZ
-// @address 0x3fc958 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EBAJXZ
-// @address 0x42e650 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EBAJXZ
-// @address 0x3fad40 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EBAJXZ
-// @address 0x42e770 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EBAJXZ
-// @address 0x42e628 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EBAJXZ
-// @address 0x3f9310 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EBAJXZ
-// @address 0x1c1250 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EBAJXZ
-// @address 0x3fc2b8 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EBAJXZ
-// @address 0x42e628 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EBAJXZ
-// @address 0x42e650 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EBAJXZ
-// @address 0x3fc7e0 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EBAJXZ
-// @address 0x42e628 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@EBAJXZ
-// @address 0x42e650 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EBAJXZ
-// @address 0x3fc598 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EBAJXZ
-// @address 0x3fc550 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EBAJXZ
-// @address 0x42e748 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EBAJXZ
-// @address 0x42d380 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EBAJXZ
-// @address 0x42d280 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EBAJXZ
-// @address 0x3fcc90 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EBAJXZ
-// @address 0x3fc550 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EBAJXZ
-// @address 0x3fc550 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EBAJXZ
-// @address 0x3fc550 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EBAJXZ
-// @address 0x3fc550 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EBAJXZ
-// @address 0x42e650 ?get_update_payload_size@?$c_generic_network_session_parameter_data@_K@@EBAJXZ
-// @address 0x42d380 ?get_update_payload_size@?$c_generic_network_session_parameter_data@_N@@EBAJXZ
-// @address 0x3fc5c8 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@F@@EAA_NPBX@Z
-// @address 0x3fc478 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@J@@EAA_NPBX@Z
-// @address 0x3fc478 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@K@@EAA_NPBX@Z
-// @address 0x3fc9a8 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EAA_NPBX@Z
-// @address 0x3fced0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EAA_NPBX@Z
-// @address 0x3fd038 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EAA_NPBX@Z
-// @address 0x3f90c0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EAA_NPBX@Z
-// @address 0x3fced0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EAA_NPBX@Z
-// @address 0x3fc830 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EAA_NPBX@Z
-// @address 0x3fced0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EAA_NPBX@Z
-// @address 0x3fce08 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EAA_NPBX@Z
-// @address 0x3fc478 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EAA_NPBX@Z
-// @address 0x3fc140 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EAA_NPBX@Z
-// @address 0x3fc6c8 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EAA_NPBX@Z
-// @address 0x3fc478 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EAA_NPBX@Z
-// @address 0x3fc478 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EAA_NPBX@Z
-// @address 0x3fc478 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EAA_NPBX@Z
-// @address 0x3fc478 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EAA_NPBX@Z
-// @address 0x3fc3d0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@_K@@EAA_NPBX@Z
-// @address 0x3fc6c8 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@_N@@EAA_NPBX@Z
-// @address 0x4117b8 ?handle_change_request_payload@c_network_session_parameter_countdown_timer@@EAA_NPBX@Z
-// @address 0x414e88 ?handle_change_request_payload@c_network_session_parameter_matchmaking_rematch_data@@EAA_NPBX@Z
-// @address 0x3ed808 ?handle_change_request_payload@c_network_session_parameter_session_mode@@EAA_NPBX@Z
-// @address 0x3fceb8 ?handle_update_payload@?$c_generic_network_session_parameter_data@J@@EAA_NPBX@Z
-// @address 0x3fceb8 ?handle_update_payload@?$c_generic_network_session_parameter_data@K@@EAA_NPBX@Z
-// @address 0x3fc960 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EAA_NPBX@Z
-// @address 0x3fcff0 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EAA_NPBX@Z
-// @address 0x3fc270 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EAA_NPBX@Z
-// @address 0x3f9098 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EAA_NPBX@Z
-// @address 0x3fc060 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EAA_NPBX@Z
-// @address 0x3fc7e8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EAA_NPBX@Z
-// @address 0x3fc060 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EAA_NPBX@Z
-// @address 0x3fcdd0 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EAA_NPBX@Z
-// @address 0x3fceb8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EAA_NPBX@Z
-// @address 0x3fc0e8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EAA_NPBX@Z
-// @address 0x3fceb8 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EAA_NPBX@Z
-// @address 0x3fceb8 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EAA_NPBX@Z
-// @address 0x3fceb8 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EAA_NPBX@Z
-// @address 0x3fceb8 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EAA_NPBX@Z
-// @address 0x3fc6b0 ?handle_update_payload@?$c_generic_network_session_parameter_data@_N@@EAA_NPBX@Z
-// @address 0x3ed798 ?handle_update_payload@c_network_session_parameter_session_mode@@EAA_NPBX@Z
-// @address 0x3fc558 ?notify_clear@?$c_generic_network_session_parameter_data@J@@MAAXXZ
-// @address 0x3fc558 ?notify_clear@?$c_generic_network_session_parameter_data@K@@MAAXXZ
-// @address 0x3fb038 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@MAAXXZ
-// @address 0x3fc008 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@MAAXXZ
-// @address 0x3fc558 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@MAAXXZ
-// @address 0x3fc558 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@MAAXXZ
-// @address 0x3fc558 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@MAAXXZ
-// @address 0x3fc558 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@MAAXXZ
-// @address 0x3fc670 ?notify_clear@?$c_generic_network_session_parameter_data@_N@@MAAXXZ
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@F@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@J@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@K@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@_K@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@_N@@MAAXJ@Z
-// @address 0x3f9080 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@MAAXXZ
-// @address 0x3fc248 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@MAAXXZ
-// @address 0x3fc050 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@MAAXXZ
-// @address 0x3fd0f0 ??0s_network_session_parameter_initial_participants@@QAA@XZ
-// @address 0x4135a0 ?decode_change_request@c_network_session_parameter_saved_film_game_options@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_saved_film_game_options@@@Z
-// @address 0x4132f8 ?decode_update@c_network_session_parameter_game_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_game_variant@@@Z
-// @address 0x4135a0 ?decode_update@c_network_session_parameter_saved_film_game_options@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_saved_film_game_options@@@Z
-// @address 0x4132a8 ?encode_change_request@c_network_session_parameter_game_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_game_variant@@@Z
-// @address 0x413550 ?encode_change_request@c_network_session_parameter_saved_film_game_options@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_saved_film_game_options@@@Z
-// @address 0x413550 ?encode_update@c_network_session_parameter_saved_film_game_options@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_saved_film_game_options@@@Z
-// @address 0x412dc0 ?handle_change_request_payload@c_network_session_parameter_ui_game_mode@@EAA_NPBX@Z
-// @address 0x3fc8e8 ?notify_clear@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@MAAXXZ
-// @address 0x3fcf80 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@MAAXXZ
-// @address 0x3fc200 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@MAAXXZ
-// @address 0x3fb038 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@MAAXXZ
-// @address 0x3fc008 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@MAAXXZ
-// @address 0x3fc770 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@MAAXXZ
-// @address 0x3fc568 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@MAAXXZ
-// @address 0x3fc558 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@MAAXXZ
-// @address 0x3fc080 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@MAAXXZ
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@MAAXJ@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@MAAXJ@Z
-// @address 0x3fc520 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@J@@MAAXXZ
-// @address 0x3fc520 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@K@@MAAXXZ
-// @address 0x3fc930 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@MAAXXZ
-// @address 0x3fcfc8 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@MAAXXZ
-// @address 0x3f9080 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@MAAXXZ
-// @address 0x3fc050 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@MAAXXZ
-// @address 0x3fc7b8 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@MAAXXZ
-// @address 0x3fc578 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@MAAXXZ
-// @address 0x3fc520 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@MAAXXZ
-// @address 0x3fc0a8 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@MAAXXZ
-// @address 0x3fc680 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@MAAXXZ
-// @address 0x3fc520 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@MAAXXZ
-// @address 0x3fc520 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@MAAXXZ
-// @address 0x3fc520 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@MAAXXZ
-// @address 0x3fc520 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@MAAXXZ
-// @address 0x3fc520 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@MAAXXZ
-// @address 0x046770 ??_7c_network_session_parameter_session_mode@@6B@
-// @address 0x046a70 ??_7c_network_session_parameter_session_size@@6B@
-// @address 0x0463c0 ??_7c_network_session_parameter_ui_game_mode@@6B@
-// @address 0x0462f8 ??_7c_network_session_parameter_game_start_status@@6B@
-// @address 0x046338 ??_7c_network_session_parameter_countdown_timer@@6B@
-// @address 0x046730 ??_7c_network_session_parameter_requested_remote_join_data@@6B@
-// @address 0x046730 ??_7c_network_session_parameter_remote_join_data@@6B@
-// @address 0x046588 ??_7c_network_session_parameter_matchmaking_hopper_list@@6B@
-// @address 0x0465c8 ??_7c_network_session_parameter_matchmaking_hopper@@6B@
-// @address 0x046608 ??_7c_network_session_parameter_matchmaking_rematch_data@@6B@
-// @address 0x046a70 ??_7c_network_session_parameter_matchmaking_hopper_statistics@@6B@
-// @address 0x0468f0 ??_7?$c_generic_network_session_parameter@W4e_campaign_difficulty_level@@@@6B@
-// @address 0x0467b0 ??_7?$c_generic_network_session_parameter@Us_network_session_privacy_mode@@@@6B@
-// @address 0x0467f0 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_map@@@@6B@
-// @address 0x046830 ??_7?$c_generic_network_session_parameter@_K@@6B@
-// @address 0x0468f0 ??_7?$c_generic_network_session_parameter@K@@6B@
-// @address 0x0468f0 ??_7?$c_generic_network_session_parameter@J@@6B@
-// @address 0x0468f0 ??_7?$c_generic_network_session_parameter@W4e_network_game_simulation_protocol@@@@6B@
-// @address 0x046870 ??_7?$c_generic_network_session_parameter@F@@6B@
-// @address 0x0468b0 ??_7?$c_generic_network_session_parameter@Us_network_ui_state@@@@6B@
-// @address 0x0468b0 ??_7?$c_generic_network_session_parameter@_N@@6B@
-// @address 0x0468f0 ??_7?$c_generic_network_session_parameter@W4e_network_game_start_mode@@@@6B@
-// @address 0x046930 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_saved_film@@@@6B@
-// @address 0x0468f0 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_voice_repeater@@@@6B@
-// @address 0x046970 ??_7?$c_generic_network_session_parameter@Us_game_hopper_picked_game_collection@@@@6B@
-// @address 0x0468f0 ??_7?$c_generic_network_session_parameter@W4e_matchmaking_search_preference@@@@6B@
-// @address 0x0469b0 ??_7?$c_generic_network_session_parameter@Us_replicated_life_cycle_matchmaking_progress@@@@6B@
-// @address 0x0469f0 ??_7?$c_generic_network_session_parameter@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@6B@
-// @address 0x046a30 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_synchronous_out_of_sync@@@@6B@
-// @address 0x0462f8 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_matchmaking_messaging@@@@6B@
-// @address 0x046a70 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_request_campaign_quit@@@@6B@
-// @address 0x046ab0 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_leader_properties@@@@6B@
-// @address 0x046380 ??_7c_network_session_parameter_initial_participants@@6B@
-// @address 0x0464a0 ??_7c_network_session_parameter_map_variant@@6B@
-// @address 0x046400 ??_7c_network_session_parameter_game_variant@@6B@
-// @address 0x046648 ??_7c_network_session_parameter_saved_film_game_options@@6B@
-// @address 0x8c4488 g_network_session_parameter_message_types
+// @address 0x47098 ??_7c_network_session_parameter_language@@6B@
+// @address 0x47098 ??_7c_network_session_parameter_host_frame_quality@@6B@
+// @address 0x429db0 ?decode_change_request@c_network_session_parameter_game_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_game_variant@@@Z
+// @address 0x429c38 ?decode_change_request@c_network_session_parameter_map_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_map_variant@@@Z
+// @address 0x429c28 ?encode_change_request@c_network_session_parameter_map_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_map_variant@@@Z
+// @address 0x429eb8 ?encode_update@c_network_session_parameter_game_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_game_variant@@@Z
+// @address 0x429af8 ?encode_update@c_network_session_parameter_map_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_map_variant@@@Z
+// @address 0x412048 ?get_change_request_payload@?$c_generic_network_session_parameter_data@J@@EBAXJPAX@Z
+// @address 0x412048 ?get_change_request_payload@?$c_generic_network_session_parameter_data@K@@EBAXJPAX@Z
+// @address 0x415670 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EBAXJPAX@Z
+// @address 0x415c98 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EBAXJPAX@Z
+// @address 0x414d40 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EBAXJPAX@Z
+// @address 0x415d50 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EBAXJPAX@Z
+// @address 0x415060 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EBAXJPAX@Z
+// @address 0x414d40 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EBAXJPAX@Z
+// @address 0x415c98 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EBAXJPAX@Z
+// @address 0x4154f8 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EBAXJPAX@Z
+// @address 0x415b90 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EBAXJPAX@Z
+// @address 0x412048 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EBAXJPAX@Z
+// @address 0x414ed0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EBAXJPAX@Z
+// @address 0x415378 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EBAXJPAX@Z
+// @address 0x412048 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EBAXJPAX@Z
+// @address 0x412048 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EBAXJPAX@Z
+// @address 0x412048 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EBAXJPAX@Z
+// @address 0x412048 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EBAXJPAX@Z
+// @address 0x412048 ?get_change_request_payload@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EBAXJPAX@Z
+// @address 0x415378 ?get_change_request_payload@?$c_generic_network_session_parameter_data@_N@@EBAXJPAX@Z
+// @address 0x415268 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@F@@EBAJXZ
+// @address 0x415240 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@J@@EBAJXZ
+// @address 0x415240 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@K@@EBAJXZ
+// @address 0x415638 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EBAJXZ
+// @address 0x415190 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EBAJXZ
+// @address 0x413b40 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EBAJXZ
+// @address 0x414d60 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EBAJXZ
+// @address 0x1d10e8 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EBAJXZ
+// @address 0x415078 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EBAJXZ
+// @address 0x414d60 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EBAJXZ
+// @address 0x413cb8 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EBAJXZ
+// @address 0x415190 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EBAJXZ
+// @address 0x4154c0 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EBAJXZ
+// @address 0x414d60 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@EBAJXZ
+// @address 0x415190 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EBAJXZ
+// @address 0x415268 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EBAJXZ
+// @address 0x415240 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EBAJXZ
+// @address 0x414ef8 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EBAJXZ
+// @address 0x55a910 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EBAJXZ
+// @address 0x415870 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EBAJXZ
+// @address 0x415a20 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EBAJXZ
+// @address 0x415240 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EBAJXZ
+// @address 0x415240 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EBAJXZ
+// @address 0x415240 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EBAJXZ
+// @address 0x415240 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EBAJXZ
+// @address 0x415240 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EBAJXZ
+// @address 0x415190 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@_K@@EBAJXZ
+// @address 0x55a910 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@_N@@EBAJXZ
+// @address 0x412020 ?get_update_payload@?$c_generic_network_session_parameter_data@J@@EBAXJPAX@Z
+// @address 0x412020 ?get_update_payload@?$c_generic_network_session_parameter_data@K@@EBAXJPAX@Z
+// @address 0x415620 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EBAXJPAX@Z
+// @address 0x415c80 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EBAXJPAX@Z
+// @address 0x415d08 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EBAXJPAX@Z
+// @address 0x415018 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EBAXJPAX@Z
+// @address 0x414d20 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EBAXJPAX@Z
+// @address 0x415c80 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EBAXJPAX@Z
+// @address 0x4154a8 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EBAXJPAX@Z
+// @address 0x414d20 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@EBAXJPAX@Z
+// @address 0x415b58 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EBAXJPAX@Z
+// @address 0x412020 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EBAXJPAX@Z
+// @address 0x414e78 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EBAXJPAX@Z
+// @address 0x415350 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EBAXJPAX@Z
+// @address 0x412020 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EBAXJPAX@Z
+// @address 0x412020 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EBAXJPAX@Z
+// @address 0x412020 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EBAXJPAX@Z
+// @address 0x412020 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EBAXJPAX@Z
+// @address 0x412020 ?get_update_payload@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EBAXJPAX@Z
+// @address 0x415350 ?get_update_payload@?$c_generic_network_session_parameter_data@_N@@EBAXJPAX@Z
+// @address 0x415240 ?get_update_payload_size@?$c_generic_network_session_parameter_data@J@@EBAJXZ
+// @address 0x415240 ?get_update_payload_size@?$c_generic_network_session_parameter_data@K@@EBAJXZ
+// @address 0x415638 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EBAJXZ
+// @address 0x415190 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EBAJXZ
+// @address 0x4139c8 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EBAJXZ
+// @address 0x411e90 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EBAJXZ
+// @address 0x414d60 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EBAJXZ
+// @address 0x411f50 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EBAJXZ
+// @address 0x1d10e8 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EBAJXZ
+// @address 0x415078 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EBAJXZ
+// @address 0x414d60 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EBAJXZ
+// @address 0x415190 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EBAJXZ
+// @address 0x4154c0 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EBAJXZ
+// @address 0x414d60 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@EBAJXZ
+// @address 0x415190 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EBAJXZ
+// @address 0x415268 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EBAJXZ
+// @address 0x415240 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EBAJXZ
+// @address 0x414ef8 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EBAJXZ
+// @address 0x55a910 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EBAJXZ
+// @address 0x415870 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EBAJXZ
+// @address 0x415a20 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EBAJXZ
+// @address 0x415240 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EBAJXZ
+// @address 0x415240 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EBAJXZ
+// @address 0x415240 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EBAJXZ
+// @address 0x415240 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EBAJXZ
+// @address 0x415190 ?get_update_payload_size@?$c_generic_network_session_parameter_data@_K@@EBAJXZ
+// @address 0x55a910 ?get_update_payload_size@?$c_generic_network_session_parameter_data@_N@@EBAJXZ
+// @address 0x415298 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@F@@EAA_NPBX@Z
+// @address 0x415740 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@J@@EAA_NPBX@Z
+// @address 0x415740 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@K@@EAA_NPBX@Z
+// @address 0x415688 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EAA_NPBX@Z
+// @address 0x414d88 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EAA_NPBX@Z
+// @address 0x415d68 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EAA_NPBX@Z
+// @address 0x413cd8 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EAA_NPBX@Z
+// @address 0x414d88 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EAA_NPBX@Z
+// @address 0x415510 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EAA_NPBX@Z
+// @address 0x414d88 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EAA_NPBX@Z
+// @address 0x415ba8 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EAA_NPBX@Z
+// @address 0x415740 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EAA_NPBX@Z
+// @address 0x414f00 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EAA_NPBX@Z
+// @address 0x415388 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EAA_NPBX@Z
+// @address 0x415740 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EAA_NPBX@Z
+// @address 0x415740 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EAA_NPBX@Z
+// @address 0x415740 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EAA_NPBX@Z
+// @address 0x415740 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EAA_NPBX@Z
+// @address 0x415198 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@_K@@EAA_NPBX@Z
+// @address 0x415388 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@_N@@EAA_NPBX@Z
+// @address 0x4282c0 ?handle_change_request_payload@c_network_session_parameter_countdown_timer@@EAA_NPBX@Z
+// @address 0x42b988 ?handle_change_request_payload@c_network_session_parameter_matchmaking_rematch_data@@EAA_NPBX@Z
+// @address 0x406510 ?handle_change_request_payload@c_network_session_parameter_session_mode@@EAA_NPBX@Z
+// @address 0x412030 ?handle_update_payload@?$c_generic_network_session_parameter_data@J@@EAA_NPBX@Z
+// @address 0x412030 ?handle_update_payload@?$c_generic_network_session_parameter_data@K@@EAA_NPBX@Z
+// @address 0x415640 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@EAA_NPBX@Z
+// @address 0x415d20 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@EAA_NPBX@Z
+// @address 0x415030 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EAA_NPBX@Z
+// @address 0x411d88 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@EAA_NPBX@Z
+// @address 0x414d68 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@EAA_NPBX@Z
+// @address 0x4154c8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@EAA_NPBX@Z
+// @address 0x414d68 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EAA_NPBX@Z
+// @address 0x415b70 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@EAA_NPBX@Z
+// @address 0x412030 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@EAA_NPBX@Z
+// @address 0x414ea0 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@EAA_NPBX@Z
+// @address 0x412030 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@EAA_NPBX@Z
+// @address 0x412030 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EAA_NPBX@Z
+// @address 0x412030 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@EAA_NPBX@Z
+// @address 0x412030 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@EAA_NPBX@Z
+// @address 0x415360 ?handle_update_payload@?$c_generic_network_session_parameter_data@_N@@EAA_NPBX@Z
+// @address 0x4064a0 ?handle_update_payload@c_network_session_parameter_session_mode@@EAA_NPBX@Z
+// @address 0x415440 ?notify_clear@?$c_generic_network_session_parameter_data@J@@MAAXXZ
+// @address 0x415440 ?notify_clear@?$c_generic_network_session_parameter_data@K@@MAAXXZ
+// @address 0x414d00 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@MAAXXZ
+// @address 0x415c58 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@MAAXXZ
+// @address 0x415440 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@MAAXXZ
+// @address 0x415440 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@MAAXXZ
+// @address 0x415440 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@MAAXXZ
+// @address 0x415440 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@MAAXXZ
+// @address 0x415430 ?notify_clear@?$c_generic_network_session_parameter_data@_N@@MAAXXZ
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@F@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@J@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@K@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@_K@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@_N@@MAAXJ@Z
+// @address 0x413cc0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@MAAXXZ
+// @address 0x415008 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@MAAXXZ
+// @address 0x415c70 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@MAAXXZ
+// @address 0x415e20 ??0s_network_session_parameter_initial_participants@@QAA@XZ
+// @address 0x42a0a8 ?decode_change_request@c_network_session_parameter_saved_film_game_options@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_saved_film_game_options@@@Z
+// @address 0x429db0 ?decode_update@c_network_session_parameter_game_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_game_variant@@@Z
+// @address 0x42a0a8 ?decode_update@c_network_session_parameter_saved_film_game_options@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_saved_film_game_options@@@Z
+// @address 0x429eb8 ?encode_change_request@c_network_session_parameter_game_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_game_variant@@@Z
+// @address 0x42a058 ?encode_change_request@c_network_session_parameter_saved_film_game_options@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_saved_film_game_options@@@Z
+// @address 0x42a058 ?encode_update@c_network_session_parameter_saved_film_game_options@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_saved_film_game_options@@@Z
+// @address 0x4298b8 ?handle_change_request_payload@c_network_session_parameter_ui_game_mode@@EAA_NPBX@Z
+// @address 0x4155c8 ?notify_clear@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@MAAXXZ
+// @address 0x415cb0 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@MAAXXZ
+// @address 0x414fc0 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@MAAXXZ
+// @address 0x414d00 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@MAAXXZ
+// @address 0x415c58 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@MAAXXZ
+// @address 0x415450 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@MAAXXZ
+// @address 0x415248 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@MAAXXZ
+// @address 0x415440 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@MAAXXZ
+// @address 0x414e38 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@MAAXXZ
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@MAAXJ@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@MAAXJ@Z
+// @address 0x412010 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@J@@MAAXXZ
+// @address 0x412010 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@K@@MAAXXZ
+// @address 0x415610 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_game_hopper_picked_game_collection@@@@MAAXXZ
+// @address 0x415cf8 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_leader_properties@@@@MAAXXZ
+// @address 0x413cc0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_messaging@@@@MAAXXZ
+// @address 0x415c70 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_request_campaign_quit@@@@MAAXXZ
+// @address 0x415498 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film@@@@MAAXXZ
+// @address 0x415b48 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_synchronous_out_of_sync@@@@MAAXXZ
+// @address 0x412010 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_voice_repeater@@@@MAAXXZ
+// @address 0x414e60 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_privacy_mode@@@@MAAXXZ
+// @address 0x415340 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@MAAXXZ
+// @address 0x412010 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_campaign_difficulty_level@@@@MAAXXZ
+// @address 0x412010 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@MAAXXZ
+// @address 0x412010 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_matchmaking_search_preference@@@@MAAXXZ
+// @address 0x412010 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@MAAXXZ
+// @address 0x412010 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_network_game_start_mode@@@@MAAXXZ
+// @address 0x46f98 ??_7c_network_session_parameter_session_mode@@6B@
+// @address 0x47298 ??_7c_network_session_parameter_session_size@@6B@
+// @address 0x46be8 ??_7c_network_session_parameter_ui_game_mode@@6B@
+// @address 0x46b20 ??_7c_network_session_parameter_game_start_status@@6B@
+// @address 0x46b60 ??_7c_network_session_parameter_countdown_timer@@6B@
+// @address 0x46f58 ??_7c_network_session_parameter_requested_remote_join_data@@6B@
+// @address 0x46f58 ??_7c_network_session_parameter_remote_join_data@@6B@
+// @address 0x46db0 ??_7c_network_session_parameter_matchmaking_hopper_list@@6B@
+// @address 0x46df0 ??_7c_network_session_parameter_matchmaking_hopper@@6B@
+// @address 0x46e30 ??_7c_network_session_parameter_matchmaking_rematch_data@@6B@
+// @address 0x47298 ??_7c_network_session_parameter_matchmaking_hopper_statistics@@6B@
+// @address 0x47098 ??_7?$c_generic_network_session_parameter@W4e_campaign_difficulty_level@@@@6B@
+// @address 0x46fd8 ??_7?$c_generic_network_session_parameter@Us_network_session_privacy_mode@@@@6B@
+// @address 0x47018 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_map@@@@6B@
+// @address 0x47058 ??_7?$c_generic_network_session_parameter@_K@@6B@
+// @address 0x47098 ??_7?$c_generic_network_session_parameter@K@@6B@
+// @address 0x47098 ??_7?$c_generic_network_session_parameter@J@@6B@
+// @address 0x47098 ??_7?$c_generic_network_session_parameter@W4e_network_game_simulation_protocol@@@@6B@
+// @address 0x470d8 ??_7?$c_generic_network_session_parameter@F@@6B@
+// @address 0x47118 ??_7?$c_generic_network_session_parameter@Us_network_ui_state@@@@6B@
+// @address 0x47118 ??_7?$c_generic_network_session_parameter@_N@@6B@
+// @address 0x47098 ??_7?$c_generic_network_session_parameter@W4e_network_game_start_mode@@@@6B@
+// @address 0x47158 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_saved_film@@@@6B@
+// @address 0x47098 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_voice_repeater@@@@6B@
+// @address 0x47198 ??_7?$c_generic_network_session_parameter@Us_game_hopper_picked_game_collection@@@@6B@
+// @address 0x47098 ??_7?$c_generic_network_session_parameter@W4e_matchmaking_search_preference@@@@6B@
+// @address 0x471d8 ??_7?$c_generic_network_session_parameter@Us_replicated_life_cycle_matchmaking_progress@@@@6B@
+// @address 0x47218 ??_7?$c_generic_network_session_parameter@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@6B@
+// @address 0x47258 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_synchronous_out_of_sync@@@@6B@
+// @address 0x46b20 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_matchmaking_messaging@@@@6B@
+// @address 0x47298 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_request_campaign_quit@@@@6B@
+// @address 0x472d8 ??_7?$c_generic_network_session_parameter@Us_network_session_parameter_leader_properties@@@@6B@
+// @address 0x46ba8 ??_7c_network_session_parameter_initial_participants@@6B@
+// @address 0x46cc8 ??_7c_network_session_parameter_map_variant@@6B@
+// @address 0x46c28 ??_7c_network_session_parameter_game_variant@@6B@
+// @address 0x46e70 ??_7c_network_session_parameter_saved_film_game_options@@6B@
+// @address 0x8e64e4 g_network_session_parameter_message_types
 // @flags /TP /O2
 #include "game/map_variant.h"
 #include "interface/gui_game_mode_types.h"
@@ -263,86 +263,86 @@
 #include "game/game_options.h"
 #include "memory/static_arrays.h"
 #include "networking/session/network_game_simulation_protocol_types.h"
-// @address 0x3f8048 ?register_parameters@c_network_session_parameters@@AAAXXZ
-// @address 0x3fb098 ??0?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@QAA@XZ
-// @address 0x3fb170 ?notify_set_update_required@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
-// @address 0x3fb320 ?notify_set_change_request@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
-// @address 0x3fb5e8 ?handle_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAA_NPBX@Z
-// @address 0x3fb898 ?handle_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAA_NPBX@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@MAAXJ@Z
-// @address 0x3fbb78 ?notify_reset_peer_state@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXJ@Z
-// @address 0x3f9f38 ??0?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@QAA@XZ
-// @address 0x1ce8d0 ??0c_map_variant@@QAA@XZ
-// @address 0x3fa010 ?notify_set_update_required@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
-// @address 0x3fa480 ?handle_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAA_NPBX@Z
-// @address 0x3fa728 ?handle_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAA_NPBX@Z
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@MAAXJ@Z
-// @address 0x3faa20 ?notify_clear@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
-// @address 0x3faa78 ?notify_transition_state_to_become_host@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_variant@@@@MAAXJ@Z
-// @address 0x3f93d0 ??0?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@QAA@XZ
-// @address 0x3f98d8 ?handle_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAA_NPBX@Z
-// @address 0x3f9b30 ?handle_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAA_NPBX@Z
-// @address 0x3fa1b8 ?notify_set_change_request@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
-// @address 0x3f9518 ?notify_set_update_required@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
-// @address 0x3f9688 ?notify_set_change_request@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
-// @address 0x183ef0 ?crc_checksum_buffer@@YAKKPBXJ@Z
-// @address 0x2210e8 ?reset@c_bitstream@@QAAXJ@Z
-// @address 0xa2dc0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
-// @address 0x5bec98 ?notify_set_update_required@c_network_session_parameter_base@@MAAXXZ
-// @address 0x5bec98 ?notify_set_change_request@c_network_session_parameter_base@@MAAXXZ
-// @address 0x5bec98 ?notify_update_payload_sent_to_peer@c_network_session_parameter_base@@MAAXJ@Z
-// @address 0x5bec98 ?notify_change_request_payload_sent@c_network_session_parameter_base@@MAAXXZ
-// @address 0x42d380 ?can_set_peer_no_longer_requires_update@c_network_session_parameter_base@@MAA_NJ@Z
-// @address 0x42d380 ?can_clear_change_request_desired@c_network_session_parameter_base@@MAA_NXZ
-// @address 0x42d380 ?parameter_data_ready_for_consumption@c_network_session_parameter_base@@MBA_NXZ
-// @address 0x5bec98 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@MAAXJ@Z
-// @address 0x3fbdf8 ??0?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@QAA@XZ
-// @address 0x3a1600 ?is_host@c_network_session@@QBA_NXZ
-// @address 0x3f8a50 ?initial_update_received@c_network_session_parameters@@QBA_NXZ
-// @address 0x3f8ac0 ?parameters_valid@c_network_session_parameters@@QBA_N_K@Z
-// @address 0x3f97e0 ?notify_update_payload_sent_to_peer@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXJ@Z
-// @address 0x3f97f8 ?notify_change_request_payload_sent@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
-// @address 0x3f9808 ?can_set_peer_no_longer_requires_update@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAA_NJ@Z
-// @address 0x3f9830 ?can_clear_change_request_desired@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAA_NXZ
-// @address 0x3f9ab0 ?get_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBAXJPAX@Z
-// @address 0x3f9dc8 ?notify_reset_peer_state@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXJ@Z
-// @address 0x3fa380 ?can_set_peer_no_longer_requires_update@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAA_NJ@Z
-// @address 0x3fa3b0 ?can_clear_change_request_desired@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAA_NXZ
-// @address 0x3fa3e0 ?get_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBAXJPAX@Z
-// @address 0x3fa688 ?get_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBAXJPAX@Z
-// @address 0x3faa08 ?notify_reset_peer_state@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXJ@Z
-// @address 0x3fabc8 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EAA_NPBX@Z
-// @address 0x3fbed8 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@MAAXXZ
-// @address 0x3fbee8 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EBAXJPAX@Z
-// @address 0x3fbf30 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EBAXJPAX@Z
-// @address 0x3fbf50 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EAA_NPBX@Z
-// @address 0x3fc2c0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EAA_NPBX@Z
-// @address 0x3f7940 ?clear_parameters_with_mask@c_network_session_parameters@@QAAX_K@Z
-// @address 0x3f79c8 ?update@c_network_session_parameters@@QAAXXZ
-// @address 0x3f7a68 ?reset_peer_state@c_network_session_parameters@@QAAXJ@Z
-// @address 0x3f8b20 ?parameters_transmitted_to_peers@c_network_session_parameters@@QBA_N_K@Z
-// @address 0x3f9de0 ?notify_clear@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
+// @address 0x410d50 ?register_parameters@c_network_session_parameters@@AAAXXZ
+// @address 0x413d90 ??0?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@QAA@XZ
+// @address 0x413e68 ?notify_set_update_required@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
+// @address 0x414018 ?notify_set_change_request@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
+// @address 0x4142e0 ?handle_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAA_NPBX@Z
+// @address 0x414590 ?handle_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAA_NPBX@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@MAAXJ@Z
+// @address 0x414870 ?notify_reset_peer_state@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXJ@Z
+// @address 0x412bc0 ??0?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@QAA@XZ
+// @address 0x1de700 ??0c_map_variant@@QAA@XZ
+// @address 0x412c98 ?notify_set_update_required@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
+// @address 0x413108 ?handle_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAA_NPBX@Z
+// @address 0x4133b0 ?handle_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAA_NPBX@Z
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@MAAXJ@Z
+// @address 0x4136a8 ?notify_clear@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
+// @address 0x413700 ?notify_transition_state_to_become_host@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_variant@@@@MAAXJ@Z
+// @address 0x412058 ??0?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@QAA@XZ
+// @address 0x412560 ?handle_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAA_NPBX@Z
+// @address 0x4127b8 ?handle_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAA_NPBX@Z
+// @address 0x412e40 ?notify_set_change_request@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
+// @address 0x4121a0 ?notify_set_update_required@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
+// @address 0x412310 ?notify_set_change_request@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
+// @address 0x193f68 ?crc_checksum_buffer@@YAKKPBXJ@Z
+// @address 0x231c30 ?reset@c_bitstream@@QAAXJ@Z
+// @address 0xb2ba0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
+// @address 0x233de8 ?notify_set_update_required@c_network_session_parameter_base@@MAAXXZ
+// @address 0x233de8 ?notify_set_change_request@c_network_session_parameter_base@@MAAXXZ
+// @address 0x233de8 ?notify_update_payload_sent_to_peer@c_network_session_parameter_base@@MAAXJ@Z
+// @address 0x233de8 ?notify_change_request_payload_sent@c_network_session_parameter_base@@MAAXXZ
+// @address 0x55a910 ?can_set_peer_no_longer_requires_update@c_network_session_parameter_base@@MAA_NJ@Z
+// @address 0x55a910 ?can_clear_change_request_desired@c_network_session_parameter_base@@MAA_NXZ
+// @address 0x55a910 ?parameter_data_ready_for_consumption@c_network_session_parameter_base@@MBA_NXZ
+// @address 0x233de8 ?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@MAAXJ@Z
+// @address 0x414af0 ??0?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@QAA@XZ
+// @address 0x3b7480 ?is_host@c_network_session@@QBA_NXZ
+// @address 0x411758 ?initial_update_received@c_network_session_parameters@@QBA_NXZ
+// @address 0x4117c8 ?parameters_valid@c_network_session_parameters@@QBA_N_K@Z
+// @address 0x412468 ?notify_update_payload_sent_to_peer@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXJ@Z
+// @address 0x412480 ?notify_change_request_payload_sent@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
+// @address 0x412490 ?can_set_peer_no_longer_requires_update@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAA_NJ@Z
+// @address 0x4124b8 ?can_clear_change_request_desired@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAA_NXZ
+// @address 0x412738 ?get_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBAXJPAX@Z
+// @address 0x412a50 ?notify_reset_peer_state@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXJ@Z
+// @address 0x413008 ?can_set_peer_no_longer_requires_update@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAA_NJ@Z
+// @address 0x413038 ?can_clear_change_request_desired@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAA_NXZ
+// @address 0x413068 ?get_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBAXJPAX@Z
+// @address 0x413310 ?get_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBAXJPAX@Z
+// @address 0x413690 ?notify_reset_peer_state@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXJ@Z
+// @address 0x413850 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EAA_NPBX@Z
+// @address 0x414bd0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@MAAXXZ
+// @address 0x414be0 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EBAXJPAX@Z
+// @address 0x414c28 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EBAXJPAX@Z
+// @address 0x414c48 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EAA_NPBX@Z
+// @address 0x415080 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map@@@@EAA_NPBX@Z
+// @address 0x410648 ?clear_parameters_with_mask@c_network_session_parameters@@QAAX_K@Z
+// @address 0x4106d0 ?update@c_network_session_parameters@@QAAXXZ
+// @address 0x410770 ?reset_peer_state@c_network_session_parameters@@QAAXJ@Z
+// @address 0x411828 ?parameters_transmitted_to_peers@c_network_session_parameters@@QBA_N_K@Z
+// @address 0x412a68 ?notify_clear@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
 #include <string.h>
-// @address 0x3fab68 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EAA_NPBX@Z
-// @address 0x3fb4b8 ?notify_update_payload_sent_to_peer@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXJ@Z
-// @address 0x3fb4d0 ?notify_change_request_payload_sent@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
-// @address 0x3fb4e8 ?can_set_peer_no_longer_requires_update@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAA_NJ@Z
-// @address 0x3fb518 ?can_clear_change_request_desired@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAA_NXZ
-// @address 0x3fb548 ?get_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBAXJPAX@Z
-// @address 0x3fb7f0 ?get_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBAXJPAX@Z
-// @address 0x3fbb20 ?parameter_data_ready_for_consumption@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBA_NXZ
-// @address 0x3fbc50 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@MAAXXZ
-// @address 0x3fbca8 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@MAAXXZ
-// @address 0x3fd230 ?clear_internal@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@AAAXXZ
-// @address 0x3fbb90 ?notify_clear@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
-// @address 0x3fbbe8 ?notify_transition_state_to_become_host@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
-// @address 0x3fbcc0 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EBAXJPAX@Z
-// @address 0x3fbcd8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EAA_NPBX@Z
-// @address 0x3fbd08 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EBAXJPAX@Z
-// @address 0x3fbd38 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EAA_NPBX@Z
-// @address 0x3fd0f0 network_session_parameters_clear_entries
-// @address 0x3f6968 ??0s_network_session_parameters_internal@c_network_session_parameters@@QAA@XZ
+// @address 0x413800 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EAA_NPBX@Z
+// @address 0x4141b0 ?notify_update_payload_sent_to_peer@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXJ@Z
+// @address 0x4141c8 ?notify_change_request_payload_sent@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
+// @address 0x4141e0 ?can_set_peer_no_longer_requires_update@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAA_NJ@Z
+// @address 0x414210 ?can_clear_change_request_desired@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAA_NXZ
+// @address 0x414240 ?get_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBAXJPAX@Z
+// @address 0x4144e8 ?get_change_request_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBAXJPAX@Z
+// @address 0x414818 ?parameter_data_ready_for_consumption@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBA_NXZ
+// @address 0x414948 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@MAAXXZ
+// @address 0x4149a0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@MAAXXZ
+// @address 0x415f60 ?clear_internal@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@AAAXXZ
+// @address 0x414888 ?notify_clear@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
+// @address 0x4148e0 ?notify_transition_state_to_become_host@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EAAXXZ
+// @address 0x4149b8 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EBAXJPAX@Z
+// @address 0x4149e0 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EAA_NPBX@Z
+// @address 0x414a10 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EBAXJPAX@Z
+// @address 0x414a30 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EAA_NPBX@Z
+// @address 0x415e20 network_session_parameters_clear_entries
+// @address 0x40f670 ??0s_network_session_parameters_internal@c_network_session_parameters@@QAA@XZ
 #include "networking/session/network_session_parameter_callbacks.h"
 #include "cseries/cseries_types.h"
 #include <ppcintrinsics.h>
@@ -565,125 +565,125 @@ template<typename t_type> __forceinline void c_network_session_parameter_chunked
 
 
 
-// @address 0x3f78c0 ?clear@c_network_session_parameters@@QAAXXZ
-// @address 0x3f7ae0 ?check_to_send_updates@c_network_session_parameters@@AAAXXZ
-// @address 0x3f7df0 ?check_to_send_change_requests@c_network_session_parameters@@AAAXXZ
-// @address 0x3d9568 ?observer_channel_send_message@c_network_observer@@QAAXW4e_network_observer_owner@@J_NW4e_network_message_type@@JPBX@Z
-// @address 0x3d9cd0 ?observer_channel_backlogged@c_network_observer@@QBA_NW4e_network_observer_owner@@JW4e_network_message_type@@@Z
-// @address 0x3fe418 ?managed_session_get_id@@YA_NJPAUs_transport_secure_identifier@@@Z
-// @address 0x3f8e70 ?add_parameters_to_update@c_network_session_parameters@@AAAXJ_NPAEJPA_KPAJ@Z
-// @address 0x3f8f78 ?parameters_handle_update@c_network_session_parameters@@AAA_N_KPBEJPAJPA_K@Z
+// @address 0x4105c8 ?clear@c_network_session_parameters@@QAAXXZ
+// @address 0x4107e8 ?check_to_send_updates@c_network_session_parameters@@AAAXXZ
+// @address 0x410af8 ?check_to_send_change_requests@c_network_session_parameters@@AAAXXZ
+// @address 0x3f22d0 ?observer_channel_send_message@c_network_observer@@QAAXW4e_network_observer_owner@@J_NW4e_network_message_type@@JPBX@Z
+// @address 0x3f2a38 ?observer_channel_backlogged@c_network_observer@@QBA_NW4e_network_observer_owner@@JW4e_network_message_type@@@Z
+// @address 0x417148 ?managed_session_get_id@@YA_NJPAUs_transport_secure_identifier@@@Z
+// @address 0x411b78 ?add_parameters_to_update@c_network_session_parameters@@AAAXJ_NPAEJPA_KPAJ@Z
+// @address 0x411c80 ?parameters_handle_update@c_network_session_parameters@@AAA_N_KPBEJPAJPA_K@Z
 
-// @address 0x3f9080 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@MAAXXZ
+// @address 0x413cc0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@MAAXXZ
 
-// @address 0x3f9098 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EAA_NPBX@Z
+// @address 0x411d88 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EAA_NPBX@Z
 
-// @address 0x3f9258 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@MAAXXZ
+// @address 0x411e98 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@MAAXXZ
 
-// @address 0x3f92b0 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EBAXJPAX@Z
+// @address 0x411ef0 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EBAXJPAX@Z
 
-// @address 0x3f92c8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EAA_NPBX@Z
+// @address 0x411f08 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EAA_NPBX@Z
 
-// @address 0x3f92f8 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EBAXJPAX@Z
-
-/* Stores a new value when it differs from the cached one (or none is held
-   yet), clears the checksum and notifies through the first virtual. */
-
-// @address 0x3f9850 ?get_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBAXJPAX@Z
-
-// @address 0x3f9d88 ?parameter_data_ready_for_consumption@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBA_NXZ
-
-// @address 0x3f9e80 ?notify_transition_state_to_become_host@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
-
-// @address 0x3fa350 ?notify_update_payload_sent_to_peer@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXJ@Z
-
-// @address 0x3fa368 ?notify_change_request_payload_sent@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
-
-// @address 0x3fa9b0 ?parameter_data_ready_for_consumption@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBA_NXZ
-
-// @address 0x3faae0 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@MAAXXZ
-
-// @address 0x3fab38 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@MAAXXZ
-
-// @address 0x3fab50 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EBAXJPAX@Z
-// @address 0x3fab98 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EBAXJPAX@Z
-
-// @address 0x3fac88 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@MAAXXZ
-
-// @address 0x3facf8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EAA_NPBX@Z
-
-// @address 0x3fad40 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EBAJXZ
+// @address 0x411f38 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EBAXJPAX@Z
 
 /* Stores a new value when it differs from the cached one (or none is held
    yet), clears the checksum and notifies through the first virtual. */
 
-// @address 0x3fae00 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@MAAXXZ
+// @address 0x4124d8 ?get_update_payload@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBAXJPAX@Z
 
-// @address 0x3fae70 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EAA_NPBX@Z
+// @address 0x412a10 ?parameter_data_ready_for_consumption@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBA_NXZ
 
-// @address 0x3faeb8 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EBAJXZ
+// @address 0x412b08 ?notify_transition_state_to_become_host@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EAAXXZ
 
-/* Stores a new value when it differs from the cached one (or none is held
-   yet), clears the checksum and notifies through the first virtual. */
+// @address 0x412fd8 ?notify_update_payload_sent_to_peer@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXJ@Z
 
-// @address 0x3faf78 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@MAAXXZ
+// @address 0x412ff0 ?notify_change_request_payload_sent@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EAAXXZ
 
-// @address 0x3fb038 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@MAAXXZ
+// @address 0x413638 ?parameter_data_ready_for_consumption@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBA_NXZ
 
-// @address 0x3fbe90 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@MAAXXZ
+// @address 0x413768 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@MAAXXZ
 
-// @address 0x3fbf00 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EAA_NPBX@Z
+// @address 0x4137c0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@MAAXXZ
 
-/* Stores a new value when it differs from the cached one (or none is held
-   yet), clears the checksum and notifies through the first virtual. */
+// @address 0x4137d8 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EBAXJPAX@Z
+// @address 0x413830 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EBAXJPAX@Z
 
-// @address 0x3fc008 ?notify_clear@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@MAAXXZ
+// @address 0x413910 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@MAAXXZ
 
-// @address 0x3fc050 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@MAAXXZ
+// @address 0x413980 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EAA_NPBX@Z
 
-// @address 0x3fc060 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EAA_NPBX@Z
-
-// @address 0x3fc200 ?notify_clear@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@MAAXXZ
-
-// @address 0x3fc270 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@EAA_NPBX@Z
+// @address 0x4139c8 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EBAJXZ
 
 /* Stores a new value when it differs from the cached one (or none is held
    yet), clears the checksum and notifies through the first virtual. */
 
-// @address 0x3fc378 ?notify_clear@?$c_generic_network_session_parameter_data@_K@@MAAXXZ
+// @address 0x413a88 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@MAAXXZ
 
-// @address 0x3fc388 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@_K@@MAAXXZ
+// @address 0x413af8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EAA_NPBX@Z
 
-// @address 0x3fc398 ?get_update_payload@?$c_generic_network_session_parameter_data@_K@@EBAXJPAX@Z
+// @address 0x413b40 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EBAJXZ
 
-// @address 0x3fc3a8 ?handle_update_payload@?$c_generic_network_session_parameter_data@_K@@EAA_NPBX@Z
+/* Stores a new value when it differs from the cached one (or none is held
+   yet), clears the checksum and notifies through the first virtual. */
 
-// @address 0x3fc3c0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@_K@@EBAXJPAX@Z
+// @address 0x413c00 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@MAAXXZ
 
-// @address 0x3fc558 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@MAAXXZ
+// @address 0x414d00 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@MAAXXZ
 
-// @address 0x3fc568 ?notify_clear@?$c_generic_network_session_parameter_data@F@@MAAXXZ
+// @address 0x414b88 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@MAAXXZ
 
-// @address 0x3fc578 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@F@@MAAXXZ
+// @address 0x414bf8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EAA_NPBX@Z
 
-// @address 0x3fc588 ?get_update_payload@?$c_generic_network_session_parameter_data@F@@EBAXJPAX@Z
+/* Stores a new value when it differs from the cached one (or none is held
+   yet), clears the checksum and notifies through the first virtual. */
 
-// @address 0x3fc5a0 ?handle_update_payload@?$c_generic_network_session_parameter_data@F@@EAA_NPBX@Z
+// @address 0x415c58 ?notify_clear@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@MAAXXZ
 
-// @address 0x3fc5b8 ?get_change_request_payload@?$c_generic_network_session_parameter_data@F@@EBAXJPAX@Z
+// @address 0x415c70 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@MAAXXZ
 
-// @address 0x3fc670 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@MAAXXZ
+// @address 0x414d68 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_hopper_statistics@@@@EAA_NPBX@Z
 
-// @address 0x3fc6b0 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EAA_NPBX@Z
+// @address 0x414fc0 ?notify_clear@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@MAAXXZ
+
+// @address 0x415030 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@EAA_NPBX@Z
+
+/* Stores a new value when it differs from the cached one (or none is held
+   yet), clears the checksum and notifies through the first virtual. */
+
+// @address 0x415138 ?notify_clear@?$c_generic_network_session_parameter_data@_K@@MAAXXZ
+
+// @address 0x415148 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@_K@@MAAXXZ
+
+// @address 0x415158 ?get_update_payload@?$c_generic_network_session_parameter_data@_K@@EBAXJPAX@Z
+
+// @address 0x415168 ?handle_update_payload@?$c_generic_network_session_parameter_data@_K@@EAA_NPBX@Z
+
+// @address 0x415180 ?get_change_request_payload@?$c_generic_network_session_parameter_data@_K@@EBAXJPAX@Z
+
+// @address 0x415440 ?notify_clear@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@MAAXXZ
+
+// @address 0x415248 ?notify_clear@?$c_generic_network_session_parameter_data@F@@MAAXXZ
+
+// @address 0x415b48 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@F@@MAAXXZ
+
+// @address 0x415258 ?get_update_payload@?$c_generic_network_session_parameter_data@F@@EBAXJPAX@Z
+
+// @address 0x415270 ?handle_update_payload@?$c_generic_network_session_parameter_data@F@@EAA_NPBX@Z
+
+// @address 0x415288 ?get_change_request_payload@?$c_generic_network_session_parameter_data@F@@EBAXJPAX@Z
+
+// @address 0x415430 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@MAAXXZ
+
+// @address 0x415360 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_ui_state@@@@EAA_NPBX@Z
 
 
-// @address 0x3fceb8 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EAA_NPBX@Z
+// @address 0x412030 ?handle_update_payload@?$c_generic_network_session_parameter_data@W4e_network_game_simulation_protocol@@@@EAA_NPBX@Z
 
-// @address 0x3fd158 ?clear_internal@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@AAAXXZ
+// @address 0x415e88 ?clear_internal@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@AAAXXZ
 
-// @address 0x42b830 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_saved_film_description@@@@EBAJXZ
+// @address 0x4425a0 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_saved_film_description@@@@EBAJXZ
 
-// @address 0x42e770 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EBAJXZ
+// @address 0x411e90 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EBAJXZ
 
 // 0x3f78c0
 void c_network_session_parameters::clear()
@@ -723,7 +723,7 @@ void c_network_session_parameters::reset_peer_state(long slot)
 
 // 0x3f7df0
 
-// @address 0x3f8c08 ?handle_update@c_network_session_parameters@@QAA_NPBUs_network_message_parameters_update@@@Z
+// @address 0x411910 ?handle_update@c_network_session_parameters@@QAA_NPBUs_network_message_parameters_update@@@Z
 bool c_network_session_parameters::handle_update(const s_network_message_parameters_update *update)
 {
     c_network_session *m_session = this->m_session;
@@ -751,7 +751,7 @@ bool c_network_session_parameters::handle_update(const s_network_message_paramet
     return result;
 }
 
-// @address 0x3f8d68 ?handle_change_request@c_network_session_parameters@@QAA_NW4e_parameter_change_request_source@@PBUs_network_message_parameters_request@@@Z
+// @address 0x411a70 ?handle_change_request@c_network_session_parameters@@QAA_NW4e_parameter_change_request_source@@PBUs_network_message_parameters_request@@@Z
 bool c_network_session_parameters::handle_change_request(e_parameter_change_request_source source,
     const s_network_message_parameters_request *request)
 {
@@ -1148,7 +1148,7 @@ template<> bool c_generic_network_session_parameter_data<s_network_session_param
 }
 
 // 0x3f90c0
-// @address 0x3f90c0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EAA_NPBX@Z
+// @address 0x413cd8 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EAA_NPBX@Z
 template<> bool c_generic_network_session_parameter_data<s_network_session_parameter_game_start_status>::handle_change_request_payload(const void *payload)
 {
     const s_network_session_parameter_game_start_status *data = (const s_network_session_parameter_game_start_status *)payload;
@@ -1160,28 +1160,28 @@ template<> bool c_generic_network_session_parameter_data<s_network_session_param
 }
 
 // 0x3f9178
-// @address 0x3f9178 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@MAAXXZ
+// @address 0x411db0 ?notify_clear@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_network_session_parameter_countdown_timer>::notify_clear()
 {
     clear_internal();
 }
 
 // 0x3f91b8
-// @address 0x3f91b8 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@MAAXXZ
+// @address 0x411df0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_network_session_parameter_countdown_timer>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
 }
 
 // 0x3f91d8
-// @address 0x3f91d8 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EBAXJPAX@Z
+// @address 0x411e10 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EBAXJPAX@Z
 template<> void c_generic_network_session_parameter_data<s_network_session_parameter_countdown_timer>::get_update_payload(long peer_index, void *payload) const
 {
     *(s_network_session_parameter_countdown_timer *)payload = m_data;
 }
 
 // 0x3f9200
-// @address 0x3f9200 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EAA_NPBX@Z
+// @address 0x411e38 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EAA_NPBX@Z
 template<> bool c_generic_network_session_parameter_data<s_network_session_parameter_countdown_timer>::handle_update_payload(const void *payload)
 {
     m_data = *(const s_network_session_parameter_countdown_timer *)payload;
@@ -1189,7 +1189,7 @@ template<> bool c_generic_network_session_parameter_data<s_network_session_param
 }
 
 // 0x3f9230
-// @address 0x3f9230 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EBAXJPAX@Z
+// @address 0x411e68 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_countdown_timer@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_network_session_parameter_countdown_timer>::get_change_request_payload(
     long payload_size, void *payload) const
@@ -1204,7 +1204,7 @@ template<> void c_generic_network_session_parameter_data<s_network_session_param
 }
 
 // 0x3f92a0
-// @address 0x3f92a0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@MAAXXZ
+// @address 0x411ee0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_network_session_parameter_initial_participants>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
@@ -1237,14 +1237,14 @@ void c_generic_network_session_parameter_data<s_network_session_parameter_initia
 }
 
 // 0x3f9310
-// @address 0x3f9310 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EBAJXZ
+// @address 0x411f50 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EBAJXZ
 template<> long c_generic_network_session_parameter_data<s_network_session_parameter_initial_participants>::get_change_request_payload_size() const
 {
     return sizeof(s_network_session_parameter_initial_participants);
 }
 
 // 0x3f9318
-// @address 0x3f9318 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EAA_NPBX@Z
+// @address 0x411f58 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_initial_participants@@@@EAA_NPBX@Z
 template<> bool c_generic_network_session_parameter_data<s_network_session_parameter_initial_participants>::handle_change_request_payload(const void *payload)
 {
     const s_network_session_parameter_initial_participants *data = (const s_network_session_parameter_initial_participants *)payload;
@@ -1917,8 +1917,8 @@ void c_generic_network_session_parameter_data<s_network_session_parameter_map_va
 
 // 0x3fabb8: get_update_payload_size and get_change_request_payload_size of
 // c_generic_network_session_parameter_data<s_network_session_parameter_map_variant>, folded by the linker (ICF)
-// @address 0x3fabb8 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EBAJXZ
-// @address 0x3fabb8 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EBAJXZ
+// @address 0x4137f0 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EBAJXZ
+// @address 0x4137f0 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_map_variant@@@@EBAJXZ
 template<> long c_generic_network_session_parameter_data<s_network_session_parameter_map_variant>::get_update_payload_size() const
 {
     return sizeof(s_network_session_parameter_map_variant);
@@ -1946,14 +1946,14 @@ template<> void c_generic_network_session_parameter_data<s_network_session_match
 }
 
 // 0x3facd0
-// @address 0x3facd0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@MAAXXZ
+// @address 0x413958 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_network_session_matchmaking_hopper_list>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
 }
 
 // 0x3face0
-// @address 0x3face0 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EBAXJPAX@Z
+// @address 0x413968 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EBAXJPAX@Z
 template<> void c_generic_network_session_parameter_data<s_network_session_matchmaking_hopper_list>::get_update_payload(long peer_index, void *payload) const
 {
     memcpy(payload, &m_data, sizeof(m_data));
@@ -1968,7 +1968,7 @@ template<> bool c_generic_network_session_parameter_data<s_network_session_match
 }
 
 // 0x3fad28
-// @address 0x3fad28 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EBAXJPAX@Z
+// @address 0x4139b0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_network_session_matchmaking_hopper_list>::get_change_request_payload(
     long payload_size, void *payload) const
@@ -1983,7 +1983,7 @@ template<> long c_generic_network_session_parameter_data<s_network_session_match
 }
 
 // 0x3fad48
-// @address 0x3fad48 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EAA_NPBX@Z
+// @address 0x4139d0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper_list@@@@EAA_NPBX@Z
 template<> bool c_generic_network_session_parameter_data<s_network_session_matchmaking_hopper_list>::handle_change_request_payload(const void *payload)
 {
     const s_network_session_matchmaking_hopper_list *data = (const s_network_session_matchmaking_hopper_list *)payload;
@@ -2001,14 +2001,14 @@ template<> void c_generic_network_session_parameter_data<s_network_session_match
 }
 
 // 0x3fae48
-// @address 0x3fae48 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@MAAXXZ
+// @address 0x413ad0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_network_session_matchmaking_hopper>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
 }
 
 // 0x3fae58
-// @address 0x3fae58 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EBAXJPAX@Z
+// @address 0x413ae0 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EBAXJPAX@Z
 template<> void c_generic_network_session_parameter_data<s_network_session_matchmaking_hopper>::get_update_payload(long peer_index, void *payload) const
 {
     memcpy(payload, &m_data, sizeof(m_data));
@@ -2023,7 +2023,7 @@ template<> bool c_generic_network_session_parameter_data<s_network_session_match
 }
 
 // 0x3faea0
-// @address 0x3faea0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EBAXJPAX@Z
+// @address 0x413b28 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_network_session_matchmaking_hopper>::get_change_request_payload(
     long payload_size, void *payload) const
@@ -2038,7 +2038,7 @@ template<> long c_generic_network_session_parameter_data<s_network_session_match
 }
 
 // 0x3faec0
-// @address 0x3faec0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EAA_NPBX@Z
+// @address 0x413b48 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_matchmaking_hopper@@@@EAA_NPBX@Z
 template<> bool c_generic_network_session_parameter_data<s_network_session_matchmaking_hopper>::handle_change_request_payload(const void *payload)
 {
     const s_network_session_matchmaking_hopper *data = (const s_network_session_matchmaking_hopper *)payload;
@@ -2056,14 +2056,14 @@ template<> void c_generic_network_session_parameter_data<s_network_session_param
 }
 
 // 0x3fafc0
-// @address 0x3fafc0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@MAAXXZ
+// @address 0x413c48 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_network_session_parameter_matchmaking_rematch_data>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
 }
 
 // 0x3fafd0
-// @address 0x3fafd0 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EBAXJPAX@Z
+// @address 0x413c58 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_network_session_parameter_matchmaking_rematch_data>::get_update_payload(
     long peer_index, void *payload) const
@@ -2072,7 +2072,7 @@ void c_generic_network_session_parameter_data<s_network_session_parameter_matchm
 }
 
 // 0x3fafe8
-// @address 0x3fafe8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EAA_NPBX@Z
+// @address 0x413c70 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EAA_NPBX@Z
 template<> bool c_generic_network_session_parameter_data<s_network_session_parameter_matchmaking_rematch_data>::handle_update_payload(const void *payload)
 {
     m_data = *(const s_network_session_parameter_matchmaking_rematch_data *)payload;
@@ -2080,7 +2080,7 @@ template<> bool c_generic_network_session_parameter_data<s_network_session_param
 }
 
 // 0x3fb018
-// @address 0x3fb018 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EBAXJPAX@Z
+// @address 0x413ca0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_network_session_parameter_matchmaking_rematch_data>::get_change_request_payload(
     long payload_size, void *payload) const
@@ -2089,7 +2089,7 @@ void c_generic_network_session_parameter_data<s_network_session_parameter_matchm
 }
 
 // 0x3fb030
-// @address 0x3fb030 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EBAJXZ
+// @address 0x413cb8 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_matchmaking_rematch_data@@@@EBAJXZ
 template<> long c_generic_network_session_parameter_data<s_network_session_parameter_matchmaking_rematch_data>::get_update_payload_size() const
 {
     return sizeof(s_network_session_parameter_matchmaking_rematch_data);
@@ -2102,7 +2102,7 @@ template<> void c_generic_network_session_parameter_data<s_network_session_param
 }
 
 // 0x3fb058
-// @address 0x3fb058 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EBAXJPAX@Z
+// @address 0x414d20 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_game_start_status@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_network_session_parameter_game_start_status>::get_update_payload(
     long peer_index, void *payload) const
@@ -2111,7 +2111,7 @@ void c_generic_network_session_parameter_data<s_network_session_parameter_game_s
 }
 
 // 0x3fb078
-// @address 0x3fb078 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@EBAXJPAX@Z
+// @address 0x414d40 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_mode@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_network_session_parameter_session_mode>::get_change_request_payload(
     long payload_size, void *payload) const
@@ -2146,12 +2146,12 @@ template<> void c_network_session_parameter_chunked<s_network_session_parameter_
 
 // 0x3fb890: get_update_payload_size and get_change_request_payload_size of every c_network_session_parameter_chunked<T>
 // return the size of one chunk payload; the linker folded all six (ICF), so they are one function here
-// @address 0x3fb890 ?get_update_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBAJXZ
-// @address 0x3fb890 ?get_change_request_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBAJXZ
-// @address 0x3fb890 ?get_update_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBAJXZ
-// @address 0x3fb890 ?get_change_request_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBAJXZ
-// @address 0x3fb890 ?get_update_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBAJXZ
-// @address 0x3fb890 ?get_change_request_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBAJXZ
+// @address 0x414588 ?get_update_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBAJXZ
+// @address 0x414588 ?get_change_request_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@@@EBAJXZ
+// @address 0x414588 ?get_update_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBAJXZ
+// @address 0x414588 ?get_change_request_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@@@EBAJXZ
+// @address 0x414588 ?get_update_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBAJXZ
+// @address 0x414588 ?get_change_request_payload_size@?$c_network_session_parameter_chunked@Us_network_session_parameter_saved_film_game_options@@@@EBAJXZ
 template<> long c_network_session_parameter_chunked<s_network_session_parameter_game_variant>::get_update_payload_size() const
 {
     return sizeof(s_network_session_parameter_chunked_change_request);
@@ -2179,8 +2179,8 @@ template<> long c_network_session_parameter_chunked<s_network_session_parameter_
 
 // 0x3fbd28: get_update_payload_size and get_change_request_payload_size of
 // c_generic_network_session_parameter_data<s_network_session_parameter_saved_film_game_options>, folded by the linker (ICF)
-// @address 0x3fbd28 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EBAJXZ
-// @address 0x3fbd28 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EBAJXZ
+// @address 0x4149d0 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EBAJXZ
+// @address 0x4149d0 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_parameter_saved_film_game_options@@@@EBAJXZ
 template<> long c_generic_network_session_parameter_data<s_network_session_parameter_saved_film_game_options>::get_update_payload_size() const
 {
     return sizeof(s_network_session_parameter_saved_film_game_options);
@@ -2229,8 +2229,8 @@ void c_generic_network_session_parameter_data<s_network_session_remote_session_j
     memcpy(data, &m_requested_data, sizeof(*data));
 }
 
-// @address 0x3fbf48 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EBAJXZ
-// @address 0x3fbf48 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EBAJXZ
+// @address 0x414c40 ?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EBAJXZ
+// @address 0x414c40 ?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_session_remote_session_join_data@@@@EBAJXZ
 template<> long c_generic_network_session_parameter_data<s_network_session_remote_session_join_data>::get_update_payload_size() const
 {
     return sizeof(s_network_session_remote_session_join_data);
@@ -2258,14 +2258,14 @@ template<> void c_generic_network_session_parameter_data<s_matchmaking_single_ho
 }
 
 // 0x3fc020
-// @address 0x3fc020 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EBAXJPAX@Z
+// @address 0x415c80 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EBAXJPAX@Z
 template<> void c_generic_network_session_parameter_data<s_network_session_parameter_session_size>::get_update_payload(long peer_index, void *payload) const
 {
     *(s_network_session_parameter_session_size *)payload = m_data;
 }
 
 // 0x3fc038
-// @address 0x3fc038 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EBAXJPAX@Z
+// @address 0x415c98 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_network_session_parameter_session_size>::get_change_request_payload(
     long payload_size, void *payload) const
@@ -2294,14 +2294,14 @@ template<> void c_generic_network_session_parameter_data<s_matchmaking_single_ti
 }
 
 // 0x3fc248
-// @address 0x3fc248 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@MAAXXZ
+// @address 0x415008 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_matchmaking_single_tip>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
 }
 
 // 0x3fc258
-// @address 0x3fc258 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@EBAXJPAX@Z
+// @address 0x415018 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@EBAXJPAX@Z
 template<> void c_generic_network_session_parameter_data<s_matchmaking_single_tip>::get_update_payload(long peer_index, void *payload) const
 {
     memcpy(payload, &m_data, sizeof(m_data));
@@ -2316,7 +2316,7 @@ template<> bool c_generic_network_session_parameter_data<s_matchmaking_single_ti
 }
 
 // 0x3fc2a0
-// @address 0x3fc2a0 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@EBAXJPAX@Z
+// @address 0x415060 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_matchmaking_single_tip@@@@EBAXJPAX@Z
 template<> void c_generic_network_session_parameter_data<s_matchmaking_single_tip>::get_change_request_payload(long payload_size, void *payload) const
 {
     memcpy(payload, &m_requested_data, sizeof(m_requested_data));
@@ -2374,7 +2374,7 @@ template<> void c_generic_network_session_parameter_data<unsigned __int64>::get_
 }
 
 // 0x3fc520
-// @address 0x3fc520 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_network_game_privacy@@@@MAAXXZ
+// @address 0x412010 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@W4e_network_game_privacy@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<e_network_game_privacy>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
@@ -2383,7 +2383,7 @@ template<> void c_generic_network_session_parameter_data<e_network_game_privacy>
 
 
 // 0x3fc550
-// @address 0x3fc550 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EBAJXZ
+// @address 0x415240 ?get_update_payload_size@?$c_generic_network_session_parameter_data@W4e_gui_game_mode@@@@EBAJXZ
 template<> long c_generic_network_session_parameter_data<e_gui_game_mode>::get_update_payload_size() const
 {
     return sizeof(e_gui_game_mode);
@@ -2415,7 +2415,7 @@ template<> void c_generic_network_session_parameter_data<short>::get_update_payl
 }
 
 // 0x3fc598
-// @address 0x3fc598 ?get_update_payload_size@?$c_generic_network_session_parameter_data@F@@EBAJXZ
+// @address 0x415268 ?get_update_payload_size@?$c_generic_network_session_parameter_data@F@@EBAJXZ
 template<> long c_generic_network_session_parameter_data<short>::get_update_payload_size() const
 {
     return sizeof(short);
@@ -2443,7 +2443,7 @@ template<> void c_generic_network_session_parameter_data<s_network_ui_state>::no
 }
 
 // 0x3fc680
-// @address 0x3fc680 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@_N@@MAAXXZ
+// @address 0x415340 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@_N@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<bool>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
@@ -2461,7 +2461,7 @@ template<> bool c_generic_network_session_parameter_data<s_network_ui_state>::ha
 
 
 
-// @address 0x3fc7e0 ?network_session_parameters_get_block536_size@@YAJXZ
+// @address 0x4154c0 ?network_session_parameters_get_block536_size@@YAJXZ
 long network_session_parameters_get_block536_size()
 {
     return 536;
@@ -2469,35 +2469,35 @@ long network_session_parameters_get_block536_size()
 
 
 
-// @address 0x3fc958 ?network_session_parameters_get_block432_size@@YAJXZ
+// @address 0x415638 ?network_session_parameters_get_block432_size@@YAJXZ
 long network_session_parameters_get_block432_size()
 {
     return 432;
 }
 
 // 0x3fca60
-// @address 0x3fca60 ?notify_clear@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@MAAXXZ
+// @address 0x4157e8 ?notify_clear@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress>::notify_clear()
 {
     clear_internal();
 }
 
 // 0x3fcaa0
-// @address 0x3fcaa0 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@MAAXXZ
+// @address 0x415828 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
 }
 
 // 0x3fcac0
-// @address 0x3fcac0 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EBAXJPAX@Z
+// @address 0x415848 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EBAXJPAX@Z
 template<> void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress>::get_update_payload(long peer_index, void *payload) const
 {
     *(s_replicated_life_cycle_matchmaking_progress *)payload = m_data;
 }
 
 // 0x3fcae8
-// @address 0x3fcae8 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EAA_NPBX@Z
+// @address 0x415878 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EAA_NPBX@Z
 template<> bool c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress>::handle_update_payload(const void *payload)
 {
     m_data = *(const s_replicated_life_cycle_matchmaking_progress *)payload;
@@ -2505,7 +2505,7 @@ template<> bool c_generic_network_session_parameter_data<s_replicated_life_cycle
 }
 
 // 0x3fcb18
-// @address 0x3fcb18 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EBAXJPAX@Z
+// @address 0x4158a8 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress>::get_change_request_payload(
     long payload_size, void *payload) const
@@ -2514,7 +2514,7 @@ void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmakin
 }
 
 // 0x3fcb40
-// @address 0x3fcb40 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EAA_NPBX@Z
+// @address 0x4158d0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress@@@@EAA_NPBX@Z
 template<> bool c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress>::handle_change_request_payload(const void *payload)
 {
     const s_replicated_life_cycle_matchmaking_progress *data = (const s_replicated_life_cycle_matchmaking_progress *)payload;
@@ -2526,21 +2526,21 @@ template<> bool c_generic_network_session_parameter_data<s_replicated_life_cycle
 }
 
 // 0x3fcc08
-// @address 0x3fcc08 ?notify_clear@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@MAAXXZ
+// @address 0x415998 ?notify_clear@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress_search_criteria>::notify_clear()
 {
     clear_internal();
 }
 
 // 0x3fcc48
-// @address 0x3fcc48 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@MAAXXZ
+// @address 0x4159d8 ?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@MAAXXZ
 template<> void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress_search_criteria>::notify_transition_state_to_become_host()
 {
     memset(&m_requested_data, 0, sizeof(m_requested_data));
 }
 
 // 0x3fcc68
-// @address 0x3fcc68 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EBAXJPAX@Z
+// @address 0x4159f8 ?get_update_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress_search_criteria>::get_update_payload(
     long peer_index, void *payload) const
@@ -2548,14 +2548,14 @@ void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmakin
     *(s_replicated_life_cycle_matchmaking_progress_search_criteria *)payload = m_data;
 }
 
-// @address 0x3fcc90 ?network_session_parameters_get_block36_size@@YAJXZ
+// @address 0x415a20 ?network_session_parameters_get_block36_size@@YAJXZ
 long network_session_parameters_get_block36_size()
 {
     return 36;
 }
 
 // 0x3fcc98
-// @address 0x3fcc98 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EAA_NPBX@Z
+// @address 0x415a28 ?handle_update_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EAA_NPBX@Z
 template<>
 bool c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress_search_criteria>::handle_update_payload(
     const void *payload)
@@ -2565,7 +2565,7 @@ bool c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmakin
 }
 
 // 0x3fccc8
-// @address 0x3fccc8 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EBAXJPAX@Z
+// @address 0x415a58 ?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EBAXJPAX@Z
 template<>
 void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress_search_criteria>::get_change_request_payload(
     long payload_size, void *payload) const
@@ -2574,7 +2574,7 @@ void c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmakin
 }
 
 // 0x3fccf0
-// @address 0x3fccf0 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EAA_NPBX@Z
+// @address 0x415a80 ?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_replicated_life_cycle_matchmaking_progress_search_criteria@@@@EAA_NPBX@Z
 template<>
 bool c_generic_network_session_parameter_data<s_replicated_life_cycle_matchmaking_progress_search_criteria>::handle_change_request_payload(
     const void *payload)
@@ -2615,7 +2615,7 @@ template<> long c_generic_network_session_parameter_data<s_saved_film_descriptio
     return 0x242;
 }
 
-// @address 0x42d280 network_session_parameters_get_matchmaking_progress_size
+// @address 0x415870 network_session_parameters_get_matchmaking_progress_size
 extern "C" int network_session_parameters_get_matchmaking_progress_size(void)
 {
     return sizeof(s_replicated_life_cycle_matchmaking_progress);
@@ -3000,7 +3000,7 @@ extern "C" s_network_session_parameter_initial_participants *network_session_par
     return participants;
 }
 
-// @address 0x3f66f8 network_session_parameters_decode_update_message
+// @address 0x40f400 network_session_parameters_decode_update_message
 extern "C" bool network_session_parameters_decode_update_message(c_bitstream *bitstream,s_network_message_parameters_update *update_message)
 {
  bool success=true;
@@ -3132,7 +3132,7 @@ c_network_session_parameters::s_network_session_parameters_internal::s_network_s
 {
 }
 
-// @address 0x3f6840 network_session_parameters_decode_change_request_message
+// @address 0x40f548 network_session_parameters_decode_change_request_message
 extern "C" bool network_session_parameters_decode_change_request_message(c_bitstream *stream,s_network_message_parameters_request *request){
  bool success=true;
  stream->read_raw_data("session-id", &request->session_id,64);

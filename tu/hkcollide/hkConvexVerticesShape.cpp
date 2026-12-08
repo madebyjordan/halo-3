@@ -1,16 +1,16 @@
 // hkcollide/hkConvexVerticesShape.obj: from the records 0x1c13e8 0x623c98 0x623cb0 0x623cb8 0x623cc8 0x623d00 0x623ec0 0x624080 0x624288 0x624298 0x6243b0 0x624498 0x624950 0x624970 0x624a58 0x624a80 0x624a90 0x624bb8
 // @flags /TP /O2 /Oc
 #include "phys/phys_base_types.h"
-// @address 0x624298 ?trace_ray_impl@phys_convex_hull_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
-// @address 0x623c98 ?destroy_loaded_convex_hull_shape@@YAXPAX@Z
-// @address 0x623d00 ?get_collision_spheres_impl@phys_convex_hull_shape@@UBAPBVphys_sphere@@PAV2@@Z
-// @address 0x624288 ?get_shape_centre_impl@phys_convex_hull_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x623cb0 ?get_collision_sphere_count_impl@phys_convex_hull_shape@@UBAHXZ
-// @address 0x623cb8 ?fetch_vec_from_array@@YAABVphys_vec4@@PBV1@H@Z
-// @address 0x623cc8 ?get_plane_equations@phys_convex_hull_shape@@QBAABV?$phys_array@Vphys_vec4@@@@XZ
-// @address 0x624950 ?get_aabb_impl@phys_convex_hull_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x624a58 ?fixup_loaded_convex_hull_shape@@YAXPAX@Z
-// @address 0x624a80 ?get_convex_hull_shape_vtable@@YAPBXXZ
+// @address 0x63a578 ?trace_ray_impl@phys_convex_hull_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x63b548 ?destroy_loaded_convex_hull_shape@@YAXPAX@Z
+// @address 0x639fe0 ?get_collision_spheres_impl@phys_convex_hull_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x63a568 ?get_shape_centre_impl@phys_convex_hull_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x639f90 ?get_collision_sphere_count_impl@phys_convex_hull_shape@@UBAHXZ
+// @address 0x639f98 ?fetch_vec_from_array@@YAABVphys_vec4@@PBV1@H@Z
+// @address 0x639fa8 ?get_plane_equations@phys_convex_hull_shape@@QBAABV?$phys_array@Vphys_vec4@@@@XZ
+// @address 0x63ac30 ?get_aabb_impl@phys_convex_hull_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x63ad38 ?fixup_loaded_convex_hull_shape@@YAXPAX@Z
+// @address 0x63ad60 ?get_convex_hull_shape_vtable@@YAPBXXZ
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include "phys/phys_math.h"
@@ -114,7 +114,7 @@ phys_bool phys_convex_hull_shape::trace_ray_impl(const phys_ray_input &input, ph
     return true;
 }
 
-// @address 0x6243b0 ?get_original_vertices@phys_convex_hull_shape@@QBAXAAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x63a690 ?get_original_vertices@phys_convex_hull_shape@@QBAXAAV?$phys_array@Vphys_vec4@@@@@Z
 void phys_convex_hull_shape::get_original_vertices(phys_array<phys_vec4> &vertices) const
 {
     vertices.set_array_size(m_hull_vertex_count);
@@ -131,7 +131,7 @@ void phys_convex_hull_shape::get_aabb_impl(const phys_transform &transform, floa
     phys_aabb_util::compute_bounds(transform, m_aabb_half_extents, m_hull_aabb_center, m_radius + tolerance, out);
 }
 
-// @address 0x624970 ?gather_memory_stats@phys_convex_hull_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x63ac50 ?gather_memory_stats@phys_convex_hull_shape@@UBAXPAVphys_statistics_collector@@@Z
 void phys_convex_hull_shape::gather_memory_stats(phys_statistics_collector *collector) const
 {
     collector->begin_stats_object("CvxVerts", phys_statistics_collector::stat_category_shared, this);
@@ -161,7 +161,7 @@ const void *get_convex_hull_shape_vtable()
     return *(const void **)buffer.storage;
 }
 
-// @address 0x623ec0 ?get_support_vertex_impl@phys_convex_hull_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
+// @address 0x63a1a0 ?get_support_vertex_impl@phys_convex_hull_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
 void phys_convex_hull_shape::get_support_vertex_impl(const phys_vec4 &direction, phys_hull_vertex &supporting_vertex_out) const
 {
     const four_vecs *fv = m_rotated_vertices.m_data;
@@ -205,7 +205,7 @@ void phys_convex_hull_shape::get_support_vertex_impl(const phys_vec4 &direction,
     supporting_vertex_out.set_int24_w(vertex_id);
 }
 
-// @address 0x624080 ?vertex_ids_to_vertices_impl@phys_convex_hull_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x63a360 ?vertex_ids_to_vertices_impl@phys_convex_hull_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
 void phys_convex_hull_shape::vertex_ids_to_vertices_impl(const unsigned short *ids, int id_count, phys_hull_vertex *vertices_out) const
 {
     for (int i = id_count - 1; i >= 0; i--) {
@@ -226,7 +226,7 @@ void phys_convex_hull_shape::vertex_ids_to_vertices_impl(const unsigned short *i
 
 
 
-// @address 0x624498 ?copy_vertex_data@phys_convex_hull_shape@@QAAXPBMHH@Z
+// @address 0x63a778 ?copy_vertex_data@phys_convex_hull_shape@@QAAXPBMHH@Z
 void phys_convex_hull_shape::copy_vertex_data(const float *vertex_in, int byte_stride, int hull_vertex_count)
 {
     m_hull_vertex_count = hull_vertex_count;
@@ -261,14 +261,14 @@ void phys_convex_hull_shape::copy_vertex_data(const float *vertex_in, int byte_s
     m_aabb_half_extents.mul4(phys_simd_scalar(0.5f));
 }
 
-// @address 0x1c13e8 ??_Gphys_convex_hull_shape@@UAAPAXI@Z
-// @address 0x1c1240 ?compute_dma_size@phys_convex_hull_shape@@UBAHH@Z
-// @address 0x623cd0 ?get_first_vertex@phys_convex_hull_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x61acb8 ?get_max_projection@phys_convex_shape@@UBAMABVphys_vec4@@@Z
-// @address 0x61ada8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
-// @address 0x42d298 ?get_shape_container@phys_shape@@UBAPBVphys_shape_container@@XZ
-// @address 0x61acb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
-// @address 0x624a90 ??0phys_convex_hull_shape@@QAA@Uphys_strided_vertices@@ABV?$phys_array@Vphys_vec4@@@@M@Z
+// @address 0x1d1280 ??_Gphys_convex_hull_shape@@UAAPAXI@Z
+// @address 0x1d10d0 ?compute_dma_size@phys_convex_hull_shape@@UBAHH@Z
+// @address 0x639fb0 ?get_first_vertex@phys_convex_hull_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x630eb8 ?get_max_projection@phys_convex_shape@@UBAMABVphys_vec4@@@Z
+// @address 0x630fa8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x1c3400 ?get_shape_container@phys_shape@@UBAPBVphys_shape_container@@XZ
+// @address 0x630eb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
+// @address 0x63ad70 ??0phys_convex_hull_shape@@QAA@Uphys_strided_vertices@@ABV?$phys_array@Vphys_vec4@@@@M@Z
 phys_convex_hull_shape::phys_convex_hull_shape(phys_strided_vertices vertex_in, const phys_array<phys_vec4> &hull_plane_equations, float radius)
     : phys_convex_shape(PHYS_SHAPE_CONVEX_HULL, radius)
 {
@@ -276,7 +276,7 @@ phys_convex_hull_shape::phys_convex_hull_shape(phys_strided_vertices vertex_in, 
     copy_vertex_data(vertex_in.m_vertices, vertex_in.m_vertex_stride_bytes, vertex_in.m_hull_vertex_count);
 }
 
-// @address 0x624bb8 ??0phys_convex_hull_shape@@QAA@PAUfour_vecs@0@HPAVphys_vec4@@HABVphys_aabb@@M@Z
+// @address 0x63ae98 ??0phys_convex_hull_shape@@QAA@PAUfour_vecs@0@HPAVphys_vec4@@HABVphys_aabb@@M@Z
 phys_convex_hull_shape::phys_convex_hull_shape(four_vecs *hull_rotated_vertices, int hull_vertex_count, phys_vec4 *planes,
     int hull_plane_count, const phys_aabb &aabb, float radius)
     : phys_convex_shape(PHYS_SHAPE_CONVEX_HULL, radius),

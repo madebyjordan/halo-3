@@ -83,13 +83,13 @@ private:
     void update_volumes(c_wrapped_array<e_xaudio_output_speaker> speakers, float volume);
     void combine_speaker_output(s_xaudio_platform_output *output, unsigned long speaker_offset, unsigned long speaker_stride, float volume_a, float volume_b);
 };
-// @address 0x332c0 k_mono_spatial_attenuation
-// @rdata 0x820332c0..0x820332c4
+// @address 0x338bc k_mono_spatial_attenuation
+// @rdata 0x820338bc..0x820338c0
 const real_decibel k_mono_spatial_attenuation = { 0.0f };
 // @rdata-end
 
 
-// @address 0xf9528 ?real_gain_to_decibels@@YA?AUreal_decibel@@M@Z
+// @address 0x1093f0 ?real_gain_to_decibels@@YA?AUreal_decibel@@M@Z
 __forceinline float sound_xaudio_real_decibels_to_gain(real_decibel decibels) {
     return (float)exp(decibels.value * 0.115129255f);
 }
@@ -116,7 +116,7 @@ s_xaudio_source_state *c_sound_xaudio_xenon_mix_master::get_mutable_source_state
 const s_xaudio_source_state *c_sound_xaudio_xenon_mix_master::get_source_state(long source) const {
     return &g_xaudio_mix_master.states[source];
 }
-// @address 0x288c88 ?source_update_properties@c_sound_xaudio_xenon_mix_master@@QAAXJPBUs_platform_sound_source_properties@@PBUs_platform_sound_playback_submit_parameters@@_N@Z
+// @address 0x29a150 ?source_update_properties@c_sound_xaudio_xenon_mix_master@@QAAXJPBUs_platform_sound_source_properties@@PBUs_platform_sound_playback_submit_parameters@@_N@Z
 void c_sound_xaudio_xenon_mix_master::source_update_properties(long source, const s_platform_sound_source_properties *properties,
     const s_platform_sound_playback_submit_parameters *submit_parameters, bool force)
 {
@@ -193,7 +193,7 @@ void c_sound_speaker_mixer::set_speaker_volumes(long channel_count, s_xaudio_pla
         break;
     }
     default:
-        // match: 0x289d20: channel counts are restricted to the supported cases
+        // match: 0x29b1e8: channel counts are restricted to the supported cases
         __assume(0);
     }
 }
@@ -217,17 +217,17 @@ inline void c_sound_speaker_mixer::combine_speaker_output(
     (*output)[speaker_offset + 3 * speaker_stride] *= volume_b;
 }
 
-// match: 0x289d20: float_control preserves the stereo-pan helper's single-precision rounding
+// match: 0x29b1e8: float_control preserves the stereo-pan helper's single-precision rounding
 #pragma float_control(precise, on, push)
-// match: 0x289d20: fenv_access preserves the stereo-pan helper's call-site expansion
+// match: 0x29b1e8: fenv_access preserves the stereo-pan helper's call-site expansion
 #pragma fenv_access(on)
 static __forceinline float sound_xaudio_xenon_mix_master_complement_pan(float gain, float zero, float one) {
     float square = gain * gain;
     return __fsqrts(PIN(one - square, zero, one));
 }
-// match: 0x289d20: fenv_access preserves the stereo-pan helper's call-site expansion
+// match: 0x29b1e8: fenv_access preserves the stereo-pan helper's call-site expansion
 #pragma fenv_access(off)
-// match: 0x289d20: float_control preserves the stereo-pan helper's single-precision rounding
+// match: 0x29b1e8: float_control preserves the stereo-pan helper's single-precision rounding
 #pragma float_control(pop)
 __forceinline void c_sound_speaker_mixer::set_equal_power_stereo_pan(float left, float right) {
     m_stereo_volumes[0][1] = sound_xaudio_xenon_mix_master_complement_pan(left, 0.0f, 1.0f);
@@ -258,18 +258,18 @@ static __forceinline void sound_xaudio_xenon_mix_master_mono_speakers(c_wrapped_
     speakers[_xaudio_output_speaker_back_left] = 0.0f;
 }
 
-// @address 0x288e88
+// @address 0x29a350
 void c_sound_xaudio_xenon_mix_master::update_source_hardware_output(
     c_xenon_audio_source_manager *source_manager, c_xenon_audio_voice_manager *voice_manager, long source)
 {
-    // match: 0x288e88: value range assumption guides branch lowering
+    // match: 0x29a350: value range assumption guides branch lowering
     __assume(this == &g_xaudio_mix_master);
-    // match: 0x288e88: value range assumption guides branch lowering
+    // match: 0x29a350: value range assumption guides branch lowering
     __assume(source_manager == &g_xaudio_source_manager);
-    // match: 0x288e88: value range assumption guides branch lowering
+    // match: 0x29a350: value range assumption guides branch lowering
     __assume(voice_manager == &g_xaudio_voice_manager);
     c_platform_source_datum *source_datum = source_manager->get_source(source);
-    // match: 0x288e88: test playing directly; a named predicate shifts the unrolled sample-field boundary.
+    // match: 0x29a350: test playing directly; a named predicate shifts the unrolled sample-field boundary.
     if (source_datum->is_playing())
     {
         long channel_count = source_datum->get_sound_channel_count();
@@ -281,21 +281,21 @@ void c_sound_xaudio_xenon_mix_master::update_source_hardware_output(
         float unspatialized_gain = sound_xaudio_xenon_mix_master_hardware_gain(state->unspatialized_gain);
         float spatialized_gain = 0.0f;
         long output_mode;
-        // match: 0x288e88: keep this predicate named so the third spatial sample ends its symbol chunk.
+        // match: 0x29a350: keep this predicate named so the third spatial sample ends its symbol chunk.
         if (bool special_output = sound_xaudio_test_flag(state->flags, 11))
             output_mode = state->channel == -1 ? 3 : 1;
         else
             output_mode = state->channel == -1 ? 0 : 2;
         float mono_spatialized_gain = 0.0f;
-        // match: 0x288e88: shared counters preserve the blend field boundary and scale-loop operand ranks.
+        // match: 0x29a350: shared counters preserve the blend field boundary and scale-loop operand ranks.
         long sample, count;
 
-        // match: 0x288e88: omit the unused predicate local to preserve the sample-field boundary.
+        // match: 0x29a350: omit the unused predicate local to preserve the sample-field boundary.
         if (sound_xaudio_test_flag(state->flags, 9))
         {
             source_get_output(source, source_datum->get_sound_channel_count(), &final_output);
         }
-        // match: 0x288e88: omit the unused predicate local to preserve the sample-field boundary.
+        // match: 0x29a350: omit the unused predicate local to preserve the sample-field boundary.
         else if (sound_xaudio_test_flag(state->flags, 5))
         {
             final_output.resize(channel_count * 6);
@@ -318,7 +318,7 @@ void c_sound_xaudio_xenon_mix_master::update_source_hardware_output(
             real_decibel attenuation = source_datum->get_sound_channel_count() == 2
                 ? g_xaudio_mix_master.global_mix.spatial_attenuation : k_mono_spatial_attenuation;
             spatialized_gain = sound_xaudio_xenon_mix_master_hardware_gain(state->spatialized_gain + attenuation);
-            // match: 0x288e88: construct both temporary outputs only in the branch that fills them.
+            // match: 0x29a350: construct both temporary outputs only in the branch that fills them.
             s_xaudio_platform_output unspatialized_output;
             s_xaudio_platform_output spatial_output;
             source_get_output(source, source_datum->get_sound_channel_count(), &unspatialized_output);
@@ -331,7 +331,7 @@ void c_sound_xaudio_xenon_mix_master::update_source_hardware_output(
             final_output.resize(source_datum->get_sound_channel_count() * 6);
             for (sample = 0, count = spatial_output.count(); sample < count; ++sample)
                 final_output[sample] = unspatialized_output[sample] * unspatialized_gain + spatial_output[sample] * spatialized_gain;
-            // match: 0x288e88: omit the unused predicate local to preserve the sample-field boundary.
+            // match: 0x29a350: omit the unused predicate local to preserve the sample-field boundary.
             if (sound_xaudio_test_flag(state->flags, 11))
                 final_output.attenuation_loss = spatial_output.attenuation_loss;
         }
@@ -340,7 +340,7 @@ void c_sound_xaudio_xenon_mix_master::update_source_hardware_output(
             real_decibel attenuation = source_datum->get_sound_channel_count() == 2
                 ? g_xaudio_mix_master.global_mix.spatial_attenuation : k_mono_spatial_attenuation;
             mono_spatialized_gain = sound_xaudio_xenon_mix_master_hardware_gain(attenuation);
-            // match: 0x288e88: construct both temporary outputs only in the branch that fills them.
+            // match: 0x29a350: construct both temporary outputs only in the branch that fills them.
             s_xaudio_platform_output unspatialized_output;
             s_xaudio_platform_output spatial_output;
             source_get_output(source, source_datum->get_sound_channel_count(), &unspatialized_output);
@@ -362,7 +362,7 @@ void c_sound_xaudio_xenon_mix_master::update_source_hardware_output(
             final_output.reverb_level *= unspatialized_gain;
             for (sample = 0, count = final_output.count(); sample < count; ++sample)
             {
-                // match: 0x288e88: snapshot each gain before applying the channel scale.
+                // match: 0x29a350: snapshot each gain before applying the channel scale.
                 float &gain = final_output[sample];
                 const float &value = +gain;
                 gain = value * unspatialized_gain;
@@ -461,7 +461,7 @@ void c_sound_xaudio_xenon_mix_master::update_source_hardware_output(
             {
                 do
                 {
-                    // match: 0x288e88: inline both single-use locals to preserve the sample-field boundary.
+                    // match: 0x29a350: inline both single-use locals to preserve the sample-field boundary.
                     attenuation_entries[attenuation_channel].EntryIndex = (unsigned char)attenuation_channel;
                     attenuation_entries[attenuation_channel].Volume = state->channel == 0 ? final_output.attenuation_loss : 0.0f;
                 } while (++attenuation_channel < channel_count);
@@ -494,7 +494,7 @@ void c_sound_xaudio_xenon_mix_master::update_source_hardware_output(
     }
 }
 
-// @address 0x289d20
+// @address 0x29b1e8
 void c_sound_xaudio_xenon_mix_master::source_get_output(long source, long channel_count, s_xaudio_platform_output *output) {
     const c_sound_xaudio_xenon_mix_master *master = &g_xaudio_mix_master;
     const s_xaudio_source_state *state = &master->states[source];

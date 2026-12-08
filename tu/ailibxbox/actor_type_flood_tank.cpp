@@ -10,9 +10,9 @@
 #include "ai/prop_ref_datum.h"
 #include "ai/prop_datum.h"
 #include "cseries/cseries.h"
-// @address 0x573a60 ?tank_morph_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x573b18 ?tank_morph_next@@YAFJPAVc_behavior_state@@0@Z
-// @address 0x573ca0 ?pureform_tank_throttle_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58d828 ?tank_morph_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x58d8e0 ?tank_morph_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58da68 ?pureform_tank_throttle_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
 #include <math.h>
 #include "ai/actor_datum.h"
 
@@ -32,7 +32,7 @@ struct s_behavior_input;
 struct s_behavior_arguments;
 #define actor_data tls_actor_data()
 #define actor_get(actor_index) datum_get<actor_datum>(actor_data, (actor_index))
-// match: 0x573b18 uses this existing inline form; 0x573e68 calls the out-of-line actor_get_current_form.
+// match: 0x58d8e0 uses this existing inline form; 0x573e68 calls the out-of-line actor_get_current_form.
 static __forceinline e_pureform actor_type_flood_tank_get_current_form(long actor_index)
 {
     e_pureform form = (e_pureform)NONE;
@@ -79,7 +79,7 @@ short tank_morph_next(long actor_index, c_behavior_state *state, c_behavior_stat
     return result;
 }
 
-// @address 0x573ba8 ?tank_morph_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58d970 ?tank_morph_perform@@YA_NJPAVc_behavior_state@@@Z
 bool tank_morph_perform(long actor_index, c_behavior_state *state)
 {
     bool reached = false;
@@ -173,7 +173,7 @@ short pureform_tank_throttle_control_get_impulse(long actor_index, c_behavior_st
 }
 
 // 0x573e68 (pureform_tank_distance_damage_morph_get_impulse)
-// @address 0x573e68 ?pureform_tank_distance_damage_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58dc30 ?pureform_tank_distance_damage_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short pureform_tank_distance_damage_morph_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = actor_get(actor_index);
@@ -232,25 +232,25 @@ short pureform_tank_distance_damage_morph_get_impulse(long actor_index, c_behavi
     return -1;
 }
 
-// @address 0x42d380 ?tank_morph_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?tank_morph_activate@@YA_NJPAVc_behavior_state@@@Z
 bool tank_morph_activate(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x5bec98 ?tank_morph_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?tank_morph_control@@YAXJPAVc_behavior_state@@@Z
 void tank_morph_control(long, c_behavior_state *)
 {
 }
 
-// @address 0x7c5a88 ?pureform_tank_distance_damage_morph_impulse@@3VBehavior_impulse@@A
+// @address 0x7e64e8 ?pureform_tank_distance_damage_morph_impulse@@3VBehavior_impulse@@A
 Behavior_impulse pureform_tank_distance_damage_morph_impulse = Behavior_impulse(170, 0x3ff007c0,
     pureform_tank_distance_damage_morph_get_impulse);
 
-// @address 0x7c5a74 ?pureform_tank_throttle_control_impulse@@3VBehavior_impulse@@A
+// @address 0x7e64d4 ?pureform_tank_throttle_control_impulse@@3VBehavior_impulse@@A
 Behavior_impulse pureform_tank_throttle_control_impulse = Behavior_impulse(171, -1,
     pureform_tank_throttle_control_get_impulse);
 
-// @address 0x7c5a28 ?pureform_tank_morph_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e6488 ?pureform_tank_morph_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior pureform_tank_morph_behavior = Primitive_behavior(173, -1, tank_morph_get_desire,
     tank_morph_next, tank_morph_activate, 0, -1, tank_morph_perform, tank_morph_control);

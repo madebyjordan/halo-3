@@ -107,23 +107,23 @@ typedef unsigned char (*network_join_to_remote_squad_raw_fn)(bool, unsigned char
     const s_transport_secure_address *);
 
 // @flags /TP /O2
-// @address 0x4797a8 ?user_interface_networking_get_final_game_results@@YAPBVc_game_results@@XZ
-// @address 0x3b2110 ?user_interface_networking_get_closed@@YA_NXZ
-// @address 0x4791e0 ?user_interface_networking_get_saved_game_controller@@YA?AW4e_controller_index@@XZ
-// @address 0x479260 ?user_interface_networking_build_is_compatible@@YA_NJJJ@Z
+// @address 0x490720 ?user_interface_networking_get_final_game_results@@YAPBVc_game_results@@XZ
+// @address 0x3c8520 ?user_interface_networking_get_closed@@YA_NXZ
+// @address 0x490158 ?user_interface_networking_get_saved_game_controller@@YA?AW4e_controller_index@@XZ
+// @address 0x4901d8 ?user_interface_networking_build_is_compatible@@YA_NJJJ@Z
 
 
-// @address 0xf11308 g_network_life_cycle_globals
+// @address 0xf6db48 g_network_life_cycle_globals
 
 extern "C" {
-// @address 0x897588 g_user_interface_networking_globals
+// @address 0x8b9100 g_user_interface_networking_globals
 s_user_interface_networking_globals g_user_interface_networking_globals;
-// @address 0x8976a8 g_user_interface_matchmaking_progress
+// @address 0x8b9220 g_user_interface_matchmaking_progress
 s_life_cycle_matchmaking_progress g_user_interface_matchmaking_progress = { 0 };
 }
 
-// match: 0x8c3d0: start_pending and start_state load at -0x110/-0x10c off the matchmaking-progress base, not +0x10/+0x14
-// off the networking globals. match: 0x479de0: show_teams is read and written at -0x94 off the progress base the
+// match: 0x9c358: start_pending and start_state load at -0x110/-0x10c off the matchmaking-progress base, not +0x10/+0x14
+// off the networking globals. match: 0x490d58: show_teams is read and written at -0x94 off the progress base the
 // function holds in r30 for the progress copy; naming the global loads a second base and drops the r30 save.
 static __forceinline s_user_interface_networking_globals *uinl_networking_globals_from_progress()
 {
@@ -136,7 +136,7 @@ static __forceinline s_user_interface_networking_globals *uinl_networking_global
 }
 
 
-// match: 0x479b58: enum accessors add a second comparison after the unsigned test.
+// match: 0x490ad0: enum accessors add a second comparison after the unsigned test.
 
 
 bool user_interface_networking_get_closed(void)
@@ -154,7 +154,7 @@ bool user_interface_networking_get_closed(void)
 }
 
 
-// @address 0x478fd0 user_interface_networking_is_throttled
+// @address 0x48ff48 user_interface_networking_is_throttled
 extern "C" bool user_interface_networking_is_throttled(void)
 {
     bool result = false;
@@ -316,7 +316,7 @@ bool user_interface_networking_build_is_compatible(long type, long version, long
 }
 
 
-// @address 0x4792b0 user_interface_networking_set_pre_game_state
+// @address 0x490228 user_interface_networking_set_pre_game_state
 bool user_interface_networking_set_pre_game_state(void)
 {
     bool result = false;
@@ -326,7 +326,7 @@ bool user_interface_networking_set_pre_game_state(void)
 }
 
 
-// @address 0x4795f8 ?user_interface_networking_get_session_advertisement@@YA?AW4e_gui_network_session_advertisement_mode@@XZ
+// @address 0x490570 ?user_interface_networking_get_session_advertisement@@YA?AW4e_gui_network_session_advertisement_mode@@XZ
 e_gui_network_session_advertisement_mode user_interface_networking_get_session_advertisement(void)
 {
     e_gui_network_session_advertisement_mode result = _network_advertise_offline;
@@ -348,7 +348,7 @@ e_gui_network_session_advertisement_mode user_interface_networking_get_session_a
 }
 
 
-// @address 0x4796b0 ?user_interface_networking_get_current_party_size@@YAJXZ
+// @address 0x490628 ?user_interface_networking_get_current_party_size@@YAJXZ
 long user_interface_networking_get_current_party_size(void)
 {
     long party_size;
@@ -357,7 +357,7 @@ long user_interface_networking_get_current_party_size(void)
     return party_size;
 }
 
-// @address 0x479710 ?user_interface_networking_set_closed@@YA_N_N@Z
+// @address 0x490688 ?user_interface_networking_set_closed@@YA_N_N@Z
 bool user_interface_networking_set_closed(bool closed)
 {
     bool result = false;
@@ -379,7 +379,7 @@ const c_game_results *user_interface_networking_get_final_game_results()
 }
 
 
-// @address 0x479ce8 ?user_interface_networking_notify_booted_from_session@@YAXW4e_network_session_type@@W4e_network_session_boot_reason@@@Z
+// @address 0x490c60 ?user_interface_networking_notify_booted_from_session@@YAXW4e_network_session_type@@W4e_network_session_boot_reason@@@Z
 void user_interface_networking_notify_booted_from_session(e_network_session_type, e_network_session_boot_reason reason)
 {
     if (reason != _network_session_boot_reason_player_booted_player) {
@@ -392,7 +392,7 @@ void user_interface_networking_notify_booted_from_session(e_network_session_type
     user_interface_leave_squad(0);
 }
 
-// @address 0x479d50 user_interface_networking_post_error_message
+// @address 0x490cc8 user_interface_networking_post_error_message
 extern "C" void user_interface_networking_post_error_message(s_saved_game_item_metadata *error, long string_id)
 {
     c_static_wchar_string<1024> global_string;
@@ -403,7 +403,7 @@ extern "C" void user_interface_networking_post_error_message(s_saved_game_item_m
     g_gui_error_manager.post_error_with_custom_message(string_id, 0, message.get_string(), k_any_controller, false, false);
 }
 
-// @address 0x479ee0 user_interface_networking_is_team_switching_allowed
+// @address 0x490e58 user_interface_networking_is_team_switching_allowed
 extern "C" int user_interface_networking_is_team_switching_allowed(void)
 {
     int result = 0;
@@ -431,7 +431,7 @@ static __forceinline bool user_interface_networking_join_is_silent()
     }
     return result;
 }
-// @address 0x47a2a8 ?user_interface_networking_join_update@@YAXXZ
+// @address 0x491220 ?user_interface_networking_join_update@@YAXXZ
 void user_interface_networking_join_update(void)
 {
     long join_result = network_join_is_any_join_in_progress();
@@ -513,10 +513,10 @@ static __forceinline void user_interface_networking_get_last_game_setup(s_gui_ga
     memcpy(last_game_setup, global_preferences_get_game_setup_storage(), sizeof(s_gui_game_setup_storage));
 }
 
-// @address 0x47a690 user_interface_networking_reset_theater_campaign
+// @address 0x491608 user_interface_networking_reset_theater_campaign
 extern "C" void user_interface_networking_reset_theater_campaign(void)
 {
-    // match: 0x47a690: constructs the three mode settings without the outer setup constructor.
+    // match: 0x491608: constructs the three mode settings without the outer setup constructor.
     unsigned char last_game_setup_storage[sizeof(s_gui_game_setup_storage)];
     s_gui_game_setup_storage *last_game_setup = reinterpret_cast<s_gui_game_setup_storage *>(last_game_setup_storage);
     last_game_setup->multiplayer_settings.s_gui_game_setup_storage::s_multiplayer_settings::s_multiplayer_settings();
@@ -560,7 +560,7 @@ static __forceinline bool uinl_network_life_cycle_in_target_session(c_network_se
             result = session && !((const c_network_session *)session)->leaving_session() && session->session_type() == 1; \
     } while (0)
 
-// @address 0x8c3d0 user_interface_networking_get_current_location
+// @address 0x9c358 user_interface_networking_get_current_location
 extern "C" long user_interface_networking_get_current_location(void)
 {
     long result = -1;
@@ -594,7 +594,7 @@ extern "C" long user_interface_networking_get_current_location(void)
                     result = 5;
                     break;
                 default:
-                    // match: 0x8c3d0: assume keeps the progress-type switch range-check-free; removal adds addi/cmplwi/bgt guards and wider jump tables
+                    // match: 0x9c358: assume keeps the progress-type switch range-check-free; removal adds addi/cmplwi/bgt guards and wider jump tables
                     __assume(0);
                 }
             }
@@ -606,7 +606,7 @@ extern "C" long user_interface_networking_get_current_location(void)
             result = 5;
             break;
         default:
-            // match: 0x8c3d0: assume keeps the location switch range-check-free; removal adds addi/cmplwi/bgt guards and wider jump tables
+            // match: 0x9c358: assume keeps the location switch range-check-free; removal adds addi/cmplwi/bgt guards and wider jump tables
             __assume(0);
         }
     } else {
@@ -619,7 +619,7 @@ extern "C" long user_interface_networking_get_current_location(void)
     return result;
 }
 
-// @address 0x478c48 user_interface_networking_dialogs_handle_results
+// @address 0x48fbc0 user_interface_networking_dialogs_handle_results
 extern "C" bool user_interface_networking_dialogs_handle_results(const c_dialog_result_message *message)
 {
     bool handled = false;
@@ -729,7 +729,7 @@ static __forceinline bool uinl_advert_session_established(c_network_session *ses
         result = true;
         break;
     default:
-        // match: 0x479300: assume keeps the session-state switch a compare chain; removal lowers it to a range-checked jump table
+        // match: 0x490278: assume keeps the session-state switch a compare chain; removal lowers it to a range-checked jump table
         __assume(0);
     }
     return result;
@@ -760,7 +760,7 @@ static __forceinline bool uinl_advert_session_established(c_network_session *ses
         } \
     } while (0)
 
-// @address 0x479300 user_interface_networking_set_session_advertisement
+// @address 0x490278 user_interface_networking_set_session_advertisement
 extern "C" bool user_interface_networking_set_session_advertisement(long advertisement)
 {
     bool success = false;
@@ -821,7 +821,7 @@ static __forceinline void uinl_matchmaking_get_matchmaking_progress(s_life_cycle
     network_life_cycle_get_matchmaking_progress(p);
     g_user_interface_matchmaking_progress = *p;
 }
-// @address 0x479de0 ?user_interface_networking_should_show_teams@@YA_NXZ
+// @address 0x490d58 ?user_interface_networking_should_show_teams@@YA_NXZ
 bool user_interface_networking_should_show_teams(void)
 {
     bool result = false;
@@ -845,7 +845,7 @@ bool user_interface_networking_should_show_teams(void)
     return result;
 }
 
-// @address 0x479f48 user_interface_networking_has_found_game
+// @address 0x490ec0 user_interface_networking_has_found_game
 extern "C" int user_interface_networking_has_found_game(void)
 {
     int result = 0;
@@ -871,7 +871,7 @@ extern "C" int user_interface_networking_has_found_game(void)
 }
 
 // 0x48c070: first child of a widget whose type (m_type, 0x08) matches.
-// @address 0x48c070 gui_widget_find_child_by_name
+// @address 0x4a3250 gui_widget_find_child_by_name
 extern "C" c_gui_widget *gui_widget_find_child_by_name(c_gui_widget *widget, e_gui_widget_type type)
 {
     c_gui_widget *child;
@@ -882,7 +882,7 @@ extern "C" c_gui_widget *gui_widget_find_child_by_name(c_gui_widget *widget, e_g
     return child;
 }
 
-// @address 0x4c53b8 user_interface_initialize_coop_game_settings
+// @address 0x4dd208 user_interface_initialize_coop_game_settings
 extern "C" void user_interface_initialize_coop_game_settings(int unused_context, int controller_index)
 {
     game_options options;
@@ -928,7 +928,7 @@ static __forceinline bool uinl_join_leader_with_same_class(bool no_remote_player
         session_class == network_squad_session_get_session_class();
 }
 
-// @address 0x4797f8 ?user_interface_join_remote_session@@YAX_NW4e_network_session_class@@PBUs_transport_secure_identifier@@PBUs_transport_secure_address@@PBUs_transport_secure_key@@@Z
+// @address 0x490770 ?user_interface_join_remote_session@@YAX_NW4e_network_session_class@@PBUs_transport_secure_identifier@@PBUs_transport_secure_address@@PBUs_transport_secure_key@@@Z
 void user_interface_join_remote_session(bool from_title, e_network_session_class session_class,
     const s_transport_secure_identifier *session_id, const s_transport_secure_address *host_address,
     const s_transport_secure_key *key)
@@ -1033,7 +1033,7 @@ void user_interface_join_remote_session(bool from_title, e_network_session_class
 }
 
 
-// @address 0x479b58 ?user_interface_networking_handle_join_dialog_result@@YA_NPBVc_dialog_result_message@@@Z
+// @address 0x490ad0 ?user_interface_networking_handle_join_dialog_result@@YA_NPBVc_dialog_result_message@@@Z
 bool user_interface_networking_handle_join_dialog_result(const c_dialog_result_message *message)
 {
     s_user_interface_networking_globals &uinl_join_globals = g_user_interface_networking_globals;
@@ -1112,7 +1112,7 @@ static __forceinline bool uinl_start_game_peers_established(void)
     bool result = false;
     c_network_session *session = 0;
     if (user_interface_squad_try_and_get_session((s_network_session **)&session)) {
-        // match: 0x47a028: assume keeps the globals ref in r30; removal swaps it with rlwinm temps into r31 (15 reg-only insns)
+        // match: 0x490fa0: assume keeps the globals ref in r30; removal swaps it with rlwinm temps into r31 (15 reg-only insns)
         __assume(session != 0);
         result = ((c_network_session *)session)->get_session_membership()->all_peers_established();
     }
@@ -1126,7 +1126,7 @@ static __forceinline bool uinl_game_globals_game_in_progress(game_globals_storag
     return result;
 }
 
-// @address 0x47a028 ?user_interface_networking_start_game_when_ready_update@@YAXXZ
+// @address 0x490fa0 ?user_interface_networking_start_game_when_ready_update@@YAXXZ
 void user_interface_networking_start_game_when_ready_update(void)
 {
     s_user_interface_networking_globals &uinl_start_globals = g_user_interface_networking_globals;
@@ -1175,7 +1175,7 @@ void user_interface_networking_start_game_when_ready_update(void)
 }
 
 
-// @address 0x497c48 ?process_message@c_start_menu_screen_widget@@UAA_NPBVc_message@@@Z
+// @address 0x4aef38 ?process_message@c_start_menu_screen_widget@@UAA_NPBVc_message@@@Z
 bool c_start_menu_screen_widget::process_message(const c_message *input_message)
 {
     c_start_menu_screen_widget *self = this;
@@ -1253,7 +1253,7 @@ static __forceinline bool user_interface_networking_dialog_is_active(s_user_inte
     return result;
 }
 
-// @address 0x478648 ?user_interface_network_dialogs_update@@YAXXZ
+// @address 0x48f5c0 ?user_interface_network_dialogs_update@@YAXXZ
 void user_interface_network_dialogs_update()
 {
     s_user_interface_networking_globals &globals = g_user_interface_networking_globals;

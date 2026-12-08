@@ -10,7 +10,7 @@
 #include "game/player_types.h"
 #include "camera/observer.h"
 #include "camera/authored_camera.h"
-// @address 0x761454 ?g_observer_default_field_of_view@@3MA
+// @address 0x781494 ?g_observer_default_field_of_view@@3MA
 #include "game/director_perspective_types.h"
 
 
@@ -22,15 +22,15 @@
 #include "camera/observer_command.h"
 #include "camera/camera_types.h"
 #include "saved_games/saved_film_timer_globals.h"
-// @address 0x86ce0 ?get_target@c_camera@@UBAJXZ
-// @address 0x94e3b0 g_saved_film_timer_globals
+// @address 0x96ce0 ?get_target@c_camera@@UBAJXZ
+// @address 0x970410 g_saved_film_timer_globals
 
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
 #if !defined(_XBOX) || defined(__clang__)
 s_camera_globals g_camera_globals;
 #endif
 
-// @address 0x297e30 ?get_perspective@c_authored_camera@@UBA?AW4e_director_perspective@@XZ
+// @address 0x2a9288 ?get_perspective@c_authored_camera@@UBA?AW4e_director_perspective@@XZ
 e_director_perspective c_authored_camera::get_perspective() const
 {
     return m_sub_camera_active ? _director_perspective_first_person : _director_perspective_authored;
@@ -65,7 +65,7 @@ static __forceinline long authored_camera_player_index_from_absolute(long absolu
     return ((unsigned long)player->identifier << 16) | absolute_index;
 }
 
-// @address 0x297e78 ?update@c_authored_camera@@UAAXJMPAUs_observer_command@@@Z
+// @address 0x2a92d0 ?update@c_authored_camera@@UAAXJMPAUs_observer_command@@@Z
 void c_authored_camera::update(long user_index, float elapsed_time, s_observer_command *command)
 {
     bool sub_camera_active = false;
@@ -121,7 +121,7 @@ void c_authored_camera::update(long user_index, float elapsed_time, s_observer_c
 
 
 
-// @address 0x2980f0 authored_camera_clear_target
+// @address 0x2a9548 authored_camera_clear_target
 void authored_camera_clear_target(c_authored_camera *camera, long object_index)
 {
     if (camera->m_camera.get_target() == object_index)

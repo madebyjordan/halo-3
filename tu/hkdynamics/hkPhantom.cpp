@@ -1,10 +1,10 @@
 // hkdynamics/hkPhantom.obj: from the records 0x657bf0 0x657c68 0x657ce0 0x657d48 0x657db8 0x657e28 0x657e98 0x657f10 0x657f88 0x657ff8 0x658068 0x658120 0x6581b0 0x658278
 // @flags /TP /O2
-// @address 0x657bf0 ??$compact_null_pointers@Vphys_volume_listener@@@@YAXAAV?$phys_array@PAVphys_volume_listener@@@@@Z
-// @address 0x657c68 ??$compact_null_pointers@Vphys_volume_overlap_listener@@@@YAXAAV?$phys_array@PAVphys_volume_overlap_listener@@@@@Z
-// @address 0x657f88 ?add_volume_listener@phys_volume@@QAAXPAVphys_volume_listener@@@Z
-// @address 0x657ff8 ?add_volume_overlap_listener@phys_volume@@QAAXPAVphys_volume_overlap_listener@@@Z
-// @address 0x63b350 ??1phys_world_object@@MAA@XZ
+// @address 0x66de50 ??$compact_null_pointers@Vphys_volume_listener@@@@YAXAAV?$phys_array@PAVphys_volume_listener@@@@@Z
+// @address 0x66dec8 ??$compact_null_pointers@Vphys_volume_overlap_listener@@@@YAXAAV?$phys_array@PAVphys_volume_overlap_listener@@@@@Z
+// @address 0x66e1e8 ?add_volume_listener@phys_volume@@QAAXPAVphys_volume_listener@@@Z
+// @address 0x66e258 ?add_volume_overlap_listener@phys_volume@@QAAXPAVphys_volume_overlap_listener@@@Z
+// @address 0x6515b0 ??1phys_world_object@@MAA@XZ
 #include "phys/phys_world_op_queue.h"
 #include "phys/phys_dynamics.h"
 #include "phys/phys_statistics_collector.h"
@@ -39,14 +39,14 @@ void compact_null_pointers(phys_array<T *> &array)
 
 
 
-// @address 0x657e98 ?remove_volume_listener@phys_volume@@QAAXPAVphys_volume_listener@@@Z
+// @address 0x66e0f8 ?remove_volume_listener@phys_volume@@QAAXPAVphys_volume_listener@@@Z
 void phys_volume::remove_volume_listener(phys_volume_listener *listener)
 {
     int index = m_volume_listeners.array_index_of(listener);
     m_volume_listeners.remove_at_and_copy(index);
 }
 
-// @address 0x657f10 ?remove_volume_overlap_listener@phys_volume@@QAAXPAVphys_volume_overlap_listener@@@Z
+// @address 0x66e170 ?remove_volume_overlap_listener@phys_volume@@QAAXPAVphys_volume_overlap_listener@@@Z
 void phys_volume::remove_volume_overlap_listener(phys_volume_overlap_listener *listener)
 {
     int index = m_overlap_listeners.array_index_of(listener);
@@ -64,7 +64,7 @@ void phys_volume::add_volume_overlap_listener(phys_volume_overlap_listener *list
 }
 
 
-// @address 0x658068 ?gather_memory_stats@phys_volume@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x66e2c8 ?gather_memory_stats@phys_volume@@UBAXPAVphys_statistics_collector@@@Z
 void phys_volume::gather_memory_stats(phys_statistics_collector *collector) const
 {
     phys_world_object::gather_memory_stats(collector);
@@ -73,11 +73,11 @@ void phys_volume::gather_memory_stats(phys_statistics_collector *collector) cons
 }
 
 
-// @address 0x6581b0 ?free_internal_arrays@phys_volume@@UAAXXZ
+// @address 0x66e410 ?free_internal_arrays@phys_volume@@UAAXXZ
 
 
 
-// @address 0x658120 ??1phys_volume@@UAA@XZ
+// @address 0x66e380 ??1phys_volume@@UAA@XZ
 phys_volume::~phys_volume()
 {
     notify_volume_deleted();
@@ -91,12 +91,12 @@ void phys_volume::free_internal_arrays()
         m_volume_listeners.clear_and_deallocate();
 }
 
-// @address 0x5bec98 ?update_compound_filter@phys_volume@@UAAXXZ
+// @address 0x233de8 ?update_compound_filter@phys_volume@@UAAXXZ
 void phys_volume::update_compound_filter()
 {
 }
 
-// @address 0x657ce0 ?notify_volume_deleted@phys_volume@@IAAXXZ
+// @address 0x66df40 ?notify_volume_deleted@phys_volume@@IAAXXZ
 void phys_volume::notify_volume_deleted()
 {
     phys_array<phys_volume_listener *> &a = m_volume_listeners;
@@ -108,7 +108,7 @@ void phys_volume::notify_volume_deleted()
     }
 }
 
-// @address 0x657db8 ?notify_volume_added@phys_volume@@QAAXXZ
+// @address 0x66e018 ?notify_volume_added@phys_volume@@QAAXXZ
 void phys_volume::notify_volume_added()
 {
     for (int i = m_volume_listeners.getSize() - 1; i >= 0; --i) {
@@ -120,7 +120,7 @@ void phys_volume::notify_volume_added()
     compact_null_pointers(m_volume_listeners);
 }
 
-// @address 0x657e28 ?notify_volume_shape_set@phys_volume@@QAAXXZ
+// @address 0x66e088 ?notify_volume_shape_set@phys_volume@@QAAXXZ
 void phys_volume::notify_volume_shape_set()
 {
     for (int i = m_volume_listeners.getSize() - 1; i >= 0; --i) {
@@ -132,7 +132,7 @@ void phys_volume::notify_volume_shape_set()
     compact_null_pointers(m_volume_listeners);
 }
 
-// @address 0x657d48 ?notify_volume_removed@phys_volume@@QAAXXZ
+// @address 0x66dfa8 ?notify_volume_removed@phys_volume@@QAAXXZ
 void phys_volume::notify_volume_removed()
 {
     for (int i = m_volume_listeners.getSize() - 1; i >= 0; --i) {
@@ -154,7 +154,7 @@ namespace phys_world_op {
 
 
 
-// @address 0x658278 ?update_broadphase@phys_volume@@QAAXABVphys_aabb@@@Z
+// @address 0x66e4d8 ?update_broadphase@phys_volume@@QAAXABVphys_aabb@@@Z
 void phys_volume::update_broadphase(const phys_aabb &aabb)
 {
     if (m_world != 0) {

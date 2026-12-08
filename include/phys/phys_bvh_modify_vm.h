@@ -4,7 +4,7 @@
 #include "phys/phys_bvh_obb_vm.h"
 
 extern "C" {
- // @address 0x7ceb80 g_phys_bvh_modify_flying_colors
+ // @address 0x7efc00 g_phys_bvh_modify_flying_colors
  extern char g_phys_bvh_modify_flying_colors;
 }
 class phys_bvh_modifier {

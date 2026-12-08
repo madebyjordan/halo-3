@@ -55,10 +55,10 @@
 #include "main/loading.h"
 
 // @flags /TP /O2 /Oc
-// @address 0x7db1d4 g_async_file_io_error
-// @address 0x8a1ead g_utility_drive_mounted
-// @address 0x84310 ?cache_file_block_until_not_busy@@YAXXZ
-// @address 0x1f5aa0 ?cached_map_file_get_size@@YAKW4e_map_file_index@@@Z
+// @address 0x7fc254 g_async_file_io_error
+// @address 0x8c3f05 g_utility_drive_mounted
+// @address 0x94310 ?cache_file_block_until_not_busy@@YAXXZ
+// @address 0x206030 ?cached_map_file_get_size@@YAKW4e_map_file_index@@@Z
 
 enum e_map_file_index;
 
@@ -165,7 +165,7 @@ while(async_category_in_queue(categories[i])) SwitchToThread();
 }
 
 
-// @address 0x1b3790 cache_files_windows_update_load_status
+// @address 0x1c3770 cache_files_windows_update_load_status
 extern "C" void cache_files_windows_update_load_status(s_cache_files_windows_load_status *status, short progress, const char *path)
 {
     if (status->file_index != -1) {
@@ -182,7 +182,7 @@ extern "C" void cache_files_windows_update_load_status(s_cache_files_windows_loa
 
 // 0x1f31c0
 
-// @address 0x1f31c0 ?finish@s_cache_files_windows_stream_state@@UAA_NPAV?$c_basic_buffer@X@@@Z
+// @address 0x203690 ?finish@s_cache_files_windows_stream_state@@UAA_NPAV?$c_basic_buffer@X@@@Z
 bool s_cache_files_windows_stream_state::finish(c_basic_buffer<void> *result)
 {
   unsigned char done = cache_files_windows_test_wait_request(this);
@@ -194,7 +194,7 @@ bool s_cache_files_windows_stream_state::finish(c_basic_buffer<void> *result)
   return valid;
 }
 
-// @address 0x1f3228 cache_files_windows_test_wait_request
+// @address 0x2036f8 cache_files_windows_test_wait_request
 extern "C" unsigned char cache_files_windows_test_wait_request(s_cache_files_windows_stream_state *request)
 {
   if (request->io_pending.peek() != 0) {
@@ -220,7 +220,7 @@ static __forceinline bool cache_files_windows_valid_index(long index)
     return index >= 0 && index < 15;
 }
 
-// @address 0x1f36d8 cached_map_file_exists
+// @address 0x203c00 cached_map_file_exists
 extern "C" bool cached_map_file_exists(const char *path)
 {
     bool result = false;
@@ -233,7 +233,7 @@ extern "C" bool cached_map_file_exists(const char *path)
 }
 
 
-// @address 0x1f3828 cached_map_file_read_header
+// @address 0x203d50 cached_map_file_read_header
 extern "C" long cached_map_file_read_header(long index, long offset, long size, void *buffer,
     c_synchronized_long *bytes_read, c_synchronized_long *done)
 {
@@ -248,7 +248,7 @@ extern "C" long cached_map_file_read_header(long index, long offset, long size, 
 
 
 
-// @address 0x1f38b8 ?cached_map_files_delete@@YAXW4e_map_file_index@@0@Z
+// @address 0x203de0 ?cached_map_files_delete@@YAXW4e_map_file_index@@0@Z
 void cached_map_files_delete(enum e_map_file_index first_index, enum e_map_file_index last_index)
 {
 bool deleted=false;
@@ -274,7 +274,7 @@ XFlushUtilityDrive();
 return;
 }
 
-// @address 0x8a1eaf g_cache_files_globals
+// @address 0x8c3f07 g_cache_files_globals
 
 
 #if !defined(_XBOX) || defined(__clang__)
@@ -282,7 +282,7 @@ unsigned char g_cache_files_enabled;
 bool g_cache_files_override;
 #endif
 
-// @address 0x1f39b8 cache_files_windows_is_caching_enabled
+// @address 0x203ee0 cache_files_windows_is_caching_enabled
 extern "C" bool cache_files_windows_is_caching_enabled()
 {
     return CACHE_FILES_OVERRIDE || (CACHE_FILES_ENABLED && !g_utility_drive_mounted);
@@ -325,7 +325,7 @@ static __forceinline void cache_files_thread_language_set(long language)
     return;
 }
 
-// @address 0x1f3a00 cache_files_windows_update_language
+// @address 0x203f28 cache_files_windows_update_language
 void cache_files_windows_update_language(void)
 {
     int language;
@@ -339,7 +339,7 @@ void cache_files_windows_update_language(void)
     }
 }
 
-// @address 0x1f3b00 cache_files_windows_update_build_number
+// @address 0x204028 cache_files_windows_update_build_number
 void cache_files_windows_update_build_number(void)
 {
     int build_number;
@@ -367,7 +367,7 @@ extern "C" {
 s_cache_files_windows_pending_load g_cache_files_windows_pending_load;
 }
 
-// @address 0x1f43d0 cache_files_windows_cancel_map_request
+// @address 0x204930 cache_files_windows_cancel_map_request
 extern "C" void cache_files_windows_cancel_map_request(const char *path)
 {
     long status = cache_files_windows_get_map_status(path);
@@ -384,7 +384,7 @@ extern "C" void cache_files_windows_cancel_map_request(const char *path)
     }
 }
 
-// @address 0x1f4460 cache_files_windows_get_active_map_level
+// @address 0x2049c0 cache_files_windows_get_active_map_level
 extern "C" long cache_files_windows_get_active_map_level(const char *path)
 {
     long result = -1;
@@ -399,7 +399,7 @@ extern "C" long cache_files_windows_get_active_map_level(const char *path)
     return result;
 }
 
-// @address 0x1f44c8 cache_files_windows_get_pending_map_level
+// @address 0x204a28 cache_files_windows_get_pending_map_level
 extern "C" long cache_files_windows_get_pending_map_level(const char *path)
 {
     long result = -1;
@@ -414,7 +414,7 @@ extern "C" long cache_files_windows_get_pending_map_level(const char *path)
     return result;
 }
 
-// @address 0x1f4530 ?set_mode@c_cache_files_pending_load_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
+// @address 0x204a90 ?set_mode@c_cache_files_pending_load_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
 void c_cache_files_pending_load_listener::set_mode(long mode, s_game_state_buffer_description *description)
 {
     if (mode == 1) {
@@ -432,7 +432,7 @@ void c_cache_files_pending_load_listener::set_mode(long mode, s_game_state_buffe
     description->size = 0;
 }
 
-// @address 0x75de68 g_cache_files_pending_load_listener
+// @address 0x77de98 g_cache_files_pending_load_listener
 // PC build only: on Xbox update() is the shared empty body at 0x5bec98 and the image holds
 // the object's vtable word (0x3d560).
 #if !defined(_XBOX) || defined(__clang__)
@@ -443,7 +443,7 @@ void c_cache_files_pending_load_listener::update(void *)
 c_cache_files_pending_load_listener g_cache_files_pending_load_listener;
 #endif
 
-// @address 0x1f4698 cache_files_windows_call_pending_load_procs
+// @address 0x204bf8 cache_files_windows_call_pending_load_procs
 extern "C" void cache_files_windows_call_pending_load_procs()
 {
     if (g_cache_files_windows_pending_load.copy_buffer != 0) {
@@ -453,7 +453,7 @@ extern "C" void cache_files_windows_call_pending_load_procs()
     }
 }
 
-// @address 0x1f46e8 ?find_failed_map@@YAPAUs_failed_map@@PBD@Z
+// @address 0x204c48 ?find_failed_map@@YAPAUs_failed_map@@PBD@Z
 
 s_failed_map *find_failed_map(const char *path)
 {
@@ -468,7 +468,7 @@ return result;
 }
 
 
-// @address 0x1f4778 ?cache_file_map_has_failed@@YAXPBDJ@Z
+// @address 0x204cd8 ?cache_file_map_has_failed@@YAXPBDJ@Z
 void cache_file_map_has_failed(const char *path, long load_action)
 {
     c_static_string<256> canonical_path;
@@ -507,7 +507,7 @@ void cache_file_map_has_failed(const char *path, long load_action)
     find_failed_map(path);
 }
 
-// @address 0x75de6c g_cache_files_windows_stream_state
+// @address 0x77de9c g_cache_files_windows_stream_state
 // PC build only: on Xbox open() is the shared ICF body at 0x42d380 (li r3,1; blr: returns true) and game_state_procs
 // constructs the object.
 #if !defined(_XBOX) || defined(__clang__)
@@ -524,7 +524,7 @@ s_cache_files_windows_stream_state g_cache_files_windows_stream_state;
 #endif
 
 
-// @address 0x1f5280 cache_files_windows_get_active_copy_progress
+// @address 0x205810 cache_files_windows_get_active_copy_progress
 extern "C" bool cache_files_windows_get_active_copy_progress(float *progress_out)
 {
     bool result = false;
@@ -559,7 +559,7 @@ extern "C" bool cache_files_windows_get_active_copy_progress(float *progress_out
 // 0x1f5390
 /* __real@3f800000 (a literal pool owned by another object): 1.0f at [0] */
 
-// @address 0x1f5390 cache_files_windows_get_map_copy_progress
+// @address 0x205920 cache_files_windows_get_map_copy_progress
 extern "C" float cache_files_windows_get_map_copy_progress(const char *path)
 {
     float result = real_constant_pool_zero();
@@ -574,7 +574,7 @@ extern "C" float cache_files_windows_get_map_copy_progress(const char *path)
     return result;
 }
 
-// @address 0x1f54c8 cache_files_windows_cancel_active_copy
+// @address 0x205a58 cache_files_windows_cancel_active_copy
 void cache_files_windows_cancel_active_copy(void)
 {
     long countdown = g_cache_files_windows_pending_load.countdown;
@@ -604,7 +604,7 @@ return result;
 }
 
 
-// @address 0x1f5750 new_slot_is_better_fit
+// @address 0x205ce0 new_slot_is_better_fit
 extern "C" bool new_slot_is_better_fit(long best_index,long new_index)
 {
 bool result=false;
@@ -630,7 +630,7 @@ static __forceinline bool cache_files_windows_map_files_enabled()
     return enabled;
 }
 
-// @address 0x1f5828 ?cached_map_files_find_free_map@@YA?AW4e_map_file_index@@JF@Z
+// @address 0x205db8 ?cached_map_files_find_free_map@@YA?AW4e_map_file_index@@JF@Z
 enum e_map_file_index cached_map_files_find_free_map(long size, short type)
 {
     long best = -1;
@@ -641,7 +641,7 @@ enum e_map_file_index cached_map_files_find_free_map(long size, short type)
     case _scenario_type_multiplayer: first = 3; last = 12; break;
     case _scenario_type_campaign: first = 13; last = 14; break;
     case _scenario_type_mainmenu: first = 0; last = 0; break;
-    // match: 0x1f5828: without it the type switch gains cmplwi r11,4 / bgt to a default that spills first and last to the stack
+    // match: 0x205db8: without it the type switch gains cmplwi r11,4 / bgt to a default that spills first and last to the stack
     default: __assume(0);
     }
     for (long index = first; index <= last; ++index) {
@@ -655,7 +655,7 @@ enum e_map_file_index cached_map_files_find_free_map(long size, short type)
 }
 
 
-// @address 0x75deb0 g_asynchronous_io_arena
+// @address 0x77dee0 g_asynchronous_io_arena
 
 // 0x1f3bf8
 
@@ -670,7 +670,7 @@ static __forceinline bool cache_files_windows_file_handle_valid(void *file_handl
     return file_handle != 0 && file_handle != (void *)-1;
 }
 
-// @address 0x1f3bf8 cached_map_file_open
+// @address 0x204160 cached_map_file_open
 extern "C" bool cached_map_file_open(s_xenon_game_state_file *file, const char *path)
 {
     bool result = false;
@@ -705,7 +705,7 @@ extern "C" bool cached_map_file_open(s_xenon_game_state_file *file, const char *
     return result;
 }
 
-// match: 0x1f5970: out-of-line memset keeps the file handle in r30 across the call (also 0x1f4848); the intrinsic reloads it into r11 after the zeroing stores
+// match: 0x205f00: out-of-line memset keeps the file handle in r30 across the call (also 0x1f4848); the intrinsic reloads it into r11 after the zeroing stores
 #pragma function(memset)
 static __forceinline long cache_files_windows_async_close_file(
     void *file_handle, e_async_category category, e_async_priority priority, c_synchronized_long *done)
@@ -716,7 +716,7 @@ static __forceinline long cache_files_windows_async_close_file(
     return async_task_add_ex(priority, &task, category, async_close_file_callback, done, true);
 }
 
-// @address 0x1f5970 cached_map_file_close
+// @address 0x205f00 cached_map_file_close
 extern "C" void cached_map_file_close(long index)
 {
     s_xenon_game_state_file *file = cache_files_windows_map_file_get(index);
@@ -759,7 +759,7 @@ unsigned long cached_map_file_get_size(enum e_map_file_index index)
   return (unsigned long)(result);
 }
 
-// @address 0x1f5af0 ?cached_map_file_get_path@@YAXW4e_map_file_index@@PADI@Z
+// @address 0x206080 ?cached_map_file_get_path@@YAXW4e_map_file_index@@PADI@Z
 
 static __forceinline const char *cached_map_file_get_directory(e_map_file_index index)
 {
@@ -773,7 +773,7 @@ static __forceinline const char *cached_map_file_get_directory(e_map_file_index 
 
 void cached_map_file_get_path(e_map_file_index index, char *path, unsigned int size)
 {
-    // match: 0x1f5af0: strncpy gets li r5,256 and the terminator is stb 0xff(path); without it size stays in r29 and path+size-1 is computed
+    // match: 0x206080: strncpy gets li r5,256 and the terminator is stb 0xff(path); without it size stays in r29 and path+size-1 is computed
     __assume(size == 256);
     const cache_files_windows_range *range = cache_files_windows_range_find(index);
     strncpy(path, "", size);
@@ -785,7 +785,7 @@ void cached_map_file_get_path(e_map_file_index index, char *path, unsigned int s
 // 0x1f5c40
 
 
-// @address 0x1f5c40 cache_files_windows_strip_extension_lowercase
+// @address 0x2061d0 cache_files_windows_strip_extension_lowercase
 extern "C" void cache_files_windows_strip_extension_lowercase(const char *src, char *dst)
 {
     int length = strcspn(src, ".");
@@ -799,13 +799,13 @@ extern "C" void cache_files_windows_strip_extension_lowercase(const char *src, c
     ::csstrnlwr((char *)(dst), 256);
 }
 
-// @address 0x81f88 cache_files_windows_is_external_map_path
+// @address 0x91f88 cache_files_windows_is_external_map_path
 extern "C" bool cache_files_windows_is_external_map_path(const char *path)
 {
     return strstr(path, ":\\") != NULL && strstr(path, cache_files_map_directory()) == NULL;
 }
 
-// @address 0x1f5ca8 cache_files_windows_get_canonical_map_path
+// @address 0x206238 cache_files_windows_get_canonical_map_path
 extern "C" void cache_files_windows_get_canonical_map_path(const char *path, c_static_string<256> *buffer)
 {
     char clean_path[256];
@@ -826,7 +826,7 @@ extern "C" void cache_files_windows_get_canonical_map_path(const char *path, c_s
     }
 }
 
-// @address 0x1f5d50 cache_files_windows_test_map_paths_equal
+// @address 0x2062f8 cache_files_windows_test_map_paths_equal
 extern "C" bool cache_files_windows_test_map_paths_equal(const char *path_a, const char *path_b)
 {
     bool result = false;
@@ -847,7 +847,7 @@ extern "C" bool cache_files_windows_test_map_paths_equal(const char *path_a, con
 
 static __forceinline void cache_files_windows_report_io_error(bool success) { if (!success) g_async_file_io_error = GetLastError(); }
 
-// @address 0x1f3018 ?read@s_cache_files_windows_stream_state@@UAA_NV?$c_basic_buffer@X@@PAV2@@Z
+// @address 0x2034e8 ?read@s_cache_files_windows_stream_state@@UAA_NV?$c_basic_buffer@X@@PAV2@@Z
 bool s_cache_files_windows_stream_state::read(c_basic_buffer<void> source, c_basic_buffer<void> *out)
 {
     unsigned char done = cache_files_windows_test_wait_request(this);
@@ -893,7 +893,7 @@ bool s_cache_files_windows_stream_state::read(c_basic_buffer<void> source, c_bas
 }
 
 // 0x1f33e8
-// @address 0x1f33e8 cache_files_windows_initialize
+// @address 0x2038b8 cache_files_windows_initialize
 extern "C" void cache_files_windows_initialize(void)
 {
     CACHE_FILES_OVERRIDE = !CACHE_FILES_ENABLED || !g_utility_drive_mounted;
@@ -913,7 +913,7 @@ extern "C" void cache_files_windows_initialize(void)
 }
 
 
-// @address 0x1f3500 cache_files_windows_set_active_map
+// @address 0x2039d0 cache_files_windows_set_active_map
 extern "C" bool cache_files_windows_set_active_map(const char *path, s_cache_file_header *header)
 {
     bool result = false;
@@ -1003,7 +1003,7 @@ static __forceinline bool cache_files_windows_read_header(const char *path, s_ca
     }
     return result;
 }
-// @address 0x1f3df8 cache_files_windows_scan_cached_maps
+// @address 0x204360 cache_files_windows_scan_cached_maps
 extern "C" void cache_files_windows_scan_cached_maps(bool *success_out)
 {
     bool result = false;
@@ -1174,8 +1174,8 @@ extern "C" void cache_files_windows_scan_cached_maps(bool *success_out)
         XFlushUtilityDrive();
 }
 
-// @rdata 0x820392dc..0x82039350
-// @address 0x392dc k_cache_file_ranges
+// @rdata 0x820398d8..0x82039960
+// @address 0x398d8 k_cache_file_ranges
 const cache_files_windows_range k_cache_file_ranges[5] =
 {
     { 0, 0, 0x4100000 },
@@ -1328,13 +1328,13 @@ static __forceinline void cache_files_windows_stream_end(s_cache_files_windows_s
     long streamed = source->bytes_done.value;
     __lwsync();
     *offset = streamed;
-    // match: 0x1f4848: volatile completion read is required; stream-begin writes stay nonvolatile for scheduling.
+    // match: 0x204da8: volatile completion read is required; stream-begin writes stay nonvolatile for scheduling.
     const volatile long &completed_checksum = source->checksum;
     *checksum = completed_checksum;
 }
 
 
-// @address 0x1f4848 cache_files_windows_update_map_copy
+// @address 0x204da8 cache_files_windows_update_map_copy
 extern "C" bool cache_files_windows_update_map_copy()
 {
     bool success = true;
@@ -1607,7 +1607,7 @@ extern "C" bool cache_files_windows_update_map_copy()
         }
         break;
     default:
-        // match: 0x1f4848: without it the state switch gains cmplwi r9,22 / bgt before the jump table
+        // match: 0x204da8: without it the state switch gains cmplwi r9,22 / bgt before the jump table
         __assume(0);
     }
     if (g_cache_files_windows_pending_load.release_copy_buffer)
@@ -1631,7 +1631,7 @@ extern "C" bool cache_files_windows_update_map_copy()
     return success;
 }
 
-// @address 0x81c70 cache_files_windows_request_map_load
+// @address 0x91c70 cache_files_windows_request_map_load
 extern "C" long cache_files_windows_request_map_load(const char *path, long level)
 {
     long result = 0;
@@ -1684,7 +1684,7 @@ extern "C" long cache_files_windows_request_map_load(const char *path, long leve
     return result;
 }
 
-// @address 0x81dc8 cache_files_windows_process_loading_requests
+// @address 0x91dc8 cache_files_windows_process_loading_requests
 extern "C" void cache_files_windows_process_loading_requests(void)
 {
     s_next_scenario_path next;
@@ -1714,7 +1714,7 @@ extern "C" void cache_files_windows_process_loading_requests(void)
     }
 }
 
-// @address 0x81e90 cache_files_windows_get_map_status
+// @address 0x91e90 cache_files_windows_get_map_status
 extern "C" long cache_files_windows_get_map_status(const char *path)
 {
     c_static_string<256> canonical_path;
@@ -1730,7 +1730,7 @@ extern "C" long cache_files_windows_get_map_status(const char *path)
     return 0;
 }
 
-// @address 0x81ac8 cache_files_windows_idle
+// @address 0x91ac8 cache_files_windows_idle
 extern "C" void cache_files_windows_idle(void)
 {
     if (!cache_files_windows_override_enabled())

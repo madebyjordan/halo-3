@@ -1,12 +1,12 @@
 // blamlibxbox/memory_pool.obj: from the records 0x285c70 0x285cd8 0x285d30 0x285dd0 0x285e70 0x286040 0x2860b0 0x2861e8 0x2862b8 0x286358 0x286430
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x285c70 memory_pool_new
-// @address 0x285d30 memory_pool_initialize
-// @address 0x285dd0 memory_pool_block_allocate_handle
-// @address 0x285e70 memory_pool_block_reallocate_handle
-// @address 0x2860b0 ?memory_pool_compact@@YAXPAUs_memory_pool@@@Z
-// @address 0x2861e8 memory_pool_block_initialize
+// @address 0x297138 memory_pool_new
+// @address 0x2971f8 memory_pool_initialize
+// @address 0x297298 memory_pool_block_allocate_handle
+// @address 0x297338 memory_pool_block_reallocate_handle
+// @address 0x297578 ?memory_pool_compact@@YAXPAUs_memory_pool@@@Z
+// @address 0x2976b0 memory_pool_block_initialize
 #include "cseries/crt_xdk.h"
 #include "cseries/pointer_utilities.h"
 #include "memory/memory_pool.h"
@@ -14,7 +14,7 @@
 #include "memory/data.h"
 #include "objects/objects.h"
 
-// @address 0x744c40 g_memory_pool_relocation_callbacks
+// @address 0x764c78 g_memory_pool_relocation_callbacks
 pool_relocation_callback g_memory_pool_relocation_callbacks[] =
 {
     0,
@@ -206,12 +206,12 @@ int memory_pool_block_reallocate_handle(char *storage, int handle, int new_size,
   return result;
 }
 
-// @address 0x82286040 ?memory_pool_block_free@@YAXPAUs_memory_pool@@J@Z
+// @address 0x82297508 ?memory_pool_block_free@@YAXPAUs_memory_pool@@J@Z
 void memory_pool_block_free(s_memory_pool *heap, long offset)
 {
   long header_offset = offset - 16;
   s_memory_pool_block *block = header_offset ? (s_memory_pool_block *)((char *)heap + header_offset) : 0;
-  // match: 0x82286040: volatile pointer cast preserves memory access order
+  // match: 0x82297508: volatile pointer cast preserves memory access order
   heap->free_size += ((volatile s_memory_pool_block *)block)->size;
   if (block->previous != 0)
     ((s_memory_pool_block *)((char *)heap + block->previous))->next = block->next;
@@ -285,7 +285,7 @@ s_memory_pool_block *memory_pool_block_initialize(s_memory_pool *pool, char *mem
   return block;
 }
 
-// @address 0x2862b8 ?memory_pool_block_new_from_end_of_pool@@YAPAUs_memory_pool_block@@PAUs_memory_pool@@JPBDJ@Z
+// @address 0x297780 ?memory_pool_block_new_from_end_of_pool@@YAPAUs_memory_pool_block@@PAUs_memory_pool@@JPBDJ@Z
 s_memory_pool_block *memory_pool_block_new_from_end_of_pool(s_memory_pool *pool, long size, const char *name, long line)
 {
     s_memory_pool_block *result = 0;
@@ -305,7 +305,7 @@ s_memory_pool_block *memory_pool_block_new_from_end_of_pool(s_memory_pool *pool,
     return result;
 }
 
-// @address 0x286358 ?memory_pool_block_new_from_in_between_blocks@@YAPAUs_memory_pool_block@@PAUs_memory_pool@@JPBDJ@Z
+// @address 0x297820 ?memory_pool_block_new_from_in_between_blocks@@YAPAUs_memory_pool_block@@PAUs_memory_pool@@JPBDJ@Z
 s_memory_pool_block *memory_pool_block_new_from_in_between_blocks(s_memory_pool *pool, long size, const char *name, long line)
 {
     s_memory_pool_block *result = 0;
@@ -329,7 +329,7 @@ s_memory_pool_block *memory_pool_block_new_from_in_between_blocks(s_memory_pool 
     return result;
 }
 
-// @address 0x286430 memory_pool_block_new
+// @address 0x2978f8 memory_pool_block_new
 static __forceinline s_memory_pool_block *memory_pool_block_new_at_start(s_memory_pool *pool,long size,const char *file,long line) {
  s_memory_pool_block *block=0;
  void *limit;

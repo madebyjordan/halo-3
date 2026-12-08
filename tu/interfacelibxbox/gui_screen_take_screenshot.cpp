@@ -12,7 +12,7 @@
 #include "main/levels_globals.h"
 #include "interface/user_interface_clock.h"
 #include "saved_games/content_catalogue_types.h"
-// @address 0x4df578 gui_screen_take_screenshot_parse_campaign_difficulty
+// @address 0x4f7a20 gui_screen_take_screenshot_parse_campaign_difficulty
 
 #include <ppcintrinsics.h>
 #include "interface/gui_screens/scoreboard/gui_screen_scoreboard.h"
@@ -56,7 +56,7 @@
 #include "networking/online/online_globals_types.h"
 #include "cseries/async.h"
 #include "saved_games/saved_film_globals.h"
-// @address 0x94e3b0 g_saved_film_timer_globals
+// @address 0x970410 g_saved_film_timer_globals
 
 
 
@@ -64,14 +64,14 @@
 extern "C" {
 
 
-// @address 0xf02d04 g_saved_film_slots
+// @address 0xf24dc4 g_saved_film_slots
 
 
-// @address 0x500d4 k_magic_string_difficulty
-// @address 0x501ac k_game_details_tag_campaign_name
-// @address 0x501ec k_magic_string_map_name
-// @rdata 0x82055d04..0x82055d28
-// @address 0x55d04 k_magic_string_date
+// @address 0x508c4 k_magic_string_difficulty
+// @address 0x5099c k_game_details_tag_campaign_name
+// @address 0x509dc k_magic_string_map_name
+// @rdata 0x82056b04..0x82056b28
+// @address 0x56b04 k_magic_string_date
 const wchar_t k_magic_string_date[] = {
     '<', 't', 'i', 'm', 'e', 's', 't', 'a', 'm', 'p', '-', 'i', 'n', 'f', 'o', 0, 0, 0
 };
@@ -153,7 +153,7 @@ bool gui_screen_take_screenshot_parse_campaign_difficulty(void *context, wchar_t
     return result;
 }
 
-// @address 0x4df6a8 parse_xml_game_engine_type
+// @address 0x4f7b50 parse_xml_game_engine_type
 bool parse_xml_game_engine_type(void *context, wchar_t *buffer, long buffer_length)
 {
     bool result = false;
@@ -211,7 +211,7 @@ bool parse_xml_game_engine_type(void *context, wchar_t *buffer, long buffer_leng
     return result;
 }
 
-// @address 0x4df940 gui_screen_take_screenshot_parse_map_name
+// @address 0x4f7de8 gui_screen_take_screenshot_parse_map_name
 bool gui_screen_take_screenshot_parse_map_name(void *context, wchar_t *buffer, long buffer_length)
 {
     bool result = false;
@@ -236,7 +236,7 @@ bool gui_screen_take_screenshot_parse_map_name(void *context, wchar_t *buffer, l
     return result;
 }
 
-// @address 0x4dfa78 ?initialize@c_gui_screen_take_screenshot@@UAAXXZ
+// @address 0x4f7f20 ?initialize@c_gui_screen_take_screenshot@@UAAXXZ
 void c_gui_screen_take_screenshot::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -250,7 +250,7 @@ void c_gui_screen_take_screenshot::initialize()
             c_magic_string_game_tag_parser(k_magic_string_date, this, user_interface_parse_date_string));
 }
 
-// @address 0x4dfbf0 ?dispose@c_gui_screen_take_screenshot@@UAAXXZ
+// @address 0x4f8098 ?dispose@c_gui_screen_take_screenshot@@UAAXXZ
 void c_gui_screen_take_screenshot::dispose()
 {
     c_gui_screen_widget::dispose();
@@ -293,7 +293,7 @@ typedef char screenshot_capture_row_offset[(sizeof(void *) != 4 || ((offsetof(s_
 typedef char screenshot_capture_lock_offset[(sizeof(void *) != 4 || ((offsetof(s_screenshot_capture_storage, lock) == 0x34) )) ? 1 : -1];
 typedef char screenshot_capture_storage_size[(sizeof(void *) != 4 || ((sizeof(s_screenshot_capture_storage) == 0x38) )) ? 1 : -1];
 
-// @address 0x8c29c0 g_saved_film_playback
+// @address 0x8e4a18 g_saved_film_playback
 class c_content_catalogue;
 
 
@@ -312,7 +312,7 @@ static __forceinline void gui_screen_take_screenshot_copy_description(wchar_t *d
     destination[127] = 0;
 }
 
-// @address 0x4dfcc8 ?update@c_gui_screen_take_screenshot@@UAAXK@Z
+// @address 0x4f8170 ?update@c_gui_screen_take_screenshot@@UAAXK@Z
 void c_gui_screen_take_screenshot::update(unsigned long time)
 {
     s_take_screenshot_write_task task;
@@ -508,7 +508,7 @@ void c_gui_screen_take_screenshot::update(unsigned long time)
     c_gui_screen_widget::update(time);
 }
 
-// @address 0x4e05a0 ?handle_list_item_chosen@c_gui_screen_take_screenshot@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4f8a50 ?handle_list_item_chosen@c_gui_screen_take_screenshot@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_take_screenshot::handle_list_item_chosen(const c_controller_input_message *message,
     long list_name, c_gui_list_item_widget *list_item_widget, c_gui_data *datasource)
 {
@@ -587,7 +587,7 @@ static __forceinline void gui_screen_take_screenshot_copy_title(wchar_t *destina
     destination[15] = 0;
 }
 
-// @address 0x4e0718 ?set_default_title@c_gui_screen_take_screenshot@@AAAXXZ
+// @address 0x4f8bc8 ?set_default_title@c_gui_screen_take_screenshot@@AAAXXZ
 void c_gui_screen_take_screenshot::set_default_title()
 {
     wchar_t text[1028];
@@ -625,7 +625,7 @@ void c_gui_screen_take_screenshot::set_default_title()
         gui_screen_take_screenshot_copy_title(m_title, L"");
 }
 
-// @address 0x4e08d8 ?set_default_description@c_gui_screen_take_screenshot@@AAAXXZ
+// @address 0x4f8d88 ?set_default_description@c_gui_screen_take_screenshot@@AAAXXZ
 void c_gui_screen_take_screenshot::set_default_description()
 {
     wchar_t text[1028];
@@ -695,7 +695,7 @@ struct D3DBaseTexture;
 
 
 
-// @address 0x4e0a70 gui_screen_take_screenshot_begin_capture
+// @address 0x4f8f20 gui_screen_take_screenshot_begin_capture
 extern "C" bool gui_screen_take_screenshot_begin_capture(s_screenshot_capture_storage *, short width, short height)
 {
     s_screenshot_capture_storage *storage = &g_screenshot_capture_storage;
@@ -740,13 +740,13 @@ void c_gui_screen_saved_film_snippet::initialize()
     c_gui_screen_widget::initialize();
 }
 
-// @address 0x4e0f58 ?initialize_datasource@c_gui_screen_saved_film_snippet@@UAAXXZ
+// @address 0x4f9408 ?initialize_datasource@c_gui_screen_saved_film_snippet@@UAAXXZ
 void c_gui_screen_saved_film_snippet::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
 }
 
-// @address 0x4e0f60 ?dispose@c_gui_screen_saved_film_snippet@@UAAXXZ
+// @address 0x4f9410 ?dispose@c_gui_screen_saved_film_snippet@@UAAXXZ
 void c_gui_screen_saved_film_snippet::dispose()
 {
     c_gui_screen_widget::dispose();
@@ -769,13 +769,13 @@ void c_gui_screen_saved_film_snippet::dispose()
     user_interface_messaging_post(message);
 }
 
-// @address 0x4e1040 ?update@c_gui_screen_saved_film_snippet@@UAAXK@Z
+// @address 0x4f94f0 ?update@c_gui_screen_saved_film_snippet@@UAAXK@Z
 void c_gui_screen_saved_film_snippet::update(unsigned long time)
 {
     c_gui_screen_widget::update(time);
 }
 
-// @address 0x4e1048 ?handle_controller_input_message@c_gui_screen_saved_film_snippet@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4f94f8 ?handle_controller_input_message@c_gui_screen_saved_film_snippet@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_saved_film_snippet::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool result = false;
@@ -786,7 +786,7 @@ bool c_gui_screen_saved_film_snippet::handle_controller_input_message(const c_co
     return result;
 }
 
-// @address 0x4e1080 ?handle_list_item_chosen@c_gui_screen_saved_film_snippet@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4f9530 ?handle_list_item_chosen@c_gui_screen_saved_film_snippet@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_saved_film_snippet::handle_list_item_chosen(const c_controller_input_message *message,
     long list_name, c_gui_list_item_widget *list_item_widget, c_gui_data *datasource)
 {

@@ -2,8 +2,8 @@
 // @flags /TP /O2 /Oc
 #include "math/matrix_math_types.h"
 #include "math/real_math_bounds_storage.h"
-// @address 0x7c5d34 k_null_rectangle3d_storage
-// @address 0x154188 ?visibility_volume_build@@YA_NPBUvisibility_projection@@JPBTreal_rectangle2d@@PAUvisibility_volume@@@Z
+// @address 0x7e67ac k_null_rectangle3d_storage
+// @address 0x1641f8 ?visibility_volume_build@@YA_NPBUvisibility_projection@@JPBTreal_rectangle2d@@PAUvisibility_volume@@@Z
 #include <xtl.h>
 #include <vectorintrinsics.h>
 #include <xboxmath.h>
@@ -16,7 +16,7 @@
 #include "visibility/visibility_projection_types.h"
 #include "visibility/visibility_region_types.h"
 
-// @address 0x32938 visibility_projections_and_volumes_minus_one
+// @address 0x32f30 visibility_projections_and_volumes_minus_one
 #include "math/real_constant_pool_access.h"
 #include "math/real_math_functions.h"
 #include "cseries/cseries.h"
@@ -187,7 +187,7 @@ static __forceinline const visibility_cluster *visibility_projections_and_volume
 {
     return &region->clusters[index];
 }
-// @address 0x156c38 ?visibility_region_test_sphere@@YA_NPBUs_visibility_region@@JPBTreal_point3d@@MPA_N@Z
+// @address 0x166ca8 ?visibility_region_test_sphere@@YA_NPBUs_visibility_region@@JPBTreal_point3d@@MPA_N@Z
 bool visibility_region_test_sphere(const s_visibility_region *region, long cluster_index, const real_point3d *center, float radius, bool *inside_out)
 {
     const visibility_cluster *cluster = visibility_projections_and_volumes_get_cluster(region, cluster_index);
@@ -218,7 +218,7 @@ bool visibility_region_test_sphere(const s_visibility_region *region, long clust
 #if defined(_XBOX) && !defined(__clang__)
 namespace visibility_projections_and_volumes_constants
 {
-// @rdata 0x82032938
+// @rdata 0x82032f30
 static const float visibility_projections_and_volumes_minus_one = -1.0f;
 }
 #else
@@ -226,7 +226,7 @@ static const float visibility_projections_and_volumes_minus_one = -1.0f;
 // visibility/visibility_projections_and_volumes.h; the namespace-scope static above is a different object
 const float visibility_projections_and_volumes_minus_one = -1.0f;
 #endif
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 const float visibility_projections_and_volumes_zero = 0.0f;
 static __forceinline real_plane3d *visibility_projections_and_volumes_plane(real_plane3d *plane, const real_point3d *point, const real_vector3d *normal)
 {
@@ -297,7 +297,7 @@ static __forceinline void visibility_projections_and_volumes_enclose_projected(r
  if (bounds->z0 > point->z) bounds->z0 = point->z;
  if (bounds->z1 < point->z) bounds->z1 = point->z;
 }
-// @address 0x17cd90 ?visibility_project_connected_points_clipped@@YA_NPBUvisibility_projection@@MPBTreal_point3d@@JPAT2@PAFJPATreal_rectangle3d@@_N55@Z
+// @address 0x18ce08 ?visibility_project_connected_points_clipped@@YA_NPBUvisibility_projection@@MPBTreal_point3d@@JPAT2@PAFJPATreal_rectangle3d@@_N55@Z
 bool visibility_project_connected_points_clipped(const visibility_projection *projection, float margin, const real_point3d *world_points,
     long world_point_count, real_point3d *points_out, short *count_out, long maximum_points, real_rectangle3d *bounds, bool clip_near,
     bool clip_far, bool unused)

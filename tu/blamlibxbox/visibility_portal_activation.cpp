@@ -1,6 +1,6 @@
 // blamlibxbox/visibility_portal_activation.obj: from the records 0x1be878 0x1be888 0x1be8d0 0x1be938 0x1be940 0x1be9d8 0x1beba8 0x1bec48 0x1bec60 0x200d78 0x2026c0
 // @flags /TP /O2
-// @address 0x11df8b8 g_active_portal_bitvectors
+// @address 0x12020b8 g_active_portal_bitvectors
 extern "C" { __declspec(thread) unsigned long *g_active_portal_bitvectors; }
 #include <stddef.h>
 #include <string.h>
@@ -28,8 +28,8 @@ extern "C" { __declspec(thread) unsigned long *g_active_portal_bitvectors; }
 #include "cache/restricted_memory_regions_inline.h"
 #include "cache/restricted_memory_registration.h"
 #include "cache/restricted_memory_layout.h"
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x200d78 ?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x2114c0 ?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z
 
 // Machine-only portal state follows the shared device prefix. 0x1be940
 // and 0x1be9d8 access the three shorts at +0x232, +0x234, +0x236.
@@ -55,13 +55,13 @@ void __tls_set_g_director_camera_scripted_flag_allocator(void *allocator)
 // per-thread address. One of a family of identical allocators that differ
 // only in the layout index, the update callback and the thread-local pointer.
 
-// @address 0x1be878 ?__tls_set_g_active_portal_bitvectors_allocator@@YAXPAX@Z
+// @address 0x1ce700 ?__tls_set_g_active_portal_bitvectors_allocator@@YAXPAX@Z
 void __tls_set_g_active_portal_bitvectors_allocator(void *value)
 {
     g_active_portal_bitvectors = (unsigned long *)value;
 }
 
-// @address 0x1beba8 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_active_portal_bitvectors_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x1cea30 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_active_portal_bitvectors_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_active_portal_bitvectors_allocator>::reserve_memory(
@@ -78,14 +78,14 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
   return restricted_region_get_member_address(3, member_index);
 }
 
-// @address 0x1bec48 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_active_portal_bitvectors_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x1cead0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_active_portal_bitvectors_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_active_portal_bitvectors_allocator>::allocate(unsigned int size, const char *name)
 {
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x1bec60 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_active_portal_bitvectors_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x1ceae8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_active_portal_bitvectors_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_active_portal_bitvectors_allocator>::deallocate(void *memory)
 {
@@ -95,7 +95,7 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
     restricted_region_free_member(3, value);
 }
 
-// @address 0x2026c0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x212e08 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_camera_scripted_flag_allocator>::deallocate(void *memory)
 {
@@ -105,31 +105,31 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
     restricted_region_free_member(3, value);
 }
 
-// @address 0x1be888 ?portal_activation_initialize@@YAXXZ
+// @address 0x1ce710 ?portal_activation_initialize@@YAXXZ
 void portal_activation_initialize(void)
 {
     g_active_portal_bitvectors = (unsigned long *)(&g_active_portal_bitvectors_allocator)
                        ->reserve_memory("visibility active portals", 0, 0x400, 0);
 }
 
-// @address 0x5bec98 ?portal_activation_dispose@@YAXXZ
+// @address 0x233de8 ?portal_activation_dispose@@YAXXZ
 void portal_activation_dispose(void)
 {
 }
 
-// @address 0x5bec98 ?portal_activation_initialize_for_new_map@@YAXXZ
+// @address 0x233de8 ?portal_activation_initialize_for_new_map@@YAXXZ
 void portal_activation_initialize_for_new_map(void)
 {
 }
 
-// @address 0x5bec98 ?portal_activation_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?portal_activation_dispose_from_old_map@@YAXXZ
 void portal_activation_dispose_from_old_map(void)
 {
 }
 
-// @address 0x1be940 ?portal_activation_clear_portals@@YAXXZ
+// @address 0x1ce7c8 ?portal_activation_clear_portals@@YAXXZ
 
-// @address 0x1be938 ?portal_activation_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x1ce7c0 ?portal_activation_dispose_from_old_structure_bsp@@YAXK@Z
 void portal_activation_dispose_from_old_structure_bsp(unsigned long structure_bsp_mask)
 {
     (void)structure_bsp_mask;
@@ -149,7 +149,7 @@ void portal_activation_clear_portals(void)
     }
 }
 
-// @address 0x1be9d8 ?portal_activation_door_portal_search_for_doors@@YAXXZ
+// @address 0x1ce860 ?portal_activation_door_portal_search_for_doors@@YAXXZ
 void portal_activation_door_portal_search_for_doors(void)
 {
     int zone_set_index = global_zone_set_index;
@@ -205,7 +205,7 @@ void portal_activation_door_portal_search_for_doors(void)
     }
 }
 
-// @address 0x1be8d0 portal_activation_initialize_for_new_structure_bsp
+// @address 0x1ce758 portal_activation_initialize_for_new_structure_bsp
 extern "C" void portal_activation_initialize_for_new_structure_bsp(unsigned int structure_bsp_mask)
 {
     unsigned int bit_index;

@@ -56,29 +56,29 @@
 
 struct unit_dialogue_information_packet;
 struct ai_information_packet;
-// @address 0x3954f8 ?animation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x3959d8 ?unit_enter_finished@@YA_NJPAVc_motor_task@@@Z
-// @address 0x396320 ?posture_exit_finished@@YA_NJPAVc_motor_task@@@Z
-// @address 0x3963a8 ?posture_exit_interrupted@@YA_NJPAVc_motor_task@@@Z
-// @address 0x3963d0 ?weapon_animation_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x396430 ?weapon_stow_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x3964b8 ?weapon_draw_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x397118 ?posture_animation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x397370 ?biped_force_airborne_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x397598 ?leap_anticipation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x3975a8 ?leap_recovery_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x28eff0 ?find_goal@c_animation_manager@@QBA_NJJJJJ@Z
-// @address 0x356178 ?motor_animation_default_ground_mode@@YAJJ@Z
-// @address 0x355e10 ?motor_animation_set_mode_weapons_and_state@@YA_NJJJJJMJJ_N@Z
-// @address 0xe8418 ?motor_animation_test_mode@@YA_NJJJJ@Z
-// @address 0x355460 ?motor_animation_test_mode_and_impulse@@YA_NJJJJJ@Z
-// @address 0x356e80 ?motor_animation_unit_entry_finished@@YAXJJ@Z
-// @address 0x355538 ?motor_animation_validate_animation@@YA_NJJJPA_N@Z
-// @address 0xdd5b0 ?motor_task_allow@@YA_NJW4e_action@@F@Z
-// @address 0x3577d8 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
-// @address 0x36d508 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
-// @address 0x354a18 ?unit_align_facing@@YAXJPBTreal_vector3d@@@Z
-// @address 0xd9470 ?unit_weapon_next_index@@YAFJJFF@Z
+// @address 0x3ab418 ?animation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ab8f8 ?unit_enter_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3ac240 ?posture_exit_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3ac2c8 ?posture_exit_interrupted@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3ac2f0 ?weapon_animation_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ac350 ?weapon_stow_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ac3d8 ?weapon_draw_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ad038 ?posture_animation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ad290 ?biped_force_airborne_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ad4b8 ?leap_anticipation_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ad4c8 ?leap_recovery_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x2a04a0 ?find_goal@c_animation_manager@@QBA_NJJJJJ@Z
+// @address 0x36c050 ?motor_animation_default_ground_mode@@YAJJ@Z
+// @address 0x36bce8 ?motor_animation_set_mode_weapons_and_state@@YA_NJJJJJMJJ_N@Z
+// @address 0xf8270 ?motor_animation_test_mode@@YA_NJJJJ@Z
+// @address 0x36b338 ?motor_animation_test_mode_and_impulse@@YA_NJJJJJ@Z
+// @address 0x36cd58 ?motor_animation_unit_entry_finished@@YAXJJ@Z
+// @address 0x36b410 ?motor_animation_validate_animation@@YA_NJJJPA_N@Z
+// @address 0xed400 ?motor_task_allow@@YA_NJW4e_action@@F@Z
+// @address 0x36d6b0 ?motor_task_start_animation@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJW4e_unit_weapon_config@@FM_N@Z
+// @address 0x3833f0 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
+// @address 0x36a8f0 ?unit_align_facing@@YAXJPBTreal_vector3d@@@Z
+// @address 0xe92c0 ?unit_weapon_next_index@@YAFJJFF@Z
 
 static __forceinline long motor_tasks_common_mover_get_physics_mode(long object_index)
 {
@@ -151,7 +151,7 @@ static __forceinline bool motor_tasks_common_ai_posture_allow_animation(long act
     return result;
 }
 
-// @address 0x395420 animated_task_submit
+// @address 0x3ab340 animated_task_submit
 extern "C" int animated_task_submit(long object_index, long task, const c_motor_request *request)
 {
     int result = _motor_result_failed;
@@ -182,7 +182,7 @@ static __forceinline bool motor_tasks_common_biped_test_flag(const biped_definit
     return (definition->flags & (1 << bit)) != 0;
 }
 
-// @address 0x395740 ?biped_stun_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ab660 ?biped_stun_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result biped_stun_submit(long object_index, const c_motor_request *request)
 {
     biped_datum *biped = OBJECT_GET(object_index, biped_datum, _object_mask_biped);
@@ -204,7 +204,7 @@ e_motor_result biped_stun_submit(long object_index, const c_motor_request *reque
 }
 
 
-// @address 0x3958b0 ?unit_enter_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ab7d0 ?unit_enter_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result unit_enter_submit(long object_index, const c_motor_request *request)
 {
     e_motor_result result = _motor_result_failed;
@@ -268,7 +268,7 @@ static __forceinline void motor_tasks_common_ai_player_handle_seat_exit_start(lo
     ai_dialogue_event(&event);
 }
 
-// @address 0x395a00 ?unit_exit_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ab920 ?unit_exit_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result unit_exit_submit(long object_index, const c_motor_request *request)
 {
     unit_datum *unit = OBJECT_GET(object_index, unit_datum, _object_mask_unit);
@@ -313,7 +313,7 @@ e_motor_result unit_exit_submit(long object_index, const c_motor_request *reques
 }
 
 
-// @address 0x395d50 ?biped_accelerate@@YAXJPBTreal_vector3d@@@Z
+// @address 0x3abc70 ?biped_accelerate@@YAXJPBTreal_vector3d@@@Z
 void biped_accelerate(long biped_index, const real_vector3d *acceleration)
 {
     biped_datum *biped = OBJECT_GET(biped_index, biped_datum, _object_mask_biped);
@@ -377,17 +377,17 @@ void biped_accelerate(long biped_index, const real_vector3d *acceleration)
     }
 }
 
-// @address 0x396160 ?biped_accelerate_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ac080 ?biped_accelerate_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result biped_accelerate_submit(long object_index, const c_motor_request *request)
 {
     biped_accelerate(object_index, &request->m_accelerate.acceleration);
     return _motor_result_pending;
 }
 
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float k_posture_exit_interpolation_time = 0.1f;
 
-// @address 0x396188 ?posture_exit_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ac0a8 ?posture_exit_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result posture_exit_submit(long object_index, const c_motor_request *request)
 {
     e_motor_result result = _motor_result_failed;
@@ -539,7 +539,7 @@ e_motor_result weapon_draw_submit(long object_index, const c_motor_request *requ
 }
 
 // Per unit ping type: the animation damage type, animation name and animation class the ping plays.
-// @rdata 0x8202861c..0x8202867c
+// @rdata 0x82028b74..0x82028bd4
 static const long k_unit_ping_damage_types[8] = { -1, 0, 1, 2, 2, -1, -1, 3 };
 static const long k_unit_ping_animation_names[8] = {
     -1, -1, _string_id_h_ping, _string_id_landing_dead, _string_id_landing_dead, _string_id_airborne_dead, _string_id_landing_dead, _string_id_landing_dead
@@ -566,7 +566,7 @@ void motor_ping_get_animation_data(short ping_type, long *animation_name, long *
 }
 
 
-// @address 0x396c40 ?ping_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3acb60 ?ping_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result ping_task_submit(long object_index, const c_motor_request *request)
 {
     e_motor_result result = _motor_result_failed;
@@ -642,7 +642,7 @@ e_motor_result ping_task_submit(long object_index, const c_motor_request *reques
             cross_product3d(&request->m_ping.facing, &unit->object.up, &facing);
             break;
         default:
-            // match: 0x396c40: unreachable hint omits dead branch check
+            // match: 0x3acb60: unreachable hint omits dead branch check
             __assume(0);
         }
         unit_align_facing(object_index, &facing);
@@ -650,7 +650,7 @@ e_motor_result ping_task_submit(long object_index, const c_motor_request *reques
     return result;
 }
 
-// @address 0x73bc08 ?g_ping_task@@3Us_motor_task_definition@@A
+// @address 0x75bc20 ?g_ping_task@@3Us_motor_task_definition@@A
 s_motor_task_definition g_ping_task = { _motor_task_ping, "ping", ping_task_submit, 0, 0, 0, 0 };
 
 e_motor_result posture_animation_task_submit(long object_index, const c_motor_request *request)
@@ -741,7 +741,7 @@ static __forceinline c_motor_task *motor_tasks_common_throw_third(long object_in
     return motor_task_start_animation(object_index, type, action, 34, 138, _unit_weapon_config_none, 0, speed, force);
 }
 
-// @address 0x396790 ?throw_grenade_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ac6b0 ?throw_grenade_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result throw_grenade_submit(long object_index, const c_motor_request *request)
 {
     unit_datum *object = OBJECT_GET(object_index, unit_datum, _object_mask_unit);
@@ -774,7 +774,7 @@ static __forceinline c_motor_task *motor_tasks_common_start_stand(long object_in
     return motor_task_start_animation(object_index, type, action, 35, 226, _unit_weapon_config_none, 0, 0.13333334f, force);
 }
 
-// @address 0x396930 stand_submit
+// @address 0x3ac850 stand_submit
 extern "C" int stand_submit(long object_index, const c_motor_request *request)
 {
     int result = _motor_result_failed;
@@ -795,7 +795,7 @@ extern "C" int stand_submit(long object_index, const c_motor_request *request)
     return result;
 }
 
-// @address 0x397518 ?biped_force_heavy_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ad438 ?biped_force_heavy_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result biped_force_heavy_submit(long object_index, const c_motor_request *request)
 {
     unit_datum *unit = OBJECT_GET(object_index, unit_datum, _object_mask_unit);
@@ -824,7 +824,7 @@ static __forceinline void motor_tasks_common_reset_interpolation(long object_ind
     object_wake(object_index);
 }
 
-// @address 0x395508 ?unit_die_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ab428 ?unit_die_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result unit_die_submit(long object_index, const c_motor_request *request)
 {
     s_object_header *header = object_header_get(object_index);
@@ -868,7 +868,7 @@ e_motor_result unit_die_submit(long object_index, const c_motor_request *request
     return _motor_result_pending;
 }
 
-// @address 0x396a78 ?melee_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ac998 ?melee_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result melee_task_submit(long object_index, const c_motor_request *request)
 {
     const long animation = request->m_melee.animation;
@@ -920,7 +920,7 @@ static __forceinline void motor_tasks_common_ai_creature_handle_action_finished(
     }
 }
 
-// @address 0x3973c8 ?creature_ground_default_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3ad2e8 ?creature_ground_default_finished@@YA_NJPAVc_motor_task@@@Z
 bool creature_ground_default_finished(long creature_index, c_motor_task *motor_task)
 {
     bool finished = false;
@@ -963,7 +963,7 @@ bool creature_ground_default_finished(long creature_index, c_motor_task *motor_t
     return finished;
 }
 
-// @address 0x396718 ?weapon_draw_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z
+// @address 0x3ac638 ?weapon_draw_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z
 bool weapon_draw_event(long object_index, class c_motor_task *motor_task, enum e_motor_event motor_event)
 {
     unit_datum *unit = OBJECT_GET(object_index, unit_datum, _object_mask_unit);
@@ -986,7 +986,7 @@ static __forceinline bool motor_tasks_common_ai_posture_allow_hard_ping(long act
     return result;
 }
 
-// @address 0x395c60 ?unit_exit_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3abb80 ?unit_exit_finished@@YA_NJPAVc_motor_task@@@Z
 bool unit_exit_finished(long object_index, c_motor_task *motor_task)
 {
     long result = -1;
@@ -1011,7 +1011,7 @@ bool unit_exit_finished(long object_index, c_motor_task *motor_task)
     return true;
 }
 
-// @address 0x396f60 ?posture_ping_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3ace80 ?posture_ping_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result posture_ping_task_submit(long object_index, const c_motor_request *request)
 {
     e_motor_result result = _motor_result_failed;

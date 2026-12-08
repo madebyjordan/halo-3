@@ -1,14 +1,14 @@
 // hkcollide/hkTriangleShape.obj: from the records 0x6230b8 0x6230d0 0x623130 0x623150 0x623168 0x623178 0x6231f0 0x623238 0x6232a8 0x623388 0x623440 0x623670 0x623698 0x6236a8 0x623778
 // @flags /TP /O2 /Oc
 #include "phys/phys_base_types.h"
-// @address 0x6230d0 ?gather_memory_stats@phys_triangle_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x6231f0 ?get_shape_centre_impl@phys_triangle_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x6236a8 ?get_support_vertex_impl@phys_triangle_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
-// @address 0x623130 ?get_single_edge_bitcode@@YAHGH@Z
-// @address 0x623150 ?get_collision_sphere_count_impl@phys_triangle_shape@@UBAHXZ
-// @address 0x623670 ?fixup_loaded_triangle_shape@@YAXPAX@Z
-// @address 0x6230b8 ?destroy_loaded_triangle_shape@@YAXPAX@Z
-// @address 0x623698 ?get_triangle_shape_vtable@@YAPBXXZ
+// @address 0x6393b0 ?gather_memory_stats@phys_triangle_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x6394d0 ?get_shape_centre_impl@phys_triangle_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x639988 ?get_support_vertex_impl@phys_triangle_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
+// @address 0x639410 ?get_single_edge_bitcode@@YAHGH@Z
+// @address 0x639430 ?get_collision_sphere_count_impl@phys_triangle_shape@@UBAHXZ
+// @address 0x639950 ?fixup_loaded_triangle_shape@@YAXPAX@Z
+// @address 0x639f78 ?destroy_loaded_triangle_shape@@YAXPAX@Z
+// @address 0x639978 ?get_triangle_shape_vtable@@YAPBXXZ
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include <math.h>
@@ -18,7 +18,7 @@
 #include "phys/phys_triangle_shape.h"
 #include "phys/phys_edge_weld_util.h"
 
-// @address 0x724b40 k_phys_triangle_edge_weld_table
+// @address 0x744b40 k_phys_triangle_edge_weld_table
 s_triangle_vertex_id_table k_phys_triangle_edge_weld_table = {
     { 0, 1, 2, 0, 1, 2 },
     { 0, 0, 0, 1.f, 1.f, 1.f },
@@ -47,13 +47,13 @@ int phys_triangle_shape::get_collision_sphere_count_impl() const
     return 3 + 3 * m_extruded;
 }
 
-// @address 0x623168 ?get_first_vertex@phys_triangle_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x639448 ?get_first_vertex@phys_triangle_shape@@UBAXAAVphys_vec4@@@Z
 void phys_triangle_shape::get_first_vertex(phys_vec4 &vertex) const
 {
     vertex.m_simd_quad = get_vertex(0).m_simd_quad;
 }
 
-// @address 0x623178 ?vertex_ids_to_vertices_impl@phys_triangle_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x639458 ?vertex_ids_to_vertices_impl@phys_triangle_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
 void phys_triangle_shape::vertex_ids_to_vertices_impl(const unsigned short *ids, int count, phys_hull_vertex *vertices) const
 {
     const phys_triangle_shape *shape = this;
@@ -74,7 +74,7 @@ void phys_triangle_shape::get_shape_centre_impl(phys_vec4 &shape_centre) const
     shape_centre.mul4(phys_simd_scalar(0.33333334f));
 }
 
-// @address 0x6232a8 ?get_aabb_impl@phys_triangle_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x639588 ?get_aabb_impl@phys_triangle_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
 void phys_triangle_shape::get_aabb_impl(const phys_transform &transform, float tolerance, class phys_aabb &aabb) const
 {
     phys_vec4 vert1_pos;
@@ -137,7 +137,7 @@ void phys_triangle_shape::get_support_vertex_impl(const phys_vec4 &direction, ph
     supporting_vertex_out.set_int24_w(id);
 }
 
-// @address 0x623238 ?compute_ccw_triangle_normal@@YAXABVphys_vec4@@00AAV1@@Z
+// @address 0x639518 ?compute_ccw_triangle_normal@@YAXABVphys_vec4@@00AAV1@@Z
 void compute_ccw_triangle_normal(const phys_vec4 &vertex0, const phys_vec4 &vertex1, const phys_vec4 &vertex2, phys_vec4 &normal)
 {
     phys_vec4 edges[2];
@@ -149,7 +149,7 @@ void compute_ccw_triangle_normal(const phys_vec4 &vertex0, const phys_vec4 &vert
     normal.normalize_xyz();
 }
 
-// @address 0x623388 ?get_collision_spheres_impl@phys_triangle_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x639668 ?get_collision_spheres_impl@phys_triangle_shape@@UBAPBVphys_sphere@@PAV2@@Z
 const phys_sphere *phys_triangle_shape::get_collision_spheres_impl(phys_sphere *sphere_buffer) const
 {
     const phys_triangle_shape *shape = this;
@@ -208,7 +208,7 @@ static __forceinline void phys_vec4_set_interpolate4(phys_vec4 &out, const phys_
     out.m_simd_quad = __vmaddfp(x, b.m_simd_quad, temp);
 }
 
-// @address 0x623440 ?trace_ray_impl@phys_triangle_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x639720 ?trace_ray_impl@phys_triangle_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_triangle_shape::trace_ray_impl(const phys_ray_input &input, phys_ray_output &results) const
 {
     const phys_triangle_shape *shape = this;
@@ -317,7 +317,7 @@ void phys_edge_weld_util::snap_collision_normal(
     }
 }
 
-// @address 0x623778 ?weld_contact_point_impl@phys_triangle_shape@@UBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBVphys_convex_shape@@32@Z
+// @address 0x639a58 ?weld_contact_point_impl@phys_triangle_shape@@UBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBVphys_convex_shape@@32@Z
 int phys_triangle_shape::weld_contact_point_impl(unsigned short *feature_points, unsigned char &feature_point_count, phys_vec4 &contact_point_world,
     const phys_transform *this_obj_transform, const phys_convex_shape *colliding_shape, const phys_transform *colliding_transform,
     phys_vec4 &separating_normal_in_out) const

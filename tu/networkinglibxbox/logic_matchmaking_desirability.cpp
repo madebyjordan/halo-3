@@ -1,16 +1,16 @@
 // networkinglibxbox/logic_matchmaking_desirability.obj: from the records 0x422d88 0x422e10 0x422ea0 0x422f08 0x422ff8 0x4230e8 0x4231f8 0x423a78 0x423b00 0x423ba0 0x423c70 0x423db8
 // @flags /TP /O2 /Oc
 #include "memory/bitstream.h"
-// @address 0x422ea0 network_matchmaking_gather_party_properties_valid
-// @address 0x423a78 ?network_matchmaking_session_properties_valid@@YA_NPBUs_matchmaking_session_properties@@@Z
-// @address 0x4230e8 ?network_matchmaking_build_allowed_skill_range@@YAXPBUs_matchmaking_session_properties@@JPAJ1@Z
-// @address 0x423c70 ?network_matchmaking_session_properties_encode@@YAXPAVc_bitstream@@PBUs_matchmaking_session_properties@@@Z
-// @address 0x4231f8 ?network_matchmaking_compute_session_desirability@@YA?AW4e_matchmaking_desirability_result@@PBUs_matchmaking_gather_party_properties@@PBUs_matchmaking_search_party_properties@@PAJ@Z
-// @address 0x441c00 ?network_team_picker_pick_teams@@YA_NJJJJ_N000JPBUs_network_team_picker_player@@PAJ2@Z
-// @address 0x57b878 ?multiplayer_game_hopper_compute_skill_match_delta@@YAJJ@Z
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
-// @address 0x422f08 ?network_matchmaking_gather_party_properties_decode@@YA_NPAVc_bitstream@@PAUs_matchmaking_gather_party_properties@@@Z
-// @address 0x422ff8 ?network_matchmaking_search_party_properties_decode@@YA_NPAVc_bitstream@@PAUs_matchmaking_search_party_properties@@@Z
+// @address 0x4399a8 network_matchmaking_gather_party_properties_valid
+// @address 0x43a5a8 ?network_matchmaking_session_properties_valid@@YA_NPBUs_matchmaking_session_properties@@@Z
+// @address 0x439bf0 ?network_matchmaking_build_allowed_skill_range@@YAXPBUs_matchmaking_session_properties@@JPAJ1@Z
+// @address 0x43a7a0 ?network_matchmaking_session_properties_encode@@YAXPAVc_bitstream@@PBUs_matchmaking_session_properties@@@Z
+// @address 0x439d00 ?network_matchmaking_compute_session_desirability@@YA?AW4e_matchmaking_desirability_result@@PBUs_matchmaking_gather_party_properties@@PBUs_matchmaking_search_party_properties@@PAJ@Z
+// @address 0x4589e0 ?network_team_picker_pick_teams@@YA_NJJJJ_N000JPBUs_network_team_picker_player@@PAJ2@Z
+// @address 0x2b8c50 ?multiplayer_game_hopper_compute_skill_match_delta@@YAJJ@Z
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x439a10 ?network_matchmaking_gather_party_properties_decode@@YA_NPAVc_bitstream@@PAUs_matchmaking_gather_party_properties@@@Z
+// @address 0x439b00 ?network_matchmaking_search_party_properties_decode@@YA_NPAVc_bitstream@@PAUs_matchmaking_search_party_properties@@@Z
 #include "networking/network_configuration.h"
 #include <math.h>
 #include "networking/network_configuration_types.h"
@@ -56,7 +56,7 @@ void network_matchmaking_build_allowed_skill_range(const s_matchmaking_session_p
 
 
 // 0x422d88
-// @address 0x422d88 network_matchmaking_build_gather_party_properties
+// @address 0x439890 network_matchmaking_build_gather_party_properties
 extern "C" void network_matchmaking_build_gather_party_properties(
     const s_matchmaking_session_properties *composition, long seconds, long preference, s_matchmaking_gather_party_properties *properties)
 {
@@ -72,7 +72,7 @@ extern "C" void network_matchmaking_build_gather_party_properties(
 }
 
 // 0x422e10
-// @address 0x422e10 network_matchmaking_build_search_party_properties
+// @address 0x439918 network_matchmaking_build_search_party_properties
 extern "C" void network_matchmaking_build_search_party_properties(
     const s_matchmaking_session_properties *composition, long seconds, long preference, s_matchmaking_search_party_properties *properties)
 {
@@ -88,7 +88,7 @@ extern "C" void network_matchmaking_build_search_party_properties(
     }
 }
 
-// @address 0x422ea0 network_matchmaking_gather_party_properties_valid
+// @address 0x4399a8 network_matchmaking_gather_party_properties_valid
 extern "C" bool network_matchmaking_gather_party_properties_valid(const s_matchmaking_gather_party_properties *properties)
 {
     bool valid = true;
@@ -126,7 +126,7 @@ bool network_matchmaking_session_preferences_valid(const s_matchmaking_search_pa
     return valid;
 }
 
-// @address 0x423ba0 network_matchmaking_search_party_preferences_decode
+// @address 0x43a6d0 network_matchmaking_search_party_preferences_decode
 bool network_matchmaking_search_party_preferences_decode(c_bitstream *packet, s_matchmaking_search_party_preferences *preferences)
 {
     preferences->type = packet->read_integer("skill-preference", 2);
@@ -207,7 +207,7 @@ static __forceinline void logic_matchmaking_desirability_read_raw_data(c_bitstre
 }
 
 // 0x423db8
-// @address 0x423db8 ?network_matchmaking_session_properties_decode@@YA_NPAVc_bitstream@@PAUs_matchmaking_session_properties@@@Z
+// @address 0x43a8e8 ?network_matchmaking_session_properties_decode@@YA_NPAVc_bitstream@@PAUs_matchmaking_session_properties@@@Z
 bool network_matchmaking_session_properties_decode(c_bitstream *packet, s_matchmaking_session_properties *properties)
 {
     bool valid = true;
@@ -387,7 +387,7 @@ static __forceinline long logic_matchmaking_desirability_maximum_compatible_nat_
 }
 
 
-// @address 0x4231f8 ?network_matchmaking_compute_session_desirability@@YA?AW4e_matchmaking_desirability_result@@PBUs_matchmaking_gather_party_properties@@PBUs_matchmaking_search_party_properties@@PAJ@Z
+// @address 0x439d00 ?network_matchmaking_compute_session_desirability@@YA?AW4e_matchmaking_desirability_result@@PBUs_matchmaking_gather_party_properties@@PBUs_matchmaking_search_party_properties@@PAJ@Z
 e_matchmaking_desirability_result network_matchmaking_compute_session_desirability(
     const s_matchmaking_gather_party_properties *gather,
     const s_matchmaking_search_party_properties *search, long *desirability_out)

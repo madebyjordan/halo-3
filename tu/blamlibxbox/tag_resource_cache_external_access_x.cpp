@@ -1,7 +1,7 @@
 // blamlibxbox/tag_resource_cache_external_access_x.obj: from the records 0x21d1c8
 // @compiler xdk5632
 // @flags /TP /O2 /Oc /noGL
-// @address 0x21d1c8 tag_resource_cache_external_access_track_resource
+// @address 0x22dd10 tag_resource_cache_external_access_track_resource
 #include <stddef.h>
 #include <stdlib.h>
 #include "cache/tag_resource_cache_address_cache.h"

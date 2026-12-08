@@ -72,11 +72,11 @@ typedef c_static_wchar_string<1024> s_start_menu_settings_text;
 
 static bool parse_xml_joystick_layout(void *widget, wchar_t *buffer, long buffer_length);
 static bool parse_xml_button_layout(void *widget, wchar_t *buffer, long buffer_length);
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
-// @address 0x1b7030 ?in_use@c_controller_interface@@QBA_NXZ
-// @address 0x4e2de8 ?set_focused_datasource_element_from_value@c_gui_list_widget@@QAA_NJJ_N@Z
-// @address 0x4b92e0 ?get_string_id_value@c_settings_controls_sidebar_items_datasource@@UAA_NJJPAJ@Z
-// @address 0x4b99e8 ?parse_xml_controller_setting@@YA_NPAVc_gui_screen_widget@@PA_WJJJ@Z
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x1c6f80 ?in_use@c_controller_interface@@QBA_NXZ
+// @address 0x4fc9c0 ?set_focused_datasource_element_from_value@c_gui_list_widget@@QAA_NJJ_N@Z
+// @address 0x4d1088 ?get_string_id_value@c_settings_controls_sidebar_items_datasource@@UAA_NJJPAJ@Z
+// @address 0x4d1790 ?parse_xml_controller_setting@@YA_NPAVc_gui_screen_widget@@PA_WJJJ@Z
 
 static __forceinline c_gui_data *start_menu_settings_find_data(c_gui_screen_widget *screen, int name, int *index)
 {
@@ -223,8 +223,8 @@ __forceinline long start_menu_settings_get_difficulty(const XUSER_DATA *d)
     return result;
 }
 
-// @address 0x24684 g_xenon_profile_setting_ids
-// @address 0x4a5398 player_profile_interface_apply_global_settings
+// @address 0x246e0 g_xenon_profile_setting_ids
+// @address 0x4bcc90 player_profile_interface_apply_global_settings
 extern "C" void player_profile_interface_apply_global_settings(
     c_player_profile_interface *p, const start_menu_settings_result *settings,
     const unsigned long *setting_ids, int count)
@@ -247,7 +247,7 @@ extern "C" void player_profile_interface_apply_global_settings(
 }
 
 // 0x4b9518
-// @address 0x4b9518 ?initialize@c_start_menu_settings_controls@@UAAXXZ
+// @address 0x4d12c0 ?initialize@c_start_menu_settings_controls@@UAAXXZ
 void c_start_menu_settings_controls::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -298,7 +298,7 @@ bool parse_xml_controller_setting(c_gui_screen_widget *screen, wchar_t *buffer, 
 }
 
 // 0x4b9b70
-// @address 0x4b9b70 ?parse_xml_button_layout@@YA_NPAXPA_WJ@Z
+// @address 0x4d1918 ?parse_xml_button_layout@@YA_NPAXPA_WJ@Z
 static bool parse_xml_button_layout(void *widget, wchar_t *buffer, long buffer_length)
 {
     e_controller_index controller_index = ((c_gui_widget *)widget)->get_any_responding_controller();
@@ -312,7 +312,7 @@ static bool parse_xml_button_layout(void *widget, wchar_t *buffer, long buffer_l
 }
 
 // 0x4b9bf0
-// @address 0x4b9bf0 ?parse_xml_joystick_layout@@YA_NPAXPA_WJ@Z
+// @address 0x4d1998 ?parse_xml_joystick_layout@@YA_NPAXPA_WJ@Z
 static bool parse_xml_joystick_layout(void *widget, wchar_t *buffer, long buffer_length)
 {
     e_controller_index controller_index = ((c_gui_widget *)widget)->get_any_responding_controller();
@@ -327,7 +327,7 @@ static bool parse_xml_joystick_layout(void *widget, wchar_t *buffer, long buffer
 
 
 // 0x4ba030
-// @address 0x4ba030 ?initialize@c_start_menu_settings_appearance@@UAAXXZ
+// @address 0x4d1dd8 ?initialize@c_start_menu_settings_appearance@@UAAXXZ
 void c_start_menu_settings_appearance::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -337,7 +337,7 @@ void c_start_menu_settings_appearance::initialize()
 }
 
 // 0x4ba8b0
-// @address 0x4ba8b0 ?handle_dialog_result@c_start_menu_settings_appearance@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4d2658 ?handle_dialog_result@c_start_menu_settings_appearance@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_start_menu_settings_appearance::handle_dialog_result(const c_dialog_result_message *message)
 {
     bool handled = false;
@@ -370,7 +370,7 @@ bool c_start_menu_settings_appearance::handle_dialog_result(const c_dialog_resul
     return handled;
 }
 
-// @address 0x4ba970 parse_xml_profile_name
+// @address 0x4d2718 parse_xml_profile_name
 extern "C" bool parse_xml_profile_name(void *context, wchar_t *output, long capacity)
 {
     bool result = false;
@@ -393,7 +393,7 @@ extern "C" bool parse_xml_profile_name(void *context, wchar_t *output, long capa
 }
 
 // 0x4ba9f0
-// @address 0x4ba9f0 parse_xml_crouch_lock_description
+// @address 0x4d2798 parse_xml_crouch_lock_description
 extern "C" bool parse_xml_crouch_lock_description(void *context, wchar_t *output, long capacity)
 {
     bool result = false;
@@ -418,11 +418,11 @@ extern "C" bool parse_xml_crouch_lock_description(void *context, wchar_t *output
     return result;
 }
 
-// @address 0x522a0 ??_7c_settings_controls_sidebar_items_datasource@@6B@
-// @address 0x4c0ee0 ??_Gc_settings_controls_sidebar_items_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_settings_controls_sidebar_items_datasource@@UAAPAXI@Z
+// @address 0x52a80 ??_7c_settings_controls_sidebar_items_datasource@@6B@
+// @address 0x5040a8 ??_Gc_settings_controls_sidebar_items_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_settings_controls_sidebar_items_datasource@@UAAPAXI@Z
 
-// @address 0x4b92c0 ?get_column_names@c_settings_controls_sidebar_items_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d1068 ?get_column_names@c_settings_controls_sidebar_items_datasource@@UAAXQAJPAJ@Z
 void c_settings_controls_sidebar_items_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -430,7 +430,7 @@ void c_settings_controls_sidebar_items_datasource::get_column_names(long *const 
     ++*column_count;
 }
 
-// @address 0x4b9600 ?initialize_datasource@c_start_menu_settings_controls@@UAAXXZ
+// @address 0x4d13a8 ?initialize_datasource@c_start_menu_settings_controls@@UAAXXZ
 void c_start_menu_settings_controls::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -460,7 +460,7 @@ void c_start_menu_settings_controls::initialize_datasource()
     }
 }
 
-// @address 0x4b9918 ?submenu_invoked@c_start_menu_settings_controls@@UAAXPAVc_gui_list_widget@@@Z
+// @address 0x4d16c0 ?submenu_invoked@c_start_menu_settings_controls@@UAAXPAVc_gui_list_widget@@@Z
 void c_start_menu_settings_controls::submenu_invoked(c_gui_list_widget *list_widget)
 {
     e_controller_index controller_index = get_any_responding_controller();
@@ -501,7 +501,7 @@ void c_start_menu_settings_controls::submenu_invoked(c_gui_list_widget *list_wid
 }
 
 // 0x4bd850
-// @address 0x4bd850 ?initialize@c_start_menu_settings_voice@@UAAXXZ
+// @address 0x4d5608 ?initialize@c_start_menu_settings_voice@@UAAXXZ
 void c_start_menu_settings_voice::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -509,11 +509,11 @@ void c_start_menu_settings_voice::initialize()
             c_magic_string_game_tag_parser(L"<voice_setting_description", this, parse_xml_appearance_description));
 }
 
-// @address 0x52c10 ??_7c_settings_voice_sidebar_items_datasource@@6B@
-// @address 0x4c0ee0 ??_Gc_settings_voice_sidebar_items_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_settings_voice_sidebar_items_datasource@@UAAPAXI@Z
+// @address 0x533f0 ??_7c_settings_voice_sidebar_items_datasource@@6B@
+// @address 0x5040a8 ??_Gc_settings_voice_sidebar_items_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_settings_voice_sidebar_items_datasource@@UAAPAXI@Z
 
-// @address 0x4b92c0 ?get_column_names@c_settings_voice_sidebar_items_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d1068 ?get_column_names@c_settings_voice_sidebar_items_datasource@@UAAXQAJPAJ@Z
 void c_settings_voice_sidebar_items_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -521,7 +521,7 @@ void c_settings_voice_sidebar_items_datasource::get_column_names(long *const col
     ++*column_count;
 }
 
-// @address 0x4bd600 ?get_string_id_value@c_settings_voice_sidebar_items_datasource@@UAA_NJJPAJ@Z
+// @address 0x4d53b8 ?get_string_id_value@c_settings_voice_sidebar_items_datasource@@UAA_NJJPAJ@Z
 bool c_settings_voice_sidebar_items_datasource::get_string_id_value(long element, long value_name, long *value)
 {
     bool result = false;
@@ -574,7 +574,7 @@ bool c_settings_voice_sidebar_items_datasource::get_string_id_value(long element
 }
 
 // 0x4bdce8
-// @address 0x4bdce8 ?submenu_invoked@c_start_menu_settings_voice@@UAAXPAVc_gui_list_widget@@@Z
+// @address 0x4d5aa0 ?submenu_invoked@c_start_menu_settings_voice@@UAAXPAVc_gui_list_widget@@@Z
 void c_start_menu_settings_voice::submenu_invoked(c_gui_list_widget *list_widget)
 {
     e_controller_index controller_index = get_any_responding_controller();
@@ -610,7 +610,7 @@ void c_start_menu_settings_voice::submenu_invoked(c_gui_list_widget *list_widget
 }
 
 // 0x4bd9f0
-// @address 0x4bd9f0 ?update@c_start_menu_settings_voice@@UAAXK@Z
+// @address 0x4d57a8 ?update@c_start_menu_settings_voice@@UAAXK@Z
 void c_start_menu_settings_voice::update(unsigned long current_milliseconds)
 {
     c_start_menu_pane_screen_widget::update(current_milliseconds);
@@ -623,7 +623,7 @@ void c_start_menu_settings_voice::update(unsigned long current_milliseconds)
     c_gui_widget *muted_text = get_child_widget(_gui_text_widget, _string_id_voice_guide_mismatch_muted);
     if (muted_text != 0)
         muted_text->set_visible(muted_visible);
-    // match: 0x4bd9f0: the reference binding passes the byte to set_visible without a clrlwi
+    // match: 0x4d57a8: the reference binding passes the byte to set_visible without a clrlwi
     const bool &mask_shown = !muted_visible && mask_visible;
     c_gui_widget *mask_text = get_child_widget(_gui_text_widget, _string_id_voice_guide_mismatch_proximity);
     if (mask_text != 0)
@@ -631,7 +631,7 @@ void c_start_menu_settings_voice::update(unsigned long current_milliseconds)
 }
 
 // 0x4bed18
-// @address 0x4bed18 ?update_pending_value@c_start_menu_settings_display@@AAAXXZ
+// @address 0x4d6ad0 ?update_pending_value@c_start_menu_settings_display@@AAAXXZ
 void c_start_menu_settings_display::update_pending_value()
 {
     if (m_pending_value != -1)
@@ -648,7 +648,7 @@ void c_start_menu_settings_display::update_pending_value()
 }
 
 // 0x4bed78
-// @address 0x4bed78 ?update@c_start_menu_settings_display@@UAAXK@Z
+// @address 0x4d6b30 ?update@c_start_menu_settings_display@@UAAXK@Z
 void c_start_menu_settings_display::update(unsigned long current_milliseconds)
 {
     c_start_menu_pane_screen_widget::update(current_milliseconds);
@@ -682,7 +682,7 @@ void c_start_menu_settings_display::update(unsigned long current_milliseconds)
 }
 
 // 0x4bf048
-// @address 0x4bf048 ?submenu_invoked@c_start_menu_settings_display@@UAAXPAVc_gui_list_widget@@@Z
+// @address 0x4d6e00 ?submenu_invoked@c_start_menu_settings_display@@UAAXPAVc_gui_list_widget@@@Z
 void c_start_menu_settings_display::submenu_invoked(c_gui_list_widget *list_widget)
 {
     e_controller_index controller = get_any_responding_controller();
@@ -714,11 +714,11 @@ void c_start_menu_settings_display::submenu_invoked(c_gui_list_widget *list_widg
     }
 }
 
-// @address 0x53090 ??_7c_settings_film_autosave_sidebar_items_datasource@@6B@
-// @address 0x4c0ee0 ??_Gc_settings_film_autosave_sidebar_items_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_settings_film_autosave_sidebar_items_datasource@@UAAPAXI@Z
+// @address 0x53870 ??_7c_settings_film_autosave_sidebar_items_datasource@@6B@
+// @address 0x5040a8 ??_Gc_settings_film_autosave_sidebar_items_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_settings_film_autosave_sidebar_items_datasource@@UAAPAXI@Z
 
-// @address 0x4b92c0 ?get_column_names@c_settings_film_autosave_sidebar_items_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d1068 ?get_column_names@c_settings_film_autosave_sidebar_items_datasource@@UAAXQAJPAJ@Z
 void c_settings_film_autosave_sidebar_items_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -726,7 +726,7 @@ void c_settings_film_autosave_sidebar_items_datasource::get_column_names(long *c
     ++*column_count;
 }
 
-// @address 0x4bf2d8 ?get_string_id_value@c_settings_film_autosave_sidebar_items_datasource@@UAA_NJJPAJ@Z
+// @address 0x4d7090 ?get_string_id_value@c_settings_film_autosave_sidebar_items_datasource@@UAA_NJJPAJ@Z
 bool c_settings_film_autosave_sidebar_items_datasource::get_string_id_value(long index, long id, long *out)
 {
     if (index != -1 && (id == _string_id_value || id == _string_id_description))
@@ -782,7 +782,7 @@ bool c_settings_film_autosave_sidebar_items_datasource::get_string_id_value(long
 }
 
 // 0x4bf4d8
-// @address 0x4bf4d8 ?initialize@c_start_menu_settings_film_autosave@@UAAXXZ
+// @address 0x4d7290 ?initialize@c_start_menu_settings_film_autosave@@UAAXXZ
 void c_start_menu_settings_film_autosave::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -791,7 +791,7 @@ void c_start_menu_settings_film_autosave::initialize()
 }
 
 // 0x4bf560
-// @address 0x4bf560 ?initialize_datasource@c_start_menu_settings_film_autosave@@UAAXXZ
+// @address 0x4d7318 ?initialize_datasource@c_start_menu_settings_film_autosave@@UAAXXZ
 void c_start_menu_settings_film_autosave::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -822,7 +822,7 @@ void c_start_menu_settings_film_autosave::initialize_datasource()
 }
 
 // 0x4bd8d8
-// @address 0x4bd8d8 ?initialize_datasource@c_start_menu_settings_voice@@UAAXXZ
+// @address 0x4d5690 ?initialize_datasource@c_start_menu_settings_voice@@UAAXXZ
 void c_start_menu_settings_voice::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -852,7 +852,7 @@ void c_start_menu_settings_voice::initialize_datasource()
 }
 
 // 0x4bf888
-// @address 0x4bf888 ?submenu_invoked@c_start_menu_settings_film_autosave@@UAAXPAVc_gui_list_widget@@@Z
+// @address 0x4d7640 ?submenu_invoked@c_start_menu_settings_film_autosave@@UAAXPAVc_gui_list_widget@@@Z
 void c_start_menu_settings_film_autosave::submenu_invoked(c_gui_list_widget *list_widget)
 {
     e_controller_index controller = get_any_responding_controller();
@@ -887,7 +887,7 @@ void c_start_menu_settings_film_autosave::submenu_invoked(c_gui_list_widget *lis
     }
 }
 
-// @address 0x4bdae8 ?handle_controller_input_message@c_start_menu_settings_voice@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d58a0 ?handle_controller_input_message@c_start_menu_settings_voice@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_settings_voice::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -939,7 +939,7 @@ static __forceinline bool start_menu_settings_controls_selected(c_gui_list_widge
     return list && list->within_focus_chain();
 }
 
-// @address 0x4bdd80 parse_xml_appearance_description
+// @address 0x4d5b38 parse_xml_appearance_description
 extern "C" bool parse_xml_appearance_description(void *context, wchar_t *output, long capacity)
 {
     bool success = false;
@@ -1003,7 +1003,7 @@ extern "C" bool parse_xml_appearance_description(void *context, wchar_t *output,
     } while (false);
     return success;
 }
-// @address 0x4bf920 parse_xml_flags_description
+// @address 0x4d76d8 parse_xml_flags_description
 extern "C" bool parse_xml_flags_description(void *context, wchar_t *output, long capacity)
 {
     bool success = false;
@@ -1069,7 +1069,7 @@ extern "C" bool parse_xml_flags_description(void *context, wchar_t *output, long
 }
 
 // 0x4b9718
-// @address 0x4b9718 ?handle_controller_input_message@c_start_menu_settings_controls@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d14c0 ?handle_controller_input_message@c_start_menu_settings_controls@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_settings_controls::handle_controller_input_message(const c_controller_input_message *message)
 {
     c_gui_widget *widget = this;
@@ -1134,7 +1134,7 @@ static __forceinline void start_menu_settings_controls_apply_lock(long value)
 }
 
 // 0x4bee58
-// @address 0x4bee58 ?handle_controller_input_message@c_start_menu_settings_display@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d6c10 ?handle_controller_input_message@c_start_menu_settings_display@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_settings_display::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -1188,7 +1188,7 @@ bool c_start_menu_settings_display::handle_controller_input_message(const c_cont
     return handled;
 }
 // 0x4bf678
-// @address 0x4bf678 ?handle_controller_input_message@c_start_menu_settings_film_autosave@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d7430 ?handle_controller_input_message@c_start_menu_settings_film_autosave@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_settings_film_autosave::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;

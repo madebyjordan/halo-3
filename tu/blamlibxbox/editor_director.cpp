@@ -16,25 +16,25 @@
 
 // March editor_director_save_position and the constructor use three separate
 // statics.
-// match: 0x295130: one sparse BSS section preserves the saved-position base across foreign storage.
+// match: 0x2a6588: one sparse BSS section preserves the saved-position base across foreign storage.
 // @split_bss
-// @sparse_bss 0x828c426a..0x828c4298
-// @address 0x8c426a g_editor_saved_camera_valid
+// @sparse_bss 0x828e62c2..0x828e62f0
+// @address 0x8e62c2 g_editor_saved_camera_valid
 static bool g_editor_saved_camera_valid;
-// @address 0x8c4284 g_editor_saved_position
+// @address 0x8e62dc g_editor_saved_position
 static real_point3d g_editor_saved_position;
-// @address 0x8c4290 g_editor_saved_angles
+// @address 0x8e62e8 g_editor_saved_angles
 static real_euler_angles2d g_editor_saved_angles;
-// @address 0x40e58 ??_7c_editor_director@@6B@
-// @address 0x428ad0 ?get_type@c_editor_director@@UBA?AW4e_director_mode@@XZ
-// @address 0x42d298 ?should_draw_hud@c_editor_director@@UBA_NXZ
-// @address 0x42d298 ?inhibits_facing@c_director@@UBA_NXZ
-// @address 0x42d298 ?inhibits_input@c_director@@UBA_NXZ
-// @address 0x42d298 ?should_draw_hud_saved_film@c_editor_director@@UBA_NXZ
-// @address 0x42d380 ?can_use_camera_mode@c_director@@UBA_NW4e_camera_mode@@@Z
-// @address 0x201558 ?handle_deleted_player@c_director@@UAAXJ@Z
+// @address 0x41498 ??_7c_editor_director@@6B@
+// @address 0x43f820 ?get_type@c_editor_director@@UBA?AW4e_director_mode@@XZ
+// @address 0x1c3400 ?should_draw_hud@c_editor_director@@UBA_NXZ
+// @address 0x1c3400 ?inhibits_facing@c_director@@UBA_NXZ
+// @address 0x1c3400 ?inhibits_input@c_director@@UBA_NXZ
+// @address 0x1c3400 ?should_draw_hud_saved_film@c_editor_director@@UBA_NXZ
+// @address 0x55a910 ?can_use_camera_mode@c_director@@UBA_NW4e_camera_mode@@@Z
+// @address 0x211ca0 ?handle_deleted_player@c_director@@UAAXJ@Z
 
-// @address 0x295130 ??0c_editor_director@@QAA@J@Z
+// @address 0x2a6588 ??0c_editor_director@@QAA@J@Z
 c_editor_director::c_editor_director(long user_index) : c_director(user_index)
 {
     set_camera_mode(_camera_mode_flying, 0.0f, 0);
@@ -58,7 +58,7 @@ c_editor_director::c_editor_director(long user_index) : c_director(user_index)
     m_use_roll = false;
 }
 
-// @address 0x2952b8 ?handle_deleted_object@c_editor_director@@UAAXJ@Z
+// @address 0x2a6710 ?handle_deleted_object@c_editor_director@@UAAXJ@Z
 void c_editor_director::handle_deleted_object(long object_index)
 {
     get_camera()->handle_deleted_object(object_index);
@@ -66,18 +66,18 @@ void c_editor_director::handle_deleted_object(long object_index)
         m_unit_focus = -1;
 }
 
-// @address 0x2952b0 ?update@c_editor_director@@UAAXM@Z
+// @address 0x2a6708 ?update@c_editor_director@@UAAXM@Z
 void c_editor_director::update(float dt)
 {
     c_director::update(dt);
 }
 
 struct s_memory_pool;
-// @address 0x8c4268 g_num_entity_iterators_in_use
+// @address 0x8e62c0 g_num_entity_iterators_in_use
 extern "C" {
 short g_num_entity_iterators_in_use;
 }
-// @address 0x8c4274 g_overlapped_memory_pool
+// @address 0x8e62cc g_overlapped_memory_pool
 extern "C" {
 s_memory_pool *g_overlapped_memory_pool;
 }

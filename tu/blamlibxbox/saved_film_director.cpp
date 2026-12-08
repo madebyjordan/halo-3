@@ -1,4 +1,4 @@
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
 // blamlibxbox/saved_film_director.obj: from the records 0x281e18
 // @flags /TP /O2 /Oc
 #include "game/player_control_globals.h"
@@ -14,8 +14,8 @@
 #include "saved_games/saved_film.h"
 #include "saved_games/saved_film_timing.h"
 #include "saved_games/saved_film_tick.h"
-// @address 0x94e3ac g_saved_film_playback_tick
-// @address 0x94e3b0 g_saved_film_timer_globals
+// @address 0x97040c g_saved_film_playback_tick
+// @address 0x970410 g_saved_film_timer_globals
 #include "camera/director.h"
 #include "camera/camera.h"
 #include "camera/camera_globals.h"
@@ -34,10 +34,10 @@
 #include "interface/user_interface_messages.h"
 #include <new>
 #include "camera/saved_film_director_storage.h"
-// @address 0x11df85c g_director_camera_scripted
-// @address 0x11df70c g_director_globals
+// @address 0x120205c g_director_camera_scripted
+// @address 0x1201f0c g_director_globals
 
-// @address 0x281e18 ?update@c_saved_film_director@@UAAXM@Z
+// @address 0x293258 ?update@c_saved_film_director@@UAAXM@Z
 void c_saved_film_director::update(float elapsed_time)
 {
     long controller = user_interface_controller_get_rumble_enabled(m_user_index);

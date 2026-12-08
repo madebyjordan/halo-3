@@ -4,7 +4,7 @@
 #include "ai/actor_datum.h"
 #include "ai/clump_datum.h"
 #include "ai/behavior.h"
-// @address 0x570610 ?behavior_bugger_group_uncover_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58a410 ?behavior_bugger_group_uncover_next@@YAFJPAVc_behavior_state@@0@Z
 // Hand-drafted from the records: behavior_bugger_group_uncover_get_desire and behavior_bugger_group_uncover_activate.
 #include "memory/tls_globals.h"
 
@@ -88,7 +88,7 @@ short behavior_bugger_group_uncover_next(long actor_index,c_behavior_state *beha
  return -3;
 }
 
-// @address 0x7c5570 ?bugger_group_uncover_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5fd0 ?bugger_group_uncover_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior bugger_group_uncover_behavior = Primitive_behavior(140, 0x3ff007ff,
     behavior_bugger_group_uncover_get_desire, behavior_bugger_group_uncover_next,
     behavior_bugger_group_uncover_activate, 0, -1, 0, 0);

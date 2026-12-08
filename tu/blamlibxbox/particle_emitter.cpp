@@ -63,28 +63,28 @@
 #include "memory/datum_index.h"
 #include "math/random_math_range.h"
 #include "objects/object_header_access.h"
-// @address 0x32938 k_real_constants_minus_one
-// @address 0x221fc k_real_constant_pool
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
-// @address 0x143e98 ?interpolate@?$c_editable_property_type_base@Treal_vector3d@@@@IBA?BTreal_vector3d@@M@Z
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x32f30 k_real_constants_minus_one
+// @address 0x23124 k_real_constant_pool
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0x153f08 ?interpolate@?$c_editable_property_type_base@Treal_vector3d@@@@IBA?BTreal_vector3d@@M@Z
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
 
-// @address 0x8c43a8 g_effect_budget_limits
-// @address 0x2251c k_real_zero_storage
+// @address 0x8e6404 g_effect_budget_limits
+// @tu0-address 0x2251c k_real_zero_storage
 
-// @address 0x119a460 g_particle_emitter_type_created
+// @address 0x11bcbf8 g_particle_emitter_type_created
 bool g_particle_emitter_type_created[4];
 
-// @address 0x11df7ac g_particle_emitter_data
+// @address 0x1201fac g_particle_emitter_data
 __declspec(thread) s_data_array *g_particle_emitter_data;
 
 
 
 
 
-// @address 0x81358 sin
+// @address 0x91358 sin
 
 
 
@@ -112,7 +112,7 @@ const real_vector3d c_editable_property_type_base<real_vector3d>::interpolate(fl
 
 
 
-// @address 0x14a9f8 particle_emitter_clear_particles
+// @address 0x15aa68 particle_emitter_clear_particles
 extern "C" unsigned short particle_emitter_clear_particles(c_particle_emitter *emitter)
 {
     long particle_index = emitter->m_particle_index;
@@ -192,7 +192,7 @@ static __forceinline float normalize2d_unless_degenerate(real_vector2d *v, float
 {
     float length = sqrtf(v->i * v->i + v->j * v->j);
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x295b08: 1.0f and 0.0001f load off one 0x820221fc GPR base (literal: r29/r31 swap, a second lis)
+    // match: 0x2a6f60: 1.0f and 0.0001f load off one 0x820221fc GPR base (literal: r29/r31 swap, a second lis)
     if (fabsf(length) < k_real_constant_pool[2500])
 #else
     if (fabsf(length) < 0.0001f)
@@ -207,7 +207,7 @@ static __forceinline float normalize2d_unless_degenerate(real_vector2d *v, float
     return length;
 }
 
-// @address 0x295b08 ?following_camera_deterministic@@YAXJPATreal_point3d@@PATreal_vector3d@@@Z
+// @address 0x2a6f60 ?following_camera_deterministic@@YAXJPATreal_point3d@@PATreal_vector3d@@@Z
 void following_camera_deterministic(long index, real_point3d *point, real_vector3d *direction)
 {
     real_point3d *position = point;
@@ -230,7 +230,7 @@ void following_camera_deterministic(long index, real_point3d *point, real_vector
 
 
 
-// @address 0x3004c0 ?particle_emitter_set_array_address@@YAXPAX@Z
+// @address 0x316368 ?particle_emitter_set_array_address@@YAXPAX@Z
 void particle_emitter_set_array_address(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_particle_emitter_data, (s_data_array *)object);
@@ -239,7 +239,7 @@ void particle_emitter_set_array_address(void *object)
 
 
 
-// @address 0x3004d8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_emitter_set_array_address@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x316380 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_emitter_set_array_address@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<2,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0), &particle_emitter_set_array_address>::allocate(
     unsigned int size, const char *name)
@@ -262,7 +262,7 @@ static __forceinline s_particle_emitter_gpu_block *particle_emitter_gpu_get(long
 
 
 
-// @address 0x1432e0 particle_emitter_new
+// @address 0x153350 particle_emitter_new
 extern "C" long particle_emitter_new(unsigned char type, long location_index, long unit_index)
 {
     long result = -1;
@@ -310,7 +310,7 @@ static __forceinline real_point3d *sum_points3d(const real_point3d *point, const
     return result;
 }
 
-// @address 0x180d90 ?get_position_world@c_particle_emitter@@QBAPBTreal_point3d@@PAT2@PBVc_particle_system@@PBVc_particle_system_definition@@@Z
+// @address 0x190e08 ?get_position_world@c_particle_emitter@@QBAPBTreal_point3d@@PAT2@PBVc_particle_system@@PBVc_particle_system_definition@@@Z
 const real_point3d *c_particle_emitter::get_position_world(
     real_point3d *point, const c_particle_system *particle_system, const c_particle_system_definition *particle_system_definition) const
 {
@@ -366,7 +366,7 @@ __forceinline void c_particle_definition::evaluate_animation_rate_if_not_constan
         *value = m_animation_rate.evaluate(state_list);
 }
 
-// @address 0x145358 ?initialize_particle@c_particle_definition@@QBAXPBVc_particle_state_list@@PAVc_particle@@J@Z
+// @address 0x1553c8 ?initialize_particle@c_particle_definition@@QBAXPBVc_particle_state_list@@PAVc_particle@@J@Z
 void c_particle_definition::initialize_particle(const c_particle_state_list *state_list, c_particle *particle, long lightprobe_index) const
 {
     evaluate_animation_rate_if_not_constant_over_time(state_list, &particle->m_property_values.m_animation_rate);
@@ -392,7 +392,7 @@ void c_particle_definition::initialize_particle(const c_particle_state_list *sta
 
 
 
-// @address 0x11db308 g_particle_emitter_gpu_scratch_particle
+// @address 0x11fda98 g_particle_emitter_gpu_scratch_particle
 c_particle g_particle_emitter_gpu_scratch_particle;
 static __forceinline float particle_emitter_spawn_random_range(unsigned long *seed, float low, float high)
 {
@@ -419,20 +419,20 @@ static __forceinline void particle_emitter_initialize_particle_flags(unsigned sh
     *gpu_index = -1;
     *flags = (old_flags & 7) | 0x20;
 }
-// match: 0x1440c8: __restrict issues both position loads before the stores (lwz r10/r9, stw/stw); plain pointers serialize the copy through r11
+// match: 0x154138: __restrict issues both position loads before the stores (lwz r10/r9, stw/stw); plain pointers serialize the copy through r11
 static __forceinline void particle_emitter_copy_spawn_position(const real_point3d *__restrict source, real_point3d *__restrict destination)
 {
     *destination = *source;
 }
-// @address 0x1440c8 ?spawn_particle@c_particle_emitter@@AAAXPAVc_particle_state_list@@PAVc_particle_system@@PBVc_particle_emitter_definition@@ABTreal_point3d@@MMM@Z
+// @address 0x154138 ?spawn_particle@c_particle_emitter@@AAAXPAVc_particle_state_list@@PAVc_particle_system@@PBVc_particle_emitter_definition@@ABTreal_point3d@@MMM@Z
 void c_particle_emitter::spawn_particle(class c_particle_state_list *state_list, class c_particle_system *system,
     class c_particle_emitter_definition const *definition, union real_point3d const &point, float t, float scale, float velocity_scale)
 {
-    // match: 0x1440c8: value range assumption guides branch lowering
+    // match: 0x154138: value range assumption guides branch lowering
     __assume(state_list != 0);
-    // match: 0x1440c8: value range assumption guides branch lowering
+    // match: 0x154138: value range assumption guides branch lowering
     __assume(system != 0);
-    // match: 0x1440c8: value range assumption guides branch lowering
+    // match: 0x154138: value range assumption guides branch lowering
     __assume(definition != 0);
     c_particle_system *particle_system = system;
     c_particle_emitter *emitter = this;
@@ -578,20 +578,20 @@ static __forceinline bool particle_emitter_pulse_should_pulse(const c_particle_s
     return result;
 }
 
-// @address 0x143780 particle_emitter_spawn_particles
+// @address 0x1537f0 particle_emitter_spawn_particles
 extern "C" long particle_emitter_spawn_particles(c_particle_emitter *emitter, float delta, c_particle_state_list *state_list)
 {
     long result = 0;
     const c_particle_location *location = particle_emitter_pulse_get_location(
         (c_particle_location *)g_particle_location_data_array->data, emitter->m_location_index);
     c_particle_system *system = &((c_particle_system *)g_particle_system_data_array->data)[datum_index_to_absolute_index(location->system_index)];
-    // match: 0x143780: rotating the tag index keeps the emitter base in the first source operand of the add at 0x14383c.
+    // match: 0x1537f0: rotating the tag index keeps the emitter base in the first source operand of the add at 0x14383c.
     const s_effect_definition *effect = (const s_effect_definition *)tag_get(0, _rotl(system->m_tag_index, 0));
     const c_particle_system_definition *system_definition = &(
         (const c_particle_system_definition *)((s_particle_movement_effect_event *)effect->events.address)[system->m_def_index].particle_systems.address)
         [system->m_sub_index];
     const c_particle_emitter_definition *emitters = system_definition->get_emitter(0);
-    // match: 0x143780: rotating the definition index schedules its multiply by 752 before the two datum-array loads.
+    // match: 0x1537f0: rotating the definition index schedules its multiply by 752 before the two datum-array loads.
     const c_particle_emitter_definition *definition = &emitters[_rotl(emitter->m_definition_index, 0)];
     emitter->m_accumulated_count = (float)fmod((double)emitter->m_accumulated_count, 1.0);
     bool matrix_initialized = (bool)((emitter->m_flags >> 2) & 1);
@@ -684,7 +684,7 @@ static __forceinline c_particle_system *particle_emitter_frame_get_system(long i
     return &((c_particle_system *)((s_data_array *)g_particle_system_data_array)->data)[datum_index_to_absolute_index(index)];
 }
 
-// @address 0x14a410 particle_emitter_update_particles
+// @address 0x15a480 particle_emitter_update_particles
 extern "C" int particle_emitter_update_particles(c_particle_emitter *emitter, c_particle_state_list *state_list, float delta)
 {
     const c_particle_location *location = particle_emitter_pulse_get_location(
@@ -713,7 +713,7 @@ extern "C" int particle_emitter_update_particles(c_particle_emitter *emitter, c_
         c_particle *prev_particle = 0;
         while (particle_index != -1) {
             c_particle *particle = &((c_particle *)g_particle_data->data)[(unsigned short)particle_index];
-            // match: 0x14a410: zero-bit rotate preserves 32-bit GPR value
+            // match: 0x15a480: zero-bit rotate preserves 32-bit GPR value
             long next_index = (long)_rotl(particle->m_next_index, 0);
             float age = particle->m_inverse_lifespan * delta + particle->m_age;
             particle->m_age = age;

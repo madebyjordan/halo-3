@@ -1,6 +1,6 @@
 // interfacelibxbox/gui_screen_alert.obj: from the records 0x4c0948 0x4c0d20 0x4c0e90
 // @flags /TP /O2 /Oc
-// @address 0x1143b50 g_gui_error_manager
+// @address 0x11a0910 g_gui_error_manager
 #include "memory/static_arrays.h"
 #include "interface/gui_render_data_size_types.h"
 #include <string.h>
@@ -27,7 +27,7 @@ enum
     k_alert_secondary_action = 1
 };
 
-// @address 0x4c0948 ?update@c_gui_alert_screen_widget@@UAAXK@Z
+// @address 0x4d87f8 ?update@c_gui_alert_screen_widget@@UAAXK@Z
 void c_gui_alert_screen_widget::update(unsigned long current_milliseconds)
 {
     c_gui_queued_error *queued_error = gui_error_manager_find_alert_screen_error(this);
@@ -78,7 +78,7 @@ void c_gui_alert_screen_widget::update(unsigned long current_milliseconds)
             }
             long frame = queued_error->icon;
             long last = count - 1;
-            // match: 0x4c0948: by-reference select spills frame/last to stack slots 0x54/0x50; a by-value select keeps them in registers
+            // match: 0x4d87f8: by-reference select spills frame/last to stack slots 0x54/0x50; a by-value select keeps them in registers
             const long &sprite_frame = frame > last ? last : frame;
             icon->set_sprite_frame(sprite_frame);
         }
@@ -112,7 +112,7 @@ void c_gui_alert_screen_widget::update(unsigned long current_milliseconds)
         set_responds_to_controller_events(false);
 }
 
-// @address 0x4c0d20 ?handle_controller_input_message@c_gui_alert_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d8bd0 ?handle_controller_input_message@c_gui_alert_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_alert_screen_widget::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -146,7 +146,7 @@ bool c_gui_alert_screen_widget::handle_controller_input_message(const c_controll
     return handled;
 }
 
-// @address 0x4c0e90 ?get_render_data_size@c_gui_alert_screen_widget@@MAA?AW4e_render_data_size@@XZ
+// @address 0x4d8d40 ?get_render_data_size@c_gui_alert_screen_widget@@MAA?AW4e_render_data_size@@XZ
 e_render_data_size c_gui_alert_screen_widget::get_render_data_size()
 {
     return _render_data_size_alert;

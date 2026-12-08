@@ -1,7 +1,7 @@
 // binkxenon/binkxenon.obj: from the records 0x71d0a0
 // @flags /TP /O2 /Oc
 
-// @address 0x71d0a0 radmemset16
+// @address 0x7332a0 radmemset16
 extern "C" void radmemset16(void *destination, unsigned short value, unsigned long count)
 {
     unsigned long pattern = value;

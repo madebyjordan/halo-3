@@ -60,7 +60,7 @@ struct s_network_banhammer_globals_base
 {
     __forceinline s_network_banhammer_globals_base(s_network_banhammer_globals *self)
     {
-        // match: 0x4009a0: folds this to the global address so members use absolute addressing instead of r3-relative
+        // match: 0x3e8450: folds this to the global address so members use absolute addressing instead of r3-relative
         __assume(self == &g_network_banhammer_globals);
     }
 };

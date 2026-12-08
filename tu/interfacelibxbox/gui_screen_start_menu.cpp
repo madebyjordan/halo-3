@@ -1,12 +1,12 @@
 // interfacelibxbox/gui_screen_start_menu.obj: from the records 0x4974c0 0x4975f8 0x4976c8 0x497708 0x4977d0 0x4978a8 0x497a20 0x497aa8 0x497b58 0x497c28 0x497da8 0x498038 0x4982b8 0x4984b0 0x498590 0x498698 0x4987e0 0x498880 0x4989e8 0x498b10 0x498c20 0x498da0 0x498ef0 0x499030
-// @address 0x94e3b0 g_saved_film_timer_globals
-// @address 0xf283c8 g_network_session_interface_local_users
+// @address 0x970410 g_saved_film_timer_globals
+// @address 0xf84c08 g_network_session_interface_local_users
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
 // Inherited inline targets used by this unit's start-menu vtable.
-// @address 0x1c1258 ?get_gui_location@c_gui_screen_widget@@UBA?AW4e_gui_location@@XZ
-// @address 0x5bec98 ?update_render@c_gui_screen_widget@@UAAXXZ
-// @address 0x42d298 ?get_emblem_info_for_widget@c_gui_screen_widget@@UAA_NPAVc_gui_widget@@PAUs_emblem_info@@@Z
+// @address 0x1d10f0 ?get_gui_location@c_gui_screen_widget@@UBA?AW4e_gui_location@@XZ
+// @address 0x233de8 ?update_render@c_gui_screen_widget@@UAAXXZ
+// @address 0x1c3400 ?get_emblem_info_for_widget@c_gui_screen_widget@@UAA_NPAVc_gui_widget@@PAUs_emblem_info@@@Z
 #include "game/game_simulation_predicates.h"
 #include "saved_games/saved_film_timing.h"
 #include "interface/controller_inline.h"
@@ -78,17 +78,17 @@ public:
 protected:
     virtual long get_current_item_count_internal() { return k_start_menu_sidebar_item_count; }
 };
-// @address 0x4fe98 ??_7c_load_start_menu_pane_message@@6B@
+// @address 0x50688 ??_7c_load_start_menu_pane_message@@6B@
 #include "interface/gui_screens/start_menu/load_start_menu_pane_message.h"
 
-// @address 0x4974c0 ??0c_load_start_menu_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JPBUs_player_identifier@@PB_KPBUs_service_record_identity@@PBUs_start_menu_breadcrumb@@J@Z
+// @address 0x4ae7b0 ??0c_load_start_menu_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JPBUs_player_identifier@@PB_KPBUs_service_record_identity@@PBUs_start_menu_breadcrumb@@J@Z
 c_load_start_menu_screen_message::c_load_start_menu_screen_message(e_controller_index controller, e_window_index window,
     long layered_position, const s_player_identifier *identifier, const unsigned __int64 *xuid,
     const s_service_record_identity *identity, const s_start_menu_breadcrumb *breadcrumbs, long breadcrumb_count)
     : c_load_screen_message(_start_menu_string_start_menu, controller,
-        // match: 0x4974c0: value range assumption guides branch lowering
+        // match: 0x4ae7b0: value range assumption guides branch lowering
         (__assume(window == _console_window), window),
-        // match: 0x4974c0: value range assumption guides branch lowering
+        // match: 0x4ae7b0: value range assumption guides branch lowering
         (__assume(layered_position == 0x1000c), layered_position))
 {
     m_breadcrumb_count = breadcrumb_count;
@@ -127,10 +127,10 @@ void c_start_menu_screen_widget_sidebar_items_datasource::get_column_names(long 
     column_names[(*column_count)++] = _start_menu_string_display_name;
 }
 
-// @address 0x4ff80 ??_7c_start_menu_screen_widget_sidebar_items_datasource@@6B@
+// @address 0x50770 ??_7c_start_menu_screen_widget_sidebar_items_datasource@@6B@
 
 
-// @address 0x497b58 ?initialize_datasource@c_start_menu_screen_widget@@UAAXXZ
+// @address 0x4aee48 ?initialize_datasource@c_start_menu_screen_widget@@UAAXXZ
 void c_start_menu_screen_widget::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -150,7 +150,7 @@ void c_start_menu_screen_widget::initialize_datasource()
 
 
 // 0x497aa8
-// @address 0x497aa8 ?post_initialize@c_start_menu_screen_widget@@UAAXXZ
+// @address 0x4aed98 ?post_initialize@c_start_menu_screen_widget@@UAAXXZ
 void c_start_menu_screen_widget::post_initialize()
 {
     c_controller_interface *controller = controller_get(get_any_responding_controller());
@@ -165,7 +165,7 @@ void c_start_menu_screen_widget::post_initialize()
 }
 
 // 0x497c28
-// @address 0x497c28 ?reconstruct@c_start_menu_screen_widget@@UAAXXZ
+// @address 0x4aef18 ?reconstruct@c_start_menu_screen_widget@@UAAXXZ
 void c_start_menu_screen_widget::reconstruct()
 {
     m_pane = -1;
@@ -178,7 +178,7 @@ void c_start_menu_screen_widget::reconstruct()
 
 
 // 0x4982b8
-// @address 0x4982b8 ?update_pane@c_start_menu_screen_widget@@AAAXXZ
+// @address 0x4af5a8 ?update_pane@c_start_menu_screen_widget@@AAAXXZ
 void c_start_menu_screen_widget::update_pane()
 {
     c_gui_screen_widget *pane = 0;
@@ -227,7 +227,7 @@ void c_start_menu_screen_widget::update_pane()
 
 // 0x4984b0
 
-// @address 0x4984b0 ?clean_up_old_panes@c_start_menu_screen_widget@@AAAXXZ
+// @address 0x4af7a0 ?clean_up_old_panes@c_start_menu_screen_widget@@AAAXXZ
 void c_start_menu_screen_widget::clean_up_old_panes(void)
 {
     long focused_handle = m_pane;
@@ -268,7 +268,7 @@ static c_gui_screen_widget *start_menu_pc_outgoing_pane(c_gui_widget *first, lon
 #endif
 
 // 0x498698
-// @address 0x498698 ?load_pane@c_start_menu_screen_widget@@QAAXJ_NW4e_screen_transition_type@@JJMM@Z
+// @address 0x4af988 ?load_pane@c_start_menu_screen_widget@@QAAXJ_NW4e_screen_transition_type@@JJMM@Z
 void c_start_menu_screen_widget::load_pane(long pane, bool clear, e_screen_transition_type transition,
     long focus, long item, float translation, float rotation)
 {
@@ -309,7 +309,7 @@ void c_start_menu_screen_widget::load_pane(long pane, bool clear, e_screen_trans
 
 
 // 0x498880
-// @address 0x498880 ?load_pane_direct@c_start_menu_screen_widget@@QAAXJW4e_screen_transition_type@@JJMM@Z
+// @address 0x4afb70 ?load_pane_direct@c_start_menu_screen_widget@@QAAXJW4e_screen_transition_type@@JJMM@Z
 void c_start_menu_screen_widget::load_pane_direct(long name, e_screen_transition_type transition,
     long focus, long item, float translation, float rotation)
 {
@@ -362,7 +362,7 @@ static __forceinline bool game_time_get_paused()
 
 
 
-// @address 0x4987e0 ?transition_out_with_transition_type@c_start_menu_screen_widget@@UAAXJW4e_screen_transition_type@@@Z
+// @address 0x4afad0 ?transition_out_with_transition_type@c_start_menu_screen_widget@@UAAXJW4e_screen_transition_type@@@Z
 void c_start_menu_screen_widget::transition_out_with_transition_type(long state, e_screen_transition_type message)
 {
     for (c_gui_widget *widget = gui_widget_find_child_by_name(this, _gui_screen_widget); widget;
@@ -374,7 +374,7 @@ void c_start_menu_screen_widget::transition_out_with_transition_type(long state,
     window_manager_close_screen_animated(&g_window_manager, this, message);
 }
 
-// @address 0x498b10 start_menu_get_game_screen_name
+// @address 0x4afe00 start_menu_get_game_screen_name
 extern "C" long start_menu_get_game_screen_name(void)
 {
     long name = -1;
@@ -397,7 +397,7 @@ extern "C" long start_menu_get_game_screen_name(void)
 }
 
 
-// @address 0x497708 ?get_string_id_value@c_start_menu_screen_widget_sidebar_items_datasource@@UAA_NJJPAJ@Z
+// @address 0x4ae9f8 ?get_string_id_value@c_start_menu_screen_widget_sidebar_items_datasource@@UAA_NJJPAJ@Z
 bool c_start_menu_screen_widget_sidebar_items_datasource::get_string_id_value(long element_handle, long value_name, long *value)
 {
     bool result = false;
@@ -433,7 +433,7 @@ bool c_start_menu_screen_widget_sidebar_items_datasource::get_string_id_value(lo
     }
     return result;
 }
-// @address 0x498da0 ?load_start_menu_internal@c_start_menu_screen_widget@@CA_NW4e_controller_index@@PBUs_player_identifier@@PB_KPBUs_service_record_identity@@PBUs_start_menu_breadcrumb@@J_N5@Z
+// @address 0x4b0090 ?load_start_menu_internal@c_start_menu_screen_widget@@CA_NW4e_controller_index@@PBUs_player_identifier@@PB_KPBUs_service_record_identity@@PBUs_start_menu_breadcrumb@@J_N5@Z
 bool c_start_menu_screen_widget::load_start_menu_internal(e_controller_index controller,
     const s_player_identifier *identifier, const unsigned __int64 *xuid,
     const s_service_record_identity *identity, const s_start_menu_breadcrumb *breadcrumbs,
@@ -460,7 +460,7 @@ bool c_start_menu_screen_widget::load_start_menu_internal(e_controller_index con
     return loaded;
 }
 
-// @address 0x494790 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
+// @address 0x4aba70 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
 
 namespace {
 static __forceinline bool gui_screen_start_menu_does_xuid_point_to_a_bungie_file_share(unsigned __int64 xuid)
@@ -469,7 +469,7 @@ static __forceinline bool gui_screen_start_menu_does_xuid_point_to_a_bungie_file
 }
 }
 
-// @address 0x499030 ?load_start_menu_for_file_share@c_start_menu_screen_widget@@SA_NW4e_controller_index@@PBUs_player_identifier@@PB_KPBUs_service_record_identity@@J_N@Z
+// @address 0x4b0320 ?load_start_menu_for_file_share@c_start_menu_screen_widget@@SA_NW4e_controller_index@@PBUs_player_identifier@@PB_KPBUs_service_record_identity@@J_N@Z
 bool c_start_menu_screen_widget::load_start_menu_for_file_share(e_controller_index controller,
     const s_player_identifier *identifier, const unsigned __int64 *xuid,
     const s_service_record_identity *identity, long slot_index, bool)
@@ -502,8 +502,8 @@ static __forceinline unsigned __int64 gui_screen_start_menu_get_player_xuid(cons
         result = g_network_session_interface_local_users[index].xuid;
     return result;
 }
-// @address 0x98818 ?game_campaign_is_multiplayer@@YA_NXZ
-// @address 0x4978a8 ?initialize@c_start_menu_screen_widget@@UAAXXZ
+// @address 0xa85c8 ?game_campaign_is_multiplayer@@YA_NXZ
+// @address 0x4aeb98 ?initialize@c_start_menu_screen_widget@@UAAXXZ
 void c_start_menu_screen_widget::initialize()
 {
     c_start_menu_screen_widget *state = this;
@@ -536,7 +536,7 @@ void c_start_menu_screen_widget::initialize()
 }
 
 // 0x498ef0
-// @address 0x498ef0 ?load_start_menu_for_service_record@c_start_menu_screen_widget@@SA_NW4e_controller_index@@PBUs_player_identifier@@PB_KPBUs_service_record_identity@@_N@Z
+// @address 0x4b01e0 ?load_start_menu_for_service_record@c_start_menu_screen_widget@@SA_NW4e_controller_index@@PBUs_player_identifier@@PB_KPBUs_service_record_identity@@_N@Z
 bool c_start_menu_screen_widget::load_start_menu_for_service_record(e_controller_index controller,
     const s_player_identifier *identifier, const unsigned __int64 *xuid,
     const s_service_record_identity *identity, bool)
@@ -559,7 +559,7 @@ bool c_start_menu_screen_widget::load_start_menu_for_service_record(e_controller
 }
 
 // 0x497a20
-// @address 0x497a20 ?dispose@c_start_menu_screen_widget@@UAAXXZ
+// @address 0x4aed10 ?dispose@c_start_menu_screen_widget@@UAAXXZ
 void c_start_menu_screen_widget::dispose()
 {
     c_gui_screen_widget::dispose();
@@ -575,7 +575,7 @@ void c_start_menu_screen_widget::dispose()
 }
 
 // 0x4977d0
-// @address 0x4977d0 ??0c_start_menu_screen_widget@@QAA@J@Z
+// @address 0x4aeac0 ??0c_start_menu_screen_widget@@QAA@J@Z
 c_start_menu_screen_widget::c_start_menu_screen_widget(long name)
     : c_gui_screen_widget(name), m_breadcrumbs(), m_pane(-1), m_returning(false),
       m_return_breadcrumb(), m_root_pane_shown(false), m_pause_game(false)
@@ -587,7 +587,7 @@ c_start_menu_screen_widget::c_start_menu_screen_widget(long name)
 }
 
 // 0x4989e8
-// @address 0x4989e8 ?back_out_current_pane@c_start_menu_screen_widget@@QAAXXZ
+// @address 0x4afcd8 ?back_out_current_pane@c_start_menu_screen_widget@@QAAXXZ
 void c_start_menu_screen_widget::back_out_current_pane()
 {
     if (m_breadcrumbs.count() <= 1) {
@@ -618,7 +618,7 @@ static __forceinline bool gui_screen_start_menu_root_pane(bool root, long count)
     return root && count == 1;
 }
 
-// @address 0x498c20 ?handle_global_start_button_press@c_start_menu_screen_widget@@SA_NPBVc_controller_input_message@@@Z
+// @address 0x4aff10 ?handle_global_start_button_press@c_start_menu_screen_widget@@SA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_screen_widget::handle_global_start_button_press(const c_controller_input_message *controller_input_message)
 {
     bool result = false;
@@ -653,7 +653,7 @@ static __forceinline bool gui_screen_start_menu_can_pause_game()
     return result;
 }
 
-// @address 0x497da8 ?update@c_start_menu_screen_widget@@UAAXK@Z
+// @address 0x4af098 ?update@c_start_menu_screen_widget@@UAAXK@Z
 void c_start_menu_screen_widget::update(unsigned long current_milliseconds)
 {
     if (gui_screen_start_menu_get_alpha_is_locked_down()) {
@@ -687,7 +687,7 @@ void c_start_menu_screen_widget::update(unsigned long current_milliseconds)
     c_gui_screen_widget::update(current_milliseconds);
 }
 
-// @address 0x498590 ?update_render_state@c_start_menu_screen_widget@@UAAXK@Z
+// @address 0x4af880 ?update_render_state@c_start_menu_screen_widget@@UAAXK@Z
 void c_start_menu_screen_widget::update_render_state(unsigned long current_milliseconds)
 {
     e_controller_index controller = get_any_responding_controller();
@@ -715,7 +715,7 @@ void c_start_menu_screen_widget::update_render_state(unsigned long current_milli
     }
 }
 
-// @address 0x498038 ?handle_controller_input_message@c_start_menu_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4af328 ?handle_controller_input_message@c_start_menu_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_screen_widget::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;

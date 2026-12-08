@@ -67,7 +67,7 @@ typedef char phys_ragdoll_atoms_offset[(sizeof(void *) != 4 || offsetof(phys_rag
 #endif
 
 extern "C" {
-// @address 0x7ceb79 g_phys_ragdoll_flying_colors
+// @address 0x7efbf9 g_phys_ragdoll_flying_colors
 extern char g_phys_ragdoll_flying_colors;
 }
 

@@ -25,12 +25,12 @@
 
 
 extern "C" {
-// @address 0x52c80 k_appearance_focused_item_tag
-// @rdata 0x82052c80..0x82052cb8
+// @address 0x53460 k_appearance_focused_item_tag
+// @rdata 0x82053460..0x82053498
 const wchar_t k_appearance_focused_item_tag[] = L"<camera_setting_description";
 // @rdata-end
 }
-// @address 0x52a80 ??_7c_color_swatch_focus_list_item_widget@@6B@
+// @address 0x53260 ??_7c_color_swatch_focus_list_item_widget@@6B@
 
 
 #include "interface/gui_data.h"
@@ -72,7 +72,7 @@ void c_start_menu_settings_appearance_colors::initialize()
 }
 
 // 0x4bc898
-// @address 0x4bc898 ?post_initialize@c_start_menu_settings_appearance_colors@@UAAXXZ
+// @address 0x4d45b0 ?post_initialize@c_start_menu_settings_appearance_colors@@UAAXXZ
 void c_start_menu_settings_appearance_colors::post_initialize()
 {
     set_color_values_from_profile();
@@ -81,7 +81,7 @@ void c_start_menu_settings_appearance_colors::post_initialize()
 
 
 // 0x4bcf28
-// @address 0x4bcf28 ?update_color_picker_enabled_state@c_start_menu_settings_appearance_colors@@AAAXXZ
+// @address 0x4d4ce0 ?update_color_picker_enabled_state@c_start_menu_settings_appearance_colors@@AAAXXZ
 void c_start_menu_settings_appearance_colors::update_color_picker_enabled_state()
 {
     c_gui_widget *list = get_child_widget(_gui_list_widget, 0x1012f);
@@ -123,7 +123,7 @@ void c_start_menu_settings_appearance_colors::update_color_picker_enabled_state(
 }
 
 // 0x4bc628
-// @address 0x4bc628 ?within_focus_chain@c_color_swatch_focus_list_item_widget@@MAA_NXZ
+// @address 0x4d4340 ?within_focus_chain@c_color_swatch_focus_list_item_widget@@MAA_NXZ
 bool c_color_swatch_focus_list_item_widget::within_focus_chain()
 {
     c_gui_list_widget *list = gui_widget_get_parent_list_widget(this);
@@ -141,7 +141,7 @@ static __forceinline void start_menu_settings_appearance_colors_set_focused_item
 }
 
 // 0x4bd1d8
-// @address 0x4bd1d8 ?set_color_values_from_profile@c_start_menu_settings_appearance_colors@@AAAXXZ
+// @address 0x4d4f90 ?set_color_values_from_profile@c_start_menu_settings_appearance_colors@@AAAXXZ
 void c_start_menu_settings_appearance_colors::set_color_values_from_profile()
 {
     e_controller_index controller_index = get_any_responding_controller();
@@ -167,7 +167,7 @@ void c_start_menu_settings_appearance_colors::set_color_values_from_profile()
 
 
 // 0x4bd348
-// @address 0x4bd348 ?create_list_item_widget@c_start_menu_settings_appearance_colors@@MAAPAVc_gui_list_item_widget@@PBUs_list_item_widget_block@@@Z
+// @address 0x4d5100 ?create_list_item_widget@c_start_menu_settings_appearance_colors@@MAAPAVc_gui_list_item_widget@@PBUs_list_item_widget_block@@@Z
 c_gui_list_item_widget *c_start_menu_settings_appearance_colors::create_list_item_widget(
     const s_list_item_widget_block *list_item_widget_block)
 {
@@ -177,49 +177,49 @@ c_gui_list_item_widget *c_start_menu_settings_appearance_colors::create_list_ite
 }
 
 // 0x4bd3f0
-// @address 0x4bd3f0 start_menu_settings_appearance_colors_get_primary
+// @address 0x4d51a8 start_menu_settings_appearance_colors_get_primary
 extern "C" bool start_menu_settings_appearance_colors_get_primary(void *context, wchar_t *buffer, long count)
 {
     return start_menu_settings_appearance_colors_get_focused_color_text(context, buffer, count, _appearance_color_primary);
 }
 
 // 0x4bd400
-// @address 0x4bd400 start_menu_settings_appearance_colors_get_secondary
+// @address 0x4d51b8 start_menu_settings_appearance_colors_get_secondary
 extern "C" bool start_menu_settings_appearance_colors_get_secondary(void *context, wchar_t *buffer, long count)
 {
     return start_menu_settings_appearance_colors_get_focused_color_text(context, buffer, count, _appearance_color_secondary);
 }
 
 // 0x4bd410
-// @address 0x4bd410 start_menu_settings_appearance_colors_get_tertiary
+// @address 0x4d51c8 start_menu_settings_appearance_colors_get_tertiary
 extern "C" bool start_menu_settings_appearance_colors_get_tertiary(void *context, wchar_t *buffer, long count)
 {
     return start_menu_settings_appearance_colors_get_focused_color_text(context, buffer, count, _appearance_color_tertiary);
 }
 
 // 0x4bd420
-// @address 0x4bd420 start_menu_settings_appearance_colors_get_emblem_primary
+// @address 0x4d51d8 start_menu_settings_appearance_colors_get_emblem_primary
 extern "C" bool start_menu_settings_appearance_colors_get_emblem_primary(void *context, wchar_t *buffer, long count)
 {
     return start_menu_settings_appearance_colors_get_focused_color_text(context, buffer, count, _appearance_color_emblem_primary);
 }
 
 // 0x4bd430
-// @address 0x4bd430 start_menu_settings_appearance_colors_get_emblem_secondary
+// @address 0x4d51e8 start_menu_settings_appearance_colors_get_emblem_secondary
 extern "C" bool start_menu_settings_appearance_colors_get_emblem_secondary(void *context, wchar_t *buffer, long count)
 {
     return start_menu_settings_appearance_colors_get_focused_color_text(context, buffer, count, _appearance_color_emblem_secondary);
 }
 
 // 0x4bd440
-// @address 0x4bd440 start_menu_settings_appearance_colors_get_emblem_background
+// @address 0x4d51f8 start_menu_settings_appearance_colors_get_emblem_background
 extern "C" bool start_menu_settings_appearance_colors_get_emblem_background(void *context, wchar_t *buffer, long count)
 {
     return start_menu_settings_appearance_colors_get_focused_color_text(context, buffer, count, _appearance_color_emblem_background);
 }
 
 // 0x4bd450
-// @address 0x4bd450 start_menu_settings_appearance_colors_get_focused_color_text
+// @address 0x4d5208 start_menu_settings_appearance_colors_get_focused_color_text
 extern "C" bool start_menu_settings_appearance_colors_get_focused_color_text(void *context, wchar_t *buffer, long count, int widget_name)
 {
     bool result = false;
@@ -265,7 +265,7 @@ extern "C" bool start_menu_settings_appearance_colors_get_focused_color_text(voi
 }
 
 
-// @address 0x4be5a8 ?submenu_invoked@c_start_menu_settings_camera@@UAAXPAVc_gui_list_widget@@@Z
+// @address 0x4d6360 ?submenu_invoked@c_start_menu_settings_camera@@UAAXPAVc_gui_list_widget@@@Z
 void c_start_menu_settings_camera::submenu_invoked(c_gui_list_widget *list_widget)
 {
     e_controller_index index = get_any_responding_controller();
@@ -288,13 +288,13 @@ void c_start_menu_settings_camera::submenu_invoked(c_gui_list_widget *list_widge
 }
 
 // 0x4bd5f8
-// @address 0x4bd5f8 start_menu_settings_appearance_colors_get_item_value
+// @address 0x4d53b0 start_menu_settings_appearance_colors_get_item_value
 extern "C" int start_menu_settings_appearance_colors_get_item_value(c_gui_list_item_widget *object)
 {
     return object->m_list_item_index;
 }
 
-// @address 0x4be1f8 ?initialize@c_start_menu_settings_camera@@UAAXXZ
+// @address 0x4d5fb0 ?initialize@c_start_menu_settings_camera@@UAAXXZ
 void c_start_menu_settings_camera::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -302,7 +302,7 @@ void c_start_menu_settings_camera::initialize()
         k_appearance_focused_item_tag, this, start_menu_settings_appearance_colors_get_focused_item_text));
 }
 
-// @address 0x4be670 start_menu_settings_appearance_colors_get_focused_item_text
+// @address 0x4d6428 start_menu_settings_appearance_colors_get_focused_item_text
 extern "C" bool start_menu_settings_appearance_colors_get_focused_item_text(void *context, wchar_t *output, long capacity)
 {
     c_gui_screen_widget *screen = (c_gui_screen_widget *)context;
@@ -387,7 +387,7 @@ static __forceinline long start_menu_settings_appearance_colors_color_index(c_gu
     return minimum(maximum(((c_gui_list_widget *)list)->get_focused_element_handle(), 0L), 31L);
 }
 
-// @address 0x4bc8d0 ?update@c_start_menu_settings_appearance_colors@@UAAXK@Z
+// @address 0x4d45e8 ?update@c_start_menu_settings_appearance_colors@@UAAXK@Z
 void c_start_menu_settings_appearance_colors::update(unsigned long current_milliseconds)
 {
     update_color_picker_enabled_state();
@@ -395,7 +395,7 @@ void c_start_menu_settings_appearance_colors::update(unsigned long current_milli
     c_start_menu_pane_screen_widget::update(current_milliseconds);
 }
 
-// @address 0x4bc920 ?update_model_widget@c_start_menu_settings_appearance_colors@@AAAXXZ
+// @address 0x4d46d8 ?update_model_widget@c_start_menu_settings_appearance_colors@@AAAXXZ
 void c_start_menu_settings_appearance_colors::update_model_widget()
 {
     if (get_child_widget(_gui_list_widget, 0x1012f))
@@ -427,7 +427,7 @@ void c_start_menu_settings_appearance_colors::update_model_widget()
     }
 }
 
-// @address 0x4bcbe0 ?handle_controller_input_message@c_start_menu_settings_appearance_colors@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d4998 ?handle_controller_input_message@c_start_menu_settings_appearance_colors@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_settings_appearance_colors::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -536,7 +536,7 @@ static __forceinline c_gui_widget *start_menu_settings_appearance_colors_focused
     return 0;
 }
 
-// @address 0x4be398 ?handle_controller_input_message@c_start_menu_settings_camera@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d6150 ?handle_controller_input_message@c_start_menu_settings_camera@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_settings_camera::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;

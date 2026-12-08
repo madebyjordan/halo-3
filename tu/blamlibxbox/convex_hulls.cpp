@@ -2,10 +2,10 @@
 // @flags /TP /O2 /Oc
 #include "math/real_math_types.h"
 #include "math/real_math.h"
-// @address 0x155c40 ?convex_hull2d_intersect_new@@YAFFPBTreal_point2d@@F0FPAT1@M@Z
-// @address 0x155d58 ?plane2d_from_points@@YAPAUreal_plane2d@@PAU1@PBTreal_point2d@@1@Z
-// @address 0x155df8 ?convex_polygon2d_clip_to_plane_new@@YAFJPBTreal_point2d@@PBUreal_plane2d@@FPIAT1@M@Z
-// @address 0x2202a0 ?convex_hull2d_test_point@@YA_NFPBTreal_point2d@@0M@Z
+// @address 0x165cb0 ?convex_hull2d_intersect_new@@YAFFPBTreal_point2d@@F0FPAT1@M@Z
+// @address 0x165dc8 ?plane2d_from_points@@YAPAUreal_plane2d@@PAU1@PBTreal_point2d@@1@Z
+// @address 0x165e68 ?convex_polygon2d_clip_to_plane_new@@YAFJPBTreal_point2d@@PBUreal_plane2d@@FPIAT1@M@Z
+// @address 0x230de8 ?convex_hull2d_test_point@@YA_NFPBTreal_point2d@@0M@Z
 #include <math.h>
 #include <string.h>
 #include <vectorintrinsics.h>
@@ -59,7 +59,7 @@ static __forceinline void convex_hulls_classify_four(__vector4 distance, __vecto
     __stvx(__vsel(__vsel(minus_one, one, front), zero, back), &sides[index], 0);
 }
 short convex_polygon2d_clip_to_plane_new(
-    // match: 0x155df8: mangled FPIAT1 needs the restrict; without it the name changes and the epilogue gains alias-reload lfs plus r7/r8, fr12/fr13 swaps
+    // match: 0x165e68: mangled FPIAT1 needs the restrict; without it the name changes and the epilogue gains alias-reload lfs plus r7/r8, fr12/fr13 swaps
     long count, const real_point2d *points, const real_plane2d *plane, short maximum_count, real_point2d *__restrict result, float epsilon)
 {
     long batch_count = count >> 3;
@@ -147,7 +147,7 @@ short convex_polygon2d_clip_to_plane_new(
                     const real_point2d *current = &points[index];
                     real_vector2d edge;
                     vector_from_points2d(previous, current, &edge);
-                    // match: 0x155df8: keep the edge components grouped during plane projection.
+                    // match: 0x165e68: keep the edge components grouped during plane projection.
                     const real_vector2d *const &edge_pointer = &edge;
                     float denominator = plane->n.i * edge_pointer->i + plane->n.j * edge_pointer->j;
                     if (denominator < -0.0001f || denominator > 0.0001f) {
@@ -163,7 +163,7 @@ short convex_polygon2d_clip_to_plane_new(
                     const real_point2d *previous = &points[previous_index];
                     real_vector2d edge;
                     vector_from_points2d(current, previous, &edge);
-                    // match: 0x155df8: keep the edge components grouped during plane projection.
+                    // match: 0x165e68: keep the edge components grouped during plane projection.
                     const real_vector2d *const &edge_pointer = &edge;
                     float denominator = plane->n.i * edge_pointer->i + plane->n.j * edge_pointer->j;
                     if (denominator < -0.0001f || denominator > 0.0001f) {

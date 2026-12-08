@@ -52,12 +52,12 @@
 #include "memory/data_typed_access.h"
 #include "memory/data_handle_access.h"
 #include "game/game_engine_end_condition.h"
-// @address 0x2ee4a8 ?get_hud_interface_state@c_juggernaut_engine@@UBAXJPAUgame_engine_interface_state@@@Z
-// @address 0x2eeaa0 ?build_simulation_update@c_juggernaut_engine@@UBAXPAKJPAX@Z
-// @address 0x2ef358 ?find_selected_area@?$c_area_set@Vc_area@@$0M@@@QAAPAVc_area@@XZ
+// @address 0x303828 ?get_hud_interface_state@c_juggernaut_engine@@UBAXJPAUgame_engine_interface_state@@@Z
+// @address 0x303968 ?build_simulation_update@c_juggernaut_engine@@UBAXPAKJPAX@Z
+// @address 0x305198 ?find_selected_area@?$c_area_set@Vc_area@@$0M@@@QAAPAVc_area@@XZ
 
-// @address 0x41f68 ??_7c_juggernaut_engine@@6B@
-// @address 0x79d434 ?internal_juggernaut_engine@@3Vc_juggernaut_engine@@A
+// @address 0x425a0 ??_7c_juggernaut_engine@@6B@
+// @address 0x7bd480 ?internal_juggernaut_engine@@3Vc_juggernaut_engine@@A
 c_juggernaut_engine internal_juggernaut_engine;
 
 class c_juggernaut_object_iterator : public c_object_iterator_base
@@ -139,7 +139,7 @@ static __forceinline s_multiplayer_object_properties *juggernaut_object_get_owne
     return 0;
 }
 
-// @address 0x8c43d0 g_juggernaut_variant
+// @address 0x8e642c g_juggernaut_variant
 #if !defined(_XBOX) || defined(__clang__)
 // The port links the variant pointer by its C name (game/game_engine_juggernaut_variant.h), so this unit
 // owns the one external definition.
@@ -147,8 +147,8 @@ extern "C" {
 c_game_engine_juggernaut_variant *g_juggernaut_variant;
 }
 #endif
-// @address 0x22dc0 k_juggernaut_delay_rounding_bias
-// @address 0x2ef3d8 ??0?$c_static_array@Vc_area@@$0M@@@QAA@XZ
+// @address 0x22e1c k_juggernaut_delay_rounding_bias
+// @address 0x305218 ??0?$c_static_array@Vc_area@@$0M@@@QAA@XZ
 
 namespace {
 static __forceinline player_datum *juggernaut_player_get(long player_index)
@@ -158,19 +158,19 @@ static __forceinline player_datum *juggernaut_player_get(long player_index)
 
 }
 
-// @address 0x4313c8 ?get_type@c_juggernaut_engine@@UBAJXZ
+// @address 0x43dbb0 ?get_type@c_juggernaut_engine@@UBAJXZ
 long c_juggernaut_engine::get_type() const
 {
     return _game_engine_type_jugg;
 }
 
-// @address 0x4311b0 ?get_simulation_entity_type@c_juggernaut_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x43e0a8 ?get_simulation_entity_type@c_juggernaut_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_juggernaut_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_juggernaut_engine_globals;
 }
 
-// @address 0x2edb68 ?initialize_for_new_map@c_juggernaut_engine@@UBA_NXZ
+// @address 0x304048 ?initialize_for_new_map@c_juggernaut_engine@@UBA_NXZ
 bool c_juggernaut_engine::initialize_for_new_map() const
 {
     juggernaut_current_game_variant()->get_active_variant()->can_be_cast_to(_game_engine_juggernaut, (const void **)&g_juggernaut_variant);
@@ -189,7 +189,7 @@ bool c_juggernaut_engine::initialize_for_new_map() const
 }
 
 
-// @address 0x2edc28 ?initialize_for_new_round@c_juggernaut_engine@@UBA_NXZ
+// @address 0x304128 ?initialize_for_new_round@c_juggernaut_engine@@UBA_NXZ
 bool c_juggernaut_engine::initialize_for_new_round() const
 {
     get_juggernaut_spawn_state()->areas.initialize(0x440, 0x10000, _multiplayer_team_designator_none);
@@ -218,7 +218,7 @@ bool c_juggernaut_engine::initialize_for_new_round() const
     return true;
 }
 
-// @address 0x2edcf0 ?emit_game_start_event@c_juggernaut_engine@@UBAXJ@Z
+// @address 0x3034b8 ?emit_game_start_event@c_juggernaut_engine@@UBAXJ@Z
 void c_juggernaut_engine::emit_game_start_event(long player_index) const
 {
     s_game_engine_event_data event;
@@ -237,7 +237,7 @@ void c_juggernaut_engine::emit_game_start_event(long player_index) const
     }
 }
 
-// @address 0x2edd78 ?apply_game_engine_traits_for_player@c_juggernaut_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x303540 ?apply_game_engine_traits_for_player@c_juggernaut_engine@@UBAXJPAVc_player_traits@@@Z
 void c_juggernaut_engine::apply_game_engine_traits_for_player(long player_index, c_player_traits *traits) const
 {
     bool match = player_index != -1 &&
@@ -251,7 +251,7 @@ void c_juggernaut_engine::apply_game_engine_traits_for_player(long player_index,
     }
 }
 
-// @address 0x2ee200 ?team_is_enemy@c_juggernaut_engine@@UBA_NW4e_game_team@@0@Z
+// @tu0-address 0x2ee200 ?team_is_enemy@c_juggernaut_engine@@UBA_NW4e_game_team@@0@Z
 bool c_juggernaut_engine::team_is_enemy(e_game_team team, e_game_team other_team) const
 {
     bool result = team != other_team;
@@ -264,7 +264,7 @@ bool c_juggernaut_engine::team_is_enemy(e_game_team team, e_game_team other_team
     return result;
 }
 
-// @address 0x2ee290 ?player_about_to_spawn@c_juggernaut_engine@@UBAXJ@Z
+// @address 0x303610 ?player_about_to_spawn@c_juggernaut_engine@@UBAXJ@Z
 void c_juggernaut_engine::player_about_to_spawn(long player_index) const
 {
     long absolute_player_index = player_index & 0xffff;
@@ -288,7 +288,7 @@ static __forceinline void juggernaut_initialize_event(s_game_engine_event_data *
 }
 }
 
-// @address 0x2ee2b8 ?player_changed_indices@c_juggernaut_engine@@UBAXJJ@Z
+// @address 0x303638 ?player_changed_indices@c_juggernaut_engine@@UBAXJJ@Z
 void c_juggernaut_engine::player_changed_indices(long old_player_index, long new_player_index) const
 {
     if (old_player_index == get_juggernaut_spawn_state()->player_index)
@@ -299,7 +299,7 @@ void c_juggernaut_engine::player_changed_indices(long old_player_index, long new
 }
 
 
-// @address 0x2ee2e8 ?submit_nav_points@c_juggernaut_engine@@UBAXJJ@Z
+// @address 0x303668 ?submit_nav_points@c_juggernaut_engine@@UBAXJJ@Z
 void c_juggernaut_engine::submit_nav_points(long user_index, long target_player_index) const
 {
     c_game_engine::submit_nav_points(user_index, target_player_index);
@@ -318,7 +318,7 @@ void c_juggernaut_engine::submit_nav_points(long user_index, long target_player_
         juggernaut_chud_submit_navpoint(user_index, &navpoint);
     }
 }
-// @address 0x2ee3f8 ?build_player_nav_point@c_juggernaut_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
+// @address 0x303778 ?build_player_nav_point@c_juggernaut_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
 bool c_juggernaut_engine::build_player_nav_point(long user_index, long player_index, long target_player_index,
     bool target, s_chud_navpoint *navpoint) const
 {
@@ -361,7 +361,7 @@ static __forceinline long juggernaut_zone_movement_time_in_seconds()
     return times[g_juggernaut_variant->get_zone_movement()];
 }
 
-// @address 0x2ee508 ?update@c_juggernaut_engine@@UBAXXZ
+// @address 0x304ad0 ?update@c_juggernaut_engine@@UBAXXZ
 void c_juggernaut_engine::update() const
 {
     if (g_juggernaut_variant->get_destination_zones_enabled())
@@ -477,7 +477,7 @@ void c_juggernaut_engine::update() const
     update_delay_timers();
 }
 
-// @address 0x2ee9c0 ?promote_to_simulation_authority@c_juggernaut_engine@@UBAXXZ
+// @address 0x303888 ?promote_to_simulation_authority@c_juggernaut_engine@@UBAXXZ
 void c_juggernaut_engine::promote_to_simulation_authority() const
 {
     s_juggernaut_spawn_state *juggernaut = get_juggernaut_spawn_state();
@@ -499,7 +499,7 @@ void c_juggernaut_engine::promote_to_simulation_authority() const
     }
 }
 
-// @address 0x2eea78 ?build_simulation_baseline@c_juggernaut_engine@@UBAXJPAX@Z
+// @address 0x303940 ?build_simulation_baseline@c_juggernaut_engine@@UBAXJPAX@Z
 void c_juggernaut_engine::build_simulation_baseline(long state_data_size, void *state_data) const
 {
     s_juggernaut_simulation_state *snapshot = (s_juggernaut_simulation_state *)state_data;
@@ -553,7 +553,7 @@ void c_juggernaut_engine::build_simulation_update(unsigned long *update_flags, l
     *update_flags = changed;
 }
 
-// @address 0x2eebd8 ?apply_simulation_update@c_juggernaut_engine@@UBA_NKJPBX@Z
+// @address 0x303aa0 ?apply_simulation_update@c_juggernaut_engine@@UBA_NKJPBX@Z
 bool c_juggernaut_engine::apply_simulation_update(unsigned long update_mask, long state_data_size, const void *state_data) const
 {
     const s_juggernaut_simulation_state *state = (const s_juggernaut_simulation_state *)state_data;
@@ -574,7 +574,7 @@ bool c_juggernaut_engine::apply_simulation_update(unsigned long update_mask, lon
     return result;
 }
 
-// @address 0x2eed20 ?randomly_choose_juggernaut@@YAXXZ
+// @address 0x303be8 ?randomly_choose_juggernaut@@YAXXZ
 void randomly_choose_juggernaut()
 {
     c_static_stack<long, 16> candidates;
@@ -595,7 +595,7 @@ void randomly_choose_juggernaut()
     }
 }
 
-// @address 0x2eee10 ?set_new_juggernaut@@YAXJ@Z
+// @address 0x303cd8 ?set_new_juggernaut@@YAXJ@Z
 void set_new_juggernaut(long player_index)
 {
     if (player_index != tls_game_engine_globals()->juggernaut().player_index)
@@ -628,7 +628,7 @@ static __forceinline long juggernaut_round_delay_seconds(float seconds)
 #endif
 }
 
-// @address 0x2eeeb8 ?update_delay_timers@@YAXXZ
+// @address 0x303d80 ?update_delay_timers@@YAXXZ
 void update_delay_timers()
 {
     if (tls_game_engine_globals()->juggernaut().state_status > 0)
@@ -677,7 +677,7 @@ void update_delay_timers()
     }
 }
 
-// @address 0x2eef98 ?player_became_juggernaut@@YAXJ@Z
+// @address 0x303e60 ?player_became_juggernaut@@YAXJ@Z
 void player_became_juggernaut(long player_index)
 {
     if (game_engine_in_round())
@@ -697,7 +697,7 @@ void player_became_juggernaut(long player_index)
 }
 
 
-// @address 0x2ede48 ?player_killed_player@c_juggernaut_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x304210 ?player_killed_player@c_juggernaut_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 void c_juggernaut_engine::player_killed_player(
     long killer, long assistant, long victim, bool betrayal, c_flags<e_game_engine_kill_flags, long, 24> flags, long damage) const
 {
@@ -795,7 +795,7 @@ void c_juggernaut_engine::player_killed_player(
     }
 }
 
-// @address 0x2ef068 ?player_is_juggernaut@@YA_NJ@Z
+// @address 0x303f30 ?player_is_juggernaut@@YA_NJ@Z
 bool player_is_juggernaut(long player_index)
 {
     return player_index != -1 &&
@@ -803,7 +803,7 @@ bool player_is_juggernaut(long player_index)
         get_juggernaut_spawn_state()->state_status == 0;
 }
 
-// @address 0x2ef0b8 ?cycle_zones@@YAX_N@Z
+// @address 0x303f80 ?cycle_zones@@YAX_N@Z
 void cycle_zones(bool send_event)
 {
     get_juggernaut_spawn_state()->areas.select_area(
@@ -822,7 +822,7 @@ void cycle_zones(bool send_event)
 }
 
 
-// @address 0x2ef180 ?initialize@?$c_area_set@Vc_area@@$0M@@@QAAXJJW4e_multiplayer_team_designator@@@Z
+// @address 0x304fc0 ?initialize@?$c_area_set@Vc_area@@$0M@@@QAAXJJW4e_multiplayer_team_designator@@@Z
 template<class t_area, long k_area_count>
 void c_area_set<t_area, k_area_count>::initialize(long type_mask, long match_flags, e_multiplayer_team_designator team_designator)
 {
@@ -838,7 +838,7 @@ void c_area_set<t_area, k_area_count>::initialize(long type_mask, long match_fla
     }
 }
 
-// @address 0x2ef208 ?select_area@?$c_area_set@Vc_area@@$0M@@@QAAXW4e_area_cycle_options@@@Z
+// @address 0x305048 ?select_area@?$c_area_set@Vc_area@@$0M@@@QAAXW4e_area_cycle_options@@@Z
 template<class t_area, long k_area_count>
 void c_area_set<t_area, k_area_count>::select_area(e_area_cycle_options area_cycle_options)
 {
@@ -865,7 +865,7 @@ void c_area_set<t_area, k_area_count>::select_area(e_area_cycle_options area_cyc
             break;
         }
         default:
-            // match: 0x2ef208: unreachable hint omits dead branch check
+            // match: 0x305048: unreachable hint omits dead branch check
             __assume(0);
         }
         if (selected_area)
@@ -889,7 +889,7 @@ t_area *c_area_set<t_area, k_area_count>::find_selected_area()
     return selected_area;
 }
 
-// @address 0x2ef510 ?update_areas@?$c_area_set@Vc_area@@$0M@@@IAAXXZ
+// @address 0x305350 ?update_areas@?$c_area_set@Vc_area@@$0M@@@IAAXXZ
 template<class t_area, long k_area_count>
 void c_area_set<t_area, k_area_count>::update_areas()
 {

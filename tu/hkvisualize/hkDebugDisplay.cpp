@@ -1,37 +1,37 @@
 // hkvisualize/hkDebugDisplay.obj: from the records 0x6b5858 0x6b5920 0x6b5990 0x6b5a58 0x6b5b20 0x6b5be0 0x6b5ca0 0x6b5d58 0x6b5e50 0x6b5f10 0x6b5fd8 0x6b6030 0x6b6098 0x6b6120 0x6b61c8 0x6b6218 0x6b6490 0x6b6540 0x6b6590 0x6b65e0 0x6b68b8 0x6b6978 0x6b6a40 0x6b6b08 0x6b6bc8 0x6b6c70 0x6b6df0 0x6b6e50 0x6b6f28 0x6b6fb8 0x70b468 0x6b6ff8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x6b5858 ?remove_debug_display_handler@phys_debug_display@@QAAXPAVphys_debug_display_handler@@@Z
-// @address 0x6b5920 ?clear@phys_debug_display@@QAAXXZ
-// @address 0x6b5990 ?add_geometry@phys_debug_display@@QAAXABV?$phys_array@PAVphys_display_geometry@@@@ABVphys_transform@@KH@Z
-// @address 0x6b5a58 ?add_geometry_instance@phys_debug_display@@QAAXKABVphys_transform@@KH@Z
-// @address 0x6b5b20 ?set_geometry_color@phys_debug_display@@QAAXHKH@Z
-// @address 0x6b5be0 ?update_geometry@phys_debug_display@@QAAXABVphys_transform@@KH@Z
-// @address 0x6b5ca0 ?remove_debug_geometry@phys_debug_display@@QAAXKH@Z
-// @address 0x6b5d58 ?update_camera@phys_debug_display@@QAAXABVphys_vec4@@00MMMPBD@Z
-// @address 0x6b5e50 ?display_point@phys_debug_display@@QAAXABVphys_vec4@@HH@Z
-// @address 0x6b5f10 ?display_line@phys_debug_display@@QAAXABVphys_vec4@@0HH@Z
-// @address 0x6b5fd8 ?display_line_local@phys_debug_display@@QAAXABVphys_qs_transform@@ABVphys_vec4@@1HH@Z
-// @address 0x6b6030 ?display_line_local@phys_debug_display@@QAAXABVphys_transform@@ABVphys_vec4@@1HH@Z
-// @address 0x6b6098 ?display_ray@phys_debug_display@@QAAXABVphys_vec4@@0HH@Z
-// @address 0x6b6120 ?display_ray_local@phys_debug_display@@QAAXABVphys_qs_transform@@ABVphys_vec4@@1HH@Z
-// @address 0x6b61c8 ?display_ray_local@phys_debug_display@@QAAXABVphys_transform@@ABVphys_vec4@@1HH@Z
-// @address 0x6b6218 ?display_arrow@phys_debug_display@@QAAXABVphys_vec4@@0HH@Z
-// @address 0x6b6490 ?display_star@phys_debug_display@@QAAXABVphys_vec4@@MHH@Z
-// @address 0x6b6540 ?display_star_local@phys_debug_display@@QAAXABVphys_qs_transform@@ABVphys_vec4@@MHH@Z
-// @address 0x6b6590 ?display_star_local@phys_debug_display@@QAAXABVphys_transform@@ABVphys_vec4@@MHH@Z
-// @address 0x6b68b8 ?debug_display_text@phys_debug_display@@QAAXPBDHH@Z
-// @address 0x6b6978 ?display_3d_text@phys_debug_display@@QAAXPBDABVphys_vec4@@HH@Z
-// @address 0x6b6a40 ?display_geometry@phys_debug_display@@QAAXABV?$phys_array@PAVphys_display_geometry@@@@ABVphys_transform@@HH@Z
-// @address 0x6b6b08 ?display_geometry@phys_debug_display@@QAAXABV?$phys_array@PAVphys_display_geometry@@@@HH@Z
-// @address 0x6b6bc8 ?add_debug_display_handler@phys_debug_display@@QAAXPAVphys_debug_display_handler@@@Z
-// @address 0x6b6df0 ?display_frame@phys_debug_display@@QAAXABVphys_transform@@MH@Z
-// @address 0x6b6fb8 ?phys_debug_display_create@@YAPAVphys_ref_object@@XZ
-// @address 0x70b468 ??__Ephys_singleton_reg_debug_display@@YAXXZ
-// @address 0x6b6e50 ??0phys_debug_display@@QAA@XZ
-// @address 0x6b6ff8 ??_Gphys_debug_display@@UAAPAXI@Z
-// @address 0x6b6f28 ??1phys_debug_display@@UAA@XZ
-// @address 0x5bec98 ?gather_memory_stats@phys_ref_object@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x6cbb18 ?remove_debug_display_handler@phys_debug_display@@QAAXPAVphys_debug_display_handler@@@Z
+// @address 0x6cbbe0 ?clear@phys_debug_display@@QAAXXZ
+// @address 0x6cbc50 ?add_geometry@phys_debug_display@@QAAXABV?$phys_array@PAVphys_display_geometry@@@@ABVphys_transform@@KH@Z
+// @address 0x6cbd18 ?add_geometry_instance@phys_debug_display@@QAAXKABVphys_transform@@KH@Z
+// @address 0x6cbde0 ?set_geometry_color@phys_debug_display@@QAAXHKH@Z
+// @address 0x6cbea0 ?update_geometry@phys_debug_display@@QAAXABVphys_transform@@KH@Z
+// @address 0x6cbf60 ?remove_debug_geometry@phys_debug_display@@QAAXKH@Z
+// @address 0x6cc018 ?update_camera@phys_debug_display@@QAAXABVphys_vec4@@00MMMPBD@Z
+// @address 0x6cc110 ?display_point@phys_debug_display@@QAAXABVphys_vec4@@HH@Z
+// @address 0x6cc1d0 ?display_line@phys_debug_display@@QAAXABVphys_vec4@@0HH@Z
+// @address 0x6cc298 ?display_line_local@phys_debug_display@@QAAXABVphys_qs_transform@@ABVphys_vec4@@1HH@Z
+// @address 0x6cc2f0 ?display_line_local@phys_debug_display@@QAAXABVphys_transform@@ABVphys_vec4@@1HH@Z
+// @address 0x6cc358 ?display_ray@phys_debug_display@@QAAXABVphys_vec4@@0HH@Z
+// @address 0x6cc3e0 ?display_ray_local@phys_debug_display@@QAAXABVphys_qs_transform@@ABVphys_vec4@@1HH@Z
+// @address 0x6cc488 ?display_ray_local@phys_debug_display@@QAAXABVphys_transform@@ABVphys_vec4@@1HH@Z
+// @address 0x6cc4d8 ?display_arrow@phys_debug_display@@QAAXABVphys_vec4@@0HH@Z
+// @address 0x6cc750 ?display_star@phys_debug_display@@QAAXABVphys_vec4@@MHH@Z
+// @address 0x6cc800 ?display_star_local@phys_debug_display@@QAAXABVphys_qs_transform@@ABVphys_vec4@@MHH@Z
+// @address 0x6cc850 ?display_star_local@phys_debug_display@@QAAXABVphys_transform@@ABVphys_vec4@@MHH@Z
+// @address 0x6ccb78 ?debug_display_text@phys_debug_display@@QAAXPBDHH@Z
+// @address 0x6ccc38 ?display_3d_text@phys_debug_display@@QAAXPBDABVphys_vec4@@HH@Z
+// @address 0x6ccd00 ?display_geometry@phys_debug_display@@QAAXABV?$phys_array@PAVphys_display_geometry@@@@ABVphys_transform@@HH@Z
+// @address 0x6ccdc8 ?display_geometry@phys_debug_display@@QAAXABV?$phys_array@PAVphys_display_geometry@@@@HH@Z
+// @address 0x6cce88 ?add_debug_display_handler@phys_debug_display@@QAAXPAVphys_debug_display_handler@@@Z
+// @address 0x6cd0b0 ?display_frame@phys_debug_display@@QAAXABVphys_transform@@MH@Z
+// @address 0x6cd278 ?phys_debug_display_create@@YAPAVphys_ref_object@@XZ
+// @address 0x721638 ??__Ephys_singleton_reg_debug_display@@YAXXZ
+// @address 0x6cd110 ??0phys_debug_display@@QAA@XZ
+// @address 0x6cd2b8 ??_Gphys_debug_display@@UAAPAXI@Z
+// @address 0x6cd1e8 ??1phys_debug_display@@UAA@XZ
+// @address 0x233de8 ?gather_memory_stats@phys_ref_object@@UBAXPAVphys_statistics_collector@@@Z
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include <math.h>
@@ -255,7 +255,7 @@ void phys_debug_display::display_star_local(const phys_transform &transform, con
     world_draw_pos.vec_set_transformed_pos(transform, position);
     display_star(world_draw_pos, scale, color, tag);
 }
-// @address 0x6b65e0 ?display_plane@phys_debug_display@@QAAXABVphys_vec4@@0MHH@Z
+// @address 0x6cc8a0 ?display_plane@phys_debug_display@@QAAXABVphys_vec4@@0MHH@Z
 void phys_debug_display::display_plane(const phys_vec4 &plane, const phys_vec4 &offset, float scale, int color, int tag)
 {
     phys_vec4 pos;
@@ -339,7 +339,7 @@ void phys_debug_display::add_debug_display_handler(phys_debug_display_handler *h
     m_handlers.array_push_back(handler);
     m_display_lock->leave();
 }
-// @address 0x6b6c70 ?display_frame@phys_debug_display@@QAAXABVphys_qs_transform@@MH@Z
+// @address 0x6ccf30 ?display_frame@phys_debug_display@@QAAXABVphys_qs_transform@@MH@Z
 void phys_debug_display::display_frame(const phys_qs_transform &world_from_local, float size, int tag)
 {
     phys_vec4 zero_point;
@@ -380,7 +380,7 @@ phys_ref_object *phys_debug_display_create()
 phys_singleton_init_node phys_singleton_reg_debug_display = phys_singleton_init_node(phys_debug_display_create,
     reinterpret_cast<void **>(&phys_singleton<phys_debug_display>::s_instance));
 
-// @address 0x6b6f28 ??1phys_debug_display@@UAA@XZ
+// @address 0x6cd1e8 ??1phys_debug_display@@UAA@XZ
 phys_debug_display::~phys_debug_display()
 {
     delete m_display_lock;

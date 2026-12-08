@@ -10,14 +10,14 @@
 #include "memory/no_allocation.h"
 #include "bink/allocation_description_types.h"
 // Allocate lists of descriptions together in a single contiguous buffer
-// @address 0x2a6108 ?allocate_list_contiguous@@YA_NPAVc_allocation_base@@V?$c_wrapped_array@Us_allocation_description@@@@PBDPAPAXPAK@Z
-// @address 0x2a6200 ?allocate_list_contiguous@@YA_NPAVc_allocation_base@@V?$c_wrapped_array@Us_allocation_description_holder@@@@PBDPAPAXPAK@Z
-// @address 0x2a62f0 ?get_unaligned_size@c_buffer_allocation_description@@UBAKXZ
-// @address 0x2a6320 ?assign_storage@c_buffer_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
-// @address 0x2a6360 ?get_unaligned_size@c_wrapped_flags_allocation_description@@UBAKXZ
-// @address 0x2a6378 ?assign_storage@c_wrapped_flags_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
-// @address 0x2a63d0 ?get_unaligned_size@c_data_array_allocation_description@@UBAKXZ
-// @address 0x2a6418 ?assign_storage@c_data_array_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x2b7a38 ?allocate_list_contiguous@@YA_NPAVc_allocation_base@@V?$c_wrapped_array@Us_allocation_description@@@@PBDPAPAXPAK@Z
+// @address 0x2b7b30 ?allocate_list_contiguous@@YA_NPAVc_allocation_base@@V?$c_wrapped_array@Us_allocation_description_holder@@@@PBDPAPAXPAK@Z
+// @address 0x2b7c20 ?get_unaligned_size@c_buffer_allocation_description@@UBAKXZ
+// @address 0x2b7c50 ?assign_storage@c_buffer_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x2b7c90 ?get_unaligned_size@c_wrapped_flags_allocation_description@@UBAKXZ
+// @address 0x2b7ca8 ?assign_storage@c_wrapped_flags_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x2b7d00 ?get_unaligned_size@c_data_array_allocation_description@@UBAKXZ
+// @address 0x2b7d48 ?assign_storage@c_data_array_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
 
 struct s_data_array;
 class c_allocation_base;

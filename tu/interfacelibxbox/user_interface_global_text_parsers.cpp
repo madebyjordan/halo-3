@@ -3,20 +3,20 @@
 #include "cseries/cseries_unicode.h"
 #include "memory/static_arrays.h"
 #include "shell/shell.h"
-// @address 0x4e3a10 parse_empty_string
-// @address 0x4e4130 parse_year
-// @address 0x4e41a8 parse_time
-// @address 0x4e4228 parse_short_time
-// @address 0x4e36e0 user_interface_register_global_text_parsers
-// @address 0x4e38d8 user_interface_unregister_global_text_parsers
-// @address 0x4e3a48 ?parse_controller0_gamertag@@YA_NPAXPA_WJ@Z
-// @address 0x4e3aa8 ?parse_controller1_gamertag@@YA_NPAXPA_WJ@Z
-// @address 0x4e3b08 ?parse_controller2_gamertag@@YA_NPAXPA_WJ@Z
-// @address 0x4e3b68 ?parse_controller3_gamertag@@YA_NPAXPA_WJ@Z
-// @address 0x4e3ed0 ?parse_month_name@@YA_NPAXPA_WJ@Z
-// @address 0x4e4000 ?parse_month@@YA_NPAXPA_WJ@Z
-// @address 0x7c3508 g_html_comment_tag_parser
-// @address 0x7c3514 g_html_line_break_tag_parser
+// @address 0x4fd5e8 parse_empty_string
+// @address 0x4fdd40 parse_year
+// @address 0x4fddb8 parse_time
+// @address 0x4fde38 parse_short_time
+// @address 0x4fd2b8 user_interface_register_global_text_parsers
+// @address 0x4fd4b0 user_interface_unregister_global_text_parsers
+// @address 0x4fd658 ?parse_controller0_gamertag@@YA_NPAXPA_WJ@Z
+// @address 0x4fd6b8 ?parse_controller1_gamertag@@YA_NPAXPA_WJ@Z
+// @address 0x4fd718 ?parse_controller2_gamertag@@YA_NPAXPA_WJ@Z
+// @address 0x4fd778 ?parse_controller3_gamertag@@YA_NPAXPA_WJ@Z
+// @address 0x4fdae0 ?parse_month_name@@YA_NPAXPA_WJ@Z
+// @address 0x4fdc10 ?parse_month@@YA_NPAXPA_WJ@Z
+// @address 0x7e3f68 g_html_comment_tag_parser
+// @address 0x7e3f74 g_html_line_break_tag_parser
 #include "cseries/cseries.h"
 #include "text/unicode.h"
 #include "interface/game_tag_parser.h"

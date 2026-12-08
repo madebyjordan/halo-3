@@ -3,13 +3,13 @@
 #include <xtl.h>
 #include "shell/shell.h"
 #include <stddef.h>
-// @address 0x43ce08 ?managed_user_set_property@@YAXW4e_controller_index@@W4e_online_property_id@@PBUs_online_data@@@Z
+// @address 0x453be8 ?managed_user_set_property@@YAXW4e_controller_index@@W4e_online_property_id@@PBUs_online_data@@@Z
 
 #include "networking/logic/logic_managed_user.h"
 #include "networking/online_property_id_types.h"
 #include "networking/logic/logic_managed_user_types.h"
 s_managed_user_globals managed_user_globals;
-// @address 0x73a5b8 k_online_property_id_map
+// @address 0x75a5b8 k_online_property_id_map
 unsigned long k_online_property_id_map[] =
 {
     0x10008103,

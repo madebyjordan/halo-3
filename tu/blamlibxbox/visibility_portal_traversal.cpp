@@ -202,7 +202,7 @@ static __forceinline structure_bsp *vpt_structure_bsp_get(long index)
         DATUM_INDEX_TO_ABSOLUTE_INDEX(((scenario_structure_bsp_reference *)current_scenario->structure_bsps.address)[index].structure_bsp.index)].definition;
 }
 
-// @address 0x154f20 ??0s_transformed_portal_cache@@QAA@PBUvisibility_projection@@@Z
+// @address 0x164f90 ??0s_transformed_portal_cache@@QAA@PBUvisibility_projection@@@Z
 s_transformed_portal_cache::s_transformed_portal_cache(const visibility_projection *projection_in)
     : projection(projection_in)
 {
@@ -246,8 +246,8 @@ static __forceinline s_scenario_bsp_pvs *vpt_pvs_bsp_get(s_cluster_reference clu
     return &((s_scenario_bsp_pvs *)visibility->structure_bsp_pvs.address)[bsp_slot];
 }
 
-// @address 0x1550d0 vpt_pvs_get_visible_clusters
-// match: 0x1550d0: pointer __restrict qualifier prevents alias reload
+// @address 0x165140 vpt_pvs_get_visible_clusters
+// match: 0x165140: pointer __restrict qualifier prevents alias reload
 extern "C" short *vpt_pvs_get_visible_clusters(s_cluster_reference cluster_reference, long *__restrict portal_count)
 {
     s_scenario_cluster_portals *cluster = &((s_scenario_cluster_portals *)
@@ -285,7 +285,7 @@ static __forceinline real_point2d *vpt_project_point3d(const real_point3d *point
     return result;
 }
 
-// @address 0x2b13c0 ?projection_origin_in_portal@s_transformed_portal_cache@@QAA_NPBUcluster_portal@@PBUreal_plane3d@@@Z
+// @address 0x2c6d00 ?projection_origin_in_portal@s_transformed_portal_cache@@QAA_NPBUcluster_portal@@PBUreal_plane3d@@@Z
 bool s_transformed_portal_cache::projection_origin_in_portal(const cluster_portal *portal_reference, const real_plane3d *plane)
 {
     const cluster_portal *portal = (const cluster_portal *)portal_reference;
@@ -303,7 +303,7 @@ bool s_transformed_portal_cache::projection_origin_in_portal(const cluster_porta
         projected_points, &projected_origin, 0.0001f) != 0;
 }
 
-// @address 0x2b0078 copy_working_portal
+// @address 0x2c59b8 copy_working_portal
 extern "C" short copy_working_portal(s_working_portal_stack *stack, short source_index, short c, char e)
 {
     short result = -1;
@@ -349,7 +349,7 @@ static __forceinline float vpt_rectangle2d_area(const real_rectangle2d *rectangl
     return (rectangle->y1 - rectangle->y0) * (rectangle->x1 - rectangle->x0);
 }
 
-// @address 0x2b0eb0 build_working_portal_stack_build_region
+// @address 0x2c67f0 build_working_portal_stack_build_region
 extern "C" void build_working_portal_stack_build_region(s_cluster_working_portals *table, s_working_portal_stack *stack, short (*map)[256],
     const visibility_projection *projections, long type, s_visibility_region *region)
 {
@@ -370,7 +370,7 @@ extern "C" void build_working_portal_stack_build_region(s_cluster_working_portal
     }
 }
 
-// @address 0x2b1180 ?compare_region_cluster_indices@@YA_NJJPBUs_visibility_region@@@Z
+// @address 0x2c6ac0 ?compare_region_cluster_indices@@YA_NJJPBUs_visibility_region@@@Z
 static bool compare_region_cluster_indices(long first_cluster_index, long second_cluster_index, const s_visibility_region *region)
 {
     const s_cluster_reference *first = &region->clusters[first_cluster_index].cluster_reference;
@@ -386,7 +386,7 @@ static __forceinline void vpt_qsort_4byte(long *base, unsigned long count, bool 
         templated_sort<long>::qsort(base, count, compare, context);
 }
 
-// @address 0x2b11d8 ?visibility_build_region_from_pvs@@YAXPBUvisibility_projection@@Us_cluster_reference@@PAUs_visibility_region@@@Z
+// @address 0x2c6b18 ?visibility_build_region_from_pvs@@YAXPBUvisibility_projection@@Us_cluster_reference@@PAUs_visibility_region@@@Z
 void visibility_build_region_from_pvs(const visibility_projection *projection, s_cluster_reference source, s_visibility_region *region)
 {
     region->projections[0] = *projection;
@@ -421,7 +421,7 @@ void visibility_build_region_from_pvs(const visibility_projection *projection, s
     }
 }
 
-// @address 0x2b09e0 ?build_working_portal_stack_merge_working_portals@@YAXPAUs_cluster_working_portals@@PAUs_working_portal_stack@@@Z
+// @address 0x2c6320 ?build_working_portal_stack_merge_working_portals@@YAXPAUs_cluster_working_portals@@PAUs_working_portal_stack@@@Z
 void build_working_portal_stack_merge_working_portals(s_cluster_working_portals *cluster_portals, s_working_portal_stack *stack)
 {
     for (long bsp_index = vpt_active_structure_bsp_first_index_get(); bsp_index != -1; bsp_index = vpt_active_structure_bsp_next_index_get(bsp_index))
@@ -464,9 +464,9 @@ static __forceinline s_scenario_bsp_pvs *vpt_neighbor_pvs_get(s_cluster_referenc
  s_scenario_zone_set_visibility *visibility = &((s_scenario_zone_set_visibility *)current->zone_set_pvs.address)[zone->pvs_index];
  return &((s_scenario_bsp_pvs *)visibility->structure_bsp_pvs.address)[slot];
 }
-// @address 0x2b0c68 ?build_working_portal_stack_add_working_portal_to_region@@YA_NPAUs_cluster_working_portals@@PAUs_working_portal_stack@@QAY0BAA@FPBUvisibility_projection@@JPAUs_visibility_region@@JUs_cluster_reference@@@Z
+// @address 0x2c65a8 ?build_working_portal_stack_add_working_portal_to_region@@YA_NPAUs_cluster_working_portals@@PAUs_working_portal_stack@@QAY0BAA@FPBUvisibility_projection@@JPAUs_visibility_region@@JUs_cluster_reference@@@Z
 bool build_working_portal_stack_add_working_portal_to_region(s_cluster_working_portals *table,
-    // match: 0x2b0c68: pointer __restrict qualifier prevents alias reload
+    // match: 0x2c65a8: pointer __restrict qualifier prevents alias reload
     s_working_portal_stack *stack, short (*const __restrict map)[256], const visibility_projection *projections,
     long group, s_visibility_region *region, long portal_index, s_cluster_reference reference)
 {
@@ -523,7 +523,7 @@ bool build_working_portal_stack_add_working_portal_to_region(s_cluster_working_p
     return success;
 }
 
-// @address 0x2b0f98 vpt_cluster_find_neighbor_outside_pvs
+// @address 0x2c68d8 vpt_cluster_find_neighbor_outside_pvs
 extern "C" s_cluster_reference vpt_cluster_find_neighbor_outside_pvs(s_cluster_reference reference)
 {
     const unsigned long *pvs = (const unsigned long *)vpt_neighbor_pvs_get(reference)->cluster_visibility.address;
@@ -542,7 +542,7 @@ extern "C" s_cluster_reference vpt_cluster_find_neighbor_outside_pvs(s_cluster_r
     return reference;
 }
 
-// @rdata 0x82021694 vpt_maximum_depth
+// @rdata 0x82021784 vpt_maximum_depth
 static const float vpt_maximum_depth = 3.402823466e+38f;
 
 static __forceinline const real_plane3d *vpt_structure_bsp_get_plane(const structure_bsp *bsp, long plane_index)
@@ -618,7 +618,7 @@ static __forceinline long vpt_compute_portal_facing(s_transformed_portal_cache *
     return facing;
 }
 
-// @address 0x1551d8 ?transform_portal@s_transformed_portal_cache@@QAAPAUs_transformed_portal@@Us_portal_reference@@@Z
+// @address 0x165248 ?transform_portal@s_transformed_portal_cache@@QAAPAUs_transformed_portal@@Us_portal_reference@@@Z
 s_transformed_portal *s_transformed_portal_cache::transform_portal(s_portal_reference portal_reference)
 {
     s_transformed_portal *transformed_portal = 0;
@@ -763,7 +763,7 @@ static __forceinline s_scenario_bsp_pvs *vpt_zone_set_pvs_bsp_get(scenario *curr
     return &((s_scenario_bsp_pvs *)visibility->structure_bsp_pvs.address)[bsp_slot];
 }
 
-// @address 0x2b0110 ?build_working_portal_stack_traverse_portals@@YA_NFPAUs_working_portal_stack@@PAUs_cluster_working_portals@@PAU?$s_static_index_queue@F$0BAA@@@PAUs_transformed_portal_cache@@PBUvisibility_projection@@@Z
+// @address 0x2c5a50 ?build_working_portal_stack_traverse_portals@@YA_NFPAUs_working_portal_stack@@PAUs_cluster_working_portals@@PAU?$s_static_index_queue@F$0BAA@@@PAUs_transformed_portal_cache@@PBUvisibility_projection@@@Z
 bool build_working_portal_stack_traverse_portals(short root_portal_index, s_working_portal_stack *working_portals,
     s_cluster_working_portals *cluster_portals, s_static_index_queue<short, 256> *queue,
     s_transformed_portal_cache *transformed_portal_cache, const visibility_projection *projection)
@@ -951,7 +951,7 @@ static __forceinline short build_working_portal_stack_add_projection(
     return portal_index;
 }
 
-// @address 0x154b00 ?visibility_build_region_from_projections@@YAXJPBUvisibility_projection@@Us_cluster_reference@@_NPAUs_visibility_region@@2@Z
+// @address 0x164b70 ?visibility_build_region_from_projections@@YAXJPBUvisibility_projection@@Us_cluster_reference@@_NPAUs_visibility_region@@2@Z
 void visibility_build_region_from_projections(long projection_count, const visibility_projection *projections, s_cluster_reference cluster,
     bool projections_empty, s_visibility_region *region, bool use_pvs)
 {

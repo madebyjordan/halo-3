@@ -16,7 +16,7 @@
 #include "objects/object_lifecycle.h"
 #include "networking/simulation/simulation_accessors.h"
 
-// match: 0x41d588: the image leaves r4 unset at the slot-28 call; a (long) argument adds mr r4 + r30 save.
+// match: 0x434090: the image leaves r4 unset at the slot-28 call; a (long) argument adds mr r4 + r30 save.
 class c_simulation_queue_entities_promotion_definition
 {
 public:
@@ -60,18 +60,18 @@ public:
 };
 
 // @flags /TP /O2 /Oc
-// @address 0x41cdd8 ?simulation_queue_entity_creation_allocate@@YA_NPAUs_simulation_queue_entity_data@@KPAPAUs_simulation_queue_element@@PAJ@Z
-// @address 0x41cf28 ?simulation_queue_entity_creation_apply@@YAXPBUs_simulation_queue_element@@@Z
-// @address 0x41d080 ?simulation_queue_entity_update_allocate@@YA_NPAUs_simulation_queue_entity_data@@JKPAPAUs_simulation_queue_element@@@Z
-// @address 0x41d198 ?simulation_queue_entity_deletion_insert@@YAXPAUs_simulation_entity@@_N@Z
-// @address 0x41d428 ?simulation_queue_entity_promotion_insert@@YAXPAUs_simulation_entity@@@Z
-// @address 0x41d760 ?encode_simulation_queue_creation_to_buffer@@YA_NPAEJJPAUs_simulation_queue_entity_data@@KPAJ@Z
-// @address 0x41daf0 ?encode_simulation_queue_update_to_buffer@@YA_NPAEJPAUs_simulation_queue_entity_data@@JKPAJ@Z
-// @address 0xac7c0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
-// @address 0xa2dc0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
-// @address 0x2210e8 ?reset@c_bitstream@@QAAXJ@Z
-// @address 0x3bfe40 ?simulation_queue_allocate@c_simulation_world@@QAAXW4e_simulation_queue_element_type@@JPAPAUs_simulation_queue_element@@@Z
-// @address 0x3c0018 ?simulation_queue_enqueue@c_simulation_world@@QAAXPAUs_simulation_queue_element@@@Z
+// @address 0x4338e0 ?simulation_queue_entity_creation_allocate@@YA_NPAUs_simulation_queue_entity_data@@KPAPAUs_simulation_queue_element@@PAJ@Z
+// @address 0x433a30 ?simulation_queue_entity_creation_apply@@YAXPBUs_simulation_queue_element@@@Z
+// @address 0x433b88 ?simulation_queue_entity_update_allocate@@YA_NPAUs_simulation_queue_entity_data@@JKPAPAUs_simulation_queue_element@@@Z
+// @address 0x433ca0 ?simulation_queue_entity_deletion_insert@@YAXPAUs_simulation_entity@@_N@Z
+// @address 0x433f30 ?simulation_queue_entity_promotion_insert@@YAXPAUs_simulation_entity@@@Z
+// @address 0x434268 ?encode_simulation_queue_creation_to_buffer@@YA_NPAEJJPAUs_simulation_queue_entity_data@@KPAJ@Z
+// @address 0x4345f8 ?encode_simulation_queue_update_to_buffer@@YA_NPAEJPAUs_simulation_queue_entity_data@@JKPAJ@Z
+// @address 0xbc5a0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
+// @address 0xb2ba0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
+// @address 0x231c30 ?reset@c_bitstream@@QAAXJ@Z
+// @address 0x3d6378 ?simulation_queue_allocate@c_simulation_world@@QAAXW4e_simulation_queue_element_type@@JPAPAUs_simulation_queue_element@@@Z
+// @address 0x3d6550 ?simulation_queue_enqueue@c_simulation_world@@QAAXPAUs_simulation_queue_element@@@Z
 
 static __forceinline void simulation_queue_entities_gamestate_index_encode(c_bitstream *packet, long gamestate_index)
 {
@@ -238,7 +238,7 @@ void simulation_queue_entity_deletion_insert(s_simulation_entity *entity, bool f
     }
 }
 
-// @address 0x41d308 ?simulation_queue_entity_deletion_apply@@YAXPBUs_simulation_queue_element@@@Z
+// @address 0x433e10 ?simulation_queue_entity_deletion_apply@@YAXPBUs_simulation_queue_element@@@Z
 void simulation_queue_entity_deletion_apply(struct s_simulation_queue_element const * element)
 {
     long entity_type = -1;
@@ -292,7 +292,7 @@ void simulation_queue_entity_promotion_insert(s_simulation_entity *entity)
 }
 
 
-// @address 0x41d588 ?simulation_queue_entity_promotion_apply@@YAXPBUs_simulation_queue_element@@@Z
+// @address 0x434090 ?simulation_queue_entity_promotion_apply@@YAXPBUs_simulation_queue_element@@@Z
 void simulation_queue_entity_promotion_apply(struct s_simulation_queue_element const * element)
 {
     if (simulation_queue_entities_is_distributed(tls_game_globals()))
@@ -326,7 +326,7 @@ void simulation_queue_entity_promotion_apply(struct s_simulation_queue_element c
     }
 }
 
-// @address 0x41d6a0 simulation_queue_decode_entity_reference
+// @address 0x4341a8 simulation_queue_decode_entity_reference
 extern "C" bool simulation_queue_decode_entity_reference(c_bitstream *packet, long *entity_type, long *gamestate_index)
 {
     bool valid = false;
@@ -386,7 +386,7 @@ bool encode_simulation_queue_update_to_buffer(unsigned char *buffer, long buffer
     return !packet.error_occurred();
 }
 
-// @address 0x41d910 decode_simulation_queue_creation_from_buffer
+// @address 0x434418 decode_simulation_queue_creation_from_buffer
 extern "C" bool decode_simulation_queue_creation_from_buffer(unsigned char *buffer, long buffer_size, s_simulation_queue_decoded_creation_data *creation)
 {
     bool success = false;
@@ -429,7 +429,7 @@ extern "C" bool decode_simulation_queue_creation_from_buffer(unsigned char *buff
     return success;
 }
 
-// @address 0x41dc70 decode_simulation_queue_update_from_buffer
+// @address 0x434778 decode_simulation_queue_update_from_buffer
 extern "C" unsigned char decode_simulation_queue_update_from_buffer(unsigned char *buffer, long buffer_size, s_simulation_queue_decoded_update_data *update)
 {
     unsigned char success = false;

@@ -41,9 +41,9 @@
 #include "ai/sector_geometry.h"
 #include "physics/collision_types.h"
 #include "memory/data.h"
-// @address 0xd0668 ?ai_hint_get_vault_markers@@YAFJPAUobject_marker@@FF@Z
-// @address 0xd06f0 ?ai_hint_get_mount_markers@@YAFJPAUobject_marker@@FF@Z
-// @address 0xd07b8 ?ai_hint_get_hoist_markers@@YAFJPAUobject_marker@@FF@Z
+// @address 0xe0490 ?ai_hint_get_vault_markers@@YAFJPAUobject_marker@@FF@Z
+// @address 0xe0518 ?ai_hint_get_mount_markers@@YAFJPAUobject_marker@@FF@Z
+// @address 0xe05e0 ?ai_hint_get_hoist_markers@@YAFJPAUobject_marker@@FF@Z
 enum e_action_hoist;
 
 struct s_jump_seam_jump_index {
@@ -56,17 +56,17 @@ struct s_jump_seam {
   float length;
   union { s_tag_block jumps; struct { long jump_index_count; TAG_POINTER(s_jump_seam_jump_index) jump_indices; TAG_POINTER(void) jump_indices_definition; }; };
 };
-// @rdata 0x820242d4 k_vault_score_numerator
+// @rdata 0x82024330 k_vault_score_numerator
 static const float k_vault_score_numerator = 3.0f;
-// @rdata 0x820242d8 k_vault_score_scale
+// @rdata 0x82024334 k_vault_score_scale
 static const float k_vault_score_scale = 2.0f;
-// @rdata 0x82021694 k_vault_initial_score
+// @rdata 0x82021784 k_vault_initial_score
 static const float k_vault_initial_score = FLT_MAX;
-// @rdata 0x8202251c k_vault_score_zero
+// @tu0-rdata 0x8202251c k_vault_score_zero
 static const float k_vault_score_zero = 0.0f;
-// @rdata 0x820221fc k_vault_score_one
+// @rdata 0x82023124 k_vault_score_one
 static const float k_vault_score_one = 1.0f;
-// @rdata 0x8202215c k_vault_marker_vertical_threshold
+// @rdata 0x820221b8 k_vault_marker_vertical_threshold
 static const float k_vault_marker_vertical_threshold = 0.95f;
 
 struct pathfinding_hint_data
@@ -93,7 +93,7 @@ static __forceinline bool object_name_traversable(long name_index)
       if (object_index != -1) {
         s_machine_datum *object = (s_machine_datum *)object_get_and_verify_type(object_index, NONE);
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0xd07b8: the float loads through the constant-pool base register the function already holds
+        // match: 0xe05e0: the float loads through the constant-pool base register the function already holds
         if (((1 << object->object_type) & 0x80) && object->device_position <= (&k_real_zero_storage)[553])
 #else
         if (((1 << object->object_type) & 0x80) && object->device_position <= 0.5f)
@@ -198,7 +198,7 @@ bool ai_hint_vault_range_valid(const real_point3d *start, const real_point3d *en
     return result;
 }
 
-// @address 0x528858 ?pathfinding_find_seam_link@@YA_NFJPAFPAJ1@Z
+// @address 0x542638 ?pathfinding_find_seam_link@@YA_NFJPAFPAJ1@Z
 bool pathfinding_find_seam_link(short structure_bsp_index, long marker_index, short * out_structure_bsp_index,
     long * out_element, long * out_value)
 {
@@ -244,7 +244,7 @@ bool pathfinding_find_seam_link(short structure_bsp_index, long marker_index, sh
     return result;
 }
 
-// @address 0x5289d8 ?pathfinding_find_jump_seam@@YAJPAUpathfinding_data@@FMPAF@Z
+// @address 0x5427b8 ?pathfinding_find_jump_seam@@YAJPAUpathfinding_data@@FMPAF@Z
 long pathfinding_find_jump_seam(pathfinding_data *exclude_data, short seam_index, float distance, short *out_structure_bsp_index)
 {
     long jump_index = -1;
@@ -333,11 +333,11 @@ static __forceinline float ai_hint_definitions_max_jump_down_height(short type)
 }
 
 
-// @address 0x528e58 ?ai_hint_test_jump@@YA_NPATreal_point3d@@000F@Z
+// @address 0x542c38 ?ai_hint_test_jump@@YA_NPATreal_point3d@@000F@Z
 bool ai_hint_test_jump(union real_point3d * start, union real_point3d * start2, union real_point3d * end,
     union real_point3d * end2, short type)
 {
-  // match: 0x528e58: value range assumption guides branch lowering
+  // match: 0x542c38: value range assumption guides branch lowering
   __assume(end2 == 0);
   bool result = true;
   float jump_velocity = ai_hint_definitions_jump_velocity(type);
@@ -359,7 +359,7 @@ bool ai_hint_test_jump(union real_point3d * start, union real_point3d * start2, 
   return result;
 }
 
-// @address 0x529f10 ?ai_hint_find_closest_point@@YA_NPAUobject_marker@@PBTreal_point3d@@MPAT2@@Z
+// @address 0x543cf0 ?ai_hint_find_closest_point@@YA_NPAUobject_marker@@PBTreal_point3d@@MPAT2@@Z
 bool ai_hint_find_closest_point(object_marker *marker, const real_point3d *point, float radius, real_point3d *closest_point)
 {
     if (marker->length > 0.0f)
@@ -381,7 +381,7 @@ bool ai_hint_find_closest_point(object_marker *marker, const real_point3d *point
     return true;
 }
 
-// @address 0x529d40 ai_hint_find_hoist_marker
+// @address 0x543b20 ai_hint_find_hoist_marker
 static __forceinline bool ai_hint_definitions_marker_valid(object_marker *marker)
 {
     bool valid = false;
@@ -393,7 +393,7 @@ static __forceinline bool ai_hint_definitions_marker_valid(object_marker *marker
 
 extern "C" bool ai_hint_find_hoist_marker(
     // Without it the final *point_ref copy stays in load/store order with y in r10.
-    // match: 0x529d40: __restrict on point_ref hoists the copy's y/z loads above the stores (y in r9, z reuses r11).
+    // match: 0x543b20: __restrict on point_ref hoists the copy's y/z loads above the stores (y in r9, z reuses r11).
     long actor_index, long object_index, float radius, object_marker * marker_ref, real_point3d *__restrict point_ref)
 {
     bool success = false;
@@ -436,7 +436,7 @@ extern "C" bool ai_hint_find_hoist_marker(
 // added from the records: 0xcdf30
 
 
-// @address 0x528c78 ?pathfinding_find_jump_seam@@YAJPAUpathfinding_data@@PAUhint_jump_data@@PBTreal_point3d@@PAF@Z
+// @address 0x542a58 ?pathfinding_find_jump_seam@@YAJPAUpathfinding_data@@PAUhint_jump_data@@PBTreal_point3d@@PAF@Z
 long pathfinding_find_jump_seam(pathfinding_data *data, hint_jump_data *jump, const real_point3d *point,
     short *out_structure_bsp_index)
 {
@@ -472,9 +472,9 @@ long pathfinding_find_jump_seam(pathfinding_data *data, hint_jump_data *jump, co
     return pathfinding_find_jump_seam(data, seam->seam_index, distance, out_structure_bsp_index);
 }
 
-// @address 0xcdf30 ai_hint_get_jump_destination_rail
+// @address 0xddd50 ai_hint_get_jump_destination_rail
 unsigned char ai_hint_get_jump_destination_rail(short bsp, hint_jump_data *jump, const real_point3d *point,
-    // match: 0xcdf30: pointer __restrict qualifier prevents alias reload
+    // match: 0xddd50: pointer __restrict qualifier prevents alias reload
     real_point3d *__restrict start, real_point3d *__restrict end, c_sector_ref *sector, short *hint)
 {
     bool result = false;
@@ -527,7 +527,7 @@ unsigned char ai_hint_get_jump_destination_rail(short bsp, hint_jump_data *jump,
 // ---------------------------------------------------------------------------
 // added from the records: 0x528f90
 
-// @address 0x528f90 ?ai_hint_get_best_hoist_height@@YA?AW4e_action_hoist@@JM@Z
+// @address 0x542d70 ?ai_hint_get_best_hoist_height@@YA?AW4e_action_hoist@@JM@Z
 enum e_action_hoist ai_hint_get_best_hoist_height(long object_index, float height)
 {
     long result = 0;
@@ -604,9 +604,9 @@ static __forceinline bool ai_hint_definitions_vault_marker_valid(const real_vect
     return valid;
 }
 
-// @address 0x529b80 ai_hint_find_mount_marker
+// @address 0x543960 ai_hint_find_mount_marker
 unsigned char ai_hint_find_mount_marker(long actor_index, long object_index, float radius,
-    // match: 0x529b80: pointer __restrict qualifier prevents alias reload
+    // match: 0x543960: pointer __restrict qualifier prevents alias reload
     object_marker *marker_ref, real_point3d *__restrict point)
 {
     bool result = false;
@@ -642,7 +642,7 @@ unsigned char ai_hint_find_mount_marker(long actor_index, long object_index, flo
     return result;
 }
 
-// @address 0x529978 ?ai_hint_find_vault_marker@@YA_NJJMPAUobject_marker@@PATreal_point3d@@@Z
+// @address 0x543758 ?ai_hint_find_vault_marker@@YA_NJJMPAUobject_marker@@PATreal_point3d@@@Z
 bool ai_hint_find_vault_marker(long actor_index, long object_index, float radius,
     object_marker *marker_ref, real_point3d *point_ref)
 {
@@ -706,7 +706,7 @@ bool ai_hint_find_vault_marker(long actor_index, long object_index, float radius
 }
 
 
-// @address 0x52a068 ?ai_hint_find_root_entry_matrix@@YA_NJJJPBTreal_point3d@@PBTreal_vector3d@@PAUreal_matrix4x3@@@Z
+// @address 0x543e48 ?ai_hint_find_root_entry_matrix@@YA_NJJJPBTreal_point3d@@PBTreal_vector3d@@PAUreal_matrix4x3@@@Z
 bool ai_hint_find_root_entry_matrix(
     long unit_index, long posture, long hint_type, const real_point3d *point, const real_vector3d *vector, real_matrix4x3 *matrix)
 {
@@ -723,7 +723,7 @@ bool ai_hint_find_root_entry_matrix(
     return result;
 }
 
-// @address 0x52a0f8 ?ai_hint_find_pill_entry_point@@YA_NJJJJJPBTreal_point3d@@PBTreal_vector3d@@PAT1@PAVc_ai_point3d@@PAT2@PAVc_sector_ref@@@Z
+// @address 0x543ed8 ?ai_hint_find_pill_entry_point@@YA_NJJJJJPBTreal_point3d@@PBTreal_vector3d@@PAT1@PAVc_ai_point3d@@PAT2@PAVc_sector_ref@@@Z
 bool ai_hint_find_pill_entry_point(long actor_index, long posture, long hint_type, long seat, long state,
     const real_point3d *point,
     const real_vector3d *vector, real_point3d *point2, c_ai_point3d *ai_point, real_vector3d *vector2, c_sector_ref *sector)
@@ -754,7 +754,7 @@ static __forceinline c_sector_ref ai_hint_definitions_sector_from_point(const re
     return pathfinding_find_ground_sector(point, global_up3d, ai_point, &collision, 0.5f);
 }
 
-// @address 0x52a1e8 ?ai_hint_find_root_entry_point@@YA_NJJJPBTreal_point3d@@PBTreal_vector3d@@PAT1@PAVc_ai_point3d@@PAT2@PAVc_sector_ref@@@Z
+// @address 0x543fc8 ?ai_hint_find_root_entry_point@@YA_NJJJPBTreal_point3d@@PBTreal_vector3d@@PAT1@PAVc_ai_point3d@@PAT2@PAVc_sector_ref@@@Z
 bool ai_hint_find_root_entry_point(long actor_index, long posture, long hint_type, const real_point3d *point,
     const real_vector3d *vector,
     real_point3d *point2, c_ai_point3d *ai_point, real_vector3d *vector2, c_sector_ref *sector)
@@ -797,7 +797,7 @@ static __forceinline float ai_hint_definitions_rail_dot(const real_vector3d *dir
     return direction->i * point->x + (direction->k * point->z + direction->j * point->y);
 }
 
-// @address 0x5291e0 ?ai_hint_get_jump_maneuver_point@@YA_NPAUpathfinding_data@@PAUpathfinding_hint_data@@PBVc_ai_point3d@@Vc_sector_ref@@MPAV3@PAV4@45@Z
+// @address 0x542fc0 ?ai_hint_get_jump_maneuver_point@@YA_NPAUpathfinding_data@@PAUpathfinding_hint_data@@PBVc_ai_point3d@@Vc_sector_ref@@MPAV3@PAV4@45@Z
 bool ai_hint_get_jump_maneuver_point(pathfinding_data *data, pathfinding_hint_data *hint,
     const c_ai_point3d *point, c_sector_ref sector, float radius,
     c_ai_point3d *start_point, c_sector_ref *start_sector,
@@ -868,11 +868,11 @@ bool ai_hint_get_jump_maneuver_point(pathfinding_data *data, pathfinding_hint_da
 }
 
 struct pathfinding_hint_data;
-// @rdata 0x8202b10c
+// @rdata 0x8202b664
 static const float k_ai_hint_maneuver_entry_distance = 0.15f;
-// @rdata 0x82022db8
+// @rdata 0x82022e14
 static const float k_ai_hint_maneuver_entry_height = 0.4f;
-// @address 0x529508 ?ai_hint_get_maneuver_point@@YA_NJMJPBVc_ai_point3d@@Vc_sector_ref@@PAV1@PAV2@23@Z
+// @address 0x5432e8 ?ai_hint_get_maneuver_point@@YA_NJMJPBVc_ai_point3d@@Vc_sector_ref@@PAV1@PAV2@23@Z
 bool ai_hint_get_maneuver_point(long actor_index, float radius, long hint_index,
     const c_ai_point3d *point, c_sector_ref sector,
     c_ai_point3d *entry_point, c_sector_ref *entry_sector,

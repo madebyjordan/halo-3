@@ -5,7 +5,7 @@
 #include "networking/simulation/simulation_view_telemetry.h"
 #include <string.h>
 #include <stddef.h>
-// @address 0x446e00 ?entity_is_active@c_simulation_view_telemetry_provider@@QBA_NJ@Z
+// @address 0x45d9d8 ?entity_is_active@c_simulation_view_telemetry_provider@@QBA_NJ@Z
 #include <stdlib.h>
 #include "networking/network_memory.h"
 #include "simulation/simulation_queue_events.h"
@@ -29,9 +29,9 @@
 #include "simulation/simulation_view.h"
 #include "simulation/simulation_distributed_view.h"
 #include "networking/replication/replication_entity_manager.h"
-// @address 0x416990 ?delete_outgoing_event@c_replication_event_manager@@QAAXPAVc_replication_outgoing_event@@@Z
-// @address 0x416a20 ?send_event@c_replication_event_manager@@QAAXKPAVc_replication_outgoing_event@@@Z
-// @address 0x8087a8 ?g_network_configuration@@3Us_network_configuration@@A
+// @address 0x42d498 ?delete_outgoing_event@c_replication_event_manager@@QAAXPAVc_replication_outgoing_event@@@Z
+// @address 0x42d528 ?send_event@c_replication_event_manager@@QAAXKPAVc_replication_outgoing_event@@@Z
+// @address 0x8298b0 ?g_network_configuration@@3Us_network_configuration@@A
 
 __forceinline void *c_replication_outgoing_event::operator new(size_t size)
 {
@@ -62,7 +62,7 @@ __forceinline void c_simulation_entity_database::event_reference_add(long entity
     ++entity->event_reference_count;
 }
 
-// @address 0x41c1e8 ?read_incoming_event@c_simulation_event_handler@@QAA?AW4e_network_read_result@@JPBJJPAJPAUs_replication_allocation_block@@PAVc_bitstream@@@Z
+// @address 0x432cf0 ?read_incoming_event@c_simulation_event_handler@@QAA?AW4e_network_read_result@@JPBJJPAJPAUs_replication_allocation_block@@PAVc_bitstream@@@Z
 e_network_read_result c_simulation_event_handler::read_incoming_event(
     long event_type,
     const long *entity_reference_indices,
@@ -103,7 +103,7 @@ e_network_read_result c_simulation_event_handler::read_incoming_event(
     return (e_network_read_result)result;
 }
 
-// @address 0x41c300 ?calculate_requirements@c_simulation_event_handler@@QAAJPAVc_replication_outgoing_event@@PBXPAM@Z
+// @address 0x432e08 ?calculate_requirements@c_simulation_event_handler@@QAAJPAVc_replication_outgoing_event@@PBXPAM@Z
 long c_simulation_event_handler::calculate_requirements(c_replication_outgoing_event *event, const void *telemetry_data, float *priority_out)
 {
     int result;
@@ -156,7 +156,7 @@ long c_simulation_event_handler::calculate_requirements(c_replication_outgoing_e
     return result;
 }
 
-// @address 0x41c468 ?notify_outgoing_event_retired@c_simulation_event_handler@@QAAXPBVc_replication_outgoing_event@@@Z
+// @address 0x432f70 ?notify_outgoing_event_retired@c_simulation_event_handler@@QAAXPBVc_replication_outgoing_event@@@Z
 void c_simulation_event_handler::notify_outgoing_event_retired(const c_replication_outgoing_event *event) {
     c_simulation_event_definition *event_definition = m_type_collection->get_event_definition((e_simulation_event_type)event->get_type());
     if (event_definition->reference_delays_entity_deletion()) {
@@ -220,7 +220,7 @@ static __forceinline const s_simulation_event_relevance_entry *simulation_event_
     return &g_network_configuration.event_relevance[type];
 }
 
-// @address 0x446548 ?simulation_event_compute_relevance@@YAMPAVc_simulation_event_definition@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x45d120 ?simulation_event_compute_relevance@@YAMPAVc_simulation_event_definition@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 float simulation_event_compute_relevance(c_simulation_event_definition *definition, const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {

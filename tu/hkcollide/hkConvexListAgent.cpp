@@ -30,10 +30,10 @@
 #include "phys/phys_scalar_types.h"
 #include <string.h>
 #include "phys/phys_step_info.h"
-// @address 0x62e580 ??_G?$phys_symmetric_agent@Vphys_convex_list_agent@@@@UAAPAXI@Z
-// @address 0x633768 ??_Gphys_closest_hit_collector@@UAAPAXI@Z
-// @address 0x633820 ??_Gphys_flag_proxy_pair_collector@@UAAPAXI@Z
-// @address 0x633990 ??0phys_process_collision_output_backup@@QAA@ABUphys_process_collision_output@@@Z
+// @address 0x650d40 ??_G?$phys_symmetric_agent@Vphys_convex_list_agent@@@@UAAPAXI@Z
+// @address 0x649870 ??_Gphys_closest_hit_collector@@UAAPAXI@Z
+// @address 0x649928 ??_Gphys_flag_proxy_pair_collector@@UAAPAXI@Z
+// @address 0x6499e0 ??0phys_process_collision_output_backup@@QAA@ABUphys_process_collision_output@@@Z
 class phys_subshape_contact_manager : public phys_contact_manager {
 public:
     __forceinline phys_subshape_contact_manager(phys_contact_manager *pair_contact_manager)
@@ -81,48 +81,48 @@ public:
 
 
 
-// @address 0x632428 ?invalidate_sweep_info@phys_convex_list_agent@@UAAXAAUphys_collision_input@@@Z
+// @address 0x648530 ?invalidate_sweep_info@phys_convex_list_agent@@UAAXAAUphys_collision_input@@@Z
 void phys_convex_list_agent::invalidate_sweep_info(phys_collision_input &input)
 {
     if (m_in_simplex_mode) { phys_simplex_agent_base::invalidate_sweep_info(input); }
     else { phys_batch_agent_invalidate_sweep(&get_stream().m_agent_track, &input); }
 }
-// @address 0x632440 ?warp_time@phys_convex_list_agent@@UAAXMMAAUphys_collision_input@@@Z
+// @address 0x648548 ?warp_time@phys_convex_list_agent@@UAAXMMAAUphys_collision_input@@@Z
 void phys_convex_list_agent::warp_time(float agent_old_time, float agent_new_time, phys_collision_input &input)
 {
     if (m_in_simplex_mode) { phys_simplex_agent_base::warp_time(agent_old_time, agent_new_time, input); }
     else { phys_batch_agent_warp_time(&get_stream().m_agent_track, agent_old_time, agent_new_time, &input); }
 }
-// @address 0x632458 ?bridge_remove_point@phys_convex_list_agent@@UAAXG@Z
+// @address 0x648560 ?bridge_remove_point@phys_convex_list_agent@@UAAXG@Z
 void phys_convex_list_agent::bridge_remove_point(unsigned short bounding_contact_point_id)
 {
     if (m_in_simplex_mode) { phys_simplex_agent::bridge_remove_point(bounding_contact_point_id); }
 }
-// @address 0x632470 ?commit_potential@phys_convex_list_agent@@UAAXG@Z
+// @address 0x648578 ?commit_potential@phys_convex_list_agent@@UAAXG@Z
 void phys_convex_list_agent::commit_potential(unsigned short bounding_contact_point_id)
 {
     if (m_in_simplex_mode) { phys_simplex_agent::commit_potential(bounding_contact_point_id); }
 }
-// @address 0x632488 ?mark_zombie_entry@phys_convex_list_agent@@UAAXG@Z
+// @address 0x648590 ?mark_zombie_entry@phys_convex_list_agent@@UAAXG@Z
 void phys_convex_list_agent::mark_zombie_entry(unsigned short bounding_contact_point_id)
 {
     if (m_in_simplex_mode) { phys_simplex_agent::mark_zombie_entry(bounding_contact_point_id); }
 }
-// @address 0x6324a0 ?switch_to_simplex_mode@phys_convex_list_agent@@IAAXAAVphys_constraint_owner@@@Z
+// @address 0x6485a8 ?switch_to_simplex_mode@phys_convex_list_agent@@IAAXAAVphys_constraint_owner@@@Z
 void phys_convex_list_agent::switch_to_simplex_mode(phys_constraint_owner &owner)
 {
     phys_batch_agent_destroy(get_stream().m_agent_track, m_agent_dispatcher, m_contact_manager, owner);
     m_box_manifold.init();
     m_in_simplex_mode = true;
 }
-// @address 0x6324f0 ?cleanup@phys_convex_list_agent@@UAAXAAVphys_constraint_owner@@@Z
+// @address 0x6485f8 ?cleanup@phys_convex_list_agent@@UAAXAAVphys_constraint_owner@@@Z
 void phys_convex_list_agent::cleanup(phys_constraint_owner &owner)
 {
     if (m_in_simplex_mode) { phys_simplex_manifold_cleanup(&m_box_manifold, m_contact_manager, owner); }
     else { phys_batch_agent_destroy(get_stream().m_agent_track, m_agent_dispatcher, m_contact_manager, owner); }
     delete this;
 }
-// @address 0x632560 ?update_compound_filter@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_constraint_owner@@@Z
+// @address 0x648668 ?update_compound_filter@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_constraint_owner@@@Z
 void phys_convex_list_agent::update_compound_filter(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_constraint_owner &owner)
 {
@@ -137,7 +137,7 @@ void phys_convex_list_agent::update_compound_filter(const phys_collision_proxy &
         phys_batch_agent_update_compound_filter(get_stream().m_agent_track, visitor);
     }
 }
-// @address 0x6325d0 ??0phys_convex_list_agent@@IAA@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x6486d8 ??0phys_convex_list_agent@@IAA@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
 phys_convex_list_agent::phys_convex_list_agent(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_contact_manager *pair_contact_manager) :
     phys_simplex_agent(agent_body_a, agent_body_b, pair_contact_manager)
@@ -153,7 +153,7 @@ phys_convex_list_agent::phys_convex_list_agent(const phys_collision_proxy &agent
     m_separating_normal(3) = -1.0f;
     m_separating_normal_time = -1.0f;
 }
-// @address 0x632660 ?static_closest_points@phys_convex_list_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x648768 ?static_closest_points@phys_convex_list_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_convex_list_agent::static_closest_points(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_hit_collector &collector)
 {
@@ -178,7 +178,7 @@ void phys_convex_list_agent::static_closest_points(const phys_collision_proxy &a
         }
     }
 }
-// @address 0x6327a0 ?get_closest_points@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x6488a8 ?get_closest_points@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_convex_list_agent::get_closest_points(const phys_collision_proxy &a, const phys_collision_proxy &b,
     const phys_collision_input &input, phys_hit_collector &collector)
 {
@@ -199,7 +199,7 @@ static __forceinline void phys_convex_list_agent_flip_penetrations(
     phys_symmetric_flip_pair_collector flipped_collector(collector);
     phys_compound_shape_agent::static_penetrations(agent_body_b, agent_body_a, input, flipped_collector);
 }
-// @address 0x6327b8 ?static_penetrations@phys_convex_list_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x6488c0 ?static_penetrations@phys_convex_list_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void phys_convex_list_agent::static_penetrations(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_proxy_pair_collector &collector)
 {
@@ -209,13 +209,13 @@ void phys_convex_list_agent::static_penetrations(const phys_collision_proxy &age
         phys_convex_list_agent_flip_penetrations(agent_body_a, agent_body_b, input, collector);
     }
 }
-// @address 0x632830 ?get_penetrations@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x648938 ?get_penetrations@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void phys_convex_list_agent::get_penetrations(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_proxy_pair_collector &collector)
 {
     phys_convex_list_agent_penetrations_body(agent_body_a, agent_body_b, input, collector);
 }
-// @address 0x6328b0 ?static_sweep_cast@phys_convex_list_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x6489b8 ?static_sweep_cast@phys_convex_list_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
 void phys_convex_list_agent::static_sweep_cast(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_linear_cast_collision_input &input,
     phys_hit_collector &collector, phys_hit_collector *start_collector)
@@ -226,7 +226,7 @@ void phys_convex_list_agent::static_sweep_cast(const phys_collision_proxy &agent
         phys_symmetric_agent_linear_cast<phys_compound_shape_agent>::static_sweep_cast(agent_body_a, agent_body_b, input, collector, start_collector);
     }
 }
-// @address 0x632930 ?sweep_cast@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x648a38 ?sweep_cast@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
 // Process the linear cast with a closest-contact collector.
 void phys_convex_list_agent::sweep_cast(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_linear_cast_collision_input &input,
@@ -238,7 +238,7 @@ void phys_convex_list_agent::sweep_cast(const phys_collision_proxy &agent_body_a
         phys_symmetric_agent_linear_cast<phys_compound_shape_agent>::static_sweep_cast(agent_body_a, agent_body_b, input, collector, start_collector);
     }
 }
-// @address 0x6329b8 ?switch_to_stream_mode@phys_convex_list_agent@@IAAXAAVphys_constraint_owner@@@Z
+// @address 0x648ac0 ?switch_to_stream_mode@phys_convex_list_agent@@IAAXAAVphys_constraint_owner@@@Z
 void phys_convex_list_agent::switch_to_stream_mode(phys_constraint_owner &owner)
 {
     phys_simplex_manifold_cleanup(&m_box_manifold, m_contact_manager, owner);
@@ -249,7 +249,7 @@ void phys_convex_list_agent::switch_to_stream_mode(phys_constraint_owner &owner)
     get_stream().m_stream_mode_sweep_dist = 0.0f;
 }
 namespace phys_math {  }
-// @address 0x632a38 ?process_collision@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x648b40 ?process_collision@phys_convex_list_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_convex_list_agent::process_collision(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_process_collision_input &input, phys_process_collision_output &output)
 {
@@ -355,7 +355,7 @@ stream_mode_label:
 
     m_process_called = true;
 }
-// @address 0x632f40 ?create_convex_vs_list_agent@phys_convex_list_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x649048 ?create_convex_vs_list_agent@phys_convex_list_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
 phys_agent *phys_convex_list_agent::create_convex_vs_list_agent(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_contact_manager *pair_contact_manager)
 {
@@ -371,7 +371,7 @@ phys_agent *phys_convex_list_agent::create_convex_vs_list_agent(const phys_colli
     } else { pair_agent_entry = new phys_compound_shape_agent(agent_body_a, agent_body_b, input, pair_contact_manager); }
     return pair_agent_entry;
 }
-// @address 0x6330b8 ?create_list_vs_convex_agent@phys_convex_list_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x6491c0 ?create_list_vs_convex_agent@phys_convex_list_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
 phys_agent *phys_convex_list_agent::create_list_vs_convex_agent(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_contact_manager *pair_contact_manager)
 {
@@ -387,7 +387,7 @@ phys_agent *phys_convex_list_agent::create_list_vs_convex_agent(const phys_colli
     } else { pair_agent_entry = new phys_symmetric_agent<phys_compound_shape_agent>(agent_body_a, agent_body_b, input, pair_contact_manager); }
     return pair_agent_entry;
 }
-// @address 0x633248 ?create_list_vs_list_agent@phys_convex_list_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x649350 ?create_list_vs_list_agent@phys_convex_list_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
 phys_agent *phys_convex_list_agent::create_list_vs_list_agent(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input,
         phys_contact_manager *pair_contact_manager)
@@ -414,7 +414,7 @@ phys_agent *phys_convex_list_agent::create_list_vs_list_agent(
     } while (false);
     return 0;
 }
-// @address 0x633468 ?register_agent@phys_convex_list_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x649570 ?register_agent@phys_convex_list_agent@@SAXPAVphys_dispatcher@@@Z
 void phys_convex_list_agent::register_agent(phys_dispatcher *dispatcher)
 {
     phys_dispatcher::agent_funcs forward;
@@ -442,28 +442,28 @@ void phys_convex_list_agent::register_agent(phys_dispatcher *dispatcher)
     both_cmp.m_predictive = true;
     dispatcher->register_collision_agent(both_cmp, PHYS_SHAPE_CONVEX_LIST, PHYS_SHAPE_CONVEX_LIST);
 }
-// @address 0x633568 ?cleanup@phys_subshape_contact_manager@@UAAXXZ
+// @address 0x649670 ?cleanup@phys_subshape_contact_manager@@UAAXXZ
 void phys_subshape_contact_manager::cleanup() { m_contact_manager->cleanup(); }
-// @address 0x633580 ?reserve_contact_points_impl@phys_subshape_contact_manager@@UAA?AW4phys_result@@H@Z
+// @address 0x649688 ?reserve_contact_points_impl@phys_subshape_contact_manager@@UAA?AW4phys_result@@H@Z
 phys_result phys_subshape_contact_manager::reserve_contact_points_impl(int count) { return m_contact_manager->reserve_contact_points(count); }
-// @address 0x633598 ?remove_contact_point_impl@phys_subshape_contact_manager@@UAAXGAAVphys_constraint_owner@@@Z
+// @address 0x6496a0 ?remove_contact_point_impl@phys_subshape_contact_manager@@UAAXGAAVphys_constraint_owner@@@Z
 void phys_subshape_contact_manager::remove_contact_point_impl(unsigned short sphere_contact_id, phys_constraint_owner &owner)
 {
     m_contact_manager->contact_remove_point(sphere_contact_id, owner);
 }
-// @address 0x6335b0 ?process_contact_impl@phys_subshape_contact_manager@@UAAXABVphys_collider@@0ABUphys_process_collision_input@@AAUphys_process_collision_data@@@Z
+// @address 0x6496b8 ?process_contact_impl@phys_subshape_contact_manager@@UAAXABVphys_collider@@0ABUphys_process_collision_input@@AAUphys_process_collision_data@@@Z
 void phys_subshape_contact_manager::process_contact_impl(
     const phys_collider &a, const phys_collider &b, const phys_process_collision_input &input, phys_process_collision_data &data)
 {
     m_contact_manager->process_contact(a, b, input, data);
 }
-// @address 0x6335c8 ?remove_toi_impl@phys_subshape_contact_manager@@UAAXABVphys_collider@@0AAVphys_constraint_owner@@AAVphys_contact_point_material@@@Z
+// @address 0x6496d0 ?remove_toi_impl@phys_subshape_contact_manager@@UAAXABVphys_collider@@0AAVphys_constraint_owner@@AAVphys_contact_point_material@@@Z
 void phys_subshape_contact_manager::remove_toi_impl(
     const phys_collider &a, const phys_collider &b, phys_constraint_owner &owner, phys_contact_point_material &material)
 {
     m_contact_manager->remove_toi(a, b, owner, material);
 }
-// @address 0x6335e0 ?static_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_compound_shape_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x6496e8 ?static_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_compound_shape_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_compound_shape_agent>::static_penetrations(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_proxy_pair_collector &collector)
@@ -471,7 +471,7 @@ void phys_symmetric_agent_linear_cast<phys_compound_shape_agent>::static_penetra
     phys_symmetric_flip_pair_collector flipped_collector(collector);
     phys_compound_shape_agent::static_penetrations(agent_body_b, agent_body_a, input, flipped_collector);
 }
-// @address 0x633630 ?static_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_compound_shape_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x649738 ?static_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_compound_shape_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_compound_shape_agent>::static_closest_points(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_hit_collector &collector)
@@ -479,7 +479,7 @@ void phys_symmetric_agent_linear_cast<phys_compound_shape_agent>::static_closest
     phys_symmetric_flip_collector flipped_collector(collector);
     phys_compound_shape_agent::static_closest_points(agent_body_b, agent_body_a, input, flipped_collector);
 }
-// @address 0x633680 ?static_sweep_cast@?$phys_symmetric_agent_linear_cast@Vphys_compound_shape_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x649788 ?static_sweep_cast@?$phys_symmetric_agent_linear_cast@Vphys_compound_shape_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_compound_shape_agent>::static_sweep_cast(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b,
@@ -495,7 +495,7 @@ void phys_symmetric_agent_linear_cast<phys_compound_shape_agent>::static_sweep_c
         phys_compound_shape_agent::static_sweep_cast(agent_body_b, agent_body_a, flipped_input, flipped_collector, 0);
     }
 }
-// @address 0x633a48 ?rollback_output@phys_process_collision_output_backup@@QAAXABVphys_collision_proxy@@0AAUphys_process_collision_output@@PAVphys_contact_manager@@@Z
+// @address 0x649a98 ?rollback_output@phys_process_collision_output_backup@@QAAXABVphys_collision_proxy@@0AAUphys_process_collision_output@@PAVphys_contact_manager@@@Z
 void phys_process_collision_output_backup::rollback_output(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, phys_process_collision_output &output, phys_contact_manager *agent_contact_manager)
 {
@@ -510,7 +510,7 @@ void phys_process_collision_output_backup::rollback_output(const phys_collision_
         memcpy(potential_contacts, &m_potential_contacts, sizeof(m_potential_contacts));
     }
 }
-// @address 0x633b60 ?add_contact_point_impl@phys_subshape_contact_manager@@UAAGABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@PBVphys_simplex_cache@@AAVphys_contact_point@@@Z
+// @address 0x649bb0 ?add_contact_point_impl@phys_subshape_contact_manager@@UAAGABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@PBVphys_simplex_cache@@AAVphys_contact_point@@@Z
 unsigned short phys_subshape_contact_manager::add_contact_point_impl(const phys_collision_proxy &a, const phys_collision_proxy &b,
     const phys_process_collision_input &input, phys_process_collision_output &output, const phys_simplex_cache *cache, phys_contact_point &cp)
 {
@@ -544,7 +544,7 @@ unsigned short phys_subshape_contact_manager::add_contact_point_impl(const phys_
     }
     return m_contact_manager->add_contact_point_impl(*mod_proxy_a, *mod_proxy_b, input, output, cache, cp);
 }
-// @address 0x633cd8 ?add_toi_impl@phys_subshape_contact_manager@@UAA?AW4toi_verdict@phys_contact_manager@@ABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@MAAVphys_contact_point@@PBVphys_simplex_cache@@AAMAAVphys_contact_point_material@@@Z
+// @address 0x649d28 ?add_toi_impl@phys_subshape_contact_manager@@UAA?AW4toi_verdict@phys_contact_manager@@ABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@MAAVphys_contact_point@@PBVphys_simplex_cache@@AAMAAVphys_contact_point_material@@@Z
 phys_contact_manager::toi_verdict phys_subshape_contact_manager::add_toi_impl(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b,
     const phys_process_collision_input &input, phys_process_collision_output &output, float time, phys_contact_point &point, const phys_simplex_cache *cache,
@@ -580,7 +580,7 @@ phys_contact_manager::toi_verdict phys_subshape_contact_manager::add_toi_impl(co
     }
     return m_contact_manager->add_toi(*mapped_proxy_a, *mapped_proxy_b, input, output, time, point, cache, contact_projected_vel, material);
 }
-// @address 0x633f08 ?static_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x649fb8 ?static_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::static_closest_points(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_hit_collector &collector)
@@ -588,7 +588,7 @@ void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::static_closest_po
     phys_symmetric_flip_collector flipped_collector(collector);
     phys_convex_list_agent::static_closest_points(agent_body_b, agent_body_a, input, flipped_collector);
 }
-// @address 0x633f58 ?static_sweep_cast@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x64a008 ?static_sweep_cast@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::static_sweep_cast(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b,
@@ -604,14 +604,14 @@ void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::static_sweep_cast
         phys_convex_list_agent::static_sweep_cast(agent_body_b, agent_body_a, flipped_input, flipped_collector, 0);
     }
 }
-// @address 0x634040 ?update_compound_filter@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_constraint_owner@@@Z
+// @address 0x64a0f0 ?update_compound_filter@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_constraint_owner@@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::update_compound_filter(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_constraint_owner &owner)
 {
     phys_convex_list_agent::update_compound_filter(agent_body_b, agent_body_a, input, owner);
 }
-// @address 0x6340b0 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x64a160 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::get_penetrations(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_proxy_pair_collector &collector)
@@ -619,7 +619,7 @@ void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::get_penetrations(
     phys_symmetric_flip_pair_collector flipped_collector(collector);
     phys_convex_list_agent::get_penetrations(agent_body_b, agent_body_a, input, flipped_collector);
 }
-// @address 0x634100 ?get_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x64a1b0 ?get_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::get_closest_points(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_hit_collector &collector)
@@ -627,7 +627,7 @@ void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::get_closest_point
     phys_symmetric_flip_collector flipped_collector(collector);
     phys_convex_list_agent::get_closest_points(agent_body_b, agent_body_a, input, flipped_collector);
 }
-// @address 0x634148 ?sweep_cast@?$phys_symmetric_agent@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x64a1f8 ?sweep_cast@?$phys_symmetric_agent@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
 template<>
 void phys_symmetric_agent<phys_convex_list_agent>::sweep_cast(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, const phys_linear_cast_collision_input &input,
@@ -643,7 +643,7 @@ void phys_symmetric_agent<phys_convex_list_agent>::sweep_cast(const phys_collisi
         phys_convex_list_agent::sweep_cast(agent_body_b, agent_body_a, flipped_input, flipped_collector, 0);
     }
 }
-// @address 0x634238 ?process_collision@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x64a2e8 ?process_collision@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::process_collision(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_process_collision_input &input,
@@ -670,7 +670,7 @@ phys_process_collision_output_backup::phys_process_collision_output_backup(const
 }
 
 
-// @address 0x633e78 ?static_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x649f28 ?static_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_convex_list_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_convex_list_agent>::static_penetrations(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_proxy_pair_collector &collector)

@@ -1,12 +1,12 @@
 // networkinglibxbox/network_session_parameters_matchmaking.obj: from the records 0x4136f0 0x4138a8 0x4139e0 0x413ab0 0x413d20 0x413f80 0x413f90 0x414010 0x4140e0 0x414208 0x4144d0 0x414520 0x414670 0x414788 0x4148e0 0x414a68 0x414b08 0x414d50 0x414d60 0x414db8 0x414e88 0x414f60 0x415078 0x415108 0x415298 0x4152e8
    // @compiler xdk6130
 // @flags /TP /O2
-// @address 0x413f80 ?matchmaking_requested_hopper_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
-// @address 0x4139e0 ?set@c_network_session_parameter_matchmaking_hopper_list@@QAA_NPBUs_network_session_matchmaking_hopper_list@@@Z
-// @address 0x413ab0 ?matchmaking_hopper_list_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
-// @address 0x413f90 ?matchmaking_requested_hopper_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
-// @address 0x414010 ?set@c_network_session_parameter_matchmaking_hopper@@QAA_NPBUs_network_session_matchmaking_hopper@@@Z
-// @address 0x414db8 ?set@c_network_session_parameter_matchmaking_rematch_data@@QAA_NPBUs_network_session_parameter_matchmaking_rematch_data@@@Z
+// @address 0x42aa10 ?matchmaking_requested_hopper_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x42a470 ?set@c_network_session_parameter_matchmaking_hopper_list@@QAA_NPBUs_network_session_matchmaking_hopper_list@@@Z
+// @address 0x42a540 ?matchmaking_hopper_list_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x42aa20 ?matchmaking_requested_hopper_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
+// @address 0x42aaa0 ?set@c_network_session_parameter_matchmaking_hopper@@QAA_NPBUs_network_session_matchmaking_hopper@@@Z
+// @address 0x42b8b8 ?set@c_network_session_parameter_matchmaking_rematch_data@@QAA_NPBUs_network_session_parameter_matchmaking_rematch_data@@@Z
 #include "cseries/cseries_types.h"
 #include <string.h>
 #include "memory/bitstream.h"
@@ -69,7 +69,7 @@ struct s_matchmaking_settings_9 {
     long hopper_preferred_player_count;
 };
 
-// @address 0x4136f0 ?matchmaking_game_list_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x42a180 ?matchmaking_game_list_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
 void matchmaking_game_list_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const s_game_hopper_picked_game_collection *game_list = (const s_game_hopper_picked_game_collection *)data;
@@ -82,7 +82,7 @@ void matchmaking_game_list_encode_function(c_bitstream *stream, const void *data
     }
 }
 
-// @address 0x4138a8 ?matchmaking_game_list_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
+// @address 0x42a338 ?matchmaking_game_list_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
 bool matchmaking_game_list_decode_function(c_bitstream *stream, void *data, long size)
 {
     bool success = true;
@@ -137,7 +137,7 @@ void matchmaking_hopper_list_encode_function(c_bitstream *stream,const void *dat
  }
 }
 
-// @address 0x413d20 ?matchmaking_hopper_list_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
+// @address 0x42a7b0 ?matchmaking_hopper_list_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
 bool matchmaking_hopper_list_decode_function(c_bitstream *stream, void *data, long size)
 {
     bool result = true;
@@ -201,7 +201,7 @@ bool c_network_session_parameter_matchmaking_hopper::set(const s_network_session
 }
 
 // 0x4140e0
-// @address 0x4140e0 matchmaking_hopper_encode_function
+// @address 0x42ab70 matchmaking_hopper_encode_function
 void matchmaking_hopper_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const s_network_session_matchmaking_hopper *hopper = (const s_network_session_matchmaking_hopper *)data;
@@ -230,7 +230,7 @@ void matchmaking_hopper_encode_function(c_bitstream *stream, const void *data, l
     stream->write_bool("gamerzone_filter", hopper->gamerzone_filter);
 }
 
-// @address 0x414208 matchmaking_hopper_decode
+// @address 0x42ac98 matchmaking_hopper_decode
 bool matchmaking_hopper_decode(c_bitstream *stream, void *data, long size)
 {
     s_network_session_matchmaking_hopper *hopper = (s_network_session_matchmaking_hopper *)data;
@@ -266,7 +266,7 @@ bool matchmaking_hopper_decode(c_bitstream *stream, void *data, long size)
 }
 
 // 0x4144d0
-// @address 0x4144d0 matchmaking_search_preference_decode
+// @address 0x42afd0 matchmaking_search_preference_decode
 bool matchmaking_search_preference_decode(c_bitstream *stream, void *data, long size)
 {
     long *status = (long *)data;
@@ -275,7 +275,7 @@ bool matchmaking_search_preference_decode(c_bitstream *stream, void *data, long 
 }
 
 // 0x414520
-// @address 0x414520 matchmaking_progress_decode_basic_criteria
+// @address 0x42b020 matchmaking_progress_decode_basic_criteria
 bool matchmaking_progress_decode_basic_criteria(c_bitstream *stream, s_matchmaking_criteria_basic *criteria)
 {
     criteria->search_stage = stream->read_integer("search_stage", 2);
@@ -293,7 +293,7 @@ bool matchmaking_progress_decode_basic_criteria(c_bitstream *stream, s_matchmaki
 }
 
 // 0x414670
-// @address 0x414670 matchmaking_progress_decode_ranked_criteria
+// @address 0x42b170 matchmaking_progress_decode_ranked_criteria
 bool matchmaking_progress_decode_ranked_criteria(c_bitstream *stream, s_matchmaking_criteria_ranked *criteria)
 {
     criteria->state = stream->read_integer("state", 3);
@@ -310,7 +310,7 @@ bool matchmaking_progress_decode_ranked_criteria(c_bitstream *stream, s_matchmak
 }
 
 // 0x414788
-// @address 0x414788 matchmaking_progress_encode
+// @address 0x42b288 matchmaking_progress_encode
 void matchmaking_progress_encode(c_bitstream *stream, const void *data, long size)
 {
     const s_matchmaking_search_variant *criteria = (const s_matchmaking_search_variant *)data;
@@ -353,7 +353,7 @@ static __forceinline bool network_session_parameters_matchmaking_progress_overfl
         overflowed = true;
     return overflowed;
 }
-// @address 0x4148e0 matchmaking_progress_decode_function
+// @address 0x42b3e0 matchmaking_progress_decode_function
 bool matchmaking_progress_decode_function(c_bitstream *stream, void *data, long size)
 {
     s_matchmaking_search_variant *progress = (s_matchmaking_search_variant *)data;
@@ -390,7 +390,7 @@ bool matchmaking_progress_decode_function(c_bitstream *stream, void *data, long 
     return success && !network_session_parameters_matchmaking_progress_overflowed(stream);
 }
 
-// @address 0x414a68 matchmaking_progress_search_criteria_encode
+// @address 0x42b568 matchmaking_progress_search_criteria_encode
 void matchmaking_progress_search_criteria_encode(c_bitstream *stream, const void *data, long size)
 {
     const s_matchmaking_settings_9 *settings = (const s_matchmaking_settings_9 *)data;
@@ -406,7 +406,7 @@ void matchmaking_progress_search_criteria_encode(c_bitstream *stream, const void
 }
 
 // 0x414b08
-// @address 0x414b08 matchmaking_progress_search_criteria_decode
+// @address 0x42b608 matchmaking_progress_search_criteria_decode
 bool matchmaking_progress_search_criteria_decode(c_bitstream *stream, void *data, long size)
 {
     bool success = true;
@@ -432,14 +432,14 @@ bool matchmaking_progress_search_criteria_decode(c_bitstream *stream, void *data
     return success;
 }
 
-// @address 0x414d50 matchmaking_assembly_peer_evict_mask_encode
+// @address 0x42b850 matchmaking_assembly_peer_evict_mask_encode
 void matchmaking_assembly_peer_evict_mask_encode(c_bitstream *stream, const void *data, long size)
 {
     const long *value = (const long *)data;
     stream->write_integer("peer-evict-mask", *value, 16);
 }
 
-// @address 0x414d60 matchmaking_assembly_peer_evict_mask_decode
+// @address 0x42b860 matchmaking_assembly_peer_evict_mask_decode
 bool matchmaking_assembly_peer_evict_mask_decode(c_bitstream *stream, void *data, long size)
 {
     long *value = (long *)data;
@@ -462,7 +462,7 @@ bool c_network_session_parameter_matchmaking_rematch_data::set(const s_network_s
 }
 
 
-// @address 0x414e88 ?handle_change_request_payload@c_network_session_parameter_matchmaking_rematch_data@@EAA_NPBX@Z
+// @address 0x42b988 ?handle_change_request_payload@c_network_session_parameter_matchmaking_rematch_data@@EAA_NPBX@Z
 bool c_network_session_parameter_matchmaking_rematch_data::handle_change_request_payload(const void *payload)
 {
     bool result = true;
@@ -489,7 +489,7 @@ bool c_network_session_parameter_matchmaking_rematch_data::handle_change_request
     return result;
 }
 
-// @address 0x414f60 ?change_request_data_valid@c_network_session_parameter_matchmaking_rematch_data@@SA_NPBUs_network_session_parameter_matchmaking_rematch_data@@@Z
+// @address 0x42ba60 ?change_request_data_valid@c_network_session_parameter_matchmaking_rematch_data@@SA_NPBUs_network_session_parameter_matchmaking_rematch_data@@@Z
 bool c_network_session_parameter_matchmaking_rematch_data::change_request_data_valid(const s_network_session_parameter_matchmaking_rematch_data *rematch)
 {
     bool valid = false;
@@ -510,7 +510,7 @@ bool c_network_session_parameter_matchmaking_rematch_data::change_request_data_v
     return valid;
 }
 
-// @address 0x415078 ?matchmaking_rematch_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x42bb78 ?matchmaking_rematch_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
 void matchmaking_rematch_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const s_network_session_parameter_matchmaking_rematch_data *rematch = (const s_network_session_parameter_matchmaking_rematch_data *)data;
@@ -527,7 +527,7 @@ void matchmaking_rematch_encode_function(c_bitstream *stream, const void *data, 
     }
 }
 
-// @address 0x415108 ?matchmaking_rematch_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
+// @address 0x42bc08 ?matchmaking_rematch_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
 bool matchmaking_rematch_decode_function(c_bitstream *stream, void *data, long size)
 {
     bool success = true;
@@ -548,7 +548,7 @@ bool matchmaking_rematch_decode_function(c_bitstream *stream, void *data, long s
 }
 
 // 0x415298
-// @address 0x415298 matchmaking_messaging_encode
+// @address 0x42bda0 matchmaking_messaging_encode
 void matchmaking_messaging_encode(c_bitstream *stream, const void *data, long size)
 {
     const s_network_session_parameter_matchmaking_messaging *values = (const s_network_session_parameter_matchmaking_messaging *)data;
@@ -569,7 +569,7 @@ static __forceinline bool network_session_parameters_matchmaking_stream_overflow
         overflow = true;
     return overflow;
 }
-// @address 0x4152e8 matchmaking_messaging_decode
+// @address 0x42bdf0 matchmaking_messaging_decode
 bool matchmaking_messaging_decode(c_bitstream *stream, void *data, long size)
 {
     s_network_session_parameter_matchmaking_messaging *values = (s_network_session_parameter_matchmaking_messaging *)data;

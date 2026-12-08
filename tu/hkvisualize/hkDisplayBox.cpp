@@ -2,12 +2,12 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
 // @address ??_Gphys_display_geometry@@UAAPAXI@Z
-// @address 0x6b7398 ??0phys_display_box@@QAA@ABVphys_vec4@@@Z
-// @address 0x6b7448 ??0phys_display_box@@QAA@XZ
-// @address 0x6b74d8 ?set_box_params@phys_display_box@@QAAXABVphys_vec4@@ABVphys_transform@@@Z
-// @address 0x6b7518 ?get_wireframe_geometry@phys_display_box@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
-// @address 0x6b7678 ?build_display_geometry@phys_display_box@@UAAXXZ
-// @address 0x6b7330 ??_Gphys_display_box@@UAAPAXI@Z
+// @address 0x6cd5f0 ??0phys_display_box@@QAA@ABVphys_vec4@@@Z
+// @address 0x6cd6a0 ??0phys_display_box@@QAA@XZ
+// @address 0x6cd730 ?set_box_params@phys_display_box@@QAAXABVphys_vec4@@ABVphys_transform@@@Z
+// @address 0x6cd770 ?get_wireframe_geometry@phys_display_box@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6cd8d0 ?build_display_geometry@phys_display_box@@UAAXXZ
+// @address 0x6d2840 ??_Gphys_display_box@@UAAPAXI@Z
 #define PHYS_CONFIG_SIMD 1
 #include "physics/havok_memory.h"
 

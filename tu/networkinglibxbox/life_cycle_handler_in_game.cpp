@@ -75,11 +75,11 @@ static __forceinline const game_options *life_cycle_in_game_options_try_get() {
     return life_cycle_in_game_options_available() ? life_cycle_in_game_options_get() : 0;
 }
 
-// @address 0x808560 g_simulation_globals
-// @address 0xf11308 g_network_life_cycle_globals
-// @address 0x948f78 main_globals
-// @address 0x94e3b0 g_saved_film_timer_globals
-// @address 0x8c447c g_network_time_globals
+// @address 0x8295e0 g_simulation_globals
+// @address 0xf6db48 g_network_life_cycle_globals
+// @address 0x96afd8 main_globals
+// @address 0x970410 g_saved_film_timer_globals
+// @address 0x8e64d8 g_network_time_globals
 struct s_networking_join_data;
 struct s_network_configuration;
 static __forceinline bool life_cycle_in_game_in_squad_session(c_network_session **session) {
@@ -109,7 +109,7 @@ static __forceinline bool life_cycle_in_game_game_finished() {
     return game->game_finished != 0 && game->finish_ticks == 0;
 }
 
-// @address 0x3e1210 ?update@c_life_cycle_state_handler_in_game@@UAAXXZ
+// @address 0x3f9f68 ?update@c_life_cycle_state_handler_in_game@@UAAXXZ
 void c_life_cycle_state_handler_in_game::update()
 {
     bool host_end = false;
@@ -256,7 +256,7 @@ void c_life_cycle_state_handler_in_game::update()
     }
 }
 
-// @address 0x3e1918 life_cycle_handle_simulation_abort
+// @address 0x3fa670 life_cycle_handle_simulation_abort
 extern "C" bool life_cycle_handle_simulation_abort(c_network_session *session, bool *error_posted, unsigned long *start_time) {
     bool result = true;
     if (!*error_posted) {
@@ -306,7 +306,7 @@ extern "C" bool life_cycle_handle_simulation_abort(c_network_session *session, b
     }
     return result;
 }
-// @address 0x3e1b80 ?update_for_state_transition@c_life_cycle_state_handler_in_game@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3fa8d8 ?update_for_state_transition@c_life_cycle_state_handler_in_game@@UAA?AW4e_life_cycle_state_transition_type@@XZ
 e_life_cycle_state_transition_type c_life_cycle_state_handler_in_game::update_for_state_transition() {
     e_life_cycle_state_transition_type transition = _life_cycle_state_transition_none;
     c_life_cycle_state_manager *manager = get_manager();
@@ -336,7 +336,7 @@ static __forceinline bool life_cycle_in_game_game_in_progress() {
     return result;
 }
 
-// @address 0x3e1d90 ?exit@c_life_cycle_state_handler_in_game@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x3faae8 ?exit@c_life_cycle_state_handler_in_game@@UAAXPAVc_life_cycle_state_handler@@@Z
 void c_life_cycle_state_handler_in_game::exit(c_life_cycle_state_handler *to_handler) {
     c_network_session *session;
     if (life_cycle_in_game_in_squad_session(&session)) {
@@ -349,7 +349,7 @@ void c_life_cycle_state_handler_in_game::exit(c_life_cycle_state_handler *to_han
         main_menu_launch();
     g_simulation_globals.saved_film_dispose_pending = true;
 }
-// @address 0x3e2898 ?end_load_map@c_life_cycle_state_handler_in_game@@SA_KPAVc_network_session@@@Z
+// @address 0x3fb5f0 ?end_load_map@c_life_cycle_state_handler_in_game@@SA_KPAVc_network_session@@@Z
 unsigned __int64 c_life_cycle_state_handler_in_game::end_load_map(c_network_session *session) {
     unsigned __int64 result = -1;
     if (!main_game_change_in_progress()) {
@@ -369,7 +369,7 @@ unsigned __int64 c_life_cycle_state_handler_in_game::end_load_map(c_network_sess
     }
     return result;
 }
-// @address 0x3e1c30 ?enter@c_life_cycle_state_handler_in_game@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3fa988 ?enter@c_life_cycle_state_handler_in_game@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_in_game::enter(c_life_cycle_state_handler *from_handler, long entry_data_size, void *entry_data) {
     c_life_cycle_state_handler::enter(from_handler, 0, 0);
     m_match_start_time = -1;
@@ -442,7 +442,7 @@ static __forceinline void life_cycle_in_game_extract_identifier(const s_network_
     memcpy(identifier, peer->secure_address.identifier, sizeof(peer->secure_address.identifier));
 }
 
-// @address 0x3e1ed8 life_cycle_in_game_initialize_options_from_session
+// @address 0x3fac30 life_cycle_in_game_initialize_options_from_session
 extern "C" bool life_cycle_in_game_initialize_options_from_session(c_network_session *session, s_game_matchmaking_options *matchmaking_options)
 {
     bool valid = true;

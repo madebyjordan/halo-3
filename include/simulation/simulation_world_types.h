@@ -136,7 +136,7 @@ public:
     static void apply_simulation_queue(const c_simulation_queue *);
     static void distribute_update(const simulation_update *, const s_simulation_update_metadata *);
     static void claim_authority_gameworld();
-    // match: 0x3bfe40: callers keep the allocated element in a register across the call only with noalias.
+    // match: 0x3d6378: callers keep the allocated element in a register across the call only with noalias.
     __declspec(noalias) void simulation_queue_allocate(e_simulation_queue_element_type, long, s_simulation_queue_element **);
     void simulation_queue_free(s_simulation_queue_element *);
     void simulation_queue_enqueue(s_simulation_queue_element *);
@@ -278,7 +278,7 @@ private:
     friend unsigned char simulation_film_read_updates(long, long *);
     friend void simulation_world_update_active(c_simulation_world *);
     friend bool simulation_world_handle_synchronous_update(c_simulation_world *, const simulation_update *, const s_simulation_update_metadata *);
-    // match: 0x98160: removing the accepted distribution helper grows its caller by 8B (SW3 checks 2..4).
+    // match: 0xa7f10: removing the accepted distribution helper grows its caller by 8B (SW3 checks 2..4).
     friend void simulation_world_distribute_update(c_simulation_world *, const simulation_update *, const s_simulation_update_metadata *);
 };
 

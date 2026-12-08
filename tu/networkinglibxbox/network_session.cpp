@@ -8,7 +8,7 @@
 #include "networking/simulation/simulation_accessors.h"
 #include "memory/tls_globals.h"
 #include "networking/logic/life_cycle/life_cycle_globals_access.h"
-// @address 0xf11308 g_network_life_cycle_globals
+// @address 0xf6db48 g_network_life_cycle_globals
 #include "networking/session/network_session_membership_queries.h"
 #include "networking/session/network_session_queries.h"
 #include "networking/session/network_session_strings.h"
@@ -53,28 +53,28 @@
 class c_network_channel;
 struct s_transport_session_description;
 enum e_transport_platform;
-// @address 0x3cffa8 ?desire_channel_heartbeat@c_network_session@@UBA_NJ@Z
-// @address 0x3cd790 ?ready_for_remote_peers_to_join@c_network_session@@QBA_NXZ
-// @address 0x3ce2b0 ?add_pending_join_to_session@c_network_session@@AAAX_K@Z
-// @address 0x3ce808 ?disconnect@c_network_session@@QAAXXZ
-// @address 0x3cf700 ?disband_and_reestablish_as_host@c_network_session@@QAAX_N@Z
-// @address 0x3cee70 ?peer_request_player_add_status@c_network_session@@QAA?AW4e_network_join_refuse_reason@@JPBUs_player_identifier@@@Z
-// @address 0x3cef48 ?peer_complete_player_add@c_network_session@@QAAXJPBUs_player_identifier@@@Z
-// @address 0x3cf288 ?leader_request_delegate_leadership@c_network_session@@QAA_NPBUs_transport_secure_address@@@Z
-// @address 0x3cc920 ?initialize_session@c_network_session@@QAA_NJW4e_network_session_type@@PAVc_network_message_gateway@@PAVc_network_observer@@PAVc_network_session_manager@@@Z
-// @address 0x3d0060 ?attempt_channel_reconnection@c_network_session@@UBA_NJ_N@Z
-// @address 0x3d0300 ?channel_is_authoritative@c_network_session@@QAA_NPAVc_network_channel@@@Z
-// @address 0x3ca4a0 ?set_peer_properties@c_network_session_membership@@QAAXJPBUs_network_session_peer_properties@@@Z
-// @address 0x3cca70 ?create_host_session@c_network_session@@QAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBVc_network_session_membership@@PBUs_online_context@@J@Z
-// @address 0x3cfc80 ?is_peer_joining_this_session@c_network_session@@QBA_NXZ
-// @address 0x3d0020 ?channel_is_load_bearing@c_network_session@@UBAJJ@Z
-// @address 0x3d05b8 ?reset_local_host_state@c_network_session@@AAAX_N@Z
-// @address 0x3d0670 ?handoff_remove_peer_from_consideration@c_network_session@@AAAXJ@Z
-// @address 0x3d11f0 ??0s_network_message_membership_update@@QAA@XZ
-// @address 0x3d1660 network_session_get_maximum_player_count
-// @address 0x3d16c8 network_session_get_join_refuse_reason
-// @address 0x3cd870 ?set_default_session_parameters@c_network_session@@QAAXXZ
-// @address 0x3ce9c8 ?get_secure_key@c_network_session@@QBA_NPAUs_transport_secure_identifier@@PAUs_transport_secure_key@@PAW4e_transport_platform@@@Z
+// @address 0x3e6530 ?desire_channel_heartbeat@c_network_session@@UBA_NJ@Z
+// @address 0x3e3d60 ?ready_for_remote_peers_to_join@c_network_session@@QBA_NXZ
+// @address 0x3e4880 ?add_pending_join_to_session@c_network_session@@AAAX_K@Z
+// @address 0x3e4dd8 ?disconnect@c_network_session@@QAAXXZ
+// @address 0x3e5cd0 ?disband_and_reestablish_as_host@c_network_session@@QAAX_N@Z
+// @address 0x3e5440 ?peer_request_player_add_status@c_network_session@@QAA?AW4e_network_join_refuse_reason@@JPBUs_player_identifier@@@Z
+// @address 0x3e5518 ?peer_complete_player_add@c_network_session@@QAAXJPBUs_player_identifier@@@Z
+// @address 0x3e5858 ?leader_request_delegate_leadership@c_network_session@@QAA_NPBUs_transport_secure_address@@@Z
+// @address 0x3e2ef0 ?initialize_session@c_network_session@@QAA_NJW4e_network_session_type@@PAVc_network_message_gateway@@PAVc_network_observer@@PAVc_network_session_manager@@@Z
+// @address 0x3e65e8 ?attempt_channel_reconnection@c_network_session@@UBA_NJ_N@Z
+// @address 0x3e6888 ?channel_is_authoritative@c_network_session@@QAA_NPAVc_network_channel@@@Z
+// @address 0x3e0ac0 ?set_peer_properties@c_network_session_membership@@QAAXJPBUs_network_session_peer_properties@@@Z
+// @address 0x3e3040 ?create_host_session@c_network_session@@QAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBVc_network_session_membership@@PBUs_online_context@@J@Z
+// @address 0x3e6250 ?is_peer_joining_this_session@c_network_session@@QBA_NXZ
+// @address 0x3e65a8 ?channel_is_load_bearing@c_network_session@@UBAJJ@Z
+// @address 0x3e6b40 ?reset_local_host_state@c_network_session@@AAAX_N@Z
+// @address 0x3e6bf8 ?handoff_remove_peer_from_consideration@c_network_session@@AAAXJ@Z
+// @address 0x3e7778 ??0s_network_message_membership_update@@QAA@XZ
+// @address 0x3e7be8 network_session_get_maximum_player_count
+// @address 0x3e7c50 network_session_get_join_refuse_reason
+// @address 0x3e3e40 ?set_default_session_parameters@c_network_session@@QAAXXZ
+// @address 0x3e4f98 ?get_secure_key@c_network_session@@QBA_NPAUs_transport_secure_identifier@@PAUs_transport_secure_key@@PAW4e_transport_platform@@@Z
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 char *getenv(const char *name);
@@ -280,23 +280,23 @@ extern "C" bool network_session_peer_is_known_bot(const c_network_session_member
 }
 #endif
 
-// @address 0x3cf5e8 ?host_delegate_host@c_network_session@@QAA_NJ_N0@Z
-// @address 0x3d0af0 ?check_to_send_peer_join_abort@c_network_session@@QAAXXZ
-// @address 0x3d1d68 ?acknowledge_join_request@c_network_session@@QAAXPBUtransport_address@@W4e_network_join_refuse_reason@@@Z
-// @address 0x3ce468 network_session_refuse_pending_player
-// @address 0x3ce618 ?initiate_leave_protocol@c_network_session@@AAAX_N@Z
-// @address 0x3cea68 ?peer_request_properties_update@c_network_session@@QAA_NPBUs_transport_secure_address@@PBUs_network_session_peer_properties@@@Z
-// @address 0x3cf108 ?peer_request_player_remove@c_network_session@@QAA_NJ@Z
-// @address 0x3cf3f8 ?leader_request_boot_machine@c_network_session@@QAA_NPBUs_transport_secure_address@@W4e_network_session_boot_reason@@@Z
-// @address 0x3d0148 ?notify_channel_connection@c_network_session@@UAAXJK_N@Z
-// @address 0x3d04a0 ?disband_peer@c_network_session@@AAAXJ@Z
-// @address 0x3d0bc0 ?check_to_send_peer_leave_request@c_network_session@@AAAXXZ
-// @address 0x3d0910 ?check_to_send_peer_join_request@c_network_session@@AAAXXZ
-// @address 0x3d1528 ?send_message_to_peer@c_network_session@@ABAXW4e_session_message_transmission_type@1@JW4e_network_message_type@@JPBX@Z
-// @address 0x3d03a8 ?boot_peer@c_network_session@@AAAXJW4e_network_session_boot_reason@@@Z
-// @address 0x3d15e8 ?send_message_to_all_peers@c_network_session@@ABAXW4e_session_message_transmission_type@1@W4e_network_message_type@@JPBX@Z
-// @address 0x3cf560 ?host_boot_machine@c_network_session@@QAA_NJW4e_network_session_boot_reason@@@Z
-// @address 0x3cdb80 ?process_pending_joins@c_network_session@@AAAXXZ
+// @address 0x3e5bb8 ?host_delegate_host@c_network_session@@QAA_NJ_N0@Z
+// @address 0x3e7078 ?check_to_send_peer_join_abort@c_network_session@@QAAXXZ
+// @address 0x3e82f0 ?acknowledge_join_request@c_network_session@@QAAXPBUtransport_address@@W4e_network_join_refuse_reason@@@Z
+// @address 0x3e4a38 network_session_refuse_pending_player
+// @address 0x3e4be8 ?initiate_leave_protocol@c_network_session@@AAAX_N@Z
+// @address 0x3e5038 ?peer_request_properties_update@c_network_session@@QAA_NPBUs_transport_secure_address@@PBUs_network_session_peer_properties@@@Z
+// @address 0x3e56d8 ?peer_request_player_remove@c_network_session@@QAA_NJ@Z
+// @address 0x3e59c8 ?leader_request_boot_machine@c_network_session@@QAA_NPBUs_transport_secure_address@@W4e_network_session_boot_reason@@@Z
+// @address 0x3e66d0 ?notify_channel_connection@c_network_session@@UAAXJK_N@Z
+// @address 0x3e6a28 ?disband_peer@c_network_session@@AAAXJ@Z
+// @address 0x3e7148 ?check_to_send_peer_leave_request@c_network_session@@AAAXXZ
+// @address 0x3e6e98 ?check_to_send_peer_join_request@c_network_session@@AAAXXZ
+// @address 0x3e7ab0 ?send_message_to_peer@c_network_session@@ABAXW4e_session_message_transmission_type@1@JW4e_network_message_type@@JPBX@Z
+// @address 0x3e6930 ?boot_peer@c_network_session@@AAAXJW4e_network_session_boot_reason@@@Z
+// @address 0x3e7b70 ?send_message_to_all_peers@c_network_session@@ABAXW4e_session_message_transmission_type@1@W4e_network_message_type@@JPBX@Z
+// @address 0x3e5b30 ?host_boot_machine@c_network_session@@QAA_NJW4e_network_session_boot_reason@@@Z
+// @address 0x3e4150 ?process_pending_joins@c_network_session@@AAAXXZ
 #include <string.h>
 #include <stdlib.h>
 #include "cseries/crt_xdk.h"
@@ -393,7 +393,7 @@ struct s_owner;
 class c_network_observer;
 
 extern "C" {
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 }
 static __forceinline s_network_session13_time_value network_session13_locked_network_time_get()
 {
@@ -432,7 +432,7 @@ bool c_network_session::initialize_session(long session_index, e_network_session
     c_network_message_gateway *message_gateway, c_network_observer *observer, c_network_session_manager *session_manager)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x3cc920: gateway, observer and manager load off the
+    // match: 0x3e2ef0: gateway, observer and manager load off the
     // g_network_session_manager base, not the argument registers
     c_network_session_manager **globals = (c_network_session_manager **)g_network_session_manager;
     observer = ((c_network_observer **)globals)[-3];
@@ -486,9 +486,9 @@ bool c_network_session::create_host_session(c_flags<e_session_creation_flags, un
     m_host_join_nonce = transport_secure_nonce_generate();
     if (success)
     {
-        // match: 0x3cca70: platform value range keeps full-image prologue scheduling.
+        // match: 0x3e3040: platform value range keeps full-image prologue scheduling.
         __assume(transport_platform == _transport_platform_xenon);
-        // match: 0x3cca70: flags value range folds the managed-session call setup.
+        // match: 0x3e3040: flags value range folds the managed-session call setup.
         __assume(managed_session_flags == 2);
         c_flags<e_managed_session_creation_flags, unsigned char, 4> managed_flags;
         managed_flags.set(_managed_session_creation_master, creation_flags.test(_session_creation_flag_local));
@@ -607,8 +607,8 @@ void c_network_session::set_default_session_parameters(void)
     (*(c_network_session_parameters *)m_session_parameters).m_parameters.privacy_mode.set(&privacy_mode);
     (*(c_network_session_parameters *)m_session_parameters).m_parameters.ui_game_mode.set(_gui_game_mode_none);
 }
-// @address 0x45a5c k_network_peer_leave_quality_reason
-// @rdata 0x82045a5c..0x82045a74
+// @address 0x46284 k_network_peer_leave_quality_reason
+// @rdata 0x82046284..0x8204629c
 const char k_network_peer_leave_quality_reason[24] = "peer left gracefully";
 // @rdata-end
 void c_network_session::check_to_send_peer_join_abort(void)
@@ -638,7 +638,7 @@ void c_network_session::check_to_send_peer_leave_request(void)
         m_local_state_data.peer_leaving.leave_request_timestamp = network_time_get();
     }
 }
-// @address 0x3d1278 ?check_to_send_time_synchronization@c_network_session@@AAAXXZ
+// @address 0x3e7800 ?check_to_send_time_synchronization@c_network_session@@AAAXXZ
 void c_network_session::check_to_send_time_synchronization(void)
 {
     c_network_session_membership *membership = &m_session_membership;
@@ -875,7 +875,7 @@ void c_network_session::notify_channel_connection(long observer_channel_index, u
     }
 }
 
-// @address 0x5bec98 ?notify_channel_died@c_network_session@@UAAXJ@Z
+// @address 0x233de8 ?notify_channel_died@c_network_session@@UAAXJ@Z
 void c_network_session::notify_channel_died(long observer_channel_index)
 {
 }
@@ -958,7 +958,7 @@ void c_network_session::initiate_leave_protocol(bool force)
         (this)->disconnect();
         return;
     default:
-        // match: 0x3ce618: default is unreachable; omits the state range check.
+        // match: 0x3e4be8: default is unreachable; omits the state range check.
         __assume(0);
     }
 }
@@ -1143,7 +1143,7 @@ void c_network_session::add_pending_join_to_session(unsigned __int64 join_nonce)
             for (user_index = 0; user_index < 4; user_index++) {
                 long player_index = peer->user_player_indices[user_index];
                 if (player_index != -1) {
-                    // match: 0x3ce2b0: restrict player pointer keeps register coloring.
+                    // match: 0x3e4880: restrict player pointer keeps register coloring.
                     s_network_session_player *__restrict player = &membership->m_current_membership.players[player_index];
                     player_xuids[player_count] = player->configuration.client.xuid;
                     player_flags_a[player_count] = player->configuration.client.silver;
@@ -1221,7 +1221,7 @@ void c_network_session::disband_and_reestablish_as_host(bool reset_time)
         g_network_life_cycle_globals.manager.m_active_squad_session->initiate_leave_protocol(false);
 }
 
-// @address 0x3ce568 ?abort_pending_join@c_network_session@@AAAX_K@Z
+// @address 0x3e4b38 ?abort_pending_join@c_network_session@@AAAX_K@Z
 void c_network_session::abort_pending_join(unsigned __int64 join_nonce)
 {
     c_network_session_membership *membership = &m_session_membership;
@@ -1250,13 +1250,13 @@ static __forceinline bool network_session5_managed_compare_id(long index, const 
     }
     return result;
 }
-// @address 0x3ce908 ?compare_session_id@c_network_session@@QBA_NPBUs_transport_secure_identifier@@@Z
+// @address 0x3e4ed8 ?compare_session_id@c_network_session@@QBA_NPBUs_transport_secure_identifier@@@Z
 bool c_network_session::compare_session_id(const s_transport_secure_identifier *session_id) const
 {
     return network_session5_managed_compare_id(m_managed_session_index, session_id);
 }
 
-// @address 0x3cf648 ?session_is_full@c_network_session@@QBA_NJJ@Z
+// @address 0x3e5c18 ?session_is_full@c_network_session@@QBA_NJJ@Z
 bool c_network_session::session_is_full(long peers, long players) const
 {
     bool result = false;
@@ -1272,7 +1272,7 @@ bool c_network_session::session_is_full(long peers, long players) const
     return result;
 }
 
-// @address 0x3ceb90 ?peer_request_player_add@c_network_session@@QAAXJPBUs_player_identifier@@JW4e_controller_index@@PBUs_player_configuration_from_client@@K@Z
+// @address 0x3e5160 ?peer_request_player_add@c_network_session@@QAAXJPBUs_player_identifier@@JW4e_controller_index@@PBUs_player_configuration_from_client@@K@Z
 void c_network_session::peer_request_player_add(long user_index, const s_player_identifier *identifier, long player_sequence_number,
     e_controller_index controller_index, const s_player_configuration_from_client *configuration, unsigned long voice_settings)
 {
@@ -1326,10 +1326,10 @@ static __forceinline bool network_session5_peer_valid(const c_network_session *s
 
 static __forceinline const s_player_add_queue_entry *network_session5_queue_entry(const c_network_session_membership *membership, long index)
 {
-    // match: 0x3d1748: reload m_player_add_queue_count on every queue probe (removal: -24B, 190w diff).
+    // match: 0x3e7cd0: reload m_player_add_queue_count on every queue probe (removal: -24B, 190w diff).
     const volatile long *queue_count = &membership->m_player_add_queue_count;
     long last = *queue_count;
-    // match: 0x3d1748: reload m_player_add_queue_first on every queue probe (removal: -24B, 190w diff).
+    // match: 0x3e7cd0: reload m_player_add_queue_first on every queue probe (removal: -24B, 190w diff).
     const volatile long *queue_first = &membership->m_player_add_queue_first;
     long first = *queue_first;
     const s_player_add_queue_entry *entry = 0;
@@ -1339,7 +1339,7 @@ static __forceinline const s_player_add_queue_entry *network_session5_queue_entr
         entry = &membership->m_player_add_queue[index];
     return entry;
 }
-// @address 0x3d1748 ?can_accept_player_join_request@c_network_session@@QBA?AW4e_network_join_refuse_reason@@PBUs_player_identifier@@JJ_K_N222@Z
+// @address 0x3e7cd0 ?can_accept_player_join_request@c_network_session@@QBA?AW4e_network_join_refuse_reason@@PBUs_player_identifier@@JJ_K_N222@Z
 e_network_join_refuse_reason c_network_session::can_accept_player_join_request(const s_player_identifier *identifier, long peer_index,
     long user_index, unsigned __int64 xuid, bool silver, bool guest, bool bot, bool remote) const
 {
@@ -1407,7 +1407,7 @@ e_network_join_refuse_reason c_network_session::can_accept_player_join_request(c
     return (e_network_join_refuse_reason)result;
 }
 
-// @address 0x3cee70 ?peer_request_player_add_status@c_network_session@@QAA?AW4e_network_join_refuse_reason@@JPBUs_player_identifier@@@Z
+// @address 0x3e5440 ?peer_request_player_add_status@c_network_session@@QAA?AW4e_network_join_refuse_reason@@JPBUs_player_identifier@@@Z
 e_network_join_refuse_reason c_network_session::peer_request_player_add_status(long user_index, const s_player_identifier *identifier)
 {
     long result;
@@ -1437,7 +1437,7 @@ static __forceinline bool network_session_get_local_user_configuration(long user
     }
     return result;
 }
-// @address 0x3ccf80 ?join_remote_session@c_network_session@@QAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBUs_transport_secure_identifier@@PBUs_transport_secure_key@@PBUs_transport_secure_address@@_KPBVc_network_session_membership@@PBUs_network_session_join_request_payload@@PBUs_online_context@@J_N@Z
+// @address 0x3e3550 ?join_remote_session@c_network_session@@QAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBUs_transport_secure_identifier@@PBUs_transport_secure_key@@PBUs_transport_secure_address@@_KPBVc_network_session_membership@@PBUs_network_session_join_request_payload@@PBUs_online_context@@J_N@Z
 bool c_network_session::join_remote_session(c_flags<e_session_creation_flags, unsigned char, 4> creation_flags,
     e_network_session_class session_class, e_transport_platform transport_platform, const s_transport_secure_identifier *session_id,
     const s_transport_secure_key *key, const s_transport_secure_address *address, unsigned __int64 join_nonce,
@@ -1536,7 +1536,7 @@ bool c_network_session::join_remote_session(c_flags<e_session_creation_flags, un
     return success;
 }
 
-// @address 0x3cd3e8 ?connect_peer_to_remote_session@c_network_session@@QAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBUs_transport_secure_identifier@@PBUs_transport_secure_key@@PBUs_transport_secure_address@@_KPBUs_online_context@@J@Z
+// @address 0x3e39b8 ?connect_peer_to_remote_session@c_network_session@@QAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBUs_transport_secure_identifier@@PBUs_transport_secure_key@@PBUs_transport_secure_address@@_KPBUs_online_context@@J@Z
 bool c_network_session::connect_peer_to_remote_session(c_flags<e_session_creation_flags, unsigned char, 4> creation_flags,
     e_network_session_class session_class, e_transport_platform transport_platform, const s_transport_secure_identifier *session_id,
     const s_transport_secure_key *key, const s_transport_secure_address *address, unsigned __int64 nonce,
@@ -1554,7 +1554,7 @@ bool c_network_session::connect_peer_to_remote_session(c_flags<e_session_creatio
     return success;
 }
 
-// @address 0x3cd4f8 ?create_session_for_remote_join@c_network_session@@AAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBUs_transport_secure_identifier@@PBUs_transport_secure_key@@PBUs_transport_secure_address@@_N_KPAUs_network_session_join_request@@PBUs_online_context@@J@Z
+// @address 0x3e3ac8 ?create_session_for_remote_join@c_network_session@@AAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBUs_transport_secure_identifier@@PBUs_transport_secure_key@@PBUs_transport_secure_address@@_N_KPAUs_network_session_join_request@@PBUs_online_context@@J@Z
 bool c_network_session::create_session_for_remote_join(c_flags<e_session_creation_flags, unsigned char, 4> creation_flags,
     e_network_session_class session_class, e_transport_platform transport_platform, const s_transport_secure_identifier *session_id,
     const s_transport_secure_key *key, const s_transport_secure_address *address, bool unknown, unsigned __int64 nonce,
@@ -1608,7 +1608,7 @@ bool c_network_session::create_session_for_remote_join(c_flags<e_session_creatio
     return success;
 }
 
-// @address 0x3cfe00 ?handle_leave_internal@c_network_session@@QAA_NJ@Z
+// @address 0x3e63d0 ?handle_leave_internal@c_network_session@@QAA_NJ@Z
 bool c_network_session::handle_leave_internal(long peer_index)
 {
     bool result = false;
@@ -1641,7 +1641,7 @@ bool c_network_session::handle_leave_internal(long peer_index)
     return result;
 }
 
-// @address 0x3cfd40 ?host_connection_refused@c_network_session@@QAAXPBUtransport_address@@W4e_network_join_refuse_reason@@@Z
+// @address 0x3e6310 ?host_connection_refused@c_network_session@@QAAXPBUtransport_address@@W4e_network_join_refuse_reason@@@Z
 void c_network_session::host_connection_refused(const transport_address *address, e_network_join_refuse_reason refuse_reason)
 {
     long state = m_local_state;
@@ -1658,7 +1658,7 @@ void c_network_session::host_connection_refused(const transport_address *address
     }
 }
 
-// @address 0x3cfb98 ?join_abort@c_network_session@@QAA_NPBUtransport_address@@_K@Z
+// @address 0x3e6168 ?join_abort@c_network_session@@QAA_NPBUtransport_address@@_K@Z
 bool c_network_session::join_abort(const transport_address *address, unsigned __int64 join_nonce)
 {
     bool result = false;
@@ -1685,7 +1685,7 @@ bool c_network_session::join_abort(const transport_address *address, unsigned __
     return result;
 }
 
-// @address 0x3cf288 ?leader_request_delegate_leadership@c_network_session@@QAA_NPBUs_transport_secure_address@@@Z
+// @address 0x3e5858 ?leader_request_delegate_leadership@c_network_session@@QAA_NPBUs_transport_secure_address@@@Z
 bool c_network_session::leader_request_delegate_leadership(const s_transport_secure_address *player)
 {
     bool result = false;
@@ -1720,7 +1720,7 @@ bool c_network_session::leader_request_delegate_leadership(const s_transport_sec
     return result;
 }
 
-// @address 0x3cef48 ?peer_complete_player_add@c_network_session@@QAAXJPBUs_player_identifier@@@Z
+// @address 0x3e5518 ?peer_complete_player_add@c_network_session@@QAAXJPBUs_player_identifier@@@Z
 void c_network_session::peer_complete_player_add(long user_index, const s_player_identifier *identifier)
 {
     if (memcmp(identifier, &m_local_user_player_add[user_index].player_identifier, sizeof(s_player_identifier)) == 0) {
@@ -1750,7 +1750,7 @@ static __forceinline bool network_session7_player_identifier_is_valid(const s_pl
     return memcmp(invalid, identifier, sizeof(*identifier)) != 0;
 }
 
-// @address 0x3cf860 ?join_accept@c_network_session@@QAAXPBUs_network_session_join_request@@PBUtransport_address@@@Z
+// @address 0x3e5e30 ?join_accept@c_network_session@@QAAXPBUs_network_session_join_request@@PBUtransport_address@@@Z
 void c_network_session::join_accept(const s_network_session_join_request *join_request, const transport_address *address)
 {
     e_network_join_refuse_reason result = can_accept_join_request(join_request);
@@ -1849,7 +1849,7 @@ void c_network_session::join_accept(const s_network_session_join_request *join_r
     }
 }
 
-// @address 0x3d1b38 ?can_accept_join_request@c_network_session@@QBA?AW4e_network_join_refuse_reason@@PBUs_network_session_join_request@@@Z
+// @address 0x3e80c0 ?can_accept_join_request@c_network_session@@QBA?AW4e_network_join_refuse_reason@@PBUs_network_session_join_request@@@Z
 e_network_join_refuse_reason c_network_session::can_accept_join_request(const s_network_session_join_request *join_request) const
 {
     int result = 0;
@@ -1946,7 +1946,7 @@ e_network_join_refuse_reason c_network_session::can_accept_join_request(const s_
     return (e_network_join_refuse_reason)result;
 }
 
-// @address 0x3cffa8 ?desire_channel_heartbeat@c_network_session@@UBA_NJ@Z
+// @address 0x3e6530 ?desire_channel_heartbeat@c_network_session@@UBA_NJ@Z
 bool c_network_session::desire_channel_heartbeat(long observer_channel_index) const
 {
     bool result = false;
@@ -2014,7 +2014,7 @@ void c_network_session::check_to_send_peer_join_request(void)
     }
 }
 
-// @address 0x3d06f8 ?check_to_send_peer_reestablish@c_network_session@@AAA?AW4e_peer_reestablish_state@@W42@@Z
+// @address 0x3e6c80 ?check_to_send_peer_reestablish@c_network_session@@AAA?AW4e_peer_reestablish_state@@W42@@Z
 e_peer_reestablish_state c_network_session::check_to_send_peer_reestablish(e_peer_reestablish_state peer_reestablish_state)
 {
     long managed_session_index = m_managed_session_index;
@@ -2078,7 +2078,7 @@ e_peer_reestablish_state c_network_session::check_to_send_peer_reestablish(e_pee
     return peer_reestablish_state;
 }
 
-// @address 0x3d0ce0 ?check_to_send_host_reestablish@c_network_session@@AAAXXZ
+// @address 0x3e7268 ?check_to_send_host_reestablish@c_network_session@@AAAXXZ
 void c_network_session::check_to_send_host_reestablish(void)
 {
     s_network_session_state_host_reestablish *local_state = &m_local_state_data.host_reestablish;
@@ -2193,13 +2193,13 @@ __forceinline void c_network_session::update_membership()
     }
 }
 
-// @address 0x3d0e90 network_session_update_membership
+// @address 0x3e7418 network_session_update_membership
 extern "C" void network_session_update_membership(c_network_session *session)
 {
     session->update_membership();
 }
 
-// @address 0x3d1400 ?handle_disconnection@c_network_session@@AAAXXZ
+// @address 0x3e7988 ?handle_disconnection@c_network_session@@AAAXXZ
 void c_network_session::handle_disconnection()
 {
     if (!leaving_session()) {
@@ -2226,7 +2226,7 @@ void c_network_session::handle_disconnection()
     disconnect();
 }
 
-// @address 0x3cefb0 ?peer_request_player_desired_properties_update@c_network_session@@QAA_NJJW4e_controller_index@@PBUs_player_configuration_from_client@@K@Z
+// @address 0x3e5580 ?peer_request_player_desired_properties_update@c_network_session@@QAA_NJJW4e_controller_index@@PBUs_player_configuration_from_client@@K@Z
 bool c_network_session::peer_request_player_desired_properties_update(long user_index, long peer_index, e_controller_index controller_index,
     const s_player_configuration_from_client *configuration, unsigned long voice_settings)
 {
@@ -2937,7 +2937,7 @@ __forceinline void c_network_session::idle()
     }
 }
 
-// @address 0x122f80 network_session_idle
+// @address 0x132e58 network_session_idle
 extern "C" void network_session_idle(c_network_session *session)
 {
     session->idle();

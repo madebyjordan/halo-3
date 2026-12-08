@@ -1,19 +1,19 @@
 // hkdynamics/hkSphereMotion.obj: from the records 0x650008 0x650020 0x650060 0x6500a0 0x6500e8 0x650118 0x650150 0x650188 0x6501f0 0x650210 0x650248 0x6502a0 0x6502f0 0x650310
 // @flags /TP /O2
-// @address 0x650020 ?get_inertia_local@phys_sphere_motion@@UBAXAAVphys_mat3@@@Z
-// @address 0x650060 ?get_inertia_world@phys_sphere_motion@@UBAXAAVphys_mat3@@@Z
-// @address 0x6500a0 ?set_local_inertia@phys_sphere_motion@@UAAXABVphys_mat3@@@Z
-// @address 0x6500e8 ?set_local_inv_inertia@phys_sphere_motion@@UAAXABVphys_mat3@@@Z
-// @address 0x650118 ?get_inv_inertia_local@phys_sphere_motion@@UBAXAAVphys_mat3@@@Z
-// @address 0x650150 ?get_inv_inertia_world@phys_sphere_motion@@UBAXAAVphys_mat3@@@Z
-// @address 0x650188 ?apply_point_impulse@phys_sphere_motion@@UAAXABVphys_vec4@@0@Z
-// @address 0x650008 ?destroy_loaded_sphere_motion@@YAXPAX@Z
-// @address 0x6501f0 ?apply_ang_impulse@phys_sphere_motion@@UAAXABVphys_vec4@@@Z
-// @address 0x650210 ?apply_force@phys_sphere_motion@@UAAXMABVphys_vec4@@@Z
-// @address 0x650248 ?apply_force@phys_sphere_motion@@UAAXMABVphys_vec4@@0@Z
-// @address 0x6502a0 ?apply_torque@phys_sphere_motion@@UAAXMABVphys_vec4@@@Z
-// @address 0x6502f0 ?fixup_loaded_sphere_motion@@YAXPAX@Z
-// @address 0x650310 ?get_sphere_motion_vtable@@YAPBXXZ
+// @address 0x6662a0 ?get_inertia_local@phys_sphere_motion@@UBAXAAVphys_mat3@@@Z
+// @address 0x6662e0 ?get_inertia_world@phys_sphere_motion@@UBAXAAVphys_mat3@@@Z
+// @address 0x666320 ?set_local_inertia@phys_sphere_motion@@UAAXABVphys_mat3@@@Z
+// @address 0x666368 ?set_local_inv_inertia@phys_sphere_motion@@UAAXABVphys_mat3@@@Z
+// @address 0x666398 ?get_inv_inertia_local@phys_sphere_motion@@UBAXAAVphys_mat3@@@Z
+// @address 0x6663d0 ?get_inv_inertia_world@phys_sphere_motion@@UBAXAAVphys_mat3@@@Z
+// @address 0x666408 ?apply_point_impulse@phys_sphere_motion@@UAAXABVphys_vec4@@0@Z
+// @address 0x666288 ?destroy_loaded_sphere_motion@@YAXPAX@Z
+// @address 0x666470 ?apply_ang_impulse@phys_sphere_motion@@UAAXABVphys_vec4@@@Z
+// @address 0x666490 ?apply_force@phys_sphere_motion@@UAAXMABVphys_vec4@@@Z
+// @address 0x6664c8 ?apply_force@phys_sphere_motion@@UAAXMABVphys_vec4@@0@Z
+// @address 0x666520 ?apply_torque@phys_sphere_motion@@UAAXMABVphys_vec4@@@Z
+// @address 0x666b20 ?fixup_loaded_sphere_motion@@YAXPAX@Z
+// @address 0x666b40 ?get_sphere_motion_vtable@@YAPBXXZ
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include "phys/phys_sphere_motion.h"

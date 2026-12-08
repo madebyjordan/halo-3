@@ -1,17 +1,17 @@
 // hkcollide/hkCylinderShape.obj: from the records 0x626360 0x626378 0x626380 0x6263d8 0x6263e0 0x6263e8 0x626448 0x626490 0x6265b8 0x6265d8 0x626838 0x626978 0x6269b0 0x6269c0 0x626be8 0x6270d0 0x627188 0x6271f8 0x6273b0 0x6273c8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x626360 ?destroy_loaded_cylinder_shape@@YAXPAX@Z
-// @address 0x626378 ?assert_round_up_threshold@@YAXM@Z
-// @address 0x626380 ?set_virtual_side_segments@phys_cylinder_shape@@SAXH@Z
-// @address 0x6263d8 ?get_cylinder_radius@phys_cylinder_shape@@QBAMXZ
-// @address 0x6263e0 ?get_collision_sphere_count_impl@phys_cylinder_shape@@UBAHXZ
-// @address 0x6263e8 ?gather_memory_stats@phys_cylinder_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x6265b8 ?set_cylinder_radius@phys_cylinder_shape@@QAAXM@Z
-// @address 0x626978 ?get_shape_centre_impl@phys_cylinder_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x6269b0 ?get_first_vertex@phys_cylinder_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x6273b0 ?fixup_loaded_cylinder_shape@@YAXPAX@Z
-// @address 0x6273c8 ?get_cylinder_shape_vtable@@YAPBXXZ
+// @address 0x63c640 ?destroy_loaded_cylinder_shape@@YAXPAX@Z
+// @address 0x63c658 ?assert_round_up_threshold@@YAXM@Z
+// @address 0x63c660 ?set_virtual_side_segments@phys_cylinder_shape@@SAXH@Z
+// @address 0x63c6b8 ?get_cylinder_radius@phys_cylinder_shape@@QBAMXZ
+// @address 0x63c6c0 ?get_collision_sphere_count_impl@phys_cylinder_shape@@UBAHXZ
+// @address 0x63c6c8 ?gather_memory_stats@phys_cylinder_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x63c898 ?set_cylinder_radius@phys_cylinder_shape@@QAAXM@Z
+// @address 0x63cc58 ?get_shape_centre_impl@phys_cylinder_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x63cc90 ?get_first_vertex@phys_cylinder_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x63d690 ?fixup_loaded_cylinder_shape@@YAXPAX@Z
+// @address 0x63d6a8 ?get_cylinder_shape_vtable@@YAPBXXZ
 #include "phys/phys_base_types.h"
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
@@ -59,7 +59,7 @@ int phys_cylinder_shape::get_collision_sphere_count_impl() const
 }
 
 
-// @address 0x6269c0 ?get_collision_spheres_impl@phys_cylinder_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x63cca0 ?get_collision_spheres_impl@phys_cylinder_shape@@UBAPBVphys_sphere@@PAV2@@Z
 const phys_sphere *phys_cylinder_shape::get_collision_spheres_impl(phys_sphere *sphere_buffer) const
 {
     long stack_pad_0 = 0;
@@ -161,7 +161,7 @@ void phys_cylinder_shape::gather_memory_stats(phys_statistics_collector *collect
 
 namespace phys_math {  }
 
-// @address 0x626448 ?min_value_rounded_up@@YAMXZ
+// @address 0x63c728 ?min_value_rounded_up@@YAMXZ
 float min_value_rounded_up()
 {
     for (float f = 0.0f; f < 1.1f; f += 0.01f) {
@@ -173,7 +173,7 @@ float min_value_rounded_up()
 }
 
 
-// @address 0x626490 ?preset_perpendicular_vec@phys_cylinder_shape@@QAAXXZ
+// @address 0x63c770 ?preset_perpendicular_vec@phys_cylinder_shape@@QAAXXZ
 void phys_cylinder_shape::preset_perpendicular_vec()
 {
     phys_vec4 unit_axis;
@@ -216,7 +216,7 @@ __forceinline void phys_cylinder_shape::decode_vertex_id(unsigned short code, ph
     result.set_add_mul4(get_vertex(1 - base_a), radius, m_cylinder_radius);
 }
 
-// @address 0x6265d8 ?get_support_vertex_impl@phys_cylinder_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
+// @address 0x63c8b8 ?get_support_vertex_impl@phys_cylinder_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
 void phys_cylinder_shape::get_support_vertex_impl(const phys_vec4 &direction, phys_hull_vertex &supporting_vertex_out) const
 {
     phys_vec4 axis;
@@ -258,7 +258,7 @@ void phys_cylinder_shape::get_support_vertex_impl(const phys_vec4 &direction, ph
     supporting_vertex_out.set_int24_w(code);
 }
 
-// @address 0x626838 ?vertex_ids_to_vertices_impl@phys_cylinder_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x63cb18 ?vertex_ids_to_vertices_impl@phys_cylinder_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
 void phys_cylinder_shape::vertex_ids_to_vertices_impl(const unsigned short *ids, int id_count, phys_hull_vertex *vertices_out) const
 {
     for (int i = id_count - 1; i >= 0; --i, ++vertices_out, ++ids) {
@@ -267,7 +267,7 @@ void phys_cylinder_shape::vertex_ids_to_vertices_impl(const unsigned short *ids,
     }
 }
 
-// @address 0x626be8 ?trace_ray_impl@phys_cylinder_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x63cec8 ?trace_ray_impl@phys_cylinder_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_cylinder_shape::trace_ray_impl(const phys_ray_input &input, phys_ray_output &results) const
 {
     do
@@ -432,7 +432,7 @@ const void *get_cylinder_shape_vtable()
     return *(const void **)storage;
 }
 
-// @address 0x6270d0 ??0phys_cylinder_shape@@QAA@ABVphys_vec4@@0MM@Z
+// @address 0x63d3b0 ??0phys_cylinder_shape@@QAA@ABVphys_vec4@@0MM@Z
 phys_cylinder_shape::phys_cylinder_shape(const phys_vec4 &capsule_vertex_a, const phys_vec4 &capsule_vertex_b, float cylinder_radius, float padding_radius)
     : phys_convex_shape(PHYS_SHAPE_CYLINDER, padding_radius)
 {
@@ -445,7 +445,7 @@ phys_cylinder_shape::phys_cylinder_shape(const phys_vec4 &capsule_vertex_a, cons
     m_cyl_heightfield_radius_factor = 0.8f;
 }
 
-// @address 0x627188 ??0phys_cylinder_shape@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x63d468 ??0phys_cylinder_shape@@QAA@Vphys_fixup_tag@@@Z
 phys_cylinder_shape::phys_cylinder_shape(phys_fixup_tag flag)
     : phys_convex_shape(flag)
 {
@@ -455,7 +455,7 @@ phys_cylinder_shape::phys_cylinder_shape(phys_fixup_tag flag)
 }
 
 
-// @address 0x6271f8 ?get_aabb_impl@phys_cylinder_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x63d4d8 ?get_aabb_impl@phys_cylinder_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
 void phys_cylinder_shape::get_aabb_impl(const phys_transform &local_to_world, float tolerance, phys_aabb &out) const
 {
     phys_vec4 vertices[2];

@@ -45,7 +45,7 @@
 #include "cache/restricted_memory_region_members.h"
 #include "memory/datum_index.h"
 #include "tag_files/tag_groups.h"
-// @address 0x7c5d34 k_null_rectangle3d_storage
+// @address 0x7e67ac k_null_rectangle3d_storage
 // @flags /TP /O2
 
 struct s_collision_test_flags;
@@ -113,13 +113,13 @@ struct s_object_broadphase_vtable_globals
     void *sweep_vtable_pointer;
 };
 
-// @address 0x7f1a0c g_object_broadphase_vtable_globals
+// @address 0x812a8c g_object_broadphase_vtable_globals
 s_object_broadphase_vtable_globals g_object_broadphase_vtable_globals;
 
 // @address 0xd28 ??_7c_object_broadphase_ray_cast_callback@@6B@
-// @address 0x332860 ??_Gc_object_broadphase_ray_cast_callback@@UAAPAXI@Z
-// @address 0xa430e0 g_havok_memory_globals
-// @address 0x74b910 g_havok_monitor_globals
+// @address 0x349020 ??_Gc_object_broadphase_ray_cast_callback@@UAAPAXI@Z
+// @address 0xa651a0 g_havok_memory_globals
+// @address 0x76b940 g_havok_monitor_globals
 class c_object_broadphase_ray_cast_callback : public phys_broadphase_cast_collector
 {
 public:
@@ -128,7 +128,7 @@ public:
         collision_result *collision, float min_t, float max_t)
     {
         m_hit = false;
-        // match: 0x9ec98: copy the 64-bit filter as one aggregate so it is stored with one std.
+        // match: 0xaea78: copy the 64-bit filter as one aggregate so it is stored with one std.
         memcpy(&m_flags, &flags, sizeof(m_flags));
         m_collision_model_flags = collision_model_flags;
         m_point = point;
@@ -177,7 +177,7 @@ namespace
     }
 }
 
-// @address 0x9e280 ?clip_vector_to_rectangle@@YA_NPBTreal_rectangle3d@@PBTreal_point3d@@PBTreal_vector3d@@MPAM3@Z
+// @address 0xae060 ?clip_vector_to_rectangle@@YA_NPBTreal_rectangle3d@@PBTreal_point3d@@PBTreal_vector3d@@MPAM3@Z
 bool clip_vector_to_rectangle(const real_rectangle3d *rectangle, const real_point3d *point, const real_vector3d *vector, float distance,
     float *minimum, float *maximum)
 {
@@ -237,7 +237,7 @@ static __forceinline object_datum *object_broadphase_aabb_datum(long object_inde
     return (object_datum *)object_header->datum;
 }
 
-// @address 0xe3c40 ?object_broadphase_set_handle_data@@YAXJPBUs_object_broadphase_handle_data@@@Z
+// @address 0xf3a98 ?object_broadphase_set_handle_data@@YAXJPBUs_object_broadphase_handle_data@@@Z
 void object_broadphase_set_handle_data(long object_index, const s_object_broadphase_handle_data *data)
 {
     s_object_broadphase *broadphase = object_broadphase_get();
@@ -247,7 +247,7 @@ void object_broadphase_set_handle_data(long object_index, const s_object_broadph
     }
 }
 
-// @address 0xe3f98 ?object_broadphase_update_object@@YAXJ@Z
+// @address 0xf3df0 ?object_broadphase_update_object@@YAXJ@Z
 void object_broadphase_update_object(long object_index)
 {
     if (object_broadphase_get()->objects_in_broadphase)
@@ -267,7 +267,7 @@ void object_broadphase_update_object(long object_index)
     }
 }
 
-// @address 0xe40e8 ?object_broadphase_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0xf3f40 ?object_broadphase_dispose_from_old_structure_bsp@@YAXK@Z
 void object_broadphase_dispose_from_old_structure_bsp(unsigned long)
 {
     s_object_broadphase *broadphase = g_object_broadphase;
@@ -275,14 +275,14 @@ void object_broadphase_dispose_from_old_structure_bsp(unsigned long)
     broadphase->objects_in_broadphase = false;
 }
 
-// @address 0x1ba6f0 ?get_singleton_instance@phys_thread_memory@@SAAAV1@XZ
+// @address 0x1ca650 ?get_singleton_instance@phys_thread_memory@@SAAAV1@XZ
 
 void __tls_set_g_object_broadphase_allocator(void *allocator)
 {
     object_runtime_globals_set((s_object_globals *)allocator);
 }
 
-// @address 0x320b80 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$1?object_broadphase_post_copy_fixup@@YAXPAX@Z$1?__tls_set_g_object_broadphase_allocator@@YAX0@Z@@UAAXPAX@Z
+// @address 0x3369a8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$1?object_broadphase_post_copy_fixup@@YAXPAX@Z$1?__tls_set_g_object_broadphase_allocator@@YAX0@Z@@UAAXPAX@Z
 
 template<>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &object_broadphase_post_copy_fixup,
@@ -294,7 +294,7 @@ void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &objec
     restricted_region_free_member(3, member_index);
 }
 
-// @address 0x332d70 ?__tls_set_g_object_broadphase@@YAXPAUs_object_broadphase@@@Z
+// @address 0x348be0 ?__tls_set_g_object_broadphase@@YAXPAUs_object_broadphase@@@Z
 void __tls_set_g_object_broadphase(s_object_broadphase *broadphase)
 {
     g_object_broadphase = broadphase;
@@ -302,7 +302,7 @@ void __tls_set_g_object_broadphase(s_object_broadphase *broadphase)
         object_broadphase_post_copy_fixup(object_broadphase_get());
 }
 
-// @address 0x332d90 ?object_broadphase_post_copy_fixup@@YAXPAX@Z
+// @address 0x348c00 ?object_broadphase_post_copy_fixup@@YAXPAX@Z
 void object_broadphase_post_copy_fixup(void *allocation)
 {
     s_object_broadphase *broadphase = static_cast<s_object_broadphase *>(allocation);
@@ -329,18 +329,18 @@ void object_broadphase_post_copy_fixup(void *allocation)
     }
 }
 
-// @address 0x5bec98 ?object_broaphase_save_to_game_state@@YAXJ@Z
+// @address 0x233de8 ?object_broaphase_save_to_game_state@@YAXJ@Z
 void object_broaphase_save_to_game_state(long)
 {
 }
 
-// @address 0x332f98 ?object_broaphase_load_from_game_state@@YAXJ@Z
+// @address 0x348e08 ?object_broaphase_load_from_game_state@@YAXJ@Z
 void object_broaphase_load_from_game_state(long)
 {
     *(void **)object_broadphase_get()->get_sweep() = g_object_broadphase_vtable_globals.sweep_vtable_pointer;
 }
 
-// @address 0x332fb8 ?object_broadphase_add_object@@YAXJPBUs_object_broadphase_handle_data@@@Z
+// @address 0x348e28 ?object_broadphase_add_object@@YAXJPBUs_object_broadphase_handle_data@@@Z
 void object_broadphase_add_object(long object_index, const s_object_broadphase_handle_data *data)
 {
     if (object_broadphase_get()->objects_in_broadphase)
@@ -359,7 +359,7 @@ void object_broadphase_add_object(long object_index, const s_object_broadphase_h
     }
 }
 
-// @address 0x3330c0 ?object_broadphase_remove_object@@YAXJ@Z
+// @address 0x348f30 ?object_broadphase_remove_object@@YAXJ@Z
 void object_broadphase_remove_object(long object_index)
 {
     if (object_broadphase_get()->objects_in_broadphase)
@@ -383,7 +383,7 @@ static __forceinline void object_broadphase_prepare_thread()
         TlsSetValue(phys_monitor_stream::m_instance.m_slot, g_havok_monitor_globals.monitor_stream);
     }
 }
-// match: 0x9ec98: components are stored z, x, y, then w.
+// match: 0xaea78: components are stored z, x, y, then w.
 static __forceinline void object_broadphase_point_to_havok(phys_vec4 *v, const real_point3d *p)
 {
     phys_simd_vec_union u;
@@ -394,7 +394,7 @@ static __forceinline void object_broadphase_point_to_havok(phys_vec4 *v, const r
     v->m_simd_quad = u.q;
 }
 
-// @address 0x9ec98 ?object_broadphase_ray_cast@@YA_N_KKPBTreal_point3d@@PBTreal_vector3d@@JJJPAUcollision_result@@@Z
+// @address 0xaea78 ?object_broadphase_ray_cast@@YA_N_KKPBTreal_point3d@@PBTreal_vector3d@@JJJPAUcollision_result@@@Z
 bool object_broadphase_ray_cast(unsigned __int64 filter, unsigned long collision_model_flags, union real_point3d const *point,
     union real_vector3d const *vector, long first_ignore_object_index, long second_ignore_object_index, long ignore_index,
     struct collision_result *result)
@@ -427,7 +427,7 @@ bool object_broadphase_ray_cast(unsigned __int64 filter, unsigned long collision
     return success;
 }
 
-// @address 0x9ee90 ?add_broadphase_handle@c_object_broadphase_ray_cast_callback@@MAAMPBVphys_broadphase_handle@@H@Z
+// @address 0xaec70 ?add_broadphase_handle@c_object_broadphase_ray_cast_callback@@MAAMPBVphys_broadphase_handle@@H@Z
 float c_object_broadphase_ray_cast_callback::add_broadphase_handle(const phys_broadphase_handle *broad_phase_handle, int cast_index)
 {
     const c_object_broadphase_handle *handle = static_cast<const c_object_broadphase_handle *>(broad_phase_handle);
@@ -450,7 +450,7 @@ float c_object_broadphase_ray_cast_callback::add_broadphase_handle(const phys_br
     return m_fraction;
 }
 
-// @address 0x3331b0 ?object_calculate_broadphase_aabb@@YAXJPAVphys_aabb@@@Z
+// @address 0x349078 ?object_calculate_broadphase_aabb@@YAXJPAVphys_aabb@@@Z
 void object_calculate_broadphase_aabb(long object_index, phys_aabb *aabb)
 {
     object_datum *object = object_broadphase_aabb_datum(object_index);
@@ -461,7 +461,7 @@ void object_calculate_broadphase_aabb(long object_index, phys_aabb *aabb)
 }
 
 
-// @address 0x333248 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$1?object_broadphase_post_copy_fixup@@YAXPAX@Z$1?__tls_set_g_object_broadphase_allocator@@YAX0@Z@@QAAPAXPBD0IJ@Z
+// @address 0x349110 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$1?object_broadphase_post_copy_fixup@@YAXPAX@Z$1?__tls_set_g_object_broadphase_allocator@@YAX0@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &object_broadphase_post_copy_fixup,
     &__tls_set_g_object_broadphase_allocator>::reserve_memory(
@@ -473,7 +473,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &obje
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x3332d8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$1?object_broadphase_post_copy_fixup@@YAXPAX@Z$1?__tls_set_g_object_broadphase_allocator@@YAX0@Z@@UAAPAXIPBD@Z
+// @address 0x3491a0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$1?object_broadphase_post_copy_fixup@@YAXPAX@Z$1?__tls_set_g_object_broadphase_allocator@@YAX0@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &object_broadphase_post_copy_fixup,
     &__tls_set_g_object_broadphase_allocator>::allocate(
@@ -482,7 +482,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &obje
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x332ec0 object_broadphase_add_all_objects
+// @address 0x348d30 object_broadphase_add_all_objects
 extern "C" void object_broadphase_add_all_objects(void)
 {
     c_object_iterator<object_datum> iterator;
@@ -507,7 +507,7 @@ extern "C" void object_broadphase_add_all_objects(void)
     }
 }
 
-// @address 0x3328b8 ?object_broadphase_initialize@@YAXXZ
+// @address 0x348728 ?object_broadphase_initialize@@YAXXZ
 void object_broadphase_initialize()
 {
     s_object_broadphase *broadphase = static_cast<s_object_broadphase *>(g_object_broadphase_allocator.reserve_memory(
@@ -518,17 +518,17 @@ void object_broadphase_initialize()
     broadphase->initialized = false;
 }
 
-// @address 0x5bec98 ?object_broadphase_dispose@@YAXXZ
+// @address 0x233de8 ?object_broadphase_dispose@@YAXXZ
 void object_broadphase_dispose()
 {
 }
 
-// @address 0x5bec98 ?object_broadphase_initialize_for_new_map@@YAXXZ
+// @address 0x233de8 ?object_broadphase_initialize_for_new_map@@YAXXZ
 void object_broadphase_initialize_for_new_map()
 {
 }
 
-// @address 0x5bec98 ?object_broadphase_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?object_broadphase_dispose_from_old_map@@YAXXZ
 void object_broadphase_dispose_from_old_map()
 {
 }
@@ -545,7 +545,7 @@ static __forceinline c_object_broadphase_handle &object_broadphase_handle_get(c_
     return handles[index];
 }
 
-// @address 0x332940 ?object_broadphase_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x3487b0 ?object_broadphase_initialize_for_new_structure_bsp@@YAXK@Z
 void object_broadphase_initialize_for_new_structure_bsp(unsigned long activating_structure_bsp_mask)
 {
     s_object_broadphase *broadphase = object_broadphase_get();
@@ -609,5 +609,5 @@ void object_broadphase_initialize_for_new_structure_bsp(unsigned long activating
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &object_broadphase_post_copy_fixup, &__tls_set_g_object_broadphase_allocator>
     g_object_broadphase_allocator;
 
-// @address 0x11df6c0 g_object_broadphase
+// @address 0x1201ec0 g_object_broadphase
 __declspec(thread) s_object_broadphase *g_object_broadphase;

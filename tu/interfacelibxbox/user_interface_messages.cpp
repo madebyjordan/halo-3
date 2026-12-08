@@ -4,10 +4,10 @@
 #include <xtl.h>
 #include "game/game_time_types.h"
 #include "networking/logic/network_session_interface.h"
-// @address 0x70d344 XNotifyGetNext
-// @address 0x4e49c ??_7c_load_alert_screen_message@@6B@
-// @address 0x4c4bb8 ??_Gc_load_alert_screen_message@@UAAPAXI@Z
-// @address 0x4c4bb8 ??_Ec_load_alert_screen_message@@UAAPAXI@Z
+// @address 0x723514 XNotifyGetNext
+// @address 0x4ec80 ??_7c_load_alert_screen_message@@6B@
+// @address 0x4bff10 ??_Gc_load_alert_screen_message@@UAAPAXI@Z
+// @address 0x4bff10 ??_Ec_load_alert_screen_message@@UAAPAXI@Z
 #include "networking/session/session_network_message_types.h"
 #include "memory/tls_globals.h"
 #include <stddef.h>
@@ -71,11 +71,11 @@ static __forceinline c_message_globals *message_globals_get()
     return &g_message_globals;
 }
 
-// @address 0x89778 ?user_interface_messaging_get_next_message@@YA_NJW4e_controller_index@@W4e_window_index@@PAPBVc_message@@@Z
+// @address 0x99778 ?user_interface_messaging_get_next_message@@YA_NJW4e_controller_index@@W4e_window_index@@PAPBVc_message@@@Z
 bool user_interface_messaging_get_next_message(long screen_name, e_controller_index controller, e_window_index window, const c_message **message_reference)
 {
     // Callers always ask for any controller.
-    // match: 0x89778: value range assumption guides branch lowering
+    // match: 0x99778: value range assumption guides branch lowering
     __assume(controller == k_any_controller);
     bool result = false;
     if (game_in_progress())
@@ -89,7 +89,7 @@ bool user_interface_messaging_get_next_message(long screen_name, e_controller_in
 inline void c_message_globals::get_next_message(long screen_name, e_controller_index controller, e_window_index window, const c_message **message_reference)
 {
     // The global queue is always read for any controller.
-    // match: 0x89828: known any-controller folds the cmpwi-255 re-check and the r31 spill frame
+    // match: 0x99828: known any-controller folds the cmpwi-255 re-check and the r31 spill frame
     __assume(controller == k_any_controller);
     const c_message *previous_message = *message_reference;
     const c_message *result = 0;
@@ -159,13 +159,13 @@ __forceinline void c_message_globals::dequeue(const c_message *message)
         }
     }
 }
-// @address 0x482c40 ?user_interface_messaging_pop@@YAXPBVc_message@@@Z
+// @address 0x499f18 ?user_interface_messaging_pop@@YAXPBVc_message@@@Z
 void user_interface_messaging_pop(const c_message *message)
 {
     if (game_in_progress()) message_globals_get()->dequeue(message);
 }
 
-// @address 0x483130 ??0c_controller_input_message@@QAA@JW4e_controller_index@@W4e_window_index@@W4e_event_type@@W4e_controller_component@@J@Z
+// @address 0x49a408 ??0c_controller_input_message@@QAA@JW4e_controller_index@@W4e_window_index@@W4e_event_type@@W4e_controller_component@@J@Z
 c_controller_input_message::c_controller_input_message(long screen_name, e_controller_index controller, e_window_index window,
     e_event_type event_type, e_controller_component component, long event_value)
     : c_message(_ui_controller_input, screen_name, controller, window)
@@ -176,7 +176,7 @@ c_controller_input_message::c_controller_input_message(long screen_name, e_contr
     m_handled = false;
 }
 
-// @address 0x4831c0 ??0c_xenon_message@@QAA@W4e_controller_index@@W4e_xenon_message_type@0@J@Z
+// @address 0x49a498 ??0c_xenon_message@@QAA@W4e_controller_index@@W4e_xenon_message_type@0@J@Z
 c_xenon_message::c_xenon_message(e_controller_index controller, e_xenon_message_type xenon_message_type, long event_value)
     : c_message(_ui_xenon, -1, _controller_none, _window_none)
 {
@@ -209,18 +209,18 @@ c_load_alert_screen_message::c_load_alert_screen_message(
 {
 }
 
-// @address 0x4832e8 ?apply_initial_state@c_load_alert_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x49a5c0 ?apply_initial_state@c_load_alert_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
 void c_load_alert_screen_message::apply_initial_state(c_gui_screen_widget *screen) const
 {
     c_gui_alert_screen_widget *alert_screen = static_cast<c_gui_alert_screen_widget *>(screen);
     if (alert_screen->running_in_codeless_mode())
         return;
-    // match: 0x4832e8: taking the source address first puts this+60 in r11 before the destination in r3
+    // match: 0x49a5c0: taking the source address first puts this+60 in r11 before the destination in r3
     const c_gui_queued_error *error = &m_error;
     memcpy(&alert_screen->m_error, error, sizeof(alert_screen->m_error));
 }
 
-// @address 0x483310 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
+// @address 0x49a5e8 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
 c_load_dialog_screen_message::c_load_dialog_screen_message(
     e_controller_index controller, e_window_index window, long layered_position, long dialog_name, long dialog_invoker)
     : c_load_screen_message(get_dialog_screen_name(dialog_name),controller,window,layered_position)
@@ -243,7 +243,7 @@ void c_load_dialog_screen_message::apply_initial_state(c_gui_screen_widget *scre
 }
 
 
-// @address 0x483428 ??0c_load_in_progress_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJ@Z
+// @address 0x49a700 ??0c_load_in_progress_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJ@Z
 c_load_in_progress_screen_message::c_load_in_progress_screen_message(e_controller_index controller, e_window_index window, long title, long message)
     : c_load_screen_message(0x100b3, controller, window, 0x1000c)
 {
@@ -254,17 +254,17 @@ c_load_in_progress_screen_message::c_load_in_progress_screen_message(e_controlle
     m_applies_even_to_codeless_screens = true;
 }
 
-// @address 0x4834a0 ??0c_load_in_progress_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@JJJJ@Z
+// @address 0x49a778 ??0c_load_in_progress_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@JJJJ@Z
 c_load_in_progress_screen_message::c_load_in_progress_screen_message(long screen_name, e_controller_index controller, e_window_index window,
     long title, long message, long respond_to_controller_events, long show_progress)
     : c_load_screen_message(screen_name, controller,
-        // match: 0x4834a0: value range assumption guides branch lowering
+        // match: 0x49a778: value range assumption guides branch lowering
         (__assume(window == _console_window), window), 0x1000c)
 {
     // The screen always shows on the console window, ignoring input, with the progress shown.
-    // match: 0x4834a0: value range assumption guides branch lowering
+    // match: 0x49a778: value range assumption guides branch lowering
     __assume(respond_to_controller_events == 0);
-    // match: 0x4834a0: value range assumption guides branch lowering
+    // match: 0x49a778: value range assumption guides branch lowering
     __assume(show_progress == 1);
     m_title = title;
     m_message = message;
@@ -273,7 +273,7 @@ c_load_in_progress_screen_message::c_load_in_progress_screen_message(long screen
     m_applies_even_to_codeless_screens = true;
 }
 
-// @address 0x483510 ?apply_initial_state@c_load_in_progress_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x49a7e8 ?apply_initial_state@c_load_in_progress_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
 void c_load_in_progress_screen_message::apply_initial_state(c_gui_screen_widget *screen) const
 {
     c_gui_screen_in_progress *in_progress_screen = static_cast<c_gui_screen_in_progress *>(screen);
@@ -284,7 +284,7 @@ void c_load_in_progress_screen_message::apply_initial_state(c_gui_screen_widget 
 }
 
 // Unexpected notifications only log in debug builds ("ui: XNotifyGetNext() unexpected ...").
-// match: 0x482ce8: the call in the default case keeps the switch lowering of the listed notifications
+// match: 0x499fc0: the call in the default case keeps the switch lowering of the listed notifications
 static __forceinline void user_interface_messages_ignore_notification(long) {}
 static __forceinline c_xenon_message *user_interface_messages_make_xenon(long type, long value)
 {
@@ -315,7 +315,7 @@ extern "C" void invite_lobby_update(void);
 // repeat timing read, once per UI update (port/probe/extra/guide_menu.cpp), after the game's own menus' input.
 extern "C" void guide_menu_update(void);
 
-// @address 0x482ce8 ?update_xenon_messages@@YAXXZ
+// @address 0x499fc0 ?update_xenon_messages@@YAXXZ
 void update_xenon_messages()
 {
     invite_lobby_update();
@@ -443,5 +443,5 @@ void update_xenon_messages()
     }
 }
 
-// @address 0x1142a68 ?g_message_globals@@3Vc_message_globals@@A
+// @address 0x119f828 ?g_message_globals@@3Vc_message_globals@@A
 c_message_globals g_message_globals;

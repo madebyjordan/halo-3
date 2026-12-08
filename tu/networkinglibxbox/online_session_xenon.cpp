@@ -7,12 +7,12 @@
 #include "cseries/async_xoverlapped.h"
 #include "networking/online/online_session_xenon.h"
 #include "networking/session/network_managed_session.h"
-// @address 0x4449d8 ?calculate_slot_counts@@YAXPAUs_online_session@@JJPAJ1@Z
-// @address 0x444c10 ?calculate_slot_counts@@YAKPAUs_online_session@@0PAJ1@Z
-// @address 0x20e6a0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
-// @address 0x4007a8 ?managed_session_players_remove_complete@@YAXJ_NK@Z
-// @address 0x445038 ?build_xsession_flags_from_online_session_flags@@YAKV?$c_flags_no_init@W4e_online_session_flags@@G$08@@@Z
-// @address 0x8a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
+// @address 0x45b7b8 ?calculate_slot_counts@@YAXPAUs_online_session@@JJPAJ1@Z
+// @address 0x45b9f0 ?calculate_slot_counts@@YAKPAUs_online_session@@0PAJ1@Z
+// @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
+// @address 0x4194d8 ?managed_session_players_remove_complete@@YAXJ_NK@Z
+// @address 0x45be18 ?build_xsession_flags_from_online_session_flags@@YAKV?$c_flags_no_init@W4e_online_session_flags@@G$08@@@Z
+// @address 0x9a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
 #include "networking/online/online_managed_session_types.h"
 #include "interface/controller_types.h"
 #include "interface/controller_inline.h"
@@ -77,7 +77,7 @@ void calculate_slot_counts(s_online_session *session, long private_slots, long p
     *public_slot_count = new_public_slot_count;
 }
 
-// @address 0x6be060 XSessionGetDetails
+// @address 0x6d4320 XSessionGetDetails
 
 unsigned long calculate_slot_counts(s_online_session *session, s_online_session *current_session,
     long *private_slot_count, long *public_slot_count)

@@ -65,10 +65,10 @@ typedef char gui_roster_voice_settings_offset[(sizeof(void *) != 4 || ((offsetof
 
 typedef char gui_roster_speaker_size[(sizeof(void *) != 4 || ((sizeof(s_voice_player_speaker_state) == 8) )) ? 1 : -1];
 
-// @address 0x42d298 ?is_busy@c_gui_data@@UAA_NXZ
-// @address 0x1c1258 ?add_element@c_gui_data@@UAAJXZ
-// @address 0x4e9020 ?get_current_item_count_internal@c_gui_roster_data@@MAAJXZ
-// @address 0x4e8f78 ??0c_gui_roster_data@@IAA@W4e_controller_index@@@Z
+// @address 0x1c3400 ?is_busy@c_gui_data@@UAA_NXZ
+// @address 0x1d10f0 ?add_element@c_gui_data@@UAAJXZ
+// @address 0x502ca0 ?get_current_item_count_internal@c_gui_roster_data@@MAAJXZ
+// @address 0x502bf8 ??0c_gui_roster_data@@IAA@W4e_controller_index@@@Z
 c_gui_roster_data::c_gui_roster_data(e_controller_index controller_index) :
     m_wanted_player_slot_count(0),
     m_party_player_slot_count(0),
@@ -79,15 +79,15 @@ c_gui_roster_data::c_gui_roster_data(e_controller_index controller_index) :
     memset(m_players, 0, sizeof(m_players));
 }
 
-// @address 0x56468 ??_7c_gui_squad_roster_data@@6B@
-// @address 0x4c0ee0 ??_Gc_gui_squad_roster_data@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_gui_squad_roster_data@@UAAPAXI@Z
+// @address 0x57350 ??_7c_gui_squad_roster_data@@6B@
+// @address 0x5040a8 ??_Gc_gui_squad_roster_data@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_gui_squad_roster_data@@UAAPAXI@Z
 c_gui_squad_roster_data::c_gui_squad_roster_data(e_controller_index controller_index) :
     c_gui_roster_data(controller_index)
 {
 }
 
-// @address 0x4e9028 ?add_player_internal@c_gui_roster_data@@IAAPAUs_player_row@1@W4e_player_row_type@1@JPBUs_player_identifier@@PBUs_player_configuration@@W4e_controller_index@@W4e_voice_talking_state@1@J_N@Z
+// @address 0x502ca8 ?add_player_internal@c_gui_roster_data@@IAAPAUs_player_row@1@W4e_player_row_type@1@JPBUs_player_identifier@@PBUs_player_configuration@@W4e_controller_index@@W4e_voice_talking_state@1@J_N@Z
 c_gui_roster_data::s_player_row *c_gui_roster_data::add_player_internal(
     e_player_row_type row_type, long player_index, const s_player_identifier *identifier,
     const s_player_configuration *configuration, e_controller_index controller,
@@ -123,7 +123,7 @@ c_gui_roster_data::s_player_row *c_gui_roster_data::add_player_internal(
     return result;
 }
 
-// @address 0x4e9160 ?get_column_names@c_gui_roster_data@@UAAXQAJPAJ@Z
+// @address 0x502de8 ?get_column_names@c_gui_roster_data@@UAAXQAJPAJ@Z
 void c_gui_roster_data::get_column_names(long *const column_names, long *column_count) {
     *column_count = 0;
     column_names[*column_count] = _roster_data_column_type;
@@ -160,7 +160,7 @@ void c_gui_roster_data::get_column_names(long *const column_names, long *column_
     ++*column_count;
 }
 
-// @address 0x4e9328 ?get_player_identifier@c_gui_roster_data@@UAA_NJPAUs_player_identifier@@@Z
+// @address 0x502fc8 ?get_player_identifier@c_gui_roster_data@@UAA_NJPAUs_player_identifier@@@Z
 bool c_gui_roster_data::get_player_identifier(long element_handle, s_player_identifier *identifier) {
     bool result = false;
     if (element_handle >= 0 && element_handle < m_player_count) {
@@ -173,7 +173,7 @@ bool c_gui_roster_data::get_player_identifier(long element_handle, s_player_iden
     return result;
 }
 
-// @address 0x4e9388 ?get_player_configuration@c_gui_roster_data@@UAA_NJPAUs_player_configuration@@@Z
+// @address 0x503028 ?get_player_configuration@c_gui_roster_data@@UAA_NJPAUs_player_configuration@@@Z
 bool c_gui_roster_data::get_player_configuration(long element_handle, s_player_configuration *configuration) {
     bool result = false;
     if (element_handle >= 0 && element_handle < m_player_count) {
@@ -186,7 +186,7 @@ bool c_gui_roster_data::get_player_configuration(long element_handle, s_player_c
     return result;
 }
 
-// @address 0x4e93f0 ?get_player_appearance@c_gui_roster_data@@UAA_NJPAUs_player_appearance@@@Z
+// @address 0x503090 ?get_player_appearance@c_gui_roster_data@@UAA_NJPAUs_player_appearance@@@Z
 bool c_gui_roster_data::get_player_appearance(long element_handle, s_player_appearance *appearance) {
     s_player_configuration configuration;
     if (get_player_configuration(element_handle, &configuration)) {
@@ -204,7 +204,7 @@ static __forceinline long gui_roster_data_get_player_rank_image_index(unsigned l
     return image_index;
 }
 
-// @address 0x4e9488 ?get_integer_value@c_gui_roster_data@@UAA_NJJPAJ@Z
+// @address 0x503128 ?get_integer_value@c_gui_roster_data@@UAA_NJJPAJ@Z
 bool c_gui_roster_data::get_integer_value(long element_handle, long value_name, long *value) {
     bool result = false;
     if (element_handle >= 0 && element_handle < m_player_count) {
@@ -279,7 +279,7 @@ static __forceinline bool gui_roster_data_global_string_get(long string_id, c_st
     return result;
 }
 
-// @address 0x4e96d0 ?get_text_value@c_gui_roster_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x503380 ?get_text_value@c_gui_roster_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_roster_data::get_text_value(long element_handle, long value_name, c_static_wchar_string<1024> *value)
 {
     bool result = false;
@@ -350,7 +350,7 @@ static __forceinline void gui_roster_data_add_slot(c_gui_roster_data *roster, in
     }
 }
 
-// @address 0x4e9a48 ?update_matchmaking_slots@c_gui_roster_data@@IAAXXZ
+// @address 0x5036f8 ?update_matchmaking_slots@c_gui_roster_data@@IAAXXZ
 void c_gui_roster_data::update_matchmaking_slots(void)
 {
     s_life_cycle_matchmaking_progress progress;
@@ -390,7 +390,7 @@ void c_gui_roster_data::update_matchmaking_slots(void)
 }
 
 extern "C" {
-// @address 0x4e9c18 gui_roster_data_merge_duplicate_rows
+// @address 0x5038d0 gui_roster_data_merge_duplicate_rows
 void gui_roster_data_merge_duplicate_rows(c_gui_roster_data *roster)
 {
     c_gui_roster_data::s_player_row *leader;
@@ -428,7 +428,7 @@ void gui_roster_data_merge_duplicate_rows(c_gui_roster_data *roster)
 }
 }
 
-// @address 0x4ea078 gui_roster_data_update_row_session_data
+// @address 0x503d48 gui_roster_data_update_row_session_data
 extern "C" void gui_roster_data_update_row_session_data(c_gui_roster_data::s_player_row *row)
 {
     int squad_leader_index;
@@ -482,7 +482,7 @@ extern "C" void gui_roster_data_update_row_session_data(c_gui_roster_data::s_pla
 
 extern "C" {
 
-// @address 0x4ea2f0 gui_roster_data_add_joinable_controllers
+// @address 0x503fc0 gui_roster_data_add_joinable_controllers
 void gui_roster_data_add_joinable_controllers(c_gui_roster_data *roster)
 {
     if (!user_interface_interactive_session_is_squad())
@@ -548,7 +548,7 @@ static __forceinline bool gui_roster_data_compare_long_descending(long a, long b
 }
 
 extern "C" {
-// @address 0x4ea3d0 gui_roster_data_compare_squad_rows
+// @address 0x504100 gui_roster_data_compare_squad_rows
 long gui_roster_data_compare_squad_rows(const c_gui_roster_data::s_player_row *a, const c_gui_roster_data::s_player_row *b)
 {
     long result = 0;
@@ -600,7 +600,7 @@ long gui_roster_data_compare_squad_rows(const c_gui_roster_data::s_player_row *a
 }
 
 extern "C" {
-// @address 0x4ea578 gui_roster_data_compare_group_rows
+// @address 0x5042a8 gui_roster_data_compare_group_rows
 long gui_roster_data_compare_group_rows(const c_gui_roster_data::s_player_row *a, const c_gui_roster_data::s_player_row *b)
 {
     long result = 0;
@@ -657,7 +657,7 @@ static __forceinline bool gui_roster_data_voice_player_away_in_private_chat(long
     }
     return away;
 }
-// @address 0x4e9898 ?get_voice_for_player@c_gui_roster_data@@SA?AW4e_voice_talking_state@1@W4e_controller_index@@J@Z
+// @address 0x503548 ?get_voice_for_player@c_gui_roster_data@@SA?AW4e_voice_talking_state@1@W4e_controller_index@@J@Z
 c_gui_roster_data::e_voice_talking_state c_gui_roster_data::get_voice_for_player(e_controller_index controller_index, long player_index)
 {
     e_voice_talking_state voice = _voice_not_talking;
@@ -700,7 +700,7 @@ static __forceinline bool gui_roster_data_rows_match(const c_gui_roster_data::s_
     return match;
 }
 
-// @address 0x4ea1d8 gui_roster_data_compute_team_maxima
+// @address 0x503ea8 gui_roster_data_compute_team_maxima
 extern "C" void gui_roster_data_compute_team_maxima(c_gui_roster_data *roster)
 {
     for (long index = 0; index < roster->m_player_count; ++index) {
@@ -751,7 +751,7 @@ static __forceinline bool gui_roster_data_interactive_session_is_squad_2(void)
     return result;
 }
 
-// @address 0x4e9ce8 ?update@c_gui_squad_roster_data@@UAAXXZ
+// @address 0x5039a0 ?update@c_gui_squad_roster_data@@UAAXXZ
 void c_gui_squad_roster_data::update()
 {
     s_life_cycle_matchmaking_progress progress;
@@ -766,7 +766,7 @@ void c_gui_squad_roster_data::update()
     pause = pause || (!user_interface_interactive_session_is_squad() && !user_interface_interactive_session_is_group());
     long progress_state = progress.type;
     pause = pause || (network_life_cycle_in_matchmaking() && progress_state == 0);
-    // match: 0x4e9ce8: const reference binding preserves temporary lifetime
+    // match: 0x5039a0: const reference binding preserves temporary lifetime
     const unsigned long &pause_value = (unsigned char)pause;
     if (pause_value != 0)
         return;

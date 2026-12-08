@@ -1,15 +1,15 @@
 // hkinternal/hkConvexPenetrationUtil.obj: from the records 0x6a92e0 0x6a92e8 0x6a92f0 0x6a9328 0x6a9390 0x6a93f0 0x6a94e0 0x6a9620 0x6a97b8 0x6a98a0 0x6a9a30 0x6a9b70 0x6a9da8 0x6a9e70 0x6aa358 0x6aa590 0x6aa678 0x6aab10 0x6aaba0
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x6a92e0 ?simplex_code_begin@phys_convex_penetration_util@@SAXXZ
-// @address 0x6a92e8 ?simplex_code_end@phys_convex_penetration_util@@SAXXZ
-// @address 0x6a9328 ?add_point_to_simplex@phys_convex_penetration_util@@QAAXABUVertex@phys_winged_edge@@@Z
-// @address 0x6a9620 ?convert_result_to_feature@phys_convex_penetration_util@@QAAXAAVphys_winged_edge@@PAUgeometry_triangle@2@AAUphys_simplex_out@@@Z
-// @address 0x6a9a30 ?expand_simplex_1_to_2@phys_convex_penetration_util@@IAAXXZ
-// @address 0x6a9da8 ?expand_simplex_3_to_4@phys_convex_penetration_util@@IAA?AW4phys_result@@ABVphys_vec4@@@Z
-// @address 0x6aa590 ?phys_compute_penetration_depth@@YA?AW4phys_simplex_status@@PBVphys_convex_shape@@0ABVphys_transform@@MPAVphys_hull_vertex@@2PAVphys_vec4@@PAHAAUphys_simplex_out@@@Z
-// @address 0x6aab10 ?init@phys_winged_edge@@QAAXPBVphys_hull_vertex@@0PBVphys_vec4@@@Z
-// @address 0x6aaba0 ?find_tri_on_nearest_plane@phys_winged_edge@@QAAPAUgeometry_triangle@1@XZ
+// @address 0x6bf600 ?simplex_code_begin@phys_convex_penetration_util@@SAXXZ
+// @address 0x6bf608 ?simplex_code_end@phys_convex_penetration_util@@SAXXZ
+// @address 0x6bf648 ?add_point_to_simplex@phys_convex_penetration_util@@QAAXABUVertex@phys_winged_edge@@@Z
+// @address 0x6bf940 ?convert_result_to_feature@phys_convex_penetration_util@@QAAXAAVphys_winged_edge@@PAUgeometry_triangle@2@AAUphys_simplex_out@@@Z
+// @address 0x6bfd50 ?expand_simplex_1_to_2@phys_convex_penetration_util@@IAAXXZ
+// @address 0x6c00c8 ?expand_simplex_3_to_4@phys_convex_penetration_util@@IAA?AW4phys_result@@ABVphys_vec4@@@Z
+// @address 0x6c08b0 ?phys_compute_penetration_depth@@YA?AW4phys_simplex_status@@PBVphys_convex_shape@@0ABVphys_transform@@MPAVphys_hull_vertex@@2PAVphys_vec4@@PAHAAUphys_simplex_out@@@Z
+// @address 0x6c0e30 ?init@phys_winged_edge@@QAAXPBVphys_hull_vertex@@0PBVphys_vec4@@@Z
+// @address 0x6c0ec0 ?find_tri_on_nearest_plane@phys_winged_edge@@QAAPAUgeometry_triangle@1@XZ
 #include "phys/phys_base_types.h"
 #include "phys/phys_convex_dist_sampling.h"
 #include "phys/phys_math.h"
@@ -102,14 +102,14 @@ void phys_convex_penetration_util::simplex_code_end()
 }
 
 // Generate a repeatable unit-interval sample from the seed.
-// @address 0x6a92f0 ?rand_unit@@YAMH@Z
+// @address 0x6bf610 ?rand_unit@@YAMH@Z
 float rand_unit(int seed)
 {
     int value = (0x3039 - seed * 0x3e39b193) & 0x7fffffff;
     return (float)value * 4.656613e-10f;
 }
 
-// @address 0x6a9390 ?random_vec@phys_convex_penetration_util@@SAXHMMAAVphys_vec4@@@Z
+// @address 0x6bf6b0 ?random_vec@phys_convex_penetration_util@@SAXHMMAAVphys_vec4@@@Z
 void phys_convex_penetration_util::random_vec(int seed, float min, float max, phys_vec4 &vector)
 {
     float range = max - min;
@@ -121,7 +121,7 @@ void phys_convex_penetration_util::random_vec(int seed, float min, float max, ph
     vector(2) = (t2 + min) * range;
 }
 
-// @address 0x6a93f0 ?get_simplex_point@phys_convex_penetration_util@@QAAXABVphys_vec4@@AAUVertex@phys_winged_edge@@@Z
+// @address 0x6bf710 ?get_simplex_point@phys_convex_penetration_util@@QAAXABVphys_vec4@@AAUVertex@phys_winged_edge@@@Z
 void phys_convex_penetration_util::get_simplex_point(const phys_vec4 &direction, phys_winged_edge::Vertex &vertex)
 {
     m_shape_a->get_support_vertex_impl(direction, vertex.m_vertex_a);
@@ -151,7 +151,7 @@ void phys_convex_penetration_util::get_simplex_point(const phys_vec4 &direction,
     vertex.m_edge_vertex.set_sub4(vertex.m_vertex_a, point);
 }
 
-// @address 0x6a97b8 ?find_best_projection@phys_convex_penetration_util@@QAAXABVphys_vec4@@0AAUVertex@phys_winged_edge@@AAM@Z
+// @address 0x6bfad8 ?find_best_projection@phys_convex_penetration_util@@QAAXABVphys_vec4@@0AAUVertex@phys_winged_edge@@AAM@Z
 void phys_convex_penetration_util::find_best_projection(const phys_vec4 &direction, const phys_vec4 &simplex_a,
     phys_winged_edge::Vertex &vertex, float &distance)
 {
@@ -235,7 +235,7 @@ phys_simplex_status phys_compute_penetration_depth(const phys_convex_shape *pene
     return result;
 }
 
-// @address 0x6a98a0 ?expand_simplex_0_to_1@phys_convex_penetration_util@@IAA?AVphys_bool@@AAUphys_simplex_out@@@Z
+// @address 0x6bfbc0 ?expand_simplex_0_to_1@phys_convex_penetration_util@@IAA?AVphys_bool@@AAUphys_simplex_out@@@Z
 phys_bool phys_convex_penetration_util::expand_simplex_0_to_1(phys_simplex_out &output)
 {
     float offset_dist_sq = m_body_transform.get_translation().length_sq_3d();
@@ -255,7 +255,7 @@ phys_bool phys_convex_penetration_util::expand_simplex_0_to_1(phys_simplex_out &
     return phys_bool(false);
 }
 
-// @address 0x6a94e0 ?try_expand_polytope@phys_convex_penetration_util@@QAA?AW4phys_result@@AAVphys_winged_edge@@PAUgeometry_triangle@3@PAUVertex@3@AAW4phys_simplex_status@@@Z
+// @address 0x6bf800 ?try_expand_polytope@phys_convex_penetration_util@@QAA?AW4phys_result@@AAVphys_winged_edge@@PAUgeometry_triangle@3@PAUVertex@3@AAW4phys_simplex_status@@@Z
 phys_result phys_convex_penetration_util::try_expand_polytope(phys_winged_edge &edge, phys_winged_edge::geometry_triangle *triangle,
     phys_winged_edge::Vertex *vertex, phys_simplex_status &status)
 {
@@ -292,7 +292,7 @@ phys_result phys_convex_penetration_util::try_expand_polytope(phys_winged_edge &
     return PHYS_SUCCESS;
 }
 
-// @address 0x6a9620?convertResultToFeature@hkConvexPenetrationUtil@@QAAXAAVhkWingedEdge@@PAUTriangle@2@AAUhkGskOut@@@Z
+// @address 0x6bf940?convertResultToFeature@hkConvexPenetrationUtil@@QAAXAAVhkWingedEdge@@PAUTriangle@2@AAUhkGskOut@@@Z
 void phys_convex_penetration_util::convert_result_to_feature(phys_winged_edge &edge, phys_winged_edge::geometry_triangle *triangle, phys_simplex_out &output)
 {
     phys_padded<float> bary_weights[3];
@@ -327,7 +327,7 @@ void phys_convex_penetration_util::convert_result_to_feature(phys_winged_edge &e
     output.m_normal_in_a.set_neg4(triangle->m_hull_plane);
 }
 
-// @address 0x6a9b70 ?expand_simplex_2_to_3@phys_convex_penetration_util@@IAAXXZ
+// @address 0x6bfe90 ?expand_simplex_2_to_3@phys_convex_penetration_util@@IAAXXZ
 void phys_convex_penetration_util::expand_simplex_2_to_3()
 {
     phys_vec4 edge;
@@ -350,7 +350,7 @@ void phys_convex_penetration_util::expand_simplex_2_to_3()
         add_point_to_simplex(capsule_vertex_b);
 }
 
-// @address 0x6a9e70 ?build_tetrahedron@phys_convex_penetration_util@@QAA?AW4phys_result@@AAUphys_simplex_out@@AAW4phys_simplex_status@@@Z
+// @address 0x6c0190 ?build_tetrahedron@phys_convex_penetration_util@@QAA?AW4phys_result@@AAUphys_simplex_out@@AAW4phys_simplex_status@@@Z
 phys_result phys_convex_penetration_util::build_tetrahedron(phys_simplex_out &output, phys_simplex_status &status)
 {
     int last_case = -1;
@@ -488,7 +488,7 @@ phys_result phys_convex_penetration_util::build_tetrahedron(phys_simplex_out &ou
     return PHYS_SUCCESS;
 }
 
-// @address 0x6aa678 ?phys_compute_multi_penetration_depth@@YA?AW4phys_result@@ABVphys_transform@@PBVphys_convex_shape@@PAPBV3@H0PAPAVphys_contact_point@@@Z
+// @address 0x6c0998 ?phys_compute_multi_penetration_depth@@YA?AW4phys_result@@ABVphys_transform@@PBVphys_convex_shape@@PAPBV3@H0PAPAVphys_contact_point@@@Z
 phys_result phys_compute_multi_penetration_depth(const phys_transform &xform_a, const phys_convex_shape *penetration_shape_a,
     const phys_convex_shape **shape_b_list,
     int shape_b_count, const phys_transform &a_from_b, phys_contact_point **capsule_points_out)
@@ -575,7 +575,7 @@ phys_result phys_compute_multi_penetration_depth(const phys_transform &xform_a, 
     return PHYS_SUCCESS;
 }
 
-// @address 0x6aa358 ?compute_penetration_depth@phys_convex_penetration_util@@QAA?AW4phys_simplex_status@@AAUphys_simplex_out@@@Z
+// @address 0x6c0678 ?compute_penetration_depth@phys_convex_penetration_util@@QAA?AW4phys_simplex_status@@AAUphys_simplex_out@@@Z
 phys_simplex_status phys_convex_penetration_util::compute_penetration_depth(phys_simplex_out &output)
 {
     while (true)

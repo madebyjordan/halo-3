@@ -1,6 +1,6 @@
 // graphicslibxbox/rasterizer_globals.obj: from the records 0x4489e0 0x448b28 0x448d70 0x70c8e8
 // @flags /TP /O2 /Oc
-// @address 0x80608 GetTickCount
+// @address 0x90608 GetTickCount
 
 #include <xtl.h>
 #include <ppcintrinsics.h>
@@ -10,7 +10,7 @@
 #include "multithreading/synchronization.h"
 #include "multithreading/synchronization_types.h"
 
-// @address 0x5a9a58 D3DDevice_SetVerticalBlankCallback
+// @address 0x5bfbf8 D3DDevice_SetVerticalBlankCallback
 
 #include "rasterizer/rasterizer_timing_types.h"
 
@@ -25,16 +25,16 @@ typedef char rasterizer_timing_globals_size[(sizeof(void *) != 4 || (sizeof(s_ra
 #include "rasterizer/rasterizer_render_globals_types.h"
 #include "rasterizer/rasterizer.h"
 
-// @address 0x73a240 ?global_z_near@@3MA
+// @address 0x75a240 ?global_z_near@@3MA
 float global_z_near = 0.0078125f;
 
-// @address 0x73a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
+// @address 0x75a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
 s_rasterizer_render_globals c_rasterizer::render_globals = { 1152, 640, 0, 0, 512 };
 
-// @address 0x10ea1a0 ?g_rasterizer_timing_globals@@3Us_rasterizer_timing_globals@@A
+// @address 0x1146b40 ?g_rasterizer_timing_globals@@3Us_rasterizer_timing_globals@@A
 s_rasterizer_timing_globals g_rasterizer_timing_globals;
 
-// @address 0x4489e0 ?rasterizer_globals_initialize@@YAXXZ
+// @address 0x45f5b8 ?rasterizer_globals_initialize@@YAXXZ
 void rasterizer_globals_initialize(void)
 {
     memset(&rasterizer_globals, 0, sizeof(rasterizer_globals));
@@ -70,7 +70,7 @@ void rasterizer_globals_initialize(void)
     D3DDevice_SetVerticalBlankCallback(c_rasterizer::get_device(), (D3DVBLANKCALLBACK)rasterizer_vblank_callback);
 }
 
-// @address 0x448b28 ?rasterizer_globals_vblank_callback@@YAXK@Z
+// @address 0x45f700 ?rasterizer_globals_vblank_callback@@YAXK@Z
 void rasterizer_globals_vblank_callback(unsigned long swap_index)
 {
     long previous_swap_index = rasterizer_globals.swap_index.set(swap_index);
@@ -119,7 +119,7 @@ void rasterizer_globals_vblank_callback(unsigned long swap_index)
 #ifdef HALO3_64BIT
 { __int64 * s = (__int64 *)record; __int64 *__restrict d = (__int64 *)free_record; for (long n = (long)(sizeof(*record) / sizeof(__int64)); n > 0; n--) { *d++ = *s++; } }
 #else
-// match: 0x448b28: pointer __restrict qualifier prevents alias reload
+// match: 0x45f700: pointer __restrict qualifier prevents alias reload
 { __int64 * s = (__int64 *)record; __int64 *__restrict d = (__int64 *)free_record; for (long n = 12; n > 0; n--) { *d++ = *s++; } }
 #endif
             __lwsync();
@@ -136,7 +136,7 @@ void rasterizer_globals_vblank_callback(unsigned long swap_index)
     }
 }
 
-// @address 0x448d70 ?rasterizer_get_average_frame_delta@@YAMXZ
+// @address 0x45f948 ?rasterizer_get_average_frame_delta@@YAMXZ
 float rasterizer_get_average_frame_delta(void)
 {
     float total = 0.0f;

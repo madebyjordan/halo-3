@@ -1,6 +1,6 @@
 // blamlibxbox/recorded_animation_initialize.obj: from the records 0x3010c0
 // @flags /TP /O2 /Oc
-// @address 0x3010c0 ?recorded_animation_initialize_unit_control@@YAXPAUunit_control_data@@PAPBDE@Z
+// @address 0x316f68 ?recorded_animation_initialize_unit_control@@YAXPAUunit_control_data@@PAPBDE@Z
 #include <string.h>
 #include "cutscene/recorded_animation_initialize.h"
 // The per-version unit-control field lists: each entry is a {type, size, offset}
@@ -23,7 +23,7 @@ static const field_definition k_recorded_animation_unit_control_fields_v2[] = { 
 static const field_definition k_recorded_animation_unit_control_fields_v3[] = { { 0, 2, 12 }, { 0, -1, -1 } };
 #endif
 extern "C" {
-// @address 0x73e4f0 k_recorded_animation_unit_control_fields
+// @address 0x75e508 k_recorded_animation_unit_control_fields
 const field_definition *k_recorded_animation_unit_control_fields[4] = {
 #if defined(_XBOX) && !defined(__clang__)
  (const field_definition *)0x8273e418,

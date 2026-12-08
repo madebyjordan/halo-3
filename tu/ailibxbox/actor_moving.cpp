@@ -121,14 +121,14 @@
 
 // @compiler xdk6021
 // @flags /TP /O2 /Oc
-// @address 0x73d02c g_actor_berserk_duration_limit
-// @address 0x518520 ?actor_path_step_get_vector@@YA_NJFPATreal_vector3d@@@Z
-// @address 0x11eac8 ?clear@c_destination_orders@@QAAXXZ
+// @address 0x75d044 g_actor_berserk_duration_limit
+// @address 0x532360 ?actor_path_step_get_vector@@YA_NJFPATreal_vector3d@@@Z
+// @address 0x12e998 ?clear@c_destination_orders@@QAAXXZ
 
 struct s_task;
 
 
-// match: 0xb7dd0: retain the orders subobject pointer across path_step_finish/path_finish.
+// match: 0xc7bb8: retain the orders subobject pointer across path_step_finish/path_finish.
 struct actor_advance_path_state
 {
     c_destination_orders orders;
@@ -153,12 +153,12 @@ union path_refresh_scratch
     real_point3d point;
 };
 
-// @address 0x7c37a4 g_actor_moving_destination_direction_threshold
+// @address 0x7e4204 g_actor_moving_destination_direction_threshold
 float g_actor_moving_destination_direction_threshold = 0.70710677f;
 
-// match: 0xb8308: the crouch test re-reads the actor datum through this copy; datum_get<actor_datum> there swaps the
+// match: 0xc80f0: the crouch test re-reads the actor datum through this copy; datum_get<actor_datum> there swaps the
 // x/y load order of the position delta (actor+0x358 / +0x7f8) later in actor_move_update.
-// match: 0xbb720: datum_get<actor_datum> for the obstacle actor swaps r10/r11 around the clrlwi/mulli 2700 index math.
+// match: 0xcb510: datum_get<actor_datum> for the obstacle actor swaps r10/r11 around the clrlwi/mulli 2700 index math.
 static __forceinline actor_datum *actor_moving_deceleration_movement_actor_get(long index)
 {
     return &((actor_datum *)actor_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(index)];
@@ -197,7 +197,7 @@ bool c_destination_orders::ground_destination()
         result = true;
         break;
     default:
-        // match: 0xc7868: drops the cmplwi/bgt range check on type ahead of the jump table
+        // match: 0xd7688: drops the cmplwi/bgt range check on type ahead of the jump table
         __assume(0);
         break;
     }
@@ -205,7 +205,7 @@ bool c_destination_orders::ground_destination()
 }
 
 extern "C" {
-// @address 0x239e0 k_behavior_posture_info
+// @address 0x23a38 k_behavior_posture_info
 }
 static __forceinline long type_entry_find(long type)
 {
@@ -216,7 +216,7 @@ static __forceinline long type_entry_find(long type)
   }
   return result;
 }
-// @address 0xb3838 actor_get_posture
+// @address 0xc3620 actor_get_posture
 extern "C" long actor_get_posture(unsigned short object_index)
 {
   long result = 0;
@@ -234,7 +234,7 @@ __forceinline float actor_moving_plane_distance(const real_plane3d *plane, const
     return plane->normal.i * point->x + plane->normal.j * point->y + plane->normal.k * point->z - plane->d;
 }
 
-// @address 0x11e1f8 actor_get_destination
+// @address 0x12e0c8 actor_get_destination
 extern "C" void actor_get_destination(unsigned short player_index, real_point3d *result)
 {
     actor_datum *player = datum_get<actor_datum>(actor_data, player_index);
@@ -262,7 +262,7 @@ static __forceinline void actor_moving_direction_clear(c_ai_direction *direction
     actor_moving_point_set(&direction->m_point, global_forward3d);
 }
 
-// match: 0x11eac8: action clear reads global_zero_vector3d and stores the direction's
+// match: 0x12e998: action clear reads global_zero_vector3d and stores the direction's
 // location -1/-1; c_ai_action::clear() / c_ai_direction::clear() in ai/ai_actions.h do neither.
 static __forceinline void actor_moving_action_clear(c_ai_action *action)
 {
@@ -280,7 +280,7 @@ static __forceinline void actor_moving_firing_flag_set(unsigned short *flags, in
     *flags = *flags | mask;
 }
 
-// @address 0x11ea28 ?to_firing_position@c_destination_orders@@QAA_NUfiring_position_ref@@@Z
+// @address 0x12e8f8 ?to_firing_position@c_destination_orders@@QAA_NUfiring_position_ref@@@Z
 bool c_destination_orders::to_firing_position(firing_position_ref position_reference)
 {
     firing_position_definition *position_definition;
@@ -306,7 +306,7 @@ bool c_destination_orders::to_firing_position(firing_position_ref position_refer
     return result;
 }
 
-// @address 0x11eac8 ?clear@c_destination_orders@@QAAXXZ
+// @address 0x12e998 ?clear@c_destination_orders@@QAAXXZ
 void c_destination_orders::clear()
 {
     type = 0;
@@ -365,7 +365,7 @@ static __forceinline real_vector3d *actor_move_set_vector3d(real_vector3d *v, fl
             &forward_out_, (out_left), (out_up)); \
     } while (0)
 
-// @address 0xbbbd0 ?actor_move_calculate_free@@YAXJ_NPBTreal_vector3d@@1PAT1@@Z
+// @address 0xcb9c0 ?actor_move_calculate_free@@YAXJ_NPBTreal_vector3d@@1PAT1@@Z
 void actor_move_calculate_free(long actor_index, bool three_d, union real_vector3d const *movement_direction,
     union real_vector3d const *facing_direction, union real_vector3d *result)
 {
@@ -398,7 +398,7 @@ static __forceinline prop_state *prop_state_get_inline(const prop_ref_datum *pro
     return result;
 }
 
-// @address 0xbbf40 ?to_prop@c_destination_orders@@QAA_NJ@Z
+// @address 0xcbd30 ?to_prop@c_destination_orders@@QAA_NJ@Z
 bool c_destination_orders::to_prop(long prop_ref_index)
 {
     prop_ref_datum *prop_ref = datum_get<prop_ref_datum>(prop_ref_data, prop_ref_index);
@@ -410,14 +410,14 @@ bool c_destination_orders::to_prop(long prop_ref_index)
     return true;
 }
 
-// @address 0xc1570 ?actor_move_animation_busy@@YA_NJ@Z
+// @address 0xd1398 ?actor_move_animation_busy@@YA_NJ@Z
 bool actor_move_animation_busy(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
     return actor->unit_index != -1 && motor_animation_busy(actor->unit_index);
 }
 
-// @address 0x515190 ?to_point@c_destination_orders@@QAA_NPAVc_ai_point3d@@PAVc_sector_ref@@@Z
+// @address 0x52efd0 ?to_point@c_destination_orders@@QAA_NPAVc_ai_point3d@@PAVc_sector_ref@@@Z
 bool c_destination_orders::to_point(c_ai_point3d *point, c_sector_ref *sector)
 {
     bool result = false;
@@ -431,7 +431,7 @@ bool c_destination_orders::to_point(c_ai_point3d *point, c_sector_ref *sector)
     return result;
 }
 
-// @address 0x515218 ?to_air_point@c_destination_orders@@QAA_NPAVc_ai_point3d@@@Z
+// @address 0x52f058 ?to_air_point@c_destination_orders@@QAA_NPAVc_ai_point3d@@@Z
 bool c_destination_orders::to_air_point(c_ai_point3d *point)
 {
     clear();
@@ -441,7 +441,7 @@ bool c_destination_orders::to_air_point(c_ai_point3d *point)
     return true;
 }
 
-// @address 0x515638 ?path_step_finish@@YAXJF@Z
+// @address 0x52f478 ?path_step_finish@@YAXJF@Z
 void path_step_finish(long actor_index, short step_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -461,8 +461,8 @@ void path_step_finish(long actor_index, short step_index)
     }
 }
 
-// @address 0x515ae8 actor_persistent_override_get_movement
-// match: 0x515ae8: keeps the actor flag and short field reads after the movement stores; without it their registers swap and the short test loses its extsh
+// @address 0x52f928 actor_persistent_override_get_movement
+// match: 0x52f928: keeps the actor flag and short field reads after the movement stores; without it their registers swap and the short test loses its extsh
 extern "C" bool actor_persistent_override_get_movement(long index, real_vector3d *__restrict movement)
 {
     actor_datum *a = datum_get<actor_datum>(actor_data, index);
@@ -519,8 +519,8 @@ static __forceinline float actor_moving_reserve_actor_distance3d(const real_poin
     return sqrtf(dy * dy + (dz * dz + dx * dx));
 }
 
-// @address 0xccbf8 actor_moving_compute_reserved_hints
-// match: 0xccbf8: without it the linked body grows by 4 bytes (872 to 876)
+// @address 0xdca18 actor_moving_compute_reserved_hints
+// match: 0xdca18: without it the linked body grows by 4 bytes (872 to 876)
 extern "C" void actor_moving_compute_reserved_hints(long actor_index, actor_moving_reserved_hints *__restrict reserved)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -605,7 +605,7 @@ static __forceinline void actor_moving_path_destination_set(
 }
 
 
-// @address 0x516ac0 ?actor_impulse_submit@@YA_NJJEPBTreal_vector3d@@@Z
+// @address 0x530900 ?actor_impulse_submit@@YA_NJJEPBTreal_vector3d@@@Z
 bool actor_impulse_submit(long actor_index, long impulse_type, unsigned char impulse_flags, union real_vector3d const * impulse_position)
 {
     bool result = false;
@@ -644,7 +644,7 @@ bool actor_impulse_submit(long actor_index, long impulse_type, unsigned char imp
     return result;
 }
 
-// @address 0x517238 ?actor_test_movement_type@@YA_NJJ@Z
+// @address 0x531078 ?actor_test_movement_type@@YA_NJJ@Z
 bool actor_test_movement_type(long tested_actor, long tested_movement)
 {
     int unit_index;
@@ -669,7 +669,7 @@ bool actor_test_movement_type(long tested_actor, long tested_movement)
     return result;
 }
 
-// @address 0x518400 actor_path_distance_remaining
+// @address 0x532240 actor_path_distance_remaining
 extern "C" float actor_path_distance_remaining(long actor_index, short path_index)
 {
     float distance = 0.0f;
@@ -692,7 +692,7 @@ extern "C" float actor_path_distance_remaining(long actor_index, short path_inde
     return distance;
 }
 
-// @address 0x518520 ?actor_path_step_get_vector@@YA_NJFPATreal_vector3d@@@Z
+// @address 0x532360 ?actor_path_step_get_vector@@YA_NJFPATreal_vector3d@@@Z
 static __forceinline bool actor_moving_step_vector_path_executing(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -727,7 +727,7 @@ bool actor_path_step_get_vector(long actor_index, short step_index, real_vector3
 }
 
 struct path_state;
-// @address 0xd10f0 actor_moving_compute_path_object_distance
+// @address 0xe0f18 actor_moving_compute_path_object_distance
 extern "C" float actor_moving_compute_path_object_distance(path_state *table, const c_ai_point3d *start, c_sector_ref key, long object_index)
 {
     short current = path_node_from_hash_table((path_state *)table, key);
@@ -765,9 +765,9 @@ extern "C" float actor_moving_compute_path_object_distance(path_state *table, co
 }
 
 
-// match: 0x504ee8: retain the opaque firing-position call summary; naming this call changes actor_handle_change_internal.
+// match: 0x51ed28: retain the opaque firing-position call summary; naming this call changes actor_handle_change_internal.
 
-// @address 0xc4f50 ?actor_move_to_firing_position_update_status@@YA_NJUfiring_position_ref@@_N@Z
+// @address 0xd4d70 ?actor_move_to_firing_position_update_status@@YA_NJUfiring_position_ref@@_N@Z
 bool actor_move_to_firing_position_update_status(long player_index, struct firing_position_ref handle, bool flag)
 {
     actor_datum *player = datum_get<actor_datum>(actor_data, player_index);
@@ -794,7 +794,7 @@ bool actor_move_to_firing_position_update_status(long player_index, struct firin
 
 
 
-// @address 0x518118 actor_moving_try_and_get_path_direction
+// @address 0x531f58 actor_moving_try_and_get_path_direction
 extern "C" bool actor_moving_try_and_get_path_direction(long actor_index, float *distance_squared, real_vector3d *direction)
 {
     bool tr3;
@@ -873,7 +873,7 @@ extern "C" bool actor_moving_try_and_get_path_direction(long actor_index, float 
     return tr3;
 }
 
-// @address 0xd0fb8 actor_moving_update_nearest_object_distance
+// @address 0xe0de0 actor_moving_update_nearest_object_distance
 extern "C" void actor_moving_update_nearest_object_distance(long actor_index, path_state *table)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -914,7 +914,7 @@ extern "C" void actor_moving_update_nearest_object_distance(long actor_index, pa
     }
 }
 
-// @address 0x530cf0 actor_moving_vehicle_test_destination
+// @address 0x54aac8 actor_moving_vehicle_test_destination
 extern "C" bool actor_moving_vehicle_test_destination(long i,long fp,firing_position *f,c_cover_state_data *o,void *path,bool use_path,long owner)
 {
  actor_datum *a=datum_get<actor_datum>(actor_data, i);
@@ -954,7 +954,7 @@ extern "C" bool actor_moving_vehicle_test_destination(long i,long fp,firing_posi
 
 
 
-// @address 0x5157b0 ?path_step_update@@YAXJ@Z
+// @address 0x52f5f0 ?path_step_update@@YAXJ@Z
 void path_step_update(long index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, index);
@@ -971,7 +971,7 @@ void path_step_update(long index)
     ai_vector_from_points3d(&center, &path->points[path->point_index].point, &actor->throttle);
 }
 
-// @address 0x518650 actor_moving_is_reserved_hint_less
+// @address 0x532490 actor_moving_is_reserved_hint_less
 extern "C" bool actor_moving_is_reserved_hint_less(long a, long b, const void *context)
 {
     signed char *pa = (signed char *)&a;
@@ -993,14 +993,14 @@ static __forceinline float ai_hint_get_jump_velocity(short index, float velocity
         velocity = ((s_ai_globals_definition *)globals->ai_globals.address)->jump_velocities[index];
     return velocity;
 }
-// @address 0x5172f8 ?actor_get_max_jump_speed@@YAMJPA_N@Z
+// @address 0x531138 ?actor_get_max_jump_speed@@YAMJPA_N@Z
 float actor_get_max_jump_speed(long actor_index, bool *out_limited)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
     object_datum *unit = object_get(actor->unit_index);
     character_movement_properties *movement = character_definition_movement_properties_get(actor->character_index);
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x5172f8: the float loads through the constant-pool base register the function already holds
+    // match: 0x531138: the float loads through the constant-pool base register the function already holds
     float max_speed = k_real_constant_pool_zero[4058];
 #else
     float max_speed = 1.5f;
@@ -1018,7 +1018,7 @@ float actor_get_max_jump_speed(long actor_index, bool *out_limited)
     return max_speed;
 }
 
-// @address 0x517438 ?actor_test_jump@@YA_NJPATreal_point3d@@0@Z
+// @address 0x531278 ?actor_test_jump@@YA_NJPATreal_point3d@@0@Z
 bool actor_test_jump(long actor_index, union real_point3d *point, union real_point3d *point2)
 {
     bool limited;
@@ -1038,7 +1038,7 @@ static __forceinline bool sector_references_differ(const c_sector_ref *a, const 
         || a->sector_index != b->sector_index;
 }
 
-// @address 0x11ed38 ?equals@c_destination_orders@@QAA_NJPAV1@@Z
+// @address 0x12ec08 ?equals@c_destination_orders@@QAA_NJPAV1@@Z
 bool c_destination_orders::equals(long actor_index, c_destination_orders *other)
 {
     bool result = true;
@@ -1127,7 +1127,7 @@ bool c_destination_orders::equals(long actor_index, c_destination_orders *other)
             break;
         }
     default:
-        // match: 0x11ed38: drops the cmplwi/bgt range check on the jump table index
+        // match: 0x12ec08: drops the cmplwi/bgt range check on the jump table index
         __assume(0);
         break;
     }
@@ -1137,7 +1137,7 @@ bool c_destination_orders::equals(long actor_index, c_destination_orders *other)
 // Callees from other accepted units (see KIT.md)
 
 
-// @address 0x516228 actor_moving_can_move_along_vector
+// @address 0x530068 actor_moving_can_move_along_vector
 extern "C" bool actor_moving_can_move_along_vector(
     long actor_index, const real_vector3d *vector, float distance, float minimum_distance, bool *blocked, float *fraction)
 {
@@ -1153,7 +1153,7 @@ extern "C" bool actor_moving_can_move_along_vector(
     can_move = false;
     if (fraction != NULL) {
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x516228: the float loads through the constant-pool base register the function already holds
+        // match: 0x530068: the float loads through the constant-pool base register the function already holds
         *fraction = k_real_constant_pool_zero[-200];
 #else
         *fraction = 1.0f;
@@ -1223,10 +1223,10 @@ static __forceinline void actor_moving_path_input_set_air_point(c_ai_point3d *po
     point->point = *position;
 }
 
-// @address 0xccf60 ?to_raw@c_destination_orders@@QAA_NJPAVc_path_destination@@PAW4e_pathfinding_mode@@@Z
+// @address 0xdcd80 ?to_raw@c_destination_orders@@QAA_NJPAVc_path_destination@@PAW4e_pathfinding_mode@@@Z
 bool c_destination_orders::to_raw(long actor_index, c_path_destination *destination, e_pathfinding_mode *mode)
 {
-    // match: 0xccf60: datum_get<actor_datum> here swaps the operands of the datum address add from r11,r9 to r9,r11.
+    // match: 0xdcd80: datum_get<actor_datum> here swaps the operands of the datum address add from r11,r9 to r9,r11.
     actor_datum *actor = &((actor_datum *)actor_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(actor_index)];
     bool result = true;
     long path_mode = actor->use_object != 0;
@@ -1300,7 +1300,7 @@ bool c_destination_orders::to_raw(long actor_index, c_path_destination *destinat
         break;
     }
     default:
-        // match: 0xccf60: drops the default edge; without it the r10/r11 assignment of the datum loads (lwz 44h) after the switch swaps
+        // match: 0xdcd80: drops the default edge; without it the r10/r11 assignment of the datum loads (lwz 44h) after the switch swaps
         __assume(0);
         break;
     }
@@ -1323,8 +1323,8 @@ bool c_destination_orders::to_raw(long actor_index, c_path_destination *destinat
     return result;
 }
 
-// @address 0xcd3d8 ?actor_path_input_new@@YAXJPAUpath_input@@@Z
-// match: 0xcd3d8: keeps input in r30 and the actor array base in r29; without it both move up a register (r31/r28)
+// @address 0xdd1f8 ?actor_path_input_new@@YAXJPAUpath_input@@@Z
+// match: 0xdd1f8: keeps input in r30 and the actor array base in r29; without it both move up a register (r31/r28)
 void actor_path_input_new(long actor_index, path_input *__restrict input)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1367,7 +1367,7 @@ void actor_path_input_new(long actor_index, path_input *__restrict input)
 
 
 
-// @address 0x515870 ?actor_test_destination_internal@@YA_NJM@Z
+// @address 0x52f6b0 ?actor_test_destination_internal@@YA_NJM@Z
 bool actor_test_destination_internal(long actor_index, float tolerance)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1407,7 +1407,7 @@ bool actor_test_destination_internal(long actor_index, float tolerance)
 }
 
 
-// @address 0xb8a00 actor_moving_update_vehicle_throttle
+// @address 0xc87e8 actor_moving_update_vehicle_throttle
 extern "C" void actor_moving_update_vehicle_throttle(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1467,9 +1467,9 @@ extern "C" void actor_moving_update_vehicle_throttle(long actor_index)
     }
 }
 
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float actor_moving_rays_zero = 0.0f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float actor_moving_rays_epsilon = 0.0001f;
 static __forceinline float actor_moving_rays_get_zero() { return actor_moving_rays_zero; }
 
@@ -1478,9 +1478,9 @@ static __forceinline float actor_moving_rays_dot_x(const real_vector2d *a, const
 static __forceinline float actor_moving_rays_magnitude_xy(float x, float y) { return sqrtf(x * x + y * y); }
 
 
-// @address 0x5189b8 ?rays_nearest_distance@@YAMPATreal_point2d@@PATreal_vector2d@@01PA_NPAM3@Z
+// @address 0x5327f8 ?rays_nearest_distance@@YAMPATreal_point2d@@PATreal_vector2d@@01PA_NPAM3@Z
 float rays_nearest_distance(real_point2d *point, real_vector2d *vector, real_point2d *point2, real_vector2d *vector2,
-    // match: 0x5189b8: keeps the fr31 save and the order of the opening lfs loads; without it the entry loads reorder and fr31 goes unused
+    // match: 0x5327f8: keeps the fr31 save and the order of the opening lfs loads; without it the entry loads reorder and fr31 goes unused
     bool *__restrict forward, float *__restrict distance, float *__restrict distance2)
 {
     float result = 3.402823466e+38f;
@@ -1527,7 +1527,7 @@ float rays_nearest_distance(real_point2d *point, real_vector2d *vector, real_poi
 }
 
 
-// @address 0xc7aa0 ?actor_special_movement_new@@YA_NJPAUspecial_movement@@@Z
+// @address 0xd78c0 ?actor_special_movement_new@@YA_NJPAUspecial_movement@@@Z
 bool actor_special_movement_new(long actor_index, special_movement *special)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1610,7 +1610,7 @@ static __forceinline void actor_move_halt_orders_construct(c_destination_orders 
 }
 
 
-// @address 0x515f70 ?actor_move_halt@@YA_NJ@Z
+// @address 0x52fdb0 ?actor_move_halt@@YA_NJ@Z
 bool actor_move_halt(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1639,7 +1639,7 @@ bool actor_move_halt(long actor_index)
 }
 
 
-// @address 0x5174e0 ?actor_moving_jump@@YA_NJPATreal_point3d@@_N@Z
+// @address 0x531320 ?actor_moving_jump@@YA_NJPATreal_point3d@@_N@Z
 bool actor_moving_jump(long actor_index, real_point3d *position, bool force)
 {
     c_ai_point3d point;
@@ -1650,7 +1650,7 @@ bool actor_moving_jump(long actor_index, real_point3d *position, bool force)
 }
 
 
-// @address 0x5182d8 ?path_finish@@YAXJ_N@Z
+// @address 0x532118 ?path_finish@@YAXJ_N@Z
 void path_finish(long actor_index, bool execute_action)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1677,7 +1677,7 @@ void path_finish(long actor_index, bool execute_action)
     }
 }
 
-// @address 0x515a18 ?actor_test_destination@@YA_NJ@Z
+// @address 0x52f858 ?actor_test_destination@@YA_NJ@Z
 bool actor_test_destination(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1707,7 +1707,7 @@ static __forceinline bool actor_advance_path_executing(long actor_index)
 }
 
 
-// @address 0xb7c88 ?actor_destination_update@@YAXJ@Z
+// @address 0xc7a70 ?actor_destination_update@@YAXJ@Z
 void actor_destination_update(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1728,7 +1728,7 @@ void actor_destination_update(long actor_index)
     }
 }
 
-// @address 0xb7dd0 ?actor_advance_path@@YA_NJ@Z
+// @address 0xc7bb8 ?actor_advance_path@@YA_NJ@Z
 bool actor_advance_path(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1779,7 +1779,7 @@ static __forceinline void actor_moving_action_setup_posture(c_ai_action *action,
     action->posture_name = posture;
 }
 
-// @address 0x515560 ?land@c_destination_orders@@QAA_NJ@Z
+// @address 0x52f3a0 ?land@c_destination_orders@@QAA_NJ@Z
 bool c_destination_orders::land(long actor_index)
 {
     bool result = false;
@@ -1808,7 +1808,7 @@ static __forceinline void action_interrupt_inline(long object_index, e_action ac
     if (task)
         motor_system_interrupted(object_index, task, true);
 }
-// @address 0x515bd0 ?actor_movement_update_posing@@YAXJ@Z
+// @address 0x52fa10 ?actor_movement_update_posing@@YAXJ@Z
 void actor_movement_update_posing(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1883,7 +1883,7 @@ static __forceinline prop_ref_datum *moving_prop_ref_iterator_next(moving_prop_r
     return result;
 }
 
-// @address 0xb8c70 actor_moving_update_player_visibility
+// @address 0xc8a58 actor_moving_update_player_visibility
 extern "C" void actor_moving_update_player_visibility(long actor_index)
 {
     long actor_offset = (unsigned short)actor_index * 2700;
@@ -1972,7 +1972,7 @@ extern "C" void actor_moving_update_player_visibility(long actor_index)
 
 struct character_weapon_properties;
 
-// @address 0xb8308 ?actor_move_update@@YAXJ@Z
+// @address 0xc80f0 ?actor_move_update@@YAXJ@Z
 void actor_move_update(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2157,7 +2157,7 @@ static long actor_select_combat_movement_type(long actor_index)
     return movement;
 }
 
-// @address 0xc78e0 ?actor_get_movement_type@@YAJJ@Z
+// @address 0xd7700 ?actor_get_movement_type@@YAJJ@Z
 long actor_get_movement_type(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2210,7 +2210,7 @@ long actor_get_movement_type(long actor_index)
 }
 
 
-// @address 0xca9f8 ?steering_control2d@@YA_NJJPBTreal_vector3d@@MMMMPAMPAT1@@Z
+// @address 0xda818 ?steering_control2d@@YA_NJJPBTreal_vector3d@@MMMMPAMPAT1@@Z
 bool steering_control2d(long actor_index, long vehicle_index, const real_vector3d *desired, float angle, float delta, float scale,
     float current, float *out_angle, real_vector3d *out_direction)
 {
@@ -2273,7 +2273,7 @@ static __forceinline void actor_moving_action_setup_corner(c_ai_action *action, 
     action->corner_flag = b;
 }
 
-// @address 0x515290 ?corner@c_destination_orders@@QAA_NJPBVc_ai_point3d@@PATreal_vector3d@@F_N@Z
+// @address 0x52f0d0 ?corner@c_destination_orders@@QAA_NJPBVc_ai_point3d@@PATreal_vector3d@@F_N@Z
 bool c_destination_orders::corner(long actor_index, const c_ai_point3d *point, real_vector3d *normal, short count, bool flag)
 {
     bool result = false;
@@ -2298,7 +2298,7 @@ bool c_destination_orders::corner(long actor_index, const c_ai_point3d *point, r
     return result;
 }
 
-// @address 0x5153e8 ?posture@c_destination_orders@@QAA_NJPBVc_ai_point3d@@PATreal_vector3d@@J@Z
+// @address 0x52f228 ?posture@c_destination_orders@@QAA_NJPBVc_ai_point3d@@PATreal_vector3d@@J@Z
 bool c_destination_orders::posture(long actor_index, const c_ai_point3d *point, real_vector3d *facing, long posture)
 {
     bool result = false;
@@ -2330,7 +2330,7 @@ bool c_destination_orders::posture(long actor_index, const c_ai_point3d *point, 
 }
 
 
-// @address 0x11eba8 ?actor_move@@YA_NJPAVc_destination_orders@@PAUpath_state@@@Z
+// @address 0x12ea78 ?actor_move@@YA_NJPAVc_destination_orders@@PAUpath_state@@@Z
 bool actor_move(long actor_index, c_destination_orders *orders, path_state *path_state)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2394,7 +2394,7 @@ static __forceinline void actor_moving_deceleration_body_position(long index, re
     }
 }
 static __forceinline const real_point3d *actor_moving_deceleration_get_position(const unit_datum *object) { return &object->object.bounding_center; }
-// @address 0xbb720 ?deceleration_obstacle_attenuation@@YAMJJMMMMPBTreal_vector2d@@PATreal_point3d@@PAMPAW4e_deceleration_obstacle_results@@@Z
+// @address 0xcb510 ?deceleration_obstacle_attenuation@@YAMJJMMMMPBTreal_vector2d@@PATreal_point3d@@PAMPAW4e_deceleration_obstacle_results@@@Z
 float deceleration_obstacle_attenuation(long actor_index, long object_index, float radius, float deceleration_distance,
     float deceleration_velocity, float stop_distance, const real_vector2d *direction, real_point3d *obstacle_position_out,
     float *obstacle_radius_out, e_deceleration_obstacle_results *results)
@@ -2515,7 +2515,7 @@ static __forceinline object_datum *actor_moving_vehicle_object_get(long object_i
     return (object_datum *)((*object_header_get(object_index)).object);
 }
 
-// @address 0xbb3b0 ?actor_moving_vehicle_desired_speed@@YAMJJPBTreal_point2d@@PBTreal_vector2d@@111M_N@Z
+// @address 0xcb1a0 ?actor_moving_vehicle_desired_speed@@YAMJJPBTreal_point2d@@PBTreal_vector2d@@111M_N@Z
 float actor_moving_vehicle_desired_speed(long actor_index, long object_index, const real_point2d *point, const real_vector2d *direction,
     const real_vector2d *facing, const real_vector2d *movement, const real_vector2d *turn, float distance, bool ignore_direction)
 {
@@ -2609,7 +2609,7 @@ float actor_moving_vehicle_desired_speed(long actor_index, long object_index, co
     return desired_speed;
 }
 
-// @address 0x516748 actor_moving_compute_jump_velocity
+// @address 0x530588 actor_moving_compute_jump_velocity
 extern "C" int actor_moving_compute_jump_velocity(long actor_index, long object_index, unsigned char flag, long, real_vector3d *out_vector)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2731,7 +2731,7 @@ static __forceinline void actor_moving_path_state_set_destination(path_state *st
     state->goal = *destination;
 }
 
-// @address 0xcc5b0 ?actor_path_refresh@@YA_NJ_NPAUpath_state@@@Z
+// @address 0xdc3d0 ?actor_path_refresh@@YA_NJ_NPAUpath_state@@@Z
 bool actor_path_refresh(long actor_index, bool changed, path_state *extra)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2963,11 +2963,11 @@ static __forceinline float actor_moving_jump_game_seconds_to_ticks_real(float se
 {
     return seconds * (float)TLS_GAME_TIME_GLOBALS->ticks_per_second;
 }
-// @rdata 0x82022db8
+// @rdata 0x82022e14
 static const float actor_moving_jump_maneuver_padding = 0.4f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float actor_moving_jump_half = 0.5f;
-// @rdata 0x8203385c
+// @rdata 0x82033e58
 static const float actor_moving_jump_ground_offset = 0.2f;
 static __forceinline long actor_moving_jump_game_seconds_to_ticks_round(float seconds)
 {
@@ -2991,12 +2991,12 @@ static __forceinline void actor_moving_jump_set_persistent_movement_override(
     actor->flags = (actor->flags & ~0x8) | 0x20;
 }
 
-// match: 0x517540: datum_get<actor_datum> for the jumping actor swaps the operands of the datum address add.
+// match: 0x531380: datum_get<actor_datum> for the jumping actor swaps the operands of the datum address add.
 static __forceinline actor_datum *actor_moving_jump_actor_get(long actor_index)
 {
     return &((actor_datum *)actor_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(actor_index)];
 }
-// @address 0x517540 ?actor_moving_jump@@YA_NJPAVc_hint_ref@@_NDPAVc_ai_point3d@@Vc_sector_ref@@1@Z
+// @address 0x531380 ?actor_moving_jump@@YA_NJPAVc_hint_ref@@_NDPAVc_ai_point3d@@Vc_sector_ref@@1@Z
 bool actor_moving_jump(long actor_index, c_hint_ref *hint_ref, bool test_levels, char jump_levels, c_ai_point3d *destination,
     c_sector_ref destination_sector, bool unlimited)
 {
@@ -3268,7 +3268,7 @@ static __forceinline object_datum *actor_moving_destination_vehicle_object_get(l
     return (object_datum *)header->object;
 }
 
-// @address 0xb9dd8 actor_moving_has_vehicle_reached_step
+// @address 0xc9bc8 actor_moving_has_vehicle_reached_step
 extern "C" bool actor_moving_has_vehicle_reached_step(long actor_index, long vehicle_index, real_point3d *position, float distance,
     bool flying, bool *last_step_ref, bool *next_step_valid_ref, real_vector3d *next_step_direction_ref)
 {
@@ -3357,7 +3357,7 @@ extern "C" bool actor_moving_has_vehicle_reached_step(long actor_index, long veh
 
 
 
-// @address 0x516360
+// @address 0x5301a0
 bool actor_move_find_evasion_direction(long actor_index, real_vector3d *avoidance_vector, real_vector3d *alignment_vector,
     short *evade_direction_reference, float minimum_distance, bool *blocked_reference)
 {
@@ -3460,7 +3460,7 @@ static __forceinline const real_matrix4x3 *actor_moving_climbing_object_get_node
     return &((const real_matrix4x3 *)((char *)object + object->node_matrices.offset))[node_index];
 }
 
-// @address 0x516c40 ?actor_move_calculate_climbing_movement@@YA?AW4e_movement_result@@JPBTreal_vector3d@@PAT2@1F@Z
+// @address 0x530a80 ?actor_move_calculate_climbing_movement@@YA?AW4e_movement_result@@JPBTreal_vector3d@@PAT2@1F@Z
 e_movement_result actor_move_calculate_climbing_movement(
     long actor_index, const real_vector3d *movement, real_vector3d *desired, real_vector3d *result, short iteration)
 {
@@ -3579,10 +3579,10 @@ e_movement_result actor_move_calculate_climbing_movement(
     return movement_result;
 }
 
-// @rdata 0x8273d02c
+// @rdata 0x8275d044
 static const float k_lean_pivot_ratio = 1.3f;
 
-// @address 0x518688
+// @address 0x5324c8
 float actor_moving_vehicle_round_turn(long actor_index, long vehicle_index, short type, real_point2d *position, real_point2d *step,
     real_vector2d *next_step_direction, obstacles *obstacle_list)
 {
@@ -3600,7 +3600,7 @@ float actor_moving_vehicle_round_turn(long actor_index, long vehicle_index, shor
     perpendicular.j = direction.i;
     bool left = dot_product2d(&perpendicular, next_step_direction) > 0.0f;
     real_point2d center;
-    // match: 0x518688: an early return for an unsupported type merges the restore paths and copies the turn angle into f22.
+    // match: 0x5324c8: an early return for an unsupported type merges the restore paths and copies the turn angle into f22.
     for (;;)
     {
         if (type == 0)

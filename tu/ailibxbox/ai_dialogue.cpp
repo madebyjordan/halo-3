@@ -1,7 +1,7 @@
 // ailibxbox/ai_dialogue.obj: from the records 0xad658 0x50a638 0x51e388 0x51e3b0 0x51e658 0x51e6d0 0x51e728 0x51e7d0 0x51e898 0x51e920 0x51ea28 0x51f3a0 0x51f560 0x51f900 0x520130 0x520248 0x5205d0 0x520748 0x520d98 0x521138 0x5211a0 0x521288 0x521488 0x522430 0x5227a0 0x522940 0x522b20 0x522dc8 0x522f08 0x523068 0x5230c8 0x523218 0x5232b8 0x5232d0 0x5232f0 0x523390
 #include "sound/game_sound_deterministic_permutation.h"
 #include "math/real_constant_pool.h"
-// @address 0x22dc0 k_real_constant_pool_half
+// @address 0x22e1c k_real_constant_pool_half
 #if !defined(_XBOX) || defined(__clang__)
 const float k_real_constant_pool_half[] = { 0.5f };
 #endif
@@ -19,8 +19,8 @@ const float k_real_constant_pool_half[] = { 0.5f };
 #include "items/projectile_definitions.h"
 #include "multithreading/thread_tls.h"
 #include "ai/ai_dialogue_globals.h"
-// @address 0x11df6fc g_ai_dialogue_records
-// @address 0x11df858 g_team_dialogue_state
+// @address 0x1201efc g_ai_dialogue_records
+// @address 0x1202058 g_team_dialogue_state
 #include "ai/character_weapon_properties.h"
 #include "ai/actor_nearby_iterator_types.h"
 #include "creatures/creature_datum.h"
@@ -48,22 +48,22 @@ const float k_real_constant_pool_half[] = { 0.5f };
 #include "ai/clump_datum.h"
 #include "ai/prop_datum.h"
 #include "cseries/cseries.h"
-// @address 0x521288 ai_dialogue_actor_can_vocalize
-// @address 0x51e388 ?__tls_set_g_team_dialogue_state_allocator@@YAXPAX@Z
-// @address 0x5230c8 ?dialogue_choose_option@@YAFPAVc_dialogue_option@@F@Z
-// @address 0xae098 ?ai_get_root_vehicle@@YAJJ@Z
-// @address 0x11fc98 ?unit_set_emotional_state@@YAXJJMM@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x5205d0 ?dialogue_speak@@YA_NPAUai_dialogue_definitions@@JPAVc_dialogue_option@@PAJ@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x5052d0 ?actor_nearby_actors_iterator_next@@YAPAUactor_datum@@PAUactor_nearby_actors_iterator@@@Z
-// @address 0x9ca90 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
-// @address 0x505260 ?actor_nearby_actors_iterator_new@@YAXPAUactor_nearby_actors_iterator@@PBTreal_point3d@@MFF@Z
-// @address 0x354898 ?vehicle_get_ultimate_parent@@YAJJ@Z
-// @address 0x505b80 ?actor_is_leader@@YA_NJJ@Z
-// @address 0x9c9f8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
+// @address 0x53b0f8 ai_dialogue_actor_can_vocalize
+// @address 0x5381f8 ?__tls_set_g_team_dialogue_state_allocator@@YAXPAX@Z
+// @address 0x53cf38 ?dialogue_choose_option@@YAFPAVc_dialogue_option@@F@Z
+// @address 0xbde78 ?ai_get_root_vehicle@@YAJJ@Z
+// @address 0x12fb70 ?unit_set_emotional_state@@YAXJJMM@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x53a440 ?dialogue_speak@@YA_NPAUai_dialogue_definitions@@JPAVc_dialogue_option@@PAJ@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x51f110 ?actor_nearby_actors_iterator_next@@YAPAUactor_datum@@PAUactor_nearby_actors_iterator@@@Z
+// @address 0xac870 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
+// @address 0x51f0a0 ?actor_nearby_actors_iterator_new@@YAXPAUactor_nearby_actors_iterator@@PBTreal_point3d@@MFF@Z
+// @address 0x36a770 ?vehicle_get_ultimate_parent@@YAJJ@Z
+// @address 0x51f9c0 ?actor_is_leader@@YA_NJJ@Z
+// @address 0xac7d8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
 #include <stdlib.h>
 #include <string.h>
 #include "tag_files/tag_types.h"
@@ -115,7 +115,7 @@ const float k_real_constant_pool_half[] = { 0.5f };
 #include "units/unit_definitions.h"
 #include "math/real_math_constants.h"
 #include "ai/ai_math_constants.h"
-// @address 0x2251c k_ai_dialogue_real_constants
+// @tu0-address 0x2251c k_ai_dialogue_real_constants
 #include "ai/ai_information_packet.h"
 #include "ai/team_dialogue_state.h"
 #include "units/unit_dialogue_internals.h"
@@ -142,7 +142,7 @@ __declspec(thread) s_data_array *g_ai_dialogue_records;
 __declspec(thread) team_dialogue_state *g_team_dialogue_state;
 
 extern "C" {
-// @address 0x226cc k_real_seven_tenths_storage
+// @address 0x22728 k_real_seven_tenths_storage
 const float k_real_seven_tenths_storage = 0.7f;
 }
 
@@ -176,7 +176,7 @@ static __forceinline ai_dialogue_definitions *dialogue_globals_get_inline()
     return result;
 }
 }
-// @address 0x51e658 ?ai_dialogue_get_involuntary_vocalization_index@@YAFF@Z
+// @address 0x5384c8 ?ai_dialogue_get_involuntary_vocalization_index@@YAFF@Z
 
 namespace {
 static __forceinline bool ai_dialogue_aggregate_enabled()
@@ -184,12 +184,12 @@ static __forceinline bool ai_dialogue_aggregate_enabled()
     return tls_actor_globals()->dialogue_enabled && tls_actor_globals()->dialogue_suspend_level <= 0;
 }
 }
-// @address 0x51e728 ?ai_dialogue_event_aggregate_options@@YAXPAVc_dialogue_event@@PAVc_dialogue_option@@PAFF@Z
+// @address 0x538598 ?ai_dialogue_event_aggregate_options@@YAXPAVc_dialogue_event@@PAVc_dialogue_option@@PAFF@Z
 
 
-// @address 0x51e7d0 ?ai_dialogue_event@@YAFPAVc_dialogue_option@@F@Z
+// @address 0x538640 ?ai_dialogue_event@@YAFPAVc_dialogue_option@@F@Z
 
-// @address 0x51e898 ?ai_dialogue_event@@YA_NPAVc_dialogue_event@@@Z
+// @address 0x538708 ?ai_dialogue_event@@YA_NPAVc_dialogue_event@@@Z
 
 static __forceinline unit_datum *dialogue_object_get_and_verify_type(long index, unsigned long mask)
 {
@@ -205,10 +205,10 @@ static __forceinline long dialogue_unit_inventory_get_weapon(long index, short s
     return result;
 }
 
-// @address 0x520130 ?ai_dialogue_event_internal@@YA_NPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAVc_dialogue_option@@FPAF@Z
+// @address 0x539fa0 ?ai_dialogue_event_internal@@YA_NPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAVc_dialogue_option@@FPAF@Z
 
 
-// @address 0x50a638 dialogue_compare_player_weighting
+// @address 0x524478 dialogue_compare_player_weighting
 extern "C" bool dialogue_compare_player_weighting(long first_actor_index, long second_actor_index, const void *context)
 {
     actor_datum *first = datum_get<actor_datum>(tls_actor_data(), first_actor_index);
@@ -238,21 +238,21 @@ static __forceinline long ai_dialogue_creature_get_actor(long index)
     }
     return result;
 }
-// @address 0x51e3b0 ??0c_dialogue_event@@QAA@FJJJFPAUai_information_data@@@Z
+// @address 0x538220 ??0c_dialogue_event@@QAA@FJJJFPAUai_information_data@@@Z
 
-// @address 0x521138 ?dialogue_emotion@@YAXJFF@Z
-
-
-// @address 0x5227a0 ?dialogue_find_speaker@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@_N33PAJPAFPAM6@Z
-
-// @address 0x522940 ?dialogue_find_speaker_vehicle@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@_NPAJPAFPAM6@Z
-
-// @address 0x522b20 ?dialogue_find_speaker_joint@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@_NPAJPAFPAM6@Z
+// @address 0x53afa8 ?dialogue_emotion@@YAXJFF@Z
 
 
+// @address 0x53c610 ?dialogue_find_speaker@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@_N33PAJPAFPAM6@Z
+
+// @address 0x53c7b0 ?dialogue_find_speaker_vehicle@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@_NPAJPAFPAM6@Z
+
+// @address 0x53c990 ?dialogue_find_speaker_joint@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@_NPAJPAFPAM6@Z
 
 
-// @address 0x522dc8 ?dialogue_find_speaker_clump@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@PAJPAFPAM5@Z
+
+
+// @address 0x53cc38 ?dialogue_find_speaker_clump@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@PAJPAFPAM5@Z
 long dialogue_find_speaker_clump(ai_dialogue_definitions *definitions, c_dialogue_event *event, vocalization_pattern *pattern,
     long *sound_definition_index, short *chosen_vocalization_index, float *vocalization_factor, float *player_factor)
 {
@@ -306,7 +306,7 @@ long dialogue_find_speaker_clump(ai_dialogue_definitions *definitions, c_dialogu
     return best_unit;
 }
 
-// @address 0x522f08 ?dialogue_task_find_speaker@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@PAJPAFPAM5@Z
+// @address 0x53cd78 ?dialogue_task_find_speaker@@YAJPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@PAJPAFPAM5@Z
 long dialogue_task_find_speaker(ai_dialogue_definitions *definitions, c_dialogue_event *event, vocalization_pattern *pattern,
     long *out_datum, short *out_index, float *out_score, float *out_weight)
 {
@@ -370,7 +370,7 @@ static __forceinline short dialogue_team_get(short team)
     else
         return 0;
 }
-// @address 0x523068 ?team_dialogue_state_get@@YAPAUteam_dialogue_state@@F@Z
+// @address 0x53ced8 ?team_dialogue_state_get@@YAPAUteam_dialogue_state@@F@Z
 
 static __forceinline void *dialogue_restricted_region_get_member_address(long region, long member)
 {
@@ -386,9 +386,9 @@ static __forceinline long dialogue_restricted_region_add_member(long region, con
     set_address(address);
     return member;
 }
-// @address 0x523218 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_team_dialogue_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x53d088 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_team_dialogue_state_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 
-// @address 0x5232b8 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_team_dialogue_state_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x53d128 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_team_dialogue_state_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 
 // 0xad658
 ai_dialogue_definitions *ai_dialogue_globals_get()
@@ -490,7 +490,7 @@ short ai_dialogue_get_involuntary_vocalization_index(short involuntary_index)
 }
 
 // 0x51e6d0
-// @address 0x51e6d0 ai_dialogue_trigger_actor_scream
+// @address 0x538540 ai_dialogue_trigger_actor_scream
 extern "C" bool ai_dialogue_trigger_actor_scream(long actor_index, short type)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -537,7 +537,7 @@ bool ai_dialogue_event(c_dialogue_event *event)
     return result;
 }
 
-// @address 0x51e920 ai_dialogue_event_has_valid_pattern
+// @address 0x538790 ai_dialogue_event_has_valid_pattern
 extern "C" bool ai_dialogue_event_has_valid_pattern(c_dialogue_event *event)
 {
     ai_dialogue_definitions *definitions = dialogue_globals_get_inline();
@@ -556,7 +556,7 @@ extern "C" bool ai_dialogue_event_has_valid_pattern(c_dialogue_event *event)
 }
 
 // 0x51f3a0
-// @address 0x51f3a0 ?pattern_match_ai_type_name@@YA_NJJPAM@Z
+// @address 0x539210 ?pattern_match_ai_type_name@@YA_NJJPAM@Z
 bool pattern_match_ai_type_name(long object_index, long name, float * weight)
 {
     bool matched = false;
@@ -669,7 +669,7 @@ void dialogue_emotion(long actor_index, short emotion, short emotion_type)
     }
 }
 
-// @address 0x5211a0 dialogue_event_can_bypass_squad
+// @address 0x53b010 dialogue_event_can_bypass_squad
 extern "C" unsigned char dialogue_event_can_bypass_squad(short type)
 {
     bool result = false;
@@ -688,9 +688,9 @@ extern "C" unsigned char dialogue_event_can_bypass_squad(short type)
 
 // 0x521288
 extern "C" {
-// @address 0x239e0 k_behavior_posture_info
+// @address 0x23a38 k_behavior_posture_info
 }
-// match: 0x521288: actor_get_posture receives the full actor index without a 16-bit mask.
+// match: 0x53b0f8: actor_get_posture receives the full actor index without a 16-bit mask.
 extern "C" bool ai_dialogue_actor_can_vocalize(long actor_index, c_dialogue_event *event, s_dialogue_vocalization *vocalization)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -761,7 +761,7 @@ long dialogue_find_speaker(ai_dialogue_definitions *definitions, c_dialogue_even
     object_get_origin(event->unit_index, &origin);
     actor_nearby_actors_iterator nearby;
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x5227a0: the float loads through the constant-pool base register the function already holds
+    // match: 0x53c610: the float loads through the constant-pool base register the function already holds
     actor_nearby_actors_iterator_new(&nearby, &origin, k_ai_dialogue_real_constants[424], (short)event->unit->unit.team, (short)!non_enemies);
 #else
     actor_nearby_actors_iterator_new(&nearby, &origin, 15.0f, (short)event->unit->unit.team, (short)!non_enemies);
@@ -973,7 +973,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     __tls_set_g_team_dialogue_state_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x523218: value range assumption guides branch lowering
+    // match: 0x53d088: value range assumption guides branch lowering
     __assume(alignment_bits == 0);
     valid();
     m_member_index = dialogue_restricted_region_add_member(1, name, type, size, alignment_bits,
@@ -991,7 +991,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x5232d0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_team_dialogue_state_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x53d140 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_team_dialogue_state_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_team_dialogue_state_allocator>::deallocate(void *memory)
 {
@@ -1000,7 +1000,7 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
     restricted_region_free_member(1, value);
 }
 
-// @address 0x5232f0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_vocalization_record_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x53d160 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_vocalization_record_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_vocalization_record_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -1012,7 +1012,7 @@ template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)
     return restricted_region_get_base_address(1) + g_restricted_regions[1].get_member_offset(member_index);
 }
 
-// @address 0x523390 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_vocalization_record_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x53d200 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_vocalization_record_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_vocalization_record_allocator>::deallocate(void *memory)
 {
@@ -1022,9 +1022,9 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
 
 // ---------------------------------------------------------------------------
 // 0x51ea28 pattern_match_object_type
-// @address 0x51ea28 ?pattern_match_object_type@@YA_NFJPAM@Z
+// @address 0x538898 ?pattern_match_object_type@@YA_NFJPAM@Z
 // ---------------------------------------------------------------------------
-// @rdata 0x82022510
+// @rdata 0x8202256c
 static const float ai_dialogue_vocalization_fallback_scale = 0.8f;
 
 static __forceinline actor_datum *pattern_actor_get(long actor_index)
@@ -1345,7 +1345,7 @@ static __forceinline short vocalization_get_ultimate_parent(ai_dialogue_definiti
     return (short)ultimate_index;
 }
 
-// @address 0x51f900 ?ai_dialogue_event_evaluate_pattern@@YA_NPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@PAVc_dialogue_option@@FPAF@Z
+// @address 0x539770 ?ai_dialogue_event_evaluate_pattern@@YA_NPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@PAVc_dialogue_option@@FPAF@Z
 bool ai_dialogue_event_evaluate_pattern(ai_dialogue_definitions *definitions, c_dialogue_event *event, vocalization_pattern *pattern,
     c_dialogue_option *options, short maximum_options, short *option_out)
 {
@@ -1565,10 +1565,10 @@ typedef char dialogue_record_layout_2[(offsetof(unit_dialogue_vocalization_recor
     subject) == 0x2c) ? 1 : -1];
 typedef char dialogue_record_layout_3[(offsetof(unit_dialogue_vocalization_record, interrupted) == 0x49) ? 1 : -1];
 typedef char dialogue_record_layout_4[(offsetof(unit_dialogue_vocalization_record, dialogue_variant) == 0x54) ? 1 : -1];
-// @rdata 0x82022f04..0x82022f34
+// @tu0-rdata 0x82022f04..0x82022f34
 static const long g_involuntary_vocalization_names[12] = { 0x0, 0x31c, 0x308, 0x2d, 0x2e, 0x309, 0x30a, 0x30b, 0x30c, 0x30d, 0x30e, 0x30f };
 // @rdata-end
-// @address 0x22f38 ?global_dialogue_priorities@@3QBUs_priority_definition@@B
+// @address 0x22f98 ?global_dialogue_priorities@@3QBUs_priority_definition@@B
 #if !defined(_XBOX) || defined(__clang__)
 const s_priority_definition global_dialogue_priorities[16] = {
     { 0, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, 0 },
@@ -1635,7 +1635,7 @@ static __forceinline void ai_dialogue_actor_look_at(actor_datum *actor, float se
     }
 }
 
-// @address 0x520748 ?ai_dialogue_started@@YAXJPAUunit_speech_item@@@Z
+// @address 0x53a5b8 ?ai_dialogue_started@@YAXJPAUunit_speech_item@@@Z
 void ai_dialogue_started(long unit_index, unit_speech_item *item)
 {
     unit_datum *unit = dialogue_object_get_and_verify_type(unit_index, 0x1003);
@@ -1734,11 +1734,11 @@ void ai_dialogue_started(long unit_index, unit_speech_item *item)
     }
 }
 
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float ai_dialogue_range_maximum = FLT_MAX;
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float ai_dialogue_range_one = 1.0f;
-// @rdata 0x82024440
+// @rdata 0x8202449c
 static const float ai_dialogue_range_nine = 9.0f;
 
 static __forceinline real_vector3d *ai_dialogue_range_vector_from_points(const real_point3d *a, const real_point3d *b, real_vector3d *out)
@@ -1764,7 +1764,7 @@ static __forceinline float ai_dialogue_range_back_dot(const real_vector3d *facin
     float x = delta->i;
     return (facing->j * delta->j + facing->k * delta->k) + facing->i * x;
 }
-// @address 0x51f560 pattern_match_spatial_relation
+// @address 0x5393d0 pattern_match_spatial_relation
 extern "C" bool pattern_match_spatial_relation(long object_index, long other_index, short range_type)
 {
     bool result = false;
@@ -1934,7 +1934,7 @@ static __forceinline bool ai_dialogue_actor_type_is_ally(actor_datum *actor)
 {
     return ((1 << actor->type) & 0x780e00) != 0;
 }
-// @address 0x521488 ?dialogue_unit_can_vocalize@@YAFPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@JPAJPAM@Z
+// @address 0x53b2f8 ?dialogue_unit_can_vocalize@@YAFPAUai_dialogue_definitions@@PAVc_dialogue_event@@PAUvocalization_pattern@@JPAJPAM@Z
 short dialogue_unit_can_vocalize(ai_dialogue_definitions *definitions, c_dialogue_event *event, vocalization_pattern *pattern,
     long unit_index, long *sound_definition_index_reference, float *vocalization_factor_reference)
 {
@@ -2329,7 +2329,7 @@ short dialogue_unit_can_vocalize(ai_dialogue_definitions *definitions, c_dialogu
 }
 
 
-// @address 0x520248 ?dialogue_reply_event@@YA_NJJJPAVc_dialogue_option@@PAJ@Z
+// @address 0x53a0b8 ?dialogue_reply_event@@YA_NJJJPAVc_dialogue_option@@PAJ@Z
 bool dialogue_reply_event(long unit_index, long object_index, long reply_record_index, c_dialogue_option *, long *)
 {
     ai_dialogue_definitions *definitions = dialogue_globals_get_inline();
@@ -2472,7 +2472,7 @@ static __forceinline long ai_dialogue_player_vehicle_index(const actor_datum *ac
     return index;
 }
 
-// @address 0x522430 ?dialogue_player_weighting@@YAMJ@Z
+// @address 0x53c2a0 ?dialogue_player_weighting@@YAMJ@Z
 float dialogue_player_weighting(long unit_index)
 {
     float weight = 0.0f;
@@ -2550,7 +2550,7 @@ float dialogue_player_weighting(long unit_index)
 }
 
 
-// @address 0x520d98 ai_dialogue_notify_vocalization
+// @address 0x53ac08 ai_dialogue_notify_vocalization
 extern "C" void ai_dialogue_notify_vocalization(long unit_index, short vocalization_index, long record_index, char *information)
 {
     ai_information_data data = {0};

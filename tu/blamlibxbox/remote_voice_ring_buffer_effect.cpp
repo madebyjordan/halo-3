@@ -4,12 +4,12 @@
 #include <stddef.h>
 #include <string.h>
 #include <xaudfx.h>
-// @address 0x2f8c38 ?Process@c_remote_voice_ring_buffer_effect@@UAAJPAUIXAudioFrameBuffer@@0@Z
-// @address 0x2f8d70 ?GetInfo@c_remote_voice_ring_buffer_effect@@UAAJPAUXAUDIOFXINFO@@@Z
-// @address 0x2f8e28 ?SetParam@c_remote_voice_ring_buffer_effect@@UAAJEEPBTXAUDIOFXPARAM@@@Z
-// @address 0x2f8e88 ?xaudio_fx_query_size@c_remote_voice_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAK@Z
-// @address 0x2f8e98 ?xaudio_fx_create_mixbin_effect@c_remote_voice_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z
-// @address 0x2f8f38 ?xaudio_fx_create_output_effect@c_remote_voice_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z
+// @address 0x30eaa0 ?Process@c_remote_voice_ring_buffer_effect@@UAAJPAUIXAudioFrameBuffer@@0@Z
+// @address 0x30ebd8 ?GetInfo@c_remote_voice_ring_buffer_effect@@UAAJPAUXAUDIOFXINFO@@@Z
+// @address 0x30ec90 ?SetParam@c_remote_voice_ring_buffer_effect@@UAAJEEPBTXAUDIOFXPARAM@@@Z
+// @address 0x30ed00 ?xaudio_fx_query_size@c_remote_voice_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAK@Z
+// @address 0x30ed10 ?xaudio_fx_create_mixbin_effect@c_remote_voice_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z
+// @address 0x30edb0 ?xaudio_fx_create_output_effect@c_remote_voice_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z
 
 #include "sound/xenon/dsp/remote_voice_ring_buffer_effect.h"
 

@@ -108,56 +108,56 @@
 #include "game/game_engine_scoring_globals.h"
 
 
-// @address 0x73a8fc g_online_url_version
+// @address 0x75a914 g_online_url_version
 long g_online_url_version = 1;
 enum e_network_game_start_mode;
 enum e_network_game_privacy;
 
 class c_game_variant;
-// @address 0x3b5e68 ?set@?$c_generic_network_session_parameter@Us_nsi_session_string@@@@QAA_NPBUs_nsi_session_string@@@Z
-// @address 0x3b0fa0 ?network_squad_session_set_coop_game_options@@YA_NW4e_campaign_id@@W4e_map_id@@PBDFPBX@Z
-// @address 0x8a348 ?network_session_interface_get_local_user_identifier@@YA_NJPAUs_player_identifier@@_N@Z
-// @address 0x3b1740 ?network_squad_session_set_film@@YA_NPBUs_saved_film_description@@@Z
-// @address 0x3b1298 ?network_squad_session_set_map@@YA_NW4e_campaign_id@@W4e_map_id@@PBD@Z
-// @address 0x3b4e98 ?network_life_cycle_session_get_map@@YA_NPAW4e_campaign_id@@PAW4e_map_id@@@Z
-// @address 0x3b2e38 ?network_squad_session_set_countdown_timer@@YA_N_NJW4e_network_game_countdown_delayed_reason@@J@Z
-// @address 0x3b19e8 ?network_squad_session_set_campaign_difficulty@@YA_NW4e_campaign_difficulty_level@@@Z
-// @address 0x3b0980 ?network_squad_session_is_joinable@@YA?AW4e_network_join_refuse_reason@@XZ
-// @address 0x8b790 network_squad_session_get_peer_count
-// @address 0x8dc48 ?network_life_cycle_squad_session_get_ui_game_mode@@YA?AW4e_gui_game_mode@@XZ
-// @address 0x8b7e8 network_squad_session_get_membership
-// @address 0x3b0c68 ?network_group_session_set_disable_host_election@@YAJJ@Z
-// @address 0x3b0cf0 ?network_squad_session_get_matchmaking_tip@@YA_NJJ@Z
-// @address 0x3b0e20 network_group_session_get_membership
-// @address 0x3cd980 network_squad_session_set_privacy_mode
-// @address 0x1cee08 ?map_variant_is_valid@@YA_NPBUs_map_variant_validation@@@Z
-// @address 0x3b08f8 ?network_life_cycle_in_matchmaking@@YA_NXZ
-// @address 0x3b0b28 ?network_squad_session_get_maximum_player_count@@YAJXZ
-// @address 0x3b0ed8 ?network_squad_session_can_set_game_settings@@YA_NXZ
-// @address 0x3b11c0 ?network_squad_session_get_map@@YAXPAW4e_campaign_id@@PAW4e_map_id@@PAD@Z
-// @address 0x3b1e60 ?network_squad_session_get_start_mode@@YA?AW4e_network_game_start_mode@@XZ
-// @address 0x3b1850 network_squad_session_set_game_options
-// @address 0x3b2060 ?network_squad_session_get_privacy_mode@@YA?AW4e_network_game_privacy@@XZ
-// @address 0x3b2f20 ?network_squad_session_get_countdown_timer@@YAJXZ
-// @address 0x3b2fc8 network_squad_session_get_countdown_delayed_culprit
-// @address 0x3b3110 ?network_squad_session_get_session_class@@YA?AW4e_network_session_class@@XZ
-// @address 0x3b3608 network_session_get_membership
-// @address 0x3b37e0 ?network_session_set_player_failure_reason@@YAXJW4e_network_join_refuse_reason@@@Z
-// @address 0x495440 ?network_squad_session_get_hopper@@YAGXZ
-// @address 0x3b59c0 ?request_change@?$c_generic_network_session_parameter@F@@QAA_NPBF@Z
-// @address 0x3a2f98 ?set@?$c_generic_network_session_parameter@Us_network_session_parameter_synchronous_out_of_sync@@@@QAA_NPBUs_network_session_parameter_synchronous_out_of_sync@@@Z
-// @address 0x3b5b20 ?set@?$c_generic_network_session_parameter@F@@QAA_NPBF@Z
-// @address 0x3b5630 network_session_interface_update_frame_rate
-// @address 0x3b1480 ?network_squad_session_set_map_variant@@YA_NPBVc_map_variant@@@Z
-// @address 0x3b21e0 network_squad_session_delegate_leadership
-// @address 0x3b23c8 network_squad_session_boot_player
-// @address 0x3b24d8 ?network_session_calculate_peer_connectivity@@YAXPAVc_network_session@@PAUs_network_session_peer_connectivity@@@Z
-// @address 0x3b2ba8 ?network_session_interface_get_user_team_index@@YAJJ@Z
-// @address 0x3d1de0 ?set@?$c_generic_network_session_parameter@Us_network_session_privacy_mode@@@@QAA_NPBUs_network_session_privacy_mode@@@Z
-// @address 0x3b4f60 network_life_cycle_session_get_map_load_status
-// @address 0x412d08 ?set@c_network_session_parameter_ui_game_mode@@QAA_NW4e_gui_game_mode@@@Z
-// @address 0x412dc0 ?set@c_network_session_parameter_ui_game_mode@@QAA_NPBW4e_gui_game_mode@@@Z
-// @address 0x46f8f8 network_session_interface_set_controller_desired_team
+// @address 0x3cc280 ?set@?$c_generic_network_session_parameter@Us_nsi_session_string@@@@QAA_NPBUs_nsi_session_string@@@Z
+// @address 0x3c73b0 ?network_squad_session_set_coop_game_options@@YA_NW4e_campaign_id@@W4e_map_id@@PBDFPBX@Z
+// @address 0x9a348 ?network_session_interface_get_local_user_identifier@@YA_NJPAUs_player_identifier@@_N@Z
+// @address 0x3c7b50 ?network_squad_session_set_film@@YA_NPBUs_saved_film_description@@@Z
+// @address 0x3c76a8 ?network_squad_session_set_map@@YA_NW4e_campaign_id@@W4e_map_id@@PBD@Z
+// @address 0x3cb2b0 ?network_life_cycle_session_get_map@@YA_NPAW4e_campaign_id@@PAW4e_map_id@@@Z
+// @address 0x3c9248 ?network_squad_session_set_countdown_timer@@YA_N_NJW4e_network_game_countdown_delayed_reason@@J@Z
+// @address 0x3c7df8 ?network_squad_session_set_campaign_difficulty@@YA_NW4e_campaign_difficulty_level@@@Z
+// @address 0x3c6d90 ?network_squad_session_is_joinable@@YA?AW4e_network_join_refuse_reason@@XZ
+// @address 0x9b718 network_squad_session_get_peer_count
+// @address 0x9dbd0 ?network_life_cycle_squad_session_get_ui_game_mode@@YA?AW4e_gui_game_mode@@XZ
+// @address 0x9b770 network_squad_session_get_membership
+// @address 0x3c7078 ?network_group_session_set_disable_host_election@@YAJJ@Z
+// @address 0x3c7100 ?network_squad_session_get_matchmaking_tip@@YA_NJJ@Z
+// @address 0x3c7230 network_group_session_get_membership
+// @address 0x3e3f50 network_squad_session_set_privacy_mode
+// @address 0x1dec38 ?map_variant_is_valid@@YA_NPBUs_map_variant_validation@@@Z
+// @address 0x3c6d08 ?network_life_cycle_in_matchmaking@@YA_NXZ
+// @address 0x3c6f38 ?network_squad_session_get_maximum_player_count@@YAJXZ
+// @address 0x3c72e8 ?network_squad_session_can_set_game_settings@@YA_NXZ
+// @address 0x3c75d0 ?network_squad_session_get_map@@YAXPAW4e_campaign_id@@PAW4e_map_id@@PAD@Z
+// @address 0x3c8270 ?network_squad_session_get_start_mode@@YA?AW4e_network_game_start_mode@@XZ
+// @address 0x3c7c60 network_squad_session_set_game_options
+// @address 0x3c8470 ?network_squad_session_get_privacy_mode@@YA?AW4e_network_game_privacy@@XZ
+// @address 0x3c9330 ?network_squad_session_get_countdown_timer@@YAJXZ
+// @address 0x3c93d8 network_squad_session_get_countdown_delayed_culprit
+// @address 0x3c9520 ?network_squad_session_get_session_class@@YA?AW4e_network_session_class@@XZ
+// @address 0x3c9a18 network_session_get_membership
+// @address 0x3c9bf0 ?network_session_set_player_failure_reason@@YAXJW4e_network_join_refuse_reason@@@Z
+// @address 0x4ac720 ?network_squad_session_get_hopper@@YAGXZ
+// @address 0x3cbdd8 ?request_change@?$c_generic_network_session_parameter@F@@QAA_NPBF@Z
+// @address 0x3b8e18 ?set@?$c_generic_network_session_parameter@Us_network_session_parameter_synchronous_out_of_sync@@@@QAA_NPBUs_network_session_parameter_synchronous_out_of_sync@@@Z
+// @address 0x3cc008 ?set@?$c_generic_network_session_parameter@F@@QAA_NPBF@Z
+// @address 0x3cba48 network_session_interface_update_frame_rate
+// @address 0x3c7890 ?network_squad_session_set_map_variant@@YA_NPBVc_map_variant@@@Z
+// @address 0x3c85f0 network_squad_session_delegate_leadership
+// @address 0x3c87d8 network_squad_session_boot_player
+// @address 0x3c88e8 ?network_session_calculate_peer_connectivity@@YAXPAVc_network_session@@PAUs_network_session_peer_connectivity@@@Z
+// @address 0x3c8fb8 ?network_session_interface_get_user_team_index@@YAJJ@Z
+// @address 0x3e8368 ?set@?$c_generic_network_session_parameter@Us_network_session_privacy_mode@@@@QAA_NPBUs_network_session_privacy_mode@@@Z
+// @address 0x3cb378 network_life_cycle_session_get_map_load_status
+// @address 0x429800 ?set@c_network_session_parameter_ui_game_mode@@QAA_NW4e_gui_game_mode@@@Z
+// @address 0x4298b8 ?set@c_network_session_parameter_ui_game_mode@@QAA_NPBW4e_gui_game_mode@@@Z
+// @address 0x486848 network_session_interface_set_controller_desired_team
 
 // 0x44 bytes: a membership slot (1e60, 2060, 2f20), with the countdown timer's layout (2f20 reads it as a slot).
 
@@ -260,7 +260,7 @@ struct s_network_session {
       established = true;
       break;
     default:
-      // match: 0x3b0980: without it established() lowers to a bounds check plus jump table instead of one cmplwi 4 / blt state range test
+      // match: 0x3c6d90: without it established() lowers to a bounds check plus jump table instead of one cmplwi 4 / blt state range test
       __assume(0);
     }
     return established;
@@ -509,7 +509,7 @@ static __forceinline bool network_session_interface_channel_get_qos_result(
 }
 class c_network_session_parameters;
 struct s_network_session_peer_properties;
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
 static __forceinline bool network_session_interface_get_observer(c_network_observer **observer)
 {
@@ -524,7 +524,7 @@ static __forceinline bool network_session_interface_get_observer(c_network_obser
 struct s_network_http_buffer_url;
 
 // 0x8a348
-// match: 0x498c20: without __restrict the caller handle_global_start_button_press reloads controller->user_index (lwz 16(r31)) after this call
+// match: 0x4aff10: without __restrict the caller handle_global_start_button_press reloads controller->user_index (lwz 16(r31)) after this call
 bool network_session_interface_get_local_user_identifier(long index, s_player_identifier *__restrict key, bool any_state)
 {
   bool result = any_state ? g_network_session_interface_globals.users[index].state != 0 : g_network_session_interface_globals.users[index].state == 1;
@@ -589,7 +589,7 @@ bool map_variant_is_valid(const s_map_variant_validation *variant_view)
         object_type_definition *type = object_type_definitions[object_type];
         if (type->scenario_datums_offset != -1 && type->scenario_palette_offset != -1) {
           long first = variant->object_type_start[object_type];
-          // match: 0x1cee08: without volatile the 0xffff palette checks (lhz 0xc) move after the first-index load
+          // match: 0x1dec38: without volatile the 0xffff palette checks (lhz 0xc) move after the first-index load
           long offset = ((const volatile object_type_definition *)type)->scenario_datums_offset;
           if (first != -1) {
             long object_count = *(long *)((char *)current_scenario + offset);
@@ -613,7 +613,7 @@ bool map_variant_is_valid(const s_map_variant_validation *variant_view)
 // 0x3a2f98
 template <>
 bool c_generic_network_session_parameter<s_network_session_parameter_synchronous_out_of_sync>::set(
-    // match: 0x3a2f98: without __restrict the parameter byte load (lbz 0(r30)) is hoisted above the m_flags load (lwz 0x28(r31))
+    // match: 0x3b8e18: without __restrict the parameter byte load (lbz 0(r30)) is hoisted above the m_flags load (lwz 0x28(r31))
     const s_network_session_parameter_synchronous_out_of_sync *__restrict parameter)
 {
     bool result = false;
@@ -650,7 +650,7 @@ e_network_join_refuse_reason network_squad_session_is_joinable(void)
   return reason;
 }
 
-// @address 0x3b0a50 network_squad_session_get_host_player_index
+// @address 0x3c6e60 network_squad_session_get_host_player_index
 extern "C" long network_squad_session_get_host_player_index(void)
 {
   s_network_session *session = 0;
@@ -803,7 +803,7 @@ bool network_squad_session_set_coop_game_options(
 }
 
 // 0x3b11c0
-// match: 0x3b11c0: without __restrict the two -1 stores sink below the g_network_life_cycle_globals address load
+// match: 0x3c75d0: without __restrict the two -1 stores sink below the g_network_life_cycle_globals address load
 void network_squad_session_get_map(e_campaign_id *__restrict campaign_id, e_map_id *__restrict map_id, char *name)
 {
   name[0] = 0;
@@ -857,7 +857,7 @@ __forceinline bool c_network_session_parameter_ui_game_mode::request_change(e_gu
   return result;
 }
 
-// @address 0x3b1390 network_squad_session_set_ui_game_mode
+// @address 0x3c77a0 network_squad_session_set_ui_game_mode
 extern "C" bool network_squad_session_set_ui_game_mode(e_gui_game_mode ui_game_mode)
 {
   bool result = false;
@@ -904,7 +904,7 @@ static __forceinline bool network_session_interface_game_variant_request_change(
     return result;
 }
 
-// @address 0x3b15a0 network_squad_session_set_game_variant
+// @address 0x3c79b0 network_squad_session_set_game_variant
 extern "C" bool network_squad_session_set_game_variant(const s_network_session_interface_game_variant *game_variant)
 {
     bool result = false;
@@ -974,7 +974,7 @@ extern "C" bool network_squad_session_set_game_options(long a, long b, const voi
   return result;
 }
 
-// @address 0x3b1970 network_squad_session_get_campaign_difficulty
+// @address 0x3c7d80 network_squad_session_get_campaign_difficulty
 extern "C" long network_squad_session_get_campaign_difficulty(void)
 {
   s_network_session *session = 0;
@@ -1003,7 +1003,7 @@ bool network_squad_session_set_campaign_difficulty(e_campaign_difficulty_level c
   return result;
 }
 
-// @address 0x3b1b00 network_squad_session_set_primary_skulls
+// @address 0x3c7f10 network_squad_session_set_primary_skulls
 extern "C" bool network_squad_session_set_primary_skulls(long value)
 {
   bool result = false;
@@ -1018,7 +1018,7 @@ extern "C" bool network_squad_session_set_primary_skulls(long value)
   return result;
 }
 
-// @address 0x3b1bd8 network_squad_session_set_secondary_skulls
+// @address 0x3c7fe8 network_squad_session_set_secondary_skulls
 extern "C" bool network_squad_session_set_secondary_skulls(long value)
 {
   bool result = false;
@@ -1033,7 +1033,7 @@ extern "C" bool network_squad_session_set_secondary_skulls(long value)
   return result;
 }
 
-// @address 0x3b1cb0 network_squad_session_set_campaign_metagame_scoring
+// @address 0x3c80c0 network_squad_session_set_campaign_metagame_scoring
 extern "C" bool network_squad_session_set_campaign_metagame_scoring(short value)
 {
   bool result = false;
@@ -1048,7 +1048,7 @@ extern "C" bool network_squad_session_set_campaign_metagame_scoring(short value)
   return result;
 }
 
-// @address 0x3b1d88 network_squad_session_set_campaign_insertion_point
+// @address 0x3c8198 network_squad_session_set_campaign_insertion_point
 extern "C" bool network_squad_session_set_campaign_insertion_point(short value)
 {
   bool result = false;
@@ -1214,7 +1214,7 @@ static __forceinline void network_session_interface_copy_wide_string(wchar_t *de
   destination[count - 1] = 0;
 }
 
-// @address 0x3b29e0 network_session_interface_set_player_and_session_names
+// @address 0x3c8df0 network_session_interface_set_player_and_session_names
 extern "C" void network_session_interface_set_player_and_session_names(const wchar_t *name, const wchar_t *description)
 {
   network_session_interface_copy_wide_string(g_network_session_interface_globals.peer.name, name, 16);
@@ -1257,7 +1257,7 @@ bool network_session_interface_get_local_user_properties(
     return result;
 }
 
-// @address 0x3b2d08 ?network_session_interface_set_local_user_properties@@YAXJW4e_controller_index@@PBUs_player_configuration@@K@Z
+// @address 0x3c9118 ?network_session_interface_set_local_user_properties@@YAXJW4e_controller_index@@PBUs_player_configuration@@K@Z
 void network_session_interface_set_local_user_properties(long index, e_controller_index b, const s_player_configuration *data, unsigned long c)
 {
   if (memcmp(&g_network_session_interface_globals.users[index].configuration, data,
@@ -1271,9 +1271,9 @@ void network_session_interface_set_local_user_properties(long index, e_controlle
   }
 }
 
-// @address 0x3b2db8 network_session_interface_get_network_quality
+// @address 0x3c91c8 network_session_interface_get_network_quality
 extern "C" bool network_session_interface_get_network_quality(
-    // match: 0x3b2db8: pointer __restrict qualifier prevents alias reload
+    // match: 0x3c91c8: pointer __restrict qualifier prevents alias reload
     s_network_quality_data *quality, long *__restrict nat_type, long *__restrict value_a, long *__restrict value_b)
 {
   bool result = false;
@@ -1561,7 +1561,7 @@ bool c_generic_network_session_parameter<short>::request_change(const short *par
     return result;
 }
 
-// @address 0x3b5a50 ?set@?$c_generic_network_session_parameter@Us_network_session_parameter_map@@@@QAA_NPBUs_network_session_parameter_map@@@Z
+// @address 0x3cbe68 ?set@?$c_generic_network_session_parameter@Us_network_session_parameter_map@@@@QAA_NPBUs_network_session_parameter_map@@@Z
 template <>
 bool c_generic_network_session_parameter<s_network_session_parameter_map>::set(const s_network_session_parameter_map *parameter)
 {
@@ -1606,7 +1606,7 @@ bool c_generic_network_session_parameter<e_campaign_difficulty_level>::set(const
     return result;
 }
 
-// @address 0x3b5cc0 ?set@?$c_generic_network_session_parameter@Us_saved_film_description@@@@QAA_NPBUs_saved_film_description@@@Z
+// @address 0x3cc0d8 ?set@?$c_generic_network_session_parameter@Us_saved_film_description@@@@QAA_NPBUs_saved_film_description@@@Z
 // 0x3b5cc0
 template<>
 bool c_generic_network_session_parameter<s_saved_film_description>::set(const s_saved_film_description *parameter)
@@ -1710,7 +1710,7 @@ extern "C" void network_squad_session_set_privacy_mode(
 
 // 0x3d1de0
 template <>
-// match: 0x3d1de0: without __restrict the parameter word loads (lwz 0/8/0xc(r31)) reorder around the m_flags load (lwz 0x28(r30))
+// match: 0x3e8368: without __restrict the parameter word loads (lwz 0/8/0xc(r31)) reorder around the m_flags load (lwz 0x28(r30))
 bool c_generic_network_session_parameter<s_network_session_privacy_mode>::set(const s_network_session_privacy_mode *__restrict parameter)
 {
     bool result = false;
@@ -1750,7 +1750,7 @@ bool c_network_session_parameter_ui_game_mode::set(const e_gui_game_mode *ui_gam
     return set(*ui_game_mode);
 }
 
-// @address 0x46d7f8 network_life_cycle_session_get_primary_skulls
+// @address 0x4846d8 network_life_cycle_session_get_primary_skulls
 extern "C" long network_life_cycle_session_get_primary_skulls(void)
 {
   s_network_session *session = 0;
@@ -1763,7 +1763,7 @@ extern "C" long network_life_cycle_session_get_primary_skulls(void)
   return result;
 }
 
-// @address 0x46d8b0 network_life_cycle_session_get_global_map_precache_status
+// @address 0x484790 network_life_cycle_session_get_global_map_precache_status
 extern "C" long network_life_cycle_session_get_global_map_precache_status(void)
 {
   s_network_session *session = 0;
@@ -1776,7 +1776,7 @@ extern "C" long network_life_cycle_session_get_global_map_precache_status(void)
   return result;
 }
 
-// @address 0x46d968 network_life_cycle_session_get_game_variant
+// @address 0x484848 network_life_cycle_session_get_game_variant
 extern "C" long network_life_cycle_session_get_game_variant(void)
 {
   s_network_session *session = 0;
@@ -1804,7 +1804,7 @@ unsigned short network_squad_session_get_hopper(void)
   return result;
 }
 
-// @address 0x3b22f0 network_squad_session_end_game
+// @address 0x3c8700 network_squad_session_end_game
 extern "C" bool network_squad_session_end_game(void)
 {
   bool result = false;
@@ -1862,7 +1862,7 @@ static __forceinline bool network_session_interface_slot_is_guest_account(unsign
 
 typedef char nsi_silver_client_offset[(offsetof(s_player_configuration_from_client, silver) == 0x49) ? 1 : -1];
 
-// @address 0x3b2ad0 network_session_interface_remove_local_user
+// @address 0x3c8ee0 network_session_interface_remove_local_user
 extern "C" void network_session_interface_remove_local_user(long user_index)
 {
   s_network_session_interface_user_record *slot = &g_network_session_interface_globals.users[user_index];
@@ -1885,7 +1885,7 @@ static __forceinline long network_session_interface_system_time_get(void)
   return GetTickCount();
 }
 
-// @address 0x119a488 g_network_frame_rate_update_time
+// @address 0x11bcc20 g_network_frame_rate_update_time
 long g_network_frame_rate_update_time;
 
 // 0x3b5630
@@ -1905,7 +1905,7 @@ extern "C" void network_session_interface_update_frame_rate(void)
   }
 }
 
-// @address 0x8086b6 g_network_online_connected
+// @address 0x829706 g_network_online_connected
 static __forceinline bool network_session_interface_message_in_squad(c_network_session **out)
 {
   bool result = false;
@@ -1928,7 +1928,7 @@ static __forceinline void network_session_interface_online_set_connected(bool co
 {
   g_network_online_connected = connected;
 }
-// @address 0x3b2788 ?network_session_interface_handle_message@@YAXW4e_session_network_message@@@Z
+// @address 0x3c8b98 ?network_session_interface_handle_message@@YAXW4e_session_network_message@@@Z
 void network_session_interface_handle_message(e_session_network_message message)
 {
   c_network_session *squad = 0; c_network_session *group = 0;
@@ -1943,7 +1943,7 @@ void network_session_interface_handle_message(e_session_network_message message)
     if (squad_membership && squad_membership->get_peer_count() > 1) g_network_session_interface_globals.peer.disconnected = true;
     else if (group_membership && group_membership->get_peer_count() > 1) g_network_session_interface_globals.peer.disconnected = true;
     break;
-  // match: 0x3b2788: without it the switch gains a cmplwi 6 / bgt bounds check ahead of its jump table
+  // match: 0x3c8b98: without it the switch gains a cmplwi 6 / bgt bounds check ahead of its jump table
   default: __assume(0); break;
   case _session_network_message_guide_closed: break;
   case _session_network_message_transport_startup: break;
@@ -1989,10 +1989,10 @@ static __forceinline s_network_session_interface_cache *network_session_interfac
 {
   return &g_network_session_interface_globals.cache.properties;
 }
-// @address 0x7fc368 g_transport_security_globals
+// @address 0x81d3e8 g_transport_security_globals
 extern "C" {
 
-// @address 0x59f080 XTLGetLanguage
+// @address 0x5b5220 XTLGetLanguage
 }
 
 static __forceinline long network_session_interface_content_index(long unique_id)
@@ -2027,7 +2027,7 @@ static __forceinline void network_session_interface_secure_address_from_identifi
     address->identifier[i] = g_transport_security_globals.local_identifier[i];
 }
 
-// @address 0x3b3d28 ?network_session_update_peer_properties@@YAXPAVc_network_session@@PBUs_network_session_peer@@@Z
+// @address 0x3ca138 ?network_session_update_peer_properties@@YAXPAVc_network_session@@PBUs_network_session_peer@@@Z
 void network_session_update_peer_properties(c_network_session *session, const s_network_session_peer *peer)
 {
   long update_index = session->session_index();
@@ -2093,7 +2093,7 @@ void network_session_update_peer_properties(c_network_session *session, const s_
 }
 
 // 0x3b4450
-// @address 0x3b4450 ?network_session_update_user_properties@@YAXPAVc_network_session@@J@Z
+// @address 0x3ca868 ?network_session_update_user_properties@@YAXPAVc_network_session@@J@Z
 void network_session_update_user_properties(c_network_session *session, long user_index)
 {
   s_network_session_interface_user_record *user = &g_network_session_interface_globals.users[user_index];
@@ -2130,7 +2130,7 @@ void network_session_update_user_properties(c_network_session *session, long use
   }
 }
 
-// @address 0x3b4bd0 network_session_update_team_assignments
+// @address 0x3cafe8 network_session_update_team_assignments
 extern "C" void network_session_update_team_assignments(
     c_network_session *session, bool teams_enabled, unsigned char current_teams_enabled, bool current_flag, long maximum_team_count)
 {
@@ -2217,7 +2217,7 @@ extern "C" void network_session_update_team_assignments(
 // 0x3b4610
 extern "C" {
 
-// @address 0x58f528 wcscmp
+// @address 0x5a56c8 wcscmp
 }
 
 static __forceinline void network_session_interface_player_name_copy(wchar_t *destination, const wchar_t *source)
@@ -2242,7 +2242,7 @@ static __forceinline void network_session_interface_clear_player_name(s_player_c
   memset(configuration, 0, sizeof(configuration->name));
 }
 
-// @address 0x3b4610 ?network_session_check_properties@@YAXPAVc_network_session@@@Z
+// @address 0x3caa28 ?network_session_check_properties@@YAXPAVc_network_session@@@Z
 void network_session_check_properties(c_network_session *session)
 {
   bool unlocked = false;
@@ -2378,7 +2378,7 @@ static __forceinline unsigned __int64 nsi_player_xuid(const s_network_session_pl
   return player->configuration.client.xuid;
 }
 
-// @address 0x3c6338 network_session_update_team_indices
+// @address 0x3dc8d8 network_session_update_team_indices
 extern "C" void network_session_update_team_indices(void)
 {
   for (long user_index = 0; user_index < 4; user_index++) {
@@ -2492,7 +2492,7 @@ static __forceinline bool network_session_interface_string_matches(const s_sessi
   const s_nsi_session_string *current = network_session_interface_parameter_data(&parameters->session_string);
   return current && strcmp(value->text, current->text) == 0;
 }
-// @address 0x3b4100 network_session_update_film_and_session_string
+// @address 0x3ca518 network_session_update_film_and_session_string
 extern "C" void network_session_update_film_and_session_string(c_network_session *session)
 {
   s_session_membership *parameters = (s_session_membership *)session->get_session_parameters();
@@ -2548,7 +2548,7 @@ extern "C" void network_session_update_film_and_session_string(c_network_session
   }
 }
 
-// @address 0x3b5738 network_session_interface_get_map_load_progress
+// @address 0x3cbb50 network_session_interface_get_map_load_progress
 extern "C" float network_session_interface_get_map_load_progress(long scenario_type, short map_index, const char *path)
 {
   long load_status = loading_get_map_load_state(map_index, path);
@@ -2582,9 +2582,9 @@ extern "C" float network_session_interface_get_map_load_progress(long scenario_t
   return result;
 }
 
-// @address 0x90828 network_session_interface_update
-// @address 0x3b3190 ?network_session_interface_update_local_state@@YAXXZ
-// @address 0x80a238 g_online_url_name_globals
+// @address 0xa06f8 network_session_interface_update
+// @address 0x3c95a0 ?network_session_interface_update_local_state@@YAXXZ
+// @address 0x10ed580 g_online_url_name_globals
 
 static __forceinline const char *interface_update_parameter_name(const c_generic_network_session_parameter<s_nsi_session_string> *parameter)
 {
@@ -2623,7 +2623,7 @@ struct utf8;
 static __forceinline bool network_session_interface_parameter_available(unsigned long flags)
 {
   unsigned long available = flags & 1;
-  // match: 0x90a28: without it flags & 1 is returned directly (clrlwi) instead of the cntlzw/xori boolean form
+  // match: 0xa0918: without it flags & 1 is returned directly (clrlwi) instead of the cntlzw/xori boolean form
   __assume(flags >= available);
   return available != 0;
 }
@@ -2705,7 +2705,7 @@ static __forceinline void nsi_game_engine_get_timer(long *timer_type, long *time
     *timer_seconds += nsi_current_game_variant()->round_time_limit_minutes * (rounds_remaining - 1) * 60;
 }
 
-// @address 0x90a28 ?network_squad_session_build_status@@YA_NPAUs_network_squad_status_data@@@Z
+// @address 0xa0918 ?network_squad_session_build_status@@YA_NPAUs_network_squad_status_data@@@Z
 bool network_squad_session_build_status(s_network_squad_status_data *game_status)
 {
   s_network_session *session = 0;
@@ -2877,10 +2877,10 @@ bool network_squad_session_build_status(s_network_squad_status_data *game_status
   return result;
 }
 
-// @address 0x8086b4 g_network_squad_map_loading
-// @address 0x8086b5 g_network_group_map_loading
+// @address 0x829704 g_network_squad_map_loading
+// @address 0x829705 g_network_group_map_loading
 static bool g_network_group_map_loading;
-// @address 0x73a934 g_network_session_current_map_id
+// @address 0x75a94c g_network_session_current_map_id
 long g_network_session_current_map_id = -1;
 
 static __forceinline bool network_session_interface_session_in_game(const c_network_session *session)
@@ -3069,7 +3069,7 @@ static __forceinline const s_peer_request *network_session_interface_get_peer_re
   return result;
 }
 
-// @address 0x3b38d8 ?network_session_update_properties@@YAXPAVc_network_session@@@Z
+// @address 0x3c9ce8 ?network_session_update_properties@@YAXPAVc_network_session@@@Z
 void network_session_update_properties(c_network_session *session)
 {
   network_session_interface_globals *globals = (network_session_interface_globals *)(&g_network_session_interface_globals);

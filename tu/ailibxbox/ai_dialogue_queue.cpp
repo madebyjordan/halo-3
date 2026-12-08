@@ -38,8 +38,8 @@
 #include "ai/dialogue_event_types.h"
 #include "units/dialogue_definitions.h"
 #include "ai/ai_dialogue_definitions.h"
-// @address 0x5233b0 ?ai_dialogue_queue_unit_vocalization_weight@@YAMJF@Z
-// @address 0x524418 ?ai_dialogue_queue_handle_object_deleted@@YAXJ@Z
+// @address 0x53d220 ?ai_dialogue_queue_unit_vocalization_weight@@YAMJF@Z
+// @address 0x53e288 ?ai_dialogue_queue_handle_object_deleted@@YAXJ@Z
 struct ai_dialogue_definitions;
 struct unit_speech_item;
 struct team_dialogue_state;
@@ -162,7 +162,7 @@ float ai_dialogue_queue_unit_vocalization_weight(long unit_index, short vocaliza
     return weight;
 }
 
-// @address 0x5238d8 queued_vocalization_push_back
+// @address 0x53d748 queued_vocalization_push_back
 extern "C" void queued_vocalization_push_back(s_ai_dialogue_queue_entry *record, s_ai_dialogue_queue_entry *pushed_record)
 {
     ai_dialogue_definitions *dialogue_definitions = dialogue_queue_globals_get();
@@ -199,7 +199,7 @@ extern "C" void queued_vocalization_push_back(s_ai_dialogue_queue_entry *record,
             pushed_record->start_time = record->start_time + record->duration;
     }
 }
-// @address 0x523ce8 ?queue_remove_record@@YA_NPAUteam_dialogue_state@@J@Z
+// @address 0x53db58 ?queue_remove_record@@YA_NPAUteam_dialogue_state@@J@Z
 bool queue_remove_record(struct team_dialogue_state * list, long index)
 {
     bool removed = false;
@@ -217,7 +217,7 @@ bool queue_remove_record(struct team_dialogue_state * list, long index)
         list->count--;
     return removed;
 }
-// @address 0x523d68 ?record_delete@@YAXJ@Z
+// @address 0x53dbd8 ?record_delete@@YAXJ@Z
 void record_delete(long index)
 {
     vocalization_record_delete(index);
@@ -253,8 +253,8 @@ static __forceinline bool dialogue_queue_retry(long index)
         result = true;
     return result;
 }
-// @address 0x523dd8 dialogue_still_desirable
-// match: 0x523dd8: pointer __restrict qualifier prevents alias reload
+// @address 0x53dc48 dialogue_still_desirable
+// match: 0x53dc48: pointer __restrict qualifier prevents alias reload
 extern "C" bool dialogue_still_desirable(ai_dialogue_definitions *defs, long index, bool *__restrict retry)
 {
     bool result = false;
@@ -314,7 +314,7 @@ static __forceinline s_ai_dialogue_queue_entry *ai_dialogue_queue_record_try_and
     }
     return record;
 }
-// @address 0x524288 multi_deletion_mark
+// @address 0x53e0f8 multi_deletion_mark
 extern "C" void multi_deletion_mark(team_dialogue_state *, long index)
 {
     s_ai_dialogue_queue_entry *head = vocalization_record_get(index);
@@ -331,7 +331,7 @@ extern "C" void multi_deletion_mark(team_dialogue_state *, long index)
     }
 }
 
-// @address 0x524070 ?ai_dialogue_queue_update@@YAXXZ
+// @address 0x53dee0 ?ai_dialogue_queue_update@@YAXXZ
 void ai_dialogue_queue_update(void)
 {
     ai_dialogue_definitions *defs = dialogue_queue_globals_get();
@@ -377,7 +377,7 @@ void ai_dialogue_queue_update(void)
 }
 
 // 0x524338
-// @address 0x524338 ?ai_dialogue_queue_vocalization_interrupted@@YAXJJ@Z
+// @address 0x53e1a8 ?ai_dialogue_queue_vocalization_interrupted@@YAXJJ@Z
 void ai_dialogue_queue_vocalization_interrupted(long unit_index, long vocalization_index)
 {
     unit_datum *unit = dialogue_unit_get(unit_index);
@@ -443,7 +443,7 @@ static __forceinline bool dq_add_record_fits(s_ai_dialogue_queue_entry *record, 
     }
     return false;
 }
-// @address 0x523a68 ?queue_add_record@@YA_NPAUteam_dialogue_state@@J@Z
+// @address 0x53d8d8 ?queue_add_record@@YA_NPAUteam_dialogue_state@@J@Z
 bool queue_add_record(team_dialogue_state *team, long index)
 {
     bool result = false;
@@ -541,7 +541,7 @@ static __forceinline short ai_dialogue_queue_duration(short speech, short delay)
     float delay_ticks = (float)delay;
     return (short)(speech_ticks * 0.75f + delay_ticks);
 }
-// @address 0x523550 ?ai_queue_dialogue@@YAJPAVc_dialogue_event@@JFJJJPAUai_information_packet@@@Z
+// @address 0x53d3c0 ?ai_queue_dialogue@@YAJPAVc_dialogue_event@@JFJJJPAUai_information_packet@@@Z
 long ai_queue_dialogue(c_dialogue_event *event, long unit_index, short vocalization, long sound_index, long delay, long response_index,
     ai_information_packet *information)
 {

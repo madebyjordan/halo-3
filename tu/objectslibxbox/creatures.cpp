@@ -48,11 +48,11 @@
 #include "game/game_globals_inline.h"
 #include "game/game_time_inline.h"
 
-// @address 0xd3650 ?creature_control_clear@@YAXPAUs_creature_control_data@@@Z
-// @address 0xd3ce0 ?creature_set_actively_controlled@@YAXJ_N@Z
-// @address 0x35d4f8 ?creature_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0xe3420 ?creature_control_clear@@YAXPAUs_creature_control_data@@@Z
+// @address 0xe3ab0 ?creature_set_actively_controlled@@YAXJ_N@Z
+// @address 0x3733d8 ?creature_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 
-// match: 0x35d4f8: bool return preserves the shifted physics flag test.
+// match: 0x3733d8: bool return preserves the shifted physics flag test.
 static __forceinline bool creatures_character_physics_flag_test(unsigned long flags, long bit)
 {
   return (flags >> bit) & 1;
@@ -118,7 +118,7 @@ bool creature_new(long object_index, object_placement_data *placement, bool *out
   return success;
 }
 
-// @address 0xe4f78 ?creature_compute_function_value@@YA_NJJJPAMPA_N1@Z
+// @address 0xf4dd0 ?creature_compute_function_value@@YA_NJJJPAMPA_N1@Z
 bool creature_compute_function_value(long creature_index, long function_name, long function_index, float *value, bool *active, bool *deterministic)
 {
   bool result = true;
@@ -141,7 +141,7 @@ bool creature_compute_function_value(long creature_index, long function_name, lo
   return result;
 }
 
-// @address 0x35d6a8 creature_update_attached_damage
+// @address 0x373588 creature_update_attached_damage
 extern "C" void creature_update_attached_damage(long creature_index)
 {
     bool infectable = false;
@@ -170,7 +170,7 @@ extern "C" void creature_update_attached_damage(long creature_index)
     }
 }
 
-// @address 0x35dd08 ?creature_accelerate@@YAXJPBTreal_vector3d@@@Z
+// @address 0x373be8 ?creature_accelerate@@YAXJPBTreal_vector3d@@@Z
 void creature_accelerate(long object_index, union real_vector3d const * acceleration)
 {
   creature_datum *object = (creature_datum *)object_get_and_verify_type(object_index, NONE);
@@ -194,7 +194,7 @@ void creature_accelerate(long object_index, union real_vector3d const * accelera
 }
 
 
-// @address 0x35de30 ?creature_damage_aftermath_compute@@YAXJJPBUs_damage_data@@PAUs_damage_aftermath_result_data@@@Z
+// @address 0x373d10 ?creature_damage_aftermath_compute@@YAXJJPBUs_damage_data@@PAUs_damage_aftermath_result_data@@@Z
 void creature_damage_aftermath_compute(long creature_index, long damage_flags, const s_damage_data *damage_data, s_damage_aftermath_result_data *result)
 {
   creature_datum *creature = (creature_datum *)object_get_and_verify_type(creature_index, NONE);
@@ -225,7 +225,7 @@ void creature_damage_aftermath_compute(long creature_index, long damage_flags, c
 
 
 
-// @address 0xe0a50 ?creature_update@@YA_NJ@Z
+// @address 0xf08a8 ?creature_update@@YA_NJ@Z
 bool creature_update(long creature_index)
 {
   creature_datum *creature = (creature_datum *)object_get_and_verify_type(creature_index, NONE);
@@ -296,10 +296,10 @@ bool creature_update(long creature_index)
 
 
 
-// @rdata 0x82022db8
+// @rdata 0x82022e14
 static const float k_creatures_minimum_impulse = 0.4f;
 
-// @address 0x35d800
+// @address 0x3736e0
 bool creature_try_to_impact(long creature_index)
 {
   creature_datum *creature = (creature_datum *)object_get_and_verify_type(creature_index, NONE);

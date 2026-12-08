@@ -26,7 +26,7 @@ DWORD WINAPI radcb_thread_main(LPVOID parameter)
 
 extern "C" {
 
-// @address 0x712630 RADCB_allocate_handler
+// @address 0x728830 RADCB_allocate_handler
 s_callback_thread *RADCB_allocate_handler(int rate)
 {
     int slot = 0;
@@ -56,7 +56,7 @@ s_callback_thread *RADCB_allocate_handler(int rate)
     return thread;
 }
 
-// @address 0x712868 RADCB_release_handler_resources
+// @address 0x728a68 RADCB_release_handler_resources
 // The kernel objects of a handler whose thread has exited (RADCB_free_2_handlers and do_unregister call this after
 // waiting for it), and its slot.
 void RADCB_release_handler_resources(s_callback_thread *thread)

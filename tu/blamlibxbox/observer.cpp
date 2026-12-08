@@ -76,8 +76,8 @@
 #include "game/game_engine_scoring_globals.h"
 #include "objects/object_definitions.h"
 
-// @address 0x11df87c g_observer_gamestate_globals
-// @address 0x11df8cc ?g_observer_globals@@3PAUs_player_globals@@A
+// @address 0x120207c g_observer_gamestate_globals
+// @address 0x12020cc ?g_observer_globals@@3PAUs_player_globals@@A
 // Thread-local observer gamestate pointer owned by this unit.
 extern "C" {
 __declspec(thread) void *g_observer_gamestate_globals;
@@ -107,7 +107,7 @@ struct collision_line_test_result {
 typedef char collision_line_test_result_size[(sizeof(void *) != 4 || ((sizeof(collision_line_test_result) == 0x58))) ? 1 : -1];
 
 struct collision_plane;
-// @address 0x1e5040 critical_section_scope_construct
+// @address 0x1f4fb8 critical_section_scope_construct
 
 struct s_observer_update {
     bool valid;
@@ -119,7 +119,7 @@ struct s_observer_update {
 };
 typedef char observer_update_size[(sizeof(s_observer_update) == 0x28) ? 1 : -1];
 typedef char observer_update_input_time_offset[(offsetof(s_observer_update, input_time) == 0x20) ? 1 : -1];
-// @address 0x7e7c10 ?global_observer_update_list@@3PAUs_observer_update@@A
+// @address 0x808c90 ?global_observer_update_list@@3PAUs_observer_update@@A
 s_observer_update global_observer_update_list[4];
 
 struct s_synchronization_globals;
@@ -231,23 +231,23 @@ static __forceinline bool valid_world_real(float value)
     return result;
 }
 }
-// @address 0x12b8f8 ?valid_world_real_point3d@@YA_NPATreal_point3d@@@Z
+// @address 0x13b868 ?valid_world_real_point3d@@YA_NPATreal_point3d@@@Z
 bool valid_world_real_point3d(real_point3d *point)
 {
     bool result = valid_world_real(point->x) && valid_world_real(point->y) && valid_world_real(point->z);
     return result;
 }
 
-// @address 0x25888 k_observer_default_aspect_ratio
+// @address 0x258e8 k_observer_default_aspect_ratio
 static __forceinline bool observer_finite_value(float value)
 {
     union { float real; long bits; } representation;
     representation.real = value;
     return (representation.bits & 0x7f800000) != 0x7f800000;
 }
-// @address 0x205af8 ?valid_real_point3d@@YA_NPBTreal_point3d@@@Z
+// @address 0x216240 ?valid_real_point3d@@YA_NPBTreal_point3d@@@Z
 // real_math.h inline (COMDAT): out-of-line copy emitted after observer.obj, register-opaque to every caller
-// match: 0x12b340: inline keeps observer_validate_camera_command identical; out of line 5 of its words change
+// match: 0x13b2b0: inline keeps observer_validate_camera_command identical; out of line 5 of its words change
 #if defined(_XBOX) && !defined(__clang__)
 inline bool valid_real_point3d(const real_point3d *point)
 #else
@@ -264,8 +264,8 @@ static __forceinline bool observer_command_in_range(float value, float low, floa
     return !((bits[0] & 0x7f800000) == 0x7f800000) && !(value < low) && value <= high;
 }
 }
-// @address 0x12b648 observer_valid_camera_command
-// match: 0x12b648: valid_real_vector3d is folded into valid_real_point3d, so the velocity goes through the point helper.
+// @address 0x13b5b8 observer_valid_camera_command
+// match: 0x13b5b8: valid_real_vector3d is folded into valid_real_point3d, so the velocity goes through the point helper.
 extern "C" bool observer_valid_camera_command(s_observer_command *command)
 {
     return command != 0
@@ -319,7 +319,7 @@ void __tls_set_g_observer_gamestate_globals_allocator(void *allocator)
     g_sound_class_data = (sound_class_datum *)allocator;
 }
 
-// @address 0x202a30 __tls_set_g_observer_globals
+// @address 0x213178 __tls_set_g_observer_globals
 void __tls_set_g_observer_globals(void *address)
 {
     g_observer_globals = (s_player_globals *)address;
@@ -338,7 +338,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     &__tls_set_g_observer_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x205948: value range assumption guides branch lowering
+    // match: 0x216090: value range assumption guides branch lowering
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_observer_member(name, type, size, alignment_bits);
     m_thread_id = get_current_thread_index();
@@ -350,7 +350,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     &__tls_set_g_observer_gamestate_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x205a20: value range assumption guides branch lowering
+    // match: 0x216168: value range assumption guides branch lowering
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_observer_gamestate_member(name, type, size, alignment_bits);
     m_thread_id = get_current_thread_index();
@@ -366,7 +366,7 @@ void observer_initialize()
     observer_clear_global_update_list();
 }
 
-// @address 0x202d78 ?observer_initialize_before_saved_game@@YAXJ@Z
+// @address 0x2134c0 ?observer_initialize_before_saved_game@@YAXJ@Z
 void observer_initialize_before_saved_game(long game_state)
 {
     bool before_saved_game = (game_state & 8) == 0;
@@ -424,7 +424,7 @@ void observer_initialize_for_new_structure_bsp(unsigned long structure_bsp_index
 }
 
 
-// @address 0x2043f0 ?observer_compute_collision_radius@@YAMMM@Z
+// @address 0x214b38 ?observer_compute_collision_radius@@YAMMM@Z
 float observer_compute_collision_radius(float horizontal_fov, float vertical_fov)
 {
     float scale = global_z_near;
@@ -441,7 +441,7 @@ static __forceinline float magnitude_squared3d_k_first(const real_vector3d *v)
 }
 }
 // 0x204af8
-// @address 0x204af8 ?observer_fix_focus_position_to_safe_position@@YAXJPATreal_point3d@@JJPBT1@@Z
+// @address 0x215240 ?observer_fix_focus_position_to_safe_position@@YAXJPATreal_point3d@@JJPBT1@@Z
 void observer_fix_focus_position_to_safe_position(
     long object_index, union real_point3d *point, long first_ignore, long second_ignore, union real_point3d const *origin)
 {
@@ -464,7 +464,7 @@ void observer_fix_focus_position_to_safe_position(
     }
 }
 
-// @address 0x205618 observer_test_collision_line
+// @address 0x215d60 observer_test_collision_line
 extern "C" bool observer_test_collision_line(long user_index, const real_point3d *point0, const real_point3d *point1,
     long first_ignore_object_index, long second_ignore_object_index, float *fraction, bool underwater)
 {
@@ -489,7 +489,7 @@ extern "C" bool observer_test_collision_line(long user_index, const real_point3d
 static __forceinline float observer_arctan(float angle) { return (float)::atan((double)angle); }
 static __forceinline float observer_tangent(float angle) { return (float)tan(angle); }
 
-// @address 0x205690 ?observer_result_compute_parameters@@YAXPAUs_observer_result@@@Z
+// @address 0x215dd8 ?observer_result_compute_parameters@@YAXPAUs_observer_result@@@Z
 void observer_result_compute_parameters(s_observer_result *result)
 {
     float half_tangent = observer_tangent(0.5f * result->horizontal_field_of_view);
@@ -522,9 +522,9 @@ void observer_result_compute_parameters(s_observer_result *result)
     result->direction_error = magnitude3d(&difference);
 }
 
-// match: 0x2058b8: optimize pragma preserves function frame layout
+// match: 0x216000: optimize pragma preserves function frame layout
 #pragma optimize("s", on)
-// @address 0x2058b8 ?observer_get_collision_flags@@YA?AUs_collision_test_flags@@H@Z
+// @address 0x216000 ?observer_get_collision_flags@@YA?AUs_collision_test_flags@@H@Z
 s_collision_test_flags observer_get_collision_flags(int index)
 {
     s_director_storage *entry = &tls_director_globals()->directors[index];
@@ -539,7 +539,7 @@ s_collision_test_flags observer_get_collision_flags(int index)
     result.object_flags = k_collision_test_structure_and_water.object_flags | mask.object_flags;
     return result;
 }
-// match: 0x2058b8: optimize pragma preserves function frame layout
+// match: 0x216000: optimize pragma preserves function frame layout
 #pragma optimize("", on)
 
 // 0x2059e8
@@ -582,7 +582,7 @@ void __tls_set_g_observer_globals_allocator(void *allocator)
 
 static const long k_observer_state_count = 13;
 
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float k_observer_maximum_parameter_time = 2.0f;
 
 static __forceinline float observer_update_pin_to_maximum(float value)
@@ -607,7 +607,7 @@ static __forceinline real_point3d *observer_update_matrix4x3_transform_point(con
     return result;
 }
 
-// @address 0x203438 ?observer_update_command@@YAXJ@Z
+// @address 0x213b80 ?observer_update_command@@YAXJ@Z
 void observer_update_command(long observer_index)
 {
     s_observer *observer = (s_observer *)observer_get(observer_index);
@@ -664,10 +664,10 @@ void observer_update_command(long observer_index)
     }
 }
 
-// @address 0x745ea4 k_observer_parameter_element_counts
+// @address 0x765edc k_observer_parameter_element_counts
 // tmp/probe (GAME-CHANGES F21): interpolation reads [parameter + 6], i.e. the motion counts that follow on the console.
 static short k_observer_parameter_element_counts[12] = { 3, 3, 2, 1, 1, 6, 3, 3, 2, 1, 1, 3 };
-// @address 0x745eb0 k_observer_parameter_motion_counts
+// @address 0x765ee8 k_observer_parameter_motion_counts
 static short *const k_observer_parameter_motion_counts = k_observer_parameter_element_counts + 6;
 
 static __forceinline void observer_motion_build_matrix(const float *forward, const float *up, real_matrix4x3 *matrix)
@@ -683,7 +683,7 @@ static __forceinline void observer_motion_build_matrix(const float *forward, con
     matrix->position.z = 0.0f;
 }
 
-// @address 0x2041e8 observer_compute_motion_delta
+// @address 0x214930 observer_compute_motion_delta
 extern "C" void observer_compute_motion_delta(const float *before, const float *after, float *delta)
 {
     short index = 0;
@@ -743,7 +743,7 @@ void observer_record_weapon_recoil(long user_index, long unit_index, float pitch
 }
 #endif
 
-// @address 0x12be58 ?observer_initialize_for_new_map@@YAXXZ
+// @address 0x13bdc8 ?observer_initialize_for_new_map@@YAXXZ
 void observer_initialize_for_new_map()
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -759,21 +759,21 @@ void observer_initialize_for_new_map()
         cluster_reference_invalidate(&gamestate->cluster_references[user_index]);
 }
 
-// @address 0x5bec98 ?observer_dispose@@YAXXZ
+// @address 0x233de8 ?observer_dispose@@YAXXZ
 void observer_dispose(void)
 {
 }
 
-// @address 0x5bec98 ?observer_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?observer_dispose_from_old_map@@YAXXZ
 void observer_dispose_from_old_map(void)
 {
 }
 
-// @address 0x5bec98 ?observer_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x233de8 ?observer_dispose_from_old_structure_bsp@@YAXK@Z
 void observer_dispose_from_old_structure_bsp(unsigned long)
 {
 }
-// @address 0x202e38 ?observer_initialize_for_saved_game@@YAXJ@Z
+// @address 0x213580 ?observer_initialize_for_saved_game@@YAXJ@Z
 void observer_initialize_for_saved_game(long game_state)
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -785,11 +785,11 @@ void observer_initialize_for_saved_game(long game_state)
     observer_clear_global_update_list();
 }
 
-// @rdata 0x82035d8c k_observer_world_minimum
+// @rdata 0x82036388 k_observer_world_minimum
 static const float k_observer_world_minimum = -50000.0f;
-// @rdata 0x82035d90 k_observer_world_maximum
+// @rdata 0x8203638c k_observer_world_maximum
 static const float k_observer_world_maximum = 50000.0f;
-// @rdata 0x82021694 k_observer_focus_distance_maximum
+// @rdata 0x82021784 k_observer_focus_distance_maximum
 static const float k_observer_focus_distance_maximum = 3.4028234663852886e+38f;
 
 static __forceinline void observer_validate_point(real_point3d *point)
@@ -798,7 +798,7 @@ static __forceinline void observer_validate_point(real_point3d *point)
         *point = *global_origin3d;
 }
 
-// @address 0x12b340 ?observer_validate_camera_command@@YAXPAUs_observer_command@@@Z
+// @address 0x13b2b0 ?observer_validate_camera_command@@YAXPAUs_observer_command@@@Z
 void observer_validate_camera_command(s_observer_command *command)
 {
     bool valid = observer_valid_camera_command(command);
@@ -813,7 +813,7 @@ void observer_validate_camera_command(s_observer_command *command)
         command->focus_position.x = PIN(command->focus_position.x, k_observer_world_minimum, k_observer_world_maximum);
         command->focus_position.y = PIN(command->focus_position.y, k_observer_world_minimum, k_observer_world_maximum);
         command->focus_position.z = PIN(command->focus_position.z, k_observer_world_minimum, k_observer_world_maximum);
-        // match: 0x12b340: valid_real_vector3d is folded into valid_real_point3d, so the velocity goes through the point helper.
+        // match: 0x13b2b0: valid_real_vector3d is folded into valid_real_point3d, so the velocity goes through the point helper.
         observer_validate_point(&command->velocity_as_point);
         command->field_of_view = PIN(command->field_of_view, k_observer_field_of_view_minimum,
             k_observer_field_of_view_maximum);
@@ -828,7 +828,7 @@ void observer_validate_camera_command(s_observer_command *command)
     }
 }
 
-// @address 0x203208 ?observer_result_clear@@YAXPAUs_observer_result@@@Z
+// @address 0x213950 ?observer_result_clear@@YAXPAUs_observer_result@@@Z
 void observer_result_clear(s_observer_result *observer_result)
 {
     s_observer_result_fields *result = (s_observer_result_fields *)observer_result;
@@ -848,7 +848,7 @@ void observer_result_clear(s_observer_result *observer_result)
     observer_result_compute_parameters(observer_result);
 }
 
-// @address 0x2032f0 ?observer_clear@@YAXPAUs_observer@@@Z
+// @address 0x213a38 ?observer_clear@@YAXPAUs_observer@@@Z
 void observer_clear(s_observer *observer)
 {
     observer->motion_forward = *global_forward3d;
@@ -933,7 +933,7 @@ static __forceinline void observer_camera_effect_matrix_from_point_and_vectors(r
     matrix->position = *point;
 }
 
-// @address 0x202a50 ?observer_apply_camera_effect@@YAXJ@Z
+// @address 0x213198 ?observer_apply_camera_effect@@YAXJ@Z
 void observer_apply_camera_effect(long user_index)
 {
     real_matrix4x3 effect_matrix;
@@ -981,7 +981,7 @@ static __forceinline real_point3d *observer_point_add_vector3d(const real_point3
     result->z = p->z + v->k;
     return result;
 }
-// @address 0x205490 observer_fix_point_for_collision
+// @address 0x215bd8 observer_fix_point_for_collision
 extern "C" void observer_fix_point_for_collision(real_point3d *point, const real_vector3d *direction, const real_point3d *start,
     float distance, float radius)
 {
@@ -1037,9 +1037,9 @@ static __forceinline short observer_collision_test_planes(const real_point3d *po
     real_vector3d end_delta;
     return collision_move_point_with_features(flags, &start, &delta, 0.0f, 0.35f, -1, -1, &end_point, &end_delta, 16, planes);
 }
-// @address 0x204c40 observer_update_collision_distance
+// @address 0x215388 observer_update_collision_distance
 extern "C" void observer_update_collision_distance(long user_index, const real_point3d *point, const real_vector3d *direction, float radius,
-    // match: 0x204c40: pointer __restrict qualifier prevents alias reload
+    // match: 0x215388: pointer __restrict qualifier prevents alias reload
     float *__restrict distance, real_vector3d *vector, real_point3d *position, float dt)
 {
     s_observer *observer = (s_observer *)observer_get(user_index);
@@ -1082,7 +1082,7 @@ extern "C" void observer_update_collision_distance(long user_index, const real_p
 }
 
 static const float k_observer_water_surface_offset = 0.03f;
-// @address 0x204f30 observer_clamp_to_water_surface
+// @address 0x215678 observer_clamp_to_water_surface
 extern "C" void observer_clamp_to_water_surface(const real_point3d *origin, real_vector3d *direction, real_point3d *position,
     float distance, float radius)
 {
@@ -1145,7 +1145,7 @@ static __forceinline bool observer_collision_test_offset(long user_index, const 
     return observer_collision_test_with_t(user_index, point, &end, first_ignore_object_index, second_ignore_object_index,
         fraction, underwater);
 }
-// @address 0x205078 observer_handle_camera_collision
+// @address 0x2157c0 observer_handle_camera_collision
 extern "C" void observer_handle_camera_collision(long user_index, real_point3d *point, real_vector3d *direction, const real_vector3d *up,
     const real_point3d *start, float radius, long first_ignore_object_index, long second_ignore_object_index,
     float *distance, float collision_radius, float dt)
@@ -1215,7 +1215,7 @@ static __forceinline float observer_pin_world(float value)
     value = PIN(value, k_observer_world_minimum, k_observer_world_maximum);
     return value;
 }
-// @address 0x204940 observer_update_camera_position
+// @address 0x215088 observer_update_camera_position
 extern "C" void observer_update_camera_position(long user_index, const real_point3d *point, float distance, const real_vector3d *vector)
 {
     s_player_block *observer = observer_get(user_index);
@@ -1249,7 +1249,7 @@ extern "C" void observer_update_camera_position(long user_index, const real_poin
     }
 }
 
-// @address 0x203708 ?observer_update_polynomial@@YAXJ@Z
+// @address 0x213e50 ?observer_update_polynomial@@YAXJ@Z
 void observer_update_polynomial(long user_index)
 {
     s_player_globals *globals = observer_globals_get();
@@ -1280,7 +1280,7 @@ void observer_update_polynomial(long user_index)
                 if (k_observer_parameter_motion_counts[parameter_index] > 0) {
                     short component_index = 0;
                     while (component_index < k_observer_parameter_motion_counts[parameter_index]) {
-                        // match: 0x203708: value range assumption guides branch lowering
+                        // match: 0x213e50: value range assumption guides branch lowering
                         __assume(component_index >= 0);
                         coefficients_a[component_index] = displacements[component_index] * t5 * -6.0f +
                             velocities[component_index] * t4 * -3.0f + accelerations[component_index] * t3 * 0.5f;
@@ -1317,11 +1317,11 @@ void observer_update_polynomial(long user_index)
     }
 }
 
-// @rdata 0x82035da8..0x82035dc0
+// @rdata 0x820363a4..0x820363bc
 static const float k_observer_acceleration_limits[6] = { 1500.0f, 1500.0f, 1500.0f, 100000.0f, 100000.0f, 100000.0f };
 // @rdata-end
 
-// @address 0x203950 ?observer_update_accelerations@@YAXJ@Z
+// @address 0x214098 ?observer_update_accelerations@@YAXJ@Z
 void observer_update_accelerations(long user_index)
 {
     s_player_globals *globals = (s_player_globals *)observer_globals_get();
@@ -1377,7 +1377,7 @@ static __forceinline short observer_parameter_count(short parameter)
 {
     return k_observer_parameter_motion_counts[parameter];
 }
-// @address 0x203b00 ?observer_update_velocities@@YAXJ@Z
+// @address 0x214248 ?observer_update_velocities@@YAXJ@Z
 void observer_update_velocities(long user_index)
 {
     s_player_globals *globals = (s_player_globals *)observer_globals_get();
@@ -1532,7 +1532,7 @@ static __forceinline float observer_normalize_up_vector(real_vector3d *vector)
     return length;
 }
 
-// @address 0x203d10 observer_update_interpolation
+// @address 0x214458 observer_update_interpolation
 extern "C" void observer_update_interpolation(long user_index)
 {
     s_player_globals *globals = observer_globals_get();
@@ -1621,7 +1621,7 @@ static __forceinline void observer_validate_axes(real_vector3d *forward, real_ve
 }
 }
 
-// @address 0x204478 observer_update_result
+// @address 0x214bc0 observer_update_result
 extern "C" void observer_update_result(long user_index, float *effect)
 {
     s_player_block *observer = (s_player_block *)observer_get(user_index);
@@ -1688,7 +1688,7 @@ static __forceinline bool observer_result_valid(long user_index)
 }
 }
 
-// @address 0x202fa8 observer_update_collision
+// @address 0x2136f0 observer_update_collision
 extern "C" void observer_update_collision(long user_index, float *effect, float elapsed)
 {
     s_player_block *observer = (s_player_block *)observer_get(user_index);
@@ -1745,7 +1745,7 @@ extern "C" void observer_update_collision(long user_index, float *effect, float 
     }
 }
 
-// @address 0x12bce0 ?observer_update@@YAXM@Z
+// @address 0x13bc50 ?observer_update@@YAXM@Z
 void observer_update(float elapsed)
 {
     s_player_globals *globals = observer_globals_get();
@@ -1788,7 +1788,7 @@ void observer_update(float elapsed)
     globals->initialized = false;
 }
 
-// @address 0x1d2a40 map_variant_new_object
+// @address 0x1e2898 map_variant_new_object
 extern "C" long map_variant_new_object(c_map_variant *map_variant, long definition_index, long count, long placement_index,
     const real_point3d *position, const real_vector3d *forward, const real_vector3d *up,
     long scenario_index, e_object_type object_type,
@@ -1889,12 +1889,12 @@ t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_observer_gamestate_globals_allocator> g_observer_gamestate_globals_allocator;
 
-// @address 0x761454 ?g_observer_default_field_of_view@@3MA
+// @address 0x781494 ?g_observer_default_field_of_view@@3MA
 float g_observer_default_field_of_view = 1.22173047f;
 
-// @address 0x761458 k_observer_field_of_view_minimum
+// @address 0x781498 k_observer_field_of_view_minimum
 float k_observer_field_of_view_minimum = 0.0174532924f;
-// @address 0x76145c k_observer_field_of_view_maximum
+// @address 0x78149c k_observer_field_of_view_maximum
 float k_observer_field_of_view_maximum = 2.61799383f;
-// @address 0x761478 k_observer_command_focus_distance_max
+// @address 0x7814b8 k_observer_command_focus_distance_max
 float k_observer_command_focus_distance_max = 50000.0f;

@@ -43,7 +43,7 @@ struct s_saved_game_queue
 extern "C" void saved_game_queue_start_enumeration(s_saved_game_queue *queue, long category);
 extern "C" unsigned char saved_game_queue_try_and_get_next(s_saved_game_queue *queue, s_saved_game_queue_item *item);
 
-// match: 0x228998: write_map_autosave keeps count in r27 across the call; without it count spills to 80(r1), reloads into r11, frame saves r27.
+// match: 0x239548: write_map_autosave keeps count in r27 across the call; without it count spills to 80(r1), reloads into r11, frame saves r27.
 extern "C" { __declspec(noalias) bool saved_game_collect_files( long category,
     s_saved_game_queue_item *items, long *file_sizes, long maximum_count, long *count, long *total_size); }
 

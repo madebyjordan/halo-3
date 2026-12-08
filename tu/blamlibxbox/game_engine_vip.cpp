@@ -65,22 +65,22 @@ public:
     }
     bool next() { return object_iterator_next_with_match_flags_internal(); }
 };
-// @address 0xa7970 ?next@c_player_in_game_iterator@@QAA_NXZ
-// @address 0x351e38 ?player_in_multiplayer_object_boundary@@YA_NJPBUs_multiplayer_object_boundary_geometry_data@@@Z
-// @address 0x2eb578 ?get_defending_team_index@c_vip_engine@@UBA?AW4e_game_team@@XZ
-// @address 0x2ecad8 ?recover_state_before_promotion@c_vip_engine@@UBAXXZ
-// @address 0x2ecb78 ?build_simulation_baseline@c_vip_engine@@UBAXJPAX@Z
-// @address 0x2ecbc8 ?build_simulation_update@c_vip_engine@@UBAXPAKJPAX@Z
-// @address 0x2ecd48 ?apply_simulation_update@c_vip_engine@@UBA_NKJPBX@Z
-// @address 0x2ecea0 ?player_was_vip@@YA_NJPAW4e_multiplayer_team_designator@@@Z
-// @address 0x2ed550 ?set_selected@c_destination_zone@@QAAX_N@Z
-// @address 0x2ed738 ?find_selected_area@?$c_area_set@Vc_destination_zone@@$0M@@@QAAPAVc_destination_zone@@XZ
-// @address 0x2ecf20 ?player_is_vip@@YA_NJPAW4e_multiplayer_team_designator@@@Z
-// @address 0x278110 ?game_engine_team_index_to_team_designator@@YA?AW4e_multiplayer_team_designator@@W4e_game_team@@@Z
+// @address 0xb7750 ?next@c_player_in_game_iterator@@QAA_NXZ
+// @address 0x367d10 ?player_in_multiplayer_object_boundary@@YA_NJPBUs_multiplayer_object_boundary_geometry_data@@@Z
+// @address 0x300ec8 ?get_defending_team_index@c_vip_engine@@UBA?AW4e_game_team@@XZ
+// @address 0x302428 ?recover_state_before_promotion@c_vip_engine@@UBAXXZ
+// @address 0x3024c8 ?build_simulation_baseline@c_vip_engine@@UBAXJPAX@Z
+// @address 0x302518 ?build_simulation_update@c_vip_engine@@UBAXPAKJPAX@Z
+// @address 0x302698 ?apply_simulation_update@c_vip_engine@@UBA_NKJPBX@Z
+// @address 0x3027f0 ?player_was_vip@@YA_NJPAW4e_multiplayer_team_designator@@@Z
+// @address 0x302ea0 ?set_selected@c_destination_zone@@QAAX_N@Z
+// @address 0x303088 ?find_selected_area@?$c_area_set@Vc_destination_zone@@$0M@@@QAAPAVc_destination_zone@@XZ
+// @address 0x302870 ?player_is_vip@@YA_NJPAW4e_multiplayer_team_designator@@@Z
+// @address 0x289538 ?game_engine_team_index_to_team_designator@@YA?AW4e_multiplayer_team_designator@@W4e_game_team@@@Z
 
-// @address 0x2ec328 ?submit_nav_points@c_vip_engine@@UBAXJJ@Z
-// @address 0x2ed5e8 ?select_area@?$c_area_set@Vc_destination_zone@@$0M@@@QAAXW4e_area_cycle_options@@@Z
-// @address 0x351ed0 multiplayer_object_build_boundary_primitive
+// @address 0x301c78 ?submit_nav_points@c_vip_engine@@UBAXJJ@Z
+// @address 0x302f38 ?select_area@?$c_area_set@Vc_destination_zone@@$0M@@@QAAXW4e_area_cycle_options@@@Z
+// @address 0x367da8 multiplayer_object_build_boundary_primitive
 
 
 
@@ -95,7 +95,7 @@ __forceinline void c_area_set<t_area, k_count>::initialize(long type_mask, long 
 struct s_game_engine_state_data;
 struct s_game_engine_globals;
 
-// @address 0xac7c0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
+// @address 0xbc5a0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
 static __forceinline void *vip_datum_try_and_get(const s_data_array *data, long datum_index)
 {
     void *result = 0;
@@ -115,9 +115,9 @@ static __forceinline long vip_player_index_from_absolute_index(long absolute_ind
     return datum_absolute_index_to_index(tls_player_data(), absolute_index);
 }
 struct s_chud_navpoint;
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x208c38 ?game_engine_adjust_player_score@@YA_NJJ@Z
-// @address 0x208758 ?game_engine_end_round_with_winner@@YAXJ_NW4e_game_engine_end_condition@@@Z
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x219388 ?game_engine_adjust_player_score@@YA_NJJ@Z
+// @address 0x218ea8 ?game_engine_end_round_with_winner@@YAXJ_NW4e_game_engine_end_condition@@@Z
 
 
 // Private partial view of game_globals_storage (game/game_globals_storage.h), the runtime game state; it goes when this unit can include game/game_options.h.
@@ -161,7 +161,7 @@ static __forceinline void vip_chud_submit_navpoint(long user_index, s_chud_navpo
         chud_persistent_user_data()[user_index].m_navpoint_manager.submit_navpoint(navpoint);
 }
 }
-// @address 0x278198 ?game_engine_build_valid_team_mapping@@YAXXZ
+// @address 0x2895c0 ?game_engine_build_valid_team_mapping@@YAXXZ
 
 
 __forceinline void c_destination_zone::team_visited(e_multiplayer_team_designator team_designator)
@@ -169,7 +169,7 @@ __forceinline void c_destination_zone::team_visited(e_multiplayer_team_designato
     team_designator_flags.set(team_designator, true);
     simulation_action_game_engine_globals_update(1 << (tls_game_engine_globals()->vip().destination_zones.get_absolute_index(this) + 15));
 }
-// @address 0x8c43cc g_game_engine_vip_variant
+// @address 0x8e6428 g_game_engine_vip_variant
 #if defined(_XBOX) && !defined(__clang__)
 static c_game_engine_vip_variant *g_game_engine_vip_variant;
 #else
@@ -178,9 +178,9 @@ static c_game_engine_vip_variant *g_game_engine_vip_variant;
 c_game_engine_vip_variant *g_game_engine_vip_variant;
 #endif
 
-// @address 0x208668 ?game_engine_get_round@@YAJXZ
-// @address 0x24fc40 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
-// @address 0x244bb8 ?game_results_statistic_increment@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
+// @address 0x218db8 ?game_engine_get_round@@YAJXZ
+// @address 0x261080 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
+// @address 0x255768 ?game_results_statistic_increment@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
 // Removed 0x2ed7b8: compiler-generated array initialization uses an unsigned loop unrolled six ways; natural class constructors emit a signed scalar loop.
 
 // 0x2ecf20 (file-static in the dev build; external here so that it is emitted while its callers are not in the unit)
@@ -189,9 +189,9 @@ static __forceinline bool game_engine_vip_player_has_unit(long player_index)
     return player_index != NONE && player_get(player_index)->unit_index != NONE;
 }
 
-// @address 0x2eba60 ?player_changed_indices@c_vip_engine@@UBAXJJ@Z
+// @address 0x3013b0 ?player_changed_indices@c_vip_engine@@UBAXJJ@Z
 
-// @address 0x2ec1a8 ?player_about_to_spawn@c_vip_engine@@UBAXJ@Z
+// @address 0x301af8 ?player_about_to_spawn@c_vip_engine@@UBAXJ@Z
 static __forceinline bool game_engine_vip_team_has_vip(e_multiplayer_team_designator team_designator)
 {
     bool result;
@@ -202,32 +202,32 @@ static __forceinline bool game_engine_vip_team_has_vip(e_multiplayer_team_design
     return result;
 }
 
-// @address 0x2ec438 ?build_player_nav_point@c_vip_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
+// @address 0x301d88 ?build_player_nav_point@c_vip_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
 
-// @address 0x2ecad0 ?promote_to_simulation_authority@c_vip_engine@@UBAXXZ
+// @address 0x302420 ?promote_to_simulation_authority@c_vip_engine@@UBAXXZ
 
-// @address 0x2ed118 ?set_team_vip@@YAXW4e_multiplayer_team_designator@@J@Z
+// @address 0x302a68 ?set_team_vip@@YAXW4e_multiplayer_team_designator@@J@Z
 
-// @address 0x2e1300 ?build_player_nav_point@c_game_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
-// @address 0x2085c8 ?game_engine_in_round@@YA_NXZ
-// @address 0x278490 ?game_engine_next_active_team@@YA?AW4e_game_team@@W41@@Z
-// @address 0x2fe928 ?set_selected@c_area@@QAAX_N@Z
-// @address 0x2fe9b8 ?is_selected@c_area@@QBA_NXZ
-// @address 0x2ed2c0 ?sanity_check_vips@@YAXXZ
-// @address 0x3a97c0 ?simulation_action_game_engine_globals_update@@YAXK@Z
-// @address 0x2ed7b8 ??0?$c_static_array@Vc_destination_zone@@$0M@@@QAA@XZ
+// @address 0x2f6c38 ?build_player_nav_point@c_game_engine@@UBA_NJJJ_NPAUs_chud_navpoint@@@Z
+// @address 0x218d18 ?game_engine_in_round@@YA_NXZ
+// @address 0x2898b8 ?game_engine_next_active_team@@YA?AW4e_game_team@@W41@@Z
+// @address 0x3147c0 ?set_selected@c_area@@QAAX_N@Z
+// @address 0x314850 ?is_selected@c_area@@QBA_NXZ
+// @address 0x302c10 ?sanity_check_vips@@YAXXZ
+// @address 0x3bfbd0 ?simulation_action_game_engine_globals_update@@YAXK@Z
+// @address 0x303108 ??0?$c_static_array@Vc_destination_zone@@$0M@@@QAA@XZ
 
-// @address 0x41e28 ??_7c_vip_engine@@6B@
-// @address 0x79d430 ?internal_vip_engine@@3Vc_vip_engine@@A
+// @address 0x42460 ??_7c_vip_engine@@6B@
+// @address 0x7bd47c ?internal_vip_engine@@3Vc_vip_engine@@A
 c_vip_engine internal_vip_engine;
 
-// @address 0x4311b0 ?get_type@c_vip_engine@@UBAJXZ
+// @address 0x43e0a8 ?get_type@c_vip_engine@@UBAJXZ
 long c_vip_engine::get_type() const
 {
     return _game_engine_type_vip;
 }
 
-// @address 0x42e810 ?get_simulation_entity_type@c_vip_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x43fd28 ?get_simulation_entity_type@c_vip_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_vip_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_vip_engine_globals;
@@ -244,7 +244,7 @@ static __forceinline const c_game_variant *game_engine_vip_current_variant()
     s_game_options *options = &tls_game_globals()->options;
     return options->game_mode == 2 ? &options->game_variant : 0;
 }
-// @address 0x2eb598 ?initialize_for_new_map@c_vip_engine@@UBA_NXZ
+// @address 0x300ee8 ?initialize_for_new_map@c_vip_engine@@UBA_NXZ
 bool c_vip_engine::initialize_for_new_map() const
 {
     s_vip_globals *vip = &tls_game_engine_globals()->vip();
@@ -254,7 +254,7 @@ bool c_vip_engine::initialize_for_new_map() const
         vip->defending_team_index = -1;
     }
     game_engine_vip_current_variant()->get_active_variant()->can_be_cast_to(_game_engine_vip, (const void **)&g_game_engine_vip_variant);
-    // match: 0x2eb598: bind the array before the adjacent store to preserve its live range.
+    // match: 0x300ee8: bind the array before the adjacent store to preserve its live range.
     c_static_array<long, 8> *vip_player_indices = &tls_game_engine_globals()->vip().vip_player_indices;
     tls_game_engine_globals()->vip().defending_team_index = -1;
     vip_player_indices->set_all(-1);
@@ -273,7 +273,7 @@ static __forceinline e_game_team vip_next_active_team(e_game_team team)
     return result;
 }
 
-// @address 0x2eb680 ?initialize_for_new_round@c_vip_engine@@UBA_NXZ
+// @address 0x300fd0 ?initialize_for_new_round@c_vip_engine@@UBA_NXZ
 // 0x2eb680
 bool c_vip_engine::initialize_for_new_round() const
 {
@@ -330,7 +330,7 @@ bool c_vip_engine::initialize_for_new_round() const
     return true;
 }
 
-// @address 0x2eb970 ?emit_game_start_event@c_vip_engine@@UBAXJ@Z
+// @address 0x3012c0 ?emit_game_start_event@c_vip_engine@@UBAXJ@Z
 // 0x2eb970
 void c_vip_engine::emit_game_start_event(long player_index) const
 {
@@ -378,7 +378,7 @@ void c_vip_engine::player_changed_indices(long old_player_index, long new_player
 struct s_player_datum;
 
 
-// @address 0x2ebaf0 ?player_changed_teams@c_vip_engine@@UBAXJ@Z
+// @address 0x301440 ?player_changed_teams@c_vip_engine@@UBAXJ@Z
 // 0x2ebaf0
 void c_vip_engine::player_changed_teams(long player_index) const
 {
@@ -409,7 +409,7 @@ static __forceinline const s_multiplayer_object_boundary_geometry_data *vip_team
     return &tls_game_engine_globals()->vip().influence_boundaries[team_designator];
 }
 
-// @address 0x2ebc38 ?apply_game_engine_traits_for_player@c_vip_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x301588 ?apply_game_engine_traits_for_player@c_vip_engine@@UBAXJPAVc_player_traits@@@Z
 // 0x2ebc38
 void c_vip_engine::apply_game_engine_traits_for_player(long player_index, c_player_traits *player_traits) const
 {
@@ -473,7 +473,7 @@ static __forceinline bool game_engine_vip_second_elapsed()
     return tls_game_time_globals()->time % tls_game_time_globals()->ticks_per_second == 0;
 }
 
-// @address 0x2ec750 ?player_update@c_vip_engine@@UBAXJ@Z
+// @address 0x3020a0 ?player_update@c_vip_engine@@UBAXJ@Z
 void c_vip_engine::player_update(long player_index) const
 {
     c_game_engine::player_update(player_index);
@@ -520,7 +520,7 @@ void c_vip_engine::player_update(long player_index) const
     }
 }
 
-// @address 0x2ec260 ?player_just_spawned@c_vip_engine@@UBAXJ@Z
+// @address 0x301bb0 ?player_just_spawned@c_vip_engine@@UBAXJ@Z
 void c_vip_engine::player_just_spawned(long player_index) const
 {
     if (!player_is_vip(player_index, 0))
@@ -579,7 +579,7 @@ bool c_vip_engine::build_player_nav_point(long user_index, long player_index, lo
     return result;
 }
 
-// @address 0x2ec4b0 ?get_hud_interface_state@c_vip_engine@@UBAXJPAUgame_engine_interface_state@@@Z
+// @address 0x301e00 ?get_hud_interface_state@c_vip_engine@@UBAXJPAUgame_engine_interface_state@@@Z
 // 0x2ec4b0
 void c_vip_engine::get_hud_interface_state(long player_index, game_engine_interface_state *interface_state) const
 {
@@ -602,7 +602,7 @@ static __forceinline long vip_update_round_time()
     else
         return tls_game_time_globals()->time - tls_game_engine_globals()->round_start_time;
 }
-// @address 0x2ec5b0 ?update@c_vip_engine@@UBAXXZ
+// @address 0x301f00 ?update@c_vip_engine@@UBAXXZ
 void c_vip_engine::update() const
 {
     if (g_game_engine_vip_variant->get_destination_zones_enabled()) {
@@ -746,7 +746,7 @@ static __forceinline bool vip_player_was_vip_inline(long player_index)
     return team != _multiplayer_team_designator_none && tls_game_engine_globals()->vip().vip_player_indices[team] == player_index;
 }
 
-// @address 0x2ecfc0 ?randomly_choose_vip@@YAXW4e_multiplayer_team_designator@@@Z
+// @address 0x302910 ?randomly_choose_vip@@YAXW4e_multiplayer_team_designator@@@Z
 // 0x2ecfc0
 void randomly_choose_vip(e_multiplayer_team_designator team_designator)
 {
@@ -790,7 +790,7 @@ void set_team_vip(e_multiplayer_team_designator team_designator, long player_ind
     }
 }
 
-// @address 0x2ed1f8 vip_select_next_destination_zone
+// @address 0x302b48 vip_select_next_destination_zone
 // 0x2ed1f8
 extern "C" void vip_select_next_destination_zone(unsigned char send_event)
 {
@@ -875,7 +875,7 @@ void c_area_set<t_area, k_count>::select_area(e_area_cycle_options area_cycle_op
             break;
         }
         default:
-            // match: 0x2ed5e8: without it the random case gains a bne to the exit for out-of-range options, so the switch tests only _area_cycle_in_order
+            // match: 0x302f38: without it the random case gains a bne to the exit for out-of-range options, so the switch tests only _area_cycle_in_order
             __assume(0);
         }
         if (selected_area)
@@ -913,7 +913,7 @@ static __forceinline s_multiplayer_object_properties *game_engine_vip_object_get
     return 0;
 }
 
-// @address 0x2ed920 ?update_areas@?$c_area_set@Vc_destination_zone@@$0M@@@IAAXXZ
+// @address 0x303270 ?update_areas@?$c_area_set@Vc_destination_zone@@$0M@@@IAAXXZ
 template <typename t_area, long k_count>
 void c_area_set<t_area, k_count>::update_areas()
 {
@@ -1017,7 +1017,7 @@ extern "C" void multiplayer_object_build_boundary_primitive(const vip_s_implicit
 }
 
 // 0x351ff8
-// @address 0x351ff8 ?calculate_influence_boundary_geometry@@YAXIPAXH@Z
+// @address 0x367ed0 ?calculate_influence_boundary_geometry@@YAXIPAXH@Z
 
 void calculate_influence_boundary_geometry(unsigned int object_index, void *area, int unused)
 {
@@ -1050,7 +1050,7 @@ static __forceinline void game_engine_vip_adjust_player_results_statistic(
     game_results_statistic_increment(absolute_player_index, team_index, statistic, adjustment);
 }
 
-// @address 0x2ebe10 ?player_killed_player@c_vip_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x301760 ?player_killed_player@c_vip_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 // 0x2ebe10
 void c_vip_engine::player_killed_player(long killer_player_index, long object_index, long victim_player_index, bool betrayal,
     c_flags<e_game_engine_kill_flags, long, 24> kill_flags, long damage) const

@@ -2,12 +2,12 @@
 // @flags /TP /O2
 #include "phys/phys_base.h"
 #include <string.h>
-// @address 0x65dab0 ?destroy_loaded_fake_body_deactivator@@YAXPAX@Z
-// @address 0x65dac8 ?get_body_deactivator_type@phys_fake_rigid_body_deactivator@@UBA?AW4sleep_detector_kind@phys_rigid_body_deactivator@@XZ
-// @address 0x65dad0 ?should_sleep_high_freq@phys_fake_rigid_body_deactivator@@UAA?AVphys_bool@@PBVphys_entity@@@Z
-// @address 0x65dae0 ?should_sleep_low_freq@phys_fake_rigid_body_deactivator@@UAA?AVphys_bool@@PBVphys_entity@@@Z
-// @address 0x65daf0 ?fixup_loaded_fake_deactivator@@YAXPAX@Z
-// @address 0x65db10 ?get_fake_deactivator_vtable@@YAPBXXZ
+// @address 0x673d70 ?destroy_loaded_fake_body_deactivator@@YAXPAX@Z
+// @address 0x673d88 ?get_body_deactivator_type@phys_fake_rigid_body_deactivator@@UBA?AW4sleep_detector_kind@phys_rigid_body_deactivator@@XZ
+// @address 0x673d90 ?should_sleep_high_freq@phys_fake_rigid_body_deactivator@@UAA?AVphys_bool@@PBVphys_entity@@@Z
+// @address 0x673da0 ?should_sleep_low_freq@phys_fake_rigid_body_deactivator@@UAA?AVphys_bool@@PBVphys_entity@@@Z
+// @address 0x673db0 ?fixup_loaded_fake_deactivator@@YAXPAX@Z
+// @address 0x673dd0 ?get_fake_deactivator_vtable@@YAPBXXZ
 
 #include "phys/phys_fake_rigid_body_deactivator.h"
 

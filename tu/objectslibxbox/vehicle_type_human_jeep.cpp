@@ -44,7 +44,7 @@ static __forceinline const s_vehicle_human_jeep_definition *human_jeep_vehicle_d
 }
 static __forceinline void *human_jeep_object_header_block_get(long index,
     const short *reference) { return (char *)human_jeep_datum_get(index, -1)+*reference; }
-// @address 0x3705b0 ?update_control@c_vehicle_type_human_jeep@@QAAXJ@Z
+// @address 0x3864d0 ?update_control@c_vehicle_type_human_jeep@@QAAXJ@Z
 void c_vehicle_type_human_jeep::update_control(long index) {
  vehicle_datum *v=human_jeep_datum_get(index,2);
  const s_vehicle_human_jeep_definition *definition=human_jeep_definition_get(v->object.definition_index);
@@ -84,7 +84,7 @@ static __forceinline float human_jeep_normalize3d(real_vector3d *vector) {
  else length=0.0f;
  return length;
 }
-// @address 0x370690 ?update_physics@c_vehicle_type_human_jeep@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
+// @address 0x3865b0 ?update_physics@c_vehicle_type_human_jeep@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
 void c_vehicle_type_human_jeep::update_physics(long vehicle_index,s_havok_vehicle_physics_instance *instance) {
  float tick_length=human_jeep_game_tick_length();
  vehicle_datum *vehicle=human_jeep_physics_vehicle_get(vehicle_index);
@@ -167,7 +167,7 @@ void c_vehicle_type_human_jeep::update_physics(long vehicle_index,s_havok_vehicl
   }
  }
 }
-// @address 0x370c30 ?process_animation_channels@c_vehicle_type_human_jeep@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
+// @address 0x386b50 ?process_animation_channels@c_vehicle_type_human_jeep@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
 void c_vehicle_type_human_jeep::process_animation_channels(long vehicle_index, animation_callback callback,
     void *context, c_animation_channel *channel, bool find_animations)
 {
@@ -197,10 +197,10 @@ void c_vehicle_type_human_jeep::process_animation_channels(long vehicle_index, a
      vehicle_impulse_channel_node_preprocess_callback(vehicle_index, render_model,
          (vehicles_animation_channel *)channel, turning_value, 0.0f, 1.0f, context);
 }
-// @address 0x370e88 ?compute_function_value@c_vehicle_type_human_jeep@@QAA_NJJPAMPA_N@Z
+// @address 0x386da8 ?compute_function_value@c_vehicle_type_human_jeep@@QAA_NJJPAMPA_N@Z
 bool c_vehicle_type_human_jeep::compute_function_value(long vehicle_index, long function_name, float *value,
     bool *active) {
- // match: 0x370e88: pointer __restrict qualifier prevents alias reload
+ // match: 0x386da8: pointer __restrict qualifier prevents alias reload
  vehicle_datum *__restrict vehicle=(vehicle_datum *)object_get_and_verify_type(vehicle_index,_object_mask_vehicle);
  const s_vehicle_human_jeep_definition *definition=TAG_GET('vehi', vehicle_definition,
      vehicle->object.definition_index)->jeep;

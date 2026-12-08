@@ -1,6 +1,6 @@
 // blamlibxbox/s3tc.obj: from the records 0x1619c0 0x161c58 0x2feac8
 // @flags /TP /O2 /Oc
-// @address 0x2feac8 ?decode_xenon_dxt5a_block_single_pixel@HaloS3TC@@YAJQAEJJ@Z
+// @address 0x314960 ?decode_xenon_dxt5a_block_single_pixel@HaloS3TC@@YAJQAEJJ@Z
 #include <ppcintrinsics.h>
 #include <stdlib.h>
 #include "bitmaps/s3tc/s3tc.h"
@@ -24,7 +24,7 @@ long HaloS3TC::decode_xenon_dxt5a_block_single_pixel(unsigned char *const block,
         unsigned long words[2];
     } bits;
     bits.packed = *(unsigned __int64 *)block;
-    // match: 0x2feac8: preserve word-based byte swapping; natural shifts changed this tuned body in check 3.
+    // match: 0x314960: preserve word-based byte swapping; natural shifts changed this tuned body in check 3.
     unsigned __int64 data = ((unsigned __int64)_byteswap_ulong(bits.words[1]) << 32) | _byteswap_ulong(bits.words[0]);
     data = swap_bits_mask_shift(data, 0x00FF00FF00FF00FFui64, 8);
 
@@ -62,7 +62,7 @@ static __forceinline void decode_color(const unsigned short *packed, S3TC_COLOR 
  result.c[2] |= result.c[2] >> 5;
  *color = result;
 }
-// @address 0x161c58 ?DecodeBlockRGB__single_pixel@HaloS3TC@@YAXPBUS3TCBlockRGB@1@PAUS3TC_COLOR@1@FF_N@Z
+// @address 0x171cc8 ?DecodeBlockRGB__single_pixel@HaloS3TC@@YAXPBUS3TCBlockRGB@1@PAUS3TC_COLOR@1@FF_N@Z
 void HaloS3TC::DecodeBlockRGB__single_pixel(const S3TCBlockRGB *block, S3TC_COLOR *color, short u, short v, bool allow_color_key) {
  if (block == 0) {
   memset(color, 0, sizeof(S3TC_COLOR));
@@ -95,7 +95,7 @@ void HaloS3TC::DecodeBlockRGB__single_pixel(const S3TCBlockRGB *block, S3TC_COLO
   *color = colors[(block->bits >> (u * 2 + v * 8)) & 3];
  }
 }
-// @address 0x1619c0 ?DecodeBlockAlpha3__single_pixel@HaloS3TC@@YAXPBUS3TCBlockAlpha3@1@PAUS3TC_COLOR@1@FF@Z
+// @address 0x171a30 ?DecodeBlockAlpha3__single_pixel@HaloS3TC@@YAXPBUS3TCBlockAlpha3@1@PAUS3TC_COLOR@1@FF@Z
 void HaloS3TC::DecodeBlockAlpha3__single_pixel(const S3TCBlockAlpha3 *source,S3TC_COLOR *color,short u,short v) {
  S3TCBlockAlpha3 block;
  memcpy(&block,source,sizeof(block));

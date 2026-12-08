@@ -17,7 +17,7 @@ static __forceinline style_definition *tag_get_or_null(int tag_index)
   return definition;
 }
 
-// @address 0xb4710 ?actor_get_task_style@@YAPAUstyle_definition@@J@Z
+// @address 0xc44f8 ?actor_get_task_style@@YAPAUstyle_definition@@J@Z
 style_definition *actor_get_task_style(long actor_index)
 {
   style_definition *definition = 0;
@@ -35,17 +35,17 @@ style_definition *actor_get_task_style(long actor_index)
   return definition;
 }
 
-// @address 0x72d070 ?global_style_status_mapping@@3PAFA
+// @address 0x74d070 ?global_style_status_mapping@@3PAFA
 short global_style_status_mapping[] = { 1, 2, 3 };
 
-// @address 0x72d078 ?global_attitude_names@@3PAPBDA
+// @address 0x74d078 ?global_attitude_names@@3PAPBDA
 const char *global_attitude_names[] = {
     "Normal",
     "Timid",
     "Aggressive",
 };
 
-// @address 0x72d084 ?global_subattitude_names@@3PAPBDA
+// @address 0x74d084 ?global_subattitude_names@@3PAPBDA
 const char *global_subattitude_names[] = {
     "Default",
     "Normal",

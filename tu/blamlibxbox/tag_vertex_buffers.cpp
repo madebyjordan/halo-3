@@ -7,7 +7,7 @@
 #include "tag_files/tag_vertex_buffer_types.h"
 #include "tag_files/tag_vertex_buffers.h"
 
-// @address 0x287210 ?tag_d3d_vertex_buffer_fixup@@YA_NPAUs_tag_interop@@PAVc_tag_interop_verifier@@@Z
+// @address 0x2986d8 ?tag_d3d_vertex_buffer_fixup@@YA_NPAUs_tag_interop@@PAVc_tag_interop_verifier@@@Z
 bool tag_d3d_vertex_buffer_fixup(s_tag_interop *value, c_tag_interop_verifier *verifier)
 {
     s_render_vertex_buffer_descriptor *vertex_buffer = (s_render_vertex_buffer_descriptor *)(void *)value->descriptor;
@@ -21,7 +21,7 @@ bool tag_d3d_vertex_buffer_fixup(s_tag_interop *value, c_tag_interop_verifier *v
     return true;
 }
 
-// @address 0x287278 ?tag_d3d_index_buffer_fixup@@YA_NPAUs_tag_interop@@PAVc_tag_interop_verifier@@@Z
+// @address 0x298740 ?tag_d3d_index_buffer_fixup@@YA_NPAUs_tag_interop@@PAVc_tag_interop_verifier@@@Z
 bool tag_d3d_index_buffer_fixup(s_tag_interop *value, c_tag_interop_verifier *verifier)
 {
     s_render_index_buffer_descriptor *index_buffer = (s_render_index_buffer_descriptor *)(void *)value->descriptor;
@@ -34,13 +34,13 @@ bool tag_d3d_index_buffer_fixup(s_tag_interop *value, c_tag_interop_verifier *ve
     return true;
 }
 
-// @address 0x42d380 ?tag_d3d_vertex_buffer_teardown@@YA_NPAUs_tag_interop@@@Z
+// @address 0x55a910 ?tag_d3d_vertex_buffer_teardown@@YA_NPAUs_tag_interop@@@Z
 bool tag_d3d_vertex_buffer_teardown(s_tag_interop *)
 {
     return true;
 }
 
-// @address 0x42d380 ?tag_d3d_index_buffer_teardown@@YA_NPAUs_tag_interop@@@Z
+// @address 0x55a910 ?tag_d3d_index_buffer_teardown@@YA_NPAUs_tag_interop@@@Z
 bool tag_d3d_index_buffer_teardown(s_tag_interop *)
 {
     return true;

@@ -50,7 +50,7 @@ static __forceinline void scarab_rotate_vector_about_axis(real_vector3d *vector,
     vector->k = axis->k * scale + vector->k * cosine - cross_k * sine;
 }
 
-// @address 0x56e2b8 ?steering_control@@YAXJJMPATreal_vector2d@@PATreal_vector3d@@1@Z
+// @address 0x5880b8 ?steering_control@@YAXJJMPATreal_vector2d@@PATreal_vector3d@@1@Z
 void steering_control(long actor_index, long object_index, float offset, real_vector2d *forward, real_vector3d *desired, real_vector3d *result)
 {
     (void)offset;
@@ -79,7 +79,7 @@ void steering_control(long actor_index, long object_index, float offset, real_ve
     *result = direction;
 }
 
-// @address 0x56e488 ?stationary_steering_control@@YAXJJPATreal_vector2d@@PATreal_vector3d@@@Z
+// @address 0x588288 ?stationary_steering_control@@YAXJJPATreal_vector2d@@PATreal_vector3d@@@Z
 void stationary_steering_control(long actor_index, long object_index, real_vector2d *forward, real_vector3d *result)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -106,7 +106,7 @@ static __forceinline bool actor_moving_giant_scarab_unit_pathfinding_is_attached
     return (((unit_datum *)object_header_get(unit_index)->datum)->unit.flags400 & 1) != 0;
 }
 
-// @address 0xc6b00 ?actor_move_calculate_giant_scarab_movement@@YA?AW4e_movement_result@@JJPATreal_vector3d@@00F@Z
+// @address 0xd6920 ?actor_move_calculate_giant_scarab_movement@@YA?AW4e_movement_result@@JJPATreal_vector3d@@00F@Z
 e_movement_result actor_move_calculate_giant_scarab_movement(
     long actor_index, long object_index, real_vector3d *movement, real_vector3d *desired, real_vector3d *result, short iteration)
 {

@@ -1,7 +1,7 @@
 // hkinternal/hkMoppAabbCastVirtualMachine.obj: from the records 0x69ddd0 0x69ef30
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x69ddd0 ?query_ray_on_tree@phys_bvh_aabb_cast_vm@@IAAXPBUphys_bvh_aabb_cast_vm_query_int@@PBEQAUphys_bvh_aabb_cast_vm_query_float@@H@Z
+// @address 0x6b40f0 ?query_ray_on_tree@phys_bvh_aabb_cast_vm@@IAAXPBUphys_bvh_aabb_cast_vm_query_int@@PBEQAUphys_bvh_aabb_cast_vm_query_float@@H@Z
 #include "phys/phys_base.h"
 #include "phys/phys_collide.h"
 #include "phys/phys_solver_check.h"
@@ -20,7 +20,7 @@
 
 
 extern "C" {
-// @address 0x7ceb7d g_havok_flyingcolors_mopp_aabb_cast
+// @address 0x7efbfd g_havok_flyingcolors_mopp_aabb_cast
 char g_havok_flyingcolors_mopp_aabb_cast;
 }
 
@@ -59,7 +59,7 @@ __forceinline void phys_bvh_aabb_cast_vm::add_cast_hit(unsigned int key, const u
     m_early_hit_frac = m_cast_collector->get_early_out_distance();
 }
 
-// @address 0x69ddd0
+// @address 0x6b40f0
 void phys_bvh_aabb_cast_vm::query_ray_on_tree(const phys_bvh_aabb_cast_vm_query_int *query, const unsigned char *PC,
     phys_bvh_aabb_cast_vm_query_float *const float_query, int bvh_chunk_offset)
 {
@@ -583,7 +583,7 @@ split_compare:
     }
 }
 
-// @address 0x69ef30 ?trace_aabb_cast@phys_bvh_aabb_cast_vm@@QAAXABUphys_bvh_aabb_cast_input@1@AAVphys_hit_collector@@PAV3@@Z
+// @address 0x6b5250 ?trace_aabb_cast@phys_bvh_aabb_cast_vm@@QAAXABUphys_bvh_aabb_cast_input@1@AAVphys_hit_collector@@PAV3@@Z
 void phys_bvh_aabb_cast_vm::trace_aabb_cast(const phys_bvh_aabb_cast_input &input, phys_hit_collector &cast_hit_collector, phys_hit_collector *start_collector)
 {
     if (g_havok_flyingcolors_mopp_aabb_cast == 0) {

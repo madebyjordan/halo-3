@@ -35,7 +35,7 @@ private:
     s_matchmaking_session_properties m_advertised_properties;
     unsigned long m_progress_update_time;
     unsigned long m_qos_update_time;
-    // match: 0x3e6b38: the address state is eight-byte aligned and cleared with doubleword stores.
+    // match: 0x3ff8b0: the address state is eight-byte aligned and cleared with doubleword stores.
     __declspec(align(8)) s_life_cycle_session_address_state m_address_state;
 };
 

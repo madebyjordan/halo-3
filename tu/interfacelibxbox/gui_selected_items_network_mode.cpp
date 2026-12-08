@@ -2,18 +2,18 @@
 // @flags /TP /O2 /Oc
 #include "cseries/cseries.h"
 #include "memory/static_arrays.h"
-// @address 0x4f3b60 ?initialize@c_gui_network_mode_category_datasource@@UAA_NJ@Z
-// @address 0x4f3c00 ?add_category@c_gui_network_mode_category_datasource@@AAAXJJW4e_network_mode_category@@W4e_network_mode_choice@@_N@Z
-// @address 0x4f3e08 ?initialize@c_gui_network_mode_subitem_selectable_item_datasource@@UAA_NJW4e_network_mode_category@@@Z
-// @address 0x4f3ef0 ?add_subitem@c_gui_network_mode_subitem_selectable_item_datasource@@AAAXJJW4e_network_mode_category@@W4e_network_mode_choice@@@Z
-// @address 0x491d68 ??0c_gui_simple_selected_item@@QAA@W4e_gui_selected_item_type@@PB_W1W4e_special_item_type@c_gui_selected_item@@W4e_gui_selected_item_location@@JJ@Z
-// @address 0x1bfeb8 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
-// @address 0x4f3db0 ?get_gui_selected_item@c_gui_network_mode_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
-// @address 0x4f3d58 ?get_integer_value@c_gui_network_mode_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f3de0 ?get_string_id_value@c_gui_network_mode_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f4088 ?get_integer_value@c_gui_network_mode_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f40d0 ?get_text_value@c_gui_network_mode_subitem_selectable_item_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4f4168 ?get_string_id_value@c_gui_network_mode_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x50d9f0 ?initialize@c_gui_network_mode_category_datasource@@UAA_NJ@Z
+// @address 0x50da90 ?add_category@c_gui_network_mode_category_datasource@@AAAXJJW4e_network_mode_category@@W4e_network_mode_choice@@_N@Z
+// @address 0x50dc68 ?initialize@c_gui_network_mode_subitem_selectable_item_datasource@@UAA_NJW4e_network_mode_category@@@Z
+// @address 0x50dd50 ?add_subitem@c_gui_network_mode_subitem_selectable_item_datasource@@AAAXJJW4e_network_mode_category@@W4e_network_mode_choice@@@Z
+// @address 0x4a8fe0 ??0c_gui_simple_selected_item@@QAA@W4e_gui_selected_item_type@@PB_W1W4e_special_item_type@c_gui_selected_item@@W4e_gui_selected_item_location@@JJ@Z
+// @address 0x1cfd40 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
+// @address 0x50dfa0 ?get_gui_selected_item@c_gui_network_mode_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
+// @address 0x50dbe8 ?get_integer_value@c_gui_network_mode_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x50dc40 ?get_string_id_value@c_gui_network_mode_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x50de98 ?get_integer_value@c_gui_network_mode_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x50dee0 ?get_text_value@c_gui_network_mode_subitem_selectable_item_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x50df78 ?get_string_id_value@c_gui_network_mode_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
 
 #include "interface/user_interface.h"
 #include "text/unicode.h"
@@ -57,18 +57,18 @@ typedef char network_mode_category_count_offset[
 typedef char network_mode_subitem_size[(sizeof(void *) != 4 || sizeof(c_gui_network_mode_subitem_selectable_item_datasource) == 0x700) ? 1 : -1];
 
 
-// @address 0x56d78 ??_7c_gui_network_mode_category_datasource@@6B@
-// @address 0x4c0ee0 ??_Gc_gui_network_mode_category_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_gui_network_mode_category_datasource@@UAAPAXI@Z
-// @address 0x4f3ae0 ??0?$c_static_array@Vc_gui_network_mode_selected_item@@$02@@QAA@XZ
+// @address 0x57c38 ??_7c_gui_network_mode_category_datasource@@6B@
+// @address 0x5040a8 ??_Gc_gui_network_mode_category_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_gui_network_mode_category_datasource@@UAAPAXI@Z
+// @address 0x50d970 ??0?$c_static_array@Vc_gui_network_mode_selected_item@@$02@@QAA@XZ
 c_gui_network_mode_category_datasource::c_gui_network_mode_category_datasource(c_gui_screen_widget *screen) :
     c_gui_ordered_data(), m_selected_item_count(0), m_screen(screen)
 {
 }
 
-// @address 0x56de8 ??_7c_gui_network_mode_subitem_selectable_item_datasource@@6B@
-// @address 0x4c0ee0 ??_Gc_gui_network_mode_subitem_selectable_item_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_gui_network_mode_subitem_selectable_item_datasource@@UAAPAXI@Z
+// @address 0x57ca8 ??_7c_gui_network_mode_subitem_selectable_item_datasource@@6B@
+// @address 0x5040a8 ??_Gc_gui_network_mode_subitem_selectable_item_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_gui_network_mode_subitem_selectable_item_datasource@@UAAPAXI@Z
 c_gui_network_mode_subitem_selectable_item_datasource::c_gui_network_mode_subitem_selectable_item_datasource(c_gui_screen_widget *screen) :
     c_gui_ordered_data(), m_selected_item_count(0), m_screen(screen)
 {
@@ -233,13 +233,13 @@ bool c_gui_network_mode_subitem_selectable_item_datasource::get_string_id_value(
     return found;
 }
 
-// @address 0x4f4190 ?get_current_item_count_internal@c_gui_network_mode_subitem_selectable_item_datasource@@MAAJXZ
+// @address 0x50dfd0 ?get_current_item_count_internal@c_gui_network_mode_subitem_selectable_item_datasource@@MAAJXZ
 long c_gui_network_mode_subitem_selectable_item_datasource::get_current_item_count_internal()
 {
     return m_selected_item_count;
 }
 
-// @address 0x4f4038 ?get_column_names@c_gui_network_mode_category_datasource@@UAAXQAJPAJ@Z
+// @address 0x50a118 ?get_column_names@c_gui_network_mode_category_datasource@@UAAXQAJPAJ@Z
 void c_gui_network_mode_category_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -249,7 +249,7 @@ void c_gui_network_mode_category_datasource::get_column_names(long *const column
     ++*column_count;
 }
 
-// @address 0x4f40d0 ?get_text_value@c_gui_network_mode_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x50dee0 ?get_text_value@c_gui_network_mode_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_network_mode_category_datasource::get_text_value(long element_handle, long value_name, c_static_wchar_string<1024> *value)
 {
     bool found = false;
@@ -270,7 +270,7 @@ bool c_gui_network_mode_category_datasource::get_text_value(long element_handle,
     return found;
 }
 
-// @address 0x4f3db0 ?get_gui_selected_item@c_gui_network_mode_category_datasource@@UBAPBVc_gui_selected_item@@J@Z
+// @address 0x50dfa0 ?get_gui_selected_item@c_gui_network_mode_category_datasource@@UBAPBVc_gui_selected_item@@J@Z
 const c_gui_selected_item *c_gui_network_mode_category_datasource::get_gui_selected_item(long element_handle) const
 {
     const c_gui_network_mode_selected_item *result =
@@ -279,13 +279,13 @@ const c_gui_selected_item *c_gui_network_mode_category_datasource::get_gui_selec
     return (const c_gui_selected_item *)result;
 }
 
-// @address 0x4f4190 ?get_current_item_count_internal@c_gui_network_mode_category_datasource@@MAAJXZ
+// @address 0x50dfd0 ?get_current_item_count_internal@c_gui_network_mode_category_datasource@@MAAJXZ
 long c_gui_network_mode_category_datasource::get_current_item_count_internal()
 {
     return m_selected_item_count;
 }
 
-// @address 0x4f4038 ?get_column_names@c_gui_network_mode_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
+// @address 0x50a118 ?get_column_names@c_gui_network_mode_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
 void c_gui_network_mode_subitem_selectable_item_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;

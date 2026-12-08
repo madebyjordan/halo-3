@@ -1,31 +1,31 @@
 // graphicslibxbox/render_objects_static_lighting.obj: from the records 0xd1468 0xf0608 0x149590 0x149720 0x149a00 0x149a20 0x159710 0x159b10 0x159f78 0x15a168 0x15a430 0x15b500 0x15be20 0x15beb0 0x15c608 0x15ca08 0x1634d0 0x16aa78 0x1706b0 0x17c5b8 0x23d820 0x23d9f8 0x44cbd0 0x44eb80 0x44eb98 0x44ec60 0x44f448 0x44f740 0x44f7d0 0x51e398 0x57f068 0x5804a0 0x5805b0 0x580628
-// @address 0xd1468 ?arccosine@@YAMM@Z
-// @address 0x11df70c g_director_globals
-// @address 0x7f4310 g_object_marker_globals
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
-// @address 0x9e7ea0 g_visibility_globals
-// @address 0x11df7dc g_static_lighting_effect_attachments
-// @address 0x11df878 g_object_message_queue
-// @address 0x11df8c0 g_cinematic_light_globals
+// @address 0xe1290 ?arccosine@@YAMM@Z
+// @address 0x1201f0c g_director_globals
+// @address 0x815390 g_object_marker_globals
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0xa09f50 g_visibility_globals
+// @address 0x1201fdc g_static_lighting_effect_attachments
+// @address 0x1202078 g_object_message_queue
+// @address 0x12020c0 g_cinematic_light_globals
 // @compiler xdk6130
-// @address 0x11df710 g_cached_object_render_states
+// @address 0x1201f10 g_cached_object_render_states
 // @flags /TP /O2 /Oc
-// @address 0xf0608 ?interpolate_scalar@@YAXPAMMM@Z
-// @address 0x149720 ?object_get_cached_render_state@@YAJJ@Z
-// @address 0x15a430 ?render_object_is_first_person@@YA_NJJ@Z
-// @address 0x15be20 ?interpolate_value_perceptual@@YAMMMM@Z
-// @address 0x15beb0 ?render_object_update_change_colors@@YAXJ_N@Z
-// @address 0x1706b0 render_object_initialize_setup
-// @address 0x17c5b8 object_get_cached_render_lighting
-// @address 0x23d820 render_static_lighting_accumulate_sample
-// @address 0x44cbd0 xmmatrix_determinant
-// @address 0x44eb80 render_objects_set_cached_base_address
-// @address 0x44f740 ?render_object_invalidate_render_state@@YAXJ@Z
-// @address 0x321420 ?add_message@?$t_message_queue@Us_object_render_thread_message@@$0IAA@@@QAAXPBUs_object_render_thread_message@@@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x3174d0 ?reset_object_cached_render_state@@YAXJ@Z
+// @address 0x1004d0 ?interpolate_scalar@@YAXPAMMM@Z
+// @address 0x159790 ?object_get_cached_render_state@@YAJJ@Z
+// @address 0x16a4a0 ?render_object_is_first_person@@YA_NJJ@Z
+// @address 0x16be90 ?interpolate_value_perceptual@@YAMMMM@Z
+// @address 0x16bf20 ?render_object_update_change_colors@@YAXJ_N@Z
+// @address 0x180728 render_object_initialize_setup
+// @address 0x18c630 object_get_cached_render_lighting
+// @address 0x24e3d0 render_static_lighting_accumulate_sample
+// @address 0x4639e8 xmmatrix_determinant
+// @address 0x465998 render_objects_set_cached_base_address
+// @address 0x466558 ?render_object_invalidate_render_state@@YAXJ@Z
+// @address 0x337248 ?add_message@?$t_message_queue@Us_object_render_thread_message@@$0IAA@@@QAAXPBUs_object_render_thread_message@@@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x32d308 ?reset_object_cached_render_state@@YAXJ@Z
 
 #include "render/render_static_lighting_storage.h"
 #include "camera/saved_film_director_storage.h"
@@ -137,12 +137,12 @@
 #include "objects/scenery.h"
 #include "render/render_first_person_globals_types.h"
 
-// @address 0x7c61e4 g_render_object_time_fade_scale
+// @address 0x7e6c64 g_render_object_time_fade_scale
 extern "C" {
 float g_render_object_time_fade_scale = 3.125f;
 }
 
-// @address 0x825fb0 render_object_globals
+// @address 0x847b38 render_object_globals
 s_render_object_first_person_globals render_object_globals;
 
 class c_camera_fx_values;
@@ -166,7 +166,7 @@ typedef char static_lighting_machine_size[(sizeof(s_lightmap_machine_probe) == 4
 
 // A type 2 object inherits its first-person ownership from its parent.
 
-// match: 0x44f448: inline keeps interpolate_vector3d at 756 bytes; out of line it links 152 bytes short
+// match: 0x466260: inline keeps interpolate_vector3d at 756 bytes; out of line it links 152 bytes short
 #if defined(_XBOX) && !defined(__clang__)
 inline void interpolate_scalar(float *value, float target, float rate)
 #else
@@ -197,9 +197,9 @@ bool render_object_is_first_person(long player_index, long object_index)
     return is_first_person;
 }
 
-// @address 0x44a218 ?initialize_default_shader_extern_info@@YAXPAUs_shader_extern_info@@@Z
+// @address 0x461030 ?initialize_default_shader_extern_info@@YAXPAUs_shader_extern_info@@@Z
 
-// @address 0xde710 ?object_get_function_value_simple@@YAMJJJ@Z
+// @address 0xee560 ?object_get_function_value_simple@@YAMJJJ@Z
 
 static __forceinline s_visibility_cached_object_render_state *render_objects_static_lighting_cached_get(long index)
 {
@@ -374,11 +374,11 @@ long object_get_cached_render_state(long object_index)
     return result;
 }
 
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
 // Allocator of the cached object render states (region 2 on Xbox 32-bit, region 4 on PC 64-bit).
 
-// @address 0x149a00 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_cached_object_render_states_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x159a70 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_cached_object_render_states_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_cached_object_render_states_allocator>::deallocate(void *memory)
@@ -391,11 +391,11 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
 #endif
 }
 
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
 
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
 
-// @address 0x149a20 render_object_compute_light_scale
+// @address 0x159a90 render_object_compute_light_scale
 extern "C" void render_object_compute_light_scale(long object_index, const float *unused_a, const float *unused_b,
     const float *unused_c, float *result)
 {
@@ -583,7 +583,7 @@ static __forceinline void render_objects_static_lighting_clear_all_object_render
 {
     for (long i = 0; i < g_object_render_data_count; ++i) ((long *)g_object_render_data)[i] = -1;
 }
-// @address 0x44eb98 ?render_objects_reset_render_state@@YAXJ@Z
+// @address 0x4659b0 ?render_objects_reset_render_state@@YAXJ@Z
 void render_objects_reset_render_state(long unused)
 {
     render_objects_static_lighting_clear_all_object_render_data();
@@ -614,7 +614,7 @@ void render_object_invalidate_render_state(long object_index)
     }
 }
 
-// @address 0x44f7d0 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_cached_object_render_states_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x4665e8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_cached_object_render_states_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_cached_object_render_states_allocator>::allocate(unsigned int size, const char *name)
@@ -638,7 +638,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
 #endif
 }
 
-// @address 0x51e398 ?__tls_set_g_cached_object_render_states_allocator@@YAXPAX@Z
+// @address 0x538208 ?__tls_set_g_cached_object_render_states_allocator@@YAXPAX@Z
 void __tls_set_g_cached_object_render_states_allocator(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_ai_dialogue_records, (s_data_array *)object);
@@ -667,7 +667,7 @@ extern "C" void render_static_lighting_accumulate_sample(float *out, const float
     out[13] = out[13] > in[13] * t ? out[13] : in[13] * t;
 }
 
-// @rdata 0x82024c00..0x82024c50
+// @rdata 0x82024c60..0x82024cb0
 static const s_transparent_sample_table k_sample_table = {
     {{0.0f, 0.0f}, {-0.5f, 0.5f}, {0.5f, 0.5f}, {-0.5f, -0.5f}, {0.5f, -0.5f}, {-1.0f, 0.0f}, {1.0f, 0.0f}, {0.0f,
         1.0f}, {0.0f, -1.0f}},
@@ -682,8 +682,8 @@ static __forceinline real_plane3d *render_objects_static_lighting_copy_plane(con
     return result;
 }
 
-// @address 0x1634d0 render_objects_add_transparent_element
-// match: 0x1634d0: noalias declaration preserves caller live registers
+// @address 0x173540 render_objects_add_transparent_element
+// match: 0x173540: noalias declaration preserves caller live registers
 extern "C" __declspec(noalias) bool render_objects_add_transparent_element(const real_point3d *point, const
     real_plane3d *plane,
     float bias, e_transparent_sort_layer sort_layer, void (*callback)(const void *, long),
@@ -805,7 +805,7 @@ extern "C" __declspec(noalias) bool render_objects_add_transparent_element(const
     return result;
 }
 
-// @address 0x23d9f8 render_objects_compute_effect_weight
+// @address 0x24e5a8 render_objects_compute_effect_weight
 extern "C" float render_objects_compute_effect_weight(s_screen_effect_response *params, float input, float angle, float weight)
 {
     if ((params->flags & 2) == 0 && input > params->input_limit)
@@ -827,7 +827,7 @@ extern "C" float render_objects_compute_effect_weight(s_screen_effect_response *
 }
 // match: noalias declaration preserves caller live registers
 
-// @address 0x44f448 interpolate_vector3d
+// @address 0x466260 interpolate_vector3d
 extern "C" void interpolate_vector3d(real_vector3d *value, const real_vector3d *target, float rate)
 {
     const float epsilon = 0.0001f;
@@ -860,9 +860,9 @@ extern "C" void interpolate_vector3d(real_vector3d *value, const real_vector3d *
     }
 }
 
-// @address 0x5804a0 render_objects_decode_lightprobe
+// @address 0x596590 render_objects_decode_lightprobe
 extern "C" void render_objects_decode_lightprobe(const s_lightmap_half_rgb_probe *probe,
-    // match: 0x5804a0: pointer __restrict qualifier prevents alias reload
+    // match: 0x596590: pointer __restrict qualifier prevents alias reload
     const real_point3d *__restrict point, s_geometry_sample *result)
 {
     result->diffuse.i = 0.0f;
@@ -887,7 +887,7 @@ extern "C" void render_objects_decode_lightprobe(const s_lightmap_half_rgb_probe
 }
 // Callee returns 0/1; declared long so the caller keeps a plain copy (no bool narrow).
 
-// @address 0x5805b0 render_objects_sample_effect_lightprobe
+// @address 0x5966a0 render_objects_sample_effect_lightprobe
 extern "C" long render_objects_sample_effect_lightprobe(long p0, long object_index, const real_point3d *p2,
     s_effect_lightprobe_result *result)
 {
@@ -897,7 +897,7 @@ extern "C" long render_objects_sample_effect_lightprobe(long p0, long object_ind
     return (0 != ok) << 1;
 }
 
-// @address 0x580628 render_objects_get_sky_lightprobe
+// @address 0x596718 render_objects_get_sky_lightprobe
 extern "C" long render_objects_get_sky_lightprobe(long object_index, s_geometry_sample *info)
 {
     long result = 2;
@@ -968,7 +968,7 @@ extern "C" long render_objects_get_sky_lightprobe(long object_index, s_geometry_
     return result;
 }
 
-// @address 0x15c608 ?update@c_dynamic_cubemap_sample@@QAA_NPBTreal_point3d@@M@Z
+// @address 0x16c678 ?update@c_dynamic_cubemap_sample@@QAA_NPBTreal_point3d@@M@Z
 bool c_dynamic_cubemap_sample::update(const real_point3d *current_position, float /*blend*/)
 {
     bool result = false;
@@ -981,7 +981,7 @@ bool c_dynamic_cubemap_sample::update(const real_point3d *current_position, floa
     return result;
 }
 
-// @address 0x15b500 render_objects_interpolate_lightprobe
+// @address 0x16b570 render_objects_interpolate_lightprobe
 extern "C" bool render_objects_interpolate_lightprobe(
     s_geometry_sample *sample, const s_geometry_sample *target, float rate, long unused)
 {
@@ -1068,7 +1068,7 @@ extern "C" bool render_objects_interpolate_lightprobe(
     return result;
 }
 
-// @address 0x57f068 render_objects_apply_cinematic_lighting
+// @address 0x595158 render_objects_apply_cinematic_lighting
 extern "C" void render_objects_apply_cinematic_lighting(long object_index, render_lighting *lighting)
 {
     s_cinematic_light_globals *cinematic = g_cinematic_light_globals;
@@ -1102,11 +1102,11 @@ extern "C" void render_objects_apply_cinematic_lighting(long object_index, rende
 // Fallback static lighting used when no cached render state exists (536 bytes).
 
 extern "C" {
-// @address 0x11db0e8 g_fallback_render_lighting
+// @address 0x11fd880 g_fallback_render_lighting
 render_lighting g_fallback_render_lighting;
 }
 
-// @address 0x149590 ?object_update_cached_render_lighting@@YAPAUrender_lighting@@JM@Z
+// @address 0x159600 ?object_update_cached_render_lighting@@YAPAUrender_lighting@@JM@Z
 render_lighting *object_update_cached_render_lighting(long object_index, float value)
 {
     long ultimate_parent_index = -1;
@@ -1163,15 +1163,15 @@ render_lighting *object_update_cached_render_lighting(long object_index, float v
     return result;
 }
 
-// @address 0x8368d0 g_player_render_tuning
+// @address 0x85843c g_player_render_tuning
 extern "C" {
-// @address 0x730e50 g_shadow_fade_distance_scale
-// @address 0x737510 g_game_tuning_globals
+// @address 0x750e50 g_shadow_fade_distance_scale
+// @address 0x757510 g_game_tuning_globals
 
 }
 static __forceinline void *render_objects_static_lighting_fade_tag_get(long index)
 {
-    // match: 0x737510: value range assumption guides branch lowering
+    // match: 0x757510: value range assumption guides branch lowering
     __assume(index != -1);
     return global_tag_instances[datum_index_to_absolute_index(index)].definition;
 }
@@ -1203,8 +1203,8 @@ static __forceinline unsigned long render_objects_static_lighting_fade_split_vie
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" int __cdecl port_config_splitscreen_full_quality(void);
 #endif
-// @address 0x159b10 render_object_compute_fade
-// match: 0x159b10: pointer __restrict qualifier prevents alias reload
+// @address 0x169b80 render_object_compute_fade
+// match: 0x169b80: pointer __restrict qualifier prevents alias reload
 extern "C" void render_object_compute_fade(long object_index, float distance, unsigned char *__restrict fade)
 {
     fade[0] = 0;
@@ -1317,9 +1317,9 @@ static __forceinline float render_objects_static_lighting_fade_scale(float secon
     float fraction = PIN(seconds * 0.05f, 0.0f, 1.0f);
     return fraction * g_render_object_time_fade_scale + (1.0f - fraction);
 }
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float k_render_objects_static_lighting_alpha_minimum = 2.0f;
-// @address 0x159710 ?render_object_calculate_alphas@@YAXJPBTreal_point3d@@MJ_N1PAUrender_objects_static_lighting_hierarchy_levels@@@Z
+// @address 0x169780 ?render_object_calculate_alphas@@YAXJPBTreal_point3d@@MJ_N1PAUrender_objects_static_lighting_hierarchy_levels@@@Z
 void render_object_calculate_alphas(long object_index, const real_point3d *position, float, long object_type, bool
     time_fade,
     bool cached_alpha, render_objects_static_lighting_hierarchy_levels *alphas)
@@ -1332,7 +1332,7 @@ void render_object_calculate_alphas(long object_index, const real_point3d *posit
     if (view != 0)
     {
         const render_camera *camera = view->get_rasterizer_camera();
-        // match: 0x159710: the direct component differences preserve the component load schedule
+        // match: 0x169780: the direct component differences preserve the component load schedule
         real_vector3d distance_vector;
         distance_vector.i = position->x - camera->position.x;
         distance_vector.j = position->y - camera->position.y;
@@ -1441,14 +1441,14 @@ static __forceinline void render_objects_static_lighting_initialize_screen_effec
     color_floor->blue = zero;
 }
 
-// @address 0x16aa78 render_objects_compute_screen_effect
+// @address 0x17aaf0 render_objects_compute_screen_effect
 extern "C" void render_objects_compute_screen_effect(const real_point3d *position, const real_vector3d *forward,
     render_objects_screen_effect_settings *values, long player_index)
 {
     const float &zero = 0.0f;
     const float &one = 1.0f;
     scenario *scenario_definition = (scenario *)global_scenario;
-    // match: 0x16aa78: value range assumption guides branch lowering
+    // match: 0x17aaf0: value range assumption guides branch lowering
     __assume(scenario_definition != 0);
     render_objects_static_lighting_initialize_screen_effect(values, zero, one);
     long default_index = scenario_definition->screen_effect.index;
@@ -1466,7 +1466,7 @@ extern "C" void render_objects_compute_screen_effect(const real_point3d *positio
     {
         effects_node_attachment *attachment = &((effects_node_attachment
             *)g_static_lighting_effect_attachments->data)[datum_index_to_absolute_index(index)];
-        // match: 0x16aa78: value range assumption guides branch lowering
+        // match: 0x17aaf0: value range assumption guides branch lowering
         __assume(attachment != 0);
         real_vector3d displacement;
         displacement.k = attachment->world_point.z - position->z;
@@ -1536,7 +1536,7 @@ static __forceinline const __vector4 *render_objects_static_lighting_get_active_
     return planes;
 }
 
-// @address 0x15a168 render_objects_add_visible_object
+// @address 0x16a1d8 render_objects_add_visible_object
 extern "C" long render_objects_add_visible_object(long object_index, unsigned long view_index, float distance, float
     lighting_distance,
                             unsigned short *object_count, bool test_visibility, bool exclude_first_person, long
@@ -1641,7 +1641,7 @@ static __forceinline long render_objects_static_lighting_allocate_visible_hierar
     return -1;
 }
 
-// @address 0x159f78 render_objects_add_visible_hierarchy
+// @address 0x169fe8 render_objects_add_visible_hierarchy
 extern "C" long render_objects_add_visible_hierarchy(long object_index, const real_point3d *origin, float
     distance_scale,
                             unsigned long view_index, bool lit, bool shadow, bool fully_contained, long,
@@ -1722,7 +1722,7 @@ static __forceinline void render_objects_static_lighting_sample_compressed(
     render_objects_decode_lightprobe(probe, &point,  sample);
 }
 
-// @address 0x15ca08 render_objects_sample_lighting
+// @address 0x16ca78 render_objects_sample_lighting
 extern "C" bool render_objects_sample_lighting(long object_index, bool flag, s_geometry_sample *sample, long unused)
 {
     object_datum *object = object_get(object_index);
@@ -1732,10 +1732,10 @@ extern "C" bool render_objects_sample_lighting(long object_index, bool flag, s_g
             *)global_tag_instances[datum_index_to_absolute_index(object->definition_index)].definition;
     long model_index = definition->model.index;
     bool sky_only = render_objects_static_lighting_sample_model_flag(model_index, 8, global_tag_instances);
-    // match: 0x15ca08: const reference binding preserves temporary lifetime
+    // match: 0x16ca78: const reference binding preserves temporary lifetime
     const unsigned long &effects_only_value = (unsigned
         char)render_objects_static_lighting_sample_model_flag(model_index, 32, global_tag_instances);
-    // match: 0x15ca08: const reference binding preserves temporary lifetime
+    // match: 0x16ca78: const reference binding preserves temporary lifetime
     const unsigned char &effects_only = (unsigned char)effects_only_value;
     if (sky_only)
         return render_objects_static_lighting_sample_sky(render_objects_get_sky_lightprobe, object_index, sample);
@@ -1861,11 +1861,11 @@ extern "C" bool render_objects_sample_lighting(long object_index, bool flag, s_g
     return true;
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_render_objects_static_lighting_refresh_epsilon = 0.0001f;
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float k_render_objects_static_lighting_refresh_cubemap_rate = 0.1f;
-// @rdata 0x8203385c
+// @rdata 0x82033e58
 static const float k_render_objects_static_lighting_refresh_rate = 0.2f;
 
 static __forceinline void render_objects_static_lighting_refresh_cubemap(c_dynamic_cubemap_sample *sample, float rate)
@@ -1890,7 +1890,7 @@ static __forceinline float render_objects_static_lighting_refresh_distance3d(con
     return render_objects_static_lighting_refresh_magnitude3d(&delta);
 }
 
-// @address 0x44ec60 render_objects_refresh_lighting
+// @address 0x465a78 render_objects_refresh_lighting
 extern "C" void render_objects_refresh_lighting(long cached_index, long object_index, float value)
 {
     s_visibility_cached_object_render_state *state =

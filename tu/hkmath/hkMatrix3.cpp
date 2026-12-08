@@ -1,25 +1,25 @@
 // hkmath/hkMatrix3.obj: from the records 0x611c50 0x611ca0 0x611cb0 0x611ce8 0x611d48 0x611d88 0x611dd8 0x611ec8 0x611f58 0x612080 0x612148 0x612190 0x6121d8 0x612218 0x612270 0x612278 0x6122d0 0x612388 0x6123e8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x611c50 ?is_stream_ok@phys_mat3@@QBA?AVphys_bool@@XZ
-// @address 0x611ca0 ?get_identity@phys_mat3@@SAABV1@XZ
-// @address 0x611cb0 ?transpose_in_place@phys_mat3@@QAAXXZ
-// @address 0x611ce8 ?set_transpose@phys_mat3@@QAAXABV1@@Z
-// @address 0x611d48 ?set_mul@phys_mat3@@QAAXABVphys_simd_scalar@@ABV1@@Z
-// @address 0x611d88 ?add_scaled@phys_mat3@@QAAXABVphys_simd_scalar@@ABV1@@Z
-// @address 0x611dd8 ?is_approx_equal@phys_mat3@@QBA?AVphys_bool@@ABV1@M@Z
-// @address 0x611ec8 ?set_cross_skew_symmetric@phys_mat3@@QAAXABVphys_vec4@@@Z
-// @address 0x611f58 ?try_invert@phys_mat3@@QAA?AW4phys_result@@M@Z
-// @address 0x612080 ?invert_symmetric@phys_mat3@@QAAXXZ
-// @address 0x612148 ?add@phys_mat3@@QAAXABV1@@Z
-// @address 0x612190 ?sub@phys_mat3@@QAAXABV1@@Z
-// @address 0x6121d8 ?mul@phys_mat3@@QAAXABVphys_simd_scalar@@@Z
-// @address 0x612218 phys_mat3_set_mul_mat3
-// @address 0x612270 phys_mat3_invert_symmetric
-// @address 0x612278 ?set_mul@phys_mat3@@QAAXABV1@0@Z
-// @address 0x6122d0 ?set_mul_inverse@phys_mat3@@QAAXABV1@ABVphys_rotation@@@Z
-// @address 0x612388 ?mul@phys_mat3@@QAAXABV1@@Z
-// @address 0x6123e8 ?change_basis@phys_mat3@@QAAXABVphys_rotation@@@Z
+// @address 0x627e50 ?is_stream_ok@phys_mat3@@QBA?AVphys_bool@@XZ
+// @address 0x627ea0 ?get_identity@phys_mat3@@SAABV1@XZ
+// @address 0x627eb0 ?transpose_in_place@phys_mat3@@QAAXXZ
+// @address 0x627ee8 ?set_transpose@phys_mat3@@QAAXABV1@@Z
+// @address 0x627f48 ?set_mul@phys_mat3@@QAAXABVphys_simd_scalar@@ABV1@@Z
+// @address 0x627f88 ?add_scaled@phys_mat3@@QAAXABVphys_simd_scalar@@ABV1@@Z
+// @address 0x627fd8 ?is_approx_equal@phys_mat3@@QBA?AVphys_bool@@ABV1@M@Z
+// @address 0x6280c8 ?set_cross_skew_symmetric@phys_mat3@@QAAXABVphys_vec4@@@Z
+// @address 0x628158 ?try_invert@phys_mat3@@QAA?AW4phys_result@@M@Z
+// @address 0x628280 ?invert_symmetric@phys_mat3@@QAAXXZ
+// @address 0x628348 ?add@phys_mat3@@QAAXABV1@@Z
+// @address 0x628390 ?sub@phys_mat3@@QAAXABV1@@Z
+// @address 0x6283d8 ?mul@phys_mat3@@QAAXABVphys_simd_scalar@@@Z
+// @address 0x628418 phys_mat3_set_mul_mat3
+// @address 0x628470 phys_mat3_invert_symmetric
+// @address 0x628478 ?set_mul@phys_mat3@@QAAXABV1@0@Z
+// @address 0x6284d0 ?set_mul_inverse@phys_mat3@@QAAXABV1@ABVphys_rotation@@@Z
+// @address 0x628588 ?mul@phys_mat3@@QAAXABV1@@Z
+// @address 0x6285e8 ?change_basis@phys_mat3@@QAAXABVphys_rotation@@@Z
 #define PHYS_CONFIG_SIMD 1
 
 #include "phys/phys_base.h"

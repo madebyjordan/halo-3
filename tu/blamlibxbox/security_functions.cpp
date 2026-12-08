@@ -7,21 +7,21 @@
 #include "networking/session/network_session_parameters.h"
 #include "xbox/xboxkrnl.h"
 #include "xapi/rtlerror.h"
-// @address 0x19f0c0 security_initialize_hash
-// @address 0x19f1d0 security_verify_signature
-// @address 0x211440 ?length@?$c_static_string@$0EAA@@@QBAJXZ
-// @address 0x59e4f0 XHashMemoryBegin
-// @address 0x59e4f8 XHashMemoryUpdate
-// @address 0x59e500 XHashMemoryEnd
-// @address 0x70dd14 XeCryptBnDwLePkcs1Verify
+// @address 0x1af030 security_initialize_hash
+// @address 0x1af140 security_verify_signature
+// @address 0x221cb0 ?length@?$c_static_string@$0EAA@@@QBAJXZ
+// @address 0x5b4690 XHashMemoryBegin
+// @address 0x5b4698 XHashMemoryUpdate
+// @address 0x5b46a0 XHashMemoryEnd
+// @address 0x723ee4 XeCryptBnDwLePkcs1Verify
 
 // Offset and size of each signed block of the "01" module section, two words per block.
-// @rdata 0x8203aa80 alias
+// @rdata 0x8203b07c alias
 static const unsigned long k_security_section_entries[4] = { 0, 0x3800, 0x3800, 0x6800 };
 
-// match: 0x900c8: /Os joins both returns into one shared epilogue instead of an early blr
+// match: 0x9ff98: /Os joins both returns into one shared epilogue instead of an early blr
 #pragma optimize("s", on)
-// @address 0x900c8 security_get_module_handle
+// @address 0x9ff98 security_get_module_handle
 void *security_get_module_handle(const char *module_name)
 {
     void *module;
@@ -32,11 +32,11 @@ void *security_get_module_handle(const char *module_name)
     }
     return module;
 }
-// match: 0x900c8: ends the /Os region opened for security_get_module_handle
+// match: 0x9ff98: ends the /Os region opened for security_get_module_handle
 #pragma optimize("", on)
 
 
-// @address 0x19f058 ?security_calculate_hash@@YA_NPBDK_NPAUs_network_http_request_hash@@@Z
+// @address 0x1aefc8 ?security_calculate_hash@@YA_NPBDK_NPAUs_network_http_request_hash@@@Z
 bool security_calculate_hash(const char *data, unsigned long size, bool salted, s_network_http_request_hash *hash)
 {
     XHASH_STATE state;
@@ -112,8 +112,8 @@ template<long k_maximum_count> long c_static_string<k_maximum_count>::length() c
 }
 template long c_static_string<1024>::length() const;
 
-// @address 0x90020 security_get_section_data
-// match: 0x90020: pointer __restrict qualifier prevents alias reload
+// @address 0x9fef0 security_get_section_data
+// match: 0x9fef0: pointer __restrict qualifier prevents alias reload
 void security_get_section_data(long index, const void **address, unsigned long *__restrict size)
 {
     void *section_data = 0;

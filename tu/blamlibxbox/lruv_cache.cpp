@@ -3,20 +3,20 @@
 // @flags /TP /O2 /Oc
 #include "memory/data_types.h"
 #include "cseries/cseries.h"
-// @address 0x101518 ?lruv_idle@@YAXPAUs_lruv_cache@@@Z
-// @address 0x1015f0 ?lruv_block_new_at_index@@YAJPAUs_lruv_cache@@JJPAUs_lruv_cache_hole@@J@Z
-// @address 0x101748 lruv_block_initialize
-// @address 0x141a08 lruv_block_new
-// @address 0x2865a8 lruv_complete_request
-// @address 0x2865e0 ?lruv_new@@YAPAUs_lruv_cache@@PBDJJJPAXP6AX1J_N@ZP6A_N1J@ZP6AE1J@ZPAVc_allocation_base@@J@Z
-// @address 0x286710 ?lruv_setup@@YAXPAUs_lruv_cache@@PBDJPAXP6AX2J_N@ZP6A_N2J@ZP6AE2J@ZPAVc_allocation_base@@J@Z
-// @address 0x2867b8 ?lruv_delete@@YAXPAUs_lruv_cache@@@Z
-// @address 0x286810 ?lruv_flush@@YAXPAUs_lruv_cache@@@Z
-// @address 0x286888 lruv_should_use_hole
-// @address 0x286978 ?lruv_cache_find_hole@@YA_NPAUs_lruv_cache@@JJPAUs_lruv_cache_hole@@PAJPA_N@Z
-// @address 0x286c78 lruv_block_new_at_page
-// @address 0x286e08 lruv_block_delete
-// @address 0x4555f0 lruv_block_delete_internal
+// @address 0x1113e0 ?lruv_idle@@YAXPAUs_lruv_cache@@@Z
+// @address 0x1114b8 ?lruv_block_new_at_index@@YAJPAUs_lruv_cache@@JJPAUs_lruv_cache_hole@@J@Z
+// @address 0x111610 lruv_block_initialize
+// @address 0x151a78 lruv_block_new
+// @address 0x297a70 lruv_complete_request
+// @address 0x297aa8 ?lruv_new@@YAPAUs_lruv_cache@@PBDJJJPAXP6AX1J_N@ZP6A_N1J@ZP6AE1J@ZPAVc_allocation_base@@J@Z
+// @address 0x297bd8 ?lruv_setup@@YAXPAUs_lruv_cache@@PBDJPAXP6AX2J_N@ZP6A_N2J@ZP6AE2J@ZPAVc_allocation_base@@J@Z
+// @address 0x297c80 ?lruv_delete@@YAXPAUs_lruv_cache@@@Z
+// @address 0x297cd8 ?lruv_flush@@YAXPAUs_lruv_cache@@@Z
+// @address 0x297d50 lruv_should_use_hole
+// @address 0x297e40 ?lruv_cache_find_hole@@YA_NPAUs_lruv_cache@@JJPAUs_lruv_cache_hole@@PAJPA_N@Z
+// @address 0x298140 lruv_block_new_at_page
+// @address 0x2982d0 lruv_block_delete
+// @address 0x46c408 lruv_block_delete_internal
 
 #include <string.h>
 #include <ppcintrinsics.h>
@@ -102,7 +102,7 @@ s_lruv_cache *lruv_new(const char *name, long maximum_size, long page_size_bits,
     // The 64-bit port compares the pointer directly (a long truncates an address there).
     if (cache->maximum_page_count != 0 && cache->header.block_data != 0)
 #else
-    // match: 0x2865e0: the long-typed null check emits cmpwi; comparing the pointer emits cmplwi
+    // match: 0x297aa8: the long-typed null check emits cmpwi; comparing the pointer emits cmplwi
     if (cache->maximum_page_count != 0 && (long)cache->header.block_data != 0)
 #endif
         allocation_ratio = (cache->maximum_page_count / cache->header.block_data->maximum_count) << 3;
@@ -235,7 +235,7 @@ long lruv_block_new_at_index(s_lruv_cache *cache, long datum_index, long block_i
     return new_block_index;
 }
 
-// match: 0x101748: dropping __restrict reloads hole->previous_block_index (lwz r10,0(r29)) for the second test and recolors r7 to r9
+// match: 0x111610: dropping __restrict reloads hole->previous_block_index (lwz r10,0(r29)) for the second test and recolors r7 to r9
 extern "C" void lruv_block_initialize(s_lruv_cache *cache, const s_lruv_cache_hole *__restrict hole, long count, long block_index)
 {
     if (block_index != -1)
@@ -434,8 +434,8 @@ extern "C" void lruv_block_delete(s_lruv_cache *cache, long block_index, bool pu
     internal_critical_section_leave(critical_section);
 }
 
-// @address 0x7bbad8 g_rasterizer_text_glyph_cache
-// @address 0x93ddf0 g_font_globals
+// @address 0x7dc538 g_rasterizer_text_glyph_cache
+// @address 0x95fe50 g_font_globals
 
 extern "C" void lruv_block_delete_internal(c_font_cache *glyph_font_cache, int hardware_block_index)
 {
@@ -513,7 +513,7 @@ extern "C" long lruv_block_new(s_lruv_cache *cache, long datum_index, unsigned l
 }
 
 
-// @address 0x286c78 lruv_block_new_at_page
+// @address 0x298140 lruv_block_new_at_page
 extern "C" long lruv_block_new_at_page(s_lruv_cache *cache, long datum_index, long page_index, unsigned long size_in_bytes)
 {
     long result = -1;

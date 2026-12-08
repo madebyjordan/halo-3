@@ -63,8 +63,8 @@
 
 
 // @flags /TP /O2
-// @address 0x247fb0 ?__tls_set_g_device_groups_data_allocator@@YAXPAX@Z
-// @address 0x11df728 g_device_groups_data
+// @address 0x2593e8 ?__tls_set_g_device_groups_data_allocator@@YAXPAX@Z
+// @address 0x1201f28 g_device_groups_data
 extern "C" {
 __declspec(thread) s_data_array *g_device_groups_data;
 }
@@ -128,7 +128,7 @@ static __forceinline long devices_datum_new_with_value(float value, unsigned sho
 }
 }
 
-// @address 0x358408 ?devices_dispose@@YAXXZ
+// @address 0x36e2e0 ?devices_dispose@@YAXXZ
 void devices_dispose(void)
 {
     if (device_groups_non_gamestate) {
@@ -140,16 +140,16 @@ void devices_dispose(void)
     }
 }
 
-// @address 0x7f1955 device_groups_non_gamestate
+// @address 0x8129d5 device_groups_non_gamestate
 bool device_groups_non_gamestate;
-// @address 0x3583b0 ?devices_initialize@@YAXXZ
+// @address 0x36e288 ?devices_initialize@@YAXXZ
 void devices_initialize(void)
 {
     g_device_groups_data = (s_data_array *)data_new("device groups", 0x400, 0xc, 0, (c_allocation_base *)&g_device_groups_data_allocator);
     device_groups_non_gamestate = 0;
 }
 
-// @address 0x358458 ?devices_initialize_for_new_map@@YAXXZ
+// @address 0x36e330 ?devices_initialize_for_new_map@@YAXXZ
 void devices_initialize_for_new_map(void)
 {
     s_data_array *data = g_device_groups_data;
@@ -168,7 +168,7 @@ void devices_initialize_for_new_map(void)
 struct s_state;
 
 
-// @address 0x3585d0 ?device_unplace@@YAXJ@Z
+// @address 0x36e4a8 ?device_unplace@@YAXJ@Z
 void device_unplace(long object_index)
 {
     device_datum *device = (device_datum *)object_header_get(object_index)->datum;
@@ -201,13 +201,13 @@ void device_unplace(long object_index)
     device->power_and_overlay_control.target_position = 0.0f;
 }
 
-// @address 0x3586d8 ?device_delete@@YAXJ@Z
+// @address 0x36e5b0 ?device_delete@@YAXJ@Z
 void device_delete(long object_index)
 {
     device_unplace(object_index);
 }
 
-// @address 0x358840 ?device_group_get_from_scenario_index@@YAJF@Z
+// @address 0x36e718 ?device_group_get_from_scenario_index@@YAJF@Z
 long device_group_get_from_scenario_index(short scenario_index)
 {
     long group_index = -1;
@@ -220,7 +220,7 @@ long device_group_get_from_scenario_index(short scenario_index)
     return group_index;
 }
 
-// @address 0x358b60 device_has_actual_position
+// @address 0x36ea38 device_has_actual_position
 bool device_has_actual_position(long object_index, long, bool *out)
 {
     bool result = false;
@@ -235,7 +235,7 @@ bool device_has_actual_position(long object_index, long, bool *out)
 }
 
 // 0x358cf8 (dev: device_set_animation_changed(long))
-// @address 0x358cf8 ?device_set_animation_changed@@YAXJ@Z
+// @address 0x36ebd0 ?device_set_animation_changed@@YAXJ@Z
 void device_set_animation_changed(long object_index)
 {
     device_datum *device = (device_datum *)object_header_get(object_index)->datum;
@@ -250,7 +250,7 @@ void device_set_animation_changed(long object_index)
 }
 
 // 0x358d88 (dev: device_group_change_only_once_more_set(long,bool))
-// @address 0x358d88 ?device_group_change_only_once_more_set@@YAXJ_N@Z
+// @address 0x36ec60 ?device_group_change_only_once_more_set@@YAXJ_N@Z
 void device_group_change_only_once_more_set(long group_index, bool change_only_once_more)
 {
     if (group_index != -1) {
@@ -274,7 +274,7 @@ void device_group_change_only_once_more_set(long group_index, bool change_only_o
 }
 
 
-// @address 0x3588c0 ?device_set_power@@YAXJM@Z
+// @address 0x36e798 ?device_set_power@@YAXJM@Z
 void device_set_power(long device_index, float power)
 {
     if (device_index != -1) {
@@ -287,7 +287,7 @@ void device_set_power(long device_index, float power)
     }
 }
 
-// @address 0x358ae8 ?device_set_actual_position@@YAXJM@Z
+// @address 0x36e9c0 ?device_set_actual_position@@YAXJM@Z
 void device_set_actual_position(long object_index, float position)
 {
     if (object_index != -1) {
@@ -299,7 +299,7 @@ void device_set_actual_position(long object_index, float position)
     }
 }
 
-// @address 0x3593d0 ?device_group_new@@YAJMK@Z
+// @address 0x36f2a8 ?device_group_new@@YAJMK@Z
 long device_group_new(float value, unsigned long flags)
 {
     return devices_datum_new_with_value(value, flags);
@@ -309,7 +309,7 @@ const float k_device_animation_minimum_velocity = 0.0000001f;
 #define DEVICES_MIN(a, b) (((a) > (b)) ? (b) : (a))
 #define DEVICES_MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define DEVICES_PIN(v, lo, hi) ((DEVICES_MAX((v), (lo)) < (hi)) ? DEVICES_MAX((v), (lo)) : (hi))
-// @address 0x358ba8 ?device_group_set_actual_value@@YAXJM@Z
+// @address 0x36ea80 ?device_group_set_actual_value@@YAXJM@Z
 void device_group_set_actual_value(long device_group_index, float value)
 {
     if (device_group_index != -1) {
@@ -340,7 +340,7 @@ void device_group_set_actual_value(long device_group_index, float value)
     }
 }
 
-// @address 0x359438 ?setup_device_animation_control@@YAXPAUs_device_animation_control@@MMMMMM@Z
+// @address 0x36f310 ?setup_device_animation_control@@YAXPAUs_device_animation_control@@MMMMMM@Z
 void setup_device_animation_control(s_device_animation_control *control, float target_position, float duration,
     float acceleration_duration, float deceleration_duration, float initial_velocity, float final_velocity)
 {
@@ -414,7 +414,7 @@ static __forceinline void *devices_device_block_get(long object_index, const s_o
 struct render_model_definition;
 class c_model_animation_graph;
 struct s_animation_event_data;
-// @address 0x358530 ?device_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x36e408 ?device_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool device_new(long object_index, object_placement_data *placement, bool *out_of_memory)
 {
     device_datum *device = (device_datum *)object_header_get(object_index)->datum;
@@ -441,7 +441,7 @@ bool device_new(long object_index, object_placement_data *placement, bool *out_o
     return true;
 }
 
-// @address 0x3586e0 ?device_preprocess_node_orientations@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
+// @address 0x36e5b8 ?device_preprocess_node_orientations@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
 void device_preprocess_node_orientations(
     long object_index, const c_static_flags<255> *node_mask, long node_orientations_count, real_orientation *node_orientations)
 {
@@ -465,7 +465,7 @@ void device_preprocess_node_orientations(
     }
 }
 
-// @address 0x359ee8 ?device_set_overlay_track@@YA_NJJ@Z
+// @address 0x36fdc0 ?device_set_overlay_track@@YA_NJJ@Z
 bool device_set_overlay_track(long object_index, long value)
 {
     bool result = false;
@@ -498,7 +498,7 @@ bool device_set_overlay_track(long object_index, long value)
     return result;
 }
 
-// @address 0x359fd8 ?device_setup_position_animation_channel@@YA_NJJ@Z
+// @address 0x36feb0 ?device_setup_position_animation_channel@@YA_NJJ@Z
 bool device_setup_position_animation_channel(long object_index, long name)
 {
     bool success = false;
@@ -516,7 +516,7 @@ bool device_setup_position_animation_channel(long object_index, long name)
     return success;
 }
 
-// @address 0x35a088 ?device_setup_power_and_overlay_track_animation_channel@@YA_NJJ@Z
+// @address 0x36ff60 ?device_setup_power_and_overlay_track_animation_channel@@YA_NJJ@Z
 bool device_setup_power_and_overlay_track_animation_channel(long object_index, long animation_name)
 {
     bool success = false;
@@ -535,7 +535,7 @@ bool device_setup_power_and_overlay_track_animation_channel(long object_index, l
     return success;
 }
 
-// @address 0x35a138 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_device_groups_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x370010 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_device_groups_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_device_groups_data_allocator>::allocate(unsigned int size, const char *name)
@@ -545,7 +545,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x35a1d8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_device_groups_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x3700b0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_device_groups_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_device_groups_data_allocator>::deallocate(void *allocation)
@@ -574,9 +574,9 @@ static __forceinline object_datum *devices_position_track_object_get(long object
     return object_header_get(object_index)->datum;
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float devices_position_track_epsilon = 0.0001f;
-// @rdata 0x8202aed4
+// @rdata 0x8202b42c
 static const float devices_position_track_frames_to_seconds = 0.033333335f;
 
 
@@ -590,7 +590,7 @@ static __forceinline float devices_animation_control_update_velocity(s_device_an
     return DEVICES_PIN(control->velocity, minimum_velocity, maximum_velocity);
 }
 
-// @address 0x3595a8 device_update_animation_control
+// @address 0x36f480 device_update_animation_control
 extern "C" bool device_update_animation_control(long object_index, s_device_animation_control *control, const c_animation_manager *manager,
     c_animation_channel *channel, float playback_ratio, float *out_playback_ratio)
 {
@@ -645,7 +645,7 @@ extern "C" bool device_update_animation_control(long object_index, s_device_anim
     return finished;
 }
 
-// @address 0x3598c8 device_set_position_track
+// @address 0x36f7a0 device_set_position_track
 extern "C" bool device_set_position_track(long device_index, long animation_name, float interpolation_time)
 {
     bool result = false;
@@ -844,7 +844,7 @@ static __forceinline void devices_terminal_touched(long terminal_index, long uni
     }
 }
 
-// @address 0x359030 ?device_touched@@YAXJJ@Z
+// @address 0x36ef08 ?device_touched@@YAXJJ@Z
 void device_touched(long device_index, long unit_index)
 {
     device_datum *device = devices_touched_object_get(device_index);
@@ -900,7 +900,7 @@ static __forceinline bool devices_groups_allow_interaction(long device_index)
     return result;
 }
 
-// @address 0x359118 ?device_allow_interaction@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@@Z
+// @address 0x36eff0 ?device_allow_interaction@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@@Z
 bool device_allow_interaction(long device_index, const real_point3d *point, const real_vector3d *vector)
 {
     bool result = false;
@@ -960,7 +960,7 @@ static __forceinline void devices_set_door_occlusion(long bsp_index, long door_i
     }
 }
 
-// @address 0xeee48 device_update_portals
+// @address 0xfed10 device_update_portals
 extern "C" void device_update_portals(long object_index)
 {
     s_machine_datum *device = (s_machine_datum *)object_header_get(object_index)->datum;
@@ -981,7 +981,7 @@ extern "C" void device_update_portals(long object_index)
 }
 
 
-// @address 0x358e98 ?device_place@@YAXJPAUs_scenario_device@@@Z
+// @address 0x36ed70 ?device_place@@YAXJPAUs_scenario_device@@@Z
 void device_place(long object_index, s_scenario_device *scenario_device)
 {
     device_datum *device = (device_datum *)object_header_get(object_index)->datum;
@@ -1008,7 +1008,7 @@ void device_place(long object_index, s_scenario_device *scenario_device)
 union real_rgb_color;
 struct effect_vector_field;
 
-// @address 0x3592b0 ?device_effect_new@@YAXJJ@Z
+// @address 0x36f188 ?device_effect_new@@YAXJJ@Z
 void device_effect_new(long object_index, long effect_index)
 {
     if (effect_index != NONE)
@@ -1028,7 +1028,7 @@ void device_effect_new(long object_index, long effect_index)
     }
 }
 
-// @address 0x358938 ?device_group_set_desired_value@@YA_NJJM@Z
+// @address 0x36e810 ?device_group_set_desired_value@@YA_NJJM@Z
 bool device_group_set_desired_value(long device_index, long device_group_index, float value)
 {
     bool changed = false;
@@ -1083,7 +1083,7 @@ static __forceinline bool devices_update_object_has_animation_manager(long objec
     return (unsigned short)object->animation.offset != 0xffff;
 }
 
-// @address 0xec9a0 ?device_update@@YA_NJ@Z
+// @address 0xfc7f8 ?device_update@@YA_NJ@Z
 bool device_update(long object_index)
 {
     s_machine_datum *device = (s_machine_datum *)object_header_get(object_index)->datum;
@@ -1229,7 +1229,7 @@ static __forceinline s_devices_function_group_index devices_function_group_index
     result.value = machine->position_group_index;
     return result;
 }
-// @address 0x117260 ?device_compute_function_value@@YA_NJJJPAMPA_N1@Z
+// @address 0x127128 ?device_compute_function_value@@YA_NJJJPAMPA_N1@Z
 bool device_compute_function_value(long object_index, long function, long index,
     float *out_value, bool *out_active, bool *out_changed)
 {

@@ -1,10 +1,10 @@
 // hkcollide/hkNullCollisionFilter.obj: from the records 0x7045c8 0x7045e0 0x704620 0x7046b0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x7045c8 ?destroy_loaded_null_collision_filter@@YAXPAX@Z
-// @address 0x7045e0 ??1phys_null_collision_filter@@UAA@XZ
-// @address 0x704620 ?fixup_loaded_null_filter@@YAXPAX@Z
-// @address 0x7046b0 ?get_null_collision_filter_vtable@@YAPBXXZ
+// @address 0x71a790 ?destroy_loaded_null_collision_filter@@YAXPAX@Z
+// @address 0x63bfe0 ??1phys_null_collision_filter@@UAA@XZ
+// @address 0x71a7e8 ?fixup_loaded_null_filter@@YAXPAX@Z
+// @address 0x71a878 ?get_null_collision_filter_vtable@@YAPBXXZ
 #include "phys/phys_collide.h"
 
 phys_null_collision_filter::~phys_null_collision_filter()

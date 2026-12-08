@@ -2,21 +2,21 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
 #include <xtl.h>
-// @address 0x659618 ?is_valid_aabb@phys_island@@QAAXXZ
-// @address 0x659620 ?add_constraint_to_locked_island@phys_island@@MAAXPAVphys_constraint@@@Z
-// @address 0x659630 ?remove_constraint_locked_island@phys_island@@MAAXPAVphys_constraint@@@Z
-// @address 0x659640 ?add_callback_request@phys_island@@MAAXPAVphys_constraint@@H@Z
-// @address 0x659658 ?mark_for_write@phys_island@@QAAXXZ
-// @address 0x659660 ?remove_entity_internal@phys_island@@IAAXPAVphys_entity@@@Z
-// @address 0x6596c8 ?remove_action@phys_island@@IAAXPAVphys_action@@@Z
-// @address 0x659928 ?merge_constraint_info@phys_island@@QAAXAAV1@@Z
-// @address 0x659978 ?add_entity_internal@phys_island@@IAAXPAVphys_entity@@@Z
-// @address 0x6599f8 ?gather_memory_stats@phys_island@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x659d58 ?add_world_action@phys_island@@IAAXPAVphys_action@@@Z
-// @address 0x659db8 ??1phys_island@@MAA@XZ
-// @address 0x659e70 ?is_fully_connected@phys_island@@IAA?AVphys_bool@@AAVphys_union_find@@@Z
-// @address 0x65a1b0 ??0phys_island@@IAA@PAVphys_world@@@Z
-// @address 0x65a2b8 ??_Gphys_island@@MAAPAXI@Z
+// @address 0x66f878 ?is_valid_aabb@phys_island@@QAAXXZ
+// @address 0x66f880 ?add_constraint_to_locked_island@phys_island@@MAAXPAVphys_constraint@@@Z
+// @address 0x66f890 ?remove_constraint_locked_island@phys_island@@MAAXPAVphys_constraint@@@Z
+// @address 0x66f8a0 ?add_callback_request@phys_island@@MAAXPAVphys_constraint@@H@Z
+// @address 0x66f8b8 ?mark_for_write@phys_island@@QAAXXZ
+// @address 0x66f8c0 ?remove_entity_internal@phys_island@@IAAXPAVphys_entity@@@Z
+// @address 0x66f928 ?remove_action@phys_island@@IAAXPAVphys_action@@@Z
+// @address 0x66fb88 ?merge_constraint_info@phys_island@@QAAXAAV1@@Z
+// @address 0x66fbd8 ?add_entity_internal@phys_island@@IAAXPAVphys_entity@@@Z
+// @address 0x66fc58 ?gather_memory_stats@phys_island@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x66ffb8 ?add_world_action@phys_island@@IAAXPAVphys_action@@@Z
+// @address 0x670018 ??1phys_island@@MAA@XZ
+// @address 0x6700d0 ?is_fully_connected@phys_island@@IAA?AVphys_bool@@AAVphys_union_find@@@Z
+// @address 0x670410 ??0phys_island@@IAA@PAVphys_world@@@Z
+// @address 0x670518 ??_Gphys_island@@MAAPAXI@Z
 #include "phys/phys_island.h"
 #include "phys/phys_constraint.h"
 #include "phys/phys_constraint_data.h"
@@ -298,7 +298,7 @@ void phys_island::mark_for_write( )
 {
 }
 
-// @address 0x659728 ?should_sleep_legacy@phys_island@@QAA?AVphys_bool@@ABVphys_step_info@@@Z
+// @address 0x66f988 ?should_sleep_legacy@phys_island@@QAA?AVphys_bool@@ABVphys_step_info@@@Z
 phys_bool phys_island::should_sleep_legacy(const phys_step_info &step_info)
 {
 	m_since_high_freq_check += step_info.m_delta_time;

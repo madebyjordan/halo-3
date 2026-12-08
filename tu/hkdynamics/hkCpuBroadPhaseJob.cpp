@@ -1,7 +1,7 @@
 // hkdynamics/hkCpuBroadPhaseJob.obj: from the records 0x65ff10 0x65ffe0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x65ff10 ??_Gphys_build_jacobian_task_header@@QAAPAXI@Z
+// @address 0x676230 ??_Gphys_build_jacobian_task_header@@QAAPAXI@Z
 #include <ppcintrinsics.h>
 #include "physics/havok_memory.h"
 #include "phys/phys_thread_memory.h"
@@ -48,7 +48,7 @@ static __forceinline void init_agent_sector_job(phys_agent_sector_job &src_job, 
     src_job.m_last_sector_bytes = bytes_in_last_sector;
 }
 
-// @address 0x65ffe0 ?run_broadphase_job@phys_single_thread_island_jobs@@SA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV3@AAUjob_queue_entry@3@@Z
+// @address 0x676300 ?run_broadphase_job@phys_single_thread_island_jobs@@SA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV3@AAUjob_queue_entry@3@@Z
 phys_job_queue::job_status phys_single_thread_island_jobs::run_broadphase_job(phys_mt_thread_state &tl,
     phys_job_queue &shared_job_queue, phys_job_queue::job_queue_entry &agent_next_job_out)
 {

@@ -106,13 +106,13 @@ class c_game_results;
 struct s_simulation_distributed_view;
 struct s_world_update_queue;
 
-// @address 0x11df780 g_simulation_gamestate_entity_data
-// @address 0x198250 ??_H@YAXPAXIHP6APAX0@Z@Z
-// @address 0x80618 ?simulation_starting_up@@YA_NXZ
-// @address 0x1ad408 ?print@?$c_static_string@$0BAE@@@QAAPBDPBDZZ
-// @address 0x39f790 ?simulation_prepare_to_load_saved_game@@YAXJ@Z
+// @address 0x1201f80 g_simulation_gamestate_entity_data
+// @address 0x1a81c0 ??_H@YAXPAXIHP6APAX0@Z@Z
+// @address 0x90618 ?simulation_starting_up@@YA_NXZ
+// @address 0x1bd3e8 ?print@?$c_static_string@$0BAE@@@QAAPBDPBDZZ
+// @address 0x3b5610 ?simulation_prepare_to_load_saved_game@@YAXJ@Z
 
-// @address 0x808560 g_simulation_globals
+// @address 0x8295e0 g_simulation_globals
 
 __declspec(thread) s_data_array *g_simulation_gamestate_entity_data;
 
@@ -126,13 +126,13 @@ bool simulation_starting_up(void)
   return result;
 }
 
-// @address 0x90958 ?simulation_aborted@@YA_NXZ
+// @address 0xa0848 ?simulation_aborted@@YA_NXZ
 bool simulation_aborted()
 {
     return g_simulation_globals.initialized && g_simulation_globals.aborted;
 }
 
-// @address 0x98258 simulation_is_pending_start
+// @address 0xa8008 simulation_is_pending_start
 extern "C" bool simulation_is_pending_start(void)
 {
   bool result = false;
@@ -141,7 +141,7 @@ extern "C" bool simulation_is_pending_start(void)
   return result;
 }
 
-// @address 0x98308 ?simulation_in_progress@@YA_NXZ
+// @address 0xa80b8 ?simulation_in_progress@@YA_NXZ
 static __forceinline bool game_step_a(void)
 {
   return simulation_starting_up() && tls_game_globals()->active_structure_bsp_mask != 0;
@@ -163,8 +163,8 @@ bool simulation_in_progress(void)
 }
 
 
-// @address 0x94e3b0 g_saved_film_timer_globals
-// @address 0x94e3ac g_saved_film_playback_tick
+// @address 0x970410 g_saved_film_timer_globals
+// @address 0x97040c g_saved_film_playback_tick
 
 
 #if !defined(_XBOX) || defined(__clang__)
@@ -175,7 +175,7 @@ extern "C" bool port_bot_sim_enabled(void);
 extern "C" void port_bot_record_tick(const void *actions, unsigned long valid_mask, bool authority);
 #endif
 
-// @address 0xa5240 simulation_build_player_and_actor_update
+// @address 0xb5020 simulation_build_player_and_actor_update
 extern "C" void simulation_build_player_and_actor_update(c_simulation_world *world, simulation_update *update)
 {
     update->player_valid_mask = 0;
@@ -236,7 +236,7 @@ extern "C" void simulation_build_player_and_actor_update(c_simulation_world *wor
             update->actor_valid_mask |= 1 << actor_index;
     }
 }
-// @address 0x11aac8 ?simulation_destroy_update@@YAXPAUsimulation_update@@@Z
+// @address 0x12a990 ?simulation_destroy_update@@YAXPAUsimulation_update@@@Z
 void simulation_destroy_update(simulation_update *update)
 {
   c_simulation_queue *queue = &update->bookkeeping;
@@ -254,7 +254,7 @@ void simulation_destroy_update(simulation_update *update)
 /* Appends a string to a 260-character static string. */
 
 
-// @address 0x1ad340 static_string_append_bounded
+// @address 0x1bd320 static_string_append_bounded
 extern "C" char *static_string_append_bounded(char *string, const char *source)
 {
   unsigned long length = csstrnlen(string, 260);
@@ -277,7 +277,7 @@ template const char *c_static_string<260>::print(const char *format, ...);
 extern template const char *c_static_string<128>::print(const char *format, ...);
 
 
-// @address 0x1ce428 bitstream_initialize
+// @address 0x1de258 bitstream_initialize
 extern "C" c_bitstream *bitstream_initialize(c_bitstream *bitstream, const unsigned char *data, long data_size)
 {
     bitstream->m_data = (unsigned char *)data;
@@ -303,10 +303,10 @@ static __forceinline bool simulation_world_type_is_networked(long type)
 {
     return type == 2 || type == 5 || type == 6;
 }
-// @address 0x39f290 ?is_out_of_sync@c_simulation_world@@QBA_NXZ
+// @address 0x3b5110 ?is_out_of_sync@c_simulation_world@@QBA_NXZ
 
 
-// @address 0x39f300 ?simulation_initialize@@YAXXZ
+// @address 0x3b5180 ?simulation_initialize@@YAXXZ
 void simulation_initialize(void)
 {
   s_data_array *data_new_result;
@@ -330,7 +330,7 @@ void simulation_initialize(void)
   g_simulation_globals.initialized = true;
 }
 
-// @address 0x39f410 ?simulation_dispose@@YAXXZ
+// @address 0x3b5290 ?simulation_dispose@@YAXXZ
 void simulation_dispose()
 {
     simulation_gamestate_entities_dispose();
@@ -372,7 +372,7 @@ static __forceinline bool simulation_dispose_main_game_reset_in_progress()
 {
     return main_game_globals.reset_in_progress;
 }
-// @address 0x39f5b0 ?simulation_dispose_from_old_map@@YAXXZ
+// @address 0x3b5430 ?simulation_dispose_from_old_map@@YAXXZ
 void simulation_dispose_from_old_map()
 {
     c_voice_observer *voice = &g_voice_observer;
@@ -444,7 +444,7 @@ static __forceinline long simulation_game_simulation_type_get(void)
 }
 }
 
-// @address 0x39f6c0 ?simulation_reset_world_for_authority@@YAXXZ
+// @address 0x3b5540 ?simulation_reset_world_for_authority@@YAXXZ
 void simulation_reset_world_for_authority(void)
 {
     if (g_simulation_globals.skip_next_world_reset) {
@@ -474,7 +474,7 @@ void simulation_prepare_to_load_saved_game(long)
     g_simulation_globals.loading_saved_game = true;
 }
 
-// @address 0x39faa0 ?simulation_player_joined_game@@YAXJ@Z
+// @address 0x3b5920 ?simulation_player_joined_game@@YAXJ@Z
 void simulation_player_joined_game(long player_index)
 {
     if (g_simulation_globals.initialized && !g_simulation_globals.loading_saved_game) {
@@ -483,7 +483,7 @@ void simulation_player_joined_game(long player_index)
             ((c_simulation_world *)world)->create_player(player_index, (e_game_simulation_type)simulation_game_simulation_type_get());
     }
 }
-// @address 0x39fb18 simulation_delete_world_player
+// @address 0x3b5998 simulation_delete_world_player
 extern "C" void simulation_delete_world_player(long player_index)
 {
     if (g_simulation_globals.initialized && !g_simulation_globals.loading_saved_game) {
@@ -495,7 +495,7 @@ extern "C" void simulation_delete_world_player(long player_index)
     }
 }
 
-// @address 0x39fc68 ?simulation_stop@@YAXXZ
+// @address 0x3b5ae8 ?simulation_stop@@YAXXZ
 void simulation_stop(void)
 {
     if (g_simulation_globals.initialized) {
@@ -507,7 +507,7 @@ void simulation_stop(void)
     }
 }
 
-// @address 0x39fce0 ?simulation_get_remote_view_by_channel@@YAPAVc_simulation_view@@PAVc_network_channel@@@Z
+// @address 0x3b5b60 ?simulation_get_remote_view_by_channel@@YAPAVc_simulation_view@@PAVc_network_channel@@@Z
 c_simulation_view *simulation_get_remote_view_by_channel(c_network_channel *channel)
 {
     c_simulation_view *view = 0;
@@ -519,7 +519,7 @@ c_simulation_view *simulation_get_remote_view_by_channel(c_network_channel *chan
 // The distributed-view storage network_memory owns (the vtable members its constructors set).
 
 
-// @address 0xa4a40 ?simulation_build_player_updates@@YAXXZ
+// @address 0xb4820 ?simulation_build_player_updates@@YAXXZ
 void simulation_build_player_updates(void)
 {
     long update_count = 0;
@@ -546,7 +546,7 @@ static __forceinline void simulation_gamestate_entities_initialize_for_new_map()
 }
 }
 
-// @address 0x39f458 ?simulation_initialize_for_new_map@@YAXXZ
+// @address 0x3b52d8 ?simulation_initialize_for_new_map@@YAXXZ
 void simulation_initialize_for_new_map(void)
 {
     if (!simulation_dispose_main_game_reset_in_progress()) {
@@ -614,14 +614,14 @@ static __forceinline void simulation_remove_view_memory_delete(c_simulation_view
 }
 }
 
-// @address 0x39fda0 ?simulation_notify_channel_closure@@YAXPAX@Z
+// @address 0x3b5c20 ?simulation_notify_channel_closure@@YAXPAX@Z
 void simulation_notify_channel_closure(void *channel)
 {
     c_simulation_view *view = (c_simulation_view *)channel;
     view->notify_closed();
 }
 
-// @address 0x39ff30 ?simulation_remove_view_from_world@@YAXPAVc_simulation_view@@@Z
+// @address 0x3b5db0 ?simulation_remove_view_from_world@@YAXPAVc_simulation_view@@@Z
 void simulation_remove_view_from_world(c_simulation_view *view)
 {
     if (view != 0) {
@@ -636,7 +636,7 @@ void simulation_remove_view_from_world(c_simulation_view *view)
     }
 }
 
-// @address 0x39fdd8 simulation_add_view_to_world
+// @address 0x3b5c58 simulation_add_view_to_world
 void simulation_add_view_to_world(int view_type, const unsigned char *machine_identifier, long machine_index, const char *name)
 {
     struct { s_simulation_distributed_view *distributed; c_simulation_view *view; } allocation;
@@ -693,7 +693,7 @@ void simulation_add_view_to_world(int view_type, const unsigned char *machine_id
     }
 }
 
-// @address 0x3a0038 simulation_get_machine_bandwidth_events
+// @address 0x3b5eb8 simulation_get_machine_bandwidth_events
 extern "C" bool simulation_get_machine_bandwidth_events(const s_machine_identifier *machine)
 {
     bool active = false;
@@ -716,7 +716,7 @@ extern "C" bool simulation_get_machine_bandwidth_events(const s_machine_identifi
     } else active = true;
     return active;
 }
-// @address 0x97fa8 simulation_player_left_game
+// @address 0xa7d58 simulation_player_left_game
 extern "C" unsigned long simulation_player_left_game(const c_simulation_world *w)
 {
     unsigned long mask = 0;
@@ -759,7 +759,7 @@ static __forceinline void simulation_clear_errors()
 }
 }
 
-// @address 0x39f7a8 ?simulation_initialize_for_saved_game@@YAXJ@Z
+// @address 0x3b5628 ?simulation_initialize_for_saved_game@@YAXJ@Z
 void simulation_initialize_for_saved_game(long flags)
 {
   if (flags & 2) {
@@ -803,7 +803,7 @@ void simulation_initialize_for_saved_game(long flags)
   case 6:
     break;
   default:
-    // match: 0x39f7a8: unreachable hint omits dead branch check
+    // match: 0x3b5628: unreachable hint omits dead branch check
     __assume(0);
   }
   switch (((c_simulation_world *)g_simulation_globals.world)->m_world_type) {
@@ -825,7 +825,7 @@ void simulation_initialize_for_saved_game(long flags)
     tls_game_globals()->options.game_playback = 3;
     break;
   default:
-    // match: 0x39f7a8: unreachable hint omits dead branch check
+    // match: 0x3b5628: unreachable hint omits dead branch check
     __assume(0);
   }
   ((c_simulation_world *)g_simulation_globals.world)->delete_all_players();
@@ -837,7 +837,7 @@ void simulation_initialize_for_saved_game(long flags)
 }
 
 
-// @address 0x3a0128 simulation_film_read_updates
+// @address 0x3b5fa8 simulation_film_read_updates
 extern "C" unsigned char simulation_film_read_updates(long maximum_updates, long *updates_read)
 {
   bool success = true;
@@ -899,7 +899,7 @@ extern "C" unsigned char simulation_film_read_updates(long maximum_updates, long
   return success;
 }
 
-// @address 0x3a0350 ?simulation_abort_immediate@@YAXW4e_simulation_abort_reason@@@Z
+// @address 0x3b61d0 ?simulation_abort_immediate@@YAXW4e_simulation_abort_reason@@@Z
 void simulation_abort_immediate(e_simulation_abort_reason reason)
 {
     if (simulation_world_exists(g_simulation_globals.world) && !g_simulation_globals.aborted) {
@@ -946,7 +946,7 @@ static __forceinline bool simulation_saved_film_write_open(const char *descripti
     }
     return success;
 }
-// @address 0x3a03f8 ?simulation_film_start_recording@@YA_NXZ
+// @address 0x3b6278 ?simulation_film_start_recording@@YA_NXZ
 bool simulation_film_start_recording()
 {
     const game_options *options = &tls_game_globals()->options;
@@ -989,7 +989,7 @@ static __forceinline bool simulation_update_abort_check_game_state_allows_update
   return state->m_world_type != 4 && state->m_world_type != 6 && state->m_world_type != 8;
 }
 
-// @address 0x3a0550 ?simulation_update_abort_check@@YAXXZ
+// @address 0x3b63d0 ?simulation_update_abort_check@@YAXXZ
 void simulation_update_abort_check(void)
 {
   bool update = false;
@@ -1008,7 +1008,7 @@ void simulation_update_abort_check(void)
   }
 }
 
-// @address 0x3a0680 ?simulation_get_view_netdebug_data@@YA_NPAVc_simulation_view@@PAJ111@Z
+// @address 0x3b6500 ?simulation_get_view_netdebug_data@@YA_NPAVc_simulation_view@@PAJ111@Z
 bool simulation_get_view_netdebug_data(c_simulation_view *view, long *rtt_msec, long *packet_rate, long *bandwidth_bps, long *packet_loss)
 {
     bool result = false;
@@ -1056,7 +1056,7 @@ static __forceinline float simulation_range_fraction(float value, const s_simula
     return fraction;
 }
 
-// @address 0x3a0a50 simulation_compute_connection_rating
+// @address 0x3b68d0 simulation_compute_connection_rating
 bool simulation_compute_connection_rating(long index, const s_simulation_connection_statistics *statistics, long *result)
 {
     bool valid = false;
@@ -1083,7 +1083,7 @@ bool simulation_compute_connection_rating(long index, const s_simulation_connect
             measured = (float)statistics->metrics[3];
             break;
         default:
-            // match: 0x3a0a50: unreachable hint omits dead branch check
+            // match: 0x3b68d0: unreachable hint omits dead branch check
             __assume(0);
         }
         float fraction = simulation_range_fraction(measured, range);
@@ -1096,7 +1096,7 @@ bool simulation_compute_connection_rating(long index, const s_simulation_connect
     return valid;
 }
 
-// @address 0xa6118 simulation_record_snippet_marker
+// @address 0xb5ef8 simulation_record_snippet_marker
 extern "C" void simulation_record_snippet_marker(long *p0, long *p1)
 {
   game_globals_storage *game_globals = tls_game_globals();
@@ -1139,7 +1139,7 @@ static __forceinline bool simulation_async_usable()
     return result;
 }
 
-// @address 0xa4320 simulation_write_snippet_snapshot
+// @address 0xb4100 simulation_write_snippet_snapshot
 extern "C" void simulation_write_snippet_snapshot(bool force)
 {
   bool success = false;
@@ -1219,7 +1219,7 @@ static __forceinline void simulation_describe_status(char *buffer, long length)
     csstrnzcpy(buffer, "", length);
 }
 
-// @address 0x96d90 ?simulation_update@@YAXXZ
+// @address 0xa6b40 ?simulation_update@@YAXXZ
 void simulation_update(void)
 {
   if (g_simulation_globals.initialized && g_simulation_globals.aborted && simulation_starting_up()
@@ -1310,7 +1310,7 @@ void simulation_update(void)
       && ((c_simulation_watcher *)g_simulation_globals.watcher)->in_online_networked_session();
 }
 
-// @address 0xa6830 ?simulation_apply_before_game@@YAXPBUsimulation_update@@@Z
+// @address 0xb6610 ?simulation_apply_before_game@@YAXPBUsimulation_update@@@Z
 void simulation_apply_before_game(const struct simulation_update *update)
 {
     const long *unit_indices = update->actor_unit_indices;
@@ -1366,7 +1366,7 @@ static __forceinline bool simulation_apply_game_in_progress()
         valid = true;
     return valid;
 }
-// @address 0xa5fd8 simulation_apply_update_to_film
+// @address 0xb5db8 simulation_apply_update_to_film
 extern "C" void simulation_apply_update_to_film(struct simulation_update *update, s_simulation_update_metadata *metadata)
 {
     simulation_record_snippet_marker(reinterpret_cast<long *>(update), reinterpret_cast<long *>(metadata));
@@ -1392,7 +1392,7 @@ static __forceinline player_datum *simulation_netdebug_player_get(long player_in
     long absolute_index = player_index & 0xffff;
     return &((player_datum *)player_data->data)[absolute_index];
 }
-// @address 0x3a07c8 ?simulation_update_player_netdebug_data@@YA_NJPAUs_simulation_player_netdebug_data@@@Z
+// @address 0x3b6648 ?simulation_update_player_netdebug_data@@YA_NJPAUs_simulation_player_netdebug_data@@@Z
 bool simulation_update_player_netdebug_data(long player_index, s_simulation_player_netdebug_data *netdebug_data)
 {
     bool changed = false;
@@ -1447,7 +1447,7 @@ bool simulation_update_player_netdebug_data(long player_index, s_simulation_play
 }
 
 
-// @address 0x281228 ?simulation_film_retrieve_updates@@YA_NPBUsimulation_update@@PAUs_simulation_update_metadata@@@Z
+// @address 0x292668 ?simulation_film_retrieve_updates@@YA_NPBUsimulation_update@@PAUs_simulation_update_metadata@@@Z
 bool simulation_film_retrieve_updates(const struct simulation_update *update, s_simulation_update_metadata *)
 {
     bool success = false;
@@ -1515,7 +1515,7 @@ bool simulation_film_retrieve_updates(const struct simulation_update *update, s_
         success = true;
         break;
     default:
-        // match: 0x281228: unreachable hint omits dead branch check
+        // match: 0x292668: unreachable hint omits dead branch check
         __assume(0);
         break;
     }
@@ -1541,7 +1541,7 @@ static __forceinline bool simulation_update_flags_test(short flags, long bit)
 {
     return (flags & (1 << bit)) != 0;
 }
-// @address 0xa4098 simulation_build_game_update
+// @address 0xb3e78 simulation_build_game_update
 extern "C" void simulation_build_game_update(bool in_progress, struct simulation_update *update, s_simulation_update_metadata *metadata)
 {
     memset(update, 0, sizeof(struct simulation_update));

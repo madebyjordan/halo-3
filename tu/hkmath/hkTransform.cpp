@@ -1,15 +1,15 @@
 // hkmath/hkTransform.obj: from the records 0x612430 0x612480 0x6124d0 0x612520 0x6125d0 0x612650 0x6126c0 0x612760 0x612820
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x612430 ?get_4x4_column_major@phys_transform@@QBAXPAM@Z
-// @address 0x612480 ?set_4x4_column_major@phys_transform@@QAAXPBM@Z
-// @address 0x6124d0 ?is_stream_ok@phys_transform@@QBA?AVphys_bool@@XZ
-// @address 0x612520 ?is_approx_equal@phys_transform@@QBA?AVphys_bool@@ABV1@M@Z
-// @address 0x6125d0 ?set_to_inverse@phys_transform@@QAAXABV1@@Z
-// @address 0x612650 ?set_mul@phys_transform@@QAAXABV1@0@Z
-// @address 0x6126c0 ?set_mul_inverse_mul@phys_transform@@QAAXABV1@0@Z
-// @address 0x612760 ?set_mul_eq@phys_transform@@QAAXABV1@@Z
-// @address 0x612820 ?set_mul_mul_inverse@phys_transform@@QAAXABV1@0@Z
+// @address 0x628630 ?get_4x4_column_major@phys_transform@@QBAXPAM@Z
+// @address 0x628680 ?set_4x4_column_major@phys_transform@@QAAXPBM@Z
+// @address 0x6286d0 ?is_stream_ok@phys_transform@@QBA?AVphys_bool@@XZ
+// @address 0x628720 ?is_approx_equal@phys_transform@@QBA?AVphys_bool@@ABV1@M@Z
+// @address 0x6287d0 ?set_to_inverse@phys_transform@@QAAXABV1@@Z
+// @address 0x628850 ?set_mul@phys_transform@@QAAXABV1@0@Z
+// @address 0x6288c0 ?set_mul_inverse_mul@phys_transform@@QAAXABV1@0@Z
+// @address 0x628960 ?set_mul_eq@phys_transform@@QAAXABV1@@Z
+// @address 0x628a20 ?set_mul_mul_inverse@phys_transform@@QAAXABV1@0@Z
 #define PHYS_CONFIG_SIMD 1
 
 #include "phys/phys_base.h"
@@ -21,14 +21,14 @@
 
 // Port link (P5): globals owned by hkmath:hkTransform.obj (data-owners.tsv).
 // Contents match the reference image exactly (default.pe, file offset = rva).
-// @address 0x724620 ?phys_transform_identity@@3PAMA
+// @address 0x744620 ?phys_transform_identity@@3PAMA
 float phys_transform_identity[] = {
 	1.0f, 0.0f, 0.0f, 0.0f,
 	0.0f, 1.0f, 0.0f, 0.0f,
 	0.0f, 0.0f, 1.0f, 0.0f,
 	0.0f, 0.0f, 0.0f, 1.0f
 };
-// @address 0x724660 g_phys_rand01_seed
+// @address 0x744660 g_phys_rand01_seed
 int g_phys_rand01_seed = 0x219;
 
 void phys_transform::get_4x4_column_major(phys_real* d) const

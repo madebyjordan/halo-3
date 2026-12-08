@@ -120,35 +120,35 @@ struct s_download_compressed_chunk : s_blf_header
 };
 #pragma pack(pop)
 
-// @address 0x3d86f8 simulation_view_is_join_in_progress
-// @address 0x3d72c0 simulation_view_handle_join_timeout
-// @address 0x3d8418 ?network_time_since@@YAJPAVc_simulation_view@@@Z
-// @address 0x3d81f0 ?kill_view@c_simulation_view@@AAAXW4e_simulation_view_reason@@@Z
-// @address 0x3d8820 ?handle_view_establishment@c_game_results_replicator@@QAAX_N@Z
-// @address 0x3d7330 ?update@c_simulation_view@@QAAXXZ
-// @address 0x3d7410 ?set_view_establishment@c_simulation_view@@QAAXW4e_simulation_view_establishment_mode@@J@Z
-// @address 0x3d75e0 ?handle_remote_establishment@c_simulation_view@@QAA_NW4e_simulation_view_establishment_mode@@JJPBX@Z
-// @address 0x3d7868 simulation_view_is_session_valid
-// @address 0x3d79c8 ?handle_player_acknowledge@c_simulation_view@@QAA_NKKPBUs_player_identifier@@@Z
-// @address 0x3d7d60 ?handle_synchronous_actions@c_simulation_view@@QAA_NJJKPBUplayer_action@@K@Z
-// @address 0x3d7e70 ?dispatch_synchronous_actions@c_simulation_view@@QAAXKPBUplayer_action@@K@Z
-// @address 0x3bd7a8 ?get_player_active_mask@c_simulation_world@@QBAKXZ
-// @address 0x3d5a30 ?get_player_is_in_game@c_simulation_watcher@@QBA_NJPBUs_player_identifier@@@Z
-// @address 0x3d88f8 ?update@c_game_results_replicator@@QAAXXZ
-// @address 0x8c4044 ?g_game_results_globals@@3U0@A
-// @address 0x3d7040 ?detach_observer_channel@c_simulation_view@@QAAXXZ
-// @address 0x3d71e8 ?send_message@c_simulation_view@@QBAXW4e_network_message_type@@JPBX_N@Z
-// @address 0x3d7510 simulation_view_send_establishment
-// @address 0x419d68 ?reset@c_replication_event_manager_view@@QAAXXZ
-// @address 0x41a690 ?reset@c_replication_entity_manager_view@@QAAXXZ
-// @address 0x3d9cd0 ?observer_channel_backlogged@c_network_observer@@QBA_NW4e_network_observer_owner@@JW4e_network_message_type@@@Z
-// @address 0x3d9568 ?observer_channel_send_message@c_network_observer@@QAAXW4e_network_observer_owner@@J_NW4e_network_message_type@@JPBX@Z
-// @address 0x80608 GetTickCount
-// @address 0x39f290 ?is_out_of_sync@c_simulation_world@@QBA_NXZ
-// @address 0xa33f80 ?g_current_game_results@@3Vc_game_results@@A
-// @address 0x8087a8 ?g_network_configuration@@3Us_network_configuration@@A
-// @address 0x3d7f60 ?update_view_activation_state@c_simulation_view@@AAAXXZ
-// @address 0x3d8488 simulation_view_send_catchup_state
+// @address 0x3f13b8 simulation_view_is_join_in_progress
+// @address 0x3eff80 simulation_view_handle_join_timeout
+// @address 0x3f10d8 ?network_time_since@@YAJPAVc_simulation_view@@@Z
+// @address 0x3f0eb0 ?kill_view@c_simulation_view@@AAAXW4e_simulation_view_reason@@@Z
+// @address 0x3f14e0 ?handle_view_establishment@c_game_results_replicator@@QAAX_N@Z
+// @address 0x3efff0 ?update@c_simulation_view@@QAAXXZ
+// @address 0x3f00d0 ?set_view_establishment@c_simulation_view@@QAAXW4e_simulation_view_establishment_mode@@J@Z
+// @address 0x3f02a0 ?handle_remote_establishment@c_simulation_view@@QAA_NW4e_simulation_view_establishment_mode@@JJPBX@Z
+// @address 0x3f0528 simulation_view_is_session_valid
+// @address 0x3f0688 ?handle_player_acknowledge@c_simulation_view@@QAA_NKKPBUs_player_identifier@@@Z
+// @address 0x3f0a20 ?handle_synchronous_actions@c_simulation_view@@QAA_NJJKPBUplayer_action@@K@Z
+// @address 0x3f0b30 ?dispatch_synchronous_actions@c_simulation_view@@QAAXKPBUplayer_action@@K@Z
+// @address 0x3d3ce0 ?get_player_active_mask@c_simulation_world@@QBAKXZ
+// @address 0x3ee6f0 ?get_player_is_in_game@c_simulation_watcher@@QBA_NJPBUs_player_identifier@@@Z
+// @address 0x3f15b8 ?update@c_game_results_replicator@@QAAXXZ
+// @address 0x8e609c ?g_game_results_globals@@3U0@A
+// @address 0x3efd00 ?detach_observer_channel@c_simulation_view@@QAAXXZ
+// @address 0x3efea8 ?send_message@c_simulation_view@@QBAXW4e_network_message_type@@JPBX_N@Z
+// @address 0x3f01d0 simulation_view_send_establishment
+// @address 0x430870 ?reset@c_replication_event_manager_view@@QAAXXZ
+// @address 0x431198 ?reset@c_replication_entity_manager_view@@QAAXXZ
+// @address 0x3f2a38 ?observer_channel_backlogged@c_network_observer@@QBA_NW4e_network_observer_owner@@JW4e_network_message_type@@@Z
+// @address 0x3f22d0 ?observer_channel_send_message@c_network_observer@@QAAXW4e_network_observer_owner@@J_NW4e_network_message_type@@JPBX@Z
+// @address 0x90608 GetTickCount
+// @address 0x3b5110 ?is_out_of_sync@c_simulation_world@@QBA_NXZ
+// @address 0xa56040 ?g_current_game_results@@3Vc_game_results@@A
+// @address 0x8298b0 ?g_network_configuration@@3Us_network_configuration@@A
+// @address 0x3f0c20 ?update_view_activation_state@c_simulation_view@@AAAXXZ
+// @address 0x3f1148 simulation_view_send_catchup_state
 typedef c_replication_scheduler s_simulation_replication_scheduler;
 
 
@@ -529,7 +529,7 @@ extern "C" bool simulation_view_is_session_valid(c_simulation_view *view, unsign
     return matched;
 }
 
-// @address 0x3d7938 ?client_join_is_finished@c_simulation_view@@QBA_NXZ
+// @address 0x3f05f8 ?client_join_is_finished@c_simulation_view@@QBA_NXZ
 bool c_simulation_view::client_join_is_finished(void) const
 {
     bool result = false;
@@ -751,7 +751,7 @@ static __forceinline bool simulation_view_get_compressed_game_state(c_simulation
 }
 
 
-// @address 0x3d7b48 ?handle_synchronous_gamestate@c_simulation_view@@QAA_NPBUs_network_message_synchronous_gamestate@@PBX@Z
+// @address 0x3f0808 ?handle_synchronous_gamestate@c_simulation_view@@QAA_NPBUs_network_message_synchronous_gamestate@@PBX@Z
 bool c_simulation_view::handle_synchronous_gamestate(const s_network_message_synchronous_gamestate *message, const void *chunk)
 {
     bool success = false;
@@ -815,7 +815,7 @@ bool c_simulation_view::handle_synchronous_gamestate(const s_network_message_syn
     return success;
 }
 
-// @address 0x3d8278 ?synchronous_catchup_initiate@c_simulation_view@@QAA_NXZ
+// @address 0x3f0f38 ?synchronous_catchup_initiate@c_simulation_view@@QAA_NXZ
 bool c_simulation_view::synchronous_catchup_initiate(void)
 {
     bool success = true;
@@ -849,7 +849,7 @@ bool c_simulation_view::synchronous_catchup_initiate(void)
 }
 
 
-// @address 0x7adae4 g_simulation_catchup_threshold
+// @address 0x7ce554 g_simulation_catchup_threshold
 long g_simulation_catchup_threshold = 2560;
 long g_simulation_catchup_bandwidth_limit = g_simulation_catchup_threshold;
 static __forceinline s_game_state_compressed_buffer *simulation_view_game_state_get_compressor()
@@ -877,7 +877,7 @@ static __forceinline const char *simulation_view_game_state_get_buffer(
     }
     return buffer;
 }
-// @address 0x3d8488 simulation_view_send_catchup_state
+// @address 0x3f1148 simulation_view_send_catchup_state
 extern "C" void simulation_view_send_catchup_state(c_simulation_view *view)
 {
     s_game_state_compressed_buffer *compressor = simulation_view_game_state_get_compressor();
@@ -1015,7 +1015,7 @@ void c_game_results_replicator::update()
     }
 }
 
-// @address 0x4c08d0 simulation_view_set_download_bitmap
+// @address 0x4d8778 simulation_view_set_download_bitmap
 extern "C" unsigned char simulation_view_set_download_bitmap(c_gui_widget *widget, const s_simulation_view_bitmap_header *header, unsigned long size)
 {
     unsigned char result = false;
@@ -1029,7 +1029,7 @@ extern "C" unsigned char simulation_view_set_download_bitmap(c_gui_widget *widge
     return result;
 }
 
-// @address 0x4c0540 gui_screen_download_widget_update
+// @address 0x4d8380 gui_screen_download_widget_update
 extern "C" void gui_screen_download_widget_update(c_gui_screen_download_widget *screen)
 {
     switch (screen->m_download_state)
@@ -1146,7 +1146,7 @@ extern "C" void gui_screen_download_widget_update(c_gui_screen_download_widget *
 }
 
 
-// @address 0xa33f80 g_current_game_results
+// @address 0xa56040 g_current_game_results
 static __forceinline void simulation_view_game_results_get_incremental(s_game_results_incremental *incremental)
 {
     const c_game_results *results = &g_current_game_results;
@@ -1164,7 +1164,7 @@ static __forceinline void simulation_view_game_results_get_incremental(s_game_re
     memcpy(&incremental->teams, &results->teams, sizeof(incremental->teams));
     memcpy(&incremental->machines, &results->entries, sizeof(incremental->machines));
 }
-// @address 0x3d8aa8 ?send_game_results_update@c_game_results_replicator@@AAAXXZ
+// @address 0x3f1768 ?send_game_results_update@c_game_results_replicator@@AAAXXZ
 void c_game_results_replicator::send_game_results_update()
 {
     s_simulation_view_game_results_message message;
@@ -1287,7 +1287,7 @@ static __forceinline bool simulation_view_world_is_authority(const c_simulation_
     return result;
 }
 
-// @address 0x3d6c68 ?attach_observer_channel@c_simulation_view@@QAAXPAVc_network_observer@@JPBUs_transport_secure_address@@@Z
+// @address 0x3ef928 ?attach_observer_channel@c_simulation_view@@QAAXPAVc_network_observer@@JPBUs_transport_secure_address@@@Z
 void c_simulation_view::attach_observer_channel(c_network_observer *observer, long observer_channel_index, const s_transport_secure_address *address)
 {
     observer->allocate_observer(_network_observer_owner_simulation, address);

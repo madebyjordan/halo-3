@@ -12,7 +12,7 @@ __forceinline T *phys_alloc(int alloc_object_count, phys_memory_class mem_class)
 
 template <typename T>
 __forceinline void phys_free_memory(T *data) {
-    // match: 0x681ba0: retain the named TLS result so array cleanup keeps the shipped register priorities.
+    // match: 0x697ec0: retain the named TLS result so array cleanup keeps the shipped register priorities.
     phys_thread_memory *memory = phys_thread_memory::get_instance_ptr();
     memory->deallocate(data);
 }
@@ -24,7 +24,7 @@ __forceinline T *phys_alloc_chunk(int alloc_object_count, phys_memory_class mem_
 
 template <typename T>
 __forceinline void phys_free_chunk(T *data, int alloc_object_count, phys_memory_class mem_class) {
-    // match: 0x7016f8: retain the chunk helper's named TLS result; getInstance changes the destructor's registers.
+    // match: 0x7178c0: retain the chunk helper's named TLS result; getInstance changes the destructor's registers.
     phys_thread_memory *memory = static_cast<phys_thread_memory *>(TlsGetValue(phys_thread_memory::s_threadMemoryInstance.m_slot));
     memory->free_chunk(data, alloc_object_count * sizeof(T), mem_class);
 }

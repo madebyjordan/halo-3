@@ -7,9 +7,9 @@
 #include "math/matrix_math_types.h"
 #include "math/real_math.h"
 #include "tag_files/tag_types.h"
-// @address 0x336098 ?set_real_quaternion@c_short_quaternion@@QAAXPAUreal_quaternion@@@Z
-// @address 0x335928 ?widget_type_new_on_object@@YAXJFJ@Z
-// @address 0x55aea8 ?__tls_set_g_widget_data_allocator@@YAXPAX@Z
+// @address 0x34bf68 ?set_real_quaternion@c_short_quaternion@@QAAXPAUreal_quaternion@@@Z
+// @address 0x34b7f8 ?widget_type_new_on_object@@YAXJFJ@Z
+// @address 0x574d10 ?__tls_set_g_widget_data_allocator@@YAXPAX@Z
 #include <vectorintrinsics.h>
 #include "cache/restricted_memory_regions.h"
 #include "gpu_particle/particle_block.h"
@@ -33,14 +33,14 @@
 #include "cache/restricted_memory_registration.h"
 #include "multithreading/thread_tls.h"
 
-// @address 0x11df760 g_widget_data
+// @address 0x1201f60 g_widget_data
 __declspec(thread) s_data_array *g_widget_data;
 
 static __forceinline s_widget_type *widgets_type_get(short type)
 {
     return &widget_type_table()[type];
 }
-// @address 0x335830 ?widgets_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x34b700 ?widgets_dispose_from_old_structure_bsp@@YAXK@Z
 void widgets_dispose_from_old_structure_bsp(unsigned long old_structure_bsp_mask)
 {
     struct s_widgets_dispose_iterator
@@ -127,7 +127,7 @@ void widget_type_new_on_object(long object_index, short type, long definition_in
     }
 }
 
-// @address 0x335a70 ?widget_delete_type_datum@@YAXJJ_N@Z
+// @address 0x34b940 ?widget_delete_type_datum@@YAXJJ_N@Z
 void widget_delete_type_datum(long object_index, long datum_index, bool delete_datum)
 {
     if (datum_index != -1)
@@ -183,7 +183,7 @@ void widget_delete_type_datum(long object_index, long datum_index, bool delete_d
     }
 }
 
-// @address 0x335bc0 ?widget_submit_transparent@@YAXJ@Z
+// @address 0x34ba90 ?widget_submit_transparent@@YAXJ@Z
 void widget_submit_transparent(long widget_index)
 {
     struct s_widgets_submit_query
@@ -205,7 +205,7 @@ void widget_submit_transparent(long widget_index)
     }
 }
 
-// @address 0x335cd0 ?widgets_render_opaque@@YAXJJ@Z
+// @address 0x34bba0 ?widgets_render_opaque@@YAXJJ@Z
 void widgets_render_opaque(long object_index, long entry_point)
 {
     long datum_index = object_get(object_index)->first_widget_index;
@@ -221,7 +221,7 @@ void widgets_render_opaque(long object_index, long entry_point)
     }
 }
 
-// @address 0x335dc0 ?get_real_vector3d@c_dword_unit_vector@@QBAXPATreal_vector3d@@@Z
+// @address 0x34bc90 ?get_real_vector3d@c_dword_unit_vector@@QBAXPATreal_vector3d@@@Z
 void c_dword_unit_vector::get_real_vector3d(real_vector3d *vector) const
 {
     unsigned long packed = m_compressed;
@@ -243,7 +243,7 @@ void __tls_set_g_widget_data_allocator(void *allocator)
     data_set_new_base_address(&g_flocks_data, (s_data_array *)allocator);
 }
 
-// @address 0x335e48 ?get_real_point3d@c_word_quantized_position@@QBAXPBTreal_rectangle3d@@PATreal_point3d@@@Z
+// @address 0x34bd18 ?get_real_point3d@c_word_quantized_position@@QBAXPBTreal_rectangle3d@@PATreal_point3d@@@Z
 void c_word_quantized_position::get_real_point3d(const real_rectangle3d *bounds, real_point3d *point) const
 {
     float x_extent = bounds->x1 - bounds->x0;
@@ -262,7 +262,7 @@ void c_word_quantized_position::get_real_point3d(const real_rectangle3d *bounds,
 #define WIDGETS_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define WIDGETS_PIN(value, lower, upper) WIDGETS_MIN(WIDGETS_MAX(value, lower), upper)
 
-// @address 0x335f20 ?set_real_point3d@c_word_quantized_position@@QAAXPBTreal_rectangle3d@@PBTreal_point3d@@@Z
+// @address 0x34bdf0 ?set_real_point3d@c_word_quantized_position@@QAAXPBTreal_rectangle3d@@PBTreal_point3d@@@Z
 void c_word_quantized_position::set_real_point3d(const real_rectangle3d *bounds, const real_point3d *point)
 {
     float x_extent = bounds->x1 - bounds->x0;
@@ -288,7 +288,7 @@ __forceinline void c_short_quaternion::get_real_quaternion(real_quaternion *quat
     quaternion_normalize(quaternion);
 }
 
-// @address 0x336128 ?get_real_matrix4x3@c_short_quaternion@@QBAXPAUreal_matrix4x3@@@Z
+// @address 0x34bff8 ?get_real_matrix4x3@c_short_quaternion@@QBAXPAUreal_matrix4x3@@@Z
 void c_short_quaternion::get_real_matrix4x3(real_matrix4x3 *matrix) const
 {
     real_quaternion quaternion;
@@ -333,7 +333,7 @@ static __forceinline short widgets_type_index_from_id(unsigned long id)
     return index;
 }
 
-// @address 0xfc488 ?widgets_new@@YAXJ@Z
+// @address 0x10c350 ?widgets_new@@YAXJ@Z
 void widgets_new(long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -349,5 +349,5 @@ void widgets_new(long object_index)
 
 typedef t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_widget_data_allocator> t_widget_data_allocator;
-// @address 0x79db70 ?g_widget_data_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_widget_data_allocator@@YAXPAX@Z@@A
+// @address 0x7bdbb8 ?g_widget_data_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_widget_data_allocator@@YAXPAX@Z@@A
 t_widget_data_allocator g_widget_data_allocator;

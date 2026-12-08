@@ -14,22 +14,22 @@
 #include "memory/data.h"
 #include "ai/behavior.h"
 extern "C" {
-// @address 0x22ba0 k_behavior_follow_ranges
+// @address 0x22bfc k_behavior_follow_ranges
 const float k_behavior_follow_ranges[2] = { 16.0f, 100.0f };
 }
-// @address 0x24268 ?g_actor_type_default_team@@3QBFB
-// @rdata 0x82024268..0x820242d0
+// @address 0x242c4 ?g_actor_type_default_team@@3QBFB
+// @rdata 0x820242c4..0x8202432c
 const short g_actor_type_default_team[] = {
     3, 7, 3, 3, 3, 3, 1, 2, 2, 4, 4, 4, 5,
     5, -1, 3, 7, 7, 7, 4, 4, 4, 4, 3, 5, 0
 };
-// @address 0x2429c ?g_actor_type_leader_type@@3QBFB
+// @address 0x242f8 ?g_actor_type_leader_type@@3QBFB
 const short g_actor_type_leader_type[] = {
     -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 17, -1, -1, -1, -1, -1, -1, -1, -1, 0
 };
 // @rdata-end
-// @address 0x505b80 ?actor_is_leader@@YA_NJJ@Z
+// @address 0x51f9c0 ?actor_is_leader@@YA_NJJ@Z
 bool actor_is_leader(long actor_index, long leader_index)
 {
     actor_datum *leader = datum_get<actor_datum>(tls_actor_data(), leader_index);

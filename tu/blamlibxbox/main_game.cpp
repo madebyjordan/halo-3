@@ -1,4 +1,4 @@
-// @address 0x59f080 XTLGetLanguage
+// @address 0x5b5220 XTLGetLanguage
 // blamlibxbox/main_game.obj: from the records 0xd5310 0x198e00 0x199618 0x199b30 0x1b5590 0x1e3358 0x1e3508 0x1e35b0 0x1e38b8 0x1e3a10 0x1e3e38 0x1e3f70 0x1e4018 0x1e40f8 0x1e4188 0x1e4238 0x1e4320 0x1e43f0 0x1e45b0 0x1e4640 0x1e4708 0x1e4770 0x1f06c0 0x580c08
 // @flags /TP /O2 /Oc
 #include "main/main_game_externs.h"
@@ -74,23 +74,23 @@
 #include "cseries/async.h"
 #include "networking/online/online_files.h"
 #include "saved_games/saved_film.h"
-// @address 0x1ce960 ?create_default@c_map_variant@@QAAXW4e_map_id@@@Z
-// @address 0x243980 ?game_engine_variant_validate@@YA_NPAVc_game_variant@@@Z
-// @address 0x1f6c58 ?generate_random_seed@@YAKXZ
-// @address 0x845a8 ?levels_get_campaign_next_map_id@@YA?AW4e_map_id@@W4e_campaign_id@@W41@@Z
-// @address 0x1e45b0 ?main_menu_build_game_options@@YAXPAUgame_options@@@Z
-// @address 0x3b0fa0 ?network_squad_session_set_coop_game_options@@YA_NW4e_campaign_id@@W4e_map_id@@PBDFPBX@Z
-// @address 0x1def00 ?players_build_persistent_player_options@@YAXPAUgame_options@@@Z
-// @address 0x1df158 ?players_store_persistent_campaign_data_on_game_won@@YAXPAUs_campaign_armaments@@@Z
-// @address 0x80618 ?simulation_starting_up@@YA_NXZ
-// @address 0x8af98 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
-// @address 0x1cee08 ?map_variant_is_valid@@YA_NPBUs_map_variant_validation@@@Z
-// @address 0x1e3f70 ?main_game_internal_pregame_load@@YAXXZ
-// @address 0x1e40f8 ?main_game_internal_close_caches@@YAXXZ
-// @address 0x1e3e38 ?main_game_unload_and_prepare_for_next_game@@YAXPBUgame_options@@@Z
-// @address 0x1e4188 ?main_game_set_map_memory_stage@@YAXJ@Z
-// @address 0x1b5590 main_game_sort_heap
-// @address 0x74b7a0 ?g_loaded_language_index@@3JA
+// @address 0x1de790 ?create_default@c_map_variant@@QAAXW4e_map_id@@@Z
+// @address 0x254530 ?game_engine_variant_validate@@YA_NPAVc_game_variant@@@Z
+// @address 0x2073a8 ?generate_random_seed@@YAKXZ
+// @address 0x945a8 ?levels_get_campaign_next_map_id@@YA?AW4e_map_id@@W4e_campaign_id@@W41@@Z
+// @address 0x1f4528 ?main_menu_build_game_options@@YAXPAUgame_options@@@Z
+// @address 0x3c73b0 ?network_squad_session_set_coop_game_options@@YA_NW4e_campaign_id@@W4e_map_id@@PBDFPBX@Z
+// @address 0x1eed70 ?players_build_persistent_player_options@@YAXPAUgame_options@@@Z
+// @address 0x1eefc8 ?players_store_persistent_campaign_data_on_game_won@@YAXPAUs_campaign_armaments@@@Z
+// @address 0x90618 ?simulation_starting_up@@YA_NXZ
+// @address 0x9af20 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
+// @address 0x1dec38 ?map_variant_is_valid@@YA_NPBUs_map_variant_validation@@@Z
+// @address 0x1f3ee8 ?main_game_internal_pregame_load@@YAXXZ
+// @address 0x1f4070 ?main_game_internal_close_caches@@YAXXZ
+// @address 0x1f3db0 ?main_game_unload_and_prepare_for_next_game@@YAXPBUgame_options@@@Z
+// @address 0x1f4100 ?main_game_set_map_memory_stage@@YAXJ@Z
+// @address 0x1c5570 main_game_sort_heap
+// @address 0x76b7d8 ?g_loaded_language_index@@3JA
 long g_loaded_language_index = -1;
 
 
@@ -106,13 +106,13 @@ extern "C" long atol(const char *text);
 extern "C" int port_coop_4p_enabled(void); // tmp/coop_4p: port/sdk/xam/xam.c (HALO3_COOP_4P)
 
 // Slot 3 of the map memory callbacks has nothing to initialize.
-// @address 0x5bec98 ?map_memory_initialize_empty@@YAXW4e_map_memory_configuration@@@Z
+// @address 0x233de8 ?map_memory_initialize_empty@@YAXW4e_map_memory_configuration@@@Z
 void map_memory_initialize_empty(e_map_memory_configuration)
 {
 }
 
-// @address 0x394f8 k_main_game_map_memory_callbacks
-// @rdata 0x820394f8..0x82039538
+// @address 0x39af8 k_main_game_map_memory_callbacks
+// @tu0-rdata 0x820394f8..0x82039538
 const main_game_callback k_main_game_map_memory_callbacks[8] =
 {
     { game_state_procs_reset_current_handler, game_state_procs_set_mode_handler },
@@ -134,18 +134,18 @@ static __forceinline void main_game_physical_memory_stage_push(void)
 }
 
 
-// @address 0x1e4238 ?main_game_configure_map_memory@@YAXPBUgame_options@@@Z
+// @address 0x1f41b0 ?main_game_configure_map_memory@@YAXPBUgame_options@@@Z
 
 struct s_datum;
 struct s_map_variant_validation;
 // generate_random_seed stays an out-of-line call here.
-// @address 0x1f6c58 ?generate_random_seed@@YAKXZ
+// @address 0x2073a8 ?generate_random_seed@@YAKXZ
 
 static __forceinline const game_options *main_game_options_get()
 {
     return &tls_game_globals()->options;
 }
-// @address 0x1e38b8 ?main_game_goto_next_level@@YA_NXZ
+// @address 0x1f3830 ?main_game_goto_next_level@@YA_NXZ
 
 static __forceinline void main_game_user_interface_enter_game_shell()
 {
@@ -154,7 +154,7 @@ static __forceinline void main_game_user_interface_enter_game_shell()
     _InterlockedExchange(&g_user_interface_globals.last_input.value, milliseconds);
 }
 
-// @address 0x1e4640 ?main_menu_launch@@YAXXZ
+// @address 0x1f45b8 ?main_menu_launch@@YAXXZ
 
 
 bool main_game_load_map(const game_options *)
@@ -421,7 +421,7 @@ void main_menu_launch(void)
     }
 }
 
-// @address 0x1e4708 main_menu_update_launch_options
+// @address 0x1f4680 main_menu_update_launch_options
 extern "C" void main_menu_update_launch_options(void)
 {
     game_options options;
@@ -432,7 +432,7 @@ extern "C" void main_menu_update_launch_options(void)
     main_game_set_pending_options(&options);
 }
 
-// @address 0x1e4770 ?data_mine_insert_single_player_game_options@@YAXPBD@Z
+// @address 0x1f46e8 ?data_mine_insert_single_player_game_options@@YAXPBD@Z
 void data_mine_insert_single_player_game_options(char const * value)
 {
   if (game_in_progress() && tls_game_globals()->options.game_mode == 1 && tls_game_globals()->options.local_machine_exists) {
@@ -440,7 +440,7 @@ void data_mine_insert_single_player_game_options(char const * value)
   }
 }
 
-// @address 0x580c08 ?start@c_marketplace_consume_assets_task@@UAAKPAX@Z
+// @address 0x596da8 ?start@c_marketplace_consume_assets_task@@UAAKPAX@Z
 unsigned long c_marketplace_consume_assets_task::start(void *overlapped)
 {
     unsigned long result = 0x80004005;
@@ -468,7 +468,7 @@ extern "C" void main_game_sort_heap(s_cache_file_tag_resource_relocation *first,
         main_game_pop_heap(first, last, predicate);
 }
 
-// @address 0xd5310 main_game_dispose_from_old_structure_bsp
+// @address 0xe5160 main_game_dispose_from_old_structure_bsp
 extern "C" void main_game_dispose_from_old_structure_bsp(int flags)
 {
     game_globals_storage *game_globals = tls_game_globals();
@@ -507,7 +507,7 @@ extern "C" void main_game_dispose_from_old_structure_bsp(int flags)
     tls_game_globals()->active_structure_bsp_mask = 0;
 }
 
-// @address 0x198e00 main_game_reset_scenario_globals
+// @address 0x1a8d70 main_game_reset_scenario_globals
 extern "C" void main_game_reset_scenario_globals(void)
 {
     cache_file_tag_resource_reset_active_state();
@@ -519,10 +519,10 @@ extern "C" void main_game_reset_scenario_globals(void)
     g_active_structure_bsp_mask = 0;
 }
 
-// match: 0x199618: keeps the 256-byte map_file_name memcpy an out-of-line call
+// match: 0x1a9588: keeps the 256-byte map_file_name memcpy an out-of-line call
 #pragma function(memcpy)
 
-// @address 0x1e3508 main_game_set_pending_options
+// @address 0x1f3480 main_game_set_pending_options
 extern "C" void main_game_set_pending_options(const game_options *options)
 {
     if (options != 0)
@@ -537,7 +537,7 @@ extern "C" void main_game_set_pending_options(const game_options *options)
     }
 }
 
-// @address 0x199618 main_game_reset_zone_state_for_unload
+// @address 0x1a9588 main_game_reset_zone_state_for_unload
 extern "C" void main_game_reset_zone_state_for_unload(void)
 {
     c_cache_file_tag_resource_runtime_manager *manager = g_geometry_globals.manager;
@@ -566,9 +566,9 @@ extern "C" void main_game_reset_zone_state_for_unload(void)
 
 
 struct tag_header;
-// @address 0x3bbb0 ??_7s_cache_file_tag_resource_handler_table_resolver@@6B@
+// @address 0x3c1b0 ??_7s_cache_file_tag_resource_handler_table_resolver@@6B@
 
-// @address 0x1e4018 main_game_initialize_map_resources
+// @address 0x1f3f90 main_game_initialize_map_resources
 extern "C" bool main_game_initialize_map_resources(const game_options *options)
 {
     bool success = true;
@@ -652,7 +652,7 @@ void main_game_unload_and_prepare_for_next_game(const game_options *options)
         main_game_globals.status = 0;
         break;
     default:
-        // match: 0x3cfd4: unreachable hint omits dead branch check
+        // match: 0x3d5d4: unreachable hint omits dead branch check
         __assume(0);
     }
     main_game_configure_map_memory(options);
@@ -677,7 +677,7 @@ static __forceinline void main_game_create_ai(e_game_create_mode mode)
     ::tag_resources_unlock_game((*(long *)(&lock)));
 }
 
-// @address 0x1e43f0 ?main_game_start@@YA_NPBUgame_options@@@Z
+// @address 0x1f4368 ?main_game_start@@YA_NPBUgame_options@@@Z
 bool main_game_start(const game_options *options)
 {
     long zone_set_index = main_game_min(
@@ -717,7 +717,7 @@ bool main_game_start(const game_options *options)
     return success;
 }
 
-// @address 0x1f06c0 main_game_initialize_loading_progress
+// @address 0x200b90 main_game_initialize_loading_progress
 extern "C" void main_game_initialize_loading_progress(const char *scenario_path)
 {
     struct main_game_loading_map_sizes
@@ -761,9 +761,9 @@ extern "C" void main_game_initialize_loading_progress(const char *scenario_path)
     }
 }
 
-// @address 0x119a3f4 g_main_game_load_panic_in_progress
+// @address 0x11bcb88 g_main_game_load_panic_in_progress
 char g_main_game_load_panic_in_progress;
-// @address 0x1e4320 ?main_game_load_panic@@YAXXZ
+// @address 0x1f4298 ?main_game_load_panic@@YAXXZ
 void main_game_load_panic()
 {
     bool main_menu_loaded = false;
@@ -791,7 +791,7 @@ void main_game_load_panic()
 }
 
 
-// @address 0x1e3358 ?main_game_reset_map@@YAX_N@Z
+// @address 0x1f32d0 ?main_game_reset_map@@YAX_N@Z
 void main_game_reset_map(bool reset_random_seed)
 {
     unsigned long resume_token = _internal_halt_render_thread_and_lock_resources("..\\main\\main_game.cpp", 250);
@@ -842,10 +842,10 @@ void main_game_reset_map(bool reset_random_seed)
     unlock_resources_and_resume_render_thread(resume_token);
 }
 
-// @address 0x119a3f0 g_main_game_previous_game_mode
+// @address 0x11bcb84 g_main_game_previous_game_mode
 long g_main_game_previous_game_mode;
 
-// @address 0x1e3a10 main_game_load_scenario
+// @address 0x1f3988 main_game_load_scenario
 extern "C" unsigned char main_game_load_scenario(game_options *options)
 {
     bool result = false;
@@ -962,7 +962,7 @@ static __forceinline void main_game_effects_flush_messages()
         (void (*)(s_effect_message *, long))effects_dispose_from_old_structure_bsp, 0);
 }
 
-// @address 0x1e35b0 ?main_game_change_immediate@@YA_NPBUgame_options@@@Z
+// @address 0x1f3528 ?main_game_change_immediate@@YA_NPBUgame_options@@@Z
 bool main_game_change_immediate(const game_options *options)
 {
     bool success = false;
@@ -1031,13 +1031,13 @@ bool main_game_change_immediate(const game_options *options)
     return success;
 }
 
-// @address 0x19a840 ??0game_options@@QAA@XZ
+// @address 0x1aa7a8 ??0game_options@@QAA@XZ
 s_main_game_globals main_game_globals;
 
 
-// @address 0x948f78 main_globals
-// @address 0x74b910 g_havok_monitor_globals
-// @address 0x11df878 g_object_message_queue
-// @address 0x8a1ead g_utility_drive_mounted
-// @address 0x81ac8 cache_files_windows_idle
-// @address 0x59ff68 main_game_submit_live_request
+// @address 0x96afd8 main_globals
+// @address 0x76b940 g_havok_monitor_globals
+// @address 0x1202078 g_object_message_queue
+// @address 0x8c3f05 g_utility_drive_mounted
+// @address 0x91ac8 cache_files_windows_idle
+// @address 0x5b6108 main_game_submit_live_request

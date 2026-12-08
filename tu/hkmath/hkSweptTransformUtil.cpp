@@ -1,18 +1,18 @@
 // hkmath/hkSweptTransformUtil.obj: from the records 0x701b28 0x701b38 0x701bb8 0x701da8 0x701fa0 0x702180 0x7023b0 0x7025d0 0x702680 0x702758 0x7027e0 0x7027f0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x701b28 ?set_time_info@phys_swept_transform_util@@YAXMMAAVphys_motion_state@@@Z
-// @address 0x701b38 ?set_centre_of_rotation_local@phys_swept_transform_util@@YAXABVphys_vec4@@AAVphys_motion_state@@@Z
-// @address 0x701bb8 ?lerp_swept@phys_swept_transform_util@@YAXABVphys_swept_transform@@MAAVphys_transform@@@Z
-// @address 0x701da8 ?lerp_swept_add_on@phys_swept_transform_util@@YAXABVphys_swept_transform@@MMAAVphys_transform@@@Z
-// @address 0x701fa0 ?lerp_swept_rel@phys_swept_transform_util@@YAXABVphys_swept_transform@@MAAVphys_transform@@@Z
-// @address 0x702180 ?back_step_motion_state@phys_swept_transform_util@@YAXMAAVphys_motion_state@@@Z
-// @address 0x7023b0 ?freeze_motion_state@phys_swept_transform_util@@YAXMAAVphys_motion_state@@@Z
-// @address 0x7025d0 ?warp_to@phys_swept_transform_util@@YAXABVphys_vec4@@ABVphys_quat@@AAVphys_motion_state@@@Z
-// @address 0x702680 ?warp_to@phys_swept_transform_util@@YAXABVphys_transform@@AAVphys_motion_state@@@Z
-// @address 0x702758 ?warp_to_position@phys_swept_transform_util@@YAXABVphys_vec4@@AAVphys_motion_state@@@Z
-// @address 0x7027e0 ?warp_to_rotation@phys_swept_transform_util@@YAXABVphys_quat@@AAVphys_motion_state@@@Z
-// @address 0x7027f0 ?keyframe_motion_state@phys_swept_transform_util@@YAXABVphys_step_info@@ABVphys_vec4@@ABVphys_quat@@AAVphys_motion_state@@@Z
+// @address 0x717cf0 ?set_time_info@phys_swept_transform_util@@YAXMMAAVphys_motion_state@@@Z
+// @address 0x717d00 ?set_centre_of_rotation_local@phys_swept_transform_util@@YAXABVphys_vec4@@AAVphys_motion_state@@@Z
+// @address 0x717d80 ?lerp_swept@phys_swept_transform_util@@YAXABVphys_swept_transform@@MAAVphys_transform@@@Z
+// @address 0x717f70 ?lerp_swept_add_on@phys_swept_transform_util@@YAXABVphys_swept_transform@@MMAAVphys_transform@@@Z
+// @address 0x718168 ?lerp_swept_rel@phys_swept_transform_util@@YAXABVphys_swept_transform@@MAAVphys_transform@@@Z
+// @address 0x718348 ?back_step_motion_state@phys_swept_transform_util@@YAXMAAVphys_motion_state@@@Z
+// @address 0x718578 ?freeze_motion_state@phys_swept_transform_util@@YAXMAAVphys_motion_state@@@Z
+// @address 0x718798 ?warp_to@phys_swept_transform_util@@YAXABVphys_vec4@@ABVphys_quat@@AAVphys_motion_state@@@Z
+// @address 0x718848 ?warp_to@phys_swept_transform_util@@YAXABVphys_transform@@AAVphys_motion_state@@@Z
+// @address 0x718920 ?warp_to_position@phys_swept_transform_util@@YAXABVphys_vec4@@AAVphys_motion_state@@@Z
+// @address 0x7189a8 ?warp_to_rotation@phys_swept_transform_util@@YAXABVphys_quat@@AAVphys_motion_state@@@Z
+// @address 0x7189b8 ?keyframe_motion_state@phys_swept_transform_util@@YAXABVphys_step_info@@ABVphys_vec4@@ABVphys_quat@@AAVphys_motion_state@@@Z
 #define PHYS_CONFIG_SIMD 1
 
 

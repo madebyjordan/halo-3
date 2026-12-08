@@ -16,8 +16,8 @@
 #include "units/vehicle_counters.h"
 #include "physics/physics_variable_types.h"
 
-// @address 0x36fe10 ?compute_tread_speeds@c_vehicle_type_human_tank@@AAAXJPAM0@Z
-// @address 0x36ff40 ?compute_function_value@c_vehicle_type_human_tank@@QAA_NJJPAMPA_N@Z
+// @address 0x385d30 ?compute_tread_speeds@c_vehicle_type_human_tank@@AAAXJPAM0@Z
+// @address 0x385e60 ?compute_function_value@c_vehicle_type_human_tank@@QAA_NJJPAMPA_N@Z
 
 // Function names (string_ids) the tank answers in compute_function_value.
 enum
@@ -79,9 +79,9 @@ void c_vehicle_type_human_tank::compute_tread_speeds(long vehicle_index, float *
 
 bool c_vehicle_type_human_tank::compute_function_value(long vehicle_index, long function_name, float *value, bool *active)
 {
-    // match: 0x36ff40: restrict hoists the throttle_scale load into fr13 above the *value store; plain sinks it below into fr0.
+    // match: 0x385e60: restrict hoists the throttle_scale load into fr13 above the *value store; plain sinks it below into fr0.
     vehicle_datum *__restrict vehicle = human_tank_vehicle_get(vehicle_index);
-    // match: 0x36ff40: restrict sinks the tread_grind *value store below the rpm reloads; plain keeps it above them.
+    // match: 0x385e60: restrict sinks the tread_grind *value store below the rpm reloads; plain keeps it above them.
     const s_vehicle_human_tank_definition *__restrict definition = human_tank_get_definition(vehicle->object.definition_index);
     bool result = true;
     switch (function_name) {
@@ -178,7 +178,7 @@ static inline real_vector3d *human_tank_control_get_throttle(long vehicle_index,
     return throttle;
 }
 
-// @address 0x36f818 ?update_control@c_vehicle_type_human_tank@@QAAXJ@Z
+// @address 0x385738 ?update_control@c_vehicle_type_human_tank@@QAAXJ@Z
 void c_vehicle_type_human_tank::update_control(long vehicle_index)
 {
     bool reverse = m_engine.gear == 0;
@@ -266,7 +266,7 @@ static __forceinline real_vector3d *human_tank_physics_get_throttle(long vehicle
     return throttle;
 }
 
-// @address 0x36fb80
+// @address 0x385aa0
 void c_vehicle_type_human_tank::update_physics(long vehicle_index, s_havok_vehicle_physics_instance *instance)
 {
     float tick_length = tls_game_time_globals()->tick_length;

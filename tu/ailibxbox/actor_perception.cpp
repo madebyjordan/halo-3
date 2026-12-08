@@ -27,28 +27,28 @@
 #include "ai/ai_information_data.h"
 #include "ai/sector_ref.h"
 #include "cseries/cseries.h"
-// @address 0x563f78 ?calculate_awareness@@YAXPAUprop_ref_datum@@PAUprop_view@@@Z
-// @address 0xb17b8 ?actor_audibility_at_point@@YAFJPAUactor_position_data@@PBTreal_point3d@@PBUs_location@@FMF@Z
-// @address 0x562b10 ?actor_perception_assess_danger_zone_danger@@YAXJJ@Z
-// @address 0xfb3f8 actor_perception_initialize_audibility_table
-// @address 0xafed8 ?actor_get_perception_mode@@YA?AW4e_perception_mode@@J@Z
-// @address 0xb3b40 ?facing_category@@YAFPATreal_vector3d@@0M@Z
-// @address 0x11bb78 ?target_get_prop_class@@YAFPAUactor_datum@@@Z
-// @address 0x562860 ?perception_qsort_compare_tracks@@YAHPBX0@Z
-// @address 0x5637a0 ?actor_perception_forget_recent_damage@@YAXJ@Z
-// @address 0x563c90 ?calculate_prop_class@@YAFJW4e_ai_posture@@PAUprop_ref_datum@@@Z
-// @address 0x564098 ?actor_is_majorly_scary@@YA_NJ@Z
-// @address 0x564120 ?unit_has_scary_weapon@@YA_NJ@Z
-// @address 0x5641c8 ?calculate_scariness@@YAXJPBUprop_ref_datum@@PBUprop_datum@@PAUprop_view@@@Z
-// @address 0x5642a8 ?get_awareness_delta@@YAMJJF@Z
-// @address 0xaff38 ?actor_perception_find_target_data@@YAXJPAUactor_position_data@@@Z
-// @address 0x5630a0 ?actor_perception_assess_suicide_danger@@YA_NJJ@Z
-// @address 0xb1168 ?actor_visibility_at_point@@YAFJPAUactor_position_data@@PBTreal_point3d@@1F_N2PA_N@Z
-// @address 0x11fa70 ?actor_visibility_test_frustum@@YAXJPATreal_vector3d@@000MMPAM1@Z
-// @address 0xd1c58 ?actor_perception_find_sense_position@@YA_NJPBTreal_point3d@@PAUactor_position_data@@@Z
-// @address 0xb3c10 ?actor_compute_prop_salience@@YAXJJW4e_prop_stimulus@@@Z
+// @address 0x57de08 ?calculate_awareness@@YAXPAUprop_ref_datum@@PAUprop_view@@@Z
+// @address 0xc15a0 ?actor_audibility_at_point@@YAFJPAUactor_position_data@@PBTreal_point3d@@PBUs_location@@FMF@Z
+// @address 0x57c9a0 ?actor_perception_assess_danger_zone_danger@@YAXJJ@Z
+// @address 0x10b2c0 actor_perception_initialize_audibility_table
+// @address 0xbfcb8 ?actor_get_perception_mode@@YA?AW4e_perception_mode@@J@Z
+// @address 0xc3928 ?facing_category@@YAFPATreal_vector3d@@0M@Z
+// @address 0x12ba40 ?target_get_prop_class@@YAFPAUactor_datum@@@Z
+// @address 0x57c6f0 ?perception_qsort_compare_tracks@@YAHPBX0@Z
+// @address 0x57d630 ?actor_perception_forget_recent_damage@@YAXJ@Z
+// @address 0x57db20 ?calculate_prop_class@@YAFJW4e_ai_posture@@PAUprop_ref_datum@@@Z
+// @address 0x57df28 ?actor_is_majorly_scary@@YA_NJ@Z
+// @address 0x57dfb0 ?unit_has_scary_weapon@@YA_NJ@Z
+// @address 0x57e058 ?calculate_scariness@@YAXJPBUprop_ref_datum@@PBUprop_datum@@PAUprop_view@@@Z
+// @address 0x57e138 ?get_awareness_delta@@YAMJJF@Z
+// @address 0xbfd18 ?actor_perception_find_target_data@@YAXJPAUactor_position_data@@@Z
+// @address 0x57cf30 ?actor_perception_assess_suicide_danger@@YA_NJJ@Z
+// @address 0xc0f50 ?actor_visibility_at_point@@YAFJPAUactor_position_data@@PBTreal_point3d@@1F_N2PA_N@Z
+// @address 0x12f948 ?actor_visibility_test_frustum@@YAXJPATreal_vector3d@@000MMPAM1@Z
+// @address 0xe1a28 ?actor_perception_find_sense_position@@YA_NJPBTreal_point3d@@PAUactor_position_data@@@Z
+// @address 0xc39f8 ?actor_compute_prop_salience@@YAXJJW4e_prop_stimulus@@@Z
 #include <stdlib.h>
-// match: 0xb3c10: _rotl intrinsic pragma selects the rotate instruction
+// match: 0xc39f8: _rotl intrinsic pragma selects the rotate instruction
 #pragma intrinsic(_rotl)
 #include <float.h>
 #include <limits.h>
@@ -355,7 +355,7 @@ short facing_category(real_vector3d *a, real_vector3d *b, float scale)
 }
 
 extern "C" {
-// @address 0x239e0 k_behavior_posture_info
+// @address 0x23a38 k_behavior_posture_info
 }
 
 static __forceinline prop_state *actor_perception_prop_state_get(const prop_ref_datum *prop_ref)
@@ -384,7 +384,7 @@ static __forceinline bool actor_perception_ai_index_matches_actor(actor_datum *a
 
 // 0xb3c10
 extern "C" {
-// @address 0x18e8 k_actor_perception_defending_status_weight
+// @address 0x18d8 k_actor_perception_defending_status_weight
 const float k_actor_perception_defending_status_weight = 0.85f;
 // @address 0x960 literal_0_66f
 const float literal_0_66f = 0.66f;
@@ -626,7 +626,7 @@ void actor_compute_prop_salience(long actor_index, long prop_ref_index, e_prop_s
         prop->maximum_salience = salience;
 }
 
-// @address 0x563808 ?actor_perception_unreachable@@YAXJJ_N0@Z
+// @address 0x57d698 ?actor_perception_unreachable@@YAXJJ_N0@Z
 void actor_perception_unreachable(long actor_index, long prop_ref_index, bool unreachable, bool update_salience)
 {
     prop_ref_datum *prop_ref = datum_get_typed<prop_ref_datum>(prop_ref_data, prop_ref_index);
@@ -756,7 +756,7 @@ short actor_audibility_at_point(long actor_index, actor_position_data *position,
     return result;
 }
 
-// @address 0x11fb90 ?actor_get_vision_distances@@YAXJMMMPAM0@Z
+// @address 0x12fa68 ?actor_get_vision_distances@@YAXJMMMPAM0@Z
 void actor_get_vision_distances(long actor_index, float distance, float scale, float angle, float *peripheral_out, float *central_out)
 {
     s_mode_entry *properties = (s_mode_entry *)actor_perception_properties_get((int)actor_index);
@@ -847,7 +847,7 @@ int perception_qsort_compare_tracks(const void *a, const void *b)
 // 0x562b10
 static __forceinline int actor_perception_dz_object_get_type(long object_index)
 {
-    // match: 0x562b10: zero-bit rotate keeps the signed compare form
+    // match: 0x57c9a0: zero-bit rotate keeps the signed compare form
     return _rotl(object_header_get(object_index)->object_type, 0) & 0xff;
 }
 static __forceinline s_equipment_definition *actor_perception_dz_equipment_definition_get(unsigned short definition_index)
@@ -909,7 +909,7 @@ void actor_perception_assess_danger_zone_danger(long actor_index, long prop_ref_
 }
 
 // the object's first marker with a nonzero 12-bit index
-// @address 0x562d28 ?destroyed_vehicle_is_dangerous@@YA_NJPAF@Z
+// @address 0x57cbb8 ?destroyed_vehicle_is_dangerous@@YA_NJPAF@Z
 bool destroyed_vehicle_is_dangerous(long object_index, short *out)
 {
     bool found = false;
@@ -944,9 +944,9 @@ static __forceinline bool actor_perception_vehicle_flag(unsigned long flags, lon
 static __forceinline float actor_perception_vehicle_magnitude_squared(real_vector3d const *v) { return v->i*v->i + (v->j*v->j + v->k*v->k); }
 static const float actor_perception_vehicle_wreck_radius_value = 3.5f;
 static const float actor_perception_vehicle_speed_squared = 1.0f;
-// @rdata 0x82022850
+// @rdata 0x820228ac
 static const float actor_perception_vehicle_margin_value = 10.0f;
-// @address 0x562df0 ?actor_perception_assess_vehicle_danger@@YA_NJJ@Z
+// @address 0x57cc80 ?actor_perception_assess_vehicle_danger@@YA_NJJ@Z
 bool actor_perception_assess_vehicle_danger(long actor_index, long prop_ref_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(actor_data, actor_index);
@@ -1036,7 +1036,7 @@ bool actor_perception_assess_suicide_danger(long actor_index, long prop_ref_inde
   object_datum *unit=object_get(pref->object_index);
   unit_definition *definition=actor_perception_suicide_definition_get(unit->definition_index);
   if(motor_animation_get_state(pref->object_index)==80) suicide=(definition->flags>>1)&1;
-  // match: 0x5630a0: fresh prop_ref lookups reload object_index for both calls; pref->object_index reuses the object_get index register
+  // match: 0x57cf30: fresh prop_ref lookups reload object_index for both calls; pref->object_index reuses the object_get index register
   else if(unit_animation_get_action_name(actor_perception_suicide_prop_ref_get(prop_ref_index)->object_index)==10) suicide=(definition->flags>>8)&1;
   if(suicide && actor_perception_danger_zone_interesting(actor_index,actor_perception_suicide_prop_ref_get(prop_ref_index)->object_index,pref->distance,1)) {
    prop_datum *prop=actor_perception_suicide_prop_get(pref->prop_index);
@@ -1301,11 +1301,11 @@ static __forceinline float actor_perception_blockage_dot2d(real_vector2d horizon
 {
     return horizontal.i * offset.i + horizontal.j * offset.j;
 }
-// @rdata 0x82022514
+// @rdata 0x82022570
 static const float k_actor_perception_blockage_outer_margin = 0.6f;
-// @rdata 0x82022518
+// @rdata 0x82022574
 static const float k_actor_perception_blockage_inner_margin = 0.3f;
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float k_actor_perception_blockage_crouch_scale = 2.0f;
 static __forceinline float actor_perception_blockage_cone_threshold(float distance)
 {
@@ -1325,7 +1325,7 @@ static __forceinline bool actor_perception_blockage_object_valid(long index)
     }
     return valid;
 }
-// @address 0x11e268 actor_perception_compute_target_blockage
+// @address 0x12e138 actor_perception_compute_target_blockage
 extern "C" short actor_perception_compute_target_blockage(const real_point3d *origin, const real_vector3d *aiming,
     const real_point3d *target, long object_index, real_vector3d *out_vector, float *out_distance)
 {
@@ -1379,11 +1379,11 @@ extern "C" short actor_perception_compute_target_blockage(const real_point3d *or
 }
 
 extern "C" {
-// @address 0x72d280 k_clump_state_combat_status
+// @address 0x74d280 k_clump_state_combat_status
 short k_clump_state_combat_status[] = { 0, 0, 2, 3 };
-// @address 0x72f78c k_movement_combat_status_index
+// @address 0x74f78c k_movement_combat_status_index
 short k_movement_combat_status_index[] = { 0, 3, 0, 3 };
-// @address 0x72c808 k_movement_combat_status_table
+// @address 0x74c808 k_movement_combat_status_table
 short k_movement_combat_status_table[] = { 0, 1, 2, 3 };
 }
 
@@ -1428,7 +1428,7 @@ extern "C++" {
     }
 }
 
-// @address 0xb4f08 ?actor_perception_set_target@@YAXJJ@Z
+// @address 0xc4cf0 ?actor_perception_set_target@@YAXJJ@Z
 void actor_perception_set_target(long actor_index, long prop_ref_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(actor_data, actor_index);
@@ -1440,9 +1440,9 @@ void actor_perception_set_target(long actor_index, long prop_ref_index)
         actor_compute_prop_salience(actor_index, actor->target_prop_index, _prop_stimulus_none);
 }
 
-// @address 0xae510 ?actor_get_weapon@@YAJJ@Z
-// @address 0xae5e0 ?actor_executing_layer@@YAFJF@Z
-// @address 0xeba28 ?equipment_active_fraction@@YAMJ@Z
+// @address 0xbe2f0 ?actor_get_weapon@@YAJJ@Z
+// @address 0xbe3c0 ?actor_executing_layer@@YAFJF@Z
+// @address 0xfb880 ?equipment_active_fraction@@YAMJ@Z
 static __forceinline unit_datum *scariness_object_get(long index)
 {
     return (unit_datum *)(*datum_get_typed<object_header_datum>(object_header_data, index)).datum;
@@ -1459,7 +1459,7 @@ static __forceinline long scariness_inventory_get_weapon(unit_datum *unit, signe
     return result;
 }
 
-// @address 0xae250 ?actor_get_inherent_scariness@@YAMJ@Z
+// @address 0xbe030 ?actor_get_inherent_scariness@@YAMJ@Z
 float actor_get_inherent_scariness(long unit_index)
 {
     float scariness = k_actor_perception_real_zero;
@@ -1540,7 +1540,7 @@ static __forceinline unsigned long *actor_perception_random_seed_address()
     return TLS_RANDOM_SEED;
 }
 
-// @address 0xc80f0 ?actor_perception_unassailable@@YAXJJ_N0@Z
+// @address 0xd7f10 ?actor_perception_unassailable@@YAXJJ_N0@Z
 void actor_perception_unassailable(long actor_index, long prop_ref_index, bool unassailable, bool update_salience)
 {
     prop_ref_datum *prop_ref = datum_get_typed<prop_ref_datum>(prop_ref_data, prop_ref_index);
@@ -1559,7 +1559,7 @@ void actor_perception_unassailable(long actor_index, long prop_ref_index, bool u
 }
 
 extern "C" {
-// @address 0x72d2b8 k_prop_type_info
+// @address 0x74d2b8 k_prop_type_info
 const prop_type k_prop_type_info[] = {
     { 0, 0, -1, 65535, -1, 0, 0 },
     { 1, 5, 2, 1, 2, 0, 0 },
@@ -1572,7 +1572,7 @@ const prop_type k_prop_type_info[] = {
     { 8, 1, 1, 0, 0, 0, 0 },
 };
 }
-// @address 0x562880 ?actor_acknowledged_props_update@@YAXJ@Z
+// @address 0x57c710 ?actor_acknowledged_props_update@@YAXJ@Z
 void actor_acknowledged_props_update(long actor_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(actor_data, actor_index);
@@ -1580,7 +1580,7 @@ void actor_acknowledged_props_update(long actor_index)
     short track_count = 0;
     bool cleanup_attempted = false;
     actor_prop_ref_iterator iterator;
-    // match: 0x562880: reuse the actor lookup when initializing the shared cursor.
+    // match: 0x57c710: reuse the actor lookup when initializing the shared cursor.
     iterator.index = -1;
     iterator.next_index = actor->first_prop_ref_index;
     prop_ref_datum *prop_ref;
@@ -1628,7 +1628,7 @@ void actor_acknowledged_props_update(long actor_index)
     }
 }
 
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float k_actor_perception_zero_salience = 0.0f;
 
 static __forceinline void actor_perception_refresh_awareness_count(actor_datum *actor)
@@ -1646,7 +1646,7 @@ static __forceinline void actor_perception_refresh_awareness_count(actor_datum *
         actor->target_age = count + 1;
 }
 
-// @address 0xb4c98 actor_perception_update_best_target
+// @address 0xc4a80 actor_perception_update_best_target
 extern "C" void actor_perception_update_best_target(long actor_index)
 {
     float best_salience = k_actor_perception_zero_salience;
@@ -1713,11 +1713,11 @@ static __forceinline const float &actor_perception_danger_zone_zero_reference()
     return k_actor_perception_zero_salience;
 }
 
-// @rdata 0x8202240c..0x82022428
+// @rdata 0x820224fc..0x82022468
 static const short actor_perception_combat_status_table[14] = { 1, 1, 1, 2, 3, 4, 6, 7, 8, 8, 9, 9, 9, 9 };
 // @rdata-end
 
-// @address 0x5638e8 ?actor_combat_status_update@@YAXJ@Z
+// @address 0x57d778 ?actor_combat_status_update@@YAXJ@Z
 void actor_combat_status_update(long actor_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(actor_data, actor_index);
@@ -1867,7 +1867,7 @@ static __forceinline short prop_status_get_ineffability(long actor_index, long p
     }
     return result;
 }
-// @address 0xaefb8 ?prop_status_refresh@@YAXJJPAUactor_position_data@@0@Z
+// @address 0xbed98 ?prop_status_refresh@@YAXJJPAUactor_position_data@@0@Z
 void prop_status_refresh(long actor_index, long prop_ref_index, actor_position_data *sense_position, actor_position_data *target_position)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(actor_data, actor_index);
@@ -2069,9 +2069,9 @@ static __forceinline void actor_perception_refresh_register_impulse(actor_datum 
     *impulse = 1;
 }
 
-// @rdata 0x82024448
+// @rdata 0x820244a4
 static const float k_actor_perception_player_relevance_distance = 25.0f;
-// @address 0xb51e8 ?actor_perception_player_state_refresh@@YAXJJ@Z
+// @address 0xc4fd0 ?actor_perception_player_state_refresh@@YAXJJ@Z
 void actor_perception_player_state_refresh(long actor_index, long prop_ref_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(actor_data, actor_index);
@@ -2128,15 +2128,15 @@ void actor_perception_player_state_refresh(long actor_index, long prop_ref_index
     }
 }
 
-// @rdata 0x82022dc0 pooled
+// @rdata 0x82022e1c pooled
 static const float k_actor_prop_state_half = 0.5f;
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float k_actor_prop_state_unknown_distance = FLT_MAX;
 static __forceinline long actor_prop_state_game_seconds_to_ticks_round(float seconds)
 {
     return (long)(seconds * (float)TLS_GAME_TIME_GLOBALS->ticks_per_second + k_actor_prop_state_half);
 }
-// match: 0xB2590: named tick rate preserves the timeout register allocation.
+// match: 0xC2378: named tick rate preserves the timeout register allocation.
 static __forceinline long actor_prop_state_unreachable_timeout_ticks(float seconds)
 {
     const long &ticks_per_second = TLS_GAME_TIME_GLOBALS->ticks_per_second;
@@ -2159,7 +2159,7 @@ static __forceinline void actor_perception_unit_get_aiming_vector(long unit_inde
 {
     *aiming_vector = ((unit_datum *)object_get(unit_index))->unit.aiming_vector;
 }
-// @address 0xb2590 ?actor_prop_state_refresh@@YAXJJPAUactor_position_data@@0_N@Z
+// @address 0xc2378 ?actor_prop_state_refresh@@YAXJJPAUactor_position_data@@0_N@Z
 void actor_prop_state_refresh(long actor_index, long prop_ref_index, actor_position_data *sense_position, actor_position_data *target_position, bool new_track)
 {
     prop_ref_datum *prop_ref = datum_get_typed<prop_ref_datum>(prop_ref_data, prop_ref_index);
@@ -2270,7 +2270,7 @@ static __forceinline unsigned char actor_danger_zone_object_get_type(long object
 {
     return (*datum_get_typed<object_header_datum>(object_header_data, object_index)).object_type;
 }
-// @address 0x563240 ?actor_perception_refresh_danger_zone@@YAXJ@Z
+// @address 0x57d0d0 ?actor_perception_refresh_danger_zone@@YAXJ@Z
 void actor_perception_refresh_danger_zone(long actor_index)
 {
     actor_datum *actor = (actor_datum *)(actor_data->data + DATUM_INDEX_TO_ABSOLUTE_INDEX(actor_index) * sizeof(actor_datum));
@@ -2317,7 +2317,7 @@ void actor_perception_refresh_danger_zone(long actor_index)
                     break;
                 }
                 default:
-                    // match: 0x563240: unreachable hint omits dead branch check
+                    // match: 0x57d0d0: unreachable hint omits dead branch check
                     __assume(0);
                 }
                 actor->danger_zone.ticks = ticks;
@@ -2356,7 +2356,7 @@ void actor_perception_refresh_danger_zone(long actor_index)
                 }
                 break;
             default:
-                // match: 0x563240: unreachable hint omits dead branch check
+                // match: 0x57d0d0: unreachable hint omits dead branch check
                 __assume(0);
             }
             if (!acknowledged && alerted && actor->attention_level <= 0) {
@@ -2394,7 +2394,7 @@ static __forceinline long actor_perception_search_decay(const prop_view *view)
     return TEST_BIT(view->flags, 4) ? 2 : 0;
 }
 
-// @address 0xae780 ?actor_perception_update@@YAXJ@Z
+// @address 0xbe560 ?actor_perception_update@@YAXJ@Z
 void actor_perception_update(long actor_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(actor_data, actor_index);

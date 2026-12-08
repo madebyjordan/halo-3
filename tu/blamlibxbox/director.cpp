@@ -1,17 +1,17 @@
 // blamlibxbox/director.obj: from the records 0xd5c20 0x1123d0 0x12a3a8 0x12a4a0 0x12aa90 0x12ab00 0x12abb8 0x12ac98 0x1906a0 0x1e3138 0x200d88 0x200e38 0x2010d0 0x2010d8 0x2011f0 0x2012b8 0x201398 0x201618 0x201690 0x202308 0x202530 0x2025d0 0x202608 0x2026a8 0x2026e0 0x2412c0 0x282348 0x282500 0x294150 0x298158 0x298990 0x4470c0 0x447b98 0x447c38 0x447c50 0x707e20 0x707e30 0x709fb8 0x70b9c8 0x70b9e0
-// @address 0x2251c k_real_zero_storage
-// @address 0x11df680 game_globals
-// @address 0x11401e8 g_controller_globals
-// @address 0x11df8cc g_observer_globals
-// @address 0x3aa90 k_director_zero_vector
-// @address 0x282418 players_is_player_local
-// @address 0x10b0 k_font_cache_vtable
-// @address 0x73a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
-// @address 0x119a9c0 ?saved@?1??camera_globals_initialize_from_tags@@YAXXZ@4Us_camera_globals@@A
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
+// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x1201e80 game_globals
+// @address 0x119cb88 g_controller_globals
+// @address 0x12020cc g_observer_globals
+// @address 0x3b08c k_director_zero_vector
+// @address 0x293858 players_is_player_local
+// @address 0x10a0 k_font_cache_vtable
+// @address 0x75a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
+// @address 0x11bd158 ?saved@?1??camera_globals_initialize_from_tags@@YAXXZ@4Us_camera_globals@@A
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
 // @flags /TP /O2
 #include "game/player_control_globals.h"
-// @address 0x94e3b0 g_saved_film_timer_globals
+// @address 0x970410 g_saved_film_timer_globals
 #include "first_person/first_person_weapon_visibility.h"
 #include "text/font_id_types.h"
 #include "text/font_cache_lock.h"
@@ -30,16 +30,16 @@
 #include "memory/tls_globals.h"
 #include "cache/restricted_memory.h"
 #include "cache/restricted_memory_registration.h"
-// @address 0xd5c20 ?director_get_perspective@@YA?AW4e_director_perspective@@JJ@Z
-// @address 0x201618 director_get_user_unit
-// @address 0x2026e0 ?set_target@c_camera@@UAAXJ@Z
-// @address 0x4470c0 ?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x200d68 ?__tls_set_g_director_globals_allocator@@YAXPAX@Z
-// @address 0x200d78 ?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z
-// @address 0x293278 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_camera_script_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x1e3138 ?director_set_authored_cameras@@YAXXZ
-// @address 0x282500 director_try_and_get_user_player
+// @address 0xe5a70 ?director_get_perspective@@YA?AW4e_director_perspective@@JJ@Z
+// @address 0x211d60 director_get_user_unit
+// @address 0x212e28 ?set_target@c_camera@@UAAXJ@Z
+// @address 0x45dc98 ?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x2114b0 ?__tls_set_g_director_globals_allocator@@YAXPAX@Z
+// @address 0x2114c0 ?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z
+// @address 0x2a46d0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_camera_script_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x1f30b0 ?director_set_authored_cameras@@YAXXZ
+// @address 0x293940 director_try_and_get_user_player
 #include "cache/restricted_memory_regions.h"
 #include "game/game.h"
 #include "camera/camera_scripting.h"
@@ -93,7 +93,7 @@ struct s_dircam_camera_definition { s_game_globals_camera camera; s_camera_globa
 #include "multithreading/thread_tls.h"
 #include "cache/restricted_memory_regions_inline.h"
 #include <stdlib.h>
-// match: 0x200e38: the saved authored camera copies its zero facing out of a three-float temporary.
+// match: 0x211580: the saved authored camera copies its zero facing out of a three-float temporary.
 struct s_director_zero_facing { float unused; real_euler_angles2d facing; };
 #include "camera/director_notification_types.h"
 #include <new>
@@ -138,7 +138,7 @@ enum e_director_perspective director_get_perspective(long datum_index, long prev
   return (e_director_perspective)(result);
 }
 
-// @address 0x1123d0 ?handle_deleted_object@c_director@@UAAXJ@Z
+// @address 0x122298 ?handle_deleted_object@c_director@@UAAXJ@Z
 void c_director::handle_deleted_object(long object_index)
 {
     get_camera()->handle_deleted_object(object_index);
@@ -147,7 +147,7 @@ void c_director::handle_deleted_object(long object_index)
 // 0x12ac98: observer command passed to camera update and stored on the director
 // Per-user observer submission state behind g_observer_globals (0x3c8 stride); the
 // command slot header sits 4 bytes into each entry.
-// @address 0x12a3a8 ?director_update@@YAXM@Z
+// @address 0x13a318 ?director_update@@YAXM@Z
 void director_update(float dt)
 {
     float maximum_dt = 0.06666667f;
@@ -172,7 +172,7 @@ void director_update(float dt)
 }
 
 // 0x12ab00
-// @address 0x12ab00 director_get_effective_perspective
+// @address 0x13aa70 director_get_effective_perspective
 int director_get_effective_perspective(c_director *object)
 {
     int result = 3;
@@ -193,7 +193,7 @@ int director_get_effective_perspective(c_director *object)
 // 0x12abb8
 
 
-// @address 0x12abb8 director_dispose_controller_screen
+// @address 0x13ab28 director_dispose_controller_screen
 bool director_dispose_controller_screen(c_director *director)
 {
     long controller_index = user_interface_controller_get_rumble_enabled(director->m_user_index);
@@ -214,7 +214,7 @@ void c_camera::set_target(long target)
     m_target = target;
 }
 
-// @address 0x298990 ?handle_deleted_object@c_camera@@UAAXJ@Z
+// @address 0x2a9df8 ?handle_deleted_object@c_camera@@UAAXJ@Z
 void c_camera::handle_deleted_object(long object_index)
 {
     if (m_target == object_index)
@@ -227,7 +227,7 @@ void c_camera::handle_deleted_object(long object_index)
 #define DIRCAM_DEFAULT(x) if (g_camera_globals.x == saved.x) g_camera_globals.x = options->x;
 
 // 0x298158
-// @address 0x298158 ?camera_globals_initialize_from_tags@@YAXXZ
+// @address 0x2a95b0 ?camera_globals_initialize_from_tags@@YAXXZ
 void camera_globals_initialize_from_tags(void)
 {
     static s_camera_globals saved = g_camera_globals;
@@ -272,7 +272,7 @@ void camera_globals_initialize_from_tags(void)
 }
 
 
-// @address 0x11df81c g_screenshot_hue_saturation
+// @address 0x120201c g_screenshot_hue_saturation
 __declspec(thread) s_render_postprocess_color_tweaking *g_screenshot_hue_saturation;
 
 void __tls_set_g_director_camera_scripted_allocator(void *allocator)
@@ -280,16 +280,16 @@ void __tls_set_g_director_camera_scripted_allocator(void *allocator)
     g_screenshot_hue_saturation = static_cast<s_render_postprocess_color_tweaking *>(allocator);
 }
 
-// @address 0x11df85c g_director_camera_scripted
+// @address 0x120205c g_director_camera_scripted
 __declspec(thread) bool *g_director_camera_scripted;
 
-// @address 0x11df70c g_director_globals
+// @address 0x1201f0c g_director_globals
 __declspec(thread) s_controllers *g_director_globals;
 
 
 
 
-// @address 0x202530 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x212c78 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_globals_allocator>::reserve_memory(
@@ -306,7 +306,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
   return g_restricted_address[3] + g_restricted_regions[3].get_member_offset(member_index);
 }
 
-// @address 0x202608 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x212d50 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_camera_scripted_flag_allocator>::reserve_memory(
@@ -323,7 +323,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
   return g_restricted_address[3] + g_restricted_regions[3].get_member_offset(member_index);
 }
 
-// @address 0x2026a8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x212df0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_flag_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_camera_scripted_flag_allocator>::allocate(unsigned int size, const char *name)
@@ -331,7 +331,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x2025d0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x212d18 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_globals_allocator>::allocate(unsigned int size, const char *name)
@@ -339,7 +339,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x200d88 ?director_initialize@@YAXXZ
+// @address 0x2114d0 ?director_initialize@@YAXXZ
 void director_initialize(void)
 {
 #ifdef HALO3_64BIT
@@ -354,18 +354,18 @@ void director_initialize(void)
         "scripted camera globals", 0, 0xb8, 0);
 }
 
-// @address 0x5bec98 ?director_dispose@@YAXXZ
+// @address 0x233de8 ?director_dispose@@YAXXZ
 void director_dispose(void)
 {
 }
 
 // 0x447b98
-// @address 0x447b98 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x45e770 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_camera_scripted_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits) {
-    // match: 0x447b98: value range assumption guides branch lowering
+    // match: 0x45e770: value range assumption guides branch lowering
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_register_member(3, name, type, size, alignment_bits,
         __tls_set_g_director_camera_scripted_allocator, 0, 0);
@@ -374,7 +374,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 }
 
 // 0x447c38
-// @address 0x447c38 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x45e810 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_camera_scripted_allocator>::allocate(unsigned int size, const char *name)
@@ -383,7 +383,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 }
 
 // Clears the thread's director allocator, then restricted_region_free_member(3) with the object's word 4.
-// @address 0x447c50 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x45e828 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_camera_scripted_allocator>::deallocate(void *memory)
 {
@@ -392,45 +392,45 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
 }
 
 extern "C" {
-// @address 0x40f80 ??_7c_authored_camera@@6B@
-// @address 0x4313c8 ?get_type@c_authored_camera@@UBA?AW4e_camera_mode@@XZ
-// @address 0x5bec98 ?set_target@c_authored_camera@@UAAXJ@Z
-// @address 0x5bec98 ?post_update@c_camera@@UAAXPAUs_observer_command@@@Z
-// @address 0x5bec98 ?handle_deleted_player@c_camera@@UAAXJ@Z
-// @address 0x40dd0 ??_7c_scripted_camera@@6B@
-// @address 0x4311b0 ?get_type@c_scripted_camera@@UBA?AW4e_camera_mode@@XZ
-// @address 0x86ce0 ?get_target@c_camera@@UBAJXZ
-// @address 0x2026e0 ?set_target@c_camera@@UAAXJ@Z
-// @address 0x40f4c ??_7c_static_camera@@6B@
-// @address 0x428ad0 ?get_type@c_static_camera@@UBA?AW4e_camera_mode@@XZ
-// @address 0x45fc28 ?get_perspective@c_static_camera@@UBA?AW4e_director_perspective@@XZ
-// @address 0x40f18 ??_7c_dead_camera@@6B@
-// @address 0x3fc550 ?get_type@c_dead_camera@@UBA?AW4e_camera_mode@@XZ
-// @address 0x42d380 ?get_perspective@c_dead_camera@@UBA?AW4e_director_perspective@@XZ
-// @address 0x1494 ??_7c_first_person_camera@@6B@
-// @address 0x45fc28 ?get_type@c_first_person_camera@@UBA?AW4e_camera_mode@@XZ
-// @address 0x42d298 ?get_perspective@c_first_person_camera@@UBA?AW4e_director_perspective@@XZ
+// @address 0x415c0 ??_7c_authored_camera@@6B@
+// @address 0x43dbb0 ?get_type@c_authored_camera@@UBA?AW4e_camera_mode@@XZ
+// @address 0x233de8 ?set_target@c_authored_camera@@UAAXJ@Z
+// @address 0x233de8 ?post_update@c_camera@@UAAXPAUs_observer_command@@@Z
+// @address 0x233de8 ?handle_deleted_player@c_camera@@UAAXJ@Z
+// @address 0x41410 ??_7c_scripted_camera@@6B@
+// @address 0x43e0a8 ?get_type@c_scripted_camera@@UBA?AW4e_camera_mode@@XZ
+// @address 0x96ce0 ?get_target@c_camera@@UBAJXZ
+// @address 0x212e28 ?set_target@c_camera@@UAAXJ@Z
+// @address 0x4158c ??_7c_static_camera@@6B@
+// @address 0x43f820 ?get_type@c_static_camera@@UBA?AW4e_camera_mode@@XZ
+// @address 0x55abc8 ?get_perspective@c_static_camera@@UBA?AW4e_director_perspective@@XZ
+// @address 0x41558 ??_7c_dead_camera@@6B@
+// @address 0x415240 ?get_type@c_dead_camera@@UBA?AW4e_camera_mode@@XZ
+// @address 0x55a910 ?get_perspective@c_dead_camera@@UBA?AW4e_director_perspective@@XZ
+// @address 0x1484 ??_7c_first_person_camera@@6B@
+// @address 0x55abc8 ?get_type@c_first_person_camera@@UBA?AW4e_camera_mode@@XZ
+// @address 0x1c3400 ?get_perspective@c_first_person_camera@@UBA?AW4e_director_perspective@@XZ
 
-// @address 0x40eb0 ??_7c_orbiting_camera@@6B@
-// @address 0x40e7c ??_7c_following_camera@@6B@
-// @address 0x42d380 ?get_perspective@c_following_camera@@UBA?AW4e_director_perspective@@XZ
-// @address 0x42d380 ?get_perspective@c_orbiting_camera@@UBA?AW4e_director_perspective@@XZ
-// @address 0x42d380 ?get_type@c_orbiting_camera@@UBA?AW4e_camera_mode@@XZ
+// @address 0x414f0 ??_7c_orbiting_camera@@6B@
+// @address 0x414bc ??_7c_following_camera@@6B@
+// @address 0x55a910 ?get_perspective@c_following_camera@@UBA?AW4e_director_perspective@@XZ
+// @address 0x55a910 ?get_perspective@c_orbiting_camera@@UBA?AW4e_director_perspective@@XZ
+// @address 0x55a910 ?get_type@c_orbiting_camera@@UBA?AW4e_camera_mode@@XZ
 }
 
-// @address 0x1440 ??_7c_game_director@@6B@
-// @address 0x40b50 ??_7c_saved_film_director@@6B@
-// @address 0x40e30 ??_7c_observer_director@@6B@
-// @address 0x3fc598 ?get_type@c_observer_director@@UBA?AW4e_director_mode@@XZ
-// @address 0x40e0c ??_7c_debug_director@@6B@
+// @address 0x1430 ??_7c_game_director@@6B@
+// @address 0x41190 ??_7c_saved_film_director@@6B@
+// @address 0x41470 ??_7c_observer_director@@6B@
+// @address 0x415268 ?get_type@c_observer_director@@UBA?AW4e_director_mode@@XZ
+// @address 0x4144c ??_7c_debug_director@@6B@
 
-// @address 0x40e58 ??_7c_editor_director@@6B@
-// @address 0x42d298 ?get_type@c_game_director@@UBA?AW4e_director_mode@@XZ
-// @address 0x42d380 ?should_draw_hud_saved_film@c_game_director@@UBA_NXZ
-// @address 0x45fc28 ?get_type@c_debug_director@@UBA?AW4e_director_mode@@XZ
-// @address 0x42d380 ?get_type@c_saved_film_director@@UBA?AW4e_director_mode@@XZ
-// @address 0x42d380 ?should_draw_hud@c_director@@UBA_NXZ
-// @address 0x42d380 ?should_draw_hud_saved_film@c_director@@UBA_NXZ
+// @address 0x41498 ??_7c_editor_director@@6B@
+// @address 0x1c3400 ?get_type@c_game_director@@UBA?AW4e_director_mode@@XZ
+// @address 0x55a910 ?should_draw_hud_saved_film@c_game_director@@UBA_NXZ
+// @address 0x55abc8 ?get_type@c_debug_director@@UBA?AW4e_director_mode@@XZ
+// @address 0x55a910 ?get_type@c_saved_film_director@@UBA?AW4e_director_mode@@XZ
+// @address 0x55a910 ?should_draw_hud@c_director@@UBA_NXZ
+// @address 0x55a910 ?should_draw_hud_saved_film@c_director@@UBA_NXZ
 
 #define TABLE g_director_globals
 #define EP ((c_director *)&((char *)TABLE->directors)[_rotl(i*sizeof(s_director_storage),32)])
@@ -455,7 +455,7 @@ __forceinline c_authored_camera::c_authored_camera() :
     m_sub_camera_following = false;
 }
 
-// @address 0x200e38 director_reset_from_saved_slots
+// @address 0x211580 director_reset_from_saved_slots
 void director_reset_from_saved_slots(void)
 {
     for (long i = 0; i < 4; i++) {
@@ -465,7 +465,7 @@ void director_reset_from_saved_slots(void)
         case _director_mode_saved_film: new (EP) c_saved_film_director; break;
         case _director_mode_observer: new (EP) c_observer_director; break;
         case _director_mode_editor: new (EP) c_editor_director; break;
-        // match: 0x200e38: unreachable hint omits dead branch check
+        // match: 0x211580: unreachable hint omits dead branch check
         default: __assume(0);
         }
         s_camera_interface *camera=CAM(i);
@@ -478,13 +478,13 @@ void director_reset_from_saved_slots(void)
         case _camera_mode_static: new (camera) c_static_camera; break;
         case _camera_mode_scripted: new (camera) c_scripted_camera; break;
         case _camera_mode_authored: new (camera) c_authored_camera; break;
-        // match: 0x200e38: unreachable hint omits dead branch check
+        // match: 0x211580: unreachable hint omits dead branch check
         default: __assume(0);
         }
     }
 }
 
-// @address 0x2010d0 ?director_reset_all_directors@@YAXXZ
+// @address 0x211818 ?director_reset_all_directors@@YAXXZ
 void director_reset_all_directors(void)
 {
     director_reset_from_saved_slots();
@@ -520,7 +520,7 @@ extern "C" long director_get_user_unit(int user_index)
   return unit_index;
 }
 // 0x201690
-// @address 0x201690 ?set_camera_mode@c_director@@QAA_NW4e_camera_mode@@ME@Z
+// @address 0x211dd8 ?set_camera_mode@c_director@@QAA_NW4e_camera_mode@@ME@Z
 
 static __forceinline s_observer_result *u_director_observer_get_camera(long user_index)
 {
@@ -629,7 +629,7 @@ bool c_director::set_camera_mode(e_camera_mode camera_mode, float blend, unsigne
             break;
         }
         default:
-            // match: 0x201690: unreachable hint omits dead branch check
+            // match: 0x211dd8: unreachable hint omits dead branch check
             __assume(0);
         }
         this->blend = blend;
@@ -683,7 +683,7 @@ void director_set_authored_cameras(void)
     } while (user_index < 4);
 }
 
-// @address 0x201398 ?director_script_camera@@YAX_N@Z
+// @address 0x211ae0 ?director_script_camera@@YAX_N@Z
 void director_script_camera(bool scripted)
 {
     unsigned char scripted_byte = (unsigned char)scripted;
@@ -703,7 +703,7 @@ void director_script_camera(bool scripted)
     }
 }
 
-// @address 0x12a4a0 ?director_set_mode@@YAXJW4e_director_mode@@@Z
+// @address 0x13a410 ?director_set_mode@@YAXJW4e_director_mode@@@Z
 void director_set_mode(long user_index, e_director_mode mode)
 {
     long index = user_index;
@@ -745,16 +745,16 @@ void director_set_mode(long user_index, e_director_mode mode)
         }
         break;
     default:
-        // match: 0x12a4a0: unreachable hint omits dead branch check
+        // match: 0x13a410: unreachable hint omits dead branch check
         __assume(0);
     }
     g_director_globals->slots[index].director_type = director_mode;
 }
 
-// @address 0x7c6004 g_director_camera_init_pending
+// @address 0x7e6a84 g_director_camera_init_pending
 bool g_director_camera_init_pending = true;
 
-// @address 0x2011f0 director_initialize_for_new_map
+// @address 0x211938 director_initialize_for_new_map
 void director_initialize_for_new_map(void)
 {
     if (g_director_camera_init_pending) {
@@ -773,16 +773,16 @@ void director_initialize_for_new_map(void)
     director_reset();
 }
 
-// @address 0x5bec98 ?director_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?director_dispose_from_old_map@@YAXXZ
 void director_dispose_from_old_map(void)
 {
 }
 // Head of the camera script globals; camera_scripting.cpp owns the full layout.
 
-// @address 0x7e7bfc g_director_watched_players
+// @address 0x808c7c g_director_watched_players
 long g_director_watched_players[4];
 
-// @address 0x12aa90 director_set_watched_player
+// @address 0x13aa00 director_set_watched_player
 extern "C" void director_set_watched_player(c_director *director, long player_index)
 {
     long user_index = director->m_user_index;
@@ -800,7 +800,7 @@ static __forceinline e_director_mode get_director_mode(c_director *director)
     return ((c_game_director *)director)->get_type();
 }
 
-// @address 0x202308 ?player_get_next_player_with_a_unit@c_director@@SAJJJJJ_N00PAJ@Z
+// @address 0x212a50 ?player_get_next_player_with_a_unit@c_director@@SAJJJJJ_N00PAJ@Z
 long c_director::player_get_next_player_with_a_unit(long reference_player_index, long current_player_index,
     long preferred_player_index, long direction, bool same_team_only, bool live_unit_only, bool wrap,
     long *out_unit_index)
@@ -878,7 +878,7 @@ long c_director::player_get_next_player_with_a_unit(long reference_player_index,
     return result;
 }
 
-// @address 0x2012b8 director_reset
+// @address 0x211a00 director_reset
 void director_reset(void)
 {
     for (long i = 0; i < 4; i++)
@@ -900,7 +900,7 @@ void director_reset(void)
 
 
 
-// @address 0x2010d8 director_set_saved_film_modes
+// @address 0x211820 director_set_saved_film_modes
 extern "C" void director_set_saved_film_modes(void)
 {
     if (game_is_cooperative()) {
@@ -941,7 +941,7 @@ static __forceinline s_cinematics_name_entry *cinematic_new_object_entry(long in
     return &cinematic_new_globals->entries[index];
 }
 
-// @address 0x2412c0 ?director_setup_flying_camera_at_scenario_point@@YAXPBDJ@Z
+// @address 0x251e70 ?director_setup_flying_camera_at_scenario_point@@YAXPBDJ@Z
 void director_setup_flying_camera_at_scenario_point(const char *name, long flag_index)
 {
     if (flag_index != -1) {
@@ -959,7 +959,7 @@ void director_setup_flying_camera_at_scenario_point(const char *name, long flag_
     }
 }
 
-// @address 0x294150 ?find_any_player@c_observer_director@@UAAXXZ
+// @address 0x2a55a8 ?find_any_player@c_observer_director@@UAAXXZ
 void c_observer_director::find_any_player()
 {
     long unit_index = -1;
@@ -972,7 +972,7 @@ void c_observer_director::find_any_player()
 }
 
 
-// @address 0x282348 ?find_any_player@c_saved_film_director@@UAAXXZ
+// @address 0x293788 ?find_any_player@c_saved_film_director@@UAAXXZ
 void c_saved_film_director::find_any_player()
 {
     long player_index = watched_player_index;
@@ -1024,7 +1024,7 @@ extern "C" bool director_try_and_get_user_player(long user_index, long *out_play
                 player_iterator.begin((s_data_array *)*(void **)&player_data);
                 if (player_iterator.next()) {
                     game_options *options = &game_globals->options;
-                    // match: 0x282500: pinned intermediate keeps the two-step address form
+                    // match: 0x293940: pinned intermediate keeps the two-step address form
                     __assume(options != 0);
                     const s_machine_identifier *local_machine = &options->local_machine;
                     do {
@@ -1045,7 +1045,7 @@ extern "C" bool director_try_and_get_user_player(long user_index, long *out_play
         player_iterator.begin((s_data_array *)*(void **)&player_data);
         if (player_iterator.next()) {
             game_options *options = &game_globals->options;
-            // match: 0x282500: pinned intermediate keeps the two-step address form
+            // match: 0x293940: pinned intermediate keeps the two-step address form
             __assume(options != 0);
             const s_machine_identifier *local_machine = &options->local_machine;
             do {
@@ -1107,7 +1107,7 @@ static __forceinline void director_update_observer_set_camera(long user_index, s
     }
 }
 
-// @address 0x12ac98 ?update@c_director@@UAAXM@Z
+// @address 0x13ac08 ?update@c_director@@UAAXM@Z
 void c_director::update(float dt)
 {
     s_observer_command command;
@@ -1164,7 +1164,7 @@ void c_director::update(float dt)
 }
 
 static __forceinline float director_camera_debug_add_revolution(float yaw) { return yaw + 6.2831855f; }
-// @address 0x744608 g_debug_camera_speed
+// @address 0x764640 g_debug_camera_speed
 float g_debug_camera_speed = 1.0f;
 
 // 0x1906a0
@@ -1172,7 +1172,7 @@ float g_debug_camera_speed = 1.0f;
 // then draws the debug camera position/yaw/pitch string for the first active user.
 struct s_font_header;
 static const char *const director_camera_debug_format = "%.3f %.3f %.3f / %.2f %.2f / %.3f [%s]";
-// @rdata 0x8202867c
+// @rdata 0x82028bd4
 static const float director_camera_debug_degrees_per_radian = 57.29578f;
 static __forceinline rectangle2d *director_camera_debug_set_rectangle(rectangle2d *rectangle, short x0, short y0, short x1, short y1)
 {
@@ -1182,7 +1182,7 @@ static __forceinline rectangle2d *director_camera_debug_set_rectangle(rectangle2
     rectangle->y1 = y1;
     return rectangle;
 }
-// @address 0x1906a0 director_draw_fade_and_camera_debug
+// @address 0x1a0380 director_draw_fade_and_camera_debug
 extern "C" void director_draw_fade_and_camera_debug(void)
 {
     if (game_is_cooperative()) {
@@ -1262,7 +1262,7 @@ t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast
     &__tls_set_g_director_globals_allocator> g_director_globals_allocator;
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_camera_scripted_flag_allocator> g_director_camera_scripted_flag_allocator;
-// @address 0x7bb56c ?g_director_camera_scripted_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z@@A
+// @address 0x7dbfd0 ?g_director_camera_scripted_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_director_camera_scripted_allocator@@YAXPAX@Z@@A
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_director_camera_scripted_allocator> g_director_camera_scripted_allocator;
 

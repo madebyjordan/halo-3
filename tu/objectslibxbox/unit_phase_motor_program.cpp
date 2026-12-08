@@ -34,7 +34,7 @@ static __forceinline mover_datum *unit_phase_object_get(long object_index)
     return OBJECT_GET(object_index, mover_datum, _object_mask_unit);
 }
 
-// @address 0x391f80 ?unit_phase_activate@@YA_NJ@Z
+// @address 0x3a7ea0 ?unit_phase_activate@@YA_NJ@Z
 bool unit_phase_activate(long object_index)
 {
     mover_datum *object = unit_phase_object_get(object_index);
@@ -44,7 +44,7 @@ bool unit_phase_activate(long object_index)
     return true;
 }
 
-// @address 0x391fd8 ?unit_phase_deactivate@@YAXJ@Z
+// @address 0x3a7ef8 ?unit_phase_deactivate@@YAXJ@Z
 void unit_phase_deactivate(long object_index)
 {
     mover_datum *object = unit_phase_object_get(object_index);
@@ -53,7 +53,7 @@ void unit_phase_deactivate(long object_index)
     object_reconnect_to_physics(object_index);
 }
 
-// @address 0x3921c8 ?unit_phase_move@@YA?AW4e_motor_program@@J@Z
+// @address 0x3a80e8 ?unit_phase_move@@YA?AW4e_motor_program@@J@Z
 e_motor_program unit_phase_move(long object_index)
 {
     mover_datum *object = unit_phase_object_get(object_index);
@@ -89,7 +89,7 @@ static __forceinline void unit_phase_update_position(long object_index, unit_pha
     }
 }
 
-// @address 0x392010 ?unit_phase_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a7f30 ?unit_phase_update@@YA_NJPAUs_animation_control_data@@@Z
 bool unit_phase_update(long object_index, s_animation_control_data *control_data)
 {
     s_animation_control_data local_control;

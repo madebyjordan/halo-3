@@ -22,7 +22,7 @@ static __forceinline void simulation_entity_references_get_gamestate_indices(con
 }
 
 // 0x41c970: encode a queued event and copy it into the world's simulation queue.
-// @address 0x41c970 simulation_queue_event_insert
+// @address 0x433478 simulation_queue_event_insert
 extern "C" void simulation_queue_event_insert(long type, long count, const long *references, long size, void *payload)
 {
     c_simulation_event_definition *definition = simulation_get_type_collection()->get_event_definition((e_simulation_event_type)type);
@@ -48,7 +48,7 @@ extern "C" void simulation_queue_event_insert(long type, long count, const long 
 }
 
 // 0x41ca80: write one queued event (type, gamestate references, payload) into buffer; out_buffer_size gets its length.
-// @address 0x41ca80 encode_event_to_buffer
+// @address 0x433588 encode_event_to_buffer
 extern "C" bool encode_event_to_buffer(unsigned char *buffer, long buffer_size, long *out_buffer_size, e_simulation_event_type event_type,
     long reference_count, long *references, void *payload, long payload_size)
 {

@@ -2,17 +2,17 @@
 // @flags /TP /O2 /Oc
 #include "math/real_math.h"
 #include "cutscene/recorded_animation_initialize.h"
-// @address 0x2b9788 ?apply_animation_seat@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
-// @address 0x2b97a8 ?apply_aiming_speed@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
-// @address 0x2b97c8 ?apply_control_flags@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
-// @address 0x2b97e8 ?apply_primary_weapon_index@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
-// @address 0x2b9808 ?apply_secondary_weapon_index@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
-// @address 0x2b9828 ?apply_throttle@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
-// @address 0x2b9858 update_controller_char
-// @address 0x2b98b0 ?uncompress_vector_from_controller@@YAXPATreal_vector3d@@PBUdirection_playback_controller@@@Z
-// @address 0x2b9cf8 recorded_animation_initialize_event_stream
-// @address 0x2b9d70 recorded_animation_apply_event_stream
-// @address 0x995c8 ?vector3d_from_euler_angles2d@@YAPATreal_vector3d@@PAT1@PBTreal_euler_angles2d@@@Z
+// @address 0x2cf0c8 ?apply_animation_seat@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
+// @address 0x2cf0e8 ?apply_aiming_speed@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
+// @address 0x2cf108 ?apply_control_flags@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
+// @address 0x2cf128 ?apply_primary_weapon_index@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
+// @address 0x2cf148 ?apply_secondary_weapon_index@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
+// @address 0x2cf168 ?apply_throttle@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PBUanimation_event_header@@PAPBD@Z
+// @address 0x2cf198 update_controller_char
+// @address 0x2cf1f0 ?uncompress_vector_from_controller@@YAXPATreal_vector3d@@PBUdirection_playback_controller@@@Z
+// @address 0x2cf638 recorded_animation_initialize_event_stream
+// @address 0x2cf6b0 recorded_animation_apply_event_stream
+// @address 0xa93a0 ?vector3d_from_euler_angles2d@@YAPATreal_vector3d@@PAT1@PBTreal_euler_angles2d@@@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -127,7 +127,7 @@ bool recorded_animation_apply_event_stream(animation_playback_controller *playba
             header_size = 3;
             break;
         default:
-            // match: 0x2b9d70: the event header has only two time encoding bits.
+            // match: 0x2cf6b0: the event header has only two time encoding bits.
             __assume(0);
         }
         if (*ticks < decoded_ticks || (header & 63) == 1)
@@ -142,7 +142,7 @@ bool recorded_animation_apply_event_stream(animation_playback_controller *playba
 }
 }
 
-// @address 0x2b9920 apply_vector_char_difference
+// @address 0x2cf260 apply_vector_char_difference
 void apply_vector_char_difference(
     animation_playback_controller *controller, unit_control_data *control, const animation_event_header *event, s_recorded_delta **stream)
 {
@@ -186,7 +186,7 @@ static __forceinline void recorded_animation_playback_update_controller_short(co
   pair->pitch += delta->second;
 }
 
-// @address 0x2b9aa8 apply_vector_short_difference
+// @address 0x2cf3e8 apply_vector_short_difference
 void apply_vector_short_difference(animation_playback_controller *controller, unit_control_data *control,
     const animation_event_header *event, s_recorded_short_delta **stream)
 {
@@ -221,7 +221,7 @@ void apply_vector_short_difference(animation_playback_controller *controller, un
 }
 
 extern "C" {
-// @address 0x73feb0 k_recorded_animation_apply_functions
+// @address 0x75fee8 k_recorded_animation_apply_functions
 recorded_animation_apply_function k_recorded_animation_apply_functions[24] =
 {
     0, 0, apply_animation_seat, apply_aiming_speed, apply_control_flags, apply_primary_weapon_index,

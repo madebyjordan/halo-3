@@ -17,7 +17,7 @@ public:
                 current[24] = -1;
                 *current = -1;
             }
-        // match: 0x709d50: the end test compares the cursor addresses as signed integers.
+        // match: 0x71ff50: the end test compares the cursor addresses as signed integers.
         } while ((intptr_t)current < (intptr_t)&m_last_contexts[0].game_mode);
     }
     void update();

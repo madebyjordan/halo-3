@@ -28,12 +28,12 @@
 #include "cseries/cseries.h"
 #include "cseries/bit_operations.h"
 
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float k_turret_target_lost_timeout_seconds = 2.0f;
-// @rdata 0x820224f4
+// @rdata 0x82022550
 static const float k_turret_target_switch_scale = 1.1f;
 
-// @address 0xd7a80 ?update_auto_target@c_vehicle_type_turret@@AAAXJ@Z
+// @address 0xe78d0 ?update_auto_target@c_vehicle_type_turret@@AAAXJ@Z
 void c_vehicle_type_turret::update_auto_target(long vehicle_index)
 {
     float rounding_half = 0.5f;
@@ -81,7 +81,7 @@ void c_vehicle_type_turret::update_auto_target(long vehicle_index)
     }
 }
 
-// @address 0xd7c60 vehicle_type_turret_compute_target_weight
+// @address 0xe7ab0 vehicle_type_turret_compute_target_weight
 extern "C" float vehicle_type_turret_compute_target_weight(c_vehicle_type_turret *turret, int a, int b)
 {
     long handle = turret->m_volume_index;
@@ -109,12 +109,12 @@ extern "C" float vehicle_type_turret_compute_target_weight(c_vehicle_type_turret
 
 // Five degrees in radians through the codebase float factor (0x3c8efa35); the named
 // shared constant is unusable here because referencing it forces this double into .data.
-// @rdata 0x82058af0
+// @rdata 0x820599c8
 extern "C" {
 const double k_turret_track_angle = 5.0 * 0.017453292f;
 }
 
-// @address 0xd7d58 ?track_auto_target@c_vehicle_type_turret@@AAAXJ@Z
+// @address 0xe7ba8 ?track_auto_target@c_vehicle_type_turret@@AAAXJ@Z
 void c_vehicle_type_turret::track_auto_target(long vehicle_index)
 {
     vehicle_datum *vehicle = (vehicle_datum *)object_get_and_verify_type(vehicle_index, _object_mask_vehicle);
@@ -172,7 +172,7 @@ void c_vehicle_type_turret::track_auto_target(long vehicle_index)
     ::simulation_action_object_update(vehicle_index, 0x4000);
 }
 
-// @address 0xd7948 ?auto_control@c_vehicle_type_turret@@QAA_NJ@Z
+// @address 0xe7798 ?auto_control@c_vehicle_type_turret@@QAA_NJ@Z
 bool c_vehicle_type_turret::auto_control(long vehicle_index)
 {
     bool result = false;

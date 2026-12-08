@@ -37,11 +37,11 @@ typedef char wind_definition_size[(sizeof(s_wind_definition) == 0x78) ? 1 : -1];
 #endif
 typedef char wind_values_size[(sizeof(s_wind_values) == 0x30) ? 1 : -1];
 
-// @address 0x81dc34 ?g_wind_values@@3Us_wind_values@@A
+// @address 0x83f7a0 ?g_wind_values@@3Us_wind_values@@A
 extern s_wind_values g_wind_values;
-// @address 0x58968 k_wind_texture_offset_scale
+// @address 0x59830 k_wind_texture_offset_scale
 extern "C" const float k_wind_texture_offset_scale;
-// @address 0x5896c k_wind_speed_to_feet_per_second
+// @address 0x59834 k_wind_speed_to_feet_per_second
 extern "C" const float k_wind_speed_to_feet_per_second;
 
 #endif // SCENARIO_WIND_DEFINITIONS_H

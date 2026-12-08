@@ -3,7 +3,7 @@
 
 #include <stdlib.h>
 #include "bink/radmem.h"
-// @address 0x7cefc0 g_radmem_hooks
+// @address 0x7f0040 g_radmem_hooks
 s_rad_memory_hooks g_radmem_hooks;
 
 namespace {
@@ -21,14 +21,14 @@ struct s_rad_allocation_header {
 };
 }
 
-// @address 0x6e2548 RADSetMemory
+// @address 0x6f8700 RADSetMemory
 extern "C" void RADSetMemory(void *(*allocator)(unsigned int), void (*deallocator)(void *))
 {
     g_radmem_hooks.allocate = allocator;
     g_radmem_hooks.deallocate = deallocator;
 }
 
-// @address 0x6e2560 radmalloc
+// @address 0x6f8718 radmalloc
 void *radmalloc(int size, int, int, int, int, int)
 {
     unsigned char allocationMode = _rad_allocation_crt;
@@ -62,7 +62,7 @@ void *radmalloc(int size, int, int, int, int, int)
     return alignedMemory;
 }
 
-// @address 0x6e2628 radfree
+// @address 0x6f87e0 radfree
 extern "C" void radfree(void *memory)
 {
     if (memory) {

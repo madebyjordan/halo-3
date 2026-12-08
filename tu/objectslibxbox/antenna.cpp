@@ -7,13 +7,13 @@
 #include "memory/datum_index.h"
 #include "memory/datum_index_inlines.h"
 #include "objects/object_placement.h"
-// @address 0x3674c0 ?antennas_initialize@@YAXXZ
-// @address 0x367508 ?antennas_initialize_for_new_map@@YAXXZ
-// @address 0x367520 ?antennas_dispose_from_old_map@@YAXXZ
-// @address 0x367538 ?antennas_dispose@@YAXXZ
-// @address 0x367690 ?antenna_delete@@YAXJ@Z
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0xa94d0 ?object_get_location@@YAPAUs_location@@JPAU1@@Z
+// @address 0x37d3a8 ?antennas_initialize@@YAXXZ
+// @address 0x37d3f0 ?antennas_initialize_for_new_map@@YAXXZ
+// @address 0x37d408 ?antennas_dispose_from_old_map@@YAXXZ
+// @address 0x37d420 ?antennas_dispose@@YAXXZ
+// @address 0x37d578 ?antenna_delete@@YAXJ@Z
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0xb92b0 ?object_get_location@@YAPAUs_location@@JPAU1@@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <float.h>
@@ -39,7 +39,7 @@
 #include "game/game_state_accessors.h"
 
 
-// @address 0x11df7fc g_antenna_data
+// @address 0x1201ffc g_antenna_data
 extern "C" {
 __declspec(thread) s_data_array *g_antenna_data;
 }
@@ -105,7 +105,7 @@ void antenna_delete(long antenna_index)
     ::datum_delete(g_antenna_data, antenna_index);
 }
 
-// @address 0x3676f0 ?antenna_get_sorting_position@@YAXJPATreal_point3d@@PAUs_location@@PAJ@Z
+// @address 0x37d5d8 ?antenna_get_sorting_position@@YAXJPATreal_point3d@@PAUs_location@@PAJ@Z
 void antenna_get_sorting_position(long antenna_index, real_point3d *position, s_location *location, long *object_index)
 {
     antenna_datum *antenna = datum_get<antenna_datum>(g_antenna_data, antenna_index);
@@ -135,7 +135,7 @@ static __forceinline void antenna_initialize_vertex(antenna_vertex *vertex, cons
     vertex->position = *position;
 }
 
-// @address 0x367558 ?antenna_new@@YAJJJPAUreal_matrix4x3@@@Z
+// @address 0x37d440 ?antenna_new@@YAJJJPAUreal_matrix4x3@@@Z
 long antenna_new(long tag_index, long object_index, real_matrix4x3 *matrix)
 {
     long index = -1;
@@ -172,7 +172,7 @@ long antenna_new(long tag_index, long object_index, real_matrix4x3 *matrix)
 }
 
 
-// @address 0x367b00 ?antenna_update_attachment@@YAXPAUantenna_datum@@PAUantenna_definition@@PAUs_location@@PATreal_point3d@@PATreal_vector3d@@@Z
+// @address 0x37d9e8 ?antenna_update_attachment@@YAXPAUantenna_datum@@PAUantenna_definition@@PAUs_location@@PATreal_point3d@@PATreal_vector3d@@@Z
 void antenna_update_attachment(antenna_datum *datum, antenna_definition *definition,
     s_location *location, real_point3d *point, real_vector3d *vector)
 {
@@ -193,12 +193,12 @@ void antenna_update_attachment(antenna_datum *datum, antenna_definition *definit
             vertex->position.z += delta.k;
         }
     }
-    // match: 0x367b00: pointer __restrict qualifier prevents alias reload
+    // match: 0x37d9e8: pointer __restrict qualifier prevents alias reload
     real_point3d *__restrict position = &datum->position;
     *position = *point;
 }
 
-// @address 0x367d40 antenna_compute_sprite_width_scale
+// @address 0x37dc28 antenna_compute_sprite_width_scale
 extern "C" float antenna_compute_sprite_width_scale(antenna_definition *definition, long vertex_index, float width)
 {
     float result = 0.0f;
@@ -223,13 +223,13 @@ extern "C" float antenna_compute_sprite_width_scale(antenna_definition *definiti
 }
 
 
-// @address 0x3674a8 ?__tls_set_g_antenna_data_allocator@@YAXPAX@Z
+// @address 0x37d390 ?__tls_set_g_antenna_data_allocator@@YAXPAX@Z
 void __tls_set_g_antenna_data_allocator(void *address)
 {
     data_set_new_base_address(&g_antenna_data, (s_data_array *)address);
 }
 
-// @address 0x368030 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x37df18 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0),
     static_cast<void (*)(void *)>(0), &__tls_set_g_antenna_data_allocator>::allocate(
@@ -243,7 +243,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0),
 }
 
 
-// @address 0x3680d0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x37dfb8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0),
     static_cast<void (*)(void *)>(0), &__tls_set_g_antenna_data_allocator>::deallocate(
@@ -253,10 +253,10 @@ void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0),
     restricted_region_free_member(3, m_member_index);
 }
 
-// match: 0x126c18: external storage preserves antennas_update code; owner: __real@3d086595
-// @address 0x7c6058 antenna_update_time_step
+// match: 0x136b00: external storage preserves antennas_update code; owner: __real@3d086595
+// @address 0x7e6ad8 antenna_update_time_step
 
-// @address 0x126c18 antennas_update
+// @address 0x136b00 antennas_update
 extern "C" void antennas_update(void)
 {
     long antenna_index = data_next_index(g_antenna_data, -1);
@@ -273,12 +273,12 @@ extern "C" void antennas_update(void)
 }
 
 
-// @address 0x5bec98 ?antenna_render_debug@@YAXJJ@Z
+// @address 0x233de8 ?antenna_render_debug@@YAXJJ@Z
 void antenna_render_debug(long object_index, long antenna_index)
 {
 }
 
-// @address 0x3676a8 antenna_render_transparent
+// @address 0x37d590 antenna_render_transparent
 extern "C" void antenna_render_transparent(void *user_data, unsigned short antenna_index)
 {
     antenna_datum *antenna = datum_get<antenna_datum>(g_antenna_data, antenna_index);
@@ -294,23 +294,23 @@ static __forceinline real_point3d *compute_resting_tip(const real_point3d *point
     const real_vector3d *direction, float distance, real_point3d *result)
 {
     result->x = point->x + direction->i * distance;
-    // match: 0x367c28: assumption anchors fmul operand assignment
+    // match: 0x37db10: assumption anchors fmul operand assignment
     __assume(distance == distance);
-    // match: 0x367c28: assumption anchors fmul operand assignment
+    // match: 0x37db10: assumption anchors fmul operand assignment
     __assume(distance <= FLT_MAX);
-    // match: 0x367c28: assumption anchors fmul operand assignment
+    // match: 0x37db10: assumption anchors fmul operand assignment
     __assume(distance >= -FLT_MAX);
     result->y = point->y + direction->j * distance;
-    // match: 0x367c28: assumption anchors fmul operand assignment
+    // match: 0x37db10: assumption anchors fmul operand assignment
     __assume(point != 0);
     result->z = point->z + direction->k * distance;
     return result;
 }
 static __forceinline real_vector3d *compute_tip_displacement(const real_point3d *first, const real_point3d *second, real_vector3d *result)
 {
-    // match: 0x367c28: assumption anchors fmul operand assignment
+    // match: 0x37db10: assumption anchors fmul operand assignment
     __assume(second != 0);
-    // match: 0x367c28: assumption anchors fmul operand assignment
+    // match: 0x37db10: assumption anchors fmul operand assignment
     __assume(result != 0);
     result->i = second->x - first->x;
     result->j = second->y - first->y;
@@ -320,14 +320,14 @@ static __forceinline real_vector3d *compute_tip_displacement(const real_point3d 
 
 static __forceinline void antenna_copy_endpoint(const real_point3d *source, real_point3d *destination)
 {
-    // match: 0x367c28: long pun keeps both endpoint copies in integer regs (lwz/stw); float copy emits lfs/stfs and struct copy reschedules the prologue
+    // match: 0x37db10: long pun keeps both endpoint copies in integer regs (lwz/stw); float copy emits lfs/stfs and struct copy reschedules the prologue
     *(long *)&destination->x = *(const long *)&source->x;
     *(long *)&destination->y = *(const long *)&source->y;
     *(long *)&destination->z = *(const long *)&source->z;
 }
 
-// @address 0x367c28 antenna_compute_render_vectors
-// match: 0x367c28: pointer __restrict qualifier prevents alias reload
+// @address 0x37db10 antenna_compute_render_vectors
+// match: 0x37db10: pointer __restrict qualifier prevents alias reload
 extern "C" void antenna_compute_render_vectors(const antenna_datum *datum, real_point3d *__restrict first, real_point3d *__restrict second,
     real_vector3d *acceleration, real_vector3d *displacement)
 {
@@ -344,7 +344,7 @@ extern "C" void antenna_compute_render_vectors(const antenna_datum *datum, real_
 }
 
 
-// @address 0x367e58 ?antenna_render_proper@@YAXPAUantenna_datum@@PAUantenna_definition@@@Z
+// @address 0x37dd40 ?antenna_render_proper@@YAXPAUantenna_datum@@PAUantenna_definition@@@Z
 void antenna_render_proper(antenna_datum *antenna, antenna_definition *definition)
 {
     if (definition->vertex_count != 0) {
@@ -378,7 +378,7 @@ void antenna_render_proper(antenna_datum *antenna, antenna_definition *definitio
 
 
 
-// @address 0x367740
+// @address 0x37d628
 void antenna_update(antenna_datum *antenna, antenna_definition *definition, float delta_time)
 {
     bool update = game_in_progress() && tls_game_time_globals()->time > antenna->last_update_time;
@@ -438,10 +438,10 @@ void antenna_update(antenna_datum *antenna, antenna_definition *definition, floa
             float angle = angle_between_vectors3d(&up, &direction);
             float rotation_cosine = (float)cos(angle);
             float rotation_sine = (float)sin(angle);
-// match: 0x367740: keeps the rotation call at 0x367a68 after sine and cosine have been evaluated.
+// match: 0x37d628: keeps the rotation call at 0x367a68 after sine and cosine have been evaluated.
 #pragma inline_depth(0)
             rotate_vector_about_axis(&rotated, &axis, rotation_sine, rotation_cosine);
-// match: 0x367740: without the reset, the antenna allocator loses its vtable pointer and both -1 fields at 0x79dc98.
+// match: 0x37d628: without the reset, the antenna allocator loses its vtable pointer and both -1 fields at 0x79dc98.
 #pragma inline_depth()
             point_from_line3d(&point, &rotated, 1.0f, &previous_endpoint);
             previous_point = point;

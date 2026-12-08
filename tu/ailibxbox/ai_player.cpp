@@ -51,11 +51,11 @@
 #include "ai/ai_dialogue.h"
 #include "game/game_engine_get_inline.h"
 #include "objects/object_header_access.h"
-// @address 0x4fad58 ?ai_player_state_get@@YAPAUai_player_state@@J@Z
-// @address 0x4facc0 ?ai_player_state_create@@YAXJ@Z
-// @address 0x4fac20 ?__tls_set_g_game_sound_scripted_impulses_allocator@@YAXPAX@Z
+// @address 0x514b98 ?ai_player_state_get@@YAPAUai_player_state@@J@Z
+// @address 0x514b00 ?ai_player_state_create@@YAXJ@Z
+// @address 0x514a60 ?__tls_set_g_game_sound_scripted_impulses_allocator@@YAXPAX@Z
 
-// @address 0x11df784 g_ai_players
+// @address 0x1201f84 g_ai_players
 __declspec(thread) ai_player_state *g_ai_players;
 
 static __forceinline long ai_player_get_prop_ref(long actor_index, long object_index)
@@ -113,7 +113,7 @@ ai_player_state *ai_player_state_get(long id)
   return entry;
 }
 
-// @address 0x4fadb8 ai_player_has_no_nearby_vehicle
+// @address 0x514bf8 ai_player_has_no_nearby_vehicle
 bool ai_player_has_no_nearby_vehicle(short index)
 {
   ai_player_state *state = &TLS_AI_PLAYERS[index];
@@ -131,7 +131,7 @@ bool ai_player_has_no_nearby_vehicle(short index)
   return result;
 }
 
-// @address 0x4fb770 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_players_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x5155b0 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_players_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<> void *ai_player_allocation_manager::reserve_memory(const char *name, const char *type, unsigned int size,
     long alignment_bits)
 {
@@ -146,7 +146,7 @@ template<> void *ai_player_allocation_manager::reserve_memory(const char *name, 
   return (char *)restricted_region_get_member_address(1, member_index);
 }
 
-// @address 0x4fb810 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_players_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x515650 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_players_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *ai_player_allocation_manager::allocate(unsigned int size, const char *name)
 {
   return reserve_memory(name, "", size, 0);
@@ -158,8 +158,8 @@ static __forceinline bool ai_player_recent_change(const ai_player_state *state)
   return state->reset_b < (long)((float)TLS_GAME_TIME_GLOBALS->ticks_per_second * 0.1f + 0.5f);
 }
 
-// @address 0x4fb688 ai_player_try_and_get_combat_position
-// match: 0x4fb688: pointer __restrict qualifier prevents alias reload
+// @address 0x5154c8 ai_player_try_and_get_combat_position
+// match: 0x5154c8: pointer __restrict qualifier prevents alias reload
 unsigned char ai_player_try_and_get_combat_position(long object_index, real_vector3d *__restrict position)
 {
   bool result = false;
@@ -175,9 +175,9 @@ unsigned char ai_player_try_and_get_combat_position(long object_index, real_vect
 }
 
 
-// @rdata 0x820242d8 k_vehicle_boarding_minimum_seconds
+// @rdata 0x82024334 k_vehicle_boarding_minimum_seconds
 static const float k_vehicle_boarding_minimum_seconds = 2.0f;
-// @rdata 0x8202a1a4 k_vehicle_boarding_maximum_decay_seconds
+// @rdata 0x820227d4 k_vehicle_boarding_maximum_decay_seconds
 static const float k_vehicle_boarding_maximum_decay_seconds = 4.0f;
 
 static __forceinline long ai_player_seconds_to_ticks_round(float seconds)
@@ -197,7 +197,7 @@ static __forceinline short ai_player_state_get_index(long id)
     return index;
 }
 
-// @address 0x4fae50 ai_player_update_vehicle_boarding
+// @address 0x514c90 ai_player_update_vehicle_boarding
 void ai_player_update_vehicle_boarding(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -332,8 +332,8 @@ void ai_player_update_vehicle_boarding(long actor_index)
     }
 }
 
-// match: 0x4fb468: retain direct TLS reads; accessor expansion adds a narrowing instruction.
-// @address 0x4fb468 ai_player_update_boarding_dialogue
+// match: 0x5152a8: retain direct TLS reads; accessor expansion adds a narrowing instruction.
+// @address 0x5152a8 ai_player_update_boarding_dialogue
 void ai_player_update_boarding_dialogue(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -420,7 +420,7 @@ static __forceinline prop_ref_datum *ai_player_prop_ref_iterator_next(actor_prop
     return result;
 }
 
-// match: 0xa8c90: shared game_engine_team_is_enemy stays out of line (bl) and resizes ai_player_update.
+// match: 0xb8a70: shared game_engine_team_is_enemy stays out of line (bl) and resizes ai_player_update.
 static __forceinline bool ai_player_game_engine_team_is_enemy(e_game_team team, e_game_team other_team)
 {
     bool result = false;
@@ -449,19 +449,19 @@ static __forceinline bool ai_player_vehicle_type_supported(long vehicle_index)
     return ((1 << vehicle_get_type(vehicle_index)) & 0x10b) != 0;
 }
 
-// @rdata 0x8202490c ai_player_epsilon
+// @rdata 0x8202496c ai_player_epsilon
 static const float ai_player_epsilon = 0.0001f;
-// @rdata 0x82024440 ai_player_follow_distance
+// @rdata 0x8202449c ai_player_follow_distance
 static const float ai_player_follow_distance = 9.0f;
-// @rdata 0x82022850 ai_player_search_radius
+// @rdata 0x820228ac ai_player_search_radius
 static const float ai_player_search_radius = 10.0f;
-// @rdata 0x820226b4 ai_player_slow_weight
+// @rdata 0x82022710 ai_player_slow_weight
 static const float ai_player_slow_weight = 0.005f;
-// @rdata 0x82022dbc ai_player_fast_weight
+// @rdata 0x82022e18 ai_player_fast_weight
 static const float ai_player_fast_weight = 0.1f;
 
-// match: 0xa8c90: direct TLS reads keep the load schedule.
-// @address 0xa8c90 ai_player_update
+// match: 0xb8a70: direct TLS reads keep the load schedule.
+// @address 0xb8a70 ai_player_update
 extern "C" void ai_player_update()
 {
     for (short player_number = 0; player_number < 4; ++player_number)

@@ -222,18 +222,18 @@
 #include "objects/object_node_matrices_inline.h"
 #include "objects/object_region_information_inline.h"
 #include "objects/object_ai_properties.h"
-// @address 0x11df8c0 g_cinematic_light_globals
-// @address 0x11df870 g_havok_memory_task_data
-// @address 0x7f4310 g_object_marker_globals
-// @address 0x11df6b0 object_globals
-// @address 0x11df60c collideable_object_cluster_partition
-// @address 0x11df618 noncollideable_object_cluster_partition
-// @address 0x73e318 g_widget_types
-// @address 0x11df608 g_object_memory_pool
-// @address 0x11df830 g_object_name_list
+// @address 0x12020c0 g_cinematic_light_globals
+// @address 0x1202070 g_havok_memory_task_data
+// @address 0x815390 g_object_marker_globals
+// @address 0x1201eb0 object_globals
+// @address 0x1201e0c collideable_object_cluster_partition
+// @address 0x1201e18 noncollideable_object_cluster_partition
+// @address 0x75e330 g_widget_types
+// @address 0x1201e08 g_object_memory_pool
+// @address 0x1202030 g_object_name_list
 // @flags /TP /O2 /Oc
-// @address 0x11df878 g_object_message_queue
-// @address 0x11df758 g_tracked_object_globals
+// @address 0x1202078 g_object_message_queue
+// @address 0x1201f58 g_tracked_object_globals
 extern "C" {
 __declspec(thread) s_objects_tracked_object_globals *g_tracked_object_globals;
 __declspec(thread) s_memory_pool *g_object_memory_pool;
@@ -243,106 +243,106 @@ __declspec(thread) long *g_object_name_list;
 __declspec(thread) long *g_object_render_data;
 }
 
-// @address 0x11df6a8 object_header_data
+// @address 0x1201ea8 object_header_data
 __declspec(thread) s_data_array *object_header_data;
 __declspec(thread) s_object_globals *object_globals;
 __declspec(thread) cluster_partition collideable_object_cluster_partition;
 __declspec(thread) cluster_partition noncollideable_object_cluster_partition;
 
-// @address 0x11df8c8 g_object_render_data
-// @address 0x11df720 g_recycling_volumes
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// @address 0xa0d80 ?objects_in_sphere@@YAFKKPBUs_location@@PBTreal_point3d@@MPAJF@Z
-// @address 0xa1150 ?structure_clusters_in_sphere@@YAJUs_cluster_reference@@PBTreal_point3d@@MJPAU1@PAJ@Z
-// @address 0x31c388 ?object_function_get_function_value@@YA_NJPAUs_object_function_definition@@JPAMPA_N@Z
-// @address 0xe9b88 ?unit_compute_function_value@@YA_NJJJPAMPA_N1@Z
-// @address 0x241850 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x320ba0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x320c40 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x110a98 ?object_detach@@YAXJ@Z
-// @address 0x318860 ?object_set_position_internal@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@1PBUs_location@@_N333@Z
-// @address 0x31a950 ?object_reconnect_to_map@@YAXJ_NPBUs_location@@@Z
-// @address 0x31b248 ?object_align_marker_to_matrix@@YAXJPBUobject_marker@@PBUreal_matrix4x3@@@Z
-// @address 0x31b998 ?object_detach_immediate@@YAXJ@Z
-// @address 0x31fba0 ?object_connect_lights_recursive@@YAXJ_N000@Z
-// @address 0x99ea0 ?object_get_ultimate_parent@@YAJJ@Z
-// @address 0x99ee0 ?object_accepted_local_physics_object_get@@YAJJ@Z
-// @address 0x9f748 ?object_get_region_information@@YAXJPAJPAPAD1PAPAUobject_region_information@@@Z
-// @address 0xa1b48 ?object_get_orientation@@YAXJPATreal_vector3d@@0@Z
-// @address 0xa94d0 ?object_get_location@@YAPAUs_location@@JPAU1@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xc7f60 ?object_is_hidden@@YA_NJ@Z
-// @address 0xc9180 ?object_get_world_matrix@@YAPAUreal_matrix4x3@@JPAU1@@Z
-// @address 0xe4140 ?object_get_function_value@@YA_NJJJPAMPA_N@Z
-// @address 0xe4460 ?object_compute_function_value@@YA_NJJJPAMPA_N1@Z
-// @address 0xfc560 ?object_delete@@YAXJ@Z
-// @address 0xfc768 ?object_is_connected_to_map@@YA_NJ@Z
-// @address 0xfc7c8 ?object_set_invalid_for_recycling@@YAXJ_N@Z
-// @address 0xfd350 ?object_owns_object@@YA_NJJ@Z
-// @address 0x103118 ?object_iterator_next_internal@c_object_iterator_base@@IAA_NXZ
-// @address 0x111810 ?object_iterator_next_with_match_flags_internal@c_object_iterator_base@@IAA_NXZ
-// @address 0x112c68 ?objects_get_contiguous_free_memory_size@@YAJXZ
-// @address 0x1171b0 ?object_get_change_color@@YA_NJJPATreal_rgb_color@@@Z
-// @address 0x120e88 ?object_start_interpolation@@YA_NJM@Z
-// @address 0x1ba838 ?get_object_postion_controlling_rigid_body_index@c_havok_component@@QBA?BFXZ
-// @address 0x1123e8 ?objects_untrack_object@@YAXJ@Z
-// @address 0x23d6f8 ?effects_node_attachment_try_and_get_object@@YAJPAUeffects_node_attachment@@@Z
-// @address 0x23d748 ?effects_node_attachment_new@@YAXJJFPBTreal_point3d@@@Z
-// @address 0xe3120 ?object_header_block_allocate@@YA_NJFFF@Z
-// @address 0x320800 objects_compact_memory_pool
-// @address 0x1d74d8 ?get_maximum_shield_vitality@c_player_trait_shield_vitality@@QBAMXZ
-// @address 0x318b88 ?object_set_scale@@YAXJMM_N@Z
-// @address 0x321130 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_cluster_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x3213a0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_cluster_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x3212f8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_cluster_reference_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0xe3730 ?cluster_build_object_payload@@YAXJPIAUs_object_cluster_payload@@@Z
-// @address 0x116480 objects_cluster_reference_get_first
-// @address 0x1bbf08 ?object_reset@@YAXJ@Z
-// @address 0x9c390 ?objects_in_clusters_by_indices@@YAJKKKJPBUs_cluster_reference@@JPAJ@Z
-// @address 0xae108 ?object_get_root_object@@YAJJ@Z
-// @address 0xe32f8 object_reset_after_teleport
-// @address 0x31ae90 object_attach_to_marker_with_type
-// @address 0x31a698 object_find_predicted_object
-// @address 0x31ad80 objects_cluster_reference_get_next
-// @address 0x33e470 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracked_object_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x3362c8 ?__tls_set_g_tracked_object_globals_allocator@@YAXPAX@Z
-// @address 0x31ff40 object_update_ai_flags
-// @address 0x31ffb8 object_try_and_get_location
-// @address 0x3208c8 objects_unregister_scenario_object
-// @address 0x320998 object_placement_reset_scale_for_physics
-// @address 0x3213c8 ?clear@?$t_message_queue@Us_object_render_thread_message@@$0IAA@@@QAAXXZ
-// @address 0x321420 ?add_message@?$t_message_queue@Us_object_render_thread_message@@$0IAA@@@QAAXPBUs_object_render_thread_message@@@Z
-// @address 0x3209f0 ?reserve_memory@?$t_restricted_allocation_manager@$02$1?adopt_old_object_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAX0@Z@@QAAPAXPBD0IJ@Z
-// @address 0x320ac8 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_broadphase_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x320c60 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_name_list_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x320d38 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_object_render_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x3174b0 ?__tls_set_g_object_name_list_allocator@@YAXPAX@Z
-// @address 0x3174c0 ?__tls_set_g_object_render_data_allocator@@YAXPAX@Z
-// @address 0x321238 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_data_reference_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x321158 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_first_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x321088 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_cluster_reference_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x320fc8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_data_reference_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x320ee8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_first_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0xea290 object_get_player_index
-// @address 0x107d58 object_initialize_node_orientations
-// @address 0x110b68 ?objects_handle_deleted_object@@YAXJ@Z
-// @address 0x20e030 objects_hierarchy_list_add_cluster
-// @address 0x31c6f8 ?object_set_base_change_color_by_index@@YA_NJJPBTreal_rgb_color@@@Z
-// @address 0x3614c8 ?object_compute_activation@@YA_NJPBUs_game_cluster_bit_vectors@@PA_N@Z
-// @address 0x5779a8 ?object_compute_activation_unconditional@@YA_NJPBUs_game_cluster_bit_vectors@@PA_N@Z
-// @address 0x20e208 objects_hierarchy_list_add_object
-// @address 0xe2b70 ?object_set_velocities@@YAXJPBTreal_vector3d@@0@Z
-// @address 0xe3070 ?object_set_requires_motion@@YAXJ@Z
-// @address 0xfc838 ?object_update_collision_culling@@YAXJ@Z
-// @address 0xfcf30 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
-// @address 0x1077c0 ?object_force_inside_bsp@@YA_NJPBTreal_point3d@@J@Z
-// @address 0x1ba488 object_get_water_properties_index
-// @address 0x3206f8 ?adopt_old_object_render_message_queue@@YAXPAX@Z
-// @address 0x33e510 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracked_object_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x320360 ?object_reverse_compute_node_orientations_from_matrices@@YAXJPAKPBUrender_model_definition@@JPAUreal_orientation@@@Z
-// @address 0x320230 ?object_freeze_node_orientations@@YAXJ_N@Z
+// @address 0x12020c8 g_object_render_data
+// @address 0x1201f20 g_recycling_volumes
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0xb0b60 ?objects_in_sphere@@YAFKKPBUs_location@@PBTreal_point3d@@MPAJF@Z
+// @address 0xb0f30 ?structure_clusters_in_sphere@@YAJUs_cluster_reference@@PBTreal_point3d@@MJPAU1@PAJ@Z
+// @address 0x3321b0 ?object_function_get_function_value@@YA_NJPAUs_object_function_definition@@JPAMPA_N@Z
+// @address 0xf99e0 ?unit_compute_function_value@@YA_NJJJPAMPA_N1@Z
+// @address 0x252400 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x3369c8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x336a68 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x120960 ?object_detach@@YAXJ@Z
+// @address 0x32e698 ?object_set_position_internal@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@1PBUs_location@@_N333@Z
+// @address 0x330778 ?object_reconnect_to_map@@YAXJ_NPBUs_location@@@Z
+// @address 0x331070 ?object_align_marker_to_matrix@@YAXJPBUobject_marker@@PBUreal_matrix4x3@@@Z
+// @address 0x3317c0 ?object_detach_immediate@@YAXJ@Z
+// @address 0x3359c8 ?object_connect_lights_recursive@@YAXJ_N000@Z
+// @address 0xa9c78 ?object_get_ultimate_parent@@YAJJ@Z
+// @address 0xa9cb8 ?object_accepted_local_physics_object_get@@YAJJ@Z
+// @address 0xaf528 ?object_get_region_information@@YAXJPAJPAPAD1PAPAUobject_region_information@@@Z
+// @address 0xb1928 ?object_get_orientation@@YAXJPATreal_vector3d@@0@Z
+// @address 0xb92b0 ?object_get_location@@YAPAUs_location@@JPAU1@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xd7d80 ?object_is_hidden@@YA_NJ@Z
+// @address 0xd8fa0 ?object_get_world_matrix@@YAPAUreal_matrix4x3@@JPAU1@@Z
+// @address 0xf3f98 ?object_get_function_value@@YA_NJJJPAMPA_N@Z
+// @address 0xf42b8 ?object_compute_function_value@@YA_NJJJPAMPA_N1@Z
+// @address 0x10c428 ?object_delete@@YAXJ@Z
+// @address 0x10c630 ?object_is_connected_to_map@@YA_NJ@Z
+// @address 0x10c690 ?object_set_invalid_for_recycling@@YAXJ_N@Z
+// @address 0x10d218 ?object_owns_object@@YA_NJJ@Z
+// @address 0x112fe0 ?object_iterator_next_internal@c_object_iterator_base@@IAA_NXZ
+// @address 0x1216d8 ?object_iterator_next_with_match_flags_internal@c_object_iterator_base@@IAA_NXZ
+// @address 0x122b30 ?objects_get_contiguous_free_memory_size@@YAJXZ
+// @address 0x127078 ?object_get_change_color@@YA_NJJPATreal_rgb_color@@@Z
+// @address 0x130d60 ?object_start_interpolation@@YA_NJM@Z
+// @address 0x1ca6c0 ?get_object_postion_controlling_rigid_body_index@c_havok_component@@QBA?BFXZ
+// @address 0x1222b0 ?objects_untrack_object@@YAXJ@Z
+// @address 0x24e2a8 ?effects_node_attachment_try_and_get_object@@YAJPAUeffects_node_attachment@@@Z
+// @address 0x24e2f8 ?effects_node_attachment_new@@YAXJJFPBTreal_point3d@@@Z
+// @address 0xf2f78 ?object_header_block_allocate@@YA_NJFFF@Z
+// @address 0x336628 objects_compact_memory_pool
+// @address 0x1e7330 ?get_maximum_shield_vitality@c_player_trait_shield_vitality@@QBAMXZ
+// @address 0x32e9c0 ?object_set_scale@@YAXJMM_N@Z
+// @address 0x336f58 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_cluster_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x3371c8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_cluster_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x337120 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_cluster_reference_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0xf3588 ?cluster_build_object_payload@@YAXJPIAUs_object_cluster_payload@@@Z
+// @address 0x126348 objects_cluster_reference_get_first
+// @address 0x1cbd90 ?object_reset@@YAXJ@Z
+// @address 0xac168 ?objects_in_clusters_by_indices@@YAJKKKJPBUs_cluster_reference@@JPAJ@Z
+// @address 0xbdee8 ?object_get_root_object@@YAJJ@Z
+// @address 0xf3150 object_reset_after_teleport
+// @address 0x330cb8 object_attach_to_marker_with_type
+// @address 0x3304c0 object_find_predicted_object
+// @address 0x330ba8 objects_cluster_reference_get_next
+// @address 0x354340 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracked_object_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x34c198 ?__tls_set_g_tracked_object_globals_allocator@@YAXPAX@Z
+// @address 0x335d68 object_update_ai_flags
+// @address 0x335de0 object_try_and_get_location
+// @address 0x3366f0 objects_unregister_scenario_object
+// @address 0x3367c0 object_placement_reset_scale_for_physics
+// @address 0x3371f0 ?clear@?$t_message_queue@Us_object_render_thread_message@@$0IAA@@@QAAXXZ
+// @address 0x337248 ?add_message@?$t_message_queue@Us_object_render_thread_message@@$0IAA@@@QAAXPBUs_object_render_thread_message@@@Z
+// @address 0x336818 ?reserve_memory@?$t_restricted_allocation_manager@$02$1?adopt_old_object_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAX0@Z@@QAAPAXPBD0IJ@Z
+// @address 0x3368f0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_broadphase_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x336a88 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_name_list_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x336b60 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_object_render_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x32d2e8 ?__tls_set_g_object_name_list_allocator@@YAXPAX@Z
+// @address 0x32d2f8 ?__tls_set_g_object_render_data_allocator@@YAXPAX@Z
+// @address 0x337060 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_data_reference_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x336f80 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_first_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x336eb0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_cluster_reference_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x336df0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_data_reference_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x336d10 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_first_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0xfa0e8 object_get_player_index
+// @address 0x117c20 object_initialize_node_orientations
+// @address 0x120a30 ?objects_handle_deleted_object@@YAXJ@Z
+// @address 0x21e870 objects_hierarchy_list_add_cluster
+// @address 0x332520 ?object_set_base_change_color_by_index@@YA_NJJPBTreal_rgb_color@@@Z
+// @address 0x3773a8 ?object_compute_activation@@YA_NJPBUs_game_cluster_bit_vectors@@PA_N@Z
+// @address 0x591770 ?object_compute_activation_unconditional@@YA_NJPBUs_game_cluster_bit_vectors@@PA_N@Z
+// @address 0x21ea48 objects_hierarchy_list_add_object
+// @address 0xf29c8 ?object_set_velocities@@YAXJPBTreal_vector3d@@0@Z
+// @address 0xf2ec8 ?object_set_requires_motion@@YAXJ@Z
+// @address 0x10c700 ?object_update_collision_culling@@YAXJ@Z
+// @address 0x10cdf8 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
+// @address 0x117688 ?object_force_inside_bsp@@YA_NJPBTreal_point3d@@J@Z
+// @address 0x1ca3e8 object_get_water_properties_index
+// @address 0x336520 ?adopt_old_object_render_message_queue@@YAXPAX@Z
+// @address 0x3543e0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracked_object_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x336188 ?object_reverse_compute_node_orientations_from_matrices@@YAXJPAKPBUrender_model_definition@@JPAUreal_orientation@@@Z
+// @address 0x336058 ?object_freeze_node_orientations@@YAXJ_N@Z
 
-// @address 0xef080 object_physics_update
+// @address 0xfef48 object_physics_update
 union real_point4d { struct { float x, y, z, w; }; float n[4]; real_point3d point; };
 
 
@@ -357,8 +357,8 @@ extern "C" {
 
 
 
-// @address 0x73d028 g_object_types_deleted_player_mask
-// @address 0x330b4 g_object_world_coordinate_bounds
+// @address 0x75d040 g_object_types_deleted_player_mask
+// @address 0x336b0 g_object_world_coordinate_bounds
 }
 
 
@@ -496,7 +496,7 @@ real_point3d *object_get_origin(long object_index, real_point3d *origin)
 
 // 0x9cb80
 // the havok component of an object as object_get_velocities and object_get_center_of_mass read it
-// match: 0x9cb80: the controlling-body range check is inlined at velocity and transform callers.
+// match: 0xac960: the controlling-body range check is inlined at velocity and transform callers.
 static __forceinline short objects_havok_controlling_body(const c_havok_component *component)
 {
     long index = component->m_object_postion_controlling_rigid_body_index >= 0 &&
@@ -504,17 +504,17 @@ static __forceinline short objects_havok_controlling_body(const c_havok_componen
         component->m_object_postion_controlling_rigid_body_index : -1;
     return (short)index;
 }
-// match: 0x31d1c8: retain the Boolean return boundary of the inlined sentinel query.
+// match: 0x332ff0: retain the Boolean return boundary of the inlined sentinel query.
 static __forceinline bool objects_havok_is_sentinel(const c_havok_component *component)
 {
     return (component->m_flags & (1 << 5)) != 0;
 }
-// match: 0x31d560: retain the Boolean return boundary of the inlined dynamic-body query.
+// match: 0x333388: retain the Boolean return boundary of the inlined dynamic-body query.
 static __forceinline bool objects_havok_has_dynamic_bodies(const c_havok_component *component)
 {
     return (component->m_flags & (1 << 10)) != 0;
 }
-// match: 0x31d1c8: the component's dynamic controlling-body test is inlined here.
+// match: 0x332ff0: the component's dynamic controlling-body test is inlined here.
 static __forceinline bool objects_havok_dynamic_controlling_body(const c_havok_component *component)
 {
     short rigid_body_index = objects_havok_controlling_body(component);
@@ -525,7 +525,7 @@ static __forceinline bool objects_havok_dynamic_controlling_body(const c_havok_c
     }
     return result;
 }
-// match: 0x31d1c8: the infinite-inertia body scan is inlined here.
+// match: 0x332ff0: the infinite-inertia body scan is inlined here.
 static __forceinline bool objects_havok_infinite_inertia(const c_havok_component *component)
 {
     bool result = false;
@@ -535,7 +535,7 @@ static __forceinline bool objects_havok_infinite_inertia(const c_havok_component
 }
 
 
-// @address 0x9cb80 ?object_get_velocities@@YAXJPATreal_vector3d@@0@Z
+// @address 0xac960 ?object_get_velocities@@YAXJPATreal_vector3d@@0@Z
 void object_get_velocities(long object_index, real_vector3d *linear_velocity, real_vector3d *angular_velocity)
 {
     long root_index = inl_object_get_ultimate_parent(object_index);
@@ -589,12 +589,12 @@ static __forceinline c_havok_component *objects_read_component_reference(const v
 {
     long absolute_index = *component_index & 0xffff;
     s_data_array *data = g_havok_component_data;
-    // match: 0x9fcb8: component-index range assumption preserves the lookup addressing
+    // match: 0xafa98: component-index range assumption preserves the lookup addressing
     __assume(absolute_index < data->maximum_count);
     char *base = data->data;
     return (c_havok_component *)(base + absolute_index * sizeof(c_havok_component));
 }
-// @address 0x9fcb8 ?object_get_center_of_mass@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xafa98 ?object_get_center_of_mass@@YAPATreal_point3d@@JPAT1@@Z
 real_point3d *object_get_center_of_mass(long object_index, real_point3d *center)
 {
     long ultimate_parent_index = objects_center_get_ultimate_parent(object_index);
@@ -708,7 +708,7 @@ real_matrix4x3 *object_get_world_matrix(long object_index, real_matrix4x3 *matri
     return matrix;
 }
 
-// @address 0xdc770 ?valid@c_animation_manager@@QBA_NXZ
+// @address 0xec5c0 ?valid@c_animation_manager@@QBA_NXZ
 #if defined(_XBOX) && !defined(__clang__)
 inline
 #endif
@@ -744,7 +744,7 @@ static __forceinline float objects_get_function_value_simple(long object_index, 
         function_magnitude = 0.0f;
     return function_magnitude;
 }
-// match: 0x31f2a8: change-color callers require this inline body; the placed entry stays callable.
+// match: 0x3350d0: change-color callers require this inline body; the placed entry stays callable.
 float object_get_function_value_simple(long object_index, long function_name, long function_owner_definition_index)
 {
     return objects_get_function_value_simple(object_index, function_name, function_owner_definition_index);
@@ -805,7 +805,7 @@ static __forceinline void *objects_object_header_block_get_with_count(
 
 // 0xe9b88
 
-// @address 0x8c4434 g_object_render_data_count
+// @address 0x8e6490 g_object_render_data_count
 long g_object_render_data_count;
 // 0xea290
 static __forceinline long objects_player_index_from_unit_index(long unit_index)
@@ -876,7 +876,7 @@ static __forceinline unsigned char lift_sel_bit_u16_2(unsigned short value)
     return (value >> 2) & 1;
 }
 
-// @address 0xf53b0 object_set_damage_owner
+// @address 0x105278 object_set_damage_owner
 void object_set_damage_owner(long object_index, const s_damage_owner *damage_owner, bool skip_validation)
 {
     unsigned char skip = (unsigned char)skip_validation;
@@ -902,9 +902,9 @@ void object_set_damage_owner(long object_index, const s_damage_owner *damage_own
 }
 
 // 0xf6478
-// match: 0xf6478: rotl intrinsic avoids a CRT call for the reporting-type rotation
+// match: 0x106340: rotl intrinsic avoids a CRT call for the reporting-type rotation
 #pragma intrinsic(_rotl)
-// @address 0xf6478 object_get_damage_reporting_type
+// @address 0x106340 object_get_damage_reporting_type
 unsigned char object_get_damage_reporting_type(long object_index)
 {
     unsigned char result = _damage_reporting_type_unknown;
@@ -1049,14 +1049,14 @@ void object_initialize_node_orientations(s_objects_element_array *array, long co
         XMemCpy(destination + index, &k_real_math_identity_orientation_storage, sizeof(real_orientation));
 }
 
-// @address 0x804480 g_object_node_orientation_scratch
+// @address 0x825500 g_object_node_orientation_scratch
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 real_orientation g_object_node_orientation_scratch[255];
 }
 #endif
 
-// @address 0x10ecf8 object_get_node_orientations
+// @address 0x11ebc0 object_get_node_orientations
 real_orientation *object_get_node_orientations(s_objects_element_array *array, unsigned int count)
 {
     object_initialize_node_orientations(array, count, (char (*)[32])g_object_node_orientation_scratch);
@@ -1104,7 +1104,7 @@ void object_detach(long object_index)
 }
 
 // 0x110b68
-// @address 0x73cc34 g_object_types_deleted_object_mask
+// @address 0x75cc4c g_object_types_deleted_object_mask
 static __forceinline void objects_object_type_handle_deleted_object(long object_index, long deleted_object_index)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -1130,7 +1130,7 @@ static __forceinline s_multiplayer_object_properties *try_get_multiplayer_proper
         properties = (s_multiplayer_object_properties *)((char *)object + object->multiplayer_properties.offset);
     return properties;
 }
-// @address 0xd6290 objects_handle_deleted_player
+// @address 0xe60e0 objects_handle_deleted_player
 void objects_handle_deleted_player(long player_index)
 {
     c_object_iterator<object_datum> iterator;
@@ -1265,7 +1265,7 @@ long objects_get_contiguous_free_memory_size(void)
 }
 
 // object_get_change_color
-// match: 0x1171b0: restrict on the color out-pointer prevents alias reloads of the object
+// match: 0x127078: restrict on the color out-pointer prevents alias reloads of the object
 bool object_get_change_color(long object_index, long change_color_index, real_rgb_color *__restrict color)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -1342,7 +1342,7 @@ bool object_get_localized_velocities(long object_index, real_vector3d *linear_ve
 }
 
 // 0x15c040
-// @address 0x15c040 cluster_partition_get_next_datum_and_payload
+// @address 0x16c0b0 cluster_partition_get_next_datum_and_payload
 long cluster_partition_get_next_datum_and_payload(long *iterator, const void **payload)
 {
     long reference_index = *iterator;
@@ -1392,7 +1392,7 @@ short const c_havok_component::get_object_postion_controlling_rigid_body_index(v
 
 // 0x1bbe88: rebuild the havok world of a parentless object with no component yet
 
-// @address 0x1bbe88 object_rebuild_havok
+// @address 0x1cbd10 object_rebuild_havok
 extern "C" void object_rebuild_havok(long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -1566,7 +1566,7 @@ void __tls_set_g_object_globals_allocator(void *value)
 
 // 0x3030c0
 
-// @address 0x3030c0 object_clear_excess_flag_bits
+// @address 0x318ef8 object_clear_excess_flag_bits
 void object_clear_excess_flag_bits(unsigned long *data, long bit_count)
 {
     if (bit_count == 0) {
@@ -1583,7 +1583,7 @@ void object_clear_excess_flag_bits(unsigned long *data, long bit_count)
 
 
 // 0x317498
-// @address 0x317498 __tls_set_g_object_data_allocator
+// @address 0x32d2d0 __tls_set_g_object_data_allocator
 void __tls_set_g_object_data_allocator(void *object)
 {
     data_set_new_base_address(&object_header_data, (s_data_array *)object);
@@ -1796,7 +1796,7 @@ bool objects_activation_find_scenario_reference_in_currently_active_clusters(
 
 // 0x318a80
 void object_set_position_direct(long object_index, const real_point3d *position, const real_vector3d *forward, const real_vector3d *up,
-        // match: 0x318a80: restrict on the location pointer prevents alias reloads of the object
+        // match: 0x32e8b8: restrict on the location pointer prevents alias reloads of the object
     const s_location *__restrict location, bool unknown)
 {
     real_point3d *position_pointer = 0;
@@ -1870,7 +1870,7 @@ static __forceinline bool objects_object_is_multiplayer_cinematic_object(long ob
 
 static __forceinline s_tag_block *objects_identifier_scenario_datums(scenario *scenario, long object_type, long *datum_size)
 {
-    // match: 0x319108: object-type range assumption guides the definition-slot load
+    // match: 0x32ef40: object-type range assumption guides the definition-slot load
     __assume(object_type >= 0 && object_type < 14);
     object_type_definition *const *slot = &object_type_definitions[object_type];
     object_type_definition *definition = *slot;
@@ -1946,7 +1946,7 @@ static __forceinline unsigned char objects318cf0_sel_bit_u16_11(unsigned short v
     return (value >> 11) & 1;
 }
 
-// @address 0x318cf0 object_set_movable
+// @address 0x32eb28 object_set_movable
 
 extern "C" void object_set_movable(long object_index, unsigned char enable)
 {
@@ -2642,7 +2642,7 @@ void object_reverse_compute_node_orientations_from_matrices(long object_index, u
 }
 
 // 0x3191f0
-// @address 0x3191f0 ?object_load_scenario_placement_matrices@@YA_NJ@Z
+// @address 0x32f018 ?object_load_scenario_placement_matrices@@YA_NJ@Z
 bool object_load_scenario_placement_matrices(long object_index)
 {
     bool result = false;
@@ -2724,7 +2724,7 @@ void objects_setup_structure_bsp_fake_lightprobes(long structure_bsp_index)
 }
 
 
-// @address 0x241778 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x252328 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_object_globals_allocator>::deallocate(void *address)
 {
@@ -2732,7 +2732,7 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x320d18 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_name_list_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x336b40 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_name_list_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_object_name_list_allocator>::deallocate(void *address)
 {
@@ -2740,7 +2740,7 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x320df0 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_object_render_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x336c18 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_object_render_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_object_render_data_allocator>::deallocate(void *address)
 {
@@ -2786,7 +2786,7 @@ void objects_unregister_scenario_object(long object_index)
 }
 
 // 0x320948
-// @address 0x320948 objects_is_main_thread_with_lock
+// @address 0x336770 objects_is_main_thread_with_lock
 bool objects_is_main_thread_with_lock(void)
 {
     return get_current_thread_index() == 1 && restricted_region_is_available(3);
@@ -2826,7 +2826,7 @@ template<> void *t_restricted_allocation_manager<3, &adopt_old_object_render_mes
 }
 
 // 0x320a90
-// @address 0x320a90 ?allocate@?$t_restricted_allocation_manager@$02$1?adopt_old_object_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAX0@Z@@UAAPAXIPBD@Z
+// @address 0x3368b8 ?allocate@?$t_restricted_allocation_manager@$02$1?adopt_old_object_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAX0@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, &adopt_old_object_render_message_queue, static_cast<void (*)(void *)>(0),
     &__tls_set_g_first_person_weapons_allocator>::allocate(
@@ -2840,7 +2840,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     &__tls_set_g_object_broadphase_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x320ac8: zero-alignment assumption folds the member-registration path
+    // match: 0x3368f0: zero-alignment assumption folds the member-registration path
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_member<t_restricted_allocator_publisher<__tls_set_g_object_broadphase_allocator> >(
         3, name, type, size, alignment_bits, __tls_set_g_object_broadphase_allocator, 0, 0);
@@ -2849,7 +2849,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
 }
 
 // 0x320b68
-// @address 0x320b68 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_broadphase_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x336990 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_broadphase_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_object_broadphase_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -2871,7 +2871,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     &__tls_set_g_object_name_list_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x320c60: zero-alignment assumption folds the member-registration path
+    // match: 0x336a88: zero-alignment assumption folds the member-registration path
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_member<t_restricted_allocator_publisher<__tls_set_g_object_name_list_allocator> >(
         3, name, type, size, alignment_bits, __tls_set_g_object_name_list_allocator, 0, 0);
@@ -2891,7 +2891,7 @@ template<> void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)
     &__tls_set_g_object_render_data_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x320d38: zero-alignment assumption folds the member-registration path
+    // match: 0x336b60: zero-alignment assumption folds the member-registration path
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_member<t_restricted_allocator_publisher<__tls_set_g_object_render_data_allocator> >(
         2, name, type, size, alignment_bits, __tls_set_g_object_render_data_allocator, 0, 0);
@@ -2927,7 +2927,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x320fa0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_first_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x336dc8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_first_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_collideable_first_data_allocator>::deallocate(void *address)
 {
@@ -2942,7 +2942,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x321068 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_data_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x336e90 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_data_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_collideable_data_reference_allocator>::deallocate(void *address)
 {
@@ -2958,7 +2958,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
 }
 
 // 0x321130
-// @address 0x321130 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_cluster_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x336f58 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_collideable_cluster_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_collideable_cluster_reference_allocator>::deallocate(void *address)
 {
@@ -2973,7 +2973,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x321210 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_first_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x337038 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_first_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_noncollideable_first_data_allocator>::deallocate(void *address)
 {
@@ -2988,7 +2988,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x3212d8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_data_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x337100 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_data_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_noncollideable_data_reference_allocator>::deallocate(void *address)
 {
@@ -3006,7 +3006,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 }
 
 // 0x3213a0
-// @address 0x3213a0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_cluster_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x3371c8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_noncollideable_cluster_reference_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_noncollideable_cluster_reference_allocator>::deallocate(void *address)
 {
@@ -3058,7 +3058,7 @@ template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)
     &__tls_set_g_tracked_object_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x33e470: zero-alignment assumption folds the member-registration path
+    // match: 0x354340: zero-alignment assumption folds the member-registration path
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_member<t_restricted_allocator_publisher<__tls_set_g_tracked_object_globals_allocator> >(
         1, name, type, size, alignment_bits, __tls_set_g_tracked_object_globals_allocator, 0, 0);
@@ -3073,7 +3073,7 @@ template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x33e528 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracked_object_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x3543f8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracked_object_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_tracked_object_globals_allocator>::deallocate(void *address)
 {
@@ -3110,11 +3110,11 @@ static __forceinline bool objects_object_mark(long object_index)
 long objects_in_clusters_by_indices(unsigned long class_flags, unsigned long object_flags, unsigned long type_flags, long cluster_count,
     const s_cluster_reference *clusters, long maximum_count, long *object_indices)
 {
-    // match: 0x9c390: flag and count assumptions fold the cluster-scan setup branches
+    // match: 0xac168: flag and count assumptions fold the cluster-scan setup branches
     __assume(class_flags == 1);
-    // match: 0x9c390: flag and count assumptions fold the cluster-scan setup branches
+    // match: 0xac168: flag and count assumptions fold the cluster-scan setup branches
     __assume(type_flags == 0x200);
-    // match: 0x9c390: flag and count assumptions fold the cluster-scan setup branches
+    // match: 0xac168: flag and count assumptions fold the cluster-scan setup branches
     __assume(maximum_count == 2048);
     long object_count = 0;
     objects_object_marker_begin();
@@ -3254,7 +3254,7 @@ static __forceinline long objects_find_marker_group_with_marker(const render_mod
     }
     return -1;
 }
-// @address 0x9ce98 object_try_and_get_marker_point
+// @address 0xacc78 object_try_and_get_marker_point
 bool object_try_and_get_marker_point(long object_index, long marker_name, long marker_index, real_point3d *point)
 {
     bool result = false;
@@ -3687,7 +3687,7 @@ void object_set_at_rest(long object_index, bool at_rest)
 }
 
 // 0xe3730
-// match: 0xe3730: restrict on the payload out-pointer prevents alias reloads across tag lookups
+// match: 0xf3588: restrict on the payload out-pointer prevents alias reloads across tag lookups
 void cluster_build_object_payload(long object_index, s_object_cluster_payload *__restrict payload)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -4287,7 +4287,7 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x7f1954 object_memory_non_gamestate
+// @address 0x8129d4 object_memory_non_gamestate
 bool object_memory_non_gamestate;
 
 // 0x3179f0
@@ -4450,7 +4450,7 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
 #define DATA_ITERATOR_MATCH_NEXT(it, t_datum) \
     (((it).m_datum = (t_datum *)data_iterator_next_with_flags(&(it).m_iterator, (it).m_flags_offset, (it).m_mask, (it).m_match)) != NULL)
 
-// @address 0x1109a0 ?objects_purge_deleted_objects@@YAXXZ
+// @address 0x120868 ?objects_purge_deleted_objects@@YAXXZ
 void objects_purge_deleted_objects(void)
 {
     c_data_iterator_match<s_object_header> iterator;
@@ -4459,7 +4459,7 @@ void objects_purge_deleted_objects(void)
         objects_purge_deleted_object(iterator.get_index());
 }
 
-// @address 0x110a38 objects_purge_deleted_object
+// @address 0x120900 objects_purge_deleted_object
 extern "C" void objects_purge_deleted_object(long object_index)
 {
     long child_index = object_find_predicted_object(object_index);
@@ -4496,7 +4496,7 @@ static __forceinline bool should_delete_deactivated_object(long object_index)
     return result;
 }
 
-// @address 0x31fda0 object_new_from_scenario_internal
+// @address 0x335bc8 object_new_from_scenario_internal
 static __forceinline long objects_object_name_get(short name)
 {
     long result = -1;
@@ -4542,7 +4542,7 @@ long object_new_from_scenario_internal(long object_type, short index, s_scenario
     return object_index;
 }
 
-// @address 0x318270 ?objects_activation@@YAXPBUs_game_cluster_bit_vectors@@0@Z
+// @address 0x32e0a8 ?objects_activation@@YAXPBUs_game_cluster_bit_vectors@@0@Z
 void objects_activation(const s_game_cluster_bit_vectors *active_clusters, const s_game_cluster_bit_vectors *current_clusters)
 {
     if (game_globals->options.game_mode != 2) {
@@ -4600,7 +4600,7 @@ void objects_activation(const s_game_cluster_bit_vectors *active_clusters, const
     }
 }
 
-// @address 0x318760 ?object_deactivate@@YAXJ_N@Z
+// @address 0x32e598 ?object_deactivate@@YAXJ_N@Z
 void object_deactivate(long object_index, bool deactivate_children)
 {
     s_object_header *header = object_header_get(object_index);
@@ -4625,7 +4625,7 @@ void object_deactivate(long object_index, bool deactivate_children)
     }
 }
 
-// @address 0x73cb08 ?object_deleted_procs@@3PAP6AXJ@ZA
+// @address 0x75cb20 ?object_deleted_procs@@3PAP6AXJ@ZA
 #if !defined(_XBOX) || defined(__clang__)
 void lights_handle_deleted_object(long object_index);
 void ai_handle_deleted_object(long deleted_object_index);
@@ -4649,7 +4649,7 @@ void (*object_deleted_procs[11])(long) = {
     objects_untrack_object,
 };
 #endif
-// @address 0x31a730 ?object_pre_delete_recursive@@YAXJ_N@Z
+// @address 0x330558 ?object_pre_delete_recursive@@YAXJ_N@Z
 void object_pre_delete_recursive(long object_index, bool recursive)
 {
     object_datum *object = object_get(object_index);
@@ -4674,7 +4674,7 @@ void object_pre_delete_recursive(long object_index, bool recursive)
 // widget views for 0x31a7d0 (layouts from tu/objectslibxbox/widgets.cpp)
 
 
-// @address 0x31a7d0 ?object_delete_recursive@@YAXJ_N@Z
+// @address 0x3305f8 ?object_delete_recursive@@YAXJ_N@Z
 void object_delete_recursive(long object_index, bool recursive)
 {
     object_datum *object = object_get(object_index);
@@ -4736,7 +4736,7 @@ void object_delete_recursive(long object_index, bool recursive)
 
 
 
-// @address 0x317720 ?objects_initialize@@YAXXZ
+// @address 0x32d558 ?objects_initialize@@YAXXZ
 void objects_initialize(void)
 {
     int unused_init;
@@ -4805,7 +4805,7 @@ static __forceinline void objects23_flags_set(unsigned long *flags, long bit, bo
         *flags &= ~(1UL << bit);
 }
 
-// @address 0x31f778 ?attachments_delete@@YAXJ@Z
+// @address 0x3355a0 ?attachments_delete@@YAXJ@Z
 void attachments_delete(long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -4813,7 +4813,7 @@ void attachments_delete(long object_index)
     long offset = object->attached_lights.offset;
     long count = (unsigned long)size >> 3;
     char *base = (char *)object + offset;
-    // match: 0x31f778: value range assumption guides branch lowering
+    // match: 0x3355a0: value range assumption guides branch lowering
     __assume(base != 0);
     if (count > 0) {
         char *cursor = base + 4;
@@ -4850,7 +4850,7 @@ void attachments_delete(long object_index)
 // Disconnect objects and release their type-specific BSP state.
 
 
-// @address 0x317f50 ?objects_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x32dd88 ?objects_dispose_from_old_structure_bsp@@YAXK@Z
 void objects_dispose_from_old_structure_bsp(unsigned long old_structure_bsp_mask)
 {
     g_havok_monitor_globals.lock_count_4c++;
@@ -4879,9 +4879,9 @@ void objects_dispose_from_old_structure_bsp(unsigned long old_structure_bsp_mask
 }
 
 // match: intrinsic pragma selects hardware instruction form
-// match: 0xe3620: preserve the flags reload across the activity test.
+// match: 0xf3478: preserve the flags reload across the activity test.
 #pragma intrinsic(_ReadWriteBarrier)
-// @address 0xe3620 ?object_set_always_active@@YAXJ_N@Z
+// @address 0xf3478 ?object_set_always_active@@YAXJ_N@Z
 void object_set_always_active(long object_index, bool always_active)
 {
     if (object_index != -1) {
@@ -4909,7 +4909,7 @@ void object_set_always_active(long object_index, bool always_active)
         }
     }
 }
-// @address 0xe3ec8 ?object_activate@@YAXJ@Z
+// @address 0xf3d20 ?object_activate@@YAXJ@Z
 void object_activate(long object_index)
 {
     s_object_header *header = object_header_get(object_index);
@@ -4931,7 +4931,7 @@ static __forceinline unsigned char objects39_can_connect_to_map()
     unsigned char result = object_globals && object_globals->can_connect_to_map;
     return result;
 }
-// @address 0xfc388 ?object_set_in_limbo@@YAXJ_N@Z
+// @address 0x10c250 ?object_set_in_limbo@@YAXJ_N@Z
 void object_set_in_limbo(long object_index, bool in_limbo)
 {
     object_datum *object = object_get(object_index);
@@ -4951,7 +4951,7 @@ void object_set_in_limbo(long object_index, bool in_limbo)
 }
 
 
-// @address 0x317db0 ?objects_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x32dbe8 ?objects_initialize_for_new_structure_bsp@@YAXK@Z
 void objects_initialize_for_new_structure_bsp(unsigned long mask)
 {
     s_location location;
@@ -4986,13 +4986,13 @@ void objects_initialize_for_new_structure_bsp(unsigned long mask)
 
 
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0x318860: the 32768.0 upper bound (0x8203364c) loads at +0x598 from the g_object_world_coordinate_bounds
+// match: 0x32e698: the 32768.0 upper bound (0x8203364c) loads at +0x598 from the g_object_world_coordinate_bounds
 // base register held for the lower bound; a 32768.0f literal loads from its own address and 21 words change
 #define OBJECT_WORLD_COORDINATE_UPPER_BOUND g_object_world_coordinate_bounds[358]
 #else
 #define OBJECT_WORLD_COORDINATE_UPPER_BOUND 32768.0f
 #endif
-// @address 0x318860 ?object_set_position_internal@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@1PBUs_location@@_N333@Z
+// @address 0x32e698 ?object_set_position_internal@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@1PBUs_location@@_N333@Z
 /* Places an object: bounds-checks the new position, copies the axes, tells havok, and reconnects the
    object to the cluster partition afterwards. Returns false when the position was rejected. */
 bool object_set_position_internal(long object_index, const real_point3d *position, const real_vector3d *forward, const real_vector3d *up,
@@ -5037,7 +5037,7 @@ bool object_set_position_internal(long object_index, const real_point3d *positio
 }
 #undef OBJECT_WORLD_COORDINATE_UPPER_BOUND
 
-// @address 0x31a950 ?object_reconnect_to_map@@YAXJ_NPBUs_location@@@Z
+// @address 0x330778 ?object_reconnect_to_map@@YAXJ_NPBUs_location@@@Z
 /* Puts an object into a cluster partition: picks a location when none is given, rebuilds the payload and
    updates the partition, the broadphase handle and the activation state of the object. */
 void object_reconnect_to_map(long object_index, bool broadphase, const s_location *location)
@@ -5113,7 +5113,7 @@ void object_reconnect_to_map(long object_index, bool broadphase, const s_locatio
     ::object_deactivate(object_index, false);
 }
 
-// @address 0x31b248 ?object_align_marker_to_matrix@@YAXJPBUobject_marker@@PBUreal_matrix4x3@@@Z
+// @address 0x331070 ?object_align_marker_to_matrix@@YAXJPBUobject_marker@@PBUreal_matrix4x3@@@Z
 /* Moves an object so that one of its markers lands on a destination matrix. */
 void object_align_marker_to_matrix(long object_index, const object_marker *marker, const real_matrix4x3 *matrix)
 {
@@ -5133,7 +5133,7 @@ void object_align_marker_to_matrix(long object_index, const object_marker *marke
     object_set_position_internal(object_index, &world.position, &forward, &up, NULL, true, true, false, false);
 }
 
-// @address 0x31b998 ?object_detach_immediate@@YAXJ@Z
+// @address 0x3317c0 ?object_detach_immediate@@YAXJ@Z
 /* Detaches an object from its parent node right away: keeps the parent's velocities, reactivates the object
    and re-roots it in the early mover list. */
 void object_detach_immediate(long object_index)
@@ -5191,7 +5191,7 @@ static __forceinline structure_bsp *objects23_collision_global_structure_bsp_get
     return (structure_bsp *)tag_get('sbsp', tag_index);
 }
 
-// @address 0x28aaf0 collision_test_sphere
+// @address 0x29bfa0 collision_test_sphere
 extern "C" bool collision_test_sphere(
     s_collision_test_flags flags, const real_point3d *point, float radius, long first_ignore, long second_ignore)
 {
@@ -5226,7 +5226,7 @@ extern "C" bool collision_test_sphere(
 }
 
 
-// @address 0x2f49e0 object_clamp_melee_velocity
+// @address 0x30a828 object_clamp_melee_velocity
 extern "C" void object_clamp_melee_velocity(const s_melee_clamp_data *clamp_data, long object_index)
 {
     real_vector3d linear_velocity;
@@ -5271,7 +5271,7 @@ static __forceinline void objects_lw_set_region_permutation(
     information[region_index].properties = 0;
     information[region_index].effect = -1;
 }
-// @address 0x31bc10 ?object_set_region_permutation_direct@@YAXJJJ@Z
+// @address 0x331a38 ?object_set_region_permutation_direct@@YAXJJJ@Z
 void object_set_region_permutation_direct(long object_index, long region_name, long permutation_name)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -5309,7 +5309,7 @@ static __forceinline void objects_model_select_initial_instances(long model_inde
 }
 
 
-// @address 0x31be68 ?object_choose_initial_permutation@@YAXJJPAUs_model_customization_region@@J@Z
+// @address 0x331c90 ?object_choose_initial_permutation@@YAXJJPAUs_model_customization_region@@J@Z
 void object_choose_initial_permutation(
     long object_index, long region_mask, s_model_customization_region *customization_regions, long customization_region_count)
 {
@@ -5343,7 +5343,7 @@ void object_choose_initial_permutation(
     effects_object_model_state_changed(object_index);
     havok_notify_object_changed_region_permutation(object_index, count, old_permutations);
 }
-// @address 0x31c1b0 ?object_set_model_state@@YAXJJJ_N@Z
+// @address 0x331fd8 ?object_set_model_state@@YAXJJJ_N@Z
 void object_set_model_state(long object_index, long region_name, long state, bool force)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -5365,7 +5365,7 @@ void object_set_model_state(long object_index, long region_name, long state, boo
     }
 }
 
-// @address 0x31c2a0 ?object_set_model_state_property_per_region@@YAXJJJF_N@Z
+// @address 0x3320c8 ?object_set_model_state_property_per_region@@YAXJJJF_N@Z
 void object_set_model_state_property_per_region(long object_index, long region_name, long property, short value, bool force)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -5393,7 +5393,7 @@ static __forceinline bool objects_physics_flags_test(const object_datum *object,
     return (object->physics_flags & (1 << bit)) != 0;
 }
 
-// @address 0x31d1c8 ?object_respond_to_physics@@YAXJ@Z
+// @address 0x332ff0 ?object_respond_to_physics@@YAXJ@Z
 void object_respond_to_physics(long object_index)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -5459,7 +5459,7 @@ void object_respond_to_physics(long object_index)
 typedef char objects_sound_scenery_size[(sizeof(s_sound_scenery_datum) == 0x17c) ? 1 : -1];
 typedef char objects_sound_scenery_minimum_distance_offset[(offsetof(s_sound_scenery_datum, minimum_distance) == 0x168) ? 1 : -1];
 typedef char objects_sound_scenery_maximum_distance_offset[(offsetof(s_sound_scenery_datum, maximum_distance) == 0x16c) ? 1 : -1];
-// @address 0x31e8c0 ?object_compute_bounding_sphere_recursive@@YAXJPBTreal_point3d@@PAM@Z
+// @address 0x3346e8 ?object_compute_bounding_sphere_recursive@@YAXJPBTreal_point3d@@PAM@Z
 void object_compute_bounding_sphere_recursive(long object_index, const real_point3d *point, float *radius)
 {
     object_datum *object = object_get(object_index);
@@ -5534,7 +5534,7 @@ static __forceinline float objects_lw_pin(float value, float lower, float upper)
     else
         return lower;
 }
-// @address 0x31ec30 ?object_set_initial_change_colors@@YAXJKPBTreal_rgb_color@@@Z
+// @address 0x334a58 ?object_set_initial_change_colors@@YAXJKPBTreal_rgb_color@@@Z
 
 
 
@@ -5545,7 +5545,7 @@ static __forceinline real_rgb_color *objects_lw_change_colors_get(object_datum *
     *count = reference->size / 12u;
     return (real_rgb_color *)((char *)object + reference->offset);
 }
-// @address 0x31f2a8 ?object_compute_change_colors@@YA_NJ@Z
+// @address 0x3350d0 ?object_compute_change_colors@@YA_NJ@Z
 bool object_compute_change_colors(long object_index)
 {
     bool result = false;
@@ -5616,7 +5616,7 @@ static __forceinline void objects39_matrix4x3_rotation_from_quaternion(real_matr
     objects39_set_real_point3d(&matrix->position, 0.0f, 0.0f, 0.0f);
     matrix->scale = 1.0f;
 }
-// @address 0x335660 objects_initialize_structure_widgets
+// @address 0x34b530 objects_initialize_structure_widgets
 extern "C" void objects_initialize_structure_widgets(unsigned long mask)
 {
     for (long structure_bsp_index = 0; structure_bsp_index < 16; structure_bsp_index++) {
@@ -5674,7 +5674,7 @@ static __forceinline float objects_lw_dot_components(
 {
     return ak * bk + (ai * bi + aj * bj);
 }
-// @address 0x33d6b8 object_clamp_acceleration
+// @address 0x353588 object_clamp_acceleration
 extern "C" void object_clamp_acceleration(long object_index, real_vector3d *vector)
 {
     real_vector3d direction = *vector;
@@ -5698,7 +5698,7 @@ extern "C" void object_clamp_acceleration(long object_index, real_vector3d *vect
 }
 
 
-// @address 0x33d7f8 object_apply_acceleration_info
+// @address 0x3536c8 object_apply_acceleration_info
 extern "C" void object_apply_acceleration_info(const s_object_acceleration_info *info)
 {
     real_vector3d acceleration = info->acceleration;
@@ -5750,7 +5750,7 @@ extern "C" void object_apply_acceleration_info(const s_object_acceleration_info 
 
 // 0x102b88
 // flushes every queued tracked-object acceleration, then empties the queue
-// @address 0x102b88 objects_flush_tracked_accelerations
+// @address 0x112a50 objects_flush_tracked_accelerations
 extern "C" void objects_flush_tracked_accelerations(void)
 {
     for (long index = 0; index < ((s_objects_tracked_object_globals *)g_tracked_object_globals)->count; index++) {
@@ -5765,7 +5765,7 @@ extern "C" void objects_flush_tracked_accelerations(void)
     globals->active = false;
 }
 
-// @address 0x31a598 ?object_reinitialize_from_placement@@YAXJPAUobject_placement_data@@_N@Z
+// @address 0x3303c0 ?object_reinitialize_from_placement@@YAXJPAUobject_placement_data@@_N@Z
 void object_reinitialize_from_placement(long object_index, object_placement_data *placement, bool force)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -5810,13 +5810,13 @@ static __forceinline real_point3d *objects_lw_bounds_point_from_line(
     return out;
 }
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0x31e6b0: the 0.1 pad loads at +0x8a0 from the k_real_constant_pool_zero base register held for the 0.0
+// match: 0x3344d8: the 0.1 pad loads at +0x8a0 from the k_real_constant_pool_zero base register held for the 0.0
 // radius test; a 0.1f literal loads from its own address and the frame grows by one saved register
 #define OBJECT_BOUNDING_SPHERE_PAD k_real_constant_pool_zero[552]
 #else
 #define OBJECT_BOUNDING_SPHERE_PAD 0.1f
 #endif
-// @address 0x31e6b0 ?object_compute_bounding_sphere@@YA_NJ@Z
+// @address 0x3344d8 ?object_compute_bounding_sphere@@YA_NJ@Z
 bool object_compute_bounding_sphere(long object_index)
 {
     bool result = false;
@@ -5872,7 +5872,7 @@ static __forceinline void objects_object_type_move(long object_index)
             part->move(object_index);
     }
 }
-// @address 0x31d560 ?object_move@@YAXJ@Z
+// @address 0x333388 ?object_move@@YAXJ@Z
 void object_move(long object_index)
 {
     s_object_header *header = object_header_get(object_index);
@@ -5907,8 +5907,8 @@ void object_move(long object_index)
 // 0x31d8d0
 
 
-// @address 0x119a59c g_object_render_only_node_flags
-// @address 0x11db0e4 g_object_render_only_node_flags_initialization
+// @address 0x11bcd34 g_object_render_only_node_flags
+// @address 0x11fd87c g_object_render_only_node_flags_initialization
 static __forceinline bool objects_biped_flags_test(long biped_index, long bit)
 {
     return (bool)((((biped_datum *)((object_datum *)object_get_and_verify_type(biped_index, 1)))->biped.flags >> bit) & 1);
@@ -5934,7 +5934,7 @@ static __forceinline void objects_build_render_only_node_flags(c_static_flags<25
     long word_count = NUMBEROF(flags->m_storage);
     memcpy(flags->m_storage, model_flags->m_storage, word_count * sizeof(flags->m_storage[0]));
     unsigned long *end = flags->m_storage + word_count;
-    // match: 0x31d8d0: end-relative indexing keeps the cursor/end cmpw at 0x31dc38. A zero-based index counts down.
+    // match: 0x3336f8: end-relative indexing keeps the cursor/end cmpw at 0x31dc38. A zero-based index counts down.
     for (long offset = -word_count; offset < 0; ++offset)
         end[offset] = ~end[offset];
     long extra_bits = (255 + 1) & 31;           // bits used past the last full word: none
@@ -5963,7 +5963,7 @@ static __forceinline void objects_postprocess_biped_node_matrices(long object_in
             biped_adjust_node_matrices(object_index, node_matrices_count, node_matrices);
     }
 }
-// @address 0x31d8d0 ?object_compute_node_matrices_non_recursive@@YAXJ@Z
+// @address 0x3336f8 ?object_compute_node_matrices_non_recursive@@YAXJ@Z
 void object_compute_node_matrices_non_recursive(long object_index)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -6111,7 +6111,7 @@ static __forceinline void objects_lw_add_to_list(long *head, long object_index)
     ((s_object_header *)object_header_data->data)[(unsigned short)object_index].datum->next_object_index = *head;
     *head = object_index;
 }
-// @address 0x31b438 ?object_attach_to_node@@YAXJJF@Z
+// @address 0x331260 ?object_attach_to_node@@YAXJJF@Z
 void object_attach_to_node(long parent_index, long child_index, short node_index)
 {
     unsigned short absolute_child_index = (unsigned short)child_index;
@@ -6186,7 +6186,7 @@ static __forceinline real_vector3d *transform_attachment_normal(const real_matri
     result->k = normal->i * matrix->forward.k + normal->j * matrix->left.k + k * matrix->up.k;
     return result;
 }
-// @address 0x31af60 ?object_attach_to_marker@@YAXJJJJ@Z
+// @address 0x330d88 ?object_attach_to_marker@@YAXJJJJ@Z
 void object_attach_to_marker(long parent_index, long parent_marker_name, long child_index, long child_marker_name)
 {
     object_datum *child = object_get(child_index);
@@ -6217,7 +6217,7 @@ void object_attach_to_marker(long parent_index, long parent_marker_name, long ch
     object_attach_to_node(parent_index, child_index, parent_marker.node_index);
 }
 
-// @address 0x31b370 object_attach_to_node_with_type
+// @address 0x331198 object_attach_to_node_with_type
 extern "C" void object_attach_to_node_with_type(long parent_index, long child_index, short node_index)
 {
     object_datum *child = ((object_datum *)object_get_and_verify_type(child_index, -1));
@@ -6244,16 +6244,16 @@ static __forceinline bool objects_lw_placement_is_multiplayer_cinematic_object(l
     return (bool)((object->flags_d6 >> 1) & 1);
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float objects_placement_default_scale = 1.0f;
-// @rdata 0x82029720..0x82029730
+// @rdata 0x82029c78..0x82029c88
 static const s_placement_owner_constants objects_placement_owner = { { -1, -1, -1, 0 }, 0.033333335f };
 // @rdata-end
 const s_damage_owner *damage_owner_unknown() { return &objects_placement_owner.unknown; }
 static __forceinline const float &objects_placement_scale() { return objects_placement_default_scale; }
-// match: 0x318f30: out-of-line memset calls for placement data and flag clears
+// match: 0x32ed68: out-of-line memset calls for placement data and flag clears
 #pragma function(memset)
-// @address 0x318f30 ?object_placement_data_new@@YAXPAUobject_placement_data@@JJPBUs_damage_owner@@@Z
+// @address 0x32ed68 ?object_placement_data_new@@YAXPAUobject_placement_data@@JJPBUs_damage_owner@@@Z
 void object_placement_data_new(object_placement_data *data, long definition_index, long owner_object_index, const s_damage_owner *damage_owner)
 {
     memset(data, 0, sizeof(*data));
@@ -6310,7 +6310,7 @@ void object_placement_data_new(object_placement_data *data, long definition_inde
 }
 
 
-// @address 0x112918 ?objects_garbage_collection@@YAXXZ
+// @address 0x1227e0 ?objects_garbage_collection@@YAXXZ
 void objects_garbage_collection(void)
 {
     if (object_globals->garbage_collect_now)
@@ -6322,7 +6322,7 @@ void objects_garbage_collection(void)
 }
 
 
-// @address 0x31e398 ?internal_object_compute_animated_node_orientations@@YAXJMPBUrender_model_definition@@PAVc_animation_manager@@PBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@_N@Z
+// @address 0x3341c0 ?internal_object_compute_animated_node_orientations@@YAXJMPBUrender_model_definition@@PAVc_animation_manager@@PBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@_N@Z
 void internal_object_compute_animated_node_orientations(long object_index, float blend_ratio, const render_model_definition *render_model,
     c_animation_manager *animation_manager, const c_static_flags<255> *node_mask, long node_orientations_count,
     real_orientation *node_orientations, bool interpolate)
@@ -6347,7 +6347,7 @@ void internal_object_compute_animated_node_orientations(long object_index, float
 
 // match: noalias declaration preserves caller live registers
 
-// @address 0x318d78 ?object_apply_acceleration@@YAXJJPBTreal_point3d@@PBTreal_vector3d@@1@Z
+// @address 0x32ebb0 ?object_apply_acceleration@@YAXJJPBTreal_point3d@@PBTreal_vector3d@@1@Z
 void object_apply_acceleration(long object_index, long unknown, const real_point3d *position, const real_vector3d *linear_acceleration,
     const real_vector3d *angular_acceleration)
 {
@@ -6393,7 +6393,7 @@ void object_apply_acceleration(long object_index, long unknown, const real_point
 }
 
 
-// @address 0x107688 ?objects_move@@YAXXZ
+// @address 0x117550 ?objects_move@@YAXXZ
 void objects_move()
 {
     s_owner_table *early_movers = g_object_early_movers_globals;
@@ -6422,7 +6422,7 @@ void objects_move()
 }
 
 
-// @address 0xd6028 ?objects_update@@YAXXZ
+// @address 0xe5e78 ?objects_update@@YAXXZ
 void objects_update()
 {
     s_owner_table *early_movers = g_object_early_movers_globals;
@@ -6457,7 +6457,7 @@ void objects_update()
     object_globals->objects_updating = false;
 }
 
-// @address 0x1108a8 ?objects_post_update@@YAXXZ
+// @address 0x120770 ?objects_post_update@@YAXXZ
 void objects_post_update()
 {
     object_globals->objects_updating = true;
@@ -6581,7 +6581,7 @@ void object_set_initial_change_colors(long object_index, unsigned long flags, co
     }
 }
 
-// @address 0x31cf70 ?object_update@@YA_NJ@Z
+// @address 0x332d98 ?object_update@@YA_NJ@Z
 bool object_update(long object_index)
 {
     s_object_header *header = object_header_get(object_index);
@@ -6638,7 +6638,7 @@ bool object_update(long object_index)
 
 
 
-// @address 0xebb20 ?object_animation_callback@@YAXPBUs_animation_event_data@@J@Z
+// @address 0xfb978 ?object_animation_callback@@YAXPBUs_animation_event_data@@J@Z
 void object_animation_callback(const s_animation_event_data *event_data, long user_param)
 {
     if (event_data->event_type == 1 && event_data->definition_index != -1)
@@ -6749,7 +6749,7 @@ static __forceinline float objects_observer_distance_squared(const object_datum 
     return magnitude_squared3d(&delta) * observer->camera_result.field_of_view_scale;
 }
 
-// @address 0x449550 object_compute_animation_blend
+// @address 0x460368 object_compute_animation_blend
 extern "C" bool object_compute_animation_blend(long object_index, float inner_radius, float outer_radius, float *fade)
 {
     object_datum *object = object_get(object_index);
@@ -6804,7 +6804,7 @@ static __forceinline void objects_identifier_create_dynamic(c_object_identifier 
 }
 static __forceinline void objects_name_placement_info(long table_offset, long *offset, short *size)
 {
-    // match: 0x449550: table-offset range assumption guides the definition load
+    // match: 0x460368: table-offset range assumption guides the definition load
     __assume(table_offset >= 0 && table_offset < 14 * sizeof(object_type_definition *));
     object_type_definition *const *slot = (object_type_definition *const *)(
         (const char *)object_type_definitions + table_offset);
@@ -6837,7 +6837,7 @@ static __forceinline long objects_name_element_offset(const short &element_size,
 {
     return element_size * index;
 }
-// @address 0x31c860 ?object_new_by_name@@YAJF_N0@Z
+// @address 0x332688 ?object_new_by_name@@YAJF_N0@Z
 long object_new_by_name(short name_index, bool clone, bool cinematic)
 {
     long placement_index;
@@ -6910,7 +6910,7 @@ static __forceinline long light_new_attached(long definition_index, long object_
     return light_index;
 }
 
-// @address 0x31f558 ?attachments_new@@YAXJ@Z
+// @address 0x335380 ?attachments_new@@YAXJ@Z
 void attachments_new(long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -6995,7 +6995,7 @@ static __forceinline long objects_attachments_effect_new_looping(s_attachment_ef
     return effect_new_from_creation_data(&creation_data);
 }
 
-// @address 0x31f860 ?attachments_update@@YAXJ@Z
+// @address 0x335688 ?attachments_update@@YAXJ@Z
 void attachments_update(long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -7016,7 +7016,7 @@ void attachments_update(long object_index)
                 if (attachment->light_index == -1) {
                     if (active) {
                         s_damage_owner damage_owner = object_get(object_index)->damage_owner;
-                        // match: 0x31f860: byte local moves the reporting byte with mr; a long local inserts clrlwi zero-extend
+                        // match: 0x335688: byte local moves the reporting byte with mr; a long local inserts clrlwi zero-extend
                         unsigned char damage_reporting_type = _damage_reporting_type_unknown;
                         if ((1 << object->identifier_type) & 0x20)
                             damage_reporting_type = object_get_damage_reporting_type(object_index);
@@ -7057,7 +7057,7 @@ static __forceinline void objects_get_damage_owner(long object_index, s_damage_o
     *out = object->damage_owner;
 }
 
-// @address 0x31f088 ?object_create_children@@YAXJ@Z
+// @address 0x334eb0 ?object_create_children@@YAXJ@Z
 void object_create_children(long object_index)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -7142,20 +7142,20 @@ inline float objects_soft_ceiling_dot(const real_vector3d *a, const real_vector3
     return a->i * b->i + a->j * b->j + a->k * b->k;
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float objects_soft_ceiling_one = 1.0f;
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float objects_soft_ceiling_two = 2.0f;
-// @rdata 0x820242d4
+// @rdata 0x82024330
 static const float objects_soft_ceiling_three = 3.0f;
-// @rdata 0x82032900
+// @rdata 0x82032ef4
 static const float objects_soft_ceiling_twenty = 20.0f;
-// @rdata 0x820397e4
+// @rdata 0x82039de0
 static const float objects_soft_ceiling_six = 6.0f;
-// @rdata 0x8202af7c
+// @rdata 0x8202b4d4
 static const float objects_soft_ceiling_thirty = 30.0f;
 
-// @address 0xefd18 object_update_soft_ceiling
+// @address 0xffbe0 object_update_soft_ceiling
 extern "C" bool object_update_soft_ceiling(long object_index, real_point3d *position)
 {
     bool result = false;
@@ -7173,7 +7173,7 @@ extern "C" bool object_update_soft_ceiling(long object_index, real_point3d *posi
         bool grounded = false;
         bool vehicle_flag = false;
         if (type_mask & 2) {
-            // match: 0xefd18: const reference binding preserves temporary lifetime
+            // match: 0xffbe0: const reference binding preserves temporary lifetime
             const unsigned long &vehicle_flag_value = (unsigned char)((definition->flags >> 11) & 1);
             vehicle_flag = (vehicle_flag_value & 1) != 0;
         }
@@ -7197,7 +7197,7 @@ extern "C" bool object_update_soft_ceiling(long object_index, real_point3d *posi
         *position = center;
         float maximum_distance = (unsigned long)(type_mask & 1) ? objects_soft_ceiling_six : 10.0f;
         float minimum_distance = (unsigned long)(type_mask & 1) ? objects_soft_ceiling_one : objects_soft_ceiling_three;
-        // match: 0xefd18: const reference binding preserves temporary lifetime
+        // match: 0xffbe0: const reference binding preserves temporary lifetime
         const unsigned long &was_touching_value = (unsigned char)was_touching;
         if (was_touching_value)
             minimum_distance = maximum_distance;
@@ -7341,7 +7341,7 @@ static __forceinline bool objects_new_can_connect_to_map()
 static __forceinline void *objects_new_header_block_get(long object_index, const s_object_block_reference *reference)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
-    // match: 0x3195b0: positive-offset assumption folds the block null check
+    // match: 0x32f3d8: positive-offset assumption folds the block null check
     __assume(reference->offset > 0);
     return (char *)object + reference->offset;
 }
@@ -7359,7 +7359,7 @@ static __forceinline void objects_new_reset_interpolation(long object_index)
 static __forceinline bool objects_new_has_animation_manager(long object_index)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
-    // match: 0x3195b0: const reference binding preserves the narrowed offset temporary
+    // match: 0x32f3d8: const reference binding preserves the narrowed offset temporary
     const unsigned long &offset = (unsigned short)object->animation.offset;
     return offset != 0xffff;
 }
@@ -7381,7 +7381,7 @@ static __forceinline void objects_new_identifier_create_dynamic(c_object_identif
     identifier->m_unique_id = object_globals->object_identifier_counter;
 }
 
-// @address 0x3195b0 ?object_new@@YAJPAUobject_placement_data@@@Z
+// @address 0x32f3d8 ?object_new@@YAJPAUobject_placement_data@@@Z
 long object_new(object_placement_data *data)
 {
     long object_index = -1;

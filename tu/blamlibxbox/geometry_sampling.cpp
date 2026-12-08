@@ -103,7 +103,7 @@ struct s_geometry_sampling_model_probe { real_point3d position; float coefficien
 struct s_geometry_sampling_model_result { real_point3d position; float coefficients[81]; };
 
 // @flags /TP /O2
-// @address 0x15eb80 ?render_geometry_get_vertex_buffer@@YAPAVc_rasterizer_vertex_buffer@@PBUs_render_geometry@@J@Z
+// @address 0x16ebf0 ?render_geometry_get_vertex_buffer@@YAPAVc_rasterizer_vertex_buffer@@PBUs_render_geometry@@J@Z
 
 
 struct s_sampling_surface { unsigned short first, count; };
@@ -140,7 +140,7 @@ inline structure_instanced_geometry_definition *geometry_sampling_definitions_ge
 }
 }
 
-// @address 0x15e930 ?find_render_method_index_from_collision@c_geometry_sampler@@CAJJJJ@Z
+// @address 0x16e9a0 ?find_render_method_index_from_collision@c_geometry_sampler@@CAJJJJ@Z
 long c_geometry_sampler::find_render_method_index_from_collision(long bsp_index, long instance_index, long surface_index)
 {
     long result = -1;
@@ -204,7 +204,7 @@ c_rasterizer_vertex_buffer *render_geometry_get_vertex_buffer(const s_render_geo
 
 
 
-// @address 0x15ebe8 ?read_lock@c_rasterizer_vertex_buffer_factory_interface@@SAPBXPAVc_rasterizer_vertex_buffer@@_N@Z
+// @address 0x16ec58 ?read_lock@c_rasterizer_vertex_buffer_factory_interface@@SAPBXPAVc_rasterizer_vertex_buffer@@_N@Z
 const void *c_rasterizer_vertex_buffer_factory_interface::read_lock(c_rasterizer_vertex_buffer *buffer, bool read_only)
 {
     const void *result = 0;
@@ -222,9 +222,9 @@ const void *c_rasterizer_vertex_buffer_factory_interface::read_lock(c_rasterizer
 
 extern "C" {
 // XDK `XMLoadDHenN3` (`_VMX128_INTRINSICS_`) statics, spelled with the header's own integer initializers (`xmconvert.inl`).
-// @address 0xf50 k_dhenn3_unpack_scale
+// @address 0xf40 k_dhenn3_unpack_scale
 const unsigned int k_dhenn3_unpack_scale[4] = { 0x3B004020, 0x3A802008, 0x3A802008, 0 };
-// @address 0xf60 k_dhenn3_unpack_shift
+// @address 0xf50 k_dhenn3_unpack_shift
 const unsigned int k_dhenn3_unpack_shift[4] =
     { ((32 - 10) << 16) | (32 - 10), ((32 - 11) << 16) | (32 - 21), ((32 - 11) << 16) | (32 - 32), 0 };
 }
@@ -276,7 +276,7 @@ static __forceinline void geometry_sampling_uncompress_rigid_texcoord2d(const s_
     out->y = compression->v.lower + delta.y * point->y;
 }
 }
-// @address 0x15eda8 ?extract_rigid_vertex_data@@YAXPBUrasterizer_vertex_rigid@@PBUs_compression_info@@JJPAUs_uncompressed_triangle@@@Z
+// @address 0x16ee18 ?extract_rigid_vertex_data@@YAXPBUrasterizer_vertex_rigid@@PBUs_compression_info@@JJPAUs_uncompressed_triangle@@@Z
 inline void extract_rigid_vertex_data(const rasterizer_vertex_rigid *vertices, const s_compression_info *compression, long vertex_index,
     long triangle_vertex_index, s_uncompressed_triangle *triangle)
 {
@@ -305,7 +305,7 @@ inline void extract_rigid_vertex_data(const rasterizer_vertex_rigid *vertices, c
     __dcbf(sizeof(rasterizer_vertex_rigid), vertex);
 }
 
-// @address 0x15ed20 ?get_instance_triangle@@YAXPBXPBUs_compression_info@@JPBGJPAUs_uncompressed_triangle@@@Z
+// @address 0x16ed90 ?get_instance_triangle@@YAXPBXPBUs_compression_info@@JPBGJPAUs_uncompressed_triangle@@@Z
 void get_instance_triangle(const void *vertices, const s_compression_info *compression, long index, const unsigned short *indices, long,
     s_uncompressed_triangle *triangle)
 {
@@ -320,7 +320,7 @@ void get_instance_triangle(const void *vertices, const s_compression_info *compr
     __dcbf(0, &indices[index]);
 }
 
-// @address 0x161f78 ?find_dominant_light_direction@@YAXPBM00PATreal_vector3d@@@Z
+// @address 0x171fe8 ?find_dominant_light_direction@@YAXPBM00PATreal_vector3d@@@Z
 void find_dominant_light_direction(const float *key_light, const float *fill_light, const float *ambient_light, real_vector3d *direction)
 {
     direction->i = -(0.212656f * key_light[3] + 0.715158f * fill_light[3] + 0.0721856f * ambient_light[3]);
@@ -330,7 +330,7 @@ void find_dominant_light_direction(const float *key_light, const float *fill_lig
 }
 
 
-// @address 0x161ff0
+// @address 0x172060
 void reconstruct_quadratic_lightprobe_from_linear_and_intensity(
     float *key_light, float *fill_light, float *ambient_light, const real_rgb_color *color, real_vector3d *direction, float *intensity)
 {
@@ -373,7 +373,7 @@ void reconstruct_quadratic_lightprobe_from_linear_and_intensity(
         *intensity = 10.0f;
 }
 
-// @address 0x1761e8 ?calculate_dominant_light_from_lightprobe@@YAXPBM00PATreal_vector3d@@PATreal_rgb_color@@PAM@Z
+// @address 0x186260 ?calculate_dominant_light_from_lightprobe@@YAXPBM00PATreal_vector3d@@PATreal_rgb_color@@PAM@Z
 void calculate_dominant_light_from_lightprobe(const float *key_light, const float *fill_light, const float *ambient_light,
     real_vector3d *direction, real_rgb_color *color, float *intensity)
 {
@@ -423,7 +423,7 @@ void calculate_dominant_light_from_lightprobe(const float *key_light, const floa
 
 typedef char geometry_sampling_volume_samples_offset[(offsetof(render_model_definition, volume_samples) == 0x1b4) ? 1 : -1];
 
-// @address 0x2b7b28 ?object_has_lighting_samples@@YA_NJ@Z
+// @address 0x2cd468 ?object_has_lighting_samples@@YA_NJ@Z
 inline bool object_has_lighting_samples(long object_index)
 {
     bool result = false;
@@ -443,7 +443,7 @@ inline bool object_has_lighting_samples(long object_index)
     return result;
 }
 
-// @address 0x2b7ba8 ?extract_world_vertex_data@@YAXPBUrasterizer_vertex_world@@JJPAUs_uncompressed_triangle@@@Z
+// @address 0x2cd4e8 ?extract_world_vertex_data@@YAXPBUrasterizer_vertex_world@@JJPAUs_uncompressed_triangle@@@Z
 inline void extract_world_vertex_data(const rasterizer_vertex_world *vertices, long vertex_index, long triangle_vertex_index, s_uncompressed_triangle *triangle)
 {
     const rasterizer_vertex_world *vertex = &vertices[vertex_index];
@@ -456,7 +456,7 @@ inline void extract_world_vertex_data(const rasterizer_vertex_world *vertices, l
     __dcbf(32, vertex);
 }
 
-// @address 0x15f930 ?get_structure_triangle@@YAXPBXJPBGJPAUs_uncompressed_triangle@@@Z
+// @address 0x16f9a0 ?get_structure_triangle@@YAXPBXJPBGJPAUs_uncompressed_triangle@@@Z
 void get_structure_triangle(const void *vertices, long index, const unsigned short *indices, long, s_uncompressed_triangle *triangle)
 {
     const unsigned short *vertex1 = &indices[index];
@@ -473,7 +473,7 @@ void get_structure_triangle(const void *vertices, long index, const unsigned sho
 
 
 
-// @address 0x2b7c90 ?geometry_sampling_point_in_triangle3d@@YAMPBTreal_point3d@@000PAM1@Z
+// @address 0x2cd5d0 ?geometry_sampling_point_in_triangle3d@@YAMPBTreal_point3d@@000PAM1@Z
 float geometry_sampling_point_in_triangle3d(
     const real_point3d *point, const real_point3d *vertex0, const real_point3d *vertex1, const real_point3d *vertex2, float *u, float *v)
 {
@@ -535,7 +535,7 @@ static __forceinline s_geometry_sampling_probe *geometry_sampling_copy_vector3d(
     result->direction = *source;
     return result;
 }
-// @address 0x15efc8 geometry_sampling_get_lightmap_probe
+// @address 0x16f038 geometry_sampling_get_lightmap_probe
 extern "C" long geometry_sampling_get_lightmap_probe(const real_point3d *point, long probe_index, s_geometry_sampling_probe *result)
 {
     long status = 1;
@@ -584,7 +584,7 @@ static __forceinline float geometry_sampling_integer_power(float base, unsigned 
     }
     return result;
 }
-// @address 0x15f6e8 geometry_sampling_decode_packed_vector
+// @address 0x16f758 geometry_sampling_decode_packed_vector
 extern "C" real_vector3d *geometry_sampling_decode_packed_vector(unsigned long packed, real_vector3d *result, long)
 {
     float range = geometry_sampling_integer_power(2.0f, 2);
@@ -624,7 +624,7 @@ static inline real_argb_color geometry_sampling_decode_lightprobe(
     return result;
 }
 
-// @address 0x2b7ec0 geometry_sampling_sample_lightprobe_bitmaps
+// @address 0x2cd800 geometry_sampling_sample_lightprobe_bitmaps
 extern "C" void geometry_sampling_sample_lightprobe_bitmaps(long bsp_index, const s_scenario_lightmap_bsp_data *bsp,
     const s_geometry_sampling_lightprobe_entity *entity, const real_point2d *point, float *red, float *green, float *blue,
     real_vector3d *direction, real_rgb_color *color, float *intensity)
@@ -679,7 +679,7 @@ extern "C" void geometry_sampling_sample_lightprobe_bitmaps(long bsp_index, cons
             real_argb_color second = geometry_sampling_bitmap_pixel(dominant_intensity_index, bitmap_index, point, 1);
             decoded = geometry_sampling_decode_lightprobe(&first, &second, &bsp->coefficients_map_scale[4].packed_coefficient_scale[0],
                 &bsp->coefficients_map_scale[4].packed_coefficient_scale[1]);
-            // match: 0x2b7ec0: reading color here keeps the packed branch's load at 0x2b81ec and the other branch's load at 0x2b8264.
+            // match: 0x2cd800: reading color here keeps the packed branch's load at 0x2b81ec and the other branch's load at 0x2b8264.
             real_rgb_color *const volatile &color_argument = color;
             dominant_color = color_argument;
             dominant_color->red = decoded.red;
@@ -717,7 +717,7 @@ static __forceinline bool geometry_sampling_query_real_constant(
 }
 static __forceinline float geometry_sampling_uncompress_lightmap_word(unsigned short value)
 {
-    // match: 0x15f128: emits rldicl zero-extension instead of clrlwi; without it the texcoord offset loads (140h/148h) and fr30/fr31 swap in the caller.
+    // match: 0x16f198: emits rldicl zero-extension instead of clrlwi; without it the texcoord offset loads (140h/148h) and fr30/fr31 swap in the caller.
     return (float)_rotl(value, 0) / 65535.0f;
 }
 static __forceinline float shade_scalar(float a, float b, float c, float u, float v)
@@ -742,7 +742,7 @@ static __forceinline void real_rgb_lightprobe_from_half(const s_lightmap_half_rg
     for (long i = 0; i < 27; i++)
         result->coefficients[i] = half_to_real(source->coefficients[i]);
 }
-// @address 0x15f128 geometry_sampling_compute_triangle_sample
+// @address 0x16f198 geometry_sampling_compute_triangle_sample
 extern "C" void geometry_sampling_compute_triangle_sample(const real_point3d *point, const s_uncompressed_triangle *triangle, float u, float v,
     long triangle_index,
     const void *lightmap_texcoords, const void *vertex_lightprobes, long, unsigned long vertex_lightprobe_stride, long lightprobe_index,
@@ -762,7 +762,7 @@ extern "C" void geometry_sampling_compute_triangle_sample(const real_point3d *po
         result.triangle_lightmap_texcoords[2].y = geometry_sampling_uncompress_lightmap_word(texcoords[triangle->indices[2]].v);
         __lwsync();
         __dcbf(0, lightmap_texcoords);
-        // match: 0x15f128: zero-bit rotate preserves 32-bit GPR value
+        // match: 0x16f198: zero-bit rotate preserves 32-bit GPR value
         const unsigned long &texcoord_size = _rotl(_rotl(_rotl(_rotl(sizeof(s_geometry_sampling_lightmap_texcoord), 0), 0), 0), 0);
         __dcbf(texcoord_size, lightmap_texcoords);
         result.lightmap_texcoord.x = shade_scalar(result.triangle_lightmap_texcoords[0].x, result.triangle_lightmap_texcoords[1].x,
@@ -820,7 +820,7 @@ extern "C" void geometry_sampling_compute_triangle_sample(const real_point3d *po
     result.v = v;
 }
 
-// @address 0x2b8310 ?sample_diffuse_textures@@YAXPBUs_geometry_test_result@@PATreal_vector3d@@@Z
+// @address 0x2cdc50 ?sample_diffuse_textures@@YAXPBUs_geometry_test_result@@PATreal_vector3d@@@Z
 void sample_diffuse_textures(const s_geometry_test_result *geometry, real_vector3d *diffuse)
 {
     const structure_bsp *bsp = (const structure_bsp *)geometry_sampling_bsp_get(geometry->bsp_index);
@@ -916,9 +916,9 @@ static const float geometry_sampling_model_zero = 0.0f;
 static const float geometry_sampling_model_one = 1.0f;
 
 
-// @address 0x2b8ba8 geometry_sampling_sample_model_probes
+// @address 0x2ce4e8 geometry_sampling_sample_model_probes
 extern "C" bool geometry_sampling_sample_model_probes(
-    // match: 0x2b8ba8: pointer __restrict qualifier prevents alias reload
+    // match: 0x2ce4e8: pointer __restrict qualifier prevents alias reload
     const render_model_definition *model, const real_point3d *point, const void *, s_geometry_sampling_model_result *__restrict result)
 {
     bool sampled = false;
@@ -932,7 +932,7 @@ extern "C" bool geometry_sampling_sample_model_probes(
             float total = geometry_sampling_model_zero;
             for (long i = 0; i < model->volume_samples.count; ++i)
             {
-                // match: 0x2b8ba8: value range assumption guides branch lowering
+                // match: 0x2ce4e8: value range assumption guides branch lowering
                 __assume(i >= 0);
                 const s_geometry_sampling_model_probe *probe =
                     TAG_BLOCK_GET_ELEMENT(&model->volume_samples, i, const s_geometry_sampling_model_probe);
@@ -1010,7 +1010,7 @@ static __forceinline bool instance_has_lighting_samples(long structure_bsp_index
 }
 }
 
-// @address 0x15dd78 ?geometry_test_vector@c_geometry_sampler@@SA?AW4e_geometry_test_vector_result@@ABTreal_point3d@@ABTreal_vector3d@@_NJ222AAUs_geometry_test_result@@@Z
+// @address 0x16dde8 ?geometry_test_vector@c_geometry_sampler@@SA?AW4e_geometry_test_vector_result@@ABTreal_point3d@@ABTreal_vector3d@@_NJ222AAUs_geometry_test_result@@@Z
 e_geometry_test_vector_result c_geometry_sampler::geometry_test_vector(const real_point3d &point, const real_vector3d &vector, bool test_objects,
     long ignore_object_index, bool ignore_lighting, bool test_back_facing, bool find_material, s_geometry_test_result &result)
 {
@@ -1066,7 +1066,7 @@ e_geometry_test_vector_result c_geometry_sampler::geometry_test_vector(const rea
     return test_result;
 }
 
-// @address 0x15df78?geometry_test_collision_result@c_geometry_sampler@@SA_NJJJJPBTreal_point3d@@_N1AA_NAAUs_geometry_test_result@@@Z
+// @address 0x16dfe8?geometry_test_collision_result@c_geometry_sampler@@SA_NJJJJPBTreal_point3d@@_N1AA_NAAUs_geometry_test_result@@@Z
 bool c_geometry_sampler::geometry_test_collision_result(long structure_bsp_index, long object_index, long instance_index, long surface_index,
     const real_point3d *point, bool ignore_lighting, bool find_material, bool &collision_valid, s_geometry_test_result &result)
 {
@@ -1333,7 +1333,7 @@ bool c_geometry_sampler::geometry_test_collision_result(long structure_bsp_index
 }
 
 extern "C" {
-// @address 0x8c43b8 g_geometry_sampling_use_sky_lighting
+// @address 0x8e6414 g_geometry_sampling_use_sky_lighting
 #if !defined(_XBOX) || defined(__clang__)
 // The sparse .bss pool that holds this flag cannot take a native definition on the
 // Xbox link (wpl: shared BSS range), so this unit owns the one external definition for the port.
@@ -1371,7 +1371,7 @@ s_geometry_sample c_geometry_sampler::m_default_lightprobe_sample =
 };
 
 extern "C" {
-// @address 0x744468 g_geometry_sampling_diffuse_scale
+// @address 0x7644a0 g_geometry_sampling_diffuse_scale
 float g_geometry_sampling_diffuse_scale = 1.5f;
 }
 
@@ -1394,7 +1394,7 @@ static __forceinline const s_visibility_cached_object_render_state *geometry_sam
     return (const s_visibility_cached_object_render_state *)geometry_sampling_cached_render_state_get(index);
 }
 
-// @address 0x15d3a0 geometry_sampling_sample_point_lighting
+// @address 0x16d410 geometry_sampling_sample_point_lighting
 extern "C" e_geometry_sample_result geometry_sampling_sample_point_lighting(const real_point3d &point, const real_vector3d &vector, bool test_objects,
     long ignore_object_index, bool sample_lightprobe, bool sample_diffuse, s_geometry_sample &sample)
 {

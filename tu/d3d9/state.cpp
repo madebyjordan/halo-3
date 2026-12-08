@@ -7,7 +7,7 @@
 #include "rasterizer/xenon/rasterizer_shader_bounds.h"
 
 typedef struct s_d3d9_state_constants { real_vector4d scale; real_vector4d offset; real_vector4d rect; } s_d3d9_state_constants;
-// @address 0x16feb8 d3d9_set_vertex_shader_bounds
+// @address 0x17ff30 d3d9_set_vertex_shader_bounds
 extern "C" void d3d9_set_vertex_shader_bounds(const s_compression_info *bounds)
 {
     s_d3d9_state_constants constants;

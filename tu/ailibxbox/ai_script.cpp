@@ -112,7 +112,7 @@
 #include "hs/hs_value_types.h"
 // @flags /TP /O2 /Oc
 
-// @address 0x897e18 global_script_context
+// @tu0-address 0x897e18 global_script_context
 ai_script_context global_script_context;
 
 
@@ -120,7 +120,7 @@ struct teleport_swarm_creature_iterator { long swarm_index; long creature_index;
 
 struct script_swarm_iterator { long swarm_index, index, next_object_index; };
 
-// match: 0x54bf90: retain the private short-index test boundary; canonical flags change an add operand tie.
+// match: 0x565df0: retain the private short-index test boundary; canonical flags change an add operand tie.
 static __forceinline bool game_cluster_bit_vector_test(const s_game_cluster_bit_vectors *pvs, long bsp_index, short cluster_index)
 {
     return (pvs->bit_vectors[bsp_index].get_bits_direct()[cluster_index >> 5] & (1UL << (cluster_index & 31))) != 0;
@@ -283,7 +283,7 @@ long ai_index_get_actor(long ai_index)
     return actor_index;
 }
 
-// @address 0xd4f60 ?ai_index_actor_iterator_new@@YAXJPAUai_index_actor_iterator@@@Z
+// @address 0xe4db0 ?ai_index_actor_iterator_new@@YAXJPAUai_index_actor_iterator@@@Z
 void ai_index_actor_iterator_new(long ai_index, ai_index_actor_iterator *iterator)
 {
     bool found = false;
@@ -347,7 +347,7 @@ actor_datum *ai_index_actor_iterator_next(ai_index_actor_iterator *iterator)
     return result;
 }
 
-// @address 0x2c8058 ?ai_scripting_flock_delete@@YAXFJ_N@Z
+// @address 0x2dda30 ?ai_scripting_flock_delete@@YAXFJ_N@Z
 void ai_scripting_flock_delete(short type, long object_index, bool parameter)
 {
     const hs_function_definition *definition = hs_function_table[type];
@@ -385,7 +385,7 @@ __forceinline short ai_script_play_line_on_object_for_team(long object, long lin
     return result;
 }
 
-// @address 0x2c8340 ?ai_play_line_on_object_for_team@@YAXFJ_N@Z
+// @address 0x2ddd18 ?ai_play_line_on_object_for_team@@YAXFJ_N@Z
 void ai_play_line_on_object_for_team(short function_index, long thread_index, bool initialize)
 {
     union { float real; long integer; } result;
@@ -398,7 +398,7 @@ void ai_play_line_on_object_for_team(short function_index, long thread_index, bo
     }
 }
 
-// @address 0x505c88 ?object_index_from_ai@@YAJJW4e_hs_type@@@Z
+// @address 0x51fac8 ?object_index_from_ai@@YAJJW4e_hs_type@@@Z
 long object_index_from_ai(long ai_index, e_hs_type type) {
     long result = NONE;
     ai_index_actor_iterator iterator;
@@ -420,7 +420,7 @@ long object_index_from_ai(long ai_index, e_hs_type type) {
     return result;
 }
 
-// @address 0x505dd8 ai_index_test_squad
+// @address 0x51fc18 ai_index_test_squad
 extern "C" bool ai_index_test_squad(long a, long b)
 {
     bool result = false;
@@ -480,7 +480,7 @@ long ai_index_get_vehicle(long ai_index)
     return result;
 }
 
-// @address 0x505fd0 ai_vehicle_has_player
+// @address 0x51fe10 ai_vehicle_has_player
 extern "C" bool ai_vehicle_has_player(long vehicle_index)
 {
     long root_index = script_root_object(vehicle_index);
@@ -526,7 +526,7 @@ static __forceinline bool ai_script_object_mark(long object_index)
     return previous_mark != mark;
 }
 
-// @address 0x506100 ai_vehicle_count
+// @address 0x51ff40 ai_vehicle_count
 extern "C" short ai_vehicle_count(long ai_index)
 {
     short count = 0;
@@ -544,7 +544,7 @@ extern "C" short ai_vehicle_count(long ai_index)
     return count;
 }
 
-// @address 0x5061d8 ?ai_index_squad_iterator_new@@YAXJPAUai_index_squad_iterator@@@Z
+// @address 0x520018 ?ai_index_squad_iterator_new@@YAXJPAUai_index_squad_iterator@@@Z
 void ai_index_squad_iterator_new(long ai_index, struct ai_index_squad_iterator * iterator)
 {
     iterator->objective_index = -1;
@@ -643,7 +643,7 @@ squad_datum *ai_index_squad_iterator_next(ai_index_squad_iterator *iterator)
     return current_squad;
 }
 
-// @address 0x506518 ?ai_handle_script_verification@@YA_N_N@Z
+// @address 0x520358 ?ai_handle_script_verification@@YA_N_N@Z
 bool ai_handle_script_verification(bool enable) {
     ::scenario *scenario = (::scenario *)global_scenario_get();
     bool result = true;
@@ -660,7 +660,7 @@ bool ai_handle_script_verification(bool enable) {
     return result;
 }
 
-// @address 0x5065e0 ?object_list_from_ai_reference@@YAJJ@Z
+// @address 0x520420 ?object_list_from_ai_reference@@YAJJ@Z
 long object_list_from_ai_reference(long reference) {
     long result = NONE;
     if (reference != NONE) {
@@ -683,7 +683,7 @@ long object_list_from_ai_reference(long reference) {
     return result;
 }
 
-// @address 0x5066f0 ?ai_scripting_attach_unit@@YAXJJ@Z
+// @address 0x520530 ?ai_scripting_attach_unit@@YAXJJ@Z
 void ai_scripting_attach_unit(long unit_index, long ai_index)
 {
     scenario *scenario_definition = global_scenario_get();
@@ -714,8 +714,8 @@ void ai_scripting_attach_unit(long unit_index, long ai_index)
     }
 }
 
-// @address 0x506978 ?ai_scripting_cannot_die@@YAXJ_N@Z
-// match: 0x506978: boolean helper preserves the shift-to-bit test before the flag setter reload.
+// @address 0x5207b8 ?ai_scripting_cannot_die@@YAXJ_N@Z
+// match: 0x5207b8: boolean helper preserves the shift-to-bit test before the flag setter reload.
 static __forceinline bool ai_script_damage_flag_test(const object_datum *object, long bit)
 {
     return ((object->damage_flags >> bit) & 1) != 0;
@@ -744,7 +744,7 @@ void ai_scripting_cannot_die(long ai_index, bool cannot_die) {
     }
 }
 
-// @address 0x506ae8 ?ai_scripting_vitality_pinned@@YA_NJ@Z
+// @address 0x520928 ?ai_scripting_vitality_pinned@@YA_NJ@Z
 bool ai_scripting_vitality_pinned(long ai_index) {
     bool result = true;
     ai_index_actor_iterator iterator;
@@ -766,7 +766,7 @@ bool ai_scripting_vitality_pinned(long ai_index) {
     return result;
 }
 
-// @address 0x506bf8 ?ai_scripting_get_object@@YAJJ@Z
+// @address 0x520a38 ?ai_scripting_get_object@@YAJJ@Z
 long ai_scripting_get_object(long ai_index) {
     long result = NONE;
     if (ai_index != NONE) {
@@ -778,7 +778,7 @@ long ai_scripting_get_object(long ai_index) {
     return result;
 }
 
-// @address 0x506c60 ?ai_scripting_get_turret_ai@@YAJJF@Z
+// @address 0x520aa0 ?ai_scripting_get_turret_ai@@YAJJF@Z
 long ai_scripting_get_turret_ai(long ai_index, short turret_index) {
     long result = 0;
     if (ai_index != NONE) {
@@ -827,7 +827,7 @@ static __forceinline float dot_product3d_inline(const real_vector3d *a, const re
     return (a->i * b->i + a->j * b->j) + a->k * b->k;
 }
 
-// @address 0x507178 ?ai_scripting_nearest_point@@YAJJJ@Z
+// @address 0x520fb8 ?ai_scripting_nearest_point@@YAJJJ@Z
 long ai_scripting_nearest_point(long object_index, long point_reference)
 {
     long result = NONE;
@@ -863,7 +863,7 @@ long ai_scripting_nearest_point(long object_index, long point_reference)
     return result;
 }
 
-// @address 0x506d90 ?ai_scripting_random_point@@YAJJMMM@Z
+// @address 0x520bd0 ?ai_scripting_random_point@@YAJJMMM@Z
 long ai_scripting_random_point(long point_reference, float minimum_distance, float maximum_distance, float angle)
 {
     scenario *scenario = global_scenario;
@@ -927,10 +927,10 @@ long ai_scripting_random_point(long point_reference, float minimum_distance, flo
                         if (facing) {
                             real_vector3d direction;
                             ai_vector_from_points3d(&origin, &point->position, &direction);
-// match: 0x506d90: the inner point loop calls normalize3d at 0x507014. Inlining adds a square root and division.
+// match: 0x520bd0: the inner point loop calls normalize3d at 0x507014. Inlining adds a square root and division.
 #pragma inline_depth(0)
                             if (normalize3d(&direction) > 0.0f) {
-// match: 0x508660: restoring the default depth keeps ai_assign_actors_to_seats from shrinking by 64 bytes.
+// match: 0x5224a0: restoring the default depth keeps ai_assign_actors_to_seats from shrinking by 64 bytes.
 #pragma inline_depth()
                                 float dot = dot_product3d_inline(&direction, &forward);
                                 if (dot >= cosine_half_angle) {
@@ -989,7 +989,7 @@ static __forceinline vehicle_datum *ai_script_erase_object_try_get(long index)
     return result;
 }
 
-// @address 0x507260 ?ai_scripting_erase@@YAXJ@Z
+// @address 0x5210a0 ?ai_scripting_erase@@YAXJ@Z
 void ai_scripting_erase(long ai_index)
 {
     if (ai_index != -1) {
@@ -1020,9 +1020,9 @@ void ai_scripting_erase(long ai_index)
     }
 }
 
-// @rdata 0x82022850
+// @rdata 0x820228ac
 static const float k_ai_script_swarm_minimum_delay = 10.0f;
-// @address 0x5073d0 ai_scripting_set_objective
+// @address 0x521210 ai_scripting_set_objective
 extern "C" void ai_scripting_set_objective(int ai_index, int objective_index)
 {
     float rounding = 0.5f;
@@ -1091,7 +1091,7 @@ extern "C" void ai_scripting_set_objective(int ai_index, int objective_index)
     }
 }
 
-// @address 0x507798 ?ai_scripting_set_deaf@@YAXJ_N@Z
+// @address 0x5215d8 ?ai_scripting_set_deaf@@YAXJ_N@Z
 void ai_scripting_set_deaf(long ai_index, bool deaf) {
     if (ai_index != NONE) {
         unsigned long type = (unsigned long)ai_index >> 29;
@@ -1109,7 +1109,7 @@ void ai_scripting_set_deaf(long ai_index, bool deaf) {
     }
 }
 
-// @address 0x507890 ?ai_scripting_set_blind@@YAXJ_N@Z
+// @address 0x5216d0 ?ai_scripting_set_blind@@YAXJ_N@Z
 void ai_scripting_set_blind(long ai_index, bool blind) {
     if (ai_index != NONE) {
         unsigned long type = (unsigned long)ai_index >> 29;
@@ -1132,7 +1132,7 @@ static __forceinline long ai_script_see_game_seconds_to_ticks_round(float second
     return (long)(seconds * (float)game_time_globals->ticks_per_second + rounding);
 }
 
-// @address 0x507988 ?ai_magically_see@@YAXJJ@Z
+// @address 0x5217c8 ?ai_magically_see@@YAXJJ@Z
 void ai_magically_see(long ai_index, long other_ai_index)
 {
     c_static_flags_no_init<20> clumps_seen;
@@ -1159,7 +1159,7 @@ void ai_magically_see(long ai_index, long other_ai_index)
                             long ticks = prop->ineffability_ticks;
                             prop->ineffability_ticks = (short)maximum(
 #if defined(_XBOX) && !defined(__clang__)
-                                // match: 0x507988: the float loads through the constant-pool base register the function already holds
+                                // match: 0x5217c8: the float loads through the constant-pool base register the function already holds
                                 ticks, ai_script_see_game_seconds_to_ticks_round(k_real_constant_pool_half[1321], rounding));
 #else
                                 ticks, ai_script_see_game_seconds_to_ticks_round(5.0f, rounding));
@@ -1172,7 +1172,7 @@ void ai_magically_see(long ai_index, long other_ai_index)
     }
 }
 
-// @address 0x507b18 ?ai_magically_see_object@@YAXJJ@Z
+// @address 0x521958 ?ai_magically_see_object@@YAXJJ@Z
 void ai_magically_see_object(long ai_index, long object_index)
 {
     if ((ai_index & 0xe0000000) >> 29 == 1) {
@@ -1201,7 +1201,7 @@ void ai_magically_see_object(long ai_index, long object_index)
     }
 }
 
-// @address 0x507cb8 ?ai_scripting_count_internal@@YAJJFPAJPAM@Z
+// @address 0x521af8 ?ai_scripting_count_internal@@YAJJFPAJPAM@Z
 long ai_scripting_count_internal(long ai_index, short count_type, long *out_alive_count, float *out_health)
 {
     long count = 0;
@@ -1246,7 +1246,7 @@ long ai_scripting_count_internal(long ai_index, short count_type, long *out_aliv
                 break;
             }
             default:
-                // match: 0x507cb8: unreachable hint omits dead branch check
+                // match: 0x521af8: unreachable hint omits dead branch check
                 __assume(0);
             }
             alive_count = (long)((float)alive_count + squad->original_count);
@@ -1265,7 +1265,7 @@ long ai_scripting_count_internal(long ai_index, short count_type, long *out_aliv
     return count;
 }
 
-// @address 0x507ec0 ai_task_get_count
+// @address 0x521d00 ai_task_get_count
 
 extern "C" int ai_task_get_count(long reference)
 {
@@ -1288,7 +1288,7 @@ extern "C" int ai_task_get_count(long reference)
     return result;
 }
 
-// @address 0x507f98 ?ai_fighting_count@@YAFJ@Z
+// @address 0x521dd8 ?ai_fighting_count@@YAFJ@Z
 short ai_fighting_count(long ai_index)
 {
     unsigned short count = 0;
@@ -1320,7 +1320,7 @@ short ai_fighting_count(long ai_index)
     return count;
 }
 
-// @address 0x5080b8 ai_scripting_migrate_infantry
+// @address 0x521ef8 ai_scripting_migrate_infantry
 extern "C" void ai_scripting_migrate_infantry(long ai_index, long squad_index)
 {
     short count = 0;
@@ -1364,7 +1364,7 @@ extern "C" void ai_scripting_migrate_infantry(long ai_index, long squad_index)
     }
 }
 
-// @address 0x508220 ?ai_scripting_migrate_internal@@YAXJJ_N0@Z
+// @address 0x522060 ?ai_scripting_migrate_internal@@YAXJJ_N0@Z
 void ai_scripting_migrate_internal(long ai_index, long squad_index, bool, bool)
 {
     short count = 0;
@@ -1418,7 +1418,7 @@ void ai_scripting_migrate_internal(long ai_index, long squad_index, bool, bool)
     squads_update_dirty_status();
 }
 
-// @address 0x5083b8 ?ai_scripting_allegiance@@YAXFF@Z
+// @address 0x5221f8 ?ai_scripting_allegiance@@YAXFF@Z
 static __forceinline short tls_game_difficulty_level_get()
 {
     return tls_game_globals()->options.game_mode == 1 ? tls_game_globals()->options.campaign_difficulty : 1;
@@ -1454,7 +1454,7 @@ void ai_scripting_allegiance(short team1, short team2)
 
 static const long k_max_squad_seats = 320;
 
-// @address 0x508510 ?ai_enter_squad_vehicles@@YAFJ@Z
+// @address 0x522350 ?ai_enter_squad_vehicles@@YAFJ@Z
 short ai_enter_squad_vehicles(long ai_index)
 {
     short actor_count = 0;
@@ -1530,7 +1530,7 @@ static __forceinline float ai_script_points_distance3d(const real_point3d *a, co
     return sqrtf(ai_script_points_distance_squared3d(a, b));
 }
 
-// @address 0x508660 ?ai_assign_actors_to_seats@@YAFPBJFPBUunit_seat_source@@F_N@Z
+// @address 0x5224a0 ?ai_assign_actors_to_seats@@YAFPBJFPBUunit_seat_source@@F_N@Z
 short ai_assign_actors_to_seats(const long *actor_indices, short num_actors, const unit_seat_source *seats, short num_seats, bool force)
 {
     short scary_actor_count = 0;
@@ -1749,7 +1749,7 @@ short ai_assign_actors_to_seats(const long *actor_indices, short num_actors, con
     return assigned_count;
 }
 
-// @address 0x5090e0 ?ai_vehicle_enter_internal@@YAXJJJ_N@Z
+// @address 0x522f20 ?ai_vehicle_enter_internal@@YAXJJJ_N@Z
 void ai_vehicle_enter_internal(long ai_index, long vehicle_index, long seat_set, bool force)
 {
     if (ai_index != -1 && object_try_and_get_and_verify_type(vehicle_index, 2) != 0) {
@@ -1772,7 +1772,7 @@ void ai_vehicle_enter_internal(long ai_index, long vehicle_index, long seat_set,
     }
 }
 
-// @address 0x5091d0 ?ai_scripting_exit_vehicle@@YAXJJ@Z
+// @address 0x523010 ?ai_scripting_exit_vehicle@@YAXJJ@Z
 void ai_scripting_exit_vehicle(long ai_index, long seat)
 {
     ai_index_actor_iterator iterator;
@@ -1806,7 +1806,7 @@ static __forceinline unit_datum *ai_script_object_try_get_unit_or_vehicle(long o
     return 0;
 }
 
-// @address 0x509680 ai_scripting_prefer_target
+// @address 0x5234c0 ai_scripting_prefer_target
 extern "C" void ai_scripting_prefer_target(long object_list_index, bool enable)
 {
     long iterator;
@@ -1825,7 +1825,7 @@ extern "C" void ai_scripting_prefer_target(long object_list_index, bool enable)
     }
 }
 
-// @address 0x5097f0 ai_scripting_set_actor_value
+// @address 0x523630 ai_scripting_set_actor_value
 extern "C" void ai_scripting_set_actor_value(long ai_index, short value, unsigned char flag)
 {
     if (ai_index != NONE) {
@@ -1899,7 +1899,7 @@ static __forceinline real_point3d *teleport_point_from_line3d(const real_point3d
     return result;
 }
 
-// @address 0x509c90 ai_scripting_teleport
+// @address 0x523ad0 ai_scripting_teleport
 extern "C" void ai_scripting_teleport(long ai_index, long point_ref)
 {
     real_point3d position;
@@ -1962,7 +1962,7 @@ extern "C" void ai_scripting_teleport(long ai_index, long point_ref)
     }
 }
 
-// @address 0x509fe8 ?ai_scripting_renew@@YAXJ@Z
+// @address 0x523e28 ?ai_scripting_renew@@YAXJ@Z
 void ai_scripting_renew(long ai_index) {
     ai_index_actor_iterator iterator;
     ai_index_actor_iterator_new(ai_index, &iterator);
@@ -1984,7 +1984,7 @@ void ai_scripting_renew(long ai_index) {
     }
 }
 
-// @address 0x50a1e8 ai_scripting_force_active
+// @address 0x524028 ai_scripting_force_active
 extern "C" void ai_scripting_force_active(long ai_index, bool force_active)
 {
     if (ai_globals->enabled && ai_index != NONE) {
@@ -2027,7 +2027,7 @@ extern "C" void ai_scripting_force_active(long ai_index, bool force_active)
     }
 }
 
-// @address 0x50a460 ?ai_vehicle_reserve_seat@@YA_NJJ_N@Z
+// @address 0x5242a0 ?ai_vehicle_reserve_seat@@YA_NJJ_N@Z
 bool ai_vehicle_reserve_seat(long index,long seats,bool reserve) {
  bool result=false;
  if(index!=-1) {
@@ -2046,7 +2046,7 @@ bool ai_vehicle_reserve_seat(long index,long seats,bool reserve) {
  return result;
 }
 
-// @address 0x50a540 ai_vehicle_reserve
+// @address 0x524380 ai_vehicle_reserve
 extern "C" bool ai_vehicle_reserve(long unit_index, bool reserve)
 {
  bool result=false;
@@ -2091,7 +2091,7 @@ static __forceinline prop_ref_datum *ai_play_line_prop_iterator_next(actor_prop_
     return result;
 }
 
-// @address 0x50a858 ?ai_play_line_at_player@@YAFJJ@Z
+// @address 0x524698 ?ai_play_line_at_player@@YAFJJ@Z
 short ai_play_line_at_player(long p0, long p1)
 {
     float playing_time = 0.0f;
@@ -2146,11 +2146,11 @@ short ai_play_line_at_player(long p0, long p1)
     return (short)(int)(playing_time * 3e+01f + rounding);
 }
 
-// @address 0x50aa60 ai_play_line_on_object
+// @address 0x5248a0 ai_play_line_on_object
 extern "C" short ai_play_line_on_object(long object_index, long dialogue_id)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x50aa60: the float loads through the constant-pool base register the function already holds
+    // match: 0x5248a0: the float loads through the constant-pool base register the function already holds
     float playing_time = k_real_constant_pool_half[-553];
 #else
     float playing_time = 0.0f;
@@ -2167,7 +2167,7 @@ extern "C" short ai_play_line_on_object(long object_index, long dialogue_id)
                 scripted_sound_new_internal(sound_index,
                     object_index,
 #if defined(_XBOX) && !defined(__clang__)
-                        // match: 0x50aa60: the float loads through the constant-pool base register the function already holds
+                        // match: 0x5248a0: the float loads through the constant-pool base register the function already holds
                         k_real_constant_pool_half[-753],
 #else
                         1.0f,
@@ -2183,7 +2183,7 @@ extern "C" short ai_play_line_on_object(long object_index, long dialogue_id)
     return (short)(int)(playing_time * 3e+01f + k_real_constant_pool_half[0]);
 }
 
-// @address 0x50ac38 ai_script_duration_compare
+// @address 0x524a78 ai_script_duration_compare
 extern "C" bool ai_script_duration_compare(s_duration_sort_entry p0, s_duration_sort_entry p1, const void *context)
 {
     bool result = false;
@@ -2191,7 +2191,7 @@ extern "C" bool ai_script_duration_compare(s_duration_sort_entry p0, s_duration_
     return result;
 }
 
-// @address 0x50aef8 ?cs_command_script_running@@YA_NJJ@Z
+// @address 0x524d38 ?cs_command_script_running@@YA_NJJ@Z
 bool cs_command_script_running(long ai_index, long script_index) {
     bool result = false;
     if (script_index != NONE) {
@@ -2210,7 +2210,7 @@ bool cs_command_script_running(long ai_index, long script_index) {
     return result;
 }
 
-// @address 0x50afa8 ?ai_scripting_place_internal@@YAXJ_N@Z
+// @address 0x524de8 ?ai_scripting_place_internal@@YAXJ_N@Z
 void ai_scripting_place_internal(long ai_index, bool force)
 {
     if (ai_index != -1) {
@@ -2240,7 +2240,7 @@ void ai_scripting_place_internal(long ai_index, bool force)
     }
 }
 
-// @address 0x50b100 ?ai_scripting_place2_internal@@YAXJF_N@Z
+// @address 0x524f40 ?ai_scripting_place2_internal@@YAXJF_N@Z
 void ai_scripting_place2_internal(long ai_index, short count, bool force)
 {
     if (ai_index != -1) {
@@ -2263,7 +2263,7 @@ static __forceinline void squad_actor_iterator_try_new(squad_actor_iterator *ite
     }
 }
 
-// @address 0x50a360 ?ai_scripting_set_team@@YAXJF@Z
+// @address 0x5241a0 ?ai_scripting_set_team@@YAXJF@Z
 void ai_scripting_set_team(long ai_index, short team)
 {
     if ((unsigned int)(ai_index & 0xE0000000) > 0x40000000) return;
@@ -2298,7 +2298,7 @@ static __forceinline void ai_script_set_actor_braindead(actor_datum *actor, long
         actor->behavior_mode = 3;
     }
 }
-// @address 0x5092f0 ?ai_scripting_braindead_by_unit@@YAXJ_N@Z
+// @address 0x523130 ?ai_scripting_braindead_by_unit@@YAXJ_N@Z
 void ai_scripting_braindead_by_unit(long object_list_index, bool braindead)
 {
     long iterator;
@@ -2328,7 +2328,7 @@ void ai_scripting_braindead_by_unit(long object_list_index, bool braindead)
     }
 }
 
-// @address 0x50b180 ?ai_scripting_kill_internal@@YAXJ_N0@Z
+// @address 0x524fc0 ?ai_scripting_kill_internal@@YAXJ_N0@Z
 void ai_scripting_kill_internal(long ai_index, bool silent, bool multiplayer_cinematic)
 {
     if (ai_index != NONE) {
@@ -2398,7 +2398,7 @@ static __forceinline bool ai_script_squad_test_actor_activation(long squad_index
     return result;
 }
 
-// @address 0x54bf90 ai_update_activation
+// @address 0x565df0 ai_update_activation
 extern "C" void ai_update_activation()
 {
     long ticks = game_seconds_to_ticks_round(1.0f);

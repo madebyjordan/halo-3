@@ -1,15 +1,15 @@
 // blamlibxbox/async_xoverlapped_memory.obj: from the records 0x2859d0 0x2859e0 0x2859e8 0x285aa0 0x285b20 0x285bb8 0x285bf0 0x285c58 0x2f77d8
 // @flags /TP /O2
-// @address 0x285aa0 ?overlapped_free@@YAXPBX@Z
-// @address 0x2f77d8 async_xoverlapped_compute_cache_sizes
+// @address 0x296f68 ?overlapped_free@@YAXPBX@Z
+// @address 0x30d650 async_xoverlapped_compute_cache_sizes
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
 #include "multithreading/synchronization.h"
 #include "multithreading/synchronization_types.h"
 #include "memory/memory_pool_types.h"
-// @address 0x70d3a4 RtlLeaveCriticalSection
-// @address 0x8c4274 g_overlapped_memory_pool
+// @address 0x723574 RtlLeaveCriticalSection
+// @address 0x8e62cc g_overlapped_memory_pool
 #include "cseries/async_xoverlapped_memory.h"
 #include "memory/memory_pool.h"
 #include "multithreading/synchronized_value.h"
@@ -31,16 +31,16 @@ struct cache_size_requirements
 
 
 
-// @address 0x793964 ?g_overlapped_allocation@@3Vc_overlapped_allocation@@A
+// @address 0x7b39a4 ?g_overlapped_allocation@@3Vc_overlapped_allocation@@A
 c_overlapped_allocation g_overlapped_allocation;
 
-// @address 0x2859d0 ?allocate@c_overlapped_allocation@@UAAPAXIPBD@Z
+// @address 0x296e98 ?allocate@c_overlapped_allocation@@UAAPAXIPBD@Z
 void *c_overlapped_allocation::allocate(unsigned int size, const char *name)
 {
     return overlapped_malloc_tracked(size, 0, 0);
 }
 
-// @address 0x2859e0 ?deallocate@c_overlapped_allocation@@UAAXPAX@Z
+// @address 0x296ea8 ?deallocate@c_overlapped_allocation@@UAAXPAX@Z
 void c_overlapped_allocation::deallocate(void *allocation)
 {
     overlapped_free(allocation);
@@ -89,16 +89,16 @@ void overlapped_free(const void *block_address)
     return;
 }
 
-// @address 0x40d30 ??_7s_async_xoverlapped_memory@@6B@
+// @address 0x41370 ??_7s_async_xoverlapped_memory@@6B@
 
-// @address 0x285bb8 ?reset@s_async_xoverlapped_memory@@UAAXXZ
+// @address 0x297080 ?reset@s_async_xoverlapped_memory@@UAAXXZ
 void s_async_xoverlapped_memory::reset()
 {
     ::memory_pool_dispose(pool);
     pool = NULL;
 }
 
-// @address 0x285bf0 ?game_state_proc_handler_allocate@s_async_xoverlapped_memory@@UAAPAXJJJPAUc_game_state_proc_listener@@@Z
+// @address 0x2970b8 ?game_state_proc_handler_allocate@s_async_xoverlapped_memory@@UAAPAXJJJPAUc_game_state_proc_listener@@@Z
 void *s_async_xoverlapped_memory::game_state_proc_handler_allocate(
     long index, long allocation_parameter, long allocation_size, c_game_state_proc_listener *listener)
 {
@@ -116,7 +116,7 @@ void *s_async_xoverlapped_memory::game_state_proc_handler_allocate(
     return result;
 }
 
-// @address 0x285c58 ?game_state_proc_handler_release@s_async_xoverlapped_memory@@UAAXJPAX@Z
+// @address 0x297120 ?game_state_proc_handler_release@s_async_xoverlapped_memory@@UAAXJPAX@Z
 void s_async_xoverlapped_memory::game_state_proc_handler_release(long index, void *buffer)
 {
     s_memory_pool *memory_pool = pool;
@@ -154,7 +154,7 @@ extern "C" void async_xoverlapped_compute_cache_sizes(
     requirements->size_d = totals[0];
 }
 
-// @address 0x285b20 ?set_mode@s_async_xoverlapped_memory@@UAAXJPAUs_game_state_buffer_description@@@Z
+// @address 0x296fe8 ?set_mode@s_async_xoverlapped_memory@@UAAXJPAUs_game_state_buffer_description@@@Z
 void s_async_xoverlapped_memory::set_mode(long mode, s_game_state_buffer_description *descriptions)
 {
     cache_size_requirements requirements;

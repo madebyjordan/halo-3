@@ -29,11 +29,11 @@
 #include "objects/object_header.h"
 #include "game/game_simulation_predicates.h"
 #include "math/random_math_range.h"
-// @address 0x352538 ?unit_dialogue_get_speech_duration@@YAFFJPBUs_game_sound_deterministic_permutation@@@Z
-// @address 0x23dff8 ?game_sound_deterministic_get_permutation_playing_time@@YAMJPBUs_game_sound_deterministic_permutation@@@Z
-// @address 0x524338 ?ai_dialogue_queue_vocalization_interrupted@@YAXJJ@Z
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x7e3640 g_sound_cache_file_gestalt
+// @address 0x368410 ?unit_dialogue_get_speech_duration@@YAFFJPBUs_game_sound_deterministic_permutation@@@Z
+// @address 0x24eba8 ?game_sound_deterministic_get_permutation_playing_time@@YAMJPBUs_game_sound_deterministic_permutation@@@Z
+// @address 0x53e1a8 ?ai_dialogue_queue_vocalization_interrupted@@YAXJJ@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x8046c0 g_sound_cache_file_gestalt
 
 bool unit_can_vocalize(long unit_index, short vocalization_index, long *out_sound_index)
 {
@@ -127,7 +127,7 @@ void unit_dialogue_interrupt(long unit_index)
     block->current.type = 0;
 }
 
-// @address 0x352538 ?unit_dialogue_get_speech_duration@@YAFFJPBUs_game_sound_deterministic_permutation@@@Z
+// @address 0x368410 ?unit_dialogue_get_speech_duration@@YAFFJPBUs_game_sound_deterministic_permutation@@@Z
 static __forceinline long unit_dialogue_seconds_to_ticks_round(float seconds)
 {
     float ticks = (float)tls_game_time_globals()->ticks_per_second * seconds;
@@ -142,7 +142,7 @@ short unit_dialogue_get_speech_duration(short speech_type, long sound_index, con
     return (short)unit_dialogue_seconds_to_ticks_round(1.5f);
 }
 
-// @address 0x352658 ?unit_speak@@YAXJPAUunit_speech_item@@@Z
+// @address 0x368530 ?unit_speak@@YAXJPAUunit_speech_item@@@Z
 void unit_speak(long unit_index, struct unit_speech_item *speech_item)
 {
     unit_datum *object = (unit_datum *)object_get_and_verify_type(unit_index, -1);
@@ -172,7 +172,7 @@ static __forceinline void unit_dialogue_information_packet_new(unit_dialogue_inf
     packet->cause = 0;
 }
 
-// @address 0x352730 ?unit_notify_impulse_sound@@YAXJJJ@Z
+// @address 0x368608 ?unit_notify_impulse_sound@@YAXJJJ@Z
 void __cdecl unit_notify_impulse_sound(long unit_index, long sound_index, long handle)
 {
     unit_datum *object = (unit_datum *)object_get_and_verify_type(unit_index, -1);
@@ -214,7 +214,7 @@ static __forceinline void unit_dialogue_set_permutation(unit_dialogue_speech_ite
         }
     }
 }
-// @address 0x352f98 ?unit_scream@@YA_NJFFFPAUunit_dialogue_information_packet@@PAUai_information_packet@@@Z
+// @address 0x368e70 ?unit_scream@@YA_NJFFFPAUunit_dialogue_information_packet@@PAUai_information_packet@@@Z
 bool unit_scream(long unit_index, short scream_type, short vocalization, short speech_type,
     struct unit_dialogue_information_packet *information, struct ai_information_packet *sound_permutation)
 {
@@ -246,7 +246,7 @@ static inline void unit_dialogue_ai_notify_internal(long unit_index, unit_dialog
     ai_dialogue_notify_vocalization(unit_index, item.vocalization, item.dialogue_index, (char *)information);
 }
 
-// match: 0xd9638: without this second by-value inline level every object fetch swaps its base and index registers.
+// match: 0xe9488: without this second by-value inline level every object fetch swaps its base and index registers.
 static inline void unit_dialogue_ai_notify(long unit_index, unit_dialogue_speech_item item, unit_dialogue_information_packet *information)
 {
     unit_dialogue_ai_notify_internal(unit_index, item, information);
@@ -330,7 +330,7 @@ static __forceinline void unit_dialogue_update_speech(long unit_index, unit_dial
     }
 }
 
-// @address 0xd9638
+// @address 0xe9488
 void unit_dialogue_update(long unit_index)
 {
     unit_datum *unit = (unit_datum *)object_get_and_verify_type(unit_index, 8195);
@@ -363,7 +363,7 @@ static __forceinline bool unit_dialogue_unit_is_speaking(long unit_index)
     unit_dialogue_update_state *entry = (unit_dialogue_update_state *)((char *)object + (short)object->unit.dialogue_reference.offset);
     return entry->current.type > 0;
 }
-// @address 0x352e30 unit_dialogue_test_scream
+// @address 0x368d08 unit_dialogue_test_scream
 extern "C" bool unit_dialogue_test_scream(
     long unit_index, short scream_type, short vocalization, short speech_type, const unit_dialogue_sound_permutation *permutation)
 {
@@ -378,7 +378,7 @@ extern "C" bool unit_dialogue_test_scream(
             (ai_information_packet *)permutation);
     return result;
 }
-// @address 0x352890 ?unit_make_damage_sound@@YA_NJJ_N0MM@Z
+// @address 0x368768 ?unit_make_damage_sound@@YA_NJJ_N0MM@Z
 bool unit_make_damage_sound(long unit_index, long damage_index, bool killed, bool violent, float body_damage, float shield_damage)
 {
     unit_datum *unit = (unit_datum *)object_get_and_verify_type(unit_index, -1);

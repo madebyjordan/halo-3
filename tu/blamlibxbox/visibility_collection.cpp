@@ -23,7 +23,7 @@
 #include "objects/object_definitions.h"
 #include "visibility/visibility_globals.h"
 
-// @address 0x9e7ea0 g_visibility_globals
+// @address 0xa09f50 g_visibility_globals
 #if !defined(_XBOX) || defined(__clang__)
 s_visibility_globals g_visibility_globals;
 #endif
@@ -35,21 +35,21 @@ unsigned long g_local_random_seed = 0;
 }
 #endif
 
-// @address 0x745d30 ?instance_default_fade_start_pixels@@3JA
+// @address 0x765d68 ?instance_default_fade_start_pixels@@3JA
 long instance_default_fade_start_pixels = 36;
-// @address 0x745d34 ?instance_default_fade_end_pixels@@3JA
+// @address 0x765d6c ?instance_default_fade_end_pixels@@3JA
 long instance_default_fade_end_pixels = 30;
 
 // Static globals owned by this unit: the marker count starts at -1 and each
 // m_items list header starts with its capacity; the rest is zero-initialized.
-// @address 0x761558 ?m_items@c_visible_items@@2Us_visible_items@@A
+// @address 0x781598 ?m_items@c_visible_items@@2Us_visible_items@@A
 s_visible_items c_visible_items::m_items = { {768}, {896}, {1024}, {1152}, {348}, {50}, {6} };
-// @address 0x745d38 ?m_marker_count@c_visible_items@@0JA
+// @address 0x765d70 ?m_marker_count@c_visible_items@@0JA
 long c_visible_items::m_marker_count = -1;
-// @address 0x7e88b8 ?m_markers@c_visible_items@@0PAUs_marker_indices@1@A
+// @address 0x809938 ?m_markers@c_visible_items@@0PAUs_marker_indices@1@A
 c_visible_items::s_marker_indices c_visible_items::m_markers[6];
 extern "C" {
-// @address 0x7ea8d4 g_scripted_player_effect_screen_fade_color
+// @address 0x80b954 g_scripted_player_effect_screen_fade_color
 real_rgb_color g_scripted_player_effect_screen_fade_color;
 }
 
@@ -84,9 +84,9 @@ void c_visible_items::push_marker()
     m_markers[m_marker_count].instance_visibility_count = m_items.instance_visibility_count;
     m_markers[m_marker_count].instance_visibility_bit_count = m_items.instance_visibility_bit_count;
 }
-// @address 0x156b40 ?sphere_is_visible@c_visibility_collection@@IAA_NPBTreal_point3d@@MF_NPA_N22@Z
+// @address 0x166bb0 ?sphere_is_visible@c_visibility_collection@@IAA_NPBTreal_point3d@@MF_NPA_N22@Z
 bool c_visibility_collection::sphere_is_visible(const real_point3d *center, float radius, short cluster_index, bool unused,
-    // match: 0x156b40: pointer __restrict qualifier prevents alias reload
+    // match: 0x166bb0: pointer __restrict qualifier prevents alias reload
     bool *__restrict fully_contained, bool *__restrict lit, bool *__restrict shadow_casting)
 {
     s_visibility_region_build *region = m_region;
@@ -106,7 +106,7 @@ bool c_visibility_collection::sphere_is_visible(const real_point3d *center, floa
     }
     return result;
 }
-// @address 0x154960 ?prepare_collection_for_build@c_visibility_collection@@IAA?AW4e_collection_shape@@JW4e_collection_type@@PBUvisibility_projection@@JUs_cluster_reference@@JPBTreal_point3d@@MJJ@Z
+// @address 0x1649d0 ?prepare_collection_for_build@c_visibility_collection@@IAA?AW4e_collection_shape@@JW4e_collection_type@@PBUvisibility_projection@@JUs_cluster_reference@@JPBTreal_point3d@@MJJ@Z
 e_collection_shape c_visibility_collection::prepare_collection_for_build(long flags, e_collection_type collection_type,
     const visibility_projection *projections, long projection_count, s_cluster_reference cluster_reference, long unused,
     const real_point3d *point, float sphere_radius, long option0, long option1)
@@ -138,7 +138,7 @@ e_collection_shape c_visibility_collection::prepare_collection_for_build(long fl
         this->m_region->collection_shape = 0;
     return (e_collection_shape)this->m_region->collection_shape;
 }
-// @address 0x157a88 ?get_part_bitvector_space@c_visibility_collection@@SAPAKJ@Z
+// @address 0x167af8 ?get_part_bitvector_space@c_visibility_collection@@SAPAKJ@Z
 unsigned long *c_visibility_collection::get_part_bitvector_space(long bit_count)
 {
     unsigned long *result = 0;
@@ -194,11 +194,11 @@ void visibility_collection_initialize()
 }
 
 // The March release map folds this empty game-system callback into the shared blr at 0x5bec98.
-// @address 0x5bec98 ?visibility_collection_dispose@@YAXXZ
+// @address 0x233de8 ?visibility_collection_dispose@@YAXXZ
 void visibility_collection_dispose()
 {
 }
-// @address 0x222e18 ?compare_region_cluster_indices@@YA_NJJPBUs_visibility_region@@@Z
+// @address 0x2339c0 ?compare_region_cluster_indices@@YA_NJJPBUs_visibility_region@@@Z
 static bool compare_region_cluster_indices(long index1,long index2,const s_visibility_region *region)
 {
     const visibility_cluster *cluster1=&region->clusters[index1];
@@ -218,7 +218,7 @@ static __forceinline void visibility_collection_qsort_4byte(void *elements, unsi
         templated_sort<long>::qsort((long *)elements, count, compare, context);
 }
 }
-// @address 0x17d478 ?postprocess_filter_isolate_shadowing_object@c_visibility_collection@@SA_NJ_N@Z
+// @address 0x18d4f0 ?postprocess_filter_isolate_shadowing_object@c_visibility_collection@@SA_NJ_N@Z
 bool c_visibility_collection::postprocess_filter_isolate_shadowing_object(long object_index, bool isolate)
 {
     bool result = false;
@@ -265,7 +265,7 @@ bool c_visibility_collection::postprocess_filter_isolate_shadowing_object(long o
     }
     return result;
 }
-// @address 0x222e78 ?setup_sphere_region@c_visibility_collection@@IAAXXZ
+// @address 0x233a20 ?setup_sphere_region@c_visibility_collection@@IAAXXZ
 void c_visibility_collection::setup_sphere_region()
 {
     s_cluster_reference cluster_references[256];
@@ -284,7 +284,7 @@ void c_visibility_collection::setup_sphere_region()
     visibility_collection_qsort_4byte(get_sphere_region()->cluster_indices, get_sphere_region()->cluster_count,
         (bool (*)(long, long, const void *))compare_region_cluster_indices, get_sphere_region());
 }
-// @address 0x154818 ?compute@c_visibility_collection@@QAAPAV1@W4e_collection_type@@JPBUvisibility_projection@@JPBTreal_point3d@@MJUs_cluster_reference@@JJ@Z
+// @address 0x164888 ?compute@c_visibility_collection@@QAAPAV1@W4e_collection_type@@JPBUvisibility_projection@@JPBTreal_point3d@@MJUs_cluster_reference@@JJ@Z
 c_visibility_collection *c_visibility_collection::compute(e_collection_type collection_type, long flags,
     const visibility_projection *projections, long projection_count, const real_point3d *point, float separation, long unused,
     s_cluster_reference cluster, long option0, long option1)

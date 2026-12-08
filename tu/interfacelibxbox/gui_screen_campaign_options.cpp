@@ -20,13 +20,13 @@
 #include "simulation/simulation_view.h"
 #include "interface/gui_screens/campaign/gui_screen_campaign_options.h"
 #include "networking/logic/storage/network_http_buffer_downloader.h"
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x486f08 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
-// @address 0x487450 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4874c0 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
-// @address 0x48a580 ?update_render_state@c_gui_widget@@UAAXK@Z
-// @address 0x4842c0 ?tint_widget_to_change_color@@YAXPAVc_gui_widget@@J_N@Z
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x49e1d8 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
+// @address 0x49e720 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x49e790 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
+// @address 0x4a1760 ?update_render_state@c_gui_widget@@UAAXK@Z
+// @address 0x49b570 ?tint_widget_to_change_color@@YAXPAVc_gui_widget@@J_N@Z
 
 class c_font_cache;
 
@@ -52,8 +52,8 @@ class c_font_cache;
 
 
 
-// @address 0x50cb0 ??_7c_load_campaign_select_difficulty_screen_message@@6B@
-// @address 0x53c54 ??_7c_load_campaign_select_level_screen_message@@6B@
+// @address 0x4ecd0 ??_7c_load_campaign_select_difficulty_screen_message@@6B@
+// @address 0x549f8 ??_7c_load_campaign_select_level_screen_message@@6B@
 #include "interface/gui_text_widget_colors.h"
 
 
@@ -79,28 +79,28 @@ void c_load_campaign_select_difficulty_screen_message::apply_initial_state(c_gui
     static_cast<c_gui_screen_campaign_select_difficulty *>(screen)->m_initial_difficulty = w3;
 }
 
-// @address 0x4bfb60 gui_screen_campaign_options_get_name_text
+// @address 0x4d7918 gui_screen_campaign_options_get_name_text
 extern "C" bool gui_screen_campaign_options_get_name_text(void *context, wchar_t *output, long capacity)
 {
     static_cast<c_gui_screen_screenshot_viewer *>(context)->get_selected_item_title(output, capacity);
     return true;
 }
 
-// @address 0x4bfb90 gui_screen_campaign_options_get_description_text
+// @address 0x4d7948 gui_screen_campaign_options_get_description_text
 extern "C" bool gui_screen_campaign_options_get_description_text(void *context, wchar_t *output, long capacity)
 {
     static_cast<c_gui_screen_screenshot_viewer *>(context)->get_selected_item_description(output, capacity);
     return true;
 }
 
-// @address 0x4bfbc0 gui_screen_campaign_options_get_selected_index_text
+// @address 0x4d7978 gui_screen_campaign_options_get_selected_index_text
 extern "C" bool gui_screen_campaign_options_get_selected_index_text(void *context, wchar_t *output, long capacity)
 {
     usnzprintf(output, capacity, L"%d", static_cast<c_gui_screen_campaign_options *>(context)->m_selected_index + 1);
     return true;
 }
 
-// @address 0x4bfc00 gui_screen_campaign_options_get_item_count_text
+// @address 0x4d79b8 gui_screen_campaign_options_get_item_count_text
 extern "C" bool gui_screen_campaign_options_get_item_count_text(void *context, wchar_t *output, long capacity)
 {
     s_autosave_queue *list = static_cast<c_gui_screen_campaign_options *>(context)->m_queue;
@@ -110,7 +110,7 @@ extern "C" bool gui_screen_campaign_options_get_item_count_text(void *context, w
 }
 
 
-// @address 0x4bfdd0 ?dispose@c_gui_screen_campaign_options@@UAAXXZ
+// @address 0x4d7b88 ?dispose@c_gui_screen_campaign_options@@UAAXXZ
 void c_gui_screen_campaign_options::dispose()
 {
     c_gui_screen_widget::dispose();
@@ -118,7 +118,7 @@ void c_gui_screen_campaign_options::dispose()
         gui_custom_bitmap_storage_release_manager();
 }
 
-// @address 0x4c0030 ?handle_controller_input_message@c_gui_screen_campaign_options@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d7e70 ?handle_controller_input_message@c_gui_screen_campaign_options@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_campaign_options::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -185,7 +185,7 @@ bool c_gui_screen_campaign_options::handle_controller_input_message(const c_cont
     return handled;
 }
 
-// @address 0x4bfc58 ?initialize@c_gui_screen_campaign_options@@UAAXXZ
+// @address 0x4d7a10 ?initialize@c_gui_screen_campaign_options@@UAAXXZ
 void c_gui_screen_campaign_options::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -201,7 +201,7 @@ void c_gui_screen_campaign_options::initialize()
     m_queue = gui_custom_bitmap_storage_get_manager(get_any_responding_controller());
 }
 
-// @address 0x4c0270 ?get_selected_item_description@c_gui_screen_campaign_options@@UAAPA_WPA_WJ@Z
+// @address 0x4d80b0 ?get_selected_item_description@c_gui_screen_campaign_options@@UAAPA_WPA_WJ@Z
 wchar_t *c_gui_screen_campaign_options::get_selected_item_description(wchar_t *output, long capacity)
 {
     long index = m_selected_index;
@@ -221,7 +221,7 @@ wchar_t *c_gui_screen_campaign_options::get_selected_item_description(wchar_t *o
     return output;
 }
 
-// @address 0x4c01d0 ?get_selected_item_title@c_gui_screen_campaign_options@@UAAPA_WPA_WJ@Z
+// @address 0x4d8010 ?get_selected_item_title@c_gui_screen_campaign_options@@UAAPA_WPA_WJ@Z
 wchar_t *c_gui_screen_campaign_options::get_selected_item_title(wchar_t *output, long capacity)
 {
     long index = m_selected_index;
@@ -241,7 +241,7 @@ wchar_t *c_gui_screen_campaign_options::get_selected_item_title(wchar_t *output,
     return output;
 }
 
-// @address 0x4c0380 ?initialize@c_gui_screen_download_widget@@UAAXXZ
+// @address 0x4d81c0 ?initialize@c_gui_screen_download_widget@@UAAXXZ
 void c_gui_screen_download_widget::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -252,19 +252,19 @@ void c_gui_screen_download_widget::initialize()
         gui_screen_campaign_options_get_description_text));
 }
 
-// @address 0x4a8e80 ?dispose@c_gui_screen_download_widget@@UAAXXZ
+// @address 0x4c0818 ?dispose@c_gui_screen_download_widget@@UAAXXZ
 void c_gui_screen_download_widget::dispose()
 {
     c_gui_screen_widget::dispose();
 }
 
-// @address 0x4c0500 ?get_selected_item_title@c_gui_screen_download_widget@@UAAPA_WPA_WJ@Z
+// @address 0x4d8340 ?get_selected_item_title@c_gui_screen_download_widget@@UAAPA_WPA_WJ@Z
 wchar_t *c_gui_screen_download_widget::get_selected_item_title(wchar_t *output, long capacity)
 {
     return ustrnzcpy(output, m_description.metadata.name, capacity);
 }
 
-// @address 0x4c0510 ?get_selected_item_description@c_gui_screen_download_widget@@UAAPA_WPA_WJ@Z
+// @address 0x4d8350 ?get_selected_item_description@c_gui_screen_download_widget@@UAAPA_WPA_WJ@Z
 wchar_t *c_gui_screen_download_widget::get_selected_item_description(wchar_t *output, long capacity)
 {
     utf8_string_to_wchar_string((::utf8 const *)m_description.metadata.description, output, capacity, 0);
@@ -273,7 +273,7 @@ wchar_t *c_gui_screen_download_widget::get_selected_item_description(wchar_t *ou
 
 void c_load_campaign_select_level_screen_message::apply_initial_state(c_gui_screen_widget *screen) const
 {
-    // match: 0x4c4b98: __restrict keeps the message fields in registers across the destination stores (no alias reloads)
+    // match: 0x4dca30: __restrict keeps the message fields in registers across the destination stores (no alias reloads)
     c_gui_screen_campaign_select_level *__restrict destination = static_cast<c_gui_screen_campaign_select_level *>(screen);
     destination->m_map_id = m_map_id;
     destination->m_campaign_id = m_campaign_id;
@@ -282,7 +282,7 @@ void c_load_campaign_select_level_screen_message::apply_initial_state(c_gui_scre
 
 
 
-// @address 0x4c0310 gui_screen_download_delete
+// @address 0x4d8150 gui_screen_download_delete
 extern "C" c_gui_widget *gui_screen_download_delete(c_gui_widget *p0, unsigned int p1)
 {
     c_http_buffer_downloader *downloader = &static_cast<c_gui_screen_download_widget *>(p0)->m_content_downloader;
@@ -298,7 +298,7 @@ extern "C" c_gui_widget *gui_screen_download_delete(c_gui_widget *p0, unsigned i
 
 
 
-// @address 0x4c0468 ?update@c_gui_screen_download_widget@@UAAXK@Z
+// @address 0x4d82a8 ?update@c_gui_screen_download_widget@@UAAXK@Z
 void c_gui_screen_download_widget::update(unsigned long current_milliseconds)
 {
     c_gui_custom_bitmap_widget *bitmap =
@@ -326,7 +326,7 @@ static __forceinline long gui_screen_campaign_options_item_count(const s_autosav
     return count;
 }
 
-// @address 0x4bfe10 ?update@c_gui_screen_campaign_options@@UAAXK@Z
+// @address 0x4d7c50 ?update@c_gui_screen_campaign_options@@UAAXK@Z
 void c_gui_screen_campaign_options::update(unsigned long current_milliseconds)
 {
     c_gui_custom_bitmap_widget *bitmap =

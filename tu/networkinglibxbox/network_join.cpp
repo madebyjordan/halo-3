@@ -91,7 +91,7 @@ static __forceinline bool network_join_session_all_players_present(const c_netwo
     result = session->m_session_membership.m_current_membership.peers[session->m_session_membership.m_local_peer_index].connection_state == 8;
   return result;
 }
-// @address 0x80a6b8 ?g_network_join_data@@3Us_networking_join_data@@A
+// @address 0x82c160 ?g_network_join_data@@3Us_networking_join_data@@A
 s_networking_join_data g_network_join_data = { 0, 0, 0 };
 static __forceinline c_network_session *network_life_cycle_get_squad_session(void)
 {
@@ -105,7 +105,7 @@ static __forceinline long game_type_get(void)
   return g_network_join_data.join_result;
 }
 
-// @address 0x8d9c8 network_join_is_any_join_in_progress
+// @address 0x9d950 network_join_is_any_join_in_progress
 long network_join_is_any_join_in_progress(void)
 {
   long result = 0;
@@ -128,7 +128,7 @@ long network_join_is_any_join_in_progress(void)
   return result;
 }
 
-// @address 0x90988 ?network_join_is_join_to_squad_in_progress@@YA_NXZ
+// @address 0xa0878 ?network_join_is_join_to_squad_in_progress@@YA_NXZ
 bool network_join_is_join_to_squad_in_progress(void)
 {
   c_network_session *session = 0;
@@ -138,11 +138,11 @@ bool network_join_is_join_to_squad_in_progress(void)
 }
 
 extern "C" {
-// @address 0x26618 k_network_join_squad_contexts
-// @rdata 0x82026618..0x82026628
+// @address 0x26878 k_network_join_squad_contexts
+// @rdata 0x82026878..0x82026888
 const s_online_context k_network_join_squad_contexts[2] = { { 0, 22 }, { 1, 3 } };
 // @rdata-end
-// @address 0x73a79c g_network_join_group_contexts
+// @address 0x75a7ac g_network_join_group_contexts
 s_online_context g_network_join_group_contexts[2] = { { 0, 22 }, { 1, 3 } };
 }
 static __forceinline unsigned long network_join_time_get();
@@ -201,7 +201,7 @@ static __forceinline void network_join_swap_group_sessions()
   }
 }
 
-// @address 0x913e0 ?network_join_update@@YAXXZ
+// @address 0xa12d0 ?network_join_update@@YAXXZ
 void network_join_update()
 {
   s_networking_join_data *data = &g_network_join_data;
@@ -613,7 +613,7 @@ static __forceinline bool network_join_globals_idle(void)
   s_levels_globals *globals = &network_join_levels_globals();
   return globals->enumeration_task_id != -1 && network_join_read_state(globals) == 0;
 }
-// @address 0x92850 network_join_is_busy
+// @address 0xa2740 network_join_is_busy
 extern "C" unsigned char network_join_is_busy(void)
 {
   unsigned long busy_catalogue_mask;
@@ -634,7 +634,7 @@ static __forceinline bool network_join_catalogue_busy(const c_content_catalogue 
       || catalogue->m_enumeration_task.get_task_state() == 2
       || catalogue->m_enumeration_task.get_task_state() == 3;
 }
-// @address 0x928b0 network_join_test_catalogues_busy
+// @address 0xa27d0 network_join_test_catalogues_busy
 bool network_join_test_catalogues_busy(unsigned long *mask)
 {
   *mask = 0;
@@ -654,7 +654,7 @@ bool network_join_test_catalogues_busy(unsigned long *mask)
   return *mask != 0;
 }
 
-// @address 0x929e8 network_join_is_eula_accepted
+// @address 0xa2908 network_join_is_eula_accepted
 extern "C" bool network_join_is_eula_accepted(void)
 {
   bool result = false;
@@ -663,7 +663,7 @@ extern "C" bool network_join_is_eula_accepted(void)
   return result;
 }
 
-// @address 0x92a18 network_join_is_leaving_group
+// @address 0xa2938 network_join_is_leaving_group
 static __forceinline c_network_session *network_join_group_session_get(void)
 {
   c_network_session *result = 0;
@@ -683,7 +683,7 @@ extern "C" bool network_join_is_leaving_group(void)
   return result;
 }
 
-// @address 0x406d00 ?network_join_clear_squad_join_result@@YAXXZ
+// @address 0x41d7f0 ?network_join_clear_squad_join_result@@YAXXZ
 void network_join_clear_squad_join_result(void)
 {
   c_network_session *session = network_life_cycle_get_squad_session();
@@ -704,7 +704,7 @@ void network_join_clear_squad_join_result(void)
 }
 
 
-// @address 0x406df8 ?network_join_to_remote_squad@@YAE_N00W4e_network_session_class@@PBUs_transport_secure_identifier@@PBUs_transport_secure_key@@PBUs_transport_secure_address@@@Z
+// @address 0x41d8e8 ?network_join_to_remote_squad@@YAE_N00W4e_network_session_class@@PBUs_transport_secure_identifier@@PBUs_transport_secure_key@@PBUs_transport_secure_address@@@Z
 unsigned char network_join_to_remote_squad(bool join_directly, bool join_as_friend, bool require_leader,
     e_network_session_class session_class, const s_transport_secure_identifier *session_identifier,
     const s_transport_secure_key *session_key, const s_transport_secure_address *session_address)
@@ -767,10 +767,10 @@ unsigned char network_join_to_remote_squad(bool join_directly, bool join_as_frie
   return result;
 }
 
-// @address 0x406fc0 network_join_map_refuse_reason_to_join_result
+// @address 0x41dab0 network_join_map_refuse_reason_to_join_result
 extern "C" long network_join_map_refuse_reason_to_join_result(bool joining_group, const c_network_session *s, long reason)
 {
-  // match: 0x406fc0: value range assumption guides branch lowering
+  // match: 0x41dab0: value range assumption guides branch lowering
   __assume((unsigned long)reason <= 30);
   long result;
   switch (reason) {
@@ -788,7 +788,7 @@ extern "C" long network_join_map_refuse_reason_to_join_result(bool joining_group
   case _network_join_refuse_reason_holding_in_queue:
   result = 2;
   break;
-  // match: 0x406fc0: unreachable hint omits dead branch check
+  // match: 0x41dab0: unreachable hint omits dead branch check
   default: __assume(0);
   case _network_join_refuse_reason_could_not_connect:
     if (!joining_group && s && s->m_session_membership.m_current_membership.peer_count != 1) {
@@ -833,9 +833,9 @@ extern "C" long network_join_map_refuse_reason_to_join_result(bool joining_group
   return result;
 }
 
-// @address 0x407250 ?network_join_queue_update@@YAXXZ
+// @address 0x41dd40 ?network_join_queue_update@@YAXXZ
 extern "C" {
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 }
 static __forceinline unsigned long network_join_time_get(void)
 {
@@ -916,7 +916,7 @@ static __forceinline bool network_join_get_matchmaking_gather_party_properties(s
   }
   return result;
 }
-// @address 0x407670 ?network_join_add_join_to_queue@@YAXPAVc_network_session@@PBUtransport_address@@PBUs_network_session_join_request@@@Z
+// @address 0x41e160 ?network_join_add_join_to_queue@@YAXPAVc_network_session@@PBUtransport_address@@PBUs_network_session_join_request@@@Z
 struct s_network_session_host_owner;
 void network_join_add_join_to_queue(c_network_session *session, const transport_address *address, const s_network_session_join_request *join_request)
 {
@@ -996,7 +996,7 @@ void network_join_add_join_to_queue(c_network_session *session, const transport_
     network_join_acknowledge_join_request(session, address, refuse_reason);
 }
 
-// @address 0x4079e8 network_join_calculate_full_queue_desirability
+// @address 0x41e4d8 network_join_calculate_full_queue_desirability
 extern "C" void network_join_calculate_full_queue_desirability(const c_network_session_membership *membership)
 {
   s_networking_join_data *data = &g_network_join_data;
@@ -1028,7 +1028,7 @@ extern "C" void network_join_calculate_full_queue_desirability(const c_network_s
   data->membership_peer_count = membership->m_current_membership.peer_count;
 }
 
-// @address 0x407b58 ?network_join_flush_join_queue@@YAXXZ
+// @address 0x41e648 ?network_join_flush_join_queue@@YAXXZ
 void network_join_flush_join_queue(void)
 {
   s_networking_join_data *join_data = &g_network_join_data;
@@ -1046,7 +1046,7 @@ void network_join_flush_join_queue(void)
   }
 }
 
-// @address 0x407c18 ?network_join_flush_our_join_from_join_queue@@YAXPBUs_transport_secure_address@@_K@Z
+// @address 0x41e708 ?network_join_flush_our_join_from_join_queue@@YAXPBUs_transport_secure_address@@_K@Z
 void network_join_flush_our_join_from_join_queue(const s_transport_secure_address *our_address, unsigned __int64 our_join_nonce)
 {
   s_networking_join_data *join_data = &g_network_join_data;
@@ -1077,7 +1077,7 @@ static __forceinline bool network_join_process_session_transition(long state)
 {
   return state == 8 || state == 7 || state == 9;
 }
-// @address 0x4073d8 ?network_join_process_joins_from_queue@@YA_NXZ
+// @address 0x41dec8 ?network_join_process_joins_from_queue@@YA_NXZ
 bool network_join_process_joins_from_queue()
 {
   bool join_in_progress = false;

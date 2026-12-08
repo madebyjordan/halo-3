@@ -19,7 +19,7 @@ public:
     void set_global_mixes(const s_sound_surround_mix_definition *first_person_mix,
         const s_sound_surround_mix_definition *ambient_surround_mix, const s_sound_global_mix_configuration *global_mix,
         bool surround_enabled);
-    // match: 0x1a55c0: noalias keeps fr31 and gestalt live across the call; without it the caller spills fr31 (stfs/tlfs) and reloads gestalt (lwz).
+    // match: 0x1b5570: noalias keeps fr31 and gestalt live across the call; without it the caller spills fr31 (stfs/tlfs) and reloads gestalt (lwz).
     __declspec(noalias) void source_update_properties(long source, const s_platform_sound_source_properties *properties,
         const s_platform_sound_playback_submit_parameters *submit_parameters, bool force);
     s_xaudio_source_state *get_mutable_source_state(long source);

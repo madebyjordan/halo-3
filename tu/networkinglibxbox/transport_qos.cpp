@@ -12,20 +12,20 @@
 #include "memory/data_array_functions.h"
 #include "networking/transport/transport_qos_types.h"
 
-// @address 0x80a2b8 transport_qos_shutdown_globals
+// @address 0x82bd64 transport_qos_shutdown_globals
 #if defined(PORT_ZERO_XDK)
 #define transport_qos_shutdown_globals transport_qos_globals
 #endif
 #include "xbox/xnet_services.h"
-// @address 0x609b40 XNetQosRelease
+// @address 0x61fcf0 XNetQosRelease
 #include "networking/network_configuration.h"
 #include "networking/network_configuration_types.h"
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
 
 // 0x3d2e50
 struct s_transport_qos_attempt_iterator { void *datum; s_data_iterator iterator; };
 
-// @address 0x3d2e50 ?transport_qos_shutdown@@YAXXZ
+// @address 0x3ebb10 ?transport_qos_shutdown@@YAXXZ
 void transport_qos_shutdown(void)
 {
     void *attempt;
@@ -67,7 +67,7 @@ void transport_qos_shutdown(void)
         attempt = next;
     }
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x3d2e50: integer-derived address preserves reloads across calls.
+    // match: 0x3ebb10: integer-derived address preserves reloads across calls.
     (*(s_data_array **)((int)&transport_qos_get_globals() + 4))->valid = 0;
 #else
     transport_qos_globals.data->valid = 0;
@@ -77,7 +77,7 @@ void transport_qos_shutdown(void)
 }
 
 // 0x3d2f40
-// @address 0x3d2f40 ?transport_qos_target_new@@YAJW4e_transport_qos_type@@JPBUs_transport_qos_target@@J@Z
+// @address 0x3ebc00 ?transport_qos_target_new@@YAJW4e_transport_qos_type@@JPBUs_transport_qos_target@@J@Z
 long transport_qos_target_new(e_transport_qos_type qos_type, long target_count, const s_transport_qos_target *targets, long bandwidth)
 {
     long result = -1;
@@ -110,7 +110,7 @@ long transport_qos_target_new(e_transport_qos_type qos_type, long target_count, 
     return result;
 }
 
-// @address 0x3d3088 ?transport_qos_delete@@YAXJ@Z
+// @address 0x3ebd48 ?transport_qos_delete@@YAXJ@Z
 // 0x3d3088
 void transport_qos_delete(long qos_index)
 {
@@ -125,7 +125,7 @@ void transport_qos_delete(long qos_index)
 }
 
 // 0x3d30f0
-// @address 0x3d30f0 ?transport_qos_is_complete@@YA_NJ@Z
+// @address 0x3ebdb0 ?transport_qos_is_complete@@YA_NJ@Z
 bool transport_qos_is_complete(long attempt_index)
 {
     bool result = true;
@@ -138,7 +138,7 @@ bool transport_qos_is_complete(long attempt_index)
 }
 
 // 0x3d3160
-// @address 0x3d3160 ?transport_qos_get_target_status@@YA?AW4e_transport_qos_target_status@@JJ@Z
+// @address 0x3ebe20 ?transport_qos_get_target_status@@YA?AW4e_transport_qos_target_status@@JJ@Z
 e_transport_qos_target_status transport_qos_get_target_status(long attempt_index, long target_index)
 {
     e_transport_qos_target_status result = _transport_qos_target_unavailable;
@@ -164,7 +164,7 @@ e_transport_qos_target_status transport_qos_get_target_status(long attempt_index
 }
 
 // 0x3d3258
-// @address 0x3d3258 ?transport_qos_get_result@@YA_NJJPAUs_transport_qos_result@@@Z
+// @address 0x3ebf18 ?transport_qos_get_result@@YA_NJJPAUs_transport_qos_result@@@Z
 bool transport_qos_get_result(long attempt_index, long target_index, s_transport_qos_result *out_result)
 {
     bool result = false;
@@ -191,7 +191,7 @@ bool transport_qos_get_result(long attempt_index, long target_index, s_transport
     return result;
 }
 
-// @address 0x3d3368 ?transport_qos_listener_initiate@@YA_NPBUs_transport_secure_identifier@@@Z
+// @address 0x3ec028 ?transport_qos_listener_initiate@@YA_NPBUs_transport_secure_identifier@@@Z
 bool transport_qos_listener_initiate(const s_transport_secure_identifier *identifier)
 {
     bool result = false;

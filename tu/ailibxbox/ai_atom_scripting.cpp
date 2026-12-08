@@ -41,26 +41,26 @@
 #include "ai/actor_prop_ref_iterator.h"
 #include "ai/behavior_posture_info_types.h"
 #include "motor/mover_inline.h"
-// @address 0x5123b8 ?cs_find_player_unit@@YAJJ@Z
-// @address 0x512650 ?cs_approach@@YAXJJ_NJMMM@Z
-// @address 0x512ce0 ?cs_start_custom_animation_internal@@YAXJJ_N0JJ0J0@Z
-// @address 0x512878 ?cs_custom_animation@@YAXJJ_NPBVc_ai_direction@@F@Z
-// @address 0x512a70 cs_custom_animation_player
-// @address 0x512e60 ?cs_look_player@@YAXJJ_N@Z
-// @address 0x512ee0 ?cs_aim@@YAXJJ_NJ@Z
-// @address 0x512f58 ?cs_aim_player@@YAXJJ_N@Z
-// @address 0x513008 ?cs_aim_object@@YAXJJ_NJ@Z
-// @address 0x513100 ?cs_face_object@@YAXJJ_NJ@Z
-// @address 0x513170 ?cs_face_player@@YAXJJ_N@Z
-// @address 0x5131f0 ?cs_shoot_at_target2@@YAXJJ_NJ@Z
-// @address 0x513290 ?cs_shoot_at_point@@YAXJJ_NJ@Z
-// @address 0x513330 ?cs_vehicle_speed_instantaneous@@YAXJJM@Z
-// @address 0x513508 ?cs_posture_exit@@YAXJJ@Z
-// @address 0x5135b8 ?cs_teleport@@YAXJJJJ@Z
-// @address 0x513820 ?cs_stop_custom_animation@@YAXJJ@Z
-// @address 0x513890 ?cs_melee_direction@@YAXJJ_NJ@Z
-// @address 0x513968 ?cs_player_melee@@YAXJJJ@Z
-// @address 0x513a30 ?cs_smash_direction@@YAXJJ_NJ@Z
+// @address 0x52c1f8 ?cs_find_player_unit@@YAJJ@Z
+// @address 0x52c490 ?cs_approach@@YAXJJ_NJMMM@Z
+// @address 0x52cb20 ?cs_start_custom_animation_internal@@YAXJJ_N0JJ0J0@Z
+// @address 0x52c6b8 ?cs_custom_animation@@YAXJJ_NPBVc_ai_direction@@F@Z
+// @address 0x52c8b0 cs_custom_animation_player
+// @address 0x52cca0 ?cs_look_player@@YAXJJ_N@Z
+// @address 0x52cd20 ?cs_aim@@YAXJJ_NJ@Z
+// @address 0x52cd98 ?cs_aim_player@@YAXJJ_N@Z
+// @address 0x52ce48 ?cs_aim_object@@YAXJJ_NJ@Z
+// @address 0x52cf40 ?cs_face_object@@YAXJJ_NJ@Z
+// @address 0x52cfb0 ?cs_face_player@@YAXJJ_N@Z
+// @address 0x52d030 ?cs_shoot_at_target2@@YAXJJ_NJ@Z
+// @address 0x52d0d0 ?cs_shoot_at_point@@YAXJJ_NJ@Z
+// @address 0x52d170 ?cs_vehicle_speed_instantaneous@@YAXJJM@Z
+// @address 0x52d348 ?cs_posture_exit@@YAXJJ@Z
+// @address 0x52d3f8 ?cs_teleport@@YAXJJJJ@Z
+// @address 0x52d660 ?cs_stop_custom_animation@@YAXJJ@Z
+// @address 0x52d6d0 ?cs_melee_direction@@YAXJJ_NJ@Z
+// @address 0x52d7a8 ?cs_player_melee@@YAXJJJ@Z
+// @address 0x52d870 ?cs_smash_direction@@YAXJJ_NJ@Z
 
 
 namespace {
@@ -113,7 +113,7 @@ static __forceinline long ai_atom_scripting_seconds_to_ticks_round(float seconds
 }
 
 
-// @address 0x5127e8 cs_pause
+// @address 0x52c628 cs_pause
 void cs_pause(long actor_index, bool active, float seconds)
 {
     cs_command *command = cs_initialize_command(actor_index, 0, active);
@@ -121,7 +121,7 @@ void cs_pause(long actor_index, bool active, float seconds)
 }
 
 
-// @rdata 0x82024008 alias
+// @rdata 0x82024068 alias
 static const long k_cs_custom_animation_impulses[21] = {
     52, 45, 46, 54, 55, 17, 18, 19, 20, 782, 776, 783, 780, 779, 99, 796, 59, 58, 777, 60, 781
 };
@@ -263,7 +263,7 @@ void cs_aim_object(long actor_index, long script_index, bool aiming, long target
   }
 }
 
-// @address 0x513080 cs_face_point
+// @address 0x52cec0 cs_face_point
 void cs_face_point(long actor_index, long script_index, bool facing, long target_index)
 {
     if (script_index != -1)
@@ -378,7 +378,7 @@ static __forceinline void unit_get_head_position(long unit, real_point3d *out)
     *out = marker.matrix.position;
 }
 
-// @address 0x5129a0 cs_custom_animation_point
+// @address 0x52c7e0 cs_custom_animation_point
 extern "C" void cs_custom_animation_point(long actor_index, long command_index, bool active, long point_ref, short animation_index)
 {
     if (actor_index != -1 && command_index != -1 && valid_point_ref(point_ref))
@@ -414,7 +414,7 @@ void cs_custom_animation_player(long actor_index, long command_index, bool activ
                         object_get_origin(p->unit_index, &origin);
                         real_vector3d offset;
                         vector_from_points3d(&actor->position.body, &origin, &offset);
-                        // match: 0x5123b8: sums j, then i + k
+                        // match: 0x52c1f8: sums j, then i + k
                         float d = offset.j * offset.j + (offset.i * offset.i + offset.k * offset.k);
                         if (!(d >= closest_distance))
                         {
@@ -468,7 +468,7 @@ long cs_find_player_unit(long actor_index)
                 unit_get_head_position(p->unit_index, &head);
                 real_vector3d offset;
                 vector_from_points3d(&head, &a->position.head, &offset);
-                // match: 0x5129a0: sums j, then i + k
+                // match: 0x52c7e0: sums j, then i + k
                 float d = offset.j * offset.j + (offset.i * offset.i + offset.k * offset.k);
                 if (d < distance)
                 {
@@ -481,10 +481,10 @@ long cs_find_player_unit(long actor_index)
     return result;
 }
 
-// @address 0x512530 cs_go_to_nearest
+// @address 0x52c370 cs_go_to_nearest
 
 
-// @address 0x512328 cs_running_atom_internal
+// @address 0x52c168 cs_running_atom_internal
 bool cs_running_atom_internal(long ai_index, short atom_mask)
 {
     bool running = false;
@@ -733,7 +733,7 @@ void cs_smash_direction(long actor_index, long script_index, bool blocking, long
     }
 }
 
-// @address 0x512710 ?cs_move_in_direction@@YAXJ_NMMM@Z
+// @address 0x52c550 ?cs_move_in_direction@@YAXJ_NMMM@Z
 void cs_move_in_direction(long script_index, bool blocking, float angle, float parameter, float direction)
 {
     cs_command *command = cs_initialize_command(script_index, 5, blocking);
@@ -792,7 +792,7 @@ void cs_start_custom_animation_internal(long actor_index, long script_index, boo
 }
 
 
-// @address 0x35f08 k_scripted_sound_default_decibels
+// @address 0x36504 k_scripted_sound_default_decibels
 
 static __forceinline void ai_atom_scripting_actor_suppress_shooting(long actor_index, short ticks)
 {
@@ -801,7 +801,7 @@ static __forceinline void ai_atom_scripting_actor_suppress_shooting(long actor_i
         actor->shooting_suppression_ticks = ticks;
 }
 
-// @address 0x512ba8 ?ai_scripting_play_sound_internal@@YAMJJ_NJJMM@Z
+// @address 0x52c9e8 ?ai_scripting_play_sound_internal@@YAMJJ_NJJMM@Z
 float ai_scripting_play_sound_internal(
     long actor_index, long script_index, bool blocking, long sound_index, long playback_label, float duration_scale, float sound_scale)
 {
@@ -827,7 +827,7 @@ float ai_scripting_play_sound_internal(
 }
 
 
-// @address 0x513430 ?cs_posture_set@@YAXJJJ_N@Z
+// @address 0x52d270 ?cs_posture_set@@YAXJJJ_N@Z
 void cs_posture_set(long actor_index, long script_index, long posture, bool enter)
 {
     if (script_index != -1 && actor_index != -1)

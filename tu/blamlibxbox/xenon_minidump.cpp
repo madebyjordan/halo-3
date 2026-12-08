@@ -9,12 +9,12 @@
 
 #include "cache/geometry_globals.h"
 #include "cache/cache_file_tag_resource_runtime_interface.h"
-// @address 0x74b898 g_geometry_globals
+// @address 0x76b8d0 g_geometry_globals
 
 
 #include "memory/game_state_globals.h"
 
-// @address 0x219a80 xenon_minidump_get_game_state_region
+// @address 0x22a5c8 xenon_minidump_get_game_state_region
 bool xenon_minidump_get_game_state_region(s_xenon_minidump_memory_region *region)
 {
     unsigned long lock;
@@ -31,7 +31,7 @@ bool xenon_minidump_get_game_state_region(s_xenon_minidump_memory_region *region
     return true;
 }
 
-// @address 0x219b68 xenon_minidump_get_geometry_data
+// @address 0x22a6b0 xenon_minidump_get_geometry_data
 bool xenon_minidump_get_geometry_data(xenon_minidump_geometry_buffer *out)
 {
     bool result = false;

@@ -14,24 +14,24 @@
 #include "ai/ai_point3d.h"
 #include "ai/cl_engine.h"
 #include "game/game_types.h"
-// @address 0xa0538 ?action_executing@@YA_NJW4e_action@@@Z
-// @address 0xb71f8 ?cs_approach_reset@@YAXJ@Z
-// @address 0x565088 ?custom_animation_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x5659b0 ?move_direction_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x565ae8 ?cs_directmovement_update_facing@@YAXJJPAUs_atom_control@@@Z
-// @address 0x565cc0 ?move_direction_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x566388 ?grenade_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x566b18 ?vehicle_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x566ba0 ?vehicle_atom_handle_deleted_object@@YAXJJJ@Z
-// @address 0x566ca8 ?recording_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x566e08 ?vocalize_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x566e48 ?die_atom_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x566eb0 ?behavior_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x566ef0 ?formation_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x566fd0 ?deploy_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x567088 ?approach_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
-// @address 0x5675d8 ?approach_atom_end@@YAXJJPAUs_atom_control@@J@Z
-// @address 0x567630 ?approach_atom_handle_deleted_object@@YAXJJJ@Z
+// @address 0xb0318 ?action_executing@@YA_NJW4e_action@@@Z
+// @address 0xc6fe0 ?cs_approach_reset@@YAXJ@Z
+// @address 0x57ef18 ?custom_animation_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x57f840 ?move_direction_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x57f978 ?cs_directmovement_update_facing@@YAXJJPAUs_atom_control@@@Z
+// @address 0x57fb50 ?move_direction_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580218 ?grenade_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x5809a8 ?vehicle_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580a30 ?vehicle_atom_handle_deleted_object@@YAXJJJ@Z
+// @address 0x580b38 ?recording_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580c98 ?vocalize_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580cd8 ?die_atom_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580d40 ?behavior_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580d80 ?formation_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580e60 ?deploy_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580f18 ?approach_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x581468 ?approach_atom_end@@YAXJJPAUs_atom_control@@J@Z
+// @address 0x5814c0 ?approach_atom_handle_deleted_object@@YAXJJJ@Z
 
 #include "cseries/cseries.h"
 #include <string.h>
@@ -140,14 +140,14 @@ void cs_approach_reset(long script_index)
     }
 }
 
-// @address 0x565048 ?pause_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x57eed8 ?pause_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool pause_start(long actor_index, long atom_index, cs_command *command, s_atom_control *control, long command_index)
 {
     control->timer = (short)command->parameter;
     return true;
 }
 
-// @address 0x565068 ?pause_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x57eef8 ?pause_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short pause_update(long actor_index, long atom_index, cs_command *command, s_atom_control *control, long command_index)
 {
     long result;
@@ -194,7 +194,7 @@ bool move_direction_start(long actor_index, long unit_index, cs_command *command
     return true;
 }
 
-// @address 0x565ae8 ?cs_directmovement_update_facing@@YAXJJPAUs_atom_control@@@Z
+// @address 0x57f978 ?cs_directmovement_update_facing@@YAXJJPAUs_atom_control@@@Z
 void cs_directmovement_update_facing(long actor_index, long object_index, s_atom_control *control)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -235,7 +235,7 @@ void cs_directmovement_update_facing(long actor_index, long object_index, s_atom
     }
 }
 
-// @address 0x565cc0 ?move_direction_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x57fb50 ?move_direction_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short move_direction_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -286,7 +286,7 @@ short move_direction_update(long actor_index, long unit_index, cs_command *comma
     return result;
 }
 
-// @address 0x565f50 ?approach_object_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x57fde0 ?approach_object_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool approach_object_start(long actor_index, long atom_index, cs_command *command, s_atom_control *control, long command_index)
 {
     bool result = false;
@@ -300,7 +300,7 @@ bool approach_object_start(long actor_index, long atom_index, cs_command *comman
     return result;
 }
 
-// @address 0x566388 ?grenade_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580218 ?grenade_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short grenade_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long script_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -318,13 +318,13 @@ short grenade_update(long actor_index, long unit_index, cs_command *command, s_a
     return control->timer != 0 ? 2 : 0;
 }
 
-// @address 0x5664f8 ?actor_is_using_equipment@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580388 ?actor_is_using_equipment@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short actor_is_using_equipment(long actor_index, long object_index, cs_command *command, s_atom_control *control, long command_index)
 {
     return ((unsigned char)action_executing(object_index, _action_equipment) != 0 ? -1 : 0) & 2;
 }
 
-// @address 0x566708 ?jump_targeted_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580598 ?jump_targeted_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool jump_targeted_start(long actor_index, long script, cs_command *cmd, s_atom_control *atom, long unused)
 {
     bool result = false;
@@ -342,7 +342,7 @@ bool jump_targeted_start(long actor_index, long script, cs_command *cmd, s_atom_
 }
 
 
-// @address 0x5669e8 ?vehicle_atom_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580878 ?vehicle_atom_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool vehicle_atom_start(long actor_index, long script_index, cs_command *command, s_atom_control *control, long command_index)
 {
     bool result = false;
@@ -413,7 +413,7 @@ short recording_update(long actor_index, long object_index, cs_command *command,
     return result;
 }
 
-// @address 0x566cf0 ?action_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580b80 ?action_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short action_atom_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     short result = 0;
@@ -425,7 +425,7 @@ short action_atom_update(long actor_index, long unit_index, cs_command *command,
     return result;
 }
 
-// @address 0x566d88 ?vocalize_atom_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580c18 ?vocalize_atom_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool vocalize_atom_start(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long unused)
 {
     unit_speech_item speech;
@@ -464,7 +464,7 @@ static __forceinline void ai_atoms_actor_stop_path(long actor_index)
         ai_atoms_actor_path_clear(actor_index);
 }
 
-// @address 0x567088 ?approach_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580f18 ?approach_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool approach_start(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long script_index)
 {
     command_script_datum *script = datum_get<command_script_datum>(tls_command_script_data(), script_index);
@@ -480,7 +480,7 @@ bool approach_start(long actor_index, long unit_index, cs_command *command, s_at
     ai_atoms_actor_path_clear(actor_index);
     return true;
 }
-// @address 0x567160 ?approach_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580ff0 ?approach_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short approach_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long script_index)
 {
     command_script_datum *script = datum_get<command_script_datum>(tls_command_script_data(), script_index);
@@ -662,7 +662,7 @@ inline void ai_atoms_formation_setup(long actor_index, short formation, long ai_
     state->seat = seat;
 }
 
-// @address 0x566ef0 ?formation_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580d80 ?formation_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short formation_atom_update(long actor_index, long atom_index, cs_command *command, s_atom_control *control, long command_index)
 {
     short result = 2;
@@ -736,14 +736,14 @@ void approach_atom_handle_deleted_object(long actor_index, long script_index, lo
     cs_approach_reset(script_index);
 }
 
-// @address 0x567668 ?melee_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x5814f8 ?melee_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short melee_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     unsigned char executing = action_executing(datum_get<actor_datum>(actor_data, actor_index)->unit_index, _action_melee_ai);
     return (executing != '\0') ? 2 : 0;
 }
 
-// @address 0x5676c0 ?smash_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x581550 ?smash_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short smash_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     unsigned char executing = action_executing(datum_get<actor_datum>(actor_data, actor_index)->unit_index, _action_smash);
@@ -751,7 +751,7 @@ short smash_update(long actor_index, long unit_index, cs_command *command, s_ato
 }
 
 struct s_attached_point;
-// @address 0x5650c0 ?cs_movement_perform@@YA_NJPAUcs_command@@JPA_N@Z
+// @address 0x57ef50 ?cs_movement_perform@@YA_NJPAUcs_command@@JPA_N@Z
 bool cs_movement_perform(long actor_index, cs_command *command, long command_index, bool *failed)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -858,7 +858,7 @@ bool cs_movement_perform(long actor_index, cs_command *command, long command_ind
     }
     return v;
 }
-// @address 0x565518 ?move_atom_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x57f3a8 ?move_atom_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool move_atom_start(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -905,7 +905,7 @@ bool move_atom_start(long actor_index, long unit_index, cs_command *command, s_a
     return result;
 }
 
-// @address 0x5678a8 ?swarm_to_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x581738 ?swarm_to_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short swarm_to_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     real_point3d origin;
@@ -915,7 +915,7 @@ short swarm_to_update(long actor_index, long unit_index, cs_command *command, s_
     short result = distance > control->origin.x ? 2 : 0;
     return result;
 }
-// @address 0x567908 ?swarm_from_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x581798 ?swarm_from_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool swarm_from_start(long actor,long object,cs_command *command,s_atom_control *control,long unused)
 {
  bool result=false;
@@ -935,7 +935,7 @@ bool swarm_from_start(long actor,long object,cs_command *command,s_atom_control 
  }
  return result;
 }
-// @address 0x567a00 ?swarm_from_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x581890 ?swarm_from_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short swarm_from_update(long actor_index, long object_index, cs_command *command, s_atom_control *control, long unused)
 {
     short result = 2;
@@ -953,7 +953,7 @@ static __forceinline bool ai_atoms_recording_name_matches(const char *name, cons
     return ::csstricmp((char const *)(name), (char const *)(point_name)) == 0;
 }
 
-// @address 0x566bd8 ?recording_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580a68 ?recording_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool recording_start(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     struct scenario *scenario = global_scenario;
@@ -981,7 +981,7 @@ static const float ai_atoms_jump_delay = 0.5f;
 static const float ai_atoms_jump_zero = 0.0f;
 static const float ai_atoms_jump_low_threshold = 0.7f;
 
-// @address 0x5667c0 ?jump_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x580650 ?jump_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short jump_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     short result = 2;
@@ -1053,7 +1053,7 @@ static __forceinline float ai_atoms_move_dot(const real_vector2d *direction, con
     return direction->i * facing->i + direction->j * facing->j;
 }
 
-// @address 0x5656d8 ?move_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x57f568 ?move_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short move_atom_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     short result = 2;
@@ -1132,7 +1132,7 @@ short move_atom_update(long actor_index, long unit_index, cs_command *command, s
 }
 
 static const float ai_atoms_jump_delay_fraction = 0.33f;
-// @rdata 0x82024fd4 ai_atoms_degrees_to_radians
+// @rdata 0x82025034 ai_atoms_degrees_to_radians
 static const float ai_atoms_degrees_to_radians = 0.017453292f;
 static __forceinline bool ai_atoms_jump_object_airborne(long object_index)
 {
@@ -1156,11 +1156,11 @@ static __forceinline float ai_atoms_jump_scale(float value, float scale)
 
 static __forceinline float ai_atoms_jump_constant(const float *value);
 
-// @address 0x566530 ?jump_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x5803c0 ?jump_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool jump_start(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     const actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
-    // match: 0x566530: the game-time slot named directly below; TLS_GAME_TIME_GLOBALS flips the cos/sin fmuls operand tie
+    // match: 0x5803c0: the game-time slot named directly below; TLS_GAME_TIME_GLOBALS flips the cos/sin fmuls operand tie
     bool result = false;
     if (unit_index != actor->unit_index || actor->root_vehicle_index == -1)
     {
@@ -1186,9 +1186,9 @@ static __forceinline float ai_atoms_jump_constant(const float * value)
     return *value;
 }
 
-// @rdata 0x82021694 ai_atoms_swarm_max_distance
+// @rdata 0x82021784 ai_atoms_swarm_max_distance
 static const float ai_atoms_swarm_max_distance = 3.4028234663852886e+38f;
-// @rdata 0x82022518 ai_atoms_swarm_min_radius
+// @rdata 0x82022574 ai_atoms_swarm_min_radius
 static const float ai_atoms_swarm_min_radius = 0.3f;
 static __forceinline unsigned long ai_atoms_swarm_random_next(unsigned long *seed)
 {
@@ -1204,7 +1204,7 @@ static __forceinline float ai_atoms_swarm_random_range(unsigned long *seed, floa
     float random = ai_atoms_swarm_random_real(seed);
     return minimum + (maximum - minimum) * random;
 }
-// @address 0x567718 ?swarm_to_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x5815a8 ?swarm_to_start@@YA_NJJPAUcs_command@@PAUs_atom_control@@J@Z
 bool swarm_to_start(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     bool result = false;
@@ -1246,9 +1246,9 @@ bool swarm_to_start(long actor_index, long unit_index, cs_command *command, s_at
     return result;
 }
 
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float k_approach_zero = 0.0f;
-// @rdata 0x82022db8
+// @rdata 0x82022e14
 static const float k_approach_contact_distance = 0.4f;
 
 static __forceinline object_datum *ai_atoms_approach_object_get(long index)
@@ -1266,7 +1266,7 @@ static __forceinline long ai_atoms_approach_object_root(long index)
     return root;
 }
 
-// @address 0x565fb0 ?approach_object_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x57fe40 ?approach_object_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short approach_object_update(long actor_index, long unit_index, cs_command *command, s_atom_control *control, long command_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1301,7 +1301,7 @@ short approach_object_update(long actor_index, long unit_index, cs_command *comm
                     {
                         action_request request;
                         ai_atoms_action_request_clear(&request);
-                        // match: 0x565fb0: the request is cleared a second time before its type is set.
+                        // match: 0x57fe40: the request is cleared a second time before its type is set.
                         memset(&request, 0, sizeof(request));
                         request.type = _action_melee_ai;
                         request.melee_ai.melee_type = 0;

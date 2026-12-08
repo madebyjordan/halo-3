@@ -2,10 +2,10 @@
 // @flags /TP /O2 /Oc
 #include "memory/bitstream.h"
 #include "game/game_types.h"
-// @address 0x412e50 ?set@c_network_session_parameter_map_variant@@QAA_NPBVc_map_variant@@@Z
-// @address 0x412ff0 ?encode_update@c_network_session_parameter_map_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_map_variant@@@Z
-// @address 0x413120 ?encode_change_request@c_network_session_parameter_map_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_map_variant@@@Z
-// @address 0x413130 ?decode_change_request@c_network_session_parameter_map_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_map_variant@@@Z
+// @address 0x429958 ?set@c_network_session_parameter_map_variant@@QAA_NPBVc_map_variant@@@Z
+// @address 0x429af8 ?encode_update@c_network_session_parameter_map_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_map_variant@@@Z
+// @address 0x429c28 ?encode_change_request@c_network_session_parameter_map_variant@@EAAXPAVc_bitstream@@PBUs_network_session_parameter_map_variant@@@Z
+// @address 0x429c38 ?decode_change_request@c_network_session_parameter_map_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_map_variant@@@Z
 #include "cseries/cseries_types.h"
 #include <string.h>
 #include "main/levels.h"
@@ -59,7 +59,7 @@ void c_network_session_parameter_map_variant::encode_update(c_bitstream *packet,
         data->map_variant.encode(packet);
 }
 
-// @address 0x413100 network_session_parameter_map_variant_reset_data
+// @address 0x429c08 network_session_parameter_map_variant_reset_data
 extern "C" void network_session_parameter_map_variant_reset_data(
     void *, s_network_session_parameter_map_variant *data, const s_network_session_parameter_map_variant *variant)
 {
@@ -81,7 +81,7 @@ bool c_network_session_parameter_map_variant::decode_change_request(c_bitstream 
     return decode_update(packet, data);
 }
 
-// @address 0x413668 network_session_parameter_map_variant_reset_transmit_data
+// @address 0x42a170 network_session_parameter_map_variant_reset_transmit_data
 extern "C" void network_session_parameter_map_variant_reset_transmit_data(
     void *, s_network_session_parameter_saved_film_game_options *data,
     const s_network_session_parameter_saved_film_game_options *variant)
@@ -89,7 +89,7 @@ extern "C" void network_session_parameter_map_variant_reset_transmit_data(
     map_variant_reset_transient_state(&data->options.map_variant, (c_map_variant *)&variant->options.map_variant);
 }
 
-// @address 0x413040 ?decode_update@c_network_session_parameter_map_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_map_variant@@@Z
+// @address 0x429b48 ?decode_update@c_network_session_parameter_map_variant@@EAA_NPAVc_bitstream@@PAUs_network_session_parameter_map_variant@@@Z
 bool c_network_session_parameter_map_variant::decode_update(c_bitstream *packet, s_network_session_parameter_map_variant *data)
 {
     bool success = true;

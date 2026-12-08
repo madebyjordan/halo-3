@@ -1,9 +1,9 @@
-// @address 0x11df8d8 g_first_person_weapon_data
+// @address 0x12020d8 g_first_person_weapon_data
 // interfacelibxbox/interface.obj: from the records 0x47c298 0x47c348 0x47c3b0 0x47c3f8
 // @flags /TP /O2
-// @address 0x47c298 ?interface_initialize@@YAXXZ
-// @address 0x7c1b44 ?g_first_person_weapons_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z@@A
-// @address 0x7c1b50 ?g_first_person_weapon_orientations_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z@@A
+// @address 0x493218 ?interface_initialize@@YAXXZ
+// @address 0x7e25a4 ?g_first_person_weapons_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z@@A
+// @address 0x7e25b0 ?g_first_person_weapon_orientations_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z@@A
 
 #include "interface/first_person_weapons.h"
 #include "interface/interface.h"
@@ -41,12 +41,12 @@ void interface_initialize(void)
         .reserve_memory("campaign objectives", 0, 0x14, 0);
 }
 
-// @address 0x5bec98 ?interface_dispose@@YAXXZ
+// @address 0x233de8 ?interface_dispose@@YAXXZ
 void interface_dispose(void)
 {
 }
 
-// @address 0x47c348 ?interface_initialize_for_new_map@@YAXXZ
+// @address 0x4932c8 ?interface_initialize_for_new_map@@YAXXZ
 void interface_initialize_for_new_map()
 {
     first_person_weapons_initialize_for_new_map();
@@ -63,7 +63,7 @@ static __forceinline void interface_user_interface_objectives_dispose_from_old_m
 {
 }
 
-// @address 0x47c3b0
+// @address 0x493330
 void interface_dispose_from_old_map(void)
 {
     interface_first_person_weapons_dispose_from_old_map();
@@ -84,7 +84,7 @@ static __forceinline void interface_splitscreen_draw_rectangle(short top, short 
     rasterizer_quad_screenspace(points, 0xFF000000, NULL, 0, false);
 }
 
-// @address 0x47c3f8 ?interface_splitscreen_render@@YAXXZ
+// @address 0x493378 ?interface_splitscreen_render@@YAXXZ
 void interface_splitscreen_render(void)
 {
     long player_count = players_get_active_user_count();

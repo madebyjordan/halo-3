@@ -43,13 +43,13 @@
 struct s_effect_camera_info;
 
 extern "C" {
-// @address 0x81dc04 g_view_stack
-// @address 0x8c4878 g_effect_camera_world_info
+// @address 0x83f770 g_view_stack
+// @address 0x8e68d0 g_effect_camera_world_info
 }
 
 
 
-// @address 0x17eaf8 render_occlusions_setup_depth_target
+// @address 0x18eb70 render_occlusions_setup_depth_target
 void render_occlusions_setup_depth_target(long unused, long x1, long y1)
 {
     c_rasterizer::set_depth_stencil_surface((c_rasterizer::e_surface)2);
@@ -76,7 +76,7 @@ extern "C" {
 }
 
 
-// @address 0x46a2b0 ?compute_visibility@c_occlusion_view@@UAAXPBTreal_point3d@@@Z
+// @address 0x4810d0 ?compute_visibility@c_occlusion_view@@UAAXPBTreal_point3d@@@Z
 void c_occlusion_view::compute_visibility(const real_point3d *point)
 {
     s_visibility_input buffer;
@@ -143,7 +143,7 @@ static __forceinline void render_occlusions()
     c_structure_renderer::render_cluster_parts(_entry_point_shadow_generate, 2);
 }
 
-// @address 0x46a390 ?render@c_occlusion_view@@UAAXPBTreal_point3d@@@Z
+// @address 0x4811b0 ?render@c_occlusion_view@@UAAXPBTreal_point3d@@@Z
 void c_occlusion_view::render(const real_point3d *point)
 {
     c_visible_items::push_marker();

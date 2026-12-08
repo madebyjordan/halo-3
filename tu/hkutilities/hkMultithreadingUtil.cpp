@@ -1,24 +1,24 @@
 // hkutilities/hkMultithreadingUtil.obj: from the records 0x619f78 0x619fa0 0x61a000 0x61a020 0x61a0c0 0x61a0c8 0x61a140 0x61a198 0x61a1e0 0x61a258 0x61a2e0 0x61a2e8 0x61a340 0x61a3d0 0x61a4c8 0x61a570 0x61a960 0x61aa38 0x61ab08 0x61ab70 0x61ac38
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x619f78 ??0phys_multithreading_util_desc@@QAA@XZ
-// @address 0x619fa0 ??0worker_thread_data@phys_multithreading_util@@QAA@XZ
-// @address 0x61a000 ?attach_world@phys_multithreading_util@@QAAXPAVphys_world@@@Z
-// @address 0x61a020 ?detach_world@phys_multithreading_util@@QAAXXZ
-// @address 0x61a0c0 ?set_frame_time_marker@phys_multithreading_util@@QAAXM@Z
-// @address 0x61a0c8 ?begin_world_step@phys_multithreading_util@@QAAXM@Z
-// @address 0x61a140 ?wait_for_step_world@phys_multithreading_util@@QAAXXZ
-// @address 0x61a198 ?wait_for_init_done@phys_multithreading_util@@QAAXXZ
-// @address 0x61a1e0 ?step_world@phys_multithreading_util@@QAAXM@Z
-// @address 0x61a258 ?quit_multithreading@phys_multithreading_util@@IAAXXZ
-// @address 0x61a2e0 ?get_thread_count@phys_multithreading_util@@QAAHXZ
-// @address 0x61a2e8 ?reassign_thread_tokens@phys_multithreading_util@@IAAXXZ
-// @address 0x61a340 ?remove_worker_thread@phys_multithreading_util@@IAA?AW4phys_result@@XZ
-// @address 0x61a3d0 ??0State@phys_multithreading_util@@QAA@XZ
-// @address 0x61a4c8 ??1phys_multithreading_util@@QAA@XZ
-// @address 0x61aa38 ?add_worker_thread@phys_multithreading_util@@IAA?AW4phys_result@@XZ
-// @address 0x61ab08 ??0phys_multithreading_util@@QAA@ABUphys_multithreading_util_desc@@@Z
-// @address 0x61ac38 ??1State@phys_multithreading_util@@QAA@XZ
+// @address 0x630178 ??0phys_multithreading_util_desc@@QAA@XZ
+// @address 0x6301a0 ??0worker_thread_data@phys_multithreading_util@@QAA@XZ
+// @address 0x630200 ?attach_world@phys_multithreading_util@@QAAXPAVphys_world@@@Z
+// @address 0x630220 ?detach_world@phys_multithreading_util@@QAAXXZ
+// @address 0x6302c0 ?set_frame_time_marker@phys_multithreading_util@@QAAXM@Z
+// @address 0x6302c8 ?begin_world_step@phys_multithreading_util@@QAAXM@Z
+// @address 0x630340 ?wait_for_step_world@phys_multithreading_util@@QAAXXZ
+// @address 0x630398 ?wait_for_init_done@phys_multithreading_util@@QAAXXZ
+// @address 0x6303e0 ?step_world@phys_multithreading_util@@QAAXM@Z
+// @address 0x630458 ?quit_multithreading@phys_multithreading_util@@IAAXXZ
+// @address 0x6304e0 ?get_thread_count@phys_multithreading_util@@QAAHXZ
+// @address 0x6304e8 ?reassign_thread_tokens@phys_multithreading_util@@IAAXXZ
+// @address 0x630540 ?remove_worker_thread@phys_multithreading_util@@IAA?AW4phys_result@@XZ
+// @address 0x6305d0 ??0State@phys_multithreading_util@@QAA@XZ
+// @address 0x6306c8 ??1phys_multithreading_util@@QAA@XZ
+// @address 0x630c38 ?add_worker_thread@phys_multithreading_util@@IAA?AW4phys_result@@XZ
+// @address 0x630d08 ??0phys_multithreading_util@@QAA@ABUphys_multithreading_util_desc@@@Z
+// @address 0x630e38 ??1State@phys_multithreading_util@@QAA@XZ
 #include <xtl.h>
 #include "phys/phys_base_types.h"
 #include <vectorintrinsics.h>
@@ -230,11 +230,11 @@ phys_multithreading_util::State::~State()
 {
 }
 
-// @address 0x1b65a8 ?havok_thread_user_data_get@@YAPAXJ@Z
+// @address 0x26fa68 ?havok_thread_user_data_get@@YAPAXJ@Z
 
 
 
-// @address 0x61a570 ?worker_thread_main@@YAPAXPAX@Z
+// @address 0x630770 ?worker_thread_main@@YAPAXPAX@Z
 void *worker_thread_main(void *v)
 {
     INT_PTR thread_index = reinterpret_cast<INT_PTR>(v);
@@ -344,7 +344,7 @@ void *worker_thread_main(void *v)
     return 0;
 }
 
-// @address 0x61a960 ?init_multithreading@phys_multithreading_util@@IAAXPAVphys_world@@H@Z
+// @address 0x630b60 ?init_multithreading@phys_multithreading_util@@IAAXPAVphys_world@@H@Z
 void phys_multithreading_util::init_multithreading(phys_world *world, int worker_thread_count)
 {
     attach_world(world);
@@ -382,7 +382,7 @@ static __forceinline phys_result remove_thread_inline(phys_multithreading_util *
     return PHYS_FAILURE;
 }
 
-// @address 0x61ab70 ?set_thread_count@phys_multithreading_util@@QAAHH@Z
+// @address 0x630d70 ?set_thread_count@phys_multithreading_util@@QAAHH@Z
 int phys_multithreading_util::set_thread_count(int worker_thread_count)
 {
     while (m_state.m_thread_count < worker_thread_count && PHYS_SUCCESS == add_worker_thread()) { }

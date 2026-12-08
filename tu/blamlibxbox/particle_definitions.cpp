@@ -41,7 +41,7 @@ typedef char particle_location_size[(sizeof(s_particle_location_datum) == 0x60) 
 typedef char particle_location_matrix_offset[(offsetof(s_particle_location_datum, matrix) == 0x18) ? 1 : -1];
 typedef char particle_location_radius_offset[(offsetof(s_particle_location_datum, bounding_sphere_radius) == 0x5c) ? 1 : -1];
 
-// @address 0x182710 particle_emitter_gpu_render_callback
+// @address 0x192788 particle_emitter_gpu_render_callback
 extern "C" void particle_emitter_gpu_render_callback(const void *data, long user_data)
 {
     static_cast<const c_particle_emitter_gpu *>(data)->render();
@@ -51,7 +51,7 @@ extern "C" void particle_emitter_gpu_render_callback(const void *data, long user
 
 
 
-// @address 0x180b70 particle_emitter_render
+// @address 0x190be8 particle_emitter_render
 // Per-emitter body of March c_particle_definition::render_particles (the caller loops over locations/emitters).
 extern "C" void particle_emitter_render(c_particle_emitter *emitter, long pass)
 {

@@ -10,8 +10,8 @@
 #include "math/real_math.h"
 #include "objects/object_datum.h"
 #include "objects/object_placement.h"
-// @address 0x10ed60 ?scenery_preprocess_root_node_matrix@@YAXJPAUreal_matrix4x3@@@Z
-// @address 0x10ee20 scenery_animation_has_active_overlay
+// @address 0x11ec28 ?scenery_preprocess_root_node_matrix@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x11ece8 scenery_animation_has_active_overlay
 #include <ppcintrinsics.h>
 #include <stdlib.h>
 #include "objects/objects.h"
@@ -31,7 +31,7 @@
 typedef char scenery_layout_33[(sizeof(s_scenery_object) == 0x170) ? 1 : -1];
 typedef char scenery_layout_34[(offsetof(s_scenery_object, instance_index) == 0x168) ? 1 : -1];
 typedef char scenery_layout_35[(offsetof(s_scenery_object, linked_object_index) == 0x16c) ? 1 : -1];
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
 
 #include "models/model_types.h"
 
@@ -57,14 +57,14 @@ extern "C" bool scenery_animation_has_active_overlay(long scenery_index)
          (unsigned short)animation_manager->m_transition_channel.m_animation_id.m_animation_index < 0x8000;
 }
 
-// @address 0x360f88 ?scenery_animation_clear_pending_index@@YAXJ@Z
+// @address 0x376e68 ?scenery_animation_clear_pending_index@@YAXJ@Z
 void scenery_animation_clear_pending_index(long scenery_index)
 {
   s_scenery_object *scenery = (s_scenery_object *)object_get(scenery_index);
   scenery->instance_index = -1;
 }
 
-// @address 0x360fb0 ?scenery_place@@YAXJPAUs_scenario_scenery@@@Z
+// @address 0x376e90 ?scenery_place@@YAXJPAUs_scenario_scenery@@@Z
 void scenery_place(long scenery_index, s_scenario_scenery *scenario_scenery)
 {
   short pathfinding_policy = 3;
@@ -106,9 +106,9 @@ void scenery_place(long scenery_index, s_scenario_scenery *scenario_scenery)
   object_update_collision_culling(scenery_index);
 }
 
-// @address 0xebb20 ?object_animation_callback@@YAXPBUs_animation_event_data@@J@Z
+// @address 0xfb978 ?object_animation_callback@@YAXPBUs_animation_event_data@@J@Z
 
-// @rdata 0x8202af7c
+// @rdata 0x8202b4d4
 static const float k_scenery_animation_frames_per_second = 30.0f;
 
 static __forceinline c_animation_manager *scenery_get_animation_manager(long scenery_index, const object_header_block_reference *reference)
@@ -118,7 +118,7 @@ static __forceinline c_animation_manager *scenery_get_animation_manager(long sce
   return (c_animation_manager *)((char *)scenery + (short)offset);
 }
 
-// @address 0xec248 ?scenery_update@@YA_NJ@Z
+// @address 0xfc0a0 ?scenery_update@@YA_NJ@Z
 bool scenery_update(long scenery_index)
 {
   bool requires_motion = false;
@@ -143,7 +143,7 @@ bool scenery_update(long scenery_index)
   return requires_motion;
 }
 
-// @address 0x361150 ?scenery_animation_get_ticks_remaining_for_scripting@@YAFJ@Z
+// @address 0x377030 ?scenery_animation_get_ticks_remaining_for_scripting@@YAFJ@Z
 short scenery_animation_get_ticks_remaining_for_scripting(long scenery_index)
 {
   short result = 0;
@@ -184,7 +184,7 @@ static __forceinline c_animation_manager *scenery_manager(long scenery_index, co
   unsigned short offset = (unsigned short)reference->offset;
   return (c_animation_manager *)((char *)scenery + (short)offset);
 }
-// @address 0xdc180 ?scenery_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0xebfd0 ?scenery_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool scenery_new(long scenery_index, object_placement_data *placement_data, bool *)
 {
   s_scenery_object *scenery = (s_scenery_object *)object_get(scenery_index);
@@ -212,7 +212,7 @@ bool scenery_new(long scenery_index, object_placement_data *placement_data, bool
 }
 
 
-// @address 0x3610a0 ?scenery_animation_start_idle@@YAXJ@Z
+// @address 0x376f80 ?scenery_animation_start_idle@@YAXJ@Z
 void scenery_animation_start_idle(long scenery_index)
 {
   s_scenery_object *scenery = (s_scenery_object *)object_get(scenery_index);
@@ -243,7 +243,7 @@ static __forceinline long scenery_get_graph_tag_index(c_animation_manager *manag
 static __forceinline const c_model_animation_graph *scenery_get_graph(c_animation_manager *manager)
 {
   long graph_tag_index = scenery_get_graph_tag_index(manager);
-  // match: 0x361278: preserve the frame-time temporary operand rank through the graph pointer reference.
+  // match: 0x377158: preserve the frame-time temporary operand rank through the graph pointer reference.
   const c_model_animation_graph *const &graph = (const c_model_animation_graph *)tag_get(0, graph_tag_index);
   return graph;
 }
@@ -271,7 +271,7 @@ static __forceinline void scenery_set_state_position(c_animation_manager *manage
     ((c_animation_channel *)manager)->set_frame_position(authored_time * k_scenery_animation_frames_per_second);
 }
 
-// @address 0x361278 ?scenery_animation_start_private@@YA_NJJJFJ_N0@Z
+// @address 0x377158 ?scenery_animation_start_private@@YA_NJJJFJ_N0@Z
 bool scenery_animation_start_private(
     long scenery_index, long graph_index, long animation_name, short frame_index, long linked_object_index, bool repeat, bool interpolate)
 {

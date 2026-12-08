@@ -1,10 +1,10 @@
 // networkinglibxbox/network_search.obj: from the records 0x402b40 0x402bc0 0x402d88
 // @flags /TP /O2
-// @address 0x402b40 ?network_search_session@@YAPAUs_available_session@@J@Z
-// @address 0x402bc0 network_search_begin
-// @address 0x402d88 ?network_search_end@@YAXXZ
-// @address 0x80608 GetTickCount
-// @address 0x403278 ?release_storage@c_session_tracker@@QAAXXZ
+// @address 0x419888 ?network_search_session@@YAPAUs_available_session@@J@Z
+// @address 0x419908 network_search_begin
+// @address 0x419ad0 ?network_search_end@@YAXXZ
+// @address 0x90608 GetTickCount
+// @address 0x419fc0 ?release_storage@c_session_tracker@@QAAXXZ
 #include "cseries/cseries_types.h"
 #include "networking/session_tracker_globals_types.h"
 #include "networking/logic/logic_session_tracker.h"
@@ -28,7 +28,7 @@
 #if !defined(_XBOX) || defined(__clang__)
 #include "networking/logic/network_search_globals.h"
 #endif
-// @address 0x80a2e4 g_network_search_globals
+// @address 0x82be1c g_network_search_globals
 #if defined(_XBOX) && !defined(__clang__)
 static s_available_squad_globals g_network_search_globals;
 #else
@@ -173,14 +173,14 @@ extern "C" bool network_search_begin(long controller)
     case 0: result = network_search_broadcast_search_begin(controller, g.count, g.slots); break;
     case 1: result = network_search_recruiting_search_begin(controller, g.flags, g.count, g.slots); break;
     case 2: result = true; break;
-    // match: 0x402bc0: without it the switch gains a cmplwi 3/bge range check before the jump table
+    // match: 0x419908: without it the switch gains a cmplwi 3/bge range check before the jump table
     default: __assume(0);
     }
   }
   return result;
 }
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
 static __forceinline void network_search_recruiting_search_end()
 {
@@ -188,12 +188,12 @@ static __forceinline void network_search_recruiting_search_end()
   long start = g.seeker.start_time;
   long now = g_network_time_globals.enabled ? g_network_time_globals.time : GetTickCount();
   g.matchmaking_quality.m_search_time = (now - start) / 1000;
-  // match: 0x402d88: direct flag-byte access preserves the elapsed-time/flag-test schedule.
+  // match: 0x419ad0: direct flag-byte access preserves the elapsed-time/flag-test schedule.
   if (g.seeker.flags.m_storage & 4)
     g.seeker.flags.m_storage &= ~4;
   ((c_session_tracker *)&session_tracker_globals)->release_storage();
   g.seeker.flags.m_storage &= ~1;
-  // match: 0x402d88: spelled `= false`, the zero is hoisted into nonvolatile r28 and the frame grows 112->128B
+  // match: 0x419ad0: spelled `= false`, the zero is hoisted into nonvolatile r28 and the frame grows 112->128B
   g.enabled = (bool)(_rotl(g.seeker.flags.m_storage & ~1u, 32) & 1);
 }
 

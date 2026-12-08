@@ -30,7 +30,7 @@
 #include "render/render_structure_globals_types.h"
 #include "render/render_object_globals_types.h"
 #include "render/render_texture_camera_view_globals.h"
-// @address 0x8368d0 g_player_render_tuning
+// @address 0x85843c g_player_render_tuning
 #include "rasterizer/dx9/rasterizer_dx9_device.h"
 #include "rasterizer/rasterizer_render_targets.h"
 #include "render_methods/render_method_submit_globals.h"
@@ -96,7 +96,7 @@ static __forceinline long render_texture_camera_get_target_object_index()
     return object_index;
 }
 
-// @address 0x466760 ?compute_visibility@c_texture_camera_view@@UAAXJ@Z
+// @address 0x47d568 ?compute_visibility@c_texture_camera_view@@UAAXJ@Z
 void c_texture_camera_view::compute_visibility(long user_index)
 {
     c_texture_camera_view *view = this;
@@ -124,7 +124,7 @@ static __forceinline void render_texture_camera_view_begin(rectangle2d rectangle
     c_rasterizer::set_scissor_rect(&rectangle2);
     g_rasterizer_last_rectangles.scissor = rectangle2;
 }
-// @address 0x45db10 ?render_setup_internal@c_lightmap_shadows_view@@QBAXXZ
+// @address 0x460220 ?render_setup_internal@c_lightmap_shadows_view@@QBAXXZ
 void c_lightmap_shadows_view::render_setup_internal() const
 {
     render_texture_camera_view_begin(get_rasterizer_camera()->fullscreen_pixel_bounds, get_rasterizer_camera()->fullscreen_pixel_bounds);
@@ -183,7 +183,7 @@ static __forceinline void render_texture_camera_object_pop()
 }
 
 
-// @address 0x466e58 texture_camera_view_render_texture_camera
+// @address 0x47dc78 texture_camera_view_render_texture_camera
 extern "C" void texture_camera_view_render_texture_camera(c_texture_camera_view *view, long view_index)
 {
     player_view_setup_lighting(view_index, view->view_index);
@@ -211,7 +211,7 @@ struct D3DDevice;
 struct D3DSurface;
 
 
-// @address 0x466828 ?render_submit_visibility@c_texture_camera_view@@UAAXXZ
+// @address 0x47d630 ?render_submit_visibility@c_texture_camera_view@@UAAXXZ
 void c_texture_camera_view::render_submit_visibility()
 {
     bool visible = (m_flags & 0x80) != 0;
@@ -229,24 +229,24 @@ void c_texture_camera_view::render_submit_visibility()
 
 
 extern "C" {
-// @address 0x8c484b g_texture_camera_render_active
+// @address 0x8e68a7 g_texture_camera_render_active
 unsigned char g_texture_camera_render_active;
-// @address 0x73a15c g_render_method_submit_cached_definition_index
-// @address 0x81dc04 g_view_stack
+// @address 0x75a15c g_render_method_submit_cached_definition_index
+// @address 0x83f770 g_view_stack
 
-// @address 0x730e44 g_texture_camera_exposure
+// @address 0x750e44 g_texture_camera_exposure
 float g_texture_camera_exposure = 1.0f;
-// @address 0x730e48 g_texture_camera_exposure_multiplier
+// @address 0x750e48 g_texture_camera_exposure_multiplier
 float g_texture_camera_exposure_multiplier = 1.0f;
 }
-// @address 0x7bb5c8 g_albedo_buffer_source_texture
+// @address 0x7dc02c g_albedo_buffer_source_texture
 c_rasterizer_texture_ref g_albedo_buffer_source_texture;
-// @address 0x7bb5cc g_normal_buffer_source_texture
+// @address 0x7dc030 g_normal_buffer_source_texture
 c_rasterizer_texture_ref g_normal_buffer_source_texture;
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_render_texture_camera_one = 1.0f;
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float k_render_texture_camera_zero = 0.0f;
 
 static __forceinline void render_texture_camera_build_simple_lights(c_lights_view *lights)
@@ -292,7 +292,7 @@ static __forceinline void render_texture_camera_render_lights(c_lights_view *lig
         void *))render_lights_render_light);
 }
 
-// @address 0x466870 ?render@c_texture_camera_view@@UAAXXZ
+// @address 0x47d678 ?render@c_texture_camera_view@@UAAXXZ
 void c_texture_camera_view::render()
 {
     c_texture_camera_view *view = this;
@@ -403,7 +403,7 @@ void c_texture_camera_view::render()
 extern "C" {
 }
 
-// @address 0x466650 ?render_setup@c_texture_camera_view@@UAAXXZ
+// @address 0x47d458 ?render_setup@c_texture_camera_view@@UAAXXZ
 void c_texture_camera_view::render_setup()
 {
     c_texture_camera_view *view = this;
@@ -429,10 +429,10 @@ void c_texture_camera_view::render_setup()
 }
 
 extern "C" {
-// @address 0x730e40 g_texture_camera_near_clip
+// @address 0x750e40 g_texture_camera_near_clip
 float g_texture_camera_near_clip = 0.001f;
 }
-// @address 0x4664e8 ?setup_camera@c_texture_camera_view@@QAAXPBUs_observer_result@@J@Z
+// @address 0x47d2f0 ?setup_camera@c_texture_camera_view@@QAAXPBUs_observer_result@@J@Z
 void c_texture_camera_view::setup_camera(const s_observer_result *observer, long user_index)
 {
     render_camera *camera = &rasterizer_camera;

@@ -202,7 +202,7 @@ main :: proc() {
 	if have_defined {
 		for name in read_lines(os.args[5]) {
 			va, ok := lookup_va(ms_name(name, coff), c_prefix, va_of)
-			if !ok || (va >= IMAGE_BASE + 0x80000 && va < IMAGE_BASE + 0x720000) do continue // code
+			if !ok || (va >= IMAGE_BASE + 0x90000 && va < IMAGE_BASE + 0x740000) do continue // code
 			list := defined_at[va]
 			append(&list, name)
 			defined_at[va] = list
@@ -277,7 +277,7 @@ main :: proc() {
 		// On Win64 COFF, RIP-relative data references also use IMAGE_REL_AMD64_REL32; a symbol with a known
 		// non-code VA in data-owners.tsv or // @address is data, not a function.
 		is_known_data := false
-		if va, ok := lookup_va(ms, c_prefix, va_of); ok && (va < IMAGE_BASE + 0x80000 || va >= IMAGE_BASE + 0x720000) {
+		if va, ok := lookup_va(ms, c_prefix, va_of); ok && (va < IMAGE_BASE + 0x90000 || va >= IMAGE_BASE + 0x740000) {
 			is_known_data = true
 		}
 		kind := classify(ms, (!is_known_data && (called[name] || (!referenced[name] && !imported[name]))) || retail_code[neutral])

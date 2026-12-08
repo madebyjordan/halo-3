@@ -1,18 +1,18 @@
 // hkcollide/hkPhantomAgent.obj: from the records 0x634cf0 0x634d80 0x634d88 0x634da0 0x634dc0 0x634dc8 0x634dd0 0x634dd8 0x634de0 0x634e60 0x634f90 0x635080
 // @flags /TP /O2 /Oc
 #include "phys/phys_base.h"
-// @address 0x634cf0 ?cleanup@phys_volume_agent@@UAAXAAVphys_constraint_owner@@@Z
-// @address 0x634d80 ?process_collision@phys_volume_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
-// @address 0x634d88 ?get_penetrations@phys_volume_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x634da0 ?static_penetrations@phys_volume_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x634dc0 ?get_closest_points@phys_volume_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
-// @address 0x634dc8 ?static_closest_points@phys_volume_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
-// @address 0x634dd0 ?sweep_cast@phys_volume_agent@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x634dd8 ?static_sweep_cast@phys_volume_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x634de0 ??0phys_volume_agent@@IAA@ABVphys_collision_proxy@@0PAVphys_contact_manager@@@Z
-// @address 0x634e60 ?create_volume_agent@phys_volume_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x634f90 ?create_no_volume_agent@phys_volume_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x635080 ?register_agent@phys_volume_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x64ada0 ?cleanup@phys_volume_agent@@UAAXAAVphys_constraint_owner@@@Z
+// @address 0x64ae30 ?process_collision@phys_volume_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x64ae38 ?get_penetrations@phys_volume_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x64ae50 ?static_penetrations@phys_volume_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x64ae70 ?get_closest_points@phys_volume_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x64ae78 ?static_closest_points@phys_volume_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x64ae80 ?sweep_cast@phys_volume_agent@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x64ae88 ?static_sweep_cast@phys_volume_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x64ae90 ??0phys_volume_agent@@IAA@ABVphys_collision_proxy@@0PAVphys_contact_manager@@@Z
+// @address 0x64af10 ?create_volume_agent@phys_volume_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x64b040 ?create_no_volume_agent@phys_volume_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x64b130 ?register_agent@phys_volume_agent@@SAXPAVphys_dispatcher@@@Z
 #include "phys/phys_collide.h"
 #include "phys/phys_agent.h"
 

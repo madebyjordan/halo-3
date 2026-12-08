@@ -2,13 +2,13 @@
 // @flags /TP /O2 /Oc
 #include "memory/static_arrays.h"
 #include "networking/transport/transport_globals.h"
-// @address 0x3a0c80 ?transport_security_initialize@@YAXXZ
-// @address 0x3a1138 ?transport_secure_connection_initiate@@YA_NPBUtransport_address@@@Z
-// @address 0x3a10b0 ?transport_secure_address_get_local_machine_id@@YA_KXZ
-// @address 0x3a1398 ?transport_secure_address_to_string@@YAPADPBUs_transport_secure_address@@PADJ_N2@Z
-// @address 0x3a1298 ?transport_secure_random@@YAXJPAE@Z
-// @address 0x3a1338 ?transport_local_machine_nonce_get@@YA_KXZ
-// @address 0x3a82e8 transport_security_get_address_strings
+// @address 0x3b6b00 ?transport_security_initialize@@YAXXZ
+// @address 0x3b6fb8 ?transport_secure_connection_initiate@@YA_NPBUtransport_address@@@Z
+// @address 0x3b6f30 ?transport_secure_address_get_local_machine_id@@YA_KXZ
+// @address 0x3b7218 ?transport_secure_address_to_string@@YAPADPBUs_transport_secure_address@@PADJ_N2@Z
+// @address 0x3b7118 ?transport_secure_random@@YAXJPAE@Z
+// @address 0x3b71b8 ?transport_local_machine_nonce_get@@YA_KXZ
+// @address 0x3be6f8 transport_security_get_address_strings
 #include <string.h>   /* csmemset/csmemcpy = the memset/memcpy intrinsics */
 
 #include "networking/online/online_xenon.h"
@@ -25,11 +25,11 @@
 #include "networking/transport/transport_security_storage.h"
 #include "math/random_math.h"
 #include "math/random_math_range.h"
-// @address 0x7fc368 g_transport_security_globals
-// @address 0x1f6c58 ?generate_random_seed@@YAKXZ
+// @address 0x81d3e8 g_transport_security_globals
+// @address 0x2073a8 ?generate_random_seed@@YAKXZ
 
 extern "C" {
-// @address 0x119afb4 transport_secure_identifier_string
+// @address 0x11bd74c transport_secure_identifier_string
 char transport_secure_identifier_string[32];
 }
 
@@ -256,7 +256,7 @@ void transport_secure_random(long random_length, unsigned char *random_data)
     }
 }
 
-// @address 0x3a1250 transport_secure_nonce_generate
+// @address 0x3b70d0 transport_secure_nonce_generate
 extern "C" unsigned __int64 transport_secure_nonce_generate(void)
 {
     unsigned __int64 value;

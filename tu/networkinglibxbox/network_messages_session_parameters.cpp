@@ -1,9 +1,9 @@
-// @address 0x8c4488 g_network_session_parameter_message_types
+// @address 0x8e64e4 g_network_session_parameter_message_types
 // networkinglibxbox/network_messages_session_parameters.obj: from the records 0x3f2ef0 0x3f2fb0 0x3f2fb8 0x3f3050
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
 #include "memory/bitstream.h"
 #include "networking/session/network_session_parameters.h"
 #include "math/real_math_types.h"

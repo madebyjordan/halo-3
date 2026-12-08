@@ -18,7 +18,7 @@
 #include "networking/logic/life_cycle/life_cycle_handler_joining.h"
 
 
-// @address 0x3e36c8 ?update_for_state_transition@c_life_cycle_state_handler_joining@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3fc420 ?update_for_state_transition@c_life_cycle_state_handler_joining@@UAA?AW4e_life_cycle_state_transition_type@@XZ
 e_life_cycle_state_transition_type c_life_cycle_state_handler_joining::update_for_state_transition()
 {
     e_life_cycle_state_transition_type transition = _life_cycle_state_transition_continue;
@@ -38,7 +38,7 @@ e_life_cycle_state_transition_type c_life_cycle_state_handler_joining::update_fo
     }
     return transition;
 }
-// @address 0x3e33d0 ?update@c_life_cycle_state_handler_leaving@@UAAXXZ
+// @address 0x3fc128 ?update@c_life_cycle_state_handler_leaving@@UAAXXZ
 // The update slot of this class's vtable (0x44498 + 4; its get_state_string 0x3a1750 is the leaving handler's).
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" void port_bots_host_leaving(void *network_session);
@@ -70,7 +70,7 @@ void c_life_cycle_state_handler_leaving::update()
 extern "C" {
 }
 struct s_networking_join_data;
-// @address 0x3e3560 ?enter@c_life_cycle_state_handler_leaving@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3fc2b8 ?enter@c_life_cycle_state_handler_leaving@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_leaving::enter(c_life_cycle_state_handler *from_handler, long entry_data_size, void *entry_data)
 {
     c_life_cycle_state_handler_leaving *handler = this;
@@ -91,7 +91,7 @@ void c_life_cycle_state_handler_leaving::enter(c_life_cycle_state_handler *from_
     if (g_network_join_data.join_queue_mode != _network_join_closed_to_all_joins) network_join_flush_join_queue();
     g_network_join_data.join_queue_mode = _network_join_closed_to_all_joins;
 }
-// @address 0x3e3768 ?enter@c_life_cycle_state_handler_joining@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3fc4c0 ?enter@c_life_cycle_state_handler_joining@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_joining::enter(c_life_cycle_state_handler *from_handler, long entry_data_size, void *entry_data)
 {
     c_life_cycle_state_handler_joining *handler = this;
@@ -112,7 +112,7 @@ void c_life_cycle_state_handler_joining::enter(c_life_cycle_state_handler *from_
         handler->m_game_mode = 2;
     g_user_interface_networking_globals.start_state = 0;
 }
-// @address 0x3e34c0 ?update_for_state_transition@c_life_cycle_state_handler_leaving@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3fc218 ?update_for_state_transition@c_life_cycle_state_handler_leaving@@UAA?AW4e_life_cycle_state_transition_type@@XZ
 e_life_cycle_state_transition_type c_life_cycle_state_handler_leaving::update_for_state_transition()
 {
     e_life_cycle_state_transition_type transition = _life_cycle_state_transition_continue;
@@ -128,7 +128,7 @@ e_life_cycle_state_transition_type c_life_cycle_state_handler_leaving::update_fo
     return transition;
 }
 
-// @address 0x3e3620 ?update@c_life_cycle_state_handler_joining@@UAAXXZ
+// @address 0x3fc378 ?update@c_life_cycle_state_handler_joining@@UAAXXZ
 void c_life_cycle_state_handler_joining::update()
 {
     c_life_cycle_state_manager *manager = get_manager();

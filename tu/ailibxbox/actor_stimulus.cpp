@@ -15,7 +15,7 @@
 #include "ai/squad_leader.h"
 #include "objects/object_definitions.h"
 #include "math/real_math_constants.h"
-// @address 0x3aa90 k_real_math_origin3d
+// @address 0x3b08c k_real_math_origin3d
 #include "ai/actor_datum.h"
 #include "ai/character_properties_types.h"
 #include "ai/ai_information_data.h"
@@ -51,31 +51,31 @@
 #include "game/game_time_inline.h"
 #include "objects/object_header.h"
 #include "objects/object_type_access.h"
-// @address 0xaf858 ?actor_stimulus_allegiance_update@@YAXJJ@Z
-// @address 0xb4f70 ?stimulus_register@@YA_NJW4e_behavior_stimulus@@FF@Z
-// @address 0xbf420 ?actor_stimuli_update@@YAXJ@Z
-// @address 0x513b38 ?actor_stimulus_surprise@@YAXJFJPBTreal_vector3d@@@Z
-// @address 0x513ca8 ?actor_stimulus_prop_acknowledged@@YAXJJ_N@Z
-// @address 0x513dd8 ?actor_stimulus_acknowledged_danger_zone@@YAXJJE@Z
-// @address 0x513fc8 ?actor_stimulus_friend_body_sighted@@YAXJJ@Z
-// @address 0xb50a0 ?actor_perception_danger_zone_interesting@@YA_NJJMF@Z
-// @address 0x502e70 ?actor_initiate_combat@@YAXJ@Z
-// @address 0xae678 ?normalize2d@@YAMPATreal_vector2d@@@Z
-// @address 0x3559c8 ?motor_animation_busy@@YA_NJ@Z
-// @address 0xaf9f0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
-// @address 0xc1188 ?prop_find_pathfinding_location@@YAXJJ@Z
-// @address 0x514268 ?prop_orphan@@YAXJJ_N@Z
-// @address 0x514600 ?actor_stimulus_tracking_or_locking@@YAXJJF@Z
-// @address 0x9c9f8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xae150 ?character_definition_movement_properties_get@@YAPAUcharacter_movement_properties@@J@Z
-// @address 0x564b68 ?prop_dialogue_event_internal@@YAXJJW4e_prop_dialogue_event@@FM@Z
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x514898 ?actor_stimulus_switched_danger_zone@@YAXJJ@Z
-// @address 0x514a28 ?actor_stimulus_damage@@YAXJFJJMPBTreal_vector3d@@@Z
-// @address 0x514bd8 ?actor_stimulus_heard_shooting@@YAXJJJ@Z
-// @address 0x514ed8 ?actor_stimulus_prop_just_killed@@YAXJJJ@Z
-// @address 0x515070 ?actor_stimulus_vehicle_eviction@@YAXJJ@Z
+// @address 0xbf638 ?actor_stimulus_allegiance_update@@YAXJJ@Z
+// @address 0xc4d58 ?stimulus_register@@YA_NJW4e_behavior_stimulus@@FF@Z
+// @address 0xcf210 ?actor_stimuli_update@@YAXJ@Z
+// @address 0x52d978 ?actor_stimulus_surprise@@YAXJFJPBTreal_vector3d@@@Z
+// @address 0x52dae8 ?actor_stimulus_prop_acknowledged@@YAXJJ_N@Z
+// @address 0x52dc18 ?actor_stimulus_acknowledged_danger_zone@@YAXJJE@Z
+// @address 0x52de08 ?actor_stimulus_friend_body_sighted@@YAXJJ@Z
+// @address 0xc4e88 ?actor_perception_danger_zone_interesting@@YA_NJJMF@Z
+// @address 0x51ccb0 ?actor_initiate_combat@@YAXJ@Z
+// @address 0xbe458 ?normalize2d@@YAMPATreal_vector2d@@@Z
+// @address 0x36b8a0 ?motor_animation_busy@@YA_NJ@Z
+// @address 0xbf7d0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
+// @address 0xd0fb0 ?prop_find_pathfinding_location@@YAXJJ@Z
+// @address 0x52e0a8 ?prop_orphan@@YAXJJ_N@Z
+// @address 0x52e440 ?actor_stimulus_tracking_or_locking@@YAXJJF@Z
+// @address 0xac7d8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xbdf30 ?character_definition_movement_properties_get@@YAPAUcharacter_movement_properties@@J@Z
+// @address 0x57e9f8 ?prop_dialogue_event_internal@@YAXJJW4e_prop_dialogue_event@@FM@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x52e6d8 ?actor_stimulus_switched_danger_zone@@YAXJJ@Z
+// @address 0x52e868 ?actor_stimulus_damage@@YAXJFJJMPBTreal_vector3d@@@Z
+// @address 0x52ea18 ?actor_stimulus_heard_shooting@@YAXJJJ@Z
+// @address 0x52ed18 ?actor_stimulus_prop_just_killed@@YAXJJJ@Z
+// @address 0x52eeb0 ?actor_stimulus_vehicle_eviction@@YAXJJ@Z
 
 
 
@@ -104,8 +104,8 @@ extern "C" {
 
 
 }
-// @address 0x564e60 ?actor_dialogue_event@@YA_NJFJPAUai_information_data@@@Z
-// @address 0x4fad58 ?ai_player_state_get@@YAPAUai_player_state@@J@Z
+// @address 0x57ecf0 ?actor_dialogue_event@@YA_NJFJPAUai_information_data@@@Z
+// @address 0x514b98 ?ai_player_state_get@@YAPAUai_player_state@@J@Z
 extern "C" {
 
 
@@ -616,7 +616,7 @@ static __forceinline void actor_stimulus_record_awareness(prop_view *view, short
     view->sighting_awareness = awareness;
 }
 
-// @address 0x11fd90 ?actor_stimulus_prop_sighted@@YAXJJ_N@Z
+// @address 0x12fc68 ?actor_stimulus_prop_sighted@@YAXJJ_N@Z
 void actor_stimulus_prop_sighted(long actor_index, long prop_ref_index, bool force)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);

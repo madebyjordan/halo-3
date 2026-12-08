@@ -4,8 +4,8 @@
 #include "networking/logic/life_cycle/life_cycle_handler_start_game.h"
 // networkinglibxbox/life_cycle_handler_matchmaking_select_host.obj: from the records 0x3e76f0 0x3e7838 0x3e79b0 0x3e7a60
 // @flags /TP /O2 /Oc
-// @address 0x3e7838 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_select_host@@UAA?AW4e_life_cycle_state_transition_type@@XZ
-// @address 0x3e7a60 ?exit@c_life_cycle_state_handler_matchmaking_select_host@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x400590 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_select_host@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x4007b8 ?exit@c_life_cycle_state_handler_matchmaking_select_host@@UAAXPAVc_life_cycle_state_handler@@@Z
 #include "cseries/cseries.h"
 #include <string.h>
 #include "networking/logic/network_session_interface.h"
@@ -55,7 +55,7 @@ e_life_cycle_state_transition_type c_life_cycle_state_handler_matchmaking_select
     return result;
 }
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 static __forceinline int select_host_system_milliseconds()
 {
     return g_network_time_globals.enabled ? g_network_time_globals.time : GetTickCount();
@@ -91,7 +91,7 @@ inline void c_life_cycle_state_handler_matchmaking_select_host::update_progress(
     parameters->m_parameters.matchmaking_progress.set(&progress);
 }
 
-// @address 0x3e76f0 ?update@c_life_cycle_state_handler_matchmaking_select_host@@UAAXXZ
+// @address 0x400448 ?update@c_life_cycle_state_handler_matchmaking_select_host@@UAAXXZ
 void c_life_cycle_state_handler_matchmaking_select_host::update()
 {
     c_life_cycle_state_manager *state_manager = get_manager();
@@ -111,7 +111,7 @@ void c_life_cycle_state_handler_matchmaking_select_host::update()
     }
 }
 
-// @address 0x3e79b0 ?enter@c_life_cycle_state_handler_matchmaking_select_host@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x400708 ?enter@c_life_cycle_state_handler_matchmaking_select_host@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_matchmaking_select_host::enter(c_life_cycle_state_handler *previous, long entry_data_size, void *entry_data)
 {
     c_network_session *group = get_manager()->get_group_session();

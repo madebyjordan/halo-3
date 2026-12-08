@@ -1,15 +1,15 @@
 // graphicslibxbox/light_volume_gpu.obj: from the records 0x1820c0 0x1820c8 0x1822d0 0x23d578 0x23d590 0x23d5d8 0x23d5f0 0x23d608 0x23db48 0x23dbe8 0x4638f0 0x464008 0x4645d0 0x464600 0x4646b0 0x464798 0x4649c8 0x464a28 0x464ae0 0x464b90 0x464d48 0x464f60 0x4652a0 0x465340 0x465360 0x465400 0x465420 0x4654a8 0x4654c0 0x465540 0x465618 0x4656f0 0x465b08 0x465c48 0x465f48 0x466098 0x466398 0x70a310 0x70a320 0x70a330 0x70ca68 0x70ca80 0x70ca98
 #include "gpu_particle/shared_gpu_storage.h"
 #include "effects/effect_runtime_storage.h"
-// @address 0x11df790 g_particle_instance_owner_data
-// @address 0x11df794 g_light_volume_system_data
-// @address 0x11df7e8 g_light_volume_gpu_data
+// @address 0x1201f90 g_particle_instance_owner_data
+// @address 0x1201f94 g_light_volume_system_data
+// @address 0x1201fe8 g_light_volume_gpu_data
 __declspec(thread) s_data_array *g_light_volume_gpu_data;
-// @address 0x11df838 g_light_volume_gpu_row_data
+// @address 0x1202038 g_light_volume_gpu_row_data
 __declspec(thread) s_data_array *g_light_volume_gpu_row_data;
-// @address 0x11df818 g_light_volume_data
-// @address 0x11df7f4 g_particle_instance_location_data
-// @address 0x11df814 g_particle_instance_data
+// @address 0x1202018 g_light_volume_data
+// @address 0x1201ff4 g_particle_instance_location_data
+// @address 0x1202014 g_particle_instance_data
 // @flags /TP /O2 /Oc
 #include <xtl.h>
 #include "multithreading/thread_tls.h"
@@ -53,10 +53,10 @@ __declspec(thread) s_data_array *g_light_volume_gpu_row_data;
 #include "gpu_particle/contrail_target_bounds_types.h"
 #include "gpu_particle/light_volume_gpu_globals.h"
 #include "gpu_particle/gpu_buffer.h"
-// @address 0x11df7dc g_static_lighting_effect_attachments
-// @address 0x11df7e4 g_contrail_chain_data
-// @address 0x11df7f8 g_light_volume_location_data
-// @address 0x2251c k_light_volume_gpu_zero
+// @address 0x1201fdc g_static_lighting_effect_attachments
+// @address 0x1201fe4 g_contrail_chain_data
+// @address 0x1201ff8 g_light_volume_location_data
+// @tu0-address 0x2251c k_light_volume_gpu_zero
 #include "gpu_particle/shader_slot_types.h"
 #include "rasterizer/c_rasterizer_constant_table_ref.h"
 #include "rasterizer/rasterizer_shader_definitions.h"
@@ -92,19 +92,19 @@ class c_light_volume_states;
 class c_light_volume_system;
 #include "effects/light_volume_gpu.h"
 
-// @rdata 0x82024ba0..0x82024bd0
-// @address 0x24ba0 ?x_in_place@s_update_vertex_shader_constant_list@c_light_volume_gpu@@2QB_NB
+// @rdata 0x82024c00..0x82024c30
+// @address 0x24c00 ?x_in_place@s_update_vertex_shader_constant_list@c_light_volume_gpu@@2QB_NB
 const bool c_light_volume_gpu::s_update_vertex_shader_constant_list::x_in_place[slot_count] = { false, false, false, true, true, true, false };
-// @address 0x24ba8 ?x_in_place@s_render_vertex_shader_constant_list@c_light_volume_gpu@@2QB_NB
+// @address 0x24c08 ?x_in_place@s_render_vertex_shader_constant_list@c_light_volume_gpu@@2QB_NB
 const bool c_light_volume_gpu::s_render_vertex_shader_constant_list::x_in_place[slot_count] = { false, false };
-// @address 0x24bac ?x_keys@s_update_vertex_shader_constant_list@c_light_volume_gpu@@2QBHB
+// @address 0x24c0c ?x_keys@s_update_vertex_shader_constant_list@c_light_volume_gpu@@2QBHB
 const int c_light_volume_gpu::s_update_vertex_shader_constant_list::x_keys[slot_count] = { 0x80000, 0x8000b, 0x80001, 0x80002, 0x80003, 0x80004, 0x8000c };
-// @address 0x24bc8 ?x_keys@s_render_vertex_shader_constant_list@c_light_volume_gpu@@2QBHB
+// @address 0x24c28 ?x_keys@s_render_vertex_shader_constant_list@c_light_volume_gpu@@2QBHB
 const int c_light_volume_gpu::s_render_vertex_shader_constant_list::x_keys[slot_count] = { 0x8000b, 0x80001 };
 // @rdata-end
 
-// @address 0x24bd8 k_light_volume_render_required
-// @address 0x24bf8 k_light_volume_render_keys
+// @address 0x24c38 k_light_volume_render_required
+// @address 0x24c58 k_light_volume_render_keys
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 const bool k_light_volume_render_required[2] = { false, false };
@@ -119,7 +119,7 @@ struct s_gpu_effect_definition { c_typed_tag_block<s_effect_entry> entries; };
 #include "effects/particle_location_limits.h"
 #include "gpu_particle/target_table_types.h"
 #include "effects/effect_budget_limits.h"
-// @address 0x8c43a8 g_effect_budget_limits
+// @address 0x8e6404 g_effect_budget_limits
 
 #include "effects/light_volume_types.h"
 #include "render_methods/render_method_data.h"
@@ -136,7 +136,7 @@ struct cache_file_tag_instance;
 const float k_real_one = 1.0f;
 const float k_real_zero = 0.0f;
 
-// @address 0x1822d0 light_volume_gpu_set_effect_constants
+// @address 0x192348 light_volume_gpu_set_effect_constants
 void light_volume_gpu_set_effect_constants(s_handle *handle, s_pass_state *state, const s_effect_parameters *parameters)
 {
     s_effect_constants constants;
@@ -171,19 +171,19 @@ void __tls_set_g_light_volume_row_gpu_allocator(void *object)
     data_set_new_base_address(&g_static_lighting_effect_attachments, (s_data_array *)object);
 }
 
-// @address 0x783194 ?g_light_volume_row_gpu_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@A
+// @address 0x7a31d4 ?g_light_volume_row_gpu_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@A
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_row_gpu_allocator> g_light_volume_row_gpu_allocator;
 
 class c_allocation_base;
 
-// @address 0x23d590 light_volume_row_gpu_initialize
+// @address 0x24e140 light_volume_row_gpu_initialize
 extern "C" void light_volume_row_gpu_initialize(void)
 {
     g_static_lighting_effect_attachments = data_new("screen_effect", 64, 44, 0, (c_allocation_base *)&g_light_volume_row_gpu_allocator);
 }
 
-// @address 0x23d5d8 light_volume_row_gpu_reset
+// @address 0x24e188 light_volume_row_gpu_reset
 extern "C" void light_volume_row_gpu_reset(void)
 {
     s_data_array *data = (s_data_array *)g_static_lighting_effect_attachments;
@@ -191,14 +191,14 @@ extern "C" void light_volume_row_gpu_reset(void)
     data_delete_all(data);
 }
 
-// @address 0x23d5f0 light_volume_row_gpu_disable
+// @address 0x24e1a0 light_volume_row_gpu_disable
 extern "C" void light_volume_row_gpu_disable(void)
 {
     s_data_array *data = (s_data_array *)g_static_lighting_effect_attachments;
     data->valid = 0;
 }
 
-// @address 0x23d608 light_volume_row_gpu_dispose
+// @address 0x24e1b8 light_volume_row_gpu_dispose
 extern "C" void light_volume_row_gpu_dispose(void)
 {
     s_data_array *data = (s_data_array *)g_static_lighting_effect_attachments;
@@ -220,7 +220,7 @@ __forceinline c_light_volume_gpu::s_row *c_light_volume_gpu::s_row::get(long row
 }
 
 
-// @address 0x7bf2f4 g_contrail_frame_vertex_buffer
+// @address 0x7dfd54 g_contrail_frame_vertex_buffer
 
 inline c_light_volume_gpu::s_layout::s_layout() :
     position(0, 0),
@@ -232,12 +232,12 @@ inline c_light_volume_gpu::s_layout::s_layout() :
     slots[2] = &color;
 }
 
-// @address 0x7bf330 ?x_layout@c_light_volume_gpu@@2Us_layout@1@A
+// @address 0x7dfd90 ?x_layout@c_light_volume_gpu@@2Us_layout@1@A
 c_light_volume_gpu::s_layout c_light_volume_gpu::x_layout;
 
 struct rasterizer_vertex_declaration;
 
-// @address 0x4638f0 light_volume_gpu_initialize
+// @address 0x47a708 light_volume_gpu_initialize
 extern "C" void light_volume_gpu_initialize(void)
 {
     g_contrail_chain_data = data_new("c_light_volume_gpu", 160, 16, 0, (c_allocation_base *)&g_light_volume_gpu_main_allocator);
@@ -252,13 +252,13 @@ extern "C" void light_volume_gpu_initialize(void)
         "c_particle_emitter_gpu", "x_gamestate_storage", (size + 127) & 0xffffff80, 7);
 }
 
-// @address 0x4645d0 ?__tls_set_g_light_volume_gpu_allocator@@YAXPAX@Z
+// @address 0x47b3d8 ?__tls_set_g_light_volume_gpu_allocator@@YAXPAX@Z
 void __tls_set_g_light_volume_gpu_allocator(void *object)
 {
     data_set_new_base_address(&g_light_volume_gpu_data, (s_data_array *)object);
 }
 
-// @address 0x465340 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x47c148 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_gpu_allocator>::deallocate(void *memory)
@@ -267,7 +267,7 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x465400 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x47c208 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_row_gpu_allocator>::deallocate(void *memory)
@@ -276,7 +276,7 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x4649c8 ?destroy@c_light_volume_gpu@@SAXJ@Z
+// @address 0x47b7d0 ?destroy@c_light_volume_gpu@@SAXJ@Z
 void c_light_volume_gpu::destroy(long volume_index) {
     if (volume_index != -1) {
         c_light_volume_gpu *volume = get(volume_index);
@@ -306,7 +306,7 @@ void c_light_volume_gpu::s_row::destroy(long row_index, bool destroy_chain)
 
 struct s_game_globals;
 
-// @address 0x7bf690 g_light_volume_gpu_update_shader
+// @address 0x7e00f0 g_light_volume_gpu_update_shader
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_light_volume_update_shader_pair g_light_volume_gpu_update_shader =
@@ -318,9 +318,9 @@ s_light_volume_update_shader_pair g_light_volume_gpu_update_shader =
 #endif
 
 extern "C" {
-// @address 0x119a500 g_light_volume_gpu_allocation_succeeded
+// @address 0x11bcc98 g_light_volume_gpu_allocation_succeeded
 unsigned char g_light_volume_gpu_allocation_succeeded[4];
-// @address 0x119a504 g_light_volume_gpu_row_allocation_succeeded
+// @address 0x11bcc9c g_light_volume_gpu_row_allocation_succeeded
 unsigned char g_light_volume_gpu_row_allocation_succeeded[4];
 }
 
@@ -364,7 +364,7 @@ static __forceinline long light_volume_gpu_create_row(unsigned char platform, lo
     return result;
 }
 
-// @address 0x464798 ?create@c_light_volume_gpu@@SAJEJ@Z
+// @address 0x47b5a0 ?create@c_light_volume_gpu@@SAJEJ@Z
 long c_light_volume_gpu::create(unsigned char platform, long light_volume_index)
 {
     long index = ::datum_new((s_data_array *)g_light_volume_gpu_data);
@@ -409,19 +409,19 @@ long c_light_volume_gpu::create(unsigned char platform, long light_volume_index)
 static __forceinline const c_light_volume *light_volume_gpu_shader_volume_get_for_render(long index)
 {
     long element_size = ((const s_data_array *)g_light_volume_data)->size;
-    // match: 0x464f60: size assumption scales the index by shift-add instead of mullw
+    // match: 0x47bd68: size assumption scales the index by shift-add instead of mullw
     __assume(element_size == sizeof(c_light_volume));
-    // match: 0x464f60: reference-bound index temp keeps the needed load order
+    // match: 0x47bd68: reference-bound index temp keeps the needed load order
     const unsigned long &absolute_index = (unsigned short)index;
     return (const c_light_volume *)(((const s_data_array *)g_light_volume_data)->data + absolute_index * element_size);
 }
 static __forceinline const s_light_volume_definition *light_volume_gpu_render_definition(const c_light_volume *volume)
 {
-    // match: 0x464f60: reference-bound index temp keeps the needed load order
+    // match: 0x47bd68: reference-bound index temp keeps the needed load order
     const unsigned long &location_index = (unsigned short)volume->m_location_index;
     const c_light_volume_location *location =
         &((const c_light_volume_location *)((s_data_array *)g_light_volume_location_data)->data)[(unsigned short)location_index];
-    // match: 0x464f60: reference-bound index temp keeps the needed load order
+    // match: 0x47bd68: reference-bound index temp keeps the needed load order
     const unsigned long &system_index = (unsigned short)location->m_system_index;
     const c_light_volume_system *system =
         &((const c_light_volume_system *)((s_data_array *)g_light_volume_system_data)->data)[(unsigned short)system_index];
@@ -441,7 +441,7 @@ static __forceinline const c_light_volume_location *light_volume_gpu_shader_volu
     return c_light_volume_location::get(volume->m_location_index);
 }
 
-// @address 0x465c48 ??$set_shader_state@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@@PBVc_light_volume_states@@J@Z
+// @address 0x47ca50 ??$set_shader_state@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@@PBVc_light_volume_states@@J@Z
 template<>
 void c_light_volume_gpu::set_shader_state<c_light_volume_gpu::s_update_vertex_shader_constant_list>(
     const s_gpu_constant_table<c_light_volume_gpu::s_update_vertex_shader_constant_list> *table, const c_light_volume_states *states, long profile_count) const
@@ -477,7 +477,7 @@ void c_light_volume_gpu::set_shader_state<c_light_volume_gpu::s_update_vertex_sh
         ->set_constants(&table->descs[2], (void const *)(&overall));
 }
 
-// @address 0x465b08 ??$set_shader_functions@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@@@Z
+// @address 0x47c910 ??$set_shader_functions@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@@@Z
 template<>
 void c_light_volume_gpu::set_shader_functions<c_light_volume_gpu::s_update_vertex_shader_constant_list>(
     const s_gpu_constant_table<s_update_vertex_shader_constant_list> *table) const
@@ -489,7 +489,7 @@ void c_light_volume_gpu::set_shader_functions<c_light_volume_gpu::s_update_verte
     ((c_constant_table *)table)->set(5, (unsigned char)data->gpu_properties.count, data->gpu_properties.address);
 }
 
-// @address 0x465f48 ??$set_shader_strip@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@@@Z
+// @address 0x47cd50 ??$set_shader_strip@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_light_volume_gpu@@@@@Z
 template<>
 void c_light_volume_gpu::set_shader_strip<c_light_volume_gpu::s_update_vertex_shader_constant_list>(
     const s_gpu_constant_table<s_update_vertex_shader_constant_list> *table) const
@@ -512,7 +512,7 @@ void c_light_volume_gpu::set_shader_strip<c_light_volume_gpu::s_update_vertex_sh
         ->set_constants(&table->descs[1], (void const *)(&strip));
 }
 
-// @address 0x466098 ??$set_shader_state@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@PBVc_light_volume_states@@J@Z
+// @address 0x47cea0 ??$set_shader_state@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@PBVc_light_volume_states@@J@Z
 template<>
 void c_light_volume_gpu::set_shader_state<c_light_volume_gpu::s_render_vertex_shader_constant_list>(
     const s_gpu_constant_table<c_light_volume_gpu::s_render_vertex_shader_constant_list> *table, const c_light_volume_states *states, long profile_count) const
@@ -548,7 +548,7 @@ void c_light_volume_gpu::set_shader_state<c_light_volume_gpu::s_render_vertex_sh
         ->set_constants(&table->descs[1], (void const *)(&overall));
 }
 
-// @address 0x466398 ??$set_shader_strip@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@@Z
+// @address 0x47d1a0 ??$set_shader_strip@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@c_light_volume_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@@Z
 template<>
 void c_light_volume_gpu::set_shader_strip<c_light_volume_gpu::s_render_vertex_shader_constant_list>(
     const s_gpu_constant_table<s_render_vertex_shader_constant_list> *table) const
@@ -571,19 +571,19 @@ void c_light_volume_gpu::set_shader_strip<c_light_volume_gpu::s_render_vertex_sh
         ->set_constants(&table->descs[0], (void const *)(&strip));
 }
 
-// @address 0x464ae0 ?initialize_shaders@c_light_volume_gpu@@CAXXZ
+// @address 0x47b8e8 ?initialize_shaders@c_light_volume_gpu@@CAXXZ
 void c_light_volume_gpu::initialize_shaders()
 {
     g_light_volume_gpu_update_shader.initialize();
 }
 
 // c_light_volume_states: the per-pass state block the GPU walks the volumes with
-// @address 0x8c442c k_light_volume_states_initial_flags
+// @address 0x8e6488 k_light_volume_states_initial_flags
 
 extern "C" {
-// @address 0x8c4849 g_gpu_particle_block_until_idle
+// @address 0x8e68a5 g_gpu_particle_block_until_idle
 unsigned char g_gpu_particle_block_until_idle;
-// @address 0x8c484a g_light_volume_gpu_block_until_idle
+// @address 0x8e68a6 g_light_volume_gpu_block_until_idle
 unsigned char g_light_volume_gpu_block_until_idle;
 }
 // c_light_volume_states: the per-pass state block the GPU walks the volumes with
@@ -610,12 +610,12 @@ inline s_light_volume_gpu_target_table::s_light_volume_gpu_target_table() :
 
 extern "C" {
 
-// @address 0x7bf508 g_light_volume_gpu_buffer
+// @address 0x7dff68 g_light_volume_gpu_buffer
 #if !defined(_XBOX) || defined(__clang__)
 common_gpu_vertex_buffer g_light_volume_gpu_buffer = { 0x1d, 0x10, 0xa0 };
 #endif
 
-// @address 0x7bf550 g_light_volume_gpu_target_table
+// @address 0x7dffb0 g_light_volume_gpu_target_table
 // The braced temporary constant-folds entries/slots/storages into the image (a plain `S g[1];`
 // emits a dynamic initializer); the array-of-one keeps the caller's decay use compiling.
 s_light_volume_gpu_target_table g_light_volume_gpu_target_table[1] = { s_light_volume_gpu_target_table() };
@@ -626,12 +626,12 @@ s_light_volume_gpu_target_table g_light_volume_gpu_target_table[1] = { s_light_v
 // the thread's current volume value changes.
 
 
-// @address 0x11df8a4 g_light_volume_gpu_buffer_address
+// @address 0x12020a4 g_light_volume_gpu_buffer_address
 extern "C" {
 __declspec(thread) void *g_light_volume_gpu_buffer_address;
 }
 
-// @address 0x464600 ?light_volume_gpu_set_buffer_address@@YAXPAX@Z
+// @address 0x47b408 ?light_volume_gpu_set_buffer_address@@YAXPAX@Z
 void light_volume_gpu_set_buffer_address(void *value)
 {
     if (value != g_light_volume_gpu_buffer_address && value != 0)
@@ -648,7 +648,7 @@ void light_volume_gpu_set_buffer_address(void *value)
     }
 }
 
-// @address 0x464b90 ?frame_advance_all@c_light_volume_gpu@@SAXM@Z
+// @address 0x47b998 ?frame_advance_all@c_light_volume_gpu@@SAXM@Z
 void c_light_volume_gpu::frame_advance_all(float elapsed_time)
 {
     if (((s_data_array *)g_light_volume_gpu_data)->first_unallocated > 0) {
@@ -672,7 +672,7 @@ void c_light_volume_gpu::frame_advance_all(float elapsed_time)
             ->set_constants(
                 constant_table->descs, (void const *)((s_gpu_target_table<4> *)g_light_volume_gpu_target_table)->bounds);
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x464b90: the volatile zero load uses r10 after the argument setup. A literal moves the load earlier and uses r11.
+        // match: 0x47b998: the volatile zero load uses r10 after the argument setup. A literal moves the load earlier and uses r11.
         float zero = k_light_volume_gpu_zero;
 #else
         float zero = 0.0f;
@@ -695,7 +695,7 @@ void c_light_volume_gpu::frame_advance_all(float elapsed_time)
 
 class c_restricted_memory;
 
-// @address 0x23db48 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x24e6f8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_row_gpu_allocator>::allocate(unsigned int size, const char *name)
@@ -709,7 +709,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     return g_restricted_address[3] + g_restricted_regions[3].get_member_offset(member_index);
 }
 
-// @address 0x23dbe8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x24e798 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_row_gpu_allocator>::deallocate(void *memory)
@@ -718,7 +718,7 @@ void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x4652a0 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x47c0a8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_gpu_allocator>::allocate(unsigned int size, const char *name)
@@ -731,7 +731,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
     return g_restricted_address[2] + g_restricted_regions[2].get_member_offset(member_index);
 }
 
-// @address 0x465360 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x47c168 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_row_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_row_gpu_allocator>::allocate(unsigned int size, const char *name)
@@ -745,7 +745,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
     return g_restricted_address[2] + g_restricted_regions[2].get_member_offset(member_index);
 }
 
-// @address 0x465420 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?light_volume_gpu_set_buffer_address@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x47c228 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?light_volume_gpu_set_buffer_address@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &light_volume_gpu_set_buffer_address>::reserve_memory(const char *name, const char *type, unsigned int size, long alignment_bits)
@@ -759,7 +759,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
     return g_restricted_address[2] + g_restricted_regions[2].get_member_offset(member_index);
 }
 
-// @address 0x4654a8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?light_volume_gpu_set_buffer_address@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x47c2b0 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?light_volume_gpu_set_buffer_address@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &light_volume_gpu_set_buffer_address>::allocate(unsigned int size, const char *name)
@@ -775,24 +775,24 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
 }
 
 extern "C" {
-// @address 0x70a310 ??__Eg_beam_gpu_allocator@@YAXXZ
-// @address 0x70ca68 ??__Fg_beam_gpu_allocator@@YAXXZ
-// @address 0x7bf4e4 g_beam_gpu_allocator
+// @address 0x720510 ??__Eg_beam_gpu_allocator@@YAXXZ
+// @address 0x722cd8 ??__Fg_beam_gpu_allocator@@YAXXZ
+// @address 0x7dff44 g_beam_gpu_allocator
 t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_gpu_allocator> g_beam_gpu_allocator;
-// @address 0x70a320 ??__Eg_beam_gpu_row_allocator@@YAXXZ
-// @address 0x70ca80 ??__Fg_beam_gpu_row_allocator@@YAXXZ
-// @address 0x7bf4f0 g_beam_gpu_row_allocator
+// @address 0x720520 ??__Eg_beam_gpu_row_allocator@@YAXXZ
+// @address 0x722cf0 ??__Fg_beam_gpu_row_allocator@@YAXXZ
+// @address 0x7dff50 g_beam_gpu_row_allocator
 t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_light_volume_row_gpu_allocator> g_beam_gpu_row_allocator;
-// @address 0x70a330 ??__Eg_beam_gpu_buffer_allocation@@YAXXZ
-// @address 0x70ca98 ??__Fg_beam_gpu_buffer_allocation@@YAXXZ
-// @address 0x7bf4fc g_beam_gpu_buffer_allocation
+// @address 0x720530 ??__Eg_beam_gpu_buffer_allocation@@YAXXZ
+// @address 0x722d08 ??__Fg_beam_gpu_buffer_allocation@@YAXXZ
+// @address 0x7dff5c g_beam_gpu_buffer_allocation
 t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &light_volume_gpu_set_buffer_address> g_beam_gpu_buffer_allocation;
 }
 
-// @address 0x4646b0 beam_gpu_initialize
+// @address 0x47b4b8 beam_gpu_initialize
 extern "C" void beam_gpu_initialize(void)
 {
     g_light_volume_gpu_data = data_new("c_beam_gpu", 160, 16, 0, (c_allocation_base *)&g_beam_gpu_allocator);
@@ -807,7 +807,7 @@ extern "C" void beam_gpu_initialize(void)
         "c_particle_emitter_gpu", "x_gamestate_storage", (size + 127) & 0xffffff80, 7);
 }
 
-// @address 0x7bf724 g_light_volume_gpu_render_shader
+// @address 0x7e0184 g_light_volume_gpu_render_shader
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_gpu_global_vertex_shader<c_light_volume_gpu::s_render_vertex_shader_constant_list> g_light_volume_gpu_render_shader =
@@ -816,11 +816,11 @@ s_gpu_global_vertex_shader<c_light_volume_gpu::s_render_vertex_shader_constant_l
 };
 }
 #endif
-// @address 0x4654c0 ?initialize_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@AAAPAUs_entry_table@@XZ
+// @address 0x47c2c8 ?initialize_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_light_volume_gpu@@@@AAAPAUs_entry_table@@XZ
 template<>
 s_entry_table *s_gpu_global_vertex_shader<c_light_volume_gpu::s_render_vertex_shader_constant_list>::initialize_constant_table()
 {
-    // match: 0x4654c0: value range assumption guides branch lowering
+    // match: 0x47c2c8: value range assumption guides branch lowering
     __assume(this == &g_light_volume_gpu_render_shader);
     const s_render_method_shader_definition *render_method = (const s_render_method_shader_definition *)tag_get('rmdf', shader_reference->index);
     s_rasterizer_global_vertex_shader_definition *vertex_shader = (s_rasterizer_global_vertex_shader_definition *)tag_get('glvs',
@@ -850,7 +850,7 @@ void s_gpu_global_shader<c_light_volume_gpu::s_render_vertex_shader_constant_lis
     }
 }
 
-// @address 0x464008 light_volume_gpu_shader_initialize
+// @address 0x47ae10 light_volume_gpu_shader_initialize
 extern "C" void light_volume_gpu_shader_initialize(s_gpu_global_shader<c_light_volume_gpu::s_render_vertex_shader_constant_list> *shader, s_entry_table *table)
 {
     shader->shader = table;
@@ -870,12 +870,12 @@ struct s_weighted_atmosphere_parameters;
 class c_render_method;
 struct D3DDevice;
 extern "C" {
-// @address 0x7bf4b4 g_effect_shader_cache
+// @address 0x7dff14 g_effect_shader_cache
 
 
 }
 
-// @address 0x1820c8 ?render@c_light_volume_gpu@@QBAXPBUs_effect_parameters@@@Z
+// @address 0x192140 ?render@c_light_volume_gpu@@QBAXPBUs_effect_parameters@@@Z
 void c_light_volume_gpu::render(const s_effect_parameters *parameters) const
 {
     if (m_first_row_index != -1)
@@ -949,7 +949,7 @@ static __forceinline bool light_volume_gpu_declaration_full(const s_declaration_
     return 64 - count < 64 && end[-1].Stream >= 1;
 }
 
-// @address 0x4656f0 light_volume_gpu_initialize_targets
+// @address 0x47c4f8 light_volume_gpu_initialize_targets
 extern "C" void light_volume_gpu_initialize_targets(void)
 {
     s_gpu_target_table<4> *targets = (s_gpu_target_table<4> *)g_light_volume_gpu_target_table;
@@ -993,7 +993,7 @@ extern "C" void light_volume_gpu_initialize_targets(void)
         padding_type = 0xffffffff;
         break;
     default:
-        // match: 0x4656f0: unreachable hint omits dead branch check
+        // match: 0x47c4f8: unreachable hint omits dead branch check
         __assume(0);
     }
 
@@ -1046,13 +1046,13 @@ extern "C" void light_volume_gpu_initialize_targets(void)
     }
 }
 
-// @address 0x1820c0 light_volume_submit_particle_instance
+// @address 0x192138 light_volume_submit_particle_instance
 extern "C" void light_volume_submit_particle_instance(s_particle_instance *instance)
 {
     particle_submit_gpu_state(instance);
 }
 
-// @address 0x464d48 ?frame_advance@c_light_volume_gpu@@AAAXPAVc_light_volume_states@@@Z
+// @address 0x47bb50 ?frame_advance@c_light_volume_gpu@@AAAXPAVc_light_volume_states@@@Z
 void c_light_volume_gpu::frame_advance(c_light_volume_states *states)
 {
     const c_light_volume *volume = c_light_volume::get(m_effect_index);
@@ -1072,7 +1072,7 @@ void c_light_volume_gpu::frame_advance(c_light_volume_states *states)
         D3DDevice_BlockUntilIdle((D3DDevice *)c_rasterizer::get_device());
 }
 
-// @address 0x464f60 ?render@c_light_volume_gpu@@QBAXPBVc_light_volume_states@@@Z
+// @address 0x47bd68 ?render@c_light_volume_gpu@@QBAXPBVc_light_volume_states@@@Z
 void c_light_volume_gpu::render(const c_light_volume_states *states) const
 {
     if (m_first_row_index != -1)
@@ -1134,5 +1134,5 @@ void c_light_volume_gpu::render(const c_light_volume_states *states) const
     }
 }
 
-// @address 0x11df8a0 g_light_volume_gpu_storage_address
+// @address 0x12020a0 g_light_volume_gpu_storage_address
 __declspec(thread) void *g_light_volume_gpu_storage_address;

@@ -5,7 +5,7 @@
 #include "game/game_time_access.h"
 #include "memory/tls_globals.h"
 #include "units/unit_control.h"
-// @address 0x41c810 ?generate_control@c_simulation_actor@@QAA_NPAJPAUunit_control_data@@@Z
+// @address 0x433318 ?generate_control@c_simulation_actor@@QAA_NPAJPAUunit_control_data@@@Z
 #include <string.h>
 #include "simulation/game_interface/simulation_game_interface.h"
 #include "networking/replication/replication_motion.h"

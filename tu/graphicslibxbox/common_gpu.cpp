@@ -1,7 +1,7 @@
 // graphicslibxbox/common_gpu.obj: from the records 0x45f1a8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x45f1a8 common_gpu_vertex_buffer_set_address
+// @address 0x475fc0 common_gpu_vertex_buffer_set_address
 
 #include <xtl.h>
 #include <xgraphics.h>

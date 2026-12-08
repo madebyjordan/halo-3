@@ -45,7 +45,7 @@ extern "C" void impacts_post_process_havok_entity(phys_entity *entity);
 extern "C" long effect_new_unattached_from_point(c_tag_index definition_index, const real_point3d *position, const real_vector3d *forward,
     const real_vector3d *up, long match_all_markers, long deterministic, const void *plane, const void *velocity);
 #if defined(_MSC_VER) && !defined(__clang__)
-// match: 0x1bd218: havok_cleanup_large_simulation_islands reads g_havok_world through this C function symbol, so the
+// match: 0x1cd0a0: havok_cleanup_large_simulation_islands reads g_havok_world through this C function symbol, so the
 // compiler builds the address (lis, addi) and loads from it; a plain read folds the address (-4B).
 namespace havok_cleanup { extern "C" void g_havok_world(); }
 #endif

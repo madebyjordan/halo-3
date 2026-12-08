@@ -8,13 +8,13 @@
 #include "networking/logic/session_tracker_class.h"
 #include "shell/shell.h"
 #include "cseries/cseries.h"
-// @address 0x445380 ?search_begin@c_recruiting_seeker@@QAA_NW4e_controller_index@@J_NPAVc_matchmaking_quality@@@Z
-// @address 0x445480 ?update_session_search@c_recruiting_seeker@@AAAXXZ
-// @address 0x445560 ?update_online_session_search@c_recruiting_seeker@@AAAXXZ
-// @address 0x445820 ?update_tracked_session_statistics@c_recruiting_seeker@@AAAXXZ
-// @address 0x4459e8 ?update_online_session_search_initiate@c_recruiting_seeker@@AAAXXZ
-// @address 0x445bf0 ?mark_current_session_search_query_failed@c_recruiting_seeker@@AAAXXZ
-// @address 0x445c78 ?build_online_query_from_query@c_recruiting_seeker@@AAAXPBUs_recruiting_session_search_query@@PAUs_online_session_search_parameters@@@Z
+// @address 0x45bf58 ?search_begin@c_recruiting_seeker@@QAA_NW4e_controller_index@@J_NPAVc_matchmaking_quality@@@Z
+// @address 0x45c058 ?update_session_search@c_recruiting_seeker@@AAAXXZ
+// @address 0x45c138 ?update_online_session_search@c_recruiting_seeker@@AAAXXZ
+// @address 0x45c3f8 ?update_tracked_session_statistics@c_recruiting_seeker@@AAAXXZ
+// @address 0x45c5c0 ?update_online_session_search_initiate@c_recruiting_seeker@@AAAXXZ
+// @address 0x45c7c8 ?mark_current_session_search_query_failed@c_recruiting_seeker@@AAAXXZ
+// @address 0x45c850 ?build_online_query_from_query@c_recruiting_seeker@@AAAXPBUs_recruiting_session_search_query@@PAUs_online_session_search_parameters@@@Z
 #include "networking/online/online_guide_xenon.h"
 #include "networking/online/online_constants.h"
 #include "cseries/language.h"
@@ -52,11 +52,11 @@ class c_matchmaking_quality;
 
 
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 #include "networking/network_time_access.h"
 typedef char recruiting_search_size[(sizeof(s_recruiting_session_search) == 0x2e0) ? 1 : -1];
 typedef char recruiting_search_query_offset[(offsetof(s_recruiting_session_search, online_query) == 0xb8) ? 1 : -1];
-// @address 0x7fc368 g_transport_security_globals
+// @address 0x81d3e8 g_transport_security_globals
 
 struct s_recruiting_search_name_status {
     char name[16];
@@ -151,7 +151,7 @@ void c_recruiting_seeker::update_online_session_search()
     case _online_session_search_status_pending: cleanup = false; break;
     case _online_session_search_status_success: search_complete = true; break;
     case _online_session_search_status_failure: failed = true; break;
-    // match: 0x445560: default __assume(0) omits the cmplwi-3/bgt status guard, keeps bl get_status hoisted, and pins the bool color r11
+    // match: 0x45c138: default __assume(0) omits the cmplwi-3/bgt status guard, keeps bl get_status hoisted, and pins the bool color r11
     default: __assume(0);
     }
     if (search_complete) {
@@ -229,7 +229,7 @@ void c_recruiting_seeker::update_tracked_session_statistics()
         case 3: stats->c3++; break;
         case 5: stats->c4++; stats->by_a[status.unsuitable_reason]++; break;
         case 4: stats->c5++; stats->by_b[status.undesirable_reason]++; break;
-        // match: 0x445820: default __assume(0) omits the cmplwi-4/bgt status guard and pins the tracker-base colors r27/r28
+        // match: 0x45c3f8: default __assume(0) omits the cmplwi-4/bgt status guard and pins the tracker-base colors r27/r28
         default: __assume(0);
         }
     }
@@ -363,7 +363,7 @@ void c_recruiting_seeker::build_online_query_from_query(const s_recruiting_sessi
     parameters->property_count = 0;
     if (query->flags & (1 << 0)) {
         parameters->properties[parameters->property_count].id = 0;
-        // match: 0x445c78: __restrict on type hoists the g_current_language load+cmpwi above the property stores (bare pointer sinks them 2 instrs)
+        // match: 0x45c850: __restrict on type hoists the g_current_language load+cmpwi above the property stores (bare pointer sinks them 2 instrs)
         c_enum<e_online_data_type, unsigned char, 0, 255> *__restrict type = &parameters->properties[parameters->property_count].type;
         *type = online_constant_get_property_data_type(0);
         parameters->properties[parameters->property_count].value = get_current_language();

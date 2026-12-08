@@ -22,52 +22,52 @@
 #include "networking/session/network_session_parameter_type_collection.h"
 #endif
 class c_network_session;
-// @address 0x93f18 ?current_state_ready_for_state_transition_or_query@c_life_cycle_state_manager@@QBA_NXZ
-// @address 0x3ddc90 ?get_matchmaking_progress_for_squad_search@c_life_cycle_state_handler@@IAAXPAUs_life_cycle_matchmaking_progress@@@Z
-// @address 0x3ddec0 ?get_matchmaking_progress_for_setting_up_match@c_life_cycle_state_handler@@IAAXPAUs_life_cycle_matchmaking_progress@@@Z
-// @address 0x3e3870 ?get_progress@c_life_cycle_state_handler_matchmaking_start@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
-// @address 0x3e6198 ?get_progress@c_life_cycle_state_handler_matchmaking_assemble_match@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
-// @address 0x3e9000 ?get_progress@c_life_cycle_state_handler_matchmaking_prepare_map@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
-// @address 0x3eb490 ?get_progress@c_life_cycle_state_handler_post_match@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
-// @address 0x3dd420 ?set_current_state@c_life_cycle_state_manager@@AAAXW4e_life_cycle_state@@JPAX@Z
-// @address 0x3ed6c8 ?set@c_network_session_parameter_session_mode@@QAA_NW4e_network_session_mode@@@Z
-// @address 0x844f0 network_life_cycle_in_session
-// @address 0x8b8a0 network_life_cycle_try_and_get_squad_session
-// @address 0x94138 ?reset_session_state@c_life_cycle_state_handler@@IAAXXZ
-// @address 0x94818 ?network_life_cycle_in_group_session@@YA_NPAPAVc_network_session@@@Z
-// @address 0x3a2908 ?network_life_cycle_get_matchmaking_progress@@YAXPAUs_life_cycle_matchmaking_progress@@@Z
-// @address 0x3a23a0 ?network_life_cycle_dispose@@YAXXZ
-// @address 0x3a2748 ?network_life_cycle_squad_local_peer_is_leader@@YA_NXZ
-// @address 0x3a27c0 network_life_cycle_is_squad_host
-// @address 0x3a2b78 ?network_life_cycle_set_pre_game_state@@YA_NXZ
-// @address 0x3a2ec8 ?set@?$c_generic_network_session_parameter@_N@@QAA_NPB_N@Z
-// @address 0x3a1750 ?get_state_string@c_life_cycle_state_handler_leaving@@UAAPBDXZ
-// @address 0x3a1760 ?get_state_string@c_life_cycle_state_handler_joining@@UAAPBDXZ
-// @address 0x3a1600 ?is_host@c_network_session@@QBA_NXZ
-// @address 0x3a16e0 ?get_state_string@c_life_cycle_state_handler_none@@UAAPBDXZ
-// @address 0x3a16f0 ?get_state_string@c_life_cycle_state_handler_pre_game@@UAAPBDXZ
-// @address 0x3a1700 ?get_state_string@c_life_cycle_state_handler_matchmaking_select_host@@UAAPBDXZ
-// @address 0x3a1710 ?get_state_string@c_life_cycle_state_handler_start_game@@UAAPBDXZ
-// @address 0x3a1720 ?get_state_string@c_life_cycle_state_handler_in_match@@UAAPBDXZ
-// @address 0x3a1730 ?get_state_string@c_life_cycle_state_handler_in_game@@UAAPBDXZ
-// @address 0x3a1740 ?get_state_string@c_life_cycle_state_handler_end_game_write_stats@@UAAPBDXZ
-// @address 0x3a1770 ?get_state_string@c_life_cycle_state_handler_matchmaking_start@@UAAPBDXZ
-// @address 0x3a1780 ?get_state_string@c_life_cycle_state_handler_matchmaking_arbitration@@UAAPBDXZ
-// @address 0x3a1790 ?get_state_string@c_life_cycle_state_handler_matchmaking_find_match_client@@UAAPBDXZ
-// @address 0x3a17a0 ?get_state_string@c_life_cycle_state_handler_matchmaking_find_match@@UAAPBDXZ
-// @address 0x3a17b0 ?get_state_string@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAPBDXZ
-// @address 0x3a17c0 ?get_state_string@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAPBDXZ
-// @address 0x3a17d0 ?get_state_string@c_life_cycle_state_handler_matchmaking_prepare_map@@UAAPBDXZ
-// @address 0x3a17e0 ?get_state_string@c_life_cycle_state_handler_end_match_write_stats@@UAAPBDXZ
-// @address 0x3a17f0 ?get_state_string@c_life_cycle_state_handler_post_match@@UAAPBDXZ
-// @address 0x3a2c68 network_life_cycle_handle_lost_connection
-// @address 0x3a2cc8 network_life_cycle_can_download_files
-// @address 0x3a2d58 ?network_life_cycle_create_local_squad@@YA_NW4e_network_session_class@@@Z
-// @address 0x3a1660 ?leaving_session@c_network_session@@QBA_NXZ
-// @address 0x3cca70 ?create_host_session@c_network_session@@QAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBVc_network_session_membership@@PBUs_online_context@@J@Z
+// @address 0xa3cb8 ?current_state_ready_for_state_transition_or_query@c_life_cycle_state_manager@@QBA_NXZ
+// @address 0x3f69e8 ?get_matchmaking_progress_for_squad_search@c_life_cycle_state_handler@@IAAXPAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x3f6c18 ?get_matchmaking_progress_for_setting_up_match@c_life_cycle_state_handler@@IAAXPAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x3fc5c8 ?get_progress@c_life_cycle_state_handler_matchmaking_start@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x3fef10 ?get_progress@c_life_cycle_state_handler_matchmaking_assemble_match@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x401d58 ?get_progress@c_life_cycle_state_handler_matchmaking_prepare_map@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x4041e8 ?get_progress@c_life_cycle_state_handler_post_match@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x3f6128 ?set_current_state@c_life_cycle_state_manager@@AAAXW4e_life_cycle_state@@JPAX@Z
+// @address 0x4063d0 ?set@c_network_session_parameter_session_mode@@QAA_NW4e_network_session_mode@@@Z
+// @address 0x944f0 network_life_cycle_in_session
+// @address 0x9b828 network_life_cycle_try_and_get_squad_session
+// @address 0xa3ed8 ?reset_session_state@c_life_cycle_state_handler@@IAAXXZ
+// @address 0xa45b8 ?network_life_cycle_in_group_session@@YA_NPAPAVc_network_session@@@Z
+// @address 0x3b8788 ?network_life_cycle_get_matchmaking_progress@@YAXPAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x3b8220 ?network_life_cycle_dispose@@YAXXZ
+// @address 0x3b85c8 ?network_life_cycle_squad_local_peer_is_leader@@YA_NXZ
+// @address 0x3b8640 network_life_cycle_is_squad_host
+// @address 0x3b89f8 ?network_life_cycle_set_pre_game_state@@YA_NXZ
+// @address 0x3b8d48 ?set@?$c_generic_network_session_parameter@_N@@QAA_NPB_N@Z
+// @address 0x3b75d0 ?get_state_string@c_life_cycle_state_handler_leaving@@UAAPBDXZ
+// @address 0x3b75e0 ?get_state_string@c_life_cycle_state_handler_joining@@UAAPBDXZ
+// @address 0x3b7480 ?is_host@c_network_session@@QBA_NXZ
+// @address 0x3b7560 ?get_state_string@c_life_cycle_state_handler_none@@UAAPBDXZ
+// @address 0x3b7570 ?get_state_string@c_life_cycle_state_handler_pre_game@@UAAPBDXZ
+// @address 0x3b7580 ?get_state_string@c_life_cycle_state_handler_matchmaking_select_host@@UAAPBDXZ
+// @address 0x3b7590 ?get_state_string@c_life_cycle_state_handler_start_game@@UAAPBDXZ
+// @address 0x3b75a0 ?get_state_string@c_life_cycle_state_handler_in_match@@UAAPBDXZ
+// @address 0x3b75b0 ?get_state_string@c_life_cycle_state_handler_in_game@@UAAPBDXZ
+// @address 0x3b75c0 ?get_state_string@c_life_cycle_state_handler_end_game_write_stats@@UAAPBDXZ
+// @address 0x3b75f0 ?get_state_string@c_life_cycle_state_handler_matchmaking_start@@UAAPBDXZ
+// @address 0x3b7600 ?get_state_string@c_life_cycle_state_handler_matchmaking_arbitration@@UAAPBDXZ
+// @address 0x3b7610 ?get_state_string@c_life_cycle_state_handler_matchmaking_find_match_client@@UAAPBDXZ
+// @address 0x3b7620 ?get_state_string@c_life_cycle_state_handler_matchmaking_find_match@@UAAPBDXZ
+// @address 0x3b7630 ?get_state_string@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAPBDXZ
+// @address 0x3b7640 ?get_state_string@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAPBDXZ
+// @address 0x3b7650 ?get_state_string@c_life_cycle_state_handler_matchmaking_prepare_map@@UAAPBDXZ
+// @address 0x3b7660 ?get_state_string@c_life_cycle_state_handler_end_match_write_stats@@UAAPBDXZ
+// @address 0x3b7670 ?get_state_string@c_life_cycle_state_handler_post_match@@UAAPBDXZ
+// @address 0x3b8ae8 network_life_cycle_handle_lost_connection
+// @address 0x3b8b48 network_life_cycle_can_download_files
+// @address 0x3b8bd8 ?network_life_cycle_create_local_squad@@YA_NW4e_network_session_class@@@Z
+// @address 0x3b74e0 ?leaving_session@c_network_session@@QBA_NXZ
+// @address 0x3e3040 ?create_host_session@c_network_session@@QAA_NV?$c_flags@W4e_session_creation_flags@@E$03@@W4e_network_session_class@@W4e_transport_platform@@PBVc_network_session_membership@@PBUs_online_context@@J@Z
 #include "cseries/cseries_types.h"
 #include <string.h>
-// match: 0x3a2ec8: intrinsic keeps the 1-byte memcmp an inline lbz/subf loop (default emits bl memcmp)
+// match: 0x3b8d48: intrinsic keeps the 1-byte memcmp an inline lbz/subf loop (default emits bl memcmp)
 #pragma intrinsic(memcmp)
 struct s_owner;
 class c_network_session;
@@ -196,7 +196,7 @@ typedef char life_cycle_globals_end_match_write_stats_offset[
 typedef char life_cycle_globals_post_match_offset[
     (sizeof(void *) != 4 || ((offsetof(s_life_cycle_globals, post_match) == 0x131b0))) ? 1 : -1];
 
-// @address 0xf11308 g_network_life_cycle_globals
+// @address 0xf6db48 g_network_life_cycle_globals
 s_life_cycle_globals g_network_life_cycle_globals;
 
 __forceinline bool c_network_session_parameter_session_mode::request_change(e_network_session_mode session_mode)
@@ -213,7 +213,7 @@ __forceinline bool c_network_session_parameter_session_mode::request_change(e_ne
 }
 
 
-// match: 0x8b8a0: favor-speed boundary; without it 0x844f0 loses its switch jump table and 0x94138 branches switch cr6 to cr0
+// match: 0x9b828: favor-speed boundary; without it 0x844f0 loses its switch jump table and 0x94138 branches switch cr6 to cr0
 #pragma optimize("t", on)
 /* natural 0x8b8a0: no March name or pairing is available; the squad-session twin of network_life_cycle_in_group_session. */
 extern "C" bool network_life_cycle_try_and_get_squad_session(c_network_session **session)
@@ -595,7 +595,7 @@ bool network_life_cycle_create_local_squad(e_network_session_class session_class
     return result;
 }
 
-// @address 0x3a2e38 ?request_change@?$c_generic_network_session_parameter@_N@@QAA_NPB_N@Z
+// @address 0x3b8cb8 ?request_change@?$c_generic_network_session_parameter@_N@@QAA_NPB_N@Z
 template<>
 bool c_generic_network_session_parameter<bool>::request_change(const bool *parameter)
 {
@@ -625,7 +625,7 @@ bool c_generic_network_session_parameter<bool>::set(const bool *parameter)
     return result;
 }
 
-// @address 0x3a2a88 ?network_life_cycle_abort_matchmaking@@YAXXZ
+// @address 0x3b8908 ?network_life_cycle_abort_matchmaking@@YAXXZ
 void network_life_cycle_abort_matchmaking()
 {
     e_life_cycle_state state = g_network_life_cycle_globals.manager.get_current_state();
@@ -644,7 +644,7 @@ void network_life_cycle_abort_matchmaking()
     }
 }
 
-// @address 0x3a23a0 ?network_life_cycle_dispose@@YAXXZ
+// @address 0x3b8220 ?network_life_cycle_dispose@@YAXXZ
 void network_life_cycle_dispose()
 {
     if (g_qos_reply_manager_globals.live_service_qos.flags.bits & 1) {
@@ -683,7 +683,7 @@ static __forceinline void network_life_cycle_end_disconnect(c_network_session *s
     }
 }
 
-// @address 0x3a2890 ?network_life_cycle_end@@YAXXZ
+// @address 0x3b8710 ?network_life_cycle_end@@YAXXZ
 void network_life_cycle_end()
 {
     network_life_cycle_end_disconnect(g_network_life_cycle_globals.manager.get_active_squad_session());
@@ -701,7 +701,7 @@ class c_network_observer;
 class c_network_session_manager;
 typedef bool (c_network_session::*network_life_cycle_host_query)() const;
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0x8c445c: these four pointers sit in the 0x828c4448..0x828c446c pool
+// match: 0x8e64b8: these four pointers sit in the 0x828c4448..0x828c446c pool
 // that network_globals.cpp lays out, which holds only static datums
 static c_network_observer *g_network_observer;
 __declspec(align(8)) static c_network_session *g_network_sessions;
@@ -734,7 +734,7 @@ c_network_session_manager *&network_life_cycle_manager_storage()
     return g_network_session_manager;
 }
 
-// @address 0x3a1bf8 network_life_cycle_initialize
+// @address 0x3b7a78 network_life_cycle_initialize
 extern "C" bool network_life_cycle_initialize(void *observer, void *session_manager, void *squad_session_one, void *squad, void *group)
 {
     s_life_cycle_globals *globals=&g_network_life_cycle_globals;
@@ -785,7 +785,7 @@ extern "C" bool network_life_cycle_initialize(void *observer, void *session_mana
 }
 
 
-// @address 0x94138 ?update@c_life_cycle_state_handler_none@@UAAXXZ
+// @address 0xa3ed8 ?update@c_life_cycle_state_handler_none@@UAAXXZ
 void c_life_cycle_state_handler_none::update()
 {
     c_life_cycle_state_manager *holder = get_manager();
@@ -797,7 +797,7 @@ void c_life_cycle_state_handler_none::update()
     holder->request_state_change(_life_cycle_state_pre_game, 0, 0);
 }
 
-// @address 0x42d380 ?update_for_state_transition@c_life_cycle_state_handler_none@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x55a910 ?update_for_state_transition@c_life_cycle_state_handler_none@@UAA?AW4e_life_cycle_state_transition_type@@XZ
 e_life_cycle_state_transition_type c_life_cycle_state_handler_none::update_for_state_transition()
 {
     return _life_cycle_state_transition_continue;

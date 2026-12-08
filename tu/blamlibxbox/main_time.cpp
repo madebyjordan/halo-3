@@ -5,13 +5,13 @@
 #include "cseries/crt_xdk.h"
 #include "game/game_time_types.h"
 #include "game/game_globals_storage.h"
-// @address 0x2432f0 ?__tls_set_g_main_time_globals_allocator@@YAXPAX@Z
+// @address 0x253ea0 ?__tls_set_g_main_time_globals_allocator@@YAXPAX@Z
 #include <ppcintrinsics.h>
 #include <string.h>
 #include "cache/restricted_memory_regions.h"
 #include "main/main.h"
-// match: 0x1925d8: bind the PIX stub this image links in place of the XDK pix.obj implementation.
-// @address 0x1925d8 pix_add_named_counter
+// match: 0x1a2330: bind the PIX stub this image links in place of the XDK pix.obj implementation.
+// @address 0x1a2330 pix_add_named_counter
 #include "main/main_time.h"
 #include "rasterizer/rasterizer_main.h"
 #include "rasterizer/rasterizer_video_mode_types.h"
@@ -23,7 +23,7 @@
 #include "multithreading/synchronization_types.h"
 #include "game/game_state_accessors.h"
 #include "cache/restricted_memory_registration.h"
-// match: 0x59f9e0: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
+// match: 0x5b5b80: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
 #include "multithreading/interlocked_slist_push.h"
 
 #if !defined(_XBOX) || defined(__clang__)
@@ -33,22 +33,22 @@ extern "C" unsigned long port_d3d_vertical_blank_rate(void);
 extern "C" void rasterizer_main_wait_for_mirror_claim(unsigned long timeout_ms);
 #endif
 
-// @address 0x11df738 ?g_main_time_globals@@3PAUs_main_time_globals@@A
+// @address 0x1201f38 ?g_main_time_globals@@3PAUs_main_time_globals@@A
 __declspec(thread) s_main_time_globals *g_main_time_globals;
 
 extern "C" {
-// @address 0x8a1ef8 g_main_time_throttle_swap_index
+// @address 0x8c3f50 g_main_time_throttle_swap_index
 unsigned long g_main_time_throttle_swap_index;
-// @address 0xfb0 k_main_time_input_lag_name
+// @address 0xfa0 k_main_time_input_lag_name
 char k_main_time_input_lag_name[] = "halo_input_lag";
-// @address 0xfc0 k_main_time_camera_lag_name
+// @address 0xfb0 k_main_time_camera_lag_name
 char k_main_time_camera_lag_name[] = "halo_camera_lag";
 }
 struct s_rasterizer_globals;
 class c_interlocked_long;
 struct s_rasterizer_timing_globals;
 struct s_synchronization_globals;
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
 
 #include "multithreading/thread_tls.h"
@@ -79,7 +79,7 @@ static __forceinline long restricted_region_add_main_time_member(const char *nam
 }
 }
 
-// @address 0x1421b8 main_time_update_sync_milliseconds
+// @address 0x152228 main_time_update_sync_milliseconds
 extern "C" void main_time_update_sync_milliseconds(void)
 {
     __int64 milliseconds = GetTickCount();
@@ -89,7 +89,7 @@ extern "C" void main_time_update_sync_milliseconds(void)
     g_main_time_globals->synchronization_milliseconds = milliseconds;
 }
 
-// @address 0x1a81a8 ?__tls_set_g_main_time_globals@@YAXPAUs_main_time_globals@@@Z
+// @address 0x1b8158 ?__tls_set_g_main_time_globals@@YAXPAUs_main_time_globals@@@Z
 void __tls_set_g_main_time_globals(s_main_time_globals *globals)
 {
     g_main_time_globals = globals;
@@ -121,7 +121,7 @@ void main_time_reset()
 }
 
 
-// @address 0x192768 main_time_update_throttle_sample
+// @address 0x1a24c0 main_time_update_throttle_sample
 extern "C" void main_time_update_throttle_sample(__int64 target)
 {
     s_rasterizer_timing_globals *globals = &g_rasterizer_timing_globals;
@@ -132,7 +132,7 @@ extern "C" void main_time_update_throttle_sample(__int64 target)
     __lwsync();
     if (entry) {
         __int64 * dst = (__int64 *)entry;
-        // match: 0x192768: pointer __restrict qualifier prevents alias reload
+        // match: 0x1a24c0: pointer __restrict qualifier prevents alias reload
         __int64 * __restrict src = (__int64 *)&globals->current_record;
         for (long count = 12; count-- > 0; )
             *dst++ = *src++;
@@ -150,13 +150,13 @@ extern "C" void main_time_update_throttle_sample(__int64 target)
     pix_add_named_counter(lag, k_main_time_camera_lag_name);
 }
 
-// @address 0x1a8240 ?main_time_restore@@YAXJ@Z
+// @address 0x1b81f0 ?main_time_restore@@YAXJ@Z
 void main_time_restore(long saved_time)
 {
     main_time_reset();
 }
 
-// @address 0x1a8248 ?rasterizer_get_refresh_rate@@YAHXZ
+// @address 0x1b81f8 ?rasterizer_get_refresh_rate@@YAHXZ
 int rasterizer_get_refresh_rate()
 {
     int rate = (int)(rasterizer_main_get_video_mode()->RefreshRate + 0.5f);
@@ -170,14 +170,14 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &main
     &__tls_set_g_main_time_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x1a8298: caller constant specialization for alignment_bits
+    // match: 0x1b8248: caller constant specialization for alignment_bits
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_main_time_member(name, type, size, alignment_bits);
     m_thread_id = get_current_thread_index();
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x1a8340 ?allocate@?$t_restricted_allocation_manager@$02$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@UAAPAXIPBD@Z
+// @address 0x1b82f0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &main_time_globals_post_copy_update,
     &__tls_set_g_main_time_globals_allocator>::allocate(
@@ -186,7 +186,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &main
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x1a8358 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@UAAXPAX@Z
+// @address 0x1b8308 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &main_time_globals_post_copy_update,
     &__tls_set_g_main_time_globals_allocator>::deallocate(void *address)
 {
@@ -213,7 +213,7 @@ static __forceinline void main_time_wait_for_vblank()
         WaitForSingleObjectEx(globals->events[4].handle, 0xffffffff, 0);
 }
 
-// @address 0x1924c0 ?main_time_throttle@@YAX_J@Z
+// @address 0x1a2218 ?main_time_throttle@@YAX_J@Z
 void main_time_throttle(__int64 target)
 {
     __int64 limit = target ? target - 2 : 0;
@@ -243,7 +243,7 @@ void main_time_throttle(__int64 target)
 
 #define MAIN_TIME_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MAIN_TIME_MIN(a, b) ((a) < (b) ? (a) : (b))
-// @address 0x88640 ?main_time_update@@YAMXZ
+// @address 0x98640 ?main_time_update@@YAMXZ
 float main_time_update()
 {
     unsigned long system_milliseconds = GetTickCount();
@@ -314,6 +314,6 @@ float main_time_update()
 }
 
 
-// @address 0x74b834 ?g_main_time_globals_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@A
+// @address 0x76b86c ?g_main_time_globals_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@A
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), &main_time_globals_post_copy_update,
     &__tls_set_g_main_time_globals_allocator> g_main_time_globals_allocator;

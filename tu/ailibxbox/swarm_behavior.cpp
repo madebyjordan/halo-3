@@ -2,13 +2,13 @@
 // @flags /TP /O2 /Oc
 #include "ai/behavior_info.h"
 #include "ai/swarms.h"
-// @address 0x570680 ?behavior_swarm_scatter_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x570728 ?behavior_swarm_scatter_deactivate@@YAXJPAVc_behavior_state@@@Z
-// @address 0x570b60 ?behavior_support_attack_next@@YAFJPAVc_behavior_state@@0@Z
-// @address 0x570cb0 ?infect_get_impulse@@YAFJPAVc_behavior_state@@@Z
-// @address 0x5501d8 ?ai_resurrect_get_marker@@YA_NJPAUobject_marker@@PA_N@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xae5e0 ?actor_executing_layer@@YAFJF@Z
+// @address 0x58a480 ?behavior_swarm_scatter_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x58a528 ?behavior_swarm_scatter_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x58a928 ?behavior_support_attack_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58aa78 ?infect_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x56a040 ?ai_resurrect_get_marker@@YA_NJPAUobject_marker@@PA_N@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xbe3c0 ?actor_executing_layer@@YAFJF@Z
 // Hand-drafted from the records: support_attackers and prop_ref_infectable.
 
 #include <stdlib.h>
@@ -97,7 +97,7 @@ static __forceinline swarm_creature_state *swarm_behavior_creature_state_get(cre
 {
     return (swarm_creature_state *)object_header_block_get(creature, &creature->creature.creature_reference);
 }
-// @address 0x570778 ?behavior_swarm_scatter_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58a578 ?behavior_swarm_scatter_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_swarm_scatter_next(long index,c_behavior_state *behavior_state,c_behavior_state *next_state)
 {
  swarm_scatter_state *state=(swarm_scatter_state*)behavior_state;
@@ -135,7 +135,7 @@ short behavior_swarm_scatter_next(long index,c_behavior_state *behavior_state,c_
  return result;
 }
 
-// @address 0x570930 ?behavior_swarm_scatter_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x58a730 ?behavior_swarm_scatter_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_swarm_scatter_control(long index, c_behavior_state *)
 {
  actor_datum *actor=datum_get<actor_datum>(tls_actor_data(), index);
@@ -144,7 +144,7 @@ void behavior_swarm_scatter_control(long index, c_behavior_state *)
  actor->secondary_control_target=actor->target_prop_index;
 }
 
-// @address 0x570968 ?behavior_swarm_attack_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0xcf560 ?behavior_swarm_attack_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_swarm_attack_get_desire(long index, const s_behavior_input *, const s_behavior_arguments *)
 {
  short result=0;
@@ -153,7 +153,7 @@ short behavior_swarm_attack_get_desire(long index, const s_behavior_input *, con
  return result;
 }
 
-// @address 0x5709a0 ?behavior_swarm_attack_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58a768 ?behavior_swarm_attack_next@@YAFJPAVc_behavior_state@@0@Z
 short behavior_swarm_attack_next(long index, c_behavior_state *, c_behavior_state *)
 {
  short result=-1;
@@ -162,7 +162,7 @@ short behavior_swarm_attack_next(long index, c_behavior_state *, c_behavior_stat
  return result;
 }
 
-// @address 0x5709d8 ?behavior_swarm_attack_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x58a7a0 ?behavior_swarm_attack_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_swarm_attack_control(long index, c_behavior_state *)
 {
  actor_datum *actor=datum_get<actor_datum>(tls_actor_data(), index);
@@ -190,7 +190,7 @@ bool support_attackers(long actor_index,float threshold)
  return result;
 }
 
-// @address 0x570b18 ?behavior_support_attack_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x58a8e0 ?behavior_support_attack_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_support_attack_get_desire(long index, const s_behavior_input *, const s_behavior_arguments *)
 {
  short result=0;
@@ -205,7 +205,7 @@ short behavior_support_attack_next(long actor_index, c_behavior_state *, c_behav
  return result;
 }
 
-// @address 0x570ba8 ?behavior_support_attack_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x58a970 ?behavior_support_attack_control@@YAXJPAVc_behavior_state@@@Z
 void behavior_support_attack_control(long index, c_behavior_state *)
 {
  actor_datum *actor=datum_get<actor_datum>(tls_actor_data(), index);
@@ -297,19 +297,19 @@ short infect_get_impulse(long actor_index, c_behavior_state *)
  return -1;
 }
 
-// @address 0x570fd0 ?behavior_swarm_root_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x5480d0 ?behavior_swarm_root_decide@@YAFJFPAVc_behavior_state@@@Z
 short behavior_swarm_root_decide(long actor_index, short layer, c_behavior_state *state)
 {
     return behavior_decide_prioritized(actor_index, layer, state);
 }
 
-// @address 0x42d380 ?behavior_swarm_root_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x55a910 ?behavior_swarm_root_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_swarm_root_get_desire(long, const s_behavior_input *, const s_behavior_arguments *)
 {
     return 1;
 }
 
-// @address 0x72ce98 ?behavior_swarm_root_children@@3PAUchild_entry@@A
+// @address 0x74ce98 ?behavior_swarm_root_children@@3PAUchild_entry@@A
 child_entry behavior_swarm_root_children[6] = {
     { 4, 0, true, 0, -1, 0.0f },
     { 145, 0, true, 1, 0, 1.0f },
@@ -319,23 +319,23 @@ child_entry behavior_swarm_root_children[6] = {
     { 5, 0, true, 0, -1, 0.0f },
 };
 
-// @address 0x7c56c0 ?swarm_root_behavior@@3VMutex_group@@A
+// @address 0x7e6120 ?swarm_root_behavior@@3VMutex_group@@A
 Mutex_group swarm_root_behavior = Mutex_group(142, -1, behavior_swarm_root_get_desire, 0, 0, 0, -1,
     behavior_swarm_root_decide, 6, behavior_swarm_root_children);
 
-// @address 0x7c5610 ?swarm_attack_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e6070 ?swarm_attack_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior swarm_attack_behavior = Primitive_behavior(143, 0x3ff007f8, behavior_swarm_attack_get_desire,
     behavior_swarm_attack_next, 0, 0, -1, 0, behavior_swarm_attack_control);
 
-// @address 0x7c5660 ?support_attack_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e60c0 ?support_attack_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior support_attack_behavior = Primitive_behavior(144, 0x3ff007f8,
     behavior_support_attack_get_desire, behavior_support_attack_next, 0, 0, -1, 0,
     behavior_support_attack_control);
 
-// @address 0x7c56ac ?infect_impulse@@3VBehavior_impulse@@A
+// @address 0x7e610c ?infect_impulse@@3VBehavior_impulse@@A
 Behavior_impulse infect_impulse = Behavior_impulse(145, 0x3ff007f8, infect_get_impulse);
 
-// @address 0x7c55c0 ?swarm_scatter_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e6020 ?swarm_scatter_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior swarm_scatter_behavior = Primitive_behavior(146, 0x3ff007f8,
     behavior_swarm_scatter_get_desire, behavior_swarm_scatter_next, 0, behavior_swarm_scatter_deactivate, -1, 0,
     behavior_swarm_scatter_control);

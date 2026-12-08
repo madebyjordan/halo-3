@@ -1,10 +1,10 @@
 // hkvisualize/hkDisplaySphere.obj: from the records 0x6bbd38 0x6bbd40 0x6bbdf0 0x6bc0c8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x6bbd38 ?get_wireframe_geometry@phys_display_sphere@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
-// @address 0x6bbd40 ??0phys_display_sphere@@QAA@ABVphys_sphere@@HH@Z
-// @address 0x6bbdf0 ?subdivide_sphere_recursive@@YAXAAUphys_geometry@@HMM@Z
-// @address 0x6bc0c8 ?build_display_geometry@phys_display_sphere@@UAAXXZ
+// @address 0x6d1f90 ?get_wireframe_geometry@phys_display_sphere@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6d1f98 ??0phys_display_sphere@@QAA@ABVphys_sphere@@HH@Z
+// @address 0x6d2048 ?subdivide_sphere_recursive@@YAXAAUphys_geometry@@HMM@Z
+// @address 0x6d2320 ?build_display_geometry@phys_display_sphere@@UAAXXZ
 #define PHYS_CONFIG_SIMD 1
 #include "physics/havok_memory.h"
 

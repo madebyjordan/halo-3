@@ -51,9 +51,9 @@
 #include "ai/Zone.h"
 #include "ai/objective_definitions.h"
 #include "ai/objective_storage.h"
-// @address 0x11df770 g_objectives_data
+// @address 0x1201f70 g_objectives_data
 __declspec(thread) s_data_array *g_objectives_data;
-// @address 0x11df8dc g_tasks_records
+// @address 0x12020dc g_tasks_records
 __declspec(thread) s_task_record *g_tasks_records;
 #include "game/game_time_types.h"
 #include "cache/restricted_memory_layout.h"
@@ -61,36 +61,36 @@ __declspec(thread) s_task_record *g_tasks_records;
 #include "game/game_allegiance_types.h"
 #include "tag_files/tag_groups.h"
 #include "objects/object_header.h"
-// @address 0xa9dd0 ?task_update_group_state@@YAXFF@Z
-// @address 0x5107e8 ?objective_task_break_nearby@@YAXFFFF@Z
-// @address 0x1be748 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x512190 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x512230 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x512250 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_records_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x5122f0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_records_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x512308 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_records_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0xaa188 ?task_actor_iterator_new@@YAXFFPAUtask_actor_iterator@@@Z
-// @address 0xaa268 ?task_squad_iterator_next@@YAPAUsquad_datum@@PAUs_task_squad_iterator@@@Z
-// @address 0xaa338 ?task_actor_iterator_next@@YAPAUactor_datum@@PAUtask_actor_iterator@@@Z
-// @address 0xaaa70 ?task_iterator_next@@YAPAUs_task@@PAUs_task_iterator@@@Z
-// @address 0xaab70 ?task_squad_iterator_new@@YAXPAUs_task_squad_iterator@@FF_N1@Z
-// @address 0xb0178 ?squad_valid_task@@YA_NPAUsquad_datum@@@Z
-// @address 0x1ba860 ?__tls_set_g_tasks_data_allocator@@YAXPAX@Z
-// @address 0x1be800 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x50d160 objective_handle_death
-// @address 0x50ddb8 ?pick_a_squad_to_eject@@YAFFFF@Z
-// @address 0x50df90 ?squad_list_add@@YA_NFW4e_squad_source@@PAUs_task_info@@PAUs_squad_info@@PAF@Z
-// @address 0x5109f8 ?objective_task_request_engage@@YAXFF_N@Z
-// @address 0x511c50 ?ai_scripting_set_task_condition@@YA_NJ_N@Z
-// @address 0x511d50 ?ai_scripting_leadership@@YA_NJ@Z
-// @address 0x511e60 ?ai_scripting_leadership_all@@YA_NJ@Z
-// @address 0x512088 task_actor_iterator_get_next_squad
-// @address 0x50dbe0 ?decide_task_group@@YA_NFFPAUs_task_info@@PAMPAJ@Z
-// @address 0x50dec8 ?eject_squad@@YAXFFFPAUs_task_info@@@Z
-// @address 0x50eb78 ?disallowed_tasks_unassign_squads@@YAXFFPAUs_task_info@@PAKPAUs_squad_info@@PAF@Z
-// @address 0x50f880 ?task_get_score@@YAMFFFFPAUs_task_info@@PAMPAJ@Z
-// @address 0x50f900 ?task_get_current_count@@YAFFFFMPAUs_squad_info@@FPAUs_task_info@@PAMPAJ@Z
-// @address 0xa9b38 ?objectives_update@@YAXXZ
+// @address 0xb9bb0 ?task_update_group_state@@YAXFF@Z
+// @address 0x52a628 ?objective_task_break_nearby@@YAXFFFF@Z
+// @address 0x1ce5d0 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x52bfd0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x52c070 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x52c090 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_records_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x52c130 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_records_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x52c148 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_records_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0xb9f68 ?task_actor_iterator_new@@YAXFFPAUtask_actor_iterator@@@Z
+// @address 0xba048 ?task_squad_iterator_next@@YAPAUsquad_datum@@PAUs_task_squad_iterator@@@Z
+// @address 0xba118 ?task_actor_iterator_next@@YAPAUactor_datum@@PAUtask_actor_iterator@@@Z
+// @address 0xba850 ?task_iterator_next@@YAPAUs_task@@PAUs_task_iterator@@@Z
+// @address 0xba950 ?task_squad_iterator_new@@YAXPAUs_task_squad_iterator@@FF_N1@Z
+// @address 0xbff58 ?squad_valid_task@@YA_NPAUsquad_datum@@@Z
+// @address 0x1ca6e8 ?__tls_set_g_tasks_data_allocator@@YAXPAX@Z
+// @address 0x1ce688 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tasks_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x526fa0 objective_handle_death
+// @address 0x527bf8 ?pick_a_squad_to_eject@@YAFFFF@Z
+// @address 0x527dd0 ?squad_list_add@@YA_NFW4e_squad_source@@PAUs_task_info@@PAUs_squad_info@@PAF@Z
+// @address 0x52a838 ?objective_task_request_engage@@YAXFF_N@Z
+// @address 0x52ba90 ?ai_scripting_set_task_condition@@YA_NJ_N@Z
+// @address 0x52bb90 ?ai_scripting_leadership@@YA_NJ@Z
+// @address 0x52bca0 ?ai_scripting_leadership_all@@YA_NJ@Z
+// @address 0x52bec8 task_actor_iterator_get_next_squad
+// @address 0x527a20 ?decide_task_group@@YA_NFFPAUs_task_info@@PAMPAJ@Z
+// @address 0x527d08 ?eject_squad@@YAXFFFPAUs_task_info@@@Z
+// @address 0x5289b8 ?disallowed_tasks_unassign_squads@@YAXFFPAUs_task_info@@PAKPAUs_squad_info@@PAF@Z
+// @address 0x5296c0 ?task_get_score@@YAMFFFFPAUs_task_info@@PAMPAJ@Z
+// @address 0x529740 ?task_get_current_count@@YAFFFFMPAUs_squad_info@@FPAUs_task_info@@PAMPAJ@Z
+// @address 0xb9918 ?objectives_update@@YAXXZ
 struct s_task_info;
 enum e_squad_source;
 struct s_squad_info;
@@ -130,9 +130,9 @@ struct s_squad_info
 };
 
 
-// @rdata 0x82024078
+// @rdata 0x820240d4
 static const float objectives_task_initial_score = 100000.0f;
-// @rdata 0x8202407c
+// @rdata 0x820240d8
 static const float objectives_task_filter_penalty = 24.0f;
 namespace { static __forceinline bool task_has_vehicle_filter(const s_task *task); }
 #include "ai/objectives_runtime.h"
@@ -238,7 +238,7 @@ void objectives_update(void)
 
 // 0xa9d08
 
-// match: 0xa9d08: shared game_team_is_enemy stays out of line and resizes task_get_movement.
+// match: 0xb9ae8: shared game_team_is_enemy stays out of line and resizes task_get_movement.
 static __forceinline bool objectives_game_team_is_enemy(long team_a, long team_b)
 {
     bool result = true;
@@ -254,7 +254,7 @@ static __forceinline bool objectives_game_team_is_enemy(long team_a, long team_b
     return result;
 }
 
-// @address 0xa9d08 task_get_movement
+// @address 0xb9ae8 task_get_movement
 extern "C" long task_get_movement(short team, s_task *task)
 {
     long movement = task->movement;
@@ -313,7 +313,7 @@ void task_update_group_state(short objective_index, short task_index)
 }
 
 struct s_dialogue_object;
-// @address 0x50d5a8 ?task_update_behaviors@@YAXJF@Z
+// @address 0x5273e8 ?task_update_behaviors@@YAXJF@Z
 void task_update_behaviors(long objective_index, short task_index)
 {
     s_task_record *record = objective_get_task_record((short)objective_index, task_index);
@@ -396,7 +396,7 @@ void task_update_behaviors(long objective_index, short task_index)
 }
 
 // 0xaa188
-// match: 0xaa188: __restrict on iterator preserves task_actor_iterator_new's scheduling
+// match: 0xb9f68: __restrict on iterator preserves task_actor_iterator_new's scheduling
 void task_actor_iterator_new(short objective_index, short task_index, task_actor_iterator *__restrict iterator)
 {
     bool valid = false;
@@ -420,7 +420,7 @@ void task_actor_iterator_new(short objective_index, short task_index, task_actor
         iterator->done = true;
 }
 
-// match: 0xaa268: __restrict on iterator preserves task_squad_iterator_next's register allocation
+// match: 0xba048: __restrict on iterator preserves task_squad_iterator_next's register allocation
 squad_datum *task_squad_iterator_next(s_task_squad_iterator *__restrict iterator)
 {
     squad_datum *squad = NULL;
@@ -447,7 +447,7 @@ squad_datum *task_squad_iterator_next(s_task_squad_iterator *__restrict iterator
 }
 
 // 0xaa338
-// match: 0xaa338: __restrict on iterator preserves task_actor_iterator_next's register allocation
+// match: 0xba118: __restrict on iterator preserves task_actor_iterator_next's register allocation
 actor_datum *task_actor_iterator_next(task_actor_iterator *__restrict iterator)
 {
     actor_datum *actor = NULL;
@@ -481,7 +481,7 @@ actor_datum *task_actor_iterator_next(task_actor_iterator *__restrict iterator)
     return actor;
 }
 
-// @address 0x72d288 k_task_group_state_definitions
+// @address 0x74d288 k_task_group_state_definitions
 s_group_state_definition k_task_group_state_definitions[] =
 {
     { 0, 0, 0 },
@@ -491,7 +491,7 @@ s_group_state_definition k_task_group_state_definitions[] =
 };
 
 // 0xaa420
-// @address 0xaa420 task_group_compute_next_state
+// @address 0xba200 task_group_compute_next_state
 extern "C" short task_group_compute_next_state(s_task_group *group, float *a, float *b)
 {
     short new_state = NONE;
@@ -506,7 +506,7 @@ extern "C" short task_group_compute_next_state(s_task_group *group, float *a, fl
     return new_state;
 }
 
-// match: 0xaaa70: __restrict on iterator preserves task_iterator_next's scheduling
+// match: 0xba850: __restrict on iterator preserves task_iterator_next's scheduling
 s_task *task_iterator_next(s_task_iterator *__restrict iterator)
 {
     s_task *task = NULL;
@@ -555,7 +555,7 @@ s_task *task_iterator_next(s_task_iterator *__restrict iterator)
 }
 
 void task_squad_iterator_new(
-    // match: 0xaab70: __restrict on iterator preserves task_squad_iterator_new's store order
+    // match: 0xba950: __restrict on iterator preserves task_squad_iterator_new's store order
     s_task_squad_iterator *__restrict iterator, short objective_index, short task_index, bool include_child_tasks, bool include_something)
 {
     s_objective_record *objective = objective_record_get_absolute(g_objectives_data, (unsigned short)objective_index);
@@ -592,13 +592,13 @@ void __tls_set_g_tasks_data_allocator(void *value)
 }
 
 
-// @address 0x50d000 ?__tls_set_g_objectives_data_allocator@@YAXPAX@Z
+// @address 0x526e40 ?__tls_set_g_objectives_data_allocator@@YAXPAX@Z
 void __tls_set_g_objectives_data_allocator(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_objectives_data, (s_data_array *)object);
 }
 
-// @address 0x50d018 ?__tls_set_g_tasks_records_allocator@@YAXPAX@Z
+// @address 0x526e58 ?__tls_set_g_tasks_records_allocator@@YAXPAX@Z
 void __tls_set_g_tasks_records_allocator(void *address)
 {
     g_tasks_records = (s_task_record *)address;
@@ -622,7 +622,7 @@ extern "C" void objective_handle_death(short objective_index,short task_index,lo
  }
 }
 
-// @address 0x50d890 ?objective_decide@@YA_NJ@Z
+// @address 0x5276d0 ?objective_decide@@YA_NJ@Z
 bool objective_decide(long objective_index)
 {
     s_objective *objective = (s_objective *)tag_block_get_element_with_size(&global_scenario->objectives, objective_index, sizeof(s_objective));
@@ -801,7 +801,7 @@ void eject_squad(short squad_index, short objective_index, short root_task_index
 }
 
 bool squad_list_add(short squad_index, enum e_squad_source source, struct s_task_info *task_info, struct s_squad_info *squad_list,
-    // match: 0x50df90: __restrict on squad_count preserves squad_list_add's register allocation
+    // match: 0x527dd0: __restrict on squad_count preserves squad_list_add's register allocation
     short *__restrict squad_count)
 {
     s_squad_info *squad_info = &squad_list[*squad_count];
@@ -831,7 +831,7 @@ static __forceinline void objectives_priority_remove_squad(s_task_info *info, sh
     info[task_index].squad_count -= living_count;
 }
 
-// @address 0x50e038 ?decide_tasks_priority_group@@YA_NFFFFFPAUs_task_info@@PAMPAJ@Z
+// @address 0x527e78 ?decide_tasks_priority_group@@YA_NFFFFFPAUs_task_info@@PAMPAJ@Z
 bool decide_tasks_priority_group(short objective_index, short parent_index, short current_priority_index, short current_count, short index,
     s_task_info *info, float *scores, long *valid)
 {
@@ -1115,7 +1115,7 @@ static __forceinline float objectives3_child_score(short objective_index, short 
         return result + objectives_task_filter_penalty;
     return result;
 }
-// @address 0x50f640 ?task_score@@YAMFFFFPAUs_task_info@@PAMPAJ@Z
+// @address 0x529480 ?task_score@@YAMFFFFPAUs_task_info@@PAMPAJ@Z
 float task_score(short objective_index, short task_index, short squad_index, short group, s_task_info *task_info, float *scores, long *valid)
 {
     scenario *scenario_data = global_scenario;
@@ -1195,13 +1195,13 @@ static __forceinline float find_assignment_get_score(
     }
     return score;
 }
-// @address 0x50fa20
+// @address 0x529860
 bool find_assignment(short objective_index, short first_task_index, short task_count, short group, s_squad_info *squad_list,
     short squad_count, s_task_info *task_info, unsigned long *disallowed_tasks, float *scores, long *valid)
 {
-    // match: 0x50fa20: value range assumption guides branch lowering
+    // match: 0x529860: value range assumption guides branch lowering
     __assume(squad_list != NULL);
-    // match: 0x50fa20: value range assumption guides branch lowering
+    // match: 0x529860: value range assumption guides branch lowering
     __assume(task_info != NULL);
     for (short squad_list_index = 0; squad_list_index < squad_count; ++squad_list_index)
         squad_list[squad_list_index].unassigned = true;
@@ -1369,7 +1369,7 @@ bool find_assignment(short objective_index, short first_task_index, short task_c
     return true;
 }
 
-// @address 0x3aa90 k_real_math_origin3d
+// @address 0x3b08c k_real_math_origin3d
 namespace {
 static __forceinline long objective_game_time_get() { return ((game_time_globals_definition *)TLS_GAME_TIME_GLOBALS)->time; }
 static __forceinline void objective_add_vectors(const real_point3d *a, const real_point3d *b, real_point3d *result) {
@@ -1383,7 +1383,7 @@ static __forceinline void objective_vector_from_points(const real_point3d *a, co
 }
 }
 // 0x510700
-// match: 0x510700: shared actor_break stays out of line and resizes objective_task_break.
+// match: 0x52a540: shared actor_break stays out of line and resizes objective_task_break.
 static __forceinline void objectives_actor_break(long actor_index, bool broken)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1392,7 +1392,7 @@ static __forceinline void objectives_actor_break(long actor_index, bool broken)
     actor->broken = broken;
 }
 
-// @address 0x5103b8 ?objective_update_leadership@@YAXFFFJ@Z
+// @address 0x52a1f8 ?objective_update_leadership@@YAXFFFJ@Z
 void objective_update_leadership(short objective_index, short task_index, short mode, long actor_index)
 {
     s_task_record *record = objective_get_task_record_e60(objective_index, task_index);
@@ -1447,7 +1447,7 @@ void objective_update_leadership(short objective_index, short task_index, short 
                 return;
             break;
         default:
-            // match: 0x5103b8: unreachable hint omits dead branch check
+            // match: 0x52a1f8: unreachable hint omits dead branch check
             __assume(0);
         }
     }
@@ -1503,7 +1503,7 @@ void objective_update_leadership(short objective_index, short task_index, short 
                 }
                 else
                 {
-                    // match: 0x5103b8: unreachable hint omits dead branch check
+                    // match: 0x52a1f8: unreachable hint omits dead branch check
                     __assume(0);
                 }
                 }
@@ -1544,7 +1544,7 @@ void objective_update_leadership(short objective_index, short task_index, short 
         }
     }
 }
-// @address 0x510700 ?objective_task_break@@YAXFF@Z
+// @address 0x52a540 ?objective_task_break@@YAXFF@Z
 void objective_task_break(short objective_index, short task_index)
 {
     s_task_record *record = objective_get_task_record(objective_index, task_index);
@@ -1619,7 +1619,7 @@ void objective_task_request_engage(short objective_index, short task_index, bool
     }
 }
 
-// @address 0x510ad0 ?objective_task_request_group_grenade@@YAXFF@Z
+// @address 0x52a910 ?objective_task_request_group_grenade@@YAXFF@Z
 
 void objective_task_request_group_grenade(short objective_index, short task_index)
 {
@@ -1649,7 +1649,7 @@ void objective_task_request_group_grenade(short objective_index, short task_inde
     }
 }
 
-// @address 0x510c10 ?objective_task_get_position@@YAPBTreal_point3d@@FF@Z
+// @address 0x52aa50 ?objective_task_get_position@@YAPBTreal_point3d@@FF@Z
 const real_point3d *objective_task_get_position(short objective_index, short task_index)
 {
     s_task *task = objective_get_task(objective_index, task_index);
@@ -1686,7 +1686,7 @@ const real_point3d *objective_task_get_position(short objective_index, short tas
     }
     return result ? &record->position : NULL;
 }
-// @address 0x510e20 ?objective_task_get_direction@@YA_NFFPATreal_vector3d@@@Z
+// @address 0x52ac60 ?objective_task_get_direction@@YA_NFFPATreal_vector3d@@@Z
 bool objective_task_get_direction(short objective_index, short task_index, real_vector3d *direction)
 {
     bool result = false;
@@ -1707,7 +1707,7 @@ bool objective_task_get_direction(short objective_index, short task_index, real_
 }
 
 // 0x510f20
-// @address 0x510f20 ?remove_squad@@YA_NPAFF@Z
+// @address 0x52ad60 ?remove_squad@@YA_NPAFF@Z
 bool remove_squad(short *first_squad_index, short squad_index)
 {
     bool removed = false;
@@ -1729,7 +1729,7 @@ bool remove_squad(short *first_squad_index, short squad_index)
 // 0x510f88
 struct s_pureform_distribution;
 
-// @address 0x510f88 ?finalize_task_change@@YAXJ@Z
+// @address 0x52adc8 ?finalize_task_change@@YAXJ@Z
 void finalize_task_change(long squad_index)
 {
     s_task *task = NULL;
@@ -1973,7 +1973,7 @@ static __forceinline bool task_has_vehicle_filter(const s_task *task)
 }
 }
 
-// match: 0x512088: __restrict on iterator preserves task_actor_iterator_get_next_squad's loads
+// match: 0x52bec8: __restrict on iterator preserves task_actor_iterator_get_next_squad's loads
 extern "C" squad_datum *task_actor_iterator_get_next_squad(task_actor_iterator *__restrict iterator)
 {
     squad_datum *squad = NULL;
@@ -2062,7 +2062,7 @@ template<>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0), &__tls_set_g_tasks_data_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x1be748: assume materializes the alignment_bits argument as li r7,0 for add_member
+    // match: 0x1ce5d0: assume materializes the alignment_bits argument as li r7,0 for add_member
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_tasks_data_member(name, type, size, alignment_bits);
     m_thread_id = tls_current_thread_index();
@@ -2094,7 +2094,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     &__tls_set_g_tasks_records_allocator>::reserve_memory(const char *name, const char *type,
     unsigned int size, long alignment_bits)
 {
-    // match: 0x512250: assume materializes the alignment_bits argument as li r7,0 for add_member
+    // match: 0x52c090: assume materializes the alignment_bits argument as li r7,0 for add_member
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_task_member(name, type, size, alignment_bits);
     m_thread_id = tls_current_thread_index();
@@ -2119,7 +2119,7 @@ void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static
 }
 
 
-// @address 0x50ea98 ?disallow_task@@YAXFFPAK@Z
+// @address 0x5288d8 ?disallow_task@@YAXFFPAK@Z
 void disallow_task(short objective_index, short task_index, unsigned long *disallowed_tasks)
 {
     s_task_iterator iterator;
@@ -2132,7 +2132,7 @@ void disallow_task(short objective_index, short task_index, unsigned long *disal
         disallowed_tasks[iterator.task_index >> 5] |= 1 << (iterator.task_index & 31);
 }
 
-// @address 0x50ec78 test_vehicle_filter
+// @address 0x528ab8 test_vehicle_filter
 extern "C" bool test_vehicle_filter(long squad,s_task *task,void *info,void *record,short unused,bool allow) {
  actor_datum *actor=0;
  float total=0.0f;
@@ -2175,7 +2175,7 @@ extern "C" bool test_vehicle_filter(long squad,s_task *task,void *info,void *rec
  return false;
 }
 
-// @address 0x50eef0 ?test_filter@@YA_NJPAUs_task@@PAUs_task_info@@PAUs_task_record@@F_NPA_N@Z
+// @address 0x528d30 ?test_filter@@YA_NJPAUs_task@@PAUs_task_info@@PAUs_task_record@@F_NPA_N@Z
 bool test_filter(long squad_index, s_task *task, s_task_info *task_info, s_task_record *task_record, short threshold, bool allow, bool *valid)
 {
  bool result=true;
@@ -2371,7 +2371,7 @@ static __forceinline void objectives_inl_list_add(short *head, short index) {
     *head = index;
 }
 
-// @address 0x511550 ?squad_set_objective@@YA_NJFF_N@Z
+// @address 0x52b390 ?squad_set_objective@@YA_NJFF_N@Z
 bool squad_set_objective(long squad_index, short objective_index, short task_index, bool temporary)
 {
     squad_datum *squad = objectives_inl_squad_get(squad_index);
@@ -2426,7 +2426,7 @@ bool squad_set_objective(long squad_index, short objective_index, short task_ind
     return true;
 }
 
-// @address 0x511808 ?task_exhaust@@YAXFF@Z
+// @address 0x52b648 ?task_exhaust@@YAXFF@Z
 void task_exhaust(short objective_index, short task_index) {
  s_task *task = objective_get_task(objective_index, task_index);
  s_task_record *record = objective_get_task_record(objective_index, task_index);
@@ -2443,7 +2443,7 @@ void task_exhaust(short objective_index, short task_index) {
  }
 }
 
-// @address 0x511920 ?task_update@@YAXFF@Z
+// @address 0x52b760 ?task_update@@YAXFF@Z
 void task_update(short objective_index, short task_index) {
  s_task *task=objective_get_task(objective_index,task_index);
  s_task_record *record=objective_get_task_record(objective_index,task_index);
@@ -2479,7 +2479,7 @@ void task_update(short objective_index, short task_index) {
 }
 
 static __forceinline bool objectives_task_flag_test(s_task *task,long bit) { return (task->signed_flags & (1 << bit)) != 0; }
-// match: 0xaa658: shared game_difficulty_level_get stays out of line and resizes objective_task_test_activation.
+// match: 0xba438: shared game_difficulty_level_get stays out of line and resizes objective_task_test_activation.
 static __forceinline short objectives_game_difficulty_level_get()
 {
     long difficulty;
@@ -2532,7 +2532,7 @@ inline bool objectives_objective_task_test_script_activation(short objective_ind
 }
 
 
-// @address 0xaa658 ?objective_task_test_activation@@YA_NFFPBUs_task_info@@_NPA_N@Z
+// @address 0xba438 ?objective_task_test_activation@@YA_NFFPBUs_task_info@@_NPA_N@Z
 bool objective_task_test_activation(short objective_index, short task_index, struct s_task_info const * task_info, bool update, bool * exhausted)
 {
     s_task *task = objective_get_task(objective_index, task_index);
@@ -2612,7 +2612,7 @@ bool objective_task_test_activation(short objective_index, short task_index, str
     return active;
 }
 
-// @address 0x511af8 ai_scripting_task_status
+// @address 0x52b938 ai_scripting_task_status
 extern "C" short ai_scripting_task_status(long ai_index) {
  short status=-1;
  if(((unsigned long)ai_index>>29)==5) {
@@ -2658,7 +2658,7 @@ static __forceinline short objectives_objective_task_get_by_name(long objective_
  }
  return result;
 }
-// @address 0xaa500 ai_scripting_set_task
+// @address 0xba2e0 ai_scripting_set_task
 extern "C" bool ai_scripting_set_task(long ai_index,long objective_name,long task_name) {
  short objective_index=-1;
  short task_index=-1;
@@ -2671,7 +2671,7 @@ extern "C" bool ai_scripting_set_task(long ai_index,long objective_name,long tas
  return true;
 }
 
-// @address 0x50d028 ?task_record_new@@YAXFF@Z
+// @address 0x526e68 ?task_record_new@@YAXFF@Z
 void task_record_new(short objective_index, short task_index)
 {
  s_task_record *tasks_data=g_tasks_records;
@@ -2701,10 +2701,10 @@ void task_record_new(short objective_index, short task_index)
  record->flags.set(_task_record_search_allowed,true);
 }
 
-// @address 0x8c4954 g_objectives_next_task_index
+// @address 0x8e69b4 g_objectives_next_task_index
 short g_objectives_next_task_index;
 
-// @address 0xa9c00 ?objectives_initialize_for_new_map@@YAXXZ
+// @address 0xb99e0 ?objectives_initialize_for_new_map@@YAXXZ
 void objectives_initialize_for_new_map()
 {
     s_data_array *data = (s_data_array *)g_objectives_data;
@@ -2732,10 +2732,10 @@ void objectives_initialize_for_new_map()
     }
 }
 
-// @rdata 0x82022850
+// @rdata 0x820228ac
 static const float k_objectives_break_timeout_seconds = 10.0f;
 
-// @address 0x50d248 ?objective_update@@YAXJ@Z
+// @address 0x527088 ?objective_update@@YAXJ@Z
 void objective_update(long objective_index)
 {
     if (!((s_objective_record *)g_objectives_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(objective_index)].changed)

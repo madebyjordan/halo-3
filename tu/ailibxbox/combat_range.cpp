@@ -37,18 +37,18 @@
 #include "objects/object_header_access.h"
 #include "memory/datum_index.h"
 
-// @address 0x11d200 actor_get_weapon_range
-// @address 0x11da18 ?add_actor@c_combat_range@@QAAXJ@Z
-// @address 0x347268 ?biped_get_current_weapon@@YAJJ@Z
-// @address 0xafb40 ?actor_weapon_properties_get@@YAPAUcharacter_weapon_properties@@J@Z
-// @address 0xc0430 ?character_weapon_properties_get@@YAPAUcharacter_weapon_properties@@JJ@Z
-// @address 0xc16f8 ?actor_get_weapon_bounds@@YA_NJPAUcharacter_weapon_properties@@PAM11@Z
-// @address 0xadcf0 ?character_definition_general_properties_get@@YAPAUcharacter_general_properties@@J@Z
+// @address 0x12d0c8 actor_get_weapon_range
+// @address 0x12d8e0 ?add_actor@c_combat_range@@QAAXJ@Z
+// @address 0x35d140 ?biped_get_current_weapon@@YAJJ@Z
+// @address 0xbf920 ?actor_weapon_properties_get@@YAPAUcharacter_weapon_properties@@J@Z
+// @address 0xd0258 ?character_weapon_properties_get@@YAPAUcharacter_weapon_properties@@JJ@Z
+// @address 0xd1520 ?actor_get_weapon_bounds@@YA_NJPAUcharacter_weapon_properties@@PAM11@Z
+// @address 0xbdad0 ?character_definition_general_properties_get@@YAPAUcharacter_general_properties@@J@Z
 struct s_variant_reference;
 
 extern "C" {
-// @address 0x7c5d00 k_combat_range_ideal_scale
-// @address 0x7c5d04 k_combat_range_spread_scale
+// @address 0x7e6760 k_combat_range_ideal_scale
+// @address 0x7e6764 k_combat_range_spread_scale
 float k_combat_range_ideal_scale[] = { 0.8f };
 float k_combat_range_spread_scale[] = { 0.5f };
 const float k_max_combat_range_scale = 0.5f;
@@ -224,7 +224,7 @@ void c_combat_range::add_actor(long actor_index)
     }
 }
 
-// @address 0x11db30 ?place_actor@c_combat_range@@QAA_NJ@Z
+// @address 0x12d9f8 ?place_actor@c_combat_range@@QAA_NJ@Z
 bool c_combat_range::place_actor(long actor_index)
 {
     bool result = false;
@@ -313,7 +313,7 @@ bool c_combat_range::place_actor(long actor_index)
 }
 
 
-// @address 0x11df98 ?set_constraints_from_task@c_combat_range@@QAA_NFF@Z
+// @address 0x12de68 ?set_constraints_from_task@c_combat_range@@QAA_NFF@Z
 bool c_combat_range::set_constraints_from_task(short objective_index, short task_index)
 {
     float dy = 0.0f;

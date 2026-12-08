@@ -1,11 +1,11 @@
 // hkbase/hkTraceStream.obj: from the records 0x6ffe00 0x6ffe08 0x6fff08 0x6fff78 0x70b598
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x70b598 ??__Ephys_singleton_reg_trace_stream@@YAXXZ
-// @address 0x6ffe00 ?skip_printf@phys_trace_stream@@QAAXPBD0ZZ
-// @address 0x6ffe08 ?printf@phys_trace_stream@@QAAXPBD0ZZ
-// @address 0x6fff08 ?phys_trace_stream_create@@YAPAVphys_ref_object@@XZ
-// @address 0x6fff78 ??_Gphys_trace_stream@@UAAPAXI@Z
+// @address 0x721768 ??__Ephys_singleton_reg_trace_stream@@YAXXZ
+// @address 0x715fc8 ?skip_printf@phys_trace_stream@@QAAXPBD0ZZ
+// @address 0x715fd0 ?printf@phys_trace_stream@@QAAXPBD0ZZ
+// @address 0x7160d0 ?phys_trace_stream_create@@YAPAVphys_ref_object@@XZ
+// @address 0x716140 ??_Gphys_trace_stream@@UAAPAXI@Z
 #define PHYS_CONFIG_SIMD 1
 
 #include "phys/phys_base.h"
@@ -14,9 +14,9 @@
 #include <stdarg.h>
 
 phys_ref_object* PHYS_CALL phys_trace_stream_create() { return new phys_trace_stream(); }
-// @address 0x7cf598 ?s_instance@?$phys_singleton@Vphys_trace_stream@@@@2PAVphys_trace_stream@@A
+// @address 0x7f0618 ?s_instance@?$phys_singleton@Vphys_trace_stream@@@@2PAVphys_trace_stream@@A
 template <> phys_trace_stream *phys_singleton<phys_trace_stream>::s_instance = 0;
-// @address 0x72c418 phys_singleton_reg_trace_stream
+// @address 0x74c418 phys_singleton_reg_trace_stream
 static phys_singleton_init_node phys_singleton_reg_trace_stream(phys_trace_stream_create, (void **)&phys_trace_stream::s_instance);
 
 static const int PHYS_TRACE_STREAM_MAX_STRING_SIZE = 1024;

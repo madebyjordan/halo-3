@@ -5,7 +5,7 @@
 
 struct emblem_info;
 
-// match: 0x3672a0: __restrict on info keeps the shipped PIBU mangling; plain pointers emit PBU and miss the @address name
+// match: 0x37d188: __restrict on info keeps the shipped PIBU mangling; plain pointers emit PBU and miss the @address name
 bool emblem_set_render_constants_for_emblem(const emblem_info *__restrict info);
 
 union real_point2d;

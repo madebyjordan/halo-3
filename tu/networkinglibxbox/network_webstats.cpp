@@ -1,10 +1,10 @@
 // networkinglibxbox/network_webstats.obj: from the records 0x95f68 0x3a7798 0x3a7840 0x3a7850 0x3a7a58 0x3a7ba8 0x3a7ce0 0x3a7e28 0x3a7e88
 // @flags /TP /O2 /Oc
-// @address 0x95f68 ?network_webstats_update_upload_state@@YAXXZ
-// @address 0x3a7798 network_webstats_initialize
-// @address 0x3a7840 network_webstats_dispose
-// @address 0x3a7ba8 ?do_uploading_work@@YAXXZ
-// @address 0x3a7ce0 ?upload_failed@@YAX_N@Z
+// @address 0xa5d18 ?network_webstats_update_upload_state@@YAXXZ
+// @address 0x3bdba8 network_webstats_initialize
+// @address 0x3bdc50 network_webstats_dispose
+// @address 0x3bdfb8 ?do_uploading_work@@YAXXZ
+// @address 0x3be0f0 ?upload_failed@@YAX_N@Z
 #include "cseries/cseries_types.h"
 #include <string.h>
 #include "memory/static_arrays.h"
@@ -17,15 +17,15 @@
 #include "networking/tools/http_stream.h"
 #include "networking/tools/http_client.h"
 #include "networking/online/online_lsp_manager.h"
-// @address 0x408b50 ?stop@c_http_client@@QAA_NXZ
-// @address 0x80608 GetTickCount
-// @address 0x3975b8 compress3
-// @address 0x3a7850 ?network_webstats_submit_buffer@@YA_NW4e_online_lsp_service_type@@PBXJPBDJ@Z
-// @address 0x3c4130 ??0c_http_post_source@@QAA@XZ
-// @address 0x286540 ?blam_zlib_malloc@@YAPAXPAXII@Z
-// @address 0x286590 ?blam_zlib_free@@YAXPAX0@Z
-// @address 0x1ae008 ?file_close@@YA_NPAUs_file_reference@@@Z
-// @address 0x3a3530 ?disconnect_from_server@c_online_lsp_manager@@QAAXJ_N@Z
+// @address 0x41f640 ?stop@c_http_client@@QAA_NXZ
+// @address 0x90608 GetTickCount
+// @address 0x3ad4d8 compress3
+// @address 0x3bdc60 ?network_webstats_submit_buffer@@YA_NW4e_online_lsp_service_type@@PBXJPBDJ@Z
+// @address 0x3da660 ??0c_http_post_source@@QAA@XZ
+// @address 0x297a08 ?blam_zlib_malloc@@YAPAXPAXII@Z
+// @address 0x297a58 ?blam_zlib_free@@YAXPAX0@Z
+// @address 0x1bdfe8 ?file_close@@YA_NPAUs_file_reference@@@Z
+// @address 0x3b93b0 ?disconnect_from_server@c_online_lsp_manager@@QAAXJ_N@Z
 
 #include "cseries/crt_xdk.h"
 
@@ -215,7 +215,7 @@ bool upload_step_is_taking_too_long(void)
   return (g_webstats_globals.step_deadline_tick != 0xffffffff) && (GetTickCount() >= g_webstats_globals.step_deadline_tick);
 }
 
-// @address 0x3a7a58 ?update_lsp@@YA_NXZ
+// @address 0x3bde68 ?update_lsp@@YA_NXZ
 bool update_lsp(void)
 {
     bool success = false;

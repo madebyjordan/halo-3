@@ -4,26 +4,26 @@
 #include "multithreading/synchronization_types.h"
 #include "multithreading/synchronized_value.h"
 #include "multithreading/threads.h"
-// @address 0x949aa8 g_thread_should_exit
+// @address 0x96bb08 g_thread_should_exit
 #include "multithreading/thread_tls.h"
 #include "cseries/crt_xdk.h"
 #include "networking/transport/transport_globals.h"
 #include "memory/static_arrays.h"
 #include "networking/network_debug_dump.h"
 #include <stdio.h>
-// @address 0x3a8400 network_debug_dump_initialize_system_name
-// @address 0x3a8b70 ?compute_task_file_upload_signatures@@YAXPAUs_netdebug_upload_task@@@Z
-// @address 0x3a9300 ?print@?$c_static_string@$0CB@@@QAAPBDPBDZZ
-// @address 0x3a9368 ?append@?$c_static_string@$0EB@@@QAAPBDPBD@Z
-// @address 0x183ef0 ?crc_checksum_buffer@@YAKKPBXJ@Z
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0x1adbf8 ?file_open@@YA_NPAUs_file_reference@@KPAK@Z
-// @address 0x1ae008 ?file_close@@YA_NPAUs_file_reference@@@Z
-// @address 0x1ae220 ?file_read@@YA_NPAUs_file_reference@@K_NPAX@Z
-// @address 0x1ae380 ?file_get_size@@YA_NPBUs_file_reference@@PAK@Z
-// @address 0x82370 _vsnprintf
-// @address 0x8f688 XNetGetTitleXnAddr
-// @address 0x5a01a8 XUserGetName
+// @address 0x3be810 network_debug_dump_initialize_system_name
+// @address 0x3bef80 ?compute_task_file_upload_signatures@@YAXPAUs_netdebug_upload_task@@@Z
+// @address 0x3bf710 ?print@?$c_static_string@$0CB@@@QAAPBDPBDZZ
+// @address 0x3bf778 ?append@?$c_static_string@$0EB@@@QAAPBDPBD@Z
+// @address 0x193f68 ?crc_checksum_buffer@@YAKKPBXJ@Z
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0x1bdbd8 ?file_open@@YA_NPAUs_file_reference@@KPAK@Z
+// @address 0x1bdfe8 ?file_close@@YA_NPAUs_file_reference@@@Z
+// @address 0x1be200 ?file_read@@YA_NPAUs_file_reference@@K_NPAX@Z
+// @address 0x1be360 ?file_get_size@@YA_NPBUs_file_reference@@PAK@Z
+// @address 0x92370 _vsnprintf
+// @address 0x9f550 XNetGetTitleXnAddr
+// @address 0x5b6348 XUserGetName
 #include <string.h>
 #include <stdarg.h>
 #include "multithreading/synchronization.h"
@@ -41,7 +41,7 @@
 #include <ppcintrinsics.h>
 
 extern "C" {
-// @address 0xf24a50 g_netdebug_globals
+// @address 0xf81290 g_netdebug_globals
 s_netdebug_globals g_netdebug_globals;
 }
 
@@ -126,7 +126,7 @@ template<> const char *c_static_string<65>::append(const char *source)
     return m_string;
 }
 
-// @address 0x3a8980 network_debug_dump_handle_upload_task
+// @address 0x3bed90 network_debug_dump_handle_upload_task
 extern "C" int network_debug_dump_handle_upload_task(c_http_client *client, c_http_stream *stream, long unused, s_netdebug_upload_task *task)
 {
     int acquire_result;
@@ -200,12 +200,12 @@ extern "C" int network_debug_dump_handle_upload_task(c_http_client *client, c_ht
 }
 
 extern "C" {
-// @address 0xf283c0 g_network_debug_dump_thread_done
+// @address 0xf84c00 g_network_debug_dump_thread_done
 c_synchronized_long g_network_debug_dump_thread_done = 1;
 
 }
 
-// @address 0x3a80f8 network_debug_dump_update_upload_queue
+// @address 0x3be508 network_debug_dump_update_upload_queue
 extern "C" int network_debug_dump_update_upload_queue()
 {
     g_network_debug_dump_thread_done.set(0);

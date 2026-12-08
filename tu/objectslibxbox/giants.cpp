@@ -53,10 +53,10 @@
 #include "animations/mixing_board/animation_manager_mixing_board.h"
 union real_point3d;
 union real_vector3d;
-// @address 0x35e0e0 ?giant_new@@YA_NJPAUobject_placement_data@@PA_N@Z
-// @address 0x35e568 ?giant_clear_foot_tracking_data@@YAXJ@Z
-// @address 0x35e850 ?giant_setup_foot_tracking_data@@YAXJ@Z
-// @address 0x35fcb0 ?giant_preprocess_node_orientations@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
+// @address 0x373fc0 ?giant_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x374448 ?giant_clear_foot_tracking_data@@YAXJ@Z
+// @address 0x374730 ?giant_setup_foot_tracking_data@@YAXJ@Z
+// @address 0x375b90 ?giant_preprocess_node_orientations@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
 
 enum e_foot_tracking_state;
 
@@ -87,7 +87,7 @@ const float k_giant_elevation_delta_bias = 1.0f;
 const float k_real_max = FLT_MAX;
 const float k_real_min = -FLT_MAX;
 
-// @address 0x119a464 g_giant_elevation_include_lowest_foot
+// @address 0x11bcbfc g_giant_elevation_include_lowest_foot
 unsigned char g_giant_elevation_include_lowest_foot;
 }
 struct s_data_array;
@@ -165,7 +165,7 @@ static __forceinline bool giants_control_flag_test(const s_giant_datum *giant, l
 }
 
 // 0x35e4a8: the giant's slider value as a real, 0 unless its object is up to date and its flag bit 2 is clear
-// @address 0x35e4a8 giant_get_slider_value
+// @address 0x374388 giant_get_slider_value
 extern "C" float giant_get_slider_value(long giant_index)
 {
     float result = 0.0f;
@@ -178,7 +178,7 @@ extern "C" float giant_get_slider_value(long giant_index)
     return result;
 }
 
-// @address 0x35e008 ?giant_place@@YAXJPAUs_scenario_giant@@@Z
+// @address 0x373ee8 ?giant_place@@YAXJPAUs_scenario_giant@@@Z
 void giant_place(long giant_index, s_scenario_giant *scenario_giant)
 {
     unit_place(giant_index, &scenario_giant->unit);
@@ -224,9 +224,9 @@ bool giant_new(long giant_index, struct object_placement_data *placement, bool *
     return true;
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_giant_active_interpolation_time = 1.0f;
-// @address 0x35e1a0 ?giant_update@@YA_NJ@Z
+// @address 0x374080 ?giant_update@@YA_NJ@Z
 bool giant_update(long giant_index)
 {
     s_giant_datum *giant = OBJECT_GET(giant_index, s_giant_datum, 0x2000);
@@ -296,7 +296,7 @@ bool giant_update(long giant_index)
     return true;
 }
 
-// @address 0x35e390 giant_compute_function_value
+// @address 0x374270 giant_compute_function_value
 extern "C" bool giant_compute_function_value(long giant_index, long function_name, long function_instance, float *value, bool *active, bool *deterministic)
 {
     float function_value = 0.0f;
@@ -369,7 +369,7 @@ void giant_setup_foot_tracking_data(long giant_index)
 }
 
 // 0x35e918: the giant's elevation moves toward the average of its flagged feet's elevations, scaled by the factor
-// @address 0x35e918 giant_update_elevation
+// @address 0x3747f8 giant_update_elevation
 extern "C" void giant_update_elevation(long object_index, float factor)
 {
     s_giant_datum *giant = OBJECT_GET(object_index, s_giant_datum, 0x2000);
@@ -412,7 +412,7 @@ extern "C" void giant_update_elevation(long object_index, float factor)
 
 class c_model_animation;
 
-// @address 0x35ea48 ?giant_update_foot_tracking@@YAXJ@Z
+// @address 0x374928 ?giant_update_foot_tracking@@YAXJ@Z
 void giant_update_foot_tracking(long giant_index)
 {
     s_giant_datum *giant = OBJECT_GET(giant_index, s_giant_datum, 0x2000);
@@ -455,7 +455,7 @@ void giant_update_foot_tracking(long giant_index)
 }
 
 // 0x35ec08: the ground point under a foot: a collision test straight down from above it, pinned to the giant's ground range
-// @address 0x35ec08 ?giant_find_ground_point@@YA_NJPBTreal_point3d@@PAT1@PATreal_vector3d@@1@Z
+// @address 0x374ae8 ?giant_find_ground_point@@YA_NJPBTreal_point3d@@PAT1@PATreal_vector3d@@1@Z
 bool giant_find_ground_point(long giant_index, union real_point3d const *foot_point, union real_point3d *start_out,
     union real_vector3d *vector_out, union real_point3d *ground_out)
 {
@@ -496,7 +496,7 @@ static __forceinline short giants_game_difficulty_level_get(void)
 }
 
 // 0x35f948: the giant's variant scale: by difficulty while its state is 2, or its mixing board slider's move while it is 3
-// @address 0x35f948 giant_update_variant_scale
+// @address 0x375828 giant_update_variant_scale
 extern "C" void giant_update_variant_scale(long object_index)
 {
     s_giant_datum *giant = OBJECT_GET(object_index, s_giant_datum, 0x2000);
@@ -509,7 +509,7 @@ extern "C" void giant_update_variant_scale(long object_index)
         return;
     }
     const s_giant_definition *definition = (const s_giant_definition *)tag_get(0, giant->object.definition_index);
-    // match: 0x35f948: tag definition is non-null, folding the variant check below
+    // match: 0x375828: tag definition is non-null, folding the variant check below
     __assume(definition != 0);
     const s_giant_variant *variant = &definition->variants[giant->variant_index];
     if (!variant)
@@ -535,11 +535,11 @@ extern "C" void giant_update_variant_scale(long object_index)
 }
 
 // 0x35fb98: the giant's animation state is its variant's value, else the giant's flag bit 0
-// @address 0x35fb98 giant_is_animation_state_current
+// @address 0x375a78 giant_is_animation_state_current
 extern "C" long giant_is_animation_state_current(long giant_index)
 {
     s_giant_datum *giant = OBJECT_GET(giant_index, s_giant_datum, 0x2000);
-    // match: 0x35fb98: volatile read preserves memory access order
+    // match: 0x375a78: volatile read preserves memory access order
     long flag = static_cast<volatile unsigned long &>(giant->giant_flags) & 1;
     long value = giant_get_variant_animation_state(giant_index);
     const c_animation_manager *animation = (const c_animation_manager *)((const char *)giant + giant->object.animation.offset);
@@ -549,7 +549,7 @@ extern "C" long giant_is_animation_state_current(long giant_index)
 class c_animation_manager;
 
 // 0x35fc00: the giant's animation setup: unit setup, then its channel and slider linked to their parent sliders
-// @address 0x35fc00 ?giant_animation_setup_mixing_board@@YAXPAVc_animation_manager@@@Z
+// @address 0x375ae0 ?giant_animation_setup_mixing_board@@YAXPAVc_animation_manager@@@Z
 void giant_animation_setup_mixing_board(c_animation_manager *animation_manager)
 {
     unit_animation_setup_mixing_board(animation_manager);
@@ -580,8 +580,8 @@ void giant_preprocess_node_orientations(long giant_index, const c_static_flags<2
     }
 }
 
-// @address 0x3600d0 ?compute_score_of_buckle_angles@@YAMPIBUs_buckling_map@@MMPBUreal_matrix4x3@@PAU2@@Z
-// match: 0x3600d0: pointer __restrict qualifier prevents alias reload
+// @address 0x375fb0 ?compute_score_of_buckle_angles@@YAMPIBUs_buckling_map@@MMPBUreal_matrix4x3@@PAU2@@Z
+// match: 0x375fb0: pointer __restrict qualifier prevents alias reload
 float compute_score_of_buckle_angles(const s_buckling_map *__restrict map, float pitch, float roll,
     const real_matrix4x3 *max_depth_matrix, real_matrix4x3 *output_world_matrix)
 {
@@ -625,13 +625,13 @@ float compute_score_of_buckle_angles(const s_buckling_map *__restrict map, float
     return score;
 }
 // 0x360c08: the giant's variant value, 845 when its variant has none
-// @address 0x360c08 giant_get_variant_animation_state
+// @address 0x376ae8 giant_get_variant_animation_state
 extern "C" long giant_get_variant_animation_state(long giant_index)
 {
     long value = 845;
     s_giant_datum *giant = OBJECT_GET(giant_index, s_giant_datum, 0x2000);
     const s_giant_definition *definition = (const s_giant_definition *)tag_get(0, giant->object.definition_index);
-    // match: 0x360c08: tag definition is non-null, folding the variant check below
+    // match: 0x376ae8: tag definition is non-null, folding the variant check below
     __assume(definition != 0);
     const s_giant_variant *variant = &definition->variants[giant->variant_index];
     if (variant && variant->value != -1)
@@ -661,7 +661,7 @@ static __forceinline float giants_buckling_distance_squared2d(const real_point3d
     return dx * dx + dy * dy;
 }
 
-// @address 0x35fde8 ?setup_buckling_globals@@YAXJJJPBUreal_matrix4x3@@MMMM@Z
+// @address 0x375cc8 ?setup_buckling_globals@@YAXJJJPBUreal_matrix4x3@@MMMM@Z
 void setup_buckling_globals(long giant_index, long x_step_count, long y_step_count, const real_matrix4x3 *world_center_matrix,
     float x_start, float y_start, float x_step, float y_step)
 {
@@ -714,7 +714,7 @@ void setup_buckling_globals(long giant_index, long x_step_count, long y_step_cou
 struct render_model_definition;
 
 // 0x35f5d0: the giant's node matrices, adjusted for foot IK when its feet are planted
-// @address 0x35f5d0 ?giant_adjust_node_matrices@@YAXJJPAUreal_matrix4x3@@@Z
+// @address 0x3754b0 ?giant_adjust_node_matrices@@YAXJJPAUreal_matrix4x3@@@Z
 void giant_adjust_node_matrices(long giant_index, long node_index, real_matrix4x3 *node_matrices)
 {
     s_giant_datum *giant = OBJECT_GET(giant_index, s_giant_datum, 0x2000);
@@ -790,7 +790,7 @@ static __forceinline real_vector3d *giants_ik_cross_product(const real_vector3d 
     return result;
 }
 
-// @address 0x35f1c0 ?giant_ik_foot_chain@@YA_NJPATreal_point3d@@MJMMJPAUreal_matrix4x3@@@Z
+// @address 0x3750a0 ?giant_ik_foot_chain@@YA_NJPATreal_point3d@@MJMMJPAUreal_matrix4x3@@@Z
 bool giant_ik_foot_chain(long giant_index, real_point3d *target_point, float weight, long marker_name, float minimum, float maximum,
     long node_count, real_matrix4x3 *node_matrices)
 {
@@ -872,13 +872,13 @@ bool giant_ik_foot_chain(long giant_index, real_point3d *target_point, float wei
     }
     return result;
 }
-// @address 0x806580 g_giant_scratch_orientations
+// @address 0x827600 g_giant_scratch_orientations
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 real_orientation g_giant_scratch_orientations[255];
 }
 #endif
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float giants_motion_epsilon = 0.0001f;
 static __forceinline void giants_matrix_from_orientation(real_matrix4x3 *matrix, const real_orientation *orientation)
 {
@@ -894,7 +894,7 @@ static __forceinline const c_model_animation *giants_channel_animation(const c_a
     return animation;
 }
 
-// @address 0x35edb8 ?giant_solve_future_marker_position@@YA_NJJJPAUreal_matrix4x3@@@Z
+// @address 0x374c98 ?giant_solve_future_marker_position@@YA_NJJJPAUreal_matrix4x3@@@Z
 bool giant_solve_future_marker_position(long giant_index, long marker_index, long frame, real_matrix4x3 *matrix)
 {
     bool result = false;
@@ -977,13 +977,13 @@ bool giant_solve_future_marker_position(long giant_index, long marker_index, lon
 
 
 
-// @address 0x3602e8 ?giant_setup_buckling_parameters@@YAXJ@Z
+// @address 0x3761c8 ?giant_setup_buckling_parameters@@YAXJ@Z
 void giant_setup_buckling_parameters(long giant_index)
 {
     s_giant_datum *giant = OBJECT_GET(giant_index, s_giant_datum, 0x2000);
     const c_animation_manager *animation_manager = (const c_animation_manager *)((const char *)giant + giant->object.animation.offset);
     const s_giant_definition *definition = (const s_giant_definition *)tag_get(0, giant->object.definition_index);
-    // match: 0x3602e8: tag definition is non-null, folding the variant check below
+    // match: 0x3761c8: tag definition is non-null, folding the variant check below
     __assume(definition != 0);
     const s_giant_variant *variant = &definition->variants[giant->variant_index];
     if (!variant || animation_manager->m_current_goal.state != variant->value)
@@ -1128,7 +1128,7 @@ static __forceinline void giants_read_state_motion_offsets(const c_animation_man
     }
 }
 
-// @address 0x3607b0 ?giant_handle_motor_update@@YA_NJ_N@Z
+// @address 0x376690 ?giant_handle_motor_update@@YA_NJ_N@Z
 bool giant_handle_motor_update(long giant_index, bool update_node_matrices)
 {
     object_datum *object = (object_datum *)OBJECT_GET(giant_index, s_giant_datum, 0x2000);
@@ -1213,9 +1213,9 @@ bool giant_handle_motor_update(long giant_index, bool update_node_matrices)
 }
 
 
-// @address 0x360d68 ?giant_find_pathfinding_location@@YAXJPAFPAJPAVc_sector_ref@@PATreal_point3d@@1PAK@Z
+// @address 0x376c48 ?giant_find_pathfinding_location@@YAXJPAFPAJPAVc_sector_ref@@PATreal_point3d@@1PAK@Z
 void giant_find_pathfinding_location(
-    // match: 0x360d68: pointer __restrict qualifier prevents alias reload
+    // match: 0x376c48: pointer __restrict qualifier prevents alias reload
     long giant_index, short *, long *, c_sector_ref *__restrict sector, real_point3d *point, long *object_index, unsigned long *flags)
 {
     s_giant_datum *giant = OBJECT_GET(giant_index, s_giant_datum, 0x2000);

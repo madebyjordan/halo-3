@@ -1,15 +1,15 @@
 // hkcollide/hkBoxShape.obj: from the records 0x61f588 0x61f5a0 0x61f600 0x61f608 0x61f618 0x61f658 0x61f668 0x61f708 0x61f7d8 0x61f7e8 0x61f840 0x61f8b8 0x61fbb0 0x61fbd8 0x61fbe8
 // @flags /TP /O2 /Oc
-// @address 0x61f618 ?set_half_extents@phys_box_shape@@QAAXABVphys_vec4@@@Z
-// @address 0x61fbe8 ??0phys_box_shape@@QAA@ABVphys_vec4@@M@Z
+// @address 0x6358f8 ?set_half_extents@phys_box_shape@@QAAXABVphys_vec4@@@Z
+// @address 0x635ec8 ??0phys_box_shape@@QAA@ABVphys_vec4@@M@Z
 #include "phys/phys_base.h"
-// @address 0x61f588 ?destroy_loaded_box_shape@@YAXPAX@Z
-// @address 0x61f5a0 ?gather_memory_stats@phys_box_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x61f600 ?get_collision_sphere_count_impl@phys_box_shape@@UBAHXZ
-// @address 0x61f708 ?get_support_vertex_impl@phys_box_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
-// @address 0x61f7e8 ?vertex_ids_to_vertices_impl@phys_box_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
-// @address 0x61fbb0 ?fixup_loaded_box_shape@@YAXPAX@Z
-// @address 0x61fbd8 ?get_box_shape_vtable@@YAPBXXZ
+// @address 0x635868 ?destroy_loaded_box_shape@@YAXPAX@Z
+// @address 0x635880 ?gather_memory_stats@phys_box_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x6358e0 ?get_collision_sphere_count_impl@phys_box_shape@@UBAHXZ
+// @address 0x6359e8 ?get_support_vertex_impl@phys_box_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
+// @address 0x635ac8 ?vertex_ids_to_vertices_impl@phys_box_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x635e90 ?fixup_loaded_box_shape@@YAXPAX@Z
+// @address 0x635eb8 ?get_box_shape_vtable@@YAPBXXZ
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
 #include <math.h>
@@ -68,7 +68,7 @@ inline int phys_box_shape::compute_dma_size(int buffer_size_left) const
     return sizeof(phys_box_shape);
 }
 
-// @address 0x61f608 ??1phys_box_shape@@UAA@XZ
+// @address 0x6358e8 ??1phys_box_shape@@UAA@XZ
 phys_box_shape::~phys_box_shape()
 {
 }
@@ -81,7 +81,7 @@ void phys_box_shape::set_half_extents(const phys_vec4 &box_half_extents)
     m_half_extents(3) = m_half_extents(2) < m ? m_half_extents(2) : m;
 }
 
-// @address 0x61f658 ?get_first_vertex@phys_box_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x635938 ?get_first_vertex@phys_box_shape@@UBAXAAVphys_vec4@@@Z
 void phys_box_shape::get_first_vertex(phys_vec4 &value) const
 {
     value = m_half_extents;
@@ -110,13 +110,13 @@ inline void phys_aabb_util::compute_bounds(const phys_transform &local_to_world,
     aabb_out.m_max_limit = max;
     aabb_out.m_min_limit = min;
 }
-// @address 0x61f668 ?get_aabb_impl@phys_box_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x635948 ?get_aabb_impl@phys_box_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
 void phys_box_shape::get_aabb_impl(const phys_transform &local_to_world, float tolerance, phys_aabb &out) const
 {
     phys_aabb_util::compute_bounds(local_to_world, m_half_extents, m_radius + tolerance, out);
 }
 
-// @address 0x61f7d8 ?get_shape_centre_impl@phys_box_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x635ab8 ?get_shape_centre_impl@phys_box_shape@@UBAXAAVphys_vec4@@@Z
 void phys_box_shape::get_shape_centre_impl(phys_vec4 &value) const
 {
     __vector4 v = value.m_simd_quad;
@@ -170,7 +170,7 @@ phys_box_shape::phys_box_shape(const phys_vec4 &box_half_extents, phys_real radi
     m_half_extents(3) = phys_math_min2(m_half_extents(2), m_half_extents(3));
 }
 
-// @address 0x61f840 ?get_collision_spheres_impl@phys_box_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x635b20 ?get_collision_spheres_impl@phys_box_shape@@UBAPBVphys_sphere@@PAV2@@Z
 const phys_sphere *phys_box_shape::get_collision_spheres_impl(phys_sphere *sphere_buffer) const
 {
     phys_sphere *s = sphere_buffer;
@@ -199,7 +199,7 @@ void phys_box_shape::get_support_vertex_impl(const phys_vec4 &direction, phys_hu
     supporting_vertex_out.m_simd_quad = support.m_simd_quad;
 }
 
-// @address 0x61f8b8 ?trace_ray_impl@phys_box_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x635b98 ?trace_ray_impl@phys_box_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_box_shape::trace_ray_impl(const phys_ray_input &input, phys_ray_output &results) const
 {
     phys_vec4 radius;

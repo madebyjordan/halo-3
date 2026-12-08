@@ -4,9 +4,9 @@
 // @flags /TP /O2 /Oc
 #include "physics/physics_constants_tls.h"
 #include "physics/character_physics_globals.h"
-// @address 0x11df6bc game_time_globals
-// @address 0x11df6a8 object_header_data
-// @address 0x3aa90 k_real_math_zero_vector3d_storage
+// @address 0x1201ebc game_time_globals
+// @address 0x1201ea8 object_header_data
+// @address 0x3b08c k_real_math_zero_vector3d_storage
 #include <stddef.h>
 #include "math/matrix_math_types.h"
 #include "math/real_math.h"
@@ -40,7 +40,7 @@
 #include "units/vehicle_counters.h"
 #include "math/real_math_constants.h"
 #include "physics/character_physics_ground_helpers.h"
-// @address 0x2251c k_real_zero_storage
+// @tu0-address 0x2251c k_real_zero_storage
 
 
 class phys_shape;
@@ -103,7 +103,7 @@ static __forceinline float character_physics_mode_ground_adhesion(const s_charac
 }
 }
 
-// @address 0x2b1998 ?initialize_internal@c_character_physics_mode_ground_datum@@AAAX_N@Z
+// @address 0x2c72d8 ?initialize_internal@c_character_physics_mode_ground_datum@@AAAX_N@Z
 void c_character_physics_mode_ground_datum::initialize_internal(bool reset)
 {
     m_contact_material = k_global_material_type_invalid;
@@ -118,7 +118,7 @@ void c_character_physics_mode_ground_datum::initialize_internal(bool reset)
     }
 }
 
-// @address 0x2b19f8 character_physics_mode_ground_clamp_velocity_change
+// @address 0x2c7338 character_physics_mode_ground_clamp_velocity_change
 extern "C" bool character_physics_mode_ground_clamp_velocity_change(const real_vector3d *normal, const real_vector3d *velocity, real_vector3d *result,
     float speed, bool flag, bool *started)
 {
@@ -150,7 +150,7 @@ extern "C" bool character_physics_mode_ground_clamp_velocity_change(const real_v
         *result = *velocity;
     return output;
 }
-// @address 0x10d6e0 ?set_contact@c_character_physics_mode_ground_datum@@AAAXJPBUs_havok_contact_point_reference@@PBTreal_vector3d@@@Z
+// @address 0x11d5a8 ?set_contact@c_character_physics_mode_ground_datum@@AAAXJPBUs_havok_contact_point_reference@@PBTreal_vector3d@@@Z
 void c_character_physics_mode_ground_datum::set_contact(
     long havok_component_index, const s_havok_contact_point_reference *contact_point_reference, const real_vector3d *normal)
 {
@@ -175,7 +175,7 @@ void c_character_physics_mode_ground_datum::set_contact(
     }
 }
 
-// @address 0x2b1b38 ?snap_facing@c_character_physics_mode_ground_datum@@QAAXPATreal_vector3d@@0PBUs_character_physics_update_input_datum@@@Z
+// @address 0x2c7478 ?snap_facing@c_character_physics_mode_ground_datum@@QAAXPATreal_vector3d@@0PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_mode_ground_datum::snap_facing(real_vector3d *forward, real_vector3d *up,
     const s_character_physics_update_input_datum *input)
 {
@@ -234,10 +234,10 @@ void c_character_physics_mode_ground_datum::snap_facing(real_vector3d *forward, 
     }
 }
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_character_physics_mode_ground_acceleration_limit_padding = 0.5f;
 
-// @address 0xe7a38 ?update_internal@c_character_physics_mode_ground_datum@@AAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@_NPBTreal_vector3d@@@Z
+// @address 0xf7890 ?update_internal@c_character_physics_mode_ground_datum@@AAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@_NPBTreal_vector3d@@@Z
 void c_character_physics_mode_ground_datum::update_internal(
     s_character_physics_update_output_datum *output, const s_character_physics_update_input_datum *input, bool, const real_vector3d *vector)
 {
@@ -432,13 +432,13 @@ static __forceinline void character_physics_mode_ground_get_normal(const c_havok
 {
     *normal = contact->m_normal;
 }
-// @rdata 0x820328f4 k_character_physics_mode_ground_minimum_surface_normal_dot
+// @rdata 0x82032ee8 k_character_physics_mode_ground_minimum_surface_normal_dot
 static const float k_character_physics_mode_ground_minimum_surface_normal_dot = -0.002f;
-// @rdata 0x8202490c character_physics_mode_ground_epsilon
+// @rdata 0x8202496c character_physics_mode_ground_epsilon
 static const float character_physics_mode_ground_epsilon = 0.0001f;
-// @rdata 0x820221fc character_physics_mode_ground_one
+// @rdata 0x82023124 character_physics_mode_ground_one
 static const float character_physics_mode_ground_one = 1.0f;
-// @rdata 0x8202251c character_physics_mode_ground_zero
+// @tu0-rdata 0x8202251c character_physics_mode_ground_zero
 static const float character_physics_mode_ground_zero = 0.0f;
 static __forceinline void character_physics_mode_ground_project_up(const real_vector3d *normal, float distance, real_vector3d *plane)
 {
@@ -488,7 +488,7 @@ static __forceinline real_vector3d *character_physics_mode_ground_contact_edge(
 }
 }
 
-// @address 0x10d248 ?build_composite_ground_plane@c_character_physics_mode_ground_datum@@AAAXPBUs_character_physics_move_input_datum@@PBUreal_matrix3x3@@_NPBTreal_vector3d@@PBUs_havok_contact_point_reference@@JPAT4@@Z
+// @address 0x11d110 ?build_composite_ground_plane@c_character_physics_mode_ground_datum@@AAAXPBUs_character_physics_move_input_datum@@PBUreal_matrix3x3@@_NPBTreal_vector3d@@PBUs_havok_contact_point_reference@@JPAT4@@Z
 void c_character_physics_mode_ground_datum::build_composite_ground_plane(const s_character_physics_move_input_datum *input,
     const real_matrix3x3 *rotation, bool, const real_vector3d *velocity, const s_havok_contact_point_reference *references, long count,
     real_vector3d *plane)
@@ -592,7 +592,7 @@ static __forceinline bool character_physics_mode_ground_vehicle_is_stopped(void 
     case _vehicle_type_chopper:
         return ((c_vehicle_type_chopper *)state)->stop_counter.calculate_fraction(index) == 1.0f;
     default:
-        // match: 0xe7498: unreachable hint omits the cmplwi-9 vehicle-type range check and default epilog before the stopped-vehicle jump table.
+        // match: 0xf72f0: unreachable hint omits the cmplwi-9 vehicle-type range check and default epilog before the stopped-vehicle jump table.
         __assume(0);
     }
 }
@@ -634,7 +634,7 @@ inline bool c_character_physics_mode_ground_datum::update_localized_physics_spac
         m_localized_origin = *global_zero_vector3d;
     return result;
 }
-// @address 0xe7118 ?update@c_character_physics_mode_ground_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
+// @address 0xf6f70 ?update@c_character_physics_mode_ground_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_mode_ground_datum::update(s_character_physics_update_output_datum *output,
     const s_character_physics_update_input_datum *input)
 {
@@ -673,7 +673,7 @@ void c_character_physics_mode_ground_datum::update(s_character_physics_update_ou
     m_update_count = (unsigned char)MIN(m_update_count + 1, 254);
 }
 
-// @address 0xe7498 ?update_ground_velocity@c_character_physics_mode_ground_datum@@AAA_NPBUs_character_physics_update_input_datum@@PATreal_vector3d@@PAUreal_matrix3x3@@@Z
+// @address 0xf72f0 ?update_ground_velocity@c_character_physics_mode_ground_datum@@AAA_NPBUs_character_physics_update_input_datum@@PATreal_vector3d@@PAUreal_matrix3x3@@@Z
 bool c_character_physics_mode_ground_datum::update_ground_velocity(
     const s_character_physics_update_input_datum *input, real_vector3d *linear_velocity, real_matrix3x3 *rotation)
 {
@@ -771,9 +771,9 @@ static __forceinline float character_physics_mode_ground_normalize3d_plane(real_
     return character_physics_mode_ground_zero;
 }
 
-// @rdata 0x8202af7c k_character_physics_mode_ground_airborne_k_scale
+// @rdata 0x8202b4d4 k_character_physics_mode_ground_airborne_k_scale
 static const float k_character_physics_mode_ground_airborne_k_scale = 30.0f;
-// @rdata 0x82021694 k_character_physics_mode_ground_real_max
+// @rdata 0x82021784 k_character_physics_mode_ground_real_max
 static const float k_character_physics_mode_ground_real_max = 3.402823466e38f;
 
 static bool character_physics_mode_ground_verify_contact_point(
@@ -787,13 +787,13 @@ static bool character_physics_mode_ground_verify_contact_point(
     return true;
 }
 
-// @address 0x10c518 ?calculate_ground_contact@c_character_physics_mode_ground_datum@@AAA_NPBUs_character_physics_move_input_datum@@_NPBTreal_vector3d@@PAT3@PAUs_havok_contact_point_reference@@PAMPAJ@Z
+// @address 0x11c3e0 ?calculate_ground_contact@c_character_physics_mode_ground_datum@@AAA_NPBUs_character_physics_move_input_datum@@_NPBTreal_vector3d@@PAT3@PAUs_havok_contact_point_reference@@PAMPAJ@Z
 bool c_character_physics_mode_ground_datum::calculate_ground_contact(
     const s_character_physics_move_input_datum *physics_input,
     bool localized_physics_space,
     const real_vector3d *linear_velocity_input,
     real_vector3d *ground_plane,
-    // match: 0x10c518: pointer __restrict qualifier prevents alias reload
+    // match: 0x11c3e0: pointer __restrict qualifier prevents alias reload
     s_havok_contact_point_reference * __restrict contact_point_reference,
     float *landing_velocity,
     long *ground_object_index)
@@ -1077,7 +1077,7 @@ static __forceinline bool havok_contact_point_reference_valid(const s_havok_cont
     return reference->rigid_body_index != -1;
 }
 
-// @address 0x10baa8 ?move@c_character_physics_mode_ground_datum@@QAAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z
+// @address 0x11b970 ?move@c_character_physics_mode_ground_datum@@QAAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z
 void c_character_physics_mode_ground_datum::move(s_character_physics_move_output_datum *output, const s_character_physics_move_input_datum *input)
 {
     c_havok_component *havok_component = character_physics_mode_ground_get_component(input->havok_component_index);

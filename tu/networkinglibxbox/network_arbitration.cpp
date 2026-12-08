@@ -1,6 +1,6 @@
 // networkinglibxbox/network_arbitration.obj: from the records 0x402e88
 // @flags /TP /O2 /Oc
-// @address 0x402e88 ?network_arbitration_initiate@@YA_NJ_K@Z
+// @address 0x419bd0 ?network_arbitration_initiate@@YA_NJ_K@Z
 
 #include "cseries/async_xoverlapped.h"
 #include "networking/logic/network_arbitration.h"
@@ -10,7 +10,7 @@
 #include "networking/online/online_managed_session_types.h"
 #include "networking/online/online_arbitration_types.h"
 
-// @address 0x8c4490 ?network_arbitration_globals@@3Us_network_arbitration_globals@@A
+// @address 0x8e64e8 ?network_arbitration_globals@@3Us_network_arbitration_globals@@A
 s_network_arbitration_globals network_arbitration_globals;
 
 __forceinline bool online_session_get_handle(long index,void **out) {

@@ -1,9 +1,9 @@
 // ailibxbox/ai_flocks.obj: from the records 0xd30c8 0xd3218 0xd3370 0xd3430 0xd35e0 0xd36e0 0xd3998 0x55aec0 0x55afe8 0x55b108 0x55b280 0x55b5e0 0x55bae8 0x55bb98 0x55bd38 0x55be80 0x55c048 0x55c398 0x55c4c8 0x55c5b8 0x55cd08 0x55dd08 0x55de38 0x55df98 0x55e0e8 0x55e1b8 0x55e2f8 0x55e398
-// @address 0x11df734 g_flocks_data
+// @address 0x1201f34 g_flocks_data
 #include "math/real_math_constants.h"
 #include "units/biped_globals.h"
 #include "ai/ai_tls_data.h"
-// @address 0x2251c k_real_zero_storage
+// @tu0-address 0x2251c k_real_zero_storage
 // @flags /TP /O2 /Oc
 #include "objects/object_reference_types.h"
 #include "memory/tls_globals.h"
@@ -111,7 +111,7 @@ static __forceinline creature_datum *flock_boid_iterator_advance(flock_boid_iter
   return creature;
 }
 
-// @address 0xd35e0 ?flock_boid_iterator_next@@YAPAUcreature_datum@@PAUflock_boid_iterator@@@Z
+// @address 0xe33b0 ?flock_boid_iterator_next@@YAPAUcreature_datum@@PAUflock_boid_iterator@@@Z
 creature_datum *flock_boid_iterator_next(flock_boid_iterator *iterator)
 {
   creature_datum *creature = 0;
@@ -136,7 +136,7 @@ static __forceinline float flock_cosine(float angle)
 {
   return (float)cos((double)angle);
 }
-// @address 0xd36e0 ?perlin_state_update@@YAXPAUs_perlin_state@@MMM_NPATreal_point3d@@@Z
+// @address 0xe34b0 ?perlin_state_update@@YAXPAUs_perlin_state@@MMM_NPATreal_point3d@@@Z
 void perlin_state_update(s_perlin_state *state, float magnitude, float minimum_period, float maximum_period, bool planar, real_point3d *offset)
 {
   ++state->elapsed;
@@ -171,7 +171,7 @@ void perlin_state_update(s_perlin_state *state, float magnitude, float minimum_p
   }
 }
 
-// @address 0x55bae8 ?flock_remove_creature@@YA_NJJ@Z
+// @address 0x575950 ?flock_remove_creature@@YA_NJJ@Z
 bool flock_remove_creature(long owner_index, long object_index)
 {
   flock_datum *owner = datum_get<flock_datum>(g_flocks_data, owner_index);
@@ -197,7 +197,7 @@ bool flock_remove_creature(long owner_index, long object_index)
   return removed;
 }
 
-// @address 0x55bd38 ?flock_update_bounding_box@@YAXJ@Z
+// @address 0x575ba0 ?flock_update_bounding_box@@YAXJ@Z
 void flock_update_bounding_box(long index)
 {
   flock_datum *f = datum_get<flock_datum>(g_flocks_data, index);
@@ -223,7 +223,7 @@ void flock_update_bounding_box(long index)
 
 
 
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
 
 namespace {
 static __forceinline void flock_iterator_new(flock_iterator *iterator)
@@ -247,15 +247,15 @@ static __forceinline flock_datum *flock_iterator_next(flock_iterator *iterator)
 }
 }
 
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xfc560 ?object_delete@@YAXJ@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x10c428 ?object_delete@@YAXJ@Z
 static __forceinline void ai_flocks_data_make_invalid(s_data_array *data)
 {
   data->valid = 0;
 }
 
 
-// @address 0xd3370 flocks_dispose_from_old_structure_bsp
+// @address 0xe3140 flocks_dispose_from_old_structure_bsp
 extern "C" void flocks_dispose_from_old_structure_bsp(long flock_index)
 {
   flock_boid_iterator boids;
@@ -271,7 +271,7 @@ extern "C" void flocks_dispose_from_old_structure_bsp(long flock_index)
   ::datum_delete(g_flocks_data, flock_index);
 }
 
-// @address 0xd3430 flocks_dispose_from_bsp_mask
+// @address 0xe3200 flocks_dispose_from_bsp_mask
 extern "C" void flocks_dispose_from_bsp_mask(unsigned long mask)
 {
   scenario *globals = (scenario *)global_scenario;
@@ -323,7 +323,7 @@ static __forceinline float ai_flocks_axis_distance(float value, const float *bou
   return distance;
 }
 
-// @address 0xd3218 ?flocks_handle_weapon_detonation@@YAXPATreal_point3d@@@Z
+// @address 0xe2fe8 ?flocks_handle_weapon_detonation@@YAXPATreal_point3d@@@Z
 void flocks_handle_weapon_detonation(real_point3d *point)
 {
   flock_iterator iterator;
@@ -344,7 +344,7 @@ void flocks_handle_weapon_detonation(real_point3d *point)
   }
 }
 
-// @address 0x55be80 ?flock_update_danger@@YAXJ@Z
+// @address 0x575ce8 ?flock_update_danger@@YAXJ@Z
 void flock_update_danger(long flock_index)
 {
   short index = 0;
@@ -380,7 +380,7 @@ void flock_update_danger(long flock_index)
     flock->death_timer = timer - 1;
 }
 
-// @address 0x55dd08 flock_handle_boid_death
+// @address 0x577b70 flock_handle_boid_death
 extern "C" void flock_handle_boid_death(long creature_index)
 {
   creature_datum *creature = (creature_datum *)object_get_and_verify_type(creature_index, NONE);
@@ -400,7 +400,7 @@ extern "C" void flock_handle_boid_death(long creature_index)
   }
 }
 
-// @address 0x55de38 ?flock_handle_creature_delete@@YAXJ@Z
+// @address 0x577ca0 ?flock_handle_creature_delete@@YAXJ@Z
 void flock_handle_creature_delete(long creature_index)
 {
   creature_datum *creature = (creature_datum *)object_get_and_verify_type(creature_index, NONE);
@@ -423,7 +423,7 @@ void flock_handle_creature_delete(long creature_index)
   }
 }
 
-// @address 0x55aec0 flocks_dispose_from_old_map
+// @address 0x574d28 flocks_dispose_from_old_map
 extern "C" void flocks_dispose_from_old_map()
 {
   flock_iterator iterator;
@@ -445,11 +445,11 @@ extern "C" void flocks_dispose_from_old_map()
 }
 
 
-// @address 0xac2e8 ?trigger_volume_get_matrix@@YA_NPBUscenario_trigger_volume@@PAUreal_matrix4x3@@@Z
+// @address 0xbc0c8 ?trigger_volume_get_matrix@@YA_NPBUscenario_trigger_volume@@PAUreal_matrix4x3@@@Z
 namespace {
 }
 
-// @address 0x55df98 ?flock_volume_test_point@@YA_NJPATreal_point3d@@M@Z
+// @address 0x577e00 ?flock_volume_test_point@@YA_NJPATreal_point3d@@M@Z
 bool flock_volume_test_point(long flock_index, real_point3d *point, float radius)
 {
   flock_datum *flock = datum_get<flock_datum>(g_flocks_data, flock_index);
@@ -474,7 +474,7 @@ bool flock_volume_test_point(long flock_index, real_point3d *point, float radius
   return result;
 }
 
-// @address 0x55e0e8 ?flock_get_by_name@@YAJJ@Z
+// @address 0x577f50 ?flock_get_by_name@@YAJJ@Z
 long flock_get_by_name(long name)
 {
   scenario *scenario = (struct scenario *)global_scenario;
@@ -494,8 +494,8 @@ long flock_get_by_name(long name)
   return result;
 }
 
-// @address 0xc1510 ?game_test_cluster_activation@@YA_NPBUs_cluster_reference@@@Z
-// @address 0x55bb98 ?flock_update_activation_status@@YA_NJ@Z
+// @address 0xd1338 ?game_test_cluster_activation@@YA_NPBUs_cluster_reference@@@Z
+// @address 0x575a00 ?flock_update_activation_status@@YA_NJ@Z
 bool flock_update_activation_status(long index)
 {
   flock_datum *f = datum_get<flock_datum>(g_flocks_data, index);
@@ -529,7 +529,7 @@ bool flock_update_activation_status(long index)
   return result;
 }
 
-// @address 0x55e1b8 flock_reset_boid_update_timers
+// @address 0x578020 flock_reset_boid_update_timers
 extern "C" void flock_reset_boid_update_timers(long flock_index)
 {
   flock_boid_iterator iterator;
@@ -545,14 +545,14 @@ extern "C" void flock_reset_boid_update_timers(long flock_index)
   }
 }
 
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x55aea8 ?__tls_set_g_widget_data_allocator@@YAXPAX@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x574d10 ?__tls_set_g_widget_data_allocator@@YAXPAX@Z
 
 typedef t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0),
     static_cast<void (*)(void *)>(0), &__tls_set_g_widget_data_allocator> t_ai_flocks_allocation_manager;
 
-// @address 0x55e2f8 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_widget_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x578160 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_widget_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_ai_flocks_allocation_manager::allocate(unsigned int size, const char *name)
 {
@@ -564,7 +564,7 @@ void *t_ai_flocks_allocation_manager::allocate(unsigned int size, const char *na
   return restricted_region_get_base_address(1) + restricted_region_get_member_offset(1, member_index);
 }
 
-// @address 0x55e398 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_widget_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x578200 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_widget_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_ai_flocks_allocation_manager::deallocate(void *memory)
 {
@@ -572,7 +572,7 @@ void t_ai_flocks_allocation_manager::deallocate(void *memory)
     restricted_region_free_member(1, m_member_index);
 }
 
-// @address 0x3aa90 k_real_math_origin3d
+// @address 0x3b08c k_real_math_origin3d
 
 static __forceinline unsigned long ai_flocks_random_next(unsigned long *seed)
 {
@@ -584,7 +584,7 @@ static __forceinline short ai_flocks_short_random_range(short minimum, short max
   return minimum + (short)((ai_flocks_random_next(tls_random_seed()) * (maximum - minimum)) >> 16);
 }
 
-// @address 0x55afe8 ?boid_state_initialize@@YAXJPAUboid_state@@FM@Z
+// @address 0x574e50 ?boid_state_initialize@@YAXJPAUboid_state@@FM@Z
 void boid_state_initialize(long flock_index, boid_state *state, short p2, float p3)
 {
   state->w14 = p2;
@@ -618,7 +618,7 @@ void boid_state_initialize(long flock_index, boid_state *state, short p2, float 
 
 // The guard goto keeps the inner source-count check before accumulating weights.
 // The weighted-pick goto keeps the 1 used by (1 << i) hoisted above the flag dispatch.
-// @address 0x55b280 flock_pick_random_source
+// @address 0x5750e8 flock_pick_random_source
 extern "C" short flock_pick_random_source(flock_datum *a, s_flock_instance *b)
 {
   short result = -1;
@@ -706,7 +706,7 @@ return_result:
 
 
 
-// @address 0x55c4c8 flock_set_active
+// @address 0x576330 flock_set_active
 extern "C" void flock_set_active(flock_datum *flock, const s_flock_instance *instance, bool active)
 {
   if (active) {
@@ -728,7 +728,7 @@ extern "C" void flock_set_active(flock_datum *flock, const s_flock_instance *ins
   }
 }
 
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
 
 static __forceinline bool ai_flocks_creature_planar(const creature_definition *definition)
 {
@@ -761,7 +761,7 @@ static __forceinline bool ai_flocks_spawn_add_creature(long flock_index, long ob
   return result;
 }
 
-// @address 0x55b5e0 flock_spawn_boid
+// @address 0x575448 flock_spawn_boid
 extern "C" long flock_spawn_boid(long flock_index, unsigned short source_index)
 {
   scenario *scenario = global_scenario;
@@ -779,7 +779,7 @@ extern "C" long flock_spawn_boid(long flock_index, unsigned short source_index)
           creature_definition *definition =
               (creature_definition *)tag_get(NONE, creature->object.index);
           ai_flocks_spawn_source *source = &instance->sources[(short)source_index];
-          // match: 0x55b5e0: identity rotate keeps the source +0x0c/+0x18 float loads in fr13/fr0 order for placement.position.y
+          // match: 0x575448: identity rotate keeps the source +0x0c/+0x18 float loads in fr13/fr0 order for placement.position.y
           bool planar = ai_flocks_creature_planar(definition) || ((long)_rotl(_rotl(source->flags, 0), 0) & 1) != 0;
           object_placement_data_new(&placement, creature->object.index, -1, 0);
           placement.destroyed_constraints = 1;
@@ -826,7 +826,7 @@ extern "C" long flock_spawn_boid(long flock_index, unsigned short source_index)
   return object_index;
 }
 
-// @address 0x55c5b8 ?flock_update@@YAXJ@Z
+// @address 0x576420 ?flock_update@@YAXJ@Z
 void flock_update(long index)
 {
     flock_datum *flock = datum_get<flock_datum>(g_flocks_data, index);
@@ -917,7 +917,7 @@ static __forceinline long ai_flocks_record_new(short scenario_index,long definit
  }
  return i;
 }
-// @address 0x55b108 flock_new_from_scenario
+// @address 0x574f70 flock_new_from_scenario
 bool flock_new_from_scenario(long scenario_index) {
  scenario *s=global_scenario;
  s_flock_instance *instance=(s_flock_instance *)tag_block_get_element_with_size(&s->flocks,scenario_index, sizeof(s_flock_instance));
@@ -941,7 +941,7 @@ bool flock_new_from_scenario(long scenario_index) {
  return result;
 }
 
-// @address 0x55c398 flock_update_oldest_boid_target
+// @address 0x576200 flock_update_oldest_boid_target
 extern "C" void flock_update_oldest_boid_target(long flock_index)
 {
   long selected = -1;
@@ -971,7 +971,7 @@ extern "C" void flock_update_oldest_boid_target(long flock_index)
   }
 }
 
-// @address 0xd30c8 flocks_update
+// @address 0xe2e98 flocks_update
 extern "C" void flocks_update(void)
 {
   scenario *scenario = global_scenario;
@@ -998,10 +998,10 @@ static __forceinline real_vector3d *ai_flocks_vector_from_line3d(const real_vect
   result->k = p->k + v->k * t;
   return result;
 }
-// @address 0xd3998 ?boundary_force_bounding_volume@@YAXPAUs_flock_instance@@PATreal_point3d@@PAMPATreal_vector3d@@_NPA_N@Z
-// match: 0xd3998: strength restrict keeps the 1.0f load and fmr fr31 below the flags test
+// @address 0xe3768 ?boundary_force_bounding_volume@@YAXPAUs_flock_instance@@PATreal_point3d@@PAMPATreal_vector3d@@_NPA_N@Z
+// match: 0xe3768: strength restrict keeps the 1.0f load and fmr fr31 below the flags test
 void boundary_force_bounding_volume(s_flock_instance *instance, real_point3d * point, float *__restrict strength,
-    // match: 0xd3998: moved restrict keeps the flags halfword load below the pool loads and zero-vector load in r11
+    // match: 0xe3768: moved restrict keeps the flags halfword load below the pool loads and zero-vector load in r11
     real_vector3d *force, bool horizontal_only, bool *__restrict moved)
 {
   scenario *scenario = global_scenario;
@@ -1054,14 +1054,14 @@ static __forceinline float ai_flocks_target_hysteresis_scale()
     return global_lean_pivot_offset;
 }
 
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float k_flock_zero = 0.0f;
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_flock_one = 1.0f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_flock_epsilon = 0.0001f;
 static __forceinline float ai_flocks_target_magnitude_yz_squared(const real_vector3d *v) { return v->k*v->k + v->j*v->j; }
-// @address 0x55c048 boid_update_target
+// @address 0x575eb0 boid_update_target
 extern "C" void boid_update_target(long flock_index, long object_index)
 {
     flock_datum *flock = datum_get<flock_datum>(g_flocks_data, flock_index);
@@ -1142,17 +1142,17 @@ static __forceinline void ai_flocks_boid_set_control(
   if (perched)
     control->animation = 0x1de;
 }
-// @rdata 0x820242d4
+// @rdata 0x82024330
 static const float ai_flocks_boid_force_limit = 3.0f;
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float ai_flocks_boid_infinite_distance = FLT_MAX;
-// @rdata 0x82032938
+// @rdata 0x82032f30
 static const float ai_flocks_boid_reverse = -1.0f;
-// @rdata 0x820334a8
+// @rdata 0x82033aa4
 static const float ai_flocks_boid_scale_threshold = 0.01f;
-// @rdata 0x8203385c
+// @rdata 0x82033e58
 static const float ai_flocks_boid_target_minimum = 0.2f;
-// @rdata 0x8203aa78
+// @rdata 0x8203b074
 static const float ai_flocks_boid_radius_epsilon = 0.001f;
 static __forceinline void ai_flocks_boid_add_yz(real_point3d *sum, const real_point3d *point)
 {
@@ -1167,7 +1167,7 @@ static __forceinline float ai_flocks_boid_dot(const real_point3d *a, const real_
 {
   return a->i * b->i + (a->k * b->k + a->j * b->j);
 }
-// @address 0x55cd08 ?boid_update@@YAXJJ@Z
+// @address 0x576b70 ?boid_update@@YAXJJ@Z
 void boid_update(long flock_index, long boid_index)
 {
   flock_datum *flock = datum_get<flock_datum>(g_flocks_data, flock_index);

@@ -17,11 +17,11 @@
 #include "sound/sound_manager_globals.h"
 #endif
 
-// @address 0x9b150 ?transition_function_evaluate@@YAMFM@Z
-// @address 0x1169f0 ?periodic_function_evaluate@@YAMFM@Z
-// @address 0x39294 k_function_constant_pool_anchor
+// @address 0xaaf28 ?transition_function_evaluate@@YAMFM@Z
+// @address 0x1268b8 ?periodic_function_evaluate@@YAMFM@Z
+// @address 0x398c8 k_function_constant_pool_anchor
 
-// @address 0x330b4 g_object_world_coordinate_bounds
+// @address 0x336b0 g_object_world_coordinate_bounds
 #if defined(_XBOX) && !defined(__clang__)
 extern "C" { const float g_object_world_coordinate_bounds[] = { -32768.0f }; }
 #else
@@ -29,10 +29,10 @@ extern "C" { const float g_object_world_coordinate_bounds[] = { -32768.0f }; }
 const float g_object_world_coordinate_bounds[] = { -32768.0f };
 #endif
 
-// @address 0x3aa90 k_real_math_zero_storage
-// @address 0x3aa90 k_real_math_origin3d
-// @address 0x3aa90 k_real_math_zero_vector3d_storage
-// @address 0x3aa90 k_real_math_zero_vector_storage
+// @address 0x3b08c k_real_math_zero_storage
+// @address 0x3b08c k_real_math_origin3d
+// @address 0x3b08c k_real_math_zero_vector3d_storage
+// @address 0x3b08c k_real_math_zero_vector_storage
 #if defined(_XBOX) && !defined(__clang__)
 extern "C" { const float k_real_math_zero_storage[6] = { 0.0f }; }
 extern "C" { const real_point3d k_real_math_origin3d = { 0.0f, 0.0f, 0.0f }; }
@@ -121,7 +121,7 @@ static __forceinline unsigned long function_definitions_blend_pixel32s(float fra
 }
 }
 
-// @address 0xea4f8 ?evaluate_scalar@c_function_definition@@QBAMMM@Z
+// @address 0xfa350 ?evaluate_scalar@c_function_definition@@QBAMMM@Z
 float c_function_definition::evaluate_scalar(float input, float range) const
 {
   float result = 0.0f;
@@ -130,7 +130,7 @@ float c_function_definition::evaluate_scalar(float input, float range) const
   return result;
 }
 
-// @address 0xea558 ?evaluate_legacy@c_function_definition@@QBAMMM@Z
+// @address 0xfa3b0 ?evaluate_legacy@c_function_definition@@QBAMMM@Z
 float c_function_definition::evaluate_legacy(float input, float range) const
 {
   float result = 0.0f;
@@ -234,7 +234,7 @@ float c_function_definition::evaluate_legacy(float input, float range) const
   return result;
 }
 
-// @address 0xea900 ?evaluate@c_multi_part_function_compact@@QBAMM@Z
+// @address 0xfa758 ?evaluate@c_multi_part_function_compact@@QBAMM@Z
 inline float c_multi_part_function_compact::evaluate(float value) const
 {
     bool found = false;
@@ -271,7 +271,7 @@ inline float c_multi_part_function_compact::evaluate(float value) const
     return result;
 }
 
-// @address 0xeaa18 ?map_to_output_range_legacy@c_function_definition@@QBAMM@Z
+// @address 0xfa870 ?map_to_output_range_legacy@c_function_definition@@QBAMM@Z
 float c_function_definition::map_to_output_range_legacy(float value) const
 {
   const s_function_definition_internal *definition = (const s_function_definition_internal *)(const void *)m_data.address;
@@ -294,7 +294,7 @@ static __forceinline void function_definitions_pixel32_to_real_rgb_color(unsigne
 }
 
 
-// @address 0x116b10 ?map_to_color_range_legacy@c_function_definition@@QBAXMPATreal_rgb_color@@@Z
+// @address 0x1269d8 ?map_to_color_range_legacy@c_function_definition@@QBAXMPATreal_rgb_color@@@Z
 void c_function_definition::map_to_color_range_legacy(float value, real_rgb_color *out_color) const
 {
     if (m_data.address && m_data.size > 0)
@@ -306,7 +306,7 @@ void c_function_definition::map_to_color_range_legacy(float value, real_rgb_colo
     }
 }
 
-// @address 0x116bf8 ?map_to_color_range_legacy@c_function_definition@@QBAKM@Z
+// @address 0x126ac0 ?map_to_color_range_legacy@c_function_definition@@QBAKM@Z
 unsigned long c_function_definition::map_to_color_range_legacy(float value) const
 {
     unsigned long result = 0xffffffff;
@@ -381,7 +381,7 @@ unsigned long c_function_definition::map_to_color_range_legacy(float value) cons
     return result;
 }
 
-// @address 0x2a6a28 ?evaluate@c_spline2_function_compact@@QBAMM@Z
+// @address 0x2bc368 ?evaluate@c_spline2_function_compact@@QBAMM@Z
 inline float c_spline2_function_compact::evaluate(float value) const
 {
     value = (value - m_offset) / m_scale;
@@ -392,7 +392,7 @@ inline float c_spline2_function_compact::evaluate(float value) const
     return c_spline_function_compact::evaluate(value);
 }
 
-// @address 0x2a6ab8 ?evaluate@c_exponent_function_compact@@QBAMM@Z
+// @address 0x2bc3f8 ?evaluate@c_exponent_function_compact@@QBAMM@Z
 inline float c_exponent_function_compact::evaluate(float value) const
 {
     float result = 0.0f;
@@ -407,7 +407,7 @@ inline float c_exponent_function_compact::evaluate(float value) const
     return result;
 }
 
-// @address 0x2a6b48 ?evaluate@c_linear_key_function@@QBAMM@Z
+// @address 0x2bc488 ?evaluate@c_linear_key_function@@QBAMM@Z
 inline float c_linear_key_function::evaluate(float value) const
 {
     real_vector4d weights;
@@ -421,7 +421,7 @@ inline float c_linear_key_function::evaluate(float value) const
     return dot_product4d(&weights, &m_coefficients);
 }
 
-// @address 0x2a6c18 ?increment_multi_part_function_pointer@c_multi_part_function_iterator@@SAPAVc_multi_part_function_compact@@PAV2@E@Z
+// @address 0x2bc558 ?increment_multi_part_function_pointer@c_multi_part_function_iterator@@SAPAVc_multi_part_function_compact@@PAV2@E@Z
 inline c_multi_part_function_compact *c_multi_part_function_iterator::increment_multi_part_function_pointer(
     c_multi_part_function_compact *function, unsigned char count)
 {

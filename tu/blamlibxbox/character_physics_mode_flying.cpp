@@ -20,7 +20,7 @@ extern "C" {
 
 #include "physics/character_physics_mode_flying.h"
 
-// @address 0xe2808 ?update@c_character_physics_mode_flying_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
+// @address 0xf2660 ?update@c_character_physics_mode_flying_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_mode_flying_datum::update(s_character_physics_update_output_datum *output, const s_character_physics_update_input_datum *input)
 {
     real_vector3d left, up;
@@ -56,7 +56,7 @@ void c_character_physics_mode_flying_datum::update(s_character_physics_update_ou
     m_turning_disabled_counter = (m_turning_disabled_counter - 1) > 0 ? m_turning_disabled_counter - 1 : 0;
 }
 
-// @address 0x300158 ?snap_facing@c_character_physics_mode_flying_datum@@QAAXPATreal_vector3d@@0PBUs_character_physics_update_input_datum@@@Z
+// @address 0x316000 ?snap_facing@c_character_physics_mode_flying_datum@@QAAXPATreal_vector3d@@0PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_mode_flying_datum::snap_facing(real_vector3d *forward, real_vector3d *up, const s_character_physics_update_input_datum *input)
 {
     if (is_turning_disabled())

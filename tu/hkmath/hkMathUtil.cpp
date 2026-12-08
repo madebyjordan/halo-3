@@ -1,9 +1,9 @@
 // hkmath/hkMathUtil.obj: from the records 0x703b68 0x704038 0x704040
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x703b68 ?decompose_4x4_col_xform@phys_math_util@@YAXPBMAAUmat_decomposition@1@@Z
-// @address 0x704038 ?decompose_matrix@phys_math_util@@YAXABVphys_mat4@@AAUmat_decomposition@1@@Z
-// @address 0x704040 ?decompose_matrix@phys_math_util@@YAXABVphys_mat3@@AAUmat_decomposition@1@@Z
+// @address 0x719d30 ?decompose_4x4_col_xform@phys_math_util@@YAXPBMAAUmat_decomposition@1@@Z
+// @address 0x71a200 ?decompose_matrix@phys_math_util@@YAXABVphys_mat4@@AAUmat_decomposition@1@@Z
+// @address 0x71a208 ?decompose_matrix@phys_math_util@@YAXABVphys_mat3@@AAUmat_decomposition@1@@Z
 #define PHYS_CONFIG_SIMD 1
 
 #include "phys/phys_base.h"

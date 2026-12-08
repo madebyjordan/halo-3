@@ -4,7 +4,7 @@
 #include "multithreading/synchronization_types.h"
 #include "memory/static_arrays.h"
 #include "networking/online/online_url.h"
-// @address 0x406198 ??0c_network_http_request_description@@QAA@PBDW4e_http_request_type@@@Z
+// @address 0x41cc78 ??0c_network_http_request_description@@QAA@PBDW4e_http_request_type@@@Z
 #include <string.h>
 #include "multithreading/synchronization.h"
 #include "networking/logic/storage/network_http_request_cache.h"
@@ -20,9 +20,9 @@
 #include "networking/transport/transport_endpoint_winsock.h"
 
 
-// @address 0x451b0 ??_7c_http_get_stream@@6B@
-// @rdata 0x82046db8..0x82046dd0
-// @address 0x46db8 k_http_request_queue_name_format
+// @address 0x45910 ??_7c_http_get_stream@@6B@
+// @rdata 0x820475a8..0x820475c0
+// @address 0x475a8 k_http_request_queue_name_format
 extern "C" {
 const char k_http_request_queue_name_format[] = "http request queue - %s";
 }
@@ -37,7 +37,7 @@ c_network_http_request_description::c_network_http_request_description(const cha
 {
 }
 
-// @address 0x4061f8 ??0c_network_http_request_queue@@QAA@W4e_network_http_request_queue_type@@@Z
+// @address 0x41ccd8 ??0c_network_http_request_queue@@QAA@W4e_network_http_request_queue_type@@@Z
 c_network_http_request_queue::c_network_http_request_queue(e_network_http_request_queue_type queue_type) :
     m_queue_type(queue_type),
     m_request_count(0),
@@ -45,7 +45,7 @@ c_network_http_request_queue::c_network_http_request_queue(e_network_http_reques
 {
 }
 
-// @address 0x4066e0 ?acquire_server@c_network_http_request_queue@@AAA?AW4e_network_http_request_result@@PAVc_network_http_request_item@@@Z
+// @address 0x41d1c0 ?acquire_server@c_network_http_request_queue@@AAA?AW4e_network_http_request_result@@PAVc_network_http_request_item@@@Z
 e_network_http_request_result c_network_http_request_queue::acquire_server(c_network_http_request_item *item)
 {
     e_network_http_request_result result = _network_http_request_result_failed;
@@ -80,7 +80,7 @@ e_network_http_request_result c_network_http_request_queue::acquire_server(c_net
     return result;
 }
 
-// @address 0x4064b8 ?cancel_request@c_network_http_request_queue@@QAAXJ@Z
+// @address 0x41cf98 ?cancel_request@c_network_http_request_queue@@QAAXJ@Z
 void c_network_http_request_queue::cancel_request(long cookie)
 {
     internal_critical_section_enter(27);
@@ -98,7 +98,7 @@ void c_network_http_request_queue::cancel_request(long cookie)
     RtlLeaveCriticalSection(&g_synch_globals.critical_sections[27].critical_section);
 }
 
-// @address 0x406b90 ?request_failed@c_network_http_request_queue@@AAAXPAVc_network_http_request_item@@_N1@Z
+// @address 0x41d680 ?request_failed@c_network_http_request_queue@@AAAXPAVc_network_http_request_item@@_N1@Z
 void c_network_http_request_queue::request_failed(c_network_http_request_item *item, bool retry, bool server_was_reached)
 {
     if (m_server_token != -1) {
@@ -109,7 +109,7 @@ void c_network_http_request_queue::request_failed(c_network_http_request_item *i
     m_http_client.stop();
 }
 
-// @address 0x406300 ?start_request@c_network_http_request_queue@@QAAJW4e_online_lsp_service_type@@PBVc_network_http_request_description@@@Z
+// @address 0x41cde0 ?start_request@c_network_http_request_queue@@QAAJW4e_online_lsp_service_type@@PBVc_network_http_request_description@@@Z
 long c_network_http_request_queue::start_request(e_online_lsp_service_type service_type, const c_network_http_request_description *request_description)
 {
     s_start_request_queue *queue = (s_start_request_queue *)this;
@@ -144,7 +144,7 @@ static __forceinline s_start_request_item *network_http_request_queue_find_start
     return item;
 }
 
-// @address 0x4063f0 ?start_request_into_buffer@c_network_http_request_queue@@QAAJW4e_online_lsp_service_type@@PBVc_network_http_request_description@@PADJ@Z
+// @address 0x41ced0 ?start_request_into_buffer@c_network_http_request_queue@@QAAJW4e_online_lsp_service_type@@PBVc_network_http_request_description@@PADJ@Z
 long c_network_http_request_queue::start_request_into_buffer(
     e_online_lsp_service_type service_type, const c_network_http_request_description *description, char *buffer, long length)
 {
@@ -165,10 +165,10 @@ long c_network_http_request_queue::start_request_into_buffer(
     return request_id;
 }
 
-// @address 0x406c10 make_url
+// @address 0x41d700 make_url
 void make_url(const char *in, char *out_url)
 {
-    // match: 0x406c10: prefix read through a pointer keeps both strlen calls as runtime loops; a direct literal folds them to 15
+    // match: 0x41d700: prefix read through a pointer keeps both strlen calls as runtime loops; a direct literal folds them to 15
     const char *title_storage_prefix = "/storage/title/";
     c_static_string<256> str(in);
     if (str.starts_with(title_storage_prefix)) {
@@ -182,7 +182,7 @@ void make_url(const char *in, char *out_url)
     out_url[255] = 0;
 }
 
-// @address 0x406590 ?is_fill_buffer_complete@c_network_http_request_queue@@QAA?AW4e_network_http_request_result@@JPAJPAUs_network_http_request_hash@@PAW4e_network_http_request_queue_failure_reason@@@Z
+// @address 0x41d070 ?is_fill_buffer_complete@c_network_http_request_queue@@QAA?AW4e_network_http_request_result@@JPAJPAUs_network_http_request_hash@@PAW4e_network_http_request_queue_failure_reason@@@Z
 enum e_network_http_request_result c_network_http_request_queue::is_fill_buffer_complete(long request_id, long *out_position,
     struct s_network_http_request_hash *out_hash, enum e_network_http_request_queue_failure_reason *out_failure_reason)
 {
@@ -233,8 +233,8 @@ enum e_network_http_request_result c_network_http_request_queue::is_fill_buffer_
     return (e_network_http_request_result)result;
 }
 
-// @address 0x406838 ?run_request@c_network_http_request_queue@@AAA_NPADJPAJPA_N1@Z
-// match: 0x406838: pointer __restrict qualifier prevents alias reload
+// @address 0x41d318 ?run_request@c_network_http_request_queue@@AAA_NPADJPAJPA_N1@Z
+// match: 0x41d318: pointer __restrict qualifier prevents alias reload
 bool c_network_http_request_queue::run_request(char *buffer, long buffer_length, long *__restrict bytes_read, bool *request_complete, long *error)
 {
     bool result = false;
@@ -260,7 +260,7 @@ bool c_network_http_request_queue::run_request(char *buffer, long buffer_length,
     return result;
 }
 
-// @address 0x406938 ?read_bytes_internal@c_network_http_request_queue@@AAA?AW4e_network_http_request_result@@PAVc_network_http_request_item@@PADJPAJPA_NPAW4e_network_http_request_queue_failure_reason@@@Z
+// @address 0x41d418 ?read_bytes_internal@c_network_http_request_queue@@AAA?AW4e_network_http_request_result@@PAVc_network_http_request_item@@PADJPAJPA_NPAW4e_network_http_request_queue_failure_reason@@@Z
 e_network_http_request_result c_network_http_request_queue::read_bytes_internal(
     c_network_http_request_item *request_item, char *buffer, long buffer_length, long *out_bytes_read,
     bool *out_item_was_removed, e_network_http_request_queue_failure_reason *out_failure_reason)

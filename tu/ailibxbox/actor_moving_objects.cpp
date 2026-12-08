@@ -6,7 +6,7 @@
 #include "memory/data_inline.h"
 #include "game/game_time_types.h"
 #include "objects/object_placement.h"
-// @address 0x567f30 ?ignored_obstacle_register@@YAXJJF_N@Z
+// @address 0x581dc0 ?ignored_obstacle_register@@YAXJJF_N@Z
 #include <string.h>
 #include "math/real_math.h"
 #include "math/matrix_math.h"
@@ -85,7 +85,7 @@ static __forceinline void actor_moving_objects_clear_obstacle(actor_datum *actor
 }
 
 
-// @address 0x568098 ?actor_moving_handle_object_hint@@YA_NJJPBFPATreal_vector3d@@1@Z
+// @address 0x581f28 ?actor_moving_handle_object_hint@@YA_NJJPBFPATreal_vector3d@@1@Z
 bool actor_moving_handle_object_hint(long actor_index, long object_index, const short *hint_flags, real_vector3d *avoidance_vector, real_vector3d *throttle)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);

@@ -27,7 +27,7 @@ bool calculate_shape_fixed_position(const phys_shape *shape, long object_index, 
 void calculate_model_region_and_permutation_from_physics_model_region_and_permutation(
     long object_index, long model_index, long physics_region, long physics_permutation, long *model_region, long *model_permutation);
 
-// match: 0x25b608: noalias preserves collector output stores across this call.
+// match: 0x26cb18: noalias preserves collector output stores across this call.
 extern "C" __declspec(noalias) bool havok_try_and_get_cd_point_hit(bool ignore_surface_side, bool calculate_material_type,
     bool collide_with_structure, long ignore_component_index, const phys_hit_point &point, float maximum_distance,
     float *out_distance, unsigned char *out_conveyor, real_vector3d *out_velocity, real_point3d *out_point,

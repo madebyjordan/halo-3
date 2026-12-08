@@ -28,7 +28,7 @@
 #include "units/unit_definitions.h"
 #include "tag_files/tag_groups.h"
 
-// @rdata 0x82021c3c
+// @rdata 0x82021d2c
 static const float k_nondirectional_ground_default_acceleration = 4.02f;
 
 static __forceinline bool actor_moving_vehicle_nondirectional_ground_turns_left(const real_vector2d *direction, const real_vector2d *right)
@@ -36,7 +36,7 @@ static __forceinline bool actor_moving_vehicle_nondirectional_ground_turns_left(
     return dot_product2d(direction, right) > 0.0f;
 }
 
-// @address 0x56cfb0 ?steering_control@@YAXJJMPATreal_vector3d@@00@Z
+// @address 0x586db0 ?steering_control@@YAXJJMPATreal_vector3d@@00@Z
 void steering_control(long actor_index, long object_index, float offset, real_vector3d *forward, real_vector3d *desired, real_vector3d *result)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -49,7 +49,7 @@ void steering_control(long actor_index, long object_index, float offset, real_ve
     }
 }
 
-// @address 0x56d068 ?stationary_steering_control@@YAXJJPATreal_vector3d@@0@Z
+// @address 0x586e68 ?stationary_steering_control@@YAXJJPATreal_vector3d@@0@Z
 void stationary_steering_control(long actor_index, long object_index, real_vector3d *forward, real_vector3d *result)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -69,7 +69,7 @@ void stationary_steering_control(long actor_index, long object_index, real_vecto
     steering_control(actor_index, object_index, 0.0f, forward, &direction, result);
 }
 
-// @address 0x56d170 ?actor_move_calculate_nondirectional_ground_movement@@YA?AW4e_movement_result@@JJPBTreal_vector3d@@PAT2@1F@Z
+// @address 0x586f70 ?actor_move_calculate_nondirectional_ground_movement@@YA?AW4e_movement_result@@JJPBTreal_vector3d@@PAT2@1F@Z
 e_movement_result actor_move_calculate_nondirectional_ground_movement(
     long actor_index, long object_index, const real_vector3d *input, real_vector3d *output_desired, real_vector3d *output_move, short movement_mode)
 {

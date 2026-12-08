@@ -185,7 +185,7 @@ class c_player_profile_interface { public:
     void update(e_controller_index controller_index);
     long get_total_achievement_value() const;
     bool get_hidden_unlockable_unlocked(long unlockable) const;
-    // match: 0x47e070: existing inline twin of the placed out-of-line getter.
+    // match: 0x495028: existing inline twin of the placed out-of-line getter.
     __forceinline bool get_unknown_level_flag_40_inline(long table, long level, e_campaign_difficulty_level difficulty) const
     {
         bool result = false;
@@ -211,7 +211,7 @@ class c_player_profile_interface { public:
     bool get_controller_flight_inverted() const { return (flags & 4) != 0; }
     bool get_controller_auto_center_look() const { return (flags & 8) != 0; }
     bool get_controller_crouch_lock_enabled() const { return (flags & 16) != 0; }
-    // match: 0x211ea8: player_control inlines this; a direct controls read swaps the operands of its fmuls at +0x5d8.
+    // match: 0x222868: player_control inlines this; a direct controls read swaps the operands of its fmuls at +0x5d8.
     e_button_presets get_button_preset() const
     {
         const s_player_profile_controls *profile_controls = &controls;
@@ -245,7 +245,7 @@ class c_player_profile_interface { public:
             enabled = ((1 << (index & 31)) & campaign.campaign_map_unlocked[index >> 5]) != 0;
         return enabled;
     }
-    // match: 0x4a5ce0: inline twin of the placed out-of-line getter (difficulty unchecked).
+    // match: 0x4bd5c8: inline twin of the placed out-of-line getter (difficulty unchecked).
     __forceinline bool get_map_completed_at_difficulty_level_inline(short map, long difficulty) const
     {
         bool completed = false;
@@ -271,7 +271,7 @@ class c_player_profile_interface { public:
             choice = 0;
         return choice;
     }
-    // match: 0x4a5ce0: inline twin of the placed out-of-line getter (no tag lookup).
+    // match: 0x4bd5c8: inline twin of the placed out-of-line getter (no tag lookup).
     __forceinline long get_model_customization_selection_inline(long model, long part) const
     {
         if (model >= 0 && (unsigned long)model < 2 && part >= 0 && (unsigned long)part < 4)
@@ -334,26 +334,26 @@ class c_player_profile_interface { public:
         dirty_or(dirty && value != voice.unknown_setting_108);
         voice.unknown_setting_108 = value;
     }
-    // match: 0x47e5a8,0x4bf678: these shared setters must inline into their callers.
+    // match: 0x4957c0,0x4bf678: these shared setters must inline into their callers.
     __forceinline void set_unknown_bool_114(bool value, bool dirty)
     {
         dirty_or(dirty && value != unknown_bool_114);
         unknown_bool_114 = value;
     }
-    // match: 0x47e5a8,0x4bf678: these shared setters must inline into their callers.
+    // match: 0x4957c0,0x4bf678: these shared setters must inline into their callers.
     __forceinline void set_unknown_bool_115(bool value, bool dirty)
     {
         dirty_or(dirty && value != unknown_bool_115);
         unknown_bool_115 = value;
     }
-    // match: 0x47e5a8,0x4bf678: these shared setters must inline into their callers.
+    // match: 0x4957c0,0x4bf678: these shared setters must inline into their callers.
     __forceinline void set_unknown_bool_116(bool value, bool dirty)
     {
         dirty_or(dirty && value != unknown_bool_116);
         unknown_bool_116 = value;
     }
     void set_map_completed_at_difficulty_level(short map, short difficulty, bool completed, bool dirty);
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_button_preset_inline(e_button_presets value, bool dirty)
     {
         if (value < 6) {
@@ -361,7 +361,7 @@ class c_player_profile_interface { public:
             controls.button_preset = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_joystick_preset_inline(e_joystick_presets value, bool dirty)
     {
         if (value < 4) {
@@ -369,7 +369,7 @@ class c_player_profile_interface { public:
             controls.joystick_preset = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_unknown_setting_1c_inline(int value, bool dirty)
     {
         if (value < 10) {
@@ -377,7 +377,7 @@ class c_player_profile_interface { public:
             controls.unknown_setting_1c = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_unknown_setting_20_inline(int value, bool dirty)
     {
         if (value < 2) {
@@ -385,7 +385,7 @@ class c_player_profile_interface { public:
             camera.unknown_setting_20 = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_unknown_setting_24_inline(int value, bool dirty)
     {
         if (value < 2) {
@@ -393,7 +393,7 @@ class c_player_profile_interface { public:
             camera.unknown_setting_24 = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_unknown_setting_28_inline(int value, bool dirty)
     {
         if (value < 4) {
@@ -401,7 +401,7 @@ class c_player_profile_interface { public:
             camera.unknown_setting_28 = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_unknown_setting_2c_inline(int value, bool dirty)
     {
         if (value < 4) {
@@ -409,7 +409,7 @@ class c_player_profile_interface { public:
             camera.unknown_setting_2c = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_unknown_setting_30_inline(int value, bool dirty)
     {
         if (value < 3) {
@@ -417,7 +417,7 @@ class c_player_profile_interface { public:
             camera.unknown_setting_30 = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_look_sensitivity_inline(e_look_sensitivity value, bool dirty)
     {
         if (value < 4) {
@@ -425,7 +425,7 @@ class c_player_profile_interface { public:
             campaign.look_sensitivity = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_primary_change_color_inline(e_player_color_index value, bool dirty)
     {
         if (value < 32) {
@@ -433,7 +433,7 @@ class c_player_profile_interface { public:
             customization.primary_change_color = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_secondary_change_color_inline(e_player_color_index value, bool dirty)
     {
         if (value < 32) {
@@ -441,7 +441,7 @@ class c_player_profile_interface { public:
             customization.secondary_change_color = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_tertiary_change_color_inline(e_player_color_index value, bool dirty)
     {
         if (value < 32) {
@@ -449,7 +449,7 @@ class c_player_profile_interface { public:
             customization.tertiary_change_color = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_voice_output_setting_inline(e_voice_output_setting value, bool dirty)
     {
         if (value < 2) {
@@ -457,7 +457,7 @@ class c_player_profile_interface { public:
             voice.voice_output_setting = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_voice_mask_inline(e_voice_mask value, bool dirty)
     {
         if (value < 2) {
@@ -465,7 +465,7 @@ class c_player_profile_interface { public:
             voice.voice_mask = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_unknown_setting_104_inline(int value, bool dirty)
     {
         if (value < 2) {
@@ -473,7 +473,7 @@ class c_player_profile_interface { public:
             voice.unknown_setting_104 = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_campaign_difficulty_inline(e_campaign_difficulty_level value, bool dirty)
     {
         if (value < 5) {
@@ -481,7 +481,7 @@ class c_player_profile_interface { public:
             last_played.campaign_difficulty = value;
         }
     }
-    // match: 0x47e5a8: existing inline twin of a placed out-of-line setter.
+    // match: 0x4957c0: existing inline twin of a placed out-of-line setter.
     __forceinline void set_player_model_choice_inline(e_player_model_choice choice, bool dirty)
     {
         if (choice != spartan && choice != elite) {

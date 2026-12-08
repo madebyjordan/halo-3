@@ -49,15 +49,15 @@
 #include "render/render_structure_lighting.h"
 #include "render/render_view_stack_globals.h"
 
-// @address 0x179480 ?render_lights_submit_simple_light_draw_list_to_shader@@YAXPBMJ@Z
-// @address 0x45ca80 ?render_setup@c_lights_view@@UAAXXZ
-// @address 0x45d018 ?setup_clip_planes@c_lights_view@@QAAXXZ
-// @address 0x45d440 render_lights_insert_sorted
-// @address 0x45d5b8 render_lights_add_simple_light
-// @address 0x45d708 render_lights_set_single_light
+// @address 0x1894f8 ?render_lights_submit_simple_light_draw_list_to_shader@@YAXPBMJ@Z
+// @address 0x473900 ?render_setup@c_lights_view@@UAAXXZ
+// @address 0x473e98 ?setup_clip_planes@c_lights_view@@QAAXXZ
+// @address 0x4742c0 render_lights_insert_sorted
+// @address 0x474438 render_lights_add_simple_light
+// @address 0x474588 render_lights_set_single_light
 
 
-// @address 0x152178 ?set_scissor_rect@c_rasterizer@@SAXPBTrectangle2d@@@Z
+// @address 0x1621e8 ?set_scissor_rect@c_rasterizer@@SAXPBTrectangle2d@@@Z
 
 class c_lights_view;
 typedef char render_lights_count_offset[(sizeof(void *) != 4 || ((offsetof(c_lights_view, light_count) == 0x1034))) ? 1 : -1];
@@ -68,7 +68,7 @@ typedef char render_lights_list_offset[(sizeof(void *) != 4 || ((offsetof(c_ligh
 static __forceinline float render_lights_cos(float angle) { return (float)cos((double)angle); }
 static __forceinline float render_lights_pow(float base,float exponent) { return (float)pow((double)base,(double)exponent); }
 extern "C" {
-// @address 0x7c86c8 k_render_light_clip_plane_normals
+// @address 0x7e9740 k_render_light_clip_plane_normals
 const real_vector3d k_render_light_clip_plane_normals[6] = {
     { 1.0f, 0.0f, 0.0f },
     { -1.0f, 0.0f, 0.0f },
@@ -77,7 +77,7 @@ const real_vector3d k_render_light_clip_plane_normals[6] = {
     { 0.0f, 0.0f, 1.0f },
     { 0.0f, 0.0f, -1.0f },
 };
-// @address 0x7c8710 k_render_light_clip_plane_distances
+// @address 0x7e9788 k_render_light_clip_plane_distances
 const float k_render_light_clip_plane_distances[6] = { 0.0f, -1.0f, 0.0f, -1.0f, 0.0f, -1.0f };
 }
 
@@ -145,7 +145,7 @@ void c_lights_view::setup_clip_planes(void) {
  }
 }
 
-// @address 0x45d248 render_lights_render_light
+// @address 0x4740c8 render_lights_render_light
 extern "C" void render_lights_render_light(long light_index, long unused, float scale, c_lights_view *view) {
  light_geometry geometry;
  if (light_build_render_geometry(light_index, &geometry)) {
@@ -157,7 +157,7 @@ extern "C" void render_lights_render_light(long light_index, long unused, float 
  }
 }
 
-// @address 0x45d2d8 ?initialize_simple_light@c_lights_view@@SAXPAUsimple_light@@Treal_point3d@@Treal_rgb_color@@MMTreal_vector3d@@MMM@Z
+// @address 0x474158 ?initialize_simple_light@c_lights_view@@SAXPAUsimple_light@@Treal_point3d@@Treal_rgb_color@@MMTreal_vector3d@@MMM@Z
 void c_lights_view::initialize_simple_light(simple_light *light, real_point3d position, real_rgb_color color, float intensity, float radius,
     real_vector3d direction, float angle, float exponent, float diffuse)
 {
@@ -183,7 +183,7 @@ void c_lights_view::initialize_simple_light(simple_light *light, real_point3d po
  light->radius_squared=radius_squared;
 }
 
-// match: 0x45d440: __restrict on items keeps the carried values[] element in fr13 across shift-loop iterations (spills to fr0 + reorders stores without it)
+// match: 0x4742c0: __restrict on items keeps the carried values[] element in fr13 across shift-loop iterations (spills to fr0 + reorders stores without it)
 extern "C" int render_lights_insert_sorted(int item,float value,float * values,int *__restrict items,int *count) {
  int list_count=*count;
  int insert_index=-1;
@@ -251,7 +251,7 @@ extern "C" void render_lights_set_single_light(c_lights_view *state, real_point3
 }
 
 
-// @address 0x45c490 ?render_submit_visibility@c_lights_view@@UAAXXZ
+// @address 0x473310 ?render_submit_visibility@c_lights_view@@UAAXXZ
 void c_lights_view::render_submit_visibility()
 {
   ::c_structure_renderer::submit_visibility(0);
@@ -267,7 +267,7 @@ void c_lightmap_shadows_view::render_submit_visibility()
   ::c_object_renderer::submit_visibility(6);
 }
 #else
-// @address 0x45c490 ?render_submit_visibility@c_lightmap_shadows_view@@UAAXXZ
+// @address 0x473310 ?render_submit_visibility@c_lightmap_shadows_view@@UAAXXZ
 void c_lightmap_shadows_view::render_submit_visibility()
 {
   ::c_structure_renderer::submit_visibility(0);
@@ -276,7 +276,7 @@ void c_lightmap_shadows_view::render_submit_visibility()
 #endif
 
 
-// match: 0x45c4c0: tuned against the old cross_product3d (one more local, i); 1 word differs without it
+// match: 0x473340: tuned against the old cross_product3d (one more local, i); 1 word differs without it
 static __forceinline real_vector3d *render_lights_cross_product3d(const real_vector3d *a, const real_vector3d *b, real_vector3d *result)
 {
     float i = a->j * b->k - a->k * b->j;
@@ -288,7 +288,7 @@ static __forceinline real_vector3d *render_lights_cross_product3d(const real_vec
     return result;
 }
 
-// @address 0x45c4c0 ?setup_shadow_camera_and_projection@c_lights_view@@QAA_NPAUlight_state@@PAUlight_geometry@@JJ@Z
+// @address 0x473340 ?setup_shadow_camera_and_projection@c_lights_view@@QAA_NPAUlight_state@@PAUlight_geometry@@JJ@Z
 bool c_lights_view::setup_shadow_camera_and_projection(light_state *state, light_geometry *geometry, long width, long height)
 {
     c_lights_view *view = this;
@@ -374,7 +374,7 @@ static __forceinline void render_lights_compute_collection(c_visibility_collecti
     c_visibility_collection::postprocess_filter_unlight_non_visible_items();
 }
 
-// @address 0x45c9b0 ?compute_visibility@c_lights_view@@QAAXJPAUlight_geometry@@@Z
+// @address 0x473830 ?compute_visibility@c_lights_view@@QAAXJPAUlight_geometry@@@Z
 void c_lights_view::compute_visibility(long light_index, light_geometry *geometry)
 {
     light_datum *light = datum_get<light_datum>(light_data, light_index);
@@ -387,15 +387,15 @@ void c_lights_view::compute_visibility(long light_index, light_geometry *geometr
             camera_collection->get_input()->option1);
 }
 
-// @address 0x5bec98 ?compute_visibility@c_lights_view@@UAAXXZ
+// @address 0x233de8 ?compute_visibility@c_lights_view@@UAAXXZ
 void c_lights_view::compute_visibility()
 {
 }
 
 extern "C" {
-// @address 0x730e68 g_current_light_gel_index
+// @address 0x750e68 g_current_light_gel_index
 long g_current_light_gel_index = -1;
-// @address 0x81dc04 g_view_stack
+// @address 0x83f770 g_view_stack
 }
 static __forceinline void render_lights_push_structure_marker()
 {
@@ -411,7 +411,7 @@ static __forceinline void render_lights_push_object_marker()
     globals->marker_object_counts[*marker_depth] = globals->object_count;
     globals->marker_mesh_part_counts[*marker_depth] = globals->mesh_part_count;
 }
-// match: 0x45cb08, 0x16c2a0: calling the shared cinematic_in_progress() lets the optimizer merge the repeated tests (-36B, -28B)
+// match: 0x473988, 0x17c318: calling the shared cinematic_in_progress() lets the optimizer merge the repeated tests (-36B, -28B)
 static __forceinline bool render_lights_cinematic_in_progress()
 {
     bool result = false;
@@ -420,7 +420,7 @@ static __forceinline bool render_lights_cinematic_in_progress()
     return result;
 }
 
-// @address 0x45cb08 ?submit_visibility_and_render@c_lights_view@@QAAXJMPAUlight_geometry@@@Z
+// @address 0x473988 ?submit_visibility_and_render@c_lights_view@@QAAXJMPAUlight_geometry@@@Z
 void c_lights_view::submit_visibility_and_render(long light_index, float scale, light_geometry *geometry)
 {
     light_datum *light = datum_get<light_datum>(light_data, light_index);
@@ -503,7 +503,7 @@ void c_lights_view::submit_visibility_and_render(long light_index, float scale, 
 }
 
 struct light_datum;
-// @address 0x16c2a0 render_lights_iterate_lights
+// @address 0x17c318 render_lights_iterate_lights
 extern "C" void render_lights_iterate_lights(void *context, long unused_user_index, long view_index, long maximum, unsigned char direct,
     unsigned char indirect, float scale, void (*callback)(int, int, float, void *))
 {
@@ -579,5 +579,5 @@ extern "C" void render_lights_iterate_lights(void *context, long unused_user_ind
     }
 }
 
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
-// @address 0x81da20 g_rasterizer_last_rectangles
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0x83f590 g_rasterizer_last_rectangles

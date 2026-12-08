@@ -5,7 +5,7 @@
 #include "game/game_types.h"
 #include "networking/logic/life_cycle/life_cycle_handler_types.h"
 #include "networking/logic/logic_matchmaking_composition_types.h"
-// @address 0x3e7620 ?set@?$c_generic_network_session_parameter@Us_game_hopper_picked_game_collection@@@@QAA_NPBUs_game_hopper_picked_game_collection@@@Z
+// @address 0x400378 ?set@?$c_generic_network_session_parameter@Us_game_hopper_picked_game_collection@@@@QAA_NPBUs_game_hopper_picked_game_collection@@@Z
 #include "cseries/cseries.h"
 #include "cseries/crt_xdk.h"
 #include "networking/logic/network_session_interface.h"
@@ -39,7 +39,7 @@ struct utf8;
 
 class c_life_cycle_state_handler_matchmaking_assemble_match;
 extern "C" {
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 }
 
 #include "game/hopper_configuration.h"
@@ -51,10 +51,10 @@ extern "C" void port_matchmaking_note_disband(const char *where, int line);
 #endif
 
 
-// @address 0x609b50 XNetQosGetListenStats
+// @address 0x61fd00 XNetQosGetListenStats
 
 
-// @address 0x3d33c8 life_cycle_initialize_qos_request
+// @address 0x3ec088 life_cycle_initialize_qos_request
 extern "C" bool life_cycle_initialize_qos_request(const void *description, s_life_cycle_qos_request *request)
 {
     bool result = false;
@@ -106,7 +106,7 @@ static __forceinline const long &assemble_match_maximum(const long &a, const lon
     return a > b ? a : b;
 }
 
-// @address 0x3e6408 ?get_gather_party_properties@c_life_cycle_state_handler_matchmaking_assemble_match@@QAA_NPAUs_matchmaking_gather_party_properties@@@Z
+// @address 0x3ff180 ?get_gather_party_properties@c_life_cycle_state_handler_matchmaking_assemble_match@@QAA_NPAUs_matchmaking_gather_party_properties@@@Z
 bool c_life_cycle_state_handler_matchmaking_assemble_match::get_gather_party_properties(
     s_matchmaking_gather_party_properties *properties)
 {
@@ -134,7 +134,7 @@ static __forceinline c_matchmaking_quality *assemble_match_get_quality(c_life_cy
     return (c_matchmaking_quality *)manager->get_matchmaking_quality();
 }
 
-// @address 0x3e6c48 ?exit@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x3ff9c0 ?exit@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAXPAVc_life_cycle_state_handler@@@Z
 void c_life_cycle_state_handler_matchmaking_assemble_match::exit(c_life_cycle_state_handler *life_cycle_state_handler)
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -156,7 +156,7 @@ void c_life_cycle_state_handler_matchmaking_assemble_match::exit(c_life_cycle_st
     group_session->m_close_session = false;
 }
 
-// @address 0x3e6b38 ?enter@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3ff8b0 ?enter@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_matchmaking_assemble_match::enter(c_life_cycle_state_handler *from_handler, long entry_data_size, void *entry_data)
 {
     c_network_session *assemble_group_session;
@@ -201,7 +201,7 @@ void c_life_cycle_state_handler_matchmaking_assemble_match::enter(c_life_cycle_s
     return;
 }
 
-// @address 0x3e6d50 ?handle_missing_required_session_parameter@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAXW4e_network_session_type@@@Z
+// @address 0x3fe790 ?handle_missing_required_session_parameter@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAXW4e_network_session_type@@@Z
 void c_life_cycle_state_handler_matchmaking_assemble_match::handle_missing_required_session_parameter(e_network_session_type network_session_type)
 {
     if (network_session_type == _network_session_type_squad)
@@ -219,7 +219,7 @@ extern "C" bool network_session_group_has_bot_cluster_peers(const c_network_sess
 extern "C" void port_bots_matchmaking_assemble_update(void *group_session, long elapsed_ms);
 #endif
 
-// @address 0x3e7218 ?ready_to_lockdown@c_life_cycle_state_handler_matchmaking_assemble_match@@AAA_NXZ
+// @address 0x3fff70 ?ready_to_lockdown@c_life_cycle_state_handler_matchmaking_assemble_match@@AAA_NXZ
 bool c_life_cycle_state_handler_matchmaking_assemble_match::ready_to_lockdown()
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -266,7 +266,7 @@ bool c_generic_network_session_parameter<s_game_hopper_picked_game_collection>::
     return success;
 }
 
-// @address 0x3e6d70 ?update_progress@c_life_cycle_state_handler_matchmaking_assemble_match@@AAAXXZ
+// @address 0x3ffac8 ?update_progress@c_life_cycle_state_handler_matchmaking_assemble_match@@AAAXXZ
 void c_life_cycle_state_handler_matchmaking_assemble_match::update_progress()
 {
     c_network_session *group = get_manager()->get_group_session();
@@ -299,7 +299,7 @@ void c_life_cycle_state_handler_matchmaking_assemble_match::update_progress()
     parameters->m_parameters.matchmaking_progress.set(&progress);
 }
 
-// @address 0x3e7150 ?ready_to_start@c_life_cycle_state_handler_matchmaking_assemble_match@@AAA_NXZ
+// @address 0x3ffea8 ?ready_to_start@c_life_cycle_state_handler_matchmaking_assemble_match@@AAA_NXZ
 
 static __forceinline bool assemble_match_parameters_updated(c_network_session_parameters *parameters)
 {
@@ -384,7 +384,7 @@ static unsigned long assemble_match_peers_without_a_shared_map(c_network_session
 }
 #endif
 
-// @address 0x3e6510 ?update@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAXXZ
+// @address 0x3ff288 ?update@c_life_cycle_state_handler_matchmaking_assemble_match@@UAAXXZ
 void c_life_cycle_state_handler_matchmaking_assemble_match::update()
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -548,7 +548,7 @@ static __forceinline bool assemble_match_player_valid(const s_matchmaking_sessio
     return (properties->player_valid_flags[index >> 5] & (1 << (index & 31))) != 0;
 }
 
-// @address 0x3e7358 ?get_peer_mask_to_evict_for_team_balance@c_life_cycle_state_handler_matchmaking_assemble_match@@AAAKXZ
+// @address 0x4000b0 ?get_peer_mask_to_evict_for_team_balance@c_life_cycle_state_handler_matchmaking_assemble_match@@AAAKXZ
 unsigned long c_life_cycle_state_handler_matchmaking_assemble_match::get_peer_mask_to_evict_for_team_balance()
 {
     unsigned long peer_evict_mask = 0;
@@ -605,7 +605,7 @@ unsigned long c_life_cycle_state_handler_matchmaking_assemble_match::get_peer_ma
     }
     return peer_evict_mask;
 }
-// @address 0x3e6198 ?get_progress@c_life_cycle_state_handler_matchmaking_assemble_match@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
+// @address 0x3fef10 ?get_progress@c_life_cycle_state_handler_matchmaking_assemble_match@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z
 void c_life_cycle_state_handler_matchmaking_assemble_match::get_progress(s_life_cycle_matchmaking_progress *progress_out)
 {
     c_life_cycle_state_manager *manager = m_manager;
@@ -663,7 +663,7 @@ static __forceinline bool life_cycle_handler_matchmaking_assemble_match_composit
     return valid;
 }
 
-// @address 0x3e6f68 ?continue_assembling@c_life_cycle_state_handler_matchmaking_assemble_match@@AAA_NXZ
+// @address 0x3ffcc0 ?continue_assembling@c_life_cycle_state_handler_matchmaking_assemble_match@@AAA_NXZ
 bool c_life_cycle_state_handler_matchmaking_assemble_match::continue_assembling()
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -694,7 +694,7 @@ bool c_life_cycle_state_handler_matchmaking_assemble_match::continue_assembling(
             if (join_data->join_queue_mode != 4)
                 network_join_flush_join_queue();
             join_data->join_queue_mode = _network_join_queue_closed_while_in_matchmaking;
-            // match: 0x3e6f68: the unsigned-long evict-mask setter shares this campaign-difficulty COMDAT.
+            // match: 0x3ffcc0: the unsigned-long evict-mask setter shares this campaign-difficulty COMDAT.
             ((c_generic_network_session_parameter<e_campaign_difficulty_level> *)&group->get_session_parameters()
                     ->m_parameters.matchmaking_assembly_peer_evict_mask)
                 ->set((const e_campaign_difficulty_level *)&peer_mask);

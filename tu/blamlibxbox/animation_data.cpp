@@ -3,11 +3,11 @@
 #include "math/real_math.h"
 #include "animations/animation_data.h"
 #include "math/real_math_constants.h"
-// @address 0x3aa90 k_real_math_origin3d
+// @address 0x3b08c k_real_math_origin3d
 
 
-// @address 0xe22a8 ?get_pill_offset_for_frame@c_animation_data@@QBAXJPATreal_point3d@@PATreal_vector3d@@@Z
-// match: 0xe22a8: __restrict on position_delta lets the first origin word load ahead of the delta store.
+// @address 0xf2100 ?get_pill_offset_for_frame@c_animation_data@@QBAXJPATreal_point3d@@PATreal_vector3d@@@Z
+// match: 0xf2100: __restrict on position_delta lets the first origin word load ahead of the delta store.
 void c_animation_data::get_pill_offset_for_frame(long frame_index,real_point3d *position,real_vector3d *__restrict position_delta) const
 {
  int frame_mode;
@@ -53,7 +53,7 @@ void c_animation_data::get_pill_offset_for_frame(long frame_index,real_point3d *
  position->y=frame[1];
 }
 
-// @address 0x2fd070 animation_data_merge_flags
+// @address 0x312f00 animation_data_merge_flags
 void animation_data_merge_flags(const c_animation_data *buffer, unsigned char *destination)
 {
     if (buffer->m_sizes->m_animated_node_flags_data_size != 0) {

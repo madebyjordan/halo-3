@@ -4,12 +4,12 @@
 #include "phys/phys_base.h"
 #include "phys/phys_err_stream.h"
 #include "phys/phys_error.h"
-// @address 0x60bf90 ?phys_remove_reference_error@@YAXPBVphys_ref_object@@PBD@Z
+// @address 0x622190 ?phys_remove_reference_error@@YAXPBVphys_ref_object@@PBD@Z
 #include "phys/phys_out_stream.h"
 #include "phys/phys_buffered_writer.h"
 
-// @address 0x60bf00 ??0phys_err_stream@@QAA@PAXH@Z
-// @address 0x60c098 phys_error_message
+// @address 0x622100 ??0phys_err_stream@@QAA@PAXH@Z
+// @address 0x622298 phys_error_message
 template<> phys_error *phys_singleton<phys_error>::s_instance = 0;
 
 phys_err_stream::phys_err_stream(void *buffer, int size) : phys_out_stream((phys_writer *)0)

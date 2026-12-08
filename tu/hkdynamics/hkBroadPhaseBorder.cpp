@@ -1,16 +1,16 @@
 // hkdynamics/hkBroadPhaseBorder.obj: from the records 0x64f578 0x64f5c0 0x64f608 0x64f698 0x64f6a0 0x64f710 0x64f7c0 0x64f848 0x64f888
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x64f608 ??1phys_broadphase_border@@UAA@XZ
-// @address 0x64f698 ?collider_removed_callback@phys_broadphase_border@@UAAXABUphys_collider_removed_event@@@Z
-// @address 0x64f6a0 ?on_max_position_exceeded@phys_broadphase_border@@UAAXPAVphys_entity@@@Z
-// @address 0x64f710 ?world_deleted_callback@phys_broadphase_border@@UAAXPAVphys_world@@@Z
-// @address 0x64f7c0 ?deactivate@phys_broadphase_border@@UAAXXZ
-// @address 0x64f848 ?collider_added_callback@phys_broadphase_border@@UAAXABUphys_collider_added_event@@@Z
-// @address 0x64f888 ??0phys_broadphase_border@@QAA@PAVphys_world@@W4broadphase_border_mode@phys_world_desc@@@Z
+// @address 0x665818 ??1phys_broadphase_border@@UAA@XZ
+// @address 0x6658a8 ?collider_removed_callback@phys_broadphase_border@@UAAXABUphys_collider_removed_event@@@Z
+// @address 0x6658b0 ?on_max_position_exceeded@phys_broadphase_border@@UAAXPAVphys_entity@@@Z
+// @address 0x665920 ?world_deleted_callback@phys_broadphase_border@@UAAXPAVphys_world@@@Z
+// @address 0x6659d0 ?deactivate@phys_broadphase_border@@UAAXXZ
+// @address 0x665a58 ?collider_added_callback@phys_broadphase_border@@UAAXABUphys_collider_added_event@@@Z
+// @address 0x665a98 ??0phys_broadphase_border@@QAA@PAVphys_world@@W4broadphase_border_mode@phys_world_desc@@@Z
 // @address ??_Ephys_broadphase_border@@WM@AAPAXI@Z
-// @address 0x64f578 ??_Gphys_volume_overlap_listener@@UAAPAXI@Z
-// @address 0x64f5c0 ??_Gphys_world_deletion_listener@@UAAPAXI@Z
+// @address 0x665788 ??_Gphys_volume_overlap_listener@@UAAPAXI@Z
+// @address 0x6657d0 ??_Gphys_world_deletion_listener@@UAAPAXI@Z
 #include "physics/havok_memory.h"
 #include "phys/phys_base.h"
 #include "phys/phys_collide.h"

@@ -1,15 +1,15 @@
 // hkdynamics/hkMultithreadedSimulation.obj: from the records 0x259d68 0x6529f0 0x652aa8 0x652b60 0x652c38 0x652d10 0x652e18 0x652e28 0x652e38 0x652e48 0x652e68 0x652e70 0x652e78 0x653180 0x6531f0 0x653210 0x653240 0x653380 0x653488 0x653550 0x653778 0x653ba8 0x653d30 0x653e08 0x653ea8 0x653fe8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x652e18 ?reset_thread_tokens@phys_multithreaded_simulation@@QAAXXZ
-// @address 0x652e28 ?get_multithread_config@phys_multithreaded_simulation@@UAAXAAUphys_multithread_config@@@Z
-// @address 0x652e38 ?set_multithread_config@phys_multithreaded_simulation@@UAAXABUphys_multithread_config@@@Z
-// @address 0x652e48 ?set_active_worker_count@phys_multithreaded_simulation@@QAAXH@Z
-// @address 0x652e68 ?assert_no_agent_collision_info@phys_multithreaded_simulation@@UAAXPAUphys_pair_agent_entry@@@Z
-// @address 0x652e70 ?assert_no_entity_collision_info@phys_multithreaded_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@@Z
-// @address 0x6531f0 ?step_process_mt@phys_multithreaded_simulation@@QAAXABW4phys_thread_token@@@Z
-// @address 0x653e08 ?step_delta_time@phys_multithreaded_simulation@@UAA?AW4phys_step_result@@M@Z
-// @address 0x653fe8 ?get_job_queue@phys_multithreaded_simulation@@UAAPAVphys_job_queue@@XZ
+// @address 0x669098 ?reset_thread_tokens@phys_multithreaded_simulation@@QAAXXZ
+// @address 0x6690a8 ?get_multithread_config@phys_multithreaded_simulation@@UAAXAAUphys_multithread_config@@@Z
+// @address 0x6690b8 ?set_multithread_config@phys_multithreaded_simulation@@UAAXABUphys_multithread_config@@@Z
+// @address 0x6690c8 ?set_active_worker_count@phys_multithreaded_simulation@@QAAXH@Z
+// @address 0x6690e8 ?assert_no_agent_collision_info@phys_multithreaded_simulation@@UAAXPAUphys_pair_agent_entry@@@Z
+// @address 0x6690f0 ?assert_no_entity_collision_info@phys_multithreaded_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@@Z
+// @address 0x669470 ?step_process_mt@phys_multithreaded_simulation@@QAAXABW4phys_thread_token@@@Z
+// @address 0x66a088 ?step_delta_time@phys_multithreaded_simulation@@UAA?AW4phys_step_result@@M@Z
+// @address 0x66a2c8 ?get_job_queue@phys_multithreaded_simulation@@UAAPAVphys_job_queue@@XZ
 #include "phys/phys_base_types.h"
 #include <xtl.h>
 #include <vectorintrinsics.h>
@@ -56,19 +56,19 @@
 #include "phys/phys_multithreaded_simulation_sort.h"
 #include "phys/phys_memory.h"
 #include "phys/phys_cpu_process_agent.h"
-// @address 0x259d68 ?get@free_block_list@phys_thread_memory@@QAAPAXXZ
-// @address 0x652d10 ?pair_less_than@@YA_NABVphys_typed_broadphase_pair@@0@Z
-// @address 0x653240 ?add_collision_pair@mt_entity_pair_broadphase_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
-// @address 0x653380 ?remove_collision_pair@mt_entity_pair_broadphase_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
-// @address 0x653180 ?get_thread_token@phys_multithreaded_simulation@@QAA?AW4phys_thread_token@@XZ
-// @address 0x6529f0 ?add_collision_pair@mt_volume_broadphase_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
-// @address 0x652aa8 ?remove_collision_pair@mt_volume_broadphase_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
-// @address 0x652b60 ?add_collision_pair@mt_broadphase_border_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
-// @address 0x652c38 ?remove_collision_pair@mt_broadphase_border_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x26b220 ?get@free_block_list@phys_thread_memory@@QAAPAXXZ
+// @address 0x668f90 ?pair_less_than@@YA_NABVphys_typed_broadphase_pair@@0@Z
+// @address 0x6694c0 ?add_collision_pair@mt_entity_pair_broadphase_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x669600 ?remove_collision_pair@mt_entity_pair_broadphase_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x669400 ?get_thread_token@phys_multithreaded_simulation@@QAA?AW4phys_thread_token@@XZ
+// @address 0x668c70 ?add_collision_pair@mt_volume_broadphase_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x668d28 ?remove_collision_pair@mt_volume_broadphase_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x668de0 ?add_collision_pair@mt_broadphase_border_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x668eb8 ?remove_collision_pair@mt_broadphase_border_listener@phys_multithreaded_simulation@@UAAXAAVphys_typed_broadphase_pair@@@Z
 
 static inline phys_volume *get_volume(phys_collider *c) { return static_cast<phys_volume *>(c->get_collider_owner()); }
 
-// @address 0x6a2fa0 ?advance_time@phys_continuous_simulation@@UAA?AW4phys_step_result@@XZ
+// @address 0x6b92c0 ?advance_time@phys_continuous_simulation@@UAA?AW4phys_step_result@@XZ
 
 void phys_multithreaded_simulation::mt_volume_broadphase_listener::add_collision_pair(phys_typed_broadphase_pair &pair)
 {
@@ -187,7 +187,7 @@ void phys_multithreaded_simulation::assert_no_entity_collision_info(phys_entity 
 {
 }
 
-// @address 0x652e78 ?process_next_job@phys_multithreaded_simulation@@QAAXW4worker_thread_kind@phys_job_queue@@@Z
+// @address 0x6690f8 ?process_next_job@phys_multithreaded_simulation@@QAAXW4worker_thread_kind@phys_job_queue@@@Z
 void phys_multithreaded_simulation::process_next_job(phys_job_queue::worker_thread_kind queue_thread_type)
 {
     phys_job_queue::job_queue_entry src_job;
@@ -259,7 +259,7 @@ void phys_multithreaded_simulation::step_process_mt(const phys_thread_token &thr
     }
 }
 
-// @address 0x653210 ?less_island_ptr@@YA?AVphys_bool@@PBVphys_island@@0@Z
+// @address 0x669490 ?less_island_ptr@@YA?AVphys_bool@@PBVphys_island@@0@Z
 static phys_bool less_island_ptr(const phys_island *a, const phys_island *b)
 {
     return a->m_island_entities[0]->get_uid() < b->m_island_entities[0]->get_uid();
@@ -333,7 +333,7 @@ void phys_multithreaded_simulation::mt_entity_pair_broadphase_listener::remove_c
         if (entry) phys_world_agent_util::remove_agent(entry);
     }
 }
-// @address 0x653ba8 ??0phys_multithreaded_simulation@@QAA@PAVphys_world@@@Z
+// @address 0x669e28 ??0phys_multithreaded_simulation@@QAA@PAVphys_world@@@Z
 phys_multithreaded_simulation::phys_multithreaded_simulation(phys_world *world)
     : phys_continuous_simulation(world),
       m_added_pairs_lock(4000),
@@ -379,7 +379,7 @@ phys_multithreaded_simulation::phys_multithreaded_simulation(phys_world *world)
     m_job_queue.m_user_data = world;
 }
 
-// @address 0x653d30 ??1phys_multithreaded_simulation@@UAA@XZ
+// @address 0x669fb0 ??1phys_multithreaded_simulation@@UAA@XZ
 phys_multithreaded_simulation::~phys_multithreaded_simulation()
 {
 }
@@ -400,7 +400,7 @@ phys_step_result phys_multithreaded_simulation::step_delta_time(float body_delta
     return PHYS_STEP_RESULT_SUCCESS;
 }
 
-// @address 0x653ea8 ??$quick_sort_recursive@Vphys_typed_broadphase_pair@@P6A_NABV1@0@Z@phys_algorithm@@YAXPAVphys_typed_broadphase_pair@@HHP6A_NABV1@1@Z@Z
+// @address 0x66a128 ??$quick_sort_recursive@Vphys_typed_broadphase_pair@@P6A_NABV1@0@Z@phys_algorithm@@YAXPAVphys_typed_broadphase_pair@@HHP6A_NABV1@1@Z@Z
 
 // 0x653fe8
 phys_job_queue *phys_multithreaded_simulation::get_job_queue()
@@ -417,7 +417,7 @@ phys_thread_token phys_multithreaded_simulation::get_thread_token()
     m_step_lock.leave();
     return static_cast<phys_thread_token>(token);
 }
-// @address 0x653488 ?sort_pair_list@@YAXAAV?$phys_array@Vphys_typed_broadphase_pair@@@@@Z
+// @address 0x669708 ?sort_pair_list@@YAXAAV?$phys_array@Vphys_typed_broadphase_pair@@@@@Z
 void sort_pair_list(phys_array<phys_typed_broadphase_pair> &pairs)
 {
     phys_typed_broadphase_pair *pair = pairs.m_data;
@@ -435,7 +435,7 @@ void sort_pair_list(phys_array<phys_typed_broadphase_pair> &pairs)
     phys_algorithm::quick_sort(pairs.m_data, pairs.m_size, pair_less_than);
 }
 
-// @address 0x653550 ?step_begin_st@phys_multithreaded_simulation@@QAAXM@Z
+// @address 0x6697d0 ?step_begin_st@phys_multithreaded_simulation@@QAAXM@Z
 void phys_multithreaded_simulation::step_begin_st(float body_delta_time)
 {
     m_collect_collision_pairs = true;
@@ -478,7 +478,7 @@ void phys_multithreaded_simulation::step_begin_st(float body_delta_time)
 extern "C" {
 }
 
-// @address 0x653778 ?step_end_st@phys_multithreaded_simulation@@QAAXXZ
+// @address 0x6699f8 ?step_end_st@phys_multithreaded_simulation@@QAAXXZ
 void phys_multithreaded_simulation::step_end_st()
 {
     {

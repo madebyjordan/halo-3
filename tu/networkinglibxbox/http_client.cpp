@@ -1,14 +1,14 @@
 // networkinglibxbox/http_client.obj: from the records 0x3a9298 0x408968 0x4089f8 0x408a28 0x408b50 0x408bd8 0x408cd0 0x408f30 0x4091a8 0x409408 0x409410 0x4094c0
 // @flags /TP /O2
-// @address 0x3a9298 ?print@?$c_static_string@$0BA@@@QAAPBDPBDZZ
-// @address 0x409410 ?starts_with@?$c_static_string@$0BAAA@@@QBA_NPBD@Z
-// @address 0x4094c0 ?length@?$c_static_string@$0BAAA@@@QBAJXZ
-// @address 0x408968 ??0c_http_client@@QAA@XZ
-// @address 0x4089f8 ?is_connected@c_http_client@@QAA_NXZ
-// @address 0x408a28 ?start@c_http_client@@QAA_NPAVc_http_stream@@JGPBD_N@Z
-// @address 0x408b50 ?stop@c_http_client@@QAA_NXZ
-// @address 0x4091a8 ?parse_http_response@c_http_client@@AAA_NPBDJPA_NPAJ22@Z
-// @address 0x409408 ?transport_shutdown@c_http_client@@CAXPAX@Z
+// @address 0x3bf6a8 ?print@?$c_static_string@$0BA@@@QAAPBDPBDZZ
+// @address 0x41ff00 ?starts_with@?$c_static_string@$0BAAA@@@QBA_NPBD@Z
+// @address 0x41ffb0 ?length@?$c_static_string@$0BAAA@@@QBAJXZ
+// @address 0x41f458 ??0c_http_client@@QAA@XZ
+// @address 0x41f4e8 ?is_connected@c_http_client@@QAA_NXZ
+// @address 0x41f518 ?start@c_http_client@@QAA_NPAVc_http_stream@@JGPBD_N@Z
+// @address 0x41f640 ?stop@c_http_client@@QAA_NXZ
+// @address 0x41fc98 ?parse_http_response@c_http_client@@AAA_NPBDJPA_NPAJ22@Z
+// @address 0x41fef8 ?transport_shutdown@c_http_client@@CAXPAX@Z
 #define NOD3D
 #include <xtl.h>
 #include "cseries/cseries.h"
@@ -187,7 +187,7 @@ bool c_http_client::do_work(
     return result;
 }
 
-// @address 0x408cd0 ?send_data@c_http_client@@AAA_NXZ
+// @address 0x41f7c0 ?send_data@c_http_client@@AAA_NXZ
 bool c_http_client::send_data()
 {
     bool success = true;

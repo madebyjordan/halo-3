@@ -1,11 +1,11 @@
 // blamlibxbox/tag_resource_cache_address_cache.obj: from the records 0x880c0 0x2aeef0 0x2af1e8 0x2af2b8 0x2af2d0 0x2af388
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x880c0 ?populate_access_cache@c_tag_resource_address_cache@@QAAXPAVc_tag_resource_cache_file_access_cache@@_N@Z
-// @address 0x2af1e8 ?initialize_resource_address@c_tag_resource_address_cache@@QAAXJPAX@Z
-// @address 0x2af2b8 ?get_unaligned_size@?$c_wrapped_array_allocation_description@Us_cached_resource_state@@@@UBAKXZ
-// @address 0x2af2d0 ?assign_storage@?$c_wrapped_array_allocation_description@Us_cached_resource_state@@@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
-// @address 0x2af388 ?assign_storage@?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x980c0 ?populate_access_cache@c_tag_resource_address_cache@@QAAXPAVc_tag_resource_cache_file_access_cache@@_N@Z
+// @address 0x2c4ac0 ?initialize_resource_address@c_tag_resource_address_cache@@QAAXJPAX@Z
+// @address 0x2c4b90 ?get_unaligned_size@?$c_wrapped_array_allocation_description@Us_cached_resource_state@@@@UBAKXZ
+// @address 0x2c4ba8 ?assign_storage@?$c_wrapped_array_allocation_description@Us_cached_resource_state@@@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x2c4c60 ?assign_storage@?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
 #include "cseries/cseries.h"
 #include "cseries/crt_xdk.h"
 #include "cache/tag_resource_cache_internal_handle.h"
@@ -60,19 +60,19 @@ static __forceinline void tag_resource_cache_address_cache_fill_array(c_wrapped_
 }
 
 extern "C" {
-// @address 0x41644 k_tag_resource_address_cache_name
-// @rdata 0x82041644..0x82041660
+// @address 0x41c80 k_tag_resource_address_cache_name
+// @rdata 0x82041c80..0x82041c9c
 const char k_tag_resource_address_cache_name[28] = "tag resource address cache";
 // @rdata-end
 }
 
-// @address 0x2a62f0 ?get_unaligned_size@c_buffer_allocation_description@@UBAKXZ
-// @address 0x2a6320 ?assign_storage@c_buffer_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
-// @address 0x2a6360 ?get_unaligned_size@c_wrapped_flags_allocation_description@@UBAKXZ
-// @address 0x2a6378 ?assign_storage@c_wrapped_flags_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
-// @address 0x2af320 ?get_unaligned_size@?$c_wrapped_array_allocation_description@_J@@UBAKXZ
-// @address 0x2af330 ?assign_storage@?$c_wrapped_array_allocation_description@_J@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
-// @address 0x2af378 ?get_unaligned_size@?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@UBAKXZ
+// @address 0x2b7c20 ?get_unaligned_size@c_buffer_allocation_description@@UBAKXZ
+// @address 0x2b7c50 ?assign_storage@c_buffer_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x2b7c90 ?get_unaligned_size@c_wrapped_flags_allocation_description@@UBAKXZ
+// @address 0x2b7ca8 ?assign_storage@c_wrapped_flags_allocation_description@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x2c4bf8 ?get_unaligned_size@?$c_wrapped_array_allocation_description@_J@@UBAKXZ
+// @address 0x2c4c08 ?assign_storage@?$c_wrapped_array_allocation_description@_J@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x2c4c50 ?get_unaligned_size@?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@UBAKXZ
 
 void c_tag_resource_address_cache::initialize_resource_address(long handle, void *address)
 {
@@ -102,7 +102,7 @@ void c_tag_resource_address_cache::populate_access_cache(c_tag_resource_cache_fi
 
     for (s_cached_resource_state *state = m_states.begin(), *states_end = m_states.end(); state < states_end; state++)
     {
-        // match: 0x880c0: the _rotl(x, 0) handle test keeps the or of the published flags as or r27,r10,r27
+        // match: 0x980c0: the _rotl(x, 0) handle test keeps the or of the published flags as or r27,r10,r27
         bool resource_is_valid = (long)_rotl(state->handle, 0) != NONE;
         if (!resource_is_valid)
             continue;
@@ -134,7 +134,7 @@ void c_tag_resource_address_cache::populate_access_cache(c_tag_resource_cache_fi
 }
 
 
-// @address 0x2aeef0
+// @address 0x2c47c8
 void c_tag_resource_address_cache::initialize_for_new_map(
     unsigned long count, unsigned long maximum_count, unsigned long published_count, c_allocation_base *allocator)
 {

@@ -2,16 +2,16 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
 #include "phys/phys_base.h"
-// @address 0x61acb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
-// @address 0x61acb8 ?get_max_projection@phys_convex_shape@@UBAMABVphys_vec4@@@Z
-// @address 0x61ad28 ?get_shape_centre_impl@phys_convex_shape@@MBAXAAVphys_vec4@@@Z
-// @address 0x61ada8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x630eb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
+// @address 0x630eb8 ?get_max_projection@phys_convex_shape@@UBAMABVphys_vec4@@@Z
+// @address 0x630f28 ?get_shape_centre_impl@phys_convex_shape@@MBAXAAVphys_vec4@@@Z
+// @address 0x630fa8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
 #include <vectorintrinsics.h>
 #include "phys/phys_collide.h"
 #include "phys/phys_sphere.h"
 #include "phys/phys_statistics_collector.h"
 
-// @address 0x7246fc ?phys_convex_shape_default_radius@@3MA
+// @address 0x7446fc ?phys_convex_shape_default_radius@@3MA
 float phys_convex_shape_default_radius = 0.05f;
 
 float phys_convex_shape::get_max_projection(const phys_vec4 &direction) const

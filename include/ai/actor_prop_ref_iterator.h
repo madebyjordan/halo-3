@@ -16,13 +16,13 @@ struct actor_prop_ref_iterator
 typedef char actor_prop_ref_iterator_size[(sizeof(actor_prop_ref_iterator) == 8) ? 1 : -1];
 
 // March clump.obj 82f84540/82f84598: new sets next_index; next updates index only on success.
-// match: 0x5123b8, 0x513fc8: the data-array argument preserves the existing actor lookup boundary and base reuse.
+// match: 0x52c1f8, 0x52de08: the data-array argument preserves the existing actor lookup boundary and base reuse.
 static __forceinline actor_datum *actor_prop_ref_iterator_actor_get(s_data_array *data, long actor_index)
 {
     return datum_get<actor_datum>(data, actor_index);
 }
 
-// match: 0x513fc8: keep the data-array lookup boundary shared with the caller's prop reference reads.
+// match: 0x52de08: keep the data-array lookup boundary shared with the caller's prop reference reads.
 static __forceinline prop_ref_datum *actor_prop_ref_iterator_ref_get(s_data_array *data, long prop_ref_index)
 {
     return datum_get<prop_ref_datum>(data, prop_ref_index);

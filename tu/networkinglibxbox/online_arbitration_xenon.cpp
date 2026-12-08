@@ -10,13 +10,13 @@
 
 s_online_arbitration_globals g_online_arbitration_globals;
 
-// @address 0x407e60 ?get_context_string@c_arbitration_overlapped_task@@UBAPBDXZ
+// @address 0x41e950 ?get_context_string@c_arbitration_overlapped_task@@UBAPBDXZ
 const char *c_arbitration_overlapped_task::get_context_string() const
 {
     return "arbitration";
 }
 
-// @address 0x407e70 ?start@c_arbitration_overlapped_task@@UAAKPAX@Z
+// @address 0x41e960 ?start@c_arbitration_overlapped_task@@UAAKPAX@Z
 unsigned long c_arbitration_overlapped_task::start(void *overlapped)
 {
     unsigned long results_buffer_size = sizeof(m_results_buffer);
@@ -33,7 +33,7 @@ unsigned long c_arbitration_overlapped_task::start(void *overlapped)
     return result;
 }
 
-// @address 0x407ef0 online_arbitration_registration_get_result
+// @address 0x41e9e0 online_arbitration_registration_get_result
 unsigned char online_arbitration_registration_get_result(s_online_arbitration_result *result)
 {
     memset(result, 0, sizeof(*result));

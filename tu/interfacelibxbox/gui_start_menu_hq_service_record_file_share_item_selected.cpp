@@ -42,16 +42,16 @@
 #include "interface/file_share_category_dependencies.h"
 #include "cseries/xenon_platform_api.h"
 #include "interface/gui_screens/start_menu/panes/hq_service_record_file_share/gui_start_menu_hq_service_record_file_share_choose_item.h"
-// @address 0x187710 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
-// @address 0x1bfe40 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
-// @address 0x1ebb00 ?length@?$c_static_wchar_string@$0EAA@@@QBAJXZ
-// @address 0x74b540 g_current_language
-// @address 0x4b40b0 ?apply_initial_state@c_load_screenshots_file_share_previewer_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
-// @address 0x4b4120 ?get_current_item_count_internal@c_gui_file_share_selected_item_datasource@@MAAJXZ
-// @address 0x4b4128 ?get_column_names@c_gui_file_share_selected_item_datasource@@UAAXQAJPAJ@Z
-// @address 0x4b4148 ?initialize@c_gui_file_share_selected_item_datasource@@UAA_NJ@Z
-// @address 0x4b4270 ?get_string_id_value@c_gui_file_share_selected_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x4b48a0 ?handle_dialog_result@c_gui_start_menu_hq_service_record_file_share_item_selected@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x197538 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
+// @address 0x1cfcc8 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
+// @address 0x1fbfc8 ?length@?$c_static_wchar_string@$0EAA@@@QBAJXZ
+// @address 0x76b578 g_current_language
+// @address 0x4cbef8 ?apply_initial_state@c_load_screenshots_file_share_previewer_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x4cbf68 ?get_current_item_count_internal@c_gui_file_share_selected_item_datasource@@MAAJXZ
+// @address 0x4d0af8 ?get_column_names@c_gui_file_share_selected_item_datasource@@UAAXQAJPAJ@Z
+// @address 0x4cbf70 ?initialize@c_gui_file_share_selected_item_datasource@@UAA_NJ@Z
+// @address 0x4cc098 ?get_string_id_value@c_gui_file_share_selected_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x4cc6c8 ?handle_dialog_result@c_gui_start_menu_hq_service_record_file_share_item_selected@@UAA_NPBVc_dialog_result_message@@@Z
 
 enum e_file_share_selected_action
 {
@@ -169,27 +169,27 @@ bool c_gui_file_share_selected_item_datasource::get_string_id_value(
     return found;
 }
 
-// @address 0x39ed28 ?set_default_text@c_virtual_keyboard_task@@QAAXPB_W@Z
-// @address 0x39edb8 ?set_title_text@c_virtual_keyboard_task@@QAAXPB_W@Z
-// @address 0x39ee48 ?set_description_text@c_virtual_keyboard_task@@QAAXPB_W@Z
+// @address 0x3b4ba8 ?set_default_text@c_virtual_keyboard_task@@QAAXPB_W@Z
+// @address 0x3b4c38 ?set_title_text@c_virtual_keyboard_task@@QAAXPB_W@Z
+// @address 0x3b4cc8 ?set_description_text@c_virtual_keyboard_task@@QAAXPB_W@Z
 
 extern "C" {
-// @address 0x518f0 k_file_share_keyboard_task_name
-// @address 0x51978 k_file_share_recommendation_title_format
+// @address 0x520d0 k_file_share_keyboard_task_name
+// @address 0x52158 k_file_share_recommendation_title_format
 // The task-name field spans 136 bytes and the title format 8 wchars, both including trailing zero padding.
-// @rdata 0x820518f0..0x82051988
+// @rdata 0x820520d0..0x82052168
 const char k_file_share_keyboard_task_name[136] = "..\\interface\\gui_screens\\start_menu\\panes\\"
     "hq_service_record_file_share\\gui_start_menu_hq_service_record_file_share_item_selected.cpp";
 const wchar_t k_file_share_recommendation_title_format[8] = L"%s\r\n%s";
 // @rdata-end
-// @address 0x51a60 ??_7c_gui_file_share_selected_item_datasource@@6B@
+// @address 0x52240 ??_7c_gui_file_share_selected_item_datasource@@6B@
 
 }
-// @address 0x20e6a0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
-// @address 0x282ce8 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
+// @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
+// @address 0x294128 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
 
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x484f88 ?user_interface_free@@YAXPBX@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x49c238 ?user_interface_free@@YAXPBX@Z
 __forceinline c_gui_file_share_selected_item_datasource::c_gui_file_share_selected_item_datasource(s_file_share_slot file_share_slot, bool is_owner)
 {
     m_file_share_slot = file_share_slot;
@@ -197,7 +197,7 @@ __forceinline c_gui_file_share_selected_item_datasource::c_gui_file_share_select
     m_item_count = 0;
 }
 
-// @address 0x4b4320 ?initialize_datasource@c_gui_start_menu_hq_service_record_file_share_item_selected@@UAAXXZ
+// @address 0x4cc148 ?initialize_datasource@c_gui_start_menu_hq_service_record_file_share_item_selected@@UAAXXZ
 void c_gui_start_menu_hq_service_record_file_share_item_selected::initialize_datasource()
 {
     this->c_gui_screen_widget::initialize_datasource();
@@ -214,11 +214,11 @@ void c_gui_start_menu_hq_service_record_file_share_item_selected::initialize_dat
     }
 }
 
-// @address 0x4064b8 ?cancel_request@c_network_http_request_queue@@QAAXJ@Z
-// @address 0x20e7e8 ?overlapped_task_terminate@@YAXPAVc_overlapped_task@@@Z
-// @address 0x20e770 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
+// @address 0x41cf98 ?cancel_request@c_network_http_request_queue@@QAAXJ@Z
+// @address 0x21f028 ?overlapped_task_terminate@@YAXPAVc_overlapped_task@@@Z
+// @address 0x21efb0 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
 
-// @address 0x4b4420 ?dispose@c_gui_start_menu_hq_service_record_file_share_item_selected@@UAAXXZ
+// @address 0x4cc248 ?dispose@c_gui_start_menu_hq_service_record_file_share_item_selected@@UAAXXZ
 void c_gui_start_menu_hq_service_record_file_share_item_selected::dispose()
 {
     c_online_files_deleter *deleter = &m_deleter;
@@ -251,7 +251,7 @@ bool c_gui_start_menu_hq_service_record_file_share_item_selected::handle_dialog_
     switch (message->get_dialog_name()) {
     case _file_share_confirm_recommendation:
         if (message->get_dialog_result() == _gui_dialog_choice_first) {
-            // match: 0x4b48a0: volatile pins the m_size load first in the deleter field schedule
+            // match: 0x4cc6c8: volatile pins the m_size load first in the deleter field schedule
             long size = ((volatile c_gui_start_menu_hq_service_record_file_share_item_selected *)this)->m_size;
             unsigned __int64 file = this->m_player_xuid;
             unsigned __int64 owner = m_owner_xuid;
@@ -352,7 +352,7 @@ static __forceinline void copy_file_share_name(wchar_t *destination, const wchar
         ++source;
     }
 }
-// @address 0x4b4af8 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record_file_share_item_selected@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4cc920 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record_file_share_item_selected@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_start_menu_hq_service_record_file_share_item_selected::handle_list_item_chosen(
     const c_controller_input_message *message, long list, c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -418,7 +418,7 @@ bool c_gui_start_menu_hq_service_record_file_share_item_selected::handle_list_it
 
 // 0x4b5228: fills a 256-character text from a string id, substituting one argument for "%s" when the string has it (unnamed)
 
-// @address 0x4b5228 ?set_string_with_substitute@c_gui_start_menu_hq_service_record_file_share_item_selected@@AAA_NJW4e_saved_game_file_type@@PB_WPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x4cd050 ?set_string_with_substitute@c_gui_start_menu_hq_service_record_file_share_item_selected@@AAA_NJW4e_saved_game_file_type@@PB_WPAV?$c_static_wchar_string@$0BAA@@@@Z
 bool c_gui_start_menu_hq_service_record_file_share_item_selected::set_string_with_substitute(long string_id, e_saved_game_file_type unused,
     const wchar_t *argument, c_static_wchar_string<256> *text)
 {
@@ -436,7 +436,7 @@ bool c_gui_start_menu_hq_service_record_file_share_item_selected::set_string_wit
 }
 
 // 0x4b52e0: string id of the file-share category/language key, read through the screen's get_string
-// @address 0x4b52e0 file_share_item_selected_get_category_text
+// @address 0x4cd108 file_share_item_selected_get_category_text
 extern "C" bool file_share_item_selected_get_category_text(
     c_gui_screen_widget *source, long language, long category, wchar_t *text)
 {
@@ -529,9 +529,9 @@ extern "C" bool file_share_item_selected_get_category_text(
     return result;
 }
 
-// @address 0x39e5d8 ?online_guide_show_file_share_recommendation@@YAXW4e_controller_index@@_KJPBDPBUs_service_record_identity@@PBUs_compose_text@@@Z
+// @address 0x3b44f8 ?online_guide_show_file_share_recommendation@@YAXW4e_controller_index@@_KJPBDPBUs_service_record_identity@@PBUs_compose_text@@@Z
 
-// @address 0x4b4fd0 file_share_item_selected_show_recommendation
+// @address 0x4ccdf8 file_share_item_selected_show_recommendation
 extern "C" void file_share_item_selected_show_recommendation(c_gui_start_menu_hq_service_record_file_share_item_selected *screen)
 {
     c_gui_screen_widget *source =
@@ -607,14 +607,14 @@ extern "C" void file_share_item_selected_show_recommendation(c_gui_start_menu_hq
 }
 
 
-// @address 0x51a50 ??_7c_load_screenshots_file_share_previewer_screen_message@@6B@
-// @address 0x483240 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
-// @address 0x1e83e0 ?saved_game_file_type_to_game_content_type@@YA?AW4e_game_content_type@@W4e_saved_game_file_type@@@Z
-// @address 0x2841f8 ?try_and_get_personal_storage_item@c_content_catalogue@@QAAJPB_WW4e_content_item_status@@@Z
+// @address 0x52230 ??_7c_load_screenshots_file_share_previewer_screen_message@@6B@
+// @address 0x49a518 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
+// @address 0x1f88a8 ?saved_game_file_type_to_game_content_type@@YA?AW4e_game_content_type@@W4e_saved_game_file_type@@@Z
+// @address 0x295638 ?try_and_get_personal_storage_item@c_content_catalogue@@QAAJPB_WW4e_content_item_status@@@Z
 
-// @address 0x3bc240 ?update@c_online_files_deleter@@QAAXXZ
-// @address 0x8af98 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
-// @address 0x8a698 ?is_guest@c_controller_interface@@QBA_NXZ
+// @address 0x3d2738 ?update@c_online_files_deleter@@QAAXXZ
+// @address 0x9af20 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
+// @address 0x9a698 ?is_guest@c_controller_interface@@QBA_NXZ
 
 static __forceinline bool file_share_item_selected_online(e_controller_index controller)
 {
@@ -639,7 +639,7 @@ static __forceinline wchar_t *file_share_item_selected_ustrncpy(wchar_t *dest, c
     }
     return dest;
 }
-// @address 0x4b5700 file_share_selected_update_pending_action
+// @address 0x4cd528 file_share_selected_update_pending_action
 extern "C" void file_share_selected_update_pending_action(c_gui_start_menu_hq_service_record_file_share_item_selected * screen)
 {
     switch (screen->m_state)
@@ -715,7 +715,7 @@ extern "C" void file_share_selected_update_pending_action(c_gui_start_menu_hq_se
     }
 }
 
-// @address 0x4b4510
+// @address 0x4cc338
 void c_gui_start_menu_hq_service_record_file_share_item_selected::update(unsigned long milliseconds)
 {
     gui_screen_widget_update(this, milliseconds);

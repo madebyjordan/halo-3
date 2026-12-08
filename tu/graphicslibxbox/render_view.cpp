@@ -44,23 +44,23 @@
 #include "render/views/lightmap_shadows_view.h"
 #include "render/render_player_view_observer_flags_types.h"
 #include "math/real_math_trigonometry.h"
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x9bb88 ?scenario_leaf_index_from_point@@YAJPBTreal_point3d@@PAJ@Z
-// @address 0x9e788 ?scenario_cluster_reference_from_leaf_index@@YA?AUs_cluster_reference@@JJ@Z
-// @address 0x17c680 ?render_submit_visibility@c_occlusion_view@@UAAXXZ
-// @address 0x45ca80 ?render_setup@c_lights_view@@UAAXXZ
-// @address 0x164540 ?render@c_player_view@@UAAXXZ
-// @address 0x81da20 g_rasterizer_last_rectangles
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0xab960 ?scenario_leaf_index_from_point@@YAJPBTreal_point3d@@PAJ@Z
+// @address 0xae568 ?scenario_cluster_reference_from_leaf_index@@YA?AUs_cluster_reference@@JJ@Z
+// @address 0x18c6f8 ?render_submit_visibility@c_occlusion_view@@UAAXXZ
+// @address 0x473900 ?render_setup@c_lights_view@@UAAXXZ
+// @address 0x1745b0 ?render@c_player_view@@UAAXXZ
+// @address 0x83f590 g_rasterizer_last_rectangles
 
-// @address 0x73a1ac ?g_view_stack_top@c_view@@0JA
+// @address 0x75a1ac ?g_view_stack_top@c_view@@0JA
 long c_view::g_view_stack_top = -1;
 
-// @address 0x81dc04 g_view_stack
+// @address 0x83f770 g_view_stack
 extern "C" { c_view *g_view_stack[4]; }
 
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
 c_player_view *c_player_view::x_current_player_view;
 
 struct s_observer_result;
@@ -77,8 +77,8 @@ __forceinline c_world_view::c_world_view()
     starting_cluster = invalid_cluster_reference_get();
 }
 
-// @address 0x153e00 ?get_starting_cluster@c_world_view@@QAAXPAUs_cluster_reference@@@Z
-// match: 0x153e00: pointer __restrict qualifier prevents alias reload
+// @address 0x163e70 ?get_starting_cluster@c_world_view@@QAAXPAUs_cluster_reference@@@Z
+// match: 0x163e70: pointer __restrict qualifier prevents alias reload
 void c_world_view::get_starting_cluster(s_cluster_reference *__restrict starting_cluster)
 {
     long bsp_index;
@@ -117,15 +117,15 @@ void c_world_view::get_starting_cluster(s_cluster_reference *__restrict starting
     }
 }
 
-// @address 0x148950 ?render_camera_build_viewport_frustum_bounds@@YA_NPBUrender_camera@@PATreal_rectangle2d@@@Z
+// @address 0x1589c0 ?render_camera_build_viewport_frustum_bounds@@YA_NPBUrender_camera@@PATreal_rectangle2d@@@Z
 
-// @address 0x449278 ?render_setup@c_occlusion_view@@UAAXXZ
+// @address 0x460028 ?render_setup@c_occlusion_view@@UAAXXZ
 void c_occlusion_view::render_setup()
 {
     render_setup_internal();
 }
 
-// @address 0x4493e8 ?setup_camera@c_fullscreen_view@@QAAXPBUs_observer_result@@@Z
+// @address 0x460198 ?setup_camera@c_fullscreen_view@@QAAXPBUs_observer_result@@@Z
 void c_fullscreen_view::setup_camera(const s_observer_result *observer)
 {
     real_rectangle2d viewport_bounds;
@@ -138,7 +138,7 @@ void c_fullscreen_view::setup_camera(const s_observer_result *observer)
     memcpy(&this->render_projection_state, &this->rasterizer_projection, sizeof(render_projection));
 }
 
-// @address 0x449470 ?render_blank_frame@c_fullscreen_view@@SAXPBTreal_rgb_color@@@Z
+// @address 0x460288 ?render_blank_frame@c_fullscreen_view@@SAXPBTreal_rgb_color@@@Z
 void c_fullscreen_view::render_blank_frame(const real_rgb_color *color)
 {
     float clear_color[4];
@@ -153,9 +153,9 @@ void c_fullscreen_view::render_blank_frame(const real_rgb_color *color)
     c_rasterizer::clearf(15, (const real_vector4d *)clear_color, 1.0f, 1);
 }
 
-// @address 0x58e518 _blkmov
+// @address 0x5a46b8 _blkmov
 
-// @address 0x44dd68 ?set@c_camera_fx_values@@QAAXPBVc_camera_fx_settings@@@Z
+// @address 0x464b80 ?set@c_camera_fx_values@@QAAXPBVc_camera_fx_settings@@@Z
 
 void c_camera_fx_values::set(const c_camera_fx_settings *settings)
 {
@@ -176,11 +176,11 @@ void c_camera_fx_values::set(const c_camera_fx_settings *settings)
     this->parameter192 = settings->parameter192.value;
 }
 
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// @address 0xf25a0 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0x102468 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
 
 
-// @address 0x17e710 ?setup_camera@c_lightmap_shadows_view@@QAAXJJ@Z
+// @address 0x18e788 ?setup_camera@c_lightmap_shadows_view@@QAAXJJ@Z
 void c_lightmap_shadows_view::setup_camera(long width, long height)
 {
     short pixel_width = (short)width;
@@ -213,7 +213,7 @@ void c_lightmap_shadows_view::setup_camera(long width, long height)
     memcpy(&render_projection_state, &rasterizer_projection, sizeof(render_projection_state));
 }
 
-// match: 0x17e848: the shared cross_product3d swaps one fmadds pair in this function.
+// match: 0x18e8c0: the shared cross_product3d swaps one fmadds pair in this function.
 static __forceinline real_vector3d *render_view_cross_product3d(const real_vector3d *a, const real_vector3d *b, real_vector3d *result)
 {
     result->i = a->j * b->k - a->k * b->j;
@@ -222,7 +222,7 @@ static __forceinline real_vector3d *render_view_cross_product3d(const real_vecto
     return result;
 }
 
-// @address 0x17e848 ?render_camera_build_orthogonal_projection@@YAXPBUs_oriented_bounding_box@@PBTrectangle2d@@PAUrender_projection@@@Z
+// @address 0x18e8c0 ?render_camera_build_orthogonal_projection@@YAXPBUs_oriented_bounding_box@@PBTrectangle2d@@PAUrender_projection@@@Z
 void render_camera_build_orthogonal_projection(
     const s_oriented_bounding_box *bounds, const rectangle2d *window_bounds, render_projection *projection)
 {
@@ -263,7 +263,7 @@ void render_camera_build_orthogonal_projection(
     projection->projection_matrix[3][3] = 1.0f;
 }
 
-// @address 0x191318 ?render@c_ui_view@@UAAXXZ
+// @address 0x1a0ff8 ?render@c_ui_view@@UAAXXZ
 void c_ui_view::render()
 {
     rectangle2d window_bounds;
@@ -285,12 +285,12 @@ void c_ui_view::render()
     user_interface_render_windows(-1, -1, 4, &window_bounds, m_render_target, m_is_screenshot);
 }
 
-// @address 0x44ded8 render_view_reset_camera_fx
+// @address 0x464cf0 render_view_reset_camera_fx
 extern "C" void render_view_reset_camera_fx()
 {
     unsigned int users = 4;
     render_player_view_camera_settings *settings = (render_player_view_camera_settings *)restricted_region2_address();
-    // match: 0x44ded8: a separate value cursor keeps two induction registers.
+    // match: 0x464cf0: a separate value cursor keeps two induction registers.
     char *values = (char *)&settings->values;
     do
     {
@@ -322,14 +322,14 @@ struct render_player_view_camera_settings;
 
 typedef char render_view_player_size[(sizeof(void *) != 4 || ((sizeof(c_player_view) == 0x29e0))) ? 1 : -1];
 
-// @address 0x449280 ??0c_player_view@@QAA@XZ
+// @address 0x460030 ??0c_player_view@@QAA@XZ
 c_player_view::c_player_view()
 {
     XMemSet(&last_world_to_view, 0, sizeof(last_world_to_view));
     XMemSet(&last_projection_matrix, 0, sizeof(last_projection_matrix));
 }
 
-// @address 0x8c46b8 g_antialiasing_mode
+// @address 0x8e6714 g_antialiasing_mode
 static __forceinline void render_view_set_viewport_and_scissor(rectangle2d viewport, rectangle2d scissor)
 {
     c_rasterizer::set_viewport(viewport, 0.0f, 1.0f);
@@ -337,7 +337,7 @@ static __forceinline void render_view_set_viewport_and_scissor(rectangle2d viewp
     c_rasterizer::set_scissor_rect(&scissor);
     g_rasterizer_last_rectangles.scissor = scissor;
 }
-// @address 0x18f918 render_view_initialize_surface
+// @address 0x19f560 render_view_initialize_surface
 extern "C" void render_view_initialize_surface(c_ui_view *view, long, long surface)
 {
     render_camera *camera = &view->rasterizer_camera;
@@ -353,9 +353,9 @@ extern "C" void render_view_initialize_surface(c_ui_view *view, long, long surfa
 }
 
 extern "C" {
-// @address 0x7be754 k_render_default_horizontal_fov
+// @address 0x7df1b4 k_render_default_horizontal_fov
 float k_render_default_horizontal_fov = 70.0f * 0.01745329252f;
-// @address 0x73a244 g_render_far_plane
+// @address 0x75a244 g_render_far_plane
 }
 
 static __forceinline float render_view_tangent(float angle)
@@ -374,7 +374,7 @@ static __forceinline void render_view_get_z_planes(float *near_plane, float *far
     *far_plane = render_view_read_z_plane(&g_render_far_plane);
 }
 
-// @address 0x148798 render_view_initialize_camera
+// @address 0x158808 render_view_initialize_camera
 extern "C" void render_view_initialize_camera(render_camera *camera, const s_observer_result *observer)
 {
     if (observer)

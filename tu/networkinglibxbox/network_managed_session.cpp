@@ -57,40 +57,40 @@ enum e_network_session_class;
 struct s_transport_session_description;
 enum e_transport_platform;
 struct s_transport_secure_identifier;
-// @address 0x3fda08 ?managed_session_modify_slot_counts@@YAXJJJ_N0@Z
-// @address 0x3fe988 ?managed_session_cancel_new_host@@YAXJ@Z
-// @address 0x400860 ?managed_session_game_start_complete@@YAXJ_NK@Z
-// @address 0x4008c0 ?managed_session_game_end_complete@@YAXJ_NK@Z
-// @address 0x3fe040 managed_session_get_status
-// @address 0x3fe418 ?managed_session_get_id@@YA_NJPAUs_transport_secure_identifier@@@Z
-// @address 0x3fd4e8 ?managed_session_who_has_this_session_id@@YAJPBUs_transport_secure_identifier@@@Z
-// @address 0x3ff9e0 ?managed_session_build_removal_xuid_list@@YA_NJ@Z
-// @address 0x3ffb08 ?managed_session_build_add_xuid_list@@YA_NJ@Z
-// @address 0x3ffc38 add_to_player_list
-// @address 0x3ffd38 remove_from_player_list
-// @address 0x3fdfb0 managed_session_game_end
-// @address 0x3fdf00 managed_session_game_start
-// @address 0x3fe5b8 managed_session_is_valid_handle
-// @address 0x400260 ?managed_session_successful_delete_complete@@YAXJ@Z
-// @address 0x400468 managed_session_successful_host_migration_delete_complete
-// @address 0x400620 ?managed_session_successful_players_add_complete@@YAXJ@Z
-// @address 0x400748 ?managed_session_successful_players_remove_complete@@YAXJ@Z
-// @address 0x20e7e8 ?overlapped_task_terminate@@YAXPAVc_overlapped_task@@@Z
-// @address 0x3d3368 ?transport_qos_listener_initiate@@YA_NPBUs_transport_secure_identifier@@@Z
-// @address 0x80608 GetTickCount
-// @address 0x8a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
-// @address 0x609a08 XNetUnregisterKey
-// @address 0x3ff978 ?managed_session_delete_host_migration_internal@@YAXJPAUs_online_managed_session@@@Z
-// @address 0x3ffee0 ?get_first_signed_in_controller_index@@YA?AW4e_controller_index@@XZ
-// @address 0x3fd458 ?managed_session_can_create_session@@YA_NW4e_network_session_class@@@Z
-// @address 0x3fd5b8 managed_session_create_host
-// @address 0x3fd888 managed_session_delete
-// @address 0x3fd908 managed_session_reset_session
-// @address 0x3fdad0 managed_session_add_players
-// @address 0x3fe230 ?managed_session_get_security_information@@YA_NJ_NPAUs_transport_session_description@@PAW4e_transport_platform@@@Z
-// @address 0x3fe300 managed_session_retrieve_security_information
-// @address 0x3fe7a0 managed_session_use_new_host
-// @address 0x445108 ?filter_local_users@c_managed_session_overlapped_task@@IAAXJPB_KPB_N1@Z
+// @address 0x416738 ?managed_session_modify_slot_counts@@YAXJJJ_N0@Z
+// @address 0x4176b8 ?managed_session_cancel_new_host@@YAXJ@Z
+// @address 0x419590 ?managed_session_game_start_complete@@YAXJ_NK@Z
+// @address 0x4195f0 ?managed_session_game_end_complete@@YAXJ_NK@Z
+// @address 0x416d70 managed_session_get_status
+// @address 0x417148 ?managed_session_get_id@@YA_NJPAUs_transport_secure_identifier@@@Z
+// @address 0x416218 ?managed_session_who_has_this_session_id@@YAJPBUs_transport_secure_identifier@@@Z
+// @address 0x418710 ?managed_session_build_removal_xuid_list@@YA_NJ@Z
+// @address 0x418838 ?managed_session_build_add_xuid_list@@YA_NJ@Z
+// @address 0x418968 add_to_player_list
+// @address 0x418a68 remove_from_player_list
+// @address 0x416ce0 managed_session_game_end
+// @address 0x416c30 managed_session_game_start
+// @address 0x4172e8 managed_session_is_valid_handle
+// @address 0x418f90 ?managed_session_successful_delete_complete@@YAXJ@Z
+// @address 0x419198 managed_session_successful_host_migration_delete_complete
+// @address 0x419350 ?managed_session_successful_players_add_complete@@YAXJ@Z
+// @address 0x419478 ?managed_session_successful_players_remove_complete@@YAXJ@Z
+// @address 0x21f028 ?overlapped_task_terminate@@YAXPAVc_overlapped_task@@@Z
+// @address 0x3ec028 ?transport_qos_listener_initiate@@YA_NPBUs_transport_secure_identifier@@@Z
+// @address 0x90608 GetTickCount
+// @address 0x9a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
+// @address 0x61fbb8 XNetUnregisterKey
+// @address 0x4186a8 ?managed_session_delete_host_migration_internal@@YAXJPAUs_online_managed_session@@@Z
+// @address 0x418c10 ?get_first_signed_in_controller_index@@YA?AW4e_controller_index@@XZ
+// @address 0x416188 ?managed_session_can_create_session@@YA_NW4e_network_session_class@@@Z
+// @address 0x4162e8 managed_session_create_host
+// @address 0x4165b8 managed_session_delete
+// @address 0x416638 managed_session_reset_session
+// @address 0x416800 managed_session_add_players
+// @address 0x416f60 ?managed_session_get_security_information@@YA_NJ_NPAUs_transport_session_description@@PAW4e_transport_platform@@@Z
+// @address 0x417030 managed_session_retrieve_security_information
+// @address 0x4174d0 managed_session_use_new_host
+// @address 0x45bee8 ?filter_local_users@c_managed_session_overlapped_task@@IAAXJPB_KPB_N1@Z
 
 struct transport_address;
 enum e_transport_platform;
@@ -112,8 +112,8 @@ typedef char managed_session_actual_offset[(sizeof(void *) != 4 || ((offsetof(s_
 typedef char managed_session_globals_size[(sizeof(void *) != 4 || ((sizeof(s_online_session_manager_globals) == 0x31c8))) ? 1 : -1];
 s_online_session_manager_globals online_session_manager_globals;
 
-// match: 0x73a494: the 8-aligned value map comes first so no alignment gap follows the 24-byte id map
-// @address 0x73a4c8 k_online_context_value_map
+// match: 0x75a494: the 8-aligned value map comes first so no alignment gap follows the 24-byte id map
+// @address 0x75a4c8 k_online_context_value_map
 unsigned long k_online_context_value_map[] =
 {
     0x00000000,
@@ -178,7 +178,7 @@ unsigned long k_online_context_value_map[] =
     0x00000a00,
 };
 
-// @address 0x73a494 k_online_context_id_map
+// @address 0x75a494 k_online_context_id_map
 unsigned long k_online_context_id_map[] =
 {
     0x0000800b,
@@ -236,7 +236,7 @@ void c_managed_session_overlapped_task::complete()
 }
 
 
-// @address 0x7fc368 g_transport_security_globals
+// @address 0x81d3e8 g_transport_security_globals
 bool managed_session_can_create_session(enum e_network_session_class _sym_p0)
 {
     bool has_controller = get_first_signed_in_controller_index() != _controller_none;
@@ -300,7 +300,7 @@ extern "C" long managed_session_create_host(long session_class, s_managed_sessio
     return index;
 }
 
-// @address 0x3fd6f8 ?managed_session_create_client@@YAJW4e_network_session_class@@V?$c_flags@W4e_managed_session_creation_flags@@E$03@@W4e_transport_platform@@JJPBUs_transport_secure_identifier@@PBUs_transport_secure_address@@PBUs_transport_secure_key@@PBUs_online_context@@J@Z
+// @address 0x416428 ?managed_session_create_client@@YAJW4e_network_session_class@@V?$c_flags@W4e_managed_session_creation_flags@@E$03@@W4e_transport_platform@@JJPBUs_transport_secure_identifier@@PBUs_transport_secure_address@@PBUs_transport_secure_key@@PBUs_online_context@@J@Z
 long managed_session_create_client(e_network_session_class session_class,
     c_flags<e_managed_session_creation_flags, unsigned char, 4> creation_flags,
     e_transport_platform platform, long private_slot_count, long public_slot_count,
@@ -347,7 +347,7 @@ extern "C" void managed_session_delete(long managed_session_index)
     session->modification_time = 0;
 }
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 extern "C" void managed_session_reset_session(long index, bool reset_time)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -400,9 +400,9 @@ extern "C" void managed_session_add_players(long index, const unsigned __int64 *
 }
 
 class c_network_session_membership;
-// @address 0x6bd730 XSessionModify
-// @address 0x6bd898 XSessionJoinRemote
-// @address 0x6bd940 XSessionLeaveRemote
+// @address 0x6d39f0 XSessionModify
+// @address 0x6d3b58 XSessionJoinRemote
+// @address 0x6d3c00 XSessionLeaveRemote
 
 static __forceinline void player_flag_set(unsigned short &flags, long bit, bool value)
 {
@@ -416,7 +416,7 @@ static __forceinline void player_flag_set(unsigned short &flags, long bit, bool 
 extern "C" bool port_is_virtual_bot_xuid(unsigned __int64 xuid);
 #endif
 
-// @address 0x3fdbd8 ?managed_session_synchronize_to_player_list@@YA_NJPAVc_network_session_membership@@@Z
+// @address 0x416908 ?managed_session_synchronize_to_player_list@@YA_NJPAVc_network_session_membership@@@Z
 bool managed_session_synchronize_to_player_list(long index, c_network_session_membership *membership)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -686,7 +686,7 @@ static __forceinline bool network_managed_session_description_is_empty(const s_t
     s_network_managed_session_empty_description empty = {0};
     return memcmp(description, &empty, sizeof(*description)) == 0;
 }
-// @address 0x3fe638 ?managed_session_connect_client_to_new_host@@YAXJPBUs_transport_session_description@@W4e_transport_platform@@@Z
+// @address 0x417368 ?managed_session_connect_client_to_new_host@@YAXJPBUs_transport_session_description@@W4e_transport_platform@@@Z
 void managed_session_connect_client_to_new_host(long index, const s_transport_session_description *description,
     e_transport_platform platform)
 {
@@ -763,7 +763,7 @@ extern "C" void managed_session_use_new_host(long session_index)
     set_session_host(session->actual.flags.m_storage, session->host_migration_requires_new_key);
 }
 
-// @address 0x3fe8a0 ?managed_session_commit_new_host@@YAXJ@Z
+// @address 0x4175d0 ?managed_session_commit_new_host@@YAXJ@Z
 void managed_session_commit_new_host(long index)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -801,14 +801,14 @@ void managed_session_cancel_new_host(long index)
     session_flag_set(session->flags, 9, false);
 }
 
-// match: 0x609a08: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
+// match: 0x61fbb8: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
 
 
-// @address 0x3a0d50 ?transport_secure_key_create@@YA_NPAUs_transport_session_description@@W4e_transport_platform@@@Z
-// @address 0x6099f8 XNetRegisterKey
-// match: 0x6099f8: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
+// @address 0x3b6bd0 ?transport_secure_key_create@@YA_NPAUs_transport_session_description@@W4e_transport_platform@@@Z
+// @address 0x61fba8 XNetRegisterKey
+// match: 0x61fba8: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
 
-// @address 0x20e6a0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
+// @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
 static __forceinline bool network_managed_session_register_key(
     const s_transport_session_description *description, e_transport_platform platform)
 {
@@ -837,10 +837,10 @@ static __forceinline void network_managed_session_process_host_migration(c_manag
 struct s_data_array;
 extern "C" {
 
-// @address 0x609aa0 XNetQosListen
-// match: 0x609aa0: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
+// @address 0x61fc50 XNetQosListen
+// match: 0x61fc50: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
 
-// match: 0x5a0070: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
+// match: 0x5b6210: SDK header adoption is blocked by this unit's current types/API arguments: 'DWORD' : redefinition; different basic types.
 
 }
 struct s_managed_user_globals;
@@ -876,7 +876,7 @@ static __forceinline void network_managed_session_process_create(c_managed_sessi
     if (!overlapped_task_start_internal(task, "..\\networking\\online\\online_session_xenon.cpp", 320))
         task->complete();
 }
-// @address 0x3ff238 ?managed_session_delete_session_internal@@YAXJPAUs_online_managed_session@@@Z
+// @address 0x417f68 ?managed_session_delete_session_internal@@YAXJPAUs_online_managed_session@@@Z
 void managed_session_delete_session_internal(long index, s_online_managed_session *session)
 {
     if (!online_managed_session_test_bit(session->flags, 4)) {
@@ -909,7 +909,7 @@ void managed_session_delete_session_internal(long index, s_online_managed_sessio
 typedef c_flags<e_managed_session_creation_flags, unsigned char, 8> t_nms_flags;
 static __forceinline bool nms_is_master(t_nms_flags flags) { return flags.test(_managed_session_creation_master); }
 static __forceinline t_nms_flags nms_make_flags(unsigned char bits) { t_nms_flags flags; flags.m_storage = bits; return flags; }
-// @address 0x3ff3c0 ?managed_session_create_session_internal@@YAXJPAUs_online_managed_session@@@Z
+// @address 0x4180f0 ?managed_session_create_session_internal@@YAXJPAUs_online_managed_session@@@Z
 void managed_session_create_session_internal(long index, s_online_managed_session *session)
 {
     bool failed = false;
@@ -1002,7 +1002,7 @@ void managed_session_create_session_internal(long index, s_online_managed_sessio
     }
 }
 
-// @address 0x3ff7d8 ?managed_session_create_host_migration_internal@@YAXJPAUs_online_managed_session@@@Z
+// @address 0x418508 ?managed_session_create_host_migration_internal@@YAXJPAUs_online_managed_session@@@Z
 void managed_session_create_host_migration_internal(long index, s_online_managed_session *session)
 {
     if (session->host_migration_requires_new_key && session->previous_host) {
@@ -1156,8 +1156,8 @@ extern "C" void remove_from_player_list(s_online_session_player *players, long p
     }
 }
 
-// @address 0x46b80 ??_7c_managed_session_overlapped_task@@6B@
-// @address 0x3ffde8 ?managed_session_allocate@@YAJXZ
+// @address 0x473a8 ??_7c_managed_session_overlapped_task@@6B@
+// @address 0x418b18 ?managed_session_allocate@@YAJXZ
 long managed_session_allocate(void)
 {
   s_online_managed_session *entries = online_session_manager_globals.sessions;
@@ -1216,7 +1216,7 @@ e_controller_index get_first_signed_in_controller_index()
 static __forceinline void network_bandwidth_set_online_network_environment(bool online)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x3fffd0: the store at +24 and observer load at +12 keep the listener base in r31 across the estimate update.
+    // match: 0x418d00: the store at +24 and observer load at +12 keep the listener base in r31 across the estimate update.
     s_bandwidth_globals &bandwidth = transport_qos_shutdown_globals.bandwidth;
 #else
     s_bandwidth_globals &bandwidth = network_bandwidth_globals;
@@ -1235,7 +1235,7 @@ static __forceinline bool network_managed_session_qos_listener_initiate(const s_
     }
     return result;
 }
-// @address 0x3fffd0 ?managed_session_successful_creation_complete@@YAXJ@Z
+// @address 0x418d00 ?managed_session_successful_creation_complete@@YAXJ@Z
 void managed_session_successful_creation_complete(long index)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -1269,7 +1269,7 @@ void managed_session_successful_creation_complete(long index)
         network_managed_session_qos_listener_initiate(&session->actual.description.secure_identifier);
     }
 }
-// @address 0x400140 ?managed_session_creation_complete@@YAXJ_NK@Z
+// @address 0x418e70 ?managed_session_creation_complete@@YAXJ_NK@Z
 void managed_session_creation_complete(long index, bool success, unsigned long error)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -1309,7 +1309,7 @@ void managed_session_successful_delete_complete(long index)
     }
 }
 
-// @address 0x400340 ?managed_session_deletion_complete@@YAXJ_NK@Z
+// @address 0x419070 ?managed_session_deletion_complete@@YAXJ_NK@Z
 void managed_session_deletion_complete(long index, bool success, unsigned long error)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -1322,7 +1322,7 @@ void managed_session_deletion_complete(long index, bool success, unsigned long e
     managed_session_successful_delete_complete(index);
 }
 
-// @address 0x4003c0 ?managed_session_successful_host_migration_creation_complete@@YAXJ@Z
+// @address 0x4190f0 ?managed_session_successful_host_migration_creation_complete@@YAXJ@Z
 void managed_session_successful_host_migration_creation_complete(long managed_session_index)
 {
     s_online_managed_session *session = online_session_get(managed_session_index);
@@ -1344,7 +1344,7 @@ extern "C" void managed_session_successful_host_migration_delete_complete(long i
         memset(&session->previous_description, 0, sizeof(session->previous_description));
 }
 
-// @address 0x4004c0 managed_session_host_migration_creation_complete
+// @address 0x4191f0 managed_session_host_migration_creation_complete
 extern "C" void managed_session_host_migration_creation_complete(long index, bool success)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -1366,7 +1366,7 @@ static __forceinline void network_managed_session_successful_modify_complete(lon
     session->actual.public_slot_count = session->pending.public_slot_count;
     session->actual.private_slot_count = session->pending.private_slot_count;
 }
-// @address 0x4005b0 ?managed_session_modify_complete@@YAXJ_NK@Z
+// @address 0x4192e0 ?managed_session_modify_complete@@YAXJ_NK@Z
 void managed_session_modify_complete(long index, bool success, unsigned long error)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -1395,7 +1395,7 @@ void managed_session_successful_players_add_complete(long index)
     session->flags = flags;
 }
 
-// @address 0x4006a0 ?managed_session_players_add_complete@@YAXJ_NK@Z
+// @address 0x4193d0 ?managed_session_players_add_complete@@YAXJ_NK@Z
 void managed_session_players_add_complete(long index, bool success, unsigned long error)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -1422,7 +1422,7 @@ void managed_session_successful_players_remove_complete(long index)
     session->queued_player_count = 0;
 }
 
-// @address 0x4007a8 ?managed_session_players_remove_complete@@YAXJ_NK@Z
+// @address 0x4194d8 ?managed_session_players_remove_complete@@YAXJ_NK@Z
 void managed_session_players_remove_complete(long index, bool success, unsigned long error)
 {
     s_online_managed_session *session = online_session_get(index);
@@ -1475,7 +1475,7 @@ void managed_session_game_end_complete(long index, bool success, unsigned long e
 class c_network_observer;
 
 
-// @address 0x3cf700 ?disband_and_reestablish_as_host@c_network_session@@QAAX_N@Z
+// @address 0x3e5cd0 ?disband_and_reestablish_as_host@c_network_session@@QAAX_N@Z
 static __forceinline c_network_session *network_managed_session_find(long index)
 {
     c_network_session *result = 0;
@@ -1489,7 +1489,7 @@ static __forceinline c_network_session *network_managed_session_find(long index)
     }
     return result;
 }
-// @address 0x400920 ?managed_session_completely_reset_session_on_error@@YAXJ@Z
+// @address 0x419650 ?managed_session_completely_reset_session_on_error@@YAXJ@Z
 void managed_session_completely_reset_session_on_error(long index)
 {
     c_network_session *session = 0;
@@ -1500,7 +1500,7 @@ void managed_session_completely_reset_session_on_error(long index)
         managed_session_reset_session(index, false);
 }
 
-// @address 0x3fdb60 managed_session_remove_players
+// @address 0x416890 managed_session_remove_players
 
 extern "C" void managed_session_remove_players(long index, const unsigned __int64 *identifiers, long identifier_count)
 {
@@ -1512,7 +1512,7 @@ extern "C" void managed_session_remove_players(long index, const unsigned __int6
     session->modification_time = 0;
 }
 
-// @address 0x42d268 managed_session_get_context_string
+// @address 0x443fb8 managed_session_get_context_string
 extern "C" const char *managed_session_get_context_string(void)
 {
     return "map-variant";
@@ -1587,7 +1587,7 @@ static __forceinline bool managed_session_test_flags(const t_flags &flags, t_enu
     return result;
 }
 
-// @address 0x3feb68 ?managed_session_process_pending_operations@@YAXJ@Z
+// @address 0x417898 ?managed_session_process_pending_operations@@YAXJ@Z
 void managed_session_process_pending_operations(long index)
 {
     s_online_managed_session *session = online_session_get(index);

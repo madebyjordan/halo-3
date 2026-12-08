@@ -2,9 +2,9 @@
 // @compiler xdk5632
 // @flags /TP /O2
 #include "phys/phys_base_types.h"
-// @address 0x6b3f90 ?simplex_code_begin@phys_winged_edge@@SAXXZ
-// @address 0x6b3f98 ?simplex_code_end@phys_winged_edge@@SAXXZ
-// @address 0x6b4b80 ?reset_triangle_and_vertex_states@phys_winged_edge@@IAAXXZ
+// @address 0x6ca250 ?simplex_code_begin@phys_winged_edge@@SAXXZ
+// @address 0x6ca258 ?simplex_code_end@phys_winged_edge@@SAXXZ
+// @address 0x6cae40 ?reset_triangle_and_vertex_states@phys_winged_edge@@IAAXXZ
 #include <vectorintrinsics.h>
 #include <math.h>
 #include <ppcintrinsics.h>
@@ -78,7 +78,7 @@ inline void phys_winged_edge::reset_triangle_and_vertex_states()
     }
 }
 
-// @address 0x6b4b00 ?classify_and_update_tolerance@geometry_triangle@phys_winged_edge@@QBA?BW4triangle_state@12@ABVphys_vec4@@AAV?$phys_padded@M@@1@Z
+// @address 0x6cadc0 ?classify_and_update_tolerance@geometry_triangle@phys_winged_edge@@QBA?BW4triangle_state@12@ABVphys_vec4@@AAV?$phys_padded@M@@1@Z
 inline const phys_winged_edge::geometry_triangle::triangle_state phys_winged_edge::geometry_triangle::classify_and_update_tolerance(
     const phys_vec4 &point, phys_padded<float> &min_tolerance, phys_padded<float> &max_tolerance) const
         {
@@ -102,7 +102,7 @@ inline const phys_winged_edge::geometry_triangle::triangle_state phys_winged_edg
             return state;
         }
 
-// @address 0x6b3fa0 ?compute_triangle_data@geometry_triangle@phys_winged_edge@@QAAXXZ
+// @address 0x6ca260 ?compute_triangle_data@geometry_triangle@phys_winged_edge@@QAAXXZ
 void phys_winged_edge::geometry_triangle::compute_triangle_data()
 {
     const phys_vec4 &v0 = m_hull_edges[0].m_edge_vertex->m_edge_vertex;
@@ -117,7 +117,7 @@ void phys_winged_edge::geometry_triangle::compute_triangle_data()
     m_plane_distance = m_hull_plane.dot3(m_hull_edges[0].m_edge_vertex->m_edge_vertex);
 }
 
-// @address 0x6b4030 ?find_visible_triangles@phys_winged_edge@@IAA?AW4winged_edge_status@1@PAUgeometry_triangle@1@ABVphys_vec4@@AAHAAPAUhull_edge@1@@Z
+// @address 0x6ca2f0 ?find_visible_triangles@phys_winged_edge@@IAA?AW4winged_edge_status@1@PAUgeometry_triangle@1@ABVphys_vec4@@AAHAAPAUhull_edge@1@@Z
 phys_winged_edge::winged_edge_status phys_winged_edge::find_visible_triangles(geometry_triangle *triangle, const phys_vec4 &point,
     int &hull_edge_count, hull_edge *&last_edge)
 {
@@ -157,7 +157,7 @@ phys_winged_edge::winged_edge_status phys_winged_edge::find_visible_triangles(ge
     return status;
 }
 
-// @address 0x6b41a0 ?allocate_triangles@phys_winged_edge@@IAAXAAV?$phys_array@PAUgeometry_triangle@phys_winged_edge@@@@H@Z
+// @address 0x6ca460 ?allocate_triangles@phys_winged_edge@@IAAXAAV?$phys_array@PAUgeometry_triangle@phys_winged_edge@@@@H@Z
 void phys_winged_edge::allocate_triangles(phys_array<geometry_triangle *> &new_triangles, int hull_triangle_count)
 {
     int i = m_free_triangle_count - 1;
@@ -176,7 +176,7 @@ void phys_winged_edge::allocate_triangles(phys_array<geometry_triangle *> &new_t
 }
 
 
-// @address 0x6b4260 ?add_tetrahedron@phys_winged_edge@@IAAXXZ
+// @address 0x6ca520 ?add_tetrahedron@phys_winged_edge@@IAAXXZ
 void phys_winged_edge::add_tetrahedron()
 {
     m_triangle_count = 4;
@@ -218,7 +218,7 @@ void phys_winged_edge::add_tetrahedron()
     }
 }
 
-// @address 0x6b4490 ?find_triangle_nearest_origin@phys_winged_edge@@QAAPAUgeometry_triangle@1@PAU21@@Z
+// @address 0x6ca750 ?find_triangle_nearest_origin@phys_winged_edge@@QAAPAUgeometry_triangle@1@PAU21@@Z
 phys_winged_edge::geometry_triangle *phys_winged_edge::find_triangle_nearest_origin(geometry_triangle *start_triangle)
 {
     reset_triangle_and_vertex_states();
@@ -258,7 +258,7 @@ phys_winged_edge::geometry_triangle *phys_winged_edge::find_triangle_nearest_ori
     }
     return triangle;
 }
-// @address 0x6b4828 ?find_visible_boundary_edges@phys_winged_edge@@QAA?AW4winged_edge_status@1@PAUgeometry_triangle@1@ABVphys_vec4@@AAHAAPAUhull_edge@1@@Z
+// @address 0x6caae8 ?find_visible_boundary_edges@phys_winged_edge@@QAA?AW4winged_edge_status@1@PAUgeometry_triangle@1@ABVphys_vec4@@AAHAAPAUhull_edge@1@@Z
 phys_winged_edge::winged_edge_status phys_winged_edge::find_visible_boundary_edges(geometry_triangle *triangle, const phys_vec4 &point,
     int &hull_edge_count, hull_edge *&last_edge)
 {
@@ -273,7 +273,7 @@ phys_winged_edge::winged_edge_status phys_winged_edge::find_visible_boundary_edg
     return WINGED_EDGE_FAILED;
 }
 
-// @address 0x6b45e0 ?find_two_closest_multi_tris@phys_winged_edge@@SAXAAV1@0AAVphys_vec4@@AAPAUgeometry_triangle@1@2@Z
+// @address 0x6ca8a0 ?find_two_closest_multi_tris@phys_winged_edge@@SAXAAV1@0AAVphys_vec4@@AAPAUgeometry_triangle@1@2@Z
 void phys_winged_edge::find_two_closest_multi_tris(
     phys_winged_edge &edges_a, phys_winged_edge &edges_b, phys_vec4 &simplex_separating_normal, geometry_triangle *&best_tri_a, geometry_triangle *&best_tri_b)
 {
@@ -409,7 +409,7 @@ __forceinline phys_winged_edge::winged_edge_status phys_winged_edge::begin_polyt
     return WINGED_EDGE_OK;
 }
 
-// @address 0x6b48b8 ?patch_boundary_to_view@phys_winged_edge@@QAA?AW4winged_edge_status@1@HPAUhull_edge@1@PAUVertex@1@@Z
+// @address 0x6cab78 ?patch_boundary_to_view@phys_winged_edge@@QAA?AW4winged_edge_status@1@HPAUhull_edge@1@PAUVertex@1@@Z
 phys_winged_edge::winged_edge_status phys_winged_edge::patch_boundary_to_view(int hull_edge_count, hull_edge *edge, Vertex *vertex)
 {
     phys_inline_array<geometry_triangle *, PHYS_WINGED_EDGE_TRIANGLE_LIMIT> new_triangles;

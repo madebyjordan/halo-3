@@ -103,7 +103,7 @@ static __forceinline c_game_variant *game_engine_spawn_influencer_multiplayer_ge
     return 0;
 }
 
-// @address 0x20a038 game_engine_spawn_influencers_add_ally_bias
+// @address 0x21a788 game_engine_spawn_influencers_add_ally_bias
 extern "C" float game_engine_spawn_influencers_add_ally_bias(long a, long b)
 {
     float result = 1.0f;
@@ -173,7 +173,7 @@ static __forceinline bool game_engine_spawn_influencer_game_options_valid()
     return game_globals && (game_globals->initializing || game_globals->map_active);
 }
 
-// @address 0x27bb78 ?game_engine_spawn_influencers_build_collection_for_player@@YAXJPAUs_dynamic_spawn_influencer_collection@@@Z
+// @address 0x28cfa0 ?game_engine_spawn_influencers_build_collection_for_player@@YAXJPAUs_dynamic_spawn_influencer_collection@@@Z
 void game_engine_spawn_influencers_build_collection_for_player(long player_index, s_dynamic_spawn_influencer_collection *collection)
 {
     player_datum *player = (player_datum *)(tls_player_data()->data + (player_index & 0xffff) * sizeof(player_datum));
@@ -207,8 +207,8 @@ static __forceinline void game_engine_spawn_influencer_distance_weight(const s_d
         *weight = 1.0f;
 }
 
-// @address 0x27bd90 game_engine_spawn_influencer_test_point
-// match: 0x27bd90: pointer __restrict qualifier prevents alias reload
+// @address 0x28d1b8 game_engine_spawn_influencer_test_point
+// match: 0x28d1b8: pointer __restrict qualifier prevents alias reload
 extern "C" bool game_engine_spawn_influencer_test_point(const real_point3d *point, const s_dynamic_spawn_influencer *influencer, float *__restrict weight)
 {
     bool result;
@@ -258,7 +258,7 @@ extern "C" bool game_engine_spawn_influencer_test_point(const real_point3d *poin
             *weight = 1.0f;
         break;
     default:
-        // match: 0x27bd90: unreachable hint omits dead branch check
+        // match: 0x28d1b8: unreachable hint omits dead branch check
         __assume(0);
     }
     *weight = (*weight > 0.0f ? *weight : 0.0f) < 1.0f ? (*weight > 0.0f ? *weight : 0.0f) : 1.0f;
@@ -267,7 +267,7 @@ extern "C" bool game_engine_spawn_influencer_test_point(const real_point3d *poin
 
 const float k_real_max = 3.4028234663852886e+38f;
 const float k_real_min = -3.4028234663852886e+38f;
-// @address 0x27bfa8 game_engine_spawn_influencer_compute_score
+// @address 0x28d3d0 game_engine_spawn_influencer_compute_score
 extern "C" float game_engine_spawn_influencer_compute_score(const real_point3d *point, bool enabled, bool unbounded, float initial,
     float adjustment, const s_dynamic_spawn_influencer_collection *collection)
 {
@@ -391,7 +391,7 @@ static __forceinline const s_player_spawn_influence *game_engine_spawn_influence
 
 struct s_netgame_goal_spawn_influence;
 
-// @address 0x27c0e0 ?game_engine_spawn_influencer_build@@YA_NW4e_dynamic_spawn_influencer_type@@JPAUs_dynamic_spawn_influencer@@PAM@Z
+// @address 0x28d508 ?game_engine_spawn_influencer_build@@YA_NW4e_dynamic_spawn_influencer_type@@JPAUs_dynamic_spawn_influencer@@PAM@Z
 bool game_engine_spawn_influencer_build(e_dynamic_spawn_influencer_type type, long object_index, s_dynamic_spawn_influencer *influencer, float *duration)
 {
     bool result = false;
@@ -521,7 +521,7 @@ bool game_engine_spawn_influencer_build(e_dynamic_spawn_influencer_type type, lo
             break;
         }
     default:
-        // match: 0x27c0e0: unreachable hint omits dead branch check
+        // match: 0x28d508: unreachable hint omits dead branch check
         __assume(0);
     }
     return result;
@@ -560,7 +560,7 @@ static __forceinline bool game_engine_spawn_influencer_flag_is_home(e_game_team 
 
 // 0x27c840: game_engine_build_player_spawn_influencer and game_engine_build_netgame_goal_spawn_influencer
 // have identical bodies; the linker folded them (ICF), so they share one address here
-// @address 0x27c840 ?game_engine_build_player_spawn_influencer@@YA_NPBUs_player_spawn_influence@@PBUreal_matrix4x3@@PAUs_dynamic_spawn_influencer@@@Z
+// @address 0x28dc68 ?game_engine_build_player_spawn_influencer@@YA_NPBUs_player_spawn_influence@@PBUreal_matrix4x3@@PAUs_dynamic_spawn_influencer@@@Z
 bool game_engine_build_player_spawn_influencer(
     struct s_player_spawn_influence const *influence, struct real_matrix4x3 const *matrix, struct s_dynamic_spawn_influencer *out)
 {
@@ -586,7 +586,7 @@ bool game_engine_build_player_spawn_influencer(
     return result;
 }
 
-// @address 0x27c840 ?game_engine_build_netgame_goal_spawn_influencer@@YA_NPBUs_netgame_goal_spawn_influence@@PBUreal_matrix4x3@@PAUs_dynamic_spawn_influencer@@@Z
+// @address 0x28dc68 ?game_engine_build_netgame_goal_spawn_influencer@@YA_NPBUs_netgame_goal_spawn_influence@@PBUreal_matrix4x3@@PAUs_dynamic_spawn_influencer@@@Z
 // PC build only: on Xbox the image holds one body for both names, the player twin above.
 #if !defined(_XBOX) || defined(__clang__)
 bool game_engine_build_netgame_goal_spawn_influencer(
@@ -697,7 +697,7 @@ static __forceinline void game_engine_spawn_influencer_offset_position(real_matr
     matrix->position.z = distance * direction->k + matrix->position.z;
 }
 
-// @address 0x27cc68 ?game_engine_build_projectile_spawn_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
+// @address 0x28e090 ?game_engine_build_projectile_spawn_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
 bool game_engine_build_projectile_spawn_influencer(long object_index, s_dynamic_spawn_influencer *influencer)
 {
     real_vector3d velocity;
@@ -729,7 +729,7 @@ bool game_engine_build_projectile_spawn_influencer(long object_index, s_dynamic_
     }
     return result;
 }
-// @address 0x27cd78 ?game_engine_build_equipment_spawn_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
+// @address 0x28e1a0 ?game_engine_build_equipment_spawn_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
 bool game_engine_build_equipment_spawn_influencer(long index, struct s_dynamic_spawn_influencer * out)
 {
     const s_equipment_spawn_influence *inf = game_engine_equipment_spawn_influence_try_and_get(index);
@@ -820,7 +820,7 @@ static __forceinline bool game_engine_spawn_influencer_build_player_influencer(
     return result;
 }
 
-// @address 0x27cea8 ?game_engine_spawn_influencers_add_enemy_forbid_influence@@YAXJPBUplayer_datum@@PAUs_dynamic_spawn_influencer_collection@@@Z
+// @address 0x28e2d0 ?game_engine_spawn_influencers_add_enemy_forbid_influence@@YAXJPBUplayer_datum@@PAUs_dynamic_spawn_influencer_collection@@@Z
 void game_engine_spawn_influencers_add_enemy_forbid_influence(long player_index, const player_datum *player, s_dynamic_spawn_influencer_collection *collection)
 {
     c_player_in_game_iterator iterator;
@@ -845,7 +845,7 @@ void game_engine_spawn_influencers_add_enemy_forbid_influence(long player_index,
     }
 }
 
-// @address 0x27cf90 ?game_engine_spawn_influencers_add_enemy_bias_influence@@YAXJPBUplayer_datum@@PAUs_dynamic_spawn_influencer_collection@@@Z
+// @address 0x28e3b8 ?game_engine_spawn_influencers_add_enemy_bias_influence@@YAXJPBUplayer_datum@@PAUs_dynamic_spawn_influencer_collection@@@Z
 void game_engine_spawn_influencers_add_enemy_bias_influence(long player_index, const player_datum *player, s_dynamic_spawn_influencer_collection *collection)
 {
     c_player_in_game_iterator iterator;
@@ -872,7 +872,7 @@ void game_engine_spawn_influencers_add_enemy_bias_influence(long player_index, c
     }
 }
 
-// @address 0x27d110 game_engine_spawn_influencers_add_teammate_influence
+// @address 0x28e538 game_engine_spawn_influencers_add_teammate_influence
 extern "C" void game_engine_spawn_influencers_add_teammate_influence(
     long player_index, const player_datum *player, s_dynamic_spawn_influencer_collection *collection)
 {
@@ -904,7 +904,7 @@ extern "C" void game_engine_spawn_influencers_add_teammate_influence(
     }
 }
 
-// @address 0x27d218 ?game_engine_spawn_influencers_add_dead_teammate_influence@@YAXJPBUplayer_datum@@PAUs_dynamic_spawn_influencer_collection@@@Z
+// @address 0x28e640 ?game_engine_spawn_influencers_add_dead_teammate_influence@@YAXJPBUplayer_datum@@PAUs_dynamic_spawn_influencer_collection@@@Z
 void game_engine_spawn_influencers_add_dead_teammate_influence(long player_index, const player_datum *player, s_dynamic_spawn_influencer_collection *collection)
 {
     s_dynamic_spawn_influencer influencer;
@@ -981,7 +981,7 @@ static __forceinline bool game_engine_spawn_influencer_seat_flag_test(unsigned l
     return ((flags >> bit) & 1) != 0;
 }
 
-// @address 0x27d608 game_engine_spawn_influencers_add_enemy_weapon_influence
+// @address 0x28ea30 game_engine_spawn_influencers_add_enemy_weapon_influence
 extern "C" void game_engine_spawn_influencers_add_enemy_weapon_influence(
     long player_index, const player_datum *player, s_dynamic_spawn_influencer_collection *collection)
 {
@@ -1048,7 +1048,7 @@ extern "C" void game_engine_spawn_influencers_add_enemy_weapon_influence(
     }
 }
 
-// @address 0x27d8a8 game_engine_spawn_influencers_add_vehicle_influence
+// @address 0x28ecd0 game_engine_spawn_influencers_add_vehicle_influence
 extern "C" void game_engine_spawn_influencers_add_vehicle_influence(const player_datum *player, s_dynamic_spawn_influencer_collection *collection)
 {
     long count = 0;
@@ -1073,7 +1073,7 @@ extern "C" void game_engine_spawn_influencers_add_vehicle_influence(const player
     (void)(collection->count == 222 || count == 16);
 }
 
-// @address 0x27d9e8 game_engine_spawn_influence_add_projectile_influence
+// @address 0x28ee10 game_engine_spawn_influence_add_projectile_influence
 extern "C" void game_engine_spawn_influence_add_projectile_influence(const player_datum *player, s_dynamic_spawn_influencer_collection *collection)
 {
     long count = 0;
@@ -1125,7 +1125,7 @@ void game_engine_spawn_influence_add_equipment_influence(const player_datum *pla
     (void)(collection->count == sizeof(collection->influencers) / sizeof(collection->influencers[0]) || equipment_count == 16);
 }
 
-// @address 0x27dc58 ?game_engine_spawn_influence_add_netgame_goal_object_influence@@YAXJPAUs_dynamic_spawn_influencer_collection@@@Z
+// @address 0x28f080 ?game_engine_spawn_influence_add_netgame_goal_object_influence@@YAXJPAUs_dynamic_spawn_influencer_collection@@@Z
 void game_engine_spawn_influence_add_netgame_goal_object_influence(long player_index, s_dynamic_spawn_influencer_collection *collection)
 {
     s_netgame_goal_influencer goal_influencers[16];
@@ -1239,7 +1239,7 @@ static __forceinline bool game_engine_spawn_influencer_user_build_respawn_zone(l
     return result;
 }
 
-// @address 0x27d458 ?game_engine_spawn_influencers_add_user_placed_influence@@YAXJPAUs_dynamic_spawn_influencer_collection@@@Z
+// @address 0x28e880 ?game_engine_spawn_influencers_add_user_placed_influence@@YAXJPAUs_dynamic_spawn_influencer_collection@@@Z
 void game_engine_spawn_influencers_add_user_placed_influence(long player_index, s_dynamic_spawn_influencer_collection *influencers)
 {
     long count = 0;
@@ -1270,7 +1270,7 @@ void game_engine_spawn_influencers_add_user_placed_influence(long player_index, 
     (void)(influencers->count == 222 || count == 16);
 }
 
-// @address 0x27dec0 ?game_engine_vehicle_spawn_influence_try_and_get@@YAPBUs_vehicle_spawn_influence@@JPATreal_vector3d@@PAM@Z
+// @address 0x28f2e8 ?game_engine_vehicle_spawn_influence_try_and_get@@YAPBUs_vehicle_spawn_influence@@JPATreal_vector3d@@PAM@Z
 const s_vehicle_spawn_influence *game_engine_vehicle_spawn_influence_try_and_get(long object_index, real_vector3d *velocity, float *radius)
 {
     const unit_datum *object = (unit_datum *)object_header_get(object_index)->datum;
@@ -1327,7 +1327,7 @@ const s_vehicle_spawn_influence *game_engine_vehicle_spawn_influence_try_and_get
     return result;
 }
 
-// @address 0x27e018 ?game_engine_projectile_spawn_influence_try_and_get@@YAPBUs_projectile_spawn_influence@@JPATreal_vector3d@@@Z
+// @address 0x28f440 ?game_engine_projectile_spawn_influence_try_and_get@@YAPBUs_projectile_spawn_influence@@JPATreal_vector3d@@@Z
 const s_projectile_spawn_influence *game_engine_projectile_spawn_influence_try_and_get(long object_index, real_vector3d *velocity)
 {
     scenario *map = global_scenario;
@@ -1401,7 +1401,7 @@ const s_equipment_spawn_influence *game_engine_equipment_spawn_influence_try_and
     return result;
 }
 
-// @address 0x27e248 game_engine_spawn_influencer_is_enemy
+// @address 0x28f670 game_engine_spawn_influencer_is_enemy
 extern "C" bool game_engine_spawn_influencer_is_enemy(long player_index, long other_player_index)
 {
     if (player_index != other_player_index)
@@ -1430,7 +1430,7 @@ static __forceinline long game_engine_spawn_influencer_unit_get_weapon(const uni
     return weapon_index;
 }
 
-// @address 0x27c958 ?game_engine_build_weapon_spawn_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
+// @address 0x28dd80 ?game_engine_build_weapon_spawn_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
 bool game_engine_build_weapon_spawn_influencer(long weapon_index, s_dynamic_spawn_influencer *influencer)
 {
     const s_weapon_spawn_influence *influence = game_engine_weapon_spawn_influence_try_and_get(weapon_index);
@@ -1508,7 +1508,7 @@ static __forceinline real_point3d *game_engine_vehicle_point_from_line(
     return result;
 }
 
-// @address 0x27caf8 ?game_engine_build_vehicle_spawn_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
+// @address 0x28df20 ?game_engine_build_vehicle_spawn_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
 bool game_engine_build_vehicle_spawn_influencer(long object_index, s_dynamic_spawn_influencer *influencer)
 {
     bool result = false;
@@ -1542,7 +1542,7 @@ bool game_engine_build_vehicle_spawn_influencer(long object_index, s_dynamic_spa
     }
     return result;
 }
-// @address 0x27c5c8 ?game_engine_build_respawn_zone_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
+// @address 0x28d9f0 ?game_engine_build_respawn_zone_influencer@@YA_NJPAUs_dynamic_spawn_influencer@@@Z
 bool game_engine_build_respawn_zone_influencer(long object_index, s_dynamic_spawn_influencer *influencer)
 {
     bool result = false;

@@ -1,8 +1,8 @@
 // blamlibxbox/havok_mopp_code_definitions.obj: from the records 0xf6988 0x259d98 0x259e00
 // @flags /TP /O2 /Oc
 #include "cseries/crt_xdk.h"
-// @address 0x259e00 ??1phys_bvh_bytecode@@UAA@XZ
-// @address 0x259d98 ??_Gphys_bvh_bytecode@@UAAPAXI@Z
+// @address 0x26b2b8 ??1phys_bvh_bytecode@@UAA@XZ
+// @address 0x26b250 ??_Gphys_bvh_bytecode@@UAAPAXI@Z
 #include "tag_files/tag_groups.h"
 #include "phys/phys_collide.h"
 #include "physics/havok_mopp_code_definitions.h"
@@ -14,7 +14,7 @@ phys_bvh_bytecode::~phys_bvh_bytecode()
 {
 }
 
-// @address 0xf6988 ?havok_mopp_code_definitions_fixup@@YAXPAUs_tag_block@@@Z
+// @address 0x106850 ?havok_mopp_code_definitions_fixup@@YAXPAUs_tag_block@@@Z
 void havok_mopp_code_definitions_fixup(s_tag_block *mopp_codes)
 {
 #ifdef HALO3_64BIT

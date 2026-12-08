@@ -1,6 +1,6 @@
 // ailibxbox/ai_sector_structures.obj: from the records 0xb36b8 0x56a038
 // @flags /TP /O2
-// @address 0xb36b8 ?valid@c_sector_ref@@QBA_NXZ
+// @address 0xc34a0 ?valid@c_sector_ref@@QBA_NXZ
 
 #include "structures/structure_bsp_tag.h"
 #include "ai/pathfinding_data.h"

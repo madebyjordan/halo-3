@@ -99,7 +99,7 @@ static __forceinline void ai_direction_object_get_position(long object_index, bo
     }
 }
 
-// @address 0x1963b0 ?get@c_ai_direction@@QAA_NJW4e_ai_direction_mode@@PBTreal_point3d@@PATreal_vector3d@@PA_NPAT3@@Z
+// @address 0x1a6320 ?get@c_ai_direction@@QAA_NJW4e_ai_direction_mode@@PBTreal_point3d@@PATreal_vector3d@@PA_NPAT3@@Z
 bool c_ai_direction::get(long actor_index, e_ai_direction_mode mode, const real_point3d *point, real_vector3d *direction, bool *unknown, real_point3d *result)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -321,7 +321,7 @@ bool c_ai_direction::get(long actor_index, e_ai_direction_mode mode, const real_
     return success;
 }
 
-// @address 0x54ebd8 ?get_entry_point@c_ai_action@@QAA_NJPBVc_ai_point3d@@PBVc_sector_ref@@PAV2@PATreal_vector3d@@PAV3@@Z
+// @address 0x568a38 ?get_entry_point@c_ai_action@@QAA_NJPBVc_ai_point3d@@PBVc_sector_ref@@PAV2@PATreal_vector3d@@PAV3@@Z
 bool c_ai_action::get_entry_point(long actor_index, const c_ai_point3d *point, const c_sector_ref *sector, c_ai_point3d *out_point,
     real_vector3d *out_vector, c_sector_ref *out_sector)
 {
@@ -388,7 +388,7 @@ bool c_ai_action::get_entry_point(long actor_index, const c_ai_point3d *point, c
         result = true;
         break;
     default:
-        // match: 0x54ebd8: unreachable hint omits dead branch check
+        // match: 0x568a38: unreachable hint omits dead branch check
         __assume(0);
     }
     if (result)
@@ -403,7 +403,7 @@ bool c_ai_action::get_entry_point(long actor_index, const c_ai_point3d *point, c
     return result;
 }
 
-// @address 0x54f7d0 ?actor_stow_weapon@@YAXJ_N0@Z
+// @address 0x569630 ?actor_stow_weapon@@YAXJ_N0@Z
 void actor_stow_weapon(long actor_index, bool stow, bool force)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -448,7 +448,7 @@ bool actor_exit_posture(long actor_index)
     return result;
 }
 
-// @address 0x54f958 actor_can_fire_while_moving
+// @address 0x5697b8 actor_can_fire_while_moving
 extern "C" unsigned char actor_can_fire_while_moving(unsigned short actor_index)
 {
     bool result = false;
@@ -469,10 +469,10 @@ extern "C" unsigned char actor_can_fire_while_moving(unsigned short actor_index)
 }
 
 extern "C" {
-// @address 0x239e0 k_behavior_posture_info
+// @address 0x23a38 k_behavior_posture_info
 }
 
-// @address 0x54fd10 ai_posture_allow_automatic_exit
+// @address 0x569b70 ai_posture_allow_automatic_exit
 extern "C" bool ai_posture_allow_automatic_exit(unsigned short actor_index)
 {
     bool result = true;
@@ -526,7 +526,7 @@ bool ai_resurrect_get_marker(long object_index, object_marker *marker, bool *mar
     return result;
 }
 
-// @address 0x5504f0 object_get_action_points
+// @address 0x56a358 object_get_action_points
 extern "C" void object_get_action_points(long object_index, object_placement_data *out)
 {
     object_datum *object = (object_datum *)object_get(object_index);
@@ -557,7 +557,7 @@ static __forceinline unsigned long ai_actions_teams_are_friendly(e_game_team tea
         return true;
     return game_team_is_ally(team_a, team_b);
 }
-// @address 0x5502d8 ?actor_resurrect@@YAJJFFF@Z
+// @address 0x56a140 ?actor_resurrect@@YAJJFFF@Z
 long actor_resurrect(long unit_index, short team, short resurrect_type, short squad_index)
 {
     long actor_index = -1;
@@ -598,7 +598,7 @@ long actor_resurrect(long unit_index, short team, short resurrect_type, short sq
     return actor_index;
 }
 
-// @address 0x54f518 actor_set_berserk
+// @address 0x569378 actor_set_berserk
 extern "C" void actor_set_berserk(long actor_index, bool berserk, bool latch)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -682,7 +682,7 @@ static __forceinline long ai_actions_seconds_to_ticks_round(float seconds)
 {
     return (long)((float)TLS_GAME_TIME_GLOBALS->ticks_per_second * seconds + 0.5f);
 }
-// @address 0x54efa0 ?execute@c_ai_action@@QAA?AW4e_ai_action_result@@J@Z
+// @address 0x568e00 ?execute@c_ai_action@@QAA?AW4e_ai_action_result@@J@Z
 e_ai_action_result c_ai_action::execute(long actor_index)
 {
     actor_datum *actor = &((actor_datum *)actor_data->data)[(unsigned short)actor_index];
@@ -832,7 +832,7 @@ static __forceinline void ai_actions_action_clear(c_ai_action *action)
     action->direction.clear();
 }
 
-// @address 0xc7428 ?process_pending_ground_actions@@YA_NJ@Z
+// @address 0xd7248 ?process_pending_ground_actions@@YA_NJ@Z
 bool process_pending_ground_actions(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -934,7 +934,7 @@ static __forceinline real_vector3d *ai_actions_project_vector_onto_plane3d(const
 
 
 
-// match: 0x54fa38: shared mover helpers change register allocation (35 words)
+// match: 0x569898: shared mover helpers change register allocation (35 words)
 static __forceinline unit_datum *ai_direction_object_get(long object_index)
 {
     return (unit_datum *)((s_object_header *)object_header_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(object_index)].datum;
@@ -958,7 +958,7 @@ static __forceinline bool ai_actions_mover_has_variable_camera_up(long unit_inde
     return variable_up;
 }
 
-// @address 0x54fa38 ?actor_evade@@YA_NJ@Z
+// @address 0x569898 ?actor_evade@@YA_NJ@Z
 bool actor_evade(long actor_index)
 {
     actor_datum *actor = &((actor_datum *)actor_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(actor_index)];
@@ -1027,9 +1027,9 @@ bool actor_evade(long actor_index)
 
 struct character_vitality_properties;
 
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float k_ai_actions_resurrection_max_distance = 3.402823466e+38f;
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_ai_actions_resurrection_search_radius = 1.0f;
 
 static __forceinline long ai_actions_resurrection_weapon_get(long unit_index, short inventory_index)
@@ -1049,7 +1049,7 @@ static __forceinline float ai_actions_resurrection_distance3d(const real_point3d
     return sqrtf(y * y + (z * z + x * x));
 }
 
-// @address 0x5505c0
+// @address 0x56a428
 bool ai_handle_resurrection(long unit_index)
 {
     unit_datum *unit = (unit_datum *)object_get(unit_index);

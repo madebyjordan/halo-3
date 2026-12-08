@@ -9,7 +9,7 @@ struct s_session_qos_status : s_network_squad_status_data
 {
 };
 
-// match: 0x709c18: novtable drops the dead abstract-base vfptr store across the status ctor
+// match: 0x71fe50: novtable drops the dead abstract-base vfptr store across the status ctor
 class __declspec(novtable) c_session_qos_reply_manager
 {
 public:

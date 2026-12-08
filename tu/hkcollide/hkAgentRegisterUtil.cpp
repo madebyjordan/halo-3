@@ -1,7 +1,7 @@
 // OBJ: from the records 0x61f0f8
 // @compiler xdk3424
 // @flags /TP /O1 /Oc
-// @address 0x61f0f8 ?register_all_agents@phys_agent_register_util@@SAXPAVphys_dispatcher@@@Z
+// @address 0x6353d8 ?register_all_agents@phys_agent_register_util@@SAXPAVphys_dispatcher@@@Z
 #include "phys/phys_base_types.h"
 #include "phys/phys_collide.h"
 #include "phys/phys_shape_type.h"

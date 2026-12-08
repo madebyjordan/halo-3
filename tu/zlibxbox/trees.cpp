@@ -82,13 +82,13 @@
     pqdownheap(s, tree, SMALLEST); \
 }
 
-// @rdata 0x8202741c..0x82027430
+// @rdata 0x82027974..0x82027988
 extern "C" {
 const uch k_bl_order[19] = { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 };
 }
 // @rdata-end
 
-// @address 0x3997f0 ?init_block@@YAXPAUdeflate_state_s@@@Z
+// @address 0x3af710 ?init_block@@YAXPAUdeflate_state_s@@@Z
 void init_block(deflate_state *s)
 {
     int n;
@@ -102,7 +102,7 @@ void init_block(deflate_state *s)
     s->last_lit = s->matches = 0;
 }
 
-// @address 0x399868 ?pqdownheap@@YAXPAUdeflate_state_s@@PAUct_data_s@@H@Z
+// @address 0x3af788 ?pqdownheap@@YAXPAUdeflate_state_s@@PAUct_data_s@@H@Z
 void pqdownheap(deflate_state *s, ct_data *tree, int k)
 {
     int v = s->heap[k];
@@ -118,7 +118,7 @@ void pqdownheap(deflate_state *s, ct_data *tree, int k)
     s->heap[k] = v;
 }
 
-// @address 0x399958 ?gen_bitlen@@YAXPAUdeflate_state_s@@PAUtree_desc_s@@@Z
+// @address 0x3af878 ?gen_bitlen@@YAXPAUdeflate_state_s@@PAUtree_desc_s@@@Z
 void gen_bitlen(deflate_state *s, tree_desc *desc)
 {
     ct_data *tree = desc->dyn_tree;
@@ -225,7 +225,7 @@ static void trees_gen_codes(ct_data *tree, int max_code, ush *bl_count)
     }
 }
 
-// @address 0x399bb0 ?build_tree@@YAXPAUdeflate_state_s@@PAUtree_desc_s@@@Z
+// @address 0x3afad0 ?build_tree@@YAXPAUdeflate_state_s@@PAUtree_desc_s@@@Z
 void build_tree(deflate_state *s, tree_desc *desc)
 {
     ct_data *tree = desc->dyn_tree;
@@ -301,7 +301,7 @@ void build_tree(deflate_state *s, tree_desc *desc)
     trees_gen_codes(tree, max_code, s->bl_count);
 }
 
-// @address 0x399ea0 ?scan_tree@@YAXPAUdeflate_state_s@@PAUct_data_s@@H@Z
+// @address 0x3afdc0 ?scan_tree@@YAXPAUdeflate_state_s@@PAUct_data_s@@H@Z
 void scan_tree(deflate_state *s, ct_data *tree, int max_code)
 {
     int n;
@@ -340,7 +340,7 @@ void scan_tree(deflate_state *s, ct_data *tree, int max_code)
     }
 }
 
-// @address 0x399fd0 ?send_tree@@YAXPAUdeflate_state_s@@PAUct_data_s@@H@Z
+// @address 0x3afef0 ?send_tree@@YAXPAUdeflate_state_s@@PAUct_data_s@@H@Z
 void send_tree(deflate_state *s, ct_data *tree, int max_code)
 {
     int n;
@@ -381,7 +381,7 @@ void send_tree(deflate_state *s, ct_data *tree, int max_code)
 }
 
 
-// @address 0x39a548 ?build_bl_tree@@YAHPAUdeflate_state_s@@@Z
+// @address 0x3b0468 ?build_bl_tree@@YAHPAUdeflate_state_s@@@Z
 int build_bl_tree(deflate_state *s)
 {
     int max_blindex;
@@ -396,7 +396,7 @@ int build_bl_tree(deflate_state *s)
     return max_blindex;
 }
 
-// @address 0x39a648 ?send_all_trees@@YAXPAUdeflate_state_s@@HHH@Z
+// @address 0x3b0568 ?send_all_trees@@YAXPAUdeflate_state_s@@HHH@Z
 void send_all_trees(deflate_state *s, int lcodes, int dcodes, int blcodes)
 {
     int rank;
@@ -475,7 +475,7 @@ static const ct_data trees_static_ltree[L_CODES + 2] = {
 {{163},{  8}}, {{ 99},{  8}}, {{227},{  8}}
 };
 
-// @address 0x39aa40 ?_tr_align@@YAXPAUdeflate_state_s@@@Z
+// @address 0x3b0960 ?_tr_align@@YAXPAUdeflate_state_s@@@Z
 void _tr_align(deflate_state *s)
 {
     send_bits(s, STATIC_TREES << 1, 3);
@@ -494,7 +494,7 @@ void _tr_align(deflate_state *s)
     s->last_eob_len = 7;
 }
 
-// @address 0x39b3b0 ?bi_flush@D3DX@@YAXPAUinternal_state@1@@Z
+// @address 0x3b12d0 ?bi_flush@D3DX@@YAXPAUinternal_state@1@@Z
 void D3DX::bi_flush(D3DX::internal_state *s)
 {
     if (s->bi_valid == 16) {
@@ -508,7 +508,7 @@ void D3DX::bi_flush(D3DX::internal_state *s)
     }
 }
 
-// @address 0x39b440 ?bi_windup@D3DX@@YAXPAUinternal_state@1@@Z
+// @address 0x3b1360 ?bi_windup@D3DX@@YAXPAUinternal_state@1@@Z
 void D3DX::bi_windup(D3DX::internal_state *s)
 {
     if (s->bi_valid > 8) {

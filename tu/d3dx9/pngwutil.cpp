@@ -1,13 +1,13 @@
 // d3dx9/pngwutil.obj: from the records 0x5d8128 0x5d81b0 0x5d81f8 0x5d8210 0x5d82f0 0x5d8478 0x5d86d8 0x5d8738 0x5d8a90 0x5d8ae0 0x5d8d40
 // @flags /TP /O2 /Os
-// @address 0x104e8 png_signature
-// @address 0x10508 png_PLTE
-// @address 0x10478 k_png_pass_tables
-// @address 0x104f0 png_IHDR
-// @address 0x104f8 png_IDAT
-// @address 0x10500 png_IEND
-// @address 0x5ca578 ?png_zfree@D3DX@@YAXPAX0@Z
-// @address 0x5d8b30 ?png_write_finish_row@D3DX@@YAXPAUpng_struct_def@1@@Z
+// @address 0x104c8 png_signature
+// @address 0x104e8 png_PLTE
+// @address 0x10458 k_png_pass_tables
+// @address 0x104d0 png_IHDR
+// @address 0x104d8 png_IDAT
+// @address 0x104e0 png_IEND
+// @address 0x5e0778 ?png_zfree@D3DX@@YAXPAX0@Z
+// @address 0x5eec70 ?png_write_finish_row@D3DX@@YAXPAUpng_struct_def@1@@Z
 
 /* Derived from libpng 1.2.8 (pngwutil.c, png.h, pngconf.h, zconf.h, zlib.h), as the XDK's D3DX library embeds it.
    Copyright (c) 1998-2004 Glenn Randers-Pehrson
@@ -111,7 +111,7 @@ pngwutil_save_uint_32(png_bytep buf, png_uint_32 i)
  * The total_length is the sum of the lengths of all the data you will be
  * passing in pngwutil_write_chunk_data().
  */
-// @address 0x5d8128 ?png_write_chunk_start@D3DX@@YAXPAUpng_struct_def@1@PAEK@Z
+// @address 0x5ee268 ?png_write_chunk_start@D3DX@@YAXPAUpng_struct_def@1@PAEK@Z
 void 
 png_write_chunk_start(png_structp png_ptr, png_bytep chunk_name,
    png_uint_32 length)
@@ -132,7 +132,7 @@ png_write_chunk_start(png_structp png_ptr, png_bytep chunk_name,
 
 
 /* Finish a chunk started with png_write_chunk_start(). */
-// @address 0x5d81b0 ?png_write_chunk_end@D3DX@@YAXPAUpng_struct_def@1@@Z
+// @address 0x5ee2f0 ?png_write_chunk_end@D3DX@@YAXPAUpng_struct_def@1@@Z
 void 
 png_write_chunk_end(png_structp png_ptr)
 {
@@ -150,7 +150,7 @@ png_write_chunk_end(png_structp png_ptr)
 /* D3DX: png_write_sig as libpng 1.0 had it, without the signature mode flag
  * (written from the machine code).
  */
-// @address 0x5d81f8 ?png_write_sig@D3DX@@YAXPAUpng_struct_def@1@@Z
+// @address 0x5ee338 ?png_write_sig@D3DX@@YAXPAUpng_struct_def@1@@Z
 void /* PRIVATE */
 png_write_sig(png_structp png_ptr)
 {
@@ -201,7 +201,7 @@ pngwutil_write_chunk_data(png_structp png_ptr, png_bytep data, png_size_t length
  * correct order for PNG, so people can redefine it to any convenient
  * structure.
  */
-// @address 0x5d8210 ?png_write_PLTE@D3DX@@YAXPAUpng_struct_def@1@PAUpng_color_struct@1@K@Z
+// @address 0x5ee350 ?png_write_PLTE@D3DX@@YAXPAUpng_struct_def@1@PAUpng_color_struct@1@K@Z
 void /* PRIVATE */
 png_write_PLTE(png_structp png_ptr, png_colorp palette, png_uint_32 num_pal)
 {
@@ -261,7 +261,7 @@ png_write_PLTE(png_structp png_ptr, png_colorp palette, png_uint_32 num_pal)
 
 #define PNG_USE_LOCAL_ARRAYS
 /* initializes the row writing capability of libpng */
-// @address 0x5d82f0 ?png_write_start_row@D3DX@@YAXPAUpng_struct_def@1@@Z
+// @address 0x5ee430 ?png_write_start_row@D3DX@@YAXPAUpng_struct_def@1@@Z
 void /* PRIVATE */
 png_write_start_row(png_structp png_ptr)
 {
@@ -369,7 +369,7 @@ png_write_start_row(png_structp png_ptr)
 #define png_pass_yinc (k_png_pass_tables+21)
 
 typedef png_row_info * png_row_infop;
-// @address 0x5d8478 ?png_do_write_interlace@D3DX@@YAXPAUpng_row_info_struct@1@PAEH@Z
+// @address 0x5ee5b8 ?png_do_write_interlace@D3DX@@YAXPAUpng_row_info_struct@1@PAEH@Z
 void /* PRIVATE */
 png_do_write_interlace(png_row_infop row_info, png_bytep row, int pass)
 {
@@ -536,7 +536,7 @@ png_do_write_interlace(png_row_infop row_info, png_bytep row, int pass)
  * png_write_chunk_start(), pngwutil_write_chunk_data(), and png_write_chunk_end()
  * functions instead.
  */
-// @address 0x5d86d8 ?png_write_chunk@D3DX@@YAXPAUpng_struct_def@1@PAE1I@Z
+// @address 0x5ee818 ?png_write_chunk@D3DX@@YAXPAUpng_struct_def@1@PAE1I@Z
 void 
 png_write_chunk(png_structp png_ptr, png_bytep chunk_name,
    png_bytep data, png_size_t length)
@@ -564,7 +564,7 @@ png_write_chunk(png_structp png_ptr, png_bytep chunk_name,
  * information being correct.
  */
 /* png_IHDR, by its address */
-// @address 0x5d8738 ?png_write_IHDR@D3DX@@YAXPAUpng_struct_def@1@KKHHHHH@Z
+// @address 0x5ee878 ?png_write_IHDR@D3DX@@YAXPAUpng_struct_def@1@KKHHHHH@Z
 void /* PRIVATE */
 png_write_IHDR(png_structp png_ptr, png_uint_32 width, png_uint_32 height,
    int bit_depth, int color_type, int compression_type, int filter_type,
@@ -715,7 +715,7 @@ png_write_IHDR(png_structp png_ptr, png_uint_32 width, png_uint_32 height,
 /* png_IDAT, by its address */
 
 /* write an IDAT chunk */
-// @address 0x5d8a90 ?png_write_IDAT@D3DX@@YAXPAUpng_struct_def@1@PAEI@Z
+// @address 0x5eebd0 ?png_write_IDAT@D3DX@@YAXPAUpng_struct_def@1@PAEI@Z
 void /* PRIVATE */
 png_write_IDAT(png_structp png_ptr, png_bytep data, png_size_t length)
 {
@@ -741,7 +741,7 @@ pngwutil_write_chunk_iend(png_structp png_ptr, png_bytep chunk_name,
 }
 
 /* write an IEND chunk */
-// @address 0x5d8ae0 ?png_write_IEND@D3DX@@YAXPAUpng_struct_def@1@@Z
+// @address 0x5eec20 ?png_write_IEND@D3DX@@YAXPAUpng_struct_def@1@@Z
 void /* PRIVATE */
 png_write_IEND(png_structp png_ptr)
 {
@@ -756,7 +756,7 @@ png_write_IEND(png_structp png_ptr)
 /* png_write_finish_row, by its address (not accepted yet) */
 
 /* Do the actual writing of a previously filtered row. */
-// @address 0x5d8d40 ?png_write_filtered_row@D3DX@@YAXPAUpng_struct_def@1@PAE@Z
+// @address 0x5eee80 ?png_write_filtered_row@D3DX@@YAXPAUpng_struct_def@1@PAE@Z
 void /* PRIVATE */
 png_write_filtered_row(png_structp png_ptr, png_bytep filtered_row)
 {

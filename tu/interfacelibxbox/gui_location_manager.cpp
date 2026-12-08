@@ -37,13 +37,13 @@
 #include <new>
 
 // @flags /TP /O2 /Oc
-// @address 0x1142940 g_window_manager
-// @address 0x4a6728 ?get_pregame_lobby_name@c_gui_location_manager@@CAJW4e_gui_game_mode@@@Z
-// @address 0x4a67b0 ?change_location@c_gui_location_manager@@AAAXJ@Z
-// @address 0x8c650 ?get_current_ui_location@c_gui_location_manager@@AAA?AW4e_gui_location@@XZ
+// @address 0x119f700 g_window_manager
+// @address 0x4be008 ?get_pregame_lobby_name@c_gui_location_manager@@CAJW4e_gui_game_mode@@@Z
+// @address 0x4be090 ?change_location@c_gui_location_manager@@AAAXJ@Z
+// @address 0x9c5d8 ?get_current_ui_location@c_gui_location_manager@@AAA?AW4e_gui_location@@XZ
 
 class c_message;
-// @address 0xf11308 g_network_life_cycle_globals
+// @address 0xf6db48 g_network_life_cycle_globals
 
 e_gui_location c_gui_location_manager::get_current_ui_location()
 {
@@ -58,7 +58,7 @@ e_gui_location c_gui_location_manager::get_current_ui_location()
     return location;
 }
 
-// @address 0x8c728 ?get_location_screen@c_gui_location_manager@@SAPAVc_gui_screen_widget@@XZ
+// @address 0x9c6b0 ?get_location_screen@c_gui_location_manager@@SAPAVc_gui_screen_widget@@XZ
 c_gui_screen_widget *c_gui_location_manager::get_location_screen()
 {
     c_gui_screen_widget *node = g_window_manager.get_topmost_screen(_console_window);
@@ -80,7 +80,7 @@ long c_gui_location_manager::get_pregame_lobby_name(e_gui_game_mode game_mode)
     case 2: result = _string_id_pregame_lobby_matchmaking; break;
     case 4: result = _string_id_pregame_lobby_mapeditor; break;
     case 5: result = _string_id_pregame_lobby_theater; break;
-    // match: 0x4a6728: __assume(0) omits the cmplwi/bgt default guard so game_mode+1 indexes the jump table unchecked.
+    // match: 0x4be008: __assume(0) omits the cmplwi/bgt default guard so game_mode+1 indexes the jump table unchecked.
     default: __assume(0);
     }
     return result;
@@ -157,7 +157,7 @@ void c_gui_location_manager::change_location(long screen_name)
 bool input_abstraction_input_frame_advanced();
 #endif
 
-// @address 0x8c028 ?update@c_gui_location_manager@@QAAXXZ
+// @address 0x9bfb0 ?update@c_gui_location_manager@@QAAXXZ
 void c_gui_location_manager::update()
 {
     if (!m_initialized)
@@ -185,7 +185,7 @@ void c_gui_location_manager::update()
     // The port places each global on its own, so the networking globals are not 0x120 below the progress.
     if (g_user_interface_networking_globals.start_pending)
 #else
-    // match: 0x8c028: start_pending is tested at -0x120 off the matchmaking-progress base the function keeps for the later
+    // match: 0x9bfb0: start_pending is tested at -0x120 off the matchmaking-progress base the function keeps for the later
     // progress copy; naming the global loads a second base and moves the save range from r26 to r27.
     if (((s_user_interface_networking_globals *)offset_pointer(&g_user_interface_matchmaking_progress, -0x120))->start_pending)
 #endif
@@ -265,7 +265,7 @@ void c_gui_location_manager::update()
                     case 3: screen_name = _string_id_matchmaking_match_found; break;
                     case 4: break;
                     case 5: screen_name = _string_id_postgame_lobby; break;
-                    // match: 0x8c028: __assume(0) omits the cmplwi/bgt default guard so network_location indexes the jump table unchecked.
+                    // match: 0x9bfb0: __assume(0) omits the cmplwi/bgt default guard so network_location indexes the jump table unchecked.
                     default: __assume(0);
                     }
                     change_location(screen_name);

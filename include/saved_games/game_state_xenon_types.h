@@ -32,7 +32,7 @@ struct s_xenon_game_state_globals_base
 {
     s_xenon_game_state_globals_base(s_xenon_game_state_globals *self)
     {
-        // match: 0x1f3318: singleton global constructor specialization
+        // match: 0x2037e8: singleton global constructor specialization
         __assume(self == &xenon_game_state_globals);
     }
 };

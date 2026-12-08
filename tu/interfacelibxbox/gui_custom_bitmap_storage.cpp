@@ -91,19 +91,19 @@ __forceinline s_gui_custom_bitmap_storage_read_task::s_gui_custom_bitmap_storage
     cache_file_bulk_reader_initialize_hash_state(&hash_state, size, buffer, source, hash_expected);
 }
 
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
-// @address 0x847d0 ?internal_critical_section_leave@@YAXJ@Z
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x947d0 ?internal_critical_section_leave@@YAXJ@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
 
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
-// @address 0x4ef838 ?initialize@c_gui_custom_bitmap_storage_item@@QAA_NJJ_N@Z
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0x509640 ?initialize@c_gui_custom_bitmap_storage_item@@QAA_NJJ_N@Z
 
 #ifdef HALO3_64BIT
 static_assert(offsetof(gui_custom_bitmap_storage_slot, item) == 0xc,
     "the storage item must start at byte 12 of the UI's 148-byte datum");
 #endif
 
-// @address 0x4a6450 ?allocate_bitmap@c_gui_custom_bitmap_storage_manager@@QAAJJJ_N@Z
+// @address 0x4bdd30 ?allocate_bitmap@c_gui_custom_bitmap_storage_manager@@QAAJJJ_N@Z
 long c_gui_custom_bitmap_storage_manager::allocate_bitmap(long width, long height, bool use_compressed_format)
 {
     internal_critical_section_enter(0x14);
@@ -128,7 +128,7 @@ long c_gui_custom_bitmap_storage_manager::allocate_bitmap(long width, long heigh
     return index;
 }
 
-// @address 0x4a65e0 gui_custom_bitmap_storage_release
+// @address 0x4bdec0 gui_custom_bitmap_storage_release
 extern "C" void gui_custom_bitmap_storage_release(s_data_array **array_reference, unsigned long index)
 {
     internal_critical_section_enter(0x14);
@@ -141,7 +141,7 @@ extern "C" void gui_custom_bitmap_storage_release(s_data_array **array_reference
     internal_critical_section_leave(0x14);
 }
 
-// @address 0x4a6678 gui_custom_bitmap_storage_try_and_get
+// @address 0x4bdf58 gui_custom_bitmap_storage_try_and_get
 extern "C" c_gui_custom_bitmap_storage_item *gui_custom_bitmap_storage_try_and_get(s_data_array **array_reference, unsigned long index)
 {
     internal_critical_section_enter(0x14);
@@ -161,7 +161,7 @@ extern "C" c_gui_custom_bitmap_storage_item *gui_custom_bitmap_storage_try_and_g
     return result;
 }
 
-// @address 0x221d70 gui_custom_bitmap_storage_get_manager
+// @address 0x2328b8 gui_custom_bitmap_storage_get_manager
 extern "C" s_autosave_queue *gui_custom_bitmap_storage_get_manager(long controller_index)
 {
     s_autosave_queue * result = 0;
@@ -220,7 +220,7 @@ static __forceinline s_async_queue_element *gui_custom_bitmap_storage_free_list_
     return element;
 }
 
-// @address 0x19ec48 ?async_task_add_ex@@YAJW4e_async_priority@@PAUs_async_task@@W4e_async_category@@P6A?AW4e_async_completion@@1@ZPAVc_synchronized_long@@_N@Z
+// @address 0x1aebb8 ?async_task_add_ex@@YAJW4e_async_priority@@PAUs_async_task@@W4e_async_category@@P6A?AW4e_async_completion@@1@ZPAVc_synchronized_long@@_N@Z
 long async_task_add_ex(e_async_priority priority, s_async_task *task, e_async_category category,
     e_async_completion (*work_callback)(s_async_task *), c_synchronized_long *done, bool block)
 {
@@ -242,10 +242,10 @@ long async_task_add_ex(e_async_priority priority, s_async_task *task, e_async_ca
 }
 
 
-// match: 0x21b940: keeps memcpy out-of-line (bl + EXTRN memcpy:PROC); removal inlines the 280B copy and flips li/addi order
+// match: 0x22c488: keeps memcpy out-of-line (bl + EXTRN memcpy:PROC); removal inlines the 280B copy and flips li/addi order
 #pragma function(memcpy)
 
-// @address 0x21b940 gui_custom_bitmap_storage_queue_async_read
+// @address 0x22c488 gui_custom_bitmap_storage_queue_async_read
 extern "C" long gui_custom_bitmap_storage_queue_async_read(e_async_priority priority, void *handle, unsigned long base_offset,
     unsigned long size, const s_gui_custom_bitmap_storage_hash *expected_hash, c_basic_buffer<void> buffer,
     c_sound_cache_hash_source *source, c_basic_buffer<void> destination, bool *success, c_synchronized_long *progress,
@@ -263,7 +263,7 @@ extern "C" long gui_custom_bitmap_storage_queue_async_read(e_async_priority prio
     return async_task_add_ex(priority, (s_async_task *)&callback_task, _async_category_none, async_simple_callback_task_callback, done, true);
 }
 
-// @address 0x222c78 gui_custom_bitmap_storage_load_chunk_into_widget
+// @address 0x233820 gui_custom_bitmap_storage_load_chunk_into_widget
 extern "C" bool gui_custom_bitmap_storage_load_chunk_into_widget(
     s_autosave_queue *manager, c_gui_custom_bitmap_widget *widget, bool use_compressed_format, long aspect_index)
 {
@@ -295,8 +295,8 @@ extern "C" bool gui_custom_bitmap_storage_load_chunk_into_widget(
     return success;
 }
 
-// @address 0x84f90 ?simple_yield_function@@YA_NPAVc_synchronized_long@@@Z
-// @address 0x221ec0 gui_custom_bitmap_storage_release_manager
+// @address 0x94f90 ?simple_yield_function@@YA_NPAVc_synchronized_long@@@Z
+// @address 0x232a08 gui_custom_bitmap_storage_release_manager
 extern "C" void gui_custom_bitmap_storage_release_manager(void)
 {
     if (--g_gui_custom_bitmap_storage_manager->reference_count == 0)
@@ -318,7 +318,7 @@ extern "C" void gui_custom_bitmap_storage_release_manager(void)
     }
 }
 
-// @address 0x221b68 gui_custom_bitmap_storage_reset
+// @address 0x2326b0 gui_custom_bitmap_storage_reset
 extern "C" void gui_custom_bitmap_storage_reset(void)
 {
     s_autosave_queue *manager = g_gui_custom_bitmap_storage_manager;

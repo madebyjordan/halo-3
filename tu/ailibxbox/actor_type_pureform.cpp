@@ -52,10 +52,10 @@
 #include "ai/actor_globals.h"
 #include "ai/squad_iterator_types.h"
 #include "game/game_globals.h"
-// match: 0x50b920: precise rounding keeps game_seconds_to_ticks_round as fmuls+fadds, not fmadds
+// match: 0x525760: precise rounding keeps game_seconds_to_ticks_round as fmuls+fadds, not fmadds
 #pragma float_control(precise, on, push)
 #include "game/game_time_inline.h"
-// match: 0x50b920: precise rounding keeps game_seconds_to_ticks_round as fmuls+fadds, not fmadds
+// match: 0x525760: precise rounding keeps game_seconds_to_ticks_round as fmuls+fadds, not fmadds
 #pragma float_control(pop)
 #include "ai/ai_globals_definition.h"
 #include "ai/pureform_types.h"
@@ -74,18 +74,18 @@
 struct s_pureform_distribution {
     short counts[3];
 };
-// @address 0x50b430 ?actor_set_pending_form_impl@@YA_NJW4e_pureform@@_NW4e_morph_priority@@1@Z
-// @address 0x50b490 ?actor_morph_impl@@YA_NJW4e_pureform@@_N1@Z
-// @address 0x50b640 ?actor_morph_inhibited@@YA_NJW4e_pureform@@@Z
-// @address 0x50b5c8 ?character_get_form@@YA?AW4e_pureform@@J@Z
-// @address 0x50c3b0 ?pureform_default_form_get_impulse@@YAFJPAVc_behavior_state@@@Z
-// @address 0x50c2b8 ?pureform_arrival_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
-// @address 0x50c7a8 ?ai_scripting_morph@@YA_NJF@Z
-// @address 0x50b800 ?actor_is_morphing@@YA_NJPAW4e_pureform@@0PA_N@Z
+// @address 0x525270 ?actor_set_pending_form_impl@@YA_NJW4e_pureform@@_NW4e_morph_priority@@1@Z
+// @address 0x5252d0 ?actor_morph_impl@@YA_NJW4e_pureform@@_N1@Z
+// @address 0x525480 ?actor_morph_inhibited@@YA_NJW4e_pureform@@@Z
+// @address 0x525408 ?character_get_form@@YA?AW4e_pureform@@J@Z
+// @address 0x5261f0 ?pureform_default_form_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5260f8 ?pureform_arrival_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x5265e8 ?ai_scripting_morph@@YA_NJF@Z
+// @address 0x525640 ?actor_is_morphing@@YA_NJPAW4e_pureform@@0PA_N@Z
 
-// @address 0xedff8 ?action_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x518ed8 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
-// @address 0xa0538 ?action_executing@@YA_NJW4e_action@@@Z
+// @address 0xfdec0 ?action_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x532d18 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
+// @address 0xb0318 ?action_executing@@YA_NJW4e_action@@@Z
 
 
 /* Tests the squad task inhibition bit for an actor pureform. */
@@ -204,7 +204,7 @@ short pureform_default_form_get_impulse(long actor_index, c_behavior_state *beha
     return -1;
 }
 
-// @address 0xc8898 ?actor_get_current_form@@YA?AW4e_pureform@@J@Z
+// @address 0xd86b8 ?actor_get_current_form@@YA?AW4e_pureform@@J@Z
 enum e_pureform actor_get_current_form(long actor_index)
 {
   actor_datum *actor;
@@ -217,7 +217,7 @@ enum e_pureform actor_get_current_form(long actor_index)
   return (e_pureform)result;
 }
 
-// @address 0xcb910 actor_pureform_get_firing_point_selection_form
+// @address 0xdb730 actor_pureform_get_firing_point_selection_form
 extern "C" int actor_pureform_get_firing_point_selection_form(int actor_index)
 {
     int result = -1;
@@ -234,13 +234,13 @@ extern "C" int actor_pureform_get_firing_point_selection_form(int actor_index)
     return result;
 }
 
-// @address 0x3aa90 k_real_math_origin3d
+// @address 0x3b08c k_real_math_origin3d
 inline long pureform_motor_program(long unit_index)
 {
     unit_datum *object = (unit_datum *)((s_object_header *)object_header_data->data)[(unsigned short)unit_index].object;
     return ((c_motor_program_state *)((char *)object + object->unit.motor_offset))->program;
 }
-// @address 0x50b6e8 ?actor_allowed_to_morph@@YA_NJ_NW4e_pureform@@@Z
+// @address 0x525528 ?actor_allowed_to_morph@@YA_NJ_NW4e_pureform@@@Z
 bool actor_allowed_to_morph(long actor_index, bool force, enum e_pureform _sym_p2)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -309,7 +309,7 @@ static __forceinline actor_datum *actor_type_pureform_clump_actor_iterator_next(
     return result;
 }
 
-// @address 0x50c148 ?group_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x525f88 ?group_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short group_morph_get_impulse(long actor_index, c_behavior_state *behavior_state)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -342,7 +342,7 @@ short group_morph_get_impulse(long actor_index, c_behavior_state *behavior_state
     return -1;
 }
 
-// @address 0x3559c8 ?motor_animation_busy@@YA_NJ@Z
+// @address 0x36b8a0 ?motor_animation_busy@@YA_NJ@Z
 short pureform_arrival_morph_get_impulse(long actor_index, c_behavior_state *behavior_state)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -363,8 +363,8 @@ short pureform_arrival_morph_get_impulse(long actor_index, c_behavior_state *beh
     return -1;
 }
 
-// @address 0xd4f60 ?ai_index_actor_iterator_new@@YAXJPAUai_index_actor_iterator@@@Z
-// @address 0xd5040 ?ai_index_actor_iterator_next@@YAPAUactor_datum@@PAUai_index_actor_iterator@@@Z
+// @address 0xe4db0 ?ai_index_actor_iterator_new@@YAXJPAUai_index_actor_iterator@@@Z
+// @address 0xe4e90 ?ai_index_actor_iterator_next@@YAPAUactor_datum@@PAUai_index_actor_iterator@@@Z
 bool ai_scripting_morph(long actor_index, short form)
 {
     bool result = false;
@@ -396,7 +396,7 @@ bool ai_scripting_morph(long actor_index, short form)
 
 
 extern "C" {
-// @address 0x7c5f54 k_pureform_distance_preferences
+// @address 0x7e69d4 k_pureform_distance_preferences
 actor_type_pureform_preference k_pureform_distance_preferences[3] = {
     { 5.0f, { _pureform_tank, _pureform_stalker, _pureform_ranged } },
     { 10.0f, { _pureform_stalker, _pureform_tank, _pureform_ranged } },
@@ -404,7 +404,7 @@ actor_type_pureform_preference k_pureform_distance_preferences[3] = {
 };
 }
 
-// @address 0x8c494b g_morph_disallowed
+// @address 0x8e69b0 g_morph_disallowed
 bool g_morph_disallowed;
 
 static __forceinline bool actor_type_pureform_set_pending_form_impl(
@@ -447,7 +447,7 @@ static __forceinline float actor_type_pureform_redistribution_distance3d(const r
     return sqrtf(v.i * v.i + (v.j * v.j + v.k * v.k));
 }
 
-// @address 0x50b920 ?squad_handle_morph_redistribution@@YAXJPAUs_pureform_distribution@@PAUs_tag_block@@@Z
+// @address 0x525760 ?squad_handle_morph_redistribution@@YAXJPAUs_pureform_distribution@@PAUs_tag_block@@@Z
 void squad_handle_morph_redistribution(long squad_index, s_pureform_distribution *distribution, s_tag_block *area_set)
 {
     short pureform_count = 0;
@@ -590,7 +590,7 @@ void squad_handle_morph_redistribution(long squad_index, s_pureform_distribution
 
 /* 0x50c430 pureform_pathfind_to_firing_position */
 
-// @address 0x50c430 ?pureform_pathfind_to_firing_position@@YA_NJW4e_pureform@@PA_N1PAM_N3@Z
+// @address 0x526270 ?pureform_pathfind_to_firing_position@@YA_NJW4e_pureform@@PA_N1PAM_N3@Z
 bool pureform_pathfind_to_firing_position(long actor_index, e_pureform pureform, bool *p2, bool *p3, float *p4, bool special, bool use_former_position)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -682,7 +682,7 @@ bool pureform_pathfind_to_firing_position(long actor_index, e_pureform pureform,
     return result;
 }
 
-// @address 0xd0a78 ?actor_handle_morph@@YA_NJJJ_N@Z
+// @address 0xe08a0 ?actor_handle_morph@@YA_NJJJ_N@Z
 bool actor_handle_morph(long actor_index, long object_index, long character_index, bool exact)
 {
     character_definition *tag_definition = (character_definition *)tag_get('char', character_index);
@@ -786,12 +786,12 @@ bool actor_handle_morph(long actor_index, long object_index, long character_inde
     return result;
 }
 
-// @address 0x7c3714 ?pureform_group_morph_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4174 ?pureform_group_morph_impulse@@3VBehavior_impulse@@A
 Behavior_impulse pureform_group_morph_impulse = Behavior_impulse(159, 0x3ff007c0, group_morph_get_impulse);
 
-// @address 0x7c3728 ?pureform_arrival_morph_impulse@@3VBehavior_impulse@@A
+// @address 0x7e4188 ?pureform_arrival_morph_impulse@@3VBehavior_impulse@@A
 Behavior_impulse pureform_arrival_morph_impulse = Behavior_impulse(160, -1, pureform_arrival_morph_get_impulse);
 
-// @address 0x7c373c ?pureform_default_form_impulse@@3VBehavior_impulse@@A
+// @address 0x7e419c ?pureform_default_form_impulse@@3VBehavior_impulse@@A
 Behavior_impulse pureform_default_form_impulse = Behavior_impulse(161, 0x3ff0040e,
     pureform_default_form_get_impulse);

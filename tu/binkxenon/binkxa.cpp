@@ -6,7 +6,7 @@
 
 #include "bink/binkxa.h"
 
-// @address 0x711678 ?DS_clear@@YAXPAUSNDCHANNEL@@II@Z
+// @address 0x727878 ?DS_clear@@YAXPAUSNDCHANNEL@@II@Z
 void DS_clear(SNDCHANNEL *channel, unsigned int start, unsigned int length)
 {
     unsigned int first_length = length;
@@ -17,7 +17,7 @@ void DS_clear(SNDCHANNEL *channel, unsigned int start, unsigned int length)
         memset(channel->buffer, channel->silence, length - first_length);
 }
 
-// @address 0x7118b0 ?Lock@@YAHPAUBINKSND@@PAPAEPAI@Z
+// @address 0x727ab0 ?Lock@@YAHPAUBINKSND@@PAPAEPAI@Z
 int Lock(BINKSND *sound, unsigned char **buffer, unsigned int *length)
 {
     unsigned int available = sound->channel.locked_bytes;
@@ -28,7 +28,7 @@ int Lock(BINKSND *sound, unsigned char **buffer, unsigned int *length)
     return 1;
 }
 
-// @address 0x711a18 ?Unlock@@YAHPAUBINKSND@@I@Z
+// @address 0x727c18 ?Unlock@@YAHPAUBINKSND@@I@Z
 int Unlock(BINKSND *sound, unsigned int byte_count)
 {
     int write_position = byte_count + sound->channel.write_position;
@@ -38,7 +38,7 @@ int Unlock(BINKSND *sound, unsigned int byte_count)
         sound->channel.write_position = write_position - buffer_size;
     int state_flags = sound->channel.paused;
     unsigned int *locked_bytes_address = &sound->channel.locked_bytes;
-    // match: 0x711a18: volatile load keeps locked_bytes in r11 for the subtract and zero-compare (plain load colors it r10)
+    // match: 0x727c18: volatile load keeps locked_bytes in r11 for the subtract and zero-compare (plain load colors it r10)
     unsigned int locked_bytes = *(volatile unsigned int *)(locked_bytes_address);
     unsigned int remaining_bytes = locked_bytes - byte_count;
     sound->channel.locked_bytes = remaining_bytes;
@@ -47,10 +47,10 @@ int Unlock(BINKSND *sound, unsigned int byte_count)
     return 1;
 }
 
-// @address 0x7113b8 ?set_rate_volume_and_pan@@YAXPAUBINKSND@@@Z
-// @address 0x711e88 ?Open@@YAHPAUBINKSND@@IHHIPAUBINK@@@Z
+// @address 0x7275b8 ?set_rate_volume_and_pan@@YAXPAUBINKSND@@@Z
+// @address 0x728088 ?Open@@YAHPAUBINKSND@@IHHIPAUBINK@@@Z
 
-// @address 0x711a90 ?Volume@@YAXPAUBINKSND@@H@Z
+// @address 0x727c90 ?Volume@@YAXPAUBINKSND@@H@Z
 void Volume(BINKSND *sound, int volume)
 {
     if (volume > 0x7fff)
@@ -59,7 +59,7 @@ void Volume(BINKSND *sound, int volume)
     set_rate_volume_and_pan(sound);
 }
 
-// @address 0x711aa8 ?Pan@@YAXPAUBINKSND@@H@Z
+// @address 0x727ca8 ?Pan@@YAXPAUBINKSND@@H@Z
 void Pan(BINKSND *sound, int pan)
 {
     if (pan > 0x10000)
@@ -68,7 +68,7 @@ void Pan(BINKSND *sound, int pan)
     set_rate_volume_and_pan(sound);
 }
 
-// @address 0x711ac0 ?MixBins@@YAXPAUBINKSND@@PAII@Z
+// @address 0x727cc0 ?MixBins@@YAXPAUBINKSND@@PAII@Z
 void MixBins(BINKSND *sound, unsigned int *bins, unsigned int count)
 {
     if (count > 12)
@@ -79,7 +79,7 @@ void MixBins(BINKSND *sound, unsigned int *bins, unsigned int count)
     set_rate_volume_and_pan(sound);
 }
 
-// @address 0x711cb8 ?SetOnOff@@YAHPAUBINKSND@@H@Z
+// @address 0x727eb8 ?SetOnOff@@YAHPAUBINKSND@@H@Z
 int SetOnOff(BINKSND *sound, int on)
 {
     if (on) {
@@ -122,7 +122,7 @@ static __forceinline void binkxa_stop(SNDCHANNEL *channel)
     channel->closing = 1;
 }
 
-// @address 0x711d78 ?Pause@@YAHPAUBINKSND@@H@Z
+// @address 0x727f78 ?Pause@@YAHPAUBINKSND@@H@Z
 int Pause(BINKSND *sound, int pause)
 {
     if (pause) {
@@ -146,9 +146,9 @@ int Pause(BINKSND *sound, int pause)
     return channel->closing;
 }
 
-// @address 0x11df2a8 g_bink_xaudio_voice_count
+// @address 0x1201aa8 g_bink_xaudio_voice_count
 
-// @address 0x711e18 ?Close@@YAXPAUBINKSND@@@Z
+// @address 0x728018 ?Close@@YAXPAUBINKSND@@@Z
 void Close(BINKSND *sound)
 {
     XAUDIOSOURCEVOICE *voice = &sound->channel.voice;
@@ -164,7 +164,7 @@ void Close(BINKSND *sound)
     }
 }
 
-// @address 0x712148 BinkOpenXAudio
+// @address 0x728348 BinkOpenXAudio
 extern "C" BINKSNDOPEN BinkOpenXAudio(void)
 {
     return Open;

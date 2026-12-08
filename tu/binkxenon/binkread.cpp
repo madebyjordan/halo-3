@@ -1,13 +1,13 @@
 // binkxenon/binkread.obj: from the records 0x70e600 0x70e658 0x70e6a0 0x70ebe0 0x70ec28 0x70ed08 0x70ed60 0x70eda8 0x70edb8 0x70edc8 0x70edd8 0x70ede0 0x70edf8 0x70ee48 0x70ef20 0x7101c8 0x7103e8 0x710578 0x710608 0x710850
 // @flags /TP /O2 /Oc
-// @address 0x70e600 bpopmalloc
-// @address 0x70ebe0 BinkSetSoundTrack
-// @address 0x70ec28 high1secrate
-// @address 0x70ed60 bink_IO_callback
-// @address 0x70edf8 bink_sound_callback
-// @address 0x7101c8 endframe
-// @address 0x7103e8 BinkPause
-// @address 0x710608 BinkSetMixBins
+// @address 0x724800 bpopmalloc
+// @address 0x724de0 BinkSetSoundTrack
+// @address 0x724e28 high1secrate
+// @address 0x724f60 bink_IO_callback
+// @address 0x724ff8 bink_sound_callback
+// @address 0x7263c8 endframe
+// @address 0x7265e8 BinkPause
+// @address 0x726808 BinkSetMixBins
 
 #include <xtl.h>
 #include "bink/radmem.h"
@@ -17,11 +17,11 @@
 #include <stddef.h>
 #include "bink/binkread.h"
 
-// @address 0x7ceca0 g_bink_error_string
-// @address 0x11db810 g_bink_sound_thread
-// @address 0x11db800 g_bink_sound_system
-// @address 0x11db80c g_bink_io_thread
-// @address 0x11db828 g_bink_sound_tracks
+// @address 0x7efd20 g_bink_error_string
+// @address 0x11fe010 g_bink_sound_thread
+// @address 0x11fe000 g_bink_sound_system
+// @address 0x11fe00c g_bink_io_thread
+// @address 0x11fe028 g_bink_sound_tracks
 
 #include "bink/radcb_abi.h"
 
@@ -33,7 +33,7 @@ extern "C" void *bpopmalloc(bink_read_state *bink, int size)
     return ((void *(*)(int))popmalloc)(size);
 }
 
-// @address 0x70e658 bink_set_error_string
+// @address 0x724858 bink_set_error_string
 extern "C" void bink_set_error_string(const char *text)
 {
     char *destination = g_bink_error_string;
@@ -48,7 +48,7 @@ extern "C" void bink_set_error_string(const char *text)
     destination[1] = 0;
 }
 
-// @address 0x70e6a0 BinkSetSoundSystem
+// @address 0x7248a0 BinkSetSoundSystem
 extern "C" int BinkSetSoundSystem(binkread_sound_system_factory factory, unsigned int parameter)
 {
     int result = 0;
@@ -96,7 +96,7 @@ unsigned high1secrate(int frames, unsigned *ends, unsigned rate, int *hs, int *c
     return high;
 }
 
-// @address 0x70ed08 bink_get_priority_IO
+// @address 0x724f08 bink_get_priority_IO
 extern "C" int bink_get_priority_IO(bink_io_context *io, unsigned int priority)
 {
     bink_read_state *bink = (bink_read_state *)
@@ -119,31 +119,31 @@ extern "C" int bink_IO_callback(int context, int value)
     return r;
 }
 
-// @address 0x70eda8 bink_suspend_io
+// @address 0x724fa8 bink_suspend_io
 extern "C" void bink_suspend_io(bink_io_context *io)
 {
     RADCB_suspend_callback(g_bink_io_thread, &io->callback);
 }
 
-// @address 0x70edb8 bink_try_suspend_io
+// @address 0x724fb8 bink_try_suspend_io
 extern "C" void bink_try_suspend_io(bink_io_context *io)
 {
     RADCB_try_to_suspend_callback(g_bink_io_thread, &io->callback);
 }
 
-// @address 0x70edc8 bink_resume_io
+// @address 0x724fc8 bink_resume_io
 extern "C" void bink_resume_io(bink_io_context *io)
 {
     RADCB_resume_callback(g_bink_io_thread, &io->callback);
 }
 
-// @address 0x70edd8 bink_idle_on_io
+// @address 0x724fd8 bink_idle_on_io
 extern "C" void bink_idle_on_io(void)
 {
     RADCB_idle_on_callbacks();
 }
 
-// @address 0x70ede0 bink_get_priority_sound
+// @address 0x724fe0 bink_get_priority_sound
 extern "C" int bink_get_priority_sound(int *callback, unsigned int priority)
 {
     bink_read_state *bink = (bink_read_state *)
@@ -162,7 +162,7 @@ extern "C" void bink_sound_callback(char *context, unsigned int value)
   return;
 }
 
-// @address 0x70ee48 BinkGetFrameBuffersInfo
+// @address 0x725048 BinkGetFrameBuffersInfo
 extern "C" void BinkGetFrameBuffersInfo(bink_read_state *bink, s_bink_frame_buffers *buffers)
 {
     if (!bink || !buffers)
@@ -194,7 +194,7 @@ extern "C" void BinkGetFrameBuffersInfo(bink_read_state *bink, s_bink_frame_buff
     }
 }
 
-// @address 0x70ef20 bink_register_frame_buffers
+// @address 0x725120 bink_register_frame_buffers
 extern "C" void bink_register_frame_buffers(bink_read_state *bink, s_bink_frame_buffers *buffers)
 {
     if (bink && buffers) {
@@ -305,13 +305,13 @@ static __forceinline int binkread_find_sound(bink_read_state *bink, int channel)
     return -1;
 }
 
-// @address 0x710578 bink_set_volume
+// @address 0x726778 bink_set_volume
 extern "C" void bink_set_volume(bink_read_state *bink, int channel, int volume)
 {
     if (bink && (unsigned int)bink->sound_count != 0) {
         int index = binkread_find_sound(bink, channel);
         if (index != -1) {
-            // match: 0x710578: recompute the byte offset per use; folding it loses the address reload.
+            // match: 0x726778: recompute the byte offset per use; folding it loses the address reload.
             unsigned int offset = (unsigned int)index * sizeof(bink_sound_entry);
             if (((bink_sound_entry *)((char *)bink->sounds + offset))->set_volume)
                 ((bink_sound_entry *)((char *)bink->sounds + offset))->set_volume(
@@ -329,14 +329,14 @@ extern "C" void BinkSetMixBins(bink_read_state *bink, int mix_bin_id, unsigned i
     int index = binkread_find_sound(bink, mix_bin_id);
     if (index == -1)
         return;
-    // match: 0x710608: recompute the byte offset per use; folding it loses the address reload.
+    // match: 0x726808: recompute the byte offset per use; folding it loses the address reload.
     unsigned int offset = (unsigned int)index * sizeof(bink_sound_entry);
     if (((bink_sound_entry *)((char *)bink->sounds + offset))->set_mix_bins == 0)
         return;
     ((bink_sound_entry *)((char *)bink->sounds + offset))->set_mix_bins(
         (bink_sound_entry *)((char *)bink->sounds + offset), mix_bins, mix_bin_count);
 }
-// @address 0x710850 BinkSetMemory
+// @address 0x726a50 BinkSetMemory
 extern "C" void BinkSetMemory(void *(*allocator)(unsigned int), void (*deallocator)(void *))
 {
     RADSetMemory(allocator, deallocator);

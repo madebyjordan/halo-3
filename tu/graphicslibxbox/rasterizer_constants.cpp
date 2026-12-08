@@ -1,6 +1,6 @@
 // graphicslibxbox/rasterizer_constants.obj: from the records 0x14e7f0
 // @flags /TP /O2
-// @address 0x14e7f0 ?set_vertex_shader_constant@c_rasterizer@@SAXJJPBTreal_vector4d@@@Z
+// @address 0x15e860 ?set_vertex_shader_constant@c_rasterizer@@SAXJJPBTreal_vector4d@@@Z
 #include <xtl.h>
 #include "rasterizer/rasterizer.h"
 

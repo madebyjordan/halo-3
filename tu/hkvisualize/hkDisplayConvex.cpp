@@ -1,9 +1,9 @@
 // hkvisualize/hkDisplayConvex.obj: from the records 0x6b7060 0x6b7068 0x6b70f0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x6b7060 ?build_display_geometry@phys_display_convex@@UAAXXZ
-// @address 0x6b7068 ??0phys_display_convex@@QAA@PAUphys_geometry@@@Z
-// @address 0x6b70f0 ?get_wireframe_geometry@phys_display_convex@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6cd320 ?build_display_geometry@phys_display_convex@@UAAXXZ
+// @address 0x6cd328 ??0phys_display_convex@@QAA@PAUphys_geometry@@@Z
+// @address 0x6cd3b0 ?get_wireframe_geometry@phys_display_convex@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
 #define PHYS_CONFIG_SIMD 1
 
 #include "phys/phys_display_convex.h"

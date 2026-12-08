@@ -1,8 +1,8 @@
 // hkinternal/hkPredGskCylinderAgent3.obj: from the records 0x68b600 0x68b650 0x68b708 0x68b7b8 0x68b8c0 0x68b908 0x68c1c0
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x68b600 ?reset_simplex_manifold@@YAXPAUphys_simplex_manifold@@PAUphys_agent_entry@@PAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
-// @address 0x68b8c0 ?create@phys_pred_simplex_cylinder_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
+// @address 0x6a1920 ?reset_simplex_manifold@@YAXPAUphys_simplex_manifold@@PAUphys_agent_entry@@PAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
+// @address 0x6a1be0 ?create@phys_pred_simplex_cylinder_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
 #include <string.h>
 #include <math.h>
 #include <ppcintrinsics.h>
@@ -22,7 +22,7 @@
 #include "phys/phys_simplex_manifold_util.h"
 #include "phys/phys_pred_simplex_narrow_agent.h"
 #include "phys/phys_pred_simplex_cylinder_narrow_agent.h"
-// @address 0x68c1c0 ?register_narrow_agent@phys_pred_simplex_cylinder_narrow_agent@@YAXPAVphys_dispatcher@@@Z
+// @address 0x6a24e0 ?register_narrow_agent@phys_pred_simplex_cylinder_narrow_agent@@YAXPAVphys_dispatcher@@@Z
 
 class phys_ref_object;
 #include "phys/phys_thread_memory.h"
@@ -60,7 +60,7 @@ static __forceinline unsigned short phys_pred_simplex_cyl_capsule_entry(unsigned
 {
     return ((1 - ((entry >> 7) & 1)) << 4) & 0xfff0;
 }
-// @address 0x68b650 ?cylinder_to_capsule_cache@@YAXAAVphys_simplex_cache@@PAH@Z
+// @address 0x6a1970 ?cylinder_to_capsule_cache@@YAXAAVphys_simplex_cache@@PAH@Z
 __forceinline void cylinder_to_capsule_cache(phys_simplex_cache &cache, int *flags)
 {
     s_hkPredGskCylinderAgent3_cacheView *view = reinterpret_cast<s_hkPredGskCylinderAgent3_cacheView *>(&cache);
@@ -88,7 +88,7 @@ __forceinline void cylinder_to_capsule_cache(phys_simplex_cache &cache, int *fla
     view->count = 2;
 }
 
-// @address 0x68b708 ?restore_original_shapes_in_proxies@@YAXPAPAV?$phys_padded@PBVphys_collision_proxy@@@@PAPBVphys_collision_proxy@@@Z
+// @address 0x6a1a28 ?restore_original_shapes_in_proxies@@YAXPAPAV?$phys_padded@PBVphys_collision_proxy@@@@PAPBVphys_collision_proxy@@@Z
 __forceinline void restore_original_shapes_in_proxies(phys_padded<const phys_collision_proxy *> **bodies, const phys_collision_proxy **saved_bodies)
 {
     for (int i = 0; i < 2; ++i) {
@@ -100,7 +100,7 @@ __forceinline void restore_original_shapes_in_proxies(phys_padded<const phys_col
     }
 }
 
-// @address 0x68b7b8 ?replace_cylinders_with_capsules_in_proxies@@YAXPAPAV?$phys_padded@PBVphys_collision_proxy@@@@PAHPAVphys_collision_proxy@@PAPBV2@@Z
+// @address 0x6a1ad8 ?replace_cylinders_with_capsules_in_proxies@@YAXPAPAV?$phys_padded@PBVphys_collision_proxy@@@@PAHPAVphys_collision_proxy@@PAPBV2@@Z
 __forceinline void replace_cylinders_with_capsules_in_proxies(
     phys_padded<const phys_collision_proxy *> **proxy_slots, int *capsule_replaced, phys_collision_proxy *temp_proxies,
         const phys_collision_proxy **saved_proxies)
@@ -186,7 +186,7 @@ static __forceinline int compute_cylinder_toi(const phys_narrow_agent_process_in
 
 }
 
-// @address 0x68b908 ?process@phys_pred_simplex_cylinder_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
+// @address 0x6a1c28 ?process@phys_pred_simplex_cylinder_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
 void *phys_pred_simplex_cylinder_narrow_agent::process(
     const phys_narrow_agent_process_input &input, phys_agent_entry *entry, void *agent_data, phys_vec4 *simplex_separating_normal,
         phys_process_collision_output &output)

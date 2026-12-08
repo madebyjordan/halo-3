@@ -2,9 +2,9 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
 #include "math/real_math_types.h"
-// @address 0x468830 ?get_linear_buffer_value_from_piecewise_linear_sRGB@@YAMJJM@Z
-// @address 0x468908 ?get_linear_buffer_value_from_7e3@@YAMJJM@Z
-// @address 0x468c18 ?compute_LUT@c_rasterizer_LUT_control@@QAAXAAU_D3DPWLGAMMA@@@Z
+// @address 0x47f650 ?get_linear_buffer_value_from_piecewise_linear_sRGB@@YAMJJM@Z
+// @address 0x47f728 ?get_linear_buffer_value_from_7e3@@YAMJJM@Z
+// @address 0x47fa38 ?compute_LUT@c_rasterizer_LUT_control@@QAAXAAU_D3DPWLGAMMA@@@Z
 #include <math.h>
 
 #include "cseries/cseries.h"
@@ -31,13 +31,13 @@ struct _D3DPWLGAMMA
 };
 
 extern "C" {
-// @address 0x73056c k_gamma_setting_scales
+// @address 0x75056c k_gamma_setting_scales
 float k_gamma_setting_scales[k_gamma_setting_count] = { 0.76f, 0.88f, 1.0f, 1.12f, 1.24f };
-// @address 0x8c4860 k_gamma_setting_black_offsets
+// @address 0x8e68bc k_gamma_setting_black_offsets
 float k_gamma_setting_black_offsets[k_gamma_setting_count];
 }
 
-// @address 0x4687d8 ?get_linear_buffer_value_from_true_sRGB@@YAMJJM@Z
+// @address 0x47f5f8 ?get_linear_buffer_value_from_true_sRGB@@YAMJJM@Z
 float get_linear_buffer_value_from_true_sRGB(long index, long maximum, float brightness)
 {
     return (float)pow((double)((float)index / (float)maximum), (double)brightness);

@@ -1,12 +1,12 @@
 // hkcollide/hkTypedBroadPhaseDispatcher.obj: from the records 0x704cd0 0x704cf8 0x704d00 0x704dc0 0x704e38 0x704ef0
 // @flags /TP /O2 /Oc
-// @address 0x704ef0 ?remove_duplicate_pairs@phys_typed_broadphase_dispatcher@@SAXAAV?$phys_array@Vphys_broadphase_handle_pair@@@@0@Z
+// @address 0x71b0b8 ?remove_duplicate_pairs@phys_typed_broadphase_dispatcher@@SAXAAV?$phys_array@Vphys_broadphase_handle_pair@@@@0@Z
 #include "phys/phys_base_types.h"
-// @address 0x704dc0 ?remove_handle_pairs@phys_typed_broadphase_dispatcher@@QBAXPAVphys_typed_broadphase_pair@@H@Z
-// @address 0x704e38 ??0phys_typed_broadphase_dispatcher@@QAA@XZ
-// @address 0x704cd0 ??1phys_typed_broadphase_dispatcher@@QAA@XZ
-// @address 0x704cf8 ?key_from_pair@@YA_KABVphys_broadphase_handle_pair@@@Z
-// @address 0x704d00 ?add_handle_pairs@phys_typed_broadphase_dispatcher@@QBAXPAVphys_typed_broadphase_pair@@HPBVphys_collider_pair_filter@@@Z
+// @address 0x71af88 ?remove_handle_pairs@phys_typed_broadphase_dispatcher@@QBAXPAVphys_typed_broadphase_pair@@H@Z
+// @address 0x71b000 ??0phys_typed_broadphase_dispatcher@@QAA@XZ
+// @address 0x71ae98 ??1phys_typed_broadphase_dispatcher@@QAA@XZ
+// @address 0x71aec0 ?key_from_pair@@YA_KABVphys_broadphase_handle_pair@@@Z
+// @address 0x71aec8 ?add_handle_pairs@phys_typed_broadphase_dispatcher@@QBAXPAVphys_typed_broadphase_pair@@HPBVphys_collider_pair_filter@@@Z
 #include "phys/phys_collide.h"
 #include "phys/phys_local_buffer.h"
 
@@ -146,7 +146,7 @@ static int pair_entry_find(const pair_sort_entry *e, int count, phys_u64 lo, phy
 }
 #endif
 
-// @address 0x704ef0
+// @address 0x71b0b8
 void phys_typed_broadphase_dispatcher::remove_duplicate_pairs(phys_array<phys_broadphase_handle_pair> &new_pairs,
     phys_array<phys_broadphase_handle_pair> &sweep_removed_pairs)
 {

@@ -6,10 +6,10 @@
 #include "physics/havok_group_types.h"
 #include "tag_files/tag_types.h"
 #include "objects/object_iterator.h"
-// @address 0x27b5a8 ?game_engine_should_spawn_player@@YA_NJ@Z
-// @address 0x27b730 ?game_engine_limited_lives_active@@YA_NXZ
-// @address 0x27b948 game_engine_compare_spawn_scores
-// @address 0x27b970 game_engine_get_spawn_object_location
+// @address 0x28c9d0 ?game_engine_should_spawn_player@@YA_NJ@Z
+// @address 0x28cb58 ?game_engine_limited_lives_active@@YA_NXZ
+// @address 0x28cd70 game_engine_compare_spawn_scores
+// @address 0x28cd98 game_engine_get_spawn_object_location
 #include "objects/object_header.h"
 #include "units/unit_types.h"
 #include "game/player_types.h"
@@ -96,7 +96,7 @@ static __forceinline long game_engine_spawning_engine_team_for_player(unsigned l
 
 static __forceinline c_game_variant *game_engine_spawning_get_variant(game_options *options)
 {
-  // match: 0x27b730: retain the original volatile mode read across game_engine_has_teams.
+  // match: 0x28cb58: retain the original volatile mode read across game_engine_has_teams.
   return static_cast<volatile game_options *>(options)->game_mode == 2 ? &options->game_variant : 0;
 }
 
@@ -130,7 +130,7 @@ static __forceinline const phys_shape *game_engine_spawning_unit_shape(const bip
 #endif
 }
 
-// @address 0x27aea0 ?game_engine_unit_can_spawn_at_location_unobstructed@@YA_NJPBTreal_point3d@@_N@Z
+// @address 0x28c2c8 ?game_engine_unit_can_spawn_at_location_unobstructed@@YA_NJPBTreal_point3d@@_N@Z
 bool game_engine_unit_can_spawn_at_location_unobstructed(long unit_definition_index, const real_point3d *location, bool)
 {
   bool result = false;
@@ -161,7 +161,7 @@ bool game_engine_unit_can_spawn_at_location_unobstructed(long unit_definition_in
 }
 
 
-// @address 0x27b018 ?game_engine_find_best_player_respawn_object_index@@YAJJ_N@Z
+// @address 0x28c440 ?game_engine_find_best_player_respawn_object_index@@YAJJ_N@Z
 long game_engine_find_best_player_respawn_object_index(long player_index, bool)
 {
   real_point3d origin;
@@ -266,7 +266,7 @@ static __forceinline void game_engine_spawning_add_starting_weapon(long unit_ind
   }
 }
 
-// @address 0x27b2b8 ?game_engine_add_starting_equipment@@YAXJ@Z
+// @address 0x28c6e0 ?game_engine_add_starting_equipment@@YAXJ@Z
 void game_engine_add_starting_equipment(long unit_index)
 {
   unit_datum *unit = (unit_datum *)object_get_and_verify_type(unit_index, 0x2003);
@@ -365,7 +365,7 @@ bool game_engine_limited_lives_active(void)
   return team_lives_limited | player_lives_limited;
 }
 
-// @address 0x27b7c8 ?game_engine_find_available_spawn_location_objects@@YAXJKKPAJ0@Z
+// @address 0x28cbf0 ?game_engine_find_available_spawn_location_objects@@YAXJKKPAJ0@Z
 void game_engine_find_available_spawn_location_objects(
     long player_index, unsigned long team_player_index, unsigned long match_flags, long *object_indices, long *count)
 {

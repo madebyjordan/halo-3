@@ -1,13 +1,13 @@
 // hkdynamics/hkSpringDamperConstraintMotor.obj: from the records 0x64c518 0x64c530 0x64c550 0x64c560 0x64c5b0 0x64c5f0 0x64d650
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x64c518 ?destroy_loaded_spring_damper_motor@@YAXPAX@Z
-// @address 0x64c530 ?fixup_loaded_spring_damper_motor@@YAXPAX@Z
-// @address 0x64c550 ?get_spring_damper_motor_vtable@@YAPBXXZ
-// @address 0x64c560 ??0phys_spring_damper_motor@@QAA@XZ
-// @address 0x64c5b0 ??0phys_spring_damper_motor@@QAA@MMM@Z
-// @address 0x64c5f0 ?clone@phys_spring_damper_motor@@UBAPAVphys_motor@@XZ
-// @address 0x64d650 ??_Gphys_motor@@UAAPAXI@Z
+// @address 0x662718 ?destroy_loaded_spring_damper_motor@@YAXPAX@Z
+// @address 0x6628a8 ?fixup_loaded_spring_damper_motor@@YAXPAX@Z
+// @address 0x6628c8 ?get_spring_damper_motor_vtable@@YAPBXXZ
+// @address 0x662760 ??0phys_spring_damper_motor@@QAA@XZ
+// @address 0x6627b0 ??0phys_spring_damper_motor@@QAA@MMM@Z
+// @address 0x6627f0 ?clone@phys_spring_damper_motor@@UBAPAVphys_motor@@XZ
+// @address 0x6639a0 ??_Gphys_motor@@UAAPAXI@Z
 #include "phys/phys_dynamics.h"
 
 phys_spring_damper_motor::phys_spring_damper_motor()

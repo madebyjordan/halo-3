@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "memory/static_arrays.h"
 
-// match: 0x219420: byte alignment keeps the identifier copy as a byte loop instead of two word copies.
+// match: 0x229f10: byte alignment keeps the identifier copy as a byte loop instead of two word copies.
 #pragma pack(push, 1)
 struct s_campaing_metagame_player
 {

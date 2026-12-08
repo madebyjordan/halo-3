@@ -31,7 +31,7 @@ static __forceinline creature_datum *creature_flying_motor_program_get(long obje
 	return OBJECT_GET(object_index, creature_datum, _object_mask_creature);
 }
 
-// @address 0x392f98 ?creature_flying_activate@@YA_NJ@Z
+// @address 0x3a8eb8 ?creature_flying_activate@@YA_NJ@Z
 bool creature_flying_activate(long object_index)
 {
 	creature_datum *creature = creature_flying_motor_program_get(object_index);
@@ -41,7 +41,7 @@ bool creature_flying_activate(long object_index)
 	return true;
 }
 
-// @address 0x3932c8 ?creature_flying_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x3a91e8 ?creature_flying_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 e_motor_program creature_flying_move(long object_index, c_motor_request *request)
 {
 	int move_output[6];
@@ -52,7 +52,7 @@ e_motor_program creature_flying_move(long object_index, c_motor_request *request
 
 
 
-// @address 0x393038 ?creature_flying_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a8f58 ?creature_flying_update@@YA_NJPAUs_animation_control_data@@@Z
 bool creature_flying_update(long object_index, s_animation_control_data *animation_control_data)
 {
 	s_animation_control_data control;
@@ -117,7 +117,7 @@ bool creature_flying_update(long object_index, s_animation_control_data *animati
 			case c_character_physics_component::_mode_melee:
 				break;
 			default:
-				// match: 0x393038: unreachable hint omits dead branch check
+				// match: 0x3a8f58: unreachable hint omits dead branch check
 				__assume(0);
 			}
 		}

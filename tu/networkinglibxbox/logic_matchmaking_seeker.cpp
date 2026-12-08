@@ -34,7 +34,7 @@
 #include "networking/network_globals.h"
 #include "cseries/cseries.h"
 #include "networking/logic/life_cycle/life_cycle_matchmaking_quality.h"
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 #include "cseries/crt_xdk.h"
 #include "networking/network_time_access.h"
 #include "networking/online/online_constants.h"
@@ -53,7 +53,7 @@
 // the buffer whole at r1+80 and results at r1+112. The two byte ranges are
 // used in disjoint phases (ascii name in loop 1, tracker status in loop 2),
 // so sharing the buffer is behaviorally identical.
-// match: 0x43f238: retained accepted name/status storage pairing, documented above.
+// match: 0x456018: retained accepted name/status storage pairing, documented above.
 struct s_seeker_name_status {
     char name[16];
     volatile long status_data[4];
@@ -92,7 +92,7 @@ static __forceinline void logic_matchmaking_seeker_get_skill_limits_for_preferen
 extern "C" bool user_interface_matchmaking_get_cached_hopper_population(unsigned short hopper_id, long *out_population);
 #endif
 
-// @address 0x43ee28 ?search_begin@c_matchmaking_seeker@@QAAXPBUs_matchmaking_seeker_search_start_parameters@@PBUs_matchmaking_session_properties@@PAVc_matchmaking_quality@@@Z
+// @address 0x455c08 ?search_begin@c_matchmaking_seeker@@QAAXPBUs_matchmaking_seeker_search_start_parameters@@PBUs_matchmaking_session_properties@@PAVc_matchmaking_quality@@@Z
 void c_matchmaking_seeker::search_begin(const s_matchmaking_seeker_search_start_parameters *search_start_parameters,
     const s_matchmaking_session_properties *session_properties, c_matchmaking_quality *matchmaking_quality)
 {
@@ -170,7 +170,7 @@ unsigned long c_matchmaking_seeker::get_current_search_start_time() const
         start_time = m_session_searches[m_current_session_search_index].start_time;
     return start_time;
 }
-// @address 0x43f0f0 ?set_session_properties@c_matchmaking_seeker@@QAAXPBUs_matchmaking_session_properties@@@Z
+// @address 0x455ed0 ?set_session_properties@c_matchmaking_seeker@@QAAXPBUs_matchmaking_session_properties@@@Z
 void c_matchmaking_seeker::set_session_properties(const s_matchmaking_session_properties *session_properties)
 {
     if ((m_flags.m_storage & 4) != 0)
@@ -198,7 +198,7 @@ void c_matchmaking_seeker::set_search_properties(const s_matchmaking_session_pro
     m_game_type = online_constant_get_game_type(m_ranked);
 }
 
-// @address 0x43ef80 ?get_session_to_join@c_matchmaking_seeker@@QAA_NPAUs_suitable_matchmaking_session@@@Z
+// @address 0x455d60 ?get_session_to_join@c_matchmaking_seeker@@QAA_NPAUs_suitable_matchmaking_session@@@Z
 bool c_matchmaking_seeker::get_session_to_join(s_suitable_matchmaking_session *suitable_matchmaking_session)
 {
     bool found;
@@ -211,7 +211,7 @@ bool c_matchmaking_seeker::get_session_to_join(s_suitable_matchmaking_session *s
         // Volatile: the out-param is written through the callee's `__restrict`
         // output pointer;
         // volatile keeps the status read after the call.
-        // match: 0x43ef80: retained accepted status-load workaround for the restricted callee summary.
+        // match: 0x455d60: retained accepted status-load workaround for the restricted callee summary.
         volatile s_network_session_tracker_session_status status;
         long session_index;
         for (session_index = 0; session_index < session_count; ++session_index)
@@ -348,7 +348,7 @@ static __forceinline void logic_matchmaking_seeker_set_query_flag(short *flags, 
         *flags &= ~(1 << bit);
 }
 
-// @address 0x43fe50 ?build_query_skill@c_matchmaking_seeker@@AAAXJPAUs_matchmaking_session_search_query@@@Z
+// @address 0x456c30 ?build_query_skill@c_matchmaking_seeker@@AAAXJPAUs_matchmaking_session_search_query@@@Z
 void c_matchmaking_seeker::build_query_skill(long step, s_matchmaking_session_search_query *query)
 {
     bool last = step == g_network_configuration.skill_steps;
@@ -501,7 +501,7 @@ static __forceinline bool logic_matchmaking_seeker_session_contacted(long index)
     return result;
 }
 
-// @address 0x43f5e0 ?update_tracked_session_statistics@c_matchmaking_seeker@@AAAXXZ
+// @address 0x4563c0 ?update_tracked_session_statistics@c_matchmaking_seeker@@AAAXXZ
 void c_matchmaking_seeker::update_tracked_session_statistics()
 {
     long session_count = session_tracker_globals.count;
@@ -520,7 +520,7 @@ void c_matchmaking_seeker::update_tracked_session_statistics()
         // Volatile: the out-param is written through the callee's `__restrict`
         // output pointer;
         // volatile keeps the status reads after the call.
-        // match: 0x43f5e0: retained accepted status-load workaround for the restricted callee summary.
+        // match: 0x4563c0: retained accepted status-load workaround for the restricted callee summary.
         volatile s_network_session_tracker_session_status status;
         ((c_session_tracker *)&session_tracker_globals)->get_session_status(index, (s_network_session_tracker_session_status *)&status);
         switch (status.status) {
@@ -536,7 +536,7 @@ void c_matchmaking_seeker::update_tracked_session_statistics()
             ++search.suitable_reasons[status.undesirable_reason];
             break;
         default:
-            // match: 0x43f5e0: retained accepted unreachable-status assumption.
+            // match: 0x4563c0: retained accepted unreachable-status assumption.
             __assume(0);
         }
     }
@@ -544,14 +544,14 @@ void c_matchmaking_seeker::update_tracked_session_statistics()
         m_flags.m_storage &= ~16;
 }
 
-// @address 0x7fc368 g_transport_security_globals
+// @address 0x81d3e8 g_transport_security_globals
 
 // Returns the local secure address; a unit-prefixed
 // `static __forceinline` helper with the same body keeps the inline
 // boundary.
 static __forceinline const void *logic_matchmaking_seeker_inl_address_get() { return &g_transport_security_globals.secure_address; }
 
-// @address 0x43f238 ?update_online_session_search@c_matchmaking_seeker@@AAAXXZ
+// @address 0x456018 ?update_online_session_search@c_matchmaking_seeker@@AAAXXZ
 void c_matchmaking_seeker::update_online_session_search()
 {
     // The out-param is written through the accepted callee's `__restrict`
@@ -570,7 +570,7 @@ void c_matchmaking_seeker::update_online_session_search()
     case 2: search_complete = true; break;
     case 3: failed = true; break;
     default:
-        // match: 0x43f238: retained accepted unreachable-search-status assumption.
+        // match: 0x456018: retained accepted unreachable-search-status assumption.
         __assume(0);
     }
     if (search_complete) {
@@ -614,7 +614,7 @@ void c_matchmaking_seeker::update_online_session_search()
                 long undesirable = 0;
                 for (long index = 0; index < session_count; ++index) {
                     ((c_session_tracker *)&session_tracker_globals)->get_session_status(index, (s_network_session_tracker_session_status *)buffer.status_data);
-                    // match: 0x43f238: retained accepted post-call status load for the restricted summary.
+                    // match: 0x456018: retained accepted post-call status load for the restricted summary.
                     long type = buffer.status_data[0];
                     if (type == 5) ++unsuitable;
                     else if (type == 4) ++undesirable;
@@ -630,7 +630,7 @@ void c_matchmaking_seeker::update_online_session_search()
     if (cleanup) m_flags.m_storage &= ~4;
 }
 
-// @address 0x43ff88 ?build_query_any@c_matchmaking_seeker@@AAAXJPAUs_matchmaking_session_search_query@@@Z
+// @address 0x456d68 ?build_query_any@c_matchmaking_seeker@@AAAXJPAUs_matchmaking_session_search_query@@@Z
 void c_matchmaking_seeker::build_query_any(long step, s_matchmaking_session_search_query *query)
 {
     bool last = step == g_network_configuration.matchmaking_search_state_timeout;
@@ -677,7 +677,7 @@ void c_matchmaking_seeker::build_query_any(long step, s_matchmaking_session_sear
     }
 }
 
-// match: 0x43f7a8: retain the accepted Boolean predicate boundary using the shared layout's scalar fields.
+// match: 0x456588: retain the accepted Boolean predicate boundary using the shared layout's scalar fields.
 static __forceinline bool logic_matchmaking_seeker_sequence_holding(long search_index, unsigned char flags)
 {
     if (search_index == -1)
@@ -686,7 +686,7 @@ static __forceinline bool logic_matchmaking_seeker_sequence_holding(long search_
 }
 
 
-// @address 0x43f7a8 ?update_online_session_search_initiate@c_matchmaking_seeker@@AAAXXZ
+// @address 0x456588 ?update_online_session_search_initiate@c_matchmaking_seeker@@AAAXXZ
 void c_matchmaking_seeker::update_online_session_search_initiate()
 {
     bool advance = false;
@@ -757,7 +757,7 @@ void c_matchmaking_seeker::update_online_session_search_initiate()
 }
 
 // --- 0x43ed60 c_matchmaking_seeker::update ---
-// @address 0x43ed60 ?update@c_matchmaking_seeker@@QAAXXZ
+// @address 0x455b40 ?update@c_matchmaking_seeker@@QAAXXZ
 void c_matchmaking_seeker::update(void)
 {
     unsigned char flags = m_flags.m_storage;

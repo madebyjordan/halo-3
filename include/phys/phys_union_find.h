@@ -78,5 +78,5 @@ __forceinline void phys_union_find::union_roots(int r1, int r2)
 	}
 }
 
- // @address 0x7006c0 ?add_union_edge@phys_union_find@@QAAXHH@Z
+ // @address 0x716888 ?add_union_edge@phys_union_find@@QAAXHH@Z
 #endif // INCLUDE_HAVOK_HK_UNION_FIND_H

@@ -7,7 +7,7 @@
 
 class phys_shape;
 
-// match: 0xe7a38, 0x10c518, 0x257e80: the inline bool boundary keeps 0/1 flag extraction at every call site.
+// match: 0xf7890, 0x11c3e0, 0x269338: the inline bool boundary keeps 0/1 flag extraction at every call site.
 static __forceinline bool character_physics_definition_test_flag(const s_character_physics_definition *definition, long bit)
 {
     return (definition->flags & (1UL << bit)) != 0;

@@ -3,10 +3,10 @@
 // @flags /TP /O2 /Oc
 #include "networking/logic/storage/network_storage_cache.h"
 #include "memory/static_arrays.h"
-// @address 0x90238 network_storage_manifest_copy_hash
-// @address 0x4046a8 ?add_untracked_entry@c_network_storage_manifest@@QAAXPBUs_network_storage_cache_key@@PBUs_network_http_request_hash@@J@Z
-// @address 0x95c10 network_storage_manifest_update
-// @address 0x8ffc0 network_storage_manifest_get
+// @address 0xa0108 network_storage_manifest_copy_hash
+// @address 0x3eaa80 ?add_untracked_entry@c_network_storage_manifest@@QAAXPBUs_network_storage_cache_key@@PBUs_network_http_request_hash@@J@Z
+// @address 0xa59b0 network_storage_manifest_update
+// @address 0x9fe90 network_storage_manifest_get
 #include "cseries/crt_xdk.h"
 #include "cache/security_functions.h"
 #include "networking/logic/storage/network_storage_manifest.h"
@@ -20,9 +20,9 @@
 
 struct s_network_storage_cache_key;
 
-// @address 0x11db09c g_network_storage_manifest_last_version
+// @address 0x11fd82c g_network_storage_manifest_last_version
 long g_network_storage_manifest_last_version;
-// @address 0x7b0ecc g_network_storage_cache
+// @address 0x7d1930 g_network_storage_cache
 
 c_network_storage_manifest::e_entry_state c_network_storage_manifest::get_entry_state(const s_network_storage_cache_key *key)
 {

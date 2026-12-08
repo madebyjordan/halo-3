@@ -33,7 +33,7 @@
 #include "interface/c_gui_text_widget.h"
 #include "interface/c_gui_widget.h"
 #include "interface/gui_selected_items_level.h"
-// @address 0x4c3d48 ?post_initialize@c_gui_screen_campaign_select_level@@UAAXXZ
+// @address 0x4dbbe0 ?post_initialize@c_gui_screen_campaign_select_level@@UAAXXZ
 
 
 
@@ -69,9 +69,9 @@ typedef char campaign_select_level_campaign_offset[
 typedef char campaign_select_level_map_offset[(sizeof(void *) != 4 || ((offsetof(c_gui_screen_campaign_select_level, m_map_id) == 0x1a90) )) ? 1 : -1];
 
 #include "interface/gui_campaign_insertion_datasource.h"
-// @address 0x53a60 ??_7c_gui_campaign_insertion_datasource@@6B@
+// @address 0x54240 ??_7c_gui_campaign_insertion_datasource@@6B@
 
-// @address 0x4c3e80 ?create_bitmap_widget@c_gui_screen_campaign_select_level@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4dbd18 ?create_bitmap_widget@c_gui_screen_campaign_select_level@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget * c_gui_screen_campaign_select_level::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     if (definition->name == _campaign_select_level_string_level_image)
@@ -93,13 +93,13 @@ c_gui_bitmap_widget * c_gui_screen_campaign_select_level::create_bitmap_widget(c
     return 0;
 }
 
-// @address 0x4c3968 ?get_current_item_count_internal@c_gui_campaign_insertion_datasource@@MAAJXZ
+// @address 0x4db7f8 ?get_current_item_count_internal@c_gui_campaign_insertion_datasource@@MAAJXZ
 long c_gui_campaign_insertion_datasource::get_current_item_count_internal()
 {
     return m_count;
 }
 
-// @address 0x4c3978 ?initialize@c_gui_campaign_insertion_datasource@@UAA_NJ@Z
+// @address 0x4db808 ?initialize@c_gui_campaign_insertion_datasource@@UAA_NJ@Z
 bool c_gui_campaign_insertion_datasource::initialize(long name)
 {
     m_name = name;
@@ -111,7 +111,7 @@ bool c_gui_campaign_insertion_datasource::initialize(long name)
 
 
 
-// match: 0x4c4690 reads profile+0x38 (look_sensitivity), despite using it as difficulty.
+// match: 0x4dc528 reads profile+0x38 (look_sensitivity), despite using it as difficulty.
 // The existing field-disputes.tsv entry records the discrepancy with difficulty at +0xc0.
 
 
@@ -130,7 +130,7 @@ static __forceinline bool gui_screen_campaign_select_level_insertion_unlocked(
     return unlocked;
 }
 
-// @address 0x4c3998 ?update_insertions@c_gui_campaign_insertion_datasource@@QAAFJJ@Z
+// @address 0x4db828 ?update_insertions@c_gui_campaign_insertion_datasource@@QAAFJJ@Z
 short c_gui_campaign_insertion_datasource::update_insertions(long campaign_id, long map_id)
 {
     short unlocked_count = 0;
@@ -173,7 +173,7 @@ short c_gui_campaign_insertion_datasource::update_insertions(long campaign_id, l
 }
 
 
-// @address 0x4c3be8 ?get_column_names@c_gui_campaign_insertion_datasource@@UAAXQAJPAJ@Z
+// @address 0x4dba78 ?get_column_names@c_gui_campaign_insertion_datasource@@UAAXQAJPAJ@Z
 void c_gui_campaign_insertion_datasource::get_column_names(long *const value_name, long *count)
 {
     *count = 0;
@@ -181,7 +181,7 @@ void c_gui_campaign_insertion_datasource::get_column_names(long *const value_nam
     *count = *count + 1;
 }
 
-// @address 0x4c3c10 ?get_text_value@c_gui_campaign_insertion_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4dbaa0 ?get_text_value@c_gui_campaign_insertion_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_campaign_insertion_datasource::get_text_value(long element_handle, long value_name, c_static_wchar_string<1024> *value)
 {
     bool result = false;
@@ -257,7 +257,7 @@ void c_gui_screen_campaign_select_level::post_initialize()
 }
 
 
-// @address 0x4c4460 ?initialize_datasource@c_gui_screen_campaign_select_level@@UAAXXZ
+// @address 0x4dc2f8 ?initialize_datasource@c_gui_screen_campaign_select_level@@UAAXXZ
 void c_gui_screen_campaign_select_level::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -309,7 +309,7 @@ static __forceinline bool gui_screen_campaign_select_level_handle_device_selecti
     return handled;
 }
 
-// @address 0x4c45e0 ?handle_dialog_result@c_gui_screen_campaign_select_level@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4dc478 ?handle_dialog_result@c_gui_screen_campaign_select_level@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_gui_screen_campaign_select_level::handle_dialog_result(const c_dialog_result_message *message)
 {
     bool handled = false;
@@ -334,7 +334,7 @@ static __forceinline void gui_screen_campaign_select_level_transition_out(c_gui_
     screen->transition_out_with_transition_type(transition_type, immediate ? _screen_transition_normal : _screen_transition_none);
 }
 
-// @address 0x4c4690 gui_screen_campaign_select_level_handle_selection
+// @address 0x4dc528 gui_screen_campaign_select_level_handle_selection
 extern "C" void gui_screen_campaign_select_level_handle_selection(c_gui_screen_campaign_select_level *screen, long controller_index)
 {
     c_gui_data *data = 0;
@@ -400,7 +400,7 @@ static __forceinline bool gui_screen_campaign_select_level_controller_has_save(e
     return result;
 }
 
-// @address 0x4c48e0 ?handle_list_item_chosen@c_gui_screen_campaign_select_level@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4dc778 ?handle_list_item_chosen@c_gui_screen_campaign_select_level@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_campaign_select_level::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *list_item, c_gui_data *data)
 {
@@ -466,7 +466,7 @@ static __forceinline void campaign_select_set_text(c_gui_widget *widget, const w
     static_cast<c_gui_text_widget *>(widget)->set_text(text);
 }
 
-// @address 0x4c3f08 ?update@c_gui_screen_campaign_select_level@@UAAXK@Z
+// @address 0x4dbda0 ?update@c_gui_screen_campaign_select_level@@UAAXK@Z
 void c_gui_screen_campaign_select_level::update(unsigned long milliseconds)
 {
     const long insertion_value_name = _campaign_select_level_string_insertion_point_description;

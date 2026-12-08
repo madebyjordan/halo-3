@@ -53,16 +53,16 @@
 #include "main/player_profile_summary_types.h"
 #include "networking/network_configuration.h"
 //  0x74b540 g_current_language
-// @address 0xf283c8 g_network_session_interface_local_users
-// @address 0x8a1ead g_utility_drive_mounted
-// @address 0x4842c0 ?tint_widget_to_change_color@@YAXPAVc_gui_widget@@J_N@Z
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
-// @address 0x48a580 ?update_render_state@c_gui_widget@@UAAXK@Z
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x4e8c08 ?handle_list_item_chosen@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
-// @address 0x4a8838 ??_Ec_gui_start_menu_hq_service_record_pane@@UAAPAXI@Z
-// @address 0x42d380 ?controller_event_should_go_to_parent@c_gui_start_menu_hq_service_record@@MAA_NPBVc_controller_input_message@@@Z
-// @address 0x42d298 ?controller_event_should_go_to_parent@c_gui_start_menu_hq_service_record_pane@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0xf84c08 g_network_session_interface_local_users
+// @address 0x8c3f05 g_utility_drive_mounted
+// @address 0x49b570 ?tint_widget_to_change_color@@YAXPAVc_gui_widget@@J_N@Z
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x4a1760 ?update_render_state@c_gui_widget@@UAAXK@Z
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x502888 ?handle_list_item_chosen@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4a91a8 ??_Ec_gui_start_menu_hq_service_record_pane@@UAAPAXI@Z
+// @address 0x55a910 ?controller_event_should_go_to_parent@c_gui_start_menu_hq_service_record@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x1c3400 ?controller_event_should_go_to_parent@c_gui_start_menu_hq_service_record_pane@@MAA_NPBVc_controller_input_message@@@Z
 
 struct s_service_record_url
 {
@@ -88,14 +88,14 @@ static __forceinline unsigned __int64 get_controller_player_xuid(const c_control
     return xuid;
 }
 
-// @address 0x4aea40 ?get_owner_xuid@c_start_menu_pane_screen_widget@@IBA_KXZ
+// @address 0x4c6818 ?get_owner_xuid@c_start_menu_pane_screen_widget@@IBA_KXZ
 unsigned __int64 c_start_menu_pane_screen_widget::get_owner_xuid() const
 {
     return get_controller_player_xuid(
         controller_get(get_any_responding_controller()));
 }
 
-// @address 0x4aeb28 ?get_integer_value@c_gui_insignia_data@@UAA_NJJPAJ@Z
+// @address 0x4c6900 ?get_integer_value@c_gui_insignia_data@@UAA_NJJPAJ@Z
 bool c_gui_insignia_data::get_integer_value(long element_handle, long value_name, long *value)
 {
     bool result = false;
@@ -104,7 +104,7 @@ bool c_gui_insignia_data::get_integer_value(long element_handle, long value_name
     return result;
 }
 
-// @address 0x4aeb68 ?get_string_id_value@c_gui_insignia_data@@UAA_NJJPAJ@Z
+// @address 0x4c6940 ?get_string_id_value@c_gui_insignia_data@@UAA_NJJPAJ@Z
 bool c_gui_insignia_data::get_string_id_value(long element_handle, long value_name, long *value)
 {
     bool result = false;
@@ -113,7 +113,7 @@ bool c_gui_insignia_data::get_string_id_value(long element_handle, long value_na
     return result;
 }
 
-// @address 0x4aeba8 ?set_selected_item@c_gui_insignia_data@@QAAXJJ@Z
+// @address 0x4c6980 ?set_selected_item@c_gui_insignia_data@@QAAXJJ@Z
 void c_gui_insignia_data::set_selected_item(long element_handle, long value)
 {
     if (element_handle < 4)
@@ -138,7 +138,7 @@ void c_gui_insignia_data::set_selected_item(long element_handle, long value)
     }
 }
 
-// @address 0x4af688 ?update_render_state@c_gui_start_menu_hq_service_record_pane@@UAAXK@Z
+// @address 0x4c74d0 ?update_render_state@c_gui_start_menu_hq_service_record_pane@@UAAXK@Z
 void c_gui_start_menu_hq_service_record_pane::update_render_state(unsigned long current_milliseconds)
 {
     c_gui_widget::update_render_state(current_milliseconds);
@@ -150,7 +150,7 @@ void c_gui_start_menu_hq_service_record_pane::update_render_state(unsigned long 
     }
 }
 
-// @address 0x4af700 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record_pane@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4c7548 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record_pane@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_start_menu_hq_service_record_pane::handle_list_item_chosen(const c_controller_input_message *message, long list,
     c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -163,7 +163,7 @@ bool c_gui_start_menu_hq_service_record_pane::handle_list_item_chosen(const c_co
     return result;
 }
 
-// @address 0x4af738 ?handle_controller_input_message@c_gui_start_menu_hq_service_record_pane@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4c7580 ?handle_controller_input_message@c_gui_start_menu_hq_service_record_pane@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_start_menu_hq_service_record_pane::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -177,7 +177,7 @@ bool c_gui_start_menu_hq_service_record_pane::handle_controller_input_message(co
     return handled;
 }
 
-// @address 0x4af7b0 service_record_get_next_rank_experience
+// @address 0x4c75f8 service_record_get_next_rank_experience
 extern "C" bool service_record_get_next_rank_experience(c_start_menu_pane_screen_widget *screen, wchar_t *buffer, int size)
 {
     bool result = false;
@@ -191,7 +191,7 @@ extern "C" bool service_record_get_next_rank_experience(c_start_menu_pane_screen
     return result;
 }
 
-// @address 0x4af810 service_record_get_next_rank_skill
+// @address 0x4c7658 service_record_get_next_rank_skill
 extern "C" bool service_record_get_next_rank_skill(c_start_menu_pane_screen_widget *screen, wchar_t *buffer, int size)
 {
     bool result = false;
@@ -204,7 +204,7 @@ extern "C" bool service_record_get_next_rank_skill(c_start_menu_pane_screen_widg
     return result;
 }
 
-// @address 0x4af870 ?get_emblem_info_for_widget@c_gui_start_menu_hq_service_record_pane@@UAA_NPAVc_gui_widget@@PAUs_emblem_info@@@Z
+// @address 0x4c76b8 ?get_emblem_info_for_widget@c_gui_start_menu_hq_service_record_pane@@UAA_NPAVc_gui_widget@@PAUs_emblem_info@@@Z
 bool c_gui_start_menu_hq_service_record_pane::get_emblem_info_for_widget(c_gui_widget *widget, s_emblem_info *emblem_info)
 {
     bool result = false;
@@ -218,7 +218,7 @@ bool c_gui_start_menu_hq_service_record_pane::get_emblem_info_for_widget(c_gui_w
     return result;
 }
 
-// @address 0x4ae1e0 ?update@c_gui_start_menu_hq_service_record@@UAAXK@Z
+// @address 0x4c5f60 ?update@c_gui_start_menu_hq_service_record@@UAAXK@Z
 void c_gui_start_menu_hq_service_record::update(unsigned long current_milliseconds)
 {
     c_start_menu_pane_screen_widget::update(current_milliseconds);
@@ -355,9 +355,9 @@ void c_gui_start_menu_hq_service_record::update(unsigned long current_millisecon
     }
 }
 
-// @address 0x512a4 k_next_rank_experience_tag
-// @address 0x512d0 k_next_rank_skill_tag
-// @rdata 0x820512a4..0x820512f4
+// @address 0x51a84 k_next_rank_experience_tag
+// @address 0x51ab0 k_next_rank_skill_tag
+// @rdata 0x82051a84..0x82051ad4
 extern "C" {
 const wchar_t k_next_rank_experience_tag[] = {
     '<', 'n', 'e', 'x', 't', '-', 'r', 'a', 'n', 'k', '-', 'e', 'x', 'p', 'e', 'r', 'i', 'e', 'n', 'c', 'e', 0
@@ -368,7 +368,7 @@ const wchar_t k_next_rank_skill_tag[] = {
 }
 // @rdata-end
 
-// @address 0x4aec80 ?initialize@c_gui_start_menu_hq_service_record_pane@@UAAXXZ
+// @address 0x4c6a58 ?initialize@c_gui_start_menu_hq_service_record_pane@@UAAXXZ
 void c_gui_start_menu_hq_service_record_pane::initialize()
 {
     gui_screen_widget_initialize(this);
@@ -417,7 +417,7 @@ static __forceinline void set_named_text_widget(c_gui_widget *screen, long name,
         widget->set_text(text);
 }
 
-// @address 0x4af090 ?update@c_gui_start_menu_hq_service_record_pane@@UAAXK@Z
+// @address 0x4c6e68 ?update@c_gui_start_menu_hq_service_record_pane@@UAAXK@Z
 void c_gui_start_menu_hq_service_record_pane::update(unsigned long current_milliseconds)
 {
     c_start_menu_pane_screen_widget::update(current_milliseconds);

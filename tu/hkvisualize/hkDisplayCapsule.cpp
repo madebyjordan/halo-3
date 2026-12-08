@@ -1,9 +1,9 @@
 // hkvisualize/hkDisplayCapsule.obj: from the records 0x6b8830 0x6b8838 0x6b88e0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x6b8830 ?get_wireframe_geometry@phys_display_capsule@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
-// @address 0x6b8838 ??0phys_display_capsule@@QAA@ABVphys_vec4@@0MHH@Z
-// @address 0x6b88e0 ?build_display_geometry@phys_display_capsule@@UAAXXZ
+// @address 0x6cea88 ?get_wireframe_geometry@phys_display_capsule@@UAAXAAV?$phys_array@Vphys_vec4@@@@@Z
+// @address 0x6cea90 ??0phys_display_capsule@@QAA@ABVphys_vec4@@0MHH@Z
+// @address 0x6ceb38 ?build_display_geometry@phys_display_capsule@@UAAXXZ
 #include "physics/havok_memory.h"
 #include "phys/phys_display_capsule.h"
 
@@ -28,7 +28,7 @@ void phys_display_capsule::get_wireframe_geometry(phys_array<phys_vec4>& lines)
 }
 
 
-// match: 0x6b88e0: buildGeometry matches only unoptimized (11684B; /O2 shrinks it to 3168B)
+// match: 0x6ceb38: buildGeometry matches only unoptimized (11684B; /O2 shrinks it to 3168B)
 #pragma optimize("",off)
 void phys_display_capsule::build_display_geometry()
 {
@@ -226,6 +226,6 @@ void phys_display_capsule::build_display_geometry()
 	m_geometry = wire_body_cap;
 }
 
-// match: 0x6b88e0: re-enable optimization after unoptimized buildGeometry
+// match: 0x6ceb38: re-enable optimization after unoptimized buildGeometry
 #pragma optimize("",on)
 

@@ -1,11 +1,11 @@
 // hkdynamics/hkReportContactMgr.obj: from the records 0x6558f0 0x655928 0x655948 0x655aa0 0x655b60 0x655c28 0x655cc0 0x655d68 0x655d88 0x655ea8 0x655f40 0x655f60
 // @flags /TP /O2 /Oc
-// @address 0x655aa0 ?add_toi_impl@phys_report_contact_manager@@UAA?AW4toi_verdict@phys_contact_manager@@ABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@MAAVphys_contact_point@@PBVphys_simplex_cache@@AAMAAVphys_contact_point_material@@@Z
-// @address 0x655b60 ?remove_toi_impl@phys_report_contact_manager@@UAAXABVphys_collider@@0AAVphys_constraint_owner@@AAVphys_contact_point_material@@@Z
-// @address 0x655cc0 ?process_toi@phys_report_contact_manager@@UAAXAAUphys_toi_event@@MAAV?$phys_array@PAVphys_entity@@@@@Z
-// @address 0x655d68 ??0report_contact_factory@phys_report_contact_manager@@QAA@PAVphys_world@@@Z
-// @address 0x655d88 ?process_contact_impl@phys_report_contact_manager@@UAAXABVphys_collider@@0ABUphys_process_collision_input@@AAUphys_process_collision_data@@@Z
-// @address 0x655ea8 ?create_contact_manager@report_contact_factory@phys_report_contact_manager@@UAAPAVphys_contact_manager@@ABVphys_collider@@0ABUphys_collision_input@@@Z
+// @address 0x66bd80 ?add_toi_impl@phys_report_contact_manager@@UAA?AW4toi_verdict@phys_contact_manager@@ABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@MAAVphys_contact_point@@PBVphys_simplex_cache@@AAMAAVphys_contact_point_material@@@Z
+// @address 0x66be40 ?remove_toi_impl@phys_report_contact_manager@@UAAXABVphys_collider@@0AAVphys_constraint_owner@@AAVphys_contact_point_material@@@Z
+// @address 0x66bfa0 ?process_toi@phys_report_contact_manager@@UAAXAAUphys_toi_event@@MAAV?$phys_array@PAVphys_entity@@@@@Z
+// @address 0x66c048 ??0report_contact_factory@phys_report_contact_manager@@QAA@PAVphys_world@@@Z
+// @address 0x66c068 ?process_contact_impl@phys_report_contact_manager@@UAAXABVphys_collider@@0ABUphys_process_collision_input@@AAUphys_process_collision_data@@@Z
+// @address 0x66c188 ?create_contact_manager@report_contact_factory@phys_report_contact_manager@@UAAPAVphys_contact_manager@@ABVphys_collider@@0ABUphys_collision_input@@@Z
 #include "cseries/crt_xdk.h"
 #include <vectorintrinsics.h>
 #include "phys/phys_dynamics.h"
@@ -26,11 +26,11 @@
 #include "phys/phys_simple_constraint_contact_manager.h"
 #include "phys/phys_simple_contact_data.h"
 #include "phys/phys_statistics_collector.h"
-// @address 0x6558f0 ??0phys_report_contact_manager@@QAA@PAVphys_world@@PAVphys_rigid_body@@1@Z
-// @address 0x655c28 ?remove_contact_point_impl@phys_report_contact_manager@@UAAXGAAVphys_constraint_owner@@@Z
-// @address 0x655f60 ??_Greport_contact_factory@phys_report_contact_manager@@UAAPAXI@Z
-// @address 0x655928 bind_report_contact_world
-// @address 0x655948 ?add_contact_point_impl@phys_report_contact_manager@@UAAGABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@PBVphys_simplex_cache@@AAVphys_contact_point@@@Z
+// @address 0x66bbd0 ??0phys_report_contact_manager@@QAA@PAVphys_world@@PAVphys_rigid_body@@1@Z
+// @address 0x66bf08 ?remove_contact_point_impl@phys_report_contact_manager@@UAAXGAAVphys_constraint_owner@@@Z
+// @address 0x649ec8 ??_Greport_contact_factory@phys_report_contact_manager@@UAAPAXI@Z
+// @address 0x66bc08 bind_report_contact_world
+// @address 0x66bc28 ?add_contact_point_impl@phys_report_contact_manager@@UAAGABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@PBVphys_simplex_cache@@AAVphys_contact_point@@@Z
 
 namespace {
 template<class T> static __forceinline T min_report_delay(T a, T b) { return a < b ? a : b; }
@@ -109,7 +109,7 @@ phys_report_contact_manager::phys_report_contact_manager(phys_world *world, phys
     : phys_dynamics_contact_manager(CONTACT_MANAGER_REPORT)
 {
     init_report_delay(this, agent_body_a, agent_body_b);
-    // match: 0x6558f0: the recorded constructor ends before its shared initialization tail at 0x655928.
+    // match: 0x66bbd0: the recorded constructor ends before its shared initialization tail at 0x655928.
     __assume(0);
 }
 
@@ -226,7 +226,7 @@ extern "C" void bind_report_contact_world(phys_report_contact_manager *manager, 
     manager->m_body_b = agent_body_b;
 }
 
-// @address 0x655f40 ?cleanup@phys_contact_manager@@UAAXXZ
+// @address 0x6d6aa0 ?cleanup@phys_contact_manager@@UAAXXZ
 void phys_contact_manager::cleanup()
 {
     delete this;

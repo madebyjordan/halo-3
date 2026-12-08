@@ -5,10 +5,10 @@
 #include "memory/bitstream.h"
 #include "game/game_types.h"
 #include "game/game_engine_group.h"
-// @address 0x244bb8 ?game_results_statistic_increment@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
-// @address 0x264e28 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x267c98 game_engine_slayer_variant_set_from_definition
+// @address 0x255768 ?game_results_statistic_increment@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
+// @address 0x276278 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x2790b0 game_engine_slayer_variant_set_from_definition
 #include "game/game_results_types.h"
 #include "game/game_results.h"
 
@@ -20,7 +20,7 @@
 #include "game/game_engine_oddball_traits_internals.h"
 #include "game/game_engine_player_traits.h"
 
-// @address 0x268598 ?custom_team_score_stats@c_game_engine_oddball_variant@@UBAXJJJ@Z
+// @address 0x2799b0 ?custom_team_score_stats@c_game_engine_oddball_variant@@UBAXJJJ@Z
 void c_game_engine_oddball_variant::custom_team_score_stats(long team_index, long first_value, long last_value) const
 {
     game_results_statistic_increment(-1, (e_game_team)team_index, _game_results_statistic_oddball_time_with_ball, last_value - first_value);
@@ -78,7 +78,7 @@ static __forceinline void game_engine_oddball_traits_clear_player_traits(c_playe
     game_engine_oddball_traits_clear_sensors(&traits->m_sensor_traits);
 }
 
-// @address 0x268410 ?initialize@c_game_engine_oddball_variant@@UAAXXZ
+// @address 0x279828 ?initialize@c_game_engine_oddball_variant@@UAAXXZ
 void c_game_engine_oddball_variant::initialize()
 {
     c_game_engine_base_variant::initialize();
@@ -145,7 +145,7 @@ void c_game_engine_base_variant::encode(c_bitstream *packet) const
     packet->write_integer("team-scoring-method", get_team_scoring_method(), 3);
 }
 
-// @address 0x2685a8 ?set@c_game_engine_oddball_variant@@QAAXPBV1@@Z
+// @address 0x2799c0 ?set@c_game_engine_oddball_variant@@QAAXPBV1@@Z
 void c_game_engine_oddball_variant::set(const c_game_engine_oddball_variant *variant)
 {
     c_game_engine_base_variant::set(variant);
@@ -162,7 +162,7 @@ void c_game_engine_oddball_variant::set(const c_game_engine_oddball_variant *var
     set_carrier_traits(variant->get_carrier_traits(), true);
 }
 
-// @address 0x268540 ?validate@c_game_engine_oddball_variant@@UAAXXZ
+// @address 0x279958 ?validate@c_game_engine_oddball_variant@@UAAXXZ
 void c_game_engine_oddball_variant::validate()
 {
     c_game_engine_oddball_variant validated;

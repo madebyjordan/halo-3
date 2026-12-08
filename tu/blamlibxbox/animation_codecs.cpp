@@ -5,8 +5,8 @@
 // blamlibxbox/animation_codecs.obj: from the records 0x307b38 0x307b90 0x307bc8 0x307be0 0x307cb0 0x307d58 0x307da0 0x307de0 0x307e20 0x307e48 0x307f08 0x307f68 0x308128 0x308290 0x308398 0x308540 0x3086b0 0x3087c0 0x308988 0x308b00 0x308c18 0x308dc8 0x308f40 0x310668 0x311b00 0x312590
 // @flags /TP /O2 /Oc
 #include "cseries/cseries_types.h"
-// @address 0x6f4a14 __savevmx_124
-// @address 0x6f4cac __restvmx_124
+// @address 0x70abd4 __savevmx_124
+// @address 0x70ae6c __restvmx_124
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include <string.h>
@@ -88,7 +88,7 @@ struct c_keyframe_codec_template
             sa = __vspltw(sa, 0);
             sb = __vspltw(sb, 0);
 #if defined(_XBOX) && !defined(__clang__)
-            // match: 0x307f68: the interpolated pair is indexed off the 0x8202a8e0 base already held for the quantized
+            // match: 0x31dd60: the interpolated pair is indexed off the 0x8202a8e0 base already held for the quantized
             // pair; naming it loads a second base and the byte/word decoders lose 4 bytes or reorder their lvx128 loads
             __vector4 a = animation_codec_detail::animation_codecs_unpack(zero, key,
             k_animation_codec_quantized_rotation_constants[13], k_animation_codec_quantized_rotation_constants[14]);
@@ -152,7 +152,7 @@ struct c_keyframe_codec_template
     }
 
     static __forceinline void decompress_translation(const header_type *header, long node, long frame0, long frame1,
-        // match: 0x308540: __restrict on out pairs the key translation loads ahead of their stores
+        // match: 0x31e338: __restrict on out pairs the key translation loads ahead of their stores
         real w0, real w1, real_orientation *__restrict out)
     {
         unsigned long channel_info =
@@ -214,7 +214,7 @@ struct c_blend_screen_codec
     typedef s_fullframe_codec_header header_type;
 
     static __forceinline void decompress_rotation(const header_type *header, long node, long frame0, long frame1,
-        // match: 0x311b00: __restrict on out hoists the rotation row loads ahead of their stores
+        // match: 0x3278f8: __restrict on out hoists the rotation row loads ahead of their stores
         real w0, real w1, real_orientation *__restrict out)
     {
         const c_raw_data_wrapper<real_quaternion> *rows =
@@ -223,7 +223,7 @@ struct c_blend_screen_codec
     }
 
     static __forceinline void decompress_translation(const header_type *header, long node, long frame0, long frame1,
-        // match: 0x311b00: __restrict on out pairs the translation loads ahead of their stores
+        // match: 0x3278f8: __restrict on out pairs the translation loads ahead of their stores
         real w0, real w1, real_orientation *__restrict out)
     {
         const real *translations = (const real *)((const char *)header + header->translation_stride * node +
@@ -235,7 +235,7 @@ struct c_blend_screen_codec
         real w0, real w1, real_orientation *out)
     {
         const long stride = header->scale_stride;
-        // match: 0x311b00: using memcpy moves the entry copy of r10 from r17 to r18 and grows the decoder by 88 bytes.
+        // match: 0x3278f8: using memcpy moves the entry copy of r10 from r17 to r18 and grows the decoder by 88 bytes.
         *(long *)&out->scale = *(long *)((char *)header +
             (stride * node + header->scale_offset.byte_offset + frame0 * 4));
     }
@@ -325,7 +325,7 @@ struct c_blend_screen_interpolated_codec
 };
 
 
-// @address 0x307b38 animation_codecs_decode_quantized_rotation
+// @address 0x31d970 animation_codecs_decode_quantized_rotation
 void animation_codecs_decode_quantized_rotation(const char *base, long index, long frame0, long frame1, real w0, real w1, __vector4 *out)
 {
     __vector4 v = animation_codec_detail::animation_codecs_unpack(__vzero(), base + (index + 4) * 8,
@@ -333,22 +333,22 @@ void animation_codecs_decode_quantized_rotation(const char *base, long index, lo
     *out = animation_codec_detail::animation_codecs_normalize(v);
 }
 
-// @address 0x307b90 animation_codecs_get_constant_translation
+// @address 0x31d9c8 animation_codecs_get_constant_translation
 void animation_codecs_get_constant_translation(const s_static_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
-    // match: 0x307b90: __restrict on out issues the three translation word loads ahead of their stores
+    // match: 0x31d9c8: __restrict on out issues the three translation word loads ahead of their stores
     real_orientation *__restrict out)
 {
     c_uncompressed_static_data_codec::decompress_translation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x307bc8 animation_codecs_get_constant_scale
+// @address 0x31da00 animation_codecs_get_constant_scale
 void animation_codecs_get_constant_scale(const s_static_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
     real_orientation * out)
 {
     c_uncompressed_static_data_codec::decompress_scale(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x307be0 animation_codecs_compute_fullframe_rotation
+// @address 0x31da18 animation_codecs_compute_fullframe_rotation
 void animation_codecs_compute_fullframe_rotation(const s_fullframe_codec_header *header, long node, long frame0, long frame1,
             real w0, real w1,
     real_orientation * out)
@@ -369,7 +369,7 @@ void animation_codecs_compute_fullframe_rotation(const s_fullframe_codec_header 
     __stvx(animation_codec_detail::animation_codecs_normalize(v), &out->rotation, 0);
 }
 
-// @address 0x307cb0 animation_codecs_compute_fullframe_translation
+// @address 0x31dba8 animation_codecs_compute_fullframe_translation
 void animation_codecs_compute_fullframe_translation(const s_fullframe_codec_header *header, long node, long frame0, long frame1,
             real w0, real w1,
     real_orientation * out)
@@ -382,7 +382,7 @@ void animation_codecs_compute_fullframe_translation(const s_fullframe_codec_head
     animation_codec_detail::animation_codecs_translation_interpolate(&a, &b, w0, &out->translation);
 }
 
-// @address 0x307d58 animation_codecs_compute_fullframe_scale
+// @address 0x31dc50 animation_codecs_compute_fullframe_scale
 void animation_codecs_compute_fullframe_scale(const s_fullframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
     real_orientation * out)
 {
@@ -394,9 +394,9 @@ void animation_codecs_compute_fullframe_scale(const s_fullframe_codec_header *he
     out->scale = (b - a) * w0 + a;
 }
 
-// @address 0x307da0 animation_codecs_get_fullframe_rotation
+// @address 0x32a6b0 animation_codecs_get_fullframe_rotation
 void animation_codecs_get_fullframe_rotation(const s_fullframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
-    // match: 0x307da0: __restrict on out issues the four rotation word loads ahead of their stores
+    // match: 0x32a6b0: __restrict on out issues the four rotation word loads ahead of their stores
     real_orientation *__restrict out)
 {
     const c_raw_data_wrapper<real_quaternion> *rows =
@@ -404,17 +404,17 @@ void animation_codecs_get_fullframe_rotation(const s_fullframe_codec_header *hea
     rows[frame0].decompress(&out->rotation);
 }
 
-// @address 0x307de0 animation_codecs_get_fullframe_translation
+// @address 0x31dcf8 animation_codecs_get_fullframe_translation
 void animation_codecs_get_fullframe_translation(const s_fullframe_codec_header *header, long node, long frame0, long frame1,
             real w0, real w1,
-    // match: 0x307de0: __restrict on out issues the translation word loads ahead of their stores
+    // match: 0x31dcf8: __restrict on out issues the translation word loads ahead of their stores
     real_orientation *__restrict out)
 {
     const real *translations = (const real *)((const char *)header + (header->translation_stride * node + header->translation_offset.byte_offset));
     memcpy(&out->translation, &translations[frame0 * 3], sizeof(real_point3d));
 }
 
-// @address 0x307e20 animation_codecs_get_fullframe_scale
+// @address 0x31dd38 animation_codecs_get_fullframe_scale
 void animation_codecs_get_fullframe_scale(const s_fullframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
     real_orientation * out)
 {
@@ -423,7 +423,7 @@ void animation_codecs_get_fullframe_scale(const s_fullframe_codec_header *header
     values[frame0].decompress(&out->scale);
 }
 
-// @address 0x307e48 animation_codecs_compute_quantized_rotation
+// @address 0x31dae8 animation_codecs_compute_quantized_rotation
 void animation_codecs_compute_quantized_rotation(const s_fullframe_codec_header *header, long node, long frame0, long frame1,
             real w0, real w1,
     real_orientation * out)
@@ -431,14 +431,14 @@ void animation_codecs_compute_quantized_rotation(const s_fullframe_codec_header 
     c_8byte_quantized_rotation_only_interpolated_codec::decompress_rotation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x307f08 animation_codecs_get_quantized_rotation
+// @address 0x31dc98 animation_codecs_get_quantized_rotation
 void animation_codecs_get_quantized_rotation(const s_fullframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
     real_orientation * out)
 {
     c_8byte_quantized_rotation_only_codec::decompress_rotation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x307f68 animation_codecs_decode_byte_rotation_interpolated
+// @address 0x31dd60 animation_codecs_decode_byte_rotation_interpolated
 void animation_codecs_decode_byte_rotation_interpolated(const s_keyframe_codec_header *header, long node, long frame0, long frame1,
             real w0, real w1,
     real_orientation * out)
@@ -446,16 +446,16 @@ void animation_codecs_decode_byte_rotation_interpolated(const s_keyframe_codec_h
     c_byte_keyframe_interpolated_codec::decompress_rotation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x308128 animation_codecs_decode_byte_translation_interpolated
+// @address 0x31df20 animation_codecs_decode_byte_translation_interpolated
 void animation_codecs_decode_byte_translation_interpolated(const s_keyframe_codec_header *header, long node, long frame0,
             long frame1, real w0, real w1,
-    // match: 0x308128: __restrict on out issues the translation word loads ahead of their stores
+    // match: 0x31df20: __restrict on out issues the translation word loads ahead of their stores
     real_orientation *__restrict out)
 {
     c_byte_keyframe_interpolated_codec::decompress_translation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x308290 animation_codecs_decode_byte_scale_interpolated
+// @address 0x31e088 animation_codecs_decode_byte_scale_interpolated
 void animation_codecs_decode_byte_scale_interpolated(const s_keyframe_codec_header *header, long node, long frame0, long frame1,
             real w0, real w1,
     real_orientation * out)
@@ -463,29 +463,29 @@ void animation_codecs_decode_byte_scale_interpolated(const s_keyframe_codec_head
     c_byte_keyframe_interpolated_codec::decompress_scale(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x308398 animation_codecs_decode_byte_rotation
+// @address 0x31e190 animation_codecs_decode_byte_rotation
 void animation_codecs_decode_byte_rotation(const s_keyframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
     real_orientation * out)
 {
     c_byte_keyframe_codec::decompress_rotation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x308540 animation_codecs_decode_byte_translation
+// @address 0x31e338 animation_codecs_decode_byte_translation
 void animation_codecs_decode_byte_translation(const s_keyframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
-    // match: 0x308540: __restrict on out issues the translation word loads ahead of their stores
+    // match: 0x31e338: __restrict on out issues the translation word loads ahead of their stores
     real_orientation *__restrict out)
 {
     c_byte_keyframe_codec::decompress_translation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x3086b0 animation_codecs_decode_byte_scale
+// @address 0x31e4a8 animation_codecs_decode_byte_scale
 void animation_codecs_decode_byte_scale(const s_keyframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
     real_orientation * out)
 {
     c_byte_keyframe_codec::decompress_scale(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x3087c0 animation_codecs_decode_word_rotation_interpolated
+// @address 0x31e5b8 animation_codecs_decode_word_rotation_interpolated
 void animation_codecs_decode_word_rotation_interpolated(const s_keyframe_codec_header *header, long node, long frame0, long frame1,
             real w0, real w1,
     real_orientation * out)
@@ -493,16 +493,16 @@ void animation_codecs_decode_word_rotation_interpolated(const s_keyframe_codec_h
     c_word_keyframe_interpolated_codec::decompress_rotation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x308988 animation_codecs_decode_word_translation_interpolated
+// @address 0x31e780 animation_codecs_decode_word_translation_interpolated
 void animation_codecs_decode_word_translation_interpolated(const s_keyframe_codec_header *header, long node, long frame0,
             long frame1, real w0, real w1,
-    // match: 0x308988: __restrict on out issues the translation word loads ahead of their stores
+    // match: 0x31e780: __restrict on out issues the translation word loads ahead of their stores
     real_orientation *__restrict out)
 {
     c_word_keyframe_interpolated_codec::decompress_translation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x308b00 animation_codecs_decode_word_scale_interpolated
+// @address 0x31e8f8 animation_codecs_decode_word_scale_interpolated
 void animation_codecs_decode_word_scale_interpolated(const s_keyframe_codec_header *header, long node, long frame0, long frame1,
             real w0, real w1,
     real_orientation * out)
@@ -510,22 +510,22 @@ void animation_codecs_decode_word_scale_interpolated(const s_keyframe_codec_head
     c_word_keyframe_interpolated_codec::decompress_scale(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x308c18 animation_codecs_decode_word_rotation
+// @address 0x31ea10 animation_codecs_decode_word_rotation
 void animation_codecs_decode_word_rotation(const s_keyframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
     real_orientation * out)
 {
     c_word_keyframe_codec::decompress_rotation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x308dc8 animation_codecs_decode_word_translation
+// @address 0x31ebc0 animation_codecs_decode_word_translation
 void animation_codecs_decode_word_translation(const s_keyframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
-    // match: 0x308dc8: __restrict on out issues the translation word loads ahead of their stores
+    // match: 0x31ebc0: __restrict on out issues the translation word loads ahead of their stores
     real_orientation *__restrict out)
 {
     c_word_keyframe_codec::decompress_translation(header, node, frame0, frame1, w0, w1, out);
 }
 
-// @address 0x308f40 animation_codecs_decode_word_scale
+// @address 0x31ed38 animation_codecs_decode_word_scale
 void animation_codecs_decode_word_scale(const s_keyframe_codec_header *header, long node, long frame0, long frame1, real w0, real w1,
     real_orientation * out)
 {
@@ -557,7 +557,7 @@ static __forceinline bool animation_codecs_flags_empty(const unsigned long *bits
 static __forceinline long animation_codecs_lowest_set_bit(unsigned long bits)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x310668: k_animation_lowest_set_bit_table is indexed off the 0x8202a8e0 base register held for the
+    // match: 0x326460: k_animation_lowest_set_bit_table is indexed off the 0x8202a8e0 base register held for the
     // rotation constants; naming the table loads a second base and the function shrinks by 40 bytes
     return ((const long *)&k_animation_codec_quantized_rotation_constants[2])[abs((long)(bits & (0 - bits)) % 37)];
 #else
@@ -569,7 +569,7 @@ static __forceinline long animation_codecs_lowest_set_bit(unsigned long bits)
 template<typename t_codec>
 void c_codec_decompressor<t_codec>::decompress_all(const typename t_codec::header_type *header, long node_count,
     unsigned long frame0, unsigned long frame1, real w0, real w1, bool root_only, const unsigned long *animated,
-    // match: 0x310668: __restrict on out removes frame0/animated spills across the node loop
+    // match: 0x326460: __restrict on out removes frame0/animated spills across the node loop
     const unsigned long *requested, unsigned long *flags, real_orientation *__restrict out)
 {
     if (animation_codecs_flags_empty(requested))
@@ -589,7 +589,7 @@ void c_codec_decompressor<t_codec>::decompress_all(const typename t_codec::heade
         {
             __vector4 key_scale = __vzero();
 #if defined(_XBOX) && !defined(__clang__)
-            // match: 0x310668: the interpolated pair is indexed off the quantized pair base register; naming it loads
+            // match: 0x326460: the interpolated pair is indexed off the quantized pair base register; naming it loads
             // a second base and the function grows by 4 bytes
             __vector4 key_bias = k_animation_codec_quantized_rotation_constants[14];
             key_scale = k_animation_codec_quantized_rotation_constants[13];
@@ -851,7 +851,7 @@ void c_codec_decompressor<t_codec>::decompress_all(const typename t_codec::heade
     }
 }
 
-// @address 0x310668 ?decompress_all@?$c_codec_decompressor@U?$c_keyframe_codec_template@GU?$c_raw_data_wrapper@Treal_point3d@@@@U?$c_raw_data_wrapper@M@@$00@@@@SAXPBUs_keyframe_codec_header@@JKKMM_NPBK2PAKPIAUreal_orientation@@@Z
+// @address 0x326460 ?decompress_all@?$c_codec_decompressor@U?$c_keyframe_codec_template@GU?$c_raw_data_wrapper@Treal_point3d@@@@U?$c_raw_data_wrapper@M@@$00@@@@SAXPBUs_keyframe_codec_header@@JKKMM_NPBK2PAKPIAUreal_orientation@@@Z
 template struct c_codec_decompressor<c_word_keyframe_interpolated_codec>;
 
 
@@ -923,7 +923,7 @@ static __forceinline void animation_codecs_blend_screen_rotations(const s_fullfr
 
 static __forceinline void animation_codecs_blend_screen_translations(const s_fullframe_codec_header *header, long node_count,
     unsigned long frame0, unsigned long frame1, real w0, real w1, const unsigned long *animated,
-    // match: 0x311b00: __restrict on out keeps the frame at savegprlr_17
+    // match: 0x3278f8: __restrict on out keeps the frame at savegprlr_17
     const unsigned long *requested, unsigned long word_count, real_orientation *__restrict out)
 {
         long channel_next = 0;
@@ -990,7 +990,7 @@ static __forceinline void animation_codecs_blend_screen_translations(const s_ful
 
 static __forceinline void animation_codecs_blend_screen_scales(const s_fullframe_codec_header *header, long node_count,
     unsigned long frame0, unsigned long frame1, real w0, real w1, const unsigned long *animated,
-    // match: 0x311b00: __restrict on out pins the scale-loop register assignment
+    // match: 0x3278f8: __restrict on out pins the scale-loop register assignment
     const unsigned long *requested, unsigned long word_count, real_orientation *__restrict out)
 {
         long channel_next = 0;
@@ -1057,10 +1057,10 @@ static __forceinline void animation_codecs_blend_screen_scales(const s_fullframe
 
 /* the shared per-flag-word walk: CHANNEL is the running animated-node index of this set, BIT the node within
    the word; a run of nodes animated and requested is copied, animated nodes not requested are skipped */
-// @address 0x311b00 animation_codecs_decode_blend_screen_nodes
+// @address 0x3278f8 animation_codecs_decode_blend_screen_nodes
 void animation_codecs_decode_blend_screen_nodes(const s_fullframe_codec_header *header, long node_count, unsigned long frame0,
     unsigned long frame1, real w0, real w1, bool root_only, const unsigned long *animated,
-    // match: 0x311b00: __restrict on out sets the requested/argument register assignment (r19 vs r20 for requested)
+    // match: 0x3278f8: __restrict on out sets the requested/argument register assignment (r19 vs r20 for requested)
     const unsigned long *requested, unsigned long *flags, real_orientation *__restrict out)
 {
     if (animation_codecs_flags_empty(requested))
@@ -1106,7 +1106,7 @@ static __forceinline void animation_codecs_interpolated_keep_root(flags256 *flag
     flags->m_storage[0] &= 1;
 }
 
-// match: 0x312590: inlining the scale walk here keeps its popcount arithmetic in the skip path.
+// match: 0x328388: inlining the scale walk here keeps its popcount arithmetic in the skip path.
 static __forceinline void decompress_interpolated_scales(const s_fullframe_codec_header *header, long node_count,
     unsigned long frame0, unsigned long frame1, real w0, real w1, const s_node_flag_sets *animated,
     const flags256 *requested, unsigned long word_count, real_orientation *out)
@@ -1184,11 +1184,11 @@ static __forceinline void decompress_interpolated_scales(const s_fullframe_codec
     }
 }
 
-// @address 0x312590 animation_codecs_decode_blend_screen_nodes_interpolated
+// @address 0x328388 animation_codecs_decode_blend_screen_nodes_interpolated
 extern "C" void animation_codecs_decode_blend_screen_nodes_interpolated(const s_fullframe_codec_header *header, long node_count,
     unsigned long frame0, unsigned long frame1, real w0, real w1, bool root_only,
     const s_node_flag_sets *animated, const flags256 *requested, s_node_flag_sets *flags,
-    // match: 0x312590: __restrict on out keeps the 32B of node-loop reloads that follow the out stores
+    // match: 0x328388: __restrict on out keeps the 32B of node-loop reloads that follow the out stores
     real_orientation *__restrict out)
 {
     if (!animation_codecs_interpolated_flags_empty(requested))
@@ -1526,7 +1526,7 @@ void byteswap_animation(s_animation_codec_header *, long, bool)
 }
 }
 
-// @address 0x79d838 ?g_codec_descriptions@@3PAVc_codec_description@@A
+// @address 0x7bd880 ?g_codec_descriptions@@3PAVc_codec_description@@A
 c_codec_description g_codec_descriptions[] =
 {
     {

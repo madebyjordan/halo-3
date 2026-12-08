@@ -1,11 +1,11 @@
-// @address 0x59f830 ReadFileEx
+// @address 0x5b59d0 ReadFileEx
 // blamlibxbox/cache_file_bulk_reader.obj: from the records 0x84d28 0x84dd0 0x84fa8 0x101960 0x101af8 0x1b3510 0x21a7a0 0x21aba0 0x21aec0 0x21afb8 0x21b050 0x21b158 0x21b438 0x21b5d0 0x21b6e8 0x21b6f8 0x21b788 0x70b8d0 0x21b1d8
 // @flags /TP /O2 /Oc
-// @address 0x84dd0 ?update_with_quantum_entanglement@c_asynchronous_io_arena@@QAAX_N@Z
-// @address 0x101af8 ?submit_async_read@c_asynchronous_io_arena@@QAA_NJKKV?$c_basic_buffer@X@@PAVc_asynchronous_io_marker@@@Z
-// @address 0x21a7a0 ?close_file@c_asynchronous_io_arena@@QAAXJ@Z
-// @address 0x21aba0 ?update@c_sound_cache_bulk_reader@@UAAXK@Z
-// @address 0x3e478 ??_7c_sound_cache_file_reader@@6B@
+// @address 0x94dd0 ?update_with_quantum_entanglement@c_asynchronous_io_arena@@QAAX_N@Z
+// @address 0x1119c0 ?submit_async_read@c_asynchronous_io_arena@@QAA_NJKKV?$c_basic_buffer@X@@PAVc_asynchronous_io_marker@@@Z
+// @address 0x22b2e8 ?close_file@c_asynchronous_io_arena@@QAAXJ@Z
+// @address 0x22b6e8 ?update@c_sound_cache_bulk_reader@@UAAXK@Z
+// @address 0x3ea90 ??_7c_sound_cache_file_reader@@6B@
 
 #include <xtl.h>
 #include "cseries/crt_xdk.h"
@@ -32,7 +32,7 @@
 #include "cache/cache_file_bulk_reader_dependencies.h"
 #include "cache/cache_file_bulk_reader_state_types.h"
 
-// @address 0x75deb0 g_asynchronous_io_arena
+// @address 0x77dee0 g_asynchronous_io_arena
 c_asynchronous_io_arena g_asynchronous_io_arena = { INVALID_HANDLE_VALUE, { 0 }, { 0 }, 0, { 0, 0, -1, 0 } };
 
 #include "cache/cache_file_resource_element_set.h"
@@ -73,7 +73,7 @@ static __forceinline void cache_file_bulk_reader_set_io_status(c_asynchronous_io
     _InterlockedExchange(&marker->io_status, status);
 }
 
-// @address 0x84d28 ?update_bulk_reader@c_cache_file_tag_resource_runtime_manager_storage@@QAAXXZ
+// @address 0x94d28 ?update_bulk_reader@c_cache_file_tag_resource_runtime_manager_storage@@QAAXXZ
 void c_cache_file_tag_resource_runtime_manager_storage::update_bulk_reader()
 {
     g_asynchronous_io_arena.update_with_quantum_entanglement(false);
@@ -130,7 +130,7 @@ void c_asynchronous_io_arena::update_with_quantum_entanglement(bool block_on_com
     } while (ok && !block_on_completion_port && outstanding_io_requests > 0);
 }
 
-// @address 0x84fa8 cache_file_bulk_reader_complete_request
+// @address 0x94fa8 cache_file_bulk_reader_complete_request
 void cache_file_bulk_reader_complete_request(s_cache_file_tag_resource_page_request *request, s_cache_file_tag_resource_page_state *state)
 {
     long slot;
@@ -146,7 +146,7 @@ void cache_file_bulk_reader_complete_request(s_cache_file_tag_resource_page_requ
     } else if ((slot & (int)0x80000000) == 0) {
         slot_source = state->sources[slot];
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x84fa8: one argument keeps r5/r6 unset before the slot 3 bctrl
+        // match: 0x94fa8: one argument keeps r5/r6 unset before the slot 3 bctrl
         slot_source->handle(source);
 #else
         slot_source->handle(source, 0, 0);
@@ -219,7 +219,7 @@ static __forceinline long cache_file_bulk_reader_first_slot(unsigned long mask)
     return 31 - _CountLeadingZeros(mask & -mask);
 }
 
-// @address 0x1b3510 ?submit_resource_read@c_cache_file_tag_resource_runtime_manager_storage@@QAAEJEJJV?$c_basic_buffer@X@@PAVc_asynchronous_io_marker@@@Z
+// @address 0x1c34f0 ?submit_resource_read@c_cache_file_tag_resource_runtime_manager_storage@@QAAEJEJJV?$c_basic_buffer@X@@PAVc_asynchronous_io_marker@@@Z
 unsigned char c_cache_file_tag_resource_runtime_manager_storage::submit_resource_read(
     long index, unsigned char high_priority, long offset, long size, c_basic_buffer<void> buffer, c_asynchronous_io_marker *marker)
 {
@@ -321,7 +321,7 @@ static void cache_file_bulk_reader_initialize_slots(s_cache_file_bulk_reader_slo
     }
 }
 
-// @address 0x21aec0 cache_file_bulk_reader_initialize_hash_state
+// @address 0x22ba08 cache_file_bulk_reader_initialize_hash_state
 void cache_file_bulk_reader_initialize_hash_state(s_sound_cache_hash_state *state, unsigned long read_size, c_basic_buffer<void> buffer,
     c_sound_cache_hash_source *source, bool hash_enabled)
 {
@@ -338,7 +338,7 @@ void cache_file_bulk_reader_initialize_hash_state(s_sound_cache_hash_state *stat
     state->hash_enabled = hash_enabled;
 }
 
-// @address 0x21afb8 cache_file_bulk_reader_test_expected_hash
+// @address 0x22bb00 cache_file_bulk_reader_test_expected_hash
 bool cache_file_bulk_reader_test_expected_hash(s_sound_cache_hash_state *state, const void *expected_digest)
 {
     bool result = false;
@@ -353,7 +353,7 @@ bool cache_file_bulk_reader_test_expected_hash(s_sound_cache_hash_state *state, 
     return result;
 }
 
-// @address 0x21b050 cache_file_bulk_reader_finish_pending_reads
+// @address 0x22bb98 cache_file_bulk_reader_finish_pending_reads
 void cache_file_bulk_reader_finish_pending_reads(s_sound_cache_hash_state *state, void *reader_address)
 {
     c_sound_cache_reader *reader = static_cast<c_sound_cache_reader *>(reader_address);
@@ -378,13 +378,13 @@ void cache_file_bulk_reader_finish_pending_reads(s_sound_cache_hash_state *state
     }
 }
 
-// @address 0x21b6e8 ?update@c_sound_cache_file_reader@@UAAXK@Z
+// @address 0x22c230 ?update@c_sound_cache_file_reader@@UAAXK@Z
 void c_sound_cache_file_reader::update(unsigned long timeout_milliseconds)
 {
     SleepEx(timeout_milliseconds, 1);
 }
 
-// @address 0x21b6f8 ?read_complete@c_sound_cache_file_reader@@UAA_NJPAKPA_N@Z
+// @address 0x22c240 ?read_complete@c_sound_cache_file_reader@@UAA_NJPAKPA_N@Z
 bool c_sound_cache_file_reader::read_complete(long request_index, unsigned long *bytes_read, bool *success)
 {
     bool complete = m_completions[request_index].done.peek() != 0;
@@ -410,7 +410,7 @@ bool c_sound_cache_file_reader::read_complete(long request_index, unsigned long 
 
 
 // 0x21b788
-// @address 0x21b788 ?cache_file_bulk_reader_handle_async_read@@YA?AW4e_async_completion@@PAUs_async_task@@PAXJ@Z
+// @address 0x22c2d0 ?cache_file_bulk_reader_handle_async_read@@YA?AW4e_async_completion@@PAUs_async_task@@PAXJ@Z
 e_async_completion cache_file_bulk_reader_handle_async_read(s_async_task *task, void *data, long data_size)
 {
     s_sound_cache_async_hash_request *request = static_cast<s_sound_cache_async_hash_request *>(data);
@@ -469,7 +469,7 @@ e_async_completion cache_file_bulk_reader_handle_async_read(s_async_task *task, 
 }
 
 
-// @address 0x101960 ?submit_indirect_async_read@c_asynchronous_io_arena@@QAA_NPAVc_indirect_cache_file_location_atlas@@PBUs_indirect_cache_file_read_request@@PAVc_asynchronous_io_marker@@@Z
+// @address 0x111828 ?submit_indirect_async_read@c_asynchronous_io_arena@@QAA_NPAVc_indirect_cache_file_location_atlas@@PBUs_indirect_cache_file_read_request@@PAVc_asynchronous_io_marker@@@Z
 bool c_asynchronous_io_arena::submit_indirect_async_read(
     c_indirect_cache_file_location_atlas *atlas, const s_indirect_cache_file_read_request *request, c_asynchronous_io_marker *marker)
 {
@@ -482,7 +482,7 @@ bool c_asynchronous_io_arena::submit_indirect_async_read(
 }
 
 
-// @address 0x21b5d0 ?start_read@c_sound_cache_file_reader@@UAA_NV?$c_basic_buffer@X@@KPAKJ@Z
+// @address 0x22c118 ?start_read@c_sound_cache_file_reader@@UAA_NV?$c_basic_buffer@X@@KPAKJ@Z
 bool c_sound_cache_file_reader::start_read(c_basic_buffer<void> buffer, unsigned long offset, unsigned long *bytes_read, long request_index)
 {
     bool result = false;
@@ -518,7 +518,7 @@ bool c_sound_cache_file_reader::start_read(c_basic_buffer<void> buffer, unsigned
 }
 
 
-// @address 0x70b8d0 asynchronous_io_arena_dispose
+// @address 0x721aa0 asynchronous_io_arena_dispose
 void asynchronous_io_arena_dispose(void)
 {
     for (long file_index = 0; file_index < 32; file_index++) {
@@ -541,7 +541,7 @@ __attribute__((constructor)) static void asynchronous_io_arena_initialize(void)
 #endif
 
 
-// @address 0x21b158 cache_file_bulk_reader_update_hash_state
+// @address 0x22bca0 cache_file_bulk_reader_update_hash_state
 void cache_file_bulk_reader_update_hash_state(s_sound_cache_hash_state *state, c_sound_cache_reader *reader)
 {
     if (!state->read_failed)
@@ -552,7 +552,7 @@ void cache_file_bulk_reader_update_hash_state(s_sound_cache_hash_state *state, c
         cache_file_bulk_reader_finish_pending_reads(state, reader);
 }
 
-// @address 0x21b1d8 cache_file_bulk_reader_update_reads
+// @address 0x22bd20 cache_file_bulk_reader_update_reads
 extern "C" void cache_file_bulk_reader_update_reads(s_sound_cache_hash_state *state, void *reader)
 {
     s_sound_cache_hash_state * state_loc = state;
@@ -619,7 +619,7 @@ extern "C" void cache_file_bulk_reader_update_reads(s_sound_cache_hash_state *st
     }
 }
 
-// @address 0x21b438 cache_file_bulk_reader_update_hash
+// @address 0x22bf80 cache_file_bulk_reader_update_hash
 extern "C" void cache_file_bulk_reader_update_hash(s_sound_cache_hash_state *state)
 {
     s_cache_file_bulk_reader_slot_set *slots = &state->slots;

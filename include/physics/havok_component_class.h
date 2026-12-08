@@ -95,7 +95,7 @@ public:
         ~c_rigid_body();
     };
 
-    // match: 0x250618: defer inplace element construction until the owner's placement-new, preserving the null guard and store batches.
+    // match: 0x261b30: defer inplace element construction until the owner's placement-new, preserving the null guard and store batches.
     class c_rigid_body_inplace_array : public phys_array<c_rigid_body> {
     public:
         char m_storage[sizeof(c_rigid_body)];
@@ -172,7 +172,7 @@ public:
     long get_body_in_phantom_count() const;
     const bool records_contact_points() const { return (m_flags & 1) != 0; }
     const bool is_physics_model_havok_component() const { return ((m_flags >> 8) & 1) != 0; }
-    // match: 0x109290: the owner's direct body accessor preserves calculate_impulse's vector-register colouring.
+    // match: 0x119158: the owner's direct body accessor preserves calculate_impulse's vector-register colouring.
     phys_rigid_body *havok_component_get_rigid_body(long index) { return m_rigid_bodies[index].m_rigid_body; }
     phys_rigid_body *get_rigid_body(long index) { return m_rigid_bodies[index].get_rigid_body(); }
     c_havok_contact_point *get_contact_point(long rigid_body_index, long contact_point_index)
@@ -288,12 +288,12 @@ public:
         return m_rigid_bodies[rigid_body_index].get_physics_model_rigid_body_index(index);
     }
     bool get_rigid_body_is_dynamic(long rigid_body_index) const;
-    // match: 0x578140: compare the SDK motion value directly, preserving the owner inline body in vehicle physics.
+    // match: 0x591f08: compare the SDK motion value directly, preserving the owner inline body in vehicle physics.
     bool get_rigid_body_is_fixed(long rigid_body_index) const
     {
         return m_rigid_bodies[rigid_body_index].m_rigid_body->get_motion_type() == phys_motion::MOTION_FIXED;
     }
-    // match: 0x25a5e8: compare the SDK motion value directly; hkEnum equality introduces an hkBool temporary and moves utility address operands.
+    // match: 0x26baf8: compare the SDK motion value directly; hkEnum equality introduces an hkBool temporary and moves utility address operands.
     bool get_rigid_body_is_keyframed(long rigid_body_index) const
     {
         return m_rigid_bodies[rigid_body_index].m_rigid_body->get_motion_type() == phys_motion::MOTION_KEYFRAMED;
@@ -304,7 +304,7 @@ public:
     void set_rigid_body_angular_velocity(long rigid_body_index, const real_vector3d *velocity);
     void rigid_body_apply_acceleration(long rigid_body_index, const real_vector3d *acceleration);
     void rigid_body_apply_acceleration_at_point(long rigid_body_index, const real_point3d *point, const real_vector3d *acceleration);
-    // match: 0xf1308: retain the owner inline flag read; the nested reference accessor moves vehicle array address operands.
+    // match: 0x1011d0: retain the owner inline flag read; the nested reference accessor moves vehicle array address operands.
     bool get_rigid_body_has_infinite_inertia_tensor(long rigid_body_index) const { return (m_rigid_bodies[rigid_body_index].m_flags & 2) != 0; }
     float get_rigid_body_mass(long rigid_body_index);
     s_powered_chain_link_reference find_powered_chain_reference_connecting_nodes(long node_a, long node_b);

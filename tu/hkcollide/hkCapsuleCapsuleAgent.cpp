@@ -1,11 +1,11 @@
 // hkcollide/hkCapsuleCapsuleAgent.obj: from the records 0x62c1c8 0x62c240 0x62c2b8 0x62c4f0 0x62c508 0x62c6d8 0x62c898 0x62ca88 0x62cc78 0x62cce0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x62c1c8 ?create_capsule_capsule_agent@phys_capsule_capsule_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x62c240 ?cleanup@phys_capsule_capsule_agent@@UAAXAAVphys_constraint_owner@@@Z
-// @address 0x62c4f0 ?get_penetrations@phys_capsule_capsule_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x62c508 ?get_three_closest_points_inl@@YAXABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_point@@@Z
-// @address 0x62cc78 ?register_agent@phys_capsule_capsule_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x642330 ?create_capsule_capsule_agent@phys_capsule_capsule_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x6423a8 ?cleanup@phys_capsule_capsule_agent@@UAAXAAVphys_constraint_owner@@@Z
+// @address 0x642658 ?get_penetrations@phys_capsule_capsule_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x642670 ?get_three_closest_points_inl@@YAXABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_point@@@Z
+// @address 0x642de0 ?register_agent@phys_capsule_capsule_agent@@SAXPAVphys_dispatcher@@@Z
 #define PHYS_CONFIG_SIMD 1
 #define PHYS_LEGACY_COMPAT 1
 #include "physics/havok_memory.h"
@@ -305,7 +305,7 @@
  }
 
 
-// @address 0x62ca88 ?static_closest_points@phys_capsule_capsule_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x642bf0 ?static_closest_points@phys_capsule_capsule_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void PHYS_CALL phys_capsule_capsule_agent::static_closest_points(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_hit_collector &collector)
 {
@@ -321,7 +321,7 @@ void PHYS_CALL phys_capsule_capsule_agent::static_closest_points(
         collector.add_hit(event);
 }
 
-// @address 0x62c6d8 ?get_closest_point_internal@@YA?AW4phys_result@@ABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_contact_point@@@Z
+// @address 0x642840 ?get_closest_point_internal@@YA?AW4phys_result@@ABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_contact_point@@@Z
 phys_result PHYS_CALL get_closest_point_internal(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_contact_point &capsule_closest_point)
 {
@@ -336,7 +336,7 @@ phys_result PHYS_CALL get_closest_point_internal(const phys_collision_proxy &age
 }
 
 
-// @address 0x62c898 ?get_closest_points@phys_capsule_capsule_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x642a00 ?get_closest_points@phys_capsule_capsule_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_capsule_capsule_agent::get_closest_points(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_hit_collector &collector)
 {
@@ -353,7 +353,7 @@ void phys_capsule_capsule_agent::get_closest_points(const phys_collision_proxy &
 }
 
 
-// @address 0x62c2b8 ?static_penetrations@phys_capsule_capsule_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x642420 ?static_penetrations@phys_capsule_capsule_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void PHYS_CALL phys_capsule_capsule_agent::static_penetrations(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_proxy_pair_collector &collector)
 {
@@ -374,7 +374,7 @@ void PHYS_CALL phys_capsule_capsule_agent::static_penetrations(
         collector.add_proxy_pair(agent_body_a, agent_body_b);
 }
 
-// @address 0x62cce0 ?process_collision@phys_capsule_capsule_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x642e48 ?process_collision@phys_capsule_capsule_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_capsule_capsule_agent::process_collision(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_process_collision_input &input,
         phys_process_collision_output &result)

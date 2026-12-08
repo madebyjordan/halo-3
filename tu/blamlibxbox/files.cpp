@@ -1,15 +1,15 @@
 // blamlibxbox/files.obj: from the records 0x1aec40 0x1aecc0 0x1aed20 0x1aee60 0x228248
 // @flags /TP /O2 /Oc
-// @address 0x1aec40 ?file_reference_create_from_path@@YAPAUs_file_reference@@PAU1@PBD_N@Z
-// @address 0x1aecc0 ?file_reference_set_name@@YAPAUs_file_reference@@PAU1@PBD@Z
-// @address 0x1aed20 ?file_reference_get_name@@YAPADPBUs_file_reference@@KPADJ@Z
-// @address 0x1aee60 ?file_create_parent_directories_if_not_present@@YA_NPBUs_file_reference@@@Z
-// @address 0x228248 file_initialize_save_directory
+// @address 0x1bec20 ?file_reference_create_from_path@@YAPAUs_file_reference@@PAU1@PBD_N@Z
+// @address 0x1beca0 ?file_reference_set_name@@YAPAUs_file_reference@@PAU1@PBD@Z
+// @address 0x1bed00 ?file_reference_get_name@@YAPADPBUs_file_reference@@KPADJ@Z
+// @address 0x1bee40 ?file_create_parent_directories_if_not_present@@YA_NPBUs_file_reference@@@Z
+// @address 0x238df8 file_initialize_save_directory
 #include <string.h>
 #include "tag_files/files.h"
 #include "tag_files/files_windows.h"
 
-// @address 0x58e5c0 memset
+// @address 0x5a4760 memset
 
 #include "tag_files/file_reference.h"
 #include "interface/gui_pregame_selection_transfer_storage.h"
@@ -18,8 +18,8 @@ extern "C" {
 char g_pregame_selection_file_transfer_storage[800];
 }
 
-// @address 0x3e674 k_saved_game_autosave_directory
-// @rdata 0x8203e674..0x8203e688
+// @address 0x3ecb4 k_saved_game_autosave_directory
+// @rdata 0x8203ecb4..0x8203ecc8
 extern "C" {
 const char k_saved_game_autosave_directory[20] = "cache1:\\autosave";
 }

@@ -1,8 +1,8 @@
 // hkdynamics/hkPhysicsCommandMachine.obj: from the records 0x664078 0x6640c0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x664078 ?add_constraint_to_locked_island@@YAXPAVphys_world@@PAVphys_constraint@@H@Z
-// @address 0x6640c0 ?phys_command_machine_process@@YAXPAVphys_world@@PAUphys_physics_command@@H@Z
+// @address 0x67a398 ?add_constraint_to_locked_island@@YAXPAVphys_world@@PAVphys_constraint@@H@Z
+// @address 0x67a3e0 ?phys_command_machine_process@@YAXPAVphys_world@@PAUphys_physics_command@@H@Z
 
 #include "phys/phys_physics_command_machine.h"
 #include "phys/phys_dynamics.h"

@@ -31,13 +31,13 @@
 #include "objects/object_placement.h"
 #include "units/unit_control.h"
 #include "units/unit_types.h"
-// @address 0x9d338 ?compute_composite_attenuation@@YAMMMMMM@Z
-// @address 0x279760 aim_assist_teamless_vehicle_should_be_aimed_at
-// @address 0x2798d0 aim_assist_teamless_vehicle_has_passenger
-// @address 0x27a2e8 ?pill_compute_autoaim_target@@YAXPBTreal_point3d@@PBTreal_vector3d@@M01PAT1@@Z
-// @address 0x27a098 ?aim_assist_evaluate_target@@YA_NPBUaim_assist_parameters@@MPAUs_aim_assist_target@@@Z
-// @address 0x27a490 ?compare_targets@@YAHPBX0@Z
-// @address 0x27a5e0 ?aim_assist_clear_line_of_sight@@YA_NPBTreal_point3d@@0MJJ_N@Z
+// @address 0xad118 ?compute_composite_attenuation@@YAMMMMMM@Z
+// @address 0x28ab88 aim_assist_teamless_vehicle_should_be_aimed_at
+// @address 0x28acf8 aim_assist_teamless_vehicle_has_passenger
+// @address 0x28b710 ?pill_compute_autoaim_target@@YAXPBTreal_point3d@@PBTreal_vector3d@@M01PAT1@@Z
+// @address 0x28b4c0 ?aim_assist_evaluate_target@@YA_NPBUaim_assist_parameters@@MPAUs_aim_assist_target@@@Z
+// @address 0x28b8b8 ?compare_targets@@YAHPBX0@Z
+// @address 0x28ba08 ?aim_assist_clear_line_of_sight@@YA_NPBTreal_point3d@@0MJJ_N@Z
 #include <math.h>
 #include "game/players.h"
 #include "game/player_access.h"
@@ -158,8 +158,8 @@ static __forceinline float aim_assist_compute_attenuation(float value, float sta
         return (end - value) / (end - start);
 }
 
-// @address 0x9c390 ?objects_in_clusters_by_indices@@YAJKKKJPBUs_cluster_reference@@JPAJ@Z
-// @address 0x279a20 ?aim_assist_compute_targets_from_object@@YAJPBUaim_assist_parameters@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@JAAV?$c_static_array@Us_aim_assist_target@@$0EA@@@@Z
+// @address 0xac168 ?objects_in_clusters_by_indices@@YAJKKKJPBUs_cluster_reference@@JPAJ@Z
+// @address 0x28ae48 ?aim_assist_compute_targets_from_object@@YAJPBUaim_assist_parameters@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@JAAV?$c_static_array@Us_aim_assist_target@@$0EA@@@@Z
 static __forceinline long unit_inventory_weapon_from_datum(unit_datum *unit, long slot)
 {
     long result=-1;
@@ -207,7 +207,7 @@ static __forceinline bool aim_assist_object_in_cone(long index,const real_point3
 
 
 
-// @address 0xa2c28 ?aim_assist_targeting_encode@@YAXPAVc_bitstream@@PBUs_aim_assist_targeting_result@@@Z
+// @address 0xb2a08 ?aim_assist_targeting_encode@@YAXPAVc_bitstream@@PBUs_aim_assist_targeting_result@@@Z
 void aim_assist_targeting_encode(c_bitstream *bitstream, const s_aim_assist_targeting_result *aim_assist)
 {
     if ((aim_assist->flags & 2) || aim_assist->target_object_index != -1)
@@ -222,7 +222,7 @@ void aim_assist_targeting_encode(c_bitstream *bitstream, const s_aim_assist_targ
         bitstream->write_integer("flags", aim_assist->flags, 3);
         if (aim_assist->flags & 4)
 #if defined(_XBOX) && !defined(__clang__)
-            // match: 0xa2c28: 15.0f is read at +0x9c0 off the r29 pool base the zero loads share
+            // match: 0xb2a08: 15.0f is read at +0x9c0 off the r29 pool base the zero loads share
             // (a literal drops r29 and shrinks the frame)
             bitstream->write_vector("lead-vector", &aim_assist->lead_vector, k_real_hundredth_storage,
                 k_real_constant_pool_one[624], 8);
@@ -249,7 +249,7 @@ void aim_assist_targeting_encode(c_bitstream *bitstream, const s_aim_assist_targ
     }
 }
 
-// @address 0x99f30 ?aim_assist_get_target_position@@YAXJJPATreal_point3d@@@Z
+// @address 0xa9d08 ?aim_assist_get_target_position@@YAXJJPATreal_point3d@@@Z
 void aim_assist_get_target_position(long object_index, long target_index, union real_point3d * point)
 {
     bool found = false;
@@ -289,10 +289,10 @@ inline float compute_composite_attenuation(float distance, float max_distance, f
         aim_assist_compute_attenuation(angle, start_angle, max_angle);
 }
 
-// @address 0x8c4270 g_aim_assist_parameters
+// @address 0x8e62c8 g_aim_assist_parameters
 const aim_assist_parameters *g_aim_assist_parameters;
 
-// @address 0x279120 ?aim_assist_compute@@YA_NPBUaim_assist_parameters@@PBTreal_point3d@@PBTreal_vector3d@@JW4e_game_team@@JPAUs_aim_assist_target@@@Z
+// @address 0x28a548 ?aim_assist_compute@@YA_NPBUaim_assist_parameters@@PBTreal_point3d@@PBTreal_vector3d@@JW4e_game_team@@JPAUs_aim_assist_target@@@Z
 bool aim_assist_compute(const aim_assist_parameters *parameters, const real_point3d *point, const real_vector3d *direction,
     long object_index, e_game_team team, long flag, s_aim_assist_target *target)
 {
@@ -321,7 +321,7 @@ bool aim_assist_compute(const aim_assist_parameters *parameters, const real_poin
     }
     return result;
 }
-// @address 0x279258 ?find_aim_assist_targets@@YAJPBUaim_assist_parameters@@Us_cluster_reference@@PBTreal_point3d@@PBTreal_vector3d@@JW4e_game_team@@JAAV?$c_static_array@Us_aim_assist_target@@$0EA@@@@Z
+// @address 0x28a680 ?find_aim_assist_targets@@YAJPBUaim_assist_parameters@@Us_cluster_reference@@PBTreal_point3d@@PBTreal_vector3d@@JW4e_game_team@@JAAV?$c_static_array@Us_aim_assist_target@@$0EA@@@@Z
 long find_aim_assist_targets(const aim_assist_parameters *parameters, s_cluster_reference cluster, const real_point3d *point,
     const real_vector3d *direction, long object_index, e_game_team team, long flag, c_static_array<s_aim_assist_target, 64> &targets)
 {
@@ -346,7 +346,7 @@ long find_aim_assist_targets(const aim_assist_parameters *parameters, s_cluster_
     }
     return target_count;
 }
-// @address 0x279418 ?find_aim_assist_targets_recursive@@YAJPBUaim_assist_parameters@@JPBTreal_point3d@@PBTreal_vector3d@@MMMJW4e_game_team@@JJAAV?$c_static_array@Us_aim_assist_target@@$0EA@@@@Z
+// @address 0x28a840 ?find_aim_assist_targets_recursive@@YAJPBUaim_assist_parameters@@JPBTreal_point3d@@PBTreal_vector3d@@MMMJW4e_game_team@@JJAAV?$c_static_array@Us_aim_assist_target@@$0EA@@@@Z
 long find_aim_assist_targets_recursive(const aim_assist_parameters *parameters, long object_index, const real_point3d *point,
     const real_vector3d *direction, float range, float sine, float cosine, long source_index, e_game_team team, long flag,
     long target_count, c_static_array<s_aim_assist_target, 64> &targets)
@@ -371,7 +371,7 @@ long find_aim_assist_targets_recursive(const aim_assist_parameters *parameters, 
     } while (object_index!=-1);
     return target_count;
 }
-// @address 0x279580 ?aim_assist_object_should_be_aimed_at@@YA_NJJJW4e_game_team@@PA_N@Z
+// @address 0x28a9a8 ?aim_assist_object_should_be_aimed_at@@YA_NJJJW4e_game_team@@PA_N@Z
 bool aim_assist_object_should_be_aimed_at(long object_index,long source_index,long ignored_index,e_game_team team,bool *friendly)
 {
     bool result=true;
@@ -435,8 +435,8 @@ extern "C" bool aim_assist_teamless_vehicle_should_be_aimed_at(long vehicle_inde
     return result;
 }
 
-// match: 0x2798d0: the seat flag is read the way the unit's former private c_flags::test did (bool from shift-and-1);
-// match: 0x2798d0: preserve the shift-and-1 instruction sequence for the seat flag.
+// match: 0x28acf8: the seat flag is read the way the unit's former private c_flags::test did (bool from shift-and-1);
+// match: 0x28acf8: preserve the shift-and-1 instruction sequence for the seat flag.
 static __forceinline bool aim_assist_seat_flag_test(const unit_seat *seat, long bit) { return ((seat->flags >> bit) & 1) != 0; }
 
 extern "C" {
@@ -468,10 +468,10 @@ bool aim_assist_evaluate_target(const aim_assist_parameters *parameters, float s
         real_vector3d reverse_direction;
         negate_vector3d(&target->direction, &reverse_direction);
         float cosine = dot_product3d(&reverse_direction, &target->forward);
-// match: 0x27a098: keeps the call to arccosine at 0x27a128 after the dot product is clamped.
+// match: 0x28b4c0: keeps the call to arccosine at 0x27a128 after the dot product is clamped.
 #pragma inline_depth(0)
         eligible = ::arccosine(PIN(cosine, -1.0f, 1.0f)) <= target->cone_angle;
-// match: 0x27a5e0: leaving inlining disabled moves the collision line test from 0x27a718 to 0x27a730.
+// match: 0x28ba08: leaving inlining disabled moves the collision line test from 0x27a718 to 0x27a730.
 #pragma inline_depth()
     }
     if (eligible && strength == 0.0f)
@@ -605,7 +605,7 @@ bool aim_assist_clear_line_of_sight(const real_point3d *source_point, const real
         return !havok_ray_cast_in_world(&ray_test, 11, shooter_havok_index, destination_havok_index);
     }
     collision_result line_collision;
-    // match: 0x27a5e0: share invalid-material initialization with the root sentinel.
+    // match: 0x28ba08: share invalid-material initialization with the root sentinel.
     int destination_root_index = line_collision.global_material.m_index = -1;
     while (walk_object_index != -1)
     {
@@ -615,9 +615,9 @@ bool aim_assist_clear_line_of_sight(const real_point3d *source_point, const real
     return !collision_test_line(k_aim_assist_los_collision_flags, source_point, destination_point,
         shooter_object_index, destination_root_index, &line_collision);
 }
-// @address 0x27a740 ?aim_assist_object_get_translational_velocity@@YAXJ_NPATreal_vector3d@@PIAJ22@Z
+// @address 0x28bb68 ?aim_assist_object_get_translational_velocity@@YAXJ_NPATreal_vector3d@@PIAJ22@Z
 void aim_assist_object_get_translational_velocity(long object_index, bool subtract_inherited, real_vector3d *velocity,
-    // match: 0x27a740: pointer __restrict qualifier prevents alias reload
+    // match: 0x28bb68: pointer __restrict qualifier prevents alias reload
     long *__restrict early_mover_index, long *__restrict support_object_index, long *__restrict support_rigid_body_index)
 {
     bool success=false;
@@ -753,7 +753,7 @@ static __forceinline bool aim_assist_object_can_be_considered(long object_index)
     return result;
 }
 
-// @address 0x27a9f8 ?aim_assist_from_targeting@@YA_NPBUaim_assist_parameters@@PBTreal_point3d@@PBTreal_vector3d@@JJW4e_game_team@@PBUs_aim_assist_targeting_result@@PAUs_aim_assist_target@@@Z
+// @address 0x28be20 ?aim_assist_from_targeting@@YA_NPBUaim_assist_parameters@@PBTreal_point3d@@PBTreal_vector3d@@JJW4e_game_team@@PBUs_aim_assist_targeting_result@@PAUs_aim_assist_target@@@Z
 bool aim_assist_from_targeting(const aim_assist_parameters *parameters, const real_point3d *point, const real_vector3d * vector, long source_index,
     long ignored_index, e_game_team team, const s_aim_assist_targeting_result *targeting_result, s_aim_assist_target *target)
 {
@@ -803,9 +803,9 @@ bool aim_assist_from_targeting(const aim_assist_parameters *parameters, const re
     return result;
 }
 
-// @address 0x27ac38 aim_assist_retrieve_targeting_info
+// @address 0x28c060 aim_assist_retrieve_targeting_info
 extern "C" bool aim_assist_retrieve_targeting_info(const s_aim_assist_targeting_result * targeting_result,
-    // match: 0x27ac38: pointer __restrict qualifier prevents alias reload
+    // match: 0x28c060: pointer __restrict qualifier prevents alias reload
     long *__restrict object_index, long *__restrict model_target_index, const s_model_target **__restrict model_target,
     real_matrix4x3 * matrix, real_matrix4x3 * matrix2, bool * has_second)
 {
@@ -856,7 +856,7 @@ extern "C" bool aim_assist_retrieve_targeting_info(const s_aim_assist_targeting_
     return result;
 }
 
-// @address 0x27ad98 ?unit_ignore_object_index_get@@YAJJ@Z
+// @address 0x28c1c0 ?unit_ignore_object_index_get@@YAJJ@Z
 long unit_ignore_object_index_get(long unit_index)
 {
     long aiming_unit_index=unit_get_aiming_unit_index(unit_index);
@@ -887,7 +887,7 @@ long unit_ignore_object_index_get(long unit_index)
     return result;
 }
 
-// @address 0x278c28 ?unit_get_aim_assist_parameters@@YA_NJV?$c_flags@W4e_aim_assist_flags@@E$01@@FPAUaim_assist_parameters@@@Z
+// @address 0x28a050 ?unit_get_aim_assist_parameters@@YA_NJV?$c_flags@W4e_aim_assist_flags@@E$01@@FPAUaim_assist_parameters@@@Z
 bool unit_get_aim_assist_parameters(long unit_index, c_flags<e_aim_assist_flags, unsigned char, 2> flags,
     short zoom_level, aim_assist_parameters *parameters)
 {
@@ -1003,8 +1003,8 @@ bool unit_get_aim_assist_parameters(long unit_index, c_flags<e_aim_assist_flags,
     return success;
 }
 
-// @address 0x9b368 ?player_aim_projectile@@YA_NJPBUs_aim_assist_targeting_result@@J_NPBTreal_point3d@@2PATreal_vector3d@@@Z
-// @address 0x783394 k_aim_assist_seated_min_angle
+// @address 0xab140 ?player_aim_projectile@@YA_NJPBUs_aim_assist_targeting_result@@J_NPBTreal_point3d@@2PATreal_vector3d@@@Z
+// @address 0x7a33d4 k_aim_assist_seated_min_angle
 float k_aim_assist_seated_min_angle = 0.366519153f;
 
 
@@ -1039,7 +1039,7 @@ static __forceinline void aim_assist_flags_set(unsigned long *flags, long bit, b
     else
         *flags &= ~mask;
 }
-// match: 0x9b368: the unit's former private c_flags::set named its mask; with the canonical set the float ties of
+// match: 0xab140: the unit's former private c_flags::set named its mask; with the canonical set the float ties of
 // player_aim_projectile flip (check 3). This copy of the old set keeps that local for the one call there.
 static __forceinline void aim_assist_parameter_flags_set(c_flags<e_aim_assist_flags, unsigned char, 2> *flags,
     e_aim_assist_flags bit, bool enable)
@@ -1252,15 +1252,15 @@ bool player_aim_projectile(long player_index, const s_aim_assist_targeting_resul
 
 
 
-// @rdata 0x820221fc 4
+// @rdata 0x82023124 4
 static const float aim_assist_one = 1.0f;
-// @rdata 0x82022bbc 4
+// @rdata 0x82022c18 4
 static const float aim_assist_maximum_lead_distance = 15.0f;
-// @rdata 0x820265dc 4
+// @rdata 0x8202683c 4
 static const float aim_assist_lead_distance_scale = 0.9f;
-// @address 0x99800 aim_assist_compute_control
+// @address 0xa95d8 aim_assist_compute_control
 extern "C" void aim_assist_compute_control(long input_user_index, c_flags<e_aim_assist_flags, unsigned char, 2> flags,
-    // match: 0x99800: pointer __restrict qualifier prevents alias reload
+    // match: 0xa95d8: pointer __restrict qualifier prevents alias reload
     const real_vector3d *aiming_vector, short zoom_level, s_aim_assist_control_result *__restrict out_aim_assist_control,
     s_aim_assist_targeting_result *out_aim_assist_targeting)
 {
@@ -1411,13 +1411,13 @@ static __forceinline void sphere_compute_autoaim_target(
     point_from_line3d(target, &perpendicular, -1.0f, target);
 }
 
-// @address 0x279c68 aim_assist_compute_target_from_model
+// @address 0x28b090 aim_assist_compute_target_from_model
 extern "C" bool aim_assist_compute_target_from_model(const aim_assist_parameters *input_parameters, long object_index, long source_index,
     bool friendly,
     long model_target_index, const s_model_target *model_target, const real_matrix4x3 *matrix, const real_matrix4x3 *matrix2,
     const real_point3d *point, const real_vector3d *vector, s_aim_assist_target *target)
 {
-    // match: 0x279c68: retain the parameter local for the accepted FMA shape.
+    // match: 0x28b090: retain the parameter local for the accepted FMA shape.
     const aim_assist_parameters *parameters = input_parameters;
     object_datum *object = (object_datum *)object_get_and_verify_type(object_index, _object_mask_all);
     bool result = false;
@@ -1512,7 +1512,7 @@ static __forceinline void aim_assist_player_control_get_aiming_vector(long user_
 }
 
 
-// @address 0x9c570 ?player_aim_assist_get_player_under_crosshair@@YAJJ@Z
+// @address 0xac348 ?player_aim_assist_get_player_under_crosshair@@YAJJ@Z
 long player_aim_assist_get_player_under_crosshair(long user_index)
 {
     long result = -1;
@@ -1591,12 +1591,12 @@ typedef char aim_assist_player_team_offset[(offsetof(player_datum, configuration
 typedef char aim_assist_player_target_offset[(offsetof(player_datum, last_shot_at_object_index) == 0x290) ? 1 : -1];
 #endif
 
-// @address 0x3aa90 k_real_math_origin3d
+// @address 0x3b08c k_real_math_origin3d
 
-// @address 0x11df660 player_data
-// @address 0x11df6d8 player_mapping_globals
+// @address 0x1201e60 player_data
+// @address 0x1201ed8 player_mapping_globals
 
 extern "C" {
-// @address 0x33558 k_aim_assist_camera_test_distance
+// @address 0x33b54 k_aim_assist_camera_test_distance
 const float k_aim_assist_camera_test_distance = 128.0f;
 }

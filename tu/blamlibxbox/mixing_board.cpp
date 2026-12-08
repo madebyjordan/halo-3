@@ -17,18 +17,18 @@
 #include "animations/mixing_board/channels/aiming_channel.h"
 #include "animations/mixing_board/channels/facial_animation_channel_types.h"
 
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0xeddc0 ?get_blend_screen_bounds@c_model_animation_graph@@QBAPBUanimation_aiming_screen_bounds@@Vc_animation_id@@@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0xfdc18 ?get_blend_screen_bounds@c_model_animation_graph@@QBAPBUanimation_aiming_screen_bounds@@Vc_animation_id@@@Z
 
 // Shipped-image .rdata words at 0x2aaf4: the nine facial-emotion string ids 0x3d2..0x3da.
 // Hosted here: named .rdata lands only from single-@rdata-block TUs and
 // animation_manager.cpp already owns one (0x331f4).
-// @rdata 0x8202aaf4..0x8202ab18
-// @address 0x2aaf4 k_facial_emotion_string_ids
+// @rdata 0x8202b04c..0x8202b070
+// @address 0x2b04c k_facial_emotion_string_ids
 const long k_facial_emotion_string_ids[9] = { 0x3d2, 0x3d3, 0x3d4, 0x3d5, 0x3d6, 0x3d7, 0x3d8, 0x3d9, 0x3da };
 // @rdata-end
 
-// @address 0xedd58 mixing_board_get_blend_screen_bounds
+// @address 0xfdbb0 mixing_board_get_blend_screen_bounds
 extern "C" const animation_aiming_screen_bounds *mixing_board_get_blend_screen_bounds(const c_channel_base *channel)
 {
     const animation_aiming_screen_bounds *result = 0;
@@ -42,7 +42,7 @@ extern "C" const animation_aiming_screen_bounds *mixing_board_get_blend_screen_b
     return result;
 }
 
-// @address 0x2fd128 ?reset_mixing_board@@YAXPAVc_animation_manager@@JPBVc_mixing_board_definition@@@Z
+// @address 0x312fb8 ?reset_mixing_board@@YAXPAVc_animation_manager@@JPBVc_mixing_board_definition@@@Z
 #if defined(__clang__)
 void reset_mixing_board(c_animation_manager *manager, unsigned char *starting_address, const c_mixing_board_definition *definition)
 #else
@@ -100,7 +100,7 @@ void reset_mixing_board(c_animation_manager *manager, long starting_address, con
     }
 }
 
-// @address 0x2fd4f8 ?initialize@c_facial_animation_channel@@QAAXXZ
+// @address 0x313388 ?initialize@c_facial_animation_channel@@QAAXXZ
 void c_facial_animation_channel::initialize()
 {
     clear();

@@ -10,7 +10,7 @@
 #include "networking/online/voice_queue_peer_tracking_types.h"
 
 #include "main/main_halt.h"
-// @address 0x8c43e8 g_voice_queue_get_effect_version
+// @address 0x8e6444 g_voice_queue_get_effect_version
 #include "networking/online/voice_filter.h"
 #if !defined(_MSC_VER) || defined(__clang__)
 #include "sound/sound_xaudio_xenon_imports.h"
@@ -31,7 +31,7 @@
 
 struct s_peer_voice_stream_header { unsigned char flags; unsigned char player_count; };
 
-// @address 0x2f7ba8 voice_filter_validate_version
+// @address 0x30da20 voice_filter_validate_version
 extern "C" void voice_filter_validate_version(void *effect, const char *name)
 {
     if (effect == 0)
@@ -72,9 +72,9 @@ static __forceinline long voice_queue_packet_size_by_data_type(e_voice_data_type
     return 0;
 }
 
-// @address 0x41e480 ?add_packet@c_player_voice_queue@@QAAXJPBXJPIBUs_voice_route@@PBUs_voice_packet_header@@@Z
+// @address 0x434f88 ?add_packet@c_player_voice_queue@@QAAXJPBXJPIBUs_voice_route@@PBUs_voice_packet_header@@@Z
 void c_player_voice_queue::add_packet(
-    // match: 0x41e480: pointer __restrict qualifier prevents alias reload
+    // match: 0x434f88: pointer __restrict qualifier prevents alias reload
     long player, const void *data, long size, const s_voice_route *__restrict voice_route, const s_voice_packet_header *voice_packet_header)
 {
     if (enabled) {
@@ -240,7 +240,7 @@ static __forceinline bool voice_local_machine_is_voice_repeater()
     return result;
 }
 
-// @address 0x41efe8 ?decode_peer_voice_stream@c_voice_queue@@QAAXPBEJ@Z
+// @address 0x435af0 ?decode_peer_voice_stream@c_voice_queue@@QAAXPBEJ@Z
 void c_voice_queue::decode_peer_voice_stream(const unsigned char *data, long data_size)
 {
     if (g_voice_queue.enabled)
@@ -296,7 +296,7 @@ static __forceinline bool voice_queue_player_is_local(long player_index)
     return local;
 }
 
-// @address 0x41e888 ?decode_player_voice_stream@c_player_voice_queue@@QAAJPBUs_player_voice_stream_header@@J_N@Z
+// @address 0x435390 ?decode_player_voice_stream@c_player_voice_queue@@QAAJPBUs_player_voice_stream_header@@J_N@Z
 long c_player_voice_queue::decode_player_voice_stream(const s_player_voice_stream_header *player_voice_stream_header, long available_space, bool full)
 {
     long total_packet_size = 0;

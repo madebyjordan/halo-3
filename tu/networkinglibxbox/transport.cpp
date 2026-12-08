@@ -1,8 +1,8 @@
 // networkinglibxbox/transport.obj: from the records 0x3a7360 0x3a7440 0x3a74a0 0x3a74f8 0x3a7710
 // @flags /TP /O2 /Oc
-// @address 0x3a74a0 ?transport_network_available@@YA_NXZ
-// @address 0x74b80c g_runtime_state_allocation
-// @address 0x6bd1d8 XOnlineStartup
+// @address 0x3bd8b0 ?transport_network_available@@YA_NXZ
+// @address 0x76b844 g_runtime_state_allocation
+// @address 0x6d3498 XOnlineStartup
 
 #include <xtl.h>
 #include "memory/runtime_state_allocation.h"
@@ -22,7 +22,7 @@
 
 #if defined(_XBOX) && !defined(__clang__)
 #include "networking/transport/transport_types.h"
-// match: 0x3a74f8: internal linkage keeps transport_startup in the r29 base / r26..r28 flag register order
+// match: 0x3bd908: internal linkage keeps transport_startup in the r29 base / r26..r28 flag register order
 static s_transport_globals transport_startup_state;
 #else
 #include "networking/transport/transport_globals.h"
@@ -35,9 +35,9 @@ s_transport_qos_globals transport_qos_globals;
 #endif
 
 extern "C" {
-// @address 0x119a484 g_main_last_ethernet_link_status
+// @address 0x11bcc1c g_main_last_ethernet_link_status
 unsigned long g_main_last_ethernet_link_status;
-// @address 0x119a48c g_transport_qos_data_storage
+// @address 0x11bcc24 g_transport_qos_data_storage
 s_data_array *g_transport_qos_data_storage;
 }
 
@@ -77,7 +77,7 @@ static __forceinline void transport_initialize_qos(void)
     transport_qos_globals.data->flags |= 4;
 }
 
-// @address 0x3a7360 ?transport_initialize@@YAXXZ
+// @address 0x3bd770 ?transport_initialize@@YAXXZ
 void transport_initialize(void)
 {
     memset(&transport_startup_state, 0, sizeof(transport_startup_state));
@@ -89,7 +89,7 @@ void transport_initialize(void)
     }
 }
 
-// @address 0x3a7440 ?transport_dispose@@YAXXZ
+// @address 0x3bd850 ?transport_dispose@@YAXXZ
 void transport_dispose(void)
 {
     if (transport_startup_state.initialized) {
@@ -118,7 +118,7 @@ bool transport_network_available(void)
 }
 
 // 0x3a7710
-// @address 0x3a7710 ?transport_shutdown@@YAXXZ
+// @address 0x3bdb20 ?transport_shutdown@@YAXXZ
 void transport_shutdown(void)
 {
     s_transport_globals *globals = &transport_startup_state;
@@ -169,7 +169,7 @@ static __forceinline void transport_startup_qos_init(void)
 }
 
 // 0x3a74f8
-// @address 0x3a74f8 ?transport_startup@@YAXXZ
+// @address 0x3bd908 ?transport_startup@@YAXXZ
 void transport_startup(void)
 {
     if (!transport_startup_state.started) {

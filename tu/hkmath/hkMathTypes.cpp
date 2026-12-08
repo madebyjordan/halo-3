@@ -1,19 +1,19 @@
 // hkmath/hkMathTypes.obj: from the records 0x612870 0x6128b0 0x612940 0x6129f8 0x612a88 0x70ae08 0x70b018
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x70ae08 ??__E?s_maskFromBits@phys_vec4_cmp@@2QBU__vector4@@B@@YAXXZ
-// @address 0x70b018 ??__E?s_invMaskFromBits@phys_vec4_cmp@@2QBU__vector4@@B@@YAXXZ
-// @address 0x612870 ?rand_unit@phys_math@@YAMXZ
-// @address 0x6128b0 ?phys_floor@phys_math@@YAMM@Z
-// @address 0x612940 ?phys_floor_to_int@phys_math@@YAHM@Z
-// @address 0x6129f8 ?phys_float_to_int@phys_math@@YAHM@Z
-// @address 0x612a88 phys_math_atan2f_approx
+// @address 0x720fd8 ??__E?s_maskFromBits@phys_vec4_cmp@@2QBU__vector4@@B@@YAXXZ
+// @address 0x7211e8 ??__E?s_invMaskFromBits@phys_vec4_cmp@@2QBU__vector4@@B@@YAXXZ
+// @address 0x628a70 ?rand_unit@phys_math@@YAMXZ
+// @address 0x628ab0 ?phys_floor@phys_math@@YAMM@Z
+// @address 0x628b40 ?phys_floor_to_int@phys_math@@YAHM@Z
+// @address 0x628bf8 ?phys_float_to_int@phys_math@@YAHM@Z
+// @address 0x628c88 phys_math_atan2f_approx
 #include <math.h>
 #include <ppcintrinsics.h>
 #include <xtl.h>
 #include "phys/phys_math_types.h"
 #include "phys/phys_math.h"
-// @address 0x724660 g_phys_rand01_seed
+// @address 0x744660 g_phys_rand01_seed
 
 
 

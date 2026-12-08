@@ -9,7 +9,7 @@
 #include "units/unit_control.h"
 #include "objects/object_header.h"
 #include "tag_files/tag_groups.h"
-// @address 0x463810 ?__tls_set_g_animation_threads_allocator@@YAXPAX@Z
+// @address 0x47a628 ?__tls_set_g_animation_threads_allocator@@YAXPAX@Z
 #include "scenario/scenario_tag.h"
 #include "scenario/scenario.h"
 #include "cache/restricted_memory_regions.h"
@@ -27,7 +27,7 @@
 #include "cache/restricted_memory_regions_inline.h"
 #include "multithreading/thread_tls.h"
 
-// @address 0x11df844 animation_threads
+// @address 0x1202044 animation_threads
 __declspec(thread) s_data_array *animation_threads;
 
 struct s_recorded_animation_codec
@@ -41,37 +41,37 @@ struct s_recorded_animation_codec
 
 
 
-// @address 0x241c10 ?__tls_set_g_animation_threads_data_allocator@@YAXPAX@Z
+// @address 0x2527c0 ?__tls_set_g_animation_threads_data_allocator@@YAXPAX@Z
 void __tls_set_g_animation_threads_data_allocator(void *allocation)
 {
     data_set_new_base_address(&animation_threads_data(), (s_data_array *)allocation);
 }
 
-// @address 0x241c28 ?recorded_animations_initialize@@YAXXZ
+// @address 0x2527d8 ?recorded_animations_initialize@@YAXXZ
 void recorded_animations_initialize()
 {
     animation_threads_data() = data_new("recorded animations", 1, sizeof(animation_thread), 0, (c_allocation_base *)&g_animation_threads_allocator);
 }
 
-// @address 0x5bec98 ?recorded_animations_dispose@@YAXXZ
+// @address 0x233de8 ?recorded_animations_dispose@@YAXXZ
 void recorded_animations_dispose(void)
 {
 }
 
-// @address 0x241c70 ?recorded_animations_initialize_for_new_map@@YAXXZ
+// @address 0x252820 ?recorded_animations_initialize_for_new_map@@YAXXZ
 void recorded_animations_initialize_for_new_map()
 {
     data_make_valid(animation_threads_data());
 }
 
-// @address 0x241c88 ?recorded_animations_dispose_from_old_map@@YAXXZ
+// @address 0x252838 ?recorded_animations_dispose_from_old_map@@YAXXZ
 void recorded_animations_dispose_from_old_map()
 {
     animation_threads_data()->valid = false;
 }
 
 extern "C" {
-// @address 0x745b30 k_recorded_animation_codec_definitions
+// @address 0x765b68 k_recorded_animation_codec_definitions
 s_recorded_animation_codec k_recorded_animation_codec_definitions[2] =
 {
     {
@@ -86,7 +86,7 @@ s_recorded_animation_codec k_recorded_animation_codec_definitions[2] =
 }
 
 extern "C" {
-// @address 0x745b40 k_recorded_animation_codecs
+// @address 0x765b78 k_recorded_animation_codecs
 s_recorded_animation_codec *k_recorded_animation_codecs[4] =
 {
     &k_recorded_animation_codec_definitions[1],
@@ -119,7 +119,7 @@ static __forceinline void recorded_animations_unit_set_possessed(long unit_index
         unit->unit.unit_flags &= ~0x200000;
 }
 
-// @address 0x241ca0 ?recorded_animation_play_internal@@YA_NJFG@Z
+// @address 0x252850 ?recorded_animation_play_internal@@YA_NJFG@Z
 bool recorded_animation_play_internal(long unit_index, short animation_index, unsigned short play_flags)
 {
     bool result = false;
@@ -166,7 +166,7 @@ bool recorded_animation_play_internal(long unit_index, short animation_index, un
     return result;
 }
 
-// @address 0x241e68 ?recorded_animation_controlling_unit@@YA_NJ@Z
+// @address 0x252a18 ?recorded_animation_controlling_unit@@YA_NJ@Z
 bool recorded_animation_controlling_unit(long unit_index)
 {
     bool result = false;
@@ -185,7 +185,7 @@ bool recorded_animation_controlling_unit(long unit_index)
 }
 
 
-// @address 0x241f08 ?get_controlling_thread@@YAPAUanimation_thread@@JPAJ@Z
+// @address 0x252ab8 ?get_controlling_thread@@YAPAUanimation_thread@@JPAJ@Z
 animation_thread *get_controlling_thread(long unit_index, long *thread_index)
 {
     animation_thread *result = 0;
@@ -207,7 +207,7 @@ animation_thread *get_controlling_thread(long unit_index, long *thread_index)
     return result;
 }
 
-// @address 0xd3d40 ?recorded_animations_update@@YAXXZ
+// @address 0xe3b10 ?recorded_animations_update@@YAXXZ
 void recorded_animations_update()
 {
     c_data_iterator<animation_thread> iterator;
@@ -274,21 +274,21 @@ template<> __forceinline void *t_restricted_allocation_manager<3, static_cast<vo
     m_thread_id = get_current_thread_index();
     return restricted_region_get_member_address(3, m_member_index);
 }
-// @address 0x241838 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2523e8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_cinematic_light_globals_allocator>::allocate(unsigned int size, const char *name)
 {
     return reserve_memory(name, "", size, 0);
 }
-// @address 0x241f98 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x252b48 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     __tls_set_g_animation_threads_allocator>::allocate(unsigned int size, const char *name)
 {
     return reserve_memory(name, "", size, 0);
 }
-// @address 0x242038 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x252be8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     __tls_set_g_animation_threads_allocator>::deallocate(void *allocation)

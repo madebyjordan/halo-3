@@ -22,13 +22,13 @@
 #include "units/unit_seat_flags.h"
 #include "units/motor_enums.h"
 #include "units/motor_program_state.h"
-// @address 0xa1ad0 ?vehicle_is_flipped@@YA_NJ@Z
-// @address 0xa9548 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
-// @address 0xd80b8 ?vehicle_is_running_trick@@YA_NJ@Z
-// @address 0xdb930 vehicle_process_type_animation_channels
-// @address 0xed628 vehicle_impulse_process_animation
-// @address 0x354898 ?vehicle_get_ultimate_parent@@YAJJ@Z
-// @address 0xedce8 vehicle_handle_deleted_object
+// @address 0xb18b0 ?vehicle_is_flipped@@YA_NJ@Z
+// @address 0xb9328 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
+// @address 0xe7f08 ?vehicle_is_running_trick@@YA_NJ@Z
+// @address 0xeb780 vehicle_process_type_animation_channels
+// @address 0xfd480 vehicle_impulse_process_animation
+// @address 0x36a770 ?vehicle_get_ultimate_parent@@YAJJ@Z
+// @address 0xfdb40 vehicle_handle_deleted_object
 #include "math/matrix_math.h"
 #include <new>
 #include "motor/motor_animation.h"
@@ -181,7 +181,7 @@ bool vehicle_physics_disabled(long object_index)
     case 8:
         return false;
     default:
-        // match: 0xdc2a8: all vehicle types are cased, so the hint omits the switch range check
+        // match: 0xec0f8: all vehicle types are cased, so the hint omits the switch range check
         __assume(0);
     }
 }
@@ -207,7 +207,7 @@ extern "C" void vehicle_process_type_animation_channels(
     case 7: ((c_vehicle_type_vtol *)state)->process_animation_channels(object_index, callback, context, channel, refresh); break;
     case 8: ((c_vehicle_type_chopper *)state)->process_animation_channels(object_index, callback, context, channel, refresh); break;
     case 0: case 5: case 6: case 9: break;
-    // match: 0xdb930: all vehicle types are cased, so the hint omits the switch range check
+    // match: 0xeb780: all vehicle types are cased, so the hint omits the switch range check
     default: __assume(0);
     }
 }
@@ -296,7 +296,7 @@ static __forceinline bool vehicles_channel_aiming_screen_attached(const c_animat
     const c_model_animation *animation = vehicles_channel_get_animation(channel);
     return animation->blend_screen != -1;
 }
-// @address 0x353db8 vehicle_impulse_channel_node_preprocess_callback
+// @address 0x369c90 vehicle_impulse_channel_node_preprocess_callback
 extern "C" void vehicle_impulse_channel_node_preprocess_callback(
     long object_index, const render_model_definition *model, c_animation_channel *channel,
     float ratio, float pitch, float weight, void *user_data)
@@ -312,7 +312,7 @@ extern "C" void vehicle_impulse_channel_node_preprocess_callback(
             data->count, data->orientations, 0, object_index);
 }
 
-// @address 0x354260 vehicle_preprocess_node_orientations
+// @address 0x36a138 vehicle_preprocess_node_orientations
 extern "C" void vehicle_preprocess_node_orientations(
     long context, const c_static_flags<255> *node_mask, long node_count, real_orientation *orientations)
 {
@@ -331,7 +331,7 @@ static __forceinline float vehicles_distance_squared(const real_point3d *a, cons
     return x * x + (z * z + y * y);
 }
 
-// @address 0x354668 ?vehicle_about_to_detonate_near_any_player@@YA_NPAJ@Z
+// @address 0x36a540 ?vehicle_about_to_detonate_near_any_player@@YA_NPAJ@Z
 bool vehicle_about_to_detonate_near_any_player(long * vehicle_index)
 {
     long player_count = 0;
@@ -371,7 +371,7 @@ bool vehicle_about_to_detonate_near_any_player(long * vehicle_index)
     }
     return false;
 }
-// @address 0x3671a0 ?init_auto_turret@c_vehicle_type_turret@@QAA_NJJMMMJ@Z
+// @address 0x37d088 ?init_auto_turret@c_vehicle_type_turret@@QAA_NJJMMMJ@Z
 bool c_vehicle_type_turret::init_auto_turret(long object_index, long trigger, float minimum_range, float maximum_range, float angle, long owner_index)
 {
     vehicle_datum *vehicle = (vehicle_datum *)vehicles_get(object_index);
@@ -398,7 +398,7 @@ bool c_vehicle_type_turret::init_auto_turret(long object_index, long trigger, fl
     vehicle->vehicle.forward = vehicle->object.forward;
     return true;
 }
-// @address 0x3542a0 ?vehicle_set_auto_turret@@YAXJJMMMJ@Z
+// @address 0x36a178 ?vehicle_set_auto_turret@@YAXJJMMMJ@Z
 void vehicle_set_auto_turret(long object_index, long trigger, float minimum_range, float maximum_range, float angle, long owner_index)
 {
     if (object_index != NONE) {
@@ -419,7 +419,7 @@ static __forceinline c_havok_component *vehicles_hover_havok_component_get(long 
 {
     return ((c_havok_component *)((s_data_array *)g_havok_component_data)->data) + (havok_component_index & 0xffff);
 }
-// @address 0x354338 ?vehicle_hover@@YAXJ_N@Z
+// @address 0x36a210 ?vehicle_hover@@YAXJ_N@Z
 void vehicle_hover(long vehicle_index, bool hover)
 {
     if (vehicle_index != NONE) {
@@ -442,7 +442,7 @@ void vehicle_hover(long vehicle_index, bool hover)
 }
 
 
-// @address 0xdb830 ?vehicle_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0xeb680 ?vehicle_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool vehicle_new(long object_index, object_placement_data *placement, bool *out_of_memory)
 {
     vehicle_datum *vehicle = vehicles_get(object_index);
@@ -466,7 +466,7 @@ bool vehicle_new(long object_index, object_placement_data *placement, bool *out_
     return result;
 }
 
-// @address 0x353b30 ?vehicle_place@@YAXJPAUs_scenario_vehicle@@@Z
+// @address 0x369a08 ?vehicle_place@@YAXJPAUs_scenario_vehicle@@@Z
 void vehicle_place(long vehicle_index, s_scenario_vehicle *scenario_vehicle)
 {
     vehicle_datum *vehicle = (vehicle_datum *)vehicles_get(vehicle_index);
@@ -491,7 +491,7 @@ static __forceinline void vehicles_reset_clear_longs(long *values, unsigned long
     for (unsigned long i = 0; i < count; i++)
         values[i] = 0;
 }
-// @address 0x353c28 ?vehicle_reset@@YAXJ@Z
+// @address 0x369b00 ?vehicle_reset@@YAXJ@Z
 void vehicle_reset(long object_index)
 {
     vehicle_datum *vehicle = vehicles_get(object_index);
@@ -536,7 +536,7 @@ extern "C" {
 
 }
 
-// @address 0xd2188 ?vehicle_find_pathfinding_location@@YAXJPAFPAJPAVc_sector_ref@@PATreal_point3d@@1PAK@Z
+// @address 0xe1f58 ?vehicle_find_pathfinding_location@@YAXJPAFPAJPAVc_sector_ref@@PATreal_point3d@@1PAK@Z
 void vehicle_find_pathfinding_location(long vehicle_index, short *bsp_index, long *surface_index, c_sector_ref *sector_ref,
     real_point3d *position, long *object_index, unsigned long *bsp_reference)
 {
@@ -602,7 +602,7 @@ void vehicle_find_pathfinding_location(long vehicle_index, short *bsp_index, lon
     }
 }
 
-// @address 0x354410 ?vehicle_moving_near_any_player@@YA_NPAJ@Z
+// @address 0x36a2e8 ?vehicle_moving_near_any_player@@YA_NPAJ@Z
 bool vehicle_moving_near_any_player(long *vehicle_index)
 {
     long player_count = 0;
@@ -737,7 +737,7 @@ static __forceinline void vehicles_process_suspension_channels(c_animation_manag
     animation_channel_initialize_and_disable(&suspension);
 }
 
-// @address 0x353e50 ?vehicle_process_animation_channels@@YAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z2@Z
+// @address 0x369d28 ?vehicle_process_animation_channels@@YAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z2@Z
 void vehicle_process_animation_channels(long object_index, vehicles_animation_callback callback, void *data)
 {
     s_s_vehicle_animation_context context = vehicles_get_animation_context(object_index);
@@ -798,7 +798,7 @@ static __forceinline float vehicle_function_safe_divide(float numerator, float d
         result = numerator / denominator;
     return result;
 }
-// @address 0xee8c8 ?vehicle_compute_function_value@@YA_NJJJPAMPA_N1@Z
+// @address 0xfe790 ?vehicle_compute_function_value@@YA_NJJJPAMPA_N1@Z
 bool vehicle_compute_function_value(long vehicle_index, long function_name, long function_index, float *value, bool *active, bool *deterministic)
 {
     vehicle_datum *vehicle = (vehicle_datum *)vehicles_get(vehicle_index);

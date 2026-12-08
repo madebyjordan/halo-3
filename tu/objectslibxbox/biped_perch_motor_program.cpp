@@ -30,25 +30,25 @@
 #include "animations/animation_state_change_settings.h"
 #include "units/biped_types.h"
 #include "tag_files/tag_types.h"
-// @address 0xdb610 ?matrix3x3_rotation_to_quaternion@@YAPAUreal_quaternion@@PBUreal_matrix3x3@@PAU1@@Z
-// @address 0xf25a0 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
-// @address 0x356178 ?motor_animation_default_ground_mode@@YAJJ@Z
-// @address 0x355a60 ?motor_task_interrupt@@YAXJFF@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x36d508 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
-// @address 0xc1638 ?program_default@c_motor_task@@QAA_NXZ
-// @address 0xae678 ?normalize2d@@YAMPATreal_vector2d@@@Z
-// @address 0x38afa8 ?biped_perch_attach_finished@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38c038 ?biped_perch_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
-// @address 0x38b118 ?biped_perch_detach_finished@@YA_NJPAVc_motor_task@@@Z
-// @address 0x38b1a0 ?biped_perch_detach_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38b248 ?biped_perch_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38b398 ?biped_perch_takeoff_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38b498 ?biped_perch_activate@@YA_NJ@Z
-// @address 0x38b4e8 ?biped_update_perch_animation@@YAXJW4e_animation_state@@_NPAJ2PA_N@Z
-// @address 0x38bb18 ?biped_bunker_close_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38bc88 ?biped_bunker_open_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38bdf8 ?biped_bunker_activate@@YA_NJ@Z
+// @address 0xeb460 ?matrix3x3_rotation_to_quaternion@@YAPAUreal_quaternion@@PBUreal_matrix3x3@@PAU1@@Z
+// @address 0x102468 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
+// @address 0x36c050 ?motor_animation_default_ground_mode@@YAJJ@Z
+// @address 0x36b938 ?motor_task_interrupt@@YAXJFF@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x3833f0 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
+// @address 0xd1460 ?program_default@c_motor_task@@QAA_NXZ
+// @address 0xbe458 ?normalize2d@@YAMPATreal_vector2d@@@Z
+// @address 0x3a0e48 ?biped_perch_attach_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a1f58 ?biped_perch_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x3a0fb8 ?biped_perch_detach_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a1040 ?biped_perch_detach_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a10e8 ?biped_perch_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a1238 ?biped_perch_takeoff_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a13b8 ?biped_perch_activate@@YA_NJ@Z
+// @address 0x3a1408 ?biped_update_perch_animation@@YAXJW4e_animation_state@@_NPAJ2PA_N@Z
+// @address 0x3a1a38 ?biped_bunker_close_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a1ba8 ?biped_bunker_open_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a1d18 ?biped_bunker_activate@@YA_NJ@Z
 
 
 struct s_biped_perch_motor_block {
@@ -99,7 +99,7 @@ static __forceinline long biped_perch_motor_program_get(long object_index)
     return state->motor.program;
 }
 
-// @address 0x38ae48 ?biped_perch_attach_submit@@YAJJPBUs_biped_attach_request@@@Z
+// @address 0x3a0ce8 ?biped_perch_attach_submit@@YAJJPBUs_biped_attach_request@@@Z
 long biped_perch_attach_submit(long object_index, const s_biped_attach_request *request)
 {
     long result = 0;
@@ -147,7 +147,7 @@ bool biped_perch_attach_finished(long object_index, c_motor_task *task)
         matrix4x3_compute_product(&original, &inverse, &matrix);
         ::biped_enter_climbing_physics(object_index, &matrix.position);
         unit = ((biped_datum *)object_get_and_verify_type(object_index, _object_mask_biped));
-        // match: 0x38afa8: __restrict keeps node stores on base r10 with grouped rotation loads; removal recolors base to r7, interleaves loads/stores.
+        // match: 0x3a0e48: __restrict keeps node stores on base r10 with grouped rotation loads; removal recolors base to r7, interleaves loads/stores.
         real_orientation *__restrict node = (real_orientation *)((char *)unit + unit->object.original_node_orientations.offset);
         ::object_get_world_matrix(object_index, &inverse);
         matrix4x3_inverse(&inverse, &world_inverse);
@@ -363,7 +363,7 @@ e_motor_program biped_perch_move(long object_index, c_motor_request *request)
     return result;
 }
 
-// @address 0x38b5d8 ?biped_update_perch_state@@YAXJPAUs_character_physics_update_output_datum@@@Z
+// @address 0x3a14f8 ?biped_update_perch_state@@YAXJPAUs_character_physics_update_output_datum@@@Z
 void biped_update_perch_state(long object_index, s_character_physics_update_output_datum *output)
 {
     biped_datum *biped = ((biped_datum *)object_get_and_verify_type(object_index, _object_mask_biped));
@@ -418,7 +418,7 @@ void biped_update_perch_state(long object_index, s_character_physics_update_outp
     }
 }
 
-// @address 0x38ba88 biped_perch_try_exit
+// @address 0x3a19a8 biped_perch_try_exit
 extern "C" long biped_perch_try_exit(long object_index)
 {
     long result = -1;
@@ -447,7 +447,7 @@ static __forceinline void biped_perch_moving_translate(const real_point3d &origi
     point->z += origin.z;
 }
 
-// @address 0x38b800 ?biped_perch_update_moving@@YAXJPAUs_animation_control_data@@PAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
+// @address 0x3a1720 ?biped_perch_update_moving@@YAXJPAUs_animation_control_data@@PAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
 void biped_perch_update_moving(long object_index, struct s_animation_control_data *animation_control_data,
     struct s_character_physics_update_input_datum *character_physics_update_input_datum,
     struct s_character_physics_update_output_datum *character_physics_update_output_datum)
@@ -486,7 +486,7 @@ static __forceinline long biped_bunker_object_get_root_object(long object_index)
     return object_index;
 }
 
-// @address 0x38b928 ?biped_perch_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a1848 ?biped_perch_update@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_perch_update(long biped_index, s_animation_control_data *animation_control_data)
 {
     s_animation_control_data control;
@@ -515,7 +515,7 @@ bool biped_perch_update(long biped_index, s_animation_control_data *animation_co
     return result;
 }
 
-// @address 0x38be48 ?biped_bunker_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a1d68 ?biped_bunker_update@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_bunker_update(long biped_index, struct s_animation_control_data *animation_control_data)
 {
     s_animation_control_data control;
@@ -561,7 +561,7 @@ bool biped_bunker_update(long biped_index, struct s_animation_control_data *anim
 }
 
 
-// @address 0x2fbcb0 ?get_keyframe_translation@c_channel_base@@QBAXMGFPATreal_point3d@@@Z
+// @address 0x311b40 ?get_keyframe_translation@c_channel_base@@QBAXMGFPATreal_point3d@@@Z
 
 static __forceinline long biped_perch_animation_node_flags_offset(const c_animation_data *data)
 {
@@ -577,7 +577,7 @@ static __forceinline bool biped_perch_animation_node_is_animated(const c_animati
     return (bits[node_index >> 5] & (1UL << (node_index & 31))) != 0;
 }
 
-// @address 0x38ac40 ?biped_perch_default_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a0ae0 ?biped_perch_default_finished@@YA_NJPAVc_motor_task@@@Z
 bool biped_perch_default_finished(long object_index, c_motor_task *)
 {
     biped_datum *unit = ((biped_datum *)object_get_and_verify_type(object_index, _object_mask_biped));

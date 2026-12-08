@@ -4,7 +4,7 @@
 #include "memory/tls_globals.h"
 #include "game/cheats.h"
 #include "game/game_skulls.h"
-// @address 0xc3f98 ice_cream_flavor_available
+// @address 0xd3db8 ice_cream_flavor_available
 
 extern "C" {
 unsigned char ice_cream_flavor_available(int skull)

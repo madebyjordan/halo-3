@@ -1,6 +1,6 @@
 // zlibxbox/infutil.obj: from the records 0x39c940
 // @flags /TP /O2 /Oc
-// @address 0x39c940 inflate_flush
+// @address 0x3b2860 inflate_flush
 #include <string.h>
 
 #include "zlib/infutil.h"

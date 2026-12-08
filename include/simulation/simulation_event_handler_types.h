@@ -25,7 +25,7 @@ public:
         definition->event_payload_encode(payload_size, payload, packet, true);
     }
     void notify_outgoing_event_retired(const c_replication_outgoing_event *event);
-    // match: 0x41c300: returns the bit count, unlike March's output parameter.
+    // match: 0x432e08: returns the bit count, unlike March's output parameter.
     long calculate_requirements(c_replication_outgoing_event *event, const void *data, float *priority);
     void send_event(e_simulation_event_type event_type, long reference_count, long *references, unsigned long machine_mask,
         long payload_size, const void *payload, long cancel_timer) const;

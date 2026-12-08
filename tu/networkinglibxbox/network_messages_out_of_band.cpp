@@ -4,7 +4,7 @@
 #include "networking/messages/network_messages_out_of_band.h"
 #include "networking/network_game_definitions.h"
 #include "networking/messages/network_message_type_collection.h"
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
 
 struct s_network_squad_status_data;
 
@@ -72,7 +72,7 @@ bool c_network_message_broadcast_search::decode(c_bitstream *packet, long messag
     return success;
 }
 
-// @address 0x3ef028 ?encode@c_network_message_broadcast_reply@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x407d30 ?encode@c_network_message_broadcast_reply@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_broadcast_reply::encode(c_bitstream *packet, long message_storage_size, const void *message_storage)
 {
     const s_network_message_broadcast_reply *message = (const s_network_message_broadcast_reply *)message_storage;
@@ -118,9 +118,9 @@ inline void c_network_message_type_collection::register_message_type(
         definition->initialized = true;
     }
 
-// @address 0x8c4450 g_network_message_type_collection
+// @address 0x8e64ac g_network_message_type_collection
 
-// @address 0x3ef138 ?network_message_types_register_out_of_band@@YAXPAVc_network_message_type_collection@@@Z
+// @address 0x407e40 ?network_message_types_register_out_of_band@@YAXPAVc_network_message_type_collection@@@Z
 void network_message_types_register_out_of_band(c_network_message_type_collection *message_collection)
 {
     message_collection = g_network_message_type_collection;

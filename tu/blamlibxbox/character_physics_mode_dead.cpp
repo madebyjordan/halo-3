@@ -35,7 +35,7 @@
 
 struct s_body_world;
 
-// match: 0x2dea38, 0x2df388: old inline accessor; the const-short owner at 0x1ba838 is held by AN2.
+// match: 0x2f4388, 0x2f4cd8: old inline accessor; the const-short owner at 0x1ba838 is held by AN2.
 static __forceinline short character_physics_mode_dead_controlling_body(const c_havok_component *component)
 {
     long index = component->m_object_postion_controlling_rigid_body_index;
@@ -50,7 +50,7 @@ static __forceinline unsigned char character_physics_mode_dead_increment_ticks(u
     return (unsigned char)MIN(ticks + 1, 254);
 }
 
-// @address 0x2dea38 ?update@c_character_physics_mode_dead_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
+// @address 0x2f4388 ?update@c_character_physics_mode_dead_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_mode_dead_datum::update(s_character_physics_update_output_datum *output, const s_character_physics_update_input_datum *input)
 {
     bool apply_support_velocity = false;
@@ -177,7 +177,7 @@ void c_character_physics_mode_dead_datum::update(s_character_physics_update_outp
         add_vectors3d(&output->velocity, &support_velocity_delta, &output->velocity);
 }
 
-// @address 0x2df170 ?snap_facing@c_character_physics_mode_dead_datum@@QAAXPATreal_vector3d@@0PBUs_character_physics_update_input_datum@@@Z
+// @address 0x2f4ac0 ?snap_facing@c_character_physics_mode_dead_datum@@QAAXPATreal_vector3d@@0PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_mode_dead_datum::snap_facing(real_vector3d *forward, real_vector3d *up, const s_character_physics_update_input_datum *input)
 {
     if ((input->flags & (1 << 9)) || input->force_facing || m_contact_ticks <= 2 || m_ground_ticks <= 2) {
@@ -204,7 +204,7 @@ void c_character_physics_mode_dead_datum::snap_facing(real_vector3d *forward, re
     }
 }
 
-// @address 0x2df388 ?move@c_character_physics_mode_dead_datum@@QAAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z
+// @address 0x2f4cd8 ?move@c_character_physics_mode_dead_datum@@QAAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z
 void c_character_physics_mode_dead_datum::move(s_character_physics_move_output_datum *output, const s_character_physics_move_input_datum *input)
 {
     s_havok_contact_point_reference best = k_invalid_contact_point_reference;

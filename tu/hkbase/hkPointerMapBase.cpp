@@ -2,22 +2,22 @@
 // @flags /TP /O2
 #include "phys/phys_base.h"
 #include <stddef.h>
-// @address 0x60d678 ??0?$phys_ptr_map_base@K@@QAA@PAXH@Z
-// @address 0x60d6d0 ?clear@?$phys_ptr_map_base@K@@QAAXXZ
-// @address 0x60d720 ??0?$phys_ptr_map_base@_K@@QAA@PAXH@Z
-// @address 0x60d778 ?get_size_in_bytes_for@?$phys_ptr_map_base@_K@@SAHH@Z
-// @address 0x60d798 ??$pointer_hash@K@@YAKKH@Z
-// @address 0x60d7b0 ??$pointer_hash@_K@@YA_K_KH@Z
-// @address 0x60d8a8 ?map_find_key@?$phys_ptr_map_base@K@@QBAPAVmap_dummy@@K@Z
-// @address 0x60d900 ?get_with_default@?$phys_ptr_map_base@K@@QBAKKK@Z
-// @address 0x60db90 ?map_find_key@?$phys_ptr_map_base@_K@@QBAPAVmap_dummy@@_K@Z
-// @address 0x60dd40 ??0?$phys_ptr_map_base@K@@QAA@XZ
-// @address 0x60ddb0 ??1?$phys_ptr_map_base@K@@QAA@XZ
-// @address 0x60de18 ?remove@?$phys_ptr_map_base@K@@QAA?AW4phys_result@@K@Z
-// @address 0x60de90 ?resize_hash_table@?$phys_ptr_map_base@K@@IAAXH@Z
-// @address 0x60df60 ??1?$phys_ptr_map_base@_K@@QAA@XZ
-// @address 0x60dfc8 ?resize_hash_table@?$phys_ptr_map_base@_K@@IAAXH@Z
-// @address 0x60e098 ?reserve@?$phys_ptr_map_base@K@@QAAXH@Z
+// @address 0x623878 ??0?$phys_ptr_map_base@K@@QAA@PAXH@Z
+// @address 0x6238d0 ?clear@?$phys_ptr_map_base@K@@QAAXXZ
+// @address 0x623920 ??0?$phys_ptr_map_base@_K@@QAA@PAXH@Z
+// @address 0x623978 ?get_size_in_bytes_for@?$phys_ptr_map_base@_K@@SAHH@Z
+// @address 0x623998 ??$pointer_hash@K@@YAKKH@Z
+// @address 0x6239b0 ??$pointer_hash@_K@@YA_K_KH@Z
+// @address 0x623aa8 ?map_find_key@?$phys_ptr_map_base@K@@QBAPAVmap_dummy@@K@Z
+// @address 0x623b00 ?get_with_default@?$phys_ptr_map_base@K@@QBAKKK@Z
+// @address 0x623d90 ?map_find_key@?$phys_ptr_map_base@_K@@QBAPAVmap_dummy@@_K@Z
+// @address 0x623f40 ??0?$phys_ptr_map_base@K@@QAA@XZ
+// @address 0x623fb0 ??1?$phys_ptr_map_base@K@@QAA@XZ
+// @address 0x624018 ?remove@?$phys_ptr_map_base@K@@QAA?AW4phys_result@@K@Z
+// @address 0x624090 ?resize_hash_table@?$phys_ptr_map_base@K@@IAAXH@Z
+// @address 0x624160 ??1?$phys_ptr_map_base@_K@@QAA@XZ
+// @address 0x6241c8 ?resize_hash_table@?$phys_ptr_map_base@_K@@IAAXH@Z
+// @address 0x624298 ?reserve@?$phys_ptr_map_base@K@@QAAXH@Z
 
 class map_dummy;
 extern "C" {
@@ -108,7 +108,7 @@ template<> phys_ptr_map_base<unsigned long>::~phys_ptr_map_base()
   }
 }
 
-// @address 0x60d7d0 ?insert@?$phys_ptr_map_base@K@@QAAXKK@Z
+// @address 0x6239d0 ?insert@?$phys_ptr_map_base@K@@QAAXKK@Z
 template<> void phys_ptr_map_base<unsigned long>::insert(unsigned long key, unsigned long val)
 {
     int map_elem_cnt = m_map_entry_count & 0x7fffffff;
@@ -125,7 +125,7 @@ template<> void phys_ptr_map_base<unsigned long>::insert(unsigned long key, unsi
     m_map_elems[i + m_hash_mod + 1] = val;
 }
 
-// @address 0x60d970 ?remove@?$phys_ptr_map_base@K@@QAAXPAVmap_dummy@@@Z
+// @address 0x623b70 ?remove@?$phys_ptr_map_base@K@@QAAXPAVmap_dummy@@@Z
 template<> void phys_ptr_map_base<unsigned long>::remove(map_dummy *it)
 {
     unsigned long i = static_cast<unsigned long>(reinterpret_cast<uintptr_t>(it));
@@ -228,7 +228,7 @@ template<> void phys_ptr_map_base<unsigned long>::reserve(int map_element_count)
     resize_hash_table(capacity);
 }
 
-// @address 0x60dab0 ?insert@?$phys_ptr_map_base@_K@@QAAX_K0@Z
+// @address 0x623cb0 ?insert@?$phys_ptr_map_base@_K@@QAAX_K0@Z
 template<> void phys_ptr_map_base<unsigned __int64>::insert(unsigned __int64 key, unsigned __int64 val)
 {
     int map_elem_cnt = m_map_entry_count & 0x7fffffff;
@@ -245,7 +245,7 @@ template<> void phys_ptr_map_base<unsigned __int64>::insert(unsigned __int64 key
     m_map_elems[i + m_hash_mod + 1] = val;
 }
 
-// @address 0x60dbf0 ?remove@?$phys_ptr_map_base@_K@@QAAXPAVmap_dummy@@@Z
+// @address 0x623df0 ?remove@?$phys_ptr_map_base@_K@@QAAXPAVmap_dummy@@@Z
 template<> void phys_ptr_map_base<unsigned __int64>::remove(map_dummy *it)
 {
     unsigned __int64 i = reinterpret_cast<intptr_t>(it);

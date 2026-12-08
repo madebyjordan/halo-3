@@ -1,0 +1,37 @@
+retail_va	dev_va	votes	pairs	symbol	offset	owner
+0x82004e37c	-	0	0	k_c_player_profile_source_file	0	interfacelibxbox 360cache_release:c_player_profile.obj
+0x820058ad4	-	0	0	literal_260_0f	0	interfacelibxbox 360cache_release:c_player_profile.obj
+0x820058ad8	-	0	0	literal_240_0f	0	interfacelibxbox 360cache_release:c_player_profile.obj
+0x820058adc	-	0	0	literal_220_0f	0	interfacelibxbox 360cache_release:c_player_profile.obj
+0x820058ae0	-	0	0	literal_140_0f	0	interfacelibxbox 360cache_release:c_player_profile.obj
+0x820058ae4	-	0	0	literal_110_0f	0	interfacelibxbox 360cache_release:c_player_profile.obj
+0x82021290	0x8205b698	0	0	??_C@_0P@GHFPNOJB@bad?5allocation?$AA@GGKCOIBI@	0	graphicslibxbox 360cache_release:rasterizer_textures_cache.obj
+0x8202251c	-	0	0	?visibility_projections_and_volumes_zero@@3MB	0	blamlibxbox 360cache_release:visibility_projections_and_volumes.obj
+0x8202a9e0	-	0	0	DAT_8202a9e0	0	blamlibxbox 360cache_release:animation_compute_orientations.obj
+0x820340a4	-	0	0	k_game_results_maximum_statistic	0	blamlibxbox 360cache_release:game_state.obj
+0x8204182c	-	1	1	??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_system_allocator@@YAXPAX@Z@@6B@	0	blamlibxbox 360cache_release:light_volumes.obj
+0x820474c8	-	0	0	??_7c_simulation_slayer_engine_globals_definition@B@	0	networkinglibxbox 360cache_release:simulation_game_engine_slayer.obj
+0x8204e480	-	0	0	??_7c_controller_input_message@@6B@	0	interfacelibxbox 360cache_release:user_interface_messages.obj
+0x8204e480	-	0	0	??_7c_dialog_result_message@@6B@	0	interfacelibxbox 360cache_release:user_interface_messages.obj
+0x8204e480	-	0	0	??_7c_xenon_message@@6B@	0	interfacelibxbox 360cache_release:user_interface_messages.obj
+0x8204e480	0x820660d4	4	4	??_7c_message@@6B@	0	interfacelibxbox 360cache_release:user_interface_messages.obj
+0x820561a8	-	1	1	??_C@_1BC@IACMHOGI@?$DM?$AAt?$AAi?$AAm?$AAe?$AA_?$AAh?$AAm?$AA?$AA?$AA@	0	interfacelibxbox 360cache_release:user_interface_global_text_parsers.obj
+0x82058370	-	1	1	??_7?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracking_data_allocator@@YAXPAX@Z@@6B@	0	ailibxbox 360cache_release:props.obj
+0x822f6fbc	0x822e0174	1	1	patterns	2378348	binkxenon:bitplane.obj
+0x82330b4	-	0	0	g_object_world_coordinate_bounds	0	blamlibxbox 360cache_release:function_definitions.obj
+0x823aa90	-	0	0	k_real_math_zero_storage	0	blamlibxbox 360cache_release:function_definitions.obj
+0x823aa90	-	0	0	k_real_math_origin3d	0	blamlibxbox 360cache_release:function_definitions.obj
+0x823aa90	-	0	0	k_real_math_zero_vector3d_storage	0	blamlibxbox 360cache_release:function_definitions.obj
+0x823aa90	-	0	0	k_real_math_zero_vector_storage	0	blamlibxbox 360cache_release:function_definitions.obj
+0x823c6f2c	0x8245c2d4	1	1	patterns	3935180	binkxenon:bitplane.obj
+0x8272d077	0x82681163	0	0	?player_effects_enabled@@3_NA	0	blamlibxbox 360cache_release:player_effects.obj
+0x8279d450	0x84c62000	1	1	?k_aiming_interpolation_start_delta@@3MA	0	blamlibxbox 360cache_release:aiming_channel.obj
+0x827c5d30	0x8279d9c4	2	2	DAT_827c5d30	0	blamlibxbox 360cache_release:shell.obj
+0x82825548	-	0	0	?g_water_render_structure_part_indices@@3PAJA	0	graphicslibxbox 360cache_release:render_water.obj
+0x82825548	-	0	0	g_water_cluster_part_indices	0	graphicslibxbox 360cache_release:render_water.obj
+0x828368cc	-	0	0	g_command_buffer_device	0	graphicslibxbox 360cache_release:rasterizer_xenon_main.obj
+0x82897e18	0x8286cd2c	6	6	?global_script_context@@3Uai_script_context@@A	0	ailibxbox 360cache_release:ai_script.obj
+0x828c4688	-	0	0	g_rasterizer_viewport_offset	0	graphicslibxbox 360cache_release:rasterizer_render_targets.obj
+0x828c4713	-	0	0	g_main_render_force_default_tuning	0	blamlibxbox 360cache_release:main_render.obj
+0x83093268	0x82a68290	1	1	?g_simulation_catchup_bandwidth_limit@@3JA	0	networkinglibxbox 360cache_release:simulation_view.obj
+0x83093270	-	0	0	?g_qos_reply_manager_globals@@3Us_qos_reply_manager_globals@@A	0	networkinglibxbox 360cache_release:logic_qos_reply_manager.obj

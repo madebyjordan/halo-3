@@ -1,26 +1,26 @@
 // interfacelibxbox/start_menu_game_multiplayer.obj: from the records 0x4aa568 0x4aa840 0x4aaac0 0x4aacd0 0x4aae38 0x4ab0e0 0x4ab160 0x4ab1d8 0x4ab428 0x4ab5f8 0x4ab708 0x4ab740
 // @flags /TP /O2 /Oc
-// @address 0x483310 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x486578 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
-// @address 0x4e8a28 ?close_start_menu@c_start_menu_pane_screen_widget@@QAAXXZ
-// @address 0x4e8c08 ?handle_list_item_chosen@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
-// @address 0x1b7030 ?in_use@c_controller_interface@@QBA_NXZ
-// @address 0x8a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
-// @address 0x1e4640 ?main_menu_launch@@YAXXZ
-// @address 0x3b08f8 ?network_life_cycle_in_matchmaking@@YA_NXZ
-// @address 0x495440 ?network_squad_session_get_hopper@@YAGXZ
-// @address 0x3b3110 ?network_squad_session_get_session_class@@YA?AW4e_network_session_class@@XZ
-// @address 0x1d9b70 ?player_try_and_get_player_index_from_absolute_player_index@@YAJJ@Z
-// @address 0x47bd98 ?set_as_unsigned_in_user@c_controller_interface@@QAAX_N@Z
-// @address 0x46fc30 ?user_interface_controller_update_network_properties@@YAXW4e_controller_index@@@Z
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x3b4e98 ?network_life_cycle_session_get_map@@YA_NPAW4e_campaign_id@@PAW4e_map_id@@@Z
-// @address 0x3b5178 ?user_interface_game_settings_get_game_variant@@YAPBVc_game_variant@@XZ
-// @address 0x4927d8 ?set_map_image@c_gui_custom_bitmap_widget@@QAAXW4e_custom_map_image_type@@W4e_map_id@@_N@Z
-// @address 0x4e8828 ?update@c_start_menu_pane_screen_widget@@UAAXK@Z
-// @address 0x46b890 ?user_interface_squad_get_player_count@@YAJXZ
+// @address 0x49a5e8 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x49d848 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
+// @address 0x5026a8 ?close_start_menu@c_start_menu_pane_screen_widget@@QAAXXZ
+// @address 0x502888 ?handle_list_item_chosen@c_start_menu_pane_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x1c6f80 ?in_use@c_controller_interface@@QBA_NXZ
+// @address 0x9a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x1f45b8 ?main_menu_launch@@YAXXZ
+// @address 0x3c6d08 ?network_life_cycle_in_matchmaking@@YA_NXZ
+// @address 0x4ac720 ?network_squad_session_get_hopper@@YAGXZ
+// @address 0x3c9520 ?network_squad_session_get_session_class@@YA?AW4e_network_session_class@@XZ
+// @address 0x1e99c8 ?player_try_and_get_player_index_from_absolute_player_index@@YAJJ@Z
+// @address 0x492d10 ?set_as_unsigned_in_user@c_controller_interface@@QAAX_N@Z
+// @address 0x486ba8 ?user_interface_controller_update_network_properties@@YAXW4e_controller_index@@@Z
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x3cb2b0 ?network_life_cycle_session_get_map@@YA_NPAW4e_campaign_id@@PAW4e_map_id@@@Z
+// @address 0x3cb590 ?user_interface_game_settings_get_game_variant@@YAPBVc_game_variant@@XZ
+// @address 0x4a9ab8 ?set_map_image@c_gui_custom_bitmap_widget@@QAAXW4e_custom_map_image_type@@W4e_map_id@@_N@Z
+// @address 0x5024a8 ?update@c_start_menu_pane_screen_widget@@UAAXK@Z
+// @address 0x482710 ?user_interface_squad_get_player_count@@YAJXZ
 
 #include "interface/gui_screens/boot_betrayer/gui_screen_boot_betrayer.h"
 #include "interface/gui_network_session_advertisement_types.h"
@@ -90,7 +90,7 @@
 struct utf8;
 
 
-// @address 0x8c29c0 g_saved_film_playback
+// @address 0x8e4a18 g_saved_film_playback
 
 
 static __forceinline short start_menu_game_multiplayer_submenu_user_index(long controller)
@@ -107,7 +107,7 @@ static __forceinline int start_menu_game_multiplayer_range_1_10(int x)
     return 0;
 }
 
-// @address 0x4aa840 ?initialize_datasource@c_start_menu_game_multiplayer@@UAAXXZ
+// @address 0x4c24d0 ?initialize_datasource@c_start_menu_game_multiplayer@@UAAXXZ
 void c_start_menu_game_multiplayer::initialize_datasource()
 {
     int item_count;
@@ -187,10 +187,10 @@ static __forceinline bool start_menu_game_multiplayer_update_game_in_progress()
 }
 
 
-// @address 0x4aaac0 ?update@c_start_menu_game_multiplayer@@UAAXK@Z
+// @address 0x4c2750 ?update@c_start_menu_game_multiplayer@@UAAXK@Z
 void c_start_menu_game_multiplayer::update(unsigned long current_milliseconds)
 {
-    // match: 0x4aaac0: pointer __restrict qualifier prevents alias reload
+    // match: 0x4c2750: pointer __restrict qualifier prevents alias reload
     c_gui_data *__restrict data;
     c_gui_widget *widget;
     long a;
@@ -233,7 +233,7 @@ void c_start_menu_game_multiplayer::update(unsigned long current_milliseconds)
 }
 
 
-// @address 0x4ab0e0 start_menu_game_multiplayer_set_player_team
+// @address 0x4c2d70 start_menu_game_multiplayer_set_player_team
 extern "C" void start_menu_game_multiplayer_set_player_team(long controller_index, long value)
 {
     if ((value >= 0 && value < 8) || value == -1)
@@ -247,7 +247,7 @@ extern "C" void start_menu_game_multiplayer_set_player_team(long controller_inde
     }
 }
 
-// @address 0x4ab160 ?submenu_invoked@c_start_menu_game_multiplayer@@UAAXPAVc_gui_list_widget@@@Z
+// @address 0x4c4f28 ?submenu_invoked@c_start_menu_game_multiplayer@@UAAXPAVc_gui_list_widget@@@Z
 void c_start_menu_game_multiplayer::submenu_invoked(c_gui_list_widget *list)
 {
     long value = -1;
@@ -267,7 +267,7 @@ void c_start_menu_game_multiplayer::submenu_invoked(c_gui_list_widget *list)
 }
 
 
-// @address 0x4ab1d8 start_menu_game_multiplayer_handle_leave_game
+// @address 0x4c2df0 start_menu_game_multiplayer_handle_leave_game
 extern "C" void start_menu_game_multiplayer_handle_leave_game(c_gui_screen_widget *screen, long controller_index)
 {
     long dialog = -1;
@@ -327,7 +327,7 @@ extern "C" void start_menu_game_multiplayer_handle_leave_game(c_gui_screen_widge
     }
 }
 
-// @address 0x4aae38 ?handle_list_item_chosen@c_start_menu_game_multiplayer@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4c2ac8 ?handle_list_item_chosen@c_start_menu_game_multiplayer@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_start_menu_game_multiplayer::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -407,7 +407,7 @@ bool c_start_menu_game_multiplayer::handle_list_item_chosen(
     return handled;
 }
 
-// @address 0x4ab428 ?handle_leave_game_response@c_start_menu_game_multiplayer@@SA_NPAVc_start_menu_pane_screen_widget@@PBVc_dialog_result_message@@@Z
+// @address 0x4c3040 ?handle_leave_game_response@c_start_menu_game_multiplayer@@SA_NPAVc_start_menu_pane_screen_widget@@PBVc_dialog_result_message@@@Z
 bool c_start_menu_game_multiplayer::handle_leave_game_response(c_start_menu_pane_screen_widget *screen, const c_dialog_result_message *message)
 {
     bool handled = false;
@@ -467,7 +467,7 @@ bool c_start_menu_game_multiplayer::handle_leave_game_response(c_start_menu_pane
     return handled;
 }
 
-// @address 0x4ab5f8 ?is_change_teams_allowed@@YA_NW4e_controller_index@@@Z
+// @address 0x4c3210 ?is_change_teams_allowed@@YA_NW4e_controller_index@@@Z
 bool is_change_teams_allowed(e_controller_index controller_index)
 {
     bool allowed = false;
@@ -488,7 +488,7 @@ bool is_change_teams_allowed(e_controller_index controller_index)
     return allowed;
 }
 
-// @address 0x4ab708 start_menu_game_multiplayer_parse_hopper_name
+// @address 0x4c3320 start_menu_game_multiplayer_parse_hopper_name
 extern "C" bool start_menu_game_multiplayer_parse_hopper_name(void *context, wchar_t *output, long capacity)
 {
     const wchar_t *source = ((c_start_menu_game_multiplayer *)context)->m_hopper_name;
@@ -499,7 +499,7 @@ extern "C" bool start_menu_game_multiplayer_parse_hopper_name(void *context, wch
     return true;
 }
 
-// @address 0x4ab740 start_menu_game_multiplayer_parse_hopper_description
+// @address 0x4c3358 start_menu_game_multiplayer_parse_hopper_description
 extern "C" bool start_menu_game_multiplayer_parse_hopper_description(void *context, wchar_t *output, long capacity)
 {
     const wchar_t *source = ((c_start_menu_game_multiplayer *)context)->m_hopper_description;
@@ -510,13 +510,13 @@ extern "C" bool start_menu_game_multiplayer_parse_hopper_description(void *conte
     return true;
 }
 
-// @address 0x1d4038 ?save_to@c_map_variant@@QBAXPAV1@@Z
+// @address 0x1e3e90 ?save_to@c_map_variant@@QBAXPAV1@@Z
 
-// @address 0x282ce8 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
-// @address 0x4795f8 ?user_interface_networking_get_session_advertisement@@YA?AW4e_gui_network_session_advertisement_mode@@XZ
+// @address 0x294128 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
+// @address 0x490570 ?user_interface_networking_get_session_advertisement@@YA?AW4e_gui_network_session_advertisement_mode@@XZ
 
 // 0x4aacd0: the dialog-result handler the start menu calls for its multiplayer dialogs
-// @address 0x4aacd0 ?handle_dialog_result@c_start_menu_game_multiplayer@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4c2960 ?handle_dialog_result@c_start_menu_game_multiplayer@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_start_menu_game_multiplayer::handle_dialog_result(const c_dialog_result_message *message)
 {
     bool handled = c_start_menu_game_multiplayer::handle_leave_game_response(this, message);
@@ -591,9 +591,9 @@ bool c_start_menu_game_multiplayer::handle_dialog_result(const c_dialog_result_m
 }
 
 
-// @address 0x50e04 k_magic_string_hopper_name
-// @address 0x50e18 k_magic_string_hopper_description
-// @rdata 0x82050e04..0x82050e44
+// @address 0x515e4 k_magic_string_hopper_name
+// @address 0x515f8 k_magic_string_hopper_description
+// @rdata 0x820515e4..0x82051624
 extern "C" {
 const wchar_t k_magic_string_hopper_name[] = {
     '<', 'g', 'a', 'm', 'e', 't', 'y', 'p', 'e', 0
@@ -614,7 +614,7 @@ static __forceinline void start_menu_game_multiplayer_ustrncpy(wchar_t *dest, co
     }
 }
 
-// @address 0x4aa568 ?initialize@c_start_menu_game_multiplayer@@UAAXXZ
+// @address 0x4c21f8 ?initialize@c_start_menu_game_multiplayer@@UAAXXZ
 void c_start_menu_game_multiplayer::initialize()
 {
     unsigned short hopper = network_squad_session_get_hopper();
@@ -646,7 +646,7 @@ void c_start_menu_game_multiplayer::initialize()
     }
 }
 
-// @address 0x4d7500 ?create_bitmap_widget@c_start_menu_game_multiplayer@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4dffd8 ?create_bitmap_widget@c_start_menu_game_multiplayer@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_start_menu_game_multiplayer::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     if (definition->name == _string_id_map_image)

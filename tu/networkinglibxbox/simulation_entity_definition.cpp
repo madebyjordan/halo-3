@@ -3,9 +3,9 @@
 // @flags /TP /O2 /Oc
 #include "networking/simulation/simulation_entity_definition.h"
 #include "memory/bitstream.h"
-// @address 0x446e88 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
-// @address 0x446ef8 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
-// @address 0x446f80 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
+// @address 0x45da60 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
+// @address 0x45dad0 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
+// @address 0x45db58 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
 
 
 

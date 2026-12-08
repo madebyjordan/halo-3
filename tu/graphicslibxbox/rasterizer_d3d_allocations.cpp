@@ -1,13 +1,13 @@
 // graphicslibxbox/rasterizer_d3d_allocations.obj: from the records 0x468338 0x4683c8 0x468450 0x4684d8 0x468548 0x468660 0x468750
 // @flags /TP /O2
-// @address 0x468450 ?create_pixel_shader@c_d3d_resource_allocator@@SAJPBKPAPAUD3DPixelShader@@@Z
+// @address 0x47f270 ?create_pixel_shader@c_d3d_resource_allocator@@SAJPBKPAPAUD3DPixelShader@@@Z
 #include <xtl.h>
 #include <xgraphics.h>
 #include <string.h>
 #include "rasterizer/rasterizer.h"
 #include "rasterizer/rasterizer_d3d_allocations.h"
 
-// @address 0x8c485c g_d3d_resource_allocator_device
+// @address 0x8e68b8 g_d3d_resource_allocator_device
 void *g_d3d_resource_allocator_device;
 
 
@@ -68,7 +68,7 @@ HRESULT c_d3d_resource_allocator::create_render_target(UINT width, UINT height, 
   return result;
 }
 
-// @address 0x468548 ?create_texture@c_d3d_resource_allocator@@SAJIIIKW4_D3DFORMAT@@KPAPAUD3DTexture@@PAKPAEK@Z
+// @address 0x47f368 ?create_texture@c_d3d_resource_allocator@@SAJIIIKW4_D3DFORMAT@@KPAPAUD3DTexture@@PAKPAEK@Z
 long c_d3d_resource_allocator::create_texture(unsigned int width, unsigned int height, unsigned int levels, unsigned long usage,
     D3DFORMAT format, unsigned long pool, D3DTexture **out_texture, unsigned long *out_size, unsigned char *data, unsigned long flags)
 {
@@ -93,12 +93,12 @@ long c_d3d_resource_allocator::create_texture(unsigned int width, unsigned int h
     return 0;
 }
 
-// @address 0x468660 ?create_cube_texture@c_d3d_resource_allocator@@SAJIIKW4_D3DFORMAT@@KPAPAUD3DCubeTexture@@PAKPAEK@Z
+// @address 0x47f480 ?create_cube_texture@c_d3d_resource_allocator@@SAJIIKW4_D3DFORMAT@@KPAPAUD3DCubeTexture@@PAKPAEK@Z
 long c_d3d_resource_allocator::create_cube_texture(unsigned int edge, unsigned int levels,
     unsigned long usage, D3DFORMAT format, unsigned long pool, D3DCubeTexture **out,
     unsigned long *out_size, unsigned char *data, unsigned long flags)
 {
- // match: 0x468660: __assume folds user_memory ? 4 : usage into a branchless subfic/subfe select (removal emits cmplwi/bne + r5 usage load)
+ // match: 0x47f480: __assume folds user_memory ? 4 : usage into a branchless subfic/subfe select (removal emits cmplwi/bne + r5 usage load)
  __assume(usage==0); long result=0;
  bool user_memory=(flags&1)!=0;
  unsigned long texture_usage=user_memory ? 4 : usage;

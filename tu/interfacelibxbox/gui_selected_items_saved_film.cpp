@@ -1,32 +1,32 @@
 // interfacelibxbox/gui_selected_items_saved_film.obj: from the records 0x221c08 0x221c88 0x4ee2b0 0x4ee330 0x4ee3f0 0x4ee5e0 0x4ee618 0x4ee738 0x4ee7a8 0x4ee8b0 0x4ee960 0x4ee9d0 0x4ee9d8 0x4eea00 0x4eeab8 0x4eec00 0x4eec20 0x4eed78 0x4ef070 0x4ef0f8 0x4ef218 0x4ef250 0x4ef260 0x4ef3f0 0x4ef490 0x4ef638 0x4ef650 0x4ef768
 // @flags /TP /O2 /Oc
-// @address 0x27e3b0 ??0s_blf_saved_film@@QAA@XZ
+// @address 0x28f7d8 ??0s_blf_saved_film@@QAA@XZ
 #include <stddef.h>
 #include "shell/utility_drive.h"
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f05 g_utility_drive_mounted
 #include "game/map_variant.h"
-// @address 0x1aea50 ?file_location_get_full_path@@YAXFPBDPADJ@Z
-// @address 0x46f190 ?get_alpha_is_internal_beta@@YA_NXZ
-// @address 0x1bfeb8 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
-// @address 0x84f90 ?simple_yield_function@@YA_NPAVc_synchronized_long@@@Z
-// @address 0x8a3c0 ?ustrnzcpy@@YAPA_WPA_WPB_WJ@Z
-// @address 0x4ee3f0 ?get_variants@c_gui_saved_film_selected_item@@QBA_NPAXPAVc_game_variant@@PAVc_map_variant@@@Z
-// @address 0x4ee5e0 ?get_file_path@c_gui_saved_film_selected_item@@UBA_NPADJ@Z
-// @address 0x4ee618 ?initialize@c_gui_saved_film_category_datasource@@UAA_NJ@Z
-// @address 0x4ee7a8 ?add_category@c_gui_saved_film_category_datasource@@AAAXJJW4e_saved_film_category@@J@Z
-// @address 0x4ee8b0 ?get_integer_value@c_gui_saved_film_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4ee960 ?get_text_value@c_gui_saved_film_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4ee9d0 ?get_current_item_count_internal@c_gui_saved_film_category_datasource@@MAAJXZ
-// @address 0x4ee9d8 ?get_string_id_value@c_gui_saved_film_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4eea00 ??0c_gui_saved_film_subitem_datasource@@QAA@HH@Z
-// @address 0x482078 ?get_screen_by_screen_index@c_window_manager@@QAAPAVc_gui_screen_widget@@J@Z
-// @address 0x4ee2b0 ??0c_gui_saved_film_selected_item@@QAA@XZ
-// @address 0x491d68 ??0c_gui_simple_selected_item@@QAA@W4e_gui_selected_item_type@@PB_W1W4e_special_item_type@c_gui_selected_item@@W4e_gui_selected_item_location@@JJ@Z
-// @address 0x4ef3f0 ??4c_gui_saved_film_selected_item@@QAAAAV0@ABV0@@Z
-// @address 0x4ef218 ?get_gui_selected_item@c_gui_saved_film_subitem_datasource@@UBAPBVc_gui_selected_item@@J@Z
-// @address 0x4ef070 ?get_text_value@c_gui_saved_film_subitem_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x284b30 content_catalogue_item_metadata_matches
-// @address 0x4eed78 ?get_integer_value@c_gui_saved_film_subitem_datasource@@UAA_NJJPAJ@Z
+// @address 0x1bea30 ?file_location_get_full_path@@YAXFPBDPADJ@Z
+// @address 0x486018 ?get_alpha_is_internal_beta@@YA_NXZ
+// @address 0x1cfd40 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
+// @address 0x94f90 ?simple_yield_function@@YA_NPAVc_synchronized_long@@@Z
+// @address 0x9a3c0 ?ustrnzcpy@@YAPA_WPA_WPB_WJ@Z
+// @address 0x5081f8 ?get_variants@c_gui_saved_film_selected_item@@QBA_NPAXPAVc_game_variant@@PAVc_map_variant@@@Z
+// @address 0x5083e8 ?get_file_path@c_gui_saved_film_selected_item@@UBA_NPADJ@Z
+// @address 0x508420 ?initialize@c_gui_saved_film_category_datasource@@UAA_NJ@Z
+// @address 0x5085b0 ?add_category@c_gui_saved_film_category_datasource@@AAAXJJW4e_saved_film_category@@J@Z
+// @address 0x5086b8 ?get_integer_value@c_gui_saved_film_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x508768 ?get_text_value@c_gui_saved_film_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x5087d8 ?get_current_item_count_internal@c_gui_saved_film_category_datasource@@MAAJXZ
+// @address 0x5087e0 ?get_string_id_value@c_gui_saved_film_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x508808 ??0c_gui_saved_film_subitem_datasource@@QAA@HH@Z
+// @address 0x499350 ?get_screen_by_screen_index@c_window_manager@@QAAPAVc_gui_screen_widget@@J@Z
+// @address 0x5080b8 ??0c_gui_saved_film_selected_item@@QAA@XZ
+// @address 0x4a8fe0 ??0c_gui_simple_selected_item@@QAA@W4e_gui_selected_item_type@@PB_W1W4e_special_item_type@c_gui_selected_item@@W4e_gui_selected_item_location@@JJ@Z
+// @address 0x5091f8 ??4c_gui_saved_film_selected_item@@QAAAAV0@ABV0@@Z
+// @address 0x509020 ?get_gui_selected_item@c_gui_saved_film_subitem_datasource@@UBAPBVc_gui_selected_item@@J@Z
+// @address 0x508e78 ?get_text_value@c_gui_saved_film_subitem_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x295f80 content_catalogue_item_metadata_matches
+// @address 0x508b80 ?get_integer_value@c_gui_saved_film_subitem_datasource@@UAA_NJJPAJ@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -55,14 +55,14 @@
 #include "saved_games/content_catalogue_iteration.h"
 #include "saved_games/content_item_types.h"
 #include "interface/gui_screens/start_menu/panes/game_editor/start_menu_game_editor.h"
-// @address 0x567f4 ??_7c_gui_screenshot_selected_item@@6B@
-// @address 0x567f4 ??_7c_gui_saved_film_selected_item@@6B@
+// @address 0x3eb74 ??_7c_gui_screenshot_selected_item@@6B@
+// @address 0x3eb74 ??_7c_gui_saved_film_selected_item@@6B@
 
 #include "saved_games/content_catalogue_types.h"
 #include "saved_games/saved_game_item_metadata_packed.h"
 #include "saved_games/saved_film_recording_types.h"
 #include "multithreading/synchronized_value.h"
-// match: 0x4ee3f0: get_variants was tuned against non-initializing workspace flags.
+// match: 0x5081f8: get_variants was tuned against non-initializing workspace flags.
 // Keep this unit's flag parameters and fields on one private type until that function is re-matched.
 
 struct s_saved_film_workspace {
@@ -89,9 +89,9 @@ struct s_saved_film_workspace {
 
 // c_static_wchar_string<1024>::set declared in the template
 
-// @address 0x56890 ??_7c_gui_saved_film_subitem_datasource@@6B@
-// @address 0x4eeab8 ??_Gc_gui_saved_film_subitem_datasource@@UAAPAXI@Z
-// @address 0x4eeab8 ??_Ec_gui_saved_film_subitem_datasource@@UAAPAXI@Z
+// @address 0x57750 ??_7c_gui_saved_film_subitem_datasource@@6B@
+// @address 0x5088c0 ??_Gc_gui_saved_film_subitem_datasource@@UAAPAXI@Z
+// @address 0x5088c0 ??_Ec_gui_saved_film_subitem_datasource@@UAAPAXI@Z
 
 #include <new>
 #include "saved_games/saved_game_file_types.h"
@@ -99,7 +99,7 @@ struct s_saved_film_workspace {
 // The enumeration writes a full queue item; the trailing bytes are never read here.
 struct s_saved_film_scratch { s_saved_game_queue_item item; char trailing_bytes[8]; };
 
-// @address 0x221c88 ??0c_gui_screenshot_selected_item@@QAA@PBUs_saved_game_item_metadata_packed@@PBD_K2W4e_gui_selected_item_location@@JPBUs_file_reference@@_N@Z
+// @address 0x2327d0 ??0c_gui_screenshot_selected_item@@QAA@PBUs_saved_game_item_metadata_packed@@PBD_K2W4e_gui_selected_item_location@@JPBUs_file_reference@@_N@Z
 c_gui_screenshot_selected_item::c_gui_screenshot_selected_item(const s_saved_game_item_metadata_packed *metadata,
     const char *author_name, unsigned __int64 creation_date, unsigned __int64 file_size,
     e_gui_selected_item_location, long controller, const s_file_reference *reference, bool corrupt) :
@@ -124,7 +124,7 @@ c_gui_saved_film_selected_item::c_gui_saved_film_selected_item() :
     m_saved_film_category = _saved_film_category_none;
 }
 
-// @address 0x221c08 ??0c_gui_screenshot_selected_item@@QAA@XZ
+// @address 0x232750 ??0c_gui_screenshot_selected_item@@QAA@XZ
 c_gui_screenshot_selected_item::c_gui_screenshot_selected_item() :
     c_gui_simple_selected_item(_gui_selected_item_none, L"", L"",
         c_gui_selected_item::_special_item_type_none, _gui_selected_item_location_none, 0, 0)
@@ -134,7 +134,7 @@ c_gui_screenshot_selected_item::c_gui_screenshot_selected_item() :
     bitmap_list_item_index = -1;
 }
 
-// @address 0x4ee330 ??0c_gui_saved_film_selected_item@@QAA@PBUs_saved_game_item_metadata_packed@@W4e_saved_film_category@@W4e_gui_selected_item_location@@JPBUs_file_reference@@J_N4@Z
+// @address 0x508138 ??0c_gui_saved_film_selected_item@@QAA@PBUs_saved_game_item_metadata_packed@@W4e_saved_film_category@@W4e_gui_selected_item_location@@JPBUs_file_reference@@J_N4@Z
 c_gui_saved_film_selected_item::c_gui_saved_film_selected_item(const s_saved_game_item_metadata_packed *metadata,
     e_saved_film_category category, e_gui_selected_item_location location, long controller,
     const s_file_reference *reference, long, bool corrupt, bool created) :
@@ -218,7 +218,7 @@ bool c_gui_saved_film_category_datasource::initialize(long datasource_name)
   return 1;
 }
 
-// @address 0x4ee738 ?get_column_names@c_gui_saved_film_category_datasource@@UAAXQAJPAJ@Z
+// @address 0x508540 ?get_column_names@c_gui_saved_film_category_datasource@@UAAXQAJPAJ@Z
 void c_gui_saved_film_category_datasource::get_column_names(long *const column_names, long *count)
 {
     *count = 0;
@@ -405,7 +405,7 @@ bool c_gui_saved_film_subitem_datasource::get_integer_value(long element_handle,
 typedef char saved_film_subitem_async_offset[(sizeof(void *) != 4 || ((offsetof(c_gui_saved_film_subitem_datasource, async) == 0x19ba8) )) ? 1 : -1];
 typedef char saved_film_screen_queue_offset[(sizeof(void *) != 4 || ((offsetof(c_gui_saved_film_subitem_datasource, async) == 0x19ba8) )) ? 1 : -1];
 
-// @address 0x4eec00 ?update@c_gui_saved_film_subitem_datasource@@UAAXXZ
+// @address 0x508a08 ?update@c_gui_saved_film_subitem_datasource@@UAAXXZ
 void c_gui_saved_film_subitem_datasource::update()
 {
     if (this->category == 1) {
@@ -415,7 +415,7 @@ void c_gui_saved_film_subitem_datasource::update()
     gui_saved_film_screen_load_from_catalogue(this);
 }
 
-// @address 0x4eec20 ?get_column_names@c_gui_saved_film_subitem_datasource@@UAAXQAJPAJ@Z
+// @address 0x508a28 ?get_column_names@c_gui_saved_film_subitem_datasource@@UAAXQAJPAJ@Z
 void c_gui_saved_film_subitem_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -446,7 +446,7 @@ bool c_gui_saved_film_subitem_datasource::get_text_value(long index, long string
 }
 
 // 0x4ef0f8
-// @address 0x4ef0f8 ?get_string_id_value@c_gui_saved_film_subitem_datasource@@UAA_NJJPAJ@Z
+// @address 0x508f00 ?get_string_id_value@c_gui_saved_film_subitem_datasource@@UAA_NJJPAJ@Z
 bool c_gui_saved_film_subitem_datasource::get_string_id_value(long context, long string_id, long *result)
 {
     bool found = false;
@@ -487,7 +487,7 @@ const c_gui_selected_item *c_gui_saved_film_subitem_datasource::get_gui_selected
     return (const c_gui_selected_item *)result;
 }
 
-// @address 0x4ef250 ?get_current_item_count_internal@c_gui_saved_film_subitem_datasource@@MAAJXZ
+// @address 0x509058 ?get_current_item_count_internal@c_gui_saved_film_subitem_datasource@@MAAJXZ
 long c_gui_saved_film_subitem_datasource::get_current_item_count_internal()
 {
     return item_count;
@@ -510,7 +510,7 @@ c_gui_saved_film_selected_item &c_gui_saved_film_selected_item::operator=(const 
     return *this;
 }
 
-// @address 0x4ef638 ?is_busy@c_gui_saved_film_subitem_datasource@@UAA_NXZ
+// @address 0x509440 ?is_busy@c_gui_saved_film_subitem_datasource@@UAA_NXZ
 bool c_gui_saved_film_subitem_datasource::is_busy()
 {
     return busy == false;
@@ -518,7 +518,7 @@ bool c_gui_saved_film_subitem_datasource::is_busy()
 
 
 extern "C" {
-// @address 0x4ef650 gui_saved_film_screen_test_entry
+// @address 0x509458 gui_saved_film_screen_test_entry
 bool gui_saved_film_screen_test_entry(const c_gui_saved_film_subitem_datasource *screen, const s_saved_game_item_metadata_packed *entry)
 {
     switch (screen->category) {
@@ -541,7 +541,7 @@ bool gui_saved_film_screen_test_entry(const c_gui_saved_film_subitem_datasource 
 }
 // 0x4ef490
 
-// @address 0x4ef490 gui_saved_film_screen_load_from_catalogue
+// @address 0x509298 gui_saved_film_screen_load_from_catalogue
 extern "C" void gui_saved_film_screen_load_from_catalogue(c_gui_saved_film_subitem_datasource *screen)
 {
     s_saved_game_item_metadata_packed entry;
@@ -579,7 +579,7 @@ extern "C" void gui_saved_film_screen_load_from_catalogue(c_gui_saved_film_subit
     screen->busy = 1;
 }
 
-// @address 0x4ef768 gui_saved_film_item_compare
+// @address 0x509570 gui_saved_film_item_compare
 extern "C" int gui_saved_film_item_compare(const c_gui_saved_film_selected_item *item_a, const c_gui_saved_film_selected_item *item_b)
 {
     int result;
@@ -602,7 +602,7 @@ extern "C" int gui_saved_film_item_compare(const c_gui_saved_film_selected_item 
     return result;
 }
 
-// @address 0x4ef260 gui_saved_film_screen_load_from_queue
+// @address 0x509068 gui_saved_film_screen_load_from_queue
 extern "C" void gui_saved_film_screen_load_from_queue(c_gui_saved_film_subitem_datasource *screen)
 {
     if (!screen->busy)

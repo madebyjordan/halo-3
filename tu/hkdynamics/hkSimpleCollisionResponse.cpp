@@ -60,7 +60,7 @@ __forceinline void build_orthonormal_basis(const phys_vec4 &dir, phys_mat3 &out)
 }
 
 
-// @address 0x6642d0 ?solve_single_contact2@phys_simple_collision_response@@SAXPAVphys_simple_contact_data@@ABVphys_contact_point@@ABUphys_simple_collide_params@@PAVphys_rigid_body@@3PAVphys_vel_accum@@4AAUsolve_single_output_ext@1@@Z
+// @address 0x67a5f0 ?solve_single_contact2@phys_simple_collision_response@@SAXPAVphys_simple_contact_data@@ABVphys_contact_point@@ABUphys_simple_collide_params@@PAVphys_rigid_body@@3PAVphys_vel_accum@@4AAUsolve_single_output_ext@1@@Z
 void phys_simple_collision_response::solve_single_contact2(phys_simple_contact_data *contact_constraint_data,
     const phys_contact_point &cp, const phys_simple_collide_params &params, phys_rigid_body *contact_rigid_body_a,
     phys_rigid_body *contact_rigid_body_b, phys_vel_accum *agent_body_a, phys_vel_accum *agent_body_b, solve_single_output_ext &output)
@@ -153,7 +153,7 @@ void phys_simple_collision_response::solve_single_contact2(phys_simple_contact_d
     }
 }
 
-// @address 0x664658 ?solve_single_contact@phys_simple_collision_response@@SAXABVphys_contact_point@@MABUphys_simple_collide_params@@PAVphys_motion@@2PAVphys_dynamics_contact_manager@@AAUsolve_single_output@1@@Z
+// @address 0x67a978 ?solve_single_contact@phys_simple_collision_response@@SAXABVphys_contact_point@@MABUphys_simple_collide_params@@PAVphys_motion@@2PAVphys_dynamics_contact_manager@@AAUsolve_single_output@1@@Z
 void phys_simple_collision_response::solve_single_contact(const phys_contact_point &cp, float time,
     const phys_simple_collide_params &params, phys_motion *agent_body_a, phys_motion *agent_body_b,
     phys_dynamics_contact_manager *agent_contact_manager, solve_single_output &output)

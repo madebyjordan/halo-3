@@ -1,19 +1,19 @@
 // hkcollide/hkCapsuleShape.obj: from the records 0x622468 0x622480 0x622488 0x6224e8 0x622548 0x622588 0x6225c0 0x6225d0 0x6225f8 0x622708 0x622788 0x622bb0 0x622bd8 0x622be8 0x622c38 0x622d50
 // @flags /TP /O2 /Oc
-// @address 0x622c38 ?get_aabb_impl@phys_capsule_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x638f18 ?get_aabb_impl@phys_capsule_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
 #include "phys/phys_base_types.h"
-// @address 0x622488 ?gather_memory_stats@phys_capsule_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x622548 ?vertex_ids_to_vertices_impl@phys_capsule_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
-// @address 0x6225c0 ?get_first_vertex@phys_capsule_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x6225d0 ?get_collision_spheres_impl@phys_capsule_shape@@UBAPBVphys_sphere@@PAV2@@Z
-// @address 0x622bb0 ?fixup_loaded_capsule_shape@@YAXPAX@Z
-// @address 0x622bd8 ?get_capsule_shape_vtable@@YAPBXXZ
-// @address 0x622be8 ??0phys_capsule_shape@@QAA@ABVphys_vec4@@0M@Z
-// @address 0x61ada8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
-// @address 0x61acb8 ?get_max_projection@phys_convex_shape@@UBAMABVphys_vec4@@@Z
-// @address 0x6224e8 ?get_support_vertex_impl@phys_capsule_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
-// @address 0x622588 ?get_shape_centre_impl@phys_capsule_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x622788 ?trace_ray_impl@phys_capsule_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x638768 ?gather_memory_stats@phys_capsule_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x638828 ?vertex_ids_to_vertices_impl@phys_capsule_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x6388a0 ?get_first_vertex@phys_capsule_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x6388b0 ?get_collision_spheres_impl@phys_capsule_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x638e90 ?fixup_loaded_capsule_shape@@YAXPAX@Z
+// @address 0x638eb8 ?get_capsule_shape_vtable@@YAPBXXZ
+// @address 0x638ec8 ??0phys_capsule_shape@@QAA@ABVphys_vec4@@0M@Z
+// @address 0x630fa8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x630eb8 ?get_max_projection@phys_convex_shape@@UBAMABVphys_vec4@@@Z
+// @address 0x6387c8 ?get_support_vertex_impl@phys_capsule_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
+// @address 0x638868 ?get_shape_centre_impl@phys_capsule_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x638a68 ?trace_ray_impl@phys_capsule_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include <math.h>
@@ -32,7 +32,7 @@
 const __vector4 phys_simd_vec_1111 = { 1.0f, 1.0f, 1.0f, 1.0f };
 // @rdata-end
 
-// @address 0x60a380 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
+// @address 0x620530 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
 
 void phys_capsule_shape::gather_memory_stats(phys_statistics_collector *collector) const
 {
@@ -86,8 +86,8 @@ const phys_sphere *phys_capsule_shape::get_collision_spheres_impl(phys_sphere *s
     spheres[1].set_position_and_radius(m_vertex_b);
     return spheres;
 }
-// @address 0x6225f8 ?closest_inf_segment_pair@phys_capsule_shape@@SAXABVphys_vec4@@000AAM11AAV2@2@Z
-// @address 0x622708 ?closest_point_on_segment@phys_capsule_shape@@SAXABVphys_vec4@@00AAV2@@Z
+// @address 0x6388d8 ?closest_inf_segment_pair@phys_capsule_shape@@SAXABVphys_vec4@@000AAM11AAV2@2@Z
+// @address 0x6389e8 ?closest_point_on_segment@phys_capsule_shape@@SAXABVphys_vec4@@00AAV2@@Z
 void phys_capsule_shape::closest_inf_segment_pair(const phys_vec4 &seg_start_a, const phys_vec4 &dir_a, const phys_vec4 &seg_start_b,
     const phys_vec4 &seg_dir_b, float &distance_sq, float &fraction_a, float &fraction_b, phys_vec4 &closest_on_a, phys_vec4 &closest_on_b)
 {
@@ -178,20 +178,20 @@ void phys_capsule_shape::get_aabb_impl(const phys_transform &local_to_world, flo
     out.m_max_limit.add4(tol_vec4);
 }
 
-// @address 0x622468 ?destroy_loaded_capsule_shape@@YAXPAX@Z
+// @address 0x6391a8 ?destroy_loaded_capsule_shape@@YAXPAX@Z
 void destroy_loaded_capsule_shape(void *p)
 {
     static_cast<phys_capsule_shape *>(p)->~phys_capsule_shape();
 }
 
-// @address 0x622480 ?get_collision_sphere_count_impl@phys_capsule_shape@@UBAHXZ
+// @address 0x638760 ?get_collision_sphere_count_impl@phys_capsule_shape@@UBAHXZ
 int phys_capsule_shape::get_collision_sphere_count_impl() const
 {
     return 2;
 }
 
 
-// @address 0x622d50 ?trace_sphere_ray@phys_sphere_util@@SA?AVphys_bool@@MABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x639030 ?trace_sphere_ray@phys_sphere_util@@SA?AVphys_bool@@MABUphys_ray_input@@AAUphys_ray_output@@@Z
 #ifdef HALO3_64BIT
 __attribute__((used))
 #endif
@@ -245,7 +245,7 @@ inline phys_bool phys_sphere_util::trace_sphere_ray(float radius, const phys_ray
 
 }
 
-// @address 0x622788 ?trace_ray_impl@phys_capsule_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x638a68 ?trace_ray_impl@phys_capsule_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_capsule_shape::trace_ray_impl(const phys_ray_input &input, phys_ray_output &results) const
 {
     do

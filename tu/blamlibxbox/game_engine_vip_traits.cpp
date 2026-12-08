@@ -11,17 +11,17 @@
 #include "game/game_engine_vip_variant.h"
 #include "game/game_engine_territories_variant.h"
 #include "game/game_engine_player_traits.h"
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x264e28 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x266df0 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x266ea8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
-// @address 0x265048 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x2bc148 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
-// @address 0x266b48 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
-// @address 0x264d40 ?initialize@c_game_engine_base_variant@@UAAXXZ
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x276278 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x278240 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x2782f8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
+// @address 0x276498 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x2d1a88 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
+// @address 0x277f98 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
+// @address 0x276190 ?initialize@c_game_engine_base_variant@@UAAXXZ
 
 struct s_game_engine_territories_variant_definition
 {
@@ -34,7 +34,7 @@ struct s_game_engine_territories_variant_definition
     long traits_b;
 };
 
-// @address 0x26b508 ?encode@c_game_engine_vip_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27c920 ?encode@c_game_engine_vip_variant@@UBAXPAVc_bitstream@@@Z
 void c_game_engine_vip_variant::encode(c_bitstream *packet) const
 {
     c_game_engine_base_variant::encode(packet);
@@ -105,7 +105,7 @@ static __forceinline void game_engine_vip_traits_decode_signed(c_bitstream *pack
     game_engine_vip_traits_copy_limited(destination, value, -10, 10, 0);
 }
 
-// @address 0x26b668 ?decode@c_game_engine_vip_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27ca80 ?decode@c_game_engine_vip_variant@@UAAXPAVc_bitstream@@@Z
 void c_game_engine_vip_variant::decode(c_bitstream *packet)
 {
     initialize();
@@ -166,7 +166,7 @@ static __forceinline void game_engine_vip_traits_set_order(short *order, short v
         *order = -1;
 }
 
-// @address 0x26a928 ?set@c_game_engine_territories_variant@@QAAXPBUs_game_engine_territories_variant_definition@@@Z
+// @address 0x27bd40 ?set@c_game_engine_territories_variant@@QAAXPBUs_game_engine_territories_variant_definition@@@Z
 void c_game_engine_territories_variant::set(const s_game_engine_territories_variant_definition *definition)
 {
     game_engine_base_variant_set((c_game_engine_base_variant *)this, (const s_game_engine_base_variant_definition *)definition, _game_engine_territories);
@@ -244,7 +244,7 @@ static __forceinline void game_engine_vip_traits_set_teams(unsigned char *flags,
         *flags &= ~1;
 }
 
-// @address 0x26acd8 ?initialize@c_game_engine_vip_variant@@UAAXXZ
+// @address 0x27c0f0 ?initialize@c_game_engine_vip_variant@@UAAXXZ
 void c_game_engine_vip_variant::initialize()
 {
     c_game_engine_base_variant::initialize();

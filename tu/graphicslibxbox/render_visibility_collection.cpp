@@ -5,7 +5,7 @@
 #include "rasterizer/rasterizer_main_runtime_globals.h"
 #include "visibility/visibility_globals.h"
 #include "render/render.h"
-// @address 0x7f4310 g_object_marker_globals
+// @address 0x815390 g_object_marker_globals
 // @flags /TP /O2 /Oc
 #include "cutscene/cinematic_new_globals_types.h"
 #include "visibility/visible_items_types.h"
@@ -49,7 +49,7 @@ struct render_camera;
 struct render_projection;
 struct s_cluster_reference;
 struct visibility_projection;
-// @address 0x149720 ?object_get_cached_render_state@@YAJJ@Z
+// @address 0x159790 ?object_get_cached_render_state@@YAJJ@Z
 struct render_camera;
 struct render_projection;
 
@@ -76,7 +76,7 @@ static __forceinline float render_visibility_collection_saturate(float value)
     return MIN(MAX(value, k_visibility_zero), k_visibility_one);
 }
 
-// @address 0x113cec0 render_visibility_collection_globals
+// @address 0x1199860 render_visibility_collection_globals
 s_render_visibility_collection_globals render_visibility_collection_globals;
 
 static __forceinline float render_visibility_collection_equipment_fraction(long equipment_index)
@@ -104,7 +104,7 @@ static __forceinline bool render_visibility_collection_group_contains(const s_ci
     return found;
 }
 
-// @address 0x153f38 render_visibility_camera_collection_compute
+// @address 0x163fa8 render_visibility_camera_collection_compute
 extern "C" void render_visibility_camera_collection_compute(
     const render_camera *camera, s_cluster_reference cluster, const render_projection *projection, long a, long b, bool flag)
 {
@@ -115,7 +115,7 @@ extern "C" void render_visibility_camera_collection_compute(
         ->compute(_collection_type_0, flag ? 256 : 0, &visibility, 1, &visibility.basis_to_world.position, 1024.0f, 0, cluster, a, b);
 }
 
-// @address 0x15a908 render_visibility_compute_object_state
+// @address 0x16a978 render_visibility_compute_object_state
 extern "C" void render_visibility_compute_object_state(long object_index, s_render_object_info *info)
 {
     object_header_datum *header = object_header_get(object_index);
@@ -179,7 +179,7 @@ extern "C" void render_visibility_compute_object_state(long object_index, s_rend
     }
 }
 
-// @address 0x15a898 render_visibility_get_cached_lod
+// @address 0x16a908 render_visibility_get_cached_lod
 extern "C" char *render_visibility_get_cached_lod(long object_index)
 {
     char *result = 0;
@@ -198,9 +198,9 @@ static __forceinline real_matrix4x3 *render_visibility_collection_get_node_matri
     return (real_matrix4x3 *)((char *)object + offset);
 }
 
-// @address 0x15abe8 render_visibility_get_render_model
+// @address 0x16ac58 render_visibility_get_render_model
 extern "C" void render_visibility_get_render_model(long object_index, long mode, long *render_model_index,
-    // match: 0x15abe8: pointer __restrict qualifier prevents alias reload
+    // match: 0x16ac58: pointer __restrict qualifier prevents alias reload
     real_matrix4x3 **node_matrices, long *__restrict node_count)
 {
     object_datum *object = object_get(object_index);
@@ -238,7 +238,7 @@ extern "C" void render_visibility_get_render_model(long object_index, long mode,
     *render_model_index = -1;
 }
 
-// @address 0x15ace8 render_visibility_get_shader_state
+// @address 0x16ad58 render_visibility_get_shader_state
 extern "C" char *render_visibility_get_shader_state(long object_index)
 {
     char *result = 0;
@@ -249,9 +249,9 @@ extern "C" char *render_visibility_get_shader_state(long object_index)
     return result;
 }
 
-// match: 0x15add8: size-opts emit subf.+beq for the rem!=0 check instead of subf+cmpwi+beq
+// match: 0x16ae48: size-opts emit subf.+beq for the rem!=0 check instead of subf+cmpwi+beq
 #pragma optimize("s", on)
-// @address 0x15add8 render_visibility_allocate_reset_memory
+// @address 0x16ae48 render_visibility_allocate_reset_memory
 extern "C" int render_visibility_allocate_reset_memory(int a, int b, int size)
 {
     int result = -1;
@@ -281,14 +281,14 @@ extern "C" int render_visibility_allocate_reset_memory(int a, int b, int size)
     }
     return result;
 }
-// match: 0x17d318: restore default opts; without it add_object_to_items uses clrlwi. and a different float const
+// match: 0x18d390: restore default opts; without it add_object_to_items uses clrlwi. and a different float const
 #pragma optimize("", on)
 
 struct s_render_object_info;
 struct s_model_skinning;
 struct render_lighting;
 
-// @address 0x15a4e0 render_visibility_update_object
+// @address 0x16a550 render_visibility_update_object
 extern "C" bool render_visibility_update_object(long object_index, float distance, float lighting_distance,
                                      unsigned long view_index, s_render_object_info *info)
 {
@@ -309,7 +309,7 @@ extern "C" bool render_visibility_update_object(long object_index, float distanc
 #else
             previous_lod = *render_visibility_get_cached_lod(object_index);
 #endif
-        // match: 0x15a4e0: zero-bit rotate preserves 32-bit GPR value
+        // match: 0x16a550: zero-bit rotate preserves 32-bit GPR value
         previous_lod_argument = _rotl(previous_lod, 0);
         success = visibility_render_objects_compute_lod_and_zsort(
             object_index, distance, view_index, info, previous_lod_argument, &original_lod);
@@ -423,7 +423,7 @@ static __forceinline void render_visibility_collection_object_marker_end()
     render_visibility_collection_get_object_marker_globals()->active = false;
 }
 
-// @address 0x17d318
+// @address 0x18d390
 long render_visibility_add_object_to_items(long object_index, long view_index, bool lit, bool shadow)
 {
     real_point3d center;

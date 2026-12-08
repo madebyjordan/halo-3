@@ -52,18 +52,18 @@
 #include "game/game_time_inline.h"
 #include "game/game_globals_inline.h"
 #include "math/random_math_range.h"
-// @address 0x35f08 k_scripted_sound_default_decibels
-// @address 0x11df75c g_chud_scripting_globals
-// @address 0x11df67c players_globals
+// @address 0x36504 k_scripted_sound_default_decibels
+// @address 0x1201f5c g_chud_scripting_globals
+// @address 0x1201e7c players_globals
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x3647f8 ?apply_initial_state@c_load_terminal_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
-// @address 0x364818 ?terminal_new@@YA_NJPAUobject_placement_data@@PA_N@Z
-// @address 0x365ea8 ?terminal_seek@@YAXJMMM@Z
-// @address 0x366018 ?terminal_seek_to_zero@@YAXJM@Z
-// @address 0x366250 ?terminal_get_reading_mode@@YA_NJ@Z
-// @address 0x366430 ?terminal_compute_function_value@@YA_NJJJPAMPA_N1@Z
-// @address 0x495f20 ?get_scroll_rate@c_gui_screen_terminal@@QBAMXZ
+// @address 0x37a6d8 ?apply_initial_state@c_load_terminal_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x37a6f8 ?terminal_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x37bd90 ?terminal_seek@@YAXJMMM@Z
+// @address 0x37bf00 ?terminal_seek_to_zero@@YAXJM@Z
+// @address 0x37c138 ?terminal_get_reading_mode@@YA_NJ@Z
+// @address 0x37c318 ?terminal_compute_function_value@@YA_NJJJPAMPA_N1@Z
+// @address 0x4ad210 ?get_scroll_rate@c_gui_screen_terminal@@QBAMXZ
 
 enum
 {
@@ -106,13 +106,13 @@ void c_load_terminal_screen_message::apply_initial_state(c_gui_screen_widget *sc
     terminal_screen->initialize(m_terminal_index);
 }
 
-// @address 0x24820 k_terminal_scroll_rates
-// @rdata 0x82024820..0x8202483c
+// @address 0x24880 k_terminal_scroll_rates
+// @rdata 0x82024880..0x8202489c
 const float k_terminal_scroll_rates[7] = { 1.64f, 3.68f, 1.82f, 5.53f, 4.43f, 15.76f, 1.82f };
 // @rdata-end
 
-// @address 0x119a468 g_terminal_layer1_x
-// @address 0x119a46c g_terminal_layer1_y
+// @address 0x11bcc00 g_terminal_layer1_x
+// @address 0x11bcc04 g_terminal_layer1_y
 float g_terminal_layer1_x;
 float g_terminal_layer1_y;
 
@@ -160,7 +160,7 @@ bool terminal_new(long terminal_index, object_placement_data *placement, bool *)
     return true;
 }
 
-// @address 0x364bc8 terminal_close
+// @address 0x37aab0 terminal_close
 extern "C" void terminal_close(long terminal_index)
 {
     s_terminal_datum *terminal = (s_terminal_datum *)object_get(terminal_index);
@@ -184,7 +184,7 @@ extern "C" void terminal_close(long terminal_index)
     terminal->screen_state_ticks = 0;
 }
 
-// @address 0x365e38 terminal_is_unread
+// @address 0x37bd20 terminal_is_unread
 extern "C" unsigned char terminal_is_unread(int terminal_index)
 {
     s_terminal_datum *terminal = (s_terminal_datum *)object_get(terminal_index);
@@ -258,7 +258,7 @@ static __forceinline bool device_terminals_controller_flag_test(const c_controll
 }
 
 
-// @address 0x366298 terminal_mark_completed
+// @address 0x37c180 terminal_mark_completed
 extern "C" void terminal_mark_completed(long terminal_index)
 {
     s_terminal_datum *terminal = (s_terminal_datum *)object_get(terminal_index);
@@ -358,11 +358,11 @@ float c_gui_screen_terminal::get_scroll_rate() const
     return k_terminal_scroll_rates[index];
 }
 
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float k_terminal_zero = 0.0f;
-// @rdata 0x8202974c
+// @rdata 0x82029ca4
 static const float k_terminal_facing_cosine = 0.70710677f;
-// @rdata 0x8202a1a4 pooled
+// @rdata 0x820227d4 pooled
 static const float k_terminal_player_distance_squared = 4.0f;
 
 static __forceinline void device_terminals_direction(const real_point3d *position, const real_point3d *origin, real_vector3d *direction)
@@ -377,7 +377,7 @@ static __forceinline float device_terminals_distance_limit()
     return k_terminal_player_distance_squared;
 }
 
-// @address 0x365c60 terminal_can_activate
+// @address 0x37bb48 terminal_can_activate
 extern "C" bool terminal_can_activate(long terminal_index, const real_point3d *position)
 {
     s_terminal_datum *terminal = (s_terminal_datum *)object_get(terminal_index);
@@ -428,11 +428,11 @@ extern "C" bool terminal_can_activate(long terminal_index, const real_point3d *p
     return result;
 }
 
-// @rdata 0x82024714 alias
+// @rdata 0x82024774 alias
 static const long device_terminals_primary_labels[5] = { 0x104fc, 0x104fd, 0x104fe, 0x104ff, 0x10500 };
-// @rdata 0x820247e4 alias
+// @rdata 0x82024844 alias
 static const long device_terminals_secondary_labels[3] = { 0x104d1, 0x104d4, 0x104d3 };
-// @rdata 0x820247f0 alias
+// @rdata 0x82024850 alias
 static const long device_terminals_icon_labels[10] = { 0x104d1, 0x104d4, 0x104d3, 0x104d6, 0x104d7, 0x104d8, 0x104d9, 0x104da, 0x105be, 0x105bd };
 
 static __forceinline long device_terminals_get_label(const long *const &labels, short index)
@@ -538,24 +538,24 @@ static __forceinline void device_terminals_screen_set_final_state(c_gui_screen_t
     }
 }
 
-// @rdata 0x8202a1a4 pooled
+// @rdata 0x820227d4 pooled
 static const float device_terminals_activation_seconds = 4.0f;
-// @rdata 0x82022c0c
+// @rdata 0x82022c68
 static const float device_terminals_seek_seconds = 2.5f;
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float device_terminals_seek_speed = 0.1f;
-// @rdata 0x82026484
+// @rdata 0x820266e4
 static const float device_terminals_reading_seconds = 1.5f;
-// @rdata 0x82032900
+// @rdata 0x82032ef4
 static const float device_terminals_reading_delay_seconds = 20.0f;
-// @rdata 0x82022850
+// @rdata 0x820228ac
 static const float device_terminals_scroll_seconds = 10.0f;
-// @rdata 0x82024264
+// @rdata 0x820242c0
 static const float device_terminals_exit_seek_seconds = 5.0f;
-// @rdata 0x820397e4
+// @rdata 0x82039de0
 static const float device_terminals_exit_seek_speed = 6.0f;
 
-// @rdata 0x82035f08 alias
+// @rdata 0x82036504 alias
 static const float device_terminals_zero_decibels = 0.0f;
 
 static __forceinline void device_terminals_play_reading_sound(long definition_index, long terminal_index, const real_decibel &gain)
@@ -590,7 +590,7 @@ static __forceinline float device_terminals_update_random_range(unsigned long *s
     return lower + (upper - lower) * (scale * (float)(*seed >> 16));
 }
 
-// @address 0x364d08 ?terminal_update@@YA_NJ@Z
+// @address 0x37abf0 ?terminal_update@@YA_NJ@Z
 bool terminal_update(long terminal_index)
 {
     s_terminal_datum *terminal = (s_terminal_datum *)object_get(terminal_index);
@@ -849,7 +849,7 @@ bool terminal_update(long terminal_index)
     return true;
 }
 
-// @address 0x73c0b0 k_real_third
+// @address 0x75c0c8 k_real_third
 extern "C" {
 float k_real_third = 0.333f;
 }

@@ -1,9 +1,9 @@
 // hkcollide/hkShapeContainer.obj: from the records 0x620a80 0x620a98 0x620aa0 0x620b18 0x620b30
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x620a80 ?destroy_loaded_single_shape_container@@YAXPAX@Z
-// @address 0x620b18 ?fixup_loaded_single_shape_container@@YAXPAX@Z
-// @address 0x620b30 ?get_single_shape_container_vtable@@YAPBXXZ
+// @address 0x636d60 ?destroy_loaded_single_shape_container@@YAXPAX@Z
+// @address 0x636df8 ?fixup_loaded_single_shape_container@@YAXPAX@Z
+// @address 0x636e10 ?get_single_shape_container_vtable@@YAPBXXZ
 #include "phys/phys_collide.h"
 
 void fixup_loaded_single_shape_container(void *p)
@@ -29,13 +29,13 @@ const void *get_single_shape_container_vtable()
     return u.ptr;
 }
 
-// @address 0x620a98 ?get_collision_filter_info@phys_shape_container@@UBAII@Z
+// @address 0x636d78 ?get_collision_filter_info@phys_shape_container@@UBAII@Z
 unsigned int phys_shape_container::get_collision_filter_info(phys_shape_key key) const
 {
     return 0;
 }
 
-// @address 0x620aa0 ?get_child_shape_count@phys_shape_container@@UBAHXZ
+// @address 0x636d80 ?get_child_shape_count@phys_shape_container@@UBAHXZ
 int phys_shape_container::get_child_shape_count() const
 {
     int count = 0;

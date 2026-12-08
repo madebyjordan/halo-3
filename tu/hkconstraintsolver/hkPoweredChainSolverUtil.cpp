@@ -2,9 +2,9 @@
 // @compiler xdk4314
 // @flags /TP /O2 /Oc /QVMXReserve
 #include "phys/phys_base_types.h"
-// @address 0x664b38 phys_powered_chain_disable_next_motor
-// @address 0x664b98 phys_powered_chain_set_impulse_vel
-// @address 0x666388 phys_powered_chain_build_jacobian
+// @address 0x67ae58 phys_powered_chain_disable_next_motor
+// @address 0x67aeb8 phys_powered_chain_set_impulse_vel
+// @address 0x67c6a8 phys_powered_chain_build_jacobian
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include <math.h>
@@ -24,7 +24,7 @@
 #include <string.h>
 #include "phys/phys_mat6_copy_inl.h"
 
-// match: 0x664f20, 0x665238, 0x665638: build the scalar splat as one expression; the shared constructor assigns twice.
+// match: 0x67b240, 0x67b558, 0x67b958: build the scalar splat as one expression; the shared constructor assigns twice.
 static __forceinline phys_simd_scalar phys_powered_chain_util_simd_scalar(const float &x) { return phys_simd_scalar(__vspltw(__lvlx(&x, 0), 0)); }
 
 
@@ -90,7 +90,7 @@ extern "C" void phys_powered_chain_build_jacobian(const phys_powered_chain_jacob
     out.m_jacobian_schemas = phys_add_byte_offset(out.m_jacobian_schemas.val(), s->m_schema_size);
 }
 
-// @address 0x664a88 phys_powered_chain_disable_this_motor
+// @address 0x67ada8 phys_powered_chain_disable_this_motor
 extern "C" void phys_powered_chain_disable_this_motor(phys_3d_ang_motor_solver_info *info, phys_bool flag, phys_mat6 *a, phys_mat6 *b)
 {
     if (!info->m_chain_broken)
@@ -116,13 +116,13 @@ extern "C" void phys_powered_chain_disable_this_motor(phys_3d_ang_motor_solver_i
     }
 }
 
-// @address 0x6664d8 ??0phys_mat6@@QAA@ABV0@@Z
+// @address 0x67c7f8 ??0phys_mat6@@QAA@ABV0@@Z
 
 static __forceinline float phys_powered_chain_util_max2(float x, float y)
 {
     return (float)__fsel(x - y, x, y);
 }
-// @address 0x664bf8 phys_powered_chain_lu_row
+// @address 0x67af18 phys_powered_chain_lu_row
 extern "C" void phys_powered_chain_lu_row(phys_bool not_last_row,
     phys_chain_mat6_triple &triple, phys_3d_ang_motor_solver_info *motor_states, phys_mat6 &prev_offdiag_mat, phys_mat6 *&prev_upper_triple)
 {
@@ -149,9 +149,9 @@ extern "C" void phys_powered_chain_lu_row(phys_bool not_last_row,
     prev_upper_triple = &triple.m_upper;
 }
 
-// @address 0x665378 phys_powered_chain_solve_vec_g
+// @address 0x67b698 phys_powered_chain_solve_vec_g
 extern "C" {
-// @address 0x665378 phys_powered_chain_solve_vec_g
+// @address 0x67b698 phys_powered_chain_solve_vec_g
 void phys_powered_chain_solve_vec_g(const phys_chain_solver_info &info, phys_vec8 *p1)
 {
     phys_vec8 *g = p1 + 1;
@@ -173,7 +173,7 @@ void phys_powered_chain_solve_vec_g(const phys_chain_solver_info &info, phys_vec
 }
 
 
-// @address 0x665450 phys_powered_chain_disable_motors
+// @address 0x67b770 phys_powered_chain_disable_motors
 extern "C" void phys_powered_chain_disable_motors(const phys_chain_solver_info &info, int &modified_child_constraint_idx,
     int &modified_coord_idx, float &impulse, phys_3d_ang_motor_solver_info *motor_states)
 {
@@ -260,9 +260,9 @@ static __forceinline void phys_powered_chain_next_off_diag(int row, phys_1lin2an
     }
 }
 
-// @address 0x665bb8 phys_powered_chain_build_lu_matrix
+// @address 0x67bed8 phys_powered_chain_build_lu_matrix
 extern "C" void phys_powered_chain_build_lu_matrix(int solver_constraint_count, const phys_cfm_param &constraint_force_mix,
-    // match: 0x665bb8: pointer __restrict qualifier prevents alias reload
+    // match: 0x67bed8: pointer __restrict qualifier prevents alias reload
     phys_3d_ang_motor_solver_info *motor_states, phys_1lin2ang_jacobian *__restrict j, phys_2ang_jacobian *__restrict ang_jac,
     phys_vel_accum_offset *va, const phys_vel_accum *accums_base, phys_chain_mat6_triple *chain_triples, int solver_buffer_size)
 {
@@ -316,7 +316,7 @@ static __forceinline phys_simd_scalar chain_ang_dv0_user_tau(const phys_2ang_jac
     mask.m_simd_quad = __VMXGetReg(92);
     return phys_simd_scalar(__vmsum4fp(mask.m_simd_quad, res_with_rhs));
 }
-// @address 0x665238 phys_powered_chain_restore_vel
+// @address 0x67b558 phys_powered_chain_restore_vel
 extern "C" void phys_powered_chain_restore_vel(
     int modified_constraint_idx, int modified_coord_idx, const phys_chain_solver_info &info, phys_vec8 *velocities)
 {
@@ -360,7 +360,7 @@ static __forceinline phys_simd_scalar chain_ang_dv0_user_tau_madd(const phys_2an
     res = __vrlimi(res, rhs, 1, 0);
     return phys_simd_scalar(__vmsum4fp(__VMXGetReg(92), res));
 }
-// @address 0x665638 phys_powered_chain_enable_motors
+// @address 0x67b958 phys_powered_chain_enable_motors
 extern "C" void phys_powered_chain_enable_motors(const phys_chain_solver_info &info, int &modified_child_constraint_idx,
     int &modified_coord_idx, float &impulse, phys_3d_ang_motor_solver_info *motor_states)
 {
@@ -495,16 +495,16 @@ static __forceinline phys_simd_scalar chain_ang_dv0_user_tau_split(const phys_2a
     res = __vrlimi(res, rhs, 1, 0);
     return phys_simd_scalar(__vmsum4fp(__VMXGetReg(92), res));
 }
-// @address 0x664f20 phys_powered_chain_calc_velocities
+// @address 0x67b240 phys_powered_chain_calc_velocities
 extern "C" void phys_powered_chain_calc_velocities(const phys_chain_solver_info &info, phys_vec8 *velocities)
 {
     phys_1lin2ang_jacobian *j = info.m_lin_ang_jacs;
     phys_2ang_jacobian *ang_jac = info.m_ang_jacs;
     for (int i = 0; i < info.m_constraint_count; i++) {
         phys_vec8 &velocity = velocities[i];
-        // match: 0x664f20: pointer __restrict qualifier prevents alias reload
+        // match: 0x67b240: pointer __restrict qualifier prevents alias reload
         const phys_vel_accum *__restrict accum_a_ptr = &info.m_vel_accum_offsets[i].get_accumulator(info.m_accums_base);
-        // match: 0x664f20: pointer __restrict qualifier prevents alias reload
+        // match: 0x67b240: pointer __restrict qualifier prevents alias reload
         const phys_vel_accum *__restrict accum_b_ptr = &info.m_vel_accum_offsets[i + 1].get_accumulator(info.m_accums_base);
         chain_load_vel_accums(*accum_a_ptr, *accum_b_ptr);
         const phys_3d_ang_motor_solver_info &motors = info.m_motors_state[i];
@@ -524,7 +524,7 @@ static inline int phys_chain_max2_int(int x, int y)
     return x > y ? x : y;
 }
 
-// @address 0x666190 phys_powered_chain_update_lu
+// @address 0x67c4b0 phys_powered_chain_update_lu
 extern "C" void phys_powered_chain_update_lu(
     int first_constraint_idx, int solver_constraint_count, phys_3d_ang_motor_solver_info *motor_states, phys_chain_mat6_triple *chain_triples)
 {

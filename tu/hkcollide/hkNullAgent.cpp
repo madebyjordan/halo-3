@@ -1,12 +1,12 @@
 // hkcollide/hkNullAgent.obj: from the records 0x6275a8 0x6275b0 0x6275b8 0x6275c0 0x6275d0 0x6275e0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x6275a8 ?static_closest_points@phys_null_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
-// @address 0x6275b0 ?static_penetrations@phys_null_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x6275b8 ?static_sweep_cast@phys_null_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x6275c0 ?create_null_agent@phys_null_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x6275d0 ?get_null_agent@phys_null_agent@@SAPAV1@XZ
-// @address 0x6275e0 ??0phys_null_agent@@QAA@XZ
+// @address 0x63d888 ?static_closest_points@phys_null_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x63d890 ?static_penetrations@phys_null_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x63d898 ?static_sweep_cast@phys_null_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x63d8a0 ?create_null_agent@phys_null_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x63d8b0 ?get_null_agent@phys_null_agent@@SAPAV1@XZ
+// @address 0x63d8c0 ??0phys_null_agent@@QAA@XZ
 #define PHYS_CONFIG_SIMD 1
 #define PHYS_LEGACY_COMPAT 1
 #include "physics/havok_memory.h"

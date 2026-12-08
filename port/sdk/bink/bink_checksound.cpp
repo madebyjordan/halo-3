@@ -4,7 +4,7 @@
 // include that header; on x86 a variadic call passes the pointer where this fixed parameter reads it.
 extern "C" int bink_service_sound(void *bink);
 
-// @address 0x70e748 checksound
+// @address 0x724948 checksound
 extern "C" int checksound(void *bink)
 {
     return bink_service_sound(bink);

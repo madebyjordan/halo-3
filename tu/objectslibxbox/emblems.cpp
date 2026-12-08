@@ -1,7 +1,7 @@
 // objectslibxbox/emblems.obj: from the records 0x3672a0 0x452b00
 // @flags /TP /O2 /Oc
 #include "math/real_math_types.h"
-// @address 0x3672a0 ?emblem_set_render_constants_for_emblem@@YA_NPIBUemblem_info@@@Z
+// @address 0x37d188 ?emblem_set_render_constants_for_emblem@@YA_NPIBUemblem_info@@@Z
 #define XVIDEO_MODE XDK_XVIDEO_MODE
 #include <xtl.h>
 #undef XVIDEO_MODE
@@ -21,13 +21,13 @@
 #include "rasterizer/rasterizer_dynamic_render_targets.h"
 #include "rasterizer/rasterizer_sampler_filter_state.h"
 #include "rasterizer/rasterizer_implicit_geometry.h"
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
 
 
 // Zeroed 8-byte object: the emblem setter writes all 8 bytes; the object and
 // render-method function evaluators read the first 6 back through this object.
-// @address 0x8c4440 g_emblem_render_info
+// @address 0x8e649c g_emblem_render_info
 extern "C" { emblem_info g_emblem_render_info; }
 struct fRGBA {
     float red, green, blue, alpha;
@@ -47,7 +47,7 @@ static __forceinline bool emblems_test(const unsigned char *flags, long bit) {
     bool result = (*flags & (1 << bit)) != 0;
     return result;
 }
-// match: 0x3672a0: __restrict keeps r9/r10 with flags lbz between ld and std to g_emblem_render_info; without it regs recolor r10/r11 and std hoists above lbz
+// match: 0x37d188: __restrict keeps r9/r10 with flags lbz between ld and std to g_emblem_render_info; without it regs recolor r10/r11 and std hoists above lbz
 bool emblem_set_render_constants_for_emblem(const emblem_info *__restrict info) {
     g_emblem_render_info = *info;
     bool background = !emblems_test(&info->flags, 0);
@@ -69,8 +69,8 @@ bool emblem_set_render_constants_for_emblem(const emblem_info *__restrict info) 
     return true;
 }
 
-// @address 0x836908 g_rasterizer_shared_shader_cache
-// @address 0x452b00 emblem_draw_screen_quad
+// @address 0x858480 g_rasterizer_shared_shader_cache
+// @address 0x469918 emblem_draw_screen_quad
 extern "C" void emblem_draw_screen_quad(void *loading_screen, const real_point2d *position, const real_point2d *anchor, D3DTexture *texture, float scale)
 {
     c_rasterizer::get_device()->SetTexture(0, texture);

@@ -1,7 +1,7 @@
 // networkinglibxbox/life_cycle_matchmaking_quality.obj: from the records 0x43cd30 0x43cdb8
 // @flags /TP /O2
-// @address 0x43cd30 ?initialize@c_matchmaking_quality@@QAAXXZ
-// @address 0x43cdb8 ?submit_to_webstats@c_matchmaking_quality@@QAAXXZ
+// @address 0x453b10 ?initialize@c_matchmaking_quality@@QAAXXZ
+// @address 0x453b98 ?submit_to_webstats@c_matchmaking_quality@@QAAXXZ
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>

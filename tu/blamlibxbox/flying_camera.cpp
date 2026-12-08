@@ -1,4 +1,4 @@
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
 // blamlibxbox/flying_camera.obj: from the records 0x2014c0 0x2969b8 0x2969c0 0x2969c8 0x2969f0 0x296a18 0x296b28 0x297628 0x45fc28
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
@@ -38,10 +38,10 @@
 #include "camera/flying_camera.h"
 #include "memory/tls_globals.h"
 #include "camera/observer_globals_types.h"
-// @address 0x761454 ?g_observer_default_field_of_view@@3MA
+// @address 0x781494 ?g_observer_default_field_of_view@@3MA
 
 #include "cseries/cseries.h"
-// @address 0xc1a90 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
+// @address 0xd18b8 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
 
 #include "camera/following_camera.h"
 
@@ -52,9 +52,9 @@
 #include "cseries/minimum.h"
 #include "cseries/maximum.h"
 struct s_observer_command;
-// @address 0x86ce0 ?get_target@c_camera@@UBAJXZ
-// @address 0x296b28 ?update@c_flying_camera@@UAAXJMPAUs_observer_command@@@Z
-// @address 0x297d68 ?set_position@c_flying_camera@@UAAXPBTreal_point3d@@@Z
+// @address 0x96ce0 ?get_target@c_camera@@UBAJXZ
+// @address 0x2a7fa0 ?update@c_flying_camera@@UAAXJMPAUs_observer_command@@@Z
+// @address 0x2a7e10 ?set_position@c_flying_camera@@UAAXPBTreal_point3d@@@Z
 
 typedef char flying_camera_game_input_state_size[(sizeof(s_game_input_state) == 0x100) ? 1 : -1];
 typedef char flying_camera_look_settings_size[(sizeof(s_controller_look_settings) == 0x34) ? 1 : -1];
@@ -73,21 +73,21 @@ public:
 
 extern "C"
 {
-// @address 0x744608 g_debug_camera_speed
+// @address 0x764640 g_debug_camera_speed
 
-// @address 0x7939dc g_flying_camera_min_field_of_view
+// @address 0x7b3a1c g_flying_camera_min_field_of_view
 float g_flying_camera_min_field_of_view = 0.017453292f;
-// @address 0x7939e0 g_flying_camera_max_field_of_view
+// @address 0x7b3a20 g_flying_camera_max_field_of_view
 float g_flying_camera_max_field_of_view = 2.6179938f;
-// @address 0x8c4298 g_flying_camera_editor_speed_index
+// @address 0x8e62f0 g_flying_camera_editor_speed_index
 long g_flying_camera_editor_speed_index;
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_flying_camera_one = 1.0f;
-// @rdata 0x82024fd4
+// @rdata 0x82025034
 static const float k_flying_camera_radians_per_degree = 0.017453292f;
-// @rdata 0x82032eb4..0x82032ec8
+// @tu0-rdata 0x82032eb4..0x82032ec8
 static const long k_flying_camera_editor_speeds[5] = { 1, 5, 20, 40, 100 };
 // @rdata-end
 
@@ -119,7 +119,7 @@ static __forceinline real_vector3d *flying_camera_rotate_vector_about_axis(real_
     return vector;
 }
 
-// @address 0x3fc598 ?get_type@c_flying_camera@@UBA?AW4e_camera_mode@@XZ
+// @address 0x415268 ?get_type@c_flying_camera@@UBA?AW4e_camera_mode@@XZ
 e_camera_mode c_flying_camera::get_type() const
 {
     return _camera_mode_flying;
@@ -143,7 +143,7 @@ static __forceinline void flying_camera_get_player_look_angular_velocity(e_contr
         k_flying_camera_radians_per_degree;
 }
 
-// @address 0x296b28 ?update@c_flying_camera@@UAAXJMPAUs_observer_command@@@Z
+// @address 0x2a7fa0 ?update@c_flying_camera@@UAAXJMPAUs_observer_command@@@Z
 void c_flying_camera::update(long user_index, float elapsed_time, s_observer_command *result)
 {
     bool use_old_controls = player_control_is_old_controls_active() != 0;
@@ -374,33 +374,33 @@ void c_flying_camera::update(long user_index, float elapsed_time, s_observer_com
     observer_validate_camera_command(result);
 }
 
-// @address 0x2969b8 ?set_forward@c_flying_camera@@UAAXPBTreal_vector3d@@@Z
+// @address 0x2a7e30 ?set_forward@c_flying_camera@@UAAXPBTreal_vector3d@@@Z
 void c_flying_camera::set_forward(const real_vector3d *forward)
 {
     euler_angles2d_from_vector3d(&m_angles, forward);
 }
 
-// @address 0x2969c0 ?set_roll@c_flying_camera@@UAAXM@Z
+// @address 0x2a7e38 ?set_roll@c_flying_camera@@UAAXM@Z
 void c_flying_camera::set_roll(float roll)
 {
     m_roll = roll;
 }
 
-// @address 0x2969c8 ?enable_orientation@c_flying_camera@@UAAX_N@Z
+// @address 0x2a7e40 ?enable_orientation@c_flying_camera@@UAAX_N@Z
 void c_flying_camera::enable_orientation(bool enable)
 {
     m_flags.set(_orientation_enabled, enable);
 }
 
-// @address 0x2969f0 ?enable_movement@c_flying_camera@@UAAX_N@Z
+// @address 0x2a7e68 ?enable_movement@c_flying_camera@@UAAX_N@Z
 void c_flying_camera::enable_movement(bool enable)
 {
     m_flags.set(_movement_enabled, enable);
 }
 
-// @address 0x296a18 ??0c_flying_camera@@QAA@J@Z
+// @address 0x2a7e90 ??0c_flying_camera@@QAA@J@Z
 
-// @address 0x88cd0 ?observer_try_and_get_camera@@YAPBUs_observer_result@@J@Z
+// @address 0x98cd0 ?observer_try_and_get_camera@@YAPBUs_observer_result@@J@Z
 
 c_flying_camera::c_flying_camera(long user_index)
 {
@@ -433,7 +433,7 @@ c_flying_camera::c_flying_camera(long user_index)
     m_velocity[1] = 0.0f;
 }
 
-// @address 0x297628 ?set_target@c_flying_camera@@UAAXJ@Z
+// @address 0x2a8aa0 ?set_target@c_flying_camera@@UAAXJ@Z
 void c_flying_camera::set_target(long target)
 {
     m_target = target;
@@ -445,20 +445,20 @@ void c_flying_camera::set_target(long target)
     }
 }
 
-// @address 0x45fc28 ?get_perspective@c_flying_camera@@UBA?AW4e_director_perspective@@XZ
+// @address 0x55abc8 ?get_perspective@c_flying_camera@@UBA?AW4e_director_perspective@@XZ
 e_director_perspective c_flying_camera::get_perspective() const
 {
     return _director_perspective_authored;
 }
 
-// @address 0x3dcdc ??_7c_null_camera@@6B@
-// @address 0x1c1258 ?get_type@c_null_camera@@UBA?AW4e_camera_mode@@XZ
-// @address 0x45fc28 ?get_perspective@c_null_camera@@UBA?AW4e_director_perspective@@XZ
-// @address 0x5bec98 ?update@c_null_camera@@UAAXJMPAUs_observer_command@@@Z
-// @address 0x3dca8 ??_7c_director@@6B@
-// @address 0x58dcf0 _purecall
+// @address 0x3e2e4 ??_7c_null_camera@@6B@
+// @address 0x1d10f0 ?get_type@c_null_camera@@UBA?AW4e_camera_mode@@XZ
+// @address 0x55abc8 ?get_perspective@c_null_camera@@UBA?AW4e_director_perspective@@XZ
+// @address 0x233de8 ?update@c_null_camera@@UAAXJMPAUs_observer_command@@@Z
+// @address 0x3e2b0 ??_7c_director@@6B@
+// @address 0x5a3e90 _purecall
 
-// @address 0x2014c0 ??0c_director@@QAA@J@Z
+// @address 0x211c08 ??0c_director@@QAA@J@Z
 c_director::c_director(long user_index)
 {
     memset(&stored_command, 0, sizeof(stored_command));

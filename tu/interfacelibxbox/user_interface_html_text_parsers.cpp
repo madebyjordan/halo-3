@@ -1,14 +1,14 @@
 // interfacelibxbox/user_interface_html_text_parsers.obj: from the records 0x4f68d8 0x4f6950 0x4f69a8 0x4f6a20 0x4f6b28 0x4f6bd0 0x4f6ca8 0x4f6d48 0x4f6ef0 0x4f6f68 0x4f7080 0x4f70f8
 // @flags /TP /O2
-// @address 0x4f69a8 ?parse_tag@c_html_line_break_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4f6a20 ?parse_tag@c_html_paragraph_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4f6b28 ?parse_tag@c_html_paragraph_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4f6ca8 ?parse_tag@c_html_div_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4f6ef0 ?parse_tag@c_html_font_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4f70f8 get_html_alignment_change
-// @address 0x4f7080 ?parse_tag@c_color_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4f68d8 ?parse_tag@c_html_comment_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4f6950 ??_Gc_html_line_break_game_tag_parser@@UAAPAXI@Z
+// @address 0x510790 ?parse_tag@c_html_line_break_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x510808 ?parse_tag@c_html_paragraph_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x510910 ?parse_tag@c_html_paragraph_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x510a90 ?parse_tag@c_html_div_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x510cd8 ?parse_tag@c_html_font_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x510f38 get_html_alignment_change
+// @address 0x510ec0 ?parse_tag@c_color_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x510718 ?parse_tag@c_html_comment_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x510d50 ??_Gc_html_line_break_game_tag_parser@@UAAPAXI@Z
 #include <wchar.h>
 #include <string.h>
 #include "interface/user_interface_html_text_parsers.h"
@@ -179,7 +179,7 @@ bool c_color_close_game_tag_parser::parse_tag(const wchar_t *text, long *consume
 }
 
 
-// @address 0x4f6d48 ?parse_tag@c_html_font_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x510b30 ?parse_tag@c_html_font_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
 bool c_html_font_game_tag_parser::parse_tag(const wchar_t *text, long *consumed, wchar_t *characters, long room, long *handled)
 {
     bool result = false;
@@ -226,7 +226,7 @@ bool c_html_font_game_tag_parser::parse_tag(const wchar_t *text, long *consumed,
     return result;
 }
 
-// @address 0x4f6f68 ?parse_tag@c_color_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x510da8 ?parse_tag@c_color_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
 bool c_color_game_tag_parser::parse_tag(const wchar_t *text, long *consumed, wchar_t *characters, long room, long *handled)
 {
     bool result = false;

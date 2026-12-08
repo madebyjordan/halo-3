@@ -5,9 +5,9 @@
 #include "tag_files/tag_types.h"
 #include "tag_files/tag_groups.h"
 #include "physics/havok_vehicle_physics_definitions.h"
-// @address 0x2de828 ?havok_vehicle_physics_definition_fixup@@YAXPAUs_havok_vehicle_physics_definition@@@Z
-// @address 0x6203c8 ??0phys_list_shape@@QAA@Vphys_fixup_tag@@@Z
-// @address 0x61fe00 ?recompute_bounds_extents@phys_list_shape@@QAAXXZ
+// @address 0x2f4178 ?havok_vehicle_physics_definition_fixup@@YAXPAUs_havok_vehicle_physics_definition@@@Z
+// @address 0x6366a8 ??0phys_list_shape@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x6360e0 ?recompute_bounds_extents@phys_list_shape@@QAAXXZ
 
 
 #include "physics/physics_model_shape_internal.h"

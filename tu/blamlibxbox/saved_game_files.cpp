@@ -129,12 +129,12 @@
 #include "saved_games/campaign_autosave.h"
 
 // @flags /TP /O2 /Oc
-// @address 0x1b7030 ?in_use@c_controller_interface@@QBA_NXZ
-// @address 0x8af98 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
-// @address 0x1e83e0 ?saved_game_file_type_to_game_content_type@@YA?AW4e_game_content_type@@W4e_saved_game_file_type@@@Z
-// @address 0x1e8578 ?game_engine_index_to_saved_game_file_type@@YA?AW4e_saved_game_file_type@@W4e_game_engine_type@@@Z
-// @address 0x8a698 ?is_guest@c_controller_interface@@QBA_NXZ
-// @address 0x229270 saved_game_files_copy_file_callback
+// @address 0x1c6f80 ?in_use@c_controller_interface@@QBA_NXZ
+// @address 0x9af20 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
+// @address 0x1f88a8 ?saved_game_file_type_to_game_content_type@@YA?AW4e_game_content_type@@W4e_saved_game_file_type@@@Z
+// @address 0x1f8a40 ?game_engine_index_to_saved_game_file_type@@YA?AW4e_saved_game_file_type@@W4e_game_engine_type@@@Z
+// @address 0x9a698 ?is_guest@c_controller_interface@@QBA_NXZ
+// @address 0x239e20 saved_game_files_copy_file_callback
 
 struct s_file_reference;
 struct s_user_interface_shared_globals;
@@ -143,20 +143,20 @@ struct s_file_reference;
 
 
 // ---- saved game files: pending thread-global values ----
-// @address 0x19f3b0 ??0c_thread_globals_lock@@QAA@XZ
-// @address 0x19f408 ??1c_thread_globals_lock@@QAA@XZ
+// @address 0x1af320 ??0c_thread_globals_lock@@QAA@XZ
+// @address 0x1af378 ??1c_thread_globals_lock@@QAA@XZ
 extern "C" {
-// @address 0x8a1f75 g_saved_game_files_pending_dirty
+// @address 0x8c3fcd g_saved_game_files_pending_dirty
 signed char g_saved_game_files_pending_dirty;
-// @address 0x8c297c g_saved_game_files_name_counters
+// @address 0x8e49d4 g_saved_game_files_name_counters
 long g_saved_game_files_name_counters[14];
 
 
-// @address 0x8e3dd8 g_global_preferences_storage
+// @address 0x905e38 g_global_preferences_storage
 
 }
 extern "C" {
-// @address 0x7e3634 g_sound_cache_globals
+// @address 0x8046b4 g_sound_cache_globals
 s_sound_cache_globals g_sound_cache_globals;
 }
 class c_interlocked_long;
@@ -306,7 +306,7 @@ static __forceinline void saved_films_dispose()
 // the shared empty body: procs compiled empty in release whose names did not survive (March 2007's
 // debug table has 20 entries in a different order). The void(void) and unsigned-int callees sit in
 // the (long) table as converted function pointers, with no adapter between.
-// @address 0x74b150 g_game_state_after_load_handlers
+// @address 0x76b188 g_game_state_after_load_handlers
 #if !defined(_XBOX) || defined(__clang__)
 static void game_state_after_load_proc_empty(long)
 {
@@ -346,12 +346,12 @@ void (*g_game_state_after_load_handlers[27])(long) =
 
 extern "C" {
 
-// @address 0x94a4fc g_game_state_shared_lock
+// @address 0x96c55c g_game_state_shared_lock
 
 }
-// @address 0x192420 ?unlock_resources_and_resume_render_thread@@YAXK@Z
+// @address 0x1a2178 ?unlock_resources_and_resume_render_thread@@YAXK@Z
 
-// @address 0x1d6a58 game_state_handle_after_load
+// @address 0x1e68b0 game_state_handle_after_load
 extern "C" void game_state_handle_after_load(long arg)
 {
     _InterlockedExchange(&g_game_state_lock.value, 0);
@@ -365,7 +365,7 @@ extern "C" void game_state_handle_after_load(long arg)
     unlock_resources_and_resume_render_thread(g_game_state_shared_lock.render_thread_lock);
 }
 
-// @address 0x1e14f0 saved_game_files_find_latest_film_path
+// @address 0x1f1468 saved_game_files_find_latest_film_path
 bool saved_game_files_find_latest_film_path(char *path)
 {
     s_file_reference directory;
@@ -401,7 +401,7 @@ bool saved_game_files_find_latest_film_path(char *path)
 }
 
 // ---- saved game file i/o completion, text parsers ----
-// @address 0x75ddec g_saved_game_files_globals
+// @address 0x77de1c g_saved_game_files_globals
 s_saved_game_files_globals g_saved_game_files_globals =
 {
     0,
@@ -414,7 +414,7 @@ s_saved_game_files_globals g_saved_game_files_globals =
     },
 };
 
-// @address 0x1e72f8 saved_game_files_initialize
+// @address 0x1f77c0 saved_game_files_initialize
 void saved_game_files_initialize(void)
 {
     long index = 0;
@@ -435,7 +435,7 @@ void saved_game_files_initialize(void)
 }
 
 
-// @address 0x1e73f8 saved_game_files_reset
+// @address 0x1f78c0 saved_game_files_reset
 void saved_game_files_reset(void)
 {
     g_saved_game_files_globals.flags = 0;
@@ -453,7 +453,7 @@ extern "C" {
 }
 
 
-// @address 0x1e0b68 saved_game_files_reset_film_state
+// @address 0x1f0ae0 saved_game_files_reset_film_state
 void saved_game_files_reset_film_state(void)
 {
     int digests_match;
@@ -505,14 +505,14 @@ void saved_game_files_reset_film_state(void)
     saved_films_get_globals().screen_saver_enabled = 0;
 }
 
-// @address 0x1e7490 ?saved_game_files_dispose@@YAXXZ
+// @address 0x1f7958 ?saved_game_files_dispose@@YAXXZ
 void saved_game_files_dispose()
 {
     autosave_queue_dispose();
     saved_films_dispose();
 }
 
-// @address 0x1e74f0 saved_game_files_update
+// @address 0x1f79b8 saved_game_files_update
 void saved_game_files_update(void)
 {
     if (g_saved_game_files_pending_dirty) {
@@ -566,7 +566,7 @@ extern "C" bool saved_game_files_controller_can_persist(long controller_index)
 static long saved_game_files_get_active_player_count(void);
 unsigned long g_saved_game_personal_storage_generation = 1;
 
-// @address 0x1e7b48 saved_game_files_delete_personal_storage
+// @address 0x1f8010 saved_game_files_delete_personal_storage
 extern "C" void saved_game_files_delete_personal_storage(long controller_index)
 {
     long player_count = saved_game_files_get_active_player_count();
@@ -574,7 +574,7 @@ extern "C" void saved_game_files_delete_personal_storage(long controller_index)
         saved_game_files_delete_personal_storage_for_player_count(controller_index, player_count);
 }
 
-// @address 0x1eba38 saved_game_files_delete_content_item
+// @address 0x1fbf00 saved_game_files_delete_content_item
 void saved_game_files_delete_content_item(long controller_index, long content_item_index)
 {
     saved_game_files_wait_for_async_autosave(controller_index);
@@ -593,7 +593,7 @@ void saved_game_files_delete_content_item(long controller_index, long content_it
 // 0x1e7e70
 
 
-// @address 0x1e7e70 saved_game_files_delete_content_item_async
+// @address 0x1f8338 saved_game_files_delete_content_item_async
 extern "C" long saved_game_files_delete_content_item_async(
     long catalogue_index, long content_item_index, c_synchronized_long *completion, c_synchronized_long *done)
 {
@@ -609,7 +609,7 @@ extern "C" long saved_game_files_delete_content_item_async(
 }
 
 
-// @address 0x1e7f08 saved_game_files_update_metadata_async
+// @address 0x1f83d0 saved_game_files_update_metadata_async
 extern "C" long saved_game_files_update_metadata_async(long catalogue_index, long content_item_index, const wchar_t *name,
     const wchar_t *description, c_synchronized_long *completion, c_synchronized_long *done)
 {
@@ -629,7 +629,7 @@ extern "C" long saved_game_files_update_metadata_async(long catalogue_index, lon
 }
 
 
-// @address 0x1ea3f8 saved_game_files_delete_content_item_callback
+// @address 0x1fa8c0 saved_game_files_delete_content_item_callback
 extern "C" e_async_completion saved_game_files_delete_content_item_callback(s_async_task *task)
 {
     s_catalogue_async_task *delete_task = (s_catalogue_async_task *)task;
@@ -681,7 +681,7 @@ static __forceinline e_game_content_type saved_game_files_file_type_to_content_t
 }
 
 
-// @address 0x1e7d88 saved_game_files_create_content_item_async
+// @address 0x1f8250 saved_game_files_create_content_item_async
 extern "C" long saved_game_files_create_content_item_async(
     int p0, const unsigned short *p1, int p2, c_synchronized_long *p3, c_synchronized_long *p4, c_synchronized_long *p5)
 {
@@ -701,7 +701,7 @@ extern "C" long saved_game_files_create_content_item_async(
         saved_game_files_create_content_item_callback, p4, true);
 }
 
-// @address 0x1e8170 saved_game_files_get_content_item_file_path
+// @address 0x1f8638 saved_game_files_get_content_item_file_path
 extern "C" bool saved_game_files_get_content_item_file_path(long catalogue_index, long content_item_index, char *path, long max_path = 256)
 {
     bool result = false;
@@ -738,7 +738,7 @@ const char *saved_game_filename_extension_by_game_file_type(e_saved_game_file_ty
 }
 
 struct s_file_reference;
-// @address 0x1e82e8 ?saved_game_read_metadata_from_file@@YA_NPAUs_file_reference@@PAUs_saved_game_item_metadata_packed@@@Z
+// @address 0x1f87b0 ?saved_game_read_metadata_from_file@@YA_NPAUs_file_reference@@PAUs_saved_game_item_metadata_packed@@@Z
 bool saved_game_read_metadata_from_file(s_file_reference *file, s_saved_game_item_metadata_packed *out_metadata)
 {
     bool success = false;
@@ -752,7 +752,7 @@ bool saved_game_read_metadata_from_file(s_file_reference *file, s_saved_game_ite
 
 
 // 0x1e8370
-// @address 0x1e8370 saved_game_write_metadata_to_file
+// @address 0x1f8838 saved_game_write_metadata_to_file
 extern "C" int saved_game_write_metadata_to_file(s_file_reference *reference, const s_saved_game_item_metadata_packed *metadata, int file_type)
 {
     int result = 0;
@@ -840,7 +840,7 @@ e_saved_game_file_type game_engine_index_to_saved_game_file_type(e_game_engine_t
 
 // 0x1e8618
 
-// @address 0x1e8618 game_engine_type_to_game_content_type
+// @address 0x1f8ae0 game_engine_type_to_game_content_type
 e_game_content_type game_engine_type_to_game_content_type(e_game_engine_type engine_type)
 {
     switch (engine_type) {
@@ -858,7 +858,7 @@ e_game_content_type game_engine_type_to_game_content_type(e_game_engine_type eng
 }
 
 // 0x1e86b8
-// @address 0x1e86b8 game_content_type_to_game_engine_type
+// @address 0x1f8b80 game_content_type_to_game_engine_type
 e_game_engine_type game_content_type_to_game_engine_type(e_game_content_type content_type)
 {
     switch (content_type) {
@@ -876,7 +876,7 @@ e_game_engine_type game_content_type_to_game_engine_type(e_game_content_type con
 }
 
 // 0x1e8750
-// @address 0x1e8750 saved_game_files_get_file_type_display_name
+// @address 0x1f8c18 saved_game_files_get_file_type_display_name
 void saved_game_files_get_file_type_display_name(e_saved_game_file_type file_type, wchar_t *output, long capacity)
 {
     output[0] = 0;
@@ -939,7 +939,7 @@ static __forceinline e_saved_game_file_category saved_game_files_file_type_categ
     return category;
 }
 
-// @address 0x1e88a8 saved_game_files_get_film_name
+// @address 0x1f8d70 saved_game_files_get_film_name
 bool saved_game_files_get_film_name(long controller_index, unsigned long type, const wchar_t *first_string, const wchar_t *second_string,
     long campaign_difficulty, long unused, wchar_t *output)
 {
@@ -976,7 +976,7 @@ bool saved_game_files_get_film_name(long controller_index, unsigned long type, c
     return result;
 }
 
-// @address 0x1e8980 saved_game_files_get_film_description
+// @address 0x1f8e48 saved_game_files_get_film_description
 bool saved_game_files_get_film_description(long controller_index, unsigned long type, const wchar_t *first_string, const wchar_t *second_string,
     long campaign_difficulty, wchar_t *output, long output_capacity)
 {
@@ -1032,7 +1032,7 @@ static __forceinline void saved_game_files_metadata_ustrnzcpy(wchar_t *destinati
     destination[count - 1] = 0;
 }
 
-// @address 0x1e8a58 saved_game_files_initialize_metadata
+// @address 0x1f8f20 saved_game_files_initialize_metadata
 void saved_game_files_initialize_metadata(s_saved_game_item_metadata_record *out, unsigned int index, int value, const wchar_t *name,
     const wchar_t *description, unsigned __int64 identifier, unsigned __int64 size_in_bytes)
 {
@@ -1107,7 +1107,7 @@ void saved_game_files_initialize_metadata(s_saved_game_item_metadata_record *out
 }
 
 
-// @address 0x1e8ce0 saved_game_files_initialize_metadata_from_game
+// @address 0x1f91a8 saved_game_files_initialize_metadata_from_game
 extern "C" void saved_game_files_initialize_metadata_from_game(s_saved_game_item_metadata_record *out, unsigned int controller_index,
     int file_type, const wchar_t *name, const wchar_t *description, unsigned __int64 size_in_bytes)
 {
@@ -1125,7 +1125,7 @@ extern "C" void saved_game_files_initialize_metadata_from_game(s_saved_game_item
     }
 }
 
-// @address 0x1e8d88 saved_game_metadata_is_valid
+// @address 0x1f9250 saved_game_metadata_is_valid
 bool saved_game_metadata_is_valid(const s_saved_game_item_metadata_packed *metadata)
 {
     const char zero[sizeof(metadata->author_flag_zero_fill)] = { 0 };
@@ -1168,14 +1168,14 @@ bool saved_game_metadata_is_valid(const s_saved_game_item_metadata_packed *metad
     return valid;
 }
 
-// @address 0x1e9240 ?get_file_type_from_saved_game_type@s_saved_game_item_metadata@@SA?AW4e_metadata_file_type@@W4e_saved_game_file_type@@@Z
+// @address 0x1f9708 ?get_file_type_from_saved_game_type@s_saved_game_item_metadata@@SA?AW4e_metadata_file_type@@W4e_saved_game_file_type@@@Z
 e_metadata_file_type s_saved_game_item_metadata::get_file_type_from_saved_game_type(e_saved_game_file_type file_type)
 {
     return (e_metadata_file_type)saved_game_files_file_type_category(file_type);
 }
 
 // 0x1e9350
-// @address 0x1e9350 saved_game_files_try_and_get_metadata_property
+// @address 0x1f9818 saved_game_files_try_and_get_metadata_property
 bool saved_game_files_try_and_get_metadata_property(const s_saved_game_item_metadata *metadata, long property, long *out_value)
 {
     bool result = false;
@@ -1221,7 +1221,7 @@ bool saved_game_files_try_and_get_metadata_property(const s_saved_game_item_meta
 }
 
 // 0x1e94a8
-// @address 0x1e94a8 saved_game_files_compute_film_type
+// @address 0x1f9970 saved_game_files_compute_film_type
 long saved_game_files_compute_film_type(const s_saved_game_item_metadata_packed *metadata)
 {
     long result = -1;
@@ -1247,7 +1247,7 @@ class c_bitstream;
 
 
 // 0x1e9518
-// @address 0x1e9518 saved_game_files_encode_metadata
+// @address 0x1f99e0 saved_game_files_encode_metadata
 void saved_game_files_encode_metadata(const s_saved_game_item_metadata_packed *metadata, c_bitstream *stream)
 {
     stream->write_value_internal(metadata->unique_id, 64);
@@ -1278,7 +1278,7 @@ void saved_game_files_encode_metadata(const s_saved_game_item_metadata_packed *m
 }
 
 // 0x1e97e0
-// @address 0x1e97e0 saved_game_files_decode_metadata
+// @address 0x1f9ca8 saved_game_files_decode_metadata
 void saved_game_files_decode_metadata(s_saved_game_item_metadata_packed *metadata, c_bitstream *stream)
 {
     metadata->unique_id = bitstream_read_window_bits(stream, 64);
@@ -1299,7 +1299,7 @@ void saved_game_files_decode_metadata(s_saved_game_item_metadata_packed *metadat
     metadata->game_id = bitstream_read_window_bits(stream, 64);
 }
 
-// @address 0x1e9c20 saved_game_files_get_metadata_string
+// @address 0x1fa0e8 saved_game_files_get_metadata_string
 extern "C" bool saved_game_files_get_metadata_string(const s_gui_selected_items_block *metadata, long string_id, c_static_wchar_string<1024> *string)
 {
     return saved_game_files_try_and_get_metadata_string(metadata->unique_id, metadata->name, metadata->description, metadata->author,
@@ -1309,7 +1309,7 @@ extern "C" bool saved_game_files_get_metadata_string(const s_gui_selected_items_
         metadata->game_id, string_id, string);
 }
 
-// @address 0x1e9ca8 ?saved_game_files_get_saved_game_file_name@@YAPBDW4e_saved_game_file_type@@@Z
+// @address 0x1fa170 ?saved_game_files_get_saved_game_file_name@@YAPBDW4e_saved_game_file_type@@@Z
 char const * saved_game_files_get_saved_game_file_name(enum e_saved_game_file_type index)
 {
     const char *table[14] = {
@@ -1324,7 +1324,7 @@ char const * saved_game_files_get_saved_game_file_name(enum e_saved_game_file_ty
 }
 
 
-// @address 0x1e9d80 ?saved_game_files_get_personal_storage_content_item@@YAJW4e_controller_index@@_N@Z
+// @address 0x1fa248 ?saved_game_files_get_personal_storage_content_item@@YAJW4e_controller_index@@_N@Z
 long saved_game_files_get_personal_storage_content_item(e_controller_index controller_index, bool create)
 {
     long result = -1;
@@ -1341,7 +1341,7 @@ long saved_game_files_get_personal_storage_content_item(e_controller_index contr
 }
 
 // 0x1ea1c0
-// @address 0x1ea1c0 saved_game_files_set_async_result
+// @address 0x1fa688 saved_game_files_set_async_result
 long saved_game_files_set_async_result(unsigned char success, long unused, volatile long *result, volatile long *complete)
 {
     if (success == 0) {
@@ -1359,7 +1359,7 @@ long saved_game_files_set_async_result(unsigned char success, long unused, volat
 
 struct s_file_reference;
 
-// @address 0x1ea8e8 ?saved_game_read_metadata_from_open_file_internal@@YA_NPAUs_file_reference@@PAUs_saved_game_item_metadata_packed@@@Z
+// @address 0x1fadb0 ?saved_game_read_metadata_from_open_file_internal@@YA_NPAUs_file_reference@@PAUs_saved_game_item_metadata_packed@@@Z
 
 bool saved_game_read_metadata_from_open_file_internal(s_file_reference *reference, s_saved_game_item_metadata_packed *metadata)
 {
@@ -1386,7 +1386,7 @@ bool saved_game_read_metadata_from_open_file_internal(s_file_reference *referenc
 }
 
 
-// @address 0x1ea9f0 saved_game_write_metadata_to_open_file
+// @address 0x1faeb8 saved_game_write_metadata_to_open_file
 extern "C" int saved_game_write_metadata_to_open_file(s_file_reference *reference, const s_saved_game_item_metadata_packed *metadata, int file_type)
 {
     int result = 0;
@@ -1414,7 +1414,7 @@ extern "C" int saved_game_write_metadata_to_open_file(s_file_reference *referenc
 }
 
 // 0x1eada8
-// @address 0x1eada8 saved_game_files_set_text_parse_context
+// @address 0x1fb270 saved_game_files_set_text_parse_context
 void saved_game_files_set_text_parse_context(const s_saved_game_files_context *context)
 {
     g_saved_game_files_globals.context = *context;
@@ -1425,7 +1425,7 @@ void saved_game_files_set_text_parse_context(const s_saved_game_files_context *c
 }
 
 // 0x1eae38
-// @address 0x1eae38 saved_game_files_reset_text_parse_context
+// @address 0x1fb300 saved_game_files_reset_text_parse_context
 void saved_game_files_reset_text_parse_context(void)
 {
     user_interface_text_parser_unregister(&g_saved_game_files_globals.parsers[0], 'save');
@@ -1439,7 +1439,7 @@ void saved_game_files_reset_text_parse_context(void)
     g_saved_game_files_globals.context.campaign_difficulty = 0;
 }
 // 0x1eaea0
-// @address 0x1eaea0 saved_game_files_parse_first_string
+// @address 0x1fb368 saved_game_files_parse_first_string
 bool saved_game_files_parse_first_string(void *context, wchar_t *output, long capacity)
 {
     const s_saved_game_files_context *files_context = static_cast<const s_saved_game_files_context *>(context);
@@ -1452,7 +1452,7 @@ bool saved_game_files_parse_first_string(void *context, wchar_t *output, long ca
 }
 
 // 0x1eaef8
-// @address 0x1eaef8 saved_game_files_parse_second_string
+// @address 0x1fb3c0 saved_game_files_parse_second_string
 bool saved_game_files_parse_second_string(void *context, wchar_t *output, long capacity)
 {
     const s_saved_game_files_context *files_context = static_cast<const s_saved_game_files_context *>(context);
@@ -1465,7 +1465,7 @@ bool saved_game_files_parse_second_string(void *context, wchar_t *output, long c
 }
 
 // 0x1eaf50
-// @address 0x1eaf50 saved_game_files_parse_third_string
+// @address 0x1fb418 saved_game_files_parse_third_string
 bool saved_game_files_parse_third_string(void *context, wchar_t *output, long capacity)
 {
     const s_saved_game_files_context *files_context = static_cast<const s_saved_game_files_context *>(context);
@@ -1478,7 +1478,7 @@ bool saved_game_files_parse_third_string(void *context, wchar_t *output, long ca
 }
 
 // 0x1eafa8
-// @address 0x1eafa8 saved_game_files_parse_difficulty_string
+// @address 0x1fb470 saved_game_files_parse_difficulty_string
 bool saved_game_files_parse_difficulty_string(void *context, wchar_t *output, long capacity)
 {
     const s_saved_game_files_context *files_context = static_cast<const s_saved_game_files_context *>(context);
@@ -1505,7 +1505,7 @@ bool saved_game_files_parse_difficulty_string(void *context, wchar_t *output, lo
 
 // 0x1eb290
 
-// @address 0x1eb290 saved_game_files_has_unique_id
+// @address 0x1fb758 saved_game_files_has_unique_id
 bool saved_game_files_has_unique_id(long controller_index, unsigned __int64 unique_id)
 {
     bool result = false;
@@ -1541,7 +1541,7 @@ static __forceinline bool saved_game_files_global_string_get(long string_id, c_s
     return result;
 }
 
-// @address 0x1eb338 saved_game_files_try_and_get_metadata_string
+// @address 0x1fb800 saved_game_files_try_and_get_metadata_string
 bool saved_game_files_try_and_get_metadata_string(unsigned __int64 unique_id, const wchar_t *name, const wchar_t *description, const char *author,
     long file_type, bool author_is_online, unsigned __int64 author_id, unsigned __int64 size_in_bytes,
     unsigned __int64 date, long length_seconds, long campaign_id, long map_id, long game_engine_type,
@@ -1657,14 +1657,14 @@ bool saved_game_files_try_and_get_metadata_string(unsigned __int64 unique_id, co
 }
 
 
-// @address 0x1eba98 ?set_char@?$c_static_wchar_string@$0EAA@@@QAAXPBD@Z
+// @address 0x1fbf60 ?set_char@?$c_static_wchar_string@$0EAA@@@QAAXPBD@Z
 template<>
 void c_static_wchar_string<1024>::set_char(const char *string)
 {
     ascii_string_to_wchar_string(string, m_string, 1024, 0);
 }
 
-// @address 0x1ebb00 ?length@?$c_static_wchar_string@$0EAA@@@QBAJXZ
+// @address 0x1fbfc8 ?length@?$c_static_wchar_string@$0EAA@@@QBAJXZ
 // Length of a wide string, capped at 1024 characters.
 template<long k_maximum_count>
 long c_static_wchar_string<k_maximum_count>::length() const
@@ -1679,7 +1679,7 @@ long c_static_wchar_string<k_maximum_count>::length() const
 }
 template long c_static_wchar_string<1024>::length() const;
 
-// @address 0x205db8 saved_game_write_metadata_to_open_file_internal
+// @address 0x216500 saved_game_write_metadata_to_open_file_internal
 extern "C" bool saved_game_write_metadata_to_open_file_internal(s_buffered_file_writer *writer)
 {
     bool success = true;
@@ -1699,7 +1699,7 @@ extern "C" bool saved_game_write_metadata_to_open_file_internal(s_buffered_file_
     memset(writer->buffer, 0, writer->buffer_size - read_size);
     return success;
 }
-// @address 0x1a80d8 buffered_file_write
+// @address 0x1b8088 buffered_file_write
 extern "C" bool buffered_file_write(s_buffered_file_writer *writer, const void *data, long size)
 {
     const char *source = (const char *)data;
@@ -1733,7 +1733,7 @@ static __forceinline wchar_t *saved_game_files_ustrncpy(wchar_t *dest, const wch
     }
     return dest;
 }
-// @address 0x1ceba0 map_variant_set_metadata
+// @address 0x1de9d0 map_variant_set_metadata
 extern "C" void map_variant_set_metadata(c_map_variant *variant, const s_saved_game_item_metadata_packed *metadata)
 {
     variant->m_metadata = *(const s_saved_game_item_metadata *)metadata;
@@ -1764,10 +1764,10 @@ __forceinline bool c_file_reference::find_or_create(unsigned long flags)
         }
         return result;
     }
-// @address 0x228138 ??0c_file_reference@@QAA@PBDK@Z
+// @address 0x238ce8 ??0c_file_reference@@QAA@PBDK@Z
 c_file_reference::c_file_reference(const char *path, unsigned long flags)
 {
-    // match: 0x228138: value range assumption guides branch lowering
+    // match: 0x238ce8: value range assumption guides branch lowering
     __assume(flags == 2);
     file_reference_create_from_path(this, path, false);
     unsigned long error;
@@ -1775,10 +1775,10 @@ c_file_reference::c_file_reference(const char *path, unsigned long flags)
 }
 
 
-// @address 0x94a58 ?append_print@?$c_static_string@$0BAA@@@QAAPADPBDZZ
+// @address 0xa47f8 ?append_print@?$c_static_string@$0BAA@@@QAAPADPBDZZ
 
 
-// @address 0x228908 saved_game_files_get_autosave_path
+// @address 0x2394b8 saved_game_files_get_autosave_path
 extern "C" void saved_game_files_get_autosave_path(e_saved_game_file_type file_type, c_static_string<256> *path)
 {
     strncpy(path->m_string, k_saved_game_autosave_directory, 256);
@@ -1793,7 +1793,7 @@ __forceinline s_blf_chunk_game_variant::s_blf_chunk_game_variant()
 {
     header.setup('mpvr', sizeof(*this), 3, 1);
 }
-// @address 0x228e68 ??0s_blffile_game_variant@@QAA@XZ
+// @address 0x239a18 ??0s_blffile_game_variant@@QAA@XZ
 s_blffile_game_variant::s_blffile_game_variant()
 {
 }
@@ -1802,7 +1802,7 @@ s_blf_chunk_map_variant::s_blf_chunk_map_variant()
 {
     header.setup('mapv', sizeof(*this), 12, 1);
 }
-// @address 0x228ba0 ??0s_blffile_map_variant@@QAA@XZ
+// @address 0x239750 ??0s_blffile_map_variant@@QAA@XZ
 s_blffile_map_variant::s_blffile_map_variant()
 {
 }
@@ -1823,7 +1823,7 @@ static __forceinline int saved_game_files_file_type_is_special(int x)
 }
 
 
-// @address 0x1eab50 saved_game_files_update_variant_metadata
+// @address 0x1fb018 saved_game_files_update_variant_metadata
 extern "C" int saved_game_files_update_variant_metadata(s_file_reference *file, const s_saved_game_item_metadata_packed *metadata, int file_type)
 {
     void *buffer;
@@ -1879,7 +1879,7 @@ extern "C" int saved_game_files_update_variant_metadata(s_file_reference *file, 
     return result;
 }
 
-// @address 0x265a38 game_engine_variant_set_description
+// @address 0x276e88 game_engine_variant_set_description
 extern "C" void game_engine_variant_set_description(s_game_engine_base_variant_metadata_view *variant, const char *description)
 {
     memset(((c_game_engine_base_variant *)variant)->m_metadata.description, 0,
@@ -2510,7 +2510,7 @@ extern "C" bool saved_game_files_read_game_options_for_player_count(
     return true;
 }
 
-// @address 0x1e75c8 saved_game_files_get_game_state_options
+// @address 0x1f7a90 saved_game_files_get_game_state_options
 bool saved_game_files_get_game_state_options(e_controller_index controller_index, void *buffer, long buffer_size)
 {
     long player_count = saved_game_files_get_active_player_count();
@@ -2519,7 +2519,7 @@ bool saved_game_files_get_game_state_options(e_controller_index controller_index
     return saved_game_files_get_game_state_options_for_player_count(
         controller_index, player_count, buffer, buffer_size);
 }
-// @address 0x1e76f8 ?saved_game_files_get_saved_game_state_header@@YA_NW4e_controller_index@@PAUgame_state_header@@J@Z
+// @address 0x1f7bc0 ?saved_game_files_get_saved_game_state_header@@YA_NW4e_controller_index@@PAUgame_state_header@@J@Z
 bool saved_game_files_get_saved_game_state_header(e_controller_index controller_index, game_state_header *header, long header_size)
 {
     const long max_coop_players = saved_game_files_get_max_coop_players();
@@ -2572,7 +2572,7 @@ bool saved_game_files_get_saved_game_state_header(e_controller_index controller_
 }
 
 
-// @address 0x1e7820 ?saved_game_files_write_saved_game_state@@YAXPBUgame_state_header@@JPBXJ@Z
+// @address 0x1f7ce8 ?saved_game_files_write_saved_game_state@@YAXPBUgame_state_header@@JPBXJ@Z
 void saved_game_files_write_saved_game_state(const game_state_header *header, long header_size, const void *buffer, long buffer_size)
 {
     (void)header_size;
@@ -2586,7 +2586,7 @@ void saved_game_files_write_saved_game_state(const game_state_header *header, lo
         local_targets[index].succeeded = saved_game_files_write_atomic_target(&local_targets[index], header, buffer);
     saved_game_files_finalize_autosave_targets(local_targets, target_count, valid_players);
 }
-// @address 0x1e7be8 saved_game_files_read
+// @address 0x1f80b0 saved_game_files_read
 extern "C" long saved_game_files_read(long catalogue_index, long content_item_index, void *buffer, unsigned long size,
     c_synchronized_long *completion, c_synchronized_long *done)
 {
@@ -2602,7 +2602,7 @@ extern "C" long saved_game_files_read(long catalogue_index, long content_item_in
     }
     return result;
 }
-// @address 0x1e7ca8 saved_game_files_write_content_item
+// @address 0x1f8170 saved_game_files_write_content_item
 extern "C" long saved_game_files_write_content_item(long catalogue_index, long content_item_index, long file_type, const void *buffer,
     unsigned long size, c_synchronized_long *completion, void *done)
 {
@@ -2618,7 +2618,7 @@ extern "C" long saved_game_files_write_content_item(long catalogue_index, long c
     }
     return result;
 }
-// @address 0x1ea490 saved_game_files_update_metadata_callback
+// @address 0x1fa958 saved_game_files_update_metadata_callback
 extern "C" e_async_completion saved_game_files_update_metadata_callback(s_async_task *task)
 {
     s_bitmap_load_task *bitmap_task = (s_bitmap_load_task *)task;
@@ -2661,7 +2661,7 @@ extern "C" e_async_completion saved_game_files_update_metadata_callback(s_async_
     return (e_async_completion)((long (*)(int, long, volatile long *, volatile long *))saved_game_files_set_async_result)(
         result, 1, &bitmap_task->completion->value, &bitmap_task->done->value);
 }
-// @address 0x1ea230 saved_game_files_create_content_item_callback
+// @address 0x1fa6f8 saved_game_files_create_content_item_callback
 extern "C" e_async_completion saved_game_files_create_content_item_callback(s_async_task *task)
 {
     s_file_delete_task *create_task = (s_file_delete_task *)task;
@@ -2686,7 +2686,7 @@ extern "C" e_async_completion saved_game_files_create_content_item_callback(s_as
     }
     return (e_async_completion)saved_game_files_set_async_result(success, 1, &create_task->completion->value, &create_task->done->value);
 }
-// @address 0x229270 saved_game_files_copy_file_callback
+// @address 0x239e20 saved_game_files_copy_file_callback
 extern "C" e_async_completion saved_game_files_copy_file_callback(s_saved_game_file_copy_task *task)
 {
     bool success = false;
@@ -2791,7 +2791,7 @@ extern "C" e_async_completion saved_game_files_copy_file_callback(s_saved_game_f
     return (e_async_completion)(footer_written || !success);
 }
 
-// @address 0x284bf0 ?content_catalogue_set_item_metadata@@YA_NPBVc_content_catalogue@@JPBUs_saved_game_item_metadata_packed@@@Z
+// @address 0x296040 ?content_catalogue_set_item_metadata@@YA_NPBVc_content_catalogue@@JPBUs_saved_game_item_metadata_packed@@@Z
 bool content_catalogue_set_item_metadata(const c_content_catalogue *catalogue, long content_item_index,
     const s_saved_game_item_metadata_packed *metadata)
 {
@@ -2811,7 +2811,7 @@ bool content_catalogue_set_item_metadata(const c_content_catalogue *catalogue, l
     return result;
 }
 
-// @address 0x284e08 content_catalogue_get_item_file_path
+// @address 0x296258 content_catalogue_get_item_file_path
 extern "C" bool content_catalogue_get_item_file_path(const c_content_catalogue *catalogue, long content_item_index, char *path, long path_size)
 {
     bool result = false;
@@ -2833,7 +2833,7 @@ extern "C" bool content_catalogue_get_item_file_path(const c_content_catalogue *
 
 // Marketplace asset check.
 extern "C" {
-// @address 0x7c33f0 g_marketplace_asset_consume_task
+// @address 0x7e3e50 g_marketplace_asset_consume_task
 c_marketplace_consume_assets_task g_marketplace_asset_consume_task;
 
 }
@@ -2841,7 +2841,7 @@ c_marketplace_consume_assets_task g_marketplace_asset_consume_task;
 // ---- marketplace subscription status ----
 
 
-// @address 0x4a4390 saved_game_files_parse_subscription_response
+// @address 0x4bb850 saved_game_files_parse_subscription_response
 extern "C" int saved_game_files_parse_subscription_response(s_controller_update *update, void *unused, unsigned char active, int result)
 {
     int completion_result = result;
@@ -2919,7 +2919,7 @@ extern "C" int saved_game_files_parse_subscription_response(s_controller_update 
     }
     return completion_result;
 }
-// @address 0x4a47d0 saved_game_files_handle_marketplace_assets
+// @address 0x4bbc90 saved_game_files_handle_marketplace_assets
 extern "C" long saved_game_files_handle_marketplace_assets(s_player_marketplace_user *user, void *controller, bool signed_in, long result)
 {
     if (signed_in) {
@@ -2945,7 +2945,7 @@ extern "C" long saved_game_files_handle_marketplace_assets(s_player_marketplace_
     return result;
 }
 
-// @address 0x4a48e8 marketplace_consume_assets
+// @address 0x4bbf68 marketplace_consume_assets
 extern "C" bool marketplace_consume_assets(s_player_marketplace_user *user, unsigned __int64 offer_id)
 {
     bool result = false;
@@ -2981,7 +2981,7 @@ static __forceinline wchar_t *saved_game_files_unique_name_copy(wchar_t *dest, c
 }
 
 
-// @address 0x1eb020 saved_game_files_find_unique_name
+// @address 0x1fb4e8 saved_game_files_find_unique_name
 extern "C" void saved_game_files_find_unique_name(long controller_index, long file_type, wchar_t *name, unsigned long name_size)
 {
     c_content_catalogue *catalogue = (c_content_catalogue *)&content_catalogues().catalogues[controller_index];
@@ -3038,7 +3038,7 @@ static __forceinline bool saved_game_files_valid_handle(void *handle)
     return handle != 0 && handle != (void *)-1;
 }
 
-// @address 0x1ed3e0 saved_game_files_delete_callback
+// @address 0x1fd8a8 saved_game_files_delete_callback
 // its one caller (0x1e9f60) passes the source path, the callback and the priority/category constants
 extern "C" long saved_game_files_delete_callback(const char *source_path, const char *destination_path, long, long, long,
     long, long, long, long, long, s_async_task *task, void *callback, c_synchronized_long *done,
@@ -3083,7 +3083,7 @@ extern "C" long saved_game_files_delete_callback(const char *source_path, const 
 }
 
 extern "C" {
-// @address 0x8c494c g_marketplace_active_controller_count
+// @address 0x8e69a8 g_marketplace_active_controller_count
 long g_marketplace_active_controller_count;
 }
 
@@ -3129,7 +3129,7 @@ static __forceinline long saved_game_files_poll_4(s_controller_update *update, l
             return pending;
         }
 
-// @address 0x8ad68 ?saved_game_files_update_controller@@YAHPAUs_controller_update@@PAUc_controller_interface@@H@Z
+// @address 0x9acf0 ?saved_game_files_update_controller@@YAHPAUs_controller_update@@PAUc_controller_interface@@H@Z
 // 0x8ad68
 int saved_game_files_update_controller(s_controller_update *update, c_controller_interface *controller, int state)
 {
@@ -3177,7 +3177,7 @@ int saved_game_files_update_controller(s_controller_update *update, c_controller
     return next_state;
 }
 
-// @address 0x1ea650 ?saved_game_files_enumerate_from_content_catalogue_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x1fab18 ?saved_game_files_enumerate_from_content_catalogue_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion saved_game_files_enumerate_from_content_catalogue_callback(s_async_task *task)
 {
     s_saved_game_files_copy_task *enumerate_task = (s_saved_game_files_copy_task *)task;
@@ -3246,7 +3246,7 @@ e_async_completion saved_game_files_enumerate_from_content_catalogue_callback(s_
 }
 
 
-// @address 0x1e7fc0 saved_game_files_create_content_item_file
+// @address 0x1f8488 saved_game_files_create_content_item_file
 extern "C" bool saved_game_files_create_content_item_file(long controller_index, e_game_content_type content_type,
     const wchar_t *display_name, const char *file_name, s_file_reference *reference, long *out_content_item_index)
 {
@@ -3279,7 +3279,7 @@ extern "C" bool saved_game_files_create_content_item_file(long controller_index,
 }
 
 
-// @address 0x1e9f60 saved_game_files_copy_screenshot
+// @address 0x1fa428 saved_game_files_copy_screenshot
 extern "C" long saved_game_files_copy_screenshot(
     long catalogue_index, long content_type, const wchar_t *display_name, const char *source_file_name, c_synchronized_long *done,
     c_synchronized_long *completion, long *out_content_item_index)
@@ -3331,7 +3331,7 @@ extern "C" long saved_game_files_copy_screenshot(
 }
 
 
-// @address 0x4e0d30 saved_game_files_write_screenshot
+// @address 0x4f91e0 saved_game_files_write_screenshot
 extern "C" long saved_game_files_write_screenshot(s_saved_game_files_write_buffer_task *task)
 {
     bool success = false;
@@ -3386,7 +3386,7 @@ extern "C" long saved_game_files_write_screenshot(s_saved_game_files_write_buffe
     return done || !success;
 }
 
-// @address 0x1e9e28 ?saved_game_files_create_saved_game_file_reference@@YA_NW4e_controller_index@@PB_WPBDPAUs_file_reference@@_N4@Z
+// @address 0x1fa2f0 ?saved_game_files_create_saved_game_file_reference@@YA_NW4e_controller_index@@PB_WPBDPAUs_file_reference@@_N4@Z
 bool saved_game_files_create_saved_game_file_reference(
     enum e_controller_index p0, wchar_t const *p1, char const *p2, struct s_file_reference *p3, bool p4, bool p5)
 {
@@ -3419,7 +3419,7 @@ extern "C" {
 }
 
 
-// @address 0x228998 saved_game_files_write_map_autosave
+// @address 0x239548 saved_game_files_write_map_autosave
 extern "C" void saved_game_files_write_map_autosave(bool)
 {
     game_globals_storage *game_globals = tls_game_globals();
@@ -3469,4 +3469,4 @@ extern "C" void saved_game_files_write_map_autosave(bool)
         file_close(&file);
 }
 
-// @address 0x3e674 k_saved_game_autosave_directory
+// @address 0x3ecb4 k_saved_game_autosave_directory

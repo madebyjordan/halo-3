@@ -85,23 +85,23 @@
 #include "math/integer_math.h"
 
 // @flags /TP /O2 /Oc
-// @address 0x11df74c g_breakable_surface_event_data
+// @address 0x1201f4c g_breakable_surface_event_data
 extern "C" {
 __declspec(thread) s_data_array *g_breakable_surface_event_data;
 }
-// @address 0x7c5d34 k_null_rectangle3d_storage
-// @address 0x9e520 ?breakable_surface_get_surface_set_count@@YAJJJ@Z
-// @address 0x229ae0 ?__tls_set_g_breakable_surface_globals_allocator@@YAXPAX@Z
-// @address 0x229d98 breakable_surfaces_dispose_from_old_structure_bsp
+// @address 0x7e67ac k_null_rectangle3d_storage
+// @address 0xae300 ?breakable_surface_get_surface_set_count@@YAJJJ@Z
+// @address 0x23a690 ?__tls_set_g_breakable_surface_globals_allocator@@YAXPAX@Z
+// @address 0x23a948 breakable_surfaces_dispose_from_old_structure_bsp
 
 
-// @address 0x11df6ac g_breakable_surface_globals
+// @address 0x1201eac g_breakable_surface_globals
 extern "C" {
 __declspec(thread) void *g_breakable_surface_globals;
 }
 
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
 
 
 struct s_breakable_surfaces_dispose_iterator
@@ -189,7 +189,7 @@ void __tls_set_g_breakable_surface_globals_allocator(void *value)
 }
 
 
-// @address 0x9e468 ?breakable_surface_get_first_set@@YAPAUs_breakable_surface_set@@JJ@Z
+// @address 0xae248 ?breakable_surface_get_first_set@@YAPAUs_breakable_surface_set@@JJ@Z
 struct s_breakable_surface_set * breakable_surface_get_first_set(long slot_index, long variant_index)
 {
     s_breakable_surface_set *result = 0;
@@ -205,7 +205,7 @@ struct s_breakable_surface_set * breakable_surface_get_first_set(long slot_index
 }
 
 
-// @address 0x229b08 ?breakable_surfaces_initialize@@YAXXZ
+// @address 0x23a6b8 ?breakable_surfaces_initialize@@YAXXZ
 void breakable_surfaces_initialize(void)
 {
     g_breakable_surface_globals = (char *)g_breakable_surface_globals_allocator.reserve_memory("breakable surface breakable_surface_globals", 0,
@@ -217,7 +217,7 @@ void breakable_surfaces_initialize(void)
     globals->reset_pending = 0;
 }
 
-// @address 0x229ba8 breakable_surfaces_dispose
+// @address 0x23a758 breakable_surfaces_dispose
 void breakable_surfaces_dispose(void)
 {
     data_dispose(g_breakable_surface_event_data);
@@ -225,7 +225,7 @@ void breakable_surfaces_dispose(void)
 }
 
 
-// @address 0x229bf0 breakable_surfaces_initialize_for_new_map
+// @address 0x23a7a0 breakable_surfaces_initialize_for_new_map
 void breakable_surfaces_initialize_for_new_map(void)
 {
     s_data_array *data = g_breakable_surface_event_data;
@@ -238,7 +238,7 @@ void breakable_surfaces_initialize_for_new_map(void)
     globals->slot_mask = 0;
 }
 
-// @address 0x229c58 breakable_surfaces_dispose_from_old_map
+// @address 0x23a808 breakable_surfaces_dispose_from_old_map
 void breakable_surfaces_dispose_from_old_map(void)
 {
     g_breakable_surface_event_data->valid = 0;
@@ -253,7 +253,7 @@ static __forceinline long breakable_surfaces_bsp_surface_set_count(long slot_ind
     return definition->breakable_surfaces.count;
 }
 
-// @address 0x229c70 ?breakable_surfaces_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x23a820 ?breakable_surfaces_initialize_for_new_structure_bsp@@YAXK@Z
 void breakable_surfaces_initialize_for_new_structure_bsp(unsigned long structure_bsp_mask)
 {
     for (long slot_index = 0; slot_index < 16; slot_index++) {
@@ -315,7 +315,7 @@ static __forceinline c_breakable_surfaces_static_flags<256> *breakable_surfaces_
         *)definition->instanced_geometry_instances.address)[variant_index].definition_index].breakable_surfaces.address)[set_index];
 }
 
-// @address 0x22a230 breakable_surfaces_collect_connected_surfaces
+// @address 0x23ade0 breakable_surfaces_collect_connected_surfaces
 extern "C" void breakable_surfaces_collect_connected_surfaces(long slot_index, long variant_index,
     long set_index, long surface_index, collision_bsp *bsp, long *surface_count, long *surface_indices)
 {
@@ -363,7 +363,7 @@ extern "C" void breakable_surfaces_collect_connected_surfaces(long slot_index, l
 }
 
 
-// @address 0x22a6b0 breakable_surfaces_mark_connected_surfaces
+// @address 0x23b260 breakable_surfaces_mark_connected_surfaces
 extern "C" void breakable_surfaces_mark_connected_surfaces(s_breakable_surface_set *set, long set_index, long surface_index,
     collision_bsp *bsp, unsigned long *visited)
 {
@@ -407,7 +407,7 @@ void breakable_surfaces_reset(void)
 }
 
 // 0x22b628
-// @address 0x22b628 breakable_surface_is_valid_set
+// @address 0x23c1d8 breakable_surface_is_valid_set
 unsigned char breakable_surface_is_valid_set(long slot_index, long variant_index, long surface_a, long surface_b, long set_index)
 {
     const collision_bsp *table = 0;
@@ -449,7 +449,7 @@ bool breakable_surface_extant(long slot_index, long variant_index, long set_inde
 }
 
 // 0x22b810
-// @address 0x22b810 breakable_surface_mark_broken
+// @address 0x23c3c0 breakable_surface_mark_broken
 void breakable_surface_mark_broken(long slot_index, long variant_index, long set_index, long surface_index, long unused)
 {
     collisions_breakable_surface_globals *globals = (collisions_breakable_surface_globals *)g_breakable_surface_globals;
@@ -491,7 +491,7 @@ void breakable_surfaces_dispose_from_old_structure_bsp(unsigned long structure_b
         iterator.event = (s_breakable_surfaces_broken_event *)data_iterator_next(&iterator.iterator);
     }
 }
-// @address 0x22b888 breakable_surfaces_new_broken_event
+// @address 0x23c438 breakable_surfaces_new_broken_event
 extern "C" void breakable_surfaces_new_broken_event(const real_point3d *position, const real_vector3d *direction,
     const s_breakable_surfaces_event_material *material, long bsp_index, long variant_index,
     long set_index, long surface_index, long cause)
@@ -536,7 +536,7 @@ extern "C" void breakable_surfaces_new_broken_event(const real_point3d *position
     }
 }
 
-// @address 0x22baa0 breakable_surface_break_from_record
+// @address 0x23c650 breakable_surface_break_from_record
 extern "C" void breakable_surface_break_from_record(long bsp_index, long instance_index, long surface_index, const real_point3d *position,
     const s_breakable_surfaces_event_material *material)
 {
@@ -562,7 +562,7 @@ extern "C" void breakable_surface_break_from_record(long bsp_index, long instanc
 }
 
 // 0x22bbd0
-// @address 0x22bbd0 breakable_surfaces_is_shortest_edge
+// @address 0x23c780 breakable_surfaces_is_shortest_edge
 unsigned char breakable_surfaces_is_shortest_edge(collision_bsp *bsp, long surface_index, long edge_index)
 {
     long nearest_edge = -1;
@@ -590,7 +590,7 @@ unsigned char breakable_surfaces_is_shortest_edge(collision_bsp *bsp, long surfa
 }
 
 // 0x22bcb8
-// @address 0x22bcb8 breakable_surfaces_new_slot
+// @address 0x23c868 breakable_surfaces_new_slot
 long breakable_surfaces_new_slot(void)
 {
     long slot_index = ((collisions_breakable_surface_globals *)g_breakable_surface_globals)->next_slot;
@@ -619,7 +619,7 @@ long breakable_surfaces_new_slot(void)
 }
 
 
-// @address 0x22cc80 breakable_surface_get_bsp
+// @address 0x23d830 breakable_surface_get_bsp
 real_matrix4x3 *breakable_surface_get_bsp(long object_index, long node_index, const void **node_out)
 {
     structure_bsp *definition =
@@ -652,7 +652,7 @@ static __forceinline float breakable_surfaces_plane_distance(const real_plane3d 
 {
     return point->x * plane->n.i + (point->y * plane->n.j + point->z * plane->n.k) - plane->d;
 }
-// @address 0x22cd88 breakable_surface_break_surface
+// @address 0x23d938 breakable_surface_break_surface
 extern "C" void breakable_surface_break_surface(long bsp_index, long variant_index, long set_index, long surface_index, long record_index,
     const real_point3d *position, const s_breakable_surfaces_event_material *material, const real_vector3d *direction)
 {
@@ -687,7 +687,7 @@ static __forceinline float breakable_surfaces_distance(const real_point3d *a, co
     return sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
-// @address 0x22cf40 breakable_surfaces_compute_surface_area
+// @address 0x23daf0 breakable_surfaces_compute_surface_area
 float breakable_surfaces_compute_surface_area(collision_bsp *bsp, long surface_index, float scale)
 {
     const real_point3d *points[8];
@@ -752,7 +752,7 @@ void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_c
 // 28 bytes, same layout as collisions_breakable_surface_slot
 
 
-// @address 0x22d278 breakable_surface_hash_insert
+// @address 0x23de28 breakable_surface_hash_insert
 bool breakable_surface_hash_insert(s_breakable_surface_hash *hash, long first_hash, long second_hash, unsigned short key, long value)
 {
     bool result = false;
@@ -770,7 +770,7 @@ bool breakable_surface_hash_insert(s_breakable_surface_hash *hash, long first_ha
     return result;
 }
 
-// @address 0x22bde8 breakable_surfaces_new_crack
+// @address 0x23c998 breakable_surfaces_new_crack
 void breakable_surfaces_new_crack(const real_point3d *position, long slot_index, long variant_index, long record_index)
 {
     const void *node;
@@ -832,7 +832,7 @@ static __forceinline void breakable_surfaces_hash_insert(s_breakable_surface_has
     }
 }
 
-// @address 0x229e70 breakable_surfaces_collect_broken_surfaces
+// @address 0x23aa20 breakable_surfaces_collect_broken_surfaces
 void breakable_surfaces_collect_broken_surfaces(s_breakable_surfaces_list *list, real_rectangle3d *bounds, long surface_index,
     long set_index, const unsigned long *flags, float *area, float scale, collision_bsp *bsp)
 {
@@ -949,7 +949,7 @@ static __forceinline void breakable_surfaces_get_plane(const collision_bsp *bsp,
     }
 }
 
-// @address 0x22b078 breakable_surfaces_get_particle_emission
+// @address 0x23bc28 breakable_surfaces_get_particle_emission
 void breakable_surfaces_get_particle_emission(long event_index, real_point3d *point, real_vector3d *direction)
 {
     s_breakable_surfaces_broken_event *event = breakable_surfaces_event_try_and_get(event_index);
@@ -1027,7 +1027,7 @@ void breakable_surfaces_get_particle_emission(long event_index, real_point3d *po
 }
 
 
-// @address 0x22aa38 breakable_surfaces_break_disconnected
+// @address 0x23b5e8 breakable_surfaces_break_disconnected
 void breakable_surfaces_break_disconnected(long bsp_index, long variant_index, long set_index, long surface_index, collision_bsp *bsp,
     const unsigned long *flags, const real_point3d *position, const s_breakable_surfaces_event_material *material)
 {
@@ -1068,7 +1068,7 @@ void breakable_surfaces_break_disconnected(long bsp_index, long variant_index, l
     }
 }
 
-// @address 0x22ae28 breakable_surfaces_propagate_break
+// @address 0x23b9d8 breakable_surfaces_propagate_break
 void breakable_surfaces_propagate_break(long bsp_index, long variant_index, long record_index, const real_point3d *position,
     const s_breakable_surfaces_event_material *material)
 {
@@ -1093,7 +1093,7 @@ void breakable_surfaces_propagate_break(long bsp_index, long variant_index, long
     breakable_surfaces_break_disconnected(bsp_index, variant_index, surface->breakable_surface, record_index, bsp, visited.bits, position, material);
 }
 
-// @address 0x22afb0 breakable_surfaces_handle_pending_break
+// @address 0x23bb60 breakable_surfaces_handle_pending_break
 void breakable_surfaces_handle_pending_break(void)
 {
     collisions_breakable_surface_globals *globals = (collisions_breakable_surface_globals *)g_breakable_surface_globals;
@@ -1124,7 +1124,7 @@ static __forceinline long breakable_surfaces_next_active_structure_bsp(long stru
     return lowest_bit_set(g_active_structure_bsp_mask & ~(unsigned long)((1i64 << (structure_bsp_index + 1)) - 1));
 }
 
-// @address 0x22c3c8 breakable_surface_damage_area_of_effect
+// @address 0x23cf78 breakable_surface_damage_area_of_effect
 extern "C" void breakable_surface_damage_area_of_effect(const s_breakable_surfaces_event_material *material, const real_point3d *position, float
     radius)
 {
@@ -1163,7 +1163,7 @@ extern "C" void breakable_surface_damage_area_of_effect(const s_breakable_surfac
 
 
 extern "C" {
-// @address 0x81daac g_rasterizer_stencil_mode
+// @address 0x83d74c g_rasterizer_stencil_mode
 c_rasterizer::e_stencil_mode g_rasterizer_stencil_mode = c_rasterizer::_stencil_mode_off;
 }
 
@@ -1179,9 +1179,9 @@ static __forceinline void breakable_surfaces_render_identity(real_matrix4x3 *mat
 
 
 
-// @rdata 0x82032900
+// @rdata 0x82032ef4
 static const float breakable_surfaces_crack_delay = 20.0f;
-// @rdata 0x820249c8
+// @rdata 0x82024a28
 static const float breakable_surfaces_crack_two_pi = 6.2831855f;
 
 static __forceinline real_vector3d *breakable_surfaces_render_vector_from_points(const real_point3d *a, const real_point3d *b, real_vector3d *result)
@@ -1207,7 +1207,7 @@ static __forceinline float breakable_surfaces_render_real_random_range(unsigned 
     return unit * (upper - lower) + lower;
 }
 
-// @address 0x22c618 ?breakable_surface_render_cracks@@YAXJJJ@Z
+// @address 0x23d1c8 ?breakable_surface_render_cracks@@YAXJJJ@Z
 void breakable_surface_render_cracks(long bsp_index, long variant_index, long set_index)
 {
     s_breakable_surface_set *first = ::breakable_surface_get_first_set(bsp_index, variant_index);
@@ -1341,11 +1341,11 @@ static __forceinline float breakable_surfaces_distance_squared(const real_point3
     real_vector3d v;
     return breakable_surfaces_magnitude_squared(breakable_surfaces_vector_from_points(a, b, &v));
 }
-// @rdata 0x82021694 breakable_damage_max_distance
+// @rdata 0x82021784 breakable_damage_max_distance
 static const float breakable_damage_max_distance = 3.402823466e38f;
-// @rdata 0x82022c0c breakable_damage_count_scale
+// @rdata 0x82022c68 breakable_damage_count_scale
 static const float breakable_damage_count_scale = 2.5f;
-// @address 0x22bf40 ?breakable_surface_damage@@YAXJJJJPBUs_damage_data@@J@Z
+// @address 0x23caf0 ?breakable_surface_damage@@YAXJJJJPBUs_damage_data@@J@Z
 void breakable_surface_damage(long bsp_index, long variant_index, long set_index, long surface_index,
     const s_damage_data *damage_data, long record_index)
 {
@@ -1464,7 +1464,7 @@ static __forceinline long breakable_surfaces_structure_design_index(long bsp_ind
     return ((const scenario_structure_bsp_reference *)scenario_definition->structure_bsps.address)[bsp_index].structure_design.index;
 }
 
-// @address 0xf0240 breakable_surfaces_is_in_soft_ceiling
+// @address 0x100108 breakable_surfaces_is_in_soft_ceiling
 extern "C" bool breakable_surfaces_is_in_soft_ceiling(long object_index)
 {
     bool result = false;
@@ -1520,11 +1520,11 @@ extern "C" bool breakable_surfaces_is_in_soft_ceiling(long object_index)
 }
 
 
-// @address 0x72f77a ?breakable_surface_effect_enabled@@3_NA
+// @address 0x74f77a ?breakable_surface_effect_enabled@@3_NA
 bool breakable_surface_effect_enabled = true;
 
 static inline const real_quaternion *breakable_surfaces_identity_quaternion() { return global_identity_quaternion; }
-// @address 0x115bf8 breakable_surfaces_update
+// @address 0x125ac0 breakable_surfaces_update
 extern "C" void breakable_surfaces_update(void)
 {
     long lifetime = (long)((float)game_time_globals->ticks_per_second * 0.15f + 0.5f);
@@ -1543,7 +1543,7 @@ extern "C" void breakable_surfaces_update(void)
     iterator.event = (s_breakable_surfaces_broken_event *)data_iterator_next(&iterator.iterator);
     while (iterator.event != 0) {
         if (!iterator.event->effects_created) {
-            // match: 0x115bf8: the char->short->long widening keeps the event-data and
+            // match: 0x125ac0: the char->short->long widening keeps the event-data and
             // global_game_globals bases in r21/r20; a plain bool test moves them to r22/r21
             const unsigned char &flag = breakable_surface_effect_enabled;
             const unsigned short &value = flag;

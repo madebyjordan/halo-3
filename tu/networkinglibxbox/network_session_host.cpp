@@ -8,7 +8,7 @@
 #include "math/integer_math.h"
 #include "math/random_math_range.h"
 #include "game/game_state_accessors.h"
-// @address 0x426d40 ?does_peer_have_gamestate@c_network_session@@QAA_NJ@Z
+// @address 0x43d870 ?does_peer_have_gamestate@c_network_session@@QAA_NJ@Z
 #include <string.h>
 #include "cseries/cseries.h"
 #include "networking/logic/network_bandwidth.h"
@@ -158,7 +158,7 @@ bool port_bots_follow_host_change(const void *network_session);
 }
 #endif
 
-// @address 0x4260c8 ?find_good_peer_to_be_host@c_network_session@@QAA?AUs_network_session_find_host@@W4e_bandwidth_configuration_host_preference@@_N11JJJ1@Z
+// @address 0x43cbf8 ?find_good_peer_to_be_host@c_network_session@@QAA?AUs_network_session_find_host@@W4e_bandwidth_configuration_host_preference@@_N11JJJ1@Z
 s_network_session_find_host c_network_session::find_good_peer_to_be_host(e_bandwidth_configuration_host_preference host_preference,
     bool prefer_current_host, bool exclude_current_host, bool unused_flag, long maximum_peer_count, long excluded_peer_mask,
     long ignored_connectivity_mask, bool unused_flag2)
@@ -534,7 +534,7 @@ s_network_session_find_host c_network_session::find_good_peer_to_be_host(e_bandw
     return result;
 }
 
-// @address 0x426b58 ?has_multiple_potential_hosts@c_network_session@@QAA_NXZ
+// @address 0x43d688 ?has_multiple_potential_hosts@c_network_session@@QAA_NXZ
 bool c_network_session::has_multiple_potential_hosts()
 {
     bool result;

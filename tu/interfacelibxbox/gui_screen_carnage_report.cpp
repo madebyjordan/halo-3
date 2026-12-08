@@ -27,7 +27,7 @@
 #include "interface/user_interface_messages.h"
 #include "game/game_results_team_statistics_types.h"
 #include "game/game_results_team_data_types.h"
-// @address 0x4d87e8 ?get_current_page_name@c_gui_screen_carnage_report@@QAAJXZ
+// @address 0x4f0be8 ?get_current_page_name@c_gui_screen_carnage_report@@QAAJXZ
 #include <stdlib.h>
 #include <string.h>
 #include "interface/gui_screens/scoreboard/gui_screen_scoreboard.h"
@@ -169,9 +169,9 @@ static __forceinline const c_game_results *carnage_final_game_results()
     return result;
 }
 extern "C" {
-// @address 0x7ea8e4 g_game_results_sort_results
+// @address 0x80b964 g_game_results_sort_results
 }
-// @address 0x2477e0 carnage_report_compare_teams_by_place
+// @address 0x258420 carnage_report_compare_teams_by_place
 int carnage_report_compare_teams_by_place(const void *a, const void *b)
 {
     long team_index_a = *(const long *)a;
@@ -199,7 +199,7 @@ extern "C" {
 
 }
 
-// @address 0x4d6c50 ?initialize@c_gui_screen_carnage_report@@UAAXXZ
+// @address 0x4ef0d8 ?initialize@c_gui_screen_carnage_report@@UAAXXZ
 void c_gui_screen_carnage_report::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -236,10 +236,10 @@ void c_gui_screen_carnage_report::initialize()
 }
 
 extern "C" {
-// @address 0x56e88 ??_7c_gui_game_results_data@@6B@
-// @address 0x56f00 ??_7c_gui_game_results_team_data@@6B@
-// @address 0x56f70 ??_7c_gui_top_medals_data@@6B@
-// @address 0x56fe0 ??_7c_gui_campaign_metagame_data@@6B@
+// @address 0x57d48 ??_7c_gui_game_results_data@@6B@
+// @address 0x57dc0 ??_7c_gui_game_results_team_data@@6B@
+// @address 0x57e30 ??_7c_gui_top_medals_data@@6B@
+// @address 0x57ea0 ??_7c_gui_campaign_metagame_data@@6B@
 }
 
 static __forceinline void carnage_ui_track_delete(c_gui_data *object)
@@ -256,7 +256,7 @@ static __forceinline void carnage_add_or_delete(c_gui_screen_carnage_report *scr
         carnage_ui_track_delete(datasource);
 }
 
-// @address 0x4d71d8 ?initialize_datasource@c_gui_screen_carnage_report@@UAAXXZ
+// @address 0x4ef660 ?initialize_datasource@c_gui_screen_carnage_report@@UAAXXZ
 void c_gui_screen_carnage_report::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -284,7 +284,7 @@ void c_gui_screen_carnage_report::initialize_datasource()
         current_value_name = data->get_first_element_handle();
 }
 
-// @address 0x4d7f58 ?setup_pages@c_gui_screen_carnage_report@@IAAXPBVc_game_results@@@Z
+// @address 0x4f0358 ?setup_pages@c_gui_screen_carnage_report@@IAAXPBVc_game_results@@@Z
 void c_gui_screen_carnage_report::setup_pages(const c_game_results *results)
 {
     c_gui_data *pages = find_data(_carnage_report_string_page, 0);
@@ -353,7 +353,7 @@ long c_gui_screen_carnage_report::get_current_page_name()
     return result;
 }
 
-// @address 0x4d8898 ?parse_xml_current_page_name@@YA_NPAXPA_WJ@Z
+// @address 0x4f0c98 ?parse_xml_current_page_name@@YA_NPAXPA_WJ@Z
 bool parse_xml_current_page_name(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_carnage_report *screen = (c_gui_screen_carnage_report *)context;
@@ -367,7 +367,7 @@ bool parse_xml_current_page_name(void *context, wchar_t *buffer, long buffer_len
 }
 
 
-// @address 0x4d8920 ?parse_xml_rematch_timer@@YA_NPAXPA_WJ@Z
+// @address 0x4f0d20 ?parse_xml_rematch_timer@@YA_NPAXPA_WJ@Z
 bool parse_xml_rematch_timer(void *context, wchar_t *buffer, long buffer_length)
 {
     bool result = false;
@@ -385,7 +385,7 @@ bool parse_xml_rematch_timer(void *context, wchar_t *buffer, long buffer_length)
     }
     return result;
 }
-// @address 0x4d89d8 ?parse_xml_game_variant@@YA_NPAXPA_WJ@Z
+// @address 0x4f0dd8 ?parse_xml_game_variant@@YA_NPAXPA_WJ@Z
 bool parse_xml_game_variant(void *context, wchar_t *output_buffer, long output_capacity)
 {
     int game_engine_type;
@@ -430,7 +430,7 @@ bool parse_xml_game_variant(void *context, wchar_t *output_buffer, long output_c
 }
 
 
-// @address 0x4d8ac0 gui_screen_carnage_report_parse_map_name
+// @address 0x4f0ec0 gui_screen_carnage_report_parse_map_name
 extern "C" bool gui_screen_carnage_report_parse_map_name(void *context, wchar_t *buffer, long buffer_length)
 {
     const c_game_results *results = carnage_final_game_results();
@@ -445,7 +445,7 @@ extern "C" bool gui_screen_carnage_report_parse_map_name(void *context, wchar_t 
     return result;
 }
 
-// @address 0x4d8b78 parse_xml_player_name
+// @address 0x4f0f78 parse_xml_player_name
 extern "C" bool parse_xml_player_name(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_carnage_report *screen = (c_gui_screen_carnage_report *)context;
@@ -458,7 +458,7 @@ extern "C" bool parse_xml_player_name(void *context, wchar_t *buffer, long buffe
     return result;
 }
 
-// @address 0x4d8c10 parse_xml_match_outcome
+// @address 0x4f1010 parse_xml_match_outcome
 extern "C" bool parse_xml_match_outcome(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_carnage_report *screen = (c_gui_screen_carnage_report *)context;
@@ -470,7 +470,7 @@ extern "C" bool parse_xml_match_outcome(void *context, wchar_t *buffer, long buf
     return true;
 }
 
-// @address 0x4d8d38 gui_screen_carnage_report_parse_campaign_difficulty
+// @address 0x4f1138 gui_screen_carnage_report_parse_campaign_difficulty
 extern "C" bool gui_screen_carnage_report_parse_campaign_difficulty(void *context, wchar_t *buffer, long buffer_length)
 {
     bool result = false;
@@ -493,7 +493,7 @@ extern "C" bool gui_screen_carnage_report_parse_campaign_difficulty(void *contex
     return result;
 }
 
-// @address 0x4f4b48 ?get_column_names@c_gui_game_results_data@@UAAXQAJPAJ@Z
+// @address 0x50e988 ?get_column_names@c_gui_game_results_data@@UAAXQAJPAJ@Z
 void c_gui_game_results_data::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -518,7 +518,7 @@ void c_gui_game_results_data::get_column_names(long *const column_names, long *c
     column_names[(*column_count)++] = _carnage_report_string_objectives_4;
 }
 
-// @address 0x4f4d68 ?update@c_gui_game_results_data@@UAAXXZ
+// @address 0x50eba8 ?update@c_gui_game_results_data@@UAAXXZ
 void c_gui_game_results_data::update()
 {
     const c_game_results *results = carnage_final_game_results();
@@ -537,7 +537,7 @@ void c_gui_game_results_data::update()
 }
 
 
-// @address 0x4f4ed8 ?get_integer_value@c_gui_game_results_data@@UAA_NJJPAJ@Z
+// @address 0x50ed18 ?get_integer_value@c_gui_game_results_data@@UAA_NJJPAJ@Z
 bool c_gui_game_results_data::get_integer_value(long element_index, long value_name, long *value)
 {
     bool result = false;
@@ -728,7 +728,7 @@ bool c_gui_game_results_data::get_integer_value(long element_index, long value_n
     return result;
 }
 
-// @address 0x4f53c8 ?get_text_value@c_gui_game_results_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x50f208 ?get_text_value@c_gui_game_results_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_game_results_data::get_text_value(long element_index, long value_name, c_static_wchar_string<1024> *value)
 {
     bool result = false;
@@ -844,7 +844,7 @@ bool c_gui_game_results_data::get_text_value(long element_index, long value_name
     return result;
 }
 
-// @address 0x4f5750 ?get_player_configuration@c_gui_game_results_data@@UAA_NJPAUs_player_configuration@@@Z
+// @address 0x50f590 ?get_player_configuration@c_gui_game_results_data@@UAA_NJPAUs_player_configuration@@@Z
 bool c_gui_game_results_data::get_player_configuration(long element_index, s_player_configuration *configuration)
 {
     bool result = false;
@@ -860,7 +860,7 @@ bool c_gui_game_results_data::get_player_configuration(long element_index, s_pla
     return result;
 }
 
-// @address 0x4f5800 ?get_player_appearance@c_gui_game_results_data@@UAA_NJPAUs_player_appearance@@@Z
+// @address 0x50f640 ?get_player_appearance@c_gui_game_results_data@@UAA_NJPAUs_player_appearance@@@Z
 bool c_gui_game_results_data::get_player_appearance(long element_index, s_player_appearance *appearance)
 {
     s_player_configuration configuration;
@@ -871,13 +871,13 @@ bool c_gui_game_results_data::get_player_appearance(long element_index, s_player
     return false;
 }
 
-// @address 0x4f5898 ?get_current_item_count_internal@c_gui_game_results_data@@MAAJXZ
+// @address 0x50f6d8 ?get_current_item_count_internal@c_gui_game_results_data@@MAAJXZ
 long c_gui_game_results_data::get_current_item_count_internal()
 {
     return player_count;
 }
 
-// @address 0x4f58a0 ?get_column_names@c_gui_game_results_team_data@@UAAXQAJPAJ@Z
+// @address 0x50f6e0 ?get_column_names@c_gui_game_results_team_data@@UAAXQAJPAJ@Z
 void c_gui_game_results_team_data::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -886,7 +886,7 @@ void c_gui_game_results_team_data::get_column_names(long *const column_names, lo
     column_names[(*column_count)++] = _carnage_report_string_results_score;
 }
 
-// @address 0x4f58f8 ?update@c_gui_game_results_team_data@@UAAXXZ
+// @address 0x50f738 ?update@c_gui_game_results_team_data@@UAAXXZ
 void c_gui_game_results_team_data::update()
 {
     const c_game_results *results = carnage_final_game_results();
@@ -906,7 +906,7 @@ void c_gui_game_results_team_data::update()
     }
 }
 
-// @address 0x4f5a70 ?get_integer_value@c_gui_game_results_team_data@@UAA_NJJPAJ@Z
+// @address 0x50f8b0 ?get_integer_value@c_gui_game_results_team_data@@UAA_NJJPAJ@Z
 bool c_gui_game_results_team_data::get_integer_value(long element_index, long value_name, long *value)
 {
     bool result = false;
@@ -924,7 +924,7 @@ bool c_gui_game_results_team_data::get_integer_value(long element_index, long va
     }
     return result;
 }
-// @address 0x4f5b00 ?get_text_value@c_gui_game_results_team_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x50f940 ?get_text_value@c_gui_game_results_team_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_game_results_team_data::get_text_value(long element_index, long value_name, c_static_wchar_string<1024> *value)
 {
     bool result = false;
@@ -956,7 +956,7 @@ bool c_gui_game_results_team_data::get_text_value(long element_index, long value
 }
 
 
-// @address 0x4f5c20 ?medal_record_compare@@YA_NJJPAX@Z
+// @address 0x50fa60 ?medal_record_compare@@YA_NJJPAX@Z
 bool medal_record_compare(long a,long b,void *context) {
 const s_medal_record *record_a=(const s_medal_record *)&a;
 const s_medal_record *record_b=(const s_medal_record *)&b;
@@ -974,13 +974,13 @@ return result;
 }
 
 
-// @address 0x4f5cc0 ?get_current_item_count_internal@c_gui_top_medals_data@@MAAJXZ
+// @address 0x50fb00 ?get_current_item_count_internal@c_gui_top_medals_data@@MAAJXZ
 long c_gui_top_medals_data::get_current_item_count_internal()
 {
     return medal_count;
 }
 
-// @address 0x4f5cd0 ?get_column_names@c_gui_top_medals_data@@UAAXQAJPAJ@Z
+// @address 0x50fb10 ?get_column_names@c_gui_top_medals_data@@UAAXQAJPAJ@Z
 void c_gui_top_medals_data::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -995,7 +995,7 @@ static __forceinline void gui_screen_carnage_report_sort_medals(s_medal_record *
         templated_sort<long>::qsort((long *)records, count, (templated_sort<long>::t_compare)medal_record_compare, 0);
 }
 
-// @address 0x4f5d28 ?initialize@c_gui_top_medals_data@@UAA_NJ@Z
+// @address 0x50fb68 ?initialize@c_gui_top_medals_data@@UAA_NJ@Z
 bool c_gui_top_medals_data::initialize(long name)
 {
     short record_count = 0;
@@ -1031,9 +1031,9 @@ bool c_gui_top_medals_data::initialize(long name)
     }
     return result;
 }
-// @address 0x33c10 k_medal_name_string_ids
-// @address 0x33cf8 k_medal_description_string_ids
-// @rdata 0x82033c10..0x82033de0
+// @address 0x34210 k_medal_name_string_ids
+// @address 0x342f8 k_medal_description_string_ids
+// @rdata 0x82034210..0x820343e0
 extern "C" {
 const long k_medal_name_string_ids[58] = {
     _string_id_extermination,
@@ -1158,7 +1158,7 @@ const long k_medal_description_string_ids[58] = {
 }
 // @rdata-end
 
-// @address 0x4f5f10 ?get_integer_value@c_gui_top_medals_data@@UAA_NJJPAJ@Z
+// @address 0x50fd50 ?get_integer_value@c_gui_top_medals_data@@UAA_NJJPAJ@Z
 bool c_gui_top_medals_data::get_integer_value(long element_index, long value_name, long *value)
 {
     bool result = false;
@@ -1169,7 +1169,7 @@ bool c_gui_top_medals_data::get_integer_value(long element_index, long value_nam
     return result;
 }
 
-// @address 0x4f5f50 ?get_text_value@c_gui_top_medals_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x50fd90 ?get_text_value@c_gui_top_medals_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_top_medals_data::get_text_value(long element_index, long value_name, c_static_wchar_string<1024> *value)
 {
     const c_game_results *results = carnage_final_game_results();
@@ -1196,13 +1196,13 @@ bool c_gui_top_medals_data::get_text_value(long element_index, long value_name, 
     return success;
 }
 
-// @address 0x4f61e8 ?get_current_item_count_internal@c_gui_campaign_metagame_data@@MAAJXZ
+// @address 0x510028 ?get_current_item_count_internal@c_gui_campaign_metagame_data@@MAAJXZ
 long c_gui_campaign_metagame_data::get_current_item_count_internal()
 {
     return player_count;
 }
 
-// @address 0x4f61f8 ?get_column_names@c_gui_campaign_metagame_data@@UAAXQAJPAJ@Z
+// @address 0x510038 ?get_column_names@c_gui_campaign_metagame_data@@UAAXQAJPAJ@Z
 void c_gui_campaign_metagame_data::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -1226,7 +1226,7 @@ void c_gui_campaign_metagame_data::get_column_names(long *const column_names, lo
     column_names[(*column_count)++] = _carnage_report_string_campaign_points;
 }
 
-// @address 0x4f6400 ?get_integer_value@c_gui_campaign_metagame_data@@UAA_NJJPAJ@Z
+// @address 0x510240 ?get_integer_value@c_gui_campaign_metagame_data@@UAA_NJJPAJ@Z
 bool c_gui_campaign_metagame_data::get_integer_value(long element_index, long value_name, long *value)
 {
     s_campaing_metagame_globals *globals = g_campaing_metagame_globals;
@@ -1285,7 +1285,7 @@ bool c_gui_campaign_metagame_data::get_integer_value(long element_index, long va
     return result;
 }
 
-// @address 0x4f6800 ?get_text_value@c_gui_campaign_metagame_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x510640 ?get_text_value@c_gui_campaign_metagame_data@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_campaign_metagame_data::get_text_value(long element_index, long value_name, c_static_wchar_string<1024> *value)
 {
     s_campaing_metagame_globals *globals = 0;
@@ -1315,7 +1315,7 @@ static __forceinline void gui_screen_carnage_report_iterator_begin(c_data_iterat
 }
 
 
-// @address 0x4d7ee8 ?dispose@c_gui_screen_carnage_report@@UAAXXZ
+// @address 0x4f02e8 ?dispose@c_gui_screen_carnage_report@@UAAXXZ
 void c_gui_screen_carnage_report::dispose()
 {
     bool metagame_finished = false;
@@ -1329,7 +1329,7 @@ void c_gui_screen_carnage_report::dispose()
     c_gui_screen_widget::dispose();
 }
 
-// @address 0x4f6088 player_find_by_identifier
+// @address 0x50fec8 player_find_by_identifier
 extern "C" int player_find_by_identifier(const unsigned char *identifier)
 {
     int result = -1;
@@ -1344,7 +1344,7 @@ extern "C" int player_find_by_identifier(const unsigned char *identifier)
     return result;
 }
 
-// @address 0x4d7b28 ?update_render_state@c_gui_screen_carnage_report@@UAAXK@Z
+// @address 0x4eff28 ?update_render_state@c_gui_screen_carnage_report@@UAAXK@Z
 void c_gui_screen_carnage_report::update_render_state(unsigned long current_milliseconds)
 {
     c_gui_widget::update_render_state(current_milliseconds);
@@ -1356,7 +1356,7 @@ void c_gui_screen_carnage_report::update_render_state(unsigned long current_mill
         update_render_state_for_list(second_list);
 }
 
-// @address 0x4d7ba0 ?update_render_state_for_list@c_gui_screen_carnage_report@@IAAXPAVc_gui_list_widget@@@Z
+// @address 0x4effa0 ?update_render_state_for_list@c_gui_screen_carnage_report@@IAAXPAVc_gui_list_widget@@@Z
 void c_gui_screen_carnage_report::update_render_state_for_list(c_gui_list_widget *list)
 {
     c_gui_data *page_data = 0;
@@ -1431,7 +1431,7 @@ void c_gui_screen_carnage_report::update_render_state_for_list(c_gui_list_widget
     }
 }
 
-// @address 0x4f6140 ?initialize@c_gui_campaign_metagame_data@@UAA_NJ@Z
+// @address 0x50ff80 ?initialize@c_gui_campaign_metagame_data@@UAA_NJ@Z
 bool c_gui_campaign_metagame_data::initialize(long name)
 {
     s_campaing_metagame_globals *metagame = 0;
@@ -1465,7 +1465,7 @@ static __forceinline bool gui_screen_carnage_report_is_playback()
     return playback;
 }
 
-// @address 0x4d8220 ?handle_controller_input_message@c_gui_screen_carnage_report@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4f0620 ?handle_controller_input_message@c_gui_screen_carnage_report@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_carnage_report::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -1518,7 +1518,7 @@ static __forceinline long gui_screen_carnage_report_find_sorted_player(c_gui_gam
     return found;
 }
 
-// @address 0x4f4a08 gui_game_results_data_find_first_player_for_team
+// @address 0x50e848 gui_game_results_data_find_first_player_for_team
 extern "C" short gui_game_results_data_find_first_player_for_team(c_gui_game_results_data *data, long team)
 {
     long result = -1;
@@ -1558,7 +1558,7 @@ static __forceinline cs_point_set *gui_screen_carnage_report_get_point_set(short
     return &((cs_point_set *)((cs_script_data *)global_scenario->script_data.address)->point_sets.address)[index];
 }
 
-// @address 0x50ac68 ai_play_line_at_point
+// @address 0x524aa8 ai_play_line_at_point
 extern "C" short ai_play_line_at_point(long object, long point_ref, short count, long flags)
 {
     scenario *scenario = global_scenario;
@@ -1602,7 +1602,7 @@ extern "C" short ai_play_line_at_point(long object, long point_ref, short count,
     return (short)(int)(duration * 30.0f + AI_REAL_CONSTANTS[0]);
 }
 
-// @address 0x4d8460 ?handle_list_item_chosen@c_gui_screen_carnage_report@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4f0860 ?handle_list_item_chosen@c_gui_screen_carnage_report@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_carnage_report::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *list_item, c_gui_data *data)
 {
@@ -1685,13 +1685,13 @@ bool c_gui_screen_carnage_report::handle_list_item_chosen(
     return handled;
 }
 
-// @address 0x499198 ?get_render_data_size@c_gui_screen_carnage_report@@MAA?AW4e_render_data_size@@XZ
+// @address 0x4b0488 ?get_render_data_size@c_gui_screen_carnage_report@@MAA?AW4e_render_data_size@@XZ
 e_render_data_size c_gui_screen_carnage_report::get_render_data_size()
 {
     return k_render_data_size_large;
 }
 
-// @address 0x4d7500 ?create_bitmap_widget@c_gui_screen_carnage_report@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4dffd8 ?create_bitmap_widget@c_gui_screen_carnage_report@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_gui_screen_carnage_report::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     if (definition->name == _carnage_report_string_map_image)
@@ -1704,7 +1704,7 @@ static __forceinline short carnage_report_get_campaign_difficulty()
     return game_globals->options.game_mode == 1 ? game_globals->options.campaign_difficulty : 1;
 }
 
-// @address 0x4d7588 ?update@c_gui_screen_carnage_report@@UAAXK@Z
+// @address 0x4ef988 ?update@c_gui_screen_carnage_report@@UAAXK@Z
 void c_gui_screen_carnage_report::update(unsigned long current_milliseconds)
 {
     if (!transitioning_out())

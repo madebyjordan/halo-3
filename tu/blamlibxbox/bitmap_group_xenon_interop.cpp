@@ -46,7 +46,7 @@ struct s_tag_d3d_texture_interleaved
     D3DBaseTexture textures[2];
 };
 
-// @address 0x2872e0 ?initialize_xenon_texture_header_internal@@YAXPBUs_render_texture_format@@PAUD3DBaseTexture@@_N@Z
+// @address 0x2987a8 ?initialize_xenon_texture_header_internal@@YAXPBUs_render_texture_format@@PAUD3DBaseTexture@@_N@Z
 void initialize_xenon_texture_header_internal(const s_render_texture_format *texture,D3DBaseTexture *header,bool packed) {
  D3DFORMAT format=(D3DFORMAT)texture->format;
  unsigned char packed_mips=texture->packed;
@@ -72,7 +72,7 @@ void initialize_xenon_texture_header_internal(const s_render_texture_format *tex
   XGSetArrayTextureHeader(texture->width >> first_level, texture->height >> first_level, texture->depth, texture->levels - first_level, 4,
       format, D3DPOOL_DEFAULT, 0, mip_offset, 0, (D3DArrayTexture *)header, &base_size, &mip_size);
   break;
- // match: 0x2872e0: drops the cmplwi type,3 / bgt bounds check before the type jump table
+ // match: 0x2987a8: drops the cmplwi type,3 / bgt bounds check before the type jump table
  default: __assume(0);
  }
  if(packed_mips && !packed) header->Format.dword[4]=(header->Format.dword[4] & ~60u)|(_rotl(1,2)&60);
@@ -80,7 +80,7 @@ void initialize_xenon_texture_header_internal(const s_render_texture_format *tex
 
 struct s_xenon_texture_interleaved_layout;
 
-// @address 0x287530 ?initialize_xenon_texture_interleaved_header_internal@@YAXPBUs_render_texture_format@@PAUD3DBaseTexture@@_N012PAUs_xenon_texture_interleaved_layout@@@Z
+// @address 0x2989f8 ?initialize_xenon_texture_interleaved_header_internal@@YAXPBUs_render_texture_format@@PAUD3DBaseTexture@@_N012PAUs_xenon_texture_interleaved_layout@@@Z
 static __forceinline bool bitmap_interleaved_tiled(const s_render_texture_format *texture, const s_render_texture_format *texture2)
 {
  return !(texture->width>64 || texture2->width>64) ? false : (texture->packed!=0 || texture2->packed!=0);
@@ -141,7 +141,7 @@ namespace
     }
 }
 
-// @address 0x2874a8 ?tag_d3d_texture_fixup@@YA_NPAUs_tag_interop@@PAVc_tag_interop_verifier@@@Z
+// @address 0x298970 ?tag_d3d_texture_fixup@@YA_NPAUs_tag_interop@@PAVc_tag_interop_verifier@@@Z
 bool tag_d3d_texture_fixup(s_tag_interop *tag_interop, c_tag_interop_verifier *verifier)
 {
     c_typed_tag_interop<s_render_texture_descriptor, s_tag_d3d_texture> *interop =
@@ -152,7 +152,7 @@ bool tag_d3d_texture_fixup(s_tag_interop *tag_interop, c_tag_interop_verifier *v
     return true;
 }
 
-// @address 0x2877e8 tag_d3d_texture_interleaved_fixup
+// @address 0x298cb0 tag_d3d_texture_interleaved_fixup
 extern "C" bool tag_d3d_texture_interleaved_fixup(s_tag_interop *interop, c_tag_interop_verifier *interop_verifier)
 {
     c_typed_tag_interop<s_render_texture_interleaved_descriptor, s_tag_d3d_texture_interleaved> *typed_interop =
@@ -175,13 +175,13 @@ extern "C" bool tag_d3d_texture_interleaved_fixup(s_tag_interop *interop, c_tag_
     return true;
 }
 
-// @address 0x42d380 ?tag_d3d_texture_teardown@@YA_NPAUs_tag_interop@@@Z
+// @address 0x55a910 ?tag_d3d_texture_teardown@@YA_NPAUs_tag_interop@@@Z
 bool tag_d3d_texture_teardown(s_tag_interop *)
 {
     return true;
 }
 
-// @address 0x42d380 ?tag_d3d_texture_interleaved_teardown@@YA_NPAUs_tag_interop@@@Z
+// @address 0x55a910 ?tag_d3d_texture_interleaved_teardown@@YA_NPAUs_tag_interop@@@Z
 bool tag_d3d_texture_interleaved_teardown(s_tag_interop *)
 {
     return true;

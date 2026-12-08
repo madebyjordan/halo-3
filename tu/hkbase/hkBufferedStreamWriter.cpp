@@ -1,17 +1,17 @@
 // hkbase/hkBufferedStreamWriter.obj: from the records 0x60fbe8 0x60fc78 0x60fd30 0x60fd80 0x60fdf8 0x60fe60 0x60ff20 0x60ff98 0x610018 0x6100d0 0x6101d0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x60fbe8 ?flush_stream_buffer@phys_buffered_writer@@IAAHXZ
-// @address 0x60fc78 ?write@phys_buffered_writer@@UAAHPBXH@Z
-// @address 0x60fd30 ?flush@phys_buffered_writer@@UAAXXZ
-// @address 0x60fd80 ?is_stream_ok@phys_buffered_writer@@UBA?AVphys_bool@@XZ
-// @address 0x60fdf8 ?seek_tell_supported@phys_buffered_writer@@UBA?AVphys_bool@@XZ
-// @address 0x60fe60 ?seek@phys_buffered_writer@@UAA?AW4phys_result@@HW4seek_whence@phys_writer@@@Z
-// @address 0x60ff20 ?tell@phys_buffered_writer@@UBAHXZ
-// @address 0x60ff98 ??0phys_buffered_writer@@QAA@PAXHVphys_bool@@@Z
-// @address 0x610018 ??0phys_buffered_writer@@QAA@PAVphys_writer@@H@Z
-// @address 0x6100d0 ??1phys_buffered_writer@@UAA@XZ
-// @address 0x6101d0 ??_Gphys_buffered_writer@@UAAPAXI@Z
+// @address 0x625de8 ?flush_stream_buffer@phys_buffered_writer@@IAAHXZ
+// @address 0x625e78 ?write@phys_buffered_writer@@UAAHPBXH@Z
+// @address 0x625f30 ?flush@phys_buffered_writer@@UAAXXZ
+// @address 0x625f80 ?is_stream_ok@phys_buffered_writer@@UBA?AVphys_bool@@XZ
+// @address 0x625ff8 ?seek_tell_supported@phys_buffered_writer@@UBA?AVphys_bool@@XZ
+// @address 0x626060 ?seek@phys_buffered_writer@@UAA?AW4phys_result@@HW4seek_whence@phys_writer@@@Z
+// @address 0x626120 ?tell@phys_buffered_writer@@UBAHXZ
+// @address 0x626198 ??0phys_buffered_writer@@QAA@PAXHVphys_bool@@@Z
+// @address 0x626218 ??0phys_buffered_writer@@QAA@PAVphys_writer@@H@Z
+// @address 0x6262d0 ??1phys_buffered_writer@@UAA@XZ
+// @address 0x6263d0 ??_Gphys_buffered_writer@@UAAPAXI@Z
 #define PHYS_CONFIG_SIMD 1
 
 

@@ -26,7 +26,7 @@ static __forceinline void closed_caption_reset() {
     memset(g_closed_caption_globals.captions, 0, sizeof(g_closed_caption_globals.captions));
 }
 }
-// @address 0x191788 ?closed_caption_get_line_height@@YAFPAVc_draw_string@@@Z
+// @address 0x1a1468 ?closed_caption_get_line_height@@YAFPAVc_draw_string@@@Z
 short closed_caption_get_line_height(c_draw_string *draw) {
     const s_font_header *header = font_get_header(draw->m_font_id);
     int line_height = 10;
@@ -34,23 +34,23 @@ short closed_caption_get_line_height(c_draw_string *draw) {
         line_height = header->ascending_height + header->descending_height + header->leading_height;
     return (short)(draw->m_display_scale * draw->m_scale * (float)line_height);
 }
-// @address 0x471240 ?closed_caption_initialize@@YAXXZ
+// @address 0x4881b8 ?closed_caption_initialize@@YAXXZ
 void closed_caption_initialize() {
     closed_caption_reset();
 }
-// @address 0x471240 ?closed_caption_dispose@@YAXXZ
+// @address 0x4881b8 ?closed_caption_dispose@@YAXXZ
 void closed_caption_dispose() {
     closed_caption_reset();
 }
-// @address 0x471240 ?closed_caption_initialize_for_new_map@@YAXXZ
+// @address 0x4881b8 ?closed_caption_initialize_for_new_map@@YAXXZ
 void closed_caption_initialize_for_new_map() {
     closed_caption_reset();
 }
-// @address 0x471240 ?closed_caption_dispose_from_old_map@@YAXXZ
+// @address 0x4881b8 ?closed_caption_dispose_from_old_map@@YAXXZ
 void closed_caption_dispose_from_old_map() {
     closed_caption_reset();
 }
-// @address 0x471268 ?closed_caption_scroll_one_entry@@YAXXZ
+// @address 0x4881e0 ?closed_caption_scroll_one_entry@@YAXXZ
 void closed_caption_scroll_one_entry() {
     memmove(&g_closed_caption_globals.captions[0], &g_closed_caption_globals.captions[1], 4 * sizeof(s_closed_caption_entry));
     memset(&g_closed_caption_globals.captions[4], 0, sizeof(s_closed_caption_entry));
@@ -59,14 +59,14 @@ void closed_caption_scroll_one_entry() {
     }
 }
 
-// @address 0x10b0 k_font_cache_vtable
+// @address 0x10a0 k_font_cache_vtable
 
 extern "C" {
-// @address 0x119aea0 g_closed_caption_text_buffer
+// @address 0x11bd638 g_closed_caption_text_buffer
 wchar_t g_closed_caption_text_buffer[128];
 }
-// @address 0x4dd38 k_closed_caption_format
-// @rdata 0x8204dd38..0x8204dd6c
+// @address 0x4e528 k_closed_caption_format
+// @rdata 0x8204e528..0x8204e55c
 extern "C" {
 const wchar_t k_closed_caption_format[] = {
     't', 'e', 's', 't', ' ', 'c', 'a', 'p', 't', 'i', 'o', 'n', ' ', 'l', 'i', 'n',
@@ -85,7 +85,7 @@ static __forceinline void closed_caption_get_bounds(rectangle2d *bounds) {
         else { bounds->x0=48; bounds->y0=36; bounds->x1=592; bounds->y1=444; }
     }
 }
-// @address 0x191480
+// @address 0x1a1160
 void closed_caption_render()
 {
     if (!(g_closed_caption_globals.flags & 1)) return;

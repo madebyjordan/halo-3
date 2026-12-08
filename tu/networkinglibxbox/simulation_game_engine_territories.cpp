@@ -14,43 +14,43 @@
 
 
 
-// @address 0x428ad8 ?entity_type_name@c_simulation_territories_engine_globals_definition@@UAAPBDXZ
+// @address 0x43f828 ?entity_type_name@c_simulation_territories_engine_globals_definition@@UAAPBDXZ
 const char *c_simulation_territories_engine_globals_definition::entity_type_name()
 {
     return "territories-engine-globals";
 }
 
-// @address 0x428ae8 ?state_data_size@c_simulation_territories_engine_globals_definition@@UAAJXZ
+// @address 0x43f838 ?state_data_size@c_simulation_territories_engine_globals_definition@@UAAJXZ
 long c_simulation_territories_engine_globals_definition::state_data_size()
 {
     return 160;
 }
 
-// @address 0x428af0 ?initial_update_mask@c_simulation_territories_engine_globals_definition@@UAAKXZ
+// @address 0x43f848 ?initial_update_mask@c_simulation_territories_engine_globals_definition@@UAAKXZ
 unsigned long c_simulation_territories_engine_globals_definition::initial_update_mask()
 {
     return (1 << 17) - 1;
 }
 
-// @address 0x428ad0 ?entity_type@c_simulation_territories_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x43f820 ?entity_type@c_simulation_territories_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_territories_engine_globals_definition::entity_type()
 {
     return _simulation_entity_type_territories_engine_globals;
 }
 
-// @address 0x45fca8 ?update_flag_count@c_simulation_territories_engine_globals_definition@@UAAJXZ
+// @address 0x43f840 ?update_flag_count@c_simulation_territories_engine_globals_definition@@UAAJXZ
 long c_simulation_territories_engine_globals_definition::update_flag_count()
 {
     return 17;
 }
 
-// @address 0x42d380 ?entity_state_lossy_compare@c_simulation_territories_engine_globals_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_state_lossy_compare@c_simulation_territories_engine_globals_definition@@UAA_NPAX0J@Z
 bool c_simulation_territories_engine_globals_definition::entity_state_lossy_compare(void *, void *, long)
 {
     return true;
 }
 
-// @address 0x428b00 ?update_minimum_required_bits@c_simulation_territories_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x43f858 ?update_minimum_required_bits@c_simulation_territories_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
 long c_simulation_territories_engine_globals_definition::update_minimum_required_bits(
     const s_simulation_entity *entity, const s_entity_update_data *update_data)
 {
@@ -79,7 +79,7 @@ extern "C" {
  /* "territories update: %s relevance=%5.3f: period=%d" */
 }
 
-// @address 0x428ba8 ?write_update_description_to_string@c_simulation_territories_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x43f900 ?write_update_description_to_string@c_simulation_territories_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_territories_engine_globals_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -98,11 +98,11 @@ void c_simulation_territories_engine_globals_definition::write_update_descriptio
 
 
 extern "C" {
-// @address 0x479d8 k_territory_exists_component_name
-// @address 0x479ec k_territories_defending_team_exists_name
-// @address 0x47a10 k_territories_sudden_death_time_exists_name
-// @address 0x47a38 k_territories_grace_period_time_exists_name
-// @rdata 0x820479d8..0x82047a60
+// @address 0x481e0 k_territory_exists_component_name
+// @address 0x481f4 k_territories_defending_team_exists_name
+// @address 0x48218 k_territories_sudden_death_time_exists_name
+// @address 0x48240 k_territories_grace_period_time_exists_name
+// @rdata 0x820481e0..0x82048268
 const char k_territory_exists_component_name[20] = "territory-exists";
 const char k_territories_defending_team_exists_name[36] = "territories-defending-team-exists";
 const char k_territories_sudden_death_time_exists_name[40] = "territories-sudden-death-time-exists";
@@ -110,13 +110,13 @@ const char k_territories_grace_period_time_exists_name[40] = "territories-grace-
 // @rdata-end
 }
 
-// @address 0x47a60 ??_7c_simulation_territories_engine_globals_definition@@6B@
-// @address 0x709ec8 ??__Eg_simulation_territories_engine_globals_definition@@YAXXZ
-// @address 0x70c760 ??__Fg_simulation_territories_engine_globals_definition@@YAXXZ
-// @address 0x7bb434 g_simulation_territories_engine_globals_definition
+// @address 0x48268 ??_7c_simulation_territories_engine_globals_definition@@6B@
+// @address 0x7200c8 ??__Eg_simulation_territories_engine_globals_definition@@YAXXZ
+// @address 0x7229d0 ??__Fg_simulation_territories_engine_globals_definition@@YAXXZ
+// @address 0x7dbe98 g_simulation_territories_engine_globals_definition
 c_simulation_territories_engine_globals_definition g_simulation_territories_engine_globals_definition;
 
-// @address 0x428c30 ?entity_update_encode@c_simulation_territories_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x43f988 ?entity_update_encode@c_simulation_territories_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_territories_engine_globals_definition::entity_update_encode(bool initial_update, unsigned long update_mask,
     unsigned long *written_update_mask, long state_data_size, const void *state_data, const s_simulation_view_telemetry_data *telemetry,
     c_bitstream *packet, long maximum_bits, bool final_update)
@@ -183,7 +183,7 @@ static __forceinline long territories_read_signed_integer(c_bitstream *packet, c
     return value;
 }
 
-// @address 0x428e18 ?entity_update_decode@c_simulation_territories_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x43fb70 ?entity_update_decode@c_simulation_territories_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_territories_engine_globals_definition::entity_update_decode(bool initial_update,
     unsigned long *update_mask, long state_data_size, void *state_data, c_bitstream *packet, bool final_update)
 {

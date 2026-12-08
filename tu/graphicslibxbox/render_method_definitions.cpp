@@ -31,9 +31,9 @@ bool c_render_method::get_is_decal(long index)
 }
 
 
-// @address 0x15f9b0 ?sample_texture@s_render_method_postprocess_definition@@QBA_NW4e_runtime_queryable_property@1@Treal_point2d@@JPATreal_argb_color@@@Z
+// @address 0x16fa20 ?sample_texture@s_render_method_postprocess_definition@@QBA_NW4e_runtime_queryable_property@1@Treal_point2d@@JPATreal_argb_color@@@Z
 bool s_render_method_postprocess_definition::sample_texture(
-    // match: 0x15f9b0: pointer __restrict qualifier prevents alias reload
+    // match: 0x16fa20: pointer __restrict qualifier prevents alias reload
     e_runtime_queryable_property property, real_point2d point, long sampler, real_argb_color *__restrict color) const
 {
   bool result = false;
@@ -53,7 +53,7 @@ bool s_render_method_postprocess_definition::sample_texture(
   return result;
 }
 
-// @address 0x15fac0 ?query_texture_transform@s_render_method_postprocess_definition@@QBA_NW4e_runtime_queryable_property@1@PATreal_vector4d@@PAJ2@Z
+// @address 0x16fb30 ?query_texture_transform@s_render_method_postprocess_definition@@QBA_NW4e_runtime_queryable_property@1@PATreal_vector4d@@PAJ2@Z
 bool s_render_method_postprocess_definition::query_texture_transform(
     e_runtime_queryable_property property, real_vector4d *transform, long *bitmap_index, long *mipmap) const
 {

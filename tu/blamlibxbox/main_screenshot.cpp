@@ -39,7 +39,7 @@
 #include "main/main_screenshot.h"
 #include "render/render_camera_types.h"
 #include "render/screen_postprocess_blur.h"
-// match: 0x2a40a8: retain full-register distortion argument; the owner bool declaration adds narrowing.
+// match: 0x2b59c8: retain full-register distortion argument; the owner bool declaration adds narrowing.
 #include "main/main_screenshot_composite.h"
 
 static __forceinline void main_screenshot_set_memexport_stream(s_gpu_memexport_stream_constant *stream, void *buffer, long buffer_size)
@@ -51,7 +51,7 @@ static __forceinline void main_screenshot_set_memexport_stream(s_gpu_memexport_s
     stream->size = ((buffer_size / 4) & 0x7fffff) | 0x4b000000;
 }
 
-// @address 0x2a5d70 main_screenshot_start_capture
+// @address 0x2b7698 main_screenshot_start_capture
 extern "C" unsigned char main_screenshot_start_capture(long width, long height, unsigned long texture_width, unsigned long texture_height,
     void *buffer, long buffer_size, long volatile *fence_destination)
 {
@@ -80,12 +80,12 @@ extern "C" unsigned char main_screenshot_start_capture(long width, long height, 
     return result;
 }
 
-// @address 0x8c46e5 g_render_water_flag
+// @address 0x8e6741 g_render_water_flag
 extern "C" {
 bool g_render_water_flag;
 }
 
-// @address 0x2a3928 main_screenshot_compute_tile_layout
+// @address 0x2b5248 main_screenshot_compute_tile_layout
 extern "C" bool main_screenshot_compute_tile_layout(s_screenshot_options *options)
 {
     bool result = false;
@@ -133,22 +133,22 @@ extern "C" bool main_screenshot_compute_tile_layout(s_screenshot_options *option
 }
 
 extern "C" {
-// @address 0x737504 g_tiled_render_x_scale
+// @address 0x757504 g_tiled_render_x_scale
 float g_tiled_render_x_scale = 1.0f;
-// @address 0x737508 g_tiled_render_y_scale
+// @address 0x757508 g_tiled_render_y_scale
 float g_tiled_render_y_scale = 1.0f;
 
-// @address 0x8c4830 g_tiled_render_x_offset
+// @address 0x8e688c g_tiled_render_x_offset
 float g_tiled_render_x_offset;
-// @address 0x8c4834 g_tiled_render_y_offset
+// @address 0x8e6890 g_tiled_render_y_offset
 float g_tiled_render_y_offset;
 
 }
 
-// match: 0x2a3c60: keeps memcpy(camera, camera, ...) as a bl memcpy; the intrinsic drops the self-copy call
+// match: 0x2b5580: keeps memcpy(camera, camera, ...) as a bl memcpy; the intrinsic drops the self-copy call
 #pragma function(memcpy)
-// @address 0x2a3c60 main_screenshot_setup_tile_camera
-// match: 0x2a3c60: __restrict hoists options size loads above the first memcpy (frame 0xd0, not 0xc0)
+// @address 0x2b5580 main_screenshot_setup_tile_camera
+// match: 0x2b5580: __restrict hoists options size loads above the first memcpy (frame 0xd0, not 0xc0)
 extern "C" bool main_screenshot_setup_tile_camera(s_screenshot_options *__restrict options, long tile_x, long tile_y)
 {
     c_view *view = options->view;
@@ -173,17 +173,17 @@ extern "C" bool main_screenshot_setup_tile_camera(s_screenshot_options *__restri
     return true;
 }
 
-// @address 0x1142940 g_window_manager
-// @address 0x81dc04 g_view_stack
+// @address 0x119f700 g_window_manager
+// @address 0x83f770 g_view_stack
 
 static __forceinline bool main_screenshot_bink_playback_in_progress()
 {
     return bink_globals.active && bink_globals.enabled;
 }
 
-// match: 0x2a40a8: precise mode is required by fenv_access(on) below (it does not compile without it)
+// match: 0x2b59c8: precise mode is required by fenv_access(on) below (it does not compile without it)
 #pragma float_control(precise, on, push)
-// match: 0x2a40a8: MAX evaluates __fsqrts twice (compare, then result), not one fsqrts + fmr
+// match: 0x2b59c8: MAX evaluates __fsqrts twice (compare, then result), not one fsqrts + fmr
 #pragma fenv_access(on)
 static __forceinline float main_screenshot_blur_sigma()
 {
@@ -193,12 +193,12 @@ static __forceinline float main_screenshot_blur_sigma()
     float minimum = 0.004f;
     return MAX(__fsqrts(square - bias), minimum);
 }
-// match: 0x2a40a8: restores default fenv access after main_screenshot_blur_sigma
+// match: 0x2b59c8: restores default fenv access after main_screenshot_blur_sigma
 #pragma fenv_access(off)
-// match: 0x2a40a8: restores the float model after main_screenshot_blur_sigma
+// match: 0x2b59c8: restores the float model after main_screenshot_blur_sigma
 #pragma float_control(pop)
 
-// @address 0x2a40a8 main_screenshot_render_tile
+// @address 0x2b59c8 main_screenshot_render_tile
 extern "C" void main_screenshot_render_tile(s_screenshot_options *options, long tile_x, long tile_y)
 {
     c_screen_postprocess::setup_rasterizer_for_postprocess(true);
@@ -215,7 +215,7 @@ extern "C" void main_screenshot_render_tile(s_screenshot_options *options, long 
 #if !defined(_XBOX) || defined(__clang__)
         screen_postprocess_apply_large_blur(sigma_x, sigma_y);
 #else
-        // match: 0x2a40a8: retains the loads of 50 into r4 and r3 between the stack stores after resolve_surface.
+        // match: 0x2b59c8: retains the loads of 50 into r4 and r3 between the stack stores after resolve_surface.
         screen_postprocess_apply_large_blur(50, 50, sigma_x, sigma_y);
 #endif
     }
@@ -286,4 +286,4 @@ extern "C" void main_screenshot_render_tile(s_screenshot_options *options, long 
 }
 
 
-// @address 0x11df81c g_screenshot_hue_saturation
+// @address 0x120201c g_screenshot_hue_saturation

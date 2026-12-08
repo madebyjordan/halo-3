@@ -12,7 +12,7 @@ class c_animation_channel;
 class c_vehicle_type_vtol {
     friend void vehicle_update_engine_scales(vehicle_utilities_engine_input *input, long object_index);
 private:
-    // match: 0x375980: restrict is mangled into the emitted symbol (CAXJPIAT); without it the definition emits CAXJPAT and misses its address tag
+    // match: 0x38b8a0: restrict is mangled into the emitted symbol (CAXJPIAT); without it the definition emits CAXJPAT and misses its address tag
     static void compute_throttle(long vehicle_index, real_vector3d *__restrict throttle);
     static void interpolate_lift_angles(long object_index, float *angles, float *velocity, const float *desired_angles, bool boosted);
     static void update_rotor_damping(long object_index);

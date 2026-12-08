@@ -2,8 +2,8 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
 #include "memory/bitstream.h"
-// @address 0x3ef430 ?encode@c_network_message_connect_establish@@SAXPAVc_bitstream@@JPBX@Z
-// @address 0x3ef500 ?encode@c_network_message_connect_closed@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x408138 ?encode@c_network_message_connect_establish@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x408208 ?encode@c_network_message_connect_closed@@SAXPAVc_bitstream@@JPBX@Z
 
 #include "networking/messages/network_messages_connect.h"
 #include "networking/messages/network_message_type_collection.h"
@@ -76,7 +76,7 @@ typedef void (*network_message_connect_encode_proc)(c_bitstream *,long,const voi
 typedef bool (*network_message_connect_decode_proc)(c_bitstream *,long,void *);
 typedef bool (*network_message_connect_compare_proc)(long,void *,void *);
 typedef void (*network_message_connect_dispose_proc)(long,void *);
-// @address 0x8c4450 g_network_message_type_collection
+// @address 0x8e64ac g_network_message_type_collection
 static __forceinline void network_message_connect_register_type(c_network_message_type_collection *c, long id, const char *name, long flags,
     long size, long maximum, network_message_connect_encode_proc encode, network_message_connect_decode_proc decode,
     network_message_connect_compare_proc compare, network_message_connect_dispose_proc dispose)
@@ -86,7 +86,7 @@ static __forceinline void network_message_connect_register_type(c_network_messag
  type->encode=encode;type->decode=decode;type->compare=compare;type->dispose=dispose;
  type->initialized=true;
 }
-// @address 0x3ef610 network_message_types_register_connect
+// @address 0x408318 network_message_types_register_connect
 extern "C" void network_message_types_register_connect(c_network_message_type_collection *message_collection) {
  c_network_message_type_collection **home = &message_collection;
  c_network_message_type_collection *c=g_network_message_type_collection;

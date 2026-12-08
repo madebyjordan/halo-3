@@ -1,16 +1,16 @@
 // hkinternal/hkPredGskAgent3.obj: from the records 0x68c278 0x68c2b8 0x68c300 0x68c350 0x68c3f0 0x68c458 0x68c4a0 0x68c548 0x68c670 0x68ca58 0x68cac8
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x68c278 ?bridge_remove_point@phys_pred_simplex_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x68c2b8 ?commit_potential@phys_pred_simplex_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x68c300 ?mark_zombie_entry@phys_pred_simplex_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x68c350 ?create@phys_pred_simplex_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
-// @address 0x68c3f0 ?cleanup@phys_pred_simplex_narrow_agent@@YAPAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
-// @address 0x68c458 ?destroy@phys_pred_simplex_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
-// @address 0x68c4a0 ?phys_pred_simplex_sep_normal@@YAXABVphys_collision_proxy@@0MAAVphys_simplex@@AAVphys_vec4@@@Z
-// @address 0x68c548 ?compute_sep_normal@phys_pred_simplex_narrow_agent@@YAXABUphys_narrow_agent_input@@PAXAAVphys_vec4@@@Z
-// @address 0x68c670 ?process@phys_pred_simplex_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
-// @address 0x68ca58 ?init_agent_funcs@phys_pred_simplex_narrow_agent@@YAXAAUnarrow_agent_funcs@phys_dispatcher@@@Z
+// @address 0x6a2598 ?bridge_remove_point@phys_pred_simplex_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x6a25d8 ?commit_potential@phys_pred_simplex_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x6a2620 ?mark_zombie_entry@phys_pred_simplex_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x6a2670 ?create@phys_pred_simplex_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
+// @address 0x6a2710 ?cleanup@phys_pred_simplex_narrow_agent@@YAPAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
+// @address 0x6a2778 ?destroy@phys_pred_simplex_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
+// @address 0x6a27c0 ?phys_pred_simplex_sep_normal@@YAXABVphys_collision_proxy@@0MAAVphys_simplex@@AAVphys_vec4@@@Z
+// @address 0x6a2868 ?compute_sep_normal@phys_pred_simplex_narrow_agent@@YAXABUphys_narrow_agent_input@@PAXAAVphys_vec4@@@Z
+// @address 0x6a2990 ?process@phys_pred_simplex_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
+// @address 0x6a2d78 ?init_agent_funcs@phys_pred_simplex_narrow_agent@@YAXAAUnarrow_agent_funcs@phys_dispatcher@@@Z
 #include "phys/phys_base_types.h"
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
@@ -232,7 +232,7 @@ void init_agent_funcs(phys_dispatcher::narrow_agent_funcs &functions)
     functions.agent_is_predictive = 1;
 }
 
-// @address 0x68cac8 ?register_narrow_agent@phys_pred_simplex_narrow_agent@@YAXPAVphys_dispatcher@@W4phys_shape_type@@1@Z
+// @address 0x6a2de8 ?register_narrow_agent@phys_pred_simplex_narrow_agent@@YAXPAVphys_dispatcher@@W4phys_shape_type@@1@Z
 void register_narrow_agent(phys_dispatcher *dispatcher, phys_shape_type shape_type_a, phys_shape_type shape_type_b)
 {
     phys_dispatcher::narrow_agent_funcs dispatcher_agent_funcs;

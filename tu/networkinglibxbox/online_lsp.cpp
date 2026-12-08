@@ -18,14 +18,14 @@
 #include "networking/online/online_lsp.h"
 #include "networking/online/xtitle_server_info_types.h"
 #include "xbox/xnet_services.h"
-// @address 0x3a3490 ?server_connected@c_online_lsp_manager@@QAAXJ@Z
-// @address 0x3a3530 ?disconnect_from_server@c_online_lsp_manager@@QAAXJ_N@Z
-// @address 0x3a3610 ?clear_activated_servers@c_online_lsp_manager@@AAAXXZ
-// @address 0x3a3668 ?reset@c_online_lsp_manager@@AAAXXZ
-// @address 0x3a36e8 ?get_best_server_index@c_online_lsp_manager@@AAAJW4e_online_lsp_service_type@@PAJ@Z
-// @address 0x3a3850 ?service_type_in_list@c_online_lsp_manager@@CA_NPBV?$c_static_string@$03@@PBV?$c_static_string@$0MI@@@@Z
-// @address 0x3a3c30 ?length@?$c_static_string@$0MI@@@QBAJXZ
-// @address 0x96988 ?update@c_online_lsp_manager@@QAAXXZ
+// @address 0x3b9310 ?server_connected@c_online_lsp_manager@@QAAXJ@Z
+// @address 0x3b93b0 ?disconnect_from_server@c_online_lsp_manager@@QAAXJ_N@Z
+// @address 0x3b9490 ?clear_activated_servers@c_online_lsp_manager@@AAAXXZ
+// @address 0x3b94e8 ?reset@c_online_lsp_manager@@AAAXXZ
+// @address 0x3b9568 ?get_best_server_index@c_online_lsp_manager@@AAAJW4e_online_lsp_service_type@@PAJ@Z
+// @address 0x3b96d0 ?service_type_in_list@c_online_lsp_manager@@CA_NPBV?$c_static_string@$03@@PBV?$c_static_string@$0MI@@@@Z
+// @address 0x3b9ac0 ?length@?$c_static_string@$0MI@@@QBAJXZ
+// @address 0xa6738 ?update@c_online_lsp_manager@@QAAXXZ
 #include "networking/network_configuration.h"
 namespace {
 class c_online_lsp_critical_section_scope {
@@ -69,7 +69,7 @@ struct s_lsp_raw_server {
     unsigned short port;
     c_static_string<200> description;
 };
-// match: 0x709320: constructor is inlined into global initialization.
+// match: 0x71f520: constructor is inlined into global initialization.
 __forceinline c_online_lsp_manager::c_online_lsp_manager()
 {
     m_next_connection_token = 0;
@@ -278,7 +278,7 @@ static __forceinline bool online_lsp2_activate_and_retrieve_server(long server_i
     }
     return result;
 }
-// @address 0x3a3a10 ?register_best_server@c_online_lsp_manager@@AAA_NW4e_online_lsp_service_type@@JPAJPAG@Z
+// @address 0x3b98a0 ?register_best_server@c_online_lsp_manager@@AAA_NW4e_online_lsp_service_type@@JPAJPAG@Z
 bool c_online_lsp_manager::register_best_server(e_online_lsp_service_type service_type, long port, long *ip_address, unsigned short *out_port)
 {
     bool result = false;
@@ -334,7 +334,7 @@ static __forceinline void online_lsp3_initialize_configuration()
         configuration->idle_timeout = 60000;
     }
 }
-// @address 0x3a3070 ?acquire_server@c_online_lsp_manager@@QAA?AW4e_online_lsp_server_acquire_result@@W4e_online_lsp_service_type@@PAJ1PAGPBD@Z
+// @address 0x3b8ef0 ?acquire_server@c_online_lsp_manager@@QAA?AW4e_online_lsp_server_acquire_result@@W4e_online_lsp_service_type@@PAJ1PAGPBD@Z
 e_online_lsp_server_acquire_result c_online_lsp_manager::acquire_server(
     e_online_lsp_service_type service_type, long *out_connection_token, long *ip_address, unsigned short *port, const char *service)
 {
@@ -401,7 +401,7 @@ e_online_lsp_server_acquire_result c_online_lsp_manager::acquire_server(
                     }
                     break;
                 default:
-                    // match: 0x3a3070: unreachable hint omits dead branch check
+                    // match: 0x3b8ef0: unreachable hint omits dead branch check
                     __assume(0);
                 }
             } else if (register_best_server(service_type, random_port, ip_address, port)) {

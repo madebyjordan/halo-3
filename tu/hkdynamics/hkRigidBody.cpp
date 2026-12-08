@@ -1,45 +1,45 @@
 // hkdynamics/hkRigidBody.obj: from the records 0x648fe8 0x649038 0x649088 0x6490d0 0x6490e8 0x649118 0x649168 0x649178 0x649180 0x649188 0x6491a0 0x6491b8 0x6491d0 0x6491e8 0x6492f0 0x649530 0x6495a8 0x6497a0 0x6497f0 0x649920 0x649938 0x649960 0x649988 0x649ab8 0x649b00 0x649b48 0x649b90 0x649bd8 0x649c78 0x649d18 0x649db8 0x649e58 0x64a0a0 0x64a1e0 0x64a290 0x64a340 0x64a410 0x64a578 0x64a5e8
-// @address 0x0164f4 phys_max_size_motion_vtable
+// @address 0x164f4 phys_max_size_motion_vtable
 // @flags /TP /O2 /Oc
-// @address 0x648fe8 ?apply_lin_impulse@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// @address 0x649038 ?apply_ang_impulse@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// @address 0x649088 ?fixup_loaded_rigid_body@@YAXPAX@Z
-// @address 0x6490d0 ?destroy_loaded_rigid_body@@YAXPAX@Z
-// @address 0x6490e8 ?get_rigid_body_vtable@@YAPBXXZ
-// @address 0x649168 ??1phys_rigid_body@@UAA@XZ
-// @address 0x649178 ?get_motion_state@phys_rigid_body@@MAAPAVphys_motion_state@@XZ
-// @address 0x649180 ?set_deactivator@phys_rigid_body@@QAAXPAVphys_rigid_body_deactivator@@@Z
-// @address 0x649188 ?set_body_mass@phys_rigid_body@@QAAXM@Z
-// @address 0x6491a0 ?set_inv_mass@phys_rigid_body@@QAAXM@Z
-// @address 0x6491b8 ?set_local_inertia@phys_rigid_body@@QAAXABVphys_mat3@@@Z
-// @address 0x6491d0 ?set_local_inv_inertia@phys_rigid_body@@QAAXABVphys_mat3@@@Z
-// @address 0x6497a0 ?set_center_of_mass_local@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// @address 0x6497f0 ?set_deactivator@phys_rigid_body@@QAAXW4sleep_detector_kind@phys_rigid_body_deactivator@@@Z
-// @address 0x649920 ?get_deactivator_type@phys_rigid_body@@QAA?AW4sleep_detector_kind@phys_rigid_body_deactivator@@XZ
-// @address 0x649938 ?get_stored_dynamic_motion@phys_rigid_body@@QAAPAVphys_motion@@XZ
-// @address 0x649960 ?get_stored_dynamic_motion@phys_rigid_body@@QBAPBVphys_motion@@XZ
-// @address 0x649ab8 ?contact_set_position@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// @address 0x649b00 ?set_rotation@phys_rigid_body@@QAAXABVphys_quat@@@Z
-// @address 0x649b48 ?set_position_and_rotation@phys_rigid_body@@QAAXABVphys_vec4@@ABVphys_quat@@@Z
-// @address 0x649b90 ?set_transform@phys_rigid_body@@QAAXABVphys_transform@@@Z
-// @address 0x649bd8 ?set_linear_velocity_critical@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// @address 0x649c78 ?set_angular_velocity_as_critical_op@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// @address 0x649d18 ?apply_lin_impulse_critical@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// @address 0x649db8 ?apply_ang_impulse_critical@phys_rigid_body@@QAAXABVphys_vec4@@@Z
-// @address 0x64a0a0 ?get_desc@phys_rigid_body@@QBAXAAVphys_rigid_body_desc@@@Z
-// @address 0x64a1e0 ?set_position_and_rotation_critical@phys_rigid_body@@QAAXABVphys_vec4@@ABVphys_quat@@@Z
-// @address 0x64a290 ?apply_point_impulse_critical@phys_rigid_body@@QAAXABVphys_vec4@@0@Z
-// @address 0x64a340 ?check_performance@phys_rigid_body@@QBAXXZ
-// @address 0x64a410 ?clone@phys_rigid_body@@UBAPAV1@XZ
-// @address 0x64a5e8 ?copy_object_props@phys_world_object@@QAAXPBV1@@Z
+// @address 0x65f1e8 ?apply_lin_impulse@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// @address 0x65f238 ?apply_ang_impulse@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// @address 0x65f288 ?fixup_loaded_rigid_body@@YAXPAX@Z
+// @address 0x65f2d0 ?destroy_loaded_rigid_body@@YAXPAX@Z
+// @address 0x65f2e8 ?get_rigid_body_vtable@@YAPBXXZ
+// @address 0x65f368 ??1phys_rigid_body@@UAA@XZ
+// @address 0x65f378 ?get_motion_state@phys_rigid_body@@MAAPAVphys_motion_state@@XZ
+// @address 0x65f380 ?set_deactivator@phys_rigid_body@@QAAXPAVphys_rigid_body_deactivator@@@Z
+// @address 0x65f388 ?set_body_mass@phys_rigid_body@@QAAXM@Z
+// @address 0x65f3a0 ?set_inv_mass@phys_rigid_body@@QAAXM@Z
+// @address 0x65f3b8 ?set_local_inertia@phys_rigid_body@@QAAXABVphys_mat3@@@Z
+// @address 0x65f3d0 ?set_local_inv_inertia@phys_rigid_body@@QAAXABVphys_mat3@@@Z
+// @address 0x65f9a0 ?set_center_of_mass_local@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// @address 0x65f9f0 ?set_deactivator@phys_rigid_body@@QAAXW4sleep_detector_kind@phys_rigid_body_deactivator@@@Z
+// @address 0x65fb20 ?get_deactivator_type@phys_rigid_body@@QAA?AW4sleep_detector_kind@phys_rigid_body_deactivator@@XZ
+// @address 0x65fb38 ?get_stored_dynamic_motion@phys_rigid_body@@QAAPAVphys_motion@@XZ
+// @address 0x65fb60 ?get_stored_dynamic_motion@phys_rigid_body@@QBAPBVphys_motion@@XZ
+// @address 0x65fcb8 ?contact_set_position@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// @address 0x65fd00 ?set_rotation@phys_rigid_body@@QAAXABVphys_quat@@@Z
+// @address 0x65fd48 ?set_position_and_rotation@phys_rigid_body@@QAAXABVphys_vec4@@ABVphys_quat@@@Z
+// @address 0x65fd90 ?set_transform@phys_rigid_body@@QAAXABVphys_transform@@@Z
+// @address 0x65fdd8 ?set_linear_velocity_critical@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// @address 0x65fe78 ?set_angular_velocity_as_critical_op@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// @address 0x65ff18 ?apply_lin_impulse_critical@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// @address 0x65ffb8 ?apply_ang_impulse_critical@phys_rigid_body@@QAAXABVphys_vec4@@@Z
+// @address 0x6602a0 ?get_desc@phys_rigid_body@@QBAXAAVphys_rigid_body_desc@@@Z
+// @address 0x6603e0 ?set_position_and_rotation_critical@phys_rigid_body@@QAAXABVphys_vec4@@ABVphys_quat@@@Z
+// @address 0x660490 ?apply_point_impulse_critical@phys_rigid_body@@QAAXABVphys_vec4@@0@Z
+// @address 0x660540 ?check_performance@phys_rigid_body@@QBAXXZ
+// @address 0x660610 ?clone@phys_rigid_body@@UBAPAV1@XZ
+// @address 0x6607e8 ?copy_object_props@phys_world_object@@QAAXPBV1@@Z
 #include "phys/phys_base_types.h"
 #include "phys/phys_world_op_queue.h"
-// @address 0x649118 ?estimate_allowed_penetration@@YAXPAVphys_collider@@MABVphys_vec4@@@Z
-// @address 0x6491e8 ?update_cached_shape_info@phys_rigid_body@@QAAXPBVphys_shape@@AAVphys_vec4@@@Z
-// @address 0x6492f0 ?create_dynamic_motion@phys_rigid_body@@SAXW4motion_kind@phys_motion@@ABVphys_vec4@@ABVphys_quat@@MABVphys_mat3@@1MMPAVphys_max_size_motion@@@Z
-// @address 0x649988 ?refresh_warped_body@phys_rigid_body@@SAXPAVphys_entity@@@Z
-// @address 0x64a578 ??_Gphys_rigid_body@@UAAPAXI@Z
-// @address 0x6495a8 ?set_proxy_shape@phys_rigid_body@@UAA?AW4Result@phys_world_op@@PBVphys_shape@@@Z
+// @address 0x65f318 ?estimate_allowed_penetration@@YAXPAVphys_collider@@MABVphys_vec4@@@Z
+// @address 0x65f3e8 ?update_cached_shape_info@phys_rigid_body@@QAAXPBVphys_shape@@AAVphys_vec4@@@Z
+// @address 0x65f4f0 ?create_dynamic_motion@phys_rigid_body@@SAXW4motion_kind@phys_motion@@ABVphys_vec4@@ABVphys_quat@@MABVphys_mat3@@1MMPAVphys_max_size_motion@@@Z
+// @address 0x65fb88 ?refresh_warped_body@phys_rigid_body@@SAXPAVphys_entity@@@Z
+// @address 0x660778 ??_Gphys_rigid_body@@UAAPAXI@Z
+// @address 0x65f7a8 ?set_proxy_shape@phys_rigid_body@@UAA?AW4Result@phys_world_op@@PBVphys_shape@@@Z
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
 #include <math.h>
@@ -301,7 +301,7 @@ void phys_rigid_body::create_dynamic_motion(phys_motion::motion_kind body_motion
     motion->m_motion_state.m_deactivation_counter = 20;
 }
 
-// @address 0x649530 ?set_motion_type@phys_rigid_body@@QAAXW4motion_kind@phys_motion@@W4phys_entity_activation@@W4phys_entity_filter_update_mode@@@Z
+// @address 0x65f730 ?set_motion_type@phys_rigid_body@@QAAXW4motion_kind@phys_motion@@W4phys_entity_activation@@W4phys_entity_filter_update_mode@@@Z
 void phys_rigid_body::set_motion_type(phys_motion::motion_kind motion_type, phys_entity_activation activation, phys_entity_filter_update_mode filter_mode)
 {
     if (get_action_world() != 0 && get_action_world()->m_critical_ops_lock_count != 0) {
@@ -387,7 +387,7 @@ void phys_rigid_body::set_deactivator(phys_rigid_body_deactivator::sleep_detecto
     }
 }
 
-// @address 0x649e58 ??0phys_rigid_body@@QAA@ABVphys_rigid_body_desc@@@Z
+// @address 0x660058 ??0phys_rigid_body@@QAA@ABVphys_rigid_body_desc@@@Z
 phys_rigid_body::phys_rigid_body(const phys_rigid_body_desc &info)
     : phys_entity(info.m_proxy_shape)
 {

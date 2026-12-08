@@ -1,8 +1,8 @@
 // graphicslibxbox/render_structure.obj: from the records 0x88c60 0x162958 0x163450 0x163490 0x1660f8 0x1752e8 0x1753b0 0x175490 0x175a78 0x175c68 0x17a778 0x17a830 0x182688 0x18f2c8 0x449748 0x449758 0x449760 0x4497a0 0x449890 0x4498d0 0x449910 0x4499b0 0x16f8c0
-// @address 0x74b898 g_geometry_globals
-// @address 0x8c46eb ?m_valid@c_render_method_data@@2_NA
-// @address 0x8c482e g_render_method_submit_cache_bypass
-// @address 0x8c482f g_render_method_submit_cached_state_enabled
+// @address 0x76b8d0 g_geometry_globals
+// @address 0x8e6747 ?m_valid@c_render_method_data@@2_NA
+// @address 0x8e688a g_render_method_submit_cache_bypass
+// @address 0x8e688b g_render_method_submit_cached_state_enabled
 #include "geometry/geometry_material_types.h"
 #include "structures/structure_instanced_geometry.h"
 #include "physics/collision_bsp_cache_types.h"
@@ -24,20 +24,20 @@
 #include "math/real_math_types.h"
 #include "math/matrix_math_types.h"
 #include "tag_files/tag_types.h"
-// @address 0x88c60 ?get_resources@c_structure_bsp_resource_interface@@QBAPAUs_structure_bsp_resources@@XZ
-// @address 0x163450 ?pop_marker@c_structure_renderer@@SAXXZ
-// @address 0x163490 ?get_is_transparent@c_render_method@@SA_NJ@Z
-// @address 0x175a78 structure_renderer_setup_instance_lighting
-// @address 0x17a830 xm_convert_half_to_float_stream
-// @address 0x449748 ?initialize_for_new_structure_bsp@c_structure_renderer@@SAXK@Z
-// @address 0x449758 ?dispose_from_old_structure_bsp@c_structure_renderer@@SAXK@Z
-// @address 0x449760 ?initialize_for_new_map@c_structure_renderer@@SAXXZ
-// @address 0x449760 ?dispose_from_old_map@c_structure_renderer@@SAXXZ
-// @address 0x4497a0 ?reset_bsp_cached_data@c_structure_renderer@@CAXK@Z
-// @address 0x449890 ?instance_list_sort_proc@@YA_NFFPBX@Z
-// @address 0x18f2c8 ?render_transparent_cluster_mesh_part@c_structure_renderer@@SAXPBXJ@Z
-// @address 0x4499b0 structure_renderer_render_static_lighting
-// @address 0x449910 structure_renderer_render_shadows_generate
+// @address 0x98c60 ?get_resources@c_structure_bsp_resource_interface@@QBAPAUs_structure_bsp_resources@@XZ
+// @address 0x1734c0 ?pop_marker@c_structure_renderer@@SAXXZ
+// @address 0x173500 ?get_is_transparent@c_render_method@@SA_NJ@Z
+// @address 0x185af0 structure_renderer_setup_instance_lighting
+// @address 0x18a8a8 xm_convert_half_to_float_stream
+// @address 0x4605a0 ?initialize_for_new_structure_bsp@c_structure_renderer@@SAXK@Z
+// @address 0x4605b0 ?dispose_from_old_structure_bsp@c_structure_renderer@@SAXK@Z
+// @address 0x460560 ?initialize_for_new_map@c_structure_renderer@@SAXXZ
+// @address 0x460560 ?dispose_from_old_map@c_structure_renderer@@SAXXZ
+// @address 0x4605b8 ?reset_bsp_cached_data@c_structure_renderer@@CAXK@Z
+// @address 0x4606a8 ?instance_list_sort_proc@@YA_NFFPBX@Z
+// @address 0x19ef10 ?render_transparent_cluster_mesh_part@c_structure_renderer@@SAXPBXJ@Z
+// @address 0x4607c8 structure_renderer_render_static_lighting
+// @address 0x460728 structure_renderer_render_shadows_generate
 #include <xtl.h>
 #include "multithreading/thread_tls.h"
 #include "rasterizer/rasterizer.h"
@@ -88,7 +88,7 @@
 #include "memory/datum_index.h"
 
 #include "scenario/wind_definitions.h"
-// @address 0x81dc34 ?g_wind_values@@3Us_wind_values@@A
+// @address 0x83f7a0 ?g_wind_values@@3Us_wind_values@@A
 s_wind_values g_wind_values;
 render_structure_globals g_render_structure_globals = {0};
 c_sorter<s_render_cluster_part, 512> g_cluster_sorted_order = {{0}, 0, g_render_structure_globals.cluster_parts};
@@ -184,7 +184,7 @@ void c_structure_renderer::pop_marker()
 
 class c_rasterizer_compiled_pixel_shader;
 
-// match: 0x162958: inline lets cl expand this into submit_visibility; plain, submit_visibility keeps the call and its size changes by 48 bytes
+// match: 0x1729c8: inline lets cl expand this into submit_visibility; plain, submit_visibility keeps the call and its size changes by 48 bytes
 #if defined(_XBOX) && !defined(__clang__)
 inline bool c_render_method::get_is_transparent(long index)
 #else
@@ -1327,12 +1327,12 @@ void c_structure_renderer::dispose_from_old_map()
 }
 
 // 0x449748
-// @address 0x5bec98 ?initialize@c_structure_renderer@@SAXXZ
+// @address 0x233de8 ?initialize@c_structure_renderer@@SAXXZ
 void c_structure_renderer::initialize()
 {
 }
 
-// @address 0x5bec98 ?dispose@c_structure_renderer@@SAXXZ
+// @address 0x233de8 ?dispose@c_structure_renderer@@SAXXZ
 void c_structure_renderer::dispose()
 {
 }
@@ -1398,7 +1398,7 @@ bool instance_list_sort_proc(short first_index, short second_index, const void *
     return first_list.mesh_index > second_list.mesh_index;
 }
 
-// @address 0x4498d0 ?cluster_sort_proc@@YA_NFFPBX@Z
+// @address 0x4606e8 ?cluster_sort_proc@@YA_NFFPBX@Z
 bool cluster_sort_proc(short first_index, short second_index, const void *context)
 {
     const s_render_cluster *clusters = static_cast<const s_render_cluster *>(context);
@@ -1422,10 +1422,10 @@ void structure_renderer_render_shadows_generate(e_entry_point entry_point)
     ::c_structure_renderer::render_cluster_parts(entry_point, 1);
 }
 
-// @address 0x81dc64 g_water_part_count
+// @address 0x8470a4 g_water_part_count
 long g_water_part_count;
 
-// @address 0x1660f8 ?update_water_structure_part_list@c_structure_renderer@@SAXPAJ0@Z
+// @address 0x176168 ?update_water_structure_part_list@c_structure_renderer@@SAXPAJ0@Z
 void c_structure_renderer::update_water_structure_part_list(long *, long *)
 {
     long count = (unsigned short)g_cluster_sorted_order.m_count - (g_render_structure_globals.stack_a[g_render_structure_globals.depth - 1]);
@@ -1483,7 +1483,7 @@ static __forceinline s_scenario_lightmap_bsp_data *render_structure_get_lightmap
   return g_render_structure_globals.lightmap_bsp_data[structure_bsp_index];
 }
 
-// @address 0x175a78 structure_renderer_setup_instance_lighting
+// @address 0x185af0 structure_renderer_setup_instance_lighting
 extern "C" long structure_renderer_setup_instance_lighting(long mode, long bsp_index, const s_scenario_lightmap_bsp_data *structure_lighting,
                   const s_render_geometry *object_lighting, const s_mesh *render_object,
                   const s_render_part *material_reference, const geometry_material *materials,
@@ -1571,7 +1571,7 @@ extern "C" long structure_renderer_setup_instance_lighting(long mode, long bsp_i
 }
 
 
-// @address 0x17a778 structure_renderer_render_lighting
+// @address 0x18a7f0 structure_renderer_render_lighting
 extern "C" void structure_renderer_render_lighting()
 {
     long first = g_render_structure_globals.stack_a[g_render_structure_globals.depth - 1];
@@ -1589,7 +1589,7 @@ extern "C" void structure_renderer_render_lighting()
 }
 
 
-// @address 0x1752e8 ?render_albedo@c_structure_renderer@@SAXXZ
+// @address 0x185360 ?render_albedo@c_structure_renderer@@SAXXZ
 void c_structure_renderer::render_albedo()
 {
     c_rasterizer::set_z_buffer_mode(c_rasterizer::_z_buffer_mode_normal);
@@ -1608,7 +1608,7 @@ void c_structure_renderer::render_albedo()
 }
 
 extern "C" {
-// @address 0x8c484e g_render_static_lighting_active
+// @address 0x8e68aa g_render_static_lighting_active
 }
 
 namespace {
@@ -1630,7 +1630,7 @@ struct s_render_structure_instance_part_context
 void render_structure_draw_instance_part(s_render_structure_instance_part_context &context, long part_index, long mode, long count);
 }
 
-// @address 0x182688 structure_renderer_render_transparent_instance_part
+// @address 0x192700 structure_renderer_render_transparent_instance_part
 extern "C" void structure_renderer_render_transparent_instance_part(long unused, long part_index)
 {
   long mode = 3;
@@ -1647,7 +1647,7 @@ extern "C" void structure_renderer_render_transparent_instance_part(long unused,
 }
 
 
-// @address 0x1753b0 ?render_cluster_parts@c_structure_renderer@@SAXW4e_entry_point@@J@Z
+// @address 0x185428 ?render_cluster_parts@c_structure_renderer@@SAXW4e_entry_point@@J@Z
 void c_structure_renderer::render_cluster_parts(enum e_entry_point p0, long p1)
 {
     long instance_part_index = g_render_structure_globals.stack_a[g_render_structure_globals.depth + 5];
@@ -1722,8 +1722,8 @@ static __forceinline bool render_part_has_render_method(const s_render_part *par
 struct s_shader_reference;
 struct s_part;
 extern "C" {
-// @address 0x119a414 g_breakable_surface_frame_index
-// @address 0x8c29c7 g_breakable_surface_stencil_ref
+// @address 0x11bcbac g_breakable_surface_frame_index
+// @address 0x8e4a1f g_breakable_surface_stencil_ref
 long g_breakable_surface_frame_index;
 unsigned char g_breakable_surface_stencil_ref;
 }
@@ -1829,25 +1829,25 @@ void render_structure_draw_instance_part(s_render_structure_instance_part_contex
 }
 }
 
-// @address 0x175490 structure_renderer_render_instance_part
+// @address 0x185508 structure_renderer_render_instance_part
 extern "C" void structure_renderer_render_instance_part(long part_index, long mode, long count)
 {
     s_render_structure_instance_part_context context;
     render_structure_draw_instance_part(context, part_index, mode, count);
 }
 
-// @address 0x162958 ?submit_visibility@c_structure_renderer@@SAX_N@Z
+// @address 0x1729c8 ?submit_visibility@c_structure_renderer@@SAX_N@Z
 void c_structure_renderer::submit_visibility(bool render_transparents)
 {
     long iterator;
-    // match: 0x162958: value range assumption guides branch lowering
+    // match: 0x1729c8: value range assumption guides branch lowering
     __assume(render_transparents <= 1);
     for (s_visible_clusters *cluster =
              render_structure_get_global_items().clusters.list_iterator_new_reset(&iterator, c_visible_items::get_cluster_starting_index());
         cluster; cluster = render_structure_get_global_items().clusters.list_iterator_next_reset(&iterator))
     {
         long structure_bsp_index = cluster->cluster_reference.bsp_index;
-        // match: 0x162958: value range assumption guides branch lowering
+        // match: 0x1729c8: value range assumption guides branch lowering
         __assume(structure_bsp_index >= 0);
         if (get_structure_bsp_for_rendering(structure_bsp_index)->materials.count > 0)
         {
@@ -1998,7 +1998,7 @@ void c_structure_renderer::submit_visibility(bool render_transparents)
 }
 
 
-// @rdata 0x82025088..0x82025460
+// @rdata 0x820250e8..0x820254c0
 static const s_render_method_extern_parameter_table render_structure_shader_parameters = {
     {
         {0, -1, 6, 0, "_render_method_extern_none"},
@@ -2056,17 +2056,17 @@ static const s_render_method_extern_parameter_table render_structure_shader_para
 // @rdata-end
 
 extern "C" {
-// @address 0x7bbaa4 ?m_lightmap_cluster_reference@c_render_method_data@@2Us_cluster_reference@@A
-// @address 0x7bbaa8 ?m_cubemap_dynamic_0_cluster_reference@c_render_method_data@@2Us_cluster_reference@@A
-// @address 0x7bbaac ?m_cubemap_dynamic_1_cluster_reference@c_render_method_data@@2Us_cluster_reference@@A
-// @address 0x8c4708 ?m_cubemap_blend_factor@c_render_method_data@@2MA
-// @address 0x8c470c ?m_context_interface@c_render_method_data@@2P6AMJJJ@ZA
-// @address 0x737704 ?m_lightmap_instance_index@c_render_method_data@@2JA
-// @address 0x738d1c ?m_lightmap_bsp_index@c_render_method_data@@2JA
-// @address 0x73a150 ?m_cubemap_dynamic_0_index@c_render_method_data@@2JA
-// @address 0x73a154 ?m_cubemap_dynamic_1_index@c_render_method_data@@2JA
-// @address 0x73a158 ?m_context@c_render_method_data@@2JA
-// @address 0x73a15c g_render_method_submit_cached_definition_index
+// @address 0x7dc504 ?m_lightmap_cluster_reference@c_render_method_data@@2Us_cluster_reference@@A
+// @address 0x7dc508 ?m_cubemap_dynamic_0_cluster_reference@c_render_method_data@@2Us_cluster_reference@@A
+// @address 0x7dc50c ?m_cubemap_dynamic_1_cluster_reference@c_render_method_data@@2Us_cluster_reference@@A
+// @address 0x8e6764 ?m_cubemap_blend_factor@c_render_method_data@@2MA
+// @address 0x8e6768 ?m_context_interface@c_render_method_data@@2P6AMJJJ@ZA
+// @address 0x757704 ?m_lightmap_instance_index@c_render_method_data@@2JA
+// @address 0x758d1c ?m_lightmap_bsp_index@c_render_method_data@@2JA
+// @address 0x75a150 ?m_cubemap_dynamic_0_index@c_render_method_data@@2JA
+// @address 0x75a154 ?m_cubemap_dynamic_1_index@c_render_method_data@@2JA
+// @address 0x75a158 ?m_context@c_render_method_data@@2JA
+// @address 0x75a15c g_render_method_submit_cached_definition_index
 }
 
 static __forceinline void render_structure_submit_data(bool valid, long structure_bsp_index,
@@ -2099,7 +2099,7 @@ static __forceinline void render_structure_submit_data(bool valid, long structur
     }
 }
 
-// @address 0x175c68
+// @address 0x185ce0
 void c_structure_renderer::render_cluster_mesh_part(long mesh_part, e_entry_point entry_point, long count)
 {
     s_render_cluster_part *cluster_part = &g_render_structure_globals.cluster_parts[g_cluster_sorted_order.get_order_entry(mesh_part)];
@@ -2144,7 +2144,7 @@ void c_structure_renderer::render_cluster_mesh_part(long mesh_part, e_entry_poin
 }
 
 
-// @address 0x16f8c0 ?decorator_set_wind@@YAXPBUs_wind_definition@@@Z
+// @address 0x17f938 ?decorator_set_wind@@YAXPBUs_wind_definition@@@Z
 void decorator_set_wind(const s_wind_definition *wind)
 {
     c_rasterizer_texture_ref texture;

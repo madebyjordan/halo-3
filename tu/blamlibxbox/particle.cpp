@@ -1,22 +1,22 @@
 // blamlibxbox/particle.obj: from the records 0x146298 0x146438 0x149478 0x2b37b0 0x2b3b50 0x2b3c50 0x2b6580 0x2b6598 0x2b6620 0x2b6638 0x2b6698 0x2b66e8 0x2b6700 0x2b6760 0x2b6878 0x2b6918
 #include "effects/particle_array_globals.h"
 #include "effects/effect_runtime_storage.h"
-// @address 0x11df790 g_particle_instance_owner_data
+// @address 0x1201f90 g_particle_instance_owner_data
 __declspec(thread) s_data_array *g_particle_instance_owner_data;
-// @address 0x11df7f4 g_particle_instance_location_data
+// @address 0x1201ff4 g_particle_instance_location_data
 __declspec(thread) s_data_array *g_particle_instance_location_data;
-// @address 0x11df814 g_particle_instance_data
+// @address 0x1202014 g_particle_instance_data
 __declspec(thread) s_data_array *g_particle_instance_data;
-// @address 0x11df7e4 g_contrail_chain_data
+// @address 0x1201fe4 g_contrail_chain_data
 __declspec(thread) s_data_array *g_contrail_chain_data;
-// @address 0x8c43a8 g_effect_budget_limits
+// @address 0x8e6404 g_effect_budget_limits
 // @flags /TP /O2
 #include "memory/data_types.h"
 #include "multithreading/thread_tls.h"
 #include "tag_files/tag_index.h"
 #include "tag_files/tag_types.h"
 #include "objects/object_reference_types.h"
-// @address 0x2b6580 ?__tls_set_g_memory_pool_allocator@@YAXPAX@Z
+// @address 0x2cbec0 ?__tls_set_g_memory_pool_allocator@@YAXPAX@Z
 #include <math.h>
 #include <new>
 #include "math/matrix_math.h"
@@ -46,8 +46,8 @@ __declspec(thread) s_data_array *g_contrail_chain_data;
 #include "effects/effect_pending_pool.h"
 #include "effects/effect_gpu_states.h"
 #include "effects/particle_globals.h"
-// @address 0x119a44c g_particle_location_type_has_capacity
-// @address 0x119a450 g_particle_instance_type_has_capacity
+// @address 0x11bcbe4 g_particle_location_type_has_capacity
+// @address 0x11bcbe8 g_particle_instance_type_has_capacity
 extern "C" {
 bool g_particle_location_type_has_capacity[4];
 bool g_particle_instance_type_has_capacity[4];
@@ -75,7 +75,7 @@ struct s_particle_impact_effect
     c_global_material_type target_material;
 };
 
-// @address 0xa31760 g_effect_pending_pool
+// @address 0xa53820 g_effect_pending_pool
 #include "multithreading/interlocked_slist_push.h"
 
 struct s_particle_system_limits_owner;
@@ -94,7 +94,7 @@ static __forceinline float particle_instance_real_random(unsigned long *seed)
 }
 
 
-// @address 0x146298 ?particle_new_location_from_spawn@@YAJEJPAUs_particle_spawn_parameters@@J@Z
+// @address 0x156308 ?particle_new_location_from_spawn@@YAJEJPAUs_particle_spawn_parameters@@J@Z
 long particle_new_location_from_spawn(unsigned char type, long system_index, s_particle_spawn_parameters *spawn, long seed)
 {
     long result = -1;
@@ -133,7 +133,7 @@ long particle_new_location_from_spawn(unsigned char type, long system_index, s_p
     return result;
 }
 
-// @address 0x146438 ?particle_instance_new@@YAJEJJK@Z
+// @address 0x1564a8 ?particle_instance_new@@YAJEJJK@Z
 long particle_instance_new(unsigned char type, long location, long definition, unsigned long seed)
 {
     long result = -1;
@@ -171,7 +171,7 @@ void __tls_set_g_memory_pool_allocator(void *object)
 }
 
 
-// @address 0x2b6598 particle_initialize_for_new_map
+// @address 0x2cbed8 particle_initialize_for_new_map
 extern "C" void particle_initialize_for_new_map(void)
 {
     data_make_valid((s_data_array *)g_particle_instance_owner_data);
@@ -189,13 +189,13 @@ extern "C" void particle_initialize_for_new_map(void)
 // returns its per-thread address. One of a family of identical allocators that
 // differ only in the layout index, the update callback and the handle.
 
-// @address 0x2b6620 particle_location_set_base_address
+// @address 0x2cbf60 particle_location_set_base_address
 void particle_location_set_base_address(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_particle_instance_location_data, (s_data_array *)object);
 }
 
-// @address 0x2b6638 particle_delete_location_chain
+// @address 0x2cbf78 particle_delete_location_chain
 extern "C" void particle_delete_location_chain(int index)
 {
     s_effect_contrail_location *datum =
@@ -208,7 +208,7 @@ extern "C" void particle_delete_location_chain(int index)
     ::datum_delete((s_data_array *)g_particle_instance_location_data, index);
 }
 
-// @address 0x2b6698 particle_location_append
+// @address 0x2cbfd8 particle_location_append
 void particle_location_append(s_effect_contrail_location *node, int value)
 {
     while (node->next_index != -1)
@@ -217,7 +217,7 @@ void particle_location_append(s_effect_contrail_location *node, int value)
     node->next_index = value;
 }
 
-// @address 0x2b66e8 particle_instance_set_base_address
+// @address 0x2cc028 particle_instance_set_base_address
 void particle_instance_set_base_address(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_particle_instance_data, (s_data_array *)object);
@@ -228,7 +228,7 @@ static __forceinline s_particle_instance *particle_list_datum_get(long index)
     return &((s_particle_instance *)((s_data_array *)g_particle_instance_data)->data)[(unsigned short)index];
 }
 
-// @address 0x2b6700 particle_instance_delete
+// @address 0x2cc040 particle_instance_delete
 void particle_instance_delete(int index)
 {
     s_particle_instance *datum = particle_list_datum_get(index);
@@ -242,7 +242,7 @@ void particle_instance_delete(int index)
 
 // The owning unit still exports the legacy C entry point.
 
-// @address 0x2b6878 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2cc270 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_memory_pool_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -255,7 +255,7 @@ template<> void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)
 }
 
 
-// @address 0x2b6918 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2cc310 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_memory_pool_allocator>::deallocate(void *address)
 {
@@ -265,7 +265,7 @@ template<> void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>
 
 class c_particle;
 
-// @address 0x149478 particle_queue_effect_message
+// @address 0x1594e8 particle_queue_effect_message
 extern "C" void particle_queue_effect_message(c_tag_index owner_index, long definition_index, unsigned char flags_a, unsigned char flags_b,
     const real_point3d *position, const real_vector3d *direction, const real_vector3d *velocity,
     float scale_a, float scale_b, const unsigned short *bounds)
@@ -290,14 +290,14 @@ extern "C" void particle_queue_effect_message(c_tag_index owner_index, long defi
         InterlockedPushEntrySList(&g_effect_pending_pool.pending, node);
     }
 }
-// @address 0x2b3b50 ?spawn_sound@c_particle@@ABAXPBUs_particle_collision_entry@@PBVc_particle_collision_event@@@Z
+// @address 0x2c9490 ?spawn_sound@c_particle@@ABAXPBUs_particle_collision_entry@@PBVc_particle_collision_event@@@Z
 void c_particle::spawn_sound(const s_particle_collision_entry *entry, const c_particle_collision_event *) const
 {
     struct {
         s_sound_location sound;
         s_location loc;
     } frame;
-    // match: 0x2b3b50: binding velocity first makes the copies use the rotation address and derive velocity at -24.
+    // match: 0x2c9490: binding velocity first makes the copies use the rotation address and derive velocity at -24.
     const real_vector3d *velocity = global_zero_vector3d;
     const real_quaternion *rotation = global_identity_quaternion;
     frame.sound.position = m_position;
@@ -311,9 +311,9 @@ void c_particle::spawn_sound(const s_particle_collision_entry *entry, const c_pa
 
 struct light_volume_gpu_submit_owner;
 extern "C" {
-// @address 0x8c4428 k_contrail_default_dirty_mask
+// @address 0x8e6484 k_contrail_default_dirty_mask
 }
-// @address 0x2b6760 particle_submit_gpu_state
+// @address 0x2cc0a0 particle_submit_gpu_state
 extern "C" void particle_submit_gpu_state(s_particle_instance *instance)
 {
     s_object_14 states;
@@ -349,7 +349,7 @@ static __forceinline c_global_material_type particle_material_from_index(short i
     return material;
 }
 
-// @address 0x2b3c50 particle_handle_impact_effect
+// @address 0x2c9590 particle_handle_impact_effect
 extern "C" void particle_handle_impact_effect(c_particle *particle, s_particle_collision_entry *source,
     s_particle_impact_effect *impact, long sweetener_size)
 {
@@ -373,7 +373,7 @@ extern "C" void particle_handle_impact_effect(c_particle *particle, s_particle_c
 }
 
 
-// @address 0x2b37b0 particle_handle_collision_event
+// @address 0x2c90f0 particle_handle_collision_event
 extern "C" void particle_handle_collision_event(const c_particle *particle, long type, long definition_index,
     const c_particle_collision_event *collision_event, const c_particle_state_list *state_list)
 {

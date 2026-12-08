@@ -3,7 +3,7 @@
 #include <ppcintrinsics.h>
 #include "d3d9/device.h"
 
-// @address 0x18f138 d3d_device_issue_occlusion_query
+// @address 0x19ed80 d3d_device_issue_occlusion_query
 unsigned long *d3d_device_issue_occlusion_query(D3D::CDevice *device, int index, int flag)
 {
     unsigned long *p;

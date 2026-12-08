@@ -69,7 +69,7 @@ __forceinline void c_particle_system::internal_random_direction3d(real_vector3d 
     _random_direction3d(&m_random_seed, __FILE__, __FUNCTION__, __LINE__, direction);
 }
 
-// @address 0x144688 ?initialize_particle@c_particle_emitter_definition@@QBAXPBVc_particle_state_list@@PAVc_particle@@PAVc_particle_emitter@@PBVc_particle_system@@@Z
+// @address 0x1546f8 ?initialize_particle@c_particle_emitter_definition@@QBAXPBVc_particle_state_list@@PAVc_particle@@PAVc_particle_emitter@@PBVc_particle_system@@@Z
 void c_particle_emitter_definition::initialize_particle(const c_particle_state_list *state_list, c_particle *particle,
     c_particle_emitter *particle_emitter, const c_particle_system *particle_system) const
 {
@@ -305,5 +305,5 @@ void c_particle_emitter_definition::initialize_particle(const c_particle_state_l
     particle->m_rotational_velocity = particle_emitter->get_property_values()->particle_angular_velocity;
 }
 
-// @address 0xea4f8 ?evaluate_scalar@c_function_definition@@QBAMMM@Z
-// @address 0x143df0 ??$evaluate@Vc_particle_state_list@@@c_editable_property_base@@QBAMPBVc_particle_state_list@@@Z
+// @address 0xfa350 ?evaluate_scalar@c_function_definition@@QBAMMM@Z
+// @address 0x153e60 ??$evaluate@Vc_particle_state_list@@@c_editable_property_base@@QBAMPBVc_particle_state_list@@@Z

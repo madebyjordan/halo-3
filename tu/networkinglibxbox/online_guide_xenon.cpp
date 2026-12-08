@@ -6,18 +6,18 @@
 #include "game/game_globals_storage.h"
 #include "game/player_types.h"
 #include "interface/c_deletable.h"
-// @address 0x39dce8 string_verify_task_set_strings
-// @address 0x39dda0 ?reset@c_string_verify_task@@UAAXXZ
-// @address 0x39de70 ?success@c_string_verify_task@@UAAXK@Z
-// @address 0x39dec0 ?start@c_invite_task@@UAAKPAX@Z
-// @address 0x39e008 ?online_guide_show_gamer_card_ui@@YAKW4e_controller_index@@_K@Z
-// @address 0x39e078 ?online_guide_show_friends_ui@@YAKW4e_controller_index@@@Z
-// @address 0x39eac0 ??0s_network_squad_status_data@@QAA@XZ
-// @address 0x39ed28 ?set_default_text@c_virtual_keyboard_task@@QAAXPB_W@Z
-// @address 0x39edb8 ?set_title_text@c_virtual_keyboard_task@@QAAXPB_W@Z
-// @address 0x39ee48 ?set_description_text@c_virtual_keyboard_task@@QAAXPB_W@Z
-// @address 0x494790 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
-// @address 0x4834a0 ??0c_load_in_progress_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@JJJJ@Z
+// @address 0x3b3c08 string_verify_task_set_strings
+// @address 0x3b3cc0 ?reset@c_string_verify_task@@UAAXXZ
+// @address 0x3b3d90 ?success@c_string_verify_task@@UAAXK@Z
+// @address 0x3b3de0 ?start@c_invite_task@@UAAKPAX@Z
+// @address 0x3b3f28 ?online_guide_show_gamer_card_ui@@YAKW4e_controller_index@@_K@Z
+// @address 0x3b3f98 ?online_guide_show_friends_ui@@YAKW4e_controller_index@@@Z
+// @address 0x3b49e0 ??0s_network_squad_status_data@@QAA@XZ
+// @address 0x3b4ba8 ?set_default_text@c_virtual_keyboard_task@@QAAXPB_W@Z
+// @address 0x3b4c38 ?set_title_text@c_virtual_keyboard_task@@QAAXPB_W@Z
+// @address 0x3b4cc8 ?set_description_text@c_virtual_keyboard_task@@QAAXPB_W@Z
+// @address 0x4aba70 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
+// @address 0x49a778 ??0c_load_in_progress_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@JJJJ@Z
 #include "cseries/cseries.h"
 #include "cseries/crt_xdk.h"
 #include "interface/user_interface_messages.h"
@@ -103,7 +103,7 @@ struct s_online_guide_service_record_context : c_gui_screen_widget
 
 STATIC_ASSERT_ABI32(offsetof(s_online_guide_service_record_context, identifier) == 0x1a90, online_guide_context_identifier_offset);
 
-// @address 0x39df30 ??0s_online_guide_state@@QAA@XZ
+// @address 0x3b3e50 ??0s_online_guide_state@@QAA@XZ
 s_online_guide_state::s_online_guide_state()
     : s_online_guide_state_base(this)
 {
@@ -155,7 +155,7 @@ static __forceinline unsigned __int64 *online_guide_xenon_friend_get_sessionid(c
     return session_id;
 }
 
-// @address 0x95fc8 ?online_guide_update_gamercard_dynamic_actions@@YAXXZ
+// @address 0xa5d78 ?online_guide_update_gamercard_dynamic_actions@@YAXXZ
 void online_guide_update_gamercard_dynamic_actions()
 {
     if (g_online_guide_globals.find_friend_active) {
@@ -185,7 +185,7 @@ void online_guide_update_gamercard_dynamic_actions()
     }
 }
 
-// @address 0x281d38 ?set@?$c_static_wchar_string@$0IA@@@QAAXPB_W@Z
+// @address 0x293178 ?set@?$c_static_wchar_string@$0IA@@@QAAXPB_W@Z
 template<> void c_static_wchar_string<128>::set(const wchar_t *string)
 {
     ustrnzcpy_inline(m_string, string, 128);
@@ -196,9 +196,9 @@ const char *c_string_verify_task::get_context_string() const
     return "XStringVerify";
 }
 
-// @address 0x44130 ??_7c_invite_task@@6B@
-// @address 0x39eb28 ??_Ec_invite_task@@UAAPAXI@Z
-// @address 0x39eb28 ??_Gc_invite_task@@UAAPAXI@Z
+// @address 0x44770 ??_7c_invite_task@@6B@
+// @address 0x4bc4e0 ??_Ec_invite_task@@UAAPAXI@Z
+// @address 0x4bc4e0 ??_Gc_invite_task@@UAAPAXI@Z
 c_invite_task::c_invite_task() :
     c_overlapped_task(__FILE__, __LINE__), m_controller_index(_controller_index_none), m_target_xuid(0)
 {
@@ -214,7 +214,7 @@ const char *c_show_custom_message_compose_task::get_context_string() const
     return "XShowCustomMessageComposeUI";
 }
 
-// @rdata 0x82044088..0x820440d8
+// @rdata 0x820446c8..0x82044718
 static const s_compose_mapping k_message_compose_mappings[10] =
 {
     { 0, 1 },
@@ -230,7 +230,7 @@ static const s_compose_mapping k_message_compose_mappings[10] =
 };
 // @rdata-end
 
-// @address 0x39da70 ?start@c_show_custom_message_compose_task@@UAAKPAX@Z
+// @address 0x3b3990 ?start@c_show_custom_message_compose_task@@UAAKPAX@Z
 unsigned long c_show_custom_message_compose_task::start(void *platform_handle)
 {
     long option_index = 0;
@@ -290,7 +290,7 @@ __forceinline void c_string_verify_task::initialize_strings()
 }
 
 
-// @address 0x39dce8 string_verify_task_set_strings
+// @address 0x3b3c08 string_verify_task_set_strings
 void string_verify_task_set_strings(c_string_verify_task *task, long language, const wchar_t **strings, long count)
 {
     task->m_language = language;
@@ -302,7 +302,7 @@ void string_verify_task_set_strings(c_string_verify_task *task, long language, c
     task->m_result_count = count;
 }
 
-// @address 0x39dda0 ?reset@c_string_verify_task@@UAAXXZ
+// @address 0x3b3cc0 ?reset@c_string_verify_task@@UAAXXZ
 void c_string_verify_task::reset()
 {
     c_overlapped_task::reset();
@@ -310,7 +310,7 @@ void c_string_verify_task::reset()
 }
 
 
-// @address 0x39ddd8 ?start@c_string_verify_task@@UAAKPAX@Z
+// @address 0x3b3cf8 ?start@c_string_verify_task@@UAAKPAX@Z
 unsigned long c_string_verify_task::start(void *overlapped)
 {
     for (long string_index = 0; string_index < m_result_count; string_index++)
@@ -356,7 +356,7 @@ unsigned long online_guide_show_friends_ui(e_controller_index controller_index)
     return 0x80004005;
 }
 
-// @address 0x39e0e8 ?online_guide_show_virtual_keyboard_ui@@YAKW4e_controller_index@@KPB_W11PA_WKPAU_XOVERLAPPED@@@Z
+// @address 0x3b4008 ?online_guide_show_virtual_keyboard_ui@@YAKW4e_controller_index@@KPB_W11PA_WKPAU_XOVERLAPPED@@@Z
 unsigned long online_guide_show_virtual_keyboard_ui(e_controller_index controller_index, unsigned long character_flags,
     const wchar_t *default_text, const wchar_t *title_text, const wchar_t *description_text, wchar_t *result_text,
     unsigned long maximum_character_count, _XOVERLAPPED *platform_handle)
@@ -423,7 +423,7 @@ static __forceinline bool online_guide_xenon_global_string_get(long string_id, c
     return found;
 }
 
-// @address 0x39e2a8 ?online_guide_handle_custom_gamercard@@YAX_N@Z
+// @address 0x3b41c8 ?online_guide_handle_custom_gamercard@@YAX_N@Z
 void online_guide_handle_custom_gamercard(bool closing)
 {
     unsigned long controller = 0;
@@ -457,7 +457,7 @@ static __forceinline void online_guide_xenon_show_loading_dialog(long title, lon
     }
 }
 
-// @address 0x39e3d8 online_guide_handle_dynamic_action
+// @address 0x3b42f8 online_guide_handle_dynamic_action
 extern "C" void online_guide_handle_dynamic_action(void)
 {
     unsigned long controller;
@@ -492,7 +492,7 @@ extern "C" void online_guide_handle_dynamic_action(void)
     }
 }
 
-// @address 0x39e5d8 ?online_guide_show_file_share_recommendation@@YAXW4e_controller_index@@_KJPBDPBUs_service_record_identity@@PBUs_compose_text@@@Z
+// @address 0x3b44f8 ?online_guide_show_file_share_recommendation@@YAXW4e_controller_index@@_KJPBDPBUs_service_record_identity@@PBUs_compose_text@@@Z
 void online_guide_show_file_share_recommendation(e_controller_index controller_index, unsigned __int64 xuid, long value, const char *name,
     const s_service_record_identity *identity, const s_compose_text *texts)
 {
@@ -505,7 +505,7 @@ void online_guide_show_file_share_recommendation(e_controller_index controller_i
     }
 }
 
-// @address 0x39e7b8 ?online_guide_set_dynamic_actions@@YAX_N0@Z
+// @address 0x3b46d8 ?online_guide_set_dynamic_actions@@YAX_N0@Z
 void online_guide_set_dynamic_actions(bool show_details, bool allow_join)
 {
     c_static_wchar_string_1024 text;
@@ -547,7 +547,7 @@ void online_guide_set_dynamic_actions(bool show_details, bool allow_join)
     XCustomSetDynamicActions(g_online_guide_globals.controller_index, g_online_guide_globals.xuid, (const XCUSTOMACTION *)actions, (unsigned short)count);
 }
 
-// @address 0x39e9c8 ?online_guide_show_player_details_for_player@@YAXW4e_controller_index@@PBUs_transport_secure_identifier@@@Z
+// @address 0x3b48e8 ?online_guide_show_player_details_for_player@@YAXW4e_controller_index@@PBUs_transport_secure_identifier@@@Z
 void online_guide_show_player_details_for_player(e_controller_index controller_index, const s_transport_secure_identifier *session_id)
 {
     if (online_session_search_by_id_initiate(session_id, controller_index))
@@ -557,11 +557,11 @@ void online_guide_show_player_details_for_player(e_controller_index controller_i
 }
 
 
-// match: 0x39eac0: preserve library zeroing of the aligned host configuration.
+// match: 0x3b49e0: preserve library zeroing of the aligned host configuration.
 #pragma function(memset)
-// @address 0x39eac0 ??0s_network_squad_status_data@@QAA@XZ
+// @address 0x3b49e0 ??0s_network_squad_status_data@@QAA@XZ
 
-// match: 0x39ebc8: subsequent keyboard initialization retains intrinsic zeroing.
+// match: 0x3b4a48: subsequent keyboard initialization retains intrinsic zeroing.
 #pragma intrinsic(memset)
 
 // Sets the 256-character default text (terminated; empty when there is none).
@@ -611,11 +611,11 @@ c_virtual_keyboard_task::c_virtual_keyboard_task(const char *file, long line, e_
     set_description_text(description_text);
 }
 
-// @address 0x440e8 ??_7c_virtual_keyboard_task@@6B@
-// @address 0x8c4448 g_virtual_keyboard_task_instance
+// @address 0x44728 ??_7c_virtual_keyboard_task@@6B@
+// @address 0x8e64a4 g_virtual_keyboard_task_instance
 c_virtual_keyboard_task *g_virtual_keyboard_task_instance;
 
-// @address 0x39ebc8 ?get_instance@c_virtual_keyboard_task@@SAPAV1@PBDJW4e_controller_index@@PB_W22KK@Z
+// @address 0x3b4a48 ?get_instance@c_virtual_keyboard_task@@SAPAV1@PBDJW4e_controller_index@@PB_W22KK@Z
 c_virtual_keyboard_task *c_virtual_keyboard_task::get_instance(const char *file, long line, e_controller_index controller_index,
     const wchar_t *default_text, const wchar_t *title_text, const wchar_t *description_text,
     unsigned long maximum_input_characters, unsigned long character_flags)
@@ -654,7 +654,7 @@ static __forceinline unsigned long online_guide_xenon_bounded_length(const wchar
     return length;
 }
 
-// @address 0x39eee8 ?start@c_virtual_keyboard_task@@UAAKPAX@Z
+// @address 0x3b4d68 ?start@c_virtual_keyboard_task@@UAAKPAX@Z
 unsigned long c_virtual_keyboard_task::start(void *overlapped)
 {
     m_maximum_input_characters = m_maximum_input_characters > 256 ? 256 : m_maximum_input_characters;
@@ -684,7 +684,7 @@ static __forceinline void online_guide_xenon_sanitize_text(wchar_t *text, long c
     } while (changed);
 }
 
-// @address 0x39f010 ?success@c_virtual_keyboard_task@@UAAXK@Z
+// @address 0x3b4e90 ?success@c_virtual_keyboard_task@@UAAXK@Z
 void c_virtual_keyboard_task::success(unsigned long status)
 {
     wchar_t trigger[] = {L'.', L'f', L'o', L'r', L't', L'u', L'n', L'e', 0};
@@ -699,7 +699,7 @@ class c_gui_screen_widget;
 extern "C" {
 }
 
-// @address 0x39f1c8 online_guide_can_join
+// @address 0x3b5048 online_guide_can_join
 bool online_guide_can_join(void)
 {
     bool result = true;
@@ -710,7 +710,7 @@ bool online_guide_can_join(void)
     return result;
 }
 
-// @address 0x411088 service_record_identity_initialize_from_player
+// @address 0x427b90 service_record_identity_initialize_from_player
 extern "C" void service_record_identity_initialize_from_player(s_service_record_identity *identity, const s_player_configuration *configuration)
 {
     memset(identity, 0, sizeof(*identity));
@@ -733,12 +733,12 @@ extern "C" void service_record_identity_initialize_from_player(s_service_record_
 
 
 
-// @address 0x46b168 ??0s_task_slot@s_user_interface_content_globals@@QAA@XZ
+// @address 0x481fe8 ??0s_task_slot@s_user_interface_content_globals@@QAA@XZ
 s_user_interface_content_globals::s_task_slot::s_task_slot()
 {
 }
 
-// @address 0x4cfeb0 online_guide_update_get_service_record
+// @address 0x4e82e8 online_guide_update_get_service_record
 extern "C" void online_guide_update_get_service_record(s_online_guide_service_record_context *context, e_controller_index controller, unsigned char flag)
 {
     if (context->update_pending)
@@ -763,7 +763,7 @@ extern "C" void online_guide_update_get_service_record(s_online_guide_service_re
 // The stored buffer holds 2768 bytes.
 
 
-// @address 0x96468 online_guide_update_service_record
+// @address 0xa6218 online_guide_update_service_record
 extern "C" void online_guide_update_service_record(void)
 {
     long mode = g_online_guide_globals.service_record_mode;
@@ -837,7 +837,7 @@ extern "C" void online_guide_update_service_record(void)
 
 struct s_online_search_results;
 struct s_network_squad_status_data;
-// @address 0x50278 ??_7c_load_game_details_screen_message@@6B@
+// @address 0x50a68 ??_7c_load_game_details_screen_message@@6B@
 
 static __forceinline bool online_guide_xenon_build_compatible(long build_type, long minimum_build, long maximum_build, long minimum_required)
 {
@@ -848,7 +848,7 @@ static __forceinline bool online_guide_xenon_build_compatible(long build_type, l
     return compatible;
 }
 
-// @address 0x96160 ?online_guide_update_get_game_details@@YAXXZ
+// @address 0xa5f10 ?online_guide_update_get_game_details@@YAXXZ
 void online_guide_update_get_game_details(void)
 {
     long old_state = g_online_guide_globals.player_details_pending;

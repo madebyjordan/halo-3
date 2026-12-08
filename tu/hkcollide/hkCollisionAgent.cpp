@@ -1,11 +1,11 @@
 // hkcollide/hkCollisionAgent.obj: from the records 0x6273f8 0x627400 0x627408 0x627410 0x627418
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x6273f8 ?invalidate_sweep_info@phys_agent@@UAAXAAUphys_collision_input@@@Z
-// @address 0x627400 ?warp_time@phys_agent@@UAAXMMAAUphys_collision_input@@@Z
-// @address 0x627408 ?bridge_remove_point@phys_agent@@UAAXG@Z
-// @address 0x627410 ?commit_potential@phys_agent@@UAAXG@Z
-// @address 0x627418 ?mark_zombie_entry@phys_agent@@UAAXG@Z
+// @address 0x63d6d8 ?invalidate_sweep_info@phys_agent@@UAAXAAUphys_collision_input@@@Z
+// @address 0x63d6e0 ?warp_time@phys_agent@@UAAXMMAAUphys_collision_input@@@Z
+// @address 0x63d6e8 ?bridge_remove_point@phys_agent@@UAAXG@Z
+// @address 0x63d6f0 ?commit_potential@phys_agent@@UAAXG@Z
+// @address 0x63d6f8 ?mark_zombie_entry@phys_agent@@UAAXG@Z
 
 #include "phys/phys_agent.h"
 

@@ -92,7 +92,7 @@ public:
 };
 
 
-// @address 0x11df708 g_object_early_movers_globals
+// @address 0x1201f08 g_object_early_movers_globals
 extern "C" {
 __declspec(thread) s_owner_table *g_object_early_movers_globals;
 }
@@ -143,9 +143,9 @@ static __forceinline bool attachment_owner_flag(const s_owner_table *globals, lo
     return flag;
 }
 static __forceinline void flag_set(unsigned long *flags, int bit, bool value) { if (value) *flags |= 1 << bit; else *flags &= ~(1 << bit); }
-// @address 0x9ff18 ?object_get_early_mover_local_space_velocity@@YA_NJPBTreal_point3d@@PATreal_vector3d@@1_N2@Z
+// @address 0xafcf8 ?object_get_early_mover_local_space_velocity@@YA_NJPBTreal_point3d@@PATreal_vector3d@@1_N2@Z
 bool object_get_early_mover_local_space_velocity(long object_index, const real_point3d *point, real_vector3d *offset,
-                  // match: 0x9ff18: pointer __restrict qualifier prevents alias reload
+                  // match: 0xafcf8: pointer __restrict qualifier prevents alias reload
                   real_vector3d *__restrict axis_out, bool check_owner, bool primary)
 {
   bool result = false;
@@ -179,13 +179,13 @@ bool object_get_early_mover_local_space_velocity(long object_index, const real_p
   return result;
 }
 
-// @address 0x32fd70 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x345c38 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_object_early_movers_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-  // match: 0x32fd70: value range assumption guides branch lowering
+  // match: 0x345c38: value range assumption guides branch lowering
   __assume(alignment_bits == 0);
   int member_index = restricted_memory_register_member(&g_restricted_regions[3], name, type, size, alignment_bits,
       __tls_set_g_object_scripting_state_allocator, 0, 0);
@@ -211,7 +211,7 @@ void object_early_movers_initialize(void)
     memset(object_early_movers_globals(), 0, sizeof(s_owner_table));
 }
 
-// @address 0x32ec30 ?object_early_movers_initialize_for_new_map@@YAXXZ
+// @address 0x344af8 ?object_early_movers_initialize_for_new_map@@YAXXZ
 void object_early_movers_initialize_for_new_map(void)
 {
     s_owner_table *globals = object_early_movers_globals();
@@ -219,7 +219,7 @@ void object_early_movers_initialize_for_new_map(void)
     globals->map_initialized = true;
 }
 
-// @address 0x32ec78 ?object_early_movers_dispose_from_old_map@@YAXXZ
+// @address 0x344b40 ?object_early_movers_dispose_from_old_map@@YAXXZ
 void object_early_movers_dispose_from_old_map(void)
 {
     object_early_movers_globals()->map_initialized = false;
@@ -227,7 +227,7 @@ void object_early_movers_dispose_from_old_map(void)
 
 
 // the early mover's first-frame state: its component's velocities and the nodes of its collision bsps
-// @address 0x32ee88 object_early_mover_update_state
+// @address 0x344d50 object_early_mover_update_state
 extern "C" void object_early_mover_update_state(long object_index, long early_mover_index)
 {
     s_mover *mover = &object_early_movers_globals()->movers[early_mover_index];
@@ -277,7 +277,7 @@ static __forceinline real_vector3d *object_early_movers_3_cross_product3d(const 
     v->k = k;
     return v;
 }
-// @address 0x32efc8 object_early_mover_move
+// @address 0x344e90 object_early_mover_move
 extern "C" void object_early_mover_move(long object_index, long early_mover_index)
 {
     object_datum *object = object_get(object_index);
@@ -321,9 +321,9 @@ extern "C" void object_early_mover_move(long object_index, long early_mover_inde
         normalize3d(&m->delta.rotation.left);
     }
 }
-// @address 0x32f228 object_get_early_mover_local_space_acceleration
+// @address 0x3450f0 object_get_early_mover_local_space_acceleration
 extern "C" bool object_get_early_mover_local_space_acceleration(long object_index, const real_point3d *point, real_vector3d *acceleration,
-    // match: 0x32f228: pointer __restrict qualifier prevents alias reload
+    // match: 0x3450f0: pointer __restrict qualifier prevents alias reload
     real_vector3d *__restrict angular, bool check_owner, bool primary)
 {
   
@@ -358,7 +358,7 @@ extern "C" bool object_get_early_mover_local_space_acceleration(long object_inde
 }
 
 // whether the object owns an early mover slot (and, when asked, its definition has flag 7)
-// @address 0x32f3c0 object_early_mover_is_owner
+// @address 0x345288 object_early_mover_is_owner
 extern "C" bool object_early_mover_is_owner(long object_index, bool check_definition)
 {
     bool result = false;
@@ -379,7 +379,7 @@ extern "C" bool object_early_mover_is_owner(long object_index, bool check_defini
     return result;
 }
 
-// @address 0x32f468 ?object_in_early_mover_join@@YAXJJ@Z
+// @address 0x345330 ?object_in_early_mover_join@@YAXJJ@Z
 void object_in_early_mover_join(long source_index, long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -398,7 +398,7 @@ void object_in_early_mover_join(long source_index, long object_index)
 }
 
 
-// @address 0x32f940 ?object_in_early_mover_detach@@YAXJ@Z
+// @address 0x345808 ?object_in_early_mover_detach@@YAXJ@Z
 void object_in_early_mover_detach(long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -426,7 +426,7 @@ void object_in_early_mover_detach(long object_index)
 }
 
 // 0xda3d8: an early mover pulls its rigid bodies toward the parent's frame and tests its contacts
-// @address 0xda3d8 ?object_in_early_mover_physics_update@@YAXJ@Z
+// @address 0xea228 ?object_in_early_mover_physics_update@@YAXJ@Z
 void object_in_early_mover_physics_update(long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -517,8 +517,8 @@ bool object_early_mover_get_obb(long early_mover_array_index, s_object_early_mov
 }
 
 
-// @address 0x32fbb8 object_early_mover_get_node_and_rigid_body_index
-// match: 0x32fbb8: pointer __restrict qualifier prevents alias reload
+// @address 0x345a80 object_early_mover_get_node_and_rigid_body_index
+// match: 0x345a80: pointer __restrict qualifier prevents alias reload
 extern "C" bool object_early_mover_get_node_and_rigid_body_index(long index, long *__restrict node, long *__restrict rigid) {
     object_datum *o = object_get(index);
     s_object_definition *d = (s_object_definition *)tag_get(0, o->definition_index);
@@ -555,7 +555,7 @@ extern "C" bool object_early_mover_get_node_and_rigid_body_index(long index, lon
 
 
 
-// @address 0x32f590 ?object_in_early_mover_physics_move@@YAXJP6AXJ@Z@Z
+// @address 0x345458 ?object_in_early_mover_physics_move@@YAXJP6AXJ@Z@Z
 void object_in_early_mover_physics_move(long object_index, void (*move)(long))
 {
     object_datum *object = object_get(object_index);
@@ -629,7 +629,7 @@ void object_in_early_mover_physics_move(long object_index, void (*move)(long))
 }
 
 // 0x10ede8: an early mover's physics move waits on flag 20 of its object
-// @address 0x10ede8 ?object_early_mover_physics_move_if_flagged@@YAXJ@Z
+// @address 0x11ecb0 ?object_early_mover_physics_move_if_flagged@@YAXJ@Z
 void object_early_mover_physics_move_if_flagged(long object_index)
 {
     if (!flag32_test(&object_get(object_index)->physics_flags, 20))
@@ -638,11 +638,11 @@ void object_early_mover_physics_move_if_flagged(long object_index)
 }
 
 
-// @address 0xa0d80 ?objects_in_sphere@@YAFKKPBUs_location@@PBTreal_point3d@@MPAJF@Z
-// @address 0xe2c20 ?object_wake@@YAXJ@Z
-// @address 0xe3070 ?object_set_requires_motion@@YAXJ@Z
-// @address 0x9e400 ?point_in_rectangle3d@@YA_NPBTreal_point3d@@PBTreal_rectangle3d@@@Z
-// @address 0x9fb10 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xb0b60 ?objects_in_sphere@@YAFKKPBUs_location@@PBTreal_point3d@@MPAJF@Z
+// @address 0xf2a78 ?object_wake@@YAXJ@Z
+// @address 0xf2ec8 ?object_set_requires_motion@@YAXJ@Z
+// @address 0xae1e0 ?point_in_rectangle3d@@YA_NPBTreal_point3d@@PBTreal_rectangle3d@@@Z
+// @address 0xaf8f0 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
 
 static __forceinline bool notify_physics_flag(const object_datum *object, int bit)
 {
@@ -658,7 +658,7 @@ static __forceinline void notify_flag_or(unsigned long *flags, int bit)
     *flags |= 1 << bit;
 }
 
-// @address 0x32ec90 ?object_early_mover_notify_local_objects@@YAXJ@Z
+// @address 0x344b58 ?object_early_mover_notify_local_objects@@YAXJ@Z
 void object_early_mover_notify_local_objects(long early_mover_object_index)
 {
     object_datum *early_mover = object_header_get(early_mover_object_index)->datum;
@@ -717,9 +717,9 @@ static __forceinline void object_early_mover_biped_notify_deleted(long object_in
         motor_system_submit(object_index, &request);
     }
 }
-// match: 0x1125f8: pragma keeps the out-of-line memset library call; without it the EXTRN memset:PROC declaration disappears
+// match: 0x1224c0: pragma keeps the out-of-line memset library call; without it the EXTRN memset:PROC declaration disappears
 #pragma function(memset)
-// @address 0x1125f8 ?object_early_mover_delete@@YAXJ@Z
+// @address 0x1224c0 ?object_early_mover_delete@@YAXJ@Z
 void object_early_mover_delete(long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -764,18 +764,18 @@ void object_early_mover_delete(long object_index)
         }
     }
 }
-// @address 0x32ebb0 ?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z
-// @address 0x9d0d0 ?matrix3x3_rotation_from_quaternion@@YAPAUreal_matrix3x3@@PAU1@PBUreal_quaternion@@@Z
-// @address 0x9f8f0 ?collision_model_bsp_iterator_new@@YAXPAUcollision_model_bsp_iterator@@PBUs_model_definition@@PBUcollision_model_definition@@PBD@Z
-// @address 0x9f9d0 ?collision_model_bsp_iterator_next@@YA_NPAUcollision_model_bsp_iterator@@@Z
-// @address 0x33e620 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0xe2c20 ?object_wake@@YAXJ@Z
-// @address 0xe7880 ?next@c_havok_contact_point_iterator@@QAAXXZ
-// @address 0xe7990 ?valid@c_havok_contact_point_iterator@@QAA_NXZ
-// @address 0x19e328 ?quaternion_from_euler_angles@@YAXPAUreal_quaternion@@PBTreal_euler_angles3d@@@Z
-// @address 0x110a98 ?object_detach@@YAXJ@Z
-// @address 0x9fcb8 ?object_get_center_of_mass@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xe2b70 ?object_set_velocities@@YAXJPBTreal_vector3d@@0@Z
+// @address 0x344a78 ?__tls_set_g_object_scripting_state_allocator@@YAXPAX@Z
+// @address 0xaceb0 ?matrix3x3_rotation_from_quaternion@@YAPAUreal_matrix3x3@@PAU1@PBUreal_quaternion@@@Z
+// @address 0xaf6d0 ?collision_model_bsp_iterator_new@@YAXPAUcollision_model_bsp_iterator@@PBUs_model_definition@@PBUcollision_model_definition@@PBD@Z
+// @address 0xaf7b0 ?collision_model_bsp_iterator_next@@YA_NPAUcollision_model_bsp_iterator@@@Z
+// @address 0x3544f0 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0xf2a78 ?object_wake@@YAXJ@Z
+// @address 0xf76d8 ?next@c_havok_contact_point_iterator@@QAAXXZ
+// @address 0xf77e8 ?valid@c_havok_contact_point_iterator@@QAA_NXZ
+// @address 0x1ae298 ?quaternion_from_euler_angles@@YAXPAUreal_quaternion@@PBTreal_euler_angles3d@@@Z
+// @address 0x120960 ?object_detach@@YAXJ@Z
+// @address 0xafa98 ?object_get_center_of_mass@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xf29c8 ?object_set_velocities@@YAXJPBTreal_vector3d@@0@Z
 static __forceinline real_vector3d *object_early_movers_arm(const real_point3d *center, const real_point3d *position, real_vector3d *arm)
 {
     arm->i=position->x-center->x; arm->j=position->y-center->y; arm->k=position->z-center->z; return arm;
@@ -803,8 +803,8 @@ static __forceinline real_vector3d *object_early_movers_add_velocity(const real_
     result->k = a->k + b->k;
     return result;
 }
-// @address 0xf3788 ?object_move_in_early_mover_local_space@@YA_NJPATreal_vector3d@@0_N@Z
-// match: 0xf3788: pointer __restrict qualifier prevents alias reload
+// @address 0x103650 ?object_move_in_early_mover_local_space@@YA_NJPATreal_vector3d@@0_N@Z
+// match: 0x103650: pointer __restrict qualifier prevents alias reload
 bool object_move_in_early_mover_local_space(long index, real_vector3d *mover_velocity, real_vector3d *__restrict object_velocity, bool use_physics)
 {
     projectile_datum *object = (projectile_datum *)object_get(index);

@@ -11,17 +11,17 @@
 #include "units/motor_task.h"
 #include "units/motor_program_state.h"
 #include "game/player_training_globals.h"
-// @address 0xa0538 ?action_executing@@YA_NJW4e_action@@@Z
-// @address 0xdc088 ?action_update@@YA_NJ@Z
-// @address 0xedff8 ?action_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x3549a8 action_submit_event
-// @address 0x354a18 ?unit_align_facing@@YAXJPBTreal_vector3d@@@Z
-// @address 0x354b38 ?unit_align_facing2d@@YAXJPBTreal_vector2d@@@Z
-// @address 0xae678 ?normalize2d@@YAMPATreal_vector2d@@@Z
-// @address 0xe2c20 ?object_wake@@YAXJ@Z
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// @address 0x354be0 unit_handle_message_from_weapon
-// @address 0x50c888 action_submit_initial_animation
+// @address 0xb0318 ?action_executing@@YA_NJW4e_action@@@Z
+// @address 0xebed8 ?action_update@@YA_NJ@Z
+// @address 0xfdec0 ?action_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x36a880 action_submit_event
+// @address 0x36a8f0 ?unit_align_facing@@YAXJPBTreal_vector3d@@@Z
+// @address 0x36aa10 ?unit_align_facing2d@@YAXJPBTreal_vector2d@@@Z
+// @address 0xbe458 ?normalize2d@@YAMPATreal_vector2d@@@Z
+// @address 0xf2a78 ?object_wake@@YAXJ@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0x36aab8 unit_handle_message_from_weapon
+// @address 0x5266c8 action_submit_initial_animation
 #include <string.h>
 #include "motor/action_system.h"
 #include "objects/objects.h"
@@ -40,7 +40,7 @@
 #include "memory/datum_index.h"
 #include "units/unit_messages.h"
 
-// @address 0x73cd88 ?g_action_usage_definitions@@3PAUs_action_usage@@A
+// @address 0x75cda0 ?g_action_usage_definitions@@3PAUs_action_usage@@A
 s_action_usage g_action_usage_definitions[k_action_count] =
 {
     { "_action_death_ping", 25, 0x9 },

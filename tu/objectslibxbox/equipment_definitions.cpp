@@ -1,7 +1,7 @@
 // objectslibxbox/equipment_definitions.obj: from the records 0xe5898
 // @compiler xdk6021
 // @flags /TP /O2 /Oc
-// @address 0xe5898 ?equipment_definition_get_type@@YA?AW4e_equipment_type@@JJ@Z
+// @address 0xf56f0 ?equipment_definition_get_type@@YA?AW4e_equipment_type@@JJ@Z
 
 #include "tag_files/tag_groups.h"
 #include "items/equipment_definitions.h"

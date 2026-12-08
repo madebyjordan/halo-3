@@ -57,11 +57,11 @@
 
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x3e4320 ?handle_session_event@c_life_cycle_state_handler_matchmaking_start@@AAAXPBUs_matchmaking_start_event@@@Z
-// @address 0x3e4440 ?determine_matchmaking_find_match_role@c_life_cycle_state_handler_matchmaking_start@@AAA?AW4e_life_cycle_matchmaking_find_match_role@@_N@Z
-// @address 0x3e46b0 ?create_group_session@c_life_cycle_state_handler_matchmaking_start@@AAAXXZ
-// @address 0x27298 k_achievement_name_ids
-// @rdata 0x82027298..0x8202735c
+// @tu0-address 0x3e4320 ?handle_session_event@c_life_cycle_state_handler_matchmaking_start@@AAAXPBUs_matchmaking_start_event@@@Z
+// @address 0x3fd1a0 ?determine_matchmaking_find_match_role@c_life_cycle_state_handler_matchmaking_start@@AAA?AW4e_life_cycle_matchmaking_find_match_role@@_N@Z
+// @address 0x3fd410 ?create_group_session@c_life_cycle_state_handler_matchmaking_start@@AAAXXZ
+// @address 0x27778 k_achievement_name_ids
+// @rdata 0x82027778..0x820278b4
 extern "C" {
 const long k_achievement_name_ids[k_number_of_achievements] = {
     0x00060000, 0x00060001, 0x00060002, 0x00060003, 0x00060004, 0x00060005, 0x00060006,
@@ -228,11 +228,11 @@ void c_life_cycle_state_handler_matchmaking_start::create_group_session()
         network_join_local_squad_to_local_group();
     }
 }
-// @address 0x3e4780 ?finish_group_session_creation@c_life_cycle_state_handler_matchmaking_start@@AAAXXZ
+// @address 0x3fd4e0 ?finish_group_session_creation@c_life_cycle_state_handler_matchmaking_start@@AAAXXZ
 
-// @address 0x80608 GetTickCount
-// @address 0x3a1298 ?transport_secure_random@@YAXJPAE@Z
-// @address 0x95db8 _time64
+// @address 0x90608 GetTickCount
+// @address 0x3b7118 ?transport_secure_random@@YAXJPAE@Z
+// @address 0xa5b68 _time64
 
 void c_life_cycle_state_handler_matchmaking_start::finish_group_session_creation()
 {
@@ -243,7 +243,7 @@ void c_life_cycle_state_handler_matchmaking_start::finish_group_session_creation
     group_parameters->m_parameters.session_mode.set(_network_session_mode_matchmaking_gathering);
     group_parameters->m_parameters.matchmaking_hopper.set(squad_parameters->m_parameters.matchmaking_hopper.get());
     group_parameters->m_parameters.matchmaking_hopper_list.set(squad_parameters->m_parameters.matchmaking_hopper_list.get());
-    // match: 0x3e4780: the search-preference setter shares this campaign-difficulty COMDAT.
+    // match: 0x3fd4e0: the search-preference setter shares this campaign-difficulty COMDAT.
     ((c_generic_network_session_parameter<e_campaign_difficulty_level> *)&group_parameters->m_parameters.matchmaking_search_preference)
         ->set((const e_campaign_difficulty_level *)squad_parameters->m_parameters.matchmaking_search_preference.get());
     union
@@ -253,7 +253,7 @@ void c_life_cycle_state_handler_matchmaking_start::finish_group_session_creation
         unsigned long random_seed;
     } parameter_value;
     parameter_value.simulation_protocol = _network_game_simulation_protocol_distributed;
-    // match: 0x3e4780: the simulation-protocol setter shares this campaign-difficulty COMDAT.
+    // match: 0x3fd4e0: the simulation-protocol setter shares this campaign-difficulty COMDAT.
     ((c_generic_network_session_parameter<e_campaign_difficulty_level> *)&group_parameters->m_parameters.simulation_protocol)
         ->set((const e_campaign_difficulty_level *)&parameter_value.simulation_protocol);
     long max_player_count = g_multiplayer_game_hopper_globals.m_current_configuration->get_maximum_player_count();
@@ -264,7 +264,7 @@ void c_life_cycle_state_handler_matchmaking_start::finish_group_session_creation
     int tick_count = GetTickCount();
     unsigned int time_now = _time64(0);
     parameter_value.random_seed = (rand() ^ time_now) ^ tick_count;
-    // match: 0x3e4780: the unsigned-long random-seed setter shares this campaign-difficulty COMDAT.
+    // match: 0x3fd4e0: the unsigned-long random-seed setter shares this campaign-difficulty COMDAT.
     ((c_generic_network_session_parameter<e_campaign_difficulty_level> *)&group_parameters->m_parameters.random_seed)
         ->set((const e_campaign_difficulty_level *)&parameter_value.random_seed);
     bool search_active = false;
@@ -275,13 +275,13 @@ void c_life_cycle_state_handler_matchmaking_start::finish_group_session_creation
     group_parameters->m_parameters.matchmaking_arbitration_nonce.set(&parameter_value.nonce);
 }
 
-// @address 0x3e4a70 ?handle_missing_required_session_parameter@c_life_cycle_state_handler_matchmaking_start@@UAAXW4e_network_session_type@@@Z
+// @address 0x3fd0d0 ?handle_missing_required_session_parameter@c_life_cycle_state_handler_matchmaking_start@@UAAXW4e_network_session_type@@@Z
 void c_life_cycle_state_handler_matchmaking_start::handle_missing_required_session_parameter(e_network_session_type session_type)
 {
     this->squad_session_host_abort_matchmaking();
 }
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
 static __forceinline long matchmaking_start_next_controller(long index)
 {
@@ -329,7 +329,7 @@ static __forceinline void matchmaking_start_clear_experience_growth_ban(long ind
         user_interface_controller_update_network_properties((e_controller_index)index);
     }
 }
-// @address 0x3e3d78 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_start@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3fcad0 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_start@@UAA?AW4e_life_cycle_state_transition_type@@XZ
 e_life_cycle_state_transition_type c_life_cycle_state_handler_matchmaking_start::update_for_state_transition()
 {
     c_life_cycle_state_manager *manager = m_manager;
@@ -379,7 +379,7 @@ e_life_cycle_state_transition_type c_life_cycle_state_handler_matchmaking_start:
     }
     return result;
 }
-// @address 0x3e3f58 ?enter@c_life_cycle_state_handler_matchmaking_start@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3fccb0 ?enter@c_life_cycle_state_handler_matchmaking_start@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_matchmaking_start::enter(c_life_cycle_state_handler *from, long size, void *data)
 {
     c_life_cycle_state_manager *manager = m_manager;
@@ -400,7 +400,7 @@ void c_life_cycle_state_handler_matchmaking_start::enter(c_life_cycle_state_hand
         }
         if (!parameters->m_parameters.matchmaking_search_preference.get_allowed()) {
             e_matchmaking_search_preference preference = _matchmaking_search_preference_none;
-            // match: 0x3e3f58: the search-preference setter shares this campaign-difficulty COMDAT.
+            // match: 0x3fccb0: the search-preference setter shares this campaign-difficulty COMDAT.
             ((c_generic_network_session_parameter<e_campaign_difficulty_level> *)&parameters->m_parameters.matchmaking_search_preference)
                 ->set((const e_campaign_difficulty_level *)&preference);
         }
@@ -471,7 +471,7 @@ static __forceinline bool matchmaking_start_composition_valid(const c_network_se
         valid = true;
     return valid;
 }
-// @address 0x3e4530 ?update_group_creation@c_life_cycle_state_handler_matchmaking_start@@AAAXXZ
+// @address 0x3fd290 ?update_group_creation@c_life_cycle_state_handler_matchmaking_start@@AAAXXZ
 void c_life_cycle_state_handler_matchmaking_start::update_group_creation()
 {
     c_life_cycle_state_manager *manager = m_manager;
@@ -532,7 +532,7 @@ __forceinline void c_life_cycle_state_handler_matchmaking_start::update_squad_re
         matchmaking_start_set_flag(&m_flags, 1, true);
 }
 
-// @address 0x3e3a98 ?update@c_life_cycle_state_handler_matchmaking_start@@UAAXXZ
+// @address 0x3fc7f0 ?update@c_life_cycle_state_handler_matchmaking_start@@UAAXXZ
 void c_life_cycle_state_handler_matchmaking_start::update()
 {
     c_life_cycle_state_manager *manager = m_manager;
@@ -610,7 +610,7 @@ void c_life_cycle_state_handler_matchmaking_start::update()
                             m_search_count = determine_matchmaking_find_match_role(true);
                             break;
                         default:
-                            // match: 0x3e3a98: unreachable hint omits dead branch check
+                            // match: 0x3fc7f0: unreachable hint omits dead branch check
                             __assume(0);
                         }
                     }
@@ -627,7 +627,7 @@ void c_life_cycle_state_handler_matchmaking_start::update()
                     update_group_creation();
                     break;
                 default:
-                    // match: 0x3e3a98: unreachable hint omits dead branch check
+                    // match: 0x3fc7f0: unreachable hint omits dead branch check
                     __assume(0);
                 }
             }

@@ -1,8 +1,8 @@
 // networkinglibxbox/network_session_parameters_film.obj: from the records 0x4446e0 0x4448a8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x2209d0 ?read_string_wchar@c_bitstream@@QAAXPBDPAGJ@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x231518 ?read_string_wchar@c_bitstream@@QAAXPBDPAGJ@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
 #include "memory/bitstream.h"
 #include "networking/session/network_session_parameters_film.h"
 
@@ -20,7 +20,7 @@ struct s_session_parameters_film_record
 
 #include "memory/bitstream_wide_strings.h"
 
-// @address 0x4448a8 saved_film_decode
+// @address 0x45b688 saved_film_decode
 extern "C" bool saved_film_decode(c_bitstream *packet, s_session_parameters_film_record *record)
 {
     record->kind = packet->read_integer("kind", 4);
@@ -36,7 +36,7 @@ extern "C" bool saved_film_decode(c_bitstream *packet, s_session_parameters_film
     return success;
 }
 
-// @address 0x4446e0 saved_film_encode
+// @address 0x45b4c0 saved_film_encode
 extern "C" void saved_film_encode(c_bitstream *packet, const s_session_parameters_film_record *record)
 {
     packet->write_integer("kind", record->kind, 4);

@@ -1,8 +1,8 @@
 // blamlibxbox/game_engine_area_set.obj: from the records 0x2fe928 0x2fe9b8 0x2fea30
 // @flags /TP /O2 /Oc
 #include "cseries/cseries_wrapped.h"
-// @address 0x2fe928 ?set_selected@c_area@@QAAX_N@Z
-// @address 0x2fe9b8 ?is_selected@c_area@@QBA_NXZ
+// @address 0x3147c0 ?set_selected@c_area@@QAAX_N@Z
+// @address 0x314850 ?is_selected@c_area@@QBA_NXZ
 #include <stdlib.h>
 
 #include "objects/objects.h"
@@ -45,7 +45,7 @@ static __forceinline signed char game_engine_area_set_key_byte(const object_datu
     return multiplayer->spawn_sequence;
 }
 
-// @address 0x2fea30 ?c_area_set_compare_by_order_index@@YAHPBX0@Z
+// @address 0x3148c8 ?c_area_set_compare_by_order_index@@YAHPBX0@Z
 int c_area_set_compare_by_order_index(void const * _sym_p0, void const * _sym_p1)
 {
     object_datum *a = (object_datum *)object_get_and_verify_type(*((const long *)_sym_p0), NONE);

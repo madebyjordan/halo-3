@@ -37,29 +37,29 @@
 #include "networking/logic/network_life_cycle_session_helpers.h"
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x57e6e8 ??_Gc_http_buffer_downloader@@UAAPAXI@Z
-// @address 0x3c3070 ??0c_http_buffer_downloader@@QAA@PADJ@Z
-// @address 0x3c4b20 build_relative_player_scores_from_game_results
-// @address 0x3c4c78 network_leaderboard_write_stats
-// @address 0x3c4d80 network_leaderboard_write_initial_stats
-// @address 0x3c4f00 network_leaderboard_get_write_status
-// @address 0x3c5360 ?network_leaderboard_build_leaderboard_game_results_from_game_results@@YAXPBVc_game_results@@PAUs_network_leaderboard_game_results@@@Z
-// @address 0x3c54e8 ?network_leaderboard_build_leaderboard_player_game_results_from_game_results@@YAXJPBUs_network_leaderboard_game_results@@PBVc_game_results@@JPAUs_network_leaderboard_player_game_results@@@Z
-// @address 0x3c5a68 ?network_leaderboard_remove_users@@YAXXZ
-// @address 0x3c5e48 ?network_leaderboard_build_query_from_statistic_list@@YAXPAUs_online_stat_query@@W4e_online_leaderboard_id@@JPBW4e_leaderboard_statistic@@@Z
-// @address 0x3c6020 ?network_leaderboard_update_queries_refresh@@YAXXZ
-// @address 0x3c6108 ?network_leaderboard_update_queries_initiate@@YAXXZ
-// @address 0x3c6208 ?network_leaderboard_update_queries@@YAXXZ
-// @address 0x3c6aa8 ?network_leaderboard_get_results@@YAXJ@Z
-// @address 0x4084b8 ?online_stats_query_get_status@@YA?AW4e_online_stats_query_status@@J@Z
-// @address 0x408530 ?online_stats_query_get_results@@YA_NJPAUs_online_stat_query_result@@@Z
-// @address 0x3c6d68 ?network_leaderboard_update_writes_in_progress@@YAXXZ
-// @address 0x3c6f10 network_leaderboard_get_property_id_by_statistic
-// @address 0x3c6ff8 ?network_leaderboard_user_query_failed@@YAXJ@Z
-// @address 0x3c6600 ?network_leaderboard_build_user_stats@@YAXJPAUs_queried_player_statistics@@@Z
-// @address 0x3c6a10 ?network_leaderboard_notify_user_stats_updated@@YAXJ@Z
-// @address 0x3c70c0 network_leaderboard_reset_user_stats
-// @address 0x8af98 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
+// @address 0x4de4e0 ??_Gc_http_buffer_downloader@@UAAPAXI@Z
+// @address 0x3d95a8 ??0c_http_buffer_downloader@@QAA@PADJ@Z
+// @address 0x3db0b8 build_relative_player_scores_from_game_results
+// @address 0x3db210 network_leaderboard_write_stats
+// @address 0x3db318 network_leaderboard_write_initial_stats
+// @address 0x3db498 network_leaderboard_get_write_status
+// @address 0x3db900 ?network_leaderboard_build_leaderboard_game_results_from_game_results@@YAXPBVc_game_results@@PAUs_network_leaderboard_game_results@@@Z
+// @address 0x3dba88 ?network_leaderboard_build_leaderboard_player_game_results_from_game_results@@YAXJPBUs_network_leaderboard_game_results@@PBVc_game_results@@JPAUs_network_leaderboard_player_game_results@@@Z
+// @address 0x3dc008 ?network_leaderboard_remove_users@@YAXXZ
+// @address 0x3dc3e8 ?network_leaderboard_build_query_from_statistic_list@@YAXPAUs_online_stat_query@@W4e_online_leaderboard_id@@JPBW4e_leaderboard_statistic@@@Z
+// @address 0x3dc5c0 ?network_leaderboard_update_queries_refresh@@YAXXZ
+// @address 0x3dc6a8 ?network_leaderboard_update_queries_initiate@@YAXXZ
+// @address 0x3dc7a8 ?network_leaderboard_update_queries@@YAXXZ
+// @address 0x3dd0b0 ?network_leaderboard_get_results@@YAXJ@Z
+// @address 0x41efa8 ?online_stats_query_get_status@@YA?AW4e_online_stats_query_status@@J@Z
+// @address 0x41f020 ?online_stats_query_get_results@@YA_NJPAUs_online_stat_query_result@@@Z
+// @address 0x3dd370 ?network_leaderboard_update_writes_in_progress@@YAXXZ
+// @address 0x3dd518 network_leaderboard_get_property_id_by_statistic
+// @address 0x3dd618 ?network_leaderboard_user_query_failed@@YAXJ@Z
+// @address 0x3dcbc0 ?network_leaderboard_build_user_stats@@YAXJPAUs_queried_player_statistics@@@Z
+// @address 0x3dd018 ?network_leaderboard_notify_user_stats_updated@@YAXJ@Z
+// @address 0x3dd6e0 network_leaderboard_reset_user_stats
+// @address 0x9af20 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
 
 enum e_controller_index;
 struct s_player_configuration;
@@ -119,7 +119,7 @@ enum e_leaderboard_statistic {
 };
 struct s_online_stat_column { long statistic; long column; };
 struct s_online_stat_table { long leaderboard_id; const s_online_stat_column *columns; long column_count; };
-// @rdata 0x82026750..0x820270b0
+// @tu0-rdata 0x82026750..0x820270b0
 static const s_online_stat_column k_global_statistic_columns[11] =
 {
     { _leaderboard_statistic_experience_base, 4 },
@@ -498,9 +498,9 @@ __forceinline void build_player_results(const game_player_options *options,s_net
  player->score = 0;
 }
 struct s_network_leaderboard_globals;
-// @address 0x1090d40 ?network_leaderboard_globals@@3Us_network_leaderboard_globals@@A
+// @address 0x10ed618 ?network_leaderboard_globals@@3Us_network_leaderboard_globals@@A
 s_network_leaderboard_globals network_leaderboard_globals;
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 struct s_network_configuration;
 
 // 0x3c3070
@@ -527,7 +527,7 @@ c_http_buffer_downloader::c_http_buffer_downloader(char *buffer, long buffer_siz
     else if (state == 2 && result == 0) result = 2; }
 
 extern "C" void build_relative_player_scores_from_game_results(
-    // match: 0x3c4b20: without __restrict on scores, c2 reloads leaderboard->team_count (lwz 1Ch) after the scores stores
+    // match: 0x3db0b8: without __restrict on scores, c2 reloads leaderboard->team_count (lwz 1Ch) after the scores stores
     const c_game_results *results, const s_network_leaderboard_game_results *leaderboard, long *__restrict scores, long)
 {
  memset(scores,-1,16*sizeof(long));
@@ -609,7 +609,7 @@ int network_leaderboard_get_write_status(void)
   return result;
 }
 
-// match: 0x3c5360: without __restrict on game, c2 reloads out->flag (lbz 18h(r4)) after the game reads instead of reusing clrlwi
+// match: 0x3db900: without __restrict on game, c2 reloads out->flag (lbz 18h(r4)) after the game reads instead of reusing clrlwi
 void network_leaderboard_build_leaderboard_game_results_from_game_results(const c_game_results *__restrict game,s_network_leaderboard_game_results *out) {
  memset(&out->playlist,0,sizeof(*out));
  out->playlist=game->hopper_identifier;
@@ -979,7 +979,7 @@ extern "C" int network_leaderboard_get_property_id_by_statistic(int requested_st
     case _leaderboard_statistic_custom_games_won: return 25;
     case _leaderboard_statistic_first_game_played_date: return 26;
     case _leaderboard_statistic_last_game_played_date: return 27;
-    // match: 0x3c6f10: without __assume(0), c2 emits the switch range check (cmplwi 16; bgtlr)
+    // match: 0x3dd518: without __assume(0), c2 emits the switch range check (cmplwi 16; bgtlr)
     default: __assume(0);
     }
 }
@@ -999,7 +999,7 @@ void network_leaderboard_user_query_failed(long user_index)
  user->state=6;
  user->failure_count++;
 }
-// @address 0x3c6a10 ?network_leaderboard_notify_user_stats_updated@@YAXJ@Z
+// @address 0x3dd018 ?network_leaderboard_notify_user_stats_updated@@YAXJ@Z
 void network_leaderboard_notify_user_stats_updated(long user_index)
 {
  s_player_configuration configuration;
@@ -1042,13 +1042,13 @@ extern "C" void network_leaderboard_reset_user_stats(long user_index, unsigned l
  }
 }
 
-// @address 0xf283c8 g_network_session_interface_local_users
-// @address 0x11401e8 g_controller_globals
+// @address 0xf84c08 g_network_session_interface_local_users
+// @address 0x119cb88 g_controller_globals
 static __forceinline unsigned char network_leaderboard_property_type(long id)
 {
  return (unsigned char)k_online_property_data_type_map[id];
 }
-// @address 0x3c4fd8 ?network_leaderboard_build_property_from_statistic_and_results@@YAXW4e_leaderboard_statistic@@PBUs_network_leaderboard_game_results@@PBUs_network_leaderboard_player_game_results@@PAU_XUSER_PROPERTY@@@Z
+// @address 0x3db570 ?network_leaderboard_build_property_from_statistic_and_results@@YAXW4e_leaderboard_statistic@@PBUs_network_leaderboard_game_results@@PBUs_network_leaderboard_player_game_results@@PAU_XUSER_PROPERTY@@@Z
 void network_leaderboard_build_property_from_statistic_and_results(e_leaderboard_statistic statistic,
     const s_network_leaderboard_game_results *game, const s_network_leaderboard_player_game_results *player, XUSER_PROPERTY *property)
 {
@@ -1088,12 +1088,12 @@ void network_leaderboard_build_property_from_statistic_and_results(e_leaderboard
       && player->played) property->value.nData=1; break;
  case _leaderboard_statistic_custom_games_won: if (!game->initial
       && player->finished) property->value.nData=1; break;
- // match: 0x3c4fd8: unreachable hint omits dead branch check
+ // match: 0x3db570: unreachable hint omits dead branch check
  default: __assume(0);
  }
 }
 
-// @address 0x3c5ef0 ?network_leaderboard_submit_query_for_user@@YAXJ@Z
+// @address 0x3dc490 ?network_leaderboard_submit_query_for_user@@YAXJ@Z
 void network_leaderboard_submit_query_for_user(long user_index)
 {
  s_online_stat_query queries[4];
@@ -1166,7 +1166,7 @@ static __forceinline void network_leaderboard_build_stat_write(s_online_stat_wri
  network_leaderboard_stat_write_add_extra_property(write);
 }
 
-// @address 0x3c5600 ?network_leaderboard_write_stats_internal@@YAXJPBUs_network_leaderboard_game_results@@PBUs_network_leaderboard_player_game_results@@_N@Z
+// @address 0x3dbba0 ?network_leaderboard_write_stats_internal@@YAXJPBUs_network_leaderboard_game_results@@PBUs_network_leaderboard_player_game_results@@_N@Z
 void network_leaderboard_write_stats_internal(long session_index, const s_network_leaderboard_game_results *game,
     const s_network_leaderboard_player_game_results *players, bool final)
 {
@@ -1253,7 +1253,7 @@ static __forceinline bool network_leaderboard_join_to_squad_in_progress()
       && session->session_type() == 1;
 }
 
-// match: 0x3c5c58: early inlining retains both get_allowed calls.
+// match: 0x3dc1f8: early inlining retains both get_allowed calls.
 static __forceinline const s_network_session_matchmaking_hopper *network_leaderboard_get_hopper(
     const c_network_session_parameter_matchmaking_hopper *parameter)
 {
@@ -1278,7 +1278,7 @@ static __forceinline e_online_leaderboard_id online_constant_get_hopper_skill_le
     hopper_skill_leaderboard_id = (e_online_leaderboard_id)(xlast_index * 3 + 5);
   return hopper_skill_leaderboard_id;
 }
-// @address 0x3c5c58 ?network_leaderboard_update_leaderboards@@YAXXZ
+// @address 0x3dc1f8 ?network_leaderboard_update_leaderboards@@YAXXZ
 void network_leaderboard_update_leaderboards(void)
 {
  if (network_leaderboard_join_to_squad_in_progress())

@@ -1,10 +1,10 @@
 // networkinglibxbox/network_bandwidth.obj: from the records 0x903a8 0x3dcb18 0x3dcba8 0x3dcc78 0x3dcdc0 0x3dcfd0
 // @flags /TP /O2 /Oc
 #include "cseries/cseries.h"
-// @address 0x903a8 ?network_bandwidth_update@@YAXXZ
-// @address 0x3dcb18 ?network_bandwidth_get_estimated_maximum_machine_capacity_of_bandwidth@@YAJJ@Z
-// @address 0x3dcc78 ?network_bandwidth_compute_average@@YAJJPBJ@Z
-// @address 0x3dcfd0 ?network_bandwidth_update_estimate@@YAXXZ
+// @address 0xa0278 ?network_bandwidth_update@@YAXXZ
+// @address 0x3f5880 ?network_bandwidth_get_estimated_maximum_machine_capacity_of_bandwidth@@YAJJ@Z
+// @address 0x3f59e0 ?network_bandwidth_compute_average@@YAJJPBJ@Z
+// @address 0x3f5d38 ?network_bandwidth_update_estimate@@YAXXZ
 #include <string.h>
 #include "memory/tls_globals.h"
 #include "cseries/cseries_types.h"
@@ -31,7 +31,7 @@ void network_bandwidth_dispose()
 }
 
 // 0x903a8 helpers and callees
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
 void network_bandwidth_update(void)
 {
@@ -165,7 +165,7 @@ static __forceinline bool network_bandwidth_sample_get(c_network_observer *obser
   return result;
 }
 
-// @address 0x3dcdc0 ?network_bandwidth_tracking_end@@YAXXZ
+// @address 0x3f5b28 ?network_bandwidth_tracking_end@@YAXXZ
 void network_bandwidth_tracking_end(void)
 {
   long first;

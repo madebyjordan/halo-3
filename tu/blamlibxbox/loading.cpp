@@ -31,22 +31,22 @@
 #include "main/game_preferences_game_setup.h"
 #include "interface/gui_screen_pregame_lobby_mapeditor_types.h"
 #include "game/game_state_accessors.h"
-// @address 0x8a1ead g_utility_drive_mounted
-// @address 0x74b898 g_geometry_globals
-// @address 0x96e058 ?g_level_globals@@3Us_levels_globals@@A
-// @address 0x1f0998 loading_update_progress
-// @address 0x81ac8 cache_files_windows_idle
+// @address 0x8c3f05 g_utility_drive_mounted
+// @address 0x76b8d0 g_geometry_globals
+// @address 0x9900b8 ?g_level_globals@@3Us_levels_globals@@A
+// @address 0x200e68 loading_update_progress
+// @address 0x91ac8 cache_files_windows_idle
 
 struct s_cache_files_windows_load_status;
 extern "C" {
-// @address 0x7db5ec g_loading_progress
+// @address 0x7fc66c g_loading_progress
 loading_progress_globals g_loading_progress = {};
 }
 
-// @address 0x8973c0 g_loading_map_path_cache
+// @address 0x8b8f38 g_loading_map_path_cache
 extern "C" { loading_map_path_cache g_loading_map_path_cache; }
 
-// @address 0x843f0 loading_get_campaign_map
+// @address 0x943f0 loading_get_campaign_map
 extern "C" void loading_get_campaign_map(int *campaign_id, int *map_id)
 {
     const s_gui_game_setup_storage::s_campaign_settings *setup =
@@ -61,7 +61,7 @@ extern "C" void loading_get_campaign_map(int *campaign_id, int *map_id)
         *map_id = 0xbbd;
     }
 }
-// @address 0x1efd58 get_next_scenario_path
+// @address 0x200220 get_next_scenario_path
 char *get_next_scenario_path(char *path,long path_size)
 {
     const game_options *options = &tls_game_globals()->options;
@@ -97,7 +97,7 @@ static __forceinline void next_scenario_path_set(s_next_scenario_path *path, con
     path->type = type;
     path->path[255] = 0;
 }
-// @address 0x1efe08 loading_get_next_scenario_path
+// @address 0x2002d0 loading_get_next_scenario_path
 extern "C" bool loading_get_next_scenario_path(s_next_scenario_path *result)
 {
     scenario *current = global_scenario;
@@ -178,7 +178,7 @@ extern "C" bool loading_get_next_scenario_path(s_next_scenario_path *result)
         *result = path;
     return true;
 }
-// @rdata 0x8202490c k_loading_progress_epsilon
+// @rdata 0x8202496c k_loading_progress_epsilon
 static const float k_loading_progress_epsilon = 0.0001f;
 
 void loading_update_progress(unsigned int units)
@@ -203,7 +203,7 @@ void loading_update_progress(unsigned int units)
     }
     g_loading_progress.progress = 0.0f;
 }
-// @address 0x1f0188 loading_load_map_with_progress
+// @address 0x200650 loading_load_map_with_progress
 extern "C" long loading_load_map_with_progress(short progress,const char *path,long type)
 {
     long result = 1;
@@ -279,7 +279,7 @@ static __forceinline unsigned char loading_resources_loaded(c_cache_file_tag_res
     }
     return result;
 }
-// @address 0x1f0370 loading_get_map_load_state
+// @address 0x200838 loading_get_map_load_state
 extern "C" long loading_get_map_load_state(short map_index, const char *path)
 {
     long result;
@@ -298,7 +298,7 @@ extern "C" long loading_get_map_load_state(short map_index, const char *path)
         result = 4;
         break;
     default:
-        // match: 0x1f0370: unreachable hint omits dead branch check
+        // match: 0x200838: unreachable hint omits dead branch check
         __assume(0);
     }
     if (game_in_progress() && result == 3) {

@@ -4,7 +4,7 @@
 #include "math/real_math_constant_pool.h"
 #include "math/real_math_constants.h"
 #include "motor/mover_action_state.h"
-// @address 0x7bb328 g_simulation_object_refresh_event_definition
+// @address 0x7dbd8c g_simulation_object_refresh_event_definition
 #include "simulation/player_action.h"
 #include "math/real_math_functions.h"
 #include "simulation/simulation_game_position_update_types.h"
@@ -27,18 +27,18 @@
 struct s_player_prediction;
 struct s_aim_assist_targeting_result;
 struct s_player_predicted_aim_assist;
-// @address 0x3d47a8 ?simulation_game_build_predicted_weapon@@YAXJPBUs_aim_assist_targeting_result@@PAUs_player_motion@@@Z
-// @address 0x3d3b60 simulation_game_build_motion_data_from_control
-// @address 0x3d40f8 ?simulation_game_build_player_prediction@@YA_NJPAUs_player_prediction@@@Z
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x1342c8 ?object_velocity_exceeds_threshold@@YA_NJ@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xa1970 ?player_action_clear@@YAXPAUplayer_action@@@Z
-// @address 0x40aac0 ?simulation_object_get_authoritative_entity_internal@@YAJJ_N@Z
-// @address 0x40abb8 ?simulation_object_get_predictive_entity_internal@@YAJJ_N@Z
-// @address 0x40a9f0 ?simulation_object_get_replicated_object_from_entity@@YAJJ@Z
-// @address 0x995c8 ?vector3d_from_euler_angles2d@@YAPATreal_vector3d@@PAT1@PBTreal_euler_angles2d@@@Z
-// @address 0xa8730 ?unit_control_clear@@YAXPAUunit_control_data@@@Z
+// @address 0x3ed468 ?simulation_game_build_predicted_weapon@@YAXJPBUs_aim_assist_targeting_result@@PAUs_player_motion@@@Z
+// @address 0x3ec820 simulation_game_build_motion_data_from_control
+// @address 0x3ecdb8 ?simulation_game_build_player_prediction@@YA_NJPAUs_player_prediction@@@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x144238 ?object_velocity_exceeds_threshold@@YA_NJ@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xb1750 ?player_action_clear@@YAXPAUplayer_action@@@Z
+// @address 0x4215b0 ?simulation_object_get_authoritative_entity_internal@@YAJJ_N@Z
+// @address 0x4216a8 ?simulation_object_get_predictive_entity_internal@@YAJJ_N@Z
+// @address 0x4214e0 ?simulation_object_get_replicated_object_from_entity@@YAJJ@Z
+// @address 0xa93a0 ?vector3d_from_euler_angles2d@@YAPATreal_vector3d@@PAT1@PBTreal_euler_angles2d@@@Z
+// @address 0xb8510 ?unit_control_clear@@YAXPAUunit_control_data@@@Z
 union real_vector3d;
 
 #include "networking/replication/replication_motion.h"
@@ -47,14 +47,14 @@ union real_vector3d;
 #include "ai/weapon_datum_types.h"
 #include "memory/data_types.h"
 #include "game/game_time_types.h"
-// match: 0x38e088: canonical C TLS linkage changes biped_leap post-call reloads.
+// match: 0x3a3fa8: canonical C TLS linkage changes biped_leap post-call reloads.
 // Retain this shared legacy slot declaration until its other users migrate together.
 #include "simulation/game_interface/simulation_game_interface_globals.h"
 #include "game/game_time_access.h"
 
 // dev: simulation_game_build_predicted_aim_assist(const s_aim_assist_targeting_result *, s_player_predicted_aim_assist *)
 #include "simulation/simulation_globals.h"
-// @address 0x808560 g_simulation_globals
+// @address 0x8295e0 g_simulation_globals
 #include "simulation/simulation_world_types.h"
 
 
@@ -108,8 +108,8 @@ long simulation_calculate_transmission_period(float relevance, float maximum_rel
 }
 
 
-// @address 0x3d3cf8 simulation_game_reconstruct_simulated_action
-// match: 0x3d3cf8: pointer __restrict qualifier prevents alias reload
+// @address 0x3ec9b8 simulation_game_reconstruct_simulated_action
+// match: 0x3ec9b8: pointer __restrict qualifier prevents alias reload
 extern "C" void simulation_game_reconstruct_simulated_action(const s_player_motion *motion,player_action *__restrict action){
  player_action_clear(action);
  action->unit_valid=motion->type;
@@ -136,8 +136,8 @@ extern "C" void simulation_game_reconstruct_simulated_action(const s_player_moti
 union real_euler_angles2d;
 
 
-// @address 0x3d3ef8 simulation_game_reconstruct_simulated_control
-// match: 0x3d3ef8: pointer __restrict qualifier prevents alias reload
+// @address 0x3ecbb8 simulation_game_reconstruct_simulated_control
+// match: 0x3ecbb8: pointer __restrict qualifier prevents alias reload
 extern "C" void simulation_game_reconstruct_simulated_control(const s_player_motion *motion, unit_control_data *__restrict control)
 {
     unit_control_clear(control);
@@ -149,7 +149,7 @@ extern "C" void simulation_game_reconstruct_simulated_control(const s_player_mot
         control->throttle.xy = motion->throttle;
         if (TEST_BIT(motion->flags, 4))
 #if defined(_XBOX) && !defined(__clang__)
-            // match: 0x3d3ef8: 1.0f loads off the 0x8202251c base (lis/addi, lfs -0x320); a spelled literal drops the addi
+            // match: 0x3ecbb8: 1.0f loads off the 0x8202251c base (lis/addi, lfs -0x320); a spelled literal drops the addi
             control->throttle.k = real_constant_pool_zero_array()[-200];
 #else
             control->throttle.k = 1.0f;
@@ -174,7 +174,7 @@ extern "C" void simulation_game_reconstruct_simulated_control(const s_player_mot
 
 
 
-// @address 0x3d4490 ?simulation_game_build_predicted_aim_assist@@YAXPBUs_aim_assist_targeting_result@@PAUs_player_predicted_aim_assist@@@Z
+// @address 0x3ed150 ?simulation_game_build_predicted_aim_assist@@YAXPBUs_aim_assist_targeting_result@@PAUs_player_predicted_aim_assist@@@Z
 void simulation_game_build_predicted_aim_assist(struct s_aim_assist_targeting_result const * aim_assist, struct s_player_predicted_aim_assist * prediction)
 {
     long object_index;
@@ -205,7 +205,7 @@ void simulation_game_build_predicted_aim_assist(struct s_aim_assist_targeting_re
         prediction->lead_vector = aim_assist->lead_vector;
 }
 
-// @address 0x3d45a0 ?simulation_game_reconstruct_predicted_aim_assist@@YAXPBUs_player_predicted_aim_assist@@PAUs_aim_assist_targeting_result@@@Z
+// @address 0x3ed260 ?simulation_game_reconstruct_predicted_aim_assist@@YAXPBUs_player_predicted_aim_assist@@PAUs_aim_assist_targeting_result@@@Z
 void simulation_game_reconstruct_predicted_aim_assist(struct s_player_predicted_aim_assist const * prediction,
     struct s_aim_assist_targeting_result * aim_assist)
 {
@@ -325,7 +325,7 @@ void simulation_game_build_predicted_weapon(long unit_index, const s_aim_assist_
 }
 
 
-// @address 0x3d4678 get_ultimate_parent_weapon_control_weapon_indicies
+// @address 0x3ed338 get_ultimate_parent_weapon_control_weapon_indicies
 extern "C" void get_ultimate_parent_weapon_control_weapon_indicies(unsigned int controlled_unit_index,int *control_weapon_indices)
 
 {
@@ -384,42 +384,42 @@ extern "C" void get_ultimate_parent_weapon_control_weapon_indicies(unsigned int 
   return;
 }
 
-// @address 0x7bb470 g_simulation_sandbox_engine_globals_definition
+// @address 0x7dbed4 g_simulation_sandbox_engine_globals_definition
 
-// @address 0x7bb448 g_simulation_player_respawn_request_event_definition
-// @address 0x7bb44c g_simulation_player_editor_request_event_definition
-// @address 0x7bb488 g_simulation_unit_enter_vehicle_event_definition
-// @address 0x7bb498 g_simulation_unit_grenade_release_event_definition
-// @address 0x7bb49c g_simulation_unit_melee_initiate_event_definition
-// @address 0x7bb4a0 g_simulation_unit_melee_damage_event_definition
-// @address 0x7bb4a8 g_simulation_vehicle_flip_event_definition
-// @address 0x7bb4ac g_simulation_vehicle_trick_event_definition
-// @address 0x7bb4b0 g_simulation_unit_pickup_event_definition
-// @address 0x7bb4b4 g_simulation_unit_equipment_use_event_definition
-// @address 0x7bb4e0 g_simulation_projectile_effect_event_definition
-// @address 0x7bb508 g_simulation_weapon_reload_event_definition
-// @address 0x7bb514 g_simulation_weapon_drop_event_definition
-// @address 0x7bb518 g_simulation_weapon_effect_event_definition
-// @address 0x7bb51c g_simulation_weapon_empty_click_event_definition
-// @address 0x7bb524 g_simulation_device_touch_event_definition
-// @address 0x7bb528 g_simulation_game_engine_event_definition
-// @address 0x7bb454 g_simulation_damage_aftermath_event_definition
-// @address 0x7bb458 g_simulation_damage_section_response_event_definition
-// @address 0x7bb45c g_simulation_breakable_surface_damage_event_definition
-// @address 0x7bb48c g_simulation_unit_exit_vehicle_event_definition
-// @address 0x7bb490 g_simulation_unit_board_vehicle_event_definition
-// @address 0x7bb494 g_simulation_unit_grenade_initiate_event_definition
-// @address 0x7bb4dc g_simulation_projectile_attached_event_definition
-// @address 0x7bb4e4 g_simulation_projectile_impact_effect_event_definition
-// @address 0x7bb504 g_simulation_weapon_fire_event_definition
-// @address 0x7bb50c g_simulation_weapon_pickup_event_definition
-// @address 0x7bb510 g_simulation_weapon_put_away_event_definition
-// @address 0x7bb4e8 g_simulation_projectile_object_impact_effect_event_definition
+// @address 0x7dbeac g_simulation_player_respawn_request_event_definition
+// @address 0x7dbeb0 g_simulation_player_editor_request_event_definition
+// @address 0x7dbeec g_simulation_unit_enter_vehicle_event_definition
+// @address 0x7dbefc g_simulation_unit_grenade_release_event_definition
+// @address 0x7dbf00 g_simulation_unit_melee_initiate_event_definition
+// @address 0x7dbf04 g_simulation_unit_melee_damage_event_definition
+// @address 0x7dbf0c g_simulation_vehicle_flip_event_definition
+// @address 0x7dbf10 g_simulation_vehicle_trick_event_definition
+// @address 0x7dbf14 g_simulation_unit_pickup_event_definition
+// @address 0x7dbf18 g_simulation_unit_equipment_use_event_definition
+// @address 0x7dbf44 g_simulation_projectile_effect_event_definition
+// @address 0x7dbf6c g_simulation_weapon_reload_event_definition
+// @address 0x7dbf78 g_simulation_weapon_drop_event_definition
+// @address 0x7dbf7c g_simulation_weapon_effect_event_definition
+// @address 0x7dbf80 g_simulation_weapon_empty_click_event_definition
+// @address 0x7dbf88 g_simulation_device_touch_event_definition
+// @address 0x7dbf8c g_simulation_game_engine_event_definition
+// @address 0x7dbeb8 g_simulation_damage_aftermath_event_definition
+// @address 0x7dbebc g_simulation_damage_section_response_event_definition
+// @address 0x7dbec0 g_simulation_breakable_surface_damage_event_definition
+// @address 0x7dbef0 g_simulation_unit_exit_vehicle_event_definition
+// @address 0x7dbef4 g_simulation_unit_board_vehicle_event_definition
+// @address 0x7dbef8 g_simulation_unit_grenade_initiate_event_definition
+// @address 0x7dbf40 g_simulation_projectile_attached_event_definition
+// @address 0x7dbf48 g_simulation_projectile_impact_effect_event_definition
+// @address 0x7dbf68 g_simulation_weapon_fire_event_definition
+// @address 0x7dbf70 g_simulation_weapon_pickup_event_definition
+// @address 0x7dbf74 g_simulation_weapon_put_away_event_definition
+// @address 0x7dbf4c g_simulation_projectile_object_impact_effect_event_definition
 
-// @address 0x45920 ??_7c_simulation_sandbox_engine_globals_definition@@6B@
-// @address 0x70c590 ??__Fthe_instance@?1??instance@c_simulation_sandbox_engine_globals_definition@@SAAAV1@XZ@YAXXZ
-// @address 0x7c88a0 ??_B?1??instance@c_simulation_sandbox_engine_globals_definition@@SAAAV1@XZ@51
-// @address 0x119a490 ?the_instance@?1??instance@c_simulation_sandbox_engine_globals_definition@@SAAAV2@XZ@4V2@A
+// @address 0x46148 ??_7c_simulation_sandbox_engine_globals_definition@@6B@
+// @address 0x7228b8 ??__Fthe_instance@?1??instance@c_simulation_sandbox_engine_globals_definition@@SAAAV1@XZ@YAXXZ
+// @address 0x7e9920 ??_B?1??instance@c_simulation_sandbox_engine_globals_definition@@SAAAV1@XZ@51
+// @address 0x11bcc28 ?the_instance@?1??instance@c_simulation_sandbox_engine_globals_definition@@SAAAV2@XZ@4V2@A
 inline c_simulation_sandbox_engine_globals_definition::c_simulation_sandbox_engine_globals_definition()
 {
     g_simulation_sandbox_engine_globals_next_available_update_bit = 6;
@@ -431,12 +431,12 @@ inline c_simulation_sandbox_engine_globals_definition &c_simulation_sandbox_engi
     return the_instance;
 }
 
-// @address 0x3d3608 ?simulation_game_register_types@@YAXPAVc_simulation_type_collection@@PAJ1@Z
+// @address 0x3ec2c8 ?simulation_game_register_types@@YAXPAVc_simulation_type_collection@@PAJ1@Z
 void simulation_game_register_types(c_simulation_type_collection *simulation_type_collection,long *entity_count,long *event_count) {
- // match: 0x3d3608: the collection qualifier lets the sandbox guard load precede the stores for entity types 3 through 6.
+ // match: 0x3ec2c8: the collection qualifier lets the sandbox guard load precede the stores for entity types 3 through 6.
  c_simulation_type_collection *__restrict types=simulation_type_collection;
  long * entity_type_count=entity_count;
- // match: 0x3d3608: the event-count qualifier keeps the final count store in r10 through the pointer in r11.
+ // match: 0x3ec2c8: the event-count qualifier keeps the final count store in r10 through the pointer in r11.
  long *__restrict event_type_count=event_count;
  types->register_entity_definition(0,&g_simulation_slayer_engine_globals_definition);
  types->register_entity_definition(1,&g_simulation_ctf_engine_globals_definition);
@@ -513,8 +513,8 @@ static __forceinline const s_unit_weapon_set *simulation_game_action_weapon(cons
     return (const s_unit_weapon_set *)&action->weapons;
 }
 
-// @address 0x3d3930 simulation_game_build_motion_data_from_action
-// match: 0x3d3930: pointer __restrict qualifier prevents alias reload
+// @address 0x3ec5f0 simulation_game_build_motion_data_from_action
+// match: 0x3ec5f0: pointer __restrict qualifier prevents alias reload
 extern "C" void simulation_game_build_motion_data_from_action(const player_action *action, long unit_index, s_player_motion *__restrict motion)
 {
     memset(motion, 0, sizeof(s_player_motion));
@@ -543,7 +543,7 @@ extern "C" void simulation_game_build_motion_data_from_action(const player_actio
         simulation_game_motion_weapon(motion)->weapon_indices[1] = -1;
         motion->zoom = -1;
     }
-    // match: 0x3d3930: pointer __restrict qualifier prevents alias reload
+    // match: 0x3ec5f0: pointer __restrict qualifier prevents alias reload
     const player_action *__restrict da = action;
     if ((unsigned short)simulation_game_action_weapon(da)->identifier == (unsigned short)simulation_game_motion_weapon(motion)->identifier)
         *simulation_game_motion_weapon(motion) = *simulation_game_action_weapon(action);
@@ -634,7 +634,7 @@ static __forceinline void u_networkinglibxbox_simulation_game_interface_apply_pr
         position, forward, up, linear_velocity, angular_velocity);
     simulation_apply_position_update(object_index, 2, result, position, forward, up, linear_velocity, angular_velocity);
 }
-// @address 0x3d4260 ?simulation_game_process_player_prediction@@YAXJPBUs_player_prediction@@@Z
+// @address 0x3ecf20 ?simulation_game_process_player_prediction@@YAXJPBUs_player_prediction@@@Z
 void simulation_game_process_player_prediction(long player_index, const s_player_prediction *prediction)
 {
     if (prediction->identifier != -1)
@@ -677,6 +677,6 @@ void simulation_game_process_player_prediction(long player_index, const s_player
 }
 
 extern "C" {
-// @address 0x80a38c g_simulation_sandbox_engine_globals_next_available_update_bit
+// @address 0x83d748 g_simulation_sandbox_engine_globals_next_available_update_bit
 long g_simulation_sandbox_engine_globals_next_available_update_bit;
 }

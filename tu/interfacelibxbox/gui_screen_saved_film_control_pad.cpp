@@ -12,7 +12,7 @@
 #include "saved_games/saved_film.h"
 #include "saved_games/saved_film_tick.h"
 #include "interface/file_share_category_dependencies.h"
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f05 g_utility_drive_mounted
 #include "game/game.h"
 #include "interface/c_controller.h"
 #include "saved_games/content_catalogue.h"
@@ -38,15 +38,15 @@
 #include "interface/gui_screens/saved_film/gui_screen_saved_film_control_pad.h"
 #include "saved_games/saved_film_recording_state.h"
 #include "interface/c_gui_list_item_widget.h"
-// @address 0x4dec48 ?refresh_button_keys@c_saved_film_control_pad@@QAAXXZ
-// @address 0x4de660 ?post_initialize@c_saved_film_control_pad@@UAAXXZ
-// @address 0x485560 ?post_initialize@c_gui_screen_widget@@UAAXXZ
-// @address 0x1e1e68 saved_film_get_save_state
-// @address 0x94e3b0 g_saved_film_timer_globals
-// @address 0x483310 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
+// @address 0x4f70f0 ?refresh_button_keys@c_saved_film_control_pad@@QAAXXZ
+// @address 0x4f6b08 ?post_initialize@c_saved_film_control_pad@@UAAXXZ
+// @address 0x49c830 ?post_initialize@c_gui_screen_widget@@UAAXXZ
+// @address 0x1f1de0 saved_film_get_save_state
+// @address 0x970410 g_saved_film_timer_globals
+// @address 0x49a5e8 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
 
-// @address 0x8c29c0 g_saved_film_playback
-// @address 0x94e3ac g_saved_film_playback_tick
+// @address 0x8e4a18 g_saved_film_playback
+// @address 0x97040c g_saved_film_playback_tick
 
 typedef char saved_film_control_pad_film_offset[(offsetof(s_saved_film_timer_globals, film) == 0x40) ? 1 : -1];
 typedef char saved_film_control_pad_speed_offset[(sizeof(void *) != 4 || ((offsetof(s_saved_film_timer_globals, playback_speed) == 0x101fc))) ? 1 : -1];
@@ -135,14 +135,14 @@ void c_saved_film_control_pad::post_initialize()
     c_gui_screen_widget::post_initialize();
 }
 
-// @address 0x486578 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
+// @address 0x49d848 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
 
 static __forceinline void saved_film_control_pad_close(c_gui_screen_widget *screen)
 {
     screen->transition_out_with_transition_type(0, _screen_transition_normal);
 }
 
-// @address 0x4deeb8 ?handle_controller_input_message@c_saved_film_control_pad@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4f7360 ?handle_controller_input_message@c_saved_film_control_pad@@UAA_NPBVc_controller_input_message@@@Z
 bool c_saved_film_control_pad::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -185,7 +185,7 @@ static __forceinline c_content_catalogue *saved_film_content_catalogue_get(e_con
     return &content_catalogues().catalogues[controller_index];
 }
 
-// @address 0x4defd0 ?handle_list_item_chosen@c_saved_film_control_pad@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4f7478 ?handle_list_item_chosen@c_saved_film_control_pad@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_saved_film_control_pad::handle_list_item_chosen(
     const c_controller_input_message *message, long list_id, c_gui_list_item_widget *list_item, c_gui_data *data)
 {
@@ -301,7 +301,7 @@ bool c_saved_film_control_pad::handle_list_item_chosen(
     return handled;
 }
 
-// @address 0x4df458 ?handle_dialog_result@c_saved_film_control_pad@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4f7900 ?handle_dialog_result@c_saved_film_control_pad@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_saved_film_control_pad::handle_dialog_result(const c_dialog_result_message *message)
 {
     bool handled = false;

@@ -8,11 +8,11 @@
 #include "phys/phys_quad_constants.h"
 #include "phys/phys_axis_sweep_constants.h"
 #include "physics/havok_component_globals.h"
-// @address 0x621bf8 ?reset_shape_functions@phys_shape@@SAXXZ
+// @address 0x637ed8 ?reset_shape_functions@phys_shape@@SAXXZ
 void phys_shape::reset_shape_functions()
 {
 }
-// @address 0x621c00 ?get_max_projection@phys_shape@@UBAMABVphys_vec4@@@Z
+// @address 0x637ee0 ?get_max_projection@phys_shape@@UBAMABVphys_vec4@@@Z
 float phys_shape::get_max_projection(const phys_vec4 &direction) const
 {
     phys_transform local_to_world;

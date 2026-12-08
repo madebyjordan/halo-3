@@ -1,17 +1,17 @@
 // blamlibxbox/physical_memory_map.obj: from the records 0x1ac768 0x1ac878 0x1ac948 0x1acad0
 // @flags /TP /O2 /Oc
-// @address 0x1ac878 physical_memory_pop_stage
-// @address 0x1ac948 ?_physical_memory_malloc@@YAPAXW4memory_stage@@PBDJK1J@Z
-// @address 0x1acad0 physical_memory_system_malloc
+// @address 0x1bc858 physical_memory_pop_stage
+// @address 0x1bc928 ?_physical_memory_malloc@@YAPAXW4memory_stage@@PBDJK1J@Z
+// @address 0x1bcab0 physical_memory_system_malloc
 #include "cache/physical_memory_map.h"
 #include "memory/physical_memory_map_types.h"
-// @address 0x7daf18 g_physical_memory_globals
+// @address 0x7fbf98 g_physical_memory_globals
 physical_globals g_physical_memory_globals;
 
 #include "cseries/xdk_memory.h"
-// @address 0x589d30 XPhysicalProtect
-// @address 0x589ca0 XPhysicalAlloc
-// @address 0x59e548 XMemGetPageSize
+// @address 0x59fed0 XPhysicalProtect
+// @address 0x59fe40 XPhysicalAlloc
+// @address 0x5b46e8 XMemGetPageSize
 static __forceinline physical_stage *physical_memory_get_current_stage() {
     return &g_physical_memory_globals.stages[g_physical_memory_globals.current_stage];
 }
@@ -22,7 +22,7 @@ static __forceinline void physical_memory_push_stage() {
     g_physical_memory_globals.current_stage = next_stage;
 }
 
-// @address 0x1ac768 physical_memory_resize_region_initialize
+// @address 0x1bc748 physical_memory_resize_region_initialize
 void physical_memory_resize_region_initialize(void) {
     physical_memory_push_stage();
     if (g_physical_memory_globals.listener)

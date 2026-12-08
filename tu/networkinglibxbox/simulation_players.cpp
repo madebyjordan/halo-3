@@ -1,11 +1,11 @@
 // networkinglibxbox/simulation_players.obj: from the records 0xa5428 0x3bde18 0x410250 0x4102e0 0x410348 0x410480 0x410560 0x4107e0 0x4108d0 0x410a78 0x410b68 0x410fa0
 // @flags /TP /O2 /Oc
 #include "memory/data_types.h"
-// @address 0x410348 simulation_player_collection_build
-// @address 0x410480 ?simulation_player_collection_get_in_game_mask@@YAKPBUs_player_collection@@@Z
-// @address 0x4107e0 simulation_player_update_apply_left_game
-// @address 0x4108d0 simulation_player_update_apply_swap
-// @address 0x410fa0 ?simulation_player_update_apply_configuration@@YA_NPBUsimulation_player_update@@@Z
+// @address 0x426e50 simulation_player_collection_build
+// @address 0x426f88 ?simulation_player_collection_get_in_game_mask@@YAKPBUs_player_collection@@@Z
+// @address 0x4272e8 simulation_player_update_apply_left_game
+// @address 0x4273d8 simulation_player_update_apply_swap
+// @address 0x427aa8 ?simulation_player_update_apply_configuration@@YA_NPBUsimulation_player_update@@@Z
 #include <string.h>
 #include "game/game_time_types.h"
 #include "game/game_time_access.h"
@@ -48,7 +48,7 @@ static __forceinline c_simulation_view *simulation_players_get_authority_view(co
 }
 }
 
-// @address 0xa5428 ?generate_action@c_simulation_player@@QAA_NPAUplayer_action@@PAK@Z
+// @address 0xb5208 ?generate_action@c_simulation_player@@QAA_NPAUplayer_action@@PAK@Z
 bool c_simulation_player::generate_action(player_action *action, unsigned long *flags)
 {
     bool result = false;
@@ -108,7 +108,7 @@ bool c_simulation_player::generate_prediction(s_player_prediction *prediction)
     return result;
 }
 
-// @address 0x410250 ?build_motion_data@c_simulation_player@@QBA_NPBUplayer_action@@_NPAUs_player_motion@@@Z
+// @address 0x426d58 ?build_motion_data@c_simulation_player@@QBA_NPBUplayer_action@@_NPAUs_player_motion@@@Z
 bool c_simulation_player::build_motion_data(const player_action *action, bool force, s_player_motion *motion) const
 {
     player_datum *datum = (player_datum *)(tls_player_data()->data + 0x370 * (unsigned short)m_player_index);
@@ -118,7 +118,7 @@ bool c_simulation_player::build_motion_data(const player_action *action, bool fo
     return datum->unit_index != -1;
 }
 
-// @address 0x4102e0 ?simulation_player_collection_clear@@YAXPAUs_player_collection@@@Z
+// @address 0x426de8 ?simulation_player_collection_clear@@YAXPAUs_player_collection@@@Z
 void simulation_player_collection_clear(s_player_collection *collection)
 {
     memset(collection, 0, sizeof(*collection));
@@ -173,7 +173,7 @@ unsigned long simulation_player_collection_get_in_game_mask(const s_player_colle
     return in_game_mask;
 }
 
-// @address 0x410560 ?simulation_player_collection_apply_update@@YAXPAUs_player_collection@@PBUsimulation_player_update@@@Z
+// @address 0x427068 ?simulation_player_collection_apply_update@@YAXPAUs_player_collection@@PBUsimulation_player_update@@@Z
 void simulation_player_collection_apply_update(s_player_collection *collection, const simulation_player_update *update)
 {
     s_player_entry *player = &collection->players[update->player_index];
@@ -236,7 +236,7 @@ void simulation_player_collection_apply_update(s_player_collection *collection, 
         player->configuration = update->player_data;
         break;
     default:
-        // match: 0x410560: unreachable hint omits dead branch check
+        // match: 0x427068: unreachable hint omits dead branch check
         __assume(0);
     }
 }
@@ -306,7 +306,7 @@ bool simulation_player_update_apply_swap(const simulation_player_update *update)
 }
 
 
-// @address 0x410a78 ?simulation_player_update_apply_remove@@YA_NPBUsimulation_player_update@@@Z
+// @address 0x427580 ?simulation_player_update_apply_remove@@YA_NPBUsimulation_player_update@@@Z
 bool simulation_player_update_apply_remove(const simulation_player_update *update)
 {
     long index = update->player_index;
@@ -330,7 +330,7 @@ bool simulation_player_update_apply_remove(const simulation_player_update *updat
 }
 
 
-// @address 0x410b68 ?simulation_player_update_apply_added@@YA_NPBUsimulation_player_update@@@Z
+// @address 0x427670 ?simulation_player_update_apply_added@@YA_NPBUsimulation_player_update@@@Z
 bool simulation_player_update_apply_added(const simulation_player_update *update)
 {
     player_datum *player = simulation_player_update_datum_try_get(update->player_index);
@@ -446,7 +446,7 @@ bool simulation_player_update_apply_configuration(const simulation_player_update
     return result;
 }
 
-// @address 0x3bde18 ?distributed_authority_dispatch_player_actions@c_simulation_world@@AAAXKPBUplayer_action@@@Z
+// @address 0x3d4350 ?distributed_authority_dispatch_player_actions@c_simulation_world@@AAAXKPBUplayer_action@@@Z
 void c_simulation_world::distributed_authority_dispatch_player_actions(unsigned long flags, const player_action *actions)
 {
     for (long player_index = 0; player_index < 16; player_index++) {

@@ -11,19 +11,19 @@
 #include "game/game_types.h"
 #include "memory/static_arrays.h"
 #include "units/unit_seat_flags.h"
-// @address 0x1194c0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_campaing_metagame_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x219360 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_campaing_metagame_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x217770 campaign_metagame_update_object_score
-// @address 0x217ad0 campaign_metagame_set_profile_progress_bit
-// @address 0x217890 campaign_metagame_set_profile_bit_and_grant_achievement
-// @address 0x73e758 ?hs_function_table@@3PAPBUhs_function_definition@@A
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
-// @address 0x1b7030 ?in_use@c_controller_interface@@QBA_NXZ
-// @address 0x47e4f8 ?dirty_or@c_player_profile_interface@@AAAX_N@Z
-// @address 0x187710 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
-// @address 0x217640 ?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z
-// @address 0x24dac0 ?hs_arguments_evaluate@@YAPAJJFPBF_N@Z
-// @address 0xab8a0 ?hs_return@@YAXJJ@Z
+// @address 0x129388 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_campaing_metagame_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x229e50 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_campaing_metagame_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x228130 campaign_metagame_update_object_score
+// @address 0x2285c0 campaign_metagame_set_profile_progress_bit
+// @address 0x228250 campaign_metagame_set_profile_bit_and_grant_achievement
+// @address 0x75e770 ?hs_function_table@@3PAPBUhs_function_definition@@A
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
+// @address 0x1c6f80 ?in_use@c_controller_interface@@QBA_NXZ
+// @address 0x495710 ?dirty_or@c_player_profile_interface@@AAAX_N@Z
+// @address 0x197538 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
+// @address 0x228000 ?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z
+// @address 0x25ef00 ?hs_arguments_evaluate@@YAPAJJFPBF_N@Z
+// @address 0xbb680 ?hs_return@@YAXJJ@Z
 #include <string.h>
 #include <math.h>
 #include <stdlib.h>
@@ -87,7 +87,7 @@
 #include "units/unit_types.h"
 
 extern "C" {
-// @address 0x7e8720 g_campaign_metagame_player_globals
+// @address 0x8097a0 g_campaign_metagame_player_globals
 s_campaign_metagame_player_globals g_campaign_metagame_player_globals;
 }
 #include "memory/tls_globals.h"
@@ -130,7 +130,7 @@ template void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(
     __tls_set_g_campaing_metagame_allocator>::allocate(
     unsigned int size, const char *name);
 
-// @address 0x217650 ?campaign_metagame_initialize@@YAXXZ
+// @address 0x228010 ?campaign_metagame_initialize@@YAXXZ
 
 static __forceinline s_campaign_metagame_definition *campaign_metagame_scale_block_get(void)
 {
@@ -147,7 +147,7 @@ void campaign_metagame_initialize(void)
 }
 
 // Clears the thread's metagame globals pointer.
-// @address 0x217698 ?campaign_metagame_dispose@@YAXXZ
+// @address 0x228058 ?campaign_metagame_dispose@@YAXXZ
 void campaign_metagame_dispose(void)
 {
   g_campaing_metagame_globals = 0;
@@ -156,7 +156,7 @@ void campaign_metagame_dispose(void)
 // Clears the flags' bit 1 and byte 4 of the secondary globals.
 
 // Clears the metagame globals, sets bit 1 and bit 5 from the campaign options, and marks the secondary globals.
-// @address 0x2176b0 campaign_metagame_initialize_for_new_map
+// @address 0x228070 campaign_metagame_initialize_for_new_map
 void campaign_metagame_initialize_for_new_map(void)
 {
   s_campaing_metagame_globals *globals = g_campaing_metagame_globals;
@@ -170,7 +170,7 @@ void campaign_metagame_initialize_for_new_map(void)
   g_campaign_metagame_player_globals.active = 1;
 }
 
-// @address 0x217740 campaign_metagame_dispose_from_old_map
+// @address 0x228100 campaign_metagame_dispose_from_old_map
 void campaign_metagame_dispose_from_old_map(void)
 {
   g_campaing_metagame_globals->flags &= ~2u;
@@ -210,9 +210,9 @@ void campaign_metagame_update_object_score(long object_index, short score_delta)
     m->score += delta;
 }
 
-// @address 0x2a6618 ?game_grant_achievement_to_local_player@@YAXW4e_controller_index@@W4e_achievement@@_N@Z
+// @address 0x2bbf50 ?game_grant_achievement_to_local_player@@YAXW4e_controller_index@@W4e_achievement@@_N@Z
 
-// @address 0x2179d8 campaign_metagame_grant_map_achievement
+// @address 0x2284b0 campaign_metagame_grant_map_achievement
 extern "C" void campaign_metagame_grant_map_achievement(long player_index, long key)
 {
     struct s_achievement_pair {
@@ -298,7 +298,7 @@ void campaign_metagame_set_profile_bit_and_grant_achievement(long object_index, 
 }
 
 // The highest valid level (0..3) among the active players' options, 4 when none.
-// @address 0x217e10 campaign_metagame_get_highest_level
+// @address 0x228900 campaign_metagame_get_highest_level
 c_level campaign_metagame_get_highest_level(void)
 {
   c_level result(4);
@@ -320,13 +320,13 @@ c_level campaign_metagame_get_highest_level(void)
   return result;
 }
 
-// @address 0x217e98 campaign_metagame_is_enabled
+// @address 0x228988 campaign_metagame_is_enabled
 bool campaign_metagame_is_enabled(void)
 {
   return tls_game_globals()->options.campaign_metagame_enabled && !(g_campaing_metagame_globals->flags & 0x10) && !(g_campaing_metagame_globals->flags & 0x20);
 }
 
-// @address 0x218940 campaign_metagame_compute_medal
+// @address 0x229430 campaign_metagame_compute_medal
 int campaign_metagame_compute_medal(unsigned char flags)
 {
   int result = -1;
@@ -368,7 +368,7 @@ int campaign_metagame_compute_medal(unsigned char flags)
 }
 
 // The scenario's curve value at the given game time (the first entry later than it), 1 when there is none.
-// @address 0x218a58 campaign_metagame_get_time_multiplier
+// @address 0x229548 campaign_metagame_get_time_multiplier
 float campaign_metagame_get_time_multiplier(long ticks, float *time)
 {
   float result = 1.0f;
@@ -394,7 +394,7 @@ float campaign_metagame_get_time_multiplier(long ticks, float *time)
   return result;
 }
 
-// @address 0x217ee8 campaign_metagame_update_scores_before_revert
+// @address 0x2289d8 campaign_metagame_update_scores_before_revert
 extern "C" void campaign_metagame_update_scores_before_revert(void)
 {
     s_game_globals *metagame_definitions;
@@ -436,7 +436,7 @@ extern "C" void campaign_metagame_update_scores_before_revert(void)
     }
 }
 
-// @address 0x218020 campaign_metagame_update_scores_after_revert
+// @address 0x228b10 campaign_metagame_update_scores_after_revert
 extern "C" void campaign_metagame_update_scores_after_revert(void)
 {
     if (tls_game_globals()->options.game_mode == 1 && (g_campaing_metagame_globals->flags & 1) == 0) {
@@ -465,7 +465,7 @@ static __forceinline short campaign_metagame_player_count_get(void)
   return count;
 }
 
-// @address 0x218b28 campaign_metagame_get_player_count_scale
+// @address 0x229618 campaign_metagame_get_player_count_scale
 float campaign_metagame_get_player_count_scale(void)
 {
   s_campaign_metagame_definition *block = campaign_metagame_scale_block_get();
@@ -496,7 +496,7 @@ static __forceinline unsigned char campaign_metagame_skull_is_active_secondary(i
 }
 
 // The sum of the active skulls' score multipliers.
-// @address 0x218bb0 campaign_metagame_get_skull_bonus
+// @address 0x2296a0 campaign_metagame_get_skull_bonus
 float campaign_metagame_get_skull_bonus(void)
 {
   s_campaign_metagame_definition *block = campaign_metagame_scale_block_get();
@@ -513,7 +513,7 @@ float campaign_metagame_get_skull_bonus(void)
 }
 
 // The player-count scale for the game mode: the larger of the 1.0 floor and the skull bonus, times the count scale.
-// @address 0x218ce8 campaign_metagame_get_score_scale
+// @address 0x2297d8 campaign_metagame_get_score_scale
 float campaign_metagame_get_score_scale(void)
 {
   short count = campaign_metagame_player_count_get();
@@ -533,7 +533,7 @@ float campaign_metagame_get_score_scale(void)
   return result;
 }
 
-// @address 0x218f58 campaign_metagame_grant_score_achievements
+// @address 0x229a48 campaign_metagame_grant_score_achievements
 // 0x218f58
 extern "C" void campaign_metagame_grant_score_achievements(void)
 {
@@ -575,7 +575,7 @@ extern "C" void campaign_metagame_grant_score_achievements(void)
     }
 }
 
-// @address 0x219228 campaign_metagame_reset_finished
+// @address 0x229d18 campaign_metagame_reset_finished
 // 0x219228
 extern "C" void campaign_metagame_reset_finished(void)
 {
@@ -588,7 +588,7 @@ extern "C" void campaign_metagame_reset_finished(void)
         game_time_set_pause_reason(0, 8);
 }
 
-// @address 0x219288 campaign_metagame_set_disabled_flag
+// @address 0x229d78 campaign_metagame_set_disabled_flag
 void campaign_metagame_set_disabled_flag(unsigned int flags)
 {
   if ((int)(flags & 0x400) == 0)
@@ -596,7 +596,7 @@ void campaign_metagame_set_disabled_flag(unsigned int flags)
   g_campaing_metagame_globals->flags |= 0x10;
 }
 
-// @address 0x2192b0 campaign_metagame_update_player_score
+// @address 0x229da0 campaign_metagame_update_player_score
 extern "C" void campaign_metagame_update_player_score(long player_index, float points)
 {
     s_campaing_metagame_player *owner_slot = campaign_metagame_try_and_get_owner_slot(g_campaing_metagame_globals, player_index, 0);
@@ -632,7 +632,7 @@ template void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(
 
 // Finds the owner's slot whose key equals the player's; when asked and none matches, claims the first slot no active
 // player's key is using and copies the player's key into it (0 when none is free).
-// @address 0x219420 campaign_metagame_try_and_get_owner_slot
+// @address 0x229f10 campaign_metagame_try_and_get_owner_slot
 s_campaing_metagame_player *campaign_metagame_try_and_get_owner_slot(s_campaing_metagame_globals *globals, long index, unsigned char allocate)
 {
     s_data_array *players = (s_data_array *)tls_player_data();
@@ -677,7 +677,7 @@ s_campaing_metagame_player *campaign_metagame_try_and_get_owner_slot(s_campaing_
 
 // Finds the player's slot in the global slot table by key; when none matches, claims the first slot no active player's
 // key is using and copies the player's key into it.
-// @address 0x2195d8 campaign_metagame_try_and_get_player_slot
+// @address 0x22a0c8 campaign_metagame_try_and_get_player_slot
 extern "C" s_campaign_metagame_player_slot *campaign_metagame_try_and_get_player_slot(s_campaign_metagame_player_globals *, long player_index, int)
 {
     s_data_array *players = (s_data_array *)tls_player_data();
@@ -715,7 +715,7 @@ extern "C" s_campaign_metagame_player_slot *campaign_metagame_try_and_get_player
 }
 
 // 0x2c8540: enables or disables campaign metagame scoring from the script argument.
-// @address 0x2c8540 campaign_metagame_set_enabled_evaluate
+// @address 0x2ddf18 campaign_metagame_set_enabled_evaluate
 extern "C" void campaign_metagame_set_enabled_evaluate(short function_index, long thread_index, bool initialize)
 {
     const hs_function_definition *definition = hs_function_table[function_index];
@@ -731,7 +731,7 @@ extern "C" void campaign_metagame_set_enabled_evaluate(short function_index, lon
 }
 
 // 0x2c85d0: adds the first argument's score delta to its object.
-// @address 0x2c85d0 ?campaign_metagame_update_object_score_evaluate@@YAXFJ_N@Z
+// @address 0x2ddfa8 ?campaign_metagame_update_object_score_evaluate@@YAXFJ_N@Z
 void campaign_metagame_update_object_score_evaluate(short function_index, long thread_index, bool initialize)
 {
     const hs_function_definition *definition = hs_function_table[function_index];
@@ -744,7 +744,7 @@ void campaign_metagame_update_object_score_evaluate(short function_index, long t
 }
 
 // 0x2c8640: adds the first argument's score delta to its object.
-// @address 0x2c8640 campaign_metagame_grant_profile_achievement_evaluate
+// @address 0x2de018 campaign_metagame_grant_profile_achievement_evaluate
 extern "C" void campaign_metagame_grant_profile_achievement_evaluate(short function_index, long thread_index, bool initialize)
 {
     const hs_function_definition *definition = hs_function_table[function_index];
@@ -757,7 +757,7 @@ extern "C" void campaign_metagame_grant_profile_achievement_evaluate(short funct
 }
 
 // 0x2c86b0: adds the first argument's score delta to its object, non-cooperative.
-// @address 0x2c86b0 ?campaign_metagame_set_profile_bit_evaluate@@YAXFJ_N@Z
+// @address 0x2de088 ?campaign_metagame_set_profile_bit_evaluate@@YAXFJ_N@Z
 void campaign_metagame_set_profile_bit_evaluate(short function_index, long thread_index, bool initialize)
 {
     const hs_function_definition *definition = hs_function_table[function_index];
@@ -771,7 +771,7 @@ void campaign_metagame_set_profile_bit_evaluate(short function_index, long threa
 
 
 // The elapsed campaign time as minutes:seconds.
-// @address 0x4d8e00 parse_xml_campaign_time
+// @address 0x4f1200 parse_xml_campaign_time
 extern "C" bool parse_xml_campaign_time(long unused, wchar_t *buffer, unsigned long buffer_length)
 {
     bool result = false;
@@ -792,7 +792,7 @@ extern "C" bool parse_xml_campaign_time(long unused, wchar_t *buffer, unsigned l
 }
 
 // The number of primary skulls the campaign options turn on.
-// @address 0x4d8f08 parse_xml_campaign_skull_count
+// @address 0x4f1308 parse_xml_campaign_skull_count
 extern "C" bool parse_xml_campaign_skull_count(long unused, wchar_t *buffer, unsigned long buffer_length)
 {
     bool result = false;
@@ -811,9 +811,9 @@ extern "C" bool parse_xml_campaign_skull_count(long unused, wchar_t *buffer, uns
     return result;
 }
 
-// @address 0x484d20 ?print@?$c_static_wchar_string@$0EAA@@@QAAPB_WPB_WZZ
+// @address 0x49bfd0 ?print@?$c_static_wchar_string@$0EAA@@@QAAPB_WPB_WZZ
 
-// @address 0x4d8fb0 campaign_metagame_set_multiplier_string
+// @address 0x4f13b0 campaign_metagame_set_multiplier_string
 extern "C" void campaign_metagame_set_multiplier_string(
     c_gui_widget *source, float multiplier, wchar_t *buffer, unsigned long buffer_length)
 {
@@ -835,7 +835,7 @@ extern "C" void campaign_metagame_set_multiplier_string(
 }
 
 // 0x4d90b8: the player-count score multiplier, formatted.
-// @address 0x4d90b8 parse_xml_campaign_player_scale
+// @address 0x4f14b8 parse_xml_campaign_player_scale
 extern "C" bool parse_xml_campaign_player_scale(c_gui_widget *source, wchar_t *buffer, unsigned long buffer_length)
 {
     bool result = false;
@@ -847,7 +847,7 @@ extern "C" bool parse_xml_campaign_player_scale(c_gui_widget *source, wchar_t *b
     return result;
 }
 
-// @address 0x4d9118 parse_xml_campaign_skull_bonus
+// @address 0x4f1518 parse_xml_campaign_skull_bonus
 // 0x4d9118: the skull bonus score multiplier, formatted.
 extern "C" bool parse_xml_campaign_skull_bonus(c_gui_widget *source, wchar_t *buffer, unsigned long buffer_length)
 {
@@ -860,7 +860,7 @@ extern "C" bool parse_xml_campaign_skull_bonus(c_gui_widget *source, wchar_t *bu
     return result;
 }
 
-// @address 0x4d9188 campaign_metagame_get_difficulty_scale
+// @address 0x4f1588 campaign_metagame_get_difficulty_scale
 
 static __forceinline short campaign_metagame_difficulty_level_get(void)
 {
@@ -895,7 +895,7 @@ extern "C" float campaign_metagame_get_difficulty_scale(void)
 }
 
 // 0x4d9270: the campaign difficulty's score multiplier, formatted.
-// @address 0x4d9270 parse_xml_campaign_difficulty_scale
+// @address 0x4f1670 parse_xml_campaign_difficulty_scale
 extern "C" bool parse_xml_campaign_difficulty_scale(c_gui_widget *source, wchar_t *buffer, unsigned long buffer_length)
 {
     bool result = false;
@@ -908,7 +908,7 @@ extern "C" bool parse_xml_campaign_difficulty_scale(c_gui_widget *source, wchar_
 }
 
 // 0x4d92c8: the current metagame multiplier, formatted.
-// @address 0x4d92c8 parse_xml_campaign_time_multiplier
+// @address 0x4f16c8 parse_xml_campaign_time_multiplier
 extern "C" bool parse_xml_campaign_time_multiplier(c_gui_widget *source, wchar_t *buffer, unsigned long buffer_length)
 {
     bool result = false;
@@ -924,7 +924,7 @@ extern "C" bool parse_xml_campaign_time_multiplier(c_gui_widget *source, wchar_t
 }
 
 // 0x4d9350: the campaign difficulty's score multiplier times the metagame's, formatted.
-// @address 0x4d9350 parse_xml_campaign_total_multiplier
+// @address 0x4f1750 parse_xml_campaign_total_multiplier
 extern "C" bool parse_xml_campaign_total_multiplier(c_gui_widget *source, wchar_t *buffer, unsigned long buffer_length)
 {
     bool result = false;
@@ -941,7 +941,7 @@ extern "C" bool parse_xml_campaign_total_multiplier(c_gui_widget *source, wchar_
 }
 
 // The metagame's score scale, as a whole number.
-// @address 0x4d93d8 parse_xml_campaign_total_score
+// @address 0x4f17d8 parse_xml_campaign_total_score
 extern "C" bool parse_xml_campaign_total_score(long unused, wchar_t *buffer, unsigned long buffer_length)
 {
     bool result = false;
@@ -958,18 +958,18 @@ extern "C" bool parse_xml_campaign_total_score(long unused, wchar_t *buffer, uns
     return result;
 }
 
-// @address 0x707f80 campaign_metagame_initialize_atexit
+// @address 0x71e148 campaign_metagame_initialize_atexit
 extern "C" void campaign_metagame_initialize_atexit(void)
 {
     atexit(campaign_metagame_dispose_atexit);
 }
 
-// @address 0x70bae0 campaign_metagame_dispose_atexit
+// @address 0x721cb0 campaign_metagame_dispose_atexit
 extern "C" void campaign_metagame_dispose_atexit(void)
 {
 }
 
-// @address 0x218da8 campaign_metagame_update_final_scores
+// @address 0x229898 campaign_metagame_update_final_scores
 extern "C" void campaign_metagame_update_final_scores(void)
 {
     s_campaing_metagame_globals *globals = g_campaing_metagame_globals;
@@ -1013,7 +1013,7 @@ extern "C" void campaign_metagame_update_final_scores(void)
     }
 }
 
-// @address 0x219140 campaign_metagame_handle_game_won
+// @address 0x229c30 campaign_metagame_handle_game_won
 // 0x219140
 
 extern "C" void campaign_metagame_handle_game_won(void)
@@ -1064,7 +1064,7 @@ static __forceinline void campaign_metagame_progress_or_ref(unsigned long *bits,
     *bits |= bit;
 }
 
-// @address 0x217bd0 campaign_metagame_get_highest_completed_difficulty
+// @address 0x2286c0 campaign_metagame_get_highest_completed_difficulty
 extern "C" long campaign_metagame_get_highest_completed_difficulty(long controller_index)
 {
     long last_level = (short)levels_get_campaign_map_index(1, 0xc30);
@@ -1103,7 +1103,7 @@ extern "C" long campaign_metagame_get_highest_completed_difficulty(long controll
 }
 
 
-// @address 0x2187f0 campaign_metagame_try_and_get_kill_definition
+// @address 0x2292e0 campaign_metagame_try_and_get_kill_definition
 extern "C" s_campaign_metagame_damage_definition *campaign_metagame_try_and_get_kill_definition(long object_index)
 {
     s_campaign_metagame_damage_definition *result = 0;
@@ -1165,7 +1165,7 @@ static __forceinline void campaign_metagame_set_points(s_campaing_metagame_playe
     player->points = (long)points;
     player->timer1 = points > 0.0f ? tls_game_time_globals()->ticks_per_second * 2 : 0;
 }
-// @address 0x2180e8 campaign_metagame_handle_kill
+// @address 0x228bd8 campaign_metagame_handle_kill
 extern "C" void campaign_metagame_handle_kill(
     long object_index, long player_index, long damage_owner_index, long, unsigned char damage_flags, long, long)
 {
@@ -1329,7 +1329,7 @@ static __forceinline bool campaign_metagame_finished(void)
 }
 
 // Ages every player's timers, scores the kills whose window has closed, then drops the spent events.
-// @address 0x118e90 ?campaign_metagame_update@@YAXXZ
+// @address 0x128d58 ?campaign_metagame_update@@YAXXZ
 void campaign_metagame_update()
 {
     if (campaign_metagame_finished())
@@ -1442,5 +1442,5 @@ void campaign_metagame_update()
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_campaing_metagame_allocator> g_campaing_metagame_allocator;
 
-// @address 0x11df6c4 g_campaing_metagame_globals
+// @address 0x1201ec4 g_campaing_metagame_globals
 __declspec(thread) s_campaing_metagame_globals *g_campaing_metagame_globals;

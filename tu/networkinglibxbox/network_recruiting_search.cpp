@@ -1,7 +1,7 @@
 // networkinglibxbox/network_recruiting_search.obj: from the records 0x90738
 // @flags /TP /O2 /Oc
-// @address 0x90738 ?network_recruiting_search_update@@YAXXZ
-// @address 0x8c447c g_network_time_globals
+// @address 0xa0608 ?network_recruiting_search_update@@YAXXZ
+// @address 0x8e64d8 g_network_time_globals
 #include "cseries/crt_xdk.h"
 #include <ppcintrinsics.h>
 #include <math.h>

@@ -6,7 +6,7 @@
 #include "math/integer_math.h"
 #include "cseries/crt_xdk.h"
 template unsigned long count_bits<long>(long);
-// @address 0x1099a8 bit_vector_find_highest_bit
+// @address 0x119870 bit_vector_find_highest_bit
 extern "C" long bit_vector_find_highest_bit(const unsigned long *vector, long bit_count) {
     long word_count = (bit_count + 31) >> 5;
     long remainder = bit_count & 31;
@@ -34,7 +34,7 @@ extern "C" long bit_vector_find_highest_bit(const unsigned long *vector, long bi
     return bit_index;
 }
 
-// @address 0x119de8 ?bit_vector_lowest_bit_set@@YAJPBKJ@Z
+// @address 0x129cb0 ?bit_vector_lowest_bit_set@@YAJPBKJ@Z
 long bit_vector_lowest_bit_set(const unsigned long *vector, long bit_count)
 {
     long word_count = (bit_count + 31) >> 5;
@@ -57,7 +57,7 @@ long bit_vector_lowest_bit_set(const unsigned long *vector, long bit_count)
     return bit_index;
 }
 
-// @address 0x200cf8 bit_vector_clear_range
+// @address 0x211440 bit_vector_clear_range
 extern "C" void bit_vector_clear_range(unsigned long *vector, long bit_count)
 {
     if (bit_count != 0) {

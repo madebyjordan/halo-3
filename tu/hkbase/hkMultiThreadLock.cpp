@@ -1,15 +1,15 @@
 // hkbase/hkMultiThreadLock.obj: from the records 0x700128 0x700130 0x700138 0x700148 0x700168 0x700188 0x700248 0x7003b8 0x700460 0x7004f8 0x700598 0x700638
 // @flags /TP /O2 /Oc
-// @address 0x700128 ?check_access@phys_multi_thread_lock@@QBAXW4access_mode@1@@Z
-// @address 0x700130 ?check_access_with_parent@phys_multi_thread_lock@@SAXPBV1@W4access_mode@1@ABV1@1@Z
-// @address 0x700138 ?disable_checks@phys_multi_thread_lock@@QAAXXZ
-// @address 0x700148 ?enable_checks@phys_multi_thread_lock@@QAAXXZ
-// @address 0x700168 ?is_checking_enabled@phys_multi_thread_lock@@QBA_NXZ
-// @address 0x700248 ?mark_for_read_impl@phys_multi_thread_lock@@IAAXW4read_mode@1@@Z
-// @address 0x7003b8 ?mark_for_write_impl@phys_multi_thread_lock@@IAAXXZ
-// @address 0x700460 ?is_marked_for_write_impl@phys_multi_thread_lock@@IAA_NXZ
-// @address 0x7004f8 ?unmark_for_read_impl@phys_multi_thread_lock@@IAAXXZ
-// @address 0x700598 ?unmark_for_write_impl@phys_multi_thread_lock@@IAAXXZ
+// @address 0x7162f0 ?check_access@phys_multi_thread_lock@@QBAXW4access_mode@1@@Z
+// @address 0x7162f8 ?check_access_with_parent@phys_multi_thread_lock@@SAXPBV1@W4access_mode@1@ABV1@1@Z
+// @address 0x716300 ?disable_checks@phys_multi_thread_lock@@QAAXXZ
+// @address 0x716310 ?enable_checks@phys_multi_thread_lock@@QAAXXZ
+// @address 0x716330 ?is_checking_enabled@phys_multi_thread_lock@@QBA_NXZ
+// @address 0x716410 ?mark_for_read_impl@phys_multi_thread_lock@@IAAXW4read_mode@1@@Z
+// @address 0x716580 ?mark_for_write_impl@phys_multi_thread_lock@@IAAXXZ
+// @address 0x716628 ?is_marked_for_write_impl@phys_multi_thread_lock@@IAA_NXZ
+// @address 0x7166c0 ?unmark_for_read_impl@phys_multi_thread_lock@@IAAXXZ
+// @address 0x716760 ?unmark_for_write_impl@phys_multi_thread_lock@@IAAXXZ
 #include "physics/havok_memory.h"
 #include "phys/phys_thread_memory.h"
 #include "phys/phys_critical_section.h"
@@ -101,12 +101,12 @@ void phys_multi_thread_lock::unmark_for_write_impl() {
     if (m_lock_count == 0) m_lock_thread_id = MARK_UNLOCKED;
 }
 
-// @address 0x700188 ?static_init@phys_multi_thread_lock@@SAXXZ
+// @address 0x716350 ?static_init@phys_multi_thread_lock@@SAXXZ
 void phys_multi_thread_lock::static_init()
 {
     m_display_lock = new phys_critical_section(1000);
 }
-// @address 0x700638 ?static_quit@phys_multi_thread_lock@@SAXXZ
+// @address 0x716800 ?static_quit@phys_multi_thread_lock@@SAXXZ
 void phys_multi_thread_lock::static_quit()
 {
     if (m_display_lock) {

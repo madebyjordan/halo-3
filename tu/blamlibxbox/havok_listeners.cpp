@@ -1,11 +1,11 @@
 // blamlibxbox/havok_listeners.obj: from the records 0x104ce8 0x105df0 0x105e70 0x106158 0x106280 0x107328 0x107350 0x2604f0 0x2606b8 0x2607b0 0x260860 0x2608a0 0x260998 0x260a70 0x260b70 0x708350 0x70be98
 // @flags /TP /O2 /Oc
-// @address 0x104ce8 ?contact_process_callback@c_entity_listener@@UAAXAAUphys_contact_process_event@@@Z
-// @address 0x106158 ?contact_point_added_callback@c_entity_listener@@UAAXAAUphys_contact_added_event@@@Z
-// @address 0x2606b8 ?on_entity_deactivated@c_entity_listener@@UAAXPAVphys_entity@@@Z
-// @address 0x260860 ?collider_added_callback@c_broad_phase_border@@UAAXABUphys_collider_added_event@@@Z
-// @address 0x2608a0 ?error_set_enabled@c_havok_error@@UAAXHVphys_bool@@@Z
-// @address 0x260998 ?is_error_enabled@c_havok_error@@UAA?AVphys_bool@@H@Z
+// @address 0x114bb0 ?contact_process_callback@c_entity_listener@@UAAXAAUphys_contact_process_event@@@Z
+// @address 0x116020 ?contact_point_added_callback@c_entity_listener@@UAAXAAUphys_contact_added_event@@@Z
+// @address 0x271b78 ?on_entity_deactivated@c_entity_listener@@UAAXPAVphys_entity@@@Z
+// @address 0x271cb8 ?collider_added_callback@c_broad_phase_border@@UAAXABUphys_collider_added_event@@@Z
+// @address 0x271cf8 ?error_set_enabled@c_havok_error@@UAAXHVphys_bool@@@Z
+// @address 0x271df0 ?is_error_enabled@c_havok_error@@UAA?AVphys_bool@@H@Z
 #include "phys/phys_collide.h"
 #include "phys/phys_broadphase_border.h"
 #include "phys/phys_critical_section.h"
@@ -43,10 +43,10 @@ enum e_havok_listener_warning
     _havok_warning_collection_without_bv_tree = 0x578cef50,
     _havok_warning_runtime_mopp_build = 0x6e8d163b
 };
-// @address 0x105df0 ?contact_point_removed_callback@c_entity_listener@@UAAXAAUphys_contact_removed_event@@@Z
-// @address 0x107328 ?is_deactivated_entity_queue_empty@c_entity_listener@@QAA_NXZ
-// @address 0x2607b0 ?on_max_position_exceeded@c_broad_phase_border@@UAAXPAVphys_entity@@@Z
-// @address 0x260a70 ?message@c_havok_error@@UAAHW4error_message@phys_error@@HPBD1H@Z
+// @address 0x115cb8 ?contact_point_removed_callback@c_entity_listener@@UAAXAAUphys_contact_removed_event@@@Z
+// @address 0x1171f0 ?is_deactivated_entity_queue_empty@c_entity_listener@@QAA_NXZ
+// @address 0x271c08 ?on_max_position_exceeded@c_broad_phase_border@@UAAXPAVphys_entity@@@Z
+// @address 0x271ec8 ?message@c_havok_error@@UAAHW4error_message@phys_error@@HPBD1H@Z
 
 struct phys_contact_process_event;
 class c_havok_contact_point;
@@ -88,7 +88,7 @@ void c_entity_listener::clear_deactivated_entity_queue()
     deactivated_entities.clear();
 }
 
-// @address 0x2604f0 ??_Gphys_entity_activation_listener@@UAAPAXI@Z
+// @address 0x2719b0 ??_Gphys_entity_activation_listener@@UAAPAXI@Z
 phys_entity_activation_listener::~phys_entity_activation_listener()
 {
 }
@@ -174,14 +174,14 @@ int c_havok_error::message(phys_error::error_message severity, int id, const cha
             return 1;
         case phys_error::MESSAGE_ERROR:
             return 1;
-        // match: 0x260a70: without it the severity jump table gains a `cmplwi r31,3; bgt` range check
+        // match: 0x271ec8: without it the severity jump table gains a `cmplwi r31,3; bgt` range check
         default: __assume(0);
         }
     }
     return 0;
 }
 
-// @address 0x260b70 ??_Gphys_collision_listener@@UAAPAXI@Z
+// @address 0x271f60 ??_Gphys_collision_listener@@UAAPAXI@Z
 phys_collision_listener::~phys_collision_listener()
 {
 }
@@ -249,7 +249,7 @@ void c_entity_listener::contact_point_added_callback(phys_contact_added_event &e
     }
 }
 
-// @address 0x105e70 ?notify_contact_point_removed@c_havok_component@@QAAXPAUphys_contact_removed_event@@PAVphys_rigid_body@@1@Z
+// @address 0x115d38 ?notify_contact_point_removed@c_havok_component@@QAAXPAUphys_contact_removed_event@@PAVphys_rigid_body@@1@Z
 void c_havok_component::notify_contact_point_removed(phys_contact_removed_event *event, phys_rigid_body *first, phys_rigid_body *second)
 {
     if (!records_contact_points()) return;
@@ -265,7 +265,7 @@ void c_havok_component::notify_contact_point_removed(phys_contact_removed_event 
 
 static unsigned int havok_get_environment_shape_key_from_cd_body(const phys_collision_proxy *body);
 
-// @address 0x106280 ?add_contact_point_to_havok_component@c_entity_listener@@AAAX_NPAVphys_dynamics_contact_manager@@GPBVphys_collision_proxy@@2PAVphys_rigid_body@@32@Z
+// @address 0x116148 ?add_contact_point_to_havok_component@c_entity_listener@@AAAX_NPAVphys_dynamics_contact_manager@@GPBVphys_collision_proxy@@2PAVphys_rigid_body@@32@Z
 void c_entity_listener::add_contact_point_to_havok_component(bool fired_from_b, phys_dynamics_contact_manager *contact_manager,
     unsigned short contact_point_id, const phys_collision_proxy *body, const phys_collision_proxy *other_body, phys_rigid_body *rigid_body,
     phys_rigid_body *other_rigid_body, const phys_collision_proxy *contact_body)
@@ -355,9 +355,9 @@ void c_entity_listener::calculate_contact_point_properties(float *friction, floa
 
 extern "C" {
 c_havok_error g_hk_error;
-// @address 0x7f18b8 g_entity_listener_storage
+// @address 0x812938 g_entity_listener_storage
 __declspec(align(8)) char g_entity_listener_storage[];
-// @address 0x7ead0c g_world_entity_listener_storage
+// @address 0x80bd8c g_world_entity_listener_storage
 __declspec(align(4)) char g_world_entity_listener_storage[];
 }
 

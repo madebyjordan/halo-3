@@ -1,20 +1,20 @@
 // hkdynamics/hkBoxMotion.obj: from the records 0x650320 0x650338 0x650358 0x6503c8 0x650418 0x650460 0x6504a0 0x6504d8 0x650558 0x6505d0 0x650608 0x650660 0x6506b0 0x6506d0 0x6506e0 0x6507b8
 // @flags /TP /O2 /Oc
-// @address 0x650338 ?set_body_mass@phys_box_motion@@UAAXM@Z
-// @address 0x6503c8 ?get_inertia_local@phys_box_motion@@UBAXAAVphys_mat3@@@Z
-// @address 0x650418 ?set_local_inertia@phys_box_motion@@UAAXABVphys_mat3@@@Z
-// @address 0x650558 ?get_inertia_world@phys_box_motion@@UBAXAAVphys_mat3@@@Z
-// @address 0x650460 ?get_inv_inertia_local@phys_box_motion@@UBAXAAVphys_mat3@@@Z
-// @address 0x6504a0 ?set_local_inv_inertia@phys_box_motion@@UAAXABVphys_mat3@@@Z
-// @address 0x6504d8 ?get_inv_inertia_world@phys_box_motion@@UBAXAAVphys_mat3@@@Z
-// @address 0x650608 ?apply_force@phys_box_motion@@UAAXMABVphys_vec4@@0@Z
-// @address 0x6506b0 ?fixup_loaded_box_motion@@YAXPAX@Z
-// @address 0x6506e0 ?apply_point_impulse@phys_box_motion@@UAAXABVphys_vec4@@0@Z
-// @address 0x6507b8 ?apply_ang_impulse@phys_box_motion@@UAAXABVphys_vec4@@@Z
-// @address 0x650320 ?destroy_loaded_box_motion@@YAXPAX@Z
-// @address 0x6505d0 ?apply_force@phys_box_motion@@UAAXMABVphys_vec4@@@Z
-// @address 0x6506d0 ?get_box_motion_vtable@@YAPBXXZ
-// @address 0x650660 ?apply_torque@phys_box_motion@@UAAXMABVphys_vec4@@@Z
+// @address 0x6665b8 ?set_body_mass@phys_box_motion@@UAAXM@Z
+// @address 0x666648 ?get_inertia_local@phys_box_motion@@UBAXAAVphys_mat3@@@Z
+// @address 0x666698 ?set_local_inertia@phys_box_motion@@UAAXABVphys_mat3@@@Z
+// @address 0x6667d8 ?get_inertia_world@phys_box_motion@@UBAXAAVphys_mat3@@@Z
+// @address 0x6666e0 ?get_inv_inertia_local@phys_box_motion@@UBAXAAVphys_mat3@@@Z
+// @address 0x666720 ?set_local_inv_inertia@phys_box_motion@@UAAXABVphys_mat3@@@Z
+// @address 0x666758 ?get_inv_inertia_world@phys_box_motion@@UBAXAAVphys_mat3@@@Z
+// @address 0x666888 ?apply_force@phys_box_motion@@UAAXMABVphys_vec4@@0@Z
+// @address 0x666570 ?fixup_loaded_box_motion@@YAXPAX@Z
+// @address 0x666960 ?apply_point_impulse@phys_box_motion@@UAAXABVphys_vec4@@0@Z
+// @address 0x666a38 ?apply_ang_impulse@phys_box_motion@@UAAXABVphys_vec4@@@Z
+// @address 0x6665a0 ?destroy_loaded_box_motion@@YAXPAX@Z
+// @address 0x666850 ?apply_force@phys_box_motion@@UAAXMABVphys_vec4@@@Z
+// @address 0x666590 ?get_box_motion_vtable@@YAPBXXZ
+// @address 0x6668e0 ?apply_torque@phys_box_motion@@UAAXMABVphys_vec4@@@Z
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include <string.h>
@@ -169,7 +169,7 @@ void phys_box_motion::apply_torque(float body_delta_time, const phys_vec4 &torqu
     apply_ang_impulse(scaled);
 }
 
-// @address 0x650358 ??0phys_box_motion@@QAA@ABVphys_vec4@@ABVphys_quat@@@Z
+// @address 0x6665d8 ??0phys_box_motion@@QAA@ABVphys_vec4@@ABVphys_quat@@@Z
 
 phys_box_motion::phys_box_motion(const phys_vec4 &position, const phys_quat &rotation)
     : phys_motion(position, rotation, false)

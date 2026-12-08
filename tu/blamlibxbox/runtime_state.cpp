@@ -1,8 +1,8 @@
 // blamlibxbox/runtime_state.obj: from the records 0x19c820 0x19c838 0x19c848 0x19c8d0
 // @flags /TP /O1
-// @address 0x19c820 ?allocate@c_runtime_state_allocation@@UAAPAXIPBD@Z
-// @address 0x19c848 ?runtime_state_malloc@@YAPAXPBD0J@Z
-// @address 0x19c8d0 ?runtime_state_data_new@@YAPAUs_data_array@@PBDJJ@Z
+// @address 0x1ac790 ?allocate@c_runtime_state_allocation@@UAAPAXIPBD@Z
+// @address 0x1ac7b8 ?runtime_state_malloc@@YAPAXPBD0J@Z
+// @address 0x1ac840 ?runtime_state_data_new@@YAPAUs_data_array@@PBDJJ@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -24,9 +24,9 @@ enum
 #endif
 };
 
-// @address 0x74b7ec g_no_allocation_storage
+// @address 0x76b824 g_no_allocation_storage
 c_no_allocation g_no_allocation_storage;
-// @address 0x74b80c g_runtime_state_allocation
+// @address 0x76b844 g_runtime_state_allocation
 c_runtime_state_allocation g_runtime_state_allocation;
 
 // ICF-folds into 0x42d298 (`li r3,0; blr`), so it takes no @address and must stay a bare `return 0`.
@@ -45,23 +45,23 @@ void *c_runtime_state_allocation::allocate(unsigned int size, const char *name)
     return runtime_state_malloc("", "", size);
 }
 
-// @address 0x19c838 ?runtime_state_initialize_for_new_map@@YAXXZ
+// @address 0x1ac7a8 ?runtime_state_initialize_for_new_map@@YAXXZ
 void runtime_state_initialize_for_new_map(void)
 {
     g_runtime_state_globals.valid = true;
 }
 
-// @address 0x5bec98 ?runtime_state_initialize@@YAXXZ
+// @address 0x233de8 ?runtime_state_initialize@@YAXXZ
 void runtime_state_initialize(void)
 {
 }
 
-// @address 0x5bec98 ?runtime_state_dispose@@YAXXZ
+// @address 0x233de8 ?runtime_state_dispose@@YAXXZ
 void runtime_state_dispose(void)
 {
 }
 
-// @address 0x5bec98 ?runtime_state_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?runtime_state_dispose_from_old_map@@YAXXZ
 void runtime_state_dispose_from_old_map(void)
 {
 }

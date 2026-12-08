@@ -48,61 +48,61 @@
 #include "networking/simulation/simulation_accessors.h"
 #include "networking/simulation/simulation_gamestate_encoding.h"
 #include "networking/replication/replication_entity.h"
-// @address 0x40a9e0 ?event_type_name@c_simulation_object_refresh_event_definition@@UAAPBDXZ
-// @address 0x220d10 ?compare_quantized_reals@c_bitstream@@SA_NMMMMJ_N0@Z
-// @address 0x220e68 ?compare_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0MMJ@Z
-// @address 0x221030 ?compare_axes@c_bitstream@@SA_NPBTreal_vector3d@@000@Z
-// @address 0x3ade48 ?simulation_compare_quantized_positions@@YA_NPBTreal_point3d@@0JPBTreal_rectangle3d@@@Z
-// @address 0x40d840 ?object_state_compare@c_simulation_object_entity_definition@@KA_NPAUs_simulation_object_state_data@@0@Z
-// @address 0x327bb0 ?unit_update_driver_and_gunner@@YAXJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
-// @address 0x74b700 ?global_origin3d@@3PBTreal_point3d@@B
-// @address 0x74b70c ?global_forward3d@@3PBTreal_vector3d@@B
-// @address 0x74b714 ?global_up3d@@3PBTreal_vector3d@@B
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x73e2dc ?object_type_definitions@@3PAPAUobject_type_definition@@A
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x3af138 ?simulation_gamestate_entity_get_object_index@@YAJJ@Z
-// @address 0x40eb58 ?simulation_write_definition_index@@YAXPBDPAVc_bitstream@@J@Z
-// @address 0x40ebd8 ?simulation_read_definition_index@@YAJPBDPAVc_bitstream@@@Z
-// @address 0x87af0 ?tag_try_and_get_unsafe@@YAPAXKJ@Z
-// @address 0x19d2e8 ?vectors3d_from_euler_angles3d@@YAXPATreal_vector3d@@0PBTreal_euler_angles3d@@@Z
-// @address 0x40a9f0 ?simulation_object_get_replicated_object_from_entity@@YAJJ@Z
-// @address 0x40acb0 ?entity_replication_required_for_view_activation@c_simulation_object_entity_definition@@UAA_NPBUs_simulation_entity@@@Z
-// @address 0x40ad10 ?build_creation_data@c_simulation_object_entity_definition@@UAAXJJPAX@Z
-// @address 0x40ad60 ?build_updated_state_data@c_simulation_object_entity_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
-// @address 0x40adf8 ?create_game_entity@c_simulation_object_entity_definition@@UAA_NJJPBXKJ0@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x40dd70 ?write_description_to_string@c_simulation_object_refresh_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0x40af28 ?update_game_entity@c_simulation_object_entity_definition@@UAA_NJKJPBX@Z
-// @address 0x40afb8 ?delete_game_entity@c_simulation_object_entity_definition@@UAA_NJ@Z
-// @address 0x40b058 ?promote_game_entity_to_authority@c_simulation_object_entity_definition@@UAA_NJ@Z
-// @address 0x40b0d0 ?gameworld_attachment_valid@c_simulation_object_entity_definition@@UAA_NJ@Z
-// @address 0x40c9d0 ?object_calculate_update_requirements@c_simulation_object_entity_definition@@KAXPBUs_simulation_entity@@PBUs_entity_update_data@@PAJ@Z
-// @address 0x40d178 ?object_update_decode@c_simulation_object_entity_definition@@KA_N_NPAKPAUs_simulation_object_state_data@@PAVc_bitstream@@0@Z
-// @address 0xa31c8 ?dequantize_real@@YAMJMMJ_N@Z
-// @address 0x12b7d0 ?valid_real_vector3d_axes2@@YA_NPBTreal_vector3d@@0@Z
-// @address 0x205af8 ?valid_real_point3d@@YA_NPBTreal_point3d@@@Z
-// @address 0x205af8 ?valid_real_vector3d@@YA_NPBTreal_vector3d@@@Z
-// @address 0x220b48 ?read_vector@c_bitstream@@QAAXPBDPATreal_vector3d@@MMJ@Z
-// @address 0x220c70 ?read_axes@c_bitstream@@QAAXPBDPATreal_vector3d@@1@Z
-// @address 0xa2b80 ?quantize_real@@YAJMMMJ_N0@Z
-// @address 0x220790 ?write_vector@c_bitstream@@QAAXPBDPBTreal_vector3d@@MMJ@Z
-// @address 0x2208b0 ?write_axes@c_bitstream@@QAAXPBDPBTreal_vector3d@@1@Z
-// @address 0x3adbd8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
-// @address 0x3adf70 ?simulation_write_quantized_node_space_position@@YAXPAVc_bitstream@@PBTreal_point3d@@W4e_simulation_node_space_encoding_type@@J@Z
-// @address 0x446e00 ?entity_is_active@c_simulation_view_telemetry_provider@@QBA_NJ@Z
-// @address 0x446e88 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
-// @address 0x446ef8 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
-// @address 0x446f80 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
-// @address 0x40cb38 ?object_update_encode@c_simulation_object_entity_definition@@KA_N_NKPAKPBUs_simulation_view_telemetry_data@@PBUs_simulation_object_state_data@@PAVc_bitstream@@J00@Z
-// @address 0x3adff0 simulation_read_quantized_node_space_position
+// @address 0x4214d0 ?event_type_name@c_simulation_object_refresh_event_definition@@UAAPBDXZ
+// @address 0x231858 ?compare_quantized_reals@c_bitstream@@SA_NMMMMJ_N0@Z
+// @address 0x2319b0 ?compare_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0MMJ@Z
+// @address 0x231b78 ?compare_axes@c_bitstream@@SA_NPBTreal_vector3d@@000@Z
+// @address 0x3c4258 ?simulation_compare_quantized_positions@@YA_NPBTreal_point3d@@0JPBTreal_rectangle3d@@@Z
+// @address 0x424340 ?object_state_compare@c_simulation_object_entity_definition@@KA_NPAUs_simulation_object_state_data@@0@Z
+// @address 0x33da00 ?unit_update_driver_and_gunner@@YAXJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
+// @address 0x76b738 ?global_origin3d@@3PBTreal_point3d@@B
+// @address 0x76b744 ?global_forward3d@@3PBTreal_vector3d@@B
+// @address 0x76b74c ?global_up3d@@3PBTreal_vector3d@@B
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x75e2f4 ?object_type_definitions@@3PAPAUobject_type_definition@@A
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x3c5548 ?simulation_gamestate_entity_get_object_index@@YAJJ@Z
+// @address 0x425660 ?simulation_write_definition_index@@YAXPBDPAVc_bitstream@@J@Z
+// @address 0x4256e0 ?simulation_read_definition_index@@YAJPBDPAVc_bitstream@@@Z
+// @address 0x97af0 ?tag_try_and_get_unsafe@@YAPAXKJ@Z
+// @address 0x1ad258 ?vectors3d_from_euler_angles3d@@YAXPATreal_vector3d@@0PBTreal_euler_angles3d@@@Z
+// @address 0x4214e0 ?simulation_object_get_replicated_object_from_entity@@YAJJ@Z
+// @address 0x4217a0 ?entity_replication_required_for_view_activation@c_simulation_object_entity_definition@@UAA_NPBUs_simulation_entity@@@Z
+// @address 0x421800 ?build_creation_data@c_simulation_object_entity_definition@@UAAXJJPAX@Z
+// @address 0x421850 ?build_updated_state_data@c_simulation_object_entity_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
+// @address 0x4218e8 ?create_game_entity@c_simulation_object_entity_definition@@UAA_NJJPBXKJ0@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x424878 ?write_description_to_string@c_simulation_object_refresh_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0x421a18 ?update_game_entity@c_simulation_object_entity_definition@@UAA_NJKJPBX@Z
+// @address 0x421aa8 ?delete_game_entity@c_simulation_object_entity_definition@@UAA_NJ@Z
+// @address 0x421b48 ?promote_game_entity_to_authority@c_simulation_object_entity_definition@@UAA_NJ@Z
+// @address 0x421bc0 ?gameworld_attachment_valid@c_simulation_object_entity_definition@@UAA_NJ@Z
+// @address 0x4234c0 ?object_calculate_update_requirements@c_simulation_object_entity_definition@@KAXPBUs_simulation_entity@@PBUs_entity_update_data@@PAJ@Z
+// @address 0x423c70 ?object_update_decode@c_simulation_object_entity_definition@@KA_N_NPAKPAUs_simulation_object_state_data@@PAVc_bitstream@@0@Z
+// @address 0xb2fa8 ?dequantize_real@@YAMJMMJ_N@Z
+// @address 0x13b740 ?valid_real_vector3d_axes2@@YA_NPBTreal_vector3d@@0@Z
+// @address 0x216240 ?valid_real_point3d@@YA_NPBTreal_point3d@@@Z
+// @address 0x216240 ?valid_real_vector3d@@YA_NPBTreal_vector3d@@@Z
+// @address 0x231690 ?read_vector@c_bitstream@@QAAXPBDPATreal_vector3d@@MMJ@Z
+// @address 0x2317b8 ?read_axes@c_bitstream@@QAAXPBDPATreal_vector3d@@1@Z
+// @address 0xb2960 ?quantize_real@@YAJMMMJ_N0@Z
+// @address 0x2312d8 ?write_vector@c_bitstream@@QAAXPBDPBTreal_vector3d@@MMJ@Z
+// @address 0x2313f8 ?write_axes@c_bitstream@@QAAXPBDPBTreal_vector3d@@1@Z
+// @address 0x3c3fe8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
+// @address 0x3c4380 ?simulation_write_quantized_node_space_position@@YAXPAVc_bitstream@@PBTreal_point3d@@W4e_simulation_node_space_encoding_type@@J@Z
+// @address 0x45d9d8 ?entity_is_active@c_simulation_view_telemetry_provider@@QBA_NJ@Z
+// @address 0x45da60 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
+// @address 0x45dad0 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
+// @address 0x45db58 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
+// @address 0x423628 ?object_update_encode@c_simulation_object_entity_definition@@KA_N_NKPAKPBUs_simulation_view_telemetry_data@@PBUs_simulation_object_state_data@@PAVc_bitstream@@J00@Z
+// @address 0x3c4400 simulation_read_quantized_node_space_position
 
 struct s_game_state;
 
@@ -189,7 +189,7 @@ long simulation_object_get_replicated_object_from_entity(long entity_index)
     return object_index;
 }
 
-// @address 0x40aac0 ?simulation_object_get_authoritative_entity_internal@@YAJJ_N@Z
+// @address 0x4215b0 ?simulation_object_get_authoritative_entity_internal@@YAJJ_N@Z
 long simulation_object_get_authoritative_entity_internal(long object_index, bool validate)
 {
     long result = -1;
@@ -213,7 +213,7 @@ long simulation_object_get_authoritative_entity_internal(long object_index, bool
     return result;
 }
 
-// @address 0x40abb8 ?simulation_object_get_predictive_entity_internal@@YAJJ_N@Z
+// @address 0x4216a8 ?simulation_object_get_predictive_entity_internal@@YAJJ_N@Z
 long simulation_object_get_predictive_entity_internal(long object_index, bool validate)
 {
     long result = -1;
@@ -365,7 +365,7 @@ static __forceinline float simulation_game_objects_scenario_object_get_scale(con
     return object->scale > 0.0f ? object->scale : 1.0f;
 }
 
-// @address 0x40b128 ?object_build_baseline_state_data@c_simulation_object_entity_definition@@KA_NPBUs_simulation_object_creation_data@@PAUs_simulation_object_state_data@@@Z
+// @address 0x421c18 ?object_build_baseline_state_data@c_simulation_object_entity_definition@@KA_NPBUs_simulation_object_creation_data@@PAUs_simulation_object_state_data@@@Z
 bool c_simulation_object_entity_definition::object_build_baseline_state_data(
     const s_simulation_object_creation_data *creation_data, s_simulation_object_state_data *state_data)
 {
@@ -449,7 +449,7 @@ static __forceinline real_vector3d *simulation_game_objects_transform_vector(con
     return result;
 }
 
-// @address 0x40b6c0 ?object_handle_update@c_simulation_object_entity_definition@@KAKJKPAUs_simulation_object_state_data@@@Z
+// @address 0x4221b0 ?object_handle_update@c_simulation_object_entity_definition@@KAKJKPAUs_simulation_object_state_data@@@Z
 unsigned long c_simulation_object_entity_definition::object_handle_update(
     long object_index, unsigned long update_mask, s_simulation_object_state_data *state_data)
 {
@@ -746,7 +746,7 @@ static __forceinline real_matrix4x3 *simulation_game_objects_object_get_node_mat
     return (real_matrix4x3 *)((char *)object + object->node_matrices_offset);
 }
 
-// @address 0x40bff0 ?object_apply_update@c_simulation_object_entity_definition@@IAAXJKPBUs_simulation_object_state_data@@@Z
+// @address 0x422ae0 ?object_apply_update@c_simulation_object_entity_definition@@IAAXJKPBUs_simulation_object_state_data@@@Z
 void c_simulation_object_entity_definition::object_apply_update(long object_index, unsigned long update_mask,
     const s_simulation_object_state_data *state_data)
 {
@@ -950,7 +950,7 @@ void c_simulation_object_entity_definition::object_apply_update(long object_inde
     }
 }
 
-// @address 0x40c818 ?object_creation_encode@c_simulation_object_entity_definition@@KAXPBUs_simulation_object_creation_data@@PAVc_bitstream@@_N@Z
+// @address 0x423308 ?object_creation_encode@c_simulation_object_entity_definition@@KAXPBUs_simulation_object_creation_data@@PAVc_bitstream@@_N@Z
 void c_simulation_object_entity_definition::object_creation_encode(const s_simulation_object_creation_data *creation_data,
     c_bitstream *packet, bool quantize)
 {
@@ -965,7 +965,7 @@ void c_simulation_object_entity_definition::object_creation_encode(const s_simul
     packet->write_integer("child-variant-index", creation_data->child_variant_index + 1, 5);
 }
 
-// @address 0x40c8e0 ?object_creation_decode@c_simulation_object_entity_definition@@KA_NPAUs_simulation_object_creation_data@@PAVc_bitstream@@_N@Z
+// @address 0x4233d0 ?object_creation_decode@c_simulation_object_entity_definition@@KA_NPAUs_simulation_object_creation_data@@PAVc_bitstream@@_N@Z
 bool c_simulation_object_entity_definition::object_creation_decode(s_simulation_object_creation_data *creation_data,
     c_bitstream *packet, bool quantize)
 {
@@ -1342,7 +1342,7 @@ bool c_simulation_object_entity_definition::object_state_compare(s_simulation_ob
     return equal;
 }
 
-// @address 0x40dc30 ?object_attach_to_initial_parent@c_simulation_object_entity_definition@@AAAXJPBUs_simulation_object_creation_data@@PBUs_simulation_object_state_data@@@Z
+// @address 0x424738 ?object_attach_to_initial_parent@c_simulation_object_entity_definition@@AAAXJPBUs_simulation_object_creation_data@@PBUs_simulation_object_state_data@@@Z
 void c_simulation_object_entity_definition::object_attach_to_initial_parent(
     long object_index, const s_simulation_object_creation_data *creation_data, const s_simulation_object_state_data *state_data)
 {
@@ -1371,7 +1371,7 @@ void c_simulation_object_entity_definition::object_attach_to_initial_parent(
     }
 }
 
-// @address 0x40dd60 ?calculate_relevance@c_simulation_object_refresh_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x424868 ?calculate_relevance@c_simulation_object_refresh_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_object_refresh_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
@@ -1448,7 +1448,7 @@ void c_simulation_object_refresh_event_definition::prepare_event_data_for_gamewo
 c_simulation_object_refresh_event_definition g_simulation_object_refresh_event_definition;
 #endif
 
-// @address 0x40b3a8 ?object_setup_placement_data@c_simulation_object_entity_definition@@KA_NPBUs_simulation_object_creation_data@@PBUs_simulation_object_state_data@@PAKPAUobject_placement_data@@@Z
+// @address 0x421e98 ?object_setup_placement_data@c_simulation_object_entity_definition@@KA_NPBUs_simulation_object_creation_data@@PBUs_simulation_object_state_data@@PAKPAUobject_placement_data@@@Z
 bool c_simulation_object_entity_definition::object_setup_placement_data(struct s_simulation_object_creation_data const *p0,
     struct s_simulation_object_state_data const *p1, unsigned long *p2, struct object_placement_data *p3)
 {
@@ -1499,7 +1499,7 @@ static __forceinline void simulation_game_objects_set_variant_flag(s_variant_obj
         variant_object->flags.m_storage &= ~mask;
 }
 
-// @address 0x40b530
+// @address 0x422020
 long c_simulation_object_entity_definition::object_create_object(const s_simulation_object_creation_data *creation_data,
     const s_simulation_object_state_data *state_data, unsigned long *flags, object_placement_data *placement_data)
 {

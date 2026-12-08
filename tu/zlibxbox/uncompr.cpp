@@ -1,6 +1,6 @@
 // zlibxbox/uncompr.obj: from the records 0x397660
 // @flags /TP /O2
-// @address 0x397660 uncompress2
+// @address 0x3ad580 uncompress2
 #include <string.h>
 #include "zlib/zlib.h"
 #include "zlib/blam_zlib_memory.h"

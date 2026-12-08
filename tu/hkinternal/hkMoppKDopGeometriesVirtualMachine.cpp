@@ -1,11 +1,11 @@
 // hkinternal/hkMoppKDopGeometriesVirtualMachine.obj: from the records 0x6a62e0 0x6a6308 0x6a6320 0x6a6338 0x6a6398 0x6a64d0 0x6a7488 0x6a74b8 0x6a7518
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x6a62e0 ?double_cut@@YAXAAVphys_kdop26@@W4dop_axis@1@MMAAM2@Z
-// @address 0x6a6308 ?shift_dop_low@@YAMAAVphys_kdop26@@W4dop_axis@1@M@Z
-// @address 0x6a6320 ?shift_dop_high@@YAMAAVphys_kdop26@@W4dop_axis@1@M@Z
-// @address 0x6a7488 ??0phys_bvh_kdop_vm@@QAA@XZ
-// @address 0x6a74b8 ??1phys_bvh_kdop_vm@@QAA@XZ
+// @address 0x6bc600 ?double_cut@@YAXAAVphys_kdop26@@W4dop_axis@1@MMAAM2@Z
+// @address 0x6bc628 ?shift_dop_low@@YAMAAVphys_kdop26@@W4dop_axis@1@M@Z
+// @address 0x6bc640 ?shift_dop_high@@YAMAAVphys_kdop26@@W4dop_axis@1@M@Z
+// @address 0x6bd7a8 ??0phys_bvh_kdop_vm@@QAA@XZ
+// @address 0x6bd7d8 ??1phys_bvh_kdop_vm@@QAA@XZ
 #include "phys/phys_base.h"
 #include <string.h>
 #include <vectorintrinsics.h>
@@ -15,8 +15,8 @@
 #include "phys/phys_bvh_kdop_vm.h"
 #include "phys/phys_err_stream.h"
 #include "phys/phys_error.h"
-// @address 0x17cbc k_phys_bvh_kdop_vm_source_file
-// @rdata 0x82017cbc..0x82017cfc
+// @address 0x17ccc k_phys_bvh_kdop_vm_source_file
+// @rdata 0x82017ccc..0x82017d0c
 const char k_phys_bvh_kdop_vm_source_file[64] = ".\\collide\\mopp\\machine\\hkMoppKDopGeometriesVirtualMachine.cpp";
 // @rdata-end
 #include "phys/phys_bvh_commands.h"
@@ -43,7 +43,7 @@ float shift_dop_high(phys_kdop26 &cut_kdop, phys_kdop26::dop_axis axis, float hi
     cut_kdop.set_dop_high(axis, high);
     return prev_high;
 }
-// @address 0x6a6338 ?push_kdop@phys_bvh_kdop_vm@@IAAXVphys_bool@@I@Z
+// @address 0x6bc658 ?push_kdop@phys_bvh_kdop_vm@@IAAXVphys_bool@@I@Z
 void phys_bvh_kdop_vm::push_kdop(phys_bool has_shape_key, unsigned int kdop_shape_key)
 {
     kdop_geometry *geometry = m_next_geometry;
@@ -66,7 +66,7 @@ static __forceinline void phys_bvh_kdop_vm_push_kdop(phys_bvh_kdop_vm::kdop_geom
     memcpy(&geometry->m_query_kdop, &current_kdop, sizeof(phys_kdop26));
     ++next;
 }
-// @address 0x6a6398 ?add_cast_hit@phys_bvh_kdop_vm@@IAAXIQBI@Z
+// @address 0x6bc6b8 ?add_cast_hit@phys_bvh_kdop_vm@@IAAXIQBI@Z
 void phys_bvh_kdop_vm::add_cast_hit(unsigned int id, unsigned int const *const properties)
 {
     if (m_keys.array_index_of(id) == -1)
@@ -81,7 +81,7 @@ void phys_bvh_kdop_vm::add_cast_hit(unsigned int id, unsigned int const *const p
     }
     if (m_kdop_query.m_has_hit) m_has_hit = true;
 }
-// @address 0x6a64d0 ?query_bvh_kdop_geoms_rec@phys_bvh_kdop_vm@@IAAXPBUphys_bvh_kdop_vm_query@1@PBE@Z
+// @address 0x6bc7f0 ?query_bvh_kdop_geoms_rec@phys_bvh_kdop_vm@@IAAXPBUphys_bvh_kdop_vm_query@1@PBE@Z
 void phys_bvh_kdop_vm::query_bvh_kdop_geoms_rec(const phys_bvh_kdop_vm_query *query, const unsigned char *PC)
 {
     phys_bvh_kdop_vm_query scaled_query;
@@ -269,7 +269,7 @@ void phys_bvh_kdop_vm::query_bvh_kdop_geoms_rec(const phys_bvh_kdop_vm_query *qu
         case PHYS_BVH_DOUBLE_CUT24_Z:
             {
                 simplex_dim = command - PHYS_BVH_DOUBLE_CUT24_X;
-                // match: 0x6a64d0: the byte cursor preserves read24 scratch-register coloring.
+                // match: 0x6bc7f0: the byte cursor preserves read24 scratch-register coloring.
                 const unsigned char *low_code_bytes = PC + 1;
                 split_low = float(read_u24(low_code_bytes)) * m_int_to_float_scale;
                 split_high = float(read_u24(PC + 4)) * m_int_to_float_scale;
@@ -463,7 +463,7 @@ copy_properties:
 
     }
 }
-// @address 0x6a7518 ?query_bvh@phys_bvh_kdop_vm@@QAAXPBVphys_bvh_bytecode@@ABUphys_bvh_kdop_query@@PAUphys_bvh_info@@@Z
+// @address 0x6bd838 ?query_bvh@phys_bvh_kdop_vm@@QAAXPBVphys_bvh_bytecode@@ABUphys_bvh_kdop_query@@PAUphys_bvh_info@@@Z
 void phys_bvh_kdop_vm::query_bvh(const phys_bvh_bytecode *code, const phys_bvh_kdop_query &kdop_query_input, phys_bvh_info *kdop_geometries)
 {
     m_next_geometry = kdop_geometries;

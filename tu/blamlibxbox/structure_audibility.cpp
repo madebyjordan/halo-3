@@ -1,8 +1,8 @@
 // blamlibxbox/structure_audibility.obj: from the records 0xfb4d0 0xfb5b0 0x127b38 0x290230
 // @flags /TP /O2 /Oc
-// @address 0xfb4d0 structure_get_cluster_ai_deafening
-// @address 0xfb5b0 structure_audibility_get_distance
-// @address 0x290230 ?structure_audibility_is_valid@@YA_NPBUstructure_bsp@@@Z
+// @address 0x10b398 structure_get_cluster_ai_deafening
+// @address 0x10b478 structure_audibility_get_distance
+// @address 0x2a16e0 ?structure_audibility_is_valid@@YA_NPBUstructure_bsp@@@Z
 
 #include "structures/structure_audibility.h"
 #include "structures/structure_bsp_tag.h"
@@ -65,7 +65,7 @@ float structure_audibility_get_distance(s_structure_cluster_mapping *mapping, un
     return result;
 }
 
-// @address 0x127b38 structure_audibility_get_cluster_distance
+// @address 0x137a20 structure_audibility_get_cluster_distance
 extern "C" float structure_audibility_get_cluster_distance(const structure_bsp *structure, int a, int b)
 {
     float result = 0.0f;
@@ -89,8 +89,8 @@ extern "C" float structure_audibility_get_cluster_distance(const structure_bsp *
     return result;
 }
 
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
 
 bool structure_audibility_is_valid(const structure_bsp *structure)
 {

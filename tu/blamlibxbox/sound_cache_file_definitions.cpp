@@ -16,15 +16,15 @@
 
 
 #include "sound/sound_cache_file_gestalt_globals.h"
-// @address 0x7e3640 g_sound_cache_file_gestalt
+// @address 0x8046c0 g_sound_cache_file_gestalt
 gestalt_globals g_sound_cache_file_gestalt;
 
 static __forceinline long sound_pitch_range_get_permutation_count(const s_cache_file_sound_pitch_range *range) {
     return g_sound_cache_file_gestalt.use_uncompressed_permutation_counts ? range->uncompressed_permutation_count : range->permutation_count;
 }
 
-// @address 0x8a1eaf g_cache_files_globals
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f07 g_cache_files_globals
+// @address 0x8c3f05 g_utility_drive_mounted
 
 unsigned long sound_pitch_range_get_runtime_permutation_flags(const s_cache_file_sound_definition *definition,const s_cache_file_sound_pitch_range *range) {
     unsigned long flags = 0;

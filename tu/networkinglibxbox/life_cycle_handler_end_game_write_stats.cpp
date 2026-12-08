@@ -52,21 +52,21 @@
 #include "networking/session/network_session_interface_user_externs.h"
 #include "networking/network_configuration.h"
 #include "networking/network_configuration_types.h"
-// @address 0x3e2e98 ?update_for_state_transition@c_life_cycle_state_handler_end_game_write_stats@@UAA?AW4e_life_cycle_state_transition_type@@XZ
-// @address 0x3e2f40 ?enter@c_life_cycle_state_handler_end_game_write_stats@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
-// @address 0x3e2ff8 ?exit@c_life_cycle_state_handler_end_game_write_stats@@UAAXPAVc_life_cycle_state_handler@@@Z
-// @address 0x3e3018 ?game_get_stats_write_desire@c_life_cycle_state_handler_end_game_write_stats@@AAA?AW4e_end_game_stats_write_desire@@XZ
-// @address 0x3e32b8 ?update_write_stats@c_life_cycle_state_handler_end_game_write_stats@@AAAXXZ
+// @address 0x3fbbf0 ?update_for_state_transition@c_life_cycle_state_handler_end_game_write_stats@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3fbc98 ?enter@c_life_cycle_state_handler_end_game_write_stats@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3fbd50 ?exit@c_life_cycle_state_handler_end_game_write_stats@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x3fbd70 ?game_get_stats_write_desire@c_life_cycle_state_handler_end_game_write_stats@@AAA?AW4e_end_game_stats_write_desire@@XZ
+// @address 0x3fc010 ?update_write_stats@c_life_cycle_state_handler_end_game_write_stats@@AAAXXZ
 struct s_game_results;
 
 enum e_end_game_write_stats_flags {
     _write_started_bit = 2, _write_completed_bit = 3, _write_blocked_bit = 4, _all_completed_bit = 13
 };
-// @address 0xf283c8 g_network_session_interface_local_users
+// @address 0xf84c08 g_network_session_interface_local_users
 namespace {
 
 }
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 struct s_networking_join_data;
 class c_life_cycle_state_manager;
 e_life_cycle_state_transition_type c_life_cycle_state_handler_end_game_write_stats::update_for_state_transition() {
@@ -185,7 +185,7 @@ static __forceinline void life_cycle_handler_end_game_write_stats_mark_complete(
 {
     g_network_session_interface_local_users[0].flags |= 1;
 }
-// @address 0x3e29f0 ?update@c_life_cycle_state_handler_end_game_write_stats@@UAAXXZ
+// @address 0x3fb748 ?update@c_life_cycle_state_handler_end_game_write_stats@@UAAXXZ
 void c_life_cycle_state_handler_end_game_write_stats::update()
 {
     c_network_session *session = get_manager()->get_active_squad_session();
@@ -300,7 +300,7 @@ void c_life_cycle_state_handler_end_game_write_stats::update()
     }
 }
 
-// @address 0x3e2ff8 ?exit@c_life_cycle_state_handler_leaving@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x3fbd50 ?exit@c_life_cycle_state_handler_leaving@@UAAXPAVc_life_cycle_state_handler@@@Z
 void c_life_cycle_state_handler_leaving::exit(c_life_cycle_state_handler *to_handler)
 {
     if (main_game_globals.game_change_in_progress) return;

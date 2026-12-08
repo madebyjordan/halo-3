@@ -8,14 +8,14 @@
 #include <string.h>
 #include "interface/user_interface_messages.h"
 #include "interface/c_deletable.h"
-// @address 0x59ffb8 XShowDeviceSelectorUI
-// @address 0x483310 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
-// @address 0x8a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
-// @address 0x20e6a0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x2f5e40 ?get_device_data@c_storage_device@@SA_NKPAW4e_storage_device_type@@PA_K1PA_W@Z
-// @address 0x284ff0 ?begin_enumeration@c_content_catalogue@@QAA_NXZ
-// @address 0x494790 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
+// @address 0x5b6158 XShowDeviceSelectorUI
+// @address 0x49a5e8 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
+// @address 0x9a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
+// @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x30bcf8 ?get_device_data@c_storage_device@@SA_NKPAW4e_storage_device_type@@PA_K1PA_W@Z
+// @address 0x296438 ?begin_enumeration@c_content_catalogue@@QAA_NXZ
+// @address 0x4aba70 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
 #include <stdlib.h>
 #include "interface/gui_screens/scoreboard/gui_screen_scoreboard.h"
 #include "interface/user_interface_memory.h"
@@ -64,7 +64,7 @@ static __forceinline void c_storage_device_clear_controller_flag(long index)
 {
     controller_get((e_controller_index)index)->flags.set(_controller_state_storage_device_selected, false);
 }
-// @address 0x2f5ab8 ?failure@c_storage_device_selector_overlapped_task@@UAAXKKK@Z
+// @address 0x30b900 ?failure@c_storage_device_selector_overlapped_task@@UAAXKKK@Z
 void c_storage_device_selector_overlapped_task::failure(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error) {
     if (overlapped_error == 0x65b && overlapped_extended_error == 0x4c7) {
         m_storage_device->cancel_and_release();
@@ -85,7 +85,7 @@ void c_storage_device_selector_overlapped_task::failure(unsigned long calling_re
 
 void c_storage_device::select_device(unsigned long storage_bytes)
 {
-    // match: 0x2f5bb8: task-field store folds storage_bytes to 0xa00000 (lis r7,160); without __assume c2 stores the r4 parameter
+    // match: 0x30ba00: task-field store folds storage_bytes to 0xa00000 (lis r7,160); without __assume c2 stores the r4 parameter
     __assume(storage_bytes == 0xa00000);
     if (!is_being_selected()) {
         release();

@@ -1,9 +1,9 @@
 // hkvisualize/hkDisplayGeometry.obj: from the records 0x6bc5e8 0x6bc6a0
 // @compiler xdk6130
 // @flags /TP /O2
-// @address 0x6bc6a0 ??1phys_display_geometry@@UAA@XZ
-// @address 0x6bc5e8 ??_Gphys_geometry@@QAAPAXI@Z
-// @address 0x618170 ??1phys_geometry@@QAA@XZ
+// @address 0x6d2960 ??1phys_display_geometry@@UAA@XZ
+// @address 0x6d28a8 ??_Gphys_geometry@@QAAPAXI@Z
+// @address 0x62e370 ??1phys_geometry@@QAA@XZ
 #include "physics/havok_memory.h"
 #include "phys/phys_base.h"
 

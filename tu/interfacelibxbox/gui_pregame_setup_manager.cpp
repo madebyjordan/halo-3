@@ -1,9 +1,9 @@
 // interfacelibxbox/gui_pregame_setup_manager.obj: from the records 0x19f8a0 0x4790c8 0x4a1bb0 0x4a1e00 0x4a2a20 0x4a2b10 0x4a2d18 0x4a2f48 0x4c73d8 0x70a6e0 0x4a1f10
 // @compiler xdk6130
 // @flags /TP /O2
-// @address 0x19f8a0 ?global_preferences_set_last_game_setup@@YAXPBUs_gui_game_setup_storage@@@Z
-// @address 0x19f3b0 ??0c_thread_globals_lock@@QAA@XZ
-// @address 0x19f408 ??1c_thread_globals_lock@@QAA@XZ
+// @address 0x1af810 ?global_preferences_set_last_game_setup@@YAXPBUs_gui_game_setup_storage@@@Z
+// @address 0x1af320 ??0c_thread_globals_lock@@QAA@XZ
+// @address 0x1af378 ??1c_thread_globals_lock@@QAA@XZ
 
 #include "main/levels_map_datum_types.h"
 #include "networking/online/online_cached_user.h"
@@ -266,7 +266,7 @@ void global_preferences_set_last_game_setup(const s_gui_game_setup_storage *last
  }
 }
 
-// @address 0x4a1bb0 ?get_selected_item_title@c_gui_pregame_setup_manager@@SA_NPA_WJW4e_gui_selected_item_type@@@Z
+// @address 0x4b9108 ?get_selected_item_title@c_gui_pregame_setup_manager@@SA_NPA_WJW4e_gui_selected_item_type@@@Z
 bool c_gui_pregame_setup_manager::get_selected_item_title(wchar_t *title, long title_length, e_gui_selected_item_type type)
 {
     c_static_wchar_string<1024> string;
@@ -320,7 +320,7 @@ bool c_gui_pregame_setup_manager::get_selected_item_title(wchar_t *title, long t
         case _network_advertise_xbox_live_invite_only: string_id = _pregame_lobby_string_network_mode_xbox_live_advertise_invite_only; break;
         case _network_advertise_system_link: string_id = _pregame_lobby_string_network_mode_system_link_advertise; break;
         case _network_advertise_offline: string_id = _pregame_lobby_string_network_mode_offline; break;
-        // match: 0x4a1bb0: unreachable hint omits dead branch check
+        // match: 0x4b9108: unreachable hint omits dead branch check
         default: __assume(0);
         }
         if (user_interface_global_string_get(string_id, (unsigned short *)advertisement_string.m_string))
@@ -334,14 +334,14 @@ bool c_gui_pregame_setup_manager::get_selected_item_title(wchar_t *title, long t
         break;
     }
     default:
-        // match: 0x4a1bb0: unreachable hint omits dead branch check
+        // match: 0x4b9108: unreachable hint omits dead branch check
         __assume(0);
     }
     string.copy_to(title, title_length);
     return true;
 }
 
-// @address 0x4a1e00 ?get_selected_item_category_id@c_gui_pregame_setup_manager@@QAAJW4e_gui_selected_item_type@@@Z
+// @address 0x4b9358 ?get_selected_item_category_id@c_gui_pregame_setup_manager@@QAAJW4e_gui_selected_item_type@@@Z
 long c_gui_pregame_setup_manager::get_selected_item_category_id(e_gui_selected_item_type type)
 {
     long result = -1;
@@ -388,20 +388,20 @@ long c_gui_pregame_setup_manager::get_selected_item_category_id(e_gui_selected_i
             case _network_advertise_xbox_live_invite_only: result = 0; break;
             case _network_advertise_system_link: result = 1; break;
             case _network_advertise_offline: result = 2; break;
-            // match: 0x4a1e00: unreachable hint omits dead branch check
+            // match: 0x4b9358: unreachable hint omits dead branch check
             default: __assume(0);
             }
             break;
         }
         default:
-            // match: 0x4a1e00: unreachable hint omits dead branch check
+            // match: 0x4b9358: unreachable hint omits dead branch check
             __assume(0);
         }
     }
     return result;
 }
 
-// @address 0x4a2a20 ?change_advertisement_mode@c_gui_pregame_setup_manager@@AAAXW4e_gui_network_session_advertisement_mode@@W4e_network_session_class@@1J@Z
+// @address 0x4b9fc0 ?change_advertisement_mode@c_gui_pregame_setup_manager@@AAAXW4e_gui_network_session_advertisement_mode@@W4e_network_session_class@@1J@Z
 void c_gui_pregame_setup_manager::change_advertisement_mode(e_gui_network_session_advertisement_mode advertisement_mode,
     e_network_session_class session_class, e_network_session_class session_class2, long parent_screen_index)
 {
@@ -456,7 +456,7 @@ static __forceinline bool gui_pregame_setup_manager_is_everyone_online_enabled()
     return result;
 }
 
-// @address 0x4a2b10 ?set_default_privacy@c_gui_pregame_setup_manager@@CAXW4e_gui_game_mode@@_N@Z
+// @address 0x4ba0b0 ?set_default_privacy@c_gui_pregame_setup_manager@@CAXW4e_gui_game_mode@@_N@Z
 void c_gui_pregame_setup_manager::set_default_privacy(e_gui_game_mode, bool is_new_session)
 {
     bool everyone_online = gui_pregame_setup_manager_is_everyone_online_enabled() && online_local_xuid_is_online_enabled();
@@ -475,12 +475,12 @@ static __forceinline bool pregame_setup_controller_in_use(const c_controller_int
 {
     return ((const c_controller_interface *)controller)->is_signed_in_to_machine() || _rotl(controller->flags, 30) & 1;
 }
-// @address 0x19a840 ??0game_options@@QAA@XZ
-// @address 0x19c310 ?game_state_read_game_options_from_persistent_storage_blocking@@YA_NW4e_controller_index@@PAUgame_options@@@Z
+// @address 0x1aa7a8 ??0game_options@@QAA@XZ
+// @address 0x1ac280 ?game_state_read_game_options_from_persistent_storage_blocking@@YA_NW4e_controller_index@@PAUgame_options@@@Z
 // XDK C++03 unions cannot contain game_options or c_game_variant constructors.
 // These overlapping buffers are filled by the storage and setup APIs.
 
-// @address 0x4a2f48 gui_pregame_setup_manager_apply_pending_setup
+// @address 0x4ba4e8 gui_pregame_setup_manager_apply_pending_setup
 extern "C" void gui_pregame_setup_manager_apply_pending_setup(c_gui_pregame_setup_manager *manager, s_pregame_setup_params *setup)
 {
     unsigned char *item_locked = manager->m_item_locked;
@@ -765,14 +765,14 @@ extern "C" void gui_pregame_setup_manager_apply_pending_setup(c_gui_pregame_setu
         user_interface_squad_set_film(&request_setup.theater.film.film_type, session_class == _network_session_class_xbox_live);
         break;
     }
-    // match: 0x4a2f48: unreachable hint omits dead branch check
+    // match: 0x4ba4e8: unreachable hint omits dead branch check
     default: __assume(0);
     }
     for (long controller = 0; controller < 4; controller++)
         user_interface_controller_update_network_properties((e_controller_index)controller);
 }
 
-// @address 0x4c73d8 gui_pregame_setup_manager_get_film_map_title
+// @address 0x4df538 gui_pregame_setup_manager_get_film_map_title
 extern "C" bool gui_pregame_setup_manager_get_film_map_title(void *context, wchar_t *output, long capacity)
 {
     bool result = false;
@@ -787,19 +787,19 @@ extern "C" bool gui_pregame_setup_manager_get_film_map_title(void *context, wcha
     return result;
 }
 
-// @address 0x8a3c0 ?ustrnzcpy@@YAPA_WPA_WPB_WJ@Z
-// @address 0x4eb608 ?find_title_and_description@c_gui_difficulty_selected_item@@SA_NW4e_campaign_difficulty_level@@PAV?$c_static_wchar_string@$0EAA@@@1@Z
-// @address 0x3b4e98 ?network_life_cycle_session_get_map@@YA_NPAW4e_campaign_id@@PAW4e_map_id@@@Z
-// @address 0x495440 ?network_squad_session_get_hopper@@YAGXZ
-// @address 0x46d740 ?user_interface_game_settings_get_campaign_difficulty@@YA?AW4e_campaign_difficulty_level@@XZ
-// @address 0x3b5178 ?user_interface_game_settings_get_game_variant@@YAPBVc_game_variant@@XZ
-// @address 0x3b52f8 user_interface_game_settings_try_and_get_map_variant
-// @address 0x1e7238 levels_try_and_get_datum
-// @address 0x1bfeb8 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
-// @address 0x4835a0 user_interface_global_string_get
-// @address 0x4795f8 ?user_interface_networking_get_session_advertisement@@YA?AW4e_gui_network_session_advertisement_mode@@XZ
+// @address 0x9a3c0 ?ustrnzcpy@@YAPA_WPA_WPB_WJ@Z
+// @address 0x505410 ?find_title_and_description@c_gui_difficulty_selected_item@@SA_NW4e_campaign_difficulty_level@@PAV?$c_static_wchar_string@$0EAA@@@1@Z
+// @address 0x3cb2b0 ?network_life_cycle_session_get_map@@YA_NPAW4e_campaign_id@@PAW4e_map_id@@@Z
+// @address 0x4ac720 ?network_squad_session_get_hopper@@YAGXZ
+// @address 0x484620 ?user_interface_game_settings_get_campaign_difficulty@@YA?AW4e_campaign_difficulty_level@@XZ
+// @address 0x3cb590 ?user_interface_game_settings_get_game_variant@@YAPBVc_game_variant@@XZ
+// @address 0x3cb710 user_interface_game_settings_try_and_get_map_variant
+// @address 0x1f7700 levels_try_and_get_datum
+// @address 0x1cfd40 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
+// @address 0x49a850 user_interface_global_string_get
+// @address 0x490570 ?user_interface_networking_get_session_advertisement@@YA?AW4e_gui_network_session_advertisement_mode@@XZ
 
-// @address 0x4790c8 gui_pregame_setup_manager_initialize_squad_for_mode
+// @address 0x490040 gui_pregame_setup_manager_initialize_squad_for_mode
 bool gui_pregame_setup_manager_initialize_squad_for_mode(long game_mode)
 {
     bool success = true;
@@ -827,7 +827,7 @@ bool gui_pregame_setup_manager_initialize_squad_for_mode(long game_mode)
     return success;
 }
 
-// @address 0x4a2d18 gui_pregame_setup_manager_save_current_setup
+// @address 0x4ba2b8 gui_pregame_setup_manager_save_current_setup
 extern "C" void gui_pregame_setup_manager_save_current_setup(long mode, const void *stored_setup, s_pregame_setup_params *storage)
 {
     const s_pregame_stored_setup_layout *source = static_cast<const s_pregame_stored_setup_layout *>(stored_setup);
@@ -927,7 +927,7 @@ static __forceinline bool gui_pregame_setup_manager_any_online_user()
 }
 
 
-// @address 0x4a1f10 ?set_selected_item@c_gui_pregame_setup_manager@@QAAXW4e_controller_index@@PBVc_gui_selected_item@@_NJ@Z
+// @address 0x4b9468 ?set_selected_item@c_gui_pregame_setup_manager@@QAAXW4e_controller_index@@PBVc_gui_selected_item@@_NJ@Z
 void c_gui_pregame_setup_manager::set_selected_item(
     e_controller_index controller_index, const c_gui_selected_item *selected_item, bool locked, long parent_screen_index)
 {
@@ -1217,7 +1217,7 @@ void c_gui_pregame_setup_manager::set_selected_item(
         break;
     }
     default:
-        // match: 0x4a1f10: unreachable hint omits dead branch check
+        // match: 0x4b9468: unreachable hint omits dead branch check
         __assume(0);
     }
     if (setup_changed)

@@ -1,10 +1,10 @@
 // OBJ: hkbase/hkWin32Semaphore.obj from the records 0x60c4e8 0x60c528 0x60c530 0x60c540
 // @compiler xdk6130
 // @flags /TP /O1
-// @address 0x60c4e8 ??0phys_semaphore@@QAA@HH@Z
-// @address 0x60c528 ??1phys_semaphore@@QAA@XZ
-// @address 0x60c530 ?acquire_semaphore@phys_semaphore@@QAAXXZ
-// @address 0x60c540 ?release@phys_semaphore@@QAAXH@Z
+// @address 0x622680 ??0phys_semaphore@@QAA@HH@Z
+// @address 0x6226c0 ??1phys_semaphore@@QAA@XZ
+// @address 0x6226c8 ?acquire_semaphore@phys_semaphore@@QAAXXZ
+// @address 0x6226d8 ?release@phys_semaphore@@QAAXH@Z
 #include <xtl.h>
 
 #include "phys/phys_semaphore.h"

@@ -7,12 +7,12 @@
 #include "multithreading/synchronization_types.h"
 #include "multithreading/thread_tls.h"
 
-// @address 0x70d394 RtlEnterCriticalSection
-// @address 0x70d3a4 RtlLeaveCriticalSection
-// @address 0x70d4a4 RtlTryEnterCriticalSection
-// @address 0x70d474 RtlInitializeCriticalSectionAndSpinCount
-// @address 0x81708 WaitForSingleObjectEx
-// @address 0x88ec0 ReleaseSemaphore
+// @address 0x723564 RtlEnterCriticalSection
+// @address 0x723574 RtlLeaveCriticalSection
+// @address 0x723674 RtlTryEnterCriticalSection
+// @address 0x723644 RtlInitializeCriticalSectionAndSpinCount
+// @address 0x91708 WaitForSingleObjectEx
+// @address 0x98ec0 ReleaseSemaphore
 #include "multithreading/synchronization_runtime.h"
 
 struct s_critical_section_definition
@@ -32,7 +32,7 @@ struct s_event_definition
     unsigned char initial_state;
 };
 #include "multithreading/semaphore_definitions.h"
-// @address 0x74b1c0 g_critical_section_definitions
+// @address 0x76b1f8 g_critical_section_definitions
 static s_critical_section_definition g_critical_section_definitions[58] = {
     { "CS:Event Logs", 0 },
     { "CS:Data Mine", 0 },
@@ -93,13 +93,13 @@ static s_critical_section_definition g_critical_section_definitions[58] = {
     { "CS:DSP-Radio", 0 },
     { "CS:Global Prefs", 0 },
 };
-// @address 0x74b390 g_mutex_definitions
+// @address 0x76b3c8 g_mutex_definitions
 static s_mutex_definition g_mutex_definitions[3] = {
     { "MTX:AsyncFree", 0 },
     { "MTX:AsyncWork", 0 },
     { "MTX:DataMine", 0 },
 };
-// @address 0x74b3a8 g_event_definitions
+// @address 0x76b3e0 g_event_definitions
 static s_event_definition g_event_definitions[7] = {
     { "EV:CSeriesEvent", 1, 0 },
     { "EV:UploadDebug", 1, 0 },
@@ -109,7 +109,7 @@ static s_event_definition g_event_definitions[7] = {
     { "EV:SoundRenderDeferredStart", 0, 0 },
     { "EV:SoundRenderDeferredComplete", 0, 1 },
 };
-// @address 0x74b3e0 g_semaphore_definitions
+// @address 0x76b418 g_semaphore_definitions
 static s_semaphore_definition g_semaphore_definitions[5] = {
     { "S4:AsyncWork", 0, 25, 1 },
     { "S4:EventRW", 0, 9, 0 },
@@ -133,7 +133,7 @@ static __forceinline s_synchronization_globals &synchronization_globals()
     return g_synch_globals;
 }
 
-// match: 0x81638, 0x1c1dd8: twin inlines the wait here; calling 0x1c1d80 directly emits bl (full-image marks called @address functions noinline)
+// match: 0x91638, 0x1d1c08: twin inlines the wait here; calling 0x1c1d80 directly emits bl (full-image marks called @address functions noinline)
 static __forceinline bool wait_for_single_object_internal_helper(void *handle, unsigned long timeout_in_milliseconds)
 {
     if (handle) {
@@ -150,13 +150,13 @@ static __forceinline bool wait_for_single_object_internal_helper(void *handle, u
     }
 }
 
-// @address 0x1c1d80 ?wait_for_single_object_internal@@YA_NPAXK@Z
+// @address 0x1d1bb0 ?wait_for_single_object_internal@@YA_NPAXK@Z
 bool wait_for_single_object_internal(void *handle, unsigned long timeout_in_milliseconds)
 {
     return wait_for_single_object_internal_helper(handle, timeout_in_milliseconds);
 }
 
-// @address 0x81638 ?internal_mutex_take@@YAXJ@Z
+// @address 0x91638 ?internal_mutex_take@@YAXJ@Z
 void internal_mutex_take(long mutex_id)
 {
     bool result = wait_for_single_object_internal_helper(synchronization_globals().mutexes[mutex_id].handle, ~0UL);
@@ -164,7 +164,7 @@ void internal_mutex_take(long mutex_id)
         synchronization_globals().mutexes[mutex_id].increment_lock_count(get_current_thread_index());
 }
 
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
 void internal_critical_section_enter(long index)
 {
     volatile long *owner_thread;
@@ -173,7 +173,7 @@ void internal_critical_section_enter(long index)
     _InterlockedExchange(owner_thread, get_current_thread_index());
     _InterlockedIncrement(owner_thread + 1);
 }
-// @address 0x141df8 ?internal_semaphore_release@@YAJJ@Z
+// @address 0x151e68 ?internal_semaphore_release@@YAJJ@Z
 long internal_semaphore_release(long semaphore_id)
 {
     long previous_count = 0;
@@ -185,7 +185,7 @@ long internal_semaphore_release(long semaphore_id)
     return previous_count;
 }
 
-// @address 0x142278 ?internal_critical_section_try_and_enter@@YA_NJ@Z
+// @address 0x1522e8 ?internal_critical_section_try_and_enter@@YA_NJ@Z
 bool internal_critical_section_try_and_enter(long critical_section_id)
 {
     long result = 1;
@@ -197,8 +197,8 @@ bool internal_critical_section_try_and_enter(long critical_section_id)
     return result != 0;
 }
 
-// @address 0x1c19c0 ??0s_synchronization_globals@@QAA@XZ
-// match: 0x1c19c0: singleton global constructor specialization
+// @address 0x1d17f0 ??0s_synchronization_globals@@QAA@XZ
+// match: 0x1d17f0: singleton global constructor specialization
 s_synchronization_globals::s_synchronization_globals() : initialized((__assume(this == &g_synch_globals), false))
 {
 }
@@ -209,7 +209,7 @@ static __forceinline void synchronization_set_lock_count(c_synchronization_objec
     _InterlockedExchange(&object->lock_count.value, count);
 }
 
-// @address 0x1c1dd8 ?internal_semaphore_take@@YAXJ@Z
+// @address 0x1d1c08 ?internal_semaphore_take@@YAXJ@Z
 void internal_semaphore_take(long semaphore_id)
 {
     bool result = wait_for_single_object_internal_helper(synchronization_globals().semaphores[semaphore_id].handle, ~0UL);
@@ -219,7 +219,7 @@ void internal_semaphore_take(long semaphore_id)
     }
 }
 
-// @address 0x1c1e98 ?internal_critical_section_leave@@YAXJJ@Z
+// @address 0x1d1cc8 ?internal_critical_section_leave@@YAXJJ@Z
 void internal_critical_section_leave(long thread_index, long critical_section_id)
 {
     if (g_synch_globals.critical_sections[critical_section_id].get_locking_thread() == thread_index) {
@@ -267,7 +267,7 @@ static __forceinline void synchronization_release_thread_critical_sections()
             internal_critical_section_leave(thread_index, critical_section_id);
     }
 }
-// @address 0x1c1f40 synchronization_release_thread_locks
+// @address 0x1d1d70 synchronization_release_thread_locks
 extern "C" void synchronization_release_thread_locks()
 {
     if (synchronization_globals().initialized) {
@@ -277,7 +277,7 @@ extern "C" void synchronization_release_thread_locks()
     }
 }
 
-// @address 0x1c20b8 ?synchronization_leave_registered_sections@@YAXXZ
+// @address 0x1d1ee8 ?synchronization_leave_registered_sections@@YAXXZ
 void synchronization_leave_registered_sections()
 {
     if (synchronization_globals().initialized) {
@@ -292,19 +292,19 @@ void synchronization_leave_registered_sections()
         internal_critical_section_leave(thread_index, 23);
     }
 }
-// @address 0x80608 GetTickCount
-// @address 0x59e430 SwitchToThread
+// @address 0x90608 GetTickCount
+// @address 0x5b45d0 SwitchToThread
 static __forceinline bool switch_to_thread() {
     bool result = false;
     if (SwitchToThread()) result = true;
     return result;
 }
-// @address 0x1c2158 ??0c_critical_section_scope@@QAA@JJPA_N@Z
+// @address 0x1d1f88 ??0c_critical_section_scope@@QAA@JJPA_N@Z
 c_critical_section_scope::c_critical_section_scope(long critical_section, long timeout_in_milliseconds, bool *out_lock_acquired)
 {
-    // match: 0x1c2158: caller constant specialization for critical_section
+    // match: 0x1d1f88: caller constant specialization for critical_section
     __assume(critical_section == 29);
-    // match: 0x1c2158: caller constant specialization for timeout_in_milliseconds
+    // match: 0x1d1f88: caller constant specialization for timeout_in_milliseconds
     __assume(timeout_in_milliseconds == 1000);
     m_critical_section = critical_section;
     m_locked = false;
@@ -321,7 +321,7 @@ c_critical_section_scope::c_critical_section_scope(long critical_section, long t
     } while (GetTickCount() < timeout);
 }
 
-// @address 0x1c1b50 ?initialize_synchronization_objects@@YAXXZ
+// @address 0x1d1980 ?initialize_synchronization_objects@@YAXXZ
 void initialize_synchronization_objects()
 {
     s_synchronization_globals &globals = synchronization_globals();

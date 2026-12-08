@@ -1,9 +1,9 @@
 // blamlibxbox/hashtable.obj: from the records 0x286f08 0x286fb0 0x2870a0 0x287140
 // @flags /TP /O2 /Oc
-// @address 0x286f08 hash_table_reset
-// @address 0x286fb0 hash_table_add
-// @address 0x2870a0 ?hash_table_find_internal@@YAPAUs_hash_table_bucket@@PAUs_hash_table@@PBX@Z
-// @address 0x287140 ?hash_table_remove@@YA_NPAUs_hash_table@@PBX@Z
+// @address 0x2983d0 hash_table_reset
+// @address 0x298478 hash_table_add
+// @address 0x298568 ?hash_table_find_internal@@YAPAUs_hash_table_bucket@@PAUs_hash_table@@PBX@Z
+// @address 0x298608 ?hash_table_remove@@YA_NPAUs_hash_table@@PBX@Z
 #include <string.h>
 #include "memory/hashtable.h"
 #include "memory/hashtable_types.h"

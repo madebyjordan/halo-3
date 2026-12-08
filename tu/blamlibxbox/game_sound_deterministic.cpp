@@ -30,16 +30,16 @@
 #endif
 #include "cache/restricted_memory_registration.h"
 #include "cache/restricted_memory_regions_inline.h"
-// @address 0x23dc08 game_sound_deterministic_set_region_address
-// @address 0x23dcf8 ?game_sound_deterministic_pick_permutation@@YAXJPAUs_game_sound_deterministic_permutation@@PA_N@Z
-// @address 0x23dcb0 ?game_sound_deterministic_initialize_for_new_map@@YAXXZ
-// @address 0x23e0f0 ?game_sound_deterministic_permutation_valid@@YA_NJPBUs_game_sound_deterministic_permutation@@@Z
-// @address 0x23dff8 ?game_sound_deterministic_get_permutation_playing_time@@YAMJPBUs_game_sound_deterministic_permutation@@@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0xf8500 ?sound_class_get@@YAPBUsound_class_definition@@F@Z
-// @address 0x1f6600 ?sound_definition_get_permutation_play_time@@YAMJJJ@Z
-// @address 0x1f6a88 sound_definition_get_permutation_play_time_for_language
-// @address 0x7e3640 g_sound_cache_file_gestalt
+// @address 0x24e7b8 game_sound_deterministic_set_region_address
+// @address 0x24e8a8 ?game_sound_deterministic_pick_permutation@@YAXJPAUs_game_sound_deterministic_permutation@@PA_N@Z
+// @address 0x24e860 ?game_sound_deterministic_initialize_for_new_map@@YAXXZ
+// @address 0x24eca0 ?game_sound_deterministic_permutation_valid@@YA_NJPBUs_game_sound_deterministic_permutation@@@Z
+// @address 0x24eba8 ?game_sound_deterministic_get_permutation_playing_time@@YAMJPBUs_game_sound_deterministic_permutation@@@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1083c8 ?sound_class_get@@YAPBUsound_class_definition@@F@Z
+// @address 0x206670 ?sound_definition_get_permutation_play_time@@YAMJJJ@Z
+// @address 0x2071d8 sound_definition_get_permutation_play_time_for_language
+// @address 0x8046c0 g_sound_cache_file_gestalt
 
 
 // Registers a field in restricted region 1 and publishes its thread-local address.
@@ -48,18 +48,18 @@
 #include "tag_files/tag_types.h"
 
 extern "C" {
-// @address 0x3e9b4 k_game_sound_deterministic_allocation_name
-// @rdata 0x8203e9b4..0x8203e9d8
+// @address 0x3eff4 k_game_sound_deterministic_allocation_name
+// @rdata 0x8203eff4..0x8203f018
 const char k_game_sound_deterministic_allocation_name[36] = "deterministic game sound globals";
 }
 // @rdata-end
 
 extern "C" {
-// @address 0x8c403c g_game_sound_deterministic_globals
+// @address 0x8e6094 g_game_sound_deterministic_globals
 s_game_sound_deterministic_globals *g_game_sound_deterministic_globals;
-// @address 0x8c4040 g_game_sound_deterministic_non_multiplayer_globals
+// @address 0x8e6098 g_game_sound_deterministic_non_multiplayer_globals
 s_game_sound_deterministic_globals *g_game_sound_deterministic_non_multiplayer_globals;
-// @address 0x11df8d0 g_game_sound_deterministic_multiplayer_globals
+// @address 0x12020d0 g_game_sound_deterministic_multiplayer_globals
 __declspec(thread) s_game_sound_deterministic_globals *g_game_sound_deterministic_multiplayer_globals;
 }
 
@@ -79,7 +79,7 @@ void game_sound_deterministic_initialize(void)
   g_game_sound_deterministic_globals = g_game_sound_deterministic_non_multiplayer_globals;
 }
 
-// @address 0x23dc88 game_sound_deterministic_dispose
+// @address 0x24e838 game_sound_deterministic_dispose
 extern "C" void game_sound_deterministic_dispose(void)
 {
   g_game_sound_deterministic_non_multiplayer_globals = 0;
@@ -112,7 +112,7 @@ void game_sound_deterministic_initialize_for_new_map()
   game_sound_deterministic_clear_flags(g_game_sound_deterministic_globals);
 }
 
-// @address 0x5bec98 ?game_sound_deterministic_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?game_sound_deterministic_dispose_from_old_map@@YAXXZ
 void game_sound_deterministic_dispose_from_old_map(void)
 {
 }
@@ -303,7 +303,7 @@ static __forceinline void game_sound_deterministic_set_future_allocator(void *ad
     g_game_sound_deterministic_multiplayer_globals = (s_game_sound_deterministic_globals *)address;
 }
 
-// @address 0x23e258 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_future_development_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x24ee08 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_future_development_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     __tls_set_g_future_development_allocator>::deallocate(void *allocation)

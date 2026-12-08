@@ -21,14 +21,14 @@
 #include "animations/animation_control_data.h"
 #include "tag_files/tag_types.h"
 #include "units/biped_definitions.h"
-// @address 0x38a580 ?biped_flying_land_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x38a860 ?biped_update_choose_seat_and_state_from_physics_animation_state@@YAXJW4e_animation_state@s_character_physics_update_output_datum@@_NPAJ2PA_N@Z
-// @address 0x38a968 ?biped_flying_update_moving@@YAXJPAUs_animation_control_data@@PAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
-// @address 0x3846f8 ?get_biped_state_index_from_string@@YADPAVc_animation_manager@@J@Z
-// @address 0xe8bf0 ?motor_animation_test_mode@@YA_NJJ@Z
-// @address 0x355e10 ?motor_animation_set_mode_weapons_and_state@@YA_NJJJJJMJJ_N@Z
-// @address 0x356738 ?motor_task_set_posture@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@F2PA_N@Z
-// @address 0x36d508 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
+// @address 0x3a0420 ?biped_flying_land_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a0700 ?biped_update_choose_seat_and_state_from_physics_animation_state@@YAXJW4e_animation_state@s_character_physics_update_output_datum@@_NPAJ2PA_N@Z
+// @address 0x3a0808 ?biped_flying_update_moving@@YAXJPAUs_animation_control_data@@PAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@@Z
+// @address 0x39a598 ?get_biped_state_index_from_string@@YADPAVc_animation_manager@@J@Z
+// @address 0xf8a48 ?motor_animation_test_mode@@YA_NJJ@Z
+// @address 0x36bce8 ?motor_animation_set_mode_weapons_and_state@@YA_NJJJJJMJJ_N@Z
+// @address 0x36c610 ?motor_task_set_posture@@YAPAVc_motor_task@@JW4e_motor_task@@W4e_action@@JJ_NPBTreal_point3d@@PBTreal_vector3d@@F2PA_N@Z
+// @address 0x3833f0 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
 
 
 #include "units/motor_request.h"
@@ -90,7 +90,7 @@ e_motor_result biped_flying_land_submit(long object_index, const c_motor_request
     return result;
 }
 
-// @address 0x38a708 ?biped_flying_activate@@YA_NJ@Z
+// @address 0x3a05a8 ?biped_flying_activate@@YA_NJ@Z
 bool biped_flying_activate(long object_index)
 {
     biped_datum *biped = biped_flying_unit_get(object_index);
@@ -104,11 +104,11 @@ bool biped_flying_activate(long object_index)
 }
 
 
-// @rdata 0x82028bec
+// @rdata 0x82029144
 static const float k_biped_flying_turning_velocity_override = 0.99f;
 
 
-// @address 0x38a788 ?biped_update_turning@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a0628 ?biped_update_turning@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_update_turning(long object_index, s_animation_control_data *animation_control)
 {
     biped_datum *biped = biped_flying_unit_get(object_index);
@@ -182,7 +182,7 @@ void biped_flying_update_moving(long object_index, s_animation_control_data *ani
 }
 
 
-// @address 0x38ac08 ?biped_flying_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x3a0aa8 ?biped_flying_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 e_motor_program biped_flying_move(long object_index, c_motor_request *motor_request)
 {
     s_character_physics_move_output_datum output;
@@ -190,7 +190,7 @@ e_motor_program biped_flying_move(long object_index, c_motor_request *motor_requ
     return _motor_program_none;
 }
 
-// @address 0x38a6a0 ?biped_flying_land_finished@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a0540 ?biped_flying_land_finished@@YA_NJPAVc_motor_task@@@Z
 bool biped_flying_land_finished(long object_index, c_motor_task *motor_task)
 {
     ::motor_animation_posture_exit_end(object_index, 138, 226, 226, 12);
@@ -210,7 +210,7 @@ static __forceinline long biped_flying_object_get_root_object(long object_index)
     }
     return object_index;
 }
-// @address 0x38aa60 ?biped_flying_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a0900 ?biped_flying_update@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_flying_update(long object_index, s_animation_control_data *animation_control_data)
 {
     s_animation_control_data control;

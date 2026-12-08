@@ -1,7 +1,7 @@
 // blamlibxbox/data_compress.obj: from the records 0x1a7d48 0x1a7dc8 0x1a7ea8 0x1ebe20 0x1ebf98 0x1ec090 0x2fedc0
 // @flags /TP /O2 /Oc
-// @address 0x70dd34 XeCryptAesKey
-// @address 0x70dd44 XeCryptAesCbc
+// @address 0x723f04 XeCryptAesKey
+// @address 0x723f14 XeCryptAesCbc
 #include <string.h>
 
 #include "zlib/blam_zlib_memory.h"
@@ -53,7 +53,7 @@ static __forceinline void *data_compress_secure_zero_memory(void *pointer, unsig
     return pointer;
 }
 
-// @address 0x1a7d48 data_compress_encrypted_writer_dispose
+// @address 0x1b7cf8 data_compress_encrypted_writer_dispose
 extern "C" void data_compress_encrypted_writer_dispose(s_online_files_encrypted_writer *writer)
 {
     data_compress_secure_zero_memory(data_compress_uncompressed_buffer, sizeof(data_compress_uncompressed_buffer));
@@ -62,7 +62,7 @@ extern "C" void data_compress_encrypted_writer_dispose(s_online_files_encrypted_
     data_compress_secure_zero_memory(writer->key, sizeof(writer->key));
 }
 
-// @address 0x1a7dc8 data_compress_encrypted_writer_initialize
+// @address 0x1b7d78 data_compress_encrypted_writer_initialize
 extern "C" unsigned char data_compress_encrypted_writer_initialize(s_online_files_encrypted_writer *writer)
 {
     memset(&writer->stream, 0, sizeof(writer->stream));
@@ -93,7 +93,7 @@ static __forceinline bool data_compress_encrypted_writer_flush(s_online_files_en
     return success;
 }
 
-// @address 0x1a7ea8 data_compress_encrypted_writer_write
+// @address 0x1b7e58 data_compress_encrypted_writer_write
 extern "C" unsigned char data_compress_encrypted_writer_write(s_online_files_encrypted_writer *writer, const void *data, unsigned long size, bool finish)
 {
     bool done = false;
@@ -175,7 +175,7 @@ extern "C" unsigned char data_compress_encrypted_writer_finish(s_online_files_en
     return success;
 }
 
-// @address 0x1ebf98 ?agnostic_stream_start@@YA_N_NPAUs_blam_zlib_memory@@PADJPAUz_stream_s@@W4e_zlib_compression_level@@@Z
+// @address 0x1fc460 ?agnostic_stream_start@@YA_N_NPAUs_blam_zlib_memory@@PADJPAUz_stream_s@@W4e_zlib_compression_level@@@Z
 bool agnostic_stream_start(bool deflate, struct s_blam_zlib_memory *zlib_memory_pool_storage, char *buffer, long buffer_size,
     struct z_stream_s *stream, enum e_zlib_compression_level compression_level)
 {
@@ -212,9 +212,9 @@ bool agnostic_stream_start(bool deflate, struct s_blam_zlib_memory *zlib_memory_
     return success;
 }
 
-// @address 0x1ec090 ?agnostic_stream_write@@YA_N_NPAUs_blam_zlib_memory@@PAUz_stream_s@@PADJPAJ3J40PA_N@Z
+// @address 0x1fc558 ?agnostic_stream_write@@YA_N_NPAUs_blam_zlib_memory@@PAUz_stream_s@@PADJPAJ3J40PA_N@Z
 bool agnostic_stream_write(bool deflate, struct s_blam_zlib_memory *memory, struct z_stream_s *stream, char *next_in, long avail_in,
-    // match: 0x1ec090: pointer __restrict qualifier prevents alias reload
+    // match: 0x1fc558: pointer __restrict qualifier prevents alias reload
     long *__restrict bytes_consumed, char *next_out, long avail_out, long *bytes_written, bool finish, bool *done)
 {
     bool success = false;
@@ -246,7 +246,7 @@ bool agnostic_stream_write(bool deflate, struct s_blam_zlib_memory *memory, stru
 }
 
 
-// @address 0x2fedc0 data_compress_file_writer_write
+// @address 0x314c58 data_compress_file_writer_write
 extern "C" bool data_compress_file_writer_write(s_data_compress_file_writer *writer, const void *data, unsigned long size)
 {
     bool success = false;
@@ -259,7 +259,7 @@ extern "C" bool data_compress_file_writer_write(s_data_compress_file_writer *wri
     return success;
 }
 
-// @address 0x1ebe20 ?runtime_data_compress@@YA_NPBXKPAXPAKKW4e_zlib_compression_level@@K1@Z
+// @address 0x1fc2e8 ?runtime_data_compress@@YA_NPBXKPAXPAKKW4e_zlib_compression_level@@K1@Z
 bool runtime_data_compress(const void *buffer, unsigned long buffer_size, void *destination, unsigned long *destination_size,
     unsigned long capacity, e_zlib_compression_level level, unsigned long scratch_size, void *scratch_buffer)
 {

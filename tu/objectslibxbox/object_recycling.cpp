@@ -1,5 +1,5 @@
 // objectslibxbox/object_recycling.obj: from the records 0x112298 0x112990 0x112c48 0x362cf0 0x362d08 0x362de0 0x363190 0x363638 0x363660 0x3637d8 0x3638b8 0x363a60 0x363b90 0x363ce8 0x363d40 0x363e90 0x364010 0x364070 0x364118 0x364208 0x364680 0x364720 0x364740 0x3647e0 0x709200 0x709218 0x709228 0x709238 0x70c3c8 0x70c3e0
-// @address 0x11df6f0 recycling_groups
+// @address 0x1201ef0 recycling_groups
 // @flags /TP /O2 /Oc
 #include "objects/recycling_groups.h"
 #include "memory/data_types.h"
@@ -39,7 +39,7 @@
 
 __declspec(thread) s_data_array *recycling_groups;
 
-// @address 0x112298 ?object_recycling_group_remove_object@@YAXJ@Z
+// @address 0x122160 ?object_recycling_group_remove_object@@YAXJ@Z
 
 
 
@@ -92,7 +92,7 @@ void object_recycling_group_remove_object(long index) {
 }
 
 
-// @address 0x362d08 ?move_recycling_object_between_groups@@YAXJJJJ@Z
+// @address 0x378be8 ?move_recycling_object_between_groups@@YAXJJJJ@Z
 void move_recycling_object_between_groups(long index,long previous,long source,long destination)
 {
  object_datum *recycling_object=object_get(index);
@@ -118,7 +118,7 @@ void move_recycling_object_between_groups(long index,long previous,long source,l
  }
 }
 
-// @address 0x363638 ?sort_recycling_entry_descending@@YAHPBX0@Z
+// @address 0x379518 ?sort_recycling_entry_descending@@YAHPBX0@Z
 int sort_recycling_entry_descending(const void *entry_a,const void *entry_b)
 {
  long index_a=*(const long *)entry_a;
@@ -129,7 +129,7 @@ int sort_recycling_entry_descending(const void *entry_a,const void *entry_b)
 }
 
 
-// @address 0x363660 closest_player_distance_squared
+// @address 0x379540 closest_player_distance_squared
 static __forceinline real_point3d *object_recycling_vector_between(const real_point3d *from, const real_point3d *to, real_point3d *v)
 {
     v->x = to->x - from->x;
@@ -156,7 +156,7 @@ extern "C" float closest_player_distance_squared(const real_point3d *test_point,
 
 
 
-// @address 0x3637d8 object_recycling_get_player_positions
+// @address 0x3796b8 object_recycling_get_player_positions
 extern "C" long object_recycling_get_player_positions(real_point3d *player_positions, long maximum_count)
 {
     long count = 0;
@@ -177,7 +177,7 @@ extern "C" long object_recycling_get_player_positions(real_point3d *player_posit
 
 __forceinline long objects_get_free_object_header_count() { return tls_object_header_data()->maximum_count-tls_object_header_data()->first_unallocated; }
 __forceinline long objects_get_active_garbage_count() { return tls_object_runtime_globals()->recyclable_garbage_object_count; }
-// @address 0x363a60 recycling_get_tolerance_flags
+// @address 0x379940 recycling_get_tolerance_flags
 extern "C" c_recycling_pressure_flags recycling_get_tolerance_flags() {
  c_recycling_pressure_flags result;
  result.clear();
@@ -191,7 +191,7 @@ extern "C" c_recycling_pressure_flags recycling_get_tolerance_flags() {
  return result;
 }
 
-// @address 0x363b90 recycling_get_target_flags
+// @address 0x379a70 recycling_get_target_flags
 c_recycling_pressure_flags recycling_get_target_flags(c_recycling_pressure_flags tolerance) {
  c_recycling_pressure_flags result;result.clear();
  long memory=objects_get_contiguous_free_memory_size();
@@ -204,7 +204,7 @@ c_recycling_pressure_flags recycling_get_target_flags(c_recycling_pressure_flags
  return result;
 }
 
-// @address 0x363d40 find_worst_object_in_group
+// @address 0x379c20 find_worst_object_in_group
 long find_worst_object_in_group(long flags,struct group *recycling_group,long threshold)
 {
  long worst=-1;
@@ -234,7 +234,7 @@ long find_worst_object_in_group(long flags,struct group *recycling_group,long th
 
 
 // Reset the active and free volume lists.
-// @address 0x364010 ?object_recycling_reset_volume_list@@YAXXZ
+// @address 0x379ef0 ?object_recycling_reset_volume_list@@YAXXZ
 void object_recycling_reset_volume_list()
 {
     s_recycling_volumes *recycling = recycling_volumes_get();
@@ -251,7 +251,7 @@ void object_recycling_reset_volume_list()
     recycling->volumes[15].next = -1;
 }
 
-// @address 0x364070 ?object_recycling_switch_lists@@YAXJPAJ0@Z
+// @address 0x379f50 ?object_recycling_switch_lists@@YAXJPAJ0@Z
 void object_recycling_switch_lists(long volume_index, long *top_of_source_list, long *top_of_dest_list)
 {
     s_recycling_volume *volume = &recycling_volumes_get()->volumes[volume_index];
@@ -271,7 +271,7 @@ void object_recycling_switch_lists(long volume_index, long *top_of_source_list, 
     *top_of_dest_list = volume_index;
 }
 
-// @address 0x364118 object_recycling_system_add_volume
+// @address 0x379ff8 object_recycling_system_add_volume
 extern "C" void object_recycling_system_add_volume(long value, long context, long length)
 {
     if (value != -1) {
@@ -301,9 +301,9 @@ extern "C" void object_recycling_system_add_volume(long value, long context, lon
     }
 }
 
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
 
-// @address 0x362cf0 ?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z
+// @address 0x378bd0 ?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z
 void __tls_set_g_recycling_groups_allocator(void *address)
 {
     data_set_new_base_address((s_data_array **)&tls_recycling_groups(), (s_data_array *)address);
@@ -319,7 +319,7 @@ static __forceinline long restricted_region_add_recycling_groups_member(long reg
     return member_index;
 }
 }
-// @address 0x364680 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x37a560 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_recycling_groups_allocator>::allocate(unsigned int size, const char *name)
@@ -329,7 +329,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     return restricted_region_get_member_address(1, m_member_index);
 }
 
-// @address 0x364720 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x37a600 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_recycling_groups_allocator>::deallocate(void *memory)
@@ -338,7 +338,7 @@ void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(1, m_member_index);
 }
 
-// @address 0x364740 depth_of_field_new_game_globals
+// @address 0x37a620 depth_of_field_new_game_globals
 void *depth_of_field_new_game_globals(c_recycling_volumes_allocator *allocation,
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
@@ -353,7 +353,7 @@ void *depth_of_field_new_game_globals(c_recycling_volumes_allocator *allocation,
     return restricted_region_get_base_address(1) + restricted_region_get_member_offset(1, member_index);
 }
 
-// @address 0x3647e0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_depth_of_field_game_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x37a6c0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_depth_of_field_game_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_depth_of_field_game_globals_allocator>::allocate(unsigned int size, const char *name)
@@ -361,7 +361,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     return depth_of_field_new_game_globals(this, name, "", size, 0);
 }
 
-// @address 0x112c48 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_depth_of_field_game_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x122b10 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_depth_of_field_game_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_depth_of_field_game_globals_allocator>::deallocate(void *memory)
@@ -381,7 +381,7 @@ static __forceinline void object_recycling_update_group_list(s_recycling_workspa
  }
  if (work->count > 1) { if (work->count != 0) qsort(work->groups, work->count, sizeof(object_recycling_group_entry), sort_recycling_entry_descending); }
 }
-// @address 0x363e90 recycle_worst_object_available
+// @address 0x379d70 recycle_worst_object_available
 long recycle_worst_object_available(long flags, s_recycling_workspace *work, long size, bool *more, char *reason, long reason_size) {
  *more = false;
  long worst = -1;
@@ -439,7 +439,7 @@ static __forceinline void object_recycling_group_update_center(long group_index,
 }
 
 
-// @address 0x363ce8 ?setup_recycling_workspace@@YAJJPAEJPA_NPADJ@Z
+// @address 0x379bc8 ?setup_recycling_workspace@@YAJJPAEJPA_NPADJ@Z
 long setup_recycling_workspace(long flags, unsigned char *workspace, long size, bool *more, char *reason, long reason_size)
 {
     objects_recycling_update_membership((s_recycling_workspace *)workspace);
@@ -459,11 +459,11 @@ static __forceinline void object_recycling_process_center(long index, const real
 {
     object_recycling_process_center(datum_get<struct group>(tls_recycling_groups(), index), bounds, half);
 }
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float object_recycling_empty_bounds_lower = FLT_MAX;
-// @rdata 0x82022024
+// @rdata 0x82022080
 static const float object_recycling_empty_bounds_upper = -FLT_MAX;
-// match: 0x362de0: named file statics keep 0.5f the float-pool base (plain FLT_MAX/-FLT_MAX literals move it to 0x82022024)
+// match: 0x378cc0: named file statics keep 0.5f the float-pool base (plain FLT_MAX/-FLT_MAX literals move it to 0x82022024)
 static __forceinline void object_recycling_process_reset(real_rectangle3d *bounds)
 {
     const float maximum = object_recycling_empty_bounds_lower;
@@ -483,7 +483,7 @@ static __forceinline long object_recycling_process_axis(const real_point3d *size
     return axis;
 }
 
-// @address 0x362de0 ?objects_recycling_group_process@@YAXPAUs_recycling_workspace@@J@Z
+// @address 0x378cc0 ?objects_recycling_group_process@@YAXPAUs_recycling_workspace@@J@Z
 void objects_recycling_group_process(s_recycling_workspace *workspace, long entry_index)
 {
     object_recycling_group_entry *entry = workspace->groups + entry_index;
@@ -559,7 +559,7 @@ static __forceinline long object_recycling_next_garbage(long index)
 }
 static __forceinline void object_recycling_membership_reset_bounds(real_rectangle3d *bounds)
 {
-    // match: 0x363190: plain FLT_MAX is the pool base; the named static moves the base to 0x82022024
+    // match: 0x379070: plain FLT_MAX is the pool base; the named static moves the base to 0x82022024
     const float maximum = FLT_MAX;
     const float minimum = object_recycling_empty_bounds_upper;
     bounds->x0 = maximum;
@@ -579,7 +579,7 @@ static __forceinline bool object_recycling_is_distributed(long index, const game
         distributed = object_get(index)->simulation_entity_index != -1;
     return distributed;
 }
-// @address 0x363190 ?objects_recycling_update_membership@@YAXPAUs_recycling_workspace@@@Z
+// @address 0x379070 ?objects_recycling_update_membership@@YAXPAUs_recycling_workspace@@@Z
 void objects_recycling_update_membership(s_recycling_workspace *workspace)
 {
     if (!workspace->initialized) {
@@ -668,7 +668,7 @@ void objects_recycling_update_membership(s_recycling_workspace *workspace)
     }
 }
 
-// @address 0x3638b8 ?prepare_recycling_group_list@@YAXPAUs_recycling_workspace@@@Z
+// @address 0x379798 ?prepare_recycling_group_list@@YAXPAUs_recycling_workspace@@@Z
 void prepare_recycling_group_list(s_recycling_workspace *workspace)
 {
     workspace->count = 0;
@@ -735,7 +735,7 @@ static __forceinline void object_recycling_resume_sphere_bounds(const real_point
     bounds->z0 = center->z - radius;
     bounds->z1 = center->z + radius;
 }
-// @address 0x364208 ?update_active_recycling_volumes@@YAXPAUs_recycling_workspace@@@Z
+// @address 0x37a0e8 ?update_active_recycling_volumes@@YAXPAUs_recycling_workspace@@@Z
 void update_active_recycling_volumes(s_recycling_workspace *workspace)
 {
     if (recycling_volumes_get()->active != -1) {
@@ -810,27 +810,27 @@ void update_active_recycling_volumes(s_recycling_workspace *workspace)
     }
 }
 // Method name slots, sized to their shipped 16-byte (setup: 8-byte) pool slots.
-// @address 0x10e4 k_recycling_method_name_setup
+// @address 0x10d4 k_recycling_method_name_setup
 const char k_recycling_method_name_setup[8] = "setup";
-// @address 0x43798 k_recycling_method_name_remove_active0
+// @address 0x43dd8 k_recycling_method_name_remove_active0
 const char k_recycling_method_name_remove_active0[16] = "remove_active0";
-// @address 0x43788 k_recycling_method_name_remove_active1
+// @address 0x43dc8 k_recycling_method_name_remove_active1
 const char k_recycling_method_name_remove_active1[16] = "remove_active1";
-// @address 0x43778 k_recycling_method_name_remove_active2
+// @address 0x43db8 k_recycling_method_name_remove_active2
 const char k_recycling_method_name_remove_active2[16] = "remove_active2";
-// @address 0x43768 k_recycling_method_name_remove_worst0
+// @address 0x43da8 k_recycling_method_name_remove_worst0
 const char k_recycling_method_name_remove_worst0[16] = "remove worst0"; // space matches the shipped image
-// @address 0x43758 k_recycling_method_name_remove_worst1
+// @address 0x43d98 k_recycling_method_name_remove_worst1
 const char k_recycling_method_name_remove_worst1[16] = "remove_worst1";
-// @address 0x43748 k_recycling_method_name_remove_swarms
+// @address 0x43d88 k_recycling_method_name_remove_swarms
 const char k_recycling_method_name_remove_swarms[16] = "remove_swarms";
-// @address 0x43738 k_recycling_method_name_remove_squads
+// @address 0x43d78 k_recycling_method_name_remove_squads
 const char k_recycling_method_name_remove_squads[16] = "remove_squads";
-// @address 0x43728 k_recycling_method_name_remove_worst2
+// @address 0x43d68 k_recycling_method_name_remove_worst2
 const char k_recycling_method_name_remove_worst2[16] = "remove_worst2";
-// @address 0x43718 k_recycling_method_name_remove_worst3
+// @address 0x43d58 k_recycling_method_name_remove_worst3
 const char k_recycling_method_name_remove_worst3[16] = "remove_worst3";
-// @address 0x73cb38 g_object_recycling_methods
+// @address 0x75cb50 g_object_recycling_methods
 object_recycling_method g_object_recycling_methods[10] = {
     { k_recycling_method_name_setup, -1, 0, 0,
         (long (*)(long, void *, long, bool *, char *, long))setup_recycling_workspace, 0 },
@@ -854,7 +854,7 @@ object_recycling_method g_object_recycling_methods[10] = {
     { k_recycling_method_name_remove_worst3, 8, 0, 0,
         (long (*)(long, void *, long, bool *, char *, long))recycle_worst_object_available, 3 },
 };
-// @address 0x112990 ?objects_recycling_update@@YAXW4e_recycling_methods@@@Z
+// @address 0x122858 ?objects_recycling_update@@YAXW4e_recycling_methods@@@Z
 void objects_recycling_update(e_recycling_methods method)
 {
     s_recycling_workspace_storage storage[2];
@@ -925,24 +925,24 @@ void objects_recycling_update(e_recycling_methods method)
 }
 
 float k_recycling_min_group_distance = 24.0f;
-// @address 0x709200 ??__Ek_recycling_min_group_distance_squared@@YAXXZ
+// @address 0x71f400 ??__Ek_recycling_min_group_distance_squared@@YAXXZ
 float k_recycling_min_group_distance_squared = k_recycling_min_group_distance * k_recycling_min_group_distance;
 c_recycling_groups_allocator g_recycling_groups_allocator;
 c_recycling_volumes_allocator g_recycling_volumes_allocator;
 
-// @address 0x79dc28 g_recycling_critical_memory_threshold
+// @address 0x7bdc70 g_recycling_critical_memory_threshold
 long g_recycling_critical_memory_threshold = 39321;
-// @address 0x79dc2c g_recycling_tolerance_memory_threshold
+// @address 0x7bdc74 g_recycling_tolerance_memory_threshold
 long g_recycling_tolerance_memory_threshold = 78643;
-// @address 0x79dc30 g_recycling_target_memory_threshold
+// @address 0x7bdc78 g_recycling_target_memory_threshold
 long g_recycling_target_memory_threshold = 157286;
-// @address 0x2b100 k_recycling_group_split_threshold
+// @address 0x2b658 k_recycling_group_split_threshold
 const float k_recycling_group_split_threshold = 12.0f;
-// @address 0x3ad90 k_recycling_object_color
-// @rdata 0x8203ad90..0x8203ada0
+// @tu0-address 0x3ad90 k_recycling_object_color
+// @tu0-rdata 0x8203ad90..0x8203ada0
 static const real_argb_color k_recycling_object_color = { 1.0f, 0.81f, 0.13f, 0.56f };
 // @rdata-end
-// @address 0x709238 ??__Eg_recycling_object_colors@@YAXXZ
+// @address 0x71f438 ??__Eg_recycling_object_colors@@YAXXZ
 const real_argb_color *g_recycling_object_colors[6] = {
     global_real_argb_pink,
     global_real_argb_magenta,

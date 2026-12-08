@@ -40,7 +40,7 @@ struct s_hs_thread_iterator;
 extern "C" void hs_wake(long thread_index, long waking_thread_index);
 void hs_return(long thread_index, long value);
 void hs_thread_delete(long thread_index, bool internal);
-// match: 0xd4560: __restrict iterator keeps the field stores from reloading through an alias
+// match: 0xe43b0: __restrict iterator keeps the field stores from reloading through an alias
 void hs_thread_iterator_new(s_hs_thread_iterator *__restrict iterator);
 void hs_runtime_update(void);
 void hs_runtime_initialize();

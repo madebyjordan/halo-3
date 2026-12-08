@@ -2,7 +2,7 @@
 // @flags /TP /O2
 #include "memory/data_types.h"
 #include "memory/runtime_state_allocation.h"
-// @address 0xab9c0 ?hs_global_get_type@@YAFF@Z
+// @address 0xbb7a0 ?hs_global_get_type@@YAFF@Z
 #include "ai/ai_script.h"
 #include "hs/hs.h"
 #include "hs/hs_compile.h"
@@ -43,7 +43,7 @@ static __forceinline void object_lists_dispose_from_old_map()
     tls_list_object_reference_data()->valid = false;
 }
 }
-// @address 0x74b80c g_runtime_state_allocation
+// @address 0x76b844 g_runtime_state_allocation
 
 #if !defined(_XBOX) || defined(__clang__)
 // The identifier arrays are the shipped .data string tables (GAME-CHANGES F126), named as in the March build, where
@@ -107,8 +107,8 @@ static const char *global_character_physics_override_names[3] = { // 0x82744494,
 
 // The script-enum table: one entry per hs type from _hs_type_game_difficulty (50) through
 // _hs_type_character_physics (64). Counts and identifier-array addresses are the shipped bytes.
-// @rdata 0x82034380..0x820343f8
-// @address 0x34380 ?hs_enum_table@@3QBUhs_enum_definition@@B
+// @rdata 0x82034978..0x820349f4
+// @address 0x34978 ?hs_enum_table@@3QBUhs_enum_definition@@B
 const hs_enum_definition hs_enum_table[] = {
 #if defined(_XBOX) && !defined(__clang__)
     { 4, (const char **)0x8274b568 },
@@ -150,7 +150,7 @@ const hs_enum_definition hs_enum_table[] = {
 // k_hs_external_global_count = 1098 there; this build has 1262). Entries are verbatim image bytes; the structs
 // form one array at 0x8273ff10, so each entry is 8 past the last, except entry 1238, whose
 // record is at 0x827c5f2c outside the array.
-// @address 0x742678 ?hs_external_globals@@3PAPAUhs_global_external@@A
+// @address 0x7626b0 ?hs_external_globals@@3PAPAUhs_global_external@@A
 // tmp/probe (GAME-CHANGES F6): the retail records, filled from the retail image (tmp/probe/fill/hs_globals.spec).
 #if defined(_XBOX) && !defined(__clang__)
 extern "C" hs_global_external retail_73ff10[];
@@ -2281,10 +2281,10 @@ hs_global_external *hs_external_globals[] = {
 };
 #endif
 
-// @address 0x7ea8e0 ?g_hs_syntax_data@@3PAUs_data_array@@A
+// @address 0x80b960 ?g_hs_syntax_data@@3PAUs_data_array@@A
 s_data_array *g_hs_syntax_data;
 
-// @address 0x241870 ?hs_initialize@@YAXXZ
+// @address 0x252420 ?hs_initialize@@YAXXZ
 void hs_initialize(void)
 {
     char name[256];
@@ -2313,13 +2313,13 @@ static __forceinline bool hs_scenario_has_only_source_files(const scenario *defi
     return definition->scripts.count == 0 && definition->source_files.count > 0;
 }
 
-// @address 0x241940 ?hs_initialize_for_new_map@@YAXXZ
+// @address 0x2524f0 ?hs_initialize_for_new_map@@YAXXZ
 void hs_initialize_for_new_map()
 {
     hs_initialize_for_new_map(false, true);
 }
 
-// @address 0x241950 ?hs_initialize_for_new_map@@YAX_N0@Z
+// @address 0x252500 ?hs_initialize_for_new_map@@YAX_N0@Z
 void hs_initialize_for_new_map(bool, bool)
 {
     scenario *definition = global_scenario;
@@ -2335,7 +2335,7 @@ void hs_initialize_for_new_map(bool, bool)
     hs_runtime_initialize_for_new_map();
 }
 
-// @address 0x241a18 ?hs_dispose_from_old_map@@YAXXZ
+// @address 0x2525c8 ?hs_dispose_from_old_map@@YAXXZ
 void hs_dispose_from_old_map()
 {
     hs_node_gc();
@@ -2345,7 +2345,7 @@ void hs_dispose_from_old_map()
     object_lists_dispose_from_old_map();
 }
 
-// @address 0x241a90 ?hs_dispose@@YAXXZ
+// @address 0x252640 ?hs_dispose@@YAXXZ
 void hs_dispose()
 {
     data_dispose(g_hs_syntax_data);
@@ -2353,7 +2353,7 @@ void hs_dispose()
     object_lists_dispose();
 }
 
-// @address 0x241ad0 ?hs_node_gc@@YAXXZ
+// @address 0x252680 ?hs_node_gc@@YAXXZ
 void hs_node_gc(void)
 {
     if (hs_runtime_initialized()) {

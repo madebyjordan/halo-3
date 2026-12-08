@@ -1,7 +1,7 @@
 // OBJ: from the records 0x677418
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x677418 ?verify_schema_info_arrays@phys_schema@@SAXXZ
+// @address 0x68d738 ?verify_schema_info_arrays@phys_schema@@SAXXZ
 #include "phys/phys_schema.h"
 void phys_schema::verify_schema_info_arrays()
 {
@@ -11,7 +11,7 @@ void phys_schema::verify_schema_info_arrays()
 // Port link (P5): tables owned by hkconstraintsolver:hkJacobianSchema.obj
 // (data-owners.tsv). Entries are indexed by SchemaType; contents match the
 // reference image exactly (default.pe, file offset = rva).
-// @address 0x726404 ?s_schemaSize@phys_schema@@2PAEA
+// @address 0x746404 ?s_schemaSize@phys_schema@@2PAEA
 unsigned char phys_schema::s_schemaSize[] = {
     0x10, // END
     0x10, // HEADER
@@ -42,7 +42,7 @@ unsigned char phys_schema::s_schemaSize[] = {
     0xff, // POWERED_CHAIN
     0x00, // MAX
 };
-// @address 0x726420 ?s_schemaNumSolverElemTemps@phys_schema@@2PAEA
+// @address 0x746420 ?s_schemaNumSolverElemTemps@phys_schema@@2PAEA
 unsigned char phys_schema::s_schemaNumSolverElemTemps[] = {
     0xff, // END
     0xff, // HEADER

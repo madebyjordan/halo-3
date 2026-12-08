@@ -23,72 +23,72 @@
 #include "game/game_variant_parameter_types.h"
 #include "interface/text_value_pair_types.h"
 enum e_game_variant_parameter;
-// @address 0x1c2ac0 ?is_equal_to@c_game_variant@@QBA_NPBV1@@Z
-// @address 0x1c29c8 ?copy_from_and_validate@c_game_variant@@QAAXPBV1@@Z
-// @address 0x1c2ed0 ?copy_to_and_validate@s_blffile_game_variant@@QBA_NPAVc_game_variant@@PA_N@Z
-// @address 0x1c3000 ?copy_to_and_validate@s_blffile_map_variant@@QBA_NPAVc_map_variant@@PA_N@Z
-// @address 0x1c2b68 ?recreate_variant_vtable_for_game_engine_index@c_game_variant@@QAAXW4e_game_engine_type@@@Z
-// @address 0x1c2db0 ?set_game_engine_index@c_game_variant@@QAAXW4e_game_engine_type@@@Z
-// @address 0x1c1258 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
-// @address 0x1c1258 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
-// @address 0x1c24b0 ?get_score_to_win_round@c_game_engine_slayer_variant@@UBAJXZ
-// @address 0x1c24b0 ?get_score_to_win_round@c_game_engine_juggernaut_variant@@UBAJXZ
-// @address 0x1c24b0 ?get_score_to_win_round@c_game_engine_vip_variant@@UBAJXZ
-// @address 0x1c2520 ?get_score_to_win_round@c_game_engine_king_variant@@UBAJXZ
-// @address 0x1c2520 ?get_score_to_win_round@c_game_engine_oddball_variant@@UBAJXZ
-// @address 0x1c2610 ?get_score_to_win_round@c_game_engine_ctf_variant@@UBAJXZ
-// @address 0x1c2610 ?get_score_to_win_round@c_game_engine_assault_variant@@UBAJXZ
-// @address 0x264d40 ?initialize@c_game_engine_base_variant@@UAAXXZ
-// @address 0x264dc8 ?validate@c_game_engine_base_variant@@UAAXXZ
-// @address 0x264e28 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x265048 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x267920 ?initialize@c_game_engine_slayer_variant@@UAAXXZ
-// @address 0x267a00 ?validate@c_game_engine_slayer_variant@@UAAXXZ
-// @address 0x267f08 ?encode@c_game_engine_slayer_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x268030 ?decode@c_game_engine_slayer_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x268410 ?initialize@c_game_engine_oddball_variant@@UAAXXZ
-// @address 0x268540 ?validate@c_game_engine_oddball_variant@@UAAXXZ
-// @address 0x268598 ?custom_team_score_stats@c_game_engine_oddball_variant@@UBAXJJJ@Z
-// @address 0x268930 ?encode@c_game_engine_oddball_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x268a10 ?decode@c_game_engine_oddball_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x268c78 ?initialize@c_game_engine_ctf_variant@@UAAXXZ
-// @address 0x268da0 ?validate@c_game_engine_ctf_variant@@UAAXXZ
-// @address 0x2690b8 ?encode@c_game_engine_ctf_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x269180 ?decode@c_game_engine_ctf_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x269320 ?custom_team_score_stats@c_game_engine_ctf_variant@@UBAXJJJ@Z
-// @address 0x269330 ?initialize@c_game_engine_infection_variant@@UAAXXZ
-// @address 0x269660 ?validate@c_game_engine_infection_variant@@UAAXXZ
-// @address 0x269ac8 ?encode@c_game_engine_infection_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x269be0 ?decode@c_game_engine_infection_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x269e90 ?initialize@c_game_engine_king_variant@@UAAXXZ
-// @address 0x269fa8 ?validate@c_game_engine_king_variant@@UAAXXZ
-// @address 0x26a2d8 ?encode@c_game_engine_king_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x26a3a0 ?decode@c_game_engine_king_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x26a658 ?initialize@c_game_engine_territories_variant@@UAAXXZ
-// @address 0x26a7c8 ?validate@c_game_engine_territories_variant@@UAAXXZ
-// @address 0x26aae8 ?encode@c_game_engine_territories_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x26ab88 ?decode@c_game_engine_territories_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x26acd8 ?initialize@c_game_engine_vip_variant@@UAAXXZ
-// @address 0x26af40 ?validate@c_game_engine_vip_variant@@UAAXXZ
-// @address 0x26b508 ?encode@c_game_engine_vip_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x26b668 ?decode@c_game_engine_vip_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x26ba10 ?initialize@c_game_engine_juggernaut_variant@@UAAXXZ
-// @address 0x26bb58 ?validate@c_game_engine_juggernaut_variant@@UAAXXZ
-// @address 0x26c060 ?encode@c_game_engine_juggernaut_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x26c190 ?decode@c_game_engine_juggernaut_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x26c4c8 ?initialize@c_game_engine_assault_variant@@UAAXXZ
-// @address 0x26c678 ?validate@c_game_engine_assault_variant@@UAAXXZ
-// @address 0x26ca60 ?encode@c_game_engine_assault_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x26cb50 ?decode@c_game_engine_assault_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x26cd68 ?initialize@c_game_engine_sandbox_variant@@UAAXXZ
-// @address 0x26cef8 ?encode@c_game_engine_sandbox_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x26cf70 ?decode@c_game_engine_sandbox_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x42d298 ?can_add_to_recent_list@c_game_engine_sandbox_variant@@UBA_NXZ
-// @address 0x42d298 ?get_score_to_win_round@c_game_engine_base_variant@@UBAJXZ
-// @address 0x42d298 ?get_score_to_win_round@c_game_engine_sandbox_variant@@UBAJXZ
-// @address 0x42d380 ?can_add_to_recent_list@c_game_engine_base_variant@@UBA_NXZ
-// @address 0x5bec98 ?custom_team_score_stats@c_game_engine_base_variant@@UBAXJJJ@Z
-// @address 0x86d28 ?validate@c_game_engine_sandbox_variant@@UAAXXZ
+// @address 0x1d28f0 ?is_equal_to@c_game_variant@@QBA_NPBV1@@Z
+// @address 0x1d27f8 ?copy_from_and_validate@c_game_variant@@QAAXPBV1@@Z
+// @address 0x1d2d00 ?copy_to_and_validate@s_blffile_game_variant@@QBA_NPAVc_game_variant@@PA_N@Z
+// @address 0x1d2e30 ?copy_to_and_validate@s_blffile_map_variant@@QBA_NPAVc_map_variant@@PA_N@Z
+// @address 0x1d2998 ?recreate_variant_vtable_for_game_engine_index@c_game_variant@@QAAXW4e_game_engine_type@@@Z
+// @address 0x1d2be0 ?set_game_engine_index@c_game_variant@@QAAXW4e_game_engine_type@@@Z
+// @address 0x1d10f0 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x1d10f0 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x1d24e8 ?get_score_to_win_round@c_game_engine_slayer_variant@@UBAJXZ
+// @address 0x1d24e8 ?get_score_to_win_round@c_game_engine_juggernaut_variant@@UBAJXZ
+// @address 0x1d24e8 ?get_score_to_win_round@c_game_engine_vip_variant@@UBAJXZ
+// @address 0x1d2340 ?get_score_to_win_round@c_game_engine_king_variant@@UBAJXZ
+// @address 0x1d2340 ?get_score_to_win_round@c_game_engine_oddball_variant@@UBAJXZ
+// @address 0x1d2430 ?get_score_to_win_round@c_game_engine_ctf_variant@@UBAJXZ
+// @address 0x1d2430 ?get_score_to_win_round@c_game_engine_assault_variant@@UBAJXZ
+// @address 0x276190 ?initialize@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276218 ?validate@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276278 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x276498 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x278d38 ?initialize@c_game_engine_slayer_variant@@UAAXXZ
+// @address 0x278e18 ?validate@c_game_engine_slayer_variant@@UAAXXZ
+// @address 0x279320 ?encode@c_game_engine_slayer_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x279448 ?decode@c_game_engine_slayer_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x279828 ?initialize@c_game_engine_oddball_variant@@UAAXXZ
+// @address 0x279958 ?validate@c_game_engine_oddball_variant@@UAAXXZ
+// @address 0x2799b0 ?custom_team_score_stats@c_game_engine_oddball_variant@@UBAXJJJ@Z
+// @address 0x279d48 ?encode@c_game_engine_oddball_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x279e28 ?decode@c_game_engine_oddball_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27a090 ?initialize@c_game_engine_ctf_variant@@UAAXXZ
+// @address 0x27a1b8 ?validate@c_game_engine_ctf_variant@@UAAXXZ
+// @address 0x27a4d0 ?encode@c_game_engine_ctf_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27a598 ?decode@c_game_engine_ctf_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27a738 ?custom_team_score_stats@c_game_engine_ctf_variant@@UBAXJJJ@Z
+// @address 0x27a748 ?initialize@c_game_engine_infection_variant@@UAAXXZ
+// @address 0x27aa78 ?validate@c_game_engine_infection_variant@@UAAXXZ
+// @address 0x27aee0 ?encode@c_game_engine_infection_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27aff8 ?decode@c_game_engine_infection_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27b2a8 ?initialize@c_game_engine_king_variant@@UAAXXZ
+// @address 0x27b3c0 ?validate@c_game_engine_king_variant@@UAAXXZ
+// @address 0x27b6f0 ?encode@c_game_engine_king_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27b7b8 ?decode@c_game_engine_king_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27ba70 ?initialize@c_game_engine_territories_variant@@UAAXXZ
+// @address 0x27bbe0 ?validate@c_game_engine_territories_variant@@UAAXXZ
+// @address 0x27bf00 ?encode@c_game_engine_territories_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27bfa0 ?decode@c_game_engine_territories_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27c0f0 ?initialize@c_game_engine_vip_variant@@UAAXXZ
+// @address 0x27c358 ?validate@c_game_engine_vip_variant@@UAAXXZ
+// @address 0x27c920 ?encode@c_game_engine_vip_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27ca80 ?decode@c_game_engine_vip_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27ce28 ?initialize@c_game_engine_juggernaut_variant@@UAAXXZ
+// @address 0x27cf70 ?validate@c_game_engine_juggernaut_variant@@UAAXXZ
+// @address 0x27d478 ?encode@c_game_engine_juggernaut_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27d5a8 ?decode@c_game_engine_juggernaut_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27d8e0 ?initialize@c_game_engine_assault_variant@@UAAXXZ
+// @address 0x27da90 ?validate@c_game_engine_assault_variant@@UAAXXZ
+// @address 0x27de78 ?encode@c_game_engine_assault_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27df68 ?decode@c_game_engine_assault_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27e180 ?initialize@c_game_engine_sandbox_variant@@UAAXXZ
+// @address 0x27e310 ?encode@c_game_engine_sandbox_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27e388 ?decode@c_game_engine_sandbox_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x1c3400 ?can_add_to_recent_list@c_game_engine_sandbox_variant@@UBA_NXZ
+// @address 0x1c3400 ?get_score_to_win_round@c_game_engine_base_variant@@UBAJXZ
+// @address 0x1c3400 ?get_score_to_win_round@c_game_engine_sandbox_variant@@UBAJXZ
+// @address 0x55a910 ?can_add_to_recent_list@c_game_engine_base_variant@@UBA_NXZ
+// @address 0x233de8 ?custom_team_score_stats@c_game_engine_base_variant@@UBAXJJJ@Z
+// @address 0x96d28 ?validate@c_game_engine_sandbox_variant@@UAAXXZ
 #include <string.h>
 
 #include "memory/tls_globals.h"
@@ -177,13 +177,13 @@ inline c_game_engine_base_variant *c_game_variant::get_active_variant_writeable(
     return variant;
 }
 
-// @address 0x1c24a0 ?get_game_engine_name_string_id@c_game_engine_slayer_variant@@MBAJXZ
+// @address 0x1d22d0 ?get_game_engine_name_string_id@c_game_engine_slayer_variant@@MBAJXZ
 long c_game_engine_slayer_variant::get_game_engine_name_string_id() const
 {
     return 0x31f;
 }
 
-// @address 0x1c24a8 ?get_game_engine_default_description_string_id@c_game_engine_slayer_variant@@MBAJXZ
+// @address 0x1d22d8 ?get_game_engine_default_description_string_id@c_game_engine_slayer_variant@@MBAJXZ
 long c_game_engine_slayer_variant::get_game_engine_default_description_string_id() const
 {
     return 0x320;
@@ -206,7 +206,7 @@ long c_game_engine_vip_variant::get_score_to_win_round() const
     return m_score_to_win_round;
 }
 
-// @address 0x1c24c0 ?can_be_cast_to@c_game_engine_slayer_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x1d22e0 ?can_be_cast_to@c_game_engine_slayer_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
 bool c_game_engine_slayer_variant::can_be_cast_to(e_game_engine_type engine_type, const void **variant) const
 {
     const void *result = this;
@@ -216,19 +216,19 @@ bool c_game_engine_slayer_variant::can_be_cast_to(e_game_engine_type engine_type
     return result != 0;
 }
 
-// @address 0x1c24e8 ?get_game_engine_name_string_id@c_game_engine_oddball_variant@@MBAJXZ
+// @address 0x1d2308 ?get_game_engine_name_string_id@c_game_engine_oddball_variant@@MBAJXZ
 long c_game_engine_oddball_variant::get_game_engine_name_string_id() const
 {
     return 0x321;
 }
 
-// @address 0x1c24f0 ?get_game_engine_default_description_string_id@c_game_engine_oddball_variant@@MBAJXZ
+// @address 0x1d2310 ?get_game_engine_default_description_string_id@c_game_engine_oddball_variant@@MBAJXZ
 long c_game_engine_oddball_variant::get_game_engine_default_description_string_id() const
 {
     return 0x322;
 }
 
-// @address 0x1c24f8 ?can_be_cast_to@c_game_engine_oddball_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x1d2318 ?can_be_cast_to@c_game_engine_oddball_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
 bool c_game_engine_oddball_variant::can_be_cast_to(e_game_engine_type engine_type, const void **variant) const
 {
     const void *result = this;
@@ -249,19 +249,19 @@ long c_game_engine_oddball_variant::get_score_to_win_round() const
     return this->get_score_to_win();
 }
 
-// @address 0x1c2530 ?get_game_engine_name_string_id@c_game_engine_king_variant@@MBAJXZ
+// @address 0x1d2350 ?get_game_engine_name_string_id@c_game_engine_king_variant@@MBAJXZ
 long c_game_engine_king_variant::get_game_engine_name_string_id() const
 {
     return 0x323;
 }
 
-// @address 0x1c2538 ?get_game_engine_default_description_string_id@c_game_engine_king_variant@@MBAJXZ
+// @address 0x1d2358 ?get_game_engine_default_description_string_id@c_game_engine_king_variant@@MBAJXZ
 long c_game_engine_king_variant::get_game_engine_default_description_string_id() const
 {
     return 0x324;
 }
 
-// @address 0x1c2540 ?can_be_cast_to@c_game_engine_king_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x1d2360 ?can_be_cast_to@c_game_engine_king_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
 bool c_game_engine_king_variant::can_be_cast_to(e_game_engine_type engine_type, const void **variant) const
 {
     const void *result = this;
@@ -271,19 +271,19 @@ bool c_game_engine_king_variant::can_be_cast_to(e_game_engine_type engine_type, 
     return result != 0;
 }
 
-// @address 0x1c2568 ?get_game_engine_name_string_id@c_game_engine_infection_variant@@MBAJXZ
+// @address 0x1d2388 ?get_game_engine_name_string_id@c_game_engine_infection_variant@@MBAJXZ
 long c_game_engine_infection_variant::get_game_engine_name_string_id() const
 {
     return 0x32b;
 }
 
-// @address 0x1c2570 ?get_game_engine_default_description_string_id@c_game_engine_infection_variant@@MBAJXZ
+// @address 0x1d2390 ?get_game_engine_default_description_string_id@c_game_engine_infection_variant@@MBAJXZ
 long c_game_engine_infection_variant::get_game_engine_default_description_string_id() const
 {
     return 0x32c;
 }
 
-// @address 0x1c2578 ?can_be_cast_to@c_game_engine_infection_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x1d2398 ?can_be_cast_to@c_game_engine_infection_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
 bool c_game_engine_infection_variant::can_be_cast_to(e_game_engine_type engine_type, const void **variant) const
 {
     const void *result = this;
@@ -293,19 +293,19 @@ bool c_game_engine_infection_variant::can_be_cast_to(e_game_engine_type engine_t
     return result != 0;
 }
 
-// @address 0x1c25a0 ?get_game_engine_name_string_id@c_game_engine_territories_variant@@MBAJXZ
+// @address 0x1d23c0 ?get_game_engine_name_string_id@c_game_engine_territories_variant@@MBAJXZ
 long c_game_engine_territories_variant::get_game_engine_name_string_id() const
 {
     return 0x327;
 }
 
-// @address 0x1c25a8 ?get_game_engine_default_description_string_id@c_game_engine_territories_variant@@MBAJXZ
+// @address 0x1d23c8 ?get_game_engine_default_description_string_id@c_game_engine_territories_variant@@MBAJXZ
 long c_game_engine_territories_variant::get_game_engine_default_description_string_id() const
 {
     return 0x328;
 }
 
-// @address 0x1c25b0 ?can_be_cast_to@c_game_engine_territories_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x1d23d0 ?can_be_cast_to@c_game_engine_territories_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
 bool c_game_engine_territories_variant::can_be_cast_to(e_game_engine_type engine_type, const void **variant) const
 {
     const void *result = this;
@@ -315,13 +315,13 @@ bool c_game_engine_territories_variant::can_be_cast_to(e_game_engine_type engine
     return result != 0;
 }
 
-// @address 0x1c25d8 ?get_game_engine_name_string_id@c_game_engine_ctf_variant@@MBAJXZ
+// @address 0x1d23f8 ?get_game_engine_name_string_id@c_game_engine_ctf_variant@@MBAJXZ
 long c_game_engine_ctf_variant::get_game_engine_name_string_id() const
 {
     return 0x31d;
 }
 
-// @address 0x1c25e0 ?get_game_engine_default_description_string_id@c_game_engine_ctf_variant@@MBAJXZ
+// @address 0x1d2400 ?get_game_engine_default_description_string_id@c_game_engine_ctf_variant@@MBAJXZ
 long c_game_engine_ctf_variant::get_game_engine_default_description_string_id() const
 {
     return 0x31e;
@@ -350,13 +350,13 @@ long c_game_engine_assault_variant::get_score_to_win_round() const
     return this->get_score_to_win();
 }
 
-// @address 0x1c2620 ?get_game_engine_name_string_id@c_game_engine_assault_variant@@MBAJXZ
+// @address 0x1d2440 ?get_game_engine_name_string_id@c_game_engine_assault_variant@@MBAJXZ
 long c_game_engine_assault_variant::get_game_engine_name_string_id() const
 {
     return 0x329;
 }
 
-// @address 0x1c2628 ?get_game_engine_default_description_string_id@c_game_engine_assault_variant@@MBAJXZ
+// @address 0x1d2448 ?get_game_engine_default_description_string_id@c_game_engine_assault_variant@@MBAJXZ
 long c_game_engine_assault_variant::get_game_engine_default_description_string_id() const
 {
     return 0x32a;
@@ -373,19 +373,19 @@ bool c_game_engine_assault_variant::can_be_cast_to(e_game_engine_type engine_typ
     }
 }
 
-// @address 0x1c2658 ?get_game_engine_name_string_id@c_game_engine_vip_variant@@MBAJXZ
+// @address 0x1d2478 ?get_game_engine_name_string_id@c_game_engine_vip_variant@@MBAJXZ
 long c_game_engine_vip_variant::get_game_engine_name_string_id() const
 {
     return 0x32d;
 }
 
-// @address 0x1c2660 ?get_game_engine_default_description_string_id@c_game_engine_vip_variant@@MBAJXZ
+// @address 0x1d2480 ?get_game_engine_default_description_string_id@c_game_engine_vip_variant@@MBAJXZ
 long c_game_engine_vip_variant::get_game_engine_default_description_string_id() const
 {
     return 0x32e;
 }
 
-// @address 0x1c2668 ?can_be_cast_to@c_game_engine_vip_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x1d2488 ?can_be_cast_to@c_game_engine_vip_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
 bool c_game_engine_vip_variant::can_be_cast_to(e_game_engine_type engine_type, const void **out) const
 {
     const void *result = this;
@@ -394,19 +394,19 @@ bool c_game_engine_vip_variant::can_be_cast_to(e_game_engine_type engine_type, c
     return result != 0;
 }
 
-// @address 0x1c2690 ?get_game_engine_name_string_id@c_game_engine_juggernaut_variant@@MBAJXZ
+// @address 0x1d24b0 ?get_game_engine_name_string_id@c_game_engine_juggernaut_variant@@MBAJXZ
 long c_game_engine_juggernaut_variant::get_game_engine_name_string_id() const
 {
     return 0x325;
 }
 
-// @address 0x1c2698 ?get_game_engine_default_description_string_id@c_game_engine_juggernaut_variant@@MBAJXZ
+// @address 0x1d24b8 ?get_game_engine_default_description_string_id@c_game_engine_juggernaut_variant@@MBAJXZ
 long c_game_engine_juggernaut_variant::get_game_engine_default_description_string_id() const
 {
     return 0x326;
 }
 
-// @address 0x1c26a0 ?can_be_cast_to@c_game_engine_juggernaut_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x1d24c0 ?can_be_cast_to@c_game_engine_juggernaut_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
 bool c_game_engine_juggernaut_variant::can_be_cast_to(e_game_engine_type engine_type, const void **out) const
 {
     const void *result = this;
@@ -415,13 +415,13 @@ bool c_game_engine_juggernaut_variant::can_be_cast_to(e_game_engine_type engine_
     return result != 0;
 }
 
-// @address 0x1c26c8 ?get_game_engine_name_string_id@c_game_engine_sandbox_variant@@MBAJXZ
+// @address 0x1d24f8 ?get_game_engine_name_string_id@c_game_engine_sandbox_variant@@MBAJXZ
 long c_game_engine_sandbox_variant::get_game_engine_name_string_id() const
 {
     return 0x32f;
 }
 
-// @address 0x1c26d0 ?get_game_engine_default_description_string_id@c_game_engine_sandbox_variant@@MBAJXZ
+// @address 0x1d2500 ?get_game_engine_default_description_string_id@c_game_engine_sandbox_variant@@MBAJXZ
 long c_game_engine_sandbox_variant::get_game_engine_default_description_string_id() const
 {
     return 0x330;
@@ -432,7 +432,7 @@ static __forceinline game_options *game_options_engine_globals()
     return &tls_game_globals()->options;
 }
 
-// @address 0x1c2700 game_options_find_player
+// @address 0x1d2530 game_options_find_player
 extern "C" int game_options_find_player(const void *identifier, const void *address)
 {
     int result = -1;
@@ -463,7 +463,7 @@ bool c_game_engine_sandbox_variant::can_be_cast_to(e_game_engine_type engine_typ
 // 0x1c27c0: the variant's identifier, the first 8 bytes of a hash of its storage; a built-in variant is hashed as a
 // copy whose metadata date is zeroed and normalized (game_engine_variant_set_metadata)
 
-// @address 0x1c2878 ?encode@c_game_variant@@QBAXPAVc_bitstream@@@Z
+// @address 0x1d26a8 ?encode@c_game_variant@@QBAXPAVc_bitstream@@@Z
 void c_game_variant::encode(c_bitstream *packet) const
 {
     packet->write_integer("variant-game-engine-index", engine_type, 4);
@@ -471,7 +471,7 @@ void c_game_variant::encode(c_bitstream *packet) const
 }
 
 // 0x1c28d8: the variant read back from a packet (c_game_variant::encode writes it)
-// @address 0x1c28d8 game_variant_decode
+// @address 0x1d2708 game_variant_decode
 extern "C" bool game_variant_decode(c_game_variant *variant, c_bitstream *packet)
 {
     bool result = false;
@@ -485,7 +485,7 @@ extern "C" bool game_variant_decode(c_game_variant *variant, c_bitstream *packet
 }
 // the size of the variant's engine structure, by engine type (callers pass the
 // engine type in r4 too; the body switches on the variant's own)
-// @address 0x1c2d28 game_variant_get_size
+// @address 0x1d2b58 game_variant_get_size
 extern "C" long game_variant_get_size(const c_game_variant *variant, long engine_type)
 {
 #ifdef HALO3_64BIT
@@ -505,7 +505,7 @@ extern "C" long game_variant_get_size(const c_game_variant *variant, long engine
     case 9: return 0x200 + vptr_extra;
     case 6: return 0x218 + vptr_extra;
     case 5: return 0x1d0 + vptr_extra;
-    // match: 0x1c2d28: unreachable hint omits dead branch check
+    // match: 0x1d2b58: unreachable hint omits dead branch check
     default: __assume(0);
     }
 }
@@ -2098,7 +2098,7 @@ static __forceinline s_multiplayer_vehicle_set *name_table_get(int index)
   return 0;
 }
 
-// @address 0x1c3b28 ?get_game_engine_setting@c_game_variant@@IBA_NW4e_game_variant_parameter@@W4e_text_value_pair_parameter_type@@PAJ@Z
+// @address 0x1d3958 ?get_game_engine_setting@c_game_variant@@IBA_NW4e_game_variant_parameter@@W4e_text_value_pair_parameter_type@@PAJ@Z
 bool c_game_variant::get_game_engine_setting(e_game_variant_parameter id, e_text_value_pair_parameter_type sub, long *out) const
 {
   bool success = false;
@@ -4416,7 +4416,7 @@ inline s_game_engine_setting_variant *c_game_variant::writeable()
   return variant;
 }
 
-// @address 0x1c6298 ?set_game_engine_setting@c_game_variant@@IAA_NW4e_game_variant_parameter@@W4e_text_value_pair_parameter_type@@J@Z
+// @address 0x1d60c8 ?set_game_engine_setting@c_game_variant@@IAA_NW4e_game_variant_parameter@@W4e_text_value_pair_parameter_type@@J@Z
 bool c_game_variant::set_game_engine_setting(enum e_game_variant_parameter parameter, enum e_text_value_pair_parameter_type parameter_type, long value)
 {
   bool result = false;
@@ -9795,12 +9795,12 @@ void c_game_variant::recreate_variant_vtable_for_game_engine_index(e_game_engine
         new (variant_storage) c_game_engine_sandbox_variant();
         break;
     default:
-        // match: 0x1c2b68: cases share one vtable-store epilogue via beq; removal adds a cmplwi 10 guard with beqlr returns
+        // match: 0x1d2998: cases share one vtable-store epilogue via beq; removal adds a cmplwi 10 guard with beqlr returns
         __assume(0);
     }
 }
 
-// @address 0x1c2950 game_variant_set_from
+// @address 0x1d2780 game_variant_set_from
 extern "C" void game_variant_set_from(c_game_variant *variant, const c_game_variant *source)
 {
     variant->recreate_variant_vtable_for_game_engine_index((e_game_engine_type)source->engine_type);
@@ -9864,7 +9864,7 @@ void c_game_variant::copy_from_and_validate(const c_game_variant *source)
         get_sandbox_variant_writeable()->validate();
         break;
     default:
-        // match: 0x1c29c8: switch omits the cmplwi 10 range guard; removal adds it and swaps the r30/r31 allocation
+        // match: 0x1d27f8: switch omits the cmplwi 10 range guard; removal adds it and swaps the r30/r31 allocation
         __assume(0);
     }
     get_active_variant_writeable()->set_built_in(built_in);
@@ -9872,9 +9872,9 @@ void c_game_variant::copy_from_and_validate(const c_game_variant *source)
 
 // 0x265878: the variant's metadata set from a copy, its strings terminated and zero-padded (the map variant's twin is
 // saved_game_files.cpp map_variant_set_metadata)
-// match: 0x265878: out-of-line memset; the aligned dests would otherwise inline where the image calls
+// match: 0x276cc8: out-of-line memset; the aligned dests would otherwise inline where the image calls
 #pragma function(memset)
-// @address 0x265878 game_engine_variant_set_metadata
+// @address 0x276cc8 game_engine_variant_set_metadata
 extern "C" void game_engine_variant_set_metadata(void *variant, const s_saved_game_item_metadata_packed *metadata)
 {
     // Adapt the opaque C entry point to canonical storage; the packed
@@ -9899,10 +9899,10 @@ extern "C" void game_engine_variant_set_metadata(void *variant, const s_saved_ga
     base_variant->m_metadata.unique_id = 0;
     base_variant->set_built_in(false);
 }
-// match: 0x265878: restore intrinsic memset after the out-of-line region above
+// match: 0x276cc8: restore intrinsic memset after the out-of-line region above
 #pragma intrinsic(memset)
 
-// @address 0x1c27c0 game_variant_compute_unique_id
+// @address 0x1d25f0 game_variant_compute_unique_id
 extern "C" unsigned __int64 game_variant_compute_unique_id(const c_game_variant *variant)
 {
     s_network_http_request_hash hash;

@@ -54,9 +54,9 @@ extern "C" void port_matchmaking_note_disband(const char *where, int line);
 #else
 #define PORT_NOTE_DISBAND(where)
 #endif
-// @address 0x3eb120 ?update_for_state_transition@c_life_cycle_state_handler_end_match_write_stats@@UAA?AW4e_life_cycle_state_transition_type@@XZ
-// @address 0x3eb258 ?exit@c_life_cycle_state_handler_end_match_write_stats@@UAAXPAVc_life_cycle_state_handler@@@Z
-// @address 0x3eb2b8 ?update_write_stats@c_life_cycle_state_handler_end_match_write_stats@@AAAXXZ
+// @address 0x403e78 ?update_for_state_transition@c_life_cycle_state_handler_end_match_write_stats@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x403fb0 ?exit@c_life_cycle_state_handler_end_match_write_stats@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x404010 ?update_write_stats@c_life_cycle_state_handler_end_match_write_stats@@AAAXXZ
 enum e_network_session_mode;
 struct s_game_results;
 enum e_end_match_write_stats_flags {
@@ -131,14 +131,14 @@ void c_life_cycle_state_handler_end_match_write_stats::update_write_stats() {
         }
     }
 }
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 static __forceinline unsigned long end_match_write_stats_network_time_get()
 {
     if (g_network_time_globals.enabled)
         return g_network_time_globals.time;
     return GetTickCount();
 }
-// @address 0x3eb1c8 ?enter@c_life_cycle_state_handler_end_match_write_stats@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x403f20 ?enter@c_life_cycle_state_handler_end_match_write_stats@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_end_match_write_stats::enter(c_life_cycle_state_handler *previous_handler, long entry_data_size, void *entry_data)
 {
     c_life_cycle_state_handler::enter(previous_handler, 0, 0);
@@ -152,7 +152,7 @@ void c_life_cycle_state_handler_end_match_write_stats::enter(c_life_cycle_state_
 }
 struct s_game_results;
 struct s_game_results;
-// @address 0xf283c8 g_network_session_interface_local_users
+// @address 0xf84c08 g_network_session_interface_local_users
 struct s_network_configuration;
 static __forceinline bool end_match_write_stats_peer_stats_written(const s_network_session_peer &peer)
 {
@@ -171,7 +171,7 @@ static __forceinline void end_match_write_stats_flag_match_complete()
 {
     g_network_session_interface_local_users[0].flags |= 1 << 10;
 }
-// @address 0x3eaca0 ?update@c_life_cycle_state_handler_end_match_write_stats@@UAAXXZ
+// @address 0x4039f8 ?update@c_life_cycle_state_handler_end_match_write_stats@@UAAXXZ
 void c_life_cycle_state_handler_end_match_write_stats::update()
 {
     c_network_session *group_session = get_manager()->get_group_session();

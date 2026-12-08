@@ -45,16 +45,16 @@
 #include "simulation/simulation_distributed_world_types.h"
 #include "networking/simulation/simulation_accessors.h"
 
-// @address 0x7e86cc g_game_grief_globals
-// @address 0x491250 ?apply_initial_state@c_load_boot_betrayer_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x80974c g_game_grief_globals
+// @address 0x4a84c8 ?apply_initial_state@c_load_boot_betrayer_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
 void c_load_boot_betrayer_screen_message::apply_initial_state(c_gui_screen_widget *screen) const {
     c_gui_screen_boot_betrayer *boot_screen = (c_gui_screen_boot_betrayer *)screen;
     boot_screen->set_current_player_id(&m_current_player);
     boot_screen->set_target_player_id(&m_target_player);
 }
 
-// @address 0x4ecc0 ??_7c_gui_screen_boot_betrayer@@6B@
-// @address 0x4912a0 gui_screen_boot_betrayer_construct
+// @address 0x4f4b0 ??_7c_gui_screen_boot_betrayer@@6B@
+// @address 0x4a8518 gui_screen_boot_betrayer_construct
 c_gui_screen_widget *gui_screen_boot_betrayer_construct(c_gui_screen_widget *screen, long name)
 {
     c_gui_screen_boot_betrayer *boot_screen = static_cast<c_gui_screen_boot_betrayer *>(screen);
@@ -66,8 +66,8 @@ c_gui_screen_widget *gui_screen_boot_betrayer_construct(c_gui_screen_widget *scr
 
 
 // Short tag strings are zero-padded to 4 bytes.
-// @address 0x4ec90 k_boot_betrayer_griefer_tag
-// @rdata 0x8204ec90..0x8204ecb0
+// @address 0x4f480 k_boot_betrayer_griefer_tag
+// @rdata 0x8204f480..0x8204f4a0
 extern "C" {
 const wchar_t k_boot_betrayer_griefer_tag[] = {
     '<', 'b', 'e', 't', 'r', 'a', 'y', 'e', 'r', '-', 'n', 'a', 'm', 'e', 0, 0
@@ -75,9 +75,9 @@ const wchar_t k_boot_betrayer_griefer_tag[] = {
 }
 // @rdata-end
 
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
 
-// @address 0x491318 ?initialize@c_gui_screen_boot_betrayer@@UAAXXZ
+// @address 0x4a8590 ?initialize@c_gui_screen_boot_betrayer@@UAAXXZ
 void c_gui_screen_boot_betrayer::initialize()
 {
     gui_screen_widget_initialize(this);
@@ -90,7 +90,7 @@ void c_gui_screen_boot_betrayer::initialize()
 }
               // player_data
 
-// @address 0x4913d8 ?dispose@c_gui_screen_boot_betrayer@@UAAXXZ
+// @address 0x4a8650 ?dispose@c_gui_screen_boot_betrayer@@UAAXXZ
 void c_gui_screen_boot_betrayer::dispose()
 {
     if (!m_player_booted && !game_is_cooperative())
@@ -100,7 +100,7 @@ void c_gui_screen_boot_betrayer::dispose()
         g_game_grief_globals.player_betrayed[controller] = false;
     c_gui_screen_widget::dispose();
 }
-// @address 0x491520 ?handle_dialog_result@c_gui_screen_boot_betrayer@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4a8798 ?handle_dialog_result@c_gui_screen_boot_betrayer@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_gui_screen_boot_betrayer::handle_dialog_result(const c_dialog_result_message *dialog_result_message)
 {
     bool handled = false;
@@ -121,7 +121,7 @@ bool c_gui_screen_boot_betrayer::handle_dialog_result(const c_dialog_result_mess
     }
     return handled;
 }
-// @address 0x491818 ?parse_griefer_name@@YA_NPAXPA_WJ@Z
+// @address 0x4a8a90 ?parse_griefer_name@@YA_NPAXPA_WJ@Z
 bool parse_griefer_name(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_boot_betrayer *screen = (c_gui_screen_boot_betrayer *)context;
@@ -137,11 +137,11 @@ bool parse_griefer_name(void *context, wchar_t *buffer, long buffer_length)
     }
     return success;
 }
-// @address 0x487450 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4874c0 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
-// @address 0x486f08 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
+// @address 0x49e720 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x49e790 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
+// @address 0x49e1d8 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
 
-// @address 0x491460 ?handle_controller_input_message@c_gui_screen_boot_betrayer@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4a86d8 ?handle_controller_input_message@c_gui_screen_boot_betrayer@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_boot_betrayer::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -164,7 +164,7 @@ bool c_gui_screen_boot_betrayer::handle_controller_input_message(const c_control
 }
 
 
-// @address 0x223098 game_grief_can_boot_betrayer
+// @address 0x233c40 game_grief_can_boot_betrayer
 static __forceinline player_datum *gui_screen_boot_betrayer_try_get_player(long absolute_index)
 {
     player_datum *player;
@@ -210,7 +210,7 @@ static __forceinline bool gui_screen_boot_betrayer_is_distributed(c_simulation_w
         result = false;
     return result;
 }
-// @address 0x4915e0 ?boot_player@c_gui_screen_boot_betrayer@@AAAXXZ
+// @address 0x4a8858 ?boot_player@c_gui_screen_boot_betrayer@@AAAXXZ
 void c_gui_screen_boot_betrayer::boot_player()
 {
     long current_absolute = user_interface_session_player_get_player_index(&m_current_player);
@@ -227,7 +227,7 @@ void c_gui_screen_boot_betrayer::boot_player()
             request[1] = current_index & 0xffff;
             c_simulation_world *world = simulation_get_world();
             if (gui_screen_boot_betrayer_is_distributed(world)) {
-                // match: 0x4915e0: pointer __restrict qualifier prevents alias reload
+                // match: 0x4a8858: pointer __restrict qualifier prevents alias reload
                 c_simulation_event_handler * __restrict event_handler = &world->m_distributed_world->event_handler;
                 event_handler->send_event(_simulation_event_type_game_engine_request_boot_player, 0, 0, ~0ul, sizeof(request), request,
                     g_network_configuration.event_relevance[_simulation_event_type_game_engine_request_boot_player].delay_msec);

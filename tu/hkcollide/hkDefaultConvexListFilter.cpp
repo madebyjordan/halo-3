@@ -4,10 +4,10 @@
 #include "phys/phys_object.h"
 #include "phys/phys_collide.h"
 #include "phys/phys_collision_input.h"
-// @address 0x7046c0 ?destroy_loaded_convex_list_filter@@YAXPAX@Z
-// @address 0x7046f8 ?get_default_convex_list_filter_vtable@@YAPBXXZ
-// @address 0x704708 ?get_convex_list_mode@phys_default_convex_list_filter@@UBA?AW4convex_list_collision_kind@phys_convex_list_filter@@ABVphys_collision_proxy@@0ABUphys_collision_input@@@Z
-// @address 0x7046d8 ?fixup_loaded_convex_list_filter@@YAXPAX@Z
+// @address 0x71a888 ?destroy_loaded_convex_list_filter@@YAXPAX@Z
+// @address 0x71a8c0 ?get_default_convex_list_filter_vtable@@YAPBXXZ
+// @address 0x71a8d0 ?get_convex_list_mode@phys_default_convex_list_filter@@UBA?AW4convex_list_collision_kind@phys_convex_list_filter@@ABVphys_collision_proxy@@0ABUphys_collision_input@@@Z
+// @address 0x71a8a0 ?fixup_loaded_convex_list_filter@@YAXPAX@Z
 
 // Same layout as the accepted havok_component.cpp declaration.
 

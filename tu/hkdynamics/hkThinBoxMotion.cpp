@@ -1,10 +1,10 @@
 // hkdynamics/hkThinBoxMotion.obj: from the records 0x65dbb0 0x65dbc8 0x65dc10 0x65dc30
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x65dbb0 ?destroy_loaded_thin_box_motion@@YAXPAX@Z
-// @address 0x65dbc8 ??0phys_thin_box_motion@@QAA@ABVphys_vec4@@ABVphys_quat@@@Z
-// @address 0x65dc10 ?fixup_loaded_thin_box_motion@@YAXPAX@Z
-// @address 0x65dc30 ?get_thin_box_motion_vtable@@YAPBXXZ
+// @address 0x673ed0 ?destroy_loaded_thin_box_motion@@YAXPAX@Z
+// @address 0x673ee8 ??0phys_thin_box_motion@@QAA@ABVphys_vec4@@ABVphys_quat@@@Z
+// @address 0x673f30 ?fixup_loaded_thin_box_motion@@YAXPAX@Z
+// @address 0x673f50 ?get_thin_box_motion_vtable@@YAPBXXZ
 #include "phys/phys_dynamics.h"
 
 void fixup_loaded_thin_box_motion(void *p)

@@ -1,15 +1,15 @@
 // hkdynamics/hkConstraintChainInstance.obj: from the records 0x64f188 0x64f1a0 0x64f228 0x64f2d0 0x64f2f0 0x64f300 0x64f3c0 0x64f4b0 0x64f510
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x64f188 ?destroy_loaded_constraint_chain@@YAXPAX@Z
-// @address 0x64f1a0 ?on_entity_removed@phys_constraint_chain@@UAAXPAVphys_entity@@@Z
-// @address 0x64f228 ?add_chain_entity@phys_constraint_chain@@QAAXPAVphys_entity@@@Z
-// @address 0x64f2d0 ?fixup_loaded_constraint_chain@@YAXPAX@Z
-// @address 0x64f2f0 ?get_constraint_chain_vtable@@YAPBXXZ
-// @address 0x64f300 ??0phys_constraint_chain@@QAA@PAVphys_chain_data@@@Z
-// @address 0x64f3c0 ??1phys_constraint_chain@@UAA@XZ
-// @address 0x64f4b0 ??_Gphys_constraint_chain_action@@UAAPAXI@Z
-// @address 0x64f510 ??_Gphys_constraint_chain@@UAAPAXI@Z
+// @address 0x665398 ?destroy_loaded_constraint_chain@@YAXPAX@Z
+// @address 0x6653b0 ?on_entity_removed@phys_constraint_chain@@UAAXPAVphys_entity@@@Z
+// @address 0x665438 ?add_chain_entity@phys_constraint_chain@@QAAXPAVphys_entity@@@Z
+// @address 0x666228 ?fixup_loaded_constraint_chain@@YAXPAX@Z
+// @address 0x666248 ?get_constraint_chain_vtable@@YAPBXXZ
+// @address 0x665510 ??0phys_constraint_chain@@QAA@PAVphys_chain_data@@@Z
+// @address 0x6655d0 ??1phys_constraint_chain@@UAA@XZ
+// @address 0x6656c0 ??_Gphys_constraint_chain_action@@UAAPAXI@Z
+// @address 0x665720 ??_Gphys_constraint_chain@@UAAPAXI@Z
 #define PHYS_CONFIG_SIMD 1
 #include "phys/phys_constraint_chain.h"
 #include "phys/phys_constraint_chain_action.h"

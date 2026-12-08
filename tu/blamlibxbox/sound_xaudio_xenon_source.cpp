@@ -1,7 +1,7 @@
 // blamlibxbox/sound_xaudio_xenon_source.obj: from the records 0x1378b8 0x137990 0x137b38 0x137d18 0x137fe8 0x1394c0 0x13d6d0 0x2fa1e0 0x2fa260 0x2fa310
 // @flags /TP /O2 /Oc
 #include "memory/data_types.h"
-// @address 0x137b38 ?fill@c_platform_source_datum@@QAAXXZ
+// @address 0x147aa8 ?fill@c_platform_source_datum@@QAAXXZ
 
 #include <string.h>
 #include <stdlib.h>
@@ -20,7 +20,7 @@ static __forceinline void sound_xaudio_xenon_source_flags_set(unsigned short *fl
         *flags &= ~(1 << bit);
 }
 
-// match: 0x13d6d0: the stripped assert call keeps queue_sound's empty cases, so its jump table stays
+// match: 0x14d650: the stripped assert call keeps queue_sound's empty cases, so its jump table stays
 static __forceinline void sound_xaudio_xenon_source_assert(bool condition) { (void)condition; }
 
 static __forceinline unsigned long sound_xaudio_xenon_source_uses_xma2(s_sound_permutation_chunk *chunk)
@@ -60,7 +60,7 @@ __forceinline bool c_platform_source_datum::can_queue_packets()
     return result;
 }
 
-// @address 0x1378b8 xaudio_source_handle_packet_complete
+// @address 0x147828 xaudio_source_handle_packet_complete
 extern "C" void xaudio_source_handle_packet_complete(
     c_xenon_audio_source_manager *source_manager, const XAUDIOVOICEPACKETCALLBACK *callback)
 {
@@ -79,7 +79,7 @@ extern "C" void xaudio_source_handle_packet_complete(
     }
 }
 
-// @address 0x137990 ?dequeue_sound@c_platform_source_datum@@QAAXPAUs_sound_permutation_chunk@@@Z
+// @address 0x147900 ?dequeue_sound@c_platform_source_datum@@QAAXPAUs_sound_permutation_chunk@@@Z
 void c_platform_source_datum::dequeue_sound(s_sound_permutation_chunk *finished_sound)
 {
     --current_packet;
@@ -115,7 +115,7 @@ void c_platform_source_datum::fill()
     }
 }
 
-// @address 0x137d18 ?queue_packet@c_platform_source_datum@@AAA_N_N@Z
+// @address 0x147c88 ?queue_packet@c_platform_source_datum@@AAA_N_N@Z
 bool c_platform_source_datum::queue_packet(bool force)
 {
     bool result = false;
@@ -157,7 +157,7 @@ bool c_platform_source_datum::queue_packet(bool force)
     return result;
 }
 
-// @address 0x137fe8 ?update_stopped_status@c_platform_source_datum@@QAA_N_N@Z
+// @address 0x147f58 ?update_stopped_status@c_platform_source_datum@@QAA_N_N@Z
 bool c_platform_source_datum::update_stopped_status(bool force_stop)
 {
     bool stopped = false;
@@ -206,7 +206,7 @@ void c_platform_source_datum::initialize_channel(long channel)
     state = 2;
 }
 
-// @address 0x2fa310 ?fake_finish_packets_due_to_stop@c_platform_source_datum@@AAAXXZ
+// @address 0x3101a0 ?fake_finish_packets_due_to_stop@c_platform_source_datum@@AAAXXZ
 void c_platform_source_datum::fake_finish_packets_due_to_stop()
 {
     if (current_packet < packet_count)
@@ -225,7 +225,7 @@ void c_platform_source_datum::fake_finish_packets_due_to_stop()
         flush_xaudio_source_internal();
 }
 
-// @address 0x1394c0 ?flush_xaudio_source_internal@c_platform_source_datum@@AAAXXZ
+// @address 0x149488 ?flush_xaudio_source_internal@c_platform_source_datum@@AAAXXZ
 void c_platform_source_datum::flush_xaudio_source_internal()
 {
     XAudioSourceVoice_Stop(voice, 1);
@@ -236,7 +236,7 @@ void c_platform_source_datum::flush_xaudio_source_internal()
     XAudioSourceVoice_FlushPackets(voice);
 }
 
-// @address 0x13d6d0 ?queue_sound@c_platform_source_datum@@QAAXPAUs_sound_permutation_chunk@@@Z
+// @address 0x14d650 ?queue_sound@c_platform_source_datum@@QAAXPAUs_sound_permutation_chunk@@@Z
 void c_platform_source_datum::queue_sound(s_sound_permutation_chunk *sound_permutation_chunk)
 {
     switch (state)

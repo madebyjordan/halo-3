@@ -1,18 +1,18 @@
 // hkbase/hkBsdSocket.obj: from the records 0x610588 0x610590 0x6105b0 0x6105f0 0x610650 0x6106b8 0x610720 0x610738 0x610740 0x610820 0x610880 0x6109c0 0x610c08 0x610c88 0x610e48
 // @flags /TP /O2 /Oc
 #include "phys/phys_base_types.h"
-// @address 0x610588 ?phys_bsd_network_quit@@YAXXZ
-// @address 0x610590 ?is_stream_ok@phys_bsd_socket@@UBA?AVphys_bool@@XZ
-// @address 0x6105b0 ?close@phys_bsd_socket@@UAAXXZ
-// @address 0x6105f0 ?create_socket@phys_bsd_socket@@IAA?AW4phys_result@@XZ
-// @address 0x610650 ?read@phys_bsd_socket@@UAAHPAXH@Z
-// @address 0x6106b8 ?write@phys_bsd_socket@@UAAHPBXH@Z
-// @address 0x610720 ?phys_is_digit@@YA?AVphys_bool@@H@Z
-// @address 0x610738 ?async_select@phys_bsd_socket@@UAA?AW4phys_result@@PAXIW4socket_events@phys_socket@@@Z
-// @address 0x610740 ?phys_bsd_network_init@@YAXXZ
-// @address 0x610820 ??1phys_bsd_socket@@UAA@XZ
-// @address 0x610e48 ??_Gphys_bsd_socket@@UAAPAXI@Z
-// @address 0x6109c0 ?listen@phys_bsd_socket@@UAA?AW4phys_result@@H@Z
+// @address 0x626788 ?phys_bsd_network_quit@@YAXXZ
+// @address 0x626790 ?is_stream_ok@phys_bsd_socket@@UBA?AVphys_bool@@XZ
+// @address 0x6267b0 ?close@phys_bsd_socket@@UAAXXZ
+// @address 0x6267f0 ?create_socket@phys_bsd_socket@@IAA?AW4phys_result@@XZ
+// @address 0x626850 ?read@phys_bsd_socket@@UAAHPAXH@Z
+// @address 0x6268b8 ?write@phys_bsd_socket@@UAAHPBXH@Z
+// @address 0x626920 ?phys_is_digit@@YA?AVphys_bool@@H@Z
+// @address 0x626938 ?async_select@phys_bsd_socket@@UAA?AW4phys_result@@PAXIW4socket_events@phys_socket@@@Z
+// @address 0x626940 ?phys_bsd_network_init@@YAXXZ
+// @address 0x626a20 ??1phys_bsd_socket@@UAA@XZ
+// @address 0x627048 ??_Gphys_bsd_socket@@UAAPAXI@Z
+// @address 0x626bc0 ?listen@phys_bsd_socket@@UAA?AW4phys_result@@H@Z
 #include <xtl.h>
 #include <string.h>
 #include "phys/phys_bsd_socket.h"
@@ -29,7 +29,7 @@
 #include "phys/phys_string.h"
 
 extern "C" {
-// @address 0x7ce596 g_phys_bsd_network_initialized
+// @address 0x7ef616 g_phys_bsd_network_initialized
 signed char g_phys_bsd_network_initialized;
 }
 
@@ -168,7 +168,7 @@ phys_result phys_bsd_socket::listen(int port)
   }
 }
 
-// @address 0x610c08 ??0phys_bsd_socket@@QAA@I@Z
+// @address 0x626e08 ??0phys_bsd_socket@@QAA@I@Z
 phys_bsd_socket::phys_bsd_socket(unsigned int socket)
   : m_reader_socket(socket)
 {
@@ -178,7 +178,7 @@ phys_bsd_socket::phys_bsd_socket(unsigned int socket)
 }
 
 
-// @address 0x610880 ?connect@phys_bsd_socket@@UAA?AW4phys_result@@PBDH@Z
+// @address 0x626a80 ?connect@phys_bsd_socket@@UAA?AW4phys_result@@PBDH@Z
 phys_result phys_bsd_socket::connect(const char *server, int port)
 {
   sockaddr_in address;
@@ -206,7 +206,7 @@ phys_result phys_bsd_socket::connect(const char *server, int port)
   return PHYS_SUCCESS;
 }
 
-// @address 0x610c88 ?poll_for_new_client@phys_bsd_socket@@UAAPAVphys_socket@@XZ
+// @address 0x626e88 ?poll_for_new_client@phys_bsd_socket@@UAAPAVphys_socket@@XZ
 phys_socket *phys_bsd_socket::poll_for_new_client()
 {
   if (m_reader_socket != ~0u) {

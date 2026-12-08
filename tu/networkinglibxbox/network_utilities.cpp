@@ -10,12 +10,12 @@
 #include "cseries/cseries_wrapped.h"
 #include "tag_files/tag_types.h"
 #include "game/game_types.h"
-// @address 0x39d5f8 network_player_name_is_random
-// @address 0x39d6e0 network_get_random_player_name
-// @address 0x39d880 ?network_get_team_color@@YA?ATreal_rgb_color@@W4e_game_team@@@Z
-// @address 0x39d920 network_get_player_colors
-// @address 0x58f528 wcscmp
-// @address 0x3ac90 global_real_argb_colors
+// @address 0x3b3518 network_player_name_is_random
+// @address 0x3b3600 network_get_random_player_name
+// @address 0x3b37a0 ?network_get_team_color@@YA?ATreal_rgb_color@@W4e_game_team@@@Z
+// @address 0x3b3840 network_get_player_colors
+// @address 0x5a56c8 wcscmp
+// @address 0x3b290 global_real_argb_colors
 #include "cseries/cseries_types.h"
 #include "text/unicode.h"
 #include "tag_files/string_ids.h"
@@ -34,7 +34,7 @@
 // @address 0xa74 k_empty_wide_string
 const wchar_t k_empty_wide_string[] = { 0 };
 
-// @address 0x79e200 k_network_compatible_version
+// @address 0x7be248 k_network_compatible_version
 const long k_network_compatible_version = 11855;
 
 extern "C" bool network_player_name_is_random(const wchar_t *name)
@@ -110,7 +110,7 @@ static __forceinline real_rgb_color network_utilities_player_color(long index)
 }
 
 extern "C" void network_get_player_colors(
-    // match: 0x39d920: without __restrict on colors the color_indices[1]/[2] lbz+extsb loads sink below the colors[0]/[1] stores
+    // match: 0x3b3840: without __restrict on colors the color_indices[1]/[2] lbz+extsb loads sink below the colors[0]/[1] stores
     e_game_team team_index, bool unused, const c_enum<e_player_color_index, char, -1, 32> *color_indices, real_rgb_color *__restrict colors)
 {
   colors[0] = network_utilities_player_color(color_indices[0]);

@@ -4,24 +4,24 @@
 #include "memory/bitstream.h"
 #include "game/player_traits.h"
 #include "game/game_engine_group.h"
-// @address 0x2696b8 game_engine_king_variant_copy
-// @address 0x2698a8 game_engine_king_variant_set_from_definition
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x266b48 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
-// @address 0x2bc148 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
-// @address 0x26a2d8 ?encode@c_game_engine_king_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x26a3a0 ?decode@c_game_engine_king_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x265048 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x266ea8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
-// @address 0x26a598 king_get_hill_move_in_seconds
-// @address 0x269e90 ?initialize@c_game_engine_king_variant@@UAAXXZ
-// @address 0x264d40 ?initialize@c_game_engine_base_variant@@UAAXXZ
-// @address 0x264e28 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x266df0 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
+// @address 0x27aad0 game_engine_king_variant_copy
+// @address 0x27acc0 game_engine_king_variant_set_from_definition
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x277f98 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
+// @address 0x2d1a88 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
+// @address 0x27b6f0 ?encode@c_game_engine_king_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27b7b8 ?decode@c_game_engine_king_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x276498 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x2782f8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
+// @address 0x27b9b0 king_get_hill_move_in_seconds
+// @address 0x27b2a8 ?initialize@c_game_engine_king_variant@@UAAXXZ
+// @address 0x276190 ?initialize@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276278 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x278240 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
 
 #include "game/game_engine_king_variant.h"
 #include "game/game_engine_king_traits_internals.h"

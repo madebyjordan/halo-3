@@ -9,16 +9,16 @@
 #include "render/render.h"
 #include "rasterizer/rasterizer_occlusion_query_globals.h"
 
-// @address 0x88e370 g_occlusion_query_globals
+// @address 0x8afee8 g_occlusion_query_globals
 s_occlusion_query_globals g_occlusion_query_globals;
 
-// @address 0x183068 ?rasterizer_occlusions_retrieve@@YAXJ@Z
-// @address 0x1837b0 ?rasterizer_occlusions_get_result@@YA_NW4e_occlusion_query_types@@JJPAJ1@Z
-// @address 0x183848 ?find_entry@?$c_simple_hash_table@Us_occlusion_query@@$0BAA@$0MOL@$02$0BFB@@@QAAJJJJ@Z
-// @address 0x183938 ?rasterizer_occlusion_submit@@YAJW4e_occlusion_query_types@@JJJP6AXJ@Z@Z
-// @address 0x468200 ?add_entry@?$c_simple_hash_table@Us_occlusion_query@@$0BAA@$0MOL@$02$0BFB@@@QAAJJJJ@Z
-// @address 0x18f208 D3DDevice_EndConditionalSurvey
-// @address 0x73a188 ?m_frame_index@c_render_globals@@0KA
+// @address 0x1930e0 ?rasterizer_occlusions_retrieve@@YAXJ@Z
+// @address 0x193828 ?rasterizer_occlusions_get_result@@YA_NW4e_occlusion_query_types@@JJPAJ1@Z
+// @address 0x1938c0 ?find_entry@?$c_simple_hash_table@Us_occlusion_query@@$0BAA@$0MOL@$02$0BFB@@@QAAJJJJ@Z
+// @address 0x1939b0 ?rasterizer_occlusion_submit@@YAJW4e_occlusion_query_types@@JJJP6AXJ@Z@Z
+// @address 0x47f020 ?add_entry@?$c_simple_hash_table@Us_occlusion_query@@$0BAA@$0MOL@$02$0BFB@@@QAAJJJJ@Z
+// @address 0x19ee50 D3DDevice_EndConditionalSurvey
+// @address 0x75a188 ?m_frame_index@c_render_globals@@0KA
 
 static __forceinline long calculate_occlusion_query_hash(long key0, long key1, long key2)
 {
@@ -174,7 +174,7 @@ long rasterizer_occlusion_submit(e_occlusion_query_types type, long flags, long 
     return index;
 }
 
-// @address 0x468158 rasterizer_occlusion_initialize
+// @address 0x47ef78 rasterizer_occlusion_initialize
 void rasterizer_occlusion_initialize(void)
 {
   for (long pool_index = 0; pool_index < 4; pool_index++) {

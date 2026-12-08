@@ -1,9 +1,9 @@
 // hkconstraintsolver/hkSimpleContactConstraintInfo.obj: from the records 0x675160 0x6751e0 0x6751f8
 // @compiler xdk4314
 // @flags /TP /O2 /Oc
-// @address 0x675160 ?compute_contact_rhs@@YAMPBVphys_contact_point@@AAVphys_contact_point_props@@MMAAH@Z
-// @address 0x6751e0 phys_simple_contact_add_viscosity
-// @address 0x6751f8 phys_simple_contact_build_jacobian
+// @address 0x68b480 ?compute_contact_rhs@@YAMPBVphys_contact_point@@AAVphys_contact_point_props@@MMAAH@Z
+// @address 0x68b500 phys_simple_contact_add_viscosity
+// @address 0x68b518 phys_simple_contact_build_jacobian
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
 #include "phys/phys_vel_accum.h"
@@ -31,9 +31,9 @@ typedef __vector4 phys_simd_vec;
 // Port link (P5): globals owned by hkconstraintsolver:hkSimpleContactConstraintInfo.obj
 // (data-owners.tsv). Contents match the reference image exactly (default.pe,
 // file offset = rva): 0x7263fc = 3f800000 (1.0f), 0x726400 = 3d4ccccd (0.05f).
-// @address 0x7263fc ?PHYS_CONTACT_LIN_ERROR_RECOVERY_VEL@@3MA
+// @address 0x7463fc ?PHYS_CONTACT_LIN_ERROR_RECOVERY_VEL@@3MA
 float PHYS_CONTACT_LIN_ERROR_RECOVERY_VEL = 1.0f;
-// @address 0x726400 ?PHYS_CONTACT_EXP_ERROR_RECOVERY_VEL@@3MA
+// @address 0x746400 ?PHYS_CONTACT_EXP_ERROR_RECOVERY_VEL@@3MA
 float PHYS_CONTACT_EXP_ERROR_RECOVERY_VEL = 0.05f;
 
 namespace {
@@ -106,7 +106,7 @@ public:
 
 } // anonymous namespace
 
-// match: 0x6751f8: keep the contact tag store without the shared setter's address local.
+// match: 0x68b518: keep the contact tag store without the shared setter's address local.
 static __forceinline void phys_simple_contact_info_set_type(phys_schema *jacobian_schema, phys_schema::joint_schema_kind type)
 {
     *reinterpret_cast<phys_schema::joint_schema_kind *>(phys_add_byte_offset(jacobian_schema, PHYS_SCHEMA_TAG_OFFSET)) = type;
@@ -190,7 +190,7 @@ extern "C" void phys_simple_contact_add_viscosity(phys_simple_contact_data_info 
     info->m_rhs_rolling = 0.0f;
 }
 
-// @address 0x6751f8
+// @address 0x68b518
 extern "C" void phys_simple_contact_build_jacobian(
     phys_simple_contact_atom *atom, const phys_constraint_query_in &in, phys_bool write_header_schema, phys_constraint_query_out &out)
 {
@@ -218,7 +218,7 @@ extern "C" void phys_simple_contact_build_jacobian(
     }
     phys_jacobian_builder::init_builder(mA, mB, in.m_substep_inv_dt);
 
-    // match: 0x6751f8: pointer __restrict qualifier prevents alias reload
+    // match: 0x68b518: pointer __restrict qualifier prevents alias reload
     phys_contact_point *__restrict c = cp;
     phys_contact_point_props *p = contact_props;
     int friction_sum = 0;
@@ -226,7 +226,7 @@ extern "C" void phys_simple_contact_build_jacobian(
     for (int i = 1; i <= ray_contact_count; i++) {
         int request_accessor_check = 1 - (phys_u32(-(i & 7)) >> 31);
         int is_paired_point = (p->m_flags >> 1) & 1;
-        // match: 0x6751f8: pointer __restrict qualifier prevents alias reload
+        // match: 0x68b518: pointer __restrict qualifier prevents alias reload
         phys_1lin2ang_jacobian *__restrict lin_ang_jac = reinterpret_cast<phys_1lin2ang_jacobian *>(jacobian_schema);
         phys_jacobian_builder::build_lin_begin(mA, mB, c->get_contact_position(), c->get_contact_normal(), in.m_virt_mass_factor, *lin_ang_jac);
         friction_sum += p->get_friction_8_8();
@@ -323,7 +323,7 @@ extern "C" void phys_simple_contact_build_jacobian(
                     break;
                 }
                 info->m_contact_radius = 0.0f;
-                // match: 0x6751f8: pointer __restrict qualifier prevents alias reload
+                // match: 0x68b518: pointer __restrict qualifier prevents alias reload
                 phys_contact_point *__restrict cc = cp;
                 for (int k = ray_contact_count - 1; k >= 0; k--) {
                     phys_vec4 diff; diff.set_sub4(cc->get_contact_position(), position_sum);

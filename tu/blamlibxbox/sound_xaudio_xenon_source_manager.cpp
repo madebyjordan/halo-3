@@ -12,13 +12,13 @@
 #include "sound/sound_xaudio_xenon_source_manager_types.h"
 #include "sound/sound_xaudio_xenon_dsp_manager_types.h"
 
-// @address 0x288960 ?initialize@c_xenon_audio_source_manager@@QAAXPAVc_xenon_audio_dsp_manager@@PBUs_sound_preferences@@PAVc_xenon_audio_output_manager@@P6AXPBUXAUDIOVOICEPACKETCALLBACK@@@Z@Z
+// @address 0x299e28 ?initialize@c_xenon_audio_source_manager@@QAAXPAVc_xenon_audio_dsp_manager@@PBUs_sound_preferences@@PAVc_xenon_audio_output_manager@@P6AXPBUXAUDIOVOICEPACKETCALLBACK@@@Z@Z
 void c_xenon_audio_source_manager::initialize(c_xenon_audio_dsp_manager *dsp_manager, const s_sound_preferences *preferences,
     c_xenon_audio_output_manager *output_manager, void (*packet_callback)(const XAUDIOVOICEPACKETCALLBACK *))
 {
-    // match: 0x288960: value range assumption guides branch lowering
+    // match: 0x299e28: value range assumption guides branch lowering
     __assume(this == &g_xaudio_source_manager);
-    // match: 0x288960: value range assumption guides branch lowering
+    // match: 0x299e28: value range assumption guides branch lowering
     __assume(output_manager == &g_xaudio_output_manager);
     packet_callback = platform_sound_xaudio_xenon_source_callback;
 

@@ -9,11 +9,11 @@
 #include "math/real_math_types.h"
 #include "math/real_math.h"
 #include "math/real_constant_pool.h"
-// @address 0x3aac8 k_real_math_identity_matrix_storage
+// @address 0x3b0c4 k_real_math_identity_matrix_storage
 #include "math/matrix_math_types.h"
 #include "tag_files/tag_types.h"
 #include "tag_files/tag_groups.h"
-// @address 0x1fbec8 ?__tls_set_g_game_sound_globals_allocator@@YAXPAX@Z
+// @address 0x20c618 ?__tls_set_g_game_sound_globals_allocator@@YAXPAX@Z
 #include <string.h>
 #include <ppcintrinsics.h>
 #include "game/game_time_types.h"
@@ -303,7 +303,7 @@ static __forceinline void game_sound_class_set_gain(const char *name, float gain
 
 
 // 0xf8248: turns the sound location to the rotation that carries the identity forward direction onto the vector
-// @address 0xf8248 game_sound_location_set_rotation_from_direction
+// @address 0x108110 game_sound_location_set_rotation_from_direction
 extern "C" void game_sound_location_set_rotation_from_direction(s_sound_location *sound_location, const real_vector3d *vector)
 {
     real_vector3d direction = *vector;
@@ -311,7 +311,7 @@ extern "C" void game_sound_location_set_rotation_from_direction(s_sound_location
     quaternion_from_unit_vectors(&sound_location->rotation, &k_real_math_identity_matrix_storage.forward, &direction);
 }
 
-// @address 0xf8490 ?game_sound_dispose_from_old_map@@YAXXZ
+// @address 0x108358 ?game_sound_dispose_from_old_map@@YAXXZ
 void game_sound_dispose_from_old_map()
 {
     if (game_looping_sound_data.get() != NULL && game_looping_sound_data->valid) {
@@ -321,7 +321,7 @@ void game_sound_dispose_from_old_map()
     }
 }
 
-// @address 0xfd270 ?game_sound_clear@@YAXJ@Z
+// @address 0x10d138 ?game_sound_clear@@YAXJ@Z
 void game_sound_clear(long reason)
 {
     for (long sound_index = data_next_index(game_looping_sound_data, -1); sound_index != -1;
@@ -343,7 +343,7 @@ static __forceinline long game_sound_impulse_new_for_object(long object_index, l
 }
 
 
-// @address 0x122958 game_sound_new_material_effect_sounds
+// @address 0x132830 game_sound_new_material_effect_sounds
 // 0x122958: plays up to 3 impulse sounds at a scaled offset position, unattached or first-person per listener
 extern "C" bool game_sound_new_material_effect_sounds(long *definition_indices, const real_point3d *position, const real_vector3d *normal,
     const real_vector3d *direction, const long *location, long user_index, float volume)
@@ -370,7 +370,7 @@ extern "C" bool game_sound_new_material_effect_sounds(long *definition_indices, 
 
 
 // 0x1275a0: the definition of the default block's tag, when at most one player is playing
-// @address 0x1275a0 game_sound_try_and_get_default_acoustics_definition
+// @address 0x137488 game_sound_try_and_get_default_acoustics_definition
 extern "C" const s_default_acoustics_definition *game_sound_try_and_get_default_acoustics_definition(bool enabled)
 {
     const s_default_acoustics_definition *definition = 0;
@@ -384,8 +384,8 @@ extern "C" const s_default_acoustics_definition *game_sound_try_and_get_default_
     return definition;
 }
 
-// @address 0x13b698 ?game_sound_find_closest_portal@@YA?AUs_portal_reference@@PBTreal_point3d@@Us_cluster_reference@@PAM@Z
-// match: 0x13b698: pointer __restrict qualifier prevents alias reload
+// @address 0x14b618 ?game_sound_find_closest_portal@@YA?AUs_portal_reference@@PBTreal_point3d@@Us_cluster_reference@@PAM@Z
+// match: 0x14b618: pointer __restrict qualifier prevents alias reload
 s_portal_reference game_sound_find_closest_portal(const real_point3d *__restrict position, s_cluster_reference cluster, float *__restrict out_closest_distance)
 {
     c_static_stack<s_cluster_reference, 64> clusters;
@@ -414,13 +414,13 @@ s_portal_reference game_sound_find_closest_portal(const real_point3d *__restrict
     return closest_portal;
 }
 
-// @address 0x1fbe50 ?sound_source_quantize_cone_angle@@YAGM@Z
+// @address 0x20c5a0 ?sound_source_quantize_cone_angle@@YAGM@Z
 inline unsigned short sound_source_quantize_cone_angle(float angle)
 {
     return (unsigned short)quantize_real(((((angle) > (0.0f) ? (angle) : (0.0f))) < (3.1415927f) ? (((angle) > (0.0f) ? (angle) : (0.0f))) : (3.1415927f)),
         0.0f, 3.1415927f, 16, false, false);
 }
-// @address 0x1fc628 ?game_sound_disable_at_game_finish@@YAXXZ
+// @address 0x20cd78 ?game_sound_disable_at_game_finish@@YAXXZ
 void game_sound_disable_at_game_finish()
 {
     if (game_engine_running()) {
@@ -436,7 +436,7 @@ static __forceinline s_looping_sound_attachment_record *game_sound_attachment_da
     long absolute_index = index & 0xffff;
     return (s_looping_sound_attachment_record *)(absolute_index * sizeof(s_looping_sound_attachment_record) + data->data);
 }
-// @address 0x1fc710 ?game_looping_sound_attachment_new@@YAJJJJJ@Z
+// @address 0x20ce60 ?game_looping_sound_attachment_new@@YAJJJJJ@Z
 long game_looping_sound_attachment_new(long object_index, long definition_index, long attachment_index, long identifier)
 {
     long sound_index = -1;
@@ -467,7 +467,7 @@ long game_looping_sound_attachment_new(long object_index, long definition_index,
     return sound_index;
 }
 
-// @address 0x1fc7d0 ?sound_definition_link_to_owner@@YA_NJJ@Z
+// @address 0x20cf20 ?sound_definition_link_to_owner@@YA_NJJ@Z
 bool sound_definition_link_to_owner(long tag_index, long object_index)
 {
   bool result = false;
@@ -482,7 +482,7 @@ bool sound_definition_link_to_owner(long tag_index, long object_index)
   return result;
 }
 
-// @address 0x1fca20 ?object_impulse_sound_initialize_attachment_data@@YAXJJFPBTreal_point3d@@PBTreal_vector3d@@PAUs_sound_attachment_data@@@Z
+// @address 0x20d170 ?object_impulse_sound_initialize_attachment_data@@YAXJJFPBTreal_point3d@@PBTreal_vector3d@@PAUs_sound_attachment_data@@@Z
 void object_impulse_sound_initialize_attachment_data(long definition_index, long object_index, short node_index,
     const real_point3d *position, const real_vector3d *forward, s_sound_attachment_data *attachment)
 {
@@ -509,13 +509,13 @@ void __tls_set_g_game_looping_sound_data_allocator(void *allocation)
         (s_data_array *)allocation);
 }
 
-// @address 0x1fbec8 ?__tls_set_g_game_sound_globals_allocator@@YAXPAX@Z
+// @address 0x20c618 ?__tls_set_g_game_sound_globals_allocator@@YAXPAX@Z
 void __tls_set_g_game_sound_globals_allocator(void *allocation)
 {
     g_game_sound_globals = (game_sound_globals *)allocation;
 }
 
-// @address 0x1fbed8 game_sound_set_scripted_impulses_address
+// @address 0x20c628 game_sound_set_scripted_impulses_address
 extern "C" void game_sound_set_scripted_impulses_address(void *address)
 {
     g_game_sound_scripted_impulses = (s_scripted_impulse_sound *)address;
@@ -542,7 +542,7 @@ __forceinline void game_sound_render_message_queue::initialize(long message_coun
 
 
 
-// @address 0x1fbee8 ?game_sound_initialize@@YAXXZ
+// @address 0x20c638 ?game_sound_initialize@@YAXXZ
 void game_sound_initialize()
 {
     g_game_sound_message_queue.initialize(128);
@@ -563,7 +563,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     &__tls_set_g_game_sound_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x200b48: value range assumption emits the alignment zeroing (li r7,0)
+    // match: 0x211290: value range assumption emits the alignment zeroing (li r7,0)
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_game_sound_globals_member(name, type, size, alignment_bits);
     m_thread_id = get_current_thread_index();
@@ -575,7 +575,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     &__tls_set_g_game_sound_scripted_impulses_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x200c20: value range assumption emits the alignment zeroing (li r7,0)
+    // match: 0x211368: value range assumption emits the alignment zeroing (li r7,0)
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_game_sound_scripted_impulses_member(name, type, size, alignment_bits);
     m_thread_id = get_current_thread_index();
@@ -599,7 +599,7 @@ static __forceinline long game_sound_scripted_impulse_find(long definition_index
     return result;
 }
 struct s_game_sound_deterministic_permutation;
-// @address 0x23dcf8 ?game_sound_deterministic_pick_permutation@@YAXJPAUs_game_sound_deterministic_permutation@@PA_N@Z
+// @address 0x24e8a8 ?game_sound_deterministic_pick_permutation@@YAXJPAUs_game_sound_deterministic_permutation@@PA_N@Z
 namespace {
 static __forceinline long game_sound_get_scripting_time(long definition_index)
 {
@@ -609,7 +609,7 @@ static __forceinline long game_sound_get_scripting_time(long definition_index)
 
 }
 // 0x1fcbd8: finds the listener that hears an unattached impulse sound for a user, and whether it plays at all
-// @address 0x1fcbd8 object_unattached_impulse_sound_new_internal
+// @address 0x20d328 object_unattached_impulse_sound_new_internal
 extern "C" bool object_unattached_impulse_sound_new_internal(long user_index, long definition_index, long *out_listener_index)
 {
     bool result = true;
@@ -627,7 +627,7 @@ extern "C" bool object_unattached_impulse_sound_new_internal(long user_index, lo
     return result;
 }
 
-// @address 0x1fdd60 ?scripted_sound_time_legacy_do_not_use@@YAJJ@Z
+// @address 0x20e4b0 ?scripted_sound_time_legacy_do_not_use@@YAJJ@Z
 long scripted_sound_time_legacy_do_not_use(long definition_index)
 {
     long result = 0;
@@ -637,7 +637,7 @@ long scripted_sound_time_legacy_do_not_use(long definition_index)
 }
 
 
-// @address 0x1fde38 ?scripted_sound_language_time_explicit_hs_ticks@@YAJJ@Z
+// @address 0x20e588 ?scripted_sound_language_time_explicit_hs_ticks@@YAJJ@Z
 long scripted_sound_language_time_explicit_hs_ticks(long definition_index)
 {
     float seconds = 0.0f;
@@ -673,7 +673,7 @@ long scripted_sound_time_explicit_game_ticks(long definition_index, long hs_tick
 }
 
 
-// @address 0x1fe038 ?scripted_sound_stop@@YAXJ@Z
+// @address 0x20e788 ?scripted_sound_stop@@YAXJ@Z
 void scripted_sound_stop(long definition_index)
 {
     if (definition_index == -1)
@@ -690,9 +690,9 @@ void scripted_sound_stop(long definition_index)
 }
 
 
-// @address 0x7e3834 g_game_sound_identifier_generator
+// @address 0x8048b4 g_game_sound_identifier_generator
 s_music_identifier_generator g_game_sound_identifier_generator;
-// @address 0x1fe398 ?music_looping_sound_start@@YAJJM@Z
+// @address 0x20eae8 ?music_looping_sound_start@@YAJJM@Z
 long music_looping_sound_start(long definition_index, float scale)
 {
     long sound_index = datum_new(game_looping_sound_data);
@@ -718,7 +718,7 @@ long music_looping_sound_start(long definition_index, float scale)
     return sound_index;
 }
 
-// @address 0x1fe518 ?impact_looping_sound_start@@YAJJJ@Z
+// @address 0x20ec68 ?impact_looping_sound_start@@YAJJJ@Z
 long impact_looping_sound_start(long definition_index, long impact_index)
 {
     int sound_index;
@@ -747,7 +747,7 @@ static __forceinline const s_sound_override_playback_location *game_sound_defini
  const s_sound_override_playback_location *location = &parameters->override_location;
  const s_sound_override_playback_location *result = 0; if ((unsigned char)((parameters->override_location.flags & 7) != 0)) result = location; return result;
 }
-// @address 0x1ffee8 update_impulse_sound_output
+// @address 0x210630 update_impulse_sound_output
 extern "C" bool update_impulse_sound_output(
     long object_index, long sound_index, const s_sound_attachment_data *attachment, s_sound_output_parameters *output)
 {
@@ -776,7 +776,7 @@ static __forceinline void game_sound_animation_manager_handle_lipsync_data_endin
     if (channel && channel->m_sound_index == sound)
         channel->m_state_flags.m_storage &= ~4;
 }
-// @address 0x200008 on_stop_object_impulse_sound
+// @address 0x210750 on_stop_object_impulse_sound
 extern "C" void on_stop_object_impulse_sound(long object, long sound, long reason)
 {
     object_datum *datum = (object_datum *)object_try_and_get_and_verify_type(object, ~0u);
@@ -791,7 +791,7 @@ extern "C" void on_stop_object_impulse_sound(long object, long sound, long reaso
     }
 }
 // 0x200110: stops the object's impulse sound (when there is an object), then clears the scripted impulse that played this sound
-// @address 0x200110 on_stop_scripted_impulse_sound
+// @address 0x210858 on_stop_scripted_impulse_sound
 extern "C" void on_stop_scripted_impulse_sound(long object_index, long sound_index, long reason)
 {
     if (object_index != -1)
@@ -806,12 +806,12 @@ extern "C" void on_stop_scripted_impulse_sound(long object_index, long sound_ind
         }
     }
 }
-// @address 0x200190 are_sound_attachments_equivalent
+// @address 0x2108d8 are_sound_attachments_equivalent
 extern "C" bool are_sound_attachments_equivalent(const s_sound_attachment_data *a, const s_sound_attachment_data *b)
 {
     return memcmp(a, b, sizeof(s_sound_attachment_data)) == 0;
 }
-// @address 0x2001c8 ?object_identifiers_are_equal@@YA_NJPBXJ0@Z
+// @address 0x210910 ?object_identifiers_are_equal@@YA_NJPBXJ0@Z
 bool object_identifiers_are_equal(long object_index_a, const void *identifier_a, long object_index_b, const void *identifier_b)
 {
     const s_sound_attachment_data *a = (const s_sound_attachment_data *)identifier_a;
@@ -833,7 +833,7 @@ static __forceinline void game_sound_animation_manager_set_lipsync_data(
         game_sound_lipsync_flag_set(&channel->m_state_flags.m_storage);
     }
 }
-// @address 0x2001f8 ?game_sound_set_lipsync_data@@YAXJJPBUs_cache_file_sound_permutation@@M@Z
+// @address 0x210940 ?game_sound_set_lipsync_data@@YAXJJPBUs_cache_file_sound_permutation@@M@Z
 void game_sound_set_lipsync_data(long object_index, long sound_index, const s_cache_file_sound_permutation *permutation, float time)
 {
     object_datum *datum = (object_datum *)object_try_and_get_and_verify_type(object_index, ~0u);
@@ -847,7 +847,7 @@ void game_sound_set_lipsync_data(long object_index, long sound_index, const s_ca
 
 
 // 0x2002e8: the offset plus the sizes of the first count items of the selected group
-// @address 0x2002e8 game_sound_compute_group_item_offset
+// @address 0x210a30 game_sound_compute_group_item_offset
 extern "C" long game_sound_compute_group_item_offset(long count, long offset)
 {
     long total = 0;
@@ -859,7 +859,7 @@ extern "C" long game_sound_compute_group_item_offset(long count, long offset)
     return total + offset;
 }
 
-// @address 0x200498 ?sound_attachment_is_sky@@YA_NJ@Z
+// @address 0x210be0 ?sound_attachment_is_sky@@YA_NJ@Z
 bool sound_attachment_is_sky(long object_index)
 {
   bool result = false;
@@ -880,7 +880,7 @@ bool sound_attachment_is_sky(long object_index)
   return result;
 }
 
-// @address 0x200528 ?scripted_looping_sound_get_sound_index@@YAJJ@Z
+// @address 0x210c70 ?scripted_looping_sound_get_sound_index@@YAJJ@Z
 long scripted_looping_sound_get_sound_index(long owner)
 {
     int index;
@@ -895,7 +895,7 @@ long scripted_looping_sound_get_sound_index(long owner)
     }
     return index;
 }
-// @address 0x2005d0 ?scripted_looping_sound_reset_internal@@YAXJJ@Z
+// @address 0x210d18 ?scripted_looping_sound_reset_internal@@YAXJJ@Z
 inline void scripted_looping_sound_reset_internal(long definition_index, long sound_index)
 {
     long old_sound_index = ::scripted_looping_sound_get_sound_index(definition_index);
@@ -921,7 +921,7 @@ static __forceinline void game_sound_unattached_looping_sound_stop(long sound_in
     sound->flags.set(1, true);
 }
 }
-// @address 0x200690 scripted_looping_sound_stop_datum
+// @address 0x210dd8 scripted_looping_sound_stop_datum
 extern "C" void scripted_looping_sound_stop_datum(s_looping_sound_attachment_record *datum, long)
 {
     long definition_index = datum->definition_index;
@@ -943,7 +943,7 @@ extern "C" void scripted_looping_sound_stop_datum(s_looping_sound_attachment_rec
         datum->flags.set(2, true);
     }
 }
-// @address 0x200768 ?scripted_looping_sound_stop_internal@@YAXJW4e_looping_sound_fadeout_type@@@Z
+// @address 0x210eb0 ?scripted_looping_sound_stop_internal@@YAXJW4e_looping_sound_fadeout_type@@@Z
 void scripted_looping_sound_stop_internal(long definition_index, e_looping_sound_fadeout_type fadeout_type)
 {
     if (definition_index != -1) {
@@ -961,7 +961,7 @@ void scripted_looping_sound_stop_internal(long definition_index, e_looping_sound
 }
 
 
-// @address 0x1fe0f0 ?scripted_looping_sound_start_with_effect@@YAXJJMJ@Z
+// @address 0x20e840 ?scripted_looping_sound_start_with_effect@@YAXJJMJ@Z
 void scripted_looping_sound_start_with_effect(long definition_index, long object_index, float scale, long effect_label)
 {
     if (definition_index == -1)
@@ -1000,7 +1000,7 @@ void scripted_looping_sound_start_with_effect(long definition_index, long object
     }
 }
 
-// @address 0x200850 ?looping_sound_definition_is_music@@YA_NJ@Z
+// @address 0x210f98 ?looping_sound_definition_is_music@@YA_NJ@Z
 namespace {
 
 
@@ -1042,7 +1042,7 @@ static __forceinline bool game_sound_first_person_spatialization(long user_index
 }
 
 }
-// @address 0x2008f0 ?update_spatialization_if_first_person@@YAXJPADPAJ@Z
+// @address 0x211038 ?update_spatialization_if_first_person@@YAXJPADPAJ@Z
 void update_spatialization_if_first_person(long object_index, char *spatialization, long *user_index)
 {
     bool first_person = false;
@@ -1068,7 +1068,7 @@ void update_spatialization_if_first_person(long object_index, char *spatializati
         *spatialization = 0;
 }
 
-// @address 0x200a28 ?data_mine_insert_sp_audio_event@@YAXPBDJJM@Z
+// @address 0x211170 ?data_mine_insert_sp_audio_event@@YAXPBDJJM@Z
 void data_mine_insert_sp_audio_event(const char *event_name, long definition_index, long object_index, float scale)
 {
     if (game_is_campaign() && definition_index != -1) {
@@ -1076,7 +1076,7 @@ void data_mine_insert_sp_audio_event(const char *event_name, long definition_ind
     }
 }
 
-// @address 0x200a88 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_looping_sound_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2111d0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_looping_sound_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_game_looping_sound_data_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -1087,20 +1087,20 @@ template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)
     m_thread_id = get_current_thread_index();
     return g_restricted_address[1] + g_restricted_regions[1].get_member_offset(member_index);
 }
-// @address 0x200b28 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_looping_sound_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x211270 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_looping_sound_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_game_looping_sound_data_allocator>::deallocate(void *allocation)
 {
     game_looping_sound_data = 0;
     restricted_region_free_member(1, m_member_index);
 }
-// @address 0x200be8 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_sound_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x211330 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_sound_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_game_sound_globals_allocator>::allocate(unsigned int size, const char *name)
 {
     return reserve_memory(name, "", size, 0);
 }
-// @address 0x200c00 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_sound_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x211348 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_sound_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_game_sound_globals_allocator>::deallocate(void *allocation)
 {
@@ -1108,13 +1108,13 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
     g_game_sound_globals = 0;
     restricted_region_free_member(1, value);
 }
-// @address 0x200cc0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_sound_scripted_impulses_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x211408 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_sound_scripted_impulses_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_game_sound_scripted_impulses_allocator>::allocate(unsigned int size, const char *name)
 {
     return reserve_memory(name, "", size, 0);
 }
-// @address 0x200cd8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_sound_scripted_impulses_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x211420 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_sound_scripted_impulses_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_game_sound_scripted_impulses_allocator>::deallocate(void *allocation)
@@ -1129,7 +1129,7 @@ void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static
 
 
 
-// @address 0x2d6d78 scripted_music_stop_all
+// @address 0x2ec7b8 scripted_music_stop_all
 extern "C" void scripted_music_stop_all(short function_index, long thread_index, bool initialize)
 {
     hs_value *arguments = (hs_value *)hs_macro_function_evaluate(function_index, thread_index, initialize);
@@ -1151,7 +1151,7 @@ extern "C" void scripted_music_stop_all(short function_index, long thread_index,
     }
 }
 
-// @address 0x4fb828 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_players_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x515668 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_players_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void ai_player_allocation_manager::deallocate(void *allocation)
 {
     int value = m_member_index;
@@ -1159,7 +1159,7 @@ template<> void ai_player_allocation_manager::deallocate(void *allocation)
     restricted_region_free_member(1, value);
 }
 
-// @address 0x707dc0 game_sound_register_shared_empty_destructor
+// @address 0x71df88 game_sound_register_shared_empty_destructor
 void game_sound_register_shared_empty_destructor(void)
 {
     atexit(sound_xaudio_xenon_noop_callback);
@@ -1192,7 +1192,7 @@ static __forceinline long game_sound_looping_sound_identifier(long looping_sound
     return identifier;
 }
 
-// @address 0x128328 ?unattached_looping_sound_get_amplitude@@YAMJ@Z
+// @address 0x138298 ?unattached_looping_sound_get_amplitude@@YAMJ@Z
 float unattached_looping_sound_get_amplitude(long looping_sound_index)
 {
     s_looping_sound_attachment_record *looping_sound = game_sound_attachment_datum_get(game_looping_sound_data, looping_sound_index);
@@ -1208,16 +1208,16 @@ float unattached_looping_sound_get_amplitude(long looping_sound_index)
         looping_sound->definition_index, game_sound_looping_sound_identifier(looping_sound_index), source_index, &source);
 }
 struct s_sound_tracker;
-// @address 0xf8500 ?sound_class_get@@YAPBUsound_class_definition@@F@Z
-// @address 0x23e0f0 ?game_sound_deterministic_permutation_valid@@YA_NJPBUs_game_sound_deterministic_permutation@@@Z
-// @address 0xf8550 ?sound_effect_manager_create_impulse@@YAJJPAUs_sound_impulse_definition@@@Z
+// @address 0x1083c8 ?sound_class_get@@YAPBUsound_class_definition@@F@Z
+// @address 0x24eca0 ?game_sound_deterministic_permutation_valid@@YA_NJPBUs_game_sound_deterministic_permutation@@@Z
+// @address 0x108418 ?sound_effect_manager_create_impulse@@YAJJPAUs_sound_impulse_definition@@@Z
 static __forceinline bool game_sound_5_class_always_use_speakers(const sound_class_definition *definition) { return (bool)((definition->flags >> 7) & 1); }
 static __forceinline bool game_sound_5_class_is_scripted_speech(const sound_class_definition *definition)
 {
     return (bool)((definition->internal_flags >> 1) & 1) && (bool)(((definition->internal_flags >> 2) & 0x3fff) & 1);
 }
 static __forceinline bool game_sound_5_source_test(unsigned short flags, long bit) { return (bool)((flags >> bit) & 1); }
-// @address 0x1fda88 ?game_sound_impulse_new_internal@@YAJJPAUs_game_sound_impulse_internal_parameters@@@Z
+// @address 0x20e1d8 ?game_sound_impulse_new_internal@@YAJJPAUs_game_sound_impulse_internal_parameters@@@Z
 long game_sound_impulse_new_internal(long sound_index, s_game_sound_impulse_internal_parameters *parameters)
 {
     long result = -1;
@@ -1276,11 +1276,11 @@ long game_sound_impulse_new_internal(long sound_index, s_game_sound_impulse_inte
 }
 
 extern "C" {
-// @address 0x35fec k_scripted_impulse_sound_tracker
+// @address 0x365e8 k_scripted_impulse_sound_tracker
 }
-// @address 0x2879a8 ?game_sound_find_platform_playback_by_label@@YAJJ@Z
-// @address 0xfcf30 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
-// @address 0x1fcb08 ?object_impulse_sound_new_internal@@YAJJJW4e_sound_spatialization_mode@@PBUs_sound_attachment_data@@PBUs_sound_tracker@@MJPBUs_game_sound_deterministic_permutation@@@Z
+// @address 0x298e70 ?game_sound_find_platform_playback_by_label@@YAJJ@Z
+// @address 0x10cdf8 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
+// @address 0x20d258 ?object_impulse_sound_new_internal@@YAJJJW4e_sound_spatialization_mode@@PBUs_sound_attachment_data@@PBUs_sound_tracker@@MJPBUs_game_sound_deterministic_permutation@@@Z
 long object_impulse_sound_new_internal(long object_index, long sound_index, e_sound_spatialization_mode spatialization,
     const s_sound_attachment_data *attachment, const s_sound_tracker *tracker, float volume, long playback_index,
     const s_game_sound_deterministic_permutation *permutation)
@@ -1313,7 +1313,7 @@ long object_impulse_sound_new_internal(long object_index, long sound_index, e_so
     }
     return result;
 }
-// @address 0x1fd770 scripted_impulse_sound_start_at_location
+// @address 0x20dec0 scripted_impulse_sound_start_at_location
 extern "C" void scripted_impulse_sound_start_at_location(long definition_index, const s_sound_location *location, float scale,
     real_decibel gain, real_decibel distance, long playback_label, float *playing_time)
 {
@@ -1356,7 +1356,7 @@ extern "C" void scripted_impulse_sound_start_at_location(long definition_index, 
         }
     }
 }
-// @address 0x1fd940 ?scripted_sound_create_internal@@YAJJPBUs_game_sound_deterministic_permutation@@@Z
+// @address 0x20e090 ?scripted_sound_create_internal@@YAJJPBUs_game_sound_deterministic_permutation@@@Z
 long scripted_sound_create_internal(long sound_index, const s_game_sound_deterministic_permutation *permutation)
 {
     long existing_index = -1;
@@ -1394,7 +1394,7 @@ long scripted_sound_create_internal(long sound_index, const s_game_sound_determi
     }
     return existing_index;
 }
-// @address 0x200a28 ?data_mine_insert_sp_audio_event@@YAXPBDJJM@Z
+// @address 0x211170 ?data_mine_insert_sp_audio_event@@YAXPBDJJM@Z
 
 static __forceinline int game_sound_sound_datum_valid(int handle)
 {
@@ -1410,7 +1410,7 @@ static __forceinline int game_sound_sound_datum_valid(int handle)
 }
 
 
-// @address 0x1fc558 ?game_sound_reset_at_round_finish@@YAXXZ
+// @address 0x20cca8 ?game_sound_reset_at_round_finish@@YAXXZ
 void game_sound_reset_at_round_finish()
 {
     if (game_engine_running() && ((s_sound_manager_globals *)g_sound_manager_globals)->initialized) {
@@ -1424,7 +1424,7 @@ void game_sound_reset_at_round_finish()
         }
     }
 }
-// @address 0x1fd0c8 ?submit_unspatialized_sound@c_game_sound_impulse_parameters@@QAAJXZ
+// @address 0x20d818 ?submit_unspatialized_sound@c_game_sound_impulse_parameters@@QAAJXZ
 long c_game_sound_impulse_parameters::submit_unspatialized_sound()
 {
     s_game_sound_impulse_internal_parameters internal;
@@ -1442,7 +1442,7 @@ long c_game_sound_impulse_parameters::submit_unspatialized_sound()
     return game_sound_impulse_new_internal(definition_index, &internal);
 }
 // 0x1fd398: no dev-build name; flags the sound of a scripted impulse (0x400) unless the impulse is flagged or its sound is active
-// @address 0x1fd398 scripted_sound_set_outro_flag
+// @address 0x20dae8 scripted_sound_set_outro_flag
 extern "C" void scripted_sound_set_outro_flag(long definition_index)
 {
     long impulse_index = -1;
@@ -1465,7 +1465,7 @@ extern "C" void scripted_sound_set_outro_flag(long definition_index)
         if (!datum->type) datum->flags.m_flags |= 0x400;
     }
 }
-// @address 0x1fd468 ?scripted_sound_new_internal@@YAXJJMUreal_decibel@@0JPAM@Z
+// @address 0x20dbb8 ?scripted_sound_new_internal@@YAXJJMUreal_decibel@@0JPAM@Z
 void scripted_sound_new_internal(long definition_index, long object_index, float scale, real_decibel gain, real_decibel distance,
     long playback_label, float *playing_time)
 {
@@ -1523,24 +1523,24 @@ void scripted_sound_new_internal(long definition_index, long object_index, float
         }
     }
 }
-// @address 0x1a35d0 ?sound_stop_impulse@@YAXJ@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x1ec160 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x1fb270 ?sound_class_set_gain_db@@YAXPBDUreal_decibel@@MJ@Z
-// @address 0x23dff8 ?game_sound_deterministic_get_permutation_playing_time@@YAMJPBUs_game_sound_deterministic_permutation@@@Z
-// @address 0x24dac0 ?hs_arguments_evaluate@@YAPAJJFPBF_N@Z
-// @address 0xa2b80 ?quantize_real@@YAJMMMJ_N0@Z
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
-// @address 0xab8a0 ?hs_return@@YAXJJ@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xf5268 ?game_engine_running@@YA_NXZ
-// @address 0xf9528 ?real_gain_to_decibels@@YA?AUreal_decibel@@M@Z
-// @address 0xd93f8 ?normalize3d_with_default@@YAMPATreal_vector3d@@PBT1@@Z
-// @address 0xfd350 ?object_owns_object@@YA_NJJ@Z
-// @address 0x73e758 ?hs_function_table@@3PAPBUhs_function_definition@@A
+// @address 0x1b3580 ?sound_stop_impulse@@YAXJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1fc628 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x20b9c0 ?sound_class_set_gain_db@@YAXPBDUreal_decibel@@MJ@Z
+// @address 0x24eba8 ?game_sound_deterministic_get_permutation_playing_time@@YAMJPBUs_game_sound_deterministic_permutation@@@Z
+// @address 0x25ef00 ?hs_arguments_evaluate@@YAPAJJFPBF_N@Z
+// @address 0xb2960 ?quantize_real@@YAJMMMJ_N0@Z
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0xbb680 ?hs_return@@YAXJJ@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x105130 ?game_engine_running@@YA_NXZ
+// @address 0x1093f0 ?real_gain_to_decibels@@YA?AUreal_decibel@@M@Z
+// @address 0xe9248 ?normalize3d_with_default@@YAMPATreal_vector3d@@PBT1@@Z
+// @address 0x10d218 ?object_owns_object@@YA_NJJ@Z
+// @address 0x75e770 ?hs_function_table@@3PAPBUhs_function_definition@@A
 
-// @address 0x1fd070 ?unspatialized_impulse_sound_new@@YAJJM@Z
+// @address 0x20d7c0 ?unspatialized_impulse_sound_new@@YAJJM@Z
 long unspatialized_impulse_sound_new(long sound_index, float scale)
 {
     s_game_sound_impulse_internal_parameters parameters;
@@ -1558,7 +1558,7 @@ long unspatialized_impulse_sound_new(long sound_index, float scale)
     return game_sound_impulse_new_internal(sound_index, &parameters);
 }
 
-// @address 0x1fe310 ?unattached_looping_sound_start@@YAJJJM@Z
+// @address 0x20ea60 ?unattached_looping_sound_start@@YAJJJM@Z
 long unattached_looping_sound_start(long definition_index, long object_index, float scale)
 {
     long sound_index = -1;
@@ -1574,9 +1574,9 @@ long unattached_looping_sound_start(long definition_index, long object_index, fl
     return sound_index;
 }
 
-// @address 0x1f66e0 ?sound_permutation_get_real_mouth_aperture@@YAMJFFF@Z
+// @address 0x206750 ?sound_permutation_get_real_mouth_aperture@@YAMJFFF@Z
 static __forceinline bool game_sound_5_class_is_speech(const sound_class_definition *definition) { return (bool)((definition->internal_flags >> 1) & 1); }
-// @address 0x1ffd40 ?update_unit_impulse_sound@@YAXJJJJM@Z
+// @address 0x210488 ?update_unit_impulse_sound@@YAXJJJJM@Z
 void update_unit_impulse_sound(long object_index, long sound_index, long pitch_range_index, long permutation_index, float time)
 {
     const s_cache_file_sound_definition *sound =
@@ -1617,7 +1617,7 @@ static __forceinline const s_cache_file_sound_permutation *game_sound_notify_per
 {
     return &((const s_cache_file_sound_permutation *)g_sound_cache_file_gestalt.data->permutations.address)[range->first_permutation_index];
 }
-// @address 0x1ffc90 ?notify_object_impulse_sound@@YAXJPBUs_sound_attachment_data@@JJPBUs_cache_file_sound_permutation@@M@Z
+// @address 0x2103d8 ?notify_object_impulse_sound@@YAXJPBUs_sound_attachment_data@@JJPBUs_cache_file_sound_permutation@@M@Z
 void notify_object_impulse_sound(long object_index, const s_sound_attachment_data *attachment, long sound_index, long pitch_range_index,
     const s_cache_file_sound_permutation *permutation, float time)
 {
@@ -1630,7 +1630,7 @@ void notify_object_impulse_sound(long object_index, const s_sound_attachment_dat
 }
 
 // 0x1ff568: advances scripted impulses, clearing the ones whose object is gone or whose playing time elapsed
-// @address 0x1ff568 ?game_sound_impulses_update@@YAXXZ
+// @address 0x20fcb0 ?game_sound_impulses_update@@YAXXZ
 void game_sound_impulses_update(void)
 {
     for (long index = 0; index < k_maximum_scripted_impulse_sounds; index++) {
@@ -1653,7 +1653,7 @@ void game_sound_impulses_update(void)
     }
 }
 
-// @address 0xf83a8 ?unattached_impulse_sound_new@@YAJJPBUs_sound_location@@M@Z
+// @address 0x108270 ?unattached_impulse_sound_new@@YAJJPBUs_sound_location@@M@Z
 long unattached_impulse_sound_new(long handle, const s_sound_location *location, float volume)
 {
     s_game_sound_impulse_internal_parameters parameters;
@@ -1687,7 +1687,7 @@ long unattached_impulse_sound_new(long handle, const s_sound_location *location,
     return result;
 }
 
-// @address 0xa6f80 game_sound_update_timeline
+// @address 0xb6d60 game_sound_update_timeline
 extern "C" void game_sound_update_timeline(void)
 {
     chud_dispose_state *state = g_chud_cinematic_state;
@@ -1723,12 +1723,12 @@ extern "C" void game_sound_update_timeline(void)
         }
     }
 }
-// @address 0x35f08 k_scripted_sound_default_gain
-// @address 0x35f08 scripted_sound_constant_pool_anchor
+// @address 0x36504 k_scripted_sound_default_gain
+// @address 0x36504 scripted_sound_constant_pool_anchor
 // The gain aliases the first member of the pooled tracker constants below.
 
 // Extend the existing gain window through the neighboring tracker tables.
-// @rdata 0x82035f08..0x8203602c
+// @rdata 0x82036504..0x82036628
 static const s_sound_tracker_constant_pool k_game_sound_tracker_prefix = {
     { 0.0f }, { -64.0f }, {
     32, 0, 1, 26, 2, 23, 27, 0, 3, 16, 24, 30, 28, 11, 0, 13, 4, 7, 17,
@@ -1810,7 +1810,7 @@ const s_sound_tracker *game_sound_get_first_person_tracker()
 {
     return &k_game_sound_first_person_tracker;
 }
-// @address 0x1fcd08 ?first_person_impulse_sound_new_internal@@YAJJJJ_NPBTreal_point3d@@M@Z
+// @address 0x20d458 ?first_person_impulse_sound_new_internal@@YAJJJJ_NPBTreal_point3d@@M@Z
 long first_person_impulse_sound_new_internal(
     long listener_index, long object_index, long sound_index, bool force_center, const real_point3d *point, float volume)
 {
@@ -1830,7 +1830,7 @@ long first_person_impulse_sound_new_internal(
     return object_impulse_sound_new_internal(
         object_index, sound_index, _sound_spatialization_mode_none, &attachment, game_sound_get_first_person_tracker(), volume, -1, 0);
 }
-// @address 0x1fcca0 object_impulse_sound_new_at_location
+// @address 0x20d3f0 object_impulse_sound_new_at_location
 extern "C" long object_impulse_sound_new_at_location(long object_index, long sound_index, const s_sound_location *location, float volume)
 {
     long listener_index = -1;
@@ -1838,7 +1838,7 @@ extern "C" long object_impulse_sound_new_at_location(long object_index, long sou
         return unattached_impulse_sound_new(sound_index, location, volume);
     return first_person_impulse_sound_new_internal(listener_index, object_index, sound_index, false, &location->position, volume);
 }
-// @address 0x1fcff8 object_impulse_sound_new_at_marker
+// @address 0x20d748 object_impulse_sound_new_at_marker
 extern "C" long object_impulse_sound_new_at_marker(long object_index, long sound_index, long marker_name, const s_sound_location *location, float volume)
 {
     long listener_index = -1;
@@ -1848,9 +1848,9 @@ extern "C" long object_impulse_sound_new_at_marker(long object_index, long sound
 }
 
 
-// @address 0x3aa90 k_real_math_zero_vector3d_storage
+// @address 0x3b08c k_real_math_zero_vector3d_storage
 
-// @address 0x1fc968 ?submit_unattached_object_sound@c_game_sound_impulse_parameters@@QAAJJJ@Z
+// @address 0x20d0b8 ?submit_unattached_object_sound@c_game_sound_impulse_parameters@@QAAJJJ@Z
 long c_game_sound_impulse_parameters::submit_unattached_object_sound(long object_index, long marker_name)
 {
     object_marker marker;
@@ -1871,7 +1871,7 @@ static __forceinline unsigned short game_sound_quantize_occlusion(float occlusio
 }
 
 
-// @address 0x1fc1e8 ?game_sound_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x20c938 ?game_sound_initialize_for_new_structure_bsp@@YAXK@Z
 void game_sound_initialize_for_new_structure_bsp(unsigned long structure_bsp_mask)
 {
     if (g_game_sound_globals != 0)
@@ -1882,12 +1882,12 @@ void game_sound_initialize_for_new_structure_bsp(unsigned long structure_bsp_mas
 }
 
 // March body is empty; the release image folds it into the shared bare blr at 0x5bec98.
-// @address 0x5bec98 ?game_sound_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x233de8 ?game_sound_dispose_from_old_structure_bsp@@YAXK@Z
 void game_sound_dispose_from_old_structure_bsp(unsigned long structure_bsp_mask)
 {
 }
 
-// @address 0x1fc020 ?game_sound_initialize_for_new_map@@YAXXZ
+// @address 0x20c770 ?game_sound_initialize_for_new_map@@YAXXZ
 void game_sound_initialize_for_new_map()
 {
     if (game_looping_sound_data != 0) {
@@ -1922,12 +1922,12 @@ void game_sound_initialize_for_new_map()
     }
 }
 
-// @address 0x1fce88 first_person_impulse_sound_new_for_weapon
+// @address 0x20d5d8 first_person_impulse_sound_new_for_weapon
 extern "C" long first_person_impulse_sound_new_for_weapon(long effect_index, long object_index, long sound_index, float volume)
 {
     s_sound_attachment_data attachment;
     attachment.flags = 0;
-    // match: 0x1fce88: the global math pointers expose owned static storage for sharing the tracker base.
+    // match: 0x20d5d8: the global math pointers expose owned static storage for sharing the tracker base.
     object_impulse_sound_initialize_attachment_data(
         sound_index, object_index, -1, global_origin3d, global_forward3d, &attachment);
     s_game_globals *globals = (s_game_globals *)global_game_globals;
@@ -1956,7 +1956,7 @@ extern "C" long first_person_impulse_sound_new_for_weapon(long effect_index, lon
             }
         }
     }
-    // match: 0x1fce88: the named tracker shares the math constants base without a second lis.
+    // match: 0x20d5d8: the named tracker shares the math constants base without a second lis.
     const s_sound_tracker *tracker = &k_game_sound_first_person_tracker;
     return object_impulse_sound_new_internal(
         object_index, sound_index, _sound_spatialization_mode_none, &attachment, tracker, volume, -1, 0);
@@ -1985,7 +1985,7 @@ static __forceinline const s_sound_listener *game_sound_new_3d_manager_get_liste
 {
     return &((s_sound_manager_globals *)g_sound_manager_globals)->listeners[listener_index];
 }
-// @address 0x1fd238 ?scripted_sound_new_3d@@YAXJMM@Z
+// @address 0x20d988 ?scripted_sound_new_3d@@YAXJMM@Z
 void scripted_sound_new_3d(long sound_index, float angle, float volume)
 {
     if (sound_index != -1) {
@@ -2011,9 +2011,9 @@ void scripted_sound_new_3d(long sound_index, float angle, float volume)
 }
 
 
-// @address 0x9e6c60 ?g_combined_pas@@3V?$c_static_flags@$0BAA@@@A
+// @address 0xa08cc0 ?g_combined_pas@@3V?$c_static_flags@$0BAA@@@A
 c_static_flags<256> g_combined_pas;
-// @address 0x9e4c28 ?g_valid_skies@@3V?$c_static_flags@$0CA@@@A
+// @address 0xa06c88 ?g_valid_skies@@3V?$c_static_flags@$0CA@@@A
 c_static_flags<32> g_valid_skies;
 
 static __forceinline void game_sound_pas_update_listeners(
@@ -2042,7 +2042,7 @@ static __forceinline const structure_bsp *game_sound_pas_active_bsp()
     return TAG_GET('sbsp', const structure_bsp, tag_index);
 }
 
-// @address 0x200358 ?compute_combined_pas@@YAXXZ
+// @address 0x210aa0 ?compute_combined_pas@@YAXXZ
 // 0x200358: combined portal-accessibility state for the active structure bsp
 void compute_combined_pas(void)
 {
@@ -2053,12 +2053,12 @@ void compute_combined_pas(void)
 }
 
 
-// @address 0x567dd8 scripted_sound_new_mission_dialogue_at_point
+// @address 0x581c68 scripted_sound_new_mission_dialogue_at_point
 extern "C" float scripted_sound_new_mission_dialogue_at_point(
     const real_point3d *position, const real_vector3d *direction, long dialogue_id, long variant_id)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x567dd8: 0.0f and 1.0f load off one 0x820221fc GPR base
+    // match: 0x581c68: 0.0f and 1.0f load off one 0x820221fc GPR base
     float zero = k_real_constant_pool[200];
 #else
     float zero = 0.0f;
@@ -2076,7 +2076,7 @@ extern "C" float scripted_sound_new_mission_dialogue_at_point(
             sound_location.position = *position;
             game_sound_location_set_rotation_from_direction(&sound_location, direction);
 #if defined(_XBOX) && !defined(__clang__)
-            // match: 0x567dd8: use one base for the gain word load at offset 0 and the velocity address at offset 0x4b88.
+            // match: 0x581c68: use one base for the gain word load at offset 0 and the velocity address at offset 0x4b88.
             const float *pool = (const float *)scripted_sound_constant_pool_anchor;
             real_decibel gain;
             memcpy(&gain, pool, sizeof(gain));
@@ -2134,7 +2134,7 @@ static __forceinline long game_sound_flyby_player_index(long user_index)
         player_index = tls_player_mapping_globals()->player_indices[user_index];
     return player_index;
 }
-// @address 0xfc000 ?projectile_flyby_sound_try_new@@YA_NJJJPBTreal_point3d@@PBTreal_vector3d@@PBUs_location@@@Z
+// @address 0x10bec8 ?projectile_flyby_sound_try_new@@YA_NJJJPBTreal_point3d@@PBTreal_vector3d@@PBUs_location@@@Z
 bool projectile_flyby_sound_try_new(long user_index, long owner_player_index, long definition_index,
     const real_point3d *projectile_position, const real_vector3d *travel_distance, const s_location *projectile_location)
 {
@@ -2174,12 +2174,12 @@ bool projectile_flyby_sound_try_new(long user_index, long owner_player_index, lo
     return result;
 }
 
-// @address 0x35fac ?k_object_impulse_sound_trackers@@3QBUs_sound_tracker@@B
+// @address 0x365a8 ?k_object_impulse_sound_trackers@@3QBUs_sound_tracker@@B
 static __forceinline const s_sound_tracker *object_get_sound_tracker(long definition_index, long object_index)
 {
     return sound_definition_link_to_owner(definition_index, object_index) ? &k_object_impulse_sound_trackers[1] : &k_object_impulse_sound_trackers[0];
 }
-// @address 0x1fc848 ?submit_attached_sound@c_game_sound_impulse_parameters@@QAAJJFPBTreal_point3d@@PBTreal_vector3d@@@Z
+// @address 0x20cf98 ?submit_attached_sound@c_game_sound_impulse_parameters@@QAAJJFPBTreal_point3d@@PBTreal_vector3d@@@Z
 long c_game_sound_impulse_parameters::submit_attached_sound(long object_index, short node_index, const real_point3d *point, const real_vector3d *forward)
 {
     long result = -1;
@@ -2207,7 +2207,7 @@ long c_game_sound_impulse_parameters::submit_attached_sound(long object_index, s
     }
     return result;
 }
-// @address 0xfd3b0 ?submit_attached_sound_from_marker@c_game_sound_impulse_parameters@@QAAJJJ@Z
+// @address 0x10d278 ?submit_attached_sound_from_marker@c_game_sound_impulse_parameters@@QAAJJJ@Z
 long c_game_sound_impulse_parameters::submit_attached_sound_from_marker(long object_index, long marker_name)
 {
     object_marker marker;
@@ -2215,14 +2215,14 @@ long c_game_sound_impulse_parameters::submit_attached_sound_from_marker(long obj
     return submit_attached_sound(object_index, marker.node_index, &marker.node_to_marker.position, &marker.node_to_marker.forward);
 }
 static __forceinline bool game_sound_class_is_deterministic(const sound_class_definition *definition) { return (bool)((definition->flags >> 5) & 1); }
-// match: 0x1fd138: scripted_sound_trigger has the marker lookup inlined; calling the out-of-line member (0xfd3b0) shrinks it 36 bytes.
+// match: 0x20d888: scripted_sound_trigger has the marker lookup inlined; calling the out-of-line member (0xfd3b0) shrinks it 36 bytes.
 static __forceinline long inl_submit_attached_sound_from_marker(c_game_sound_impulse_parameters *parameters, long object_index, long marker_name)
 {
     object_marker marker;
     internal_object_get_markers_by_string_id(object_index, marker_name, &marker, 1, false);
     return parameters->submit_attached_sound(object_index, marker.node_index, &marker.node_to_marker.position, &marker.node_to_marker.forward);
 }
-// @address 0x1fd138 ?scripted_sound_trigger@@YAXJJMJ@Z
+// @address 0x20d888 ?scripted_sound_trigger@@YAXJJMJ@Z
 void scripted_sound_trigger(long definition_index, long object_index, float scale, long count)
 {
     if (definition_index != -1) {
@@ -2251,7 +2251,7 @@ static __forceinline bool game_sound_object_is_first_person_weapon(long user_ind
         first_person_weapon = true;
     return first_person_weapon;
 }
-// @address 0xfd160 ?object_impulse_sound_new@@YAJJJFPBTreal_point3d@@PBTreal_vector3d@@M@Z
+// @address 0x10d028 ?object_impulse_sound_new@@YAJJJFPBTreal_point3d@@PBTreal_vector3d@@M@Z
 long object_impulse_sound_new(long object_index, long definition_index, short node_index, const real_point3d *point, const real_vector3d *forward, float volume)
 {
     long user_index = -1;
@@ -2265,7 +2265,7 @@ long object_impulse_sound_new(long object_index, long definition_index, short no
     return object_impulse_sound_new_internal(object_index, definition_index, _sound_spatialization_mode_unspatialized, &attachment,
         object_get_sound_tracker(definition_index, object_index), volume, -1, 0);
 }
-// @address 0xfe0b0 ?game_sound_get_object_velocity@@YAXJPATreal_vector3d@@@Z
+// @address 0x10df78 ?game_sound_get_object_velocity@@YAXJPATreal_vector3d@@@Z
 void game_sound_get_object_velocity(long object_index, real_vector3d *out_velocity)
 {
     long object_type = object_header_get(object_index)->object_type;
@@ -2279,7 +2279,7 @@ void game_sound_get_object_velocity(long object_index, real_vector3d *out_veloci
         out_velocity->k = out_velocity->k + root_velocity.k;
     }
 }
-// @address 0x1fe2a8 ?unattached_looping_sound_start_with_effect@@YAJJJMJ@Z
+// @address 0x20e9f8 ?unattached_looping_sound_start_with_effect@@YAJJJMJ@Z
 long unattached_looping_sound_start_with_effect(long definition_index, long object_index, float scale, long effect_label)
 {
     long sound_index = unattached_looping_sound_start(definition_index, object_index, scale);
@@ -2351,7 +2351,7 @@ static __forceinline long game_sound_looping_source_definition_index(const s_loo
     }
     return result;
 }
-// @address 0x128430 ?game_looping_sound_get_source@@YAXJPAUs_sound_source@@@Z
+// @address 0x1383a0 ?game_looping_sound_get_source@@YAXJPAUs_sound_source@@@Z
 void game_looping_sound_get_source(long looping_sound_index, s_sound_source *sound_source_param)
 {
     s_sound_source *sound_source = (s_sound_source *)sound_source_param;
@@ -2570,7 +2570,7 @@ static __forceinline long game_looping_sound_get_identifier(long looping_sound_i
         identifier = sound->source.object.identifier | 0xa000;
     return identifier;
 }
-// @address 0x1fe5c0 ?update_potentially_audible_looping_sound@@YAXJ@Z
+// @address 0x20ed10 ?update_potentially_audible_looping_sound@@YAXJ@Z
 void update_potentially_audible_looping_sound(long looping_sound_index)
 {
     s_looping_sound_attachment_record *looping_sound = datum_get<s_looping_sound_attachment_record>(game_looping_sound_data, looping_sound_index);
@@ -2666,13 +2666,13 @@ void update_potentially_audible_looping_sound(long looping_sound_index)
     }
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_azimuth_one = 1.0f;
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float k_azimuth_zero = 0.0f;
-// @rdata 0x820249c8
+// @rdata 0x82024a28
 static const float k_azimuth_two_pi = 6.2831855f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_azimuth_half = 0.5f;
 static __forceinline const float *game_sound_azimuth_one() { return &k_azimuth_one; }
 static __forceinline const float *game_sound_azimuth_zero() { return &k_azimuth_zero; }
@@ -2689,7 +2689,7 @@ static __forceinline real_vector3d *game_sound_azimuth_project(const real_matrix
     return result;
 }
 static __forceinline float *game_sound_azimuth_store_volume(float *destination, float volume) { *destination = volume; return destination; }
-// @address 0x1fec60 ?game_sound_calculate_azimuth_image@@YAXPBUs_sound_listener@@PBTreal_point3d@@PAUstructure_bsp@@JJM_NPAUs_sound_azimuth_image@@@Z
+// @address 0x20f3a8 ?game_sound_calculate_azimuth_image@@YAXPBUs_sound_listener@@PBTreal_point3d@@PAUstructure_bsp@@JJM_NPAUs_sound_azimuth_image@@@Z
 void game_sound_calculate_azimuth_image(const s_sound_listener *listener, const real_point3d *point, structure_bsp *bsp, long unused,
     long portal_index, float distance, bool inside, s_sound_azimuth_image *image)
 {
@@ -2758,7 +2758,7 @@ typedef c_game_sound_structure_palette_helper<s_scenario_acoustics_palette_entry
     game_sound_background_palette_helper;
 
 
-// match: 0xfd418: returning the ambience member rather than the whole palette entry avoids an extra move and keeps the float math order.
+// match: 0x10d2e0: returning the ambience member rather than the whole palette entry avoids an extra move and keeps the float math order.
 static __forceinline const s_scenario_acoustics_ambience *structure_bsp_get_ambience_palette_entry(const structure_bsp *bsp, long index)
 {
     return &static_cast<const s_scenario_acoustics_palette_entry *>(global_scenario->acoustics_palette.address)[index].ambience;
@@ -2786,9 +2786,9 @@ static __forceinline long game_sound_background_parent(long object_index)
     }
     return root;
 }
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_game_sound_background_epsilon = 0.0001f;
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float k_game_sound_reverb_attribute_distance = 3.4028234663852886e38f;
 static const real_decibel k_game_sound_background_minimum_gain = { -64.0f };
 static __forceinline long game_sound_background_user_object(long user_index)
@@ -2888,7 +2888,7 @@ static __forceinline void game_sound_background_loop_stop(long sound_index)
     sound->flags.set(1, true);
 }
 
-// @address 0xfd418 game_sound_update_background_sounds
+// @address 0x10d2e0 game_sound_update_background_sounds
 extern "C" void game_sound_update_background_sounds(const s_cluster_reference &cluster, long user_index, const real_matrix4x3 *matrix,
     long, const s_default_acoustics_definition *override_sound, float delta)
 {
@@ -3143,7 +3143,7 @@ static __forceinline short game_sound_tracking_door_portal_reference(long zone_s
     return (short)((bsp_index << 10) | (portal & 1023));
 }
 
-// @address 0x1ff7f0 ?track_object_impulse_sound@@YA_NJJPBUs_sound_attachment_data@@PAUs_sound_source@@@Z
+// @address 0x20ff38 ?track_object_impulse_sound@@YA_NJJPBUs_sound_attachment_data@@PAUs_sound_source@@@Z
 bool track_object_impulse_sound(long object_index, long sound_index, const s_sound_attachment_data *attachment, s_sound_source *source)
 {
     bool result = false;
@@ -3235,7 +3235,7 @@ bool track_object_impulse_sound(long object_index, long sound_index, const s_sou
     }
     return result;
 }
-// @address 0x1ff678 ?track_scripted_impulse_sound@@YA_NJJPBUs_sound_attachment_data@@PAUs_sound_source@@@Z
+// @address 0x20fdc0 ?track_scripted_impulse_sound@@YA_NJJPBUs_sound_attachment_data@@PAUs_sound_source@@@Z
 bool track_scripted_impulse_sound(long object_index, long definition_index, const s_sound_attachment_data *attachment, s_sound_source *source)
 {
     bool result = (object_index == -1 || (unsigned char)track_object_impulse_sound(object_index, definition_index, attachment, source) != 0);
@@ -3274,7 +3274,7 @@ typedef c_game_sound_structure_palette_helper<s_scenario_acoustics_palette_entry
 static __forceinline long game_sound_update_listeners_reverb_index(const structure_bsp *bsp, long palette_index)
 {
     if (palette_index != -1) {
-        // match: 0x1fef30: const reference binding preserves temporary lifetime
+        // match: 0x20f678: const reference binding preserves temporary lifetime
         const long &index = (long)_rotl((unsigned long)palette_index, 0);
         const s_scenario_acoustics_palette_entry *entry = &((const s_scenario_acoustics_palette_entry *)bsp->acoustics_palette.address)[index];
         if (entry)
@@ -3311,7 +3311,7 @@ static __forceinline long game_sound_update_listeners_impulse(long sound_index)
     return game_sound_impulse_new_internal(sound_index, &parameters);
 }
 
-// @address 0x1fef30 ?game_sound_update_listeners@@YAXM@Z
+// @address 0x20f678 ?game_sound_update_listeners@@YAXM@Z
 void game_sound_update_listeners(float delta)
 {
     long fog_definition_indices[4];
@@ -3481,7 +3481,7 @@ static __forceinline void game_sound_restore_player_effects()
                 game_sound_find_platform_playback_by_label(effect->definition_index);
                 break;
             default:
-                // match: 0x1fef30: unreachable hint; removal flips RA ties in game_sound_restore
+                // match: 0x20f678: unreachable hint; removal flips RA ties in game_sound_restore
                 __assume(0);
                 break;
             }
@@ -3503,7 +3503,7 @@ static __forceinline s_looping_sound_attachment_record *game_sound_restore_datum
     return datum_get<s_looping_sound_attachment_record>(data, index);
 }
 
-// @address 0x1fc268 ?game_sound_restore@@YAXJ@Z
+// @address 0x20c9b8 ?game_sound_restore@@YAXJ@Z
 void game_sound_restore(long flags)
 {
     bool restore_music = (flags & (1 << 5)) != 0;
@@ -3683,7 +3683,7 @@ static __forceinline float *game_sound_update_timeline_value()
     return &((game_sound_globals *)g_game_sound_globals)->environment.timeline_duck;
 }
 
-// @address 0x126f80 ?game_sound_update@@YAXM@Z
+// @address 0x136e68 ?game_sound_update@@YAXM@Z
 void game_sound_update(float elapsed_time)
 {
     refresh_listener(false);
@@ -3719,7 +3719,7 @@ void game_sound_update(float elapsed_time)
         }
         case _game_looping_sound_type_effect: {
             const unsigned long &sound_flags = sound->flags.m_storage;
-            // match: 0x126f80: const reference binding preserves temporary lifetime
+            // match: 0x136e68: const reference binding preserves temporary lifetime
             const unsigned long &stop_state = (unsigned char)((unsigned short)sound_flags >> 1);
             unsigned long stopping = stop_state & 1;
             bool looping = !stopping && game_sound_update_effect_sound_looping(sound, s_looping_sound_update_snapshot(*sound), stopping);
@@ -3759,10 +3759,10 @@ void game_sound_update(float elapsed_time)
     sound_effects_update();
 }
 
-// @address 0x11df604 ?game_looping_sound_data@@3V?$c_smart_data_array@Ugame_looping_sound_datum@@@@A
+// @address 0x1201e04 ?game_looping_sound_data@@3V?$c_smart_data_array@Ugame_looping_sound_datum@@@@A
 __declspec(thread) c_smart_data_array<game_looping_sound_datum> game_looping_sound_data;
 
-// @address 0x11df700 g_game_sound_globals
+// @address 0x1201f00 g_game_sound_globals
 extern "C" {
 __declspec(thread) game_sound_globals *g_game_sound_globals;
 }
@@ -3770,7 +3770,7 @@ __declspec(thread) game_sound_globals *g_game_sound_globals;
 
 __forceinline game_sound_render_message_queue::~game_sound_render_message_queue() {}
 
-// @address 0x707de0 ??__Eg_game_sound_message_queue@@YAXXZ
+// @tu0-address 0x707de0 ??__Eg_game_sound_message_queue@@YAXXZ
 extern "C" {
 game_sound_render_message_queue g_game_sound_message_queue;
 }
@@ -3781,7 +3781,7 @@ t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast
 t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_game_sound_scripted_impulses_allocator> g_game_sound_scripted_impulses_allocator;
 
-// @address 0x11df7c0 g_game_sound_scripted_impulses
+// @address 0x1201fc0 g_game_sound_scripted_impulses
 extern "C" {
 __declspec(thread) s_scripted_impulse_sound *g_game_sound_scripted_impulses;
 }

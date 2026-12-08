@@ -228,7 +228,7 @@ private:
     float m_pixel_constant_tail;
     float m_desired_scale;
     float m_scale;
-    // match: 0x471440: reset traverses all four contiguous sound handles.
+    // match: 0x4883b8: reset traverses all four contiguous sound handles.
     union
     {
         struct { long m_sounds[2]; long m_secondary_sounds[2]; };

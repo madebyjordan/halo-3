@@ -84,7 +84,7 @@ long c_replication_scheduler::space_required_bits(long packet_index, long packet
     return m_total_terminator_bits;
 }
 
-// @address 0x419488 ?write_to_packet@c_replication_scheduler@@UAA_NJPAVc_bitstream@@JJ@Z
+// @address 0x42ff90 ?write_to_packet@c_replication_scheduler@@UAA_NJPAVc_bitstream@@JJ@Z
 bool c_replication_scheduler::write_to_packet(long packet_index, c_bitstream *packet, long reserved_space_bits, long must_leave_space_bits)
 {
     s_replication_outgoing_request requests[2000];
@@ -330,7 +330,7 @@ static __forceinline void replication_scheduler_selection_sort(s_replication_sor
     }
 }
 
-// @address 0x419b28 replication_scheduler_sort_requests
+// @address 0x430630 replication_scheduler_sort_requests
 extern "C" void replication_scheduler_sort_requests(s_replication_sort_element *base, unsigned long count)
 {
     if (count < 2)

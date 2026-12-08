@@ -1,7 +1,7 @@
 // objectslibxbox/vehicle_engine.obj: from the records 0x394b78 0x394c00 0x394d68 0x394f98
 // @flags /TP /O2 /Oc
-// @address 0x394b78 ?vehicle_engine_get_rpm_function_scale@@YAMPBUs_vehicle_engine@@@Z
-// @address 0x394d68 ?vehicle_engine_get_desired_gear@@YAFPBUs_vehicle_engine@@PBUs_vehicle_engine_definition@@M_N22@Z
+// @address 0x3aaa98 ?vehicle_engine_get_rpm_function_scale@@YAMPBUs_vehicle_engine@@@Z
+// @address 0x3aac88 ?vehicle_engine_get_desired_gear@@YAFPBUs_vehicle_engine@@PBUs_vehicle_engine_definition@@M_N22@Z
 #include <math.h>
 #include "memory/tls_globals.h"
 #include "tag_files/tag_types.h"
@@ -43,7 +43,7 @@ float vehicle_engine_get_rpm_function_scale(const s_vehicle_engine *fade)
 
 #define real_abs(x) ((x)>=0.0f ? (x) : -(x))
 __forceinline float vehicle_engine_power(float x, float y) { return (float)pow(x, y); }
-// @address 0x394c00 ?vehicle_get_torque_from_torque_curve_definition@@YAMPBUs_vehicle_engine_definition@@MPBUs_toruqe_curve_definition@@@Z
+// @address 0x3aab20 ?vehicle_get_torque_from_torque_curve_definition@@YAMPBUs_vehicle_engine_definition@@MPBUs_toruqe_curve_definition@@@Z
 float vehicle_get_torque_from_torque_curve_definition(
     struct s_vehicle_engine_definition const *engine, float rpm, struct s_toruqe_curve_definition const *curve)
 {
@@ -142,7 +142,7 @@ static __forceinline bool vehicle_engine_shift(s_vehicle_engine *engine, signed 
  return pg != requested_gear;
 }
 
-// @address 0x394f98 ?vehicle_engine_update@@YAXJPAUs_vehicle_engine@@PBUs_vehicle_engine_definition@@MF_N@Z
+// @address 0x3aaeb8 ?vehicle_engine_update@@YAXJPAUs_vehicle_engine@@PBUs_vehicle_engine_definition@@MF_N@Z
 void vehicle_engine_update(long object_index, s_vehicle_engine *engine, const s_vehicle_engine_definition *engine_definition,
     float throttle, short requested_gear, bool clutch_disengaged)
 {

@@ -4,10 +4,10 @@
 // @flags /TP /O2 /Oc
 #include "networking/simulation/simulation_view_telemetry.h"
 #include "memory/bitstream.h"
-// @address 0x41be00 ?write_to_packet@c_replication_control_view@@UAAXJJPBXJPAVc_bitstream@@J@Z
-// @address 0x41c158 ?process_incoming_request@c_replication_control_view@@UAAXPAUs_replication_incoming_request@@@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x432908 ?write_to_packet@c_replication_control_view@@UAAXJJPBXJPAVc_bitstream@@J@Z
+// @address 0x432c60 ?process_incoming_request@c_replication_control_view@@UAAXPAUs_replication_incoming_request@@@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
 #include <string.h>
 #include "networking/replication/replication_encoding.h"
 
@@ -74,7 +74,7 @@ void c_replication_control_view::write_terminator_to_packet(long packet_index, c
     packet->write_bool("control-exists", false);
 }
 
-// @address 0x41bf88 ?read_from_packet@c_replication_control_view@@UAA?AW4e_network_read_result@@JPAVc_bitstream@@JPAUs_replication_incoming_request@@PAJ@Z
+// @address 0x432a90 ?read_from_packet@c_replication_control_view@@UAA?AW4e_network_read_result@@JPAVc_bitstream@@JPAUs_replication_incoming_request@@PAJ@Z
 e_network_read_result c_replication_control_view::read_from_packet(
     long packet_index, c_bitstream *packet, long maximum_requests, s_replication_incoming_request *requests, long *request_count)
 {
@@ -152,7 +152,7 @@ void c_replication_control_view::process_incoming_request(s_replication_incoming
     }
 }
 
-// @address 0x41bc98 ?build_outgoing_requests@c_replication_control_view@@UAAJPBXJPAUs_replication_outgoing_request@@@Z
+// @address 0x4327a0 ?build_outgoing_requests@c_replication_control_view@@UAAJPBXJPAUs_replication_outgoing_request@@@Z
 long c_replication_control_view::build_outgoing_requests(const void *data, long maximum_requests, s_replication_outgoing_request *requests)
 {
     long request_count = 0;

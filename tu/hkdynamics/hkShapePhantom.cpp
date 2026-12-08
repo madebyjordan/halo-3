@@ -2,13 +2,13 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
 #include <xtl.h>
-// @address 0x64b1e0 ?get_motion_state@phys_shape_volume@@MAAPAVphys_motion_state@@XZ
-// @address 0x64b1e8 ?free_internal_arrays@phys_shape_volume@@UAAXXZ
-// @address 0x64b1f0 ?set_proxy_shape@phys_shape_volume@@UAA?AW4Result@phys_world_op@@PBVphys_shape@@@Z
-// @address 0x64b350 ?set_transform@phys_shape_volume@@QAAXABVphys_transform@@@Z
-// @address 0x64b3f0 ?contact_set_position@phys_shape_volume@@QAAXABVphys_vec4@@M@Z
-// @address 0x64b470 ?compute_bounds@phys_shape_volume@@UAAXAAVphys_aabb@@@Z
-// @address 0x64b4a8 ??0phys_shape_volume@@QAA@PBVphys_shape@@ABVphys_transform@@@Z
+// @address 0x6613e0 ?get_motion_state@phys_shape_volume@@MAAPAVphys_motion_state@@XZ
+// @address 0x6613e8 ?free_internal_arrays@phys_shape_volume@@UAAXXZ
+// @address 0x6613f0 ?set_proxy_shape@phys_shape_volume@@UAA?AW4Result@phys_world_op@@PBVphys_shape@@@Z
+// @address 0x661550 ?set_transform@phys_shape_volume@@QAAXABVphys_transform@@@Z
+// @address 0x6615f0 ?contact_set_position@phys_shape_volume@@QAAXABVphys_vec4@@M@Z
+// @address 0x661670 ?compute_bounds@phys_shape_volume@@UAAXAAVphys_aabb@@@Z
+// @address 0x6616a8 ??0phys_shape_volume@@QAA@PBVphys_shape@@ABVphys_transform@@@Z
 #include "physics/havok_memory.h"
 #include "phys/phys_dynamics.h"
 #include "phys/phys_aabb.h"

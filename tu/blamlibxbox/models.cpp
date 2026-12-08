@@ -11,16 +11,16 @@
 #include "models/render_model_definitions.h"
 #include "math/matrix_math.h"
 #include "objects/object_header.h"
-// @address 0x10b140 ?model_adjust_node_matrices_children_recursive@@YAXPBUrender_model_definition@@PBUreal_matrix4x3@@JJPAU2@@Z
-// @address 0x262f60 ?model_find_region_by_name@@YAJJJ@Z
-// @address 0x262fc8 ?model_instance_group_choose_instances@@YAXPBUs_model_definition@@JPAK@Z
-// @address 0x263118 ?model_instance_group_calculate_all_possible_instances@@YAXJJPAK@Z
-// @address 0x2631c8 ?model_select_initial_permutation@@YAXJJPADPAUobject_region_information@@JPAUs_model_customization_region@@J@Z
-// @address 0x2635a8 ?model_set_state_or_property_per_region@@YA_NJJJJJ_NJFPADPAUobject_region_information@@@Z
-// @address 0x263810 ?model_find_region_by_physics_region_index@@YAJJJ@Z
-// @address 0x263870 ?model_find_node@@YAJJJ@Z
-// @address 0x2638d0 ?model_find_permutation_possibilities@@YAXPBUs_model_variant_region@@JJJ_NPAJJPAUs_model_permutation_possibility@@@Z
-// @address 0x263af8 ?model_select_permutation_possibility@@YAJJPBUs_model_permutation_possibility@@@Z
+// @address 0x11b008 ?model_adjust_node_matrices_children_recursive@@YAXPBUrender_model_definition@@PBUreal_matrix4x3@@JJPAU2@@Z
+// @address 0x2743b0 ?model_find_region_by_name@@YAJJJ@Z
+// @address 0x274418 ?model_instance_group_choose_instances@@YAXPBUs_model_definition@@JPAK@Z
+// @address 0x274568 ?model_instance_group_calculate_all_possible_instances@@YAXJJPAK@Z
+// @address 0x274618 ?model_select_initial_permutation@@YAXJJPADPAUobject_region_information@@JPAUs_model_customization_region@@J@Z
+// @address 0x2749f8 ?model_set_state_or_property_per_region@@YA_NJJJJJ_NJFPADPAUobject_region_information@@@Z
+// @address 0x274c60 ?model_find_region_by_physics_region_index@@YAJJJ@Z
+// @address 0x274cc0 ?model_find_node@@YAJJJ@Z
+// @address 0x274d20 ?model_find_permutation_possibilities@@YAXPBUs_model_variant_region@@JJJ_NPAJJPAUs_model_permutation_possibility@@@Z
+// @address 0x274f48 ?model_select_permutation_possibility@@YAJJPBUs_model_permutation_possibility@@@Z
 
 
 #include "models/model_types.h"
@@ -299,11 +299,11 @@ long model_find_node(long model_index, long name)
 
 
 void model_find_permutation_possibilities(const s_model_variant_region *variant_region, long chosen_variant, long type, long property,
-    // match: 0x2638d0: keeps *possibility_count in a register across the possibilities stores instead of an lwz reload before each store
+    // match: 0x274d20: keeps *possibility_count in a register across the possibilities stores instead of an lwz reload before each store
     bool use_random, long *__restrict possibility_count_parameter, long maximum_possibility_count,
     s_model_permutation_possibility *possibilities)
 {
-    // match: 0x2638d0: folds the count guard into cmpwi against 32 instead of a cmpw against the loaded parameter
+    // match: 0x274d20: folds the count guard into cmpwi against 32 instead of a cmpw against the loaded parameter
     __assume(maximum_possibility_count == 32);
     long *possibility_count = possibility_count_parameter;
     long passes = 1;
@@ -376,7 +376,7 @@ void model_find_permutation_possibilities(const s_model_variant_region *variant_
 
 long model_select_permutation_possibility(long possibility_count, const s_model_permutation_possibility *possibilities)
 {
-    // match: 0x263af8: shifts load temporaries so both weight sums keep the total in the first fadds operand.
+    // match: 0x274f48: shifts load temporaries so both weight sums keep the total in the first fadds operand.
     __assume(possibilities != 0);
     long result = -1;
     if (possibility_count == 0) {
@@ -384,7 +384,7 @@ long model_select_permutation_possibility(long possibility_count, const s_model_
     } else if (possibility_count == 1) {
         result = 0;
     } else if (possibility_count > 1) {
-        // match: 0x263af8: same temporary shift for the remainder loop of the total weight sum.
+        // match: 0x274f48: same temporary shift for the remainder loop of the total weight sum.
         __assume(possibility_count > 1);
         float total_weight = 0.0f;
         long index;

@@ -1,9 +1,9 @@
 // ailibxbox/ai_scenario_definitions.obj: from the records 0x5627d0
 // @flags /TP /O2 /Oc
 #include "objects/object_reference_types.h"
-// @address 0x5627d0 ?ai_scenario_find_cluster_index@@YA?AUs_cluster_reference@@PBTreal_point3d@@PBTreal_vector3d@@@Z
-// @address 0x9e788 ?scenario_cluster_reference_from_leaf_index@@YA?AUs_cluster_reference@@JJ@Z
-// @address 0x9bb88 ?scenario_leaf_index_from_point@@YAJPBTreal_point3d@@PAJ@Z
+// @address 0x57c660 ?ai_scenario_find_cluster_index@@YA?AUs_cluster_reference@@PBTreal_point3d@@PBTreal_vector3d@@@Z
+// @address 0xae568 ?scenario_cluster_reference_from_leaf_index@@YA?AUs_cluster_reference@@JJ@Z
+// @address 0xab960 ?scenario_leaf_index_from_point@@YAJPBTreal_point3d@@PAJ@Z
 #include "math/real_math.h"
 #include "scenario/scenario.h"
 #include "ai/ai_scenario_definitions.h"

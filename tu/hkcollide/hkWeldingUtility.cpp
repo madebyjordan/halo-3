@@ -1,7 +1,7 @@
 // hkcollide/hkWeldingUtility.obj: from the records 0x705640
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x705640 ?init_edge_weld_table@phys_edge_weld_util@@SAXMM@Z
+// @address 0x71b808 ?init_edge_weld_table@phys_edge_weld_util@@SAXMM@Z
 #include <math.h>
 #include <ppcintrinsics.h>
 
@@ -11,7 +11,7 @@
 
 #include "phys/phys_edge_weld_util.h"
 
-// @address 0x7ce7d8 ?m_sin_cos_table@phys_edge_weld_util@@2PAUtrig_table_entry@1@A
+// @address 0x7ef858 ?m_sin_cos_table@phys_edge_weld_util@@2PAUtrig_table_entry@1@A
 phys_edge_weld_util::trig_table_entry phys_edge_weld_util::m_sin_cos_table[phys_edge_weld_util::EDGE_WELD_ANGLE_COUNT + 1];
 
 void phys_edge_weld_util::init_edge_weld_table(phys_real edge_normal_snap_angle, phys_real tri_normal_snap_angle)

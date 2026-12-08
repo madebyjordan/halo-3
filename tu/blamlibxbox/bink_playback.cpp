@@ -14,22 +14,22 @@
 #include "memory/datum_index.h"
 #include "tag_files/tag_types.h"
 #include "game/game_globals.h"
-// @address 0x20ed18 ?deallocate@c_bink_allocation@@UAAXPAX@Z
-// @address 0x20ed20 ?bink_get_memory_available@@YAXPBD_N@Z
-// @address 0x20ee18 ?bink_playback_dispose@@YAXXZ
-// @address 0x20eec0 bink_playback_set_recording_enabled
-// @address 0x20ef48 bink_playback_clear_playing
-// @address 0x20ef68 bink_playback_is_playing
-// @address 0x20f028 bink_playback_get_time
-// @address 0x20f2d0 ?set_mode@c_bink_game_state_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
-// @address 0x20f328 ?bink_alloc@@YAPAXI@Z
-// @address 0x20f4b8 ?bink_free@@YAXPAX@Z
-// @address 0x20ff60 ?bink_query_analog_controller_buttons@@YA_NXZ
-// @address 0x210130 bink_playback_play_by_tag_index
-// @address 0x210208 predict_bink_movie_fullpath
-// @address 0x210300 bink_get_plane_allocation_description
-// @address 0x210510 ?bink_thread_get_prediction_message@@YA_NPAUs_bink_runtime@@PAUs_bink_prediction_message@@@Z
-// @address 0x210598 bink_playback_start_movie
+// @address 0x21f558 ?deallocate@c_bink_allocation@@UAAXPAX@Z
+// @address 0x21f560 ?bink_get_memory_available@@YAXPBD_N@Z
+// @address 0x21f658 ?bink_playback_dispose@@YAXXZ
+// @address 0x21f700 bink_playback_set_recording_enabled
+// @address 0x21f788 bink_playback_clear_playing
+// @address 0x21f7b0 bink_playback_is_playing
+// @address 0x21f870 bink_playback_get_time
+// @address 0x21fb18 ?set_mode@c_bink_game_state_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
+// @address 0x21fb68 ?bink_alloc@@YAPAXI@Z
+// @address 0x21fcf8 ?bink_free@@YAXPAX@Z
+// @address 0x2207a0 ?bink_query_analog_controller_buttons@@YA_NXZ
+// @address 0x220970 bink_playback_play_by_tag_index
+// @address 0x220a48 predict_bink_movie_fullpath
+// @address 0x220b40 bink_get_plane_allocation_description
+// @address 0x220d50 ?bink_thread_get_prediction_message@@YA_NPAUs_bink_runtime@@PAUs_bink_prediction_message@@@Z
+// @address 0x220dd8 bink_playback_start_movie
 
 #include "cseries/cseries.h"
 #include "cseries/crt_xdk.h"
@@ -38,18 +38,18 @@
 #include "multithreading/synchronization_types.h"
 #include "bink/bink_playback.h"
 #include "bink/bink_sdk.h"
-// @address 0x710070 BinkGetKeyFrame
+// @address 0x726270 BinkGetKeyFrame
 #include "bink/bink_playback_externs.h"
 #include "rasterizer/rasterizer_device_states.h"
-// @address 0x96e760 g_game_state_procs
-// @address 0x74b898 g_geometry_globals
-// @address 0x73a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
-// @address 0x6f34f0 XMPOverrideBackgroundMusic
-// @address 0x6f35c8 XMPRestoreBackgroundMusic
-// @address 0x59f738 XEnableScreenSaver
-// @address 0x70dd64 XAudioGetSpeakerConfig
+// @address 0x9907c0 g_game_state_procs
+// @address 0x76b8d0 g_geometry_globals
+// @address 0x75a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
+// @address 0x7096b8 XMPOverrideBackgroundMusic
+// @address 0x709790 XMPRestoreBackgroundMusic
+// @address 0x5b58d8 XEnableScreenSaver
+// @address 0x723f34 XAudioGetSpeakerConfig
 #include "saved_games/saved_film.h"
 #include "bink/bink_playback_globals.h"
 #include "bink/binkread.h"
@@ -89,16 +89,16 @@
 
 
 #include "bink/bink_texture_api.h"
-// @address 0x59e3b0 GlobalMemoryStatus
-// @address 0x8c29bc g_bink_allocation_count
+// @address 0x5b4550 GlobalMemoryStatus
+// @address 0x8e4a14 g_bink_allocation_count
 #include "cache/restricted_memory_regions.h"
 #include "ai/ai_orders.h"
 _bink_globals bink_globals;
 
-// @address 0x7c6008 g_bink_available_physical_memory
+// @address 0x7e6a88 g_bink_available_physical_memory
 unsigned long g_bink_available_physical_memory = 0xFFFFFFFF;
 
-// @address 0x7c6010 g_bink_pixel_shader_constants
+// @address 0x7e6a90 g_bink_pixel_shader_constants
 real_vector4d g_bink_pixel_shader_constants[4] = {
     { 1.16412354f, 1.59579468f, 0.0f, -0.87065506f },
     { 1.16412354f, -0.81347656f, -0.39144897f, 0.52970505f },
@@ -106,13 +106,13 @@ real_vector4d g_bink_pixel_shader_constants[4] = {
     { 1.0f, 0.0f, 0.0f, 0.03125f },
 };
 
-// @address 0x7c8740 g_bink_idle_movie_index
+// @address 0x7e97b8 g_bink_idle_movie_index
 long g_bink_idle_movie_index = NONE;
 
-// @address 0x7e86e0 g_bink_allocations
+// @address 0x809760 g_bink_allocations
 void *g_bink_allocations[16];
 
-// @address 0x8c4928 g_bink_last_activity_time
+// @address 0x8e6984 g_bink_last_activity_time
 unsigned long g_bink_last_activity_time;
 
 #include "interface/user_interface_clock.h"
@@ -196,7 +196,7 @@ static __forceinline bool bink_predicting_movie(const char *path, long index)
 
 
 // 0x20ed10
-// @address 0x20ed10 ?allocate@c_bink_allocation@@UAAPAXIPBD@Z
+// @address 0x21f550 ?allocate@c_bink_allocation@@UAAPAXIPBD@Z
 void *c_bink_allocation::allocate(unsigned int size, const char *name)
 {
     return bink_alloc(size);
@@ -219,7 +219,7 @@ void bink_get_memory_available(const char *path, bool flag)
 }
 
 // 0x20ed70 (CLEAN RECORD morph-0x20ed70.cpp, adapted to TU decls)
-// @address 0x20ed70 ?bink_playback_initialize@@YAXXZ
+// @address 0x21f5b0 ?bink_playback_initialize@@YAXXZ
 void bink_playback_initialize()
 {
     g_game_state_procs.entries[1].handler = &g_bink_game_state_listener;
@@ -248,7 +248,7 @@ extern "C" void bink_playback_set_recording_enabled(e_map_memory_configuration c
     bink_globals.recording_enabled = (configuration - 1 == 0);
 }
 
-// @address 0x20eee0 bink_playback_cancel_prediction
+// @address 0x21f720 bink_playback_cancel_prediction
 extern "C" void bink_playback_cancel_prediction(void)
 {
     s_bink_prediction_message message;
@@ -267,7 +267,7 @@ extern "C" void bink_playback_clear_playing(void)
     bink_globals.playing = 0;
 }
 
-// @address 0x20ef60 ?bink_playback_dispose_from_old_map@@YAXXZ
+// @address 0x21f7a0 ?bink_playback_dispose_from_old_map@@YAXXZ
 void bink_playback_dispose_from_old_map()
 {
     bink_playback_cancel_prediction();
@@ -285,7 +285,7 @@ static __forceinline bool bink_playback_playing_unpaused()
     return bink_globals.active && bink_globals.enabled && (bink_globals.control_flags & 0x1000) == 0;
 }
 
-// @address 0x20ef98 bink_playback_render_first_frame
+// @address 0x21f7e0 bink_playback_render_first_frame
 extern "C" void bink_playback_render_first_frame(void)
 {
     bool playing = bink_globals.active && bink_globals.enabled;
@@ -315,7 +315,7 @@ extern "C" float bink_playback_get_time(void)
 }
 
 
-// @address 0x20f0c0 bink_playback_close_movie
+// @address 0x21f908 bink_playback_close_movie
 extern "C" void bink_playback_close_movie(s_bink_runtime *runtime)
 {
     if (runtime->bink) {
@@ -330,7 +330,7 @@ extern "C" void bink_playback_close_movie(s_bink_runtime *runtime)
 }
 
 
-// @address 0x20f130 bink_playback_stop_movie
+// @address 0x21f978 bink_playback_stop_movie
 extern "C" void bink_playback_stop_movie(void)
 {
     if (bink_globals.active) {
@@ -368,7 +368,7 @@ extern "C" void bink_playback_stop_movie(void)
     XEnableScreenSaver(1);
 }
 
-// @address 0x20f220 bink_playback_stop_and_cleanup
+// @address 0x21fa68 bink_playback_stop_and_cleanup
 extern "C" void bink_playback_stop_and_cleanup(void)
 {
     bool result = false;
@@ -407,13 +407,13 @@ void c_bink_game_state_listener::set_mode(long mode, s_game_state_buffer_descrip
     description->type = 0;
 }
 
-// @address 0x20f320 bink_playback_abort_movie
+// @address 0x21f7a8 bink_playback_abort_movie
 extern "C" void bink_playback_abort_movie(void)
 {
     bink_playback_stop_movie();
 }
 
-// @address 0x7614cc g_bink_game_state_listener
+// @address 0x78150c g_bink_game_state_listener
 // PC build only: on Xbox update() is the shared empty body at 0x5bec98, dispose() is
 // bink_playback_abort_movie itself, and the image holds the object's vtable word (0x3e298).
 #if !defined(_XBOX) || defined(__clang__)
@@ -468,7 +468,7 @@ bool bink_query_analog_controller_buttons(void)
 }
 
 // 0x210048
-// @address 0x210048 bink_playback_play_by_name
+// @address 0x220888 bink_playback_play_by_name
 extern "C" void bink_playback_play_by_name(long index)
 {
     c_static_string<256> path;
@@ -537,7 +537,7 @@ extern "C" s_allocation_description bink_get_plane_allocation_description(void *
     return result;
 }
 
-// @address 0x2103a0 bink_prediction_update
+// @address 0x220be0 bink_prediction_update
 extern "C" void bink_prediction_update(void)
 {
     if (bink_globals.message.state != 1)
@@ -608,7 +608,7 @@ void *bink_alloc(unsigned int size) {
     return result;
 }
 
-// @address 0x47b9a8 bink_playback_get_movie_path
+// @address 0x492920 bink_playback_get_movie_path
 extern "C" bool bink_playback_get_movie_path(int movie, c_static_string<256> *name)
 {
     const char *movie_name;
@@ -618,7 +618,7 @@ extern "C" bool bink_playback_get_movie_path(int movie, c_static_string<256> *na
         case 0: movie_name = "attract_1"; break;
         case 1: movie_name = "attract_2"; break;
         case 2: movie_name = "attract_3"; break;
-        // match: 0x47b9a8: drops the cmplwi 4/bgt range check before the jump table and the movie_name stack slot
+        // match: 0x492920: drops the cmplwi 4/bgt range check before the jump table and the movie_name stack slot
         default: __assume(0);
     }
     name->print("d:\\bink\\%s_%d.bik", movie_name, 60);
@@ -644,7 +644,7 @@ bool bink_thread_get_prediction_message(s_bink_runtime *runtime, s_bink_predicti
 }
 
 
-// @address 0x3a7ef0 ?netdebug_initialize@@YA_NPBD00@Z
+// @address 0x3be300 ?netdebug_initialize@@YA_NPBD00@Z
 bool netdebug_initialize(const char *project_name, const char *build_version, const char *system_name)
 {
     char *stored_number_text;
@@ -672,7 +672,7 @@ bool netdebug_initialize(const char *project_name, const char *build_version, co
     return true;
 }
 
-// @address 0x3a7ff8 bink_playback_queue_file_request
+// @address 0x3be408 bink_playback_queue_file_request
 extern "C" void bink_playback_queue_file_request(const char *, const char *path, void (*progress)(long, long),
     void (*completion)(bool, void *), void *)
 {
@@ -709,7 +709,7 @@ static __forceinline bool bink_playback_is_active()
 {
     return bink_globals.active != 0 && bink_globals.enabled != 0;
 }
-// @address 0x8e208 bink_is_idle_and_drive_empty
+// @address 0x9e1a8 bink_is_idle_and_drive_empty
 extern "C" bool bink_is_idle_and_drive_empty(void)
 {
     bool result = false;
@@ -721,9 +721,9 @@ extern "C" bool bink_is_idle_and_drive_empty(void)
 }
 
 // 0x8e2a8
-// match: 0x8e2a8: /Os keeps the bink_xmp_send_message call out of line (frame 0x70, no inlined parameters block at 0x80)
+// match: 0x9e248: /Os keeps the bink_xmp_send_message call out of line (frame 0x70, no inlined parameters block at 0x80)
 #pragma optimize("s", on)
-// @address 0x8e2a8 bink_xmp_query_drive_empty
+// @address 0x9e248 bink_xmp_query_drive_empty
 extern "C" unsigned long bink_xmp_query_drive_empty(int *empty)
 {
     long bounds[4];
@@ -732,13 +732,13 @@ extern "C" unsigned long bink_xmp_query_drive_empty(int *empty)
         *empty = bounds[0] == 0 && bounds[1] == 0;
     return result;
 }
-// match: 0x8e2a8: ends the /Os region opened for bink_xmp_query_drive_empty
+// match: 0x9e248: ends the /Os region opened for bink_xmp_query_drive_empty
 #pragma optimize("", on)
 
 // 0x8e310
-// match: 0x8e310: /Os emits cmpwi on cr0 and one shared epilogue branch instead of cr6 and an early blr
+// match: 0x9e2b0: /Os emits cmpwi on cr0 and one shared epilogue branch instead of cr6 and an early blr
 #pragma optimize("s", on)
-// @address 0x8e310 bink_xmp_send_message
+// @address 0x9e2b0 bink_xmp_send_message
 extern "C" unsigned long bink_xmp_send_message(unsigned long message, void *parameter0, void *parameter1)
 {
     s_bink_xmp_message_parameters parameters;
@@ -752,7 +752,7 @@ extern "C" unsigned long bink_xmp_send_message(unsigned long message, void *para
         return result & 0xffff;
     return 1627;
 }
-// match: 0x8e310: ends the /Os region opened for bink_xmp_send_message
+// match: 0x9e2b0: ends the /Os region opened for bink_xmp_send_message
 #pragma optimize("", on)
 
 // 0x210598
@@ -788,7 +788,7 @@ extern "C" void bink_playback_start_movie(unsigned int flags)
         XEnableScreenSaver(0);
     cache_files_windows_get_active_copy_progress(0);
 }
-// @address 0x2106b8 bink_playback_play_movie
+// @address 0x220ef8 bink_playback_play_movie
 extern "C" void bink_playback_play_movie(const char *path, long index, unsigned long flags)
 {
     if (((flags & 0x4000) == 0 || bink_globals.recording_enabled) &&
@@ -800,7 +800,7 @@ extern "C" void bink_playback_play_movie(const char *path, long index, unsigned 
 }
 
 // 0x20ee78 (identical: tu-check 0 words, bus 0 words)
-// @address 0x20ee78 bink_playback_handle_after_load
+// @address 0x21f6b8 bink_playback_handle_after_load
 extern "C" void bink_playback_handle_after_load(unsigned long, unsigned long load_flags)
 {
     if (load_flags != 0)
@@ -812,7 +812,7 @@ extern "C" void bink_playback_handle_after_load(unsigned long, unsigned long loa
 }
 
 // 0x47b838 (identical: tu-check 0 words)
-// @address 0x47b838 bink_playback_play_idle_movie
+// @address 0x4927b0 bink_playback_play_idle_movie
 extern "C" void bink_playback_play_idle_movie(void)
 {
     long state = g_bink_idle_movie_index;
@@ -846,7 +846,7 @@ static __forceinline unsigned long bink_playback_sequenced_remainder(unsigned lo
     unsigned long result = divisor ? number % divisor : 0UL;
     return result;
 }
-// @address 0x3a8c48 bink_playback_format_timestamp
+// @address 0x3bf058 bink_playback_format_timestamp
 extern "C" void bink_playback_format_timestamp(void)
 {
     s_stamp stamp;
@@ -973,7 +973,7 @@ static __forceinline unsigned long static_string_length(const char *string)
     return length;
 }
 
-// @address 0x3a9150 bink_playback_build_log_filename
+// @address 0x3bf560 bink_playback_build_log_filename
 extern "C" void bink_playback_build_log_filename(const char *)
 {
     bink_playback_format_timestamp();
@@ -1008,7 +1008,7 @@ static __forceinline void bink_playback_clear_alpha(void *data, const unsigned l
     memset(data, -1, size);
 }
 
-// @address 0x8e4c0 ?prepare_bink_movie_for_playback_async@@YA_NPAUs_bink_runtime@@PBUs_bink_prediction_message@@@Z
+// @address 0x9e460 ?prepare_bink_movie_for_playback_async@@YA_NPAUs_bink_runtime@@PBUs_bink_prediction_message@@@Z
 bool prepare_bink_movie_for_playback_async(s_bink_runtime *runtime, const s_bink_prediction_message *message)
 {
     s_bink_runtime *state = (s_bink_runtime *)runtime;
@@ -1016,14 +1016,14 @@ bool prepare_bink_movie_for_playback_async(s_bink_runtime *runtime, const s_bink
     bool success = false;
     if (globals->memory_pool) {
         bink_get_memory_available("begin BinkOpen", false);
-        // match: 0x8e4c0: __restrict hoists the lbz of request->recording above the BinkOpenXAudio address load
+        // match: 0x9e460: __restrict hoists the lbz of request->recording above the BinkOpenXAudio address load
         const s_bink_prediction_message *__restrict request = message;
         state->decoded_texture = 0;
         state->have_decoded_texture = false;
         state->thread_started = request->recording;
         state->next_frame = 1;
         BinkSetSoundSystem(BinkOpenXAudio, 0);
-        // match: 0x8e4c0: the sound-track list and the allocation list share one stack slot (a local union, s_bink_needs_unions);
+        // match: 0x9e460: the sound-track list and the allocation list share one stack slot (a local union, s_bink_needs_unions);
         // a union member cannot have constructors, so the list is the _no_init form
         union { int values[3]; c_wrapped_array_no_init<s_allocation_description> list; } tracks = {{0, 1, 2}};
         unsigned long speakers[2];
@@ -1097,7 +1097,7 @@ bool prepare_bink_movie_for_playback_async(s_bink_runtime *runtime, const s_bink
                 bink_playback_initialize_plane_description(&descriptions[2], &textures->cb, &planes->cb, force_allocate);
                 bink_playback_initialize_plane_description(&descriptions[3], &textures->alpha, &planes->alpha, force_allocate);
                 tracks.list.set_elements(descriptions, 4);
-                // match: 0x8e4c0: the by-value list is copied through a pointer to the union member
+                // match: 0x9e460: the by-value list is copied through a pointer to the union member
                 c_wrapped_array<s_allocation_description> *list = static_cast<c_wrapped_array<s_allocation_description> *>(&tracks.list);
                 success = allocate_list_contiguous(&allocator, *list, "bink!", &state->video.texture_memory[i],
                     &state->video.texture_memory_size[i]);
@@ -1131,7 +1131,7 @@ bool prepare_bink_movie_for_playback_async(s_bink_runtime *runtime, const s_bink
 }
 
 #pragma code_seg(push, "BINK")
-// @address 0x711038 bink_thread_work_function
+// @address 0x727238 bink_thread_work_function
 extern "C" void bink_thread_work_function(s_bink_info *bink, unsigned long frame, long flags)
 {
     if (bink) {
@@ -1219,7 +1219,7 @@ static __forceinline long bink_playback_next_decompression_frame(const s_bink_vi
     if (index >= frame->buffers.count || !frame->texture_memory[index]) index = 0;
     return index;
 }
-// @address 0x20f578 ?bink_try_to_decompress_frame@@YAXPAUs_bink_runtime@@@Z
+// @address 0x21fdb8 ?bink_try_to_decompress_frame@@YAXPAUs_bink_runtime@@@Z
 void bink_try_to_decompress_frame(s_bink_runtime *runtime)
 {
     s_bink_runtime *frame = runtime;
@@ -1266,10 +1266,10 @@ struct D3DTexture;
 
 
 
-// @address 0x737504 g_tiled_render_x_scale
-// @address 0x737508 g_tiled_render_y_scale
-// @address 0x8c4830 g_tiled_render_x_offset
-// @address 0x8c4834 g_tiled_render_y_offset
+// @address 0x757504 g_tiled_render_x_scale
+// @address 0x757508 g_tiled_render_y_scale
+// @address 0x8e688c g_tiled_render_x_offset
+// @address 0x8e6890 g_tiled_render_y_offset
 
 
 static __forceinline long bink_playback_vertex_index(c_enum<e_bink_playback_vertex_index, long, 0, 4> index)
@@ -1277,7 +1277,7 @@ static __forceinline long bink_playback_vertex_index(c_enum<e_bink_playback_vert
     return index;
 }
 
-// @address 0x20fa18 bink_playback_render_rect
+// @address 0x220258 bink_playback_render_rect
 extern "C" void bink_playback_render_rect(const rectangle2d *rect)
 {
     long frame;
@@ -1388,7 +1388,7 @@ extern "C" void bink_playback_render_rect(const rectangle2d *rect)
     }
 }
 
-// @address 0x20fd78 bink_playback_render_centered_frame
+// @address 0x2205b8 bink_playback_render_centered_frame
 extern "C" void bink_playback_render_centered_frame(void)
 {
     unsigned long control_flags = bink_globals.control_flags;
@@ -1483,7 +1483,7 @@ static __forceinline bool bink_playback_resource_key_matches(const c_tag_resourc
     return table->m_resource_pages.begin()[(key >> 15) & 0x7fff] == key;
 }
 
-// @address 0x210730 bink_playback_update_frame
+// @address 0x220f70 bink_playback_update_frame
 extern "C" void bink_playback_update_frame(long unused)
 {
     _bink_globals *globals = &bink_globals;
@@ -1520,7 +1520,7 @@ extern "C" void bink_playback_update_frame(long unused)
 #if defined(__clang__)
                         key < end
 #else
-                        // match: 0x210730: signed cmpw on the key pointer; a plain pointer compare emits cmplw
+                        // match: 0x220f70: signed cmpw on the key pointer; a plain pointer compare emits cmplw
                         (long)key < (long)end
 #endif
                     );
@@ -1599,7 +1599,7 @@ static __forceinline bool bink_playback_is_main_thread()
     return g_thread_system_initialized.peek() == 0 || get_current_thread_index() == 1;
 }
 
-// @address 0x8e388 bink_playback_update
+// @address 0x9e328 bink_playback_update
 extern "C" void bink_playback_update(void)
 {
     if (bink_playback_is_main_thread())
@@ -1635,8 +1635,8 @@ extern "C" void bink_playback_update(void)
 struct D3DPixelShader;
 struct D3DVertexShader;
 struct D3DBaseTexture;
-// @address 0x836908 g_rasterizer_shared_shader_cache
-// match: 0x20f778: c_rasterizer::set_sampler_filter_mode (0x167cc8) is expanded inline at these four sites only;
+// @address 0x858480 g_rasterizer_shared_shader_cache
+// match: 0x21ffb8: c_rasterizer::set_sampler_filter_mode (0x167cc8) is expanded inline at these four sites only;
 // this is its body.
 static __forceinline void bink_playback_set_sampler_filter_mode(long sampler, c_rasterizer::e_sampler_filter_mode mode)
 {
@@ -1650,7 +1650,7 @@ static __forceinline void bink_playback_set_sampler_filter_mode(long sampler, c_
 }
 
 
-// @address 0x20f778 bink_playback_bind_frame_textures
+// @address 0x21ffb8 bink_playback_bind_frame_textures
 extern "C" void bink_playback_bind_frame_textures(long index)
 {
     s_bink_runtime *runtime = &bink_globals.runtime;
@@ -1670,9 +1670,9 @@ extern "C" void bink_playback_bind_frame_textures(long index)
     c_rasterizer::e_alpha_blend_mode alpha_blend_mode = c_rasterizer::_alpha_blend_alpha_blend;
     if (frame_buffers->frames[index].alpha.Allocate != 0 || TEST_BIT(bink_globals.control_flags, 8))
     {
-        // match: 0x20f778: rotated byte offset puts add r5 (texture address) before li r4,3; plain &alpha swaps them
+        // match: 0x21ffb8: rotated byte offset puts add r5 (texture address) before li r4,3; plain &alpha swaps them
         const long &frame_offset = (long)_rotl(index * (long)sizeof(s_bink_prepare_texture_set), 0);
-        // match: 0x20f778: second rotation of the byte offset; with one rotation add r5 still follows li r4,3
+        // match: 0x21ffb8: second rotation of the byte offset; with one rotation add r5 still follows li r4,3
         D3DTexture *alpha_texture = reinterpret_cast<D3DTexture *>(reinterpret_cast<char *>(&runtime->video.texture_sets[0].alpha) + _rotl(frame_offset, 0));
         c_rasterizer::set_sampler_texture_direct(3, alpha_texture);
     }

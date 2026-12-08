@@ -58,12 +58,12 @@
 #include "memory/datum_index.h"
 #include "objects/damage_reporting_types.h"
 
-// @address 0x3356c k_game_engine_invalid_dead_point
+// @address 0x33bfc k_game_engine_invalid_dead_point
 
-// @address 0x275870 ?game_engine_player_nearby_item@@YAXJJ@Z
-// @address 0x2774c0 ?game_engine_player_changed_indices@@YAXJJ@Z
-// @address 0x2775c8 game_engine_player_prepare_to_change_team
-// @address 0x2776f0 ?game_engine_player_changed_teams@@YAXJW4e_game_team@@0@Z
+// @address 0x286c98 ?game_engine_player_nearby_item@@YAXJJ@Z
+// @address 0x2888e8 ?game_engine_player_changed_indices@@YAXJJ@Z
+// @address 0x2889f0 game_engine_player_prepare_to_change_team
+// @address 0x288b18 ?game_engine_player_changed_teams@@YAXJW4e_game_team@@0@Z
 
 enum e_director_perspective;
 
@@ -71,13 +71,13 @@ enum e_director_perspective;
 struct s_game_engine_globals;
 struct s_data_array;
 
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0xa0a10 ?current_game_engine@@YAPBVc_game_engine@@XZ
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0xb07f0 ?current_game_engine@@YAPBVc_game_engine@@XZ
 
 
-// @address 0xa0538 ?action_executing@@YA_NJW4e_action@@@Z
-// @address 0xac7c0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
+// @address 0xb0318 ?action_executing@@YA_NJW4e_action@@@Z
+// @address 0xbc5a0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
 
 
 static __forceinline bool notifications_game_is_predicted(void)
@@ -113,7 +113,7 @@ static __forceinline bool notifications_area_set_contains(c_area_set<c_teleporte
 }
 
 
-// @address 0x2757a8 game_engine_record_vehicle_exit
+// @address 0x286bd0 game_engine_record_vehicle_exit
 extern "C" void game_engine_record_vehicle_exit(long object_index, long weapon_index)
 {
     unit_datum *unit = (unit_datum *)datum_get<s_object_header>(tls_object_header_data(), object_index)->datum;
@@ -155,7 +155,7 @@ static __forceinline unsigned short notifications_next_shot_identifier(void)
     ++((s_game_engine_globals *)game_engine_globals)->next_shot_identifier;
     return identifier;
 }
-// @address 0x276ba8 ?game_engine_notify_shot_fired@@YAFJE@Z
+// @address 0x287fd0 ?game_engine_notify_shot_fired@@YAFJE@Z
 short game_engine_notify_shot_fired(long player_index, unsigned char flags)
 {
     short result = -1;
@@ -193,7 +193,7 @@ short game_engine_notify_shot_fired(long player_index, unsigned char flags)
     return result;
 }
 
-// @address 0x276f88 game_engine_notify_player_activated
+// @address 0x2883b0 game_engine_notify_player_activated
 extern "C" void game_engine_notify_player_activated(long object_index)
 {
     c_game_engine *engine = game_engine_get();
@@ -202,8 +202,8 @@ extern "C" void game_engine_notify_player_activated(long object_index)
 }
 
 
-// @address 0xf6048 ?game_engine_get_statborg@@YAPAVc_game_statborg@@XZ
-// @address 0x3a9a60 ?simulation_action_game_statborg_update@@YAXK@Z
+// @address 0x105f10 ?game_engine_get_statborg@@YAPAVc_game_statborg@@XZ
+// @address 0x3bfe70 ?simulation_action_game_statborg_update@@YAXK@Z
 
 __forceinline void c_game_statborg::player_indices_swapped(long player_index1, long player_index2)
 {
@@ -219,7 +219,7 @@ __forceinline void c_game_statborg::player_indices_swapped(long player_index1, l
     }
 }
 
-// @address 0x244720 ?game_results_notify_player_indices_changed@@YAXXZ
+// @address 0x2552d0 ?game_results_notify_player_indices_changed@@YAXXZ
 static __forceinline void notifications_events_notify_player_deleted(long player_index)
 {
     for (long event_index = 0; event_index < 64; ++event_index)
@@ -234,7 +234,7 @@ static __forceinline void notifications_events_notify_player_deleted(long player
         }
     }
 }
-// @address 0x277308 ?game_engine_player_deleted@@YAXJ@Z
+// @address 0x288730 ?game_engine_player_deleted@@YAXJ@Z
 void game_engine_player_deleted(long player_index)
 {
     if (game_engine_get())
@@ -286,7 +286,7 @@ void game_engine_player_changed_indices(long old_player_index, long new_player_i
     }
 }
 
-// @address 0x277ee8 ?game_engine_has_teams@@YA_NXZ
+// @address 0x289310 ?game_engine_has_teams@@YA_NXZ
 
 static __forceinline player_datum *notification_prepare_player_get(long index)
 {
@@ -313,7 +313,7 @@ extern "C" void game_engine_player_prepare_to_change_team(long player_index, lon
 struct s_player_datum;
 
 
-// @address 0xadef0 ?unit_get_head_position@@YAXJPATreal_point3d@@@Z
+// @address 0xbdcd0 ?unit_get_head_position@@YAXJPATreal_point3d@@@Z
 
 static __forceinline const c_game_variant *notifications_current_game_variant(void)
 {
@@ -341,7 +341,7 @@ static __forceinline long notifications_inherit_respawn_ticks(long player_index,
     return result;
 }
 
-// @address 0x2768d0 ?game_engine_setup_player_for_respawn@@YAXJ@Z
+// @address 0x287cf8 ?game_engine_setup_player_for_respawn@@YAXJ@Z
 void game_engine_setup_player_for_respawn(long player_index)
 {
     player_datum *player = notification_prepare_player_get(player_index);
@@ -382,9 +382,9 @@ void game_engine_setup_player_for_respawn(long player_index)
     waypoint->initial_ticks = (unsigned short)ticks;
 }
 
-// @address 0x278530 ?game_engine_recompute_active_teams@@YAXXZ
-// @address 0x208d20 ?game_engine_adjust_team_score_for_composition@@YAXW4e_game_team@@@Z
-// @address 0x24fc40 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
+// @address 0x289958 ?game_engine_recompute_active_teams@@YAXXZ
+// @address 0x219470 ?game_engine_adjust_team_score_for_composition@@YAXW4e_game_team@@@Z
+// @address 0x261080 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
 
 
 void game_engine_player_changed_teams(long player_index, e_game_team team, e_game_team team2)
@@ -427,7 +427,7 @@ void game_engine_player_changed_teams(long player_index, e_game_team team, e_gam
 }
 
 
-// @address 0x277148 ?game_engine_player_rejoined@@YAXJ@Z
+// @address 0x288570 ?game_engine_player_rejoined@@YAXJ@Z
 void game_engine_player_rejoined(long player_index)
 {
     if (game_engine_get())
@@ -465,7 +465,7 @@ void game_engine_player_rejoined(long player_index)
     }
 }
 
-// @address 0x277890 game_engine_mark_user_unit_changed
+// @address 0x288cb8 game_engine_mark_user_unit_changed
 extern "C" void game_engine_mark_user_unit_changed(long player_index, long object_index)
 {
     if (!game_is_cooperative() &&
@@ -476,13 +476,13 @@ extern "C" void game_engine_mark_user_unit_changed(long player_index, long objec
     }
 }
 
-// @address 0x20a238 ?game_engine_multiplayer_weapon_get_internal@@YAPAUs_multiplayer_weapon_tracker@@J@Z
+// @address 0x21a988 ?game_engine_multiplayer_weapon_get_internal@@YAPAUs_multiplayer_weapon_tracker@@J@Z
 static __forceinline weapon_datum *inventory_object_get(long object_index)
 {
     return (weapon_datum *)((s_object_header *)object_header_data->data)[datum_index_to_absolute_index(object_index)].datum;
 }
 
-// @address 0x1116e8 ?game_engine_handle_deleted_object@@YAXJ@Z
+// @address 0x1215b0 ?game_engine_handle_deleted_object@@YAXJ@Z
 void game_engine_handle_deleted_object(long object_index)
 {
     weapon_datum *object = inventory_object_get(object_index);
@@ -548,7 +548,7 @@ void game_engine_multiplayer_weapon_register(long weapon_index, short multiplaye
 }
 
 
-// @address 0x277a28 ?game_engine_multiplayer_weapon_deregister@@YAXJ@Z
+// @address 0x288e50 ?game_engine_multiplayer_weapon_deregister@@YAXJ@Z
 void game_engine_multiplayer_weapon_deregister(long weapon_index)
 {
     if (game_engine_get())
@@ -572,7 +572,7 @@ void game_engine_multiplayer_weapon_deregister(long weapon_index)
     }
 }
 
-// @address 0x277b90 ?game_engine_multiplayer_weapon_picked_up@@YAXJJ@Z
+// @address 0x288fb8 ?game_engine_multiplayer_weapon_picked_up@@YAXJJ@Z
 void game_engine_multiplayer_weapon_picked_up(long weapon_index, long unit_index)
 {
     if (game_engine_get()) {
@@ -586,7 +586,7 @@ void game_engine_multiplayer_weapon_picked_up(long weapon_index, long unit_index
     }
 }
 
-// @address 0x35cc78 ?item_update_player_inventory@@YAXJ@Z
+// @address 0x372b58 ?item_update_player_inventory@@YAXJ@Z
 void item_update_player_inventory(long weapon_index)
 {
     weapon_datum *weapon = inventory_object_get(weapon_index);
@@ -606,7 +606,7 @@ void item_update_player_inventory(long weapon_index)
     }
 }
 
-// @address 0x2a64c8 game_results_try_and_grant_achievement
+// @address 0x2bbdf8 game_results_try_and_grant_achievement
 
 static __forceinline void notifications_event_initialize(long type, long event, s_game_engine_event_data *data)
 {
@@ -629,7 +629,7 @@ static __forceinline void notifications_event_set_cause(long player_index, s_gam
 }
 
 
-// @address 0x276fe8 ?game_engine_player_left@@YAXJ@Z
+// @address 0x288410 ?game_engine_player_left@@YAXJ@Z
 void game_engine_player_left(long player_index)
 {
     if (game_engine_get())
@@ -651,7 +651,7 @@ void game_engine_player_left(long player_index)
     }
 }
 
-// @address 0x275610 ?game_engine_unit_entered_vehicle@@YAXJJ@Z
+// @address 0x286a38 ?game_engine_unit_entered_vehicle@@YAXJJ@Z
 void game_engine_unit_entered_vehicle(long unit_index, long vehicle_index)
 {
     game_globals_storage *globals = tls_game_globals();
@@ -692,7 +692,7 @@ __forceinline void c_game_statborg::player_added(long player_index)
     }
 }
 
-// @address 0x276cc0 ?game_engine_player_added@@YAXJ@Z
+// @address 0x2880e8 ?game_engine_player_added@@YAXJ@Z
 void game_engine_player_added(long player_index)
 {
     if (game_engine_get())
@@ -780,9 +780,9 @@ static __forceinline long notifications_kill_elapsed()
     return game_time_get() - ((s_game_engine_globals *)game_engine_globals)->round_start_time;
 }
 
-// @rdata 0x82022dc0 4
+// @rdata 0x82022e1c 4
 static const float k_kill_notification_rounding = 0.5f;
-// @rdata 0x8202215c 4
+// @rdata 0x820221b8 4
 static const float k_kill_notification_airborne_time = 0.95f;
 #if !defined(_MSC_VER) || defined(__clang__)
 // Invalid dead-point sentinel owned by game_engine_notifications.obj; the PC link needs this
@@ -829,7 +829,7 @@ static __forceinline void notifications_kill_apply_penalties(long killer, long v
     }
 }
 
-// @address 0x275a98 game_engine_notify_player_killed
+// @address 0x286ec0 game_engine_notify_player_killed
 extern "C" void game_engine_notify_player_killed(long killer,
     long dead_unit,
     long victim,
@@ -1117,7 +1117,7 @@ static __forceinline void *notifications_datum_try_and_get(const s_data_array *d
     return result;
 }
 
-// @address 0x275968 ?game_engine_player_damaged_player@@YAXJJJ_N@Z
+// @address 0x286d90 ?game_engine_player_damaged_player@@YAXJJJ_N@Z
 void game_engine_player_damaged_player(long player_index, long damage_index, long damaged_player_index, bool dead)
 {
     if (notifications_datum_try_and_get(tls_player_data(), player_index) == 0)

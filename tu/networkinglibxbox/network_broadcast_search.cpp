@@ -3,9 +3,9 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
 #include "shell/shell.h"
-// @address 0x402988 ?network_broadcast_search_handle_reply@@YAXPBUtransport_address@@PBUs_network_message_broadcast_reply@@@Z
-// @address 0x400d30 ?network_banhammer_controller_idle_for_too_long@@YA_NW4e_controller_index@@@Z
-// @address 0x905f8 ?network_broadcast_search_update@@YAXXZ
+// @address 0x4196d0 ?network_broadcast_search_handle_reply@@YAXPBUtransport_address@@PBUs_network_message_broadcast_reply@@@Z
+// @address 0x3e87e0 ?network_banhammer_controller_idle_for_too_long@@YA_NW4e_controller_index@@@Z
+// @address 0xa04c8 ?network_broadcast_search_update@@YAXXZ
 #include <string.h>
 #include "networking/logic/network_broadcast_search.h"
 #include "networking/transport/transport_address.h"
@@ -16,7 +16,7 @@
 #include "networking/network_configuration.h"
 #include "networking/network_configuration_types.h"
 #include "networking/network_time_types.h"
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 #include "cseries/crt_xdk.h"
 #include "networking/messages/network_message_broadcast_reply.h"
 #include "networking/messages/network_messages_out_of_band.h"
@@ -34,7 +34,7 @@ void network_broadcast_search_dispose()
 void network_broadcast_search_end()
 {
     if (g_broadcast_search_globals.searching)
-        // match: 0x402d88: spelled `= false`, the zero is hoisted into nonvolatile r28 and the frame grows 112->128B
+        // match: 0x419ad0: spelled `= false`, the zero is hoisted into nonvolatile r28 and the frame grows 112->128B
         g_broadcast_search_globals.searching = (bool)(_rotl(g_broadcast_search_globals.searching & ~1u, 32) & 1);
 }
 

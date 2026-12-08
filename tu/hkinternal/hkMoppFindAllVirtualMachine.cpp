@@ -28,7 +28,7 @@ extern "C" {
 #include "phys/phys_statistics_collector.h"
 #include "phys/phys_writer.h"
 
-// @address 0x6a7608 ?query_on_tree@phys_bvh_find_all_vm@@QAAXPBUphys_bvh_find_all_vm_query@1@PBE@Z
+// @address 0x6bd928 ?query_on_tree@phys_bvh_find_all_vm@@QAAXPBUphys_bvh_find_all_vm_query@1@PBE@Z
 void phys_bvh_find_all_vm::query_on_tree(const phys_bvh_find_all_vm_query *query, const unsigned char *PC)
 {
     phys_bvh_find_all_vm_query scaled_query;
@@ -272,7 +272,7 @@ copy_properties:
     }
 }
 
-// @address 0x6a7b58 ?query_on_tree_right@phys_bvh_find_all_vm@@QAAXPBUphys_bvh_find_all_vm_query@1@PBE@Z
+// @address 0x6bde78 ?query_on_tree_right@phys_bvh_find_all_vm@@QAAXPBUphys_bvh_find_all_vm_query@1@PBE@Z
 void phys_bvh_find_all_vm::query_on_tree_right(const phys_bvh_find_all_vm_query *query, const unsigned char *PC)
 {
     phys_bvh_find_all_vm_query scaled_query;
@@ -514,7 +514,7 @@ copy_properties:
     }
 }
 
-// @address 0x6a8068 ?query_on_tree_left@phys_bvh_find_all_vm@@QAAXPBUphys_bvh_find_all_vm_query@1@PBE@Z
+// @address 0x6be388 ?query_on_tree_left@phys_bvh_find_all_vm@@QAAXPBUphys_bvh_find_all_vm_query@1@PBE@Z
 void phys_bvh_find_all_vm::query_on_tree_left(const phys_bvh_find_all_vm_query *query, const unsigned char *PC)
 {
     phys_bvh_find_all_vm_query scaled_query;

@@ -7,25 +7,25 @@
 #include "memory/tls_globals.h"
 #include "game/game_globals_storage.h"
 #include "objects/object_header.h"
-// @address 0xadcf0 ?character_definition_general_properties_get@@YAPAUcharacter_general_properties@@J@Z
-// @address 0xae150 ?character_definition_movement_properties_get@@YAPAUcharacter_movement_properties@@J@Z
-// @address 0xb4630 ?character_definition_charge_multi_properties_get@@YAPAUcharacter_charge_properties@@J@Z
-// @address 0xb6668 ?character_vehicle_properties_get@@YAPAUcharacter_vehicle_properties@@JJ@Z
-// @address 0xbefb0 ?actor_grenade_properties_get@@YAPAUcharacter_grenade_properties@@J@Z
-// @address 0xbf010 ?character_grenade_properties_get@@YAPAUcharacter_grenade_properties@@JF@Z
-// @address 0xbf098 ?character_definition_engage_multi_properties_get@@YAPAUcharacter_engage_properties@@J@Z
-// @address 0xc1cd0 ?actor_firing_pattern_properties_get@@YAPAUcharacter_firing_pattern_properties@@J@Z
-// @address 0xc3870 ?character_definition_cover_multi_properties_get@@YAPAUcharacter_cover_properties@@J@Z
-// @address 0xc8f30 ?character_definition_retreat_multi_properties_get@@YAPAUcharacter_retreat_properties@@J@Z
-// @address 0xcb3c0 ?character_definition_presearch_multi_properties_get@@YAPAUcharacter_presearch_properties@@J@Z
-// @address 0xd2588 ?character_definition_search_multi_properties_get@@YAPAUcharacter_search_properties@@J@Z
-// @address 0xe9a90 ?character_definition_vitality_properties_get@@YAPAUcharacter_vitality_properties@@J@Z
-// @address 0x518ed8 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
-// @address 0x518f20 ?character_definition_swarm_multi_properties_get@@YAPAUcharacter_swarm_properties@@J@Z
-// @address 0x519000 ?character_definition_ready_multi_properties_get@@YAPAUcharacter_ready_properties@@J@Z
-// @address 0x5190e0 ?character_definition_combatform_multi_properties_get@@YAPAUcharacter_combatform_properties@@J@Z
-// @address 0x5191c0 character_definition_charge_entry_get
-// @address 0xb5108 exp
+// @address 0xbdad0 ?character_definition_general_properties_get@@YAPAUcharacter_general_properties@@J@Z
+// @address 0xbdf30 ?character_definition_movement_properties_get@@YAPAUcharacter_movement_properties@@J@Z
+// @address 0xc4418 ?character_definition_charge_multi_properties_get@@YAPAUcharacter_charge_properties@@J@Z
+// @address 0xc6450 ?character_vehicle_properties_get@@YAPAUcharacter_vehicle_properties@@JJ@Z
+// @address 0xceda0 ?actor_grenade_properties_get@@YAPAUcharacter_grenade_properties@@J@Z
+// @address 0xcee00 ?character_grenade_properties_get@@YAPAUcharacter_grenade_properties@@JF@Z
+// @address 0xcee88 ?character_definition_engage_multi_properties_get@@YAPAUcharacter_engage_properties@@J@Z
+// @address 0xd1af8 ?actor_firing_pattern_properties_get@@YAPAUcharacter_firing_pattern_properties@@J@Z
+// @address 0xd3698 ?character_definition_cover_multi_properties_get@@YAPAUcharacter_cover_properties@@J@Z
+// @address 0xd8d50 ?character_definition_retreat_multi_properties_get@@YAPAUcharacter_retreat_properties@@J@Z
+// @address 0xdb1e0 ?character_definition_presearch_multi_properties_get@@YAPAUcharacter_presearch_properties@@J@Z
+// @address 0xe2358 ?character_definition_search_multi_properties_get@@YAPAUcharacter_search_properties@@J@Z
+// @address 0xf98e8 ?character_definition_vitality_properties_get@@YAPAUcharacter_vitality_properties@@J@Z
+// @address 0x532d18 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
+// @address 0x532d60 ?character_definition_swarm_multi_properties_get@@YAPAUcharacter_swarm_properties@@J@Z
+// @address 0x532e40 ?character_definition_ready_multi_properties_get@@YAPAUcharacter_ready_properties@@J@Z
+// @address 0x532f20 ?character_definition_combatform_multi_properties_get@@YAPAUcharacter_combatform_properties@@J@Z
+// @address 0x533000 character_definition_charge_entry_get
+// @address 0xc4ef0 exp
 #include "ai/actors.h"
 #include "ai/actor_datum.h"
 #include "ai/character_definitions.h"
@@ -398,7 +398,7 @@ character_search_properties *character_definition_search_multi_properties_get(lo
 }
 
 
-// @address 0xafbc8 actor_update_emotion
+// @address 0xbf9a8 actor_update_emotion
 extern "C" void actor_update_emotion(unsigned short actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -564,7 +564,7 @@ s_character_charge_entry *character_definition_charge_entry_get(long player_inde
   return result;
 }
 
-// @address 0xafe20 actor_perception_properties_get
+// @address 0xbfc00 actor_perception_properties_get
 s_mode_entry *actor_perception_properties_get(int actor_index)
 {
   int definition_index = datum_get<actor_datum>(tls_actor_data(), actor_index)->character_index;
@@ -585,7 +585,7 @@ s_mode_entry *actor_perception_properties_get(int actor_index)
   return result;
 }
 
-// @address 0xafb40 ?actor_weapon_properties_get@@YAPAUcharacter_weapon_properties@@J@Z
+// @address 0xbf920 ?actor_weapon_properties_get@@YAPAUcharacter_weapon_properties@@J@Z
 character_weapon_properties *actor_weapon_properties_get(long actor_index)
 {
     character_weapon_properties *result = 0;

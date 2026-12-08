@@ -132,7 +132,7 @@ private:
 
 // The transparent sort mode: 2 orders a planar transparent against a non-planar one by which side of the plane
 // the other lies on.
-// @address 0x8c484c g_transparent_sort_mode
+// @address 0x8e68a8 g_transparent_sort_mode
 extern "C" unsigned short g_transparent_sort_mode;
 
 #endif

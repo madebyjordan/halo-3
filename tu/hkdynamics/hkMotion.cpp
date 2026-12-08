@@ -1,20 +1,20 @@
 // hkdynamics/hkMotion.obj: from the records 0x64c060 0x64c098 0x64c0a8 0x64c0b8 0x64c0c8 0x64c0e0 0x64c0f0 0x64c0f8 0x64c130 0x64c138 0x64c140 0x64c150 0x64c160 0x64c188 0x64c260
 // @flags /TP /O2
-// @address 0x64c060 ?set_body_mass@phys_motion@@UAAXM@Z
-// @address 0x64c0f8 ?get_mass@phys_motion@@QBAMXZ
-// @address 0x64c188 ??0phys_motion@@QAA@ABVphys_vec4@@ABVphys_quat@@_N@Z
-// @address 0x64c098 ?set_center_of_mass_in_local@phys_motion@@UAAXABVphys_vec4@@@Z
-// @address 0x64c0a8 ?contact_set_position@phys_motion@@UAAXABVphys_vec4@@@Z
-// @address 0x64c0b8 ?set_rotation@phys_motion@@UAAXABVphys_quat@@@Z
-// @address 0x64c0c8 ?set_position_and_rotation@phys_motion@@UAAXABVphys_vec4@@ABVphys_quat@@@Z
-// @address 0x64c0e0 ?set_transform@phys_motion@@UAAXABVphys_transform@@@Z
-// @address 0x64c0f0 ?set_deactivation_class@phys_motion@@QAAXH@Z
-// @address 0x64c130 ?set_inv_mass@phys_motion@@UAAXM@Z
-// @address 0x64c138 ?approx_body_transform_at@phys_motion@@QAAXMAAVphys_transform@@@Z
-// @address 0x64c140 ?set_linear_velocity@phys_motion@@UAAXABVphys_vec4@@@Z
-// @address 0x64c150 ?set_angular_velocity@phys_motion@@UAAXABVphys_vec4@@@Z
-// @address 0x64c160 ?apply_lin_impulse@phys_motion@@UAAXABVphys_vec4@@@Z
-// @address 0x64c260 ?get_motion_snapshot@phys_motion@@UAAXPAV1@@Z
+// @address 0x662260 ?set_body_mass@phys_motion@@UAAXM@Z
+// @address 0x6622f8 ?get_mass@phys_motion@@QBAMXZ
+// @address 0x662388 ??0phys_motion@@QAA@ABVphys_vec4@@ABVphys_quat@@_N@Z
+// @address 0x662298 ?set_center_of_mass_in_local@phys_motion@@UAAXABVphys_vec4@@@Z
+// @address 0x6622a8 ?contact_set_position@phys_motion@@UAAXABVphys_vec4@@@Z
+// @address 0x6622b8 ?set_rotation@phys_motion@@UAAXABVphys_quat@@@Z
+// @address 0x6622c8 ?set_position_and_rotation@phys_motion@@UAAXABVphys_vec4@@ABVphys_quat@@@Z
+// @address 0x6622e0 ?set_transform@phys_motion@@UAAXABVphys_transform@@@Z
+// @address 0x6622f0 ?set_deactivation_class@phys_motion@@QAAXH@Z
+// @address 0x662330 ?set_inv_mass@phys_motion@@UAAXM@Z
+// @address 0x662338 ?approx_body_transform_at@phys_motion@@QAAXMAAVphys_transform@@@Z
+// @address 0x662340 ?set_linear_velocity@phys_motion@@UAAXABVphys_vec4@@@Z
+// @address 0x662350 ?set_angular_velocity@phys_motion@@UAAXABVphys_vec4@@@Z
+// @address 0x662360 ?apply_lin_impulse@phys_motion@@UAAXABVphys_vec4@@@Z
+// @address 0x662460 ?get_motion_snapshot@phys_motion@@UAAXPAV1@@Z
 #include <vectorintrinsics.h>
 #include "phys/phys_math.h"
 #include "phys/phys_dynamics.h"

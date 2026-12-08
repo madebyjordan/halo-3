@@ -1,15 +1,15 @@
 // networkinglibxbox/voice_xenon.obj: from the records 0x94a58 0x951b0 0x95390 0x957f0 0x118b80 0x1310e0 0x288518 0x3c0148 0x3c02f0 0x3c0408 0x3c04b0 0x3c0510 0x3c05a8 0x3c0648 0x3c0748 0x3c0878 0x3c0968 0x3c09b8 0x3c0a08 0x3c0a58 0x3c0b70 0x3c0b90 0x3c0bd8 0x3c0cc8 0x3c0d58 0x3c0db8 0x3c0df8 0x3c0e60 0x3c0f10 0x3c0f48 0x3c0fb0 0x3c1088 0x3c1150 0x3c13b8 0x3c14f8 0x3c18d8 0x3c19b8 0x3c1a80 0x3c1b20 0x3c1d08 0x3c1e88 0x3c2080 0x3c2168 0x3c22b0 0x3c2400 0x3c24e0 0x3c2598 0x3c2628 0x3c2700 0x3c28b0 0x3c2a98 0x3c2c00 0x3c2f70 0x41de58
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x3c0148 ?voice_initialize@@YAXXZ
-// @address 0x3c1150 ?voice_interface_set_voice_repeater@@YAXXZ
-// @address 0x3c2168 ?voice_interface_update_from_session_membership@@YAXXZ
-// @address 0x288518 ?create_remote_voice_output@c_xenon_audio_dsp_manager@@QAAPAUIXAudioSubmixVoice@@J@Z
-// @address 0x3c0bd8 ?voice_player_is_valid_in_game@@YA_NJ@Z
-// @address 0x3c2a98 ?voice_interface_initialize_player_speaker_states@@YAXXZ
-// @address 0x3c28b0 ?voice_interface_queue_voice_data_for_sending@@YAXW4e_controller_index@@PBEJJW4e_voice_data_type@@@Z
-// @address 0x951b0 ?voice_update@@YAXXZ
-// @address 0x3c13b8 ?voice_update_poll_for_local_chat_data@@YAXXZ
+// @address 0x3d6680 ?voice_initialize@@YAXXZ
+// @address 0x3d7688 ?voice_interface_set_voice_repeater@@YAXXZ
+// @address 0x3d86a0 ?voice_interface_update_from_session_membership@@YAXXZ
+// @address 0x2999e0 ?create_remote_voice_output@c_xenon_audio_dsp_manager@@QAAPAUIXAudioSubmixVoice@@J@Z
+// @address 0x3d7110 ?voice_player_is_valid_in_game@@YA_NJ@Z
+// @address 0x3d8fd0 ?voice_interface_initialize_player_speaker_states@@YAXXZ
+// @address 0x3d8de8 ?voice_interface_queue_voice_data_for_sending@@YAXW4e_controller_index@@PBEJJW4e_voice_data_type@@@Z
+// @address 0xa4f50 ?voice_update@@YAXXZ
+// @address 0x3d78f0 ?voice_update_poll_for_local_chat_data@@YAXXZ
 
 #include "cseries/bit_operations.h"
 #include "interface/controller_inline.h"
@@ -125,11 +125,11 @@ char *c_static_string<k_capacity>::append_print(const char *format, ...) {
     end[size - 1] = 0;
     return m_string;
 }
-// @address 0x94a58 ?append_print@?$c_static_string@$0BAA@@@QAAPADPBDZZ
+// @address 0xa47f8 ?append_print@?$c_static_string@$0BAA@@@QAAPADPBDZZ
 template char *c_static_string<256>::append_print(const char *format, ...);
 
 IXAudioSubmixVoice *c_xenon_audio_dsp_manager::create_remote_voice_output(long ring_index) {
-    // match: 0x94a58: value range assumption guides branch lowering
+    // match: 0xa47f8: value range assumption guides branch lowering
     __assume(this == &g_xaudio_dsp_manager);
     XAUDIOFXINIT ring_buffer_effect = { m_ring_buffer_effect_id, &m_ring_buffer };
     LPCXAUDIOFXINIT effects[] = { &ring_buffer_effect };
@@ -165,11 +165,11 @@ IXAudioSubmixVoice *c_xenon_audio_dsp_manager::create_remote_voice_output(long r
     return voice;
 }
 
-// @address 0x830e9fcc ?g_voice_local_processing_modes@@3QBQAXB
-// @address 0x830e9fd0 ?g_voice_remote_processing_modes@@3QBQAXB
-// @address 0x6e3558 XHVCreateEngine
+// @address 0x83146964 ?g_voice_local_processing_modes@@3QBQAXB
+// @address 0x83146968 ?g_voice_remote_processing_modes@@3QBQAXB
+// @address 0x6f9710 XHVCreateEngine
 
-// @address 0x41de58 voice_initialize_engine
+// @address 0x434960 voice_initialize_engine
 extern "C" void voice_initialize_engine(char *) {
     XHV_INIT_PARAMS parameters = {0};
     memset(&parameters, 0, sizeof(parameters));
@@ -332,7 +332,7 @@ bool voice_players_are_allies(long first_player_index, long second_player_index)
 }
 
 void voice_queue_received_packet(long sender, const void *data, long size, e_voice_data_type type) {
-    // match: 0x3c0878: without it c2 re-tests type (cmpwi r6,0 + bne) and swaps r9/r10 colors
+    // match: 0x3d6db0: without it c2 re-tests type (cmpwi r6,0 + bne) and swaps r9/r10 colors
     __assume(type == _voice_data_chat);
     if (g_voice_interface_globals.initialized && voice_lifecycle_valid() && voice_player_has_voice(sender)) {
         e_voice_data_type expected_type = _voice_data_chat;
@@ -356,7 +356,7 @@ bool voice_player_has_voice_disabled(long player_index) {
     return disabled;
 }
 
-// @address 0x3c09b8 voice_player_has_voice_disallowed
+// @address 0x3d6ef0 voice_player_has_voice_disallowed
 extern "C" bool voice_player_has_voice_disallowed(long player_index) {
     bool flagged = false;
     if (g_voice_interface_globals.initialized) {
@@ -366,7 +366,7 @@ extern "C" bool voice_player_has_voice_disallowed(long player_index) {
     return flagged;
 }
 
-// @address 0x3c0a08 voice_player_has_alternate_voice_output
+// @address 0x3d6f40 voice_player_has_alternate_voice_output
 extern "C" bool voice_player_has_alternate_voice_output(long player_index) {
     bool flagged = false;
     if (g_voice_interface_globals.initialized) {
@@ -410,7 +410,7 @@ unsigned long voice_get_squad_session_peer_mask_by_group_session(void) {
     return peer_mask;
 }
 
-// @address 0x95390 ?voice_get_player_peer_mask@@YAJJ@Z
+// @address 0xa5130 ?voice_get_player_peer_mask@@YAJJ@Z
 long voice_get_player_peer_mask(long player_index) {
     long peer_mask = 0;
     unsigned char initialized = g_voice_interface_globals.initialized;
@@ -466,7 +466,7 @@ static __forceinline long voice_xenon_local_peer_index(void) {
     return peer_index;
 }
 
-// @address 0x3c0b70 ?voice_get_local_peer_index@@YAJXZ
+// @address 0x3d70a8 ?voice_get_local_peer_index@@YAJXZ
 long voice_get_local_peer_index(void) {
     return voice_xenon_local_peer_index();
 }
@@ -693,7 +693,7 @@ bool voice_player_is_valid_in_game(long player_index)
 }
 
 
-// @address 0x3c0cc8 voice_get_player_datum
+// @address 0x3d7200 voice_get_player_datum
 extern "C" long voice_get_player_datum(long player_index) {
     long player_datum_index = -1;
     if (g_voice_interface_globals.initialized && voice_player_is_valid_in_game(player_index))
@@ -701,7 +701,7 @@ extern "C" long voice_get_player_datum(long player_index) {
     return player_datum_index;
 }
 
-// @address 0x3c0d58 voice_player_try_and_get_datum
+// @address 0x3d7290 voice_player_try_and_get_datum
 extern "C" player_datum *voice_player_try_and_get_datum(long index) {
     player_datum *result = 0;
     long player_index = voice_get_player_datum(index);
@@ -714,7 +714,7 @@ static __forceinline unsigned char *voice_sync_player_flags(long player_index)
 {
     return &g_voice_interface_globals.player_states[player_index].status_flags.m_storage;
 }
-// @address 0x3c2080 voice_interface_update_players
+// @address 0x3d85b8 voice_interface_update_players
 extern "C" void voice_interface_update_players(const c_network_session_membership *session_membership)
 {
     for (long player_index = 0; player_index < 16; player_index++)
@@ -731,8 +731,8 @@ extern "C" void voice_interface_update_players(const c_network_session_membershi
     }
 }
 
-// @address 0x3c2400 voice_get_session_peer_indices
-// match: 0x3c2400: pointer __restrict qualifier prevents alias reload
+// @address 0x3d8938 voice_get_session_peer_indices
+// match: 0x3d8938: pointer __restrict qualifier prevents alias reload
 extern "C" bool voice_get_session_peer_indices(long *__restrict local_peer_index, long *__restrict host_peer_index) {
     bool result = false;
     *host_peer_index = -1;
@@ -753,7 +753,7 @@ extern "C" bool voice_get_session_peer_indices(long *__restrict local_peer_index
     return result;
 }
 
-// @address 0x3c24e0 voice_get_session_membership
+// @address 0x3d8a18 voice_get_session_membership
 extern "C" c_network_session_membership *voice_get_session_membership(void) {
     c_network_session_membership *membership = 0;
     if (g_voice_interface_globals.initialized) {
@@ -795,7 +795,7 @@ static __forceinline void voice_register_controller(long controller, long player
     voice_register_player_state(player)->controller_index = (e_controller_index)controller;
 }
 
-// @address 0x3c1d08 voice_interface_add_players_with_membership
+// @address 0x3d8240 voice_interface_add_players_with_membership
 extern "C" void voice_interface_add_players_with_membership(const c_network_session_membership *members)
 {
     long i = 0;
@@ -883,7 +883,7 @@ void voice_interface_update_player_voice_registration(void) {
         }
     }
 }
-// @address 0x3c2598 voice_interface_register_local_player
+// @address 0x3d8ad0 voice_interface_register_local_player
 extern "C" bool voice_interface_register_local_player(unsigned int controller_to_register, unsigned char skip_talker_registration)
 {
     bool observer_registered;
@@ -976,7 +976,7 @@ static __forceinline bool voice_should_process(long i) {
 static __forceinline void voice_set_process_status(unsigned char *p, bool value) {
     if (value) *p |= 8; else *p &= ~8;
 }
-// @address 0x3c18d8 ?voice_interface_update_remote_player_voice@@YAXJ@Z
+// @address 0x3d7e10 ?voice_interface_update_remote_player_voice@@YAXJ@Z
 void voice_interface_update_remote_player_voice(long player_index) {
     unsigned char *p = &voice_player_get_state(player_index)->status_flags.m_storage;
     bool process = voice_should_process(player_index);
@@ -990,7 +990,7 @@ void voice_interface_update_remote_player_voice(long player_index) {
 }
 
 
-// @address 0x3c19b8 voice_get_out_of_game_lifecycle
+// @address 0x3d7ef0 voice_get_out_of_game_lifecycle
 extern "C" long voice_get_out_of_game_lifecycle(void) {
     long result = 0;
     s_voice_hopper_settings settings;
@@ -1013,7 +1013,7 @@ extern "C" long voice_get_out_of_game_lifecycle(void) {
     return result;
 }
 
-// @address 0x3c1a80 voice_get_in_game_lifecycle
+// @address 0x3d7fb8 voice_get_in_game_lifecycle
 extern "C" long voice_get_in_game_lifecycle(void) {
     long result = 0;
     s_voice_hopper_settings settings;
@@ -1041,7 +1041,7 @@ static __forceinline long voice_xenon_life_cycle_get_state(void) {
     return result;
 }
 
-// @address 0x3c1b20 ?voice_interface_update_voice_lifecycle@@YAXXZ
+// @address 0x3d8058 ?voice_interface_update_voice_lifecycle@@YAXXZ
 void voice_interface_update_voice_lifecycle(void) {
     long state = voice_xenon_life_cycle_get_state();
     switch (state) {
@@ -1120,7 +1120,7 @@ static __forceinline void voice_queue_clear() {
         memset(p->packets, 0, sizeof(p->packets)); memset(p->peers, 0, sizeof(p->peers));
     }
 }
-// @address 0x3c1e88 voice_interface_remove_players_with_membership
+// @address 0x3d83c0 voice_interface_remove_players_with_membership
 extern "C" void voice_interface_remove_players_with_membership(const c_network_session_membership *m) {
     bool changed = false;
     for (long i = 0; i < 16; ++i) {
@@ -1232,8 +1232,8 @@ void voice_interface_initialize_player_speaker_states(void) {
     g_voice_interface_globals.speaker_source_voice->SubmitPacket(&packet, 0);
 }
 
-// @address 0x3c2f70 voice_try_and_get_hopper_settings
-// match: 0x3c2f70: pointer __restrict qualifier prevents alias reload
+// @address 0x3d94a8 voice_try_and_get_hopper_settings
+// match: 0x3d94a8: pointer __restrict qualifier prevents alias reload
 extern "C" bool voice_try_and_get_hopper_settings(s_voice_hopper_settings *__restrict settings) {
     c_network_session *session = 0;
     bool success = false;
@@ -1253,8 +1253,8 @@ extern "C" bool voice_try_and_get_hopper_settings(s_voice_hopper_settings *__res
     return success;
 }
 
-// @address 0x3c0df8 voice_controller_can_communicate
-// @address 0x3c0e60 voice_any_local_player_can_communicate
+// @address 0x3d7330 voice_controller_can_communicate
+// @address 0x3d7398 voice_any_local_player_can_communicate
 
 extern "C" unsigned char voice_controller_can_communicate(e_controller_index controller_index, long param) {
     bool result = false;
@@ -1323,7 +1323,7 @@ static __forceinline bool voice_xenon_out_of_game_lifecycle(bool initialized) {
     }
     return result;
 }
-// @address 0x3c2c00 voice_players_can_communicate
+// @address 0x3d9138 voice_players_can_communicate
 extern "C" bool voice_players_can_communicate(long player_index, long other_player_index) {
     bool communication = false;
     bool initialized = g_voice_interface_globals.initialized;
@@ -1375,7 +1375,7 @@ static __forceinline bool voice_xenon_online_muted(e_controller_index controller
     return muted;
 }
 
-// @address 0x3c14f8 ?voice_interface_update_local_player_voice@@YAXJ@Z
+// @address 0x3d7a30 ?voice_interface_update_local_player_voice@@YAXJ@Z
 void voice_interface_update_local_player_voice(long player_index) {
     e_controller_index controller_index = voice_player_get_controller_index(player_index);
     s_voice_controller_state *controller_state = &g_voice_interface_globals.controller_states[controller_index];
@@ -1446,8 +1446,8 @@ static __forceinline long voice_xenon_get_observer_voice_state(long player_index
     return voice_state;
 }
 
-// @address 0x118b80 voice_get_player_voice_state
-// match: 0x118b80: pointer __restrict qualifier prevents alias reload
+// @address 0x128a48 voice_get_player_voice_state
+// match: 0x128a48: pointer __restrict qualifier prevents alias reload
 extern "C" void voice_get_player_voice_state(long player_index, long * state, long *__restrict talking)
 {
     long voice_state = 0;
@@ -1495,4 +1495,4 @@ extern "C" void voice_get_player_voice_state(long player_index, long * state, lo
     *talking = talking_state;
 }
 
-// @address 0x808560 g_simulation_globals
+// @address 0x8295e0 g_simulation_globals

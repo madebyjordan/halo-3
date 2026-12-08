@@ -1,7 +1,7 @@
 // blamlibxbox/bsp2d.obj: from the records 0xba938
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0xba938 ?bsp2d_test_point@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z
+// @address 0xca728 ?bsp2d_test_point@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z
 
 #include "math/real_math.h"
 #include "physics/bsp2d.h"

@@ -5,9 +5,9 @@
 #include "tag_files/tag_types.h"
 #include "multithreading/thread_tls.h"
 #include "memory/tls_globals.h"
-// @address 0x242c50 ?scenario_interpolators_initialize@@YAXXZ
-// @address 0x242c98 ?scenario_interpolators_dispose@@YAXXZ
-// @address 0x242cb0 ?scenario_interpolators_initialize_for_new_map@@YAXXZ
+// @address 0x253800 ?scenario_interpolators_initialize@@YAXXZ
+// @address 0x253848 ?scenario_interpolators_dispose@@YAXXZ
+// @address 0x253860 ?scenario_interpolators_initialize_for_new_map@@YAXXZ
 #include "scenario/scenario_tag.h"
 #include "scenario/scenario.h"
 #include "scenario/scenario_access.h"
@@ -20,8 +20,8 @@
 #include "math/function_definitions.h"
 #include "math/real_math_trigonometry.h"
 #include "tag_files/tag_groups.h"
-// @address 0x242a50 ?scenario_interpolator_time_fraction_smooth@@YAMM@Z
-// @address 0x242ba8 ?scenario_get_interpolator_state@@YAPAUs_scenario_interpolator_state@@JPAJ@Z
+// @address 0x253600 ?scenario_interpolator_time_fraction_smooth@@YAMM@Z
+// @address 0x253758 ?scenario_get_interpolator_state@@YAPAUs_scenario_interpolator_state@@JPAJ@Z
 
 #include "cache/restricted_memory_layout.h"
 
@@ -179,7 +179,7 @@ void scenario_interpolators_initialize_for_new_map(void)
     memset(interpolator_globals, 0, sizeof(s_scenario_interpolator_globals));
 }
 
-// @address 0x5bec98 ?scenario_interpolators_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?scenario_interpolators_dispose_from_old_map@@YAXXZ
 void scenario_interpolators_dispose_from_old_map(void)
 {
 }
@@ -329,7 +329,7 @@ float hs_interpolator_evaluate_at_time_delta(long name, float time_delta, bool e
     return result;
 }
 
-// @address 0x243218 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x253dc8 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_scenario_interpolator_globals_allocator>::reserve_memory(
@@ -363,7 +363,7 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
 }
 
 
-// @address 0x11df76c scenario_interpolator_globals
+// @address 0x1201f6c scenario_interpolator_globals
 __declspec(thread) s_scenario_interpolator_globals *scenario_interpolator_globals;
 
 c_scenario_interpolator_allocation_manager g_scenario_interpolator_globals_allocator;

@@ -1,17 +1,17 @@
 // interfacelibxbox/chud_draw.obj: from the records 0x167510 0x16a978 0x185ac8 0x186c08 0x186e58 0x187098 0x1872a8 0x1874c8 0x189420 0x18b750 0x18b848 0x18b9c8 0x18bc20 0x18be78 0x18c068 0x18c630 0x18cb60 0x18cf40 0x18d280 0x18d498 0x18de28 0x191e70 0x451c20 0x4544f0 0x472128 0x488460 0x491af8 0x49b6d0 0x49b830 0x49b908 0x49ba60 0x49c320 0x49c6e8 0x49c9d8 0x49cc80 0x49cec8 0x49d168 0x49d440 0x49d4b0 0x49d718 0x49d7a8 0x49dad8 0x49dd28 0x49e000 0x49e138 0x49ec38 0x49ed78 0x49f130 0x49f1b8 0x49f2b0 0x49f880 0x49fbe0 0x49fd48 0x49fec8 0x4a0190 0x4a02d8 0x4a0668 0x4a07d0 0x4a0958
-// @address 0x8c4694 g_rasterizer_device
-// @address 0x11df680 game_globals
-// @address 0x11df70c g_director_globals
-// @address 0x10b0 k_font_cache_vtable
-// @address 0x14d5b0 D3DDevice_SetPixelShader
-// @address 0x11df6dc x_persistent_user_data
-// @address 0x81dab8 g_rasterizer_alpha_blend_mode
-// @address 0x11df8cc g_observer_globals
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
-// @address 0x25888 k_observer_default_aspect_ratio
-// @address 0x5a5518 D3DDevice_SetRenderState_PointSpriteEnable
+// @address 0x8e66f0 g_rasterizer_device
+// @address 0x1201e80 game_globals
+// @address 0x1201f0c g_director_globals
+// @address 0x10a0 k_font_cache_vtable
+// @address 0x15d620 D3DDevice_SetPixelShader
+// @address 0x1201edc x_persistent_user_data
+// @address 0x83f624 g_rasterizer_alpha_blend_mode
+// @address 0x12020cc g_observer_globals
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
+// @address 0x258e8 k_observer_default_aspect_ratio
+// @address 0x5bb6b8 D3DDevice_SetRenderState_PointSpriteEnable
 // @flags /TP /O2 /Oc
 #include "game/player_control_globals.h"
 #include "game/game_allegiance_data.h"
@@ -227,61 +227,61 @@ struct s_chud_loading_vertex
     real_point2d texcoord;
 };
 
-// @address 0x49e000 ?chud_text_widget_compute_geometry@@YA_NPAUs_chud_draw_widget_data@@PAUs_widget_geometry@@PAUs_chud_render_data@@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xea4f8 ?evaluate_scalar@c_function_definition@@QBAMMM@Z
-// @address 0x167510 ?set_constants@c_curved_hud_test@@QAAXJ@Z
-// @address 0x185ac8 chud_draw_has_active_timed_slots
-// @address 0x186c08 ??$chud_apply_widget_animation_definition_template@Treal_euler_angles3d@@Us_chud_keyframe_rotation@@@@YAXPAUs_chud_animation@@MMMPATreal_euler_angles3d@@@Z
-// @address 0x186e58 ??$chud_apply_widget_animation_definition_template@Treal_vector2d@@Us_chud_keyframe_scale@@@@YAXPAUs_chud_animation@@MMMPATreal_vector2d@@@Z
-// @address 0x187098 ??$chud_apply_widget_animation_definition_template@MUs_chud_keyframe_scalar@@@@YAXPAUs_chud_animation@@MMMPAM@Z
-// @address 0x1872a8 ??$chud_apply_widget_animation_definition_template@MUs_chud_keyframe_scalar_zero@@@@YAXPAUs_chud_animation@@MMMPAM@Z
-// @address 0x1874c8 ??$chud_apply_widget_animation_definition_template@Treal_vector4d@@Us_chud_keyframe_texture@@@@YAXPAUs_chud_animation@@MMMPATreal_vector4d@@@Z
-// @address 0x189420 ??0c_chud_draw_string@@QAA@XZ
-// @address 0x189498 ??0c_draw_string@@QAA@XZ
-// @address 0x18a118 ?predict_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@@Z
-// @address 0x18aea0 ?precache_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@PAPBUs_font_character@@@Z
-// @address 0x18b558 ?draw_character@c_chud_draw_string@@EAAXPAVc_font_cache@@Uutf32@@KKMMMMMM@Z
-// @address 0x2902a0 ??1c_chud_draw_string@@UAA@XZ
-// @address 0x290508 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBD@Z
-// @address 0x18a520 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBUutf32@@@Z
-// @address 0x18b400 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PB_W@Z
-// @address 0x18b750 ?chud_widget_geometry_add_character@@YAXPAUs_widget_geometry@@PBTreal_rectangle2d@@1M@Z
-// @address 0x18b848 chud_draw_try_and_get_screen_point
-// @address 0x18b9c8 ?inverse_transform@c_curved_hud_test@@QAAXPATreal_point2d@@PAM1@Z
-// @address 0x18c068 ?blip_build_geometry@c_chud_motion_sensor@@AAAXPAUs_widget_geometry_quad_fancy@@PAUs_motion_sensor_blip@1@KMMPATreal_point2d@@M@Z
-// @address 0x18cb60 chud_point_tracker_update_screen_position
-// @address 0x18cf40 ?get_managed_navpoint_arrow_color@c_chud_navpoint_manager@@CAKPAUs_managed_navpoint@1@@Z
-// @address 0x18d280 ?get_managed_navpoint_text_color@c_chud_navpoint_manager@@CAKPAUs_managed_navpoint@1@@Z
-// @address 0x191e70 ?chud_draw_set_shaders@@YAXJ@Z
-// @address 0x472128 ?chud_user_should_draw@@YA_NJ@Z
-// @address 0x49b6d0 chud_draw_is_coop_vehicle_visible
-// @address 0x49c9d8 ?chud_apply_widget_animation_definition@@YAXMPAUs_chud_animation_definition@@PAUreal_matrix4x3@@PAUs_widget_geometry@@PAUs_chud_aux_animation_data@@@Z
-// @address 0x49cec8 ?chud_apply_render_data@@YA_NPAUs_chud_render_data@@_N@Z
-// @address 0x14d118 ?set_vertex_shader@c_rasterizer@@SA_NPBVc_rasterizer_vertex_shader@@W4e_vertex_type@@W4e_transfer_vector_vertex_types@@W4e_entry_point@@@Z
-// @address 0x14d4b8 ?set_pixel_shader@c_rasterizer@@SA_NPBVc_rasterizer_pixel_shader@@W4e_entry_point@@@Z
-// @address 0x49d440 ?chud_render_data_fetch_scalar_output@@YAMFPBUs_chud_widget_render_data@@PBUs_chud_runtime_widget_datum@@@Z
-// @address 0x49d4b0 ?chud_bitmap_widget_compute_bitmap_info@@YA_NJJJPAUs_chud_bitmap_info@@@Z
-// @address 0x49d718 ?chud_compute_geometry_common@@YAXPAUs_chud_widget_placement_data@@PAUs_widget_geometry@@@Z
-// @address 0x49d7a8 ?chud_widget_build_quads_from_bounds@@YAXPATreal_rectangle2d@@00PAUs_widget_geometry@@MM_N@Z
-// @address 0x49f130 ?chud_expand_pixel32@@YAXKPATreal_vector4d@@@Z
-// @address 0x49f1b8 ?chud_build_custom_render_data@@YAXPAUs_chud_render_data@@J@Z
-// @address 0x49f880 ?set_constants@c_chud_cortana_effect@@QAAXMMM@Z
-// @address 0x49fbe0 ?update_noise@c_chud_cortana_effect@@QAAXM@Z
-// @address 0x4a0190 chud_cortana_effect_new_random_basis
-// @address 0x4a0668 ?chud_build_geometry_from_navpoint@@YAMJJJMMPAUs_widget_geometry@@@Z
-// @address 0x4a0958 chud_draw_get_normalized_screen_point
+// @address 0x4b52f8 ?chud_text_widget_compute_geometry@@YA_NPAUs_chud_draw_widget_data@@PAUs_widget_geometry@@PAUs_chud_render_data@@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xfa350 ?evaluate_scalar@c_function_definition@@QBAMMM@Z
+// @address 0x177580 ?set_constants@c_curved_hud_test@@QAAXJ@Z
+// @address 0x195b40 chud_draw_has_active_timed_slots
+// @address 0x4b7e10 ??$chud_apply_widget_animation_definition_template@Treal_euler_angles3d@@Us_chud_keyframe_rotation@@@@YAXPAUs_chud_animation@@MMMPATreal_euler_angles3d@@@Z
+// @address 0x196c80 ??$chud_apply_widget_animation_definition_template@Treal_vector2d@@Us_chud_keyframe_scale@@@@YAXPAUs_chud_animation@@MMMPATreal_vector2d@@@Z
+// @address 0x196ec0 ??$chud_apply_widget_animation_definition_template@MUs_chud_keyframe_scalar@@@@YAXPAUs_chud_animation@@MMMPAM@Z
+// @address 0x1970d0 ??$chud_apply_widget_animation_definition_template@MUs_chud_keyframe_scalar_zero@@@@YAXPAUs_chud_animation@@MMMPAM@Z
+// @address 0x1972f0 ??$chud_apply_widget_animation_definition_template@Treal_vector4d@@Us_chud_keyframe_texture@@@@YAXPAUs_chud_animation@@MMMPATreal_vector4d@@@Z
+// @address 0x199248 ??0c_chud_draw_string@@QAA@XZ
+// @address 0x1992c0 ??0c_draw_string@@QAA@XZ
+// @address 0x199f40 ?predict_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@@Z
+// @address 0x19acc8 ?precache_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@PAPBUs_font_character@@@Z
+// @address 0x19b380 ?draw_character@c_chud_draw_string@@EAAXPAVc_font_cache@@Uutf32@@KKMMMMMM@Z
+// @address 0x481d00 ??1c_chud_draw_string@@UAA@XZ
+// @address 0x2a1960 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBD@Z
+// @address 0x19a348 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBUutf32@@@Z
+// @address 0x19b228 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PB_W@Z
+// @address 0x19b578 ?chud_widget_geometry_add_character@@YAXPAUs_widget_geometry@@PBTreal_rectangle2d@@1M@Z
+// @address 0x19b670 chud_draw_try_and_get_screen_point
+// @address 0x19b7f0 ?inverse_transform@c_curved_hud_test@@QAAXPATreal_point2d@@PAM1@Z
+// @address 0x19be90 ?blip_build_geometry@c_chud_motion_sensor@@AAAXPAUs_widget_geometry_quad_fancy@@PAUs_motion_sensor_blip@1@KMMPATreal_point2d@@M@Z
+// @address 0x19c988 chud_point_tracker_update_screen_position
+// @address 0x19cd68 ?get_managed_navpoint_arrow_color@c_chud_navpoint_manager@@CAKPAUs_managed_navpoint@1@@Z
+// @address 0x1a56f0 ?get_managed_navpoint_text_color@c_chud_navpoint_manager@@CAKPAUs_managed_navpoint@1@@Z
+// @address 0x1a1b50 ?chud_draw_set_shaders@@YAXJ@Z
+// @address 0x4890a0 ?chud_user_should_draw@@YA_NJ@Z
+// @address 0x4b29c8 chud_draw_is_coop_vehicle_visible
+// @address 0x4b3cd0 ?chud_apply_widget_animation_definition@@YAXMPAUs_chud_animation_definition@@PAUreal_matrix4x3@@PAUs_widget_geometry@@PAUs_chud_aux_animation_data@@@Z
+// @address 0x4b41c0 ?chud_apply_render_data@@YA_NPAUs_chud_render_data@@_N@Z
+// @address 0x15d188 ?set_vertex_shader@c_rasterizer@@SA_NPBVc_rasterizer_vertex_shader@@W4e_vertex_type@@W4e_transfer_vector_vertex_types@@W4e_entry_point@@@Z
+// @address 0x15d528 ?set_pixel_shader@c_rasterizer@@SA_NPBVc_rasterizer_pixel_shader@@W4e_entry_point@@@Z
+// @address 0x4b4738 ?chud_render_data_fetch_scalar_output@@YAMFPBUs_chud_widget_render_data@@PBUs_chud_runtime_widget_datum@@@Z
+// @address 0x4b47a8 ?chud_bitmap_widget_compute_bitmap_info@@YA_NJJJPAUs_chud_bitmap_info@@@Z
+// @address 0x4b4a10 ?chud_compute_geometry_common@@YAXPAUs_chud_widget_placement_data@@PAUs_widget_geometry@@@Z
+// @address 0x4b4aa0 ?chud_widget_build_quads_from_bounds@@YAXPATreal_rectangle2d@@00PAUs_widget_geometry@@MM_N@Z
+// @address 0x4b6428 ?chud_expand_pixel32@@YAXKPATreal_vector4d@@@Z
+// @address 0x4b64b0 ?chud_build_custom_render_data@@YAXPAUs_chud_render_data@@J@Z
+// @address 0x4b6b78 ?set_constants@c_chud_cortana_effect@@QAAXMMM@Z
+// @address 0x4b6ed8 ?update_noise@c_chud_cortana_effect@@QAAXM@Z
+// @address 0x4b7488 chud_cortana_effect_new_random_basis
+// @address 0x4b7960 ?chud_build_geometry_from_navpoint@@YAMJJJMMPAUs_widget_geometry@@@Z
+// @address 0x4b7c50 chud_draw_get_normalized_screen_point
 
 
 STATIC_ASSERT(sizeof(s_chud_runtime_widget_datum) == 0x18, chud_runtime_widget_size);
 STATIC_ASSERT(offsetof(s_chud_runtime_widget_datum, next_index) == 0xc, chud_runtime_widget_next_offset);
 
-// @address 0x737504 g_tiled_render_x_scale
-// @address 0x737508 g_tiled_render_y_scale
-// @address 0x8c4830 g_tiled_render_x_offset
-// @address 0x8c4834 g_tiled_render_y_offset
+// @address 0x757504 g_tiled_render_x_scale
+// @address 0x757508 g_tiled_render_y_scale
+// @address 0x8e688c g_tiled_render_x_offset
+// @address 0x8e6890 g_tiled_render_y_offset
 
-// @address 0x8977a0 g_chud_draw_globals
+// @address 0x8b9318 g_chud_draw_globals
 s_chud_draw_globals g_chud_draw_globals;
 
 typedef c_chud_navpoint_manager::s_managed_navpoint s_managed_navpoint;
@@ -378,13 +378,13 @@ template void chud_apply_widget_animation_definition_template<real_vector4d, s_c
 
 // 0x189420
 
-// @address 0x189688 ?font_get_header@@YAPBUs_font_header@@J@Z
+// @address 0x1994b0 ?font_get_header@@YAPBUs_font_header@@J@Z
 
-// @address 0x1898a0 ?set_bounds@c_draw_string@@QAAXPBTrectangle2d@@@Z
-// @address 0x189a10 ?precache_wchar_string_for_font@c_draw_string@@QAA_NPAVc_font_cache@@PB_WW4e_font_id@@@Z
-// @address 0x18a350 ?compute_wchar_string_bounds@c_draw_string@@QAA_NPAVc_font_cache@@PB_WPATrectangle2d@@2@Z
+// @address 0x1996c8 ?set_bounds@c_draw_string@@QAAXPBTrectangle2d@@@Z
+// @address 0x199838 ?precache_wchar_string_for_font@c_draw_string@@QAA_NPAVc_font_cache@@PB_WW4e_font_id@@@Z
+// @address 0x19a178 ?compute_wchar_string_bounds@c_draw_string@@QAA_NPAVc_font_cache@@PB_WPATrectangle2d@@2@Z
 
-// @address 0x189960 ??0c_font_cache@@QAA@XZ
+// @address 0x199788 ??0c_font_cache@@QAA@XZ
 c_chud_draw_string::c_chud_draw_string() :
     m_geometry(0),
     m_scale(1.0f)
@@ -418,7 +418,7 @@ void chud_widget_geometry_add_character(s_widget_geometry *geometry, const real_
     }
 }
 
-// @address 0x491af8 chud_draw_get_string_width
+// @address 0x4a8d70 chud_draw_get_string_width
 extern "C" float chud_draw_get_string_width(long, const wchar_t *string)
 {
     c_chud_draw_string draw;
@@ -482,8 +482,8 @@ extern "C" bool chud_draw_try_and_get_screen_point(const render_camera *camera, 
     return result;
 }
 
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// @address 0xbb2a8 ?angle_between_vectors3d@@YAMPBTreal_vector3d@@0@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0xcb098 ?angle_between_vectors3d@@YAMPBTreal_vector3d@@0@Z
 static __forceinline float chud_draw_noise_period()
 {
     return 1.0f;
@@ -496,7 +496,7 @@ static __forceinline const t_type &chud_draw_max(const t_type &a, const t_type &
 
 const float chud_draw_anchor_basis_scale = 1.0f;
 
-// @address 0x49b908 ?chud_compute_anchor_basis_from_tracker@@YA_NPAVc_chud_point_tracker@@PAUreal_matrix4x3@@_N@Z
+// @address 0x4b2c00 ?chud_compute_anchor_basis_from_tracker@@YA_NPAVc_chud_point_tracker@@PAUreal_matrix4x3@@_N@Z
 bool chud_compute_anchor_basis_from_tracker(c_chud_point_tracker *tracker, real_matrix4x3 *anchor_basis, bool unused_flag)
 {
     bool result = true;
@@ -642,7 +642,7 @@ unsigned long c_chud_navpoint_manager::get_managed_navpoint_text_color(s_managed
 }
 
 extern "C" {
-// @address 0x836908 g_rasterizer_shared_shader_cache
+// @address 0x858480 g_rasterizer_shared_shader_cache
 
 
 }
@@ -837,7 +837,7 @@ static __forceinline s_chud_animation *chud_draw_animation_get(const s_tag_block
     return (s_chud_animation *)(block->count ? block->address : 0);
 }
 void chud_apply_widget_animation_definition(float time, struct s_chud_animation_definition *animation_definition,
-    // match: 0x49c9d8: without __restrict the animation_data loads at +0x40 and +0x4c move after the store that precedes each
+    // match: 0x4b3cd0: without __restrict the animation_data loads at +0x40 and +0x4c move after the store that precedes each
     struct real_matrix4x3 *basis, struct s_widget_geometry *geometry, struct s_chud_aux_animation_data *__restrict animation_data)
 {
     float period = (float)animation_definition->get_period_msec();
@@ -958,14 +958,14 @@ void chud_widget_build_quads_from_bounds(real_rectangle2d *bounds, real_rectangl
 }
 
 
-// @address 0x49e138 ?chud_text_widget_compute_string@@YA_NPAUs_chud_draw_widget_data@@PAUs_chud_render_data@@PAV?$c_static_wchar_string@$0BAA@@@@Z
-// @address 0x134408 ?chud_get_string@@YAXJJPAV?$c_static_wchar_string@$0BAA@@@@Z
-// @address 0x187710 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
-// @address 0x198168 ?append_print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
-// @address 0x1bfe40 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
+// @address 0x4b5430 ?chud_text_widget_compute_string@@YA_NPAUs_chud_draw_widget_data@@PAUs_chud_render_data@@PAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x144378 ?chud_get_string@@YAXJJPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x197538 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
+// @address 0x1a80d8 ?append_print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
+// @address 0x1cfcc8 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
 
 
-// @address 0x49dad8 ?chud_bitmap_widget_compute_geometry@@YA_NPAUs_chud_draw_widget_data@@PAUs_widget_geometry@@@Z
+// @address 0x4b4dd0 ?chud_bitmap_widget_compute_geometry@@YA_NPAUs_chud_draw_widget_data@@PAUs_widget_geometry@@@Z
 bool chud_bitmap_widget_compute_geometry(s_chud_draw_widget_data *draw, s_widget_geometry *geometry)
 {
     s_chud_bitmap_widget *widget = (s_chud_bitmap_widget *)draw->widget;
@@ -1168,7 +1168,7 @@ void chud_expand_pixel32(unsigned long pixel, real_vector4d *color)
 
 
 
-// @address 0x488460 ?begin_frame@c_chud_cortana_effect@@SAXXZ
+// @address 0x49f730 ?begin_frame@c_chud_cortana_effect@@SAXXZ
 void c_chud_cortana_effect::begin_frame()
 {
     c_rasterizer::set_render_target(0, (c_rasterizer::e_surface)17);
@@ -1326,7 +1326,7 @@ void c_chud_cortana_effect::update_noise(float blend)
     }
 }
 
-// @address 0x49fd48 chud_draw_cortana_effect_background
+// @address 0x4b7040 chud_draw_cortana_effect_background
 void chud_draw_cortana_effect_background(real_rectangle2d *rect, const real_point3d *position, const real_vector3d *up,
     const real_vector3d *left, real_rectangle2d *texture_rect, void (*callback)(), long shader_index)
 {
@@ -1364,11 +1364,11 @@ void chud_draw_cortana_effect_background(real_rectangle2d *rect, const real_poin
     }
 }
 
-// @rdata 0x82022518
+// @rdata 0x82022574
 static const float chud_draw_strip_red = 0.3f;
-// @rdata 0x82022514
+// @rdata 0x82022570
 static const float chud_draw_strip_green = 0.6f;
-// @rdata 0x820265bc
+// @rdata 0x8202681c
 static const float chud_draw_strip_blue = 0.9f;
 static __forceinline real_vector3d *chud_draw_strip_negate(const real_vector3d *vector, real_vector3d *result)
 {
@@ -1384,7 +1384,7 @@ static __forceinline real_vector3d *chud_draw_strip_cross(const real_vector3d *a
     result->k = a->i * b->j - a->j * bi;
     return result;
 }
-// @address 0x49fec8 chud_draw_cinematic_strip
+// @address 0x4b71c0 chud_draw_cinematic_strip
 extern "C" void chud_draw_cinematic_strip(long strip_index, long, float p2, float p3, s_widget_geometry *geometry)
 {
     real_matrix4x3 basis;
@@ -1492,7 +1492,7 @@ extern "C" void chud_draw_get_normalized_screen_point(long user_index, real_poin
     s_player_globals *observer_globals = g_observer_globals;
     c_player_view *view = c_player_view::get_current();
     point.z = -1.0f;
-    // match: 0x4a0958: without __restrict the window_pixel_bounds halfword loads at 0x34/0x36 swap order and the two subtracts swap operands
+    // match: 0x4b7c50: without __restrict the window_pixel_bounds halfword loads at 0x34/0x36 swap order and the two subtracts swap operands
     render_camera * __restrict camera = &view->rasterizer_camera;
     rectangle2d *bounds = &camera->window_pixel_bounds;
     point.y = -observer_globals->blocks[user_index].camera_result.direction_error;
@@ -1540,7 +1540,7 @@ static __forceinline long chud_draw_font_to_font_id(short font)
     case _chud_widget_text_font_hud_number: result = _hud_number_font; break;
     case _chud_widget_text_font_subtitle: result = _subtitle_font; break;
     case _chud_widget_text_font_main_menu: result = _main_menu_font; break;
-    // match: 0x49e000: __assume(0) drops the cmplwi r11,10 / bgtlr range check (and its li r3,-1) ahead of the jump table
+    // match: 0x4b52f8: __assume(0) drops the cmplwi r11,10 / bgtlr range check (and its li r3,-1) ahead of the jump table
     default: __assume(0);
     }
     return result;
@@ -1595,7 +1595,7 @@ static __forceinline unsigned long chud_draw_blip_skin_color(s_chud_globals_defi
     return color;
 }
 // 0x18be78
-// @address 0x18be78 ?history_build_geometry@c_chud_motion_sensor@@AAAJJMPAUs_widget_geometry_quad_fancy@@J@Z
+// @address 0x19bca0 ?history_build_geometry@c_chud_motion_sensor@@AAAJJMPAUs_widget_geometry_quad_fancy@@J@Z
 long c_chud_motion_sensor::history_build_geometry(long history_index, float fraction, s_widget_geometry_quad_fancy *quad, long)
 {
     s_motion_sensor_contact *history = &m_contacts[history_index];
@@ -1666,7 +1666,7 @@ void c_chud_motion_sensor::blip_build_geometry(s_widget_geometry_quad_fancy *qua
     }
     else
     {
-        // match: 0x18c068: without __restrict the center->x/y loads from 0(r5)/4(r5) move and the vertex floats reallocate (fr12 becomes fr13)
+        // match: 0x19be90: without __restrict the center->x/y loads from 0(r5)/4(r5) move and the vertex floats reallocate (fr12 becomes fr13)
         real_point2d *__restrict center = position;
         set_real_point3d(&quad->vertices[0].position, center->x + blip->x * scale - radius, center->y + blip->y * scale - radius, 0.0f);
         set_real_point3d(&quad->vertices[1].position, center->x + blip->x * scale + radius, center->y + blip->y * scale - radius, 0.0f);
@@ -1703,7 +1703,7 @@ static __forceinline chud_table_row *chud_draw_get_medal_skin(long user_index)
 {
     return &(chud_globals->rows)[chud_get_user_skin_index(user_index)];
 }
-// @address 0x4a07d0 chud_build_medal_geometry
+// @address 0x4b7ac8 chud_build_medal_geometry
 extern "C" void chud_build_medal_geometry(long user_index, long medal_index, s_widget_geometry *geometry)
 {
     chud_table_row *definition = chud_draw_get_medal_skin(user_index);
@@ -1740,7 +1740,7 @@ extern "C" void chud_build_medal_geometry(long user_index, long medal_index, s_w
             (c_rasterizer_texture_ref *)&geometry->texture_handle, &bitmap_data, 0);
 }
 
-// @address 0x49c6e8 ?chud_apply_widget_animation@@YAXPAUs_chud_draw_widget_data@@PAUreal_matrix4x3@@PAUs_widget_geometry@@PAUs_chud_render_data@@@Z
+// @address 0x4b39e0 ?chud_apply_widget_animation@@YAXPAUs_chud_draw_widget_data@@PAUreal_matrix4x3@@PAUs_widget_geometry@@PAUs_chud_render_data@@@Z
 void chud_apply_widget_animation(s_chud_draw_widget_data *draw, real_matrix4x3 *basis, s_widget_geometry *geometry, s_chud_render_data *render)
 {
     if (draw->widget->base.animations.count && draw->widget->base.animations.address)
@@ -1755,7 +1755,7 @@ void chud_apply_widget_animation(s_chud_draw_widget_data *draw, real_matrix4x3 *
         case 4: animation_index = 3; break;
         case 5: animation_index = 4; break;
         case 6: animation_index = 5; break;
-        // match: 0x49c6e8: unreachable hint omits dead branch check
+        // match: 0x4b39e0: unreachable hint omits dead branch check
         default: __assume(0);
         }
         s_chud_widget_animation_entry *reference = &static_cast<s_chud_widget_animation_entry *>(draw->widget->base.animations.address)[animation_index];
@@ -1827,7 +1827,7 @@ void chud_apply_widget_animation(s_chud_draw_widget_data *draw, real_matrix4x3 *
 // ---- 0x49ec38 chud_geometry_build_transform ----
 
 
-// @address 0x49ec38 ?chud_geometry_build_transform@@YAXPAUs_widget_geometry@@PAUreal_matrix4x3@@@Z
+// @address 0x4b5f30 ?chud_geometry_build_transform@@YAXPAUs_widget_geometry@@PAUreal_matrix4x3@@@Z
 void chud_geometry_build_transform(s_widget_geometry *geometry, real_matrix4x3 *matrix)
 {
     real_matrix3x3 rotation;
@@ -1892,7 +1892,7 @@ static void chud_draw_hd_characters(D3DDevice *device, const s_widget_geometry *
 }
 #endif
 
-// @address 0x49ed78 ?chud_draw_widget_geometry@@YAXPAUs_widget_geometry@@PAUreal_matrix4x3@@_N2@Z
+// @address 0x4b6070 ?chud_draw_widget_geometry@@YAXPAUs_widget_geometry@@PAUreal_matrix4x3@@_N2@Z
 void chud_draw_widget_geometry(s_widget_geometry *widget_geometry, real_matrix4x3 *anchor_basis, bool p2, bool p3)
 {
     real_matrix4x3 matrix;
@@ -1980,7 +1980,7 @@ void chud_draw_widget_geometry(s_widget_geometry *widget_geometry, real_matrix4x
     }
 }
 
-// @address 0x18bc20 ?draw@c_chud_motion_sensor@@QAAXXZ
+// @address 0x19ba48 ?draw@c_chud_motion_sensor@@QAAXXZ
 void c_chud_motion_sensor::draw()
 {
     s_chud_render_data render;
@@ -2028,9 +2028,9 @@ void c_chud_motion_sensor::draw()
     }
 }
 
-// @address 0x7c8864 g_chud_default_widget_init_needed
+// @address 0x7e98dc g_chud_default_widget_init_needed
 bool g_chud_default_widget_init_needed = true;
-// @address 0x119ae58 g_chud_default_widget_render_data
+// @address 0x11bd5f0 g_chud_default_widget_render_data
 s_chud_widget_render_data g_chud_default_widget_render_data;
 
 
@@ -2041,7 +2041,7 @@ static __forceinline bool chud_draw_bitmap_get_hardware_format(long group_index,
     return bitmap_group_get_xenon_hardware_format(group_index, bitmap_index, texture, &bitmap, 0) != 0;
 }
 
-// @address 0x49c320 chud_bitmap_widget_draw
+// @address 0x4b3618 chud_bitmap_widget_draw
 extern "C" void chud_bitmap_widget_draw(long user_index, s_chud_draw_widget_data *draw, bool text)
 {
     s_chud_widget_placement_data *placement = draw->widget->base.placement.count
@@ -2128,7 +2128,7 @@ extern "C" void chud_bitmap_widget_draw(long user_index, s_chud_draw_widget_data
         c_rasterizer::set_sampler_texture(1, c_rasterizer_texture_ref(NONE));
 }
 
-// @address 0x49cc80 chud_build_widget_render_data
+// @address 0x4b3f78 chud_build_widget_render_data
 extern "C" bool chud_build_widget_render_data(s_chud_draw_widget_data *draw, s_chud_render_data *render_data, bool text)
 {
     if (g_chud_default_widget_init_needed)
@@ -2200,7 +2200,7 @@ extern "C" bool chud_build_widget_render_data(s_chud_draw_widget_data *draw, s_c
     }
     return result;
 }
-// @address 0x49dd28 chud_text_widget_draw
+// @address 0x4b5020 chud_text_widget_draw
 extern "C" void chud_text_widget_draw(int p0, s_chud_draw_widget_data *draw, bool p2)
 {
     s_widget_geometry geometry;
@@ -2230,7 +2230,7 @@ extern "C" void chud_text_widget_draw(int p0, s_chud_draw_widget_data *draw, boo
     }
 }
 
-// match: 0x49f2b0: keep the prior direct TLS array read without an added operator-> inline layer, and OR the flag word
+// match: 0x4b65a8: keep the prior direct TLS array read without an added operator-> inline layer, and OR the flag word
 // directly: flags.set(1, true) reorders the direction/camera_forward float loads and swaps the fsubs/fmadds operands.
 #define CHUD_DRAW_LOOPING_SOUND_STOP(sound_index) \
     if ((sound_index) != -1) \
@@ -2239,7 +2239,7 @@ extern "C" void chud_text_widget_draw(int p0, s_chud_draw_widget_data *draw, boo
     if ((sound_index) != -1) \
         ((game_looping_sound_datum *)game_looping_sound_data.m_data->data)[(sound_index) & 0xffff].scale = (sound_scale)
 
-// @address 0x49f2b0 ?compute_effect_config@c_chud_cortana_effect@@QAAXJ@Z
+// @address 0x4b65a8 ?compute_effect_config@c_chud_cortana_effect@@QAAXJ@Z
 void c_chud_cortana_effect::compute_effect_config(long user_index)
 {
     real_point3d camera_position = observer_get_camera(user_index)->position;
@@ -2388,7 +2388,7 @@ static __forceinline unsigned long chud_draw_damage_skin_color(const s_chud_glob
         color = table->rows[skin_index].colors[23];
     return color;
 }
-// @address 0x49d168 chud_render_data_fetch_color_output
+// @address 0x4b4460 chud_render_data_fetch_color_output
 extern "C" void chud_render_data_fetch_color_output(long user_index, short output_index, s_chud_widget_render_data *widget, real_vector4d *output)
 {
     s_chud_persistent_display_state *user = &c_chud_manager::x_persistent_user_data[user_index].m_display_state;
@@ -2434,7 +2434,7 @@ extern "C" void chud_render_data_fetch_color_output(long user_index, short outpu
 }
 
 
-// @address 0x49b830 chud_compute_parent_widget_transform
+// @address 0x4b2b28 chud_compute_parent_widget_transform
 extern "C" unsigned char chud_compute_parent_widget_transform(long user_index, s_chud_draw_widget_data *draw, real_matrix4x3 *transform)
 {
     bool result = false;
@@ -2468,7 +2468,7 @@ extern "C" unsigned char chud_compute_parent_widget_transform(long user_index, s
 }
 
 
-// @address 0x49ba60 chud_compute_anchor_basis
+// @address 0x4b2d58 chud_compute_anchor_basis
 extern "C" unsigned char chud_compute_anchor_basis(long user_index, s_chud_draw_widget_data *draw, long anchor, real_matrix4x3 *basis)
 {
     bool result = true;
@@ -2702,7 +2702,7 @@ extern "C" unsigned char chud_compute_anchor_basis(long user_index, s_chud_draw_
     return result;
 }
 
-// @address 0xed598 ?matrix4x3_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xfd3f0 ?matrix4x3_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
 
 static __forceinline real_euler_angles2d *chud_draw_view_reference_get(long view_index)
 {
@@ -2757,7 +2757,7 @@ extern "C" void chud_point_tracker_update_screen_position(c_chud_point_tracker *
         float center_x = (float)half_width;
         float origin_x = (float)x0;
         float origin_y = (float)y0;
-        // match: 0x18cb60: without this the fmuls before the origin subtract swaps its operands (fmuls fr0,fr12,fr0 becomes fmuls fr0,fr0,fr12)
+        // match: 0x19c988: without this the fmuls before the origin subtract swaps its operands (fmuls fr0,fr12,fr0 becomes fmuls fr0,fr0,fr12)
         __assume(origin_x == origin_x);
         screen.x -= origin_x;
         screen.y -= origin_y;
@@ -2782,9 +2782,9 @@ extern "C" void chud_point_tracker_update_screen_position(c_chud_point_tracker *
                 screen.y *= scale;
                 float clamped_x = (float)half_width + screen.x;
                 float clamped_y = (float)half_height + screen.y;
-                // match: 0x18cb60: without this the fmuls before the origin subtract swaps its operands (fmuls fr0,fr12,fr0 becomes fmuls fr0,fr0,fr12)
+                // match: 0x19c988: without this the fmuls before the origin subtract swaps its operands (fmuls fr0,fr12,fr0 becomes fmuls fr0,fr0,fr12)
                 __assume(clamped_x == clamped_x);
-                // match: 0x18cb60: without this the same fmuls swaps its operands; without both clamp assumes the clamp result moves from fr31 to fr28
+                // match: 0x19c988: without this the same fmuls swaps its operands; without both clamp assumes the clamp result moves from fr31 to fr28
                 __assume(clamped_y == clamped_y);
                 screen.x = clamped_x;
                 screen.y = clamped_y;
@@ -2829,7 +2829,7 @@ static __forceinline float chud_draw_curve_average(const real_point2d *curve, fl
 }
 
 
-// @address 0x2588c k_widescreen_aspect_ratio
+// @address 0x258ec k_widescreen_aspect_ratio
 static __forceinline float chud_draw_aspect_ratio()
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -2844,7 +2844,7 @@ static __forceinline float chud_draw_aspect_ratio()
 
 static const real_vector3d k_chud_draw_projection_up = { 0.0f, 1.0f, 0.0f };
 
-// @address 0x4544f0 chud_loading_compute_projection_corners
+// @address 0x46b308 chud_loading_compute_projection_corners
 extern "C" void chud_loading_compute_projection_corners(const s_main_render_camera_curves *curves, real_point3d *bottom_left,
     real_point3d *bottom_right, real_point3d *top_right, real_point3d *top_left)
 {
@@ -2947,7 +2947,7 @@ static __forceinline void chud_draw_loading_blend(long mode)
     }
 }
 
-// @address 0x451c20 chud_loading_draw_screen
+// @address 0x468a38 chud_loading_draw_screen
 extern "C" void chud_loading_draw_screen(s_chud_loading_screen *loading_screen, float field_of_view, float near_plane, float far_plane,
     float progress, const real_vector3d *position, const real_vector3d *direction)
 {
@@ -3227,7 +3227,7 @@ static __forceinline s_chud_text_widget *chud_draw_get_widget_by_index(
     return result;
 }
 
-// @address 0x16a978 chud_draw_widget
+// @address 0x17a9f0 chud_draw_widget
 extern "C" void chud_draw_widget(long user_index, s_chud_runtime_widget_datum *widget, long definition_tag_index, bool text)
 {
     s_chud_draw_widget_data draw;
@@ -3253,7 +3253,7 @@ extern "C" void chud_draw_widget(long user_index, s_chud_runtime_widget_datum *w
     }
 }
 
-// @address 0x4a02d8 chud_draw_directional_damage_overlay
+// @address 0x4b75d0 chud_draw_directional_damage_overlay
 extern "C" bool chud_draw_directional_damage_overlay(s_directional_damage *entries, long user_index)
 {
     bool result = false;
@@ -3328,7 +3328,7 @@ extern "C" bool chud_draw_directional_damage_overlay(s_directional_damage *entri
 extern "C" {
 
 
-// @address 0x1328 k_two_string_format
+// @address 0x1318 k_two_string_format
 }
 
 static __forceinline unsigned long chud_draw_navpoint_text_length(const wchar_t *text, long maximum)
@@ -3344,7 +3344,7 @@ __forceinline void c_chud_point_tracker::prepare_for_draw(float maximum_distance
     chud_point_tracker_update_screen_position(this, maximum_distance);
 }
 
-// @address 0x18c630 chud_draw_navpoints
+// @address 0x19c458 chud_draw_navpoints
 extern "C" void chud_draw_navpoints(c_chud_navpoint_manager *manager, long user_index)
 {
     chud_table_row *definition = &(chud_globals->rows)[chud_get_user_skin_index(user_index)];
@@ -3526,7 +3526,7 @@ static __forceinline unsigned char chud_draw_directional_anchor(long user_index,
             x = viewport_point.x;
         }
         short x0 = camera->window_pixel_bounds.x0;
-        // match: 0x18de28: a plain long swaps r16/r17 (the -1 stored to 700(r1) moves to r16, the lwz 0(r13) to r17)
+        // match: 0x19da38: a plain long swaps r16/r17 (the -1 stored to 700(r1) moves to r16, the lwz 0(r13) to r17)
         const long &y0 = (unsigned short)bounds->y0;
         real_point2d curve_point;
         curve_point.y = y - (float)(short)y0;
@@ -3709,7 +3709,7 @@ static __forceinline bool chud_draw_get_medal_sequence_index(long user_index, lo
     return result;
 }
 
-// @address 0x18d498 ?draw@c_chud_messaging_manager@@QAAXJ@Z
+// @address 0x19d0a8 ?draw@c_chud_messaging_manager@@QAAXJ@Z
 void c_chud_messaging_manager::draw(long user_index)
 {
     chud_table_row *definition = chud_draw_get_medal_skin(user_index);
@@ -3855,7 +3855,7 @@ static inline void chud_draw_update_damage_parameters(const s_directional_damage
     *outputs[channel] = scales[channel] * *inputs[channel];
 }
 
-// @address 0x18de28 chud_draw_damage_indicators_and_curvature
+// @address 0x19da38 chud_draw_damage_indicators_and_curvature
 extern "C" void chud_draw_damage_indicators_and_curvature(s_directional_damage *entries, long user_index)
 {
     if (chud_draw_has_active_timed_slots(entries, user_index) && g_render_enable_screen_flashes)

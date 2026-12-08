@@ -1,13 +1,13 @@
 // hkbase/hkUnionFind.obj: from the records 0x700680 0x7006c0 0x700800 0x700878 0x700940 0x700b10
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x7006c0 ?add_union_edge@phys_union_find@@QAAXHH@Z
-// @address 0x700680 ??0phys_union_find@@QAA@AAV?$phys_fixed_array@H@@H@Z
-// @address 0x700800 ?collapse_tree@phys_union_find@@AAAXXZ
-// @address 0x700878 ?assign_groups@phys_union_find@@QAAXAAV?$phys_array@H@@@Z
-// @address 0x700940 ?move_biggest_group_first@phys_union_find@@QAAHAAV?$phys_array@H@@@Z
-// @address 0x700b10 ?reindex_groups@phys_union_find@@QAAXABV?$phys_fixed_array@H@@HAAV?$phys_array@H@@@Z
-// @address 0x42d298 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
+// @address 0x716888 ?add_union_edge@phys_union_find@@QAAXHH@Z
+// @address 0x716848 ??0phys_union_find@@QAA@AAV?$phys_fixed_array@H@@H@Z
+// @address 0x7169c8 ?collapse_tree@phys_union_find@@AAAXXZ
+// @address 0x716a40 ?assign_groups@phys_union_find@@QAAXAAV?$phys_array@H@@@Z
+// @address 0x716b08 ?move_biggest_group_first@phys_union_find@@QAAHAAV?$phys_array@H@@@Z
+// @address 0x716cd8 ?reindex_groups@phys_union_find@@QAAXABV?$phys_fixed_array@H@@HAAV?$phys_array@H@@@Z
+// @address 0x1c3400 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
 #define PHYS_CONFIG_SIMD 1
 #include "physics/havok_memory.h"
 

@@ -1,5 +1,5 @@
 #include <stdio.h>
-// @address 0x187780 _vsnwprintf_s
+// @address 0x1975a8 _vsnwprintf_s
 // blamlibxbox/game_engine_display.obj: from the records 0x134638 0x187710 0x29a740 0x29a880 0x29a978 0x29aa38 0x29aab0
 // @compiler xdk6130
 #include "cseries/cseries_unicode.h"
@@ -70,9 +70,9 @@ static __forceinline c_game_variant *game_engine_display_current_variant()
         result = &options->game_variant;
     return result;
 }
-// match: 0x29a740: /Ot keeps and+cmpwi-cr6 split plus the wider frame; /O1 fuses and. and shrinks pdata 4f04->4d04 (also covers 0x29a880 mulhw divide).
+// match: 0x2abba8: /Ot keeps and+cmpwi-cr6 split plus the wider frame; /O1 fuses and. and shrinks pdata 4f04->4d04 (also covers 0x29a880 mulhw divide).
 #pragma optimize("t", on)
-// @address 0x29a740 ?game_engine_render_ui@@YAXJ@Z
+// @address 0x2abba8 ?game_engine_render_ui@@YAXJ@Z
 void game_engine_render_ui(long user_index)
 {
     if ((unsigned long)user_index <= 3) {
@@ -115,7 +115,7 @@ void game_engine_render_ui(long user_index)
     }
 }
 
-// @address 0x29a880 game_engine_get_time_string
+// @address 0x2abce8 game_engine_get_time_string
 extern "C" void game_engine_get_time_string(wchar_t *buffer)
 {
     int seconds;
@@ -144,7 +144,7 @@ extern "C" void game_engine_get_time_string(wchar_t *buffer)
     usnzprintf(buffer, 20, L"%s", time_text.m_string);
 }
 
-// @address 0x29a978 ?game_engine_get_place_string@@YAXJPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x2abde0 ?game_engine_get_place_string@@YAXJPAV?$c_static_wchar_string@$0BAA@@@@Z
 void game_engine_get_place_string(long place_index, c_static_wchar_string<256> *string)
 {
     long string_index = 0;
@@ -154,9 +154,9 @@ void game_engine_get_place_string(long place_index, c_static_wchar_string<256> *
     game_engine_get_universal_string(string_index, string);
 }
 
-// match: 0x29aa38: /Ot keeps cmplwi-cr6+beq-cr6; /O1 drops to cr0-implied cmplwi+beq.
+// match: 0x2abea0: /Ot keeps cmplwi-cr6+beq-cr6; /O1 drops to cr0-implied cmplwi+beq.
 #pragma optimize("t", on)
-// @address 0x29aa38 game_engine_get_score_string
+// @address 0x2abea0 game_engine_get_score_string
 extern "C" void game_engine_get_score_string(long score, c_static_wchar_string<256> *score_string)
 {
     int current_engine_index;
@@ -187,7 +187,7 @@ void game_engine_get_team_name(long team_index, c_static_wchar_string<256> *name
     }
 }
 
-// @address 0x187710 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
+// @address 0x197538 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
 template<long k_maximum_count>
 const wchar_t *c_static_wchar_string<k_maximum_count>::print(const wchar_t *format, ...)
 {
@@ -199,9 +199,9 @@ const wchar_t *c_static_wchar_string<k_maximum_count>::print(const wchar_t *form
 }
 template const wchar_t *c_static_wchar_string<256>::print(const wchar_t *format, ...);
 
-// match: 0x134638: /Ot keeps r30 color, split clrlwi/cmplwi-cr6+lhzx/extsh and duplicated epilogues; /O1 recolors r28, fuses, tail-merges.
+// match: 0x1445a8: /Ot keeps r30 color, split clrlwi/cmplwi-cr6+lhzx/extsh and duplicated epilogues; /O1 recolors r28, fuses, tail-merges.
 #pragma optimize("t", on)
-// @address 0x134638 ?game_engine_hud_get_state_message@@YA_NJPA_WJ_N@Z
+// @address 0x1445a8 ?game_engine_hud_get_state_message@@YA_NJPA_WJ_N@Z
 bool game_engine_hud_get_state_message(long user_index, wchar_t *buffer, long buffer_size, bool flag)
 {
     bool result = false;
@@ -308,13 +308,13 @@ bool game_engine_hud_get_state_message(long user_index, wchar_t *buffer, long bu
     }
     return result;
 }
-// match: 0x134638: trailing /O1 restore sets TU-end flags; without it the operator[] instantiation keeps /Ot and strength-reduces mulli r11,r4,12.
+// match: 0x1445a8: trailing /O1 restore sets TU-end flags; without it the operator[] instantiation keeps /Ot and strength-reduces mulli r11,r4,12.
 #pragma optimize("", on)
 
-// @address 0x7f18b4 g_game_engine_display_user_flags
+// @address 0x812934 g_game_engine_display_user_flags
 long g_game_engine_display_user_flags;
 
-// @address 0x3ac90 global_real_argb_colors
+// @address 0x3b290 global_real_argb_colors
 #if !defined(_XBOX) || defined(__clang__)
 const real_argb_color global_real_argb_colors[k_global_real_argb_color_count] =
 {

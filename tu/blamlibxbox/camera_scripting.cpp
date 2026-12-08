@@ -1,4 +1,4 @@
-// @address 0x761454 ?g_observer_default_field_of_view@@3MA
+// @address 0x781494 ?g_observer_default_field_of_view@@3MA
 #include "objects/object_name_list.h"
 // blamlibxbox/camera_scripting.obj: from the records 0x153458 0x290bf8 0x290d70 0x290ed0 0x290ee0 0x290f80 0x291198 0x291370 0x2913f8 0x291630 0x291770 0x2918d0 0x291948 0x291a38 0x291ab0 0x291b40 0x292930 0x292a18 0x292d28 0x292e38 0x292ee8 0x2930a8 0x2930d8 0x2930e8 0x293278 0x293318 0x293330 0x2b93b0 0x301180 0x301278 0x301330 0x3015a0 0x3016c8 0x3018e0 0x3019f0
 #include "math/real_math_constants.h"
@@ -12,10 +12,10 @@
 #include "tag_files/tag_types.h"
 #include "animations/animation_id.h"
 #include "units/motor_enums.h"
-// @address 0x153458 ?scripted_camera_get_first_person_camera_object@@YAJXZ
-// @address 0x290ed0 ?__tls_set_g_camera_script_globals_allocator@@YAXPAX@Z
-// @address 0x291a38 ?calculate_field_of_view@@YAMM@Z
-// @address 0x3018e0 scripted_camera_hide_object
+// @address 0x1634c8 ?scripted_camera_get_first_person_camera_object@@YAJXZ
+// @address 0x2a2328 ?__tls_set_g_camera_script_globals_allocator@@YAXPAX@Z
+// @address 0x2a2e90 ?calculate_field_of_view@@YAMM@Z
+// @address 0x317788 scripted_camera_hide_object
 #include <math.h>
 #include <string.h>
 #include "game/game_time_types.h"
@@ -156,7 +156,7 @@ bool c_camera_pan_navigator::set_parameters(float duration, float acceleration_t
     return result;
 }
 
-// @address 0x11df68c g_camera_script_globals
+// @address 0x1201e8c g_camera_script_globals
 __declspec(thread) s_camera_script_globals *g_camera_script_globals;
 
 void __tls_set_g_camera_script_globals_allocator(void *value)
@@ -206,7 +206,7 @@ static __forceinline s_camera_script_globals::s_animation_state *camera_scriptin
     return &g_camera_script_globals->animation;
 }
 }
-// @address 0x291198 ?scripted_camera_set_animation_relative@@YAXJJJFM_NM@Z
+// @address 0x2a25f0 ?scripted_camera_set_animation_relative@@YAXJJJFM_NM@Z
 void scripted_camera_set_animation_relative(long graph_index, long animation_name, long object_index,
     short flag_index, float playback_scale, bool looping, float start_fraction)
 {
@@ -239,7 +239,7 @@ void scripted_camera_set_animation_relative(long graph_index, long animation_nam
     }
 }
 
-// @address 0x2918d0 ?scripted_camera_get_relative_object_space@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x2a2d28 ?scripted_camera_get_relative_object_space@@YAXJPAUreal_matrix4x3@@@Z
 void scripted_camera_get_relative_object_space(long object_index, real_matrix4x3 *matrix) {
     if (object_try_and_get_and_verify_type(object_index, (unsigned long)-1)) {
         bool transformed = false;
@@ -261,7 +261,7 @@ static __forceinline s_camera_scripting_pan *camera_scripting_get_pan()
     return &g_camera_script_globals->pan;
 }
 
-// @address 0x291370 ?scripted_camera_set@@YAXFFJ@Z
+// @address 0x2a27c8 ?scripted_camera_set@@YAXFFJ@Z
 void scripted_camera_set(short point_index, short ticks, long object_index)
 {
     scenario *scenario_view = global_scenario;
@@ -280,12 +280,12 @@ static __forceinline void camera_scripting_begin_scripted()
 }
 static __forceinline s_scripted_camera_state *camera_scripting_get_scripted_state()
 {
-    // match: 0x291b40: removing the mode assumption swaps the operands of an add in scripted_camera_update
+    // match: 0x2a2f98: removing the mode assumption swaps the operands of an add in scripted_camera_update
     __assume((e_camera_script_mode)g_camera_script_globals->scripted_mode == _camera_script_mode_point);
     s_scripted_camera_state *result = &g_camera_script_globals->scripted;
     return result;
 }
-// @address 0x2913f8 ?scripted_camera_set_internal@@YAXW4e_scenario_camera_type@@PBTreal_point3d@@PBTreal_euler_angles3d@@MFJ@Z
+// @address 0x2a2850 ?scripted_camera_set_internal@@YAXW4e_scenario_camera_type@@PBTreal_point3d@@PBTreal_euler_angles3d@@MFJ@Z
 void scripted_camera_set_internal(e_scenario_camera_type scenario_camera_type, const real_point3d *point,
     const real_euler_angles3d *euler_angles, float duration, short point_index, long object_index)
 {
@@ -331,7 +331,7 @@ void scripted_camera_set_internal(e_scenario_camera_type scenario_camera_type, c
             break;
         }
         default:
-            // match: 0x2913f8: unreachable hint omits dead branch check
+            // match: 0x2a2850: unreachable hint omits dead branch check
             __assume(0);
             break;
         }
@@ -341,7 +341,7 @@ void scripted_camera_set_internal(e_scenario_camera_type scenario_camera_type, c
     observer_update(0.0001f);
 }
 
-// @address 0x291630 ?scripted_camera_set_pan@@YAXFF@Z
+// @address 0x2a2a88 ?scripted_camera_set_pan@@YAXFF@Z
 void scripted_camera_set_pan(short point_index, short ticks)
 {
     if (ticks > 0) {
@@ -364,7 +364,7 @@ void scripted_camera_set_pan(short point_index, short ticks)
     }
 }
 
-// @address 0x291770 ?scripted_camera_pan@@YAXFFFFMFM@Z
+// @address 0x2a2bc8 ?scripted_camera_pan@@YAXFFFFMFM@Z
 void scripted_camera_pan(short set_index, short point_index, short duration_ticks, short acceleration_ticks,
     float initial_scale, short deceleration_ticks, float final_scale)
 {
@@ -395,13 +395,13 @@ float calculate_field_of_view(float distance)
 }
 
 
-// @address 0x2930a8 ?get_perspective@c_scripted_camera@@UBA?AW4e_director_perspective@@XZ
+// @address 0x2a4500 ?get_perspective@c_scripted_camera@@UBA?AW4e_director_perspective@@XZ
 e_director_perspective c_scripted_camera::get_perspective() const
 {
     return scripted_camera_get_first_person_camera_object() == -1 ? _director_perspective_scripted : _director_perspective_first_person;
 }
 
-// @address 0x2930d8 ?update@c_scripted_camera@@UAAXJMPAUs_observer_command@@@Z
+// @address 0x2a4530 ?update@c_scripted_camera@@UAAXJMPAUs_observer_command@@@Z
 void c_scripted_camera::update(long user_index, float dt, s_observer_command *result)
 {
     scripted_camera_update(0, 0, result);
@@ -419,7 +419,7 @@ static __forceinline long camera_scripting_first_active_user()
     return result;
 }
 
-// @address 0x292ee8 ?cinematic_camera_set_easing_in@@YAXMMMMMM@Z
+// @address 0x2a4340 ?cinematic_camera_set_easing_in@@YAXMMMMMM@Z
 // 0x292ee8 (the March dev build names it cinematic_camera_set_easing_in)
 void cinematic_camera_set_easing_in(float seconds, float scale, float field_of_view, float i, float j, float k)
 {
@@ -445,7 +445,7 @@ void cinematic_camera_set_easing_in(float seconds, float scale, float field_of_v
     state->easing = _easing_type_1;
 }
 
-// @address 0x2930e8 ?cinematic_camera_set_easing_out@@YAXM@Z
+// @address 0x2a4540 ?cinematic_camera_set_easing_out@@YAXM@Z
 void cinematic_camera_set_easing_out(float seconds)
 {
     s_camera_script_globals::s_camera_track *state = &g_camera_script_globals->camera_track;
@@ -467,11 +467,11 @@ void cinematic_camera_set_easing_out(float seconds)
     g_camera_script_globals->field_of_view_time = 0.0f;
 }
 
-// @address 0x293278 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_camera_script_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x2a46d0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_camera_script_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_camera_script_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits) {
-    // match: 0x293278: value range assumption guides branch lowering
+    // match: 0x2a46d0: value range assumption guides branch lowering
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_register_member(3, name, type, size, alignment_bits,
         __tls_set_g_camera_script_globals_allocator, 0, 0);
@@ -502,7 +502,7 @@ namespace {
 
 }
 
-// @address 0x290ee0 ?transform_into_flag_space@@YAXPAUreal_matrix4x3@@J@Z
+// @address 0x2a2338 ?transform_into_flag_space@@YAXPAUreal_matrix4x3@@J@Z
 void transform_into_flag_space(struct real_matrix4x3 * matrix, long cutscene_flag_index) {
     if (cutscene_flag_index != -1) {
         scenario_cutscene_flag *flag = (scenario_cutscene_flag *)tag_block_get_element_with_size(
@@ -518,7 +518,7 @@ void transform_into_flag_space(struct real_matrix4x3 * matrix, long cutscene_fla
 }
 
 
-// @address 0x2b93b0 scripted_camera_set_cinematic_lighting
+// @address 0x2cecf0 scripted_camera_set_cinematic_lighting
 extern "C" void scripted_camera_set_cinematic_lighting(long item_index)
 {
     real_matrix4x3 block;
@@ -551,7 +551,7 @@ extern "C" void scripted_camera_set_cinematic_lighting(long item_index)
     }
 }
 
-// @address 0x301180 scripted_camera_get_scene
+// @address 0x317028 scripted_camera_get_scene
 s_cinematic_scene *scripted_camera_get_scene(long cinematic_index, long scene_index) {
     s_cinematic_scene *result = 0;
     s_cinematic *cinematic = 0;
@@ -584,7 +584,7 @@ s_cinematic_scene *scripted_camera_get_scene(long cinematic_index, long scene_in
     return result;
 }
 
-// @address 0x301278 scripted_camera_is_object_valid_for_players
+// @address 0x317120 scripted_camera_is_object_valid_for_players
 bool scripted_camera_is_object_valid_for_players(long cinematic_index, long scene_index, long object_index) {
     bool result = false;
     s_cinematic_scene *scene = scripted_camera_get_scene(cinematic_index, scene_index);
@@ -634,7 +634,7 @@ void scripted_camera_set_animation_relative(long bsp_index, long camera_index, l
     }
 }
 
-// @address 0x292930 ?scripted_camera_get_deterministic_cluster_reference@@YA?AUs_cluster_reference@@XZ
+// @address 0x2a3d88 ?scripted_camera_get_deterministic_cluster_reference@@YA?AUs_cluster_reference@@XZ
 s_cluster_reference scripted_camera_get_deterministic_cluster_reference(void)
 {
     s_cluster_reference result;
@@ -675,7 +675,7 @@ s_cluster_reference scripted_camera_get_deterministic_cluster_reference(void)
 }
 
 
-// @address 0x292a18 ?scripted_camera_get_deterministic_animated_camera_matrix@@YA_NPAUreal_matrix4x3@@PAM@Z
+// @address 0x2a3e70 ?scripted_camera_get_deterministic_animated_camera_matrix@@YA_NPAUreal_matrix4x3@@PAM@Z
 bool scripted_camera_get_deterministic_animated_camera_matrix(real_matrix4x3 *matrix, float *time)
 {
     bool result = false;
@@ -740,7 +740,7 @@ bool scripted_camera_get_deterministic_animated_camera_matrix(real_matrix4x3 *ma
     return result;
 }
 
-// @address 0x292d28 ?scripted_camera_get_deterministic_cinematic_camera_matrix@@YAXPBUs_camera_frame@@PAUreal_matrix4x3@@@Z
+// @address 0x2a4180 ?scripted_camera_get_deterministic_cinematic_camera_matrix@@YAXPBUs_camera_frame@@PAUreal_matrix4x3@@@Z
 void scripted_camera_get_deterministic_cinematic_camera_matrix(const s_camera_frame *frame, real_matrix4x3 *matrix)
 {
     if (g_camera_script_globals->mode == 5) {
@@ -755,7 +755,7 @@ void scripted_camera_get_deterministic_cinematic_camera_matrix(const s_camera_fr
     }
 }
 inline float observer_suggested_field_of_view() { return g_observer_default_field_of_view; }
-// @address 0x292e38 ?scripted_camera_get_field_of_view@@YAMXZ
+// @address 0x2a4290 ?scripted_camera_get_field_of_view@@YAMXZ
 float scripted_camera_get_field_of_view(void)
 {
     float field_of_view = observer_suggested_field_of_view();
@@ -782,7 +782,7 @@ static __forceinline bool camera_scripting_valid_field_of_view(float field_of_vi
     return (bits[0] & 0x7f800000) != 0x7f800000
         && !(field_of_view < k_observer_field_of_view_minimum) && field_of_view <= k_observer_field_of_view_maximum;
 }
-// @address 0x291948 ?scripted_camera_set_field_of_view@@YAXMF@Z
+// @address 0x2a2da0 ?scripted_camera_set_field_of_view@@YAXMF@Z
 void scripted_camera_set_field_of_view(float field_of_view, short ticks)
 {
     float suggested = observer_suggested_field_of_view();
@@ -796,12 +796,12 @@ void scripted_camera_set_field_of_view(float field_of_view, short ticks)
         memset(&g_camera_script_globals->field_of_view_time, 0, 4 * sizeof(float));
 }
 
-// @address 0x291ab0 ?cinematic_camera_update_texture_camera@@YAXPAUs_camera_frame@@@Z
+// @address 0x2a2f08 ?cinematic_camera_update_texture_camera@@YAXPAUs_camera_frame@@@Z
 void cinematic_camera_update_texture_camera(s_camera_frame *frame)
 {
     real_matrix4x3 matrix;
     matrix4x3_from_point_and_vectors(&matrix, &frame->position, &frame->forward, &frame->up);
-    // match: 0x291ab0: pointer __restrict qualifier prevents alias reload
+    // match: 0x2a2f08: pointer __restrict qualifier prevents alias reload
     s_camera_script_globals::s_camera_track *__restrict flag_space = &g_camera_script_globals->camera_track;
     ::transform_into_flag_space(&matrix, flag_space->cutscene_flag_index);
     render_texture_camera_set_position_and_direction(
@@ -809,7 +809,7 @@ void cinematic_camera_update_texture_camera(s_camera_frame *frame)
 }
 
 
-// @address 0x290f80 ?scripted_camera_game_tick@@YAXXZ
+// @address 0x2a23d8 ?scripted_camera_game_tick@@YAXXZ
 void scripted_camera_game_tick(void)
 {
     g_camera_script_globals->animation_duration = g_camera_script_globals->animation_duration - 1 >= 0 ? g_camera_script_globals->animation_duration - 1 : 0;
@@ -843,7 +843,7 @@ void scripted_camera_game_tick(void)
     }
 }
 
-// @address 0x3015a0 scripted_camera_start_object_animation
+// @address 0x317448 scripted_camera_start_object_animation
 extern "C" void scripted_camera_start_object_animation(long cinematic_index, long scene_index, long scene_object_index,
     long object_index, long animation_name)
 {
@@ -878,7 +878,7 @@ static __forceinline long camera_scripting_object_animation_disabled(const s_cin
     return 0;
 }
 
-// @address 0x3016c8 scripted_camera_show_object
+// @address 0x317570 scripted_camera_show_object
 extern "C" void scripted_camera_show_object(long cinematic_index, long scene_index, long scene_object_index,
     short name_index, long object_index, long animation_name, bool flag)
 {
@@ -927,7 +927,7 @@ extern "C" void scripted_camera_show_object(long cinematic_index, long scene_ind
     if (!camera_scripting_object_animation_disabled(entry))
         scripted_camera_start_object_animation(cinematic_index, scene_index, scene_object_index, object_index, animation_name);
 }
-// @address 0x3018e0 scripted_camera_hide_object
+// @address 0x317788 scripted_camera_hide_object
 extern "C" void scripted_camera_hide_object(long cinematic_index, long scene_index, long scene_object_index, long object_index)
 {
     s_cinematic_scene *scene = scripted_camera_get_scene(cinematic_index, scene_index);
@@ -951,7 +951,7 @@ extern "C" void scripted_camera_hide_object(long cinematic_index, long scene_ind
     }
 }
 
-// @address 0x3019f0 scripted_camera_start_shot_sound
+// @address 0x317898 scripted_camera_start_shot_sound
 extern "C" void scripted_camera_start_shot_sound(long cinematic_index, long scene_index, long shot_index, long sound_index)
 {
     s_cinematic_scene *scene = scripted_camera_get_scene(cinematic_index, scene_index);
@@ -1073,7 +1073,7 @@ static __forceinline float camera_scripting_update_cosine(float angle)
     return (float)cos(angle);
 }
 
-// @address 0x291b40 ?scripted_camera_update@@YAXPAXPBUs_camera_control@@PAUs_observer_command@@@Z
+// @address 0x2a2f98 ?scripted_camera_update@@YAXPAXPBUs_camera_control@@PAUs_observer_command@@@Z
 void scripted_camera_update(void *, const s_camera_control *, s_observer_command *command_arg)
 {
     s_observer_command *command = command_arg;

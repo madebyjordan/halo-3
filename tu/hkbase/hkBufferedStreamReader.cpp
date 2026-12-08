@@ -1,22 +1,22 @@
 // hkbase/hkBufferedStreamReader.obj: from the records 0x60f4d8 0x60f5a8 0x60f668 0x60f730 0x60f7b8 0x60f828 0x60f840 0x60f868 0x60f890 0x60f8d0 0x60f900 0x60f970 0x60f9f0 0x60fa40 0x60fab0 0x60fb80
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x60f4d8 ?prepare_buffer_refill@phys_buffered_reader@@IAAXXZ
-// @address 0x60f5a8 ?refill_buffer@phys_buffered_reader@@MAA?AW4phys_result@@XZ
-// @address 0x60f668 ?read@phys_buffered_reader@@UAAHPAXH@Z
-// @address 0x60f730 ?skip@phys_buffered_reader@@UAAHH@Z
-// @address 0x60f7b8 ?is_stream_ok@phys_buffered_reader@@UBA?AVphys_bool@@XZ
-// @address 0x60f828 ?mark_supported@phys_buffered_reader@@UBA?AVphys_bool@@XZ
-// @address 0x60f840 ?set_stream_mark@phys_buffered_reader@@UAA?AW4phys_result@@H@Z
-// @address 0x60f868 ?rewind_to_mark@phys_buffered_reader@@UAA?AW4phys_result@@XZ
-// @address 0x60f890 ?seek_tell_supported@phys_buffered_reader@@UBA?AVphys_bool@@XZ
-// @address 0x60f8d0 ?seek@phys_buffered_reader@@UAA?AW4phys_result@@HW4seek_whence@phys_reader@@@Z
-// @address 0x60f900 ?tell@phys_buffered_reader@@UBAHXZ
-// @address 0x60f970 ??0Buffer@phys_buffered_reader@@QAA@H@Z
-// @address 0x60f9f0 ??1Buffer@phys_buffered_reader@@QAA@XZ
-// @address 0x60fa40 ??0phys_buffered_reader@@QAA@PAVphys_reader@@H@Z
-// @address 0x60fab0 ??1phys_buffered_reader@@UAA@XZ
-// @address 0x60fb80 ??_Gphys_buffered_reader@@UAAPAXI@Z
+// @address 0x6256d8 ?prepare_buffer_refill@phys_buffered_reader@@IAAXXZ
+// @address 0x6257a8 ?refill_buffer@phys_buffered_reader@@MAA?AW4phys_result@@XZ
+// @address 0x625868 ?read@phys_buffered_reader@@UAAHPAXH@Z
+// @address 0x625930 ?skip@phys_buffered_reader@@UAAHH@Z
+// @address 0x6259b8 ?is_stream_ok@phys_buffered_reader@@UBA?AVphys_bool@@XZ
+// @address 0x625a28 ?mark_supported@phys_buffered_reader@@UBA?AVphys_bool@@XZ
+// @address 0x625a40 ?set_stream_mark@phys_buffered_reader@@UAA?AW4phys_result@@H@Z
+// @address 0x625a68 ?rewind_to_mark@phys_buffered_reader@@UAA?AW4phys_result@@XZ
+// @address 0x625a90 ?seek_tell_supported@phys_buffered_reader@@UBA?AVphys_bool@@XZ
+// @address 0x625ad0 ?seek@phys_buffered_reader@@UAA?AW4phys_result@@HW4seek_whence@phys_reader@@@Z
+// @address 0x625b00 ?tell@phys_buffered_reader@@UBAHXZ
+// @address 0x625b70 ??0Buffer@phys_buffered_reader@@QAA@H@Z
+// @address 0x625bf0 ??1Buffer@phys_buffered_reader@@QAA@XZ
+// @address 0x625c40 ??0phys_buffered_reader@@QAA@PAVphys_reader@@H@Z
+// @address 0x625cb0 ??1phys_buffered_reader@@UAA@XZ
+// @address 0x625d80 ??_Gphys_buffered_reader@@UAAPAXI@Z
 #define PHYS_CONFIG_SIMD 1
 
 #include "phys/phys_base.h"

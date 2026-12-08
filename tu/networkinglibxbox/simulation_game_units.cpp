@@ -3,7 +3,7 @@
 #include "objects/object_definitions.h"
 // networkinglibxbox/simulation_game_units.obj: from the records 0x42d380 0x42d550 0x42d568 0x42e600 0x42e608 0x42e618 0x42e628 0x42e630 0x42e640 0x42e650 0x42e658 0x42e668 0x42e678 0x42e680 0x42e690 0x42e6e0 0x42e6e8 0x42e6f8 0x42e748 0x42e750 0x42e760 0x42e778 0x42e788 0x42e798 0x42e7a0 0x42e7b0 0x42e7c0 0x42e7c8 0x42e7d8 0x42e7e8 0x42e7f0 0x42e800 0x42e810 0x42e818 0x42e828 0x42e860 0x42e868 0x42e878 0x42e888 0x42e890 0x42e8a0 0x42e8a8 0x42e8b8 0x42e8c8 0x42e8d8 0x42e908 0x42ea58 0x42eb88 0x42f238 0x42f2a8 0x42f440 0x42fad0 0x42fbe0 0x42fc68 0x42fc70 0x42fce0 0x42fd70 0x42fe78 0x42fee8 0x430040 0x430738 0x430fd0 0x4311b0 0x4311b8 0x4311c8 0x431228 0x4313d0 0x431430 0x431470 0x4314d0 0x431590 0x4315f0 0x431608 0x431648 0x431838 0x431868 0x4318c8 0x431950 0x431a30 0x431c10 0x431c18 0x431c48 0x431ca8 0x431de8 0x431fb0 0x431ff0 0x4322d0 0x4322d8 0x432338 0x4324e0 0x432678 0x432b28 0x432b88 0x432bd8 0x432c80 0x432f30 0x432f38 0x432f40 0x432fa0 0x433018 0x433090 0x433120 0x433180 0x4332a8 0x433308 0x433320 0x433360 0x433400 0x433420 0x433480 0x4334f8 0x4335a0 0x433880 0x4338e0 0x4338f8 0x433940 0x433a08 0x433a68 0x709f28 0x70c7f0
 // @flags /TP /O2 /Oc
-// @address 0x2afd40 ?compare_unit_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0@Z
+// @address 0x2c5618 ?compare_unit_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0@Z
 #include "simulation/simulation_queue_event_types.h"
 #include "simulation/game_interface/simulation_game_units.h"
 #include "simulation/game_interface/simulation_game_map_variant.h"
@@ -108,25 +108,25 @@ union real_point3d;
 class c_bitstream;
 union real_rectangle3d;
 
-// @address 0x431608 ?event_payload_decode@c_simulation_unit_board_vehicle_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
-// @address 0x431838 ?minimum_required_bits@c_simulation_unit_grenade_initiate_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
-// @address 0x431868 ?write_description_to_string@c_simulation_unit_grenade_initiate_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
-// @address 0x4318c8 ?event_payload_encode@c_simulation_unit_grenade_initiate_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
-// @address 0x431950 ?event_payload_decode@c_simulation_unit_grenade_initiate_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
-// @address 0x431c18 ?minimum_required_bits@c_simulation_unit_grenade_release_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
-// @address 0x431c48 ?write_description_to_string@c_simulation_unit_grenade_release_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
-// @address 0x432b88 ?event_payload_encode@c_simulation_unit_melee_initiate_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
-// @address 0x432bd8 ?event_payload_decode@c_simulation_unit_melee_initiate_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_melee_initiate_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
-// @address 0x42d380 ?can_add_to_recent_list@c_game_engine_base_variant@@UBA_NXZ
-// @address 0x42d380 ?can_clear_change_request_desired@c_network_session_parameter_base@@MAA_NXZ
-// @address 0x42d380 ?can_set_peer_no_longer_requires_update@c_network_session_parameter_base@@MAA_NJ@Z
-// @address 0x42d380 ?parameter_data_ready_for_consumption@c_network_session_parameter_base@@MBA_NXZ
-// @address 0x42e680 ?event_type_name@c_simulation_unit_grenade_initiate_event_definition@@UAAPBDXZ
-// @address 0x42e7a0 ?event_type_name@c_simulation_unit_melee_clang_event_definition@@UAAPBDXZ
-// @address 0x42e7b0 ?event_requirements@c_simulation_unit_melee_clang_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
-// @address 0x48d94 ??_7c_simulation_unit_melee_clang_event_definition@@6B@
-// @address 0x48eac ??_7c_simulation_unit_equipment_pickup_event_definition@@6B@
+// @address 0x4482c8 ?event_payload_decode@c_simulation_unit_board_vehicle_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x4484f8 ?minimum_required_bits@c_simulation_unit_grenade_initiate_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x448528 ?write_description_to_string@c_simulation_unit_grenade_initiate_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x448588 ?event_payload_encode@c_simulation_unit_grenade_initiate_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x448610 ?event_payload_decode@c_simulation_unit_grenade_initiate_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x4488d0 ?minimum_required_bits@c_simulation_unit_grenade_release_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x448900 ?write_description_to_string@c_simulation_unit_grenade_release_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x449938 ?event_payload_encode@c_simulation_unit_melee_initiate_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x449988 ?event_payload_decode@c_simulation_unit_melee_initiate_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_melee_initiate_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?can_add_to_recent_list@c_game_engine_base_variant@@UBA_NXZ
+// @address 0x55a910 ?can_clear_change_request_desired@c_network_session_parameter_base@@MAA_NXZ
+// @address 0x55a910 ?can_set_peer_no_longer_requires_update@c_network_session_parameter_base@@MAA_NJ@Z
+// @address 0x55a910 ?parameter_data_ready_for_consumption@c_network_session_parameter_base@@MBA_NXZ
+// @address 0x445360 ?event_type_name@c_simulation_unit_grenade_initiate_event_definition@@UAAPBDXZ
+// @address 0x4454d0 ?event_type_name@c_simulation_unit_melee_clang_event_definition@@UAAPBDXZ
+// @address 0x4454c0 ?event_requirements@c_simulation_unit_melee_clang_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4959c ??_7c_simulation_unit_melee_clang_event_definition@@6B@
+// @address 0x496b4 ??_7c_simulation_unit_equipment_pickup_event_definition@@6B@
 
 
 
@@ -213,37 +213,37 @@ struct s_simulation_unit_creation_data : s_simulation_object_creation_data {
 struct s_simulation_unit_creation_state : s_simulation_object_state_data {
     short player_absolute_index;
 };
-// @address 0x40d178 ?object_update_decode@c_simulation_object_entity_definition@@KA_N_NPAKPAUs_simulation_object_state_data@@PAVc_bitstream@@0@Z
-// @address 0x40d840 ?object_state_compare@c_simulation_object_entity_definition@@KA_NPAUs_simulation_object_state_data@@0@Z
-// @address 0x42e600 ?event_type@c_simulation_unit_enter_vehicle_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x42e608 ?event_type_name@c_simulation_unit_enter_vehicle_event_definition@@UAAPBDXZ
-// @address 0x3fc550 ?payload_size@c_simulation_unit_enter_vehicle_event_definition@@UAAJXZ
-// @address 0x42e630 ?event_type_name@c_simulation_unit_exit_vehicle_event_definition@@UAAPBDXZ
-// @address 0x42e650 ?payload_size@c_simulation_unit_exit_vehicle_event_definition@@UAAJXZ
-// @address 0x42e658 ?event_type_name@c_simulation_unit_board_vehicle_event_definition@@UAAPBDXZ
-// @address 0x3fc550 ?payload_size@c_simulation_unit_board_vehicle_event_definition@@UAAJXZ
-// @address 0x42e6e0 ?event_type@c_simulation_unit_grenade_release_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x42e748 ?event_type@c_simulation_unit_melee_initiate_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x42e750 ?event_type_name@c_simulation_unit_melee_initiate_event_definition@@UAAPBDXZ
-// @address 0x42e778 ?event_type_name@c_simulation_unit_melee_damage_event_definition@@UAAPBDXZ
-// @address 0x42e798 ?event_type@c_simulation_unit_melee_clang_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x42e7c0 ?event_type@c_simulation_vehicle_flip_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x42e7c8 ?event_type_name@c_simulation_vehicle_flip_event_definition@@UAAPBDXZ
-// @address 0x42e7e8 ?event_type@c_simulation_vehicle_trick_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x42e7f0 ?event_type_name@c_simulation_vehicle_trick_event_definition@@UAAPBDXZ
-// @address 0x42e810 ?event_type@c_simulation_unit_pickup_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x42e818 ?event_type_name@c_simulation_unit_pickup_event_definition@@UAAPBDXZ
-// @address 0x42e860 ?event_type@c_simulation_unit_equipment_use_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x42e868 ?event_type_name@c_simulation_unit_equipment_use_event_definition@@UAAPBDXZ
-// @address 0x431430 ?event_payload_encode@c_simulation_unit_exit_vehicle_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
-// @address 0x4315f0 ?event_payload_encode@c_simulation_unit_board_vehicle_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
-// @address 0x431c10 ?payload_size@c_simulation_unit_grenade_release_event_definition@@UAAJXZ
-// @address 0x431c10 ?payload_size@c_simulation_unit_melee_damage_event_definition@@UAAJXZ
-// @address 0x433180 ?apply_game_event@c_simulation_vehicle_flip_event_definition@@UAA_NJPBJJPBX@Z
-// @address 0x433308 ?event_payload_encode@c_simulation_vehicle_trick_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
-// @address 0x433320 ?event_payload_decode@c_simulation_vehicle_trick_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
-// @address 0x433400 ?minimum_required_bits@c_simulation_unit_pickup_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
-// @address 0x433480 ?event_payload_encode@c_simulation_unit_pickup_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x423c70 ?object_update_decode@c_simulation_object_entity_definition@@KA_N_NPAKPAUs_simulation_object_state_data@@PAVc_bitstream@@0@Z
+// @address 0x424340 ?object_state_compare@c_simulation_object_entity_definition@@KA_NPAUs_simulation_object_state_data@@0@Z
+// @address 0x445338 ?event_type@c_simulation_unit_enter_vehicle_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x445340 ?event_type_name@c_simulation_unit_enter_vehicle_event_definition@@UAAPBDXZ
+// @address 0x415240 ?payload_size@c_simulation_unit_enter_vehicle_event_definition@@UAAJXZ
+// @address 0x445360 ?event_type_name@c_simulation_unit_exit_vehicle_event_definition@@UAAPBDXZ
+// @address 0x415190 ?payload_size@c_simulation_unit_exit_vehicle_event_definition@@UAAJXZ
+// @address 0x445380 ?event_type_name@c_simulation_unit_board_vehicle_event_definition@@UAAPBDXZ
+// @address 0x415240 ?payload_size@c_simulation_unit_board_vehicle_event_definition@@UAAJXZ
+// @address 0x445400 ?event_type@c_simulation_unit_grenade_release_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x414ef8 ?event_type@c_simulation_unit_melee_initiate_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x445488 ?event_type_name@c_simulation_unit_melee_initiate_event_definition@@UAAPBDXZ
+// @address 0x4454b0 ?event_type_name@c_simulation_unit_melee_damage_event_definition@@UAAPBDXZ
+// @address 0x4454a8 ?event_type@c_simulation_unit_melee_clang_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x1d10e0 ?event_type@c_simulation_vehicle_flip_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x4454f0 ?event_type_name@c_simulation_vehicle_flip_event_definition@@UAAPBDXZ
+// @address 0x451648 ?event_type@c_simulation_vehicle_trick_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x4454d0 ?event_type_name@c_simulation_vehicle_trick_event_definition@@UAAPBDXZ
+// @address 0x43fd28 ?event_type@c_simulation_unit_pickup_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x445558 ?event_type_name@c_simulation_unit_pickup_event_definition@@UAAPBDXZ
+// @address 0x440528 ?event_type@c_simulation_unit_equipment_use_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x445590 ?event_type_name@c_simulation_unit_equipment_use_event_definition@@UAAPBDXZ
+// @address 0x4480f0 ?event_payload_encode@c_simulation_unit_exit_vehicle_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x4482b0 ?event_payload_encode@c_simulation_unit_board_vehicle_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x448f88 ?payload_size@c_simulation_unit_grenade_release_event_definition@@UAAJXZ
+// @address 0x448f88 ?payload_size@c_simulation_unit_melee_damage_event_definition@@UAAJXZ
+// @address 0x449f30 ?apply_game_event@c_simulation_vehicle_flip_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x44a0b8 ?event_payload_encode@c_simulation_vehicle_trick_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x44a0d0 ?event_payload_decode@c_simulation_vehicle_trick_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x44a1b0 ?minimum_required_bits@c_simulation_unit_pickup_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x44a230 ?event_payload_encode@c_simulation_unit_pickup_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 
 
 class c_bitstream;
@@ -255,17 +255,17 @@ static __forceinline long player_appearance_required_bits() { return 60; }
 
 
 struct cache_file_tag_instance;
-// @address 0xedff8 ?action_submit@@YA_NJPBUaction_request@@@Z
+// @address 0xfdec0 ?action_submit@@YA_NJPBUaction_request@@@Z
 struct action_request;
 
-// @address 0x42d550 ?entity_creation_encode@c_simulation_map_variant_group_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
+// @address 0x444288 ?entity_creation_encode@c_simulation_map_variant_group_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
 void c_simulation_map_variant_group_entity_definition::entity_creation_encode(long size, const void *creation_data,
     const s_simulation_view_telemetry_data *telemetry, c_bitstream *packet, bool final_update)
 {
     packet->write_integer("integer", *static_cast<const long *>(creation_data), 32);
 }
 
-// @address 0x42d568 ?entity_creation_decode@c_simulation_map_variant_group_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x4442a0 ?entity_creation_decode@c_simulation_map_variant_group_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_map_variant_group_entity_definition::entity_creation_decode(long size, void *creation_data,
     c_bitstream *packet, bool final_update)
 {
@@ -332,7 +332,7 @@ e_simulation_event_type c_simulation_unit_grenade_release_event_definition::even
     return _simulation_event_type_unit_grenade_release;
 }
 
-// @address 0x42e6e8 ?event_type_name@c_simulation_unit_grenade_release_event_definition@@UAAPBDXZ
+// @address 0x445408 ?event_type_name@c_simulation_unit_grenade_release_event_definition@@UAAPBDXZ
 const char *c_simulation_unit_grenade_release_event_definition::event_type_name()
 {
     return "unit_throw_release";
@@ -368,13 +368,13 @@ const char * c_simulation_unit_melee_clang_event_definition::event_type_name()
     return "unit_melee_clang";
 }
 
-// @address 0x429c18 ?payload_size@c_simulation_unit_melee_clang_event_definition@@UAAJXZ
+// @address 0x440988 ?payload_size@c_simulation_unit_melee_clang_event_definition@@UAAJXZ
 long c_simulation_unit_melee_clang_event_definition::payload_size() { return 28; }
-// @address 0x42d298 ?number_of_entity_references@c_simulation_unit_melee_clang_event_definition@@UAAJXZ
+// @address 0x1c3400 ?number_of_entity_references@c_simulation_unit_melee_clang_event_definition@@UAAJXZ
 long c_simulation_unit_melee_clang_event_definition::number_of_entity_references() { return 0; }
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_melee_clang_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_melee_clang_event_definition@@UAA_NXZ
 bool c_simulation_unit_melee_clang_event_definition::reference_delays_entity_deletion() { return false; }
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_melee_clang_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_melee_clang_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_melee_clang_event_definition::event_can_be_transmitted(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return true; }
 
@@ -389,7 +389,7 @@ s_simulation_event_requirements c_simulation_unit_melee_clang_event_definition::
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_melee_clang_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_melee_clang_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_melee_clang_event_definition::prepare_event_data_for_gameworld(long, void *) {}
 
 // 0x42e7c0
@@ -439,37 +439,37 @@ const char *c_simulation_unit_equipment_use_event_definition::event_type_name()
     return "unit_equipment_use";
 }
 
-// @address 0x42e888 ?event_type@c_simulation_unit_equipment_pickup_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x445578 ?event_type@c_simulation_unit_equipment_pickup_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_unit_equipment_pickup_event_definition::event_type()
 {
     return _simulation_event_type_unit_equipment_pickup;
 }
 
-// @address 0x42e890 ?event_type_name@c_simulation_unit_equipment_pickup_event_definition@@UAAPBDXZ
+// @address 0x445590 ?event_type_name@c_simulation_unit_equipment_pickup_event_definition@@UAAPBDXZ
 const char *c_simulation_unit_equipment_pickup_event_definition::event_type_name()
 {
     return "unit_equipment_pickup";
 }
 
-// @address 0x3fc598 ?payload_size@c_simulation_unit_equipment_pickup_event_definition@@UAAJXZ
+// @address 0x415268 ?payload_size@c_simulation_unit_equipment_pickup_event_definition@@UAAJXZ
 long c_simulation_unit_equipment_pickup_event_definition::payload_size() { return 2; }
-// @address 0x3fc598 ?number_of_entity_references@c_simulation_unit_equipment_pickup_event_definition@@UAAJXZ
+// @address 0x415268 ?number_of_entity_references@c_simulation_unit_equipment_pickup_event_definition@@UAAJXZ
 long c_simulation_unit_equipment_pickup_event_definition::number_of_entity_references() { return 2; }
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_equipment_pickup_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_equipment_pickup_event_definition@@UAA_NXZ
 bool c_simulation_unit_equipment_pickup_event_definition::reference_delays_entity_deletion() { return false; }
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_equipment_pickup_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_equipment_pickup_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_equipment_pickup_event_definition::event_can_be_transmitted(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return true; }
-// @address 0x42d298 ?minimum_required_bits@c_simulation_unit_equipment_pickup_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x1c3400 ?minimum_required_bits@c_simulation_unit_equipment_pickup_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_unit_equipment_pickup_event_definition::minimum_required_bits(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return 0; }
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_equipment_pickup_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_equipment_pickup_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_equipment_pickup_event_definition::calculate_relevance(
     const c_replication_outgoing_event *event, const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
-// @address 0x42e7d8 ?event_requirements@c_simulation_unit_equipment_pickup_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4454e0 ?event_requirements@c_simulation_unit_equipment_pickup_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_equipment_pickup_event_definition::event_requirements(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *)
 {
@@ -480,48 +480,48 @@ s_simulation_event_requirements c_simulation_unit_equipment_pickup_event_definit
     requirements.minimum_required_bits = 0;
     return requirements;
 }
-// @address 0x5bec98 ?event_payload_encode@c_simulation_unit_equipment_pickup_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x233de8 ?event_payload_encode@c_simulation_unit_equipment_pickup_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_unit_equipment_pickup_event_definition::event_payload_encode(long, const void *, c_bitstream *, bool) {}
-// @address 0x42d380 ?event_payload_decode@c_simulation_unit_equipment_pickup_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x55a910 ?event_payload_decode@c_simulation_unit_equipment_pickup_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_unit_equipment_pickup_event_definition::event_payload_decode(long, void *, c_bitstream *, bool) { return true; }
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_equipment_pickup_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_equipment_pickup_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_equipment_pickup_event_definition::prepare_event_data_for_gameworld(long, void *) {}
 
 // 0x42e8a0
-// @address 0x42e8a0 ?entity_type@c_simulation_unit_entity_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x450a60 ?entity_type@c_simulation_unit_entity_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_unit_entity_definition::entity_type()
 {
     return _simulation_entity_type_unit;
 }
 
 // 0x42e8a8
-// @address 0x42e8a8 ?entity_type_name@c_simulation_unit_entity_definition@@UAAPBDXZ
+// @address 0x445590 ?entity_type_name@c_simulation_unit_entity_definition@@UAAPBDXZ
 const char *c_simulation_unit_entity_definition::entity_type_name()
 {
     return "unit";
 }
 
 // 0x42e8b8
-// @address 0x42e8b8 ?state_data_size@c_simulation_unit_entity_definition@@UAAJXZ
+// @address 0x4455a0 ?state_data_size@c_simulation_unit_entity_definition@@UAAJXZ
 long c_simulation_unit_entity_definition::state_data_size()
 {
     return sizeof(s_simulation_unit_state_data);
 }
 
-// @address 0x42d280 ?update_flag_count@c_simulation_unit_entity_definition@@UAAJXZ
+// @address 0x415870 ?update_flag_count@c_simulation_unit_entity_definition@@UAAJXZ
 long c_simulation_unit_entity_definition::update_flag_count()
 {
     return 32;
 }
 
-// @address 0x42e8c8 ?initial_update_mask@c_simulation_unit_entity_definition@@UAAKXZ
+// @address 0x4455a8 ?initial_update_mask@c_simulation_unit_entity_definition@@UAAKXZ
 unsigned long c_simulation_unit_entity_definition::initial_update_mask()
 {
     return 0xB7FFDB3F;
 }
 
 // 0x42e908
-// @address 0x42e908 ?build_object_creation_data@c_simulation_unit_entity_definition@@UAAXJJPAX@Z
+// @address 0x4455e8 ?build_object_creation_data@c_simulation_unit_entity_definition@@UAAXJJPAX@Z
 void c_simulation_unit_entity_definition::build_object_creation_data(long object_index, long creation_data_size, void *creation_data)
 {
     s_simulation_unit_creation_data *unit_creation = (s_simulation_unit_creation_data *)creation_data;
@@ -546,7 +546,7 @@ void c_simulation_unit_entity_definition::build_object_creation_data(long object
 }
 
 // 0x42ea58
-// @address 0x42ea58 ?build_baseline_state_data@c_simulation_unit_entity_definition@@UAA_NJPBXJPAX@Z
+// @address 0x445738 ?build_baseline_state_data@c_simulation_unit_entity_definition@@UAA_NJPBXJPAX@Z
 bool c_simulation_unit_entity_definition::build_baseline_state_data(long creation_data_size, const void *creation_data, long state_data_size, void *state_data)
 {
     s_simulation_unit_state_data *state = (s_simulation_unit_state_data *)state_data;
@@ -588,7 +588,7 @@ bool c_simulation_unit_entity_definition::build_baseline_state_data(long creatio
 }
 
 // 0x42f238
-// @address 0x42f238 ?prepare_state_data_for_gameworld@c_simulation_unit_entity_definition@@UAAXKJPAX@Z
+// @address 0x445f18 ?prepare_state_data_for_gameworld@c_simulation_unit_entity_definition@@UAAXKJPAX@Z
 void c_simulation_unit_entity_definition::prepare_state_data_for_gameworld(unsigned long update_mask, long state_data_size, void *state_data)
 {
     s_simulation_unit_state_data *state = (s_simulation_unit_state_data *)state_data;
@@ -604,7 +604,7 @@ void c_simulation_unit_entity_definition::prepare_state_data_for_gameworld(unsig
 }
 
 // 0x42fbe0
-// @address 0xa0538 ?action_executing@@YA_NJW4e_action@@@Z
+// @address 0xb0318 ?action_executing@@YA_NJW4e_action@@@Z
 
 static __forceinline unit_datum *simulation_unit_promote_datum(long object_index)
 {
@@ -623,7 +623,7 @@ static __forceinline void simulation_unit_promote_detach(long object_index)
     unit->unit.simulation_actor_starting_location_index = -1;
 }
 
-// @address 0x42fad0 ?promote_object_to_authority@c_simulation_unit_entity_definition@@UAA_NJ@Z
+// @address 0x4467b0 ?promote_object_to_authority@c_simulation_unit_entity_definition@@UAA_NJ@Z
 bool c_simulation_unit_entity_definition::promote_object_to_authority(long object_index)
 {
     unit_datum *unit = simulation_unit_promote_datum(object_index);
@@ -650,7 +650,7 @@ bool c_simulation_unit_entity_definition::promote_object_to_authority(long objec
     return true;
 }
 
-// @address 0x42fbe0 ?entity_can_be_created@c_simulation_unit_entity_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4468c0 ?entity_can_be_created@c_simulation_unit_entity_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_entity_definition::entity_can_be_created(const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry)
 {
  bool result=true;
@@ -665,14 +665,14 @@ bool c_simulation_unit_entity_definition::entity_can_be_created(const s_simulati
 }
 
 // 0x42fc68
-// @address 0x42fc68 ?creation_minimum_required_bits@c_simulation_unit_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x446948 ?creation_minimum_required_bits@c_simulation_unit_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_unit_entity_definition::creation_minimum_required_bits(const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry)
 {
     return object_creation_required_bits() + player_appearance_required_bits() + 38;
 }
 
 // 0x42fc70
-// @address 0x42fc70 ?write_creation_description_to_string@c_simulation_unit_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
+// @address 0x446950 ?write_creation_description_to_string@c_simulation_unit_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
 void c_simulation_unit_entity_definition::write_creation_description_to_string(
     const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry, long buffer_size, char *buffer)
 {
@@ -682,7 +682,7 @@ void c_simulation_unit_entity_definition::write_creation_description_to_string(
 }
 
 // 0x42fe78
-// @address 0x42fe78 ?rotate_entity_indices@c_simulation_unit_entity_definition@@UAAXPBUs_simulation_entity@@@Z
+// @address 0x446b58 ?rotate_entity_indices@c_simulation_unit_entity_definition@@UAAXPBUs_simulation_entity@@@Z
 void c_simulation_unit_entity_definition::rotate_entity_indices(const s_simulation_entity *entity)
 {
     s_simulation_unit_state_data *state_data = (s_simulation_unit_state_data *)entity->state_data;
@@ -703,7 +703,7 @@ void c_simulation_unit_entity_definition::rotate_entity_indices(const s_simulati
 }
 
 // 0x42fee8
-// @address 0x42fee8 ?update_minimum_required_bits@c_simulation_unit_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x446bc8 ?update_minimum_required_bits@c_simulation_unit_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
 long c_simulation_unit_entity_definition::update_minimum_required_bits(const s_simulation_entity *entity, const s_entity_update_data *update)
 {
     unsigned long update_mask = update->update_mask;
@@ -763,7 +763,7 @@ long c_simulation_unit_entity_definition::update_minimum_required_bits(const s_s
 }
 
 // 0x4311b8
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_melee_damage_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_melee_damage_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_melee_damage_event_definition::calculate_relevance(
     const c_replication_outgoing_event *event, const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
@@ -772,7 +772,7 @@ float c_simulation_unit_melee_damage_event_definition::calculate_relevance(
 }
 
 // 0x4311c8
-// @address 0x4311c8 ?write_description_to_string@c_simulation_unit_enter_vehicle_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x447e90 ?write_description_to_string@c_simulation_unit_enter_vehicle_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_unit_enter_vehicle_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -780,7 +780,7 @@ void c_simulation_unit_enter_vehicle_event_definition::write_description_to_stri
 }
 
 // 0x4313d0
-// @address 0x4313d0 ?write_description_to_string@c_simulation_unit_exit_vehicle_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x448090 ?write_description_to_string@c_simulation_unit_exit_vehicle_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_unit_exit_vehicle_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -796,7 +796,7 @@ void c_simulation_unit_exit_vehicle_event_definition::event_payload_encode(long 
 }
 
 // 0x431470
-// @address 0x431470 ?event_payload_decode@c_simulation_unit_exit_vehicle_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x448130 ?event_payload_decode@c_simulation_unit_exit_vehicle_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_unit_exit_vehicle_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool quantize)
 {
     s_simulation_unit_exit_vehicle_event_data *event_data = (s_simulation_unit_exit_vehicle_event_data *)payload;
@@ -806,7 +806,7 @@ bool c_simulation_unit_exit_vehicle_event_definition::event_payload_decode(long 
 }
 
 // 0x431590
-// @address 0x431590 ?write_description_to_string@c_simulation_unit_board_vehicle_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x448250 ?write_description_to_string@c_simulation_unit_board_vehicle_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_unit_board_vehicle_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -907,7 +907,7 @@ void c_simulation_unit_grenade_release_event_definition::write_description_to_st
 }
 
 // 0x431fb0
-// @address 0x431fb0 ?prepare_event_data_for_gameworld@c_simulation_unit_grenade_release_event_definition@@UAAXJPAX@Z
+// @address 0x448c68 ?prepare_event_data_for_gameworld@c_simulation_unit_grenade_release_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_grenade_release_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
     s_simulation_unit_grenade_release_event_data *grenade = (s_simulation_unit_grenade_release_event_data *)payload;
@@ -922,7 +922,7 @@ long c_simulation_unit_melee_damage_event_definition::payload_size()
 }
 
 // 0x4322d8
-// @address 0x4322d8 ?write_description_to_string@c_simulation_unit_melee_damage_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x448f98 ?write_description_to_string@c_simulation_unit_melee_damage_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_unit_melee_damage_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -930,7 +930,7 @@ void c_simulation_unit_melee_damage_event_definition::write_description_to_strin
 }
 
 // 0x432b28
-// @address 0x432b28 ?write_description_to_string@c_simulation_unit_melee_initiate_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x4498d8 ?write_description_to_string@c_simulation_unit_melee_initiate_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_unit_melee_initiate_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -961,7 +961,7 @@ union real_point3d;
 union real_rectangle3d;
 
 
-// @address 0x432f30 ?minimum_required_bits@c_simulation_unit_melee_clang_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x449ce0 ?minimum_required_bits@c_simulation_unit_melee_clang_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_unit_melee_clang_event_definition::minimum_required_bits(const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *)
 {
     return 67;
@@ -970,14 +970,14 @@ long c_simulation_unit_melee_clang_event_definition::minimum_required_bits(const
 namespace {
 }
 
-// @address 0x432f38 ?calculate_relevance@c_simulation_unit_melee_clang_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x449ce8 ?calculate_relevance@c_simulation_unit_melee_clang_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_melee_clang_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float maximum_distance)
 {
     return simulation_calculate_position_relevance(&((const s_simulation_unit_melee_clang_event_data *)event)->position, maximum_distance, telemetry);
 }
 
-// @address 0x432f40 ?write_description_to_string@c_simulation_unit_melee_clang_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x449cf0 ?write_description_to_string@c_simulation_unit_melee_clang_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_unit_melee_clang_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float maximum_distance, long buffer_size, char *buffer)
 {
@@ -985,7 +985,7 @@ void c_simulation_unit_melee_clang_event_definition::write_description_to_string
 }
 
 // 0x433120
-// @address 0x433120 ?write_description_to_string@c_simulation_vehicle_flip_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x449ed0 ?write_description_to_string@c_simulation_vehicle_flip_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_vehicle_flip_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -1016,7 +1016,7 @@ bool c_simulation_vehicle_flip_event_definition::apply_game_event(long reference
 }
 
 // 0x4332a8
-// @address 0x4332a8 ?write_description_to_string@c_simulation_vehicle_trick_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x44a058 ?write_description_to_string@c_simulation_vehicle_trick_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_vehicle_trick_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -1051,7 +1051,7 @@ long c_simulation_unit_pickup_event_definition::minimum_required_bits(
 }
 
 // 0x433420
-// @address 0x433420 ?write_description_to_string@c_simulation_unit_pickup_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x44a1d0 ?write_description_to_string@c_simulation_unit_pickup_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_unit_pickup_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -1087,7 +1087,7 @@ static __forceinline void simulation_unit_read_raw_data(c_bitstream *stream, con
     }
 }
 
-// @address 0x4334f8 ?event_payload_decode@c_simulation_unit_pickup_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x44a2a8 ?event_payload_decode@c_simulation_unit_pickup_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_unit_pickup_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool quantize)
 {
     s_simulation_unit_pickup_event_data *event_data = (s_simulation_unit_pickup_event_data *)payload;
@@ -1099,7 +1099,7 @@ bool c_simulation_unit_pickup_event_definition::event_payload_decode(long payloa
 }
 
 // 0x433880
-// @address 0x433880 ?write_description_to_string@c_simulation_unit_equipment_use_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x44a630 ?write_description_to_string@c_simulation_unit_equipment_use_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_unit_equipment_use_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -1107,7 +1107,7 @@ void c_simulation_unit_equipment_use_event_definition::write_description_to_stri
 }
 
 // 0x4338e0
-// @address 0x4338e0 ?event_payload_encode@c_simulation_unit_equipment_use_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x44a690 ?event_payload_encode@c_simulation_unit_equipment_use_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_unit_equipment_use_event_definition::event_payload_encode(long payload_size, const void *payload, c_bitstream *packet, bool quantize)
 {
     const s_simulation_unit_equipment_use_event_data *event_data = (const s_simulation_unit_equipment_use_event_data *)payload;
@@ -1115,7 +1115,7 @@ void c_simulation_unit_equipment_use_event_definition::event_payload_encode(long
 }
 
 // 0x4338f8
-// @address 0x4338f8 ?event_payload_decode@c_simulation_unit_equipment_use_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x44a6a8 ?event_payload_decode@c_simulation_unit_equipment_use_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_unit_equipment_use_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool quantize)
 {
     s_simulation_unit_equipment_use_event_data *event_data = (s_simulation_unit_equipment_use_event_data *)payload;
@@ -1123,14 +1123,14 @@ bool c_simulation_unit_equipment_use_event_definition::event_payload_decode(long
     return true;
 }
 
-// @address 0x433a08 ?write_description_to_string@c_simulation_unit_equipment_pickup_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x44a7b8 ?write_description_to_string@c_simulation_unit_equipment_pickup_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_unit_equipment_pickup_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
     csnzprintf(buffer, buffer_size, "unit-equipment-pickup : relevance=%5.3f", calculate_relevance(event, telemetry, relevance));
 }
 
-// @address 0x433a68 ?apply_game_event@c_simulation_unit_equipment_pickup_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x44a818 ?apply_game_event@c_simulation_unit_equipment_pickup_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_equipment_pickup_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     long unit_index = simulation_gamestate_entity_try_and_get_object_index(references[0], 0x1003);
@@ -1146,7 +1146,7 @@ bool c_simulation_unit_equipment_pickup_event_definition::apply_game_event(long 
 }
 
 
-// @address 0x42fd70 ?entity_creation_decode@c_simulation_unit_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x446a50 ?entity_creation_decode@c_simulation_unit_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_unit_entity_definition::entity_creation_decode(long creation_data_size, void *creation_data, c_bitstream *packet, bool flag)
 {
     s_simulation_unit_creation_data *data = (s_simulation_unit_creation_data *)creation_data;
@@ -1172,7 +1172,7 @@ bool c_simulation_unit_entity_definition::entity_creation_decode(long creation_d
 
 
 
-// @address 0x42fce0 ?entity_creation_encode@c_simulation_unit_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
+// @address 0x4469c0 ?entity_creation_encode@c_simulation_unit_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
 void c_simulation_unit_entity_definition::entity_creation_encode(long creation_data_size, const void *creation_data,
     const s_simulation_view_telemetry_data *telemetry, c_bitstream *packet, bool quantize)
 {
@@ -1189,7 +1189,7 @@ void c_simulation_unit_entity_definition::entity_creation_encode(long creation_d
 namespace {
 }
 
-// @address 0x4314d0 ?apply_game_event@c_simulation_unit_exit_vehicle_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x448190 ?apply_game_event@c_simulation_unit_exit_vehicle_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_exit_vehicle_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_unit_exit_vehicle_event_data *event_data = (const s_simulation_unit_exit_vehicle_event_data *)payload;
@@ -1208,7 +1208,7 @@ bool c_simulation_unit_exit_vehicle_event_definition::apply_game_event(long refe
     return result;
 }
 
-// @address 0x431648 ?apply_game_event@c_simulation_unit_board_vehicle_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x448308 ?apply_game_event@c_simulation_unit_board_vehicle_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_board_vehicle_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_unit_board_vehicle_event_data *event_data = (const s_simulation_unit_board_vehicle_event_data *)payload;
@@ -1258,7 +1258,7 @@ bool c_simulation_unit_board_vehicle_event_definition::apply_game_event(long ref
     return result;
 }
 
-// @address 0x431228 ?apply_game_event@c_simulation_unit_enter_vehicle_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x447ef0 ?apply_game_event@c_simulation_unit_enter_vehicle_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_enter_vehicle_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_unit_enter_vehicle_event_data *event_data = (const s_simulation_unit_enter_vehicle_event_data *)payload;
@@ -1298,7 +1298,7 @@ namespace {
 
 const float k_simulation_game_units_quantize_maximum = 1.0f;
 const float k_simulation_game_units_quantize_minimum = 0.0f;
-// @address 0x432338 ?event_payload_encode@c_simulation_unit_melee_damage_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x448ff8 ?event_payload_encode@c_simulation_unit_melee_damage_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_unit_melee_damage_event_definition::event_payload_encode(long payload_size, const void *payload, c_bitstream *packet, bool quantize)
 {
     const s_simulation_unit_melee_damage_event_data *event_data = (const s_simulation_unit_melee_damage_event_data *)payload;
@@ -1340,7 +1340,7 @@ static __forceinline void simulation_game_units_unit_set_desired_grenade_type(lo
 }
 }
 
-// @address 0x431a30 ?apply_game_event@c_simulation_unit_grenade_initiate_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x4486f0 ?apply_game_event@c_simulation_unit_grenade_initiate_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_grenade_initiate_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_unit_grenade_initiate_event_data *event_data = (const s_simulation_unit_grenade_initiate_event_data *)payload;
@@ -1384,7 +1384,7 @@ bool c_simulation_unit_grenade_initiate_event_definition::apply_game_event(long 
     return result;
 }
 
-// @address 0x431ca8 ?event_payload_encode@c_simulation_unit_grenade_release_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x448960 ?event_payload_encode@c_simulation_unit_grenade_release_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_unit_grenade_release_event_definition::event_payload_encode(long payload_size, const void *payload, c_bitstream *packet, bool quantize)
 {
     const s_simulation_unit_grenade_release_event_data *event_data = (const s_simulation_unit_grenade_release_event_data *)payload;
@@ -1409,7 +1409,7 @@ void c_simulation_unit_grenade_release_event_definition::event_payload_encode(lo
     }
 }
 
-// @address 0x431ff0 ?apply_game_event@c_simulation_unit_grenade_release_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x448ca8 ?apply_game_event@c_simulation_unit_grenade_release_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_grenade_release_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_unit_grenade_release_event_data *event_data = (const s_simulation_unit_grenade_release_event_data *)payload;
@@ -1476,7 +1476,7 @@ bool c_simulation_unit_grenade_release_event_definition::apply_game_event(long r
 }
 
 
-// @address 0x4324e0 ?event_payload_decode@c_simulation_unit_melee_damage_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x4491a0 ?event_payload_decode@c_simulation_unit_melee_damage_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_unit_melee_damage_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool quantize)
 {
     s_simulation_unit_melee_damage_event_data *event_data = (s_simulation_unit_melee_damage_event_data *)payload;
@@ -1520,7 +1520,7 @@ static __forceinline void simulation_game_units_interrupt_action(long unit_index
 }
 }
 
-// @address 0x432c80 ?apply_game_event@c_simulation_unit_melee_initiate_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x449a30 ?apply_game_event@c_simulation_unit_melee_initiate_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_melee_initiate_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_unit_melee_initiate_event_data *event_data = (const s_simulation_unit_melee_initiate_event_data *)payload;
@@ -1568,7 +1568,7 @@ bool c_simulation_unit_melee_initiate_event_definition::apply_game_event(long re
 
 
 
-// @address 0x432fa0 ?event_payload_encode@c_simulation_unit_melee_clang_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x449d50 ?event_payload_encode@c_simulation_unit_melee_clang_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_unit_melee_clang_event_definition::event_payload_encode(long payload_size, const void *payload, c_bitstream *packet, bool quantize)
 {
     const s_simulation_unit_melee_clang_event_data *event_data = (const s_simulation_unit_melee_clang_event_data *)payload;
@@ -1577,7 +1577,7 @@ void c_simulation_unit_melee_clang_event_definition::event_payload_encode(long p
     packet->write_integer("direction", bitstream_encode_unit_vector(&event_data->direction), 19);
 }
 
-// @address 0x433018 ?event_payload_decode@c_simulation_unit_melee_clang_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x449dc8 ?event_payload_decode@c_simulation_unit_melee_clang_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_unit_melee_clang_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool quantize)
 {
     s_simulation_unit_melee_clang_event_data *event_data = (s_simulation_unit_melee_clang_event_data *)payload;
@@ -1588,7 +1588,7 @@ bool c_simulation_unit_melee_clang_event_definition::event_payload_decode(long p
     return true;
 }
 
-// @address 0x433090 ?apply_game_event@c_simulation_unit_melee_clang_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x449e40 ?apply_game_event@c_simulation_unit_melee_clang_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_melee_clang_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_unit_melee_clang_event_data *event_data = (const s_simulation_unit_melee_clang_event_data *)payload;
@@ -1601,7 +1601,7 @@ bool c_simulation_unit_melee_clang_event_definition::apply_game_event(long refer
     return result;
 }
 
-// @address 0x433360 ?apply_game_event@c_simulation_vehicle_trick_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x44a110 ?apply_game_event@c_simulation_vehicle_trick_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_vehicle_trick_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_vehicle_trick_event_data *event_data = (const s_simulation_vehicle_trick_event_data *)payload;
@@ -1636,7 +1636,7 @@ static __forceinline void simulation_game_units_weapon_set_encode(c_bitstream *p
 }
 
 
-// @address 0x430040 ?entity_update_encode@c_simulation_unit_entity_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x446d20 ?entity_update_encode@c_simulation_unit_entity_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_unit_entity_definition::entity_update_encode(bool initial_update, unsigned long update_mask,
     unsigned long *written_update_mask, long state_data_size, const void *state_data, const s_simulation_view_telemetry_data *telemetry,
     c_bitstream *packet, long maximum_bits, bool quantize)
@@ -1751,7 +1751,7 @@ bool c_simulation_unit_entity_definition::entity_update_encode(bool initial_upda
 
 
 
-// @address 0x430738 ?entity_update_decode@c_simulation_unit_entity_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x447418 ?entity_update_decode@c_simulation_unit_entity_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_unit_entity_definition::entity_update_decode(
     bool initial_update, unsigned long *update_mask, long state_data_size, void *state_data, c_bitstream *packet, bool quantize)
 {
@@ -1889,7 +1889,7 @@ bool c_simulation_unit_entity_definition::entity_update_decode(
     return valid && !packet->overflowed();
 }
 
-// @address 0x430fd0 ?entity_state_lossy_compare@c_simulation_unit_entity_definition@@UAA_NPAX0J@Z
+// @address 0x447cb0 ?entity_state_lossy_compare@c_simulation_unit_entity_definition@@UAA_NPAX0J@Z
 bool c_simulation_unit_entity_definition::entity_state_lossy_compare(void *first, void *second, long state_data_size)
 {
     s_simulation_unit_state_data *first_state = (s_simulation_unit_state_data *)first;
@@ -1932,7 +1932,7 @@ static __forceinline void simulation_game_units_item_message(player_iterator *it
     }
 }
 
-// @address 0x4335a0 ?apply_game_event@c_simulation_unit_pickup_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x44a350 ?apply_game_event@c_simulation_unit_pickup_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_pickup_event_definition::apply_game_event(long reference_count, const long *references, long payload_size,
     const void *payload)
 {
@@ -1976,7 +1976,7 @@ bool c_simulation_unit_pickup_event_definition::apply_game_event(long reference_
     return false;
 }
 
-// @address 0x431de8 ?event_payload_decode@c_simulation_unit_grenade_release_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x448aa0 ?event_payload_decode@c_simulation_unit_grenade_release_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_unit_grenade_release_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool quantize)
 {
     s_simulation_unit_grenade_release_event_data *event_data = (s_simulation_unit_grenade_release_event_data *)payload;
@@ -2029,7 +2029,7 @@ static __forceinline long simulation_game_units_inventory_get_weapon(unit_datum 
 }
 
 
-// @address 0x42eb88 ?handle_object_update@c_simulation_unit_entity_definition@@UAAKJKJPAX@Z
+// @address 0x445868 ?handle_object_update@c_simulation_unit_entity_definition@@UAAKJKJPAX@Z
 unsigned long c_simulation_unit_entity_definition::handle_object_update(
     long object_index, unsigned long update_mask, long state_data_size, void *state_data_raw)
 {
@@ -2098,7 +2098,7 @@ unsigned long c_simulation_unit_entity_definition::handle_object_update(
     {
         if (memcmp(&state->desired_weapon_set, &object->unit.desired_weapon_set, sizeof(s_unit_weapon_set)) != 0)
         {
-            // match: 0x42eb88: use the aligned word view to retain the single-word copy.
+            // match: 0x445868: use the aligned word view to retain the single-word copy.
             memcpy(&state->desired_weapon_set, &object->unit.desired_weapon_set_storage, sizeof(s_unit_weapon_set));
             SET_BIT(result, 17, true);
         }
@@ -2264,7 +2264,7 @@ static __forceinline s_global_material_definition *simulation_game_units_melee_g
 }
 }
 
-// @address 0x432678 ?apply_game_event@c_simulation_unit_melee_damage_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x449338 ?apply_game_event@c_simulation_unit_melee_damage_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_melee_damage_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_unit_melee_damage_event_data *event_data = (const s_simulation_unit_melee_damage_event_data *)payload;
@@ -2405,7 +2405,7 @@ static __forceinline long simulation_game_units_player_index_from_absolute_index
     return index;
 }
 
-// @address 0x42f2a8 ?create_object@c_simulation_unit_entity_definition@@UAAJJPBXPAKJ0@Z
+// @address 0x445f88 ?create_object@c_simulation_unit_entity_definition@@UAAJJPBXPAKJ0@Z
 long c_simulation_unit_entity_definition::create_object(long creation_data_size, const void *creation_data, unsigned long *update_mask,
     long initial_state_data_size, const void *initial_state_data)
 {
@@ -2439,7 +2439,7 @@ long c_simulation_unit_entity_definition::create_object(long creation_data_size,
 
 static __forceinline long simulation_game_units_current_equipment(const unit_datum *unit)
 {
-    // match: 0x433940: volatile read keeps the lwz r3,640(r5) reload after tag_try_and_get_unsafe (plain read is CSEd, -24B)
+    // match: 0x44a6f0: volatile read keeps the lwz r3,640(r5) reload after tag_try_and_get_unsafe (plain read is CSEd, -24B)
     const volatile long &equipment_object_index = unit->unit.equipment_object_index;
     return equipment_object_index;
 }
@@ -2449,7 +2449,7 @@ static __forceinline void simulation_game_units_use_current_equipment(long unit_
     if (equipment_index != -1)
         equipment_activate(equipment_index, unit_index, 1);
 }
-// @address 0x433940 ?apply_game_event@c_simulation_unit_equipment_use_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x44a6f0 ?apply_game_event@c_simulation_unit_equipment_use_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_unit_equipment_use_event_definition::apply_game_event(long reference_count, const long *references, long payload_size, const void *payload)
 {
     const s_simulation_unit_equipment_use_event_data *event_data = (const s_simulation_unit_equipment_use_event_data *)payload;
@@ -2532,7 +2532,7 @@ static __forceinline long simulation_game_units_apply_player_index_from_absolute
     return player_index;
 }
 
-// @address 0x42f440 ?apply_object_update@c_simulation_unit_entity_definition@@UAAXJKJPBX@Z
+// @address 0x446120 ?apply_object_update@c_simulation_unit_entity_definition@@UAAXJKJPBX@Z
 void c_simulation_unit_entity_definition::apply_object_update(long object_index, unsigned long update_mask, long state_data_size, const void *state_data_raw)
 {
     const s_simulation_unit_state_data *state = (const s_simulation_unit_state_data *)state_data_raw;
@@ -2707,130 +2707,130 @@ void c_simulation_unit_entity_definition::apply_object_update(long object_index,
     }
 }
 
-// @address 0x48b78 ??_7c_simulation_unit_entity_definition@@6B@
-// @address 0x709f28 ??__Eg_simulation_unit_entity_definition@@YAXXZ
-// @address 0x70c7f0 ??__Fg_simulation_unit_entity_definition@@YAXXZ
-// @address 0x7bb484 g_simulation_unit_entity_definition
+// @address 0x49380 ??_7c_simulation_unit_entity_definition@@6B@
+// @address 0x720128 ??__Eg_simulation_unit_entity_definition@@YAXXZ
+// @address 0x722a60 ??__Fg_simulation_unit_entity_definition@@YAXXZ
+// @address 0x7dbee8 g_simulation_unit_entity_definition
 c_simulation_unit_entity_definition g_simulation_unit_entity_definition;
 
 extern "C" {
-// @address 0x48c0c ??_7c_simulation_unit_enter_vehicle_event_definition@@6B@
-// @address 0x7bb488 g_simulation_unit_enter_vehicle_event_definition
+// @address 0x49414 ??_7c_simulation_unit_enter_vehicle_event_definition@@6B@
+// @address 0x7dbeec g_simulation_unit_enter_vehicle_event_definition
 c_simulation_unit_enter_vehicle_event_definition g_simulation_unit_enter_vehicle_event_definition;
-// @address 0x48c44 ??_7c_simulation_unit_exit_vehicle_event_definition@@6B@
-// @address 0x7bb48c g_simulation_unit_exit_vehicle_event_definition
+// @address 0x4944c ??_7c_simulation_unit_exit_vehicle_event_definition@@6B@
+// @address 0x7dbef0 g_simulation_unit_exit_vehicle_event_definition
 c_simulation_unit_exit_vehicle_event_definition g_simulation_unit_exit_vehicle_event_definition;
-// @address 0x48c7c ??_7c_simulation_unit_board_vehicle_event_definition@@6B@
-// @address 0x7bb490 g_simulation_unit_board_vehicle_event_definition
+// @address 0x49484 ??_7c_simulation_unit_board_vehicle_event_definition@@6B@
+// @address 0x7dbef4 g_simulation_unit_board_vehicle_event_definition
 c_simulation_unit_board_vehicle_event_definition g_simulation_unit_board_vehicle_event_definition;
-// @address 0x48cb4 ??_7c_simulation_unit_grenade_initiate_event_definition@@6B@
-// @address 0x7bb494 g_simulation_unit_grenade_initiate_event_definition
+// @address 0x494bc ??_7c_simulation_unit_grenade_initiate_event_definition@@6B@
+// @address 0x7dbef8 g_simulation_unit_grenade_initiate_event_definition
 c_simulation_unit_grenade_initiate_event_definition g_simulation_unit_grenade_initiate_event_definition;
-// @address 0x48cec ??_7c_simulation_unit_grenade_release_event_definition@@6B@
-// @address 0x7bb498 g_simulation_unit_grenade_release_event_definition
+// @address 0x494f4 ??_7c_simulation_unit_grenade_release_event_definition@@6B@
+// @address 0x7dbefc g_simulation_unit_grenade_release_event_definition
 c_simulation_unit_grenade_release_event_definition g_simulation_unit_grenade_release_event_definition;
-// @address 0x48d24 ??_7c_simulation_unit_melee_initiate_event_definition@@6B@
-// @address 0x7bb49c g_simulation_unit_melee_initiate_event_definition
+// @address 0x4952c ??_7c_simulation_unit_melee_initiate_event_definition@@6B@
+// @address 0x7dbf00 g_simulation_unit_melee_initiate_event_definition
 c_simulation_unit_melee_initiate_event_definition g_simulation_unit_melee_initiate_event_definition;
-// @address 0x48d5c ??_7c_simulation_unit_melee_damage_event_definition@@6B@
-// @address 0x7bb4a0 g_simulation_unit_melee_damage_event_definition
+// @address 0x49564 ??_7c_simulation_unit_melee_damage_event_definition@@6B@
+// @address 0x7dbf04 g_simulation_unit_melee_damage_event_definition
 c_simulation_unit_melee_damage_event_definition g_simulation_unit_melee_damage_event_definition;
-// @address 0x7bb4a4 g_simulation_unit_melee_clang_event_definition
+// @address 0x7dbf08 g_simulation_unit_melee_clang_event_definition
 c_simulation_unit_melee_clang_event_definition g_simulation_unit_melee_clang_event_definition;
-// @address 0x48dcc ??_7c_simulation_vehicle_flip_event_definition@@6B@
-// @address 0x7bb4a8 g_simulation_vehicle_flip_event_definition
+// @address 0x495d4 ??_7c_simulation_vehicle_flip_event_definition@@6B@
+// @address 0x7dbf0c g_simulation_vehicle_flip_event_definition
 c_simulation_vehicle_flip_event_definition g_simulation_vehicle_flip_event_definition;
-// @address 0x48e04 ??_7c_simulation_vehicle_trick_event_definition@@6B@
-// @address 0x7bb4ac g_simulation_vehicle_trick_event_definition
+// @address 0x4960c ??_7c_simulation_vehicle_trick_event_definition@@6B@
+// @address 0x7dbf10 g_simulation_vehicle_trick_event_definition
 c_simulation_vehicle_trick_event_definition g_simulation_vehicle_trick_event_definition;
-// @address 0x48e3c ??_7c_simulation_unit_pickup_event_definition@@6B@
-// @address 0x7bb4b0 g_simulation_unit_pickup_event_definition
+// @address 0x49644 ??_7c_simulation_unit_pickup_event_definition@@6B@
+// @address 0x7dbf14 g_simulation_unit_pickup_event_definition
 c_simulation_unit_pickup_event_definition g_simulation_unit_pickup_event_definition;
-// @address 0x48e74 ??_7c_simulation_unit_equipment_use_event_definition@@6B@
-// @address 0x7bb4b4 g_simulation_unit_equipment_use_event_definition
+// @address 0x4967c ??_7c_simulation_unit_equipment_use_event_definition@@6B@
+// @address 0x7dbf18 g_simulation_unit_equipment_use_event_definition
 c_simulation_unit_equipment_use_event_definition g_simulation_unit_equipment_use_event_definition;
-// @address 0x7bb4b8 g_simulation_unit_equipment_pickup_event_definition
+// @address 0x7dbf1c g_simulation_unit_equipment_pickup_event_definition
 c_simulation_unit_equipment_pickup_event_definition g_simulation_unit_equipment_pickup_event_definition;
 }
 
 typedef char simulation_unit_creation_size[(sizeof(s_simulation_unit_creation_data) == 56) ? 1 : -1];
 
-// @address 0x42e8c0 ?creation_data_size@c_simulation_unit_entity_definition@@UAAJXZ
+// @address 0x4400e0 ?creation_data_size@c_simulation_unit_entity_definition@@UAAJXZ
 long c_simulation_unit_entity_definition::creation_data_size()
 {
     return 56;
 }
 
-// @address 0x42d380 ?entity_type_is_gameworld_object@c_simulation_unit_entity_definition@@UAA_NXZ
+// @address 0x55a910 ?entity_type_is_gameworld_object@c_simulation_unit_entity_definition@@UAA_NXZ
 bool c_simulation_unit_entity_definition::entity_type_is_gameworld_object()
 {
     return true;
 }
 
-// @address 0x42d380 ?entity_creation_lossy_compare@c_simulation_unit_entity_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_creation_lossy_compare@c_simulation_unit_entity_definition@@UAA_NPAX0J@Z
 bool c_simulation_unit_entity_definition::entity_creation_lossy_compare(void *first, void *second, long size)
 {
     return true;
 }
 
-// @address 0x5bec98 ?prepare_creation_data_for_gameworld@c_simulation_unit_entity_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_creation_data_for_gameworld@c_simulation_unit_entity_definition@@UAAXJPAX@Z
 void c_simulation_unit_entity_definition::prepare_creation_data_for_gameworld(long size, void *creation_data)
 {
 }
 
-// @address 0x42e8d8 ?object_required_to_join_game@c_simulation_unit_entity_definition@@UAA_NJ@Z
+// @address 0x4455b8 ?object_required_to_join_game@c_simulation_unit_entity_definition@@UAA_NJ@Z
 bool c_simulation_unit_entity_definition::object_required_to_join_game(long object_index)
 {
     object_datum *object = (object_datum *)object_get(object_index);
     return !object->m_damage_flags.test(_object_damage_body_depleted_bit);
 }
 
-// @address 0x42d298 ?handle_delete_object@c_simulation_unit_entity_definition@@UAA_NJ@Z
+// @address 0x1c3400 ?handle_delete_object@c_simulation_unit_entity_definition@@UAA_NJ@Z
 bool c_simulation_unit_entity_definition::handle_delete_object(long object_index)
 {
     return false;
 }
 
-// @address 0x42d298 ?ensure_object_position_update_quantization_inside_bsp@c_simulation_unit_entity_definition@@UAA_NXZ
+// @address 0x1c3400 ?ensure_object_position_update_quantization_inside_bsp@c_simulation_unit_entity_definition@@UAA_NXZ
 bool c_simulation_unit_entity_definition::ensure_object_position_update_quantization_inside_bsp()
 {
     return false;
 }
 
-// @address 0x3fc598 ?number_of_entity_references@c_simulation_unit_enter_vehicle_event_definition@@UAAJXZ
+// @address 0x415268 ?number_of_entity_references@c_simulation_unit_enter_vehicle_event_definition@@UAAJXZ
 long c_simulation_unit_enter_vehicle_event_definition::number_of_entity_references()
 {
     return 2;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_enter_vehicle_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_enter_vehicle_event_definition@@UAA_NXZ
 bool c_simulation_unit_enter_vehicle_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_enter_vehicle_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_enter_vehicle_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_enter_vehicle_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x4311b0 ?minimum_required_bits@c_simulation_unit_enter_vehicle_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x43e0a8 ?minimum_required_bits@c_simulation_unit_enter_vehicle_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_unit_enter_vehicle_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 6;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_enter_vehicle_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_enter_vehicle_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_enter_vehicle_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e618 ?event_requirements@c_simulation_unit_enter_vehicle_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x445350 ?event_requirements@c_simulation_unit_enter_vehicle_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_enter_vehicle_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -2842,7 +2842,7 @@ s_simulation_event_requirements c_simulation_unit_enter_vehicle_event_definition
     return requirements;
 }
 
-// @address 0x4315f0 ?event_payload_encode@c_simulation_unit_enter_vehicle_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x4482b0 ?event_payload_encode@c_simulation_unit_enter_vehicle_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_unit_enter_vehicle_event_definition::event_payload_encode(long payload_size, const void *payload,
     c_bitstream *packet, bool quantize)
 {
@@ -2850,7 +2850,7 @@ void c_simulation_unit_enter_vehicle_event_definition::event_payload_encode(long
     packet->write_integer("seat-index", event_data->seat_index, 6);
 }
 
-// @address 0x431608 ?event_payload_decode@c_simulation_unit_enter_vehicle_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x4482c8 ?event_payload_decode@c_simulation_unit_enter_vehicle_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_unit_enter_vehicle_event_definition::event_payload_decode(long payload_size, void *payload,
     c_bitstream *packet, bool quantize)
 {
@@ -2859,51 +2859,51 @@ bool c_simulation_unit_enter_vehicle_event_definition::event_payload_decode(long
     return true;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_enter_vehicle_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_enter_vehicle_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_enter_vehicle_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x42e628 ?event_type@c_simulation_unit_exit_vehicle_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x414d60 ?event_type@c_simulation_unit_exit_vehicle_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_unit_exit_vehicle_event_definition::event_type()
 {
     return _simulation_event_type_unit_exit_vehicle;
 }
 
-// @address 0x3fc598 ?number_of_entity_references@c_simulation_unit_exit_vehicle_event_definition@@UAAJXZ
+// @address 0x415268 ?number_of_entity_references@c_simulation_unit_exit_vehicle_event_definition@@UAAJXZ
 long c_simulation_unit_exit_vehicle_event_definition::number_of_entity_references()
 {
     return 2;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_exit_vehicle_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_exit_vehicle_event_definition@@UAA_NXZ
 bool c_simulation_unit_exit_vehicle_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_exit_vehicle_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_exit_vehicle_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_exit_vehicle_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x4313c8 ?minimum_required_bits@c_simulation_unit_exit_vehicle_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x43dbb0 ?minimum_required_bits@c_simulation_unit_exit_vehicle_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_unit_exit_vehicle_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 7;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_exit_vehicle_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_exit_vehicle_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_exit_vehicle_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e640 ?event_requirements@c_simulation_unit_exit_vehicle_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x445370 ?event_requirements@c_simulation_unit_exit_vehicle_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_exit_vehicle_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -2915,51 +2915,51 @@ s_simulation_event_requirements c_simulation_unit_exit_vehicle_event_definition:
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_exit_vehicle_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_exit_vehicle_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_exit_vehicle_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x42e650 ?event_type@c_simulation_unit_board_vehicle_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x415190 ?event_type@c_simulation_unit_board_vehicle_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_unit_board_vehicle_event_definition::event_type()
 {
     return _simulation_event_type_unit_board_vehicle;
 }
 
-// @address 0x3fc598 ?number_of_entity_references@c_simulation_unit_board_vehicle_event_definition@@UAAJXZ
+// @address 0x415268 ?number_of_entity_references@c_simulation_unit_board_vehicle_event_definition@@UAAJXZ
 long c_simulation_unit_board_vehicle_event_definition::number_of_entity_references()
 {
     return 2;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_board_vehicle_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_board_vehicle_event_definition@@UAA_NXZ
 bool c_simulation_unit_board_vehicle_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_board_vehicle_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_board_vehicle_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_board_vehicle_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x42d280 ?minimum_required_bits@c_simulation_unit_board_vehicle_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x415870 ?minimum_required_bits@c_simulation_unit_board_vehicle_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_unit_board_vehicle_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 32;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_board_vehicle_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_board_vehicle_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_board_vehicle_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e668 ?event_requirements@c_simulation_unit_board_vehicle_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x445390 ?event_requirements@c_simulation_unit_board_vehicle_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_board_vehicle_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -2971,50 +2971,50 @@ s_simulation_event_requirements c_simulation_unit_board_vehicle_event_definition
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_board_vehicle_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_board_vehicle_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_board_vehicle_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x42e678 ?event_type@c_simulation_unit_grenade_initiate_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x476a90 ?event_type@c_simulation_unit_grenade_initiate_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_unit_grenade_initiate_event_definition::event_type()
 {
     return _simulation_event_type_unit_grenade_initiate;
 }
 
-// @address 0x42e650 ?payload_size@c_simulation_unit_grenade_initiate_event_definition@@UAAJXZ
+// @address 0x415190 ?payload_size@c_simulation_unit_grenade_initiate_event_definition@@UAAJXZ
 long c_simulation_unit_grenade_initiate_event_definition::payload_size()
 {
     return sizeof(s_simulation_unit_grenade_initiate_event_data);
 }
 
-// @address 0x42d380 ?number_of_entity_references@c_simulation_unit_grenade_initiate_event_definition@@UAAJXZ
+// @address 0x55a910 ?number_of_entity_references@c_simulation_unit_grenade_initiate_event_definition@@UAAJXZ
 long c_simulation_unit_grenade_initiate_event_definition::number_of_entity_references()
 {
     return 1;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_grenade_initiate_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_grenade_initiate_event_definition@@UAA_NXZ
 bool c_simulation_unit_grenade_initiate_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_grenade_initiate_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_grenade_initiate_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_grenade_initiate_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_grenade_initiate_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_grenade_initiate_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_grenade_initiate_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e690 ?event_requirements@c_simulation_unit_grenade_initiate_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4453b0 ?event_requirements@c_simulation_unit_grenade_initiate_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_grenade_initiate_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -3026,38 +3026,38 @@ s_simulation_event_requirements c_simulation_unit_grenade_initiate_event_definit
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_grenade_initiate_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_grenade_initiate_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_grenade_initiate_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x42d380 ?number_of_entity_references@c_simulation_unit_grenade_release_event_definition@@UAAJXZ
+// @address 0x55a910 ?number_of_entity_references@c_simulation_unit_grenade_release_event_definition@@UAAJXZ
 long c_simulation_unit_grenade_release_event_definition::number_of_entity_references()
 {
     return 1;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_grenade_release_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_grenade_release_event_definition@@UAA_NXZ
 bool c_simulation_unit_grenade_release_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_grenade_release_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_grenade_release_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_grenade_release_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_grenade_release_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_grenade_release_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_grenade_release_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e6f8 ?event_requirements@c_simulation_unit_grenade_release_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x445418 ?event_requirements@c_simulation_unit_grenade_release_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_grenade_release_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -3069,39 +3069,39 @@ s_simulation_event_requirements c_simulation_unit_grenade_release_event_definiti
     return requirements;
 }
 
-// @address 0x3fc550 ?payload_size@c_simulation_unit_melee_initiate_event_definition@@UAAJXZ
+// @address 0x415240 ?payload_size@c_simulation_unit_melee_initiate_event_definition@@UAAJXZ
 long c_simulation_unit_melee_initiate_event_definition::payload_size()
 {
     return sizeof(s_simulation_unit_melee_initiate_event_data);
 }
 
-// @address 0x3fc598 ?number_of_entity_references@c_simulation_unit_melee_initiate_event_definition@@UAAJXZ
+// @address 0x415268 ?number_of_entity_references@c_simulation_unit_melee_initiate_event_definition@@UAAJXZ
 long c_simulation_unit_melee_initiate_event_definition::number_of_entity_references()
 {
     return 2;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_melee_initiate_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_melee_initiate_event_definition@@UAA_NXZ
 bool c_simulation_unit_melee_initiate_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x3fc550 ?minimum_required_bits@c_simulation_unit_melee_initiate_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x415240 ?minimum_required_bits@c_simulation_unit_melee_initiate_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_unit_melee_initiate_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 4;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_melee_initiate_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_melee_initiate_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_melee_initiate_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e760 ?event_requirements@c_simulation_unit_melee_initiate_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x445478 ?event_requirements@c_simulation_unit_melee_initiate_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_melee_initiate_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -3113,44 +3113,44 @@ s_simulation_event_requirements c_simulation_unit_melee_initiate_event_definitio
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_melee_initiate_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_melee_initiate_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_melee_initiate_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x42e770 ?event_type@c_simulation_unit_melee_damage_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x411e90 ?event_type@c_simulation_unit_melee_damage_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_unit_melee_damage_event_definition::event_type()
 {
     return _simulation_event_type_unit_melee_damage;
 }
 
-// @address 0x3fc598 ?number_of_entity_references@c_simulation_unit_melee_damage_event_definition@@UAAJXZ
+// @address 0x415268 ?number_of_entity_references@c_simulation_unit_melee_damage_event_definition@@UAAJXZ
 long c_simulation_unit_melee_damage_event_definition::number_of_entity_references()
 {
     return 2;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_melee_damage_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_melee_damage_event_definition@@UAA_NXZ
 bool c_simulation_unit_melee_damage_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_melee_damage_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_melee_damage_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_melee_damage_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x4322d0 ?minimum_required_bits@c_simulation_unit_melee_damage_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x448f90 ?minimum_required_bits@c_simulation_unit_melee_damage_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_unit_melee_damage_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 99;
 }
 
-// @address 0x42e788 ?event_requirements@c_simulation_unit_melee_damage_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x445498 ?event_requirements@c_simulation_unit_melee_damage_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_melee_damage_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -3162,51 +3162,51 @@ s_simulation_event_requirements c_simulation_unit_melee_damage_event_definition:
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_melee_damage_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_melee_damage_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_melee_damage_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x42d298 ?payload_size@c_simulation_vehicle_flip_event_definition@@UAAJXZ
+// @address 0x1c3400 ?payload_size@c_simulation_vehicle_flip_event_definition@@UAAJXZ
 long c_simulation_vehicle_flip_event_definition::payload_size()
 {
     return 0;
 }
 
-// @address 0x3fc598 ?number_of_entity_references@c_simulation_vehicle_flip_event_definition@@UAAJXZ
+// @address 0x415268 ?number_of_entity_references@c_simulation_vehicle_flip_event_definition@@UAAJXZ
 long c_simulation_vehicle_flip_event_definition::number_of_entity_references()
 {
     return 2;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_vehicle_flip_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_vehicle_flip_event_definition@@UAA_NXZ
 bool c_simulation_vehicle_flip_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_vehicle_flip_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_vehicle_flip_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_vehicle_flip_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x42d298 ?minimum_required_bits@c_simulation_vehicle_flip_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x1c3400 ?minimum_required_bits@c_simulation_vehicle_flip_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_vehicle_flip_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 0;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_vehicle_flip_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_vehicle_flip_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_vehicle_flip_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e7d8 ?event_requirements@c_simulation_vehicle_flip_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4454e0 ?event_requirements@c_simulation_vehicle_flip_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_vehicle_flip_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -3218,62 +3218,62 @@ s_simulation_event_requirements c_simulation_vehicle_flip_event_definition::even
     return requirements;
 }
 
-// @address 0x5bec98 ?event_payload_encode@c_simulation_vehicle_flip_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x233de8 ?event_payload_encode@c_simulation_vehicle_flip_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_vehicle_flip_event_definition::event_payload_encode(long payload_size, const void *payload, c_bitstream *packet, bool quantize)
 {
 }
 
-// @address 0x42d380 ?event_payload_decode@c_simulation_vehicle_flip_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x55a910 ?event_payload_decode@c_simulation_vehicle_flip_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_vehicle_flip_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool quantize)
 {
     return true;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_vehicle_flip_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_vehicle_flip_event_definition@@UAAXJPAX@Z
 void c_simulation_vehicle_flip_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x3fc550 ?payload_size@c_simulation_vehicle_trick_event_definition@@UAAJXZ
+// @address 0x415240 ?payload_size@c_simulation_vehicle_trick_event_definition@@UAAJXZ
 long c_simulation_vehicle_trick_event_definition::payload_size()
 {
     return sizeof(s_simulation_vehicle_trick_event_data);
 }
 
-// @address 0x42d380 ?number_of_entity_references@c_simulation_vehicle_trick_event_definition@@UAAJXZ
+// @address 0x55a910 ?number_of_entity_references@c_simulation_vehicle_trick_event_definition@@UAAJXZ
 long c_simulation_vehicle_trick_event_definition::number_of_entity_references()
 {
     return 1;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_vehicle_trick_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_vehicle_trick_event_definition@@UAA_NXZ
 bool c_simulation_vehicle_trick_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_vehicle_trick_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_vehicle_trick_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_vehicle_trick_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x42d298 ?minimum_required_bits@c_simulation_vehicle_trick_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x1c3400 ?minimum_required_bits@c_simulation_vehicle_trick_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_vehicle_trick_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 0;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_vehicle_trick_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_vehicle_trick_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_vehicle_trick_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e800 ?event_requirements@c_simulation_vehicle_trick_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x445500 ?event_requirements@c_simulation_vehicle_trick_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_vehicle_trick_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -3285,44 +3285,44 @@ s_simulation_event_requirements c_simulation_vehicle_trick_event_definition::eve
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_vehicle_trick_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_vehicle_trick_event_definition@@UAAXJPAX@Z
 void c_simulation_vehicle_trick_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x42e628 ?payload_size@c_simulation_unit_pickup_event_definition@@UAAJXZ
+// @address 0x414d60 ?payload_size@c_simulation_unit_pickup_event_definition@@UAAJXZ
 long c_simulation_unit_pickup_event_definition::payload_size()
 {
     return sizeof(s_simulation_unit_pickup_event_data);
 }
 
-// @address 0x42d380 ?number_of_entity_references@c_simulation_unit_pickup_event_definition@@UAAJXZ
+// @address 0x55a910 ?number_of_entity_references@c_simulation_unit_pickup_event_definition@@UAAJXZ
 long c_simulation_unit_pickup_event_definition::number_of_entity_references()
 {
     return 1;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_pickup_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_pickup_event_definition@@UAA_NXZ
 bool c_simulation_unit_pickup_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_pickup_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_pickup_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_pickup_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_pickup_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_pickup_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_pickup_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e828 ?event_requirements@c_simulation_unit_pickup_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x445520 ?event_requirements@c_simulation_unit_pickup_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_pickup_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -3334,51 +3334,51 @@ s_simulation_event_requirements c_simulation_unit_pickup_event_definition::event
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_pickup_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_pickup_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_pickup_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
 
-// @address 0x3fc550 ?payload_size@c_simulation_unit_equipment_use_event_definition@@UAAJXZ
+// @address 0x415240 ?payload_size@c_simulation_unit_equipment_use_event_definition@@UAAJXZ
 long c_simulation_unit_equipment_use_event_definition::payload_size()
 {
     return sizeof(s_simulation_unit_equipment_use_event_data);
 }
 
-// @address 0x42d380 ?number_of_entity_references@c_simulation_unit_equipment_use_event_definition@@UAAJXZ
+// @address 0x55a910 ?number_of_entity_references@c_simulation_unit_equipment_use_event_definition@@UAAJXZ
 long c_simulation_unit_equipment_use_event_definition::number_of_entity_references()
 {
     return 1;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_unit_equipment_use_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_unit_equipment_use_event_definition@@UAA_NXZ
 bool c_simulation_unit_equipment_use_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_unit_equipment_use_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_unit_equipment_use_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_unit_equipment_use_event_definition::event_can_be_transmitted(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x42d280 ?minimum_required_bits@c_simulation_unit_equipment_use_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x415870 ?minimum_required_bits@c_simulation_unit_equipment_use_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_unit_equipment_use_event_definition::minimum_required_bits(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 32;
 }
 
-// @address 0x4311b8 ?calculate_relevance@c_simulation_unit_equipment_use_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_unit_equipment_use_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_unit_equipment_use_event_definition::calculate_relevance(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(this, event, relevance, telemetry, 0);
 }
 
-// @address 0x42e878 ?event_requirements@c_simulation_unit_equipment_use_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x445568 ?event_requirements@c_simulation_unit_equipment_use_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_unit_equipment_use_event_definition::event_requirements(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry)
 {
@@ -3390,7 +3390,7 @@ s_simulation_event_requirements c_simulation_unit_equipment_use_event_definition
     return requirements;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_unit_equipment_use_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_unit_equipment_use_event_definition@@UAAXJPAX@Z
 void c_simulation_unit_equipment_use_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }

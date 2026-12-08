@@ -14,7 +14,7 @@ extern "C" {
 #include "phys/phys_error.h"
 
 extern "C" {
-// @address 0x7ceb7b g_phys_bvh_obb_flying_colors_flag
+// @address 0x7efbfb g_phys_bvh_obb_flying_colors_flag
 char g_phys_bvh_obb_flying_colors_flag;
 }
 
@@ -83,7 +83,7 @@ __forceinline void phys_bvh_obb_vm::generate_query_from_node(
     query.m_properties[0] = 0;
 }
 
-// @address 0x68e378 ?query_aabb_on_tree@phys_bvh_obb_vm@@IAAXPBUphys_bvh_obb_vm_query@@PBEH@Z
+// @address 0x6a4698 ?query_aabb_on_tree@phys_bvh_obb_vm@@IAAXPBUphys_bvh_obb_vm_query@@PBEH@Z
 void phys_bvh_obb_vm::query_aabb_on_tree(const phys_bvh_obb_vm_query *query, const unsigned char *PC, int bvh_chunk_offset)
 {
     if (!g_phys_bvh_obb_flying_colors_flag)
@@ -486,7 +486,7 @@ copy_properties:
     }
 }
 
-// @address 0x68ee08 ?query_obb@phys_bvh_obb_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_transform@@ABVphys_vec4@@MPAV?$phys_array@Vphys_bvh_primitive_info@@@@@Z
+// @address 0x6a5128 ?query_obb@phys_bvh_obb_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_transform@@ABVphys_vec4@@MPAV?$phys_array@Vphys_bvh_primitive_info@@@@@Z
 void phys_bvh_obb_vm::query_obb(const phys_bvh_bytecode *code, const phys_transform &bounding_to_world, const phys_vec4 &extent, const float radius,
     phys_array<phys_bvh_primitive_info> *found_primitives)
 {
@@ -499,7 +499,7 @@ void phys_bvh_obb_vm::query_obb(const phys_bvh_bytecode *code, const phys_transf
     query_aabb_on_tree(&query, &m_bvh_code->m_data[0], 0);
 }
 
-// @address 0x68f068 ?query_aabb@phys_bvh_obb_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_aabb@@PAV?$phys_array@Vphys_bvh_primitive_info@@@@@Z
+// @address 0x6a5388 ?query_aabb@phys_bvh_obb_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_aabb@@PAV?$phys_array@Vphys_bvh_primitive_info@@@@@Z
 void phys_bvh_obb_vm::query_aabb(const phys_bvh_bytecode *code, const phys_aabb &aabb, phys_array<phys_bvh_primitive_info> *found_primitives)
 {
     m_bvh_code = code;

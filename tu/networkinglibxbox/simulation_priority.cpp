@@ -16,8 +16,8 @@
 #include "units/unit_types.h"
 #include "simulation/game_interface/simulation_game_interface.h"
 #include "simulation/game_interface/simulation_game_internal.h"
-// @address 0x446628 ?simulation_priority_entity_uses_special_configuration@@YA_NPBUs_simulation_entity@@@Z
-// @address 0x446800 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
+// @address 0x45d200 ?simulation_priority_entity_uses_special_configuration@@YA_NPBUs_simulation_entity@@@Z
+// @address 0x45d3d8 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
 
 
 #include "networking/network_configuration_types.h"
@@ -70,7 +70,7 @@ static __forceinline bool simulation_entity_type_is_object(long entity_type)
 
 
 // 0x42d388: the "map-variant creation" debug line with the entity's creation relevance
-// @address 0x42d388 ?write_creation_description_to_string@c_simulation_map_variant_group_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
+// @address 0x4440c0 ?write_creation_description_to_string@c_simulation_map_variant_group_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
 void c_simulation_map_variant_group_entity_definition::write_creation_description_to_string(
     const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry, long buffer_size, char *buffer)
 {
@@ -80,7 +80,7 @@ void c_simulation_map_variant_group_entity_definition::write_creation_descriptio
 }
 
 // 0x42d4a8: the "map-variant update" debug line with the entity's update relevance and period
-// @address 0x42d4a8 ?write_update_description_to_string@c_simulation_map_variant_group_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x4441e0 ?write_update_description_to_string@c_simulation_map_variant_group_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_map_variant_group_entity_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -179,7 +179,7 @@ float simulation_calculate_entity_update_priority(const s_simulation_entity *ent
     return priority;
 }
 
-// @address 0x446698 simulation_calculate_entity_creation_priority
+// @address 0x45d270 simulation_calculate_entity_creation_priority
 float simulation_calculate_entity_creation_priority(const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry, float *relevance_out)
 {
     if (relevance_out)

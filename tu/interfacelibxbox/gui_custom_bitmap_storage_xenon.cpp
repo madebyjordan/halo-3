@@ -1,17 +1,17 @@
 // interfacelibxbox/gui_custom_bitmap_storage_xenon.obj: from the records 0x4e0be0 0x4ef838 0x4ef958 0x4ef9c8 0x4efd98 0x4eff20
 // @flags /TP /O2 /Oc
-// @address 0x86d80 XGSetTextureHeader
-// @address 0x5a7618 D3DResource_Release
+// @address 0x96d80 XGSetTextureHeader
+// @address 0x5bd7b8 D3DResource_Release
 #include <stddef.h>
 #include "shell/shell_xenon.h"
 #include "bitmaps/bitmap_data.h"
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
-// @address 0x847d0 ?internal_critical_section_leave@@YAXJ@Z
-// @address 0x4ef838 ?initialize@c_gui_custom_bitmap_storage_item@@QAA_NJJ_N@Z
-// @address 0x4efff8 ?unload_rendered_bitmap@c_gui_custom_bitmap_storage_item@@QAAXXZ
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x16b798 D3DTexture_LockRect
-// @address 0x4ef9c8 gui_custom_bitmap_storage_decode_image
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x947d0 ?internal_critical_section_leave@@YAXJ@Z
+// @address 0x509640 ?initialize@c_gui_custom_bitmap_storage_item@@QAA_NJJ_N@Z
+// @address 0x509e00 ?unload_rendered_bitmap@c_gui_custom_bitmap_storage_item@@QAAXXZ
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x17b810 D3DTexture_LockRect
+// @address 0x5097d0 gui_custom_bitmap_storage_decode_image
 #include <string.h>
 #include "multithreading/synchronization.h"
 #include "interface/user_interface_memory.h"
@@ -69,14 +69,14 @@ struct ID3DXBuffer
 
 
 
-// @address 0x5a3ae0 D3DResource_BlockUntilNotBusy
-// @address 0x5b4a60 D3DXSaveSurfaceToFileInMemory
-// @address 0x5a4d88 D3DSurface_GetDesc
-// @address 0x5b39b0 D3DXGetImageInfoFromFileInMemory
+// @address 0x5b9c80 D3DResource_BlockUntilNotBusy
+// @address 0x5cac00 D3DXSaveSurfaceToFileInMemory
+// @address 0x5baf28 D3DSurface_GetDesc
+// @address 0x5c9b50 D3DXGetImageInfoFromFileInMemory
 
 #include "rasterizer/xenon/xg_texture.h"
 
-// @address 0x4e0be0 gui_custom_bitmap_storage_capture_screenshot
+// @address 0x4f9090 gui_custom_bitmap_storage_capture_screenshot
 extern "C" void gui_custom_bitmap_storage_capture_screenshot(void)
 {
     s_gui_custom_bitmap_storage_xenon storage;
@@ -169,7 +169,7 @@ bool c_gui_custom_bitmap_storage_item::initialize(long width, long height, bool 
     return result;
 }
 
-// @address 0x4ef958 gui_custom_bitmap_storage_set_buffer
+// @address 0x509760 gui_custom_bitmap_storage_set_buffer
 extern "C" void gui_custom_bitmap_storage_set_buffer(
     s_gui_custom_bitmap_storage_xenon *storage, unsigned long width, unsigned long height, uintptr_t data_address, long trailing_size)
 {
@@ -210,7 +210,7 @@ extern "C" bool gui_custom_bitmap_storage_decode_image(s_gui_custom_bitmap_stora
         storage->m_hardware_format_bitmap = c_rasterizer_texture_ref((D3DBaseTexture *)storage->m_texture_header);
         if (storage->m_hardware_format_bitmap.valid())
         {
-            // match: 0x4ef9c8: retain the texture-reference assignment boundary for instruction scheduling.
+            // match: 0x5097d0: retain the texture-reference assignment boundary for instruction scheduling.
             (c_rasterizer_texture_ref &)storage->m_bitmap.texture_ref = c_rasterizer_texture_ref(storage->m_hardware_format_bitmap);
             storage->m_bitmap.flags |= 128;
 
@@ -253,7 +253,7 @@ extern "C" bool gui_custom_bitmap_storage_decode_image(s_gui_custom_bitmap_stora
                         if (image_aspect > target_aspect)
                         {
                             float ratio = 1.0f - target_aspect / image_aspect;
-                            // match: 0x4ef958: keeps crop = fmuls fr0,fr13,fr0 (dimension first); without it the operands swap
+                            // match: 0x509760: keeps crop = fmuls fr0,fr13,fr0 (dimension first); without it the operands swap
                             __assume(ratio > 0.0f);
                             float crop = (float)desc.height * ratio;
                             rect.top = (rect.top - (long)(crop * -0.5f) + 3) & ~3;
@@ -263,7 +263,7 @@ extern "C" bool gui_custom_bitmap_storage_decode_image(s_gui_custom_bitmap_stora
                         else if (image_aspect < target_aspect)
                         {
                             float ratio = 1.0f - image_aspect / target_aspect;
-                            // match: 0x4ef958: keeps crop = fmuls fr0,fr13,fr0 (dimension first); without it the operands swap
+                            // match: 0x509760: keeps crop = fmuls fr0,fr13,fr0 (dimension first); without it the operands swap
                             __assume(ratio > 0.0f);
                             float crop = (float)desc.width * ratio;
                             rect.left = (rect.left - (long)(crop * -0.5f) + 3) & ~3;
@@ -312,7 +312,7 @@ extern "C" bool gui_custom_bitmap_storage_decode_image(s_gui_custom_bitmap_stora
     return success;
 }
 
-// @address 0x4efd98 gui_custom_bitmap_storage_encode_image
+// @address 0x509ba0 gui_custom_bitmap_storage_encode_image
 extern "C" bool gui_custom_bitmap_storage_encode_image(
     s_gui_custom_bitmap_storage_xenon *storage,
     long,
@@ -377,7 +377,7 @@ extern "C" bool gui_custom_bitmap_storage_encode_image(
 }
 
 
-// @address 0x4eff20 gui_custom_bitmap_storage_release_texture
+// @address 0x509d28 gui_custom_bitmap_storage_release_texture
 extern "C" void gui_custom_bitmap_storage_release_texture(c_gui_custom_bitmap_storage_item *storage)
 {
     internal_critical_section_enter(k_gui_custom_bitmap_storage_xenon_critical_section);

@@ -25,17 +25,17 @@
 #include "interface/c_window_manager.h"
 #include "interface/user_interface_window_manager.h"
 // @flags /TP /O2 /Oc
-// @address 0x3a4bb0 ?start@c_achievements_enumerate_overlapped_task@@UAAKPAX@Z
-// @address 0x3a4c88 ?success@c_achievements_enumerate_overlapped_task@@UAAXK@Z
-// @address 0x3a53c0 ?gamer_has_achievement@@YA_NW4e_controller_index@@W4e_achievement@@@Z
-// @address 0x3a5458 ?gamer_grant_achievement@@YAXW4e_controller_index@@W4e_achievement@@@Z
-// @address 0x119de8 ?bit_vector_lowest_bit_set@@YAJPBKJ@Z
-// @address 0x20e6a0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
-// @address 0x8dbd0 ?get_screen_by_name@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@J@Z
-// @address 0x3a5160 ?achievements_update@@YAXM@Z
-// @address 0x3a4df0 ?start@c_achievement_write_overlapped_task@@UAAKPAX@Z
-// @address 0x1142940 g_window_manager
-// @address 0x8086b8 g_achievement_progress
+// @address 0x3baaa0 ?start@c_achievements_enumerate_overlapped_task@@UAAKPAX@Z
+// @address 0x3bab80 ?success@c_achievements_enumerate_overlapped_task@@UAAXK@Z
+// @address 0x3bb280 ?gamer_has_achievement@@YA_NW4e_controller_index@@W4e_achievement@@@Z
+// @address 0x3bb320 ?gamer_grant_achievement@@YAXW4e_controller_index@@W4e_achievement@@@Z
+// @address 0x129cb0 ?bit_vector_lowest_bit_set@@YAJPBKJ@Z
+// @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
+// @address 0x9db58 ?get_screen_by_name@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@J@Z
+// @address 0x3bb008 ?achievements_update@@YAXM@Z
+// @address 0x3bac88 ?start@c_achievement_write_overlapped_task@@UAAKPAX@Z
+// @address 0x119f700 g_window_manager
+// @address 0x829748 g_achievement_progress
 
 
 class c_achievements_enumerate_overlapped_task : public c_overlapped_task {
@@ -70,8 +70,8 @@ typedef char achievement_write_controller_offset[(sizeof(void *) != 4 || ((offse
 typedef char achievement_write_bits_offset[(sizeof(void *) != 4 || ((offsetof(c_achievement_write_overlapped_task, achievements) == 12))) ? 1 : -1];
 typedef char achievement_write_buffer_offset[(sizeof(void *) != 4 || ((offsetof(c_achievement_write_overlapped_task, achievement_buffer) == 20))) ? 1 : -1];
 
-// @address 0x271d0 k_online_achievement_ids
-// @rdata 0x820271d0..0x82027294
+// @address 0x27638 k_online_achievement_ids
+// @rdata 0x82027638..0x82027774
 extern "C" {
 const unsigned long k_online_achievement_ids[49] = {
     0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x10, 0x11, 0x12, 0x33, 0x36,
@@ -224,8 +224,8 @@ unsigned long c_achievement_write_overlapped_task::start(void *overlapped)
     return 0;
 }
 
-// @address 0x4462c ??_7c_achievements_enumerate_overlapped_task@@6B@
-// @address 0x44650 ??_7c_achievement_write_overlapped_task@@6B@
+// @address 0x44c6c ??_7c_achievements_enumerate_overlapped_task@@6B@
+// @address 0x44c90 ??_7c_achievement_write_overlapped_task@@6B@
 
 void achievements_initialize(void)
 {
@@ -328,7 +328,7 @@ void achievements_update(float elapsed)
  }
 }
 
-// @address 0x808684 g_achievement_globals
+// @address 0x829708 g_achievement_globals
 #if !defined(_XBOX) || defined(__clang__)
 s_achievement_globals g_achievement_globals;
 #endif

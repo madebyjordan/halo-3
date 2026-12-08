@@ -2,10 +2,10 @@
 // @flags /TP /O2 /Oc
 #include "cseries/crt_xdk.h"
 #include "networking/network_memory.h"
-// @address 0x416990 ?delete_outgoing_event@c_replication_event_manager@@QAAXPAVc_replication_outgoing_event@@@Z
-// @address 0x416a20 ?send_event@c_replication_event_manager@@QAAXKPAVc_replication_outgoing_event@@@Z
-// @address 0x416c00 ?notify_outgoing_event_retired@c_replication_event_manager@@AAAXJPAVc_replication_outgoing_event@@_N@Z
-// @address 0x80608 GetTickCount
+// @address 0x42d498 ?delete_outgoing_event@c_replication_event_manager@@QAAXPAVc_replication_outgoing_event@@@Z
+// @address 0x42d528 ?send_event@c_replication_event_manager@@QAAXKPAVc_replication_outgoing_event@@@Z
+// @address 0x42d708 ?notify_outgoing_event_retired@c_replication_event_manager@@AAAXJPAVc_replication_outgoing_event@@_N@Z
+// @address 0x90608 GetTickCount
 
 #include "networking/replication/replication_event.h"
 #include "networking/replication/replication_event_manager.h"

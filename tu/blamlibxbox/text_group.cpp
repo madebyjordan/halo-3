@@ -1,15 +1,15 @@
 // blamlibxbox/text_group.obj: from the records 0x141d58 0x19f168 0x1bf810 0x1bf918 0x1bf968 0x1bfa40 0x1bfa90 0x1bfb68 0x1bfc48 0x1bfdb0 0x1bfe40 0x1bfeb8
 // @flags /TP /O2 /Oc
 // hand merge (finish-object): one declaration per global and type; lifted pointer arithmetic on them written as casts
-// @address 0x19f168 text_group_get_digest_string
-// @address 0x1bf810 multilingual_unicode_string_list_test_string
-// @address 0x1bf918 string_list_get_normal_string
-// @address 0x1bf968 string_list_get_normal_string_by_language
-// @address 0x1bfa40 text_group_get_string
-// @address 0x1bfa90 string_list_get_interface_string_by_language
-// @address 0x1bfb68 string_list_get_string
-// @address 0x1bfe40 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
-// @address 0x1bfeb8 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
+// @address 0x1af0d8 text_group_get_digest_string
+// @address 0x1cf698 multilingual_unicode_string_list_test_string
+// @address 0x1cf7a0 string_list_get_normal_string
+// @address 0x1cf7f0 string_list_get_normal_string_by_language
+// @address 0x1cf8c8 text_group_get_string
+// @address 0x1cf918 string_list_get_interface_string_by_language
+// @address 0x1cf9f0 string_list_get_string
+// @address 0x1cfcc8 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
+// @address 0x1cfd40 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
 #include "tag_files/tag_groups.h"
 #include <ppcintrinsics.h>
 #include <math.h>
@@ -31,7 +31,7 @@ static __forceinline bool language_pack_get_string_1024(c_language_pack *, long,
 #include "networking/logic/storage/network_http_request_hash.h"
 #include "game/game_globals.h"
 
-// @address 0x74b540 g_current_language
+// @address 0x76b578 g_current_language
 #include "scenario/scenario.h"
 #include "tag_files/tag_types.h"
 
@@ -87,9 +87,9 @@ static __forceinline long text_group_round_up_read_size(long size)
     return read_size;
 }
 
-// @address 0x19f058 ?security_calculate_hash@@YA_NPBDK_NPAUs_network_http_request_hash@@@Z
+// @address 0x1aefc8 ?security_calculate_hash@@YA_NPBDK_NPAUs_network_http_request_hash@@@Z
 
-// @address 0x141d58 text_group_verify_digest
+// @address 0x151dc8 text_group_verify_digest
 extern "C" bool text_group_verify_digest(const void *data, long size, bool salted,
     const s_network_http_request_hash *expected, s_network_http_request_hash *actual)
 {
@@ -185,7 +185,7 @@ bool string_list_get_string(long tag_index, long string_id, wchar_t *string, lon
     return result;
 }
 
-// @address 0x1bfc48 ?load_data@c_language_pack@@QAA_NXZ
+// @address 0x1cfad0 ?load_data@c_language_pack@@QAA_NXZ
 bool c_language_pack::load_data()
 {
     bool result = false;
@@ -230,7 +230,7 @@ bool c_language_pack::load_data()
     return result;
 }
 
-// @address 0x1bfdb0 ?get_string_utf8@c_language_pack@@AAAPBUutf8@@JJJ@Z
+// @address 0x1cfc38 ?get_string_utf8@c_language_pack@@AAAPBUutf8@@JJJ@Z
 const utf8 *c_language_pack::get_string_utf8(long string_id, long offset, long length)
 {
     bool found = false;

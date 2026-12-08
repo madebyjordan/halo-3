@@ -1,20 +1,20 @@
 // blamlibxbox/main.obj: from the records 0x80278 0x84820 0x84af0 0xa3ea0 0x126b38 0x13f858 0x13f958 0x141ea0 0x142720 0x192420 0x1a8388 0x1a8398 0x1a83e8 0x1a8480 0x1a8838 0x1a8a08 0x1a8ed8 0x1a9678 0x1a9790 0x1a9940 0x1a9a68 0x1a9c08 0x1a9c70 0x1a9cd0 0x1a9da8 0x1a9e28 0x1a9f50 0x1a9fd8 0x1aa040 0x1aa0f0 0x1aa1d0 0x1aa240 0x1aa2e8 0x1aa350 0x1aa498 0x1aab08 0x1aac60 0x1aad00 0x1aade0 0x1aae88 0x1aaec0 0x1aaf60 0x1aaf78 0x1acce8 0x1acf10 0x1ad0f0 0x1ad158 0x1ad2d8 0x1ad470 0x1b2f48 0x1ba700 0x1ba720 0x1ba740 0x1e4828 0x1e4900 0x1e4a28 0x1e4a40 0x1e4c00 0x1e4ca8 0x1e4e30 0x1e7420 0x1f0630 0x211690 0x211810 0x211ab8 0x2197d0 0x2261a8 0x2263b8 0x2a7050 0x2a7188 0x2a74f0 0x2a7678 0x2a83c8 0x2a84e8 0x2a8798 0x2a8a60 0x2a8cc0 0x2a8da0 0x2a8e70 0x2a8f10 0x2a9058 0x2a9198 0x2a9308 0x2a9458 0x2a95a0 0x2a9708 0x2a9798 0x2a9898 0x2a9938 0x2a9b70 0x2a9e58 0x2a9f28 0x2aa040 0x2ff870 0x2ff8d8 0x44a9d8 0x46b000
-// @address 0x81ac8 cache_files_windows_idle
-// @address 0x81dc8 cache_files_windows_process_loading_requests
-// @address 0x11401e8 g_controller_globals
-// @address 0x808560 g_simulation_globals
-// @address 0x8a1ed4 g_active_designer_zone_mask
-// @address 0x8a1ed8 g_active_cinematic_zone_mask
-// @address 0x94e3b0 g_saved_film_timer_globals
-// @address 0x96e760 g_game_state_procs
-// @address 0x11df680 game_globals
-// @address 0x11df6dc x_persistent_user_data
-// @address 0x11df75c g_chud_scripting_globals
-// @address 0x11df878 g_object_message_queue
+// @address 0x91ac8 cache_files_windows_idle
+// @address 0x91dc8 cache_files_windows_process_loading_requests
+// @address 0x119cb88 g_controller_globals
+// @address 0x8295e0 g_simulation_globals
+// @address 0x8c3f2c g_active_designer_zone_mask
+// @address 0x8c3f30 g_active_cinematic_zone_mask
+// @address 0x970410 g_saved_film_timer_globals
+// @address 0x9907c0 g_game_state_procs
+// @address 0x1201e80 game_globals
+// @address 0x1201edc x_persistent_user_data
+// @address 0x1201f5c g_chud_scripting_globals
+// @address 0x1202078 g_object_message_queue
 #include "simulation/simulation_watcher_types.h"
-// @address 0x73e318 g_widget_types
-// @address 0x8c29c0 g_saved_film_playback
-// @address 0x1142940 g_window_manager
+// @address 0x75e330 g_widget_types
+// @address 0x8e4a18 g_saved_film_playback
+// @address 0x119f700 g_window_manager
 #include "render/water_interaction_tls.h"
 #include "memory/game_state_globals.h"
 #include "memory/tls_globals.h"
@@ -24,7 +24,7 @@
 #include "objects/objects_tracked_object_types.h"
 #include "main/main_debug_upload.h"
 // @split_bss
-// @sparse_bss 0x828c29c0..0x828c4928
+// @sparse_bss 0x828e4a18..0x828e6984
 #include <xtl.h>
 #include "memory/physical_memory_map_types.h"
 #include "effects/player_effect_tls.h"
@@ -40,21 +40,21 @@
 #include "shell/shell.h"
 #include "game/game_types.h"
 #include "game/game_globals_storage.h"
-// @address 0x1e4c00 main_crash_set_user_input
-// @address 0x80278 ?publish_waiting_gamestate@@YAXXZ
-// @address 0x192420 ?unlock_resources_and_resume_render_thread@@YAXK@Z
-// @address 0x1a8398 ?main_thread_combine_timing_data@@YAXPAX@Z
-// @address 0x2261a8 ?__tls_set_g_physics_constants_allocator@@YAXPAX@Z
-// @address 0x44a9d8 ?__tls_set_g_main_render_timing_data_allocator@@YAXPAX@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x1ad2d8 ??0c_main_crash_report_path@@QAA@XZ
-// @address 0x1a9f50 ?main_switch_zone_set@@YAXJ@Z
-// @address 0x47a860 ?chud_messaging_special_load@@YAX_N@Z
-// @address 0x1aad00 ?main_startup_sequence@@YA_NXZ
-// @address 0x142720 ?_internal_halt_render_thread_and_lock_resources@@YAKPBDJ@Z
-// @address 0x84820 main_update_startup_menu_launch
-// @address 0x84af0 main_has_pending_state_changes
-// @address 0x1e7420 main_reset_saved_film_state
+// @address 0x1f4b78 main_crash_set_user_input
+// @address 0x90278 ?publish_waiting_gamestate@@YAXXZ
+// @address 0x1a2178 ?unlock_resources_and_resume_render_thread@@YAXK@Z
+// @address 0x1b8348 ?main_thread_combine_timing_data@@YAXPAX@Z
+// @address 0x236d58 ?__tls_set_g_physics_constants_allocator@@YAXPAX@Z
+// @address 0x4617f0 ?__tls_set_g_main_render_timing_data_allocator@@YAXPAX@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1bd2b8 ??0c_main_crash_report_path@@QAA@XZ
+// @address 0x1b9f30 ?main_switch_zone_set@@YAXJ@Z
+// @address 0x4917d8 ?chud_messaging_special_load@@YAX_N@Z
+// @address 0x1bace0 ?main_startup_sequence@@YA_NXZ
+// @address 0x152790 ?_internal_halt_render_thread_and_lock_resources@@YAKPBDJ@Z
+// @address 0x94820 main_update_startup_menu_launch
+// @address 0x94af0 main_has_pending_state_changes
+// @address 0x1f78e8 main_reset_saved_film_state
 #include <stdarg.h>
 #include <stddef.h>
 #include <float.h>
@@ -170,7 +170,7 @@ extern "C" {
 #include "main/main_global_declarations.h"
 
 
-// match: 0x59ffd0: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
+// match: 0x5b6170: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
 
 #include "cseries/xenon_platform_api.h"
 
@@ -182,9 +182,9 @@ struct s_sound_location;
 #include "render/camera_fx_globals.h"
 #include "interface/controller_types.h"
 
-// @address 0x11df6d0 g_main_gamestate_timing_data
+// @address 0x1201ed0 g_main_gamestate_timing_data
 __declspec(thread) s_game_tick_time_samples *g_main_gamestate_timing_data;
-// @address 0x11df7d8 g_main_render_timing_data
+// @address 0x1201fd8 g_main_render_timing_data
 __declspec(thread) s_game_tick_time_samples *g_main_render_timing_data;
 
 #include "cache/restricted_memory_layout.h"
@@ -568,10 +568,10 @@ extern "C" {
 
 
 }
-// @address 0x1180 ??_7c_tag_resource_cache_controller_demand_collector@@6B@
+// @address 0x1170 ??_7c_tag_resource_cache_controller_demand_collector@@6B@
 
 
-// @address 0x13f958 main_update_resource_demands
+// @address 0x14f9c8 main_update_resource_demands
 extern "C" void main_update_resource_demands(c_tag_resource_cache_new *globals, s_tag_resource_cache_external_access_tables *tables,
     c_tag_resource_demand_callback *demand_interface)
 {
@@ -605,7 +605,7 @@ extern "C" void main_update_resource_demands(c_tag_resource_cache_new *globals, 
     }
 }
 
-// @address 0xa3ea0 main_set_status_value
+// @address 0xb3c80 main_set_status_value
 extern "C" void main_set_status_value(const char *status_type, const char *format, ...)
 {
     long index = -1;
@@ -648,7 +648,7 @@ extern "C" void main_set_status_value(const char *status_type, const char *forma
 }
 
 
-// match: 0x1aa498: the shipped game inlines c_rasterizer::setup_targets_simple (rasterizer_states.cpp in March;
+// match: 0x1ba478: the shipped game inlines c_rasterizer::setup_targets_simple (rasterizer_states.cpp in March;
 // the tree has no out-of-line body yet); this is its body.
 static __forceinline void main_setup_targets_simple()
 {
@@ -672,7 +672,7 @@ void unlock_resources_and_resume_render_thread(unsigned long flags)
         rasterizer_main_wake_render_thread();
 }
 
-// @address 0x1a8388 main_set_render_timing_data
+// @address 0x1b8338 main_set_render_timing_data
 void main_set_render_timing_data(void *address)
 {
     g_main_render_timing_data = (s_game_tick_time_samples *)address;
@@ -702,7 +702,7 @@ extern "C" void port_bot_sim_director_tick(void);
 extern "C" unsigned long port_d3d_frames_between_ticks(void);
 #endif
 
-// @address 0x1a8480 ?process_published_game_state@@YAX_N@Z
+// @address 0x1b8430 ?process_published_game_state@@YAX_N@Z
 void process_published_game_state(bool value)
 {
     g_main_render_timing_data->accum(g_main_gamestate_timing_data);
@@ -718,7 +718,7 @@ void process_published_game_state(bool value)
 
 
 extern "C" {
-// @address 0x9e4c40 g_game_sound_message_queue
+// @address 0xa06ca0 g_game_sound_message_queue
 }
 
 static __forceinline game_sound_render_message *main_reverse_pending_list(game_sound_render_message *list)
@@ -739,7 +739,7 @@ static __forceinline game_sound_render_message *main_reverse_pending_list(game_s
     return result;
 }
 
-// @address 0x1a83e8 ?main_thread_process_pending_messages@@YAXXZ
+// @address 0x1b8398 ?main_thread_process_pending_messages@@YAXXZ
 void main_thread_process_pending_messages(void)
 {
     process_game_engine_globals_messages();
@@ -814,7 +814,7 @@ unsigned long _internal_halt_render_thread_and_lock_resources(char const * file,
     return (unsigned long)(result);
 }
 
-// @address 0x1a9c08 main_set_idle_recursion
+// @address 0x1b9be8 main_set_idle_recursion
 extern "C" void main_set_idle_recursion(unsigned char enter)
 {
     bool main_thread = g_thread_system_initialized.peek() == 0 || get_current_thread_index() == 1;
@@ -831,7 +831,7 @@ extern "C" {
 
 }
 
-// @address 0x1a9c70 main_render_blank_frame
+// @address 0x1b9c50 main_render_blank_frame
 extern "C" void main_render_blank_frame(const wchar_t *message)
 {
     unsigned long lock = ((int)::_internal_halt_render_thread_and_lock_resources("..\\main\\main.cpp", 1448));
@@ -843,7 +843,7 @@ extern "C" void main_render_blank_frame(const wchar_t *message)
     unlock_resources_and_resume_render_thread(lock);
 }
 
-// @address 0x1a9cd0 main_set_designer_zone_active
+// @address 0x1b9cb0 main_set_designer_zone_active
 extern "C" void main_set_designer_zone_active(int bit_index)
 {
     unsigned int forbidden_bits;
@@ -867,7 +867,7 @@ extern "C" void main_set_designer_zone_active(int bit_index)
     }
 }
 
-// @address 0x1a9da8 ?main_set_cinematic_zone_inactive@@YAXH@Z
+// @address 0x1b9d88 ?main_set_cinematic_zone_inactive@@YAXH@Z
 void main_set_cinematic_zone_inactive(int bit_index)
 {
     if (((1 << bit_index) & g_active_cinematic_zone_mask) == 0) return;
@@ -879,7 +879,7 @@ void main_set_cinematic_zone_inactive(int bit_index)
 }
 
 
-// @address 0x1a9e28 main_set_cinematic_zone_active
+// @address 0x1b9e08 main_set_cinematic_zone_active
 extern "C" void main_set_cinematic_zone_active(int bit_index)
 {
     unsigned int cinematic_zone_mask;
@@ -927,7 +927,7 @@ void main_switch_zone_set(long zone_set_index)
     chud_messaging_special_load(load);
 }
 
-// @address 0x1a9fd8 ?main_set_active_zone_set@@YAXH@Z
+// @address 0x1b9fb8 ?main_set_active_zone_set@@YAXH@Z
 void main_set_active_zone_set(int actor_index)
 {
     if (global_scenario == 0) return;
@@ -944,7 +944,7 @@ void main_set_active_zone_set(int actor_index)
 }
 
 
-// @address 0x1aa1d0 ?main_switch_zone_set_private@@YAXXZ
+// @address 0x1ba1b0 ?main_switch_zone_set_private@@YAXXZ
 void main_switch_zone_set_private()
 {
     bool success = scenario_switch_zone_set(main_globals.secondary_index, true);
@@ -955,7 +955,7 @@ void main_switch_zone_set_private()
     main_globals.secondary_index = -1;
 }
 
-// @address 0x1aa2e8 ?main_reset_zone_requests@@YAXJ@Z
+// @address 0x1ba2c8 ?main_reset_zone_requests@@YAXJ@Z
 void main_reset_zone_requests(long zone_set_index)
 {
     if (main_globals.active_flag != 0) {
@@ -974,7 +974,7 @@ void main_reset_zone_requests(long zone_set_index)
     main_globals.disable_bits = 0;
 }
 
-// @address 0x1aa350 main_reset_global_requests
+// @address 0x1ba330 main_reset_global_requests
 extern "C" void main_reset_global_requests(void)
 {
     if (main_globals.map_change_requested) main_globals.map_change_requested = 0;
@@ -998,7 +998,7 @@ extern "C" void main_reset_global_requests(void)
     if (main_globals.pending_action) main_globals.pending_action = 0;
 }
 
-// @address 0x1aab08 main_encode_status_file
+// @address 0x1baae8 main_encode_status_file
 extern "C" void main_encode_status_file(s_file_reference *output)
 {
     char buffer[256];
@@ -1044,7 +1044,7 @@ extern "C" {
 
 }
 
-// @address 0x1acce8 main_get_exception_name
+// @address 0x1bccc8 main_get_exception_name
 const char *main_get_exception_name(unsigned long status)
 {
     const char *name = 0;
@@ -1078,7 +1078,7 @@ const char *main_get_exception_name(unsigned long status)
 extern "C" char *getenv(const char *name); // the host C library's
 #endif
 
-// @address 0x1aac60 ?main_kick_startup_masking_sequence@@YAEE@Z
+// @address 0x1bac40 ?main_kick_startup_masking_sequence@@YAEE@Z
 unsigned char main_kick_startup_masking_sequence(unsigned char use_alpha_texture)
 {
     bool result = false;
@@ -1101,7 +1101,7 @@ unsigned char main_kick_startup_masking_sequence(unsigned char use_alpha_texture
     return result;
 }
 
-// @address 0x8a1eb0 g_main_startup_movie_path
+// @address 0x8c3f08 g_main_startup_movie_path
 extern "C" {
 char g_main_startup_movie_path[8];
 }
@@ -1156,25 +1156,25 @@ void *t_restricted_allocation_manager<k_region_index, k_adopt_function, k_post_c
 {
     return reserve_memory(name, "", size, 0);
 }
-// @address 0x1aade0
+// @address 0x1badc0
 template void *
 t_restricted_allocation_manager<3, &main_thread_combine_timing_data, static_cast<void (*)(void *)>(0),
     &__tls_set_g_main_gamestate_timing_data_allocator>::reserve_memory(
     const char *, const char *, unsigned int, long);
-// @address 0x1aae88
+// @address 0x1bae68
 template void *
 t_restricted_allocation_manager<3, &main_thread_combine_timing_data, static_cast<void (*)(void *)>(0),
     &__tls_set_g_main_gamestate_timing_data_allocator>::allocate(
     unsigned int, const char *);
-// @address 0x1aaec0
+// @address 0x1baea0
 template void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_main_render_timing_data_allocator>::reserve_memory(
     const char *, const char *, unsigned int, long);
-// @address 0x1aaf60
+// @address 0x1baf40
 template void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_main_render_timing_data_allocator>::allocate(unsigned int, const char *);
 
-// @address 0x1aaf78 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_main_render_timing_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x1baf58 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_main_render_timing_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_main_render_timing_data_allocator>::deallocate(void *memory)
 {
@@ -1196,14 +1196,14 @@ extern "C" {
 
 }
 
-// @address 0x1acf10 main_crash_handle_exception
+// @address 0x1bcef0 main_crash_handle_exception
 extern "C" void main_crash_handle_exception(long exception_code, s_thread_exception_record *exception_record)
 {
     if (g_main_crash_recursion_lock)
         return;
 
     s_file_reference file;
-    // match: 0x1acf10: the aggregate initializer replaces the byte store at stack offset 416 and the 271-byte tail clear with a 272-byte memset.
+    // match: 0x1bcef0: the aggregate initializer replaces the byte store at stack offset 416 and the 271-byte tail clear with a 272-byte memset.
     unsigned char *file_bytes = reinterpret_cast<unsigned char *>(&file);
     file_bytes[0] = 0;
     memset(file_bytes + 1, 0, sizeof(file) - 1);
@@ -1254,7 +1254,7 @@ extern "C" void main_crash_handle_exception(long exception_code, s_thread_except
     }
 }
 
-// @address 0x1ad0f0 main_crash_render_message
+// @address 0x1bd0d0 main_crash_render_message
 extern "C" void main_crash_render_message(const char *text)
 {
     if (text)
@@ -1266,7 +1266,7 @@ extern "C" void main_crash_render_message(const char *text)
     }
 }
 
-// @address 0x1ad158 main_crash_initialize_report_directory
+// @address 0x1bd138 main_crash_initialize_report_directory
 extern "C" void main_crash_initialize_report_directory(void)
 {
     s_file_reference file;
@@ -1287,7 +1287,7 @@ c_main_crash_report_path::c_main_crash_report_path()
     main_status_strncpy(m_folder.m_string, "crash_report\\", 32);
 }
 
-// @address 0x1ad470 ?print@?$c_static_string@$0EIE@@@QAAPBDPBDZZ
+// @address 0x1bd450 ?print@?$c_static_string@$0EIE@@@QAAPBDPBDZZ
 template <long k_maximum_count>
 const char *c_static_string<k_maximum_count>::print(const char *format, ...)
 {
@@ -1302,18 +1302,18 @@ extern template const char *c_static_string<256>::print(const char *format, ...)
 extern template const char *c_static_string<260>::print(const char *format, ...);
 
 
-// @address 0x1b2f48 main_loop_handle_loading_transition
+// @address 0x200af8 main_loop_handle_loading_transition
 extern "C" void main_loop_handle_loading_transition(void)
 {
     main_update_idle_tasks();
 }
 
 
-// @address 0x96df30 g_main_crash_upload_progress
+// @address 0x98ff90 g_main_crash_upload_progress
 
 
 
-// @address 0x1e4828 main_crash_update_upload_progress
+// @address 0x1f47a0 main_crash_update_upload_progress
 extern "C" void main_crash_update_upload_progress(long current, long total)
 {
     g_main_crash_upload_progress.current.set(current);
@@ -1324,7 +1324,7 @@ extern "C" void main_crash_update_upload_progress(long current, long total)
 
 
 
-// @address 0x1e4900 main_crash_get_upload_status
+// @address 0x1f4878 main_crash_get_upload_status
 extern "C" bool main_crash_get_upload_status(char *buffer, long buffer_size)
 {
     if (buffer != NULL)
@@ -1367,7 +1367,7 @@ extern "C" bool main_crash_get_upload_status(char *buffer, long buffer_size)
 
 
 
-// @address 0x1e4a28 main_crash_set_user_input_finished
+// @address 0x1f49a0 main_crash_set_user_input_finished
 extern "C" void main_crash_set_user_input_finished(bool, void *)
 {
     g_main_crash_report_globals.finished = true;
@@ -1381,7 +1381,7 @@ extern "C" void main_crash_set_user_input_finished(bool, void *)
 
 
 
-// @address 0x1e4ca8 main_crash_initialize_upload
+// @address 0x1f4c20 main_crash_initialize_upload
 extern "C" void main_crash_initialize_upload(void)
 {
     c_main_crash_report_path crash_report_path;
@@ -1426,7 +1426,7 @@ extern "C" void main_crash_initialize_upload(void)
     }
 }
 
-// @address 0x1e4e30 main_crash_handle_minidump_upload
+// @address 0x1f4da8 main_crash_handle_minidump_upload
 extern "C" void main_crash_handle_minidump_upload(bool minidump_success, void *)
 {
     if (minidump_success != 0)
@@ -1450,7 +1450,7 @@ extern "C" void main_crash_handle_minidump_upload(bool minidump_success, void *)
 
 
 
-// @address 0x1e4a40 main_crash_update_user_input_file
+// @address 0x1f49b8 main_crash_update_user_input_file
 extern "C" int main_crash_update_user_input_file()
 {
     bool success = false;
@@ -1498,7 +1498,7 @@ void __tls_set_g_physics_constants_allocator(void *allocator)
 
 
 
-// @address 0x2263b8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_physics_constants_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x236f68 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_physics_constants_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_physics_constants_allocator>::deallocate(
@@ -1521,7 +1521,7 @@ typedef char main_writer_section_count_offset[(sizeof(void *) != 4 || ((offsetof
 
 
 
-// @address 0x2a74f0 main_write_minidump_header
+// @address 0x2bce30 main_write_minidump_header
 extern "C" bool main_write_minidump_header(s_main_block_writer *writer)
 {
     bool result = false;
@@ -1584,7 +1584,7 @@ static __forceinline void main_swap_last(unsigned int *p)
     }
 }
 
-// @address 0x2a7678 main_write_minidump_directory
+// @address 0x2bcfb8 main_write_minidump_directory
 extern "C" bool main_write_minidump_directory(s_main_block_writer *writer)
 {
     bool result = false;
@@ -1604,7 +1604,7 @@ extern "C" bool main_write_minidump_directory(s_main_block_writer *writer)
     return result;
 }
 
-// @address 0x2a8cc0 main_write_section_memory_descriptors
+// @address 0x2be600 main_write_section_memory_descriptors
 extern "C" unsigned char main_write_section_memory_descriptors(s_main_block_writer *writer, long offset)
 {
     bool result = false;
@@ -1642,7 +1642,7 @@ extern "C" unsigned char main_write_section_memory_descriptors(s_main_block_writ
 }
 
 
-// @address 0x2a8da0 ?write_section_memory64_descriptors@s_main_block_writer@@QAAEXZ
+// @address 0x2be6e0 ?write_section_memory64_descriptors@s_main_block_writer@@QAAEXZ
 unsigned char s_main_block_writer::write_section_memory64_descriptors()
 {
     unsigned int i = 0;
@@ -1671,7 +1671,7 @@ unsigned char s_main_block_writer::write_section_memory64_descriptors()
     return result;
 }
 
-// @address 0x2a8e70 main_write_section_data
+// @address 0x2be7b0 main_write_section_data
 extern "C" bool main_write_section_data(s_main_block_writer *writer)
 {
     bool success = false;
@@ -1688,7 +1688,7 @@ struct s_minidump_writer;
 
 
 
-// @address 0x2a83c8 main_write_memory_list_stream
+// @address 0x2bdd08 main_write_memory_list_stream
 extern "C" int main_write_memory_list_stream(s_main_block_writer *writer)
 {
     int result = 0;
@@ -1713,7 +1713,7 @@ extern "C" int main_write_memory_list_stream(s_main_block_writer *writer)
     return result;
 }
 
-// @address 0x2a8f10 main_write_entry_memory_descriptors
+// @address 0x2be850 main_write_entry_memory_descriptors
 extern "C" bool main_write_entry_memory_descriptors(s_main_block_writer *writer, long offset)
 {
     bool result = false;
@@ -1750,7 +1750,7 @@ extern "C" bool main_write_entry_memory_descriptors(s_main_block_writer *writer,
 }
 
 
-// @address 0x2a9058 main_write_entry_memory64_descriptors
+// @address 0x2be998 main_write_entry_memory64_descriptors
 extern "C" bool main_write_entry_memory64_descriptors(s_main_block_writer *writer)
 {
     unsigned long start = 0;
@@ -1777,7 +1777,7 @@ extern "C" bool main_write_entry_memory64_descriptors(s_main_block_writer *write
     return result;
 }
 
-// @address 0x2a9308 main_write_item_memory_descriptors
+// @address 0x2bec48 main_write_item_memory_descriptors
 extern "C" bool main_write_item_memory_descriptors(s_main_block_writer *writer, long offset, unsigned long count)
 {
     bool ok = false;
@@ -1809,7 +1809,7 @@ extern "C" bool main_write_item_memory_descriptors(s_main_block_writer *writer, 
     return ok;
 }
 
-// @address 0x2a9458 main_write_item_memory64_descriptors
+// @address 0x2bed98 main_write_item_memory64_descriptors
 extern "C" unsigned char main_write_item_memory64_descriptors(s_main_block_writer *writer, unsigned long count)
 {
     bool result = false;
@@ -1841,7 +1841,7 @@ extern "C" unsigned char main_write_item_memory64_descriptors(s_main_block_write
     return result;
 }
 
-// @address 0x2a9708 main_compute_section_data_size
+// @address 0x2bf048 main_compute_section_data_size
 extern "C" long main_compute_section_data_size(s_main_block_writer *writer)
 {
     long total = 0;
@@ -1855,7 +1855,7 @@ extern "C" long main_compute_section_data_size(s_main_block_writer *writer)
     return total;
 }
 
-// @address 0x2a9798 main_compute_item_data_size
+// @address 0x2bf0d8 main_compute_item_data_size
 extern "C" unsigned long main_compute_item_data_size(s_main_block_writer *writer, unsigned long count)
 {
     unsigned long total = 0;
@@ -1876,7 +1876,7 @@ extern "C" unsigned long main_compute_item_data_size(s_main_block_writer *writer
     return total;
 }
 
-// @address 0x2a9898 main_write_uint32_value
+// @address 0x2bf1d8 main_write_uint32_value
 extern "C" bool main_write_uint32_value(s_main_block_writer *writer, unsigned long value)
 {
     bool result = false;
@@ -1891,7 +1891,7 @@ extern "C" bool main_write_uint32_value(s_main_block_writer *writer, unsigned lo
     return result;
 }
 
-// @address 0x2a9938 main_write_uint64
+// @address 0x2bf278 main_write_uint64
 extern "C" bool main_write_uint64(s_main_block_writer *writer, unsigned __int64 value)
 {
     bool result = false;
@@ -1916,7 +1916,7 @@ static __forceinline bool main_in_range(unsigned long value, unsigned long low, 
     return result;
 }
 
-// @address 0x2a9e58 main_test_range_excluded
+// @address 0x2bf798 main_test_range_excluded
 extern "C" bool main_test_range_excluded(s_main_block_writer *writer, unsigned long start, long length)
 {
     bool result = true;
@@ -1943,7 +1943,7 @@ extern "C" bool main_test_range_excluded(s_main_block_writer *writer, unsigned l
     return result;
 }
 
-// @address 0x2a9f28 main_compute_entry_count
+// @address 0x2bf868 main_compute_entry_count
 extern "C" unsigned __int64 main_compute_entry_count(s_main_block_writer *writer)
 {
     unsigned __int64 count = 0;
@@ -1973,7 +1973,7 @@ static __forceinline unsigned __int64 main_byte_swap64(unsigned __int64 value)
     return ((unsigned __int64)_byteswap_ulong(source.words.low) << 32) | _byteswap_ulong(source.words.high);
 }
 
-// @address 0x2ff870 main_encode_stream_block
+// @address 0x315708 main_encode_stream_block
 extern "C" void main_encode_stream_block(s_main_stream_block *data)
 {
     if (data)
@@ -1985,7 +1985,7 @@ extern "C" void main_encode_stream_block(s_main_stream_block *data)
     }
 }
 
-// @address 0x2ff8d8 main_encode_pair_entry
+// @address 0x315770 main_encode_pair_entry
 extern "C" void main_encode_pair_entry(unsigned __int64 *data)
 {
     if (data)
@@ -2004,16 +2004,16 @@ void __tls_set_g_main_render_timing_data_allocator(void *allocator)
 
 // 0x211810: one pass over the four controllers. Each signed-in controller's cached profile summary is compared with the
 // live one; when the live element handle is better, a load screen message is posted and the profile gets the handle.
-// @address 0x50cb0 ??_7c_load_campaign_select_difficulty_screen_message@@6B@
+// @address 0x4ecd0 ??_7c_load_campaign_select_difficulty_screen_message@@6B@
 
 
-// @address 0x9e7e60 g_controller_signin_cache
+// @address 0xa09ec0 g_controller_signin_cache
 
 
 
 
 
-// @address 0x211810 main_update_profile_rank_grade
+// @address 0x2221b8 main_update_profile_rank_grade
 extern "C" void main_update_profile_rank_grade(void)
 {
     s_controller_signin_cache_entry *signin_cache;
@@ -2038,7 +2038,7 @@ extern "C" void main_update_profile_rank_grade(void)
         if (((unsigned int)(signed char)signin_cache->valid != 0)) {
             player_profile = g_controller_globals.controllers[controller_index].get_player_profile_interface();
             user_interface_session_get_player_profile_summary((e_controller_index)controller_index, &profile_summary);
-            // match: 0x211810: volatile reads load rank and grade straight into r31/r28; plain reads load r11/r10 and copy
+            // match: 0x2221b8: volatile reads load rank and grade straight into r31/r28; plain reads load r11/r10 and copy
             const volatile s_player_profile_summary &live_summary = profile_summary;
             global_rank = live_summary.global_rank;
             global_grade = live_summary.global_grade;
@@ -2085,7 +2085,7 @@ extern "C" void main_update_profile_rank_grade(void)
 // 0x211690: one pass over the four controllers. Each signed-in controller's cached campaign difficulty is compared
 // with the live summary element handle; when the live handle is better, a load screen message is posted,
 // achievements are granted, the profile gets the handle, and the cache takes the handle.
-// @address 0x211690 main_update_campaign_achievements
+// @address 0x222088 main_update_campaign_achievements
 extern "C" void main_update_campaign_achievements(void)
 {
     s_controller_signin_cache_entry *signin_cache;
@@ -2108,7 +2108,7 @@ extern "C" void main_update_campaign_achievements(void)
             cached_difficulty = signin_cache->key;
             difficulty_storage = campaign_difficulty;
             if ((campaign_difficulty > cached_difficulty)) {
-                // match: 0x211690: keeps g_controller_globals in r27 and the message vtable address in r26; without it they swap
+                // match: 0x222088: keeps g_controller_globals in r27 and the message vtable address in r26; without it they swap
                 __assume(&g_controller_globals != 0);
                 if ((((unsigned char)window_manager_is_profile_screen_present(g_controller_signin_cache)) == 0)) {
                     if ((campaign_difficulty > player_profile->last_played.campaign_difficulty)) {
@@ -2155,7 +2155,7 @@ extern "C" {
 }
 
 // 0x126b38 natural source
-// @address 0x126b38 main_update_effects_and_sound
+// @address 0x136a20 main_update_effects_and_sound
 struct s_global_modifier;
 
 
@@ -2180,7 +2180,7 @@ extern "C" void main_update_effects_and_sound(float delta_time)
 
 
 
-// @address 0x1aa040 ?main_reset_map_private@@YAXXZ
+// @address 0x1ba020 ?main_reset_map_private@@YAXXZ
 void main_reset_map_private()
 {
     if (game_in_progress() && !game_time_is_paused())
@@ -2192,7 +2192,7 @@ void main_reset_map_private()
     }
 }
 
-// @address 0x1aa240 main_update_scenario_bits
+// @address 0x1ba220 main_update_scenario_bits
 extern "C" void main_update_scenario_bits(void)
 {
     main_globals.dirty = 0;
@@ -2205,7 +2205,7 @@ extern "C" void main_update_scenario_bits(void)
 }
 
 
-// @address 0x211ab8 main_update_profile_messages
+// @address 0x222408 main_update_profile_messages
 extern "C" void main_update_profile_messages(void *signin_cache)
 {
     bool show_first = true;
@@ -2257,7 +2257,7 @@ extern "C" void main_reset_saved_film_state(void)
 }
 
 
-// @address 0x2a9b70 main_encode_block_range
+// @address 0x2bf4b0 main_encode_block_range
 extern "C" bool main_encode_block_range(s_main_block_writer *writer, const char *memory, long length)
 {
     bool result = false;
@@ -2309,7 +2309,7 @@ extern "C" bool main_encode_block_range(s_main_block_writer *writer, const char 
     return result;
 }
 
-// @address 0x2a9198 main_encode_stream_entries
+// @address 0x2bead8 main_encode_stream_entries
 extern "C" bool main_encode_stream_entries(s_main_block_writer *writer, unsigned long count)
 {
     bool result = false;
@@ -2366,13 +2366,13 @@ static __forceinline bool main21_write_blocks(s_main_block_writer *writer, unsig
     }
     return result;
 }
-// @address 0x2a95a0 main_encode_indexed_blocks
+// @address 0x2beee0 main_encode_indexed_blocks
 extern "C" bool main_encode_indexed_blocks(s_main_block_writer *writer, unsigned long count)
 {
     return main21_write_blocks(writer, count);
 }
 
-// @address 0x2a84e8 main_write_minidump_memory_list
+// @address 0x2bde28 main_write_minidump_memory_list
 extern "C" int main_write_minidump_memory_list(s_main_block_writer *writer)
 {
     int result = 0;
@@ -2410,7 +2410,7 @@ extern "C" int main_write_minidump_memory_list(s_main_block_writer *writer)
     return result;
 }
 
-// @address 0x2a8798 main_write_minidump_memory64_list
+// @address 0x2be0d8 main_write_minidump_memory64_list
 extern "C" int main_write_minidump_memory64_list(s_main_block_writer *writer)
 {
     int result = 0;
@@ -2448,7 +2448,7 @@ extern "C" int main_write_minidump_memory64_list(s_main_block_writer *writer)
     return result;
 }
 
-// @address 0x2a8a60 main_write_minidump_memory_list_excluding_sections
+// @address 0x2be3a0 main_write_minidump_memory_list_excluding_sections
 extern "C" int main_write_minidump_memory_list_excluding_sections(s_main_block_writer *writer)
 {
     int result = 0;
@@ -2484,7 +2484,7 @@ extern "C" int main_write_minidump_memory_list_excluding_sections(s_main_block_w
 }
 
 
-// @address 0x1f0630 main_loading_update_progress
+// @address 0x200b00 main_loading_update_progress
 extern "C" void main_loading_update_progress(void *context, void *user_data, long percent_complete)
 {
     if (g_loading_progress.visible && (unsigned long)g_loading_progress.stage <= 2)
@@ -2574,7 +2574,7 @@ static __forceinline void main_loop_time_initialize()
     timing[2] = 0;
     timing[3] = 0;
 }
-// @address 0x1a8838 ?main_loop_enter@@YAXXZ
+// @address 0x1b87e8 ?main_loop_enter@@YAXXZ
 void main_loop_enter()
 {
     main_globals.startup_masking_pending = true;
@@ -2609,7 +2609,7 @@ static __forceinline bool main_bink_playback_enabled()
         result = bink_globals.enabled != 0;
     return result;
 }
-// @address 0x1a9940 main_update_idle_tasks
+// @address 0x1b9920 main_update_idle_tasks
 extern "C" void main_update_idle_tasks()
 {
     unsigned long now = GetTickCount();
@@ -2640,7 +2640,7 @@ extern "C" void main_update_idle_tasks()
 }
 
 extern "C" {
-// @address 0x74b7fc g_main_save_map_enabled
+// @address 0x76b834 g_main_save_map_enabled
 char g_main_save_map_enabled = 1;
 
 
@@ -2665,7 +2665,7 @@ static __forceinline bool main_save_map_should_write_state()
     }
     return players >= 1 && players <= saved_game_files_get_max_coop_players();
 }
-// @address 0x1aa0f0 ?main_save_map_and_exit_private@@YAXXZ
+// @address 0x1ba0d0 ?main_save_map_and_exit_private@@YAXXZ
 void main_save_map_and_exit_private()
 {
     if (!game_is_cooperative()) {
@@ -2690,7 +2690,7 @@ static __forceinline float game_time_get_speed()
 {
     return game_time_globals->rate_scale;
 }
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float main_loop_rate_scale_epsilon = 0.0001f;
 struct s_chud_globals_definition;
 struct main_loop_waypoints;
@@ -2699,7 +2699,7 @@ struct s_saved_film_playback;
 extern "C" {
 
 static s_saved_film_playback *g_saved_film_playback;
-// @address 0x8c48e0 g_closed_caption_globals
+// @address 0x8e6938 g_closed_caption_globals
 #if defined(_XBOX) && !defined(__clang__)
 static s_closed_caption_globals g_closed_caption_globals;
 #else
@@ -2759,7 +2759,7 @@ static __forceinline void closed_caption_update()
         }
     }
 }
-// @address 0x1a8ed8 ?main_loop_body@@YAXXZ
+// @address 0x1b8eb8 ?main_loop_body@@YAXXZ
 void main_loop_body()
 {
     input_update();
@@ -2784,7 +2784,7 @@ void main_loop_body()
     cache_files_windows_idle();
     cache_files_windows_process_loading_requests();
     long listener_index = 0;
-    // match: 0x1a8ed8: signed address comparison keeps cmpw at the listener loop back edge.
+    // match: 0x1b8eb8: signed address comparison keeps cmpw at the listener loop back edge.
     for (s_game_state_proc_entry *entry = g_game_state_procs.entries;
         (intptr_t)entry < (intptr_t)(g_game_state_procs.entries + NUMBEROF(g_game_state_procs.entries)); ++entry, ++listener_index)
         if ((1 << (listener_index & 31)) & g_game_state_procs.active[listener_index >> 5])
@@ -2800,7 +2800,7 @@ void main_loop_body()
         seconds_elapsed = main_time_update();
         overlapped_update();
         c_tag_resources_game_lock lock;
-        // match: 0x1a8ed8: March calls main_time_halted() twice here (ternary, then set(6)); one cached call keeps
+        // match: 0x1b8eb8: March calls main_time_halted() twice here (ternary, then set(6)); one cached call keeps
         // the four late TLS address temps aligned so the minimum/maximum/total/tail adds keep the shipped order
         bool halted = main_time_halted();
         world_seconds_elapsed = halted ? 0.0f : seconds_elapsed;
@@ -2908,7 +2908,7 @@ void main_loop_body()
 }
 
 extern "C" {
-// match: 0x80278: winbase.h adoption is blocked by this unit's types/API arguments; keep the intrinsic prototype and pragma.
+// match: 0x90278: winbase.h adoption is blocked by this unit's types/API arguments; keep the intrinsic prototype and pragma.
 
 }
 
@@ -2929,7 +2929,7 @@ static __forceinline __int64 main_loop_rasterizer_frame()
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" unsigned long port_d3d_vertical_blank_rate(void);
 #endif
-// @address 0x1a9790 ?main_loop@@YAXXZ
+// @address 0x1b9770 ?main_loop@@YAXXZ
 void main_loop()
 {
     unsigned long lock_token;
@@ -2984,10 +2984,10 @@ void main_loop()
 }
 
 
-// @address 0x74b898 g_geometry_globals
-// @address 0x8c4694 g_rasterizer_device
-// @address 0x5a80c8 D3DDevice_Suspend
-// @address 0x46b000 ?main_halt_and_display_errors@@YAXXZ
+// @address 0x76b8d0 g_geometry_globals
+// @address 0x8e66f0 g_rasterizer_device
+// @address 0x5be268 D3DDevice_Suspend
+// @address 0x481e80 ?main_halt_and_display_errors@@YAXXZ
 void main_halt_and_display_errors()
 {
     bool render_thread = g_thread_system_initialized.peek() == 0 || get_current_thread_index() == 2;
@@ -3013,7 +3013,7 @@ void main_halt_and_display_errors()
     XShowDirtyDiscErrorUI(controller);
 }
 
-// @address 0x1ba700 ?report_page_failure@c_tag_resource_error_receiver@@UAAXXZ
+// @address 0x1ca660 ?report_page_failure@c_tag_resource_error_receiver@@UAAXXZ
 void c_tag_resource_error_receiver::report_page_failure()
 {
     if (g_main_halt_on_state_change)
@@ -3024,7 +3024,7 @@ void c_tag_resource_error_receiver::report_page_failure()
     m_page_failed = true;
 }
 
-// @address 0x1ba720 ?report_read_failure@c_tag_resource_error_receiver@@UAAXXZ
+// @address 0x1ca680 ?report_read_failure@c_tag_resource_error_receiver@@UAAXXZ
 void c_tag_resource_error_receiver::report_read_failure()
 {
     if (g_main_halt_on_state_change)
@@ -3035,7 +3035,7 @@ void c_tag_resource_error_receiver::report_read_failure()
     m_read_failed = true;
 }
 
-// @address 0x1ba740 ?report_hash_failure@c_tag_resource_error_receiver@@UAAXXZ
+// @address 0x1ca6a0 ?report_hash_failure@c_tag_resource_error_receiver@@UAAXXZ
 void c_tag_resource_error_receiver::report_hash_failure()
 {
     if (g_main_halt_on_state_change)
@@ -3046,7 +3046,7 @@ void c_tag_resource_error_receiver::report_hash_failure()
     m_hash_failed = true;
 }
 
-// @address 0x1a9a68 main_render_loading_frame
+// @address 0x1b9a48 main_render_loading_frame
 extern "C" void main_render_loading_frame()
 {
     char text[12288];
@@ -3114,7 +3114,7 @@ extern "C" {
 
 }
 
-// @address 0x1a8a08 ?main_loop_process_global_state_changes@@YAXXZ
+// @address 0x1b89e8 ?main_loop_process_global_state_changes@@YAXXZ
 void main_loop_process_global_state_changes()
 {
     s_saved_film_snippet_camera film_views[4];
@@ -3242,7 +3242,7 @@ STATIC_ASSERT(offsetof(c_minidump_file_output_secure, buffered_writer) == 0x120,
 STATIC_ASSERT(offsetof(c_minidump_file_output_secure, encrypted_writer) == 0x1130, main_online_encrypted_writer_offset);
 #endif
 
-// @address 0x428d8 ??_7c_minidump_file_output_secure@@6B@
+// @address 0x42f10 ??_7c_minidump_file_output_secure@@6B@
 static __forceinline bool main_write_minidump_modules(s_main_block_writer *writer)
 {
     bool result = false;
@@ -3257,12 +3257,12 @@ static __forceinline bool main_write_minidump_modules(s_main_block_writer *write
 
 
 #define const_seg data_seg
-// @rdata 0x82022510..0x82022ba0
+// @rdata 0x8202256c..0x82022bfc
 static float main_minidump_progress_pad0[3] = { 0.8f, 0.6f, 0.3f };
 static float main_minidump_progress_start = 0.0f;
 static float main_minidump_progress_pad1[416] = { 1.0f };
 // @rdata-end
-// @rdata 0x82022ba0..0x82022bb0
+// @rdata 0x82022bfc..0x82022c0c
 static float main_minidump_progress_pad2 = 16.0f;
 static float main_minidump_progress_end = 100.0f;
 static float main_minidump_progress_pad3[2] = { 2.0f, 6.0f };
@@ -3275,7 +3275,7 @@ static __forceinline void main_report_minidump_progress(s_main_block_writer *wri
         writer->progress(percent);
 }
 
-// @address 0x2a7188 main_write_minidump_streams
+// @address 0x2bcac8 main_write_minidump_streams
 extern "C" bool main_write_minidump_streams(s_main_block_writer *writer)
 {
     bool result = false;
@@ -3311,8 +3311,8 @@ extern "C" bool main_write_minidump_streams(s_main_block_writer *writer)
     return result;
 }
 
-// @address 0x2a7050 main_write_minidump_file
-// match: 0x2a7050: pointer __restrict qualifier prevents alias reload
+// @address 0x2bc990 main_write_minidump_file
+// match: 0x2bc990: pointer __restrict qualifier prevents alias reload
 extern "C" bool main_write_minidump_file(s_main_block_writer *writer, const char *path, s_main_writer_context *__restrict context)
 {
     bool result = false;
@@ -3348,13 +3348,13 @@ extern "C" bool main_write_minidump_file(s_main_block_writer *writer, const char
 
 
 
-// @address 0x1d70 ??_7c_retail_minidump_info_provider@@6B@
-// @address 0x3e3c0 ??_7c_minidump_provider_interface@@6B@
-// @address 0x2aa040 ??_Gc_retail_minidump_info_provider@@UAAPAXI@Z
-// @address 0x2aa040 ??_Ec_retail_minidump_info_provider@@UAAPAXI@Z
-// @address 0x2aa040 ??_Gc_minidump_provider_interface@@UAAPAXI@Z
-// @address 0x2aa040 ??_Ec_minidump_provider_interface@@UAAPAXI@Z
-// @address 0x2197d0 main_write_crash_minidump
+// @address 0x1d60 ??_7c_retail_minidump_info_provider@@6B@
+// @address 0x3e9d8 ??_7c_minidump_provider_interface@@6B@
+// @address 0x22a2c0 ??_Gc_retail_minidump_info_provider@@UAAPAXI@Z
+// @address 0x22a2c0 ??_Ec_retail_minidump_info_provider@@UAAPAXI@Z
+// @address 0x22a2c0 ??_Gc_minidump_provider_interface@@UAAPAXI@Z
+// @address 0x22a2c0 ??_Ec_minidump_provider_interface@@UAAPAXI@Z
+// @address 0x22a318 main_write_crash_minidump
 extern "C" long main_write_crash_minidump(unsigned long flags, const char *path, long exception_code, s_thread_exception_record *data)
 {
     u_main_callback_storage storage;
@@ -3451,20 +3451,20 @@ extern "C" long main_write_crash_minidump(unsigned long flags, const char *path,
 }
 
 extern "C" {
-// @address 0x72f782 g_main_resource_demand_update_enabled
+// @address 0x74f782 g_main_resource_demand_update_enabled
 bool g_main_resource_demand_update_enabled = true;
 
 }
 
 // @address 0xd30 ??_7c_main_render_demand_callback@@6B@
 
-// @address 0x45fc50
+// @address 0x43eec8
 unsigned long c_main_render_demand_callback::get_maximum_priority_count()
 {
     return 10;
 }
 
-// @address 0x3fc550
+// @address 0x415240
 unsigned long c_main_render_demand_callback::get_inactive_priority_count()
 {
     return 4;
@@ -3484,7 +3484,7 @@ static __forceinline long main_demand_get_storage(c_cache_file_tag_resource_runt
     return false;
 }
 
-// @address 0x13f858 main_demand_update
+// @address 0x14f8c8 main_demand_update
 extern "C" void main_demand_update()
 {
     c_cache_file_tag_resource_runtime_manager *manager;
@@ -3509,13 +3509,11 @@ extern "C" void main_demand_update()
 
 extern "C" {
 
-// @address 0x737703 g_catch_exceptions
+// @address 0x757703 g_catch_exceptions
 
-// @address 0x8a1f74 g_suppress_upload_debug
+// @address 0x8c3fcc g_suppress_upload_debug
 
-// @address 0x119a484 g_main_last_ethernet_link_status
-
-
+// @address 0x11bcc1c g_main_last_ethernet_link_status
 
 
 
@@ -3524,9 +3522,11 @@ extern "C" {
 
 
 
-// match: 0x8aa70: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
 
-// match: 0x589dd8: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
+
+// match: 0x9a9f8: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
+
+// match: 0x59ff78: SDK header adoption is blocked by this unit's current types/API arguments: '<unnamed-tag>' : 'enum' type redefinition.
 
 }
 
@@ -3619,7 +3619,7 @@ static __forceinline bool main_crash_upload_complete(bool *out_success)
 
 // main_halt_and_catch_fire: the spin is an inline-asm nop (unique in the image); with /Oz c2 keeps
 // global optimisation for this asm function but skips the post-RA li dedup (FUN_108744d0)
-// @address 0x1aa498 main_halt_and_spin_forever
+// @address 0x1ba478 main_halt_and_spin_forever
 extern "C" void main_halt_and_spin_forever(void)
 {
     main_set_idle_recursion(true);
@@ -3804,7 +3804,7 @@ static __forceinline void main_exception_screenshot(bool release_sections)
     rasterizer_save_screenshot(crash_report_path.m_path.m_string, true);
 }
 
-// @address 0x141ea0 main_exception_handle_crash
+// @address 0x151f10 main_exception_handle_crash
 extern "C" long main_exception_handle_crash(void)
 {
     long result = 0;
@@ -3901,37 +3901,37 @@ c_synchronized_long g_first_exception_flag;
 s_thread_exception_record g_main_crash_data;
 
 
-// @address 0x7d4f18 g_status_values
+// @address 0x7f5f98 g_status_values
 s_main_status_value g_status_values[32];
-// @address 0x7db1e8 g_main_crash_report_globals
+// @address 0x7fc268 g_main_crash_report_globals
 s_main_crash_report_globals g_main_crash_report_globals;
-// @address 0x8a1ef3 disable_main_loop_throttle
+// @address 0x8c3f4b disable_main_loop_throttle
 #if !defined(_XBOX) || defined(__clang__)
 bool disable_main_loop_throttle;
 #endif
-// @address 0x8a1efc g_force_upload_even_if_untracked
+// @address 0x8c3f54 g_force_upload_even_if_untracked
 bool g_force_upload_even_if_untracked;
-// @address 0x8a1efd g_fake_minidump_creation
+// @address 0x8c3f55 g_fake_minidump_creation
 bool g_fake_minidump_creation;
-// @address 0x8a1efe g_suppress_keyboard_for_minidump
+// @address 0x8c3f56 g_suppress_keyboard_for_minidump
 bool g_suppress_keyboard_for_minidump;
-// @address 0x8a1f00 g_set_never_a_debugger_present
+// @address 0x8c3f58 g_set_never_a_debugger_present
 bool g_set_never_a_debugger_present;
-// @address 0x8a1f03 g_main_halt_on_state_change
+// @address 0x8c3f5b g_main_halt_on_state_change
 unsigned char g_main_halt_on_state_change;
-// @address 0x8c29c6 g_main_crash_reporting_enabled
+// @address 0x8e4a1e g_main_crash_reporting_enabled
 bool g_main_crash_reporting_enabled;
-// @address 0x8c484f g_main_halt_requested
+// @address 0x8e68ab g_main_halt_requested
 unsigned char g_main_halt_requested;
-// @address 0x119a3e4 g_main_halt_recursion_lock
+// @address 0x11bcb78 g_main_halt_recursion_lock
 bool g_main_halt_recursion_lock;
-// @address 0x119a3e5 g_main_halt_test_options
+// @address 0x11bcb79 g_main_halt_test_options
 bool g_main_halt_test_options;
-// @address 0x119a3e6 g_main_halt_exit_spin_disabled
+// @address 0x11bcb7a g_main_halt_exit_spin_disabled
 bool g_main_halt_exit_spin_disabled;
-// @address 0x119a3ec g_main_crash_recursion_lock
+// @address 0x11bcb80 g_main_crash_recursion_lock
 bool g_main_crash_recursion_lock;
-// @address 0x119a40c g_main_resource_demands_invalidated
+// @address 0x11bcba4 g_main_resource_demands_invalidated
 bool g_main_resource_demands_invalidated;
-// @address 0x119a5c0 g_main_minidump_copy_buffer
+// @address 0x11bcd58 g_main_minidump_copy_buffer
 char g_main_minidump_copy_buffer[1024];

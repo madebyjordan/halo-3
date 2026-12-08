@@ -142,7 +142,7 @@ static __forceinline void network_session_parameter_types_register_all(c_network
         leader_properties_decode_function, 64);
 }
 
-// @address 0x3f5958 ?network_session_parameter_types_register@@YAXPAVc_network_session_parameter_type_collection@@@Z
+// @address 0x40e660 ?network_session_parameter_types_register@@YAXPAVc_network_session_parameter_type_collection@@@Z
 void network_session_parameter_types_register(c_network_session_parameter_type_collection *parameter_types)
 {
     c_network_session_parameter_type_collection **home = &parameter_types;

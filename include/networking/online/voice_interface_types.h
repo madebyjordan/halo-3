@@ -18,7 +18,7 @@ enum e_voice_lifecycle
 };
 enum e_voice_player_status_flags { _voice_player_in_session = 0, _voice_player_local = 1, _voice_player_registered = 2, _voice_player_has_voice = 3 };
 enum e_voice_controller_status_flags { _voice_controller_valid = 0 };
-// match: 0x420e78: retain voice_xenon's original shared byte-flag body;
+// match: 0x437980: retain voice_xenon's original shared byte-flag body;
 // its named Boolean result normalizes the flag test to true or false.
 template<>
 __forceinline bool c_flags_no_init<e_voice_player_status_flags, unsigned char, 4>::test(e_voice_player_status_flags bit) const

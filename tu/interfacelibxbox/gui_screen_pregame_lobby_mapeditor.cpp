@@ -4,12 +4,12 @@
 #include "interface/gui_screen_mapeditor_externs.h"
 #include <stddef.h>
 #include "interface/gui_data.h"
-// @address 0x4c6820 ?get_lobby_header@c_gui_screen_pregame_lobby_mapeditor@@UAAJXZ
-// @address 0x4c6830 ?get_lobby_title@c_gui_screen_pregame_lobby_mapeditor@@UAAJXZ
-// @address 0x4c6840 ?get_start_button_name@c_gui_screen_pregame_lobby_mapeditor@@UAAJXZ
-// @address 0x4c6850 ?initialize@c_gui_screen_pregame_lobby_mapeditor@@UAAXXZ
-// @address 0x4c68f0 ?post_initialize@c_gui_screen_pregame_lobby_mapeditor@@UAAXXZ
-// @address 0x4c69b8 ?handle_list_item_chosen@c_gui_screen_pregame_lobby_mapeditor@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4de8f0 ?get_lobby_header@c_gui_screen_pregame_lobby_mapeditor@@UAAJXZ
+// @address 0x4de900 ?get_lobby_title@c_gui_screen_pregame_lobby_mapeditor@@UAAJXZ
+// @address 0x4de910 ?get_start_button_name@c_gui_screen_pregame_lobby_mapeditor@@UAAJXZ
+// @address 0x4de920 ?initialize@c_gui_screen_pregame_lobby_mapeditor@@UAAXXZ
+// @address 0x4de9c0 ?post_initialize@c_gui_screen_pregame_lobby_mapeditor@@UAAXXZ
+// @address 0x4dea88 ?handle_list_item_chosen@c_gui_screen_pregame_lobby_mapeditor@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 
 #include <string.h>
 #include "interface/gui_screens/scoreboard/gui_screen_scoreboard.h"
@@ -30,7 +30,7 @@
 
 #include "interface/gui_screens/pregame_lobby/gui_screen_pregame_lobby_mapeditor.h"
 
-// @address 0x114bfd8 ?g_pregame_setup_manager@Vc_gui_pregame_setup_manager@
+// @address 0x11a8d98 ?g_pregame_setup_manager@Vc_gui_pregame_setup_manager@
 
 // 0x4c6820
 long c_gui_screen_pregame_lobby_mapeditor::get_lobby_header()
@@ -78,13 +78,13 @@ void c_gui_screen_pregame_lobby_mapeditor::post_initialize()
     global_preferences_get_mode_setup(&g_pregame_setup_manager, 3);
 }
 
-// @address 0x4c69b0 ?update@c_gui_screen_pregame_lobby_mapeditor@@UAAXK@Z
+// @address 0x4dea80 ?update@c_gui_screen_pregame_lobby_mapeditor@@UAAXK@Z
 void c_gui_screen_pregame_lobby_mapeditor::update(unsigned long milliseconds)
 {
     c_gui_screen_pregame_lobby::update(milliseconds);
 }
 
-// @address 0x4c66f8 ?handle_controller_input_message@c_gui_screen_pregame_lobby_mapeditor@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4debc0 ?handle_controller_input_message@c_gui_screen_pregame_lobby_mapeditor@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_pregame_lobby_mapeditor::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;

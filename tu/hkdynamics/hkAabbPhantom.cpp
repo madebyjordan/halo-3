@@ -1,25 +1,25 @@
 // hkdynamics/hkAabbPhantom.obj: from the records 0x64b548 0x64b560 0x64b568 0x64b588 0x64b5a8 0x64b5f0 0x64b6a8 0x64b7e0 0x64b948 0x64bad8 0x64bb58 0x64bc10 0x64bc28 0x64bc58 0x64bcf8 0x64bd70 0x64bf10 0x64bf90 0x64bff8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x64b548 ?destroy_loaded_box_volume@@YAXPAX@Z
-// @address 0x64b560 ?get_type_id@phys_box_volume@@UBA?AW4phys_volume_type@@XZ
-// @address 0x64b568 ?compute_bounds@phys_box_volume@@UAAXAAVphys_aabb@@@Z
-// @address 0x64b588 ?set_aabb@phys_box_volume@@QAAXABVphys_aabb@@@Z
-// @address 0x64b5a8 ?has_overlapping_collider@phys_box_volume@@UAA?AVphys_bool@@PAVphys_collider@@@Z
-// @address 0x64b5f0 ?erase_overlapping_collider@phys_box_volume@@UAAXPAVphys_collider@@@Z
-// @address 0x64b6a8 ?trace_ray@phys_box_volume@@QBAXABUphys_world_ray_input@@AAVphys_ray_hit_collector@@@Z
-// @address 0x64b7e0 ?trace_ray@phys_box_volume@@QBAXABUphys_world_ray_input@@AAUphys_world_ray_output@@@Z
-// @address 0x64b948 ?sweep_cast@phys_box_volume@@QBAXQBVphys_collider@@ABUphys_linear_cast_input@@AAVphys_hit_collector@@2@Z
-// @address 0x64bad8 ?insert_overlapping_collider@phys_box_volume@@UAAXPAVphys_collider@@@Z
-// @address 0x64bb58 ?gather_memory_stats@phys_box_volume@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x64bc10 ?fixup_loaded_box_volume@@YAXPAX@Z
-// @address 0x64bc28 ?get_box_volume_vtable@@YAPBXXZ
-// @address 0x64bc58 ??0phys_box_volume@@QAA@ABVphys_aabb@@I@Z
-// @address 0x64bcf8 ??1phys_box_volume@@UAA@XZ
-// @address 0x64bd70 ?clone@phys_box_volume@@UBAPAVphys_volume@@XZ
-// @address 0x64bf10 ?free_internal_arrays@phys_box_volume@@UAAXXZ
-// @address 0x64bf90 ??0phys_box_volume@@QAA@Vphys_fixup_tag@@@Z
-// @address 0x64bff8 ??_Gphys_box_volume@@UAAPAXI@Z
+// @address 0x661748 ?destroy_loaded_box_volume@@YAXPAX@Z
+// @address 0x661760 ?get_type_id@phys_box_volume@@UBA?AW4phys_volume_type@@XZ
+// @address 0x661768 ?compute_bounds@phys_box_volume@@UAAXAAVphys_aabb@@@Z
+// @address 0x661788 ?set_aabb@phys_box_volume@@QAAXABVphys_aabb@@@Z
+// @address 0x6617a8 ?has_overlapping_collider@phys_box_volume@@UAA?AVphys_bool@@PAVphys_collider@@@Z
+// @address 0x6617f0 ?erase_overlapping_collider@phys_box_volume@@UAAXPAVphys_collider@@@Z
+// @address 0x6618a8 ?trace_ray@phys_box_volume@@QBAXABUphys_world_ray_input@@AAVphys_ray_hit_collector@@@Z
+// @address 0x6619e0 ?trace_ray@phys_box_volume@@QBAXABUphys_world_ray_input@@AAUphys_world_ray_output@@@Z
+// @address 0x661b48 ?sweep_cast@phys_box_volume@@QBAXQBVphys_collider@@ABUphys_linear_cast_input@@AAVphys_hit_collector@@2@Z
+// @address 0x661cd8 ?insert_overlapping_collider@phys_box_volume@@UAAXPAVphys_collider@@@Z
+// @address 0x661d58 ?gather_memory_stats@phys_box_volume@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x661e10 ?fixup_loaded_box_volume@@YAXPAX@Z
+// @address 0x661e28 ?get_box_volume_vtable@@YAPBXXZ
+// @address 0x661e58 ??0phys_box_volume@@QAA@ABVphys_aabb@@I@Z
+// @address 0x661ef8 ??1phys_box_volume@@UAA@XZ
+// @address 0x661f70 ?clone@phys_box_volume@@UBAPAVphys_volume@@XZ
+// @address 0x662110 ?free_internal_arrays@phys_box_volume@@UAAXXZ
+// @address 0x662190 ??0phys_box_volume@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x6621f8 ??_Gphys_box_volume@@UAAPAXI@Z
 #include "phys/phys_dynamics.h"
 #include "phys/phys_type_desc.h"
 #include "phys/phys_aabb.h"

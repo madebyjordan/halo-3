@@ -20,29 +20,29 @@
 #include "networking/network_globals.h"
 #include "networking/online/voice_lifecycle.h"
 
-// @address 0x8f070 network_link_process_incoming_packets
-// @address 0x3edfc8 ?destroy_endpoints@c_network_link@@QAAXXZ
-// @address 0x3ee030 ?get_associated_channel@c_network_link@@SAPAVc_network_channel@@PBUtransport_address@@@Z
-// @address 0x3ee0b8 ?adjust_packet_size@c_network_link@@SA_N_NJPAJ@Z
-// @address 0x3ee168 ?send_out_of_band@c_network_link@@QAAXPBVc_bitstream@@PBUtransport_address@@PAJ@Z
-// @address 0x3ee228 ?send_channel@c_network_link@@QAAXPBVc_bitstream@@JPBEPBUtransport_address@@PAJ@Z
-// @address 0x3ee338 ?send_packet_internal@c_network_link@@AAAXPBUs_link_packet@1@@Z
-// @address 0x3ee498 ?process_packet_internal@c_network_link@@AAAXPBUs_link_packet@1@@Z
-// @address 0x3ee5d8 ?decode_packet@c_network_link@@ABA_NJPBEPAUs_link_packet@1@@Z
-// @address 0x3ee6a8 ?compute_size_on_wire@c_network_link@@ABAJPBUs_link_packet@1@@Z
+// @address 0x9ef30 network_link_process_incoming_packets
+// @address 0x406cd0 ?destroy_endpoints@c_network_link@@QAAXXZ
+// @address 0x406d38 ?get_associated_channel@c_network_link@@SAPAVc_network_channel@@PBUtransport_address@@@Z
+// @address 0x406dc0 ?adjust_packet_size@c_network_link@@SA_N_NJPAJ@Z
+// @address 0x406e70 ?send_out_of_band@c_network_link@@QAAXPBVc_bitstream@@PBUtransport_address@@PAJ@Z
+// @address 0x406f30 ?send_channel@c_network_link@@QAAXPBVc_bitstream@@JPBEPBUtransport_address@@PAJ@Z
+// @address 0x407040 ?send_packet_internal@c_network_link@@AAAXPBUs_link_packet@1@@Z
+// @address 0x4071a0 ?process_packet_internal@c_network_link@@AAAXPBUs_link_packet@1@@Z
+// @address 0x4072e0 ?decode_packet@c_network_link@@ABA_NJPBEPAUs_link_packet@1@@Z
+// @address 0x4073b0 ?compute_size_on_wire@c_network_link@@ABAJPBUs_link_packet@1@@Z
 
 #include "networking/online/voice_queue_types.h"
 
 struct s_network_link_incoming_packet_helper
 {
-    // match: 0x8f070: friend access shim under #pragma optimize("c", off) without exposing FUN_82* in network_link.h.
+    // match: 0x9ef30: friend access shim under #pragma optimize("c", off) without exposing FUN_82* in network_link.h.
     static __forceinline transport_endpoint **endpoints(c_network_link *link) { return link->m_endpoints; }
-    // match: 0x8f070: friend access shim under #pragma optimize("c", off) without exposing FUN_82* in network_link.h.
+    // match: 0x9ef30: friend access shim under #pragma optimize("c", off) without exposing FUN_82* in network_link.h.
     static __forceinline bool decode(c_network_link *link, long size, const unsigned char *buffer, c_network_link::s_link_packet *packet)
     {
         return link->decode_packet(size, buffer, packet);
     }
-    // match: 0x8f070: friend access shim under #pragma optimize("c", off) without exposing FUN_82* in network_link.h.
+    // match: 0x9ef30: friend access shim under #pragma optimize("c", off) without exposing FUN_82* in network_link.h.
     static __forceinline void process(c_network_link *link, const c_network_link::s_link_packet *packet)
     {
         link->process_packet_internal(packet);
@@ -81,7 +81,7 @@ static __forceinline long network_link_transport_overhead(long transport_type)
     return overhead;
 }
 
-// @address 0x3edf20 ?create_endpoints@c_network_link@@QAA_NXZ
+// @address 0x406c28 ?create_endpoints@c_network_link@@QAA_NXZ
 bool c_network_link::create_endpoints()
 {
     bool ok = true;
@@ -215,7 +215,7 @@ void c_network_link::send_channel(const c_bitstream *game_data, long voice_data_
         *size_on_wire = size;
 }
 
-// match: 0x3ee338: helper must inline into send_packet_internal.
+// match: 0x407040: helper must inline into send_packet_internal.
 __forceinline void c_network_link::encode_packet(const s_link_packet *packet, long *packet_size, unsigned char *packet_data, long packet_data_size) const
 {
     if (network_link_packet_has_voice(packet->type)) {
@@ -230,7 +230,7 @@ __forceinline void c_network_link::encode_packet(const s_link_packet *packet, lo
     }
 }
 
-// match: 0x3ee338: helper must inline into send_packet_internal.
+// match: 0x407040: helper must inline into send_packet_internal.
 __forceinline void c_network_link::send_data_immediate(long transport_type, const transport_address *address, long data_size, const void *data)
 {
     transport_address destination = *address;
@@ -244,7 +244,7 @@ __forceinline void c_network_link::send_data_immediate(long transport_type, cons
         destination.port = 1001;
         break;
     default:
-        // match: 0x3ee338: retained accepted transport-type assumption in send_data_immediate.
+        // match: 0x407040: retained accepted transport-type assumption in send_data_immediate.
         __assume(0);
     }
 
@@ -314,7 +314,7 @@ void c_network_link::process_packet_internal(const s_link_packet *packet)
         break;
     }
     default:
-        // match: 0x3ee498: retained accepted packet-type assumption.
+        // match: 0x4071a0: retained accepted packet-type assumption.
         __assume(0);
     }
 }
@@ -356,8 +356,8 @@ long c_network_link::compute_size_on_wire(const s_link_packet *packet) const
     return network_link_transport_overhead(transport_type) + size + packet->voice_size;
 }
 
-// @address 0x609c90 bind
-// @address 0x609c70 setsockopt
+// @address 0x61fe40 bind
+// @address 0x61fe20 setsockopt
 #define INL_BIND(result, endpoint, address) do { \
     bool binding_ok = false; \
     long socket_address_size; \
@@ -379,7 +379,7 @@ long c_network_link::compute_size_on_wire(const s_link_packet *packet) const
     } \
     result = option_ok; \
 } while (0)
-// @address 0x3edd28 network_link_create_endpoint
+// @address 0x406a30 network_link_create_endpoint
 extern "C" bool network_link_create_endpoint(long type, long port, bool broadcast, transport_endpoint **out)
 {
     transport_endpoint *endpoint = transport_endpoint_create((e_transport_type)type);
@@ -415,9 +415,9 @@ extern "C" bool network_link_create_endpoint(long type, long port, bool broadcas
 }
 
 
-// match: 0x126978: retained accepted optimization state before process_all_channels.
+// match: 0x136860: retained accepted optimization state before process_all_channels.
 #pragma optimize("c", on)
-// @address 0x126978 ?process_all_channels@c_network_link@@QAAXXZ
+// @address 0x136860 ?process_all_channels@c_network_link@@QAAXXZ
 void c_network_link::process_all_channels(void)
 {
     c_network_channel *channels[32] = { 0 };
@@ -446,14 +446,14 @@ void c_network_link::process_all_channels(void)
     }
 }
 
-// match: 0x8f070: retained BASE optimization state for the held C entry.
+// match: 0x9ef30: retained BASE optimization state for the held C entry.
 #pragma optimize("c", off)
 
 
 
 extern "C" void network_link_process_incoming_packets(void *unused)
 {
-    // match: 0x8f070: retained BASE parameter-home workaround; natural member probes are -4B/-8B.
+    // match: 0x9ef30: retained BASE parameter-home workaround; natural member probes are -4B/-8B.
     void **keep = &unused;
     c_network_link *link = g_network_link;
     unsigned char buffer[4096];

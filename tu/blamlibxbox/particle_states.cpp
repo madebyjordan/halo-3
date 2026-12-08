@@ -9,13 +9,13 @@
 #include "effects/particle_emitter_definitions.h"
 #include "memory/data_types.h"
 #include "memory/datum_index.h"
-// @address 0x142c68 ?get_particle_system_used_states@c_particle_state_list@@QBAKXZ
-// @address 0x142cd8 ?update_states_internal@c_particle_state_list@@AAAXK@Z
-// @address 0x143438 ?set_particle_location@c_particle_state_list@@QAAXPBVc_particle_location@@@Z
-// @address 0x2b3738 particle_state_list_set_particle
-// @address 0x8c43ac g_particle_default_used_states
-// @address 0x2b3a00 particle_state_list_get_state_values
-// @address 0x11df78c g_particle_location_data_array
+// @address 0x152cd8 ?get_particle_system_used_states@c_particle_state_list@@QBAKXZ
+// @address 0x152d48 ?update_states_internal@c_particle_state_list@@AAAXK@Z
+// @address 0x1534a8 ?set_particle_location@c_particle_state_list@@QAAXPBVc_particle_location@@@Z
+// @address 0x2c9078 particle_state_list_set_particle
+// @address 0x8e6408 g_particle_default_used_states
+// @address 0x2c9340 particle_state_list_get_state_values
+// @address 0x1201f8c g_particle_location_data_array
 
 #include "effects/particle_location_runtime_api.h"
 #include "effects/particle_definitions.h"
@@ -114,7 +114,7 @@ static __forceinline const c_particle_system_definition *particle_states_system_
   const s_particle_location_effect_event *events = (const s_particle_location_effect_event *)effect->events.address;
   return &events[system->m_def_index].particle_systems[system->m_sub_index];
 }
-// @address 0x142b98 ?set_particle_system@c_particle_state_list@@QAAXPBVc_particle_system@@@Z
+// @address 0x152c08 ?set_particle_system@c_particle_state_list@@QAAXPBVc_particle_system@@@Z
 void c_particle_state_list::set_particle_system(const c_particle_system *particle_system) {
     if(particle_system!=m_particle_system) {
       m_used_states &= ~get_particle_system_used_states();
@@ -126,7 +126,7 @@ void c_particle_state_list::set_particle_system(const c_particle_system *particl
     }
   }
 
-// @address 0x2b3738 particle_state_list_set_particle
+// @address 0x2c9078 particle_state_list_set_particle
 extern "C" void particle_state_list_set_particle(c_particle_state_list *list, const c_particle *particle)
 {
   list->set_particle(particle);
@@ -136,7 +136,7 @@ extern "C" void particle_state_list_set_particle(c_particle_state_list *list, co
 
 const unsigned long k_particle_states_available_mask = 0xef803;
 
-// @address 0x2b3a00 particle_state_list_get_state_values
+// @address 0x2c9340 particle_state_list_get_state_values
 extern "C" void particle_state_list_get_state_values(
     const c_particle *particle, long unused, unsigned char state_a, unsigned char state_b, real *value_a, real *value_b)
 {

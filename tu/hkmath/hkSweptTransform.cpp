@@ -1,8 +1,8 @@
 // hkmath/hkSweptTransform.obj: from the records 0x7029a0 0x7029f0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x7029a0 ?init_swept_transform@phys_swept_transform@@QAAXABVphys_vec4@@ABVphys_quat@@@Z
-// @address 0x7029f0 ?approx_body_transform_at@phys_swept_transform@@QBAXMAAVphys_transform@@@Z
+// @address 0x718b68 ?init_swept_transform@phys_swept_transform@@QAAXABVphys_vec4@@ABVphys_quat@@@Z
+// @address 0x718bb8 ?approx_body_transform_at@phys_swept_transform@@QBAXMAAVphys_transform@@@Z
 #define PHYS_CONFIG_SIMD 1
 
 

@@ -13,7 +13,7 @@ struct s_scenario_sound_scenery {
     float outer_cone_angle;
     real_decibel outer_cone_gain;
 };
-// @address 0x577950 ?sound_scenery_place@@YAXJPAUs_scenario_sound_scenery@@@Z
+// @address 0x591718 ?sound_scenery_place@@YAXJPAUs_scenario_sound_scenery@@@Z
 void sound_scenery_place(long object_index, s_scenario_sound_scenery *placement) {
     s_sound_scenery_datum *sound_scenery = OBJECT_GET(object_index, s_sound_scenery_datum, _object_mask_sound_scenery);
     sound_scenery->volume_type = placement->volume_type;

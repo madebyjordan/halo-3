@@ -8,14 +8,14 @@
 #include "math/real_math_types.h"
 #include "tag_files/tag_types.h"
 #include "objects/object_datum.h"
-// @address 0x9f668 ?collision_model_instance_new@@YA_NPAUcollision_model_instance@@J@Z
-// @address 0x9f8f0 ?collision_model_bsp_iterator_new@@YAXPAUcollision_model_bsp_iterator@@PBUs_model_definition@@PBUcollision_model_definition@@PBD@Z
-// @address 0x9f9d0 ?collision_model_bsp_iterator_next@@YA_NPAUcollision_model_bsp_iterator@@@Z
-// @address 0x9fb10 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0x9fbf0 ?matrix4x3_inverse_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0x9e5d0 ?collision_bsp_test_vector@@YA_NKPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTreal_vector3d@@MPAUcollision_bsp_test_vector_result@@@Z
-// @address 0xf25a0 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
-// @address 0x2b24c8 ?collision_bsp_test_sphere@@YA_NPBUcollision_bsp@@V?$c_flags@W4e_collision_bsp_test_sphere_flag@@K$02@@JPBUs_breakable_surface_set@@PBTreal_point3d@@MPAUcollision_bsp_test_sphere_result@@@Z
+// @address 0xaf448 ?collision_model_instance_new@@YA_NPAUcollision_model_instance@@J@Z
+// @address 0xaf6d0 ?collision_model_bsp_iterator_new@@YAXPAUcollision_model_bsp_iterator@@PBUs_model_definition@@PBUcollision_model_definition@@PBD@Z
+// @address 0xaf7b0 ?collision_model_bsp_iterator_next@@YA_NPAUcollision_model_bsp_iterator@@@Z
+// @address 0xaf8f0 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xaf9d0 ?matrix4x3_inverse_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xae3b0 ?collision_bsp_test_vector@@YA_NKPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTreal_vector3d@@MPAUcollision_bsp_test_vector_result@@@Z
+// @address 0x102468 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
+// @address 0x2c7e08 ?collision_bsp_test_sphere@@YA_NPBUcollision_bsp@@V?$c_flags@W4e_collision_bsp_test_sphere_flag@@K$02@@JPBUs_breakable_surface_set@@PBTreal_point3d@@MPAUcollision_bsp_test_sphere_result@@@Z
 #include <stddef.h>
 #include <string.h>
 #include "physics/collision_features.h"
@@ -55,7 +55,7 @@ static __forceinline real_matrix4x3 *collision_models_get_node_matrices(long obj
     return (real_matrix4x3 *)((char *)object + object->node_matrices.offset);
 }
 
-// match: 0x9f668: __restrict on instance issues the collision_model store and node_matrices load ahead of the region_count divide
+// match: 0xaf448: __restrict on instance issues the collision_model store and node_matrices load ahead of the region_count divide
 bool collision_model_instance_new(struct collision_model_instance * __restrict instance, long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -83,8 +83,8 @@ bool collision_model_instance_new(struct collision_model_instance * __restrict i
     return result;
 }
 
-// @address 0x9f7f8 ?collision_model_test_vector@@YA_NPBUcollision_model_instance@@KPBTreal_point3d@@PBTreal_vector3d@@PAUcollision_model_test_vector_result@@@Z
-// match: 0x9f7f8: pointer __restrict qualifier prevents alias reload
+// @address 0xaf5d8 ?collision_model_test_vector@@YA_NPBUcollision_model_instance@@KPBTreal_point3d@@PBTreal_vector3d@@PAUcollision_model_test_vector_result@@@Z
+// match: 0xaf5d8: pointer __restrict qualifier prevents alias reload
 bool collision_model_test_vector(struct collision_model_instance const *__restrict instance, unsigned long p1,
     union real_point3d const *point, union real_vector3d const *vector, struct collision_model_test_vector_result *result)
 {
@@ -113,7 +113,7 @@ bool collision_model_test_vector(struct collision_model_instance const *__restri
     return hit;
 }
 
-// match: 0x9f8f0: integer region cursor induction preserves add lowering.
+// match: 0xaf6d0: integer region cursor induction preserves add lowering.
 void collision_model_bsp_iterator_new(collision_model_bsp_iterator *iterator, const s_model_definition *model,
     const collision_model_definition *collision_model, const char *region_permutations)
 {
@@ -217,11 +217,11 @@ static __forceinline real_point3d *collision_models_transform_point_by_matrix(co
     return result;
 }
 
-// @address 0x2fa6a0 ?collision_model_get_features_in_sphere@@YA_NPBUcollision_model_instance@@PBTreal_point3d@@MMMPAUcollision_feature_list@@@Z
+// @address 0x310530 ?collision_model_get_features_in_sphere@@YA_NPBUcollision_model_instance@@PBTreal_point3d@@MMMPAUcollision_feature_list@@@Z
 bool collision_model_get_features_in_sphere(const collision_model_instance *instance, const real_point3d *point, float radius,
     float feature_radius, float height, collision_feature_list *features)
 {
-    // match: 0x2fa6a0: value range assumption guides branch lowering
+    // match: 0x310530: value range assumption guides branch lowering
     __assume(instance != 0);
     bool result = false;
     collision_model_bsp_iterator iterator;
@@ -233,7 +233,7 @@ bool collision_model_get_features_in_sphere(const collision_model_instance *inst
         real_matrix4x3 inverse;
         real_point3d local_point;
         collision_bsp_test_sphere_result sphere_result;
-        // match: 0x2fa6a0: the named flags local preserves transform instruction selection.
+        // match: 0x310530: the named flags local preserves transform instruction selection.
         c_collision_bsp_test_sphere_flags flags(6);
         matrix4x3_inverse(matrix, &inverse);
         collision_models_transform_point_by_matrix(&inverse, point, &local_point);

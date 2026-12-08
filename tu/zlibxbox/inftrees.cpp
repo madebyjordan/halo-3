@@ -1,6 +1,6 @@
 // zlibxbox/inftrees.obj: from the records 0x39c168 0x39c680
 // @flags /TP /O2
-// @address 0x39c168 huft_build
+// @address 0x3b2088 huft_build
 
 #include "zlib/zlib.h"
 #define BMAX 15
@@ -214,7 +214,7 @@ static const uInt inftrees_cplext[31] = {
         0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2,
         3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0, 112, 112};
 
-// @address 0x39c680 inflate_trees_bits
+// @address 0x3b25a0 inflate_trees_bits
 int inflate_trees_bits(uIntf *c, uIntf *bb, inflate_huft * FAR *tb, inflate_huft *hp, z_streamp z)
 {
   int r;

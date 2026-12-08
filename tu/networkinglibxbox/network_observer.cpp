@@ -4,7 +4,7 @@
 #include "xbox/xnet_services.h"
 #include "networking/session/network_session_runtime_bindings.h"
 #include "networking/logic/life_cycle/life_cycle_globals_access.h"
-// @address 0xf11308 g_network_life_cycle_globals
+// @address 0xf6db48 g_network_life_cycle_globals
 #include "networking/delivery/network_channel_activity_types.h"
 #include "networking/delivery/network_channel_state_types.h"
 #include "networking/delivery/network_channel_closure_reason_types.h"
@@ -37,62 +37,62 @@
 #include "networking/delivery/network_link.h"
 struct s_transport_session_description;
 enum e_transport_platform;
-// @address 0x80608 GetTickCount
-// @address 0x3a1190 ?transport_secure_connection_status@@YA?AW4e_transport_secure_connection@@PBUtransport_address@@@Z
-// @address 0x80a6b8 ?g_network_join_data@@3Us_networking_join_data@@A
-// @address 0x108eee8 ?g_voice_queue@@3Vc_voice_queue@@A
-// @address 0x126490 network_observer_is_join_in_progress
-// @address 0x1264e8 network_observer_is_peer_joining
-// @address 0x1265d8 ?record_throughput_bandwidth@c_network_observer@@AAAXJJJJ@Z
-// @address 0x3cfc80 ?is_peer_joining_this_session@c_network_session@@QBA_NXZ
-// @address 0x43c960 ?add_event@c_network_time_statistics@@QAAXJ@Z
-// @address 0x43cc78 ?add_event@c_network_window_statistics@@QAAXJ@Z
-// @address 0x125e10 ?stream_check_stream_channel_connections@c_network_observer@@AAA_NPA_N@Z
-// @address 0x126758 ?update_voice_repeater_use@c_network_observer@@AAAXXZ
-// @address 0x3ca598 network_owner_entry_is_pending
-// @address 0x3d91d0 ?quality_statistics_get_ratings@c_network_observer@@QAAXPAJ00@Z
-// @address 0x3d9318 ?quality_statistics_notify_established_connectivity@c_network_observer@@AAAXJ_N@Z
-// @address 0x3d9388 ?quality_statistics_report_badness@c_network_observer@@AAAXJ_NPBD@Z
-// @address 0x3d9518 ?observer_channel_find_by_network_channel@c_network_observer@@QBAJW4e_network_observer_owner@@PAVc_network_channel@@@Z
-// @address 0x3d9bf8 ?voice_data_available@c_network_observer@@SA_NJ_NPAJ@Z
-// @address 0x3d9cd0 ?observer_channel_backlogged@c_network_observer@@QBA_NW4e_network_observer_owner@@JW4e_network_message_type@@@Z
-// @address 0x3d9d58 ?observer_channel_currently_alive@c_network_observer@@QBA_NW4e_network_observer_owner@@J@Z
-// @address 0x3da878 ?change_observer_state@c_network_observer@@AAAXJW4e_observer_state@@@Z
-// @address 0x3da928 ?update_observer_timeout@c_network_observer@@AAAXJ@Z
-// @address 0x3db510 ?discard_secure_connection@c_network_observer@@AAAXJ_NW4e_network_channel_closure_reason@@@Z
-// @address 0x418588 ?close@c_network_channel@@QAAXW4e_network_channel_closure_reason@@@Z
-// @address 0x3b5fa8 ??0c_network_channel@@QAA@XZ
-// @address 0x126ac8 ?send_all_pending_messages@c_network_message_gateway@@QAAXXZ
-// @address 0x3a15a0 ?transport_address_get_insecure_xbox_address@@YA_NPBUtransport_address@@PAUin_addr@@@Z
-// @address 0x609a60 XNetUnregisterInAddr
-// @address 0x3db288 ?packet_rate_get_maximum_given_bandwidth_bps@c_network_observer@@ABAMJ_N0@Z
-// @address 0x3db438 ?build_secure_connection@c_network_observer@@ABA_NW4e_network_observer_owner@@_NPBUs_transport_secure_address@@PAUtransport_address@@@Z
-// @address 0x3db698 ?handle_connect_request@c_network_observer@@QAAXPBUtransport_address@@PBUs_network_message_connect_request@@@Z
-// @address 0x418148 ?establish@c_network_channel@@QAAXK@Z
-// @address 0x417fc0 ?open@c_network_channel@@QAAXPBUtransport_address@@_NK@Z
-// @address 0x3d9ea0 ?allocate_observer@c_network_observer@@AAAJW4e_network_observer_owner@@PBUs_transport_secure_address@@@Z
-// @address 0x3a0fd8 ?transport_secure_address_compare@@YA_NPBUs_transport_secure_address@@0@Z
-// @address 0x3db9b0 ?handle_packet_event@c_network_observer@@QAAXPAVc_network_channel@@W4e_network_packet_event@@JJJ@Z
-// @address 0x3dbbe0 network_observer_initialize_stream_bandwidth
-// @address 0x3dbd08 network_observer_update_stream_bandwidth
-// @address 0x3dc780 ?stream_initialize@c_network_observer@@AAAXJ@Z
-// @address 0x3dc918 ?stream_set_bandwidth@c_network_observer@@AAAXJJ@Z
-// @address 0x3dc9f8 ?bandwidth_monitor_events@c_network_observer@@AAAXJJJ@Z
-// @address 0x3d9568 ?observer_channel_send_message@c_network_observer@@QAAXW4e_network_observer_owner@@J_NW4e_network_message_type@@JPBX@Z
-// @address 0x3ee8a8 ?send_message_directed@c_network_message_gateway@@QAA_NPBUtransport_address@@W4e_network_message_type@@JPBX@Z
-// @address 0x415e18 ?send_message@c_network_message_queue@@QAAXW4e_network_message_type@@JPBX@Z
-// @address 0x41ee88 ?encode_peer_voice_stream@c_voice_queue@@QAAJJPAEJ@Z
-// @address 0x3d8da0 ?established@c_network_channel@@QBA_NXZ
-// @address 0x41ebe8 ?get_peer_voice_stream_size@c_voice_queue@@QAAJJ@Z
-// @address 0x41eae0 ?has_packets_to_transmit@c_voice_queue@@QAA_NJ@Z
-// @address 0x3a0e60 ?transport_secure_address_decode@@YA_NPBUs_transport_session_description@@PBUs_transport_secure_address@@GPAUtransport_address@@@Z
-// @address 0x3a1138 ?transport_secure_connection_initiate@@YA_NPBUtransport_address@@@Z
+// @address 0x90608 GetTickCount
+// @address 0x3b7010 ?transport_secure_connection_status@@YA?AW4e_transport_secure_connection@@PBUtransport_address@@@Z
+// @address 0x82c160 ?g_network_join_data@@3Us_networking_join_data@@A
+// @address 0x10eb728 ?g_voice_queue@@3Vc_voice_queue@@A
+// @address 0x136378 network_observer_is_join_in_progress
+// @address 0x1363d0 network_observer_is_peer_joining
+// @address 0x1364c0 ?record_throughput_bandwidth@c_network_observer@@AAAXJJJJ@Z
+// @address 0x3e6250 ?is_peer_joining_this_session@c_network_session@@QBA_NXZ
+// @address 0x453740 ?add_event@c_network_time_statistics@@QAAXJ@Z
+// @address 0x453a58 ?add_event@c_network_window_statistics@@QAAXJ@Z
+// @address 0x135cf8 ?stream_check_stream_channel_connections@c_network_observer@@AAA_NPA_N@Z
+// @address 0x136640 ?update_voice_repeater_use@c_network_observer@@AAAXXZ
+// @address 0x3e0bb8 network_owner_entry_is_pending
+// @address 0x3f1e90 ?quality_statistics_get_ratings@c_network_observer@@QAAXPAJ00@Z
+// @address 0x3f2080 ?quality_statistics_notify_established_connectivity@c_network_observer@@AAAXJ_N@Z
+// @address 0x3f20f0 ?quality_statistics_report_badness@c_network_observer@@AAAXJ_NPBD@Z
+// @address 0x3f2280 ?observer_channel_find_by_network_channel@c_network_observer@@QBAJW4e_network_observer_owner@@PAVc_network_channel@@@Z
+// @address 0x3f2960 ?voice_data_available@c_network_observer@@SA_NJ_NPAJ@Z
+// @address 0x3f2a38 ?observer_channel_backlogged@c_network_observer@@QBA_NW4e_network_observer_owner@@JW4e_network_message_type@@@Z
+// @address 0x3f2ac0 ?observer_channel_currently_alive@c_network_observer@@QBA_NW4e_network_observer_owner@@J@Z
+// @address 0x3f35e0 ?change_observer_state@c_network_observer@@AAAXJW4e_observer_state@@@Z
+// @address 0x3f3690 ?update_observer_timeout@c_network_observer@@AAAXJ@Z
+// @address 0x3f4278 ?discard_secure_connection@c_network_observer@@AAAXJ_NW4e_network_channel_closure_reason@@@Z
+// @address 0x42f090 ?close@c_network_channel@@QAAXW4e_network_channel_closure_reason@@@Z
+// @address 0x3cc3c0 ??0c_network_channel@@QAA@XZ
+// @address 0x1369b0 ?send_all_pending_messages@c_network_message_gateway@@QAAXXZ
+// @address 0x3b7420 ?transport_address_get_insecure_xbox_address@@YA_NPBUtransport_address@@PAUin_addr@@@Z
+// @address 0x61fc10 XNetUnregisterInAddr
+// @address 0x3f3ff0 ?packet_rate_get_maximum_given_bandwidth_bps@c_network_observer@@ABAMJ_N0@Z
+// @address 0x3f41a0 ?build_secure_connection@c_network_observer@@ABA_NW4e_network_observer_owner@@_NPBUs_transport_secure_address@@PAUtransport_address@@@Z
+// @address 0x3f4400 ?handle_connect_request@c_network_observer@@QAAXPBUtransport_address@@PBUs_network_message_connect_request@@@Z
+// @address 0x42ec50 ?establish@c_network_channel@@QAAXK@Z
+// @address 0x42eac8 ?open@c_network_channel@@QAAXPBUtransport_address@@_NK@Z
+// @address 0x3f2c08 ?allocate_observer@c_network_observer@@AAAJW4e_network_observer_owner@@PBUs_transport_secure_address@@@Z
+// @address 0x3b6e58 ?transport_secure_address_compare@@YA_NPBUs_transport_secure_address@@0@Z
+// @address 0x3f4718 ?handle_packet_event@c_network_observer@@QAAXPAVc_network_channel@@W4e_network_packet_event@@JJJ@Z
+// @address 0x3f4948 network_observer_initialize_stream_bandwidth
+// @address 0x3f4a70 network_observer_update_stream_bandwidth
+// @address 0x3f54e8 ?stream_initialize@c_network_observer@@AAAXJ@Z
+// @address 0x3f5680 ?stream_set_bandwidth@c_network_observer@@AAAXJJ@Z
+// @address 0x3f5760 ?bandwidth_monitor_events@c_network_observer@@AAAXJJJ@Z
+// @address 0x3f22d0 ?observer_channel_send_message@c_network_observer@@QAAXW4e_network_observer_owner@@J_NW4e_network_message_type@@JPBX@Z
+// @address 0x4075b0 ?send_message_directed@c_network_message_gateway@@QAA_NPBUtransport_address@@W4e_network_message_type@@JPBX@Z
+// @address 0x42c920 ?send_message@c_network_message_queue@@QAAXW4e_network_message_type@@JPBX@Z
+// @address 0x435990 ?encode_peer_voice_stream@c_voice_queue@@QAAJJPAEJ@Z
+// @address 0x3f1a60 ?established@c_network_channel@@QBA_NXZ
+// @address 0x4356f0 ?get_peer_voice_stream_size@c_voice_queue@@QAAJJ@Z
+// @address 0x4355e8 ?has_packets_to_transmit@c_voice_queue@@QAA_NJ@Z
+// @address 0x3b6ce0 ?transport_secure_address_decode@@YA_NPBUs_transport_session_description@@PBUs_transport_secure_address@@GPAUtransport_address@@@Z
+// @address 0x3b6fb8 ?transport_secure_connection_initiate@@YA_NPBUtransport_address@@@Z
 #include "cseries/cseries_types.h"
 #include <stdlib.h>
 #include <string.h>
 #include <ppcintrinsics.h>
 #include "networking/session/network_session.h"
-// @address 0x3d8f98 ?reset_bandwidth@c_network_observer@@QAAXXZ
+// @address 0x3f1c58 ?reset_bandwidth@c_network_observer@@QAAXXZ
 
 #include "networking/delivery/network_channel.h"
 
@@ -105,7 +105,7 @@ typedef char observer_owner_offset_3[
 #include "networking/online/voice_interface_types.h"
 #include "networking/network_time_types.h"
 extern "C" {
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 }
 struct s_voice_interface_globals;
 struct s_network_configuration;
@@ -272,7 +272,7 @@ namespace
 struct s_network_message_connect_request;
 
 extern "C" {
-// match: 0x609a60: SDK header adoption is blocked by this unit's current types/API arguments: 'in_addr' : 'struct' type redefinition.
+// match: 0x61fc10: SDK header adoption is blocked by this unit's current types/API arguments: 'in_addr' : 'struct' type redefinition.
 
 }
 
@@ -1687,13 +1687,13 @@ bool network_owner_entry_is_pending(c_network_session_membership *membership, lo
 
 // Initialization uses the networking globals shared by the link and its message services.
 
-// @address 0x3d8dc0 ?initialize_observer@c_network_observer@@SA_NPAV1@PAVc_network_link@@PAVc_network_message_type_collection@@PAVc_network_message_gateway@@PAVc_network_message_handler@@PBUs_observer_configuration@@@Z
+// @address 0x3f1a80 ?initialize_observer@c_network_observer@@SA_NPAV1@PAVc_network_link@@PAVc_network_message_type_collection@@PAVc_network_message_gateway@@PAVc_network_message_handler@@PBUs_observer_configuration@@@Z
 bool c_network_observer::initialize_observer(c_network_observer *observer, c_network_link *link,
     c_network_message_type_collection *message_types, c_network_message_gateway *message_gateway,
     c_network_message_handler *message_handler, const s_observer_configuration *configuration)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x3d8dc0: the five interfaces load off the
+    // match: 0x3f1a80: the five interfaces load off the
     // network_globals_message_handler base, not the argument registers
     c_network_message_handler **globals = (c_network_message_handler **)network_globals_message_handler;
     message_handler = globals[0];
@@ -1734,7 +1734,7 @@ bool c_network_observer::initialize_observer(c_network_observer *observer, c_net
 // 0x3d8f98
 void c_network_observer::reset_bandwidth()
 {
-    // match: 0x3d8f98: without it g_network_time_globals is reloaded (lbz/cmplwi) after self-> stores and the branch flips bne->beq
+    // match: 0x3f1c58: without it g_network_time_globals is reloaded (lbz/cmplwi) after self-> stores and the branch flips bne->beq
     c_network_observer *__restrict self = this;
     self->m_bandwidth_minimum_bps = self->m_configuration->bandwidth_minimum_bps;
     self->m_bandwidth_growth_bps = 1024;
@@ -2306,7 +2306,7 @@ long c_network_observer::allocate_observer(e_network_observer_owner owner, const
     return result;
 }
 
-// @address 0x3da2e8 ?release_observer@c_network_observer@@AAAXJ@Z
+// @address 0x3f3050 ?release_observer@c_network_observer@@AAAXJ@Z
 void c_network_observer::release_observer(long observer_index)
 {
     s_channel_observer *observer = &m_channel_observers[observer_index];
@@ -2322,7 +2322,7 @@ void c_network_observer::release_observer(long observer_index)
     clear_observer(observer_index);
 }
 
-// @address 0x3da388 ?update_observer_secure_state@c_network_observer@@AAAXJ@Z
+// @address 0x3f30f0 ?update_observer_secure_state@c_network_observer@@AAAXJ@Z
 void c_network_observer::update_observer_secure_state(long observer_index)
 {
     s_channel_observer *observer = &m_channel_observers[observer_index];
@@ -2358,7 +2358,7 @@ void c_network_observer::update_observer_secure_state(long observer_index)
     }
 }
 
-// @address 0x3da470 ?update_observer_connection_state@c_network_observer@@AAAXJ@Z
+// @address 0x3f31d8 ?update_observer_connection_state@c_network_observer@@AAAXJ@Z
 void c_network_observer::update_observer_connection_state(long observer_index)
 {
     s_channel_observer *observer = &m_channel_observers[observer_index];
@@ -2426,7 +2426,7 @@ void c_network_observer::update_observer_connection_state(long observer_index)
             }
             break;
         default:
-            // match: 0x3da470: unreachable hint omits dead branch check
+            // match: 0x3f31d8: unreachable hint omits dead branch check
             __assume(0);
         }
         if ((observer->flags & 2) != 0 &&
@@ -2560,7 +2560,7 @@ static __forceinline bool observer_qos_attempt_is_complete(long qos_index)
     return complete;
 }
 
-// @address 0x3daab0 ?update_observer_qos@c_network_observer@@AAAXJ@Z
+// @address 0x3f3818 ?update_observer_qos@c_network_observer@@AAAXJ@Z
 void c_network_observer::update_observer_qos(long observer_index)
 {
     s_channel_observer *observer = &m_channel_observers[observer_index];
@@ -2635,7 +2635,7 @@ void c_network_observer::update_observer_qos(long observer_index)
     }
 }
 
-// @address 0x3dada0 ?update_undesired_connection_timers@c_network_observer@@AAA_NJW4e_network_channel_closure_reason@@@Z
+// @address 0x3f3b08 ?update_undesired_connection_timers@c_network_observer@@AAA_NJW4e_network_channel_closure_reason@@@Z
 bool c_network_observer::update_undesired_connection_timers(long observer_index, e_network_channel_closure_reason closure_reason)
 {
     s_channel_observer *observer = &m_channel_observers[observer_index];
@@ -2695,7 +2695,7 @@ float c_network_observer::packet_rate_get_maximum_given_bandwidth_bps(long bandw
     return packet_rate;
 }
 
-// @address 0x3db360 ?acquire_secure_connection@c_network_observer@@AAA_NJ@Z
+// @address 0x3f40c8 ?acquire_secure_connection@c_network_observer@@AAA_NJ@Z
 bool c_network_observer::acquire_secure_connection(long observer_index)
 {
     s_channel_observer *observer = &m_channel_observers[observer_index];
@@ -3413,7 +3413,7 @@ void c_network_observer::bandwidth_monitor_events(long observer_index, long unus
   observer->bandwidth_maximum = 0;
 }
 
-// @address 0x3db638 ?get_secure_connection_status@c_network_observer@@ABA?AW4e_transport_secure_connection@@J@Z
+// @address 0x3f43a0 ?get_secure_connection_status@c_network_observer@@ABA?AW4e_transport_secure_connection@@J@Z
 e_transport_secure_connection c_network_observer::get_secure_connection_status(long observer_index) const
 {
     s_channel_observer *observer = (s_channel_observer *)&m_channel_observers[observer_index];
@@ -3423,7 +3423,7 @@ e_transport_secure_connection c_network_observer::get_secure_connection_status(l
     return result;
 }
 
-// @address 0x3daf28 ?update_observer_connection_initiation@c_network_observer@@AAAXJ@Z
+// @address 0x3f3c90 ?update_observer_connection_initiation@c_network_observer@@AAAXJ@Z
 void c_network_observer::update_observer_connection_initiation(long observer_index)
 {
     s_channel_observer *observer = &m_channel_observers[observer_index];
@@ -3458,28 +3458,28 @@ void c_network_observer::update_observer_connection_initiation(long observer_ind
     {
         retry_count = m_configuration->initiation_retry[0].retry_count;
         retry_timeouts = m_configuration->initiation_retry[0].retry_timeouts;
-        // match: 0x3daf28: value range assumption guides branch lowering
+        // match: 0x3f3c90: value range assumption guides branch lowering
         __assume(retry_count >= 0);
     }
     else if ((observer->flags & 4) == 0)
     {
         retry_count = m_configuration->initiation_retry[1].retry_count;
         retry_timeouts = m_configuration->initiation_retry[1].retry_timeouts;
-        // match: 0x3daf28: value range assumption guides branch lowering
+        // match: 0x3f3c90: value range assumption guides branch lowering
         __assume(retry_count >= 0);
     }
     else if (m_stream_has_host && observer->voice_active && !observer->voice_talker)
     {
         retry_count = m_configuration->initiation_retry[2].retry_count;
         retry_timeouts = m_configuration->initiation_retry[2].retry_timeouts;
-        // match: 0x3daf28: value range assumption guides branch lowering
+        // match: 0x3f3c90: value range assumption guides branch lowering
         __assume(retry_count >= 0);
     }
     else
     {
         retry_count = m_configuration->initiation_retry[3].retry_count;
         retry_timeouts = m_configuration->initiation_retry[3].retry_timeouts;
-        // match: 0x3daf28: value range assumption guides branch lowering
+        // match: 0x3f3c90: value range assumption guides branch lowering
         __assume(retry_count >= 0);
     }
     if (observer->reconnection_attempts == 0 && (observer->flags & 4) == 0)
@@ -3542,7 +3542,7 @@ void c_network_observer::update_observer_connection_initiation(long observer_ind
 }
 
 
-// @address 0x1238a8 ?monitor@c_network_observer@@SAXPAV1@@Z
+// @address 0x133790 ?monitor@c_network_observer@@SAXPAV1@@Z
 void c_network_observer::monitor(c_network_observer *observer)
 {
     observer = g_network_observer;
@@ -3568,7 +3568,7 @@ void c_network_observer::monitor(c_network_observer *observer)
     observer->update_voice_repeater_use();
 }
 
-// @address 0x3d9e28 ?observer_channel_initiate_connection@c_network_observer@@QAAXW4e_network_observer_owner@@J@Z
+// @address 0x3f2b90 ?observer_channel_initiate_connection@c_network_observer@@QAAXW4e_network_observer_owner@@J@Z
 void c_network_observer::observer_channel_initiate_connection(e_network_observer_owner owner, long observer_index)
 {
     s_channel_observer *observer = &m_channel_observers[observer_index];

@@ -1,10 +1,10 @@
 // blamlibxbox/collisions_simple.obj: from the records 0x2b1e90 0x2b1ef8 0x2b2090 0x2b2170 0x2b2368
 // @flags /TP /O2 /Oc
-// @address 0x2b1e90 ?collision_point_in_sphere@@YA_NPBTreal_point3d@@0M@Z
-// @address 0x2b1ef8 ?collision_point_in_cylinder@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@MMPAM@Z
-// @address 0x2b2090 ?collision_point_in_pill@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@MMPAM@Z
-// @address 0x2b2170 ?collision_point_in_box@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@MMM@Z
-// @address 0x2b2368 ?collision_point_in_cone@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@PBTreal_vector3d@@MMPAM3@Z
+// @address 0x2c77d0 ?collision_point_in_sphere@@YA_NPBTreal_point3d@@0M@Z
+// @address 0x2c7838 ?collision_point_in_cylinder@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@MMPAM@Z
+// @address 0x2c79d0 ?collision_point_in_pill@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@MMPAM@Z
+// @address 0x2c7ab0 ?collision_point_in_box@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@MMM@Z
+// @address 0x2c7ca8 ?collision_point_in_cone@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@PBTreal_vector3d@@MMPAM3@Z
 #include "math/matrix_math.h"
 #include "math/collisions_simple.h"
 
@@ -87,7 +87,7 @@ bool collision_point_in_pill(const real_point3d *point, const real_matrix4x3 *pi
 bool collision_point_in_cone(const real_point3d *p, const real_matrix4x3 *cone, const real_vector3d *axis, float length, float radius,
     float *out_length, float *out_radius)
 {
-    // match: 0x2b2368: proves out_radius null so the out-param guard tests only out_length (removal adds cmplwi+bne, frame 0x80->0x90, extra saved GPR)
+    // match: 0x2c7ca8: proves out_radius null so the out-param guard tests only out_length (removal adds cmplwi+bne, frame 0x80->0x90, extra saved GPR)
     __assume(out_radius == 0);
     bool result;
     if ((fabsf(axis->i) > k_real_epsilon || fabsf(axis->j) > k_real_epsilon || fabsf(axis->k) > k_real_epsilon) &&
@@ -121,7 +121,7 @@ static __forceinline float collisions_simple_plane_distance(const real_plane3d *
 
 bool collision_point_in_box(const real_point3d *point, const real_matrix4x3 *box_matrix, float width, float length, float height)
 {
-    // match: 0x2b2170: holds point loads in saved FPRs across the three plane checks (removal re-colors savefpr_25->28, frame 0xD0->0xB0)
+    // match: 0x2c7ab0: holds point loads in saved FPRs across the three plane checks (removal re-colors savefpr_25->28, frame 0xD0->0xB0)
     const real_point3d *__restrict test_point = point;
     bool result = false;
     if (width > k_real_epsilon && length > k_real_epsilon && height > k_real_epsilon) {

@@ -6,7 +6,7 @@
 #include "cseries/minidump_streams.h"
 #include "cseries/minidump_writer.h"
 
-// @address 0x2ff968 ?get_minidump_header@c_minidump_provider_common@@UAAXPAU_MINIDUMP_HEADER@@K@Z
+// @address 0x315800 ?get_minidump_header@c_minidump_provider_common@@UAAXPAU_MINIDUMP_HEADER@@K@Z
 void c_minidump_provider_common::get_minidump_header(_MINIDUMP_HEADER *header, unsigned long stream_count)
 {
     if (header != 0)
@@ -24,7 +24,7 @@ void c_minidump_provider_common::get_minidump_header(_MINIDUMP_HEADER *header, u
     }
 }
 
-// @address 0x2ff9e8 ?get_misc_information@c_minidump_provider_common@@UAAXPAU_MINIDUMP_MISC_INFO@@@Z
+// @address 0x315880 ?get_misc_information@c_minidump_provider_common@@UAAXPAU_MINIDUMP_MISC_INFO@@@Z
 void c_minidump_provider_common::get_misc_information(_MINIDUMP_MISC_INFO *info)
 {
     if (info == 0)
@@ -38,7 +38,7 @@ void c_minidump_provider_common::get_misc_information(_MINIDUMP_MISC_INFO *info)
     info->process_kernel_time = 0;
 }
 
-// @address 0x2ffa20 ?get_system_information@c_minidump_provider_common@@UAAXPAU_MINIDUMP_SYSTEM_INFO@@@Z
+// @address 0x3158b8 ?get_system_information@c_minidump_provider_common@@UAAXPAU_MINIDUMP_SYSTEM_INFO@@@Z
 void c_minidump_provider_common::get_system_information(_MINIDUMP_SYSTEM_INFO *info)
 {
     if (info == 0)
@@ -59,7 +59,7 @@ void c_minidump_provider_common::get_system_information(_MINIDUMP_SYSTEM_INFO *i
     info->csd_version_rva = 0;
 }
 
-// @address 0x2ffa78 ?get_system_version_string@c_minidump_provider_common@@UAAXPADK@Z
+// @address 0x315910 ?get_system_version_string@c_minidump_provider_common@@UAAXPADK@Z
 void c_minidump_provider_common::get_system_version_string(char *name, unsigned long size)
 {
     if (name != 0)

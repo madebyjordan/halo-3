@@ -1,7 +1,7 @@
 // blamlibxbox/object_lists.obj: from the records 0xd5218 0x120380 0x120400 0x120570 0x263c48 0x263c60 0x263c78 0x263d40 0x263e38 0x263ed8 0x263ef8 0x263f98 0x2b3798 0x2b4530 0x509510 0x708360 0x708370
 // @flags /TP /O2
-// @address 0x11df7cc g_object_list_header_data
-// @address 0x11df86c g_list_object_reference_data
+// @address 0x1201fcc g_object_list_header_data
+// @address 0x120206c g_list_object_reference_data
 #include "memory/data_types.h"
 #include <ppcintrinsics.h>
 #include <stdlib.h>
@@ -46,7 +46,7 @@ struct s_list_object_reference_data_publisher
 };
 }
 
-// @address 0xd5218 object_lists_dispose_empty_lists
+// @address 0xe5068 object_lists_dispose_empty_lists
 void object_lists_dispose_empty_lists(void)
 {
     long object_list_index = ::data_next_index(tls_object_list_header_data(), -1);
@@ -84,7 +84,7 @@ long object_list_new(void)
   return object_list_index;
 }
 
-// @address 0x120570 ?object_list_get_first@@YAJJPAJ@Z
+// @address 0x130448 ?object_list_get_first@@YAJJPAJ@Z
 long object_list_get_first(long object_list_index, long *reference_index)
 {
   s_data_array *array = tls_list_object_reference_data();
@@ -112,7 +112,7 @@ void __tls_set_g_object_list_header_data_allocator(void *object)
 
 
 
-// @address 0x120400 object_list_add
+// @address 0x1302d8 object_list_add
 void object_list_add(long object_list_index, long object_index)
 {
     s_object_list_header *object_list = datum_get<s_object_list_header>(tls_object_list_header_data(), object_list_index);
@@ -140,19 +140,19 @@ static __forceinline long object_list_count_next_object(s_data_array *array, lon
     return object_index;
 }
 
-// @address 0x263c48 ?object_lists_set_header_data_allocator@@YAXPAX@Z
+// @address 0x275098 ?object_lists_set_header_data_allocator@@YAXPAX@Z
 void object_lists_set_header_data_allocator(void *object)
 {
     data_set_new_base_address(&tls_object_list_header_data(), (s_data_array *)object);
 }
 
-// @address 0x263c60 ?object_lists_set_data_allocator@@YAXPAX@Z
+// @address 0x2750b0 ?object_lists_set_data_allocator@@YAXPAX@Z
 void object_lists_set_data_allocator(void *object)
 {
     data_set_new_base_address(&tls_list_object_reference_data(), (s_data_array *)object);
 }
 
-// @address 0x263c78 object_list_delete_object
+// @address 0x2750c8 object_list_delete_object
 unsigned char object_list_delete_object(unsigned short object_list_index, long object_index)
 {
     bool result = false;
@@ -181,7 +181,7 @@ unsigned char object_list_delete_object(unsigned short object_list_index, long o
     return result;
 }
 
-// @address 0x263d40 object_list_get_count_not_dead
+// @address 0x275190 object_list_get_count_not_dead
 extern "C" short object_list_get_count_not_dead(long object_list_index)
 {
     short count = 0;
@@ -204,7 +204,7 @@ extern "C" short object_list_get_count_not_dead(long object_list_index)
     return count;
 }
 
-// @address 0x263e38 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?object_lists_set_header_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x275288 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?object_lists_set_header_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &object_lists_set_header_data_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -214,7 +214,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x263ed8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?object_lists_set_header_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x275328 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?object_lists_set_header_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &object_lists_set_header_data_allocator>::deallocate(void *address)
 {
@@ -222,7 +222,7 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x263ef8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?object_lists_set_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x275348 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?object_lists_set_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &object_lists_set_data_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -232,7 +232,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x263f98 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?object_lists_set_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2753e8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?object_lists_set_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &object_lists_set_data_allocator>::deallocate(void *address)
 {
@@ -257,7 +257,7 @@ static __inline long object_lists_cluster_reference_next(long *iterator)
     return value;
 }
 
-// @address 0x509510 ?object_list_set_ignored@@YAXJE@Z
+// @address 0x523350 ?object_list_set_ignored@@YAXJE@Z
 void object_list_set_ignored(long cluster_index, unsigned char set)
 {
     long iterator;

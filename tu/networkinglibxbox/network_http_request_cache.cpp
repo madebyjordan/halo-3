@@ -1,6 +1,6 @@
 // networkinglibxbox/network_http_request_cache.obj: from the records 0x407d58
 // @flags /TP /O2 /Oc
-// @address 0x407d58 ?network_http_request_cache_add_file_to_cache@@YAXPBVc_network_http_request_description@@PBXJPAUs_network_http_request_hash@@@Z
+// @address 0x41e848 ?network_http_request_cache_add_file_to_cache@@YAXPBVc_network_http_request_description@@PBXJPAUs_network_http_request_hash@@@Z
 #include <xtl.h>
 #include "cseries/crt_xdk.h"
 #include <string.h>
@@ -10,7 +10,7 @@
 #include "networking/network_time_types.h"
 #include "networking/logic/storage/network_http_request_hash.h"
 s_network_request_cache_globals g_network_request_cache_globals;
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 class c_network_http_request_description;
 
 void network_http_request_cache_add_file_to_cache(

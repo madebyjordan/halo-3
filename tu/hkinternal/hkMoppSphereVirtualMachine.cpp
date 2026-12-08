@@ -3,7 +3,7 @@
 // @flags /TP /O2
 #include "phys/phys_base.h"
 #include "phys/phys_collide.h"
-// @address 0x68e248 ?shape_query_sphere@phys_bvh_sphere_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_sphere@@PAV?$phys_array@Vphys_bvh_primitive_info@@@@@Z
+// @address 0x6a4568 ?shape_query_sphere@phys_bvh_sphere_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_sphere@@PAV?$phys_array@Vphys_bvh_primitive_info@@@@@Z
 #include "phys/phys_solver_check.h"
 #include "phys/phys_out_stream.h"
 
@@ -20,7 +20,7 @@
 #include "phys/phys_error.h"
 
 extern "C" {
-// @address 0x7ceb7a g_phys_bvh_sphere_flying_colors_flag
+// @address 0x7efbfa g_phys_bvh_sphere_flying_colors_flag
 char g_phys_bvh_sphere_flying_colors_flag;
 }
 
@@ -33,7 +33,7 @@ char g_phys_bvh_sphere_flying_colors_flag;
 #include "phys/phys_statistics_collector.h"
 #include "phys/phys_writer.h"
 
-// @address 0x68d888 ?query_sphere_on_tree@phys_bvh_sphere_vm@@IAAXPBUphys_bvh_sphere_vm_query@1@PBE@Z
+// @address 0x6a3ba8 ?query_sphere_on_tree@phys_bvh_sphere_vm@@IAAXPBUphys_bvh_sphere_vm_query@1@PBE@Z
 void phys_bvh_sphere_vm::query_sphere_on_tree(const phys_bvh_sphere_vm_query *query, const unsigned char *PC)
 {
     if (!g_phys_bvh_sphere_flying_colors_flag)
@@ -445,16 +445,16 @@ void phys_bvh_sphere_vm::shape_query_sphere(const phys_bvh_bytecode *code, const
     query.m_bit_shift = 16;
     query.m_properties[0] = 0;
     m_x = int((sphere.get_contact_position()(0) - code->m_bvh_info.m_offset(0)) * code->m_bvh_info.get_offset_scale()) - 1;
-    // match: 0x68e248: read the signed big-endian high halfword of the quantized coordinate.
+    // match: 0x6a4568: read the signed big-endian high halfword of the quantized coordinate.
     query.m_x = quant_coord_high_half(m_x);
     m_y = int((sphere.get_contact_position()(1) - code->m_bvh_info.m_offset(1)) * code->m_bvh_info.get_offset_scale()) - 1;
-    // match: 0x68e248: read the signed big-endian high halfword of the quantized coordinate.
+    // match: 0x6a4568: read the signed big-endian high halfword of the quantized coordinate.
     query.m_y = quant_coord_high_half(m_y);
     m_soa_z = int((sphere.get_contact_position()(2) - code->m_bvh_info.m_offset(2)) * code->m_bvh_info.get_offset_scale()) - 1;
-    // match: 0x68e248: read the signed big-endian high halfword of the quantized coordinate.
+    // match: 0x6a4568: read the signed big-endian high halfword of the quantized coordinate.
     query.m_soa_z = quant_coord_high_half(m_soa_z);
     quant_radius = int(sphere.get_convex_radius() * code->m_bvh_info.get_offset_scale()) + 2;
-    // match: 0x68e248: read the signed big-endian high halfword of the quantized coordinate.
+    // match: 0x6a4568: read the signed big-endian high halfword of the quantized coordinate.
     query.m_soa_z = quant_coord_high_half(m_soa_z);
     m_radius = quant_radius;
     query.m_radius = (quant_radius >> 16) + 1;

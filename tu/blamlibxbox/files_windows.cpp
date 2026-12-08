@@ -1,7 +1,7 @@
 // blamlibxbox/files_windows.obj: from the records 0x1985d8 0x1ad5b0 0x1ad6d0 0x1ad7d0 0x1ad930 0x1ad9e0 0x1adb00 0x1adbf8 0x1ae008 0x1ae0c8 0x1ae198 0x1ae220 0x1ae2d8 0x1ae380 0x1ae418 0x1ae4a0 0x1ae500 0x1ae838 0x1ae8c8 0x1ae928 0x1aea50 0x1aeac0
 // @flags /TP /O2 /J /Oc
-// @address 0x1ae8c8 ?file_path_remove_name@@YAXPAD@Z
-// @address 0x1ae928 ?file_path_split@@YAXPADPAPAD111_N@Z
+// @address 0x1be8a8 ?file_path_remove_name@@YAXPAD@Z
+// @address 0x1be908 ?file_path_split@@YAXPADPAPAD111_N@Z
 #include <xtl.h>
 #include <new>
 #include <string.h>
@@ -13,7 +13,7 @@
 #include "shell/utility_drive.h"
 #include "tag_files/file_reference.h"
 
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f05 g_utility_drive_mounted
 
 struct named_object {
     unsigned long signature;
@@ -42,7 +42,7 @@ static __forceinline void find_files_start_with_search_spec(
     csstrnzcpy(data->search_spec, search_spec, 256);
 }
 
-// @address 0x1ad930 ?file_exists@@YA_NPBUs_file_reference@@@Z
+// @address 0x1bd910 ?file_exists@@YA_NPBUs_file_reference@@@Z
 bool file_exists(const s_file_reference *reference)
 {
     char path[256];
@@ -64,7 +64,7 @@ bool file_exists(const s_file_reference *reference)
     return exists;
 }
 
-// @address 0x1ad9e0 ?file_rename@@YA_NPAUs_file_reference@@PBD@Z
+// @address 0x1bd9c0 ?file_rename@@YA_NPAUs_file_reference@@PBD@Z
 bool file_rename(s_file_reference *reference, const char *new_name)
 {
     char old_path[256] = "";
@@ -89,7 +89,7 @@ bool file_rename(s_file_reference *reference, const char *new_name)
     return success;
 }
 
-// @address 0x1adb00 ?file_copy_to@@YA_NPBUs_file_reference@@0_N@Z
+// @address 0x1bdae0 ?file_copy_to@@YA_NPBUs_file_reference@@0_N@Z
 bool file_copy_to(const s_file_reference *source, const s_file_reference *destination, bool overwrite)
 {
     char source_path[256] = "";
@@ -111,8 +111,8 @@ bool file_copy_to(const s_file_reference *source, const s_file_reference *destin
     return success;
 }
 
-// @address 0x1adbf8 ?file_open@@YA_NPAUs_file_reference@@KPAK@Z
-// match: 0x1adbf8: pointer __restrict qualifier prevents alias reload
+// @address 0x1bdbd8 ?file_open@@YA_NPAUs_file_reference@@KPAK@Z
+// match: 0x1bdbd8: pointer __restrict qualifier prevents alias reload
 bool file_open(s_file_reference *reference, unsigned long flags, unsigned long *__restrict error)
 {
     char path[256] = "";
@@ -179,7 +179,7 @@ bool file_open(s_file_reference *reference, unsigned long flags, unsigned long *
     return success;
 }
 
-// @address 0x1ae008 ?file_close@@YA_NPAUs_file_reference@@@Z
+// @address 0x1bdfe8 ?file_close@@YA_NPAUs_file_reference@@@Z
 bool file_close(s_file_reference *reference)
 {
     bool closed = false;
@@ -202,7 +202,7 @@ bool file_close(s_file_reference *reference)
     return closed;
 }
 
-// @address 0x1ae0c8 ?file_set_position@@YA_NPAUs_file_reference@@K_N@Z
+// @address 0x1be0a8 ?file_set_position@@YA_NPAUs_file_reference@@K_N@Z
 bool file_set_position(s_file_reference *reference, unsigned long position, bool suppress_errors)
 {
     s_file_reference *info = file_reference_get_info(reference);
@@ -232,7 +232,7 @@ bool file_set_position(s_file_reference *reference, unsigned long position, bool
     return success;
 }
 
-// @address 0x1ae198 ?file_get_eof@@YAKPBUs_file_reference@@@Z
+// @address 0x1be178 ?file_get_eof@@YAKPBUs_file_reference@@@Z
 unsigned long file_get_eof(const s_file_reference *reference)
 {
     unsigned long size = 0xffffffff;
@@ -246,7 +246,7 @@ unsigned long file_get_eof(const s_file_reference *reference)
     return size;
 }
 
-// @address 0x1ae220 ?file_read@@YA_NPAUs_file_reference@@K_NPAX@Z
+// @address 0x1be200 ?file_read@@YA_NPAUs_file_reference@@K_NPAX@Z
 bool file_read(s_file_reference *reference, unsigned long size, bool suppress_errors, void *buffer)
 {
     unsigned long bytes_read = 0;
@@ -268,7 +268,7 @@ bool file_read(s_file_reference *reference, unsigned long size, bool suppress_er
     return success;
 }
 
-// @address 0x1ae2d8 ?file_write@@YA_NPAUs_file_reference@@KPBX@Z
+// @address 0x1be2b8 ?file_write@@YA_NPAUs_file_reference@@KPBX@Z
 bool file_write(s_file_reference *reference, unsigned long size, const void *buffer)
 {
     unsigned long bytes_written = 0;
@@ -286,7 +286,7 @@ bool file_write(s_file_reference *reference, unsigned long size, const void *buf
     return success;
 }
 
-// @address 0x1ae380 ?file_get_size@@YA_NPBUs_file_reference@@PAK@Z
+// @address 0x1be360 ?file_get_size@@YA_NPBUs_file_reference@@PAK@Z
 bool file_get_size(const s_file_reference *reference, unsigned long *size)
 {
     char path[256];
@@ -306,13 +306,13 @@ bool file_get_size(const s_file_reference *reference, unsigned long *size)
     return success;
 }
 
-// @address 0x1ae418 ?find_files_start@@YAXPAUs_find_file_data@@KPBUs_file_reference@@PBD@Z
+// @address 0x1be3f8 ?find_files_start@@YAXPAUs_find_file_data@@KPBUs_file_reference@@PBD@Z
 void find_files_start(s_find_file_data *find_file_data, unsigned long flags, const s_file_reference *file_reference, const char *search_spec)
 {
     find_files_start_with_search_spec(find_file_data, flags, file_reference, search_spec);
 }
 
-// @address 0x1ae4a0 ?find_files_end@@YAXPAUs_find_file_data@@@Z
+// @address 0x1be480 ?find_files_end@@YAXPAUs_find_file_data@@@Z
 void find_files_end(s_find_file_data *find_file_data)
 {
     s_find_file_data *data = find_file_data;
@@ -354,7 +354,7 @@ static __forceinline s_file_reference *files_windows_file_reference_create(s_fil
 }
 
 
-// @address 0x1ae500 ?find_files_next@@YA_NPAUs_find_file_data@@PAUs_file_reference@@PAUs_file_last_modification_date@@@Z
+// @address 0x1be4e0 ?find_files_next@@YA_NPAUs_find_file_data@@PAUs_file_reference@@PAUs_file_last_modification_date@@@Z
 bool find_files_next(s_find_file_data *find_file_data, s_file_reference *file_reference, s_file_last_modification_date *file_last_modification_date)
 {
     short depth = find_file_data->depth;
@@ -473,7 +473,7 @@ void file_path_split(char *path, char **drive, char **directory, char **root, ch
     }
 }
 
-// @address 0x1ae838 file_path_add_name
+// @address 0x1be818 file_path_add_name
 extern "C" void file_path_add_name(char *path, long maximum_path_length, const char *name)
 {
     if (*name != 0) {
@@ -492,7 +492,7 @@ extern "C" void file_path_add_name(char *path, long maximum_path_length, const c
 }
 
 
-// @address 0x1aea50 ?file_location_get_full_path@@YAXFPBDPADJ@Z
+// @address 0x1bea30 ?file_location_get_full_path@@YAXFPBDPADJ@Z
 void file_location_get_full_path(short location, const char *path, char *full_path, long full_path_length)
 {
     full_path[0] = 0;
@@ -501,12 +501,12 @@ void file_location_get_full_path(short location, const char *path, char *full_pa
     csstrnzcat(full_path, path, full_path_length);
 }
 
-// @address 0x11df825 g_suppress_file_errors
+// @address 0x1202025 g_suppress_file_errors
 extern "C" {
 __declspec(thread) char g_suppress_file_errors;
 }
 
-// @address 0x1ad5b0 ?file_create@@YA_NPAUs_file_reference@@@Z
+// @address 0x1bd590 ?file_create@@YA_NPAUs_file_reference@@@Z
 bool file_create(s_file_reference *reference)
 {
     char path[256] = {0};
@@ -534,7 +534,7 @@ bool file_create(s_file_reference *reference)
     return success;
 }
 
-// @address 0x1ad6d0 ?file_delete@@YA_NPAUs_file_reference@@@Z
+// @address 0x1bd6b0 ?file_delete@@YA_NPAUs_file_reference@@@Z
 bool file_delete(s_file_reference *reference)
 {
     char path[256] = "";
@@ -556,7 +556,7 @@ bool file_delete(s_file_reference *reference)
     return success;
 }
 
-// @address 0x1ad7d0 ?file_delete_recursive@@YA_NPAUs_file_reference@@@Z
+// @address 0x1bd7b0 ?file_delete_recursive@@YA_NPAUs_file_reference@@@Z
 bool file_delete_recursive(s_file_reference *reference)
 {
     char path[256];
@@ -589,7 +589,7 @@ bool file_delete_recursive(s_file_reference *reference)
     return result;
 }
 
-// @address 0x1aeac0 file_error
+// @address 0x1beaa0 file_error
 extern "C" void file_error(const char *function_name, named_object *first, named_object *second, bool quiet)
 {
   char call[1024];
@@ -608,7 +608,7 @@ extern "C" void file_error(const char *function_name, named_object *first, named
   }
   SetLastError(0);
 }
-// @address 0x1985d8 file_is_cache_path
+// @address 0x1a8548 file_is_cache_path
 extern "C" bool file_is_cache_path(const char *path)
 {
     bool result = false;

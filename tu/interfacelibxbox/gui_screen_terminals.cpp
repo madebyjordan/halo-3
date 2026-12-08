@@ -2,8 +2,8 @@
 // @flags /TP /O2 /Oc
 #include "interface/gui_widget_types.h"
 #include "interface/gui_screen_widget_legacy.h"
-// @address 0x11df67c players_globals
-// @address 0x485fb0 ?update@c_gui_screen_widget@@UAAXK@Z
+// @address 0x1201e7c players_globals
+// @address 0x49d280 ?update@c_gui_screen_widget@@UAAXK@Z
 #include <new>
 #include "interface/gui_custom_bitmap_widget.h"
 #include "game/game_time_inline.h"
@@ -11,20 +11,20 @@
 #include <string.h>
 #include "game/game_globals_storage.h"
 #include "interface/gui_widget.h"
-// @address 0x4969f8 ?update@c_gui_screen_terminal@@UAAXK@Z
-// @address 0x496fe8 gui_screen_terminal_has_string
-// @address 0x495e50 gui_screen_terminal_try_and_get_string
-// @address 0x497388 ?handle_controller_input_message@c_gui_screen_terminal@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x497418 ?apply_initial_state@c_load_start_menu_pane_message@@UBAXPAVc_gui_screen_widget@@@Z
-// @address 0x495dc8 ?create_bitmap_widget@c_gui_screen_terminal@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
-// @address 0x4e6438 ??0c_gui_bitmap_widget@@QAA@XZ
-// @address 0x491eb0 ??0c_gui_custom_bitmap_widget@@QAA@XZ
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x489840 ?set_visible@c_gui_widget@@QAAX_N@Z
-// @address 0x1fd070 ?unspatialized_impulse_sound_new@@YAJJM@Z
-// @address 0x486130 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x1fda88 ?game_sound_impulse_new_internal@@YAJJPAUs_game_sound_impulse_internal_parameters@@@Z
+// @address 0x4adce8 ?update@c_gui_screen_terminal@@UAAXK@Z
+// @address 0x4ae2d8 gui_screen_terminal_has_string
+// @address 0x4ad140 gui_screen_terminal_try_and_get_string
+// @address 0x4ae678 ?handle_controller_input_message@c_gui_screen_terminal@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4ae708 ?apply_initial_state@c_load_start_menu_pane_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x4ad0b8 ?create_bitmap_widget@c_gui_screen_terminal@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x5000a8 ??0c_gui_bitmap_widget@@QAA@XZ
+// @address 0x4a9128 ??0c_gui_custom_bitmap_widget@@QAA@XZ
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x4a0b10 ?set_visible@c_gui_widget@@QAAX_N@Z
+// @address 0x20d7c0 ?unspatialized_impulse_sound_new@@YAJJM@Z
+// @address 0x49d400 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x20e1d8 ?game_sound_impulse_new_internal@@YAJJPAUs_game_sound_impulse_internal_parameters@@@Z
 #include "cseries/cseries.h"
 #include <math.h>
 #include <stdlib.h>
@@ -61,7 +61,7 @@
 
 typedef c_static_wchar_string<1024> c_static_wchar_string_1024;
 
-// @rdata 0x82024714..0x82024820
+// @rdata 0x82024774..0x82024880
 static const long k_gui_screen_terminals_progress_names[5] = {0x104fc, 0x104fd, 0x104fe, 0x104ff, 0x10500};
 static const long k_gui_screen_terminals_text_names[5] = {0x104ee, 0x104ef, 0x104f0, 0x104f1, 0x104f2};
 static const bool k_gui_screen_terminals_bottom_aligned[8] = {true, true, false, true, false, true, false, false};
@@ -139,7 +139,7 @@ extern "C" bool gui_screen_terminal_try_and_get_string(long tag_index, short ind
     return result;
 }
 
-// @address 0x72fe18 ?screen_state_names@@3PAPBJA
+// @address 0x74fe18 ?screen_state_names@@3PAPBJA
 #if !defined(_XBOX) || defined(__clang__)
 static const long k_gui_screen_terminals_state_1_string_names[5] = {0x104de, 0x104df, 0x104e0, 0x104e1, 0x104e2};
 // State 3 reads the fifteen names that follow the fourteen string_names_b entries.
@@ -151,12 +151,12 @@ const long *screen_state_names[4] = {
 };
 #endif
 
-// @address 0x7c8828 k_terminal_first_page_text_rate
+// @address 0x7e98a0 k_terminal_first_page_text_rate
 float k_terminal_first_page_text_rate = 0.065f;
 
-// @rdata 0x82022838
+// @rdata 0x82022894
 static const float k_gui_screen_terminals_text_rate = 0.05f;
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_gui_screen_terminals_one = 1.0f;
 
 static const wchar_t *next_newline(const wchar_t *string, const wchar_t *current, short length)
@@ -189,7 +189,7 @@ static c_gui_text_widget *terminal_get_child_text_widget(c_gui_screen_terminal *
     return (c_gui_text_widget *)((c_gui_widget *)terminal)->get_child_widget(_gui_text_widget, name);
 }
 
-// @address 0x495f90 gui_screen_terminal_update_paged_text
+// @address 0x4ad280 gui_screen_terminal_update_paged_text
 void gui_screen_terminal_update_paged_text(c_gui_screen_terminal *terminal, long elapsed)
 {
     long string_list = -1;
@@ -325,15 +325,15 @@ void gui_screen_terminal_update_paged_text(c_gui_screen_terminal *terminal, long
         text_widget->set_text(text);
 }
 
-// @address 0x7c8830 k_terminal_scramble_glyphs
+// @address 0x7e98a8 k_terminal_scramble_glyphs
 wchar_t k_terminal_scramble_glyphs[24] = {
     0xe033, 0xe034, 0xe035, 0xe036, 0xe037, 0xe038, 0xe039, 0xe040,
     0xe041, 0xe042, 0xe043, 0xe044, 0xe045, 0xe046, 0xe047, 0xe048,
     0xe049, 0xe050, 0xe051, 0xe052, 0xe053, 0xe054, 0xe055, 0,
 };
-// @address 0x7c8860 k_terminal_translate_threshold_max
+// @address 0x7e98d8 k_terminal_translate_threshold_max
 float k_terminal_translate_threshold_max = 0.9997f;
-// @address 0x119a55c k_terminal_translate_threshold_min
+// @address 0x11bccf4 k_terminal_translate_threshold_min
 float k_terminal_translate_threshold_min;
 
 
@@ -369,12 +369,12 @@ static __forceinline s_terminal_definition *gui_terminal_definition_get(long def
     return (s_terminal_definition *)tag_get('term', definition_index);
 }
 
-// @rdata 0x82026484
+// @rdata 0x820266e4
 static const float k_gui_screen_terminals_exit_fade_seconds = 1.5f;
-// @rdata 0x82032900
+// @rdata 0x82032ef4
 static const float k_gui_screen_terminals_exit_seconds = 20.0f;
 
-// @address 0x4964c0 gui_screen_terminal_update_translated_text
+// @address 0x4ad7b0 gui_screen_terminal_update_translated_text
 void gui_screen_terminal_update_translated_text(c_gui_screen_terminal *terminal, float progress)
 {
     c_static_wchar_string<1024> display_text(terminal->m_text.get_string());
@@ -529,7 +529,7 @@ extern "C" bool gui_screen_terminal_has_string(c_gui_screen_terminal *terminal, 
     return result;
 }
 
-// @address 0x497108 gui_screen_terminal_set_selected_string
+// @address 0x4ae3f8 gui_screen_terminal_set_selected_string
 extern "C" int gui_screen_terminal_set_selected_string(c_gui_screen_terminal *terminal, short selected_index)
 {
     int result = 0;
@@ -622,7 +622,7 @@ extern "C" int gui_screen_terminal_set_selected_string(c_gui_screen_terminal *te
     return result;
 }
 
-// @address 0x72fdf8 k_terminal_map_image_names
+// @address 0x74fdf8 k_terminal_map_image_names
 const char *k_terminal_map_image_names[8] = {
     "d:\\maps\\images\\term_1.blf",
     "d:\\maps\\images\\term_2.blf",
@@ -634,10 +634,10 @@ const char *k_terminal_map_image_names[8] = {
     "d:\\maps\\images\\term_8.blf",
 };
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_gui_screen_terminals_rounding_bias = 0.5f;
 
-// @address 0x496c30 gui_screen_terminal_set_state
+// @address 0x4adf20 gui_screen_terminal_set_state
 void gui_screen_terminal_set_state(c_gui_screen_terminal *terminal, long state)
 {
     short i;
@@ -661,7 +661,7 @@ void gui_screen_terminal_set_state(c_gui_screen_terminal *terminal, long state)
         return;
     display = 0;
     game_globals = tls_game_globals();
-    // match: 0x496c30: in-place read holds objhdr in r8, globals in r11; object_get swaps to r10/r8, sinks lwz/cmpwi
+    // match: 0x4adf20: in-place read holds objhdr in r8, globals in r11; object_get swaps to r10/r8, sinks lwz/cmpwi
     definition = (s_terminal_definition *)global_tag_instances[
         DATUM_INDEX_TO_ABSOLUTE_INDEX(((s_object_header *)object_header_data->data)[
             DATUM_INDEX_TO_ABSOLUTE_INDEX(terminal->m_terminal_index)].datum->definition_index)].definition;
@@ -696,7 +696,7 @@ void gui_screen_terminal_set_state(c_gui_screen_terminal *terminal, long state)
         show_text = false;
         break;
     default:
-        // match: 0x496c30: unreachable hint omits dead branch check
+        // match: 0x4adf20: unreachable hint omits dead branch check
         __assume(0);
     }
     child = ((c_gui_widget *)terminal)->get_child_widget(_gui_text_widget, 0x104ce);

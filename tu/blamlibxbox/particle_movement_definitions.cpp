@@ -7,8 +7,8 @@
 #include "effects/particle.h"
 #include "physics/collision_types.h"
 #include "objects/object_reference_types.h"
-// @address 0x150d38 ?get_property_by_index@c_particle_movement_definition@@QBAPBV?$c_editable_property@Vc_particle_state_list@@@@JJ@Z
-// @address 0x314810 ?initialize@c_particle_collision_event@@QAAXPBTreal_point3d@@PBTreal_vector3d@@1Vc_global_material_type@@@Z
+// @address 0x160da8 ?get_property_by_index@c_particle_movement_definition@@QBAPBV?$c_editable_property@Vc_particle_state_list@@@@JJ@Z
+// @address 0x32a608 ?initialize@c_particle_collision_event@@QAAXPBTreal_point3d@@PBTreal_vector3d@@1Vc_global_material_type@@@Z
 
 #include "math/matrix_math.h"
 #include "memory/tls_globals.h"
@@ -35,7 +35,7 @@ struct s_particle_system_state;
 
 // c_particle_movement_definition::update_particles
 
-// @address 0x14ab60 ?update_particles@c_particle_movement_definition@@QBAXPBVc_particle_system@@PBVc_particle_location@@JM@Z
+// @address 0x15abd0 ?update_particles@c_particle_movement_definition@@QBAXPBVc_particle_system@@PBVc_particle_location@@JM@Z
 void c_particle_movement_definition::update_particles(
     class c_particle_system const *system, class c_particle_location const *location, long particle_count, float dt) const
 {
@@ -48,7 +48,7 @@ void c_particle_movement_definition::update_particles(
 
 const c_editable_property<c_particle_state_list> *c_particle_movement_definition::get_property_by_index(long type, long index) const
 {
-    // match: 0x150d38: all callers pass type 0; without this the controller-type loop compares cmpw r8,r4 instead of cmplwi r8,0
+    // match: 0x160da8: all callers pass type 0; without this the controller-type loop compares cmpw r8,r4 instead of cmplwi r8,0
     __assume(type == 0);
     const c_editable_property<c_particle_state_list> *property = 0;
     const c_particle_controller *controller = get_controller_by_type(type);
@@ -73,22 +73,22 @@ void c_particle_collision_event::initialize(
 }
 
 
-// @address 0x3148b8 animation_fullframe_get_translation
+// @address 0x32a6f0 animation_fullframe_get_translation
 void animation_fullframe_get_translation(
-    // match: 0x3148b8: __restrict on out lets the translation j/k loads issue before the first store
+    // match: 0x32a6f0: __restrict on out lets the translation j/k loads issue before the first store
     s_fullframe_codec_header *data, long channel, int time, int, int, int, real_orientation *__restrict out)
 {
     out->translation = data->translation_offset.get(data, data->translation_stride * channel)[time];
 }
 
-// @address 0x314900 animation_fullframe_get_scale
+// @address 0x32a738 animation_fullframe_get_scale
 void animation_fullframe_get_scale(
     s_fullframe_codec_header *data, long channel, int time, int, int, int, real_orientation *out)
 {
     out->scale = data->scale_offset.get(data, data->scale_stride * channel)[time];
 }
 
-// match: 0x313d70, 0x313fd0: the real_math.h add_vectors3d form swaps the fadds/fmuls operands here
+// match: 0x329b68, 0x329dc8: the real_math.h add_vectors3d form swaps the fadds/fmuls operands here
 static __forceinline real_vector3d *particle_movement_definitions_add_vectors3d(const real_vector3d *a, const real_vector3d *b, real_vector3d *result)
 {
     float i = a->i;
@@ -116,7 +116,7 @@ static __forceinline void particle_movement_definitions_separation_direction(rea
         scale_vector3d(direction, strength, direction);
     }
 }
-// @address 0x313d70 ?accumulate_separation_force@@YAXPBVc_particle@@0MMPATreal_vector3d@@@Z
+// @address 0x329b68 ?accumulate_separation_force@@YAXPBVc_particle@@0MMPATreal_vector3d@@@Z
 void accumulate_separation_force(
     const c_particle *particle, const c_particle *neighbor, float separation_distance, float separation_strength, real_vector3d *force)
 {
@@ -131,7 +131,7 @@ void accumulate_separation_force(
     }
 }
 
-// @address 0x14ac58 ?update_particles_physics@c_particle_controller@@ABAXPBVc_particle_system@@PBVc_particle_location@@JM@Z
+// @address 0x15acc8 ?update_particles_physics@c_particle_controller@@ABAXPBVc_particle_system@@PBVc_particle_location@@JM@Z
 void c_particle_controller::update_particles_physics(
     const c_particle_system *system, const c_particle_location *location, long first_particle_index, float dt) const
 {
@@ -168,7 +168,7 @@ void c_particle_controller::update_particles_physics(
     }
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float particle_movement_definitions_normalization_epsilon = 0.0001f;
 
 static __forceinline float particle_movement_definitions_normalize3d(real_vector3d *vector)
@@ -181,7 +181,7 @@ static __forceinline float particle_movement_definitions_normalize3d(real_vector
     return 0.0f;
 }
 
-// match: 0x313fd0: the extra inline boundary orders the minimum-speed fmuls operands
+// match: 0x329dc8: the extra inline boundary orders the minimum-speed fmuls operands
 static __forceinline float particle_movement_definitions_normalize3d_ptr(real_vector3d *vector)
 {
     return particle_movement_definitions_normalize3d(vector);
@@ -245,7 +245,7 @@ static __forceinline void particle_movement_definitions_accumulate_cohesion_forc
 }
 
 
-// @address 0x313fd0 ?update_particles_flocking@c_particle_controller@@ABAXPBVc_particle_system@@PBVc_particle_location@@JM@Z
+// @address 0x329dc8 ?update_particles_flocking@c_particle_controller@@ABAXPBVc_particle_system@@PBVc_particle_location@@JM@Z
 void c_particle_controller::update_particles_flocking(
     const c_particle_system *system, const c_particle_location *location, long first_particle_index, float dt) const
 {
@@ -299,7 +299,7 @@ void c_particle_controller::update_particles_flocking(
 }
 
 
-// @address 0x3145a8 ?update_particles_wind@c_particle_controller@@ABAXPBVc_particle_system@@PBVc_particle_location@@JM@Z
+// @address 0x32a3a0 ?update_particles_wind@c_particle_controller@@ABAXPBVc_particle_system@@PBVc_particle_location@@JM@Z
 void c_particle_controller::update_particles_wind(
     const c_particle_system *system, const c_particle_location *location, long first_particle_index, float dt) const
 {
@@ -337,7 +337,7 @@ void c_particle_controller::update_particles_wind(
     }
 }
 
-// @address 0x313ec0 ?accumulate_avoidance_force@@YAXPBVc_particle@@MPATreal_vector3d@@@Z
+// @address 0x329cb8 ?accumulate_avoidance_force@@YAXPBVc_particle@@MPATreal_vector3d@@@Z
 void accumulate_avoidance_force(const c_particle *particle, float distance, real_vector3d *force)
 {
     s_collision_test_flags flags;
@@ -362,7 +362,7 @@ static __forceinline bool particle_movement_test_bit(unsigned long flags, long b
     return (flags >> bit) & 1;
 }
 
-// @address 0x14aee0 ?update_particles_collider@c_particle_controller@@ABAXPBVc_particle_system@@PBVc_particle_location@@JMK@Z
+// @address 0x15af50 ?update_particles_collider@c_particle_controller@@ABAXPBVc_particle_system@@PBVc_particle_location@@JMK@Z
 void c_particle_controller::update_particles_collider(
     const c_particle_system *system, const c_particle_location *location, long first_particle_index, float dt, unsigned long flags) const
 {

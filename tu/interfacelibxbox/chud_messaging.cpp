@@ -34,16 +34,16 @@
 #include "game/player_mapping_types.h"
 #include "cseries/cseries.h"
 class c_font_cache;
-// @address 0x47ab80 ?post@c_chud_messaging_manager@@QAAXPB_WW4e_chud_message_context@@@Z
-// @address 0x47acd0 ?post_medal@c_chud_messaging_manager@@QAAXJJ@Z
-// @address 0x47b7d8 ?chud_weapon_state_is_depleted@@YA_NPBUweapon_interface_state@@@Z
-// @address 0x134f08 ?update_medals@c_chud_messaging_manager@@AAAXJ@Z
+// @address 0x491af8 ?post@c_chud_messaging_manager@@QAAXPB_WW4e_chud_message_context@@@Z
+// @address 0x491c48 ?post_medal@c_chud_messaging_manager@@QAAXJJ@Z
+// @address 0x492750 ?chud_weapon_state_is_depleted@@YA_NPBUweapon_interface_state@@@Z
+// @address 0x144e78 ?update_medals@c_chud_messaging_manager@@AAAXJ@Z
 
 #include "memory/tls_globals.h"
 
 #include "text/string_list_hud.h"
 #include "tag_files/string_ids.h"
-// @address 0x4932c8 ?user_interface_parse_string@@YA_NJPA_WJ@Z
+// @address 0x4aa5a8 ?user_interface_parse_string@@YA_NJPA_WJ@Z
 
 #include "interface/chud/chud_message_types.h"
 
@@ -82,7 +82,7 @@ union s_chud_action_scratch
     object_marker markers[1];
 };
 
-// @address 0x134408 ?chud_get_string@@YAXJJPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x144378 ?chud_get_string@@YAXJJPAV?$c_static_wchar_string@$0BAA@@@@Z
 void chud_get_string(long message_index, long string_index, c_static_wchar_string<256> *string)
 {
     string->clear();
@@ -102,7 +102,7 @@ void chud_get_string(long message_index, long string_index, c_static_wchar_strin
 }
 
 
-// @address 0x134490 chud_messaging_set_text
+// @address 0x144400 chud_messaging_set_text
 extern "C" void chud_messaging_set_text(c_chud_messaging_manager *block, const wchar_t *text, long value, long unused, long index)
 {
     s_chud_text_entry *entry = &block->m_state_messages[index];
@@ -119,17 +119,17 @@ extern "C" void chud_messaging_set_text(c_chud_messaging_manager *block, const w
 
 // The direct CHUD pairing for 0x39d7b8 is spurious. The network_utilities
 // debug body at 0x82497a18 supplies the source order and actual signature.
-// @address 0x39d7b8 ?network_get_unique_player_name@@YA_NPA_WJJPAPB_W@Z
-// @address 0x58f528 wcscmp
+// @address 0x3b36d8 ?network_get_unique_player_name@@YA_NPA_WJJPAPB_W@Z
+// @address 0x5a56c8 wcscmp
 
-// @address 0x189420 ??0c_chud_draw_string@@QAA@XZ
-// @address 0x189960 ??0c_font_cache@@QAA@XZ
-// @address 0x18a118 ?predict_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@@Z
-// @address 0x18a520 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBUutf32@@@Z
-// @address 0x18aea0 ?precache_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@PAPBUs_font_character@@@Z
-// @address 0x18b400 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PB_W@Z
-// @address 0x1f1358 ?character_data_get_hardware_block_index@c_font_cache@@UAAJW4e_character_data_index@@@Z
-// @address 0x290508 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBD@Z
+// @address 0x199248 ??0c_chud_draw_string@@QAA@XZ
+// @address 0x199788 ??0c_font_cache@@QAA@XZ
+// @address 0x199f40 ?predict_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@@Z
+// @address 0x19a348 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBUutf32@@@Z
+// @address 0x19acc8 ?precache_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@PAPBUs_font_character@@@Z
+// @address 0x19b228 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PB_W@Z
+// @address 0x201828 ?character_data_get_hardware_block_index@c_font_cache@@UAAJW4e_character_data_index@@@Z
+// @address 0x2a1960 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBD@Z
 
 
 static __forceinline long chud_messaging_seconds_to_ticks_round(float seconds)
@@ -142,8 +142,8 @@ static __forceinline float chud_messaging_seconds_to_ticks_real(float seconds)
     return (float)game_time_globals->ticks_per_second * seconds;
 }
 
-// @address 0x98c90 pow
-// @address 0xeded8 floor
+// @address 0xa8a68 pow
+// @address 0xfdd30 floor
 
 // 0x134f08
 void c_chud_messaging_manager::update_medals(long)
@@ -205,7 +205,7 @@ void c_chud_messaging_manager::update_medals(long)
 }
 
 // 0x135258
-// @address 0x135258 ?update_state_messages@c_chud_messaging_manager@@AAAXJ@Z
+// @address 0x1451c8 ?update_state_messages@c_chud_messaging_manager@@AAAXJ@Z
 void c_chud_messaging_manager::update_state_messages(long user_index)
 {
     for (long i = 0; i < 4; ++i)
@@ -283,7 +283,7 @@ static __forceinline c_chud_messaging_manager *chud_messaging_user_manager(long 
     return &c_chud_manager::x_persistent_user_data[user_index].m_messaging_manager;
 }
 
-// @address 0x47a720 ?chud_messaging_post@@YAXJJW4e_chud_message_context@@@Z
+// @address 0x491698 ?chud_messaging_post@@YAXJJW4e_chud_message_context@@@Z
 void chud_messaging_post(long user_index, long string_index, e_chud_message_context context)
 {
     if ((unsigned long)user_index <= 3)
@@ -317,7 +317,7 @@ static __forceinline long chud_messaging_user_is_outside(long user_index)
     return 0;
 }
 
-// @address 0x47a860 ?chud_messaging_special_load@@YAX_N@Z
+// @address 0x4917d8 ?chud_messaging_special_load@@YAX_N@Z
 void chud_messaging_special_load(bool p0)
 {
     if (game_globals->options.game_mode == 1)
@@ -336,7 +336,7 @@ void chud_messaging_special_load(bool p0)
     }
 }
 
-// @address 0x47aa30 chud_messaging_special_save
+// @address 0x4919a8 chud_messaging_special_save
 extern "C" void chud_messaging_special_save(bool p0)
 {
     if (game_globals->options.game_mode == 1)
@@ -355,7 +355,7 @@ extern "C" void chud_messaging_special_save(bool p0)
     }
 }
 
-// @address 0x47a948 chud_messaging_special_progress
+// @address 0x4918c0 chud_messaging_special_progress
 extern "C" void chud_messaging_special_progress(bool p0)
 {
     if (game_globals->options.game_mode == 1)
@@ -374,7 +374,7 @@ extern "C" void chud_messaging_special_progress(bool p0)
     }
 }
 
-// @address 0x47ab18 chud_messaging_manager_get_new_medal_index
+// @address 0x491a90 chud_messaging_manager_get_new_medal_index
 extern "C" long chud_messaging_manager_get_new_medal_index(c_chud_messaging_manager *manager)
 {
     long index = -1;
@@ -468,7 +468,7 @@ static __forceinline void chud_messaging_canonicalize_glyph(wchar_t &character)
     }
 }
 
-// @address 0x47ada8 chud_messaging_is_text_equal
+// @address 0x491d20 chud_messaging_is_text_equal
 extern "C" bool chud_messaging_is_text_equal(const wchar_t *text, const wchar_t *other_text)
 {
     bool result = false;
@@ -498,7 +498,7 @@ extern "C" bool chud_messaging_is_text_equal(const wchar_t *text, const wchar_t 
 }
 
 
-// @address 0x47aec8 ?clear_messages@c_chud_messaging_manager@@QAAXXZ
+// @address 0x491e40 ?clear_messages@c_chud_messaging_manager@@QAAXXZ
 void c_chud_messaging_manager::clear_messages()
 {
     for (long message_index = 0; message_index < k_chud_message_count; message_index++)
@@ -512,7 +512,7 @@ void c_chud_messaging_manager::clear_messages()
     chud_messaging_set_text(this, (const wchar_t *)L"", -1, -1, 3);
 }
 
-// @address 0x47af80 chud_messaging_set_text_from_string
+// @address 0x491ef8 chud_messaging_set_text_from_string
 extern "C" void chud_messaging_set_text_from_string(long user_index, long string_index, long unused, long index)
 {
     c_static_wchar_string<256> string;
@@ -537,7 +537,7 @@ bool chud_weapon_state_is_depleted(const weapon_interface_state *weapon_state)
 }
 
 
-// @address 0x4a3f58 chud_messaging_clamp_index
+// @address 0x4bb4f8 chud_messaging_clamp_index
 extern "C" bool chud_messaging_clamp_index(s_chud_messaging_handle handle, long index, long *result)
 {
     const s_chud_messaging_handle &handle_reference = handle;
@@ -551,7 +551,7 @@ extern "C" bool chud_messaging_clamp_index(s_chud_messaging_handle handle, long 
 }
 
 
-// @address 0x47a790 chud_messaging_post_medal_for_user
+// @address 0x491708 chud_messaging_post_medal_for_user
 extern "C" void chud_messaging_post_medal_for_user(long user_index, long medal_value)
 {
     if (user_index < 4 && campaign_metagame_is_enabled() && medal_value != 2)
@@ -576,7 +576,7 @@ extern "C" void chud_messaging_post_medal_for_user(long user_index, long medal_v
 
 
 extern "C" {
-// @address 0x8c48da g_chud_preserve_state_messages
+// @address 0x8e6937 g_chud_preserve_state_messages
 unsigned char g_chud_preserve_state_messages;
 }
 static __forceinline unit_datum *chud_post_object(const long &object_index)
@@ -622,7 +622,7 @@ static __forceinline bool chud_seat_test(const unit_seat *seat, long bit)
 {
     return ((seat->flags >> bit) & 1) != 0;
 }
-// @address 0x47aff0 ?chud_post_action_response@@YAXJ@Z
+// @address 0x491f68 ?chud_post_action_response@@YAXJ@Z
 void chud_post_action_response(long user_index)
 {
     long player_index = -1;

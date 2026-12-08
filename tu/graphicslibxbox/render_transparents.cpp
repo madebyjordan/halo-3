@@ -1,13 +1,13 @@
 // graphicslibxbox/render_transparents.obj: from the records 0x9bcb8 0x17f810 0x463400 0x463558
 // @flags /TP /O2 /Oc
-// @address 0x9bcb8 ?plane3d_distance_to_point@@YAMPBUreal_plane3d@@PBTreal_point3d@@@Z
-// @address 0x463400 render_transparents_test_sort_order
-// @address 0x865334 ?m_markers@c_transparency_renderer@@0PAUs_transparency_marker@@A
-// @address 0x865340 ?transparents@c_transparency_renderer@@0V?$c_static_array@Us_transparent_types@@$0EAA@@@A
-// @address 0x7beac0 ?transparent_sorted_order@c_transparency_renderer@@0V?$c_sorter@Us_transparent_types@@$0EAA@@@A
-// @address 0x8c484c g_transparent_sort_mode
-// @address 0x72cb03 g_render_hiz_stencil_enabled
-// @address 0x10f5d70 g_rasterizer_xenon_memory
+// @address 0xaba90 ?plane3d_distance_to_point@@YAMPBUreal_plane3d@@PBTreal_point3d@@@Z
+// @address 0x47a218 render_transparents_test_sort_order
+// @address 0x858474 ?m_markers@c_transparency_renderer@@0PAUs_transparency_marker@@A
+// @address 0x886ec0 ?transparents@c_transparency_renderer@@0V?$c_static_array@Us_transparent_types@@$0EAA@@@A
+// @address 0x7df520 ?transparent_sorted_order@c_transparency_renderer@@0V?$c_sorter@Us_transparent_types@@$0EAA@@@A
+// @address 0x8e68a8 g_transparent_sort_mode
+// @address 0x74cb03 g_render_hiz_stencil_enabled
+// @address 0x1152710 g_rasterizer_xenon_memory
 #include <xtl.h>
 #include <ppcintrinsics.h>
 #define REAL_MATH_PLANE_DISTANCE_LINKAGE extern
@@ -60,7 +60,7 @@ extern "C" bool render_transparents_test_sort_order(unsigned short index_a, unsi
     return a->sort_key > b->sort_key;
 }
 
-// @address 0x17f810 ?render@c_transparency_renderer@@SAX_N@Z
+// @address 0x18f888 ?render@c_transparency_renderer@@SAX_N@Z
 void c_transparency_renderer::render(bool set_z_buffer)
 {
     if (g_render_hiz_stencil_enabled)
@@ -86,7 +86,7 @@ static __forceinline s_transparent_side_vote render_transparents_sign(float dist
     return result;
 }
 
-// @address 0x463558 render_transparents_compute_side_votes
+// @address 0x47a370 render_transparents_compute_side_votes
 extern "C" long render_transparents_compute_side_votes(unsigned short index_a, unsigned short index_b)
 {
     const s_transparent_types *a = &c_transparency_renderer::transparents[index_a];

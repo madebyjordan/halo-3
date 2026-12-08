@@ -1,16 +1,16 @@
 // hkinternal/hkAgentNnMachine.obj: from the records 0x69f668 0x69f670 0x69f698 0x69f6c8 0x69f730 0x69f7c0 0x69f858 0x69f8c0 0x69f920 0x69f9f8 0x69fab0 0x69fb80 0x69fc58 0x69fe10 0x6a0018 0x6a0170 0x6a0550 0x6a0688 0x6a07c0 0x6a0830 0x6a0c08 0x6a1100
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x69f668 phys_pair_agent_touch
-// @address 0x69f670 ?phys_pair_agent_last_entry@@YAPAUphys_pair_agent_entry@@AAUphys_pair_agent_track@@H@Z
-// @address 0x69f698 ?phys_pair_agent_relink_entry@@YAXPAUphys_pair_agent_entry@@@Z
-// @address 0x69f6c8 phys_pair_agent_update_compound_filter
-// @address 0x69f858 phys_pair_agent_find
-// @address 0x69f9f8 ?phys_pair_agent_alloc_entry@@YAPAUphys_pair_agent_entry@@AAUphys_pair_agent_track@@H@Z
-// @address 0x69fe10 phys_pair_agent_free_entry_internal
-// @address 0x6a0018 phys_pair_agent_copy_relink_entry
-// @address 0x6a0688 phys_pair_agent_append_track
-// @address 0x6a07c0 ?phys_pair_agent_destroy_track@@YAXAAUphys_pair_agent_track@@PAVphys_dispatcher@@AAVphys_constraint_owner@@@Z
+// @address 0x6b5988 phys_pair_agent_touch
+// @address 0x6b5990 ?phys_pair_agent_last_entry@@YAPAUphys_pair_agent_entry@@AAUphys_pair_agent_track@@H@Z
+// @address 0x6b59b8 ?phys_pair_agent_relink_entry@@YAXPAUphys_pair_agent_entry@@@Z
+// @address 0x6b59e8 phys_pair_agent_update_compound_filter
+// @address 0x6b5b78 phys_pair_agent_find
+// @address 0x6b5d18 ?phys_pair_agent_alloc_entry@@YAPAUphys_pair_agent_entry@@AAUphys_pair_agent_track@@H@Z
+// @address 0x6b6130 phys_pair_agent_free_entry_internal
+// @address 0x6b6338 phys_pair_agent_copy_relink_entry
+// @address 0x6b69a8 phys_pair_agent_append_track
+// @address 0x6b6ae0 ?phys_pair_agent_destroy_track@@YAXAAUphys_pair_agent_track@@PAVphys_dispatcher@@AAVphys_constraint_owner@@@Z
 #include "cseries/crt_xdk.h"
 #include "phys/phys_base.h"
 #include <ppcintrinsics.h>
@@ -211,7 +211,7 @@ phys_pair_agent_entry *phys_pair_agent_alloc_entry(phys_pair_agent_track &track,
 }
 
 
-// @address 0x69fab0 phys_pair_agent_pop_last_entry
+// @address 0x6b5dd0 phys_pair_agent_pop_last_entry
 extern "C" void phys_pair_agent_pop_last_entry(phys_pair_agent_track &track)
 {
     phys_array<phys_pair_agent_sector *> *sector_array;
@@ -285,7 +285,7 @@ void phys_pair_agent_destroy_track(phys_pair_agent_track &track, phys_dispatcher
     }
 }
 
-// @address 0x6a1100 ?insert_at@?$phys_array@PAUphys_pair_agent_sector@@@@QAAXHPBQAUphys_pair_agent_sector@@H@Z
+// @address 0x6b7420 ?insert_at@?$phys_array@PAUphys_pair_agent_sector@@@@QAAXHPBQAUphys_pair_agent_sector@@H@Z
 template <>
 void phys_array<phys_pair_agent_sector *>::insert_at(int index, phys_pair_agent_sector *const *entries, int count)
 {
@@ -299,7 +299,7 @@ void phys_array<phys_pair_agent_sector *>::insert_at(int index, phys_pair_agent_
 }
 
 typedef void (*agent_warp_time_fn)(phys_pair_agent_entry *, void *, float, float, phys_collision_input *);
-// @address 0x69f7c0 phys_pair_agent_warp_time
+// @address 0x6b5ae0 phys_pair_agent_warp_time
 extern "C" void phys_pair_agent_warp_time(phys_pair_agent_entry *entry, float agent_old_time, float agent_new_time, phys_collision_input *input)
 {
     phys_pair_agent_sweep_entry *base = (phys_pair_agent_sweep_entry *)entry;
@@ -333,7 +333,7 @@ extern "C" void phys_pair_agent_warp_time(phys_pair_agent_entry *entry, float ag
     }
 }
 
-// @address 0x69f8c0 phys_pair_agent_assert_track_valid
+// @address 0x6b5be0 phys_pair_agent_assert_track_valid
 extern "C" void phys_pair_agent_assert_track_valid(phys_pair_agent_track &track)
 {
     for (int track_sector_index = 0; track_sector_index < sectors(track).getSize(); )
@@ -351,7 +351,7 @@ extern "C" void phys_pair_agent_assert_track_valid(phys_pair_agent_track &track)
 }
 
 typedef void (*agent_invalidate_sweep_fn)(phys_pair_agent_entry *, void *, phys_collision_input *);
-// @address 0x69f730 phys_pair_agent_invalidate_sweep
+// @address 0x6b5a50 phys_pair_agent_invalidate_sweep
 extern "C" void phys_pair_agent_invalidate_sweep(phys_pair_agent_entry *entry, phys_collision_input *input)
 {
     int command = entry->m_stream_command;
@@ -389,7 +389,7 @@ extern "C" void phys_pair_agent_invalidate_sweep(phys_pair_agent_entry *entry, p
 typedef phys_array<phys_linked_collider::collision_entry> phys_collision_entries;
 typedef void *(*narrow_create_fn)(const phys_narrow_agent_input &input, phys_pair_agent_entry *entry, void *agent_data);
 
-// @address 0x69fb80 phys_pair_agent_get_type
+// @address 0x6b5ea0 phys_pair_agent_get_type
 extern "C" void phys_pair_agent_get_type(
     phys_collider *collision_proxy_a, phys_collider *collision_proxy_b, const phys_process_collision_input &input, int &agent_type_out, int &out_is_flipped)
 {
@@ -414,7 +414,7 @@ extern "C" void phys_pair_agent_get_type(
     agent_type_out = agent_type_id;
 }
 
-// @address 0x6a0550 phys_pair_agent_destroy
+// @address 0x6b6870 phys_pair_agent_destroy
 extern "C" void phys_pair_agent_destroy(
     phys_pair_agent_track &track, phys_pair_agent_entry *entry_arg, phys_dispatcher *dispatcher, phys_constraint_owner &constraint_owner_ref)
 {
@@ -462,7 +462,7 @@ extern "C" void phys_pair_agent_destroy(
     phys_pair_agent_free_entry_internal(track, entry_arg);
 }
 
-// @address 0x69fc58 phys_pair_agent_create
+// @address 0x6b5f78 phys_pair_agent_create
 extern "C" phys_pair_agent_entry *phys_pair_agent_create(phys_pair_agent_track &track, phys_linked_collider *collider_a, phys_linked_collider *collider_b,
     int agent_type_id, const phys_process_collision_input &input, phys_contact_manager *pair_contact_manager)
 {
@@ -511,7 +511,7 @@ extern "C" phys_pair_agent_entry *phys_pair_agent_create(phys_pair_agent_track &
 }
 
 
-// @address 0x69f920 ?phys_pair_agent_init_input_at_time@@YAXAAUphys_narrow_agent_input@@AAUphys_pair_agent_body_temp@@0@Z
+// @address 0x6b5c40 ?phys_pair_agent_init_input_at_time@@YAXAAUphys_narrow_agent_input@@AAUphys_pair_agent_body_temp@@0@Z
 void phys_pair_agent_init_input_at_time(struct phys_narrow_agent_input &p0, struct phys_pair_agent_body_temp &temp, struct phys_narrow_agent_input &output)
 {
     phys_narrow_agent_input &input = p0;
@@ -560,7 +560,7 @@ static __forceinline void init_input_at_time(phys_narrow_agent_input &p0, phys_p
 
 
 typedef phys_pair_agent_sweep_entry phys_pair_agent_process_entry;
-// @address 0x6a0170 ?phys_pair_agent_process_inline@@YAXPAUphys_pair_agent_entry@@HABUphys_process_collision_input@@AAHAAUphys_process_collision_output@@PAVphys_contact_manager@@@Z
+// @address 0x6b6490 ?phys_pair_agent_process_inline@@YAXPAUphys_pair_agent_entry@@HABUphys_process_collision_input@@AAHAAUphys_process_collision_output@@PAVphys_contact_manager@@@Z
 static __forceinline phys_pair_agent_process_entry *get_process_entry(phys_pair_agent_entry *entry) {
     return reinterpret_cast<phys_pair_agent_process_entry *>(entry); }
 __forceinline void phys_pair_agent_process_inline(struct phys_pair_agent_entry *entry, int p1, struct phys_process_collision_input const &input,
@@ -645,7 +645,7 @@ __forceinline void phys_pair_agent_process_inline(struct phys_pair_agent_entry *
     }
 }
 
-// @address 0x6a0830 phys_pair_agent_process
+// @address 0x6b6b50 phys_pair_agent_process
 extern "C" void phys_pair_agent_process(phys_pair_agent_entry *entry, const phys_process_collision_input &input,
     phys_process_collision_output &output, phys_contact_manager *pair_contact_manager)
 {
@@ -659,7 +659,7 @@ static __forceinline T *phys_pair_agent_add_byte_offset(T *base, unsigned int of
     return reinterpret_cast<T *>(reinterpret_cast<char *>(base) + offset);
 }
 
-// @address 0x6a0c08 phys_pair_agent_process_track
+// @address 0x6b6f28 phys_pair_agent_process_track
 extern "C" void phys_pair_agent_process_track(phys_constraint_owner *constraint_owner_ref, phys_pair_agent_track &pair_agent_track,
     const phys_process_collision_input &input)
 {

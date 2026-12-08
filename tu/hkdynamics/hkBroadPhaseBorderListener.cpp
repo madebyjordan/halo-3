@@ -1,8 +1,8 @@
 // hkdynamics/hkBroadPhaseBorderListener.obj: from the records 0x654058 0x654130
 // @flags /TP /O2 /Oc
 // @compiler xdk3424
-// @address 0x654058 ?add_collision_pair@phys_broadphase_border_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
-// @address 0x654130 ?remove_collision_pair@phys_broadphase_border_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x66a338 ?add_collision_pair@phys_broadphase_border_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x66a410 ?remove_collision_pair@phys_broadphase_border_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
 #include "phys/phys_base.h"
 #include "phys/phys_collide.h"
 #include "phys/phys_dynamics.h"

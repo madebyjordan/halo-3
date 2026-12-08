@@ -1,26 +1,26 @@
 // interfacelibxbox/chud.obj: from the records 0x118dd8 0x12bc50 0x12cdf0 0x12db38 0x12f300 0x12f388 0x12f6a8 0x12f920 0x130438 0x130610 0x130bf0 0x130e28 0x130f10 0x131118 0x131d00 0x1321a8 0x132478 0x134e68 0x135490 0x135740 0x135920 0x135d90 0x135f00 0x135fe8 0x136338 0x1364b0 0x136d30 0x136f08 0x166220 0x166490 0x166568 0x1665f8 0x167d18 0x186930 0x18e438 0x18eab8 0x1a8378 0x1aaea0 0x4645e8 0x4712d0 0x4712e8 0x471300 0x471318 0x471330 0x471340 0x471350 0x4713a8 0x471440 0x471690 0x471800 0x471900 0x471cb0 0x471f20 0x471f70 0x472090 0x4721f0 0x4722f8 0x472440 0x472580 0x472658 0x472720 0x472788 0x4728e0 0x472968 0x472a10 0x472b88 0x472cf8 0x472db8 0x472e60 0x472e88 0x472f30 0x472f58 0x473000 0x473028 0x4730c8 0x4730e0 0x473100 0x4731a0 0x4731b8 0x487820 0x4878c8 0x487930 0x4879e8 0x487b68 0x487e10 0x487fd0 0x488100 0x488618 0x4886f0 0x4889d8 0x488a78 0x488a90 0x49b610 0x4e42a0 0x4e43e8 0x4e44b8 0x4e4618
-// @address 0x8c4694 g_rasterizer_device
-// @address 0x81dab8 g_rasterizer_alpha_blend_mode
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
-// @address 0x11df8a8 g_chud_widget_data
-// @address 0x11df6dc x_persistent_user_data
+// @address 0x8e66f0 g_rasterizer_device
+// @address 0x83f624 g_rasterizer_alpha_blend_mode
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
+// @address 0x12020a8 g_chud_widget_data
+// @address 0x1201edc x_persistent_user_data
 // @flags /TP /O2 /Oc
-// @address 0x11df70c g_director_globals
+// @address 0x1201f0c g_director_globals
 // @address 0xb34 k_random_word_normalization
-// @address 0x94e3ac g_saved_film_playback_tick
-// @address 0x81dab0 g_rasterizer_current_z_buffer_mode
-// @address 0x11df838 g_light_volume_gpu_row_data
-// @address 0x11df8cc g_observer_globals
-// @address 0x135920 ?widget_definition_should_be_active@c_chud_update_user_data@@QAA_NPAUs_chud_widget_base@@PAUs_chud_widget_collection@@J@Z
-// @address 0x135f00 ?widget_definition_should_be_hidden@c_chud_update_user_data@@QAA_NPAUs_chud_widget_base@@PAUs_chud_widget_collection@@J@Z
-// @address 0x1a8378 ?__tls_set_g_main_gamestate_timing_data_allocator@@YAXPAX@Z
-// @address 0x4645e8 ?__tls_set_g_user_widget_allocator_0@@YAXPAX@Z
-// @address 0x472090 ?chud_dispose_from_old_map@@YAXXZ
-// @address 0x471900 ?set_fade@c_chud_cinematic_fade@@QAAXMM@Z
+// @address 0x97040c g_saved_film_playback_tick
+// @address 0x83f61c g_rasterizer_current_z_buffer_mode
+// @address 0x1202038 g_light_volume_gpu_row_data
+// @address 0x12020cc g_observer_globals
+// @address 0x145890 ?widget_definition_should_be_active@c_chud_update_user_data@@QAA_NPAUs_chud_widget_base@@PAUs_chud_widget_collection@@J@Z
+// @address 0x145e70 ?widget_definition_should_be_hidden@c_chud_update_user_data@@QAA_NPAUs_chud_widget_base@@PAUs_chud_widget_collection@@J@Z
+// @address 0x1b8328 ?__tls_set_g_main_gamestate_timing_data_allocator@@YAXPAX@Z
+// @address 0x47b3f0 ?__tls_set_g_user_widget_allocator_0@@YAXPAX@Z
+// @address 0x489008 ?chud_dispose_from_old_map@@YAXXZ
+// @address 0x488878 ?set_fade@c_chud_cinematic_fade@@QAAXMM@Z
 struct s_widget_geometry;
 
-// @address 0x17a188 D3DDevice_SetPixelShaderConstantFN
+// @address 0x18a200 D3DDevice_SetPixelShaderConstantFN
 struct s_chud_widget_collection;
 
 #define XVIDEO_MODE XDK_VIDEO_MODE
@@ -338,7 +338,7 @@ __forceinline wchar_t *ustrnzcpy(wchar_t *dest, const wchar_t *source, long size
 }
 }
 
-// @address 0x12f300 chud_get_user_skin_index
+// @address 0x13f270 chud_get_user_skin_index
 extern "C" long chud_get_user_skin_index(long id)
 {
     long result = 0;
@@ -355,7 +355,7 @@ extern "C" long chud_get_user_skin_index(long id)
     return result;
 }
 
-// @address 0x12f388 chud_get_user_skin_key
+// @address 0x13f2f8 chud_get_user_skin_key
 extern "C" long chud_get_user_skin_key(long id)
 {
     long player_index = player_index_from_user_index_render(id);
@@ -393,7 +393,7 @@ static __forceinline bool chud_player_is_immune_to_headshot(long player_index)
 }
 
 // 0x12f6a8
-// @address 0x12f6a8 ?study_autoaim@c_chud_update_user_data@@IAAXJ@Z
+// @address 0x13f618 ?study_autoaim@c_chud_update_user_data@@IAAXJ@Z
 void c_chud_update_user_data::study_autoaim(long unit_index)
 {
     unit_datum *unit = (unit_datum *)object_get_and_verify_type(unit_index, 4099);
@@ -482,7 +482,7 @@ long chud_compute_unit_backpack_weapon_index(long unit_index)
 typedef char chud_saved_film_rate_offset[(offsetof(chud_saved_film_progress, rate) == 0x14) ? 1 : -1];
 typedef char chud_saved_film_active_offset[(offsetof(chud_saved_film_progress, active) == 0x18) ? 1 : -1];
 
-// @address 0x130e28 chud_update_progress_timer
+// @address 0x140d98 chud_update_progress_timer
 extern "C" void chud_update_progress_timer(chud_saved_film_progress *timer)
 {
     long state = g_saved_film_recording_globals.state;
@@ -517,7 +517,7 @@ static __forceinline float chud_slot_distance_squared(const real_point3d *a, con
     real_vector3d vector;
     return chud_slot_magnitude_squared(chud_slot_vector_from_points(a, b, &vector));
 }
-// @address 0x132478 chud_find_slot_containing_point
+// @address 0x1423e8 chud_find_slot_containing_point
 extern "C" long chud_find_slot_containing_point(s_equipment_slot *slots, const real_point3d *point, bool use_alternate_radius)
 {
     long index;
@@ -536,7 +536,7 @@ extern "C" long chud_find_slot_containing_point(s_equipment_slot *slots, const r
     return index;
 }
 
-// @address 0x134e68 chud_get_layout_entry
+// @address 0x144dd8 chud_get_layout_entry
 extern "C" chud_table_entry *chud_get_layout_entry(long id, long flag_index)
 {
     chud_table_row *row = &chud_globals->rows[chud_get_user_skin_index(id)];
@@ -674,7 +674,7 @@ __forceinline long c_chud_impulse_manager::get_ammo_pickup_count(long object_ind
 }
 
 // 0x136d30
-// @address 0x136d30 ?widget_definition_should_be_impulse@c_chud_update_user_data@@SA_NJPAUs_chud_widget_base@@PAUs_chud_widget_collection@@JPAJ@Z
+// @address 0x146ca0 ?widget_definition_should_be_impulse@c_chud_update_user_data@@SA_NJPAUs_chud_widget_base@@PAUs_chud_widget_collection@@JPAJ@Z
 bool c_chud_update_user_data::widget_definition_should_be_impulse(
     long user_index, s_chud_widget_base *widget, s_chud_widget_collection *collection, long object_index, long *count)
 {
@@ -719,7 +719,7 @@ bool c_chud_update_user_data::widget_definition_should_be_impulse(
     return impulse;
 }
 
-// @address 0x166490 chud_get_scoreboard_fade
+// @address 0x176500 chud_get_scoreboard_fade
 extern "C" float chud_get_scoreboard_fade(long user_index)
 {
     float one = real_constant_pool_one();
@@ -749,41 +749,41 @@ void __tls_set_g_user_widget_allocator_0(void *object)
 }
 
 // 0x4712d0
-// @address 0x4712d0 ?__tls_set_g_chud_user_data_allocator_0@@YAXPAX@Z
+// @address 0x488248 ?__tls_set_g_chud_user_data_allocator_0@@YAXPAX@Z
 void __tls_set_g_chud_user_data_allocator_0(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_chud_widget_data[0], (s_data_array *)object);
 }
 
 // 0x4712e8
-// @address 0x4712e8 ?__tls_set_g_chud_user_data_allocator_1@@YAXPAX@Z
+// @address 0x488260 ?__tls_set_g_chud_user_data_allocator_1@@YAXPAX@Z
 void __tls_set_g_chud_user_data_allocator_1(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_chud_widget_data[1], (s_data_array *)object);
 }
 
 // 0x471300
-// @address 0x471300 ?__tls_set_g_chud_user_data_allocator_2@@YAXPAX@Z
+// @address 0x488278 ?__tls_set_g_chud_user_data_allocator_2@@YAXPAX@Z
 void __tls_set_g_chud_user_data_allocator_2(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_chud_widget_data[2], (s_data_array *)object);
 }
 
 // 0x471318
-// @address 0x471318 ?__tls_set_g_chud_user_data_allocator_3@@YAXPAX@Z
+// @address 0x488290 ?__tls_set_g_chud_user_data_allocator_3@@YAXPAX@Z
 void __tls_set_g_chud_user_data_allocator_3(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_chud_widget_data[3], (s_data_array *)object);
 }
 
 // 0x471340
-// @address 0x471340 ?__tls_set_g_chud_scripting_globals_allocator@@YAXPAX@Z
+// @address 0x4882b8 ?__tls_set_g_chud_scripting_globals_allocator@@YAXPAX@Z
 void __tls_set_g_chud_scripting_globals_allocator(void *value)
 {
     g_chud_scripting_globals = (chud_scripting_globals_tls *)value;
 }
 
-// @address 0x471350 chud_get_external_type_value
+// @address 0x4882c8 chud_get_external_type_value
 extern "C" int chud_get_external_type_value(int type)
 {
     int result = -1;
@@ -806,7 +806,7 @@ extern "C" int chud_get_external_type_value(int type)
 void c_chud_cinematic_fade::set_fade(float target, float duration)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x471900: shared constant-pool base register serves the 0.0f compare and the 0.5f rounding load
+    // match: 0x488878: shared constant-pool base register serves the 0.0f compare and the 0.5f rounding load
     float zero = k_real_constant_pool_half[-553];
 #else
     float zero = 0.0f;
@@ -820,7 +820,7 @@ void c_chud_cinematic_fade::set_fade(float target, float duration)
 
     int ticks_per_second = game_time_globals->ticks_per_second;
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x471900: shared constant-pool base register (loaded once at the 0.0f compare) supplies 0.5f
+    // match: 0x488878: shared constant-pool base register (loaded once at the 0.0f compare) supplies 0.5f
     int ticks = (int)((float)ticks_per_second * duration + k_real_constant_pool_half[0]);
 #else
     int ticks = (int)((float)ticks_per_second * duration + 0.5f);
@@ -832,7 +832,7 @@ void c_chud_cinematic_fade::set_fade(float target, float duration)
     m_fade_rate = difference / (float)(long long)ticks;
 }
 
-// @address 0x471800 ?start@c_chud_directional_damage@@QAAXPBTreal_vector3d@@MFMMMPATreal_argb_color@@@Z
+// @address 0x488778 ?start@c_chud_directional_damage@@QAAXPBTreal_vector3d@@MFMMMPATreal_argb_color@@@Z
 void c_chud_directional_damage::start(const real_vector3d *direction, float duration, short type, float intensity,
     float first, float second, real_argb_color *color)
 {
@@ -851,19 +851,19 @@ class c_chud_persistent_user_data;
 class c_chud_navpoint_manager;
 
 
-// @address 0x471330 ?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z
+// @address 0x4882a8 ?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z
 void __tls_set_g_chud_persistent_user_data_allocator(void *globals)
 {
     c_chud_manager::x_persistent_user_data = (c_chud_persistent_user_data *)globals;
 }
 
-// @address 0x473028 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x489fa0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_persistent_user_data_allocator>::reserve_memory(const char *name, const char *type,
     unsigned int size, long alignment_bits)
 {
-    // match: 0x473028: folding alignment_bits to 0 keeps li r7,0 in the add_member argument setup
+    // match: 0x489fa0: folding alignment_bits to 0 keeps li r7,0 in the add_member argument setup
     __assume(alignment_bits == 0);
     long member_index = restricted_memory_register_member(&g_restricted_regions[3], name, type, size, alignment_bits,
         __tls_set_g_chud_persistent_user_data_allocator, 0, 0);
@@ -874,7 +874,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     return restricted_region_get_member_address(3, member_index);
 }
 
-// @address 0x4730c8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x48a040 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_persistent_user_data_allocator>::allocate(unsigned int size, const char *name)
@@ -882,7 +882,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x4730e0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x48a058 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_persistent_user_data_allocator>::deallocate(void *allocation)
@@ -891,16 +891,16 @@ void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x4dfc8 ??_7?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@6B@
-// @address 0x70a488 ??__Eg_chud_persistent_user_data_allocator@@YAXXZ
-// @address 0x70cb80 ??__Fg_chud_persistent_user_data_allocator@@YAXXZ
-// @address 0x7c1b14 ?g_chud_persistent_user_data_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@A
+// @address 0x4e7b8 ??_7?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@6B@
+// @tu0-address 0x70a488 ??__Eg_chud_persistent_user_data_allocator@@YAXXZ
+// @address 0x722df0 ??__Fg_chud_persistent_user_data_allocator@@YAXXZ
+// @address 0x7e2574 ?g_chud_persistent_user_data_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_persistent_user_data_allocator@@YAXPAX@Z@@A
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_persistent_user_data_allocator> g_chud_persistent_user_data_allocator;
 
 // 0x471690
 
-// @address 0x471690 ?initialize@c_chud_manager@@SAXXZ
+// @address 0x488608 ?initialize@c_chud_manager@@SAXXZ
 void c_chud_manager::initialize()
 {
     chud_scripting_globals_tls *scripting_globals;
@@ -923,7 +923,7 @@ void c_chud_manager::initialize()
 }
 
 // 0x471f20
-// @address 0x471f20 chud_initialize
+// @address 0x488e98 chud_initialize
 extern "C" void chud_initialize(void)
 {
     c_chud_manager::initialize();
@@ -942,7 +942,7 @@ static __forceinline bool chud_cinematic_letterbox_active()
         active = cinematic_globals->in_progress && cinematic_globals->letterbox_closing && cinematic_globals->letterbox_fraction > 0.0f;
     return active;
 }
-// @address 0x4721f0 chud_can_draw_for_user
+// @address 0x489168 chud_can_draw_for_user
 extern "C" unsigned char chud_can_draw_for_user(int user_index)
 {
     bool result = true;
@@ -971,7 +971,7 @@ extern "C" unsigned char chud_can_draw_for_user(int user_index)
 // 0x472440
 
 struct D3DDevice;
-// @address 0x130f10 chud_get_layout_index
+// @address 0x140e80 chud_get_layout_index
 extern "C" long chud_get_layout_index(long user_index)
 {
     bool widescreen = rasterizer_main_get_video_mode()->fIsWideScreen != 0;
@@ -1013,7 +1013,7 @@ extern "C" long chud_get_layout_index(long user_index)
     }
 }
 
-// @address 0x472440 chud_draw_composite
+// @address 0x4893b8 chud_draw_composite
 extern "C" void chud_draw_composite(int width, int height)
 {
     long shader_count = chud_globals->shader_count;
@@ -1045,7 +1045,7 @@ extern "C" void chud_draw_composite(int width, int height)
 
 // 0x472580
 
-// @address 0x472658 chud_post_grenade_pickup
+// @address 0x4895d0 chud_post_grenade_pickup
 extern "C" void chud_post_grenade_pickup(long user_index, long grenade_index)
 {
     if (user_index >= 0 && user_index < 4 && !game_is_cooperative()) {
@@ -1056,10 +1056,10 @@ extern "C" void chud_post_grenade_pickup(long user_index, long grenade_index)
 // 0x472720
 
 
-// @address 0x4728e0 chud_set_texture_cam_enabled
+// @address 0x489858 chud_set_texture_cam_enabled
 
 // 0x472968
-// @address 0x472968 ?chud_get_widget_collection_and_definition@@YAXJJJPAPAUs_chud_widget_collection@@PAPAUs_chud_widget_base@@PA_N@Z
+// @address 0x4898e0 ?chud_get_widget_collection_and_definition@@YAXJJJPAPAUs_chud_widget_collection@@PAPAUs_chud_widget_base@@PA_N@Z
 void chud_get_widget_collection_and_definition(
     long tag_index, long entry_index, long element_index, s_chud_widget_collection **collection, s_chud_widget_base **widget, bool *text)
 {
@@ -1089,7 +1089,7 @@ void chud_get_widget_collection_and_definition(
     *widget = (s_chud_widget_base *)element;
 }
 
-// @address 0x1aaea0 ?deallocate@?$t_restricted_allocation_manager@$02$1?main_thread_combine_timing_data@@YAXPAX@Z$0A@$1?__tls_set_g_main_gamestate_timing_data_allocator@@YAX0@Z@@UAAXPAX@Z
+// @address 0x1bae80 ?deallocate@?$t_restricted_allocation_manager@$02$1?main_thread_combine_timing_data@@YAXPAX@Z$0A@$1?__tls_set_g_main_gamestate_timing_data_allocator@@YAX0@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, &main_thread_combine_timing_data, static_cast<void (*)(void *)>(0),
     &__tls_set_g_main_gamestate_timing_data_allocator>::deallocate(void *allocation)
 {
@@ -1108,7 +1108,7 @@ static __forceinline chud_sound_reference *chud_sound_block_get_element(s_tag_bl
 {
     return &((chud_sound_reference *)block->address)[index];
 }
-// @address 0x472a10 ?chud_play_sound@@YAXJJPAUs_tag_block@@PAJPAG@Z
+// @address 0x489988 ?chud_play_sound@@YAXJJPAUs_tag_block@@PAJPAG@Z
 void chud_play_sound(long unused, long mask, s_tag_block *block, long *sounds, unsigned short *flags)
 {
     for (short i = 0; i < block->count && i < 8; i++)
@@ -1144,7 +1144,7 @@ void chud_play_sound(long unused, long mask, s_tag_block *block, long *sounds, u
 }
 
 // 0x472cf8
-// @address 0x472cf8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_0@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x489c70 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_0@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_user_data_allocator_0>::allocate(unsigned int size, const char *name)
@@ -1154,7 +1154,7 @@ void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_
 
 
 // 0x472db8
-// @address 0x472db8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_1@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x489d30 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_1@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_user_data_allocator_1>::allocate(unsigned int size, const char *name)
@@ -1163,7 +1163,7 @@ void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_
 }
 
 // 0x472e60
-// @address 0x472e60 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_1@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x489dd8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_1@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_user_data_allocator_1>::deallocate(void *allocation)
@@ -1173,7 +1173,7 @@ void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_c
 }
 
 // 0x472e88
-// @address 0x472e88 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_2@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x489e00 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_2@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_user_data_allocator_2>::allocate(unsigned int size, const char *name)
@@ -1182,7 +1182,7 @@ void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_
 }
 
 // 0x472f30
-// @address 0x472f30 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_2@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x489ea8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_2@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_user_data_allocator_2>::deallocate(void *allocation)
@@ -1192,7 +1192,7 @@ void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_c
 }
 
 // 0x472f58
-// @address 0x472f58 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_3@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x489ed0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_3@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_user_data_allocator_3>::allocate(unsigned int size, const char *name)
@@ -1201,7 +1201,7 @@ void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_
 }
 
 // 0x473000
-// @address 0x473000 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_3@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x489f78 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_user_data_allocator_3@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_user_data_allocator_3>::deallocate(void *allocation)
@@ -1211,7 +1211,7 @@ void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_c
 }
 
 // 0x473100
-// @address 0x473100 chud_allocate_scripting_globals
+// @address 0x48a078 chud_allocate_scripting_globals
 extern "C" void *chud_allocate_scripting_globals(t_chud_scripting_globals_allocator *allocation,
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
@@ -1225,7 +1225,7 @@ extern "C" void *chud_allocate_scripting_globals(t_chud_scripting_globals_alloca
 }
 
 // 0x4731a0
-// @address 0x4731a0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_scripting_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x48a118 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_scripting_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_scripting_globals_allocator>::allocate(unsigned int size, const char *name)
@@ -1234,7 +1234,7 @@ void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_
 }
 
 // 0x4731b8
-// @address 0x4731b8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_scripting_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x48a130 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_chud_scripting_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_chud_scripting_globals_allocator>::deallocate(void *allocation)
@@ -1245,7 +1245,7 @@ void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_c
 }
 
 // 0x487820
-// @address 0x487820 ?__tls_set_g_chud_state_allocator@@YAXPAX@Z
+// @address 0x49eaf0 ?__tls_set_g_chud_state_allocator@@YAXPAX@Z
 void __tls_set_g_chud_state_allocator(void *value)
 {
     g_chud_cinematic_state = (chud_dispose_state *)value;
@@ -1253,7 +1253,7 @@ void __tls_set_g_chud_state_allocator(void *value)
 
 // 0x4878c8
 
-// @address 0x4878c8 chud_stop_screen_effect
+// @address 0x49eb98 chud_stop_screen_effect
 extern "C" void chud_stop_screen_effect(void)
 {
     if (g_chud_cinematic_state->index != -1) {
@@ -1270,7 +1270,7 @@ extern "C" void chud_stop_screen_effect(void)
 
 // 0x487930
 
-// @address 0x487930 chud_start_screen_effect
+// @address 0x49ec00 chud_start_screen_effect
 extern "C" void chud_start_screen_effect(long index)
 {
     if (index == -1)
@@ -1308,7 +1308,7 @@ static __forceinline void chud_cycle_color_set(float *color, float r, float g, f
     color[2] = b;
 }
 
-// @address 0x4879e8 chud_compute_cycle_color
+// @address 0x49ecb8 chud_compute_cycle_color
 extern "C" void chud_compute_cycle_color(float frame, float saturation, float *color)
 {
     float seconds = frame * 0.016666668f;
@@ -1328,10 +1328,10 @@ extern "C" void chud_compute_cycle_color(float frame, float saturation, float *c
 }
 
 // 0x4889d8
-// @address 0x4889d8 ?reserve_memory@c_chud_state_allocator@@QAAPAXPBD0IJ@Z
+// @address 0x49fca8 ?reserve_memory@c_chud_state_allocator@@QAAPAXPBD0IJ@Z
 void *c_chud_state_allocator::reserve_memory(const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x4889d8: value range assumption guides branch lowering
+    // match: 0x49fca8: value range assumption guides branch lowering
     __assume(alignment_bits == 0);
     long member_index = g_restricted_regions[3].add_member(name, type, size, alignment_bits, __tls_set_g_chud_state_allocator, 0, 0);
     __tls_set_g_chud_state_allocator(restricted_region_get_member_address(3, member_index));
@@ -1341,14 +1341,14 @@ void *c_chud_state_allocator::reserve_memory(const char *name, const char *type,
 }
 
 // 0x488a78
-// @address 0x488a78 ?allocate@c_chud_state_allocator@@UAAPAXIPBD@Z
+// @address 0x49fd48 ?allocate@c_chud_state_allocator@@UAAPAXIPBD@Z
 void *c_chud_state_allocator::allocate(unsigned int size, const char *name)
 {
     return reserve_memory(name, "", size, 0);
 }
 
 // 0x488a90
-// @address 0x488a90 ?deallocate@c_chud_state_allocator@@UAAXPAX@Z
+// @address 0x49fd60 ?deallocate@c_chud_state_allocator@@UAAXPAX@Z
 void c_chud_state_allocator::deallocate(void *allocation)
 {
     __tls_set_g_chud_state_allocator(0);
@@ -1395,8 +1395,8 @@ static __forceinline int chud_curve_find_key_3d(s_chud_curve_3d *c, unsigned int
 }
 
 // 0x4e44b8
-// @address 0x4e44b8 chud_compute_curve_value_3d
-// match: 0x4e44b8: pointer __restrict qualifier prevents alias reload
+// @address 0x4fe0c8 chud_compute_curve_value_3d
+// match: 0x4fe0c8: pointer __restrict qualifier prevents alias reload
 extern "C" bool chud_compute_curve_value_3d(void *curve, unsigned long frame, bool smooth, real_point3d *__restrict out)
 {
     s_chud_curve_3d *c = (s_chud_curve_3d *)curve;
@@ -1454,8 +1454,8 @@ static __forceinline int chud_curve_find_key_2d(s_chud_curve_2d *c, unsigned int
 }
 
 // 0x4e42a0
-// @address 0x4e42a0 chud_compute_curve_value_2d
-// match: 0x4e42a0: pointer __restrict qualifier prevents alias reload
+// @address 0x4fdeb0 chud_compute_curve_value_2d
+// match: 0x4fdeb0: pointer __restrict qualifier prevents alias reload
 extern "C" bool chud_compute_curve_value_2d(s_chud_curve_2d *c, unsigned int frame, unsigned char smooth, real_point2d *__restrict out)
 {
     bool result = false;
@@ -1479,7 +1479,7 @@ extern "C" bool chud_compute_curve_value_2d(s_chud_curve_2d *c, unsigned int fra
     return result;
 }
 
-// @address 0x4e4618 chud_compute_follower_value_3d
+// @address 0x4fe228 chud_compute_follower_value_3d
 extern "C" void chud_compute_follower_value_3d(s_chud_curve_follower *follower, unsigned long frame, real_point3d *position,
     real_point3d *offset, real_point3d *secondary)
 {
@@ -1504,7 +1504,7 @@ extern "C" void chud_compute_follower_value_3d(s_chud_curve_follower *follower, 
 typedef char s_chud_curve_follower_2d_size[(sizeof(s_chud_curve_follower_2d) == 0x30) ? 1 : -1];
 typedef char s_chud_curve_follower_2d_secondary_offset[(offsetof(s_chud_curve_follower_2d, secondary) == 0x24) ? 1 : -1];
 
-// @address 0x4e43e8 chud_compute_follower_value_2d
+// @address 0x4fdff8 chud_compute_follower_value_2d
 extern "C" void chud_compute_follower_value_2d(s_chud_curve_follower_2d *follower, unsigned long frame, real_point2d *position,
     real_point3d *offset, real_point3d *secondary)
 {
@@ -1552,7 +1552,7 @@ static __forceinline void chud_strip_add_quad(s_widget_geometry *geometry, const
     chud_strip_set_point2d(&quad->vertices[3].texcoord, u1, 1.0f);
 }
 
-// @address 0x487e10 chud_build_strip_geometry
+// @address 0x49f0e0 chud_build_strip_geometry
 extern "C" void chud_build_strip_geometry(const s_chud_strip_point *points, s_widget_geometry *geometry)
 {
     geometry->character_count = 0;
@@ -1581,7 +1581,7 @@ static __forceinline void chud_find_widget_collection_and_definition(
     }
 }
 
-// @address 0x135740 ?compute_desired_widget_state@c_chud_update_user_data@@QAAJJJJJJPA_N@Z
+// @address 0x1456b0 ?compute_desired_widget_state@c_chud_update_user_data@@QAAJJJJJJPA_N@Z
 long c_chud_update_user_data::compute_desired_widget_state(
     long user_index, long collection_tag_index, long collection_index, long widget_index, long object_index, bool *hidden)
 {
@@ -1625,11 +1625,11 @@ long c_chud_update_user_data::compute_desired_widget_state(
     return state;
 }
 
-// @address 0x130bf0 chud_get_saved_film_progress
+// @address 0x140b60 chud_get_saved_film_progress
 extern "C" void chud_get_saved_film_progress(chud_saved_film_progress *progress)
 {
     long length = g_saved_film_work_globals.playback_length;
-    // match: 0x130bf0: plain peek() load swaps two registers at +0x61/+0x6d; the tick is read as a volatile long
+    // match: 0x140b60: plain peek() load swaps two registers at +0x61/+0x6d; the tick is read as a volatile long
     long tick = const_cast<const volatile long &>(g_saved_film_playback_tick.value);
     progress->duration = game_ticks_to_seconds(length);
     progress->position = game_ticks_to_seconds(tick);
@@ -1659,9 +1659,9 @@ extern "C" void chud_get_saved_film_progress(chud_saved_film_progress *progress)
     progress->active = false;
 }
 
-// @address 0x7c1bec g_chud_turn_yaw_wrap
+// @address 0x7e264c g_chud_turn_yaw_wrap
 float g_chud_turn_yaw_wrap = 6.28318548f;
-// @address 0x7c1bf0 g_chud_turn_yaw_limit
+// @address 0x7e2650 g_chud_turn_yaw_limit
 float g_chud_turn_yaw_limit = 3.14159274f;
 
 static __forceinline float chud_angle_difference(float a, float b)
@@ -1677,7 +1677,7 @@ static __forceinline float chud_angle_difference(float a, float b)
     return delta;
 }
 
-// @address 0x136f08 chud_compute_limited_direction
+// @address 0x146e78 chud_compute_limited_direction
 extern "C" void chud_compute_limited_direction(const real_vector3d *desired, const real_vector3d *current,
     const real_euler_angles2d *reference, float maximum_angle, real_vector3d *result, float *turn_direction)
 {
@@ -1744,7 +1744,7 @@ static __forceinline void chud_damage_flash_get_angles(long unit_index, const re
     euler_angles2d_from_vector3d(angles, &direction);
 }
 
-// @address 0x73043c g_chud_cinematic_strip_tuning
+// @address 0x75043c g_chud_cinematic_strip_tuning
 s_chud_cinematic_strip_tuning g_chud_cinematic_strip_tuning = { -1.5f, 1.0f, 0.17f, 0.03f, -0.1f, 0.05f, 0.8f, 0.6f, 0.1f, 0.2f };
 
 
@@ -1767,7 +1767,7 @@ static __forceinline float chud_strip_scales(long strip_index, float *center_sca
 }
 
 
-// @address 0x12bc50 chud_get_cinematic_fov_scale
+// @address 0x13bbc0 chud_get_cinematic_fov_scale
 extern "C" float chud_get_cinematic_fov_scale(void)
 {
     float one = 1.0f;
@@ -1793,7 +1793,7 @@ extern "C" float chud_get_cinematic_fov_scale(void)
     return result;
 }
 
-// @address 0x166568 chud_get_cinematic_fade
+// @address 0x1765d8 chud_get_cinematic_fade
 extern "C" float chud_get_cinematic_fade(void)
 {
     float one = 1.0f;
@@ -1819,7 +1819,7 @@ extern "C" float chud_get_cinematic_fade(void)
     return result;
 }
 
-// @address 0x487b68 chud_compute_strip_points
+// @address 0x49ee38 chud_compute_strip_points
 extern "C" void chud_compute_strip_points(long strip_index, s_chud_strip_point *points)
 {
     float center_scale;
@@ -1862,7 +1862,7 @@ extern "C" void chud_compute_strip_points(long strip_index, s_chud_strip_point *
 }
 
 
-// @address 0x487fd0 chud_draw_cinematic_strips
+// @address 0x49f2a0 chud_draw_cinematic_strips
 extern "C" void chud_draw_cinematic_strips(void)
 {
     chud_dispose_state *cinematic = g_chud_cinematic_state;
@@ -1911,7 +1911,7 @@ static __forceinline rectangle2d *chud_set_rectangle2d(rectangle2d *rectangle, s
 
 struct s_chud_persistent_display_state;
 
-// @address 0x135490 ?update@c_chud_cortana_effect@@QAAXJ@Z
+// @address 0x145400 ?update@c_chud_cortana_effect@@QAAXJ@Z
 void c_chud_cortana_effect::update(long user_index)
 {
  for (long i = 0; i < 2; i++)
@@ -2082,7 +2082,7 @@ __forceinline void c_chud_persistent_user_data::update_sounds(long user_index, c
     chud_play_sound(user_index, sound_flags, &row->sounds, m_tail_indices, &m_tail_flags);
 }
 
-// @address 0x5bec98 ?chud_dispose@@YAXXZ
+// @address 0x233de8 ?chud_dispose@@YAXXZ
 void chud_dispose(void)
 {
 }
@@ -2127,7 +2127,7 @@ __forceinline c_chud_impulse_manager *c_chud_impulse_manager::get(long user_inde
     return &c_chud_manager::x_persistent_user_data[user_index].m_impulse_manager;
 }
 
-// @address 0x472788 chud_set_cutscene_title
+// @address 0x489700 chud_set_cutscene_title
 extern "C" void chud_set_cutscene_title(const wchar_t *text, float seconds)
 {
     for (long user_index = inl_players_first_active_user(); user_index != -1; user_index = players_next_active_user(user_index)) {
@@ -2141,7 +2141,7 @@ extern "C" void chud_set_cutscene_title(const wchar_t *text, float seconds)
     }
 }
 
-// @address 0x472580 chud_post_ammo_pickup
+// @address 0x4894f8 chud_post_ammo_pickup
 extern "C" void chud_post_ammo_pickup(long user_index, long definition_index, short count)
 {
     if (user_index >= 0 && user_index < 4 && !game_is_cooperative()) {
@@ -2168,7 +2168,7 @@ void chud_motion_sensor_invalidate(long user_index)
     }
 }
 
-// @address 0x118dd8 ?chud_set_player_training_text@@YAXJPA_W@Z
+// @address 0x128ca0 ?chud_set_player_training_text@@YAXJPA_W@Z
 void chud_set_player_training_text(long player_index, wchar_t *text)
 {
     if (player_index >= 0 && player_index < 4) {
@@ -2197,7 +2197,7 @@ typedef char chud_display_resolution_offset[(offsetof(s_chud_persistent_display_
 /* ---- 0x12cdf0: per-user chud update -------------------------------------------- */
 static __forceinline unsigned __int64 user_interface_get_player_hash_bits(e_controller_index controller_index, long bit_count)
 {
-    // match: 0x12cdf0: controller indices are limited to the four local controllers.
+    // match: 0x13cd60: controller indices are limited to the four local controllers.
     __assume((unsigned long)controller_index < 4);
     unsigned __int64 hash_bits = 0xcafebeefcafebeefui64;
     c_controller_interface *controller = controller_get(controller_index);
@@ -2214,7 +2214,7 @@ static __forceinline s_chud_runtime_widget_datum *chud_widget_datum_get(long use
     return datum_get<s_chud_runtime_widget_datum>(g_chud_widget_data[user_index], widget_index);
 }
 
-// @address 0x12cdf0
+// @address 0x13cd60
 void c_chud_persistent_user_data::update(long user_index, float dt)
 {
     long elapsed_msec = (long)(dt * 1000.0f);
@@ -2506,7 +2506,7 @@ void c_chud_persistent_user_data::update(long user_index, float dt)
     display_state->widget_list_heads[1] = anchor7_head;
     chud_impulse_manager_reset(&m_impulse_manager);
 }
-// @address 0x471440 ?reset@c_chud_persistent_user_data@@QAAXXZ
+// @address 0x4883b8 ?reset@c_chud_persistent_user_data@@QAAXXZ
 void c_chud_persistent_user_data::reset()
 {
     for (long i = 0; i < 8; i++)
@@ -2530,7 +2530,7 @@ void c_chud_persistent_user_data::reset()
     update_data->perspective_changed = false;
 }
 
-// @address 0x4713a8 chud_persistent_user_data_initialize
+// @address 0x488320 chud_persistent_user_data_initialize
 extern "C" void chud_persistent_user_data_initialize(c_chud_persistent_user_data *data, long user_index)
 {
     data->m_user_index = user_index;
@@ -2564,7 +2564,7 @@ static __forceinline void chud_scripting_initialize_for_new_map(chud_script_flag
     scripting->items[7] = true;
 }
 
-// @address 0x471f70 ?chud_initialize_for_new_map@@YAXXZ
+// @address 0x488ee8 ?chud_initialize_for_new_map@@YAXXZ
 void chud_initialize_for_new_map(void)
 {
     s_game_globals *game_globals = global_game_globals;
@@ -2597,7 +2597,7 @@ static __forceinline void chud_set_real_vector4d(float *vector, float i, float j
     vector[3] = l;
 }
 
-// @address 0x131118 ?update_from_update_data@c_chud_persistent_user_data@@QAAXJPAVc_chud_update_user_data@@@Z
+// @address 0x141088 ?update_from_update_data@c_chud_persistent_user_data@@QAAXJPAVc_chud_update_user_data@@@Z
 void c_chud_persistent_user_data::update_from_update_data(long user_index, c_chud_update_user_data *update_data)
 {
     long unit_index = update_data->unit_index;
@@ -2843,7 +2843,7 @@ static __forceinline const void *chud_game_variant_get_engine_variant(const c_ga
     return variant->engine_type == engine_type ? variant->m_variant_storage : 0;
 }
 
-// @address 0x131d00 ?get_sound_flags@c_chud_update_user_data@@QAAKXZ
+// @address 0x141c70 ?get_sound_flags@c_chud_update_user_data@@QAAKXZ
 unsigned long c_chud_update_user_data::get_sound_flags()
 {
     float low_shield_threshold = 0.25f;
@@ -2929,9 +2929,9 @@ unsigned long c_chud_update_user_data::get_sound_flags()
 }
 
 
-// @address 0x8c29c5 g_chud_metagame_debug_enabled
+// @address 0x8e4a1d g_chud_metagame_debug_enabled
 bool g_chud_metagame_debug_enabled;
-// @address 0x119a410 g_chud_debug_medal_counter
+// @address 0x11bcba8 g_chud_debug_medal_counter
 long g_chud_debug_medal_counter;
 
 static __forceinline bool chud_campaign_metagame_enabled()
@@ -2968,7 +2968,7 @@ static __forceinline void chud_metagame_post_debug_medal(long medal_value)
     }
 }
 
-// @address 0x130610 chud_get_metagame_state
+// @address 0x140580 chud_get_metagame_state
 extern "C" bool chud_get_metagame_state(long user_index, chud_metagame_state *state)
 {
     long player_index = player_index_from_user_index_render(user_index);
@@ -3117,7 +3117,7 @@ static __forceinline long chud11_persistent_user_data_get_widget_anchor_type(s_c
     }
     return result;
 }
-// @address 0x136338 ?update_widget_external_inputs@c_chud_persistent_user_data@@QAAXJPAUs_chud_runtime_widget_datum@@PAVc_chud_update_user_data@@@Z
+// @address 0x1462a8 ?update_widget_external_inputs@c_chud_persistent_user_data@@QAAXJPAUs_chud_runtime_widget_datum@@PAVc_chud_update_user_data@@@Z
 void c_chud_persistent_user_data::update_widget_external_inputs(long user_index, s_chud_runtime_widget_datum *widget,
     c_chud_update_user_data *update_data)
 {
@@ -3148,7 +3148,7 @@ void c_chud_persistent_user_data::update_widget_external_inputs(long user_index,
     if ((widget_entry->flags & 4) != 0 && widget->state == 2)
         widget->state_time = 0;
 }
-// @address 0x1364b0 ?evaluate_external_input@c_chud_update_user_data@@QAAMJJJM@Z
+// @address 0x146420 ?evaluate_external_input@c_chud_update_user_data@@QAAMJJJM@Z
 float c_chud_update_user_data::evaluate_external_input(long input_type, long weapon_index, long state_index, float value)
 {
     float result = 1.0f;
@@ -3330,9 +3330,9 @@ float c_chud_update_user_data::evaluate_external_input(long input_type, long wea
     return result;
 }
 
-// match: 0x49b610: precise blocks the 1.0f/denominator reciprocal and keeps per-component mul-then-div order
+// match: 0x4b2908: precise blocks the 1.0f/denominator reciprocal and keeps per-component mul-then-div order
 #pragma float_control(precise, on, push)
-// @address 0x49b610 chud_compute_projection_point
+// @address 0x4b2908 chud_compute_projection_point
 extern "C" void chud_compute_projection_point(c_curved_hud_test *data, float first, float second, real_point2d *point)
 {
     real_vector3d first_direction;
@@ -3355,10 +3355,10 @@ extern "C" void chud_compute_projection_point(c_curved_hud_test *data, float fir
     point->x = x;
     point->y = y;
 }
-// match: 0x49b610: pops the precise block so later code uses default float contraction
+// match: 0x4b2908: pops the precise block so later code uses default float contraction
 #pragma float_control(pop)
 
-// @address 0x471cb0 chud_post_damage_flash
+// @address 0x488c28 chud_post_damage_flash
 extern "C" void chud_post_damage_flash(s_equipment_slot *flashes, long user_index, long flash_index, c_chud_directional_damage *directional_damage)
 {
     s_equipment_slot *flash = &flashes[flash_index];
@@ -3396,7 +3396,7 @@ extern "C" void chud_post_damage_flash(s_equipment_slot *flashes, long user_inde
                         real_vector3d forward;
                         vector3d_from_euler_angles2d(&forward, &angles);
 #if defined(_XBOX) && !defined(__clang__)
-                        // match: 0x471cb0: shared constant-pool base register addresses both k_damage_owner_unknown and the 1.0f load
+                        // match: 0x488c28: shared constant-pool base register addresses both k_damage_owner_unknown and the 1.0f load
                         s_damage_flash_owner_argument owner = { (const s_damage_owner *)&k_real_constant_pool_one[7497] };
 #else
                         s_damage_flash_owner_argument owner = { &k_damage_owner_unknown };
@@ -3424,7 +3424,7 @@ static __forceinline long get_widget_animation_duration(s_chud_widget_base *base
     return 0;
 }
 
-// @address 0x135fe8 ?compute_actual_widget_state@c_chud_update_user_data@@QAAJJJJJJJJ@Z
+// @address 0x145f58 ?compute_actual_widget_state@c_chud_update_user_data@@QAAJJJJJJJJ@Z
 long c_chud_update_user_data::compute_actual_widget_state(
     long tag, long collection_index, long widget_index, long unused, long desired, long previous, long elapsed)
 {
@@ -3492,7 +3492,7 @@ long c_chud_update_user_data::compute_actual_widget_state(
 // 0x488100
 
 
-// @address 0x488100 chud_set_cinematic_shader_constants
+// @address 0x49f3d0 chud_set_cinematic_shader_constants
 extern "C" void chud_set_cinematic_shader_constants(void)
 {
     chud_dispose_state *cinematic = g_chud_cinematic_state;
@@ -3571,7 +3571,7 @@ extern "C" void chud_set_cinematic_shader_constants(void)
     D3DDevice_SetPixelShaderConstantFN(g_rasterizer_device, 57, constants[0].vector.n, 16, ((unsigned __int64)31) << 45);
 }
 
-// @address 0x488618 chud_set_cinematic_textures
+// @address 0x49f8e8 chud_set_cinematic_textures
 extern "C" void chud_set_cinematic_textures(void)
 {
     c_rasterizer::set_aliased_surface_as_texture(0, (c_rasterizer::e_surface)67);
@@ -3600,7 +3600,7 @@ extern "C" void chud_set_cinematic_textures(void)
     }
 }
 
-// @address 0x8977a0 g_chud_draw_globals
+// @address 0x8b9318 g_chud_draw_globals
 
 static __forceinline void chud_screen_set_point3d(real_point3d *point, float x, float y, float z)
 {
@@ -3620,7 +3620,7 @@ static __forceinline void chud_screen_set_vector2d(real_vector2d *vector, float 
     vector->i = i;
     vector->j = j;
 }
-// @rdata 0x8203385c
+// @rdata 0x82033e58
 static const float chud_screen_wave_amplitude = 0.2f;
 static __forceinline void chud_screen_texture_bounds(real_rectangle2d *bounds, const real_vector2d *wave, const real_vector2d *scale)
 {
@@ -3630,7 +3630,7 @@ static __forceinline void chud_screen_texture_bounds(real_rectangle2d *bounds, c
     bounds->y1 = wave->j * chud_screen_wave_amplitude + scale->j;
 }
 
-// @address 0x4886f0 chud_render_cinematic_effect
+// @address 0x49f9c0 chud_render_cinematic_effect
 extern "C" void chud_render_cinematic_effect(void)
 {
     real_point3d position = *global_origin3d;
@@ -3688,7 +3688,7 @@ extern "C" void chud_render_cinematic_effect(void)
     c_rasterizer::set_render_target(0, (c_rasterizer::e_surface)1);
 }
 
-// @address 0x12f920 ?compute_weapon_update@c_chud_update_user_data@@IAAXJJPBUs_aim_assist_targeting_result@@@Z
+// @address 0x13f890 ?compute_weapon_update@c_chud_update_user_data@@IAAXJJPBUs_aim_assist_targeting_result@@@Z
 void c_chud_update_user_data::compute_weapon_update(long weapon_index, long slot, const s_aim_assist_targeting_result *targeting)
 {
     unit_datum *weapon = (unit_datum *)object_get_and_verify_type(weapon_index, 8195);
@@ -3783,7 +3783,7 @@ void c_chud_update_user_data::compute_weapon_update(long weapon_index, long slot
 }
 
 
-// @address 0x472b88 chud_can_show_action_prompt
+// @address 0x489b00 chud_can_show_action_prompt
 extern "C" long chud_can_show_action_prompt(unsigned long user_index)
 {
     long result = 0;
@@ -3812,7 +3812,7 @@ extern "C" long chud_can_show_action_prompt(unsigned long user_index)
 }
 
 
-// @address 0x18e438 ?render_debug@c_chud_cortana_effect@@QAAXJ@Z
+// @address 0x19e050 ?render_debug@c_chud_cortana_effect@@QAAXJ@Z
 void c_chud_cortana_effect::render_debug(long user_index)
 {
     if (m_scale > 0.0f && chud_cortana_debug)
@@ -3859,9 +3859,9 @@ static __forceinline float chud_scaled_fade(long user_index, float base_scale)
 {
     return chud_get_scoreboard_fade(user_index) * chud_get_cinematic_fade() * base_scale;
 }
-// @address 0x8c48db g_chud_text_render_target_dirty
+// @address 0x8e69a4 g_chud_text_render_target_dirty
 bool g_chud_text_render_target_dirty;
-// @address 0x166220 chud_draw_text_widgets
+// @address 0x176290 chud_draw_text_widgets
 extern "C" void chud_draw_text_widgets(long user_index)
 {
     g_chud_text_render_target_dirty = 0;
@@ -3925,7 +3925,7 @@ extern "C" void chud_draw_text_widgets(long user_index)
         c_rasterizer::resolve_surface((c_rasterizer::e_surface)58, 0, 0, 0, 0);
 }
 
-// @address 0x18eab8 chud_draw_curved_hud
+// @address 0x19e6d0 chud_draw_curved_hud
 extern "C" void chud_draw_curved_hud(int user_index)
 {
 
@@ -4061,7 +4061,7 @@ static __forceinline int chud_grenade_type_valid(long grenade_type)
     return 1;
 }
 
-// @address 0x12db38 chud_update_user_data_build
+// @address 0x13daa8 chud_update_user_data_build
 extern "C" c_chud_update_user_data *chud_update_user_data_build(c_chud_update_user_data *update_data, long user_index, long last_unit_index, bool force)
 {
     memset(update_data, 0, sizeof(*update_data));
@@ -4138,7 +4138,7 @@ extern "C" c_chud_update_user_data *chud_update_user_data_build(c_chud_update_us
             long hud_interface_index = ((s_equipment_definition *)tag_get('eqip', equipment->object.definition_index))->hud_interface_index;
             chud_definition_set(&update_data->definitions[7], hud_interface_index);
         }
-        // match: 0x12db38: qualifying the guard read keeps the parent lookup load in r8 at 0x12e018 after the seat check.
+        // match: 0x13daa8: qualifying the guard read keeps the parent lookup load in r8 at 0x12e018 after the seat check.
         const volatile object_datum &object = unit->object;
         if (object.parent_object_index != -1 && unit->unit.parent_seat_index != -1)
         {
@@ -4448,7 +4448,7 @@ extern "C" c_chud_update_user_data *chud_update_user_data_build(c_chud_update_us
 }
 
 // 0x4722f8
-// @address 0x4722f8 chud_draw_damage_indicators
+// @address 0x489270 chud_draw_damage_indicators
 extern "C" bool chud_draw_damage_indicators(long user_index)
 {
     bool result = false;
@@ -4481,7 +4481,7 @@ extern "C" bool chud_draw_damage_indicators(long user_index)
     return result;
 }
 
-// @address 0x186930 ?chud_draw_screen@@YAXJ@Z
+// @address 0x1969a8 ?chud_draw_screen@@YAXJ@Z
 void chud_draw_screen(long user_index)
 {
     if (chud_user_should_draw(user_index) && chud_globals != 0 && (unsigned int)user_index <= 3)
@@ -4527,7 +4527,7 @@ void chud_draw_screen(long user_index)
     }
 }
 
-// @address 0x167d18 chud_cortana_effect_render
+// @address 0x177d88 chud_cortana_effect_render
 extern "C" void chud_cortana_effect_render(c_chud_cortana_effect *effect, long user_index)
 {
     int enabled;
@@ -4573,13 +4573,13 @@ extern "C" void chud_cortana_effect_render(c_chud_cortana_effect *effect, long u
     }
 }
 
-// @address 0x11db074 g_chud_projection_normalized_scale
+// @address 0x11fd80c g_chud_projection_normalized_scale
 real_point2d g_chud_projection_normalized_scale;
-// @address 0x11db07c g_chud_projection_top_center
+// @address 0x11fd814 g_chud_projection_top_center
 real_point2d g_chud_projection_top_center;
-// @address 0x11db084 g_chud_projection_bottom_right
+// @address 0x11fd81c g_chud_projection_bottom_right
 real_point2d g_chud_projection_bottom_right;
-// @address 0x11db08c g_chud_projection_top_left
+// @address 0x11fd824 g_chud_projection_top_left
 real_point2d g_chud_projection_top_left;
 
 static __forceinline void chud_draw_set_vertex_texture_select(long sampler_index, const c_rasterizer_texture_ref *a,
@@ -4605,7 +4605,7 @@ static __forceinline void chud_draw_scale_bounds(
         reference->y1 * ((real)bounds->y0 / (real)fullscreen_bounds->y1),
         reference->y1 * ((real)bounds->y1 / (real)fullscreen_bounds->y1));
 }
-// @address 0x1665f8 chud_initialize_draw_state
+// @address 0x176668 chud_initialize_draw_state
 extern "C" unsigned char chud_initialize_draw_state(long user_index, float global_hud_alpha, bool draw_cortana_effect, bool curved_hud)
 {
     if (!chud_globals)
@@ -4836,7 +4836,7 @@ extern "C" unsigned char chud_initialize_draw_state(long user_index, float globa
     return true;
 }
 
-// @address 0x1321a8
+// @address 0x142118
 void c_chud_directional_damage::update(long user_index, float dt)
 {
     if (user_index != -1)
@@ -4904,22 +4904,22 @@ typedef t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), sta
 t_chud_user_data_allocator_3 chud_user_data_allocator_3;
 t_chud_scripting_globals_allocator chud_scripting_globals_allocator;
 
-// @address 0x7f1956 g_chud_network_status_override
+// @address 0x8129d6 g_chud_network_status_override
 bool g_chud_network_status_override;
-// @address 0x7f1957 g_simulation_authority_enabled
+// @address 0x8129d7 g_simulation_authority_enabled
 bool g_simulation_authority_enabled;
-// @address 0x8c48d9 chud_cortana_debug
+// @address 0x8e6936 chud_cortana_debug
 bool chud_cortana_debug;
-// @address 0x8c48dc chud_globals
+// @address 0x8e6980 chud_globals
 s_chud_globals_definition *chud_globals;
 extern "C" {
 c_chud_state_allocator g_chud_state_allocator;
 }
 
 
-// @address 0x11df6f8 g_chud_cinematic_state
+// @address 0x1201ef8 g_chud_cinematic_state
 __declspec(thread) chud_dispose_state *g_chud_cinematic_state;
-// @address 0x11df75c g_chud_scripting_globals
+// @address 0x1201f5c g_chud_scripting_globals
 __declspec(thread) chud_scripting_globals_tls *g_chud_scripting_globals;
 
-// @address 0x8c46bc g_rasterizer_use_floating_point_z_buffer
+// @address 0x8e6718 g_rasterizer_use_floating_point_z_buffer

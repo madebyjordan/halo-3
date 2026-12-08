@@ -1,7 +1,7 @@
 // interfacelibxbox/chud_navpoints.obj: from the records 0x132cd0 0x133240 0x133368 0x2902a0 0x2f2908 0x491a20 0x49de08 0x132640 0x132de8
 // @flags /TP /O2
 #include "camera/observer_globals_types.h"
-// @address 0x11df8cc ?g_observer_globals@@3PAUs_player_globals@@A
+// @address 0x12020cc ?g_observer_globals@@3PAUs_player_globals@@A
 #include "text/font_cache_types.h"
 #include "game/player_mapping_types.h"
 #include "units/unit_types.h"
@@ -10,13 +10,13 @@
 #include "text/font_id_types.h"
 #include "interface/chud/chud_user_data_types.h"
 #include "scenario/scenario.h"
-// @address 0x2902a0 ??_Gc_draw_string@@UAAPAXI@Z
+// @address 0x481d00 ??_Gc_draw_string@@UAAPAXI@Z
 #include "math/real_math_types.h"
 #include <string.h>
 #include "game/game_globals_storage.h"
 #include "math/real_math.h"
 #include "objects/object_iterator.h"
-// @address 0x133240 ?submit_navpoint@c_chud_navpoint_manager@@QAAXPAUs_chud_navpoint@@@Z
+// @address 0x1431b0 ?submit_navpoint@c_chud_navpoint_manager@@QAAXPAUs_chud_navpoint@@@Z
 #include "memory/data.h"
 #include "game/game_time_types.h"
 #include "game/game_time_inline.h"
@@ -159,7 +159,7 @@ long c_chud_navpoint_manager::determine_distanced_navpoint(long user_index)
     return closestIndex;
 }
 
-// @address 0x2f2908 ?submit_nav_points@c_infection_engine@@UBAXJJ@Z
+// @address 0x308750 ?submit_nav_points@c_infection_engine@@UBAXJJ@Z
 // The direct debug body is 82e0d8e0; the automatic campaign-navpoints pairing is a false lead.
 
 
@@ -194,7 +194,7 @@ void c_infection_engine::submit_nav_points(long user_index, long target_player_i
 // Removes the navpoint with this id from every user's list (the lists are kept packed: the last entry moves into the hole).
 
 
-// @address 0x491a20 chud_navpoints_delete_navpoint
+// @address 0x4a8c98 chud_navpoints_delete_navpoint
 extern "C" void chud_navpoints_delete_navpoint(short user_index, short navpoint_id)
 {
   for (long list_index = 0; list_index < 4; list_index++) {
@@ -217,10 +217,10 @@ extern "C" void chud_navpoints_delete_navpoint(short user_index, short navpoint_
 // 0x49de08 chud_build_text_geometry: measures a string into a widget geometry.
 extern "C" {
 }
-// @address 0x7bbad8 g_rasterizer_text_glyph_cache
+// @address 0x7dc538 g_rasterizer_text_glyph_cache
 typedef char navpoints_draw_string_size[(sizeof(void *) != 4 || ((sizeof(c_draw_string) == 0x100))) ? 1 : -1];
 
-// @address 0x49de08 chud_compute_text_geometry
+// @address 0x4b5100 chud_compute_text_geometry
 extern "C" bool chud_compute_text_geometry(chud_navpoints_widget_geometry *geometry, const wchar_t *string, long font_index,
     unsigned char centered, float scale, const real_rectangle2d *clip)
 {
@@ -271,11 +271,11 @@ extern "C" bool chud_compute_text_geometry(chud_navpoints_widget_geometry *geome
 }
 
 extern "C" {
-// @address 0x119a558 g_chud_navpoint_companion_search_timer
+// @address 0x11bccf0 g_chud_navpoint_companion_search_timer
 long g_chud_navpoint_companion_search_timer;
 }
 
-// @address 0x132de8 chud_navpoint_manager_submit_player_navpoints
+// @address 0x142d58 chud_navpoint_manager_submit_player_navpoints
 extern "C" void chud_navpoint_manager_submit_player_navpoints(c_chud_navpoint_manager *manager, long user_index, long target_player_index)
 {
     long player_index = player_index_from_user_index_render(user_index);
@@ -379,15 +379,15 @@ extern "C" void chud_navpoint_manager_submit_player_navpoints(c_chud_navpoint_ma
 // ---- 0x132640 c_chud_navpoint_manager::update ----
 
 extern "C" {
-// @address 0x1328 k_two_string_format
+// @address 0x1318 k_two_string_format
 }
-// @address 0x21308 k_minus_sign_string
-// @rdata 0x82021308..0x8202130c
+// @address 0x21368 k_minus_sign_string
+// @rdata 0x82021368..0x8202136c
 const wchar_t k_minus_sign_string[] = L"-";
 // @rdata-end
 
 
-// @address 0x132640 ?update@c_chud_navpoint_manager@@QAAXJ@Z
+// @address 0x1425b0 ?update@c_chud_navpoint_manager@@QAAXJ@Z
 void c_chud_navpoint_manager::update(long user_index)
 {
     long game_time = game_time_get();

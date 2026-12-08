@@ -26,12 +26,15 @@ import "core:strings"
 
 IMAGE_BASE :: 0x82000000
 IMAGE_END :: 0x83200000
+// Section bounds of the TU2 (12070) image: .rdata 0x400..0x5e758, .text 0x90000, BINK ..0x73509c, .data 0x740000
+// (initialized to 0x7e9a00, zero-filled to 0x11fdc98). TU0 (11855) was 0x5d880 / 0x80000 / 0x720000 / 0x7c8a00 /
+// 0x11db518.
 RDATA_LO :: 0x400
-RDATA_HI :: 0x5d880
-TEXT_LO :: 0x80000
-TEXT_HI :: 0x720000 // .text, BINK
-DATA_LO :: 0x720000
-DATA_INIT_HI :: 0x7c8a00
+RDATA_HI :: 0x5e758
+TEXT_LO :: 0x90000
+TEXT_HI :: 0x740000 // .text, BINK
+DATA_LO :: 0x740000
+DATA_INIT_HI :: 0x7e9a00
 
 Known :: struct {
 	rva:  u32,
@@ -190,7 +193,7 @@ section_of :: proc(rva: u32) -> string {
 		return "code"
 	case rva >= DATA_LO && rva < DATA_INIT_HI:
 		return ".data"
-	case rva >= DATA_INIT_HI && rva < 0x11db518:
+	case rva >= DATA_INIT_HI && rva < 0x11fdc98:
 		return ".bss"
 	}
 	return "other"

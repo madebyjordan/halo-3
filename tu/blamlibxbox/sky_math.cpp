@@ -1,6 +1,6 @@
 // OBJ: from the records 0x2b8e00
 // @flags /TP /O2 /Oc
-// @address 0x2b8e00 ??0c_spectral_curve@@QAA@PBM0J@Z
+// @address 0x2ce740 ??0c_spectral_curve@@QAA@PBM0J@Z
 
 #include "math/sky_math.h"
 

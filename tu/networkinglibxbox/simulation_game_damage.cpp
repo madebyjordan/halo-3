@@ -21,10 +21,10 @@
 #include "memory/bitstream.h"
 #include "scenario/scenario.h"
 #include "simulation/simulation_entity_types.h"
-// @address 0x4845c ??_7c_simulation_damage_aftermath_event_definition@@6B@
-// @address 0x48494 ??_7c_simulation_damage_section_response_event_definition@@6B@
-// @address 0x484cc ??_7c_simulation_breakable_surface_damage_event_definition@@6B@
-// @address 0x42bf90 ?minimum_required_bits@c_simulation_damage_aftermath_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x48c64 ??_7c_simulation_damage_aftermath_event_definition@@6B@
+// @address 0x48c9c ??_7c_simulation_damage_section_response_event_definition@@6B@
+// @address 0x48cd4 ??_7c_simulation_breakable_surface_damage_event_definition@@6B@
+// @address 0x442cf8 ?minimum_required_bits@c_simulation_damage_aftermath_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 class c_bitstream;
 union real_point3d;
 union real_vector3d;
@@ -68,17 +68,17 @@ union real_rectangle3d;
 #include "simulation/simulation_game_entity_definitions.h"
 #include "simulation/simulation_game_event_definitions.h"
 
-// @address 0x48508 ??_7c_simulation_breakable_surface_group_entity_definition@@6B@
-// @address 0x709f08 ??__Eg_simulation_breakable_surface_group_entity_definition@@YAXXZ
-// @address 0x70c7c0 ??__Fg_simulation_breakable_surface_group_entity_definition@@YAXXZ
-// @address 0x7bb460 g_simulation_breakable_surface_group_entity_definition
+// @address 0x48d10 ??_7c_simulation_breakable_surface_group_entity_definition@@6B@
+// @address 0x720108 ??__Eg_simulation_breakable_surface_group_entity_definition@@YAXXZ
+// @address 0x722a30 ??__Fg_simulation_breakable_surface_group_entity_definition@@YAXXZ
+// @address 0x7dbec4 g_simulation_breakable_surface_group_entity_definition
 c_simulation_breakable_surface_group_entity_definition g_simulation_breakable_surface_group_entity_definition;
 
-// @address 0x7bb454 g_simulation_damage_aftermath_event_definition
+// @address 0x7dbeb8 g_simulation_damage_aftermath_event_definition
 c_simulation_damage_aftermath_event_definition g_simulation_damage_aftermath_event_definition;
-// @address 0x7bb458 g_simulation_damage_section_response_event_definition
+// @address 0x7dbebc g_simulation_damage_section_response_event_definition
 c_simulation_damage_section_response_event_definition g_simulation_damage_section_response_event_definition;
-// @address 0x7bb45c g_simulation_breakable_surface_damage_event_definition
+// @address 0x7dbec0 g_simulation_breakable_surface_damage_event_definition
 c_simulation_breakable_surface_damage_event_definition g_simulation_breakable_surface_damage_event_definition;
 
 static __forceinline void damage_read_raw_data(c_bitstream *packet, const char *name, void *buffer, long size_in_bits)
@@ -123,43 +123,43 @@ static __forceinline void simulation_gamestate_entity_set_object_index(long enti
 }
 }
 
-// @address 0x42d298 ?event_type@c_simulation_damage_aftermath_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x1c3400 ?event_type@c_simulation_damage_aftermath_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_damage_aftermath_event_definition::event_type() { return _simulation_event_type_damage_aftermath; }
-// @address 0x42d380 ?event_type@c_simulation_damage_section_response_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x55a910 ?event_type@c_simulation_damage_section_response_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_damage_section_response_event_definition::event_type() { return _simulation_event_type_damage_section_response; }
-// @address 0x3fc598 ?event_type@c_simulation_breakable_surface_damage_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x415268 ?event_type@c_simulation_breakable_surface_damage_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_breakable_surface_damage_event_definition::event_type() { return _simulation_event_type_breakable_surface_damage; }
-// @address 0x42bf28 ?event_type_name@c_simulation_damage_aftermath_event_definition@@UAAPBDXZ
+// @address 0x442c98 ?event_type_name@c_simulation_damage_aftermath_event_definition@@UAAPBDXZ
 const char *c_simulation_damage_aftermath_event_definition::event_type_name() { return "damage_aftermath"; }
-// @address 0x42bf48 ?event_type_name@c_simulation_damage_section_response_event_definition@@UAAPBDXZ
+// @address 0x442cb8 ?event_type_name@c_simulation_damage_section_response_event_definition@@UAAPBDXZ
 const char *c_simulation_damage_section_response_event_definition::event_type_name() { return "damage_section_response"; }
-// @address 0x42bf68 ?event_type_name@c_simulation_breakable_surface_damage_event_definition@@UAAPBDXZ
+// @address 0x442cd8 ?event_type_name@c_simulation_breakable_surface_damage_event_definition@@UAAPBDXZ
 const char *c_simulation_breakable_surface_damage_event_definition::event_type_name() { return "breakable_surface_damage"; }
-// @address 0x42bf88 ?payload_size@c_simulation_damage_aftermath_event_definition@@UAAJXZ
+// @address 0x44d6a0 ?payload_size@c_simulation_damage_aftermath_event_definition@@UAAJXZ
 long c_simulation_damage_aftermath_event_definition::payload_size() { return 80; }
-// @address 0x42e628 ?payload_size@c_simulation_damage_section_response_event_definition@@UAAJXZ
+// @address 0x414d60 ?payload_size@c_simulation_damage_section_response_event_definition@@UAAJXZ
 long c_simulation_damage_section_response_event_definition::payload_size() { return 12; }
-// @address 0x42e770 ?payload_size@c_simulation_breakable_surface_damage_event_definition@@UAAJXZ
+// @address 0x411e90 ?payload_size@c_simulation_breakable_surface_damage_event_definition@@UAAJXZ
 long c_simulation_breakable_surface_damage_event_definition::payload_size() { return 24; }
-// @address 0x3fc598 ?number_of_entity_references@c_simulation_damage_aftermath_event_definition@@UAAJXZ
+// @address 0x415268 ?number_of_entity_references@c_simulation_damage_aftermath_event_definition@@UAAJXZ
 long c_simulation_damage_aftermath_event_definition::number_of_entity_references() { return 2; }
-// @address 0x42d380 ?number_of_entity_references@c_simulation_damage_section_response_event_definition@@UAAJXZ
+// @address 0x55a910 ?number_of_entity_references@c_simulation_damage_section_response_event_definition@@UAAJXZ
 long c_simulation_damage_section_response_event_definition::number_of_entity_references() { return 1; }
-// @address 0x42d298 ?number_of_entity_references@c_simulation_breakable_surface_damage_event_definition@@UAAJXZ
+// @address 0x1c3400 ?number_of_entity_references@c_simulation_breakable_surface_damage_event_definition@@UAAJXZ
 long c_simulation_breakable_surface_damage_event_definition::number_of_entity_references() { return 0; }
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_damage_aftermath_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_damage_aftermath_event_definition@@UAA_NXZ
 bool c_simulation_damage_aftermath_event_definition::reference_delays_entity_deletion() { return false; }
-// @address 0x42d380 ?reference_delays_entity_deletion@c_simulation_damage_section_response_event_definition@@UAA_NXZ
+// @address 0x55a910 ?reference_delays_entity_deletion@c_simulation_damage_section_response_event_definition@@UAA_NXZ
 bool c_simulation_damage_section_response_event_definition::reference_delays_entity_deletion() { return true; }
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_breakable_surface_damage_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_breakable_surface_damage_event_definition@@UAA_NXZ
 bool c_simulation_breakable_surface_damage_event_definition::reference_delays_entity_deletion() { return false; }
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_damage_aftermath_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_damage_aftermath_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_damage_aftermath_event_definition::event_can_be_transmitted(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return true; }
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_damage_section_response_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_damage_section_response_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_damage_section_response_event_definition::event_can_be_transmitted(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return true; }
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_breakable_surface_damage_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_breakable_surface_damage_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_breakable_surface_damage_event_definition::event_can_be_transmitted(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return true; }
 long c_simulation_damage_aftermath_event_definition::minimum_required_bits(const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) {
@@ -167,42 +167,42 @@ long c_simulation_damage_aftermath_event_definition::minimum_required_bits(const
     minimum_required_bits += simulation_definition_table_index_bits();
     return minimum_required_bits;
 }
-// @address 0x42e810 ?minimum_required_bits@c_simulation_damage_section_response_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x43fd28 ?minimum_required_bits@c_simulation_damage_section_response_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_damage_section_response_event_definition::minimum_required_bits(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return 9; }
-// @address 0x4311b8 ?calculate_relevance@c_simulation_damage_aftermath_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_damage_aftermath_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_damage_aftermath_event_definition::calculate_relevance(
     const c_replication_outgoing_event *event, const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(
         this, event, relevance, telemetry, 0);
 }
-// @address 0x4311b8 ?calculate_relevance@c_simulation_damage_section_response_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x450698 ?calculate_relevance@c_simulation_damage_section_response_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_damage_section_response_event_definition::calculate_relevance(
     const c_replication_outgoing_event *event, const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return simulation_calculate_event_relevance(
         this, event, relevance, telemetry, 0);
 }
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_damage_aftermath_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_damage_aftermath_event_definition@@UAAXJPAX@Z
 void c_simulation_damage_aftermath_event_definition::prepare_event_data_for_gameworld(long, void *) {}
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_damage_section_response_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_damage_section_response_event_definition@@UAAXJPAX@Z
 void c_simulation_damage_section_response_event_definition::prepare_event_data_for_gameworld(long, void *) {}
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_breakable_surface_damage_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_breakable_surface_damage_event_definition@@UAAXJPAX@Z
 void c_simulation_breakable_surface_damage_event_definition::prepare_event_data_for_gameworld(long, void *) {}
-// @address 0x42bf98 ?write_description_to_string@c_simulation_damage_aftermath_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x442d00 ?write_description_to_string@c_simulation_damage_aftermath_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_damage_aftermath_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
     csnzprintf(buffer, buffer_size, "damage aftermath: relevance=%5.3f", calculate_relevance(event, telemetry, relevance));
 }
-// @address 0x42c908 ?write_description_to_string@c_simulation_damage_section_response_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x443670 ?write_description_to_string@c_simulation_damage_section_response_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_damage_section_response_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
     csnzprintf(buffer, buffer_size, "damage section response: relevance=%5.3f", calculate_relevance(event, telemetry, relevance));
 }
-// @address 0x42c968 ?event_payload_encode@c_simulation_damage_section_response_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x4436d0 ?event_payload_encode@c_simulation_damage_section_response_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_damage_section_response_event_definition::event_payload_encode(
     long payload_size, const void *payload, c_bitstream *packet, bool use_encoding)
 {
@@ -211,7 +211,7 @@ void c_simulation_damage_section_response_event_definition::event_payload_encode
     packet->write_integer("response-index", event_data->response_index, 4);
     packet->write_integer("damage-section-response-type", event_data->response_type, 1);
 }
-// @address 0x42c9b8 ?event_payload_decode@c_simulation_damage_section_response_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x443720 ?event_payload_decode@c_simulation_damage_section_response_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_damage_section_response_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool use_encoding) {
     s_simulation_damage_section_response_event_data *event_data = (s_simulation_damage_section_response_event_data *)payload;
     event_data->damage_section_index = packet->read_integer("damage-section-index", 4);
@@ -219,13 +219,13 @@ bool c_simulation_damage_section_response_event_definition::event_payload_decode
     event_data->response_type = packet->read_integer("damage-section-response-type", 1);
     return true;
 }
-// @address 0x42cc40 ?write_description_to_string@c_simulation_breakable_surface_damage_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x443998 ?write_description_to_string@c_simulation_breakable_surface_damage_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_breakable_surface_damage_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
     csnzprintf(buffer, buffer_size, "damage section response");
 }
-// @address 0x42cce0 ?event_payload_decode@c_simulation_breakable_surface_damage_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x443a38 ?event_payload_decode@c_simulation_breakable_surface_damage_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_breakable_surface_damage_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool use_encoding)
 {
     s_simulation_breakable_surface_damage_event_data *event_data = (s_simulation_breakable_surface_damage_event_data *)payload;
@@ -237,9 +237,9 @@ bool c_simulation_breakable_surface_damage_event_definition::event_payload_decod
 }
 
 
-// @address 0x42cdc0 ?entity_type_name@c_simulation_breakable_surface_group_entity_definition@@UAAPBDXZ
+// @address 0x443b18 ?entity_type_name@c_simulation_breakable_surface_group_entity_definition@@UAAPBDXZ
 const char *c_simulation_breakable_surface_group_entity_definition::entity_type_name() { return "breakable-surface-group"; }
-// @address 0x42cdd0 ?gameworld_attachment_valid@c_simulation_breakable_surface_group_entity_definition@@UAA_NJ@Z
+// @address 0x443b28 ?gameworld_attachment_valid@c_simulation_breakable_surface_group_entity_definition@@UAA_NJ@Z
 bool c_simulation_breakable_surface_group_entity_definition::gameworld_attachment_valid(long gamestate_index) {
     bool valid = false;
     if (simulation_gamestate_entity_get_object_index(gamestate_index) != -1) {
@@ -247,7 +247,7 @@ bool c_simulation_breakable_surface_group_entity_definition::gameworld_attachmen
     }
     return valid;
 }
-// @address 0x42cef8 ?entity_creation_encode@c_simulation_breakable_surface_group_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
+// @address 0x443c50 ?entity_creation_encode@c_simulation_breakable_surface_group_entity_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
 void c_simulation_breakable_surface_group_entity_definition::entity_creation_encode(long creation_data_size, const void *creation_data,
     const s_simulation_view_telemetry_data *telemetry, c_bitstream *bitstream, bool use_encoding)
 {
@@ -255,7 +255,7 @@ void c_simulation_breakable_surface_group_entity_definition::entity_creation_enc
     bitstream->write_raw_data("group_index", &group_creation->group_index, 16);
 }
 
-// @address 0x42cf08 ?entity_creation_decode@c_simulation_breakable_surface_group_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x443c60 ?entity_creation_decode@c_simulation_breakable_surface_group_entity_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_breakable_surface_group_entity_definition::entity_creation_decode(
     long creation_data_size, void *creation_data, c_bitstream *packet, bool use_encoding)
 {
@@ -267,7 +267,7 @@ bool c_simulation_breakable_surface_group_entity_definition::entity_creation_dec
     return result;
 }
 
-// @address 0x42cf98 ?entity_update_encode@c_simulation_breakable_surface_group_entity_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x443cf0 ?entity_update_encode@c_simulation_breakable_surface_group_entity_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_breakable_surface_group_entity_definition::entity_update_encode(bool initial_update, unsigned long update_mask,
     unsigned long *update_mask_out, long state_data_size, const void *state_data, const s_simulation_view_telemetry_data *telemetry,
     c_bitstream *bitstream, long required_leave_space_bits, bool use_encoding)
@@ -288,7 +288,7 @@ bool c_simulation_breakable_surface_group_entity_definition::entity_update_encod
     return result;
 }
 
-// @address 0x42d040 ?entity_update_decode@c_simulation_breakable_surface_group_entity_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x443d98 ?entity_update_decode@c_simulation_breakable_surface_group_entity_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_breakable_surface_group_entity_definition::entity_update_decode(
     bool initial_update, unsigned long *update_mask, long state_data_size, void *state_data, c_bitstream *packet, bool use_encoding)
 {
@@ -302,19 +302,19 @@ bool c_simulation_breakable_surface_group_entity_definition::entity_update_decod
 }
 
 
-// @address 0x42d0b8 ?build_creation_data@c_simulation_breakable_surface_group_entity_definition@@UAAXJJPAX@Z
+// @address 0x443e10 ?build_creation_data@c_simulation_breakable_surface_group_entity_definition@@UAAXJJPAX@Z
 void c_simulation_breakable_surface_group_entity_definition::build_creation_data(long gamestate_index, long creation_data_size, void *creation_data) {
     s_simulation_breakable_surface_group_creation_data *group_creation = (s_simulation_breakable_surface_group_creation_data *)creation_data;
     group_creation->group_index = (short)simulation_gamestate_entity_get_object_index(gamestate_index);
 }
-// @address 0x42d0e0 ?build_baseline_state_data@c_simulation_breakable_surface_group_entity_definition@@UAA_NJPBXJPAX@Z
+// @address 0x443e38 ?build_baseline_state_data@c_simulation_breakable_surface_group_entity_definition@@UAA_NJPBXJPAX@Z
 bool c_simulation_breakable_surface_group_entity_definition::build_baseline_state_data(
     long creation_data_size, const void *creation_data, long baseline_state_data_size, void *baseline_state_data)
 {
     memset(baseline_state_data, 0, sizeof(s_simulation_breakable_surface_group_state_data));
     return true;
 }
-// @address 0x42d170 ?create_game_entity@c_simulation_breakable_surface_group_entity_definition@@UAA_NJJPBXKJ0@Z
+// @address 0x443ec8 ?create_game_entity@c_simulation_breakable_surface_group_entity_definition@@UAA_NJJPBXKJ0@Z
 bool c_simulation_breakable_surface_group_entity_definition::create_game_entity(long gamestate_index, long creation_data_size,
     const void *creation_data, unsigned long initial_update_mask, long state_data_size, const void *state_data)
 {
@@ -328,7 +328,7 @@ bool c_simulation_breakable_surface_group_entity_definition::create_game_entity(
 
 // 0x42ce08: the "breakable surface group creation" debug line with the object's relevance
 
-// @address 0x42ce08 ?write_creation_description_to_string@c_simulation_breakable_surface_group_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
+// @address 0x443b60 ?write_creation_description_to_string@c_simulation_breakable_surface_group_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
 void c_simulation_breakable_surface_group_entity_definition::write_creation_description_to_string(
     const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry, long size, char *buffer)
 {
@@ -337,7 +337,7 @@ void c_simulation_breakable_surface_group_entity_definition::write_creation_desc
     csnzprintf(buffer, size, "breakable surface group creation: relevance=%5.3f", relevance);
 }
 
-// @address 0x42ce78 ?write_update_description_to_string@c_simulation_breakable_surface_group_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x443bd0 ?write_update_description_to_string@c_simulation_breakable_surface_group_entity_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_breakable_surface_group_entity_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -347,7 +347,7 @@ void c_simulation_breakable_surface_group_entity_definition::write_update_descri
     csnzprintf(buffer, buffer_size, "breakable surface group update:relevance=%5.3f: period=%d", relevance, period);
 }
 
-// @address 0x42d210 ?promote_game_entity_to_authority@c_simulation_game_statborg_entity_definition@@UAA_NJ@Z
+// @address 0x443f68 ?promote_game_entity_to_authority@c_simulation_game_statborg_entity_definition@@UAA_NJ@Z
 bool c_simulation_game_statborg_entity_definition::promote_game_entity_to_authority(long gamestate_index)
 {
     bool result = false;
@@ -356,7 +356,7 @@ bool c_simulation_game_statborg_entity_definition::promote_game_entity_to_author
     return result;
 }
 
-// @address 0x42d2a0 ?promote_game_entity_to_authority@c_simulation_map_variant_group_entity_definition@@UAA_NJ@Z
+// @address 0x443fe0 ?promote_game_entity_to_authority@c_simulation_map_variant_group_entity_definition@@UAA_NJ@Z
 bool c_simulation_map_variant_group_entity_definition::promote_game_entity_to_authority(long gamestate_index)
 {
     bool success = false;
@@ -370,7 +370,7 @@ bool c_simulation_map_variant_group_entity_definition::promote_game_entity_to_au
     return success;
 }
 
-// @address 0x42bf38 ?event_requirements@c_simulation_damage_aftermath_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x442ca8 ?event_requirements@c_simulation_damage_aftermath_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_damage_aftermath_event_definition::event_requirements(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *)
 {
@@ -382,7 +382,7 @@ s_simulation_event_requirements c_simulation_damage_aftermath_event_definition::
     return requirements;
 }
 
-// @address 0x42bf58 ?event_requirements@c_simulation_damage_section_response_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x442cc8 ?event_requirements@c_simulation_damage_section_response_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_damage_section_response_event_definition::event_requirements(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *)
 {
@@ -394,7 +394,7 @@ s_simulation_event_requirements c_simulation_damage_section_response_event_defin
     return requirements;
 }
 
-// @address 0x42bf78 ?event_requirements@c_simulation_breakable_surface_damage_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x442ce8 ?event_requirements@c_simulation_breakable_surface_damage_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 s_simulation_event_requirements c_simulation_breakable_surface_damage_event_definition::event_requirements(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *)
 {
@@ -406,15 +406,15 @@ s_simulation_event_requirements c_simulation_breakable_surface_damage_event_defi
     return requirements;
 }
 
-// @address 0x42cc28 ?minimum_required_bits@c_simulation_breakable_surface_damage_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x443990 ?minimum_required_bits@c_simulation_breakable_surface_damage_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_breakable_surface_damage_event_definition::minimum_required_bits(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return 142; }
 
-// @address 0x42cc30 ?calculate_relevance@c_simulation_breakable_surface_damage_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x2f7510 ?calculate_relevance@c_simulation_breakable_surface_damage_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_breakable_surface_damage_event_definition::calculate_relevance(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *, float) { return 0.0f; }
 
-// @address 0x42cc70 ?event_payload_encode@c_simulation_breakable_surface_damage_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x4439c8 ?event_payload_encode@c_simulation_breakable_surface_damage_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_breakable_surface_damage_event_definition::event_payload_encode(
     long payload_size, const void *payload, c_bitstream *packet, bool use_encoding)
 {
@@ -425,7 +425,7 @@ void c_simulation_breakable_surface_damage_event_definition::event_payload_encod
     simulation_write_quantized_position(packet, &event_data->position, 13, false, 0);
 }
 
-// @address 0x42cd70 ?apply_game_event@c_simulation_breakable_surface_damage_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x443ac8 ?apply_game_event@c_simulation_breakable_surface_damage_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_breakable_surface_damage_event_definition::apply_game_event(long, const long *, long, const void *payload)
 {
     const s_simulation_breakable_surface_damage_event_data *event_data = (const s_simulation_breakable_surface_damage_event_data *)payload;
@@ -435,7 +435,7 @@ bool c_simulation_breakable_surface_damage_event_definition::apply_game_event(lo
     return false;
 }
 
-// @address 0x42d100 ?build_updated_state_data@c_simulation_breakable_surface_group_entity_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
+// @address 0x443e58 ?build_updated_state_data@c_simulation_breakable_surface_group_entity_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
 bool c_simulation_breakable_surface_group_entity_definition::build_updated_state_data(const s_simulation_entity *entity,
     unsigned long *update_flags, long size, void *state)
 {
@@ -462,35 +462,35 @@ bool c_simulation_breakable_surface_group_entity_definition::build_updated_state
     return success;
 }
 
-// @address 0x42d1e0 ?update_game_entity@c_simulation_breakable_surface_group_entity_definition@@UAA_NJKJPBX@Z
+// @address 0x443f38 ?update_game_entity@c_simulation_breakable_surface_group_entity_definition@@UAA_NJKJPBX@Z
 bool c_simulation_breakable_surface_group_entity_definition::update_game_entity(long gamestate_index, unsigned long, long, const void *)
 {
     gameworld_attachment_valid(gamestate_index);
     return true;
 }
 
-// @address 0x42d288 ?initial_update_mask@c_simulation_map_variant_group_entity_definition@@UAAKXZ
+// @address 0x443fd0 ?initial_update_mask@c_simulation_map_variant_group_entity_definition@@UAAKXZ
 unsigned long c_simulation_map_variant_group_entity_definition::initial_update_mask()
 {
     return 0xCCCCCCCC;
 }
 
-// @address 0x42d528 ?build_creation_data@c_simulation_map_variant_group_entity_definition@@UAAXJJPAX@Z
+// @address 0x444260 ?build_creation_data@c_simulation_map_variant_group_entity_definition@@UAAXJJPAX@Z
 void c_simulation_map_variant_group_entity_definition::build_creation_data(long gamestate_index, long size, void *creation_data)
 {
     *static_cast<long *>(creation_data) = simulation_gamestate_entity_get_object_index(gamestate_index);
 }
 
 
-// @rdata 0x8202251c 4
+// @tu0-rdata 0x8202251c 4
 static const float k_dmg_zero = 0.0f;
-// @rdata 0x82024448 4
+// @rdata 0x820244a4 4
 static const float k_dmg_25 = 25.0f;
-// @rdata 0x820242d8 4
+// @rdata 0x82024334 4
 static const float k_dmg_2 = 2.0f;
-// @rdata 0x82022ba0 4
+// @rdata 0x82022bfc 4
 static const float k_dmg_16 = 16.0f;
-// @rdata 0x820242d4 4
+// @rdata 0x82024330 4
 static const float k_dmg_3 = 3.0f;
 
 static __forceinline void simulation_game_damage_copy_vector(real_vector3d *out, const real_vector3d *in)
@@ -508,7 +508,7 @@ static __forceinline float simulation_game_damage_read_quantized_real(
     long quantized = packet->read_integer(name, bits);
     return dequantize_real(quantized, minimum, maximum, bits, midpoint);
 }
-// @address 0x42c268 ?event_payload_decode@c_simulation_damage_aftermath_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x442fd0 ?event_payload_decode@c_simulation_damage_aftermath_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_damage_aftermath_event_definition::event_payload_decode(long payload_size, void *payload, c_bitstream *packet, bool use_encoding)
 {
     s_simulation_damage_aftermath_event_data *event_data = (s_simulation_damage_aftermath_event_data *)payload;
@@ -525,7 +525,7 @@ bool c_simulation_damage_aftermath_event_definition::event_payload_decode(long p
     float minimum;
     if (event_data->epicenter_valid) {
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x42c268: 0.0f (-0x1db8), 25.0f (+0x174), 2.0f, 16.0f and 3.0f load off one 0x820242d4 base
+        // match: 0x442fd0: 0.0f (-0x1db8), 25.0f (+0x174), 2.0f, 16.0f and 3.0f load off one 0x820242d4 base
         // held in r29; spelled literals take a lis each and shift the saved gprs from r28 to r29
         minimum = k_real_constant_pool_three[-1902];
 #else
@@ -587,7 +587,7 @@ bool c_simulation_damage_aftermath_event_definition::event_payload_decode(long p
     event_data->damage_reporting_info = (unsigned char)packet->read_integer("damage-reporting-info", 8);
     return true;
 }
-// @address 0x42bff8 ?event_payload_encode@c_simulation_damage_aftermath_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x442d60 ?event_payload_encode@c_simulation_damage_aftermath_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
 void c_simulation_damage_aftermath_event_definition::event_payload_encode(long payload_size, const void *payload, c_bitstream *packet, bool use_encoding)
 {
     const s_simulation_damage_aftermath_event_data *event_data = (const s_simulation_damage_aftermath_event_data *)payload;
@@ -631,20 +631,20 @@ void c_simulation_damage_aftermath_event_definition::event_payload_encode(long p
     packet->write_integer("ping-type", event_data->ping_type, 3);
     packet->write_integer("damage-reporting-info", event_data->damage_reporting_info, 8);
 }
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0xa31c8 ?dequantize_real@@YAMJMMJ_N@Z
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x446e88 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
-// @address 0x446800 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
-// @address 0x3af138 ?simulation_gamestate_entity_get_object_index@@YAJJ@Z
-// @address 0x40ebd8 ?simulation_read_definition_index@@YAJPBDPAVc_bitstream@@@Z
-// @address 0x3adbd8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
-// @address 0x446ef8 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x446f80 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0xb2fa8 ?dequantize_real@@YAMJMMJ_N@Z
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0x45da60 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
+// @address 0x45d3d8 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
+// @address 0x3c5548 ?simulation_gamestate_entity_get_object_index@@YAJJ@Z
+// @address 0x4256e0 ?simulation_read_definition_index@@YAJPBDPAVc_bitstream@@@Z
+// @address 0x3c3fe8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x45dad0 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x45db58 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
 
 static __forceinline void *simulation_game_damage_object_header_block_get_with_count(
     long object_index, const object_datum *object, unsigned int element_size, long *count)
@@ -675,7 +675,7 @@ static __forceinline void simulation_game_damage_section_response_fire_from_simu
         }
     }
 }
-// @address 0x42ca28 ?apply_game_event@c_simulation_damage_section_response_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x443790 ?apply_game_event@c_simulation_damage_section_response_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_damage_section_response_event_definition::apply_game_event(
     long reference_gamestate_count, long const *gamestate_indices, long payload_size, void const *payload)
 {
@@ -739,7 +739,7 @@ static __forceinline player_datum *simulation_game_damage_try_player(s_data_arra
     return result;
 }
 
-// @address 0x42c5f8 ?apply_game_event@c_simulation_damage_aftermath_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x443360 ?apply_game_event@c_simulation_damage_aftermath_event_definition@@UAA_NJPBJJPBX@Z
 bool c_simulation_damage_aftermath_event_definition::apply_game_event(long reference_gamestate_count,
     const long *gamestate_indices, long payload_size, const void *payload)
 {
@@ -820,97 +820,97 @@ bool c_simulation_damage_aftermath_event_definition::apply_game_event(long refer
 typedef char simulation_breakable_surface_group_data_size[(sizeof(s_simulation_breakable_surface_group_state_data) == 4 &&
     sizeof(s_simulation_breakable_surface_group_creation_data) == 2) ? 1 : -1];
 
-// @address 0x42e628 ?entity_type@c_simulation_breakable_surface_group_entity_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x414d60 ?entity_type@c_simulation_breakable_surface_group_entity_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_breakable_surface_group_entity_definition::entity_type()
 {
     return _simulation_entity_type_breakable_surface_group;
 }
 
-// @address 0x3fc550 ?state_data_size@c_simulation_breakable_surface_group_entity_definition@@UAAJXZ
+// @address 0x415240 ?state_data_size@c_simulation_breakable_surface_group_entity_definition@@UAAJXZ
 long c_simulation_breakable_surface_group_entity_definition::state_data_size()
 {
     return 4;
 }
 
-// @address 0x3fc598 ?creation_data_size@c_simulation_breakable_surface_group_entity_definition@@UAAJXZ
+// @address 0x415268 ?creation_data_size@c_simulation_breakable_surface_group_entity_definition@@UAAJXZ
 long c_simulation_breakable_surface_group_entity_definition::creation_data_size()
 {
     return 2;
 }
 
-// @address 0x42d380 ?update_flag_count@c_simulation_breakable_surface_group_entity_definition@@UAAJXZ
+// @address 0x55a910 ?update_flag_count@c_simulation_breakable_surface_group_entity_definition@@UAAJXZ
 long c_simulation_breakable_surface_group_entity_definition::update_flag_count()
 {
     return 1;
 }
 
-// @address 0x42d380 ?initial_update_mask@c_simulation_breakable_surface_group_entity_definition@@UAAKXZ
+// @address 0x55a910 ?initial_update_mask@c_simulation_breakable_surface_group_entity_definition@@UAAKXZ
 unsigned long c_simulation_breakable_surface_group_entity_definition::initial_update_mask()
 {
     return 1;
 }
 
-// @address 0x42d380 ?entity_replication_required_for_view_activation@c_simulation_breakable_surface_group_entity_definition@@UAA_NPBUs_simulation_entity@@@Z
+// @address 0x55a910 ?entity_replication_required_for_view_activation@c_simulation_breakable_surface_group_entity_definition@@UAA_NPBUs_simulation_entity@@@Z
 bool c_simulation_breakable_surface_group_entity_definition::entity_replication_required_for_view_activation(const s_simulation_entity *entity)
 {
     return true;
 }
 
-// @address 0x42d298 ?entity_type_is_gameworld_object@c_simulation_breakable_surface_group_entity_definition@@UAA_NXZ
+// @address 0x1c3400 ?entity_type_is_gameworld_object@c_simulation_breakable_surface_group_entity_definition@@UAA_NXZ
 bool c_simulation_breakable_surface_group_entity_definition::entity_type_is_gameworld_object()
 {
     return false;
 }
 
-// @address 0x42d380 ?entity_can_be_created@c_simulation_breakable_surface_group_entity_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?entity_can_be_created@c_simulation_breakable_surface_group_entity_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_breakable_surface_group_entity_definition::entity_can_be_created(const s_simulation_entity *entity,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return true;
 }
 
-// @address 0x42e748 ?creation_minimum_required_bits@c_simulation_breakable_surface_group_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x414ef8 ?creation_minimum_required_bits@c_simulation_breakable_surface_group_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_breakable_surface_group_entity_definition::creation_minimum_required_bits(const s_simulation_entity *entity,
     const s_simulation_view_telemetry_data *telemetry)
 {
     return 16;
 }
 
-// @address 0x429c40 ?update_minimum_required_bits@c_simulation_breakable_surface_group_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x4409b0 ?update_minimum_required_bits@c_simulation_breakable_surface_group_entity_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
 long c_simulation_breakable_surface_group_entity_definition::update_minimum_required_bits(const s_simulation_entity *entity, const s_entity_update_data *update)
 {
     return 33;
 }
 
-// @address 0x42d380 ?entity_state_lossy_compare@c_simulation_breakable_surface_group_entity_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_state_lossy_compare@c_simulation_breakable_surface_group_entity_definition@@UAA_NPAX0J@Z
 bool c_simulation_breakable_surface_group_entity_definition::entity_state_lossy_compare(void *first, void *second, long size)
 {
     return true;
 }
 
-// @address 0x42d380 ?entity_creation_lossy_compare@c_simulation_breakable_surface_group_entity_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_creation_lossy_compare@c_simulation_breakable_surface_group_entity_definition@@UAA_NPAX0J@Z
 bool c_simulation_breakable_surface_group_entity_definition::entity_creation_lossy_compare(void *first, void *second, long size)
 {
     return true;
 }
 
-// @address 0x5bec98 ?rotate_entity_indices@c_simulation_breakable_surface_group_entity_definition@@UAAXPBUs_simulation_entity@@@Z
+// @address 0x233de8 ?rotate_entity_indices@c_simulation_breakable_surface_group_entity_definition@@UAAXPBUs_simulation_entity@@@Z
 void c_simulation_breakable_surface_group_entity_definition::rotate_entity_indices(const s_simulation_entity *entity)
 {
 }
 
-// @address 0x5bec98 ?prepare_creation_data_for_gameworld@c_simulation_breakable_surface_group_entity_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_creation_data_for_gameworld@c_simulation_breakable_surface_group_entity_definition@@UAAXJPAX@Z
 void c_simulation_breakable_surface_group_entity_definition::prepare_creation_data_for_gameworld(long size, void *creation_data)
 {
 }
 
-// @address 0x5bec98 ?prepare_state_data_for_gameworld@c_simulation_breakable_surface_group_entity_definition@@UAAXKJPAX@Z
+// @address 0x233de8 ?prepare_state_data_for_gameworld@c_simulation_breakable_surface_group_entity_definition@@UAAXKJPAX@Z
 void c_simulation_breakable_surface_group_entity_definition::prepare_state_data_for_gameworld(unsigned long update_mask, long size, void *state)
 {
 }
 
 
-// @address 0x42d210 ?delete_game_entity@c_simulation_breakable_surface_group_entity_definition@@UAA_NJ@Z
+// @address 0x443f68 ?delete_game_entity@c_simulation_breakable_surface_group_entity_definition@@UAA_NJ@Z
 bool c_simulation_breakable_surface_group_entity_definition::delete_game_entity(long gamestate_index)
 {
     bool result = false;
@@ -919,7 +919,7 @@ bool c_simulation_breakable_surface_group_entity_definition::delete_game_entity(
     return result;
 }
 
-// @address 0x42d210 ?promote_game_entity_to_authority@c_simulation_breakable_surface_group_entity_definition@@UAA_NJ@Z
+// @address 0x443f68 ?promote_game_entity_to_authority@c_simulation_breakable_surface_group_entity_definition@@UAA_NJ@Z
 bool c_simulation_breakable_surface_group_entity_definition::promote_game_entity_to_authority(long gamestate_index)
 {
     bool result = false;

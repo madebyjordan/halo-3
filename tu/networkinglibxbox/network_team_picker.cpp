@@ -1,19 +1,19 @@
 // networkinglibxbox/network_team_picker.obj: from the records 0x440990 0x4409a0 0x440a48 0x440af0 0x440b68 0x440cb0 0x440d50 0x440dd8 0x440e60 0x4416a0 0x4417a8 0x441930 0x441a88 0x441c00
 // @flags /TP /O2 /Oc
-// @address 0x440990 ??0c_network_team_picker_player@@QAA@XZ
-// @address 0x4409a0 ?add_player@c_network_team_picker_squad@@QAAXABVc_network_team_picker_player@@@Z
-// @address 0x440af0 ?add_squad@c_network_team_picker_group@@QAAXABVc_network_team_picker_squad@@@Z
-// @address 0x440b68 ?remove_squad@c_network_team_picker_group@@QAAXABVc_network_team_picker_squad@@@Z
-// @address 0x440cb0 ?remove_biggest_and_most_skillfull@c_network_team_picker_group@@QAAXAAVc_network_team_picker_squad@@@Z
-// @address 0x440d50 ?get_max_total_skill_level_imbalance@c_game_teams@@QBAJXZ
-// @address 0x440dd8 ?get_maximum_team_imbalance@c_game_teams@@QBAJXZ
-// @address 0x440e60 ?pick_teams@c_round_team_picker@@QAA_NABVc_network_team_picker_group@@JJJJ_N111@Z
-// @address 0x4416a0 ?teams_valid@c_round_team_picker@@CA_NAAVc_game_teams@@JJJ_N@Z
-// @address 0x4417a8 ?distribute_group_to_teams@c_round_team_picker@@AAAXJAAVc_network_team_picker_group@@@Z
-// @address 0x441930 ?get_squad_to_break_up@c_round_team_picker@@AAA_NW4e_squad_break_up_type@1@PAJ1@Z
-// @address 0x441a88 ?network_team_picker_can_add_whole_squad@@YA_NJJJJJPBUs_network_team_picker_player@@@Z
-// @address 0x440a48 ??0c_network_team_picker_group@@QAA@XZ
-// @address 0x441c00 ?network_team_picker_pick_teams@@YA_NJJJJ_N000JPBUs_network_team_picker_player@@PAJ2@Z
+// @address 0x457770 ??0c_network_team_picker_player@@QAA@XZ
+// @address 0x457780 ?add_player@c_network_team_picker_squad@@QAAXABVc_network_team_picker_player@@@Z
+// @address 0x4578d0 ?add_squad@c_network_team_picker_group@@QAAXABVc_network_team_picker_squad@@@Z
+// @address 0x457948 ?remove_squad@c_network_team_picker_group@@QAAXABVc_network_team_picker_squad@@@Z
+// @address 0x457a90 ?remove_biggest_and_most_skillfull@c_network_team_picker_group@@QAAXAAVc_network_team_picker_squad@@@Z
+// @address 0x457b30 ?get_max_total_skill_level_imbalance@c_game_teams@@QBAJXZ
+// @address 0x457bb8 ?get_maximum_team_imbalance@c_game_teams@@QBAJXZ
+// @address 0x457c40 ?pick_teams@c_round_team_picker@@QAA_NABVc_network_team_picker_group@@JJJJ_N111@Z
+// @address 0x458480 ?teams_valid@c_round_team_picker@@CA_NAAVc_game_teams@@JJJ_N@Z
+// @address 0x458588 ?distribute_group_to_teams@c_round_team_picker@@AAAXJAAVc_network_team_picker_group@@@Z
+// @address 0x458710 ?get_squad_to_break_up@c_round_team_picker@@AAA_NW4e_squad_break_up_type@1@PAJ1@Z
+// @address 0x458868 ?network_team_picker_can_add_whole_squad@@YA_NJJJJJPBUs_network_team_picker_player@@@Z
+// @address 0x457828 ??0c_network_team_picker_group@@QAA@XZ
+// @address 0x4589e0 ?network_team_picker_pick_teams@@YA_NJJJJ_N000JPBUs_network_team_picker_player@@PAJ2@Z
 #include "cseries/cseries_types.h"
 #include "math/random_math.h"
 #include "math/random_math_range.h"
@@ -435,7 +435,7 @@ void c_round_team_picker::distribute_group_to_teams(long round, c_network_team_p
 }
 
 // 0x441930
-// match: 0x441930: __restrict on team_index_out keeps the result=true immediate ahead of both out-pointer stores
+// match: 0x458710: __restrict on team_index_out keeps the result=true immediate ahead of both out-pointer stores
 bool c_round_team_picker::get_squad_to_break_up(e_squad_break_up_type type, long *__restrict team_index_out, long *squad_index_out)
 {
     bool result = false;
@@ -469,7 +469,7 @@ bool c_round_team_picker::get_squad_to_break_up(e_squad_break_up_type type, long
                     break_up = true;
                     break;
                 default:
-                    // match: 0x441930: __assume keeps the type-dispatch branch polarity and the peer-scan loop laid out in line
+                    // match: 0x458710: __assume keeps the type-dispatch branch polarity and the peer-scan loop laid out in line
                     __assume(0);
                 }
             }
@@ -529,7 +529,7 @@ bool network_team_picker_can_add_whole_squad(long player_count, long team_count,
 
 // 0x441c00
 bool network_team_picker_pick_teams(long a, long b, long c, long d, bool e, bool f, bool g, bool h,
-                    // match: 0x441c00: __restrict on assignments avoids a team-count reload in the assignment loop and keeps loop register colors
+                    // match: 0x4589e0: __restrict on assignments avoids a team-count reload in the assignment loop and keeps loop register colors
                     long player_count, const s_network_team_picker_player *players, long *imbalance, long *__restrict assignments)
 {
     c_network_team_picker_squad squads[16];

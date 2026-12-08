@@ -1,11 +1,11 @@
 // hkdynamics/hkPositionConstraintMotor.obj: from the records 0x64c690 0x64c6a8 0x64c6c8 0x64c6d8 0x64c740
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x64c690 ?destroy_loaded_position_motor@@YAXPAX@Z
-// @address 0x64c6a8 ?fixup_loaded_position_motor@@YAXPAX@Z
-// @address 0x64c6c8 ?get_position_motor_vtable@@YAPBXXZ
-// @address 0x64c6d8 ??0phys_position_motor@@QAA@M@Z
-// @address 0x64c740 ?clone@phys_position_motor@@UBAPAVphys_motor@@XZ
+// @address 0x662890 ?destroy_loaded_position_motor@@YAXPAX@Z
+// @address 0x662ea8 ?fixup_loaded_position_motor@@YAXPAX@Z
+// @address 0x662ec8 ?get_position_motor_vtable@@YAPBXXZ
+// @address 0x6628d8 ??0phys_position_motor@@QAA@M@Z
+// @address 0x662940 ?clone@phys_position_motor@@UBAPAVphys_motor@@XZ
 #include "phys/phys_dynamics.h"
 
 phys_position_motor::phys_position_motor(float current_position)

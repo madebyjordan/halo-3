@@ -1,8 +1,8 @@
 // networkinglibxbox/life_cycle_handler_matchmaking_find_match.obj: from the records 0x3e4a78 0x3e4b28 0x3e4bd8 0x3e4d50 0x3e4dc8 0x3e4ea0 0x3e52a8
 // @flags /TP /O2 /Oc
-// @address 0x3e4b28 ?update@c_life_cycle_state_handler_matchmaking_find_match@@UAAXXZ
-// @address 0x3e4bd8 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_find_match@@UAA?AW4e_life_cycle_state_transition_type@@XZ
-// @address 0x3e4dc8 ?exit@c_life_cycle_state_handler_matchmaking_find_match@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x3fd880 ?update@c_life_cycle_state_handler_matchmaking_find_match@@UAAXXZ
+// @address 0x3fd930 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_find_match@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3fdb20 ?exit@c_life_cycle_state_handler_matchmaking_find_match@@UAAXPAVc_life_cycle_state_handler@@@Z
 #include "cseries/crt_xdk.h"
 #include "networking/logic/session_tracker_class.h"
 #include "networking/session_tracker_globals_types.h"
@@ -47,7 +47,7 @@ class c_matchmaking_quality;
 
 #include "networking/logic/life_cycle/life_cycle_handler_matchmaking_find_match.h"
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 
 
 
@@ -153,7 +153,7 @@ void c_life_cycle_state_handler_matchmaking_find_match::update_leaving()
     }
 }
 
-// @address 0x3e4d50 ?enter@c_life_cycle_state_handler_matchmaking_find_match@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3fdaa8 ?enter@c_life_cycle_state_handler_matchmaking_find_match@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_matchmaking_find_match::enter(c_life_cycle_state_handler *from_handler, long entry_data_size, void *entry_data)
 {
     c_life_cycle_state_handler::enter(from_handler, 0, 0);
@@ -193,7 +193,7 @@ void c_life_cycle_state_handler_matchmaking_find_match::exit(c_life_cycle_state_
 }
 
 
-// @address 0x3e4a78 ?get_search_party_properties@c_life_cycle_state_handler_matchmaking_find_match@@QAA_NPAUs_matchmaking_search_party_properties@@@Z
+// @address 0x3fd7d0 ?get_search_party_properties@c_life_cycle_state_handler_matchmaking_find_match@@QAA_NPAUs_matchmaking_search_party_properties@@@Z
 bool c_life_cycle_state_handler_matchmaking_find_match::get_search_party_properties(s_matchmaking_search_party_properties *properties)
 {
     bool result = false;
@@ -259,7 +259,7 @@ static __forceinline void life_cycle_handler_matchmaking_find_match_begin_join(c
     join->request_join_group_to_group = false;
 }
 
-// @address 0x3e4ea0 ?update_joining@c_life_cycle_state_handler_matchmaking_find_match@@AAAXXZ
+// @address 0x3fdbf8 ?update_joining@c_life_cycle_state_handler_matchmaking_find_match@@AAAXXZ
 void c_life_cycle_state_handler_matchmaking_find_match::update_joining()
 {
     c_life_cycle_state_manager *manager = m_manager;

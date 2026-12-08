@@ -5,9 +5,9 @@
 #include "game/game_globals.h"
 #include "game/materials.h"
 #include "cseries/cseries.h"
-// @address 0x25e2d8 ?material_effect_find_material_internal@@YAPAUs_material_effect_material@@PBUs_material_effect@@W4e_material_effect_search@@Vc_global_material_type@@@Z
-// @address 0x25e3b0 material_effect_resolve_effect_type
-// @address 0xf6900 ?material_effect_find_material@@YAPAUs_material_effect_material@@JW4e_effect_type@@W4e_material_effect_search@@Vc_global_material_type@@@Z
+// @address 0x26f790 ?material_effect_find_material_internal@@YAPAUs_material_effect_material@@PBUs_material_effect@@W4e_material_effect_search@@Vc_global_material_type@@@Z
+// @address 0x26f868 material_effect_resolve_effect_type
+// @address 0x1067c8 ?material_effect_find_material@@YAPAUs_material_effect_material@@JW4e_effect_type@@W4e_material_effect_search@@Vc_global_material_type@@@Z
 
 #include "effects/material_effects_definition_types.h"
 #include "effects/material_effect_search_types.h"
@@ -122,7 +122,7 @@ s_material_effect_material *material_effect_find_material(
  return result;
 }
 
-// @address 0x25e4c0 ?global_material_material_effect_find_material_recursive@@YAPAUs_material_effect_material@@Vc_global_material_type@@W4e_effect_type@@W4e_material_effect_search@@0@Z
+// @address 0x26f978 ?global_material_material_effect_find_material_recursive@@YAPAUs_material_effect_material@@Vc_global_material_type@@W4e_effect_type@@W4e_material_effect_search@@0@Z
 s_material_effect_material *global_material_material_effect_find_material_recursive(c_global_material_type material_type,
     e_effect_type effect_type, e_material_effect_search search, c_global_material_type target_material_type)
 {
@@ -197,7 +197,7 @@ static void probe_mfx_trace(bool skip, const real_point3d *point, long foot, c_g
     port_audio_log(text);
 }
 
-// @address 0xf64d0 ?material_effect_find_effects@@YAX_NPBTreal_point3d@@JVc_global_material_type@@20W4e_effect_type@@W4e_sweetener_size@@PAJ@Z
+// @address 0x106398 ?material_effect_find_effects@@YAX_NPBTreal_point3d@@JVc_global_material_type@@20W4e_effect_type@@W4e_sweetener_size@@PAJ@Z
 void material_effect_find_effects(bool skip_proximity_check, const real_point3d *point, long material_effects_index,
     c_global_material_type material_type, c_global_material_type target_material_type, bool underwater, e_effect_type effect_type,
     e_sweetener_size sweetener_size, long *out_values)

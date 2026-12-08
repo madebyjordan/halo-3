@@ -4,21 +4,21 @@
 #include "physics/havok_vehicle_physics.h"
 #include "game/game_time_types.h"
 #include "objects/object_datum.h"
-// @address 0xf0d58 vehicle_update_boost
-// @address 0xf0e68 ?vehicle_update_control_classic@@YAMJPBTreal_vector3d@@0MMPBUs_vehicle_steering_control_definition@@PBUs_vehicle_turning_control_definition@@PBUphysics_variable_speed@@3_N4PAM55@Z
-// @address 0xf30f8 ?vehicle_try_to_join_local_physics@@YAXJPBUs_havok_vehicle_physics_instance@@@Z
-// @address 0xf31e0 vehicle_update_engine_scales
-// @address 0x366590 ?vehicle_degrade_variable@@YAXPAM@Z
-// @address 0x3665f0 ?vehicle_scale_gravity_for_friction_point_vehicle@@YAXJPBTreal_vector3d@@PAT1@M@Z
-// @address 0x366700 ?vehicle_compute_acceleration@@YAPATreal_vector3d@@PBT1@0MMPAT1@M@Z
-// @address 0x366800 ?vehicle_compute_throttle1d@@YAMJ@Z
-// @address 0x366898 ?update@c_vehicle_stop_counter@@QAAXJM_N@Z
-// @address 0x366998 ?calculate_fraction@c_vehicle_stop_counter@@QAAMJ@Z
-// @address 0x366a98 ?update@c_vehicle_braking_counter@@QAAXJ@Z
-// @address 0x366be8 ?is_braking@c_vehicle_braking_counter@@QAA_NJ@Z
-// @address 0x366c70 ?vehicle_update_antigravity_hover@@YAXPBUs_havok_vehicle_physics_instance@@PAM@Z
-// @address 0x367060 ?vehicle_compute_relative_throttle@@YAXJPATreal_vector3d@@@Z
-// @address 0x367120 vehicle_has_element_value
+// @address 0x100c20 vehicle_update_boost
+// @address 0x100d30 ?vehicle_update_control_classic@@YAMJPBTreal_vector3d@@0MMPBUs_vehicle_steering_control_definition@@PBUs_vehicle_turning_control_definition@@PBUphysics_variable_speed@@3_N4PAM55@Z
+// @address 0x102fc0 ?vehicle_try_to_join_local_physics@@YAXJPBUs_havok_vehicle_physics_instance@@@Z
+// @address 0x1030a8 vehicle_update_engine_scales
+// @address 0x37c478 ?vehicle_degrade_variable@@YAXPAM@Z
+// @address 0x37c4d8 ?vehicle_scale_gravity_for_friction_point_vehicle@@YAXJPBTreal_vector3d@@PAT1@M@Z
+// @address 0x37c5e8 ?vehicle_compute_acceleration@@YAPATreal_vector3d@@PBT1@0MMPAT1@M@Z
+// @address 0x37c6e8 ?vehicle_compute_throttle1d@@YAMJ@Z
+// @address 0x37c780 ?update@c_vehicle_stop_counter@@QAAXJM_N@Z
+// @address 0x37c880 ?calculate_fraction@c_vehicle_stop_counter@@QAAMJ@Z
+// @address 0x37c980 ?update@c_vehicle_braking_counter@@QAAXJ@Z
+// @address 0x37cad0 ?is_braking@c_vehicle_braking_counter@@QAA_NJ@Z
+// @address 0x37cb58 ?vehicle_update_antigravity_hover@@YAXPBUs_havok_vehicle_physics_instance@@PAM@Z
+// @address 0x37cf48 ?vehicle_compute_relative_throttle@@YAXJPATreal_vector3d@@@Z
+// @address 0x37d008 vehicle_has_element_value
 #include <math.h>
 #include "objects/objects.h"
 #include "units/units.h"
@@ -150,12 +150,12 @@ float vehicle_update_control_classic(long vehicle_index, const real_vector3d *fo
     }
     if (steering_control)
     {
-        // match: 0xf0e68: pi spelled as a literal; the real_math.h k_pi constant reloads -pi at each PIN instead of holding it
+        // match: 0x100d30: pi spelled as a literal; the real_math.h k_pi constant reloads -pi at each PIN instead of holding it
         steering_angle = PIN(steering_angle, -3.14159265359f, 3.14159265359f);
         float fraction = fabs(steering_angle / steering_control->overdampen_cusp_angle);
         float sign = steering_angle >= 0.0f ? 1.0f : -1.0f;
         steering_angle = sign * steering_control->overdampen_cusp_angle * pow(fraction, steering_control->overdampen_exponent);
-        // match: 0xf0e68: as above
+        // match: 0x100d30: as above
         steering_angle = PIN(steering_angle, -3.14159265359f, 3.14159265359f);
     }
     if (turning_control)
@@ -190,7 +190,7 @@ void vehicle_try_to_join_local_physics(long vehicle_index, const s_havok_vehicle
 
 
 
-// @address 0xf31e0
+// @address 0x1030a8
 extern "C" void vehicle_update_engine_scales(vehicle_utilities_engine_input *input, long object_index)
 {
     float first_scale;
@@ -234,7 +234,7 @@ extern "C" void vehicle_update_engine_scales(vehicle_utilities_engine_input *inp
         break;
     }
     default:
-        // match: 0xf31e0: unreachable hint omits dead branch check
+        // match: 0x1030a8: unreachable hint omits dead branch check
         __assume(0);
         break;
     }
@@ -438,7 +438,7 @@ extern "C" bool vehicle_has_element_value(long object_index, long element_value)
     return result;
 }
 
-// @address 0x366da0 ?vehicle_calculate_turning_torque@@YAXPBUs_havok_vehicle_physics_instance@@PBTreal_vector3d@@PAT2@_NMMM@Z
+// @address 0x37cc88 ?vehicle_calculate_turning_torque@@YAXPBUs_havok_vehicle_physics_instance@@PBTreal_vector3d@@PAT2@_NMMM@Z
 void vehicle_calculate_turning_torque(const s_havok_vehicle_physics_instance *physics, const real_vector3d *direction,
     real_vector3d *torque, bool airborne, float scale, float throttle, float turning)
 {

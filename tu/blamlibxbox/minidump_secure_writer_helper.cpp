@@ -3,7 +3,7 @@
 // @compiler xdk6130
 #include <string.h>
 
-// @address 0x205cc0 minidump_test_memory_readable
+// @address 0x216408 minidump_test_memory_readable
 extern "C" int minidump_test_memory_readable(const void *memory, unsigned long size)
 {
     int result = 0;

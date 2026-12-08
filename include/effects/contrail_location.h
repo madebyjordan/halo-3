@@ -28,7 +28,7 @@ public:
     __forceinline void set_should_frame_advance(bool value) { if (value) flags |= 1; else flags &= ~1u; }
     static __forceinline c_contrail_location *get(long index)
     {
-        // match: 0x2b5d08: unsigned short truncation keeps the second location_index load as lwz + clrlwi; the bare & 0xffff index narrows it to lhz +22
+        // match: 0x2cb648: unsigned short truncation keeps the second location_index load as lwz + clrlwi; the bare & 0xffff index narrows it to lhz +22
         return datum_get<c_contrail_location>(g_contrail_location_data, (unsigned short)index);
     }
     static void dispose_from_map();

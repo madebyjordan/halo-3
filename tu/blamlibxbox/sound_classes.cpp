@@ -27,14 +27,14 @@
 #include "interface/c_window_manager.h"
 #include "interface/user_interface_window_manager.h"
 
-// @address 0xf8500 ?sound_class_get@@YAPBUsound_class_definition@@F@Z
-// @address 0x1fae50 sound_class_is_valid
-// @address 0x1faf90 ?sound_classes_initialize@@YAXXZ
-// @address 0x1fafe8 ?sound_classes_initialize_for_new_map@@YAXXZ
-// @address 0x1fb050 ?sound_classes_dispose_from_old_map@@YAXXZ
-// @address 0x1fb060 ?sound_classes_dispose@@YAXXZ
-// @address 0x1fb270 ?sound_class_set_gain_db@@YAXPBDUreal_decibel@@MJ@Z
-// @address 0x2251c k_sound_class_minimum_fade_time
+// @address 0x1083c8 ?sound_class_get@@YAPBUsound_class_definition@@F@Z
+// @address 0x20b5a0 sound_class_is_valid
+// @address 0x20b6e0 ?sound_classes_initialize@@YAXXZ
+// @address 0x20b738 ?sound_classes_initialize_for_new_map@@YAXXZ
+// @address 0x20b7a0 ?sound_classes_dispose_from_old_map@@YAXXZ
+// @address 0x20b7b0 ?sound_classes_dispose@@YAXXZ
+// @address 0x20b9c0 ?sound_class_set_gain_db@@YAXPBDUreal_decibel@@MJ@Z
+// @tu0-address 0x2251c k_sound_class_minimum_fade_time
 #if !defined(_XBOX) || defined(__clang__)
 const float k_sound_class_minimum_fade_time = 0.0f;
 #endif
@@ -122,7 +122,7 @@ void sound_classes_dispose(void)
   sound_class_data_set(0);
 }
 
-// @address 0x1fb1f0 sound_class_set_gain_by_index
+// @address 0x20b940 sound_class_set_gain_by_index
 extern "C" void sound_class_set_gain_by_index(long sound_class_index, real_decibel gain_db, float time, long channel_index)
 {
     sound_class_datum *datum = &sound_class_data()[sound_class_index];
@@ -133,7 +133,7 @@ extern "C" void sound_class_set_gain_by_index(long sound_class_index, real_decib
         datum->target_gain_db[channel_index] = datum->gain_db[channel_index];
 }
 
-// @address 0x1fb078 sound_class_update_ducking_gain
+// @address 0x20b7c8 sound_class_update_ducking_gain
 extern "C" void sound_class_update_ducking_gain(short sound_class_index)
 {
     if (!sound_class_is_valid(sound_class_index))
@@ -195,7 +195,7 @@ void sound_class_set_gain_db(const char *name, real_decibel gain_db, float time,
 // per-thread address. One of a family of identical allocators that differ
 // only in the layout index, the update callback and the thread-local pointer.
 
-// @address 0x1fb2f8 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_sound_class_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x20ba48 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_sound_class_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<1,
     static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -232,7 +232,7 @@ template<> void t_restricted_allocation_manager<1,
 }
 
 
-// @address 0x745f58 ?sound_class_names@@3PAPBDA
+// @address 0x765f90 ?sound_class_names@@3PAPBDA
 const char *sound_class_names[] = {
     "projectile_impact",
     "projectile_detonation",
@@ -292,12 +292,12 @@ const char *sound_class_names[] = {
 
 t_sound_class_data_allocator g_sound_class_data_allocator;
 
-// @address 0x11df828 g_sound_class_data
+// @address 0x1202028 g_sound_class_data
 extern "C" {
 __declspec(thread) sound_class_datum *g_sound_class_data;
 }
 
-// @address 0x7e3631 g_sound_classes_initialized
+// @address 0x8046b1 g_sound_classes_initialized
 extern "C" {
 bool g_sound_classes_initialized;
 }

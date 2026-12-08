@@ -2,7 +2,7 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
 #include "bink/dct.h"
-// @address 0x7cea0 k_bink_quantization_tables
+// @address 0x7dea0 k_bink_quantization_tables
 #if !defined(_XBOX) || defined(__clang__)
 const long k_bink_quantization_tables[16][64] = {
     {

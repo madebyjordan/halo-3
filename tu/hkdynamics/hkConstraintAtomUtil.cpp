@@ -1,11 +1,11 @@
 // hkdynamics/hkConstraintAtomUtil.obj: from the records 0x663ca0 0x663d38 0x663d80 0x663e50 0x663f30 0x663ff0
 // @flags /TP /O2 /Oc
-// @address 0x663ca0 ?allocate_contact_atom@phys_simple_contact_atom_util@@SAPAUphys_simple_contact_atom@@H@Z
-// @address 0x663d38 ?free_contact_atom@phys_simple_contact_atom_util@@SAXPAUphys_simple_contact_atom@@@Z
-// @address 0x663d80 ?copy_atom_contents@phys_simple_contact_atom_util@@SAXPAUphys_simple_contact_atom@@PBU2@@Z
-// @address 0x663e50 ?expand_one@phys_simple_contact_atom_util@@SAPAUphys_simple_contact_atom@@PAU2@@Z
-// @address 0x663f30 ?remove_at_and_copy@phys_simple_contact_atom_util@@SAXPAUphys_simple_contact_atom@@H@Z
-// @address 0x663ff0 ?optimize_capacity@phys_simple_contact_atom_util@@SAPAUphys_simple_contact_atom@@PAU2@H@Z
+// @address 0x679fc0 ?allocate_contact_atom@phys_simple_contact_atom_util@@SAPAUphys_simple_contact_atom@@H@Z
+// @address 0x67a058 ?free_contact_atom@phys_simple_contact_atom_util@@SAXPAUphys_simple_contact_atom@@@Z
+// @address 0x67a0a0 ?copy_atom_contents@phys_simple_contact_atom_util@@SAXPAUphys_simple_contact_atom@@PBU2@@Z
+// @address 0x67a170 ?expand_one@phys_simple_contact_atom_util@@SAPAUphys_simple_contact_atom@@PAU2@@Z
+// @address 0x67a250 ?remove_at_and_copy@phys_simple_contact_atom_util@@SAXPAUphys_simple_contact_atom@@H@Z
+// @address 0x67a310 ?optimize_capacity@phys_simple_contact_atom_util@@SAPAUphys_simple_contact_atom@@PAU2@H@Z
 #include <vectorintrinsics.h>
 #include "phys/phys_dynamics.h"
 #include "phys/phys_atoms.h"

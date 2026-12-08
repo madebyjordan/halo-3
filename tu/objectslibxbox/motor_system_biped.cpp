@@ -89,24 +89,24 @@ struct s_biped_input_arguments {
     c_character_physics_component *component;
 };
 
-// @address 0xe6660 ?biped_set_forward_vector@@YAXJPBTreal_vector3d@@@Z
-// @address 0x36f290 ?biped_ground_plane_fix_transform_to_physics@@YAXJPAUreal_matrix4x3@@@Z
-// @address 0x10b4e0 ?biped_calculate_crouch_velocity_delta@@YA_NJPAM@Z
-// @address 0x36daa0 ?biped_build_axes_from_desired_facing@@YAXPBTreal_vector3d@@00PAT1@@Z
-// @address 0x36dc20 ?biped_get_control_vectors@@YAXJ_NPATreal_vector3d@@11@Z
-// @address 0x36dda0 biped_compute_sprint_speed_scale
-// @address 0x36e968 ?biped_calculate_crouch_delta@@YAMJ@Z
-// @address 0xade58 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0xed598 ?matrix4x3_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x10f0d8 ?biped_get_sentinel_animation_node_position_and_velocity@@YAXJPATreal_point3d@@PATreal_vector3d@@@Z
-// @address 0x10ee80 ?biped_falling_damage@@YAXJ@Z
+// @address 0xf64b8 ?biped_set_forward_vector@@YAXJPBTreal_vector3d@@@Z
+// @address 0x3851b0 ?biped_ground_plane_fix_transform_to_physics@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x11b3a8 ?biped_calculate_crouch_velocity_delta@@YA_NJPAM@Z
+// @address 0x383988 ?biped_build_axes_from_desired_facing@@YAXPBTreal_vector3d@@00PAT1@@Z
+// @address 0x383b08 ?biped_get_control_vectors@@YAXJ_NPATreal_vector3d@@11@Z
+// @address 0x383c88 biped_compute_sprint_speed_scale
+// @address 0x384850 ?biped_calculate_crouch_delta@@YAMJ@Z
+// @address 0xbdc38 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xfd3f0 ?matrix4x3_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x11efa0 ?biped_get_sentinel_animation_node_position_and_velocity@@YAXJPATreal_point3d@@PATreal_vector3d@@@Z
+// @address 0x11ed48 ?biped_falling_damage@@YAXJ@Z
 
-// @address 0x11db044 g_biped_forward_sticky_threshold_cosine
+// @address 0x11fd7dc g_biped_forward_sticky_threshold_cosine
 float g_biped_forward_sticky_threshold_cosine;
-// @address 0x11db048 g_biped_forward_threshold_cosine
+// @address 0x11fd7e0 g_biped_forward_threshold_cosine
 float g_biped_forward_threshold_cosine;
-// @address 0x11db04c g_biped_forward_threshold_initialization_flags
+// @address 0x11fd7e4 g_biped_forward_threshold_initialization_flags
 unsigned int g_biped_forward_threshold_initialization_flags;
 struct real_matrix4x3;
 
@@ -415,7 +415,7 @@ static __forceinline void motor_system_biped_input_initialize_flying(
 }
 static __forceinline void motor_system_biped_input_initialize_melee(s_character_physics_move_input_datum *input) { input->sub_initialized = true; }
 
-// @address 0x36e6f8 ?biped_initialize_character_physics_move_input@@YAXJPAUs_character_physics_move_input_datum@@_N1111@Z
+// @address 0x3845e0 ?biped_initialize_character_physics_move_input@@YAXJPAUs_character_physics_move_input_datum@@_N1111@Z
 void biped_initialize_character_physics_move_input(long object_index, s_character_physics_move_input_datum *input,
     bool b0, bool b1, bool b2, bool b3, bool b4)
 {
@@ -473,7 +473,7 @@ void biped_initialize_character_physics_move_input(long object_index, s_characte
         motor_system_biped_input_initialize_melee(input);
         break;
     default:
-        // match: 0x36e6f8: unreachable hint omits dead branch check
+        // match: 0x3845e0: unreachable hint omits dead branch check
         __assume(0);
     }
 }
@@ -512,7 +512,7 @@ static __forceinline void motor_system_biped_set_flag448(biped_datum *biped, boo
         biped->biped.flags &= ~0x4000;
 }
 
-// @address 0xe8c70 ?motor_system_biped_physics_postupdate_moving@@YAXJPAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@PA_N@Z
+// @address 0xf8ac8 ?motor_system_biped_physics_postupdate_moving@@YAXJPAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@PA_N@Z
 void motor_system_biped_physics_postupdate_moving(long biped_index, s_character_physics_update_input_datum *input,
     s_character_physics_update_output_datum *output, bool *crouch_flag)
 {
@@ -565,7 +565,7 @@ static __forceinline void biped_clear_pathfinding_cache(long object_index)
     }
 }
 
-// @address 0x10b210 ?motor_system_biped_move@@YA_NJ_N000PAUs_character_physics_move_output_datum@@@Z
+// @address 0x11b0d8 ?motor_system_biped_move@@YA_NJ_N000PAUs_character_physics_move_output_datum@@@Z
 bool motor_system_biped_move(long object_index, bool b1, bool b2, bool b3, bool b4, s_character_physics_move_output_datum *output)
 {
     biped_datum *biped = ((biped_datum *)object_get_and_verify_type(object_index, 1));
@@ -622,7 +622,7 @@ bool motor_system_biped_move(long object_index, bool b1, bool b2, bool b3, bool 
     return result;
 }
 
-// @address 0x36d600 ?biped_move_calculate_controlled_by_aiming@@YAXJPBTreal_vector3d@@00_NPAT1@PAF@Z
+// @address 0x3834e8 ?biped_move_calculate_controlled_by_aiming@@YAXJPBTreal_vector3d@@00_NPAT1@PAF@Z
 void biped_move_calculate_controlled_by_aiming(long biped_index, const real_vector3d *aiming_vector, const real_vector3d *movement_vector,
     const real_vector3d *default_vector, bool use_up, real_vector3d *movement_direction, short *movement_type)
 {
@@ -714,7 +714,7 @@ void biped_move_calculate_controlled_by_aiming(long biped_index, const real_vect
     }
 }
 
-// @address 0x10ee80 ?biped_falling_damage@@YAXJ@Z
+// @address 0x11ed48 ?biped_falling_damage@@YAXJ@Z
 
 
 // match: noalias declaration preserves caller live registers
@@ -788,9 +788,9 @@ static __forceinline short motor_system_biped_crouch_controlling_rigid_body_inde
     return (short)rigid_body_index;
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_motor_system_biped_crouch_epsilon = 0.0001f;
-// @address 0x36eab0 ?biped_physics_update_crouch@@YAXJPAUs_character_physics_update_output_datum@@PA_N@Z
+// @address 0x3849d0 ?biped_physics_update_crouch@@YAXJPAUs_character_physics_update_output_datum@@PA_N@Z
 void biped_physics_update_crouch(long biped_index, s_character_physics_update_output_datum *output, bool *crouching)
 {
     bool crouch_requested = crouch_physics_flag_test(&output->flags, 1);
@@ -980,7 +980,7 @@ static __forceinline void motor_system_biped_update_input_initialize_dead(s_char
 template<long k_depth>
 static __forceinline long motor_system_biped_update_input_word(long value)
 {
-    // match: 0x36df68: const-reference over rotl-by-0 pins r10/r11 coloring in inlined callers; a direct passthrough swaps them
+    // match: 0x383e50: const-reference over rotl-by-0 pins r10/r11 coloring in inlined callers; a direct passthrough swaps them
     const long &word = (long)_rotl((unsigned long)motor_system_biped_update_input_word<k_depth - 1>(value), 0);
     return word;
 }
@@ -1034,7 +1034,7 @@ static __forceinline void motor_system_biped_input_snap_facing(c_character_physi
     case c_character_physics_component::_mode_melee:
         break;
     default:
-        // match: 0x36df68: unreachable-default hint keeps the ground-then-dead branch order; a plain default swaps the dead/ground branch entries
+        // match: 0x383e50: unreachable-default hint keeps the ground-then-dead branch order; a plain default swaps the dead/ground branch entries
         __assume(0);
     }
 }
@@ -1064,7 +1064,7 @@ static __forceinline c_animation_id motor_system_biped_get_active_animation_id(c
     return motor_system_biped_channel_get_animation_id(motor_system_biped_get_active_channel(manager));
 }
 
-// @address 0x36df68 ?biped_initialize_character_physics_update_input@@YAXJPAUs_character_physics_update_input_datum@@_N1M11@Z
+// @address 0x383e50 ?biped_initialize_character_physics_update_input@@YAXJPAUs_character_physics_update_input_datum@@_N1M11@Z
 void biped_initialize_character_physics_update_input(long biped_index, s_character_physics_update_input_datum *input,
     bool disable_scale, bool use_actor_gravity, float flying_friction, bool dead_size_reset, bool force_flag)
 {
@@ -1108,7 +1108,7 @@ void biped_initialize_character_physics_update_input(long biped_index, s_charact
             scale = 1.0f + difficulty_scale * ((float)((unsigned long)biped_index % 137) / 137.0f);
         }
     }
-    // match: 0x36df68: using control_flags directly moves the object-header TLS offset from r16 to r17.
+    // match: 0x383e50: using control_flags directly moves the object-header TLS offset from r16 to r17.
     const unsigned long biped_flags = (unsigned long)motor_system_biped_update_input_word<22>((long)biped->unit.control_flags);
     if (!motor_system_biped_initialize_flag_test(&biped_flags, 0) && motor_system_biped_initialize_flag_test(&biped->unit.unit_flags, 22))
         shape = motor_system_biped_physics_definition_get_shape(&definition->physics);
@@ -1118,7 +1118,7 @@ void biped_initialize_character_physics_update_input(long biped_index, s_charact
     } else if (use_actor_gravity) {
         gravity *= biped_get_scale(biped_index);
     }
-    // match: 0x36df68: reading physics.flags directly moves the incoming force_flag from r28 to r29.
+    // match: 0x383e50: reading physics.flags directly moves the incoming force_flag from r28 to r29.
     force_flag |= (motor_system_biped_update_input_word<32>(definition->physics.flags) & 8) != 0;
     float acceleration_scale =
         TEST_BIT(biped_flags, 11) ? 1.0f + unit_compute_boost_fraction(biped_index) * (definition->unit.boost_peak_power - 1.0f) : 1.0f;
@@ -1205,7 +1205,7 @@ void biped_initialize_character_physics_update_input(long biped_index, s_charact
     }
     default:
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x36df68: a normal default inserts cmplwi and bgt before the physics-mode jump table.
+        // match: 0x383e50: a normal default inserts cmplwi and bgt before the physics-mode jump table.
         __assume(0);
 #else
         break;
@@ -1226,7 +1226,7 @@ static __forceinline bool motor_system_biped_animation_flag(const unsigned short
     return false;
 }
 
-// @address 0xe6c18 ?motor_system_biped_physics_preupdate_moving@@YA_NJPAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@_N2M22@Z
+// @address 0xf6a70 ?motor_system_biped_physics_preupdate_moving@@YA_NJPAUs_character_physics_update_input_datum@@PAUs_character_physics_update_output_datum@@_N2M22@Z
 bool motor_system_biped_physics_preupdate_moving(long object_index, s_character_physics_update_input_datum *input,
     s_character_physics_update_output_datum *output, bool b0, bool b1, float scale, bool b2, bool b3)
 {
@@ -1269,7 +1269,7 @@ bool motor_system_biped_physics_preupdate_moving(long object_index, s_character_
             case c_character_physics_component::_mode_melee:
                 break;
             default:
-                // match: 0xe6c18: unreachable hint omits dead branch check
+                // match: 0xf6a70: unreachable hint omits dead branch check
                 __assume(0);
             }
         }
@@ -1294,14 +1294,14 @@ static __forceinline void motor_system_biped_melee_bounding_sphere(const object_
 }
 
 
-// match: 0x36f0d0: keep the forwarding boundary; calling the extern directly shifts 26 words in 17 runs under the full image.
+// match: 0x384ff0: keep the forwarding boundary; calling the extern directly shifts 26 words in 17 runs under the full image.
 static __forceinline bool motor_system_biped_collision_test_vector_inline(s_collision_test_flags flags, const real_point3d *point,
     const real_vector3d *vector, long first_ignore_object_index, long second_ignore_object_index, collision_result *collision)
 {
     return collision_test_vector(flags, false, point, vector, first_ignore_object_index, second_ignore_object_index, -1, collision);
 }
 
-// @address 0x36f0d0 ?biped_can_melee_target_unit@@YA_NJJ@Z
+// @address 0x384ff0 ?biped_can_melee_target_unit@@YA_NJJ@Z
 bool biped_can_melee_target_unit(long biped_index, long target_index)
 {
     biped_datum *biped =
@@ -1350,7 +1350,7 @@ bool biped_can_melee_target_unit(long biped_index, long target_index)
     return result;
 }
 
-// @address 0x36f448 ?biped_ground_plane_fix_transform_from_physics@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x385368 ?biped_ground_plane_fix_transform_from_physics@@YAXJPAUreal_matrix4x3@@@Z
 void biped_ground_plane_fix_transform_from_physics(long biped_index, real_matrix4x3 *transform)
 {
     biped_datum *biped = ((biped_datum *)object_get_and_verify_type(biped_index, 1));
@@ -1377,10 +1377,10 @@ void biped_ground_plane_fix_transform_from_physics(long biped_index, real_matrix
     }
 }
 
-// @rdata 0x82029354..0x82029360
+// @rdata 0x820298ac..0x820298b8
 static const short k_motor_system_biped_opposite_facing[6] = { 1, 0, 3, 2, 4, 0 };
 // @rdata-end
-// @address 0xe6440 ?biped_update_desired_facing@@YAXJ_NPAFPATreal_vector3d@@PA_N@Z
+// @address 0xf6298 ?biped_update_desired_facing@@YAXJ_NPAFPATreal_vector3d@@PA_N@Z
 void biped_update_desired_facing(long biped_index, bool use_up, short *facing_direction_ref, real_vector3d *movement_vector_ref, bool *snap_facing_ref)
 {
     biped_datum *biped = (biped_datum *)object_get(biped_index);
@@ -1445,7 +1445,7 @@ static c_havok_contact_point *motor_system_biped_pathfinding_contact_get(long co
     return body->get_contact_point(contact_index);
 }
 
-// @address 0x10d7c8 ?biped_update_pathfinding_cache@@YAXJPAUs_character_physics_move_output_datum@@@Z
+// @address 0x11d690 ?biped_update_pathfinding_cache@@YAXJPAUs_character_physics_move_output_datum@@@Z
 void biped_update_pathfinding_cache(long object_index, s_character_physics_move_output_datum *output)
 {
     biped_datum *biped = ((biped_datum *)object_get_and_verify_type(object_index, 1));

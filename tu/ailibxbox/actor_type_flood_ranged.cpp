@@ -8,18 +8,18 @@
 #include "ai/character_morph_properties.h"
 #include "ai/actor_datum.h"
 #include "ai/prop_ref_datum.h"
-// @address 0x573028 ?ranged_morph_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x5733e0 ?ranged_turtle_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x573890 ?ranged_turtle_control@@YAXJPAVc_behavior_state@@@Z
-// @address 0x5739a0 ?pureform_ranged_uncover_perform@@YA_NJPAVc_behavior_state@@@Z
-// @address 0x5730c8 ?ranged_morph_next@@YAFJPAVc_behavior_state@@0@Z
-// @address 0x5738b8 ?pureform_ranged_uncover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x518ed8 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
-// @address 0x50b5c8 ?character_get_form@@YA?AW4e_pureform@@J@Z
-// @address 0x50b640 ?actor_morph_inhibited@@YA_NJW4e_pureform@@@Z
-// @address 0x50b430 ?actor_set_pending_form_impl@@YA_NJW4e_pureform@@_NW4e_morph_priority@@1@Z
-// @address 0x3559c8 ?motor_animation_busy@@YA_NJ@Z
-// @address 0x573278 ?pureform_ranged_proximity_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58cdf0 ?ranged_morph_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x58d1a8 ?ranged_turtle_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x58d658 ?ranged_turtle_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x58d768 ?pureform_ranged_uncover_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58ce90 ?ranged_morph_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58d680 ?pureform_ranged_uncover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x532d18 ?character_definition_morph_properties_get@@YAPAUcharacter_morph_properties@@J@Z
+// @address 0x525408 ?character_get_form@@YA?AW4e_pureform@@J@Z
+// @address 0x525480 ?actor_morph_inhibited@@YA_NJW4e_pureform@@@Z
+// @address 0x525270 ?actor_set_pending_form_impl@@YA_NJW4e_pureform@@_NW4e_morph_priority@@1@Z
+// @address 0x36b8a0 ?motor_animation_busy@@YA_NJ@Z
+// @address 0x58d040 ?pureform_ranged_proximity_morph_get_impulse@@YAFJPAVc_behavior_state@@@Z
 #include <math.h>
 #include "math/real_math.h"
 #include "ai/actors.h"
@@ -206,7 +206,7 @@ short ranged_turtle_get_desire(long actor_index, s_behavior_input const *input, 
     return desire;
 }
 
-// @address 0x573790 ?ranged_turtle_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x58d558 ?ranged_turtle_next@@YAFJPAVc_behavior_state@@0@Z
 short ranged_turtle_next(long actor_index, c_behavior_state *, c_behavior_state *)
 {
     actor_datum *actor=flood_ranged_actor_get(actor_index);
@@ -291,7 +291,7 @@ bool pureform_ranged_uncover_perform(long actor_index, c_behavior_state *state)
     return result;
 }
 
-// @address 0x5734e0 ?ranged_turtle_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x58d2a8 ?ranged_turtle_activate@@YA_NJPAVc_behavior_state@@@Z
 bool ranged_turtle_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = flood_ranged_actor_get(actor_index);
@@ -325,64 +325,64 @@ bool ranged_turtle_activate(long actor_index, c_behavior_state *state)
     return true;
 }
 
-// @address 0x42d380 ?ranged_morph_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?ranged_morph_activate@@YA_NJPAVc_behavior_state@@@Z
 bool ranged_morph_activate(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x5bec98 ?ranged_morph_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?ranged_morph_control@@YAXJPAVc_behavior_state@@@Z
 void ranged_morph_control(long, c_behavior_state *)
 {
 }
 
-// @address 0x5bec98 ?ranged_turtle_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?ranged_turtle_deactivate@@YAXJPAVc_behavior_state@@@Z
 void ranged_turtle_deactivate(long, c_behavior_state *)
 {
 }
 
-// @address 0x42d380 ?ranged_turtle_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?ranged_turtle_perform@@YA_NJPAVc_behavior_state@@@Z
 bool ranged_turtle_perform(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x42d380 ?pureform_ranged_uncover_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?pureform_ranged_uncover_activate@@YA_NJPAVc_behavior_state@@@Z
 bool pureform_ranged_uncover_activate(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x5bec98 ?pureform_ranged_uncover_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?pureform_ranged_uncover_deactivate@@YAXJPAVc_behavior_state@@@Z
 void pureform_ranged_uncover_deactivate(long, c_behavior_state *)
 {
 }
 
-// @address 0x5bec98 ?pureform_ranged_uncover_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x233de8 ?pureform_ranged_uncover_control@@YAXJPAVc_behavior_state@@@Z
 void pureform_ranged_uncover_control(long, c_behavior_state *)
 {
 }
 
-// @address 0x7c5974 ?pureform_ranged_proximity_morph_impulse@@3VBehavior_impulse@@A
+// @address 0x7e63d4 ?pureform_ranged_proximity_morph_impulse@@3VBehavior_impulse@@A
 Behavior_impulse pureform_ranged_proximity_morph_impulse = Behavior_impulse(169, 0x3ff007c0,
     pureform_ranged_proximity_morph_get_impulse);
 
-// @address 0x7c5928 ?pureform_ranged_morph_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e6388 ?pureform_ranged_morph_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior pureform_ranged_morph_behavior = Primitive_behavior(174, -1, ranged_morph_get_desire,
     ranged_morph_next, ranged_morph_activate, 0, -1, ranged_morph_perform, ranged_morph_control);
 
-// @address 0x7c5988 ?pureform_ranged_turtle_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e63e8 ?pureform_ranged_turtle_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior pureform_ranged_turtle_behavior = Primitive_behavior(175, -1, ranged_turtle_get_desire,
     ranged_turtle_next, ranged_turtle_activate, ranged_turtle_deactivate, -1, ranged_turtle_perform,
     ranged_turtle_control);
 
-// @address 0x572e60 ?pureform_ranged_uncover_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x55a390 ?pureform_ranged_uncover_next@@YAFJPAVc_behavior_state@@0@Z
 short pureform_ranged_uncover_next(long, c_behavior_state *, c_behavior_state *)
 {
     return -2;
 }
 
-// @address 0x7c59d8 ?pureform_ranged_uncover_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e6438 ?pureform_ranged_uncover_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior pureform_ranged_uncover_behavior = Primitive_behavior(176, 0x3ff007fc,
     pureform_ranged_uncover_get_desire, pureform_ranged_uncover_next, pureform_ranged_uncover_activate,
     pureform_ranged_uncover_deactivate, -1, pureform_ranged_uncover_perform, pureform_ranged_uncover_control);

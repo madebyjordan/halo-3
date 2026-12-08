@@ -8,7 +8,7 @@
 #include "sound/sound_xaudio_xenon_packet_events.h"
 #include "game/platform_source_packet_types.h"
 
-// @address 0x13e3b0 ?acquire_packet@c_platform_source_packet_controller_default@@SA_NPAVc_platform_source_datum@@PAUs_platform_source_packet@@@Z
+// @address 0x14e330 ?acquire_packet@c_platform_source_packet_controller_default@@SA_NPAVc_platform_source_datum@@PAUs_platform_source_packet@@@Z
 bool c_platform_source_packet_controller_default::acquire_packet(c_platform_source_datum *owner, s_platform_source_packet *out_packet) {
     s_sound_permutation_chunk *permutation = (s_sound_permutation_chunk *)owner->packets[owner->current_packet];
     unsigned long size;

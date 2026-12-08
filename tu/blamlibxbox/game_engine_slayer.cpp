@@ -23,7 +23,7 @@
 #include "game/game_simulation_predicates.h"
 #include "game/player_access.h"
 
-// @address 0x8c43c0 ?slayer_variant@@3PAVc_game_engine_slayer_variant@@A
+// @address 0x8e641c ?slayer_variant@@3PAVc_game_engine_slayer_variant@@A
 #if !defined(_XBOX) || defined(__clang__)
 // The shared .bss pool that holds the game-engine variant pointers cannot take a native definition on the
 // Xbox link (wpl: shared BSS range), so this unit owns the one external definition for the port.
@@ -35,31 +35,31 @@ struct s_slayer_engine_state_data
     s_game_engine_state_data global_state;
 };
 
-// @address 0x41a68 ??_7c_slayer_engine@@6B@
-// @address 0x79d424 ?internal_slayer_engine@@3Vc_slayer_engine@@A
+// @address 0x420a0 ??_7c_slayer_engine@@6B@
+// @address 0x7bd470 ?internal_slayer_engine@@3Vc_slayer_engine@@A
 c_slayer_engine internal_slayer_engine;
 
-// @address 0x3fc598 ?get_type@c_slayer_engine@@UBAJXZ
+// @address 0x415268 ?get_type@c_slayer_engine@@UBAJXZ
 long c_slayer_engine::get_type() const
 {
     return _game_engine_type_slayer;
 }
 
-// @address 0x2e7450 ?initialize_for_new_map@c_slayer_engine@@UBA_NXZ
+// @address 0x2fcd88 ?initialize_for_new_map@c_slayer_engine@@UBA_NXZ
 bool c_slayer_engine::initialize_for_new_map() const
 {
     current_game_variant()->get_active_variant()->can_be_cast_to(_game_engine_slayer, (const void **)&slayer_variant);
     return true;
 }
 
-// @address 0x2e74b8 ?dispose_from_old_map@c_slayer_engine@@UBAXXZ
+// @address 0x2fcdf0 ?dispose_from_old_map@c_slayer_engine@@UBAXXZ
 void c_slayer_engine::dispose_from_old_map() const
 {
     slayer_variant = 0;
 }
 
 
-// @address 0x2e74c8 ?emit_game_start_event@c_slayer_engine@@UBAXJ@Z
+// @address 0x2fce00 ?emit_game_start_event@c_slayer_engine@@UBAXJ@Z
 void c_slayer_engine::emit_game_start_event(long player_index) const
 {
     s_game_engine_event_data event;
@@ -76,7 +76,7 @@ void c_slayer_engine::emit_game_start_event(long player_index) const
     game_engine_send_event(&event);
 }
 
-// @address 0x2e7818 ?player_assisted_with_kill@c_slayer_engine@@UBAXJ@Z
+// @address 0x2fd150 ?player_assisted_with_kill@c_slayer_engine@@UBAXJ@Z
 void c_slayer_engine::player_assisted_with_kill(long player_index) const
 {
     if (game_simulation::game_is_predicted())
@@ -119,7 +119,7 @@ bool c_slayer_engine::apply_simulation_update(unsigned long update_mask, long st
     return success;
 }
 
-// @address 0x2f3910 ?test_flag@c_slayer_engine@@UBA_NJ@Z
+// @address 0x309758 ?test_flag@c_slayer_engine@@UBA_NJ@Z
 bool c_slayer_engine::test_flag(long flag) const
 {
     bool result = false;
@@ -132,13 +132,13 @@ bool c_slayer_engine::test_flag(long flag) const
     return result;
 }
 
-// @address 0x42d298 ?get_simulation_entity_type@c_slayer_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x1c3400 ?get_simulation_entity_type@c_slayer_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_slayer_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_slayer_engine_globals;
 }
 
-// @address 0x2e75e8 ?player_killed_player@c_slayer_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x2fcf20 ?player_killed_player@c_slayer_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 void c_slayer_engine::player_killed_player(long killer, long dead_unit, long victim, bool betrayal,
     c_flags<e_game_engine_kill_flags, long, 24> flags, long spree) const
 {
@@ -186,7 +186,7 @@ void c_slayer_engine::player_killed_player(long killer, long dead_unit, long vic
 }
 
 
-// @address 0x2e7520 ?apply_game_engine_traits_for_player@c_slayer_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x2fce58 ?apply_game_engine_traits_for_player@c_slayer_engine@@UBAXJPAVc_player_traits@@@Z
 void c_slayer_engine::apply_game_engine_traits_for_player(long player_index, c_player_traits *player_traits) const
 {
     if (current_game_variant())

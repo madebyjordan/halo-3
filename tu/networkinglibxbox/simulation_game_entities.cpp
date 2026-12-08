@@ -5,14 +5,14 @@
 #include "simulation/simulation_entity_types.h"
 #include "simulation/simulation_globals.h"
 #include "memory/tls_globals.h"
-// @address 0x39f260 ?is_authority@c_simulation_world@@QBA_NXZ
-// @address 0x3d1ec8 ?simulation_entity_create@@YAJW4e_simulation_entity_type@@JJ@Z
-// @address 0x3d1fb0 ?simulation_entity_update@@YAXJJK@Z
-// @address 0x3d2050 ?simulation_entity_latch_update@@YAXJJK@Z
-// @address 0x3d20f0 simulation_entity_delete
-// @address 0x3d2398 ?simulation_entity_get_gamestate_index@@YAJJ@Z
-// @address 0x3d2418 simulation_entity_is_object_entity
-// @address 0x42d5a8 ?prepare_state_data_for_gameworld@c_simulation_map_variant_group_entity_definition@@UAAXKJPAX@Z
+// @address 0x3b50e0 ?is_authority@c_simulation_world@@QBA_NXZ
+// @address 0x3eabd8 ?simulation_entity_create@@YAJW4e_simulation_entity_type@@JJ@Z
+// @address 0x3eacc0 ?simulation_entity_update@@YAXJJK@Z
+// @address 0x3ead60 ?simulation_entity_latch_update@@YAXJJK@Z
+// @address 0x3eae00 simulation_entity_delete
+// @address 0x3eb0a8 ?simulation_entity_get_gamestate_index@@YAJJ@Z
+// @address 0x3eb128 simulation_entity_is_object_entity
+// @address 0x4442e0 ?prepare_state_data_for_gameworld@c_simulation_map_variant_group_entity_definition@@UAAXKJPAX@Z
 #include <ppcintrinsics.h>
 #include "tag_files/tag_types.h"
 #include "tag_files/tag_groups.h"
@@ -111,7 +111,7 @@ static __forceinline bool simulation_game_entities_has_multiplayer_properties(s_
     return definition->multiplayer_object.count() > 0;
 }
 
-// @address 0x3d2188 ?simulation_entity_type_from_object_creation@@YA?AW4e_simulation_entity_type@@JJ_N@Z
+// @address 0x3eae98 ?simulation_entity_type_from_object_creation@@YA?AW4e_simulation_entity_type@@JJ_N@Z
 enum e_simulation_entity_type simulation_entity_type_from_object_creation(long definition_index, long object_index, bool dynamic)
 {
     s_object_definition *definition = TAG_GET('obje', s_object_definition, definition_index);

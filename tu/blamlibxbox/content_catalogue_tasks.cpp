@@ -4,31 +4,31 @@
 #include "cseries/atomic_intrinsics.h"
 #include "shell/shell.h"
 #include "main/levels_globals.h"
-// @address 0x2f7990 ??1exception@std@@UAA@XZ
-// @address 0x2f79a0 ?_Doraise@bad_alloc@std@@MBAXXZ
-// @address 0x5808b0 ??_Gc_marketplace_asset_enumeration_overlapped_task@@UAAPAXI@Z
-// @address 0x1ac700 ?set_bit@c_synchronized_long@@QAAJJ_N@Z
-// @address 0x2f6348 ?flush@s_content_item@@IAA_N_N@Z
-// @address 0x2f6640 ?close@s_content_item@@QAAX_N@Z
-// @address 0x2f6ac8 ?get_container_full_path@s_content_item@@QBAPBDPADJ_N@Z
-// @address 0x285770 ?dispose_content_item_array@c_content_catalogue@@IAAXXZ
-// @address 0x2838b8 ?dispose@c_content_catalogue@@QAAXXZ
-// @address 0x285260 ?content_enumeration_success@c_content_catalogue@@IAAXPAU_XCONTENT_DATA@@JJ@Z
-// @address 0x20e6a0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
-// @address 0x20e770 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
-// @address 0x20e4e8 ?reset@c_overlapped_task@@UAAXXZ
-// @address 0x59fbf8 XEnumerate
-// @address 0x59fbd0 XContentDelete
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
-// @address 0x5bec98 ?complete@c_overlapped_task@@UAAXXZ
-// @address 0x5bec98 ?success@c_overlapped_task@@UAAXK@Z
-// @address 0x20e550 ?is_result_successful@c_overlapped_task@@UAA_NKKK@Z
-// @address 0x3a4d80 ?complete@c_marketplace_asset_enumeration_overlapped_task@@UAAXXZ
-// @address 0x3d26d8 ?reset@c_marketplace_asset_enumeration_overlapped_task@@UAAXXZ
-// @address 0x5bec98 ?update@c_overlapped_task@@UAAXK@Z
-// @address 0x5bec98 ?failure@c_overlapped_task@@UAAXKKK@Z
-// @address 0x8af98 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
-// @address 0x8a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
+// @address 0x30d808 ??1exception@std@@UAA@XZ
+// @address 0x30d818 ?_Doraise@bad_alloc@std@@MBAXXZ
+// @address 0x5969a0 ??_Gc_marketplace_asset_enumeration_overlapped_task@@UAAPAXI@Z
+// @address 0x1bc6e0 ?set_bit@c_synchronized_long@@QAAJJ_N@Z
+// @address 0x30c298 ?flush@s_content_item@@IAA_N_N@Z
+// @address 0x30c128 ?close@s_content_item@@QAAX_N@Z
+// @address 0x30c950 ?get_container_full_path@s_content_item@@QBAPBDPADJ_N@Z
+// @address 0x296bd8 ?dispose_content_item_array@c_content_catalogue@@IAAXXZ
+// @address 0x294cf8 ?dispose@c_content_catalogue@@QAAXXZ
+// @address 0x2966a8 ?content_enumeration_success@c_content_catalogue@@IAAXPAU_XCONTENT_DATA@@JJ@Z
+// @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
+// @address 0x21efb0 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
+// @address 0x21ed28 ?reset@c_overlapped_task@@UAAXXZ
+// @address 0x5b5d98 XEnumerate
+// @address 0x5b5d70 XContentDelete
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x233de8 ?complete@c_overlapped_task@@UAAXXZ
+// @address 0x233de8 ?success@c_overlapped_task@@UAAXK@Z
+// @address 0x21ed90 ?is_result_successful@c_overlapped_task@@UAA_NKKK@Z
+// @address 0x596c20 ?complete@c_marketplace_asset_enumeration_overlapped_task@@UAAXXZ
+// @address 0x596c80 ?reset@c_marketplace_asset_enumeration_overlapped_task@@UAAXXZ
+// @address 0x233de8 ?update@c_overlapped_task@@UAAXK@Z
+// @address 0x233de8 ?failure@c_overlapped_task@@UAAXKKK@Z
+// @address 0x9af20 ?is_signed_in_to_live@c_controller_interface@@QBA_NXZ
+// @address 0x9a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
 #include <ppcintrinsics.h>
 #include <stdlib.h>
 #include <new>
@@ -102,7 +102,7 @@ long c_content_item_overlapped_task::start_content_close(void *overlapped)
     return 0x80004005UL;
 }
 
-// @address 0x2f7008 ?start@c_content_item_overlapped_task@@UAAKPAX@Z
+// @address 0x30ce90 ?start@c_content_item_overlapped_task@@UAAKPAX@Z
 unsigned long c_content_item_overlapped_task::start(void *overlapped)
 {
     unsigned long result;
@@ -128,7 +128,7 @@ unsigned long c_content_item_overlapped_task::start(void *overlapped)
     RtlLeaveCriticalSection(&g_synch_globals.critical_sections[21].critical_section);
     return result;
 }
-// @address 0x2f71d8 ?success@c_content_item_overlapped_task@@UAAXK@Z
+// @address 0x30d060 ?success@c_content_item_overlapped_task@@UAAXK@Z
 void c_content_item_overlapped_task::success(unsigned long return_result)
 {
     if (m_task_type != _content_item_task_type_create) {
@@ -141,7 +141,7 @@ void c_content_item_overlapped_task::success(unsigned long return_result)
             m_content_item->flags.set_bit(1, true);
     }
 }
-// @address 0x2f7258 ?failure@c_content_item_overlapped_task@@UAAXKKK@Z
+// @address 0x30d0e0 ?failure@c_content_item_overlapped_task@@UAAXKKK@Z
 void c_content_item_overlapped_task::failure(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error)
 {
     s_content_item *content_item = m_content_item;
@@ -159,12 +159,12 @@ void c_content_item_overlapped_task::failure(unsigned long calling_result, unsig
         content_item->close(true);
         return;
     default:
-        // match: 0x2f7258: unreachable hint omits dead branch check
+        // match: 0x30d0e0: unreachable hint omits dead branch check
         __assume(0);
     }
 }
 
-// @address 0x2f72a8 ?complete@c_content_item_overlapped_task@@UAAXXZ
+// @address 0x30d130 ?complete@c_content_item_overlapped_task@@UAAXXZ
 void c_content_item_overlapped_task::complete()
 {
     s_content_item *content_item = m_content_item;
@@ -176,7 +176,7 @@ void c_content_item_overlapped_task::complete()
     reset();
 }
 
-// @address 0x2f7330 ?start_content_create@c_content_item_overlapped_task@@AAAKPAX@Z
+// @address 0x30d1b8 ?start_content_create@c_content_item_overlapped_task@@AAAKPAX@Z
 unsigned long c_content_item_overlapped_task::start_content_create(void *overlapped)
 {
     unsigned long creation_flags = m_create_disposition;
@@ -200,7 +200,7 @@ unsigned long c_content_item_overlapped_task::start_content_create(void *overlap
     }
     return 0x80004005UL;
 }
-// @address 0x2f7450 ?start@c_content_enumeration_overlapped_task@@UAAKPAX@Z
+// @address 0x30d2d8 ?start@c_content_enumeration_overlapped_task@@UAAKPAX@Z
 unsigned long c_content_enumeration_overlapped_task::start(void *overlapped)
 {
     int result;
@@ -264,12 +264,12 @@ unsigned long c_content_enumeration_overlapped_task::start(void *overlapped)
     }
     return result;
 }
-// @address 0x2f6f88 ?get_context_string@c_content_enumeration_overlapped_task@@UBAPBDXZ
+// @address 0x30ce10 ?get_context_string@c_content_enumeration_overlapped_task@@UBAPBDXZ
 const char *c_content_enumeration_overlapped_task::get_context_string() const
 {
     return "XContentCreateEnumerator";
 }
-// @address 0x2f6f98 ?get_context_string@c_content_item_overlapped_task@@UBAPBDXZ
+// @address 0x30ce20 ?get_context_string@c_content_item_overlapped_task@@UBAPBDXZ
 const char *c_content_item_overlapped_task::get_context_string() const
 {
     const char *context_string;
@@ -292,7 +292,7 @@ const char *c_content_item_overlapped_task::get_context_string() const
     }
     return context_string;
 }
-// @address 0x2f75e8 ?success@c_content_enumeration_overlapped_task@@UAAXK@Z
+// @address 0x30d480 ?success@c_content_enumeration_overlapped_task@@UAAXK@Z
 void c_content_enumeration_overlapped_task::success(unsigned long return_result)
 {
     bool finished = false;
@@ -324,7 +324,7 @@ void c_content_enumeration_overlapped_task::success(unsigned long return_result)
         m_other_content_count = 0;
     }
 }
-// @address 0x2f76e0 ?failure@c_content_enumeration_overlapped_task@@UAAXKKK@Z
+// @address 0x30d578 ?failure@c_content_enumeration_overlapped_task@@UAAXKKK@Z
 void c_content_enumeration_overlapped_task::failure(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error)
 {
     m_catalogue->dispose_content_item_array();
@@ -337,7 +337,7 @@ static __forceinline void content_catalogue_tasks_delete_item_array(s_content_it
         items[index].close(true);
     overlapped_free(array);
 }
-// @address 0x2f76e8 ?complete@c_content_enumeration_overlapped_task@@UAAXXZ
+// @address 0x30d580 ?complete@c_content_enumeration_overlapped_task@@UAAXXZ
 void c_content_enumeration_overlapped_task::complete()
 {
     if (!(bool)(_rotl(m_flags, 31) & 1)) {
@@ -358,7 +358,7 @@ void c_content_enumeration_overlapped_task::complete()
         g_level_globals.enumerate_dlc_files = true;
     }
 }
-// @address 0x580910 ??1c_marketplace_asset_enumeration_overlapped_task@@UAA@XZ
+// @address 0x596a00 ??1c_marketplace_asset_enumeration_overlapped_task@@UAA@XZ
 c_marketplace_asset_enumeration_overlapped_task::~c_marketplace_asset_enumeration_overlapped_task()
 {
     if (m_enumeration_handle != 0 && m_enumeration_handle != (void *)-1) {
@@ -374,12 +374,12 @@ void c_marketplace_asset_enumeration_overlapped_task::reset()
         m_enumeration_handle = (void *)-1;
     }
 }
-// @address 0x5809b0 ?get_context_string@c_marketplace_asset_enumeration_overlapped_task@@UBAPBDXZ
+// @address 0x596aa0 ?get_context_string@c_marketplace_asset_enumeration_overlapped_task@@UBAPBDXZ
 const char *c_marketplace_asset_enumeration_overlapped_task::get_context_string() const
 {
     return "XMarketplaceCreateAssetEnumerator";
 }
-// @address 0x5809c0 ?start@c_marketplace_asset_enumeration_overlapped_task@@UAAKPAX@Z
+// @address 0x596ab0 ?start@c_marketplace_asset_enumeration_overlapped_task@@UAAKPAX@Z
 unsigned long c_marketplace_asset_enumeration_overlapped_task::start(void *overlapped)
 {
     unsigned long result = 0x80004005;
@@ -403,7 +403,7 @@ unsigned long c_marketplace_asset_enumeration_overlapped_task::start(void *overl
     }
     return result;
 }
-// @address 0x580ac8 ?success@c_marketplace_asset_enumeration_overlapped_task@@UAAXK@Z
+// @address 0x596bb8 ?success@c_marketplace_asset_enumeration_overlapped_task@@UAAXK@Z
 void c_marketplace_asset_enumeration_overlapped_task::success(unsigned long return_result)
 {
     if (return_result == 1) {
@@ -425,26 +425,26 @@ void c_marketplace_asset_enumeration_overlapped_task::complete()
         m_enumeration_buffer = 0;
     }
 }
-// @address 0x580b30 ?is_result_successful@c_marketplace_asset_enumeration_overlapped_task@@UAA_NKKK@Z
+// @address 0x596cd0 ?is_result_successful@c_marketplace_asset_enumeration_overlapped_task@@UAA_NKKK@Z
 bool c_marketplace_asset_enumeration_overlapped_task::is_result_successful(
     unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error)
 {
     return (calling_result == 0 || calling_result == 997) &&
         ((overlapped_error == 0 && overlapped_extended_error == 0) || (overlapped_error == 1627 && overlapped_extended_error == 0x80070012));
 }
-// @address 0x580b30 ?is_result_successful@c_content_enumeration_overlapped_task@@UAA_NKKK@Z
+// @address 0x596cd0 ?is_result_successful@c_content_enumeration_overlapped_task@@UAA_NKKK@Z
 bool c_content_enumeration_overlapped_task::is_result_successful(
     unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error)
 {
     return (calling_result == 0 || calling_result == 997) &&
         ((overlapped_error == 0 && overlapped_extended_error == 0) || (overlapped_error == 1627 && overlapped_extended_error == 0x80070012));
 }
-// @address 0x580b80 ?get_context_string@c_marketplace_request_consume_assets_task@@UBAPBDXZ
+// @address 0x596d20 ?get_context_string@c_marketplace_request_consume_assets_task@@UBAPBDXZ
 const char *c_marketplace_request_consume_assets_task::get_context_string() const
 {
     return "XMarketplaceConsumeAssets";
 }
-// @address 0x580bf8 ?get_context_string@c_marketplace_consume_assets_task@@UBAPBDXZ
+// @address 0x596d98 ?get_context_string@c_marketplace_consume_assets_task@@UBAPBDXZ
 const char *c_marketplace_consume_assets_task::get_context_string() const
 {
     return "XShowMarketplaceDownloadItemsUI";

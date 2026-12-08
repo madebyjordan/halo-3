@@ -1,6 +1,6 @@
 // blamlibxbox/scenario_map_variant.obj: from the records 0x1ce478 0x1ce628 0x1ce7e8 0x1ce8d0 0x1ce960 0x1cecb8 0x1cef80 0x1cf728 0x1cf8f0 0x1cfe20 0x1cfe70 0x1cff58 0x1d0388 0x1d08b0 0x1d0c48 0x1d0e00 0x1d0f88 0x1d11f8 0x1d1650 0x1d1a18 0x1d1ab0 0x1d1f20 0x1d20b8 0x1d2180 0x1d23f0 0x1d24c8 0x1d2758 0x1d2810 0x1d2878 0x1d2928 0x1d3140 0x1d3820 0x1d4038 0x1d4480 0x1d44e0 0x1d46a0 0x1d4930 0x1d4a28 0x1d4ed0 0x1d53b8
 // @compiler xdk6021
-// @address 0x7c5d34 k_null_rectangle3d_storage
+// @address 0x7e67ac k_null_rectangle3d_storage
 // @flags /TP /O2 /Oc
 #include "objects/object_name_list.h"
 #include "scenario/scenario_map_variant_externs.h"
@@ -78,30 +78,30 @@
 #include "scenario/scenario_map_variant_types.h"
 #include "game/player_in_game_iterator.h"
 #include "scenario/scenario_objects.h"
-// @address 0x1cff58 ?encode@c_map_variant@@QBAXPAVc_bitstream@@@Z
-// @address 0x221030 ?compare_axes@c_bitstream@@SA_NPBTreal_vector3d@@000@Z
-// @address 0x19f058 ?security_calculate_hash@@YA_NPBDK_NPAUs_network_http_request_hash@@@Z
-// @address 0x3ade48 ?simulation_compare_quantized_positions@@YA_NPBTreal_point3d@@0JPBTreal_rectangle3d@@@Z
-// @address 0x1ce7e8 map_variant_set_placement_properties
-// @address 0x1ce8d0 ??0c_map_variant@@QAA@XZ
-// @address 0x1ce960 ?create_default@c_map_variant@@QAAXW4e_map_id@@@Z
-// @address 0x1cecb8 map_variant_compute_unique_id
-// @address 0x1cf8f0 ?initialize_for_scenario@c_map_variant@@QAAXXZ
-// @address 0x1d0f88 ?adjust_active_object_count@c_map_variant@@QAAXJJ@Z
-// @address 0x1d11f8 ?register_scenario_object@c_map_variant@@QAA_NJ_N@Z
-// @address 0x1d1650 ?register_object@c_map_variant@@QAAXJJ@Z
-// @address 0x1d1a18 map_variant_set_scenario_object_removed
-// @address 0x1d20b8 ?get_variant_object_datum@c_map_variant@@QBA_NJPAUs_variant_object_datum@@@Z
-// @address 0x1d2758 ?set_variant_object_datum@c_map_variant@@QAAXJPBUs_variant_object_datum@@_N@Z
-// @address 0x1d2810 ?get_object_index@c_map_variant@@QBAJW4e_object_type@@J@Z
-// @address 0x1d2878 ?get_object_scenario_properties@c_map_variant@@QAA_NJPAW4e_object_type@@PAJ@Z
-// @address 0x1d2928 map_variant_try_and_get_multiplayer_properties
-// @address 0x1d4038 ?save_to@c_map_variant@@QBAXPAV1@@Z
-// @address 0x1d4480 ?apply_multiplayer_properties@c_map_variant@@QBAXJJ@Z
-// @address 0x1d44e0 ?apply_multiplayer_properties@c_map_variant@@QBAXPBUs_variant_multiplayer_object_properties_definition@@J@Z
-// @address 0x1d46a0 ?setup_object_properties@c_map_variant@@SAXPAUs_variant_object_datum@@@Z
-// @address 0x1d4930 ?map_variant_set_placement_marker_visibility@@YAXPAVc_map_variant@@_N@Z
-// @address 0x1d53b8 ?scenario_multiplayer_object_properties_try_and_get@@YAPBUs_scenario_multiplayer_object_properties@@W4e_object_type@@J@Z
+// @address 0x1dfdb0 ?encode@c_map_variant@@QBAXPAVc_bitstream@@@Z
+// @address 0x231b78 ?compare_axes@c_bitstream@@SA_NPBTreal_vector3d@@000@Z
+// @address 0x1aefc8 ?security_calculate_hash@@YA_NPBDK_NPAUs_network_http_request_hash@@@Z
+// @address 0x3c4258 ?simulation_compare_quantized_positions@@YA_NPBTreal_point3d@@0JPBTreal_rectangle3d@@@Z
+// @address 0x1de618 map_variant_set_placement_properties
+// @address 0x1de700 ??0c_map_variant@@QAA@XZ
+// @address 0x1de790 ?create_default@c_map_variant@@QAAXW4e_map_id@@@Z
+// @address 0x1deae8 map_variant_compute_unique_id
+// @address 0x1df748 ?initialize_for_scenario@c_map_variant@@QAAXXZ
+// @address 0x1e0de0 ?adjust_active_object_count@c_map_variant@@QAAXJJ@Z
+// @address 0x1e1050 ?register_scenario_object@c_map_variant@@QAA_NJ_N@Z
+// @address 0x1e14a8 ?register_object@c_map_variant@@QAAXJJ@Z
+// @address 0x1e1870 map_variant_set_scenario_object_removed
+// @address 0x1e1f10 ?get_variant_object_datum@c_map_variant@@QBA_NJPAUs_variant_object_datum@@@Z
+// @address 0x1e25b0 ?set_variant_object_datum@c_map_variant@@QAAXJPBUs_variant_object_datum@@_N@Z
+// @address 0x1e2668 ?get_object_index@c_map_variant@@QBAJW4e_object_type@@J@Z
+// @address 0x1e26d0 ?get_object_scenario_properties@c_map_variant@@QAA_NJPAW4e_object_type@@PAJ@Z
+// @address 0x1e2780 map_variant_try_and_get_multiplayer_properties
+// @address 0x1e3e90 ?save_to@c_map_variant@@QBAXPAV1@@Z
+// @address 0x1e42d8 ?apply_multiplayer_properties@c_map_variant@@QBAXJJ@Z
+// @address 0x1e4338 ?apply_multiplayer_properties@c_map_variant@@QBAXPBUs_variant_multiplayer_object_properties_definition@@J@Z
+// @address 0x1e44f8 ?setup_object_properties@c_map_variant@@SAXPAUs_variant_object_datum@@@Z
+// @address 0x1e4788 ?map_variant_set_placement_marker_visibility@@YAXPAVc_map_variant@@_N@Z
+// @address 0x1e5210 ?scenario_multiplayer_object_properties_try_and_get@@YAPBUs_scenario_multiplayer_object_properties@@W4e_object_type@@J@Z
 
 struct s_variant_multiplayer_object_properties_definition;
 class c_bitstream;
@@ -139,7 +139,7 @@ struct s_datum;
 #define SCENARIO_MAP_VARIANT_QUOTA_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define SCENARIO_MAP_VARIANT_QUOTA_MIN(a, b) ((a) < (b) ? (a) : (b))
 struct cache_file_tag_instance;
-// @address 0x2251c k_real_zero_storage
+// @tu0-address 0x2251c k_real_zero_storage
 struct s_network_http_request_hash;
 
 
@@ -371,7 +371,7 @@ void c_map_variant::initialize_for_scenario()
 }
 
 
-// @address 0x1cfe20 map_variant_find_quota_index
+// @address 0x1dfc78 map_variant_find_quota_index
 long map_variant_find_quota_index(c_map_variant *map_variant, long definition_index)
 {
   long result = -1;
@@ -394,7 +394,7 @@ long map_variant_find_quota_index(c_map_variant *map_variant, long definition_in
 struct s_saved_game_item_metadata_packed;
 
 // 0x1d08b0
-// @address 0x1d08b0 map_variant_reset_transient_state
+// @address 0x1e0708 map_variant_reset_transient_state
 bool map_variant_reset_transient_state(c_map_variant *map_variant, c_map_variant *other)
 {
   bool result = true;
@@ -450,7 +450,7 @@ bool map_variant_reset_transient_state(c_map_variant *map_variant, c_map_variant
 struct s_map_variant_validation;
 
 // 0x1d0e00
-// @address 0x1d0e00 map_variant_can_create_scenario_object
+// @address 0x1e0c58 map_variant_can_create_scenario_object
 bool map_variant_can_create_scenario_object(c_map_variant *map_variant, e_object_type object_type, long scenario_index,
     s_variant_multiplayer_object_properties_definition *properties)
 {
@@ -685,7 +685,7 @@ static __forceinline void scenario_map_variant_object_get_entity_index(long obje
   }
 }
 
-// @address 0x1d4a28 map_variant_encode_simulation_chunk
+// @address 0x1e4880 map_variant_encode_simulation_chunk
 bool map_variant_encode_simulation_chunk(c_map_variant *map_variant, long chunk_index, unsigned long *update_mask, long state_count,
     s_map_variant_object_simulation_state *states)
 {
@@ -1047,7 +1047,7 @@ static __forceinline real_point3d *scenario_map_variant_point_from_vector3d(cons
 struct s_location;
 
 
-// @address 0x1cf728 map_variant_update_parented_object_position
+// @address 0x1df580 map_variant_update_parented_object_position
 void map_variant_update_parented_object_position(c_map_variant *map_variant, long placement_index)
 {
   if (map_variant_is_valid((const s_map_variant_validation *)map_variant) && !game_simulation::game_is_predicted()) {
@@ -1093,7 +1093,7 @@ void map_variant_update_parented_object_position(c_map_variant *map_variant, lon
 
 
 
-// @address 0x1d0c48 map_variant_test_equal
+// @address 0x1e0aa0 map_variant_test_equal
 extern "C" unsigned char map_variant_test_equal(const c_map_variant *map_variant)
 {
   unsigned char first_buffer[sizeof(c_map_variant)];
@@ -1127,7 +1127,7 @@ extern "C" unsigned char map_variant_test_equal(const c_map_variant *map_variant
 }
 
 // 0x1d1f20
-// @address 0x1d1f20 map_variant_get_object_transform
+// @address 0x1e1d78 map_variant_get_object_transform
 void map_variant_get_object_transform(c_map_variant *map_variant, long variant_object_index, real_point3d *position, real_vector3d *forward, real_vector3d *up)
 {
   if (variant_object_index >= 0 && variant_object_index < map_variant->m_number_of_variant_objects) {
@@ -1183,7 +1183,7 @@ bool c_map_variant::get_variant_object_datum(long object_index, s_variant_object
 
 
 
-// @address 0x1d2180 map_variant_set_object_parent
+// @address 0x1e1fd8 map_variant_set_object_parent
 extern "C" void map_variant_set_object_parent(long object_index, long parent_object_index)
 {
   scenario *scenario_data = global_scenario;
@@ -1238,7 +1238,7 @@ static __forceinline long scenario_map_variant_object_index_from_name(short name
   return result;
 }
 
-// @address 0x1d23f0 map_variant_set_object_parent_from_name
+// @address 0x1e2248 map_variant_set_object_parent_from_name
 extern "C" void map_variant_set_object_parent_from_name(c_map_variant *map_variant, long placement_index)
 {
   s_variant_object_datum *placement = &map_variant->objects[placement_index];
@@ -1267,7 +1267,7 @@ static __forceinline const s_variant_object_datum *scenario_map_variant_try_get_
   return result;
 }
 
-// @address 0x1d24c8 map_variant_update_object_parents
+// @address 0x1e2320 map_variant_update_object_parents
 extern "C" void map_variant_update_object_parents(c_map_variant *map_variant)
 {
   for (long index = 0; index < map_variant->m_number_of_scenario_objects; index++) {
@@ -1491,14 +1491,14 @@ void c_map_variant::encode(c_bitstream *packet) const
   }
 }
 
-// @address 0x1ce478 ?find_definition_index@c_map_variant@@SAXJJJ@Z
+// @address 0x1de2a8 ?find_definition_index@c_map_variant@@SAXJJJ@Z
 
 void c_map_variant::find_definition_index(long object_index, long placement_index, long notify)
 {
   game_globals_storage *game = tls_game_globals();
   if (game->options.game_mode == 2) {
     s_object_datum *object = datum_get<s_object_header>(tls_object_header_data(), object_index)->datum;
-    // match: 0x1ce478: a zero-code web for the widened offset orders the TLS base before the variant pointer (r29, r28)
+    // match: 0x1de2a8: a zero-code web for the widened offset orders the TLS base before the variant pointer (r29, r28)
     const unsigned long &multiplayer_data_offset = (unsigned short)object->multiplayer_data_offset;
     if (multiplayer_data_offset != 0xffff) {
       if (object->scenario_datum_index != -1) {
@@ -1540,7 +1540,7 @@ void c_map_variant::find_definition_index(long object_index, long placement_inde
 }
 
 // 0x1cfe70
-// @address 0x1cfe70 map_variant_detach_object
+// @address 0x1dfcc8 map_variant_detach_object
 void map_variant_detach_object(c_map_variant *map_variant, long object_index)
 {
   s_object_datum *object = object_get(object_index);
@@ -1562,7 +1562,7 @@ void map_variant_detach_object(c_map_variant *map_variant, long object_index)
 }
 
 // 0x1d1ab0
-// @address 0x1d1ab0 ?remove_object@c_map_variant@@QAAXJW4e_object_removal_origin@@@Z
+// @address 0x1e1908 ?remove_object@c_map_variant@@QAAXJW4e_object_removal_origin@@@Z
 void c_map_variant::remove_object(long variant_object_index, e_object_removal_origin origin)
 {
   if (variant_object_index != -1 && variant_object_index >= 0 && variant_object_index < m_number_of_variant_objects) {
@@ -1616,7 +1616,7 @@ void c_map_variant::remove_object(long variant_object_index, e_object_removal_or
   }
 }
 
-// @address 0x1d3140 ?map_variant_update_flag_bomb_placements@@YAXPAVc_map_variant@@J@Z
+// @address 0x1e2f98 ?map_variant_update_flag_bomb_placements@@YAXPAVc_map_variant@@J@Z
 void map_variant_update_flag_bomb_placements(c_map_variant *map_variant, long game_engine)
 {
   long teams = 0;
@@ -1792,7 +1792,7 @@ void map_variant_update_flag_bomb_placements(c_map_variant *map_variant, long ga
 }
 
 
-// @address 0x1d3820 map_variant_reset_from_encoding
+// @address 0x1e3678 map_variant_reset_from_encoding
 extern "C" void map_variant_reset_from_encoding(c_map_variant *map_variant)
 {
   struct { unsigned char data[0x7000]; long tail[2]; } buffer;
@@ -1812,7 +1812,7 @@ extern "C" void map_variant_reset_from_encoding(c_map_variant *map_variant)
 // the state of one variant object as the simulation applies it (decode direction)
 
 // 0x1d4ed0
-// @address 0x1d4ed0 map_variant_decode_simulation_chunk
+// @address 0x1e4d28 map_variant_decode_simulation_chunk
 bool map_variant_decode_simulation_chunk(c_map_variant *map_variant, long chunk_index, unsigned long update_mask, long state_count,
     const s_map_variant_object_simulation_decode_state *states)
 {
@@ -1967,7 +1967,7 @@ static __forceinline void scenario_map_variant_read_small_raw_data(c_bitstream *
     *bytes = (unsigned char)(value >> 56);
 }
 
-// @address 0x1d0388 map_variant_decode
+// @address 0x1e01e0 map_variant_decode
 extern "C" unsigned char map_variant_decode(c_map_variant *map_variant, c_bitstream *packet)
 {
   saved_game_files_decode_metadata((s_saved_game_item_metadata_packed *)&map_variant->m_metadata, packet);
@@ -2059,7 +2059,7 @@ extern "C" unsigned char map_variant_decode(c_map_variant *map_variant, c_bitstr
   return valid;
 }
 
-// @address 0x1ce628 ?map_variant_create_helper_object@@YAXJ@Z
+// @address 0x1de458 ?map_variant_create_helper_object@@YAXJ@Z
 void map_variant_create_helper_object(long placement_index)
 {
     if (game_engine_get() && game_engine_get()->get_type() == 5 && placement_index != -1)
@@ -2088,7 +2088,7 @@ void map_variant_create_helper_object(long placement_index)
     }
 }
 
-// @address 0x1cef80 map_variant_initialize_for_new_map
+// @address 0x1dedb0 map_variant_initialize_for_new_map
 extern "C" void map_variant_initialize_for_new_map(c_map_variant *map_variant)
 {
   c_object_iterator<s_object_datum> iterator;

@@ -1,29 +1,29 @@
 // hkinternal/hk3AxisSweep.obj: from the records 0x67bb38 0x67bb70 0x67bb98 0x67bbc0 0x67bbe0 0x67bce8 0x67bda8 0x67be30 0x67be38 0x67bea8 0x67bf68 0x67bf70 0x67c1a8 0x67c248 0x67c450 0x67c460 0x67c480 0x67c5f0 0x67c658 0x67c6c0 0x67c790 0x67c878 0x67c958 0x67ca90 0x67ccb8 0x67d098 0x67d5a0 0x67d650 0x67d668 0x67dd28 0x67df20 0x67e120 0x67ef08 0x67fb68 0x680808 0x680e00 0x681370 0x6816b0 0x681b50 0x681ba0 0x681cb0 0x6822d0 0x682780 0x682e70 0x682ff0 0x6830f0
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x67bb38 ?mem_zero16@@YAXPAXH@Z
-// @address 0x67bb70 ?static_flip_bit@@YAXPAIH@Z
-// @address 0x67bb98 ?static_clear_bit@@YAXPAIH@Z
-// @address 0x67bbc0 ?static_is_bit_set@@YAHPAIH@Z
-// @address 0x67bce8 ?fix_nodes_after_delete@phys_axis_sweep@@IAAXPAVphys_sweep_node@1@HAAV21@@Z
-// @address 0x67be38 ?find@phys_sweep_axis@phys_axis_sweep@@QBAPBVphys_sweep_endpoint@2@PBV32@0G@Z
-// @address 0x67bf68 ?get_original_aabb@phys_axis_sweep@@QBAABVphys_aabb@@XZ
-// @address 0x67c1a8 ?remove@phys_sweep_axis@phys_axis_sweep@@QAAXHH@Z
-// @address 0x67c248 ?set_bits_from_x_interval@phys_axis_sweep@@IBAXHHABVphys_sweep_node@1@GPAI@Z
-// @address 0x67c450 ?get_object_count@phys_axis_sweep@@UAAHXZ
-// @address 0x67c460 ?get_aabb_cache_size@phys_axis_sweep@@UBAHXZ
-// @address 0x67c5f0 ?begin_overlap@phys_axis_sweep@@SIXAAVphys_sweep_node@1@0AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
-// @address 0x67c658 ?end_overlap@phys_axis_sweep@@SIXAAVphys_sweep_node@1@0AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
-// @address 0x67c6c0 ?begin_overlap_check_marker@phys_axis_sweep@@SIXPAVphys_sweep_marker@1@AAVphys_sweep_node@1@H1AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
-// @address 0x67c958 ?insert@phys_sweep_axis@phys_axis_sweep@@QAAXPAVphys_sweep_node@2@HGGAAG1@Z
-// @address 0x67ca90 ?requery_single_object@phys_axis_sweep@@UBAXPBVphys_broadphase_handle@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
-// @address 0x67d5a0 ?get_all_aabbs@phys_axis_sweep@@UAAXAAV?$phys_array@Vphys_aabb@@@@@Z
-// @address 0x67d650 ?get_handle_aabb@phys_axis_sweep@@UBAXPBVphys_broadphase_handle@@AAVphys_aabb@@@Z
-// @address 0x681b50 ?phys_axis_sweep16_create_broadphase@@YAPAVphys_broadphase@@ABVphys_vec4@@0H@Z
-// match: 0x680808: trivial vector storage preserves the calibration AABB scalar-store/splat dependencies.
+// @address 0x691e58 ?mem_zero16@@YAXPAXH@Z
+// @address 0x691e90 ?static_flip_bit@@YAXPAIH@Z
+// @address 0x691eb8 ?static_clear_bit@@YAXPAIH@Z
+// @address 0x691ee0 ?static_is_bit_set@@YAHPAIH@Z
+// @address 0x692008 ?fix_nodes_after_delete@phys_axis_sweep@@IAAXPAVphys_sweep_node@1@HAAV21@@Z
+// @address 0x692158 ?find@phys_sweep_axis@phys_axis_sweep@@QBAPBVphys_sweep_endpoint@2@PBV32@0G@Z
+// @address 0x692288 ?get_original_aabb@phys_axis_sweep@@QBAABVphys_aabb@@XZ
+// @address 0x6924c8 ?remove@phys_sweep_axis@phys_axis_sweep@@QAAXHH@Z
+// @address 0x692568 ?set_bits_from_x_interval@phys_axis_sweep@@IBAXHHABVphys_sweep_node@1@GPAI@Z
+// @address 0x692770 ?get_object_count@phys_axis_sweep@@UAAHXZ
+// @address 0x692780 ?get_aabb_cache_size@phys_axis_sweep@@UBAHXZ
+// @address 0x692910 ?begin_overlap@phys_axis_sweep@@SIXAAVphys_sweep_node@1@0AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x692978 ?end_overlap@phys_axis_sweep@@SIXAAVphys_sweep_node@1@0AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x6929e0 ?begin_overlap_check_marker@phys_axis_sweep@@SIXPAVphys_sweep_marker@1@AAVphys_sweep_node@1@H1AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x692c78 ?insert@phys_sweep_axis@phys_axis_sweep@@QAAXPAVphys_sweep_node@2@HGGAAG1@Z
+// @address 0x692db0 ?requery_single_object@phys_axis_sweep@@UBAXPBVphys_broadphase_handle@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x6938c0 ?get_all_aabbs@phys_axis_sweep@@UAAXAAV?$phys_array@Vphys_aabb@@@@@Z
+// @address 0x693970 ?get_handle_aabb@phys_axis_sweep@@UBAXPBVphys_broadphase_handle@@AAVphys_aabb@@@Z
+// @address 0x697e70 ?phys_axis_sweep16_create_broadphase@@YAPAVphys_broadphase@@ABVphys_vec4@@0H@Z
+// match: 0x696b28: trivial vector storage preserves the calibration AABB scalar-store/splat dependencies.
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 #include "cseries/crt_xdk.h"
-// @address 0x6830f0 ??_Gphys_axis_sweep@@UAAPAXI@Z
+// @address 0x699410 ??_Gphys_axis_sweep@@UAAPAXI@Z
 #include "phys/phys_base_types.h"
 #include "phys/phys_broadphase_cast_collector.h"
 #include "phys/phys_memory_class.h"
@@ -43,7 +43,7 @@
 #include "phys/phys_collide.h"
 #include "phys/phys_algorithm.h"
 
-// @address 0x726470 ?s_axis_max_value@phys_axis_sweep@@2PAMA
+// @address 0x746470 ?s_axis_max_value@phys_axis_sweep@@2PAMA
 __declspec(align(16)) float phys_axis_sweep::s_axis_max_value[4] = { 65532.0f, 65532.0f, 65532.0f, 65532.0f };
 const int phys_axis_sweep::phys_sweep_node::s_memberOffsets[6] = { 8, 10, 0, 4, 2, 6 };
 
@@ -133,7 +133,7 @@ void phys_axis_sweep::phys_sweep_axis::remove(int sweep_min_index, int sweep_max
     }
 }
 
-// @address 0x67bbe0 ?fix_nodes_after_insert@phys_axis_sweep@@IAAXPAVphys_sweep_node@1@HAAV21@@Z
+// @address 0x691f00 ?fix_nodes_after_insert@phys_axis_sweep@@IAAXPAVphys_sweep_node@1@HAAV21@@Z
 void phys_axis_sweep::fix_nodes_after_insert(phys_sweep_node *nodes, int sweep_node_count, phys_sweep_node &new_sweep_node)
 {
     __declspec(align(16)) phys_sweep_node min_node;
@@ -406,7 +406,7 @@ void phys_axis_sweep::get_handle_aabb(const phys_broadphase_handle *handle, phys
 }
 
 
-// @address 0x67dd28 ?gather_memory_stats@phys_axis_sweep@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x694048 ?gather_memory_stats@phys_axis_sweep@@UBAXPAVphys_statistics_collector@@@Z
 void phys_axis_sweep::gather_memory_stats(phys_statistics_collector *collector) const
 {
   collector->begin_stats_object("3AxisSweep", phys_statistics_collector::stat_category_engine, this);
@@ -429,12 +429,12 @@ phys_broadphase *phys_axis_sweep16_create_broadphase(const phys_vec4 &min, const
     return new phys_axis_sweep(min, max, sweep_marker_count);
 }
 
-// @address 0x682ff0 ??$quick_sort_recursive@Uvalue_int_pair@phys_axis_sweep@@V?$less@Uvalue_int_pair@phys_axis_sweep@@@phys_algorithm@@@phys_algorithm@@YAXPAUvalue_int_pair@phys_axis_sweep@@HHV?$less@Uvalue_int_pair@phys_axis_sweep@@@0@@Z
+// @address 0x699310 ??$quick_sort_recursive@Uvalue_int_pair@phys_axis_sweep@@V?$less@Uvalue_int_pair@phys_axis_sweep@@@phys_algorithm@@@phys_algorithm@@YAXPAUvalue_int_pair@phys_axis_sweep@@HHV?$less@Uvalue_int_pair@phys_axis_sweep@@@0@@Z
 template void phys_algorithm::quick_sort_recursive<
     phys_axis_sweep::value_int_pair, phys_algorithm::less<phys_axis_sweep::value_int_pair> >(
         phys_axis_sweep::value_int_pair *, int, int, phys_algorithm::less<phys_axis_sweep::value_int_pair>);
 
-// @address 0x67bea8 ?shift_broadphase@phys_axis_sweep@@UAAXABVphys_vec4@@AAV2@AAV?$phys_array@PAVphys_broadphase_handle@@@@@Z
+// @address 0x6921c8 ?shift_broadphase@phys_axis_sweep@@UAAXABVphys_vec4@@AAV2@AAV?$phys_array@PAVphys_broadphase_handle@@@@@Z
 void phys_axis_sweep::shift_broadphase(const phys_vec4 &shift_distance, phys_vec4 &effective_shift_out,
     phys_array<phys_broadphase_handle*> &new_collision_pairs)
 {
@@ -449,7 +449,7 @@ void phys_axis_sweep::shift_broadphase(const phys_vec4 &shift_distance, phys_vec
     effective_shift_out.m_simd_quad = __vxor(effective_object_shift.m_simd_quad, k_phys_axis_sweep_negate_mask);
 }
 
-// @address 0x67c878 ?remove_node_batch@phys_sweep_axis@phys_axis_sweep@@QAAXPAVphys_sweep_node@2@HABV?$phys_fixed_array@H@@@Z
+// @address 0x692b98 ?remove_node_batch@phys_sweep_axis@phys_axis_sweep@@QAAXPAVphys_sweep_node@2@HABV?$phys_fixed_array@H@@@Z
 void phys_axis_sweep::phys_sweep_axis::remove_node_batch(phys_sweep_node *nodes, int axis, const phys_fixed_array<int> &node_relocations)
 {
     const phys_sweep_endpoint *endpoints_end = m_sweep_endpoints.end();
@@ -469,7 +469,7 @@ void phys_axis_sweep::phys_sweep_axis::remove_node_batch(phys_sweep_node *nodes,
     m_sweep_endpoints.set_array_size(write_idx);
 }
 
-// @address 0x67c480 ?get_aabb_from_node@phys_axis_sweep@@IBAXABVphys_sweep_node@1@AAVphys_aabb@@@Z
+// @address 0x6927a0 ?get_aabb_from_node@phys_axis_sweep@@IBAXABVphys_sweep_node@1@AAVphys_aabb@@@Z
 void phys_axis_sweep::get_aabb_from_node(const phys_sweep_node &node, phys_aabb &aabb) const
 {
     phys_vec4 aabb_mins_vec;
@@ -486,7 +486,7 @@ void phys_axis_sweep::get_aabb_from_node(const phys_sweep_node &node, phys_aabb 
     aabb.m_max_limit = aabb_max_corner;
 }
 
-// @address 0x67df20 ?shift_all_objects@phys_axis_sweep@@UAAXABVphys_vec4@@AAV2@AAV?$phys_array@PAVphys_broadphase_handle@@@@@Z
+// @address 0x694240 ?shift_all_objects@phys_axis_sweep@@UAAXABVphys_vec4@@AAV2@AAV?$phys_array@PAVphys_broadphase_handle@@@@@Z
 void phys_axis_sweep::shift_all_objects(const phys_vec4 &shift_distance, phys_vec4 &effective_shift_out,
     phys_array<phys_broadphase_handle*> &new_collision_pairs)
 {
@@ -519,7 +519,7 @@ void phys_axis_sweep::shift_all_objects(const phys_vec4 &shift_distance, phys_ve
     }
 }
 
-// @address 0x67bf70 ?merge_endpoint_batch@phys_sweep_axis@phys_axis_sweep@@QAAXPAVphys_sweep_node@2@HHHPAVphys_sweep_endpoint@2@@Z
+// @address 0x692290 ?merge_endpoint_batch@phys_sweep_axis@phys_axis_sweep@@QAAXPAVphys_sweep_node@2@HHHPAVphys_sweep_endpoint@2@@Z
 void phys_axis_sweep::phys_sweep_axis::merge_endpoint_batch(phys_sweep_node *nodes, int new_endpoints_idx, int sweep_new_count,
     int axis, phys_sweep_endpoint *scratch)
 {
@@ -574,7 +574,7 @@ void phys_axis_sweep::phys_sweep_axis::merge_endpoint_batch(phys_sweep_node *nod
     }
 }
 
-// @address 0x681370 ?compute_bounds_cache_internal@phys_axis_sweep@@IBAXABV?$phys_array@PBVphys_sweep_node@phys_axis_sweep@@@@PAD@Z
+// @address 0x697690 ?compute_bounds_cache_internal@phys_axis_sweep@@IBAXABV?$phys_array@PBVphys_sweep_node@phys_axis_sweep@@@@PAD@Z
 void phys_axis_sweep::compute_bounds_cache_internal(const phys_array<const phys_sweep_node *> &overlap_nodes, char *bounds_cache_out) const
 {
     phys_sweep_axis *axis = reinterpret_cast<phys_sweep_axis *>(bounds_cache_out);
@@ -618,7 +618,7 @@ void phys_axis_sweep::compute_bounds_cache_internal(const phys_array<const phys_
     axis[2].m_sweep_endpoints.push_back_unchecked(ep);
 }
 
-// @address 0x682e70 ?compute_bounds_cache@phys_axis_sweep@@UBAXABV?$phys_array@PAVphys_collider@@@@PAD@Z
+// @address 0x699190 ?compute_bounds_cache@phys_axis_sweep@@UBAXABV?$phys_array@PAVphys_collider@@@@PAD@Z
 void phys_axis_sweep::compute_bounds_cache(const phys_array<phys_collider *> &colliders, char *bounds_cache_out) const
 {
     phys_axis_sweep_overlaps overlap_nodes(colliders.getSize());
@@ -629,7 +629,7 @@ void phys_axis_sweep::compute_bounds_cache(const phys_array<phys_collider *> &co
 }
 
 
-// @address 0x67c790 ?end_overlap_check_marker@phys_axis_sweep@@SIXPAVphys_sweep_marker@1@AAVphys_sweep_node@1@H1AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x692ab0 ?end_overlap_check_marker@phys_axis_sweep@@SIXPAVphys_sweep_marker@1@AAVphys_sweep_node@1@H1AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
 void __fastcall phys_axis_sweep::end_overlap_check_marker(
     phys_sweep_marker *markers, phys_sweep_node &sweep_node_a, int sweep_node_idx, phys_sweep_node &sweep_node_b,
         phys_array<phys_broadphase_handle_pair> &pairs)
@@ -645,7 +645,7 @@ void __fastcall phys_axis_sweep::end_overlap_check_marker(
     }
 }
 
-// @address 0x681ba0 ??1phys_axis_sweep@@UAA@XZ
+// @address 0x697ec0 ??1phys_axis_sweep@@UAA@XZ
 phys_axis_sweep::~phys_axis_sweep()
 {
     for (int i = 0; i < m_sweep_marker_count; i++) {
@@ -653,8 +653,8 @@ phys_axis_sweep::~phys_axis_sweep()
     }
     phys_free_memory<phys_sweep_marker>(m_markers);
 }
-// @address 0xf40 ?phys_axis_sweep_min_val@?1??convert_vector_to_int@phys_axis_sweep@@QBAXABVphys_vec4@@PAI@Z@4QBMB
-// @address 0xf40 ?phys_axis_sweep_min_val@?1??convert_aabb_to_int@phys_axis_sweep@@QBAXABVphys_aabb@@AAUphys_sweep_aabb@2@@Z@4QBMB
+// @address 0x17760 ?phys_axis_sweep_min_val@?1??convert_vector_to_int@phys_axis_sweep@@QBAXABVphys_vec4@@PAI@Z@4QBMB
+// @address 0x17760 ?phys_axis_sweep_min_val@?1??convert_aabb_to_int@phys_axis_sweep@@QBAXABVphys_aabb@@AAUphys_sweep_aabb@2@@Z@4QBMB
 // @address 0x176f0 k_phys_axis_sweep_conversion_bias
 // @rdata 0x820176f0..0x82017700
 const __vector4 k_phys_axis_sweep_conversion_bias = { 65536.0f, 65536.0f, 65536.0f, 65536.0f };
@@ -662,7 +662,7 @@ const __vector4 k_phys_axis_sweep_conversion_bias = { 65536.0f, 65536.0f, 65536.
 // @address 0x17710 k_phys_axis_sweep_select_masks
 // @address 0x17740 k_phys_axis_sweep_endpoint_mask
 // @address 0x17750 k_phys_axis_sweep_component_indices
-// @rdata 0x82017710..0x82017760
+// @rdata 0x82017710..0x82017770
 __declspec(align(16)) const unsigned int k_phys_axis_sweep_select_masks[3][4] = {
     { 0xffffffff, 0, 0, 0 },
     { 0, 0xffffffff, 0, 0 },
@@ -738,7 +738,7 @@ __forceinline void phys_axis_sweep::convert_aabb_to_int(const phys_aabb &aabb, p
     aabb_out.m_max_limit[1] = ma.as_u16[1] | 1;
     aabb_out.m_max_limit[2] = ma.as_u16[2] | 1;
 }
-// @address 0x67ccb8 ?add_broadphase_object@phys_axis_sweep@@UAAXPAVphys_broadphase_handle@@ABVphys_aabb@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x692fd8 ?add_broadphase_object@phys_axis_sweep@@UAAXPAVphys_broadphase_handle@@ABVphys_aabb@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
 void phys_axis_sweep::add_broadphase_object(class phys_broadphase_handle *object, class phys_aabb const &aabb_in,
     class phys_array<class phys_broadphase_handle_pair> &new_pairs)
 {
@@ -933,7 +933,7 @@ static __forceinline void phys_axis_sweep_update_aabb(phys_axis_sweep *sweep, ph
         aabb.m_max_limit[2], new_pairs, sweep_removed_pairs);
 }
 
-// @address 0x67e120 ?update_aabbs@phys_axis_sweep@@UAAXQAPAVphys_broadphase_handle@@PBVphys_aabb@@HAAV?$phys_array@Vphys_broadphase_handle_pair@@@@2@Z
+// @address 0x694440 ?update_aabbs@phys_axis_sweep@@UAAXQAPAVphys_broadphase_handle@@PBVphys_aabb@@HAAV?$phys_array@Vphys_broadphase_handle_pair@@@@2@Z
 void phys_axis_sweep::update_aabbs(phys_broadphase_handle *objects[], const phys_aabb *aabb_list, int sweep_object_count,
     phys_array<phys_broadphase_handle_pair> &sweep_added_pairs, phys_array<phys_broadphase_handle_pair> &erased_sweep_pairs)
 {
@@ -948,7 +948,7 @@ void phys_axis_sweep::update_aabbs(phys_broadphase_handle *objects[], const phys
     }
 }
 
-// @address 0x67d098 ?remove_broadphase_object@phys_axis_sweep@@UAAXPAVphys_broadphase_handle@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x6933b8 ?remove_broadphase_object@phys_axis_sweep@@UAAXPAVphys_broadphase_handle@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
 void phys_axis_sweep::remove_broadphase_object(phys_broadphase_handle *object, phys_array<phys_broadphase_handle_pair> &removed_pairs_out)
 {
     unsigned int sweep_node_count = m_nodes.getSize();
@@ -1122,13 +1122,13 @@ __forceinline void phys_axis_sweep::query_single_bounds(
     phys_free_stack(bit_field);
 }
 
-// @address 0x67d668 ?query_single_aabb@phys_axis_sweep@@UBAXABVphys_aabb@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x693988 ?query_single_aabb@phys_axis_sweep@@UBAXABVphys_aabb@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
 void phys_axis_sweep::query_single_aabb(const phys_aabb &aabb_in, phys_array<phys_broadphase_handle_pair> &node_pairs_out) const
 {
     query_single_bounds(aabb_in, PHYS_SWEEP_REPORT_HANDLES, &node_pairs_out, 0);
 }
 
-// @address 0x682780 ?compute_bounds_cache@phys_axis_sweep@@UBAXABVphys_aabb@@PAD@Z
+// @address 0x698aa0 ?compute_bounds_cache@phys_axis_sweep@@UBAXABVphys_aabb@@PAD@Z
 void phys_axis_sweep::compute_bounds_cache(const phys_aabb &aabb, char *bounds_cache_out) const
 {
     phys_axis_sweep_overlaps overlap_nodes(m_nodes.getSize());
@@ -1136,7 +1136,7 @@ void phys_axis_sweep::compute_bounds_cache(const phys_aabb &aabb, char *bounds_c
     compute_bounds_cache_internal(overlap_nodes, bounds_cache_out);
 }
 
-// @address 0x67bda8 ?get_extents@phys_axis_sweep@@UBAXAAVphys_vec4@@0@Z
+// @address 0x6920c8 ?get_extents@phys_axis_sweep@@UBAXAAVphys_vec4@@0@Z
 void phys_axis_sweep::get_extents(class phys_vec4 &p0, class phys_vec4 &p1) const
 {
     p0.m_simd_quad = __vxor(m_offset_low.m_simd_quad, k_phys_axis_sweep_negate_mask);
@@ -1147,13 +1147,13 @@ void phys_axis_sweep::get_extents(class phys_vec4 &p0, class phys_vec4 &p1) cons
     p1.add4(p0);
 }
 
-// @address 0x67be30 ?check_sweep_consistency@phys_axis_sweep@@QAAXXZ
+// @address 0x692150 ?check_sweep_consistency@phys_axis_sweep@@QAAXXZ
 void phys_axis_sweep::check_sweep_consistency()
 {
 }
 
 
-// @address 0x6816b0 ?defragment_sweep@phys_axis_sweep@@UAAXXZ
+// @address 0x6979d0 ?defragment_sweep@phys_axis_sweep@@UAAXXZ
 void phys_axis_sweep::defragment_sweep()
 {
     int size = m_nodes.getSize();
@@ -1211,7 +1211,7 @@ static __forceinline void phys_axis_sweep_quick_sort_endpoints(phys_axis_sweep::
     phys_algorithm::quick_sort(reinterpret_cast<phys_axis_sweep::value_int_pair *>(sort_items), n);
 }
 
-// @address 0x681cb0 ?add_object_batch@phys_axis_sweep@@UAAXAAV?$phys_array@PAVphys_broadphase_handle@@@@AAV?$phys_array@Vphys_aabb@@@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x697fd0 ?add_object_batch@phys_axis_sweep@@UAAXAAV?$phys_array@PAVphys_broadphase_handle@@@@AAV?$phys_array@Vphys_aabb@@@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
 void phys_axis_sweep::add_object_batch(phys_array<phys_broadphase_handle*> &add_object_list, phys_array<phys_aabb> &add_aabb_list,
     phys_array<phys_broadphase_handle_pair> &new_pairs)
 {
@@ -1292,7 +1292,7 @@ void phys_axis_sweep::add_object_batch(phys_array<phys_broadphase_handle*> &add_
     }
 }
 
-// @address 0x6822d0 ?remove_broadphase_object_batch@phys_axis_sweep@@UAAXAAV?$phys_array@PAVphys_broadphase_handle@@@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
+// @address 0x6985f0 ?remove_broadphase_object_batch@phys_axis_sweep@@UAAXAAV?$phys_array@PAVphys_broadphase_handle@@@@AAV?$phys_array@Vphys_broadphase_handle_pair@@@@@Z
 void phys_axis_sweep::remove_broadphase_object_batch(phys_array<phys_broadphase_handle*> &remove_handle_list,
     phys_array<phys_broadphase_handle_pair> &removed_pairs_out)
 {
@@ -1391,7 +1391,7 @@ __forceinline void phys_axis_sweep::add_node_pair(const phys_sweep_node *n0, con
     }
 }
 
-// @address 0x680e00 ?query_batch_aabb_sub@phys_axis_sweep@@IBAXPAIAAV?$phys_array@Vphys_broadphase_handle_pair@@@@Vphys_bool@@@Z
+// @address 0x697120 ?query_batch_aabb_sub@phys_axis_sweep@@IBAXPAIAAV?$phys_array@Vphys_broadphase_handle_pair@@@@Vphys_bool@@@Z
 void phys_axis_sweep::query_batch_aabb_sub(unsigned int *query_node_bits, phys_array<phys_broadphase_handle_pair> &batch_pairs_out,
     phys_bool pair_add_mode) const
 {
@@ -1490,7 +1490,7 @@ static __forceinline int phys_axis_sweep_min_component(const phys_vec4 &axis_cur
     __stvewx(idx_sel2, &sweep_min_index, 0);
     return sweep_min_index;
 }
-// @address 0x67ef08 ?trace_ray@phys_axis_sweep@@UBAXABUphys_ray_cast_input@phys_broadphase@@PAVphys_broadphase_cast_collector@@H@Z
+// @address 0x695228 ?trace_ray@phys_axis_sweep@@UBAXABUphys_ray_cast_input@phys_broadphase@@PAVphys_broadphase_cast_collector@@H@Z
 void phys_axis_sweep::trace_ray(const phys_ray_cast_input &ray_input, phys_broadphase_cast_collector *cast_collector_base, int collector_stride) const
 {
     int inertia_vertex_stride = collector_stride;
@@ -1704,7 +1704,7 @@ void phys_axis_sweep::trace_ray(const phys_ray_cast_input &ray_input, phys_broad
 }
 
 
-// @address 0x67fb68 ?cast_bounds@phys_axis_sweep@@UBAXABUphys_aabb_cast_input@phys_broadphase@@AAVphys_broadphase_cast_collector@@@Z
+// @address 0x695e88 ?cast_bounds@phys_axis_sweep@@UBAXABUphys_aabb_cast_input@phys_broadphase@@AAVphys_broadphase_cast_collector@@@Z
 void phys_axis_sweep::cast_bounds(const phys_aabb_cast_input &input, phys_broadphase_cast_collector &collector) const
 {
     __declspec(align(16)) unsigned int aabb_min[4];
@@ -1945,7 +1945,7 @@ void phys_axis_sweep::cast_bounds(const phys_aabb_cast_input &input, phys_broadp
 __forceinline void *phys_axis_sweep::phys_sweep_marker::operator new(size_t, void *p) { return p; }
 __forceinline phys_axis_sweep::phys_sweep_marker::phys_sweep_marker() {}
 
-// @address 0x680808 ??0phys_axis_sweep@@QAA@ABVphys_vec4@@0H@Z
+// @address 0x696b28 ??0phys_axis_sweep@@QAA@ABVphys_vec4@@0H@Z
 phys_axis_sweep::phys_axis_sweep(const phys_vec4 &world_min, const phys_vec4 &world_max, int sweep_marker_count)
     : m_original_aabb(world_min, world_max)
 {

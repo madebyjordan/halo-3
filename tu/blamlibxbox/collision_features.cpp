@@ -4,7 +4,7 @@
 #include "tag_files/tag_types.h"
 #include "tag_files/tag_groups.h"
 #include "scenario/scenario.h"
-// @address 0x2989a8 ?collision_features_from_point@@YAXPBTreal_point3d@@MMJKJJEEFPAUcollision_feature_list@@@Z
+// @address 0x2a9e10 ?collision_features_from_point@@YAXPBTreal_point3d@@MMJKJJEEFPAUcollision_feature_list@@@Z
 #include <math.h>
 #include "math/real_math.h"
 #include "math/projection_math.h"
@@ -166,7 +166,7 @@ static __forceinline real_point2d *collision_features_from_line_project_point3d(
     return result;
 }
 
-// @address 0x298b20 collision_features_from_line
+// @address 0x2a9f88 collision_features_from_line
 extern "C" void collision_features_from_line(const real_point3d *point, const real_vector3d *vector, float radius, float height,
     long object_index, unsigned long flags, long instance_index, long edge_left, unsigned char breakable, unsigned char left_flags,
     short material, collision_feature_list *features)
@@ -206,7 +206,7 @@ extern "C" void collision_features_from_line(const real_point3d *point, const re
 
         real_vector2d perpendicular;
         collision_features_from_line_perpendicular2d(direction, &perpendicular);
-        // match: 0x298b20: dead stores preserve temporary numbering for floating-point instruction selection.
+        // match: 0x2a9f88: dead stores preserve temporary numbering for floating-point instruction selection.
         {
             long tpad[4];
             tpad[1] = (long)((object_index ^ 1) * (long)instance_index);
@@ -598,7 +598,7 @@ extern "C" void collision_features_from_line(const real_point3d *point, const re
     }
 }
 
-// @address 0x299268 collision_features_from_edge
+// @address 0x2aa6d0 collision_features_from_edge
 extern "C" void collision_features_from_edge(const collision_bsp *bsp, long edge_index, const real_matrix4x3 *matrix, float radius,
     float height, long object_index, unsigned long flags, long instance_index, collision_feature_list *features)
 {
@@ -680,7 +680,7 @@ static __forceinline real_plane3d *collision_features_transform_plane(const real
     return result;
 }
 
-// @address 0x299478 collision_features_from_surface
+// @address 0x2aa8e0 collision_features_from_surface
 extern "C" void collision_features_from_surface(const collision_bsp *bsp, long surface_index, const real_matrix4x3 *matrix, float radius,
     float height, long object_index, unsigned long flags, long instance_index, collision_feature_list *features)
 {
@@ -705,7 +705,7 @@ static __forceinline s_structure_bsp_resources *collision_features_structure_bsp
     return resource->use_resource_items ? resource_interface->get_resources() : (s_structure_bsp_resources *)resource->raw_resources.address;
 }
 
-// @address 0x299740 ?structure_bsp_surface_is_active@@YA_NJJ@Z
+// @address 0x2aaba8 ?structure_bsp_surface_is_active@@YA_NJJ@Z
 bool structure_bsp_surface_is_active(long structure_bsp_index, long surface_index)
 {
     structure_bsp *bsp = global_structure_bsp_get(structure_bsp_index);
@@ -720,7 +720,7 @@ bool structure_bsp_surface_is_active(long structure_bsp_index, long surface_inde
     return active;
 }
 
-// @address 0x299850 ?structure_bsp_edge_is_active@@YA_NJJ@Z
+// @address 0x2aacb8 ?structure_bsp_edge_is_active@@YA_NJJ@Z
 bool structure_bsp_edge_is_active(long structure_bsp_index, long edge_index)
 {
     structure_bsp *bsp = global_structure_bsp_get(structure_bsp_index);
@@ -738,7 +738,7 @@ bool structure_bsp_edge_is_active(long structure_bsp_index, long edge_index)
     return active;
 }
 
-// @address 0x299920 ?structure_bsp_vertex_is_active@@YA_NJJ@Z
+// @address 0x2aad88 ?structure_bsp_vertex_is_active@@YA_NJJ@Z
 bool structure_bsp_vertex_is_active(long structure_bsp_index, long vertex_index)
 {
     structure_bsp *bsp = global_structure_bsp_get(structure_bsp_index);
@@ -752,9 +752,9 @@ bool structure_bsp_vertex_is_active(long structure_bsp_index, long vertex_index)
     return active;
 }
 
-// @address 0x299e40 collision_cylinder_test_vector
+// @address 0x2ab2a8 collision_cylinder_test_vector
 extern "C" bool collision_cylinder_test_vector(const collision_cylinder *cylinder, const real_point3d *point, const real_vector3d *vector,
-    // match: 0x299e40: pointer __restrict qualifier prevents alias reload
+    // match: 0x2ab2a8: pointer __restrict qualifier prevents alias reload
     float *__restrict fraction, real_plane3d *plane)
 {
     float height_squared = magnitude_squared3d(&cylinder->height);
@@ -824,7 +824,7 @@ static __forceinline void collision_features_from_vertex(const collision_bsp *bs
         (unsigned char)surface->breakable_surface, surface->material, features);
 }
 
-// @address 0x299a18 ?collision_bsp_get_features_in_sphere@@YAXPBUcollision_bsp@@PBUcollision_bsp_test_sphere_result@@PBUreal_matrix4x3@@MMJKJJPAUcollision_feature_list@@@Z
+// @address 0x2aae80 ?collision_bsp_get_features_in_sphere@@YAXPBUcollision_bsp@@PBUcollision_bsp_test_sphere_result@@PBUreal_matrix4x3@@MMJKJJPAUcollision_feature_list@@@Z
 void collision_bsp_get_features_in_sphere(struct collision_bsp const *bsp, struct collision_bsp_test_sphere_result const *result,
     struct real_matrix4x3 const *matrix, float radius, float height, long object_index, unsigned long flags, long instance_index,
     long structure_bsp_index, struct collision_feature_list *features)
@@ -846,9 +846,9 @@ void collision_bsp_get_features_in_sphere(struct collision_bsp const *bsp, struc
     }
 }
 
-// @address 0x299cd0 collision_sphere_test_vector
+// @address 0x2ab138 collision_sphere_test_vector
 extern "C" bool collision_sphere_test_vector(
-    // match: 0x299cd0: pointer __restrict qualifier prevents alias reload
+    // match: 0x2ab138: pointer __restrict qualifier prevents alias reload
     const collision_sphere *sphere, const real_point3d *point, const real_vector3d *vector, float *__restrict fraction, real_plane3d *plane)
 {
     real_vector3d relative;
@@ -891,15 +891,15 @@ extern "C" bool collision_sphere_test_vector(
     return hit;
 }
 
-// match: 0x29a0d0: the shared external function adds a call and changes the frame.
+// match: 0x2ab538: the shared external function adds a call and changes the frame.
 static __forceinline float collision_features_plane3d_distance_to_point(const real_plane3d *plane, const real_point3d *point)
 {
     return plane->normal.i * point->x + plane->normal.j * point->y + plane->normal.k * point->z - plane->distance;
 }
 
-// @address 0x29a0d0 collision_prism_test_vector
+// @address 0x2ab538 collision_prism_test_vector
 extern "C" bool collision_prism_test_vector(
-    // match: 0x29a0d0: pointer __restrict qualifier prevents alias reload
+    // match: 0x2ab538: pointer __restrict qualifier prevents alias reload
     const collision_prism *prism, const real_point3d *point, const real_vector3d *vector, float *__restrict fraction, real_plane3d *plane)
 {
     float lower = 0.0f, upper = 1.0f;
@@ -972,7 +972,7 @@ template<class T> static __forceinline void collision_features_plane_set_user(co
     result->user6 = feature->user6;
 }
 
-// @address 0x29a3c0 ?collision_features_test_vector@@YA_NPBUcollision_feature_list@@PBTreal_point3d@@PBTreal_vector3d@@PAUcollision_plane@@@Z
+// @address 0x2ab828 ?collision_features_test_vector@@YA_NPBUcollision_feature_list@@PBTreal_point3d@@PBTreal_vector3d@@PAUcollision_plane@@@Z
 bool collision_features_test_vector(struct collision_feature_list const *list, union real_point3d const *point,
     union real_vector3d const *vector, struct collision_plane *result)
 {

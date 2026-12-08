@@ -1,14 +1,14 @@
 // hkconstraintsolver/hkSolverCheck.obj: from the records 0x677420 0x677460 0x6777e0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x677420 ?find_char@@YAPBDPBDH@Z
-// @address 0x6777e0 out_of_line
+// @address 0x68d740 ?find_char@@YAPBDPBDH@Z
+// @address 0x68db00 out_of_line
 
 #include <string.h>
 #include "phys/phys_err_stream.h"
 #include "phys/phys_solver_check.h"
 #include "phys/phys_solver_time_date.h"
-// @address 0x7ceb74 g_phys_solver_check_count
+// @address 0x7efbf4 g_phys_solver_check_count
 extern "C" {
 // @address 0x17404 k_phys_solver_key_masks
 const int k_phys_solver_key_masks[12] = {
@@ -17,7 +17,7 @@ const int k_phys_solver_key_masks[12] = {
     0x89c57fec, 0x32749123, 0x563a5b70, 0x32269fe2
 };
 }
-// @address 0x72643c phys_component_strings
+// @address 0x74643c phys_component_strings
 const char *phys_component_strings[] = {
     "Constraint Solver",
     "Ragdoll Technology",
@@ -39,14 +39,14 @@ const char *find_char(const char *text, int character)
 }
 
 extern "C" {
-// match: 0x677460: named storage preserves runtime strlen; owner: ??_C@_0DL@LJNMPJIO@The?5following?5component?5is?5not?5e@
+// match: 0x68d780: named storage preserves runtime strlen; owner: ??_C@_0DL@LJNMPJIO@The?5following?5component?5is?5not?5e@
 // @address 0x175c4 k_havok_prime_component_not_enabled_message
 // @rdata 0x820175c4..0x82017600
 const char k_havok_prime_component_not_enabled_message[] = "The following component is not enabled in Havok Prime:\n\n\t\t";
 // @rdata-end
 }
 
-// @address 0x677460 process_flying_colors
+// @address 0x68d780 process_flying_colors
 extern "C" signed char process_flying_colors(int product)
 {
     unsigned char key_value_high = (unsigned char)(PHYS_KEYVALUE >> 31);

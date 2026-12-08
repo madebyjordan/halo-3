@@ -1,15 +1,15 @@
 // hkmath/hkQuaternion.obj: from the records 0x610ee0 0x610f68 0x611008 0x6111e8 0x6111f0 0x611250 0x6113a8 0x611488 0x611670
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x610ee0 ?set_axis_angle@phys_quat@@QAAXABVphys_vec4@@M@Z
-// @address 0x610f68 ?is_stream_ok@phys_quat@@QBA?AVphys_bool@@XZ
-// @address 0x611008 ?quat_from_rotation@@YAXAAU__vector4@@ABVphys_rotation@@@Z
-// @address 0x6111e8 ?set@phys_quat@@QAAXABVphys_rotation@@@Z
-// @address 0x6111f0 ?set_and_normalize@phys_quat@@QAAXABVphys_rotation@@@Z
-// @address 0x611250 ?set_slerp@phys_quat@@QAAXABV1@0M@Z
-// @address 0x6113a8 ?set_flipped_rotation@phys_quat@@IAAXABVphys_vec4@@@Z
-// @address 0x611488 ?remove_axis_component@phys_quat@@QAAXABVphys_vec4@@@Z
-// @address 0x611670 ?decompose_rest_axis@phys_quat@@QBAXABVphys_vec4@@AAV1@AAM@Z
+// @address 0x6270e0 ?set_axis_angle@phys_quat@@QAAXABVphys_vec4@@M@Z
+// @address 0x627168 ?is_stream_ok@phys_quat@@QBA?AVphys_bool@@XZ
+// @address 0x627208 ?quat_from_rotation@@YAXAAU__vector4@@ABVphys_rotation@@@Z
+// @address 0x6273e8 ?set@phys_quat@@QAAXABVphys_rotation@@@Z
+// @address 0x6273f0 ?set_and_normalize@phys_quat@@QAAXABVphys_rotation@@@Z
+// @address 0x627450 ?set_slerp@phys_quat@@QAAXABV1@0M@Z
+// @address 0x6275a8 ?set_flipped_rotation@phys_quat@@IAAXABVphys_vec4@@@Z
+// @address 0x627688 ?remove_axis_component@phys_quat@@QAAXABVphys_vec4@@@Z
+// @address 0x627870 ?decompose_rest_axis@phys_quat@@QBAXABVphys_vec4@@AAV1@AAM@Z
 #define PHYS_CONFIG_SIMD 1
 
 #include "phys/phys_base.h"

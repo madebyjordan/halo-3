@@ -1,11 +1,11 @@
 // hkinternal/hkPlaneEquationUtil.obj: from the records 0x6aac60 0x6aace8 0x6aae40 0x6ab030 0x6ab228 0x6ab490 0x6ab7b8 0x6abee8
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// match: 0x6ab7b8: hkVector4 arrays require trivial construction.
+// match: 0x6c1ad8: hkVector4 arrays require trivial construction.
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 #include "phys/phys_base_types.h"
-// @address 0x6aac60 ?compute_intersection_line@phys_plane_equation_util@@SAXABV?$phys_array@Vphys_vec4@@@@HHHAAVphys_vec4@@@Z
-// @address 0x6abee8 ??$quick_sort_recursive@Vphys_vec4@@P6A?AVphys_bool@@AAV1@0@Z@phys_algorithm@@YAXPAVphys_vec4@@HHP6A?AVphys_bool@@AAV1@1@Z@Z
+// @address 0x6c0f80 ?compute_intersection_line@phys_plane_equation_util@@SAXABV?$phys_array@Vphys_vec4@@@@HHHAAVphys_vec4@@@Z
+// @address 0x6c2208 ??$quick_sort_recursive@Vphys_vec4@@P6A?AVphys_bool@@AAV1@0@Z@phys_algorithm@@YAXPAVphys_vec4@@HHP6A?AVphys_bool@@AAV1@1@Z@Z
 #include "cseries/crt_xdk.h"
 #include <math.h>
 #include <ppcintrinsics.h>
@@ -29,7 +29,7 @@ template void phys_algorithm::quick_sort_recursive<phys_vec4, phys_bool (*)(phys
 #include "phys/phys_plane_equation_util.h"
 
 
-// @address 0x6aace8 ?find_tri_plane_intersection@phys_plane_equation_util@@SA?AW4phys_result@@ABV?$phys_array@Vphys_vec4@@@@HHHAAUplane_intersection@1@@Z
+// @address 0x6c1008 ?find_tri_plane_intersection@phys_plane_equation_util@@SA?AW4phys_result@@ABV?$phys_array@Vphys_vec4@@@@HHHAAUplane_intersection@1@@Z
 phys_result phys_plane_equation_util::find_tri_plane_intersection(
     const phys_array<phys_vec4> &hull_plane_equations, int plane_a_index, int plane_b_index, int plane_c_index, plane_intersection &out_intersect_point)
 {
@@ -63,7 +63,7 @@ phys_result phys_plane_equation_util::find_tri_plane_intersection(
     return PHYS_SUCCESS;
 }
 
-// @address 0x6aae40 ?find_planar_intersections@phys_plane_equation_util@@SA?AW4phys_result@@ABVphys_vec4@@ABV?$phys_array@Vphys_vec4@@@@HHAAUplane_intersection@1@2@Z
+// @address 0x6c1160 ?find_planar_intersections@phys_plane_equation_util@@SA?AW4phys_result@@ABVphys_vec4@@ABV?$phys_array@Vphys_vec4@@@@HHAAUplane_intersection@1@2@Z
 phys_result phys_plane_equation_util::find_planar_intersections(const phys_vec4 &intersect_line_dir, const phys_array<phys_vec4> &hull_plane_equations,
     int plane_a_index, int plane_b_index, plane_intersection &upper_point_out, plane_intersection &lower_point_out)
 {
@@ -138,7 +138,7 @@ phys_result phys_plane_equation_util::find_planar_intersections(const phys_vec4 
     return PHYS_SUCCESS;
 }
 
-// @address 0x6ab030 ?is_next_intersection@phys_plane_equation_util@@SA?AVphys_bool@@ABVphys_vec4@@ABV?$phys_array@Vphys_vec4@@@@HHAAV3@AAV?$phys_array@Uplane_intersection@phys_plane_equation_util@@@@@Z
+// @address 0x6c1350 ?is_next_intersection@phys_plane_equation_util@@SA?AVphys_bool@@ABVphys_vec4@@ABV?$phys_array@Vphys_vec4@@@@HHAAV3@AAV?$phys_array@Uplane_intersection@phys_plane_equation_util@@@@@Z
 phys_bool phys_plane_equation_util::is_next_intersection(const phys_vec4 &intersect_line_dir, const phys_array<phys_vec4> &hull_plane_equations,
     int plane_a_index, int plane_b_index, phys_vec4 &vertex, phys_array<plane_intersection> &capsule_points_out)
 {
@@ -187,7 +187,7 @@ phys_bool phys_plane_equation_util::is_next_intersection(const phys_vec4 &inters
     return found_vertex;
 }
 
-// @address 0x6ab228 ?walk_along_edge@phys_plane_equation_util@@SAXAAUvisited_edge@1@ABV?$phys_array@Vphys_vec4@@@@AAV?$phys_array@Uvisited_edge@phys_plane_equation_util@@@@AAV3@@Z
+// @address 0x6c1548 ?walk_along_edge@phys_plane_equation_util@@SAXAAUvisited_edge@1@ABV?$phys_array@Vphys_vec4@@@@AAV?$phys_array@Uvisited_edge@phys_plane_equation_util@@@@AAV3@@Z
 void phys_plane_equation_util::walk_along_edge(
     visited_edge &v, const phys_array<phys_vec4> &hull_plane_equations, phys_array<visited_edge> &visited_edges, phys_array<phys_vec4> &vertex_cloud_out)
 {
@@ -220,7 +220,7 @@ void phys_plane_equation_util::walk_along_edge(
     }
 }
 
-// @address 0x6ab490 ?get_starting_point@phys_plane_equation_util@@SA?AW4phys_result@@ABV?$phys_array@Vphys_vec4@@@@AAH1AAUplane_intersection@1@2@Z
+// @address 0x6c17b0 ?get_starting_point@phys_plane_equation_util@@SA?AW4phys_result@@ABV?$phys_array@Vphys_vec4@@@@AAH1AAUplane_intersection@1@2@Z
 phys_result phys_plane_equation_util::get_starting_point(const phys_array<phys_vec4> &hull_plane_equations, int &near_parallel_plane_lo,
     int &near_parallel_plane_hi, plane_intersection &lower_point, plane_intersection &upper_point)
 {
@@ -291,7 +291,7 @@ inline void phys_plane_equation_util::compute_intersection_line(
         intersect_line_dir.set_neg4(intersect_line_dir);
 }
 
-// @address 0x6ab7b8 ?hull_verts_from_planes@phys_plane_equation_util@@SA?AW4phys_result@@ABV?$phys_array@Vphys_vec4@@@@AAV3@@Z
+// @address 0x6c1ad8 ?hull_verts_from_planes@phys_plane_equation_util@@SA?AW4phys_result@@ABV?$phys_array@Vphys_vec4@@@@AAV3@@Z
 phys_result phys_plane_equation_util::hull_verts_from_planes(const phys_array<phys_vec4> &plane_eqns_in, phys_array<phys_vec4> &vertex_cloud_out)
 {
     phys_local_array<phys_vec4> hull_plane_equations(plane_eqns_in.getSize());

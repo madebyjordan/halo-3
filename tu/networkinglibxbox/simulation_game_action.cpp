@@ -76,11 +76,11 @@
 #include "memory/datum_index.h"
 #include "objects/object_node_matrices_inline.h"
 
-// @rdata 0x8202490c pooled
+// @rdata 0x8202496c pooled
 static const float k_object_orientation_threshold = 0.0001f;
-// @rdata 0x820271bc pooled
+// @rdata 0x82027624 pooled
 static const float k_object_orientation_fraction = 0.35f;
-// @rdata 0x820271b8 pooled
+// @rdata 0x82027620 pooled
 static const float k_object_position_fraction = 0.45f;
 
 struct s_damage_section_response_data
@@ -190,67 +190,67 @@ struct s_aim_assist_targeting_result;
 struct s_player_predicted_aim_assist;
 enum e_player_editor_request_type;
 union real_point3d;
-// @address 0xa8988 ?simulation_action_object_update@@YAXJK@Z
-// @address 0xfcc10 ?simulation_action_object_delete@@YAXJ@Z
-// @address 0x3a94c8 ?simulation_query_local_predictive_control@@YA_NJJ@Z
-// @address 0x3a9548 ?simulation_query_predictive_control@@YA_NJJPAJ@Z
-// @address 0x3a97c0 ?simulation_action_game_engine_globals_update@@YAXK@Z
-// @address 0x3a9880 ?simulation_action_game_engine_globals_delete@@YAXXZ
-// @address 0x3a9a60 ?simulation_action_game_statborg_update@@YAXK@Z
-// @address 0x3a9b20 ?simulation_action_game_statborg_delete@@YAXXZ
-// @address 0x3a9cb0 simulation_action_sandbox_group_update
-// @address 0x3a9dd0 simulation_action_sandbox_groups_delete
-// @address 0x3a9fd8 ?simulation_action_game_engine_player_update@@YAXFK@Z
-// @address 0x3aa0a0 ?simulation_action_game_engine_player_delete@@YAXF@Z
-// @address 0x3aa418 simulation_action_object_latch_update
-// @address 0x3aa5d0 ?simulation_action_actor_died@@YAXJ@Z
-// @address 0x3aa930 ?simulation_action_weapon_state_update@@YAXJ@Z
+// @address 0xb8768 ?simulation_action_object_update@@YAXJK@Z
+// @address 0x10cad8 ?simulation_action_object_delete@@YAXJ@Z
+// @address 0x3bf8d8 ?simulation_query_local_predictive_control@@YA_NJJ@Z
+// @address 0x3bf958 ?simulation_query_predictive_control@@YA_NJJPAJ@Z
+// @address 0x3bfbd0 ?simulation_action_game_engine_globals_update@@YAXK@Z
+// @address 0x3bfc90 ?simulation_action_game_engine_globals_delete@@YAXXZ
+// @address 0x3bfe70 ?simulation_action_game_statborg_update@@YAXK@Z
+// @address 0x3bff30 ?simulation_action_game_statborg_delete@@YAXXZ
+// @address 0x3c00c0 simulation_action_sandbox_group_update
+// @address 0x3c01e0 simulation_action_sandbox_groups_delete
+// @address 0x3c03e8 ?simulation_action_game_engine_player_update@@YAXFK@Z
+// @address 0x3c04b0 ?simulation_action_game_engine_player_delete@@YAXF@Z
+// @address 0x3c0828 simulation_action_object_latch_update
+// @address 0x3c09e0 ?simulation_action_actor_died@@YAXJ@Z
+// @address 0x3c0d40 ?simulation_action_weapon_state_update@@YAXJ@Z
 union real_vector3d;
 struct s_data_array;
-// @address 0x3acc08 ?simulation_disable_object_interpolation@@YAXJ@Z
-// @address 0x3acd80 simulation_object_get_interpolation_data
-// @address 0x3ace30 ?simulation_get_object_interpolated_position@@YA_NJPATreal_point3d@@@Z
-// @address 0x3acf00 ?simulation_get_object_interpolated_orientation@@YA_NJPATreal_vector3d@@0@Z
-// @address 0x3acff8 simulation_object_set_interpolation_data
-// @address 0xf4228 ?simulation_query_object_is_predicted@@YA_NJ@Z
-// @address 0x3bf000 ?create_actor@c_simulation_world@@QAAJJJ@Z
-// @address 0x409838 ?entity_capture_creation_data@c_simulation_entity_database@@QAAXJ@Z
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x8087a8 ?g_network_configuration@@3Us_network_configuration@@A
-// @address 0x29f7c0 ?game_engine_globals_get_gamestate_index@@YAJXZ
-// @address 0x29f860 ?game_engine_globals_get_player_gamestate_index@@YAJF@Z
-// @address 0x29f760 ?game_engine_globals_get_simulation_entity_type@@YA?AW4e_simulation_entity_type@@XZ
-// @address 0x29f810 ?game_engine_globals_get_statborg_gamestate_index@@YAJXZ
-// @address 0xa7940 ?game_is_authoritative@@YA_NXZ
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
-// @address 0x101498 ?weapon_get_owner_unit_inventory_index@@YAJJ@Z
-// @address 0x10fcb0 ?quaternions_interpolate@@YAXPBUreal_quaternion@@0MPAU1@@Z
-// @address 0x10fd50 ?quaternion_normalize@@YAXPAUreal_quaternion@@@Z
-// @address 0x31c9e8 ?object_attach_gamestate_entity@@YAXJJ@Z
-// @address 0x3272c8 ?unit_set_actively_controlled@@YAXJ_N@Z
-// @address 0x3af0d0 ?simulation_gamestate_entity_create@@YAJXZ
-// @address 0x3d1ec8 ?simulation_entity_create@@YAJW4e_simulation_entity_type@@JJ@Z
-// @address 0x3d1fb0 ?simulation_entity_update@@YAXJJK@Z
-// @address 0x3d2050 ?simulation_entity_latch_update@@YAXJJK@Z
-// @address 0x40a4d8 ?simulation_event_generate@@YAXW4e_simulation_event_type@@JPBJJJPBXJ@Z
-// @address 0x40a6c8 ?simulation_event_generate_exclusive@@YAXW4e_simulation_event_type@@JPBJJJPBXJ@Z
-// @address 0x40a800 ?simulation_event_generate_exclusive_list@@YAXW4e_simulation_event_type@@JPBJPAJJJPBXJ@Z
-// @address 0x40aac0 ?simulation_object_get_authoritative_entity_internal@@YAJJ_N@Z
-// @address 0x40abb8 ?simulation_object_get_predictive_entity_internal@@YAJJ_N@Z
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x905c8 ?game_is_distributed@@YA_NXZ
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// @address 0x9d0d0 ?matrix3x3_rotation_from_quaternion@@YAPAUreal_matrix3x3@@PAU1@PBUreal_quaternion@@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xade58 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0xdb610 ?matrix3x3_rotation_to_quaternion@@YAPAUreal_quaternion@@PBUreal_matrix3x3@@PAU1@@Z
-// @address 0xf25a0 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
-// @address 0xf26b0 ?quaternion_to_angle_and_vector@@YAXPBUreal_quaternion@@PAMPATreal_vector3d@@@Z
-// @address 0x31cac0 ?object_detach_gamestate_entity@@YAXJJ@Z
-// @address 0x40a638 ?simulation_event_generate_for_simulation_queue@@YAXW4e_simulation_event_type@@JPBJJPAX@Z
-// @address 0x354898 ?vehicle_get_ultimate_parent@@YAJJ@Z
+// @address 0x3c3018 ?simulation_disable_object_interpolation@@YAXJ@Z
+// @address 0x3c3190 simulation_object_get_interpolation_data
+// @address 0x3c3240 ?simulation_get_object_interpolated_position@@YA_NJPATreal_point3d@@@Z
+// @address 0x3c3310 ?simulation_get_object_interpolated_orientation@@YA_NJPATreal_vector3d@@0@Z
+// @address 0x3c3408 simulation_object_set_interpolation_data
+// @address 0x1040f0 ?simulation_query_object_is_predicted@@YA_NJ@Z
+// @address 0x3d5538 ?create_actor@c_simulation_world@@QAAJJJ@Z
+// @address 0x420328 ?entity_capture_creation_data@c_simulation_entity_database@@QAAXJ@Z
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0x8298b0 ?g_network_configuration@@3Us_network_configuration@@A
+// @address 0x2b0f60 ?game_engine_globals_get_gamestate_index@@YAJXZ
+// @address 0x2b1000 ?game_engine_globals_get_player_gamestate_index@@YAJF@Z
+// @address 0x2b0f00 ?game_engine_globals_get_simulation_entity_type@@YA?AW4e_simulation_entity_type@@XZ
+// @address 0x2b0fb0 ?game_engine_globals_get_statborg_gamestate_index@@YAJXZ
+// @address 0xb7720 ?game_is_authoritative@@YA_NXZ
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
+// @address 0x111360 ?weapon_get_owner_unit_inventory_index@@YAJJ@Z
+// @address 0x11fb78 ?quaternions_interpolate@@YAXPBUreal_quaternion@@0MPAU1@@Z
+// @address 0x11fc18 ?quaternion_normalize@@YAXPAUreal_quaternion@@@Z
+// @address 0x332810 ?object_attach_gamestate_entity@@YAXJJ@Z
+// @address 0x33d118 ?unit_set_actively_controlled@@YAXJ_N@Z
+// @address 0x3c54e0 ?simulation_gamestate_entity_create@@YAJXZ
+// @address 0x3eabd8 ?simulation_entity_create@@YAJW4e_simulation_entity_type@@JJ@Z
+// @address 0x3eacc0 ?simulation_entity_update@@YAXJJK@Z
+// @address 0x3ead60 ?simulation_entity_latch_update@@YAXJJK@Z
+// @address 0x420fc8 ?simulation_event_generate@@YAXW4e_simulation_event_type@@JPBJJJPBXJ@Z
+// @address 0x4211b8 ?simulation_event_generate_exclusive@@YAXW4e_simulation_event_type@@JPBJJJPBXJ@Z
+// @address 0x4212f0 ?simulation_event_generate_exclusive_list@@YAXW4e_simulation_event_type@@JPBJPAJJJPBXJ@Z
+// @address 0x4215b0 ?simulation_object_get_authoritative_entity_internal@@YAJJ_N@Z
+// @address 0x4216a8 ?simulation_object_get_predictive_entity_internal@@YAJJ_N@Z
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0xa0498 ?game_is_distributed@@YA_NXZ
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0xaceb0 ?matrix3x3_rotation_from_quaternion@@YAPAUreal_matrix3x3@@PAU1@PBUreal_quaternion@@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xbdc38 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xeb460 ?matrix3x3_rotation_to_quaternion@@YAPAUreal_quaternion@@PBUreal_matrix3x3@@PAU1@@Z
+// @address 0x102468 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
+// @address 0x102578 ?quaternion_to_angle_and_vector@@YAXPBUreal_quaternion@@PAMPATreal_vector3d@@@Z
+// @address 0x3328e8 ?object_detach_gamestate_entity@@YAXJJ@Z
+// @address 0x421128 ?simulation_event_generate_for_simulation_queue@@YAXW4e_simulation_event_type@@JPBJJPAX@Z
+// @address 0x36a770 ?vehicle_get_ultimate_parent@@YAJJ@Z
 
 
 static __forceinline bool simulation_game_action_is_distributed_inline()
@@ -263,14 +263,14 @@ static __forceinline bool simulation_game_action_is_distributed_inline()
 }
 
 
-// @address 0x3a9430 ?simulation_query_object_placement@@YA_NPBUobject_placement_data@@@Z
+// @address 0x3bf840 ?simulation_query_object_placement@@YA_NPBUobject_placement_data@@@Z
 
 
 static __forceinline bool simulation_game_action_is_authoritative()
 {
     return !game_simulation::game_is_predicted();
 }
-// @address 0x3a9638 ?simulation_query_predictive_event@@YA_NJJPAJ@Z
+// @address 0x3bfa48 ?simulation_query_predictive_event@@YA_NJJPAJ@Z
 
 static __forceinline bool simulation_game_action_is_server_inline()
 {
@@ -324,21 +324,21 @@ static __forceinline bool simulation_game_action_in_range(int mode)
 }
 
 
-// @address 0xfcc10 ?simulation_action_object_delete@@YAXJ@Z
+// @address 0x10cad8 ?simulation_action_object_delete@@YAXJ@Z
 
 
-// @address 0x3aa0a0 ?simulation_action_game_engine_player_delete@@YAXF@Z
+// @address 0x3c04b0 ?simulation_action_game_engine_player_delete@@YAXF@Z
 
 
-// @address 0x3a9880 ?simulation_action_game_engine_globals_delete@@YAXXZ
+// @address 0x3bfc90 ?simulation_action_game_engine_globals_delete@@YAXXZ
 
 
-// @address 0x3a9b20 ?simulation_action_game_statborg_delete@@YAXXZ
+// @address 0x3bff30 ?simulation_action_game_statborg_delete@@YAXXZ
 
 class c_simulation_world;
 
 
-// @address 0x41c560 ?send_event@c_simulation_event_handler@@QBAXW4e_simulation_event_type@@JPAJKJPBXJ@Z
+// @address 0x433068 ?send_event@c_simulation_event_handler@@QBAXW4e_simulation_event_type@@JPAJKJPBXJ@Z
 
 
 static __forceinline c_simulation_world *simulation_game_action_get_world()
@@ -351,9 +351,9 @@ static __forceinline void simulation_game_action_set_object_index(long gamestate
     entity = &entity[datum_index_to_absolute_index(gamestate_index)];
     entity->object_index = object_index;
 }
-// @address 0x3a9970 ?simulation_action_game_statborg_create@@YAXXZ
-// @address 0x3a9ed0 ?simulation_action_game_engine_player_create@@YAXF@Z
-// @address 0x3aa190 ?simulation_action_object_create@@YAXJ@Z
+// @address 0x3bfd80 ?simulation_action_game_statborg_create@@YAXXZ
+// @address 0x3c02e0 ?simulation_action_game_engine_player_create@@YAXF@Z
+// @address 0x3c05a0 ?simulation_action_object_create@@YAXJ@Z
 
 static __forceinline bool simulation_game_action_is_cinematic(long object_index)
 {
@@ -372,8 +372,8 @@ static __forceinline long simulation_game_action_ultimate_parent(long object_ind
     }
     return result;
 }
-// @address 0x3aa2c0 ?simulation_action_object_create_build_entity_types@@YAXJJJPAJPAW4e_simulation_entity_type@@0@Z
-// @address 0x3aa4f0 ?simulation_action_actor_create@@YAXJ@Z
+// @address 0x3c06d0 ?simulation_action_object_create_build_entity_types@@YAXJJJPAJPAW4e_simulation_entity_type@@0@Z
+// @address 0x3c0900 ?simulation_action_actor_create@@YAXJ@Z
 
 
 static __forceinline long simulation_game_action_first_active_bsp()
@@ -393,16 +393,16 @@ static __forceinline long simulation_game_action_breakable_group_count(long bsp_
         groups++;
     return groups;
 }
-// @address 0x3aa6a0 ?simulation_action_breakable_surfaces_create@@YAXXZ
+// @address 0x3c0ab0 ?simulation_action_breakable_surfaces_create@@YAXXZ
 
 
 
 
-// @address 0x3aafc0 ?simulation_action_damage_section_response@@YAXJJJW4e_damage_section_response_type@@@Z
+// @address 0x3c13d0 ?simulation_action_damage_section_response@@YAXJJJW4e_damage_section_response_type@@@Z
 
-// @address 0x3aac8 k_real_math_identity_matrix_storage
-// @address 0x2251c k_real_zero_storage
-// @address 0x22838 k_simulation_object_interpolation_constant_pool
+// @address 0x3b0c4 k_real_math_identity_matrix_storage
+// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22894 k_simulation_object_interpolation_constant_pool
 
 
 static __forceinline short simulation_game_action_material_index(const c_global_material_type *material)
@@ -417,8 +417,8 @@ static __forceinline c_simulation_event_handler *simulation_game_action_event_ha
 {
     return &world->m_distributed_world->event_handler;
 }
-// @address 0x3ab290 ?simulation_action_projectile_detonate@@YAXJKPBVc_global_material_type@@PBTreal_vector3d@@PBUs_projectile_hit@@_N@Z
-// @address 0x3ab750 ?simulation_action_pickup_ammo@@YAXJJJJ@Z
+// @address 0x3c16a0 ?simulation_action_projectile_detonate@@YAXJKPBVc_global_material_type@@PBTreal_vector3d@@PBUs_projectile_hit@@_N@Z
+// @address 0x3c1b60 ?simulation_action_pickup_ammo@@YAXJJJJ@Z
 void simulation_action_pickup_ammo(long unit_index, long item_definition_index, long weapon_definition_index, long amount)
 {
     if (unit_index != -1 && item_definition_index != -1 && weapon_definition_index != -1)
@@ -445,9 +445,9 @@ void simulation_action_pickup_ammo(long unit_index, long item_definition_index, 
         }
     }
 }
-// @address 0x3ab838 ?simulation_action_pickup_equipment@@YAXJJ@Z
+// @address 0x3c1c48 ?simulation_action_pickup_equipment@@YAXJJ@Z
 
-// @address 0x3ab968 ?simulation_action_unit_exit_vehicle@@YAXJ@Z
+// @address 0x3c1d78 ?simulation_action_unit_exit_vehicle@@YAXJ@Z
 
 static __forceinline long simulation_game_action_absolute_index_to_index(const s_data_array *array, long absolute_index)
 {
@@ -460,7 +460,7 @@ static __forceinline long simulation_game_action_player_index(long absolute_inde
 {
     return simulation_game_action_absolute_index_to_index(player_data, absolute_index);
 }
-// @address 0x3ac700 ?simulation_request_player_event@@YAXPBUs_player_editor_request_event_data@@@Z
+// @address 0x3c2b10 ?simulation_request_player_event@@YAXPBUs_player_editor_request_event_data@@@Z
 
 static __forceinline float simulation_game_action_distance_squared(const real_point3d *point, const real_point3d *other)
 {
@@ -469,17 +469,17 @@ static __forceinline float simulation_game_action_distance_squared(const real_po
     float y = point->y - other->y;
     return y * y + (z * z + x * x);
 }
-// @address 0x3ac9d8 ?simulation_request_projectile_supercombine@@YAXJ@Z
+// @address 0x3c2de8 ?simulation_request_projectile_supercombine@@YAXJ@Z
 
 
-// @address 0x3acaf0 ?simulation_update_object_interpolation@@YAXJ@Z
-// @address 0x3acca8 ?simulation_set_object_orientation_for_interpolation@@YAXJPBTreal_vector3d@@0@Z
+// @address 0x3c2f00 ?simulation_update_object_interpolation@@YAXJ@Z
+// @address 0x3c30b8 ?simulation_set_object_orientation_for_interpolation@@YAXJPBTreal_vector3d@@0@Z
 
-// @address 0x3acc08 ?simulation_disable_object_interpolation@@YAXJ@Z
+// @address 0x3c3018 ?simulation_disable_object_interpolation@@YAXJ@Z
 
-// @address 0x3a9cb0 simulation_action_sandbox_group_update
+// @address 0x3c00c0 simulation_action_sandbox_group_update
 
-// @address 0x3a9dd0 simulation_action_sandbox_groups_delete
+// @address 0x3c01e0 simulation_action_sandbox_groups_delete
 
 void simulation_action_object_update(long handle, unsigned long value)
 {
@@ -608,7 +608,7 @@ bool simulation_query_predictive_event(long object_index, long control_type, lon
     return result;
 }
 
-// @address 0x3a96c0 ?simulation_action_game_engine_globals_create@@YAXXZ
+// @address 0x3bfad0 ?simulation_action_game_engine_globals_create@@YAXXZ
 void simulation_action_game_engine_globals_create(void)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -748,7 +748,7 @@ void simulation_action_game_statborg_delete(void)
     }
 }
 
-// @address 0x3a9c10 simulation_action_sandbox_group_create
+// @address 0x3c0020 simulation_action_sandbox_group_create
 extern "C" void simulation_action_sandbox_group_create(long group_index)
 {
     long gamestate_index = simulation_gamestate_entity_create();
@@ -1065,7 +1065,7 @@ void simulation_action_damage_section_response(long object_index,
 }
 
 
-// @address 0x3ab0a8 ?simulation_action_projectile_attached@@YAXJJFPBTreal_point3d@@PBUs_location@@@Z
+// @address 0x3c14b8 ?simulation_action_projectile_attached@@YAXJJFPBTreal_point3d@@PBUs_location@@@Z
 void simulation_action_projectile_attached(
     long projectile_index, long parent_object_index, short parent_node_index, const real_point3d *position, const s_location *location)
 {
@@ -1142,7 +1142,7 @@ void simulation_action_projectile_detonate(long projectile_index, unsigned long 
             c_simulation_world *world = simulation_game_action_get_world();
             if (simulation_game_action_world_is_distributed(world))
             {
-                // match: 0x3ab0a8: removal is locally identical but renumbers TU IL, flipping detonate's relevance-address schedule (lwz r9/addis r3,r9,1)
+                // match: 0x3c14b8: removal is locally identical but renumbers TU IL, flipping detonate's relevance-address schedule (lwz r9/addis r3,r9,1)
                 c_simulation_event_handler * __restrict event_handler = simulation_game_action_event_handler(world);
                 event_handler->send_event(_simulation_event_type_projectile_effect, 0, 0, ~0ul, sizeof(event_data), &event_data,
                     g_network_configuration.event_relevance[_simulation_event_type_projectile_effect].delay_msec);
@@ -1162,7 +1162,7 @@ inline real_vector3d *simulation_game_action_vector_from_points(const real_point
     vector->k = b->z - a->z;
     return vector;
 }
-// @address 0xf6098 ?simulation_action_damage_aftermath@@YAXJPBUs_damage_aftermath_result_data@@@Z
+// @address 0x105f60 ?simulation_action_damage_aftermath@@YAXJPBUs_damage_aftermath_result_data@@@Z
 void simulation_action_damage_aftermath(long object_index, const s_damage_aftermath_result_data *result)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -1219,7 +1219,7 @@ void simulation_action_damage_aftermath(long object_index, const s_damage_afterm
                 event_data.direction_valid = true;
             real_point3d origin;
             ::object_get_origin(object_index, &origin);
-            // match: 0xf6098: pointer __restrict qualifier prevents alias reload
+            // match: 0x105f60: pointer __restrict qualifier prevents alias reload
             const s_damage_aftermath_result_data * __restrict epicenter_source = result;
             simulation_game_action_vector_from_points(&origin, &epicenter_source->epicenter, &event_data.epicenter_direction);
             event_data.epicenter_distance = normalize3d(&event_data.epicenter_direction);
@@ -1254,7 +1254,7 @@ void simulation_action_pickup_equipment(long unit_index, long equipment_definiti
 {
     if (unit_index != -1 && equipment_definition_index != -1)
     {
-        // match: 0x3ab838: keeps the unit pointer in r31 for the player_index check and references store (removal recolors it to r30)
+        // match: 0x3c1c48: keeps the unit pointer in r31 for the player_index check and references store (removal recolors it to r30)
         unit_datum * __restrict unit = (unit_datum *)object_get_and_verify_type(unit_index, 8195);
         if (unit->unit.player_index != -1)
         {
@@ -1304,7 +1304,7 @@ void simulation_request_player_event(const s_player_editor_request_event_data *e
         c_simulation_world *world = simulation_game_action_get_world();
         if (simulation_game_action_world_is_distributed(world))
         {
-            // match: 0x3ac700: keeps the relevance-address computation on r8 with the delay load first (removal rebuilds it through r3 and sinks the load)
+            // match: 0x3c2b10: keeps the relevance-address computation on r8 with the delay load first (removal rebuilds it through r3 and sinks the load)
             c_simulation_event_handler * __restrict event_handler = simulation_game_action_event_handler(world);
             event_handler->send_event(_simulation_event_type_player_editor_request,
                 0,
@@ -1318,7 +1318,7 @@ void simulation_request_player_event(const s_player_editor_request_event_data *e
 }
 
 
-// @address 0x3ac8e8 ?simulation_request_player_respawn_target@@YAXJJ@Z
+// @address 0x3c2cf8 ?simulation_request_player_respawn_target@@YAXJJ@Z
 void simulation_request_player_respawn_target(long player_index, long target_index)
 {
     bool send = true;
@@ -1338,7 +1338,7 @@ void simulation_request_player_respawn_target(long player_index, long target_ind
         c_simulation_world *world = simulation_game_action_get_world();
         if (simulation_game_action_world_is_distributed(world))
         {
-            // match: 0x3ac8e8: pointer __restrict qualifier prevents alias reload
+            // match: 0x3c2cf8: pointer __restrict qualifier prevents alias reload
             c_simulation_event_handler * __restrict event_handler = simulation_game_action_event_handler(world);
             event_handler->send_event(_simulation_event_type_player_respawn_request, 0, 0, ~0ul, sizeof(request), request,
                 g_network_configuration.event_relevance[_simulation_event_type_player_respawn_request].delay_msec);
@@ -1507,7 +1507,7 @@ extern "C" void simulation_object_set_interpolation_data(long object_index,
 }
 
 
-// @address 0x3aa7f8 ?simulation_action_multiplayer_event@@YAXPBUs_game_engine_event_data@@@Z
+// @address 0x3c0c08 ?simulation_action_multiplayer_event@@YAXPBUs_game_engine_event_data@@@Z
 void simulation_action_multiplayer_event(const s_game_engine_event_data *source)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -1540,7 +1540,7 @@ void simulation_action_multiplayer_event(const s_game_engine_event_data *source)
 }
 
 
-// @address 0x3aae90 ?simulation_action_weapon_effect@@YAXJPBTreal_point3d@@J@Z
+// @address 0x3c12a0 ?simulation_action_weapon_effect@@YAXJPBTreal_point3d@@J@Z
 void simulation_action_weapon_effect(long weapon_index, const real_point3d *position, long effect_type)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -1566,7 +1566,7 @@ void simulation_action_weapon_effect(long weapon_index, const real_point3d *posi
 }
 
 
-// @address 0x3ab8d0 simulation_action_pickup_powerup
+// @address 0x3c1ce0 simulation_action_pickup_powerup
 extern "C" void simulation_action_pickup_powerup(long object_index, long value)
 {
     if (object_index != -1 && value != -1)
@@ -1584,7 +1584,7 @@ extern "C" void simulation_action_pickup_powerup(long object_index, long value)
     }
 }
 
-// @address 0x3aba70 ?simulation_action_unit_board_vehicle@@YAXJ@Z
+// @address 0x3c1e80 ?simulation_action_unit_board_vehicle@@YAXJ@Z
 void simulation_action_unit_board_vehicle(long unit_index)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -1604,7 +1604,7 @@ void simulation_action_unit_board_vehicle(long unit_index)
 }
 
 
-// @address 0x3abb70 ?simulation_action_unit_grenade_initiate@@YAXJF@Z
+// @address 0x3c1f80 ?simulation_action_unit_grenade_initiate@@YAXJF@Z
 void simulation_action_unit_grenade_initiate(long unit_index, short grenade_type)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -1629,7 +1629,7 @@ void simulation_action_unit_grenade_initiate(long unit_index, short grenade_type
     }
 }
 
-// @address 0x3abc40 ?simulation_action_unit_melee_initiate@@YAXJJJJ@Z
+// @address 0x3c2050 ?simulation_action_unit_melee_initiate@@YAXJJJJ@Z
 void simulation_action_unit_melee_initiate(long unit_index, long melee_index, long melee_type, long attack_type)
 {
     long mode = game_simulation::game_simulation_get();
@@ -1670,7 +1670,7 @@ void simulation_action_unit_melee_initiate(long unit_index, long melee_index, lo
 }
 
 
-// @address 0x3abd38 simulation_action_unit_melee_clang
+// @address 0x3c2148 simulation_action_unit_melee_clang
 extern "C" void simulation_action_unit_melee_clang(long type, const real_point3d *position, const real_vector3d *direction)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -1684,7 +1684,7 @@ extern "C" void simulation_action_unit_melee_clang(long type, const real_point3d
         if (simulation_game_action_world_is_distributed(simulation_game_action_get_world()))
         {
             c_simulation_world *world = simulation_game_action_get_world();
-            // match: 0x3abd38: pointer __restrict qualifier prevents alias reload
+            // match: 0x3c2148: pointer __restrict qualifier prevents alias reload
             c_simulation_event_handler *__restrict handler = simulation_game_action_event_handler(world);
             handler->send_event(_simulation_event_type_unit_melee_clang, 0, 0, ~0ul, sizeof(data), &data,
                 g_network_configuration.event_relevance[_simulation_event_type_unit_melee_clang].delay_msec);
@@ -1693,7 +1693,7 @@ extern "C" void simulation_action_unit_melee_clang(long type, const real_point3d
 }
 
 
-// @address 0x3abe70 ?simulation_action_unit_reload@@YAXJ_N0@Z
+// @address 0x3c2280 ?simulation_action_unit_reload@@YAXJ_N0@Z
 void simulation_action_unit_reload(long unit_index, bool successful, bool empty)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -1712,7 +1712,7 @@ void simulation_action_unit_reload(long unit_index, bool successful, bool empty)
     }
 }
 
-// @address 0x3abf38 simulation_action_unit_reload_interrupt
+// @address 0x3c2348 simulation_action_unit_reload_interrupt
 extern "C" void simulation_action_unit_reload_interrupt(long unit_index, bool successful, bool empty)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -1732,7 +1732,7 @@ extern "C" void simulation_action_unit_reload_interrupt(long unit_index, bool su
 }
 
 
-// @address 0x3ac000 ?simulation_action_weapon_empty_click@@YAXJ@Z
+// @address 0x3c2410 ?simulation_action_weapon_empty_click@@YAXJ@Z
 void simulation_action_weapon_empty_click(long weapon_index)
 {
     signed char mode = (signed char)tls_game_globals()->options.simulation_type;
@@ -1765,7 +1765,7 @@ void simulation_action_weapon_empty_click(long weapon_index)
 }
 
 
-// @address 0x3ac1a0 simulation_request_put_away_weapon
+// @address 0x3c25b0 simulation_request_put_away_weapon
 extern "C" void simulation_request_put_away_weapon(long unit_index, short set_index)
 {
     if (simulation_query_local_predictive_control(unit_index, 1))
@@ -1785,7 +1785,7 @@ extern "C" void simulation_request_put_away_weapon(long unit_index, short set_in
     }
 }
 
-// @address 0x3ac280 simulation_request_drop_weapon
+// @address 0x3c2690 simulation_request_drop_weapon
 extern "C" void simulation_request_drop_weapon(long unit_index, short set_index)
 {
     if (simulation_query_local_predictive_control(unit_index, 1))
@@ -1823,7 +1823,7 @@ static __forceinline void simulation_game_action_quaternions_interpolate_and_nor
     quaternion_normalize(result);
 }
 
-// @address 0x3ad178 simulation_update_object_interpolated_orientation
+// @address 0x3c3588 simulation_update_object_interpolated_orientation
 extern "C" void simulation_update_object_interpolated_orientation(long object_index, s_simulation_object_interpolation_data *data)
 {
     s_simulation_object_interpolation_data *interpolation_data = data;
@@ -1875,14 +1875,14 @@ static __forceinline bool simulation_game_action_grenade_type_valid(short hand, 
     return valid;
 }
 
-// @address 0x3ac360 simulation_request_unit_grenade_release
+// @address 0x3c2770 simulation_request_unit_grenade_release
 extern "C" void simulation_request_unit_grenade_release(
     long unit_index, short hand, long grenade_type, const real_point3d *origin, const real_vector3d *direction)
 {
     if (simulation_query_local_predictive_control(unit_index, 1) && simulation_game_action_grenade_type_valid(hand, grenade_type))
     {
         s_object_header *headers = ((s_object_header *)object_header_data->data);
-        // match: 0x3ac360: pointer __restrict qualifier prevents alias reload
+        // match: 0x3c2770: pointer __restrict qualifier prevents alias reload
         s_aim_assist_targeting_result *__restrict aim =
             &((unit_datum *)headers[datum_index_to_absolute_index(unit_index)].datum)->unit.targeting;
         s_game_action_grenade_release_data data;
@@ -1916,7 +1916,7 @@ extern "C" void simulation_request_unit_grenade_release(
 }
 
 
-// @address 0x3ac530 simulation_action_unit_melee_damage
+// @address 0x3c2940 simulation_action_unit_melee_damage
 extern "C" void simulation_action_unit_melee_damage(long unit_index,
     long damage_definition_index,
     long clang_damage_definition_index,
@@ -1932,7 +1932,7 @@ extern "C" void simulation_action_unit_melee_damage(long unit_index,
         s_simulation_unit_melee_damage_event_data event_data;
         memset(&event_data, 0, sizeof(event_data));
         s_simulation_unit_melee_damage_event_data *event = (s_simulation_unit_melee_damage_event_data *)object_get_origin(unit_index, &event_data.position);
-        // match: 0x3ac530: value range assumption guides branch lowering
+        // match: 0x3c2940: value range assumption guides branch lowering
         __assume(event == &event_data);
         event->direction.i = -unit->unit.aiming_vector.i;
         event->direction.j = -unit->unit.aiming_vector.j;
@@ -1980,7 +1980,7 @@ extern "C" void simulation_action_unit_melee_damage(long unit_index,
 
 
 
-// @address 0x3ac7d8 ?simulation_request_player_editor@@YAXJW4e_player_editor_request_type@@_NJ@Z
+// @address 0x3c2be8 ?simulation_request_player_editor@@YAXJW4e_player_editor_request_type@@_NJ@Z
 void simulation_request_player_editor(long player_index, enum e_player_editor_request_type request_type, bool unknown, long target_index)
 {
     bool valid = true;
@@ -1998,7 +1998,7 @@ void simulation_request_player_editor(long player_index, enum e_player_editor_re
     if (simulation_game_action_world_is_distributed(simulation_game_action_get_world()))
     {
         c_simulation_world *world = simulation_game_action_get_world();
-        // match: 0x3ac7d8: pointer __restrict qualifier prevents alias reload
+        // match: 0x3c2be8: pointer __restrict qualifier prevents alias reload
         c_simulation_event_handler * __restrict event_handler = simulation_game_action_event_handler(world);
         event_handler->send_event(_simulation_event_type_player_editor_request,
             0,
@@ -2011,7 +2011,7 @@ void simulation_request_player_editor(long player_index, enum e_player_editor_re
 }
 
 
-// @address 0x3ac110 simulation_action_pickup_weapon
+// @address 0x3c2520 simulation_action_pickup_weapon
 extern "C" void simulation_action_pickup_weapon(long unit_index, long weapon_index, long desired_weapon_index)
 {
     if (simulation_query_local_predictive_control(unit_index, 1))
@@ -2051,7 +2051,7 @@ static __forceinline void simulation_game_action_points_interpolate(const real_p
     const float bz = fraction * b->z;
     out->z = bz + inverse_fraction * a->z;
 }
-// @address 0x3ad0a0 simulation_update_object_interpolated_position
+// @address 0x3c34b0 simulation_update_object_interpolated_position
 extern "C" void simulation_update_object_interpolated_position(long object_index,
     s_simulation_object_interpolation_data *interpolation_data)
 {
@@ -2093,7 +2093,7 @@ static __forceinline e_simulation_node_space_encoding_type simulation_game_actio
         return _simulation_node_space_encoding_type_world;
     }
 }
-// @address 0x3aaa10 simulation_action_weapon_fire
+// @address 0x3c0e20 simulation_action_weapon_fire
 extern "C" void simulation_action_weapon_fire(long weapon_index, long barrel_index, unsigned char fire_mode,
     const s_simulation_action_projectile_fire_result *projectile_results, long result_count, bool simulation_queue)
 {
@@ -2259,7 +2259,7 @@ static __forceinline long simulation_get_node_space_encoding_type(long object_in
         return 0;
     }
 }
-// @address 0x3ab458 simulation_action_projectile_impact
+// @address 0x3c1868 simulation_action_projectile_impact
 extern "C" void simulation_action_projectile_impact(bool impact, long projectile_index, float fraction, float velocity,
     const real_vector3d *direction, const collision_result *collision, bool from_impact)
 {
@@ -2320,7 +2320,7 @@ extern "C" void simulation_action_projectile_impact(bool impact, long projectile
                 event_data.extra = from_impact;
                 if (simulation_game_action_world_is_distributed(simulation_game_action_get_world()))
                 {
-                    // match: 0x3ab458: pointer __restrict qualifier prevents alias reload
+                    // match: 0x3c1868: pointer __restrict qualifier prevents alias reload
                     c_simulation_event_handler *__restrict handler =
                         simulation_game_action_event_handler(simulation_game_action_get_world());
                     handler->send_event(_simulation_event_type_projectile_impact_effect, 0, 0, ~0ul, sizeof(event_data), &event_data,

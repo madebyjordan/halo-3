@@ -1,18 +1,18 @@
 // hkcollide/hkBvShape.obj: from the records 0x61f288 0x61f2a0 0x61f330 0x61f338 0x61f3e8 0x61f400 0x61f480 0x61f4d0 0x61f508 0x61f518
 // @flags /TP /O2 /Oc
-// @address 0x61f518 ??0phys_bounding_shape@@QAA@PBVphys_shape@@0@Z
+// @address 0x6357f8 ??0phys_bounding_shape@@QAA@PBVphys_shape@@0@Z
 #include "phys/phys_base_types.h"
 #include "physics/havok_halo_external.h"
 #include "phys/phys_collide.h"
 #include "phys/phys_statistics_collector.h"
-// @address 0x61f4d0 ?fixup_loaded_bounding_shape@@YAXPAX@Z
+// @address 0x6357b0 ?fixup_loaded_bounding_shape@@YAXPAX@Z
 
-// @address 0x61f2a0 ?gather_memory_stats@phys_bounding_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x61f330 ?get_shape_container@phys_bounding_shape@@UBAPBVphys_shape_container@@XZ
-// @address 0x61f3e8 ?get_aabb_impl@phys_bounding_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x61f400 ?trace_ray_impl@phys_bounding_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
-// @address 0x61f480 ?trace_ray_with_collector@phys_bounding_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
-// @address 0x61f508 ?get_bounding_shape_vtable@@YAPBXXZ
+// @address 0x635580 ?gather_memory_stats@phys_bounding_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x635610 ?get_shape_container@phys_bounding_shape@@UBAPBVphys_shape_container@@XZ
+// @address 0x6356c8 ?get_aabb_impl@phys_bounding_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x6356e0 ?trace_ray_impl@phys_bounding_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x635760 ?trace_ray_with_collector@phys_bounding_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x6357e8 ?get_bounding_shape_vtable@@YAPBXXZ
 
 #include "phys/phys_bounding_shape.h"
 #include "phys/phys_aabb_types.h"
@@ -20,7 +20,7 @@
 #include "phys/phys_collision_proxy.h"
 #include "phys/phys_math.h"
 
-// @address 0x61f338 ??1phys_bounding_shape@@UAA@XZ
+// @address 0x635618 ??1phys_bounding_shape@@UAA@XZ
 phys_bounding_shape::~phys_bounding_shape()
 {
     m_bounding_shape->object_remove_ref();
@@ -77,7 +77,7 @@ const void *get_bounding_shape_vtable()
     return *(const void **)buffer.storage;
 }
 
-// @address 0x61f288 ?destroy_loaded_bounding_shape@@YAXPAX@Z
+// @address 0x635568 ?destroy_loaded_bounding_shape@@YAXPAX@Z
 void destroy_loaded_bounding_shape(void *p)
 {
     static_cast<phys_bounding_shape *>(p)->~phys_bounding_shape();

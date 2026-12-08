@@ -32,7 +32,7 @@ extern "C" void rftfsub(int n, float *a, int nc, float *c)
 }
 
 // Inverse real-transform postprocessing for paired frequency bins.
-// @address 0x71ba70 rftbsub
+// @address 0x731c70 rftbsub
 extern "C" void rftbsub(int n, float *a, int nc, float *c)
 {
     int j, k, kk, ks, m;
@@ -83,7 +83,7 @@ extern "C" void cftrec1(int n, float *a, int nw, float *w)
     cftexp1(m, j, nw, w);
 }
 
-// @address 0x71c6a8 cftrec2
+// @address 0x7328a8 cftrec2
 extern "C" void cftrec2(int n, float *a, int nw, float *w)
 {
     int k;

@@ -4,10 +4,10 @@
 #include "math/matrix_math_types.h"
 #include "geometry/compression_info_types.h"
 #include "objects/object_datum.h"
-// @address 0x15ad58 ?render_model_get_skinning_matrix_count@@YAJJJPBE@Z
-// @address 0x15ae48 ?render_model_build_skinning@@YAXJJPBUreal_matrix4x3@@PBEJ_NJPAUs_model_skinning@@@Z
-// @address 0x170f30 ?render_mesh_submit_compression@@YAXPBUs_compression_info@@@Z
-// @address 0x1744f0 ?model_skinning_get_node_matrix@@YAPBUs_model_skinning_matrix@@PBUs_model_skinning@@JPAUreal_matrix4x3@@@Z
+// @address 0x16adc8 ?render_model_get_skinning_matrix_count@@YAJJJPBE@Z
+// @address 0x16aeb8 ?render_model_build_skinning@@YAXJJPBUreal_matrix4x3@@PBEJ_NJPAUs_model_skinning@@@Z
+// @address 0x180fa8 ?render_mesh_submit_compression@@YAXPBUs_compression_info@@@Z
+// @address 0x184568 ?model_skinning_get_node_matrix@@YAPBUs_model_skinning_matrix@@PBUs_model_skinning@@JPAUreal_matrix4x3@@@Z
 #include <xtl.h>
 #include "rasterizer/rasterizer.h"
 #include <string.h>
@@ -95,7 +95,7 @@ static __forceinline long render_model_build_skinning_for_base_nodes(
     }
     return render_model->nodes.count;
 }
-// @address 0x15ae48 ?render_model_build_skinning@@YAXJJPBUreal_matrix4x3@@PBEJ_NJPAUs_model_skinning@@@Z
+// @address 0x16aeb8 ?render_model_build_skinning@@YAXJJPBUreal_matrix4x3@@PBEJ_NJPAUs_model_skinning@@@Z
 void render_model_build_skinning(long object_index, long render_model_index, const real_matrix4x3 *object_node_matrices,
     const unsigned char *region_mesh_indices, long level_of_detail, bool use_object_node_matrices, long expected_total_matrix_count,
     s_model_skinning *skinning)
@@ -197,7 +197,7 @@ static __forceinline bool model_skinning_can_interpolate(long object_index)
     return object->node_orientations.offset != -1;
 }
 
-// @address 0x15b0e8 render_model_get_animated_node_matrices
+// @address 0x16b158 render_model_get_animated_node_matrices
 extern "C" const real_matrix4x3 *render_model_get_animated_node_matrices(
     long object_index, long render_model_index, const unsigned char *region_mesh_indices, const real_matrix4x3 *object_node_matrices)
 {

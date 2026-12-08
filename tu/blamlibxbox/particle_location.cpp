@@ -2,7 +2,7 @@
 // blamlibxbox/particle_location.obj: from the records 0x1430b0 0x1434a0 0x14b4a0 0x2b64c0 0x2b6560
 // @compiler xdk6130
 // @flags /TP /O2
-// @address 0x11df78c g_particle_location_data_array
+// @address 0x1201f8c g_particle_location_data_array
 __declspec(thread) s_data_array *g_particle_location_data_array;
 #include "tag_files/tag_groups.h"
 #include "math/matrix_math_types.h"
@@ -52,8 +52,8 @@ static __forceinline const c_particle_system_definition *get_location_system_def
     return &event->particle_systems[system->m_sub_index];
 }
 
-// @address 0x8c43a8 g_effect_budget_limits
-// @address 0x119a444 g_particle_location_type_created
+// @address 0x8e6404 g_effect_budget_limits
+// @address 0x11bcbdc g_particle_location_type_created
 // 16 entries: indexed by the particle-system type byte shared with g_particle_system_type_created,
 // which exactly fills 0x119a434..0x119a444; all bytes are zero in the shipped image.
 extern "C" { bool g_particle_location_type_created[16]; }
@@ -75,7 +75,7 @@ static __forceinline void particle_location_add_emitter(c_particle_location *loc
         datum_get<c_particle_emitter>(g_particle_emitter_data, location->last_emitter_index)->m_next_emitter = emitter_index;
     location->last_emitter_index = emitter_index;
 }
-// @address 0x1430b0 particle_location_new
+// @address 0x153120 particle_location_new
 extern "C" long particle_location_new(unsigned char type, long system_index, unsigned long flags)
 {
     long result = -1;
@@ -108,7 +108,7 @@ extern "C" long particle_location_new(unsigned char type, long system_index, uns
     }
     return result;
 }
-// @address 0x1434a0 particle_location_update
+// @address 0x153510 particle_location_update
 extern "C" int particle_location_update(s_particle_location_datum *location, float delta, c_particle_state_list *state_list)
 {
     long count = 0;
@@ -163,7 +163,7 @@ extern "C" int particle_location_update(s_particle_location_datum *location, flo
     }
     return count;
 }
-// @address 0x14b4a0 particle_location_delete
+// @address 0x15b510 particle_location_delete
 extern "C" void particle_location_delete(unsigned long location_index)
 {
     c_particle_location *location = datum_get<c_particle_location>(g_particle_location_data_array, location_index);
@@ -188,7 +188,7 @@ extern "C" void particle_location_delete(unsigned long location_index)
     }
     ::datum_delete((s_data_array *)g_particle_location_data_array, location_index);
 }
-// @address 0x2b64c0 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_particle_location_data_array_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2cbe00 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_particle_location_data_array_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_particle_location_data_array_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -197,7 +197,7 @@ template<> void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)
     m_thread_id = get_current_thread_index();
     return restricted_region_get_member_address(2, m_member_index);
 }
-// @address 0x2b6560 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_particle_location_data_array_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2cbea0 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_particle_location_data_array_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_particle_location_data_array_allocator>::deallocate(void *address)
 {

@@ -1,17 +1,17 @@
 // hkinternal/hkMoppMachine.obj: from the records 0x157af0 0x677808 0x677858 0x677888 0x6778d0 0x677910 0x677948 0x677978 0x6779a8 0x677d10 0x678078 0x678160 0x678248 0x679330 0x67a0a8
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x677808 phys_bvh_early_exit_obb_vm_query_obb
-// @address 0x677858 phys_bvh_sphere_vm_query_sphere
-// @address 0x677888 phys_bvh_kdop_geom_vm_run
-// @address 0x6778d0 phys_bvh_find_all_vm_get_all_keys
-// @address 0x677910 phys_bvh_obb_vm_query_obb
-// @address 0x677948 phys_bvh_obb_vm_query_aabb
-// @address 0x677978 phys_bvh_modify_vm_query_aabb
-// @address 0x6779a8 phys_bvh_float_aabb_vm_query_planes
-// @address 0x677d10 phys_bvh_float_aabb_vm_query_planes_opt
-// @address 0x678078 phys_bvh_float_aabb_vm_query_sphere
-// @address 0x678160 phys_bvh_float_aabb_vm_query_sphere_opt
+// @address 0x68db28 phys_bvh_early_exit_obb_vm_query_obb
+// @address 0x68db78 phys_bvh_sphere_vm_query_sphere
+// @address 0x68dba8 phys_bvh_kdop_geom_vm_run
+// @address 0x68dbf0 phys_bvh_find_all_vm_get_all_keys
+// @address 0x68dc30 phys_bvh_obb_vm_query_obb
+// @address 0x68dc68 phys_bvh_obb_vm_query_aabb
+// @address 0x68dc98 phys_bvh_modify_vm_query_aabb
+// @address 0x68dcc8 phys_bvh_float_aabb_vm_query_planes
+// @address 0x68e030 phys_bvh_float_aabb_vm_query_planes_opt
+// @address 0x68e398 phys_bvh_float_aabb_vm_query_sphere
+// @address 0x68e480 phys_bvh_float_aabb_vm_query_sphere_opt
 #include "phys/phys_base_types.h"
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
@@ -87,8 +87,8 @@ extern "C" void phys_bvh_modify_vm_query_aabb(const phys_bvh_bytecode *code,
 
 
 
-// @address 0x678248 ?query_bvh_tree@?$phys_bvh_float_aabb_vm@Uphys_bvh_planes_query_input@@Vphys_bvh_planes_query@@@@IAAXPBUphys_bvh_float_aabb_vm_query_int@1@PBEAAUphys_bvh_temp_aabb@1@@Z
-// @address 0x6779a8
+// @address 0x68e568 ?query_bvh_tree@?$phys_bvh_float_aabb_vm@Uphys_bvh_planes_query_input@@Vphys_bvh_planes_query@@@@IAAXPBUphys_bvh_float_aabb_vm_query_int@1@PBEAAUphys_bvh_temp_aabb@1@@Z
+// @address 0x68dcc8
 extern "C" void phys_bvh_float_aabb_vm_query_planes(const phys_bvh_bytecode *code,
     const phys_bvh_planes_query_input &query, phys_array<phys_bvh_primitive_info> *partial_hits_out,
     phys_array<phys_bvh_primitive_info> *fully_included_hits_out)
@@ -98,7 +98,7 @@ extern "C" void phys_bvh_float_aabb_vm_query_planes(const phys_bvh_bytecode *cod
 }
 
 
-// @address 0x157af0 ?query_bvh_tree@?$phys_bvh_float_aabb_vm@Uphys_bvh_planes_query_input@@Vphys_bvh_planes_query_fast@@@@IAAXPBUphys_bvh_float_aabb_vm_query_int@1@PBEAAUphys_bvh_temp_aabb@1@@Z
+// @address 0x167b60 ?query_bvh_tree@?$phys_bvh_float_aabb_vm@Uphys_bvh_planes_query_input@@Vphys_bvh_planes_query_fast@@@@IAAXPBUphys_bvh_float_aabb_vm_query_int@1@PBEAAUphys_bvh_temp_aabb@1@@Z
 template <class vm_query, class vm_query_object>
 void phys_bvh_float_aabb_vm<vm_query, vm_query_object>::query_bvh_tree(
     const phys_bvh_float_aabb_vm_query_int *query, const unsigned char *PC, phys_bvh_temp_aabb &temp_aabb)
@@ -477,7 +477,7 @@ copy_properties:
     }
 }
 
-// @address 0x677d10
+// @address 0x68e030
 extern "C" void phys_bvh_float_aabb_vm_query_planes_opt(const phys_bvh_bytecode *code,
     const phys_bvh_planes_query_input &query, phys_array<phys_bvh_primitive_info> *partial_hits_out,
     phys_array<phys_bvh_primitive_info> *fully_included_hits_out)
@@ -486,8 +486,8 @@ extern "C" void phys_bvh_float_aabb_vm_query_planes_opt(const phys_bvh_bytecode 
     machine.query_bvh(code, query, partial_hits_out, fully_included_hits_out);
 }
 
-// @address 0x679330 ?query_bvh_tree@?$phys_bvh_float_aabb_vm@Vphys_sphere@@Vphys_bvh_sphere_query@@@@IAAXPBUphys_bvh_float_aabb_vm_query_int@1@PBEAAUphys_bvh_temp_aabb@1@@Z
-// @address 0x678078
+// @address 0x68f650 ?query_bvh_tree@?$phys_bvh_float_aabb_vm@Vphys_sphere@@Vphys_bvh_sphere_query@@@@IAAXPBUphys_bvh_float_aabb_vm_query_int@1@PBEAAUphys_bvh_temp_aabb@1@@Z
+// @address 0x68e398
 extern "C" void phys_bvh_float_aabb_vm_query_sphere(const phys_bvh_bytecode *code,
     const phys_sphere &query, phys_array<phys_bvh_primitive_info> *partial_hits_out,
     phys_array<phys_bvh_primitive_info> *fully_included_hits_out)
@@ -497,8 +497,8 @@ extern "C" void phys_bvh_float_aabb_vm_query_sphere(const phys_bvh_bytecode *cod
 }
 
 
-// @address 0x67a0a8 ?query_bvh_tree@?$phys_bvh_float_aabb_vm@Vphys_sphere@@Vphys_bvh_sphere_query_fast@@@@IAAXPBUphys_bvh_float_aabb_vm_query_int@1@PBEAAUphys_bvh_temp_aabb@1@@Z
-// @address 0x678160
+// @address 0x6903c8 ?query_bvh_tree@?$phys_bvh_float_aabb_vm@Vphys_sphere@@Vphys_bvh_sphere_query_fast@@@@IAAXPBUphys_bvh_float_aabb_vm_query_int@1@PBEAAUphys_bvh_temp_aabb@1@@Z
+// @address 0x68e480
 extern "C" void phys_bvh_float_aabb_vm_query_sphere_opt(const phys_bvh_bytecode *code,
     const phys_sphere &query, phys_array<phys_bvh_primitive_info> *partial_hits_out,
     phys_array<phys_bvh_primitive_info> *fully_included_hits_out)

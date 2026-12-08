@@ -1,45 +1,45 @@
 // hkconstraintsolver/hkBuildJacobianFromAtoms.obj: from the records 0x666978 0x666a40 0x666aa0 0x666ac0 0x666ad0 0x666af8 0x666b68 0x666c58 0x666cf8 0x666db0 0x666e60 0x666f08 0x666fc8 0x6671c8 0x6673b8 0x667540 0x667680 0x6677c0 0x667820 0x667a28 0x667aa0 0x667b08 0x667c60 0x667dd8 0x667f40 0x667fe0 0x668398 0x668880 0x668928 0x668c80 0x668fe0 0x669018 0x669288 0x669478 0x669640 0x669678 0x6696b0 0x669830
 // @compiler xdk4314
 // @flags /TP /O2
-// @address 0x666aa0 ?phys_skip_solver_results@@YAXEAAVphys_constraint_query_out@@@Z
-// @address 0x666ac0 ?phys_undo_begin_constraints@@YAXAAVphys_constraint_query_out@@@Z
-// @address 0x666ad0 ?call_bridge_from_atom@@YAXABUphys_bridge_atom@@ABVphys_constraint_query_in@@AAVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x6677c0 phys_1d_ang_vel_motor_commit_jacobian
-// @address 0x666a40 ?build_jacobian_from_lin_atom@@YAXABUphys_lin_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x666af8 ?set_local_transform@@YAXABVphys_transform@@0AAV1@@Z
-// @address 0x666b68 ?set_local_transforms_from_atom@@YAXABUphys_set_local_transforms_atom@@ABVphys_constraint_query_in@@AAVphys_transform@@2ABVphys_constraint_query_out@@@Z
-// @address 0x666c58 ?set_local_translations_from_atom@@YAXABUphys_set_local_translations_atom@@ABVphys_constraint_query_in@@AAVphys_transform@@2ABVphys_constraint_query_out@@@Z
-// @address 0x666cf8 ?set_local_rotations_from_atom@@YAXABUphys_set_local_rotations_atom@@ABVphys_constraint_query_in@@AAVphys_transform@@2ABVphys_constraint_query_out@@@Z
-// @address 0x666f08 ?build_jacobian_from_viscous_surface@@YAXABUphys_viscous_surface_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x667a28 ?build_jacobian_from_lin_soft_atom@@YAXABUphys_lin_soft_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x667aa0 ?build_jacobian_from_lin_limit_atom@@YAXABUphys_lin_limit_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x668880 ?build_jacobian_from_lin_friction_atom@@YAXABUphys_lin_friction_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x666978 ?build_jacobian_from_stiff_spring_atom@@YAXABUphys_stiff_spring_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x667540 ?begin_1d_ang_vel_motor_jacobian@@YAXABVphys_vec4@@ABVphys_constraint_query_in@@AAVphys_2ang_jacobian@@AAVphys_1d_bilateral_status@@@Z
-// @address 0x667680 phys_1d_ang_vel_motor_begin_jacobian
-// @address 0x667f40 ?build_jacobian_from_ang_friction_atom@@YAXABUphys_ang_friction_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x6696b0 ?build_jacobian_from_lin_motor_atom@@YAXABUphys_lin_motor_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67cdc0 ?phys_skip_solver_results@@YAXEAAVphys_constraint_query_out@@@Z
+// @address 0x67cde0 ?phys_undo_begin_constraints@@YAXAAVphys_constraint_query_out@@@Z
+// @address 0x67cdf0 ?call_bridge_from_atom@@YAXABUphys_bridge_atom@@ABVphys_constraint_query_in@@AAVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67dae0 phys_1d_ang_vel_motor_commit_jacobian
+// @address 0x67cd60 ?build_jacobian_from_lin_atom@@YAXABUphys_lin_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67ce18 ?set_local_transform@@YAXABVphys_transform@@0AAV1@@Z
+// @address 0x67ce88 ?set_local_transforms_from_atom@@YAXABUphys_set_local_transforms_atom@@ABVphys_constraint_query_in@@AAVphys_transform@@2ABVphys_constraint_query_out@@@Z
+// @address 0x67cf78 ?set_local_translations_from_atom@@YAXABUphys_set_local_translations_atom@@ABVphys_constraint_query_in@@AAVphys_transform@@2ABVphys_constraint_query_out@@@Z
+// @address 0x67d018 ?set_local_rotations_from_atom@@YAXABUphys_set_local_rotations_atom@@ABVphys_constraint_query_in@@AAVphys_transform@@2ABVphys_constraint_query_out@@@Z
+// @address 0x67d228 ?build_jacobian_from_viscous_surface@@YAXABUphys_viscous_surface_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67dd48 ?build_jacobian_from_lin_soft_atom@@YAXABUphys_lin_soft_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67ddc0 ?build_jacobian_from_lin_limit_atom@@YAXABUphys_lin_limit_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67eba0 ?build_jacobian_from_lin_friction_atom@@YAXABUphys_lin_friction_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67cc98 ?build_jacobian_from_stiff_spring_atom@@YAXABUphys_stiff_spring_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67d860 ?begin_1d_ang_vel_motor_jacobian@@YAXABVphys_vec4@@ABVphys_constraint_query_in@@AAVphys_2ang_jacobian@@AAVphys_1d_bilateral_status@@@Z
+// @address 0x67d9a0 phys_1d_ang_vel_motor_begin_jacobian
+// @address 0x67e260 ?build_jacobian_from_ang_friction_atom@@YAXABUphys_ang_friction_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67f9d0 ?build_jacobian_from_lin_motor_atom@@YAXABUphys_lin_motor_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
 // @address 0x82017310 constraint_axis_byte_offsets
-// @address 0x666db0 ?build_jacobian_from_2d_ang_atom@@YAXABUphys_2d_ang_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x666e60 build_jacobian_from_ang_atom
-// @address 0x667c60 ?build_jacobian_from_twist_limit_atom@@YA?AW4phys_result@@ABUphys_twist_limit_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_1d_ang_limit_info@@AAVphys_constraint_query_out@@@Z
-// @address 0x667b08 ?build_jacobian_from_ang_limit_atom@@YA?AW4phys_result@@ABUphys_ang_limit_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_1d_ang_limit_info@@AAVphys_constraint_query_out@@@Z
-// @address 0x667dd8 ?build_jacobian_from_cone_limit_atom@@YA?AW4phys_result@@ABUphys_cone_limit_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_1d_ang_limit_info@@AAVphys_constraint_query_out@@@Z
-// @address 0x668fe0 ?phys_init_header@@YAXABVphys_constraint_query_in@@PAVphys_solver_results@@HAAVphys_constraint_query_out@@@Z
-// @address 0x669288 ?build_jacobian_from_mass_changer@@YAXABUphys_mass_changer_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x669640 ?begin_constraint_batch@@YAXABVphys_constraint_query_in@@AAVphys_constraint_query_out@@PAVphys_solver_results@@H@Z
-// @address 0x666fc8 ?build_ball_socket_jacobian@@YAXABVphys_vec4@@0ABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
-// @address 0x667820 ?build_jacobian_from_ball_socket_atom@@YAXABUphys_ball_socket_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x6673b8 phys_1d_ang_limit_build_jacobian
-// @address 0x6671c8 phys_ball_socket_build_jacobian_no_schema
-// @address 0x669678 phys_begin_constraints
-// @address 0x667fe0 ?build_jacobian_from_ang_motor_atom@@YAXABUphys_ang_motor_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x668398 ?build_jacobian_from_ragdoll_motor_atom@@YAXABUphys_ragdoll_motor_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x668928 ?phys_pulley_build_jacobian@@YAXABUphys_pulley_info@@ABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
-// @address 0x668c80 ?build_jacobian_from_pulley_atom@@YAXABUphys_pulley_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x669018 ?build_jacobian_from_soft_contact@@YAXABUphys_soft_contact_modifier_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x669478 ?build_jacobian_from_moving_surface@@YAXABUphys_moving_surface_atom@@AAVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
-// @address 0x669830 phys_solver_build_jacobian_non_contact
+// @address 0x67d0d0 ?build_jacobian_from_2d_ang_atom@@YAXABUphys_2d_ang_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67d180 build_jacobian_from_ang_atom
+// @address 0x67df80 ?build_jacobian_from_twist_limit_atom@@YA?AW4phys_result@@ABUphys_twist_limit_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_1d_ang_limit_info@@AAVphys_constraint_query_out@@@Z
+// @address 0x67de28 ?build_jacobian_from_ang_limit_atom@@YA?AW4phys_result@@ABUphys_ang_limit_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_1d_ang_limit_info@@AAVphys_constraint_query_out@@@Z
+// @address 0x67e0f8 ?build_jacobian_from_cone_limit_atom@@YA?AW4phys_result@@ABUphys_cone_limit_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_1d_ang_limit_info@@AAVphys_constraint_query_out@@@Z
+// @address 0x67f300 ?phys_init_header@@YAXABVphys_constraint_query_in@@PAVphys_solver_results@@HAAVphys_constraint_query_out@@@Z
+// @address 0x67f5a8 ?build_jacobian_from_mass_changer@@YAXABUphys_mass_changer_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67f960 ?begin_constraint_batch@@YAXABVphys_constraint_query_in@@AAVphys_constraint_query_out@@PAVphys_solver_results@@H@Z
+// @address 0x67d2e8 ?build_ball_socket_jacobian@@YAXABVphys_vec4@@0ABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
+// @address 0x67db40 ?build_jacobian_from_ball_socket_atom@@YAXABUphys_ball_socket_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67d6d8 phys_1d_ang_limit_build_jacobian
+// @address 0x67d4e8 phys_ball_socket_build_jacobian_no_schema
+// @address 0x67f998 phys_begin_constraints
+// @address 0x67e300 ?build_jacobian_from_ang_motor_atom@@YAXABUphys_ang_motor_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67e6b8 ?build_jacobian_from_ragdoll_motor_atom@@YAXABUphys_ragdoll_motor_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67ec48 ?phys_pulley_build_jacobian@@YAXABUphys_pulley_info@@ABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
+// @address 0x67efa0 ?build_jacobian_from_pulley_atom@@YAXABUphys_pulley_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67f338 ?build_jacobian_from_soft_contact@@YAXABUphys_soft_contact_modifier_atom@@ABVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67f798 ?build_jacobian_from_moving_surface@@YAXABUphys_moving_surface_atom@@AAVphys_constraint_query_in@@ABVphys_transform@@2AAVphys_constraint_query_out@@@Z
+// @address 0x67fb50 phys_solver_build_jacobian_non_contact
 #include <stddef.h>
 #include <xtl.h>
 #include <xboxmath.h>
@@ -87,12 +87,12 @@ static const __vector4 u16_convert_magic = { 65536.0f, 65536.0f, 65536.0f, 65536
 /* column byte offsets for axis i, i+1, i+2 */
 static const unsigned char constraint_axis_byte_offsets[9] = { 0, 16, 32, 0, 16, 32, 0, 16, 32 };
 
-// match: 0x669830: retained helper references the unit-owned conversion constant preceding the axis table.
+// match: 0x67fb50: retained helper references the unit-owned conversion constant preceding the axis table.
 inline void phys_vec4_util_to_u16_clip(phys_vec4 &x)
 {
     x.m_simd_quad = __vaddfp(x.m_simd_quad, u16_clip_convert_magic);
 }
-// match: 0x669830: retained helper references the second unit-owned conversion constant preceding the axis table.
+// match: 0x67fb50: retained helper references the second unit-owned conversion constant preceding the axis table.
 inline void phys_vec4_util_to_u16(phys_vec4 &x)
 {
     x.m_simd_quad = __vaddfp(x.m_simd_quad, u16_convert_magic);

@@ -24,7 +24,7 @@ struct s_render_list;
 
 #include "physics/havok_component_class.h"
 
-// @address 0x2df868 ?dispose@c_character_physics_mode_sentinel_datum@@QAAXJ@Z
+// @address 0x2f51b8 ?dispose@c_character_physics_mode_sentinel_datum@@QAAXJ@Z
 void c_character_physics_mode_sentinel_datum::dispose(long object_index)
 {
     object_datum *object = (object_datum *)object_get_and_verify_type(object_index, _object_mask_all);
@@ -69,7 +69,7 @@ void c_character_physics_mode_sentinel_datum::dispose(long object_index)
     }
 }
 
-// @address 0x2df9e0 ?update@c_character_physics_mode_sentinel_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
+// @address 0x2f5330 ?update@c_character_physics_mode_sentinel_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_mode_sentinel_datum::update(
     s_character_physics_update_output_datum *physics_output, const s_character_physics_update_input_datum *physics_input)
 {
@@ -104,7 +104,7 @@ void c_character_physics_mode_sentinel_datum::update(
     m_old_animation = physics_input->animation;
 }
 
-// @address 0x2dfb90 ?update_origin@c_character_physics_mode_sentinel_datum@@AAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
+// @address 0x2f54e0 ?update_origin@c_character_physics_mode_sentinel_datum@@AAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_mode_sentinel_datum::update_origin(
     s_character_physics_update_output_datum *physics_output, const s_character_physics_update_input_datum *physics_input)
 {

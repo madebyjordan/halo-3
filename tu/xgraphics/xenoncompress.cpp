@@ -8,7 +8,7 @@
 struct s_xenoncompress_point { unsigned short x; unsigned short y; };
 
 
-// @address 0x5f8198 xenoncompress_find_closest_point
+// @address 0x60e2d8 xenoncompress_find_closest_point
 extern "C" int xenoncompress_find_closest_point(const s_xenoncompress_point *points, float x, float y)
 {
     float dx0;

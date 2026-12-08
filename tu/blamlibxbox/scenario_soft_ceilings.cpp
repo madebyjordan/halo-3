@@ -8,7 +8,7 @@
 #include "tag_files/tag_types.h"
 #include "memory/static_arrays.h"
 #include "phys/phys_collide.h"
-// @address 0x227f30 ?scenario_soft_ceiling_from_name@@YAPAUs_scenario_soft_ceiling@@J@Z
+// @address 0x238ae0 ?scenario_soft_ceiling_from_name@@YAPAUs_scenario_soft_ceiling@@J@Z
 #include <stddef.h>
 #include <string.h>
 #include <math.h>
@@ -99,7 +99,7 @@ void scenario_soft_ceilings_initialize()
 }
 
 // The March release map folds this empty game-system callback into the shared blr at 0x5bec98.
-// @address 0x5bec98 ?scenario_soft_ceilings_dispose@@YAXXZ
+// @address 0x233de8 ?scenario_soft_ceilings_dispose@@YAXXZ
 void scenario_soft_ceilings_dispose()
 {
 }
@@ -110,13 +110,13 @@ void scenario_soft_ceilings_initialize_for_new_map()
     memset(TLS_SCENARIO_SOFT_CEILING_STATE, -1, sizeof(unsigned long) * 4);
 }
 
-// @address 0x5bec98 ?scenario_soft_ceilings_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?scenario_soft_ceilings_dispose_from_old_map@@YAXXZ
 void scenario_soft_ceilings_dispose_from_old_map()
 {
 }
 
 // 0x226d10
-// @address 0x226d10 scenario_soft_ceilings_add_triangle_collision_features
+// @address 0x2378c0 scenario_soft_ceilings_add_triangle_collision_features
 extern "C" void scenario_soft_ceilings_add_triangle_collision_features(collision_feature_list *list,
                              long instance_index, s_soft_ceiling_triangle *triangle, const real_point3d *unused_point,
                              float unused, float height, float radius)
@@ -147,7 +147,7 @@ extern "C" void scenario_soft_ceilings_add_triangle_collision_features(collision
   collision_features_from_polygon(3, points, &triangle->plane, height, radius, -1, -1, instance_index, -1, 0, 0, -1, list);
 }
 
-// @address 0x2270d0 scenario_soft_ceilings_is_contact_adjacent
+// @address 0x237c80 scenario_soft_ceilings_is_contact_adjacent
 extern "C" bool scenario_soft_ceilings_is_contact_adjacent(const s_soft_ceiling_contacts *contacts, long first_index, long second_index)
 {
   const real_point3d *position = &contacts->contact_points[first_index].position;
@@ -200,10 +200,10 @@ static __forceinline float scenario_soft_ceilings_normalize3d(real_vector3d *vec
 }
 
 // 0x2272a8
-// @address 0x2272a8 scenario_soft_ceilings_compute_collision_normal
+// @address 0x237e58 scenario_soft_ceilings_compute_collision_normal
 extern "C" bool scenario_soft_ceilings_compute_collision_normal(const s_soft_ceiling_contacts *contact,
                              const real_point3d *point, c_static_stack<long, 3> *contact_indices,
-                             // match: 0x2272a8: pointer __restrict qualifier prevents alias reload
+                             // match: 0x237e58: pointer __restrict qualifier prevents alias reload
                              real_vector3d *normal, float *height, float *__restrict magnitude_squared, bool try_invert)
 {
   const float height_tolerance = 0.1f;
@@ -355,9 +355,9 @@ s_scenario_soft_ceiling *scenario_soft_ceiling_from_name(long name)
   return result;
 }
 
-// @address 0x227fb0 scenario_soft_ceilings_is_point_in_triangle
+// @address 0x238b60 scenario_soft_ceilings_is_point_in_triangle
 extern "C" bool scenario_soft_ceilings_is_point_in_triangle(const long *count_pointer, const s_soft_ceiling_triangle *shape, const real_point3d *point,
-                             // match: 0x227fb0: pointer __restrict qualifier prevents alias reload
+                             // match: 0x238b60: pointer __restrict qualifier prevents alias reload
                              float tolerance, float *__restrict distance)
 {
   long count = *count_pointer;
@@ -375,7 +375,7 @@ extern "C" bool scenario_soft_ceilings_is_point_in_triangle(const long *count_po
          fabs(plane_distance) < tolerance;
 }
 
-// @address 0x228060 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_scenario_soft_ceilings_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x238c10 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_scenario_soft_ceilings_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_scenario_soft_ceilings_allocator>::reserve_memory(
@@ -392,15 +392,15 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
   return restricted_region_get_base_address(3) + restricted_region_get_member_offset(3, member_index);
 }
 
-// @address 0x228100 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_scenario_soft_ceilings_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x238cb0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_scenario_soft_ceilings_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_scenario_soft_ceilings_allocator>::allocate(unsigned int size, const char *name)
 {
   return (void *)reserve_memory(name, "", size, 0);
 }
 
-// @address 0x228118 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_scenario_soft_ceilings_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x238cc8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_scenario_soft_ceilings_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_scenario_soft_ceilings_allocator>::deallocate(void *memory)
 {
@@ -449,7 +449,7 @@ static __forceinline float scenario_soft_ceilings_absolute(float value)
   return value >= 0.0f ? value : -value;
 }
 
-// @address 0x226918 scenario_soft_ceilings_push_point_out
+// @address 0x2374c8 scenario_soft_ceilings_push_point_out
 extern "C" bool scenario_soft_ceilings_push_point_out(real_point3d *point, float height, float radius)
 {
   long best_bsp = -1;
@@ -527,7 +527,7 @@ extern "C" bool scenario_soft_ceilings_push_point_out(real_point3d *point, float
   return result;
 }
 
-// @address 0x226e80 scenario_soft_ceilings_add_collision_features
+// @address 0x237a30 scenario_soft_ceilings_add_collision_features
 extern "C" void scenario_soft_ceilings_add_collision_features(
     collision_feature_list *list, const real_point3d *point, float radius, float height, float feature_radius)
 {
@@ -571,10 +571,10 @@ static __forceinline const s_soft_ceiling_design *scenario_soft_ceilings_design_
       (const s_soft_ceiling_design *)global_tag_instances[datum_index_to_absolute_index(design_index)].definition : 0;
 }
 
-// @rdata 0x8203385c
+// @rdata 0x82033e58
 static const float k_soft_ceiling_trigger_distance = 0.2f;
 
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float k_soft_ceiling_clearance_margin = 0.1f;
 
 static __forceinline float scenario_soft_ceilings_query_distance_squared(const real_point3d *a, const real_point3d *b)
@@ -599,8 +599,8 @@ static __forceinline long scenario_soft_ceilings_query_next_bsp(long index)
   return 31 - _CountLeadingZeros(-mask & mask);
 }
 
-// @address 0x227a18 scenario_soft_ceilings_query_triangles_in_sphere
-// match: 0x227a18: pointer __restrict qualifier prevents alias reload
+// @address 0x2385c8 scenario_soft_ceilings_query_triangles_in_sphere
+// match: 0x2385c8: pointer __restrict qualifier prevents alias reload
 extern "C" void scenario_soft_ceilings_query_triangles_in_sphere(s_soft_ceiling_query_results *results, unsigned long *__restrict hit_mask,
     long flags, bool flag_a, float threshold, const real_point3d *origin, const real_point3d *point, bool flag_b, float max_distance)
 {

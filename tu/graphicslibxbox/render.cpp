@@ -63,23 +63,23 @@ struct D3DDevice;
 struct s_resolve_short_rectangle;
 struct D3DPixelShader;
 struct D3DVertexShader;
-// @address 0x16fe60 D3DDevice_SetRenderState_AlphaFunc
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
+// @address 0x17fed8 D3DDevice_SetRenderState_AlphaFunc
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
 // @flags /TP /O2 /Oc
-// @address 0x44a2c0 ?render_draw_styled_string@@YAXPBUs_render_text_style@@PAVc_draw_string@@PAVc_font_cache@@@Z
-// @address 0x1ec160 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
-// @address 0x191810 ?set_shadow_color@c_draw_string@@QAAXPBTreal_argb_color@@@Z
-// @address 0x2902f8 ?set_color_deprecated@c_draw_string@@QAAXPBTreal_argb_color@@_N@Z
-// @address 0x2905e8 ?draw_more@c_draw_string@@QAA_NPAVc_font_cache@@PBD@Z
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// @address 0x80608 GetTickCount
-// @address 0x152520 ?combine_projection_and_view_matrix@@YAXPBUreal_matrix4x3@@QAY03$$CBMQAM@Z
+// @address 0x4610d8 ?render_draw_styled_string@@YAXPBUs_render_text_style@@PAVc_draw_string@@PAVc_font_cache@@@Z
+// @address 0x1fc628 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
+// @address 0x1a14f0 ?set_shadow_color@c_draw_string@@QAAXPBTreal_argb_color@@@Z
+// @address 0x2a1750 ?set_color_deprecated@c_draw_string@@QAAXPBTreal_argb_color@@_N@Z
+// @address 0x2a1a40 ?draw_more@c_draw_string@@QAA_NPAVc_font_cache@@PBD@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0x90608 GetTickCount
+// @address 0x162590 ?combine_projection_and_view_matrix@@YAXPBUreal_matrix4x3@@QAY03$$CBMQAM@Z
 
-// @address 0x8c446f g_rasterizer_alpha_to_mask_enabled
+// @address 0x8e64cb g_rasterizer_alpha_to_mask_enabled
 extern "C" { bool g_rasterizer_alpha_to_mask_enabled; }
 
-// @address 0x16fd28 rasterizer_set_alpha_test_enabled
+// @address 0x17fda0 rasterizer_set_alpha_test_enabled
 void rasterizer_set_alpha_test_enabled(unsigned char enable, int)
 {
     if (enable)
@@ -118,18 +118,18 @@ void rasterizer_set_alpha_test_enabled(unsigned char enable, int)
 }
 
 
-// @address 0x11df878 g_object_message_queue
-// @address 0x10eb500 g_rasterizer_player_views
-// @address 0x3ac90 global_real_argb_colors
-// @address 0x8c46e0 ?m_frame_time@c_render_globals@@0MA
+// @address 0x1202078 g_object_message_queue
+// @address 0x1147ea0 g_rasterizer_player_views
+// @address 0x3b290 global_real_argb_colors
+// @address 0x8e673c ?m_frame_time@c_render_globals@@0MA
 float c_render_globals::m_frame_time;
-// @address 0x8c46e6 ?m_depth_fade_active@c_render_globals@@0_NA
+// @address 0x8e6742 ?m_depth_fade_active@c_render_globals@@0_NA
 bool c_render_globals::m_depth_fade_active;
-// @address 0x73a188 ?m_frame_index@c_render_globals@@0KA
+// @address 0x75a188 ?m_frame_index@c_render_globals@@0KA
 unsigned long c_render_globals::m_frame_index = 1;
-// @address 0x8c46e7 ?m_skinning_constants_owned@c_render_globals@@0_NA
+// @address 0x8e6743 ?m_skinning_constants_owned@c_render_globals@@0_NA
 bool c_render_globals::m_skinning_constants_owned;
-// @address 0x8c46bf ?m_distortion_active@c_render_globals@@0_NA
+// @address 0x8e671b ?m_distortion_active@c_render_globals@@0_NA
 bool c_render_globals::m_distortion_active;
 
 void combine_projection_and_view_matrix(const real_matrix4x3 *view, const float (* const projection)[4], float * const out)
@@ -153,12 +153,12 @@ void combine_projection_and_view_matrix(const real_matrix4x3 *view, const float 
 }
 
 void *g_restricted_render_memory;
-// @address 0x70a100 ??__Eg_restricted_render_memory_section@@YAXXZ
-// @address 0x70c8f8 ??__Fg_restricted_render_memory_section@@YAXXZ
-// @address 0x7bba18 ?g_restricted_render_memory_section@@3Vc_restricted_section@@A
+// @address 0x720300 ??__Eg_restricted_render_memory_section@@YAXXZ
+// @address 0x722b68 ??__Fg_restricted_render_memory_section@@YAXXZ
+// @address 0x7dc478 ?g_restricted_render_memory_section@@3Vc_restricted_section@@A
 c_restricted_section g_restricted_render_memory_section;
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0x449a48 ?render_initialize@@YAXXZ
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0x460860 ?render_initialize@@YAXXZ
 void render_initialize()
 {
 #ifdef HALO3_64BIT
@@ -188,25 +188,25 @@ void render_initialize()
         (s_render_object_globals *)g_render_object_globals_allocator.reserve_memory(
             "render object", "globals", sizeof(s_render_object_globals), 0);
 }
-// @address 0x449be8 ?render_initialize_for_new_map@@YAXXZ
+// @address 0x460a00 ?render_initialize_for_new_map@@YAXXZ
 void render_initialize_for_new_map()
 {
     c_render_globals::set_frame_time(0.0f);
     data_make_valid(g_cached_object_render_states);
 }
 
-// @address 0x449760 ?render_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x460560 ?render_initialize_for_new_structure_bsp@@YAXK@Z
 void render_initialize_for_new_structure_bsp(unsigned long structure_bsp_mask)
 {
     c_structure_renderer::reset();
 }
 
-// @address 0x5bec98 ?render_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x233de8 ?render_dispose_from_old_structure_bsp@@YAXK@Z
 void render_dispose_from_old_structure_bsp(unsigned long structure_bsp_mask)
 {
 }
 
-// @address 0x449d28 ?render_dispose@@YAXXZ
+// @address 0x460b40 ?render_dispose@@YAXXZ
 void render_dispose()
 {
     g_cached_object_render_states = 0;
@@ -218,7 +218,7 @@ void render_dispose()
     }
 }
 
-// @address 0x44a218 ?initialize_default_shader_extern_info@@YAXPAUs_shader_extern_info@@@Z
+// @address 0x461030 ?initialize_default_shader_extern_info@@YAXPAUs_shader_extern_info@@@Z
 void initialize_default_shader_extern_info(s_shader_extern_info *info)
 {
     memset(info,0,sizeof(s_shader_extern_info));
@@ -232,7 +232,7 @@ void initialize_default_shader_extern_info(s_shader_extern_info *info)
 }
 
 
-// @address 0x44a2c0 ?render_draw_styled_string@@YAXPBUs_render_text_style@@PAVc_draw_string@@PAVc_font_cache@@@Z
+// @address 0x4610d8 ?render_draw_styled_string@@YAXPBUs_render_text_style@@PAVc_draw_string@@PAVc_font_cache@@@Z
 void render_draw_styled_string(const s_render_text_style *style, c_draw_string *draw, c_font_cache *font_cache)
 {
     const real_rgb_color *color = style->color;
@@ -259,14 +259,14 @@ void render_draw_styled_string(const s_render_text_style *style, c_draw_string *
         draw->draw_more(font_cache, style->string);
     }
 }
-// @address 0x1148 ??_7c_simple_font_draw_string@@6B@
-// @address 0x191968 ?draw@c_simple_font_draw_string@@UAA_NPAVc_font_cache@@PBD@Z
-// @address 0x4556f0 ?draw@c_simple_font_draw_string@@UAA_NPAVc_font_cache@@PB_W@Z
+// @address 0x1138 ??_7c_simple_font_draw_string@@6B@
+// @address 0x1a1648 ?draw@c_simple_font_draw_string@@UAA_NPAVc_font_cache@@PBD@Z
+// @address 0x481d58 ?draw@c_simple_font_draw_string@@UAA_NPAVc_font_cache@@PB_W@Z
 extern "C" {
-// @address 0x10b0 k_font_cache_vtable
+// @address 0x10a0 k_font_cache_vtable
 }
 
-// @address 0x44a3b8 render_draw_pregame_text
+// @address 0x4611d0 render_draw_pregame_text
 extern "C" void render_draw_pregame_text(const s_render_text_style *style, bool simple)
 {
     if ((unsigned char)simple != 0)
@@ -284,9 +284,9 @@ extern "C" void render_draw_pregame_text(const s_render_text_style *style, bool 
 
 
 extern "C" {
-// @address 0x242d4 k_real_constant_pool_three
+// @address 0x24330 k_real_constant_pool_three
 }
-// @address 0x450ac8 render_is_loading_complete
+// @address 0x4678e0 render_is_loading_complete
 extern "C" bool render_is_loading_complete(void)
 {
     bool result = false;
@@ -298,7 +298,7 @@ extern "C" bool render_is_loading_complete(void)
     else if (g_main_render_loading_globals.initialized)
     {
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x450ac8: shared constant-pool base register; r9 base kept live for the 3.0 lfs
+        // match: 0x4678e0: shared constant-pool base register; r9 base kept live for the 3.0 lfs
         if (g_main_render_loading_globals.smoothed_progress >= k_real_constant_pool_three[2234])
 #else
         if (g_main_render_loading_globals.smoothed_progress >= 0.9f)
@@ -313,7 +313,7 @@ extern "C" bool render_is_loading_complete(void)
             else
             {
 #if defined(_XBOX) && !defined(__clang__)
-                // match: 0x450ac8: shared constant-pool base register; lfs 0(r9) reuses the 0.9 base
+                // match: 0x4678e0: shared constant-pool base register; lfs 0(r9) reuses the 0.9 base
                 result = (float)(double)(unsigned int)(now - completion_time) * k_real_one_thousandth_storage > k_real_constant_pool_three[0];
 #else
                 result = (float)(double)(unsigned int)(now - completion_time) * k_real_one_thousandth_storage > 3.0f;
@@ -328,7 +328,7 @@ extern "C" bool render_is_loading_complete(void)
     return result;
 }
 
-// @address 0x450bc0 render_is_load_recently_complete
+// @address 0x4679d8 render_is_load_recently_complete
 bool render_is_load_recently_complete(void)
 {
     long now = GetTickCount();
@@ -341,10 +341,10 @@ bool render_is_load_recently_complete(void)
 }
 
 extern "C" {
-// @address 0x836908 g_rasterizer_shared_shader_cache
+// @address 0x858480 g_rasterizer_shared_shader_cache
 
 }
-// @address 0x4508d0 render_initialize_loading_screen
+// @address 0x4676e8 render_initialize_loading_screen
 extern "C" void render_initialize_loading_screen(void)
 {
     g_main_render_loading_globals.initialized = true;
@@ -396,9 +396,9 @@ extern "C" void render_initialize_loading_screen(void)
     c_rasterizer::resolve_surface((c_rasterizer::e_surface)67, 0, 0, 0, 0);
 }
 
-// @address 0x730e4c ?m_current_marker_index@c_transparency_renderer@@0JA
+// @address 0x750e4c ?m_current_marker_index@c_transparency_renderer@@0JA
 long c_transparency_renderer::m_current_marker_index = -1;
-// @address 0x449c10 ?render_dispose_from_old_map@@YAXXZ
+// @address 0x460a28 ?render_dispose_from_old_map@@YAXXZ
 void render_dispose_from_old_map()
 {
     g_object_message_queue->clear();
@@ -427,7 +427,7 @@ void render_dispose_from_old_map()
     structure.cached_instance_marker = -1;
 }
 
-// @address 0x49fa0 k_render_min_field_of_view
+// @address 0x4a78c k_render_min_field_of_view
 const float k_render_min_field_of_view[] = { 0.7592033f };
 static __forceinline void render_set_vector4(real_vector4d *out, float x, float y, float z, float w)
 {
@@ -440,7 +440,7 @@ static __forceinline void render_cross_product(const real_vector3d *a, const rea
     float k = a->i * b->j - a->j * b->i;
     out->i = i; out->j = j; out->k = k;
 }
-// @address 0x152328 ?render_setup_window@@YAXPBUrender_camera@@PBUrender_projection@@@Z
+// @address 0x162398 ?render_setup_window@@YAXPBUrender_camera@@PBUrender_projection@@@Z
 void render_setup_window(const render_camera *camera, const render_projection *projection)
 {
     real_vector4d position, left, up, forward;
@@ -460,7 +460,7 @@ void render_setup_window(const render_camera *camera, const render_projection *p
     c_rasterizer::get_device()->SetPixelShaderConstantF(16, position.n, 1);
 }
 
-// @address 0x449d80 render_setup_fade_constants
+// @address 0x460b98 render_setup_fade_constants
 extern "C" void render_setup_fade_constants(long user_index, float near_distance, float far_distance)
 {
     const render_camera *camera = &g_rasterizer_player_views[0].render_camera_state;
@@ -502,7 +502,7 @@ extern "C" void render_setup_fade_constants(long user_index, float near_distance
     c_rasterizer::get_device()->SetVertexShaderConstantF(23, texture_to_world[0].n, 3);
 }
 
-// @address 0x44a030 ?render_setup_occlusion_constants@@YAXJ@Z
+// @address 0x460e48 ?render_setup_occlusion_constants@@YAXJ@Z
 void render_setup_occlusion_constants(long user_index)
 {
     const render_projection *projection = &g_rasterizer_player_views[0].occlusion_projection;
@@ -540,10 +540,10 @@ void render_setup_occlusion_constants(long user_index)
     c_rasterizer::get_device()->SetVertexShaderConstantF(29, inverse[0].n, 3);
 }
 
-// @address 0x8c4844 ?m_total_transparent_count@c_transparency_renderer@@0JA
+// @address 0x8e68a0 ?m_total_transparent_count@c_transparency_renderer@@0JA
 long c_transparency_renderer::m_total_transparent_count;
 
 
-// @address 0x3aa78 k_real_one_thousandth_storage
+// @address 0x3b074 k_real_one_thousandth_storage
 const float k_real_one_thousandth_storage = 0.001f;
 

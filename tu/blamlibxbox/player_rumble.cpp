@@ -12,11 +12,11 @@
 #include "cache/restricted_memory_registration.h"
 #include "cache/restricted_memory_regions_inline.h"
 #include <string.h>
-// @address 0x2170b8 ?rumble_initialize_for_new_map@@YAXXZ
-// @address 0x217140 ?rumble_dispose_from_old_map@@YAXXZ
-// @address 0x217148 ?rumble_player_impulse@@YAXJJJM@Z
-// @address 0x217230 ?rumble_clear_all_now@@YAXXZ
-// @address 0x58e5c0 memset
+// @address 0x227a78 ?rumble_initialize_for_new_map@@YAXXZ
+// @address 0x227b00 ?rumble_dispose_from_old_map@@YAXXZ
+// @address 0x227b08 ?rumble_player_impulse@@YAXJJJM@Z
+// @address 0x227bf0 ?rumble_clear_all_now@@YAXXZ
+// @address 0x5a4760 memset
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -67,7 +67,7 @@ public:
     int m_owner;
 };
 
-// @address 0x217060 __tls_set_g_rumble_globals_allocator
+// @address 0x227a20 __tls_set_g_rumble_globals_allocator
 void __tls_set_g_rumble_globals_allocator(void *value)
 {
     g_rumble_globals = (s_rumble_globals *)value;
@@ -78,7 +78,7 @@ void rumble_initialize(void)
     g_rumble_globals = (s_rumble_globals *)g_rumble_globals_allocator.reserve_memory("rumble", 0, sizeof(s_rumble_globals), 0);
 }
 
-// @address 0x5bec98 ?rumble_dispose@@YAXXZ
+// @address 0x233de8 ?rumble_dispose@@YAXXZ
 void rumble_dispose(void)
 {
 }
@@ -161,7 +161,7 @@ void rumble_clear_all_now(void)
     input_globals.rumble[3][1] = 0;
 }
 
-// @address 0x2172e0 ?rumble_calculate@@YA?AUrumble_data@@PAUplayer_rumble_datum@@@Z
+// @address 0x227ca0 ?rumble_calculate@@YA?AUrumble_data@@PAUplayer_rumble_datum@@@Z
 rumble_data rumble_calculate(player_rumble_datum *datum)
 {
     real_point2d position;
@@ -236,7 +236,7 @@ rumble_data rumble_calculate(player_rumble_datum *datum)
 // per-thread address. One of a family of identical allocators that differ
 // only in the layout index, the update callback and the thread-local pointer.
 
-// @address 0x217568 ?reserve_memory@c_rumble_globals_allocator@@QAAPAXPBD0IJ@Z
+// @address 0x227f28 ?reserve_memory@c_rumble_globals_allocator@@QAAPAXPBD0IJ@Z
 void *c_rumble_globals_allocator::reserve_memory(const char *name, const char *type, unsigned int size, long alignment_bits)
 {
   int member_index = restricted_memory_register_member(&g_restricted_regions[1], name, type, size, 0, __tls_set_g_rumble_globals_allocator, 0, 0);
@@ -249,14 +249,14 @@ void *c_rumble_globals_allocator::reserve_memory(const char *name, const char *t
   return restricted_region_get_base_address(1) + restricted_region_get_member_offset(1, member_index);
 }
 
-// @address 0x217608 ?allocate@c_rumble_globals_allocator@@UAAPAXIPBD@Z
+// @address 0x227fc8 ?allocate@c_rumble_globals_allocator@@UAAPAXIPBD@Z
 void *c_rumble_globals_allocator::allocate(unsigned int size, const char *name)
 {
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x217620 ?deallocate@c_rumble_globals_allocator@@UAAXPAX@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x227fe0 ?deallocate@c_rumble_globals_allocator@@UAAXPAX@Z
 void c_rumble_globals_allocator::deallocate(void *address)
 {
     int value = m_member_index;
@@ -264,7 +264,7 @@ void c_rumble_globals_allocator::deallocate(void *address)
     restricted_region_free_member(1, value);
 }
 
-// @address 0x11df79c g_rumble_globals
+// @address 0x1201f9c g_rumble_globals
 __declspec(thread) s_rumble_globals *g_rumble_globals;
 
 c_rumble_globals_allocator g_rumble_globals_allocator;
@@ -447,7 +447,7 @@ static __forceinline void player_rumble_set_motors(s_input_globals *input, short
     input->rumble[controller][1] = right;
 }
 
-// @address 0x1372c0 ?rumble_update@@YAXM@Z
+// @address 0x147230 ?rumble_update@@YAXM@Z
 void rumble_update(float elapsed_seconds)
 {
     float *scales = 0;

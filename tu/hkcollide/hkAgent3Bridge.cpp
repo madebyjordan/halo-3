@@ -1,14 +1,14 @@
 // hkcollide/hkAgent3Bridge.obj: from the records 0x627600 0x627618 0x627640 0x627658 0x627670 0x627688 0x6276a0 0x6276b8 0x627770 0x6277c0
 // @flags /TP /O2 /Oc
-// @address 0x627600 ?destroy@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
-// @address 0x627640 ?invalidate_sweep_info@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXAAUphys_collision_input@@@Z
-// @address 0x627658 ?warp_time@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXMMAAUphys_collision_input@@@Z
-// @address 0x627670 ?bridge_remove_point@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x627688 ?commit_potential@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x6276a0 ?mark_zombie_entry@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x627770 ?process@phys_narrow_agent_bridge@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
-// @address 0x6277c0 ?register_narrow_agent@phys_narrow_agent_bridge@@YAHPAVphys_dispatcher@@@Z
-// @address 0x6276b8 ?create@phys_narrow_agent_bridge@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
+// @address 0x63d8e0 ?destroy@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
+// @address 0x63d920 ?invalidate_sweep_info@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXAAUphys_collision_input@@@Z
+// @address 0x63d938 ?warp_time@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXMMAAUphys_collision_input@@@Z
+// @address 0x63d950 ?bridge_remove_point@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x63d968 ?commit_potential@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x63d980 ?mark_zombie_entry@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x63da50 ?process@phys_narrow_agent_bridge@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
+// @address 0x63daa0 ?register_narrow_agent@phys_narrow_agent_bridge@@YAHPAVphys_dispatcher@@@Z
+// @address 0x63d998 ?create@phys_narrow_agent_bridge@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
 
 #include "phys/phys_base.h"
 #include "phys/phys_collide.h"
@@ -50,7 +50,7 @@ void phys_narrow_agent_bridge::destroy(phys_agent_entry *entry, void *agent_data
     pair_agent_entry->cleanup(owner);
 }
 
-// @address 0x627618 ?update_agent_filter@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXAAVphys_collision_proxy@@2ABUphys_collision_input@@PAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
+// @address 0x63d8f8 ?update_agent_filter@phys_narrow_agent_bridge@@YAXPAUphys_agent_entry@@PAXAAVphys_collision_proxy@@2ABUphys_collision_input@@PAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
 void phys_narrow_agent_bridge::update_agent_filter(phys_agent_entry *entry, void *agent_data, phys_collision_proxy &agent_body_a,
     phys_collision_proxy &agent_body_b, const phys_collision_input &input,
     phys_contact_manager *agent_contact_manager, phys_constraint_owner &owner)

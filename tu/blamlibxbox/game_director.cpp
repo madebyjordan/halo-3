@@ -1,4 +1,4 @@
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
 // blamlibxbox/game_director.obj: from the records 0x9a3c8 0x12a728 0x12ac48 0x201b88 0x201c60 0x201e60 0x2020d8 0x202280 0x293668
 // @flags /TP /O2 /Oc
 #include "simulation/simulation_queue_player_event_data_types.h"
@@ -51,9 +51,9 @@ class c_gui_list_widget;
 #include "memory/datum_index.h"
 enum e_director_perspective;
 enum e_seat_state;
-// @address 0x9a3c8 ?director_game_desired_perspective@@YA?AW4e_director_perspective@@JPAW4e_seat_state@@@Z
-// @address 0x12ac48 director_get_scoreboard_screen
-// @address 0x201b88 ?player_set_desired_respawn_player@@YAXJJ@Z
+// @address 0xaa1a0 ?director_game_desired_perspective@@YA?AW4e_director_perspective@@JPAW4e_seat_state@@@Z
+// @address 0x13abb8 director_get_scoreboard_screen
+// @address 0x2122d0 ?player_set_desired_respawn_player@@YAXJJ@Z
 
 
 #include "objects/object_header.h"
@@ -64,7 +64,7 @@ enum e_seat_state;
 #include "motor/motor_animation_state.h"
 #include "interface/user_interface_window_manager.h"
 #include "camera/saved_film_director_storage.h"
-// @address 0x11df85c g_director_camera_scripted
+// @address 0x120205c g_director_camera_scripted
 enum { k_scoreboard_multiplayer_animation = 30, k_scoreboard_cooperative_animation = 31 };
 
 __forceinline bool weapon_uses_3rd_person_camera(long i)
@@ -78,7 +78,7 @@ __forceinline bool weapon_uses_3rd_person_camera(long i)
 
 
 
-// match: 0x9a3c8: seat_state stores keep global_tag_instances in r11; removal emits an extra lwz reload of it
+// match: 0xaa1a0: seat_state stores keep global_tag_instances in r11; removal emits an extra lwz reload of it
 enum e_director_perspective director_game_desired_perspective(long unit_index, enum e_seat_state * __restrict seat_state) {
  long perspective=0;
  *((long *)seat_state)=0;
@@ -153,7 +153,7 @@ void player_set_desired_respawn_player(long player_index, long target_index) {
  }
 }
 
-// @address 0x201e60 director_update_scoreboard_focus
+// @address 0x2125a8 director_update_scoreboard_focus
 extern "C" void director_update_scoreboard_focus(c_director *director)
 {
     long user_index = director->m_user_index;
@@ -216,7 +216,7 @@ extern "C" void director_update_scoreboard_focus(c_director *director)
     }
 }
 
-// @address 0x202280 director_show_scoreboard_screen
+// @address 0x2129c8 director_show_scoreboard_screen
 extern "C" void director_show_scoreboard_screen(c_director *director)
 {
     long controller_index = user_interface_controller_get_rumble_enabled(director->m_user_index);
@@ -231,7 +231,7 @@ extern "C" void director_show_scoreboard_screen(c_director *director)
 }
 
 // 0x2020d8
-// @address 0x2020d8 director_update_scoreboard_screen
+// @address 0x212820 director_update_scoreboard_screen
 extern "C" void director_update_scoreboard_screen(c_director *director)
 {
     if (tls_game_globals()->options.game_mode != 2 && tls_game_globals()->game_lost_state != 0) {
@@ -293,7 +293,7 @@ extern "C" void director_update_scoreboard_screen(c_director *director)
 }
 
 
-// @address 0x201c60 director_update_watched_player
+// @address 0x2123a8 director_update_watched_player
 extern "C" unsigned char director_update_watched_player(c_director *director)
 {
     long user_index = director->m_user_index;
@@ -361,7 +361,7 @@ extern "C" unsigned char director_update_watched_player(c_director *director)
 
 
 // Facing follows the player's look override; a user with no player is held.
-// @address 0x293668 ?inhibits_facing@c_game_director@@UBA_NXZ
+// @address 0x2a4ac0 ?inhibits_facing@c_game_director@@UBA_NXZ
 bool c_game_director::inhibits_facing() const
 {
     bool result = true;
@@ -374,7 +374,7 @@ bool c_game_director::inhibits_facing() const
     return result;
 }
 
-// @address 0x12a728 ?update@c_game_director@@UAAXM@Z
+// @address 0x13a698 ?update@c_game_director@@UAAXM@Z
 void c_game_director::update(float dt)
 {
     long user_index = this->m_user_index;

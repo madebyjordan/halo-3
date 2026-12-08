@@ -1,11 +1,11 @@
 // ailibxbox/actor_firing_position.obj: from the records 0xb8238 0xc5078 0xcb690 0xcb988 0xcc190 0x11ac08 0x11ad78 0x11ae50 0x11bbc8 0x11bde8 0x11bf10 0x11c130 0x11c330 0x11c3c0 0x11c3d0 0x11c3e0 0x11d998 0x11e740 0x5160a8 0x54fe00 0x55e3b8 0x55ecb8 0x55f030 0x55f160 0x55f1b8 0x55f288 0x55f5f8 0x55f7e0 0x55f920 0x55fc38 0x55fcb0 0x55fe30 0x5603f0 0x560940 0x560ea0 0x560fd0 0x5611c0 0x561330 0x5613e8 0x561490 0x561548 0x561630 0x5616c0 0x561748 0x561800 0x5618e8 0x561b00 0x561bb8 0x561cd0 0x5621a0 0x5622d8 0x562330 0x562410 0x562508 0x562630 0x5626b0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0xb8238 ?actor_check_firing_position@@YAXJ@Z
-// @address 0x5611c0 ?post_evaluator_hide@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
-// @address 0xc5078 firing_position_ref_get_definition
-// @address 0x11c3c0 firing_position_ref_hash_function
-// @address 0x562630 firing_position_get_owner
+// @address 0xc8020 ?actor_check_firing_position@@YAXJ@Z
+// @tu0-address 0x5611c0 ?post_evaluator_hide@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
+// @address 0xd4e98 firing_position_ref_get_definition
+// @address 0x12c288 firing_position_ref_hash_function
+// @address 0x57c4c0 firing_position_get_owner
 
 
 #include "ai/squad_data.h"
@@ -119,13 +119,13 @@ typedef char dynamic_firing_set_points_offset[(offsetof(dynamic_firing_set_datum
 
 firing_position_ref FP_REF_NONE = { -1, -1 };
 firing_position_ref FP_REF_CURRENT = { -2, -1 };
-// @address 0x8c4956 g_current_firing_position_valid
+// @address 0x8e69b1 g_current_firing_position_valid
 bool g_current_firing_position_valid;
-// @address 0x8a1e84 ?global_current_firing_position_definition@@3Ufiring_position_definition@@A
+// @address 0x8c3edc ?global_current_firing_position_definition@@3Ufiring_position_definition@@A
 firing_position_definition global_current_firing_position_definition;
-// @address 0x8c4958 ?global_temporary_sort_firing_position_count@@3FA
+// @address 0x8e69b8 ?global_temporary_sort_firing_position_count@@3FA
 short global_temporary_sort_firing_position_count;
-// @address 0x8c495c ?global_temporary_sort_firing_position_array@@3PBUfiring_position@@B
+// @address 0x8e69bc ?global_temporary_sort_firing_position_array@@3PBUfiring_position@@B
 const firing_position *global_temporary_sort_firing_position_array;
 /* Takes a two-short handle by value and returns its first short's low byte scaled by 4. */
 struct s_firing_position_hash_search_result { int *ptr; };
@@ -197,11 +197,11 @@ bool area_valid_firing_positions(short zone_index, short area_index, firing_posi
  }
  return result;
 }
-// @address 0x11c330 hash_table_insert
+// @address 0x12c1f8 hash_table_insert
 // takes a node off the free list, stores its key, hash and value, and links it at the head of its bucket
 
 
-// @address 0x11c130 consider_firing_position
+// @address 0x12bff8 consider_firing_position
 extern "C" bool consider_firing_position(long actor_index, actor_datum *actor, firing_position_ref reference, firing_position_evaluation_context
     *context)
 {
@@ -284,7 +284,7 @@ extern "C" bool hash_table_insert(s_hash_table *table, void *key, void *value)
   }
   return result;
 }
-// @address 0x11c3d0 ?firing_position_ref_hash_compare@@YA_NPBX0@Z
+// @address 0x12c298 ?firing_position_ref_hash_compare@@YA_NPBX0@Z
 bool firing_position_ref_hash_compare(const void *a, const void *b)
 {
   return a == b;
@@ -333,7 +333,7 @@ static __forceinline actor_datum *firing_position_current_actor_get(long actor_i
 {
     return (actor_datum *)(actor_data->data + (datum_index_to_absolute_index(actor_index)) * sizeof(actor_datum));
 }
-// @address 0x562508 actor_set_current_firing_position
+// @address 0x57c398 actor_set_current_firing_position
 extern "C" void actor_set_current_firing_position(int actor_index, int fpindex)
 {
     actor_datum *actor = firing_position_current_actor_get(actor_index);
@@ -411,7 +411,7 @@ static __forceinline bool actor_firing_position_perch(c_destination_orders *orde
  }
  return result;
 }
-// @address 0x11e740 ?actor_change_firing_position@@YA?AUfiring_position_ref@@JU1@PAUfiring_position@@JPAUpath_state@@_N@Z
+// @address 0x12e610 ?actor_change_firing_position@@YA?AUfiring_position_ref@@JU1@PAUfiring_position@@JPAUpath_state@@_N@Z
 firing_position_ref actor_change_firing_position(
     long actor_index, firing_position_ref reference, firing_position *position, long previous_owner, path_state *path, bool move)
 {
@@ -458,7 +458,7 @@ firing_position_ref actor_change_firing_position(
  return actor->firing_position_reference;
 }
 
-// @rdata 0x82032900
+// @rdata 0x82032ef4
 static const float actor_firing_position_leader_score = 20.0f;
 static __forceinline actor_datum *actor_firing_position_leader_datum_get(s_data_array *array, long index)
 {
@@ -485,7 +485,7 @@ static __forceinline void actor_firing_position_leader_evaluate(firing_position 
     else if (type == 1)
         position->secondary_score -= value;
 }
-// @address 0x55f030 ?pre_evaluator_leader_dist@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x578e98 ?pre_evaluator_leader_dist@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_leader_dist(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
  actor_datum *actor = actor_firing_position_leader_datum_get(actor_data, actor_index);
@@ -493,7 +493,7 @@ void pre_evaluator_leader_dist(long actor_index, firing_position_evaluation_cont
      (character_general_properties *)character_definition_general_properties_get(actor->character_index);
  if (actor->root_vehicle_index == -1 && (!properties || !(properties->flags & 256)) && (context->standing == 1 || context->standing == 2)) {
 #if defined(_XBOX) && !defined(__clang__)
-  // match: 0x55f030: the 8.0f default and the k_real_zero_storage compare share one r31 base (+0x3f64 and +0); a literal takes its own lis and frees r31
+  // match: 0x578e98: the 8.0f default and the k_real_zero_storage compare share one r31 base (+0x3f64 and +0); a literal takes its own lis and frees r31
   float leader_distance = (&k_real_zero_storage)[4057];
 #else
   float leader_distance = 8.0f;
@@ -513,7 +513,7 @@ void pre_evaluator_leader_dist(long actor_index, firing_position_evaluation_cont
   }
  }
 }
-// @address 0x55f160 ?pre_evaluator_cornering@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x578fc8 ?pre_evaluator_cornering@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_cornering(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
   if (context->evaluate_cornering == 0) return;
@@ -535,7 +535,7 @@ static __forceinline void actor_firing_position_uncover_add_evaluation(
   score = evaluation + score;
  }
 }
-// @address 0x55f1b8 ?pre_evaluator_uncover@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x579020 ?pre_evaluator_uncover@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_uncover(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
   firing_position *position = positions;
@@ -553,7 +553,7 @@ void pre_evaluator_uncover(long actor_index, firing_position_evaluation_context 
     }
   }
 }
-// @address 0x55f5f8 ?pre_evaluator_hint_plane@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x579460 ?pre_evaluator_hint_plane@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 // match: noalias declaration preserves caller live registers
 static __forceinline float actor_firing_position_hint_dot(const real_vector3d *a, const real_vector3d *b) {
  return a->i * b->i + a->j * b->j + a->k * b->k;
@@ -585,14 +585,14 @@ void pre_evaluator_hint_plane(long actor_index, firing_position_evaluation_conte
  }
 }
 // Each iteration evaluates one complete firing_position candidate.
-// @address 0x55f7e0 ?pre_evaluator_panic@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x579648 ?pre_evaluator_panic@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_panic(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
     firing_position *position = positions;
     for (short i = 0; i < count; i++, position++) {
         if (position->valid) {
             float panic_score = 0.0f;
-            // match: 0x55f7e0: the zero branch keeps the bge-then-b pair and loads target_distance before the fmr of 0.0f
+            // match: 0x579648: the zero branch keeps the bge-then-b pair and loads target_distance before the fmr of 0.0f
             if (position->target_distance < context->panic_distance) {
                 panic_score = 0.0f;
             } else {
@@ -625,15 +625,15 @@ void pre_evaluator_panic(long actor_index, firing_position_evaluation_context *c
     }
 }
 
-// @rdata 0x82026480
+// @rdata 0x820266e0
 static const float actor_firing_position_guard_near_score = 8.0f;
-// @rdata 0x8202b100
+// @rdata 0x8202b658
 static const float actor_firing_position_guard_plane_score = 12.0f;
-// @rdata 0x82024264
+// @rdata 0x820242c0
 static const float actor_firing_position_guard_concealment_score = 5.0f;
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float actor_firing_position_guard_maximum = 3.402823466e+38F;
-// @rdata 0x82022024
+// @rdata 0x82022080
 static const float actor_firing_position_guard_minimum = -3.402823466e+38F;
 static __forceinline float actor_firing_position_guard_sine(float angle)
 {
@@ -656,7 +656,7 @@ static __forceinline real_vector3d *actor_firing_position_guard_direction(real_v
  vector->i = i;
  return vector;
 }
-// @address 0x55f920 ?pre_evaluator_guard@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x579788 ?pre_evaluator_guard@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_guard(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
  short index;
@@ -720,7 +720,7 @@ void pre_evaluator_guard(long actor_index, firing_position_evaluation_context *c
  }
 }
 
-// @address 0x55fc38 ?pre_evaluator_postsearch@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x579aa0 ?pre_evaluator_postsearch@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_postsearch(long actor_index,firing_position_evaluation_context *context,short count,firing_position *positions) {
  firing_position *position=positions;
  for(short i=0;i<count;i++,position++) {
@@ -739,7 +739,7 @@ static __forceinline float actor_firing_position_hide_evaluate(const firing_posi
  }
  return score;
 }
-// @address 0x55fcb0 ?pre_evaluator_hide@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x579b18 ?pre_evaluator_hide@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_hide(long actor_index,firing_position_evaluation_context *context,short count,firing_position *positions) {
  actor_datum *actor=&((actor_datum *)actor_data->data)[datum_index_to_absolute_index(actor_index)];
  if(context->hide && context->hide_distance>0.0f) {
@@ -759,7 +759,7 @@ void pre_evaluator_hide(long actor_index,firing_position_evaluation_context *con
   }
  }
 }
-// @address 0x560ea0 ?post_evaluator_flying@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
+// @address 0x57ad10 ?post_evaluator_flying@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
 bool post_evaluator_flying(long actor_index, firing_position_evaluation_context *context, firing_position *position)
 {
  actor_datum *actor = &((actor_datum *)actor_data->data)[datum_index_to_absolute_index(actor_index)];
@@ -787,7 +787,7 @@ static __forceinline long actor_firing_position_seconds_to_ticks_round(float sec
 {
  return (long)(seconds * (float)game_time_globals->ticks_per_second + 0.5f);
 }
-// @address 0x560fd0
+// @address 0x57ae40
 bool post_evaluator_pursuit(long actor_index, firing_position_evaluation_context *context, firing_position *position)
 {
  if (position) {
@@ -870,7 +870,7 @@ bool post_evaluator_hide(long actor_index, firing_position_evaluation_context *c
  return result;
 }
 
-// @address 0x561330 ?post_evaluator_guard@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
+// @address 0x57b1c0 ?post_evaluator_guard@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
 bool post_evaluator_guard(long actor_index, firing_position_evaluation_context *context, firing_position *position)
 {
   if (context->guard && context->guard_valid) {
@@ -890,7 +890,7 @@ bool post_evaluator_guard(long actor_index, firing_position_evaluation_context *
   if (!position) return true;
   return position->valid;
 }
-// @address 0x5613e8 ?post_evaluator_vehicle_cover@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
+// @address 0x57b278 ?post_evaluator_vehicle_cover@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
 bool post_evaluator_vehicle_cover(long actor_index,firing_position_evaluation_context *context,firing_position *position) {
  if (context->vehicle_cover) {
   if (!position) {
@@ -911,7 +911,7 @@ bool post_evaluator_vehicle_cover(long actor_index,firing_position_evaluation_co
  return position->valid;
 }
 
-// @address 0x561490 ?post_evaluator_uncover@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
+// @address 0x57b320 ?post_evaluator_uncover@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
 bool post_evaluator_uncover(long actor_index, firing_position_evaluation_context *context, firing_position *position)
 {
   bool result = true;
@@ -937,7 +937,7 @@ bool post_evaluator_uncover(long actor_index, firing_position_evaluation_context
   if (position) result = position->valid;
   return result;
 }
-// @address 0x561548 ?post_evaluator_attack@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
+// @address 0x57b3d8 ?post_evaluator_attack@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
 bool post_evaluator_attack(long actor_index, firing_position_evaluation_context *context, firing_position *position)
 {
   bool result = true;
@@ -959,7 +959,7 @@ bool post_evaluator_attack(long actor_index, firing_position_evaluation_context 
   if (position) result = position->valid;
   return result;
 }
-// @rdata 0x820225f0..0x820226a0
+// @rdata 0x82022648..0x820226fc
 static const s_firing_position_pre_evaluator g_firing_position_pre_evaluators[] = {
  { -1, pre_evaluator_global }, { -1, pre_evaluator_obstacles },
  { 0x01, pre_evaluator_attack }, { 0x4d, pre_evaluator_combatmove },
@@ -976,14 +976,14 @@ static const s_firing_position_post_evaluator g_firing_position_post_evaluators[
  { -1, post_evaluator_flying }, { 0, 0 }
 };
 // @rdata-end
-// @address 0x561630 ?firing_position_pre_evaluate@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x57b4c0 ?firing_position_pre_evaluate@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void firing_position_pre_evaluate(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
   for (const s_firing_position_pre_evaluator *evaluator = g_firing_position_pre_evaluators; evaluator->function; evaluator++) {
     if ((1 << context->type) & evaluator->mask) evaluator->function(actor_index, context, count, positions);
   }
 }
-// @address 0x5616c0 ?firing_position_post_evaluate@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
+// @address 0x57b550 ?firing_position_post_evaluate@@YA_NJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
 bool firing_position_post_evaluate(long actor_index, firing_position_evaluation_context *context, firing_position *position)
 {
   bool result = true;
@@ -1021,7 +1021,7 @@ bool firing_position_forced_evaluation(long actor_index, firing_position_evaluat
  }
  return position->valid;
 }
-// @address 0x561748 ?firing_position_compare@@YA_NJJPAX@Z
+// @address 0x57b5d8 ?firing_position_compare@@YA_NJJPAX@Z
 bool firing_position_compare(long index1,long index2,void *context) {
  const firing_position *position1=&global_temporary_sort_firing_position_array[index1];
  const firing_position *position2=&global_temporary_sort_firing_position_array[index2];
@@ -1046,7 +1046,7 @@ static __forceinline real_vector3d *actor_firing_position_vector_from_points(con
 static __forceinline float actor_firing_position_magnitude_squared(const real_vector3d *vector) {
  return vector->i * vector->i + vector->j * vector->j + vector->k * vector->k;
 }
-// @address 0x5618e8 ?actor_nearby_firing_positions@@YA_NJPAVc_ai_point3d@@Vc_sector_ref@@MM@Z
+// @address 0x57b778 ?actor_nearby_firing_positions@@YA_NJPAVc_ai_point3d@@Vc_sector_ref@@MM@Z
 static __forceinline bool firing_flight_path_3d_available(const real_point3d *start, const c_ai_point3d *end, long unit)
 {
  real_point3d position;
@@ -1095,7 +1095,7 @@ bool actor_nearby_firing_positions(long actor_index, c_ai_point3d *point, c_sect
  }
  return found;
 }
-// @address 0x561b00 ?path_distance_to_target_flying_point@@YAXPAUfiring_position@@PAUfiring_position_evaluation_context@@@Z
+// @address 0x57b990 ?path_distance_to_target_flying_point@@YAXPAUfiring_position@@PAUfiring_position_evaluation_context@@@Z
 void path_distance_to_target_flying_point(firing_position *position, firing_position_evaluation_context *context)
 {
  real_vector3d vector;
@@ -1105,7 +1105,7 @@ void path_distance_to_target_flying_point(firing_position *position, firing_posi
   if (context->has_firing_direction != 0) position->firing_direction = vector;
  }
 }
-// @address 0xcb690 actor_get_area_flags
+// @address 0xdb4b0 actor_get_area_flags
 extern "C" short actor_get_area_flags(long actor_index)
 {
  actor_datum *actor=&((actor_datum *)actor_data->data)[datum_index_to_absolute_index(actor_index)];
@@ -1128,7 +1128,7 @@ extern "C" short actor_get_area_flags(long actor_index)
 }
 
 
-// @address 0xcb988 actor_get_area_type
+// @address 0xdb7a8 actor_get_area_type
 extern "C" short actor_get_area_type(long actor_index)
 {
  actor_datum *actor = &((actor_datum *)actor_data->data)[datum_index_to_absolute_index(actor_index)];
@@ -1136,7 +1136,7 @@ extern "C" short actor_get_area_type(long actor_index)
  if (actor->deployed_turret != 0 && actor_executing_layer(actor_index, 196) != -1) return 2;
  return 0;
 }
-// @address 0x562410 actor_at_firing_position
+// @address 0x57c2a0 actor_at_firing_position
 extern "C" bool actor_at_firing_position(long actor_index)
 {
  bool at_position = false;
@@ -1157,8 +1157,8 @@ extern "C" bool actor_at_firing_position(long actor_index)
 }
 
 
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x11bf10 ?area_get_available_firing_positions@@YAFJJJPAUfiring_position@@PAFJPAUfiring_position_evaluation_context@@FF@Z
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0x12bdd8 ?area_get_available_firing_positions@@YAFJJJPAUfiring_position@@PAFJPAUfiring_position_evaluation_context@@FF@Z
 short area_get_available_firing_positions(long actor_index, long zone_index, long area_index, firing_position *positions,
     short *position_count, long max_positions, firing_position_evaluation_context *context, short type, short flags)
 {
@@ -1199,7 +1199,7 @@ short area_get_available_firing_positions(long actor_index, long zone_index, lon
  }
  return *position_count;
 }
-// @address 0x561bb8 ?actor_get_dynamic_firing_positions@@YA_NJPAUfiring_position@@PAFJPAUfiring_position_evaluation_context@@@Z
+// @address 0x57ba48 ?actor_get_dynamic_firing_positions@@YA_NJPAUfiring_position@@PAFJPAUfiring_position_evaluation_context@@@Z
 bool actor_get_dynamic_firing_positions(
     long actor_index, firing_position *positions, short *position_count, long max_positions, firing_position_evaluation_context *context)
 {
@@ -1225,7 +1225,7 @@ static __forceinline bool actor_firing_position_location_valid(const s_cluster_r
 {
  return (unsigned char)location->bsp_index != 255;
 }
-// @address 0x5626b0 ?firing_position_setup_current_definition@@YA_NJ@Z
+// @address 0x57c540 ?firing_position_setup_current_definition@@YA_NJ@Z
 bool firing_position_setup_current_definition(long actor_index)
 {
  bool result = false;
@@ -1256,7 +1256,7 @@ static __forceinline actor_datum *firing_position_valid_actor_get(long actor_ind
 {
     return (actor_datum *)(actor_data->data + (datum_index_to_absolute_index(actor_index)) * 2700);
 }
-// @address 0x5160a8 firing_position_valid
+// @address 0x52fee8 firing_position_valid
 extern "C" void firing_position_valid(long actor_index, firing_position_ref reference)
 {
  actor_datum *actor = firing_position_valid_actor_get(actor_index);
@@ -1306,7 +1306,7 @@ static __forceinline float actor_firing_position_combat_distance_squared3d(const
  actor_firing_position_combat_vector_from_points3d(a, b, &vector);
  return actor_firing_position_combat_magnitude_squared3d(&vector);
 }
-// @address 0x5603f0 ?pre_evaluator_combatmove@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x57a260 ?pre_evaluator_combatmove@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_combatmove(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1413,7 +1413,7 @@ void pre_evaluator_combatmove(long actor_index, firing_position_evaluation_conte
  }
 }
 
-// @address 0x11bde8 ?squad_get_available_firing_positions@@YA_NJJPAUfiring_position@@PAFJPAUfiring_position_evaluation_context@@@Z
+// @address 0x12bcb0 ?squad_get_available_firing_positions@@YA_NJJPAUfiring_position@@PAFJPAUfiring_position_evaluation_context@@@Z
 bool squad_get_available_firing_positions(long actor_index, long squad_index, firing_position *positions, short *position_count,
     long maximum_count, firing_position_evaluation_context *context)
 {
@@ -1478,7 +1478,7 @@ static __forceinline bool actor_firing_position_bsp_active(long bsp)
 {
  return (unsigned long)bsp <= 15 && (g_active_structure_bsp_mask & (1 << bsp)) != 0;
 }
-// @address 0x560940 ?firing_position_compute_line_of_sight@@YAXJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
+// @address 0x57a7b0 ?firing_position_compute_line_of_sight@@YAXJPAUfiring_position_evaluation_context@@PAUfiring_position@@@Z
 void firing_position_compute_line_of_sight(long actor_index, firing_position_evaluation_context *context, firing_position *position)
 {
  actor_datum *actor = &((actor_datum *)actor_data->data)[datum_index_to_absolute_index(actor_index)];
@@ -1583,11 +1583,11 @@ void firing_position_compute_line_of_sight(long actor_index, firing_position_eva
  }
 }
 
-// @rdata 0x82021774
+// @rdata 0x82021874
 static const float actor_firing_position_relocate_maximum_distance_squared = 3.402823466e+38F;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float actor_firing_position_relocate_epsilon = 0.0001f;
-// @rdata 0x8202a1a4 pooled
+// @rdata 0x820227d4 pooled
 static const float actor_firing_position_relocate_camo_transition_time = 4.0f;
 static __forceinline float actor_firing_position_relocate_normalize3d(real_vector3d *vector)
 {
@@ -1627,7 +1627,7 @@ static __forceinline bool actor_firing_position_relocate_set_active_camo(long ac
  return ((bool (*)(long, bool, float))actor_set_active_camo)(actor_index, camo, transition_time);
 }
 
-// @address 0x54fe00 actor_bring_forward_to_firing_position
+// @address 0x569c60 actor_bring_forward_to_firing_position
 extern "C" bool actor_bring_forward_to_firing_position(long actor_index)
 {
  actor_datum *actor = actor_firing_position_relocate_actor_get(actor_index);
@@ -1735,7 +1735,7 @@ extern "C" bool actor_bring_forward_to_firing_position(long actor_index)
  }
  return result;
 }
-// @address 0x11ac08 ?actor_active_select_firing_position@@YA?AUfiring_position_ref@@JPAUfiring_position_evaluation_context@@PAUfiring_position@@PAJPAUpath_state@@PA_N@Z
+// @address 0x12aad0 ?actor_active_select_firing_position@@YA?AUfiring_position_ref@@JPAUfiring_position_evaluation_context@@PAUfiring_position@@PAJPAUpath_state@@PA_N@Z
 struct firing_position_ref actor_active_select_firing_position(
     long actor_index, struct firing_position_evaluation_context *context, struct firing_position *position, long *selected_index, struct
         path_state *area_path_state, bool *area_path_state_valid)
@@ -1776,7 +1776,7 @@ struct firing_position_ref actor_active_select_firing_position(
     return result;
 }
 
-// @address 0x11bbc8 actor_get_available_firing_positions
+// @address 0x12ba90 actor_get_available_firing_positions
 extern "C" short actor_get_available_firing_positions(
     long actor_index, firing_position *positions, long maximum_count, firing_position_evaluation_context *context)
 {
@@ -1844,7 +1844,7 @@ static __forceinline float actor_setup_magnitude_squared3d(const real_vector3d *
  float k = vector->k;
  return k * k + (i * i + j * j);
 }
-// @address 0x11ae50 ?actor_setup_evaluation_context@@YAXJPAUfiring_position_evaluation_context@@@Z
+// @address 0x12ad18 ?actor_setup_evaluation_context@@YAXJPAUfiring_position_evaluation_context@@@Z
 void actor_setup_evaluation_context(long actor_index, firing_position_evaluation_context *context)
 {
  actor_datum *actor = &((actor_datum *)actor_data->data)[datum_index_to_absolute_index(actor_index)];
@@ -2083,9 +2083,9 @@ void actor_setup_evaluation_context(long actor_index, firing_position_evaluation
   context->dynamic_firing_positions_valid = dynamic_firing_set_find_and_attach(actor_index, context, context->evaluate_cornering, context->type == 2);
  context->flight_cache.count = 0;
 }
-// @address 0x11ad78 ?actor_select_firing_position@@YA?AUfiring_position_ref@@JPAUfiring_position_evaluation_context@@PAUfiring_position@@PAJPAUpath_state@@PA_N@Z
+// @address 0x12ac40 ?actor_select_firing_position@@YA?AUfiring_position_ref@@JPAUfiring_position_evaluation_context@@PAUfiring_position@@PAJPAUpath_state@@PA_N@Z
 struct firing_position_ref actor_select_firing_position(long p0, struct firing_position_evaluation_context *p1, struct firing_position *p2,
-    // match: 0x11ad78: pointer __restrict qualifier prevents alias reload
+    // match: 0x12ac40: pointer __restrict qualifier prevents alias reload
     long *p3, struct path_state *p4, bool *__restrict p5)
 {
     actor_datum *actor;
@@ -2138,7 +2138,7 @@ static __forceinline void actor_firing_position_select_path_input_set_search_bou
     input->bounded_search = true;
     input->maximum_distance = radius;
 }
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_actor_select_attractor_inner_radius_scale = 0.5f;
 
 static __forceinline void actor_firing_position_select_path_input_set_attractor(
@@ -2152,7 +2152,7 @@ static __forceinline void actor_firing_position_select_path_input_set_attractor(
     input->attractor_weight = weight;
     input->pad47 = blocking;
 }
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_actor_select_epsilon = 0.0001f;
 
 static __forceinline float actor_firing_position_select_distance_limit(const float *limit)
@@ -2230,10 +2230,10 @@ static __forceinline void actor_firing_position_select_copy_selected_position(
     }
 }
 
-// @address 0x11c3e0 ?actor_select_firing_position_internal@@YA?AUfiring_position_ref@@JPAUfiring_position_evaluation_context@@PAUfiring_position@@F1PAJPAUpath_state@@PA_N@Z
+// @address 0x12c2a8 ?actor_select_firing_position_internal@@YA?AUfiring_position_ref@@JPAUfiring_position_evaluation_context@@PAUfiring_position@@F1PAJPAUpath_state@@PA_N@Z
 firing_position_ref actor_select_firing_position_internal(long actor_index, firing_position_evaluation_context *context,
     firing_position *firing_positions, short firing_position_count, firing_position *current_position, long *owner_actor_index,
-    // match: 0x11c3e0: pointer __restrict qualifier prevents alias reload
+    // match: 0x12c2a8: pointer __restrict qualifier prevents alias reload
     path_state *area_path_state, bool *__restrict area_path_state_valid)
 {
     actor_datum *actor = actor_firing_position_select_actor_get(actor_index);
@@ -2598,7 +2598,7 @@ static __forceinline real_vector3d *actor_firing_position_attack_point_from_line
  result->k = point->k + vector->k * t;
  return result;
 }
-// @address 0x55fe30 ?pre_evaluator_attack@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x579c98 ?pre_evaluator_attack@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_attack(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
  actor_datum *actor = &((actor_datum *)actor_data->data)[datum_index_to_absolute_index(actor_index)];
@@ -2700,7 +2700,7 @@ void pre_evaluator_attack(long actor_index, firing_position_evaluation_context *
   }
  }
 }
-// @address 0x5621a0 ?new_firing_position@@YA_NJUfiring_position_ref@@PAUfiring_position@@PAUfiring_position_evaluation_context@@@Z
+// @address 0x57c030 ?new_firing_position@@YA_NJUfiring_position_ref@@PAUfiring_position@@PAUfiring_position_evaluation_context@@@Z
 bool new_firing_position(long actor_index, firing_position_ref reference, firing_position *position, firing_position_evaluation_context *context)
 {
  bool result = false;
@@ -2739,13 +2739,13 @@ bool new_firing_position(long actor_index, firing_position_ref reference, firing
  return result;
 }
 // ---- 0x55e3b8 pre_evaluator_global ----
-// @rdata 0x82024264
+// @rdata 0x820242c0
 static const float actor_firing_position_global_influence_scale = 5.0f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float actor_firing_position_global_epsilon = 0.0001f;
 static const float actor_firing_position_global_danger_penalty = -20.0f;
 static const float actor_firing_position_global_influence_reject = -10.0f;
-// @rdata 0x82022850
+// @rdata 0x820228ac
 static const float actor_firing_position_global_influence_bonus = 10.0f;
 static const float actor_firing_position_global_former_strong_bonus = 100.0f;
 static const float actor_firing_position_global_moving_threshold = 0.1f;
@@ -2781,7 +2781,7 @@ static __forceinline float actor_firing_position_global_distance_squared3d(const
  real_vector3d vector;
  return actor_firing_position_combat_magnitude_squared3d(actor_firing_position_combat_vector_from_points3d(a, b, &vector));
 }
-// @address 0x55e3b8 ?pre_evaluator_global@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x578220 ?pre_evaluator_global@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_global(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
  firing_position *position;
@@ -2996,7 +2996,7 @@ static __forceinline float actor_firing_position_obstacles_distance2d(const real
  vector.j = b->y - a->y;
  return sqrtf(actor_firing_position_obstacles_magnitude_squared2d(&vector));
 }
-// @address 0x55ecb8 ?pre_evaluator_obstacles@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x578b20 ?pre_evaluator_obstacles@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_obstacles(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
  real_vector3d normal;
@@ -3071,7 +3071,7 @@ static inline long actor_firing_position_pursuit_is_static(firing_position *posi
 {
  return (position->flags & 0x8000) == 0 || fp_ref_equals(position->original_index, FP_REF_CURRENT);
 }
-// @address 0x55f288 ?pre_evaluator_pursuit@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
+// @address 0x5790f0 ?pre_evaluator_pursuit@@YAXJPAUfiring_position_evaluation_context@@FPAUfiring_position@@@Z
 void pre_evaluator_pursuit(long actor_index, firing_position_evaluation_context *context, short count, firing_position *positions)
 {
  long prop_index = -1;
@@ -3154,13 +3154,13 @@ void pre_evaluator_pursuit(long actor_index, firing_position_evaluation_context 
 }
 
 struct path_error_info;
-// @rdata 0x820271bc
+// @rdata 0x82027624
 static const float actor_firing_position_cornering_ray_length = 0.35f;
-// @rdata 0x8202b10c
+// @rdata 0x8202b664
 static const float actor_firing_position_cornering_back_distance = 0.15f;
-// @rdata 0x82033bc0
+// @rdata 0x820341bc
 static const float actor_firing_position_cornering_side_distance = 0.25f;
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float actor_firing_position_cornering_zero = 0.0f;
 static __forceinline float actor_firing_position_cornering_dot(const real_vector3d *a, const real_vector3d *b)
 {
@@ -3172,7 +3172,7 @@ static __forceinline float actor_firing_position_manual_cornering_dot(const real
 }
 static __forceinline bool actor_firing_position_cornering_world_frame(short frame)
 {
- // match: 0x561cd0: temporary keeps the zero-extended word compare; direct short compare emits different bytes
+ // match: 0x57bb60: temporary keeps the zero-extended word compare; direct short compare emits different bytes
  const unsigned long &index = (unsigned short)frame;
  return index == 0xffff;
 }
@@ -3199,7 +3199,7 @@ static __forceinline void actor_firing_position_cornering_test_point(
  case 2: point_from_line3d(result, &side, actor_firing_position_cornering_side_distance, result); break;
  }
 }
-// @address 0x561cd0
+// @address 0x57bb60
 void runtime_firing_position_setup_cornering_info(long actor_index, firing_position *position, firing_position_evaluation_context *context)
 {
  if (!context->evaluate_cornering) return;

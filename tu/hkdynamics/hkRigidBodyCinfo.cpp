@@ -1,7 +1,7 @@
 // hkdynamics/hkRigidBodyCinfo.obj: from the records 0x648ec8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x648ec8 ??0phys_rigid_body_desc@@QAA@XZ
+// @address 0x65f0c8 ??0phys_rigid_body_desc@@QAA@XZ
 #include "phys/phys_dynamics.h"
 
 // @rdata 0x82014d60

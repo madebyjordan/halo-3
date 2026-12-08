@@ -15,7 +15,7 @@ static __forceinline float wind_interpolate_component(float p0, float p1, float 
            * (1.0f / step) * (time - start) + p0;
 }
 
-// @address 0x2962d0 wind_interpolate_vector
+// @address 0x2a7728 wind_interpolate_vector
 extern "C" void wind_interpolate_vector(float *out, const float *p0, const float *p1, const float *p2, const float *p3, float start, float step, float time)
 {
     out[0] = wind_interpolate_component(p0[0], p1[0], p2[0], p3[0], start, step, time);

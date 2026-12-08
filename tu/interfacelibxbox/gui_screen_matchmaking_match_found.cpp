@@ -96,7 +96,7 @@ enum
 
 
 
-// @address 0x4db980 ?parse_xml_playlist_name@@YA_NPAXPA_WJ@Z
+// @address 0x4f3d50 ?parse_xml_playlist_name@@YA_NPAXPA_WJ@Z
 bool parse_xml_playlist_name(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -119,7 +119,7 @@ bool parse_xml_playlist_name(void *context, wchar_t *buffer, long count)
     return success;
 }
 
-// @address 0x4dba00 ?parse_xml_current_players@@YA_NPAXPA_WJ@Z
+// @address 0x4f3dd0 ?parse_xml_current_players@@YA_NPAXPA_WJ@Z
 static bool parse_xml_current_players(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -139,7 +139,7 @@ static bool parse_xml_current_players(void *context, wchar_t *buffer, long count
     return success;
 }
 
-// @address 0x4dba88 ?parse_xml_current_veto_count@@YA_NPAXPA_WJ@Z
+// @address 0x4f3ef0 ?parse_xml_current_veto_count@@YA_NPAXPA_WJ@Z
 bool parse_xml_current_veto_count(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -159,7 +159,7 @@ bool parse_xml_current_veto_count(void *context, wchar_t *buffer, long count)
     return success;
 }
 
-// @address 0x4dbb18 ?parse_xml_max_veto_count@@YA_NPAXPA_WJ@Z
+// @address 0x4f3f80 ?parse_xml_max_veto_count@@YA_NPAXPA_WJ@Z
 bool parse_xml_max_veto_count(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -179,7 +179,7 @@ bool parse_xml_max_veto_count(void *context, wchar_t *buffer, long count)
     return success;
 }
 
-// @address 0x4dbba8 ?parse_xml_local_veto_indicators@@YA_NPAXPA_WJ@Z
+// @address 0x4f4010 ?parse_xml_local_veto_indicators@@YA_NPAXPA_WJ@Z
 bool parse_xml_local_veto_indicators(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -222,7 +222,7 @@ bool parse_xml_local_veto_indicators(void *context, wchar_t *buffer, long count)
     return success;
 }
 
-// @address 0x4dbcd8 ?parse_xml_game_start_countdown_seconds@@YA_NPAXPA_WJ@Z
+// @address 0x4f3e58 ?parse_xml_game_start_countdown_seconds@@YA_NPAXPA_WJ@Z
 bool parse_xml_game_start_countdown_seconds(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -246,7 +246,7 @@ bool parse_xml_game_start_countdown_seconds(void *context, wchar_t *buffer, long
     return success;
 }
 
-// @address 0x4dbd70 ?parse_xml_game_start_map_load_progress_percentage@@YA_NPAXPA_WJ@Z
+// @address 0x4f4140 ?parse_xml_game_start_map_load_progress_percentage@@YA_NPAXPA_WJ@Z
 bool parse_xml_game_start_map_load_progress_percentage(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -266,7 +266,7 @@ bool parse_xml_game_start_map_load_progress_percentage(void *context, wchar_t *b
     return success;
 }
 
-// @address 0x4dbe00 ?parse_xml_game_variant_name@@YA_NPAXPA_WJ@Z
+// @address 0x4f41d0 ?parse_xml_game_variant_name@@YA_NPAXPA_WJ@Z
 bool parse_xml_game_variant_name(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -289,7 +289,7 @@ bool parse_xml_game_variant_name(void *context, wchar_t *buffer, long count)
     return success;
 }
 
-// @address 0x4dbe88 ?parse_xml_map_variant_name@@YA_NPAXPA_WJ@Z
+// @address 0x4f4258 ?parse_xml_map_variant_name@@YA_NPAXPA_WJ@Z
 bool parse_xml_map_variant_name(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -323,7 +323,7 @@ bool parse_xml_map_variant_name(void *context, wchar_t *buffer, long count)
     return success;
 }
 
-// @address 0x4dbf58 ?parse_xml_party_leader@@YA_NPAXPA_WJ@Z
+// @address 0x4f4328 ?parse_xml_party_leader@@YA_NPAXPA_WJ@Z
 static bool parse_xml_party_leader(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -375,14 +375,14 @@ void c_gui_screen_matchmaking_match_found::initialize()
     add_game_tag_parser(new(0, 0, _ui_allocation_marker_dummy) c_magic_string_game_tag_parser(L"<party-leader", this, parse_xml_party_leader));
 }
 
-// @address 0x4dc3a8 ?post_initialize@c_gui_screen_matchmaking_match_found@@UAAXXZ
+// @address 0x4f4850 ?post_initialize@c_gui_screen_matchmaking_match_found@@UAAXXZ
 void c_gui_screen_matchmaking_match_found::post_initialize()
 {
     c_gui_screen_widget::post_initialize();
     ::user_interface_play_sound((e_user_interface_sound_effect)k_match_found_sound, m_core_definition.sound_override_index);
 }
 
-// @address 0x4dc3e0 ?update@c_gui_screen_matchmaking_match_found@@UAAXK@Z
+// @address 0x4f4888 ?update@c_gui_screen_matchmaking_match_found@@UAAXK@Z
 void c_gui_screen_matchmaking_match_found::update(unsigned long current_milliseconds)
 {
     c_gui_screen_matchmaking_match_found *veto = (c_gui_screen_matchmaking_match_found *)this;
@@ -439,7 +439,7 @@ void c_gui_screen_matchmaking_match_found::update(unsigned long current_millisec
     c_gui_screen_widget::update(current_milliseconds);
 }
 
-// @address 0x4dc590 ?update_status@c_gui_screen_matchmaking_match_found@@AAAXXZ
+// @address 0x4f4a38 ?update_status@c_gui_screen_matchmaking_match_found@@AAAXXZ
 void c_gui_screen_matchmaking_match_found::update_status()
 {
     c_gui_screen_matchmaking_match_found *veto = (c_gui_screen_matchmaking_match_found *)this;
@@ -520,7 +520,7 @@ void c_gui_screen_matchmaking_match_found::update_status()
     }
 }
 
-// @address 0x4dca88 ?update_countdown@c_gui_screen_matchmaking_match_found@@AAAXXZ
+// @address 0x4f4f30 ?update_countdown@c_gui_screen_matchmaking_match_found@@AAAXXZ
 void c_gui_screen_matchmaking_match_found::update_countdown()
 {
     c_gui_screen_matchmaking_match_found *veto = (c_gui_screen_matchmaking_match_found *)this;
@@ -591,7 +591,7 @@ static __forceinline void match_found_set_desires_veto(e_controller_index contro
     if (changed) user_interface_controller_update_network_properties(controller_index);
 }
 
-// @address 0x4dcbf0 ?handle_controller_input_message@c_gui_screen_matchmaking_match_found@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4f5098 ?handle_controller_input_message@c_gui_screen_matchmaking_match_found@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_matchmaking_match_found::handle_controller_input_message(const c_controller_input_message *message)
 {
     c_gui_screen_matchmaking_match_found *veto = (c_gui_screen_matchmaking_match_found *)this;
@@ -613,7 +613,7 @@ bool c_gui_screen_matchmaking_match_found::handle_controller_input_message(const
 
 
 
-// @address 0x4cbb48 ?create_list_widget@c_gui_screen_matchmaking_match_found@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
+// @address 0x4f2878 ?create_list_widget@c_gui_screen_matchmaking_match_found@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
 c_gui_list_widget *c_gui_screen_matchmaking_match_found::create_list_widget(const s_list_widget_block *definition)
 {
     if (definition->definition.core.name == _pregame_lobby_string_roster) {
@@ -628,7 +628,7 @@ c_gui_list_widget *c_gui_screen_matchmaking_match_found::create_list_widget(cons
     return 0;
 }
 
-// @address 0x4d7500 ?create_bitmap_widget@c_gui_screen_matchmaking_match_found@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4dffd8 ?create_bitmap_widget@c_gui_screen_matchmaking_match_found@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_gui_screen_matchmaking_match_found::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     if (definition->name == _pregame_lobby_string_map_image) {
@@ -637,7 +637,7 @@ c_gui_bitmap_widget *c_gui_screen_matchmaking_match_found::create_bitmap_widget(
     return new(0, 0, _ui_allocation_marker_dummy) c_gui_bitmap_widget();
 }
 
-// @address 0x4da478 ?initialize_datasource@c_gui_screen_matchmaking_match_found@@UAAXXZ
+// @address 0x4f4778 ?initialize_datasource@c_gui_screen_matchmaking_match_found@@UAAXXZ
 void c_gui_screen_matchmaking_match_found::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -654,7 +654,7 @@ void c_gui_screen_matchmaking_match_found::initialize_datasource()
     }
 }
 
-// @address 0x4cc598 ?handle_list_item_chosen@c_gui_screen_matchmaking_match_found@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4e46f0 ?handle_list_item_chosen@c_gui_screen_matchmaking_match_found@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_matchmaking_match_found::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *list_item, c_gui_data *data)
 {

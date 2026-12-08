@@ -8,12 +8,12 @@
 #include <math.h>
 #include "interface/controller_inline.h"
 #include "math/real_math_trigonometry.h"
-// @address 0x20e2b8 ??0c_abstract_button@@QAA@XZ
-// @address 0x20e2c8 ?input_abstraction_initialize@@YAXXZ
-// @address 0x20e378 ?input_abstraction_dispose@@YAXXZ
-// @address 0x20e390 ?input_abstraction_initialize_for_new_map@@YAXXZ
-// @address 0x20e3e8 ?input_abstraction_get_default_preferences@@YAXPAUs_gamepad_input_preferences@@@Z
-// @address 0x80608 GetTickCount
+// @address 0x21eaf8 ??0c_abstract_button@@QAA@XZ
+// @address 0x21eb08 ?input_abstraction_initialize@@YAXXZ
+// @address 0x21ebb8 ?input_abstraction_dispose@@YAXXZ
+// @address 0x21ebd0 ?input_abstraction_initialize_for_new_map@@YAXXZ
+// @address 0x21ec28 ?input_abstraction_get_default_preferences@@YAXPAUs_gamepad_input_preferences@@@Z
+// @address 0x90608 GetTickCount
 #include <string.h>
 #include "input/input_abstraction.h"
 #include "input/input_xenon.h"
@@ -332,7 +332,7 @@ void input_abstraction_initialize_for_new_map(void)
     }
 }
 
-// @rdata 0x8203e1d0..0x8203e1e0
+// @rdata 0x8203e7d8..0x8203e7e8
 static const float input_abstraction_quadrant_angles[4] = {
     0.7853982f, 2.3561945f, -0.7853982f, -2.3561945f
 };
@@ -351,10 +351,10 @@ static __forceinline point2d *input_abstraction_set_point(point2d *point, short 
     return point;
 }
 
-// @rdata 0x8203e1cc
+// @rdata 0x8203e7d4
 static const float input_abstraction_thumbstick_scale = 1.0f / 32767.0f;
 
-// @address 0x808c8
+// @address 0x908c8
 void input_abstraction_update(void)
 {
 #if !defined(_XBOX) || defined(__clang__)

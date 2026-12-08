@@ -8,7 +8,7 @@
 #include "sound/sound_globals_reference_types.h"
 #include "sound/sound_effect_collection.h"
 
-// @address 0xf8688 ?game_sound_get_platform_playback_definition@@YAPBUs_platform_sound_playback_definition@@JJ@Z
+// @address 0x108550 ?game_sound_get_platform_playback_definition@@YAPBUs_platform_sound_playback_definition@@JJ@Z
 
 #include "tag_files/tag_groups.h"
 #include "scenario/scenario.h"
@@ -113,7 +113,7 @@ long game_sound_find_platform_playback_by_label(long name)
     return result;
 }
 
-// @address 0x287a70 ?sound_effect_collection_find_playback@@YAJJJ@Z
+// @address 0x298f38 ?sound_effect_collection_find_playback@@YAJJJ@Z
 long sound_effect_collection_find_playback(long collection_index, long name)
 {
     long result = -1;

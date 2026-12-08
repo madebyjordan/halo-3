@@ -6,11 +6,11 @@
 #include "memory/raw_storage_buffer.h"
 #include "memory/allocation_description.h"
 #include "cache/tag_resource_cache_address_cache.h"
-// @address 0x2aeee0 ?get_unaligned_size@?$c_wrapped_array_allocation_description@V?$c_flags@W4e_tag_resource_access_state_bit@@K$01@@@@UBAKXZ
-// @address 0x2af320 ?get_unaligned_size@?$c_wrapped_array_allocation_description@_J@@UBAKXZ
-// @address 0x2af330 ?assign_storage@?$c_wrapped_array_allocation_description@_J@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
-// @address 0x2af378 ?get_unaligned_size@?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@UBAKXZ
-// @address 0x2ffad0 ?assign_storage@?$c_wrapped_array_allocation_description@J@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x315968 ?get_unaligned_size@?$c_wrapped_array_allocation_description@V?$c_flags@W4e_tag_resource_access_state_bit@@K$01@@@@UBAKXZ
+// @address 0x2c4bf8 ?get_unaligned_size@?$c_wrapped_array_allocation_description@_J@@UBAKXZ
+// @address 0x2c4c08 ?assign_storage@?$c_wrapped_array_allocation_description@_J@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x2c4c50 ?get_unaligned_size@?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@UBAKXZ
+// @address 0x315978 ?assign_storage@?$c_wrapped_array_allocation_description@J@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
 enum e_tag_resource_access_state_bit {
     _tag_resource_access_state_available,
     _tag_resource_access_state_loaded

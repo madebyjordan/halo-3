@@ -5,7 +5,7 @@
 
 #include "rasterizer/d3d_device_private.h"
 
-// @address 0x147088 d3d9_set_device_flag
+// @address 0x1570f8 d3d9_set_device_flag
 extern "C" void d3d9_set_device_flag(initialize_device *device)
 {
     device->flags = device->flags | 2;

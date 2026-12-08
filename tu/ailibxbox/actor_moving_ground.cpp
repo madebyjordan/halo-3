@@ -9,7 +9,7 @@
 #include "tag_files/tag_groups.h"
 #include "ai/sector_ref.h"
 #include "ai/ai_point3d.h"
-// @address 0x56df90 actor_can_advance
+// @address 0x587d90 actor_can_advance
 #include "math/real_math.h"
 #include "ai/actor_datum.h"
 #include "motor/action_system.h"
@@ -169,9 +169,9 @@ long actor_can_advance(long actor_index, const real_vector3d *direction, float d
 }
 
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_actor_ground_half = 0.5f;
-// @rdata 0x8202b128
+// @rdata 0x8202b680
 static const float k_actor_ground_default_deceleration_distance = 1.2f;
 
 static __forceinline long actor_ground_seconds_to_ticks_round(float seconds)
@@ -194,7 +194,7 @@ static __forceinline actor_datum *actor_ground_clump_iterator_next(clump_actor_i
     return result;
 }
 
-// @address 0x56db00 ?actor_ground_throttle_control@@YAMJ_NPBTreal_vector3d@@1M@Z
+// @address 0x587900 ?actor_ground_throttle_control@@YAMJ_NPBTreal_vector3d@@1M@Z
 float actor_ground_throttle_control(long actor_index, bool ignore_obstacles, const real_vector3d *movement_direction,
     const real_vector3d *avoidance_direction, float path_distance)
 {
@@ -323,9 +323,9 @@ float actor_ground_throttle_control(long actor_index, bool ignore_obstacles, con
 }
 
 
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float k_actor_ground_jump_scale = 2.0f;
-// @rdata 0x82028bec
+// @rdata 0x82029144
 static const float k_actor_ground_jump_facing_cosine = 0.99f;
 
 
@@ -396,7 +396,7 @@ static __forceinline void actor_ground_set_leap_control(
     actor->movement_index = hint_index;
 }
 
-// @address 0xc5240 ?actor_move_calculate_ground_movement@@YA?AW4e_movement_result@@JPBTreal_vector3d@@PAT2@1F@Z
+// @address 0xd5060 ?actor_move_calculate_ground_movement@@YA?AW4e_movement_result@@JPBTreal_vector3d@@PAT2@1F@Z
 e_movement_result actor_move_calculate_ground_movement(
     long actor_index, const real_vector3d *desired_vector, real_vector3d *out_facing_vector, real_vector3d *out_throttle, short unused)
 {
@@ -455,7 +455,7 @@ e_movement_result actor_move_calculate_ground_movement(
 
     float distance = normalize3d(&movement_vector);
     if (variable_up && current_step != 0) {
-        // match: 0xc5240: March tests current_step->frame_index != 0xffff directly (82fa72f8); without this reference binding the function is 24 bytes short.
+        // match: 0xd5060: March tests current_step->frame_index != 0xffff directly (82fa72f8); without this reference binding the function is 24 bytes short.
         const unsigned long &step_type = (unsigned short)current_step->frame_index;
         if (step_type != 0xffff) {
             distance = actor_ground_magnitude3d(desired_vector);

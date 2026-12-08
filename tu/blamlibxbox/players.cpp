@@ -206,32 +206,32 @@
 #include "game/game_globals_inline.h"
 
 
-// @address 0x993f0 ?player_build_aiming_vector_from_facing@@YAXJPBTreal_euler_angles2d@@PATreal_vector3d@@@Z
-// @address 0x1d9df8 ?players_any_are_near_death@@YA_NPAJ@Z
-// @address 0x1dad90 ?next@c_player_with_unit_iterator@@QAA_NXZ
-// @address 0x1def00 ?players_build_persistent_player_options@@YAXPAUgame_options@@@Z
-// @address 0x1df078 ?players_store_persistent_weapon@@YAXJPAUs_persistent_campaign_weapon@@@Z
-// @address 0xa7970 ?next@c_player_in_game_iterator@@QAA_NXZ
-// @address 0xa8208 ?players_joined_in_progress_and_waiting_to_respawn@@YA_NXZ
-// @address 0xa8458 ?player_force_spawn@@YAXJ@Z
-// @address 0xa82b8 player_function_get_function_value
-// @address 0x131c80 player_profile_get_rgb_color
-// @address 0x1d7568 ?__tls_set_g_players_globals_allocator@@YAXPAX@Z
-// @address 0x1d9b70 ?player_try_and_get_player_index_from_absolute_player_index@@YAJJ@Z
-// @address 0x1dc410 players_is_zone_transition_active
-// @address 0x1ddd78 ?player_interaction_exists@@YA_NJKPBUs_player_interaction@@@Z
-// @address 0x1de3a0 ?player_handle_interaction_held@@YA_NJPBUs_player_interaction@@@Z
-// @address 0x1e0818 player_is_on_local_machine
-// @address 0x1e08b8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x1e0958 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x1e0978 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_players_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x1d7760 ?players_dispose_from_old_map@@YAXXZ
-// @address 0x1df5d8 ?players_arm_unit_from_persistent_campaign_data@@YA_NPBUs_persistent_campaign_player@@J@Z
-// @address 0x1f7478 players_set_unit_for_player_views
-// @address 0x1f74f0 players_set_controller_mapping
-// @address 0x1d91d0 ?player_set_unit_index@@YAXJJ@Z
-// @address 0x1d7fd8 ?player_set_configuration@@YAXJPBUs_player_configuration@@@Z
-// @address 0x2824a0 players_is_object_player_local
+// @address 0xa91c8 ?player_build_aiming_vector_from_facing@@YAXJPBTreal_euler_angles2d@@PATreal_vector3d@@@Z
+// @address 0x1e9c50 ?players_any_are_near_death@@YA_NPAJ@Z
+// @address 0x1eabe8 ?next@c_player_with_unit_iterator@@QAA_NXZ
+// @address 0x1eed70 ?players_build_persistent_player_options@@YAXPAUgame_options@@@Z
+// @address 0x1eeee8 ?players_store_persistent_weapon@@YAXJPAUs_persistent_campaign_weapon@@@Z
+// @address 0xb7750 ?next@c_player_in_game_iterator@@QAA_NXZ
+// @address 0xb7fe8 ?players_joined_in_progress_and_waiting_to_respawn@@YA_NXZ
+// @address 0xb8238 ?player_force_spawn@@YAXJ@Z
+// @address 0xb8098 player_function_get_function_value
+// @address 0x141bf0 player_profile_get_rgb_color
+// @address 0x1e73c0 ?__tls_set_g_players_globals_allocator@@YAXPAX@Z
+// @address 0x1e99c8 ?player_try_and_get_player_index_from_absolute_player_index@@YAJJ@Z
+// @address 0x1ec268 players_is_zone_transition_active
+// @address 0x1edbe0 ?player_interaction_exists@@YA_NJKPBUs_player_interaction@@@Z
+// @address 0x1ee208 ?player_handle_interaction_held@@YA_NJPBUs_player_interaction@@@Z
+// @address 0x1f0688 player_is_on_local_machine
+// @address 0x1f0830 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x1f08d0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x1f08f0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_players_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x1e75b8 ?players_dispose_from_old_map@@YAXXZ
+// @address 0x1ef448 ?players_arm_unit_from_persistent_campaign_data@@YA_NPBUs_persistent_campaign_player@@J@Z
+// @address 0x207bc8 players_set_unit_for_player_views
+// @address 0x207c40 players_set_controller_mapping
+// @address 0x1e9028 ?player_set_unit_index@@YAXJJ@Z
+// @address 0x1e7e30 ?player_set_configuration@@YAXJPBUs_player_configuration@@@Z
+// @address 0x2938e0 players_is_object_player_local
 
 template<typename datum_type> class c_player_data_iterator {
 public:
@@ -361,7 +361,7 @@ static __forceinline player_datum *player_try_and_get(const s_data_array *array,
     return result;
 }
 }
-// @address 0x98870 ?players_get_active_and_in_game_count@@YAJ_N@Z
+// @address 0xa8620 ?players_get_active_and_in_game_count@@YAJ_N@Z
 long players_get_active_and_in_game_count(bool include_respawning)
 {
     long player_count = 0;
@@ -382,7 +382,7 @@ static const real_vector3d k_forward3d = { 1.0f, 0.0f, 0.0f };
 
 }
 
-// @address 0x993f0 ?player_build_aiming_vector_from_facing@@YAXJPBTreal_euler_angles2d@@PATreal_vector3d@@@Z
+// @address 0xa91c8 ?player_build_aiming_vector_from_facing@@YAXJPBTreal_euler_angles2d@@PATreal_vector3d@@@Z
 void player_build_aiming_vector_from_facing(long player_index, const real_euler_angles2d *facing, real_vector3d *aiming_vector)
 {
     player_datum *player = player_get(player_index);
@@ -459,7 +459,7 @@ static __forceinline long next_active_user(long user_index)
 }
 }
 
-// @address 0xa06d0 ?player_control_set_facing@@YAXJPBTreal_vector3d@@@Z
+// @address 0xb04b0 ?player_control_set_facing@@YAXJPBTreal_vector3d@@@Z
 void player_control_set_facing(long player_index, const real_vector3d *facing)
 {
     s_player_control_user_state *user = &((s_player_control_globals *)player_control_globals)->users[player_index];
@@ -469,7 +469,7 @@ void player_control_set_facing(long player_index, const real_vector3d *facing)
     player_control_update_state_actions(player_index);
 }
 
-// @address 0xa3830 players_test_targeting_bounds
+// @address 0xb3610 players_test_targeting_bounds
 bool players_test_targeting_bounds(s_aim_assist_targeting_result *record)
 {
   bool valid = true;
@@ -515,7 +515,7 @@ void player_force_spawn(long player_index)
     player->respawn_seconds = 0;
     ::simulation_action_game_engine_player_update((short)player_index, 0x800);
 }
-// @address 0xa86b0 ?players_update_for_checkpoint@@YAXXZ
+// @address 0xb8490 ?players_update_for_checkpoint@@YAXXZ
 void players_update_for_checkpoint(void)
 {
     c_player_in_game_iterator iterator;
@@ -539,7 +539,7 @@ long players_next_active_user(long user_index)
 }
 
 
-// @address 0x8b418 players_get_active_user_count
+// @address 0x9b3a0 players_get_active_user_count
 // A count clamped to 1..4, or 1 when the feature is not active.
 int players_get_active_user_count(void)
 {
@@ -567,7 +567,7 @@ int players_get_active_user_count(void)
 
 // The user a controller drives (from the controllers' user mapping after the four controllers), or 4 (none) in the
 // main menu, with no output users, or for no controller.
-// @address 0x8b370 player_get_user_from_controller
+// @address 0x9b2f8 player_get_user_from_controller
 long player_get_user_from_controller(long controller_index)
 {
     long user_index = 4;
@@ -611,7 +611,7 @@ bool player_function_get_function_value(long player_index, long field, float *va
     return found;
 }
 
-// @address 0xd5478 ?players_compute_combined_pvs@@YAXPAUs_game_cluster_bit_vectors@@_NPAV?$c_static_array@V?$c_static_array@J$0BAA@@@$0BA@@@@Z
+// @address 0xe52c8 ?players_compute_combined_pvs@@YAXPAUs_game_cluster_bit_vectors@@_NPAV?$c_static_array@V?$c_static_array@J$0BAA@@@$0BA@@@@Z
 
 void players_compute_combined_pvs(s_game_cluster_bit_vectors *pvs, bool use_observers, c_static_array<c_static_array<long, 256>, 16> *cluster_activation)
 {
@@ -640,7 +640,7 @@ void players_compute_combined_pvs(s_game_cluster_bit_vectors *pvs, bool use_obse
     }
 }
 
-// @address 0xd5bc8 player_get_first_output_user
+// @address 0xe5a18 player_get_first_output_user
 // The first bit (of four) set in the mask of a datum's absolute index, or -1.
 long player_get_first_output_user(long index)
 {
@@ -659,7 +659,7 @@ long player_get_first_output_user(long index)
 
 // The globals' color at index (white when there is no scenario or the index
 // is out of range). Read the scenario color before storing the default.
-// match: 0x131c80: __restrict lets the default-color copy complete before the scenario branch.
+// match: 0x141bf0: __restrict lets the default-color copy complete before the scenario branch.
 real_rgb_color *player_profile_get_rgb_color(real_rgb_color * __restrict color, long index)
 {
   void *scenario = global_scenario;
@@ -672,9 +672,9 @@ real_rgb_color *player_profile_get_rgb_color(real_rgb_color * __restrict color, 
   return color;
 }
 
-// @address 0x11df660 player_data
+// @address 0x1201e60 player_data
 __declspec(thread) s_data_array *player_data;
-// @address 0x11df67c players_globals
+// @address 0x1201e7c players_globals
 __declspec(thread) s_players_globals *players_globals;
 
 void __tls_set_g_players_globals_allocator(void *value)
@@ -706,7 +706,7 @@ static __forceinline void players_copy_vector3d(real_vector3d *to, const real_ve
     *to = *from;
 }
 
-// @address 0x1d7670 ?players_initialize_for_new_map@@YAXXZ
+// @address 0x1e74c8 ?players_initialize_for_new_map@@YAXXZ
 void players_initialize_for_new_map(void)
 {
     s_players_globals *globals;
@@ -746,7 +746,7 @@ void players_dispose_from_old_map(void)
     }
 }
 
-// @address 0x1d8198 ?player_copy_object_appearance@@YAXJJ@Z
+// @address 0x1e7ff0 ?player_copy_object_appearance@@YAXJJ@Z
 void player_copy_object_appearance(long player_index, long object_index)
 {
     player_datum *player = player_get(player_index);
@@ -775,7 +775,7 @@ static __forceinline void players_director_notify_player_index_changed(long play
     }
 }
 
-// @address 0x1d87d8 ?player_swap@@YAXJJ@Z
+// @address 0x1e8630 ?player_swap@@YAXJJ@Z
 void player_swap(long absolute_player_index1, long absolute_player_index2)
 {
     player_datum *player1 = (player_datum *)datum_try_and_get_absolute(player_data, absolute_player_index1);
@@ -848,7 +848,7 @@ static __forceinline bool players_campaign_death_disabled()
     return (bool)((flags >> 1) & 1);
 }
 }
-// @address 0x1d9bd8 ?player_find_player_character_unit_and_variant_info@@YAXJPAJ0@Z
+// @address 0x1e9a30 ?player_find_player_character_unit_and_variant_info@@YAXJPAJ0@Z
 void player_find_player_character_unit_and_variant_info(long player_index, long * unit_definition_index, long * variant_index)
 {
     long definition = NONE;
@@ -885,7 +885,7 @@ bool players_any_are_near_death(long *unit_index)
     }
     return result;
 }
-// @address 0x1da0b8 player_teleport_for_zone_switch
+// @address 0x1e9f10 player_teleport_for_zone_switch
 extern "C" void player_teleport_for_zone_switch(long player_index, long unit_index, const real_point3d *position, const real_vector3d *forward, bool special)
 {
     player_datum *player = player_get(player_index);
@@ -985,7 +985,7 @@ extern "C" void player_teleport_for_zone_switch(long player_index, long unit_ind
     }
 }
 
-// @address 0x1da3e0 player_move_unit_to_position
+// @address 0x1ea238 player_move_unit_to_position
 extern "C" bool player_move_unit_to_position(long player_index, long unit_index, bool teleported, const real_point3d *position)
 {
     player_datum *player = player_get(player_index);
@@ -998,7 +998,7 @@ extern "C" bool player_move_unit_to_position(long player_index, long unit_index,
     point.z = position->z + 1.0f * g_havok_constants.minimum_radius;
     return player_fix_unit_position(player_index, unit_index, &point, teleported, false);
 }
-// @address 0x1dab48 player_increment_teleport_counter
+// @address 0x1ea9a0 player_increment_teleport_counter
 void player_increment_teleport_counter(unsigned long player_index)
 {
   player_datum *player = player_get(player_index);
@@ -1010,8 +1010,8 @@ void player_increment_teleport_counter(unsigned long player_index)
   player->teleport_counter = (player->teleport_counter + 1) & 15;
 }
 
-// @address 0x1dabd0 ?player_find_best_spawn_location@@YA_NJPATreal_point3d@@PAM1_N2@Z
-// match: 0x1dabd0: pointer __restrict qualifier prevents alias reload
+// @address 0x1eaa28 ?player_find_best_spawn_location@@YA_NJPATreal_point3d@@PAM1_N2@Z
+// match: 0x1eaa28: pointer __restrict qualifier prevents alias reload
 bool player_find_best_spawn_location(long player_index, real_point3d *location, float *__restrict facing, float *pitch, bool single_player, bool initial_spawn)
 {
     bool result = false;
@@ -1148,7 +1148,7 @@ void players_store_persistent_weapon(long weapon_index, s_persistent_campaign_we
         persistent_weapon->inventory_rounds = magazine->magazines[0].rounds_loaded;
     }
 }
-// @address 0x1df410 ?players_build_weapon_from_persistent_campaign_data@@YAJPBUs_persistent_campaign_weapon@@JPA_N@Z
+// @address 0x1ef280 ?players_build_weapon_from_persistent_campaign_data@@YAJPBUs_persistent_campaign_weapon@@JPA_N@Z
 long players_build_weapon_from_persistent_campaign_data(const s_persistent_campaign_weapon *persistent_weapon, long owner_index, bool *failed)
 {
     const s_persistent_campaign_weapon * persistent_weapon_loc = persistent_weapon;
@@ -1210,7 +1210,7 @@ long players_build_weapon_from_persistent_campaign_data(const s_persistent_campa
 }
 
 // the input-driven target of a player; no edit-mode object or a weak stick clears it.
-// @address 0x1e0650 player_update_input_target
+// @address 0x1f04c0 player_update_input_target
 void player_update_input_target(long player_index, player_action *input)
 {
     player_datum *player = player_get(player_index);
@@ -1229,7 +1229,7 @@ void player_update_input_target(long player_index, player_action *input)
 
 
 // 0x1e0738: every in-game player whose unit is attached (at any depth) under the object
-// @address 0x1e0738 players_detach_units_from_object
+// @address 0x1f05a8 players_detach_units_from_object
 void players_detach_units_from_object(long object_index)
 {
     if (object_index != NONE && object_get(object_index)->first_child_object_index != NONE) {
@@ -1286,7 +1286,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 }
 
 
-// @address 0x1e0958 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x1f08d0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_player_data_allocator>::deallocate(void *memory)
 {
@@ -1310,7 +1310,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 }
 
 // The reservation of field layout 3 under an unnamed type.
-// @address 0x1e0a18 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_players_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x1f0990 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_players_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_players_globals_allocator>::allocate(unsigned int size, const char *name)
@@ -1319,7 +1319,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 }
 
 
-// @address 0x201440 player_get_team_index
+// @address 0x211b88 player_get_team_index
 int player_get_team_index(unsigned int index)
 {
     int result = -1;
@@ -1330,7 +1330,7 @@ int player_get_team_index(unsigned int index)
     return result;
 }
 
-// @address 0x1e0a30 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_players_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x1f09a8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_players_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_players_globals_allocator>::deallocate(void *memory)
@@ -1361,12 +1361,12 @@ static __forceinline long object_get_attachment_root(long object_index)
     } while (object_index != NONE);
     return object_index;
 }
-// match: 0x1d9ec8: aggregate load preserves the unit-index register allocation.
+// match: 0x1e9d20: aggregate load preserves the unit-index register allocation.
 static __forceinline s_player_unit_index player_unit_index_get(player_datum *player)
 {
     return *(s_player_unit_index *)&player->unit_index;
 }
-// @address 0x1d9ec8 players_any_are_in_the_air
+// @address 0x1e9d20 players_any_are_in_the_air
 bool players_any_are_in_the_air(long *out_unit_index)
 {
     c_data_iterator<player_datum> iterator;
@@ -1414,7 +1414,7 @@ bool players_any_are_in_the_air(long *out_unit_index)
     return false;
 }
 
-// @address 0x1dae10 ?player_prepare_action@@YAXJPAUplayer_action@@@Z
+// @address 0x1eac68 ?player_prepare_action@@YAXJPAUplayer_action@@@Z
 void player_prepare_action(long player_index, struct player_action * action)
 {
     player_datum *player = player_get(player_index);
@@ -1453,8 +1453,8 @@ void player_prepare_action(long player_index, struct player_action * action)
     }
 }
 
-// @address 0x1dee60 players_death_status_calculate
-// match: 0x1dee60: pointer __restrict qualifier prevents alias reload
+// @address 0x1eecd0 players_death_status_calculate
+// match: 0x1eecd0: pointer __restrict qualifier prevents alias reload
 void players_death_status_calculate(unsigned char * __restrict a, unsigned char * __restrict b)
 {
     c_player_with_unit_iterator it;
@@ -1484,7 +1484,7 @@ static __forceinline const s_machine_identifier *players_local_machine_identifie
     return &options->local_machine;
 }
 
-// @address 0x282418 players_is_player_local
+// @address 0x293858 players_is_player_local
 extern "C" bool players_is_player_local(long player_index)
 {
     s_machine_identifier machine;
@@ -1500,7 +1500,7 @@ bool players_is_object_player_local(long object_index)
     return player_index != NONE && players_is_player_local(player_index);
 }
 
-// @address 0x491908 players_is_object_campaign_companion
+// @address 0x4a8b80 players_is_object_campaign_companion
 bool players_is_object_campaign_companion(long object_index)
 {
     bool result = false;
@@ -1527,14 +1527,14 @@ bool players_is_object_campaign_companion(long object_index)
 // cseries csmemset
 
 // The thread-local handle of the player mapping globals' allocator: publishes the reserved address.
-// @address 0x1f71c8 ?__tls_set_g_player_mapping_globals_allocator@@YAXPAX@Z
+// @address 0x207918 ?__tls_set_g_player_mapping_globals_allocator@@YAXPAX@Z
 void __tls_set_g_player_mapping_globals_allocator(void *address)
 {
     player_mapping_globals = (s_user_globals *)address;
 }
 
 // players_globals: cleared to its no-user, no-controller state.
-// @address 0x1f71d8 players_reset_mapping_globals
+// @address 0x207928 players_reset_mapping_globals
 void players_reset_mapping_globals(void)
 {
     s_user_globals *player_mapping = player_mapping_globals;
@@ -1557,7 +1557,7 @@ void players_reset_mapping_globals(void)
 }
 
 // The next user index after user_index (the first when it is NONE) that has a player, or NONE.
-// @address 0x1f7410 players_get_next_user_with_player
+// @address 0x207b60 players_get_next_user_with_player
 long players_get_next_user_with_player(long user_index)
 {
     long result = NONE;
@@ -1591,7 +1591,7 @@ void players_set_unit_for_player_views(int index, int value)
 }
 
 
-// @address 0x1f7648 players_remove_local_player
+// @address 0x207d98 players_remove_local_player
 void players_remove_local_player(long player_index)
 {
     s_user_globals *globals = player_mapping_globals;
@@ -1629,7 +1629,7 @@ void players_set_controller_mapping(int active_index, int value)
 }
 
 static __forceinline long &players_controller_array_element(long *array, unsigned long byte_offset) { return *(long *)((unsigned char *)array + byte_offset); }
-// @address 0x1f7568 players_set_local_player
+// @address 0x207cb8 players_set_local_player
 extern "C" void players_set_local_player(long input_user_index, long player_index)
 {
     unsigned long player_offset = (input_user_index + offsetof(s_user_globals, player_indices) / sizeof(long)) * sizeof(long);
@@ -1656,7 +1656,7 @@ extern "C" void players_set_local_player(long input_user_index, long player_inde
 }
 
 
-// @address 0x1f7700 player_iterate_output_users
+// @address 0x207e50 player_iterate_output_users
 bool player_iterate_output_users(player_iterator *iterator)
 {
     if (iterator->player_index != NONE) {
@@ -1679,7 +1679,7 @@ static __forceinline void players_control_set_unit(long user_index, long unit_in
     }
 }
 
-// @address 0x1f7750 players_set_user_unit
+// @address 0x207ea0 players_set_user_unit
 void players_set_user_unit(int user_index, int unit_index)
 {
     long previous_unit_index = player_mapping_globals->unit_indices[user_index];
@@ -1702,7 +1702,7 @@ void players_set_user_unit(int user_index, int unit_index)
 
 
 // The reservation of players_globals in field layout 3.
-// @address 0x1f7890 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_mapping_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x207fe0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_mapping_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_player_mapping_globals_allocator>::reserve_memory(
@@ -1719,7 +1719,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 }
 
 // The allocate of player_mapping_globals' allocator (its vtable's slot): a reservation under no type.
-// @address 0x1f7930 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_mapping_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x208080 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_mapping_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_player_mapping_globals_allocator>::allocate(unsigned int size, const char *name)
@@ -1728,19 +1728,19 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 }
 
 // The deallocate of player_mapping_globals' allocator: clears the thread's handle and frees the member.
-// @address 0x1f7948 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_mapping_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x208098 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_mapping_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_player_mapping_globals_allocator>::deallocate(void *object)
 {
-    // match: 0x1f7948: pointer __restrict qualifier prevents alias reload
+    // match: 0x208098: pointer __restrict qualifier prevents alias reload
     t_restricted_allocation_manager * __restrict self = this;
     player_mapping_globals = 0;
     restricted_region_free_member(3, self->m_member_index);
 }
 
 
-// @address 0x1d7578 ?players_initialize@@YAXXZ
+// @address 0x1e73d0 ?players_initialize@@YAXXZ
 void players_initialize(void)
 {
     player_data = data_new("players", 16, sizeof(player_datum), 0, (c_allocation_base *)&g_player_data_allocator);
@@ -1751,7 +1751,7 @@ void players_initialize(void)
 
 
 // The unit's facing vectors player_set_facing writes.
-// @address 0x1d9370 ?player_set_facing@@YAXJPBTreal_vector3d@@@Z
+// @address 0x1e91c8 ?player_set_facing@@YAXJPBTreal_vector3d@@@Z
 void player_set_facing(long player_index, const real_vector3d *facing)
 {
     player_datum *player = player_get(player_index);
@@ -1776,7 +1776,7 @@ static __forceinline bool players_mask_contains(unsigned long mask, unsigned lon
 }
 
 // Whether switching zone_state to the zone set zone_set_index has to load anything it does not have.
-// @address 0x117ff8 players_is_zone_loading_required
+// @address 0x127ec0 players_is_zone_loading_required
 bool players_is_zone_loading_required(const s_scenario_game_state *zone_state, long zone_set_index)
 {
     const s_scenario_zone_set *zone_set = &((s_scenario_zone_set *)global_scenario->zone_sets.address)[zone_set_index];
@@ -1800,7 +1800,7 @@ static __forceinline void players_chud_submit_navpoint(long user_index, s_chud_n
 
 
 
-// @address 0x2e11e0 ?submit_nav_points@c_game_engine@@UBAXJJ@Z
+// @address 0x2f6b18 ?submit_nav_points@c_game_engine@@UBAXJJ@Z
 void c_game_engine::submit_nav_points(long user_index, long target_player_index) const
 {
     long user_player_index = player_index_from_user_index_render(user_index);
@@ -1850,7 +1850,7 @@ static __forceinline const c_game_engine *current_game_engine_inline(void)
         return 0;
     return game_engines[game_engine_index];
 }
-// @address 0xa08c0 ?game_engine_is_player_in_edit_mode@@YA_NJPAJ0@Z
+// @address 0xb06a0 ?game_engine_is_player_in_edit_mode@@YA_NJPAJ0@Z
 bool game_engine_is_player_in_edit_mode(long player_index, long *object_index, long *editor_index)
 {
     bool result = false;
@@ -1915,7 +1915,7 @@ void player_set_unit_index(long player_index, long unit_index)
     }
 }
 
-// @address 0x1df158 ?players_store_persistent_campaign_data_on_game_won@@YAXPAUs_campaign_armaments@@@Z
+// @address 0x1eefc8 ?players_store_persistent_campaign_data_on_game_won@@YAXPAUs_campaign_armaments@@@Z
 void players_store_persistent_campaign_data_on_game_won(s_campaign_armaments *armaments)
 {
     long player_count = 0;
@@ -2044,7 +2044,7 @@ static __forceinline bool players_emblem_flags_valid(unsigned char flags)
     return valid;
 }
 
-// @address 0x1e0460 player_appearance_valid
+// @address 0x1f02d0 player_appearance_valid
 bool player_appearance_valid(const s_player_appearance *appearance)
 {
     bool valid = true;
@@ -2082,7 +2082,7 @@ static __forceinline float point_distance3d(const real_point3d *a, const real_po
 }
 
 // The distance from a scenario point to the nearest living player unit, in quarter units (0x7fff when none).
-// @address 0x50ab20 players_get_nearest_player_distance
+// @address 0x524960 players_get_nearest_player_distance
 short players_get_nearest_player_distance(const cs_point *scenario_point)
 {
     short closest_distance = 0x7fff;
@@ -2125,7 +2125,7 @@ static __forceinline bool players_action_context_valid(const s_player_action_con
 }
 
 // Whether a player action (as it arrives from a client) holds only values in range.
-// @address 0xa33d8 player_is_action_valid
+// @address 0xb31b8 player_is_action_valid
 bool player_is_action_valid(player_action *action)
 {
     bool valid = true;
@@ -2154,7 +2154,7 @@ bool player_is_action_valid(player_action *action)
 }
 
 // Whether a zone transition is possible without loading a different destination.
-// @address 0x1dc610 players_is_zone_transition_valid
+// @address 0x1ec468 players_is_zone_transition_valid
 bool players_is_zone_transition_valid(long transition_index, long source_index, long unused, long previous_index)
 {
     bool result = false;
@@ -2183,7 +2183,7 @@ bool players_is_zone_transition_valid(long transition_index, long source_index, 
 }
 
 
-// @address 0x1d9960 ?players_update_activation@@YAXXZ
+// @address 0x1e97b8 ?players_update_activation@@YAXXZ
 void players_update_activation(void)
 {
     if (!game_simulation::game_is_predicted()) {
@@ -2217,7 +2217,7 @@ void players_update_activation(void)
     }
 }
 
-// @address 0x1d7cc0 players_remap_cooperative_users
+// @address 0x1e7b18 players_remap_cooperative_users
 void players_remap_cooperative_users(int value)
 {
     if (!game_is_cooperative())
@@ -2309,7 +2309,7 @@ void players_remap_cooperative_users(int value)
 }
 
 
-// @address 0x1d77c8 ?players_remap_local_players_from_flags@@YAXJ@Z
+// @address 0x1e7620 ?players_remap_local_players_from_flags@@YAXJ@Z
 void players_remap_local_players_from_flags(long flags)
 {
     if (TEST_BIT(flags, 2)) {
@@ -2350,7 +2350,7 @@ void player_set_configuration(long player_index, const s_player_configuration *p
         ::player_copy_object_appearance(player_index, player->unit_index);
 }
 
-// @address 0x1de270 player_handle_flip_interaction
+// @address 0x1ee0d8 player_handle_flip_interaction
 unsigned char player_handle_flip_interaction(long player_index, const s_player_interaction *interaction)
 {
     unsigned char result = false;
@@ -2379,7 +2379,7 @@ unsigned char player_handle_flip_interaction(long player_index, const s_player_i
     }
     return result;
 }
-// @address 0x1de3a0 ?player_handle_interaction_held@@YA_NJPBUs_player_interaction@@@Z
+// @address 0x1ee208 ?player_handle_interaction_held@@YA_NJPBUs_player_interaction@@@Z
 static __forceinline void players_training_device_touched(long device_index, long player_index)
 {
     long input_user_index = player_mapping_globals->player_input_user_mapping[datum_index_to_absolute_index(player_index)];
@@ -2540,7 +2540,7 @@ bool player_handle_interaction_held(long player_index, const s_player_interactio
 }
 
 
-// @address 0x1f7370 players_set_input_controller
+// @address 0x207ac0 players_set_input_controller
 void players_set_input_controller(long player_index, long controller_index)
 {
     unsigned long controller_offset = ((unsigned short)player_index + offsetof(s_user_globals, player_input_controller_mapping) / sizeof(long)) * sizeof(long);
@@ -2565,7 +2565,7 @@ void players_set_input_controller(long player_index, long controller_index)
 }
 
 
-// @address 0x1dd280 player_compute_aim_score
+// @address 0x1ed0d8 player_compute_aim_score
 static __forceinline real_point3d players_aim_camera_value(long unit_index)
 {
   real_point3d position;
@@ -2592,7 +2592,7 @@ float player_compute_aim_score(long p0, long p1)
   return result;
 }
 
-// @address 0x1dd388 player_consider_interaction
+// @address 0x1ed1e0 player_consider_interaction
 extern "C" bool player_consider_interaction(long player_index, const s_player_interaction *interaction, s_player_action_context *context)
 {
     player_datum *player = player_get(player_index);
@@ -2613,7 +2613,7 @@ extern "C" bool player_consider_interaction(long player_index, const s_player_in
     return result;
 }
 
-// @address 0x1dd460 player_consider_vehicle_seat
+// @address 0x1ed2b8 player_consider_vehicle_seat
 extern "C" bool player_consider_vehicle_seat(long player_index, long object_index, s_player_action_context *context)
 {
     player_datum *player = player_get(player_index);
@@ -2660,7 +2660,7 @@ static __forceinline float players_flipped_vehicle_distance_squared(const real_p
     dist_squared += dx * dx;
     return dist_squared;
 }
-// @address 0x1dd5e0 player_consider_flipped_vehicle
+// @address 0x1ed438 player_consider_flipped_vehicle
 extern "C" bool player_consider_flipped_vehicle(long player_index, long object_index, s_player_action_context *context)
 {
     player_datum *player = player_get(player_index);
@@ -2699,7 +2699,7 @@ extern "C" bool player_consider_flipped_vehicle(long player_index, long object_i
     return result;
 }
 
-// @address 0x1dd8d8 player_consider_device
+// @address 0x1ed730 player_consider_device
 extern "C" bool player_consider_device(long player_index, long device_index, s_player_action_context *context)
 {
     player_datum *player = player_get(player_index);
@@ -2721,7 +2721,7 @@ extern "C" bool player_consider_device(long player_index, long device_index, s_p
     return result;
 }
 
-// @address 0xa0738 ?unit_get_camera_info@@YAXJPAUs_unit_camera_info@@@Z
+// @address 0xb0518 ?unit_get_camera_info@@YAXJPAUs_unit_camera_info@@@Z
 
 
 static __forceinline unit_datum *players_camera_object_get(long index,long mask){return (unit_datum *)object_get(index);}
@@ -2763,7 +2763,7 @@ static __forceinline float players_normalize_facing(real_vector3d *vector, const
 }
 
 
-// @address 0x1da9a0 player_update_unit_after_teleport
+// @address 0x1ea7f8 player_update_unit_after_teleport
 extern "C" void player_update_unit_after_teleport(long player_index, long source_index, bool teleported)
 {
     player_datum *player = player_get(player_index);
@@ -2809,7 +2809,7 @@ static __forceinline s_object_header &players_control_header_element(s_object_he
 {
     return *(s_object_header *)((unsigned char *)headers + byte_offset);
 }
-// @address 0x1dc288 ?player_submit_control@@YAXJJPAUplayer_action@@@Z
+// @address 0x1ec0e0 ?player_submit_control@@YAXJJPAUplayer_action@@@Z
 void player_submit_control(long player_index, long unit_index, player_action *action)
 {
     real_vector3d aiming;
@@ -2848,8 +2848,8 @@ static __forceinline bool players_transition_enabled(long index)
         enabled = !TEST_BIT(players_globals->disabled[index >> 5], index & 31);
     return enabled;
 }
-// @address 0x1dc448 player_find_zone_transition
-// match: 0x1dc448: pointer __restrict qualifier prevents alias reload
+// @address 0x1ec2a0 player_find_zone_transition
+// match: 0x1ec2a0: pointer __restrict qualifier prevents alias reload
 extern "C" bool player_find_zone_transition(long object_index, long *__restrict transition_index, long *__restrict destination_index)
 {
     bool result = false;
@@ -2906,7 +2906,7 @@ static __forceinline void players_set_camo_maximum(long unit_index, float maximu
     ::simulation_action_object_update(unit_index, 0x8000000);
 }
 
-// @address 0x1debe8 ?player_update_invisibility@@YAXJ@Z
+// @address 0x1eea50 ?player_update_invisibility@@YAXJ@Z
 static __forceinline bool players_camo_active(long unit_index)
 {
     unsigned long flags = ((unit_datum *)object_get(unit_index))->unit.unit_flags;
@@ -2982,7 +2982,7 @@ static __forceinline long players_pickup_inventory_weapon(long unit_index, short
     return weapon;
 }
 
-// @address 0x1df760 ?players_handle_deleted_object@@YAXJ@Z
+// @address 0x1ef5d0 ?players_handle_deleted_object@@YAXJ@Z
 void players_handle_deleted_object(long player_index)
 {
     if (game_engine_sandbox_is_active()) {
@@ -2993,7 +2993,7 @@ void players_handle_deleted_object(long player_index)
                 if ((unsigned short)object->map_variant_index != 0xffff) {
                     bool b = !g_havok_memory_allocator_locked && g_registered_thread_index == 1 && restricted_region_is_available(3);
                     bool nb = !b;
-                    // match: 0x1df760: volatile pointer cast preserves memory access order
+                    // match: 0x1ef5d0: volatile pointer cast preserves memory access order
                     game_engine_sandbox_stop_editing_object((short)*(volatile unsigned short *)&object->map_variant_index, 0.0f, nb);
                 }
             }
@@ -3017,7 +3017,7 @@ static __forceinline long players12_engine_index_out_of_range(long game_engine_i
         return 1;
     return 0;
 }
-// @address 0x1d9c98 player_handle_death
+// @address 0x1e9af0 player_handle_death
 extern "C" void player_handle_death(long player_index)
 {
     unsigned char predicted;
@@ -3067,7 +3067,7 @@ extern "C" void player_handle_death(long player_index)
         variant = &options->game_variant;
     player->respawn_seconds = variant->respawn_time_seconds;
 }
-// @address 0x111498 players_handle_object_deletion
+// @address 0x121360 players_handle_object_deletion
 extern "C" void players_handle_object_deletion(long player_index)
 {
     object_datum *object = object_get(player_index);
@@ -3110,7 +3110,7 @@ static __forceinline bool players14_iterator_next(player_iterator *iterator)
         iterator->controller_index = ((long)::director_get_perspective(iterator->player_index, iterator->controller_index));
     return iterator->controller_index != NONE;
 }
-// @address 0x1dead0 player_pickup_equipment
+// @address 0x1ee938 player_pickup_equipment
 extern "C" void player_pickup_equipment(long player_index, long equipment_index)
 {
     player_datum *player = player_get(player_index);
@@ -3139,7 +3139,7 @@ static __forceinline s_equipment_definition *players_powerup_definition_get(cons
     return (s_equipment_definition *)tag_get(NONE, object->definition_index);
 }
 
-// @address 0x1de918 player_pickup_powerup
+// @address 0x1ee780 player_pickup_powerup
 extern "C" void player_pickup_powerup(long player_index, long object_index)
 {
     player_datum *player = player_get(player_index);
@@ -3169,10 +3169,10 @@ extern "C" void player_pickup_powerup(long player_index, long object_index)
 }
 
 
-// @address 0x1f7290 players_set_input_user
+// @address 0x2079e0 players_set_input_user
 extern "C" void players_set_input_user(long player_index, long input_user_index)
 {
-    // match: 0x1f7290: value range assumption guides branch lowering
+    // match: 0x2079e0: value range assumption guides branch lowering
     long index = DATUM_INDEX_TO_ABSOLUTE_INDEX(player_index); __assume(index >= 0);
     player_datum *player = player_get(player_index);
     unsigned long user_offset = (index + offsetof(s_user_globals, player_input_user_mapping) / sizeof(long)) * sizeof(long);
@@ -3213,7 +3213,7 @@ static __forceinline void players_globals_reset_bsp_switch(s_players_globals *gl
     globals->player_index = -1;
     globals->unit_index = -1;
 }
-// @address 0x1d7868 ?player_positions_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x1e76c0 ?player_positions_initialize_for_new_structure_bsp@@YAXK@Z
 void player_positions_initialize_for_new_structure_bsp(unsigned long)
 {
     long zone_index = -1;
@@ -3268,42 +3268,42 @@ void player_positions_initialize_for_new_structure_bsp(unsigned long)
         cluster_reference_invalidate(&iterator.get_datum()->cluster_reference);
 }
 
-// @address 0x5bec98 ?players_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x233de8 ?players_initialize_for_new_structure_bsp@@YAXK@Z
 void players_initialize_for_new_structure_bsp(unsigned long)
 {
 }
 
-// @address 0x5bec98 ?players_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x233de8 ?players_dispose_from_old_structure_bsp@@YAXK@Z
 void players_dispose_from_old_structure_bsp(unsigned long)
 {
 }
 
-// @address 0x5bec98 ?player_positions_initialize@@YAXXZ
+// @address 0x233de8 ?player_positions_initialize@@YAXXZ
 void player_positions_initialize(void)
 {
 }
 
-// @address 0x5bec98 ?player_positions_dispose@@YAXXZ
+// @address 0x233de8 ?player_positions_dispose@@YAXXZ
 void player_positions_dispose(void)
 {
 }
 
-// @address 0x5bec98 ?player_positions_initialize_for_new_map@@YAXXZ
+// @address 0x233de8 ?player_positions_initialize_for_new_map@@YAXXZ
 void player_positions_initialize_for_new_map(void)
 {
 }
 
-// @address 0x5bec98 ?player_positions_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?player_positions_dispose_from_old_map@@YAXXZ
 void player_positions_dispose_from_old_map(void)
 {
 }
 
-// @address 0x5bec98 ?player_positions_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x233de8 ?player_positions_dispose_from_old_structure_bsp@@YAXK@Z
 void player_positions_dispose_from_old_structure_bsp(unsigned long)
 {
 }
 
-// @address 0x380c30 player_update_equipment_use
+// @address 0x396b50 player_update_equipment_use
 extern "C" void player_update_equipment_use(long object_index, bool flag)
 {
     bool create_equipment = true;
@@ -3353,7 +3353,7 @@ static __forceinline bool players_game_has_active_structure_bsp()
 {
     return game_initializing_or_map_active() && (unsigned short)game_globals->options.game_playback != 0;
 }
-// @address 0x1d8e38 ?players_set_local_machine@@YAXPBUs_machine_identifier@@@Z
+// @address 0x1e8c90 ?players_set_local_machine@@YAXPBUs_machine_identifier@@@Z
 void players_set_local_machine(const s_machine_identifier *machine_identifier)
 {
     bool machine_valid = machine_identifier != 0;
@@ -3542,7 +3542,7 @@ static __forceinline void players_remap_collect_local_options(const game_player_
     SET_BIT(local_controller_mask, controller_index, true);
 }
 
-// @address 0x1dfaf0 players_remap_local_players
+// @address 0x1ef960 players_remap_local_players
 extern "C" void players_remap_local_players(s_machine_identifier *local_machine_identifier, game_player_options *local_players)
 {
     long local_machine_index = NONE;
@@ -3615,7 +3615,7 @@ extern "C" void players_remap_local_players(s_machine_identifier *local_machine_
     if (local_player_count == 0)
     {
         players_remap_collect_fallback(local_machine_index, player_controllers, player_indices, player_identifiers, local_player_count, player_mask);
-        // match: 0x1dfaf0: the zero offset keeps the nonzero player-count branch targeting the options loop at 0x1dfe3c.
+        // match: 0x1ef960: the zero offset keeps the nonzero player-count branch targeting the options loop at 0x1dfe3c.
         local_players = local_players + (long)_rotl(0, 0);
     }
     for (long local_player_index = 0; local_player_index < 16; local_player_index += 4)
@@ -3626,7 +3626,7 @@ extern "C" void players_remap_local_players(s_machine_identifier *local_machine_
         {
             s_remap_header_pointer header;
             header.value = (const s_remap_local_header *)&local_player->user_index;
-            // match: 0x1dfaf0: a pointer value folds the controller load at 0x1dfed4 into 2(r11) and sinks the identity address past left_game.
+            // match: 0x1ef960: a pointer value folds the controller load at 0x1dfed4 into 2(r11) and sinks the identity address past left_game.
             const s_remap_local_identity *const &identity = &header.value->identity;
             if (!local_player->left_game)
             {
@@ -3747,9 +3747,9 @@ extern "C" void players_remap_local_players(s_machine_identifier *local_machine_
         if (TEST_BIT(matched_user_mask, user_index))
         {
             long controller_index = user_to_controller[user_index];
-            // match: 0x1dfaf0: const reference binding preserves temporary lifetime
+            // match: 0x1ef960: const reference binding preserves temporary lifetime
             const unsigned __int64 &wide_player_index = (unsigned long)user_to_player[user_index];
-            // match: 0x1dfaf0: const reference binding preserves temporary lifetime
+            // match: 0x1ef960: const reference binding preserves temporary lifetime
             const unsigned long &absolute_player_index = (unsigned long)wide_player_index;
             long player_index = player_indices[absolute_player_index];
             player_datum *player = player_get(player_index);
@@ -3763,7 +3763,7 @@ extern "C" void players_remap_local_players(s_machine_identifier *local_machine_
 }
 
 
-// @address 0x1de180 ?player_try_to_drop_weapon@@YA_NJ_N@Z
+// @address 0x1edfe8 ?player_try_to_drop_weapon@@YA_NJ_N@Z
 
 bool player_try_to_drop_weapon(long player_index, bool primary)
 {
@@ -3792,7 +3792,7 @@ bool player_try_to_drop_weapon(long player_index, bool primary)
 }
 
 
-// match: 0x1de068: direct header lookup preserves the reference-parameter load.
+// match: 0x1eded0: direct header lookup preserves the reference-parameter load.
 static __forceinline unit_datum *players_put_away_unit_get(const long &unit_index)
 {
     return (unit_datum *)((s_object_header *)object_header_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(unit_index)].datum;
@@ -3806,7 +3806,7 @@ static __forceinline long players_put_away_inventory_weapon(long unit_index, sho
     return weapon_index;
 }
 
-// @address 0x1de068 ?player_try_to_put_away_weapon@@YA_NJ_N@Z
+// @address 0x1eded0 ?player_try_to_put_away_weapon@@YA_NJ_N@Z
 bool player_try_to_put_away_weapon(long player_index, bool primary)
 {
     player_datum *player = player_get(player_index);
@@ -3836,7 +3836,7 @@ bool player_try_to_put_away_weapon(long player_index, bool primary)
     }
     return success;
 }
-// @address 0x1d8bc0 ?players_set_machines@@YAXKPBUs_machine_identifier@@@Z
+// @address 0x1e8a18 ?players_set_machines@@YAXKPBUs_machine_identifier@@@Z
 void players_set_machines(unsigned long new_machine_valid_mask, const s_machine_identifier *new_machine_identifiers)
 {
     unsigned long old_machine_valid_mask = players_globals->machine_valid_mask;
@@ -3896,7 +3896,7 @@ void players_set_machines(unsigned long new_machine_valid_mask, const s_machine_
     }
 }
 
-// @address 0x1d82b8 ?player_reset@@YAXJ_N0PBUgame_player_options@@@Z
+// @address 0x1e8110 ?player_reset@@YAXJ_N0PBUgame_player_options@@@Z
 void player_reset(long player_index, bool new_player, bool initial_spawn, const game_player_options *options)
 {
     player_datum *player = player_get(player_index);
@@ -4022,7 +4022,7 @@ void player_reset(long player_index, bool new_player, bool initial_spawn, const 
     }
 }
 
-// @address 0x1d7c38 ?player_new@@YAJJPBUgame_player_options@@_N@Z
+// @address 0x1e7a90 ?player_new@@YAJJPBUgame_player_options@@_N@Z
 long player_new(long player_array_index, const game_player_options *options, bool initial_spawn)
 {
     long player_index = datum_new_at_absolute_index(player_data, player_array_index);
@@ -4038,7 +4038,7 @@ long player_new(long player_array_index, const game_player_options *options, boo
     return player_index;
 }
 
-// @address 0x1d8130 ?player_rejoined_game@@YAXJPBUgame_player_options@@_N@Z
+// @address 0x1e7f88 ?player_rejoined_game@@YAXJPBUgame_player_options@@_N@Z
 void player_rejoined_game(long player_index, const game_player_options *options, bool initial_spawn)
 {
     player_reset(player_index, false, initial_spawn, options);
@@ -4050,7 +4050,7 @@ void player_rejoined_game(long player_index, const game_player_options *options,
 
 // game_player_options as players_detach_from_map builds it on the stack: the configuration's
 // client and host halves construct themselves before the whole block is cleared.
-// @address 0x1d7ae0 ?players_detach_from_map@@YAXXZ
+// @address 0x1e7938 ?players_detach_from_map@@YAXXZ
 void players_detach_from_map()
 {
     c_data_iterator<player_datum> iterator;
@@ -4079,7 +4079,7 @@ void players_detach_from_map()
 }
 
 
-// @address 0x381788 player_reset_equipment_throw
+// @address 0x3976a8 player_reset_equipment_throw
 extern "C" void player_reset_equipment_throw(long p0)
 {
     s_object_header *header = object_header_get(p0);
@@ -4090,7 +4090,7 @@ extern "C" void player_reset_equipment_throw(long p0)
     target[6] = 0;
 }
 
-// @address 0x381688 ?player_teleport@@YA_NJJPBTreal_point3d@@@Z
+// @address 0x3975a8 ?player_teleport@@YA_NJJPBTreal_point3d@@@Z
 bool player_teleport(long p0, long p1, union real_point3d const *p2)
 {
     bool result = true;
@@ -4126,7 +4126,7 @@ static __forceinline bool players_object_is_multiplayer_cinematic_object(long ob
     object_datum *object = object_get(object_index);
     return TEST_BIT(object->flags_d6, 1);
 }
-// @address 0x1dcd40 player_handle_nearby_item
+// @address 0x1ecb98 player_handle_nearby_item
 extern "C" void player_handle_nearby_item(long player_index, long object_index)
 {
     player_datum *player = player_get(player_index);
@@ -4230,7 +4230,7 @@ extern "C" void player_handle_nearby_item(long player_index, long object_index)
     }
     game_engine_player_nearby_item(player_index, object_index);
 }
-// @address 0x1dc728 ?player_examine_nearby_objects@@YAXJ@Z
+// @address 0x1ec580 ?player_examine_nearby_objects@@YAXJ@Z
 void player_examine_nearby_objects(long player_index)
 {
     player_datum *player = player_get(player_index);
@@ -4268,7 +4268,7 @@ void player_examine_nearby_objects(long player_index)
     }
 }
 
-// @address 0x1dd7d8 player_consider_biped
+// @address 0x1ed630 player_consider_biped
 extern "C" bool player_consider_biped(long player_index, long biped_index, s_player_action_context *context)
 {
     player_datum *player = player_get(player_index);
@@ -4292,7 +4292,7 @@ extern "C" bool player_consider_biped(long player_index, long biped_index, s_pla
     return result;
 }
 
-// @address 0x1d9aa0 player_get_teleport_source_pose
+// @address 0x1e98f8 player_get_teleport_source_pose
 extern "C" void player_get_teleport_source_pose(long player_index, real_point3d *position, real_vector3d *forward)
 {
     float height_offset = 0.2f;
@@ -4315,7 +4315,7 @@ typedef unsigned char bool;
 #define true 1
 #define false 0
 #endif
-// @address 0x1d8af0 player_delete
+// @address 0x1e8948 player_delete
 extern "C" void player_delete(long player_index)
 {
     player_set_unit_index(player_index, NONE);
@@ -4342,7 +4342,7 @@ extern "C" void player_delete(long player_index)
     } while (offset < (long)sizeof(g_director_globals->directors));
 }
 
-// @address 0x1dddf8 ?player_try_to_swap_weapons@@YA_NJ_NPBUs_player_interaction@@@Z
+// @address 0x1edc60 ?player_try_to_swap_weapons@@YA_NJ_NPBUs_player_interaction@@@Z
 bool player_try_to_swap_weapons(long player_index, bool primary, const s_player_interaction *interaction)
 {
     player_datum *player = player_get(player_index);
@@ -4390,7 +4390,7 @@ bool player_try_to_swap_weapons(long player_index, bool primary, const s_player_
     return result;
 }
 
-// match: 0x1db0e0: retain bool return; canonical unsigned char adds return normalization.
+// match: 0x1eaf38: retain bool return; canonical unsigned char adds return normalization.
 
 
 static __forceinline long players_submit_unit_inventory_get_weapon(long unit_index, short inventory_index)
@@ -4436,7 +4436,7 @@ static __forceinline float players_submit_distance_squared(const real_point3d *a
     vector.k = b->z - a->z;
     return vector.i * vector.i + vector.j * vector.j + vector.k * vector.k;
 }
-// @rdata 0x82024264
+// @rdata 0x820242c0
 static const float k_player_tracking_target_timeout_seconds = 5.0f;
 static __forceinline long players_submit_seconds_to_ticks(float seconds)
 {
@@ -4492,7 +4492,7 @@ static __forceinline float point_magnitude2d(const real_point2d *vector)
 {
     return sqrtf(vector->x * vector->x + vector->y * vector->y);
 }
-// @address 0x1db0e0 ?player_submit_actions@@YAXJJPAUplayer_action@@@Z
+// @address 0x1eaf38 ?player_submit_actions@@YAXJJPAUplayer_action@@@Z
 void player_submit_actions(long player_index, long unit_index, player_action *action)
 {
     player_datum *player = player_get(player_index);
@@ -4779,11 +4779,11 @@ void player_submit_actions(long player_index, long unit_index, player_action *ac
 // Unit-datum fields player_leave_game_internal touches.
 
 
-// match: 0x1df898: the direct machine member preserves the aligned word/halfword
+// match: 0x1ef708: the direct machine member preserves the aligned word/halfword
 // clear; the canonical anonymous-union alias makes c2 emit a six-byte loop.
 
 
-// @address 0x1df898 ?player_leave_game_internal@@YAXJ@Z
+// @address 0x1ef708 ?player_leave_game_internal@@YAXJ@Z
 void player_leave_game_internal(long player_index)
 {
     s_leave_player_prefix *player = (s_leave_player_prefix *)player_get(player_index);
@@ -4846,7 +4846,7 @@ void player_leave_game_internal(long player_index)
 }
 
 
-// @rdata 0x820242d4
+// @rdata 0x82024330
 static const float k_players_coop_respawn_delay_seconds = 3.0f;
 static __forceinline long players_update_seconds_to_ticks_round(float seconds)
 {
@@ -4874,7 +4874,7 @@ static __forceinline void players_update_unit_control_maintain(long unit_index)
     control.looking_vector = unit->unit.desired_looking_vector;
     unit_control(unit_index, &control);
 }
-// @address 0xa70c0 ?players_update_before_game@@YAXPBUsimulation_update@@@Z
+// @address 0xb6ea0 ?players_update_before_game@@YAXPBUsimulation_update@@@Z
 void players_update_before_game(const simulation_update *update)
 {
     if (players_globals->pending)
@@ -5058,7 +5058,7 @@ static __forceinline long players_next_active_bsp(long index)
     return lowest_bit_set(g_active_structure_bsp_mask & ~(unsigned long)((1i64 << (index + 1)) - 1));
 }
 
-// @address 0x117850 ?players_update_after_game@@YAXPBUsimulation_update@@@Z
+// @address 0x127718 ?players_update_after_game@@YAXPBUsimulation_update@@@Z
 void players_update_after_game(const struct simulation_update *)
 {
     long transition = NONE;
@@ -5239,7 +5239,7 @@ void players_update_after_game(const struct simulation_update *)
         }
     }
 }
-// @rdata 0x820361a8..0x820391c0
+// @rdata 0x820367a0..0x820397bc
 static const real_vector3d players_spawn_random_directions[1026] = {
     { 0.0f, 0.0f, 1.0f },
     { 0.0f, 1.0f, 0.0f },
@@ -6271,7 +6271,7 @@ static const real_vector3d players_spawn_random_directions[1026] = {
 // @rdata-end
 __declspec(selectany) const real_vector3d *const global_random_directions = players_spawn_random_directions;
 static __forceinline float players_spawn_get_random_scale() { return 0.2f; }
-// @address 0x3ccc0 k_player_fix_position_search_directions
+// @address 0x3d2c0 k_player_fix_position_search_directions
 #if !defined(_XBOX) || defined(__clang__)
 const real_vector3d k_player_fix_position_search_directions[9] =
 {
@@ -6286,7 +6286,7 @@ const real_vector3d k_player_fix_position_search_directions[9] =
     { 0.57735026f, -0.57735026f, -0.57735026f },
 };
 #endif
-// @address 0x1da4a0 player_fix_unit_position
+// @address 0x1ea2f8 player_fix_unit_position
 extern "C" bool player_fix_unit_position(long player_index, long unit_index, const real_point3d *position, bool single_pass, bool teleported)
 {
     bool result = false;
@@ -6374,7 +6374,7 @@ extern "C" bool player_fix_unit_position(long player_index, long unit_index, con
                         do {
                             if (result)
                                 break;
-                            // match: 0x1da4a0: advancing the TLS seed directly swaps the z-direction fmuls operands.
+                            // match: 0x1ea2f8: advancing the TLS seed directly swaps the z-direction fmuls operands.
                             unsigned long next = *tls_random_seed();
                             random_seed_next(&next);
                             *tls_random_seed() = next;
@@ -6435,7 +6435,7 @@ static __forceinline float players_weapon_distance_squared(const real_point3d *a
     float dz = b->z - a->z;
     return (dx * dx + dy * dy) + dz * dz;
 }
-// @address 0x1dd9d0 ?player_consider_weapon_interaction@@YA_NJJPAUs_player_action_context@@@Z
+// @address 0x1ed828 ?player_consider_weapon_interaction@@YA_NJJPAUs_player_action_context@@@Z
 bool player_consider_weapon_interaction(long player_index, long weapon_index, s_player_action_context *context)
 {
     player_datum *player = player_get(player_index);
@@ -6530,7 +6530,7 @@ static __forceinline bool players_consider_equipment_interaction(const long &pla
     return result;
 }
 
-// @address 0x1ddbd8 ?player_consider_equipment_interaction@@YA_NJJPAUs_player_action_context@@@Z
+// @address 0x1eda40 ?player_consider_equipment_interaction@@YA_NJJPAUs_player_action_context@@@Z
 bool player_consider_equipment_interaction(long player_index, long equipment_index, s_player_action_context *context)
 {
     return players_consider_equipment_interaction(player_index, equipment_index, context);
@@ -6540,7 +6540,7 @@ static __forceinline s_players_globals *players_pickup_game_state_get(void)
 {
     return players_globals;
 }
-// match: 0x1dc878: direct header lookup preserves separate unit-index reloads.
+// match: 0x1ec6d0: direct header lookup preserves separate unit-index reloads.
 static __forceinline unit_datum *players_approve_unit_get(const long &unit_index)
 {
     return (unit_datum *)((s_object_header *)object_header_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(unit_index)].datum;
@@ -6553,8 +6553,8 @@ static __forceinline long players_approve_unit_inventory_get_weapon(long unit_in
         weapon_index = unit->unit.weapon_object_indices[inventory_index];
     return weapon_index;
 }
-// @address 0x1dc878 ?player_approve_pickup_weapon@@YAXJJPAUunit_weapon_pickup_result@@@Z
-// match: 0x1dc878: pointer __restrict qualifier prevents alias reload
+// @address 0x1ec6d0 ?player_approve_pickup_weapon@@YAXJJPAUunit_weapon_pickup_result@@@Z
+// match: 0x1ec6d0: pointer __restrict qualifier prevents alias reload
 void player_approve_pickup_weapon(long player_index, long weapon_index, unit_weapon_pickup_result *__restrict pickup_result)
 {
     player_datum *player = player_get(player_index);
@@ -6628,7 +6628,7 @@ void player_approve_pickup_weapon(long player_index, long weapon_index, unit_wea
     }
 }
 
-// @address 0xa0a58 ?player_find_action_context@@YAXJPAUs_player_action_context@@@Z
+// @address 0xb0838 ?player_find_action_context@@YAXJPAUs_player_action_context@@@Z
 void player_find_action_context(long player_index, s_player_action_context *out_action_context)
 {
     player_datum *player = player_get(player_index);
@@ -6711,14 +6711,14 @@ static __forceinline void players_teleport_get_position(long unit_index, long so
 static __forceinline void players_teleport_get_position(long unit_index, long source_unit_index,
     const s_equipment_spawner_definition *seat, real_point3d *position)
 {
-    // match: 0x380da8: the zero offset preserves the second seat test in r25 at 0x380f0c after the position calls.
+    // match: 0x396cc8: the zero offset preserves the second seat test in r25 at 0x380f0c after the position calls.
     if (seat + (long)_rotl(0, 0))
         vehicle_type_human_plane_find_exit_point(unit_index, seat->spawn_radius, seat->spawn_z_offset, seat->spawn_area_radius, seat->type, position, false);
     else
         object_get_origin(source_unit_index, position);
 }
 
-// @address 0x380da8 player_throw_equipment
+// @address 0x396cc8 player_throw_equipment
 extern "C" void player_throw_equipment(long unit_handle, long unused, const real_point3d *point, const real_vector3d *direction)
 {
     real_vector3d aiming;
@@ -6843,7 +6843,7 @@ static __forceinline bool players_equipment_weapon_busy(const weapon_datum *weap
     return (unsigned long)(weapon->weapon_state - 5) <= 5;
 }
 
-// @address 0x3811e8 player_try_to_use_equipment
+// @address 0x397108 player_try_to_use_equipment
 extern "C" bool player_try_to_use_equipment(long unit_index, const action_request *request)
 {
     unit_datum *unit = ((unit_datum *)object_get(unit_index));
@@ -6962,7 +6962,7 @@ static __forceinline void players_spawn_stop_screen_effect(long user_index)
 template<long k_depth>
 static __forceinline unsigned long players_spawn_word_value(unsigned long value)
 {
-    // match: 0xa79f8: rotate+reference temporary preserves player_spawn register allocation.
+    // match: 0xb77d8: rotate+reference temporary preserves player_spawn register allocation.
     const unsigned long &normalized = _rotl(players_spawn_word_value<k_depth - 1>(value), 0);
     return normalized;
 }
@@ -6997,7 +6997,7 @@ static __forceinline long players_spawn_seconds_as_ticks(long seconds)
 {
     return game_time_globals->ticks_per_second * seconds;
 }
-// @address 0xa79f8 ?player_spawn@@YA_NJPBTreal_point3d@@PBM@Z
+// @address 0xb77d8 ?player_spawn@@YA_NJPBTreal_point3d@@PBM@Z
 bool player_spawn(long player_index, const real_point3d *position, const float *rotation)
 {
     player_datum *player = player_get(player_index);
@@ -7016,7 +7016,7 @@ bool player_spawn(long player_index, const real_point3d *position, const float *
                     object_activate(previous_unit);
                     object_set_hidden(previous_unit, false);
                     s_spawn_restore_context context = { previous_unit };
-                    // match: 0xa79f8: const reference binding preserves temporary lifetime
+                    // match: 0xb77d8: const reference binding preserves temporary lifetime
                     const long &restored_unit = (long)_rotl((unsigned long)context.unit_index, 0);
                     player_set_unit_index(player_index, restored_unit);
                     break;
@@ -7229,7 +7229,7 @@ static __forceinline s_players_globals *players_coop_globals_get()
 {
     return players_globals;
 }
-// @address 0x1d9478 player_update_coop_respawn
+// @address 0x1e92d0 player_update_coop_respawn
 extern "C" void player_update_coop_respawn(long player_index)
 {
     player_datum *player = player_get(player_index);

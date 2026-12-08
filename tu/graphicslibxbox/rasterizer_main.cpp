@@ -163,40 +163,40 @@ enum {
     k_rasterizer_main_resource_texture = 3,
     k_rasterizer_main_resource_volume_texture = 17,
 };
-// @address 0x11df71c g_effect_render_globals
-// @address 0x74b898 g_geometry_globals
-// @address 0x73a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
-// @address 0x25888 k_observer_default_aspect_ratio
-// @address 0x81da20 g_rasterizer_last_rectangles
-// @address 0x5a89f8 D3DQuery_Release
-// @address 0x11df81c g_screenshot_hue_saturation
-// @address 0x11df7d4 g_rasterizer_implicit_geometry_data
-// @address 0x4506b0 rasterizer_main_pack_grid_vertex_state
-// @address 0x5a34c8 D3DDevice_CreateVertexDeclaration
-// @address 0x5a4b38 D3DVolumeTexture_LockBox
-// @address 0x74b80c g_runtime_state_allocation
-// @address 0x865314 g_rasterizer_main_atmosphere_state
+// @address 0x1201f1c g_effect_render_globals
+// @address 0x76b8d0 g_geometry_globals
+// @address 0x75a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
+// @address 0x258e8 k_observer_default_aspect_ratio
+// @address 0x83f590 g_rasterizer_last_rectangles
+// @address 0x5beb98 D3DQuery_Release
+// @address 0x120201c g_screenshot_hue_saturation
+// @address 0x1201fd4 g_rasterizer_implicit_geometry_data
+// @address 0x4674c8 rasterizer_main_pack_grid_vertex_state
+// @address 0x5b9668 D3DDevice_CreateVertexDeclaration
+// @address 0x5bacd8 D3DVolumeTexture_LockBox
+// @address 0x76b844 g_runtime_state_allocation
+// @address 0x886e9c g_rasterizer_main_atmosphere_state
 rasterizer_main_pair g_rasterizer_main_atmosphere_state;
-// @address 0x5a81e8 D3DDevice_UnsetAll
-// @address 0x949aa8 g_thread_should_exit
-// @address 0x8c4710 ?m_initialized@c_render_surfaces_interface@@0_NA
+// @address 0x5be388 D3DDevice_UnsetAll
+// @address 0x96bb08 g_thread_should_exit
+// @address 0x8e676c ?m_initialized@c_render_surfaces_interface@@0_NA
 bool c_render_surfaces_interface::m_initialized;
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x5a3df0 D3DDevice_BlockUntilIdle
-// @address 0x5a7618 D3DResource_Release
-// @address 0x4470d0 ?rasterizer_main_get_video_mode@@YAPAUXVIDEO_MODE@@XZ
-// @address 0x447a60 ?dispose_from_old_structure_bsp@c_rasterizer@@SAXK@Z
-// @address 0x447a68 ?cleanup_d3d_states@c_rasterizer@@SAX_N@Z
-// @address 0x468450 ?create_pixel_shader@c_d3d_resource_allocator@@SAJPBKPAPAUD3DPixelShader@@@Z
-// @address 0x180618 ?disable_atmosphere@c_atmosphere_fog_interface@@SAXXZ
+// @address 0x5b9f90 D3DDevice_BlockUntilIdle
+// @address 0x5bd7b8 D3DResource_Release
+// @address 0x45dca8 ?rasterizer_main_get_video_mode@@YAPAUXVIDEO_MODE@@XZ
+// @address 0x45e638 ?dispose_from_old_structure_bsp@c_rasterizer@@SAXK@Z
+// @address 0x45e640 ?cleanup_d3d_states@c_rasterizer@@SAX_N@Z
+// @address 0x47f270 ?create_pixel_shader@c_d3d_resource_allocator@@SAJPBKPAPAUD3DPixelShader@@@Z
+// @address 0x190690 ?disable_atmosphere@c_atmosphere_fog_interface@@SAXXZ
 
-// @address 0x70daf4 XGetVideoMode
+// @address 0x723cc4 XGetVideoMode
 
 extern "C" {
-// @address 0x7c6108 g_rasterizer_video_mode_needs_init
+// @address 0x7e6b88 g_rasterizer_video_mode_needs_init
 bool g_rasterizer_video_mode_needs_init = true;
-// @address 0x119a56c g_rasterizer_video_mode
+// @address 0x11bcd04 g_rasterizer_video_mode
 XVIDEO_MODE g_rasterizer_video_mode;
 }
 
@@ -211,7 +211,7 @@ XVIDEO_MODE *rasterizer_main_get_video_mode(void)
 }
 
 
-// @address 0x5bec98 ?initialize_for_new_structure_bsp@c_rasterizer@@SAXK@Z
+// @address 0x233de8 ?initialize_for_new_structure_bsp@c_rasterizer@@SAXK@Z
 void c_rasterizer::initialize_for_new_structure_bsp(unsigned long structure_bsp_mask)
 {
 }
@@ -231,13 +231,13 @@ void c_rasterizer::cleanup_d3d_states(bool block_until_idle)
 }
 
 
-// @address 0x7bb560 ?g_effect_render_globals_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_render_globals@@YAXPAX@Z@@A
-// @address 0x709fa8 ??__Eg_effect_render_globals_allocator@@YAXXZ
-// @address 0x70c8b0 ??__Fg_effect_render_globals_allocator@@YAXXZ
+// @address 0x7dbfc4 ?g_effect_render_globals_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_render_globals@@YAXPAX@Z@@A
+// @address 0x7201a8 ??__Eg_effect_render_globals_allocator@@YAXXZ
+// @address 0x722b20 ??__Fg_effect_render_globals_allocator@@YAXXZ
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_effect_render_globals> g_effect_render_globals_allocator;
 
-// @address 0x447ac0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_render_globals@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x45e698 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_render_globals@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_effect_render_globals>::reserve_memory(const char *name, const char *type, unsigned int size, long alignment_bits)
@@ -254,7 +254,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
 
 
 extern "C" {
-// @address 0x948f6c g_rasterizer_device_reset_flag
+// @address 0x96afcc g_rasterizer_device_reset_flag
 }
 
 static void *g_render_thread_wake_event;
@@ -349,7 +349,7 @@ static bool rasterizer_main_try_render_frame(c_restricted_memory &region, const 
     return rendered;
 }
 
-// @address 0x1a8500 rasterizer_main_render_thread
+// @address 0x1b84b0 rasterizer_main_render_thread
 extern "C" bool rasterizer_main_render_thread()
 {
     const c_interlocked_long &should_exit = g_thread_should_exit[get_current_thread_index()];
@@ -381,7 +381,7 @@ extern "C" bool rasterizer_main_render_thread()
     }
 }
 
-// @address 0x1a9558 ?dispose@c_rasterizer@@SAXXZ
+// @address 0x1b9538 ?dispose@c_rasterizer@@SAXXZ
 void c_rasterizer::dispose()
 {
     main_loop_body();
@@ -418,10 +418,10 @@ void c_rasterizer::dispose()
 
 
 extern "C" {
-// @address 0x2588c k_widescreen_aspect_ratio
+// @address 0x258ec k_widescreen_aspect_ratio
 }
 
-// @address 0x131060 ?get_display_pixel_bounds@c_rasterizer@@SAXPATrectangle2d@@@Z
+// @address 0x140fd0 ?get_display_pixel_bounds@c_rasterizer@@SAXPATrectangle2d@@@Z
 void c_rasterizer::get_display_pixel_bounds(union rectangle2d * bounds)
 {
     bounds->y0 = 0;
@@ -449,7 +449,7 @@ static float rasterizer_main_get_display_aspect_ratio(void)
 
 #include "../../port/probe/splitscreen_view.h"
 
-// @address 0x148518 ?get_fullscreen_render_title_safe_pixel_bounds@c_rasterizer@@SAXPATrectangle2d@@@Z
+// @address 0x158588 ?get_fullscreen_render_title_safe_pixel_bounds@c_rasterizer@@SAXPATrectangle2d@@@Z
 void c_rasterizer::get_fullscreen_render_title_safe_pixel_bounds(union rectangle2d * bounds)
 {
     rasterizer_get_view_title_safe_pixel_bounds(bounds, false);
@@ -500,7 +500,7 @@ void rasterizer_get_view_title_safe_pixel_bounds(rectangle2d *bounds, bool full_
 #endif
 }
 
-// @address 0x149370 rasterizer_main_get_video_aspect_ratio
+// @address 0x1593e0 rasterizer_main_get_video_aspect_ratio
 float rasterizer_main_get_video_aspect_ratio(void)
 {
     if (rasterizer_main_get_video_mode()->fIsWideScreen != 0) {
@@ -517,29 +517,29 @@ float rasterizer_main_get_video_aspect_ratio(void)
 
 
 
-// @address 0x81dab0 ?g_current_z_buffer_mode@c_rasterizer@@0W4e_z_buffer_mode@1@A
+// @address 0x83f61c ?g_current_z_buffer_mode@c_rasterizer@@0W4e_z_buffer_mode@1@A
 c_rasterizer::e_z_buffer_mode c_rasterizer::g_current_z_buffer_mode;
-// @address 0x81dab4 ?g_current_separate_alpha_blend_mode@c_rasterizer@@0W4e_separate_alpha_blend_mode@1@A
+// @address 0x83f620 ?g_current_separate_alpha_blend_mode@c_rasterizer@@0W4e_separate_alpha_blend_mode@1@A
 c_rasterizer::e_separate_alpha_blend_mode c_rasterizer::g_current_separate_alpha_blend_mode;
-// @address 0x81dab8 ?g_current_alpha_blend_mode@c_rasterizer@@0W4e_alpha_blend_mode@1@A
+// @address 0x83f624 ?g_current_alpha_blend_mode@c_rasterizer@@0W4e_alpha_blend_mode@1@A
 c_rasterizer::e_alpha_blend_mode c_rasterizer::g_current_alpha_blend_mode;
-// @address 0x8c4694 ?g_device@c_rasterizer@@0PAUD3DDevice@@A
+// @address 0x8e66f0 ?g_device@c_rasterizer@@0PAUD3DDevice@@A
 D3DDevice *c_rasterizer::g_device;
-// @address 0x8c4698 ?g_depth_stencil_surface@c_rasterizer@@0W4e_surface@1@A
+// @address 0x8e66f4 ?g_depth_stencil_surface@c_rasterizer@@0W4e_surface@1@A
 c_rasterizer::e_surface c_rasterizer::g_depth_stencil_surface;
-// @address 0x8c469c ?g_color_surfaces@c_rasterizer@@0PAW4e_surface@1@A
+// @address 0x8e66f8 ?g_color_surfaces@c_rasterizer@@0PAW4e_surface@1@A
 c_rasterizer::e_surface c_rasterizer::g_color_surfaces[4];
-// @address 0x73a270 ?g_LDR_render_mode@c_rasterizer@@2W4e_render_mode@1@A
+// @address 0x75a270 ?g_LDR_render_mode@c_rasterizer@@2W4e_render_mode@1@A
 c_rasterizer::e_render_mode c_rasterizer::g_LDR_render_mode = (c_rasterizer::e_render_mode)3;
-// @address 0x73a274 ?g_HDR_render_mode@c_rasterizer@@2W4e_render_mode@1@A
+// @address 0x75a274 ?g_HDR_render_mode@c_rasterizer@@2W4e_render_mode@1@A
 c_rasterizer::e_render_mode c_rasterizer::g_HDR_render_mode = (c_rasterizer::e_render_mode)2;
-// @address 0x8c46ac ?g_HDR_alpha_blend@c_rasterizer@@2_NA
+// @address 0x8e6708 ?g_HDR_alpha_blend@c_rasterizer@@2_NA
 bool c_rasterizer::g_HDR_alpha_blend;
-// @address 0x8c46b0 ?g_screen_resolution@c_rasterizer@@2W4e_screen_resolution@1@A
+// @address 0x8e670c ?g_screen_resolution@c_rasterizer@@2W4e_screen_resolution@1@A
 c_rasterizer::e_screen_resolution c_rasterizer::g_screen_resolution;
-// @address 0x8c46b4 ?g_tiling_configuration@c_rasterizer@@2W4e_tiling_configuration@1@A
+// @address 0x8e6710 ?g_tiling_configuration@c_rasterizer@@2W4e_tiling_configuration@1@A
 c_rasterizer::e_tiling_configuration c_rasterizer::g_tiling_configuration;
-// @address 0x8c46bc ?m_use_floating_point_z_buffer@c_rasterizer@@0_NA
+// @address 0x8e6718 ?m_use_floating_point_z_buffer@c_rasterizer@@0_NA
 bool c_rasterizer::m_use_floating_point_z_buffer;
 
 #if defined(__clang__) && defined(_MSC_VER)
@@ -564,7 +564,7 @@ __asm__(
     "\"?m_use_floating_point_z_buffer@c_rasterizer@@0_NA\"\n");
 #endif
 
-// @address 0x17bf18 ?rasterizer_main_setup_hdr_render_targets@@YAX_N0@Z
+// @address 0x18bf90 ?rasterizer_main_setup_hdr_render_targets@@YAX_N0@Z
 void rasterizer_main_setup_hdr_render_targets(bool use_second_target, bool hdr_alpha_blend)
 {
     c_rasterizer::g_HDR_alpha_blend = hdr_alpha_blend;
@@ -586,7 +586,7 @@ void rasterizer_main_setup_hdr_render_targets(bool use_second_target, bool hdr_a
 }
 
 
-// @address 0x189790 rasterizer_main_get_display_and_render_bounds
+// @address 0x1995b8 rasterizer_main_get_display_and_render_bounds
 void rasterizer_main_get_display_and_render_bounds(rectangle2d *display_bounds, rectangle2d *title_safe_bounds,
     rectangle2d *render_bounds, rectangle2d *render_title_safe_bounds)
 {
@@ -638,11 +638,11 @@ void rasterizer_main_get_display_and_render_bounds(rectangle2d *display_bounds, 
 }
 
 extern "C" {
-// @address 0x836948 g_rasterizer_vertex_declarations
+// @address 0x8584d0 g_rasterizer_vertex_declarations
 D3DVertexDeclaration *g_rasterizer_vertex_declarations[22][4][4];
-// @address 0x8c4854 g_dynamic_render_targets
-// @address 0x7bf7a0 g_rasterizer_accumulation_texture
-// @address 0x7bf7a8 g_rasterizer_normal_texture
+// @address 0x8e68b0 g_dynamic_render_targets
+// @address 0x7e0200 g_rasterizer_accumulation_texture
+// @address 0x7e0208 g_rasterizer_normal_texture
 }
 static __forceinline long release_surfaces() {
  long result = 0;
@@ -698,7 +698,7 @@ static __forceinline void occlusion_dispose() {
   clear_all(&g_occlusion_query_globals.pools[i]);
  }
 }
-// @address 0x447140 ?cleanup_before_device_reset@c_rasterizer@@SA_NXZ
+// @address 0x45dd18 ?cleanup_before_device_reset@c_rasterizer@@SA_NXZ
 bool c_rasterizer::cleanup_before_device_reset() {
  bool success=true;
  if(!release_surfaces()) success=false;
@@ -709,15 +709,15 @@ bool c_rasterizer::cleanup_before_device_reset() {
 }
 
 extern "C" {
-// @address 0x8c4714 g_rasterizer_surface_count
+// @address 0x8e6880 g_rasterizer_surface_count
 long g_rasterizer_surface_count;
-// match: 0x131060: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
-// match: 0x5a42e0: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
+// match: 0x140fd0: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
+// match: 0x5ba490: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
 }
 
 #define BIT_VECTOR_SET_FLAG(vector, bit) ((vector)[(bit) >> 5] |= (1 << ((bit) & 31)))
 
-// @address 0x44f870 rasterizer_main_compute_surface_overlaps
+// @address 0x466688 rasterizer_main_compute_surface_overlaps
 void rasterizer_main_compute_surface_overlaps(void)
 {
     for (long surface_index = 0; surface_index < g_rasterizer_surface_count; surface_index++)
@@ -750,7 +750,7 @@ void rasterizer_main_compute_surface_overlaps(void)
 }
 
 extern "C" {
-// @address 0x738d20 k_render_surface_group_descriptions
+// @address 0x758d20 k_render_surface_group_descriptions
 #if !defined(_XBOX) || defined(__clang__)
 // PC: logical render targets map to independent host VRAM images without 10 MB EDRAM tile packing or tail-packed RAM pools.
 // Only genuine shared logical-target families share `base`:
@@ -901,12 +901,12 @@ s_surface_group_description k_render_surface_group_descriptions[68] = {
     { 0x00000021, 0, 1.0f, 1.0f, 0x1A200187, 0, 0, 0, 1.0f, 1.0f, 0x1A200187, 0, 0, 0, 1216, 0xFFFFFFFF, 14, 0 },
 };
 #endif
-// @address 0x832a68 g_rasterizer_resolved_surface_mask
+// @address 0x84790c g_rasterizer_resolved_surface_mask
 unsigned long g_rasterizer_resolved_surface_mask[7];
-// @address 0x81daac g_rasterizer_stencil_mode
-// match: 0x5a31f0: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
-// match: 0x168b98: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
-// match: 0x14ce18: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
+// @address 0x83d74c g_rasterizer_stencil_mode
+// match: 0x5b9390: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
+// match: 0x178c10: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
+// match: 0x15ce88: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
 
 }
 
@@ -925,7 +925,7 @@ static __forceinline long rasterizer_main_initialize_surfaces()
     return result;
 }
 
-// @address 0x447330 ?initialize_after_device_creation_or_reset@c_rasterizer@@SA_NXZ
+// @address 0x45df08 ?initialize_after_device_creation_or_reset@c_rasterizer@@SA_NXZ
 bool c_rasterizer::initialize_after_device_creation_or_reset()
 {
     bool success = true;
@@ -981,8 +981,8 @@ extern "C" void rasterizer_main_recreate_surfaces_for_resize(void)
 
 
 extern "C" {
-// @address 0x836ec8 g_lens_flare_globals
-// @address 0x10f5c80 g_render_postprocess_color_tweaking
+// @address 0x858a50 g_lens_flare_globals
+// @address 0x1152620 g_render_postprocess_color_tweaking
 }
 
 static __forceinline void rasterizer_main_lens_flares_reset()
@@ -1015,14 +1015,14 @@ static __forceinline void rasterizer_main_profile_initialize_for_new_map()
         *g_screenshot_hue_saturation = g_default_hue_saturation_parameters;
 }
 
-// @address 0x4478c8 ?initialize_for_new_map@c_rasterizer@@SAXXZ
+// @address 0x45e4a0 ?initialize_for_new_map@c_rasterizer@@SAXXZ
 void c_rasterizer::initialize_for_new_map()
 {
     rasterizer_main_lens_flares_reset();
     rasterizer_main_profile_initialize_for_new_map();
 }
 
-// @address 0x447988 ?dispose_from_old_map@c_rasterizer@@SAXXZ
+// @address 0x45e560 ?dispose_from_old_map@c_rasterizer@@SAXXZ
 void c_rasterizer::dispose_from_old_map()
 {
     if (!main_game_reset_in_progress()) {
@@ -1073,7 +1073,7 @@ extern "C" void rasterizer_main_pack_grid_vertex_state(rasterizer_main_packed_st
 }
 
 extern "C" {
-// @address 0x737668 k_rasterizer_loading_glyph_texture_data
+// @address 0x757668 k_rasterizer_loading_glyph_texture_data
 unsigned char k_rasterizer_loading_glyph_texture_data[108] = {
     0xfe, 0x0e, 0xdb, 0x0e, 0x0e, 0x0b, 0xb7, 0x0b, 0x0e, 0x0e, 0x0b, 0x07, 0x94, 0x07, 0x0b, 0x0e,
     0x0e, 0x0b, 0x07, 0x94, 0x07, 0x0b, 0x0e, 0x0e, 0x0b, 0x07, 0x14, 0x51, 0x14, 0x07, 0x0b, 0x0e,
@@ -1083,13 +1083,13 @@ unsigned char k_rasterizer_loading_glyph_texture_data[108] = {
     0x51, 0x14, 0x07, 0x0b, 0x0e, 0x0e, 0x0b, 0x07, 0x94, 0x07, 0x0b, 0x0e, 0x0e, 0x0b, 0x07, 0x94,
     0x07, 0x0b, 0x0e, 0x0e, 0x0b, 0xb7, 0x0b, 0x0e, 0x0e, 0xdb, 0x0e, 0xfe,
 };
-// @address 0x7376d4 k_rasterizer_loading_bar_texture_data
+// @address 0x7576d4 k_rasterizer_loading_bar_texture_data
 unsigned char k_rasterizer_loading_bar_texture_data[47] = {
     0x0e, 0x0c, 0x0b, 0x09, 0x07, 0x06, 0x04, 0xf3, 0x13, 0x04, 0x06, 0x07, 0x09, 0x0b, 0x0c, 0x0e,
     0x0e, 0x09, 0x04, 0xf1, 0x91, 0x04, 0x09, 0x0e, 0x00, 0x01, 0x0e, 0x19, 0x04, 0xf1, 0x31, 0x04,
     0x19, 0x0e, 0x01, 0x00, 0x30, 0x01, 0x1e, 0x1b, 0x17, 0x94, 0x17, 0x1b, 0x1e, 0x01, 0x30,
 };
-// @address 0x737708 k_rasterizer_bungie_logo_texture_data
+// @address 0x757708 k_rasterizer_bungie_logo_texture_data
 unsigned char k_rasterizer_bungie_logo_texture_data[1990] = {
     0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0x20, 0x00, 0x01, 0x03, 0x04, 0x06, 0x07, 0x08, 0x28,
     0x69, 0x28, 0x08, 0x07, 0x06, 0x04, 0x03, 0x01, 0x00, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0x40, 0xe0,
@@ -1217,7 +1217,7 @@ unsigned char k_rasterizer_bungie_logo_texture_data[1990] = {
     0xe0, 0xe0, 0xe0, 0xe0, 0x60, 0xe0, 0xa0, 0x00, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0,
     0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0x60,
 };
-// @address 0x737ed0 k_rasterizer_halo3_logo_texture_data
+// @address 0x757ed0 k_rasterizer_halo3_logo_texture_data
 unsigned char k_rasterizer_halo3_logo_texture_data[3178] = {
     0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0,
     0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0,
@@ -1419,7 +1419,7 @@ unsigned char k_rasterizer_halo3_logo_texture_data[3178] = {
     0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0,
     0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0, 0xe0,
 };
-// @address 0x738b40 k_rasterizer_birthday_message_texture_data
+// @address 0x758b40 k_rasterizer_birthday_message_texture_data
 unsigned char k_rasterizer_birthday_message_texture_data[370] = {
     0xfe, 0x12, 0x01, 0x04, 0x01, 0x3c, 0x07, 0x06, 0x01, 0x14, 0x01, 0x04, 0x01, 0x10, 0x01, 0x30,
     0x01, 0x48, 0x01, 0x04, 0x01, 0x04, 0x01, 0x3c, 0x01, 0x04, 0x01, 0x1c, 0x01, 0x04, 0x01, 0x10,
@@ -1446,7 +1446,7 @@ unsigned char k_rasterizer_birthday_message_texture_data[370] = {
     0x10, 0x01, 0x68, 0x01, 0x04, 0x01, 0x64, 0x16, 0x01, 0x08, 0x01, 0x0a, 0x05, 0x64, 0x05, 0x04,
     0x01, 0x66,
 };
-// @address 0x738cb8 k_rasterizer_texture_definitions
+// @address 0x758cb8 k_rasterizer_texture_definitions
 rasterizer_main_texture_definition k_rasterizer_texture_definitions[5] = {
     { 16, 16, 108, k_rasterizer_loading_glyph_texture_data, 4, 0, 0, 0 },
     { 32, 4, 47, k_rasterizer_loading_bar_texture_data, 4, 0, 16, 0 },
@@ -1456,7 +1456,7 @@ rasterizer_main_texture_definition k_rasterizer_texture_definitions[5] = {
 };
 }
 
-// @address 0x450768 rasterizer_main_decompress_texture
+// @address 0x467580 rasterizer_main_decompress_texture
 void rasterizer_main_decompress_texture(unsigned char *output, const rasterizer_main_texture_definition *definition)
 {
     unsigned int count_mask = (1 << definition->format) - 1;
@@ -1468,7 +1468,7 @@ void rasterizer_main_decompress_texture(unsigned char *output, const rasterizer_
         unsigned char packed = ((const unsigned char *)definition->data)[index];
         unsigned char value = (packed & value_mask) << definition->format;
         unsigned char count = ((packed >> (unsigned char)(8 - definition->format)) & count_mask) + 1;
-        // match: 0x450768: byte loop index pins saved-reg allocation (long spills to savegprlr_29 with r28-r29 recolor)
+        // match: 0x467580: byte loop index pins saved-reg allocation (long spills to savegprlr_29 with r28-r29 recolor)
         for (unsigned char run_index = 0; run_index < count; run_index++) {
             unsigned int target_x = definition->offset_low + x;
             unsigned int target_y = definition->offset_high + y;
@@ -1484,7 +1484,7 @@ void rasterizer_main_decompress_texture(unsigned char *output, const rasterizer_
 }
 
 
-// @address 0x450858 rasterizer_main_create_atlas_texture
+// @address 0x467670 rasterizer_main_create_atlas_texture
 void rasterizer_main_create_atlas_texture(char *base_address, long index, D3DTexture **out_texture)
 {
     rasterizer_main_texture_definition *definition = &k_rasterizer_texture_definitions[index];
@@ -1509,7 +1509,7 @@ static __forceinline rasterizer_main_line_vertex *rasterizer_main_add_line(raste
 }
 
 
-// @address 0x452dd8 rasterizer_main_build_glyph_vertices
+// @address 0x469bf0 rasterizer_main_build_glyph_vertices
 void rasterizer_main_build_glyph_vertices(void *context, rasterizer_main_line_vertex *vertices)
 {
     for (long row = 0; row < 248; row += 8) {
@@ -1539,7 +1539,7 @@ void rasterizer_main_build_glyph_vertices(void *context, rasterizer_main_line_ve
 }
 
 
-// @address 0x453060 rasterizer_main_build_edge_vertices
+// @address 0x469e78 rasterizer_main_build_edge_vertices
 void rasterizer_main_build_edge_vertices(void *context, rasterizer_main_line_vertex *vertices)
 {
     for (long x = 0; x < 64; x++) {
@@ -1559,7 +1559,7 @@ void rasterizer_main_build_edge_vertices(void *context, rasterizer_main_line_ver
 }
 
 
-// @address 0x453178 rasterizer_main_build_grid_vertices
+// @address 0x469f90 rasterizer_main_build_grid_vertices
 void rasterizer_main_build_grid_vertices(void *context, rasterizer_main_packed_state *vertices)
 {
     for (long z = 0; z <= 4; z++) {
@@ -1587,7 +1587,7 @@ void rasterizer_main_build_grid_vertices(void *context, rasterizer_main_packed_s
 }
 
 
-// @address 0x4542e0 rasterizer_main_evaluate_curve
+// @address 0x46b0f8 rasterizer_main_evaluate_curve
 float rasterizer_main_evaluate_curve(const real_point2d *points, float x)
 {
     long index = 1;
@@ -1603,24 +1603,24 @@ float rasterizer_main_evaluate_curve(const real_point2d *points, float x)
 }
 
 extern "C" {
-// @address 0x7c61e8 k_rasterizer_curve_1
+// @address 0x7e6c68 k_rasterizer_curve_1
 real_point2d k_rasterizer_curve_1[] = { { 0.0f, 4.0f }, { 0.5f, 4.5f }, { 1.0f, 3.5f }, { 1000.0f, 3.5f } };
-// @address 0x7c6208 k_rasterizer_curve_2
+// @address 0x7e6c88 k_rasterizer_curve_2
 real_point2d k_rasterizer_curve_2[] = { { 0.0f, -0.1f }, { 0.3f, 0.2f }, { 0.5f, 0.4f }, { 1.0f, 0.4f }, { 1000.0f, 0.4f } };
-// @address 0x7c6230 k_rasterizer_curve_4
+// @address 0x7e6cb0 k_rasterizer_curve_4
 real_point2d k_rasterizer_curve_4[] = { { 0.0f, 4.0f }, { 0.275f, 3.5f }, { 0.4f, 3.0f }, { 1.0f, 4.0f }, { 1000.0f, 4.0f } };
-// @address 0x7c6258 k_rasterizer_curve_5
+// @address 0x7e6cd8 k_rasterizer_curve_5
 real_point2d k_rasterizer_curve_5[] = { { 0.0f, 0.0f }, { 1.0f, 0.0f }, { 1000.0f, 0.0f } };
-// @address 0x7c6270 k_rasterizer_curve_6
+// @address 0x7e6cf0 k_rasterizer_curve_6
 real_point2d k_rasterizer_curve_6[] = { { 0.0f, 0.0f }, { 0.05f, 1.0f }, { 0.98f, 1.0f }, { 1.0f, 1.0f }, { 1000.0f, 0.0f } };
-// @address 0x7c6298 k_rasterizer_curve_7
+// @address 0x7e6d18 k_rasterizer_curve_7
 real_point2d k_rasterizer_curve_7[] = { { 0.0f, 0.0f }, { 0.2f, 0.0f }, { 0.4f, 0.4f }, { 0.98f, 0.4f }, { 1.0f, 0.4f }, { 1000.0f, 0.0f } };
-// @address 0x7c62c8 k_rasterizer_curve_8
+// @address 0x7e6d48 k_rasterizer_curve_8
 real_point2d k_rasterizer_curve_8[] = { { 0.0f, 1.0f }, { 0.05f, 0.7f }, { 0.1f, 0.0f }, { 1000.0f, 0.0f } };
 }
 
-// match: 0x454350: C linkage and function-local static curves keep the image BSS placement.
-// @address 0x454350 rasterizer_main_initialize_loading_camera_curves
+// match: 0x46b168: C linkage and function-local static curves keep the image BSS placement.
+// @address 0x46b168 rasterizer_main_initialize_loading_camera_curves
 extern "C" void rasterizer_main_initialize_loading_camera_curves(real_point2d **curves)
 {
     static real_point2d curve0[] = {
@@ -1646,12 +1646,12 @@ extern "C" void rasterizer_main_initialize_loading_camera_curves(real_point2d **
 }
 
 
-// @address 0x836908 g_rasterizer_shared_shader_cache
+// @address 0x858480 g_rasterizer_shared_shader_cache
 rasterizer_main_shader_cache g_rasterizer_shared_shader_cache;
-// @address 0x8c482c g_rasterizer_shared_shaders_initialized
+// @address 0x8e6888 g_rasterizer_shared_shaders_initialized
 unsigned char g_rasterizer_shared_shaders_initialized;
 extern "C" {
-// @address 0x7c62e8 k_rasterizer_vertex_shader_1
+// @address 0x7e6d68 k_rasterizer_vertex_shader_1
 unsigned long k_rasterizer_vertex_shader_1[69] = {
     0x102a1101, 0x0000009c, 0x00000078, 0x00000000,
     0x00000024, 0x00000000, 0x00000058, 0x00000000,
@@ -1672,7 +1672,7 @@ unsigned long k_rasterizer_vertex_shader_1[69] = {
     0x00000000, 0xc2000000, 0x00000000, 0x00000000,
     0x00000000,
 };
-// @address 0x7c6400 k_rasterizer_vertex_shader_2
+// @address 0x7e7a18 k_rasterizer_vertex_shader_2
 unsigned long k_rasterizer_vertex_shader_2[190] = {
     0x102a1101, 0x00000180, 0x00000178, 0x00000000,
     0x00000024, 0x00000100, 0x00000128, 0x00000000,
@@ -1723,7 +1723,7 @@ unsigned long k_rasterizer_vertex_shader_2[190] = {
     0xc8018003, 0x00c6b16c, 0x8b000b0b, 0x00000000,
     0x00000000, 0x00000000,
 };
-// @address 0x7c66f8 k_rasterizer_vertex_shader_3
+// @address 0x7e7b08 k_rasterizer_vertex_shader_3
 unsigned long k_rasterizer_vertex_shader_3[255] = {
     0x102a1101, 0x000001b8, 0x00000244, 0x00000000,
     0x00000024, 0x00000158, 0x00000180, 0x00000000,
@@ -1790,7 +1790,7 @@ unsigned long k_rasterizer_vertex_shader_3[255] = {
     0xc2010100, 0x1410c000, 0x0000006c, 0xe2000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7c6af8 k_rasterizer_vertex_shader_4
+// @address 0x7e7c58 k_rasterizer_vertex_shader_4
 unsigned long k_rasterizer_vertex_shader_4[295] = {
     0x102a1101, 0x000001d0, 0x000002cc, 0x00000000,
     0x00000024, 0x00000170, 0x00000198, 0x00000000,
@@ -1867,7 +1867,7 @@ unsigned long k_rasterizer_vertex_shader_4[295] = {
     0xc1010200, 0xc80f8000, 0x006c6c00, 0xc2000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7c6f98 k_rasterizer_vertex_shader_5
+// @address 0x7e7d48 k_rasterizer_vertex_shader_5
 unsigned long k_rasterizer_vertex_shader_5[60] = {
     0x102a1101, 0x00000090, 0x00000060, 0x00000000,
     0x00000024, 0x00000000, 0x00000058, 0x00000000,
@@ -1885,7 +1885,7 @@ unsigned long k_rasterizer_vertex_shader_5[60] = {
     0x00c0c000, 0xc2010100, 0xc8038000, 0x00b0b000,
     0xc2000000, 0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7c7088 k_rasterizer_vertex_shader_6
+// @address 0x7e7e60 k_rasterizer_vertex_shader_6
 unsigned long k_rasterizer_vertex_shader_6[83] = {
     0x102a1101, 0x000000c8, 0x00000084, 0x00000000,
     0x00000024, 0x00000000, 0x00000090, 0x00000000,
@@ -1909,7 +1909,7 @@ unsigned long k_rasterizer_vertex_shader_6[83] = {
     0x8f010700, 0xc8038000, 0x00b0b000, 0xc2000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7c71d8 k_rasterizer_vertex_shader_7
+// @address 0x7e7c58 k_rasterizer_vertex_shader_7
 unsigned long k_rasterizer_vertex_shader_7[60] = {
     0x102a1101, 0x00000090, 0x00000060, 0x00000000,
     0x00000024, 0x00000000, 0x00000058, 0x00000000,
@@ -1927,7 +1927,7 @@ unsigned long k_rasterizer_vertex_shader_7[60] = {
     0x00c0c000, 0xc2010100, 0xc8038000, 0x00b0b000,
     0xc2000000, 0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7c72c8 k_rasterizer_pixel_shader_0
+// @address 0x7e80b0 k_rasterizer_pixel_shader_0
 unsigned long k_rasterizer_pixel_shader_0[77] = {
     0x102a1100, 0x000000e0, 0x00000054, 0x00000000,
     0x00000024, 0x00000000, 0x000000b8, 0x00000000,
@@ -1950,7 +1950,7 @@ unsigned long k_rasterizer_pixel_shader_0[77] = {
     0x00fc016c, 0xa1010100, 0x00000000, 0x00000000,
     0x00000000,
 };
-// @address 0x7c7400 k_rasterizer_pixel_shader_1
+// @address 0x7e8320 k_rasterizer_pixel_shader_1
 unsigned long k_rasterizer_pixel_shader_1[156] = {
     0x102a1100, 0x00000194, 0x000000dc, 0x00000000,
     0x00000024, 0x00000144, 0x0000016c, 0x00000000,
@@ -1992,7 +1992,7 @@ unsigned long k_rasterizer_pixel_shader_1[156] = {
     0x00003e00, 0x8f020400, 0xa8858000, 0x006db200,
     0xc0010006, 0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7c7670 k_rasterizer_pixel_shader_2
+// @address 0x7e87f8 k_rasterizer_pixel_shader_2
 unsigned long k_rasterizer_pixel_shader_2[309] = {
     0x102a1100, 0x000001fc, 0x000002d8, 0x00000000,
     0x00000024, 0x000001a4, 0x000001cc, 0x00000000,
@@ -2073,7 +2073,7 @@ unsigned long k_rasterizer_pixel_shader_2[309] = {
     0x00716c00, 0xc1000300, 0x00000000, 0x00000000,
     0x00000000,
 };
-// @address 0x7c7b48 k_rasterizer_pixel_shader_3
+// @address 0x7e8a48 k_rasterizer_pixel_shader_3
 unsigned long k_rasterizer_pixel_shader_3[148] = {
     0x102a1100, 0x00000144, 0x0000010c, 0x00000000,
     0x00000024, 0x000000f8, 0x00000120, 0x00000000,
@@ -2113,7 +2113,7 @@ unsigned long k_rasterizer_pixel_shader_3[148] = {
     0x001bc66c, 0xeb020000, 0xc8078000, 0x006c1b00,
     0x81000a00, 0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7c7d98 k_rasterizer_pixel_shader_4
+// @address 0x7e8c00 k_rasterizer_pixel_shader_4
 unsigned long k_rasterizer_pixel_shader_4[110] = {
     0x102a1100, 0x00000118, 0x000000a0, 0x00000000,
     0x00000024, 0x000000cc, 0x000000f4, 0x00000000,
@@ -2144,7 +2144,7 @@ unsigned long k_rasterizer_pixel_shader_4[110] = {
     0xc80f8000, 0x00001b00, 0x81000a00, 0x00000000,
     0x00000000, 0x00000000,
 };
-// @address 0x7c7f50 k_rasterizer_pixel_shader_5
+// @address 0x7e9000 k_rasterizer_pixel_shader_5
 unsigned long k_rasterizer_pixel_shader_5[255] = {
     0x102a1100, 0x00000170, 0x0000028c, 0x00000000,
     0x00000024, 0x00000124, 0x0000014c, 0x00000000,
@@ -2211,7 +2211,7 @@ unsigned long k_rasterizer_pixel_shader_5[255] = {
     0xc20000ff, 0xc80f8000, 0x00000000, 0xc2000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7c8350 k_rasterizer_pixel_shader_6
+// @address 0x7e9250 k_rasterizer_pixel_shader_6
 unsigned long k_rasterizer_pixel_shader_6[147] = {
     0x102a1100, 0x00000110, 0x0000013c, 0x00000000,
     0x00000024, 0x000000c4, 0x000000ec, 0x00000000,
@@ -2251,7 +2251,7 @@ unsigned long k_rasterizer_pixel_shader_6[147] = {
     0xc00100ff, 0xc80f8000, 0x01001b6c, 0xab01ff00,
     0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7c85a0 k_rasterizer_pixel_shader_7
+// @address 0x7e9378 k_rasterizer_pixel_shader_7
 unsigned long k_rasterizer_pixel_shader_7[73] = {
     0x102a1100, 0x000000dc, 0x00000048, 0x00000000,
     0x00000024, 0x00000000, 0x000000b8, 0x00000000,
@@ -2276,7 +2276,7 @@ unsigned long k_rasterizer_pixel_shader_7[73] = {
 }
 
 // 0x447848
-// @address 0x447848 rasterizer_main_dispose_shared_shaders
+// @address 0x45e420 rasterizer_main_dispose_shared_shaders
 
 void rasterizer_main_dispose_shared_shaders(void)
 {
@@ -2296,7 +2296,7 @@ void rasterizer_main_dispose_shared_shaders(void)
     c_rasterizer::cleanup_d3d_states(true);
 }
 
-// @address 0x458f50 rasterizer_main_initialize_shared_shaders
+// @address 0x46fd60 rasterizer_main_initialize_shared_shaders
 void rasterizer_main_initialize_shared_shaders(void)
 {
     rasterizer_main_shader_cache *shader_cache = &g_rasterizer_shared_shader_cache;
@@ -2331,7 +2331,7 @@ static __forceinline bool rasterizer_main_declaration_full(const s_declaration_e
     return 64 - count < 64 && end[-1].Stream >= 1;
 }
 
-// @address 0x4606a8 rasterizer_main_initialize_target_table
+// @address 0x4774c0 rasterizer_main_initialize_target_table
 void rasterizer_main_initialize_target_table(s_gpu_target_table<11> *table, long declaration_index, void *owner)
 {
     unsigned long largest = 0;
@@ -2374,7 +2374,7 @@ void rasterizer_main_initialize_target_table(s_gpu_target_table<11> *table, long
         padding_type = k_rasterizer_main_decltype_unused;
         break;
     default:
-        // match: 0x4606a8: unreachable hint omits dead branch check
+        // match: 0x4774c0: unreachable hint omits dead branch check
         __assume(0);
     }
 
@@ -2426,19 +2426,19 @@ void rasterizer_main_initialize_target_table(s_gpu_target_table<11> *table, long
     }
 }
 
-// @address 0x70a068 rasterizer_main_register_eighth_callback
+// @address 0x720268 rasterizer_main_register_eighth_callback
 void rasterizer_main_register_eighth_callback(void)
 {
     atexit(rasterizer_main_handle_second_empty_callback);
 }
 
-// @address 0x70c8f0 rasterizer_main_handle_second_empty_callback
+// @address 0x722b60 rasterizer_main_handle_second_empty_callback
 void rasterizer_main_handle_second_empty_callback(void)
 {
 }
 
 
-// @address 0x4541c0 rasterizer_main_fill_glow_texture
+// @address 0x46afd8 rasterizer_main_fill_glow_texture
 void rasterizer_main_fill_glow_texture(void *context, unsigned char *pixels, long pitch)
 {
     for (long y = 0; y < 16; y++) {
@@ -2458,7 +2458,7 @@ void rasterizer_main_fill_glow_texture(void *context, unsigned char *pixels, lon
 }
 
 
-// @address 0x4477b0 ?initialize@c_rasterizer@@SAXXZ
+// @address 0x45e388 ?initialize@c_rasterizer@@SAXXZ
 void c_rasterizer::initialize()
 {
     rasterizer_text_cache_initialize();
@@ -2473,7 +2473,7 @@ void c_rasterizer::initialize()
     rasterizer_main_initialize_shared_shaders();
 }
 
-// @address 0x151d98 ?begin@c_rasterizer@@SAXTrectangle2d@@0@Z
+// @address 0x161e08 ?begin@c_rasterizer@@SAXTrectangle2d@@0@Z
 void c_rasterizer::begin(rectangle2d rectangle, rectangle2d rectangle2)
 {
     c_rasterizer::set_viewport(rectangle, 0.0f, 1.0f);
@@ -2504,7 +2504,7 @@ static __forceinline void rasterizer_main_noise_vertex(s_rasterizer_main_noise_v
     attributes[2] = results[2];
     vertex->intensity = intensity * (1.0f / 255.0f);
 }
-// @address 0x453400 rasterizer_main_fill_noise_texture_and_vertices
+// @address 0x46a218 rasterizer_main_fill_noise_texture_and_vertices
 void rasterizer_main_fill_noise_texture_and_vertices(s_rasterizer_main_noise_context *context, unsigned char *noise,
     s_rasterizer_main_noise_vertex *vertices, long row_pitch, long slice_pitch)
 {
@@ -2530,10 +2530,10 @@ void rasterizer_main_fill_noise_texture_and_vertices(s_rasterizer_main_noise_con
 }
 
 extern "C" {
-// match: 0x5a4b40: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
-// match: 0x5a76e8: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
-// match: 0x145c50: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
-// match: 0x145fa0: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
+// match: 0x5bace0: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
+// match: 0x5bd888: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
+// match: 0x155cc0: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
+// match: 0x156010: SDK header adoption is blocked by this unit's current types/API arguments: '_D3DLOCKED_BOX' : 'struct' type redefinition.
 }
 
 
@@ -2558,7 +2558,7 @@ static __forceinline long rasterizer_main_create_loading_vertex_declaration(cons
     return (*result = D3DDevice_CreateVertexDeclaration(elements)) != NULL ? 0 : 0x8007000e;
 }
 
-// @address 0x4512c8 rasterizer_main_initialize_loading_resources
+// @address 0x4680e0 rasterizer_main_initialize_loading_resources
 void rasterizer_main_initialize_loading_resources(s_rasterizer_main_noise_context *globals)
 {
     s_rasterizer_main_declaration_element line_elements[] = {
@@ -2677,14 +2677,14 @@ void rasterizer_main_initialize_loading_resources(s_rasterizer_main_noise_contex
 }
 
 extern "C" {
-// @address 0x8c46bd g_rasterizer_main_initialized
+// @address 0x8e6719 g_rasterizer_main_initialized
 bool g_rasterizer_main_initialized;
-// @address 0x7bf508 g_light_volume_gpu_buffer
-// @address 0x7be794 g_particle_gpu_vertex_buffer
-// @address 0x7be978 g_contrail_gpu_vertex_buffer
-// @address 0x7bf2f4 g_contrail_frame_vertex_buffer
-// @address 0x7bf550 g_light_volume_gpu_target_table
-// @address 0x7bb56c g_director_camera_scripted_allocator
+// @address 0x7dff68 g_light_volume_gpu_buffer
+// @address 0x7df1f4 g_particle_gpu_vertex_buffer
+// @address 0x7df3d8 g_contrail_gpu_vertex_buffer
+// @address 0x7dfd54 g_contrail_frame_vertex_buffer
+// @address 0x7dffb0 g_light_volume_gpu_target_table
+// @address 0x7dbfd0 g_director_camera_scripted_allocator
 }
 
 
@@ -2736,7 +2736,7 @@ static __forceinline void rasterizer_main_initialize_profile_storage()
     *g_screenshot_hue_saturation = g_default_hue_saturation_parameters;
 }
 
-// @address 0x4474f0 ?shell_initialize@c_rasterizer@@SAX_N0@Z
+// @address 0x45e0c8 ?shell_initialize@c_rasterizer@@SAX_N0@Z
 void c_rasterizer::shell_initialize(bool, bool)
 {
     if (!g_rasterizer_main_initialized) {
@@ -2761,8 +2761,8 @@ c_rasterizer::e_tiling_configuration c_rasterizer::g_tiling_configuration_debug 
 c_rasterizer::s_sampler c_rasterizer::g_samplers[26];
 
 extern "C" {
-// @address 0x8c46af g_rasterizer_current_z_buffer_floating_point
+// @address 0x8e670b g_rasterizer_current_z_buffer_floating_point
 unsigned char g_rasterizer_current_z_buffer_floating_point;
-// @address 0x8c46d0 g_rasterizer_depth_bias
+// @address 0x8e672c g_rasterizer_depth_bias
 float g_rasterizer_depth_bias;
 }

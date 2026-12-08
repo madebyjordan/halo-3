@@ -1,10 +1,10 @@
 // hkconstraintsolver/hkSolverExport.obj: from the records 0x675e48 0x675e50 0x675e60 0x675e78
 // @compiler xdk4314
 // @flags /TP /O2 /Oc
-// @address 0x675e48 ?phys_solver_export_rhs@@YAXMPAVphys_solver_results@@@Z
-// @address 0x675e50 ?phys_solver_export_result64@@YAXMMPAVphys_solver_results@@PAVphys_dma_sparse_writer@@@Z
-// @address 0x675e60 ?phys_solver_export_result128@@YAXMMMMPAVphys_solver_results@@PAVphys_dma_sparse_writer@@@Z
-// @address 0x675e78 phys_export_impulses_and_rhs
+// @address 0x68c168 ?phys_solver_export_rhs@@YAXMPAVphys_solver_results@@@Z
+// @address 0x68c170 ?phys_solver_export_result64@@YAXMMPAVphys_solver_results@@PAVphys_dma_sparse_writer@@@Z
+// @address 0x68c180 ?phys_solver_export_result128@@YAXMMMMPAVphys_solver_results@@PAVphys_dma_sparse_writer@@@Z
+// @address 0x68c198 phys_export_impulses_and_rhs
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 
 
@@ -531,7 +531,7 @@ export_ang_friction:
     }
 }
 
-// @address 0x675e78
+// @address 0x68c198
 extern "C" void phys_export_impulses_and_rhs(
     const phys_solver_info &i, const phys_solver_elem_temp *temp, const phys_schema *schema_list, const phys_vel_accum *vel_accums)
 {

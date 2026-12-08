@@ -78,7 +78,7 @@ struct s_player_add_queue_entry
 class c_network_session_membership
 {
 public:
-    // match: 0x3b61b8: without __forceinline the session ctor calls ??0c_network_session_membership instead of
+    // match: 0x3cc5d0: without __forceinline the session ctor calls ??0c_network_session_membership instead of
     // inlining the two shared-membership ctors and the player-add-queue memset loop.
     __forceinline c_network_session_membership() {}
     // networking\session\network_session_membership.cpp (by assert line)

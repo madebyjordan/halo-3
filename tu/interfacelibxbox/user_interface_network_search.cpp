@@ -4,8 +4,8 @@
 #include "networking/logic/network_search.h"
 
 #include "networking/logic/network_search_globals.h"
-// @address 0x80a2e4 g_network_search_globals
-// @address 0x8c4948 g_user_interface_network_search_started
+// @address 0x82be1c g_network_search_globals
+// @address 0x8e69a5 g_user_interface_network_search_started
 static __forceinline bool count_valid(short count)
 {
     return count >= 0 && 1;

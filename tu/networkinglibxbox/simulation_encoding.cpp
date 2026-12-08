@@ -38,44 +38,44 @@
 #include "simulation/simulation_encoding_constants.h"
 #include "networking/replication/replication_motion.h"
 #include "simulation/simulation_update_types.h"
-// @address 0x7c5d34 k_null_rectangle3d_storage
+// @address 0x7e67ac k_null_rectangle3d_storage
 struct bsp3d;
 class c_bitstream;
 union real_point3d;
 union real_rectangle3d;
-// @address 0x9bc18 ?bsp3d_test_point@@YAJPBUbsp3d@@JPBTreal_point3d@@@Z
-// @address 0xa31c8 ?dequantize_real@@YAMJMMJ_N@Z
-// @address 0x19e0f0 ?dequantize_real_point3d@@YAXPBTlong_point3d@@PBTreal_rectangle3d@@JPATreal_point3d@@@Z
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0xa2b80 ?quantize_real@@YAJMMMJ_N0@Z
-// @address 0x19e068 ?quantize_real_point3d@@YAXPBTreal_point3d@@PBTreal_rectangle3d@@JPATlong_point3d@@@Z
-// @address 0x19e158 ?real_rectangle3d_enclose_rectangle@@YAPATreal_rectangle3d@@PAT1@PBT1@@Z
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x2212e0 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x220b48 ?read_vector@c_bitstream@@QAAXPBDPATreal_vector3d@@MMJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x221560 ?write_value_internal@c_bitstream@@QAAX_KJ@Z
-// @address 0x3adf70 ?simulation_write_quantized_node_space_position@@YAXPAVc_bitstream@@PBTreal_point3d@@W4e_simulation_node_space_encoding_type@@J@Z
-// @address 0xa3258 ?aim_assist_targeting_decode@@YA_NPAVc_bitstream@@PAUs_aim_assist_targeting_result@@@Z
-// @address 0x3ade48 ?simulation_compare_quantized_positions@@YA_NPBTreal_point3d@@0JPBTreal_rectangle3d@@@Z
-// @address 0x3d6b50 ?allocate@c_simulation_queue@@QAAXJPAPAUs_simulation_queue_element@@@Z
-// @address 0xa5e58 ?decode@c_simulation_queue@@QAA_NPAVc_bitstream@@@Z
-// @address 0xa2eb0 ?player_action_decode@@YA_NPAVc_bitstream@@PAUplayer_action@@@Z
-// @address 0x57e750 simulation_decode_checksums
-// @address 0x3addb0 ?simulation_read_quantized_position@@YAXPAVc_bitstream@@PATreal_point3d@@JPBTreal_rectangle3d@@@Z
-// @address 0x3aee70 ?simulation_encoding_get_world_bounds@@YAXPATreal_rectangle3d@@@Z
-// @address 0x3aef18 ?simulation_encoding_point_within_world@@YA_NPBTreal_point3d@@@Z
-// @address 0x3c8850 ?player_configuration_client_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_client@@W4e_player_configuration_encoding_type@@@Z
-// @address 0x3c8da8 ?player_configuration_host_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
-// @address 0x220d10 ?compare_quantized_reals@c_bitstream@@SA_NMMMMJ_N0@Z
-// @address 0x220e68 ?compare_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0MMJ@Z
-// @address 0x3c8638 player_configuration_client_encode_packet
-// @address 0x3c8c80 ?player_configuration_host_encode@@YAXPAVc_bitstream@@PBUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
+// @address 0xab9f0 ?bsp3d_test_point@@YAJPBUbsp3d@@JPBTreal_point3d@@@Z
+// @address 0xb2fa8 ?dequantize_real@@YAMJMMJ_N@Z
+// @address 0x1ae060 ?dequantize_real_point3d@@YAXPBTlong_point3d@@PBTreal_rectangle3d@@JPATreal_point3d@@@Z
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0xb2960 ?quantize_real@@YAJMMMJ_N0@Z
+// @address 0x1adfd8 ?quantize_real_point3d@@YAXPBTreal_point3d@@PBTreal_rectangle3d@@JPATlong_point3d@@@Z
+// @address 0x1ae0c8 ?real_rectangle3d_enclose_rectangle@@YAPATreal_rectangle3d@@PAT1@PBT1@@Z
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x231e28 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x231690 ?read_vector@c_bitstream@@QAAXPBDPATreal_vector3d@@MMJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x2320a8 ?write_value_internal@c_bitstream@@QAAX_KJ@Z
+// @address 0x3c4380 ?simulation_write_quantized_node_space_position@@YAXPAVc_bitstream@@PBTreal_point3d@@W4e_simulation_node_space_encoding_type@@J@Z
+// @address 0xb3038 ?aim_assist_targeting_decode@@YA_NPAVc_bitstream@@PAUs_aim_assist_targeting_result@@@Z
+// @address 0x3c4258 ?simulation_compare_quantized_positions@@YA_NPBTreal_point3d@@0JPBTreal_rectangle3d@@@Z
+// @address 0x3ef810 ?allocate@c_simulation_queue@@QAAXJPAPAUs_simulation_queue_element@@@Z
+// @address 0xb5c38 ?decode@c_simulation_queue@@QAA_NPAVc_bitstream@@@Z
+// @address 0xb2c90 ?player_action_decode@@YA_NPAVc_bitstream@@PAUplayer_action@@@Z
+// @address 0x594848 simulation_decode_checksums
+// @address 0x3c41c0 ?simulation_read_quantized_position@@YAXPAVc_bitstream@@PATreal_point3d@@JPBTreal_rectangle3d@@@Z
+// @address 0x3c5280 ?simulation_encoding_get_world_bounds@@YAXPATreal_rectangle3d@@@Z
+// @address 0x3c5328 ?simulation_encoding_point_within_world@@YA_NPBTreal_point3d@@@Z
+// @address 0x3dee70 ?player_configuration_client_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_client@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x3df3c8 ?player_configuration_host_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x231858 ?compare_quantized_reals@c_bitstream@@SA_NMMMMJ_N0@Z
+// @address 0x2319b0 ?compare_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0MMJ@Z
+// @address 0x3dec58 player_configuration_client_encode_packet
+// @address 0x3df2a0 ?player_configuration_host_encode@@YAXPAVc_bitstream@@PBUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
 
 struct scenario;
 
@@ -84,10 +84,10 @@ struct scenario;
 static const float k_simulation_encoding_lead_vector_minimum_magnitude = 0.01f;
 static const float k_simulation_encoding_lead_vector_maximum_magnitude = 15.0f;
 
-// @address 0x3adbd8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
+// @address 0x3c3fe8 ?simulation_write_quantized_position@@YAXPAVc_bitstream@@PBTreal_point3d@@J_NPBTreal_rectangle3d@@@Z
 class c_cache_file_tag_resource_allocator;
 extern "C" {
-// @address 0x7c6060 k_quantized_point_neighbor_offsets
+// @address 0x7e6ae0 k_quantized_point_neighbor_offsets
 const long_point3d k_quantized_point_neighbor_offsets[14] =
 {
     { 0, 0, 1 },
@@ -113,7 +113,7 @@ static __forceinline bool simulation_encoding_thread_has_resource_access()
 }
 
 
-// @address 0x270d0 k_simulation_node_space_bounds
+// @address 0x27538 k_simulation_node_space_bounds
 
 
 static __forceinline void simulation_encoding_read_bits(c_bitstream *stream, unsigned char *data, long size_in_bits)
@@ -133,7 +133,7 @@ static __forceinline void simulation_encoding_read_bits(c_bitstream *stream, uns
     }
 }
 
-// @address 0x3ae670 ?simulation_machine_update_decode@@YA_NPAVc_bitstream@@PAUsimulation_machine_update@@@Z
+// @address 0x3c4a80 ?simulation_machine_update_decode@@YA_NPAVc_bitstream@@PAUsimulation_machine_update@@@Z
 
 struct bsp3d;
 
@@ -145,7 +145,7 @@ static __forceinline bool error_occurred(const c_bitstream *stream)
     return result;
 }
 
-// @address 0x3ae760 simulation_machine_update_entry_encode
+// @address 0x3c4b70 simulation_machine_update_entry_encode
 
 static __forceinline void simulation_encoding_write_unit_vector(c_bitstream *stream, const real_vector3d *vector)
 {
@@ -157,11 +157,11 @@ static __forceinline void simulation_encoding_read_unit_vector(c_bitstream *stre
     bitstream_decode_unit_vector(quantized_vector, vector);
 }
 
-// @address 0x3aea30 ?unit_control_encode@@YA_NPAVc_bitstream@@PBUunit_control_data@@@Z
+// @address 0x3c4e40 ?unit_control_encode@@YA_NPAVc_bitstream@@PBUunit_control_data@@@Z
 
-// @address 0x3aec78 ?unit_control_decode@@YA_NPAVc_bitstream@@PAUunit_control_data@@@Z
+// @address 0x3c5088 ?unit_control_decode@@YA_NPAVc_bitstream@@PAUunit_control_data@@@Z
 
-// @address 0xa5810 simulation_queue_encode
+// @address 0xb55f0 simulation_queue_encode
 
 bool aim_assist_targeting_decode(c_bitstream *packet, s_aim_assist_targeting_result *result)
 {
@@ -278,7 +278,7 @@ void simulation_read_quantized_position(class c_bitstream * stream, union real_p
 
 bool simulation_compare_quantized_positions(const real_point3d *first, const real_point3d *second, long bits, const real_rectangle3d *source)
 {
-    // match: 0x3ade48: pins bits to li r5,16 at both quantize calls so bits needs no saved register (0xa0 frame)
+    // match: 0x3c4258: pins bits to li r5,16 at both quantize calls so bits needs no saved register (0xa0 frame)
     __assume(bits == 16);
     bool result = true;
     long_point3d first_quantized;
@@ -307,12 +307,12 @@ struct s_player_configuration_from_client;
 struct s_player_configuration_from_host;
 
 extern "C" {
-// @address 0x221fc k_real_constant_pool
-// @address 0x32938 k_simulation_encoding_signed_unit_pool
+// @address 0x23124 k_real_constant_pool
+// @address 0x32f30 k_simulation_encoding_signed_unit_pool
 // @address 0xc20 k_simulation_encoding_negative_half_pi
 }
 
-// @address 0xa2810 ?player_action_encode@@YAXPAVc_bitstream@@PBUplayer_action@@@Z
+// @address 0xb25f0 ?player_action_encode@@YAXPAVc_bitstream@@PBUplayer_action@@@Z
 void player_action_encode(c_bitstream *bitstream, const player_action *action)
 {
     bitstream->write_integer("control-flags", action->unit_valid, 1);
@@ -362,7 +362,7 @@ void player_action_encode(c_bitstream *bitstream, const player_action *action)
     bitstream->write_bool("velocity-exceeds-motion-tracker-threshold", action->velocity_exceeds_motion_tracker_threshold);
 }
 
-// @address 0xa2eb0 ?player_action_decode@@YA_NPAVc_bitstream@@PAUplayer_action@@@Z
+// @address 0xb2c90 ?player_action_decode@@YA_NPAVc_bitstream@@PAUplayer_action@@@Z
 bool player_action_decode(c_bitstream *bitstream, player_action *action)
 {
     bool success = true;
@@ -422,7 +422,7 @@ bool player_action_decode(c_bitstream *bitstream, player_action *action)
     return success;
 }
 
-// @address 0x3ae060 ?player_action_compare@@YA_NPBUplayer_action@@PAU1@@Z
+// @address 0x3c4470 ?player_action_compare@@YA_NPBUplayer_action@@PAU1@@Z
 bool player_action_compare(const player_action *action1, player_action *action2)
 {
     const s_aim_assist_targeting_result *state1 = &action1->aim_assist;
@@ -469,7 +469,7 @@ bool player_action_compare(const player_action *action1, player_action *action2)
 
 struct s_network_game_definitions_client_configuration;
 
-// @address 0x3ae320 ?simulation_player_update_encode@@YAXPAVc_bitstream@@PBUsimulation_player_update@@@Z
+// @address 0x3c4730 ?simulation_player_update_encode@@YAXPAVc_bitstream@@PBUsimulation_player_update@@@Z
 void simulation_player_update_encode(c_bitstream *packet, const simulation_player_update *player_update)
 {
     packet->write_integer("player-index", player_update->player_index, 4);
@@ -501,7 +501,7 @@ void simulation_player_update_encode(c_bitstream *packet, const simulation_playe
     }
 }
 
-// @address 0x3ae408 ?simulation_player_update_decode@@YA_NPAVc_bitstream@@PAUsimulation_player_update@@@Z
+// @address 0x3c4818 ?simulation_player_update_decode@@YA_NPAVc_bitstream@@PAUsimulation_player_update@@@Z
 bool simulation_player_update_decode(c_bitstream *packet, simulation_player_update *player_update)
 {
     bool result = true;
@@ -589,7 +589,7 @@ extern "C" void simulation_machine_update_entry_encode(c_bitstream *stream, cons
     }
 }
 
-// @address 0x3ae7f8 ?simulation_camera_update_decode@@YA_NPAVc_bitstream@@PAUs_simulation_camera_update@@@Z
+// @address 0x3c4c08 ?simulation_camera_update_decode@@YA_NPAVc_bitstream@@PAUs_simulation_camera_update@@@Z
 bool simulation_camera_update_decode(c_bitstream *stream, s_simulation_camera_update *update)
 {
     bool success = true;
@@ -703,7 +703,7 @@ extern "C" bool simulation_decode_checksums(c_bitstream *stream, long *values)
     return !stream->error_occurred();
 }
 
-// @address 0x3ae928 ?simulation_update_compare@@YA_NPBUsimulation_update@@PAU1@@Z
+// @address 0x3c4d38 ?simulation_update_compare@@YA_NPBUsimulation_update@@PAU1@@Z
 bool simulation_update_compare(const simulation_update *update1, simulation_update *update2)
 {
     bool result = true;
@@ -762,7 +762,7 @@ static __forceinline void simulation_encoding_machine_update_encode(c_bitstream 
     }
 }
 
-// @address 0xa55f0 ?simulation_update_encode@@YAXPAVc_bitstream@@PBUsimulation_update@@@Z
+// @address 0xb53d0 ?simulation_update_encode@@YAXPAVc_bitstream@@PBUsimulation_update@@@Z
 void simulation_update_encode(c_bitstream *packet, const simulation_update *update)
 {
     packet->write_integer("update-number", update->update_number, 32);
@@ -815,7 +815,7 @@ static __forceinline void simulation_encoding_queue_dispose(c_simulation_queue *
     }
 }
 
-// @address 0xa5a00 ?simulation_update_decode@@YA_NPAVc_bitstream@@PAUsimulation_update@@@Z
+// @address 0xb57e0 ?simulation_update_decode@@YA_NPAVc_bitstream@@PAUsimulation_update@@@Z
 bool simulation_update_decode(c_bitstream *packet, simulation_update *update)
 {
     bool success = true;
@@ -869,7 +869,7 @@ bool simulation_update_decode(c_bitstream *packet, simulation_update *update)
     return result;
 }
 
-// @address 0xa5e58 ?decode@c_simulation_queue@@QAA_NPAVc_bitstream@@@Z
+// @address 0xb5c38 ?decode@c_simulation_queue@@QAA_NPAVc_bitstream@@@Z
 bool c_simulation_queue::decode(c_bitstream *stream)
 {
     bool success = true;

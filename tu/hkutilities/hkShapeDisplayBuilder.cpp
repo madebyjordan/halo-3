@@ -1,7 +1,7 @@
 // hkutilities/hkShapeDisplayBuilder.obj: from the records 0x6181f0 0x618200 0x618238 0x618248 0x6182f0 0x618418 0x618480 0x619cf0 0x619d70 0x619e98 0x619ef8 0x70b228
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x70b228 ??__Ephys_singleton_reg_user_shape_display@@YAXXZ
+// @address 0x7213f8 ??__Ephys_singleton_reg_user_shape_display@@YAXXZ
 #include "phys/phys_base.h"
 #include "phys/phys_collide.h"
 #include "phys/phys_heightfield_shape_base.h"
@@ -24,17 +24,17 @@
 #include "phys/phys_display_box.h"
 #include "phys/phys_display_convex.h"
 #include "phys/phys_debug_display.h"
-// @address 0x6181f0 ??0phys_shape_display_env@phys_shape_display_builder@@QAA@XZ
-// @address 0x618200 ??0phys_shape_display_builder@@QAA@ABUphys_shape_display_env@0@@Z
-// @address 0x618238 ?reset_current_raw_geometry@phys_shape_display_builder@@QAAXXZ
-// @address 0x618248 ?register_user_shape_display@phys_user_shape_display_builder@@QAAXP6AXPBVphys_shape@@ABVphys_transform@@AAV?$phys_array@PAVphys_display_geometry@@@@PAVphys_shape_display_builder@@@ZW4phys_shape_type@@@Z
-// @address 0x6182f0 ?get_current_raw_geometry@phys_shape_display_builder@@IAAPAVphys_display_geometry@@AAV?$phys_array@PAVphys_display_geometry@@@@@Z
-// @address 0x618418 ?phys_user_shape_display_create@@YAPAVphys_ref_object@@XZ
-// @address 0x618480 ?build_shape_display@phys_shape_display_builder@@QAAXPBVphys_shape@@ABVphys_transform@@AAV?$phys_array@PAVphys_display_geometry@@@@@Z
-// @address 0x619cf0 ?build_display_geometries@phys_shape_display_builder@@QAAXPBVphys_shape@@AAV?$phys_array@PAVphys_display_geometry@@@@@Z
-// @address 0x619d70 ?add_object_to_debug_display@phys_shape_display_builder@@SAXPBVphys_shape@@AAVphys_transform@@K@Z
-// @address 0x619e98 ??_Gphys_shape_display_builder@@UAAPAXI@Z
-// @address 0x619ef8 ??_Gphys_user_shape_display_builder@@UAAPAXI@Z
+// @address 0x62e3f0 ??0phys_shape_display_env@phys_shape_display_builder@@QAA@XZ
+// @address 0x62e400 ??0phys_shape_display_builder@@QAA@ABUphys_shape_display_env@0@@Z
+// @address 0x62e438 ?reset_current_raw_geometry@phys_shape_display_builder@@QAAXXZ
+// @address 0x62e448 ?register_user_shape_display@phys_user_shape_display_builder@@QAAXP6AXPBVphys_shape@@ABVphys_transform@@AAV?$phys_array@PAVphys_display_geometry@@@@PAVphys_shape_display_builder@@@ZW4phys_shape_type@@@Z
+// @address 0x62e4f0 ?get_current_raw_geometry@phys_shape_display_builder@@IAAPAVphys_display_geometry@@AAV?$phys_array@PAVphys_display_geometry@@@@@Z
+// @address 0x62e618 ?phys_user_shape_display_create@@YAPAVphys_ref_object@@XZ
+// @address 0x62e680 ?build_shape_display@phys_shape_display_builder@@QAAXPBVphys_shape@@ABVphys_transform@@AAV?$phys_array@PAVphys_display_geometry@@@@@Z
+// @address 0x62fef0 ?build_display_geometries@phys_shape_display_builder@@QAAXPBVphys_shape@@AAV?$phys_array@PAVphys_display_geometry@@@@@Z
+// @address 0x62ff70 ?add_object_to_debug_display@phys_shape_display_builder@@SAXPBVphys_shape@@AAVphys_transform@@K@Z
+// @address 0x630098 ??_Gphys_shape_display_builder@@UAAPAXI@Z
+// @address 0x6300f8 ??_Gphys_user_shape_display_builder@@UAAPAXI@Z
 
 typedef int phys_i32;
 
@@ -215,7 +215,7 @@ phys_shape_display_builder::phys_shape_display_builder(const phys_shape_display_
 
 template<> phys_user_shape_display_builder* phys_singleton<phys_user_shape_display_builder>::s_instance = 0;
 
-// match: 0x618480: The accessor boundary preserves both convex-vertex array-add operand ranks.
+// match: 0x62e680: The accessor boundary preserves both convex-vertex array-add operand ranks.
 static __forceinline phys_user_shape_display_builder& get_user_shape_display_builder()
 {
 	return phys_user_shape_display_builder::get_singleton_instance();

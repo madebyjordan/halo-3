@@ -1,8 +1,8 @@
 // hkdynamics/hkCpuIntegrateJob.obj: from the records 0x660bb0 0x660bc0 0x660f28 0x661f30
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x660bb0 ?can_solve_single_threaded@@YA?AVphys_bool@@ABUphys_build_jacobian_task_header@@@Z
-// @address 0x660bc0 ?append_new_task@@YAXPBUphys_build_jacobian_task_header@@PAUphys_build_jacobian_task_set@@PAUphys_solve_jacobians_tasks@@AAPAUphys_build_jacobian_task@@AAPAUphys_solve_constraint_batch_task@@44AAPAVphys_schema@@AAPAUphys_solver_elem_temp@@AAV?$phys_local_array@Uphys_constraint_internal_info@?A0xc725f199@@@@AAHHAAPAGVphys_bool@@V9@@Z
+// @address 0x676ed0 ?can_solve_single_threaded@@YA?AVphys_bool@@ABUphys_build_jacobian_task_header@@@Z
+// @address 0x676ee0 ?append_new_task@@YAXPBUphys_build_jacobian_task_header@@PAUphys_build_jacobian_task_set@@PAUphys_solve_jacobians_tasks@@AAPAUphys_build_jacobian_task@@AAPAUphys_solve_constraint_batch_task@@44AAPAVphys_schema@@AAPAUphys_solver_elem_temp@@AAV?$phys_local_array@Uphys_constraint_internal_info@?A0xc725f199@@@@AAHHAAPAGVphys_bool@@V9@@Z
 #include <ppcintrinsics.h>
 #include "cseries/pointer_utilities.h"
 #include "physics/havok_memory.h"
@@ -47,7 +47,7 @@ phys_bool can_solve_single_threaded(const phys_build_jacobian_task_header &)
 {
     return false;
 }
-// @address 0x660bc0
+// @address 0x676ee0
 __forceinline void append_new_task(const phys_build_jacobian_task_header *task_header,
     phys_build_jacobian_task_set *out_build_tasks,
     phys_solve_jacobians_tasks *out_solve_tasks,
@@ -145,7 +145,7 @@ static __forceinline bool phys_world_op_island_can_be_sparse(phys_world *world, 
 {
     return island_size < world->m_min_island_size;
 }
-// @address 0x660f28 ?create_jacobian_task_set@@YAXPAVphys_island@@Vphys_bool@@PAUphys_build_jacobian_task_header@@PAUphys_build_jacobian_task_set@@PAUphys_solve_jacobians_tasks@@@Z
+// @address 0x677248 ?create_jacobian_task_set@@YAXPAVphys_island@@Vphys_bool@@PAUphys_build_jacobian_task_header@@PAUphys_build_jacobian_task_set@@PAUphys_solve_jacobians_tasks@@@Z
 void create_jacobian_task_set(phys_island *island, phys_bool force_coherent_order,
     phys_build_jacobian_task_header *task_header, phys_build_jacobian_task_set *out_build_tasks,
     phys_solve_jacobians_tasks *out_solve_tasks)
@@ -315,7 +315,7 @@ void create_jacobian_task_set(phys_island *island, phys_bool force_coherent_orde
         }
     }
 }
-// @address 0x661f30 ?run_integrate_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@@Z
+// @address 0x678250 ?run_integrate_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@@Z
 phys_job_queue::job_status run_integrate_job(phys_mt_thread_state &tl, phys_job_queue &shared_job_queue, phys_job_queue::job_queue_entry &agent_next_job_out)
 {
     const phys_integrate_job &src_job = reinterpret_cast<phys_integrate_job &>(agent_next_job_out);

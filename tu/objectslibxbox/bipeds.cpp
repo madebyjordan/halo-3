@@ -172,44 +172,44 @@ struct s_planar_rotation
     float sine;
 };
 
-// @address 0x79dbb8 global_lean_turn_angle
+// @address 0x7bdc00 global_lean_turn_angle
 float global_lean_turn_angle = 0.52359879f;
-// @address 0x79dbb4 global_lean_angle
+// @address 0x7bdbfc global_lean_angle
 float global_lean_angle = 0.34906584f;
-// @address 0x73d02c global_lean_pivot_offset
+// @address 0x75d044 global_lean_pivot_offset
 float global_lean_pivot_offset = 1.3f;
-// @address 0x73ddf4 g_mixing_board_component_sizes
+// @address 0x75de0c g_mixing_board_component_sizes
 long g_mixing_board_component_sizes[5] = { 12, 52, 24, 52, 92 };
 
-// @address 0x265bc k_biped_aiming_vector_minimum_magnitude
-// @address 0xae678 ?normalize2d@@YAMPATreal_vector2d@@@Z
-// @address 0xe6100 ?biped_should_remain_active@@YA_NJ@Z
-// @address 0xe6260 biped_update_aiming_channel
-// @address 0xe6368 ?export_real@?$t_short_fixed@$0N@@@QBAMXZ
-// @address 0xea3a0 ?biped_compute_function_value@@YA_NJJJPAMPA_N1@Z
-// @address 0x1084b8 ?biped_calculate_invisible_crouched_uber_melee_z_offset@@YA_NJPAM@Z
-// @address 0x10e458 ?unit_animation_allows_vehicle_ik@@YA_NJ@Z
-// @address 0x10ebd8 biped_get_camera_velocities
-// @address 0x15c0a8 ?unit_animation_eye_tracking_in_progress@@YA_NJ@Z
-// @address 0x3463c0 biped_get_scale
-// @address 0x347268 ?biped_get_current_weapon@@YAJJ@Z
-// @address 0x347d88 ?biped_get_melee_target_physics_pill@@YAXJPATreal_point3d@@PAM1@Z
-// @address 0x347e50 biped_is_melee_target_in_range
-// @address 0x347f68 weapon_is_energy_blade
-// @address 0x345180 ?biped_dispose_from_old_structure_bsp@@YAXJ@Z
-// @address 0x3451d8 ?biped_adjust_placement@@YAXPAUobject_placement_data@@@Z
-// @address 0x110ee8 ?biped_handle_deleted_object@@YAXJJ@Z
-// @address 0x247e50 ?get_constraint_rigid_bodies@c_havok_component@@QAAXJPAJ0@Z
-// @address 0x1098a0 ?biped_get_physics_model_node_matrix_z_offset@@YAMJ@Z
-// @address 0xe6238 ?biped_post_update@@YA_NJ@Z
-// @address 0x345c58 ?biped_approximate_surface_index@@YA_NJJJPATreal_point3d@@PAFPAJ22PAK@Z
-// @address 0x1c1520 ??1phys_single_shape_container@@UAA@XZ
+// @address 0x2681c k_biped_aiming_vector_minimum_magnitude
+// @address 0xbe458 ?normalize2d@@YAMPATreal_vector2d@@@Z
+// @address 0xf5f58 ?biped_should_remain_active@@YA_NJ@Z
+// @address 0xf60b8 biped_update_aiming_channel
+// @address 0xf61c0 ?export_real@?$t_short_fixed@$0N@@@QBAMXZ
+// @address 0xfa1f8 ?biped_compute_function_value@@YA_NJJJPAMPA_N1@Z
+// @address 0x118380 ?biped_calculate_invisible_crouched_uber_melee_z_offset@@YA_NJPAM@Z
+// @address 0x11e320 ?unit_animation_allows_vehicle_ik@@YA_NJ@Z
+// @address 0x11eaa0 biped_get_camera_velocities
+// @address 0x16c118 ?unit_animation_eye_tracking_in_progress@@YA_NJ@Z
+// @address 0x35c298 biped_get_scale
+// @address 0x35d140 ?biped_get_current_weapon@@YAJJ@Z
+// @address 0x35dc60 ?biped_get_melee_target_physics_pill@@YAXJPATreal_point3d@@PAM1@Z
+// @address 0x35dd28 biped_is_melee_target_in_range
+// @address 0x35de40 weapon_is_energy_blade
+// @address 0x35b058 ?biped_dispose_from_old_structure_bsp@@YAXJ@Z
+// @address 0x35b0b0 ?biped_adjust_placement@@YAXPAUobject_placement_data@@@Z
+// @address 0x120db0 ?biped_handle_deleted_object@@YAXJJ@Z
+// @address 0x259288 ?get_constraint_rigid_bodies@c_havok_component@@QAAXJPAJ0@Z
+// @address 0x119768 ?biped_get_physics_model_node_matrix_z_offset@@YAMJ@Z
+// @address 0xf6090 ?biped_post_update@@YA_NJ@Z
+// @address 0x35bb30 ?biped_approximate_surface_index@@YA_NJJJPATreal_point3d@@PAFPAJ22PAK@Z
+// @address 0x1d1350 ??1phys_single_shape_container@@UAA@XZ
 
 
 class phys_world_object;
 
 
-// @address 0x3aa90 k_real_math_origin3d
+// @address 0x3b08c k_real_math_origin3d
 
 /* ---- object and tag data ---- */
 
@@ -252,7 +252,7 @@ static __forceinline long bipeds_get_impulse_name(const c_channel_base *object) 
 
 class c_auxilary_channel;
 template<long k_bits> class t_short_fixed;
-// @address 0x79d7dc k_mixing_board_slider_targets
+// @address 0x7bd824 k_mixing_board_slider_targets
 static __forceinline bool bipeds_weapon_is_valid(const c_animation_manager *object)
 {
     return object->m_current_goal.weapon_class != NONE && object->m_current_goal.weapon_type != NONE;
@@ -410,7 +410,7 @@ bool unit_animation_eye_tracking_in_progress(long unit_index)
 }
 
 
-// @address 0x3459e8 ?biped_get_movement_ground_direction@@YA_NJPATreal_point3d@@PATreal_vector3d@@@Z
+// @address 0x35b8c0 ?biped_get_movement_ground_direction@@YA_NJPATreal_point3d@@PATreal_vector3d@@@Z
 
 static __forceinline c_character_physics_component::e_mode bipeds_mover_get_physics_mode(long object_index)
 {
@@ -476,7 +476,7 @@ bool biped_get_movement_ground_direction(long biped_index, real_point3d *point, 
     return result;
 }
 
-// @address 0x345d50 ?biped_verify_surface_reference@@YA_NFJJJJ@Z
+// @address 0x35bc28 ?biped_verify_surface_reference@@YA_NFJJJJ@Z
 bool biped_verify_surface_reference(short structure_bsp_index, long surface_index, long cluster_index, long object_index, long unused)
 {
     bool valid = false;
@@ -509,7 +509,7 @@ bool biped_verify_surface_reference(short structure_bsp_index, long surface_inde
 bool biped_approximate_surface_index(long biped_index, long a, long b, real_point3d *surface_point, short *bsp_index, long *surface_index,
     long *reference_index, long *material_index, unsigned long *flags)
 {
-    // match: 0x345c58: pointer __restrict qualifier prevents alias reload
+    // match: 0x35bb30: pointer __restrict qualifier prevents alias reload
     biped_datum *__restrict biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
     real_point3d position = biped->biped.position;
     real_vector3d direction;
@@ -531,10 +531,10 @@ bool biped_approximate_surface_index(long biped_index, long a, long b, real_poin
 }
 
 static __forceinline void bipeds_biped_reset_pathfinding_location(long biped_index);
-// @address 0xb1cb0 ?biped_find_pathfinding_location@@YAXJPAFPAJPAVc_sector_ref@@PATreal_point3d@@1PAK@Z
+// @address 0xc1a98 ?biped_find_pathfinding_location@@YAXJPAFPAJPAVc_sector_ref@@PATreal_point3d@@1PAK@Z
 
 void biped_find_pathfinding_location(
-    // match: 0xb1cb0: pointer __restrict qualifier prevents alias reload
+    // match: 0xc1a98: pointer __restrict qualifier prevents alias reload
     long biped_index, short *, long *, c_sector_ref *__restrict sector_ref, real_point3d *point, long *object_index, unsigned long *flags)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -604,7 +604,7 @@ void biped_find_pathfinding_location(
 }
 
 
-// @address 0x346220 biped_start_melee_dash
+// @address 0x35c0f8 biped_start_melee_dash
 extern "C" void biped_start_melee_dash(long biped_index, long target_unit_index, long unknown, bool forced)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -720,7 +720,7 @@ bool weapon_is_energy_blade(long weapon_index)
 }
 
 
-// @address 0x10ab90 ?biped_get_physics_pill_from_definition@@YAXJPATreal_point3d@@PAM1@Z
+// @address 0x11aa58 ?biped_get_physics_pill_from_definition@@YAXJPATreal_point3d@@PAM1@Z
 void biped_get_physics_pill_from_definition(long _sym_p0, union real_point3d * position, float * height, float * offset)
 {
     unit_datum *object = (unit_datum *)object_get_and_verify_type(((unsigned int)_sym_p0), 1);
@@ -759,7 +759,7 @@ void biped_dispose_from_old_structure_bsp(long biped_index)
     bipeds_biped_reset_pathfinding_location(biped_index);
 }
 
-// @address 0x3451d0 ?biped_place@@YAXJPAUs_scenario_biped@@@Z
+// @address 0x35b0a8 ?biped_place@@YAXJPAUs_scenario_biped@@@Z
 void biped_place(long biped_index, s_scenario_biped *scenario_biped)
 {
     unit_place(biped_index, &scenario_biped->unit);
@@ -901,7 +901,7 @@ float biped_get_physics_model_node_matrix_z_offset(long biped_index)
 }
 
 
-// @address 0x9afa8 ?biped_compute_lean@@YAXJPATreal_point3d@@PATreal_vector3d@@1@Z
+// @address 0xaad80 ?biped_compute_lean@@YAXJPATreal_point3d@@PATreal_vector3d@@1@Z
 void biped_compute_lean(long biped_index, real_point3d *camera_position, real_vector3d *camera_forward, real_vector3d *camera_up)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -924,7 +924,7 @@ void biped_compute_lean(long biped_index, real_point3d *camera_position, real_ve
     float return_angle = lean * -0.6f;
     float cosine_turn = (float)cos(turn);
     float sine_turn = (float)sin(turn);
-// match: 0x9afa8: keeps the three rotation calls at 0x9b084, 0x9b0dc, and 0x9b134.
+// match: 0xaad80: keeps the three rotation calls at 0x9b084, 0x9b0dc, and 0x9b134.
 #pragma inline_depth(0)
     rotate_vector_about_axis(camera_forward, camera_up, sine_turn, cosine_turn);
     real_point3d pivot_point;
@@ -936,7 +936,7 @@ void biped_compute_lean(long biped_index, real_point3d *camera_position, real_ve
     rotate_vector_about_axis(camera_up, camera_forward, sine_lean, cosine_lean);
     point_from_line3d(&pivot_point, camera_up, global_lean_pivot_offset, camera_position);
     rotate_vector_about_axis(camera_up, camera_forward, (float)sin((double)return_angle), (float)cos((double)return_angle));
-// match: 0x9a938: leaving inlining disabled adds a call at 0x9ac30 before the camera marker is initialized.
+// match: 0xaa710: leaving inlining disabled adds a call at 0x9ac30 before the camera marker is initialized.
 #pragma inline_depth()
 }
 
@@ -963,7 +963,7 @@ static __forceinline real_vector2d *bipeds_perpendicular2d(const real_vector2d *
     return result;
 }
 
-// @address 0xf0500 ?biped_build_2d_camera_frame@@YAXPBTreal_vector3d@@0PATreal_vector2d@@1@Z
+// @address 0x1003c8 ?biped_build_2d_camera_frame@@YAXPBTreal_vector3d@@0PATreal_vector2d@@1@Z
 inline void biped_build_2d_camera_frame(const real_vector3d *forward, const real_vector3d *up, real_vector2d *forward2d, real_vector2d *left2d)
 {
     memcpy(forward2d, forward, sizeof(real_vector2d));
@@ -979,7 +979,7 @@ inline void biped_build_2d_camera_frame(const real_vector3d *forward, const real
 }
 
 
-// @address 0x3456f8 biped_adjust_camera_position
+// @address 0x35b5d0 biped_adjust_camera_position
 extern "C" void biped_adjust_camera_position(long biped_index, real_point3d *camera_position, const real_vector3d *forward, const real_vector3d *up)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1031,26 +1031,26 @@ extern "C" void biped_adjust_camera_position(long biped_index, real_point3d *cam
 }
 
 // External names used by single-unit shape checks.
-// @address 0xa0538 ?action_executing@@YA_NJW4e_action@@@Z
-// @address 0xc1a90 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x79d458 ?g_mixing_board_definition_list@@3PAVc_mixing_board_definition@@A
-// @address 0x88c60 ?get_resources@c_structure_bsp_resource_interface@@QBAPAUs_structure_bsp_resources@@XZ
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
-// @address 0xfcf30 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
-// @address 0xe8f00 ?motor_system_in_airborne_state@@YA_NJ@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xdbca0 ?set_pitch@c_aiming_channel@@QAAXM@Z
-// @address 0xdbb78 ?set_yaw@c_aiming_channel@@QAAXM@Z
-// @address 0x9a2c8 ?unit_get_active_primary_weapon@@YAJJPAJ@Z
-// @address 0xdc770 ?valid@c_animation_manager@@QBA_NXZ
-// @address 0xed230 ?mover_is_in_entering_state@@YA_NJ@Z
-// @address 0xdbdc8 ?unit_animation_allows_playback_adjustment@@YA_NJW4e_animation_playback_flags@@@Z
-// @address 0x74b714 ?global_up3d@@3PBTreal_vector3d@@B
-// @address 0x74b720 ?global_down3d@@3PBTreal_vector3d@@B
+// @address 0xb0318 ?action_executing@@YA_NJW4e_action@@@Z
+// @address 0xd18b8 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0x7bd4a0 ?g_mixing_board_definition_list@@3PAVc_mixing_board_definition@@A
+// @address 0x98c60 ?get_resources@c_structure_bsp_resource_interface@@QBAPAUs_structure_bsp_resources@@XZ
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
+// @address 0x10cdf8 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
+// @address 0xf8d58 ?motor_system_in_airborne_state@@YA_NJ@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xebaf0 ?set_pitch@c_aiming_channel@@QAAXM@Z
+// @address 0xeb9c8 ?set_yaw@c_aiming_channel@@QAAXM@Z
+// @address 0xaa0a0 ?unit_get_active_primary_weapon@@YAJJPAJ@Z
+// @address 0xec5c0 ?valid@c_animation_manager@@QBA_NXZ
+// @address 0xfd088 ?mover_is_in_entering_state@@YA_NJ@Z
+// @address 0xebc18 ?unit_animation_allows_playback_adjustment@@YA_NJW4e_animation_playback_flags@@@Z
+// @address 0x76b74c ?global_up3d@@3PBTreal_vector3d@@B
+// @address 0x76b758 ?global_down3d@@3PBTreal_vector3d@@B
 
-// @address 0x347328 ?biped_impulse_vehicle_seat@@YAXJW4e_biped_seat_impulse_type@@@Z
+// @address 0x35d200 ?biped_impulse_vehicle_seat@@YAXJW4e_biped_seat_impulse_type@@@Z
 // 0x347328
 
 struct s_body_world;
@@ -1104,7 +1104,7 @@ void biped_impulse_vehicle_seat(long biped_index, e_biped_seat_impulse_type impu
                 impulse = vehicle_definition->seat_exit_impulse;
                 break;
             default:
-                // match: 0x347328: unreachable hint omits dead branch check
+                // match: 0x35d200: unreachable hint omits dead branch check
                 __assume(0);
             }
             if (impulse > 0.0f && vehicle->havok_component_index != NONE)
@@ -1124,7 +1124,7 @@ void biped_impulse_vehicle_seat(long biped_index, e_biped_seat_impulse_type impu
                     ((c_havok_component *)(s_body_world *)havok_component)
                         ->get_rigid_body_linear_velocity_at_point(
                             rigid_body_index, &velocity, &origin);
-                    // match: 0x347328: value range assumption guides branch lowering
+                    // match: 0x35d200: value range assumption guides branch lowering
                     __assume(vehicle_index != NONE);
                     if (::object_get_early_mover_local_space_velocity(bipeds_object_get_ultimate_parent_known(headers, vehicle_index),
                             &origin, &parent_velocity,
@@ -1146,7 +1146,7 @@ void biped_impulse_vehicle_seat(long biped_index, e_biped_seat_impulse_type impu
 }
 
 
-// @address 0x346428 ?biped_bring_ragdoll_inside_world@@YAXJ_N@Z
+// @address 0x35c300 ?biped_bring_ragdoll_inside_world@@YAXJ_N@Z
 void biped_bring_ragdoll_inside_world(long biped_index, bool flag)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1175,7 +1175,7 @@ static __forceinline void bipeds_real_point3d_from_hkVector4(real_point3d *point
     float z = vector(2);
     set_real_point3d(point, vector(0), vector(1), z);
 }
-// @address 0x250320 ?get_constraint_pivots@c_havok_component@@QAAXJPATreal_point3d@@0@Z
+// @address 0x261760 ?get_constraint_pivots@c_havok_component@@QAAXJPATreal_point3d@@0@Z
 #if defined(_XBOX) && !defined(__clang__)
 inline void c_havok_component::get_constraint_pivots(long constraint_index, real_point3d *pivot_in_a, real_point3d *pivot_in_b)
 #else
@@ -1221,7 +1221,7 @@ void c_havok_component::get_constraint_pivots(long constraint_index, real_point3
         break;
     }
     default:
-        // match: 0x250320: unreachable hint omits dead branch check
+        // match: 0x261760: unreachable hint omits dead branch check
         __assume(0);
     }
 }
@@ -1234,7 +1234,7 @@ static __forceinline void bipeds_hkTransform_from_matrix4x3(phys_transform *tran
 }
 
 
-// @address 0x346660 ?biped_bring_rigid_body_to_safe_position@@YA_NJ_NPBTreal_point3d@@MJJJ0@Z
+// @address 0x35c538 ?biped_bring_rigid_body_to_safe_position@@YA_NJ_NPBTreal_point3d@@MJJJ0@Z
 bool biped_bring_rigid_body_to_safe_position(long biped_index, bool check_stretched, const real_point3d *point, float radius,
     long rigid_body_index, long constraint_index, long parent_rigid_body_index, bool parent_safe)
 {
@@ -1328,7 +1328,7 @@ bool biped_bring_rigid_body_to_safe_position(long biped_index, bool check_stretc
     }
     return result;
 }
-// @address 0x346ba8 ?biped_bring_ragdoll_inside_world_recursive@@YA_NJ_NPBTreal_point3d@@MPBVc_runtime_node_to_havok_component_rigid_body_index_mapping@@PAKJ0@Z
+// @address 0x35ca80 ?biped_bring_ragdoll_inside_world_recursive@@YA_NJ_NPBTreal_point3d@@MPBVc_runtime_node_to_havok_component_rigid_body_index_mapping@@PAKJ0@Z
 
 static __forceinline unsigned __int64 bipeds_recursive_find_property_value(const phys_world_object *object, unsigned long id)
 {
@@ -1375,11 +1375,11 @@ bool biped_bring_ragdoll_inside_world_recursive(long biped_index, bool flag, con
  return result;
 }
 
-// @address 0x2b1610 ?set_mode@c_character_physics_component@@QAAXW4e_mode@1@@Z
-// @address 0x318a80 ?object_set_position_direct@@YAXJPBTreal_point3d@@PBTreal_vector3d@@1PBUs_location@@_N@Z
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0x2c6f50 ?set_mode@c_character_physics_component@@QAAXW4e_mode@1@@Z
+// @address 0x32e8b8 ?object_set_position_direct@@YAXJPBTreal_point3d@@PBTreal_vector3d@@1PBUs_location@@_N@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
 
-// @address 0x3476e8 ?biped_enter_dead_physics@@YAXJ@Z
+// @address 0x35d5c0 ?biped_enter_dead_physics@@YAXJ@Z
 void biped_enter_dead_physics(long biped_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1389,7 +1389,7 @@ void biped_enter_dead_physics(long biped_index)
 }
 
 
-// @address 0x347590 ?biped_enter_posture_physics@@YAXJPBTreal_point3d@@PBTreal_vector3d@@@Z
+// @address 0x35d468 ?biped_enter_posture_physics@@YAXJPBTreal_point3d@@PBTreal_vector3d@@@Z
 void biped_enter_posture_physics(long biped_index, const real_point3d *position, const real_vector3d *forward)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1411,7 +1411,7 @@ void biped_enter_posture_physics(long biped_index, const real_point3d *position,
         object_set_position_direct(biped_index, position, 0, 0, location, false);
 }
 
-// @address 0x347670 ?biped_enter_climbing_physics@@YAXJPBTreal_point3d@@@Z
+// @address 0x35d548 ?biped_enter_climbing_physics@@YAXJPBTreal_point3d@@@Z
 void biped_enter_climbing_physics(long biped_index, const real_point3d *position)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1432,7 +1432,7 @@ static __forceinline e_biped_default_movement_type bipeds_biped_get_default_move
     return type;
 }
 
-// @address 0x347760 ?biped_enter_default_physics@@YAXJ@Z
+// @address 0x35d638 ?biped_enter_default_physics@@YAXJ@Z
 void biped_enter_default_physics(long biped_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1450,14 +1450,14 @@ void biped_enter_default_physics(long biped_index)
     }
 }
 
-// @address 0x2554f8 ?rigid_body_calculate_fixed_position_along_z@c_havok_component@@QAA_NJW4e_havok_group@@PBVphys_shape@@MJPAJ@Z
+// @address 0x2668d8 ?rigid_body_calculate_fixed_position_along_z@c_havok_component@@QAA_NJW4e_havok_group@@PBVphys_shape@@MJPAJ@Z
 
 
-// @address 0xee690 ?biped_exit_invisible_crouched_uber_melee@@YAXJ@Z
+// @address 0xfe558 ?biped_exit_invisible_crouched_uber_melee@@YAXJ@Z
 void biped_exit_invisible_crouched_uber_melee(long biped_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
-    // match: 0xee690: pointer __restrict qualifier prevents alias reload
+    // match: 0xfe558: pointer __restrict qualifier prevents alias reload
     biped_definition *__restrict definition = (biped_definition *)tag_get('bipd', biped->object.definition_index);
     bool succeeded = false;
     if (biped->biped.physics.get_mode() == c_character_physics_component::_mode_melee)
@@ -1488,12 +1488,12 @@ void biped_exit_invisible_crouched_uber_melee(long biped_index)
         biped->unit.unit_flags |= 1 << 22;
 }
 
-// @address 0x36d508 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
+// @address 0x3833f0 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
 
-// @address 0x74b6f4 ?global_zero_vector2d@@3PBTreal_vector2d@@B
-// @address 0x74b700 ?global_origin3d@@3PBTreal_point3d@@B
-// @address 0x74b708 ?global_zero_vector3d@@3PBTreal_vector3d@@B
-// @address 0x3454e0 ?biped_reset@@YAXJ@Z
+// @address 0x76b72c ?global_zero_vector2d@@3PBTreal_vector2d@@B
+// @address 0x76b738 ?global_origin3d@@3PBTreal_point3d@@B
+// @address 0x76b740 ?global_zero_vector3d@@3PBTreal_vector3d@@B
+// @address 0x35b3b8 ?biped_reset@@YAXJ@Z
 void biped_reset(long biped_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1537,7 +1537,7 @@ void biped_reset(long biped_index)
 }
 
 
-// @address 0x345248 ?biped_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x35b120 ?biped_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool biped_new(long biped_index, object_placement_data *placement, bool *out_of_memory)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1553,9 +1553,9 @@ bool biped_new(long biped_index, object_placement_data *placement, bool *out_of_
     return true;
 }
 
-// @address 0x74b70c ?global_forward3d@@3PBTreal_vector3d@@B
+// @address 0x76b744 ?global_forward3d@@3PBTreal_vector3d@@B
 
-// @address 0x345e80 ?biped_fix_transform@@YAXJPATreal_point3d@@PATreal_vector3d@@1@Z
+// @address 0x35bd58 ?biped_fix_transform@@YAXJPATreal_point3d@@PATreal_vector3d@@1@Z
 void biped_fix_transform(long biped_index, real_point3d *position, real_vector3d *forward, real_vector3d *up)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1575,13 +1575,13 @@ void biped_fix_transform(long biped_index, real_point3d *position, real_vector3d
     }
 }
 
-// @address 0x9cb80 ?object_get_velocities@@YAXJPATreal_vector3d@@0@Z
-// @address 0x33e620 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0xac960 ?object_get_velocities@@YAXJPATreal_vector3d@@0@Z
+// @address 0x3544f0 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 /* a TU-local copy of the identity up vector lets c2 see the values */
 static const real_vector3d bipeds_global_up3d = { 0.0f, 0.0f, 1.0f };
 
 
-// @address 0x347080 ?biped_died@@YAXJJPBTreal_vector3d@@_N1@Z
+// @address 0x35cf58 ?biped_died@@YAXJJPBTreal_vector3d@@_N1@Z
 void biped_died(long biped_index, long killer_index, const real_vector3d *damage_vector, bool alternate, bool unused)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1620,7 +1620,7 @@ void biped_died(long biped_index, long killer_index, const real_vector3d *damage
     ((biped_datum *)object_get_and_verify_type(biped_index, 1))->biped.scale = 1.0f;
 }
 
-// @address 0x121058 ?biped_locate_auxilary_animations@@YAXJ@Z
+// @address 0x130f30 ?biped_locate_auxilary_animations@@YAXJ@Z
 void biped_locate_auxilary_animations(long biped_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1680,7 +1680,7 @@ static __forceinline float bipeds_melee_distance_to_plane(const real_plane3d *pl
 {
     return bipeds_melee_plane_distance(&plane->normal, point, plane->distance);
 }
-// @address 0x3479c0 ?biped_calculate_melee_target_parameters@@YAXJJPBTreal_vector3d@@PAUs_biped_melee_target_parameters@@@Z
+// @address 0x35d898 ?biped_calculate_melee_target_parameters@@YAXJJPBTreal_vector3d@@PAUs_biped_melee_target_parameters@@@Z
 void biped_calculate_melee_target_parameters(
     long biped_index, long target_index, const real_vector3d *aiming_vector, s_biped_melee_target_parameters *parameters)
 {
@@ -1786,7 +1786,7 @@ static __forceinline bool biped_find_surface(long object_index, float distance, 
         &scaled, NONE, NONE, NONE, collision);
 }
 
-// @address 0xca7f0 ?biped_find_surface@@YA_NJJJMPBTreal_point3d@@PBTreal_vector3d@@PAT1@PAT2@PAFPAJ55PAK@Z
+// @address 0xda610 ?biped_find_surface@@YA_NJJJMPBTreal_point3d@@PBTreal_vector3d@@PAT1@PAT2@PAFPAJ55PAK@Z
 bool biped_find_surface(long biped_index, long a, long b, float radius, const real_point3d *position, const real_vector3d *direction,
     real_point3d *surface_point, real_vector3d *surface_direction, short *bsp_index, long *surface_index, long *reference_index,
     long *material_index, unsigned long *flags)
@@ -1842,7 +1842,7 @@ bool biped_find_surface(long biped_index, long a, long b, float radius, const re
     return hit;
 }
 
-// @address 0x346e00 ?biped_vehicle_speech@@YAXJJ@Z
+// @address 0x35ccd8 ?biped_vehicle_speech@@YAXJJ@Z
 void biped_vehicle_speech(long biped_index, long vehicle_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -1895,7 +1895,7 @@ static __forceinline long bipeds_animation_graph_flags_size(const c_model_animat
 }
 
 
-// @address 0x347fc8 biped_process_ik
+// @address 0x35dea0 biped_process_ik
 extern "C" void biped_process_ik(long object_index, long marker_name, long weapon_name, bool mode_ik, float weight,
     const c_animation_manager *animation, ik_point_iterator *iterator, long node_count, real_matrix4x3 *node_matrices)
 {
@@ -1952,7 +1952,7 @@ extern "C" void biped_process_ik(long object_index, long marker_name, long weapo
     }
 }
 
-// @address 0x3481d0 ?process_mode_ik@@YAXJJJPAUreal_matrix4x3@@@Z
+// @address 0x35e0a8 ?process_mode_ik@@YAXJJJPAUreal_matrix4x3@@@Z
 void process_mode_ik(long object_index, long marker_name, long node_count, real_matrix4x3 *node_matrices)
 {
     unit_datum *unit = (unit_datum *)object_get_and_verify_type(object_index, 0x2003);
@@ -1970,7 +1970,7 @@ void process_mode_ik(long object_index, long marker_name, long node_count, real_
     }
 }
 
-// @address 0x345970 ?biped_fix_position@@YA_NJJPBTreal_point3d@@0PAT1@MM_N2@Z
+// @address 0x35b848 ?biped_fix_position@@YA_NJJPBTreal_point3d@@0PAT1@MM_N2@Z
 bool biped_fix_position(long biped_index, long ignore_object_index, const real_point3d *position_a,
     const real_point3d *position_b, real_point3d *position_c, float unknown_float, float scale, bool h, bool use_physics_pill)
 {
@@ -1984,7 +1984,7 @@ bool biped_fix_position(long biped_index, long ignore_object_index, const real_p
     }
     return unit_fix_position(biped_index, ignore_object_index, position_a, position_b, position_c, 0.0f, scale, h);
 }
-// @address 0x345fc8 ?biped_exit_seat_end@@YAXJJ@Z
+// @address 0x35bea0 ?biped_exit_seat_end@@YAXJJ@Z
 void biped_exit_seat_end(long biped_index, long seat_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -2042,7 +2042,7 @@ static __forceinline bool bipeds_unit_is_sprinting(long unit_index)
     return false;
 }
 
-// @address 0x101e28 ?biped_handle_footfall_events@@YAXJPBUs_animation_event_data@@@Z
+// @address 0x111cf0 ?biped_handle_footfall_events@@YAXJPBUs_animation_event_data@@@Z
 
 void biped_handle_footfall_events(long biped_index, const s_animation_event_data *animation_event_data)
 {
@@ -2077,7 +2077,7 @@ void biped_handle_footfall_events(long biped_index, const s_animation_event_data
         }
     }
 }
-// @address 0x3477e8 ?biped_calculate_better_melee_target@@YAJJJJ@Z
+// @address 0x35d6c0 ?biped_calculate_better_melee_target@@YAJJJJ@Z
 long biped_calculate_better_melee_target(long unit_index, long target_index, long current_target)
 {
     long result = NONE;
@@ -2115,7 +2115,7 @@ long biped_calculate_better_melee_target(long unit_index, long target_index, lon
     return result;
 }
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float bipeds_bump_half = 0.5f;
 
 
@@ -2141,7 +2141,7 @@ static __forceinline void bipeds_ai_handle_bump(long biped_index, long object_in
     }
 }
 
-// @address 0x10da18 ?biped_bumped_object@@YAXJJPBTreal_vector3d@@@Z
+// @address 0x11d8e0 ?biped_bumped_object@@YAXJJPBTreal_vector3d@@@Z
 void biped_bumped_object(long biped_index, long object_index, const real_vector3d *normal)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -2179,14 +2179,14 @@ void biped_bumped_object(long biped_index, long object_index, const real_vector3
     }
 }
 
-// @address 0xe6800 biped_update_melee_aiming
+// @address 0xf6658 biped_update_melee_aiming
 extern "C" unsigned char biped_update_melee_aiming(long p0, long p1)
 {
     bool result = false;
     biped_datum *biped = (biped_datum *)object_get(p0);
     if (biped_update_melee_turning(p0, &biped->unit.aiming_vector))
     {
-        // match: 0xe6800: retain the four point-sized aggregate copies and their integer temporaries.
+        // match: 0xf6658: retain the four point-sized aggregate copies and their integer temporaries.
         biped->unit.facing_vector = biped->unit.aiming_vector;
         biped->unit.desired_aiming_vector = biped->unit.aiming_vector;
         biped->unit.desired_looking_vector = biped->unit.aiming_vector;
@@ -2198,9 +2198,9 @@ extern "C" unsigned char biped_update_melee_aiming(long p0, long p1)
     return result;
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float bipeds_ik_one = 1.0f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float bipeds_ik_epsilon = 0.0001f;
 static __forceinline float bipeds_ik_get_one() { return bipeds_ik_one; }
 static __forceinline real_point3d *bipeds_points_interpolate3d(const real_point3d *a, const real_point3d *b, float t, real_point3d *result)
@@ -2211,7 +2211,7 @@ static __forceinline real_point3d *bipeds_points_interpolate3d(const real_point3
     result->z = a->z * inverse + b->z * t;
     return result;
 }
-// @address 0x10ac98 biped_apply_inverse_kinematics
+// @address 0x11ab60 biped_apply_inverse_kinematics
 extern "C" void biped_apply_inverse_kinematics(long model_index, long node_index, const real_matrix4x3 *basis, const real_matrix4x3 *target,
     float weight, long node_count, real_matrix4x3 *node_matrices)
 {
@@ -2251,7 +2251,7 @@ extern "C" void biped_apply_inverse_kinematics(long model_index, long node_index
     }
 }
 
-// @address 0x346538 ?biped_bring_ragdoll_inside_world@@YA_NJ_NPBTreal_point3d@@M@Z
+// @address 0x35c410 ?biped_bring_ragdoll_inside_world@@YA_NJ_NPBTreal_point3d@@M@Z
 bool biped_bring_ragdoll_inside_world(long biped_index, bool flag, const real_point3d *position, float radius)
 {
     c_runtime_node_to_havok_component_rigid_body_index_mapping mapping(biped_index);
@@ -2279,7 +2279,7 @@ bool biped_bring_ragdoll_inside_world(long biped_index, bool flag, const real_po
 // Helpers and externals used by biped_update_camera (0x345300).
 
 
-// @address 0x345300 ?biped_update_camera@@YAXJ@Z
+// @address 0x35b1d8 ?biped_update_camera@@YAXJ@Z
 void biped_update_camera(long biped_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -2371,7 +2371,7 @@ static __forceinline void bipeds_footstep_material_effect_new(long material_effe
     game_sound_new_material_effect_sounds(effects, position, normal, direction, (const long *)location, object_index, volume);
 }
 
-// @address 0x122330 ?biped_make_footstep@@YAXJW4e_effect_type@@W4e_contact_point@@M@Z
+// @address 0x132208 ?biped_make_footstep@@YAXJW4e_effect_type@@W4e_contact_point@@M@Z
 void biped_make_footstep(long biped_index, e_effect_type effect_type, e_contact_point contact_point, float volume)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -2446,13 +2446,13 @@ void biped_make_footstep(long biped_index, e_effect_type effect_type, e_contact_
     }
 }
 
-// @rdata 0x82022dc0 bipeds_turn_half
+// @rdata 0x82022e1c bipeds_turn_half
 static const float bipeds_turn_half = 0.5f;
-// @rdata 0x82022850 bipeds_turn_height_scale
+// @rdata 0x820228ac bipeds_turn_height_scale
 static const float bipeds_turn_height_scale = 10.0f;
-// @rdata 0x8202490c bipeds_turn_epsilon
+// @rdata 0x8202496c bipeds_turn_epsilon
 static const float bipeds_turn_epsilon = 0.0001f;
-// @rdata 0x82032938 bipeds_turn_negative_one
+// @rdata 0x82032f30 bipeds_turn_negative_one
 static const float bipeds_turn_negative_one = -1.0f;
 
 static __forceinline bool bipeds_turn_definition_flag(unsigned long flags, long bit)
@@ -2461,7 +2461,7 @@ static __forceinline bool bipeds_turn_definition_flag(unsigned long flags, long 
 }
 
 
-// @address 0x10a580 ?biped_update_moving_turn_constraints@@YAXJ@Z
+// @address 0x11a448 ?biped_update_moving_turn_constraints@@YAXJ@Z
 void biped_update_moving_turn_constraints(long biped_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -2577,7 +2577,7 @@ static __forceinline float bipeds_real_cosine(double angle)
     return (float)cos(angle);
 }
 
-// @address 0x109ad8 ?biped_adjust_node_matrices@@YAXJJPAUreal_matrix4x3@@@Z
+// @address 0x1199a0 ?biped_adjust_node_matrices@@YAXJJPAUreal_matrix4x3@@@Z
 void biped_adjust_node_matrices(long biped_index, long node_matrices_count, real_matrix4x3 *node_matrices)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -2796,7 +2796,7 @@ static __forceinline c_animation_id bipeds_root_velocity_get_animation_id(const 
 {
     return channel->m_animation_id;
 }
-// @address 0x35bcd0 biped_get_animation_root_velocity
+// @address 0x371bb0 biped_get_animation_root_velocity
 extern "C" unsigned char biped_get_animation_root_velocity(long unit_index, real_vector3d *velocity)
 {
     bool result = false;
@@ -2868,7 +2868,7 @@ static __forceinline float bipeds_angle_difference(float a, float b)
     return difference;
 }
 
-// @address 0xe68e8 ?biped_update_melee_turning@@YA_NJPATreal_vector3d@@@Z
+// @address 0xf6740 ?biped_update_melee_turning@@YA_NJPATreal_vector3d@@@Z
 bool biped_update_melee_turning(long object_index, real_vector3d *aiming_vector)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(object_index, 1);
@@ -2911,7 +2911,7 @@ bool biped_update_melee_turning(long object_index, real_vector3d *aiming_vector)
     return result;
 }
 
-// @rdata 0x82022838
+// @rdata 0x82022894
 static const float bipeds_sight_collision_margin = 0.05f;
 
 static __forceinline bool bipeds_sight_has_variable_up(long unit_index)
@@ -2951,7 +2951,7 @@ static __forceinline void bipeds_sight_offset_forward(real_point3d *position, co
     position->z = z;
 }
 
-// @address 0x9a938 biped_estimate_camera_position
+// @address 0xaa710 biped_estimate_camera_position
 extern "C" void biped_estimate_camera_position(long unit_index, short estimate_mode, bool offset_camera,
     const real_point3d *estimated_body_position, const real_vector3d *estimated_up,
     const real_vector3d *desired_facing, const real_vector3d *desired_gun_offset,
@@ -2991,7 +2991,7 @@ extern "C" void biped_estimate_camera_position(long unit_index, short estimate_m
     case 3:
         break;
     default:
-        // match: 0x9a938: unreachable hint omits dead branch check
+        // match: 0xaa710: unreachable hint omits dead branch check
         __assume(0);
     }
 
@@ -3029,7 +3029,7 @@ extern "C" void biped_estimate_camera_position(long unit_index, short estimate_m
             definition->crouching_camera_height * crouch_amount) * biped->object.scale;
         break;
     default:
-        // match: 0x9a938: unreachable hint omits dead branch check
+        // match: 0xaa710: unreachable hint omits dead branch check
         __assume(0);
     }
     if (camera_height != 0.0f)
@@ -3088,7 +3088,7 @@ extern "C" void biped_estimate_camera_position(long unit_index, short estimate_m
 }
 
 
-// match: 0x9d3c8: multiplies the midpoint sum by 0.5f with the constant last; the shared helper puts it first.
+// match: 0xad1a8: multiplies the midpoint sum by 0.5f with the constant last; the shared helper puts it first.
 
 static __forceinline real_matrix4x3 *bipeds_object_get_node_matrix(long object_index, long node_index)
 {
@@ -3097,7 +3097,7 @@ static __forceinline real_matrix4x3 *bipeds_object_get_node_matrix(long object_i
 }
 
 
-// @address 0x9d3c8 ?biped_get_autoaim_pill@@YAXJPATreal_point3d@@PATreal_vector3d@@PAM@Z
+// @address 0xad1a8 ?biped_get_autoaim_pill@@YAXJPATreal_point3d@@PATreal_vector3d@@PAM@Z
 void biped_get_autoaim_pill(long biped_index, union real_point3d *position, union real_vector3d *vector, float *radius)
 {
     biped_datum *object = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -3136,7 +3136,7 @@ void biped_get_autoaim_pill(long biped_index, union real_point3d *position, unio
     }
 }
 
-// @address 0xa1698 ?biped_can_trade_weapon_with_player@@YA_NJJ@Z
+// @address 0xb1478 ?biped_can_trade_weapon_with_player@@YA_NJJ@Z
 bool biped_can_trade_weapon_with_player(long player_index, long unit_index)
 {
     bool result = false;
@@ -3208,7 +3208,7 @@ static __forceinline bool bipeds_unit_is_dual_wielding(long unit_index)
 static __forceinline float bipeds_update_vehicle_ik_slider(c_mixing_board_slider *slider, bool enabled, bool interpolate, float
     interpolation_time);
 
-// @address 0x10dff8 ?biped_postprocess_node_matrices@@YAXJJPAUreal_matrix4x3@@@Z
+// @address 0x11dec0 ?biped_postprocess_node_matrices@@YAXJJPAUreal_matrix4x3@@@Z
 void biped_postprocess_node_matrices(long biped_index, long node_count, real_matrix4x3 *node_matrices)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);
@@ -3328,7 +3328,7 @@ template<typename t_type> static __forceinline void bipeds_xchg(t_type *a, t_typ
 
 
 
-// match: 0xe5950: direct compare keeps lwzx r31-first order; the shared inline's named local flips 17 operand pairs.
+// match: 0xf57a8: direct compare keeps lwzx r31-first order; the shared inline's named local flips 17 operand pairs.
 static __forceinline bool bipeds_game_is_predicted()
 {
     bool result = false;
@@ -3337,7 +3337,7 @@ static __forceinline bool bipeds_game_is_predicted()
     return result;
 }
 
-// @address 0xe5950 ?biped_update@@YA_NJ@Z
+// @address 0xf57a8 ?biped_update@@YA_NJ@Z
 bool biped_update(long biped_index)
 {
     biped_datum *biped = (biped_datum *)object_get_and_verify_type(biped_index, 1);

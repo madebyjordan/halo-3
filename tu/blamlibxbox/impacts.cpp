@@ -88,20 +88,20 @@ enum e_impact_sound_scale_type {
     _impact_sound_scale_none = 3
 };
 enum e_game_sound_impulse_additional_override_bit { _game_sound_impulse_override_source_type };
-// @address 0x1071c8 ?passes_the_character_test@c_impact@@SA_NJJPBTreal_point3d@@PBTreal_vector3d@@@Z
-// @address 0x223158 ?__tls_set_g_impact_globals_allocator@@YAXPAX@Z
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x255d70 ?disconnect_from_impacts@c_havok_component@@QAAXXZ
-// @address 0xf8140 ?effect_delete_internal@@YAXJ_N@Z
-// @address 0xf25a0 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xade58 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0x247fb0 ?__tls_set_g_device_groups_data_allocator@@YAXPAX@Z
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0x117090 ?passes_the_character_test@c_impact@@SA_NJJPBTreal_point3d@@PBTreal_vector3d@@@Z
+// @address 0x233d00 ?__tls_set_g_impact_globals_allocator@@YAXPAX@Z
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x267228 ?disconnect_from_impacts@c_havok_component@@QAAXXZ
+// @address 0x108008 ?effect_delete_internal@@YAXJ_N@Z
+// @address 0x102468 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xbdc38 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0x2593e8 ?__tls_set_g_device_groups_data_allocator@@YAXPAX@Z
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
  
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
 
 
@@ -111,12 +111,12 @@ enum e_game_sound_impulse_additional_override_bit { _game_sound_impulse_override
 
 
 
-// @address 0x11df73c g_impacts_globals
+// @address 0x1201f3c g_impacts_globals
 extern "C" {
 __declspec(thread) impacts_globals_type *g_impacts_globals;
 }
-// @address 0x11df704 g_impact_data
-// @address 0x11df7ec g_impact_array_data
+// @address 0x1201f04 g_impact_data
+// @address 0x1201fec g_impact_array_data
 extern "C" {
 __declspec(thread) s_data_array *g_impact_data;
 __declspec(thread) s_data_array *g_impact_array_data;
@@ -134,7 +134,7 @@ __declspec(thread) s_data_array *g_impact_array_data;
 
 
 
-// match: 0x249fe0: March 8273a2f0 keeps a separate result; objects.cpp owns the shared out-of-line getter.
+// match: 0x25b418: March 8273a2f0 keeps a separate result; objects.cpp owns the shared out-of-line getter.
 static __forceinline short impacts_controlling_body_index(const c_havok_component *component)
 {
     long result;
@@ -148,7 +148,7 @@ static __forceinline short impacts_controlling_body_index(const c_havok_componen
 struct s_model;
 
 
-// match: 0x2481a0: retain the typed getter boundary to preserve the accepted frame and register allocation.
+// match: 0x2595d8: retain the typed getter boundary to preserve the accepted frame and register allocation.
 static __forceinline s_object_header *impacts_header_datum_get(s_data_array *array, long index)
 {
     return datum_get<s_object_header>(array, index);
@@ -159,7 +159,7 @@ static __forceinline object_datum *impacts_creation_object_get(long index, unsig
     return (object_datum *)header->datum;
 }
 
-// match: 0x248478: retain the original datum getter boundary at iterator and deletion sites.
+// match: 0x2598b0: retain the original datum getter boundary at iterator and deletion sites.
 static __forceinline c_havok_component *impacts_contact_component_get(s_data_array *array, long index)
 {
     return datum_get<c_havok_component>(array, index);
@@ -224,7 +224,7 @@ static __forceinline long impacts_component_impact_datum_index(const c_havok_com
 }
 }
 
-// @address 0x249588 ?calculate_impact_matrix@c_impact@@AAAXJPAUreal_matrix3x3@@@Z
+// @address 0x25a9c0 ?calculate_impact_matrix@c_impact@@AAAXJPAUreal_matrix3x3@@@Z
 void c_impact::calculate_impact_matrix(long object_index, real_matrix3x3 *matrix)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -242,7 +242,7 @@ void c_impact::calculate_impact_matrix(long object_index, real_matrix3x3 *matrix
     normalize3d(&matrix->left);
 }
 
-// @address 0x249d40 ?currently_playing_looping_sound@c_impact@@AAA_NJJ@Z
+// @address 0x25b178 ?currently_playing_looping_sound@c_impact@@AAA_NJJ@Z
 bool c_impact::currently_playing_looping_sound(long impact_index, long looping_sound_index)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(get_object_index_a(), -1));
@@ -277,7 +277,7 @@ bool c_impact::passes_the_character_test(long first, long second, const real_poi
     return first_passes && second_passes;
 }
 
-// @address 0x115880 ?update_rigid_body_space_positions@c_impact@@AAAXPBTreal_point3d@@JJ@Z
+// @address 0x125748 ?update_rigid_body_space_positions@c_impact@@AAAXPBTreal_point3d@@JJ@Z
 void c_impact::update_rigid_body_space_positions(const real_point3d *world_space_position, long node_index_a, long node_index_b)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(get_object_index_a(), -1));
@@ -300,8 +300,8 @@ void c_impact::update_rigid_body_space_positions(const real_point3d *world_space
     }
 }
 
-// @address 0x1159a0 ?get_impact_count@c_havok_component@@QBAJXZ
-// match: 0x113fd8: inline lets c_impact::update_state and update_effects (0x1145a8) inline get_impact_count; out of line their saved-register sets change
+// @address 0x125868 ?get_impact_count@c_havok_component@@QBAJXZ
+// match: 0x123ea0: inline lets c_impact::update_state and update_effects (0x1145a8) inline get_impact_count; out of line their saved-register sets change
 #if defined(_XBOX) && !defined(__clang__)
 inline long c_havok_component::get_impact_count() const
 #else
@@ -314,7 +314,7 @@ long c_havok_component::get_impact_count() const
         return impact_array_impact_count(m_impact_array_index);
 }
 
-// @address 0x1b9e60 ?add_impact@c_havok_component@@QAAXJ@Z
+// @address 0x1c9dc0 ?add_impact@c_havok_component@@QAAXJ@Z
 void c_havok_component::add_impact(long impact_index)
 {
     if (m_impact_array_index == -1)
@@ -329,13 +329,13 @@ void __tls_set_g_impact_globals_allocator(void *allocator)
 
 
 
-// @address 0x232cd0 ?__tls_set_g_impact_data_allocator@@YAXPAX@Z
+// @address 0x2438f0 ?__tls_set_g_impact_data_allocator@@YAXPAX@Z
 void __tls_set_g_impact_data_allocator(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_effect_location_data, (s_data_array *)object);
 }
 
-// @address 0x247ed0 ?remove_impact@c_havok_component@@QAAXJ@Z
+// @address 0x259308 ?remove_impact@c_havok_component@@QAAXJ@Z
 void c_havok_component::remove_impact(long impact_index)
 {
     if (m_impact_array_index != -1) {
@@ -359,7 +359,7 @@ static __forceinline void impacts_qsort_4byte(void *base, unsigned long count, b
 }
 
 
-// @address 0x112528 ?impacts_notify_object_deleted@@YAXJ@Z
+// @address 0x1223f0 ?impacts_notify_object_deleted@@YAXJ@Z
 void impacts_notify_object_deleted(long object_index)
 {
     if (g_impacts_globals->disconnected_from_physics) {
@@ -376,13 +376,13 @@ void impacts_notify_object_deleted(long object_index)
     }
 }
 
-// @address 0x247fe0 __tls_set_g_impacts_globals_allocator
+// @address 0x259418 __tls_set_g_impacts_globals_allocator
 extern "C" void __tls_set_g_impacts_globals_allocator(void *address)
 {
     g_impacts_globals = (impacts_globals_type *)address;
 }
 
-// @address 0x247ff0 ?impacts_disconnect_from_physics@@YAXXZ
+// @address 0x259428 ?impacts_disconnect_from_physics@@YAXXZ
 void impacts_disconnect_from_physics()
 {
     g_impacts_globals->disconnected_from_physics = true;
@@ -400,7 +400,7 @@ void impacts_disconnect_from_physics()
     data_delete_all(TLS_IMPACT_ARRAY_DATA);
 }
 
-// @address 0x2480d8 ?impacts_reconnect_to_physics@@YAXXZ
+// @address 0x259510 ?impacts_reconnect_to_physics@@YAXXZ
 void impacts_reconnect_to_physics()
 {
     g_impacts_globals->disconnected_from_physics = false;
@@ -418,7 +418,7 @@ void impacts_reconnect_to_physics()
     }
 }
 
-// @address 0x248f88 ?impacts_quicksort@@YAXXZ
+// @address 0x25a3c0 ?impacts_quicksort@@YAXXZ
 void impacts_quicksort(void)
 {
     long sorted_indexes_count = 0;
@@ -440,14 +440,14 @@ void impacts_quicksort(void)
     }
 }
 
-// @address 0x249090 ?impacts_score_compare@@YA_NJJPAX@Z
+// @address 0x25a4c8 ?impacts_score_compare@@YA_NJJPAX@Z
 bool impacts_score_compare(long first, long second, void *)
 {
     return ((c_impact *)(TLS_IMPACT_DATA->data + (unsigned short)first * sizeof(c_impact)))->score >
         ((c_impact *)(TLS_IMPACT_DATA->data + (unsigned short)second * sizeof(c_impact)))->score;
 }
 
-// @address 0x45f250 ?__tls_set_g_impact_array_data_allocator@@YAXPAX@Z
+// @address 0x476068 ?__tls_set_g_impact_array_data_allocator@@YAXPAX@Z
 void __tls_set_g_impact_array_data_allocator(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_particle_gpu_block_data, (s_data_array *)object);
@@ -458,7 +458,7 @@ static __forceinline long impacts_seconds_to_ticks_round(float seconds)
     return (long)((float)tls_game_time_globals()->ticks_per_second * seconds + 0.5f);
 }
 
-// @address 0x249e28 ?queue_collision@c_impact@@QAAXM@Z
+// @address 0x25b260 ?queue_collision@c_impact@@QAAXM@Z
 void c_impact::queue_collision(float score)
 {
     if (score == 0.0f)
@@ -481,7 +481,7 @@ static __forceinline void impacts_effect_delete_managed(long *managed_effect_ind
     }
 }
 
-// @address 0x249ee0 ?halt_managed_effects@c_impact@@AAAX_N0@Z
+// @address 0x25b318 ?halt_managed_effects@c_impact@@AAAX_N0@Z
 void c_impact::halt_managed_effects(bool, bool stop_looping_sounds)
 {
     if (stop_looping_sounds) {
@@ -510,7 +510,7 @@ static __forceinline bool impacts_short_pair_equal(short a, short b, short c, sh
     return result;
 }
 
-// @address 0x249388 impacts_contact_descriptions_match
+// @address 0x25a7c0 impacts_contact_descriptions_match
 extern "C" bool impacts_contact_descriptions_match(int p0, int p1, int p2, int p3, short p4, short p5, short p6, short p7, int p8, int p9,
     unsigned char p10, unsigned char p11, int p12, int p13)
 {
@@ -537,9 +537,9 @@ static __forceinline float impacts_dot_product(const real_vector3d *a, const rea
 {
     return a->i*b->i + a->j*b->j + a->k*b->k;
 }
-// @address 0x81428 cos
+// @address 0x91428 cos
 float g_minimum_contact_point_dot_normal_in_impact = (float)cos(45.0);
-// @address 0x113d78 ?included_in_impact_space@c_impact@@SA_NPBTreal_point3d@@PBTreal_vector3d@@01PAM@Z
+// @address 0x123c40 ?included_in_impact_space@c_impact@@SA_NPBTreal_point3d@@PBTreal_vector3d@@01PAM@Z
 bool c_impact::included_in_impact_space(const real_point3d *position_a, const real_vector3d *normal_a, const real_point3d *position_b,
     const real_vector3d *normal_b, float *distance_squared)
 {
@@ -556,13 +556,13 @@ bool c_impact::included_in_impact_space(const real_point3d *position_a, const re
     }
     return result;
 }
-// @address 0x1154a8 ?is_managing_effect@c_impact@@QBA_NXZ
+// @address 0x125370 ?is_managing_effect@c_impact@@QBA_NXZ
 bool c_impact::is_managing_effect() const
 {
     return looping_sound_index_a != -1 || looping_sound_index_b != -1 || managed_effect_index_a != -1 || managed_effect_index_b != -1 ||
         managed_effect_index_c != -1;
 }
-// @address 0x1154f8 impact_resolve_material_effects
+// @address 0x1253c0 impact_resolve_material_effects
 extern "C" void impact_resolve_material_effects(
     const c_impact *impact, const real_point3d *position, unsigned short a, unsigned short b, long state, long *effects)
 {
@@ -583,7 +583,7 @@ extern "C" void impact_resolve_material_effects(
         impact->sweetener_size, impact->is_between_pair_of_dynamic_rigid_bodies(), position, material_b, material_a, state,
         effects);
 }
-// match: 0x115740: the inline score member retains the accepted opaque callee summary.
+// match: 0x125608: the inline score member retains the accepted opaque callee summary.
 static __forceinline long impacts_first_active_user()
 {
     long result = -1;
@@ -596,7 +596,7 @@ static __forceinline long impacts_first_active_user()
     return result;
 }
 
-// @address 0x115740 ?get_closest_observer_distance_squared@c_impact@@CAMPBTreal_point3d@@W4e_states@1@@Z
+// @address 0x125608 ?get_closest_observer_distance_squared@c_impact@@CAMPBTreal_point3d@@W4e_states@1@@Z
 float c_impact::get_closest_observer_distance_squared(const real_point3d *point, e_states state)
 {
     float closest = 2.5e+07f;
@@ -624,8 +624,8 @@ float c_impact::get_closest_observer_distance_squared(const real_point3d *point,
     }
     return closest;
 }
-// match: 0x115848: keep the owned call out of line while suppressing its register-use summary.
-// @address 0x115848 ?get_impact_state_score_scale@c_impact@@CAMW4e_states@1@@Z
+// match: 0x125710: keep the owned call out of line while suppressing its register-use summary.
+// @address 0x125710 ?get_impact_state_score_scale@c_impact@@CAMW4e_states@1@@Z
 float c_impact::get_impact_state_score_scale(e_states state)
 {
     switch (state) {
@@ -633,11 +633,11 @@ float c_impact::get_impact_state_score_scale(e_states state)
     case state3: return 1.0f;
     case state0: return 1.0f;
     case state1: return 1.0f;
-    // match: 0x115848: unreachable hint omits dead branch check
+    // match: 0x125710: unreachable hint omits dead branch check
     default: __assume(0);
     }
 }
-// match: 0x248478: retain the unverified datum-getter boundary with the shared iterator.
+// match: 0x2598b0: retain the unverified datum-getter boundary with the shared iterator.
 static __forceinline c_havok_contact_point *impacts_iterator_contact_point(c_havok_contact_point_iterator *iterator)
 {
     object_datum *object = impacts_creation_object_get(iterator->object_index, -1);
@@ -647,7 +647,7 @@ static __forceinline c_havok_contact_point *impacts_iterator_contact_point(c_hav
 
 struct s_marker_entity;
 
-// @address 0x249fe0 ?update_looping_sound@c_impact@@QAAXPAUs_sound_location@@PAM@Z
+// @address 0x25b418 ?update_looping_sound@c_impact@@QAAXPAUs_sound_location@@PAM@Z
 void c_impact::update_looping_sound(s_sound_location *location, float *volume)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index_a, -1));
@@ -692,17 +692,17 @@ void c_impact::update_looping_sound(s_sound_location *location, float *volume)
     ((impacts_spatial_location *)location)->location = object->location;
     *volume = (strength > 0.0f) ? ((strength < 1.0f) ? strength : 1.0f) : 0.0f;
 }
-// @address 0xe7880 ?next@c_havok_contact_point_iterator@@QAAXXZ
-// @address 0xe7990 ?valid@c_havok_contact_point_iterator@@QAA_NXZ
-// @address 0x247e50 ?get_constraint_rigid_bodies@c_havok_component@@QAAXJPAJ0@Z
+// @address 0xf76d8 ?next@c_havok_contact_point_iterator@@QAAXXZ
+// @address 0xf77e8 ?valid@c_havok_contact_point_iterator@@QAA_NXZ
+// @address 0x259288 ?get_constraint_rigid_bodies@c_havok_component@@QAAXJPAJ0@Z
 
-// @address 0x113b00 ?calculate_rigid_body_indexes@c_impact@@AAAXJPAJ0@Z
+// @address 0x1239c8 ?calculate_rigid_body_indexes@c_impact@@AAAXJPAJ0@Z
 static __forceinline c_havok_component *impacts_object_get_havok_component(s_object_header *headers, char *havok_data, long object_index)
 {
     object_datum *object = (object_datum *)headers[datum_index_to_absolute_index(object_index)].datum;
     return (c_havok_component *)(havok_data + (object->havok_component & 0xffff) * sizeof(c_havok_component));
 }
-// match: 0x113b00: without it the type loads hoist early, the component spills from r3 to r9, and the out stores reorder.
+// match: 0x1239c8: without it the type loads hoist early, the component spills from r3 to r9, and the out stores reorder.
 void c_impact::calculate_rigid_body_indexes(long impact_datum_index, long *__restrict rigid_body_index_a, long *__restrict
     rigid_body_index_b)
 {
@@ -754,15 +754,15 @@ void c_impact::calculate_rigid_body_indexes(long impact_datum_index, long *__res
         *rigid_body_index_b = -1;
         break;
     default:
-        // match: 0x113b00: omits the type-switch range check; without it the dispatch emits cmplwi/bgt to default.
+        // match: 0x1239c8: omits the type-switch range check; without it the dispatch emits cmplwi/bgt to default.
         __assume(0);
     }
 }
 
-// @address 0x248478 ?impact_delete@@YAXJ@Z
+// @address 0x2598b0 ?impact_delete@@YAXJ@Z
 void impact_delete(long impact_index)
 {
-    // match: 0x248478: handle normalization preserves the constraint-loop evaluation order.
+    // match: 0x2598b0: handle normalization preserves the constraint-loop evaluation order.
     c_impact *impact = (c_impact *)(TLS_IMPACT_DATA->data + (unsigned short)_rotl(impact_index, 0) * sizeof(c_impact));
     object_datum *object = ((object_datum *)impacts_creation_object_get(impact->get_object_index_a(), -1));
     if (impact->sorted_index != -1)
@@ -795,7 +795,7 @@ void impact_delete(long impact_index)
     }
     ::datum_delete((s_data_array *)TLS_IMPACT_DATA, impact_index);
 }
-// @address 0x2486c8 ?impacts_create_orphaned_impacts@@YAXXZ
+// @address 0x259b00 ?impacts_create_orphaned_impacts@@YAXXZ
 void impacts_create_orphaned_impacts(void)
 {
     c_object_iterator<object_datum> iterator;
@@ -838,7 +838,7 @@ void impacts_create_orphaned_impacts(void)
     } while (iterator.next());
 }
 
-// @address 0x2488c8 ?impacts_create_orphaned_impact@@YAXJPAVc_havok_contact_point@@_N@Z
+// @address 0x259d00 ?impacts_create_orphaned_impact@@YAXJPAVc_havok_contact_point@@_N@Z
 void impacts_create_orphaned_impact(long object_index, c_havok_contact_point *contact_point, bool create)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -879,9 +879,9 @@ void impacts_create_orphaned_impact(long object_index, c_havok_contact_point *co
     }
 }
 
-// @rdata 0x820224f4
+// @rdata 0x82022550
 static const float k_constraint_impact_score_scale = 1.1f;
-// @address 0x1131b8 impacts_create_constraint_impacts
+// @address 0x123080 impacts_create_constraint_impacts
 extern "C" void impacts_create_constraint_impacts(long object_index)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index, -1));
@@ -941,7 +941,7 @@ extern "C" void impacts_create_constraint_impacts(long object_index)
     }
 }
 
-// @address 0x24a370 ?update_vehicle_impact_sound_only@c_impact@@QAAXJ@Z
+// @address 0x25b7a8 ?update_vehicle_impact_sound_only@c_impact@@QAAXJ@Z
 void c_impact::update_vehicle_impact_sound_only(long impact_datum_index)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(object_index_a, -1));
@@ -954,7 +954,7 @@ void c_impact::update_vehicle_impact_sound_only(long impact_datum_index)
         velocity_direction = object->forward;
 }
 
-// @address 0x24a450 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impact_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x25b888 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impact_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     __tls_set_g_impact_data_allocator>::allocate(unsigned int size, const char *name)
@@ -966,7 +966,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     m_thread_id = g_registered_thread_index;
     return g_restricted_address[1] + g_restricted_regions[1].get_member_offset(member_index);
 }
-// @address 0x24a4f0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impact_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x25b928 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impact_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     __tls_set_g_impact_data_allocator>::deallocate(void *address)
@@ -981,7 +981,7 @@ template<long k_region_index, void (*k_adopt_function)(void *), void (*k_post_co
 void *t_restricted_allocation_manager<k_region_index, k_adopt_function, k_post_copy_function, k_set_allocator_function>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x24a5d0: folds the alignment_bits add_member argument to a zero immediate (li r7,0); without it the parameter register passes through.
+    // match: 0x25ba08: folds the alignment_bits add_member argument to a zero immediate (li r7,0); without it the parameter register passes through.
     __assume(alignment_bits == 0);
     long index = g_restricted_regions[k_region_index].add_member((const char *)name, (const char *)type, size, alignment_bits,
         k_set_allocator_function, k_adopt_function, k_post_copy_function);
@@ -993,15 +993,15 @@ void *t_restricted_allocation_manager<k_region_index, k_adopt_function, k_post_c
 }
 template void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     __tls_set_g_impacts_globals_allocator>::reserve_memory(const char *, const char *, unsigned int, long);
-// @address 0x24a5d0 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impacts_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x24a670 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impacts_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x25ba08 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impacts_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x25baa8 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impacts_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_impacts_globals_allocator>::allocate(unsigned int size, const char *name)
 {
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x45fcc0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impact_array_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x476ac8 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impact_array_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     __tls_set_g_impact_array_data_allocator>::allocate(unsigned int size, const char *name)
@@ -1014,7 +1014,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     return restricted_region_get_member_address(2, m_member_index);
 }
 
-// @address 0x45fd60 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impact_array_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x476b68 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impact_array_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     __tls_set_g_impact_array_data_allocator>::deallocate(void *address)
@@ -1023,7 +1023,7 @@ void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x1159e0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impacts_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x1258a8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_impacts_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     __tls_set_g_impacts_globals_allocator>::deallocate(void *address)
@@ -1033,7 +1033,7 @@ void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(1, value);
 }
 
-// @address 0x2494b0 ?remove_reference@c_impact@@QAAXJ_N@Z
+// @address 0x25a8e8 ?remove_reference@c_impact@@QAAXJ_N@Z
 void c_impact::remove_reference(long impact_index, bool deleting)
 {
     if (!deleting && physics_reference_count == 1 && get_type() == type1) {
@@ -1051,7 +1051,7 @@ void c_impact::remove_reference(long impact_index, bool deleting)
 }
 
 
-// @address 0x249278 ?includes_point@c_impact@@QAA_NPBUs_contact_description@1@_N@Z
+// @address 0x25a6b0 ?includes_point@c_impact@@QAA_NPBUs_contact_description@1@_N@Z
 bool c_impact::includes_point(const s_contact_description *contact_description, bool test_space)
 {
     unsigned int contact_type;
@@ -1111,7 +1111,7 @@ static __forceinline bool impacts_second_is_faster(const real_vector3d &first, c
 {
     return impacts_magnitude_squared(&second) > impacts_magnitude_squared(&first);
 }
-// match: 0x2481a0: hoists the description loads above the impact stores; without it loads interleave with stores and fields reload after them.
+// match: 0x2595d8: hoists the description loads above the impact stores; without it loads interleave with stores and fields reload after them.
 __forceinline long c_impact::create(const s_contact_description *__restrict description, e_states state)
 {
     long index = datum_new((s_data_array *)TLS_IMPACT_DATA);
@@ -1179,14 +1179,14 @@ __forceinline long c_impact::create(const s_contact_description *__restrict desc
     }
     return index;
 }
-// @address 0x2481a0 impact_new_from_contact
+// @address 0x2595d8 impact_new_from_contact
 extern "C" long impact_new_from_contact(const c_impact::s_contact_description *description, c_impact::e_states state)
 {
     state = c_impact::state1;
     return c_impact::create(description, state);
 }
 
-// @address 0x2490d8 ?get_impact_sound_scale_type@@YA?AW4e_impact_sound_scale_type@@JJJ@Z
+// @address 0x25a510 ?get_impact_sound_scale_type@@YA?AW4e_impact_sound_scale_type@@JJJ@Z
 e_impact_sound_scale_type get_impact_sound_scale_type(long material_index, long object_index_a, long object_index_b)
 {
     e_impact_sound_scale_type result = _impact_sound_scale_none;
@@ -1220,7 +1220,7 @@ e_impact_sound_scale_type get_impact_sound_scale_type(long material_index, long 
 }
 
 
-// @address 0x115610 impacts_find_material_effects
+// @address 0x1254d8 impacts_find_material_effects
 extern "C" void impacts_find_material_effects(long p0, long p1, const real_vector3d *vector, long p3, bool p4, const real_point3d *point,
     unsigned short p6, unsigned short p7, long p8, long *p9)
 {
@@ -1339,8 +1339,8 @@ static __forceinline void impacts_get_body_linear_velocity(c_havok_component *co
         velocity->k = linear_velocity(2);
     } else *velocity = *global_zero_vector3d;
 }
-static const float k_impact_loop_state_transition_delay = 0.3f; // @rdata 0x82022518
-// @address 0x1145a8 ?update_effects@c_impact@@QAAXJJJ@Z
+static const float k_impact_loop_state_transition_delay = 0.3f; // @rdata 0x82022574
+// @address 0x124470 ?update_effects@c_impact@@QAAXJJJ@Z
 void c_impact::update_effects(long impact_index, long rigid_body_a, long rigid_body_b)
 {
     s_object_header *headers = (s_object_header *)object_header_data->data;
@@ -1541,8 +1541,8 @@ void c_impact::update_effects(long impact_index, long rigid_body_a, long rigid_b
     queued_flag = 0;
 }
 
-// @address 0x1153f8 ?calculate_water_surface_vector@c_impact@@SAXPATreal_point3d@@PATreal_vector3d@@@Z
-// match: 0x1153f8: pointer __restrict qualifier prevents alias reload
+// @address 0x1252c0 ?calculate_water_surface_vector@c_impact@@SAXPATreal_point3d@@PATreal_vector3d@@@Z
+// match: 0x1252c0: pointer __restrict qualifier prevents alias reload
 void c_impact::calculate_water_surface_vector(real_point3d * __restrict point, real_vector3d *vector)
 {
     s_water_physics_test_sphere_result result;
@@ -1559,7 +1559,7 @@ void c_impact::calculate_water_surface_vector(real_point3d * __restrict point, r
     }
 }
 
-// @address 0x248b70 ?impacts_merge@@YAXXZ
+// @address 0x259fa8 ?impacts_merge@@YAXXZ
 void impacts_merge()
 {
     c_data_iterator<c_impact> iterator;
@@ -1614,9 +1614,9 @@ void impacts_merge()
     }
 }
 
-// @address 0x249718 ?calculate_effect_parameters@c_impact@@QAAXJJJPATreal_point3d@@PATreal_vector3d@@11PAM2_N@Z
+// @address 0x25ab50 ?calculate_effect_parameters@c_impact@@QAAXJJJPATreal_point3d@@PATreal_vector3d@@11PAM2_N@Z
 void c_impact::calculate_effect_parameters(long impact_datum_index, long node_index, long, real_point3d *rectangle_center,
-    // match: 0x249718: pointer __restrict qualifier prevents alias reload
+    // match: 0x25ab50: pointer __restrict qualifier prevents alias reload
     real_vector3d *rectangle_forward, real_vector3d *rectangle_up, real_vector3d *rectangle_left, float *__restrict half_x_dimension,
     float *half_y_dimension, bool)
 {
@@ -1724,17 +1724,17 @@ void c_impact::calculate_effect_parameters(long impact_datum_index, long node_in
     calculate_water_surface_vector(rectangle_center, &delta);
 }
 
-// @rdata 0x82022838
+// @rdata 0x82022894
 static const float k_impact_minimum_rolling_speed = 0.05f;
-// @rdata 0x820397e8
+// @rdata 0x82039de4
 static const float k_impact_vehicle_maximum_rolling_speed = 7.0f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_impact_maximum_rolling_speed = 0.5f;
-// @rdata 0x8202a1a4
+// @rdata 0x820227d4
 static const float k_impact_maximum_sliding_speed = 4.0f;
-// @rdata 0x82026480
+// @rdata 0x820266e0
 static const float k_impact_vehicle_rolling_speed_ratio = 8.0f;
-// @rdata 0x8202b210
+// @rdata 0x8202b768
 static const float k_impact_rolling_speed_ratio = 1.25f;
 static __forceinline float impacts_maximum_collision_magnitude(e_impact_sound_scale_type scale_type)
 {
@@ -1766,7 +1766,7 @@ static __forceinline float impacts_minimum_collision_angular_speed(e_impact_soun
 {
     return 1.5707964f;
 }
-// @address 0x113fd8 ?update_state@c_impact@@QAAXJJJ@Z
+// @address 0x123ea0 ?update_state@c_impact@@QAAXJJJ@Z
 void c_impact::update_state(long impact_index, long rigid_body_a, long rigid_body_b)
 {
     object_datum *object = ((object_datum *)object_get_and_verify_type(get_object_index_a(), -1));
@@ -1894,7 +1894,7 @@ static __forceinline bool impacts_contact_point_invalid(const c_havok_component 
     }
     return invalid;
 }
-// @address 0x1bc9c0 impacts_post_process_havok_entity
+// @address 0x1cc848 impacts_post_process_havok_entity
 extern "C" void impacts_post_process_havok_entity(const phys_world_object *entity)
 {
     long component_index = havok_entity_get_havok_component_index(entity);
@@ -1984,7 +1984,7 @@ extern "C" void impacts_post_process_havok_entity(const phys_world_object *entit
     }
 }
 
-// @address 0x1134b0 ?update@c_impact@@QAAXJ@Z
+// @address 0x123378 ?update@c_impact@@QAAXJ@Z
 void c_impact::update(long impact_index)
 {
     c_havok_component *havok_component_a = havok_component_get(((object_datum *)object_get_and_verify_type(get_object_index_a(),
@@ -2060,7 +2060,7 @@ void c_impact::update(long impact_index)
         }
     }
 
-    // match: 0x1134b0: named predicates preserve the late dot-product evaluation order.
+    // match: 0x123378: named predicates preserve the late dot-product evaluation order.
     bool has_impact_references = get_reference_count() != 0;
     if (has_impact_references) {
         if (rigid_body_index == 0xffff) {

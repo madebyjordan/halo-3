@@ -1,26 +1,26 @@
 // hkbase/hkBaseSystem.obj: from the records 0x260b00 0x60a810 0x60a850 0x60a860 0x60a8b8 0x60a908 0x60aa80 0x60abc8 0x60ad20 0x60adf0 0x60ae80 0x60aec8 0x60aee0 0x60b238 0x60b280 0x60b290 0x60b2a0 0x60b2d0 0x60b360 0x60b688 0x60b7a0 0x60b828 0x60b840 0x60b858 0x60b888 0x60b890 0x60b930 0x60ba30 0x60ba90 0x60bc00 0x60bc20 0x60bc70 0x60bc78 0x60bda0 0x60bdb0 0x60be20 0x60be98
 // @flags /TP /O2
-// @address 0x60a810 ?init_thread_memory@phys_system@@YA?AW4phys_result@@PAVphys_thread_memory@@@Z
-// @address 0x60a850 ?system_is_initialized@phys_system@@YA?AVphys_bool@@XZ
-// @address 0x60a860 ?release_thread_resources@phys_system@@YA?AW4phys_result@@XZ
-// @address 0x60a8b8 ?phys_dummy_singleton_create@@YAPAVphys_ref_object@@XZ
-// @address 0x60ad20 ?quit_system@phys_system@@YA?AW4phys_result@@XZ
-// @address 0x60ae80 ?set_stream_mark@phys_seekable_reader@@UAA?AW4phys_result@@H@Z
-// @address 0x60aec8 ?rewind_to_mark@phys_seekable_reader@@UAA?AW4phys_result@@XZ
-// @address 0x60b238 ?read@phys_stdio_reader@@UAAHPAXH@Z
-// @address 0x60b280 ?is_stream_ok@phys_stdio_reader@@UBA?AVphys_bool@@XZ
-// @address 0x60b2a0 ?seek@phys_stdio_reader@@UAA?AW4phys_result@@HW4seek_whence@phys_reader@@@Z
-// @address 0x60b2d0 ?tell@phys_stdio_reader@@UBAHXZ
-// @address 0x60b688 ?open_reader@phys_default_streambuf_factory@@UAAPAVphys_reader@@PBD@Z
-// @address 0x60b828 ?flush@phys_stdio_writer@@UAAXXZ
-// @address 0x60b840 ?is_stream_ok@phys_stdio_writer@@UBA?AVphys_bool@@XZ
-// @address 0x60b858 ?seek@phys_stdio_writer@@UAA?AW4phys_result@@HW4seek_whence@phys_writer@@@Z
-// @address 0x60b888 ?tell@phys_stdio_writer@@UBAHXZ
-// @address 0x60b930 ?open_writer@phys_default_streambuf_factory@@UAAPAVphys_writer@@PBD@Z
-// @address 0x60bc00 ?error_set_enabled@phys_default_error@@UAAXHVphys_bool@@@Z
-// @address 0x60bc20 ?is_error_enabled@phys_default_error@@UAA?AVphys_bool@@H@Z
-// @address 0x60bc70 ?enable_all_reports@phys_default_error@@UAAXXZ
-// @address 0x60bc78 ?message@phys_default_error@@UAAHW4error_message@phys_error@@HPBD1H@Z
+// @address 0x6209c0 ?init_thread_memory@phys_system@@YA?AW4phys_result@@PAVphys_thread_memory@@@Z
+// @address 0x620a00 ?system_is_initialized@phys_system@@YA?AVphys_bool@@XZ
+// @address 0x620a10 ?release_thread_resources@phys_system@@YA?AW4phys_result@@XZ
+// @address 0x620a68 ?phys_dummy_singleton_create@@YAPAVphys_ref_object@@XZ
+// @address 0x620ed0 ?quit_system@phys_system@@YA?AW4phys_result@@XZ
+// @address 0x621030 ?set_stream_mark@phys_seekable_reader@@UAA?AW4phys_result@@H@Z
+// @address 0x621078 ?rewind_to_mark@phys_seekable_reader@@UAA?AW4phys_result@@XZ
+// @address 0x6213e8 ?read@phys_stdio_reader@@UAAHPAXH@Z
+// @address 0x621430 ?is_stream_ok@phys_stdio_reader@@UBA?AVphys_bool@@XZ
+// @address 0x621440 ?seek@phys_stdio_reader@@UAA?AW4phys_result@@HW4seek_whence@phys_reader@@@Z
+// @address 0x621470 ?tell@phys_stdio_reader@@UBAHXZ
+// @address 0x621828 ?open_reader@phys_default_streambuf_factory@@UAAPAVphys_reader@@PBD@Z
+// @address 0x6219c8 ?flush@phys_stdio_writer@@UAAXXZ
+// @address 0x6219e0 ?is_stream_ok@phys_stdio_writer@@UBA?AVphys_bool@@XZ
+// @address 0x6219f8 ?seek@phys_stdio_writer@@UAA?AW4phys_result@@HW4seek_whence@phys_writer@@@Z
+// @address 0x621a28 ?tell@phys_stdio_writer@@UBAHXZ
+// @address 0x621ad0 ?open_writer@phys_default_streambuf_factory@@UAAPAVphys_writer@@PBD@Z
+// @address 0x621e00 ?error_set_enabled@phys_default_error@@UAAXHVphys_bool@@@Z
+// @address 0x621e20 ?is_error_enabled@phys_default_error@@UAA?AVphys_bool@@H@Z
+// @address 0x621e70 ?enable_all_reports@phys_default_error@@UAAXXZ
+// @address 0x621e78 ?message@phys_default_error@@UAAHW4error_message@phys_error@@HPBD1H@Z
 #include "cseries/crt_xdk.h"
 #include "physics/havok_halo_external.h"
 #include "phys/phys_math.h"
@@ -38,18 +38,18 @@
 #include "phys/phys_monitor_stream.h"
 #include "phys/phys_socket.h"
 
-// @address 0x60b890 ??_Gphys_stdio_writer@@UAAPAXI@Z
-// @address 0x60aa80 ?init@phys_system@@YA?AW4phys_result@@PAVphys_memory@@PAVphys_thread_memory@@P6AXPBDPAX@Z3@Z
-// @address 0x60bda0 ?end_section@phys_default_error@@UAAXXZ
-// @address 0x60b7a0 ?write@phys_stdio_writer@@UAAHPBXH@Z
-// @address 0x60aee0 ??0phys_stdio_reader@@QAA@PBD@Z
-// @address 0x60bdb0 ?begin_section@phys_default_error@@UAAXHPBD@Z
-// @address 0x60ba30 ??0phys_default_error@@QAA@P6AXPBDPAX@Z1@Z
-// @address 0x260b00 ??_Gphys_dummy_singleton@@UAAPAXI@Z
-// @address 0x5bec98 ?force_linkage@phys_dummy_singleton@@UAAXXZ
-// @address 0x60b290 ?mark_supported@phys_seekable_reader@@UBA?AVphys_bool@@XZ
-// @address 0x60b290 ?seek_tell_supported@phys_seekable_reader@@UBA?AVphys_bool@@XZ
-// @address 0x60be98 ??_Gphys_default_error@@UAAPAXI@Z
+// @address 0x621a30 ??_Gphys_stdio_writer@@UAAPAXI@Z
+// @address 0x620c30 ?init@phys_system@@YA?AW4phys_result@@PAVphys_memory@@PAVphys_thread_memory@@P6AXPBDPAX@Z3@Z
+// @address 0x621fa0 ?end_section@phys_default_error@@UAAXXZ
+// @address 0x621940 ?write@phys_stdio_writer@@UAAHPBXH@Z
+// @address 0x621090 ??0phys_stdio_reader@@QAA@PBD@Z
+// @address 0x621fb0 ?begin_section@phys_default_error@@UAAXHPBD@Z
+// @address 0x621c30 ??0phys_default_error@@QAA@P6AXPBDPAX@Z1@Z
+// @address 0x621bd0 ??_Gphys_dummy_singleton@@UAAPAXI@Z
+// @address 0x233de8 ?force_linkage@phys_dummy_singleton@@UAAXXZ
+// @address 0x665318 ?mark_supported@phys_seekable_reader@@UBA?AVphys_bool@@XZ
+// @address 0x665318 ?seek_tell_supported@phys_seekable_reader@@UBA?AVphys_bool@@XZ
+// @address 0x622098 ??_Gphys_default_error@@UAAPAXI@Z
 
 class phys_default_error : public phys_error {
   phys_ptr_map_base<unsigned long> m_disabled_ids;
@@ -129,29 +129,29 @@ public:
     virtual void force_linkage() {}
 };
 
-// @address 0x7ce564 ?phys_system_init_verbose@@3Vphys_bool@@A
+// @address 0x7ef5e4 ?phys_system_init_verbose@@3Vphys_bool@@A
 phys_bool phys_system_init_verbose;
-// @address 0x7ce565 ?phys_system_is_initialized@@3Vphys_bool@@A
+// @address 0x7ef5e5 ?phys_system_is_initialized@@3Vphys_bool@@A
 phys_bool phys_system_is_initialized;
-// @address 0x7ce580 ?phys_singleton_init_list@@3PAUphys_singleton_init_node@@A
+// @address 0x7ef600 ?phys_singleton_init_list@@3PAUphys_singleton_init_node@@A
 phys_singleton_init_node *phys_singleton_init_list;
-// @address 0x7ce584 ?s_instance@?$phys_singleton@Vphys_streambuf_factory@@@@2PAVphys_streambuf_factory@@A
+// @address 0x7ef604 ?s_instance@?$phys_singleton@Vphys_streambuf_factory@@@@2PAVphys_streambuf_factory@@A
 template<>
 phys_streambuf_factory *phys_singleton<phys_streambuf_factory>::s_instance = 0;
 extern "C" {
-// @address 0x7ce560 phys_dummy_singleton_instance
+// @address 0x7ef5e0 phys_dummy_singleton_instance
 phys_dummy_singleton *phys_dummy_singleton_instance;
-// @address 0x14900 k_phys_error_stack_trace_header
+// @address 0x148f8 k_phys_error_stack_trace_header
 const char k_phys_error_stack_trace_header[] = "Stack trace is:\n";
-// @address 0x14914 k_phys_error_location_separator
+// @address 0x1490c k_phys_error_location_separator
 const char k_phys_error_location_separator[] = "): [";
-// @address 0x1491c k_phys_error_severity_separator
+// @address 0x14914 k_phys_error_severity_separator
 const char k_phys_error_severity_separator[] = "] ";
-// @address 0x14920 k_phys_error_description_separator
+// @address 0x14918 k_phys_error_description_separator
 const char k_phys_error_description_separator[] = " : '";
-// @address 0x14928 k_phys_error_line_suffix
+// @address 0x14920 k_phys_error_line_suffix
 const char k_phys_error_line_suffix[] = "'\n";
-// @address 0x1492c k_phys_error_id_format
+// @address 0x14924 k_phys_error_id_format
 const char k_phys_error_id_format[] = "0x%x";
 }
 
@@ -205,7 +205,7 @@ phys_ref_object *phys_dummy_singleton_create()
 phys_singleton_init_node phys_singleton_reg_dummy = phys_singleton_init_node(
     phys_dummy_singleton_create, static_cast<void **>(static_cast<void *>(&phys_dummy_singleton_instance)));
 
-// @address 0x60a908 ?init_singletons@phys_system@@YAXXZ
+// @address 0x620ab8 ?init_singletons@phys_system@@YAXXZ
 void phys_system::init_singletons()
 {
   phys_singleton_init_node *n;
@@ -292,7 +292,7 @@ phys_result phys_system::init(
     return PHYS_SUCCESS;
 }
 
-// @address 0x60abc8 ?quit_singletons@phys_system@@YAXXZ
+// @address 0x620d78 ?quit_singletons@phys_system@@YAXXZ
 void phys_system::quit_singletons()
 {
     phys_inline_array<phys_singleton_init_node *, 128> a;
@@ -367,7 +367,7 @@ phys_stdio_reader::phys_stdio_reader(const char *name) : m_is_ok(true)
     m_is_ok = m_handle != 0;
 }
 
-// @address 0x60b360 ?open@phys_stdio_writer@@QAAXPBD0@Z
+// @address 0x621500 ?open@phys_stdio_writer@@QAAXPBD0@Z
 void phys_stdio_writer::open(const char *file_name_in, const char *mode)
 {
     phys_string path(file_name_in);
@@ -487,7 +487,7 @@ phys_default_error::phys_default_error(phys_error_report_func error_report_fn, v
 {
 }
 
-// @address 0x60ba90 ?show_error_message@phys_default_error@@IAAXPBDH00HVphys_bool@@@Z
+// @address 0x621c90 ?show_error_message@phys_default_error@@IAAXPBDH00HVphys_bool@@@Z
 void phys_default_error::show_error_message(
     const char *what, int id, const char *desc, const char *file, int line, phys_bool with_stack_trace)
 {
@@ -561,7 +561,7 @@ void phys_default_error::begin_section(int begin_section_id, const char *section
   m_section_id_list.array_push_back(begin_section_id);
 }
 
-// @address 0x60adf0 ?replace_singleton_instance@?$phys_singleton@Vphys_streambuf_factory@@@@SAXPAVphys_streambuf_factory@@@Z
+// @address 0x620fa0 ?replace_singleton_instance@?$phys_singleton@Vphys_streambuf_factory@@@@SAXPAVphys_streambuf_factory@@@Z
 template<>
 void phys_singleton<phys_streambuf_factory>::replace_singleton_instance(phys_streambuf_factory *instance)
 {
@@ -570,5 +570,5 @@ void phys_singleton<phys_streambuf_factory>::replace_singleton_instance(phys_str
     s_instance = instance;
 }
 
-// @address 0x60be20 ??1phys_default_error@@UAA@XZ
+// @address 0x622020 ??1phys_default_error@@UAA@XZ
 

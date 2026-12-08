@@ -1,14 +1,14 @@
 // hkdynamics/hkConstraintSolverSetup.obj: from the records 0x65e4d0 0x65e4e0 0x65e610 0x65e618 0x65e658 0x65e720 0x65e848 0x65e9e0 0x65eaa8 0x65ebd0 0x65ee60 0x65ef10 0x65f7e8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x65e4d0 ?phys_solver_setup_integrate2@@YAHABUphys_solver_info@@ABVphys_step_info@@PBVphys_vel_accum@@PBQAVphys_entity@@H@Z
-// @address 0x65e610 ?shutdown_solver@phys_solver_setup@@SAXAAUphys_solver_resources@@@Z
-// @address 0x65e618 ?has_room_for_accumulators@phys_solver_setup@@SA?AVphys_bool@@AAUphys_solver_resources@@PAPAVphys_entity@@H@Z
-// @address 0x65e658 ?sub_solve@phys_solver_setup@@SAXAAUphys_solver_resources@@W4solver_mode@1@@Z
-// @address 0x65eaa8 ?integrate_one_step@phys_solver_setup@@SAXABUphys_solver_info@@ABVphys_step_info@@PBVphys_vel_accum@@PBQAVphys_entity@@H@Z
-// @address 0x65e9e0 ?has_room_for_schemas@phys_solver_setup@@SA?AVphys_bool@@AAUphys_solver_resources@@PAPAVphys_constraint@@H@Z
-// @address 0x65e848 ?add_accumulators_internal@phys_solver_setup@@SAXAAUphys_solver_resources@@PBQAVphys_entity@@H@Z
-// @address 0x65e4e0 ?init_solver_state@phys_solver_setup@@SAXAAVphys_step_info@@AAUphys_solver_info@@AAVphys_constraint_query_in@@PADHAAUphys_solver_resources@@@Z
+// @address 0x6747f0 ?phys_solver_setup_integrate2@@YAHABUphys_solver_info@@ABVphys_step_info@@PBVphys_vel_accum@@PBQAVphys_entity@@H@Z
+// @address 0x674930 ?shutdown_solver@phys_solver_setup@@SAXAAUphys_solver_resources@@@Z
+// @address 0x674938 ?has_room_for_accumulators@phys_solver_setup@@SA?AVphys_bool@@AAUphys_solver_resources@@PAPAVphys_entity@@H@Z
+// @address 0x674978 ?sub_solve@phys_solver_setup@@SAXAAUphys_solver_resources@@W4solver_mode@1@@Z
+// @address 0x674dc8 ?integrate_one_step@phys_solver_setup@@SAXABUphys_solver_info@@ABVphys_step_info@@PBVphys_vel_accum@@PBQAVphys_entity@@H@Z
+// @address 0x674d00 ?has_room_for_schemas@phys_solver_setup@@SA?AVphys_bool@@AAUphys_solver_resources@@PAPAVphys_constraint@@H@Z
+// @address 0x674b68 ?add_accumulators_internal@phys_solver_setup@@SAXAAUphys_solver_resources@@PBQAVphys_entity@@H@Z
+// @address 0x674800 ?init_solver_state@phys_solver_setup@@SAXAAVphys_step_info@@AAUphys_solver_info@@AAVphys_constraint_query_in@@PADHAAUphys_solver_resources@@@Z
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include "phys/phys_simple_contact_data.h"
@@ -210,7 +210,7 @@ void phys_solver_setup::integrate_one_step(const phys_solver_info &solver_info, 
 }
 
 
-// @address 0x65f7e8 ??4phys_vel_accum@@QAAAAV0@ABV0@@Z
+// @address 0x675b08 ??4phys_vel_accum@@QAAAAV0@ABV0@@Z
 phys_vel_accum &phys_vel_accum::operator=(const phys_vel_accum &other)
 {
     m_type = other.m_type;
@@ -227,7 +227,7 @@ phys_vel_accum &phys_vel_accum::operator=(const phys_vel_accum &other)
     return *this;
 }
 
-// @address 0x65ebd0 ?add_schemas_internal@phys_solver_setup@@SAXAAUphys_solver_resources@@PAPAVphys_constraint@@HAAV?$phys_array@Uphys_constraint_schema_info@@@@@Z
+// @address 0x674ef0 ?add_schemas_internal@phys_solver_setup@@SAXAAUphys_solver_resources@@PAPAVphys_constraint@@HAAV?$phys_array@Uphys_constraint_schema_info@@@@@Z
 void phys_solver_setup::add_schemas_internal(phys_solver_resources &s, phys_constraint **constraints, int solver_constraint_count,
     phys_array<phys_constraint_schema_info> &constraint_status)
 {
@@ -307,7 +307,7 @@ void phys_solver_setup::add_schemas_internal(phys_solver_resources &s, phys_cons
     *reinterpret_cast<int *>(s.m_schema_list[0].m_current) = 0;
     *reinterpret_cast<int *>(s.m_schema_list[1].m_current) = 0;
 }
-// @address 0x65e720 ?compute_solve_buffer_offsets@phys_solver_setup@@SAHAAVphys_island@@PADHAAUphys_build_jacobian_task_header@@@Z
+// @address 0x674a40 ?compute_solve_buffer_offsets@phys_solver_setup@@SAHAAVphys_island@@PADHAAUphys_build_jacobian_task_header@@@Z
 int phys_solver_setup::compute_solve_buffer_offsets(class phys_island &p0, char *p1, int p2, struct phys_build_jacobian_task_header &p3)
 {
     p3.m_buffer = p1;
@@ -348,7 +348,7 @@ int phys_solver_setup::compute_solve_buffer_offsets(class phys_island &p0, char 
     }
     return size;
 }
-// @address 0x65ee60 ?compute_solver_buffer_size@phys_solver_setup@@SAHAAVphys_island@@@Z
+// @address 0x675180 ?compute_solver_buffer_size@phys_solver_setup@@SAHAAVphys_island@@@Z
 int phys_solver_setup::compute_solver_buffer_size(class phys_island &p0)
 {
     phys_build_jacobian_task_header task_header;
@@ -476,7 +476,7 @@ __forceinline void phys_solver_setup::build_jacobian_elements(phys_constraint_qu
     constraint_list_end[0] = 0;
 }
 
-// @address 0x65ef10 ?solve_constraints@phys_solver_setup@@SAHABVphys_step_info@@ABUphys_solver_info@@AAVphys_constraint_query_in@@AAVphys_island@@PBQAVphys_entity@@H@Z
+// @address 0x675230 ?solve_constraints@phys_solver_setup@@SAHABVphys_step_info@@ABUphys_solver_info@@AAVphys_constraint_query_in@@AAVphys_island@@PBQAVphys_entity@@H@Z
 int phys_solver_setup::solve_constraints(const phys_step_info &step_info, const phys_solver_info &solver_info,
     phys_constraint_query_in &constraint_query_in, phys_island &island, phys_entity *const *bodies, int solver_body_count)
 {

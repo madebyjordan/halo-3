@@ -1,14 +1,14 @@
 // blamlibxbox/game_state.obj: from the records 0x848a8 0x19a838 0x19a840 0x19a8e0 0x19a8f0 0x19a948 0x19a960 0x19a978 0x19aa48 0x19afb8 0x19b110 0x19b2a0 0x19b310 0x19b440 0x19b518 0x19b760 0x19b970 0x19bbc0 0x19bcb0 0x19bda0 0x19be58 0x19c018 0x19c0d0 0x19c210 0x19c240 0x19c310 0x19c470 0x19c4f0 0x19c5d0 0x19c7c0 0x1d5ed8 0x1d5fd0 0x1d6028 0x1d6030 0x1d6038 0x1d60b8 0x1d6118 0x1d62a0 0x1d6468 0x1d65f0 0x1d6948 0x1e23c8 0x1ebee8 0x3c4898 0x7079c0 0x70b628
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
-// @address 0x1142940 g_window_manager
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x119f700 g_window_manager
 // @flags /TP /O2 /Oc
-// @address 0x8a1ed4 g_active_designer_zone_mask
-// @address 0x8a1ed8 g_active_cinematic_zone_mask
-// @address 0x96e760 g_game_state_procs
-// @address 0x94e3b0 g_saved_film_timer_globals
-// @address 0x74b80c g_runtime_state_allocation
-// @address 0x948f78 main_globals
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f2c g_active_designer_zone_mask
+// @address 0x8c3f30 g_active_cinematic_zone_mask
+// @address 0x9907c0 g_game_state_procs
+// @address 0x970410 g_saved_film_timer_globals
+// @address 0x76b844 g_runtime_state_allocation
+// @address 0x96afd8 main_globals
+// @address 0x8c3f05 g_utility_drive_mounted
 #include "game/campaign_metagame_globals.h"
 #include "memory/runtime_state_allocation.h"
 #include "scenario/scenario_runtime_symbols.h"
@@ -84,44 +84,44 @@
 #endif
 
 enum memory_stage;
-// @address 0x1d6028 ?update@c_game_state_save_listener@@UAAXPAX@Z
-// @address 0x1d6030 ?dispose@c_game_state_save_listener@@UAAXPAX@Z
-// @address 0x1d6118 game_state_update_async_save
-// @address 0x1d62a0 game_state_wait_for_async_save
-// @address 0x1ce8d0 ??0c_map_variant@@QAA@XZ
-// @address 0x286540 ?blam_zlib_malloc@@YAPAXPAXII@Z
-// @address 0x286590 ?blam_zlib_free@@YAXPAX0@Z
-// @address 0x183ef0 ?crc_checksum_buffer@@YAKKPBXJ@Z
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x1b8600 ?game_options_match@@YA_NPBUgame_options@@0@Z
-// @address 0x1b7880 ?game_options_verify@@YA_NPBUgame_options@@PADJ@Z
-// @address 0x3b4e98 ?network_life_cycle_session_get_map@@YA_NPAW4e_campaign_id@@PAW4e_map_id@@@Z
-// @address 0x19a060 ?scenario_game_states_match@@YA_NPBUs_scenario_game_state@@0@Z
-// @address 0x19f058 ?security_calculate_hash@@YA_NPBDK_NPAUs_network_http_request_hash@@@Z
-// @address 0x3a1298 ?transport_secure_random@@YAXJPAE@Z
-// @address 0x46d740 ?user_interface_game_settings_get_campaign_difficulty@@YA?AW4e_campaign_difficulty_level@@XZ
-// @address 0x82370 _vsnprintf
-// @address 0x397660 uncompress2
-// @address 0x19a838 ?filter_base_offset@c_restricted_memory_callbacks@@UAAJJ@Z
-// @address 0x19a840 ??0game_options@@QAA@XZ
-// @address 0x19a8f0 ?handle_allocation@c_gamestate_nondeterministic_allocation_callbacks@@UAAXPBVc_restricted_memory@@PBD1JPAXI@Z
-// @address 0x19a948 ?game_state_reset_mapping@@YAXJ@Z
-// @address 0x19a960 ?game_state_set_header_address@@YAXPAX@Z
-// @address 0x19a978 game_state_allocate_buffer
-// @address 0x19b110 ?game_state_initialize_for_new_map@@YAXXZ
-// @address 0x19b2a0 ?game_state_initialize_for_new_structure_bsp@@YAXK@Z
-// @address 0x19b2a0 ?game_state_initialize_for_new_designer_zone_set@@YAXPBUs_game_non_bsp_zone_set@@@Z
-// @address 0x19b440 ?game_state_prepare_for_revert@@YAXXZ
-// @address 0x19bcb0 game_state_update_hash
-// @address 0x19bda0 ?game_state_header_valid@@YA_NPAUs_game_state_header@@@Z
-// @address 0x19c018 ?game_state_header_matches@@YA_NPBUs_game_state_header@@PAU1@@Z
-// @address 0x19c210 ?game_state_set_revert_time@@YAXJ@Z
-// @address 0x19c240 game_state_saved_game_matches_session
-// @address 0x19c310 ?game_state_read_game_options_from_persistent_storage_blocking@@YA_NW4e_controller_index@@PAUgame_options@@@Z
-// @address 0x1d5fd0 ?set_mode@c_game_state_save_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
-// @address 0x1d6038 ?set_mode@c_game_state_load_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
-// @address 0x1d60b8 game_state_compute_hash_async
-// @address 0x3c4898 ?print@?$c_static_string@$0GAA@@@QAAPBDPBDZZ
+// @address 0x1e5e80 ?update@c_game_state_save_listener@@UAAXPAX@Z
+// @address 0x1e5e88 ?dispose@c_game_state_save_listener@@UAAXPAX@Z
+// @address 0x1e5f70 game_state_update_async_save
+// @address 0x1e60f8 game_state_wait_for_async_save
+// @address 0x1de700 ??0c_map_variant@@QAA@XZ
+// @address 0x297a08 ?blam_zlib_malloc@@YAPAXPAXII@Z
+// @address 0x297a58 ?blam_zlib_free@@YAXPAX0@Z
+// @address 0x193f68 ?crc_checksum_buffer@@YAKKPBXJ@Z
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0x1c8560 ?game_options_match@@YA_NPBUgame_options@@0@Z
+// @address 0x1c77e0 ?game_options_verify@@YA_NPBUgame_options@@PADJ@Z
+// @address 0x3cb2b0 ?network_life_cycle_session_get_map@@YA_NPAW4e_campaign_id@@PAW4e_map_id@@@Z
+// @address 0x1a9fd0 ?scenario_game_states_match@@YA_NPBUs_scenario_game_state@@0@Z
+// @address 0x1aefc8 ?security_calculate_hash@@YA_NPBDK_NPAUs_network_http_request_hash@@@Z
+// @address 0x3b7118 ?transport_secure_random@@YAXJPAE@Z
+// @address 0x484620 ?user_interface_game_settings_get_campaign_difficulty@@YA?AW4e_campaign_difficulty_level@@XZ
+// @address 0x92370 _vsnprintf
+// @address 0x3ad580 uncompress2
+// @address 0x1aa8b0 ?filter_base_offset@c_restricted_memory_callbacks@@UAAJJ@Z
+// @address 0x1aa7a8 ??0game_options@@QAA@XZ
+// @address 0x1aa858 ?handle_allocation@c_gamestate_nondeterministic_allocation_callbacks@@UAAXPBVc_restricted_memory@@PBD1JPAXI@Z
+// @address 0x1aa8b8 ?game_state_reset_mapping@@YAXJ@Z
+// @address 0x1aa8d0 ?game_state_set_header_address@@YAXPAX@Z
+// @address 0x1aa8e8 game_state_allocate_buffer
+// @address 0x1ab080 ?game_state_initialize_for_new_map@@YAXXZ
+// @address 0x1ab210 ?game_state_initialize_for_new_structure_bsp@@YAXK@Z
+// @address 0x1ab210 ?game_state_initialize_for_new_designer_zone_set@@YAXPBUs_game_non_bsp_zone_set@@@Z
+// @address 0x1ab3b0 ?game_state_prepare_for_revert@@YAXXZ
+// @address 0x1abc20 game_state_update_hash
+// @address 0x1abd10 ?game_state_header_valid@@YA_NPAUs_game_state_header@@@Z
+// @address 0x1abf88 ?game_state_header_matches@@YA_NPBUs_game_state_header@@PAU1@@Z
+// @address 0x1ac180 ?game_state_set_revert_time@@YAXJ@Z
+// @address 0x1ac1b0 game_state_saved_game_matches_session
+// @address 0x1ac280 ?game_state_read_game_options_from_persistent_storage_blocking@@YA_NW4e_controller_index@@PAUgame_options@@@Z
+// @address 0x1e5e28 ?set_mode@c_game_state_save_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
+// @address 0x1e5e90 ?set_mode@c_game_state_load_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
+// @address 0x1e5f10 game_state_compute_hash_async
+// @address 0x3dadc8 ?print@?$c_static_string@$0GAA@@@QAAPBDPBDZZ
 #include <stdarg.h>
 #include <string.h>
 #include <ppcintrinsics.h>
@@ -138,7 +138,7 @@ typedef char game_state_cache_hash_offset[
 
 
 #include "saved_games/game_state_memory_mapping_types.h"
-// @address 0x589d30 XPhysicalProtect
+// @address 0x59fed0 XPhysicalProtect
 #include "cseries/xdk_memory.h"
 
 #include "cache/restricted_memory.h"
@@ -241,9 +241,9 @@ void c_gamestate_deterministic_allocation_callbacks::handle_allocation(
     game_state_globals.allocation_checksum = crc_checksum_buffer(game_state_globals.allocation_checksum, &size, sizeof(size));
 }
 
-// @address 0x74b804 g_gamestate_deterministic_allocation_callbacks
+// @address 0x76b83c g_gamestate_deterministic_allocation_callbacks
 c_gamestate_deterministic_allocation_callbacks g_gamestate_deterministic_allocation_callbacks;
-// @address 0x74b808 g_gamestate_nondeterministic_allocation_callbacks
+// @address 0x76b840 g_gamestate_nondeterministic_allocation_callbacks
 c_gamestate_nondeterministic_allocation_callbacks g_gamestate_nondeterministic_allocation_callbacks;
 
 static __forceinline void game_state_set_buffer_protection(void *address, long size, long offset)
@@ -367,7 +367,7 @@ void game_state_initialize_for_new_map()
 
 void game_state_initialize_for_new_structure_bsp(unsigned long bsp_index)
 {
-    // match: 0x19b2a0: __restrict lets the zone-mask loads hoist above the state stores
+    // match: 0x1ab210: __restrict lets the zone-mask loads hoist above the state stores
     s_scenario_game_state * __restrict state = &game_state_current_header()->scenario.state;
     state->flags = 1;
     state->zone_set_index = global_zone_set_index;
@@ -380,7 +380,7 @@ void game_state_initialize_for_new_structure_bsp(unsigned long bsp_index)
 
 void game_state_initialize_for_new_designer_zone_set(const s_game_non_bsp_zone_set *new_zone_set)
 {
-    // match: 0x19b2a0: __restrict lets the zone-mask loads hoist above the state stores
+    // match: 0x1ab210: __restrict lets the zone-mask loads hoist above the state stores
     s_scenario_game_state * __restrict state = &game_state_current_header()->scenario.state;
     state->flags = 1;
     state->zone_set_index = global_zone_set_index;
@@ -391,38 +391,38 @@ void game_state_initialize_for_new_designer_zone_set(const s_game_non_bsp_zone_s
     state->touched_cinematic_zone_mask = g_touched_cinematic_zone_mask;
 }
 
-// @address 0x5bec98 ?game_state_initialize@@YAXXZ
+// @address 0x233de8 ?game_state_initialize@@YAXXZ
 void game_state_initialize()
 {
 }
 
-// @address 0x5bec98 ?game_state_dispose@@YAXXZ
+// @address 0x233de8 ?game_state_dispose@@YAXXZ
 void game_state_dispose()
 {
 }
 
-// @address 0x5bec98 ?game_state_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?game_state_dispose_from_old_map@@YAXXZ
 void game_state_dispose_from_old_map()
 {
 }
 
-// @address 0x5bec98 ?game_state_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x233de8 ?game_state_dispose_from_old_structure_bsp@@YAXK@Z
 void game_state_dispose_from_old_structure_bsp(unsigned long structure_bsp_mask)
 {
 }
 
-// @address 0x5bec98 ?game_state_dispose_from_old_designer_zone_set@@YAXPBUs_game_non_bsp_zone_set@@@Z
+// @address 0x233de8 ?game_state_dispose_from_old_designer_zone_set@@YAXPBUs_game_non_bsp_zone_set@@@Z
 void game_state_dispose_from_old_designer_zone_set(const s_game_non_bsp_zone_set *old_zone_set)
 {
 }
 
-// @address 0x5bec98 ?game_state_restore_internal@@YAXJ@Z
+// @address 0x233de8 ?game_state_restore_internal@@YAXJ@Z
 void game_state_restore_internal(long game_state_index)
 {
 }
 
 
-// @address 0x19b310 ?game_state_save@@YAXXZ
+// @address 0x1ab280 ?game_state_save@@YAXXZ
 void game_state_save()
 {
     main_set_idle_recursion(1);
@@ -493,14 +493,14 @@ void game_state_prepare_for_revert()
 }
 
 // The image's 140 bytes at 0x96df48 are all zero.
-// @address 0x96df48 g_game_state_pending_request
+// @address 0x98ffa8 g_game_state_pending_request
 extern "C" {
 s_game_state_pending_request g_game_state_pending_request;
 }
 
 
 
-// @address 0x19b970 game_state_write_scratch_file
+// @address 0x1ab8e0 game_state_write_scratch_file
 extern "C" void game_state_write_scratch_file(const char *name)
 {
     long mode = 0;
@@ -515,7 +515,7 @@ extern "C" void game_state_write_scratch_file(const char *name)
         if ((unsigned long)(simulation - 4) <= 1)
             simulation_allowed = true;
         if (!simulation_allowed)
-            // match: 0x19b970: goto keeps mode=200 ahead of the else block; the || form swaps the block order
+            // match: 0x1ab8e0: goto keeps mode=200 ahead of the else block; the || form swaps the block order
             goto no_simulation;
     }
     if (game_is_cooperative())
@@ -558,7 +558,7 @@ no_simulation:
 // 0x19bbc0
 
 
-// @address 0x19bbc0 game_state_saved_game_header_valid
+// @address 0x1abb30 game_state_saved_game_header_valid
 bool game_state_saved_game_header_valid(const game_state_header *header)
 {
     bool valid = true;
@@ -647,7 +647,7 @@ bool game_state_header_matches(const s_game_state_header *current_header, s_game
 }
 
 
-// @address 0x19c0d0 game_state_verify_hash
+// @address 0x1ac040 game_state_verify_hash
 extern "C" bool game_state_verify_hash(s_game_state_header *external_header, bool allow_sentinel)
 {
     GetTickCount();
@@ -721,7 +721,7 @@ bool game_state_saved_game_matches_session(const game_state_header *header)
     if (network_life_cycle_session_get_map(&campaign_id, &map_id))
     {
         e_campaign_difficulty_level difficulty = user_interface_game_settings_get_campaign_difficulty();
-        // match: 0x19c240: preserve the caller's full-register return before its signed-short comparison.
+        // match: 0x1ac1b0: preserve the caller's full-register return before its signed-short comparison.
         int cheater_result = ((int (*)(void))network_banhammer_find_cheaters_in_current_session)();
         int field_result = network_life_cycle_session_get_primary_skulls();
         int precache_result = network_life_cycle_session_get_global_map_precache_status();
@@ -763,7 +763,7 @@ bool game_state_read_game_options_from_persistent_storage_blocking(e_controller_
 
 
 
-// @address 0x19c470 game_state_compress_current_state
+// @address 0x1ac3e0 game_state_compress_current_state
 extern "C" bool game_state_compress_current_state(
     s_game_state_compressed_buffer *context, long unused, unsigned long flags, void **buffer_out, unsigned long *size_out)
 {
@@ -777,9 +777,9 @@ extern "C" bool game_state_compress_current_state(
 }
 
 
-// @address 0x19c4f0 game_state_compress_buffer
+// @address 0x1ac460 game_state_compress_buffer
 extern "C" bool game_state_compress_buffer(s_game_state_compressed_buffer *context, unsigned long flags, const void *data,
-    // match: 0x19c4f0: pointer __restrict qualifier prevents alias reload
+    // match: 0x1ac460: pointer __restrict qualifier prevents alias reload
     unsigned long data_size, void **__restrict buffer_out, unsigned long *size_out)
 {
     bool result = false;
@@ -788,7 +788,7 @@ extern "C" bool game_state_compress_buffer(s_game_state_compressed_buffer *conte
         compression_level = _zlib_compression_level_best;
     else
     {
-        // match: 0x19c4f0: zero-bit rotate preserves 32-bit GPR value
+        // match: 0x1ac460: zero-bit rotate preserves 32-bit GPR value
         compression_level = (e_zlib_compression_level)_rotl(1, 0);
     }
     context->last = result;
@@ -813,7 +813,7 @@ extern "C" bool game_state_compress_buffer(s_game_state_compressed_buffer *conte
 }
 
 
-// @address 0x19c5d0 game_state_load_from_compressed_buffer
+// @address 0x1ac540 game_state_load_from_compressed_buffer
 extern "C" unsigned char game_state_load_from_compressed_buffer(s_game_state_compressed_buffer *state, int p1, int p2, int p3)
 {
     bool loaded = false;
@@ -864,7 +864,7 @@ extern "C" unsigned char game_state_load_from_compressed_buffer(s_game_state_com
 }
 
 
-// @address 0x19c7c0 ?set_mode@c_game_state_compressor_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
+// @address 0x1ac730 ?set_mode@c_game_state_compressor_listener@@UAAXJPAUs_game_state_buffer_description@@@Z
 void c_game_state_compressor_listener::set_mode(long mode, s_game_state_buffer_description *description)
 {
     if (mode == 1)
@@ -946,7 +946,7 @@ static __forceinline unsigned long data_decompressed_size(const void *buffer,uns
     if(size>=4) result=*(const unsigned long *)buffer;
     return result;
 }
-// @address 0x1ebee8 ?game_state_decompress_buffer_and_load@c_game_state_compressor@@QAA_NKPAXPAKJJ0@Z
+// @address 0x1fc3b0 ?game_state_decompress_buffer_and_load@c_game_state_compressor@@QAA_NKPAXPAKJJ0@Z
 bool c_game_state_compressor::game_state_decompress_buffer_and_load(
     unsigned long buffer_size, void *destination, unsigned long *destination_size, long capacity, long scratch_size, void *scratch_buffer)
 {
@@ -1076,14 +1076,14 @@ void game_state_wait_for_async_save(void *buffer)
     }
 }
 
-// @address 0x75dd60 ?g_game_state_save_listener@@3Vc_game_state_save_listener@@A
+// @address 0x77dd90 ?g_game_state_save_listener@@3Vc_game_state_save_listener@@A
 // PC build only: on Xbox the image holds the object's vtable word (0x3cb88) and nothing in
 // this unit constructs it.
 #if !defined(_XBOX) || defined(__clang__)
 c_game_state_save_listener g_game_state_save_listener;
 #endif
 
-// @address 0x1d6468 game_state_save_async
+// @address 0x1e62c0 game_state_save_async
 extern "C" void game_state_save_async(int p0)
 {
     if (g_game_state_async_file_state.async_save_address != 0)
@@ -1134,7 +1134,7 @@ extern "C" void game_state_save_async(int p0)
     }
 }
 
-// @address 0x75dd64 ?g_game_state_load_listener@@3Vc_game_state_load_listener@@A
+// @address 0x77dd94 ?g_game_state_load_listener@@3Vc_game_state_load_listener@@A
 // PC build only: on Xbox both slots are the shared empty body at 0x5bec98 and the image
 // holds the object's vtable word (0x3cb94).
 #if !defined(_XBOX) || defined(__clang__)
@@ -1150,7 +1150,7 @@ c_game_state_load_listener g_game_state_load_listener;
 #endif
 
 
-// @address 0x1d65f0 game_state_load_from_slot
+// @address 0x1e6448 game_state_load_from_slot
 extern "C" bool game_state_load_from_slot(long index, unsigned long flags)
 {
     bool success = false;
@@ -1205,7 +1205,7 @@ extern "C" bool game_state_load_from_slot(long index, unsigned long flags)
 }
 
 
-// @address 0x1d5ed8 game_state_close_save_files
+// @address 0x1e5d30 game_state_close_save_files
 extern "C" void game_state_close_save_files(void)
 {
     g_game_state_procs.entries[3].handler = 0;
@@ -1235,13 +1235,13 @@ extern "C" void game_state_close_save_files(void)
 // Shipped-image .rdata word at 0x340a4: the 32767 bound game_results_clamp_high loads.
 // Hosted in this TU (which never reads it): a same-TU visible initializer folds the clamp's
 // .rdata load into `li r11, 32767` plus a stack spill; the load must survive.
-// @rdata 0x820340a4..0x820340a8
-// @address 0x340a4 k_game_results_maximum_statistic
+// @tu0-rdata 0x820340a4..0x820340a8
+// @tu0-address 0x340a4 k_game_results_maximum_statistic
 const long k_game_results_maximum_statistic = 32767;
 // @rdata-end
 
 // The render fence id game_state_prepare_for_load blocks on; the image holds -1 (idle).
-// @address 0x737664 g_game_state_render_fence
+// @address 0x757664 g_game_state_render_fence
 extern "C" {
 volatile int g_game_state_render_fence = -1;
 }
@@ -1256,7 +1256,7 @@ s_contrail_layout g_rasterizer_particle_submission_state = { g_game_state_render
 #endif
 
 // The image's five after-load handlers in slot order (0x74b13c..0x74b150).
-// @address 0x74b13c g_game_state_load_callbacks
+// @address 0x76b174 g_game_state_load_callbacks
 extern "C" {
 void (*g_game_state_load_callbacks[5])(long) =
 {
@@ -1268,7 +1268,7 @@ void (*g_game_state_load_callbacks[5])(long) =
 };
 }
 
-// @address 0x1d6948 game_state_prepare_for_load
+// @address 0x1e67a0 game_state_prepare_for_load
 extern "C" void game_state_prepare_for_load(int arg)
 {
     int fence;
@@ -1325,7 +1325,7 @@ void game_state_shell_dispose(void)
     memset(&game_state_globals, 0, sizeof(game_state_globals));
 }
 
-// @address 0x11df70c g_director_globals
+// @address 0x1201f0c g_director_globals
 
 static __forceinline bool game_state_user_is_active(long user)
 {
@@ -1334,7 +1334,7 @@ static __forceinline bool game_state_user_is_active(long user)
         result = player_mapping_globals->player_indices[user] + 1 != 0;
     return result;
 }
-// @address 0x1e23c8 game_state_handle_coop_load
+// @address 0x1f2340 game_state_handle_coop_load
 extern "C" void game_state_handle_coop_load(void)
 {
     game_globals_storage *game_globals = tls_game_globals();
@@ -1349,7 +1349,7 @@ extern "C" void game_state_handle_coop_load(void)
         for (long user = 0; user < 4; user++) {
             if (!game_state_user_is_active(user))
                 continue;
-            // match: 0x1e23c8: a plain pointer local swaps the directors[user] address add to add r3,r11,r30.
+            // match: 0x1f2340: a plain pointer local swaps the directors[user] address add to add r3,r11,r30.
             s_controllers *const &controllers = tls_director_globals();
             c_director *user_director = controllers->directors[user].get_director();
             if (user_director->get_type() == 1) {
@@ -1376,7 +1376,7 @@ static __forceinline unsigned char game_state_saved_file_valid(long index)
     }
     return valid;
 }
-// @address 0x19b518 ?game_state_revert@@YAXK@Z
+// @address 0x1ab488 ?game_state_revert@@YAXK@Z
 void game_state_revert(unsigned long flags)
 {
     bool reverted = false;
@@ -1437,7 +1437,7 @@ void game_state_revert(unsigned long flags)
     }
 }
 
-// @address 0x19be58 game_state_prepare_game_from_header
+// @address 0x1abdc8 game_state_prepare_game_from_header
 extern "C" unsigned char game_state_prepare_game_from_header(s_game_state_header *header, bool keep_session, bool change_game,
     bool *game_changed)
 {
@@ -1482,7 +1482,7 @@ extern "C" unsigned char game_state_prepare_game_from_header(s_game_state_header
 }
 
 
-// @address 0x19b760 ?game_state_try_and_load_from_persistent_storage@@YAXW4e_controller_index@@@Z
+// @address 0x1ab6d0 ?game_state_try_and_load_from_persistent_storage@@YAXW4e_controller_index@@@Z
 void game_state_try_and_load_from_persistent_storage(e_controller_index controller_index)
 {
     bool loaded = false;
@@ -1533,9 +1533,9 @@ void game_state_try_and_load_from_persistent_storage(e_controller_index controll
         main_menu_launch();
 }
 
-// @address 0x95e608 main_game_globals
+// @address 0x980668 main_game_globals
 
-// @address 0x848a8 game_state_process_pending_changes
+// @address 0x948a8 game_state_process_pending_changes
 extern "C" void game_state_process_pending_changes()
 {
     if (main_game_globals.game_won) {
@@ -1564,7 +1564,7 @@ extern "C" void game_state_process_pending_changes()
                     bool in_range;
                     if ((*network_life_cycle_globals_get()).initialized) {
                         long session_state = (*network_life_cycle_globals_get()).manager.m_active_squad_session->m_local_state;
-                        // match: 0x848a8: value range assumption guides branch lowering
+                        // match: 0x948a8: value range assumption guides branch lowering
                         __assume(session_state >= 0 && session_state < 16);
                         if (session_state != 0) {
                             session = (*network_life_cycle_globals_get()).manager.m_active_squad_session;
@@ -1609,7 +1609,7 @@ extern "C" void game_state_process_pending_changes()
 // The game state memory is carved into restricted sections, which back the four restricted regions.
 
 
-// @address 0x74b800 g_game_state_compressor_listener
+// @address 0x76b838 g_game_state_compressor_listener
 // PC build only: on Xbox update() is the shared empty body at 0x5bec98 and the image holds
 // the object's vtable word (0x3ae74).
 #if !defined(_XBOX) || defined(__clang__)
@@ -1645,7 +1645,7 @@ static __forceinline void game_state_restricted_region_add_mirror(long index, c_
 
 
 
-// @address 0x19aa48 ?game_state_shell_initialize@@YAXXZ
+// @address 0x1aa9b8 ?game_state_shell_initialize@@YAXXZ
 void game_state_shell_initialize(void)
 {
     g_game_state_shared_lock.lock.set(0);

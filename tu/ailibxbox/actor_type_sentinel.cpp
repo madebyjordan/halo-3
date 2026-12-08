@@ -14,7 +14,7 @@
 #include "ai/prop_state.h"
 #include "ai/actor_datum.h"
 #include "cseries/cseries.h"
-// @address 0x570fd8 ?sentinel_enforcer_weapon_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0x58ad98 ?sentinel_enforcer_weapon_control_get_impulse@@YAFJPAVc_behavior_state@@@Z
 #include <math.h>
 #include <stdlib.h>
 // Select the available enforcer weapon from target distance and threat.
@@ -45,7 +45,7 @@
 
 static __forceinline bool actor_prop_is_majorly_scary(prop_ref_datum *prop_ref)
 {
-    // match: 0x570fd8: pre-existing identity rotate; removing it moves three words in sentinel_enforcer_weapon_control_get_impulse (check 9).
+    // match: 0x58ad98: pre-existing identity rotate; removing it moves three words in sentinel_enforcer_weapon_control_get_impulse (check 9).
     long prop_offset = ((long)_rotl(prop_ref->prop_index, 0) & 0xffff) * sizeof(prop_datum);
     prop_datum *prop = (prop_datum *)(prop_data->data + prop_offset);
     bool result = false;
@@ -134,6 +134,6 @@ short sentinel_enforcer_weapon_control_get_impulse(long actor_index, c_behavior_
     return NONE;
 }
 
-// @address 0x7c5710 ?sentinel_enforcer_weapon_control_impulse@@3VBehavior_impulse@@A
+// @address 0x7e6170 ?sentinel_enforcer_weapon_control_impulse@@3VBehavior_impulse@@A
 Behavior_impulse sentinel_enforcer_weapon_control_impulse = Behavior_impulse(151, 0x3ff007ff,
     sentinel_enforcer_weapon_control_get_impulse);

@@ -1,6 +1,6 @@
 // blamlibxbox/random_math.obj: from the records 0x1f6b90 0x1f6ba0 0x1f6c08 0x1f6c58 0x1f6ca8 0x1f6e10 0x1f6ea0 0x1f70f0 0x1f7190 0x1f71a8 0x707da0
 // @flags /TP /O2 /Oc
-// @address 0x361a8 k_random_direction_table
+// @address 0x367a0 k_random_direction_table
 #include "cache/restricted_memory.h"
 #include "cache/restricted_memory_layout.h"
 #include "cache/restricted_memory_regions.h"
@@ -1050,14 +1050,14 @@ const real_vector3d k_random_direction_table[1026] =
     { 0.994937f, 0.071067f, -0.071067f },
 };
 #endif
-// @address 0x1f6c08 ?random_math_initialize@@YAXXZ
-// @address 0x1f6c58 ?generate_random_seed@@YAKXZ
-// @address 0x221fc k_real_constant_pool
-// @address 0x2251c k_real_zero_storage
+// @address 0x207358 ?random_math_initialize@@YAXXZ
+// @address 0x2073a8 ?generate_random_seed@@YAKXZ
+// @address 0x23124 k_real_constant_pool
+// @tu0-address 0x2251c k_real_zero_storage
 
-// @address 0x7e3644 g_random_seed_use_count
+// @address 0x8046c4 g_random_seed_use_count
 static long g_random_seed_use_count;
-// @address 0x7e3648 g_random_seed_storage
+// @address 0x8046c8 g_random_seed_storage
 static unsigned long g_random_seed_storage;
 
 void random_seed_allow_use()
@@ -1080,16 +1080,16 @@ unsigned long *get_local_random_seed_address()
     return &g_random_seed_storage;
 }
 
-// @address 0x11df8bc g_deterministic_random_seed_ptr
+// @address 0x12020bc g_deterministic_random_seed_ptr
 __declspec(thread) unsigned long *g_deterministic_random_seed_ptr;
 
-// @address 0x1f6b90 ?__tls_set_g_deterministic_random_seed_ptr_allocator@@YAXPAX@Z
+// @address 0x2072e0 ?__tls_set_g_deterministic_random_seed_ptr_allocator@@YAXPAX@Z
 void __tls_set_g_deterministic_random_seed_ptr_allocator(void *value)
 {
     TLS_RANDOM_SEED = (unsigned long *)value;
 }
 
-// match: 0x1f6ba0: inline lets cl expand this into random_math_initialize_internal; plain, that function keeps the call and its size changes by 44 bytes
+// match: 0x2072f0: inline lets cl expand this into random_math_initialize_internal; plain, that function keeps the call and its size changes by 44 bytes
 #if defined(_XBOX) && !defined(__clang__)
 inline unsigned long generate_random_seed(void)
 #else
@@ -1101,7 +1101,7 @@ unsigned long generate_random_seed(void)
     return rand() ^ now ^ ticks;
 }
 
-// @address 0x1f6ba0 ?random_math_initialize_internal@@YAXXZ
+// @address 0x2072f0 ?random_math_initialize_internal@@YAXXZ
 void random_math_initialize_internal()
 {
     // The usage guard checks for a positive count before each decrement.
@@ -1109,7 +1109,7 @@ void random_math_initialize_internal()
     *get_local_random_seed_address() = generate_random_seed();
 }
 
-// @address 0x1f6ca8 ?_random_vector_in_cone3d@@YAPATreal_vector3d@@PAKPBD1KPBT1@MMPAT1@@Z
+// @address 0x2073f8 ?_random_vector_in_cone3d@@YAPATreal_vector3d@@PAKPBD1KPBT1@MMPAT1@@Z
 union real_vector3d *_random_vector_in_cone3d(unsigned long *seed, char const *file, char const *function, unsigned long line,
     union real_vector3d const *direction, float minimum, float maximum, union real_vector3d *result)
 {
@@ -1124,7 +1124,7 @@ union real_vector3d *_random_vector_in_cone3d(unsigned long *seed, char const *f
     }
     return result;
 }
-// @address 0x1f6e10 ?distribute_random_stratified@@YAMPAKPBD1KJJ@Z
+// @address 0x207560 ?distribute_random_stratified@@YAMPAKPBD1KJJ@Z
 float distribute_random_stratified(unsigned long *seed, const char *file, const char *function, unsigned long line, long stratum_index, long stratum_count)
 {
     float result = 0.0f;
@@ -1134,7 +1134,7 @@ float distribute_random_stratified(unsigned long *seed, const char *file, const 
     return result;
 }
 
-// match: 0x1f6ea0: the rotation must be inlined here; a call to rotate_vector_about_axis stays out of line.
+// match: 0x2075f0: the rotation must be inlined here; a call to rotate_vector_about_axis stays out of line.
 static __forceinline void rotate_about_axis(real_vector3d *vector, const real_vector3d *axis, float sine, float cosine)
 {
     float scale = (axis->i * vector->i + axis->j * vector->j + axis->k * vector->k) * (1.0f - cosine);
@@ -1146,12 +1146,12 @@ static __forceinline void rotate_about_axis(real_vector3d *vector, const real_ve
     vector->k = axis->k * scale + vector->k * cosine - cross_k * sine;
 }
 
-// @address 0x1f6ea0 ?_distriubuite_vector_in_cone3d@@YAPATreal_vector3d@@PAKPBD1KPBT1@JJJJMMMPAT1@@Z
+// @address 0x2075f0 ?_distriubuite_vector_in_cone3d@@YAPATreal_vector3d@@PAKPBD1KPBT1@JJJJMMMPAT1@@Z
 real_vector3d *_distriubuite_vector_in_cone3d(unsigned long *seed, const char *file, const char *function, unsigned long line,
     const real_vector3d *direction, long radial_index, long radial_count, long angular_index, long angular_count, float minimum,
     float maximum, float exponent, real_vector3d *result)
 {
-    // match: 0x1f6ea0: value range assumption guides branch lowering
+    // match: 0x2075f0: value range assumption guides branch lowering
     __assume(minimum == 0.0f);
     maximum = PIN(maximum, 0.0f, 1.5707964f);
     minimum = PIN(minimum, 0.0f, maximum);
@@ -1169,7 +1169,7 @@ real_vector3d *_distriubuite_vector_in_cone3d(unsigned long *seed, const char *f
 }
 
 
-// @address 0x1f70f0 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_deterministic_random_seed_ptr_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x207840 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_deterministic_random_seed_ptr_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_deterministic_random_seed_ptr_allocator>::reserve_memory(
@@ -1186,7 +1186,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
 }
 
 
-// @address 0x1f7190 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_deterministic_random_seed_ptr_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2078e0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_deterministic_random_seed_ptr_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_deterministic_random_seed_ptr_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -1194,7 +1194,7 @@ template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)
 }
 
 
-// @address 0x1f71a8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_deterministic_random_seed_ptr_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2078f8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_deterministic_random_seed_ptr_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_deterministic_random_seed_ptr_allocator>::deallocate(void *memory)
 {
@@ -1211,7 +1211,7 @@ void random_math_initialize(void)
     random_math_initialize_internal();
 }
 
-// @address 0x5bec98 ?random_math_dispose@@YAXXZ
+// @address 0x233de8 ?random_math_dispose@@YAXXZ
 void random_math_dispose(void)
 {
 }

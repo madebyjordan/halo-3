@@ -15,7 +15,7 @@ struct phys_convex_dist_sample {
     phys_hull_vertex m_point_b;
     phys_vec4 m_normal;
 };
-// @address 0x6b4be0 ?phys_convex_dist_sample_step@@YAXPBVphys_convex_shape@@0ABVphys_transform@@ABVphys_vec4@@AAUphys_convex_dist_sample@@@Z
+// @address 0x6caea0 ?phys_convex_dist_sample_step@@YAXPBVphys_convex_shape@@0ABVphys_transform@@ABVphys_vec4@@AAUphys_convex_dist_sample@@@Z
 void phys_convex_dist_sample_step(const phys_convex_shape *penetration_shape_a, const phys_convex_shape *penetration_shape_b, const phys_transform &a_from_b,
     const phys_vec4 &direction, phys_convex_dist_sample &sample_out)
 {
@@ -45,7 +45,7 @@ void phys_convex_dist_sample_step(const phys_convex_shape *penetration_shape_a, 
         sample_out.m_normal(3) = distance;
     }
 }
-// @address 0x6b4d18 phys_convex_dist_by_sampling
+// @address 0x6cafd8 phys_convex_dist_by_sampling
 extern "C" void phys_convex_dist_by_sampling(const phys_convex_shape *penetration_shape_a,
     const phys_convex_shape *penetration_shape_b, const phys_transform &a_from_b,
     phys_hull_vertex *point_on_a_out, phys_hull_vertex *point_on_b_out, phys_simplex_out &out)

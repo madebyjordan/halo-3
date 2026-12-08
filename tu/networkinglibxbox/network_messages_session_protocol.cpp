@@ -66,7 +66,7 @@ static __forceinline void network_messages_session_protocol_search_party_prefere
         stream->write_integer("skill-maximum", preferences->maximum, 6);
     }
 }
-// @address 0x3ef768 ?encode@c_network_message_join_request@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x408470 ?encode@c_network_message_join_request@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_join_request::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_join_request *message = (const s_network_message_join_request *)message_storage;
@@ -140,7 +140,7 @@ static __forceinline bool network_messages_session_protocol_global_stats_decode(
     }
     return true;
 }
-// @address 0x3ef9f0 ?decode@c_network_message_join_request@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x4086f8 ?decode@c_network_message_join_request@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_join_request::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_join_request *message = (s_network_message_join_request *)message_storage;
@@ -192,7 +192,7 @@ bool c_network_message_join_request::decode(c_bitstream *stream, long message_st
     return success;
 }
 
-// @address 0x3efcf8 ?encode@c_network_message_peer_connect@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x408a00 ?encode@c_network_message_peer_connect@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_peer_connect::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_peer_connect *message = (const s_network_message_peer_connect *)message_storage;
@@ -201,7 +201,7 @@ void c_network_message_peer_connect::encode(c_bitstream *stream, long message_st
     stream->write_raw_data("join-nonce", &message->join_nonce, 64);
 }
 
-// @address 0x3efd48 ?decode@c_network_message_peer_connect@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x408a50 ?decode@c_network_message_peer_connect@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_peer_connect::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_peer_connect *message = (s_network_message_peer_connect *)message_storage;
@@ -213,7 +213,7 @@ bool c_network_message_peer_connect::decode(c_bitstream *stream, long message_st
     return success;
 }
 
-// @address 0x3efdf0 ?encode@c_network_message_join_abort@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x408af8 ?encode@c_network_message_join_abort@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_join_abort::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_join_abort *message = (const s_network_message_join_abort *)message_storage;
@@ -221,7 +221,7 @@ void c_network_message_join_abort::encode(c_bitstream *stream, long message_stor
     stream->write_raw_data("join-nonce", &message->join_nonce, 64);
 }
 
-// @address 0x3efe30 ?decode@c_network_message_join_abort@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x408b38 ?decode@c_network_message_join_abort@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_join_abort::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_join_abort *message = (s_network_message_join_abort *)message_storage;
@@ -232,7 +232,7 @@ bool c_network_message_join_abort::decode(c_bitstream *stream, long message_stor
     return success;
 }
 
-// @address 0x3efec0 ?encode@c_network_message_join_refuse@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x408bc8 ?encode@c_network_message_join_refuse@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_join_refuse::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_join_refuse *message = (const s_network_message_join_refuse *)message_storage;
@@ -240,7 +240,7 @@ void c_network_message_join_refuse::encode(c_bitstream *stream, long message_sto
     stream->write_integer("reason", message->reason, 5);
 }
 
-// @address 0x3eff00 ?decode@c_network_message_join_refuse@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x408c08 ?decode@c_network_message_join_refuse@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_join_refuse::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_join_refuse *message = (s_network_message_join_refuse *)message_storage;
@@ -250,14 +250,14 @@ bool c_network_message_join_refuse::decode(c_bitstream *stream, long message_sto
     return success;
 }
 
-// @address 0x3eff90 ?encode@c_network_message_peer_reestablish@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x4091b0 ?encode@c_network_message_peer_reestablish@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_peer_reestablish::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_peer_reestablish *message = (const s_network_message_peer_reestablish *)message_storage;
     stream->write_raw_data("session-id", &message->session_id, 64);
 }
 
-// @address 0x3f0010 ?encode@c_network_message_session_boot@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x408d80 ?encode@c_network_message_session_boot@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_session_boot::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_session_boot *message = (const s_network_message_session_boot *)message_storage;
@@ -265,7 +265,7 @@ void c_network_message_session_boot::encode(c_bitstream *stream, long message_st
     stream->write_integer("reason", message->reason, 4);
 }
 
-// @address 0x3f0050 ?decode@c_network_message_session_boot@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x408dc0 ?decode@c_network_message_session_boot@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_session_boot::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_session_boot *message = (s_network_message_session_boot *)message_storage;
@@ -276,7 +276,7 @@ bool c_network_message_session_boot::decode(c_bitstream *stream, long message_st
     return success;
 }
 
-// @address 0x3f00e0 ?decode@c_network_message_host_handoff@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x408e50 ?decode@c_network_message_host_handoff@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_host_handoff::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_host_handoff *message = (s_network_message_host_handoff *)message_storage;
@@ -288,7 +288,7 @@ bool c_network_message_host_handoff::decode(c_bitstream *stream, long message_st
     return success;
 }
 
-// @address 0x3f0188 ?encode@c_network_message_host_handoff@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x408ef8 ?encode@c_network_message_host_handoff@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_host_handoff::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_host_handoff *message = (const s_network_message_host_handoff *)message_storage;
@@ -297,7 +297,7 @@ void c_network_message_host_handoff::encode(c_bitstream *stream, long message_st
     write_secure_address(stream, "host-address", &message->host_address);
 }
 
-// @address 0x3f01d8 ?encode@c_network_message_host_reestablish@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x408f48 ?encode@c_network_message_host_reestablish@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_host_reestablish::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_host_reestablish *message = (const s_network_message_host_reestablish *)message_storage;
@@ -308,7 +308,7 @@ void c_network_message_host_reestablish::encode(c_bitstream *stream, long messag
     stream->write_integer("secure-key-platform", message->secure_key_platform, 1);
 }
 
-// @address 0x3f0240 ?decode@c_network_message_host_reestablish@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x408fb0 ?decode@c_network_message_host_reestablish@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_host_reestablish::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_host_reestablish *message = (s_network_message_host_reestablish *)message_storage;
@@ -322,7 +322,7 @@ bool c_network_message_host_reestablish::decode(c_bitstream *stream, long messag
     return success;
 }
 
-// @address 0x3f0300 ?encode@c_network_message_host_decline@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x409070 ?encode@c_network_message_host_decline@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_host_decline::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_host_decline *message = (const s_network_message_host_decline *)message_storage;
@@ -339,7 +339,7 @@ void c_network_message_host_decline::encode(c_bitstream *stream, long message_st
     }
 }
 
-// @address 0x3f0370 ?decode@c_network_message_host_decline@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x4090e0 ?decode@c_network_message_host_decline@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_host_decline::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_host_decline *message = (s_network_message_host_decline *)message_storage;
@@ -359,7 +359,7 @@ bool c_network_message_host_decline::decode(c_bitstream *stream, long message_st
     return success;
 }
 
-// @address 0x3f0440 ?decode@c_network_message_session_disband@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x408d08 ?decode@c_network_message_session_disband@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_session_disband::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_session_disband *message = (s_network_message_session_disband *)message_storage;
@@ -369,7 +369,7 @@ bool c_network_message_session_disband::decode(c_bitstream *stream, long message
     return success;
 }
 
-// @address 0x3f04b8 ?encode@c_network_message_election@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x4091c0 ?encode@c_network_message_election@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_election::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_election *message = (const s_network_message_election *)message_storage;
@@ -384,7 +384,7 @@ void c_network_message_election::encode(c_bitstream *stream, long message_storag
     }
 }
 
-// @address 0x3f0548 ?decode@c_network_message_election@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x409250 ?decode@c_network_message_election@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_election::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_election *message = (s_network_message_election *)message_storage;
@@ -405,7 +405,7 @@ bool c_network_message_election::decode(c_bitstream *stream, long message_storag
     return success;
 }
 
-// @address 0x3f0658 ?encode@c_network_message_election_refuse@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x409360 ?encode@c_network_message_election_refuse@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_election_refuse::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_election_refuse *message = (const s_network_message_election_refuse *)message_storage;
@@ -418,7 +418,7 @@ void c_network_message_election_refuse::encode(c_bitstream *stream, long message
     }
 }
 
-// @address 0x3f06b8 ?decode@c_network_message_election_refuse@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x4093c0 ?decode@c_network_message_election_refuse@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_election_refuse::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_election_refuse *message = (s_network_message_election_refuse *)message_storage;
@@ -451,7 +451,7 @@ static __forceinline unsigned long network_messages_session_protocol_encode_time
     }
 }
 
-// @address 0x3f0798 ?encode@c_network_message_time_synchronize@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x4094a0 ?encode@c_network_message_time_synchronize@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_time_synchronize::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_time_synchronize *message = static_cast<const s_network_message_time_synchronize *>(message_storage);
@@ -461,7 +461,7 @@ void c_network_message_time_synchronize::encode(c_bitstream *stream, long messag
     stream->write_integer("timestamp", timestamp, 32);
 }
 
-// @address 0x3f0828 ?decode@c_network_message_time_synchronize@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x409530 ?decode@c_network_message_time_synchronize@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_time_synchronize::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_time_synchronize *message = (s_network_message_time_synchronize *)message_storage;
@@ -494,7 +494,7 @@ typedef void (*session_protocol_encode_proc)(c_bitstream *, long, const void *);
 typedef bool (*session_protocol_decode_proc)(c_bitstream *, long, void *);
 typedef bool (*session_protocol_compare_proc)(long, void *, void *);
 typedef void (*session_protocol_dispose_proc)(long, void *);
-// @address 0x8c4450 g_network_message_type_collection
+// @address 0x8e64ac g_network_message_type_collection
 static __forceinline void network_messages_session_protocol_register_type(c_network_message_type_collection *c, long id, const char *name,
     long flags, long minimum_size, long maximum_size, session_protocol_encode_proc encode, session_protocol_decode_proc decode,
     session_protocol_compare_proc compare, session_protocol_dispose_proc dispose)
@@ -510,7 +510,7 @@ static __forceinline void network_messages_session_protocol_register_type(c_netw
     type->dispose = dispose;
     type->initialized = 1;
 }
-// @address 0x3f0968 ?network_message_types_register_session_protocol@@YAXPAVc_network_message_type_collection@@@Z
+// @address 0x409670 ?network_message_types_register_session_protocol@@YAXPAVc_network_message_type_collection@@@Z
 void network_message_types_register_session_protocol(c_network_message_type_collection *message_collection)
 {
     c_network_message_type_collection **home = &message_collection;
@@ -555,7 +555,7 @@ void network_message_types_register_session_protocol(c_network_message_type_coll
         (session_protocol_dispose_proc)&halo_external_breakpoint);
 }
 
-// @address 0x3f0948 ?compare@c_network_message_time_synchronize@@SA_NJPAX0@Z
+// @address 0x409650 ?compare@c_network_message_time_synchronize@@SA_NJPAX0@Z
 bool c_network_message_time_synchronize::compare(long message_storage_size, void *message_storage, void *comparison_storage) {
     s_network_message_time_synchronize *message = static_cast<s_network_message_time_synchronize *>(comparison_storage);
     memset(message->client_timestamp, -1, sizeof(message->client_timestamp));

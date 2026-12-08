@@ -1,14 +1,14 @@
 // hkinternal/hkCapsuleTriangleAgent3.obj: from the records 0x68aa20 0x68aa60 0x68aa98 0x68aaa0 0x68ab10 0x68ab80 0x68ab88 0x68ad80 0x68b0e8
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x68aa60 ?commit_potential@phys_capsule_triangle_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x68aa98 ?mark_zombie_entry@phys_capsule_triangle_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
-// @address 0x68aaa0 ?create@phys_capsule_triangle_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
-// @address 0x68ab10 ?cleanup@phys_capsule_triangle_narrow_agent@@YAPAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
-// @address 0x68ab80 ?destroy@phys_capsule_triangle_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
-// @address 0x68b0e8 ?register_narrow_agent@phys_capsule_triangle_narrow_agent@@YAXPAVphys_dispatcher@@@Z
+// @address 0x6a0d80 ?commit_potential@phys_capsule_triangle_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x6a0db8 ?mark_zombie_entry@phys_capsule_triangle_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x6a0dc0 ?create@phys_capsule_triangle_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
+// @address 0x6a0e30 ?cleanup@phys_capsule_triangle_narrow_agent@@YAPAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@@Z
+// @address 0x6a0ea0 ?destroy@phys_capsule_triangle_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
+// @address 0x6a1408 ?register_narrow_agent@phys_capsule_triangle_narrow_agent@@YAXPAVphys_dispatcher@@@Z
 #include "phys/phys_base_types.h"
-// @address 0x68aa20 ?bridge_remove_point@phys_capsule_triangle_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
+// @address 0x6a0d40 ?bridge_remove_point@phys_capsule_triangle_narrow_agent@@YAXPAUphys_agent_entry@@PAXG@Z
 
 #include <xtl.h>
 #include "phys/phys_math.h"
@@ -109,7 +109,7 @@ void phys_capsule_triangle_narrow_agent::register_narrow_agent(phys_dispatcher *
 
 
 
-// @address 0x68ab88 ?compute_sep_normal@phys_capsule_triangle_narrow_agent@@YAXABUphys_narrow_agent_input@@PAXAAVphys_vec4@@@Z
+// @address 0x6a0ea8 ?compute_sep_normal@phys_capsule_triangle_narrow_agent@@YAXABUphys_narrow_agent_input@@PAXAAVphys_vec4@@@Z
 void phys_capsule_triangle_narrow_agent::compute_sep_normal(const phys_narrow_agent_input &input, void *data, phys_vec4 &normal)
 {
     capsule_tri_agent_data *pair_agent_entry = (capsule_tri_agent_data *)data;
@@ -130,7 +130,7 @@ void phys_capsule_triangle_narrow_agent::compute_sep_normal(const phys_narrow_ag
 
 
 
-// @address 0x68ad80 ?process@phys_capsule_triangle_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
+// @address 0x6a10a0 ?process@phys_capsule_triangle_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
 void *phys_capsule_triangle_narrow_agent::process(
     const phys_narrow_agent_process_input &input, phys_agent_entry *entry, void *data, phys_vec4 *simplex_separating_normal,
         phys_process_collision_output &output)

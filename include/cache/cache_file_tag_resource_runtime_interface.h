@@ -114,7 +114,7 @@ struct s_cache_file_tag_resource_slot_source
     virtual c_sound_cache_hash_source *get_hash_source() = 0;
     virtual s_cache_file_tag_resource_reader *open(c_basic_buffer<void> buffer) = 0;
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x1af3b0: the slot 3 call sets only r4 (source); two more int parameters add li r5,0 / li r6,0
+    // match: 0x1bf390: the slot 3 call sets only r4 (source); two more int parameters add li r5,0 / li r6,0
     virtual void handle(c_sound_cache_hash_source *source) = 0;
 #else
     // x86 thiscall: slot 3 is c_tag_resource_paging_task::reset_receiver(int, int, int), which pops three words

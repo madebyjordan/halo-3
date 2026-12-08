@@ -115,27 +115,27 @@ struct s_font_header;
 struct utf32;
 struct s_font_character;
 
-// @address 0x96e058 ?g_level_globals@@3Us_levels_globals@@A
-// @address 0xf283c8 g_network_session_interface_local_users
-// @address 0x10b0 k_font_cache_vtable
-// @address 0x958c8 ??4?$c_http_stored_buffer_downloader@$0IA@@@QAAAAV0@ABV0@@Z
-// @address 0x493258 ?string_contains_special_characters@@YA_NPB_W@Z
-// @address 0x493478 ?parse_variant_name_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4934d8 ?parse_hopper_name_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x493538 ?parse_hopper_description_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x493690 ?parse_motion_sensor_enabled_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x493710 ?parse_teams_enabled_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4937a8 ?parse_weapon_set_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4937f0 ?parse_controller_display_name_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x493858 ?parse_controller_gamertag_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4938f0 ?parse_multiplayer_game_countdown_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4939a8 ?parse_matchmaking_game_countdown_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4939c0 ?parse_map_load_percent@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x493d18 ?parse_game_engine_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x493ce8 ?parse_hud_quantity_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x493d08 ?parse_hud_betrayer_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x9900b8 ?g_level_globals@@3Us_levels_globals@@A
+// @address 0xf84c08 g_network_session_interface_local_users
+// @address 0x10a0 k_font_cache_vtable
+// @address 0xa5668 ??4?$c_http_stored_buffer_downloader@$0IA@@@QAAAAV0@ABV0@@Z
+// @address 0x4aa538 ?string_contains_special_characters@@YA_NPB_W@Z
+// @address 0x4aa758 ?parse_variant_name_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aa7b8 ?parse_hopper_name_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aa818 ?parse_hopper_description_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aa970 ?parse_motion_sensor_enabled_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aa9f0 ?parse_teams_enabled_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aaa88 ?parse_weapon_set_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aaad0 ?parse_controller_display_name_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aab38 ?parse_controller_gamertag_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aabd0 ?parse_multiplayer_game_countdown_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aac88 ?parse_matchmaking_game_countdown_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aaca0 ?parse_map_load_percent@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aaff8 ?parse_game_engine_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aafc8 ?parse_hud_quantity_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aafe8 ?parse_hud_betrayer_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 
-// @address 0x1143340 ?g_last_known_session_state@@3Us_last_known_session_state@@A
+// @address 0x11a0100 ?g_last_known_session_state@@3Us_last_known_session_state@@A
 s_last_known_session_state g_last_known_session_state;
 
 
@@ -270,7 +270,7 @@ void parse_controller_display_name_string(long, e_utf32 character, c_static_wcha
     case _ui_character_player1_profile_name: controller_index = 1; break;
     case _ui_character_player2_profile_name: controller_index = 2; break;
     case _ui_character_player3_profile_name: controller_index = 3; break;
-    // match: 0x4937f0: __assume(0) tells c2 the default is dead so it emits no default path
+    // match: 0x4aaad0: __assume(0) tells c2 the default is dead so it emits no default path
     default: __assume(0);
     }
     string->set(g_controller_globals.controllers[controller_index].display_name);
@@ -286,7 +286,7 @@ void parse_controller_gamertag_string(long, e_utf32 character, c_static_wchar_st
     case _ui_character_player1_gamertag: controller_index = 1; break;
     case _ui_character_player2_gamertag: controller_index = 2; break;
     case _ui_character_player3_gamertag: controller_index = 3; break;
-    // match: 0x493858: __assume(0) tells c2 the default is dead so it emits no default path
+    // match: 0x4aab38: __assume(0) tells c2 the default is dead so it emits no default path
     default: __assume(0);
     }
     if (online_user_get_gamertag(controller_index, &gamertag))
@@ -314,7 +314,7 @@ void parse_matchmaking_game_countdown_string(long, e_utf32, c_static_wchar_strin
     string->print(L":%02d", 0);
 }
 
-// @address 0x493a70 ?parse_name_of_player_who_last_delayed_countdown@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aad50 ?parse_name_of_player_who_last_delayed_countdown@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_name_of_player_who_last_delayed_countdown(long, e_utf32, c_static_wchar_string<1024> *string)
 {
     long player_index = network_squad_session_get_countdown_delayed_culprit();
@@ -326,7 +326,7 @@ void parse_name_of_player_who_last_delayed_countdown(long, e_utf32, c_static_wch
     }
 }
 
-// @address 0x493ac0 ?parse_squad_leader_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aada0 ?parse_squad_leader_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_squad_leader_string(long, e_utf32, c_static_wchar_string<1024> *string)
 {
     long leader_player_index = ::user_interface_squad_get_leader_player_index();
@@ -365,7 +365,7 @@ void parse_game_engine_string(long, e_utf32 character, c_static_wchar_string<102
     }
 }
 
-// @address 0x493d78 ?parse_network_game_player_count@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4ab058 ?parse_network_game_player_count@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_network_game_player_count(long, e_utf32, c_static_wchar_string<1024> *string)
 {
     long strings[17] = {312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328};
@@ -388,7 +388,7 @@ bool online_user_get_gamertag(long controller_index, c_static_wchar_string<16> *
     return result;
 }
 
-// @address 0x493590 ?parse_mapname_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aa870 ?parse_mapname_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_mapname_string(long, e_utf32, c_static_wchar_string<1024> *string)
 {
     levels_map_datum level;
@@ -432,7 +432,7 @@ static __forceinline unsigned int user_interface_text_ustrnlen(const wchar_t *te
     for (length = 0; length < (unsigned int)capacity && text[length] != 0; ++length) {}
     return length;
 }
-// @address 0x487638 ?parse_magic_character@c_user_interface_text_parse_manager@@QAA_N_WPA_WJ@Z
+// @address 0x49e908 ?parse_magic_character@c_user_interface_text_parse_manager@@QAA_N_WPA_WJ@Z
 bool c_user_interface_text_parse_manager::parse_magic_character(wchar_t character, wchar_t *text, long capacity)
 {
     bool result = false;
@@ -501,7 +501,7 @@ static bool kbm_wcs_contains_ci(const wchar_t *haystack, const char *needle)
 }
 #endif
 
-// @address 0x4932c8 ?user_interface_parse_string@@YA_NJPA_WJ@Z
+// @address 0x4aa5a8 ?user_interface_parse_string@@YA_NJPA_WJ@Z
 bool user_interface_parse_string(long user_index, wchar_t *string, long buffer_size)
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -565,7 +565,7 @@ bool user_interface_parse_string(long user_index, wchar_t *string, long buffer_s
     return result;
 }
 
-// @address 0x493ec8 ?parse_coop_level_name@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4ab1a8 ?parse_coop_level_name@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_coop_level_name(long user_index, e_utf32 character, c_static_wchar_string<1024> *string)
 {
     e_campaign_id campaign_id = _campaign_id_none;
@@ -580,7 +580,7 @@ void parse_coop_level_name(long user_index, e_utf32 character, c_static_wchar_st
     }
 }
 
-// @address 0x493f58 ?parse_coop_level_description@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4ab238 ?parse_coop_level_description@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_coop_level_description(long user_index, e_utf32 character, c_static_wchar_string<1024> *string)
 {
     e_campaign_id campaign_id = _campaign_id_none;
@@ -595,7 +595,7 @@ void parse_coop_level_description(long user_index, e_utf32 character, c_static_w
     }
 }
 
-// @address 0x493fe8 ?parse_coop_difficulty@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4ab2c8 ?parse_coop_difficulty@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_coop_difficulty(long user_index, e_utf32 character, c_static_wchar_string<1024> *string)
 {
     e_campaign_difficulty_level difficulty = user_interface_game_settings_get_campaign_difficulty();
@@ -639,7 +639,7 @@ static __forceinline wchar_t user_interface_text_animated_button(wchar_t first, 
     return animated->m_string[0];
 }
 
-// @address 0x494060 ?parse_controller_button_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4ab340 ?parse_controller_button_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_controller_button_string(long user_index, e_utf32 character, c_static_wchar_string<1024> *output)
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -724,7 +724,7 @@ void parse_controller_button_string(long user_index, e_utf32 character, c_static
     case _ui_character_button_action_weapon_secondary: action = 4; break;
     case _ui_character_button_push_to_talk: action = 26; break;
     case _ui_character_button_use_equipment: action = 6; break;
-    // match: 0x494060: unreachable hint omits dead branch check
+    // match: 0x4ab340: unreachable hint omits dead branch check
     default: __assume(0);
     }
     long controller_index = user_interface_controller_get_rumble_enabled(user_index);
@@ -777,7 +777,7 @@ void parse_controller_button_string(long user_index, e_utf32 character, c_static
     output->set(label);
 }
 
-// @address 0x4943b8 ?parse_thumbstick_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4ab698 ?parse_thumbstick_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_thumbstick_string(long user_index, e_utf32 button, c_static_wchar_string<1024> *output)
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -825,7 +825,7 @@ void parse_thumbstick_string(long user_index, e_utf32 button, c_static_wchar_str
     output->set(label);
 }
 
-// @address 0x4944c8 ?parse_animating_thumbstick@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4ab7a8 ?parse_animating_thumbstick@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_animating_thumbstick(long, e_utf32 character, c_static_wchar_string<1024> *string)
 {
     const s_user_interface_globals *clock = &g_user_interface_globals;
@@ -863,7 +863,7 @@ void parse_animating_thumbstick(long, e_utf32 character, c_static_wchar_string<1
     string->set(text);
 }
 
-// @address 0x4c6af0 user_interface_text_get_map_name
+// @address 0x4dec50 user_interface_text_get_map_name
 extern "C" bool user_interface_text_get_map_name(long user_index, wchar_t *output, unsigned long capacity)
 {
     c_static_wchar_string<1024> text;
@@ -889,7 +889,7 @@ extern "C" bool user_interface_text_get_map_name(long user_index, wchar_t *outpu
     return true;
 }
 
-// @address 0x3c5b30 parse_player_gamertag_string
+// @address 0x3dc0d0 parse_player_gamertag_string
 // Start leaderboard tracking for every signed-in live user.
 
 static __forceinline qword user_interface_text_controller_get_player_xuid(const c_controller_interface *controller)
@@ -926,7 +926,7 @@ void parse_player_gamertag_string()
         }
     }
 }
-// @address 0x493b28 ?parse_live_service_qos_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4aae08 ?parse_live_service_qos_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_live_service_qos_string(long, e_utf32 character, c_static_wchar_string<1024> *string)
 {
     long value = 0;
@@ -1111,9 +1111,9 @@ static const wchar_t *rebrand_xbox_live_text(const wchar_t *src, wchar_t *dst, l
     return dst;
 }
 
-// match: 0x492c20: inline_depth(0) keeps c_draw_string::set_shadow_color a call; default depth inlines it
+// match: 0x4a9f00: inline_depth(0) keeps c_draw_string::set_shadow_color a call; default depth inlines it
 #pragma inline_depth(0)
-// @address 0x492c20 user_interface_text_render
+// @address 0x4a9f00 user_interface_text_render
 extern "C" void user_interface_text_render(const s_user_interface_text_render_data *data, const rectangle2d *viewport)
 {
     const wchar_t *raw_text = static_cast<const s_gui_text_widget_extra_large_render_data *>(data)->text;
@@ -1219,7 +1219,7 @@ static __forceinline void user_interface_text_short_bounds(const real_rectangle2
     destination->x1 = (short)source->x1;
     destination->y1 = (short)source->y1;
 }
-// @address 0x492fa0 ?compute_bounds_internal@c_user_interface_text@@IAA_NPAVc_font_cache@@JPBTrectangle2d@@M1FPAT3@2@Z
+// @address 0x4aa280 ?compute_bounds_internal@c_user_interface_text@@IAA_NPAVc_font_cache@@JPBTrectangle2d@@M1FPAT3@2@Z
 bool c_user_interface_text::compute_bounds_internal(c_font_cache *cache, long user, const rectangle2d *bounds, float scale,
     const rectangle2d *clip, short caret, rectangle2d *text_bounds, rectangle2d *caret_bounds)
 {
@@ -1252,22 +1252,22 @@ bool c_user_interface_text::compute_bounds_internal(c_font_cache *cache, long us
 }
 
 
-// @address 0x5bec98 ?parse_vehicle_set_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x233de8 ?parse_vehicle_set_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_vehicle_set_string(long, e_utf32, c_static_wchar_string<1024> *)
 {
 }
 
-// @address 0x5bec98 ?parse_build_number_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x233de8 ?parse_build_number_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_build_number_string(long, e_utf32, c_static_wchar_string<1024> *)
 {
 }
 
-// @address 0x5bec98 ?parse_hud_scoreboard_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x233de8 ?parse_hud_scoreboard_string@@YAXJW4e_utf32@@PAV?$c_static_wchar_string@$0EAA@@@@Z
 void parse_hud_scoreboard_string(long, e_utf32, c_static_wchar_string<1024> *)
 {
 }
 
-// @address 0x72fe38 k_user_interface_string_parsers
+// @address 0x74fe38 k_user_interface_string_parsers
 s_user_interface_string_parser k_user_interface_string_parsers[127] = {
     { L"&", L'&', 0 },
     { L"a_button", _ui_character_a_button, 0 },

@@ -1,7 +1,7 @@
 // blamlibxbox/havok_contact_points.obj: from the records 0xe7880 0xe7990
 // @flags /TP /O2
-// @address 0xe7880 ?next@c_havok_contact_point_iterator@@QAAXXZ
-// @address 0xe7990 ?valid@c_havok_contact_point_iterator@@QAA_NXZ
+// @address 0xf76d8 ?next@c_havok_contact_point_iterator@@QAAXXZ
+// @address 0xf77e8 ?valid@c_havok_contact_point_iterator@@QAA_NXZ
 #include "objects/object_header.h"
 #include "memory/data.h"
 #include "cseries/crt_xdk.h"
@@ -14,8 +14,8 @@
 #include "physics/havok_component.h"
 #include "physics/havok_component_class.h"
 
-// @address 0x33794 ?k_invalid_contact_point_reference@@3Us_havok_contact_point_reference@@B
-// @rdata 0x82033794..0x82033798
+// @address 0x33d90 ?k_invalid_contact_point_reference@@3Us_havok_contact_point_reference@@B
+// @tu0-rdata 0x82033794..0x82033798
 const s_havok_contact_point_reference k_invalid_contact_point_reference = { -1, -1 };
 // @rdata-end
 

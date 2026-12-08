@@ -1,6 +1,6 @@
 // blamlibxbox/spherical_harmonics.obj: from the records 0x162240 0x162340 0x1623c0 0x1624a0 0x1626b0 0x300760 0x300828 0x3008e8
 // @flags /TP /O2
-// @address 0x300760 ?compute_cap_int@SH_MATH_UTILITY@@YAXKMPAM@Z
+// @address 0x316608 ?compute_cap_int@SH_MATH_UTILITY@@YAXKMPAM@Z
 #include "math/real_math.h"
 #include "math/spherical_harmonics.h"
 
@@ -9,7 +9,7 @@ namespace SH_MATH_UTILITY
 struct matrix4x4 { float m[4][4]; };
 }
 
-// @address 0x162340 ?sh_scale@@YAPAMPAMKPBMM@Z
+// @address 0x1723b0 ?sh_scale@@YAPAMPAMKPBMM@Z
 float *sh_scale(float *result, unsigned long order, const float *values, float scale)
 {
     order = 3;
@@ -39,7 +39,7 @@ void compute_cap_int(unsigned long order, float angle, float *result)
 }
 }
 
-// @address 0x1623c0 ?sh_reconstruct_order_3@@YAMPATreal_vector3d@@PAM@Z
+// @address 0x172430 ?sh_reconstruct_order_3@@YAMPATreal_vector3d@@PAM@Z
 float sh_reconstruct_order_3(real_vector3d *direction, float *coefficients)
 {
     float x = direction->i;
@@ -63,10 +63,10 @@ float sh_reconstruct_order_3(real_vector3d *direction, float *coefficients)
     return c0 * band0 + c1 * band1 + c2 * band2 + c3 * band3 + c4 * band4;
 }
 
-// @address 0x300828 ?build_light_rot_vec@SH_MATH_UTILITY@@YAXKPBUmatrix4x4@1@PIAM@Z
+// @address 0x3166d0 ?build_light_rot_vec@SH_MATH_UTILITY@@YAXKPBUmatrix4x4@1@PIAM@Z
 namespace SH_MATH_UTILITY
 {
-// match: 0x300828: pointer __restrict qualifier prevents alias reload
+// match: 0x3166d0: pointer __restrict qualifier prevents alias reload
 inline void build_light_rot_vec(unsigned long order, const matrix4x4 *matrix, float *__restrict result)
 {
     float x = matrix->m[2][0];
@@ -92,10 +92,10 @@ inline void build_light_rot_vec(unsigned long order, const matrix4x4 *matrix, fl
 }
 }
 
-// @address 0x162240 ?sh_eval_direction@@YAPAMPAMKPBTreal_vector3d@@@Z
+// @address 0x1722b0 ?sh_eval_direction@@YAPAMPAMKPBTreal_vector3d@@@Z
 float *sh_eval_direction(float * result, unsigned long order, const real_vector3d *direction)
 {
-    // match: 0x162240: value range assumption guides branch lowering
+    // match: 0x1722b0: value range assumption guides branch lowering
     __assume(order == 3);
     float x = direction->i;
     float y = direction->j;
@@ -150,11 +150,11 @@ float *sh_eval_direction(float * result, unsigned long order, const real_vector3
     return result;
 }
 
-// @address 0x1626b0 ?sh_add@@YAPAMPAMKPBMPIBM@Z
-// match: 0x1626b0: pointer __restrict qualifier prevents alias reload
+// @address 0x172720 ?sh_add@@YAPAMPAMKPBMPIBM@Z
+// match: 0x172720: pointer __restrict qualifier prevents alias reload
 float *sh_add(float *result, unsigned long order, const float *a, const float *__restrict b)
 {
-    // match: 0x1626b0: value range assumption guides branch lowering
+    // match: 0x172720: value range assumption guides branch lowering
     __assume(order == 3);
     unsigned long count = order * order;
     unsigned long *coefficient_count = &count;
@@ -174,11 +174,11 @@ static __forceinline float spherical_harmonics_cos_wt_int(unsigned long order)
     return result;
 }
 
-// @address 0x1624a0 ?sh_eval_directional_light@@YA_NKPBTreal_vector3d@@MMMPAM11@Z
+// @address 0x172510 ?sh_eval_directional_light@@YA_NKPBTreal_vector3d@@MMMPAM11@Z
 bool sh_eval_directional_light(unsigned long order, const real_vector3d *direction,
     float red, float green, float blue, float *red_sh, float *green_sh, float *blue_sh)
 {
-    // match: 0x1624a0: value range assumption guides branch lowering
+    // match: 0x172510: value range assumption guides branch lowering
     __assume(order == 3);
     float values[16];
     sh_eval_direction(values, order, direction);
@@ -204,7 +204,7 @@ bool sh_eval_directional_light(unsigned long order, const real_vector3d *directi
     return true;
 }
 
-// @address 0x3008e8 sh_eval_cone_light
+// @address 0x316790 sh_eval_cone_light
 extern "C" bool sh_eval_cone_light(unsigned long order, const real_vector3d *direction, float radius,
     float red, float green, float blue, float *red_sh, float *green_sh, float *blue_sh)
 {

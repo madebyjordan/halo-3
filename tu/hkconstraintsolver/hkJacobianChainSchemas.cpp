@@ -1,10 +1,10 @@
 // hkconstraintsolver/hkJacobianChainSchemas.obj: from the records 0x66ce00 0x66ce08 0x66ce10 0x66ce18
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x66ce00 phys_stiff_spring_chain_get_jacobians
-// @address 0x66ce08 phys_ball_socket_chain_get_jacobians
-// @address 0x66ce10 phys_powered_chain_get_lin_jacobians
-// @address 0x66ce18 phys_powered_chain_get_ang_jacobians
+// @address 0x683120 phys_stiff_spring_chain_get_jacobians
+// @address 0x683128 phys_ball_socket_chain_get_jacobians
+// @address 0x683130 phys_powered_chain_get_lin_jacobians
+// @address 0x683138 phys_powered_chain_get_ang_jacobians
 
 #include "phys/phys_chain_schemas.h"
 #include "phys/phys_chain_schema_types.h"

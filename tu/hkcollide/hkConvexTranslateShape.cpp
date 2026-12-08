@@ -1,23 +1,23 @@
 // hkcollide/hkConvexTranslateShape.obj: from the records 0x6214c0 0x6214d8 0x621568 0x621580 0x621610 0x621618 0x621680 0x621760 0x621808 0x621868 0x6218d0 0x621930 0x621990 0x621a18 0x621a50 0x621a60 0x621ad8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x6214c0 ?destroy_loaded_convex_offset_shape@@YAXPAX@Z
-// @address 0x621a18 ?fixup_loaded_convex_offset_shape@@YAXPAX@Z
-// @address 0x621a50 ?get_convex_offset_shape_vtable@@YAPBXXZ
-// @address 0x6214d8 ?compute_dma_size@phys_convex_offset_shape@@UBAHH@Z
-// @address 0x621568 ?get_collision_sphere_count_impl@phys_convex_offset_shape@@UBAHXZ
-// @address 0x621580 ?gather_memory_stats@phys_convex_offset_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x621610 ?get_shape_container@phys_convex_offset_shape@@UBAPBVphys_shape_container@@XZ
-// @address 0x621618 ?get_max_projection@phys_convex_offset_shape@@UBAMABVphys_vec4@@@Z
-// @address 0x621808 ?get_support_vertex_impl@phys_convex_offset_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
-// @address 0x621868 ?vertex_ids_to_vertices_impl@phys_convex_offset_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
-// @address 0x6218d0 ?get_shape_centre_impl@phys_convex_offset_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x621930 ?get_first_vertex@phys_convex_offset_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x621990 ?get_collision_spheres_impl@phys_convex_offset_shape@@UBAPBVphys_sphere@@PAV2@@Z
-// @address 0x621680 ?trace_ray_impl@phys_convex_offset_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
-// @address 0x621760 ?trace_ray_with_collector@phys_convex_offset_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
-// @address 0x621a60 ??0phys_convex_offset_shape@@QAA@PBVphys_convex_shape@@ABVphys_vec4@@@Z
-// @address 0x621ad8 ?get_aabb_impl@phys_convex_offset_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x637fe8 ?destroy_loaded_convex_offset_shape@@YAXPAX@Z
+// @address 0x637cf8 ?fixup_loaded_convex_offset_shape@@YAXPAX@Z
+// @address 0x637d30 ?get_convex_offset_shape_vtable@@YAPBXXZ
+// @address 0x6377b8 ?compute_dma_size@phys_convex_offset_shape@@UBAHH@Z
+// @address 0x637848 ?get_collision_sphere_count_impl@phys_convex_offset_shape@@UBAHXZ
+// @address 0x637860 ?gather_memory_stats@phys_convex_offset_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x6378f0 ?get_shape_container@phys_convex_offset_shape@@UBAPBVphys_shape_container@@XZ
+// @address 0x6378f8 ?get_max_projection@phys_convex_offset_shape@@UBAMABVphys_vec4@@@Z
+// @address 0x637ae8 ?get_support_vertex_impl@phys_convex_offset_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
+// @address 0x637b48 ?vertex_ids_to_vertices_impl@phys_convex_offset_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x637bb0 ?get_shape_centre_impl@phys_convex_offset_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x637c10 ?get_first_vertex@phys_convex_offset_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x637c70 ?get_collision_spheres_impl@phys_convex_offset_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x637960 ?trace_ray_impl@phys_convex_offset_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x637a40 ?trace_ray_with_collector@phys_convex_offset_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x637d40 ??0phys_convex_offset_shape@@QAA@PBVphys_convex_shape@@ABVphys_vec4@@@Z
+// @address 0x637db8 ?get_aabb_impl@phys_convex_offset_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
 #include "phys/phys_collide.h"
 #include "phys/phys_statistics_collector.h"
 

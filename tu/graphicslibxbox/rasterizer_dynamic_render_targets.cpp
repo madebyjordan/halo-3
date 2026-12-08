@@ -1,13 +1,13 @@
 // graphicslibxbox/rasterizer_dynamic_render_targets.obj: from the records 0x467d98 0x467df0 0x467f40 0x467f88 0x4883b0
 // @flags /TP /O2
-// @address 0x832a88 g_rasterizer_surface_groups
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
+// @address 0x8545f0 g_rasterizer_surface_groups
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
 #include "memory/data_types.h"
 #include "rasterizer/render_target_types.h"
 #include "memory/static_arrays.h"
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0x45eee0 ?allocate@c_rasterizer_texture_ref@@SA?AV1@JJJJJ_NW4e_bitmap_type@@0PAX@Z
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0x475cf8 ?allocate@c_rasterizer_texture_ref@@SA?AV1@JJJJJ_NW4e_bitmap_type@@0PAX@Z
 #include <xtl.h>
 #include <math.h>
 #include "rasterizer/rasterizer_dynamic_render_targets.h"
@@ -25,21 +25,21 @@ enum e_bitmap_type { _bitmap_type_2d = 0 };
 c_static_array<long, 6> c_dynamic_render_targets::m_used_targets;
 s_data_array *c_dynamic_render_targets::m_targets;
 extern "C" {
-// @address 0x7bf7a0 g_rasterizer_accumulation_texture
+// @address 0x7e0200 g_rasterizer_accumulation_texture
 c_rasterizer_texture_ref g_rasterizer_accumulation_texture;
-// @address 0x7bf7a4 g_rasterizer_albedo_texture
+// @address 0x7e0204 g_rasterizer_albedo_texture
 c_rasterizer_texture_ref g_rasterizer_albedo_texture;
-// @address 0x7bf7a8 g_rasterizer_normal_texture
+// @address 0x7e0208 g_rasterizer_normal_texture
 c_rasterizer_texture_ref g_rasterizer_normal_texture;
-// @address 0x88e344 g_rasterizer_accumulation_surface
+// @address 0x8afec0 g_rasterizer_accumulation_surface
 D3DSurface *g_rasterizer_accumulation_surface;
-// @address 0x88e348 g_rasterizer_normal_surface
+// @address 0x8afec4 g_rasterizer_normal_surface
 D3DSurface *g_rasterizer_normal_surface;
-// @address 0x88e34c g_rasterizer_albedo_surface
+// @address 0x8afec8 g_rasterizer_albedo_surface
 D3DSurface *g_rasterizer_albedo_surface;
-// @address 0x88e350 g_rasterizer_depth_surface
+// @address 0x8afecc g_rasterizer_depth_surface
 D3DSurface *g_rasterizer_depth_surface;
-// @address 0x8c4858 g_dynamic_render_target_alloc_mask
+// @address 0x8e68b4 g_dynamic_render_target_alloc_mask
 long g_dynamic_render_target_alloc_mask;
 }
 #if !defined(_XBOX) || defined(__clang__)
@@ -145,7 +145,7 @@ static void rasterizer_dynamic_render_targets_allocate_for_size(long width, long
     }
 }
 
-// @address 0x467d98 ?initialize@c_dynamic_render_targets@@SAXXZ
+// @address 0x47ebb8 ?initialize@c_dynamic_render_targets@@SAXXZ
 void c_dynamic_render_targets::initialize() {
     data_make_valid(m_targets);
     m_used_targets.set_all(-1);
@@ -153,7 +153,7 @@ void c_dynamic_render_targets::initialize() {
     allocate_global_temporary_buffers();
 }
 
-// @address 0x467df0 ?allocate_target@c_dynamic_render_targets@@SAJW4e_render_target_type@@JJJJPAD@Z
+// @address 0x47ec10 ?allocate_target@c_dynamic_render_targets@@SAJW4e_render_target_type@@JJJJPAD@Z
 long c_dynamic_render_targets::allocate_target(e_render_target_type target_type, long width, long height, long old_index, long reference, char *name)
 {
     (void)name;
@@ -201,24 +201,24 @@ s_dynamic_render_target *c_dynamic_render_targets::get_target_from_target_type(e
         return 0;
     }
 }
-// @address 0x467f88 ?allocate_global_temporary_buffers@c_dynamic_render_targets@@SAXXZ
+// @address 0x47eda8 ?allocate_global_temporary_buffers@c_dynamic_render_targets@@SAXXZ
 void c_dynamic_render_targets::allocate_global_temporary_buffers() {
     rasterizer_dynamic_render_targets_allocate_for_size(384, 384);
 }
 #else
-// @address 0x58830 k_dynamic_render_target_tile_width
-// @address 0x58838 k_dynamic_render_target_tile_height
+// @address 0x596f8 k_dynamic_render_target_tile_width
+// @address 0x59700 k_dynamic_render_target_tile_height
 extern "C" {
 const double k_dynamic_render_target_tile_width = 48.0;
 const double k_dynamic_render_target_tile_height = (double)9.6f;
 }
-// @address 0x467d98 ?initialize@c_dynamic_render_targets@@SAXXZ
+// @address 0x47ebb8 ?initialize@c_dynamic_render_targets@@SAXXZ
 void c_dynamic_render_targets::initialize() {
     data_make_valid(m_targets);
     m_used_targets.set_all(-1);
     allocate_global_temporary_buffers();
 }
-// @address 0x467df0 ?allocate_target@c_dynamic_render_targets@@SAJW4e_render_target_type@@JJJJPAD@Z
+// @address 0x47ec10 ?allocate_target@c_dynamic_render_targets@@SAJW4e_render_target_type@@JJJJPAD@Z
 long c_dynamic_render_targets::allocate_target(e_render_target_type target_type, long width, long height, long old_index, long reference, char *name)
 {
     long target_index = -1;
@@ -261,7 +261,7 @@ static __forceinline c_rasterizer_texture_ref rasterizer_dynamic_render_targets_
     if (c_d3d_resource_allocator::create_texture(384, 384, 1, 0, (D3DFORMAT)0x18280186, 1, &texture, 0, 0, 0) >= 0) result = texture;
     return c_rasterizer_texture_ref(result);
 }
-// @address 0x467f88 ?allocate_global_temporary_buffers@c_dynamic_render_targets@@SAXXZ
+// @address 0x47eda8 ?allocate_global_temporary_buffers@c_dynamic_render_targets@@SAXXZ
 void c_dynamic_render_targets::allocate_global_temporary_buffers() {
     long tiles = (long)((float)ceil(k_dynamic_render_target_tile_width) * (float)ceil(k_dynamic_render_target_tile_height));
     g_rasterizer_albedo_texture = rasterizer_dynamic_render_targets_allocate_albedo();
@@ -283,7 +283,7 @@ void c_dynamic_render_targets::allocate_global_temporary_buffers() {
         384, 384, (D3DFORMAT)0x1a200187, (D3DMULTISAMPLE_TYPE)2, 0, FALSE, &g_rasterizer_normal_surface, &parameters);
 }
 #endif
-// @address 0x4883b0 dynamic_render_targets_set_accumulation_texture
+// @address 0x49f680 dynamic_render_targets_set_accumulation_texture
 extern "C" void dynamic_render_targets_set_accumulation_texture()
 {
     long target_index = c_dynamic_render_targets::m_used_targets[1];

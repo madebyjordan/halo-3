@@ -9,12 +9,12 @@
 #include "objects/object_datum.h"
 #include "units/motor_program_state.h"
 #include "animations/animation_control_data.h"
-// @address 0x3932f0 ?giant_scarab_activate@@YA_NJ@Z
-// @address 0x393350 giant_scarab_begin_buckle_animation
-// @address 0x393968 giant_scarab_reset_animation
-// @address 0x2fd460 ?snap_to_position@c_mixing_board_slider@@QAAXM@Z
-// @address 0xdc250 ?set_defaults@s_animation_control_data@@QAAXXZ
-// @address 0x79d458 ?g_mixing_board_definition_list@@3PAVc_mixing_board_definition@@A
+// @address 0x3a9210 ?giant_scarab_activate@@YA_NJ@Z
+// @address 0x3a9270 giant_scarab_begin_buckle_animation
+// @address 0x3a9888 giant_scarab_reset_animation
+// @address 0x3132f0 ?snap_to_position@c_mixing_board_slider@@QAAXM@Z
+// @address 0xec0a0 ?set_defaults@s_animation_control_data@@QAAXXZ
+// @address 0x7bd4a0 ?g_mixing_board_definition_list@@3PAVc_mixing_board_definition@@A
 #include "cseries/cseries.h"
 #include "math/real_math.h"
 #include "motor/motor_animation.h"
@@ -69,10 +69,10 @@ bool giant_scarab_activate(long object_index)
 
 template float t_short_fixed<13>::export_real() const;
 
-// @address 0x79d7dc k_mixing_board_slider_targets
+// @address 0x7bd824 k_mixing_board_slider_targets
 
-// @address 0xdc250 ?set_defaults@s_animation_control_data@@QAAXXZ
-// match: 0x393350: inline lets giant_scarab_begin_buckle_animation inline set_defaults; out of line the r30/r31 saves and 0x70 frame drop to 0x60
+// @address 0xec0a0 ?set_defaults@s_animation_control_data@@QAAXXZ
+// match: 0x3a9270: inline lets giant_scarab_begin_buckle_animation inline set_defaults; out of line the r30/r31 saves and 0x70 frame drop to 0x60
 #if defined(_XBOX) && !defined(__clang__)
 inline void s_animation_control_data::set_defaults()
 #else
@@ -192,7 +192,7 @@ static __forceinline float giant_locomotion_authored_duration(const c_animation_
     return result;
 }
 
-// @address 0x393740 ?giant_update_movement_speed@@YA_NJ@Z
+// @address 0x3a9660 ?giant_update_movement_speed@@YA_NJ@Z
 bool giant_update_movement_speed(long object_index)
 {
     s_giant_datum *g = giant_scarab_motor_get(object_index);
@@ -242,7 +242,7 @@ static __forceinline float giant_cycle_normalize(real_vector2d *v)
         giant_cycle_scale(v, 1.0f / length, v);
     return length;
 }
-// @address 0x393460 ?giant_build_locomotion_cycle@@YA_NJPAUs_giant_locomotion_cycle@@@Z
+// @address 0x3a9380 ?giant_build_locomotion_cycle@@YA_NJPAUs_giant_locomotion_cycle@@@Z
 bool giant_build_locomotion_cycle(long object_index, s_giant_locomotion_cycle *cycle)
 {
     unit_datum *giant = (unit_datum *)object_get_and_verify_type(object_index, NONE);
@@ -306,7 +306,7 @@ bool giant_build_locomotion_cycle(long object_index, s_giant_locomotion_cycle *c
     return result;
 }
 
-// @address 0x393a50 giant_scarab_update_animation_from_slider
+// @address 0x3a9970 giant_scarab_update_animation_from_slider
 extern "C" void giant_scarab_update_animation_from_slider(
     long object_index, s_giant_datum *motor, t_short_fixed<13> *weight, c_animation_manager *manager, bool suppress_events)
 {
@@ -340,7 +340,7 @@ static __forceinline s_giant_variant *giant_scarab_get_variant(long object_index
     return &(*animations)[giant->variant_index];
 }
 
-// @address 0x393b70 ?giant_update_buckling_state@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a9a90 ?giant_update_buckling_state@@YA_NJPAUs_animation_control_data@@@Z
 bool giant_update_buckling_state(long object_index, s_animation_control_data *control_data)
 {
     bool result = false;
@@ -471,7 +471,7 @@ bool giant_update_buckling_state(long object_index, s_animation_control_data *co
     return result;
 }
 
-// @address 0x394980 ?giant_scarab_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3aa8a0 ?giant_scarab_update@@YA_NJPAUs_animation_control_data@@@Z
 bool giant_scarab_update(long object_index, s_animation_control_data *control_data)
 {
     s_animation_control_data control;
@@ -501,7 +501,7 @@ bool giant_scarab_update(long object_index, s_animation_control_data *control_da
     return result;
 }
 
-// @address 0x3944e8 ?giant_update_animation_desires@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3aa408 ?giant_update_animation_desires@@YA_NJPAUs_animation_control_data@@@Z
 bool giant_update_animation_desires(long object_index, s_animation_control_data *control_data)
 {
     long locomotion_flags = 784;

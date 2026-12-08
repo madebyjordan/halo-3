@@ -20,10 +20,10 @@
 #include "units/unit_passenger_iterator.h"
 #include "phys/phys_collide.h"
 #include "tag_files/tag_types.h"
-// @address 0x40ea10 ?simulation_calculate_position_relevance@@YAMPBTreal_point3d@@MPBUs_simulation_view_telemetry_data@@@Z
-// @address 0x40eb58 ?simulation_write_definition_index@@YAXPBDPAVc_bitstream@@J@Z
-// @address 0x40ebd8 ?simulation_read_definition_index@@YAJPBDPAVc_bitstream@@@Z
-// @address 0x40ec70 ?object_is_dead_or_dying_biped@@YA_NJ@Z
+// @address 0x425518 ?simulation_calculate_position_relevance@@YAMPBTreal_point3d@@MPBUs_simulation_view_telemetry_data@@@Z
+// @address 0x425660 ?simulation_write_definition_index@@YAXPBDPAVc_bitstream@@J@Z
+// @address 0x4256e0 ?simulation_read_definition_index@@YAJPBDPAVc_bitstream@@@Z
+// @address 0x425778 ?object_is_dead_or_dying_biped@@YA_NJ@Z
 #include <math.h>
 #include "math/matrix_math.h"
 #include "phys/phys_base.h"
@@ -171,7 +171,7 @@ static __forceinline long entity_object_type(long index)
     return object_header_get(index)->object_type;
 }
 
-// @address 0x40e770 ?simulation_calculate_entity_relevance@@YAMJPBJMPBUs_simulation_view_telemetry_data@@PA_N@Z
+// @address 0x425278 ?simulation_calculate_entity_relevance@@YAMJPBJMPBUs_simulation_view_telemetry_data@@PA_N@Z
 float simulation_calculate_entity_relevance(long count, const long *indices, float distance, const s_simulation_view_telemetry_data *telemetry, bool *out)
 {
     float minimum_distance_squared = 3.402823466e+38f;
@@ -247,7 +247,7 @@ float simulation_calculate_entity_relevance(long count, const long *indices, flo
     return relevance;
 }
 
-// @address 0x40e9a0 simulation_calculate_event_relevance
+// @address 0x4254a8 simulation_calculate_event_relevance
 extern "C" float simulation_calculate_event_relevance(c_simulation_event_definition *definition,
     const c_replication_outgoing_event *event, float relevance, const s_simulation_view_telemetry_data *telemetry, bool *out)
 {
@@ -269,7 +269,7 @@ static __forceinline bool simulation_game_internal_limit_vector3d(real_vector3d 
     }
     return false;
 }
-// @address 0x40f0e0 ?simulation_calculate_velocity_for_velocity_adjustment@@YAXJPBTreal_point3d@@PBTreal_vector3d@@111PAT2@2@Z
+// @address 0x425be8 ?simulation_calculate_velocity_for_velocity_adjustment@@YAXJPBTreal_point3d@@PBTreal_vector3d@@111PAT2@2@Z
 void simulation_calculate_velocity_for_velocity_adjustment(long index, const real_point3d *position, const real_vector3d *forward,
     const real_vector3d *up, const real_vector3d *linear, const real_vector3d *angular, real_vector3d *new_linear,
     real_vector3d *new_angular)
@@ -342,7 +342,7 @@ static __forceinline void simulation_game_internal_set_acceleration(unit_datum *
     object->unit.seat_acceleration_reset_time = game_time;
 }
 // 0x40ed08
-// @address 0x40ed08 ?simulation_warp_object@@YAXJPBTreal_point3d@@PBTreal_vector3d@@111@Z
+// @address 0x425810 ?simulation_warp_object@@YAXJPBTreal_point3d@@PBTreal_vector3d@@111@Z
 void simulation_warp_object(long object_index, const real_point3d *position, const real_vector3d *forward, const real_vector3d *up,
     const real_vector3d *linear_velocity, const real_vector3d *angular_velocity)
 {
@@ -422,7 +422,7 @@ static __forceinline real_vector3d simulation_game_internal_vector_from_points(c
     return result;
 }
 
-// @address 0x40e340 ?simulation_apply_position_update@@YAXJJJPBTreal_point3d@@PBTreal_vector3d@@111@Z
+// @address 0x424e48 ?simulation_apply_position_update@@YAXJJJPBTreal_point3d@@PBTreal_vector3d@@111@Z
 void simulation_apply_position_update(long object_index, long context, long result, const real_point3d *position,
     const real_vector3d *forward, const real_vector3d *up, const real_vector3d *linear_velocity, const real_vector3d *angular_velocity)
 {
@@ -475,7 +475,7 @@ void simulation_apply_position_update(long object_index, long context, long resu
         simulation_warp_object(object_index, position, 0, 0, linear_velocity, angular_velocity);
         break;
     default:
-        // match: 0x40e340: unreachable hint omits dead branch check
+        // match: 0x424e48: unreachable hint omits dead branch check
         __assume(0);
     }
     if (result != 0 && ::game_engine_is_object_being_edited(object_index, (long *)(0)))
@@ -537,7 +537,7 @@ static __forceinline unsigned long simulation_game_internal_multiplayer_is_selec
     return _rotl(flags, 21) & 1;
 }
 
-// @address 0x40de30 ?simulation_evaluate_position_update@@YA?AW4e_simulation_game_position_update_result@@JW4e_simulation_game_position_update_context@@PBTreal_point3d@@PBTreal_vector3d@@222@Z
+// @address 0x424938 ?simulation_evaluate_position_update@@YA?AW4e_simulation_game_position_update_result@@JW4e_simulation_game_position_update_context@@PBTreal_point3d@@PBTreal_vector3d@@222@Z
 e_simulation_game_position_update_result simulation_evaluate_position_update(long object_index,
     e_simulation_game_position_update_context context, const real_point3d *position, const real_vector3d *forward, const real_vector3d *up,
     const real_vector3d *linear, const real_vector3d *angular)
@@ -617,7 +617,7 @@ e_simulation_game_position_update_result simulation_evaluate_position_update(lon
                 result = _simulation_game_position_update_result_adjust_velocity;
             break;
         default:
-            // match: 0x40de30: unreachable hint omits dead branch check
+            // match: 0x424938: unreachable hint omits dead branch check
             __assume(0);
         }
     }
@@ -655,7 +655,7 @@ e_simulation_game_position_update_result simulation_evaluate_position_update(lon
 }
 
 // Empty body per the March debug build (simulation_game_internal.obj).
-// @address 0x5bec98 ?gather_memory_stats@phys_ref_object@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x233de8 ?gather_memory_stats@phys_ref_object@@UBAXPAVphys_statistics_collector@@@Z
 void phys_ref_object::gather_memory_stats(phys_statistics_collector *) const
 {
 }

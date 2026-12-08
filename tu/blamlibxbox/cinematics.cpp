@@ -120,56 +120,56 @@ struct s_font_header;
 struct presentation_parameters : D3DPRESENT_PARAMETERS {};
 typedef char cinematic_presentation_size[(sizeof(void *) != 4 || ((sizeof(presentation_parameters) == 0x7c))) ? 1 : -1];
 
-// @address 0x8c4839 g_cinematic_lightmap_shadow_enabled
-// @address 0x11df8c0 g_cinematic_light_globals
-// @address 0x7f4310 g_object_marker_globals
+// @address 0x8e6895 g_cinematic_lightmap_shadow_enabled
+// @address 0x12020c0 g_cinematic_light_globals
+// @address 0x815390 g_object_marker_globals
 extern "C" {
 s_object_marker_globals g_object_marker_globals[2];
 }
-// @address 0x11df69c cinematic_new_globals
-// @address 0x11df6b8 cinematic_globals
+// @address 0x1201e9c cinematic_new_globals
+// @address 0x1201eb8 cinematic_globals
 __declspec(thread) s_cinematic_new_globals_definition *cinematic_new_globals;
 __declspec(thread) s_cinematic_globals_definition *cinematic_globals;
 extern "C" {
 __declspec(thread) s_cinematic_light_globals *g_cinematic_light_globals;
 }
-// @address 0x8c4694 g_rasterizer_device
-// @address 0x948f78 main_globals
-// @address 0x10b0 k_font_cache_vtable
-// @address 0x25888 k_observer_default_aspect_ratio
-// @address 0x74b910 g_havok_monitor_globals
-// @address 0x73042c g_interface_aspect_ratio_scaling
+// @address 0x8e66f0 g_rasterizer_device
+// @address 0x96afd8 main_globals
+// @address 0x10a0 k_font_cache_vtable
+// @address 0x258e8 k_observer_default_aspect_ratio
+// @address 0x76b940 g_havok_monitor_globals
+// @address 0x75042c g_interface_aspect_ratio_scaling
 extern "C" {
 real_vector2d g_interface_aspect_ratio_scaling = { 1.0f, 1.0f };
 }
-// @address 0x81da20 g_rasterizer_last_rectangles
+// @address 0x83f590 g_rasterizer_last_rectangles
 extern "C" {
 s_rasterizer_last_rectangles g_rasterizer_last_rectangles;
 }
-// @address 0x1401e8 g_controller_globals
-// @address 0x73a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
-// @address 0x8a1ed8 g_active_cinematic_zone_mask
+// @address 0x150258 g_controller_globals
+// @address 0x75a248 ?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A
+// @address 0x8c3f30 g_active_cinematic_zone_mask
 extern "C" {
 unsigned int g_active_cinematic_zone_mask;
 }
 // @flags /TP /O2 /Oc
-// @address 0x18fef0 ?draw_quad@@YAXPATrectangle2d@@K@Z
-// @address 0x1d6ec8 ?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z
-// @address 0x23f9f8 ?cinematic_set_title_delayed@@YAXFM@Z
-// @address 0x23fe10 ?cinematic_move_attached_objects@@YAXJJJJ@Z
-// @address 0x240fe8 ?cinematic_destroy@@YAXXZ
-// @address 0x2415e8 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x2416c0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x241798 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x454b58 ?XMMatrixLookToLH@@YA?AU_XMMATRIX@@U__vector4@@00@Z
-// @address 0x2401d8 cinematic_compute_letterbox_coverage
-// @address 0x191118 ?cinematic_clear_letterbox_bars@@YAX_N@Z
+// @address 0x19fb38 ?draw_quad@@YAXPATrectangle2d@@K@Z
+// @address 0x1e6d20 ?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z
+// @address 0x2505a8 ?cinematic_set_title_delayed@@YAXFM@Z
+// @address 0x2509c0 ?cinematic_move_attached_objects@@YAXJJJJ@Z
+// @address 0x251b98 ?cinematic_destroy@@YAXXZ
+// @address 0x252198 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x252270 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x252348 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x46b970 ?XMMatrixLookToLH@@YA?AU_XMMATRIX@@U__vector4@@00@Z
+// @address 0x250d88 cinematic_compute_letterbox_coverage
+// @address 0x1a0df8 ?cinematic_clear_letterbox_bars@@YAX_N@Z
 typedef unsigned int uint;
 
 struct s_cinematics_wchar_string { wchar_t characters[256]; };
 
 
-// @address 0x7831f4 g_cinematic_light_globals_allocator
+// @address 0x7a3234 g_cinematic_light_globals_allocator
 
 // 0x23f4f0
 
@@ -208,13 +208,13 @@ void __tls_set_g_cinematic_globals_allocator(void *value)
     game_time_globals = (game_time_globals_definition *)value;
 }
 
-// @address 0x23f350 __tls_set_g_cinematic_light_globals_allocator
+// @address 0x24ff00 __tls_set_g_cinematic_light_globals_allocator
 extern "C" void __tls_set_g_cinematic_light_globals_allocator(void *value)
 {
     g_cinematic_light_globals = static_cast<s_cinematic_light_globals *>(value);
 }
 
-// @address 0x23f360 cinematic_initialize
+// @address 0x24ff10 cinematic_initialize
 extern "C" void cinematic_initialize(void)
 {
     cinematic_globals = (s_cinematic_globals_definition *)g_cinematic_globals_allocator.reserve_memory("cinematic globals", 0,
@@ -230,12 +230,12 @@ extern "C" void cinematic_initialize(void)
     cinematic_new_globals->scene_tag_index = -1;
 }
 
-// @address 0x5bec98 ?cinematic_dispose@@YAXXZ
+// @address 0x233de8 ?cinematic_dispose@@YAXXZ
 void cinematic_dispose()
 {
 }
 
-// @address 0x23f448 ?cinematic_initialize_for_new_map@@YAXXZ
+// @address 0x24fff8 ?cinematic_initialize_for_new_map@@YAXXZ
 void cinematic_initialize_for_new_map()
 {
     s_cinematic_globals_definition *globals = cinematic_globals;
@@ -257,7 +257,7 @@ void cinematic_dispose_from_old_map()
     cinematic_globals->old_map_active = false;
 }
 
-// @address 0x23f4f0 cinematic_update_activation
+// @address 0x2500a0 cinematic_update_activation
 extern "C" void cinematic_update_activation(const s_game_non_bsp_zone_set *old_zone_set, const s_game_non_bsp_zone_set *new_zone_set,
     c_scenario_resource_registry *pending_zone_registry)
 {
@@ -288,9 +288,9 @@ extern "C" void cinematic_update_activation(const s_game_non_bsp_zone_set *old_z
 }
 
 // 0x23f728
-// @address 0x23f728 cinematic_stop
+// @address 0x2502d8 cinematic_stop
 // 0x23f5e0
-// @address 0x23f5e0 cinematic_start
+// @address 0x250190 cinematic_start
 static __forceinline void cinematics1_object_set_custom_animations_prevent_lipsync_head_movement(bool enable)
 {
     object_globals->custom_animations_prevent_lipsync_head_movement = enable;
@@ -375,7 +375,7 @@ extern "C" void cinematic_stop(void)
 
 enum e_sound_pause_state;
 
-// @address 0x23f818 cinematic_set_paused
+// @address 0x2503c8 cinematic_set_paused
 extern "C" void cinematic_set_paused(unsigned char pause_requested)
 {
     unsigned char cinematic_running;
@@ -462,7 +462,7 @@ void cinematic_move_attached_objects(long parent_object_index, long old_marker_n
     }
 }
 
-// @address 0x23ff48 cinematic_predict_sounds_in_range
+// @address 0x250af8 cinematic_predict_sounds_in_range
 extern "C" void cinematic_predict_sounds_in_range(s_cinematic_scene *scene, int target_shot_index, int first_frame, int end_frame)
 {
     if (scene != 0 && target_shot_index >= 0 && target_shot_index < scene->shots.count) {
@@ -480,13 +480,13 @@ extern "C" void cinematic_predict_sounds_in_range(s_cinematic_scene *scene, int 
     }
 }
 
-// @address 0x23ffd8 cinematic_predict_shot_sounds
+// @address 0x250b88 cinematic_predict_shot_sounds
 extern "C" void cinematic_predict_shot_sounds(s_cinematic_scene *scene, long shot_index, long end_frame, void *unused)
 {
     cinematic_predict_sounds_in_range(scene, shot_index, 0, end_frame);
 }
 
-// @address 0x23ffe8 cinematic_get_skip_fade
+// @address 0x250b98 cinematic_get_skip_fade
 float cinematic_get_skip_fade(void)
 {
     float fraction = (float)(game_time_globals->time - cinematic_globals->start_time) * 0.1f;
@@ -499,7 +499,7 @@ float cinematic_get_skip_fade(void)
     return fraction;
 }
 
-// @address 0x240050 cinematic_can_skip
+// @address 0x250c00 cinematic_can_skip
 bool cinematic_can_skip(void)
 {
     bool result = false;
@@ -518,7 +518,7 @@ bool cinematic_can_skip(void)
     return result;
 }
 
-// @address 0x240830 subtitle_set
+// @address 0x2513e0 subtitle_set
 void subtitle_set(long string_id, float delay_seconds)
 {
     bool found = false;
@@ -539,7 +539,7 @@ void subtitle_set(long string_id, float delay_seconds)
 }
 
 
-// @address 0x240a28 ?cinematic_object_create_from_cinematic_scene@@YAXPBD@Z
+// @address 0x2515d8 ?cinematic_object_create_from_cinematic_scene@@YAXPBD@Z
 void cinematic_object_create_from_cinematic_scene(const char *name)
 {
     if (cinematic_new_globals->scene_tag_index != -1)
@@ -581,7 +581,7 @@ void cinematic_object_create_from_cinematic_scene(const char *name)
     }
 }
 
-// @address 0x240b88 cinematic_object_get
+// @address 0x251738 cinematic_object_get
 long cinematic_object_get(const char *name)
 {
     long result = -1;
@@ -596,7 +596,7 @@ long cinematic_object_get(const char *name)
     return result;
 }
 
-// @address 0x240c08 cinematic_object_get_from_scene
+// @address 0x2517b8 cinematic_object_get_from_scene
 extern "C" long cinematic_object_get_from_scene(long handle)
 {
     long result = -1;
@@ -617,7 +617,7 @@ extern "C" long cinematic_object_get_from_scene(long handle)
     return result;
 }
 
-// @address 0x240cf8 cinematic_object_get_unit
+// @address 0x2518a8 cinematic_object_get_unit
 long cinematic_object_get_unit(const char *name)
 {
     long result = -1;
@@ -635,7 +635,7 @@ long cinematic_object_get_unit(const char *name)
     return result;
 }
 
-// @address 0x240dc8 cinematic_object_get_scenery
+// @address 0x251978 cinematic_object_get_scenery
 long cinematic_object_get_scenery(const char *name)
 {
     long result = -1;
@@ -657,7 +657,7 @@ long cinematic_object_get_scenery(const char *name)
 }
 
 
-// @address 0x240ea0 ?cinematic_object_destroy_internal@@YAXJ@Z
+// @address 0x251a50 ?cinematic_object_destroy_internal@@YAXJ@Z
 void cinematic_object_destroy_internal(long index)
 {
     long object_index = cinematic_new_globals->entries[index].object_index;
@@ -685,7 +685,7 @@ void cinematic_destroy()
     cinematic_new_globals->current_shot = 0;
 }
 
-// @address 0x2411e8 cinematic_reset_groups
+// @address 0x251d98 cinematic_reset_groups
 extern "C" void cinematic_reset_groups(void)
 {
     cinematic_new_globals->group_count = 0;
@@ -708,7 +708,7 @@ extern "C" void cinematic_reset_groups(void)
     }
 }
 
-// @address 0x241478 cinematic_iterate_shots
+// @address 0x252028 cinematic_iterate_shots
 extern "C" void cinematic_iterate_shots(long ticks, cinematics_shot_proc_t shot_proc, void *user_data)
 {
     long cinematic_tag_index = cinematic_new_globals->current_scene;
@@ -752,7 +752,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     &__tls_set_g_cinematic_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x2415e8: alignment_bits==0 assumption folds the forwarded argument to li r7,0
+    // match: 0x252198: alignment_bits==0 assumption folds the forwarded argument to li r7,0
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_register_member(3, name, type, size, alignment_bits,
         __tls_set_g_game_time_globals_allocator, 0, 0);
@@ -760,7 +760,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x241688 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x252238 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_cinematic_globals_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -772,7 +772,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     &__tls_set_g_cinematic_new_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x2416c0: alignment_bits==0 assumption folds the forwarded argument to li r7,0
+    // match: 0x252270: alignment_bits==0 assumption folds the forwarded argument to li r7,0
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_register_member(3, name, type, size, alignment_bits,
         __tls_set_g_object_globals_allocator, 0, 0);
@@ -780,7 +780,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x241760 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x252310 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_cinematic_new_globals_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -792,7 +792,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     &__tls_set_g_cinematic_light_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x241798: alignment_bits==0 assumption folds the forwarded argument to li r7,0
+    // match: 0x252348: alignment_bits==0 assumption folds the forwarded argument to li r7,0
     __assume(alignment_bits == 0);
     long member = restricted_memory_register_member(&g_restricted_regions[3], name, type, size, alignment_bits,
         __tls_set_g_cinematic_light_globals_allocator, 0, 0);
@@ -809,7 +809,7 @@ static __forceinline bool cinematics_structure_active(long index)
     return index < 32 && ((1UL << index) & g_active_cinematic_zone_mask) != 0;
 }
 
-// @address 0x301498 cinematic_activate_scene_object
+// @address 0x317340 cinematic_activate_scene_object
 extern "C" void cinematic_activate_scene_object(long cinematic_index, long scene_index, long scene_object_index)
 {
     s_cinematic_scene *scene = scripted_camera_get_scene(cinematic_index, scene_index);
@@ -842,7 +842,7 @@ static __forceinline int cinematics_subtitle_range_0(int x)
     if ((x >= 12)) return 1;
     return 0;
 }
-// @address 0x2400c8 ?subtitle_should_render@@YA_NXZ
+// @address 0x250c78 ?subtitle_should_render@@YA_NXZ
 bool subtitle_should_render(void)
 {
     int raw_scenario_language;
@@ -887,7 +887,7 @@ bool subtitle_should_render(void)
 }
 
 
-// @address 0x1d74b8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x1e7310 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_cinematic_globals_allocator>::deallocate(void *allocation)
 {
@@ -895,7 +895,7 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x3332f0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x3491b8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_cinematic_new_globals_allocator>::deallocate(void *allocation)
 {
@@ -905,14 +905,14 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
 }
 
 extern "C" {
-// @address 0x7831dc g_cinematic_globals_allocator
-// @address 0x708148 ??__Eg_cinematic_globals_allocator@@YAXXZ
-// @address 0x70bd00 ??__Fg_cinematic_globals_allocator@@YAXXZ
+// @address 0x7a321c g_cinematic_globals_allocator
+// @address 0x71e310 ??__Eg_cinematic_globals_allocator@@YAXXZ
+// @address 0x721ed0 ??__Fg_cinematic_globals_allocator@@YAXXZ
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_cinematic_globals_allocator> g_cinematic_globals_allocator;
-// @address 0x7831e8 g_cinematic_new_globals_allocator
-// @address 0x708158 ??__Eg_cinematic_new_globals_allocator@@YAXXZ
-// @address 0x70bd18 ??__Fg_cinematic_new_globals_allocator@@YAXXZ
+// @address 0x7a3228 g_cinematic_new_globals_allocator
+// @address 0x71e320 ??__Eg_cinematic_new_globals_allocator@@YAXXZ
+// @address 0x721ee8 ??__Fg_cinematic_new_globals_allocator@@YAXXZ
 t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_cinematic_new_globals_allocator> g_cinematic_new_globals_allocator;
 }
@@ -970,7 +970,7 @@ extern "C" float cinematic_compute_letterbox_coverage(void)
 }
 
 
-// @address 0x448150 cinematic_get_letterbox_coverage
+// @address 0x45ed28 cinematic_get_letterbox_coverage
 extern "C" void cinematic_get_letterbox_coverage(presentation_parameters *parameters) {
  memset(parameters,0,sizeof(*parameters));
  parameters->BackBufferWidth=c_rasterizer::render_globals.width;
@@ -1118,9 +1118,9 @@ static __forceinline XMMATRIX cinematics_matrix_transpose(XMMATRIX M)
     MT.r[3] = __vmrglw(P.r[2], P.r[3]);
     return MT;
 }
-// @address 0x2588c k_widescreen_aspect_ratio
-// @address 0x5884c k_cinematics_perspective_m22
-// @address 0x58848 k_cinematics_perspective_m32
+// @address 0x258ec k_widescreen_aspect_ratio
+// @address 0x59714 k_cinematics_perspective_m22
+// @address 0x59710 k_cinematics_perspective_m32
 #if !defined(_XBOX) || defined(__clang__)
 const float k_widescreen_aspect_ratio = 1.77777779f;
 const float k_cinematics_perspective_m22 = 1.00010002f;
@@ -1161,7 +1161,7 @@ static __forceinline XMMATRIX cinematics_matrix_look_at(XMVECTOR EyePosition, XM
     return M;
 }
 
-// @address 0x451878 chud_draw_loading_setup_view
+// @address 0x468690 chud_draw_loading_setup_view
 extern "C" void chud_draw_loading_setup_view(void *, const real_vector3d *position, const real_vector3d *focus)
 {
     XMVECTOR eye = cinematics_vector_set(position->i, position->j, position->k, 0.0f);
@@ -1278,10 +1278,10 @@ static __forceinline long cinematics_first_active_user()
     return result;
 }
 
-// @address 0x487830 cinematic_reset_scene_and_show_chud
+// @address 0x49eb00 cinematic_reset_scene_and_show_chud
 extern "C" void cinematic_reset_scene_and_show_chud(void)
 {
-    // match: 0x487830: pointer __restrict qualifier prevents alias reload
+    // match: 0x49eb00: pointer __restrict qualifier prevents alias reload
     s_cinematic_new_globals_definition * __restrict globals = cinematic_new_globals;
     globals->scene_tag_index = -1;
     globals->current_shot = 0;
@@ -1290,7 +1290,7 @@ extern "C" void cinematic_reset_scene_and_show_chud(void)
     }
 }
 
-// @address 0x23f8c0 main_loading_get_action
+// @address 0x250470 main_loading_get_action
 
 extern "C" bool main_loading_get_action(void)
 {
@@ -1327,7 +1327,7 @@ extern "C" bool main_loading_get_action(void)
     }
     return result;
 }
-// @address 0x4549e8 ?XMScalarSinCos@@YAXPAM0M@Z
+// @address 0x46b800 ?XMScalarSinCos@@YAXPAM0M@Z
 
 // @address 0xe40 k_xmscalar_sincos_sin2_coeffs
 // @address 0xe80 k_xmscalar_sincos_cos2_coeffs
@@ -1382,7 +1382,7 @@ void XMScalarSinCos(float *pSin, float *pCos, float Value)
 }
 
 
-// @address 0x241058 cinematic_setup_scene_groups
+// @address 0x251c08 cinematic_setup_scene_groups
 extern "C" void cinematic_setup_scene_groups(long scene_index)
 {
     cinematic_reset_groups();
@@ -1423,7 +1423,7 @@ extern "C" void cinematic_setup_scene_groups(long scene_index)
 }
 
 
-// @address 0x119858 cinematic_update
+// @address 0x129720 cinematic_update
 extern "C" void cinematic_update(void)
 {
     bool subtitle_done = false;
@@ -1441,7 +1441,7 @@ extern "C" void cinematic_update(void)
     float gain = 1.0f;
     long start_frame;
     if (cinematic_globals) {
-        // match: 0x119858: pointer __restrict qualifier prevents alias reload
+        // match: 0x129720: pointer __restrict qualifier prevents alias reload
         struct scenario *__restrict scenario = global_scenario;
         if (cinematic_globals->letterbox_closing || cinematic_globals->letterbox_fraction > 0.0f) {
             float fraction;
@@ -1537,7 +1537,7 @@ static __forceinline long cinematic_render_layout_value(long user_index)
     return entry->message_row_count;
 }
 
-// @address 0x1349a8 chud_messaging_manager_update_messages
+// @address 0x144918 chud_messaging_manager_update_messages
 extern "C" void chud_messaging_manager_update_messages(c_chud_messaging_manager *data, long user_index)
 {
     long found_index = -1;
@@ -1625,7 +1625,7 @@ static __forceinline bool cinematics_weapon_unit_is_dead(const unit_datum *unit)
     return ((unit->object.damage_flags >> 2) & 1) != 0;
 }
 
-// @address 0x23faa8 ?cinematic_create_and_attach_players_weapon@@YAXJJJ@Z
+// @address 0x250658 ?cinematic_create_and_attach_players_weapon@@YAXJJJ@Z
 void cinematic_create_and_attach_players_weapon(long object_index, long parent_marker, long child_marker)
 {
     if (object_index == -1)
@@ -1719,7 +1719,7 @@ void cinematic_create_and_attach_players_weapon(long object_index, long parent_m
     }
 }
 
-// @address 0x2402a0 cinematic_compute_letterbox_bars
+// @address 0x250e50 cinematic_compute_letterbox_bars
 extern "C" void cinematic_compute_letterbox_bars(rectangle2d *bounds, rectangle2d *top_bar, rectangle2d *bottom_bar)
 {
     rectangle2d fullscreen_bounds;
@@ -1769,13 +1769,13 @@ static const float k_cinematics_subtitle_fade_time = 1.5f;
 
 static __forceinline long cinematics_subtitle_bound(short value)
 {
-    // match: 0x2403e8: zero-bit rotate keeps rotlwi+extsh lowering for the bound conversion
+    // match: 0x250f98: zero-bit rotate keeps rotlwi+extsh lowering for the bound conversion
     return (short)_rotl(value, 0);
 }
 
 static inline long cinematics_subtitle_top(unsigned short value)
 {
-    // match: 0x2403e8: zero-bit rotate keeps rotlwi+extsh lowering for the top conversion
+    // match: 0x250f98: zero-bit rotate keeps rotlwi+extsh lowering for the top conversion
     return (short)_rotl(value, 0);
 }
 
@@ -1789,7 +1789,7 @@ static __forceinline float cinematics_subtitle_alpha(const s_cinematic_subtitle 
     return alpha;
 }
 
-// @address 0x2403e8
+// @address 0x250f98
 void subtitle_render()
 {
     if (subtitle_should_render())
@@ -1975,7 +1975,7 @@ static __forceinline void cinematics_fix_degenerate_title_bounds(rectangle2d *bo
     }
 }
 
-// @address 0x1909c0 cinematic_render
+// @address 0x1a06a0 cinematic_render
 extern "C" void cinematic_render(bool unused, bool render_titles)
 {
     if (cinematic_globals)
@@ -2103,7 +2103,7 @@ extern "C" void cinematic_render(bool unused, bool render_titles)
 }
 
 
-// @address 0x2408e0 ?cinematic_object_create@@YAJPBDJJW4e_scene_object_type@@@Z
+// @address 0x251490 ?cinematic_object_create@@YAJPBDJJW4e_scene_object_type@@@Z
 long cinematic_object_create(const char *name, long variant_name, long definition_index, e_scene_object_type object_type)
 {
     long index = -1;
@@ -2126,7 +2126,7 @@ long cinematic_object_create(const char *name, long variant_name, long definitio
             placement.position = *global_origin3d;
             placement.model_variant_index = variant_name;
             s_cinematics_name_entry *entry = &globals->entries[index];
-            // match: 0x2408e0: value range assumption guides branch lowering
+            // match: 0x251490: value range assumption guides branch lowering
             __assume(entry != 0);
             entry->object_index = object_new(&placement);
             csstrnzcpy(cinematic_new_globals->entries[index].name, name, 32);

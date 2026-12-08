@@ -116,7 +116,7 @@ static void bitmap_xenon_element_to_host(long format, const unsigned char *sourc
     }
 }
 #endif
-// @address 0x15feb8 ?bitmap_2d_xenon_get_real_pixel@@YA?ATreal_argb_color@@PBUbitmap_data@@PAXPBTreal_point2d@@JJ_N@Z
+// @address 0x16ff28 ?bitmap_2d_xenon_get_real_pixel@@YA?ATreal_argb_color@@PBUbitmap_data@@PAXPBTreal_point2d@@JJ_N@Z
 real_argb_color bitmap_2d_xenon_get_real_pixel(const bitmap_data *bitmap,void *texture_data,
     const real_point2d *point,long slice,long level,bool clamp)
 {

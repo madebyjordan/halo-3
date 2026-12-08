@@ -2,7 +2,7 @@
 // @flags /TP /O2 /Oc
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
-// match: 0x156de0: keep the prior declaration before the helper definitions; check 7 lost provenance without it.
+// match: 0x166e50: keep the prior declaration before the helper definitions; check 7 lost provenance without it.
 #include "visibility/visibility_test.h"
 
 
@@ -23,7 +23,7 @@ static __forceinline __vector4 visibility_test_negate(__vector4 v)
     return __vxor(v, sign_mask);
 }
 
-// @address 0x156de0 ?visibility_volume_test_sphere_vmx@@YAJU__vector4@@0000000@Z
+// @address 0x166e50 ?visibility_volume_test_sphere_vmx@@YAJU__vector4@@0000000@Z
 long visibility_volume_test_sphere_vmx(__vector4 center, __vector4 radius, __vector4 plane0, __vector4 plane1,
     __vector4 plane2, __vector4 plane3, __vector4 plane4, __vector4 plane5)
 {

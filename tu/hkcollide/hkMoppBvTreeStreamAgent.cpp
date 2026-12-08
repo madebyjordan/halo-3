@@ -1,9 +1,9 @@
 // hkcollide/hkMoppBvTreeStreamAgent.obj: from the records 0x6289c8 0x636f40 0x637028
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x637028 ?register_agent@phys_bvh_tree_stream_agent@@SAXPAVphys_dispatcher@@@Z
-// @address 0x6289c8 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_bvh_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x636f40 ?static_sweep_cast@?$phys_symmetric_agent_linear_cast@Vphys_bvh_tree_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x64d0f8 ?register_agent@phys_bvh_tree_stream_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x633be8 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_bvh_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x64d010 ?static_sweep_cast@?$phys_symmetric_agent_linear_cast@Vphys_bvh_tree_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
 #include "phys/phys_math.h"

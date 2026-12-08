@@ -1,9 +1,9 @@
 // hkcollide/hkPredGskfAgent.obj: from the records 0x630760 0x630800 0x630870
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x630760 ?create_pred_simplex_agent@phys_pred_simplex_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x630800 ?register_agent@phys_pred_simplex_agent@@SAXPAVphys_dispatcher@@@Z
-// @address 0x630870 ?process_collision@phys_pred_simplex_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x646868 ?create_pred_simplex_agent@phys_pred_simplex_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x646908 ?register_agent@phys_pred_simplex_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x646978 ?process_collision@phys_pred_simplex_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>

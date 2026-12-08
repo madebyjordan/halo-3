@@ -1,15 +1,15 @@
 // blamlibxbox/hs_runtime.obj: from the records 0xaacd8 0xaada8 0xaaf90 0xab1d8 0xab278 0xab580 0xab6c8 0xab760 0xab8a0 0xaba10 0xabb28 0xabbb8 0xd43f0 0xd4560 0xd45d0 0xd4648 0xd4a60 0x111c60 0x120138 0x24b9e0 0x24b9f8 0x24ba10 0x24ba28 0x24ba50 0x24bd38 0x24bf70 0x24c1e8 0x24c430 0x24c510 0x24c7f8 0x24c8c0 0x24c930 0x24c970 0x24c9b0 0x24c9e8 0x24ca38 0x24cab8 0x24cc40 0x24ce10 0x24cfe8 0x24d098 0x24d160 0x24d250 0x24d2f0 0x24d348 0x24d840 0x24d940 0x24dac0 0x24dc70 0x24dd40 0x24de30 0x24de50 0x24de78 0x24deb0 0x24ded8 0x24def8 0x24df28 0x24df50 0x24df70 0x24df80 0x24df98 0x24e020 0x24e078 0x24e1f8 0x24e598 0x24e988 0x24e9f8 0x24ebc0 0x24ec60 0x24ec80 0x24ed20 0x24ed40 0x24ede0 0x24ee00 0x24eea0 0x24eec0 0x24ef60 0x24ef78 0x2b5e50 0x2b64a8 0x2bc4b8 0x2dc210 0x32fe48
-// @address 0x11df66c g_hs_thread_deterministic_data
+// @address 0x1201e6c g_hs_thread_deterministic_data
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x11df750 g_hs_runtime_globals
-// @address 0x11df88c g_hs_thread_tracking_data
-// @address 0x11df8c4 g_hs_thread_non_deterministic_data
-// @address 0x11df7c8 g_hs_global_data
-// @address 0x11df888 g_hs_distributed_global_data
-// @address 0x24e988 ?hs_scripting_kill_running_thread@@YAXJ@Z
-// @address 0x24dd40 ?hs_find_thread_by_name@@YAJPBD@Z
-// @address 0x32fe48 ?__tls_set_g_hs_runtime_globals_allocator@@YAXPAX@Z
+// @address 0x1201f50 g_hs_runtime_globals
+// @address 0x120208c g_hs_thread_tracking_data
+// @address 0x12020c4 g_hs_thread_non_deterministic_data
+// @address 0x1201fc8 g_hs_global_data
+// @address 0x1202088 g_hs_distributed_global_data
+// @address 0x25fdc8 ?hs_scripting_kill_running_thread@@YAXJ@Z
+// @address 0x25f180 ?hs_find_thread_by_name@@YAJPBD@Z
+// @address 0x345d10 ?__tls_set_g_hs_runtime_globals_allocator@@YAXPAX@Z
 
 extern "C" {
     #include "objects/object_scripting_tls.h"
@@ -135,17 +135,17 @@ static __forceinline hs_global_runtime *hs_runtime_global_get(long global_index)
 }
 }
 
-// @address 0xaada8 ?hs_thread_new@@YAJW4e_hs_thread_type@@J_N@Z
+// @address 0xbab88 ?hs_thread_new@@YAJW4e_hs_thread_type@@J_N@Z
 
-// @address 0xab1d8 ?hs_thread_format@@YAPBDJ@Z
+// @address 0xbafb8 ?hs_thread_format@@YAPBDJ@Z
 
-// @address 0xabb28 ?hs_thread_delete@@YAXJ_N@Z
+// @address 0xbb908 ?hs_thread_delete@@YAXJ_N@Z
 
 
 
-// @address 0x24cfe8 ?hs_runtime_dispose_from_old_map@@YAXXZ
+// @address 0x25e428 ?hs_runtime_dispose_from_old_map@@YAXXZ
 
-// @address 0x24ef60 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_runtime_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2603a0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_runtime_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 
 // grown: 0xd45d0 0x24c8c0 0x24ca38 0x24d840 0x24d940 0x24de50 0x24de78 0x24deb0 0x24def8 0x24df28 0x24df50 0x24df70
 
@@ -153,9 +153,9 @@ static __forceinline hs_global_runtime *hs_runtime_global_get(long global_index)
 
 
 
-// @address 0x24c930 ?hs_inspect_real@@YAXFJPADJ@Z
+// @address 0x25dd70 ?hs_inspect_real@@YAXFJPADJ@Z
 
-// @address 0x24c9b0 ?hs_inspect_long_integer@@YAXFJPADJ@Z
+// @address 0x25ddf0 ?hs_inspect_long_integer@@YAXFJPADJ@Z
 
 static __forceinline hs_thread *hs_runtime_script_thread_get(long thread_index)
 {
@@ -186,7 +186,7 @@ static __forceinline long hs_runtime_long_to_boolean(long value)
     return result.long_value;
 }
 
-// @address 0x24e1f8 ?hs_global_reconcile_read@@YAXF@Z
+// @address 0x25f638 ?hs_global_reconcile_read@@YAXF@Z
 
 // natural: 0xd45d0 (grown)
 
@@ -205,13 +205,13 @@ static __forceinline float hs_runtime_ticks_to_seconds(long ticks)
 
 
 extern "C" {
-// @address 0x7ead10 g_hs_typecasting_table
+// @address 0x80bd90 g_hs_typecasting_table
 long (*g_hs_typecasting_table[83][83])(long);
 }
 
-// @address 0x7ead0a debug_globals
+// @address 0x80bd8a debug_globals
 bool debug_globals;
-// @address 0x7ead0b debug_scripting
+// @address 0x80bd8b debug_scripting
 bool debug_scripting;
 static __forceinline long hs_runtime_object_name_to_object(long thread, short name)
 {
@@ -221,7 +221,7 @@ static __forceinline long hs_runtime_object_name_to_object(long thread, short na
     else result = -1;
     return result;
 }
-// @address 0xaacd8 hs_runtime_internal_evaluate
+// @address 0xbaab8 hs_runtime_internal_evaluate
 extern "C" long hs_runtime_internal_evaluate(long expression_index)
 {
     long result = -1;
@@ -270,7 +270,7 @@ long hs_thread_new(e_hs_thread_type type, long script_index, bool deterministic)
     return thread_index;
 }
 
-// @address 0xaaf90 ?hs_evaluate@@YA_NJJUhs_destination_pointer@@PAJ@Z
+// @address 0xbad70 ?hs_evaluate@@YA_NJJUhs_destination_pointer@@PAJ@Z
 namespace {
 static __forceinline hs_thread *hs_runtime_evaluate_thread_get(long thread_index)
 {
@@ -378,7 +378,7 @@ static __forceinline long hs_runtime_syntax_get_nth(long expression_index, short
     return expression_index;
 }
 }
-// @address 0xab580 ?hs_evaluate_begin@@YAXFJ_N@Z
+// @address 0xbb360 ?hs_evaluate_begin@@YAXFJ_N@Z
 void hs_evaluate_begin(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -416,7 +416,7 @@ static __forceinline hs_stack_frame *hs_runtime_main_frame_get(hs_thread *thread
     return (hs_stack_frame *)(thread->stack + thread->stack_offset);
 }
 
-// @address 0xab278 ?hs_thread_main@@YAXJ@Z
+// @address 0xbb058 ?hs_thread_main@@YAXJ@Z
 void hs_thread_main(long thread_index)
 {
     hs_thread *thread = hs_runtime_main_thread_get(thread_index);
@@ -495,7 +495,7 @@ void hs_thread_main(long thread_index)
     globals->executing_thread_index = -1;
 }
 
-// @address 0xab6c8 hs_destination_get_pointer
+// @address 0xbb4a8 hs_destination_get_pointer
 extern "C" long *hs_destination_get_pointer(hs_thread *thread, hs_destination_pointer destination)
 {
     switch (destination.destination_type)
@@ -509,20 +509,20 @@ extern "C" long *hs_destination_get_pointer(hs_thread *thread, hs_destination_po
     case _hs_destination_thread_result:
         return &thread->result;
     default:
-        // match: 0xab6c8: unreachable hint omits dead branch check
+        // match: 0xbb4a8: unreachable hint omits dead branch check
         __assume(0);
     }
 }
 
 
-// @rdata 0x82034174..0x82034188
+// @rdata 0x82034764..0x82034778
 static const short k_hs_object_cast_type_masks[10] =
 {
     -1, 0x1003, 2, 4, 0x190, 0x40, 0x2000, 0, 0, 0
 };
 // @rdata-end
 
-// @address 0x341c8 k_hs_value_type_sizes
+// @address 0x347c8 k_hs_value_type_sizes
 #if !defined(_XBOX) || defined(__clang__)
 const short k_hs_value_type_sizes[k_hs_type_count] =
 {
@@ -532,7 +532,7 @@ const short k_hs_value_type_sizes[k_hs_type_count] =
 };
 #endif
 
-// @address 0xab760 ?hs_evaluate_equality@@YAXFJ_N@Z
+// @address 0xbb540 ?hs_evaluate_equality@@YAXFJ_N@Z
 void hs_evaluate_equality(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -552,7 +552,7 @@ void hs_evaluate_equality(short function_index, long thread_index, bool initiali
     }
 }
 
-// @address 0xab8a0 ?hs_return@@YAXJJ@Z
+// @address 0xbb680 ?hs_return@@YAXJJ@Z
 void hs_return(long thread_index, long value)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -574,7 +574,7 @@ void hs_return(long thread_index, long value)
     hs_runtime_script_pop_frame(thread_index);
 }
 
-// @address 0xaba10 ?hs_cast@@YAJJFFJ@Z
+// @address 0xbb7f0 ?hs_cast@@YAJJFFJ@Z
 long hs_cast(long thread, short actual_type, short desired_type, long value)
 {
     long result = 0;
@@ -616,13 +616,13 @@ void hs_thread_delete(long thread_index, bool internal)
     ::datum_delete((s_data_array *)g_hs_thread_deterministic_data, thread_index);
 }
 
-// @address 0xd4560 ?hs_thread_iterator_new@@YAXPIAUs_hs_thread_iterator@@@Z
+// @address 0xe43b0 ?hs_thread_iterator_new@@YAXPIAUs_hs_thread_iterator@@@Z
 static __forceinline hs_syntax_node *hs_runtime_set_syntax_get(long index)
 {
     return (hs_syntax_node *)hs_runtime_syntax_get(index);
 }
 
-// @address 0xabbb8 ?hs_evaluate_inequality@@YAXFJ_N@Z
+// @address 0xbb998 ?hs_evaluate_inequality@@YAXFJ_N@Z
 
 void hs_evaluate_inequality(short function_index, long thread_index, bool initialize)
 {
@@ -684,7 +684,7 @@ void hs_evaluate_inequality(short function_index, long thread_index, bool initia
     }
 }
 
-// match: 0xd4560: pointer __restrict qualifier prevents alias reload
+// match: 0xe43b0: pointer __restrict qualifier prevents alias reload
 void hs_thread_iterator_new(s_hs_thread_iterator *__restrict iterator)
 {
     if (g_hs_runtime_globals->initialized) {
@@ -696,7 +696,7 @@ void hs_thread_iterator_new(s_hs_thread_iterator *__restrict iterator)
     }
 }
 
-// @address 0xd45d0 hs_thread_iterator_next
+// @address 0xe4420 hs_thread_iterator_next
 extern "C" long hs_thread_iterator_next(s_hs_thread_iterator *iterator)
 {
     long result = -1;
@@ -735,14 +735,14 @@ static __forceinline void hs_runtime_update_setup_script_context(long thread_ind
         }
     }
 }
-// @address 0xd43f0 ?hs_runtime_update@@YAXXZ
+// @address 0xe4240 ?hs_runtime_update@@YAXXZ
 void hs_runtime_update(void)
 {
     if (g_hs_runtime_globals->initialized) {
         long time = tls_game_time_globals()->time;
         bool has_runtime_evaluate_threads = false;
         s_hs_thread_iterator iterator;
-        // match: 0xd43f0: pointer __restrict qualifier prevents alias reload
+        // match: 0xe4240: pointer __restrict qualifier prevents alias reload
         ((void (*)(s_hs_thread_iterator *__restrict, bool, bool))hs_thread_iterator_new)(&iterator, true, true);
         long thread_index;
         while ((thread_index = hs_thread_iterator_next(&iterator)) != -1) {
@@ -764,7 +764,7 @@ void hs_runtime_update(void)
 }
 
 
-// @address 0xd4a60 ?hs_evaluate_logical@@YAXFJ_N@Z
+// @address 0xe48b0 ?hs_evaluate_logical@@YAXFJ_N@Z
 void hs_evaluate_logical(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -799,7 +799,7 @@ void hs_evaluate_logical(short function_index, long thread_index, bool initializ
     }
 }
 
-// @address 0x120138 ?hs_evaluate_object_cast_up@@YAXFJ_N@Z
+// @address 0x130010 ?hs_evaluate_object_cast_up@@YAXFJ_N@Z
 void hs_evaluate_object_cast_up(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -827,31 +827,31 @@ void hs_evaluate_object_cast_up(short function_index, long thread_index, bool in
     }
 }
 
-// @address 0x24b9e0 ?__tls_set_g_hs_thread_tracking_data_allocator@@YAXPAX@Z
+// @address 0x25ce20 ?__tls_set_g_hs_thread_tracking_data_allocator@@YAXPAX@Z
 void __tls_set_g_hs_thread_tracking_data_allocator(void *allocation)
 {
     data_set_new_base_address(&tls_hs_thread_tracking_data(), (s_data_array *)allocation);
 }
 
-// @address 0x24b9f8 hs_thread_set_nondet_data_base
+// @address 0x25ce38 hs_thread_set_nondet_data_base
 extern "C" void hs_thread_set_nondet_data_base(void *allocation)
 {
     data_set_new_base_address(&tls_hs_thread_non_deterministic_data(), (s_data_array *)allocation);
 }
 
-// @address 0x24ba10 ?__tls_set_g_hs_global_data_allocator@@YAXPAX@Z
+// @address 0x25ce50 ?__tls_set_g_hs_global_data_allocator@@YAXPAX@Z
 void __tls_set_g_hs_global_data_allocator(void *allocation)
 {
     data_set_new_base_address(&tls_hs_global_data(), (s_data_array *)allocation);
 }
 
-// @address 0x24ba28 ?__tls_set_g_hs_distributed_global_data_allocator@@YAXPAX@Z
+// @address 0x25ce68 ?__tls_set_g_hs_distributed_global_data_allocator@@YAXPAX@Z
 void __tls_set_g_hs_distributed_global_data_allocator(void *allocation)
 {
     data_set_new_base_address(&tls_hs_distributed_global_data(), (s_data_array *)allocation);
 }
 
-// @address 0x24ba50 ?hs_evaluate_begin_random@@YAXFJ_N@Z
+// @address 0x25ce90 ?hs_evaluate_begin_random@@YAXFJ_N@Z
 void hs_evaluate_begin_random(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -890,7 +890,7 @@ void hs_evaluate_begin_random(short function_index, long thread_index, bool init
     }
 }
 
-// @address 0x24c1e8 ?hs_evaluate_arithmetic@@YAXFJ_N@Z
+// @address 0x25d628 ?hs_evaluate_arithmetic@@YAXFJ_N@Z
 void hs_evaluate_arithmetic(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -935,7 +935,7 @@ void hs_evaluate_arithmetic(short function_index, long thread_index, bool initia
     }
 }
 
-// @address 0x24c430 ?hs_evaluate_sleep_forever@@YAXFJ_N@Z
+// @address 0x25d870 ?hs_evaluate_sleep_forever@@YAXFJ_N@Z
 void hs_evaluate_sleep_forever(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -959,7 +959,7 @@ void hs_evaluate_sleep_forever(short function_index, long thread_index, bool ini
     hs_return(thread_index, 0);
 }
 
-// @address 0x24c510 ?hs_evaluate_sleep@@YAXFJ_N@Z
+// @address 0x25d950 ?hs_evaluate_sleep@@YAXFJ_N@Z
 void hs_evaluate_sleep(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -1024,7 +1024,7 @@ void hs_evaluate_sleep(short function_index, long thread_index, bool initialize)
     }
 }
 
-// @address 0x24c7f8 ?hs_evaluate_wake@@YAXFJ_N@Z
+// @address 0x25dc38 ?hs_evaluate_wake@@YAXFJ_N@Z
 void hs_evaluate_wake(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -1038,7 +1038,7 @@ void hs_evaluate_wake(short function_index, long thread_index, bool initialize)
     hs_return(thread_index, 0);
 }
 
-// @address 0x24c8c0 ?hs_inspect_boolean@@YAXFJPADJ@Z
+// @address 0x25dd00 ?hs_inspect_boolean@@YAXFJPADJ@Z
 void hs_inspect_boolean(short type, long value, char *buffer, long size)
 {
     hs_value argument;
@@ -1049,7 +1049,7 @@ void hs_inspect_boolean(short type, long value, char *buffer, long size)
         csstrnzcpy(buffer, "false", size);
 }
 
-// @address 0x24c970 ?hs_inspect_short_integer@@YAXFJPADJ@Z
+// @address 0x25ddb0 ?hs_inspect_short_integer@@YAXFJPADJ@Z
 void hs_inspect_short_integer(short type, long value, char *buffer, long buffer_size)
 {
     hs_value argument;
@@ -1067,7 +1067,7 @@ void hs_inspect_long_integer(short type, long value, char *buffer, long buffer_s
     csnzprintf(buffer, buffer_size, "%ld", value);
 }
 
-// @address 0x24c9e8 ?hs_inspect_string@@YAXFJPADJ@Z
+// @address 0x25de28 ?hs_inspect_string@@YAXFJPADJ@Z
 void hs_inspect_string(short type, long value, char *buffer, long buffer_size)
 {
     hs_value argument;
@@ -1075,7 +1075,7 @@ void hs_inspect_string(short type, long value, char *buffer, long buffer_size)
     csstrnzcpy(buffer, argument.string_value, buffer_size);
 }
 
-// @address 0x24ca38 ?hs_inspect_enum@@YAXFJPADJ@Z
+// @address 0x25de78 ?hs_inspect_enum@@YAXFJPADJ@Z
 void hs_inspect_enum(short type, long value, char *buffer, long buffer_size)
 {
     hs_value argument;
@@ -1085,7 +1085,7 @@ void hs_inspect_enum(short type, long value, char *buffer, long buffer_size)
 }
 
 extern "C" {
-// @address 0x744f90 k_hs_inspect_functions
+// @address 0x764fc8 k_hs_inspect_functions
 hs_inspect_procedure k_hs_inspect_functions[83] =
 {
     0, 0, 0, 0, 0, hs_inspect_boolean, hs_inspect_real, hs_inspect_short_integer, hs_inspect_long_integer, hs_inspect_string,
@@ -1101,7 +1101,7 @@ hs_inspect_procedure k_hs_inspect_functions[83] =
 };
 }
 
-// @address 0x24cab8 ?hs_evaluate_inspect@@YAXFJ_N@Z
+// @address 0x25def8 ?hs_evaluate_inspect@@YAXFJ_N@Z
 void hs_evaluate_inspect(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -1128,7 +1128,7 @@ void hs_evaluate_inspect(short function_index, long thread_index, bool initializ
     }
 }
 
-// @address 0x24cc40 ?hs_runtime_initialize@@YAXXZ
+// @address 0x25e080 ?hs_runtime_initialize@@YAXXZ
 namespace {
 }
 
@@ -1137,7 +1137,7 @@ void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_
     &__tls_set_g_hs_runtime_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x24eec0: value range assumption emits the li r7,0 that zeroes alignment_bits
+    // match: 0x260300: value range assumption emits the li r7,0 that zeroes alignment_bits
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_register_member(1, name, type, size, alignment_bits,
         __tls_set_g_structure_seam_globals_allocator, 0, 0);
@@ -1178,7 +1178,7 @@ void hs_runtime_dispose_from_old_map()
     g_hs_runtime_globals->initialized = false;
 }
 
-// @address 0x24d098 ?hs_runtime_initialize_threads@@YAXXZ
+// @address 0x25e4d8 ?hs_runtime_initialize_threads@@YAXXZ
 void hs_runtime_initialize_threads(void)
 {
     struct scenario *scenario;
@@ -1211,7 +1211,7 @@ void hs_runtime_initialize_threads(void)
     } while (index < count);
 }
 
-// @address 0x24d160 hs_runtime_evaluate
+// @address 0x25e5a0 hs_runtime_evaluate
 extern "C" long hs_runtime_evaluate(long expression_index, bool, bool)
 {
     long result = -1;
@@ -1242,7 +1242,7 @@ extern "C" long hs_runtime_evaluate(long expression_index, bool, bool)
     return result;
 }
 
-// @address 0x24d250 ?hs_runtime_script_begin@@YAJFW4e_hs_script_type@@W4e_hs_thread_type@@@Z
+// @address 0x25e690 ?hs_runtime_script_begin@@YAJFW4e_hs_script_type@@W4e_hs_thread_type@@@Z
 long hs_runtime_script_begin(short script_index, e_hs_script_type script_type, e_hs_thread_type thread_type)
 {
     s_hs_script_definition *script = &((s_hs_script_definition *)global_scenario_get()->scripts.address)[script_index];
@@ -1259,14 +1259,14 @@ long hs_runtime_script_begin(short script_index, e_hs_script_type script_type, e
     return thread_index;
 }
 
-// @address 0x24d2f0 ?hs_global_evaluate@@YAJF@Z
+// @address 0x25e730 ?hs_global_evaluate@@YAJF@Z
 long hs_global_evaluate(short global_index)
 {
     hs_global_reconcile_read(global_index);
     return hs_runtime_global_get(global_index)->value.long_value;
 }
 
-// @address 0x24d840 hs_stack_allocate
+// @address 0x25ec80 hs_stack_allocate
 extern "C" char *hs_stack_allocate(long thread_index, unsigned int size, __int64 alignment_bits, short *out_offset)
 {
     hs_thread *datum = &((hs_thread *)g_hs_thread_deterministic_data->data)[datum_index_to_absolute_index(thread_index)];
@@ -1293,7 +1293,7 @@ extern "C" char *hs_stack_allocate(long thread_index, unsigned int size, __int64
     return result;
 }
 
-// @address 0x24d940 hs_wake
+// @address 0x25ed80 hs_wake
 extern "C" void hs_wake(long thread_index, long waking_thread_index)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -1322,7 +1322,7 @@ extern "C" void hs_wake(long thread_index, long waking_thread_index)
     thread->flags |= 0x20;
 }
 
-// @address 0x24dac0 ?hs_arguments_evaluate@@YAPAJJFPBF_N@Z
+// @address 0x25ef00 ?hs_arguments_evaluate@@YAPAJJFPBF_N@Z
 long *hs_arguments_evaluate(long thread_index, short formal_parameter_count, const short *formal_parameters, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -1361,13 +1361,13 @@ long *hs_arguments_evaluate(long thread_index, short formal_parameter_count, con
     }
     return actual_parameters;
 }
-// @address 0x24de30 ?hs_long_to_boolean@@YAJJ@Z
+// @address 0x25f270 ?hs_long_to_boolean@@YAJJ@Z
 long hs_long_to_boolean(long value)
 {
     return hs_runtime_long_to_boolean(value);
 }
 
-// @address 0x24de50 ?hs_short_to_boolean@@YAJJ@Z
+// @address 0x25f290 ?hs_short_to_boolean@@YAJJ@Z
 long hs_short_to_boolean(long value)
 {
     hs_value argument;
@@ -1378,7 +1378,7 @@ long hs_short_to_boolean(long value)
     return result.long_value;
 }
 
-// @address 0x24de78 ?hs_string_to_boolean@@YAJJ@Z
+// @address 0x25f2b8 ?hs_string_to_boolean@@YAJJ@Z
 long hs_string_to_boolean(long value)
 {
     hs_value argument;
@@ -1386,7 +1386,7 @@ long hs_string_to_boolean(long value)
     return hs_runtime_long_to_boolean(strlen(argument.string_value));
 }
 
-// @address 0x24deb0 ?hs_short_to_real@@YAJJ@Z
+// @address 0x25f2f0 ?hs_short_to_real@@YAJJ@Z
 long hs_short_to_real(long value)
 {
     hs_value argument;
@@ -1396,7 +1396,7 @@ long hs_short_to_real(long value)
     return result.long_value;
 }
 
-// @address 0x24ded8 ?hs_long_to_real@@YAJJ@Z
+// @address 0x25f318 ?hs_long_to_real@@YAJJ@Z
 long hs_long_to_real(long value)
 {
     hs_value result;
@@ -1404,7 +1404,7 @@ long hs_long_to_real(long value)
     return result.long_value;
 }
 
-// @address 0x24def8 ?hs_enum_to_real@@YAJJ@Z
+// @address 0x25f338 ?hs_enum_to_real@@YAJJ@Z
 long hs_enum_to_real(long value)
 {
     hs_value argument;
@@ -1414,7 +1414,7 @@ long hs_enum_to_real(long value)
     return result.long_value;
 }
 
-// @address 0x24df28 ?hs_real_to_short@@YAJJ@Z
+// @address 0x25f368 ?hs_real_to_short@@YAJJ@Z
 long hs_real_to_short(long value)
 {
     hs_value result;
@@ -1423,13 +1423,13 @@ long hs_real_to_short(long value)
     return result.long_value;
 }
 
-// @address 0x24df50 ?hs_real_to_long@@YAJJ@Z
+// @address 0x25f390 ?hs_real_to_long@@YAJJ@Z
 long hs_real_to_long(long value)
 {
     return (long)*(float *)&value;
 }
 
-// @address 0x24df70 ?hs_short_to_long@@YAJJ@Z
+// @address 0x25f3b0 ?hs_short_to_long@@YAJJ@Z
 long hs_short_to_long(long value)
 {
     hs_value argument;
@@ -1437,7 +1437,7 @@ long hs_short_to_long(long value)
     return (short)argument.short_value;
 }
 
-// @address 0x24df80 ?hs_long_to_short@@YAJJ@Z
+// @address 0x25f3c0 ?hs_long_to_short@@YAJJ@Z
 long hs_long_to_short(long value)
 {
     hs_value result;
@@ -1457,7 +1457,7 @@ static __forceinline long hs_runtime_object_index_from_name(short name_index)
 }
 }
 
-// @address 0x24df98 ?hs_object_name_to_object_list@@YAJJ@Z
+// @address 0x25f3d8 ?hs_object_name_to_object_list@@YAJJ@Z
 long hs_object_name_to_object_list(long object_name)
 {
     long result = -1;
@@ -1472,7 +1472,7 @@ long hs_object_name_to_object_list(long object_name)
     return result;
 }
 
-// @address 0x24e020 ?hs_object_to_object_list@@YAJJ@Z
+// @address 0x25f460 ?hs_object_to_object_list@@YAJJ@Z
 long hs_object_to_object_list(long object_index)
 {
     long result = -1;
@@ -1484,14 +1484,14 @@ long hs_object_to_object_list(long object_index)
     return result;
 }
 
-// @address 0x42d298 ?hs_data_to_void@@YAJJ@Z
+// @address 0x1c3400 ?hs_data_to_void@@YAJJ@Z
 long hs_data_to_void(long)
 {
     return 0;
 }
 
 // natural: 0x24e078
-// @address 0x24e078 hs_initialize_type_conversion_table
+// @address 0x25f4b8 hs_initialize_type_conversion_table
 extern "C" void hs_initialize_type_conversion_table()
 {
     long type;
@@ -1636,7 +1636,7 @@ void hs_global_reconcile_read(short global_index)
     }
 }
 
-// @address 0x24e598 ?hs_global_reconcile_write@@YAXF@Z
+// @address 0x25f9d8 ?hs_global_reconcile_write@@YAXF@Z
 namespace {
 static __forceinline short hs_runtime_global_get_type(short global_index)
 {
@@ -1814,7 +1814,7 @@ static __forceinline s_hs_global_definition *hs_runtime_initialize_global_get(lo
 {
     return &((s_hs_global_definition *)hs_runtime_initialize_scenario_get()->globals.address)[index];
 }
-// @address 0x24ce10 ?hs_runtime_initialize_for_new_map@@YAXXZ
+// @address 0x25e250 ?hs_runtime_initialize_for_new_map@@YAXXZ
 void hs_runtime_initialize_for_new_map()
 {
     data_make_valid(tls_hs_thread_tracking_data());
@@ -1880,7 +1880,7 @@ void hs_scripting_kill_running_thread(long thread_index)
 }
 
 template<>
-// @address 0x24ebc0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_thread_tracking_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x260000 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_thread_tracking_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_hs_thread_tracking_data_allocator>::allocate(
     unsigned int size, const char *name)
@@ -1892,7 +1892,7 @@ void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_
 }
 
 template<>
-// @address 0x24ec60 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_thread_tracking_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2600a0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_thread_tracking_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_hs_thread_tracking_data_allocator>::deallocate(void *memory)
 {
@@ -1901,7 +1901,7 @@ void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_c
 }
 
 template<>
-// @address 0x24ec80 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?hs_thread_set_nondet_data_base@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2600c0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?hs_thread_set_nondet_data_base@@YAXPAX@Z@@UAAPAXIPBD@Z
 void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),&hs_thread_set_nondet_data_base>::allocate(
     unsigned int size, const char *name)
 {
@@ -1912,7 +1912,7 @@ void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_
 }
 
 template<>
-// @address 0x24ed20 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?hs_thread_set_nondet_data_base@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x260160 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?hs_thread_set_nondet_data_base@@YAXPAX@Z@@UAAXPAX@Z
 void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &hs_thread_set_nondet_data_base>::deallocate(void *memory)
 {
@@ -1921,7 +1921,7 @@ void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_c
 }
 
 template<>
-// @address 0x24ed40 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_global_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x260180 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_global_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),&__tls_set_g_hs_global_data_allocator>::allocate(
     unsigned int size, const char *name)
 {
@@ -1932,7 +1932,7 @@ void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_
 }
 
 template<>
-// @address 0x24ede0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_global_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x260220 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_global_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_hs_global_data_allocator>::deallocate(void *memory)
 {
@@ -1941,7 +1941,7 @@ void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_c
 }
 
 template<>
-// @address 0x24ee00 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_distributed_global_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x260240 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_distributed_global_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_hs_distributed_global_data_allocator>::allocate(
     unsigned int size, const char *name)
@@ -1953,7 +1953,7 @@ void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_
 }
 
 template<>
-// @address 0x24eea0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_distributed_global_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2602e0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_distributed_global_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_hs_distributed_global_data_allocator>::deallocate(void *memory)
 {
@@ -1969,7 +1969,7 @@ void *t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_
 }
 
 template<>
-// @address 0x24ef78 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_runtime_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2603b8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_hs_runtime_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),
     &__tls_set_g_hs_runtime_globals_allocator>::deallocate(void *memory)
 {
@@ -1982,7 +1982,7 @@ void __tls_set_g_hs_thread_non_deterministic_data_allocator(void *object)
     data_set_new_base_address((s_data_array **)&g_contrail_profile_data, (s_data_array *)object);
 }
 
-// @address 0x2b64a8 ?__tls_set_g_particle_location_data_array_allocator@@YAXPAX@Z
+// @address 0x2cbde8 ?__tls_set_g_particle_location_data_array_allocator@@YAXPAX@Z
 void __tls_set_g_particle_location_data_array_allocator(void *object)
 {
     data_set_new_base_address((s_data_array **)&g_particle_location_data_array, (s_data_array *)object);
@@ -2005,7 +2005,7 @@ static __forceinline bool hs_runtime_script_started(const char *name)
 }
 }
 
-// @address 0x2bc4b8 ?hs_script_started@@YAXFJ_N@Z
+// @address 0x2d1df8 ?hs_script_started@@YAXFJ_N@Z
 void hs_script_started(short function_index, long thread_index, bool initialize)
 {
     const hs_function_definition *definition = hs_function_table[function_index];
@@ -2040,7 +2040,7 @@ static __forceinline void hs_runtime_reset_scripts()
 }
 }
 
-// @address 0x2dc210 ?hs_reset_scripts@@YAXFJ_N@Z
+// @address 0x2f1be8 ?hs_reset_scripts@@YAXFJ_N@Z
 void hs_reset_scripts(short function_index, long thread_index, bool initialize)
 {
     hs_runtime_reset_scripts();
@@ -2121,11 +2121,11 @@ static __forceinline void hs_runtime_find_kill_running_thread(long thread_index)
     }
 }
 
-// @address 0x24dc70 ?hs_find_thread_by_script@@YAJF@Z
+// @address 0x25f0b0 ?hs_find_thread_by_script@@YAJF@Z
 long hs_find_thread_by_script(short script_index)
 {
     s_hs_thread_iterator iterator;
-    // match: 0x24dc70: pointer __restrict qualifier prevents alias reload
+    // match: 0x25f0b0: pointer __restrict qualifier prevents alias reload
     ((void (*)(s_hs_thread_iterator *__restrict, bool, bool))hs_thread_iterator_new)(&iterator, true, true);
     long thread_index;
     while ((thread_index = hs_runtime_find_iterator_next(&iterator)) != -1)
@@ -2155,11 +2155,11 @@ long hs_find_thread_by_name(const char *name)
     return -1;
 }
 
-// @address 0x24e9f8 hs_scripting_kill_all_threads
+// @address 0x25fe38 hs_scripting_kill_all_threads
 extern "C" void hs_scripting_kill_all_threads()
 {
     s_hs_thread_iterator iterator;
-    // match: 0x24e9f8: pointer __restrict qualifier prevents alias reload
+    // match: 0x25fe38: pointer __restrict qualifier prevents alias reload
     ((void (*)(s_hs_thread_iterator *__restrict, bool, bool))hs_thread_iterator_new)(&iterator, true, true);
     long index;
     while ((index = hs_runtime_find_iterator_next(&iterator)) != -1)
@@ -2170,7 +2170,7 @@ extern "C" void hs_scripting_kill_all_threads()
 }
 
 
-// @address 0x24bd38 ?hs_evaluate_if@@YAXFJ_N@Z
+// @address 0x25d178 ?hs_evaluate_if@@YAXFJ_N@Z
 void hs_evaluate_if(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);
@@ -2216,7 +2216,7 @@ void hs_evaluate_if(short function_index, long thread_index, bool initialize)
 }
 
 extern "C" {
-// @address 0x8c4258 g_hs_set_inspect_override
+// @address 0x8e62b0 g_hs_set_inspect_override
 bool g_hs_set_inspect_override;
 }
 static __forceinline s_object_list_header *hs_runtime_set_list_get(long index)
@@ -2229,7 +2229,7 @@ static __forceinline hs_global_runtime *hs_runtime_set_global_get(long index)
     return &((hs_global_runtime *)tls_hs_global_data()->data)[absolute_index];
 }
 
-// @address 0x24bf70 ?hs_evaluate_set@@YAXFJ_N@Z
+// @address 0x25d3b0 ?hs_evaluate_set@@YAXFJ_N@Z
 void hs_evaluate_set(short function_index, long thread_index, bool initialize)
 {
     char buffer[1024];
@@ -2303,7 +2303,7 @@ static __forceinline long hs_runtime_deleted_iterator_next(s_hs_thread_iterator 
     }
     return result;
 }
-// @address 0x111c60 ?hs_handle_deleted_object@@YAXJ@Z
+// @address 0x121b28 ?hs_handle_deleted_object@@YAXJ@Z
 void hs_handle_deleted_object(long object_index)
 {
     if (hs_runtime_deleted_object_referenced((object_datum *)object_get_and_verify_type(object_index, ~0UL))) {
@@ -2338,7 +2338,7 @@ void hs_handle_deleted_object(long object_index)
             more_globals = globals.next();
         }
         s_hs_thread_iterator threads;
-        // match: 0x111c60: pointer __restrict qualifier prevents alias reload
+        // match: 0x121b28: pointer __restrict qualifier prevents alias reload
         ((void (*)(s_hs_thread_iterator *__restrict, bool, bool))hs_thread_iterator_new)(&threads, true, true);
         const hs_runtime_globals *runtime = tls_hs_runtime_globals();
         long thread_index;
@@ -2388,7 +2388,7 @@ static __forceinline void hs_runtime_script_inspect(short type, long value, char
     else
         csstrnzcpy(buffer, unavailable, 100);
 }
-// @address 0x24d348 ?hs_script_evaluate@@YAXFJ_N@Z
+// @address 0x25e788 ?hs_script_evaluate@@YAXFJ_N@Z
 void hs_script_evaluate(short script_index, long thread_index, bool initialize)
 {
     if (script_index == -1) {
@@ -2472,7 +2472,7 @@ static __forceinline long hs_runtime_sleep_argument(hs_thread *thread)
     return hs_runtime_syntax_get(hs_runtime_syntax_get(hs_runtime_script_frame(thread,
         thread->stack_offset)->expression_index)->value)->next_node_index;
 }
-// @address 0xd4648 ?hs_evaluate_sleep_until@@YAXFJ_N@Z
+// @address 0xe4498 ?hs_evaluate_sleep_until@@YAXFJ_N@Z
 void hs_evaluate_sleep_until(short function_index, long thread_index, bool initialize)
 {
     hs_thread *thread = hs_runtime_script_thread_get(thread_index);

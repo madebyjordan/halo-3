@@ -2,10 +2,10 @@
 // @flags /TP /O2 /Oc
 #include "math/real_math_types.h"
 #include "objects/object_reference_types.h"
-// @address 0x577758 ?cluster_partition_make_valid@@YAXPAUcluster_partition@@@Z
-// @address 0x9c4f0 ?cluster_partition_get_first_datum_and_payload@@YAJPBUcluster_partition@@PAJUs_cluster_reference@@JPAPBX@Z
-// @address 0xfc958 ?cluster_partition_update_payload@@YAXPAUcluster_partition@@JJJPBX@Z
-// @address 0xe3af0 ?cluster_partition_reconnect@@YAXPAUcluster_partition@@JPAJPBTreal_point3d@@MPBUs_location@@PBUs_game_cluster_bit_vectors@@JPBXPA_N@Z
+// @address 0x591520 ?cluster_partition_make_valid@@YAXPAUcluster_partition@@@Z
+// @address 0xac2c8 ?cluster_partition_get_first_datum_and_payload@@YAJPBUcluster_partition@@PAJUs_cluster_reference@@JPAPBX@Z
+// @address 0x10c820 ?cluster_partition_update_payload@@YAXPAUcluster_partition@@JJJPBX@Z
+// @address 0xf3948 ?cluster_partition_reconnect@@YAXPAUcluster_partition@@JPAJPBTreal_point3d@@MPBUs_location@@PBUs_game_cluster_bit_vectors@@JPBXPA_N@Z
 #include <ppcintrinsics.h>
 #include <string.h>
 #include "objects/reference_lists.h"
@@ -70,7 +70,7 @@ static __forceinline long *cluster_partitions_get_cluster_head(cluster_partition
 }
 void cluster_partition_update_payload(cluster_partition *partition, long datum_index, long first_reference, long payload_size, const void *payload)
 {
-    // match: 0xfc958: folds payload_size to li r5,20 in the update call (without it the arg passes through, frame 0x80 to 0x90)
+    // match: 0x10c820: folds payload_size to li r5,20 in the update call (without it the arg passes through, frame 0x80 to 0x90)
     __assume(payload_size == 20);
     long reference_index = first_reference;
     s_cluster_reference cluster;
@@ -84,7 +84,7 @@ void cluster_partition_update_payload(cluster_partition *partition, long datum_i
         reference_index = reference->next;
     }
 }
-// @address 0xe33d0 cluster_partition_disconnect
+// @address 0xf3228 cluster_partition_disconnect
 void cluster_partition_disconnect(cluster_partition *partition, long key, long *index)
 {
     long datum = *index;
@@ -104,7 +104,7 @@ void cluster_partition_disconnect(cluster_partition *partition, long key, long *
     *index = -1;
 }
 
-// @address 0x577698 cluster_partition_new
+// @address 0x591460 cluster_partition_new
 extern "C" void cluster_partition_new(cluster_partition *partition, const char *name, long payload_size, c_allocation_base *allocator,
     c_allocation_base *data_allocator, c_allocation_base *reference_allocator)
 {

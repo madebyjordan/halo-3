@@ -7,7 +7,7 @@
 #include "memory/data_types.h"
 #include "tag_files/tag_groups.h"
 #include "ai/sector_environment_objects.h"
-// @address 0x56a108 ?find_pathfinding_objects@@YAJPAUscenario@@FPAVc_pathfinding_object@@J_N@Z
+// @address 0x583f98 ?find_pathfinding_objects@@YAJPAUscenario@@FPAVc_pathfinding_object@@J_N@Z
 
 #include "scenario/scenario_tag.h"
 #include "objects/object_reference_types.h"
@@ -156,7 +156,7 @@ long find_pathfinding_objects(scenario *scenario, short, c_pathfinding_object *p
 
 static __forceinline s_tag_block *sector_environment_objects_identifier_scenario_datums(long object_type, long *datum_size)
 {
-    // match: 0x56a538: range assumption keeps scaled-index load in r9 in object_type_definitions[object_type]
+    // match: 0x5843c8: range assumption keeps scaled-index load in r9 in object_type_definitions[object_type]
     __assume(object_type >= 0 && object_type < 14);
     object_type_definition *const *slot = &object_type_definitions[object_type];
     object_type_definition *definition = *slot;
@@ -188,7 +188,7 @@ static __forceinline s_scenario_object *sector_environment_objects_find_scenario
     return result;
 }
 
-// @address 0x56a538 ?pathfinding_object_get_object_ref_index@@YAFJF@Z
+// @address 0x5843c8 ?pathfinding_object_get_object_ref_index@@YAFJF@Z
 short pathfinding_object_get_object_ref_index(long object_index, short node_index)
 {
     short result = -1;

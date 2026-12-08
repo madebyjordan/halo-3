@@ -1,31 +1,31 @@
 // hkdynamics/hkEntity.obj: from the records 0x259cd8 0x63b4b0 0x63b4c8 0x63b578 0x63b5a0 0x63b5c8 0x63b5d0 0x63b5d8 0x63b628 0x63b670 0x63b6b8 0x63b708 0x63b798 0x63b8a0 0x63b908 0x63b970 0x63b980 0x63b9b8 0x63b9f0 0x63bb70 0x63bc28 0x63bce0 0x63bd98 0x63bea8 0x63c050 0x63c230 0x63c5a8 0x63c5c0 0x63c5f0 0x63c658 0x63c6b8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x259cd8 ?set_world_select_flags_neg@phys_motion@@QAAXHHH@Z
-// @address 0x63b4c8 ?set_deactivator@phys_entity@@IAAXPAVphys_entity_deactivator@@@Z
-// @address 0x63b578 ?phys_entity_is_active@@YA?AVphys_bool@@PBVphys_entity@@@Z
-// @address 0x63b5a0 ?is_body_active@phys_entity@@QBA?AVphys_bool@@XZ
-// @address 0x63b5d0 ?get_constraint_masters_rw_impl@phys_entity@@IAAAAV?$phys_small_array@Uphys_constraint_internal@@@@XZ
-// @address 0x63b5d8 ?get_constraint_slaves_impl@phys_entity@@IBAABV?$phys_array@PAVphys_constraint@@@@XZ
-// @address 0x63b628 ?remove_activation_listener@phys_entity@@QAAXPAVphys_entity_activation_listener@@@Z
-// @address 0x63b670 ?remove_collision_listener@phys_entity@@QAAXPAVphys_collision_listener@@@Z
-// @address 0x63b6b8 ?find_contact_manager_to@phys_entity@@QAAPAVphys_dynamics_contact_manager@@PBV1@@Z
-// @address 0x63b8a0 ?activate_as_critical_op@phys_entity@@QAAXXZ
-// @address 0x63b908 ?deactivate_critical@phys_entity@@QAAXXZ
-// @address 0x63b970 ?get_chain_constraint_count@phys_entity@@QBAHXZ
-// @address 0x63b980 ?get_entity_constraint@phys_entity@@QAAPAVphys_constraint@@H@Z
-// @address 0x63b9b8 ?get_entity_constraint@phys_entity@@QBAPBVphys_constraint@@H@Z
-// @address 0x63b9f0 ?gather_memory_stats@phys_entity@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x63c5c0 ?get_entity_vtable@@YAPBXXZ
-// @address 0x63b5c8 ?get_constraint_masters_impl@phys_entity@@IBAABV?$phys_small_array@Uphys_constraint_internal@@@@XZ
-// @address 0x63b708 ?activate@phys_entity@@QAAXXZ
-// @address 0x63bb70 ?add_entity_listener@phys_entity@@QAAXPAVphys_entity_listener@@@Z
-// @address 0x63bc28 ?add_entity_activation_listener@phys_entity@@QAAXPAVphys_entity_activation_listener@@@Z
-// @address 0x63bce0 ?add_collision_listener@phys_entity@@QAAXPAVphys_collision_listener@@@Z
-// @address 0x63c5a8 ?fixup_loaded_entity@@YAXPAX@Z
-// @address 0x63c5f0 ??_Gphys_max_size_motion@@UAAPAXI@Z
-// @address 0x63c658 ??_Gphys_motion@@UAAPAXI@Z
-// @address 0x63c6b8 ??_Gphys_entity@@UAAPAXI@Z
+// @address 0x26b190 ?set_world_select_flags_neg@phys_motion@@QAAXHHH@Z
+// @address 0x651728 ?set_deactivator@phys_entity@@IAAXPAVphys_entity_deactivator@@@Z
+// @address 0x6517d8 ?phys_entity_is_active@@YA?AVphys_bool@@PBVphys_entity@@@Z
+// @address 0x651800 ?is_body_active@phys_entity@@QBA?AVphys_bool@@XZ
+// @address 0x651830 ?get_constraint_masters_rw_impl@phys_entity@@IAAAAV?$phys_small_array@Uphys_constraint_internal@@@@XZ
+// @address 0x651838 ?get_constraint_slaves_impl@phys_entity@@IBAABV?$phys_array@PAVphys_constraint@@@@XZ
+// @address 0x651888 ?remove_activation_listener@phys_entity@@QAAXPAVphys_entity_activation_listener@@@Z
+// @address 0x6518d0 ?remove_collision_listener@phys_entity@@QAAXPAVphys_collision_listener@@@Z
+// @address 0x651918 ?find_contact_manager_to@phys_entity@@QAAPAVphys_dynamics_contact_manager@@PBV1@@Z
+// @address 0x651b00 ?activate_as_critical_op@phys_entity@@QAAXXZ
+// @address 0x651b68 ?deactivate_critical@phys_entity@@QAAXXZ
+// @address 0x651bd0 ?get_chain_constraint_count@phys_entity@@QBAHXZ
+// @address 0x651be0 ?get_entity_constraint@phys_entity@@QAAPAVphys_constraint@@H@Z
+// @address 0x651c18 ?get_entity_constraint@phys_entity@@QBAPBVphys_constraint@@H@Z
+// @address 0x651c50 ?gather_memory_stats@phys_entity@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x652820 ?get_entity_vtable@@YAPBXXZ
+// @address 0x651828 ?get_constraint_masters_impl@phys_entity@@IBAABV?$phys_small_array@Uphys_constraint_internal@@@@XZ
+// @address 0x651968 ?activate@phys_entity@@QAAXXZ
+// @address 0x651dd0 ?add_entity_listener@phys_entity@@QAAXPAVphys_entity_listener@@@Z
+// @address 0x651e88 ?add_entity_activation_listener@phys_entity@@QAAXPAVphys_entity_activation_listener@@@Z
+// @address 0x651f40 ?add_collision_listener@phys_entity@@QAAXPAVphys_collision_listener@@@Z
+// @address 0x652808 ?fixup_loaded_entity@@YAXPAX@Z
+// @address 0x652850 ??_Gphys_max_size_motion@@UAAPAXI@Z
+// @address 0x6528b8 ??_Gphys_motion@@UAAPAXI@Z
+// @address 0x652918 ??_Gphys_entity@@UAAPAXI@Z
 #include "phys/phys_dynamics.h"
 #include <string.h>
 #include "phys/phys_constraint.h"
@@ -142,7 +142,7 @@ void phys_entity::activate()
 }
 
 
-// @address 0x63b798 ?deactivate@phys_entity@@QAAXXZ
+// @address 0x6519f8 ?deactivate@phys_entity@@QAAXXZ
 void phys_entity::deactivate()
 {
     if (phys_entity_is_active(this)) {
@@ -262,7 +262,7 @@ void phys_entity::add_collision_listener(phys_collision_listener *listener)
 }
 
 
-// @address 0x63b4b0 ?destroy_loaded_entity@@YAXPAX@Z
+// @address 0x651710 ?destroy_loaded_entity@@YAXPAX@Z
 void destroy_loaded_entity(void *p)
 {
     static_cast<phys_entity *>(p)->~phys_entity();
@@ -275,7 +275,7 @@ void fixup_loaded_entity(void *p)
     new (p) phys_entity(f);
 }
 
-// @address 0x63bd98 ??0phys_entity@@IAA@PBVphys_shape@@@Z
+// @address 0x651ff8 ??0phys_entity@@IAA@PBVphys_shape@@@Z
 phys_entity::phys_entity(const phys_shape *shape)
     : phys_world_object(shape, BROADPHASE_KIND_ENTITY)
 {
@@ -286,7 +286,7 @@ phys_entity::phys_entity(const phys_shape *shape)
     m_solver_data = 0;
 }
 
-// @address 0x63bea8 ??0phys_entity@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x652108 ??0phys_entity@@QAA@Vphys_fixup_tag@@@Z
 phys_entity::phys_entity(phys_fixup_tag flag)
     : phys_world_object(flag), m_body_material(flag), m_motion(flag)
 {
@@ -320,7 +320,7 @@ phys_entity::phys_entity(phys_fixup_tag flag)
     }
 }
 
-// @address 0x63c050 ??1phys_entity@@UAA@XZ
+// @address 0x6522b0 ??1phys_entity@@UAA@XZ
 phys_entity::~phys_entity()
 {
     phys_entity_callback_util::notify_entity_deleted(this);
@@ -329,7 +329,7 @@ phys_entity::~phys_entity()
     }
 }
 
-// @address 0x63c230 ?free_internal_arrays@phys_entity@@UAAXXZ
+// @address 0x652490 ?free_internal_arrays@phys_entity@@UAAXXZ
 void phys_entity::free_internal_arrays()
 {
     phys_array<phys_linked_collider::collision_entry> &collision_entries = m_collider.m_collision_entries;

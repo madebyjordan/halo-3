@@ -83,7 +83,7 @@ bool object_visible_to_any_player(long object_index);
 void object_set_velocities(long object_index, const real_vector3d *linear_velocity, const real_vector3d *angular_velocity);
 void object_wake(long object_index);
 void object_set_at_rest(long object_index, bool at_rest);
-// match: 0xe3730: __restrict payload lets callers avoid alias reloads
+// match: 0xf3588: __restrict payload lets callers avoid alias reloads
 void cluster_build_object_payload(long object_index, s_object_cluster_payload *__restrict payload);
 void object_compute_node_matrices(long object_index);
 void object_update_collision_culling(long object_index);

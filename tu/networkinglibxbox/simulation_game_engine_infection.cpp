@@ -23,53 +23,53 @@ struct s_game_engine_globals_state_data
     long game_type;
 };
 
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0x446800 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
-// @address 0x446e88 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
-// @address 0x446ef8 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
-// @address 0x446f80 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
-// @address 0x43be48 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
-// @address 0x47ce0 ??_7c_simulation_infection_engine_globals_definition@@6B@
-// @address 0x7bb43c g_simulation_infection_engine_globals_definition
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0x45d3d8 ?simulation_calculate_entity_update_priority@@YAMPBUs_simulation_entity@@PBUs_entity_update_data@@PAMPAJ@Z
+// @address 0x45da60 ?make_room_for_update@c_entity_update_encode_helper@@QAA_NPAVc_bitstream@@JJJK@Z
+// @address 0x45dad0 ?write_component_header@c_entity_update_encode_helper@@QAA_NJPBD@Z
+// @address 0x45db58 ?finish_component@c_entity_update_encode_helper@@QAAXXZ
+// @address 0x452c28 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
+// @address 0x484e8 ??_7c_simulation_infection_engine_globals_definition@@6B@
+// @address 0x7dbea0 g_simulation_infection_engine_globals_definition
 c_simulation_infection_engine_globals_definition g_simulation_infection_engine_globals_definition;
 
-// @address 0x429370 ?entity_type_name@c_simulation_infection_engine_globals_definition@@UAAPBDXZ
+// @address 0x4400d0 ?entity_type_name@c_simulation_infection_engine_globals_definition@@UAAPBDXZ
 const char *c_simulation_infection_engine_globals_definition::entity_type_name() {
     return "infection-engine-globals";
 }
 
-// @address 0x42e650 ?entity_type@c_simulation_infection_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x415190 ?entity_type@c_simulation_infection_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_infection_engine_globals_definition::entity_type()
 {
     return _simulation_entity_type_infection_engine_globals;
 }
 
-// @address 0x426e90 ?update_flag_count@c_simulation_infection_engine_globals_definition@@UAAJXZ
+// @address 0x43dbd0 ?update_flag_count@c_simulation_infection_engine_globals_definition@@UAAJXZ
 long c_simulation_infection_engine_globals_definition::update_flag_count()
 {
     return 11;
 }
 
-// @address 0x42e8c0 ?state_data_size@c_simulation_infection_engine_globals_definition@@UAAJXZ
+// @address 0x4400e0 ?state_data_size@c_simulation_infection_engine_globals_definition@@UAAJXZ
 long c_simulation_infection_engine_globals_definition::state_data_size()
 {
     return 56;
 }
 
-// @address 0x426e98 ?initial_update_mask@c_simulation_infection_engine_globals_definition@@UAAKXZ
+// @address 0x43dbd8 ?initial_update_mask@c_simulation_infection_engine_globals_definition@@UAAKXZ
 unsigned long c_simulation_infection_engine_globals_definition::initial_update_mask()
 {
     return 2047;
 }
 
-// @address 0x42d380 ?entity_state_lossy_compare@c_simulation_infection_engine_globals_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_state_lossy_compare@c_simulation_infection_engine_globals_definition@@UAA_NPAX0J@Z
 bool c_simulation_infection_engine_globals_definition::entity_state_lossy_compare(void *, void *, long)
 {
     return true;
 }
 
 
-// @address 0x429380 ?update_minimum_required_bits@c_simulation_infection_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x4400e8 ?update_minimum_required_bits@c_simulation_infection_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
 long c_simulation_infection_engine_globals_definition::update_minimum_required_bits(const s_simulation_entity *entity, const s_entity_update_data *update_data)
 
 {
@@ -98,7 +98,7 @@ long c_simulation_infection_engine_globals_definition::update_minimum_required_b
 }
 
 
-// @address 0x429428 ?write_update_description_to_string@c_simulation_infection_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x440190 ?write_update_description_to_string@c_simulation_infection_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_infection_engine_globals_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -110,7 +110,7 @@ void c_simulation_infection_engine_globals_definition::write_update_description_
     csnzprintf(buffer, buffer_size, "infection update: %s relevace=%5.3: period=%d", name, relevance, period);
 }
 
-// @address 0x426fd0 ?entity_update_encode@c_simulation_sandbox_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x43dd10 ?entity_update_encode@c_simulation_sandbox_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_sandbox_engine_globals_definition::entity_update_encode(bool initial_update,
     unsigned long update_mask, unsigned long *updated_mask, long state_data_size,
     const void *state_data, const s_simulation_view_telemetry_data *telemetry,
@@ -164,7 +164,7 @@ bool c_simulation_sandbox_engine_globals_definition::entity_update_encode(bool i
     return result;
 }
 
-// @address 0x4294b0 ?entity_update_encode@c_simulation_infection_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x440218 ?entity_update_encode@c_simulation_infection_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_infection_engine_globals_definition::entity_update_encode(bool initial_update,
     unsigned long update_mask, unsigned long *updated_mask, long state_data_size,
     const void *state_data, const s_simulation_view_telemetry_data *telemetry,
@@ -206,7 +206,7 @@ bool c_simulation_infection_engine_globals_definition::entity_update_encode(bool
     return result;
 }
 
-// @address 0x429668 ?entity_update_decode@c_simulation_infection_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x4403d0 ?entity_update_decode@c_simulation_infection_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_infection_engine_globals_definition::entity_update_decode(bool initial_update,
     unsigned long *update_mask, long state_data_size, void *state_data,
     c_bitstream *packet, bool use_encoding)

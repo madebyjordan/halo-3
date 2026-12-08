@@ -89,7 +89,7 @@ public:
 typedef char channel_base_settings_size[(sizeof(c_base_channel_settings) == 16) ? 1 : -1];
 
 class c_channel_base {
-    // match: 0x28f240: parked L2 manager accesses its auxilary channels' protected method.
+    // match: 0x2a06f0: parked L2 manager accesses its auxilary channels' protected method.
     friend class c_animation_manager;
 public:
     // Starts unparented and enabled, with cleared channel settings.

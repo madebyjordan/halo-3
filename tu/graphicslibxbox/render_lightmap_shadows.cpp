@@ -85,10 +85,10 @@ struct s_shadow_bounds_vertices
     short vertices[56][4];
     float following_constants[2];
 };
-// @address 0x11df71c g_effect_render_globals
-// @address 0x8368d0 g_player_render_tuning
+// @address 0x1201f1c g_effect_render_globals
+// @address 0x85843c g_player_render_tuning
 // @flags /TP /O2 /J /Oc
-// @address 0x45d798 ?render_lightmap_shadow_calculate_radius@@YAXJPBTreal_point3d@@PBTreal_vector3d@@PAM2_N3@Z
+// @address 0x474618 ?render_lightmap_shadow_calculate_radius@@YAXJPBTreal_point3d@@PBTreal_vector3d@@PAM2_N3@Z
 
 
 typedef char render_lightmap_shadows_canonical_layout_1[(sizeof(void *) != 4 || ((sizeof(c_view) == 0x294))) ? 1 : -1];
@@ -132,7 +132,7 @@ void render_lightmap_shadow_calculate_radius(long object_index, const real_point
 }
 
 
-// @address 0x17c0f8 ?compute_visibility@c_lightmap_shadows_view@@QAAXJJ@Z
+// @address 0x18c170 ?compute_visibility@c_lightmap_shadows_view@@QAAXJJ@Z
 void c_lightmap_shadows_view::compute_visibility(long object_index, long light_index)
 {
     light_geometry geometry;
@@ -146,7 +146,7 @@ void c_lightmap_shadows_view::compute_visibility(long object_index, long light_i
 #endif
 
 
-// @address 0x17c170 ?object_shadow_visible@c_lightmap_shadows_view@@SA_NJPAUs_oriented_bounding_box@@PAUlight_geometry@@@Z
+// @address 0x18c1e8 ?object_shadow_visible@c_lightmap_shadows_view@@SA_NJPAUs_oriented_bounding_box@@PAUlight_geometry@@@Z
 bool c_lightmap_shadows_view::object_shadow_visible(long object_index, s_oriented_bounding_box *obb, light_geometry *geometry)
 {
     bool offset_origin = true;
@@ -216,7 +216,7 @@ bool c_lightmap_shadows_view::object_shadow_visible(long object_index, s_oriente
 }
 
 
-// @address 0x45d8d8 ?obb_visible@@YA_NPAUs_oriented_bounding_box@@@Z
+// @address 0x474758 ?obb_visible@@YA_NPAUs_oriented_bounding_box@@@Z
 bool obb_visible(s_oriented_bounding_box *obb)
 {
     s_visibility_input *input = g_visibility_globals.collection_input;
@@ -241,16 +241,16 @@ bool obb_visible(s_oriented_bounding_box *obb)
 }
 
 extern "C" {
-// @address 0x7374fc g_first_person_object_index
+// @address 0x7574fc g_first_person_object_index
 long g_first_person_object_index = -1;
-// @address 0x737500 g_first_person_physics_object_index
+// @address 0x757500 g_first_person_physics_object_index
 long g_first_person_physics_object_index = -1;
-// @address 0x72cb02 g_motion_blur_enabled
+// @address 0x74cb02 g_motion_blur_enabled
 bool g_motion_blur_enabled = true;
 }
 
 
-// @address 0x153280 ?setup_camera@c_lightmap_shadows_view@@SAXJ@Z
+// @address 0x1632f0 ?setup_camera@c_lightmap_shadows_view@@SAXJ@Z
 void c_lightmap_shadows_view::setup_camera(long user_index)
 {
     s_render_object_first_person_globals *globals = &render_object_globals;
@@ -289,7 +289,7 @@ void c_lightmap_shadows_view::setup_camera(long user_index)
 }
 
 
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float render_lightmap_shadows_two = 2.0f;
 
 static __forceinline float render_lightmap_shadows_square(float value)
@@ -341,8 +341,8 @@ static __forceinline void render_lightmap_shadows_multiply_colors(const real_rgb
     result->blue = a->blue * b->blue;
 }
 
-// @address 0x17ed60 render_lightmap_shadows_compute_scattering
-// match: 0x17ed60: pointer __restrict qualifier prevents alias reload
+// @address 0x18edd8 render_lightmap_shadows_compute_scattering
+// match: 0x18edd8: pointer __restrict qualifier prevents alias reload
 extern "C" void render_lightmap_shadows_compute_scattering(const s_weighted_atmosphere_parameters *__restrict parameters,
     const real_point3d *point, const real_point3d *eye, float distance_bias, real_linear_rgb_color *transmittance,
     real_linear_rgb_color *inscattering)
@@ -380,7 +380,7 @@ extern "C" void render_lightmap_shadows_compute_scattering(const s_weighted_atmo
         }
         const real_rgb_color *rayleigh_scattering = &parameters->rayleigh_scattering;
         const float mie_red = (float)mie_scattering->red;
-        // match: 0x17ed60: const reference binding preserves temporary lifetime
+        // match: 0x18edd8: const reference binding preserves temporary lifetime
         const float &rayleigh_red = (float)rayleigh_scattering->red;
         transmittance->red = (float)exp(-(mie_red * rayleigh_integral + rayleigh_red * mie_integral));
         transmittance->green = (float)exp(-(rayleigh_scattering->green * mie_integral + mie_scattering->green * rayleigh_integral));
@@ -430,13 +430,13 @@ extern "C" void render_lightmap_shadows_compute_scattering(const s_weighted_atmo
 
 
 extern "C" {
-// @address 0x81dc04 g_view_stack
-// @address 0x8c484e g_render_static_lighting_active
-// @address 0x8c483a g_debug_shadow_bounds_solid
+// @address 0x83f770 g_view_stack
+// @address 0x8e68aa g_render_static_lighting_active
+// @address 0x8e6896 g_debug_shadow_bounds_solid
 bool g_debug_shadow_bounds_solid;
-// @address 0x8c483b g_debug_shadow_histencil
+// @address 0x8e6897 g_debug_shadow_histencil
 bool g_debug_shadow_histencil;
-// @address 0x81da28 g_rasterizer_viewport_bounds
+// @address 0x83f598 g_rasterizer_viewport_bounds
 #if defined(__clang__)
 #include "rasterizer/rasterizer_viewport_state.h"
 #define g_rasterizer_viewport_bounds (g_rasterizer_last_rectangles.viewport)
@@ -476,7 +476,7 @@ static __forceinline void render_lightmap_shadows_alpha_blend(long mode)
         rasterizer_set_device_alpha_blend_mode(c_rasterizer::get_device(), mode);
     }
 }
-// @rdata 0x82024d20..0x82024ef0
+// @rdata 0x82024d80..0x82024f50
 static const float render_lightmap_shadows_bounds_prefix[2] = { 2.0f, 1.0f };
 static const s_shadow_bounds_vertices render_lightmap_shadows_bounds_data =
 {
@@ -583,13 +583,13 @@ static __forceinline float render_lightmap_shadows_distance3d(const real_point3d
 
 __forceinline void c_rasterizer::inl_set_vertex_shader_constant(long start_register, long vector4f_count, const real_vector4d *constant_data)
 {
-    // match: 0x45db78: non-null device assumption pins constant-upload scheduling
-    // match: 0x17d6f8: non-null device assumption pins constant-upload scheduling
+    // match: 0x474990: non-null device assumption pins constant-upload scheduling
+    // match: 0x18d770: non-null device assumption pins constant-upload scheduling
     __assume(get_device() != 0);
     get_device()->SetVertexShaderConstantF(start_register, (const float *)constant_data, vector4f_count);
 }
 
-// @address 0x45db78 ?submit_visibility_and_render@c_lightmap_shadows_view@@QAAXMMJJ@Z
+// @address 0x474990 ?submit_visibility_and_render@c_lightmap_shadows_view@@QAAXMMJJ@Z
 void c_lightmap_shadows_view::submit_visibility_and_render(float shadow_fade, float resolution_scale, long object_index, long model_index)
 {
     c_lightmap_shadows_view *view = this;
@@ -739,7 +739,7 @@ void c_lightmap_shadows_view::submit_visibility_and_render(float shadow_fade, fl
         direction.k = -shadow_projection->view_to_world.up.k;
         direction.l = 0.0f;
         c_rasterizer::set_pixel_shader_constant(10, 1, &direction);
-        // match: 0x45db78: address-taken shadow_project keeps its frame home; without it r18 is not saved and shadow_size moves 96->112
+        // match: 0x474990: address-taken shadow_project keeps its frame home; without it r18 is not saved and shadow_size moves 96->112
         if (false) c_rasterizer::set_pixel_shader_constant(11, 4, (const real_vector4d *)&shadow_project);
         const render_camera *camera = c_player_view::get_current()->get_rasterizer_camera();
         real_rectangle2d frustum;
@@ -863,7 +863,7 @@ void c_lightmap_shadows_view::submit_visibility_and_render(float shadow_fade, fl
 }
 
 extern "C" {
-// @address 0x4b7f8 k_lightmap_shadows_quality_shader_indices
+// @address 0x4bfe8 k_lightmap_shadows_quality_shader_indices
 #if !defined(_XBOX) || defined(__clang__)
 const long k_lightmap_shadows_quality_shader_indices[4] = { 0x4c, 0x4f, 0x4d, 0x4e };
 #endif
@@ -891,7 +891,7 @@ static __forceinline void render_lightmap_shadows_set_alpha_blend(long mode)
     }
 }
 
-// @address 0x17d6f8 ?submit_visibility_and_render@c_lightmap_shadows_view@@QAAXMM@Z
+// @address 0x18d770 ?submit_visibility_and_render@c_lightmap_shadows_view@@QAAXMM@Z
 void c_lightmap_shadows_view::submit_visibility_and_render(float shadow_fade, float scale)
 {
     real_vector4d front_color, back_color;
@@ -1046,7 +1046,7 @@ void c_lightmap_shadows_view::submit_visibility_and_render(float shadow_fade, fl
         direction.k = -shadow_projection->view_to_world.rotation.up.k;
         direction.l = 0.0f;
         c_rasterizer::set_pixel_shader_constant(10, 1, &direction);
-        // match: 0x17d6f8: address-taken shadow_matrix keeps its frame home; without it texture_transform moves 112->96
+        // match: 0x18d770: address-taken shadow_matrix keeps its frame home; without it texture_transform moves 112->96
         if (false) c_rasterizer::set_pixel_shader_constant(11, 4, (const real_vector4d *)&shadow_matrix);
         real_vector4d texel;
         texel.i = 1.0f / (float)(g_rasterizer_viewport_bounds.x1 - g_rasterizer_viewport_bounds.x0);
@@ -1125,14 +1125,14 @@ void c_lightmap_shadows_view::submit_visibility_and_render(float shadow_fade, fl
 }
 
 extern "C" {
-// @address 0x730e50 g_shadow_fade_distance_scale
+// @address 0x750e50 g_shadow_fade_distance_scale
 float g_shadow_fade_distance_scale = 1.0f;
-// @address 0x730e58 g_shadow_reduce_distance_scale
+// @address 0x750e58 g_shadow_reduce_distance_scale
 float g_shadow_reduce_distance_scale = 1.01f;
 }
 
 
-// @address 0x17f180 ?render@c_lightmap_shadows_view@@QAAXJ@Z
+// @address 0x18f1f8 ?render@c_lightmap_shadows_view@@QAAXJ@Z
 void c_lightmap_shadows_view::render(long ignored_object_index)
 {
     long shadow_count = 0;

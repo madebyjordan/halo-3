@@ -1,9 +1,9 @@
 // hkinternal/hkAgent1nMachine.obj: from the records 0x690558 0x690698 0x690808 0x6908a8 0x6909d8 0x690b00 0x691168 0x6915d8 0x691730 0x691740
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x691730 phys_batch_agent_update_compound_filter
+// @address 0x6a7a50 phys_batch_agent_update_compound_filter
 #include "phys/phys_base_types.h"
-// @address 0x690808 phys_batch_agent_find
+// @address 0x6a6b28 phys_batch_agent_find
 #include <vectorintrinsics.h>
 #include "physics/havok_memory.h"
 #include "phys/phys_batch_agent_machine.h"
@@ -66,7 +66,7 @@ extern "C" void phys_batch_agent_update_compound_filter(phys_batch_agent_track &
 
 
 
-// @address 0x6909d8 ?contact_point_is_valid@@YA?AW4phys_contact_pair_cmp@@MABVphys_contact_point@@ABUphys_collision_quality_info@@MABUphys_process_hit_point@@@Z
+// @address 0x6a6cf8 ?contact_point_is_valid@@YA?AW4phys_contact_pair_cmp@@MABVphys_contact_point@@ABUphys_collision_quality_info@@MABUphys_process_hit_point@@@Z
 __forceinline phys_contact_pair_cmp contact_point_is_valid(float radius_a, const phys_contact_point &check_point, const phys_collision_quality_info &qi,
     float radius_b, const phys_process_hit_point &ref_hit_point)
 {
@@ -118,7 +118,7 @@ __forceinline phys_contact_pair_cmp contact_point_is_valid(float radius_a, const
 
 
 
-// @address 0x6915d8 ?phys_batch_agent_compound_filter_visitor@@YAPAXAAUphys_batch_agent_visitor_input@@PAUphys_batch_agent_entry@@PAX@Z
+// @address 0x6a78f8 ?phys_batch_agent_compound_filter_visitor@@YAPAXAAUphys_batch_agent_visitor_input@@PAUphys_batch_agent_entry@@PAX@Z
 void *phys_batch_agent_compound_filter_visitor(phys_batch_agent_visitor_input &visitor_input, phys_batch_agent_entry *entry, void *agent_data)
 {
     const phys_collision_proxy *agent_body_a = visitor_input.m_body_a;
@@ -154,7 +154,7 @@ void *phys_batch_agent_compound_filter_visitor(phys_batch_agent_visitor_input &v
 
 
 
-// @address 0x690698 phys_batch_agent_warp_time
+// @address 0x6a69b8 phys_batch_agent_warp_time
 extern "C" void phys_batch_agent_warp_time(phys_batch_agent_track *pair_agent_track, float agent_old_time, float agent_new_time, phys_collision_input *input)
 {
     phys_batch_agent_sector *read_sector = pair_agent_track->m_track_sectors[0];
@@ -220,7 +220,7 @@ extern "C" void phys_batch_agent_warp_time(phys_batch_agent_track *pair_agent_tr
     }
 }
 
-// @address 0x690558 phys_batch_agent_invalidate_sweep
+// @address 0x6a6878 phys_batch_agent_invalidate_sweep
 extern "C" void phys_batch_agent_invalidate_sweep(phys_batch_agent_track *pair_agent_track, phys_collision_input *input)
 {
     phys_batch_agent_sector *read_sector = pair_agent_track->m_track_sectors[0];
@@ -280,7 +280,7 @@ extern "C" void phys_batch_agent_invalidate_sweep(phys_batch_agent_track *pair_a
     }
 }
 
-// @address 0x6908a8 phys_batch_agent_create
+// @address 0x6a6bc8 phys_batch_agent_create
 extern "C" void phys_batch_agent_create(void *data)
 {
     phys_array<phys_batch_agent_sector *> &sectors = static_cast<phys_batch_agent_track *>(data)->m_track_sectors;
@@ -317,7 +317,7 @@ static __forceinline phys_thread_memory &phys_batch_agent_thread_memory()
 
 
 
-// @address 0x691168 ?phys_batch_agent_visit_all@@YAXAAUphys_batch_agent_track@@AAUphys_batch_agent_visitor_input@@P6APAX1PAUphys_batch_agent_entry@@PAX@Z@Z
+// @address 0x6a7488 ?phys_batch_agent_visit_all@@YAXAAUphys_batch_agent_track@@AAUphys_batch_agent_visitor_input@@P6APAX1PAUphys_batch_agent_entry@@PAX@Z@Z
 void phys_batch_agent_visit_all(phys_batch_agent_track &pair_agent_track, phys_batch_agent_visitor_input &visitor_input,
     void *(*visitor)(phys_batch_agent_visitor_input &, phys_batch_agent_entry *, void *))
 {
@@ -423,7 +423,7 @@ void phys_batch_agent_visit_all(phys_batch_agent_track &pair_agent_track, phys_b
 }
 
 
-// @address 0x691740 phys_batch_agent_destroy
+// @address 0x6a7a60 phys_batch_agent_destroy
 extern "C" void phys_batch_agent_destroy(
     phys_batch_agent_track &pair_agent_track, phys_dispatcher *dispatch, phys_contact_manager *pair_contact_manager,
         phys_constraint_owner &constraint_owner_ref)
@@ -500,7 +500,7 @@ static __forceinline float phys_batch_agent_dot3(const __vector4 &a, const __vec
     return d;
 }
 
-// @address 0x690b00 phys_batch_agent_weld
+// @address 0x6a6e20 phys_batch_agent_weld
 extern "C" void phys_batch_agent_weld(phys_narrow_agent_input &input, const phys_shape_container *compound_shape, phys_process_collision_output &output)
 {
     __declspec(align(16)) char shape_scratch_buffer[512];

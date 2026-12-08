@@ -1,8 +1,8 @@
 // networkinglibxbox/network_time.obj: from the records 0x3d3508 0x3d8418
 // @flags /TP /O2 /Oc
-// @address 0x3d3508 ?network_session_time_get_time@@YAKPBUs_transport_secure_identifier@@@Z
-// @address 0x3d8418 ?network_time_since@@YAJPAVc_simulation_view@@@Z
-// @address 0x80608 GetTickCount
+// @address 0x3ec1c8 ?network_session_time_get_time@@YAKPBUs_transport_secure_identifier@@@Z
+// @address 0x3f10d8 ?network_time_since@@YAJPAVc_simulation_view@@@Z
+// @address 0x90608 GetTickCount
 
 #include "networking/network_time.h"
 #include "networking/session/network_session.h"
@@ -16,7 +16,7 @@
 #include "cseries/crt_xdk.h"
 #include "networking/transport/transport_security_types.h"
 
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 extern "C" {
 s_network_time_override g_network_time_globals;
 }

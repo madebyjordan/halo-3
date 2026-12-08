@@ -47,7 +47,7 @@ extern "C" void swarm_set_data_allocator(void);
 extern "C" void swarm_set_spawner_allocator(void);
 void swarm_creature_update(long actor_index, long creature_index);
 bool swarm_target_get_info(short type, long index, long * object_index, union real_point3d * origin, union real_point3d * center);
-// match: 0x5271e8: pointer __restrict qualifier prevents alias reload
+// match: 0x541058: pointer __restrict qualifier prevents alias reload
 extern "C" bool swarm_can_attach_to_unit(long unit_index, bool *__restrict infectable);
 
 struct creature_datum;

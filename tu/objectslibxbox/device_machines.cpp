@@ -45,8 +45,8 @@
 #include "scenario/scenario_objects.h"
 #include "objects/object_type_access.h"
 #include "structures/structure_portal_reference_types.h"
-// @address 0x348868 ?machine_place@@YAXJPAUs_scenario_machine@@@Z
-// @address 0x348ca0 ?machine_door_test_object@@YA_NJPAJF@Z
+// @address 0x35e740 ?machine_place@@YAXJPAUs_scenario_machine@@@Z
+// @address 0x35eb78 ?machine_door_test_object@@YA_NJPAJF@Z
 struct s_animation_event_data;
 
 typedef char machine_datum_flags_offset[(offsetof(s_machine_datum, machine_flags) == 0x228) ? 1 : -1];
@@ -123,7 +123,7 @@ static __forceinline void machine_align_rigid_bodies_to_node_positions(long obje
     machine->machine_flags.set(_machine_flag_6, false);
 }
 
-// @address 0xec348 ?machine_update@@YA_NJ@Z
+// @address 0xfc1a0 ?machine_update@@YA_NJ@Z
 bool machine_update(long object_index)
 {
     bool result = false;
@@ -349,14 +349,14 @@ void machine_place(long object_index, s_scenario_machine *scenario_machine)
     object_update_collision_culling(object_index);
 }
 
-// @address 0x348a60 ?machine_unplace@@YAXJ@Z
+// @address 0x35e938 ?machine_unplace@@YAXJ@Z
 void machine_unplace(long object_index)
 {
     s_machine_datum *machine = (s_machine_datum *)object_get_and_verify_type(object_index, 128);
     machine->machine_flags.m_storage = 0;
 }
 
-// @address 0x348a88 ?machine_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x35e960 ?machine_new@@YA_NJPAUobject_placement_data@@PA_N@Z
 bool machine_new(long object_index, object_placement_data *placement, bool *out_of_memory)
 {
     s_machine_datum *machine =
@@ -371,7 +371,7 @@ bool machine_new(long object_index, object_placement_data *placement, bool *out_
     return true;
 }
 
-// @address 0x348b28 ?machine_delete@@YAXJ@Z
+// @address 0x35ea00 ?machine_delete@@YAXJ@Z
 void machine_delete(long object_index)
 {
     s_machine_datum *machine = (s_machine_datum *)object_get_and_verify_type(object_index, 128);
@@ -436,7 +436,7 @@ bool machine_door_test_object(long machine_index, long *objects, short count)
     return result;
 }
 
-// @address 0x348ed0 ?machine_compute_activation@@YA_NJPBUs_game_cluster_bit_vectors@@PA_N@Z
+// @address 0x35eda8 ?machine_compute_activation@@YA_NJPBUs_game_cluster_bit_vectors@@PA_N@Z
 bool machine_compute_activation(long object_index, const s_game_cluster_bit_vectors *active, bool *out_active)
 {
     bool result = false;

@@ -1,9 +1,9 @@
 // hkconstraintsolver/hk1dBilateralConstraintBuildJacobian.obj: from the records 0x66bad8 0x66bb08 0x66bb30 0x66bb38 0x66bcc0 0x66be70 0x66c038 0x66c248 0x66c3d8 0x66c588 0x66c718 0x66c910 0x66cb10
 // @flags /TP /O2
 // @compiler xdk4314
-// @address 0x66bad8 phys_inv_mass_build_jacobian
-// @address 0x66bb08 phys_add_vel_build_jacobian
-// @address 0x66bb30 phys_load_vel_accums
+// @address 0x681df8 phys_inv_mass_build_jacobian
+// @address 0x681e28 phys_add_vel_build_jacobian
+// @address 0x681e50 phys_load_vel_accums
 #include <vectorintrinsics.h>
 #include <math.h>
 #include "phys/phys_math.h"
@@ -69,7 +69,7 @@ static __forceinline void phys_build_ang_jacobian_begin(const phys_vel_accum *ag
     lin_ang_jac.m_ang_jacobian[0](3) = virt_mass_factor / (diag_term + 1.1920929e-7f);
 }
 
-// @address 0x66bb38 phys_1d_ang_bilateral_build_jacobian
+// @address 0x681e58 phys_1d_ang_bilateral_build_jacobian
 extern "C" void phys_1d_ang_bilateral_build_jacobian(
     const phys_1d_ang_bilateral_info &info, const phys_constraint_query_in &in, phys_constraint_query_out &out)
 {
@@ -116,7 +116,7 @@ static __forceinline void phys_build_ang_friction_jacobian_begin(const phys_vel_
     lin_ang_jac.m_ang_jacobian[0](3) = virt_mass_factor / d;
 }
 
-// @address 0x66bcc0 phys_1d_ang_friction_build_jacobian
+// @address 0x681fe0 phys_1d_ang_friction_build_jacobian
 extern "C" void phys_1d_ang_friction_build_jacobian(const phys_1d_ang_friction_info &info, const phys_constraint_query_in &in, phys_constraint_query_out &out)
 {
     const phys_vec4 *dof = info.m_constrained_dof_w;
@@ -184,7 +184,7 @@ static __forceinline void phys_build_lin_jacobian_begin(const phys_vel_accum *ag
     lin_ang_jac.m_ang_jacobian[0](3) = virt_mass_factor / diag_mass;
 }
 
-// @address 0x66c248 ?phys_1d_lin_bilateral_build_jacobian_rhs_no_schema_inline@@YAXABVphys_1d_lin_bilateral_info@@ABVphys_constraint_query_in@@AAVphys_1lin2ang_jacobian@@M@Z
+// @address 0x682568 ?phys_1d_lin_bilateral_build_jacobian_rhs_no_schema_inline@@YAXABVphys_1d_lin_bilateral_info@@ABVphys_constraint_query_in@@AAVphys_1lin2ang_jacobian@@M@Z
 __forceinline void phys_1d_lin_bilateral_build_jacobian_rhs_no_schema_inline(
     const phys_1d_lin_bilateral_info &info, const phys_constraint_query_in &in, phys_1lin2ang_jacobian &lin_ang_jac, float custom_rhs)
 {
@@ -195,7 +195,7 @@ __forceinline void phys_1d_lin_bilateral_build_jacobian_rhs_no_schema_inline(
     lin_ang_jac.set_rhs(custom_rhs * in.m_rhs_factor);
 }
 
-// @address 0x66c3d8 phys_1d_lin_bilateral_build_jacobian_rhs
+// @address 0x6826f8 phys_1d_lin_bilateral_build_jacobian_rhs
 extern "C" void phys_1d_lin_bilateral_build_jacobian_rhs(
     const phys_1d_lin_bilateral_info &info, const phys_constraint_query_in &in, phys_constraint_query_out &out, float custom_rhs)
 {
@@ -206,7 +206,7 @@ extern "C" void phys_1d_lin_bilateral_build_jacobian_rhs(
     out.m_jacobian_schemas = jacobian_schema + 1;
 }
 
-// @address 0x66c588 phys_1d_lin_bilateral_build_jacobian_rhs_no_schema
+// @address 0x6828a8 phys_1d_lin_bilateral_build_jacobian_rhs_no_schema
 extern "C" void phys_1d_lin_bilateral_build_jacobian_rhs_no_schema(
     const phys_1d_lin_bilateral_info &info, const phys_constraint_query_in &in, phys_1lin2ang_jacobian *lin_ang_jac, float custom_rhs)
 {
@@ -262,7 +262,7 @@ extern "C" void phys_1d_lin_bilateral_build_jacobian_rhs_no_schema(
     lin_ang_jac->set_rhs(in.m_rhs_factor * custom_rhs);
 }
 
-// @address 0x66be70 phys_1d_lin_friction_build_jacobian
+// @address 0x682190 phys_1d_lin_friction_build_jacobian
 extern "C" void phys_1d_lin_friction_build_jacobian(const phys_1d_lin_friction_info &info, const phys_constraint_query_in &in, phys_constraint_query_out &out)
 {
     const phys_vel_accum *agent_body_a = in.m_body_a;
@@ -346,7 +346,7 @@ static __forceinline void phys_build_lin_jacobian_and_rhs_loop(const phys_vel_ac
     lin_ang_jac.set_rhs(rhs * rhs_factor);
 }
 
-// @address 0x66c718 phys_1d_lin_bilateral_user_tau_build_jacobian
+// @address 0x682a38 phys_1d_lin_bilateral_user_tau_build_jacobian
 extern "C" void phys_1d_lin_bilateral_user_tau_build_jacobian(
     const phys_1d_lin_bilateral_tau_info &info, const phys_constraint_query_in &in, phys_constraint_query_out &out)
 {
@@ -361,7 +361,7 @@ extern "C" void phys_1d_lin_bilateral_user_tau_build_jacobian(
     out.m_jacobian_schemas = reinterpret_cast<phys_schema *>(jacobian_schema + 1);
 }
 
-// @address 0x66c038 phys_1d_lin_bilateral_build_jacobian
+// @address 0x682358 phys_1d_lin_bilateral_build_jacobian
 extern "C" void phys_1d_lin_bilateral_build_jacobian(
     const phys_1d_lin_bilateral_info &info, const phys_constraint_query_in &in, phys_constraint_query_out &out)
 {
@@ -379,7 +379,7 @@ extern "C" void phys_1d_lin_bilateral_build_jacobian(
     out.m_jacobian_schemas = reinterpret_cast<phys_schema *>(jacobian_schema + 1);
 }
 
-// @address 0x66c910 phys_1d_lin_limit_build_jacobian
+// @address 0x682c30 phys_1d_lin_limit_build_jacobian
 extern "C" void phys_1d_lin_limit_build_jacobian(const phys_1d_lin_limit_info &info, const phys_constraint_query_in &in, phys_constraint_query_out &out)
 {
     const phys_vel_accum *agent_body_a = in.m_body_a;
@@ -395,7 +395,7 @@ extern "C" void phys_1d_lin_limit_build_jacobian(const phys_1d_lin_limit_info &i
     jacobian_schema->init_1d_lin_limits(lin_ang_jac, bilateral_min_limit, bilateral_max_limit);
 }
 
-// @address 0x66cb10 phys_stable_ball_socket_jacobian
+// @address 0x682e30 phys_stable_ball_socket_jacobian
 extern "C" void phys_stable_ball_socket_jacobian(const phys_vec4 &pos_a, const phys_vec4 &pos_b,
     float max_allowed_error_dist, const phys_constraint_query_in &in, phys_1lin2ang_jacobian *lin_ang_jac)
 {
@@ -416,7 +416,7 @@ extern "C" void phys_stable_ball_socket_jacobian(const phys_vec4 &pos_a, const p
         factor = phys_math::sqrt(factor);
 
         phys_vec4 new_pos_a;
-        // match: 0x66cb10 interpolates towards copies of the pivots (assigned, so they are vector copies).
+        // match: 0x682e30 interpolates towards copies of the pivots (assigned, so they are vector copies).
         phys_vec4 joint_pivot_a;
         joint_pivot_a = pos_a;
         new_pos_a.set_lerp4(agent_body_a->get_sum_lin_vel(), joint_pivot_a, phys_simd_scalar(factor));

@@ -13,7 +13,7 @@ public:
     virtual void deallocate(void *pointer);
 };
 
-// @address 0x7c1b88 g_user_interface_allocation
+// @address 0x7e25e8 g_user_interface_allocation
 extern "C" c_user_interface_allocation g_user_interface_allocation;
 
 // Returns the global allocator used for user-interface data.

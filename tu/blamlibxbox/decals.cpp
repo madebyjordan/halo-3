@@ -91,21 +91,21 @@
 #include "tag_files/string_ids.h"
 #include "scenario/scenario_resource_registry.h"
 
-// @address 0x74b80c g_runtime_state_allocation
-// @address 0x9e7ea0 g_visibility_globals
-// @address 0x8c43a8 g_effect_budget_limits
-// @address 0x3aa90 k_real_math_origin3d
-// @address 0x3aa90 k_real_math_zero_vector3d_storage
-// @address 0x81dab0 g_rasterizer_current_z_buffer_mode
+// @address 0x76b844 g_runtime_state_allocation
+// @address 0xa09f50 g_visibility_globals
+// @address 0x8e6404 g_effect_budget_limits
+// @address 0x3b08c k_real_math_origin3d
+// @address 0x3b08c k_real_math_zero_vector3d_storage
+// @address 0x83f61c g_rasterizer_current_z_buffer_mode
 
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
 // @flags /TP /O2
-// @address 0x5a7618 D3DResource_Release
+// @address 0x5bd7b8 D3DResource_Release
 
-// @address 0x2b4d10 ?__tls_set_g_decal_array_allocator@@YAXPAX@Z
-// @address 0x36a178 ?__tls_set_g_decal_system_allocator@@YAXPAX@Z
+// @address 0x2ca650 ?__tls_set_g_decal_array_allocator@@YAXPAX@Z
+// @address 0x380060 ?__tls_set_g_decal_system_allocator@@YAXPAX@Z
 
-// @address 0xa31558 g_decal_system_pvs
+// @address 0xa53608 g_decal_system_pvs
 s_game_cluster_bit_vectors g_decal_system_pvs;
 
 
@@ -168,13 +168,13 @@ typedef char decal_layout_check_2[(offsetof(c_decal, m_half_size) == 0x2c) ? 1 :
 typedef char decal_layout_check_3[(offsetof(c_decal, m_vertices) == 0x44) ? 1 : -1];
 typedef char decal_layout_check_4[(sizeof(c_decal_system) == 0x50) ? 1 : -1];
 
-// @address 0x7830c0 g_decal_preplaced_vertex_allocator
+// @address 0x7a3100 g_decal_preplaced_vertex_allocator
 c_decal::c_vertex_allocator g_decal_preplaced_vertex_allocator(10240);
-// @address 0x7830d8 g_decal_preplaced_index_allocator
+// @address 0x7a3118 g_decal_preplaced_index_allocator
 c_decal::c_index_allocator g_decal_preplaced_index_allocator(40960);
-// @address 0x7830f0 g_decal_runtime_vertex_allocator
+// @address 0x7a3130 g_decal_runtime_vertex_allocator
 c_decal::c_vertex_allocator g_decal_runtime_vertex_allocator(2048);
-// @address 0x783108 g_decal_runtime_index_allocator
+// @address 0x7a3148 g_decal_runtime_index_allocator
 c_decal::c_index_allocator g_decal_runtime_index_allocator(8192);
 
 
@@ -339,9 +339,9 @@ struct s_collision_tester {
 };
 
 
-// @address 0x22d3a0 ?get_vertex_allocator@c_decal@@ABAPAVc_vertex_allocator@1@XZ
+// @address 0x23df50 ?get_vertex_allocator@c_decal@@ABAPAVc_vertex_allocator@1@XZ
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0x2303d0: inline keeps both allocator lookups expanded in decal_destroy (8 bytes shorter without it)
+// match: 0x240f80: inline keeps both allocator lookups expanded in decal_destroy (8 bytes shorter without it)
 inline
 #endif
 c_decal::c_vertex_allocator *c_decal::get_vertex_allocator() const
@@ -353,9 +353,9 @@ c_decal::c_vertex_allocator *c_decal::get_vertex_allocator() const
     return &g_decal_runtime_vertex_allocator;
 }
 
-// @address 0x22d3f0 ?get_index_allocator@c_decal@@ABAPAVc_index_allocator@1@XZ
+// @address 0x23dfa0 ?get_index_allocator@c_decal@@ABAPAVc_index_allocator@1@XZ
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0x2321c0: inline keeps both allocator lookups expanded in decals_build_decal_mesh (39 words differ without it)
+// match: 0x242d70: inline keeps both allocator lookups expanded in decals_build_decal_mesh (39 words differ without it)
 inline
 #endif
 c_decal::c_index_allocator *c_decal::get_index_allocator() const
@@ -367,26 +367,26 @@ c_decal::c_index_allocator *c_decal::get_index_allocator() const
     return &g_decal_runtime_index_allocator;
 }
 
-// @address 0x22d2f8 ?__tls_set_g_decal_message_queue_allocator@@YAXPAX@Z
+// @address 0x23dea8 ?__tls_set_g_decal_message_queue_allocator@@YAXPAX@Z
 void __tls_set_g_decal_message_queue_allocator(void *address)
 {
     g_decal_counts = (s_decals_pass_counts *)address;
 }
 
-// @address 0x22d308 ?create_buffer@c_vertex_allocator@c_decal@@UAAXXZ
+// @address 0x23deb8 ?create_buffer@c_vertex_allocator@c_decal@@UAAXXZ
 void c_decal::c_vertex_allocator::create_buffer()
 {
     m_buffer.create((c_rasterizer_vertex_buffer::e_vertex_buffer_declaration)1, m_maximum_count);
 }
 
-// @address 0x22d318 ?create_buffer@c_index_allocator@c_decal@@UAAXXZ
+// @address 0x23dec8 ?create_buffer@c_index_allocator@c_decal@@UAAXXZ
 void c_decal::c_index_allocator::create_buffer()
 {
     m_buffer.create(c_rasterizer_index_buffer::_primitive_type_triangle_strip, m_maximum_count);
 }
 
 
-// @address 0x22d758 ?next_cluster@c_instanced_geometry_iterator@@AAA_NXZ
+// @address 0x23e308 ?next_cluster@c_instanced_geometry_iterator@@AAA_NXZ
 bool c_instanced_geometry_iterator::next_cluster()
 {
     if (m_cluster_reference_index < 4)
@@ -407,7 +407,7 @@ bool c_instanced_geometry_iterator::next_cluster()
     return false;
 }
 
-// @address 0x22d830 ?next_instance_bucket@c_instanced_geometry_iterator@@AAA_NXZ
+// @address 0x23e3e0 ?next_instance_bucket@c_instanced_geometry_iterator@@AAA_NXZ
 inline bool c_instanced_geometry_iterator::next_instance_bucket()
 {
     if (m_bucket_element_index < m_bucket_element_count)
@@ -421,7 +421,7 @@ inline bool c_instanced_geometry_iterator::next_instance_bucket()
     return next_cluster();
 }
 
-// @address 0x22d878 ?next_instance@c_instanced_geometry_iterator@@AAA_NXZ
+// @address 0x23e428 ?next_instance@c_instanced_geometry_iterator@@AAA_NXZ
 bool c_instanced_geometry_iterator::next_instance()
 {
     while (m_instance_reference_index < m_instance_count)
@@ -448,7 +448,7 @@ bool c_instanced_geometry_iterator::next_instance()
     return next_instance_bucket();
 }
 
-// @address 0x22d6c8 ?next@c_instanced_geometry_iterator@@QAAXXZ
+// @address 0x23e278 ?next@c_instanced_geometry_iterator@@QAAXXZ
 void c_instanced_geometry_iterator::next()
 {
     while (next_instance())
@@ -462,7 +462,7 @@ void c_instanced_geometry_iterator::next()
 
 /* ---- collision surface vertex iterator ---- */
 
-// @address 0x7e8c48 g_decals_scratch_plane
+// @address 0x809cc8 g_decals_scratch_plane
 real_plane3d g_decals_scratch_plane;
 
 struct s_collision_bsp_cache;
@@ -509,7 +509,7 @@ static __forceinline collision_bsp *decals_surface_query_collision_bsp(const s_d
     return collision_bsp;
 }
 
-// @address 0x22d498 decals_query_has_valid_surface
+// @address 0x23e048 decals_query_has_valid_surface
 extern "C" bool decals_query_has_valid_surface(const s_decal_collision_result *query)
 {
     collision_bsp *collision_bsp;
@@ -537,13 +537,13 @@ __forceinline c_collision_surface_edge_iterator::c_collision_surface_edge_iterat
     first_edge = surface->first_edge;
 }
 
-// @address 0x22d9d0 ??0c_collision_surface_vertex_iterator@@QAA@JJJ@Z
+// @address 0x23e580 ??0c_collision_surface_vertex_iterator@@QAA@JJJ@Z
 c_collision_surface_vertex_iterator::c_collision_surface_vertex_iterator(long structure_index, long instance_index, long surface_index)
     : c_collision_surface_edge_iterator(structure_index, instance_index, surface_index)
 {
 }
 
-// @address 0x22dff0 ?initialize@s_decal_projection_builder@@QAAXPBUreal_matrix4x3@@MM_N@Z
+// @address 0x23eba0 ?initialize@s_decal_projection_builder@@QAAXPBUreal_matrix4x3@@MM_N@Z
 void s_decal_projection_builder::initialize(const real_matrix4x3 *matrix, float angle, float edge, bool left_handed)
 {
     projection = *matrix;
@@ -557,7 +557,7 @@ void s_decal_projection_builder::initialize(const real_matrix4x3 *matrix, float 
     set_needs_renormalize(true);
 }
 
-// @address 0x22e550 ?push_neighbor_surface@s_decal_mesh_builder@@QAA_NJPBUs_fold@@@Z
+// @address 0x23f100 ?push_neighbor_surface@s_decal_mesh_builder@@QAA_NJPBUs_fold@@@Z
 bool s_decal_mesh_builder::push_neighbor_surface(long index, const s_fold *fold)
 {
     if ((unsigned long)count < 128) {
@@ -585,7 +585,7 @@ __forceinline void c_decal::initialize_for_game()
     g_decal_runtime_vertex_allocator.initialize_for_game();
     g_decal_runtime_index_allocator.initialize_for_game();
 }
-// @address 0x22e650 ?initialize@c_decal_system@@SAXXZ
+// @address 0x23f200 ?initialize@c_decal_system@@SAXXZ
 void c_decal_system::initialize()
 {
     g_decal_system_data = data_new("decal_system", 704, sizeof(c_decal_system), 0, (c_allocation_base *)&g_decal_system_allocator);
@@ -608,7 +608,7 @@ void c_decal_system::initialize()
     counts[1].second_cache_total = 0;
 }
 
-// @address 0x22e788 ?initialize_for_new_map@c_decal_system@@SAXXZ
+// @address 0x23f338 ?initialize_for_new_map@c_decal_system@@SAXXZ
 void c_decal_system::initialize_for_new_map()
 {
     s_data_array *array = g_decal_system_data;
@@ -630,7 +630,7 @@ void c_decal_system::initialize_for_new_map()
 }
 
 
-// @address 0x22e820 ?dispose_from_old_map@c_decal_system@@SAXXZ
+// @address 0x23f3d0 ?dispose_from_old_map@c_decal_system@@SAXXZ
 void c_decal_system::dispose_from_old_map()
 {
     ((s_data_array *)g_decal_array)->valid = 0;
@@ -654,7 +654,7 @@ typedef c_decal::c_mesh_allocator<c_rasterizer_vertex_buffer, rasterizer_vertex_
 typedef c_decal::c_mesh_allocator<c_rasterizer_index_buffer, unsigned short> t_decal_index_allocator;
 
 
-// @address 0x22ebc0 decal_system_destroy_all
+// @address 0x23f770 decal_system_destroy_all
 extern "C" void decal_system_destroy_all(void)
 {
     c_data_iterator<void> cursor;
@@ -672,7 +672,7 @@ extern "C" void decal_system_destroy_all(void)
     memset(&g_decal_system_pvs, 0, sizeof(g_decal_system_pvs));
 }
 
-// @address 0x22e9c0 ?initialize_for_new_structure_bsp@c_decal_system@@SAXK@Z
+// @address 0x23f570 ?initialize_for_new_structure_bsp@c_decal_system@@SAXK@Z
 void c_decal_system::initialize_for_new_structure_bsp(unsigned long activating_structure_bsp_mask)
 {
     c_data_iterator<void> cursor;
@@ -685,7 +685,7 @@ void c_decal_system::initialize_for_new_structure_bsp(unsigned long activating_s
 }
 
 
-// @address 0x14c058 ?frame_advance_all@c_decal_system@@SAXM@Z
+// @address 0x15c0c8 ?frame_advance_all@c_decal_system@@SAXM@Z
 void c_decal_system::frame_advance_all(float dt)
 {
     const void *new_pvs = &game_globals->cluster_pvs_local;
@@ -729,7 +729,7 @@ void c_decal_system::frame_advance_all(float dt)
     }
 }
 
-// @address 0x22ea20 ?dispose_from_old_structure_bsp@c_decal_system@@SAXK@Z
+// @address 0x23f5d0 ?dispose_from_old_structure_bsp@c_decal_system@@SAXK@Z
 void c_decal_system::dispose_from_old_structure_bsp(unsigned long structure_mask)
 {
     c_data_iterator<void> cursor;
@@ -753,7 +753,7 @@ void c_decal_system::dispose_from_old_structure_bsp(unsigned long structure_mask
     }
 }
 
-// @address 0x22eb18 decal_system_remove_invalid_definitions
+// @address 0x23f6c8 decal_system_remove_invalid_definitions
 extern "C" void decal_system_remove_invalid_definitions(const s_game_non_bsp_zone_set *, const s_game_non_bsp_zone_set *,
     c_scenario_resource_registry *pending_zone_registry)
 {
@@ -771,15 +771,15 @@ extern "C" void decal_system_remove_invalid_definitions(const s_game_non_bsp_zon
     }
 }
 
-// @address 0x22ec70 ?adopt_old_render_message_queue@c_decal_system@@SAXPAX@Z
+// @address 0x23f820 ?adopt_old_render_message_queue@c_decal_system@@SAXPAX@Z
 void c_decal_system::adopt_old_render_message_queue(void *old_queue)
 {
     g_decal_message_queue->try_to_prepend_message_queue(static_cast<t_message_queue<c_decal_message_union, 256> *>(old_queue));
 }
 
-// @address 0x9d0d0 ?matrix3x3_rotation_from_quaternion@@YAPAUreal_matrix3x3@@PAU1@PBUreal_quaternion@@@Z
+// @address 0xaceb0 ?matrix3x3_rotation_from_quaternion@@YAPAUreal_matrix3x3@@PAU1@PBUreal_quaternion@@@Z
 
-// @address 0x22efd8 ?add_cluster_to_pvs@c_decal_system@@SAXPBUs_cluster_reference@@@Z
+// @address 0x23fb88 ?add_cluster_to_pvs@c_decal_system@@SAXPBUs_cluster_reference@@@Z
 void c_decal_system::add_cluster_to_pvs(const s_cluster_reference *cluster_reference)
 {
     structure_bsp *structure_bsp = global_structure_bsp_get(cluster_reference->bsp_index);
@@ -806,7 +806,7 @@ void c_decal_system::add_cluster_to_pvs(const s_cluster_reference *cluster_refer
     g_decal_system_pvs.bit_vectors[cluster_reference->bsp_index].set(cluster_reference->cluster_index, true);
 }
 
-// @address 0x22f148 decal_system_remove_cluster_from_pvs
+// @address 0x23fcf8 decal_system_remove_cluster_from_pvs
 extern "C" void decal_system_remove_cluster_from_pvs(const s_cluster_reference *cluster_reference)
 {
     c_data_iterator<void> cursor;
@@ -823,7 +823,7 @@ extern "C" void decal_system_remove_cluster_from_pvs(const s_cluster_reference *
     g_decal_system_pvs.bit_vectors[cluster_reference->bsp_index].set(cluster_reference->cluster_index, false);
 }
 
-// @address 0x22f760 ?destroy@c_decal_system@@SAXJ@Z
+// @address 0x240310 ?destroy@c_decal_system@@SAXJ@Z
 void c_decal_system::destroy(long parent_index)
 {
     if (parent_index != -1) {
@@ -844,7 +844,7 @@ void c_decal_system::destroy(long parent_index)
 #define DECALS_MAX(a,b) ((a)>(b)?(a):(b))
 #define DECALS_MIN(a,b) ((a)<(b)?(a):(b))
 
-// @address 0x230a88 ?line_segment_intersects_unit_texture_tile@@YA_NPBTreal_point2d@@0@Z
+// @address 0x241638 ?line_segment_intersects_unit_texture_tile@@YA_NPBTreal_point2d@@0@Z
 bool line_segment_intersects_unit_texture_tile(const real_point2d *p1, const real_point2d *p2)
 {
     real_point2d a = { p1->x - 0.5f, p1->y - 0.5f };
@@ -864,7 +864,7 @@ bool line_segment_intersects_unit_texture_tile(const real_point2d *p1, const rea
 }
 
 
-// @address 0x2319c8 decals_compare_weld_items
+// @address 0x242578 decals_compare_weld_items
 extern "C" bool decals_compare_weld_items(short left, short right, const void *context)
 {
     const s_decals_sort_item *items = (const s_decals_sort_item *)context;
@@ -879,7 +879,7 @@ extern "C" bool decals_compare_weld_items(short left, short right, const void *c
 }
 
 
-// @address 0x231a40 decals_weld_vertices
+// @address 0x2425f0 decals_weld_vertices
 extern "C" void decals_weld_vertices(s_decals_weld_buffers *buffers, s_decals_weld_batch *batch)
 {
     batch->vertex_base = buffers->vertex_count;
@@ -925,7 +925,7 @@ extern "C" void decals_weld_vertices(s_decals_weld_buffers *buffers, s_decals_we
 }
 
 
-// @address 0x232580 decals_reserve_counts_memory
+// @address 0x243130 decals_reserve_counts_memory
 extern "C" void *decals_reserve_counts_memory(s_decals_restricted_allocation *allocation, const char *name, const char *type, unsigned int size)
 {
     long member_index = g_restricted_regions[4].add_member(name, type, size, 0, __tls_set_g_decal_message_queue_allocator, 0, 0);
@@ -937,7 +937,7 @@ extern "C" void *decals_reserve_counts_memory(s_decals_restricted_allocation *al
 }
 
 
-// @address 0x232620 ?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2431d0 ?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_decal_message_queue_allocator>::allocate(unsigned int size, const char *name)
@@ -946,7 +946,7 @@ void *t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), stati
         (s_decals_restricted_allocation *)this, name, "", size, 0);
 }
 
-// @address 0x232638 ?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2431e8 ?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_decal_message_queue_allocator>::deallocate(void *allocation)
@@ -957,7 +957,7 @@ void t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static
 }
 
 
-// @address 0x232708 decals_dispose_gpu_buffer
+// @address 0x2432b8 decals_dispose_gpu_buffer
 extern "C" void decals_dispose_gpu_buffer(t_decal_vertex_allocator *buffer)
 {
     s_lruv_cache *block = buffer->get_cache();
@@ -978,7 +978,7 @@ __forceinline void c_decal::c_mesh_allocator<t_buffer, t_vertex>::dispose_gpu_bl
     clear_cache();
 }
 
-// @address 0x22e8d8 ?dispose_from_game@c_decal@@SAXXZ
+// @address 0x23f488 ?dispose_from_game@c_decal@@SAXXZ
 void c_decal::dispose_from_game()
 {
     g_decal_array = 0;
@@ -999,7 +999,7 @@ void c_decal::dispose_from_game()
     g_decal_system_data = 0;
 }
 
-// @address 0x232858 ?reserve_memory@?$t_restricted_allocation_manager@$02$1?adopt_old_render_message_queue@c_decal_system@@SAXPAX@Z$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAX0@Z@@QAAPAXPBD0IJ@Z
+// @address 0x243408 ?reserve_memory@?$t_restricted_allocation_manager@$02$1?adopt_old_render_message_queue@c_decal_system@@SAXPAX@Z$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAX0@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, &c_decal_system::adopt_old_render_message_queue, static_cast<void (*)(void *)>(0),
     &__tls_set_g_decal_message_queue_allocator>::reserve_memory(const char *name, const char *type, unsigned int size, long alignment)
@@ -1010,7 +1010,7 @@ void *t_restricted_allocation_manager<3, &c_decal_system::adopt_old_render_messa
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x232ab0 ?clear@?$t_message_queue@Vc_decal_message_union@@$0BAA@@@QAAXXZ
+// @address 0x243660 ?clear@?$t_message_queue@Vc_decal_message_union@@$0BAA@@@QAAXXZ
 template<class t_message, long k_count> void t_message_queue<t_message, k_count>::clear()
 {
     message_count.set(0);
@@ -1030,14 +1030,14 @@ void __tls_set_g_decal_system_allocator(void *object)
     data_set_new_base_address((s_data_array **)&g_leaf_system_data, (s_data_array *)object);
 }
 
-// @address 0x428800 ?usage_block_proc@?$c_mesh_allocator@Vc_rasterizer_vertex_buffer@@Urasterizer_vertex_world@@@c_decal@@KAEPAXJ@Z
+// @address 0x43f550 ?usage_block_proc@?$c_mesh_allocator@Vc_rasterizer_vertex_buffer@@Urasterizer_vertex_world@@@c_decal@@KAEPAXJ@Z
 template<> unsigned char c_decal::c_mesh_allocator<c_rasterizer_vertex_buffer, rasterizer_vertex_world>::usage_block_proc(void *block, long size)
 {
     return 255;
 }
 
 
-// @address 0x2328f8 ?allocate@?$t_restricted_allocation_manager@$02$1?adopt_old_render_message_queue@c_decal_system@@SAXPAX@Z$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAX0@Z@@UAAPAXIPBD@Z
+// @address 0x2434a8 ?allocate@?$t_restricted_allocation_manager@$02$1?adopt_old_render_message_queue@c_decal_system@@SAXPAX@Z$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAX0@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, &c_decal_system::adopt_old_render_message_queue, static_cast<void (*)(void *)>(0),
     &__tls_set_g_decal_message_queue_allocator>::allocate(unsigned int size, const char *name)
@@ -1045,7 +1045,7 @@ void *t_restricted_allocation_manager<3, &c_decal_system::adopt_old_render_messa
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x232910 ?deallocate@?$t_restricted_allocation_manager@$02$1?adopt_old_render_message_queue@c_decal_system@@SAXPAX@Z$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAX0@Z@@UAAXPAX@Z
+// @address 0x2434c0 ?deallocate@?$t_restricted_allocation_manager@$02$1?adopt_old_render_message_queue@c_decal_system@@SAXPAX@Z$0A@$1?__tls_set_g_decal_message_queue_allocator@@YAX0@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3, &c_decal_system::adopt_old_render_message_queue, static_cast<void (*)(void *)>(0),
     &__tls_set_g_decal_message_queue_allocator>::deallocate(void *allocation)
@@ -1054,13 +1054,13 @@ void t_restricted_allocation_manager<3, &c_decal_system::adopt_old_render_messag
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x230138 __tls_set_g_decal_data_allocator
+// @address 0x240ce8 __tls_set_g_decal_data_allocator
 void __tls_set_g_decal_data_allocator(void *object)
 {
     data_set_new_base_address(&g_decal_array, (s_data_array *)object);
 }
 
-// @address 0x2303d0 decal_destroy
+// @address 0x240f80 decal_destroy
 extern "C" void decal_destroy(long child_index)
 {
     c_decal *child = (c_decal *)(g_decal_array->data + (child_index & 0xffff) * sizeof(c_decal));
@@ -1086,7 +1086,7 @@ extern "C" void decal_destroy(long child_index)
     ::datum_delete((s_data_array *)(g_decal_array), child_index);
 }
 
-// @address 0x232b88 ?try_to_append_message_queue@?$t_message_queue@Vc_decal_message_union@@$0BAA@@@QAAJPAV1@@Z
+// @address 0x2437a8 ?try_to_append_message_queue@?$t_message_queue@Vc_decal_message_union@@$0BAA@@@QAAJPAV1@@Z
 template<> long t_message_queue<c_decal_message_union, 256>::try_to_append_message_queue(t_message_queue *source_queue)
 {
     long message_count = source_queue->message_count.peek();
@@ -1100,7 +1100,7 @@ template<> long t_message_queue<c_decal_message_union, 256>::try_to_append_messa
     return failed_count;
 }
 
-// @address 0x232930 ?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_effect_lightprobe_slot_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2434e0 ?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_effect_lightprobe_slot_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 __forceinline void *t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_effect_lightprobe_slot_data_allocator>::reserve_memory(
@@ -1122,14 +1122,14 @@ template<> __forceinline void t_restricted_allocation_manager<4, static_cast<voi
     g_decal_system_data = 0;
     restricted_region_free_member(4, m_member_index);
 }
-// @address 0x2329d0 ?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_effect_lightprobe_slot_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x243580 ?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_effect_lightprobe_slot_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_effect_lightprobe_slot_data_allocator>::deallocate(void *allocation)
 {
     free_memory();
 }
 
-// @address 0x2329f0 ?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_decal_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2435a0 ?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_decal_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 __forceinline void *t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_decal_data_allocator>::reserve_memory(
@@ -1150,14 +1150,14 @@ template<> __forceinline void t_restricted_allocation_manager<4, static_cast<voi
     g_decal_array = 0;
     restricted_region_free_member(4, m_member_index);
 }
-// @address 0x232a90 ?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_decal_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x243640 ?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_decal_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_decal_data_allocator>::deallocate(void *allocation)
 {
     free_memory();
 }
 
-// @address 0x22d440 ?get_fade@c_decal@@ABAMXZ
+// @address 0x23dff0 ?get_fade@c_decal@@ABAMXZ
 float c_decal::get_fade() const
 {
     return DECALS_MIN(DECALS_MAX((m_lifespan - m_age) / m_fade_time, 0.0f), 1.0f);
@@ -1167,7 +1167,7 @@ __forceinline const s_decals_system_definition *c_decal_system::get_definition()
 {
     return s_decals_system_definition::get(m_definition_index);
 }
-// @address 0x22ff00 ?check_overlap@c_decal_system@@AAA_NPBTreal_point3d@@@Z
+// @address 0x240ab0 ?check_overlap@c_decal_system@@AAA_NPBTreal_point3d@@@Z
 bool c_decal_system::check_overlap(const real_point3d *point)
 {
     const s_decals_system_definition *definition = s_decals_system_definition::get(m_definition_index);
@@ -1193,7 +1193,7 @@ bool c_decal_system::check_overlap(const real_point3d *point)
     return true;
 }
 
-// @address 0x745cd8 g_decal_distance_inverse
+// @address 0x765d10 g_decal_distance_inverse
 float g_decal_distance_inverse = 1.0f;
 static __forceinline float decals_fade_ratio(const s_decals_system_definition *definition, float distance)
 {
@@ -1207,7 +1207,7 @@ delta.i=b->x-a->x;
 delta.k=b->z-a->z;
     return sqrtf(delta.j*delta.j + delta.k*delta.k + delta.i*delta.i);
 }
-// @address 0x230060 ?decals_system_get_distance_fade@@YAMPBVc_decal_system@@@Z
+// @address 0x240c10 ?decals_system_get_distance_fade@@YAMPBVc_decal_system@@@Z
 float decals_system_get_distance_fade(const c_decal_system *system)
 {
     const s_decals_system_definition *definition = s_decals_system_definition::get(system->m_definition_index);
@@ -1223,13 +1223,13 @@ static __forceinline unsigned long decals_block_offset(const c_decal::c_mesh_all
     const s_lruv_block *block = &((s_lruv_block *)((s_data_array *)cache->header.block_data)->data)[datum_index_to_absolute_index(block_index)];
     return block->page_index << cache->page_size_bits;
 }
-// @address 0x230558 ?get_vertex_start@c_decal@@ABAJXZ
+// @address 0x241108 ?get_vertex_start@c_decal@@ABAJXZ
 long c_decal::get_vertex_start() const
 {
     const t_decal_vertex_allocator *allocator = get_vertex_allocator();
     return decals_block_offset(allocator, m_first_cache_handle) >> 5;
 }
-// @address 0x2305e0 ?get_index_start@c_decal@@ABAJXZ
+// @address 0x241190 ?get_index_start@c_decal@@ABAJXZ
 long c_decal::get_index_start() const
 {
     const t_decal_index_allocator *allocator = get_index_allocator();
@@ -1237,11 +1237,11 @@ long c_decal::get_index_start() const
 }
 
 
-// @address 0x5bec98 ?delete_block_proc@?$c_mesh_allocator@Vc_rasterizer_vertex_buffer@@Urasterizer_vertex_world@@@c_decal@@KAXPAXJ_N@Z
-// @address 0x5bec98 ?delete_block_proc@?$c_mesh_allocator@Vc_rasterizer_index_buffer@@G@c_decal@@KAXPAXJ_N@Z
-// @address 0x42d380 ?locked_block_proc@?$c_mesh_allocator@Vc_rasterizer_vertex_buffer@@Urasterizer_vertex_world@@@c_decal@@KA_NPAXJ@Z
-// @address 0x42d380 ?locked_block_proc@?$c_mesh_allocator@Vc_rasterizer_index_buffer@@G@c_decal@@KA_NPAXJ@Z
-// @address 0x232658 ?initialize_for_game@?$c_mesh_allocator@Vc_rasterizer_vertex_buffer@@Urasterizer_vertex_world@@@c_decal@@QAAXXZ
+// @address 0x233de8 ?delete_block_proc@?$c_mesh_allocator@Vc_rasterizer_vertex_buffer@@Urasterizer_vertex_world@@@c_decal@@KAXPAXJ_N@Z
+// @address 0x233de8 ?delete_block_proc@?$c_mesh_allocator@Vc_rasterizer_index_buffer@@G@c_decal@@KAXPAXJ_N@Z
+// @address 0x55a910 ?locked_block_proc@?$c_mesh_allocator@Vc_rasterizer_vertex_buffer@@Urasterizer_vertex_world@@@c_decal@@KA_NPAXJ@Z
+// @address 0x55a910 ?locked_block_proc@?$c_mesh_allocator@Vc_rasterizer_index_buffer@@G@c_decal@@KA_NPAXJ@Z
+// @address 0x243208 ?initialize_for_game@?$c_mesh_allocator@Vc_rasterizer_vertex_buffer@@Urasterizer_vertex_world@@@c_decal@@QAAXXZ
 template<> void c_decal::c_mesh_allocator<c_rasterizer_vertex_buffer, rasterizer_vertex_world>::initialize_for_game()
 {
     create_buffer();
@@ -1261,7 +1261,7 @@ __forceinline unsigned short *c_rasterizer_index_buffer::write_lock()
     }
     return locked;
 }
-// @address 0x232768 ?initialize_for_game@?$c_mesh_allocator@Vc_rasterizer_index_buffer@@G@c_decal@@QAAXXZ
+// @address 0x243318 ?initialize_for_game@?$c_mesh_allocator@Vc_rasterizer_index_buffer@@G@c_decal@@QAAXXZ
 template<> void c_decal::c_mesh_allocator<c_rasterizer_index_buffer, unsigned short>::initialize_for_game()
 {
     create_buffer();
@@ -1273,7 +1273,7 @@ template<> void c_decal::c_mesh_allocator<c_rasterizer_index_buffer, unsigned sh
         -1);
 }
 
-// @address 0x232b08 ?add_message@?$t_message_queue@Vc_decal_message_union@@$0BAA@@@QAAXPBVc_decal_message_union@@@Z
+// @address 0x2436b8 ?add_message@?$t_message_queue@Vc_decal_message_union@@$0BAA@@@QAAXPBVc_decal_message_union@@@Z
 template<> void t_message_queue<c_decal_message_union, 256>::add_message(const c_decal_message_union *message_union)
 {
     __lwsync();
@@ -1288,17 +1288,17 @@ typedef char decal_system_size[(sizeof(c_decal_system) == 80) ? 1 : -1];
 typedef char decal_system_definition_offset[(offsetof(c_decal_system, m_definition_index) == 4) ? 1 : -1];
 
 
-// @address 0x8c29d8 g_decal_preplaced_render_list
+// @address 0x8e4a30 g_decal_preplaced_render_list
 const c_decal *g_decal_preplaced_render_list[2][0x700 / 4];
-// @address 0x8c37d8 g_decal_preplaced_render_counts
+// @address 0x8e5830 g_decal_preplaced_render_counts
 long g_decal_preplaced_render_counts[2];
-// @address 0x8c37e0 g_decal_runtime_render_list
+// @address 0x8e5838 g_decal_runtime_render_list
 const c_decal *g_decal_runtime_render_list[2][0x400 / 4];
-// @address 0x8c3fe0 g_decal_runtime_render_counts
+// @address 0x8e6038 g_decal_runtime_render_counts
 long g_decal_runtime_render_counts[2];
 
 
-// @address 0x176f98 decal_system_render_queued_decals
+// @address 0x187010 decal_system_render_queued_decals
 extern "C" void decal_system_render_queued_decals(long index)
 {
     for (long i = 0; i < g_decal_preplaced_render_counts[index & 0x3fffffff]; i++)
@@ -1308,7 +1308,7 @@ extern "C" void decal_system_render_queued_decals(long index)
 }
 
 
-// @address 0x45a090 ?render_mesh_part_no_material@@YAXPBUs_render_geometry@@JJPAK@Z
+// @address 0x470f08 ?render_mesh_part_no_material@@YAXPBUs_render_geometry@@JJPAK@Z
 void render_mesh_part_no_material(const s_render_geometry *container, long item_index, long group_index, unsigned long *mask)
 {
     s_render_geometry *geometry = (s_render_geometry *)container;
@@ -1351,7 +1351,7 @@ static __forceinline const unsigned long *decals_visibility_collection_words()
 {
     return (const unsigned long *)g_visibility_globals.collection_input;
 }
-// @address 0x16e508 decals_add_visible_system_decals
+// @address 0x17e580 decals_add_visible_system_decals
 extern "C" void decals_add_visible_system_decals(const s_decals_cluster_request *request)
 {
     const c_decal_system *system = (const c_decal_system *)request;
@@ -1375,7 +1375,7 @@ extern "C" void decals_add_visible_system_decals(const s_decals_cluster_request 
     }
 }
 
-// @address 0x16e5f8 decals_add_decal_to_render_list
+// @address 0x17e670 decals_add_decal_to_render_list
 extern "C" void decals_add_decal_to_render_list(const c_decal *decal)
 {
     c_decal_system *datum =
@@ -1399,7 +1399,7 @@ extern "C" void decals_add_decal_to_render_list(const c_decal *decal)
     }
 }
 
-// @address 0x22ecd8 ?change_pvs@c_decal_system@@SAXPBUs_game_cluster_bit_vectors@@0_N@Z
+// @address 0x23f888 ?change_pvs@c_decal_system@@SAXPBUs_game_cluster_bit_vectors@@0_N@Z
 void c_decal_system::change_pvs(const s_game_cluster_bit_vectors *old_pvs, const s_game_cluster_bit_vectors *new_pvs, bool update)
 {
     if (update == true) {
@@ -1460,16 +1460,16 @@ void c_decal_system::change_pvs(const s_game_cluster_bit_vectors *old_pvs, const
     }
     }
 }
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x1ec288 ?data_dispose@@YAXPAUs_data_array@@@Z
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x22e628 ?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z
-// @address 0x2865e0 ?lruv_new@@YAPAUs_lruv_cache@@PBDJJJPAXP6AX1J_N@ZP6A_N1J@ZP6AE1J@ZPAVc_allocation_base@@J@Z
-// @address 0x23cc98 ?set_bit@?$c_synchronized_bitvector@$0CAA@@@QAAXJ_N@Z
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
-// @address 0x1ec160 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1fc750 ?data_dispose@@YAXPAUs_data_array@@@Z
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x23f1d8 ?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z
+// @address 0x297aa8 ?lruv_new@@YAPAUs_lruv_cache@@PBDJJJPAXP6AX1J_N@ZP6A_N1J@ZP6AE1J@ZPAVc_allocation_base@@J@Z
+// @address 0x243738 ?set_bit@?$c_synchronized_bitvector@$0CAA@@@QAAXJ_N@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0x1fc628 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
 
 
 __forceinline bool s_render_method_postprocess_definition::query_sprite_bitmap(const s_render_method_texture **reference) const
@@ -1487,7 +1487,7 @@ template<class T> static __forceinline T *decals_bitmap_get_element(const s_tag_
     return &((T *)block->address)[index];
 }
 
-// match: 0x230150, 0x22e0a8: _rotl intrinsic selects the rotlwi instruction form
+// match: 0x240d00, 0x23ec58: _rotl intrinsic selects the rotlwi instruction form
 #pragma intrinsic(_rotl)
 // Extract the radius sample from the updated seed word.
 static __forceinline float decals_real_random_range_rotl(unsigned long *seed, float lower, float upper)
@@ -1517,7 +1517,7 @@ static __forceinline unsigned long decals_get_max_count(bool preplaced)
     return preplaced ? 448 : 256;
 }
 
-// @address 0x230150 ?create@c_decal@@SAJEJJ@Z
+// @address 0x240d00 ?create@c_decal@@SAJEJJ@Z
 long c_decal::create(unsigned char type, long system_index, long definition_index)
 {
     bool preplaced = (decals_get_system(system_index)->m_flags & 1) != 0;
@@ -1550,7 +1550,7 @@ long c_decal::create(unsigned char type, long system_index, long definition_inde
     g_decal_allocation_available[type] = false;
     return NONE;
 }
-// @address 0x2308c8 ?choose_sprite@c_decal@@QAAXXZ
+// @address 0x241478 ?choose_sprite@c_decal@@QAAXXZ
 void c_decal::choose_sprite()
 {
     const c_decal_system *system = &((c_decal_system *)(g_decal_system_data)->data)[(unsigned short)m_system_index];
@@ -1623,7 +1623,7 @@ static __forceinline void decals_cross_product(const real_vector3d *a, const rea
     float j = a->k * b->i - a->i * b->k;
     out->i = i; out->j = j; out->k = k;
 }
-// @address 0x230b68 decals_compute_vertex_basis
+// @address 0x241718 decals_compute_vertex_basis
 extern "C" void decals_compute_vertex_basis(
     rasterizer_vertex_world *vertex, const real_matrix4x3 *matrix, const real_vector3d *normal, const real_vector3d *up, bool offset)
 {
@@ -1692,7 +1692,7 @@ static __forceinline void decals_project_quad_point(const real_plane3d *plane, c
     decals_quad_point_from_line(point, &matrix->rotation.forward, distance, point);
 }
 static __forceinline bool decals_definition_needs_normals(const c_decal_definition *definition) { return ((definition->flags >> 1) & 1) != 0; }
-// @address 0x230d40 decals_build_floating_quad
+// @address 0x2418f0 decals_build_floating_quad
 extern "C" void decals_build_floating_quad(
     c_decal *decal, const real_plane3d *plane, const real_matrix4x3 *transform, const real_matrix4x3 *projection)
 {
@@ -1758,7 +1758,7 @@ static __forceinline void decals_normalize_weld_normal(real_vector3d *normal)
     }
 }
 
-// @address 0x231c70 decals_write_welded_mesh
+// @address 0x242820 decals_write_welded_mesh
 extern "C" void decals_write_welded_mesh(const c_decal *decal, rasterizer_vertex_world *vertices,
                              unsigned short *indices, const s_decals_weld_buffers *buffers, const s_decals_weld_batch *batch)
 {
@@ -1813,10 +1813,10 @@ extern "C" void decals_write_welded_mesh(const c_decal *decal, rasterizer_vertex
 }
 
 
-// @address 0x8c29d0 ?x_currently_submitting_decal@c_decal@@0PBV1@B
+// @address 0x8e4a28 ?x_currently_submitting_decal@c_decal@@0PBV1@B
 const c_decal *c_decal::x_currently_submitting_decal;
 
-// @address 0x230530 ?shader_function_callback@c_decal@@SAMJJJ@Z
+// @address 0x2410e0 ?shader_function_callback@c_decal@@SAMJJJ@Z
 float c_decal::shader_function_callback(long object_index, long function_name, long definition_index)
 {
     if (function_name != _string_id_holiday)
@@ -1825,9 +1825,9 @@ float c_decal::shader_function_callback(long object_index, long function_name, l
 }
 
 
-// @rdata 0x820254e4
+// @rdata 0x82025544
 static const float decals_decal_slope_scale_bias = -0.5f;
-// @rdata 0x820254e8
+// @rdata 0x82025548
 static const float decals_decal_depth_bias = -0.000005f;
 static __forceinline void decals_set_z_buffer_mode_decal(c_rasterizer::e_z_buffer_mode z_buffer_mode)
 {
@@ -1855,11 +1855,11 @@ static __forceinline void decals_set_z_buffer_mode_decal(c_rasterizer::e_z_buffe
         D3DDevice_SetRenderState_DepthBias(c_rasterizer::get_device(), depth_bias.as_dword);
     }
 }
-// @address 0x35548 ?x_shader_extern_info@c_decal@@2Us_shader_extern_info@@B
-// @rdata 0x82035548..0x82035798
+// @address 0x35b48 ?x_shader_extern_info@c_decal@@2Us_shader_extern_info@@B
+// @tu0-rdata 0x82035548..0x82035798
 const s_shader_extern_info c_decal::x_shader_extern_info = { (long)0xdeadc0de, c_decal::shader_function_callback };
 // @rdata-end
-// @address 0x176d70 ?render_all@c_decal_system@@SAXW4e_pass@c_decal_definition@@@Z
+// @address 0x186de8 ?render_all@c_decal_system@@SAXW4e_pass@c_decal_definition@@@Z
 void c_decal_system::render_all(c_decal_definition::e_pass pass)
 {
     decals_set_z_buffer_mode_decal(c_rasterizer::_z_buffer_mode_6);
@@ -1887,7 +1887,7 @@ void c_decal_system::render_all(c_decal_definition::e_pass pass)
     c_render_method_data::m_valid = false;
     render_method_submit_valid();
 }
-// match: 0x22e0a8, 0x231c70: the cross product computes i, k, j into separate temporaries before storing.
+// match: 0x23ec58, 0x242820: the cross product computes i, k, j into separate temporaries before storing.
 static __forceinline real_vector3d *decals_cross_product3d(const real_vector3d *a, const real_vector3d *b, real_vector3d *result) {
     float i = a->j * b->k - a->k * b->j;
     float k = a->i * b->j - a->j * b->i;
@@ -1932,7 +1932,7 @@ static __forceinline real_vector3d *decals_projection_offset_point(const real_ve
     result->k = point->k + distance * direction->k;
     return result;
 }
-// @address 0x22e0a8 ?build_projection@s_decal_projection_builder@@QAA_NPBUs_fold@@@Z
+// @address 0x23ec58 ?build_projection@s_decal_projection_builder@@QAA_NPBUs_fold@@@Z
 bool s_decal_projection_builder::build_projection(const s_fold *fold)
 {
     float incidence_cosine = dot_product3d(&fold->normal, &projection.rotation.forward);
@@ -1992,7 +1992,7 @@ bool s_decal_projection_builder::build_projection(const s_fold *fold)
 }
 
 
-// @address 0xa31758 ?k_decal_vector_test_mask@@3Us_collision_test_flags@@A
+// @address 0xa53808 ?k_decal_vector_test_mask@@3Us_collision_test_flags@@A
 // match: other collisions.h includers still use erased C bridge signatures.
 
 
@@ -2020,7 +2020,7 @@ static __forceinline bool decals_vector_test(s_collision_test_flags flags, const
     }
     return result;
 }
-// @address 0x22d5c8 decals_test_vector
+// @address 0x23e178 decals_test_vector
 extern "C" bool decals_test_vector(const s_collision_tester *query, collision_result *collision)
 {
     return decals_vector_test(
@@ -2075,7 +2075,7 @@ static __forceinline const s_structure_bsp_seam_link *decals_fold_material(const
 {
     return TAG_BLOCK_GET_ELEMENT(&structure->collision_materials, material, const s_structure_bsp_seam_link);
 }
-// @address 0x22db40 ?get_opposing_surface_fold@c_collision_surface_edge_iterator@@QBA_NPBTreal_point3d@@0PAUs_fold@@_N2@Z
+// @address 0x23e6f0 ?get_opposing_surface_fold@c_collision_surface_edge_iterator@@QBA_NPBTreal_point3d@@0PAUs_fold@@_N2@Z
 bool c_collision_surface_edge_iterator::get_opposing_surface_fold(
     const real_point3d *start, const real_point3d *end, s_fold *fold, bool coplanar, bool same_material) const
 {
@@ -2169,9 +2169,9 @@ static __forceinline bool decals_system_get_left_handed(const c_decal_system *sy
     return (((system->m_flags >> 2) ^ (system->m_flags >> 1)) & 1) != 0;
 }
 
-// @rdata 0x82024fd4
+// @rdata 0x82025034
 static const float decals_degrees_to_radians = 0.017453292f;
-// @address 0x231038 decals_build_surface_mesh
+// @address 0x241be8 decals_build_surface_mesh
 extern "C" bool decals_build_surface_mesh(const c_decal *decal, s_decals_weld_buffers *buffers, s_decal_mesh_builder *builder)
 {
     const c_decal_system *system = decals_quad_get_system(decal);
@@ -2252,7 +2252,7 @@ static __forceinline const c_decal_system *decals_quad_get_parent_system(const c
     const s_data_array *systems = g_decal_system_data;
     return &((const c_decal_system *)systems->data)[datum_index_to_absolute_index(decal->m_system_index)];
 }
-// @address 0x231550 decals_build_collision_batch
+// @address 0x242100 decals_build_collision_batch
 extern "C" bool decals_build_collision_batch(c_decal *decal, s_decals_weld_buffers *buffers, s_decals_weld_batch *batch, bool allow_floating)
 {
     bool result = true;
@@ -2327,7 +2327,7 @@ extern "C" bool decals_build_collision_batch(c_decal *decal, s_decals_weld_buffe
     return result;
 }
 
-// @address 0x2321c0 decals_build_decal_mesh
+// @address 0x242d70 decals_build_decal_mesh
 extern "C" bool decals_build_decal_mesh(
     c_decal *decal, unsigned char type, const c_static_sized_dynamic_array<s_decal_collision_result, 16> *collisions)
 {
@@ -2409,7 +2409,7 @@ extern "C" bool decals_build_decal_mesh(
 }
 
 
-// @address 0x22f808 ?collide@c_decal_system@@AAA_NPBTreal_point3d@@PBTreal_vector3d@@JPAV?$c_static_sized_dynamic_array@Us_decal_collision_result@@$0BA@@@@Z
+// @address 0x2403b8 ?collide@c_decal_system@@AAA_NPBTreal_point3d@@PBTreal_vector3d@@JPAV?$c_static_sized_dynamic_array@Us_decal_collision_result@@$0BA@@@@Z
 bool c_decal_system::collide(const real_point3d *point, const real_vector3d *vector, long ignore_object_index,
     c_static_sized_dynamic_array<s_decal_collision_result, 16> *collisions)
 {
@@ -2517,7 +2517,7 @@ static __forceinline void decals_cluster_reference_initialize(s_cluster_referenc
         *reference = value;
 }
 
-// @address 0x22f218 decal_system_create
+// @address 0x23fdc8 decal_system_create
 extern "C" long decal_system_create(unsigned char type, long system_index, long definition_index, long ignore_object_index, bool preplaced,
     const real_point3d *point, const real_vector3d *forward, const real_vector3d *up)
 {
@@ -2625,7 +2625,7 @@ static inline s_collision_test_flags decal_collision_test_flags_new(unsigned lon
 
 t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_decal_message_queue_allocator> g_decal_counts_allocator;
-// @address 0x708038 ??__Ek_decal_vector_test_mask@@YAXXZ
+// @address 0x71e200 ??__Ek_decal_vector_test_mask@@YAXXZ
 s_collision_test_flags k_decal_vector_test_mask = decal_collision_test_flags_new(11, 1);
 t_restricted_allocation_manager<3, &c_decal_system::adopt_old_render_message_queue, static_cast<void (*)(void *)>(0),
     &__tls_set_g_decal_message_queue_allocator> g_decal_message_queue_allocator;
@@ -2635,27 +2635,27 @@ t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast
     &__tls_set_g_decal_data_allocator> g_decal_array_allocator;
 
 
-// @address 0x8c29cc g_decal_system_pvs_locked
+// @address 0x8e4a24 g_decal_system_pvs_locked
 bool g_decal_system_pvs_locked;
-// @address 0x8c29cd g_decal_force_offset
+// @address 0x8e4a25 g_decal_force_offset
 bool g_decal_force_offset;
-// @address 0x8c29d4 g_decal_last_created_system
+// @address 0x8e4a2c g_decal_last_created_system
 const c_decal_system *g_decal_last_created_system;
-// @address 0x119a418 g_decal_system_allocation_available
+// @address 0x11bcbb0 g_decal_system_allocation_available
 bool g_decal_system_allocation_available[2];
-// @address 0x119a41c g_decal_allocation_available
+// @address 0x11bcbb4 g_decal_allocation_available
 unsigned char g_decal_allocation_available[2];
 
-// @address 0x11df7a8 g_decal_counts
+// @address 0x1201fa8 g_decal_counts
 __declspec(thread) s_decals_pass_counts *g_decal_counts;
 
-// @address 0x11df84c g_decal_array
+// @address 0x120204c g_decal_array
 __declspec(thread) s_data_array *g_decal_array;
 
-// @address 0x11df7b4 g_decal_system_data
+// @address 0x1201fb4 g_decal_system_data
 __declspec(thread) s_data_array *g_decal_system_data;
 
-// @address 0x11df874 g_decal_message_queue
+// @address 0x1202074 g_decal_message_queue
 __declspec(thread) t_message_queue<c_decal_message_union, 256> *g_decal_message_queue;
 
-// @address 0x8c46bc g_rasterizer_use_floating_point_z_buffer
+// @address 0x8e6718 g_rasterizer_use_floating_point_z_buffer

@@ -59,8 +59,8 @@ class c_gui_list_item_widget;
 #include "saved_games/content_catalogue_types.h"
 #include "saved_games/content_catalogue_externs.h"
 
-// @address 0x4ab428 ?handle_leave_game_response@c_start_menu_game_multiplayer@@SA_NPAVc_start_menu_pane_screen_widget@@PBVc_dialog_result_message@@@Z
-// @address 0x59ffa8 XShowMarketplaceUI_thunk
+// @address 0x4c3040 ?handle_leave_game_response@c_start_menu_game_multiplayer@@SA_NPAVc_start_menu_pane_screen_widget@@PBVc_dialog_result_message@@@Z
+// @address 0x5b6148 XShowMarketplaceUI_thunk
 
 
 struct s_start_menu_game_campaign_marketplace_binding
@@ -69,11 +69,11 @@ struct s_start_menu_game_campaign_marketplace_binding
     s_player_marketplace_user *check;
 };
 
-// @address 0x8c7e8 ?user_interface_squad_exists@@YA_NXZ
-// @address 0x3b0b28 ?network_squad_session_get_maximum_player_count@@YAJXZ
-// @address 0x3b2110 ?user_interface_networking_get_closed@@YA_NXZ
+// @address 0x9c770 ?user_interface_squad_exists@@YA_NXZ
+// @address 0x3c6f38 ?network_squad_session_get_maximum_player_count@@YAJXZ
+// @address 0x3c8520 ?user_interface_networking_get_closed@@YA_NXZ
 
-// @address 0x484a18 parse_lobby_privacy
+// @address 0x49bcc8 parse_lobby_privacy
 bool parse_lobby_privacy(void *context, wchar_t *output, long capacity)
 {
     bool copied;
@@ -100,7 +100,7 @@ bool parse_lobby_privacy(void *context, wchar_t *output, long capacity)
             case 1: string_id = _string_id_privacy_open_to_friends; break;
             case 2: string_id = _string_id_privacy_invite_only; break;
             case 3: string_id = _string_id_privacy_closed; break;
-            // match: 0x484a18: assume keeps string_id in a register; without it string_id spills to stack and the frame grows
+            // match: 0x49bcc8: assume keeps string_id in a register; without it string_id spills to stack and the frame grows
             default: __assume(0);
             }
         }
@@ -114,7 +114,7 @@ bool parse_lobby_privacy(void *context, wchar_t *output, long capacity)
     return copied;
 }
 
-// @address 0x4aa498 ?parse_xml_primary_mission_objectives@@YA_NPAXPA_WJ@Z
+// @address 0x4c2128 ?parse_xml_primary_mission_objectives@@YA_NPAXPA_WJ@Z
 bool parse_xml_primary_mission_objectives(void *context, wchar_t *output, long capacity)
 {
     c_static_wchar_string<256> text;
@@ -123,7 +123,7 @@ bool parse_xml_primary_mission_objectives(void *context, wchar_t *output, long c
     return *output != 0;
 }
 
-// @address 0x4aa500 ?parse_xml_secondary_mission_objectives@@YA_NPAXPA_WJ@Z
+// @address 0x4c2190 ?parse_xml_secondary_mission_objectives@@YA_NPAXPA_WJ@Z
 bool parse_xml_secondary_mission_objectives(void *context, wchar_t *output, long capacity)
 {
     c_static_wchar_string<256> text;
@@ -132,9 +132,9 @@ bool parse_xml_secondary_mission_objectives(void *context, wchar_t *output, long
     return *output != 0;
 }
 
-// @address 0x4e8a28 ?close_start_menu@c_start_menu_pane_screen_widget@@QAAXXZ
+// @address 0x5026a8 ?close_start_menu@c_start_menu_pane_screen_widget@@QAAXXZ
 
-// @address 0x4a9b18 ?initialize@c_start_menu_game_campaign@@UAAXXZ
+// @address 0x4c17a8 ?initialize@c_start_menu_game_campaign@@UAAXXZ
 void c_start_menu_game_campaign::initialize()
 {
     gui_screen_widget_initialize(this);
@@ -145,7 +145,7 @@ void c_start_menu_game_campaign::initialize()
     add_game_tag_parser(new(0, 0, _ui_allocation_marker_dummy) c_magic_string_game_tag_parser(L"<lobby-privacy", this, parse_lobby_privacy));
 }
 
-// @address 0x4a9c40 ?post_initialize@c_start_menu_game_campaign@@UAAXXZ
+// @address 0x4c18d0 ?post_initialize@c_start_menu_game_campaign@@UAAXXZ
 void c_start_menu_game_campaign::post_initialize()
 {
     int driving_controller;
@@ -165,7 +165,7 @@ void c_start_menu_game_campaign::post_initialize()
     return;
 }
 
-// @address 0x4a9d08 ?initialize_datasource@c_start_menu_game_campaign@@UAAXXZ
+// @address 0x4c1998 ?initialize_datasource@c_start_menu_game_campaign@@UAAXXZ
 void c_start_menu_game_campaign::initialize_datasource()
 {
     c_start_menu_pane_screen_widget::initialize_datasource();
@@ -218,7 +218,7 @@ void c_start_menu_game_campaign::initialize_datasource()
     }
 }
 
-// @address 0x4a9ee8 ?update@c_start_menu_game_campaign@@UAAXK@Z
+// @address 0x4c1b78 ?update@c_start_menu_game_campaign@@UAAXK@Z
 void c_start_menu_game_campaign::update(unsigned long current_milliseconds)
 {
     c_start_menu_pane_screen_widget::update(current_milliseconds);
@@ -242,10 +242,10 @@ void c_start_menu_game_campaign::update(unsigned long current_milliseconds)
     }
 }
 
-// @address 0x4795f8 ?user_interface_networking_get_session_advertisement@@YA?AW4e_gui_network_session_advertisement_mode@@XZ
-// @address 0x282ce8 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
+// @address 0x490570 ?user_interface_networking_get_session_advertisement@@YA?AW4e_gui_network_session_advertisement_mode@@XZ
+// @address 0x294128 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
 
-// @address 0x4a9fc8 ?handle_dialog_result@c_start_menu_game_campaign@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4c1c58 ?handle_dialog_result@c_start_menu_game_campaign@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_start_menu_game_campaign::handle_dialog_result(const c_dialog_result_message *message)
 {
     bool handled = c_start_menu_game_multiplayer::handle_leave_game_response(this, message);
@@ -310,7 +310,7 @@ bool c_start_menu_game_campaign::handle_dialog_result(const c_dialog_result_mess
     return handled;
 }
 
-// @address 0x4ae0f8 ?initialize@c_gui_start_menu_hq_service_record@@UAAXXZ
+// @address 0x4c5e78 ?initialize@c_gui_start_menu_hq_service_record@@UAAXXZ
 void c_gui_start_menu_hq_service_record::initialize()
 {
     gui_screen_widget_initialize(this);
@@ -328,7 +328,7 @@ static __forceinline s_start_menu_game_campaign_marketplace_binding start_menu_g
     return binding;
 }
 
-// @address 0x4ae760 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4c6538 ?handle_list_item_chosen@c_gui_start_menu_hq_service_record@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_start_menu_hq_service_record::handle_list_item_chosen(const c_controller_input_message *message,
     long list, c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -365,7 +365,7 @@ bool c_gui_start_menu_hq_service_record::handle_list_item_chosen(const c_control
 #if defined(__clang__)
                         marketplace_consume_assets(user, 0);
 #else
-                        // match: 0x4ae760: identity rotate emits the else-path mr r3,r11 copy; without it the copy is missing
+                        // match: 0x4c6538: identity rotate emits the else-path mr r3,r11 copy; without it the copy is missing
                         marketplace_consume_assets((s_player_marketplace_user *)_rotl((unsigned long)user, 32), 0);
 #endif
                 }
@@ -379,7 +379,7 @@ bool c_gui_start_menu_hq_service_record::handle_list_item_chosen(const c_control
     return handled;
 }
 
-// @address 0x4aa1a8 ?handle_list_item_chosen@c_start_menu_game_campaign@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4c1e38 ?handle_list_item_chosen@c_start_menu_game_campaign@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_start_menu_game_campaign::handle_list_item_chosen(const c_controller_input_message *message,
     long list, c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -466,7 +466,7 @@ bool c_start_menu_game_campaign::handle_list_item_chosen(const c_controller_inpu
     return handled;
 }
 
-// @address 0x4d7500 ?create_bitmap_widget@c_start_menu_game_campaign@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4dffd8 ?create_bitmap_widget@c_start_menu_game_campaign@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_start_menu_game_campaign::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     if (definition->name == _string_id_map_image)

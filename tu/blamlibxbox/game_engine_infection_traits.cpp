@@ -11,23 +11,23 @@
 #include "game/game_engine_infection_services.h"
 #include "game/game_engine_infection_constants.h"
 #include "game/game_engine_infection_variant_copy.h"
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x264e28 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x266df0 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x266ea8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
-// @address 0x265048 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x268f38 ?set@c_game_engine_infection_variant@@QAAXPBUs_game_engine_infection_variant_definition@@@Z
-// @address 0x266b48 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
-// @address 0x2bc148 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
-// @address 0x265748 game_engine_base_variant_set
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x276278 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x278240 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x2782f8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
+// @address 0x276498 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27a350 ?set@c_game_engine_infection_variant@@QAAXPBUs_game_engine_infection_variant_definition@@@Z
+// @address 0x277f98 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
+// @address 0x2d1a88 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
+// @address 0x276b98 game_engine_base_variant_set
 
-// @address 0x264d40 ?initialize@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276190 ?initialize@c_game_engine_base_variant@@UAAXXZ
 
-// @address 0x268df8 game_engine_infection_variant_copy
+// @address 0x27a210 game_engine_infection_variant_copy
 extern "C" void game_engine_infection_variant_copy(void *destination, const void *source)
 {
     c_game_engine_infection_variant *self = (c_game_engine_infection_variant *)destination;
@@ -113,7 +113,7 @@ static __forceinline short game_engine_infection_traits_normalize_time(short val
         result = 30;
     return result;
 }
-// @address 0x269330 ?initialize@c_game_engine_infection_variant@@UAAXXZ
+// @address 0x27a748 ?initialize@c_game_engine_infection_variant@@UAAXXZ
 void c_game_engine_infection_variant::initialize()
 {
     c_game_engine_base_variant::initialize();
@@ -136,7 +136,7 @@ void c_game_engine_infection_variant::initialize()
     m_last_human_traits.clear();
 }
 
-// @address 0x269660 ?validate@c_game_engine_infection_variant@@UAAXXZ
+// @address 0x27aa78 ?validate@c_game_engine_infection_variant@@UAAXXZ
 void c_game_engine_infection_variant::validate()
 {
     c_game_engine_infection_variant validated;
@@ -144,7 +144,7 @@ void c_game_engine_infection_variant::validate()
     game_engine_king_variant_copy((s_king_variant *)this, (s_king_variant *)&validated);
 }
 
-// @address 0x269ac8 ?encode@c_game_engine_infection_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27aee0 ?encode@c_game_engine_infection_variant@@UBAXPAVc_bitstream@@@Z
 void c_game_engine_infection_variant::encode(c_bitstream *packet) const
 {
     c_game_engine_base_variant::encode(packet);
@@ -182,7 +182,7 @@ static __forceinline long infection_read_signed5(c_bitstream *packet)
     return value;
 }
 
-// @address 0x269be0 ?decode@c_game_engine_infection_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27aff8 ?decode@c_game_engine_infection_variant@@UAAXPAVc_bitstream@@@Z
 void c_game_engine_infection_variant::decode(c_bitstream *packet)
 {
     initialize();
@@ -233,11 +233,11 @@ void c_game_engine_infection_variant::decode(c_bitstream *packet)
     m_last_human_traits.decode(packet);
 }
 
-// @address 0x406ec k_infection_safe_haven_movement_times
-// @rdata 0x820406ec..0x82040700
+// @address 0x40d2c k_infection_safe_haven_movement_times
+// @rdata 0x82040d2c..0x82040d40
 const short k_infection_safe_haven_movement_times[] = { -1, 0, 5, 10, 15, 20, 30, 45, 60, 0 };
 // @rdata-end
-// @address 0x40700 k_game_variant_score_time_values
+// @address 0x40d40 k_game_variant_score_time_values
 
 static __forceinline void game_engine_infection_set_enum(signed char &field, long value, long maximum, long fallback)
 {
@@ -255,7 +255,7 @@ static __forceinline void game_engine_infection_set_range(unsigned short &field,
         field = fallback;
 }
 
-// @address 0x268f38 ?set@c_game_engine_infection_variant@@QAAXPBUs_game_engine_infection_variant_definition@@@Z
+// @address 0x27a350 ?set@c_game_engine_infection_variant@@QAAXPBUs_game_engine_infection_variant_definition@@@Z
 void c_game_engine_infection_variant::set(const s_game_engine_infection_variant_definition *definition)
 {
     game_engine_base_variant_set(this, definition, true);

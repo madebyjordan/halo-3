@@ -4,7 +4,7 @@
 #include "bink/bink_file.h"
 #include "cseries/crt_xdk.h"
 
-// @address 0x717d88 dosimulate
+// @address 0x72df88 dosimulate
 extern "C" void dosimulate(s_bink_file *file, unsigned int bytes, int elapsed)
 {
     int duration = (unsigned __int64)bytes * 1000 / file->simulated_rate;
@@ -20,7 +20,7 @@ extern "C" void dosimulate(s_bink_file *file, unsigned int bytes, int elapsed)
     }
 }
 
-// @address 0x718200 bink_file_compute_allocation_size
+// @address 0x72e400 bink_file_compute_allocation_size
 extern "C" unsigned int bink_file_compute_allocation_size(s_bink_file *file, unsigned int buffer_size)
 {
     unsigned int allocation_size = ((buffer_size + 0x1FFFF) & ~0x1FFFFU) + 0x1000;
@@ -29,7 +29,7 @@ extern "C" unsigned int bink_file_compute_allocation_size(s_bink_file *file, uns
     return allocation_size;
 }
 
-// @address 0x718228 BinkFileSetInfo
+// @address 0x72e428 BinkFileSetInfo
 extern "C" void BinkFileSetInfo(s_bink_file *file, unsigned int buffer, unsigned int size,
                                unsigned int simulate, unsigned int rate)
 {
@@ -50,7 +50,7 @@ extern "C" void BinkFileSetInfo(s_bink_file *file, unsigned int buffer, unsigned
         file->resume_callback(file);
 }
 
-// @address 0x7182b8 BinkFileClose
+// @address 0x72e4b8 BinkFileClose
 void BinkFileClose(s_bink_file *file)
 {
     if (file->try_suspend_callback)
@@ -61,7 +61,7 @@ void BinkFileClose(s_bink_file *file)
         file->resume_callback(file);
 }
 
-// @address 0x718588 BinkFileBGControl
+// @address 0x72e788 BinkFileBGControl
 extern "C" unsigned int BinkFileBGControl(s_bink_file *file, unsigned int control)
 {
     if (control & 1) {

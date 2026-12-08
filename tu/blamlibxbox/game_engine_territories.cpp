@@ -66,7 +66,7 @@ typedef char territories_variant_defender_traits_offset[
     (sizeof(void *) != 4 || ((offsetof(c_game_engine_territories_variant, m_defender_traits) == 0x1b8))) ? 1 : -1];
 typedef char territories_variant_attacker_traits_offset[
     (sizeof(void *) != 4 || ((offsetof(c_game_engine_territories_variant, m_attacker_traits) == 0x1d4))) ? 1 : -1];
-// @address 0x8c43d4 g_territories_variant
+// @address 0x8e6430 g_territories_variant
 static c_game_engine_territories_variant *g_territories_variant;
 struct cache_file_tag_instance;
 struct territories_color_constants { real_argb_color white, gray; };
@@ -118,7 +118,7 @@ static __forceinline void set_all_controller_teams(long (&teams)[8], const long 
 }
 static __forceinline s_territories_globals *territories_globals()
 {
-    // match: 0x2f1108: the member accessor adds an inline this copy that reverses the indexed add.
+    // match: 0x306f50: the member accessor adds an inline this copy that reverses the indexed add.
     return (s_territories_globals *)game_engine_globals->variant_globals;
 }
 static __forceinline const c_game_variant *territories_game_variant_get()
@@ -134,23 +134,23 @@ static __forceinline bool territories_game_is_predicted()
     return result;
 }
 
-// @address 0x420c8 ??_7c_territories_engine@@6B@
-// @address 0x79d438 ?internal_territories_engine@@3Vc_territories_engine@@A
+// @address 0x42700 ??_7c_territories_engine@@6B@
+// @address 0x7bd484 ?internal_territories_engine@@3Vc_territories_engine@@A
 c_territories_engine internal_territories_engine;
 
-// @address 0x42e650 ?get_type@c_territories_engine@@UBAJXZ
+// @address 0x415190 ?get_type@c_territories_engine@@UBAJXZ
 long c_territories_engine::get_type() const
 {
     return _game_engine_territories;
 }
 
-// @address 0x428ad0 ?get_simulation_entity_type@c_territories_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x43f820 ?get_simulation_entity_type@c_territories_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_territories_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_territories_engine_globals;
 }
 
-// @address 0x42d298 ?leader_event_enabled@c_territories_engine@@UBA_NXZ
+// @address 0x1c3400 ?leader_event_enabled@c_territories_engine@@UBA_NXZ
 bool c_territories_engine::leader_event_enabled() const
 {
     return false;
@@ -160,7 +160,7 @@ long c_territories_engine::get_score_to_win_round() const
 {
     return territories_globals()->count;
 }
-// @address 0x2ef778 ?initialize_for_new_map@c_territories_engine@@UBA_NXZ
+// @address 0x3055b8 ?initialize_for_new_map@c_territories_engine@@UBA_NXZ
 bool c_territories_engine::initialize_for_new_map() const
 {
     new (&game_engine_globals->territories()) s_territories_globals;
@@ -200,13 +200,13 @@ bool c_territories_engine::allow_weapon_pickup(long player_index, long object_in
         result = false;
     return result;
 }
-// @address 0x2f0ac0 ?multiplayer_weapon_register@c_territories_engine@@UBAXJ@Z
+// @address 0x306908 ?multiplayer_weapon_register@c_territories_engine@@UBAXJ@Z
 void c_territories_engine::multiplayer_weapon_register(long weapon_index) const
 {
     weapon_datum *weapon = (weapon_datum *)datum_get<s_object_header>(object_header_data, weapon_index)->datum;
     update_territory_flag_color(weapon->multiplayer_weapon_identifier);
 }
-// @address 0x2f0ae8 ?parse_multiplayer_string_token@c_territories_engine@@UBAJJPB_WJPBUs_game_engine_event_data@@PA_WJ@Z
+// @address 0x306930 ?parse_multiplayer_string_token@c_territories_engine@@UBAJJPB_WJPBUs_game_engine_event_data@@PA_WJ@Z
 long c_territories_engine::parse_multiplayer_string_token(
     long type, const wchar_t *token, long token_length, const s_game_engine_event_data *event_data, wchar_t *buffer, long buffer_size) const
 {
@@ -221,7 +221,7 @@ long c_territories_engine::parse_multiplayer_string_token(
     }
     return result;
 }
-// @address 0x2f0b70 ?recover_state_before_promotion@c_territories_engine@@UBAXXZ
+// @address 0x3069b8 ?recover_state_before_promotion@c_territories_engine@@UBAXXZ
 void c_territories_engine::recover_state_before_promotion() const
 {
     int tr11;
@@ -287,7 +287,7 @@ void c_territories_engine::build_simulation_baseline(long state_size, void *stat
 
 
 struct s_multiplayer_object_boundary_geometry_data;
-// @address 0x2efc30 ?emit_game_start_event@c_territories_engine@@UBAXJ@Z
+// @address 0x305a70 ?emit_game_start_event@c_territories_engine@@UBAXJ@Z
 void c_territories_engine::emit_game_start_event(long player_index) const
 {
     s_game_engine_globals *engine_globals;
@@ -327,7 +327,7 @@ void c_territories_engine::emit_game_start_event(long player_index) const
         }
     }
 }
-// @address 0x2efd20 ?apply_game_engine_traits_for_player@c_territories_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x305b60 ?apply_game_engine_traits_for_player@c_territories_engine@@UBAXJPAVc_player_traits@@@Z
 void c_territories_engine::apply_game_engine_traits_for_player(long player_index, class c_player_traits *traits) const
 {
     s_game_engine_globals *engine_globals;
@@ -363,7 +363,7 @@ void c_territories_engine::apply_game_engine_traits_for_player(long player_index
         traits->set(&g_territories_variant->m_attacker_traits, false);
     return;
 }
-// @address 0x2eff10 ?assemble_spawn_influencers_for_player@c_territories_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
+// @address 0x305d50 ?assemble_spawn_influencers_for_player@c_territories_engine@@UBAXJPAUs_netgame_goal_influencer@@PAJ@Z
 void c_territories_engine::assemble_spawn_influencers_for_player(long player_index, s_netgame_goal_influencer *influencers, long *count) const
 {
     int tr3;
@@ -402,7 +402,7 @@ static __forceinline long territories_game_seconds_integer_to_ticks(long seconds
 static __forceinline long territories_game_engine_round_time_get() {
     return (TLS_GAME_TIME_GLOBALS->time-game_engine_globals->round_start_time)<0 ? 0 : (TLS_GAME_TIME_GLOBALS->time-game_engine_globals->round_start_time);
 }
-// @address 0x2f14a8 ?update_sudden_death@@YAXXZ
+// @address 0x3072f0 ?update_sudden_death@@YAXXZ
 void update_sudden_death()
 {
     bool contested=false;
@@ -461,7 +461,7 @@ void update_sudden_death()
 }
 
 
-// @address 0x2f0248 ?update@c_territories_engine@@UBAXXZ
+// @address 0x306088 ?update@c_territories_engine@@UBAXXZ
 void c_territories_engine::update() const
 {
     ((c_area_set<s_territory_data, 8> *)territories_globals())->update_areas();
@@ -474,7 +474,7 @@ void c_territories_engine::update() const
     }
 }
 
-// @address 0x2f1f68 ?initialize@?$c_area_set@Us_territory_data@@$07@@QAAXJJW4e_multiplayer_team_designator@@@Z
+// @address 0x307db0 ?initialize@?$c_area_set@Us_territory_data@@$07@@QAAXJJW4e_multiplayer_team_designator@@@Z
 template<class t_area, long k_area_count>
 void c_area_set<t_area, k_area_count>::initialize(long maximum_count_value, long area_type_flags_value,
     e_multiplayer_team_designator team_designator)
@@ -539,7 +539,7 @@ static __forceinline void territories_area_calculate_boundary_geometry(s_territo
         calculate_influence_boundary_geometry((int)wide, &area, 0);
 }
 
-// @address 0x2f2048 ?update_areas@?$c_area_set@Us_territory_data@@$07@@IAAXXZ
+// @address 0x307e90 ?update_areas@?$c_area_set@Us_territory_data@@$07@@IAAXXZ
 template<class t_area, long k_area_count>
 void c_area_set<t_area, k_area_count>::update_areas()
 {
@@ -613,7 +613,7 @@ static __forceinline void territories_game_engine_get_team_color(e_game_team tea
     *color = network_get_team_color(team_index);
 }
 
-// @address 0x2f1e30 ?update_territory_flag_color@@YAXJ@Z
+// @address 0x307c78 ?update_territory_flag_color@@YAXJ@Z
 void update_territory_flag_color(long territory_index)
 {
     if (territory_index >= 0 && territory_index < territories_globals()->get_area_count())
@@ -630,7 +630,7 @@ void update_territory_flag_color(long territory_index)
     }
 }
 
-// @address 0x2f1ee8 ?adjust_statborg_team_stat@@YAXW4e_game_team@@W4e_statborg_entry@@FJ@Z
+// @address 0x307d30 ?adjust_statborg_team_stat@@YAXW4e_game_team@@W4e_statborg_entry@@FJ@Z
 void adjust_statborg_team_stat(e_game_team team_index, e_statborg_entry statistic, short adjustment, long game_results_statistic)
 {
     bool adjust = true;
@@ -644,7 +644,7 @@ static __forceinline player_datum *territories_player_datum_get(long player_inde
     return datum_get<player_datum>(player_data, player_index);
 }
 
-// @address 0x2f1800 ?capture_territory@@YAXJW4e_multiplayer_team_designator@@@Z
+// @address 0x307648 ?capture_territory@@YAXJW4e_multiplayer_team_designator@@@Z
 void capture_territory(long territory_index, e_multiplayer_team_designator team_designator)
 {
     c_player_in_game_iterator iterator;
@@ -774,7 +774,7 @@ void capture_territory(long territory_index, e_multiplayer_team_designator team_
     }
 }
 
-// @address 0x2efe28 ?player_killed_player@c_territories_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x305c68 ?player_killed_player@c_territories_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 void c_territories_engine::player_killed_player(
     long killer, long victim, long dead_unit, bool suicide, c_flags<e_game_engine_kill_flags, long, 24> kill_flags, long damage) const
 {
@@ -797,13 +797,13 @@ void c_territories_engine::player_killed_player(
 }
 
 struct s_game_globals;
-// @rdata 0x8202a1a4 4
+// @rdata 0x820227d4 4
 static const float k_territories_navpoint_frequency = 4.0f;
-// @rdata 0x8202215c 4
+// @rdata 0x820221b8 4
 static const float k_territories_navpoint_maximum = 0.95f;
-// @rdata 0x8202251c 4
+// @tu0-rdata 0x8202251c 4
 static const float k_territories_navpoint_zero = 0.0f;
-// @rdata 0x820221fc 4
+// @rdata 0x82023124 4
 static const float k_territories_navpoint_one = 1.0f;
 static __forceinline const float &territories_navpoint_get_one() { return k_territories_navpoint_one; }
 static __forceinline void territories_navpoint_point_from_line(const real_point3d *point, const real_vector3d *vector, float t,
@@ -829,7 +829,7 @@ static __forceinline void territories_chud_submit_navpoint(long user_index, s_ch
     if ((unsigned long)user_index <= 3)
         chud_persistent_user_data()[user_index].m_navpoint_manager.submit_navpoint(navpoint);
 }
-// @address 0x2f0008 ?submit_nav_points@c_territories_engine@@UBAXJJ@Z
+// @address 0x305e48 ?submit_nav_points@c_territories_engine@@UBAXJJ@Z
 void c_territories_engine::submit_nav_points(long user_index, long target_player_index) const
 {
     c_game_engine::submit_nav_points(user_index, target_player_index);
@@ -927,7 +927,7 @@ static __forceinline void territories_delete_territory_flag(long territory_index
     }
 }
 
-// @address 0x2ef8d0 ?initialize_for_new_round@c_territories_engine@@UBA_NXZ
+// @address 0x305710 ?initialize_for_new_round@c_territories_engine@@UBA_NXZ
 bool c_territories_engine::initialize_for_new_round() const
 {
     territories_get_area_set()->initialize(1088, 8192, _multiplayer_team_designator_none);
@@ -1000,7 +1000,7 @@ static __forceinline long territories_game_engine_get_game_object_definition_ind
             territories_game_object_references *references = definition->references;
             switch (type)
             {
-            // match: 0x2f1d00: default is unreachable; without the hint the switch gains cmplwi r30,5 + bgt and a retargeted default slot
+            // match: 0x307b48: default is unreachable; without the hint the switch gains cmplwi r30,5 + bgt and a retargeted default slot
             default: __assume(0);
             case 2: result = references->references[3].index; break;
             case 3: result = references->references[2].index; break;
@@ -1013,7 +1013,7 @@ static __forceinline long territories_game_engine_get_game_object_definition_ind
     }
     return result;
 }
-// @address 0x2f1d00 ?create_territory_flag@@YAJJ@Z
+// @address 0x307b48 ?create_territory_flag@@YAJJ@Z
 long create_territory_flag(long territory_index)
 {
     s_game_engine_globals *engine_globals = game_engine_globals;
@@ -1034,7 +1034,7 @@ long create_territory_flag(long territory_index)
     return object_index;
 }
 
-// @address 0x2f0d48 ?build_simulation_update@c_territories_engine@@UBAXPAKJPAX@Z
+// @address 0x306b90 ?build_simulation_update@c_territories_engine@@UBAXPAKJPAX@Z
 void c_territories_engine::build_simulation_update(unsigned long *update_mask, long state_data_size, void *state_data) const
 {
     s_territories_engine_state_data *state = (s_territories_engine_state_data *)state_data;
@@ -1091,7 +1091,7 @@ void c_territories_engine::build_simulation_update(unsigned long *update_mask, l
     *update_mask = changed_mask;
 }
 
-// @address 0x2f0f50 ?apply_simulation_update@c_territories_engine@@UBA_NKJPBX@Z
+// @address 0x306d98 ?apply_simulation_update@c_territories_engine@@UBA_NKJPBX@Z
 bool c_territories_engine::apply_simulation_update(unsigned long update_mask, long state_data_size, const void *state_data) const
 {
     const s_territories_engine_state_data *state = (const s_territories_engine_state_data *)state_data;
@@ -1137,7 +1137,7 @@ static __forceinline unsigned long territories_hud_color_to_pixel32(float alpha,
         | (unsigned long)(long)(color->blue * 255.0f);
 }
 
-// @address 0x2f0630 ?get_hud_interface_state@c_territories_engine@@UBAXJPAUgame_engine_interface_state@@@Z
+// @address 0x306470 ?get_hud_interface_state@c_territories_engine@@UBAXJPAUgame_engine_interface_state@@@Z
 void c_territories_engine::get_hud_interface_state(long player_index, game_engine_interface_state *state) const
 {
     s_game_engine_globals *globals = game_engine_globals;
@@ -1203,7 +1203,7 @@ void c_territories_engine::get_hud_interface_state(long player_index, game_engin
         }
     }
 }
-// @address 0x2f0318 ?should_end_round@c_territories_engine@@UBA_NPAJ@Z
+// @address 0x306158 ?should_end_round@c_territories_engine@@UBA_NPAJ@Z
 bool c_territories_engine::should_end_round(long *winner) const
 {
     bool result = false;
@@ -1275,10 +1275,10 @@ static __forceinline void *territories_update_datum_get(s_data_array *data, long
 {
     long byte_offset = (unsigned short)index;
     char *const &storage = data->data;
-    // match: 0x2f1108: pins datum register colors and load order; without it the loads reorder and a later fmuls flips inputs
+    // match: 0x306f50: pins datum register colors and load order; without it the loads reorder and a later fmuls flips inputs
     __assume(storage != 0);
     byte_offset *= (long)sizeof(player_datum);
-    // match: 0x2f1108: pins datum multiply/load order and register colors; without it they reorder and a later fmuls flips inputs
+    // match: 0x306f50: pins datum multiply/load order and register colors; without it they reorder and a later fmuls flips inputs
     __assume(byte_offset >= 0);
     void *result = storage + byte_offset;
     return result;
@@ -1291,7 +1291,7 @@ static __forceinline void territories_update_adjust_statistic(long player_index,
     e_game_team team = adjust_team ? (e_game_team)player->configuration.host.team_index : _game_team_none;
     game_results_statistic_increment(absolute_index, team, statistic, amount);
 }
-// @address 0x2f1108 ?update_territory@@YAXJ@Z
+// @address 0x306f50 ?update_territory@@YAXJ@Z
 void update_territory(long territory_index)
 {
     s_territory_data *territory = &territories_globals()->areas[territory_index];
@@ -1301,7 +1301,7 @@ void update_territory(long territory_index)
         long team_player_counts[8] = { 0 };
         long team_count = 0;
         c_player_in_game_iterator iterator;
-        // match: 0x2f1108: retain direct iterator reads and stores; accessor form moved an add operand tie (checks 2, 4, 6).
+        // match: 0x306f50: retain direct iterator reads and stores; accessor form moved an add operand tie (checks 2, 4, 6).
         iterator.m_iterator.m_iterator.absolute_index = -1;
         iterator.m_iterator.m_iterator.index = -1;
         iterator.m_iterator.m_iterator.data = player_data;

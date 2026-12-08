@@ -51,8 +51,8 @@
 #include "memory/data_typed_access.h"
 #include "math/color_math.h"
 #include "interface/c_gui_list_item_widget.h"
-// @address 0x81da20 g_rasterizer_last_rectangles
-// @address 0x832a88 g_rasterizer_surface_groups
+// @address 0x83f590 g_rasterizer_last_rectangles
+// @address 0x8545f0 g_rasterizer_surface_groups
 
 static __forceinline real_vector2d c_gui_bitmap_widget_authoring_to_target_dimensions_scaling()
 {
@@ -60,7 +60,7 @@ static __forceinline real_vector2d c_gui_bitmap_widget_authoring_to_target_dimen
     return g_interface_authoring_to_target_dimensions_scaling;
 }
 
-// @address 0x4e49e0 c_gui_bitmap_widget_clip_points_to_bounds
+// @address 0x4fe5f0 c_gui_bitmap_widget_clip_points_to_bounds
 extern "C" void c_gui_bitmap_widget_clip_points_to_bounds(real_point2d *points, const real_rectangle2d *bounds)
 {
     if (points[0].x < bounds->x0)
@@ -97,13 +97,13 @@ extern "C" void c_gui_bitmap_widget_clip_points_to_bounds(real_point2d *points, 
         points[3].y = bounds->y1;
 }
 
-// @address 0x4e6438 ??0c_gui_bitmap_widget@@QAA@XZ
+// @address 0x5000a8 ??0c_gui_bitmap_widget@@QAA@XZ
 c_gui_bitmap_widget::c_gui_bitmap_widget() :
     c_gui_widget(_gui_bitmap_widget), m_override_bitmap_index(-1), m_bitmap_override(-1), m_sequence_override(-1), m_definition()
 {
 }
 
-// @address 0x4e64e8 ?initialize@c_gui_bitmap_widget@@UAAXPBUs_bitmap_widget_block@@@Z
+// @address 0x500158 ?initialize@c_gui_bitmap_widget@@UAAXPBUs_bitmap_widget_block@@@Z
 void c_gui_bitmap_widget::initialize(const struct s_bitmap_widget_block *bitmap_widget_block)
 {
     if (bitmap_widget_block != 0)
@@ -125,13 +125,13 @@ void c_gui_bitmap_widget::initialize(const struct s_bitmap_widget_block *bitmap_
     c_gui_widget::initialize();
 }
 
-// @address 0x4e6578 ?get_core_definition@c_gui_bitmap_widget@@UAAPAUs_runtime_core_widget_definition@@XZ
+// @address 0x5001e8 ?get_core_definition@c_gui_bitmap_widget@@UAAPAUs_runtime_core_widget_definition@@XZ
 s_runtime_core_widget_definition *c_gui_bitmap_widget::get_core_definition()
 {
     return &m_definition;
 }
 
-// @address 0x4e6580 ?get_current_bounds@c_gui_bitmap_widget@@UAAPATreal_rectangle2d@@PAT2@@Z
+// @address 0x5001f0 ?get_current_bounds@c_gui_bitmap_widget@@UAAPATreal_rectangle2d@@PAT2@@Z
 real_rectangle2d *c_gui_bitmap_widget::get_current_bounds(real_rectangle2d *bounds)
 {
     c_gui_widget::get_current_bounds(bounds);
@@ -169,7 +169,7 @@ real_rectangle2d *c_gui_bitmap_widget::get_current_bounds(real_rectangle2d *boun
     return bounds;
 }
 
-// @address 0x4e6760 ?update_render_state@c_gui_bitmap_widget@@UAAXK@Z
+// @address 0x5003d0 ?update_render_state@c_gui_bitmap_widget@@UAAXK@Z
 void c_gui_bitmap_widget::update_render_state(unsigned long current_milliseconds)
 {
     this->c_gui_widget::update_render_state(current_milliseconds);
@@ -237,7 +237,7 @@ void c_gui_bitmap_widget::set_animated_state_baseline(s_animation_transform *bas
     baseline->bitmap_frame_index = m_definition.initial_sprite_frame;
 }
 
-// @address 0x4e6ed0 ?get_ambient_state@c_gui_bitmap_widget@@MAA?AW4e_animation_state@@XZ
+// @address 0x500b28 ?get_ambient_state@c_gui_bitmap_widget@@MAA?AW4e_animation_state@@XZ
 e_animation_state c_gui_bitmap_widget::get_ambient_state()
 {
     int ambient_state = -1;
@@ -255,7 +255,7 @@ e_animation_state c_gui_bitmap_widget::get_ambient_state()
     return (e_animation_state)ambient_state;
 }
 
-// @address 0x4e6cc0 ?within_focus_chain@c_gui_bitmap_widget@@UAA_NXZ
+// @address 0x4ff9c8 ?within_focus_chain@c_gui_bitmap_widget@@UAA_NXZ
 bool c_gui_bitmap_widget::within_focus_chain()
 {
     c_gui_widget *list_item = gui_widget_get_parent_list_item_widget(this);
@@ -264,7 +264,7 @@ bool c_gui_bitmap_widget::within_focus_chain()
     return c_gui_widget::within_focus_chain();
 }
 
-// @address 0x4e6d20 ?add_definition_fields@c_gui_bitmap_widget@@SAXPBUs_bitmap_widget_definition@@PAUs_runtime_bitmap_widget_definition@@PATreal_rectangle2d@@_N@Z
+// @address 0x500978 ?add_definition_fields@c_gui_bitmap_widget@@SAXPBUs_bitmap_widget_definition@@PAUs_runtime_bitmap_widget_definition@@PATreal_rectangle2d@@_N@Z
 void c_gui_bitmap_widget::add_definition_fields(const s_bitmap_widget_definition *source_definition,
     s_runtime_bitmap_widget_definition *dest_definition, real_rectangle2d *positioning_bounds, bool replace)
 {
@@ -318,7 +318,7 @@ const bitmap_data *c_gui_bitmap_widget::get_current_bitmap() const
     return bitmap;
 }
 
-// @address 0x4e6f98 ?get_bitmap_and_hardware_format@@YAPAUbitmap_data@@JJJPAVc_rasterizer_texture_ref@@@Z
+// @address 0x500bf0 ?get_bitmap_and_hardware_format@@YAPAUbitmap_data@@JJJPAVc_rasterizer_texture_ref@@@Z
 struct bitmap_data * get_bitmap_and_hardware_format(long bitmap_tag, long sequence_index, long frame_index, class c_rasterizer_texture_ref * texture)
 {
     bitmap_data *bitmap = 0;
@@ -351,7 +351,7 @@ struct bitmap_data * get_bitmap_and_hardware_format(long bitmap_tag, long sequen
 }
 
 
-// @address 0x4e6988 ?assemble_render_data@c_gui_bitmap_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
+// @address 0x5005f8 ?assemble_render_data@c_gui_bitmap_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
 void c_gui_bitmap_widget::assemble_render_data(s_gui_widget_render_data *render_data, const rectangle2d *window_bounds,
     e_controller_index local_controller_index, bool a, bool b, bool c)
 {
@@ -475,9 +475,9 @@ static __forceinline s_dynamic_render_target *c_gui_bitmap_widget_get_dynamic_ta
     return index != NONE ? datum_get_typed<s_dynamic_render_target>(g_dynamic_render_targets, index) : NULL;
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float c_gui_bitmap_widget_minimum_dimension = 0.0001f;
-// @rdata 0x82026484
+// @rdata 0x820266e4
 static const float c_gui_bitmap_widget_default_blur = 1.5f;
 
 static __forceinline const bitmap_data *c_gui_bitmap_widget_precache_bitmap(const bitmap_data *bitmap, float priority)
@@ -500,7 +500,7 @@ static __forceinline void c_gui_bitmap_widget_offset_bounds(unsigned long remain
 
 extern "C" void *port_get_slopbox_live_logo_texture(void);
 
-// @address 0x4e70c0 c_gui_bitmap_widget_render
+// @address 0x500d18 c_gui_bitmap_widget_render
 extern "C" void c_gui_bitmap_widget_render(const s_gui_bitmap_widget_render_data *render_data, const rectangle2d *window_bounds)
 {
     real_point2d window_origin;

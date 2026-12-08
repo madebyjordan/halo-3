@@ -55,13 +55,13 @@ union XAUDIOPACKETPOSITION {
     XMAPACKETPOSITION XMAPosition[6];
 };
 extern "C" {
-// match: 0x1380e0: SDK header adoption is blocked by this unit's current types/API arguments: 'XAUDIOPACKETPOSITION' : 'union' type redefinition.
+// match: 0x148050: SDK header adoption is blocked by this unit's current types/API arguments: 'XAUDIOPACKETPOSITION' : 'union' type redefinition.
 long XAudioSourceVoice_Stop(XAUDIOSOURCEVOICE voice, unsigned char immediate);
-// match: 0x137bd8: SDK header adoption is blocked by this unit's current types/API arguments: 'XAUDIOPACKETPOSITION' : 'union' type redefinition.
+// match: 0x147b48: SDK header adoption is blocked by this unit's current types/API arguments: 'XAUDIOPACKETPOSITION' : 'union' type redefinition.
 int XAudioVoice_GetVoiceState(int voice, unsigned char *state);
-// match: 0x6c02d0: SDK header adoption is blocked by this unit's current types/API arguments: 'XAUDIOPACKETPOSITION' : 'union' type redefinition.
+// match: 0x6d6538: SDK header adoption is blocked by this unit's current types/API arguments: 'XAUDIOPACKETPOSITION' : 'union' type redefinition.
 int XAudioSourceVoice_SetPacketPosition(int voice, const XAUDIOPACKETPOSITION *position);
-// match: 0x13ec40: SDK header adoption is blocked by this unit's current types/API arguments: 'XAUDIOPACKETPOSITION' : 'union' type redefinition.
+// match: 0x14ebc0: SDK header adoption is blocked by this unit's current types/API arguments: 'XAUDIOPACKETPOSITION' : 'union' type redefinition.
 int XAudioSourceVoice_Start(int voice, unsigned char flags);
 }
 

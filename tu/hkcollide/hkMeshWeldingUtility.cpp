@@ -1,10 +1,10 @@
 // hkcollide/hkMeshWeldingUtility.obj: from the records 0x706828 0x706850 0x706978 0x7069e8 0x706b48 0x706be0 0x706dc8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x706828 ?modify_combined_edge_bits@phys_mesh_edge_weld_util@@KAGGHH@Z
-// @address 0x706850 ?build_singular_vertices@phys_mesh_edge_weld_util@@KAHPBVphys_vec4@@0HPAV2@@Z
-// @address 0x706b48 ?compute_edge_angle_bitcode@phys_mesh_edge_weld_util@@KAHPBVphys_vec4@@@Z
-// @address 0x706dc8 ?compute_triangle_weld_info@phys_mesh_edge_weld_util@@SAGIPBVphys_bvh_shape@@@Z
+// @address 0x71c9f0 ?modify_combined_edge_bits@phys_mesh_edge_weld_util@@KAGGHH@Z
+// @address 0x71ca18 ?build_singular_vertices@phys_mesh_edge_weld_util@@KAHPBVphys_vec4@@0HPAV2@@Z
+// @address 0x71cd10 ?compute_edge_angle_bitcode@phys_mesh_edge_weld_util@@KAHPBVphys_vec4@@@Z
+// @address 0x71cf90 ?compute_triangle_weld_info@phys_mesh_edge_weld_util@@SAGIPBVphys_bvh_shape@@@Z
 #include "phys/phys_base_types.h"
 #include <vectorintrinsics.h>
 #include <math.h>
@@ -20,7 +20,7 @@ typedef __declspec(align(16)) char phys_shape_buffer[512];
 #include "phys/phys_mesh_edge_weld_util.h"
 #include "phys/phys_thread_memory.h"
 
-// @address 0x72c4d0 k_mesh_edge_weld_degenerate_tol
+// @address 0x74c4d0 k_mesh_edge_weld_degenerate_tol
 float k_mesh_edge_weld_degenerate_tol = 1e-7f;
 
 unsigned short phys_mesh_edge_weld_util::modify_combined_edge_bits(unsigned short combined, int edge, int edge_bitcode)
@@ -91,7 +91,7 @@ unsigned short phys_mesh_edge_weld_util::compute_triangle_weld_info(unsigned int
     }
 }
 
-// @address 0x706978 ?compute_ccw_triangle_normal@phys_mesh_edge_weld_util@@KAXABVphys_vec4@@00AAV2@@Z
+// @address 0x71cb40 ?compute_ccw_triangle_normal@phys_mesh_edge_weld_util@@KAXABVphys_vec4@@00AAV2@@Z
 void phys_mesh_edge_weld_util::compute_ccw_triangle_normal(const phys_vec4 &vertex0, const phys_vec4 &vertex1, const phys_vec4 &vertex2, phys_vec4 &normal)
 {
     phys_vec4 edges[2];
@@ -103,7 +103,7 @@ void phys_mesh_edge_weld_util::compute_ccw_triangle_normal(const phys_vec4 &vert
     normal.normalize_xyz();
 }
 
-// @address 0x7069e8 ?compute_angle_from_vertices@phys_mesh_edge_weld_util@@KAMPBVphys_vec4@@AAM1@Z
+// @address 0x71cbb0 ?compute_angle_from_vertices@phys_mesh_edge_weld_util@@KAMPBVphys_vec4@@AAM1@Z
 float phys_mesh_edge_weld_util::compute_angle_from_vertices(const phys_vec4 *vertices, float &sin_angle_out, float &cos_angle_out)
 {
     phys_vec4 tri0_normal;
@@ -127,7 +127,7 @@ float phys_mesh_edge_weld_util::compute_angle_from_vertices(const phys_vec4 *ver
 
 extern "C" {
 }
-// @address 0x706be0 ?compute_triangle_edge_bitcode@phys_mesh_edge_weld_util@@KAXPBVphys_bvh_shape@@PBVphys_triangle_shape@@IHAAF@Z
+// @address 0x71cda8 ?compute_triangle_edge_bitcode@phys_mesh_edge_weld_util@@KAXPBVphys_bvh_shape@@PBVphys_triangle_shape@@IHAAF@Z
 void phys_mesh_edge_weld_util::compute_triangle_edge_bitcode(
     const phys_bvh_shape *tree, const phys_triangle_shape *triangle, unsigned int key, int edge, short &edge_weld_info)
 {

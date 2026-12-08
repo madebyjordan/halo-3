@@ -1,6 +1,6 @@
 // hkcollide/hkAabbUtil.obj: from the records 0x6262d0
 // @flags /TP /O2 /Oc
-// @address 0x6262d0 ?compute_bounds@phys_aabb_util@@SAXPBMHHAAVphys_aabb@@@Z
+// @address 0x63c5b0 ?compute_bounds@phys_aabb_util@@SAXPBMHHAAVphys_aabb@@@Z
 #include <vectorintrinsics.h>
 #include "phys/phys_aabb.h"
 #include "phys/phys_aabb_util.h"

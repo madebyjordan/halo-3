@@ -11,11 +11,11 @@
 #include "phys/phys_constraint.h"
 #include "phys/phys_action.h"
 #include "phys/phys_world_op_util.h"
-// @address 0x654208 ?add_reference_to@@YAXPAVphys_ref_object@@@Z
-// @address 0x654228 ?remove_reference_from_object@@YAXPAVphys_ref_object@@@Z
-// @address 0x6542b8 ?island_less@@YA?AVphys_bool@@ABUbiggest_op@phys_world_op@@0@Z
-// @address 0x6555a0 ??$quick_sort_recursive@Ubiggest_op@phys_world_op@@P6A?AVphys_bool@@ABU12@0@Z@phys_algorithm@@YAXPAUbiggest_op@phys_world_op@@HHP6A?AVphys_bool@@ABU12@1@Z@Z
-// @address 0x6555a0 ??$quick_sort_recursive@Uweighted_line@phys_hull_builder@@P6A?AVphys_bool@@ABU12@0@Z@phys_algorithm@@YAXPAUweighted_line@phys_hull_builder@@HHP6A?AVphys_bool@@ABU12@1@Z@Z
+// @address 0x66a4e8 ?add_reference_to@@YAXPAVphys_ref_object@@@Z
+// @address 0x66a508 ?remove_reference_from_object@@YAXPAVphys_ref_object@@@Z
+// @address 0x66a598 ?island_less@@YA?AVphys_bool@@ABUbiggest_op@phys_world_op@@0@Z
+// @address 0x66b880 ??$quick_sort_recursive@Ubiggest_op@phys_world_op@@P6A?AVphys_bool@@ABU12@0@Z@phys_algorithm@@YAXPAUbiggest_op@phys_world_op@@HHP6A?AVphys_bool@@ABU12@1@Z@Z
+// @address 0x66b880 ??$quick_sort_recursive@Uweighted_line@phys_hull_builder@@P6A?AVphys_bool@@ABU12@0@Z@phys_algorithm@@YAXPAUweighted_line@phys_hull_builder@@HHP6A?AVphys_bool@@ABU12@1@Z@Z
 
 #include <vectorintrinsics.h>
 #include "physics/havok_memory.h"
@@ -137,16 +137,16 @@ void quick_sort_recursive<phys_hull_builder::weighted_line,
 class phys_action;
 class phys_constraint;
 
-// @address 0x654928 ??0phys_world_op_queue@@QAA@PAVphys_world@@@Z
+// @address 0x66ac08 ??0phys_world_op_queue@@QAA@PAVphys_world@@@Z
 phys_world_op_queue::phys_world_op_queue(phys_world *m_world) : m_display_lock(4000)
 {
     this->m_world = m_world;
     m_defer_island_merges = false;
 }
-// @address 0x654980 ??1phys_world_op_queue@@QAA@XZ
+// @address 0x66ac60 ??1phys_world_op_queue@@QAA@XZ
 phys_world_op_queue::~phys_world_op_queue() {}
 
-// @address 0x654318 ?queue_world_op@phys_world_op_queue@@QAAXABUbase_op@phys_world_op@@@Z
+// @address 0x66a5f8 ?queue_world_op@phys_world_op_queue@@QAAXABUbase_op@phys_world_op@@@Z
 void phys_world_op_queue::queue_world_op(const phys_world_op::base_op &operation)
 {
     m_display_lock.enter();
@@ -415,7 +415,7 @@ static __forceinline void phys_world_op_queue_copy_back(phys_world_op::biggest_o
     for (int i = count - 1; i >= 0; i--)
         dst[i] = src[i];
 }
-// @address 0x655460 ?insert_at@?$phys_array@Ubiggest_op@phys_world_op@@@@QAAXHPBUbiggest_op@phys_world_op@@H@Z
+// @address 0x66b740 ?insert_at@?$phys_array@Ubiggest_op@phys_world_op@@@@QAAXHPBUbiggest_op@phys_world_op@@H@Z
 template<> void phys_array<phys_world_op::biggest_op>::insert_at(int index, const phys_world_op::biggest_op *entries, int count)
 {
     int array_new_size = m_size + count;
@@ -434,7 +434,7 @@ template<> void phys_array<phys_world_op::biggest_op>::insert_at(int index, cons
 
 
 
-// @address 0x654a10 ?execute_all_pending@phys_world_op_queue@@QAAXXZ
+// @address 0x66acf0 ?execute_all_pending@phys_world_op_queue@@QAAXXZ
 void phys_world_op_queue::execute_all_pending()
 {
     {

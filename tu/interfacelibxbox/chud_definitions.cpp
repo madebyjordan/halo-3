@@ -23,7 +23,7 @@ static __forceinline long chud_animation_duration(s_chud_widget_animation_data *
     if (anim) return anim->compute_type_duration_msec(index, unused);
     return 0;
 }
-// @address 0x136268 ?compute_state_duration_msec@s_chud_widget_base@@QAAJJ_N@Z
+// @address 0x1461d8 ?compute_state_duration_msec@s_chud_widget_base@@QAAJJ_N@Z
 long s_chud_widget_base::compute_state_duration_msec(long state, bool unused)
 {
     s_chud_widget_animation_data *anim = animations.count ? (s_chud_widget_animation_data *)animations.address : 0;
@@ -40,7 +40,7 @@ long s_chud_widget_base::compute_state_duration_msec(long state, bool unused)
     return result;
 }
 
-// @address 0x4a3a30 chud_animation_interpolate_reals
+// @address 0x4bafd0 chud_animation_interpolate_reals
 void chud_animation_interpolate_reals(const float *a, const float *b, float t, float *out, long count)
 {
     for (long i = 0; i < count; i++)

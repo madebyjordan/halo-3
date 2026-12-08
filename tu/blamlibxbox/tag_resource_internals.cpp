@@ -30,7 +30,7 @@ static uintptr_t get_value_from_fixup(unsigned long fixup, c_basic_buffer<void> 
         result = optional_data ? (uintptr_t)optional_data->get_range(value, 0) : 0;
         break;
     default:
-        // match: 0x86990: without it the jump table gains a fixup>>29 > 3 bounds check (cmplwi/bgt) and a li 0 default result
+        // match: 0x96990: without it the jump table gains a fixup>>29 > 3 bounds check (cmplwi/bgt) and a li 0 default result
         __assume(0);
     }
     return result;
@@ -53,21 +53,21 @@ void tag_resource_fixup_cache_data_references(s_tag_resource_fixup_setup *setup,
         tag_resource_fixup_data_references(setup->data_to_fixup, setup->data_to_fixup, &setup->cache_data, optional_data, setup->fixups);
 }
 
-// @address 0x86ca0 ??0c_tag_resource_interop_verifier@@QAA@ZZ
+// @address 0x96ca0 ??0c_tag_resource_interop_verifier@@QAA@ZZ
 inline c_tag_resource_interop_verifier::c_tag_resource_interop_verifier(...)
 {
 }
 
 // Defined here (not in hkcollide): the records attribute 0x86ce0 to tag_resource_internals.obj, and the image
 // pins this unit as its provider (a definition in hkConvexTransformShape.cpp leaves 0x86ce0 UNPLACED).
-// @address 0x86ce0 ?get_child_shape@phys_single_shape_container@@UBAPBVphys_shape@@IAAY0CAA@D@Z
+// @address 0x96ce0 ?get_child_shape@phys_single_shape_container@@UBAPBVphys_shape@@IAAY0CAA@D@Z
 const phys_shape *phys_single_shape_container::get_child_shape(unsigned int key, char (&buffer)[512]) const
 {
     return m_single_child_shape;
 }
 
-// @address 0x1f90 ??_7c_tag_resource_fixup_aligned_allocator@@6B@
-// @address 0x86ce8 ?allocate@c_tag_resource_fixup_aligned_allocator@@UAAPAXKK@Z
+// @address 0x1f80 ??_7c_tag_resource_fixup_aligned_allocator@@6B@
+// @address 0x96ce8 ?allocate@c_tag_resource_fixup_aligned_allocator@@UAAPAXKK@Z
 void *c_tag_resource_fixup_aligned_allocator::allocate(unsigned long size, unsigned long alignment_bits)
 {
     void *base = m_allocation_buffer.get_range(m_allocation_offset, 0);
@@ -77,14 +77,14 @@ void *c_tag_resource_fixup_aligned_allocator::allocate(unsigned long size, unsig
     m_allocation_offset = offset + size;
     return result;
 }
-// @address 0x5bec98 ?deallocate@c_tag_resource_fixup_aligned_allocator@@UAAXPAXK@Z
+// @address 0x233de8 ?deallocate@c_tag_resource_fixup_aligned_allocator@@UAAXPAXK@Z
 void c_tag_resource_fixup_aligned_allocator::deallocate(void *pointer, unsigned long size)
 {
     // The fixup bump allocator never frees individual allocations.
 }
 
 
-// @address 0x746030 k_tag_resource_interop_types
+// @address 0x766068 k_tag_resource_interop_types
 
 
 static __forceinline bool tag_resource_internals_fixup_manually_for_cache(s_tag_interop *interop, long type_index,
@@ -106,7 +106,7 @@ static __forceinline bool tag_resource_internals_fixup_manually_for_cache(s_tag_
     return result;
 }
 
-// @address 0x86b48 ?tag_resource_fixup_interops@@YAXPAUs_tag_resource_interop_fixup_setup@@@Z
+// @address 0x96b48 ?tag_resource_fixup_interops@@YAXPAUs_tag_resource_interop_fixup_setup@@@Z
 void tag_resource_fixup_interops(s_tag_resource_interop_fixup_setup *setup)
 {
     c_tag_resource_fixup_aligned_allocator allocator(setup->interop_data);
@@ -135,7 +135,7 @@ void tag_resource_fixup_interops(s_tag_resource_interop_fixup_setup *setup)
             interop = 0;
             break;
         default:
-            // match: 0x86b48: without it the jump table gains a fixup>>29 > 3 bounds check (cmplwi/bgt)
+            // match: 0x96b48: without it the jump table gains a fixup>>29 > 3 bounds check (cmplwi/bgt)
             __assume(0);
         }
         tag_resource_internals_fixup_manually_for_cache(interop, location->interop_type_index, (c_aligned_allocator *)&allocator,
@@ -163,7 +163,7 @@ static __forceinline void *tag_resource_internals_get_address_from_fixup(unsigne
         result = optional_data ? optional_data->get_range(value, 0) : 0;
         break;
     default:
-        // match: 0x287878: without it the jump table gains a fixup>>29 > 3 bounds check (cmplwi/bgt) and a li 0 default result
+        // match: 0x298d40: without it the jump table gains a fixup>>29 > 3 bounds check (cmplwi/bgt) and a li 0 default result
         __assume(0);
     }
     return result;
@@ -185,7 +185,7 @@ static __forceinline void tag_resource_internals_teardown_manually_for_cache(s_t
     interop->address = 0;
 }
 
-// @address 0x287878 ?tag_resource_teardown_interops@@YAXPAUs_tag_resource_interop_fixup_setup@@@Z
+// @address 0x298d40 ?tag_resource_teardown_interops@@YAXPAUs_tag_resource_interop_fixup_setup@@@Z
 void tag_resource_teardown_interops(s_tag_resource_interop_fixup_setup *setup)
 { 
     struct tag_resource_internals_teardown_context

@@ -1,22 +1,22 @@
 // hkdynamics/hkSimulation.obj: from the records 0x103740 0x650dd8 0x650e50 0x650ea0 0x650eb0 0x650ed0 0x650ef0 0x650f98 0x650fa8 0x650fb8 0x650fc0 0x651100 0x651158 0x6511f8 0x651298 0x651320 0x651430 0x651720 0x6517f0 0x651f60 0x6520a0 0x6520b0 0x6520d8 0x6525a8 0x652798 0x652868
 // @flags /TP /O2 /Oc
-// @address 0x103740 ?bump_sleep_flags@phys_solver_info@@QAAXXZ
-// @address 0x650dd8 ?asin@phys_math@@YAMM@Z
-// @address 0x650e50 ??0phys_simulation@@QAA@PAVphys_world@@@Z
-// @address 0x650ea0 ??1phys_simulation@@UAA@XZ
-// @address 0x650eb0 ?sim_at_marker@phys_simulation@@QAA_NXZ
-// @address 0x650ed0 ?sim_at_psi@phys_simulation@@QBA_NXZ
-// @address 0x650ef0 ?step_delta_time@phys_simulation@@UAA?AW4phys_step_result@@M@Z
-// @address 0x650f98 ?reset_agent_collision_info@phys_simulation@@IAAXPAUphys_pair_agent_entry@@ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
-// @address 0x650fc0 ?recollide_after_step_fail@phys_simulation@@IAA?AW4phys_step_result@@XZ
-// @address 0x651158 ?advance_time@phys_simulation@@UAA?AW4phys_step_result@@XZ
-// @address 0x6511f8 ?apply_actions@phys_simulation@@IAAXXZ
-// @address 0x651298 ?set_rotation_about_com@@YAXPAVphys_rigid_body@@AAVphys_quat@@@Z
-// @address 0x651320 ?collide@phys_simulation@@UAA?AW4phys_step_result@@XZ
-// @address 0x6520a0 ?collide_entities_narrowphase_discrete@phys_simulation@@QAAXPAPAVphys_entity@@HABUphys_process_collision_input@@W4find_contacts_mode@1@@Z
-// @address 0x6520b0 ?reset_collision_info_for_entities@phys_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@Vphys_bool@@@Z
-// @address 0x6525a8 ?collide_internal@phys_simulation@@MAAXABVphys_step_info@@@Z
-// @address 0x652798 ?collide_entities_discrete@phys_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@ABVphys_step_info@@W4find_contacts_mode@1@@Z
+// @address 0x113608 ?bump_sleep_flags@phys_solver_info@@QAAXXZ
+// @address 0x667058 ?asin@phys_math@@YAMM@Z
+// @address 0x6670d0 ??0phys_simulation@@QAA@PAVphys_world@@@Z
+// @address 0x667120 ??1phys_simulation@@UAA@XZ
+// @address 0x667130 ?sim_at_marker@phys_simulation@@QAA_NXZ
+// @address 0x667150 ?sim_at_psi@phys_simulation@@QBA_NXZ
+// @address 0x667170 ?step_delta_time@phys_simulation@@UAA?AW4phys_step_result@@M@Z
+// @address 0x667218 ?reset_agent_collision_info@phys_simulation@@IAAXPAUphys_pair_agent_entry@@ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x667240 ?recollide_after_step_fail@phys_simulation@@IAA?AW4phys_step_result@@XZ
+// @address 0x6673d8 ?advance_time@phys_simulation@@UAA?AW4phys_step_result@@XZ
+// @address 0x667478 ?apply_actions@phys_simulation@@IAAXXZ
+// @address 0x667518 ?set_rotation_about_com@@YAXPAVphys_rigid_body@@AAVphys_quat@@@Z
+// @address 0x6675a0 ?collide@phys_simulation@@UAA?AW4phys_step_result@@XZ
+// @address 0x668320 ?collide_entities_narrowphase_discrete@phys_simulation@@QAAXPAPAVphys_entity@@HABUphys_process_collision_input@@W4find_contacts_mode@1@@Z
+// @address 0x668330 ?reset_collision_info_for_entities@phys_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@Vphys_bool@@@Z
+// @address 0x668828 ?collide_internal@phys_simulation@@MAAXABVphys_step_info@@@Z
+// @address 0x668a18 ?collide_entities_discrete@phys_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@ABVphys_step_info@@W4find_contacts_mode@1@@Z
 #include "phys/phys_base_types.h"
 #include "phys/phys_world_op_queue.h"
 #include "phys/phys_world_callback_util.h"
@@ -49,7 +49,7 @@
 #include "phys/phys_constraint_query_in_solver.h"
 #include "phys/phys_world_agent_util.h"
 #include "phys/phys_constraint_query_in.h"
-// @address 0x42d298 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
+// @address 0x1c3400 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
 
 
 
@@ -120,8 +120,8 @@ void phys_simulation::reset_agent_collision_info(phys_pair_agent_entry *entry, c
     phys_pair_agent_invalidate_sweep(entry, const_cast<phys_process_collision_input *>(&input));
 }
 
-// @address 0x651100 ?snap_sim_time_to_advance@phys_simulation@@IAAMXZ
-// match: 0x651158: inline expands the time snap into advanceTime; out of line it calls it (64 bytes shorter)
+// @address 0x667380 ?snap_sim_time_to_advance@phys_simulation@@IAAMXZ
+// match: 0x6673d8: inline expands the time snap into advanceTime; out of line it calls it (64 bytes shorter)
 #if defined(_XBOX) && !defined(__clang__)
 inline float phys_simulation::snap_sim_time_to_advance()
 #else
@@ -230,14 +230,14 @@ phys_step_result phys_simulation::collide()
 }
 
 
-// @address 0x651720 ?collide_agent_discrete@phys_simulation@@IAAXPAUphys_pair_agent_entry@@ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x6679a0 ?collide_agent_discrete@phys_simulation@@IAAXPAUphys_pair_agent_entry@@ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_simulation::collide_agent_discrete(phys_pair_agent_entry *entry, const phys_process_collision_input &bridge_process_input,
     phys_process_collision_output &process_output)
 {
     process_output.reset();
 
     bridge_process_input.m_quality_info = bridge_process_input.m_agent_dispatcher->get_collision_quality_info(1);
-    // match: 0x651720: keep the value snapshot formerly passed to hkPadSpu::operator=.
+    // match: 0x6679a0: keep the value snapshot formerly passed to hkPadSpu::operator=.
     const phys_bool want_predictive_agents = bridge_process_input.m_agent_dispatcher->get_collision_quality_info(entry->m_quality_idx)->m_use_ccd;
     bridge_process_input.m_create_pred_agents = want_predictive_agents;
     phys_pair_agent_process(entry, bridge_process_input, process_output, entry->m_contact_manager);
@@ -250,7 +250,7 @@ void phys_simulation::collide_agent_discrete(phys_pair_agent_entry *entry, const
 }
 
 
-// @address 0x651f60 ?integrate_world@phys_simulation@@UAA?AW4phys_step_result@@M@Z
+// @address 0x6681e0 ?integrate_world@phys_simulation@@UAA?AW4phys_step_result@@M@Z
 phys_step_result phys_simulation::integrate_world(float physics_delta_time)
 {
     m_physics_dt = physics_delta_time;
@@ -278,7 +278,7 @@ phys_step_result phys_simulation::integrate_world(float physics_delta_time)
 __forceinline void phys_simulation::collide_island_narrowphase_discrete(phys_island *island, const phys_process_collision_input &input)
 {
     phys_process_collision_input &collision_input = const_cast<phys_process_collision_input &>(input);
-    // match: 0x6525a8: disable prediction before selecting discrete collision quality.
+    // match: 0x668828: disable prediction before selecting discrete collision quality.
     phys_dispatcher *dispatcher = collision_input.m_agent_dispatcher;
     collision_input.m_create_pred_agents = false;
     collision_input.m_quality_info = dispatcher->get_collision_quality_info(1);
@@ -287,7 +287,7 @@ __forceinline void phys_simulation::collide_island_narrowphase_discrete(phys_isl
 }
 
 
-// @address 0x6520d8 ?collide_entities_broadphase_discrete@phys_simulation@@SAXPAPAVphys_entity@@HPAVphys_world@@@Z
+// @address 0x668358 ?collide_entities_broadphase_discrete@phys_simulation@@SAXPAPAVphys_entity@@HPAVphys_world@@@Z
 void phys_simulation::collide_entities_broadphase_discrete(phys_entity **entities, int solver_entity_count, phys_world *world)
 {
     phys_local_array<phys_broadphase_handle_pair> new_pairs(world->m_broadphase_update_size);
@@ -377,7 +377,7 @@ void phys_simulation::collide_entities_discrete(phys_entity **entities, int coun
 
 
 
-// @address 0x652868 ?reintegrate_recollide@phys_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@@Z
+// @address 0x668ae8 ?reintegrate_recollide@phys_simulation@@UAAXPAPAVphys_entity@@HPAVphys_world@@@Z
 void phys_simulation::reintegrate_recollide(phys_entity **entities, int count, phys_world *world)
 {
     if (world->m_critical_ops_lock_count != 0) {
@@ -413,7 +413,7 @@ void phys_simulation::reintegrate_recollide(phys_entity **entities, int count, p
 
 
 
-// @address 0x6517f0 ?process_entity_agents@phys_simulation@@IAAXPAPAVphys_entity@@HABUphys_process_collision_input@@P81@AAXPAUphys_pair_agent_entry@@1AAUphys_process_collision_output@@@ZW4find_contacts_mode@1@@Z
+// @address 0x667a70 ?process_entity_agents@phys_simulation@@IAAXPAPAVphys_entity@@HABUphys_process_collision_input@@P81@AAXPAUphys_pair_agent_entry@@1AAUphys_process_collision_output@@@ZW4find_contacts_mode@1@@Z
 void phys_simulation::process_entity_agents(phys_entity **entities, int solver_entity_count, const phys_process_collision_input &bridge_process_input,
     void (phys_simulation::*process_fn)(phys_pair_agent_entry *, const phys_process_collision_input &, phys_process_collision_output &),
     find_contacts_mode find_extra_contacts)
@@ -566,7 +566,7 @@ __forceinline void phys_simulation::integrate_island(phys_island *island, const 
     }
 }
 
-// @address 0x651430 ?integrate_internal@phys_simulation@@IAAXABVphys_step_info@@@Z
+// @address 0x6676b0 ?integrate_internal@phys_simulation@@IAAXABVphys_step_info@@@Z
 void phys_simulation::integrate_internal(const phys_step_info &step_info_in)
 {
     {
@@ -605,18 +605,18 @@ void phys_simulation::integrate_internal(const phys_step_info &step_info_in)
         phys_world_callback_util::notify_world_post_integrate(m_world, step_info_in);
 }
 
-// @address 0x650fa8 ?set_frame_time_marker@phys_simulation@@QAAXM@Z
+// @address 0x667228 ?set_frame_time_marker@phys_simulation@@QAAXM@Z
 void phys_simulation::set_frame_time_marker(float frame_delta_time)
 {
     m_simulate_until_time = m_sim_cur_time + frame_delta_time;
 }
 
-// @address 0x650fb8 ?validate_delta_time@phys_simulation@@IAAXM@Z
+// @address 0x667238 ?validate_delta_time@phys_simulation@@IAAXM@Z
 void phys_simulation::validate_delta_time(float body_delta_time)
 {
 }
 
-// @address 0x5bec98 ?warp_time@phys_simulation@@UAAXM@Z
+// @address 0x233de8 ?warp_time@phys_simulation@@UAAXM@Z
 void phys_simulation::warp_time(float body_delta_time)
 {
 }

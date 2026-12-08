@@ -1,7 +1,7 @@
 // xgraphics/cblt.obj: from the records 0x5f8cd0 0x5f8d38
 // @flags /TP /O2 /Os
-// @address 0x5f8cd0 blt_dispose
-// @address 0x5f8d38 blt_copy_dxt_blocks
+// @address 0x60ee20 blt_dispose
+// @address 0x60ee88 blt_copy_dxt_blocks
 #include <xtl.h>
 #include <string.h>
 #include "xgraphics/texture_codec.h"

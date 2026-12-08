@@ -36,12 +36,12 @@ union visibility_position_words
     long words[3];
 };
 
-// @address 0x7fc358 g_visibility_collection_frame
+// @address 0x81d3d8 g_visibility_collection_frame
 extern "C" {
 s_visibility_collection_frame g_visibility_collection_frame = {};
 }
 
-// @address 0x162750 ?generate_objects_visible_subparts@c_visibility_collection@@KAXXZ
+// @address 0x1727c0 ?generate_objects_visible_subparts@c_visibility_collection@@KAXXZ
 
 
 void c_visibility_collection::generate_objects_visible_subparts()
@@ -62,7 +62,7 @@ void c_visibility_collection::generate_objects_visible_subparts()
     }
 }
 
-// @address 0x7f4310 g_object_marker_globals
+// @address 0x815390 g_object_marker_globals
 
 static __forceinline long *visibility_collection_objects_light_mark_slot(long light_index)
 {
@@ -88,7 +88,7 @@ static __forceinline bool visibility_collection_objects_point_in_sphere_k_first(
 {
     return visibility_collection_objects_distance_squared_k_first(point, center) <= radius * radius;
 }
-// @address 0x15c180 ?light_try_and_add_to_collection@c_visibility_collection@@IAAXJJ_N@Z
+// @address 0x16c1f0 ?light_try_and_add_to_collection@c_visibility_collection@@IAAXJJ_N@Z
 void c_visibility_collection::light_try_and_add_to_collection(long light_index, long cluster_index, bool skip_test)
 {
     long index = datum_index_to_absolute_index(light_index);
@@ -155,7 +155,7 @@ static __forceinline bool visibility_collection_objects_is_object_shadow_visible
     const unsigned long &shadow_visible = c_lightmap_shadows_view::object_shadow_visible(object_index, 0, 0);
     return shadow_visible != 0;
 }
-// @address 0x1591f0 ?object_try_and_add_to_collection@c_visibility_collection@@IAAXJJPBUs_object_cluster_payload@@@Z
+// @address 0x169260 ?object_try_and_add_to_collection@c_visibility_collection@@IAAXJJPBUs_object_cluster_payload@@@Z
 void c_visibility_collection::object_try_and_add_to_collection(long object_index, long cluster_index, const s_object_cluster_payload *payload)
 {
     if (visibility_collection_objects_object_unmarked(object_index))
@@ -215,8 +215,8 @@ void c_visibility_collection::object_try_and_add_to_collection(long object_index
     }
 }
 
-// @address 0x159590 ?object_is_visible@c_visibility_collection@@IAA_NJJPA_N000PBUs_object_cluster_payload@@@Z
-// match: 0x159590: the caller retains lit in r24 and shadow in r21 across visibility tests when both outputs are restricted.
+// @address 0x169600 ?object_is_visible@c_visibility_collection@@IAA_NJJPA_N000PBUs_object_cluster_payload@@@Z
+// match: 0x169600: the caller retains lit in r24 and shadow in r21 across visibility tests when both outputs are restricted.
 bool c_visibility_collection::object_is_visible(long object_index, long cluster_index, bool *__restrict lit, bool *__restrict shadow,
     bool *visible, bool *fully_contained, const s_object_cluster_payload *payload)
 {
@@ -239,7 +239,7 @@ bool c_visibility_collection::object_is_visible(long object_index, long cluster_
             center.point = object->dynamic_light_sphere_center;
             visible_center.point = center.point;
         }
-        // match: 0x159590: passing cluster_index directly assigns shadow to r25 at the sphere_is_visible call.
+        // match: 0x169600: passing cluster_index directly assigns shadow to r25 at the sphere_is_visible call.
         const long &cluster = (long)_rotl(cluster_index, 0);
         const unsigned long &sphere_result = sphere_is_visible(&visible_center.point, radius, (short)cluster, false,
             fully_contained, lit, shadow);
@@ -248,13 +248,13 @@ bool c_visibility_collection::object_is_visible(long object_index, long cluster_
     const s_visibility_region_build *region = m_region;
     const s_visibility_region *const &shadow_region = region;
     bool shadow_flag = ((unsigned int)~payload->flags >> 1) & 1;
-    // match: 0x159590: rotating the field directly moves the first center word from r27 to r28.
+    // match: 0x169600: rotating the field directly moves the first center word from r27 to r28.
     const unsigned long &region_type = (unsigned long)region->collection_type;
-    // match: 0x159590: bypassing this binding makes sphere_is_visible receive shadow from r25.
+    // match: 0x169600: bypassing this binding makes sphere_is_visible receive shadow from r25.
     const long &col_type_1 = _rotl(region_type, 32);
-    // match: 0x159590: bypassing this binding moves the shadow flag store from 0(r28) to 0(r25).
+    // match: 0x169600: bypassing this binding moves the shadow flag store from 0(r28) to 0(r25).
     const long &col_type_2 = _rotl(col_type_1, 32);
-    // match: 0x159590: testing the preceding long directly moves the shadow center stores to r28/r27/r26.
+    // match: 0x169600: testing the preceding long directly moves the shadow center stores to r28/r27/r26.
     const e_collection_type &collection_type = (e_collection_type)_rotl(col_type_2, 0);
     *shadow = shadow_flag;
     if (collection_type == _collection_type_0 && shadow_flag)
@@ -460,7 +460,7 @@ static __forceinline simple_list<long, 6> &visibility_collection_objects_get_sky
 }
 static const bool render_objects_enabled = true;
 static const bool debug_objects = false;
-// @address 0x158d60 ?collect_objects_and_lights_from_regions@c_visibility_collection@@IAAXXZ
+// @address 0x168dd0 ?collect_objects_and_lights_from_regions@c_visibility_collection@@IAAXXZ
 void c_visibility_collection::collect_objects_and_lights_from_regions()
 {
     visibility_collection_objects_object_marker_begin();

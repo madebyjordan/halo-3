@@ -38,36 +38,36 @@
 #include "interface/c_gui_widget.h"
 #include "tag_files/string_ids.h"
 #include <new>
-// @address 0x4bace0 ?get_column_names@c_model_customization_selections_datasource@@UAAXQAJPAJ@Z
-// @address 0x47d8a0 ?set_model_customization_selection@c_player_profile_interface@@QAAXW4e_player_model_choice@@JD_N@Z
-// @address 0x4bb258 ?update@c_start_menu_settings_appearance_model@@UAAXK@Z
-// @address 0x4bb0f0 ?initialize_datasource@c_start_menu_settings_appearance_model@@UAAXXZ
-// @address 0x4bb300 ?update_model_widget@c_start_menu_settings_appearance_model@@AAAX_N@Z
-// @address 0x4bb670 ?handle_controller_input_message@c_start_menu_settings_appearance_model@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x4bbda8 ?get_model_customization_selection_name@@YA_NPAVc_gui_screen_widget@@JJJPAJ@Z
-// @address 0x4bbee8 ?get_current_model_selection_area_and_item_index@@YA_NPAVc_gui_screen_widget@@PAJ1@Z
-// @address 0x4baab0 ?get_column_names@c_settings_appearance_model_sidebar_items_datasource@@UAAXQAJPAJ@Z
-// @address 0x4bac00 ?get_current_item_count_internal@c_model_customization_selections_datasource@@MAAJXZ
-// @address 0x4bad30 ?get_integer_value@c_model_customization_selections_datasource@@UAA_NJJPAJ@Z
-// @address 0x4bae50 ?get_string_id_value@c_model_customization_selections_datasource@@UAA_NJJPAJ@Z
-// @address 0x1b7030 ?in_use@c_controller_interface@@QBA_NXZ
-// @address 0x354d48 ?get_multiplayer_customized_model_character@@YAPAUs_multiplayer_customized_model_character@@W4e_player_model_choice@@@Z
-// @address 0x47d618 ?set_player_model_choice@c_player_profile_interface@@QAAXW4e_player_model_choice@@_N@Z
-// @address 0x47e070 ?get_hidden_unlockable_unlocked@c_player_profile_interface@@QBA_NJ@Z
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x4baae8 ?get_string_id_value@c_settings_appearance_model_sidebar_items_datasource@@UAA_NJJPAJ@Z
-// @address 0x4bbc70 ?get_current_model_customization_value@@YAJPAVc_player_profile_interface@@J@Z
-// @address 0x47d7a0 ?get_model_customization_selection@c_player_profile_interface@@QBADW4e_player_model_choice@@J@Z
-// @address 0x4bb598 ?add_model_customization_selections_datasource@c_start_menu_settings_appearance_model@@AAAXJW4e_controller_index@@@Z
-// @address 0x4bb9d8 ?parse_xml_part_description@@YA_NPAXPA_WJ@Z
-// @address 0x4bbb00 ?parse_xml_part_count_current@@YA_NPAXPA_WJ@Z
-// @address 0x4bbb88 ?parse_xml_part_count_total@@YA_NPAXPA_WJ@Z
-// @address 0x486f08 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
-// @address 0x4bb8b8 ?submenu_invoked@c_start_menu_settings_appearance_model@@UAAXPAVc_gui_list_widget@@@Z
-// @address 0x52750 ??_7c_settings_appearance_model_sidebar_items_datasource@@6B@
-// @address 0x4c0ee0 ??_Gc_settings_appearance_model_sidebar_items_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_settings_appearance_model_sidebar_items_datasource@@UAAPAXI@Z
+// @address 0x4eb628 ?get_column_names@c_model_customization_selections_datasource@@UAAXQAJPAJ@Z
+// @address 0x494858 ?set_model_customization_selection@c_player_profile_interface@@QAAXW4e_player_model_choice@@JD_N@Z
+// @address 0x4d3010 ?update@c_start_menu_settings_appearance_model@@UAAXK@Z
+// @address 0x4d2ea8 ?initialize_datasource@c_start_menu_settings_appearance_model@@UAAXXZ
+// @address 0x4d30b8 ?update_model_widget@c_start_menu_settings_appearance_model@@AAAX_N@Z
+// @address 0x4d3428 ?handle_controller_input_message@c_start_menu_settings_appearance_model@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d3b60 ?get_model_customization_selection_name@@YA_NPAVc_gui_screen_widget@@JJJPAJ@Z
+// @address 0x4d3ca0 ?get_current_model_selection_area_and_item_index@@YA_NPAVc_gui_screen_widget@@PAJ1@Z
+// @address 0x4d2858 ?get_column_names@c_settings_appearance_model_sidebar_items_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d29a8 ?get_current_item_count_internal@c_model_customization_selections_datasource@@MAAJXZ
+// @address 0x4d2aa0 ?get_integer_value@c_model_customization_selections_datasource@@UAA_NJJPAJ@Z
+// @address 0x4d2bd8 ?get_string_id_value@c_model_customization_selections_datasource@@UAA_NJJPAJ@Z
+// @address 0x1c6f80 ?in_use@c_controller_interface@@QBA_NXZ
+// @address 0x36ac20 ?get_multiplayer_customized_model_character@@YAPAUs_multiplayer_customized_model_character@@W4e_player_model_choice@@@Z
+// @address 0x4945b0 ?set_player_model_choice@c_player_profile_interface@@QAAXW4e_player_model_choice@@_N@Z
+// @address 0x495028 ?get_hidden_unlockable_unlocked@c_player_profile_interface@@QBA_NJ@Z
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x4d2890 ?get_string_id_value@c_settings_appearance_model_sidebar_items_datasource@@UAA_NJJPAJ@Z
+// @address 0x4d3a28 ?get_current_model_customization_value@@YAJPAVc_player_profile_interface@@J@Z
+// @address 0x494738 ?get_model_customization_selection@c_player_profile_interface@@QBADW4e_player_model_choice@@J@Z
+// @address 0x4d3350 ?add_model_customization_selections_datasource@c_start_menu_settings_appearance_model@@AAAXJW4e_controller_index@@@Z
+// @address 0x4d3790 ?parse_xml_part_description@@YA_NPAXPA_WJ@Z
+// @address 0x4d38b8 ?parse_xml_part_count_current@@YA_NPAXPA_WJ@Z
+// @address 0x4d3940 ?parse_xml_part_count_total@@YA_NPAXPA_WJ@Z
+// @address 0x49e1d8 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
+// @address 0x4d3670 ?submenu_invoked@c_start_menu_settings_appearance_model@@UAAXPAVc_gui_list_widget@@@Z
+// @address 0x52f30 ??_7c_settings_appearance_model_sidebar_items_datasource@@6B@
+// @address 0x5040a8 ??_Gc_settings_appearance_model_sidebar_items_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_settings_appearance_model_sidebar_items_datasource@@UAAPAXI@Z
 
 class c_model_customization_selections_datasource : public c_gui_ordered_data
 {
@@ -255,7 +255,7 @@ bool c_model_customization_selections_datasource::get_string_id_value(
     return success;
 }
 
-// @address 0x4bafc8 ?initialize@c_start_menu_settings_appearance_model@@UAAXXZ
+// @address 0x4d2d80 ?initialize@c_start_menu_settings_appearance_model@@UAAXXZ
 void c_start_menu_settings_appearance_model::initialize()
 {
     gui_screen_widget_initialize(this);
@@ -279,7 +279,7 @@ void c_start_menu_settings_appearance_model::update(unsigned long current_millis
     }
 }
 
-// @address 0x4bc288 ?update_render_state@c_start_menu_settings_appearance_model@@UAAXK@Z
+// @address 0x4d4638 ?update_render_state@c_start_menu_settings_appearance_model@@UAAXK@Z
 void c_start_menu_settings_appearance_model::update_render_state(unsigned long current_milliseconds)
 {
     e_controller_index controller_index = get_any_responding_controller();

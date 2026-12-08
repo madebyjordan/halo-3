@@ -23,7 +23,7 @@ struct actor_firing_position_entry {
     firing_position_ref reference;
 };
 
-// match: 0x502798: retain actors.cpp's existing aggregate-return unit-index boundary.
+// match: 0x51c5d8: retain actors.cpp's existing aggregate-return unit-index boundary.
 struct s_actors_unit_index { long value; };
 
 struct actor_persistent_movement {

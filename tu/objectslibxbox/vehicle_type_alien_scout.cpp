@@ -40,9 +40,9 @@
 #include "math/local_random_seed.h"
 #include "units/vehicle_alien_scout_definitions.h"
 #include "tag_files/string_ids.h"
-// @address 0x372970 ?compute_throttle@c_vehicle_type_alien_scout@@CAXJPATreal_vector3d@@@Z
-// @address 0x367060 ?vehicle_compute_relative_throttle@@YAXJPATreal_vector3d@@@Z
-// @address 0x7e3648 g_local_random_seed
+// @address 0x388890 ?compute_throttle@c_vehicle_type_alien_scout@@CAXJPATreal_vector3d@@@Z
+// @address 0x37cf48 ?vehicle_compute_relative_throttle@@YAXJPATreal_vector3d@@@Z
+// @address 0x8046c8 g_local_random_seed
 
 struct effect_vector_field {
   long type;
@@ -52,7 +52,7 @@ struct effect_vector_field {
 struct collision_bsp;
 
 
-// @address 0x372388 ?process_animation_channels@c_vehicle_type_alien_scout@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
+// @address 0x3882a8 ?process_animation_channels@c_vehicle_type_alien_scout@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
 void c_vehicle_type_alien_scout::process_animation_channels(long object_index, void (*callback)(long, const render_model_definition *,
     c_animation_channel *, float, float, float, void *), void *user, c_animation_channel *target, bool refresh)
 {
@@ -83,7 +83,7 @@ void c_vehicle_type_alien_scout::compute_throttle(long object_index, real_vector
   }
 }
 
-// @address 0x372208 vehicle_type_alien_scout_compute_throttle
+// @address 0x388128 vehicle_type_alien_scout_compute_throttle
 extern "C" float vehicle_type_alien_scout_compute_throttle(float current, float input, bool mode, const s_scout_speed_definition *definition,
                               const real_vector3d *throttle, const real_vector3d *velocity, const real_vector3d *direction,
                               float speed_blend, float normal_blend, float mode_blend)
@@ -180,7 +180,7 @@ static __forceinline void vehicle_type_alien_scout_create_effect(c_tag_index def
   effect_new_from_creation_data(&creation_data);
 }
 
-// @address 0x372498
+// @address 0x3883b8
 void c_vehicle_type_alien_scout::create_effects(long vehicle_index)
 {
   unit_datum *vehicle = (unit_datum *)object_get_and_verify_type(vehicle_index, 2);
@@ -226,7 +226,7 @@ void c_vehicle_type_alien_scout::create_effects(long vehicle_index)
   }
 }
 
-// @address 0x3727b8 ?compute_function_value@c_vehicle_type_alien_scout@@QAA_NJJPAMPA_N@Z
+// @address 0x3886d8 ?compute_function_value@c_vehicle_type_alien_scout@@QAA_NJJPAMPA_N@Z
 bool c_vehicle_type_alien_scout::compute_function_value(long vehicle_index, long function, float *value, bool *active)
 {
   vehicle_datum *object = (vehicle_datum *)object_get_and_verify_type(vehicle_index, 2);
@@ -291,7 +291,7 @@ static __forceinline float vehicle_type_alien_scout_forward_speed(const real_vec
 
 static __forceinline float vehicle_type_alien_scout_drag(const vehicle_type_alien_scout_handling *handling, const real_vector3d *velocity)
 {
-  // match: 0x3714e8: k, j, i read in this order and j*j + i*i summed first
+  // match: 0x387408: k, j, i read in this order and j*j + i*i summed first
   float k = velocity->k;
   float j = velocity->j;
   float i = velocity->i;
@@ -331,11 +331,11 @@ static __forceinline void vehicle_type_alien_scout_add_scaled_vector(
 #define VEHICLE_TYPE_ALIEN_SCOUT_SIGN(value) ((value) != 0.0f ? ((value) < 0.0f ? -1 : 1) : 0)
 
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float vehicle_type_alien_scout_effect_epsilon = 0.0001f;
 
 
-// @address 0x3714e8
+// @address 0x387408
 void c_vehicle_type_alien_scout::update_physics(long vehicle_index, s_havok_vehicle_physics_instance *instance)
 {
   float tick_length = vehicle_type_alien_scout_tick_length();
@@ -479,7 +479,7 @@ void c_vehicle_type_alien_scout::update_physics(long vehicle_index, s_havok_vehi
       }
       real_vector3d airborne_torque = *global_zero_vector3d;
       point_from_line3d(&airborne_torque, &left, turning.i * instance->inertia_tensor.left.j, &airborne_torque);
-      // match: 0x3714e8: keeps the torque scale as the first multiply operand in the forward i-component fmadds.
+      // match: 0x387408: keeps the torque scale as the first multiply operand in the forward i-component fmadds.
       const float &forward_turning_torque = -turning.j * instance->inertia_tensor.forward.i;
       point_from_line3d(&airborne_torque, &vehicle->object.forward, forward_turning_torque, &airborne_torque);
       point_from_line3d(&torque, &airborne_torque, 1.0f - m_a, &torque);

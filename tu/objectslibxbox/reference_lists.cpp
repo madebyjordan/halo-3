@@ -20,7 +20,7 @@ void reference_list_remove(s_data_array *references, long *reference_index, long
     }
 }
 
-// @address 0x35df98 ?reference_list_new@@YAPAUs_data_array@@PBDJJPAVc_allocation_base@@@Z
+// @address 0x373e78 ?reference_list_new@@YAPAUs_data_array@@PBDJJPAVc_allocation_base@@@Z
 s_data_array *reference_list_new(const char *name, long payload_size,
     long maximum_count, c_allocation_base *allocator)
 {

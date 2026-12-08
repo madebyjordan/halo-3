@@ -1,6 +1,6 @@
 // objectslibxbox/unit_custom_animation_motor_program.obj: from the records 0x390f60 0x3911f8 0x391248 0x391410 0x391488 0x391540 0x391e00 0x391ee0 0x3915b0
 // @flags /TP /O2 /Oc
-// @address 0x391410 ?unit_custom_animation_stop_animation_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a7330 ?unit_custom_animation_stop_animation_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 #include "physics/character_physics_input.h"
 #include "animations/animation_control_data.h"
 #include "math/matrix_math_types.h"
@@ -72,7 +72,7 @@ static __forceinline bool unit_custom_animation_motor_program_mover_set_motor_pr
 
 static __forceinline unsigned char unit_custom_animation_object_type_get(long index) {return object_header_get(index)->object_type;}
 
-// @address 0x390f60 ?unit_custom_animation_play_animation_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a6e80 ?unit_custom_animation_play_animation_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result unit_custom_animation_play_animation_submit(long object_index, const c_motor_request *request)
 {
  long animation_index = request->m_custom_animation.graph_tag_index;
@@ -143,7 +143,7 @@ e_motor_result unit_custom_animation_play_animation_submit(long object_index, co
  return result;
 }
 
-// @address 0x3911f8 ?unit_custom_animation_play_animation_interrupted@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a7118 ?unit_custom_animation_play_animation_interrupted@@YA_NJPAVc_motor_task@@@Z
 bool unit_custom_animation_play_animation_interrupted(long index,c_motor_task *task) {
  if(mover_get_motor_program(index)==11) {
   unit_datum *datum = OBJECT_GET(index, unit_datum, _object_mask_unit);
@@ -158,7 +158,7 @@ static __forceinline void unit_custom_animation_motor_program_set_animation_flag
     *flags = (unsigned short)(*flags | bit);
 }
 
-// @address 0x391248 unit_custom_animation_play_animation_finished
+// @address 0x3a7168 unit_custom_animation_play_animation_finished
 extern "C" bool unit_custom_animation_play_animation_finished(long object_index, c_motor_task *task)
 {
  unit_datum *datum = OBJECT_GET(object_index, unit_datum, _object_mask_all);
@@ -232,7 +232,7 @@ e_motor_result unit_custom_animation_stop_animation_submit(long object_index,con
  return result;
 }
 
-// @address 0x391488 ?unit_custom_animation_death_ping_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a73a8 ?unit_custom_animation_death_ping_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result unit_custom_animation_death_ping_submit(long object_index, const c_motor_request *request)
 {
  e_motor_result result = _motor_result_failed;
@@ -251,7 +251,7 @@ e_motor_result unit_custom_animation_death_ping_submit(long object_index, const 
  return result;
 }
 
-// @address 0x391540 ?unit_custom_animation_activate@@YA_NJ@Z
+// @address 0x3a7460 ?unit_custom_animation_activate@@YA_NJ@Z
 bool unit_custom_animation_activate(long object_index)
 {
  unit_datum *datum = OBJECT_GET(object_index, unit_datum, _object_mask_unit | _object_mask_creature);
@@ -261,13 +261,13 @@ bool unit_custom_animation_activate(long object_index)
  state->interrupted = 0;
  state->interrupted_ticks = 0;
  state->motor.state = flags | 4;
- // match: 0x391540: value range assumption guides branch lowering
+ // match: 0x3a7460: value range assumption guides branch lowering
  __assume((flags | 4) != 0);
  ::havok_object_rebuild(object_index, 0);
  return true;
 }
 
-// @address 0x391ee0 ?unit_custom_animation_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x3a7e00 ?unit_custom_animation_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 e_motor_program unit_custom_animation_move(long object_index, c_motor_request *request)
 {
  e_motor_program program = _motor_program_none;
@@ -285,7 +285,7 @@ e_motor_program unit_custom_animation_move(long object_index, c_motor_request *r
  return program;
 }
 
-// @address 0x391e00 ?unit_custom_animation_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a7d20 ?unit_custom_animation_update@@YA_NJPAUs_animation_control_data@@@Z
 bool unit_custom_animation_update(long object_index, s_animation_control_data *animation_control_data)
 {
     unit_datum *datum = OBJECT_GET(object_index, unit_datum, _object_mask_unit);
@@ -321,7 +321,7 @@ __forceinline long c_animation_manager::find_node(long name) const
     return -1;
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float unit_custom_animation_epsilon = 0.0001f;
 
 static __forceinline void unit_custom_animation_restore_graph(long object_index)
@@ -393,7 +393,7 @@ static __forceinline void *unit_custom_animation_block_get(const unit_datum *obj
     return (char *)object + block->offset;
 }
 
-// @address 0x3915b0 ?unit_custom_animation_deactivate@@YAXJ@Z
+// @address 0x3a74d0 ?unit_custom_animation_deactivate@@YAXJ@Z
 void unit_custom_animation_deactivate(long object_index)
 {
     unit_datum *datum = OBJECT_GET(object_index, unit_datum, _object_mask_unit);

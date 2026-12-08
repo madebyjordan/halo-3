@@ -12,7 +12,7 @@
 #include "cache/tag_resource_cache_thread_lock.h"
 #include "cache/geometry_storage.h"
 
-// @address 0x88df8 ?unlock_access_for_current_thread_internal@c_tag_resource_thread_access@@AAAPAUs_resource_access_cookie@@_N@Z
+// @address 0x98df8 ?unlock_access_for_current_thread_internal@c_tag_resource_thread_access@@AAAPAUs_resource_access_cookie@@_N@Z
 s_resource_access_cookie *c_tag_resource_thread_access::unlock_access_for_current_thread_internal(bool allocate_event)
 {
  long thread_index=get_current_thread_index();

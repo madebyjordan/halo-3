@@ -4,20 +4,20 @@
 #include "game/player_types.h"
 #include "game/game_options_encoding.h"
 #include "networking/session/network_game_countdown_delayed_reason_types.h"
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x2212e0 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x4111a8 ?set@c_network_session_parameter_matchmaking_hopper_statistics@@QAA_NPBUs_matchmaking_single_hopper_statistics@@@Z
-// @address 0x411938 ?countdown_timer_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
-// @address 0x413678 ?game_instance_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
-// @address 0x411d68 ?initial_participants_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
-// @address 0x3c8638 player_configuration_client_encode_packet
-// @address 0x3c8c80 ?player_configuration_host_encode@@YAXPAVc_bitstream@@PBUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
-// @address 0x413400 network_session_game_options_set
-// @address 0x413550 game_options_encode_function
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x231e28 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x427cb0 ?set@c_network_session_parameter_matchmaking_hopper_statistics@@QAA_NPBUs_matchmaking_single_hopper_statistics@@@Z
+// @address 0x428440 ?countdown_timer_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x428d48 ?game_instance_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x428870 ?initial_participants_encode_function@@YAXPAVc_bitstream@@PBXJ@Z
+// @address 0x3dec58 player_configuration_client_encode_packet
+// @address 0x3df2a0 ?player_configuration_host_encode@@YAXPAVc_bitstream@@PBUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x429f08 network_session_game_options_set
+// @address 0x42a058 game_options_encode_function
 #include "cseries/cseries.h"
 #include "game/game.h"
 #include "networking/session/network_session_parameters_game.h"
@@ -38,14 +38,14 @@ struct s_parameter {
 
 
 
-// @address 0x411360 matchmaking_tip_encode_function
+// @address 0x427e68 matchmaking_tip_encode_function
 extern "C" void matchmaking_tip_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const long *value = (const long *)data;
     stream->write_integer("matchmaking-tip", *value, 6);
 }
 
-// @address 0x411370 matchmaking_tip_decode_function
+// @address 0x427e78 matchmaking_tip_decode_function
 extern "C" bool matchmaking_tip_decode_function(c_bitstream *stream, void *data, long size)
 {
     long *value = (long *)data;
@@ -59,7 +59,7 @@ bool c_network_session_parameter_matchmaking_hopper_statistics::set(const s_matc
 {
     bool result = false;
     if (set_allowed()) {
-        // match: 0x4111a8: __restrict lets the m_flags load (lwz 0x28) schedule before the 8-byte m_data copy instead of reloading after it
+        // match: 0x427cb0: __restrict lets the m_flags load (lwz 0x28) schedule before the 8-byte m_data copy instead of reloading after it
         s_matchmaking_single_hopper_statistics *__restrict current = &m_data;
         if (memcmp(statistics, current, sizeof(m_data)) != 0 || (m_flags & 1) == 0) {
             memcpy(current, statistics, sizeof(m_data));
@@ -279,14 +279,14 @@ bool random_seed_decode_function(c_bitstream *stream, void *data, long size)
     return success;
 }
 
-// @address 0x4122c0 language_encode_function
+// @address 0x428dd0 language_encode_function
 extern "C" void language_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const long *value = (const long *)data;
     stream->write_integer("language", *value, 4);
 }
 
-// @address 0x4122d0 language_decode_function
+// @address 0x428de0 language_decode_function
 extern "C" bool language_decode_function(c_bitstream *stream, void *data, long size)
 {
     long *index = (long *)data;
@@ -297,14 +297,14 @@ extern "C" bool language_decode_function(c_bitstream *stream, void *data, long s
     return success;
 }
 
-// @address 0x412370 determinism_version_encode_function
+// @address 0x428e80 determinism_version_encode_function
 extern "C" void determinism_version_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const long *index = (const long *)data;
     stream->write_integer("determinism-version", *index + 1, 9);
 }
 
-// @address 0x412380 determinism_version_decode_function
+// @address 0x428e90 determinism_version_decode_function
 extern "C" bool determinism_version_decode_function(c_bitstream *stream, void *data, long size)
 {
     long *value = (long *)data;
@@ -314,7 +314,7 @@ extern "C" bool determinism_version_decode_function(c_bitstream *stream, void *d
     return success;
 }
 
-// @address 0x412408 simulation_protocol_encode_function
+// @address 0x428f18 simulation_protocol_encode_function
 extern "C" void simulation_protocol_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const long *value = (const long *)data;
@@ -331,7 +331,7 @@ bool simulation_protocol_decode_function(c_bitstream *stream, void *data, long s
     return success;
 }
 
-// @address 0x4124c8 campaign_difficulty_encode_function
+// @address 0x4298c0 campaign_difficulty_encode_function
 extern "C" void campaign_difficulty_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const long *value = (const long *)data;
@@ -354,14 +354,14 @@ void random_seed_encode_function(c_bitstream *stream, const void *data, long siz
     stream->write_integer("random-seed", *seed, 32);
 }
 
-// @address 0x4125a8 campaign_metagame_scoring_encode_function
+// @address 0x429118 campaign_metagame_scoring_encode_function
 extern "C" void campaign_metagame_scoring_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const short *value = (const short *)data;
     stream->write_integer("campaign-metagame-scoring", *value, 2);
 }
 
-// @address 0x4125b8 campaign_metagame_scoring_decode_function
+// @address 0x429128 campaign_metagame_scoring_decode_function
 extern "C" bool campaign_metagame_scoring_decode_function(c_bitstream *stream, void *data, long size)
 {
     unsigned short *value = (unsigned short *)data;
@@ -377,7 +377,7 @@ void end_game_encode_function(c_bitstream *stream, const void *data, long size)
     stream->write_bool("end-game", *end_game);
 }
 
-// @address 0x412640 privacy_mode_encode_function
+// @address 0x4291a8 privacy_mode_encode_function
 extern "C" void privacy_mode_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const s_parameter *parameter = (const s_parameter *)data;
@@ -387,7 +387,7 @@ extern "C" void privacy_mode_encode_function(c_bitstream *stream, const void *da
     stream->write_bool("flag", parameter->flag);
 }
 
-// @address 0x412698 privacy_mode_extended_decode_function
+// @address 0x429200 privacy_mode_extended_decode_function
 extern "C" bool privacy_mode_extended_decode_function(c_bitstream *stream, void *data, long size)
 {
     s_parameter *parameter = (s_parameter *)data;
@@ -427,7 +427,7 @@ bool voice_repeater_decode_function(c_bitstream *stream, void *data, long size)
     return success;
 }
 
-// @address 0x412920 synchronous_out_of_sync_encode_function
+// @address 0x429488 synchronous_out_of_sync_encode_function
 extern "C" void synchronous_out_of_sync_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const bool *flags = (const bool *)data;
@@ -435,7 +435,7 @@ extern "C" void synchronous_out_of_sync_encode_function(c_bitstream *stream, con
     stream->write_bool("flag", flags[1]);
 }
 
-// @address 0x412958 synchronous_out_of_sync_decode_function
+// @address 0x4294c0 synchronous_out_of_sync_decode_function
 extern "C" int synchronous_out_of_sync_decode_function(c_bitstream *stream, bool *flags)
 {
     flags[0] = stream->read_bool("flag");
@@ -446,7 +446,7 @@ extern "C" int synchronous_out_of_sync_decode_function(c_bitstream *stream, bool
     return success;
 }
 
-// @address 0x412a08 request_campaign_quit_encode_function
+// @address 0x429570 request_campaign_quit_encode_function
 extern "C" void request_campaign_quit_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const s_network_session_parameter_request_campaign_quit *parameter = (const s_network_session_parameter_request_campaign_quit *)data;
@@ -454,7 +454,7 @@ extern "C" void request_campaign_quit_encode_function(c_bitstream *stream, const
     stream->write_integer("quit-request-peer-index", parameter->quit_request_peer_index + 1, 5);
 }
 
-// @address 0x412a50 request_campaign_quit_decode_function
+// @address 0x4295b8 request_campaign_quit_decode_function
 extern "C" bool request_campaign_quit_decode_function(c_bitstream *stream, void *data, long size)
 {
     s_network_session_parameter_request_campaign_quit *parameter = (s_network_session_parameter_request_campaign_quit *)data;
@@ -466,14 +466,14 @@ extern "C" bool request_campaign_quit_decode_function(c_bitstream *stream, void 
     return success;
 }
 
-// @address 0x412b10 leader_properties_encode_function
+// @address 0x429678 leader_properties_encode_function
 extern "C" void leader_properties_encode_function(c_bitstream *stream, const void *data, long size)
 {
     const s_network_session_parameter_leader_properties *parameter = (const s_network_session_parameter_leader_properties *)data;
     stream->write_string("name", parameter->name, sizeof(parameter->name));
 }
 
-// @address 0x412bf0 leader_properties_decode_function
+// @address 0x429758 leader_properties_decode_function
 extern "C" bool leader_properties_decode_function(c_bitstream *stream, void *data, long size)
 {
     s_network_session_parameter_leader_properties *parameter = (s_network_session_parameter_leader_properties *)data;
@@ -483,7 +483,7 @@ extern "C" bool leader_properties_decode_function(c_bitstream *stream, void *dat
     return success;
 }
 
-// @address 0x412c98 end_game_decode_function
+// @address 0x42af60 end_game_decode_function
 extern "C" bool end_game_decode_function(c_bitstream *stream, void *data, long size)
 {
     bool *value = (bool *)data;
@@ -493,7 +493,7 @@ extern "C" bool end_game_decode_function(c_bitstream *stream, void *data, long s
     return success;
 }
 
-// @address 0x412dc8 ui_game_mode_param_decode_function
+// @address 0x4298d0 ui_game_mode_param_decode_function
 extern "C" bool ui_game_mode_param_decode_function(c_bitstream *stream, void *data, long size)
 {
     long *value = (long *)data;
@@ -568,7 +568,7 @@ static __forceinline void read_machine_identifier(c_bitstream *stream, s_machine
     } while (remaining != 0);
 }
 
-// @address 0x411e68 ?initial_participants_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
+// @address 0x428970 ?initial_participants_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z
 bool initial_participants_decode_function(c_bitstream *stream, void *data, long size)
 {
     s_network_session_parameter_initial_participants *message = (s_network_session_parameter_initial_participants *)data;
@@ -639,7 +639,7 @@ bool initial_participants_decode_function(c_bitstream *stream, void *data, long 
 }
 
 
-// @address 0x4135a0 game_options_decode_function
+// @address 0x42a0a8 game_options_decode_function
 extern "C" bool game_options_decode_function(long unused, c_bitstream *stream, void *data)
 {
     s_network_session_parameter_saved_film_game_options *values = (s_network_session_parameter_saved_film_game_options *)data;

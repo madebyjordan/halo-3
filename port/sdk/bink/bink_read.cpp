@@ -76,15 +76,15 @@ int do_unregister(s_callback_thread *thread, s_registered_callback *registration
 // ---- binkread.obj's data ----
 
 extern "C" {
-// @address 0x11db800 g_bink_sound_system
+// @address 0x11fe000 g_bink_sound_system
 binkread_sound_system_state g_bink_sound_system;
-// @address 0x11db80c g_bink_io_thread
+// @address 0x11fe00c g_bink_io_thread
 int g_bink_io_thread;
-// @address 0x11db810 g_bink_sound_thread
+// @address 0x11fe010 g_bink_sound_thread
 long g_bink_sound_thread;
 }
 
-// @address 0x11db820 g_bink_sound_track_list
+// @address 0x11fe020 g_bink_sound_track_list
 // BinkSetSoundTrack (binkread.cpp) writes the count two words before g_bink_sound_tracks (retail 0x11db828): the
 // list is one object and g_bink_sound_tracks names its tracks.
 struct s_bink_sound_track_list {
@@ -493,7 +493,7 @@ void decode_video(s_bink *b, unsigned frame)
 
 } // namespace
 
-// @address 0x70ef70 BinkOpen
+// @address 0x725170 BinkOpen
 extern "C" bink_read_state *BinkOpen(const void *data, unsigned long flags)
 {
     if (data == 0)
@@ -779,7 +779,7 @@ extern "C" bink_read_state *BinkOpen(const void *data, unsigned long flags)
     return bink;
 }
 
-// @address 0x711240 BinkClose
+// @address 0x727440 BinkClose
 extern "C" void BinkClose(bink_read_state *bink)
 {
     if (bink == 0)
@@ -816,7 +816,7 @@ extern "C" void BinkClose(bink_read_state *bink)
     radfree(b);
 }
 
-// @address 0x710858 BinkDoFrame
+// @address 0x726a58 BinkDoFrame
 extern "C" void BinkDoFrame(bink_read_state *bink)
 {
     if (bink == 0 || bink->frame < 1 || bink->frame > bink->frame_count)
@@ -844,7 +844,7 @@ extern "C" void BinkDoFrame(bink_read_state *bink)
     }
 }
 
-// @address 0x710e58 BinkNextFrame
+// @address 0x727058 BinkNextFrame
 extern "C" void BinkNextFrame(bink_read_state *bink)
 {
     if (bink == 0)
@@ -864,7 +864,7 @@ extern "C" void BinkNextFrame(bink_read_state *bink)
     b->clock_started = 0;
 }
 
-// @address 0x710228 BinkWait
+// @address 0x726428 BinkWait
 // 1 while the current frame's time has not come (or the movie is paused), else 0.
 extern "C" long BinkWait(bink_read_state *bink)
 {
@@ -901,7 +901,7 @@ extern "C" long BinkWait(bink_read_state *bink)
     return (unsigned __int64)(now - bink->playback_start) < due ? 1 : 0;
 }
 
-// @address 0x70eab0 GotoFrame
+// @address 0x724cb0 GotoFrame
 // The movie continues at `frame` (1-based; decoded by the next BinkDoFrame, from a key frame for a clean picture).
 extern "C" void GotoFrame(bink_read_state *bink, unsigned long frame)
 {
@@ -923,7 +923,7 @@ extern "C" void GotoFrame(bink_read_state *bink, unsigned long frame)
     b->wait_begin = 0;
 }
 
-// @address 0x710070 BinkGetKeyFrame
+// @address 0x726270 BinkGetKeyFrame
 // flags & 0xf: 0 the key frame at or before `frame`, 1 at or after, 2 the closest; flags & 0x80: not `frame` itself.
 extern "C" unsigned long BinkGetKeyFrame(bink_read_state *bink, unsigned long frame, long flags)
 {
@@ -963,7 +963,7 @@ extern "C" unsigned long BinkGetKeyFrame(bink_read_state *bink, unsigned long fr
     }
 }
 
-// @address 0x710698 BinkSetSoundOnOff
+// @address 0x726898 BinkSetSoundOnOff
 extern "C" long BinkSetSoundOnOff(bink_read_state *bink, long on)
 {
     if (bink == 0 || bink->sound_count == 0)

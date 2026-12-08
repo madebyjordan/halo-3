@@ -11,43 +11,43 @@
 #include "simulation/simulation_entity_types.h"
 
 
-// @address 0x428fc0 ?entity_type_name@c_simulation_juggernaut_engine_globals_definition@@UAAPBDXZ
+// @address 0x43fd18 ?entity_type_name@c_simulation_juggernaut_engine_globals_definition@@UAAPBDXZ
 const char *c_simulation_juggernaut_engine_globals_definition::entity_type_name()
 {
     return "juggernaut-engine-globals";
 }
 
-// @address 0x428fd0 ?initial_update_mask@c_simulation_juggernaut_engine_globals_definition@@UAAKXZ
+// @address 0x43fd30 ?initial_update_mask@c_simulation_juggernaut_engine_globals_definition@@UAAKXZ
 unsigned long c_simulation_juggernaut_engine_globals_definition::initial_update_mask()
 {
     return 0x1FF;
 }
 
-// @address 0x4311b0 ?entity_type@c_simulation_juggernaut_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
+// @address 0x43e0a8 ?entity_type@c_simulation_juggernaut_engine_globals_definition@@UAA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_simulation_juggernaut_engine_globals_definition::entity_type()
 {
     return _simulation_entity_type_juggernaut_engine_globals;
 }
 
-// @address 0x42e810 ?update_flag_count@c_simulation_juggernaut_engine_globals_definition@@UAAJXZ
+// @address 0x43fd28 ?update_flag_count@c_simulation_juggernaut_engine_globals_definition@@UAAJXZ
 long c_simulation_juggernaut_engine_globals_definition::update_flag_count()
 {
     return 9;
 }
 
-// @address 0x1c1248 ?state_data_size@c_simulation_juggernaut_engine_globals_definition@@UAAJXZ
+// @address 0x1d10d8 ?state_data_size@c_simulation_juggernaut_engine_globals_definition@@UAAJXZ
 long c_simulation_juggernaut_engine_globals_definition::state_data_size()
 {
     return 48;
 }
 
-// @address 0x42d380 ?entity_state_lossy_compare@c_simulation_juggernaut_engine_globals_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_state_lossy_compare@c_simulation_juggernaut_engine_globals_definition@@UAA_NPAX0J@Z
 bool c_simulation_juggernaut_engine_globals_definition::entity_state_lossy_compare(void *, void *, long)
 {
     return true;
 }
 
-// @address 0x428fd8 ?update_minimum_required_bits@c_simulation_juggernaut_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
+// @address 0x43fd38 ?update_minimum_required_bits@c_simulation_juggernaut_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_entity_update_data@@@Z
 long c_simulation_juggernaut_engine_globals_definition::update_minimum_required_bits(const s_simulation_entity *entity, const s_entity_update_data *update_data)
 {
   unsigned int bits = update_data->update_mask;
@@ -65,7 +65,7 @@ long c_simulation_juggernaut_engine_globals_definition::update_minimum_required_
 }
 
 
-// @address 0x429050 ?write_update_description_to_string@c_simulation_juggernaut_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
+// @address 0x43fdb0 ?write_update_description_to_string@c_simulation_juggernaut_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_entity_update_data@@JPAD@Z
 void c_simulation_juggernaut_engine_globals_definition::write_update_description_to_string(
     const s_simulation_entity *entity, const s_entity_update_data *update_data, long buffer_size, char *buffer)
 {
@@ -83,21 +83,21 @@ void c_simulation_juggernaut_engine_globals_definition::write_update_description
 
 
 
-// @address 0x47b28 k_juggernaut_player_component_name
-// @address 0x47b44 k_juggernaut_timer_component_name
-// @address 0x47b5c k_juggernaut_visited_zone_component_name
-// @rdata 0x82047b28..0x82047b7c
+// @address 0x48330 k_juggernaut_player_component_name
+// @address 0x4834c k_juggernaut_timer_component_name
+// @address 0x48364 k_juggernaut_visited_zone_component_name
+// @rdata 0x82048330..0x82048384
 const char k_juggernaut_player_component_name[28] = "juggernaut-player-exists";
 const char k_juggernaut_timer_component_name[24] = "juggernaut-timer-exists";
 const char k_juggernaut_visited_zone_component_name[32] = "juggernaut-visited-zone-exists";
 // @rdata-end
-// @address 0x47b80 ??_7c_simulation_juggernaut_engine_globals_definition@@6B@
-// @address 0x709ed8 ??__Eg_simulation_juggernaut_engine_globals_definition@@YAXXZ
-// @address 0x70c778 ??__Fg_simulation_juggernaut_engine_globals_definition@@YAXXZ
-// @address 0x7bb438 g_simulation_juggernaut_engine_globals_definition
+// @address 0x48388 ??_7c_simulation_juggernaut_engine_globals_definition@@6B@
+// @address 0x7200d8 ??__Eg_simulation_juggernaut_engine_globals_definition@@YAXXZ
+// @address 0x7229e8 ??__Fg_simulation_juggernaut_engine_globals_definition@@YAXXZ
+// @address 0x7dbe9c g_simulation_juggernaut_engine_globals_definition
 c_simulation_juggernaut_engine_globals_definition g_simulation_juggernaut_engine_globals_definition;
 
-// @address 0x4290d8 ?entity_update_encode@c_simulation_juggernaut_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
+// @address 0x43fe38 ?entity_update_encode@c_simulation_juggernaut_engine_globals_definition@@UAA_N_NKPAKJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@J0@Z
 bool c_simulation_juggernaut_engine_globals_definition::entity_update_encode(bool initial_update, unsigned long update_mask,
     unsigned long *written_update_mask, long state_data_size, const void *state_data,
     const struct s_simulation_view_telemetry_data *telemetry, c_bitstream *packet, long maximum_bits, bool flag)
@@ -124,7 +124,7 @@ bool c_simulation_juggernaut_engine_globals_definition::entity_update_encode(boo
     return result;
 }
 
-// @address 0x429220 ?entity_update_decode@c_simulation_juggernaut_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
+// @address 0x43ff80 ?entity_update_decode@c_simulation_juggernaut_engine_globals_definition@@UAA_N_NPAKJPAXPAVc_bitstream@@0@Z
 bool c_simulation_juggernaut_engine_globals_definition::entity_update_decode(
     bool initial, unsigned long *update_mask, long state_data_size, void *state_data, c_bitstream *packet, bool flag)
 {

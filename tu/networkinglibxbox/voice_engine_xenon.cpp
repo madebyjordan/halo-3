@@ -1,7 +1,7 @@
 // networkinglibxbox/voice_engine_xenon.obj: from the records 0x41df30
 // @compiler xdk6130
 // @flags /TP /O2 /J /Oc
-// @address 0x41df30 ?remote_player_start_processing_mode@c_xenon_voice_engine@@QAA_N_KW4e_voice_processing_mode@@@Z
+// @address 0x434a38 ?remote_player_start_processing_mode@c_xenon_voice_engine@@QAA_N_KW4e_voice_processing_mode@@@Z
 
 #include "networking/online/voice_engine_xenon.h"
 #include "networking/online/voice_xenon.h"

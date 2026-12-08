@@ -88,20 +88,20 @@ struct s_content_catalogue_enumeration_task
     char data[0x114];
 #endif
 };
-// @address 0x282f70 ?content_catalogue_get_saved_game_file_type_from_container_name@@YA?AW4e_game_content_type@@PBD@Z
-// @address 0x2838b8 ?dispose@c_content_catalogue@@QAAXXZ
-// @address 0x285260 ?content_enumeration_success@c_content_catalogue@@IAAXPAU_XCONTENT_DATA@@JJ@Z
-// @address 0x2854a0 ?try_and_get_item_by_file_reference@c_content_catalogue@@QBAPAUs_content_item@@PBUs_file_reference@@PAJ@Z
-// @address 0x283d78 ?try_and_get_item_by_type_and_display_name@c_content_catalogue@@QAAJPB_W@Z
-// @address 0x2841f8 ?try_and_get_personal_storage_item@c_content_catalogue@@QAAJPB_WW4e_content_item_status@@@Z
-// @address 0x285110 content_catalogue_close_unlisted_map_items
-// @address 0x283730 ??0c_content_catalogue@@QAA@XZ
-// @address 0x282970 ??1c_content_catalogue@@QAA@XZ
-// @address 0x2f7258 ?failure@c_content_item_overlapped_task@@UAAXKKK@Z
-// @address 0x2f76e0 ?failure@c_content_enumeration_overlapped_task@@UAAXKKK@Z
-// @address 0x2f76e8 ?complete@c_content_enumeration_overlapped_task@@UAAXXZ
+// @address 0x2943b0 ?content_catalogue_get_saved_game_file_type_from_container_name@@YA?AW4e_game_content_type@@PBD@Z
+// @address 0x294cf8 ?dispose@c_content_catalogue@@QAAXXZ
+// @address 0x2966a8 ?content_enumeration_success@c_content_catalogue@@IAAXPAU_XCONTENT_DATA@@JJ@Z
+// @address 0x2968f8 ?try_and_get_item_by_file_reference@c_content_catalogue@@QBAPAUs_content_item@@PBUs_file_reference@@PAJ@Z
+// @address 0x2951b8 ?try_and_get_item_by_type_and_display_name@c_content_catalogue@@QAAJPB_W@Z
+// @address 0x295638 ?try_and_get_personal_storage_item@c_content_catalogue@@QAAJPB_WW4e_content_item_status@@@Z
+// @address 0x296558 content_catalogue_close_unlisted_map_items
+// @address 0x294b70 ??0c_content_catalogue@@QAA@XZ
+// @address 0x293db0 ??1c_content_catalogue@@QAA@XZ
+// @address 0x30d0e0 ?failure@c_content_item_overlapped_task@@UAAXKKK@Z
+// @address 0x30d578 ?failure@c_content_enumeration_overlapped_task@@UAAXKKK@Z
+// @address 0x30d580 ?complete@c_content_enumeration_overlapped_task@@UAAXXZ
 struct utf8;
-// @address 0x119a430 ?g_content_catalogue_name_counter@@3JA
+// @address 0x11bcbc8 ?g_content_catalogue_name_counter@@3JA
 long g_content_catalogue_name_counter;
 class c_storage_device;
 static __forceinline c_storage_device *content_catalogue_storage_device_get(long controller_index)
@@ -110,7 +110,7 @@ static __forceinline c_storage_device *content_catalogue_storage_device_get(long
 }
 class c_content_catalogue;
 // the scenario's campaign type (0 campaign, 1 multiplayer, 2 main menu) and map id
-// @address 0x282ce8 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
+// @address 0x294128 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
 void content_catalogue_display_device_selection_guide_interface(e_controller_index controller_index)
 {
     c_controller_interface *controller = controller_get(controller_index);
@@ -128,7 +128,7 @@ void content_catalogue_display_device_selection_guide_interface(e_controller_ind
 }
 const char *content_catalogue_build_new_saved_game_file_type_container_name(e_game_content_type type, char *buffer, long buffer_size)
 {
-    // match: 0x282e18: every caller passes 42; without it buffer_size stays live in r30 (savegprlr_29 frame) instead of li r4,42 at each csnzprintf
+    // match: 0x294258: every caller passes 42; without it buffer_size stays live in r30 (savegprlr_29 frame) instead of li r4,42 at each csnzprintf
     __assume(buffer_size == 42);
     __int64 time = _time64(0);
     ++g_content_catalogue_name_counter;
@@ -177,7 +177,7 @@ const char *content_catalogue_build_new_saved_game_file_type_container_name(e_ga
         csnzprintf(buffer, buffer_size, "screenshot%016lX%lX", time, g_content_catalogue_name_counter);
         break;
     default:
-        // match: 0x282e18: without it the switch gains a cmplwi cr6,r10,13 / bgt range check before the jump table
+        // match: 0x294258: without it the switch gains a cmplwi cr6,r10,13 / bgt range check before the jump table
         __assume(0);
     }
     return buffer;
@@ -236,7 +236,7 @@ c_content_catalogue::c_content_catalogue() :
     m_flags.value = 0;
 }
 
-// @address 0x284ef0 content_catalogue_block_until_finished
+// @address 0x296340 content_catalogue_block_until_finished
 void content_catalogue_block_until_finished(c_content_catalogue *catalogue, const s_content_item *item, bool first, bool second)
 {
     if (first) {
@@ -251,7 +251,7 @@ void content_catalogue_block_until_finished(c_content_catalogue *catalogue, cons
         overlapped_task_block_until_finished(&catalogue->m_content_item_task);
 }
 
-// @address 0x283800 content_catalogue_reset_controller_state
+// @address 0x294c40 content_catalogue_reset_controller_state
 void content_catalogue_reset_controller_state(c_content_catalogue *catalogue, long controller_index)
 {
     bool bit2 = catalogue->m_flags.test(2);
@@ -273,7 +273,7 @@ static __forceinline void content_catalogue_delete_item_array(s_content_item *it
     overlapped_free(allocation);
 }
 
-// @address 0x285770 ?dispose_content_item_array@c_content_catalogue@@IAAXXZ
+// @address 0x296bd8 ?dispose_content_item_array@c_content_catalogue@@IAAXXZ
 void c_content_catalogue::dispose_content_item_array()
 {
     c_saved_game_scope_lock lock;
@@ -374,8 +374,8 @@ static __forceinline unsigned long content_catalogue_storage_device_id(long cont
     return storage_device ? storage_device->device_id() : 0xcacacaca;
 }
 
-// @address 0x1e5090 content_catalogue_has_storage_device
-// match: 0x284ff0: inline keeps the device check folded into begin_enumeration; out of line it adds one instruction
+// @address 0x1f5008 content_catalogue_has_storage_device
+// match: 0x296438: inline keeps the device check folded into begin_enumeration; out of line it adds one instruction
 #if defined(_XBOX) && !defined(__clang__)
 extern "C" inline bool content_catalogue_has_storage_device(const c_content_catalogue *catalogue)
 #else
@@ -386,8 +386,8 @@ extern "C" bool content_catalogue_has_storage_device(const c_content_catalogue *
 }
 
 
-// @address 0x282838 content_catalogue_enumeration_is_complete
-// match: 0x285448: inline keeps the busy and valid tests folded into try_and_get_item; out of line it loses three instructions
+// @address 0x293c78 content_catalogue_enumeration_is_complete
+// match: 0x2968a0: inline keeps the busy and valid tests folded into try_and_get_item; out of line it loses three instructions
 #if defined(_XBOX) && !defined(__clang__)
 extern "C" inline bool content_catalogue_enumeration_is_complete(const c_content_catalogue *catalogue)
 #else
@@ -408,7 +408,7 @@ static __forceinline c_content_catalogue *content_catalogue_get(e_controller_ind
     return &g_content_catalogue_globals.catalogues[controller_index];
 }
 
-// @address 0x282a38 content_catalogue_close_items_for_scenario
+// @address 0x293e78 content_catalogue_close_items_for_scenario
 extern "C" void content_catalogue_close_items_for_scenario()
 {
     char single_player_types[15] = {0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
@@ -453,7 +453,7 @@ extern "C" void content_catalogue_close_items_for_scenario()
     }
 }
 
-// @address 0x282c80 content_catalogue_dispose_all_on_content_change
+// @address 0x2940c0 content_catalogue_dispose_all_on_content_change
 extern "C" void content_catalogue_dispose_all_on_content_change()
 {
     for (e_controller_index controller_index = first_controller(); controller_index != k_no_controller;
@@ -468,7 +468,7 @@ extern "C" void content_catalogue_dispose_all_on_content_change()
 }
 
 
-// @address 0x285958 content_catalogue_trim_trailing_whitespace
+// @address 0x296d90 content_catalogue_trim_trailing_whitespace
 extern "C" void content_catalogue_trim_trailing_whitespace(unsigned short *string)
 {
     int length = ((const c_static_wchar_string<256> *)string)->length();
@@ -485,7 +485,7 @@ extern "C" void content_catalogue_trim_trailing_whitespace(unsigned short *strin
     }
 }
 
-// @address 0x283ce0 content_catalogue_get_next_item_index
+// @address 0x295120 content_catalogue_get_next_item_index
 extern "C" int content_catalogue_get_next_item_index(c_content_catalogue *catalogue, int index)
 {
     int result = -1;
@@ -501,7 +501,7 @@ static __forceinline c_content_catalogue *content_catalogue_get_from_controller(
 }
 
 
-// @address 0x283260 content_catalogue_make_ready_for_path
+// @address 0x2946a0 content_catalogue_make_ready_for_path
 extern "C" bool content_catalogue_make_ready_for_path(const char *path)
 {
     bool result = false;
@@ -551,7 +551,7 @@ extern "C" bool content_catalogue_make_ready_for_path(const char *path)
     return result;
 }
 
-// @address 0x283548 content_catalogue_update_active_map_items
+// @address 0x294988 content_catalogue_update_active_map_items
 extern "C" void content_catalogue_update_active_map_items(bool active)
 {
     e_map_id map_ids[4];
@@ -601,7 +601,7 @@ extern "C" void content_catalogue_update_active_map_items(bool active)
 }
 
 
-// @address 0x4ada98 content_catalogue_trim_whitespace
+// @address 0x4c5818 content_catalogue_trim_whitespace
 extern "C" void content_catalogue_trim_whitespace(unsigned short *string)
 {
     int count = 0;
@@ -627,7 +627,7 @@ extern "C" void content_catalogue_trim_whitespace(unsigned short *string)
 
 
 
-// @address 0x1e9ae0 gui_selected_items_unpack_metadata
+// @address 0x1f9fa8 gui_selected_items_unpack_metadata
 extern "C" void gui_selected_items_unpack_metadata(s_gui_selected_items_block *metadata, const s_saved_game_item_metadata_packed *packed)
 {
     memset(metadata, 0, sizeof(*metadata));
@@ -651,7 +651,7 @@ extern "C" void gui_selected_items_unpack_metadata(s_gui_selected_items_block *m
 }
 
 
-// @address 0x285448 content_catalogue_try_and_get_item
+// @address 0x2968a0 content_catalogue_try_and_get_item
 extern "C" s_content_item *content_catalogue_try_and_get_item(const c_content_catalogue *catalogue, long content_item_index)
 {
     if (content_catalogue_enumeration_is_complete(catalogue))
@@ -706,7 +706,7 @@ s_content_item *c_content_catalogue::try_and_get_item_by_file_reference(const s_
 }
 
 
-// @address 0x283f08 content_catalogue_find_item_by_file_reference
+// @address 0x295348 content_catalogue_find_item_by_file_reference
 extern "C" long content_catalogue_find_item_by_file_reference(const c_content_catalogue *catalogue, const s_file_reference *file)
 {
     long content_item_index;
@@ -720,7 +720,7 @@ extern "C" long content_catalogue_find_item_by_file_reference(const c_content_ca
 
 // callers (saved_game_files.cpp) always pass synchronous = true
 // match: this accepted caller supplies the legacy synchronous argument.
-// @address 0x284458 content_catalogue_delete_item
+// @address 0x295898 content_catalogue_delete_item
 extern "C" void content_catalogue_delete_item(c_content_catalogue *catalogue, long content_item_index, bool synchronous)
 {
     if (content_catalogue_has_storage_device(catalogue)) {
@@ -739,7 +739,7 @@ extern "C" void content_catalogue_delete_item(c_content_catalogue *catalogue, lo
     }
 }
 
-// @address 0x284598 content_catalogue_flush_item
+// @address 0x2959d8 content_catalogue_flush_item
 extern "C" void content_catalogue_flush_item(c_content_catalogue *catalogue, long content_item_index, bool)
 {
     if (content_catalogue_has_storage_device(catalogue)) {
@@ -750,7 +750,7 @@ extern "C" void content_catalogue_flush_item(c_content_catalogue *catalogue, lon
     }
 }
 
-// @address 0x2848e0 content_catalogue_get_item_display_name
+// @address 0x295d30 content_catalogue_get_item_display_name
 extern "C" bool content_catalogue_get_item_display_name(const c_content_catalogue *catalogue, long content_item_index, wchar_t *display_name, long size)
 {
     bool result = false;
@@ -769,7 +769,7 @@ extern "C" bool content_catalogue_get_item_display_name(const c_content_catalogu
     return result;
 }
 
-// @address 0x284a10 content_catalogue_is_item_corrupt
+// @address 0x295e60 content_catalogue_is_item_corrupt
 extern "C" bool content_catalogue_is_item_corrupt(const c_content_catalogue *catalogue, long content_item_index)
 {
     bool result = true;
@@ -782,7 +782,7 @@ extern "C" bool content_catalogue_is_item_corrupt(const c_content_catalogue *cat
     return result;
 }
 
-// @address 0x284aa0 content_catalogue_is_item_created
+// @address 0x295ef0 content_catalogue_is_item_created
 extern "C" bool content_catalogue_is_item_created(const c_content_catalogue *catalogue, long content_item_index)
 {
     bool result = true;
@@ -795,7 +795,7 @@ extern "C" bool content_catalogue_is_item_created(const c_content_catalogue *cat
     return result;
 }
 
-// @address 0x284cc0 content_catalogue_get_item_container_path
+// @address 0x296110 content_catalogue_get_item_container_path
 extern "C" bool content_catalogue_get_item_container_path(const c_content_catalogue *catalogue, long content_item_index, char *buffer)
 {
     bool result = false;
@@ -811,7 +811,7 @@ extern "C" bool content_catalogue_get_item_container_path(const c_content_catalo
     return result;
 }
 
-// @address 0x284ff0 ?begin_enumeration@c_content_catalogue@@QAA_NXZ
+// @address 0x296438 ?begin_enumeration@c_content_catalogue@@QAA_NXZ
 bool c_content_catalogue::begin_enumeration()
 {
     bool result = false;
@@ -920,7 +920,7 @@ extern "C" void content_catalogue_close_unlisted_map_items(c_content_catalogue *
 
 // match: this accepted caller supplies the legacy synchronous argument.
 
-// @address 0x2856e0 content_catalogue_update_item_metadata
+// @address 0x296b48 content_catalogue_update_item_metadata
 extern "C" unsigned char content_catalogue_update_item_metadata(c_content_catalogue *catalogue, int content_item_index)
 {
     bool result = false;
@@ -937,7 +937,7 @@ extern "C" unsigned char content_catalogue_update_item_metadata(c_content_catalo
 }
 
 
-// @address 0x285818 content_catalogue_handle_enumeration_step
+// @address 0x296c50 content_catalogue_handle_enumeration_step
 extern "C" int content_catalogue_handle_enumeration_step(s_content_catalogue_enumeration_task *enumeration_task)
 {
     int finished = 1;
@@ -977,7 +977,7 @@ extern "C" int content_catalogue_handle_enumeration_step(s_content_catalogue_enu
 
 
 
-// @address 0x8aa78 content_catalogue_update_enumeration_task
+// @address 0x9aa00 content_catalogue_update_enumeration_task
 extern "C" void content_catalogue_update_enumeration_task(c_content_catalogue *catalogue)
 {
     if (catalogue->m_flags.test(0))
@@ -1022,7 +1022,7 @@ extern "C" void content_catalogue_update_enumeration_task(c_content_catalogue *c
 
 
 
-// @address 0x284b30 content_catalogue_item_metadata_matches
+// @address 0x295f80 content_catalogue_item_metadata_matches
 extern "C" bool content_catalogue_item_metadata_matches(
     const c_content_catalogue *catalogue, long content_item_index, s_saved_game_item_metadata_packed *metadata)
 {
@@ -1039,7 +1039,7 @@ extern "C" bool content_catalogue_item_metadata_matches(
     return result;
 }
 
-// @address 0x46f830 content_catalogue_dispose_all
+// @address 0x486780 content_catalogue_dispose_all
 extern "C" void content_catalogue_dispose_all(void)
 {
     for (e_controller_index controller_index = first_controller(); controller_index != k_no_controller;
@@ -1059,19 +1059,19 @@ extern "C" void content_catalogue_dispose_all(void)
 
 
 
-// @address 0x198158 ??0?$c_static_wchar_string@$0BAA@@@QAA@XZ
+// @address 0x1a80c8 ??0?$c_static_wchar_string@$0BAA@@@QAA@XZ
 template c_static_wchar_string<256>::c_static_wchar_string();
 
-// @address 0x46b0e8 ??1s_user_interface_content_globals@@QAA@XZ
+// @address 0x481f68 ??1s_user_interface_content_globals@@QAA@XZ
 s_user_interface_content_globals::~s_user_interface_content_globals()
 {
-    // match: 0x46b0e8: load the singleton address before the reverse task destruction loop instead of deriving the array from r3.
+    // match: 0x481f68: load the singleton address before the reverse task destruction loop instead of deriving the array from r3.
     __assume(this == &g_user_interface_content_globals);
 }
 
-// @address 0x42380 ??_7c_storage_device_selector_overlapped_task@@6B@
+// @address 0x429b8 ??_7c_storage_device_selector_overlapped_task@@6B@
 
-// @address 0x282898 ??0s_content_catalogues@@QAA@XZ
+// @address 0x293cd8 ??0s_content_catalogues@@QAA@XZ
 s_content_catalogues::s_content_catalogues() : s_content_catalogues_base(this)
 {
 }
@@ -1090,7 +1090,7 @@ static __forceinline bool content_catalogue_personal_available(c_content_catalog
         available_result = false;
     return available_result;
 }
-// @address 0x283f88 content_catalogue_is_name_available
+// @address 0x2953c8 content_catalogue_is_name_available
 extern "C" int content_catalogue_is_name_available(c_content_catalogue *catalogue, const wchar_t *name, long content_type)
 {
     bool check_personal = true;
@@ -1142,7 +1142,7 @@ extern "C" int content_catalogue_is_name_available(c_content_catalogue *catalogu
 }
 
 
-// @address 0x283a98 content_catalogue_get_remaining_slots
+// @address 0x294ed8 content_catalogue_get_remaining_slots
 extern "C" long content_catalogue_get_remaining_slots(c_content_catalogue *catalogue, long game_content_type, long unused)
 {
     c_saved_game_scope_lock lock;
@@ -1174,7 +1174,7 @@ extern "C" long content_catalogue_get_remaining_slots(c_content_catalogue *catal
     return remaining;
 }
 
-// @address 0x284128 content_catalogue_is_item_name_valid
+// @address 0x295568 content_catalogue_is_item_name_valid
 extern "C" bool content_catalogue_is_item_name_valid(
     c_content_catalogue *catalogue, e_controller_index controller_index, const wchar_t *name, long content_type)
 {
@@ -1192,7 +1192,7 @@ extern "C" bool content_catalogue_is_item_name_valid(
 }
 
 
-// @address 0x2842e0 content_catalogue_new_item
+// @address 0x295720 content_catalogue_new_item
 extern "C" long content_catalogue_new_item(c_content_catalogue *catalogue, const wchar_t *name, const wchar_t *display_name,
     e_game_content_type content_type, bool open_existing, long maximum_size, bool synchronous)
 {

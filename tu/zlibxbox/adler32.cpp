@@ -65,7 +65,7 @@ typedef unsigned long ulg;
 #define DO8(buf,i)  DO4(buf,i); DO4(buf,i+4);
 #define DO16(buf)   DO8(buf,0); DO8(buf,8);
 
-// @address 0x39b4c8 z_adler32
+// @address 0x3b13e8 z_adler32
 uLong z_adler32(uLong adler, const Bytef *buf, uInt len)
 {
     unsigned long s1 = adler & 0xffff;

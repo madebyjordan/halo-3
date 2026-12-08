@@ -66,39 +66,39 @@ public:
     bool next() { return object_iterator_next_with_match_flags_internal(); }
 };
 
-// @address 0x41ce8 ??_7c_king_engine@@6B@
-// @address 0x79d42c ?internal_king_engine@@3Vc_king_engine@@A
+// @address 0x42320 ??_7c_king_engine@@6B@
+// @address 0x7bd478 ?internal_king_engine@@3Vc_king_engine@@A
 c_king_engine internal_king_engine;
 
-// @address 0x3fc550 ?get_type@c_king_engine@@UBAJXZ
+// @address 0x415240 ?get_type@c_king_engine@@UBAJXZ
 long c_king_engine::get_type() const
 {
     return _game_engine_type_koth;
 }
 
-// @address 0x3fc550 ?get_simulation_entity_type@c_king_engine@@UBA?AW4e_simulation_entity_type@@XZ
+// @address 0x415240 ?get_simulation_entity_type@c_king_engine@@UBA?AW4e_simulation_entity_type@@XZ
 e_simulation_entity_type c_king_engine::get_simulation_entity_type() const
 {
     return _simulation_entity_type_king_engine_globals;
 }
 
-// @address 0x42d298 ?leader_event_lead_enabled@c_king_engine@@UBA_NXZ
+// @address 0x1c3400 ?leader_event_lead_enabled@c_king_engine@@UBA_NXZ
 bool c_king_engine::leader_event_lead_enabled() const
 {
     return false;
 }
 
-// @address 0x2e9678 ?compute_object_function@c_king_engine@@UBAMJJ@Z
-// @address 0x2e9770 ?dispose_from_old_map@c_king_engine@@UBAXXZ
-// @address 0x2ea090 ?score_header_string@c_king_engine@@UBAXPAV?$c_static_wchar_string@$0BAA@@@@Z
-// @address 0x2ea2b8 ?apply_game_engine_traits_for_player@c_king_engine@@UBAXJPAVc_player_traits@@@Z
-// @address 0x2ea300 ?player_about_to_spawn@c_king_engine@@UBAXJ@Z
-// @address 0x2ea3c0 ?build_simulation_baseline@c_king_engine@@UBAXJPAX@Z
-// @address 0x2ea448 ?build_simulation_update@c_king_engine@@UBAXPAKJPAX@Z
-// @address 0x2ea538 ?apply_simulation_update@c_king_engine@@UBA_NKJPBX@Z
-// @address 0x2eab60 ?teams_in_hill_from_players_in_hill@@YAGG@Z
-// @address 0x2eb0e0 ??$count_bits@G@@YAKG@Z
-// @address 0x8c43c8 g_king_variant
+// @address 0x2fefc8 ?compute_object_function@c_king_engine@@UBAMJJ@Z
+// @address 0x2ff0c0 ?dispose_from_old_map@c_king_engine@@UBAXXZ
+// @address 0x2ff9e0 ?score_header_string@c_king_engine@@UBAXPAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x2ffc08 ?apply_game_engine_traits_for_player@c_king_engine@@UBAXJPAVc_player_traits@@@Z
+// @address 0x2ffc50 ?player_about_to_spawn@c_king_engine@@UBAXJ@Z
+// @address 0x2ffd10 ?build_simulation_baseline@c_king_engine@@UBAXJPAX@Z
+// @address 0x2ffd98 ?build_simulation_update@c_king_engine@@UBAXPAKJPAX@Z
+// @address 0x2ffe88 ?apply_simulation_update@c_king_engine@@UBA_NKJPBX@Z
+// @address 0x3004b0 ?teams_in_hill_from_players_in_hill@@YAGG@Z
+// @address 0x300a30 ??$count_bits@G@@YAKG@Z
+// @address 0x8e6424 g_king_variant
 #if !defined(_XBOX) || defined(__clang__)
 // The port links the variant pointer by its C name (game/game_engine_king_settings_types.h):
 // game_engine_koth_traits.cpp reads it for the moving-hill switch, so this unit owns the one external definition.
@@ -125,7 +125,7 @@ void c_king_engine::dispose_from_old_map() const
     g_king_variant = 0;
 }
 
-// @address 0x2ea000 ?get_hud_interface_state@c_king_engine@@UBAXJPAUgame_engine_interface_state@@@Z
+// @address 0x2ff950 ?get_hud_interface_state@c_king_engine@@UBAXJPAUgame_engine_interface_state@@@Z
 void c_king_engine::get_hud_interface_state(long player_index, game_engine_interface_state *state) const
 {
     unsigned long teams_in_hill = teams_in_hill_from_players_in_hill(king_globals_get()->players_in_hill);
@@ -140,7 +140,7 @@ void c_king_engine::score_header_string(c_static_wchar_string<256> *string) cons
     game_engine_get_universal_string(0x115, string);
 }
 
-// @address 0x2ea098 ?recompute_team_score@c_king_engine@@UBAXW4e_game_team@@JW4e_team_scoring_method@@@Z
+// @address 0x2ff9e8 ?recompute_team_score@c_king_engine@@UBAXW4e_game_team@@JW4e_team_scoring_method@@@Z
 void c_king_engine::recompute_team_score(e_game_team team, long score_delta, e_team_scoring_method scoring_method) const
 {
     if (scoring_method == _team_scoring_method_none)
@@ -248,7 +248,7 @@ static __forceinline bool king_game_is_authoritative()
 }
 }
 
-// @address 0x2eb160 ??0?$c_static_array@Vc_area@@$09@@QAA@XZ
+// @address 0x300ab0 ??0?$c_static_array@Vc_area@@$09@@QAA@XZ
 
 template<class t_area, long k_area_count>
 inline t_area *c_area_set<t_area, k_area_count>::find_selected_area()
@@ -263,7 +263,7 @@ inline t_area *c_area_set<t_area, k_area_count>::find_selected_area()
     }
     return result;
 }
-// @address 0x2eaf10 ?select_area@?$c_area_set@Vc_area@@$09@@QAAXW4e_area_cycle_options@@@Z
+// @address 0x300860 ?select_area@?$c_area_set@Vc_area@@$09@@QAAXW4e_area_cycle_options@@@Z
 template<class t_area, long k_area_count>
 void c_area_set<t_area, k_area_count>::select_area(e_area_cycle_options area_cycle_options)
 {
@@ -290,7 +290,7 @@ void c_area_set<t_area, k_area_count>::select_area(e_area_cycle_options area_cyc
             break;
         }
         default:
-            // match: 0x2eaf10: unreachable hint omits dead branch check
+            // match: 0x300860: unreachable hint omits dead branch check
             __assume(0);
         }
         if (selected_area)
@@ -298,7 +298,7 @@ void c_area_set<t_area, k_area_count>::select_area(e_area_cycle_options area_cyc
     }
 }
 template void c_area_set<c_area, 10>::select_area(e_area_cycle_options);
-// @address 0x2eb060 ?find_selected_area@?$c_area_set@Vc_area@@$09@@QAAPAVc_area@@XZ
+// @address 0x3009b0 ?find_selected_area@?$c_area_set@Vc_area@@$09@@QAAPAVc_area@@XZ
 template c_area *c_area_set<c_area, 10>::find_selected_area();
 
 static __forceinline s_object_header *king_object_get_header(long handle)
@@ -333,7 +333,7 @@ static __forceinline s_multiplayer_object_properties *king_object_get_owner_data
     return 0;
 }
 
-// @address 0x2eae88 king_initialize_areas
+// @address 0x3007d8 king_initialize_areas
 extern "C" void king_initialize_areas(c_area_set<c_area, 10> *areas, long type_mask, long match_flags, long team_designator)
 {
     areas->m_team_designator = 8;
@@ -350,7 +350,7 @@ extern "C" void king_initialize_areas(c_area_set<c_area, 10> *areas, long type_m
     }
 }
 
-// @address 0x2eb330 ?update_areas@?$c_area_set@Vc_area@@$09@@IAAXXZ
+// @address 0x300c80 ?update_areas@?$c_area_set@Vc_area@@$09@@IAAXXZ
 template<class t_area, long k_area_count>
 void c_area_set<t_area, k_area_count>::update_areas()
 {
@@ -391,7 +391,7 @@ void c_area_set<t_area, k_area_count>::update_areas()
 
 template void c_area_set<c_area, 10>::update_areas();
 
-// @address 0x2e9808 ?emit_game_start_event@c_king_engine@@UBAXJ@Z
+// @address 0x2ff158 ?emit_game_start_event@c_king_engine@@UBAXJ@Z
 void c_king_engine::emit_game_start_event(long player_index) const
 {
     bool predicted = false;
@@ -419,7 +419,7 @@ static __forceinline const c_game_variant *king_current_game_variant()
     return options->game_mode == 2 ? &options->game_variant : 0;
 }
 
-// @address 0x2e96b8 ?initialize_for_new_map@c_king_engine@@UBA_NXZ
+// @address 0x2ff008 ?initialize_for_new_map@c_king_engine@@UBA_NXZ
 bool c_king_engine::initialize_for_new_map() const
 {
     king_current_game_variant()->get_active_variant()->can_be_cast_to(_game_engine_king, (const void **)&g_king_variant);
@@ -432,7 +432,7 @@ bool c_king_engine::initialize_for_new_map() const
     return true;
 }
 
-// @address 0x2e9780 ?initialize_for_new_round@c_king_engine@@UBA_NXZ
+// @address 0x2ff0d0 ?initialize_for_new_round@c_king_engine@@UBA_NXZ
 bool c_king_engine::initialize_for_new_round() const
 {
     short value;
@@ -446,7 +446,7 @@ bool c_king_engine::initialize_for_new_round() const
     return true;
 }
 
-// @address 0x2ea328 ?promote_to_simulation_authority@c_king_engine@@UBAXXZ
+// @address 0x2ffc78 ?promote_to_simulation_authority@c_king_engine@@UBAXXZ
 void c_king_engine::promote_to_simulation_authority() const
 {
     s_game_engine_globals *game = tls_game_engine_globals();
@@ -460,7 +460,7 @@ void c_king_engine::promote_to_simulation_authority() const
     }
 }
 
-// @address 0x2e9890 ?player_update@c_king_engine@@UBAXJ@Z
+// @address 0x2ff1e0 ?player_update@c_king_engine@@UBAXJ@Z
 void c_king_engine::player_update(long player_index) const
 {
     c_game_engine::player_update(player_index);
@@ -544,7 +544,7 @@ static __forceinline void king_engine_set_event_cause_player_and_team(long playe
     event->cause_team_index = datum_get<player_datum>(player_data, player_index)->configuration.host.team_index;
 }
 
-// @address 0x2e9a10 ?update@c_king_engine@@UBAXXZ
+// @address 0x2ff360 ?update@c_king_engine@@UBAXXZ
 void c_king_engine::update() const
 {
     if (!tls_game_globals()->finished && !king_game_is_predicted()) {
@@ -628,7 +628,7 @@ void c_king_engine::update() const
     }
 }
 
-// @address 0x2eac00 ?king_engine_handle_hill_messages@@YAXJJ@Z
+// @address 0x300550 ?king_engine_handle_hill_messages@@YAXJJ@Z
 void king_engine_handle_hill_messages(long old_players_in_hill, long new_players_in_hill)
 {
     unsigned short old_teams = teams_in_hill_from_players_in_hill((unsigned short)old_players_in_hill);
@@ -670,7 +670,7 @@ void king_engine_handle_hill_messages(long old_players_in_hill, long new_players
     }
 }
 
-// @address 0x2e9e60 ?submit_nav_points@c_king_engine@@UBAXJJ@Z
+// @address 0x2ff7b0 ?submit_nav_points@c_king_engine@@UBAXJJ@Z
 void c_king_engine::submit_nav_points(long user_index, long player_index) const
 {
     c_game_engine::submit_nav_points(user_index, player_index);
@@ -722,7 +722,7 @@ static __forceinline void king_engine_adjust_statistic(long index, long statisti
     long team = game_engine_has_teams() ? king_engine_player_get(index)->configuration.host.team_index : -1;
     ::game_results_statistic_increment(absolute_index, (e_game_team)team, (e_game_results_statistic)statistic, 1);
 }
-// @address 0x2ea0a8 ?player_killed_player@c_king_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
+// @address 0x2ff9f8 ?player_killed_player@c_king_engine@@UBAXJJJ_NV?$c_flags@W4e_game_engine_kill_flags@@J$0BI@@@J@Z
 void c_king_engine::player_killed_player(
     long killer, long assistant, long victim, bool betrayal, c_flags<e_game_engine_kill_flags, long, 24> flags, long damage) const
 {
@@ -756,7 +756,7 @@ static __forceinline e_game_team king_engine_player_team(long absolute_index)
     return game_engine_has_teams() ? (e_game_team)((player_datum *)player_data->data)[absolute_index].configuration.host.team_index : _game_team_none;
 }
 
-// @address 0x2ea620 ?king_engine_update_scoring@@YAXXZ
+// @address 0x2fff70 ?king_engine_update_scoring@@YAXXZ
 void king_engine_update_scoring(void)
 {
     bool has_teams = game_engine_has_teams();

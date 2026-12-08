@@ -1,4 +1,4 @@
-// @address 0x761454 ?g_observer_default_field_of_view@@3MA
+// @address 0x781494 ?g_observer_default_field_of_view@@3MA
 // blamlibxbox/following_camera.obj: from the records 0x1ecac8 0x295318 0x295a98 0x295d08 0x295fa8 0x296078
 // @compiler xdk6130
 #include "units/biped_types.h"
@@ -42,13 +42,13 @@
 #include "camera/camera_field_of_view_setting.h"
 
 extern "C" {
-// @address 0x7939c4 k_following_camera_fov_min
+// @address 0x7b3a04 k_following_camera_fov_min
 float k_following_camera_fov_min = k_degrees_to_radians;
-// @address 0x7939c8 k_following_camera_fov_max
+// @address 0x7b3a08 k_following_camera_fov_max
 float k_following_camera_fov_max = 150.0f * k_degrees_to_radians;
 }
 
-// @address 0x94e3b0 g_saved_film_timer_globals
+// @address 0x970410 g_saved_film_timer_globals
 
 
 static __forceinline float following_camera_arcsine(float value)
@@ -64,8 +64,8 @@ static __forceinline float following_camera_arcsine(float value)
     return (float)asin((double)result);
 }
 
-// @address 0x1ecac8 following_camera_deterministic
-// match: 0x1ecac8: pointer __restrict qualifier prevents alias reload
+// @address 0x1fcf90 following_camera_deterministic
+// match: 0x1fcf90: pointer __restrict qualifier prevents alias reload
 extern "C" void following_camera_deterministic(const real_matrix4x3 * matrix, real_euler_angles3d *__restrict angles)
 {
     float pitch = -following_camera_arcsine(matrix->up.i);
@@ -84,7 +84,7 @@ extern "C" void following_camera_deterministic(const real_matrix4x3 * matrix, re
     }
 }
 
-// @address 0x295a98 ?set_target@c_following_camera@@UAAXJ@Z
+// @address 0x2a6ef0 ?set_target@c_following_camera@@UAAXJ@Z
 void c_following_camera::set_target(long target)
 {
     m_target = target;
@@ -101,8 +101,8 @@ void c_following_camera::set_target(long target)
     m_acceleration_offset = *global_zero_vector3d;
 }
 
-// @address 0x295d08 ?camera_track_splut@@YAXPBUs_unit_camera@@MPATreal_vector3d@@1_N@Z
-// match: 0x295d08: pointer __restrict qualifier prevents alias reload
+// @address 0x2a7160 ?camera_track_splut@@YAXPBUs_unit_camera@@MPATreal_vector3d@@1_N@Z
+// match: 0x2a7160: pointer __restrict qualifier prevents alias reload
 void camera_track_splut(const s_unit_camera *camera, float time, real_vector3d *__restrict forward, real_vector3d *position, bool alternate)
 {
     long track_index = -1;
@@ -139,7 +139,7 @@ void camera_track_splut(const s_unit_camera *camera, float time, real_vector3d *
 }
 
 
-// @address 0x295fa8 ?compute_t_from_pitch@@YAMPBUs_unit_camera@@M_N@Z
+// @address 0x2a7400 ?compute_t_from_pitch@@YAMPBUs_unit_camera@@M_N@Z
 float compute_t_from_pitch(const s_unit_camera *camera, float pitch, bool tight)
 {
     float t;
@@ -164,7 +164,7 @@ float compute_t_from_pitch(const s_unit_camera *camera, float pitch, bool tight)
 }
 
 
-// @address 0x296078 ?following_camera_update_acceleration@@YAXMPATreal_vector3d@@PBT1@11PBUs_unit_camera_acceleration@@@Z
+// @address 0x2a74d0 ?following_camera_update_acceleration@@YAXMPATreal_vector3d@@PBT1@11PBUs_unit_camera_acceleration@@@Z
 void following_camera_update_acceleration(float seconds, real_vector3d *result, const real_vector3d *facing,
     const real_vector3d *fallback, const real_vector3d *acceleration, const s_unit_camera_acceleration *settings)
 {
@@ -348,7 +348,7 @@ static __forceinline float following_camera_sine(float angle)
     return (float)sin((double)angle);
 }
 
-// @address 0x295318 ?update@c_following_camera@@UAAXJMPAUs_observer_command@@@Z
+// @address 0x2a6770 ?update@c_following_camera@@UAAXJMPAUs_observer_command@@@Z
 void c_following_camera::update(long user_index, float seconds, s_observer_command *result)
 {
     if (m_target == -1)

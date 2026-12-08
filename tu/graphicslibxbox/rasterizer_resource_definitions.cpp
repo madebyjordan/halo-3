@@ -1,9 +1,9 @@
 // graphicslibxbox/rasterizer_resource_definitions.obj: from the records 0x14d200 0x45a380 0x45a4d8 0x45a6e8 0x45a828
 // @flags /TP /O2 /Oc /fp:strict
-// @address 0x14d200 rasterizer_get_vertex_declaration
-// @address 0x45a380 ?concat_decl@c_vertex_declaration_table@@CAXQAU_D3DVERTEXELEMENT9@@QBU2@11@Z
-// @address 0x45a4d8 ?initialize_vertex_declarations@c_vertex_declaration_table@@SA_NXZ
-// @address 0x45a6e8 rasterizer_pack_vector_dhenn3
+// @address 0x15d270 rasterizer_get_vertex_declaration
+// @address 0x4711f8 ?concat_decl@c_vertex_declaration_table@@CAXQAU_D3DVERTEXELEMENT9@@QBU2@11@Z
+// @address 0x471350 ?initialize_vertex_declarations@c_vertex_declaration_table@@SA_NXZ
+// @address 0x471560 rasterizer_pack_vector_dhenn3
 #define XM_NO_MISALIGNED_VECTOR_ACCESS
 #include <string.h>
 #include <xtl.h>
@@ -13,15 +13,15 @@
 #include "rasterizer/rasterizer_vertex_definitions.h"
 #include "render_methods/render_method_definitions.h"
 
-// @address 0x1f80 k_dhenn3_packing_constant
+// @address 0x1f70 k_dhenn3_packing_constant
 const XMVECTORI k_dhenn3_packing_constant = { 0x447FC000, 0x0003FF0A, 0x1FFFFF15, 0x43FF8000 };
 
-// @address 0x4b994 k_vertex_declaration_terminator
-// @rdata 0x8204b994..0x8204b9a0
+// @address 0x4c184 k_vertex_declaration_terminator
+// @rdata 0x8204c184..0x8204c190
 const _D3DVERTEXELEMENT9 k_vertex_declaration_terminator = D3DDECL_END();
 // @rdata-end
 
-// @address 0x7316f8 ?base_vertex_decls@c_vertex_declaration_table@@2PAY0EA@U_D3DVERTEXELEMENT9@@A
+// @address 0x7516f8 ?base_vertex_decls@c_vertex_declaration_table@@2PAY0EA@U_D3DVERTEXELEMENT9@@A
 _D3DVERTEXELEMENT9 c_vertex_declaration_table::base_vertex_decls[22][64] = {
     {
         { 0, 0, D3DDECLTYPE_FLOAT3, D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_POSITION, 0 },
@@ -172,7 +172,7 @@ _D3DVERTEXELEMENT9 c_vertex_declaration_table::base_vertex_decls[22][64] = {
     },
 };
 
-// @address 0x7358f8 ?lighting_vertex_decls@c_vertex_declaration_table@@2PAY0EA@U_D3DVERTEXELEMENT9@@A
+// @address 0x7558f8 ?lighting_vertex_decls@c_vertex_declaration_table@@2PAY0EA@U_D3DVERTEXELEMENT9@@A
 _D3DVERTEXELEMENT9 c_vertex_declaration_table::lighting_vertex_decls[4][64] = {
     {
         D3DDECL_END()
@@ -195,7 +195,7 @@ _D3DVERTEXELEMENT9 c_vertex_declaration_table::lighting_vertex_decls[4][64] = {
     },
 };
 
-// @address 0x7364f8 ?transfer_vertex_decls@c_vertex_declaration_table@@2PAY0EA@U_D3DVERTEXELEMENT9@@A
+// @address 0x7564f8 ?transfer_vertex_decls@c_vertex_declaration_table@@2PAY0EA@U_D3DVERTEXELEMENT9@@A
 _D3DVERTEXELEMENT9 c_vertex_declaration_table::transfer_vertex_decls[4][64] = {
     {
         D3DDECL_END()
@@ -216,9 +216,9 @@ _D3DVERTEXELEMENT9 c_vertex_declaration_table::transfer_vertex_decls[4][64] = {
     },
 };
 
-// @address 0x836948 g_rasterizer_vertex_declarations
+// @address 0x8584d0 g_rasterizer_vertex_declarations
 #include "rasterizer/rasterizer_vertex_declaration_table.h"
-// @address 0x8c485c g_d3d_resource_allocator_device
+// @address 0x8e68b8 g_d3d_resource_allocator_device
 __forceinline long create_vertex_declaration(D3DVERTEXELEMENT9 *elements,D3DVertexDeclaration **out) {
  long result=0;
  if(g_d3d_resource_allocator_device) {
@@ -337,7 +337,7 @@ extern "C" unsigned long rasterizer_pack_vector_dhenn3(const float *vector)
     return packed.v;
 }
 
-// @address 0x45a828 rasterizer_get_declaration_size
+// @address 0x4716a0 rasterizer_get_declaration_size
 extern "C" long rasterizer_get_declaration_size(long declaration_type, long declaration_index)
 {
     const D3DVERTEXELEMENT9 *elements;

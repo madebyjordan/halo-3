@@ -44,11 +44,11 @@
 #include "animations/animation_manager.h"
 #include "animations/animation_manager_mixing_board_inline.h"
 #include "game/game_time_types.h"
-// @address 0x38d6b0 ?compute_biped_leap_completion_ratio@@YAMPBVc_biped_leap_state@@PBUreal_matrix4x3@@M@Z
-// @address 0x38d7f8 biped_leap_update_flight_orientation
-// @address 0x38e660 ?leaping_biped_ground_plane_fix_transform_to_physics@@YAXJPAUreal_matrix4x3@@@Z
-// @address 0x38e760 ?leaping_biped_ground_plane_fix_transform_from_physics@@YAXJPAUreal_matrix4x3@@@Z
-// @address 0x38e860 ?leaping_preprocess_node_orientations@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
+// @address 0x3a35d0 ?compute_biped_leap_completion_ratio@@YAMPBVc_biped_leap_state@@PBUreal_matrix4x3@@M@Z
+// @address 0x3a3718 biped_leap_update_flight_orientation
+// @address 0x3a4580 ?leaping_biped_ground_plane_fix_transform_to_physics@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x3a4680 ?leaping_biped_ground_plane_fix_transform_from_physics@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x3a4780 ?leaping_preprocess_node_orientations@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@@Z
 union real_vector3d;
 struct real_matrix4x3;
 class c_animation_channel_settings;
@@ -88,7 +88,7 @@ void project_world_matrix_to_up_vector(const real_vector3d *up_vector, const rea
     real_vector3d_build_axes_from_vectors_using_up(&world_matrix->forward, up_vector, &ground_matrix->forward, &ground_matrix->left, &ground_matrix->up);
 }
 
-// @address 0x38d610 ?biped_leap_activate@@YA_NJ@Z
+// @address 0x3a3530 ?biped_leap_activate@@YA_NJ@Z
 bool biped_leap_activate(long biped_index)
 {
     biped_datum *biped = (biped_datum *)((s_object_header *)object_header_data->data)[datum_index_to_absolute_index(biped_index)].datum;
@@ -148,16 +148,16 @@ const float biped_leap_arrival_power = 3.0f;
 const float biped_leap_arrival_scale = 1.0f;
 const float biped_leap_twist_power = 0.5f;
 
-// @address 0x79d7dc k_mixing_board_slider_targets
+// @address 0x7bd824 k_mixing_board_slider_targets
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float biped_leap_animation_one = 1.0f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float biped_leap_animation_half = 0.5f;
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float biped_leap_animation_two = 2.0f;
 
-// @address 0x38daf8 ?leap_animation_update@@YAXJPAUs_animation_control_data@@@Z
+// @address 0x3a3a18 ?leap_animation_update@@YAXJPAUs_animation_control_data@@@Z
 void leap_animation_update(long object_index, s_animation_control_data *control)
 {
     biped_datum *unit = (biped_datum *)((s_object_header *)object_header_data->data)[datum_index_to_absolute_index(object_index)].datum;
@@ -318,7 +318,7 @@ void leaping_biped_ground_plane_fix_transform_from_physics(long object_index, re
     point_from_line3d(&matrix->position, up, back, &matrix->position);
 }
 
-// @address 0x38d000 ?leap_execute@@YA_NJPAVc_biped_leap_state@@@Z
+// @address 0x3a2f20 ?leap_execute@@YA_NJPAVc_biped_leap_state@@@Z
 bool leap_execute(long object_index, c_biped_leap_state *leap_state)
 {
     real_vector3d velocity = leap_state->velocity;
@@ -377,7 +377,7 @@ static __forceinline real_vector3d *biped_leap_cross_product3d(const real_vector
     return result;
 }
 
-// @address 0x38d130 ?biped_leap_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a3050 ?biped_leap_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
 e_motor_result biped_leap_submit(long object_index, const c_motor_request *motor_request)
 {
     e_motor_result result = _motor_result_none;
@@ -509,10 +509,10 @@ void handle_leap_motor_program_exit(long object_index, const real_vector3d *up, 
 }
 
 // Runtime leap alignment threshold.
-// @address 0x79df90 g_biped_leap_alignment_threshold
+// @address 0x7bdfd8 g_biped_leap_alignment_threshold
 float g_biped_leap_alignment_threshold = 0.70710678f;
 
-// @address 0x38e2e0 ?biped_leap_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x3a4200 ?biped_leap_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 e_motor_program biped_leap_move(long object_index, class c_motor_request *)
 {
     e_motor_program result = _motor_program_none;
@@ -593,7 +593,7 @@ e_motor_program biped_leap_move(long object_index, class c_motor_request *)
     state->velocity = velocities;
     return result;
 }
-// @address 0x79df94 g_biped_leap_downward_velocity_threshold
+// @address 0x7bdfdc g_biped_leap_downward_velocity_threshold
 float g_biped_leap_downward_velocity_threshold = 1.5707964f;
 
 static __forceinline void biped_leap_trajectory_offset(float scale, real_point3d *point, const real_vector3d *up)
@@ -603,7 +603,7 @@ static __forceinline void biped_leap_trajectory_offset(float scale, real_point3d
     point->z = point->z + up->k * scale;
 }
 
-// @address 0x38cdd8 ?leap_build_trajectory@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@PBMPAT2@PAMPAF4@Z
+// @address 0x3a2cf8 ?leap_build_trajectory@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@PBMPAT2@PAMPAF4@Z
 bool leap_build_trajectory(long object_index, const real_point3d *point, const real_vector3d *vector, const float *unused_speed,
     real_vector3d *aim_output, float *speed_output, short *unused_ticks, float *unused_time)
 {
@@ -645,7 +645,7 @@ bool leap_build_trajectory(long object_index, const real_point3d *point, const r
     return result;
 }
 
-// @address 0x79df98 g_biped_leap_maximum_interpolation_time
+// @address 0x7bdfe0 g_biped_leap_maximum_interpolation_time
 float g_biped_leap_maximum_interpolation_time = 0.06666667f;
 static __forceinline object_datum *biped_leap_object_get(long object_index)
 {
@@ -662,7 +662,7 @@ static __forceinline long biped_leap_object_get_root_object(long object_index)
     }
     return object_index;
 }
-// @address 0x38df10 ?biped_leap_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a3e30 ?biped_leap_update@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_leap_update(long object_index, s_animation_control_data *control_data)
 {
     s_animation_control_data control;
@@ -696,9 +696,9 @@ bool biped_leap_update(long object_index, s_animation_control_data *control_data
     return result;
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float biped_leap_orientation_epsilon = 0.0001f;
-// @rdata 0x82028fcc
+// @rdata 0x82029524
 static const float biped_leap_orientation_minimum_alignment = 0.98f;
 static __forceinline float biped_leap_orientation_one() { return 1.0f; }
 static __forceinline float biped_leap_orientation_dot2d(const real_vector3d *a, const real_vector3d *b)
@@ -761,7 +761,7 @@ static __forceinline void biped_leap_orientation_subtract(const real_vector3d *a
     result->j = a->j - b->j;
     result->k = a->k - b->k;
 }
-// @address 0x3857a8 ?leap_orientation_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x39b648 ?leap_orientation_update@@YA_NJPAUs_animation_control_data@@@Z
 bool leap_orientation_update(long object_index, s_animation_control_data *)
 {
     biped_datum *biped = biped_leap_orientation_get(object_index);

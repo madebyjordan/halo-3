@@ -20,11 +20,11 @@
 #include "game/game_engine_territories_variant.h"
 #include "game/game_engine_king_variant.h"
 #include "game/game_options.h"
-// @address 0x243820 ?game_engine_variant_is_valid@@YA_NPBVc_game_variant@@@Z
-// @address 0x2438b0 ?game_engine_variant_describe_invalidity@@YAXPBVc_game_variant@@@Z
-// @address 0x243980 ?game_engine_variant_validate@@YA_NPAVc_game_variant@@@Z
-// @address 0x268f38 ?set@c_game_engine_infection_variant@@QAAXPBUs_game_engine_infection_variant_definition@@@Z
-// @address 0x26a928 ?set@c_game_engine_territories_variant@@QAAXPBUs_game_engine_territories_variant_definition@@@Z
+// @address 0x2543d0 ?game_engine_variant_is_valid@@YA_NPBVc_game_variant@@@Z
+// @address 0x254460 ?game_engine_variant_describe_invalidity@@YAXPBVc_game_variant@@@Z
+// @address 0x254530 ?game_engine_variant_validate@@YA_NPAVc_game_variant@@@Z
+// @address 0x27a350 ?set@c_game_engine_infection_variant@@QAAXPBUs_game_engine_infection_variant_definition@@@Z
+// @address 0x27bd40 ?set@c_game_engine_territories_variant@@QAAXPBUs_game_engine_territories_variant_definition@@@Z
 
 #include "game/game_engine_string_types.h"
 
@@ -79,7 +79,7 @@ bool game_engine_variant_validate(c_game_variant *variant)
     return result;
 }
 
-// @address 0x243fb8 ?game_engine_tag_defined_variant_get_strings@@YA_NW4e_game_engine_type@@JPAV?$c_static_wchar_string@$0DA@@@PAV?$c_static_wchar_string@$0BAA@@@@Z
+// @address 0x254b68 ?game_engine_tag_defined_variant_get_strings@@YA_NW4e_game_engine_type@@JPAV?$c_static_wchar_string@$0DA@@@PAV?$c_static_wchar_string@$0BAA@@@@Z
 bool game_engine_tag_defined_variant_get_strings(
     e_game_engine_type engine_type, long index, c_static_wchar_string<48> *name, c_static_wchar_string<256> *description)
 {
@@ -189,7 +189,7 @@ bool game_engine_tag_defined_variant_get_strings(
             break;
         case 4:
         default:
-            // match: 0x243fb8: unreachable hint omits dead branch check
+            // match: 0x254b68: unreachable hint omits dead branch check
             __assume(0);
             break;
         }
@@ -197,7 +197,7 @@ bool game_engine_tag_defined_variant_get_strings(
     return result;
 }
 
-// @address 0x243a08 game_engine_variant_initialize_default
+// @address 0x2545b8 game_engine_variant_initialize_default
 extern "C" c_game_variant *game_engine_variant_initialize_default(c_game_variant *output_variant, int game_engine_index)
 {
     unsigned short storage_flags;
@@ -288,7 +288,7 @@ static void game_engine_variant_move_preset_fields(char *storage)
 }
 #endif
 
-// @address 0x243c38 ?game_engine_tag_defined_variant_get_built_in_variant@@YA_NW4e_game_engine_type@@JPAVc_game_variant@@@Z
+// @address 0x2547e8 ?game_engine_tag_defined_variant_get_built_in_variant@@YA_NW4e_game_engine_type@@JPAVc_game_variant@@@Z
 bool game_engine_tag_defined_variant_get_built_in_variant(e_game_engine_type engine_type, long index, c_game_variant *game_variant)
 {
     bool result = false;

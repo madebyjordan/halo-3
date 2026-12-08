@@ -5,12 +5,12 @@
 #include "game/player_traits.h"
 #include "memory/bitstream.h"
 #include "game/game_engine_ctf_variant.h"
-// @address 0x268758 game_engine_oddball_variant_set_from_definition
-// @address 0x268930 ?encode@c_game_engine_oddball_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x268a10 ?decode@c_game_engine_oddball_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x2690b8 ?encode@c_game_engine_ctf_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x269180 ?decode@c_game_engine_ctf_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x269320 ?custom_team_score_stats@c_game_engine_ctf_variant@@UBAXJJJ@Z
+// @address 0x279b70 game_engine_oddball_variant_set_from_definition
+// @address 0x279d48 ?encode@c_game_engine_oddball_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x279e28 ?decode@c_game_engine_oddball_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27a4d0 ?encode@c_game_engine_ctf_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27a598 ?decode@c_game_engine_ctf_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x27a738 ?custom_team_score_stats@c_game_engine_ctf_variant@@UBAXJJJ@Z
 #include "game/game_engine_group.h"
 #include "game/game_results_types.h"
 #include "game/game_results.h"
@@ -60,7 +60,7 @@ void game_engine_oddball_variant_set_from_definition(
     } else {
         flags_after_first_option = (variant->m_flags.m_storage & -2);
     }
-    // match: 0x268758: retain the intermediate flag store; removing volatile shortens the function by 4 bytes.
+    // match: 0x279b70: retain the intermediate flag store; removing volatile shortens the function by 4 bytes.
     static_cast<volatile unsigned long &>(variant->m_flags.m_storage) = flags_after_first_option;
     if (!((((unsigned char)(((unsigned int)settings->flags >> 1) & 1)) == 0))) {
         flags_after_second_option = (variant->m_flags.m_storage | 2);
@@ -285,7 +285,7 @@ void c_game_engine_oddball_variant::decode(c_bitstream *packet)
     return;
 }
 
-// @address 0x268c78 ?initialize@c_game_engine_ctf_variant@@UAAXXZ
+// @address 0x27a090 ?initialize@c_game_engine_ctf_variant@@UAAXXZ
 void c_game_engine_ctf_variant::initialize()
 {
     this->c_game_engine_base_variant::initialize();
@@ -302,7 +302,7 @@ void c_game_engine_ctf_variant::initialize()
     m_carrier_traits.clear();
 }
 
-// @address 0x268da0 ?validate@c_game_engine_ctf_variant@@UAAXXZ
+// @address 0x27a1b8 ?validate@c_game_engine_ctf_variant@@UAAXXZ
 void c_game_engine_ctf_variant::validate()
 {
     c_game_engine_ctf_variant validated;

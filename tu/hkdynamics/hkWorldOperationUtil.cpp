@@ -1,9 +1,9 @@
 // hkdynamics/hkWorldOperationUtil.obj: from the records 0x105ff8 0x644458 0x6444d0 0x644518 0x644590 0x6445d0 0x6446a8 0x644788 0x644858 0x6448e0 0x644960 0x644a20 0x644a78 0x644aa0 0x644c70 0x644da0 0x644e60 0x645050 0x645238 0x6453c8 0x645458 0x645520 0x6455c0 0x645a08 0x645a98 0x645cd8 0x646120 0x646698 0x646838 0x646b90 0x646d48 0x646ed8 0x647080 0x6471e8 0x6473c0 0x647428 0x647638 0x648688 0x648770 0x6487d8 0x648cb0 0x648df0 0x648e10
 // @flags /TP /O2 /Oc
-// @address 0x644518 ?add_constraint_now@phys_world_op_util@@SAPAVphys_constraint@@PAVphys_world@@PAV2@W4callback_firing@1@@Z
-// @address 0x6445d0 ?remove_constraint_now@phys_world_op_util@@SAXPAVphys_world@@PAVphys_constraint@@W4callback_firing@1@@Z
-// @address 0x6446a8 ?find_inactive_groups@@YAXABVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@PBVphys_world@@HAAV?$phys_fixed_array@H@@@Z
-// @address 0x648cb0 ??$quick_sort_recursive@PAVphys_island@@P6A?AVphys_bool@@PBV1@0@Z@phys_algorithm@@YAXPAPAVphys_island@@HHP6A?AVphys_bool@@PBV1@1@Z@Z
+// @address 0x65a718 ?add_constraint_now@phys_world_op_util@@SAPAVphys_constraint@@PAVphys_world@@PAV2@W4callback_firing@1@@Z
+// @address 0x65a7d0 ?remove_constraint_now@phys_world_op_util@@SAXPAVphys_world@@PAVphys_constraint@@W4callback_firing@1@@Z
+// @address 0x65a8a8 ?find_inactive_groups@@YAXABVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@PBVphys_world@@HAAV?$phys_fixed_array@H@@@Z
+// @address 0x65eeb0 ??$quick_sort_recursive@PAVphys_island@@P6A?AVphys_bool@@PBV1@0@Z@phys_algorithm@@YAXPAPAVphys_island@@HHP6A?AVphys_bool@@PBV1@1@Z@Z
 
 
 #include <math.h>
@@ -102,11 +102,11 @@ static __forceinline int phys_get_num_inactive_frames(const phys_motion *m, int 
     (R) = &phys_expand_array_local->m_data[phys_expand_array_local->m_size++]; } while (0)
 
 
-// @address 0x644da0 ?remove_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x65afa0 ?remove_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 
 typedef phys_ref_object phys_ref_header;
 
-// match: 0x647638: preserve the two TLS helper boundaries for sector-loop registers and call scheduling.
+// match: 0x65d838: preserve the two TLS helper boundaries for sector-loop registers and call scheduling.
 static inline phys_thread_memory *phys_world_op_thread_memory_ptr() {
     return (phys_thread_memory *)TlsGetValue(phys_thread_memory::s_threadMemoryInstance.m_slot);
 }
@@ -130,7 +130,7 @@ static __forceinline void object_remove_ref(phys_ref_header *object) {
         }
     }
 }
-// @address 0x42d298 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
+// @address 0x1c3400 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
 
 namespace {
 template <class T> static __forceinline void *allocate_local_stack(int count)
@@ -191,9 +191,9 @@ static __forceinline void merge_islands_if_needed(phys_entity *listener_entity_a
 }
 }
 
-// @address 0x105ff8 ?add_constraint_info@phys_constraint_owner@@QAAXPAVphys_constraint@@AAUphys_constraint_info@@@Z
+// @address 0x115ec0 ?add_constraint_info@phys_constraint_owner@@QAAXPAVphys_constraint@@AAUphys_constraint_info@@@Z
 // 0x105ff8
-// match: 0x647638: inline keeps splitSimulationIsland's loop registers (r24-r26 for the island entries); out of line they shift up by one
+// match: 0x65d838: inline keeps splitSimulationIsland's loop registers (r24-r26 for the island entries); out of line they shift up by one
 #if defined(_XBOX) && !defined(__clang__)
 inline void phys_constraint_owner::add_constraint_info(phys_constraint *constraint, phys_constraint_info &delta)
 #else
@@ -208,10 +208,10 @@ void phys_constraint_owner::add_constraint_info(phys_constraint *constraint, phy
     }
 }
 
-// @address 0x644458 ?sub_constraint_info@phys_constraint_owner@@QAAXPAVphys_constraint@@AAUphys_constraint_info@@@Z
+// @address 0x65a658 ?sub_constraint_info@phys_constraint_owner@@QAAXPAVphys_constraint@@AAUphys_constraint_info@@@Z
 // 0x644458
 
-// @address 0x6444d0 ?add_constraint_to_locked_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
+// @address 0x65a6d0 ?add_constraint_to_locked_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
 // 0x6444d0
 void phys_world_op_util::add_constraint_to_locked_island(phys_world *world, phys_constraint *constraint)
 {
@@ -230,7 +230,7 @@ phys_constraint *phys_world_op_util::add_constraint_now(phys_world *world, phys_
     return constraint;
 }
 
-// @address 0x644590 ?remove_constraint_locked_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
+// @address 0x65a790 ?remove_constraint_locked_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
 // 0x644590
 void phys_world_op_util::remove_constraint_locked_island(phys_world *world, phys_constraint *constraint)
 {
@@ -279,7 +279,7 @@ void find_inactive_groups(const phys_union_find &union_find_checker,
     }
 }
 
-// @address 0x644788 ?find_inactive_and_estimate@@YAXABVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@HAAV?$phys_fixed_array@H@@2PAE@Z
+// @address 0x65a988 ?find_inactive_and_estimate@@YAXABVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@HAAV?$phys_fixed_array@H@@2PAE@Z
 // 0x644788
 void find_inactive_and_estimate(const phys_union_find &union_find_checker, const phys_array<phys_entity *> &entities, int union_group_count,
     phys_fixed_array<int> &groups_active, phys_fixed_array<int> &solver_sizes, unsigned char *flags)
@@ -298,7 +298,7 @@ void find_inactive_and_estimate(const phys_union_find &union_find_checker, const
     }
 }
 
-// @address 0x644858 ?estimate_solver_size@@YAXABVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@HAAV?$phys_fixed_array@H@@2@Z
+// @address 0x65aa58 ?estimate_solver_size@@YAXABVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@HAAV?$phys_fixed_array@H@@2@Z
 void estimate_solver_size(const phys_union_find &union_find_checker, const phys_array<phys_entity *> &entities, int union_group_count,
     phys_fixed_array<int> &groups_active,
     phys_fixed_array<int> &solver_sizes)
@@ -313,7 +313,7 @@ void estimate_solver_size(const phys_union_find &union_find_checker, const phys_
     }
 }
 
-// @address 0x6448e0 ?validate_world@phys_world_op_util@@SAXPAVphys_world@@@Z
+// @address 0x65aae0 ?validate_world@phys_world_op_util@@SAXPAVphys_world@@@Z
 // 0x6448e0
 void phys_world_op_util::validate_world(phys_world *world)
 {
@@ -325,7 +325,7 @@ void phys_world_op_util::validate_world(phys_world *world)
     (world->m_fixed_island)->is_valid_aabb();
 }
 
-// @address 0x644960 ?detach_fixed_partner_agents@phys_world_op_util@@CAXAAUphys_pair_agent_track@@PAVphys_entity@@0W4motion_kind@phys_motion@@@Z
+// @address 0x65ab60 ?detach_fixed_partner_agents@phys_world_op_util@@CAXAAUphys_pair_agent_track@@PAVphys_entity@@0W4motion_kind@phys_motion@@@Z
 void phys_world_op_util::detach_fixed_partner_agents(phys_pair_agent_track &track_to_scan,
     phys_entity *entity,
     phys_pair_agent_track &removed_agents,
@@ -350,7 +350,7 @@ void phys_world_op_util::detach_fixed_partner_agents(phys_pair_agent_track &trac
     }
 }
 
-// @address 0x644a78 ?remove_island_from_dirty_list@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x65ac78 ?remove_island_from_dirty_list@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 // 0x644a78
 void phys_world_op_util::remove_island_from_dirty_list(phys_world *world, phys_island *island)
 {
@@ -360,7 +360,7 @@ void phys_world_op_util::remove_island_from_dirty_list(phys_world *world, phys_i
     }
 }
 
-// @address 0x644a20 ?less_island_ptr@@YA?AVphys_bool@@PBVphys_island@@0@Z
+// @address 0x65ac20 ?less_island_ptr@@YA?AVphys_bool@@PBVphys_island@@0@Z
 static phys_bool less_island_ptr(const phys_island *a, const phys_island *b)
 {
     if (b == 0) return phys_bool(false);
@@ -368,7 +368,7 @@ static phys_bool less_island_ptr(const phys_island *a, const phys_island *b)
     return phys_bool(a->m_island_entities[0]->m_entity_uid < b->m_island_entities[0]->m_entity_uid);
 }
 
-// @address 0x644aa0 ?add_entity_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@W4phys_entity_activation@@@Z
+// @address 0x65aca0 ?add_entity_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@W4phys_entity_activation@@@Z
 void phys_world_op_util::add_entity_island(phys_world *world, phys_entity *entity, phys_entity_activation initial_activation)
 {
     entity->m_world = world;
@@ -411,7 +411,7 @@ void phys_world_op_util::add_entity_island(phys_world *world, phys_entity *entit
     island->m_split_check_frames = (unsigned char)entity->m_entity_uid;
 }
 
-// @address 0x644c70 ?detach_actions_fixed_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@AAV?$phys_array@PAVphys_action@@@@@Z
+// @address 0x65ae70 ?detach_actions_fixed_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@AAV?$phys_array@PAVphys_action@@@@@Z
 // 0x644c70
 void phys_world_op_util::detach_actions_fixed_island(phys_world *world, phys_entity *entity, phys_array<phys_action *> &removed_actions)
 {
@@ -428,7 +428,7 @@ void phys_world_op_util::detach_actions_fixed_island(phys_world *world, phys_ent
     }
 }
 
-// @address 0x644da0 ?remove_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x65afa0 ?remove_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 void phys_world_op_util::remove_island(phys_world *world, phys_island *island)
 {
     if (!island->m_in_active_islands) {
@@ -448,7 +448,7 @@ void phys_world_op_util::remove_island(phys_world *world, phys_island *island)
     }
 }
 
-// @address 0x644e60 ?detach_constraints@phys_world_op_util@@CAXPAVphys_entity@@AAV?$phys_array@PAVphys_constraint@@@@@Z
+// @address 0x65b060 ?detach_constraints@phys_world_op_util@@CAXPAVphys_entity@@AAV?$phys_array@PAVphys_constraint@@@@@Z
 void phys_world_op_util::detach_constraints(phys_entity *entity, phys_array<phys_constraint *> &removed_constraints)
 {
     phys_world *world = entity->m_world;
@@ -491,7 +491,7 @@ static __forceinline void sort_big_island_to_front(phys_world *world, phys_islan
     }
 }
 
-// @address 0x645050 ?activate_island_internal@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x65b250 ?activate_island_internal@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 void phys_world_op_util::activate_island_internal(phys_world *world, phys_island *island)
 {
     world->m_inactive_islands[island->m_storage_idx] =
@@ -521,7 +521,7 @@ void phys_world_op_util::activate_island_internal(phys_world *world, phys_island
 }
 
 // 0x645238
-// @address 0x645238 ?deactivate_island_internal@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x65b438 ?deactivate_island_internal@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 void phys_world_op_util::deactivate_island_internal(phys_world *world, phys_island *island)
 {
     phys_step_info *step_info = &world->m_dynamics_step_info.m_step_info;
@@ -552,7 +552,7 @@ void phys_world_op_util::deactivate_island_internal(phys_world *world, phys_isla
     world->check_determinism();
 }
 
-// @address 0x6453c8 ?mark_island_inactive@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x65b5c8 ?mark_island_inactive@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 // 0x6453c8
 void phys_world_op_util::mark_island_inactive(phys_world *world, phys_island *island)
 {
@@ -560,7 +560,7 @@ void phys_world_op_util::mark_island_inactive(phys_world *world, phys_island *is
     put_island_on_dirty_list(world, island);
 }
 
-// @address 0x645458 ?mark_island_inactive_mt@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x65b658 ?mark_island_inactive_mt@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 void phys_world_op_util::mark_island_inactive_mt(phys_world *world, phys_island *island)
 {
     island->m_active = 0;
@@ -574,7 +574,7 @@ void phys_world_op_util::mark_island_inactive_mt(phys_world *world, phys_island 
     leave_island_lock(world->m_island_dirty_lock);
 }
 
-// @address 0x645520 ?mark_island_active@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x65b720 ?mark_island_active@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 // 0x645520
 void phys_world_op_util::mark_island_active(phys_world *world, phys_island *island)
 {
@@ -584,7 +584,7 @@ void phys_world_op_util::mark_island_active(phys_world *world, phys_island *isla
     put_island_on_dirty_list(world, island);
 }
 
-// @address 0x645a08 ?remove_entity_from_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
+// @address 0x65bc08 ?remove_entity_from_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
 // 0x645a08
 void phys_world_op_util::remove_entity_from_island(phys_world *world, phys_entity *entity)
 {
@@ -598,7 +598,7 @@ void phys_world_op_util::remove_entity_from_island(phys_world *world, phys_entit
 }
 
 // 0x646698
-// @address 0x646698 ?cleanup_dirty_islands@phys_world_op_util@@SAXPAVphys_world@@@Z
+// @address 0x65c898 ?cleanup_dirty_islands@phys_world_op_util@@SAXPAVphys_world@@@Z
 void phys_world_op_util::cleanup_dirty_islands(phys_world *world)
 {
     if (world->m_dirty_islands.getSize() > 1)
@@ -629,7 +629,7 @@ void phys_world_op_util::cleanup_dirty_islands(phys_world *world)
     }
 }
 
-// @address 0x646838 ?update_entity_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
+// @address 0x65ca38 ?update_entity_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
 void phys_world_op_util::update_entity_broadphase(phys_world *world, phys_entity *entity)
 {
     if (world->critical_ops_locked()) {
@@ -662,7 +662,7 @@ void phys_world_op_util::update_entity_broadphase(phys_world *world, phys_entity
     world->unlock_and_flush_ops();
 }
 
-// @address 0x646b90 ?add_entity_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
+// @address 0x65cd90 ?add_entity_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
 void phys_world_op_util::add_entity_broadphase(phys_world *world, phys_entity *entity)
 {
     phys_linked_collider *collidable = entity->get_linked_collider();
@@ -682,7 +682,7 @@ void phys_world_op_util::add_entity_broadphase(phys_world *world, phys_entity *e
     }
 }
 
-// @address 0x646d48 ?add_volume_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
+// @address 0x65cf48 ?add_volume_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
 void phys_world_op_util::add_volume_broadphase(phys_world *world, phys_volume *phantom)
 {
     phys_broadphase_local_array<phys_broadphase_handle_pair> new_pairs(world->m_broadphase_query_size);
@@ -698,7 +698,7 @@ void phys_world_op_util::add_volume_broadphase(phys_world *world, phys_volume *p
     }
 }
 
-// @address 0x646ed8 ?remove_entity_from_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
+// @address 0x65d0d8 ?remove_entity_from_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
 void phys_world_op_util::remove_entity_from_broadphase(phys_world *world, phys_entity *entity)
 {
     phys_linked_collider *collidable = entity->get_linked_collider();
@@ -712,7 +712,7 @@ void phys_world_op_util::remove_entity_from_broadphase(phys_world *world, phys_e
     }
 }
 
-// @address 0x647080 ?remove_volume_from_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
+// @address 0x65d280 ?remove_volume_from_broadphase@phys_world_op_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
 void phys_world_op_util::remove_volume_from_broadphase(phys_world *world, phys_volume *phantom)
 {
     phys_local_array<phys_broadphase_handle_pair> sweep_removed_pairs(world->m_broadphase_query_size);
@@ -722,7 +722,7 @@ void phys_world_op_util::remove_volume_from_broadphase(phys_world *world, phys_v
             ->remove_handle_pairs((phys_typed_broadphase_pair *)(&sweep_removed_pairs[0]), sweep_removed_pairs.getSize());
 }
 
-// @address 0x6471e8 ?detach_actions_dynamic_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@AAV?$phys_array@PAVphys_action@@@@@Z
+// @address 0x65d3e8 ?detach_actions_dynamic_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@AAV?$phys_array@PAVphys_action@@@@@Z
 // 0x6471e8
 void phys_world_op_util::detach_actions_dynamic_island(phys_world *world, phys_entity *entity, phys_array<phys_action *> &removed_actions)
 {
@@ -748,7 +748,7 @@ void phys_world_op_util::detach_actions_dynamic_island(phys_world *world, phys_e
     }
 }
 
-// @address 0x646120 ?merge_two_islands@phys_world_op_util@@SAPAVphys_island@@PAVphys_world@@PAV2@1@Z
+// @address 0x65c320 ?merge_two_islands@phys_world_op_util@@SAPAVphys_island@@PAVphys_world@@PAV2@1@Z
 phys_island *phys_world_op_util::merge_two_islands(phys_world *world, phys_island *island_a, phys_island *island_b)
 {
     if (island_a->m_island_entities.getSize() <= island_b->m_island_entities.getSize()) {
@@ -867,7 +867,7 @@ phys_island *phys_world_op_util::merge_two_islands(phys_world *world, phys_islan
     return island_a;
 }
 
-// @address 0x6473c0 ?merge_islands@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@1@Z
+// @address 0x65d5c0 ?merge_islands@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@1@Z
 // 0x6473c0
 void phys_world_op_util::merge_islands(phys_world *world, phys_entity *listener_entity_a, phys_entity *listener_entity_b)
 {
@@ -883,7 +883,7 @@ void phys_world_op_util::merge_islands(phys_world *world, phys_entity *listener_
     merge_two_islands(world, island_a, island_b);
 }
 
-// @address 0x647428 ?add_actions_to_entity_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@AAV?$phys_array@PAVphys_action@@@@@Z
+// @address 0x65d628 ?add_actions_to_entity_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_entity@@AAV?$phys_array@PAVphys_action@@@@@Z
 // 0x647428
 void phys_world_op_util::add_actions_to_entity_island(phys_world *world, phys_entity *entity, phys_array<phys_action *> &actions)
 {
@@ -910,7 +910,7 @@ void phys_world_op_util::add_actions_to_entity_island(phys_world *world, phys_en
 }
 
 // 0x648688
-// @address 0x648688 ?split_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x65e888 ?split_island@phys_world_op_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 void phys_world_op_util::split_island(phys_world *world, phys_island *cur_island)
 {
     phys_island *cur = (phys_island *)cur_island;
@@ -931,7 +931,7 @@ void phys_world_op_util::split_island(phys_world *world, phys_island *cur_island
     }
 }
 
-// @address 0x648770 ?split_islands@phys_world_op_util@@SAXPAVphys_world@@@Z
+// @address 0x65e970 ?split_islands@phys_world_op_util@@SAXPAVphys_world@@@Z
 // 0x648770
 void phys_world_op_util::split_islands(phys_world *world)
 {
@@ -984,12 +984,12 @@ template void phys_algorithm::quick_sort_recursive<phys_entity *, phys_bool (*)(
     phys_entity **, int, int, phys_bool (*)(const phys_entity *, const phys_entity *));
 #endif
 
-// @address 0x648df0 ?get_sector_size@phys_pair_agent_track@@QBAHH@Z
+// @address 0x65eff0 ?get_sector_size@phys_pair_agent_track@@QBAHH@Z
 // 0x648df0
 
-// @address 0x648e10 ??4phys_motion_state@@QAAAAV0@ABV0@@Z
+// @address 0x65f010 ??4phys_motion_state@@QAAAAV0@ABV0@@Z
 // 0x648e10
-// match: 0x6455c0: inline keeps replaceMotionObject saving r23-r31; out of line it saves r24-r31 and every argument register moves up by one
+// match: 0x65b7c0: inline keeps replaceMotionObject saving r23-r31; out of line it saves r24-r31 and every argument register moves up by one
 #if defined(_XBOX) && !defined(__clang__)
 inline phys_motion_state &phys_motion_state::operator=(const phys_motion_state &other)
 #else
@@ -1060,7 +1060,7 @@ static __forceinline void phys_identify_deactivated_subgroups(phys_union_find &u
     }
     union_find_checker.reindex_groups(is_body_active, output_group_cnt, group_size_list);
 }
-// @address 0x645a98 ?find_sleeping_subgroups@@YAXAAVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@PBVphys_world@@AAV?$phys_array@H@@AAV?$phys_fixed_array@C@@@Z
+// @address 0x65bc98 ?find_sleeping_subgroups@@YAXAAVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@PBVphys_world@@AAV?$phys_array@H@@AAV?$phys_fixed_array@C@@@Z
 void find_sleeping_subgroups(phys_union_find &union_find_checker, const phys_array<phys_entity *> &entities, const phys_world *world,
     phys_array<int> &group_size_list, phys_fixed_array<signed char> &group_sparse)
 {
@@ -1099,7 +1099,7 @@ static __forceinline void phys_approx_solver_size(
             phys_entity *entity = entities[i];
             int group = union_find_checker.m_node_parents[i];
             is_body_active[group] = 1;
-            // match: 0x647638: retain the estimate in the accumulation expression for operand ranking.
+            // match: 0x65d838: retain the estimate in the accumulation expression for operand ranking.
             sizes[group] += phys_world_op_util::estimate_island_size(1, entity->get_constraint_masters().getSize());
         }
     }
@@ -1160,7 +1160,7 @@ static __forceinline void phys_merge_small_subgroups(phys_world *world, phys_uni
     }
     union_find_checker.reindex_groups(is_body_active, output_group_cnt, group_size_list);
 }
-// @address 0x645cd8 ?merge_small_subgroups@@YAXPAVphys_world@@AAVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@AAV?$phys_array@H@@AAV?$phys_fixed_array@C@@@Z
+// @address 0x65bed8 ?merge_small_subgroups@@YAXPAVphys_world@@AAVphys_union_find@@ABV?$phys_array@PAVphys_entity@@@@AAV?$phys_array@H@@AAV?$phys_fixed_array@C@@@Z
 void merge_small_subgroups(phys_world *world, phys_union_find &union_find_checker, const phys_array<phys_entity *> &entities, phys_array<int> &group_sizes,
     phys_fixed_array<signed char> &subgroup_active)
 {
@@ -1229,7 +1229,7 @@ void merge_small_subgroups(phys_world *world, phys_union_find &union_find_checke
     PHYS_WORLD_OP_UTIL_DEALLOCATE_STACK(sizes);
 }
 
-// @address 0x647638 ?split_island@phys_world_op_util@@SAXPAVphys_island@@PAVphys_world@@AAV?$phys_array@PAVphys_island@@@@PAV?$phys_array@PAVphys_entity@@@@@Z
+// @address 0x65d838 ?split_island@phys_world_op_util@@SAXPAVphys_island@@PAVphys_world@@AAV?$phys_array@PAVphys_island@@@@PAV?$phys_array@PAVphys_entity@@@@@Z
 void phys_world_op_util::split_island(
     phys_island *cur_island, phys_world *world, phys_array<phys_island *> &new_islands_out, phys_array<phys_entity *> *old_entities_out)
 {
@@ -1400,7 +1400,7 @@ void phys_world_op_util::split_island(
         islands[i]->m_split_check_frames = cur_island->m_split_check_frames + (unsigned char)i;
 }
 
-// @address 0x6455c0 ?replace_motion_object@phys_world_op_util@@CAXPAVphys_rigid_body@@W4motion_kind@phys_motion@@Vphys_bool@@2PAVphys_world@@@Z
+// @address 0x65b7c0 ?replace_motion_object@phys_world_op_util@@CAXPAVphys_rigid_body@@W4motion_kind@phys_motion@@Vphys_bool@@2PAVphys_world@@@Z
 void phys_world_op_util::replace_motion_object(
     phys_rigid_body *body, phys_motion::motion_kind new_motion_kind, phys_bool new_state_needs_inertia, phys_bool old_state_needs_inertia, phys_world *world)
 {
@@ -1484,7 +1484,7 @@ void phys_world_op_util::replace_motion_object(
     }
 }
 
-// @address 0x6487d8 ?set_rigid_body_motion_type@phys_world_op_util@@SAXPAVphys_rigid_body@@W4motion_kind@phys_motion@@W4phys_entity_activation@@W4phys_entity_filter_update_mode@@@Z
+// @address 0x65e9d8 ?set_rigid_body_motion_type@phys_world_op_util@@SAXPAVphys_rigid_body@@W4motion_kind@phys_motion@@W4phys_entity_activation@@W4phys_entity_filter_update_mode@@@Z
 void phys_world_op_util::set_rigid_body_motion_type(phys_rigid_body *body, phys_motion::motion_kind new_motion_kind,
     phys_entity_activation preferred_activation, phys_entity_filter_update_mode filter_update_mode)
 {
@@ -1547,7 +1547,7 @@ void phys_world_op_util::set_rigid_body_motion_type(phys_rigid_body *body, phys_
             world->m_critical_ops_lock_count--;
         }
         world->refilter_entity(body, filter_update_mode, PHYS_UPDATE_FILTER_PROCESS_COMPOUND_SHAPES);
-        // match: 0x6487d8: copying a typed false value lets the pending-operation guard fold away.
+        // match: 0x65e9d8: copying a typed false value lets the pending-operation guard fold away.
         world->m_block_pending_ops = phys_bool(false);
         if (world->m_critical_ops_lock_count == 0 && world->m_pending_op_count)
             world->try_execute_pending_ops();

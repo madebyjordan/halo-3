@@ -12,7 +12,7 @@
 #include "interface/c_gui_widget.h"
 
 
-// @address 0x4b9c70 ?post_initialize@c_start_menu_settings_controls_button@@UAAXXZ
+// @address 0x4d1a18 ?post_initialize@c_start_menu_settings_controls_button@@UAAXXZ
 void c_start_menu_settings_controls_button::post_initialize()
 {
     c_gui_screen_widget *screen = this;
@@ -26,7 +26,7 @@ void c_start_menu_settings_controls_button::post_initialize()
     c_gui_screen_widget::post_initialize();
 }
 
-// @address 0x4b9cf0 ?handle_controller_input_message@c_start_menu_settings_controls_button@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d1a98 ?handle_controller_input_message@c_start_menu_settings_controls_button@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_settings_controls_button::handle_controller_input_message(const c_controller_input_message *message)
 {
     c_gui_screen_widget *screen = this;

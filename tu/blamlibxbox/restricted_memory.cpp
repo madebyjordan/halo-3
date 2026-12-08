@@ -15,7 +15,7 @@
 #include "cseries/pointer_utilities.h"
 #include "cache/restricted_memory_regions.h"
 
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
 
 // If the index is valid, decrement its lock count and call the native
 // critical-section release (read_write_lock.cpp has the same inline expansion).
@@ -28,10 +28,10 @@ static __forceinline void restricted_memory_critical_section_leave(long index)
     }
 }
 
-// @address 0x142278 ?internal_critical_section_try_and_enter@@YA_NJ@Z
-// @address 0x5a18c0 restricted_memory_copy_aligned_blocks
-// @address 0x5a1c50 restricted_memory_copy_unaligned_blocks
-// @address 0x142210 ?try_and_lock@c_restricted_section@@AAAPAXXZ
+// @address 0x1522e8 ?internal_critical_section_try_and_enter@@YA_NJ@Z
+// @address 0x5b7a60 restricted_memory_copy_aligned_blocks
+// @address 0x5b7df0 restricted_memory_copy_unaligned_blocks
+// @address 0x152280 ?try_and_lock@c_restricted_section@@AAAPAXXZ
 void *c_restricted_section::try_and_lock()
 {
     void *result = 0;
@@ -42,14 +42,14 @@ void *c_restricted_section::try_and_lock()
     return result;
 }
 
-// @address 0x1d5488 ?unlock@c_restricted_section@@AAAXXZ
+// @address 0x1e52e0 ?unlock@c_restricted_section@@AAAXXZ
 void c_restricted_section::unlock()
 {
     m_owner_thread = -1;
     restricted_memory_critical_section_leave(m_critical_section);
 }
 
-// @address 0x1d54e8 ??0c_restricted_memory@@QAA@XZ
+// @address 0x1e5340 ??0c_restricted_memory@@QAA@XZ
 c_restricted_memory::c_restricted_memory()
     : m_primary_locked(0), m_mirror_locked(0),
       m_primary_readers(0), m_mirror_readers(0),
@@ -66,7 +66,7 @@ c_restricted_memory::c_restricted_memory()
     }
 }
 
-// @address 0x1d5600 ?add_mirror@c_restricted_memory@@QAAXPAVc_restricted_section@@@Z
+// @address 0x1e5458 ?add_mirror@c_restricted_memory@@QAAXPAVc_restricted_section@@@Z
 void c_restricted_memory::add_mirror(c_restricted_section *mirror_section)
 {
     if (m_critical_section != -1)
@@ -78,7 +78,7 @@ void c_restricted_memory::add_mirror(c_restricted_section *mirror_section)
     restricted_memory_critical_section_leave(m_critical_section);
 }
 
-// @address 0x1d5708 ?uninitialize@c_restricted_memory@@AAAXXZ
+// @address 0x1e5560 ?uninitialize@c_restricted_memory@@AAAXXZ
 void c_restricted_memory::uninitialize()
 {
   if ((m_internal_flags & 1) != 0) {
@@ -109,7 +109,7 @@ void c_restricted_memory::uninitialize()
   }
 }
 
-// @address 0x1d5888 ?mirror_contents@c_restricted_memory@@QAA_NXZ
+// @address 0x1e56e0 ?mirror_contents@c_restricted_memory@@QAA_NXZ
 bool c_restricted_memory::mirror_contents()
 {
     bool result = false;
@@ -150,7 +150,7 @@ bool c_restricted_memory::mirror_contents()
     return result;
 }
 
-// @address 0x1d5a08 ?internal_lock_mirror@c_restricted_memory@@AAAPAX_N@Z
+// @address 0x1e5860 ?internal_lock_mirror@c_restricted_memory@@AAAPAX_N@Z
 void *c_restricted_memory::internal_lock_mirror(bool wait)
 {
     long mirror_index = m_mirror_readers.peek() % m_mirror_count;
@@ -171,7 +171,7 @@ void *c_restricted_memory::internal_lock_mirror(bool wait)
     return result;
 }
 
-// @address 0x1d5b30 ?internal_unlock_mirror@c_restricted_memory@@AAAX_N@Z
+// @address 0x1e5988 ?internal_unlock_mirror@c_restricted_memory@@AAAX_N@Z
 void c_restricted_memory::internal_unlock_mirror(bool clear)
 {
     m_primary_locked.peek();
@@ -185,7 +185,7 @@ void c_restricted_memory::internal_unlock_mirror(bool clear)
 }
 
 // Appends a field aligned to 1 << alignment_bits bytes and returns its index.
-// @address 0x1d5be0 ?add_member@c_restricted_memory@@QAAJPBD0IJP6AXPAX@Z22@Z
+// @address 0x1e5a38 ?add_member@c_restricted_memory@@QAAJPBD0IJP6AXPAX@Z22@Z
 long c_restricted_memory::add_member(const char *name, const char *type, unsigned int size, long alignment_bits,
                  field_proc_t construct, field_proc_t pre_overwrite, field_proc_t post_copy)
 {
@@ -213,7 +213,7 @@ long c_restricted_memory::add_member(const char *name, const char *type, unsigne
 }
 
 // Updates each registered member's user address. March 8296c938 has one index local.
-// @address 0x1d5cf0 ?set_user_addresses_internal@c_restricted_memory@@AAAXPAE@Z
+// @address 0x1e5b48 ?set_user_addresses_internal@c_restricted_memory@@AAAXPAE@Z
 void c_restricted_memory::set_user_addresses_internal(unsigned char *address)
 {
   for (unsigned long member_index = 0; member_index < m_registered_member_count; member_index++) {
@@ -223,7 +223,7 @@ void c_restricted_memory::set_user_addresses_internal(unsigned char *address)
   }
 }
 
-// @address 0x1d5d50 ?clear_user_addresses_internal@c_restricted_memory@@AAAXXZ
+// @address 0x1e5ba8 ?clear_user_addresses_internal@c_restricted_memory@@AAAXXZ
 void c_restricted_memory::clear_user_addresses_internal()
 {
     for (unsigned long member_index = 0; member_index < m_registered_member_count; member_index++)
@@ -235,7 +235,7 @@ void c_restricted_memory::clear_user_addresses_internal()
 }
 
 
-// @address 0x1d6d48 ?restricted_region_unlock_primary@@YAXJ@Z
+// @address 0x1e6ba0 ?restricted_region_unlock_primary@@YAXJ@Z
 void restricted_region_unlock_primary(long index)
 {
     c_restricted_memory *region = &g_restricted_regions[index];
@@ -243,7 +243,7 @@ void restricted_region_unlock_primary(long index)
     region->clear_user_addresses_internal();
     region->m_primary_section->unlock();
 }
-// @address 0x142338 restricted_memory_copy
+// @address 0x1523a8 restricted_memory_copy
 extern "C" void *restricted_memory_copy(void *destination, const void *source, unsigned int size)
 {
     unsigned int offset = (0 - address_from_pointer(destination)) & 127;

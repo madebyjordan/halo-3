@@ -10,10 +10,10 @@
 #include "interface/gui_selected_items.h"
 #include "interface/gui_simple_selected_item.h"
 #include "interface/gui_selected_items_difficulty.h"
-// @address 0x4eb848 ?get_column_names@c_gui_difficulty_category_datasource@@UAAXQAJPAJ@Z
-// @address 0x4eb8b8 ?get_integer_value@c_gui_difficulty_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4eb9a8 ?get_string_id_value@c_gui_difficulty_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4eb608 ?find_title_and_description@c_gui_difficulty_selected_item@@SA_NW4e_campaign_difficulty_level@@PAV?$c_static_wchar_string@$0EAA@@@1@Z
+// @address 0x505650 ?get_column_names@c_gui_difficulty_category_datasource@@UAAXQAJPAJ@Z
+// @address 0x5056c0 ?get_integer_value@c_gui_difficulty_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x5057b0 ?get_string_id_value@c_gui_difficulty_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x505410 ?find_title_and_description@c_gui_difficulty_selected_item@@SA_NW4e_campaign_difficulty_level@@PAV?$c_static_wchar_string@$0EAA@@@1@Z
 
 enum
 {
@@ -36,49 +36,49 @@ struct s_gui_selected_item_file_info
     long size;
 };
 
-// @address 0x2219b0 ?get_location@c_gui_simple_selected_item@@UBA?AW4e_gui_selected_item_location@@XZ
+// @address 0x2324f8 ?get_location@c_gui_simple_selected_item@@UBA?AW4e_gui_selected_item_location@@XZ
 e_gui_selected_item_location c_gui_simple_selected_item::get_location() const
 {
     return m_location;
 }
 
-// @address 0x221ab8 ?get_title@c_gui_simple_selected_item@@UBAPB_WXZ
+// @address 0x232600 ?get_title@c_gui_simple_selected_item@@UBAPB_WXZ
 const wchar_t *c_gui_simple_selected_item::get_title() const
 {
     return m_metadata.name;
 }
 
-// @address 0x221ac0 ?get_description@c_gui_simple_selected_item@@UBAPB_WXZ
+// @address 0x232608 ?get_description@c_gui_simple_selected_item@@UBAPB_WXZ
 const wchar_t *c_gui_simple_selected_item::get_description() const
 {
     return m_metadata.description;
 }
 
-// @address 0x221998 ?is_valid@c_gui_simple_selected_item@@UBA_NXZ
+// @address 0x2324e0 ?is_valid@c_gui_simple_selected_item@@UBA_NXZ
 bool c_gui_simple_selected_item::is_valid() const
 {
     return m_type != _gui_selected_item_none;
 }
 
-// @address 0x221b20 ?get_flag14@c_gui_simple_selected_item@@UBA_NXZ
+// @address 0x232668 ?get_flag14@c_gui_simple_selected_item@@UBA_NXZ
 bool c_gui_simple_selected_item::get_flag14() const
 {
     return m_flag14;
 }
 
-// @address 0x221b28 ?get_enabled@c_gui_simple_selected_item@@UBA_NXZ
+// @address 0x232670 ?get_enabled@c_gui_simple_selected_item@@UBA_NXZ
 bool c_gui_simple_selected_item::get_enabled() const
 {
     return m_flag15;
 }
 
-// @address 0x221b30 ?get_corrupt@c_gui_simple_selected_item@@UBA_NXZ
+// @address 0x232678 ?get_corrupt@c_gui_simple_selected_item@@UBA_NXZ
 bool c_gui_simple_selected_item::get_corrupt() const
 {
     return m_flag16;
 }
 
-// @address 0x221b38 gui_selected_item_get_file_info
+// @address 0x232680 gui_selected_item_get_file_info
 extern "C" void gui_selected_item_get_file_info(void *item, long type, s_gui_selected_item_file_info *info)
 {
     (void)item;
@@ -92,7 +92,7 @@ extern "C" void gui_selected_item_get_file_info(void *item, long type, s_gui_sel
     info->valid = 0;
 }
 
-// @address 0x4e9020 ?get_current_item_count_internal@c_gui_roster_data@@MAAJXZ
+// @address 0x502ca0 ?get_current_item_count_internal@c_gui_roster_data@@MAAJXZ
 long c_gui_roster_data::get_current_item_count_internal()
 {
     return m_player_count;
@@ -118,12 +118,12 @@ bool c_gui_difficulty_selected_item::find_title_and_description(
     return found;
 }
 
-// @address 0x56568 ??_7c_gui_difficulty_category_datasource@@6B@
-// @address 0x56c64 ??_7c_gui_difficulty_selected_item@@6B@
-// @address 0x4c0ee0 ??_Gc_gui_difficulty_category_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_gui_difficulty_category_datasource@@UAAPAXI@Z
+// @address 0x57450 ??_7c_gui_difficulty_category_datasource@@6B@
+// @address 0x57c0c ??_7c_gui_difficulty_selected_item@@6B@
+// @address 0x5040a8 ??_Gc_gui_difficulty_category_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_gui_difficulty_category_datasource@@UAAPAXI@Z
 
-// @address 0x4eb6c0 ??0c_gui_difficulty_category_datasource@@QAA@XZ
+// @address 0x5054c8 ??0c_gui_difficulty_category_datasource@@QAA@XZ
 c_gui_difficulty_category_datasource::c_gui_difficulty_category_datasource()
 {
     m_selected_item_count = 0;
@@ -134,7 +134,7 @@ long c_gui_difficulty_category_datasource::get_current_item_count_internal()
     return m_selected_item_count;
 }
 
-// @address 0x4eb758 ?initialize@c_gui_difficulty_category_datasource@@UAA_NJ@Z
+// @address 0x505560 ?initialize@c_gui_difficulty_category_datasource@@UAA_NJ@Z
 bool c_gui_difficulty_category_datasource::initialize(long name)
 {
     c_static_wchar_string<1024> difficulty_title;

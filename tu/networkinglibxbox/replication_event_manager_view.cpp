@@ -17,16 +17,16 @@
 #include "networking/network_configuration.h"
 #include "networking/replication/replication_event_manager.h"
 #include "networking/replication/replication_event_manager_view.h"
-// @address 0x419d68 ?reset@c_replication_event_manager_view@@QAAXXZ
-// @address 0x419f10 ?has_data_to_transmit@c_replication_event_manager_view@@EAA_NXZ
-// @address 0x42d380 ?terminator_required_bits@c_replication_event_manager_view@@EBAJXZ
-// @address 0x419f30 ?build_outgoing_requests@c_replication_event_manager_view@@EAAJPBXJPAUs_replication_outgoing_request@@@Z
-// @address 0x41a0f0 ?write_to_packet@c_replication_event_manager_view@@EAAXJJPBXJPAVc_bitstream@@J@Z
-// @address 0x41a340 ?write_terminator_to_packet@c_replication_event_manager_view@@EAAXJPAVc_bitstream@@@Z
-// @address 0x41a350 ?read_from_packet@c_replication_event_manager_view@@EAA?AW4e_network_read_result@@JPAVc_bitstream@@JPAUs_replication_incoming_request@@PAJ@Z
-// @address 0x41a568 ?notify_packet_acknowledged@c_replication_event_manager_view@@EAAXJ@Z
-// @address 0x41a570 ?notify_packet_retired@c_replication_event_manager_view@@EAAXJ_N@Z
-// @address 0x41a578 ?mark_packet_delivered@c_replication_event_manager_view@@AAAXJ_N@Z
+// @address 0x430870 ?reset@c_replication_event_manager_view@@QAAXXZ
+// @address 0x430a18 ?has_data_to_transmit@c_replication_event_manager_view@@EAA_NXZ
+// @address 0x55a910 ?terminator_required_bits@c_replication_event_manager_view@@EBAJXZ
+// @address 0x430a38 ?build_outgoing_requests@c_replication_event_manager_view@@EAAJPBXJPAUs_replication_outgoing_request@@@Z
+// @address 0x430bf8 ?write_to_packet@c_replication_event_manager_view@@EAAXJJPBXJPAVc_bitstream@@J@Z
+// @address 0x430e48 ?write_terminator_to_packet@c_replication_event_manager_view@@EAAXJPAVc_bitstream@@@Z
+// @address 0x430e58 ?read_from_packet@c_replication_event_manager_view@@EAA?AW4e_network_read_result@@JPAVc_bitstream@@JPAUs_replication_incoming_request@@PAJ@Z
+// @address 0x431070 ?notify_packet_acknowledged@c_replication_event_manager_view@@EAAXJ@Z
+// @address 0x431078 ?notify_packet_retired@c_replication_event_manager_view@@EAAXJ_N@Z
+// @address 0x431080 ?mark_packet_delivered@c_replication_event_manager_view@@AAAXJ_N@Z
 
 // the 64-bit window internals (no name in the March 2007 build)
 
@@ -110,7 +110,7 @@ long c_replication_event_manager_view::terminator_required_bits() const
     return 1;
 }
 
-// match: 0x419f30: __restrict hoists the requests word load above the fmuls; without it c2 reloads 4(r29) after the multiply
+// match: 0x430a38: __restrict hoists the requests word load above the fmuls; without it c2 reloads 4(r29) after the multiply
 long c_replication_event_manager_view::build_outgoing_requests(const void *data, long maximum_requests, s_replication_outgoing_request *__restrict requests)
 {
     long request_count = 0;
@@ -320,7 +320,7 @@ __forceinline void c_replication_event_manager::process_incoming_event(long even
     m_client->c_simulation_event_handler::process_incoming_event(event_type, entity_references, block_count, payload_blocks);
 }
 
-// @address 0x41a4b8 ?process_incoming_request@c_replication_event_manager_view@@EAAXPAUs_replication_incoming_request@@@Z
+// @address 0x430fc0 ?process_incoming_request@c_replication_event_manager_view@@EAAXPAUs_replication_incoming_request@@@Z
 void c_replication_event_manager_view::process_incoming_request(s_replication_incoming_request *request)
 {
     const long *entity_references = request->entity_references;

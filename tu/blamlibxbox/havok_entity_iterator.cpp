@@ -1,6 +1,6 @@
 // blamlibxbox/havok_entity_iterator.obj: from the records 0x106d08
 // @flags /TP /O2 /Oc
-// @address 0x106d08 ?next@c_havok_entity_iterator@@QAA_NXZ
+// @address 0x116bd0 ?next@c_havok_entity_iterator@@QAA_NXZ
 #include <ppcintrinsics.h>
 #include "phys/phys_island.h"
 #include "physics/havok_entity_iterator.h"

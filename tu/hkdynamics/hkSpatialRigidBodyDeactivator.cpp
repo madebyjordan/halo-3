@@ -1,14 +1,14 @@
 // hkdynamics/hkSpatialRigidBodyDeactivator.obj: from the records 0x64c2c0 0x64c2d8 0x64c2e0 0x64c388 0x64c4e8 0x64c508 0x64c3a8 0x64c448
 // @flags /TP /O2 /Oc
 #include "phys/phys_base_types.h"
-// @address 0x64c388 ?rotation_length_squared@@YAMABVphys_quat@@0@Z
-// @address 0x64c4e8 ?fixup_loaded_spatial_deactivator@@YAXPAX@Z
-// @address 0x64c2c0 ?destroy_loaded_spatial_body_deactivator@@YAXPAX@Z
-// @address 0x64c2d8 ?get_body_deactivator_type@phys_spatial_body_deactivator@@UBA?AW4sleep_detector_kind@phys_rigid_body_deactivator@@XZ
-// @address 0x64c508 ?get_spatial_deactivator_vtable@@YAPBXXZ
-// @address 0x64c2e0 ??0phys_spatial_body_deactivator@@QAA@XZ
-// @address 0x64c3a8 ?should_sleep_high_freq@phys_spatial_body_deactivator@@UAA?AVphys_bool@@PBVphys_entity@@@Z
-// @address 0x64c448 ?should_sleep_low_freq@phys_spatial_body_deactivator@@UAA?AVphys_bool@@PBVphys_entity@@@Z
+// @address 0x662588 ?rotation_length_squared@@YAMABVphys_quat@@0@Z
+// @address 0x6626e8 ?fixup_loaded_spatial_deactivator@@YAXPAX@Z
+// @address 0x6624c0 ?destroy_loaded_spatial_body_deactivator@@YAXPAX@Z
+// @address 0x6624d8 ?get_body_deactivator_type@phys_spatial_body_deactivator@@UBA?AW4sleep_detector_kind@phys_rigid_body_deactivator@@XZ
+// @address 0x662708 ?get_spatial_deactivator_vtable@@YAPBXXZ
+// @address 0x6624e0 ??0phys_spatial_body_deactivator@@QAA@XZ
+// @address 0x6625a8 ?should_sleep_high_freq@phys_spatial_body_deactivator@@UAA?AVphys_bool@@PBVphys_entity@@@Z
+// @address 0x662648 ?should_sleep_low_freq@phys_spatial_body_deactivator@@UAA?AVphys_bool@@PBVphys_entity@@@Z
 #include <vectorintrinsics.h>
 #include "phys/phys_spatial_body_deactivator.h"
 #include "phys/phys_math.h"

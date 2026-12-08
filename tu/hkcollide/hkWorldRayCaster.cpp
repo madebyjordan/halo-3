@@ -1,11 +1,11 @@
 // hkcollide/hkWorldRayCaster.obj: from the records 0x7040a8 0x704160 0x704218 0x7043e0 0x704488
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x7040a8 ?trace_ray@phys_world_ray_caster@@QAAXABVphys_broadphase@@ABUphys_world_ray_input@@PBVphys_collision_filter@@AAVphys_ray_hit_collector@@@Z
-// @address 0x704160 ?trace_ray@phys_world_ray_caster@@QAAXABVphys_broadphase@@ABUphys_world_ray_input@@PBVphys_collision_filter@@PADAAVphys_ray_hit_collector@@@Z
-// @address 0x704488 ?add_broadphase_handle@phys_world_ray_caster@@MAAMPBVphys_broadphase_handle@@H@Z
-// @address 0x7043e0 ?trace_rays_from_point@phys_world_ray_caster@@QAAXAAVphys_broadphase@@PBUphys_world_ray_input@@HPBVphys_collision_filter@@PADPAVphys_ray_hit_collector@@H@Z
-// @address 0x42d298 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
+// @address 0x71a270 ?trace_ray@phys_world_ray_caster@@QAAXABVphys_broadphase@@ABUphys_world_ray_input@@PBVphys_collision_filter@@AAVphys_ray_hit_collector@@@Z
+// @address 0x71a328 ?trace_ray@phys_world_ray_caster@@QAAXABVphys_broadphase@@ABUphys_world_ray_input@@PBVphys_collision_filter@@PADAAVphys_ray_hit_collector@@@Z
+// @address 0x71a650 ?add_broadphase_handle@phys_world_ray_caster@@MAAMPBVphys_broadphase_handle@@H@Z
+// @address 0x71a5a8 ?trace_rays_from_point@phys_world_ray_caster@@QAAXAAVphys_broadphase@@PBUphys_world_ray_input@@HPBVphys_collision_filter@@PADPAVphys_ray_hit_collector@@H@Z
+// @address 0x1c3400 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
 #define PHYS_CONFIG_SIMD 1
 #include "physics/havok_memory.h"
 #include "phys/phys_pair_agent_machine.h"
@@ -341,7 +341,7 @@
     PHYS_TIMER_END();
  }
 
-// @address 0x704218 ?trace_ray_group@phys_world_ray_caster@@QAAXAAVphys_broadphase@@PBUphys_world_ray_input@@HPBVphys_collision_filter@@PAVphys_ray_hit_collector@@H@Z
+// @address 0x71a3e0 ?trace_ray_group@phys_world_ray_caster@@QAAXAAVphys_broadphase@@PBUphys_world_ray_input@@HPBVphys_collision_filter@@PAVphys_ray_hit_collector@@H@Z
  void phys_world_ray_caster::trace_ray_group(phys_broadphase &broadphase, const phys_world_ray_input *ray_inputs, int ray_group_count,
     const phys_collision_filter *filter, phys_ray_hit_collector *cast_collector_base, int collector_stride)
  {

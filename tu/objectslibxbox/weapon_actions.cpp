@@ -25,13 +25,13 @@
 #include "cseries/cseries.h"
 #include "cseries/bit_operations.h"
 #include "units/unit_messages.h"
-// match: 0x37fae0: intrinsic pragma selects hardware rotate instruction
+// match: 0x395a00: intrinsic pragma selects hardware rotate instruction
 #pragma intrinsic(_rotl)
-// @address 0xa05d8 ?weapon_reloading@@YA_NJJPAF@Z
-// @address 0xdd5b0 ?motor_task_allow@@YA_NJW4e_action@@F@Z
-// @address 0x33e620 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x355a60 ?motor_task_interrupt@@YAXJFF@Z
-// @address 0xe8f00 ?motor_system_in_airborne_state@@YA_NJ@Z
+// @address 0xb03b8 ?weapon_reloading@@YA_NJJPAF@Z
+// @address 0xed400 ?motor_task_allow@@YA_NJW4e_action@@F@Z
+// @address 0x3544f0 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x36b938 ?motor_task_interrupt@@YAXJFF@Z
+// @address 0xf8d58 ?motor_system_in_airborne_state@@YA_NJ@Z
 #include "motor/motor_animation.h"
 #include "objects/objects.h"
 #include "simulation/game_interface/simulation_game_action.h"
@@ -181,7 +181,7 @@ static __forceinline void weapon_actions_weapon_unready(long weapon_index)
     weapon_reset(weapon_index);
 }
 
-// @address 0x37e8b0 ?unit_action_weapon_put_away_end@@YAXJ_N@Z
+// @address 0x3947d0 ?unit_action_weapon_put_away_end@@YAXJ_N@Z
 void unit_action_weapon_put_away_end(long unit_index, bool primary)
 {
     long hand = !primary;
@@ -201,7 +201,7 @@ void unit_action_weapon_put_away_end(long unit_index, bool primary)
     }
 }
 
-// @address 0x37eab0 ?unit_action_weapon_set_unarmed_animation@@YAXJ_N@Z
+// @address 0x3949d0 ?unit_action_weapon_set_unarmed_animation@@YAXJ_N@Z
 void unit_action_weapon_set_unarmed_animation(long unit_index, bool force)
 {
     long weapon_class = 1;
@@ -227,7 +227,7 @@ void unit_action_weapon_set_unarmed_animation(long unit_index, bool force)
     unit_animation_set_weapon(unit_index, weapon_class, weapon_type, force);
 }
 
-// @address 0x37ebc8 ?unit_action_weapon_switch_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x394ae8 ?unit_action_weapon_switch_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_weapon_switch_submit(long unit_index, const action_request *request)
 {
     unit_datum *unit = ((unit_datum *)object_get(unit_index));
@@ -261,7 +261,7 @@ bool unit_action_weapon_switch_submit(long unit_index, const action_request *req
     return result;
 }
 
-// @address 0x37ed30 ?unit_action_weapon_switch_interrupt@@YAXJW4e_action@@@Z
+// @address 0x394c50 ?unit_action_weapon_switch_interrupt@@YAXJW4e_action@@@Z
 void unit_action_weapon_switch_interrupt(long unit_index, e_action action)
 {
     bool primary = action == 54;
@@ -269,7 +269,7 @@ void unit_action_weapon_switch_interrupt(long unit_index, e_action action)
         unit_action_weapon_ready(unit_index, 226, true, false, primary);
 }
 
-// @address 0x37eda8 ?unit_action_weapon_switch_finished@@YAXJW4e_action@@@Z
+// @address 0x394cc8 ?unit_action_weapon_switch_finished@@YAXJW4e_action@@@Z
 void unit_action_weapon_switch_finished(long unit_index, e_action action)
 {
     bool primary = action == 54;
@@ -277,7 +277,7 @@ void unit_action_weapon_switch_finished(long unit_index, e_action action)
         unit_action_weapon_ready(unit_index, 226, false, false, primary);
 }
 
-// @address 0x37e6a8 unit_action_weapon_put_away_submit
+// @address 0x3945c8 unit_action_weapon_put_away_submit
 bool unit_action_weapon_put_away_submit(long unit_index, long action, bool immediate, bool simulated, bool flags, bool primary)
 {
     long weapon_index = weapon_actions_inventory_get_weapon(
@@ -334,7 +334,7 @@ bool unit_action_weapon_put_away_submit(long unit_index, long action, bool immed
     return result;
 }
 
-// @address 0x37ee20 unit_action_weapon_animation_submit
+// @address 0x394d40 unit_action_weapon_animation_submit
 extern "C" bool unit_action_weapon_animation_submit(long object_index, long *source)
 {
     long index = *source;
@@ -371,7 +371,7 @@ extern "C" bool unit_action_weapon_animation_submit(long object_index, long *sou
         config = 3;
         break;
     default:
-        // match: 0x37ee20: unreachable hint omits dead branch check
+        // match: 0x394d40: unreachable hint omits dead branch check
         __assume(0);
     }
     switch (index)
@@ -395,7 +395,7 @@ extern "C" bool unit_action_weapon_animation_submit(long object_index, long *sou
     case _action_secondary_weapon_overheat_loop: animation = 666; break;
     case _action_secondary_weapon_overheat_exit: animation = 667; break;
     default:
-        // match: 0x37ee20: unreachable hint omits dead branch check
+        // match: 0x394d40: unreachable hint omits dead branch check
         __assume(0);
     }
     c_motor_request request;
@@ -403,7 +403,7 @@ extern "C" bool unit_action_weapon_animation_submit(long object_index, long *sou
     return motor_system_submit(object_index, &request) != 0;
 }
 
-// @address 0x37eff0 unit_action_weapon_reaction_submit_helper
+// @address 0x394f10 unit_action_weapon_reaction_submit_helper
 extern "C" void unit_action_weapon_reaction_submit_helper(long index, long action)
 {
     float interpolation = 0.06666667f;
@@ -436,7 +436,7 @@ extern "C" void unit_action_weapon_reaction_submit_helper(long index, long actio
     motor_system_submit(index, &request);
 }
 
-// @address 0x37f0e0 ?unit_action_weapon_reload_submit@@YA_NJW4e_action@@JJ@Z
+// @address 0x395000 ?unit_action_weapon_reload_submit@@YA_NJW4e_action@@JJ@Z
 bool unit_action_weapon_reload_submit(long unit_index, e_action action, long weapon_set_index, long magazine_index)
 {
     bool result = false;
@@ -480,7 +480,7 @@ bool unit_action_weapon_reload_submit(long unit_index, e_action action, long wea
     return result;
 }
 
-// @address 0x37f2a0 ?unit_action_weapon_reload_submit_helper@@YA_NJPBUaction_request@@@Z
+// @address 0x3951c0 ?unit_action_weapon_reload_submit_helper@@YA_NJPBUaction_request@@@Z
 bool unit_action_weapon_reload_submit_helper(long unit_index, const action_request *request)
 {
     long action = request->action;
@@ -497,13 +497,13 @@ bool unit_action_weapon_reload_submit_helper(long unit_index, const action_reque
         magazine_index = 1;
         break;
     default:
-        // match: 0x37f2a0: unreachable hint omits dead branch check
+        // match: 0x3951c0: unreachable hint omits dead branch check
         __assume(0);
     }
     return unit_action_weapon_reload_submit(unit_index, (e_action)action, weapon_set_index, magazine_index);
 }
 
-// @address 0x37f2f0 ?unit_action_weapon_reload_update_helper@@YA_NJW4e_action@@@Z
+// @address 0x395210 ?unit_action_weapon_reload_update_helper@@YA_NJW4e_action@@@Z
 bool unit_action_weapon_reload_update_helper(long index, e_action action)
 {
     bool result = false;
@@ -519,7 +519,7 @@ bool unit_action_weapon_reload_update_helper(long index, e_action action)
         weapon = weapon_actions_inventory_get_weapon(index, ((unit_datum *)object_get(index))->unit.current_weapon_indices[1]);
         break;
     default:
-        // match: 0x37f2f0: unreachable hint omits dead branch check
+        // match: 0x395210: unreachable hint omits dead branch check
         __assume(0);
     }
     short magazine;
@@ -534,7 +534,7 @@ bool unit_action_weapon_reload_update_helper(long index, e_action action)
         magazine = 1;
         break;
     default:
-        // match: 0x37f2f0: unreachable hint omits dead branch check
+        // match: 0x395210: unreachable hint omits dead branch check
         __assume(0);
     }
     if (weapon != -1)
@@ -542,7 +542,7 @@ bool unit_action_weapon_reload_update_helper(long index, e_action action)
     return result;
 }
 
-// @address 0x37f398 ?unit_action_weapon_reload_interrupt_helper@@YAXJW4e_action@@@Z
+// @address 0x3952b8 ?unit_action_weapon_reload_interrupt_helper@@YAXJW4e_action@@@Z
 void unit_action_weapon_reload_interrupt_helper(long unit_index, e_action action)
 {
     unit_datum *unit = ((unit_datum *)object_get(unit_index));
@@ -598,7 +598,7 @@ static __forceinline long weapon_actions_get_default_markers_by_group(
     long count = 0;
     if (group_index != NONE)
     {
-        // match: 0x37f460: const reference binding preserves temporary lifetime
+        // match: 0x395380: const reference binding preserves temporary lifetime
         const unsigned long &absolute_index = (unsigned short)render_model_index;
         const render_model_definition *model = (const render_model_definition *)global_tag_instances[absolute_index].definition;
         const render_model_marker_group *group = &((const render_model_marker_group *)model->marker_groups.address)[group_index];
@@ -644,7 +644,7 @@ static __forceinline void weapon_actions_grenade_damage_owner_set(s_damage_owner
     damage_owner->team = (char)team;
 }
 
-// @address 0x37f460 unit_throw_grenade_create
+// @address 0x395380 unit_throw_grenade_create
 extern "C" bool unit_throw_grenade_create(long unit_index, long projectile_definition_index, long *projectile_index)
 {
     unit_datum *unit = ((unit_datum *)object_get(unit_index));
@@ -693,7 +693,7 @@ extern "C" bool unit_throw_grenade_create(long unit_index, long projectile_defin
     return result;
 }
 
-// @address 0x37f7b0 unit_throw_grenade
+// @address 0x3956d0 unit_throw_grenade
 extern "C" long unit_throw_grenade(long unit_index, const real_point3d *position, const real_vector3d *direction,
     const real_point3d *origin, const real_vector3d *forward, const real_vector3d *up, real_vector3d *velocity, bool primary, bool keep)
 {
@@ -772,7 +772,7 @@ extern "C" long unit_throw_grenade(long unit_index, const real_point3d *position
     return result;
 }
 
-// @address 0x37fae0 ?unit_get_inherited_velocity@@YA_NJ_NPBTreal_point3d@@PBTreal_vector3d@@PAT2@@Z
+// @address 0x395a00 ?unit_get_inherited_velocity@@YA_NJ_NPBTreal_point3d@@PBTreal_vector3d@@PAT2@@Z
 bool unit_get_inherited_velocity(long unit_index, bool inherit, const real_point3d *position, const real_vector3d *direction, real_vector3d *result)
 {
     biped_datum *object = (biped_datum *)object_get(unit_index);
@@ -821,7 +821,7 @@ static __forceinline s_grenade_definition *weapon_actions_grenade_definition_get
         : 0;
 }
 
-// @address 0x37fcc8 unit_throw_grenade_initiate
+// @address 0x395be8 unit_throw_grenade_initiate
 extern "C" void unit_throw_grenade_initiate(long unit_index, bool infinite)
 {
     long projectile_definition = -1;
@@ -869,9 +869,9 @@ extern "C" void unit_throw_grenade_initiate(long unit_index, bool infinite)
     }
 }
 
-// @rdata 0x82022514
+// @rdata 0x82022570
 static const float k_grenade_fumble_velocity_minimum = 0.6f;
-// @address 0x37fe68 ?unit_throw_grenade_release@@YAXJ_NPBTreal_point3d@@PBTreal_vector3d@@@Z
+// @address 0x395d88 ?unit_throw_grenade_release@@YAXJ_NPBTreal_point3d@@PBTreal_vector3d@@@Z
 void unit_throw_grenade_release(long unit_index, bool release, const real_point3d *position, const real_vector3d *direction)
 {
     unit_datum *unit = ((unit_datum *)object_get(unit_index));
@@ -982,7 +982,7 @@ void unit_throw_grenade_release(long unit_index, bool release, const real_point3
     }
 }
 
-// @address 0x380ab0 ?unit_action_throw_grenade_update@@YA_NJW4e_action@@@Z
+// @address 0x3969d0 ?unit_action_throw_grenade_update@@YA_NJW4e_action@@@Z
 bool unit_action_throw_grenade_update(long unit_index, e_action action)
 {
     bool result = true;
@@ -1011,7 +1011,7 @@ bool unit_action_throw_grenade_update(long unit_index, e_action action)
     return result;
 }
 
-// @address 0x380bc8 ?unit_action_throw_grenade_interrupt@@YAXJW4e_action@@@Z
+// @address 0x396ae8 ?unit_action_throw_grenade_interrupt@@YAXJW4e_action@@@Z
 void unit_action_throw_grenade_interrupt(long unit_index, e_action action)
 {
     unit_datum *unit = ((unit_datum *)object_get(unit_index));
@@ -1117,7 +1117,7 @@ static __forceinline bool weapon_actions_unit_is_dual_wielding(long unit_index)
     return result;
 }
 
-// @address 0x381990 ?unit_action_weapon_drop_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x3978b0 ?unit_action_weapon_drop_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_weapon_drop_submit(long unit_index, const action_request *request)
 {
     unit_datum *unit = ((unit_datum *)object_get(unit_index));
@@ -1169,7 +1169,7 @@ bool unit_action_weapon_drop_submit(long unit_index, const action_request *reque
     return result;
 }
 
-// @address 0x381b30 ?unit_action_weapon_pickup_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x397a50 ?unit_action_weapon_pickup_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_weapon_pickup_submit(long unit_index, const action_request *request)
 {
     item_datum *weapon = (item_datum *)object_get(request->weapon);
@@ -1260,7 +1260,7 @@ static __forceinline void weapon_actions_aim_assist_clear(s_aim_assist_targeting
     result->target_player_index = -1;
 }
 
-// @address 0xee150 ?unit_action_weapon_ready@@YAXJJ_N00@Z
+// @address 0xfe018 ?unit_action_weapon_ready@@YAXJJ_N00@Z
 void unit_action_weapon_ready(long unit_index, long animation, bool immediate, bool force, bool primary)
 {
     unit_datum *unit = ((unit_datum *)object_get(unit_index));
@@ -1404,7 +1404,7 @@ static __forceinline s_grenade_definition *weapon_actions_grenade_info_get(long 
     return block.count ? &((s_grenade_definition *)block.address)[grenade_type] : 0;
 }
 
-// @address 0x380470 ?unit_action_throw_grenade_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x396390 ?unit_action_throw_grenade_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_throw_grenade_submit(long unit_index, const action_request *request)
 {
     s_grenade_definition *grenades = 0;
@@ -1544,7 +1544,7 @@ bool unit_action_throw_grenade_submit(long unit_index, const action_request *req
     return result;
 }
 
-// @address 0x381cb8 ?unit_action_weapon_trade_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x397bd8 ?unit_action_weapon_trade_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_weapon_trade_submit(long unit_index, const action_request *request)
 {
     bool result = false;

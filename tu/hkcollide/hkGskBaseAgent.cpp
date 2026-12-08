@@ -1,9 +1,9 @@
 // hkcollide/hkGskBaseAgent.obj: from the records 0x63a130 0x63a138 0x63a158 0x63a178 0x63a1b0 0x63a2a0 0x63a348 0x63a4d0 0x63a608 0x63a880 0x63aa80
 // @compiler xdk6130
 // @flags /TP /O1 /Oc
-// @address 0x63a130 ?process_collision@phys_simplex_agent_base@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
-// @address 0x63a138 ?cleanup@phys_simplex_agent_base@@UAAXAAVphys_constraint_owner@@@Z
-// @address 0x63a2a0 ?compute_separating_normal@phys_simplex_agent_base@@KAXABVphys_collision_proxy@@0MAAVphys_simplex@@AAVphys_vec4@@@Z
+// @address 0x650330 ?process_collision@phys_simplex_agent_base@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x650338 ?cleanup@phys_simplex_agent_base@@UAAXAAVphys_constraint_owner@@@Z
+// @address 0x6504a0 ?compute_separating_normal@phys_simplex_agent_base@@KAXABVphys_collision_proxy@@0MAAVphys_simplex@@AAVphys_vec4@@@Z
 #include "phys/phys_agent.h"
 #include "phys/phys_simplex_out.h"
 #include "phys/phys_collectors.h"
@@ -23,13 +23,13 @@
 void phys_simplex_agent_base::process_collision(const phys_collision_proxy &, const phys_collision_proxy &,
     const phys_process_collision_input &, phys_process_collision_output &) {}
 void phys_simplex_agent_base::cleanup(phys_constraint_owner &) { delete this; }
-// @address 0x63a158 ?invalidate_sweep_info@phys_simplex_agent_base@@MAAXAAUphys_collision_input@@@Z
+// @address 0x650358 ?invalidate_sweep_info@phys_simplex_agent_base@@MAAXAAUphys_collision_input@@@Z
 void phys_simplex_agent_base::invalidate_sweep_info(phys_collision_input &)
 {
     m_separating_normal.set_zero4();
     m_separating_normal_time = -1.0f;
 }
-// @address 0x63a178 ?warp_time@phys_simplex_agent_base@@MAAXMMAAUphys_collision_input@@@Z
+// @address 0x650378 ?warp_time@phys_simplex_agent_base@@MAAXMMAAUphys_collision_input@@@Z
 void phys_simplex_agent_base::warp_time(float agent_old_time, float agent_new_time, phys_collision_input &)
 {
     if (m_separating_normal_time == agent_old_time) {
@@ -52,9 +52,9 @@ void phys_simplex_agent_base::compute_separating_normal(const phys_collision_pro
     normal_out(3) = simplex_separating_normal(3) - penetration_shape_a->get_convex_radius() - penetration_shape_b->get_convex_radius();
 }
 
-// match: 0x63a1b0: favor-speed boundary; without it five functions move, 0x63a1b0 loses 16B.
+// match: 0x6503b0: favor-speed boundary; without it five functions move, 0x63a1b0 loses 16B.
 #pragma optimize("t", on)
-// @address 0x63a4d0 ?static_penetrations@phys_simplex_agent_base@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x6506d0 ?static_penetrations@phys_simplex_agent_base@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void phys_simplex_agent_base::static_penetrations(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &, phys_proxy_pair_collector &collector)
 {
@@ -82,7 +82,7 @@ void phys_simplex_agent_base::static_penetrations(const phys_collision_proxy &ag
         collector.add_proxy_pair(agent_body_a, agent_body_b);
     }
 }
-// @address 0x63aa80 ?get_closest_points@phys_simplex_agent_base@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x650c80 ?get_closest_points@phys_simplex_agent_base@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_simplex_agent_base::get_closest_points(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_hit_collector &collector)
 {
@@ -103,7 +103,7 @@ void phys_simplex_agent_base::get_closest_points(const phys_collision_proxy &age
         collector.add_hit(event);
     }
 }
-// @address 0x63a1b0 ??0phys_simplex_agent_base@@QAA@ABVphys_collision_proxy@@0PAVphys_contact_manager@@@Z
+// @address 0x6503b0 ??0phys_simplex_agent_base@@QAA@ABVphys_collision_proxy@@0PAVphys_contact_manager@@@Z
 phys_simplex_agent_base::phys_simplex_agent_base(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     phys_contact_manager *pair_contact_manager)
     : phys_iterative_linear_cast_agent(pair_contact_manager)
@@ -126,7 +126,7 @@ phys_simplex_agent_base::phys_simplex_agent_base(const phys_collision_proxy &age
     m_allowed_penetration = (float)__fsel(max_pen_a - max_pen_b, max_pen_b, max_pen_a);
 }
 
-// @address 0x63a348 ?get_penetrations@phys_simplex_agent_base@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x650548 ?get_penetrations@phys_simplex_agent_base@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void phys_simplex_agent_base::get_penetrations(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_proxy_pair_collector &collector)
 {
@@ -164,7 +164,7 @@ void phys_simplex_agent_base::get_penetrations(const phys_collision_proxy &agent
     }
 }
 
-// @address 0x63a880 ?get_closest_point@phys_simplex_agent_base@@IAA?AVphys_bool@@ABVphys_collision_proxy@@0ABUphys_collision_input@@AAUphys_extended_simplex_out@@@Z
+// @address 0x650a80 ?get_closest_point@phys_simplex_agent_base@@IAA?AVphys_bool@@ABVphys_collision_proxy@@0ABUphys_collision_input@@AAUphys_extended_simplex_out@@@Z
 phys_bool phys_simplex_agent_base::get_closest_point(class phys_collision_proxy const &p0, class phys_collision_proxy const &p1,
     struct phys_collision_input const &p2, struct phys_extended_simplex_out &p3)
 {
@@ -223,7 +223,7 @@ __forceinline phys_bool phys_simplex_agent_base::static_closest_point(const phys
     }
     return false;
 }
-// @address 0x63a608 ?static_closest_points@phys_simplex_agent_base@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x650808 ?static_closest_points@phys_simplex_agent_base@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_simplex_agent_base::static_closest_points(
     class phys_collision_proxy const &agent_body_a, class phys_collision_proxy const &agent_body_b,
         struct phys_collision_input const &input, class phys_hit_collector &collector)

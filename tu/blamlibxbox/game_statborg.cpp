@@ -1,10 +1,10 @@
 // blamlibxbox/game_statborg.obj: from the records 0x29ad18 0x29b340 0x29ae90 0x29b0e0 0x29b5e8 0x29b748 0x29b7e8 0x29bfd8 0x29c318
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x29b340 ?apply_statborg_update@c_game_statborg@@QAA_NKJPBX@Z
-// @address 0x29b5e8 ?adjust_player_stat@c_game_statborg@@QAAXJW4e_statborg_entry@@FJ_N@Z
-// @address 0x29b7e8 ?record_kill@c_game_statborg@@QAAXJJW4e_game_team@@EM_N@Z
-// @address 0x29bfd8 ?record_player_kill@c_game_statborg@@AAAXJJJE@Z
+// @address 0x2ac7a8 ?apply_statborg_update@c_game_statborg@@QAA_NKJPBX@Z
+// @address 0x2aca78 ?adjust_player_stat@c_game_statborg@@QAAXJW4e_statborg_entry@@FJ_N@Z
+// @address 0x2acc78 ?record_kill@c_game_statborg@@QAAXJJW4e_game_team@@EM_N@Z
+// @address 0x2ad478 ?record_player_kill@c_game_statborg@@AAAXJJJE@Z
 #include "game/game_time_inline.h"
 #include "game/game_statborg_globals.h"
 #include "memory/tls_globals.h"
@@ -56,9 +56,9 @@ struct s_apply_stat_values {short values[11];};
 struct s_apply_stat_update {s_apply_stat_values stats; bool flag;};
 struct s_apply_statborg_update {s_apply_stat_update players[16],teams[8]; bool flag;};
 struct s_statborg_mapping { e_statborg_entry statborg_value; e_game_results_statistic game_results_value; long engine; };
-// @rdata 0x82032cb0..0x82032d58
+// @rdata 0x820332a8..0x82033354
 extern "C" {
-// @address 0x32cb0 k_statborg_stat_mappings
+// @address 0x332a8 k_statborg_stat_mappings
 const s_statborg_mapping k_statborg_stat_mappings[14] = {
     { _statborg_entry_score, _game_results_statistic_in_round_score, 0 },
     { _statborg_entry_total_score, _game_results_statistic_in_game_total_score, 0 },
@@ -284,7 +284,7 @@ static __forceinline void game_statborg_scoring_leaders_make_dirty()
  for(long i=0;i<2;i++) g_game_engine_score_cache[i].time=-1;
  tls_game_engine_globals()->flags|=1;
 }
-// @address 0x29c318 ?record_player_death@c_game_statborg@@AAAXJJ_N0E@Z
+// @address 0x2ad7c8 ?record_player_death@c_game_statborg@@AAAXJJ_N0E@Z
 void c_game_statborg::record_player_death(long player_index, long killer_player_index,
     bool suicide, bool betrayal, unsigned char damage_reporting_info)
 {

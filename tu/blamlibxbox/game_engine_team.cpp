@@ -21,12 +21,12 @@
 #include "game/player_in_game_iterator.h"
 #include "game/game_results_types.h"
 #include "memory/data_handle_access.h"
-// @address 0x277ee8 ?game_engine_has_teams@@YA_NXZ
-// @address 0x278020 ?game_engine_team_is_enemy@@YA_NW4e_game_team@@0@Z
+// @address 0x289310 ?game_engine_has_teams@@YA_NXZ
+// @address 0x289448 ?game_engine_team_is_enemy@@YA_NW4e_game_team@@0@Z
 
-// @address 0x278110 ?game_engine_team_index_to_team_designator@@YA?AW4e_multiplayer_team_designator@@W4e_game_team@@@Z
-// @address 0x278490 ?game_engine_next_active_team@@YA?AW4e_game_team@@W41@@Z
-// @address 0x2784e0 ?game_engine_next_inactive_team@@YA?AW4e_game_team@@W41@@Z
+// @address 0x289538 ?game_engine_team_index_to_team_designator@@YA?AW4e_multiplayer_team_designator@@W4e_game_team@@@Z
+// @address 0x2898b8 ?game_engine_next_active_team@@YA?AW4e_game_team@@W41@@Z
+// @address 0x289908 ?game_engine_next_inactive_team@@YA?AW4e_game_team@@W41@@Z
 
 #include "game/game_engine_scoring_globals.h"
 #include "game/game_engine_default.h"
@@ -43,7 +43,7 @@ bool game_engine_has_teams(void)
 }
 
 
-// @address 0x277f40 ?game_engine_is_team_active@@YA_NW4e_game_team@@@Z
+// @address 0x289368 ?game_engine_is_team_active@@YA_NW4e_game_team@@@Z
 bool game_engine_is_team_active(enum e_game_team _sym_p0)
 {
     bool result = false;
@@ -53,7 +53,7 @@ bool game_engine_is_team_active(enum e_game_team _sym_p0)
     return result;
 }
 
-// @address 0x277fb8 game_engine_is_team_ever_active
+// @address 0x2893e0 game_engine_is_team_ever_active
 extern "C" bool game_engine_is_team_ever_active(unsigned int index)
 {
     return game_engine_has_teams() && index <= 7 && (tls_game_engine_globals()->ever_active_teams & (1 << index)) != 0;
@@ -131,7 +131,7 @@ static __forceinline unsigned char game_engine_team_lives_per_round(const c_game
     return variant->get_active_variant()->get_respawn_options()->get_team_lives_per_round();
 }
 }
-// @address 0x278638 ?game_engine_variant_get_maximum_team_count@@YAJPBVc_game_variant@@W4e_map_id@@@Z
+// @address 0x289a60 ?game_engine_variant_get_maximum_team_count@@YAJPBVc_game_variant@@W4e_map_id@@@Z
 long game_engine_variant_get_maximum_team_count(const c_game_variant *variant, e_map_id multiplayer_map_id)
 {
     long maximum_team_count = 0;
@@ -146,7 +146,7 @@ long game_engine_variant_get_maximum_team_count(const c_game_variant *variant, e
 
 
 
-// @address 0x2786b0 game_engine_team_is_out_of_lives
+// @address 0x289ad8 game_engine_team_is_out_of_lives
 extern "C" bool game_engine_team_is_out_of_lives(e_game_team team)
 {
     bool out_of_lives = false;
@@ -165,7 +165,7 @@ extern "C" bool game_engine_team_is_out_of_lives(e_game_team team)
     return out_of_lives;
 }
 
-// @address 0x278790 game_engine_teams_get_number_of_players_alive
+// @address 0x289bb8 game_engine_teams_get_number_of_players_alive
 extern "C" int game_engine_teams_get_number_of_players_alive(int team)
 {
     bool valid;
@@ -189,7 +189,7 @@ extern "C" int game_engine_teams_get_number_of_players_alive(int team)
 }
 
 
-// @address 0x278878 game_engine_teams_player_can_change_teams
+// @address 0x289ca0 game_engine_teams_player_can_change_teams
 extern "C" bool game_engine_teams_player_can_change_teams(int player_index)
 {
     const c_game_variant *variant = user_interface_game_settings_get_game_variant();
@@ -227,7 +227,7 @@ extern "C" bool game_engine_teams_player_can_change_teams(int player_index)
     return result;
 }
 
-// @address 0x278a20 ?game_engine_build_initial_teams@@YAXXZ
+// @address 0x289e48 ?game_engine_build_initial_teams@@YAXXZ
 void game_engine_build_initial_teams()
 {
     unsigned short initial_team_mask = 0;
@@ -279,7 +279,7 @@ static __forceinline const c_game_engine *game_engine_team_inline_current_engine
     return 0;
 }
 
-// @address 0x278198 ?game_engine_build_valid_team_mapping@@YAXXZ
+// @address 0x2895c0 ?game_engine_build_valid_team_mapping@@YAXXZ
 void game_engine_build_valid_team_mapping(void)
 {
     const c_game_engine *engine = game_engine_team_inline_current_engine();
@@ -321,7 +321,7 @@ void game_engine_build_valid_team_mapping(void)
     simulation_action_game_engine_globals_update(1);
 }
 
-// @address 0x278410 ?game_engine_handle_new_team_mapping@@YAXXZ
+// @address 0x289838 ?game_engine_handle_new_team_mapping@@YAXXZ
 void game_engine_handle_new_team_mapping()
 {
     c_data_iterator<player_datum> it;
@@ -348,7 +348,7 @@ static __forceinline int game_engine_team_game_engine_index_out_of_range(int ind
 }
 }
 
-// @address 0x278360 ?game_engine_build_teams@@YAXXZ
+// @address 0x289788 ?game_engine_build_teams@@YAXXZ
 void game_engine_build_teams(void)
 {
     bool simulation_is_predicted = false;
@@ -368,7 +368,7 @@ void game_engine_build_teams(void)
     }
 }
 
-// @address 0x278530 ?game_engine_recompute_active_teams@@YAXXZ
+// @address 0x289958 ?game_engine_recompute_active_teams@@YAXXZ
 void game_engine_recompute_active_teams(void)
 {
     int old_active_teams = tls_game_engine_globals()->active_teams;

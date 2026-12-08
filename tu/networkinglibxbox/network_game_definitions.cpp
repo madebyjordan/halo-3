@@ -32,9 +32,9 @@ struct s_network_squad_status_player_configuration
 
 struct s_network_squad_status_data;
 struct utf8;
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x3c93f8 network_session_qos_status_header_verify
-// @address 0x3c9170 player_appearance_encode
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x3dfa18 network_session_qos_status_header_verify
+// @address 0x3df790 player_appearance_encode
 // units/bitstream/unit.h: c_bitstream as the release build declares it (bitstream.obj). Member names and access from
 // the March 2007 dev map; the public read/write calls take a name that release does not use and forward to the
 // internals, which stay out of line.
@@ -49,8 +49,8 @@ struct utf8;
 #include "networking/network_configuration_types.h"
 #include "text/utf8_conversion.h"
 #include "game/game_results_player_data.h"
-// @address 0x45708 k_fake_host_name_digits
-// @rdata 0x82045708..0x8204574c
+// @address 0x45ef8 k_fake_host_name_digits
+// @rdata 0x82045ef8..0x82045f3c
 extern "C" {
 const wchar_t k_fake_host_name_digits[] = {
     '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '3', '4', '5',
@@ -113,7 +113,7 @@ static __forceinline long network_game_definitions_read_signed_integer(c_bitstre
     return value;
 }
 
-// @address 0x3c82d0 ?network_session_qos_status_decode_from_block@@YA_NJPBXPAUs_network_squad_status_data@@@Z
+// @address 0x3de8f0 ?network_session_qos_status_decode_from_block@@YA_NJPBXPAUs_network_squad_status_data@@@Z
 bool network_session_qos_status_decode_from_block(long block_size, void const * block, struct s_network_squad_status_data * status_data_out)
 {
     bool success = false;
@@ -129,7 +129,7 @@ bool network_session_qos_status_decode_from_block(long block_size, void const * 
     return success;
 }
 
-// @address 0x3c83c0 ?player_configuration_client_global_stats_encode@@YAXPAVc_bitstream@@PBUs_queried_player_global_statistics@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x3de9e0 ?player_configuration_client_global_stats_encode@@YAXPAVc_bitstream@@PBUs_queried_player_global_statistics@@W4e_player_configuration_encoding_type@@@Z
 void player_configuration_client_global_stats_encode(
     c_bitstream *packet, const s_queried_player_global_statistics *statistics, e_player_configuration_encoding_type encoding_type)
 {
@@ -145,7 +145,7 @@ void player_configuration_client_global_stats_encode(
     }
 }
 
-// @address 0x3c8438 ?player_configuration_client_global_stats_decode@@YA_NPAVc_bitstream@@PAUs_queried_player_global_statistics@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x3dea58 ?player_configuration_client_global_stats_decode@@YA_NPAVc_bitstream@@PAUs_queried_player_global_statistics@@W4e_player_configuration_encoding_type@@@Z
 bool player_configuration_client_global_stats_decode(
     c_bitstream *packet, s_queried_player_global_statistics *statistics, e_player_configuration_encoding_type encoding_type)
 {
@@ -162,7 +162,7 @@ bool player_configuration_client_global_stats_decode(
     return true;
 }
 
-// @address 0x3c84d8 ?player_configuration_client_hopper_stats_encode@@YAXPAVc_bitstream@@PBUs_queried_player_hopper_statistics@@@Z
+// @address 0x3deaf8 ?player_configuration_client_hopper_stats_encode@@YAXPAVc_bitstream@@PBUs_queried_player_hopper_statistics@@@Z
 void player_configuration_client_hopper_stats_encode(c_bitstream *packet, const s_queried_player_hopper_statistics *statistics)
 {
     packet->write_bool("hopper-stats-valid", statistics->valid);
@@ -182,7 +182,7 @@ void player_configuration_client_hopper_stats_encode(c_bitstream *packet, const 
     }
 }
 
-// @address 0x3c8568 ?player_configuration_client_hopper_stats_decode@@YA_NPAVc_bitstream@@PAUs_queried_player_hopper_statistics@@@Z
+// @address 0x3deb88 ?player_configuration_client_hopper_stats_decode@@YA_NPAVc_bitstream@@PAUs_queried_player_hopper_statistics@@@Z
 bool player_configuration_client_hopper_stats_decode(c_bitstream *packet, s_queried_player_hopper_statistics *statistics)
 {
     statistics->valid = packet->read_bool("hopper-stats-valid");
@@ -201,7 +201,7 @@ bool player_configuration_client_hopper_stats_decode(c_bitstream *packet, s_quer
     return true;
 }
 
-// @address 0x3c8c80 ?player_configuration_host_encode@@YAXPAVc_bitstream@@PBUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x3df2a0 ?player_configuration_host_encode@@YAXPAVc_bitstream@@PBUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
 void player_configuration_host_encode(c_bitstream *packet, const s_player_configuration_from_host *player_configuration_from_host,
     e_player_configuration_encoding_type encoding_type)
 {
@@ -238,7 +238,7 @@ void player_configuration_host_encode(c_bitstream *packet, const s_player_config
     }
 }
 
-// @address 0x3c8da8 ?player_configuration_host_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x3df3c8 ?player_configuration_host_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
 bool player_configuration_host_decode(c_bitstream *packet, s_player_configuration_from_host *from_host, e_player_configuration_encoding_type encoding_type)
 {
     bool success = true;
@@ -300,7 +300,7 @@ bool player_configuration_host_decode(c_bitstream *packet, s_player_configuratio
 extern "C" {
 
 }
-// @address 0x3c9048 matchmaking_calculate_best_possible_host
+// @address 0x3df668 matchmaking_calculate_best_possible_host
 void matchmaking_calculate_best_possible_host(
     const c_network_session_membership *membership_pointer, long *host, long *bandwidth, long *capacity, long *maximum, long *good)
 {
@@ -370,7 +370,7 @@ void player_appearance_encode(c_bitstream *packet, const s_player_appearance *ap
     packet->write_integer("emblem-background-color", appearance->emblem_background_color, 6);
 }
 
-// @address 0x3c9288 ?player_appearance_decode@@YA_NPAVc_bitstream@@PAUs_player_appearance@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x3df8a8 ?player_appearance_decode@@YA_NPAVc_bitstream@@PAUs_player_appearance@@W4e_player_configuration_encoding_type@@@Z
 bool player_appearance_decode(c_bitstream *packet, s_player_appearance *appearance, e_player_configuration_encoding_type encoding_type)
 {
     memset(appearance, 0, sizeof(*appearance));
@@ -422,7 +422,7 @@ bool network_session_qos_status_header_verify(const s_network_session_qos_status
 }
 
 
-// @address 0x3c94d8 network_session_qos_status_header_decode
+// @address 0x3dfaf8 network_session_qos_status_header_decode
 bool network_session_qos_status_header_decode(c_bitstream *packet, s_network_session_qos_status_header *header)
 {
     header->type = (unsigned short)packet->read_integer("type", 8);
@@ -440,7 +440,7 @@ struct s_matchmaking_gather_party_properties;
 
 
 
-// @address 0x3c71b0 squad_status_verify
+// @address 0x3dd7d0 squad_status_verify
 extern "C" bool squad_status_verify(const s_network_squad_status_data *squad_status_data)
 
 {
@@ -500,7 +500,7 @@ extern "C" bool squad_status_verify(const s_network_squad_status_data *squad_sta
 
 
 
-// @address 0x3c8850 ?player_configuration_client_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_client@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x3dee70 ?player_configuration_client_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_client@@W4e_player_configuration_encoding_type@@@Z
 bool player_configuration_client_decode(
     c_bitstream *packet, s_player_configuration_from_client *from_client, e_player_configuration_encoding_type encoding_type)
 {
@@ -569,7 +569,7 @@ bool player_configuration_client_decode(
     return success;
 }
 
-// @address 0x247448 network_game_definition_player_decode
+// @address 0x258088 network_game_definition_player_decode
 
 void network_game_definition_player_decode(c_bitstream *packet, s_game_results_player_data *player)
 {
@@ -592,7 +592,7 @@ void network_game_definition_player_decode(c_bitstream *packet, s_game_results_p
 // the March 2007 debug name is player_configuration_client_encode
 
 
-// @address 0x3c8638 player_configuration_client_encode_packet
+// @address 0x3dec58 player_configuration_client_encode_packet
 void player_configuration_client_encode_packet(c_bitstream *packet,
     const s_network_game_definitions_client_configuration *client_pointer,
     e_player_configuration_encoding_type encoding_type)
@@ -726,10 +726,10 @@ static __forceinline void network_game_definitions_player_configuration_client_e
     }
 }
 
-// @address 0x3c7550 ?squad_status_encode@@YAXPAVc_bitstream@@PBUs_network_squad_status_data@@@Z
+// @address 0x3ddb70 ?squad_status_encode@@YAXPAVc_bitstream@@PBUs_network_squad_status_data@@@Z
 void squad_status_encode(c_bitstream *packet, const s_network_squad_status_data *status_data)
 {
-// match: 0x3c7550: value range assumption guides branch lowering
+// match: 0x3ddb70: value range assumption guides branch lowering
 __assume(packet != 0);
     packet->write_integer("protocol", status_data->protocol, 8);
     packet->write_integer("platform", status_data->flags, 2);
@@ -847,9 +847,9 @@ static __forceinline unsigned long network_game_definitions_read_score(c_bitstre
     return value;
 }
 
-// @address 0x3c7db0 ?squad_status_decode@@YA_NPAVc_bitstream@@PAUs_network_squad_status_data@@@Z
+// @address 0x3de3d0 ?squad_status_decode@@YA_NPAVc_bitstream@@PAUs_network_squad_status_data@@@Z
 bool squad_status_decode(c_bitstream *packet, s_network_squad_status_data *status_data)
-// match: 0x3c7db0: value range assumption guides branch lowering
+// match: 0x3de3d0: value range assumption guides branch lowering
 { __assume(packet != 0);
     bool success = true;
     network_session_qos_status_header_decode(packet, (s_network_session_qos_status_header *)status_data);

@@ -1,10 +1,10 @@
 // hkcollide/hkBoxBoxManifold.obj: from the records 0x639bb8 0x639c18 0x639c50 0x639cd0
 // @flags /TP /O2 /Oc
-// @address 0x639bb8 ?find_in_manifold@phys_box_box_manifold@@QAA?AVphys_bool@@ABVphys_feature_contact_point@@@Z
-// @address 0x639c18 ??0phys_box_box_manifold@@QAA@XZ
-// @address 0x639cd0 ?bridge_remove_point@phys_box_box_manifold@@QAAXH@Z
+// @address 0x64fdb8 ?find_in_manifold@phys_box_box_manifold@@QAA?AVphys_bool@@ABVphys_feature_contact_point@@@Z
+// @address 0x64fe18 ??0phys_box_box_manifold@@QAA@XZ
+// @address 0x64fed0 ?bridge_remove_point@phys_box_box_manifold@@QAAXH@Z
 #include "phys/phys_base_types.h"
-// @address 0x639c50 ?add_manifold_point@phys_box_box_manifold@@QAAHABVphys_collision_proxy@@0AAVphys_feature_contact_point@@@Z
+// @address 0x64fe50 ?add_manifold_point@phys_box_box_manifold@@QAAHABVphys_collision_proxy@@0AAVphys_feature_contact_point@@@Z
 #include "phys/phys_box_box_manifold.h"
 phys_box_box_manifold::phys_box_box_manifold()
 {

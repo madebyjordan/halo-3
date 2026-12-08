@@ -8,7 +8,7 @@ public:
     inline phys_half() {}
     inline phys_half &operator=(const float &f) {
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x642058: a word copy moves the second rotation threshold load ahead of the first threshold store.
+        // match: 0x658270: a word copy moves the second rotation threshold load ahead of the first threshold store.
         int bits = ((const int *)&f)[0];
 #else
         unsigned int bits;

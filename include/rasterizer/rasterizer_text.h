@@ -45,7 +45,7 @@ extern "C" void *rasterizer_texture_lock_bits(const c_rasterizer_texture_ref &te
 class c_simple_font_draw_string : public c_draw_string
 {
 public:
-    // match: 0x44a3b8: render_draw_pregame_text keeps the base ctor call, vptr store and field clears inline; a plain inline ctor stays an out-of-line call
+    // match: 0x4611d0: render_draw_pregame_text keeps the base ctor call, vptr store and field clears inline; a plain inline ctor stays an out-of-line call
     __forceinline c_simple_font_draw_string() :
         m_color(0),
         m_x(0),

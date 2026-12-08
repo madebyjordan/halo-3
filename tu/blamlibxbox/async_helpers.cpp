@@ -1,31 +1,31 @@
-// @address 0x59f830 ReadFileEx
+// @address 0x5b59d0 ReadFileEx
 // blamlibxbox/async_helpers.obj: from the records 0xa6598 0xa67d8 0x198870 0x1ed188 0x1ed280 0x1ed558 0x1ed5d0 0x1ed668 0x1ed718 0x1ed7a8 0x1ed870 0x1ed928 0x1ed990 0x1eda88 0x1edaa0 0x1edc90 0x1eddc0 0x1edef8 0x1edff0 0x1ee078 0x1ee278 0x1ee360 0x1ee518 0x1ee690 0x1ee750 0x1ee9b0 0x1eea08 0x1eead0 0x1eeb60 0x1eec10 0x1eecc0 0x1eed68 0x1eef30 0x1ef0f8 0x1ef200 0x1ef398 0x1ef4c0 0x1ef6c8 0x1ef790 0x1ef810 0x1ef998 0x1efb90 0x1efbe0 0x1efc20 0x1efc68
 #include "cseries/async_block.h"
 // @flags /TP /O2 /Oc
-// @address 0x59e508 SleepEx
-// @address 0x1ed280 ?async_create_file@@YAXPBDKW4e_file_open_disposition@@KW4e_async_category@@W4e_async_priority@@PAUs_file_handle@@PAUs_create_file_task@@@Z
-// @address 0x1ed990 ?async_compare_tasks@@YA_NPIAUs_compare_tasks_data@@P6A?AW4e_async_completion@@PAUs_async_task@@@Z2W4e_async_priority@@3PBU3@4@Z
-// @address 0x1edff0 ?release_storage@c_async_double_buffer@@QAAXPAVc_allocation_base@@@Z
-// @address 0x1eea08 ?flush@c_async_double_buffer@@QAA_NXZ
-// @address 0x1ef790 ?delete_file_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
-// @address 0xa67d8 ?ready_to_write@c_async_double_buffer@@QAA_NXZ
-// @address 0x1edef8 ?allocate_storage@c_async_double_buffer@@QAA_NPAVc_allocation_base@@J@Z
-// @address 0x1ee9b0 ?ready_to_read@c_async_double_buffer@@QAA_NXZ
-// @address 0x1eeb60 ?initialize_internal@c_async_double_buffer@@AAAXXZ
-// @address 0x1eda88 ?async_simple_callback_task_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
-// @address 0x1ef6c8 ?set_file_size_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
-// @address 0x1ef0f8 ?async_read_position_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
-// @address 0x1ed668 ?async_write_position_ex@@YAJPAX0JKV?$c_flags@W4e_write_position_flags@@K$00@@JJ_NPAVc_synchronized_long@@3@Z
-// @address 0x1ee278 ?close_file@c_async_double_buffer@@QAA_NXZ
-// @address 0x1ee690 ?prime_buffers_for_reading@c_async_double_buffer@@AAAXXZ
-// @address 0x1ee750 ?set_position@c_async_double_buffer@@QAA_NJ@Z
-// @address 0x1eec10 ?async_write_buffer@c_async_double_buffer@@AAAXJ@Z
-// @address 0x1eecc0 ?async_read_buffer@c_async_double_buffer@@AAAXJ@Z
-// @address 0x1eef30 ?async_create_file_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
-// @address 0x1ef998 write_buffer_to_file_callback
-// @address 0x1edc90 async_write_file_callback
-// @address 0x1ed928 ?async_get_file_size@@YAJUs_file_handle@@PCKW4e_async_category@@W4e_async_priority@@PAVc_synchronized_long@@@Z
-// @address 0x1ed718 ?async_set_file_size@@YAJUs_file_handle@@JW4e_async_category@@W4e_async_priority@@PAVc_synchronized_long@@3@Z
+// @address 0x5b46a8 SleepEx
+// @address 0x1fd748 ?async_create_file@@YAXPBDKW4e_file_open_disposition@@KW4e_async_category@@W4e_async_priority@@PAUs_file_handle@@PAUs_create_file_task@@@Z
+// @address 0x1fde58 ?async_compare_tasks@@YA_NPIAUs_compare_tasks_data@@P6A?AW4e_async_completion@@PAUs_async_task@@@Z2W4e_async_priority@@3PBU3@4@Z
+// @address 0x1fe4b8 ?release_storage@c_async_double_buffer@@QAAXPAVc_allocation_base@@@Z
+// @address 0x1feed0 ?flush@c_async_double_buffer@@QAA_NXZ
+// @address 0x1ffc58 ?delete_file_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0xb65b8 ?ready_to_write@c_async_double_buffer@@QAA_NXZ
+// @address 0x1fe3c0 ?allocate_storage@c_async_double_buffer@@QAA_NPAVc_allocation_base@@J@Z
+// @address 0x1fee78 ?ready_to_read@c_async_double_buffer@@QAA_NXZ
+// @address 0x1ff028 ?initialize_internal@c_async_double_buffer@@AAAXXZ
+// @address 0x1fdf50 ?async_simple_callback_task_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x1ffb90 ?set_file_size_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x1ff5c0 ?async_read_position_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x1fdb30 ?async_write_position_ex@@YAJPAX0JKV?$c_flags@W4e_write_position_flags@@K$00@@JJ_NPAVc_synchronized_long@@3@Z
+// @address 0x1fe740 ?close_file@c_async_double_buffer@@QAA_NXZ
+// @address 0x1feb58 ?prime_buffers_for_reading@c_async_double_buffer@@AAAXXZ
+// @address 0x1fec18 ?set_position@c_async_double_buffer@@QAA_NJ@Z
+// @address 0x1ff0d8 ?async_write_buffer@c_async_double_buffer@@AAAXJ@Z
+// @address 0x1ff188 ?async_read_buffer@c_async_double_buffer@@AAAXJ@Z
+// @address 0x1ff3f8 ?async_create_file_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x1ffe60 write_buffer_to_file_callback
+// @address 0x1fe158 async_write_file_callback
+// @address 0x1fddf0 ?async_get_file_size@@YAJUs_file_handle@@PCKW4e_async_category@@W4e_async_priority@@PAVc_synchronized_long@@@Z
+// @address 0x1fdbe0 ?async_set_file_size@@YAJUs_file_handle@@JW4e_async_category@@W4e_async_priority@@PAVc_synchronized_long@@3@Z
 #include <xtl.h>
 #include "tag_files/file_open_disposition_types.h"
 #include "cseries/cseries.h"
@@ -54,9 +54,9 @@
 #include "cseries/pointer_utilities.h"
 
 extern "C" {
-// @address 0x7db1d4 g_async_file_io_error
+// @address 0x7fc254 g_async_file_io_error
 unsigned long g_async_file_io_error;
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f05 g_utility_drive_mounted
 bool g_utility_drive_mounted;
 }
 
@@ -276,7 +276,7 @@ bool c_async_double_buffer::ready_to_write()
     return async_helpers_file_handle_valid(this) && (state == 0 || state == 2);
 }
 
-// @address 0x198870 close_file_callback
+// @address 0x1a87e0 close_file_callback
 extern "C" int close_file_callback(void)
 {
     if (g_utility_drive_mounted != 0)
@@ -296,7 +296,7 @@ static __forceinline bool async_helpers_handle_valid(void *handle)
     return handle != 0 && handle != (void *)-1;
 }
 
-// @address 0x1eddc0 async_write_header_callback
+// @address 0x1fe288 async_write_header_callback
 extern "C" int async_write_header_callback(s_async_helpers_write_header_task *task)
 {
     bool success = false;
@@ -365,7 +365,7 @@ extern "C" long async_write_file_callback(s_async_helpers_write_file_task *task)
 }
 
 
-// @address 0x1edaa0 async_copy_file_callback
+// @address 0x1fdf68 async_copy_file_callback
 extern "C" e_async_completion async_copy_file_callback(s_async_task *task_base)
 {
     s_async_copy_file_task *task = (s_async_copy_file_task *)task_base;
@@ -400,7 +400,7 @@ extern "C" e_async_completion async_copy_file_callback(s_async_task *task_base)
         finished = true;
         break;
     default:
-        // match: 0x1edaa0: unreachable hint omits dead branch check
+        // match: 0x1fdf68: unreachable hint omits dead branch check
         __assume(0);
     }
     if (failed)
@@ -499,7 +499,7 @@ e_async_completion async_read_position_callback(s_async_task *task)
 }
 
 
-// @address 0x1ef200 async_read_overlapped_callback
+// @address 0x1ff6c8 async_read_overlapped_callback
 extern "C" e_async_completion async_read_overlapped_callback(s_async_task *task)
 {
     s_async_read_overlapped_task *read_task = (s_async_read_overlapped_task *)task;
@@ -548,12 +548,12 @@ extern "C" e_async_completion async_read_overlapped_callback(s_async_task *task)
         else if (!completed)
             return _async_completion_pending;
     }
-    // match: 0x1ef200: zero-bit rotate preserves 32-bit GPR value
+    // match: 0x1ff6c8: zero-bit rotate preserves 32-bit GPR value
     return (e_async_completion)_rotl((unsigned int)result, 0);
 }
 
 
-// @address 0x1ef398 ?async_write_position_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x1ff860 ?async_write_position_callback@@YA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion async_write_position_callback(s_async_task *task)
 {
     s_async_write_position_task *write_task = (s_async_write_position_task *)task;
@@ -586,7 +586,7 @@ e_async_completion async_write_position_callback(s_async_task *task)
     return result;
 }
 
-// @address 0x1ef4c0 async_copy_position_callback
+// @address 0x1ff988 async_copy_position_callback
 extern "C" long async_copy_position_callback(s_async_copy_task *task){
  long complete=0;
  s_async_copy_task *copy=task;
@@ -638,7 +638,7 @@ e_async_completion set_file_size_callback(s_async_task *task)
 }
 
 
-// @address 0x1ef810 read_entire_file_callback
+// @address 0x1ffcd8 read_entire_file_callback
 extern "C" int read_entire_file_callback(s_async_file_task *task) {
     bool complete = false;
     bool success = true;
@@ -714,7 +714,7 @@ extern "C" int write_buffer_to_file_callback(s_async_task *task_base)
     return result;
 }
 
-// @address 0x1efb90 async_close_file_callback
+// @address 0x200058 async_close_file_callback
 extern "C" e_async_completion async_close_file_callback(s_async_task *task_base)
 {
     s_async_callback_task *task = (s_async_callback_task *)task_base;
@@ -725,7 +725,7 @@ extern "C" e_async_completion async_close_file_callback(s_async_task *task_base)
     return _async_completion_done;
 }
 
-// @address 0x1efbe0 async_close_file_no_flush_callback
+// @address 0x2000a8 async_close_file_no_flush_callback
 extern "C" e_async_completion async_close_file_no_flush_callback(s_async_task *task_base)
 {
     s_async_callback_task *task = (s_async_callback_task *)task_base;
@@ -734,7 +734,7 @@ extern "C" e_async_completion async_close_file_no_flush_callback(s_async_task *t
     return _async_completion_done;
 }
 
-// @address 0x1efc20 get_file_size_callback
+// @address 0x2000e8 get_file_size_callback
 extern "C" e_async_completion get_file_size_callback(s_async_task *task_base)
 {
     s_async_callback_task *task = (s_async_callback_task *)task_base;
@@ -742,7 +742,7 @@ extern "C" e_async_completion get_file_size_callback(s_async_task *task_base)
     return _async_completion_done;
 }
 
-// @address 0x1efc68 async_flush_file_callback
+// @address 0x200130 async_flush_file_callback
 extern "C" e_async_completion async_flush_file_callback(s_async_task *task_base)
 {
     s_async_callback_task *task = (s_async_callback_task *)task_base;
@@ -770,7 +770,7 @@ long async_write_position_ex(void *handle, void *buffer, long size, unsigned lon
         (c_synchronized_long *)done, 1);
 }
 
-// @address 0x1ed870 async_write_buffer_to_file
+// @address 0x1fdd38 async_write_buffer_to_file
 extern "C" long async_write_buffer_to_file(const char *path, const void *buffer, unsigned long size, long category, long priority,
     c_synchronized_long *unused_sync, c_synchronized_long *completion, void *done)
 {
@@ -808,7 +808,7 @@ static __forceinline bool async_helpers_async_usable()
 }
 
 
-// @address 0x1ed558 async_read_position
+// @address 0x1fda20 async_read_position
 extern "C" long async_read_position(void *handle, void *buffer, long size, unsigned long offset, long category, long priority,
     c_synchronized_long *bytes_read, c_synchronized_long *done)
 {
@@ -823,7 +823,7 @@ extern "C" long async_read_position(void *handle, void *buffer, long size, unsig
         (c_synchronized_long *)done, 1);
 }
 
-// @address 0x1ed5d0 async_read_header
+// @address 0x1fda98 async_read_header
 extern "C" long async_read_header(void *handle, void *buffer, long size, unsigned long offset, long category, long priority,
     c_synchronized_long *progress, c_synchronized_long *done)
 {
@@ -905,8 +905,8 @@ __forceinline long c_async_double_buffer::fill_bytes(void *destination, long siz
     return bytes;
 }
 
-// @address 0x1ee360 ?read@c_async_double_buffer@@QAAXPAXJPAJ@Z
-// match: 0x1ee360: pointer __restrict qualifier prevents alias reload
+// @address 0x1fe828 ?read@c_async_double_buffer@@QAAXPAXJPAJ@Z
+// match: 0x1fe828: pointer __restrict qualifier prevents alias reload
 void c_async_double_buffer::read(void *destination, long size, long *__restrict bytes_read)
 {
     *bytes_read = 0;
@@ -950,8 +950,8 @@ __forceinline long c_async_double_buffer::empty_bytes(const void *source, long s
     return bytes;
 }
 
-// @address 0xa6598 ?write@c_async_double_buffer@@QAAXPBXJPAJ@Z
-// match: 0xa6598: pointer __restrict qualifier prevents alias reload
+// @address 0xb6378 ?write@c_async_double_buffer@@QAAXPBXJPAJ@Z
+// match: 0xb6378: pointer __restrict qualifier prevents alias reload
 void c_async_double_buffer::write(const void *source, long size, long *__restrict bytes_written)
 {
     *bytes_written = 0;
@@ -1196,7 +1196,7 @@ void async_create_file(const char *path, unsigned long access, e_file_open_dispo
         creation_disposition = 5;
         break;
     default:
-        // match: 0x1ed280: unreachable hint omits dead branch check
+        // match: 0x1fd748: unreachable hint omits dead branch check
         __assume(0);
     }
     if (disposition == 4)
@@ -1238,7 +1238,7 @@ long async_get_file_size(s_file_handle file_handle, volatile unsigned long *file
         (c_synchronized_long *)done, 1);
 }
 
-// @address 0x1ee078 ?open_file@c_async_double_buffer@@QAA_NPBDW4e_async_buffer_file_access@@W4e_async_buffer_disposition@@@Z
+// @address 0x1fe540 ?open_file@c_async_double_buffer@@QAA_NPBDW4e_async_buffer_file_access@@W4e_async_buffer_disposition@@@Z
 bool c_async_double_buffer::open_file(const char *file_path, e_async_buffer_file_access file_access, e_async_buffer_disposition disposition)
 {
     bool result = false;
@@ -1256,7 +1256,7 @@ bool c_async_double_buffer::open_file(const char *file_path, e_async_buffer_file
             open_disposition = _file_open_disposition_open_existing;
             break;
         default:
-            // match: 0x1ee078: unreachable hint omits dead branch check
+            // match: 0x1fe540: unreachable hint omits dead branch check
             __assume(0);
         }
         switch (file_access)
@@ -1271,7 +1271,7 @@ bool c_async_double_buffer::open_file(const char *file_path, e_async_buffer_file
             access = 3;
             break;
         default:
-            // match: 0x1ee078: unreachable hint omits dead branch check
+            // match: 0x1fe540: unreachable hint omits dead branch check
             __assume(0);
         }
         unbuffered = (access & 2) && file_is_cache_path(file_path);
@@ -1324,7 +1324,7 @@ bool c_async_double_buffer::open_file(const char *file_path, e_async_buffer_file
                 }
                 else
                 {
-                    // match: 0x1ee078: unreachable hint omits dead branch check
+                    // match: 0x1fe540: unreachable hint omits dead branch check
                     __assume(0);
                 }
                 result = result && size_valid;
@@ -1348,7 +1348,7 @@ long async_set_file_size(s_file_handle file_handle, long size, e_async_category 
         (c_synchronized_long *)done, 1);
 }
 
-// @address 0x1ed7a8 async_read_entire_file
+// @address 0x1fdc70 async_read_entire_file
 extern "C" long async_read_entire_file(const char *path, void *buffer, unsigned long buffer_size, volatile unsigned long *file_size_out,
     e_async_category category, e_async_priority priority, c_synchronized_long *completion, c_synchronized_long *done)
 {
@@ -1369,7 +1369,7 @@ extern "C" long async_read_entire_file(const char *path, void *buffer, unsigned 
         (e_async_completion (*)(s_async_task *))read_entire_file_callback, (c_synchronized_long *)done, 1);
 }
 
-// match: 0x1ed990: __restrict alias info settles the copy schedule and register coloring
+// match: 0x1fde58: __restrict alias info settles the copy schedule and register coloring
 bool async_compare_tasks(s_compare_tasks_data *__restrict compare_data, e_async_completion (*callback_a)(s_async_task *),
     e_async_completion (*callback_b)(s_async_task *), e_async_priority priority_a, e_async_priority priority_b, const s_async_task *task_a,
     const s_async_task *task_b)
@@ -1472,7 +1472,7 @@ e_async_completion delete_file_callback(s_async_task *task)
     return _async_completion_done;
 }
 
-// @address 0x1eead0 async_double_buffer_flush
+// @address 0x1fef98 async_double_buffer_flush
 extern "C" void async_double_buffer_flush(c_async_double_buffer *buffer)
 {
     if (!async_helpers_async_usable())
@@ -1484,7 +1484,7 @@ extern "C" void async_double_buffer_flush(c_async_double_buffer *buffer)
     buffer->complete_pending_async_buffer_activity();
 }
 
-// @address 0x1ed188 async_allocate_file_space
+// @address 0x1fd650 async_allocate_file_space
 extern "C" int async_allocate_file_space(const char *path, void *handle, unsigned long size, __int64 *free_space_used)
 {
     FILE_ALLOCATION_INFO allocation;
@@ -1514,5 +1514,5 @@ extern "C" int async_allocate_file_space(const char *path, void *handle, unsigne
 }
 
 
-// @address 0x59f7a0 SetFileInformationByHandle
-// @address 0x949acc ?g_thread_crashed@@3PAVc_interlocked_long@@A
+// @address 0x5b5940 SetFileInformationByHandle
+// @address 0x96bb2c ?g_thread_crashed@@3PAVc_interlocked_long@@A

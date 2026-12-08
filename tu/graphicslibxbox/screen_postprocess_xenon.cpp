@@ -65,35 +65,35 @@ struct s_postprocess_color_settings {
     real_rgb_color offset;
 };
 
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
-// @address 0x7e7cb0 g_water_composite_shading_constants
-// @address 0x16fd28 rasterizer_set_alpha_test_enabled
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
-// @address 0x221fc k_postprocess_real_constants
-// @address 0x8c4704 g_postprocess_exposure_offset
-// @address 0x8368d0 g_player_render_tuning
-// @address 0x8c46e4 g_rasterizer_distortion_visible
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0x808d30 g_water_composite_shading_constants
+// @address 0x17fda0 rasterizer_set_alpha_test_enabled
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
+// @address 0x23124 k_postprocess_real_constants
+// @address 0x8e6760 g_postprocess_exposure_offset
+// @address 0x85843c g_player_render_tuning
+// @address 0x8e6740 g_rasterizer_distortion_visible
 struct s_game_globals;
 struct cache_file_tag_instance;
 
-// @address 0x73762c ?x_editable_settings@c_screen_postprocess@@2Us_settings@1@A
+// @address 0x75762c ?x_editable_settings@c_screen_postprocess@@2Us_settings@1@A
 c_screen_postprocess::s_settings c_screen_postprocess::x_editable_settings =
 {
     true, 0, 1, 3, 0, 1, 0, false, 0, 1.0f, true, true, 1.0f, 0, 0
 };
 
-// @address 0x7374f8 g_motion_blur_max_view_count
+// @address 0x7574f8 g_motion_blur_max_view_count
 long g_motion_blur_max_view_count = 1;
 
 extern "C" {
-// @address 0x10f5d30 g_main_render_default_postprocess_settings
-// @address 0x70a1a8 ??__Eg_main_render_default_postprocess_settings@@YAXXZ
+// @address 0x11526d0 g_main_render_default_postprocess_settings
+// @address 0x7203a8 ??__Eg_main_render_default_postprocess_settings@@YAXXZ
 c_screen_postprocess::s_settings g_main_render_default_postprocess_settings = c_screen_postprocess::x_editable_settings;
 }
 
 
-// @address 0x185928 ?set_surface_as_texture_default_black@@YAXJW4e_surface@c_rasterizer@@@Z
+// @address 0x1959a0 ?set_surface_as_texture_default_black@@YAXJW4e_surface@c_rasterizer@@@Z
 void set_surface_as_texture_default_black(long sampler_index, c_rasterizer::e_surface surface)
 {
     if (surface != c_rasterizer::_surface_none) {
@@ -110,7 +110,7 @@ void set_surface_as_texture_default_black(long sampler_index, c_rasterizer::e_su
 }
 
 
-// @address 0x4560d8 ?calculate_gaussian_kernel@@YAXPAMJMM@Z
+// @address 0x46cee8 ?calculate_gaussian_kernel@@YAXPAMJMM@Z
 void calculate_gaussian_kernel(float *kernel, long count, float mean, float sigma)
 {
     if (sigma < 0.0001f) {
@@ -135,10 +135,10 @@ void calculate_gaussian_kernel(float *kernel, long count, float mean, float sigm
 }
 
 
-// @address 0x4562c0 ?calculate_taps_from_kernel@@YAXPAMPATreal_vector4d@@J_NM@Z
+// @address 0x46d0d0 ?calculate_taps_from_kernel@@YAXPAMPATreal_vector4d@@J_NM@Z
 void calculate_taps_from_kernel(float *kernel, real_vector4d *taps, long count, bool horizontal, float offset)
 {
-    // match: 0x4562c0: value range assumption guides branch lowering
+    // match: 0x46d0d0: value range assumption guides branch lowering
     __assume(count == 5);
     for (long i = 0; i < count; i++) {
         long kernel_index = i * 2;
@@ -152,7 +152,7 @@ void calculate_taps_from_kernel(float *kernel, real_vector4d *taps, long count, 
 }
 
 
-// @address 0x184910 ?setup_rasterizer_for_postprocess@c_screen_postprocess@@SAX_N@Z
+// @address 0x194988 ?setup_rasterizer_for_postprocess@c_screen_postprocess@@SAX_N@Z
 void c_screen_postprocess::setup_rasterizer_for_postprocess(bool p0)
 {
     c_rasterizer::clear_sampler_textures(0xffff);
@@ -202,7 +202,7 @@ static __forceinline void set_sampler_filter_mode_inline(long sampler, long mode
     }
 }
 
-// @rdata 0x8204ae90..0x8204aee0
+// @rdata 0x8204b680..0x8204b6d0
 static const float k_postprocess_gaussian_blur_constants[20] =
 {
     0.5f, -4.1f, 0.01953125f, 0.0f,
@@ -212,7 +212,7 @@ static const float k_postprocess_gaussian_blur_constants[20] =
     0.5f, 3.1f, 0.01953125f, 0.0f
 };
 // @rdata-end
-// @address 0x185d90 ?copy@c_screen_postprocess@@SAXJW4e_surface@c_rasterizer@@0W4e_sampler_filter_mode@3@W4e_sampler_address_mode@3@MMMMPATreal_rectangle2d@@@Z
+// @address 0x195e08 ?copy@c_screen_postprocess@@SAXJW4e_surface@c_rasterizer@@0W4e_sampler_filter_mode@3@W4e_sampler_address_mode@3@MMMMPATreal_rectangle2d@@@Z
 void c_screen_postprocess::copy(long shader, c_rasterizer::e_surface source, c_rasterizer::e_surface dest,
     c_rasterizer::e_sampler_filter_mode filter, c_rasterizer::e_sampler_address_mode address, float x, float y, float z, float w,
     real_rectangle2d *rect)
@@ -240,7 +240,7 @@ void c_screen_postprocess::copy(long shader, c_rasterizer::e_surface source, c_r
         c_rasterizer::set_sampler_texture(0, c_rasterizer_texture_ref());
     }
 }
-// @address 0x186058 ?gaussian_blur_fixed@c_screen_postprocess@@SAXW4e_surface@c_rasterizer@@0MMMM@Z
+// @address 0x1960d0 ?gaussian_blur_fixed@c_screen_postprocess@@SAXW4e_surface@c_rasterizer@@0MMMM@Z
 void c_screen_postprocess::gaussian_blur_fixed(c_rasterizer::e_surface surface, c_rasterizer::e_surface surface2, float x, float y,
     float z, float)
 {
@@ -252,7 +252,7 @@ void c_screen_postprocess::gaussian_blur_fixed(c_rasterizer::e_surface surface, 
     c_screen_postprocess::copy(34, (c_rasterizer::e_surface)(surface2), (c_rasterizer::e_surface)(surface),
         (c_rasterizer::e_sampler_filter_mode)(2), (c_rasterizer::e_sampler_address_mode)(1), x, y, z, 1.0f, 0);
 }
-// @address 0x18fbb0 ?blit@c_screen_postprocess@@SAXJW4e_surface@c_rasterizer@@0W4e_sampler_filter_mode@3@W4e_sampler_address_mode@3@MMMMPATreal_rectangle2d@@3@Z
+// @address 0x19f7f8 ?blit@c_screen_postprocess@@SAXJW4e_surface@c_rasterizer@@0W4e_sampler_filter_mode@3@W4e_sampler_address_mode@3@MMMMPATreal_rectangle2d@@3@Z
 void c_screen_postprocess::blit(long entry_index, c_rasterizer::e_surface source, c_rasterizer::e_surface dest,
     c_rasterizer::e_sampler_filter_mode filter, c_rasterizer::e_sampler_address_mode address, float x, float y, float z, float w,
     real_rectangle2d *source_texture_rect, real_rectangle2d *dest_texture_rect)
@@ -275,7 +275,7 @@ void c_screen_postprocess::blit(long entry_index, c_rasterizer::e_surface source
         c_rasterizer::set_sampler_texture(0, c_rasterizer_texture_ref());
     }
 }
-// @address 0x456368 ?gaussian_blur@c_screen_postprocess@@SAXW4e_surface@c_rasterizer@@0MM@Z
+// @address 0x46d178 ?gaussian_blur@c_screen_postprocess@@SAXW4e_surface@c_rasterizer@@0MM@Z
 void c_screen_postprocess::gaussian_blur(c_rasterizer::e_surface surface, c_rasterizer::e_surface surface2, float sigma_x, float sigma_y)
 {
     float variance_x = sigma_x * sigma_x;
@@ -306,7 +306,7 @@ void c_screen_postprocess::gaussian_blur(c_rasterizer::e_surface surface, c_rast
     c_screen_postprocess::copy(34, (c_rasterizer::e_surface)(surface2), (c_rasterizer::e_surface)(surface),
         (c_rasterizer::e_sampler_filter_mode)(2), (c_rasterizer::e_sampler_address_mode)(1), 1.0f, 1.0f, 1.0f, 1.0f, 0);
 }
-// @address 0x456548 screen_postprocess_apply_large_blur
+// @address 0x46d358 screen_postprocess_apply_large_blur
 extern "C" void screen_postprocess_apply_large_blur(float horizontal_sigma, float vertical_sigma)
 {
     float horizontal_variance;
@@ -323,7 +323,7 @@ extern "C" void screen_postprocess_apply_large_blur(float horizontal_sigma, floa
     horizontal_variance = (horizontal_sigma * horizontal_sigma);
     vertical_variance = (vertical_sigma * vertical_sigma);
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x456548: 0.0f (+0x320), 2.5f (+0xa10) and 1.0f load off one 0x820221fc base held in r31
+    // match: 0x46d358: 0.0f (+0x320), 2.5f (+0xa10) and 1.0f load off one 0x820221fc base held in r31
     // across the blur calls; spelled literals take a lis each and save one more fpr
     horizontal_applied = k_postprocess_real_constants[200];
     pass_variance = k_postprocess_real_constants[644];
@@ -384,7 +384,7 @@ extern "C" void screen_postprocess_apply_large_blur(float horizontal_sigma, floa
 }
 
 
-// @address 0x8c4700 g_postprocess_frame_index
+// @address 0x8e675c g_postprocess_frame_index
 long g_postprocess_frame_index;
 
 
@@ -396,7 +396,7 @@ static __forceinline void screen_postprocess_xenon_set_sampler_filter_mode_1(lon
             rasterizer_device_set_sampler_filter_modes(c_rasterizer::get_device(), 1, mode, mode);
     }
 }
-// @address 0x185b38 screen_postprocess_prepare_bloom_surfaces
+// @address 0x195bb0 screen_postprocess_prepare_bloom_surfaces
 extern "C" long screen_postprocess_prepare_bloom_surfaces(long source, c_camera_fx_values *fx, long bloom, long blur)
 {
     long result = 0;
@@ -441,7 +441,7 @@ extern "C" long screen_postprocess_prepare_bloom_surfaces(long source, c_camera_
     }
     return result;
 }
-// @address 0x185600 ?apply_binary_op_ex@c_screen_postprocess@@SAXJW4e_surface@c_rasterizer@@00W4e_sampler_filter_mode@3@W4e_sampler_address_mode@3@MMMMPATreal_rectangle2d@@@Z
+// @address 0x195678 ?apply_binary_op_ex@c_screen_postprocess@@SAXJW4e_surface@c_rasterizer@@00W4e_sampler_filter_mode@3@W4e_sampler_address_mode@3@MMMMPATreal_rectangle2d@@@Z
 void c_screen_postprocess::apply_binary_op_ex(long entry_index, c_rasterizer::e_surface source, c_rasterizer::e_surface source2,
     c_rasterizer::e_surface dest, c_rasterizer::e_sampler_filter_mode filter, c_rasterizer::e_sampler_address_mode address, float x,
     float y, float z, float w, real_rectangle2d *rect)
@@ -473,7 +473,7 @@ void c_screen_postprocess::apply_binary_op_ex(long entry_index, c_rasterizer::e_
         c_rasterizer::set_sampler_texture(1, c_rasterizer_texture_ref());
     }
 }
-// @address 0x456670 ?blur_display@c_screen_postprocess@@SA?AW4e_surface@c_rasterizer@@MM@Z
+// @address 0x46d480 ?blur_display@c_screen_postprocess@@SA?AW4e_surface@c_rasterizer@@MM@Z
 c_rasterizer::e_surface c_screen_postprocess::blur_display(float sigma_x, float sigma_y)
 {
     if (c_rasterizer::get_render_target(0) == (c_rasterizer::e_surface)1) {
@@ -516,7 +516,7 @@ c_rasterizer::e_surface c_screen_postprocess::blur_display(float sigma_x, float 
     }
     return (c_rasterizer::e_surface)51;
 }
-// @address 0x2a4900 screen_postprocess_downsample_surface
+// @address 0x2b6220 screen_postprocess_downsample_surface
 extern "C" void screen_postprocess_downsample_surface(float *width_scale, float *height_scale, float width, float height, long surface)
 {
     float width_limit = width * 1.5f;
@@ -568,7 +568,7 @@ extern "C" void screen_postprocess_downsample_surface(float *width_scale, float 
     }
 }
 
-// @address 0x2a4750 screen_postprocess_blit_scaled_surface
+// @address 0x2b6070 screen_postprocess_blit_scaled_surface
 extern "C" void screen_postprocess_blit_scaled_surface(long surface, long surface2, long width, long height, long shader)
 {
     if (width == c_rasterizer::render_globals.width && height == c_rasterizer::render_globals.height && surface == surface2)
@@ -591,7 +591,7 @@ extern "C" void screen_postprocess_blit_scaled_surface(long surface, long surfac
         (c_rasterizer::e_sampler_filter_mode)(1), (c_rasterizer::e_sampler_address_mode)(1), 1.0f, 1.0f, 1.0f, 1.0f, 0);
     c_rasterizer::resolve_surface((c_rasterizer::e_surface)surface2, 0, 0, 0, 0);
 }
-// @address 0x456778 ?postprocess_bloom_buffer@c_screen_postprocess@@SA?AW4e_surface@c_rasterizer@@W423@AAVc_camera_fx_values@@W4e_multires@3@@Z
+// @address 0x46d588 ?postprocess_bloom_buffer@c_screen_postprocess@@SA?AW4e_surface@c_rasterizer@@W423@AAVc_camera_fx_values@@W4e_multires@3@@Z
 c_rasterizer::e_surface c_screen_postprocess::postprocess_bloom_buffer(c_rasterizer::e_surface source, c_camera_fx_values &fx_values,
     c_rasterizer::e_multires multires)
 {
@@ -637,9 +637,9 @@ c_rasterizer::e_surface c_screen_postprocess::postprocess_bloom_buffer(c_rasteri
     }
     return (c_rasterizer::e_surface)bloom;
 }
-// @address 0x44a7f0 screen_postprocess_compute_focus_range
+// @address 0x461608 screen_postprocess_compute_focus_range
 extern "C" bool screen_postprocess_compute_focus_range(const s_depth_of_field *defaults, const s_range_source *source, float *center,
-    // match: 0x44a7f0: pointer __restrict qualifier prevents alias reload
+    // match: 0x461608: pointer __restrict qualifier prevents alias reload
     float *inv_scale, float *half_width, float *__restrict value)
 {
     bool has_source = source != NULL && (source->flags & 1);
@@ -660,7 +660,7 @@ extern "C" bool screen_postprocess_compute_focus_range(const s_depth_of_field *d
     return enabled != 0 || has_source;
 }
 
-// @address 0x2a4a80 screen_postprocess_render_flare
+// @address 0x2b63a0 screen_postprocess_render_flare
 extern "C" void screen_postprocess_render_flare(const rasterizer_dx9_dynamic_geometry_screenshot_parameters *view, long x, long y)
 {
     c_screen_postprocess::setup_rasterizer_for_postprocess(false);
@@ -697,7 +697,7 @@ static __forceinline c_rasterizer::e_surface screen_postprocess_xenon_get_surfac
     c_rasterizer::g_HDR_alpha_blend = false;
     return (c_rasterizer::e_surface)surface;
 }
-// @address 0x184010 ?resolve_frame_buffers@c_screen_postprocess@@SAXPBTrectangle2d@@@Z
+// @address 0x194088 ?resolve_frame_buffers@c_screen_postprocess@@SAXPBTrectangle2d@@@Z
 void c_screen_postprocess::resolve_frame_buffers(const rectangle2d *rectangle)
 {
     if (rectangle) {
@@ -737,7 +737,7 @@ static __forceinline void screen_postprocess_xenon_composite_sampler_mode(long i
         rasterizer_device_set_sampler_filter_modes(c_rasterizer::get_device(), index, mode, mode);
     }
 }
-// @address 0x186130 screen_postprocess_render_composite
+// @address 0x1961a8 screen_postprocess_render_composite
 extern "C" bool screen_postprocess_render_composite(long shader, c_rasterizer::e_surface target, c_rasterizer::e_surface source,
     float brightness, bool distortion, long unused, bool depth_effect, float near_depth, float far_depth,
     const rectangle2d *scissor, const real_rectangle2d *bounds, const s_range_source *range)
@@ -859,7 +859,7 @@ static __forceinline float screen_postprocess_xenon_get_display_exposure_stops(c
     return (1.0f - globals->current_b) * fx->current + globals->current_a * globals->current_b + globals->exposure_offset +
         fx->exposure_boost + g_postprocess_exposure_offset;
 }
-// @address 0x184298 screen_postprocess_render_view
+// @address 0x194310 screen_postprocess_render_view
 extern "C" void screen_postprocess_render_view(c_camera_fx_values *fx, const render_camera *camera,
     const s_postprocess_color_settings *color, long multires, const s_range_source *focus)
 {
@@ -975,7 +975,7 @@ extern "C" void screen_postprocess_render_view(c_camera_fx_values *fx, const ren
     }
 }
 
-// @address 0x18f9d8 screen_postprocess_blit_player_view
+// @address 0x19f620 screen_postprocess_blit_player_view
 extern "C" void screen_postprocess_blit_player_view(const c_player_view *view)
 {
     c_rasterizer::e_surface surface = (c_rasterizer::e_surface)view->window_type;
@@ -1059,10 +1059,10 @@ static __forceinline XMMATRIX XMMatrixMultiply(XMMATRIX M1, XMMATRIX M2)
 
     return Result;
 }
-// @address 0x72cb02 g_motion_blur_enabled
-// @address 0x7374f8 g_motion_blur_max_view_count
-// @address 0x73a180 g_distortion_occlusion_context
-// @address 0x81da28 g_rasterizer_viewport_bounds
+// @address 0x74cb02 g_motion_blur_enabled
+// @address 0x7574f8 g_motion_blur_max_view_count
+// @address 0x75a180 g_distortion_occlusion_context
+// @address 0x83f598 g_rasterizer_viewport_bounds
 #if defined(__clang__)
 #include "rasterizer/rasterizer_viewport_state.h"
 #define g_rasterizer_viewport_bounds (g_rasterizer_last_rectangles.viewport)
@@ -1097,7 +1097,7 @@ static __forceinline void screen_postprocess_xenon_build_matrices(
     memcpy(projection_matrix, projection, sizeof(*projection_matrix));
 }
 
-// @address 0x182a38 ?postprocess_player_view@c_screen_postprocess@@SAXPAVc_player_view@@@Z
+// @address 0x192ab0 ?postprocess_player_view@c_screen_postprocess@@SAXPAVc_player_view@@@Z
 void c_screen_postprocess::postprocess_player_view(c_player_view *player_view)
 {
     const render_projection *projection = &player_view->rasterizer_projection;
@@ -1136,7 +1136,7 @@ void c_screen_postprocess::postprocess_player_view(c_player_view *player_view)
         c_rasterizer::resolve_surface(screen_postprocess_xenon_get_surface_accum(13), 0, bounds, bounds->x0, bounds->y0);
         c_rasterizer::set_depth_stencil_surface(c_rasterizer::_surface_none);
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x182a38: the three matrices copy straight from this frame; a packed transforms local adds 192 bytes and
+        // match: 0x192ab0: the three matrices copy straight from this frame; a packed transforms local adds 192 bytes and
         // moves the saved-register range from r18 to r24
         reinterpret_cast<void (*)(const rectangle2d *, XMMATRIX, XMMATRIX, XMMATRIX, bool)>(rasterizer_render_displacement_pass)(
             bounds, view_projection, last_view_projection, inverse_view_projection, motion_blur);

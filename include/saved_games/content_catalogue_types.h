@@ -47,7 +47,7 @@ public:
 struct s_content_catalogues_base {
     __forceinline s_content_catalogues_base(s_content_catalogues *self)
     {
-        // match: 0x282898: /INCLUDE root blocks singleton constant-propagation of this before member ctors
+        // match: 0x293cd8: /INCLUDE root blocks singleton constant-propagation of this before member ctors
         __assume(self == &g_content_catalogue_globals);
     }
 };

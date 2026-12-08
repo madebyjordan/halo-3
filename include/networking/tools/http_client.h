@@ -13,7 +13,7 @@ public:
     c_http_client();
     bool is_started() { return m_current_state != 0; }
     bool is_connected();
-    // match: 0x3b90b0, 0x3b9b00: state comparison inlines in both async routines instead of calling the placed method.
+    // match: 0x3cf4c8, 0x3cff90: state comparison inlines in both async routines instead of calling the placed method.
     __forceinline bool online_files_is_connected() const { return m_current_state == 2 || m_current_state == 3 || m_current_state == 4; }
     bool start(c_http_stream *stream, long ip_address, unsigned short port, const char *url, bool use_ssl);
     bool stop();

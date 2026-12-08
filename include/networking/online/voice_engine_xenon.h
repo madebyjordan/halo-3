@@ -27,7 +27,7 @@ public:
         const XHV_PROCESSING_MODE *xhv_mode = 0;
         switch (mode) {
         case _voice_processing_mode_chat: xhv_mode = &_xhv_voicechat_mode; break;
-        // match: 0x41df30: folds the mode switch to a straight-line chat-mode load; without it cmpwi/bne null guards appear and r10/r11 reshuffle
+        // match: 0x434a38: folds the mode switch to a straight-line chat-mode load; without it cmpwi/bne null guards appear and r10/r11 reshuffle
         default: __assume(0);
         }
         return xhv_mode;

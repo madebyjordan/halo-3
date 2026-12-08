@@ -1,8 +1,8 @@
 // networkinglibxbox/network_session_parameters_base.obj: from the records 0x3d8c30 0x3d8ca0 0x3d8d20
 // @flags /TP /O2
-// @address 0x3d8c30 ?set_allowed@c_network_session_parameter_base@@QBA_NXZ
-// @address 0x3d8ca0 ?change_request_allowed@c_network_session_parameter_base@@QBA_NXZ
-// @address 0x3d8d20 ?get_session_description@c_network_session_parameter_base@@IBAPBDXZ
+// @address 0x3f18f0 ?set_allowed@c_network_session_parameter_base@@QBA_NXZ
+// @address 0x3f1960 ?change_request_allowed@c_network_session_parameter_base@@QBA_NXZ
+// @address 0x3f19e0 ?get_session_description@c_network_session_parameter_base@@IBAPBDXZ
 #include "cseries/cseries_types.h"
 #include <ppcintrinsics.h>
 #include <math.h>

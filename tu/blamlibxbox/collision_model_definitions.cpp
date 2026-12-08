@@ -1,9 +1,9 @@
 // blamlibxbox/collision_model_definitions.obj: from the records 0x1c15c0 0x1c16b8
 // @flags /TP /O2 /Oc
-// @address 0x1c15c0 ?collision_model_fixup@@YAXJ@Z
-// @address 0x262d90 ?collision_bsp_physics_definition_fixup@@YA_NPAUs_collision_bsp_physics_definition@@JPAUs_tag_block@@PBUcollision_bsp@@@Z
-// @address 0x262eb0 ?collision_instanced_geometry_definition_fixup@@YAXPAUs_collision_instanced_geometry_definition@@JJ@Z
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x1d13f0 ?collision_model_fixup@@YAXJ@Z
+// @address 0x274180 ?collision_bsp_physics_definition_fixup@@YA_NPAUs_collision_bsp_physics_definition@@JPAUs_tag_block@@PBUcollision_bsp@@@Z
+// @address 0x2742a0 ?collision_instanced_geometry_definition_fixup@@YAXPAUs_collision_instanced_geometry_definition@@JJ@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
 #include <stddef.h>
 #include <ppcintrinsics.h>
 #include <math.h>
@@ -95,7 +95,7 @@ void collision_model_fixup(long index)
     }
 }
 
-// @address 0x1c16b8 collision_model_instance_list_fixup
+// @address 0x1d14e8 collision_model_instance_list_fixup
 bool collision_model_instance_list_fixup(long handle, void *list)
 {
     const cache_file_tag_instance *instances = global_tag_instances;

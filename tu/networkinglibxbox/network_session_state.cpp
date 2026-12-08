@@ -56,33 +56,33 @@ struct s_network_session_host_handoff_message {
 };
 struct s_transport_session_description;
 enum e_transport_platform;
-// @address 0x424200 ?change_local_state_peer_joining@c_network_session@@AAAXJPBUs_transport_secure_address@@PBUtransport_address@@_N_KPBUs_network_session_join_request@@@Z
-// @address 0x424570 ?change_local_state_peer_established@c_network_session@@AAAXXZ
-// @address 0x425060 ?idle_peer_creating@c_network_session@@AAAXXZ
-// @address 0x425188 ?idle_peer_joining@c_network_session@@AAAXXZ
-// @address 0x4243e0 ?change_local_state_peer_join_abort@c_network_session@@AAAXXZ
-// @address 0x3a0fd8 ?transport_secure_address_compare@@YA_NPBUs_transport_secure_address@@0@Z
-// @address 0x3a0e60 ?transport_secure_address_decode@@YA_NPBUs_transport_session_description@@PBUs_transport_secure_address@@GPAUtransport_address@@@Z
-// @address 0x3a1338 ?transport_local_machine_nonce_get@@YA_KXZ
-// @address 0x3c9730 ?reset_membership@c_network_session_membership@@QAAXXZ
-// @address 0x3d0af0 ?check_to_send_peer_join_abort@c_network_session@@QAAXXZ
-// @address 0x3d9568 ?observer_channel_send_message@c_network_observer@@QAAXW4e_network_observer_owner@@J_NW4e_network_message_type@@JPBX@Z
-// @address 0x3db638 ?get_secure_connection_status@c_network_observer@@ABA?AW4e_transport_secure_connection@@J@Z
-// @address 0x3fe418 ?managed_session_get_id@@YA_NJPAUs_transport_secure_identifier@@@Z
-// @address 0x4241a0 ?change_local_state_internal@c_network_session@@AAAXW4e_network_session_state@@JPBX@Z
-// @address 0x424648 ?change_local_state_peer_leaving@c_network_session@@AAAXXZ
-// @address 0x080608 GetTickCount
-// @address 0x424708 ?change_local_state_host_established@c_network_session@@AAAXXZ
-// @address 0x3a1600 ?is_host@c_network_session@@QBA_NXZ
-// @address 0x3d05b8 ?reset_local_host_state@c_network_session@@AAAX_N@Z
-// @address 0x424790 ?change_local_state_host_handoff@c_network_session@@AAAXJ_N00@Z
-// @address 0x3c99d8 ?remove_peer@c_network_session_membership@@QAAXJ@Z
-// @address 0x3e53f8 ?get_established_peer_count@c_network_session_membership@@QBAJXZ
+// @address 0x43ad30 ?change_local_state_peer_joining@c_network_session@@AAAXJPBUs_transport_secure_address@@PBUtransport_address@@_N_KPBUs_network_session_join_request@@@Z
+// @address 0x43b0a0 ?change_local_state_peer_established@c_network_session@@AAAXXZ
+// @address 0x43bb90 ?idle_peer_creating@c_network_session@@AAAXXZ
+// @address 0x43bcb8 ?idle_peer_joining@c_network_session@@AAAXXZ
+// @address 0x43af10 ?change_local_state_peer_join_abort@c_network_session@@AAAXXZ
+// @address 0x3b6e58 ?transport_secure_address_compare@@YA_NPBUs_transport_secure_address@@0@Z
+// @address 0x3b6ce0 ?transport_secure_address_decode@@YA_NPBUs_transport_session_description@@PBUs_transport_secure_address@@GPAUtransport_address@@@Z
+// @address 0x3b71b8 ?transport_local_machine_nonce_get@@YA_KXZ
+// @address 0x3dfd50 ?reset_membership@c_network_session_membership@@QAAXXZ
+// @address 0x3e7078 ?check_to_send_peer_join_abort@c_network_session@@QAAXXZ
+// @address 0x3f22d0 ?observer_channel_send_message@c_network_observer@@QAAXW4e_network_observer_owner@@J_NW4e_network_message_type@@JPBX@Z
+// @address 0x3f43a0 ?get_secure_connection_status@c_network_observer@@ABA?AW4e_transport_secure_connection@@J@Z
+// @address 0x417148 ?managed_session_get_id@@YA_NJPAUs_transport_secure_identifier@@@Z
+// @address 0x43acd0 ?change_local_state_internal@c_network_session@@AAAXW4e_network_session_state@@JPBX@Z
+// @address 0x43b178 ?change_local_state_peer_leaving@c_network_session@@AAAXXZ
+// @address 0x90608 GetTickCount
+// @address 0x43b238 ?change_local_state_host_established@c_network_session@@AAAXXZ
+// @address 0x3b7480 ?is_host@c_network_session@@QBA_NXZ
+// @address 0x3e6b40 ?reset_local_host_state@c_network_session@@AAAX_N@Z
+// @address 0x43b2c0 ?change_local_state_host_handoff@c_network_session@@AAAXJ_N00@Z
+// @address 0x3dfff8 ?remove_peer@c_network_session_membership@@QAAXJ@Z
+// @address 0x3fe150 ?get_established_peer_count@c_network_session_membership@@QBAJXZ
 
 
 extern "C" {
 #include "networking/network_time_types.h"
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 }
 
 #if !defined(_XBOX) || defined(__clang__)
@@ -100,7 +100,7 @@ static __forceinline unsigned long network_session_state_time_get()
     return result;
 }
 
-// @address 0x3ca410 network_session_membership_is_synchronized
+// @address 0x3e0a30 network_session_membership_is_synchronized
 
 class c_network_message_gateway;
 
@@ -121,7 +121,7 @@ void c_network_session::change_local_state_internal(e_network_session_state new_
     m_local_state = new_state;
 }
 
-// match: 0x424648: emit the memcpy below as an out-of-line call
+// match: 0x43b178: emit the memcpy below as an out-of-line call
 #pragma function(memcpy)
 void c_network_session::change_local_state_peer_leaving()
 {
@@ -141,7 +141,7 @@ void c_network_session::change_local_state_peer_leaving()
     m_local_state = _network_session_state_peer_leaving;
 }
 
-// match: 0x424648: re-enable intrinsic memcpy past this function
+// match: 0x43b178: re-enable intrinsic memcpy past this function
 #pragma intrinsic(memcpy)
 void c_network_session::change_local_state_host_established()
 {
@@ -192,14 +192,14 @@ void c_network_session::change_local_state_host_handoff(long peer_index, bool le
     }
 }
 
-// @address 0x7fc368 g_transport_security_globals
+// @address 0x81d3e8 g_transport_security_globals
 extern "C" {
 // accepted c_network_session::disconnect;
 
 }
 struct s_network_configuration;
 
-// @address 0x424200 ?change_local_state_peer_joining@c_network_session@@AAAXJPBUs_transport_secure_address@@PBUtransport_address@@_N_KPBUs_network_session_join_request@@@Z
+// @address 0x43ad30 ?change_local_state_peer_joining@c_network_session@@AAAXJPBUs_transport_secure_address@@PBUtransport_address@@_N_KPBUs_network_session_join_request@@@Z
 void c_network_session::change_local_state_peer_joining(long channel, const s_transport_secure_address *address,
     const transport_address *usable_address, bool use_join_nonce, unsigned __int64 join_nonce,
     const s_network_session_join_request *request)
@@ -349,7 +349,7 @@ void c_network_session::idle_peer_joining()
     else if (send_request) check_to_send_peer_join_request();
 }
 
-// @address 0x424a08 ?change_local_state_host_reestablish@c_network_session@@AAAX_NJ@Z
+// @address 0x43b538 ?change_local_state_host_reestablish@c_network_session@@AAAX_NJ@Z
 
 void c_network_session::change_local_state_host_reestablish(bool use_election, long reestablishment_mode)
 {
@@ -418,7 +418,7 @@ static __forceinline bool network_session_state_in_squad(c_network_session **ses
     }
     return result;
 }
-// @address 0x424c78 ?change_local_state_election@c_network_session@@AAAXXZ
+// @address 0x43b7a8 ?change_local_state_election@c_network_session@@AAAXXZ
 void c_network_session::change_local_state_election()
 {
     unsigned short status;
@@ -533,7 +533,7 @@ static __forceinline void network_session_state_start_host_migration(long index)
     session_flag_set(session->flags, 6, true);
 }
 
-// @address 0x425828 ?idle_host_reestablish@c_network_session@@AAAXXZ
+// @address 0x43c358 ?idle_host_reestablish@c_network_session@@AAAXXZ
 void c_network_session::idle_host_reestablish()
 {
     unsigned short status[8];
@@ -621,7 +621,7 @@ void c_network_session::idle_host_reestablish()
     }
 }
 
-// @address 0x425b40 ?idle_election@c_network_session@@AAAXXZ
+// @address 0x43c670 ?idle_election@c_network_session@@AAAXXZ
 void c_network_session::idle_election()
 {
     unsigned long peer_mask = 0;
@@ -708,7 +708,7 @@ void c_network_session::idle_election()
     }
 }
 
-// @address 0x425f90 ?idle_observer_state@c_network_session@@AAAXXZ
+// @address 0x43cac0 ?idle_observer_state@c_network_session@@AAAXXZ
 void c_network_session::idle_observer_state(void)
 {
     if (this->disconnected()) return;
@@ -750,7 +750,7 @@ static __forceinline bool network_session_state_handoff_stabilized(const c_netwo
     return result;
 }
 
-// @address 0x425390 ?idle_host_handoff@c_network_session@@AAAXXZ
+// @address 0x43bec0 ?idle_host_handoff@c_network_session@@AAAXXZ
 void c_network_session::idle_host_handoff()
 {
     s_transport_secure_identifier transition_id;

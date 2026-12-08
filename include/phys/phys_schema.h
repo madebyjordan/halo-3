@@ -65,7 +65,7 @@ public:
         return size;
     }
     static __forceinline int get_solver_temp_count(const phys_schema *jacobian_schema) {
-        // match: 0x66e730, 0x670858, 0x672fd0: keep the tag temporary before indexing the element-count table.
+        // match: 0x684a50, 0x686b78, 0x6892f0: keep the tag temporary before indexing the element-count table.
         const joint_schema_kind type = get_type_id(jacobian_schema);
         int solver_elem_temp_count = s_schemaNumSolverElemTemps[type];
         return solver_elem_temp_count;

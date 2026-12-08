@@ -70,32 +70,32 @@ struct s_network_configuration;
 class c_interlocked_long;
 struct _bink_globals;
 
-// @address 0x50cb0 ??_7c_load_campaign_select_difficulty_screen_message@@6B@
-// @address 0x4c4bb8 ??_Gc_load_campaign_select_difficulty_screen_message@@UAAPAXI@Z
-// @address 0x4c4bb8 ??_Ec_load_campaign_select_difficulty_screen_message@@UAAPAXI@Z
+// @address 0x4ecd0 ??_7c_load_campaign_select_difficulty_screen_message@@6B@
+// @address 0x4bff10 ??_Gc_load_campaign_select_difficulty_screen_message@@UAAPAXI@Z
+// @address 0x4bff10 ??_Ec_load_campaign_select_difficulty_screen_message@@UAAPAXI@Z
 // @flags /TP /O2 /Oc
-// @address 0x483310 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
-// @address 0x486578 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
-// @address 0x486130 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x39e078 ?online_guide_show_friends_ui@@YAKW4e_controller_index@@@Z
-// @address 0x485350 ?dispose@c_gui_screen_widget@@UAAXXZ
-// @address 0x4a8c18 ?update_main_menu@c_main_menu_screen_widget@@QAAXXZ
-// @address 0x282ce8 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
-// @address 0x47bd98 ?set_as_unsigned_in_user@c_controller_interface@@QAAX_N@Z
-// @address 0x46f190 ?get_alpha_is_internal_beta@@YA_NXZ
-// @address 0x909d8 ?get_alpha_is_locked_down@@YA_NXZ
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x8a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
-// @address 0x1e9d80 ?saved_game_files_get_personal_storage_content_item@@YAJW4e_controller_index@@_N@Z
-// @address 0x4a8b70 ?get_signed_in_controller_count@c_main_menu_screen_widget@@QAAJPAW4e_controller_index@@@Z
-// @address 0x4a8e80 ?dispose@c_main_menu_screen_widget@@UAAXXZ
-// @address 0x4a8e88 ?update@c_main_menu_screen_widget@@UAAXK@Z
-// @address 0x4a91a8 ?handle_dialog_result@c_main_menu_screen_widget@@UAA_NPBVc_dialog_result_message@@@Z
-// @address 0x19f3b0 ??0c_thread_globals_lock@@QAA@XZ
-// @address 0x19f408 ??1c_thread_globals_lock@@QAA@XZ
-// @address 0x485560 ?post_initialize@c_gui_screen_widget@@UAAXXZ
-// @address 0x483240 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
-// @address 0x8dbd0 ?get_screen_by_name@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@J@Z
+// @address 0x49a5e8 ??0c_load_dialog_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJJ@Z
+// @address 0x49d848 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
+// @address 0x49d400 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x3b3f98 ?online_guide_show_friends_ui@@YAKW4e_controller_index@@@Z
+// @address 0x49c600 ?dispose@c_gui_screen_widget@@UAAXXZ
+// @address 0x4c0590 ?update_main_menu@c_main_menu_screen_widget@@QAAXXZ
+// @address 0x294128 ?content_catalogue_display_device_selection_guide_interface@@YAXW4e_controller_index@@@Z
+// @address 0x492d10 ?set_as_unsigned_in_user@c_controller_interface@@QAAX_N@Z
+// @address 0x486018 ?get_alpha_is_internal_beta@@YA_NXZ
+// @address 0xa08c8 ?get_alpha_is_locked_down@@YA_NXZ
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x9a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
+// @address 0x1fa248 ?saved_game_files_get_personal_storage_content_item@@YAJW4e_controller_index@@_N@Z
+// @address 0x4c04e8 ?get_signed_in_controller_count@c_main_menu_screen_widget@@QAAJPAW4e_controller_index@@@Z
+// @address 0x4c0818 ?dispose@c_main_menu_screen_widget@@UAAXXZ
+// @address 0x4c0820 ?update@c_main_menu_screen_widget@@UAAXK@Z
+// @address 0x4c0b60 ?handle_dialog_result@c_main_menu_screen_widget@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x1af320 ??0c_thread_globals_lock@@QAA@XZ
+// @address 0x1af378 ??1c_thread_globals_lock@@QAA@XZ
+// @address 0x49c830 ?post_initialize@c_gui_screen_widget@@UAAXXZ
+// @address 0x49a518 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
+// @address 0x9db58 ?get_screen_by_name@c_window_manager@@QAAPAVc_gui_screen_widget@@W4e_window_index@@J@Z
 
 
 
@@ -112,10 +112,10 @@ static __forceinline bool gui_screen_main_menu_widget_handle_dialog_result(const
 }
 
 
-// @address 0x221fc k_real_constant_pool
-// @address 0x11401e8 g_controller_globals
+// @address 0x23124 k_real_constant_pool
+// @address 0x119cb88 g_controller_globals
 
-// @address 0x4a88a0 ?post_initialize@c_main_menu_screen_widget@@UAAXXZ
+// @address 0x4c0218 ?post_initialize@c_main_menu_screen_widget@@UAAXXZ
 void c_main_menu_screen_widget::post_initialize()
 {
     c_gui_data *found = 0;
@@ -227,7 +227,7 @@ static e_controller_index gui_screen_main_menu_find_resume_controller(
 }
 
 // 0x4a8c18: main menu post-initialize helper
-// @address 0x4a8c18 ?update_main_menu@c_main_menu_screen_widget@@QAAXXZ
+// @address 0x4c0590 ?update_main_menu@c_main_menu_screen_widget@@QAAXXZ
 void c_main_menu_screen_widget::update_main_menu()
 {
     bool has_storage = false;
@@ -414,7 +414,7 @@ static __forceinline bool gui_screen_main_menu_unsigned_in_user(e_controller_ind
     return (_rotl(g_controller_globals.controllers[controller].flags, 30) & 1) != 0;
 }
 
-// @address 0x4a9250 ?handle_controller_input_message@c_main_menu_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4c0c08 ?handle_controller_input_message@c_main_menu_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
 bool c_main_menu_screen_widget::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool suppressed = gui_screen_main_menu_input_suppressed();
@@ -469,7 +469,7 @@ static __forceinline bool gui_screen_main_menu_check_blocked()
     return blocked;
 }
 
-// @address 0x4a9390 ?handle_list_item_chosen@c_main_menu_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4c0d48 ?handle_list_item_chosen@c_main_menu_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_main_menu_screen_widget::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *list_item_widget, c_gui_data *data)
 {

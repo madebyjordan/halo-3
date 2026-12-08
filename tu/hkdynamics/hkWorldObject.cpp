@@ -1,19 +1,19 @@
 // hkdynamics/hkWorldObject.obj: from the records 0x63ac38 0x63ac40 0x63ac60 0x63acf0 0x63acf8 0x63ad00 0x63ad08 0x63ad98 0x63ae48 0x63aea0 0x63af10 0x63af88 0x63b060 0x63b138 0x63b198 0x63b270 0x63b350
 // @flags /TP /O2 /J /Oc
-// @address 0x63ac38 ?set_proxy_shape@phys_world_object@@UAA?AW4Result@phys_world_op@@PBVphys_shape@@@Z
-// @address 0x63ac40 ?add_object_reference@phys_world_object@@QAAXXZ
-// @address 0x63ac60 ?object_remove_ref@phys_world_object@@QAAXXZ
-// @address 0x63acf0 ?mark_for_write_impl@phys_world_object@@QAAXXZ
-// @address 0x63acf8 ?check_read_write@phys_world_object@@QAAXXZ
-// @address 0x63ad00 ?check_read_only@phys_world_object@@QBAXXZ
-// @address 0x63ad08 ?add_property@phys_world_object@@QAAXIUphys_property_value@@@Z
-// @address 0x63ae48 ?edit_property@phys_world_object@@QAA?AUphys_property_value@@IU2@@Z
-// @address 0x63aea0 ?unlock_property@phys_world_object@@QAAXI@Z
-// @address 0x63af10 ?add_reference_critical@phys_world_object@@QAAXXZ
-// @address 0x63af88 ?remove_reference_as_critical_op@phys_world_object@@QAAXXZ
-// @address 0x63b060 ?gather_memory_stats@phys_world_object@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x63b270 ?lock_property@phys_world_object@@QAAXI@Z
-// @address 0x63b350 ??1phys_world_object@@MAA@XZ
+// @address 0x650e98 ?set_proxy_shape@phys_world_object@@UAA?AW4Result@phys_world_op@@PBVphys_shape@@@Z
+// @address 0x650ea0 ?add_object_reference@phys_world_object@@QAAXXZ
+// @address 0x650ec0 ?object_remove_ref@phys_world_object@@QAAXXZ
+// @address 0x650f50 ?mark_for_write_impl@phys_world_object@@QAAXXZ
+// @address 0x650f58 ?check_read_write@phys_world_object@@QAAXXZ
+// @address 0x650f60 ?check_read_only@phys_world_object@@QBAXXZ
+// @address 0x650f68 ?add_property@phys_world_object@@QAAXIUphys_property_value@@@Z
+// @address 0x6510a8 ?edit_property@phys_world_object@@QAA?AUphys_property_value@@IU2@@Z
+// @address 0x651100 ?unlock_property@phys_world_object@@QAAXI@Z
+// @address 0x651170 ?add_reference_critical@phys_world_object@@QAAXXZ
+// @address 0x6511e8 ?remove_reference_as_critical_op@phys_world_object@@QAAXXZ
+// @address 0x6512c0 ?gather_memory_stats@phys_world_object@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x6514d0 ?lock_property@phys_world_object@@QAAXI@Z
+// @address 0x6515b0 ??1phys_world_object@@MAA@XZ
 #include "phys/phys_dynamics.h"
 #include "phys/phys_statistics_collector.h"
 
@@ -87,7 +87,7 @@ phys_property_value phys_world_object::edit_property(unsigned int property_id, p
     return empty_property;
 }
 
-// @address 0x63ad98 ?remove_object_property@phys_world_object@@QAA?AUphys_property_value@@I@Z
+// @address 0x650ff8 ?remove_object_property@phys_world_object@@QAA?AUphys_property_value@@I@Z
 phys_property_value phys_world_object::remove_object_property(unsigned int key)
 {
     for (int i = 0; i < m_properties.getSize(); ++i) {
@@ -198,7 +198,7 @@ phys_world_object::~phys_world_object()
         m_collider.m_proxy_shape->object_remove_ref();
 }
 
-// @address 0x63b138 ??0phys_world_object@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x651398 ??0phys_world_object@@QAA@Vphys_fixup_tag@@@Z
 phys_world_object::phys_world_object(phys_fixup_tag flag)
     : m_collider(flag),
       m_properties(flag)
@@ -207,7 +207,7 @@ phys_world_object::phys_world_object(phys_fixup_tag flag)
         m_collider.set_collider_owner(this);
 }
 
-// @address 0x63b198 ??0phys_world_object@@IAA@PBVphys_shape@@W4broadphase_kind@0@@Z
+// @address 0x6513f8 ??0phys_world_object@@IAA@PBVphys_shape@@W4broadphase_kind@0@@Z
 phys_world_object::phys_world_object(const phys_shape *shape, broadphase_kind type)
     : m_world(0),
       m_user_data(0),

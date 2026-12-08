@@ -19,25 +19,25 @@
 // @address 0x15f84 ??_7phys_ray_hit_collector@@6B@
 // @address 0x15f90 ??_7phys_heightfield_ray_forwarder@@6B@
 // @address 0x15f9c k_hk_height_field_agent_vtable
-// @address 0x6319a0 ?register_agent@phys_heightfield_agent@@SAXPAVphys_dispatcher@@@Z
-// @address 0x631ab8 ?add_ray_hit@phys_heightfield_ray_forwarder@@UAAXABVphys_collision_proxy@@ABUphys_ray_collector_output@@@Z
-// @address 0x631ba8 ??1phys_heightfield_agent@@MAA@XZ
-// @address 0x631c20 ??_Gphys_heightfield_agent@@MAAPAXI@Z
+// @address 0x647aa8 ?register_agent@phys_heightfield_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x647bc0 ?add_ray_hit@phys_heightfield_ray_forwarder@@UAAXABVphys_collision_proxy@@ABUphys_ray_collector_output@@@Z
+// @address 0x647cb0 ??1phys_heightfield_agent@@MAA@XZ
+// @address 0x647d28 ??_Gphys_heightfield_agent@@MAAPAXI@Z
 
 // Registers height-field collision agents in both shape orders.
 
 #include "phys/phys_heightfield_ray_forwarder.h"
 
-// @address 0x630e70 ??0phys_heightfield_agent@@IAA@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x630de0 ?cleanup@phys_heightfield_agent@@UAAXAAVphys_constraint_owner@@@Z
-// @address 0x630f50 ?create_heightfield_b_agent@phys_heightfield_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x6318e8 ?sweep_cast@phys_heightfield_agent@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x631900 ?get_penetrations@phys_heightfield_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x631918 ?get_closest_points@phys_heightfield_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
-// @address 0x631930 ?create_heightfield_a_agent@phys_heightfield_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x632078 ?static_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x632200 ?process_collision@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
-// @address 0x632398 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x646f78 ??0phys_heightfield_agent@@IAA@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x646ee8 ?cleanup@phys_heightfield_agent@@UAAXAAVphys_constraint_owner@@@Z
+// @address 0x647058 ?create_heightfield_b_agent@phys_heightfield_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x6479f0 ?sweep_cast@phys_heightfield_agent@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x647a08 ?get_penetrations@phys_heightfield_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x647a20 ?get_closest_points@phys_heightfield_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x647a38 ?create_heightfield_a_agent@phys_heightfield_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x648180 ?static_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x648308 ?process_collision@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x6484a0 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 
 void phys_heightfield_agent::cleanup(phys_constraint_owner &owner)
 {
@@ -151,10 +151,10 @@ void phys_symmetric_agent_linear_cast<phys_heightfield_agent>::static_penetratio
     phys_heightfield_agent::static_penetrations(agent_body_b, agent_body_a, input, flipped_collector);
 }
 
-// @address 0x6320c8 ?static_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
-// @address 0x632118 ?static_sweep_cast@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x6322b0 ?sweep_cast@?$phys_symmetric_agent@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x6323e0 ?get_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x6481d0 ?static_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x648220 ?static_sweep_cast@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x6483b8 ?sweep_cast@?$phys_symmetric_agent@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x6484e8 ?get_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 
 template <>
 void phys_symmetric_agent_linear_cast<phys_heightfield_agent>::static_closest_points(
@@ -228,7 +228,7 @@ void phys_symmetric_agent_linear_cast<phys_heightfield_agent>::get_closest_point
     phys_heightfield_agent::get_closest_points(agent_body_b, agent_body_a, input, flipped_collector);
 }
 
-// @address 0x5bec98 ?update_compound_filter@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_constraint_owner@@@Z
+// @address 0x233de8 ?update_compound_filter@?$phys_symmetric_agent_linear_cast@Vphys_heightfield_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_constraint_owner@@@Z
 template <>
 void phys_symmetric_agent_linear_cast<phys_heightfield_agent>::update_compound_filter(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_constraint_owner &owner)
@@ -275,7 +275,7 @@ static __forceinline void phys_set_rotated_dir(phys_vec4 &out, const phys_mat3 &
                                      __vmulfp(r.m_column0.m_simd_quad, __vspltw(v.m_simd_quad, 0))));
 }
 
-// @address 0x631c88 ?process_collision@phys_heightfield_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x647d90 ?process_collision@phys_heightfield_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_heightfield_agent::process_collision(
     const phys_collision_proxy &heightfield_proxy, const phys_collision_proxy &field_proxy, const phys_process_collision_input &input,
         phys_process_collision_output &process_output)
@@ -346,7 +346,7 @@ void phys_heightfield_agent::process_collision(
     phys_free_stack(sphere_buffer);
 }
 
-// @address 0x631610 ?static_sweep_cast@phys_heightfield_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x647718 ?static_sweep_cast@phys_heightfield_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
 void phys_heightfield_agent::static_sweep_cast(const phys_collision_proxy &heightfield_proxy, const phys_collision_proxy &field_proxy,
     const phys_linear_cast_collision_input &input,
     phys_hit_collector &collector, phys_hit_collector *start_collector)
@@ -397,7 +397,7 @@ void phys_heightfield_agent::static_sweep_cast(const phys_collision_proxy &heigh
     phys_free_stack(sphere_buffer);
 }
 
-// @address 0x630fa8 ?static_penetrations@phys_heightfield_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x6470b0 ?static_penetrations@phys_heightfield_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void phys_heightfield_agent::static_penetrations(const phys_collision_proxy &heightfield_proxy,
     const phys_collision_proxy &field_proxy, const phys_collision_input &input, phys_proxy_pair_collector &collector)
 {
@@ -438,7 +438,7 @@ void phys_heightfield_agent::static_penetrations(const phys_collision_proxy &hei
     phys_free_stack(sphere_buffer);
 }
 
-// @address 0x631280 ?static_closest_points@phys_heightfield_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x647388 ?static_closest_points@phys_heightfield_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_heightfield_agent::static_closest_points(const phys_collision_proxy &heightfield_proxy,
     const phys_collision_proxy &field_proxy, const phys_collision_input &input, phys_hit_collector &collector)
 {

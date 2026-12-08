@@ -1,7 +1,7 @@
 // hkinternal/hkGeometryUtility.obj: from the records 0x687ae0 0x687ae8 0x687b28 0x687fe8 0x688100 0x688128 0x688188 0x688430 0x688588 0x6886e8 0x688850 0x688ab8 0x688c00 0x688c70 0x688d78 0x688ed0 0x689130 0x6896b0 0x689790 0x6898f8 0x68a338 0x68a450 0x68a4c8 0x68a580
 // @compiler xdk5632
 // @flags /TP /O2
-// @address 0x687ae0 ?vertices_from_planes@phys_geometry_util@@SAXABV?$phys_array@Vphys_vec4@@@@AAV2@@Z
+// @address 0x69de00 ?vertices_from_planes@phys_geometry_util@@SAXABV?$phys_array@Vphys_vec4@@@@AAV2@@Z
 // Stack arrays use trivial hkVector4 construction.
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 #include "phys/phys_base_types.h"
@@ -15,9 +15,9 @@
 #include "phys/phys_local_array.h"
 #include "phys/phys_math_allocator.h"
 #include "phys/phys_thread_memory_allocator.h"
-// @address 0x687ae8 ?expand_planes@phys_geometry_util@@SAXAAV?$phys_array@Vphys_vec4@@@@M@Z
-// @address 0x688100 ?approx_equals@@YA_NABM0M@Z
-// @address 0x68a450 ?build_convex_geometry@phys_geometry_util@@SAXABUphys_strided_vertices@@AAUphys_geometry@@W4phys_hull_mode@@@Z
+// @address 0x69de08 ?expand_planes@phys_geometry_util@@SAXAAV?$phys_array@Vphys_vec4@@@@M@Z
+// @address 0x69e420 ?approx_equals@@YA_NABM0M@Z
+// @address 0x6a0770 ?build_convex_geometry@phys_geometry_util@@SAXABUphys_strided_vertices@@AAUphys_geometry@@W4phys_hull_mode@@@Z
 #include <math.h>
 #include "phys/phys_scalar_types.h"
 #include "phys/phys_plane_equation_util.h"
@@ -45,7 +45,7 @@ bool approx_equals(const float &a, const float &b, float tolerance)
     return false;
 }
 
-// @address 0x688c00 ?make_bounding_sphere@@YA?AVphys_sphere@@ABVphys_vec4@@0M@Z
+// @address 0x69ef20 ?make_bounding_sphere@@YA?AVphys_sphere@@ABVphys_vec4@@0M@Z
 phys_sphere make_bounding_sphere(const phys_vec4 &a, const phys_vec4 &b, float radius)
 {
     phys_vec4 diff; diff.set_sub4(b, a);
@@ -54,7 +54,7 @@ phys_sphere make_bounding_sphere(const phys_vec4 &a, const phys_vec4 &b, float r
     return phys_sphere(center, static_cast<float>(half_diff.length_3d()) + radius);
 }
 
-// @address 0x68a4c8 ?geometry_from_planes@phys_geometry_util@@SAXABV?$phys_array@Vphys_vec4@@@@AAUphys_geometry@@@Z
+// @address 0x6a07e8 ?geometry_from_planes@phys_geometry_util@@SAXABV?$phys_array@Vphys_vec4@@@@AAUphys_geometry@@@Z
 void phys_geometry_util::geometry_from_planes(const phys_array<phys_vec4> &planes, phys_geometry &geometry)
 {
     phys_array<phys_vec4> vertices;
@@ -75,7 +75,7 @@ void phys_geometry_util::geometry_from_planes(const phys_array<phys_vec4> &plane
     }
 }
 
-// @address 0x687b28 ?make_eigenvectors@@YA?AVphys_bool@@AAVphys_mat3@@H@Z
+// @address 0x69de48 ?make_eigenvectors@@YA?AVphys_bool@@AAVphys_mat3@@H@Z
 phys_bool make_eigenvectors(phys_mat3 &matrix, int max_iterations)
 {
     float max_column_len = 0.0f;
@@ -198,7 +198,7 @@ phys_bool make_eigenvectors(phys_mat3 &matrix, int max_iterations)
     }
     return phys_bool(true);
 }
-// @address 0x687fe8 ?get_axes_from_covariance@@YA?AVphys_bool@@AAVphys_mat3@@AAVphys_vec4@@11@Z
+// @address 0x69e308 ?get_axes_from_covariance@@YA?AVphys_bool@@AAVphys_mat3@@AAVphys_vec4@@11@Z
 class phys_bool get_axes_from_covariance(class phys_mat3 &cov_mat, class phys_vec4 &first_axis, class phys_vec4 &axis1, class phys_vec4 &axis2)
 {
     phys_bool result = make_eigenvectors(cov_mat, 30);
@@ -221,7 +221,7 @@ class phys_bool get_axes_from_covariance(class phys_mat3 &cov_mat, class phys_ve
 
 static __forceinline float phys_geometry_util_max2(float x, float y) { return (float)__fsel(x - y, x, y); }
 
-// @address 0x688128 ?is_axis_multiple@@YA_NABVphys_vec4@@M@Z
+// @address 0x69e448 ?is_axis_multiple@@YA_NABVphys_vec4@@M@Z
 bool is_axis_multiple(class phys_vec4 const &v, float float_epsilon)
 {
     phys_vec4 &vv = const_cast<phys_vec4 &>(v);
@@ -232,7 +232,7 @@ bool is_axis_multiple(class phys_vec4 const &v, float float_epsilon)
     return result;
 }
 
-// @address 0x688188 ?make_obb_from_axes@@YAXPBMHHAAVphys_vec4@@PBV1@1@Z
+// @address 0x69e4a8 ?make_obb_from_axes@@YAXPBMHHAAVphys_vec4@@PBV1@1@Z
 void make_obb_from_axes(const float *vertices_in, int hull_vertex_count, int stride, phys_vec4 &box_half_extents, const phys_vec4 *axes, phys_vec4 &center)
 {
     phys_vec4 min;
@@ -286,7 +286,7 @@ void make_obb_from_axes(const float *vertices_in, int hull_vertex_count, int str
 
 
 
-// @address 0x688430 ?get_volume_from_axes@@YAMPBMHHPBVphys_vec4@@@Z
+// @address 0x69e750 ?get_volume_from_axes@@YAMPBMHHPBVphys_vec4@@@Z
 float get_volume_from_axes(const float *vertices_in, int hull_vertex_count, int stride, const phys_vec4 *axes_in)
 {
     phys_vec4 axes[3];
@@ -303,7 +303,7 @@ float get_volume_from_axes(const float *vertices_in, int hull_vertex_count, int 
     make_obb_from_axes(vertices_in, hull_vertex_count, stride, box_half_extents, axes, center);
     return box_half_extents(0) * box_half_extents(1) * box_half_extents(2);
 }
-// @address 0x688c70 ?make_bounding_sphere@@YA?AVphys_sphere@@ABVphys_vec4@@00M@Z
+// @address 0x69ef90 ?make_bounding_sphere@@YA?AVphys_sphere@@ABVphys_vec4@@00M@Z
 phys_sphere make_bounding_sphere(const phys_vec4 &p0, const phys_vec4 &p1, const phys_vec4 &p2, float radius)
 {
     phys_vec4 a; a.set_sub4(p1, p0);
@@ -320,7 +320,7 @@ phys_sphere make_bounding_sphere(const phys_vec4 &p0, const phys_vec4 &p1, const
     return phys_sphere(center, static_cast<float>(o.length_3d()) + radius);
 }
 
-// @address 0x688d78 ?make_bounding_sphere@@YA?AVphys_sphere@@ABVphys_vec4@@000M@Z
+// @address 0x69f098 ?make_bounding_sphere@@YA?AVphys_sphere@@ABVphys_vec4@@000M@Z
 phys_sphere make_bounding_sphere(const phys_vec4 &p0, const phys_vec4 &p1, const phys_vec4 &p2, const phys_vec4 &p3, float radius)
 {
     phys_vec4 a; a.set_sub4(p1, p0);
@@ -337,7 +337,7 @@ phys_sphere make_bounding_sphere(const phys_vec4 &p0, const phys_vec4 &p1, const
     return phys_sphere(center, static_cast<float>(o.length_3d()) + radius);
 }
 
-// @address 0x688ed0 ?mini_sphere_recurse@@YA?AVphys_sphere@@PAVphys_vec4@@HHM@Z
+// @address 0x69f1f0 ?mini_sphere_recurse@@YA?AVphys_sphere@@PAVphys_vec4@@HHM@Z
 phys_sphere mini_sphere_recurse(phys_vec4 *points, int contact_reserve_count, int boundary_cnt, float radius_epsilon)
 {
     phys_sphere sphere;
@@ -381,7 +381,7 @@ phys_sphere mini_sphere_recurse(phys_vec4 *points, int contact_reserve_count, in
 
 
 
-// @address 0x688588 ?get_volume_gradient@@YAXPBMHHPBVphys_vec4@@MPAV1@@Z
+// @address 0x69e8a8 ?get_volume_gradient@@YAXPBMHHPBVphys_vec4@@MPAV1@@Z
 void get_volume_gradient(const float *vertices_in, int hull_vertex_count, int stride, const phys_vec4 *axes, float step, phys_vec4 *volume_gradient)
 {
     float delta = step;
@@ -410,7 +410,7 @@ void get_volume_gradient(const float *vertices_in, int hull_vertex_count, int st
     }
 }
 
-// @address 0x6886e8 ?take_step_axes@@YAXPBVphys_vec4@@PAV1@M1@Z
+// @address 0x69ea08 ?take_step_axes@@YAXPBVphys_vec4@@PAV1@M1@Z
 void take_step_axes(const phys_vec4 *axes, phys_vec4 *direction, float step, phys_vec4 *axes_out)
 {
     for (int i = 0; i < 2; i++)
@@ -427,7 +427,7 @@ void take_step_axes(const phys_vec4 *axes, phys_vec4 *direction, float step, phy
 }
 
 
-// @address 0x688850 ?minimize_along_line@@YAMPBMHHPBVphys_vec4@@MPAV1@H@Z
+// @address 0x69eb70 ?minimize_along_line@@YAMPBMHHPBVphys_vec4@@MPAV1@H@Z
 float minimize_along_line(const float *vertices_in, int hull_vertex_count, int stride, const phys_vec4 *axes, float step,
     phys_vec4 *direction, int max_iterations)
 {
@@ -527,7 +527,7 @@ float minimize_along_line(const float *vertices_in, int hull_vertex_count, int s
     }
     return b;
 }
-// @address 0x688ab8 ?steepest_descent@@YAMPBMHHPBVphys_vec4@@PAV1@H@Z
+// @address 0x69edd8 ?steepest_descent@@YAMPBMHHPBVphys_vec4@@PAV1@H@Z
 float steepest_descent(const float *vertices_in, int hull_vertex_count, int stride, const phys_vec4 *axes_in, phys_vec4 *axes_out, int max_iterations)
 {
     float delta = 0.0001f;
@@ -565,7 +565,7 @@ float steepest_descent(const float *vertices_in, int hull_vertex_count, int stri
 }
 
 
-// @address 0x689790 ?hull_from_strided_verts@@YAXABUphys_strided_vertices@@AAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@W4phys_hull_mode@@@Z
+// @address 0x69fab0 ?hull_from_strided_verts@@YAXABUphys_strided_vertices@@AAVphys_geom_hull@@AAV?$phys_array@Vphys_vec4@@@@W4phys_hull_mode@@@Z
 void hull_from_strided_verts(const phys_strided_vertices &strided_verts_in, phys_geom_hull &geom_hull,
     phys_array<phys_vec4> &used_vertices, phys_hull_mode mode)
 {
@@ -598,7 +598,7 @@ void phys_geometry_util::build_convex_geometry(const phys_strided_vertices &vert
     hull_from_strided_verts(vertices, geom_hull, geometry.m_vertices, mode);
     phys_hull_builder::build_display_geometry(geom_hull, geometry);
 }
-// @address 0x68a338 ?build_convex_geometry@phys_geometry_util@@SAXABUphys_strided_vertices@@AAUphys_geometry@@AAV?$phys_array@Vphys_vec4@@@@W4phys_hull_mode@@@Z
+// @address 0x6a0658 ?build_convex_geometry@phys_geometry_util@@SAXABUphys_strided_vertices@@AAUphys_geometry@@AAV?$phys_array@Vphys_vec4@@@@W4phys_hull_mode@@@Z
 void phys_geometry_util::build_convex_geometry(const phys_strided_vertices &vertices, phys_geometry &geometry,
     phys_array<phys_vec4> &planes, phys_hull_mode mode)
 {
@@ -610,7 +610,7 @@ void phys_geometry_util::build_convex_geometry(const phys_strided_vertices &vert
     phys_hull_builder::build_plane_equations(hull_tolerances, geom_hull, geometry.m_vertices, planes);
 }
 
-// @address 0x6896b0 ?min_bounding_sphere@phys_geometry_util@@SA?AVphys_sphere@@ABUphys_strided_vertices@@M@Z
+// @address 0x69f9d0 ?min_bounding_sphere@phys_geometry_util@@SA?AVphys_sphere@@ABUphys_strided_vertices@@M@Z
 phys_sphere phys_geometry_util::min_bounding_sphere(const phys_strided_vertices &strided_verts_in, float radius_epsilon)
 {
     phys_vec4 *points = phys_alloc<phys_vec4>(strided_verts_in.m_hull_vertex_count, PHYS_MEM_GEOMETRY);
@@ -627,7 +627,7 @@ phys_sphere phys_geometry_util::min_bounding_sphere(const phys_strided_vertices 
     return sphere;
 }
 
-// @address 0x689130 ?compute_mean_covariance@@YAXPBMHHAAVphys_mat3@@AAVphys_vec4@@Vphys_bool@@@Z
+// @address 0x69f450 ?compute_mean_covariance@@YAXPBMHHAAVphys_mat3@@AAVphys_vec4@@Vphys_bool@@@Z
 void compute_mean_covariance(const float *vertices_in, int hull_vertex_count, int stride, phys_mat3 &cov_mat, phys_vec4 &mean, phys_bool use_diagonal)
 {
     int hull_triangle_count = hull_vertex_count / 3;
@@ -725,7 +725,7 @@ void compute_mean_covariance(const float *vertices_in, int hull_vertex_count, in
     }
     delete[] tri_centroids;
 }
-// @address 0x6898f8 ?is_box_geometry@@YA_NABV?$phys_array@Vphys_vec4@@@@AAVphys_vec4@@AAVphys_transform@@M@Z
+// @address 0x69fc18 ?is_box_geometry@@YA_NABV?$phys_array@Vphys_vec4@@@@AAVphys_vec4@@AAVphys_transform@@M@Z
 bool is_box_geometry(const phys_array<phys_vec4> &vertices, phys_vec4 &box_half_extents, phys_transform &transform, float tolerance)
 {
     phys_sphere sphere;
@@ -876,7 +876,7 @@ bool is_box_geometry(const phys_array<phys_vec4> &vertices, phys_vec4 &box_half_
     }
     return true;
 }
-// @address 0x68a580 ?compute_obb@phys_geometry_util@@SAXABUphys_strided_vertices@@AAVphys_vec4@@AAVphys_transform@@W4phys_geom_obb_mode@@@Z
+// @address 0x6a08a0 ?compute_obb@phys_geometry_util@@SAXABUphys_strided_vertices@@AAVphys_vec4@@AAVphys_transform@@W4phys_geom_obb_mode@@@Z
 void phys_geometry_util::compute_obb(const phys_strided_vertices &strided_verts_in, phys_vec4 &box_half_extents,
     phys_transform &transform, phys_geom_obb_mode mode)
 {

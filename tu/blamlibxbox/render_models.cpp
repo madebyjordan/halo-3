@@ -14,7 +14,7 @@
 #include "memory/datum_index.h"
 
 // The index of the entry named `name` in the tag's entries block, or -1.
-// @address 0x9cff8 ?render_model_find_marker_group_by_name@@YAJJJ@Z
+// @address 0xacdd8 ?render_model_find_marker_group_by_name@@YAJJJ@Z
 long render_model_find_marker_group_by_name(long tag_index, long name)
 {
     long result = -1;
@@ -30,7 +30,7 @@ long render_model_find_marker_group_by_name(long tag_index, long name)
     return result;
 }
 
-// @address 0x5777b8 render_model_get_markers_by_group_index
+// @address 0x591580 render_model_get_markers_by_group_index
 long render_model_get_markers_by_group_index(long render_model_definition_index, long marker_group_index, const char *region_permutation_indices,
                   long node_remap_count, const long *node_remapping_table, long node_count,
                   const real_matrix4x3 *node_matrices, bool mirror, object_marker *markers, long maximum_marker_count)

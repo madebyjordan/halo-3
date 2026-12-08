@@ -1,21 +1,21 @@
 // blamlibxbox/async.obj: from the records 0x815a8 0x84f90 0x8db10 0x19e920 0x19ea00 0x19eac8 0x19eb80 0x19ed68 0x19ed90 0x19eee0 0x19efc0 0x1f45a0 0x4785f8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x19eac8 async_task_remove
+// @address 0x1aea38 async_task_remove
 #include <ppcintrinsics.h>
 #include "multithreading/synchronized_value.h"
 #include "multithreading/thread_tls.h"
 #include <string.h>
 #include "cseries/crt_xdk.h"
-// @address 0x589e70 SetThreadPriority
-// @address 0x59e430 SwitchToThread
+// @address 0x5a0010 SetThreadPriority
+// @address 0x5b45d0 SwitchToThread
 #include "multithreading/synchronization.h"
 #include "cseries/async.h"
 #include "cseries/async_helpers.h"
 #include "cseries/async_queue.h"
 #include "cseries/async_xoverlapped.h"
 #include "multithreading/threads.h"
-// match: 0x325f28: this unit has to declare main_exception_handle_crash before sound_idle (found by image check)
+// match: 0x33bd78: this unit has to declare main_exception_handle_crash before sound_idle (found by image check)
 #include "main/main.h"
 #include "sound/sound_manager.h"
 
@@ -33,10 +33,10 @@
 
 
 #include "cache/cache_files_pending_load_types.h"
-// @address 0x1ed990 ?async_compare_tasks@@YA_NPIAUs_compare_tasks_data@@P6A?AW4e_async_completion@@PAUs_async_task@@@Z2W4e_async_priority@@3PBU3@4@Z
-// match: 0x19e920: pointer __restrict qualifier prevents alias reload
+// @address 0x1fde58 ?async_compare_tasks@@YA_NPIAUs_compare_tasks_data@@P6A?AW4e_async_completion@@PAUs_async_task@@@Z2W4e_async_priority@@3PBU3@4@Z
+// match: 0x1ae890: pointer __restrict qualifier prevents alias reload
 #include "cseries/async_compare.h"
-// @address 0x9dc200 g_cache_files_windows_pending_load
+// @address 0x9fe260 g_cache_files_windows_pending_load
 #include "cache/cache_files_pending_load.h"
 #include "cache/cache_files_windows.h"
 
@@ -74,7 +74,7 @@ bool simple_yield_function(c_synchronized_long *completion_flag)
 
 
 
-// @address 0x8db10 async_test_content_catalogue_busy
+// @address 0x9da98 async_test_content_catalogue_busy
 extern "C" bool async_test_content_catalogue_busy(void)
 {
     bool result = false;
@@ -121,7 +121,7 @@ static __forceinline void async_work_list_remove(s_async_queue_element *task)
     }
 }
 
-// @address 0x19e920 ?work_list_add_internal_assumes_locked_does_not_set_id_does_not_resume@@YAXPAUs_async_queue_element@@@Z
+// @address 0x1ae890 ?work_list_add_internal_assumes_locked_does_not_set_id_does_not_resume@@YAXPAUs_async_queue_element@@@Z
 void work_list_add_internal_assumes_locked_does_not_set_id_does_not_resume(s_async_queue_element *async_queue_element)
 {
     s_compare_tasks_data compare_data = {};
@@ -163,7 +163,7 @@ extern "C" void async_task_remove(s_async_queue_element *task)
     internal_mutex_release(1);
 }
 
-// @address 0x7db620 g_async_task_buffer
+// @address 0x7fc6a0 g_async_task_buffer
 s_async_task_buffer g_async_task_buffer;
 
 static __forceinline void async_task_buffer_initialize()
@@ -173,7 +173,7 @@ static __forceinline void async_task_buffer_initialize()
     g_async_task_buffer.size = 32768;
 }
 
-// @address 0x19eb80 ?async_initialize@@YAXXZ
+// @address 0x1aeaf0 ?async_initialize@@YAXXZ
 void async_initialize(void)
 {
     s_async_globals *pool = &g_async_globals;
@@ -192,7 +192,7 @@ void async_initialize(void)
 }
 
 
-// @address 0x19ea00 ?async_task_add_ex@@YAJPAUs_async_queue_element@@@Z
+// @address 0x1ae970 ?async_task_add_ex@@YAJPAUs_async_queue_element@@@Z
 long async_task_add_ex(s_async_queue_element *async_queue_element)
 {
     s_async_globals *pool = &g_async_globals;
@@ -210,14 +210,14 @@ long async_task_add_ex(s_async_queue_element *async_queue_element)
 
 
 
-// @address 0x19ed68 ?async_main@@YAKPAX@Z
+// @address 0x1aecd8 ?async_main@@YAKPAX@Z
 unsigned long async_main(void *)
 {
     async_work_function();
     return 0;
 }
 
-// @address 0x19ed90 ?async_work_function@@YAXXZ
+// @address 0x1aed00 ?async_work_function@@YAXXZ
 void async_work_function(void)
 {
     if (g_thread_should_exit[get_current_thread_index()] != 1) {
@@ -258,7 +258,7 @@ void async_work_function(void)
     }
 }
 
-// @address 0x19eee0 ?async_task_change_priority@@YA_NJW4e_async_priority@@@Z
+// @address 0x1aee50 ?async_task_change_priority@@YA_NJW4e_async_priority@@@Z
 bool async_task_change_priority(long task_id, e_async_priority priority)
 {
     s_async_globals *pool = &g_async_globals;
@@ -279,7 +279,7 @@ bool async_task_change_priority(long task_id, e_async_priority priority)
 }
 
 
-// @address 0x1f45a0 ?dispose@c_cache_files_pending_load_listener@@UAAXPAX@Z
+// @address 0x204b00 ?dispose@c_cache_files_pending_load_listener@@UAAXPAX@Z
 void c_cache_files_pending_load_listener::dispose(void *)
 {
     if (g_cache_files_windows_pending_load.copy_buffer != 0)
@@ -295,7 +295,7 @@ void c_cache_files_pending_load_listener::dispose(void *)
     }
 }
 
-// @address 0x4785f8 async_block_until_content_finished
+// @address 0x48f570 async_block_until_content_finished
 extern "C" void async_block_until_content_finished(void)
 {
     for (int i = 0; i < 3; i++)
@@ -305,7 +305,7 @@ extern "C" void async_block_until_content_finished(void)
 }
 
 
-// @address 0x19efc0 async_block_until_done
+// @address 0x1aef30 async_block_until_done
 extern "C" bool async_block_until_done(
     c_synchronized_long *done, bool (*yield_function)(c_synchronized_long *), bool idle, bool with_idle, long file, long line)
 {
@@ -325,11 +325,11 @@ extern "C" bool async_block_until_done(
     return finished;
 }
 
-// @address 0x7cff10 g_async_globals
+// @address 0x7f0f90 g_async_globals
 #if !defined(_XBOX) || defined(__clang__)
 s_async_globals g_async_globals;
 #endif
 
 
-// @address 0x81ac8 cache_files_windows_idle
-// @address 0x949acc ?g_thread_crashed@@3PAVc_interlocked_long@@A
+// @address 0x91ac8 cache_files_windows_idle
+// @address 0x96bb2c ?g_thread_crashed@@3PAVc_interlocked_long@@A

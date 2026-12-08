@@ -1,15 +1,15 @@
 // networkinglibxbox/network_blf.obj: from the records 0x3ad388 0x3ad410 0x3ad490 0x3ad5a0 0x3ad778 0x3ad858 0x3ada60
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x3ad388 ??0s_blf_chunk_author@@QAA@XZ
-// @address 0x3ad410 ??0s_blf_chunk_content_header@@QAA@XZ
-// @address 0x3ad490 ?network_blf_verify_start_of_file@@YA_NPBDJPA_NPAJ@Z
-// @address 0x3ad5a0 ?network_blf_read_for_known_chunk@@YA_NPBDJ_NJFPAJPAPBD2PAFPA_N@Z
-// @address 0x3ad778 ?network_blf_read_next_known_chunk@@YA_NPBDJ_NJFPAJPAPBD2PAFPA_N@Z
-// @address 0x3ad858 ?network_blf_verify_end_of_file@@YA_NPBDJ_N0W4e_blf_file_authentication_type@@@Z
-// @address 0x3ada60 ?network_blf_find_chunk_in_file@@YAPAXPBDKJFW4e_blf_file_authentication_type@@PAK@Z
+// @address 0x3c3798 ??0s_blf_chunk_author@@QAA@XZ
+// @address 0x3c3820 ??0s_blf_chunk_content_header@@QAA@XZ
+// @address 0x3c38a0 ?network_blf_verify_start_of_file@@YA_NPBDJPA_NPAJ@Z
+// @address 0x3c39b0 ?network_blf_read_for_known_chunk@@YA_NPBDJ_NJFPAJPAPBD2PAFPA_N@Z
+// @address 0x3c3b88 ?network_blf_read_next_known_chunk@@YA_NPBDJ_NJFPAJPAPBD2PAFPA_N@Z
+// @address 0x3c3c68 ?network_blf_verify_end_of_file@@YA_NPBDJ_N0W4e_blf_file_authentication_type@@@Z
+// @address 0x3c3e70 ?network_blf_find_chunk_in_file@@YAPAXPBDKJFW4e_blf_file_authentication_type@@PAK@Z
 #include <string.h>
-// match: 0x3ad388: pragma keeps the 3 memset calls out of line (bl) in the author chunk ctor; without it c2 inline-expands stores plus a bdnz zero loop
+// match: 0x3c3798: pragma keeps the 3 memset calls out of line (bl) in the author chunk ctor; without it c2 inline-expands stores plus a bdnz zero loop
 #pragma function(memset)
 #include "cseries/byte_swapping.h"
 #include "saved_games/saved_film_recording_types.h"

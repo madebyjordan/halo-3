@@ -1,11 +1,11 @@
 // blamlibxbox/rockall_heap.obj: from the records 0x57e848 0x57e8c0 0x57e8c8 0x57ead8 0x57eb80 0x57ebe0
 // @flags /TP /O2 /Oc
-// @address 0x57e848 ?DeleteArea@c_fixed_memory_rockall_backend@@UAAXPAXH_N@Z
-// @address 0x57e8c0 ?NaturalSize@c_fixed_memory_rockall_backend@@UAAHXZ
-// @address 0x57e8c8 ?NewArea@c_fixed_memory_rockall_backend@@UAAPAXHH_N@Z
-// @address 0x57ead8 ?allocate@c_rockall_heap@@QAAPAXJ@Z
-// @address 0x57eb80 ?deallocate@c_rockall_heap@@QAAXPAX@Z
-// @address 0x57ebe0 ??0c_fixed_memory_rockall_frontend@@QAA@PAXJPAJ_N2@Z
+// @address 0x594940 ?DeleteArea@c_fixed_memory_rockall_backend@@UAAXPAXH_N@Z
+// @address 0x70ba00 ?NaturalSize@c_fixed_memory_rockall_backend@@UAAHXZ
+// @address 0x5949b8 ?NewArea@c_fixed_memory_rockall_backend@@UAAPAXHH_N@Z
+// @address 0x594bc8 ?allocate@c_rockall_heap@@QAAPAXJ@Z
+// @address 0x594c70 ?deallocate@c_rockall_heap@@QAAXPAX@Z
+// @address 0x594cd0 ??0c_fixed_memory_rockall_frontend@@QAA@PAXJPAJ_N2@Z
 
 #include "cseries/crt_xdk.h"
 #include "cseries/placement_new.h"
@@ -55,8 +55,8 @@ public:
 typedef char fixed_memory_rockall_backend_size[sizeof(c_fixed_memory_rockall_backend) == 4096 ? 1 : -1];
 
 
-// match: 0x57ebe0: Keep the mutable cache and page-size tables file-static for the constructor's shared data anchor.
-// @address 0x72c4f8 rockall_small_caches
+// match: 0x594cd0: Keep the mutable cache and page-size tables file-static for the constructor's shared data anchor.
+// @address 0x74c4f8 rockall_small_caches
 static ROCKALL_FRONT_END::CACHE_DETAILS rockall_small_caches[] =
 {
     { 4, 0, 32, 512 },
@@ -93,7 +93,7 @@ static ROCKALL_FRONT_END::CACHE_DETAILS rockall_small_caches[] =
     { 0, 0, 0, 0 },
 };
 
-// @address 0x72c6f8 rockall_large_caches
+// @address 0x74c6f8 rockall_large_caches
 static ROCKALL_FRONT_END::CACHE_DETAILS rockall_large_caches[] =
 {
     { 1024, 0, 8192, 8192 },
@@ -115,7 +115,7 @@ static ROCKALL_FRONT_END::CACHE_DETAILS rockall_large_caches[] =
     { 0, 0, 0, 0 },
 };
 
-// @address 0x72c4e4 rockall_new_page_sizes
+// @address 0x74c4e4 rockall_new_page_sizes
 static int rockall_new_page_sizes[] = { 1, 4, 16, 64, 0 };
 
 void c_fixed_memory_rockall_backend::DeleteArea(void *area, int size, bool release)

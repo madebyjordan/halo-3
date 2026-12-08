@@ -186,46 +186,46 @@ struct s_shield_impact_definition
 };
 
 
-// @address 0x8c482e g_render_method_submit_cache_bypass
+// @address 0x8e688a g_render_method_submit_cache_bypass
 unsigned char g_render_method_submit_cache_bypass;
-// @address 0x8c482f g_render_method_submit_cached_state_enabled
-// @address 0x11df70c g_director_globals
-// @address 0x8c46dc ?x_current_player_view@c_player_view@@1PAV1@A
-// @address 0x16f0a8 ?rasterizer_set_packed_blend_state@@YAXPAUD3DDevice@@KUblend_state_value@@@Z
-// @address 0x11df8c0 g_cinematic_light_globals
-// @address 0x7f4310 g_object_marker_globals
-// @address 0x73e318 g_widget_types
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x8c4694 g_rasterizer_device
-// @address 0x81dab8 g_rasterizer_alpha_blend_mode
-// @address 0x7c6178 g_rasterizer_sampler_filter_modes
-// @address 0x195e88 rasterizer_device_set_sampler_filter_modes
+// @address 0x8e688b g_render_method_submit_cached_state_enabled
+// @address 0x1201f0c g_director_globals
+// @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
+// @address 0x17f120 ?rasterizer_set_packed_blend_state@@YAXPAUD3DDevice@@KUblend_state_value@@@Z
+// @address 0x12020c0 g_cinematic_light_globals
+// @address 0x815390 g_object_marker_globals
+// @address 0x75e330 g_widget_types
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0x8e66f0 g_rasterizer_device
+// @address 0x83f624 g_rasterizer_alpha_blend_mode
+// @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
+// @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
 // @flags /TP /O2
-// @address 0x11df8e4 g_render_object_globals
+// @address 0x12020e4 g_render_object_globals
 extern "C" {
 __declspec(thread) s_render_object_globals *g_render_object_globals;
 }
-// @address 0x5a5420 D3DDevice_SetRenderState_ClipPlaneEnable
-// @address 0x5a6730 D3DDevice_SetClipPlane
+// @address 0x5bb5c0 D3DDevice_SetRenderState_ClipPlaneEnable
+// @address 0x5bc8d0 D3DDevice_SetClipPlane
 struct s_data_array;
 
 struct s_data_array;
 
-// @address 0x172f50 ?pop_marker@c_object_renderer@@SAXXZ
-// @address 0x202a40 ?__tls_set_g_render_object_globals_allocator@@YAXPAX@Z
-// @address 0x468ef0 ?__tls_set_g_render_object_globals@@YAXPAX@Z
-// @address 0x468f00 ?add_object_render_context@c_object_renderer@@SAJXZ
+// @address 0x182fc8 ?pop_marker@c_object_renderer@@SAXXZ
+// @address 0x213188 ?__tls_set_g_render_object_globals_allocator@@YAXPAX@Z
+// @address 0x47fd10 ?__tls_set_g_render_object_globals@@YAXPAX@Z
+// @address 0x47fd20 ?add_object_render_context@c_object_renderer@@SAJXZ
 
 struct s_mesh_part_counter;
 struct s_render_object_info;
-// @address 0x7374fc g_first_person_object_index
-// @address 0x737500 g_first_person_physics_object_index
+// @address 0x7574fc g_first_person_object_index
+// @address 0x757500 g_first_person_physics_object_index
 
 struct s_mesh_part_counter;
 
 // 0x1643b8
 
-// @address 0x164458 object_get_render_model_instance_bitfield_visible
+// @address 0x1744c8 object_get_render_model_instance_bitfield_visible
 extern "C" bool object_get_render_model_instance_bitfield_visible(long object_index, void **out_address)
 {
   object_datum *object = object_get(object_index);
@@ -271,7 +271,7 @@ static __forceinline structure_bsp *render_objects_bsp_get(long bsp_index)
   return (structure_bsp *)tag_get(0, ((scenario_structure_bsp_reference *)global_scenario->structure_bsps.address)[bsp_index].structure_bsp.index);
 }
 
-// @address 0x165520 render_objects_compute_portal_distance
+// @address 0x175590 render_objects_compute_portal_distance
 extern "C" float render_objects_compute_portal_distance(const real_point3d *point, s_render_objects_bsp_reference reference)
 {
   float result = 3.4028234663852886e+38f;
@@ -288,7 +288,7 @@ extern "C" float render_objects_compute_portal_distance(const real_point3d *poin
   return result;
 }
 
-// @address 0x165350 render_objects_compute_cluster_distance
+// @address 0x1753c0 render_objects_compute_cluster_distance
 extern "C" float render_objects_compute_cluster_distance(s_render_objects_bsp_reference source, const real_point3d *point,
                               long *cluster_indices, s_render_objects_bsp_reference reference)
 {
@@ -326,7 +326,7 @@ static __forceinline long render_objects_cluster_reference_index(s_render_object
   return (reference.bsp_index << 8) + reference.cluster_index;
 }
 
-// @address 0x165218 render_objects_compute_cluster_distances
+// @address 0x175288 render_objects_compute_cluster_distances
 extern "C" void render_objects_compute_cluster_distances(s_render_objects_bsp_reference source, const real_point3d *point,
                              long count, const s_render_objects_bsp_reference *references,
                              float *distances)
@@ -349,7 +349,7 @@ extern "C" void render_objects_compute_cluster_distances(s_render_objects_bsp_re
   globals_end[-1].cluster_marker_initialized = false;
 }
 
-// @address 0x165860 render_objects_get_cluster_element
+// @address 0x1758d0 render_objects_get_cluster_element
 extern "C" void *render_objects_get_cluster_element(s_render_objects_bsp_reference reference, const char **out_name)
 {
   void *result = 0;
@@ -402,7 +402,7 @@ static __forceinline bool render_objects_cluster_references_equal(s_cluster_refe
   return a.value() == b.value();
 }
 
-// @address 0x164f90 render_objects_update_element_weights
+// @address 0x175000 render_objects_update_element_weights
 extern "C" void render_objects_update_element_weights(s_cluster_reference cluster_reference, const real_point3d *point)
 {
   if (g_effect_render_globals->camera_relative == 0)
@@ -454,7 +454,7 @@ extern "C" void render_objects_update_element_weights(s_cluster_reference cluste
   }
 }
 
-// @address 0x170958 render_objects_set_hiz_stencil_state
+// @address 0x1809d0 render_objects_set_hiz_stencil_state
 extern "C" void render_objects_set_hiz_stencil_state(void *memory)
 {
   g_rasterizer_device->m_ControlPacket.HiControl.dword |= 1;
@@ -476,7 +476,7 @@ typedef char render_objects_material_size[(sizeof(geometry_material) == 36) ? 1 
 typedef char render_objects_mesh_size[(sizeof(s_mesh) == 0x4c) ? 1 : -1];
 typedef char render_objects_mesh_type_offset[(offsetof(s_mesh, vertex_type) == 0x2e) ? 1 : -1];
 struct s_part;
-// @address 0x1643b8 render_objects_add_instance_mesh_part
+// @address 0x174428 render_objects_add_instance_mesh_part
 extern "C" void render_objects_add_instance_mesh_part(s_mesh_part_counter *counter, s_render_object_info *object_info, unsigned long flags)
 {
   render_model_definition *definition =
@@ -488,7 +488,7 @@ extern "C" void render_objects_add_instance_mesh_part(s_mesh_part_counter *count
         (unsigned long *)((unsigned long *)address), definition->instance_starting_mesh_index, -1, -1, -1, flags | 8);
   }
 }
-// @address 0x1644b8 ?add_context_mesh_part@c_object_renderer@@SAJPAUs_mesh_part_counter@@PAUs_render_object_info@@PAKJJJJJ@Z
+// @address 0x174528 ?add_context_mesh_part@c_object_renderer@@SAJPAUs_mesh_part_counter@@PAUs_render_object_info@@PAKJJJJJ@Z
 long c_object_renderer::add_context_mesh_part(struct s_mesh_part_counter *counter, struct s_render_object_info *_sym_p1,
     unsigned long *data, long mesh_index, long part_index, long region_index, long render_method_index, long _sym_p7)
 {
@@ -515,7 +515,7 @@ long c_object_renderer::add_context_mesh_part(struct s_mesh_part_counter *counte
   return result;
 }
 
-// @address 0x8c484e g_render_static_lighting_active
+// @address 0x8e68aa g_render_static_lighting_active
 
 // 0x468ef0 natural source
 void __tls_set_g_render_object_globals(void *globals)
@@ -548,7 +548,7 @@ long c_object_renderer::add_object_render_context(void)
   return render_objects_add_object_render_context();
 }
 
-// @address 0x170a18 ?render_object_contexts@c_object_renderer@@SAXW4e_entry_point@@J@Z
+// @address 0x180a90 ?render_object_contexts@c_object_renderer@@SAXW4e_entry_point@@J@Z
 void c_object_renderer::render_object_contexts(e_entry_point entry_point, long p1)
 {
   s_render_object_globals *globals = g_render_object_globals;
@@ -579,7 +579,7 @@ static __forceinline s_object_visibility *render_objects_visible_list_new(simple
   return render_objects_visible_list_next(list, index);
 }
 
-// @address 0x172c48 ?render_object_widgets@c_object_renderer@@SAXW4e_entry_point@@@Z
+// @address 0x182cc0 ?render_object_widgets@c_object_renderer@@SAXW4e_entry_point@@@Z
 void c_object_renderer::render_object_widgets(e_entry_point entry_point)
 {
   long index;
@@ -606,7 +606,7 @@ static __forceinline s_object_hierarchy *render_objects_visible_hierarchy_new(si
   return render_objects_visible_hierarchy_next(list, index);
 }
 
-// @address 0x1638f8 ?submit_visibility@c_object_renderer@@SAXJ@Z
+// @address 0x173968 ?submit_visibility@c_object_renderer@@SAXJ@Z
 void c_object_renderer::submit_visibility(long render)
 {
   long index;
@@ -646,7 +646,7 @@ static __forceinline float render_objects_clamp_unit_interval(float t)
     return 0.0f;
 }
 
-// @address 0x23d168 render_objects_compute_falloff_weight
+// @address 0x24dd18 render_objects_compute_falloff_weight
 extern "C" float render_objects_compute_falloff_weight(float p0, float p1, float p2, float p3)
 {
     if (p3 <= p1)
@@ -656,19 +656,19 @@ extern "C" float render_objects_compute_falloff_weight(float p0, float p1, float
     return (float)pow((double)t, (double)p2);
 }
 
-// @address 0x23d1f8 render_objects_reset_cached_indices
+// @address 0x24dda8 render_objects_reset_cached_indices
 extern "C" void render_objects_reset_cached_indices(void)
 {
     memset(g_effect_render_globals->cached_indices, -1, sizeof(g_effect_render_globals->cached_indices));
 }
 
-// @address 0x4470b0 ?__tls_set_g_effect_render_globals@@YAXPAX@Z
+// @address 0x45dc88 ?__tls_set_g_effect_render_globals@@YAXPAX@Z
 void __tls_set_g_effect_render_globals(void *value)
 {
     g_effect_render_globals = (s_effect_render_globals *)value;
 }
 
-// @address 0x447b60 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_render_globals@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x45e738 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_render_globals@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_effect_render_globals>::allocate(unsigned int size, const char *name)
@@ -676,7 +676,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x447b78 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_render_globals@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x45e750 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_effect_render_globals@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_effect_render_globals>::deallocate(void *allocation)
@@ -704,7 +704,7 @@ static __forceinline void widgets_render_unattached(long entry_point)
     }
 }
 
-// @address 0x468f70 render_objects_get_lighting_definition
+// @address 0x47fd90 render_objects_get_lighting_definition
 extern "C" void *render_objects_get_lighting_definition(long tag_index, unsigned char flag)
 {
     void *result = 0;
@@ -725,7 +725,7 @@ extern "C" void *render_objects_get_lighting_definition(long tag_index, unsigned
     return result;
 }
 
-// @address 0x469228 render_objects_is_first_person_object
+// @address 0x480048 render_objects_is_first_person_object
 extern "C" bool render_objects_is_first_person_object(long object_index)
 {
     long ultimate_parent = -1;
@@ -738,7 +738,7 @@ extern "C" bool render_objects_is_first_person_object(long object_index)
     return ultimate_parent == g_first_person_object_index || ultimate_parent == g_first_person_physics_object_index;
 }
 
-// @address 0x17ec20 ?render_static_lighting@c_object_renderer@@SAXW4e_z_buffer_mode@c_rasterizer@@@Z
+// @address 0x18ec98 ?render_static_lighting@c_object_renderer@@SAXW4e_z_buffer_mode@c_rasterizer@@@Z
 void c_object_renderer::render_static_lighting(c_rasterizer::e_z_buffer_mode z_buffer_mode)
 {
   c_rasterizer::set_z_buffer_mode(z_buffer_mode);
@@ -749,7 +749,7 @@ void c_object_renderer::render_static_lighting(c_rasterizer::e_z_buffer_mode z_b
   c_object_renderer::render_unattached_widgets(_entry_point_shadow_generate);
 }
 
-// @address 0x4695d0 ?render_shadows_generate@c_object_renderer@@SAXW4e_entry_point@@@Z
+// @address 0x4803f0 ?render_shadows_generate@c_object_renderer@@SAXW4e_entry_point@@@Z
 void c_object_renderer::render_shadows_generate(e_entry_point entry_point)
 {
   D3DDevice_SetRenderState_CullMode(g_rasterizer_device, 2);
@@ -759,7 +759,7 @@ void c_object_renderer::render_shadows_generate(e_entry_point entry_point)
   c_object_renderer::render_unattached_widgets(entry_point);
 }
 
-// @address 0x469638 ?render_unattached_widgets@c_object_renderer@@SAXW4e_entry_point@@@Z
+// @address 0x480458 ?render_unattached_widgets@c_object_renderer@@SAXW4e_entry_point@@@Z
 void c_object_renderer::render_unattached_widgets(e_entry_point entry_point)
 {
     if (c_view::get_current_stack_level() == 0)
@@ -767,12 +767,12 @@ void c_object_renderer::render_unattached_widgets(e_entry_point entry_point)
 }
 
 
-// @address 0x8c482d g_decorator_albedo_active
+// @address 0x8e6889 g_decorator_albedo_active
 
-// @address 0x10f5d70 g_rasterizer_xenon_memory
+// @address 0x1152710 g_rasterizer_xenon_memory
 
 
-// @address 0x170880 ?render_albedo@c_object_renderer@@SAXJ@Z
+// @address 0x1808f8 ?render_albedo@c_object_renderer@@SAXJ@Z
 void c_object_renderer::render_albedo(long p1)
 {
   c_rasterizer::set_z_buffer_mode(c_rasterizer::_z_buffer_mode_normal);
@@ -801,7 +801,7 @@ static __forceinline void render_objects_first_person_matrix_from_point_and_quat
     matrix->position = *point;
 }
 
-// @address 0x469fe0 ?first_person_get_markers_by_string_id@@YAFJJPAUobject_marker@@J@Z
+// @address 0x480e00 ?first_person_get_markers_by_string_id@@YAFJJPAUobject_marker@@J@Z
 short first_person_get_markers_by_string_id(long user_index, long marker_name, object_marker *markers, long maximum_marker_count)
 {
     long count = 0;
@@ -842,7 +842,7 @@ short first_person_get_markers_by_string_id(long user_index, long marker_name, o
     return (short)count;
 }
 
-// @address 0x46a1d8 ?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_render_object_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x480ff8 ?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_render_object_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_render_object_globals_allocator>::reserve_memory(
@@ -858,7 +858,7 @@ void *t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), stati
     return g_restricted_address[4] + g_restricted_regions[4].get_member_offset(member_index);
 }
 
-// @address 0x46a290 ?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_render_object_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x4810b0 ?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_render_object_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template <>
 void t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_render_object_globals_allocator>::deallocate(void *memory)
@@ -868,7 +868,7 @@ void t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(4, value);
 }
 
-// @address 0x46a278 ?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_render_object_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x481098 ?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_render_object_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template <>
 void *t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_render_object_globals_allocator>::allocate(unsigned int size, const char *name)
@@ -876,10 +876,10 @@ void *t_restricted_allocation_manager<4, static_cast<void (*)(void *)>(0), stati
     return (void *)reserve_memory(name, "", size, 0);
 }
 
-// @address 0x1655f0 render_objects_accumulate_atmosphere
+// @address 0x175660 render_objects_accumulate_atmosphere
 
 extern "C" void render_objects_accumulate_atmosphere(s_cluster_reference cluster, const c_atmosphere_setting *setting,
-                             // match: 0x1655f0: pointer __restrict qualifier prevents alias reload
+                             // match: 0x175660: pointer __restrict qualifier prevents alias reload
                              s_weighted_atmosphere_parameters *__restrict parameters, float weight)
 {
   if ((setting->flags & 1) != 0) {
@@ -928,7 +928,7 @@ typedef char render_objects_lighting_direction_offset[(offsetof(render_lighting,
 typedef char render_objects_lighting_scale_offset[(offsetof(render_lighting, sample.light_scale) == 0x200) ? 1 : -1];
 typedef char render_objects_lighting_index_offset[(offsetof(render_lighting, unknown) == 0x214) ? 1 : -1];
 
-// @address 0x8c483c g_lighting_debug_mode
+// @address 0x8e6898 g_lighting_debug_mode
 
 
 static __forceinline float render_objects_lighting_luminance_sum(const float *red, const float *green, const float *blue)
@@ -944,7 +944,7 @@ static __forceinline float render_objects_lighting_luminance_sum(const float *re
 }
 
 
-// @address 0x825da0 g_render_clip_planes
+// @address 0x847928 g_render_clip_planes
 extern "C" {
 D3DXPLANE g_render_clip_planes[32];
 }
@@ -959,7 +959,7 @@ static __forceinline void render_objects_clip_plane_from_entry(const s_cinematic
     plane->distance = z * plane->normal.k + (x * plane->normal.i + y * plane->normal.j);
 }
 
-// @address 0x16bd70 render_objects_update_clip_planes
+// @address 0x17bde8 render_objects_update_clip_planes
 extern "C" void render_objects_update_clip_planes(void *view)
 {
     const s_cinematics_new_group *entries = cinematic_new_globals->groups;
@@ -1009,7 +1009,7 @@ extern "C" void render_objects_update_clip_planes(void *view)
 }
 
 
-// @address 0x81dacc g_last_skinning_matrix_count
+// @address 0x83f768 g_last_skinning_matrix_count
 
 static __forceinline s_model_skinning *render_objects_get_skinning(long designator);
 static __forceinline const s_model_skinning_matrix *render_objects_skinning_region_matrices(
@@ -1023,7 +1023,7 @@ static __forceinline const s_model_skinning_matrix *render_objects_skinning_rigi
   return &skinning->base_node_matrices[(short)skinning->regions[region_index].first_node_matrix];
 }
 
-// @address 0x469d60 ?render_object_context_mesh_part@c_object_renderer@@SAXPAUs_context_mesh_part@@W4e_entry_point@@@Z
+// @address 0x480b80 ?render_object_context_mesh_part@c_object_renderer@@SAXPAUs_context_mesh_part@@W4e_entry_point@@@Z
 void c_object_renderer::render_object_context_mesh_part(s_context_mesh_part *mesh_part, e_entry_point entry_point)
 {
   render_model_definition *model = (render_model_definition *)tag_get(0, 
@@ -1046,7 +1046,7 @@ void c_object_renderer::render_object_context_mesh_part(s_context_mesh_part *mes
       mesh_part->object_info->shader_extern_info);
 }
 
-// @address 0x469e98 render_objects_render_clipped_mesh_part
+// @address 0x480cb8 render_objects_render_clipped_mesh_part
 extern "C" void render_objects_render_clipped_mesh_part(s_context_mesh_part *part, long p1, long p2, long entry_point)
 {
   render_model_definition *definition =
@@ -1083,7 +1083,7 @@ extern "C" void render_objects_render_clipped_mesh_part(s_context_mesh_part *par
   render_method_submit_valid();
 }
 
-// @address 0x170c98 render_objects_set_lighting_constants
+// @address 0x180d10 render_objects_set_lighting_constants
 extern "C" long render_objects_set_lighting_constants(const render_lighting *lighting, long result, long type)
 {
     if (type <= 8 || type == 13)
@@ -1121,7 +1121,7 @@ extern "C" long render_objects_set_lighting_constants(const render_lighting *lig
     return result;
 }
 
-// @address 0x180598 render_objects_render_transparent_part
+// @address 0x190610 render_objects_render_transparent_part
 extern "C" void render_objects_render_transparent_part(s_object_render_context *pass, long part_index)
 {
   s_render_object_globals *globals = g_render_object_globals;
@@ -1132,7 +1132,7 @@ extern "C" void render_objects_render_transparent_part(s_object_render_context *
     c_rasterizer::set_stencil_mode(c_rasterizer::_stencil_mode_off);
 }
 
-// @address 0x170aa8 render_objects_render_object_context
+// @address 0x180b20 render_objects_render_object_context
 extern "C" void render_objects_render_object_context(long object_index, long entry_point, long p2, char p3)
 {
   s_render_object_globals *globals = g_render_object_globals;
@@ -1202,7 +1202,7 @@ static __forceinline s_model_skinning *render_objects_get_skinning(long designat
 // match: noalias declaration preserves caller live registers
 // match: noalias declaration preserves caller live registers
 
-// @address 0x1641f8 ?add_transparent_mesh_part@c_object_renderer@@SA_NPBUs_render_geometry@@PBUs_mesh@@PBUs_part@@JJPBUs_object_render_context@@JPATreal_point3d@@_NEP6AXPBXJ@Z@Z
+// @address 0x174268 ?add_transparent_mesh_part@c_object_renderer@@SA_NPBUs_render_geometry@@PBUs_mesh@@PBUs_part@@JJPBUs_object_render_context@@JPATreal_point3d@@_NEP6AXPBXJ@Z@Z
 bool c_object_renderer::add_transparent_mesh_part(
     const s_render_geometry *render_geometry, const s_mesh *mesh, const s_part *part,
     long p3, long p4, const s_object_render_context *context, long p6,
@@ -1258,7 +1258,7 @@ static __forceinline real_point3d *render_objects_fog_point_from_line3d(
     result->z = point->z + scaled.k;
     return result;
 }
-// @address 0x17f970 render_objects_submit_patchy_fog
+// @address 0x18f9e8 render_objects_submit_patchy_fog
 extern "C" void render_objects_submit_patchy_fog(c_player_view *view)
 {
     const s_sky_atm_parameters_definition *parameters = 0;
@@ -1290,7 +1290,7 @@ static __forceinline s_object_marker_globals *render_objects_get_subpart_state()
     return &g_object_marker_globals[render_objects_thread_index() - 1];
 }
 
-// @address 0x176110 render_objects_update_visible_subparts
+// @address 0x186188 render_objects_update_visible_subparts
 extern "C" void render_objects_update_visible_subparts(long render)
 {
     if (c_visible_items::m_items.skies.count != 0)
@@ -1307,21 +1307,21 @@ extern "C" void render_objects_update_visible_subparts(long render)
 }
 
 
-// @address 0x86531c g_active_camo_texture_bounds
+// @address 0x886ea4 g_active_camo_texture_bounds
 real_rectangle2d g_active_camo_texture_bounds;
-// @address 0x86532c g_active_camo_resolve_bounds
+// @address 0x886eb4 g_active_camo_resolve_bounds
 rectangle2d g_active_camo_resolve_bounds;
-// @address 0x8c4843 g_active_camo_capture_pending
+// @address 0x8e689f g_active_camo_capture_pending
 bool g_active_camo_capture_pending;
 
-// @address 0x8c4848 g_active_camo_resolve_pending
+// @address 0x8e68a4 g_active_camo_resolve_pending
 bool g_active_camo_resolve_pending;
 
-// @address 0x72cb03 g_render_hiz_stencil_enabled
+// @address 0x74cb03 g_render_hiz_stencil_enabled
 bool g_render_hiz_stencil_enabled = true;
 
 
-// @address 0x17fa98 render_objects_render_transparent_pass
+// @address 0x18fb10 render_objects_render_transparent_pass
 extern "C" void render_objects_render_transparent_pass(c_player_view *view)
 {
   rasterizer_set_global_shader_parameter(3);
@@ -1383,8 +1383,8 @@ extern "C" void render_objects_render_transparent_pass(c_player_view *view)
 }
 
 
-// @address 0x737504 g_tiled_render_x_scale
-// @address 0x737508 g_tiled_render_y_scale
+// @address 0x757504 g_tiled_render_x_scale
+// @address 0x757508 g_tiled_render_y_scale
 
 
 static __forceinline void render_objects_set_pending_mask(D3DTAGCOLLECTION *pending, unsigned long index, unsigned long long mask)
@@ -1408,7 +1408,7 @@ __forceinline void D3DDevice::SetPixelShaderConstantF(unsigned int start_registe
             (~0ui64 >> (start_register / 4)) & (~0ui64 << (63 - (start_register + count - 1) / 4)));
 }
 
-// @address 0x469b78
+// @address 0x480998
 void c_object_renderer::render_active_camo_object_context(const void *context, long active_camo_value)
 {
     const long context_index = static_cast<long>(reinterpret_cast<intptr_t>(context));
@@ -1486,7 +1486,7 @@ static __forceinline void render_objects_widgets_object_submit_transparents(long
     }
 }
 
-// @address 0x165998 ?submit_object_attachments@c_object_renderer@@SAXJJ@Z
+// @address 0x175a08 ?submit_object_attachments@c_object_renderer@@SAXJJ@Z
 void c_object_renderer::submit_object_attachments(long user_index, long object_index)
 {
     object_datum *object = object_get(object_index);
@@ -1553,7 +1553,7 @@ void c_object_renderer::submit_object_attachments(long user_index, long object_i
     render_objects_widgets_object_submit_transparents(object_index);
 }
 
-// @address 0x8c48bc g_scene_texture_flags
+// @address 0x8e6918 g_scene_texture_flags
 unsigned long g_scene_texture_flags;
 
 static __forceinline unsigned long render_objects_get_uses_scene_texture(long index)
@@ -1562,7 +1562,7 @@ static __forceinline unsigned long render_objects_get_uses_scene_texture(long in
         return (c_render_method::get(index)->flags >> 2) & 1;
     return 0;
 }
-// @address 0x468fd0 render_objects_submit_active_camo_parts
+// @address 0x47fdf0 render_objects_submit_active_camo_parts
 extern "C" void render_objects_submit_active_camo_parts(
     s_object_render_context *context, s_render_object_info *object_info, unsigned char transparent, unsigned char lighting_flag)
 {
@@ -1617,7 +1617,7 @@ extern "C" void render_objects_submit_active_camo_parts(
     }
 }
 
-// @address 0x24b5c k_render_object_type_flag_16
+// @address 0x24bbc k_render_object_type_flag_16
 #if !defined(_XBOX) || defined(__clang__)
 const bool k_render_object_type_flag_16[16] = {
     true, true, true, false, false, false, false, false, false, false, false, true, true, false, false, false,
@@ -1632,7 +1632,7 @@ static __forceinline bool render_objects_submit_part_is_valid(
         materials[part->material_index].render_method.index != -1;
 }
 
-// @address 0x163df0 render_objects_submit_object_mesh_parts
+// @address 0x173e60 render_objects_submit_object_mesh_parts
 extern "C" void render_objects_submit_object_mesh_parts(s_object_render_context *context,
     s_render_object_info * object_info, long flags,
     bool submit_transparent, bool shield_impact, unsigned char lighting_flag)
@@ -1705,7 +1705,7 @@ extern "C" void render_objects_submit_object_mesh_parts(s_object_render_context 
     }
 }
 
-// @address 0x163b78 render_objects_submit_primary_hierarchy
+// @address 0x173be8 render_objects_submit_primary_hierarchy
 extern "C" void render_objects_submit_primary_hierarchy(long *visibility_object_index, long *object_count,
     unsigned long flags, s_object_render_context *context, long inherited_active_camo,
     unsigned long submit_flags, unsigned long *special_contexts)
@@ -1784,7 +1784,7 @@ extern "C" void render_objects_submit_primary_hierarchy(long *visibility_object_
     }
 }
 
-// @address 0x469290 render_objects_submit_special_hierarchy
+// @address 0x4800b0 render_objects_submit_special_hierarchy
 extern "C" void render_objects_submit_special_hierarchy(long *visibility_object_index, long *object_count,
     unsigned long flags, const render_lighting *inherited_lighting,
     long context_parameters, long inherited_active_camo, const real_point3d *sort_point,
@@ -1871,7 +1871,7 @@ extern "C" void render_objects_submit_special_hierarchy(long *visibility_object_
     }
 }
 
-// @address 0x1639e0 render_objects_submit_visible_hierarchy
+// @address 0x173a50 render_objects_submit_visible_hierarchy
 extern "C" void render_objects_submit_visible_hierarchy(long first_object, long object_count, long context_parameters,
     unsigned long flags, unsigned long submit_flags)
 {
@@ -1931,7 +1931,7 @@ static __forceinline void render_objects_shield_time_constant(const s_object_ren
     constant->k = context->shader_extern_info->shield * (1.0f / 51.0f);
 }
 
-// @address 0x4696b0 render_objects_render_shield_impact
+// @address 0x4804d0 render_objects_render_shield_impact
 extern "C" void render_objects_render_shield_impact(const void *user_data, long user_context)
 {
     s_render_object_globals *globals = g_render_object_globals;
@@ -2048,7 +2048,7 @@ static __forceinline bool render_objects_instance_part_valid(const s_part *part,
     return part->type != 5 && part->material_index != -1 && materials[part->material_index].render_method.index != -1;
 }
 
-// @address 0x1741d0
+// @address 0x184248
 void c_object_renderer::render_object_context_instances(
     s_context_mesh_part *context_part, e_entry_point entry_point, unsigned long *instance_mask, long stencil_index, long flags)
 {
@@ -2112,21 +2112,21 @@ void c_object_renderer::render_object_context_instances(
 
 struct s_decals_cluster_request;
 struct render_lights_state;
-// @address 0x72cd37 g_main_render_fence_active
-// @address 0x72cdcb g_water_interaction_enabled
-// @address 0x73a15c g_render_method_submit_cached_definition_index
-// @address 0x73a184 g_water_interaction_last_time
+// @address 0x74cd37 g_main_render_fence_active
+// @address 0x74cdcb g_water_interaction_enabled
+// @address 0x75a15c g_render_method_submit_cached_definition_index
+// @address 0x75a184 g_water_interaction_last_time
 
-// @address 0x745cd8 g_decal_distance_inverse
-// @address 0x825d8c g_water_camera_in_water
-// @address 0x832a84 g_main_render_gpu_fence
+// @address 0x765d10 g_decal_distance_inverse
+// @address 0x8478f8 g_water_camera_in_water
+// @address 0x858434 g_main_render_gpu_fence
 
-// @address 0x8c37d8 g_decal_preplaced_render_counts
-// @address 0x8c3fe0 g_decal_runtime_render_counts
-// @address 0x8c46b8 g_antialiasing_mode
+// @address 0x8e5830 g_decal_preplaced_render_counts
+// @address 0x8e6038 g_decal_runtime_render_counts
+// @address 0x8e6714 g_antialiasing_mode
 
-// @address 0x8c46e5 g_render_water_flag
-// @address 0x8c46fc g_depth_render_mode
+// @address 0x8e6741 g_render_water_flag
+// @address 0x8e6758 g_depth_render_mode
 long g_depth_render_mode;
 
 
@@ -2136,9 +2136,9 @@ static __forceinline bool render_objects_water_ripples_active()
 }
 __forceinline void c_lights_view::build_simple_light_draw_list(long window, const float &scale)
 {
-    // match: 0x164540: const reference binding preserves the user-index load order.
+    // match: 0x1745b0: const reference binding preserves the user-index load order.
     const c_lights_view *const &self = this;
-    // match: 0x164540: const reference binding preserves the scale reload.
+    // match: 0x1745b0: const reference binding preserves the scale reload.
     const float *const &scale_address = &scale;
     render_lights_iterate_lights(this, self->user_index, window,
         g_player_render_tuning.simple_lighting_pass,
@@ -2235,13 +2235,13 @@ static __forceinline void render_objects_render_hud_damage(long user_index)
 {
     if (chud_user_should_draw(user_index) && ((void *)chud_globals) && (unsigned long)user_index <= 3)
     {
-        // match: 0x164540: const reference binding preserves the TLS user-data load.
+        // match: 0x1745b0: const reference binding preserves the TLS user-data load.
         c_chud_persistent_user_data *const &alpha_users = chud_persistent_user_data();
         float alpha = alpha_users[user_index].m_cinematic_fade.get_fade();
         float fade = chud_get_scoreboard_fade(user_index) * chud_get_cinematic_fade() * alpha;
         if (chud_initialize_draw_state(user_index, fade, true, false))
         {
-            // match: 0x164540: const reference binding preserves the damage-user address math.
+            // match: 0x1745b0: const reference binding preserves the damage-user address math.
             c_chud_persistent_user_data *const &damage_users = chud_persistent_user_data();
             const long &damage_offset = user_index * sizeof(c_chud_persistent_user_data);
             c_chud_persistent_user_data *damage_user = (c_chud_persistent_user_data *)((char *)damage_users + damage_offset);
@@ -2274,7 +2274,7 @@ static __forceinline D3DDevice *render_objects_get_device()
     return g_rasterizer_device;
 }
 
-// @address 0x164540 ?render@c_player_view@@UAAXXZ
+// @address 0x1745b0 ?render@c_player_view@@UAAXXZ
 void c_player_view::render()
 {
     g_antialiasing_mode = antialiasing_mode;

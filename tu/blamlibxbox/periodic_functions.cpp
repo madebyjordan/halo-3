@@ -1,7 +1,7 @@
 // blamlibxbox/periodic_functions.obj: from the records 0x9b150 0x1169f0
 // @flags /TP /O2
-// @address 0x9b150 ?transition_function_evaluate@@YAMFM@Z
-// @address 0x1169f0 ?periodic_function_evaluate@@YAMFM@Z
+// @address 0xaaf28 ?transition_function_evaluate@@YAMFM@Z
+// @address 0x1268b8 ?periodic_function_evaluate@@YAMFM@Z
 #include <ppcintrinsics.h>
 #include "cseries/cseries.h"
 #include "math/periodic_functions.h"
@@ -11,7 +11,7 @@ const float k_real_one = 1.0f;
 const float k_real_tenth = 0.1f;
 const float k_real_half = 0.5f;
 extern "C" {
-// @address 0x7490b8 k_transition_function_tables
+// @address 0x7690f0 k_transition_function_tables
 unsigned char k_transition_function_tables[8][1024] = {
     {
         0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x02, 0x02, 0x02, 0x02, 0x03, 0x03, 0x03,
@@ -542,7 +542,7 @@ unsigned char k_transition_function_tables[8][1024] = {
         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     },
 };
-// @address 0x7460b8 k_periodic_function_tables
+// @address 0x7660f0 k_periodic_function_tables
 unsigned char k_periodic_function_tables[12][1024] = {
     {
         0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,

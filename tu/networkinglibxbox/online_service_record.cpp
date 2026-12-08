@@ -1,7 +1,7 @@
 // networkinglibxbox/online_service_record.obj: from the records 0x70c4d8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x70c4d8 online_service_record_dispose_downloader
+// @address 0x722748 online_service_record_dispose_downloader
 
 #include "networking/online/online_service_record.h"
 #include "networking/network_configuration_globals.h"

@@ -1,23 +1,23 @@
 // OBJ: from the records 0x3f0ea8 0x3f14d8 0x3f1f08 0x3f21a8 0x3f2538 0x3f2578 0x3f2608 0x3f2658 0x3f2700 0x3f2780 0x3f28c8 0x3f2920 0x3f29d8 0x3f2a18 0x3f2ac8 0x3f2b38 0x3f2c70
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x3f0ea8 ?encode@c_network_message_membership_update@@SAXPAVc_bitstream@@JPBX@Z
-// @address 0x3c8c80 ?player_configuration_host_encode@@YAXPAVc_bitstream@@PBUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
-// @address 0x3f2538 ?encode@c_network_message_delegate_leadership@@SAXPAVc_bitstream@@JPBX@Z
-// @address 0x3f2608 ?encode@c_network_message_boot_machine@@SAXPAVc_bitstream@@JPBX@Z
-// @address 0x3f2700 ?encode@c_network_message_player_add@@SAXPAVc_bitstream@@JPBX@Z
-// @address 0x3f28c8 ?encode@c_network_message_player_refuse@@SAXPAVc_bitstream@@JPBX@Z
-// @address 0x3f29d8 ?encode@c_network_message_player_remove@@SAXPAVc_bitstream@@JPBX@Z
-// @address 0x3f2ac8 ?encode@c_network_message_player_properties@@SAXPAVc_bitstream@@JPBX@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x2212e0 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x3c8850 ?player_configuration_client_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_client@@W4e_player_configuration_encoding_type@@@Z
-// @address 0x3c8da8 ?player_configuration_host_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
-// @address 0x2209d0 ?read_string_wchar@c_bitstream@@QAAXPBDPAGJ@Z
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x409bb0 ?encode@c_network_message_membership_update@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x3df2a0 ?player_configuration_host_encode@@YAXPAVc_bitstream@@PBUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x40b240 ?encode@c_network_message_delegate_leadership@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x40b310 ?encode@c_network_message_boot_machine@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x40b408 ?encode@c_network_message_player_add@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x40b5d0 ?encode@c_network_message_player_refuse@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x40b6e0 ?encode@c_network_message_player_remove@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x40b7d0 ?encode@c_network_message_player_properties@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x231e28 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x3dee70 ?player_configuration_client_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_client@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x3df3c8 ?player_configuration_host_decode@@YA_NPAVc_bitstream@@PAUs_player_configuration_from_host@@W4e_player_configuration_encoding_type@@@Z
+// @address 0x231518 ?read_string_wchar@c_bitstream@@QAAXPBDPAGJ@Z
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
 #include "memory/bitstream.h"
 #include "memory/bitstream_wide_strings.h"
 #include <stddef.h>
@@ -98,7 +98,7 @@ typedef char membership_decode_peer_bandwidth_offset[(offsetof(s_network_message
 
 typedef char membership_decode_player_number_offset[(offsetof(s_network_message_membership_update_player, player_addition_number) == 0x18) ? 1 : -1];
 
-// @address 0x3f14d8 ?decode@c_network_message_membership_update@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40a1e0 ?decode@c_network_message_membership_update@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_membership_update::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_membership_update *message = (s_network_message_membership_update *)message_storage;
@@ -273,7 +273,7 @@ bool c_network_message_membership_update::decode(c_bitstream *stream, long messa
     return valid;
 }
 
-// @address 0x3f1f08 ?encode@c_network_message_peer_properties@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x40ac10 ?encode@c_network_message_peer_properties@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_peer_properties::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_peer_properties *message = (const s_network_message_peer_properties *)message_storage;
@@ -307,7 +307,7 @@ void c_network_message_peer_properties::encode(c_bitstream *stream, long message
     stream->write_integer("flags", message->properties.flags, 17);
 }
 
-// @address 0x3f21a8 ?decode@c_network_message_peer_properties@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40aeb0 ?decode@c_network_message_peer_properties@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_peer_properties::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_peer_properties *out = (s_network_message_peer_properties *)message_storage;
@@ -350,7 +350,7 @@ bool c_network_message_peer_properties::decode(c_bitstream *stream, long message
     return valid;
 }
 
-// @address 0x3f2578 ?decode@c_network_message_delegate_leadership@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40b280 ?decode@c_network_message_delegate_leadership@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_delegate_leadership::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_delegate_leadership *out = (s_network_message_delegate_leadership *)message_storage;
@@ -361,7 +361,7 @@ bool c_network_message_delegate_leadership::decode(c_bitstream *stream, long mes
     return success;
 }
 
-// @address 0x3f2658 ?decode@c_network_message_boot_machine@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40b360 ?decode@c_network_message_boot_machine@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_boot_machine::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_boot_machine *out = (s_network_message_boot_machine *)message_storage;
@@ -373,7 +373,7 @@ bool c_network_message_boot_machine::decode(c_bitstream *stream, long message_st
     return success;
 }
 
-// @address 0x3f2780 ?decode@c_network_message_player_add@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40b488 ?decode@c_network_message_player_add@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_player_add::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_player_add *message = (s_network_message_player_add *)message_storage;
@@ -393,7 +393,7 @@ bool c_network_message_player_add::decode(c_bitstream *stream, long message_stor
     return success;
 }
 
-// @address 0x3f2920 ?decode@c_network_message_player_refuse@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40b628 ?decode@c_network_message_player_refuse@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_player_refuse::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_player_refuse *out = (s_network_message_player_refuse *)message_storage;
@@ -406,7 +406,7 @@ bool c_network_message_player_refuse::decode(c_bitstream *stream, long message_s
     return success;
 }
 
-// @address 0x3f2a18 ?decode@c_network_message_player_remove@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40b720 ?decode@c_network_message_player_remove@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_player_remove::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_player_remove *message = (s_network_message_player_remove *)message_storage;
@@ -418,7 +418,7 @@ bool c_network_message_player_remove::decode(c_bitstream *stream, long message_s
     return success;
 }
 
-// @address 0x3f2b38 ?decode@c_network_message_player_properties@@SA_NPAVc_bitstream@@JPAX@Z
+// @address 0x40b840 ?decode@c_network_message_player_properties@@SA_NPAVc_bitstream@@JPAX@Z
 bool c_network_message_player_properties::decode(c_bitstream *stream, long message_storage_size, void *message_storage)
 {
     s_network_message_player_properties *message = (s_network_message_player_properties *)message_storage;
@@ -437,7 +437,7 @@ bool c_network_message_player_properties::decode(c_bitstream *stream, long messa
     return success;
 }
 
-// @address 0x3f0ea8 ?encode@c_network_message_membership_update@@SAXPAVc_bitstream@@JPBX@Z
+// @address 0x409bb0 ?encode@c_network_message_membership_update@@SAXPAVc_bitstream@@JPBX@Z
 void c_network_message_membership_update::encode(c_bitstream *stream, long message_storage_size, const void *message_storage)
 {
     const s_network_message_membership_update *message = (const s_network_message_membership_update *)message_storage;
@@ -586,7 +586,7 @@ typedef void (*session_membership_encode_proc)(c_bitstream *, long, const void *
 typedef bool (*session_membership_decode_proc)(c_bitstream *, long, void *);
 typedef bool (*session_membership_compare_proc)(long, void *, void *);
 typedef void (*session_membership_dispose_proc)(long, void *);
-// @address 0x8c4450 g_network_message_type_collection
+// @address 0x8e64ac g_network_message_type_collection
 static __forceinline void session_membership_register_type(c_network_message_type_collection *c, long id, const char *name, long flags,
     long minimum_size, long maximum_size, session_membership_encode_proc encode, session_membership_decode_proc decode,
     session_membership_compare_proc compare, session_membership_dispose_proc dispose)
@@ -602,7 +602,7 @@ static __forceinline void session_membership_register_type(c_network_message_typ
     type->dispose = dispose;
     type->initialized = 1;
 }
-// @address 0x3f2c70 network_message_types_register_session_membership
+// @address 0x40b978 network_message_types_register_session_membership
 extern "C" void network_message_types_register_session_membership(c_network_message_type_collection *message_collection)
 {
     c_network_message_type_collection **home = &message_collection;

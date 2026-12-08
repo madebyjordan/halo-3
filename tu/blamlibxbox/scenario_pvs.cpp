@@ -2,8 +2,8 @@
 // @flags /TP /O2 /Oc
 #include "objects/object_reference_types.h"
 #include "tag_files/tag_groups.h"
-// @address 0xb0858 ?scenario_zone_set_pvs_get_row@@YAXJPAUs_scenario_pvs_row@@JUs_cluster_reference@@_N@Z
-// @address 0xd59d8 ?scenario_zone_set_pvs_write_row@@YAXPAUs_game_cluster_bit_vectors@@PBUs_scenario_pvs_row@@@Z
+// @address 0xc0638 ?scenario_zone_set_pvs_get_row@@YAXJPAUs_scenario_pvs_row@@JUs_cluster_reference@@_N@Z
+// @address 0xe5828 ?scenario_zone_set_pvs_write_row@@YAXPAUs_game_cluster_bit_vectors@@PBUs_scenario_pvs_row@@@Z
 #include <string.h>
 #include "scenario/scenario_pvs.h"
 #include "scenario/scenario_definitions.h"

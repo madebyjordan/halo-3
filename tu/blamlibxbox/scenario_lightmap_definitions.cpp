@@ -1,7 +1,7 @@
 // blamlibxbox/scenario_lightmap_definitions.obj: from the records 0x141348
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x141348 ?scenario_lightmap_find_bsp@@YAPAUs_scenario_lightmap_bsp_data@@JJ@Z
+// @address 0x1513b8 ?scenario_lightmap_find_bsp@@YAPAUs_scenario_lightmap_bsp_data@@JJ@Z
 
 /* Written from the binary's machine code */
 #include "scenario/scenario_lightmap_definitions.h"

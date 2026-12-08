@@ -1,16 +1,16 @@
 // hkmath/hkQsTransform.obj: from the records 0x703480 0x703628 0x703690 0x7036e0 0x703740 0x7038a8 0x703988 0x703a10 0x703ae0 0x703b28
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x703480 ?fast_renormalize_batch@phys_qs_transform@@SAXPAV1@PAMI@Z
-// @address 0x703628 ?set_from_transform_unscaled@phys_qs_transform@@QAAXABVphys_transform@@@Z
-// @address 0x703690 ?to_transform_unscaled@phys_qs_transform@@QBAXAAVphys_transform@@@Z
-// @address 0x7036e0 ?is_stream_ok@phys_qs_transform@@QBA?AVphys_bool@@XZ
-// @address 0x703740 ?is_approx_equal@phys_qs_transform@@QBA?AVphys_bool@@ABV1@M@Z
-// @address 0x7038a8 ?get_4x4_column_major@phys_qs_transform@@QBAXPAM@Z
-// @address 0x703988 ?set_4x4_column_major@phys_qs_transform@@QAA?AVphys_bool@@PBM@Z
-// @address 0x703a10 ?set_to_inverse@phys_qs_transform@@QAAXABV1@@Z
-// @address 0x703ae0 ?set_from_transform@phys_qs_transform@@QAAXABVphys_transform@@@Z
-// @address 0x703b28 ?to_transform@phys_qs_transform@@QBAXAAVphys_transform@@@Z
+// @address 0x719648 ?fast_renormalize_batch@phys_qs_transform@@SAXPAV1@PAMI@Z
+// @address 0x7197f0 ?set_from_transform_unscaled@phys_qs_transform@@QAAXABVphys_transform@@@Z
+// @address 0x719858 ?to_transform_unscaled@phys_qs_transform@@QBAXAAVphys_transform@@@Z
+// @address 0x7198a8 ?is_stream_ok@phys_qs_transform@@QBA?AVphys_bool@@XZ
+// @address 0x719908 ?is_approx_equal@phys_qs_transform@@QBA?AVphys_bool@@ABV1@M@Z
+// @address 0x719a70 ?get_4x4_column_major@phys_qs_transform@@QBAXPAM@Z
+// @address 0x719b50 ?set_4x4_column_major@phys_qs_transform@@QAA?AVphys_bool@@PBM@Z
+// @address 0x719bd8 ?set_to_inverse@phys_qs_transform@@QAAXABV1@@Z
+// @address 0x719ca8 ?set_from_transform@phys_qs_transform@@QAAXABVphys_transform@@@Z
+// @address 0x719cf0 ?to_transform@phys_qs_transform@@QBAXAAVphys_transform@@@Z
 #define PHYS_CONFIG_SIMD 1
 #include "physics/havok_memory.h"
 

@@ -1,6 +1,6 @@
 // hkinternal/hkGskCache.obj: from the records 0x6876b8 0x6878b0
 // @flags /TP /O2 /Oc
-// match: 0x6878b0: retain the trivial hkVector4 construction used by the native unit.
+// match: 0x69dbd0: retain the trivial hkVector4 construction used by the native unit.
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 // @compiler xdk5632
 #include <vectorintrinsics.h>
@@ -10,7 +10,7 @@
 #include "phys/phys_vec4_util.h"
 
 
-// @address 0x6876b8 ?init@phys_simplex_cache@@QAAXPBVphys_convex_shape@@0ABVphys_transform@@@Z
+// @address 0x69d9d8 ?init@phys_simplex_cache@@QAAXPBVphys_convex_shape@@0ABVphys_transform@@@Z
 void phys_simplex_cache::init(const phys_convex_shape *penetration_shape_a, const phys_convex_shape *penetration_shape_b, const phys_transform &transform)
 {
     phys_vertex_id ids[4];
@@ -61,7 +61,7 @@ void phys_simplex_cache::init(const phys_convex_shape *penetration_shape_a, cons
     m_max_dim_b = 255;
 }
 
-// @address 0x6878b0 ?init_triangle@phys_simplex_cache@@QAAXPBVphys_convex_shape@@PBVphys_triangle_shape@@ABVphys_transform@@@Z
+// @address 0x69dbd0 ?init_triangle@phys_simplex_cache@@QAAXPBVphys_convex_shape@@PBVphys_triangle_shape@@ABVphys_transform@@@Z
 void phys_simplex_cache::init_triangle(const phys_convex_shape *penetration_shape_a, const phys_triangle_shape *penetration_shape_b,
     const phys_transform &b_to_a_transform)
 {

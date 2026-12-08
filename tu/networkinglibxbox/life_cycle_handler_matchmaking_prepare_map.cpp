@@ -9,12 +9,12 @@
 #include "game/map_variant.h"
 #include "cseries/cseries.h"
 #include "cseries/bit_operations.h"
-// @address 0x3e9838 ?exit@c_life_cycle_state_handler_matchmaking_prepare_map@@UAAXPAVc_life_cycle_state_handler@@@Z
-// @address 0x3a1600 ?is_host@c_network_session@@QBA_NXZ
-// @address 0x3ed6c8 ?set@c_network_session_parameter_session_mode@@QAA_NW4e_network_session_mode@@@Z
-// @address 0x412e50 ?set@c_network_session_parameter_map_variant@@QAA_NPBVc_map_variant@@@Z
-// @address 0x413140 ?set@c_network_session_parameter_game_variant@@QAA_NPBVc_game_variant@@@Z
-// @address 0x3e9ec0 ?update_countdown@c_life_cycle_state_handler_matchmaking_prepare_map@@QAAXPAUs_replicated_life_cycle_matchmaking_progress_configuring_match@@@Z
+// @address 0x402590 ?exit@c_life_cycle_state_handler_matchmaking_prepare_map@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x3b7480 ?is_host@c_network_session@@QBA_NXZ
+// @address 0x4063d0 ?set@c_network_session_parameter_session_mode@@QAA_NW4e_network_session_mode@@@Z
+// @address 0x429958 ?set@c_network_session_parameter_map_variant@@QAA_NPBVc_map_variant@@@Z
+// @address 0x429c48 ?set@c_network_session_parameter_game_variant@@QAA_NPBVc_game_variant@@@Z
+// @address 0x402c18 ?update_countdown@c_life_cycle_state_handler_matchmaking_prepare_map@@QAAXPAUs_replicated_life_cycle_matchmaking_progress_configuring_match@@@Z
 #include <string.h>
 #include "networking/logic/network_session_interface.h"
 #include "text/unicode.h"
@@ -166,7 +166,7 @@ void c_life_cycle_state_handler_matchmaking_prepare_map::get_progress(s_life_cyc
 
 
 extern "C" {
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 }
 
 static __forceinline unsigned long prepare_map_network_time_get()
@@ -228,7 +228,7 @@ extern "C" bool port_is_virtual_bot_player_id(const void *player_identifier);
 #endif
 
 // 0x3e9cd0
-// @address 0x3e9cd0 ?request_next_game_and_map@c_life_cycle_state_handler_matchmaking_prepare_map@@AAAXPAUs_replicated_life_cycle_matchmaking_progress_configuring_match@@@Z
+// @address 0x402a28 ?request_next_game_and_map@c_life_cycle_state_handler_matchmaking_prepare_map@@AAAXPAUs_replicated_life_cycle_matchmaking_progress_configuring_match@@@Z
 void c_life_cycle_state_handler_matchmaking_prepare_map::request_next_game_and_map(s_replicated_life_cycle_matchmaking_progress_configuring_match *progress)
 {
     c_life_cycle_state_manager *manager = m_manager;
@@ -365,7 +365,7 @@ void c_life_cycle_state_handler_matchmaking_prepare_map::update_countdown(s_repl
     }
 }
 
-// @address 0x3ea270 prepare_map_try_and_get_game_variant
+// @address 0x402fc8 prepare_map_try_and_get_game_variant
 extern "C" bool prepare_map_try_and_get_game_variant(c_life_cycle_state_handler_matchmaking_prepare_map *handler)
 {
     long status = 0;
@@ -393,7 +393,7 @@ extern "C" bool prepare_map_try_and_get_game_variant(c_life_cycle_state_handler_
     return result;
 }
 
-// @address 0x3ea398 prepare_map_try_and_get_map_variant
+// @address 0x4030f0 prepare_map_try_and_get_map_variant
 extern "C" bool prepare_map_try_and_get_map_variant(c_life_cycle_state_handler_matchmaking_prepare_map *handler, long game_index)
 {
     long status = prepare_map_map_variant_download_status();
@@ -415,7 +415,7 @@ extern "C" bool prepare_map_try_and_get_map_variant(c_life_cycle_state_handler_m
     return result;
 }
 
-// @address 0x3e9730 ?enter@c_life_cycle_state_handler_matchmaking_prepare_map@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x402488 ?enter@c_life_cycle_state_handler_matchmaking_prepare_map@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_matchmaking_prepare_map::enter(c_life_cycle_state_handler *previous, long entry_data_size, void *entry_data)
 {
     c_life_cycle_state_handler::enter(previous, 0, 0);
@@ -447,7 +447,7 @@ static __forceinline c_http_buffer_downloader *prepare_map_map_variant_downloade
     return &prepare_map_download_storage().map_variant_downloader;
 }
 
-// @address 0x3ea4b0 ?update_game_and_map_download@c_life_cycle_state_handler_matchmaking_prepare_map@@AAAXPAUs_replicated_life_cycle_matchmaking_progress_configuring_match@@@Z
+// @address 0x403208 ?update_game_and_map_download@c_life_cycle_state_handler_matchmaking_prepare_map@@AAAXPAUs_replicated_life_cycle_matchmaking_progress_configuring_match@@@Z
 void c_life_cycle_state_handler_matchmaking_prepare_map::update_game_and_map_download(s_replicated_life_cycle_matchmaking_progress_configuring_match *progress)
 {
     bool failed = false;
@@ -528,8 +528,8 @@ static __forceinline void prepare_map_start_loading_countdown(
         progress->state = 5;
 }
 
-// @address 0x3e9920 ?update_loading@c_life_cycle_state_handler_matchmaking_prepare_map@@AAAXPAUs_replicated_life_cycle_matchmaking_progress_configuring_match@@@Z
-// match: 0x3e9920: pointer __restrict qualifier prevents alias reload
+// @address 0x402678 ?update_loading@c_life_cycle_state_handler_matchmaking_prepare_map@@AAAXPAUs_replicated_life_cycle_matchmaking_progress_configuring_match@@@Z
+// match: 0x402678: pointer __restrict qualifier prevents alias reload
 void c_life_cycle_state_handler_matchmaking_prepare_map::update_loading(s_replicated_life_cycle_matchmaking_progress_configuring_match * __restrict progress)
 {
     c_life_cycle_state_manager *manager = m_manager;
@@ -658,7 +658,7 @@ static __forceinline void prepare_map_close_download_session(c_network_session *
     group->get_session_parameters()->m_parameters.session_mode.set(_network_session_mode_matchmaking_disbanding);
 }
 
-// @address 0x3ea068 prepare_map_initialize_game_and_map_download
+// @address 0x402dc0 prepare_map_initialize_game_and_map_download
 extern "C" void prepare_map_initialize_game_and_map_download(c_life_cycle_state_handler_matchmaking_prepare_map *handler, long game_index)
 {
     c_network_session_parameters *parameters = ((c_network_session *)handler->get_manager()->m_group_session)->get_session_parameters();
@@ -731,7 +731,7 @@ static __forceinline bool prepare_map_flag_test(unsigned char flags, long bit)
     return result;
 }
 
-// @address 0x3e93b8 ?update@c_life_cycle_state_handler_matchmaking_prepare_map@@UAAXXZ
+// @address 0x402110 ?update@c_life_cycle_state_handler_matchmaking_prepare_map@@UAAXXZ
 void c_life_cycle_state_handler_matchmaking_prepare_map::update()
 {
     s_replicated_life_cycle_matchmaking_progress_configuring_match progress = {};
@@ -740,7 +740,7 @@ void c_life_cycle_state_handler_matchmaking_prepare_map::update()
     prepare_map_get_state_from_progress(this, &progress);
     if (group->is_host())
     {
-        // match: 0x3e93b8: pointer __restrict qualifier prevents alias reload
+        // match: 0x402110: pointer __restrict qualifier prevents alias reload
         t_flags *__restrict flags = &m_flags;
         if (!prepare_map_flag_test(flags->m_storage, _matchmaking_prepare_map_downloading_bit) &&
             !prepare_map_flag_test(flags->m_storage, _matchmaking_prepare_map_request_next_game_and_map_bit) &&
@@ -766,7 +766,7 @@ void c_life_cycle_state_handler_matchmaking_prepare_map::update()
                 update_countdown(&progress);
                 break;
             default:
-                // match: 0x3e93b8: unreachable hint omits dead branch check
+                // match: 0x402110: unreachable hint omits dead branch check
                 __assume(0);
             }
         }

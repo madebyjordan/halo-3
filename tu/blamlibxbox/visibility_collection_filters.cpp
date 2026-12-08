@@ -1,6 +1,6 @@
 // blamlibxbox/visibility_collection_filters.obj: from the records 0x57f340
 // @flags /TP /O2 /Oc
-// @address 0x57f340 ?postprocess_filter_unlight_non_visible_items@c_visibility_collection@@SAXXZ
+// @address 0x595430 ?postprocess_filter_unlight_non_visible_items@c_visibility_collection@@SAXXZ
 #include "visibility/visible_items_types.h"
 #include "visibility/visible_items.h"
 

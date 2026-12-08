@@ -1,29 +1,29 @@
 // blamlibxbox/matrix_math.obj: from the records 0x9d068 0x9d0d0 0x9d1a0 0x9fb10 0x9fbf0 0xade58 0xbaae8 0xdb5a8 0xdb610 0xdbb28 0xed598 0xf07d0 0xf25a0 0xf2df0 0xf2fc0 0xf3050 0x107dd8 0x10ae10 0x10b0b8 0x116558 0x11a5f8 0x11a738 0x12bec8 0x12c528 0x1545c0 0x19e1f0 0x1ec898 0x1ecba0 0x1eccd0 0x1ecd58 0x1ece48 0x1ecf88 0x1ed030 0x313c18
 // @flags /TP /O2
-// @address 0x9d0d0 ?matrix3x3_rotation_from_quaternion@@YAPAUreal_matrix3x3@@PAU1@PBUreal_quaternion@@@Z
-// @address 0x10ae10 ?matrix4x3_from_point_and_nonaxial_forward_and_left@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBTreal_vector3d@@2@Z
-// @address 0x10b0b8 ?matrix4x3_from_point_and_nonaxial_vectors@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBTreal_vector3d@@2@Z
-// @address 0x1eccd0 ?matrix4x3_from_point_and_nonaxial_vectors_using_up@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBTreal_vector3d@@2@Z
-// @address 0x9d1a0 matrix4x3_compute_product
-// @address 0x9fb10 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0x9fbf0 ?matrix4x3_inverse_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0xade58 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0xbaae8 ?matrix4x3_transform_plane@@YAPAUreal_plane3d@@PBUreal_matrix4x3@@PBU1@PAU1@@Z
-// @address 0xdb5a8 ?matrix4x3_to_orientation@@YAXPBUreal_matrix4x3@@PAUreal_orientation@@@Z
-// @address 0xdb610 ?matrix3x3_rotation_to_quaternion@@YAPAUreal_quaternion@@PBUreal_matrix3x3@@PAU1@@Z
-// @address 0xed598 ?matrix4x3_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0xf07d0 ?matrix4x3_rotation_from_vectors@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@1@Z
-// @address 0xf25a0 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
-// @address 0xf2df0 ?matrix3x3_multiply@@YAPAUreal_matrix3x3@@PBU1@0PAU1@@Z
-// @address 0xf3050 ?matrix3x3_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix3x3@@PBT1@PAT1@@Z
-// @address 0x116558 ?matrix4x3_rotation_from_angles@@YAXPAUreal_matrix4x3@@MMM@Z
-// @address 0x12bec8 ?matrix3x3_from_axis_and_angle@@YAPAUreal_matrix3x3@@PAU1@PBTreal_vector3d@@MM@Z
-// @address 0x12c528 ?matrix4x3_rotation_from_axis_and_angle@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@MM@Z
-// @address 0x19e1f0 matrix4x3_rotation_to_angles
-// @address 0x1ecba0 ?matrix3x3_normalize@@YA_NPAUreal_matrix3x3@@@Z
-// @address 0x1ecd58 ?matrix4x3_inverse_transform_plane@@YAPAUreal_plane3d@@PBUreal_matrix4x3@@PBU1@PAU1@@Z
-// @address 0x1ece48 ?matrix3x3_inverse@@YAPAUreal_matrix3x3@@PBU1@MPAU1@@Z
-// @address 0x1ecf88 ?matrix3x3_inverse_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix3x3@@PBT1@PAT1@@Z
+// @address 0xaceb0 ?matrix3x3_rotation_from_quaternion@@YAPAUreal_matrix3x3@@PAU1@PBUreal_quaternion@@@Z
+// @address 0x11acd8 ?matrix4x3_from_point_and_nonaxial_forward_and_left@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBTreal_vector3d@@2@Z
+// @address 0x11af80 ?matrix4x3_from_point_and_nonaxial_vectors@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBTreal_vector3d@@2@Z
+// @address 0x1fd198 ?matrix4x3_from_point_and_nonaxial_vectors_using_up@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBTreal_vector3d@@2@Z
+// @address 0xacf80 matrix4x3_compute_product
+// @address 0xaf8f0 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xaf9d0 ?matrix4x3_inverse_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xbdc38 ?matrix4x3_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xca8d8 ?matrix4x3_transform_plane@@YAPAUreal_plane3d@@PBUreal_matrix4x3@@PBU1@PAU1@@Z
+// @address 0xeb3f8 ?matrix4x3_to_orientation@@YAXPBUreal_matrix4x3@@PAUreal_orientation@@@Z
+// @address 0xeb460 ?matrix3x3_rotation_to_quaternion@@YAPAUreal_quaternion@@PBUreal_matrix3x3@@PAU1@@Z
+// @address 0xfd3f0 ?matrix4x3_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0x100698 ?matrix4x3_rotation_from_vectors@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@1@Z
+// @address 0x102468 ?matrix4x3_inverse@@YAXPBUreal_matrix4x3@@PAU1@@Z
+// @address 0x102cb8 ?matrix3x3_multiply@@YAPAUreal_matrix3x3@@PBU1@0PAU1@@Z
+// @address 0x102f18 ?matrix3x3_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix3x3@@PBT1@PAT1@@Z
+// @address 0x126420 ?matrix4x3_rotation_from_angles@@YAXPAUreal_matrix4x3@@MMM@Z
+// @address 0x13be38 ?matrix3x3_from_axis_and_angle@@YAPAUreal_matrix3x3@@PAU1@PBTreal_vector3d@@MM@Z
+// @address 0x13c498 ?matrix4x3_rotation_from_axis_and_angle@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@MM@Z
+// @address 0x1ae160 matrix4x3_rotation_to_angles
+// @address 0x1fd068 ?matrix3x3_normalize@@YA_NPAUreal_matrix3x3@@@Z
+// @address 0x1fd220 ?matrix4x3_inverse_transform_plane@@YAPAUreal_plane3d@@PBUreal_matrix4x3@@PBU1@PAU1@@Z
+// @address 0x1fd310 ?matrix3x3_inverse@@YAPAUreal_matrix3x3@@PBU1@MPAU1@@Z
+// @address 0x1fd450 ?matrix3x3_inverse_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix3x3@@PBT1@PAT1@@Z
 #include "math/xbox_math.h"
 #include "math/matrix_math.h"
 #include "math/real_math_globals.h"
@@ -31,14 +31,14 @@
 #include <vectorintrinsics.h>
 #include "math/matrix_math_constants.h"
 #include "math/real_math_trigonometry.h"
-// @address 0x11a738 ?XMVectorSinCos@@YAXPAU__vector4@@0U1@@Z
+// @address 0x12a600 ?XMVectorSinCos@@YAXPAU__vector4@@0U1@@Z
 
 #include "math/real_matrix3x4_types.h"
 
 const float k_literal_f3f800000 = 1.0f;
 const float k_literal_f00000000 = 0.0f;
 
-// @rdata 0x820394a0..0x820394f0
+// @rdata 0x82039aa0..0x82039af0
 static const __vector4 matrix_math_one = { 1.0f, 1.0f, 1.0f, 1.0f };
 static const __vector4 matrix_math_two = { 2.0f, 2.0f, 2.0f, 2.0f };
 static const unsigned long matrix_math_product_permutes[3][4] = {
@@ -48,21 +48,21 @@ static const unsigned long matrix_math_product_permutes[3][4] = {
 };
 // @rdata-end
 
-// match: 0x107dd8: visits matrix_math_two after the permute loads so 0x394b0 stays the shared
+// match: 0x117ca0: visits matrix_math_two after the permute loads so 0x394b0 stays the shared
 // lis/addi anchor (one -16, permutes +16..+48); a direct load re-anchors on the permutes.
 static __forceinline __vector4 matrix_math_get_two()
 {
     return matrix_math_two;
 }
 
-// @address 0x9d068 ?matrix4x3_from_point_and_quaternion@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBUreal_quaternion@@@Z
+// @address 0xace48 ?matrix4x3_from_point_and_quaternion@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBUreal_quaternion@@@Z
 void matrix4x3_from_point_and_quaternion(real_matrix4x3 *matrix, const real_point3d *point, const real_quaternion *quaternion)
 {
     matrix4x3_rotation_from_quaternion(matrix, quaternion);
     matrix->position = *point;
 }
 
-// match: 0x9d0d0: keeps the quaternion norm/scale chain in fr11/fr8/fr10; removal recolors through fr0, sinks the epsilon load and adds 3 component reloads.
+// match: 0xaceb0: keeps the quaternion norm/scale chain in fr11/fr8/fr10; removal recolors through fr0, sinks the epsilon load and adds 3 component reloads.
 real_matrix3x3 *matrix3x3_rotation_from_quaternion(real_matrix3x3 *matrix, const real_quaternion *__restrict quaternion)
 {
     float norm = quaternion->v.n[0] * quaternion->v.n[0] + quaternion->v.n[1] * quaternion->v.n[1] +
@@ -207,7 +207,7 @@ void matrix4x3_to_orientation(const real_matrix4x3 *matrix, real_orientation *or
   orientation->scale = matrix->scale;
 }
 
-// match: 0xdb610: pins the trace-compare chain to fr9/fr10; removal swaps the colors and flips an fmuls operand pair.
+// match: 0xeb460: pins the trace-compare chain to fr9/fr10; removal swaps the colors and flips an fmuls operand pair.
 real_quaternion *matrix3x3_rotation_to_quaternion(const real_matrix3x3 *matrix, real_quaternion * __restrict quaternion)
 {
   float trace = matrix->m[0][0] + matrix->m[1][1] + matrix->m[2][2];
@@ -250,7 +250,7 @@ real_quaternion *matrix3x3_rotation_to_quaternion(const real_matrix3x3 *matrix, 
   return quaternion;
 }
 
-// @address 0xdbb28 ?matrix4x3_from_orientation@@YAXPAUreal_matrix4x3@@PBUreal_orientation@@@Z
+// @address 0xeb978 ?matrix4x3_from_orientation@@YAXPAUreal_matrix4x3@@PBUreal_orientation@@@Z
 void matrix4x3_from_orientation(real_matrix4x3 *matrix, const real_orientation *orientation)
 {
     matrix3x3_rotation_from_quaternion(&matrix->rotation, &orientation->rotation);
@@ -514,7 +514,7 @@ static __forceinline void store_point_vector(real_point3d *point, __vector4 valu
     __stvewx(z, point, 8);
 }
 }
-// @address 0x1545c0 ?matrix4x3_transform_points@@YAXPBUreal_matrix4x3@@JQBTreal_point3d@@QAT2@@Z
+// @address 0x164630 ?matrix4x3_transform_points@@YAXPBUreal_matrix4x3@@JQBTreal_point3d@@QAT2@@Z
 void matrix4x3_transform_points(const real_matrix4x3 *matrix, long point_count,
     const real_point3d points[], real_point3d transformed_points[])
 {
@@ -544,7 +544,7 @@ void matrix4x3_transform_points(const real_matrix4x3 *matrix, long point_count,
 
 
 // quaternion_to_euler_angles: yaw, pitch and roll of a quaternion (roll comes from the asin term, zero for a null quaternion).
-// match: 0x19e1f0: keeps the yaw/pitch stores below the quaternion loads; removal hoists the stores above the loads and recolors the chain through fr0/fr13.
+// match: 0x1ae160: keeps the yaw/pitch stores below the quaternion loads; removal hoists the stores above the loads and recolors the chain through fr0/fr13.
 extern "C" void matrix4x3_rotation_to_angles(const real_quaternion *quaternion, real_euler_angles3d *__restrict angles)
 {
     float w2 = quaternion->w * quaternion->w;
@@ -562,7 +562,7 @@ extern "C" void matrix4x3_rotation_to_angles(const real_quaternion *quaternion, 
 }
 
 // Rotation taking unit vector `from` onto unit vector `to`, applied to the identity basis; a degenerate basis is repaired.
-// @address 0x1ec898 ?matrix4x3_rotation_between_vectors@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@1@Z
+// @address 0x1fcd60 ?matrix4x3_rotation_between_vectors@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@1@Z
 void matrix4x3_rotation_between_vectors(real_matrix4x3 *matrix, const real_vector3d *from, const real_vector3d *to)
 {
     float cosine = from->j * to->j + to->i * from->i + from->k * to->k;
@@ -688,7 +688,7 @@ real_vector3d *matrix3x3_inverse_transform_vector(const real_matrix3x3 *matrix, 
 }
 
 
-// @address 0x1ed030 ?valid_real_vector3d_axes3@@YA_NPBTreal_vector3d@@00@Z
+// @address 0x1fd4f8 ?valid_real_vector3d_axes3@@YA_NPBTreal_vector3d@@00@Z
 bool valid_real_vector3d_axes3(const real_vector3d *a, const real_vector3d *b, const real_vector3d *c)
 {
     return valid_real_normal3d(a) && valid_real_normal3d(b) && valid_real_normal3d(c)
@@ -709,7 +709,7 @@ static __forceinline __vector4 matrix_math_rotate_basis(__vector4 forward, __vec
 }
 
 // matrix4x3_multiply, stored transposed as a 3x4 matrix
-// @address 0x313c18 matrix4x3_multiply_to_matrix3x4
+// @address 0x329a10 matrix4x3_multiply_to_matrix3x4
 extern "C" void matrix4x3_multiply_to_matrix3x4(const real_matrix4x3 *matrix1, const real_matrix4x3 *matrix2, real_matrix3x4 *result)
 {
     __vector4 m1_scale_forward = __loadunalignedvector(&matrix1->scale);
@@ -759,7 +759,7 @@ static __forceinline void matrix_math_store_rotation(real_matrix3x3 *matrix, __v
     __stvewx(__vspltw(up, 2), matrix, 32);
 }
 
-// @address 0x11a5f8 matrix3x3_rotation_from_angles
+// @address 0x12a4c0 matrix3x3_rotation_from_angles
 extern "C" void matrix3x3_rotation_from_angles(real_matrix3x3 *matrix, float yaw, float pitch, float roll)
 {
     __vector4 cosines;
@@ -788,7 +788,7 @@ extern "C" void matrix3x3_rotation_from_angles(real_matrix3x3 *matrix, float yaw
     matrix_math_store_rotation(matrix, forward, left, up);
 }
 
-// @address 0x107dd8 matrix4x3_multiply_by_orientation
+// @address 0x117ca0 matrix4x3_multiply_by_orientation
 extern "C" void matrix4x3_multiply_by_orientation(const real_matrix4x3 *matrix, const real_orientation *orientation, real_matrix4x3 *result)
 {
     __vector4 quaternion = __lvx(&orientation->rotation, 0);

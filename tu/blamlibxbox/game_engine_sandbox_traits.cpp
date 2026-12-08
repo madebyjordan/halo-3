@@ -6,32 +6,32 @@
 #include "game/game_types.h"
 #include "game/player_traits.h"
 #include <string.h>
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x86d28 ?validate@c_game_engine_sandbox_variant@@UAAXXZ
-// @address 0x1c1258 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
-// @address 0x1c1258 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
-// @address 0x1c26c8 ?get_game_engine_name_string_id@c_game_engine_sandbox_variant@@MBAJXZ
-// @address 0x1c26d0 ?get_game_engine_default_description_string_id@c_game_engine_sandbox_variant@@MBAJXZ
-// @address 0x264d40 ?initialize@c_game_engine_base_variant@@UAAXXZ
-// @address 0x264dc8 ?validate@c_game_engine_base_variant@@UAAXXZ
-// @address 0x264e28 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x265048 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x266ea8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
-// @address 0x266df0 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x26cd68 ?initialize@c_game_engine_sandbox_variant@@UAAXXZ
-// @address 0x26cef8 ?encode@c_game_engine_sandbox_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x26cf70 ?decode@c_game_engine_sandbox_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x42d298 ?can_add_to_recent_list@c_game_engine_sandbox_variant@@UBA_NXZ
-// @address 0x42d298 ?get_score_to_win_round@c_game_engine_base_variant@@UBAJXZ
-// @address 0x42d298 ?get_score_to_win_round@c_game_engine_sandbox_variant@@UBAJXZ
-// @address 0x42d380 ?can_add_to_recent_list@c_game_engine_base_variant@@UBA_NXZ
-// @address 0x5bec98 ?custom_team_score_stats@c_game_engine_base_variant@@UBAXJJJ@Z
-// @address 0x2655e0 ?can_be_cast_to@c_game_engine_base_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
-// @address 0x1c26d8 ?can_be_cast_to@c_game_engine_sandbox_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x96d28 ?validate@c_game_engine_sandbox_variant@@UAAXXZ
+// @address 0x1d10f0 ?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x1d10f0 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x1d24f8 ?get_game_engine_name_string_id@c_game_engine_sandbox_variant@@MBAJXZ
+// @address 0x1d2500 ?get_game_engine_default_description_string_id@c_game_engine_sandbox_variant@@MBAJXZ
+// @address 0x276190 ?initialize@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276218 ?validate@c_game_engine_base_variant@@UAAXXZ
+// @address 0x276278 ?encode@c_game_engine_base_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x276498 ?decode@c_game_engine_base_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x2782f8 ?decode@c_player_traits@@QAAXPAVc_bitstream@@@Z
+// @address 0x278240 ?encode@c_player_traits@@QBAXPAVc_bitstream@@@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x27e180 ?initialize@c_game_engine_sandbox_variant@@UAAXXZ
+// @address 0x27e310 ?encode@c_game_engine_sandbox_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x27e388 ?decode@c_game_engine_sandbox_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x1c3400 ?can_add_to_recent_list@c_game_engine_sandbox_variant@@UBA_NXZ
+// @address 0x1c3400 ?get_score_to_win_round@c_game_engine_base_variant@@UBAJXZ
+// @address 0x1c3400 ?get_score_to_win_round@c_game_engine_sandbox_variant@@UBAJXZ
+// @address 0x55a910 ?can_add_to_recent_list@c_game_engine_base_variant@@UBA_NXZ
+// @address 0x233de8 ?custom_team_score_stats@c_game_engine_base_variant@@UBAXJJJ@Z
+// @address 0x276a30 ?can_be_cast_to@c_game_engine_base_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x1d2508 ?can_be_cast_to@c_game_engine_sandbox_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
 
 
 #include "game/game_engine_base_variant.h"
@@ -71,7 +71,7 @@ static __forceinline const c_player_traits *game_engine_sandbox_traits_get_playe
     return &variant->m_player_traits;
 }
 
-// @address 0x26ce50 ?set@c_game_engine_sandbox_variant@@QAAXPBV1@@Z
+// @address 0x27e268 ?set@c_game_engine_sandbox_variant@@QAAXPBV1@@Z
 void c_game_engine_sandbox_variant::set(const c_game_engine_sandbox_variant *source)
 {
     c_game_engine_base_variant::set(source);

@@ -27,10 +27,10 @@
 #include "phys/phys_dynamics_jobs.h"
 #include "phys/phys_job_queue.h"
 #include "phys/phys_job_queue_util.h"
-// @address 0x65f968 ?add_constraint_to_locked_island@phys_deferred_constraint_owner@@UAAXPAVphys_constraint@@@Z
-// @address 0x65f980 ?remove_constraint_locked_island@phys_deferred_constraint_owner@@UAAXPAVphys_constraint@@@Z
-// @address 0x65f998 ?add_callback_request@phys_deferred_constraint_owner@@UAAXPAVphys_constraint@@H@Z
-// @address 0x65feb0 ??_Gphys_deferred_constraint_owner@@UAAPAXI@Z
+// @address 0x675c88 ?add_constraint_to_locked_island@phys_deferred_constraint_owner@@UAAXPAVphys_constraint@@@Z
+// @address 0x675ca0 ?remove_constraint_locked_island@phys_deferred_constraint_owner@@UAAXPAVphys_constraint@@@Z
+// @address 0x675cb8 ?add_callback_request@phys_deferred_constraint_owner@@UAAXPAVphys_constraint@@H@Z
+// @address 0x6761d0 ??_Gphys_deferred_constraint_owner@@UAAPAXI@Z
 
 namespace phys_math {
 }
@@ -84,7 +84,7 @@ void phys_deferred_constraint_owner::add_callback_request(phys_constraint *const
     m_callback_request = m_callback_request | constraint_callback_request;
 }
 
-// @address 0x65f9c8 ?phys_cpu_agent_sector_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@@Z
+// @address 0x675ce8 ?phys_cpu_agent_sector_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@@Z
 phys_job_queue::job_status phys_cpu_agent_sector_job(phys_mt_thread_state &tl, phys_job_queue &shared_job_queue,
     phys_job_queue::job_queue_entry &agent_next_job_out)
 {

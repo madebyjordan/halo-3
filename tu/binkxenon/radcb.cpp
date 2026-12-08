@@ -1,21 +1,21 @@
 // binkxenon/radcb.obj: from the records 0x7122f0 0x712358 0x712400 0x712588 0x712780 0x7127f0 0x7128e8 0x712990 0x7129b8 0x712a10 0x712a30 0x712a40 0x712a60 0x712b08 0x712b10
 // @flags /TP /O2 /Oc
 // @compiler xdk3424
-// @address 0x7122f0 remove_cb_from_list
-// @address 0x712358 my_wait_for_2
-// @address 0x712588 RAD_callback_thread
-// @address 0x7128e8 RADCB_suspend_2_handlers
-// @address 0x712990 RADCB_resume_handler
-// @address 0x7129b8 RADCB_try_to_suspend_callback
-// @address 0x712780 RADCB_register_callback
-// @address 0x7127f0 request_free
-// @address 0x712a10 RADCB_suspend_callback
-// @address 0x712a30 RADCB_suspend_2_callbacks
-// @address 0x712a40 RADCB_resume_callback
-// @address 0x712b08 RADCB_idle_on_callbacks
+// @address 0x7284f0 remove_cb_from_list
+// @address 0x728558 my_wait_for_2
+// @address 0x728788 RAD_callback_thread
+// @address 0x728ae8 RADCB_suspend_2_handlers
+// @address 0x728b90 RADCB_resume_handler
+// @address 0x728bb8 RADCB_try_to_suspend_callback
+// @address 0x728980 RADCB_register_callback
+// @address 0x7289f0 request_free
+// @address 0x728c10 RADCB_suspend_callback
+// @address 0x728c30 RADCB_suspend_2_callbacks
+// @address 0x728c40 RADCB_resume_callback
+// @address 0x728d08 RADCB_idle_on_callbacks
 #include "bink/radcb.h"
 #include <xtl.h>
-// @address 0x712868 RADCB_release_handler_resources
+// @address 0x728a68 RADCB_release_handler_resources
 
 int remove_cb_from_list(s_callback_thread *list, s_registered_callback *node)
 {
@@ -80,7 +80,7 @@ static __forceinline s_registered_callback *radcb_prepare_callback_insertion(
     return previous;
 }
 
-// @address 0x712400 call_callbacks
+// @address 0x728600 call_callbacks
 extern "C" void call_callbacks(s_callback_thread *thread)
 {
     ++thread->iteration;
@@ -239,7 +239,7 @@ extern "C" void RADCB_resume_callback(s_callback_thread *thread, s_registered_ca
         ReleaseMutex(registration->mutex);
 }
 
-// @address 0x712a60 RADCB_free_2_handlers
+// @address 0x728c60 RADCB_free_2_handlers
 extern "C" void RADCB_free_2_handlers(s_callback_thread *first, s_callback_thread *second)
 {
     if (!first)
@@ -272,7 +272,7 @@ extern "C" void RADCB_idle_on_callbacks()
     Sleep(0);
 }
 
-// @address 0x712b10 do_unregister
+// @address 0x728d10 do_unregister
 extern "C" int do_unregister(s_callback_thread *thread, s_registered_callback *registration, unsigned int flags)
 {
     --thread->callback_count;

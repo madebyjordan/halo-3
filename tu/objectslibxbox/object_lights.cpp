@@ -13,14 +13,14 @@
 
 #include "geometry/geometry_sampling.h"
 
-// @rdata 0x820215b8..0x82021624
+// @tu0-rdata 0x820215b8..0x82021624
 static const real_vector3d k_distant_lighting_vectors[9] = {
     { -10.0f, 0.0f, -5.0f }, { 10.0f, 0.0f, -5.0f }, { 0.0f, -10.0f, -5.0f }, { 0.0f, 10.0f, -5.0f }, { 0.0f, 0.0f, -40.0f },
     { -10.0f, 0.0f, 5.0f }, { 10.0f, 0.0f, 5.0f }, { 0.0f, -10.0f, 5.0f }, { 0.0f, 10.0f, 5.0f },
 };
 // @rdata-end
 
-// @address 0x15cee8 ?lights_distant_lighting_at_point_new@@YAJJJJ_NPBTreal_point3d@@PAUs_geometry_sample@@PATreal_vector3d@@0@Z
+// @address 0x16cf58 ?lights_distant_lighting_at_point_new@@YAJJJJ_NPBTreal_point3d@@PAUs_geometry_sample@@PATreal_vector3d@@0@Z
 long lights_distant_lighting_at_point_new(long flags, long object_index, long ignore_object_index, bool unused,
     const real_point3d *point, s_geometry_sample *sample, real_vector3d *override_direction, bool vertical_only)
 {

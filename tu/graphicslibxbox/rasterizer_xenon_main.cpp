@@ -53,10 +53,10 @@ struct s_rasterizer_xenon_main_rgb16 {
     unsigned short red, green, blue;
 };
 
-// @address 0x8c46b4 ?g_tiling_configuration@c_rasterizer@@2W4e_tiling_configuration@1@A
+// @address 0x8e6710 ?g_tiling_configuration@c_rasterizer@@2W4e_tiling_configuration@1@A
 // @flags /TP /O2 /Oc
-// @address 0x254f8 k_rasterizer_tiling_settings
-// @rdata 0x820254f8..0x82025888
+// @address 0x25558 k_rasterizer_tiling_settings
+// @rdata 0x82025558..0x820258e8
 extern "C" {
 const s_rasterizer_tiling_settings k_rasterizer_tiling_settings[][6] = {{
     { 1152, 640, 1152, 640, 1, 0, {
@@ -122,39 +122,39 @@ const s_rasterizer_tiling_settings k_rasterizer_tiling_settings[][6] = {{
 }};
 }
 // @rdata-end
-// @address 0x8c446e g_rasterizer_requested_tiling_enabled
+// @address 0x8e64ca g_rasterizer_requested_tiling_enabled
 extern "C" {
 unsigned char g_rasterizer_requested_tiling_enabled;
 }
-// @address 0x5a6518 D3DDevice_GetRenderTarget
-// @address 0x5a6560 D3DDevice_GetDepthStencilSurface
-// @address 0x5a6780 D3DDevice_SetSurfaces
-// @address 0x5a7618 D3DResource_Release
-// @address 0x5a65a0 D3DDevice_SetGammaRamp
-// @address 0x5a6668 D3DDevice_SetPWLGamma
+// @address 0x5bc6b8 D3DDevice_GetRenderTarget
+// @address 0x5bc700 D3DDevice_GetDepthStencilSurface
+// @address 0x5bc920 D3DDevice_SetSurfaces
+// @address 0x5bd7b8 D3DResource_Release
+// @address 0x5bc740 D3DDevice_SetGammaRamp
+// @address 0x5bc808 D3DDevice_SetPWLGamma
 
 
-// @address 0x73a278 g_trilinear_threshold
+// @address 0x75a278 g_trilinear_threshold
 extern "C" {
 unsigned long g_trilinear_threshold = 3;
 }
-// @address 0x73a27c g_rasterizer_present_immediate_threshold
+// @address 0x75a27c g_rasterizer_present_immediate_threshold
 extern "C" {
 unsigned long g_rasterizer_present_immediate_threshold = 10;
 }
-// @address 0x81dacc g_last_skinning_matrix_count
+// @address 0x83f768 g_last_skinning_matrix_count
 extern "C" {
 long g_last_skinning_matrix_count;
 }
-// @address 0x586e8 k_rasterizer_gamma_decode_exponent
+// @address 0x595a8 k_rasterizer_gamma_decode_exponent
 extern "C" {
 const double k_rasterizer_gamma_decode_exponent = (double)0.45454544f;
 }
 
 
 
-// @address 0x8c46c8 g_rasterizer_max_vs_gprs
-// @address 0x8c46cc g_rasterizer_max_ps_gprs
+// @address 0x8e6724 g_rasterizer_max_vs_gprs
+// @address 0x8e6728 g_rasterizer_max_ps_gprs
 #if !defined(_XBOX) || defined(__clang__)
 // The native Xbox link places these slots in the geometry unit's shared BSS.
 extern "C" {
@@ -162,14 +162,14 @@ unsigned long g_rasterizer_max_vs_gprs;
 unsigned long g_rasterizer_max_ps_gprs;
 }
 #endif
-// @address 0x8c46b8 g_antialiasing_mode
-// @address 0x8c46ae g_rasterizer_tiling_enabled
+// @address 0x8e6714 g_antialiasing_mode
+// @address 0x8e670a g_rasterizer_tiling_enabled
 extern "C" {
 unsigned char g_rasterizer_tiling_enabled;
 }
 
 
-// @address 0x8c46b0 ?g_screen_resolution@c_rasterizer@@2W4e_screen_resolution@1@A
+// @address 0x8e670c ?g_screen_resolution@c_rasterizer@@2W4e_screen_resolution@1@A
 
 
 inline const s_rasterizer_tiling_settings *c_rasterizer::get_tiling_settings(long screen_resolution, long tiling_configuration)
@@ -211,7 +211,7 @@ void c_rasterizer::begin_high_quality_blend()
     g_device->SetRenderState(D3DRS_HIGHPRECISIONBLENDENABLE3, TRUE);
 }
 
-// @address 0x168d98 ?clearf@c_rasterizer@@SAXKPBTreal_vector4d@@MK@Z
+// @address 0x178e10 ?clearf@c_rasterizer@@SAXKPBTreal_vector4d@@MK@Z
 void c_rasterizer::clearf(unsigned long flags, const real_vector4d *color, float z, unsigned long stencil)
 {
     if (m_use_floating_point_z_buffer)
@@ -224,7 +224,7 @@ void c_rasterizer::clearf(unsigned long flags, const real_vector4d *color, float
     g_device->ClearF(flags, NULL, &clear_color, z, stencil);
 }
 
-// @address 0x16d1c0 ?get_is_tiling_enabled@c_rasterizer@@SA_NXZ
+// @address 0x17d238 ?get_is_tiling_enabled@c_rasterizer@@SA_NXZ
 bool c_rasterizer::get_is_tiling_enabled()
 {
     if (g_antialiasing_mode != 0)
@@ -242,7 +242,7 @@ void c_rasterizer::end_high_quality_blend()
 }
 
 
-// @address 0x16dcb0 ?refresh_tiling_render_targets@c_rasterizer@@SAXXZ
+// @address 0x17dd28 ?refresh_tiling_render_targets@c_rasterizer@@SAXXZ
 void c_rasterizer::refresh_tiling_render_targets()
 {
     if (!get_is_tiling_enabled())
@@ -266,7 +266,7 @@ void c_rasterizer::refresh_tiling_render_targets()
         D3DResource_Release((D3DResource *)render_targets[4]);
 }
 
-// @address 0x16ec10 ?clear@c_rasterizer@@SAXKKME@Z
+// @address 0x17ec88 ?clear@c_rasterizer@@SAXKKME@Z
 void c_rasterizer::clear(unsigned long flags, unsigned long color, float z, unsigned char stencil)
 {
     if (flags & D3DCLEAR_STENCIL) {
@@ -285,12 +285,12 @@ void c_rasterizer::clear(unsigned long flags, unsigned long color, float z, unsi
 
 
 
-// @address 0x7bb578 g_rasterizer_lut_desired
+// @address 0x7dbfdc g_rasterizer_lut_desired
 extern "C" {
 c_rasterizer_LUT_control g_rasterizer_lut_desired =
     { _gamma_ramp_7e3, 2.2f, 1.95f, 2, { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
 }
-// @address 0x7bb5a0 g_rasterizer_lut_current
+// @address 0x7dc004 g_rasterizer_lut_current
 extern "C" {
 c_rasterizer_LUT_control g_rasterizer_lut_current =
     { (e_gamma_ramp_type)NONE, 0.0f, 0.0f, 2, { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
@@ -327,7 +327,7 @@ static __forceinline void rasterizer_xenon_main_reset_gprs()
 // port/sdk/xam/guide_ingame.h). Nothing when it is closed.
 extern "C" void guide_ingame_ui_render(void);
 
-// @address 0x192880 ?end_frame@c_rasterizer@@SA_NXZ
+// @address 0x1a25d8 ?end_frame@c_rasterizer@@SA_NXZ
 bool c_rasterizer::end_frame()
 {
     if (c_render_surfaces_interface::initialized())
@@ -351,7 +351,7 @@ bool c_rasterizer::end_frame()
     return true;
 }
 
-// @address 0x195780 ?set_DAC_LUT_curve@c_rasterizer@@SAXXZ
+// @address 0x1a54d8 ?set_DAC_LUT_curve@c_rasterizer@@SAXXZ
 void c_rasterizer::set_DAC_LUT_curve()
 {
     D3DGAMMARAMP ramp;
@@ -385,7 +385,7 @@ void c_rasterizer::set_DAC_LUT_curve()
     }
 }
 
-// @address 0x8368cc g_command_buffer_device
+// @tu0-address 0x8368cc g_command_buffer_device
 extern "C" {
 D3DDevice *g_command_buffer_device;
 }
@@ -395,9 +395,9 @@ D3DDevice *g_command_buffer_device;
 c_rasterizer_xenon_memory g_rasterizer_xenon_memory;
 
 
-// @address 0x81dabc g_rasterizer_xenon_device_info
-// @address 0x8c485c g_d3d_resource_allocator_device
-// @address 0x8c4690 g_rasterizer_direct3d
+// @address 0x83f628 g_rasterizer_xenon_device_info
+// @address 0x8e68b8 g_d3d_resource_allocator_device
+// @address 0x8e66ec g_rasterizer_direct3d
 extern "C" {
 Direct3D *g_rasterizer_direct3d;
 }
@@ -414,7 +414,7 @@ static __forceinline unsigned int rasterizer_xenon_main_lower(unsigned int value
     return value > 0 ? value : 0;
 }
 
-// @address 0x447cd8 rasterizer_xenon_encode_rgb565
+// @address 0x45e8b0 rasterizer_xenon_encode_rgb565
 extern "C" unsigned short rasterizer_xenon_encode_rgb565(const unsigned short *channels)
 {
     unsigned char red = (unsigned char)((int)rasterizer_xenon_main_lower(channels[0]) < 255
@@ -445,10 +445,10 @@ static __forceinline unsigned char rasterizer_xenon_main_decode_channel(unsigned
     return (unsigned char)(rasterizer_xenon_main_nonnegative_channel(channel) < 255.0f ? rasterizer_xenon_main_nonnegative_channel(channel) : 255.0f);
 }
 
-// @address 0x447da8 rasterizer_xenon_main_decode_rgb10
+// @address 0x45e980 rasterizer_xenon_main_decode_rgb10
 extern "C" unsigned short *rasterizer_xenon_main_decode_rgb10(unsigned short *channels, unsigned long packed)
 {
-    // match: 0x447da8: retain the accepted pointer web; removing it changes two register allocations.
+    // match: 0x45e980: retain the accepted pointer web; removing it changes two register allocations.
     long c2_z = 0;
     unsigned short *ch1_0 = channels + 1;
     unsigned short *ch1 = c2_z ? ch1_0 : ch1_0;
@@ -466,7 +466,7 @@ extern "C" unsigned short *rasterizer_xenon_main_decode_rgb10(unsigned short *ch
 }
 
 
-// @address 0x447f50 rasterizer_xenon_decode_10bit_float
+// @address 0x45eb28 rasterizer_xenon_decode_10bit_float
 extern "C" float rasterizer_xenon_decode_10bit_float(unsigned short index)
 {
     long mantissa = index & 127;
@@ -555,7 +555,7 @@ static void rasterizer_xenon_main_check_live_resolution(D3DDevice *device)
 }
 #endif
 
-// @address 0x447fe0 ?initialize_device@c_rasterizer@@CA_N_N0@Z
+// @address 0x45ebb8 ?initialize_device@c_rasterizer@@CA_N_N0@Z
 bool c_rasterizer::initialize_device(bool, bool)
 {
     bool success = false;
@@ -591,13 +591,13 @@ bool c_rasterizer::initialize_device(bool, bool)
     return success;
 }
 
-// @address 0x14c1f0 ?set_gprs_allocation@c_rasterizer@@SA?AW4e_gpr_allocation@1@W421@@Z
+// @address 0x15c260 ?set_gprs_allocation@c_rasterizer@@SA?AW4e_gpr_allocation@1@W421@@Z
 c_rasterizer::e_gpr_allocation c_rasterizer::set_gprs_allocation(e_gpr_allocation allocation)
 {
     e_gpr_allocation previous_allocation = (e_gpr_allocation)g_rasterizer_gpr_allocation;
     if (previous_allocation == allocation)
         return previous_allocation;
-    // match: 0x14c1f0: value range assumption guides branch lowering
+    // match: 0x15c260: value range assumption guides branch lowering
     __assume((unsigned long)allocation <= 5);
     switch (allocation) {
     case 0:
@@ -638,7 +638,7 @@ c_rasterizer::e_gpr_allocation c_rasterizer::set_gprs_allocation(e_gpr_allocatio
 
 
 
-// @address 0x4482a0 ?rasterizer_vblank_callback@@YAXPBX@Z
+// @address 0x45ee78 ?rasterizer_vblank_callback@@YAXPBX@Z
 void rasterizer_vblank_callback(const void *callback_data)
 {
     rasterizer_globals_vblank_callback(((const D3DSWAPDATA *)callback_data)->Swap);
@@ -651,7 +651,7 @@ static __forceinline unsigned long rasterizer_xenon_main_byteswap_long(unsigned 
     return (v << 24) | ((v & 0xff00) << 8) | ((v >> 8) & 0xff00) | (v >> 24);
 }
 
-// @address 0x4482a8 rasterizer_save_screenshot
+// @address 0x45ee80 rasterizer_save_screenshot
 extern "C" bool rasterizer_save_screenshot(const char *path, bool supersample)
 {
     bool success = false;
@@ -750,7 +750,7 @@ extern "C" bool rasterizer_save_screenshot(const char *path, bool supersample)
     return success;
 }
 
-// @address 0x448640 ?rasterizer_device_release_thread@c_rasterizer@@SAXXZ
+// @address 0x45f218 ?rasterizer_device_release_thread@c_rasterizer@@SAXXZ
 void c_rasterizer::rasterizer_device_release_thread()
 {
     g_thread_owning_device.set(-1);
@@ -771,8 +771,8 @@ void c_rasterizer::rasterizer_device_acquire_thread()
 
 
 extern "C" {
-// @address 0x832a68 g_rasterizer_resolved_surface_mask
-// @address 0x8c448c g_rasterizer_resolve_samples
+// @address 0x84790c g_rasterizer_resolved_surface_mask
+// @address 0x8e66e0 g_rasterizer_resolve_samples
 long g_rasterizer_resolve_samples;
 }
 
@@ -804,7 +804,7 @@ static __forceinline const D3DRECT *rasterizer_xenon_main_tile_rects(const s_ras
     return table[resolution][configuration].tile_rects;
 }
 
-// @address 0x448728 ?resolve_surface_tiled@c_rasterizer@@SAXW4e_surface@1@J_N1@Z
+// @address 0x45f300 ?resolve_surface_tiled@c_rasterizer@@SAXW4e_surface@1@J_N1@Z
 void c_rasterizer::resolve_surface_tiled(e_surface surface_index, long source_render_target, bool, bool force_samples)
 {
     c_render_surface *surface =
@@ -830,7 +830,7 @@ void c_rasterizer::resolve_surface_tiled(e_surface surface_index, long source_re
     rasterizer_xenon_main_mark_resolved(surface);
 }
 
-// @address 0x449000 rasterizer_set_light_render_targets
+// @address 0x45fdb0 rasterizer_set_light_render_targets
 extern "C" void rasterizer_set_light_render_targets(D3DSurface *render_target0, D3DSurface *render_target1, D3DSurface *depth_stencil)
 {
     rasterizer_set_depth_stencil_surface_direct(depth_stencil);
@@ -840,13 +840,13 @@ extern "C" void rasterizer_set_light_render_targets(D3DSurface *render_target0, 
     c_rasterizer::refresh_tiling_render_targets();
 }
 
-// @address 0x44eb70 rasterizer_xenon_memory_reset
+// @address 0x465988 rasterizer_xenon_memory_reset
 extern "C" void rasterizer_xenon_memory_reset(unsigned long structure_bsp_mask)
 {
     g_rasterizer_xenon_memory.reset();
 }
 
-// @address 0x456e20 ?initialize@c_rasterizer_xenon_memory@@QAA_NXZ
+// @address 0x46dc30 ?initialize@c_rasterizer_xenon_memory@@QAA_NXZ
 bool c_rasterizer_xenon_memory::initialize()
 {
     g_rasterizer_xenon_memory.m_runtime_buffer = ::runtime_state_malloc("", "", 0xc0000);
@@ -872,7 +872,7 @@ typedef char rasterizer_entry_size_64[(sizeof(s_rasterizer_entry) == 24) ? 1 : -
 static s_rasterizer_entry g_rasterizer_requests_64[3072];
 #endif
 
-// @address 0x457040 ?reset@c_rasterizer_xenon_memory@@QAAXXZ
+// @address 0x46de50 ?reset@c_rasterizer_xenon_memory@@QAAXXZ
 void c_rasterizer_xenon_memory::reset()
 {
     if (c_rasterizer::g_device)
@@ -906,7 +906,7 @@ void c_rasterizer_xenon_memory::reset()
     }
 }
 
-// @address 0x4571d8 ?new_request@c_rasterizer_xenon_memory@@QAA_NPAPAUs_rasterizer_xenon_memory_request@@_KJ@Z
+// @address 0x46dfe8 ?new_request@c_rasterizer_xenon_memory@@QAA_NPAPAUs_rasterizer_xenon_memory_request@@_KJ@Z
 bool c_rasterizer_xenon_memory::new_request(s_rasterizer_xenon_memory_request **out_request, unsigned __int64 data, long type)
 {
     bool result = false;
@@ -941,7 +941,7 @@ bool c_rasterizer_xenon_memory::new_request(s_rasterizer_xenon_memory_request **
     return result;
 }
 
-// @address 0x4572c8 ?new_entry@c_rasterizer_xenon_memory@@QAAPAUs_rasterizer_xenon_memory_entry@@PAUs_rasterizer_xenon_memory_request@@@Z
+// @address 0x46e0d8 ?new_entry@c_rasterizer_xenon_memory@@QAAPAUs_rasterizer_xenon_memory_entry@@PAUs_rasterizer_xenon_memory_request@@@Z
 s_rasterizer_xenon_memory_entry *c_rasterizer_xenon_memory::new_entry(s_rasterizer_xenon_memory_request *request)
 {
     s_rasterizer_xenon_memory_entry *entry = NULL;
@@ -986,7 +986,7 @@ s_rasterizer_xenon_memory_entry *c_rasterizer_xenon_memory::new_entry(s_rasteriz
 
 static const unsigned char rasterizer_xenon_main_mask_bits[8] = { 52, 52, 53, 27, 27, 27, 27, 23 };
 
-// @address 0x456f00 rasterizer_xenon_memory_initialize_masks
+// @address 0x46dd10 rasterizer_xenon_memory_initialize_masks
 extern "C" void rasterizer_xenon_memory_initialize_masks(c_rasterizer_xenon_memory *)
 {
     g_rasterizer_xenon_memory.vertex_constant_mask.words[0] = 0;
@@ -1008,10 +1008,10 @@ extern "C" void rasterizer_xenon_memory_initialize_masks(c_rasterizer_xenon_memo
         mask_c->words[0] |= 1ui64 << index;
 }
 
-// @address 0x456cc8 ??0c_rasterizer_xenon_memory@@QAA@XZ
+// @address 0x46dad8 ??0c_rasterizer_xenon_memory@@QAA@XZ
 c_rasterizer_xenon_memory::c_rasterizer_xenon_memory()
 {
-    // match: 0x456cc8: this constructor initializes the global singleton.
+    // match: 0x46dad8: this constructor initializes the global singleton.
     __assume(this == &g_rasterizer_xenon_memory);
     m_runtime_buffer = NULL;
     m_physical_buffer = NULL;
@@ -1038,12 +1038,12 @@ c_rasterizer_xenon_memory::c_rasterizer_xenon_memory()
 }
 
 
-// @address 0x8c46ad g_rasterizer_in_ui_shell
+// @address 0x8e6709 g_rasterizer_in_ui_shell
 extern "C" {
 unsigned char g_rasterizer_in_ui_shell;
 }
 
-// @address 0x147490 ?update_tiling_configuration@c_rasterizer@@CAXXZ
+// @address 0x157500 ?update_tiling_configuration@c_rasterizer@@CAXXZ
 void c_rasterizer::update_tiling_configuration()
 {
     bool configuration_changed = g_rasterizer_current_buffer_2_frames != g_rasterizer_requested_buffer_2_frames;
@@ -1127,8 +1127,8 @@ static void rasterizer_tag_shell_surfaces()
 }
 #endif
 
-// @address 0x16cec0 ?begin_tiling@c_rasterizer@@SAXXZ
-// match: 0x16cec0: use the CRT memset call for the shader constant clear.
+// @address 0x17cf38 ?begin_tiling@c_rasterizer@@SAXXZ
+// match: 0x17cf38: use the CRT memset call for the shader constant clear.
 #pragma function(memset)
 void c_rasterizer::begin_tiling()
 {
@@ -1179,7 +1179,7 @@ void c_rasterizer::begin_tiling()
     }
 }
 
-// match: 0x16cec0: enable inline memset outside begin_tiling.
+// match: 0x17cf38: enable inline memset outside begin_tiling.
 #pragma intrinsic(memset)
 
 void c_rasterizer::end_tiling()
@@ -1190,21 +1190,21 @@ void c_rasterizer::end_tiling()
     c_rasterizer::get_device()->SetPixelShaderConstantF(108, zero.n, 1);
 }
 
-// @address 0x73a25c g_rasterizer_gpr_allocation
+// @address 0x75a25c g_rasterizer_gpr_allocation
 extern "C" {
 long g_rasterizer_gpr_allocation = 6;
 }
 extern "C" {
-// @address 0x72ce7b g_rasterizer_requested_buffer_2_frames
+// @address 0x74ce7b g_rasterizer_requested_buffer_2_frames
 bool g_rasterizer_requested_buffer_2_frames = true;
-// @address 0x72ce7e g_rasterizer_current_buffer_2_frames
+// @address 0x74ce7e g_rasterizer_current_buffer_2_frames
 bool g_rasterizer_current_buffer_2_frames = true;
 }
 
-// @address 0x8c46be g_rasterizer_frame_has_ended
+// @address 0x8e671a g_rasterizer_frame_has_ended
 extern "C" {
 bool g_rasterizer_frame_has_ended;
 }
 
-// @address 0x5aab00 D3DDevice_CreateCommandBuffer
-// @address 0x5a5200 D3DDevice_SetRenderState_Buffer2Frames
+// @address 0x5c0ca0 D3DDevice_CreateCommandBuffer
+// @address 0x5bb3a0 D3DDevice_SetRenderState_Buffer2Frames

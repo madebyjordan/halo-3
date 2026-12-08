@@ -4,7 +4,7 @@
 template <typename T>
 class phys_rel_ptr32 {
 public:
-    // match: 0x662950: the shipped image keeps this destructor implicit; March's empty user destructor emits an extra deleting-destructor call.
+    // match: 0x678c70: the shipped image keeps this destructor implicit; March's empty user destructor emits an extra deleting-destructor call.
     __forceinline phys_rel_ptr32() {}
     __forceinline void set(T *pointer) { m_rel_offset = phys_get_byte_offset_int(this, pointer); }
     __forceinline T *val() const { return (T *)phys_add_byte_offset_const(this, m_rel_offset); }

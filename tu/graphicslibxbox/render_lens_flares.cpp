@@ -61,18 +61,18 @@ struct s_lens_flare_render_parameters
     real_vector4d color;
 };
 // @flags /TP /O2 /Oc
-// @address 0x12b7d0 ?valid_real_vector3d_axes2@@YA_NPBTreal_vector3d@@0@Z
-// @address 0x12b898 ?valid_real_normal3d@@YA_NPBTreal_vector3d@@@Z
-// @address 0x147430 ?iterator_next@?$c_simple_hash_table@Us_lens_flare@@$0BAA@$0MOL@$02$0BFB@@@QAAJJ@Z
-// @address 0x1472a8 lens_flares_update
-// @address 0x178c38 lens_flares_submit_occlusions
-// @address 0x1806b8 ?find_entry@?$c_simple_hash_table@Us_lens_flare@@$0BAA@$0MOL@$02$0BFB@@@QAAJJJJ@Z
-// @address 0x1835e0 ?lens_flares_render@@YAXJ@Z
-// @address 0x45aa78 lens_flares_create_internal
-// @address 0x45b2d8 lens_flares_evaluate_corona_rotation_function
-// @address 0x45bf50 ?lens_flares_reset_rasterizer_parameters@@YAXXZ
-// @address 0x45bfb0 ?lens_flare_get_bitmap_aspect_ratio@@YAXJJPATreal_vector2d@@@Z
-// @address 0x45c0b0 ?add_entry@?$c_simple_hash_table@Us_lens_flare@@$0BAA@$0MOL@$02$0BFB@@@QAAJJJJ@Z
+// @address 0x13b740 ?valid_real_vector3d_axes2@@YA_NPBTreal_vector3d@@0@Z
+// @address 0x13b808 ?valid_real_normal3d@@YA_NPBTreal_vector3d@@@Z
+// @address 0x1574a0 ?iterator_next@?$c_simple_hash_table@Us_lens_flare@@$0BAA@$0MOL@$02$0BFB@@@QAAJJ@Z
+// @address 0x157318 lens_flares_update
+// @address 0x188cb0 lens_flares_submit_occlusions
+// @address 0x190730 ?find_entry@?$c_simple_hash_table@Us_lens_flare@@$0BAA@$0MOL@$02$0BFB@@@QAAJJJJ@Z
+// @address 0x193658 ?lens_flares_render@@YAXJ@Z
+// @address 0x4718f0 lens_flares_create_internal
+// @address 0x472158 lens_flares_evaluate_corona_rotation_function
+// @address 0x472dd0 ?lens_flares_reset_rasterizer_parameters@@YAXXZ
+// @address 0x472e30 ?lens_flare_get_bitmap_aspect_ratio@@YAXJJPATreal_vector2d@@@Z
+// @address 0x472f30 ?add_entry@?$c_simple_hash_table@Us_lens_flare@@$0BAA@$0MOL@$02$0BFB@@@QAAJJJJ@Z
 
 
 static __forceinline long calculate_lens_flare_hash(long key0, long key1, long key2)
@@ -80,7 +80,7 @@ static __forceinline long calculate_lens_flare_hash(long key0, long key1, long k
   return abs(key0 * 3307 + key1 * 3 + key2 * 337) % 256;
 }
 
-// match: 0x12b7d0: inline lets valid_real_vector3d_axes2 inline the body; out of line it calls and saves r29-r31/fr30-fr31
+// match: 0x13b740: inline lets valid_real_vector3d_axes2 inline the body; out of line it calls and saves r29-r31/fr30-fr31
 #if defined(_XBOX) && !defined(__clang__)
 inline bool valid_real_normal3d(const real_vector3d *vector)
 #else
@@ -232,15 +232,15 @@ inline long c_lens_flare_hash_table::add_entry(long key0, long key1, long key2)
 }
 
 extern "C" {
-// @address 0x836ec8 g_lens_flare_globals
+// @address 0x858a50 g_lens_flare_globals
 #if !defined(_XBOX) || defined(__clang__)
 lens_flare_globals g_lens_flare_globals;
 #endif
 
-// @address 0x8c46ad g_rasterizer_in_ui_shell
-// @address 0x8c4874 g_frame_texture_flags
+// @address 0x8e6709 g_rasterizer_in_ui_shell
+// @address 0x8e6910 g_frame_texture_flags
 unsigned long g_frame_texture_flags;
-// @address 0x8c48b8 g_lens_flare_previous_frame_texture_flags
+// @address 0x8e6914 g_lens_flare_previous_frame_texture_flags
 int g_lens_flare_previous_frame_texture_flags;
 }
 
@@ -369,7 +369,7 @@ extern "C" long lens_flares_create_internal(long definition_index, e_lens_flare_
     return index;
 }
 
-// @address 0x45ace0 ?lens_flare_render_occlusion@@YAXJ@Z
+// @address 0x471b58 ?lens_flare_render_occlusion@@YAXJ@Z
 void lens_flare_render_occlusion(long index)
 {
     lens_flare_render(-1, index, 1.0f, -1, 0);
@@ -404,7 +404,7 @@ extern "C" void lens_flares_submit_occlusions(long user_index, int query_type)
     lens_flares_reset_rasterizer_parameters();
 }
 
-// @address 0x45be20 ?safe_generate_orthogonal_vector_up@@YAXPBTreal_vector3d@@PAT1@0@Z
+// @address 0x472ca0 ?safe_generate_orthogonal_vector_up@@YAXPBTreal_vector3d@@PAT1@0@Z
 void safe_generate_orthogonal_vector_up(const real_vector3d *forward, real_vector3d *up, const real_vector3d *reference)
 {
     if (!reference)
@@ -419,7 +419,7 @@ void safe_generate_orthogonal_vector_up(const real_vector3d *forward, real_vecto
         *up = *global_up3d;
 }
 
-// @address 0x1835e0 ?lens_flares_render@@YAXJ@Z
+// @address 0x193658 ?lens_flares_render@@YAXJ@Z
 void lens_flares_render(long user_index)
 {
     c_lens_flare_hash_table *table = (c_lens_flare_hash_table *)&g_lens_flare_globals;
@@ -469,7 +469,7 @@ static __forceinline real_rgb_color *render_lens_flares_pixel32_to_real_rgb_colo
     return color;
 }
 
-// @address 0x45b500 ?lens_flare_evaluate_parameters@@YA_NJJMPAUs_lens_flare_render_parameters@@@Z
+// @address 0x472380 ?lens_flare_evaluate_parameters@@YA_NJJMPAUs_lens_flare_render_parameters@@@Z
 bool lens_flare_evaluate_parameters(long lens_flare_index, long definition_index, float occlusion_factor, s_lens_flare_render_parameters *parameters)
 {
     bool valid = false;
@@ -676,15 +676,15 @@ bool lens_flare_evaluate_parameters(long lens_flare_index, long definition_index
     return valid;
 }
 
-// @address 0x73a244 g_render_far_plane
+// @address 0x75a244 g_render_far_plane
 extern "C" {
 float g_render_far_plane = 10240.0f;
 }
 
-// @address 0x45bcc0 ?lens_flare_project_billboard@@YA_NPBTreal_point3d@@MPBTreal_vector2d@@PATreal_vector4d@@PAT2@@Z
-// match: 0x45bcc0: restrict on size keeps the tail fdivs ahead of the fmuls chain with the 0Ch(r30) store sourced from fr13
+// @address 0x472b40 ?lens_flare_project_billboard@@YA_NPBTreal_point3d@@MPBTreal_vector2d@@PATreal_vector4d@@PAT2@@Z
+// match: 0x472b40: restrict on size keeps the tail fdivs ahead of the fmuls chain with the 0Ch(r30) store sourced from fr13
 bool lens_flare_project_billboard(const real_point3d *point, float radius, const real_vector2d *__restrict size,
-    // match: 0x45bcc0: restrict on projected_point keeps the mid-body lfs/fmuls/fmadds schedule and float coloring with fr30 spilled
+    // match: 0x472b40: restrict on projected_point keeps the mid-body lfs/fmuls/fmadds schedule and float coloring with fr30 spilled
     real_vector4d *__restrict projected_point, real_vector2d *projected_size)
 {
     bool result = false;
@@ -717,7 +717,7 @@ bool lens_flare_project_billboard(const real_point3d *point, float radius, const
 }
 
 extern "C" {
-// @address 0x4b7a8 k_screen_bitmap_quad_vertices
+// @address 0x4bf98 k_screen_bitmap_quad_vertices
 }
 
 
@@ -752,16 +752,16 @@ static inline float render_lens_flares_normalized_to_pixel(float coordinate, sho
     return coordinate * (float)extent * 0.5f + (float)origin - 0.5f;
 }
 
-// match: 0x45ad00: precise float_control keeps the fr0/fr11/fr12 coloring and fadds order of the half-pixel-extent blend math
+// match: 0x471b78: precise float_control keeps the fr0/fr11/fr12 coloring and fadds order of the half-pixel-extent blend math
 #pragma float_control(precise, on, push)
 static __forceinline float render_lens_flares_half_pixel_extent(short extent, float size)
 {
     return (float)extent * size * 0.5f;
 }
-// match: 0x45ad00: restore default float control after the half-pixel-extent helper
+// match: 0x471b78: restore default float control after the half-pixel-extent helper
 #pragma float_control(pop)
 
-// @address 0x45ad00 lens_flare_render
+// @address 0x471b78 lens_flare_render
 extern "C" void lens_flare_render(int user_index, int lens_flare_index, float occlusion_factor, int query, int screen_space)
 {
     lens_flare_entry *flare = &g_lens_flare_globals.entries[lens_flare_index];

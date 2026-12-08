@@ -4,16 +4,16 @@
 #include "cseries/cseries_wrapped.h"
 #include <stddef.h>
 #include "cseries/cseries.h"
-// @address 0x408020 ?start@c_statistics_write_overlapped_task@@UAAKPAX@Z
-// @address 0x408530 ?online_stats_query_get_results@@YA_NJPAUs_online_stat_query_result@@@Z
-// @address 0x8c4630 ?g_online_statistics_globals@@3Us_online_statistics_globals@@A
-// @address 0x20e770 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
-// @address 0x20e4e8 ?reset@c_overlapped_task@@UAAXXZ
-// @address 0x20e550 ?is_result_successful@c_overlapped_task@@UAA_NKKK@Z
-// @address 0x5bec98 ?complete@c_overlapped_task@@UAAXXZ
-// @address 0x5bec98 ?failure@c_overlapped_task@@UAAXKKK@Z
-// @address 0x5bec98 ?success@c_overlapped_task@@UAAXK@Z
-// @address 0x5bec98 ?update@c_overlapped_task@@UAAXK@Z
+// @address 0x41eb10 ?start@c_statistics_write_overlapped_task@@UAAKPAX@Z
+// @address 0x41f020 ?online_stats_query_get_results@@YA_NJPAUs_online_stat_query_result@@@Z
+// @address 0x8e6688 ?g_online_statistics_globals@@3Us_online_statistics_globals@@A
+// @address 0x21efb0 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
+// @address 0x21ed28 ?reset@c_overlapped_task@@UAAXXZ
+// @address 0x21ed90 ?is_result_successful@c_overlapped_task@@UAA_NKKK@Z
+// @address 0x233de8 ?complete@c_overlapped_task@@UAAXXZ
+// @address 0x233de8 ?failure@c_overlapped_task@@UAAXKKK@Z
+// @address 0x233de8 ?success@c_overlapped_task@@UAAXK@Z
+// @address 0x233de8 ?update@c_overlapped_task@@UAAXK@Z
 #include <xtl.h>
 #include <string.h>
 #include "networking/online/online_statistics_xenon_types.h"
@@ -39,7 +39,7 @@ struct s_online_stat_write;
 
 s_online_statistics_globals g_online_statistics_globals;
 
-// @rdata 0x82025b60..0x8202647c
+// @rdata 0x82025bc0..0x820266dc
 static const s_online_statistics_xenon_column_id k_online_statistics_global_columns[] =
 {
     { 0x0004, 0, 4 },
@@ -428,7 +428,7 @@ static const s_online_statistics_xenon_column_view k_online_statistics_column_vi
 };
 // @rdata-end
 
-// @address 0x73a308 k_online_leaderboard_id_map
+// @address 0x75a308 k_online_leaderboard_id_map
 unsigned long k_online_leaderboard_id_map[] =
 {
     0xffff0000,
@@ -621,7 +621,7 @@ void online_statistics_initialize()
     g_online_statistics_globals.initialized = true;
 }
 
-// @address 0x408238 online_statistics_dispose
+// @address 0x41ed28 online_statistics_dispose
 extern "C" void online_statistics_dispose()
 {
     c_overlapped_task *global_write_task = g_online_statistics_globals.global_write_task;
@@ -658,10 +658,10 @@ static __forceinline unsigned short online_statistics_xenon_column_id_by_view_ge
     return (unsigned short)result;
 }
 
-// @address 0x408300 ?online_stats_query_initiate@@YA_NJJPA_KJPBUs_online_stat_query@@@Z
+// @address 0x41edf0 ?online_stats_query_initiate@@YA_NJJPA_KJPBUs_online_stat_query@@@Z
 bool online_stats_query_initiate(long user_index, long user_count, unsigned __int64 * user_xuids, long query_count, struct s_online_stat_query const * queries)
 {
-    // match: 0x408300: value range assumption guides branch lowering
+    // match: 0x41edf0: value range assumption guides branch lowering
     __assume(user_count == 1);
     XUSER_STATS_SPEC stat_queries[4];
     unsigned __int64 xuids[16];
@@ -792,10 +792,10 @@ invalid_results:
 static __forceinline unsigned long online_statistics_xenon_leaderboard_id_get(long leaderboard_id) { return k_online_leaderboard_id_map[leaderboard_id]; }
 static __forceinline unsigned long online_statistics_xenon_property_id_get(long property_id) { return k_online_property_id_map[property_id]; }
 
-// @address 0x408758 ?online_global_stats_write_initiate@@YA_NPAXJPBUs_online_stat_write@@@Z
+// @address 0x41f248 ?online_global_stats_write_initiate@@YA_NPAXJPBUs_online_stat_write@@@Z
 bool online_global_stats_write_initiate(void * context, long write_count, struct s_online_stat_write const * writes)
 {
-    // match: 0x408758: value range assumption guides branch lowering
+    // match: 0x41f248: value range assumption guides branch lowering
     __assume(write_count == 1);
     bool success = false;
     s_internal_leaderboard_write leaderboard_writes[4];
@@ -821,7 +821,7 @@ bool online_global_stats_write_initiate(void * context, long write_count, struct
     return success;
 }
 
-// @address 0x408850 ?online_stats_write_initiate@@YA_NJPAX_KJPBUs_online_stat_write@@@Z
+// @address 0x41f340 ?online_stats_write_initiate@@YA_NJPAX_KJPBUs_online_stat_write@@@Z
 bool online_stats_write_initiate(long player_index, void * handle, unsigned __int64 xuid, long write_count, struct s_online_stat_write const * writes)
 {
     s_internal_leaderboard_write leaderboard_writes[4];

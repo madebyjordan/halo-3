@@ -3,8 +3,8 @@
 // @flags /TP /O1
 #include "memory/static_arrays.h"
 #include <stdio.h>
-// @address 0x219cc0 ?print@?$c_static_string@$0BO@@@QAAPBDPBDZZ
-// @address 0x82370 _vsnprintf
+// @address 0x22a808 ?print@?$c_static_string@$0BO@@@QAAPBDPBDZZ
+// @address 0x92370 _vsnprintf
 
 #include <stdarg.h>
 #include "main/main.h"
@@ -24,11 +24,11 @@ template<long k_maximum_count> const char *c_static_string<k_maximum_count>::pri
     return m_string;
 }
 
-// @address 0x8a1f74 g_suppress_upload_debug
+// @address 0x8c3fcc g_suppress_upload_debug
 bool g_suppress_upload_debug;
 
 
-// @address 0x219c38 upload_debug_report_progress
+// @address 0x22a780 upload_debug_report_progress
 extern "C" void upload_debug_report_progress(float value)
 {
     c_static_string<30> string;

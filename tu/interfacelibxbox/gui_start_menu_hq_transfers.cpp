@@ -5,39 +5,39 @@
 #include "interface/gui_screens/start_menu/gui_start_menu_hq_transfers.h"
 #include "interface/gui_screens/start_menu/start_menu_string_ids.h"
 #include "saved_games/saved_game_files.h"
-// @address 0x51ee8 ??_7c_active_transfers_datasource@@6B@
-// @address 0x4b89c8 ?update_render_state@c_gui_start_menu_hq_transfers@@UAAXK@Z
+// @address 0x526c8 ??_7c_active_transfers_datasource@@6B@
+// @address 0x4d0758 ?update_render_state@c_gui_start_menu_hq_transfers@@UAAXK@Z
 #include "interface/gui_widget_tree.h"
 #include "interface/gui_screen_widget_legacy.h"
-// @address 0x485230 ?initialize_datasource@c_gui_screen_widget@@UAAXXZ
+// @address 0x49c4e0 ?initialize_datasource@c_gui_screen_widget@@UAAXXZ
 #include "interface/gui_widget_types.h"
 #include "game/map_variant.h"
 #include "interface/user_interface_messages.h"
 #include "networking/online/online_file_work_item_types.h"
-// @address 0x4b8258 ?get_column_names@c_active_transfers_datasource@@UAAXQAJPAJ@Z
-// @address 0x4b8470 ?get_string_id_value@c_active_transfers_datasource@@UAA_NJJPAJ@Z
-// @address 0x4b83d0 ?get_qword_value@c_active_transfers_datasource@@UAA_NJJPA_K@Z
-// @address 0x4b8420 ?get_real_value@c_active_transfers_datasource@@UAA_NJJPAM@Z
-// @address 0x4b8360 ?get_integer_value@c_active_transfers_datasource@@UAA_NJJPAJ@Z
-// @address 0x48a580 ?update_render_state@c_gui_widget@@UAAXK@Z
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x489840 ?set_visible@c_gui_widget@@QAAX_N@Z
-// @address 0x48b228 ?set_full_animation_state@c_gui_widget@@QAAXPBUs_animation_transform@@_N@Z
-// @address 0x48c070 gui_widget_find_child_by_name
-// @address 0x48c1e8 gui_widget_get_next_list_item
-// @address 0x3b7a18 online_files_is_transfer_ready
-// @address 0x3bb638 ?get_transfer_status@c_online_files_active_transfer_tracker@@QBA_NJPAUs_queued_work_item_status@@@Z
-// @address 0x48c258 gui_widget_set_alternate_state
-// @address 0x492858 gui_start_menu_hq_service_record_file_share_set_map_image
-// @address 0x4e8828 ?update@c_start_menu_pane_screen_widget@@UAAXK@Z
-// @address 0x4b8600 ?update@c_gui_start_menu_hq_transfers@@UAAXK@Z
-// @address 0x483240 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
-// @address 0x486578 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
-// @address 0x847d0 ?internal_critical_section_leave@@YAXJ@Z
-// @address 0x484f88 ?user_interface_free@@YAXPBX@Z
-// @address 0x484520 ?user_interface_get_percentage_string@@YA_NMPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x4cffe8 ?get_column_names@c_active_transfers_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d0200 ?get_string_id_value@c_active_transfers_datasource@@UAA_NJJPAJ@Z
+// @address 0x4d0160 ?get_qword_value@c_active_transfers_datasource@@UAA_NJJPA_K@Z
+// @address 0x4d01b0 ?get_real_value@c_active_transfers_datasource@@UAA_NJJPAM@Z
+// @address 0x4d00f0 ?get_integer_value@c_active_transfers_datasource@@UAA_NJJPAJ@Z
+// @address 0x4a1760 ?update_render_state@c_gui_widget@@UAAXK@Z
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x4a0b10 ?set_visible@c_gui_widget@@QAAX_N@Z
+// @address 0x4a2408 ?set_full_animation_state@c_gui_widget@@QAAXPBUs_animation_transform@@_N@Z
+// @address 0x4a3250 gui_widget_find_child_by_name
+// @address 0x4a33c8 gui_widget_get_next_list_item
+// @address 0x3cde30 online_files_is_transfer_ready
+// @address 0x3d1b20 ?get_transfer_status@c_online_files_active_transfer_tracker@@QBA_NJPAUs_queued_work_item_status@@@Z
+// @address 0x4a3438 gui_widget_set_alternate_state
+// @address 0x4a9b38 gui_start_menu_hq_service_record_file_share_set_map_image
+// @address 0x5024a8 ?update@c_start_menu_pane_screen_widget@@UAAXK@Z
+// @address 0x4d0390 ?update@c_gui_start_menu_hq_transfers@@UAAXK@Z
+// @address 0x49a518 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
+// @address 0x49d848 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x947d0 ?internal_critical_section_leave@@YAXJ@Z
+// @address 0x49c238 ?user_interface_free@@YAXPBX@Z
+// @address 0x49b7d0 ?user_interface_get_percentage_string@@YA_NMPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include "interface/gui_data.h"
@@ -265,7 +265,7 @@ void c_gui_start_menu_hq_transfers::update_render_state(unsigned long current_mi
         }
     }
 }
-// @address 0x4b8b48 ?initialize_datasource@c_gui_start_menu_hq_transfers@@UAAXXZ
+// @address 0x4d08d8 ?initialize_datasource@c_gui_start_menu_hq_transfers@@UAAXXZ
 void c_gui_start_menu_hq_transfers::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -282,14 +282,14 @@ void c_gui_start_menu_hq_transfers::initialize_datasource()
 }
 
 
-// @address 0x4b2e50 ?create_bitmap_widget@c_gui_start_menu_hq_transfers@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4cac88 ?create_bitmap_widget@c_gui_start_menu_hq_transfers@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_gui_start_menu_hq_transfers::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     if (definition->name == _start_menu_string_game_variant)
         return new(0, 0, _ui_allocation_marker_dummy) c_gui_custom_bitmap_widget();
     return new(0, 0, _ui_allocation_marker_dummy) c_gui_bitmap_widget();
 }
-// @address 0x515e4 ??_7c_load_transfers_item_selected_screen_message@@6B@
+// @address 0x51dc4 ??_7c_load_transfers_item_selected_screen_message@@6B@
 
 static __forceinline bool gui_start_menu_hq_transfers_is_in_progress(long state)
 {

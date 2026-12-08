@@ -1,22 +1,22 @@
 // hkcollide/hkCollisionDispatcher.obj: from the records 0x61d998 0x61d9a8 0x61d9b0 0x61d9b8 0x61db28 0x61db30 0x61dc70 0x61ddb0 0x61deb0 0x61e0d0 0x61e160 0x61e530 0x61e9e0 0x61ea68 0x61eb80 0x61ed28 0x61ee40 0x61ef90 0x61f090
 // @flags /TP /O2
-// @address 0x61d998 ?create@phys_null_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
-// @address 0x61d9a8 ?destroy@phys_null_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
-// @address 0x61d9b0 ?process@phys_null_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
-// @address 0x61db28 ?set_enable_checks@phys_dispatcher@@QAAXVphys_bool@@@Z
-// @address 0x61dc70 ?register_contact_factory_all@phys_dispatcher@@QAAXPAVphys_contact_manager_factory@@H@Z
-// @address 0x61ddb0 ?gather_memory_stats@phys_dispatcher@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x61deb0 ?register_agent_internal@phys_dispatcher@@IAAXQAY0CA@EHW4phys_shape_type@@111PAY1CA@CA@Udispatch_debug_entry@1@H@Z
-// @address 0x61e0d0 ?update_alternate_type@phys_dispatcher@@IAAXW4phys_shape_type@@0H@Z
-// @address 0x61e160 ?print_debug_table@phys_dispatcher@@QAAXXZ
-// @address 0x61e530 ?init_collision_quality@phys_dispatcher@@QAAXAAUquality_init_info@1@@Z
-// @address 0x61e9e0 ?disable_debugging@phys_dispatcher@@QAAXXZ
-// @address 0x61ea68 ?register_collision_agent@phys_dispatcher@@QAAXAAUagent_funcs@1@W4phys_shape_type@@1@Z
-// @address 0x61eb80 ?register_narrow_agent@phys_dispatcher@@QAAHAAUnarrow_agent_funcs@1@W4phys_shape_type@@1@Z
-// @address 0x61ed28 ?register_alt_shape_type@phys_dispatcher@@QAAXW4phys_shape_type@@0@Z
-// @address 0x61ef90 ??1phys_dispatcher@@UAA@XZ
-// @address 0x61f090 ??_Gphys_dispatcher@@UAAPAXI@Z
-// @address 0x61db30 ?register_contact_factory@phys_dispatcher@@QAAXPAVphys_contact_manager_factory@@HH@Z
+// @address 0x633c78 ?create@phys_null_narrow_agent@@YAPAXABUphys_narrow_agent_input@@PAUphys_agent_entry@@PAX@Z
+// @address 0x633c88 ?destroy@phys_null_narrow_agent@@YAXPAUphys_agent_entry@@PAXPAVphys_contact_manager@@AAVphys_constraint_owner@@PAVphys_dispatcher@@@Z
+// @address 0x633c90 ?process@phys_null_narrow_agent@@YAPAXABUphys_narrow_agent_process_input@@PAUphys_agent_entry@@PAXPAVphys_vec4@@AAUphys_process_collision_output@@@Z
+// @address 0x633e08 ?set_enable_checks@phys_dispatcher@@QAAXVphys_bool@@@Z
+// @address 0x633f50 ?register_contact_factory_all@phys_dispatcher@@QAAXPAVphys_contact_manager_factory@@H@Z
+// @address 0x634090 ?gather_memory_stats@phys_dispatcher@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x634190 ?register_agent_internal@phys_dispatcher@@IAAXQAY0CA@EHW4phys_shape_type@@111PAY1CA@CA@Udispatch_debug_entry@1@H@Z
+// @address 0x6343b0 ?update_alternate_type@phys_dispatcher@@IAAXW4phys_shape_type@@0H@Z
+// @address 0x634440 ?print_debug_table@phys_dispatcher@@QAAXXZ
+// @address 0x634810 ?init_collision_quality@phys_dispatcher@@QAAXAAUquality_init_info@1@@Z
+// @address 0x634cc0 ?disable_debugging@phys_dispatcher@@QAAXXZ
+// @address 0x634d48 ?register_collision_agent@phys_dispatcher@@QAAXAAUagent_funcs@1@W4phys_shape_type@@1@Z
+// @address 0x634e60 ?register_narrow_agent@phys_dispatcher@@QAAHAAUnarrow_agent_funcs@1@W4phys_shape_type@@1@Z
+// @address 0x635008 ?register_alt_shape_type@phys_dispatcher@@QAAXW4phys_shape_type@@0@Z
+// @address 0x635270 ??1phys_dispatcher@@UAA@XZ
+// @address 0x635370 ??_Gphys_dispatcher@@UAAPAXI@Z
+// @address 0x633e10 ?register_contact_factory@phys_dispatcher@@QAAXPAVphys_contact_manager_factory@@HH@Z
 #include "physics/havok_halo_external.h"
 #include "phys/phys_collide.h"
 
@@ -63,7 +63,7 @@ namespace phys_null_narrow_agent {
     return agent_data;
   }
 }
-// @address 0x61ee40 ??0phys_dispatcher@@QAA@P6APAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@ZPAVphys_contact_manager_factory@@@Z
+// @address 0x635120 ??0phys_dispatcher@@QAA@P6APAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@ZPAVphys_contact_manager_factory@@@Z
 phys_dispatcher::phys_dispatcher(agent_funcs::agent_create_fn default_agent_fn, phys_contact_manager_factory *default_contact_factory)
   : m_default_agent_create(default_agent_fn)
 {
@@ -91,7 +91,7 @@ phys_dispatcher::phys_dispatcher(agent_funcs::agent_create_fn default_agent_fn, 
   m_narrow_agent_registered = false;
 }
 
-// @address 0x61d9b8 ?reset_creation_functions@phys_dispatcher@@IAAXXZ
+// @address 0x633c98 ?reset_creation_functions@phys_dispatcher@@IAAXXZ
 void phys_dispatcher::reset_creation_functions()
 {
   m_agent2_type_count = 1;

@@ -8,10 +8,10 @@
 #include "tag_files/tag_types.h"
 #include "ai/actor_datum.h"
 #include "cseries/cseries.h"
-// @address 0x518b28 ?activities_try_and_get_posture@@YAPAUbehavior_posture_info@@H@Z
-// @address 0x518b90 activity_index_get_by_name
-// @address 0x518ca8 ?actor_activity_set@@YA_NJFFF_N@Z
-// @address 0x518dd8 ?actor_get_patrol_block@@YAPAUs_tag_block@@JPAF@Z
+// @address 0x532968 ?activities_try_and_get_posture@@YAPAUbehavior_posture_info@@H@Z
+// @address 0x5329d0 activity_index_get_by_name
+// @address 0x532ae8 ?actor_activity_set@@YA_NJFFF_N@Z
+// @address 0x532c18 ?actor_get_patrol_block@@YAPAUs_tag_block@@JPAF@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -27,15 +27,15 @@
 
 
 extern "C" {
-// @address 0x231a8 k_behavior_posture_type_names
+// @address 0x23200 k_behavior_posture_type_names
 
 }
 extern "C" {
-// @address 0x23238 k_posture_variant_indices
+// @address 0x23290 k_posture_variant_indices
 
 }
-// @address 0x237b0 g_activity_info
-// @rdata 0x820237b0..0x820239e0
+// @address 0x23808 g_activity_info
+// @rdata 0x82023808..0x82023a38
 const s_activity_info g_activity_info[35] = {
     { 0, 0, { 1, 2 } },
     { 1, 0, { 1, 2 } },
@@ -74,14 +74,14 @@ const s_activity_info g_activity_info[35] = {
     { 2, 1, { 3, 0 } }
 };
 // @rdata-end
-// @address 0x72f784 ?g_activity_exit_combat_status@@3PAFA
+// @address 0x74f784 ?g_activity_exit_combat_status@@3PAFA
 short g_activity_exit_combat_status[4] = { 10, 2, 6, 10 };
 extern "C" {
-// @address 0x239e0 k_behavior_posture_info
+// @address 0x23a38 k_behavior_posture_info
 
 }
 extern "C" {
-// @address 0x897e20 g_behavior_posture_variant_counts
+// @address 0x8b9e80 g_behavior_posture_variant_counts
 short g_behavior_posture_variant_counts[35];
 }
 

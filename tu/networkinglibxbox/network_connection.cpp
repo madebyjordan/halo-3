@@ -1,25 +1,25 @@
 // networkinglibxbox/network_connection.obj: from the records 0x416c68 0x416d38 0x416d80 0x416e20 0x417098 0x417318 0x417468 0x417568 0x4175e0 0x417658 0x4177b0 0x4178a8 0x417a88 0x417c10 0x417d08
 // @flags /TP /O2 /Oc
-// @address 0x80608 GetTickCount
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x416c68 ?reset@c_network_connection@@QAAXXZ
-// @address 0x416d38 ?has_data_to_transmit@c_network_connection@@UBA_NPA_N@Z
-// @address 0x417568 ?get_incoming_packet@c_network_connection@@AAAPAUs_connection_incoming_packet@1@J@Z
-// @address 0x4175e0 ?get_outgoing_packet@c_network_connection@@AAAPAUs_connection_outgoing_packet@1@J@Z
-// @address 0x417658 ?handle_sequence_number@c_network_connection@@AAA?AW4e_network_read_result@@_NJJPAJ@Z
-// @address 0x4178a8 ?handle_acknowledgements@c_network_connection@@AAA?AW4e_network_read_result@@JJJPAK_N@Z
-// @address 0x417a88 ?retire_packet@c_network_connection@@AAA_NPAW4e_network_packet_event@@PAJ11@Z
-// @address 0x417c10 ?retire_incoming_packets@c_network_connection@@AAAXXZ
-// @address 0x417d08 ?remove_retired_packet@c_network_connection@@AAA_N_NPAJ1@Z
-// @address 0x416d80 ?space_required_bits@c_network_connection@@UAAJJJ@Z
-// @address 0x416e20 ?write_to_packet@c_network_connection@@UAA_NJPAVc_bitstream@@JJ@Z
-// @address 0x417098 ?read_from_packet@c_network_connection@@UAA?AW4e_network_read_result@@PAJPAVc_bitstream@@@Z
-// @address 0x417318 ?generate_sequence_number@c_network_connection@@QAAJK@Z
-// @address 0x417468 ?get_packet_event@c_network_connection@@QAA?AW4e_network_packet_event@@PAJ00@Z
-// @address 0x4177b0 ?notify_packet_received@c_network_connection@@QAAXJ@Z
+// @address 0x90608 GetTickCount
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x42d770 ?reset@c_network_connection@@QAAXXZ
+// @address 0x42d840 ?has_data_to_transmit@c_network_connection@@UBA_NPA_N@Z
+// @address 0x42e070 ?get_incoming_packet@c_network_connection@@AAAPAUs_connection_incoming_packet@1@J@Z
+// @address 0x42e0e8 ?get_outgoing_packet@c_network_connection@@AAAPAUs_connection_outgoing_packet@1@J@Z
+// @address 0x42e160 ?handle_sequence_number@c_network_connection@@AAA?AW4e_network_read_result@@_NJJPAJ@Z
+// @address 0x42e3b0 ?handle_acknowledgements@c_network_connection@@AAA?AW4e_network_read_result@@JJJPAK_N@Z
+// @address 0x42e590 ?retire_packet@c_network_connection@@AAA_NPAW4e_network_packet_event@@PAJ11@Z
+// @address 0x42e718 ?retire_incoming_packets@c_network_connection@@AAAXXZ
+// @address 0x42e810 ?remove_retired_packet@c_network_connection@@AAA_N_NPAJ1@Z
+// @address 0x42d888 ?space_required_bits@c_network_connection@@UAAJJJ@Z
+// @address 0x42d928 ?write_to_packet@c_network_connection@@UAA_NJPAVc_bitstream@@JJ@Z
+// @address 0x42dba0 ?read_from_packet@c_network_connection@@UAA?AW4e_network_read_result@@PAJPAVc_bitstream@@@Z
+// @address 0x42de20 ?generate_sequence_number@c_network_connection@@QAAJK@Z
+// @address 0x42df70 ?get_packet_event@c_network_connection@@QAA?AW4e_network_packet_event@@PAJ00@Z
+// @address 0x42e2b8 ?notify_packet_received@c_network_connection@@QAAXJ@Z
 #include <string.h>
 #include "networking/delivery/network_connection.h"
 #include "memory/bitstream.h"
@@ -28,7 +28,7 @@
 #include "networking/delivery/network_delivery_types.h"
 #include "networking/network_configuration.h"
 #include "networking/network_configuration_types.h"
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 #include "cseries/crt_xdk.h"
 namespace {
 static __forceinline unsigned long connection_time_get()
@@ -176,7 +176,7 @@ e_network_read_result c_network_connection::handle_acknowledgements(
     return result;
 }
 bool c_network_connection::retire_packet(
-    // match: 0x417a88: out-pointer stores reload packet->flags (lhz +0xE) without it
+    // match: 0x42e590: out-pointer stores reload packet->flags (lhz +0xE) without it
     e_network_packet_event *__restrict event, long *__restrict sequence_number, long *__restrict size, long *__restrict round_trip_time)
 {
     long number = m_last_retired_outgoing_sequence_number + 1;
@@ -239,7 +239,7 @@ void c_network_connection::retire_incoming_packets()
         }
     }
 }
-// match: 0x417d08: initial *packet_event store sinks below the frame addi without it
+// match: 0x42e810: initial *packet_event store sinks below the frame addi without it
 bool c_network_connection::remove_retired_packet(bool force, long *__restrict packet_event, long *sequence_number)
 {
     bool retired = false;
@@ -257,7 +257,7 @@ bool c_network_connection::remove_retired_packet(bool force, long *__restrict pa
                 else if ((packet->flags & 1) && (packet->flags & 2)) retired = true;
                 else if (connection_time_since(packet->timestamp) >= m_retire_time + g_network_configuration.connection_packet_retire_time) retired = true;
             }
-            // match: 0x417d08: omits flags-bit-3 re-test (rlwinm+cmplwi+beq) on the fall-through edge
+            // match: 0x42e810: omits flags-bit-3 re-test (rlwinm+cmplwi+beq) on the fall-through edge
             else { __assume(0); }
             if (retired)
             {
@@ -391,7 +391,7 @@ long c_network_connection::generate_sequence_number(unsigned long timestamp)
     }
     return sequence_number;
 }
-// match: 0x417468: out-pointer stores reload packet->flags (lhz +0xE) without it
+// match: 0x42df70: out-pointer stores reload packet->flags (lhz +0xE) without it
 e_network_packet_event c_network_connection::get_packet_event(long *__restrict sequence_number, long *__restrict size_on_wire, long *__restrict round_trip_msec)
 {
     e_network_packet_event packet_event = _network_packet_event_none;

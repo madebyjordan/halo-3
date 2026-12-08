@@ -1,8 +1,8 @@
 // hkbase/hkArray.obj: from the records 0x60c180 0x60c210 0x60c2b0
 // @flags /TP /O2
-// @address 0x60c180 ?reserve_array_storage@phys_array_util@@YAXPAXHH@Z
-// @address 0x60c210 ?grow_array_storage@phys_array_util@@YAXPAXH@Z
-// @address 0x60c2b0 ?shrink_array_storage@phys_array_util@@YAXPAXHPADH@Z
+// @address 0x622318 ?reserve_array_storage@phys_array_util@@YAXPAXHH@Z
+// @address 0x6223a8 ?grow_array_storage@phys_array_util@@YAXPAXH@Z
+// @address 0x622448 ?shrink_array_storage@phys_array_util@@YAXPAXHPADH@Z
 #include "phys/phys_base.h"
 
 void phys_array_util::reserve_array_storage(void *storage, int capacity, int element_size)

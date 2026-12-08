@@ -5,12 +5,12 @@
 #include "tag_files/tag_types.h"
 #include "animations/animation_id.h"
 #include "animations/mixing_board/channels/channel_base.h"
-// @address 0x2fbba0 ?prepare_node_mask_flags@c_channel_base@@QBAPBV?$c_static_flags@$0PP@@@PBUrender_model_definition@@J@Z
+// @address 0x311a30 ?prepare_node_mask_flags@c_channel_base@@QBAPBV?$c_static_flags@$0PP@@@PBUrender_model_definition@@J@Z
 #include "cseries/cseries.h"
 #include "cseries/crt_xdk.h"
 #include "animations/animation_definitions.h"
 
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
 #include "tag_files/tag_groups.h"
 
 #include "animations/animation_search_path_iterator.h"
@@ -20,9 +20,9 @@
 #include "animations/animation_data.h"
 #include "animations/animation_codec_types.h"
 
-// @address 0x79d838 ?g_codec_descriptions@@3PAVc_codec_description@@A
+// @address 0x7bd880 ?g_codec_descriptions@@3PAVc_codec_description@@A
 
-// @address 0xed968 ?setup_channel_base@c_channel_base@@IAA_NPBVc_base_channel_settings@@@Z
+// @address 0xfd7c0 ?setup_channel_base@c_channel_base@@IAA_NPBVc_base_channel_settings@@@Z
 bool c_channel_base::setup_channel_base(const c_base_channel_settings *settings) {
     clear();
     if (settings && settings->m_graph_index != -1 && settings->m_graph_index != 0 && settings->m_animation_id.valid()) {
@@ -40,7 +40,7 @@ bool c_channel_base::setup_channel_base(const c_base_channel_settings *settings)
     return valid();
 }
 
-// match: 0x2fbd90: without it internal_apply_weighted_node_orientations inlines this mask lookup instead of bl 0x2fbba0
+// match: 0x311c20: without it internal_apply_weighted_node_orientations inlines this mask lookup instead of bl 0x2fbba0
 #pragma auto_inline(off)
 const c_static_flags<255> *c_channel_base::prepare_node_mask_flags(const render_model_definition *render_model, long node_count) const
 {
@@ -57,10 +57,10 @@ const c_static_flags<255> *c_channel_base::prepare_node_mask_flags(const render_
     }
     return result;
 }
-// match: 0x2fbd90: without it internal_apply_weighted_node_orientations inlines this mask lookup instead of bl 0x2fbba0
+// match: 0x311c20: without it internal_apply_weighted_node_orientations inlines this mask lookup instead of bl 0x2fbba0
 #pragma auto_inline(on)
 
-// @address 0x2fbc10 ?animation_allows_interpolation_out@c_channel_base@@QBA_NXZ
+// @address 0x311aa0 ?animation_allows_interpolation_out@c_channel_base@@QBA_NXZ
 bool c_channel_base::animation_allows_interpolation_out() const {
     bool result = true;
     if (valid()) {
@@ -76,7 +76,7 @@ static __forceinline float channel_base_convert_animation_frame_value_to_time_si
     return frame_value / rate;
 }
 
-// @address 0x2fbe70 ?get_authored_duration@c_channel_base@@QBAMXZ
+// @address 0x311d00 ?get_authored_duration@c_channel_base@@QBAMXZ
 float c_channel_base::get_authored_duration() const {
     float result = 0.0f;
     if (valid()) {
@@ -86,7 +86,7 @@ float c_channel_base::get_authored_duration() const {
     return result;
 }
 
-// @address 0x2fbcb0 ?get_keyframe_translation@c_channel_base@@QBAXMGFPATreal_point3d@@@Z
+// @address 0x311b40 ?get_keyframe_translation@c_channel_base@@QBAXMGFPATreal_point3d@@@Z
 void c_channel_base::get_keyframe_translation(float p1, unsigned short p2, short p3, real_point3d *p4) const {
     c_animation_data animation_data;
     if (animation_definitions_try_and_get_data(this, &animation_data)) {
@@ -103,7 +103,7 @@ void c_channel_base::get_keyframe_translation(float p1, unsigned short p2, short
     }
 }
 
-// @address 0x2fbd90 ?internal_apply_weighted_node_orientations@c_channel_base@@IAAXVc_animation_id@@MPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@0PBKM@ZJ_N@Z
+// @address 0x311c20 ?internal_apply_weighted_node_orientations@c_channel_base@@IAAXVc_animation_id@@MPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@0PBKM@ZJ_N@Z
 void c_channel_base::internal_apply_weighted_node_orientations(c_animation_id animation_id, float frame,
     const render_model_definition *render_model, float weight, const c_static_flags<255> *static_flags, long node_count,
     real_orientation *orientations, void (*callback)(long, const c_model_animation_graph *, c_animation_id, const unsigned long *, float),
@@ -113,7 +113,7 @@ void c_channel_base::internal_apply_weighted_node_orientations(c_animation_id an
     bool computation_default = force || (bool)((m_playback_flags.get_unsafe() >> 6) & 1);
     bool computation_forced = !computation_default;
     bool computation_flags = !computation_forced;
-    // match: 0x2fbd90: pointer __restrict qualifier prevents alias reload
+    // match: 0x311c20: pointer __restrict qualifier prevents alias reload
     const c_static_flags<255> *__restrict masks = prepare_node_mask_flags(render_model, node_count);
     const c_static_flags_no_init<255> *use = combine_node_flag_masks(
         (const c_static_flags_no_init<255> *)masks, (const c_static_flags_no_init<255> *)static_flags, &node_flags) ? &node_flags : 0;

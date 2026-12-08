@@ -48,7 +48,7 @@ static bool parse_xml_hopper_name(void *context, wchar_t *buffer, long count);
 static bool parse_xml_search_preference(void *context, wchar_t *buffer, long count);
 static bool parse_xml_hopper_population(void *context, wchar_t *buffer, long count);
 
-// @address 0x4cad88 ?initialize@c_gui_screen_matchmaking_advanced_options@@UAAXXZ
+// @address 0x4e2f70 ?initialize@c_gui_screen_matchmaking_advanced_options@@UAAXXZ
 void c_gui_screen_matchmaking_advanced_options::initialize()
 {
     add_game_tag_parser(new (0, 0, _ui_allocation_marker_dummy) c_magic_string_game_tag_parser(
@@ -62,7 +62,7 @@ void c_gui_screen_matchmaking_advanced_options::initialize()
     c_gui_screen_widget::initialize();
 }
 
-// @address 0x4cb660 ?parse_xml_hopper_name@@YA_NPAXPA_WJ@Z
+// @address 0x4e3848 ?parse_xml_hopper_name@@YA_NPAXPA_WJ@Z
 static bool parse_xml_hopper_name(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -81,7 +81,7 @@ static bool parse_xml_hopper_name(void *context, wchar_t *buffer, long count)
     return success;
 }
 
-// @address 0x4cb790 ?parse_xml_search_preference@@YA_NPAXPA_WJ@Z
+// @address 0x4e3978 ?parse_xml_search_preference@@YA_NPAXPA_WJ@Z
 static bool parse_xml_search_preference(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -94,7 +94,7 @@ static bool parse_xml_search_preference(void *context, wchar_t *buffer, long cou
     case 1: string_id = _matchmaking_advanced_options_string_search_preference_skill; break;
     case 2: string_id = _matchmaking_advanced_options_string_search_preference_connection; break;
     case 3: string_id = _matchmaking_advanced_options_string_search_preference_language; break;
-    // match: 0x4cb790: hint omits the switch range check (cmplwi r3,3 + bgt) and the string_id stack spill (frame stays 0x880)
+    // match: 0x4e3978: hint omits the switch range check (cmplwi r3,3 + bgt) and the string_id stack spill (frame stays 0x880)
     default: __assume(0);
     }
     c_gui_screen_widget *source = (c_gui_screen_widget *)context;
@@ -109,7 +109,7 @@ static bool parse_xml_search_preference(void *context, wchar_t *buffer, long cou
     return success;
 }
 
-// @address 0x4cb858 ?parse_xml_search_preference_description@@YA_NPAXPA_WJ@Z
+// @address 0x4e3a40 ?parse_xml_search_preference_description@@YA_NPAXPA_WJ@Z
 bool parse_xml_search_preference_description(void *context, wchar_t *buffer, long count)
 {
     bool success = false;
@@ -122,7 +122,7 @@ bool parse_xml_search_preference_description(void *context, wchar_t *buffer, lon
     case 1: string_id = _matchmaking_advanced_options_string_search_preference_skill_description; break;
     case 2: string_id = _matchmaking_advanced_options_string_search_preference_connection_description; break;
     case 3: string_id = _matchmaking_advanced_options_string_search_preference_language_description; break;
-    // match: 0x4cb858: hint omits the switch range check (cmplwi r3,3 + bgt) and the string_id stack spill (frame stays 0x880)
+    // match: 0x4e3a40: hint omits the switch range check (cmplwi r3,3 + bgt) and the string_id stack spill (frame stays 0x880)
     default: __assume(0);
     }
     c_gui_screen_widget *source = (c_gui_screen_widget *)context;
@@ -137,7 +137,7 @@ bool parse_xml_search_preference_description(void *context, wchar_t *buffer, lon
     return success;
 }
 
-// @address 0x4caef8 ?post_initialize@c_gui_screen_matchmaking_advanced_options@@UAAXXZ
+// @address 0x4e30e0 ?post_initialize@c_gui_screen_matchmaking_advanced_options@@UAAXXZ
 void c_gui_screen_matchmaking_advanced_options::post_initialize()
 {
     c_gui_screen_widget::post_initialize();
@@ -155,13 +155,13 @@ void c_gui_screen_matchmaking_advanced_options::post_initialize()
     }
 }
 
-// @address 0x4a8e80 ?dispose@c_gui_screen_matchmaking_advanced_options@@UAAXXZ
+// @address 0x4c0818 ?dispose@c_gui_screen_matchmaking_advanced_options@@UAAXXZ
 void c_gui_screen_matchmaking_advanced_options::dispose()
 {
     c_gui_screen_widget::dispose();
 }
 
-// @address 0x4caff8 ?update@c_gui_screen_matchmaking_advanced_options@@UAAXK@Z
+// @address 0x4e31e0 ?update@c_gui_screen_matchmaking_advanced_options@@UAAXK@Z
 void c_gui_screen_matchmaking_advanced_options::update(unsigned long current_milliseconds)
 {
     bool enabled = ::network_life_cycle_squad_local_peer_is_leader();
@@ -181,7 +181,7 @@ void c_gui_screen_matchmaking_advanced_options::update(unsigned long current_mil
     c_gui_screen_widget::update(current_milliseconds);
 }
 
-// @address 0x4cb120 ?update_description@c_gui_screen_matchmaking_advanced_options@@AAAXXZ
+// @address 0x4e3308 ?update_description@c_gui_screen_matchmaking_advanced_options@@AAAXXZ
 void c_gui_screen_matchmaking_advanced_options::update_description()
 {
     c_gui_data **entry;
@@ -212,7 +212,7 @@ void c_gui_screen_matchmaking_advanced_options::update_description()
 
 // ---- record 0x4cb4c0 ----
 
-// @address 0x4cb4c0 ?handle_list_item_chosen@c_gui_screen_matchmaking_advanced_options@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4e36a8 ?handle_list_item_chosen@c_gui_screen_matchmaking_advanced_options@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_matchmaking_advanced_options::handle_list_item_chosen(
     const c_controller_input_message *event, long message, c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -240,7 +240,7 @@ bool c_gui_screen_matchmaking_advanced_options::handle_list_item_chosen(
 // ---- record 0x4cb200 ----
 
 
-// @address 0x4cb200 ?update_histogram@c_gui_screen_matchmaking_advanced_options@@AAAXXZ
+// @address 0x4e33e8 ?update_histogram@c_gui_screen_matchmaking_advanced_options@@AAAXXZ
 void c_gui_screen_matchmaking_advanced_options::update_histogram()
 {
     unsigned short hopper = network_squad_session_get_hopper();
@@ -314,7 +314,7 @@ void c_gui_screen_matchmaking_advanced_options::update_histogram()
 
 // ---- record 0x4cb6d8 ----
 
-// @address 0x4cb6d8 ?parse_xml_hopper_population@@YA_NPAXPA_WJ@Z
+// @address 0x4e38c0 ?parse_xml_hopper_population@@YA_NPAXPA_WJ@Z
 static bool parse_xml_hopper_population(void *context, wchar_t *buffer, long count)
 {
     long population;
@@ -332,7 +332,7 @@ static bool parse_xml_hopper_population(void *context, wchar_t *buffer, long cou
 }
 
 // ---- record 0x4cb5d8 ----
-// @address 0x4cb5d8 ?create_bitmap_widget@c_gui_screen_matchmaking_advanced_options@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4e37c0 ?create_bitmap_widget@c_gui_screen_matchmaking_advanced_options@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_gui_screen_matchmaking_advanced_options::create_bitmap_widget(const s_runtime_bitmap_widget_definition *definition)
 {
     if (definition->name == _matchmaking_advanced_options_string_statistics)

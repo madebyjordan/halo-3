@@ -14,10 +14,10 @@ template <typename T> class phys_array_opaque;
 #include "phys/phys_bvh_modify_vm.h"
 #include "phys/phys_bvh_vm.h"
 extern "C" {
-// @address 0x7ceb80 g_phys_bvh_modify_flying_colors
+// @address 0x7efc00 g_phys_bvh_modify_flying_colors
 char g_phys_bvh_modify_flying_colors;
 }
-// @address 0x6a8558 ?query_modify_points_rec@phys_bvh_modify_vm@@IAA?AVphys_bool@@PBUphys_bvh_obb_vm_query@@PBEH@Z
+// @address 0x6be878 ?query_modify_points_rec@phys_bvh_modify_vm@@IAA?AVphys_bool@@PBUphys_bvh_obb_vm_query@@PBEH@Z
 phys_bool phys_bvh_modify_vm::query_modify_points_rec(const phys_bvh_obb_vm_query *query, const unsigned char *PC, int chunk_id)
 {
     phys_bvh_obb_vm_query scaled_query;
@@ -395,7 +395,7 @@ phys_bool phys_bvh_modify_vm::query_modify_points_rec(const phys_bvh_obb_vm_quer
         }
     }
 }
-// @address 0x6a90b8 ?query_aabb@phys_bvh_modify_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_aabb@@PAVphys_bvh_modifier@@@Z
+// @address 0x6bf3d8 ?query_aabb@phys_bvh_modify_vm@@QAAXPBVphys_bvh_bytecode@@ABVphys_aabb@@PAVphys_bvh_modifier@@@Z
 void phys_bvh_modify_vm::query_aabb(const phys_bvh_bytecode *code, const phys_aabb &aabb, phys_bvh_modifier *modifier_out)
 {
     if (g_phys_bvh_modify_flying_colors == 0) {

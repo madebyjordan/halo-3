@@ -5,16 +5,16 @@
 #include "units/motor_enums.h"
 #include "units/motor_request.h"
 #include "units/motor_task.h"
-// @address 0xc1638 ?program_default@c_motor_task@@QAA_NXZ
-// @address 0xdd8d8 ?motor_system_interrupted@@YAXJPAVc_motor_task@@_N@Z
-// @address 0xe61d0 motor_system_is_relaxed
-// @address 0xe8f00 ?motor_system_in_airborne_state@@YA_NJ@Z
-// @address 0x107f70 motor_system_reset_program
-// @address 0x1085c8 motor_system_initialize_program
-// @address 0xecf88 ?motor_system_finished@@YA_NJPAVc_motor_task@@PAVc_animation_channel@@@Z
-// @address 0x33e548 ?motor_system_update@@YA_NJ@Z
-// @address 0x33e6a0 ?motor_system_interrupted@@YA_NJ@Z
-// @address 0x33e7b8 ?motor_system_object_post_update@@YA_NJ@Z
+// @address 0xd1460 ?program_default@c_motor_task@@QAA_NXZ
+// @address 0xed728 ?motor_system_interrupted@@YAXJPAVc_motor_task@@_N@Z
+// @address 0xf6028 motor_system_is_relaxed
+// @address 0xf8d58 ?motor_system_in_airborne_state@@YA_NJ@Z
+// @address 0x117e38 motor_system_reset_program
+// @address 0x118490 motor_system_initialize_program
+// @address 0xfcde0 ?motor_system_finished@@YA_NJPAVc_motor_task@@PAVc_animation_channel@@@Z
+// @address 0x354418 ?motor_system_update@@YA_NJ@Z
+// @address 0x354570 ?motor_system_interrupted@@YA_NJ@Z
+// @address 0x354688 ?motor_system_object_post_update@@YA_NJ@Z
 #include "motor/action_system.h"
 #include "objects/objects.h"
 #include "objects/object_header.h"
@@ -182,10 +182,10 @@ bool motor_system_object_post_update(long object_index)
         do {
             if ((bool)((object->object.physics_flags >> 9) & 1)) {
                 c_animation_manager *manager = (c_animation_manager *)((char *)object + object->object.animation.offset);
-// match: 0x33e7b8: inlining valid() into motor_system_object_post_update adds 88 bytes.
+// match: 0x354688: inlining valid() into motor_system_object_post_update adds 88 bytes.
 #pragma inline_depth(0)
                 if (manager == 0 || !manager->valid())
-// match: 0x33e620: restoring the default depth keeps motor_system_submit from growing by 32 bytes.
+// match: 0x3544f0: restoring the default depth keeps motor_system_submit from growing by 32 bytes.
 #pragma inline_depth()
                     break;
                 if (manager->paused() || manager->state_channel_paused())

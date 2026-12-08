@@ -61,7 +61,7 @@ static __forceinline unsigned __int64 xenon_minidump_endian_byte_swap64(unsigned
     return ((unsigned __int64)_byteswap_ulong(source.words.low) << 32) | _byteswap_ulong(source.words.high);
 }
 
-// @address 0x2ff3d8 xenon_minidump_endian_swap_system_info
+// @address 0x315270 xenon_minidump_endian_swap_system_info
 extern "C" void xenon_minidump_endian_swap_system_info(_MINIDUMP_SYSTEM_INFO *info)
 {
     if (info != NULL)
@@ -80,7 +80,7 @@ extern "C" void xenon_minidump_endian_swap_system_info(_MINIDUMP_SYSTEM_INFO *in
     }
 }
 
-// @address 0x2ff4e8 xenon_minidump_endian_swap_thread
+// @address 0x315380 xenon_minidump_endian_swap_thread
 extern "C" void xenon_minidump_endian_swap_thread(s_minidump_thread *thread)
 {
     if (thread != NULL)
@@ -99,7 +99,7 @@ extern "C" void xenon_minidump_endian_swap_thread(s_minidump_thread *thread)
 }
 
 
-// @address 0x2ff5e0 xenon_minidump_endian_swap_exception_stream
+// @address 0x315478 xenon_minidump_endian_swap_exception_stream
 extern "C" void xenon_minidump_endian_swap_exception_stream(MINIDUMP_EXCEPTION_STREAM *stream)
 {
     if (stream != NULL)
@@ -120,7 +120,7 @@ extern "C" void xenon_minidump_endian_swap_exception_stream(MINIDUMP_EXCEPTION_S
     }
 }
 
-// @address 0x2ff720 xenon_minidump_endian_swap_module
+// @address 0x3155b8 xenon_minidump_endian_swap_module
 extern "C" void xenon_minidump_endian_swap_module(s_minidump_module *module)
 {
     if (module != NULL)

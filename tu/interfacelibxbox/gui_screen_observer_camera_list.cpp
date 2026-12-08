@@ -15,18 +15,18 @@
 #include "game/player_in_game_iterator.h"
 #include "interface/gui_data.h"
 #include "tag_files/string_ids.h"
-// @address 0x486130 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
-// @address 0x4891d0 ?initialize@c_camera_list_datasource@@UAA_NJJ@Z
-// @address 0x489200 ?populate@c_camera_list_datasource@@QAAXJ@Z
-// @address 0x489338 ?get_integer_value@c_camera_list_datasource@@UAA_NJJPAJ@Z
-// @address 0x489420 ?get_text_value@c_camera_list_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4894c8 ?get_player_appearance@c_camera_list_datasource@@UAA_NJPAUs_player_appearance@@@Z
-// @address 0x489568 ?get_current_item_count_internal@c_camera_list_datasource@@MAAJXZ
-// @address 0x4de4b8 ?get_integer_value@c_gui_property_value_datasource@@UAA_NJJPAJ@Z
-// @address 0xac7c0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
-// @address 0xa7970 ?next@c_player_in_game_iterator@@QAA_NXZ
-// @address 0x1bfeb8 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
+// @address 0x49d400 ?handle_controller_input_message@c_gui_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4a04a0 ?initialize@c_camera_list_datasource@@UAA_NJJ@Z
+// @address 0x4a04d0 ?populate@c_camera_list_datasource@@QAAXJ@Z
+// @address 0x4a0608 ?get_integer_value@c_camera_list_datasource@@UAA_NJJPAJ@Z
+// @address 0x4a06f0 ?get_text_value@c_camera_list_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4a0798 ?get_player_appearance@c_camera_list_datasource@@UAA_NJPAUs_player_appearance@@@Z
+// @address 0x4a0838 ?get_current_item_count_internal@c_camera_list_datasource@@MAAJXZ
+// @address 0x4f6960 ?get_integer_value@c_gui_property_value_datasource@@UAA_NJJPAJ@Z
+// @address 0xbc5a0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
+// @address 0xb7750 ?next@c_player_in_game_iterator@@QAA_NXZ
+// @address 0x1cfd40 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
 #include <string.h>
 
 #include "game/game.h"
@@ -56,7 +56,7 @@ static __forceinline player_datum *observer_camera_list_player_get(long player_i
 
 
 
-// @address 0x4890b0 ?update@c_observer_camera_list_screen@@UAAXK@Z
+// @address 0x4a0380 ?update@c_observer_camera_list_screen@@UAAXK@Z
 void c_observer_camera_list_screen::update(unsigned long current_milliseconds)
 {
     long player_index = -1;
@@ -180,9 +180,9 @@ bool c_gui_property_value_datasource::get_integer_value(long element_handle, lon
     return true;
 }
 
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x484f88 ?user_interface_free@@YAXPBX@Z
-// @address 0x4e8c8 ??_7c_camera_list_datasource@@6B@
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x49c238 ?user_interface_free@@YAXPBX@Z
+// @address 0x4f0b8 ??_7c_camera_list_datasource@@6B@
 
 template<class t_type> static __forceinline void observer_camera_list_track_delete(t_type *data)
 {
@@ -190,7 +190,7 @@ template<class t_type> static __forceinline void observer_camera_list_track_dele
     user_interface_free(data);
 }
 
-// @address 0x488df8 ?initialize_datasource@c_observer_camera_list_screen@@UAAXXZ
+// @address 0x4a00c8 ?initialize_datasource@c_observer_camera_list_screen@@UAAXXZ
 void c_observer_camera_list_screen::initialize_datasource()
 {
     gui_screen_widget_initialize_datasource(this);
@@ -222,7 +222,7 @@ void c_observer_camera_list_screen::initialize_datasource()
     }
 }
 
-// @address 0x488fa0 gui_screen_observer_camera_list_update_colors
+// @address 0x4a0270 gui_screen_observer_camera_list_update_colors
 extern "C" void gui_screen_observer_camera_list_update_colors(c_observer_camera_list_screen *screen, long user_index)
 {
     c_gui_widget *list = ((c_gui_widget *)screen)->get_child_widget(_gui_list_widget, _string_id_camera_list);
@@ -247,7 +247,7 @@ extern "C" void gui_screen_observer_camera_list_update_colors(c_observer_camera_
     }
 }
 
-// @address 0x489198 ?update_render_state@c_observer_camera_list_screen@@UAAXK@Z
+// @address 0x4a0468 ?update_render_state@c_observer_camera_list_screen@@UAAXK@Z
 void c_observer_camera_list_screen::update_render_state(unsigned long current_milliseconds)
 {
     c_gui_widget::update_render_state(current_milliseconds);

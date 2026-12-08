@@ -2,19 +2,19 @@
 // @flags /TP /O2 /Oc
 #include "memory/static_arrays.h"
 #include <new>
-// @address 0x4f3520 ??0c_gui_hopper_selected_item@@QAA@XZ
-// @address 0x42d298 ?get_file_path@c_gui_simple_selected_item@@UBA_NPADJ@Z
-// @address 0x4f35a0 ?initialize@c_gui_hopper_category_datasource@@UAA_NJ@Z
-// @address 0x4f3670 ?get_current_item_count_internal@c_gui_hopper_category_datasource@@MAAJXZ
-// @address 0x4f3678 ?get_text_value@c_gui_hopper_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4f36e8 ?get_integer_value@c_gui_hopper_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f3758 ?get_string_id_value@c_gui_hopper_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f3780 ?initialize@c_gui_hopper_subitem_selectable_item_datasource@@UAA_NJW4e_hopper_category_id@@@Z
-// @address 0x4f3928 ?get_current_item_count_internal@c_gui_hopper_subitem_selectable_item_datasource@@MAAJXZ
-// @address 0x4f3968 ?get_integer_value@c_gui_hopper_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f3a88 ?get_string_id_value@c_gui_hopper_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x4f3ab0 ?get_gui_selected_item@c_gui_hopper_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
-// @address 0x1bfeb8 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
+// @address 0x50d3e8 ??0c_gui_hopper_selected_item@@QAA@XZ
+// @address 0x1c3400 ?get_file_path@c_gui_simple_selected_item@@UBA_NPADJ@Z
+// @address 0x50d468 ?initialize@c_gui_hopper_category_datasource@@UAA_NJ@Z
+// @address 0x50d538 ?get_current_item_count_internal@c_gui_hopper_category_datasource@@MAAJXZ
+// @address 0x50d540 ?get_text_value@c_gui_hopper_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x50d5b0 ?get_integer_value@c_gui_hopper_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x50d620 ?get_string_id_value@c_gui_hopper_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x50d648 ?initialize@c_gui_hopper_subitem_selectable_item_datasource@@UAA_NJW4e_hopper_category_id@@@Z
+// @address 0x50d7f0 ?get_current_item_count_internal@c_gui_hopper_subitem_selectable_item_datasource@@MAAJXZ
+// @address 0x50d7f8 ?get_integer_value@c_gui_hopper_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x50d918 ?get_string_id_value@c_gui_hopper_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x50d940 ?get_gui_selected_item@c_gui_hopper_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
+// @address 0x1cfd40 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
 #include <string.h>
 #include <ppcintrinsics.h>
 #include <math.h>
@@ -300,7 +300,7 @@ const c_gui_selected_item * c_gui_hopper_subitem_selectable_item_datasource::get
     return result;
 }
 
-// @address 0x4f4038 ?get_column_names@c_gui_hopper_category_datasource@@UAAXQAJPAJ@Z
+// @address 0x50a118 ?get_column_names@c_gui_hopper_category_datasource@@UAAXQAJPAJ@Z
 void c_gui_hopper_category_datasource::get_column_names(long *const names, long *count)
 {
     *count = 0;

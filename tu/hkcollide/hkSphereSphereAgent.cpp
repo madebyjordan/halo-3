@@ -2,11 +2,11 @@
 // @flags /TP /O2
 #include "phys/phys_base.h"
 #include "phys/phys_collectors.h"
-// @address 0x62f9f0 ?cleanup@phys_sphere_sphere_agent@@UAAXAAVphys_constraint_owner@@@Z
-// @address 0x62fa60 ?static_penetrations@phys_sphere_sphere_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x62fae8 ?create_sphere_sphere_agent@phys_sphere_sphere_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x62fb50 ?get_penetrations@phys_sphere_sphere_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x62ff80 ?register_agent@phys_sphere_sphere_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x645af8 ?cleanup@phys_sphere_sphere_agent@@UAAXAAVphys_constraint_owner@@@Z
+// @address 0x645b68 ?static_penetrations@phys_sphere_sphere_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x645bf0 ?create_sphere_sphere_agent@phys_sphere_sphere_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x645c58 ?get_penetrations@phys_sphere_sphere_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x646088 ?register_agent@phys_sphere_sphere_agent@@SAXPAVphys_dispatcher@@@Z
 #include <vectorintrinsics.h>
 #include <math.h>
 #include "phys/phys_collide.h"
@@ -98,7 +98,7 @@ __forceinline phys_bool phys_sphere_sphere_agent::get_closest_point(const phys_c
     }
     return false;
 }
-// @address 0x62fe38 ?static_closest_points@phys_sphere_sphere_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x645f40 ?static_closest_points@phys_sphere_sphere_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_sphere_sphere_agent::static_closest_points(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_hit_collector &collector)
 {
@@ -107,7 +107,7 @@ void phys_sphere_sphere_agent::static_closest_points(const phys_collision_proxy 
         collector.add_hit(event);
     }
 }
-// @address 0x62fb68 ?process_collision@phys_sphere_sphere_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x645c70 ?process_collision@phys_sphere_sphere_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_sphere_sphere_agent::process_collision(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_process_collision_input &input, phys_process_collision_output &result)
 {
@@ -148,7 +148,7 @@ void phys_sphere_sphere_agent::process_collision(const phys_collision_proxy &age
     }
 }
 
-// @address 0x62fcf8 ?get_closest_points@phys_sphere_sphere_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x645e00 ?get_closest_points@phys_sphere_sphere_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_sphere_sphere_agent::get_closest_points(
     class phys_collision_proxy const &agent_body_a, class phys_collision_proxy const &agent_body_b,
         struct phys_collision_input const &input, class phys_hit_collector &collector)

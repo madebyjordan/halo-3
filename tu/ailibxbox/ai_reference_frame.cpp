@@ -9,10 +9,10 @@
 #include "objects/object_header.h"
 #include "tag_files/tag_groups.h"
 #include "ai/ai_point3d.h"
-// @address 0x50cb50 ?ai_refresh_reference_frames@@YAXXZ
-// @address 0x50cc18 ?ai_reference_frame_get_by_node_index@@YAFJF@Z
-// @address 0x50ccc8 ?ai_reference_frame_transform_point@@YA_NFPBTreal_point3d@@PAT1@@Z
-// @address 0xb24b8 ai_point_set_from_world_position
+// @address 0x526990 ?ai_refresh_reference_frames@@YAXXZ
+// @address 0x526a58 ?ai_reference_frame_get_by_node_index@@YAFJF@Z
+// @address 0x526b08 ?ai_reference_frame_transform_point@@YA_NFPBTreal_point3d@@PAT1@@Z
+// @address 0xc22a0 ai_point_set_from_world_position
 #include "ai/ai_reference_frame.h"
 #include "ai/sector_environment_objects.h"
 #include "math/matrix_math.h"
@@ -32,7 +32,7 @@
 #include "devices/device_definitions.h"
 
 
-// @address 0x50c9e0 object_can_have_reference_frames
+// @address 0x526820 object_can_have_reference_frames
 extern "C" bool object_can_have_reference_frames(long object_index)
 {
     bool result = false;
@@ -169,7 +169,7 @@ static __forceinline float ai_reference_frame_distance_squared(const real_point3
     return ai_reference_frame_magnitude_squared(&vector);
 }
 
-// @address 0xb7fd8 ?ai_distance_squared3d@@YAMPBVc_ai_point3d@@PBTreal_point3d@@@Z
+// @address 0xc7dc0 ?ai_distance_squared3d@@YAMPBVc_ai_point3d@@PBTreal_point3d@@@Z
 float ai_distance_squared3d(const c_ai_point3d *point, const real_point3d *other)
 {
     if (point->reference_frame() == -1)
@@ -204,7 +204,7 @@ void ai_vector_from_points3d(const c_ai_point3d *a, const c_ai_point3d *b, real_
     ai_reference_frame_vector_from_points(&a_position, &b_position, result);
 }
 
-// @address 0xc51d0 ?ai_point_get_position@@YAPATreal_point3d@@PBVc_ai_point3d@@PAT1@@Z
+// @address 0xd4ff0 ?ai_point_get_position@@YAPATreal_point3d@@PBVc_ai_point3d@@PAT1@@Z
 real_point3d *ai_point_get_position(const c_ai_point3d *point, real_point3d *result)
 {
     if (point->reference_frame() != -1) {
@@ -216,7 +216,7 @@ real_point3d *ai_point_get_position(const c_ai_point3d *point, real_point3d *res
     return result;
 }
 
-// @address 0xcd828 ?ai_distance_squared3d@@YAMPBVc_ai_point3d@@0@Z
+// @address 0xdd648 ?ai_distance_squared3d@@YAMPBVc_ai_point3d@@0@Z
 float ai_distance_squared3d(const c_ai_point3d *a, const c_ai_point3d *b)
 {
     if (a->location[0] == b->location[0])
@@ -228,7 +228,7 @@ float ai_distance_squared3d(const c_ai_point3d *a, const c_ai_point3d *b)
     return ai_reference_frame_distance_squared(&pa, &pb);
 }
 
-// @address 0xcd8d0 ?ai_reference_frames_are_incompatible@@YA_NFF@Z
+// @address 0xdd6f0 ?ai_reference_frames_are_incompatible@@YA_NFF@Z
 bool ai_reference_frames_are_incompatible(short a, short b)
 {
     bool result = false;
@@ -243,7 +243,7 @@ bool ai_reference_frames_are_incompatible(short a, short b)
     return result;
 }
 
-// @address 0xcebd8 ?ai_reference_frame_transform_vector@@YA_NFPBTreal_vector3d@@PAT1@@Z
+// @address 0xde9f8 ?ai_reference_frame_transform_vector@@YA_NFPBTreal_vector3d@@PAT1@@Z
 bool ai_reference_frame_transform_vector(short index, const real_vector3d *vector, real_vector3d *result_vec)
 {
     bool transformed = false;
@@ -275,7 +275,7 @@ bool ai_reference_frame_transform_vector(short index, const real_vector3d *vecto
 }
 
 
-// @address 0x50ce58 ?ai_reference_frame_inverse_transform_vector@@YA_NFPBTreal_vector3d@@PAT1@@Z
+// @address 0x526c98 ?ai_reference_frame_inverse_transform_vector@@YA_NFPBTreal_vector3d@@PAT1@@Z
 bool ai_reference_frame_inverse_transform_vector(short index, const real_vector3d *vector, real_vector3d *result_vec)
 {
     bool transformed = false;
@@ -332,7 +332,7 @@ extern "C" bool ai_point_set_from_world_position(const real_point3d *point, long
     return true;
 }
 
-// @address 0xc1300 ?ai_reference_frame_inverse_transform_point@@YA_NFPBTreal_point3d@@PAT1@@Z
+// @address 0xd1128 ?ai_reference_frame_inverse_transform_point@@YA_NFPBTreal_point3d@@PAT1@@Z
 bool ai_reference_frame_inverse_transform_point(short index, const real_point3d *point, real_point3d *result)
 {
     bool transformed = false;

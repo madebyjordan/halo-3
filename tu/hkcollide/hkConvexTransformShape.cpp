@@ -1,34 +1,34 @@
 // hkcollide/hkConvexTransformShape.obj: from the records 0x1bff30 0x259cb0 0x620b40 0x620b58 0x620b70 0x620c00 0x620c08 0x620c40 0x620c78 0x620c88 0x620d10 0x620d80 0x620e58 0x620fa8 0x6210c0 0x621180 0x621280 0x621310 0x6213a8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x620b70 ?gather_memory_stats@phys_convex_xform_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x620c00 ?get_shape_container@phys_convex_xform_shape@@UBAPBVphys_shape_container@@XZ
-// @address 0x620c78 ?get_convex_xform_shape_vtable@@YAPBXXZ
-// @address 0x259cb0 ??4phys_rotation@@QAAAAV0@ABV0@@Z
+// @address 0x636e50 ?gather_memory_stats@phys_convex_xform_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x636ee0 ?get_shape_container@phys_convex_xform_shape@@UBAPBVphys_shape_container@@XZ
+// @address 0x636f58 ?get_convex_xform_shape_vtable@@YAPBXXZ
+// @address 0x26b168 ??4phys_rotation@@QAAAAV0@ABV0@@Z
 #include "phys/phys_base.h"
-// @address 0x1bff30 ?compute_dma_size@phys_convex_xform_shape@@UBAHH@Z
-// @address 0x620b58 ?get_collision_sphere_count_impl@phys_convex_xform_shape@@UBAHXZ
-// @address 0x620c08 ?set_transform@phys_convex_xform_shape@@QAAXABVphys_transform@@@Z
-// @address 0x620c40 ?fixup_loaded_convex_xform_shape@@YAXPAX@Z
-// @address 0x620d10 ?get_aabb_impl@phys_convex_xform_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x1cfe30 ?compute_dma_size@phys_convex_xform_shape@@UBAHH@Z
+// @address 0x636e38 ?get_collision_sphere_count_impl@phys_convex_xform_shape@@UBAHXZ
+// @address 0x636ee8 ?set_transform@phys_convex_xform_shape@@QAAXABVphys_transform@@@Z
+// @address 0x636f20 ?fixup_loaded_convex_xform_shape@@YAXPAX@Z
+// @address 0x636ff0 ?get_aabb_impl@phys_convex_xform_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
 #include <vectorintrinsics.h>
 #include "phys/phys_collide.h"
 #include "phys/phys_statistics_collector.h"
 #include "phys/phys_collision_proxy.h"
 #include "phys/phys_sphere.h"
 
-// @address 0x61ad28 ?get_shape_centre_impl@phys_convex_shape@@MBAXAAVphys_vec4@@@Z
-// @address 0x1c1258 ?compute_dma_size@phys_shape@@UBAHH@Z
-// @address 0x42d380 ?get_child_shape_count@phys_single_shape_container@@UBAHXZ
-// @address 0x1c1258 ?get_next_key@phys_single_shape_container@@UBAII@Z
-// @address 0x620a98 ?get_collision_filter_info@phys_shape_container@@UBAII@Z
-// @address 0x86ce0 ?get_child_shape@phys_single_shape_container@@UBAPBVphys_shape@@IAAY0CAA@D@Z
-// @address 0x61acb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
-// @address 0x620e58 ?trace_ray_impl@phys_convex_xform_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
-// @address 0x621310 ?get_first_vertex@phys_convex_xform_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x6210c0 ?get_support_vertex_impl@phys_convex_xform_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
-// @address 0x621180 ?vertex_ids_to_vertices_impl@phys_convex_xform_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
-// @address 0x621280 ?get_shape_centre_impl@phys_convex_xform_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x630f28 ?get_shape_centre_impl@phys_convex_shape@@MBAXAAVphys_vec4@@@Z
+// @address 0x1d10f0 ?compute_dma_size@phys_shape@@UBAHH@Z
+// @address 0x55a910 ?get_child_shape_count@phys_single_shape_container@@UBAHXZ
+// @address 0x1d10f0 ?get_next_key@phys_single_shape_container@@UBAII@Z
+// @address 0x636d78 ?get_collision_filter_info@phys_shape_container@@UBAII@Z
+// @address 0x96ce0 ?get_child_shape@phys_single_shape_container@@UBAPBVphys_shape@@IAAY0CAA@D@Z
+// @address 0x630eb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
+// @address 0x637138 ?trace_ray_impl@phys_convex_xform_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x6375f0 ?get_first_vertex@phys_convex_xform_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x6373a0 ?get_support_vertex_impl@phys_convex_xform_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
+// @address 0x637460 ?vertex_ids_to_vertices_impl@phys_convex_xform_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x637560 ?get_shape_centre_impl@phys_convex_xform_shape@@UBAXAAVphys_vec4@@@Z
 
 int phys_convex_xform_shape::compute_dma_size(int solver_buffer_size) const
 {
@@ -85,7 +85,7 @@ const void *get_convex_xform_shape_vtable()
     return *(const void **)buffer.storage;
 }
 
-// @address 0x620c88 ??0phys_convex_xform_shape@@QAA@PBVphys_convex_shape@@ABVphys_transform@@@Z
+// @address 0x636f68 ??0phys_convex_xform_shape@@QAA@PBVphys_convex_shape@@ABVphys_transform@@@Z
 phys_convex_xform_shape::phys_convex_xform_shape(const phys_convex_shape *bounding_child_shape, const phys_transform &transform)
     : phys_convex_shape(PHYS_SHAPE_CONVEX_XFORM, bounding_child_shape->get_convex_radius()), m_single_child_shape(bounding_child_shape)
 {
@@ -99,7 +99,7 @@ void phys_convex_xform_shape::get_aabb_impl(const phys_transform &local_to_world
     m_single_child_shape.get_single_child()->get_handle_aabb(combined, tolerance, out);
 }
 
-// @address 0x620b40 ?destroy_loaded_convex_xform_shape@@YAXPAX@Z
+// @address 0x6377a0 ?destroy_loaded_convex_xform_shape@@YAXPAX@Z
 void destroy_loaded_convex_xform_shape(void *object)
 {
     static_cast<phys_convex_xform_shape *>(object)->~phys_convex_xform_shape();
@@ -143,7 +143,7 @@ void phys_convex_xform_shape::vertex_ids_to_vertices_impl(const unsigned short *
     phys_vec4_util::transform_spheres(m_body_transform, vertices_out, id_count, vertices_out);
 }
 
-// @address 0x6213a8 ?get_collision_spheres_impl@phys_convex_xform_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x637688 ?get_collision_spheres_impl@phys_convex_xform_shape@@UBAPBVphys_sphere@@PAV2@@Z
 const phys_sphere *phys_convex_xform_shape::get_collision_spheres_impl(phys_sphere *p0) const
 {
     const phys_sphere *spheres = get_child_shape()->get_collision_spheres_impl(p0);
@@ -152,7 +152,7 @@ const phys_sphere *phys_convex_xform_shape::get_collision_spheres_impl(phys_sphe
     return p0;
 }
 
-// @address 0x620d80 ?get_max_projection@phys_convex_xform_shape@@UBAMABVphys_vec4@@@Z
+// @address 0x637060 ?get_max_projection@phys_convex_xform_shape@@UBAMABVphys_vec4@@@Z
 float phys_convex_xform_shape::get_max_projection(class phys_vec4 const &p0) const
 {
     phys_vec4 local_dir;
@@ -183,7 +183,7 @@ phys_bool phys_convex_xform_shape::trace_ray_impl(const phys_ray_input &input, p
     }
     return hit;
 }
-// @address 0x620fa8 ?trace_ray_with_collector@phys_convex_xform_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x637288 ?trace_ray_with_collector@phys_convex_xform_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
 void phys_convex_xform_shape::trace_ray_with_collector(struct phys_ray_input const &p0, class phys_collision_proxy const &p1,
     class phys_ray_hit_collector &p2) const
 {

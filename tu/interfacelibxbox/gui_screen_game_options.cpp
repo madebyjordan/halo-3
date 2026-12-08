@@ -1,7 +1,7 @@
 // interfacelibxbox/gui_screen_game_options.obj: from the records 0x2659a8 0x4b92c0 0x4d31f0 0x4d3260 0x4d32e8 0x4d3340 0x4d33c0 0x4d3480 0x4d3660 0x4d36c0 0x4d3820 0x4d3878 0x4d3a98 0x4d3b80 0x4d3dc8 0x4d3e60 0x4d3f48 0x4d4150 0x4d42c0 0x4d4430 0x4d4a40 0x4d4f40 0x4d5278 0x4d5a10 0x4d5b30 0x4d5cb0 0x4d5d90 0x4d5ed8 0x4d60b8 0x4d6208 0x4d6468 0x4d6568 0x4d66b8 0x4d66c8 0x4d4b18
-// @address 0x11401e8 g_controller_globals
-// @address 0xf283c8 g_network_session_interface_local_users
-// @address 0x74b540 g_current_language
+// @address 0x119cb88 g_controller_globals
+// @address 0xf84c08 g_network_session_interface_local_users
+// @address 0x76b578 g_current_language
 #include "saved_games/content_catalogue_types.h"
 #include "saved_games/saved_game_files_operations.h"
 // @flags /TP /O2 /Oc
@@ -91,17 +91,17 @@ class c_gui_selected_item;
 #include <string.h>
 #include "networking/session/network_session_interface_types.h"
 #include "cseries/language.h"
-// @address 0x483240 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
-// @address 0x486578 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
-// @address 0x485008 ??0c_gui_screen_widget@@QAA@J@Z
-// @address 0x485190 ?reload_next_frame@c_gui_screen_widget@@UAAXXZ
-// @address 0x485560 ?post_initialize@c_gui_screen_widget@@UAAXXZ
-// @address 0x486f08 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x484f88 ?user_interface_free@@YAXPBX@Z
-// @address 0x483428 ??0c_load_in_progress_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJ@Z
+// @address 0x49a518 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
+// @address 0x49d848 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x49c2b8 ??0c_gui_screen_widget@@QAA@J@Z
+// @address 0x49c440 ?reload_next_frame@c_gui_screen_widget@@UAAXXZ
+// @address 0x49c830 ?post_initialize@c_gui_screen_widget@@UAAXXZ
+// @address 0x49e1d8 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x49c238 ?user_interface_free@@YAXPBX@Z
+// @address 0x49a700 ??0c_load_in_progress_screen_message@@QAA@W4e_controller_index@@W4e_window_index@@JJ@Z
 
 struct s_game_options_category_entry { long name; long category; };
 
@@ -162,7 +162,7 @@ struct s_game_variant_option_tag
 };
 
 
-// @address 0x2659a8 gui_screen_game_options_set_variant_name
+// @address 0x276df8 gui_screen_game_options_set_variant_name
 void gui_screen_game_options_set_variant_name(c_game_engine_base_variant *variant, const wchar_t *source)
 {
     memset(variant->m_metadata.name, 0, sizeof(variant->m_metadata.name));
@@ -184,7 +184,7 @@ static __forceinline const s_text_value_pair *gui_screen_game_options_text_value
 }
 
 
-// @address 0x4d31f0 ?get_integer_value@c_game_options_parameter_datasource@@UAA_NJJPAJ@Z
+// @address 0x4eb678 ?get_integer_value@c_game_options_parameter_datasource@@UAA_NJJPAJ@Z
 bool c_game_options_parameter_datasource::get_integer_value(long index, long value_name, long *value)
 {
     bool result = false;
@@ -201,7 +201,7 @@ bool c_game_options_parameter_datasource::get_integer_value(long index, long val
 }
 
 
-// @address 0x4d3260 ?get_string_id_value@c_game_options_parameter_datasource@@UAA_NJJPAJ@Z
+// @address 0x4eb6e8 ?get_string_id_value@c_game_options_parameter_datasource@@UAA_NJJPAJ@Z
 bool c_game_options_parameter_datasource::get_string_id_value(long index, long value_name, long *value)
 {
     const s_text_value_pair *pair = text_value_pair_try_and_get(index);
@@ -265,7 +265,7 @@ static __forceinline const s_variant_setting_edit_reference *gui_screen_game_opt
 }
 
 
-// @address 0x4d3480 ?get_string_id_value@c_game_options_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x4eb908 ?get_string_id_value@c_game_options_category_datasource@@UAA_NJJPAJ@Z
 bool c_game_options_category_datasource::get_string_id_value(long index, long value_name, long *value)
 {
     const s_variant_setting_edit_reference *reference = (m_category >= 0 && m_category < 217)
@@ -337,7 +337,7 @@ bool c_game_options_category_datasource::get_string_id_value(long index, long va
     return result;
 }
 
-// @address 0x4bace0 ?get_column_names@c_game_options_parameter_datasource@@UAAXQAJPAJ@Z
+// @address 0x4eb628 ?get_column_names@c_game_options_parameter_datasource@@UAAXQAJPAJ@Z
 void c_game_options_parameter_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -346,7 +346,7 @@ void c_game_options_parameter_datasource::get_column_names(long *const column_na
     column_names[(*column_count)++] = _game_options_string_description;
 }
 
-// @address 0x4b92c0 ?get_column_names@c_game_options_category_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d1068 ?get_column_names@c_game_options_category_datasource@@UAAXQAJPAJ@Z
 void c_game_options_category_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -354,7 +354,7 @@ void c_game_options_category_datasource::get_column_names(long *const column_nam
     ++*column_count;
 }
 
-// @address 0x4d33c0 ?get_element@c_game_options_category_datasource@@UAA_NJPAXJ@Z
+// @address 0x4eb848 ?get_element@c_game_options_category_datasource@@UAA_NJPAXJ@Z
 bool c_game_options_category_datasource::get_element(long index, void *element, long element_size)
 {
     const s_variant_setting_edit_reference *reference =
@@ -371,7 +371,7 @@ bool c_game_options_category_datasource::get_element(long index, void *element, 
     return result;
 }
 
-// @address 0x4d3660 ?get_current_item_count_internal@c_game_options_category_datasource@@MAAJXZ
+// @address 0x4ebae8 ?get_current_item_count_internal@c_game_options_category_datasource@@MAAJXZ
 long c_game_options_category_datasource::get_current_item_count_internal(void)
 {
     long count;
@@ -409,7 +409,7 @@ static __forceinline void gui_screen_game_options_copy_variant_name(wchar_t *des
 
 
 
-// @address 0x4d36c0 ??0c_load_game_options_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@JPBVc_game_variant@@2W4e_game_engine_category@@3JPAUs_game_options_history_stack_node@@J@Z
+// @address 0x4ebb48 ??0c_load_game_options_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@JPBVc_game_variant@@2W4e_game_engine_category@@3JPAUs_game_options_history_stack_node@@J@Z
 c_load_game_options_screen_message::c_load_game_options_screen_message(
     long screen_name,
     e_controller_index controller_index,
@@ -447,15 +447,15 @@ c_load_game_options_screen_message::c_load_game_options_screen_message(
 
 
 extern "C" {
-// @address 0x54ef0 ??_7c_game_options_category_datasource@@6B@
-// @address 0x4c0ee0 ??_Ec_game_options_category_datasource@@UAAPAXI@Z
-// @address 0x54e80 ??_7c_game_options_parameter_datasource@@6B@
-// @address 0x4c0ee0 ??_Ec_game_options_parameter_datasource@@UAAPAXI@Z
-// @address 0x54db8 ??_7c_gui_screen_game_options@@6B@
-// @address 0x4d39e8 ??_Ec_gui_screen_game_options@@UAAPAXI@Z
+// @address 0x55cf0 ??_7c_game_options_category_datasource@@6B@
+// @address 0x5040a8 ??_Ec_game_options_category_datasource@@UAAPAXI@Z
+// @address 0x55c80 ??_7c_game_options_parameter_datasource@@6B@
+// @address 0x5040a8 ??_Ec_game_options_parameter_datasource@@UAAPAXI@Z
+// @address 0x55bb8 ??_7c_gui_screen_game_options@@6B@
+// @address 0x4ebe70 ??_Ec_gui_screen_game_options@@UAAPAXI@Z
 }
 
-// @address 0x4d3878 ??0c_gui_screen_game_options@@QAA@J@Z
+// @address 0x4ebd00 ??0c_gui_screen_game_options@@QAA@J@Z
 c_gui_screen_game_options::c_gui_screen_game_options(long name) :
     c_gui_screen_widget(name),
     m_original_variant(),
@@ -486,7 +486,7 @@ c_gui_screen_game_options::c_gui_screen_game_options(long name) :
 }
 
 
-// @address 0x4d3820 ?apply_initial_state@c_load_game_options_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x4ebca8 ?apply_initial_state@c_load_game_options_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
 void c_load_game_options_screen_message::apply_initial_state(c_gui_screen_widget *widget) const
 {
     ((c_gui_screen_game_options *)widget)->apply_initial_state(
@@ -518,7 +518,7 @@ static __forceinline long gui_screen_game_options_get_interface_setting(c_gui_sc
 }
 
 // The datasource list lives in the base widget class, not in this unit's declaration.
-// @address 0x4d3b80 ?initialize_datasource@c_gui_screen_game_options@@UAAXXZ
+// @address 0x4ec008 ?initialize_datasource@c_gui_screen_game_options@@UAAXXZ
 void c_gui_screen_game_options::initialize_datasource(void)
 {
     c_gui_screen_widget::initialize_datasource();
@@ -573,7 +573,7 @@ void c_gui_screen_game_options::initialize_datasource(void)
 
 
 
-// @address 0x4d3a98 ?initialize@c_gui_screen_game_options@@UAAXXZ
+// @address 0x4ebf20 ?initialize@c_gui_screen_game_options@@UAAXXZ
 void c_gui_screen_game_options::initialize(void)
 {
     c_gui_screen_widget::initialize();
@@ -581,7 +581,7 @@ void c_gui_screen_game_options::initialize(void)
     add_game_tag_parser(new(0, 0, _ui_allocation_marker_dummy) c_magic_string_game_tag_parser(L"<current-name", this, parse_current_selected_name));
 }
 
-// @address 0x4d3dc8 ?post_initialize@c_gui_screen_game_options@@UAAXXZ
+// @address 0x4ec250 ?post_initialize@c_gui_screen_game_options@@UAAXXZ
 void c_gui_screen_game_options::post_initialize(void)
 {
     c_gui_screen_widget::post_initialize();
@@ -598,7 +598,7 @@ void c_gui_screen_game_options::post_initialize(void)
     }
 }
 
-// @address 0x4d3e60 ?apply_initial_state@c_gui_screen_game_options@@QAAXPBVc_game_variant@@0W4e_game_engine_category@@1JPBUs_game_options_history_stack_node@@JJ@Z
+// @address 0x4ec2e8 ?apply_initial_state@c_gui_screen_game_options@@QAAXPBVc_game_variant@@0W4e_game_engine_category@@1JPBUs_game_options_history_stack_node@@JJ@Z
 void c_gui_screen_game_options::apply_initial_state(
     const c_game_variant *original_variant,
     const c_game_variant *edited_variant,
@@ -637,9 +637,9 @@ void c_gui_screen_game_options::apply_initial_state(
 }
 
 
-// @address 0x1e8578 ?game_engine_index_to_saved_game_file_type@@YA?AW4e_saved_game_file_type@@W4e_game_engine_type@@@Z
+// @address 0x1f8a40 ?game_engine_index_to_saved_game_file_type@@YA?AW4e_saved_game_file_type@@W4e_game_engine_type@@@Z
 
-// @address 0x4d6208 ?begin_save_as_current_edited_variant@c_gui_screen_game_options@@IAAXW4e_controller_index@@@Z
+// @address 0x4ee690 ?begin_save_as_current_edited_variant@c_gui_screen_game_options@@IAAXW4e_controller_index@@@Z
 void c_gui_screen_game_options::begin_save_as_current_edited_variant(e_controller_index controller_index)
 {
     s_gui_screen_game_options_saved_game_context descriptor;
@@ -717,9 +717,9 @@ void c_gui_screen_game_options::begin_save_as_current_edited_variant(e_controlle
     m_keyboard_task->reset();
 }
 
-// @address 0x33614 k_game_engine_type_string_ids
+// @address 0x33c10 k_game_engine_type_string_ids
 
-// @address 0x4d3f48 ?setup_game_variant_for_write@c_gui_screen_game_options@@AAAXPAUs_blffile_game_variant@@PB_WPBVc_game_variant@@_N@Z
+// @address 0x4ec3d0 ?setup_game_variant_for_write@c_gui_screen_game_options@@AAAXPAUs_blffile_game_variant@@PB_WPBVc_game_variant@@_N@Z
 void c_gui_screen_game_options::setup_game_variant_for_write(
     s_blffile_game_variant *blf, const wchar_t *name, const c_game_variant *variant, bool use_string_table)
 {
@@ -797,7 +797,7 @@ void c_gui_screen_game_options::setup_game_variant_for_write(
     game_variant_set_from(&blf->game_variant.game_variant, variant);
 }
 
-// @address 0x4d5a10 gui_screen_game_options_can_back_out
+// @address 0x4ede98 gui_screen_game_options_can_back_out
 bool gui_screen_game_options_can_back_out(c_gui_screen_widget *screen)
 {
     bool result = true;
@@ -850,7 +850,7 @@ static __forceinline unsigned long gui_screen_game_options_clock_now()
     return milliseconds;
 }
 
-// @address 0x4d6468 ?load_progress_ui@c_gui_screen_game_options@@QAAXW4e_controller_index@@@Z
+// @address 0x4ee8f0 ?load_progress_ui@c_gui_screen_game_options@@QAAXW4e_controller_index@@@Z
 void c_gui_screen_game_options::load_progress_ui(e_controller_index controller_index)
 {
     c_load_in_progress_screen_message *message = new(0, 0, _ui_allocation_marker_dummy)
@@ -864,7 +864,7 @@ void c_gui_screen_game_options::load_progress_ui(e_controller_index controller_i
     }
 }
 
-// @address 0x4d60b8 ?begin_save_current_edited_variant@c_gui_screen_game_options@@IAAXW4e_controller_index@@@Z
+// @address 0x4ee540 ?begin_save_current_edited_variant@c_gui_screen_game_options@@IAAXW4e_controller_index@@@Z
 void c_gui_screen_game_options::begin_save_current_edited_variant(e_controller_index controller)
 {
     if (m_operation != 0)
@@ -908,7 +908,7 @@ void c_gui_screen_game_options::begin_save_current_edited_variant(e_controller_i
 
 
 
-// @address 0x4d6568 ?parse_current_selected_item_nugget@@YA_NPAXJPA_WJ@Z
+// @address 0x4ee9f0 ?parse_current_selected_item_nugget@@YA_NPAXJPA_WJ@Z
 static __forceinline long gui_screen_game_options_get_handle(c_gui_widget *widget)
 {
     long handle;
@@ -960,13 +960,13 @@ bool parse_current_selected_item_nugget(void *context, long value_name, wchar_t 
     return result;
 }
 
-// @address 0x4d66b8 ?parse_current_selected_value@@YA_NPAXPA_WJ@Z
+// @address 0x4eeb40 ?parse_current_selected_value@@YA_NPAXPA_WJ@Z
 bool parse_current_selected_value(void *context, wchar_t *output, long capacity)
 {
     return parse_current_selected_item_nugget(context, _game_options_string_value, output, capacity);
 }
 
-// @address 0x4d66c8 ?parse_current_selected_name@@YA_NPAXPA_WJ@Z
+// @address 0x4eeb50 ?parse_current_selected_name@@YA_NPAXPA_WJ@Z
 bool parse_current_selected_name(void *context, wchar_t *output, long capacity)
 {
     return parse_current_selected_item_nugget(context, _game_options_string_name, output, capacity);
@@ -977,7 +977,7 @@ bool parse_current_selected_name(void *context, wchar_t *output, long capacity)
 typedef long (__cdecl *gui_screen_game_options_delete_async_abi)(int controller_index, const unsigned short *path, int file_type,
     c_synchronized_long *completion, c_synchronized_long *done, c_synchronized_long *status);
 
-// @address 0x4d4a40 ?delete_variant_file@c_gui_screen_game_options@@IAA_NPB_W@Z
+// @address 0x4ecec8 ?delete_variant_file@c_gui_screen_game_options@@IAA_NPB_W@Z
 bool c_gui_screen_game_options::delete_variant_file(const wchar_t *path)
 {
     int file_type = game_engine_index_to_saved_game_file_type((e_game_engine_type)m_original_variant.engine_type);
@@ -1058,7 +1058,7 @@ static bool gui_screen_game_options_saved_game_variant_file_already_exists(c_gui
     return result;
 }
 
-// @address 0x4d4f40 ?handle_dialog_result@c_gui_screen_game_options@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4ed3c8 ?handle_dialog_result@c_gui_screen_game_options@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_gui_screen_game_options::handle_dialog_result(const c_dialog_result_message *message)
 {
     long action = -1;
@@ -1195,7 +1195,7 @@ static __forceinline bool gui_screen_game_options_can_edit()
     return allowed;
 }
 
-// @address 0x4d5cb0 ?propagate_changes_to_variant_without_saving@c_gui_screen_game_options@@IAAXW4e_controller_index@@@Z
+// @address 0x4ee138 ?propagate_changes_to_variant_without_saving@c_gui_screen_game_options@@IAAXW4e_controller_index@@@Z
 void c_gui_screen_game_options::propagate_changes_to_variant_without_saving(e_controller_index controller)
 {
     const c_game_variant *session_variant = user_interface_game_settings_get_game_variant();
@@ -1229,7 +1229,7 @@ static __forceinline long gui_screen_game_options_synchronized_read(const c_sync
     return result;
 }
 
-// @address 0x4d4150 ?update@c_gui_screen_game_options@@UAAXK@Z
+// @address 0x4ec5d8 ?update@c_gui_screen_game_options@@UAAXK@Z
 void c_gui_screen_game_options::update(unsigned long current_milliseconds)
 {
     switch (m_operation)
@@ -1264,7 +1264,7 @@ void c_gui_screen_game_options::update(unsigned long current_milliseconds)
         m_dialog_result = 0;
         break;
     default:
-        // match: 0x4d4150: unreachable hint omits dead branch check
+        // match: 0x4ec5d8: unreachable hint omits dead branch check
         __assume(0);
     }
 
@@ -1280,7 +1280,7 @@ void c_gui_screen_game_options::update(unsigned long current_milliseconds)
     c_gui_screen_widget::update(current_milliseconds);
 }
 
-// @address 0x4d42c0 ?update_save_operation@c_gui_screen_game_options@@QAAXXZ
+// @address 0x4ec748 ?update_save_operation@c_gui_screen_game_options@@QAAXXZ
 void c_gui_screen_game_options::update_save_operation()
 {
     bool completed = false;
@@ -1333,7 +1333,7 @@ void c_gui_screen_game_options::update_save_operation()
 
 
 
-// @address 0x4d5d90 ?propagate_changes_from_newly_created_game_variant_file@c_gui_screen_game_options@@IAAXW4e_controller_index@@J@Z
+// @address 0x4ee218 ?propagate_changes_from_newly_created_game_variant_file@c_gui_screen_game_options@@IAAXW4e_controller_index@@J@Z
 void c_gui_screen_game_options::propagate_changes_from_newly_created_game_variant_file(e_controller_index controller, long content_item_index)
 {
     const c_content_catalogue *catalogue = (const c_content_catalogue *)&content_catalogues().catalogues[controller];
@@ -1378,7 +1378,7 @@ static __forceinline void gui_screen_game_options_finish_editing_setting(c_gui_s
     screen->m_editing_parameter = -1;
 }
 
-// @address 0x4d5ed8 ?back_out_from_current_editing_category@c_gui_screen_game_options@@IAA_NW4e_controller_index@@@Z
+// @address 0x4ee360 ?back_out_from_current_editing_category@c_gui_screen_game_options@@IAA_NW4e_controller_index@@@Z
 bool c_gui_screen_game_options::back_out_from_current_editing_category(enum e_controller_index controller_index)
 {
     bool result = true;
@@ -1432,7 +1432,7 @@ bool c_gui_screen_game_options::back_out_from_current_editing_category(enum e_co
     return result;
 }
 
-// @address 0x4d5b30 ?handle_controller_input_message@c_gui_screen_game_options@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4edfb8 ?handle_controller_input_message@c_gui_screen_game_options@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_game_options::handle_controller_input_message(class c_controller_input_message const *p0)
 {
     const c_controller_input_message *message = p0;
@@ -1534,7 +1534,7 @@ static __forceinline void gui_screen_game_options_set_variant_author(c_gui_scree
     game_engine_variant_set_metadata((s_game_engine_base_variant_metadata_view *)base, &metadata);
 }
 
-// @address 0x4d5278 ?handle_list_item_chosen@c_gui_screen_game_options@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4ed700 ?handle_list_item_chosen@c_gui_screen_game_options@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_game_options::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -1697,7 +1697,7 @@ bool c_gui_screen_game_options::handle_list_item_chosen(
 }
 
 
-// @address 0x4d4430 ?update_save_as_new_operation@c_gui_screen_game_options@@QAAXXZ
+// @address 0x4ec8b8 ?update_save_as_new_operation@c_gui_screen_game_options@@QAAXXZ
 void c_gui_screen_game_options::update_save_as_new_operation()
 {
     bool finished = false;
@@ -1890,7 +1890,7 @@ void c_gui_screen_game_options::update_save_as_new_operation()
 
 
 
-// @address 0x4d4b18 ?update_rename_operation@c_gui_screen_game_options@@QAAXXZ
+// @address 0x4ecfa0 ?update_rename_operation@c_gui_screen_game_options@@QAAXXZ
 void c_gui_screen_game_options::update_rename_operation()
 {
     bool finished = false;

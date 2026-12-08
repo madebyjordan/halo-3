@@ -1,16 +1,16 @@
 // interfacelibxbox/gui_screen_matchmaking_searching.obj: from the records 0x4d9498 0x4d94b0 0x4d9568 0x4d9638 0x4d96e8 0x4d97a0 0x4d9870 0x4d98f0 0x4d99b0 0x4d9a38 0x4d9ac8 0x4d9b58 0x4d9bf0 0x4d9c78 0x4d9d10 0x4d9dc8 0x4d9ee0 0x4da418 0x4da478 0x4da550 0x4da840 0x4dab48 0x4dae10 0x4db0d0 0x4db1d0 0x4db278 0x4db438 0x4db578
 // @flags /TP /O2 /Oc
-// @address 0x4d9870 ?parse_xml_hopper_name@@YA_NPAXPA_WJ@Z
-// @address 0x4da418 ?post_initialize@c_gui_screen_matchmaking_searching@@UAAXXZ
-// @address 0x4d98f0 ?parse_xml_hopper_population@@YA_NPAXPA_WJ@Z
-// @address 0x4d99b0 ?parse_xml_current_players@@YA_NPAXPA_WJ@Z
-// @address 0x4d9d10 ?parse_xml_search_preference@@YA_NPAXPA_WJ@Z
-// @address 0x4d9dc8 ?parse_xml_party_leader@@YA_NPAXPA_WJ@Z
-// @address 0x4da840 ?update_status@c_gui_screen_matchmaking_searching@@AAAXXZ
-// @address 0x4d9ee0 ?initialize@c_gui_screen_matchmaking_searching@@UAAXXZ
-// @address 0x4db1d0 ?handle_dialog_result@c_gui_screen_matchmaking_searching@@UAA_NPBVc_dialog_result_message@@@Z
-// @address 0x4dae10 ?update_ping_pong@c_gui_screen_matchmaking_searching@@AAAXXZ
-// @address 0x4db0d0 ?update_progress@c_gui_screen_matchmaking_searching@@AAAXK@Z
+// @address 0x4f1c70 ?parse_xml_hopper_name@@YA_NPAXPA_WJ@Z
+// @address 0x4f2818 ?post_initialize@c_gui_screen_matchmaking_searching@@UAAXXZ
+// @address 0x4f1cf0 ?parse_xml_hopper_population@@YA_NPAXPA_WJ@Z
+// @address 0x4f1db0 ?parse_xml_current_players@@YA_NPAXPA_WJ@Z
+// @address 0x4f2110 ?parse_xml_search_preference@@YA_NPAXPA_WJ@Z
+// @address 0x4f21c8 ?parse_xml_party_leader@@YA_NPAXPA_WJ@Z
+// @address 0x4f2bf8 ?update_status@c_gui_screen_matchmaking_searching@@AAAXXZ
+// @address 0x4f22e0 ?initialize@c_gui_screen_matchmaking_searching@@UAAXXZ
+// @address 0x4f35a0 ?handle_dialog_result@c_gui_screen_matchmaking_searching@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4f31e0 ?update_ping_pong@c_gui_screen_matchmaking_searching@@AAAXXZ
+// @address 0x4f34a0 ?update_progress@c_gui_screen_matchmaking_searching@@AAAXK@Z
 
 #include "interface/gui_render_data_size_types.h"
 #include "interface/user_interface_matchmaking_progress.h"
@@ -100,7 +100,7 @@ static __forceinline void gui_screen_matchmaking_searching_delete_data(c_gui_dat
     user_interface_free(data);
 }
 
-// @address 0xf11308 g_network_life_cycle_globals
+// @address 0xf6db48 g_network_life_cycle_globals
 
 
 static __forceinline bool gui_screen_matchmaking_searching_get_squad(c_network_session **session)
@@ -126,7 +126,7 @@ static __forceinline const c_game_results *gui_screen_matchmaking_searching_fina
     return results;
 }
 
-// @address 0x4d94b0 ?parse_xml_their_skill_range@@YA_NPAXPA_WJ@Z
+// @address 0x4f18b0 ?parse_xml_their_skill_range@@YA_NPAXPA_WJ@Z
 bool parse_xml_their_skill_range(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -148,7 +148,7 @@ bool parse_xml_their_skill_range(void *context, wchar_t *buffer, long buffer_len
     return success;
 }
 
-// @address 0x4d9568 ?parse_xml_their_skill_dynamic@@YA_NPAXPA_WJ@Z
+// @address 0x4f1968 ?parse_xml_their_skill_dynamic@@YA_NPAXPA_WJ@Z
 bool parse_xml_their_skill_dynamic(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -176,7 +176,7 @@ bool parse_xml_their_skill_dynamic(void *context, wchar_t *buffer, long buffer_l
     return success;
 }
 
-// @address 0x4d9638 ?parse_xml_their_size_minimum@@YA_NPAXPA_WJ@Z
+// @address 0x4f1a38 ?parse_xml_their_size_minimum@@YA_NPAXPA_WJ@Z
 bool parse_xml_their_size_minimum(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -198,7 +198,7 @@ bool parse_xml_their_size_minimum(void *context, wchar_t *buffer, long buffer_le
     return success;
 }
 
-// @address 0x4d96e8 ?parse_xml_their_size_range@@YA_NPAXPA_WJ@Z
+// @address 0x4f1ae8 ?parse_xml_their_size_range@@YA_NPAXPA_WJ@Z
 bool parse_xml_their_size_range(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -220,7 +220,7 @@ bool parse_xml_their_size_range(void *context, wchar_t *buffer, long buffer_leng
     return success;
 }
 
-// @address 0x4d97a0 ?parse_xml_their_size_dynamic@@YA_NPAXPA_WJ@Z
+// @address 0x4f1ba0 ?parse_xml_their_size_dynamic@@YA_NPAXPA_WJ@Z
 bool parse_xml_their_size_dynamic(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -311,7 +311,7 @@ static bool parse_xml_current_players(void *context, wchar_t *buffer, long buffe
     return success;
 }
 
-// @address 0x4d9a38 ?parse_xml_games_found@@YA_NPAXPA_WJ@Z
+// @address 0x4f1e38 ?parse_xml_games_found@@YA_NPAXPA_WJ@Z
 bool parse_xml_games_found(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -329,7 +329,7 @@ bool parse_xml_games_found(void *context, wchar_t *buffer, long buffer_length)
     return success;
 }
 
-// @address 0x4d9ac8 ?parse_xml_possible_matches@@YA_NPAXPA_WJ@Z
+// @address 0x4f1ec8 ?parse_xml_possible_matches@@YA_NPAXPA_WJ@Z
 bool parse_xml_possible_matches(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -347,7 +347,7 @@ bool parse_xml_possible_matches(void *context, wchar_t *buffer, long buffer_leng
     return success;
 }
 
-// @address 0x4d9b58 ?parse_xml_need_more_player_count@@YA_NPAXPA_WJ@Z
+// @address 0x4f1f58 ?parse_xml_need_more_player_count@@YA_NPAXPA_WJ@Z
 bool parse_xml_need_more_player_count(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -366,7 +366,7 @@ bool parse_xml_need_more_player_count(void *context, wchar_t *buffer, long buffe
     return success;
 }
 
-// @address 0x4d9c78 ?parse_xml_want_more_player_count@@YA_NPAXPA_WJ@Z
+// @address 0x4f2078 ?parse_xml_want_more_player_count@@YA_NPAXPA_WJ@Z
 bool parse_xml_want_more_player_count(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -385,7 +385,7 @@ bool parse_xml_want_more_player_count(void *context, wchar_t *buffer, long buffe
     return success;
 }
 
-// @address 0x4d9bf0 ?parse_xml_give_up_timer@@YA_NPAXPA_WJ@Z
+// @address 0x4f1ff0 ?parse_xml_give_up_timer@@YA_NPAXPA_WJ@Z
 bool parse_xml_give_up_timer(void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -553,7 +553,7 @@ __forceinline long gui_screen_matchmaking_searching_tip_downloader::get_data(con
     return status;
 }
 
-// @address 0x4dab48 ?update_tips@c_gui_screen_matchmaking_searching@@AAAXXZ
+// @address 0x4f2f00 ?update_tips@c_gui_screen_matchmaking_searching@@AAAXXZ
 void c_gui_screen_matchmaking_searching::update_tips()
 {
     s_network_http_buffer_url url;
@@ -580,7 +580,7 @@ void c_gui_screen_matchmaking_searching::update_tips()
             for (;;) {
                 random_seed_next(get_local_random_seed_address());
                 unsigned short random = (unsigned short)(*get_local_random_seed_address() >> 16);
-                // match: 0x4dab48: retain the unsigned word range for branch lowering.
+                // match: 0x4f2f00: retain the unsigned word range for branch lowering.
                 __assume(random < 0x10000);
                 long candidate = random >> 11;
                 if (candidate != m_tip_index) {
@@ -612,7 +612,7 @@ void c_gui_screen_matchmaking_searching::update_tips()
     }
 }
 
-// @address 0x4da550 ?update@c_gui_screen_matchmaking_searching@@UAAXK@Z
+// @address 0x4f2908 ?update@c_gui_screen_matchmaking_searching@@UAAXK@Z
 
 void c_gui_screen_matchmaking_searching::update(unsigned long time)
 {
@@ -624,7 +624,7 @@ void c_gui_screen_matchmaking_searching::update(unsigned long time)
     s_life_cycle_matchmaking_progress progress;
     network_life_cycle_get_matchmaking_progress(&progress);
     g_user_interface_matchmaking_progress = progress;
-    // match: 0x4da550: retain the qualified load without reinterpreting the progress field.
+    // match: 0x4f2908: retain the qualified load without reinterpreting the progress field.
     state = static_cast<volatile long &>(progress.type);
     if (state == 1 || state == 2 || state == 3)
         m_matchmaking_progress = progress;
@@ -719,7 +719,7 @@ void c_gui_screen_matchmaking_searching::post_initialize()
     }
 }
 
-// @address 0x4da478 ?initialize_datasource@c_gui_screen_matchmaking_searching@@UAAXXZ
+// @address 0x4f4778 ?initialize_datasource@c_gui_screen_matchmaking_searching@@UAAXXZ
 
 void c_gui_screen_matchmaking_searching::initialize_datasource()
 {
@@ -819,13 +819,13 @@ void c_gui_screen_matchmaking_searching::update_progress(unsigned long time)
     }
 }
 
-// @address 0x4a8e80 ?dispose@c_gui_screen_matchmaking_searching@@UAAXXZ
+// @address 0x4c0818 ?dispose@c_gui_screen_matchmaking_searching@@UAAXXZ
 void c_gui_screen_matchmaking_searching::dispose()
 {
     c_gui_screen_widget::dispose();
 }
 
-// @address 0x4cbb48 ?create_list_widget@c_gui_screen_matchmaking_searching@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
+// @address 0x4f2878 ?create_list_widget@c_gui_screen_matchmaking_searching@@UAAPAVc_gui_list_widget@@PBUs_list_widget_block@@@Z
 c_gui_list_widget *c_gui_screen_matchmaking_searching::create_list_widget(const s_list_widget_block *definition)
 {
     if (definition->definition.core.name == _matchmaking_searching_string_roster) {
@@ -840,7 +840,7 @@ c_gui_list_widget *c_gui_screen_matchmaking_searching::create_list_widget(const 
     return 0;
 }
 
-// @address 0x499198 ?get_render_data_size@c_gui_screen_matchmaking_searching@@MAA?AW4e_render_data_size@@XZ
+// @address 0x4b0488 ?get_render_data_size@c_gui_screen_matchmaking_searching@@MAA?AW4e_render_data_size@@XZ
 e_render_data_size c_gui_screen_matchmaking_searching::get_render_data_size()
 {
     return k_render_data_size_large;
@@ -872,7 +872,7 @@ bool c_gui_screen_matchmaking_searching::handle_dialog_result(const c_dialog_res
     return dialog_handled;
 }
 
-// @address 0x4db438 ?handle_list_item_chosen@c_gui_screen_matchmaking_searching@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4f3808 ?handle_list_item_chosen@c_gui_screen_matchmaking_searching@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_matchmaking_searching::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *list_item, c_gui_data *data)
 {
@@ -910,7 +910,7 @@ bool c_gui_screen_matchmaking_searching::handle_list_item_chosen(
     return handled;
 }
 
-// @address 0x4db578 ?parse_xml_matchmaking_searching_callback@@YA_NW4e_parse_xml_stat@@PAXPA_WJ@Z
+// @address 0x4f3948 ?parse_xml_matchmaking_searching_callback@@YA_NW4e_parse_xml_stat@@PAXPA_WJ@Z
 bool parse_xml_matchmaking_searching_callback(e_parse_xml_stat parse_xml_stat, void *context, wchar_t *buffer, long buffer_length)
 {
     c_gui_screen_matchmaking_searching *screen = (c_gui_screen_matchmaking_searching *)context;
@@ -1022,7 +1022,7 @@ bool parse_xml_matchmaking_searching_callback(e_parse_xml_stat parse_xml_stat, v
             }
             break;
         default:
-            // match: 0x4db578: unreachable hint omits dead branch check
+            // match: 0x4f3948: unreachable hint omits dead branch check
             __assume(0);
         }
         if (text.length() > 0) {
@@ -1033,7 +1033,7 @@ bool parse_xml_matchmaking_searching_callback(e_parse_xml_stat parse_xml_stat, v
     return success;
 }
 
-// @address 0x4d9498 ?parse_xml_their_skill_minimum@@YA_NPAXPA_WJ@Z
+// @address 0x4f1898 ?parse_xml_their_skill_minimum@@YA_NPAXPA_WJ@Z
 bool parse_xml_their_skill_minimum(void *context, wchar_t *buffer, long buffer_length)
 {
     return parse_xml_matchmaking_searching_callback(_parse_xml_their_skill_minimum, context, buffer, buffer_length);
@@ -1041,7 +1041,7 @@ bool parse_xml_their_skill_minimum(void *context, wchar_t *buffer, long buffer_l
 
 class c_game_results;
 
-// @address 0x4db278 ?handle_controller_input_message@c_gui_screen_matchmaking_searching@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4f3648 ?handle_controller_input_message@c_gui_screen_matchmaking_searching@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_matchmaking_searching::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;

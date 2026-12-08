@@ -1,13 +1,13 @@
 // hkcollide/hkTransformShape.obj: from the records 0x625268 0x625280 0x625310 0x625318 0x625350 0x625360 0x6253a0 0x625450 0x6254c0 0x625598 0x6256e8
 // @flags /TP /O2 /Oc
-// @address 0x6253a0 ??0phys_transform_shape@@QAA@PBVphys_shape@@ABVphys_transform@@@Z
+// @address 0x63b680 ??0phys_transform_shape@@QAA@PBVphys_shape@@ABVphys_transform@@@Z
 #include "phys/phys_base.h"
-// @address 0x625318 ?fixup_loaded_transform_shape@@YAXPAX@Z
-// @address 0x625360 ?set_transform@phys_transform_shape@@QAAXABVphys_transform@@@Z
-// @address 0x625450 ?get_aabb_impl@phys_transform_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x625280 ?gather_memory_stats@phys_transform_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x625310 ?get_shape_container@phys_transform_shape@@UBAPBVphys_shape_container@@XZ
-// @address 0x625350 ?get_transform_shape_vtable@@YAPBXXZ
+// @address 0x63b5f8 ?fixup_loaded_transform_shape@@YAXPAX@Z
+// @address 0x63b640 ?set_transform@phys_transform_shape@@QAAXABVphys_transform@@@Z
+// @address 0x63b730 ?get_aabb_impl@phys_transform_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x63b560 ?gather_memory_stats@phys_transform_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x63b5f0 ?get_shape_container@phys_transform_shape@@UBAPBVphys_shape_container@@XZ
+// @address 0x63b630 ?get_transform_shape_vtable@@YAPBXXZ
 #include <vectorintrinsics.h>
 #include "phys/phys_collide.h"
 #include "phys/phys_statistics_collector.h"
@@ -49,8 +49,8 @@ __forceinline void phys_transform_shape::set_transform(const phys_transform &tra
     m_rotation.set(m_body_transform.get_rotation());
 }
 
-// @address 0x6254c0 ?get_max_projection@phys_transform_shape@@UBAMABVphys_vec4@@@Z
-// @address 0x6256e8 ?trace_ray_with_collector@phys_transform_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x63b7a0 ?get_max_projection@phys_transform_shape@@UBAMABVphys_vec4@@@Z
+// @address 0x63b9c8 ?trace_ray_with_collector@phys_transform_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
 
 phys_transform_shape::phys_transform_shape(const phys_shape *bounding_child_shape, const phys_transform &transform)
     : phys_shape(PHYS_SHAPE_TRANSFORM), m_child_container(bounding_child_shape)
@@ -85,7 +85,7 @@ float phys_transform_shape::get_max_projection(const phys_vec4 &direction) const
     return projection;
 }
 
-// @address 0x625598 ?trace_ray_impl@phys_transform_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x63b878 ?trace_ray_impl@phys_transform_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_transform_shape::trace_ray_impl(const phys_ray_input &input, phys_ray_output &output) const
 {
     phys_ray_input child_space_ray_input = input;
@@ -116,7 +116,7 @@ void phys_transform_shape::trace_ray_with_collector(const phys_ray_input &input,
     get_child_shape()->trace_ray_with_collector(child_space_ray_input, child_proxy, collector);
 }
 
-// @address 0x625268 ?destroy_loaded_transform_shape@@YAXPAX@Z
+// @address 0x63bc78 ?destroy_loaded_transform_shape@@YAXPAX@Z
 void destroy_loaded_transform_shape(void *p)
 {
     static_cast<phys_transform_shape *>(p)->~phys_transform_shape();

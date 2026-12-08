@@ -11,7 +11,7 @@
 #include "interface/gui_widget_navigation.h"
 #include "interface/gui_screens/start_menu/start_menu_string_ids.h"
 #include "interface/user_interface_utilities.h"
-// @address 0x4ba118 ?post_initialize@c_start_menu_settings_appearance@@UAAXXZ
+// @address 0x4d1ec0 ?post_initialize@c_start_menu_settings_appearance@@UAAXXZ
 void c_start_menu_settings_appearance::post_initialize()
 {
     c_gui_screen_widget::post_initialize();
@@ -31,7 +31,7 @@ void c_start_menu_settings_appearance::post_initialize()
     }
 }
 
-// @address 0x4bc288 ?update_render_state@c_start_menu_settings_appearance@@UAAXK@Z
+// @address 0x4d4638 ?update_render_state@c_start_menu_settings_appearance@@UAAXK@Z
 void c_start_menu_settings_appearance::update_render_state(unsigned long current_milliseconds) {
     e_controller_index controller_index = get_any_responding_controller();
     long color = controller_get(controller_index)->player_profile.customization.primary_change_color;

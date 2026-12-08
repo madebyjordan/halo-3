@@ -1,16 +1,16 @@
 // blamlibxbox/retail_minidump_info_provider.obj: from the records 0x2aa098 0x2aa108 0x2aa178 0x2aa1e0 0x2aa2e8 0x2aa320 0x2aa398 0x2aa500 0x2aa518 0x2aa528 0x2aa5c0 0x2aa678 0x2aa718 0x2aa758 0x2aa7a8 0x2aa7b0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x589ef0 SuspendThread
-// @address 0x6f2d98 xenon_minidump_enumerate_thread_handles
-// @address 0x6f2e60 xenon_minidump_get_thread_handle
-// @address 0x6f2eb0 xenon_minidump_get_thread_information
-// @address 0x6f2f68 xenon_minidump_get_thread_context
-// @address 0x6f30a8 xenon_minidump_get_loaded_module_count
-// @address 0x6f3108 xenon_minidump_get_module_info
-// @address 0x6f3200 tag_resource_cache_module_section_count
-// @address 0x6f3250 tag_resource_cache_module_get_section
-// @address 0x6f32f0 tag_resource_cache_next_readable_memory_range
+// @address 0x5a0090 SuspendThread
+// @address 0x708f60 xenon_minidump_enumerate_thread_handles
+// @address 0x709028 xenon_minidump_get_thread_handle
+// @address 0x709078 xenon_minidump_get_thread_information
+// @address 0x709130 xenon_minidump_get_thread_context
+// @address 0x709270 xenon_minidump_get_loaded_module_count
+// @address 0x7092d0 xenon_minidump_get_module_info
+// @address 0x7093c8 tag_resource_cache_module_section_count
+// @address 0x709418 tag_resource_cache_module_get_section
+// @address 0x7094b8 tag_resource_cache_next_readable_memory_range
 
 #include <xtl.h>
 #include <string.h>
@@ -51,18 +51,18 @@ static __forceinline bool address_is_user_memory(unsigned long address)
     return result;
 }
 
-// @address 0x42d380 ?minidump_begin@c_retail_minidump_info_provider@@UAA_NPAU_EXCEPTION_POINTERS@@@Z
+// @address 0x55a910 ?minidump_begin@c_retail_minidump_info_provider@@UAA_NPAU_EXCEPTION_POINTERS@@@Z
 bool c_retail_minidump_info_provider::minidump_begin(_EXCEPTION_POINTERS *)
 {
     return true;
 }
 
-// @address 0x5bec98 ?minidump_end@c_retail_minidump_info_provider@@UAAXXZ
+// @address 0x233de8 ?minidump_end@c_retail_minidump_info_provider@@UAAXXZ
 void c_retail_minidump_info_provider::minidump_end()
 {
 }
 
-// @address 0x2aa098 ?suspend_non_calling_threads@c_retail_minidump_info_provider@@UAAXXZ
+// @address 0x2bf980 ?suspend_non_calling_threads@c_retail_minidump_info_provider@@UAAXXZ
 void c_retail_minidump_info_provider::suspend_non_calling_threads()
 {
     unsigned int i;
@@ -78,7 +78,7 @@ void c_retail_minidump_info_provider::suspend_non_calling_threads()
     }
 }
 
-// @address 0x2aa108 ?resume_non_calling_threads@c_retail_minidump_info_provider@@UAAXXZ
+// @address 0x2bf9f0 ?resume_non_calling_threads@c_retail_minidump_info_provider@@UAAXXZ
 void c_retail_minidump_info_provider::resume_non_calling_threads()
 {
     unsigned int i;
@@ -94,17 +94,17 @@ void c_retail_minidump_info_provider::resume_non_calling_threads()
     }
 }
 
-// @address 0x5bec98 ?begin_thread_dump@c_retail_minidump_info_provider@@UAAXXZ
+// @address 0x233de8 ?begin_thread_dump@c_retail_minidump_info_provider@@UAAXXZ
 void c_retail_minidump_info_provider::begin_thread_dump()
 {
 }
 
-// @address 0x5bec98 ?end_thread_dump@c_retail_minidump_info_provider@@UAAXXZ
+// @address 0x233de8 ?end_thread_dump@c_retail_minidump_info_provider@@UAAXXZ
 void c_retail_minidump_info_provider::end_thread_dump()
 {
 }
 
-// @address 0x2aa178 ?get_thread_id_array@c_retail_minidump_info_provider@@UAAXPAKK0@Z
+// @address 0x2bfa60 ?get_thread_id_array@c_retail_minidump_info_provider@@UAAXPAKK0@Z
 void c_retail_minidump_info_provider::get_thread_id_array(unsigned long *ids, unsigned long maximum, unsigned long *count)
 {
     unsigned int thread_count;
@@ -123,7 +123,7 @@ void c_retail_minidump_info_provider::get_thread_id_array(unsigned long *ids, un
     }
 }
 
-// @address 0x2aa1e0 ?get_thread_information@c_retail_minidump_info_provider@@UAAXKPAUs_thread_information@@@Z
+// @address 0x2bfac8 ?get_thread_information@c_retail_minidump_info_provider@@UAAXKPAUs_thread_information@@@Z
 void c_retail_minidump_info_provider::get_thread_information(unsigned long id, s_thread_information *info)
 {
     if (info) {
@@ -178,14 +178,14 @@ void c_retail_minidump_info_provider::get_thread_information(unsigned long id, s
     }
 }
 
-// @address 0x2aa2e8 ?get_loaded_module_count@c_retail_minidump_info_provider@@UAAXPAK@Z
+// @address 0x2bfbd0 ?get_loaded_module_count@c_retail_minidump_info_provider@@UAAXPAK@Z
 void c_retail_minidump_info_provider::get_loaded_module_count(unsigned long *count)
 {
     if (count)
         *count = static_cast<unsigned long>(xenon_minidump_get_loaded_module_count());
 }
 
-// @address 0x2aa320 ?get_loaded_module@c_retail_minidump_info_provider@@UAAXKPAU_MINIDUMP_MODULE@@@Z
+// @address 0x2bfc08 ?get_loaded_module@c_retail_minidump_info_provider@@UAAXKPAU_MINIDUMP_MODULE@@@Z
 void c_retail_minidump_info_provider::get_loaded_module(unsigned long index, _MINIDUMP_MODULE *module)
 {
     s_xenon_minidump_module_info info = {0};
@@ -206,7 +206,7 @@ static __forceinline void replace_extension(char *extension, const char *replace
     }
 }
 
-// @address 0x2aa398 ?get_loaded_module_name@c_retail_minidump_info_provider@@UAAXKPADK@Z
+// @address 0x2bfc80 ?get_loaded_module_name@c_retail_minidump_info_provider@@UAAXKPADK@Z
 void c_retail_minidump_info_provider::get_loaded_module_name(unsigned long index, char *name, unsigned long size)
 {
     if (name)
@@ -244,25 +244,25 @@ void c_retail_minidump_info_provider::get_loaded_module_name(unsigned long index
     }
 }
 
-// @address 0x5bec98 ?update_exception_information@c_retail_minidump_info_provider@@UAAXPAUMINIDUMP_EXCEPTION_STREAM@@@Z
+// @address 0x233de8 ?update_exception_information@c_retail_minidump_info_provider@@UAAXPAUMINIDUMP_EXCEPTION_STREAM@@@Z
 void c_retail_minidump_info_provider::update_exception_information(MINIDUMP_EXCEPTION_STREAM *)
 {
 }
 
-// @address 0x2aa500 ?start_committed_region_query@c_retail_minidump_info_provider@@UAA_NXZ
+// @address 0x2bfde8 ?start_committed_region_query@c_retail_minidump_info_provider@@UAA_NXZ
 bool c_retail_minidump_info_provider::start_committed_region_query()
 {
     m_committed_region_address = 0;
     return true;
 }
 
-// @address 0x2aa518 ?end_committed_region_query@c_retail_minidump_info_provider@@UAAXXZ
+// @address 0x2bfe00 ?end_committed_region_query@c_retail_minidump_info_provider@@UAAXXZ
 void c_retail_minidump_info_provider::end_committed_region_query()
 {
     m_committed_region_address = 0;
 }
 
-// @address 0x2aa528 ?get_committed_region_count@c_retail_minidump_info_provider@@UAAXPAK@Z
+// @address 0x2bfe10 ?get_committed_region_count@c_retail_minidump_info_provider@@UAAXPAK@Z
 void c_retail_minidump_info_provider::get_committed_region_count(unsigned long *count)
 {
     if (count == 0)
@@ -278,7 +278,7 @@ void c_retail_minidump_info_provider::get_committed_region_count(unsigned long *
     }
 }
 
-// @address 0x2aa5c0 ?get_next_committed_region_info@c_retail_minidump_info_provider@@UAA_NPAK0@Z
+// @address 0x2bfea8 ?get_next_committed_region_info@c_retail_minidump_info_provider@@UAA_NPAK0@Z
 bool c_retail_minidump_info_provider::get_next_committed_region_info(unsigned long *base, unsigned long *size)
 {
     bool found = false;
@@ -305,13 +305,13 @@ bool c_retail_minidump_info_provider::get_next_committed_region_info(unsigned lo
     return found;
 }
 
-// @address 0x42d380 ?should_resolve_memory@c_retail_minidump_info_provider@@UAA_NXZ
+// @address 0x55a910 ?should_resolve_memory@c_retail_minidump_info_provider@@UAA_NXZ
 bool c_retail_minidump_info_provider::should_resolve_memory()
 {
     return true;
 }
 
-// @address 0x2aa678 ?resolve_memory@c_retail_minidump_info_provider@@UAA_NPBXKPAXPAK@Z
+// @address 0x2bff60 ?resolve_memory@c_retail_minidump_info_provider@@UAA_NPBXKPAXPAK@Z
 bool c_retail_minidump_info_provider::resolve_memory(const void *source, unsigned long size, void *destination, unsigned long *resolved_size)
 {
     bool result = false;
@@ -328,7 +328,7 @@ bool c_retail_minidump_info_provider::resolve_memory(const void *source, unsigne
     return result;
 }
 
-// @address 0x2aa758 ?start_module_section_memory_query@c_retail_minidump_info_provider@@UAA_NK@Z
+// @address 0x2c0040 ?start_module_section_memory_query@c_retail_minidump_info_provider@@UAA_NK@Z
 bool c_retail_minidump_info_provider::start_module_section_memory_query(unsigned long module)
 {
     memset(&m_sections, 0, sizeof(m_sections));
@@ -337,13 +337,13 @@ bool c_retail_minidump_info_provider::start_module_section_memory_query(unsigned
     return true;
 }
 
-// @address 0x2aa7a8 ?end_module_section_memory_query@c_retail_minidump_info_provider@@UAAXXZ
+// @address 0x2c0090 ?end_module_section_memory_query@c_retail_minidump_info_provider@@UAAXXZ
 void c_retail_minidump_info_provider::end_module_section_memory_query()
 {
     csmemset(&m_sections, sizeof(m_sections), 0);
 }
 
-// @address 0x2aa718 ?get_loaded_module_section_count@c_retail_minidump_info_provider@@UAAXKPAK@Z
+// @address 0x2c0000 ?get_loaded_module_section_count@c_retail_minidump_info_provider@@UAAXKPAK@Z
 void c_retail_minidump_info_provider::get_loaded_module_section_count(unsigned long module, unsigned long *count)
 {
     if (count != 0)
@@ -352,7 +352,7 @@ void c_retail_minidump_info_provider::get_loaded_module_section_count(unsigned l
     }
 }
 
-// @address 0x2aa7b0 ?get_next_module_section_memory_info@c_retail_minidump_info_provider@@UAA_NPAK0@Z
+// @address 0x2c0098 ?get_next_module_section_memory_info@c_retail_minidump_info_provider@@UAA_NPAK0@Z
 bool c_retail_minidump_info_provider::get_next_module_section_memory_info(unsigned long *base, unsigned long *size)
 {
     bool result = false;

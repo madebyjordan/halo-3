@@ -1,12 +1,12 @@
 // blamlibxbox/saved_film_snippet.obj: from the records 0x1e1c98 0x1e20f0 0x1e2b20 0x280130 0x280198 0x3bc810
 // @flags /TP /O2 /Oc
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
-// @address 0x3bc810 ?print@?$c_static_string@$0DA@@@QAAPBDPBDZZ
-// @address 0x94e3b0 g_saved_film_timer_globals
-// @address 0x808560 g_simulation_globals
-// @address 0x11df70c g_director_globals
-// @address 0x11df8cc ?g_observer_globals@@3PAUs_player_globals@@A
-// @address 0x94e3ac g_saved_film_playback_tick
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x3d2d28 ?print@?$c_static_string@$0DA@@@QAAPBDPBDZZ
+// @address 0x970410 g_saved_film_timer_globals
+// @address 0x8295e0 g_simulation_globals
+// @address 0x1201f0c g_director_globals
+// @address 0x12020cc ?g_observer_globals@@3PAUs_player_globals@@A
+// @address 0x97040c g_saved_film_playback_tick
 #include "saved_games/saved_film_work_types.h"
 #include "memory/tls_globals.h"
 #include "camera/camera_globals.h"
@@ -38,7 +38,7 @@
 #include "game/game_state_accessors.h"
 #include "game/player_absolute_index.h"
 
-// @address 0x1e1c98 saved_film_snippet_handle_message
+// @address 0x1f1c10 saved_film_snippet_handle_message
 extern "C" void saved_film_snippet_handle_message(long message_a, long message_b, const void *message_c, long message_d)
 {
     if (g_saved_film_timer_globals.timer_limit != -1 && g_saved_film_recording_globals.state != 0)
@@ -47,7 +47,7 @@ extern "C" void saved_film_snippet_handle_message(long message_a, long message_b
         simulation_world_update_views_with_message(g_simulation_globals.world, 0, message_a, message_b);
 }
 
-// @address 0x280130 saved_film_snippet_find_last_recorded_marker
+// @address 0x291570 saved_film_snippet_find_last_recorded_marker
 extern "C" long saved_film_snippet_find_last_recorded_marker(s_saved_film_snippet_marker *markers)
 {
     long last_recorded_index = -1;
@@ -59,7 +59,7 @@ extern "C" long saved_film_snippet_find_last_recorded_marker(s_saved_film_snippe
     return last_recorded_index;
 }
 
-// @address 0x280198 saved_film_snippet_find_best_marker_for_tick
+// @address 0x2915d8 saved_film_snippet_find_best_marker_for_tick
 extern "C" long saved_film_snippet_find_best_marker_for_tick(s_saved_film_snippet_marker *markers, long tick, bool seekable_only)
 {
     long best_index = -1;
@@ -104,7 +104,7 @@ static __forceinline c_saved_film_director *saved_film_snippet_get_director(long
     return static_cast<c_saved_film_director *>(storage->get_director());
 }
 
-// @address 0x1e20f0 saved_film_snippet_set_cameras_from_states
+// @address 0x1f2068 saved_film_snippet_set_cameras_from_states
 extern "C" void saved_film_snippet_set_cameras_from_states(s_saved_film_snippet_camera *states)
 {
     int lock = ::tag_resources_lock_game();
@@ -151,7 +151,7 @@ extern "C" void saved_film_snippet_set_cameras_from_states(s_saved_film_snippet_
     ::tag_resources_unlock_game((*(long *)(&lock)));
 }
 
-// @address 0x1e2b20 ?saved_film_snippet_finished_seek@@YAXPAX@Z
+// @address 0x1f2a98 ?saved_film_snippet_finished_seek@@YAXPAX@Z
 void saved_film_snippet_finished_seek(void *finished_flag)
 {
     long tick = g_saved_film_playback_tick;

@@ -1,16 +1,16 @@
 #include "main/levels_enumeration_task.h"
 // blamlibxbox/autosave_queue.obj: from the records 0x1e5bf0 0x1e5cd0 0x1e5e18 0x1e61c0 0x1e62f8 0x1e64c8 0x2219b8 0x221a38 0x221f68 0x222208 0x2222d8 0x222338 0x222538 0x2225e8 0x2226f8 0x222978 0x222a98 0x228288 0x2283f0 0x2284d0 0x2286f8 0x228790 0x228cc0 0x228f08 0x2290f8 0x4eeb68 0x4eebb0
-// @address 0x95e608 main_game_globals
+// @address 0x980668 main_game_globals
 // @flags /TP /O2 /Oc
-// @address 0x1aed20 ?file_reference_get_name@@YAPADPBUs_file_reference@@KPADJ@Z
-// @address 0x1e81d0 ?saved_game_filename_extension_by_game_file_type@@YAPBDW4e_saved_game_file_type@@_N@Z
-// @address 0x1aec40 ?file_reference_create_from_path@@YAPAUs_file_reference@@PAU1@PBD_N@Z
-// @address 0x1b7030 ?in_use@c_controller_interface@@QBA_NXZ
-// @address 0x1ad6d0 ?file_delete@@YA_NPAUs_file_reference@@@Z
-// @address 0x1ae418 ?find_files_start@@YAXPAUs_find_file_data@@KPBUs_file_reference@@PBD@Z
-// @address 0x1ae4a0 ?find_files_end@@YAXPAUs_find_file_data@@@Z
-// @address 0x1ae500 ?find_files_next@@YA_NPAUs_find_file_data@@PAUs_file_reference@@PAUs_file_last_modification_date@@@Z
-// @address 0x1e82e8 ?saved_game_read_metadata_from_file@@YA_NPAUs_file_reference@@PAUs_saved_game_item_metadata_packed@@@Z
+// @address 0x1bed00 ?file_reference_get_name@@YAPADPBUs_file_reference@@KPADJ@Z
+// @address 0x1f8698 ?saved_game_filename_extension_by_game_file_type@@YAPBDW4e_saved_game_file_type@@_N@Z
+// @address 0x1bec20 ?file_reference_create_from_path@@YAPAUs_file_reference@@PAU1@PBD_N@Z
+// @address 0x1c6f80 ?in_use@c_controller_interface@@QBA_NXZ
+// @address 0x1bd6b0 ?file_delete@@YA_NPAUs_file_reference@@@Z
+// @address 0x1be3f8 ?find_files_start@@YAXPAUs_find_file_data@@KPBUs_file_reference@@PBD@Z
+// @address 0x1be480 ?find_files_end@@YAXPAUs_find_file_data@@@Z
+// @address 0x1be4e0 ?find_files_next@@YA_NPAUs_find_file_data@@PAUs_file_reference@@PAUs_file_last_modification_date@@@Z
+// @address 0x1f87b0 ?saved_game_read_metadata_from_file@@YA_NPAUs_file_reference@@PAUs_saved_game_item_metadata_packed@@@Z
 
 #include "saved_games/autosave_queue_types.h"
 #include "main/main_game.h"
@@ -72,7 +72,7 @@
 #include "game/game_engine_base_variant.h"
 #include "text/unicode.h"
 
-// match: 0x2286f8: the queue read calls the out-of-line CRT copy routine.
+// match: 0x2392a8: the queue read calls the out-of-line CRT copy routine.
 #pragma function(memcpy)
 
 #pragma pack(push, 4)
@@ -186,7 +186,7 @@ typedef c_gui_saved_film_subitem_datasource s_autosave_queue_owner;
 typedef char saved_game_queue_owner_category_offset[(sizeof(void *) != 4 || ((offsetof(s_autosave_queue_owner, category) == 0x19b9c))) ? 1 : -1];
 typedef char saved_game_queue_owner_queue_offset[(sizeof(void *) != 4 || ((offsetof(s_autosave_queue_owner, async) == 0x19ba8))) ? 1 : -1];
 
-// @address 0x1e61c0 levels_delete_flagged_levels
+// @address 0x1f65e0 levels_delete_flagged_levels
 extern "C" void levels_delete_flagged_levels(void)
 {
     c_data_iterator<s_datum> iterator;
@@ -210,7 +210,7 @@ extern "C" void levels_delete_flagged_levels(void)
     }
 }
 
-// @address 0x1e62f8 levels_load_campaign_file
+// @address 0x1f6718 levels_load_campaign_file
 extern "C" void levels_load_campaign_file(s_file_reference *file, const char *map_directory, bool downloadable)
 {
     bool valid = false;
@@ -247,7 +247,7 @@ extern "C" void levels_load_campaign_file(s_file_reference *file, const char *ma
     }
 }
 
-// @address 0x1e64c8 levels_load_mapinfo_file
+// @address 0x1f68e8 levels_load_mapinfo_file
 extern "C" void levels_load_mapinfo_file(s_file_reference *file, const char *map_directory, bool downloadable)
 {
     bool valid = false;
@@ -286,7 +286,7 @@ extern "C" void levels_load_mapinfo_file(s_file_reference *file, const char *map
     }
 }
 
-// @address 0x1e5bf0 levels_update_enumeration
+// @address 0x1f6010 levels_update_enumeration
 extern "C" void levels_update_enumeration(void)
 {
     unsigned char idle;
@@ -313,7 +313,7 @@ extern "C" void levels_update_enumeration(void)
     g_level_globals.enumerate_dlc_files = 0;
 }
 
-// @address 0x1e5cd0 levels_enumerate_info_files
+// @address 0x1f60f0 levels_enumerate_info_files
 extern "C" e_async_completion levels_enumerate_info_files(s_levels_enumeration_task *task)
 {
     s_file_last_modification_date modification_date;
@@ -367,9 +367,9 @@ static __forceinline long autosave_queue_next_controller_index(long controller_i
     return next;
 }
 
-// @address 0x1e5e18 ?saved_game_files_enumerate_from_autosave_queue_find_next_file@@YA_NPAUs_autosave_queue_enumeration_task@@@Z
+// @address 0x1f6238 ?saved_game_files_enumerate_from_autosave_queue_find_next_file@@YA_NPAUs_autosave_queue_enumeration_task@@@Z
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0x1e5e18: the Xbox symbol is mangled with a bool return (_N); the PC build returns e_async_completion so async_work_function reads a full-width result
+// match: 0x1f6238: the Xbox symbol is mangled with a bool return (_N); the PC build returns e_async_completion so async_work_function reads a full-width result
 bool saved_game_files_enumerate_from_autosave_queue_find_next_file(s_autosave_queue_enumeration_task *task)
 #else
 e_async_completion saved_game_files_enumerate_from_autosave_queue_find_next_file(s_autosave_queue_enumeration_task *task)
@@ -480,19 +480,19 @@ e_async_completion saved_game_files_enumerate_from_autosave_queue_find_next_file
     return task->state == 5 ? _async_completion_done : _async_completion_pending;
 }
 
-// @address 0x2219b8 autosave_queue_set_entry_name
+// @address 0x232500 autosave_queue_set_entry_name
 extern "C" inline void autosave_queue_set_entry_name(c_gui_screenshot_selected_item *entry, const wchar_t *name)
 {
     ustrnzcpy_inline(entry->m_metadata.name, name, 16);
 }
 
-// @address 0x221a38 autosave_queue_set_entry_description
+// @address 0x232580 autosave_queue_set_entry_description
 extern "C" inline void autosave_queue_set_entry_description(c_gui_screenshot_selected_item *entry, const wchar_t *description)
 {
     ustrnzcpy_inline(entry->m_metadata.description, description, 128);
 }
 
-// @address 0x4ee5e0 ?get_file_path@c_gui_screenshot_selected_item@@UBA_NPADJ@Z
+// @address 0x5083e8 ?get_file_path@c_gui_screenshot_selected_item@@UBA_NPADJ@Z
 bool c_gui_screenshot_selected_item::get_file_path(char *buffer, long size) const
 {
     const s_file_reference *reference = &file_reference;
@@ -500,7 +500,7 @@ bool c_gui_screenshot_selected_item::get_file_path(char *buffer, long size) cons
     return true;
 }
 
-// @address 0x222208 ??4c_gui_screenshot_selected_item@@QAAAAV0@ABV0@@Z
+// @address 0x232d50 ??4c_gui_screenshot_selected_item@@QAAAAV0@ABV0@@Z
 c_gui_screenshot_selected_item &c_gui_screenshot_selected_item::operator=(const c_gui_screenshot_selected_item &other)
 {
     c_gui_simple_selected_item::operator=(other);
@@ -514,7 +514,7 @@ c_gui_screenshot_selected_item &c_gui_screenshot_selected_item::operator=(const 
     return *this;
 }
 
-// @address 0x2222d8 autosave_queue_clear_entries
+// @address 0x232e20 autosave_queue_clear_entries
 extern "C" long autosave_queue_clear_entries(s_autosave_queue *queue)
 {
     long result = 0;
@@ -529,7 +529,7 @@ extern "C" long autosave_queue_clear_entries(s_autosave_queue *queue)
 }
 
 // 0x222338
-// @address 0x222338 ?autosave_queue_save_current_game_variant_to_queue@@YAJPAUs_autosave_queue@@W4e_controller_index@@@Z
+// @address 0x232e80 ?autosave_queue_save_current_game_variant_to_queue@@YAJPAUs_autosave_queue@@W4e_controller_index@@@Z
 long autosave_queue_save_current_game_variant_to_queue(struct s_autosave_queue * queue, enum e_controller_index item_index)
 {
     long result = 0;
@@ -573,7 +573,7 @@ long autosave_queue_save_current_game_variant_to_queue(struct s_autosave_queue *
     return result;
 }
 
-// @address 0x222538 autosave_queue_finish_task
+// @address 0x233180 autosave_queue_finish_task
 extern "C" void autosave_queue_finish_task(s_autosave_queue *queue)
 {
     c_content_catalogue *catalogue = (c_content_catalogue *)&content_catalogues().catalogues[queue->controller_index];
@@ -585,7 +585,7 @@ extern "C" void autosave_queue_finish_task(s_autosave_queue *queue)
     queue->content_item_index = -1;
 }
 
-// @address 0x2225e8 autosave_queue_delete_item
+// @address 0x233230 autosave_queue_delete_item
 // 0x2225e8
 extern "C" bool autosave_queue_delete_item(s_autosave_queue *queue, long item_index)
 {
@@ -613,7 +613,7 @@ extern "C" bool autosave_queue_delete_item(s_autosave_queue *queue, long item_in
     return result;
 }
 
-// @address 0x2226f8 autosave_queue_set_item_text
+// @address 0x233340 autosave_queue_set_item_text
 // 0x2226f8
 extern "C" bool autosave_queue_set_item_text(s_autosave_queue *queue, long item_index, const wchar_t *name, const wchar_t *description)
 {
@@ -658,7 +658,7 @@ extern "C" bool autosave_queue_set_item_text(s_autosave_queue *queue, long item_
 }
 
 // 0x222978
-// @address 0x222978 autosave_queue_finish_set_item_text
+// @address 0x2335c0 autosave_queue_finish_set_item_text
 extern "C" void autosave_queue_finish_set_item_text(s_autosave_queue *queue)
 {
     if (queue->busy != 4)
@@ -686,7 +686,7 @@ extern "C" void autosave_queue_finish_set_item_text(s_autosave_queue *queue)
     lock->set(0);
 }
 
-// @address 0x761554 ?g_game_state_autosave_listener@@3Vc_game_state_autosave_listener@@A
+// @address 0x781594 ?g_game_state_autosave_listener@@3Vc_game_state_autosave_listener@@A
 // Xbox uses the preinitialized listener at this address. Its vtable points to
 // the buffer-sizing routine, the shared empty body, and bitmap-storage reset.
 #if !defined(_XBOX) || defined(__clang__)
@@ -714,7 +714,7 @@ void c_game_state_autosave_listener::dispose(void *)
 c_game_state_autosave_listener g_game_state_autosave_listener;
 #endif
 
-// @address 0x222a98 autosave_queue_update
+// @address 0x2336e0 autosave_queue_update
 extern "C" void autosave_queue_update(s_autosave_queue *queue)
 {
     if (!queue->initialized) {
@@ -763,7 +763,7 @@ extern "C" void autosave_queue_update(s_autosave_queue *queue)
     autosave_queue_finish_set_item_text(queue);
 }
 
-// @address 0x2284d0 autosave_queue_save_item_remove_oldest_item_for_space
+// @address 0x239080 autosave_queue_save_item_remove_oldest_item_for_space
 extern "C" long autosave_queue_save_item_remove_oldest_item_for_space(s_async_autosave_queue_save_item_task *task)
 {
     s_saved_game_queue *queue = task->queue;
@@ -826,7 +826,7 @@ extern "C" long autosave_queue_save_item_remove_oldest_item_for_space(s_async_au
     return done;
 }
 
-// @address 0x2286f8 saved_game_queue_try_and_get_next
+// @address 0x2392a8 saved_game_queue_try_and_get_next
 extern "C" unsigned char saved_game_queue_try_and_get_next(s_saved_game_queue *queue, s_saved_game_queue_item *item)
 {
     bool result = false;
@@ -840,7 +840,7 @@ extern "C" unsigned char saved_game_queue_try_and_get_next(s_saved_game_queue *q
 }
 
 
-// @address 0x228790 saved_game_is_file_in_category
+// @address 0x239340 saved_game_is_file_in_category
 extern "C" bool saved_game_is_file_in_category(long category, const s_file_reference *reference)
 {
     s_autosave_queue_string filename;
@@ -883,7 +883,7 @@ extern "C" bool saved_game_is_file_in_category(long category, const s_file_refer
     return filename_matches && extension_matches;
 }
 
-// @address 0x2283f0 saved_game_queue_start_enumeration
+// @address 0x238fa0 saved_game_queue_start_enumeration
 extern "C" void saved_game_queue_start_enumeration(s_saved_game_queue *queue, long category)
 {
     async_block_until_done(&queue->done, simple_yield_function, 1, 0, 0, 0);
@@ -909,7 +909,7 @@ s_async_state::~s_async_state()
     async_block_until_done(&queue.done, simple_yield_function, 1, 0, 0, 0);
 }
 
-// @address 0x4eeb68 ?initialize@c_gui_saved_film_subitem_datasource@@UAA_NJ@Z
+// @address 0x508970 ?initialize@c_gui_saved_film_subitem_datasource@@UAA_NJ@Z
 bool c_gui_saved_film_subitem_datasource::initialize(long name)
 {
     m_name = name;
@@ -918,7 +918,7 @@ bool c_gui_saved_film_subitem_datasource::initialize(long name)
     return true;
 }
 
-// @address 0x4eebb0 ?dispose@c_gui_saved_film_subitem_datasource@@UAAXXZ
+// @address 0x5089b8 ?dispose@c_gui_saved_film_subitem_datasource@@UAAXXZ
 void c_gui_saved_film_subitem_datasource::dispose()
 {
     s_saved_game_queue *queue = &async.queue;
@@ -934,7 +934,7 @@ static __forceinline bool autosave_queue_find_saved_game_variants(s_saved_game_q
     return result;
 }
 
-// @address 0x228cc0 saved_game_save_current_variant
+// @address 0x239870 saved_game_save_current_variant
 extern "C" void saved_game_save_current_variant(void)
 {
     long count;
@@ -972,10 +972,10 @@ extern "C" void saved_game_save_current_variant(void)
         file_close(&file);
 }
 
-// @address 0x745ce4 g_saved_game_category_size_limits
+// @address 0x765d1c g_saved_game_category_size_limits
 extern "C" { long g_saved_game_category_size_limits[] = { 0x19000, 0x177000, 0x1f400000 }; }
 
-// @address 0x2290f8 saved_game_purge_old_files
+// @address 0x239ca8 saved_game_purge_old_files
 extern "C" bool saved_game_purge_old_files(long category)
 {
     bool result;
@@ -1030,7 +1030,7 @@ static __forceinline bool autosave_queue_catalogue_enumeration_complete(const c_
     return (catalogue->m_flags.value >> 1) & 1;
 }
 
-// @address 0x221f68 autosave_queue_populate_from_catalogue
+// @address 0x232ab0 autosave_queue_populate_from_catalogue
 extern "C" void autosave_queue_populate_from_catalogue(s_autosave_queue *queue)
 {
     bool complete = true;
@@ -1085,7 +1085,7 @@ extern "C" void autosave_queue_populate_from_catalogue(s_autosave_queue *queue)
     }
 }
 
-// @address 0x228288 saved_game_cleanup_storage
+// @address 0x238e38 saved_game_cleanup_storage
 extern "C" void saved_game_cleanup_storage()
 {
     s_file_reference file;
@@ -1129,7 +1129,7 @@ extern "C" void saved_game_cleanup_storage()
     }
 }
 
-// @address 0x228f08 saved_game_collect_files
+// @address 0x239ab8 saved_game_collect_files
 extern "C" bool saved_game_collect_files(
     long category, s_saved_game_queue_item *items, long *file_sizes, long maximum_count, long *count, long *total_size)
 {

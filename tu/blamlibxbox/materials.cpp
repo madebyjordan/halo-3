@@ -12,10 +12,10 @@
 #include "models/model_damage_info.h"
 #include "scenario/scenario.h"
 
-// @address 0x7832dc ?k_global_material_type_invalid@@3Vc_global_material_type@@B
+// @address 0x7a331c ?k_global_material_type_invalid@@3Vc_global_material_type@@B
 const c_global_material_type k_global_material_type_invalid = c_global_material_type::_invalid;
 
-// @address 0xa430d4 ?k_global_material_type_default@@3Vc_global_material_type@@B
+// @address 0xa65194 ?k_global_material_type_default@@3Vc_global_material_type@@B
 const c_global_material_type k_global_material_type_default = c_global_material_type::_default;
 
 static __forceinline bool global_material_is_type(c_global_material_type material, c_global_material_type type)
@@ -36,7 +36,7 @@ static __forceinline bool global_material_is_type(c_global_material_type materia
     return result;
 }
 
-// @address 0x25e100 ?global_material_resolve_underwater_material_proxy@@YA?AVc_global_material_type@@V1@0@Z
+// @address 0x26f5b8 ?global_material_resolve_underwater_material_proxy@@YA?AVc_global_material_type@@V1@0@Z
 c_global_material_type global_material_resolve_underwater_material_proxy(c_global_material_type material, c_global_material_type underwater_material)
 {
     s_global_material_definition *definition = material.get_material(global_game_globals);
@@ -64,7 +64,7 @@ static __forceinline bool materials_water_physics_test_point(const real_point3d 
     return found;
 }
 
-// @address 0xf4290 ?global_material_resolve_underwater_material_proxy@@YA?AVc_global_material_type@@V1@PBTreal_point3d@@@Z
+// @address 0x104158 ?global_material_resolve_underwater_material_proxy@@YA?AVc_global_material_type@@V1@PBTreal_point3d@@@Z
 c_global_material_type global_material_resolve_underwater_material_proxy(c_global_material_type material, const real_point3d *position)
 {
     c_global_material_type result = material;
@@ -74,7 +74,7 @@ c_global_material_type global_material_resolve_underwater_material_proxy(c_globa
     return result;
 }
 
-// @address 0x25e1f8 ?object_get_default_material@@YA?AVc_global_material_type@@J@Z
+// @address 0x26f6b0 ?object_get_default_material@@YA?AVc_global_material_type@@J@Z
 c_global_material_type object_get_default_material(long object_index)
 {
     c_global_material_type material = k_global_material_type_invalid;

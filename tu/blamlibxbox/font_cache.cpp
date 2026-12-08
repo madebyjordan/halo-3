@@ -4,33 +4,33 @@
 #include "cseries/async_block.h"
 // blamlibxbox/font_cache.obj: from the records 0x847d0 0x189960 0x18aeb8 0x18e8c0 0x18ea38 0x1a01f0 0x1a0278 0x1a0320 0x1a0940 0x1a09a0 0x1a0a10 0x1f0ec0 0x1f0fd0 0x1f10e0 0x1f1260 0x1f1358 0x1f13c0 0x1f1428 0x1f14a0 0x1f14e0 0x1f15c0 0x1f16a0 0x1f16f0 0x1f16f8 0x1f1780 0x1f18c8 0x1f1960 0x1f19c8 0x1f19d8 0x1f19f0 0x1f1cb0 0x1f1e08 0x1f1f00 0x1f1fa8 0x1f2208 0x1f2428 0x1f2650 0x1f2678 0x1f2c60 0x70b8b0 0x70b8b8
 // @flags /TP /O2 /Oc
-// @address 0x11df6f4 g_font_cache_globals
-// @address 0x847d0 ?internal_critical_section_leave@@YAXJ@Z
-// @address 0x189960 ??0c_font_cache@@QAA@XZ
-// @address 0x18e8c0 font_cache_lock
-// @address 0x18ea38 font_cache_unlock
-// @address 0x1a01f0 font_cache_initialize
-// @address 0x1f0fd0 ?font_cache_delete@@YAXXZ
-// @address 0x1f0ec0 font_cache_initialize_pixels
-// @address 0x1f1358 ?character_data_get_hardware_block_index@c_font_cache@@UAAJW4e_character_data_index@@@Z
-// @address 0x1f13c0 ?character_data_set_hardware_block_index@c_font_cache@@UAAXW4e_character_data_index@@J@Z
-// @address 0x1f15c0 ?character_data_initialize@@YAXXZ
-// @address 0x1f16f0 font_cache_lru_pixel_is_locked
-// @address 0x1f18c8 ?character_data_free@@YAXPAVc_font_cache@@W4e_character_data_index@@@Z
-// @address 0x1f16f8 character_data_find
-// @address 0x1f1960 font_cache_pixel_block_is_locked
-// @address 0x1f19c8 font_cache_compute_hash
-// @address 0x1f19d8 font_cache_test_keys_equal
-// @address 0x1f1e08 font_cache_initialize_channels
-// @address 0x1f2650 font_cache_compare_range
-// @address 0x1f2678 font_cache_compare_entry
-// @address 0x1f2c60 font_cache_is_metrics_valid
-// @address 0x1ec288 ?data_dispose@@YAXPAUs_data_array@@@Z
-// @address 0x1ec160 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
-// @address 0x2865e0 ?lruv_new@@YAPAUs_lruv_cache@@PBDJJJPAXP6AX1J_N@ZP6A_N1J@ZP6AE1J@ZPAVc_allocation_base@@J@Z
-// @address 0x2867b8 ?lruv_delete@@YAXPAUs_lruv_cache@@@Z
+// @address 0x1201ef4 g_font_cache_globals
+// @address 0x947d0 ?internal_critical_section_leave@@YAXJ@Z
+// @address 0x199788 ??0c_font_cache@@QAA@XZ
+// @address 0x19e4d8 font_cache_lock
+// @address 0x19e650 font_cache_unlock
+// @address 0x1b0160 font_cache_initialize
+// @address 0x2014a0 ?font_cache_delete@@YAXXZ
+// @address 0x201390 font_cache_initialize_pixels
+// @address 0x201828 ?character_data_get_hardware_block_index@c_font_cache@@UAAJW4e_character_data_index@@@Z
+// @address 0x201890 ?character_data_set_hardware_block_index@c_font_cache@@UAAXW4e_character_data_index@@J@Z
+// @address 0x201a90 ?character_data_initialize@@YAXXZ
+// @address 0x201bc0 font_cache_lru_pixel_is_locked
+// @address 0x201d98 ?character_data_free@@YAXPAVc_font_cache@@W4e_character_data_index@@@Z
+// @address 0x201bc8 character_data_find
+// @address 0x201e30 font_cache_pixel_block_is_locked
+// @address 0x201e98 font_cache_compute_hash
+// @address 0x201ea8 font_cache_test_keys_equal
+// @address 0x2022d8 font_cache_initialize_channels
+// @address 0x202b20 font_cache_compare_range
+// @address 0x202b48 font_cache_compare_entry
+// @address 0x203130 font_cache_is_metrics_valid
+// @address 0x1fc750 ?data_dispose@@YAXPAUs_data_array@@@Z
+// @address 0x1fc628 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x297aa8 ?lruv_new@@YAPAUs_lruv_cache@@PBDJJJPAXP6AX1J_N@ZP6A_N1J@ZP6AE1J@ZPAVc_allocation_base@@J@Z
+// @address 0x297c80 ?lruv_delete@@YAXPAUs_lruv_cache@@@Z
 #include "text/font_id_types.h"
 #include "rasterizer/rasterizer_text_glyph_cache_types.h"
 #include <xtl.h>
@@ -79,7 +79,7 @@ struct s_hash_table;
 struct s_data_array;
 struct s_lruv_cache;
 
-// @address 0x93ddf0 g_font_globals
+// @address 0x95fe50 g_font_globals
 struct s_synchronization_globals;
 
 
@@ -177,7 +177,7 @@ __forceinline s_font_cache_globals::~s_font_cache_globals()
     hash_table_dispose(hash_table.m_hash_table);
 }
 
-// @address 0x74b80c g_runtime_state_allocation
+// @address 0x76b844 g_runtime_state_allocation
 
 extern "C" void font_cache_initialize_pixels(void)
 {
@@ -206,9 +206,9 @@ void font_cache_delete()
 }
 
 
-// @address 0x18aeb8 ?character_data_touch@c_font_cache@@UAAXW4e_character_data_index@@@Z
-// @address 0x1f1428 ?get_pixels@c_font_cache@@UAA_NW4e_font_id@@Uutf32@@PBUs_font_character@@PAG@Z
-// @address 0x1f14a0 ?get_character@c_font_cache@@UAA_NW4e_font_id@@Uutf32@@_NPAKPAJPAPBUs_font_character@@@Z
+// @address 0x19ace0 ?character_data_touch@c_font_cache@@UAAXW4e_character_data_index@@@Z
+// @address 0x2018f8 ?get_pixels@c_font_cache@@UAA_NW4e_font_id@@Uutf32@@PBUs_font_character@@PAG@Z
+// @address 0x201970 ?get_character@c_font_cache@@UAA_NW4e_font_id@@Uutf32@@_NPAKPAJPAPBUs_font_character@@@Z
 
 
 c_font_cache::c_font_cache()
@@ -243,7 +243,7 @@ extern "C" void font_cache_initialize(void)
 }
 
 
-// @address 0x1a0940 font_cache_open_file
+// @address 0x1b08b0 font_cache_open_file
 extern "C" bool font_cache_open_file(bool block)
 {
     char name[256];
@@ -252,7 +252,7 @@ extern "C" bool font_cache_open_file(bool block)
     return true;
 }
 
-// @address 0x1a09a0 font_cache_close_file
+// @address 0x1b0910 font_cache_close_file
 extern "C" void font_cache_close_file(void)
 {
     font_cache_file_block_until_finished(&g_font_globals.file);
@@ -262,7 +262,7 @@ extern "C" void font_cache_close_file(void)
     memset(&g_font_globals.file, 0, sizeof(g_font_globals.file));
     g_font_globals.package = 0;
 }
-// @address 0x1a0320 font_cache_reset
+// @address 0x1b0290 font_cache_reset
 extern "C" void font_cache_reset(void)
 {
     c_font_cache cache;
@@ -278,7 +278,7 @@ extern "C" void font_cache_reset(void)
     font_cache_open_file(true);
 }
 
-// @address 0x1a0a10 font_cache_handle_failure
+// @address 0x1b0980 font_cache_handle_failure
 extern "C" void font_cache_handle_failure(void)
 {
     bool failed = g_font_globals.has_failed;
@@ -303,7 +303,7 @@ extern "C" void font_cache_handle_failure(void)
 }
 
 
-// @address 0x1a0278 font_cache_update
+// @address 0x1b01e8 font_cache_update
 extern "C" void font_cache_update(void)
 {
     if (g_font_globals.initialized && !g_font_globals.disabled) {
@@ -358,7 +358,7 @@ void c_font_cache::character_data_touch(e_character_data_index handle_enum)
     }
 }
 
-// @address 0x1f15c0 ?character_data_initialize@@YAXXZ
+// @address 0x201a90 ?character_data_initialize@@YAXXZ
 void character_data_initialize(void)
 {
     s_font_cache_globals *globals = g_font_cache_globals;
@@ -404,7 +404,7 @@ extern "C" long character_data_find(long font_character)
 
 
 
-// @address 0x7bbad8 g_rasterizer_text_glyph_cache
+// @address 0x7dc538 g_rasterizer_text_glyph_cache
 // Zeroed except handle, which starts at -1.
 s_hardware_character_cache_globals g_rasterizer_text_glyph_cache =
 {
@@ -422,7 +422,7 @@ void character_data_free(c_font_cache *font_cache, e_character_data_index charac
     ::hash_table_remove(g_font_cache_globals->hash_table.m_hash_table, (void const *)(pixel));
 }
 
-// @address 0x1f16a0 character_data_free_callback
+// @address 0x201b70 character_data_free_callback
 extern "C" void character_data_free_callback(void *client_data, long character_data_index)
 {
     c_font_cache cache;
@@ -430,7 +430,7 @@ extern "C" void character_data_free_callback(void *client_data, long character_d
 }
 
 
-// @address 0x1f1780 ?character_data_allocate@@YA?AW4e_character_data_index@@PAVc_font_cache@@W4e_font_index@@PAUs_font_cache_character_metrics@@JPBX@Z
+// @address 0x201c50 ?character_data_allocate@@YA?AW4e_character_data_index@@PAVc_font_cache@@W4e_font_index@@PAUs_font_cache_character_metrics@@JPBX@Z
 enum e_character_data_index character_data_allocate(class c_font_cache *font_cache, enum e_font_index character_key,
     struct s_font_cache_character_metrics *metrics, long pixel_count, void const *pixels)
 {
@@ -473,7 +473,7 @@ static __forceinline bool font_cache_pixel_block_current(long block_index)
     return (globals->flags - age) > 1 ? false : true;
 }
 
-// @address 0x1f10e0 font_cache_flush
+// @address 0x2015b0 font_cache_flush
 extern "C" void font_cache_flush(void)
 {
     if (g_font_cache_initialized.peek() != 0 && !g_font_globals.disabled) {
@@ -542,7 +542,7 @@ static __forceinline bool font_cache_get_file_handle(void **file)
     return result;
 }
 
-// @address 0x1f2208 font_cache_update_channel
+// @address 0x2026d8 font_cache_update_channel
 extern "C" void font_cache_update_channel(unsigned char flag, s_font_cache_channel *channel)
 {
     c_synchronized_long *done = &channel->write_count;
@@ -594,7 +594,7 @@ extern "C" void font_cache_update_channel(unsigned char flag, s_font_cache_chann
     }
 }
 
-// @address 0x1f1f00 font_cache_reset_channels
+// @address 0x2023d0 font_cache_reset_channels
 extern "C" void font_cache_reset_channels(void)
 {
     c_font_cache_scope_lock lock;
@@ -641,7 +641,7 @@ extern "C" int font_cache_is_metrics_valid(s_font_cache_character_metrics *metri
     return valid & (font_cache_abs(metrics->origin_y) < 64);
 }
 
-// @address 0x1f1fa8 font_cache_try_and_get_page
+// @address 0x202478 font_cache_try_and_get_page
 extern "C" long font_cache_try_and_get_page(long key, unsigned long flags, long unused, const void **out_data)
 {
     c_font_cache_scope_lock lock;
@@ -701,8 +701,8 @@ extern "C" long font_cache_try_and_get_page(long key, unsigned long flags, long 
 }
 
 
-// @address 0x3946c k_font_character_swap_codes
-// @rdata 0x8203946c..0x82039490
+// @address 0x39a68 k_font_character_swap_codes
+// @rdata 0x82039a68..0x82039a8c
 static const long k_font_character_swap_codes[] =
 {
     _byte_swap_array_start, 1,
@@ -711,7 +711,7 @@ static const long k_font_character_swap_codes[] =
 };
 // @rdata-end
 
-// @address 0x7460a4 k_font_cache_metrics_swap_definition
+// @address 0x7660dc k_font_cache_metrics_swap_definition
 font_cache_swap_definition k_font_cache_metrics_swap_definition =
 {
     { (void *)"s_font_character", sizeof(s_font_cache_character_metrics), (void *)k_font_character_swap_codes },
@@ -781,7 +781,7 @@ static __forceinline void font_cache_swap(element_type_t *type, void *data)
 
 static __forceinline unsigned char font_cache_validate_page(s_font_cache_page_header *page);
 
-// @address 0x1f2428 font_cache_is_page_valid
+// @address 0x2028f8 font_cache_is_page_valid
 extern "C" unsigned char font_cache_is_page_valid(void *data)
 {
     return font_cache_validate_page((s_font_cache_page_header *)data);
@@ -819,7 +819,7 @@ static __forceinline long font_cache_read_page(
     return state != 0;
 }
 
-// @address 0x1f1cb0 font_cache_try_and_get_metrics
+// @address 0x202180 font_cache_try_and_get_metrics
 extern "C" long font_cache_try_and_get_metrics(
     unsigned long key, unsigned long flags, const s_font_cache_character_metrics **out_character, const void **out_pixels)
 {
@@ -838,7 +838,7 @@ extern "C" long font_cache_try_and_get_metrics(
     return result;
 }
 
-// @address 0x1f14e0 ?font_character_predict@c_font_cache@@UAA_NW4e_font_id@@Uutf32@@@Z
+// @address 0x2019b0 ?font_character_predict@c_font_cache@@UAA_NW4e_font_id@@Uutf32@@@Z
 bool c_font_cache::font_character_predict(enum e_font_id font_id, struct utf32 character)
 {
     c_flags<long, unsigned long, 2> flags;
@@ -880,7 +880,7 @@ bool c_font_cache::font_character_predict(enum e_font_id font_id, struct utf32 c
     return result != 1;
 }
 
-// @address 0x1f14a0 ?get_character@c_font_cache@@UAA_NW4e_font_id@@Uutf32@@_NPAKPAJPAPBUs_font_character@@@Z
+// @address 0x201970 ?get_character@c_font_cache@@UAA_NW4e_font_id@@Uutf32@@_NPAKPAJPAPBUs_font_character@@@Z
 bool c_font_cache::get_character(
     e_font_id font, utf32 character, bool precache, unsigned long *out_key, long *out_index, const s_font_character **out_character)
 {
@@ -892,7 +892,7 @@ bool c_font_cache::get_character(
 }
 
 
-// @address 0x1f1260 ?font_cache_idle@@YAXXZ
+// @address 0x201730 ?font_cache_idle@@YAXXZ
 void font_cache_idle()
 {
     if (g_font_cache_initialized.peek() != 0 && !g_font_globals.disabled)
@@ -970,7 +970,7 @@ static __forceinline font_cache_character_data *font_cache_character_data_get(lo
     return (font_cache_character_data *)(g_font_cache_globals->pixels + (block->page_index << cache->page_size_bits));
 }
 
-// @address 0x1f19f0 font_cache_try_and_get_character
+// @address 0x201ec0 font_cache_try_and_get_character
 extern "C" long font_cache_try_and_get_character(void *font_cache, long font_id, long character, c_flags<long, unsigned long, 2> flags,
     void *out_key, void *out_index, void *out_character)
 {

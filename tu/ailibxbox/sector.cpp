@@ -2,10 +2,10 @@
 // @flags /TP /O2 /Oc
 #include "tag_files/tag_types.h"
 #include "structures/structure_runtime_resources.h"
-// @address 0x9e680 ?pathfinding_data_get@@YAPAUpathfinding_data@@F@Z
-// @address 0x11f788 ?runtime_cw_link@@YAGPBUpathfinding_data@@JJ@Z
-// @address 0x50b318 ?sector_broken@@YA_NFPAUpathfinding_data@@PAUpathfinding_sector@@@Z
-// @address 0x11f818 ?runtime_link_iterator_next@@YAPAUsector_link@@PAUruntime_link_iterator@@@Z
+// @address 0xae460 ?pathfinding_data_get@@YAPAUpathfinding_data@@F@Z
+// @address 0x12f658 ?runtime_cw_link@@YAGPBUpathfinding_data@@JJ@Z
+// @address 0x525158 ?sector_broken@@YA_NFPAUpathfinding_data@@PAUpathfinding_sector@@@Z
+// @address 0x12f6e8 ?runtime_link_iterator_next@@YAPAUsector_link@@PAUruntime_link_iterator@@@Z
 
 #include "ai/sector_ref.h"
 #include "ai/sector.h"
@@ -77,7 +77,7 @@ unsigned short runtime_cw_link(const pathfinding_data *data, long link_index, lo
     return (unsigned short)result;
 }
 
-// match: 0x11f818: __restrict hoists the iterator->sector load above the iterator->current store; without it the load sinks below the store
+// match: 0x12f6e8: __restrict hoists the iterator->sector load above the iterator->current store; without it the load sinks below the store
 sector_link *runtime_link_iterator_next(runtime_link_iterator *__restrict iterator)
 {
     sector_link *link = 0;

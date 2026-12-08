@@ -6,23 +6,23 @@
 #include "tag_files/tag_types.h"
 #include "shell/shell.h"
 #include "interface/gui_widget_types.h"
-// @address 0x4dd0b0 ?show_only_necessary_fields@c_sandbox_object_properties_screen_widget@@QAAXPBUs_variant_object_datum@@@Z
-// @address 0x4dcca0 ?get_current_item_count_internal@c_gui_property_value_datasource@@MAAJXZ
-// @address 0x4dcce8 ?get_text_value@c_sandbox_object_properties_items_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4dd010 ?get_string_id_value@c_sandbox_object_properties_items_datasource@@UAA_NJJPAJ@Z
-// @address 0x4dd028 ?post_initialize@c_sandbox_object_properties_screen_widget@@UAAXXZ
-// @address 0x4dd898 ?initialize_datasource@c_sandbox_object_properties_screen_widget@@UAAXXZ
-// @address 0x1ce398 ??0s_variant_object_datum@@QAA@XZ
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x4865f8 ?get_data@c_gui_screen_widget@@QAAPAVc_gui_data@@JPAJ@Z
-// @address 0x1d20b8 ?get_variant_object_datum@c_map_variant@@QBA_NJPAUs_variant_object_datum@@@Z
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x484f88 ?user_interface_free@@YAXPBX@Z
-// @address 0x4dda90 object_properties_find_category
-// @address 0x4ddd08 ?update@c_sandbox_object_properties_screen_widget@@UAAXK@Z
-// @address 0x4de480 ?get_element@c_gui_property_value_datasource@@UAA_NJPAXJ@Z
-// @address 0x4de4c8 ?get_text_value@c_gui_property_value_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4de620 ?get_string_id_value@c_gui_property_value_datasource@@UAA_NJJPAJ@Z
+// @address 0x4f5558 ?show_only_necessary_fields@c_sandbox_object_properties_screen_widget@@QAAXPBUs_variant_object_datum@@@Z
+// @address 0x4f5148 ?get_current_item_count_internal@c_gui_property_value_datasource@@MAAJXZ
+// @address 0x4f5190 ?get_text_value@c_sandbox_object_properties_items_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4f54b8 ?get_string_id_value@c_sandbox_object_properties_items_datasource@@UAA_NJJPAJ@Z
+// @address 0x4f54d0 ?post_initialize@c_sandbox_object_properties_screen_widget@@UAAXXZ
+// @address 0x4f5d40 ?initialize_datasource@c_sandbox_object_properties_screen_widget@@UAAXXZ
+// @address 0x1de1c8 ??0s_variant_object_datum@@QAA@XZ
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x49d8c8 ?get_data@c_gui_screen_widget@@QAAPAVc_gui_data@@JPAJ@Z
+// @address 0x1e1f10 ?get_variant_object_datum@c_map_variant@@QBA_NJPAUs_variant_object_datum@@@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x49c238 ?user_interface_free@@YAXPBX@Z
+// @address 0x4f5f38 object_properties_find_category
+// @address 0x4f61b0 ?update@c_sandbox_object_properties_screen_widget@@UAAXK@Z
+// @address 0x4f6928 ?get_element@c_gui_property_value_datasource@@UAA_NJPAXJ@Z
+// @address 0x4f6970 ?get_text_value@c_gui_property_value_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4f6ac8 ?get_string_id_value@c_gui_property_value_datasource@@UAA_NJJPAJ@Z
 #include <string.h>
 #include <stdlib.h>
 #include "game/game_globals.h"
@@ -92,7 +92,7 @@ bool c_sandbox_object_properties_items_datasource::get_text_value(long element_h
         c_gui_data *base = get_base_datasource();
         if (base->get_string_id_value(element_handle, _object_properties_string_name, &property_name))
         {
-            // match: 0x4dcce8 inlines the datasource search; the out-of-line get_data call shape differs.
+            // match: 0x4f5190 inlines the datasource search; the out-of-line get_data call shape differs.
             c_gui_data *values = 0;
             c_gui_screen_widget *screen = owner;
             for (long i = 0; i < screen->m_datasource_count; i++)
@@ -270,7 +270,7 @@ bool c_gui_property_value_datasource::get_string_id_value(long index, long type,
     return result;
 }
 
-// @address 0x4de330 ?initialize@c_gui_property_value_datasource@@UAA_NJ@Z
+// @address 0x4f67d8 ?initialize@c_gui_property_value_datasource@@UAA_NJ@Z
 bool c_gui_property_value_datasource::initialize(long name)
 {
     bool result = false;
@@ -450,14 +450,14 @@ void c_sandbox_object_properties_screen_widget::show_only_necessary_fields(const
     }
 }
 
-// @address 0x55b88 ??_7c_sandbox_object_properties_items_datasource@@6B@
-// @address 0x4c0ee0 ??_Gc_sandbox_object_properties_items_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_sandbox_object_properties_items_datasource@@UAAPAXI@Z
-// @address 0x55b18 ??_7c_gui_property_value_datasource@@6B@
-// @address 0x4c0ee0 ??_Gc_gui_property_value_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_gui_property_value_datasource@@UAAPAXI@Z
+// @address 0x56988 ??_7c_sandbox_object_properties_items_datasource@@6B@
+// @address 0x5040a8 ??_Gc_sandbox_object_properties_items_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_sandbox_object_properties_items_datasource@@UAAPAXI@Z
+// @address 0x56918 ??_7c_gui_property_value_datasource@@6B@
+// @address 0x5040a8 ??_Gc_gui_property_value_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_gui_property_value_datasource@@UAAPAXI@Z
 
-// @address 0x4b92c0 ?get_column_names@c_sandbox_object_properties_items_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d1068 ?get_column_names@c_sandbox_object_properties_items_datasource@@UAAXQAJPAJ@Z
 void c_sandbox_object_properties_items_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -465,7 +465,7 @@ void c_sandbox_object_properties_items_datasource::get_column_names(long *const 
     ++*column_count;
 }
 
-// @address 0x4a8578 ?get_column_names@c_gui_property_value_datasource@@UAAXQAJPAJ@Z
+// @address 0x4b85e0 ?get_column_names@c_gui_property_value_datasource@@UAAXQAJPAJ@Z
 void c_gui_property_value_datasource::get_column_names(long *const column_names, long *column_count)
 {
     *column_count = 0;
@@ -525,7 +525,7 @@ void c_sandbox_object_properties_screen_widget::update(unsigned long current_mil
     c_gui_screen_widget::update(current_milliseconds);
 }
 
-// @address 0x4ddae0 ?handle_controller_input_message@c_sandbox_object_properties_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4f5f88 ?handle_controller_input_message@c_sandbox_object_properties_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
 bool c_sandbox_object_properties_screen_widget::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -577,7 +577,7 @@ bool c_sandbox_object_properties_screen_widget::handle_controller_input_message(
     return handled;
 }
 
-// @address 0x4dddc0 ?handle_list_item_chosen@c_sandbox_object_properties_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4f6268 ?handle_list_item_chosen@c_sandbox_object_properties_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_sandbox_object_properties_screen_widget::handle_list_item_chosen(const c_controller_input_message *message,
     long list_name, c_gui_list_item_widget *item, c_gui_data *data)
 {

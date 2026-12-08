@@ -46,14 +46,14 @@
 class c_message;
 struct s_data_array;
 
-// @address 0x4c4b58 ?get_start_status_text@c_gui_screen_pregame_lobby_campaign@@UAAJ_N@Z
-// @address 0x4c4b78 ?get_lobby_header@c_gui_screen_pregame_lobby_campaign@@UAAJXZ
-// @address 0x4c4b88 ?get_lobby_title@c_gui_screen_pregame_lobby_campaign@@UAAJXZ
-// @address 0x4c4c10 ?initialize@c_gui_screen_pregame_lobby_campaign@@UAAXXZ
-// @address 0x4c54e0 parse_xml_lobby_campaign_map_name
-// @address 0x4c5588 parse_xml_lobby_campaign_difficulty
-// @address 0x4c5618 parse_xml_lobby_campaign_insertion_point
-// @address 0x4c50e8 ?handle_list_item_chosen@c_gui_screen_pregame_lobby_campaign@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4dc9f0 ?get_start_status_text@c_gui_screen_pregame_lobby_campaign@@UAAJ_N@Z
+// @address 0x4dca10 ?get_lobby_header@c_gui_screen_pregame_lobby_campaign@@UAAJXZ
+// @address 0x4dca20 ?get_lobby_title@c_gui_screen_pregame_lobby_campaign@@UAAJXZ
+// @address 0x4dca50 ?initialize@c_gui_screen_pregame_lobby_campaign@@UAAXXZ
+// @address 0x4dd5d8 parse_xml_lobby_campaign_map_name
+// @address 0x4dd680 parse_xml_lobby_campaign_difficulty
+// @address 0x4dd710 parse_xml_lobby_campaign_insertion_point
+// @address 0x4dcf28 ?handle_list_item_chosen@c_gui_screen_pregame_lobby_campaign@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 
 long c_gui_screen_pregame_lobby_campaign::get_start_status_text(bool is_leader)
 {
@@ -70,15 +70,15 @@ long c_gui_screen_pregame_lobby_campaign::get_lobby_title()
     return _pregame_lobby_campaign_string_title_campaign;
 }
 
-// @address 0x42d298 ?get_gui_game_mode@c_gui_screen_pregame_lobby_campaign@@UAAJXZ
+// @address 0x1c3400 ?get_gui_game_mode@c_gui_screen_pregame_lobby_campaign@@UAAJXZ
 long c_gui_screen_pregame_lobby_campaign::get_gui_game_mode()
 {
     return _gui_game_mode_campaign;
 }
 
-// @address 0x53c54 ??_7c_load_campaign_select_level_screen_message@@6B@
-// @address 0x4c4bb8 ??_Gc_load_campaign_select_level_screen_message@@UAAPAXI@Z
-// @address 0x4c4bb8 ??_Ec_load_campaign_select_level_screen_message@@UAAPAXI@Z
+// @address 0x549f8 ??_7c_load_campaign_select_level_screen_message@@6B@
+// @address 0x4bff10 ??_Gc_load_campaign_select_level_screen_message@@UAAPAXI@Z
+// @address 0x4bff10 ??_Ec_load_campaign_select_level_screen_message@@UAAPAXI@Z
 
 void c_gui_screen_pregame_lobby_campaign::initialize()
 {
@@ -213,7 +213,7 @@ static __forceinline bool gui_screen_pregame_lobby_campaign_controller_has_saved
     return result;
 }
 
-// @address 0x4c5068 ?get_start_button_name@c_gui_screen_pregame_lobby_campaign@@UAAJXZ
+// @address 0x4dcea8 ?get_start_button_name@c_gui_screen_pregame_lobby_campaign@@UAAJXZ
 long c_gui_screen_pregame_lobby_campaign::get_start_button_name()
 {
     bool resume = false;
@@ -239,9 +239,9 @@ static __forceinline bool gui_screen_pregame_lobby_campaign_content_ready(const 
 {
     return ((catalogue->m_flags.value >> 1) & 1) != 0;
 }
-// match: 0x4c4d48: without it the intrinsic memcpy lowers late, reordering the r3/r5 call setup and swapping r27/r28 colors across update
+// match: 0x4dcb88: without it the intrinsic memcpy lowers late, reordering the r3/r5 call setup and swapping r27/r28 colors across update
 #pragma function(memcpy)
-// @address 0x4c4d48 ?update@c_gui_screen_pregame_lobby_campaign@@UAAXK@Z
+// @address 0x4dcb88 ?update@c_gui_screen_pregame_lobby_campaign@@UAAXK@Z
 void c_gui_screen_pregame_lobby_campaign::update(unsigned long milliseconds)
 {
     e_controller_index controller = _controller_index_none;

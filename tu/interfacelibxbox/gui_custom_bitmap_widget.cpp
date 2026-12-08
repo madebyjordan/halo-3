@@ -1,7 +1,7 @@
 // interfacelibxbox/gui_custom_bitmap_widget.obj: from the records 0x1aaf98 0x491eb0 0x491f30 0x491f68 0x492028 0x492078 0x4920c8 0x492118 0x4923b0 0x492410 0x492460 0x492550 0x492608 0x4926a8 0x4927d8 0x4efff8
 // @flags /TP /O2
-// @address 0x4927d8 ?set_map_image@c_gui_custom_bitmap_widget@@QAAXW4e_custom_map_image_type@@W4e_map_id@@_N@Z
-// @address 0x4efff8 ?unload_rendered_bitmap@c_gui_custom_bitmap_storage_item@@QAAXXZ
+// @address 0x4a9ab8 ?set_map_image@c_gui_custom_bitmap_widget@@QAAXW4e_custom_map_image_type@@W4e_map_id@@_N@Z
+// @address 0x509e00 ?unload_rendered_bitmap@c_gui_custom_bitmap_storage_item@@QAAXXZ
 
 #include <stddef.h>
 #include "interface/custom_map_image_types.h"
@@ -67,7 +67,7 @@ template<long k_maximum_count> long c_static_string<k_maximum_count>::length() c
 }
 template long c_static_string<256>::length() const;
 
-// @address 0x491eb0 ??0c_gui_custom_bitmap_widget@@QAA@XZ
+// @address 0x4a9128 ??0c_gui_custom_bitmap_widget@@QAA@XZ
 c_gui_custom_bitmap_widget::c_gui_custom_bitmap_widget() :
     c_gui_bitmap_widget(),
     m_storage_index(-1),
@@ -84,7 +84,7 @@ c_gui_custom_bitmap_widget::c_gui_custom_bitmap_widget() :
 
 static __forceinline const bitmap_data *gui_custom_bitmap_widget_ready_bitmap(c_gui_custom_bitmap_storage_item *item);
 
-// @address 0x492028 ?get_current_bitmap@c_gui_custom_bitmap_widget@@UBAPBUbitmap_data@@XZ
+// @address 0x4a9308 ?get_current_bitmap@c_gui_custom_bitmap_widget@@UBAPBUbitmap_data@@XZ
 const bitmap_data *c_gui_custom_bitmap_widget::get_current_bitmap() const
 {
     c_gui_custom_bitmap_storage_item *item = gui_custom_bitmap_storage_try_and_get(&g_gui_custom_bitmap_storage_data.data, m_storage_index);
@@ -93,7 +93,7 @@ const bitmap_data *c_gui_custom_bitmap_widget::get_current_bitmap() const
     return 0;
 }
 
-// @address 0x492078 ?get_allocated_size@c_gui_custom_bitmap_widget@@QAAJXZ
+// @address 0x4a9358 ?get_allocated_size@c_gui_custom_bitmap_widget@@QAAJXZ
 long c_gui_custom_bitmap_widget::get_allocated_size()
 {
     c_gui_custom_bitmap_storage_item *item = gui_custom_bitmap_storage_try_and_get(
@@ -103,7 +103,7 @@ long c_gui_custom_bitmap_widget::get_allocated_size()
     return 0;
 }
 
-// @address 0x4920c8 ?get_overhang_size@c_gui_custom_bitmap_widget@@QAAJXZ
+// @address 0x4a93a8 ?get_overhang_size@c_gui_custom_bitmap_widget@@QAAJXZ
 long c_gui_custom_bitmap_widget::get_overhang_size()
 {
     c_gui_custom_bitmap_storage_item *item = gui_custom_bitmap_storage_try_and_get(
@@ -113,8 +113,8 @@ long c_gui_custom_bitmap_widget::get_overhang_size()
     return 0;
 }
 
-// @address 0x492608 ?get_dimensions@c_gui_custom_bitmap_widget@@AAA_NPAJ0@Z
-// match: 0x492608: __restrict on height keeps li r3,1 ahead of the width/height stores
+// @address 0x4a98e8 ?get_dimensions@c_gui_custom_bitmap_widget@@AAA_NPAJ0@Z
+// match: 0x4a98e8: __restrict on height keeps li r3,1 ahead of the width/height stores
 bool c_gui_custom_bitmap_widget::get_dimensions(long *width, long *__restrict height)
 {
     bool result = false;
@@ -133,7 +133,7 @@ bool c_gui_custom_bitmap_widget::get_dimensions(long *width, long *__restrict he
     return result;
 }
 
-// @address 0x4923b0 ?is_ready@c_gui_custom_bitmap_widget@@QAA_NPA_N@Z
+// @address 0x4a9690 ?is_ready@c_gui_custom_bitmap_widget@@QAA_NPA_N@Z
 bool c_gui_custom_bitmap_widget::is_ready(bool *loading)
 {
     int state = m_type;
@@ -146,7 +146,7 @@ bool c_gui_custom_bitmap_widget::is_ready(bool *loading)
     return visible && bitmap_index == -1;
 }
 
-// match: 0x492550: signed handle preserves the separate invalid-handle check.
+// match: 0x4a9830: signed handle preserves the separate invalid-handle check.
 static __forceinline void gui_custom_bitmap_widget_add_reference(int handle)
 {
     internal_critical_section_enter(20);
@@ -164,14 +164,14 @@ static __forceinline void gui_custom_bitmap_widget_add_reference(int handle)
     internal_critical_section_leave(20);
 }
 
-// @address 0x491f30 ?dispose@c_gui_custom_bitmap_widget@@UAAXXZ
+// @address 0x4a9210 ?dispose@c_gui_custom_bitmap_widget@@UAAXXZ
 void c_gui_custom_bitmap_widget::dispose()
 {
     c_gui_widget::dispose();
     reset();
 }
 
-// @address 0x491f68 ?reset@c_gui_custom_bitmap_widget@@AAAXXZ
+// @address 0x4a9248 ?reset@c_gui_custom_bitmap_widget@@AAAXXZ
 void c_gui_custom_bitmap_widget::reset()
 {
     if (bitmap_index != -1)
@@ -192,7 +192,7 @@ void c_gui_custom_bitmap_widget::reset()
     }
 }
 
-// @address 0x492460 gui_custom_bitmap_widget_load_bitmap_from_buffer
+// @address 0x4a9740 gui_custom_bitmap_widget_load_bitmap_from_buffer
 extern "C" unsigned char gui_custom_bitmap_widget_load_bitmap_from_buffer(
     c_gui_custom_bitmap_widget *widget, bool use_compressed_format, const char *buffer, long size, long aspect_index)
 {
@@ -224,7 +224,7 @@ extern "C" unsigned char gui_custom_bitmap_widget_load_bitmap_from_buffer(
     return success;
 }
 
-// @address 0x492550 ?share_bitmap@c_gui_custom_bitmap_widget@@QAAHPAU1@@Z
+// @address 0x4a9830 ?share_bitmap@c_gui_custom_bitmap_widget@@QAAHPAU1@@Z
 int c_gui_custom_bitmap_widget::share_bitmap(c_gui_custom_bitmap_widget *other)
 {
     reset();
@@ -237,14 +237,14 @@ int c_gui_custom_bitmap_widget::share_bitmap(c_gui_custom_bitmap_widget *other)
     return 0;
 }
 
-// @rdata 0x8203e2b4..0x8203e2bc
-// @address 0x3e2b4 k_custom_map_image_filename_format
+// @rdata 0x8203e8bc..0x8203e8c4
+// @address 0x3e8bc k_custom_map_image_filename_format
 extern "C" {
 const char k_custom_map_image_filename_format[8] = "%s.blf";
 }
 // @rdata-end
 
-// @address 0x4926a8 gui_custom_bitmap_widget_get_map_image_path
+// @address 0x4a9988 gui_custom_bitmap_widget_get_map_image_path
 extern "C" bool gui_custom_bitmap_widget_get_map_image_path(
     e_custom_map_image_type type, int map_id, c_static_string<256> *path)
 {
@@ -321,7 +321,7 @@ static __forceinline const bitmap_data *gui_custom_bitmap_widget_ready_bitmap(c_
     return 0;
 }
 
-// @address 0x492410 ?assemble_render_data@c_gui_custom_bitmap_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
+// @address 0x4a96f0 ?assemble_render_data@c_gui_custom_bitmap_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
 void c_gui_custom_bitmap_widget::assemble_render_data(s_gui_widget_render_data *render_data, const rectangle2d *window_bounds,
     e_controller_index local_controller_index, bool a, bool b, bool c)
 {
@@ -330,7 +330,7 @@ void c_gui_custom_bitmap_widget::assemble_render_data(s_gui_widget_render_data *
     static_cast<s_gui_bitmap_widget_render_data *>(render_data)->custom_storage_index = m_storage_index;
 }
 
-// @address 0x492118 ?update@c_gui_custom_bitmap_widget@@UAAXK@Z
+// @address 0x4a93f8 ?update@c_gui_custom_bitmap_widget@@UAAXK@Z
 void c_gui_custom_bitmap_widget::update(unsigned long current_milliseconds)
 {
     c_gui_widget::update(current_milliseconds);
@@ -389,7 +389,7 @@ void c_gui_custom_bitmap_widget::update(unsigned long current_milliseconds)
                         if (handle != -1)
                         {
                             internal_critical_section_enter(20);
-                            // match: 0x492118: the int copy keeps the second invalid-handle compare.
+                            // match: 0x4a93f8: the int copy keeps the second invalid-handle compare.
                             int storage_handle = (int)handle;
                             if (storage_handle != -1)
                             {

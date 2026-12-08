@@ -14,7 +14,7 @@ struct s_watch_object_results
 static char watch_window_description[512];
 static s_watch_object_results watch_window_object_results;
 
-// @address 0x2437c8 ?clear_watch_window_globals@@YAKXZ
+// @address 0x254378 ?clear_watch_window_globals@@YAKXZ
 unsigned long clear_watch_window_globals(void)
 {
     csstrnzcpy(watch_window_description, "failed to get object information", sizeof(watch_window_description));
@@ -40,7 +40,7 @@ void watch_window_initialize(void)
     watch_object(NONE);
 }
 
-// @address 0x5bec98 ?watch_window_dispose@@YAXXZ
+// @address 0x233de8 ?watch_window_dispose@@YAXXZ
 void watch_window_dispose(void)
 {
 }

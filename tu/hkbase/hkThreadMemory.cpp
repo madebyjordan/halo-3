@@ -1,24 +1,24 @@
 // hkbase/hkThreadMemory.obj: from the records 0x609d48 0x609d50 0x609d78 0x609d88 0x609dd0 0x60a0e8 0x60a1b0 0x60a298 0x60a380 0x60a488 0x60a500 0x60a530 0x60a5b8 0x60a5c8 0x60a620 0x60a670 0x60a680 0x60a6d8 0x60a708 0x60a768 0x60a808
 // @flags /TP /O2 /Oc
-// @address 0x609d48 ?verify_cached_memory@phys_thread_memory@@QAAXXZ
-// @address 0x609d50 ?object_remove_ref@phys_thread_memory@@QAAXXZ
-// @address 0x609d78 ?add_object_reference@phys_thread_memory@@QAAXXZ
-// @address 0x609d88 ?set_stack_area@phys_thread_memory@@UAAXPAXH@Z
-// @address 0x609dd0 ??0phys_thread_memory@@QAA@PAVphys_memory@@H@Z
-// @address 0x60a0e8 ?on_row_empty@phys_thread_memory@@IAAPAXH@Z
-// @address 0x60a1b0 ?on_row_full@phys_thread_memory@@IAAXHH@Z
-// @address 0x60a298 ?allocate_chunk@phys_thread_memory@@QAAPAXHW4phys_memory_class@@@Z
-// @address 0x60a380 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
-// @address 0x60a500 ?on_stack_underflow@phys_thread_memory@@MAAXPAX@Z
-// @address 0x60a530 ?replace_singleton_instance@phys_thread_memory@@SAXPAV1@@Z
-// @address 0x60a5b8 ?init@phys_thread_memory@@SAXXZ
-// @address 0x60a5c8 ?quit_system@phys_thread_memory@@SAXXZ
-// @address 0x60a620 ?release_cached_memory@phys_thread_memory@@UAAXXZ
-// @address 0x60a670 ??1phys_thread_memory@@UAA@XZ
-// @address 0x60a680 ?allocate@phys_thread_memory@@QAAPAXHW4phys_memory_class@@@Z
-// @address 0x60a6d8 ?deallocate@phys_thread_memory@@QAAXPAX@Z
-// @address 0x60a708 ?aligned_allocate@phys_thread_memory@@UAAPAXHHW4phys_memory_class@@@Z
-// @address 0x60a768 ?aligned_deallocate@phys_thread_memory@@UAAXPAX@Z
+// @address 0x61fef8 ?verify_cached_memory@phys_thread_memory@@QAAXXZ
+// @address 0x61ff00 ?object_remove_ref@phys_thread_memory@@QAAXXZ
+// @address 0x61ff28 ?add_object_reference@phys_thread_memory@@QAAXXZ
+// @address 0x61ff38 ?set_stack_area@phys_thread_memory@@UAAXPAXH@Z
+// @address 0x61ff80 ??0phys_thread_memory@@QAA@PAVphys_memory@@H@Z
+// @address 0x620298 ?on_row_empty@phys_thread_memory@@IAAPAXH@Z
+// @address 0x620360 ?on_row_full@phys_thread_memory@@IAAXHH@Z
+// @address 0x620448 ?allocate_chunk@phys_thread_memory@@QAAPAXHW4phys_memory_class@@@Z
+// @address 0x620530 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
+// @address 0x6206b0 ?on_stack_underflow@phys_thread_memory@@MAAXPAX@Z
+// @address 0x6206e0 ?replace_singleton_instance@phys_thread_memory@@SAXPAV1@@Z
+// @address 0x620768 ?init@phys_thread_memory@@SAXXZ
+// @address 0x620778 ?quit_system@phys_thread_memory@@SAXXZ
+// @address 0x6207d0 ?release_cached_memory@phys_thread_memory@@UAAXXZ
+// @address 0x620820 ??1phys_thread_memory@@UAA@XZ
+// @address 0x620830 ?allocate@phys_thread_memory@@QAAPAXHW4phys_memory_class@@@Z
+// @address 0x620888 ?deallocate@phys_thread_memory@@QAAXPAX@Z
+// @address 0x6208b8 ?aligned_allocate@phys_thread_memory@@UAAPAXHHW4phys_memory_class@@@Z
+// @address 0x620918 ?aligned_deallocate@phys_thread_memory@@UAAXPAX@Z
 
 #include "physics/havok_memory.h"
 #include "phys/phys_thread_memory.h"
@@ -88,7 +88,7 @@ void phys_thread_memory::verify_cached_memory(void)
 }
 
 #if defined(_MSC_VER) && !defined(__clang__)
-// match: 0x60a530: replaceInstance keeps the 136B inline expansion of this call; without forceinline the Xbox build
+// match: 0x6206e0: replaceInstance keeps the 136B inline expansion of this call; without forceinline the Xbox build
 // emits a call there and shrinks it by 32B, while the PC link needs the out-of-line body (plain signature below).
 __forceinline void phys_thread_memory::object_remove_ref()
 #else
@@ -288,12 +288,12 @@ void phys_thread_memory::aligned_deallocate(void *p)
     }
 }
 
-// @address 0x60a808 ??3phys_thread_memory@@SAXPAX@Z
+// @address 0x6209b8 ??3phys_thread_memory@@SAXPAX@Z
 void phys_thread_memory::operator delete(void *p)
 {
 }
 
-// @address 0x60a488 ?on_stack_overflow@phys_thread_memory@@MAAPAXH@Z
+// @address 0x620638 ?on_stack_overflow@phys_thread_memory@@MAAPAXH@Z
 void *phys_thread_memory::on_stack_overflow(int p1)
 {
     int v1 = p1 + 0x400;

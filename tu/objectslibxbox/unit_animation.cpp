@@ -1,7 +1,7 @@
 // objectslibxbox/unit_animation.obj: from the records 0xbf570 0xc0c60 0xda688 0xdbdc8 0x109a48 0x10e5f0 0x11fc98 0x121af8 0x122138 0x3483b0 0x348518 0x360c70 0x3615a0 0x361850 0x3619d0 0x361b20 0x361b98 0x361c88 0x361d58 0x361e60 0x361f60 0x362490 0x3625f8 0x362740 0x362810 0x362988 0x362a08 0x362a88 0x362b50
 // @flags /TP /O2 /Oc
-// @address 0x7c888c g_short_fixed_8_scale_initialized
-// @address 0x7c8890 g_short_fixed_8_scale
+// @address 0x7e990c g_short_fixed_8_scale_initialized
+// @address 0x7e9910 g_short_fixed_8_scale
 #include "cseries/cseries.h"
 #include "tag_files/tag_groups.h"
 #include "tag_files/string_ids.h"
@@ -54,46 +54,46 @@ struct s_unit_animation_motor_tasks { c_motor_task tasks[4]; };
 #include "math/real_math_globals.h"
 #include "animations/animation_definitions.h"
 #include "animations/mixing_board/channels/animation_channel.h"
-// @address 0x361f60 ?unit_animation_set_weapon@@YA_NJJJ_N@Z
-// @address 0x122200 ?setup_animation_channel_by_parallel_impulse@c_animation_manager@@QBA_NPAVc_animation_channel@@JJJK@Z
-// @address 0xc1a90 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
-// @address 0x9fb10 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0x116558 ?matrix4x3_rotation_from_angles@@YAXPAUreal_matrix4x3@@MMM@Z
-// @address 0xf07d0 ?matrix4x3_rotation_from_vectors@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@1@Z
-// @address 0x263870 ?model_find_node@@YAJJJ@Z
-// @address 0x355a60 ?motor_task_interrupt@@YAXJFF@Z
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x2fd128 ?reset_mixing_board@@YAXPAVc_animation_manager@@JPBVc_mixing_board_definition@@@Z
-// @address 0x11a238 ?state_channel_finished@c_animation_manager@@QBA_NXZ
-// @address 0xc0cc8 ?get_slider_value_from_chain@c_animation_manager@@QBA?AV?$t_short_fixed@$0N@@@JW4e_mixing_board_parent_slider_type@@@Z
-// @address 0xbf570 ?unit_animation_get_action_name@@YAJJ@Z
-// @address 0x79d458 ?g_mixing_board_definition_list@@3PAVc_mixing_board_definition@@A
-// @address 0xdc770 ?valid@c_animation_manager@@QBA_NXZ
-// @address 0xc0c60 ?unit_animation_weapon_raised@@YA_NJ@Z
-// @address 0xdbdc8 ?unit_animation_allows_playback_adjustment@@YA_NJW4e_animation_playback_flags@@@Z
-// @address 0x109a48 ?unit_animation_preprocess_root_node_matrix@@YAXJPAUreal_matrix4x3@@@Z
-// @address 0x10e5f0 unit_animation_allows_weapon_ik
-// @address 0x11fc98 ?unit_set_emotional_state@@YAXJJMM@Z
-// @address 0x3615a0 ?unit_animation_get_desired_seat@@YAJJ_N0@Z
-// @address 0x361850 ?unit_animation_reset@@YAXJ@Z
-// @address 0x361b20 ?unit_animation_get_key_frame_status@@YA?AW4e_unit_animation_key_frame_status@@J_N@Z
-// @address 0x361e60 ?unit_animation_test_weapon@@YA_NJJJJ_N@Z
-// @address 0x362490 ?aim_eye_matrix_at_world_point@@YAXPBTreal_point3d@@PAUreal_matrix4x3@@1@Z
-// @address 0x11db050 ?maximum_pitch@?1??aim_eye_matrix_at_world_point@@YAXPBTreal_point3d@@PAUreal_matrix4x3@@1@Z@4MB
-// @address 0x11db054 ?maximum_yaw@?1??aim_eye_matrix_at_world_point@@YAXPBTreal_point3d@@PAUreal_matrix4x3@@1@Z@4MB
-// @address 0x11db058 ?$S1@?1??aim_eye_matrix_at_world_point@@YAXPBTreal_point3d@@PAUreal_matrix4x3@@1@Z@4IA
-// @address 0x3625f8 ?unit_animation_apply_eye_tracking@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_matrix4x3@@@Z
-// @address 0x362740 ?unit_animation_compute_interpolation_time@@YAM_N0JJM@Z
-// @address 0x362810 ?unit_animation_reset_interpolators@@YAXJ@Z
-// @address 0x362988 ?unit_animation_raise_weapon@@YAXJM@Z
-// @address 0x362a08 ?unit_animation_lower_weapon@@YAXJM@Z
-// @address 0x362a88 ?unit_animation_allows_gunner_control@@YA_NJ@Z
-// @address 0x362b50 ?unit_animation_setup_mixing_board@@YAXPAVc_animation_manager@@@Z
-// @address 0x348518 ?unit_animation_setup_mixing_board_channels@@YAXPAVc_animation_manager@@@Z
-// @address 0x122138 ?unit_animation_locate_constant_overlay@@YAXJ@Z
-// @address 0x361c88 ?unit_animation_set_animation_time@@YA_NJM@Z
-// @address 0x361d58 ?unit_animation_build_root_matrix_by_seat_and_state@@YA_NJJJ_NJPAUreal_matrix4x3@@@Z
+// @address 0x377e40 ?unit_animation_set_weapon@@YA_NJJJ_N@Z
+// @address 0x1320d8 ?setup_animation_channel_by_parallel_impulse@c_animation_manager@@QBA_NPAVc_animation_channel@@JJJK@Z
+// @address 0xd18b8 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
+// @address 0xaf8f0 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0x126420 ?matrix4x3_rotation_from_angles@@YAXPAUreal_matrix4x3@@MMM@Z
+// @address 0x100698 ?matrix4x3_rotation_from_vectors@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@1@Z
+// @address 0x274cc0 ?model_find_node@@YAJJJ@Z
+// @address 0x36b938 ?motor_task_interrupt@@YAXJFF@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x312fb8 ?reset_mixing_board@@YAXPAVc_animation_manager@@JPBVc_mixing_board_definition@@@Z
+// @address 0x12a100 ?state_channel_finished@c_animation_manager@@QBA_NXZ
+// @address 0xd0af0 ?get_slider_value_from_chain@c_animation_manager@@QBA?AV?$t_short_fixed@$0N@@@JW4e_mixing_board_parent_slider_type@@@Z
+// @address 0xcf360 ?unit_animation_get_action_name@@YAJJ@Z
+// @address 0x7bd4a0 ?g_mixing_board_definition_list@@3PAVc_mixing_board_definition@@A
+// @address 0xec5c0 ?valid@c_animation_manager@@QBA_NXZ
+// @address 0xd0a88 ?unit_animation_weapon_raised@@YA_NJ@Z
+// @address 0xebc18 ?unit_animation_allows_playback_adjustment@@YA_NJW4e_animation_playback_flags@@@Z
+// @address 0x119910 ?unit_animation_preprocess_root_node_matrix@@YAXJPAUreal_matrix4x3@@@Z
+// @address 0x11e4b8 unit_animation_allows_weapon_ik
+// @address 0x12fb70 ?unit_set_emotional_state@@YAXJJMM@Z
+// @address 0x377480 ?unit_animation_get_desired_seat@@YAJJ_N0@Z
+// @address 0x377730 ?unit_animation_reset@@YAXJ@Z
+// @address 0x377a00 ?unit_animation_get_key_frame_status@@YA?AW4e_unit_animation_key_frame_status@@J_N@Z
+// @address 0x377d40 ?unit_animation_test_weapon@@YA_NJJJJ_N@Z
+// @address 0x378370 ?aim_eye_matrix_at_world_point@@YAXPBTreal_point3d@@PAUreal_matrix4x3@@1@Z
+// @address 0x11fd7e8 ?maximum_pitch@?1??aim_eye_matrix_at_world_point@@YAXPBTreal_point3d@@PAUreal_matrix4x3@@1@Z@4MB
+// @address 0x11fd7ec ?maximum_yaw@?1??aim_eye_matrix_at_world_point@@YAXPBTreal_point3d@@PAUreal_matrix4x3@@1@Z@4MB
+// @address 0x11fd7f0 ?$S1@?1??aim_eye_matrix_at_world_point@@YAXPBTreal_point3d@@PAUreal_matrix4x3@@1@Z@4IA
+// @address 0x3784d8 ?unit_animation_apply_eye_tracking@@YAXJPBV?$c_static_flags@$0PP@@@JPAUreal_matrix4x3@@@Z
+// @address 0x378620 ?unit_animation_compute_interpolation_time@@YAM_N0JJM@Z
+// @address 0x3786f0 ?unit_animation_reset_interpolators@@YAXJ@Z
+// @address 0x378868 ?unit_animation_raise_weapon@@YAXJM@Z
+// @address 0x3788e8 ?unit_animation_lower_weapon@@YAXJM@Z
+// @address 0x378968 ?unit_animation_allows_gunner_control@@YA_NJ@Z
+// @address 0x378a30 ?unit_animation_setup_mixing_board@@YAXPAVc_animation_manager@@@Z
+// @address 0x35e3f0 ?unit_animation_setup_mixing_board_channels@@YAXPAVc_animation_manager@@@Z
+// @address 0x132010 ?unit_animation_locate_constant_overlay@@YAXJ@Z
+// @address 0x377b68 ?unit_animation_set_animation_time@@YA_NJM@Z
+// @address 0x377c38 ?unit_animation_build_root_matrix_by_seat_and_state@@YA_NJJJ_NJPAUreal_matrix4x3@@@Z
 #include "cseries/crt_xdk.h"
 #include <stdlib.h>
 #include <string.h>
@@ -109,7 +109,7 @@ struct s_unit_animation_motor_tasks { c_motor_task tasks[4]; };
 
 enum { k_animation_looping_playback_default_flags = 31 };
 
-// @address 0x8c443e enable_player_transitions
+// @address 0x8e649a enable_player_transitions
 bool enable_player_transitions;
 
 
@@ -122,7 +122,7 @@ static __forceinline const c_model_animation *unit_animation_channel_get_animati
             ->get_animation(channel->m_animation_id);
     return result;
 }
-// @address 0x79d7dc k_mixing_board_slider_targets
+// @address 0x7bd824 k_mixing_board_slider_targets
 
 // Converts seconds to the facial channel's fixed-point time.
 static __forceinline short real_to_short_fixed(float value) { return (short)(value * 256.0f); }
@@ -305,7 +305,7 @@ void unit_set_emotional_state(long unit_index, long emotion, float value, float 
 }
 
 // 0x3483b0
-// @address 0x3483b0 unit_animation_snap_mixing_sliders
+// @address 0x35e288 unit_animation_snap_mixing_sliders
 void unit_animation_snap_mixing_sliders(long unit_index)
 {
     unit_datum *unit = (unit_datum *)object_get_and_verify_type(unit_index, ~0UL);
@@ -378,7 +378,7 @@ static __forceinline bool unit_animation_channel_valid(const c_channel_base *cha
     return channel->m_enabled != 0 && channel->m_graph_index != -1 && channel->m_animation_id.valid();
 }
 
-// @address 0x121af8 ?unit_animation_locate_auxilary_animations@@YAXJ@Z
+// @address 0x1319d0 ?unit_animation_locate_auxilary_animations@@YAXJ@Z
 void unit_animation_locate_auxilary_animations(long unit_index)
 {
     unit_datum *unit = (unit_datum *)object_get_and_verify_type(unit_index, 8195);
@@ -484,7 +484,7 @@ void unit_animation_reset(long unit_index)
     unit_animation->saved_weapon_type = -1;
 }
 
-// @address 0x360c70 unit_animation_setup_weapon_aux_channels
+// @address 0x376b50 unit_animation_setup_weapon_aux_channels
 extern "C" void unit_animation_setup_weapon_aux_channels(long unit_index)
 {
     unit_animation_locate_auxilary_animations(unit_index);
@@ -499,7 +499,7 @@ extern "C" void unit_animation_setup_weapon_aux_channels(long unit_index)
     }
 }
 
-// @address 0x3619d0 ?unit_animation_get_key_frame_status@@YA?AW4e_unit_animation_key_frame_status@@JPBVc_animation_channel@@_N@Z
+// @address 0x3778b0 ?unit_animation_get_key_frame_status@@YA?AW4e_unit_animation_key_frame_status@@JPBVc_animation_channel@@_N@Z
 e_unit_animation_key_frame_status unit_animation_get_key_frame_status(long unused, const c_animation_channel *model, bool primary)
 {
     e_unit_animation_key_frame_status result = _unit_animation_key_frame_status_none;
@@ -561,7 +561,7 @@ bool unit_animation_build_root_matrix_by_seat_and_state(long unit_index, long se
         const unit_definition *definition =
             (const unit_definition *)tag_get(0, unit->object.definition_index);
         const render_model_definition *render_model = unit_animation_model_get_render_model(definition->model.index);
-        // match: 0x361d58: the graph argument is the graph tag index stored at +0x7c.
+        // match: 0x377c38: the graph argument is the graph tag index stored at +0x7c.
         animation_definitions_get_animation_root_matrix(
             animation->m_graph_tag_index, animation_id, k_real_zero_storage, render_model, matrix);
         result = true;
@@ -597,7 +597,7 @@ bool unit_animation_set_animation_time(long unit_index, float time)
     }
     return result;
 }
-// @address 0x361b98 unit_animation_is_running_damage_overlay
+// @address 0x377a78 unit_animation_is_running_damage_overlay
 unsigned char unit_animation_is_running_damage_overlay(unsigned int overlay_unit_index)
 {
     bool damage_overlay_running = false;
@@ -879,7 +879,7 @@ void unit_animation_setup_mixing_board(c_animation_manager *animation_manager)
     unit_animation_link_component_to_slider(animation_manager, 0, 4, 1, _mixing_board_parent_slider_regular);
 }
 
-// @rdata 0x820332b0
+// @rdata 0x820338ac
 static const float unit_animation_fixed_one = 256.0f;
 
 static __forceinline void unit_animation_import_duration(t_short_fixed<8> *duration, float value)
@@ -950,7 +950,7 @@ static __forceinline long unit_animation_update_magazine_state(long weapon_index
     return result;
 }
 
-// @address 0xda688 ?unit_animation_update_mixing_board@@YAXJ@Z
+// @address 0xea4d8 ?unit_animation_update_mixing_board@@YAXJ@Z
 void unit_animation_update_mixing_board(long unit_index)
 {
     unit_datum *unit = (unit_datum *)object_get_and_verify_type(unit_index, 8195);

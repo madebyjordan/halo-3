@@ -1,4 +1,4 @@
-// @address 0x8a410 wcslen
+// @address 0x9a410 wcslen
 // blamlibxbox/draw_string.obj: from the records 0x189498 0x189688 0x1898a0 0x1899c0 0x189a10 0x189c10 0x189ca0 0x189d60 0x18a350 0x18a3b0 0x18a520 0x18a7b0 0x18aca0 0x18aea0 0x18af38 0x18afd0 0x18b400 0x191810 0x191968 0x2902f8 0x290508 0x2905e8 0x2906b0 0x290818 0x290880 0x2908e8 0x290a70
 #include "text/draw_string_globals.h"
 #include "cseries/global_real_argb_colors.h"
@@ -8,22 +8,22 @@
 #include "text/character_data_index_types.h"
 #include "math/real_math_types.h"
 #include "interface/gui_widget_types.h"
-// @address 0x189688 ?font_get_header@@YAPBUs_font_header@@J@Z
-// @address 0x189498 ??0c_draw_string@@QAA@XZ
-// @address 0x18aca0 ?build_one_line_of_text_to_draw@c_draw_string@@AAA?AUs_line_results@1@PAVc_font_cache@@PAUs_parse_string_state@1@PBTreal_rectangle2d@@M@Z
-// @address 0x191810 ?set_shadow_color@c_draw_string@@QAAXPBTreal_argb_color@@@Z
-// @address 0x191968 ?draw_string_draw@@YA_NPAVc_draw_string@@PAVc_font_cache@@PBD@Z
-// @address 0x2908e8 ?ascii_parse_set_color_sequence@@YAXPBDPAPBDPAUutf32@@JPAJ@Z
-// @address 0x290880 ?parse_wchar_hexadecimal_digit@@YA_N_WJPAK@Z
-// @address 0x2902f8 ?set_color_deprecated@c_draw_string@@QAAXPBTreal_argb_color@@_N@Z
-// @address 0x18a3b0 ?compute_utf32_string_bounds@c_draw_string@@QAA_NPAVc_font_cache@@PBUutf32@@PATrectangle2d@@2@Z
-// @address 0x2905e8 ?draw_more@c_draw_string@@QAA_NPAVc_font_cache@@PBD@Z
-// @address 0x2906b0 ?adjust_bounds_for_vertical_alignment@c_draw_string@@AAAXPAVc_font_cache@@PBUutf32@@PATreal_rectangle2d@@_N3@Z
-// @address 0x18af38 ?font_get_kerning_pair_offset@@YAFPBUs_font_header@@KK@Z
-// @address 0x189c10 ?precache_utf32_string_for_font@c_draw_string@@QAA_NPAVc_font_cache@@PBUutf32@@W4e_font_id@@@Z
-// @address 0x189ca0 ?parse_string_new@c_draw_string@@AAA_NW4e_font_id@@PBUutf32@@PAUs_parse_string_state@1@@Z
-// @address 0x189d60 ?parse_string@c_draw_string@@AAAXPAUs_parse_string_state@1@@Z
-// @address 0x1899c0 ?set_font@c_draw_string@@QAAXW4e_font_id@@@Z
+// @address 0x1994b0 ?font_get_header@@YAPBUs_font_header@@J@Z
+// @address 0x1992c0 ??0c_draw_string@@QAA@XZ
+// @address 0x19aac8 ?build_one_line_of_text_to_draw@c_draw_string@@AAA?AUs_line_results@1@PAVc_font_cache@@PAUs_parse_string_state@1@PBTreal_rectangle2d@@M@Z
+// @address 0x1a14f0 ?set_shadow_color@c_draw_string@@QAAXPBTreal_argb_color@@@Z
+// @address 0x1a1648 ?draw_string_draw@@YA_NPAVc_draw_string@@PAVc_font_cache@@PBD@Z
+// @address 0x2a1d40 ?ascii_parse_set_color_sequence@@YAXPBDPAPBDPAUutf32@@JPAJ@Z
+// @address 0x2a1cd8 ?parse_wchar_hexadecimal_digit@@YA_N_WJPAK@Z
+// @address 0x2a1750 ?set_color_deprecated@c_draw_string@@QAAXPBTreal_argb_color@@_N@Z
+// @address 0x19a1d8 ?compute_utf32_string_bounds@c_draw_string@@QAA_NPAVc_font_cache@@PBUutf32@@PATrectangle2d@@2@Z
+// @address 0x2a1a40 ?draw_more@c_draw_string@@QAA_NPAVc_font_cache@@PBD@Z
+// @address 0x2a1b08 ?adjust_bounds_for_vertical_alignment@c_draw_string@@AAAXPAVc_font_cache@@PBUutf32@@PATreal_rectangle2d@@_N3@Z
+// @address 0x19ad60 ?font_get_kerning_pair_offset@@YAFPBUs_font_header@@KK@Z
+// @address 0x199a38 ?precache_utf32_string_for_font@c_draw_string@@QAA_NPAVc_font_cache@@PBUutf32@@W4e_font_id@@@Z
+// @address 0x199ac8 ?parse_string_new@c_draw_string@@AAA_NW4e_font_id@@PBUutf32@@PAUs_parse_string_state@1@@Z
+// @address 0x199b88 ?parse_string@c_draw_string@@AAAXPAUs_parse_string_state@1@@Z
+// @address 0x1997e8 ?set_font@c_draw_string@@QAAXW4e_font_id@@@Z
 
 #include <string.h>
 #include "interface/user_interface.h"
@@ -288,7 +288,7 @@ void c_draw_string::adjust_bounds_for_vertical_alignment(
     }
 }
 
-// @address 0x290818 ?parse_ascii_hexadecimal_digit@@YA_NDJPAK@Z
+// @address 0x2a1c70 ?parse_ascii_hexadecimal_digit@@YA_NDJPAK@Z
 bool parse_ascii_hexadecimal_digit(char character, long shift, unsigned long *value)
 {
     long digit;
@@ -350,7 +350,7 @@ void ascii_parse_set_color_sequence(const char *in_src, const char **out_src, ut
     }
 }
 
-// @address 0x290a70 ?wchar_parse_set_color_sequence@@YAXPB_WPAPB_WPAUutf32@@JPAJ@Z
+// @address 0x2a1ec8 ?wchar_parse_set_color_sequence@@YAXPB_WPAPB_WPAUutf32@@JPAJ@Z
 void wchar_parse_set_color_sequence(const wchar_t *source, const wchar_t **end, utf32 *output, long maximum_length, long *length)
 {
     unsigned long value = 0;
@@ -379,7 +379,7 @@ void wchar_parse_set_color_sequence(const wchar_t *source, const wchar_t **end, 
 
 struct s_font_header;
 extern "C" {
-// @address 0x93ddf0 g_font_globals
+// @address 0x95fe50 g_font_globals
 }
 
 
@@ -690,7 +690,7 @@ extern "C" {
 c_draw_string::s_line_results c_draw_string::build_one_line_of_text_to_draw(
     c_font_cache *font_cache, s_parse_string_state *parse_state, const real_rectangle2d *bounds, float scale)
 {
-    // match: 0x18a7b0: preserve the caller memory summary through the bounds-field alias.
+    // match: 0x19a5d8: preserve the caller memory summary through the bounds-field alias.
     const float *right_bound = &bounds->x1;
     long line_index = 0;
     float line_width = 0;
@@ -811,13 +811,13 @@ bool c_draw_string::draw(c_font_cache *font_cache, const wchar_t *string)
 
 
 
-// @address 0x18aea0 ?precache_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@PAPBUs_font_character@@@Z
+// @address 0x19acc8 ?precache_character@c_chud_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@PAPBUs_font_character@@@Z
 bool c_chud_draw_string::precache_character(c_font_cache *font_cache, e_font_id font, utf32 character, const s_font_character **out_character)
 {
     return rasterizer_text_try_and_get_glyph(font_cache, font, character, false, (long *)out_character, 0);
 }
 
-// @address 0x18aea0 ?precache_character@c_rasterizer_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@PAPBUs_font_character@@@Z
+// @address 0x19acc8 ?precache_character@c_rasterizer_draw_string@@UAA_NPAVc_font_cache@@W4e_font_id@@Uutf32@@PAPBUs_font_character@@@Z
 bool c_rasterizer_draw_string::precache_character(c_font_cache *font_cache, e_font_id font, utf32 character, const s_font_character **out_character)
 {
     return rasterizer_text_try_and_get_glyph(font_cache, font, character, false, (long *)out_character, 0);
@@ -871,7 +871,7 @@ __forceinline void c_draw_string::text_bounds_draw_character(float x, float y, f
         m_text_bounds.y1 = y1;
 }
 
-// @address 0x18afd0 ?draw_partial@c_draw_string@@AAAXPAVc_font_cache@@PAUs_parse_string_state@1@J@Z
+// @address 0x19adf8 ?draw_partial@c_draw_string@@AAAXPAVc_font_cache@@PAUs_parse_string_state@1@J@Z
 void c_draw_string::draw_partial(c_font_cache *font_cache, s_parse_string_state *parse_state, long length)
 {
     float scale = get_scale_internal();
@@ -970,7 +970,7 @@ void c_draw_string::draw_partial(c_font_cache *font_cache, s_parse_string_state 
 
 
 
-// @address 0x18a7b0 ?draw_internal@c_draw_string@@AAA_NPAVc_font_cache@@PBUutf32@@@Z
+// @address 0x19a5d8 ?draw_internal@c_draw_string@@AAA_NPAVc_font_cache@@PBUutf32@@@Z
 bool c_draw_string::draw_internal(c_font_cache *font_cache, const utf32 *string)
 {
     bool result = false;
@@ -1102,7 +1102,7 @@ bool c_draw_string::draw_internal(c_font_cache *font_cache, const utf32 *string)
                 wrapped_line_index = 0;
                 break;
             default:
-                // match: 0x18a7b0: unreachable hint omits dead branch check
+                // match: 0x19a5d8: unreachable hint omits dead branch check
                 __assume(0);
             }
 
@@ -1127,10 +1127,10 @@ static __forceinline real_rectangle2d *draw_string_offset_real_rectangle2d(real_
     return rectangle;
 }
 
-// @address 0x18a520 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBUutf32@@@Z
+// @address 0x19a348 ?draw@c_draw_string@@UAA_NPAVc_font_cache@@PBUutf32@@@Z
 bool c_draw_string::draw(c_font_cache *font_cache, const utf32 *string)
 {
-    // match: 0x18a520: value range assumption guides branch lowering
+    // match: 0x19a348: value range assumption guides branch lowering
     __assume(font_cache != 0);
     bool precached = true;
     bool result = false;

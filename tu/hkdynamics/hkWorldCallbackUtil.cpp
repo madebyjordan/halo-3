@@ -1,13 +1,13 @@
 // hkdynamics/hkWorldCallbackUtil.obj: from the records 0x656f00 0x656f78 0x657000 0x657070 0x6570e0 0x657150 0x6571c0 0x657230 0x6572a0 0x657310 0x657380 0x6573f0 0x657460 0x6574d8 0x657550 0x6575c8 0x657640 0x6576b0 0x6577f0 0x657930 0x6579a0 0x657a18 0x657a90 0x657b08 0x657b80
 // @flags /TP /O2 /Oc
-// @address 0x656f00 ?compact_null_pointers@@YAXAAV?$phys_array@PAX@@@Z
-// @address 0x656f78 ?compact_null_pointers@@YAXAAV?$phys_small_array@PAX@@@Z
-// @address 0x657310 ?notify_volume_shape_set@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
-// @address 0x657380 ?notify_constraint_added@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
-// @address 0x6573f0 ?notify_constraint_removed@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
-// @address 0x6574d8 ?notify_contact_point_confirmed@phys_world_callback_util@@SAXPAVphys_world@@AAUphys_contact_confirmed_event@@@Z
-// @address 0x657550 ?fire_entity_contact_removed@phys_world_callback_util@@SAXPAVphys_world@@AAUphys_contact_removed_event@@@Z
-// @address 0x657b80 ?notify_inactive_entity_moved@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
+// @address 0x66d160 ?compact_null_pointers@@YAXAAV?$phys_array@PAX@@@Z
+// @address 0x66d1d8 ?compact_null_pointers@@YAXAAV?$phys_small_array@PAX@@@Z
+// @address 0x66d570 ?notify_volume_shape_set@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
+// @address 0x66d5e0 ?notify_constraint_added@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
+// @address 0x66d650 ?notify_constraint_removed@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_constraint@@@Z
+// @address 0x66d738 ?notify_contact_point_confirmed@phys_world_callback_util@@SAXPAVphys_world@@AAUphys_contact_confirmed_event@@@Z
+// @address 0x66d7b0 ?fire_entity_contact_removed@phys_world_callback_util@@SAXPAVphys_world@@AAUphys_contact_removed_event@@@Z
+// @address 0x66dde0 ?notify_inactive_entity_moved@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
 #include "phys/phys_dynamics.h"
 #include "phys/phys_world_callback_util.h"
 
@@ -51,7 +51,7 @@ void compact_null_pointers(phys_small_array<void *> &array)
     }
 }
 
-// @address 0x657000 ?notify_action_added@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_action@@@Z
+// @address 0x66d260 ?notify_action_added@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_action@@@Z
 void phys_world_callback_util::notify_action_added(phys_world *world, phys_action *arg)
 {
     phys_array<phys_action_listener *> *a = &world->m_action_listeners;
@@ -63,7 +63,7 @@ void phys_world_callback_util::notify_action_added(phys_world *world, phys_actio
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x657070 ?notify_action_removed@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_action@@@Z
+// @address 0x66d2d0 ?notify_action_removed@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_action@@@Z
 void phys_world_callback_util::notify_action_removed(phys_world *world, phys_action *arg)
 {
     phys_array<phys_action_listener *> *a = &world->m_action_listeners;
@@ -75,7 +75,7 @@ void phys_world_callback_util::notify_action_removed(phys_world *world, phys_act
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x6570e0 ?notify_entity_added@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
+// @address 0x66d340 ?notify_entity_added@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
 void phys_world_callback_util::notify_entity_added(phys_world *world, phys_entity *arg)
 {
     phys_array<phys_entity_listener *> *a = &world->m_entity_listeners;
@@ -87,7 +87,7 @@ void phys_world_callback_util::notify_entity_added(phys_world *world, phys_entit
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x657150 ?notify_entity_removed@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
+// @address 0x66d3b0 ?notify_entity_removed@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
 void phys_world_callback_util::notify_entity_removed(phys_world *world, phys_entity *arg)
 {
     phys_array<phys_entity_listener *> *a = &world->m_entity_listeners;
@@ -99,7 +99,7 @@ void phys_world_callback_util::notify_entity_removed(phys_world *world, phys_ent
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x6571c0 ?notify_entity_shape_set@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
+// @address 0x66d420 ?notify_entity_shape_set@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_entity@@@Z
 void phys_world_callback_util::notify_entity_shape_set(phys_world *world, phys_entity *arg)
 {
     phys_array<phys_entity_listener *> *a = &world->m_entity_listeners;
@@ -111,7 +111,7 @@ void phys_world_callback_util::notify_entity_shape_set(phys_world *world, phys_e
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x657230 ?notify_volume_added@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
+// @address 0x66d490 ?notify_volume_added@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
 void phys_world_callback_util::notify_volume_added(phys_world *world, phys_volume *arg)
 {
     phys_array<phys_volume_listener *> *a = &world->m_volume_listeners;
@@ -123,7 +123,7 @@ void phys_world_callback_util::notify_volume_added(phys_world *world, phys_volum
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x6572a0 ?notify_volume_removed@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
+// @address 0x66d500 ?notify_volume_removed@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_volume@@@Z
 void phys_world_callback_util::notify_volume_removed(phys_world *world, phys_volume *arg)
 {
     phys_array<phys_volume_listener *> *a = &world->m_volume_listeners;
@@ -171,7 +171,7 @@ void phys_world_callback_util::notify_constraint_removed(phys_world *world, phys
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x657460 ?fire_entity_contact_added@phys_world_callback_util@@SAXPAVphys_world@@AAUphys_contact_added_event@@@Z
+// @address 0x66d6c0 ?fire_entity_contact_added@phys_world_callback_util@@SAXPAVphys_world@@AAUphys_contact_added_event@@@Z
 void phys_world_callback_util::fire_entity_contact_added(phys_world *world, phys_contact_added_event &arg)
 {
     phys_array<phys_collision_listener *> *a = &world->m_collision_listeners;
@@ -208,7 +208,7 @@ void phys_world_callback_util::fire_entity_contact_removed(phys_world *world, ph
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x6575c8 ?notify_contact_process@phys_world_callback_util@@SAXPAVphys_world@@AAUphys_contact_process_event@@@Z
+// @address 0x66d828 ?notify_contact_process@phys_world_callback_util@@SAXPAVphys_world@@AAUphys_contact_process_event@@@Z
 void phys_world_callback_util::notify_contact_process(phys_world *world, phys_contact_process_event &arg)
 {
     phys_array<phys_collision_listener *> *a = &world->m_collision_listeners;
@@ -221,7 +221,7 @@ void phys_world_callback_util::notify_contact_process(phys_world *world, phys_co
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x657640 ?notify_world_deleted@phys_world_callback_util@@SAXPAVphys_world@@@Z
+// @address 0x66d8a0 ?notify_world_deleted@phys_world_callback_util@@SAXPAVphys_world@@@Z
 void phys_world_callback_util::notify_world_deleted(phys_world *world)
 {
     phys_array<phys_world_deletion_listener *> *a = &world->m_world_delete_listeners;
@@ -233,7 +233,7 @@ void phys_world_callback_util::notify_world_deleted(phys_world *world)
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x6576b0 ?notify_island_activated@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x66d910 ?notify_island_activated@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 void phys_world_callback_util::notify_island_activated(phys_world *world, phys_island *sim_island)
 {
     world->lock_critical_ops();
@@ -256,7 +256,7 @@ void phys_world_callback_util::notify_island_activated(phys_world *world, phys_i
     world->unlock_and_flush_ops();
 }
 
-// @address 0x6577f0 ?notify_island_deactivated@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_island@@@Z
+// @address 0x66da50 ?notify_island_deactivated@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_island@@@Z
 void phys_world_callback_util::notify_island_deactivated(phys_world *world, phys_island *sim_island)
 {
     world->lock_critical_ops();
@@ -279,7 +279,7 @@ void phys_world_callback_util::notify_island_deactivated(phys_world *world, phys
     world->unlock_and_flush_ops();
 }
 
-// @address 0x657930 ?notify_world_post_simulation@phys_world_callback_util@@SAXPAVphys_world@@@Z
+// @address 0x66db90 ?notify_world_post_simulation@phys_world_callback_util@@SAXPAVphys_world@@@Z
 void phys_world_callback_util::notify_world_post_simulation(phys_world *world)
 {
     phys_array<phys_post_simulation_listener *> *a = &world->m_post_sim_listeners;
@@ -291,7 +291,7 @@ void phys_world_callback_util::notify_world_post_simulation(phys_world *world)
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x6579a0 ?notify_world_post_integrate@phys_world_callback_util@@SAXPAVphys_world@@ABVphys_step_info@@@Z
+// @address 0x66dc00 ?notify_world_post_integrate@phys_world_callback_util@@SAXPAVphys_world@@ABVphys_step_info@@@Z
 void phys_world_callback_util::notify_world_post_integrate(phys_world *world, const phys_step_info &arg)
 {
     phys_array<phys_post_integrate_listener *> *a = &world->m_post_integrate_listeners;
@@ -303,7 +303,7 @@ void phys_world_callback_util::notify_world_post_integrate(phys_world *world, co
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x657a18 ?notify_world_post_collide@phys_world_callback_util@@SAXPAVphys_world@@ABVphys_step_info@@@Z
+// @address 0x66dc78 ?notify_world_post_collide@phys_world_callback_util@@SAXPAVphys_world@@ABVphys_step_info@@@Z
 void phys_world_callback_util::notify_world_post_collide(phys_world *world, const phys_step_info &arg)
 {
     phys_array<phys_post_collide_listener *> *a = &world->m_post_collide_listeners;
@@ -315,7 +315,7 @@ void phys_world_callback_util::notify_world_post_collide(phys_world *world, cons
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x657a90 ?notify_island_post_integrate@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_island@@ABVphys_step_info@@@Z
+// @address 0x66dcf0 ?notify_island_post_integrate@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_island@@ABVphys_step_info@@@Z
 void phys_world_callback_util::notify_island_post_integrate(phys_world *world, phys_island *island, const phys_step_info &arg)
 {
     phys_array<phys_island_post_integrate_listener *> *a = &world->m_island_post_integ_listeners;
@@ -327,7 +327,7 @@ void phys_world_callback_util::notify_island_post_integrate(phys_world *world, p
     compact_null_pointers(reinterpret_cast<phys_array<void *> &>(*a));
 }
 
-// @address 0x657b08 ?notify_island_post_collide@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_island@@ABVphys_step_info@@@Z
+// @address 0x66dd68 ?notify_island_post_collide@phys_world_callback_util@@SAXPAVphys_world@@PAVphys_island@@ABVphys_step_info@@@Z
 void phys_world_callback_util::notify_island_post_collide(phys_world *world, phys_island *island, const phys_step_info &arg)
 {
     phys_array<phys_island_post_collide_listener *> *a = &world->m_island_post_collide_listeners;

@@ -1,5 +1,5 @@
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
-// @address 0x11df8cc ?g_observer_globals@@3PAUs_player_globals@@A
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x12020cc ?g_observer_globals@@3PAUs_player_globals@@A
 // blamlibxbox/observer_director.obj: from the records 0x201558 0x201588 0x293350 0x293aa0 0x293b10 0x2940a8 0x2940f0 0x2941d0 0x2942f8 0x294460 0x294af0 0x294e40 0x295040
 // @flags /TP /O2 /Oc
 #include "game/game.h"
@@ -64,7 +64,7 @@
 #include "saved_games/saved_film_recording_types.h"
 #include "interface/user_interface_window_manager.h"
 struct s_director_vec3i;
-// @address 0x2941d0 observer_director_can_use_first_person
+// @address 0x2a5628 observer_director_can_use_first_person
 
 
 
@@ -76,7 +76,7 @@ struct s_director_vec3i;
 
 
 
-// @address 0x201558 ?handle_deleted_player@c_director@@UAAXJ@Z
+// @address 0x211ca0 ?handle_deleted_player@c_director@@UAAXJ@Z
 void c_director::handle_deleted_player(long target)
 {
     if (watched_player_index == target)
@@ -84,7 +84,7 @@ void c_director::handle_deleted_player(long target)
     get_camera()->handle_deleted_player(target);
 }
 
-// @address 0x201588 observer_director_is_free_camera
+// @address 0x211cd0 observer_director_is_free_camera
 bool observer_director_is_free_camera(const c_observer_director *director)
 {
     c_camera *camera = director->get_camera();
@@ -102,13 +102,13 @@ bool observer_director_is_free_camera(const c_observer_director *director)
     return result;
 }
 
-// @address 0x2940a8 ?should_draw_hud@c_observer_director@@UBA_NXZ
+// @address 0x2a5500 ?should_draw_hud@c_observer_director@@UBA_NXZ
 bool c_observer_director::should_draw_hud() const
 {
     return m_mode != 2 && !observer_director_is_free_camera(this);
 }
 
-// @address 0x2940f0 ?should_draw_hud_saved_film@c_observer_director@@UBA_NXZ
+// @address 0x2a5548 ?should_draw_hud_saved_film@c_observer_director@@UBA_NXZ
 bool c_observer_director::should_draw_hud_saved_film() const
 {
     bool result = false;
@@ -158,7 +158,7 @@ extern "C" unsigned char observer_director_can_use_first_person(int p0)
     return tr3;
 }
 
-// @address 0x293aa0 ??0c_observer_director@@QAA@J@Z
+// @address 0x2a4ef8 ??0c_observer_director@@QAA@J@Z
 c_observer_director::c_observer_director(long user_index) : c_director(user_index)
 {
     set_camera_mode(_camera_mode_first_person, 0.0f, 0);
@@ -191,7 +191,7 @@ static __forceinline long observer3_player_unit(player_datum *player)
     return unit_index;
 }
 
-// @address 0x2942f8 observer_director_update_camera_mode
+// @address 0x2a5750 observer_director_update_camera_mode
 extern "C" void observer_director_update_camera_mode(c_observer_director *director)
 {
     long camera_mode = director->get_camera()->get_type();
@@ -217,7 +217,7 @@ static __forceinline s_object_header *observer_director_object_header(long objec
     return datum_get<s_object_header>(object_header_data, object_index);
 }
 
-// @address 0x293350 observer_director_get_dead_camera_mode
+// @address 0x2a47a8 observer_director_get_dead_camera_mode
 extern "C" long observer_director_get_dead_camera_mode(long unit_index, long user_index)
 {
     long result = 4;
@@ -295,7 +295,7 @@ static __forceinline const s_observer_result_fields *observer_director_get_camer
 }
 
 
-// @address 0x294af0 observer_director_update_coop_camera_position
+// @address 0x2a5f48 observer_director_update_coop_camera_position
 extern "C" void observer_director_update_coop_camera_position(c_observer_director *director)
 {
     if (!game_is_cooperative())
@@ -388,7 +388,7 @@ extern "C" void observer_director_update_coop_camera_position(c_observer_directo
     }
 }
 
-// @address 0x294e40 observer_compute_object_frame
+// @address 0x2a6298 observer_compute_object_frame
 extern "C" void observer_compute_object_frame(int object_index, real_point3d *position, real_vector3d *direction)
 {
     long next_object_index = object_index;
@@ -422,7 +422,7 @@ extern "C" void observer_compute_object_frame(int object_index, real_point3d *po
         offset = k_real_math_identity_matrix_storage.up;
     }
     real_point3d point;
-    // match: 0x294e40: origin/result pointers store point.x before the y load; member adds hoist it
+    // match: 0x2a6298: origin/result pointers store point.x before the y load; member adds hoist it
     const real_point3d *origin = &root_node->position;
     real_point3d *result = &point;
     result->x = origin->x + offset.i;
@@ -441,7 +441,7 @@ extern "C" {
 // match: this caller's two-word flags differ from the object unit's sphere bridge.
 }
 
-// @address 0x295040 observer_director_can_place_flying_camera
+// @address 0x2a6498 observer_director_can_place_flying_camera
 extern "C" bool observer_director_can_place_flying_camera(real_point3d *point)
 {
     bool result = true;
@@ -461,12 +461,12 @@ extern "C" bool observer_director_can_place_flying_camera(real_point3d *point)
 }
 
 
-// @address 0x744610 k_observer_director_camera_modes
+// @address 0x764648 k_observer_director_camera_modes
 static e_camera_mode k_observer_director_camera_modes[2] = { _camera_mode_following, _camera_mode_flying };
 static __forceinline bool observer_director_valid_slot_count(long count)
 {
     bool valid = false;
-    // match: 0x294460: without the rotate, the range check fuses into addi/cmplwi/bgtlr; the two-compare shape is required.
+    // match: 0x2a58b8: without the rotate, the range check fuses into addi/cmplwi/bgtlr; the two-compare shape is required.
     if (count > 0 && (long)_rotl(count, 0) <= 6)
         valid = true;
     return valid;
@@ -479,7 +479,7 @@ static __forceinline bool observer_director_saved_film_ready()
     }
     return result;
 }
-// @address 0x294460 observer_director_handle_camera_input
+// @address 0x2a58b8 observer_director_handle_camera_input
 extern "C" void observer_director_handle_camera_input(c_observer_director *director, s_game_input_state *input)
 {
     long camera_type = director->get_camera()->get_type();
@@ -549,7 +549,7 @@ extern "C" void observer_director_handle_camera_input(c_observer_director *direc
         }
     }
     if (camera_type != _camera_mode_authored && camera_type != _camera_mode_scripted) {
-        // match: 0x294460: const reference binding preserves temporary lifetime
+        // match: 0x2a58b8: const reference binding preserves temporary lifetime
         const unsigned long &changed = (unsigned char)mode_changed;
         if (changed)
             return;
@@ -597,7 +597,7 @@ extern "C" void observer_director_handle_camera_input(c_observer_director *direc
 }
 
 
-// @address 0x293b10 ?update@c_observer_director@@UAAXM@Z
+// @address 0x2a4f68 ?update@c_observer_director@@UAAXM@Z
 void c_observer_director::update(float dt)
 {
     long user_index = m_user_index;
@@ -629,7 +629,7 @@ void c_observer_director::update(float dt)
     }
     if (advance_mode)
     {
-        // match: 0x293b10: the shared accessor reschedules the dispatch load after the camera-base adjustment.
+        // match: 0x2a4f68: the shared accessor reschedules the dispatch load after the camera-base adjustment.
         long mode = ((c_camera *)m_camera_storage)->get_type();
         if (!observer_director_is_free_camera(this) && mode != _camera_mode_dead)
             m_mode = (m_mode + 1) % 3;

@@ -15,27 +15,27 @@
 #include "memory/data_types.h"
 #include "memory/tls_globals.h"
 #include "physics/havok_monitor_storage.h"
-// @address 0x74b910 g_havok_monitor_globals
-// @address 0x105ca8 havok_collision_filter_test_phantom_collision
-// @address 0x262880 ?havok_initialize_collision_filter@@YAPAVphys_group_filter@@XZ
-// @address 0x25eeb8 ?havok_group_soft_surface_sink_class_get@@YA?AW4e_soft_surface_sink_class@@W4e_havok_group@@@Z
-// @address 0x262488 ?allows_collision@c_group_filter@@UBA?AVphys_bool@@ABUphys_ray_input@@ABVphys_shape@@ABVphys_shape_container@@I@Z
-// @address 0x262590 havok_collision_filter_get_primitive
-// @address 0x2626a0 group_filter_is_phantom_shape_a_versus_phantom_b_collision
-// @address 0x105678 group_filter_is_phantom_shape_versus_phantom_collision
-// @address 0x105700 group_filter_is_phantom_shape_versus_environment_collision
-// @address 0x262370 ?allows_collision@c_group_filter@@UBA?AVphys_bool@@ABVphys_collider@@0@Z
-// @address 0x262790 group_filter_is_no_collision_with_environment_rigid_body_vs_environment
-// @address 0x105b40 havok_collision_filter_try_and_get_primitive_collision
-// @address 0x625c50 ??0phys_group_filter@@QAA@XZ
-// @address 0x625b60 ?disable_layer_bits@phys_group_filter@@QAAXII@Z
-// @address 0x625a98 ?enable_collisions_by_mask@phys_group_filter@@QAAXII@Z
-// @address 0x625af0 ?enable_collisions_between@phys_group_filter@@QAAXHH@Z
-// @address 0x625b28 ?disable_layer_pair@phys_group_filter@@QAAXHH@Z
-// @address 0x60a298 ?allocate_chunk@phys_thread_memory@@QAAPAXHW4phys_memory_class@@@Z
-// @address 0x625a48 ?allows_collision@phys_group_filter@@UBA?AVphys_bool@@ABUphys_ray_input@@ABVphys_shape@@ABVphys_shape_container@@I@Z
-// @address 0x625d40 ?allows_collision@phys_group_filter@@UBA?AVphys_bool@@ABVphys_collider@@0@Z
-// @address 0x625d50 ?allows_collision@phys_group_filter@@UBA?AVphys_bool@@ABUphys_world_ray_input@@ABVphys_collider@@@Z
+// @address 0x76b940 g_havok_monitor_globals
+// @address 0x115b70 havok_collision_filter_test_phantom_collision
+// @address 0x273c70 ?havok_initialize_collision_filter@@YAPAVphys_group_filter@@XZ
+// @address 0x270378 ?havok_group_soft_surface_sink_class_get@@YA?AW4e_soft_surface_sink_class@@W4e_havok_group@@@Z
+// @address 0x273878 ?allows_collision@c_group_filter@@UBA?AVphys_bool@@ABUphys_ray_input@@ABVphys_shape@@ABVphys_shape_container@@I@Z
+// @address 0x273980 havok_collision_filter_get_primitive
+// @address 0x273a90 group_filter_is_phantom_shape_a_versus_phantom_b_collision
+// @address 0x115540 group_filter_is_phantom_shape_versus_phantom_collision
+// @address 0x1155c8 group_filter_is_phantom_shape_versus_environment_collision
+// @address 0x273760 ?allows_collision@c_group_filter@@UBA?AVphys_bool@@ABVphys_collider@@0@Z
+// @address 0x273b80 group_filter_is_no_collision_with_environment_rigid_body_vs_environment
+// @address 0x115a08 havok_collision_filter_try_and_get_primitive_collision
+// @address 0x63bf30 ??0phys_group_filter@@QAA@XZ
+// @address 0x63be40 ?disable_layer_bits@phys_group_filter@@QAAXII@Z
+// @address 0x63bd78 ?enable_collisions_by_mask@phys_group_filter@@QAAXII@Z
+// @address 0x63bdd0 ?enable_collisions_between@phys_group_filter@@QAAXHH@Z
+// @address 0x63be08 ?disable_layer_pair@phys_group_filter@@QAAXHH@Z
+// @address 0x620448 ?allocate_chunk@phys_thread_memory@@QAAPAXHW4phys_memory_class@@@Z
+// @address 0x63bd28 ?allows_collision@phys_group_filter@@UBA?AVphys_bool@@ABUphys_ray_input@@ABVphys_shape@@ABVphys_shape_container@@I@Z
+// @address 0x63c020 ?allows_collision@phys_group_filter@@UBA?AVphys_bool@@ABVphys_collider@@0@Z
+// @address 0x63c030 ?allows_collision@phys_group_filter@@UBA?AVphys_bool@@ABUphys_world_ray_input@@ABVphys_collider@@@Z
 #include "physics/havok_collision_filter.h"
 #include "physics/havok_component.h"
 #include "physics/havok_runtime_pool.h"
@@ -50,16 +50,16 @@
 #include "phys/phys_thread_memory.h"
 // Compiler-generated: the vtables of c_group_filter, its deleting destructor and the this-adjusting thunks of its
 // secondary vtables.
-// @address 0x233c ??_7c_group_filter@@6Bphys_ref_object@@@
-// @address 0x40690 ??_7c_group_filter@@6Bphys_collider_pair_filter@@@
+// @address 0x232c ??_7c_group_filter@@6Bphys_ref_object@@@
+// @address 0x40cd0 ??_7c_group_filter@@6Bphys_collider_pair_filter@@@
 // @address 0xc98 ??_7c_group_filter@@6Bphys_compound_shape_filter@@@
-// @address 0x40698 ??_7c_group_filter@@6Bphys_ray_compound_shape_filter@@@
-// @address 0x406a0 ??_7c_group_filter@@6Bphys_ray_collider_filter@@@
-// @address 0x262d08 ??_Gc_group_filter@@UAAPAXI@Z
-// @address 0x262d80 ??_Ec_group_filter@@W7AAPAXI@Z
-// @address 0x262d88 ??_Ec_group_filter@@WM@AAPAXI@Z
-// @address 0x262d70 ??_Ec_group_filter@@WBA@AAPAXI@Z
-// @address 0x262d78 ??_Ec_group_filter@@WBE@AAPAXI@Z
+// @address 0x40cd8 ??_7c_group_filter@@6Bphys_ray_compound_shape_filter@@@
+// @address 0x40ce0 ??_7c_group_filter@@6Bphys_ray_collider_filter@@@
+// @address 0x65a318 ??_Gc_group_filter@@UAAPAXI@Z
+// @address 0x274170 ??_Ec_group_filter@@W7AAPAXI@Z
+// @address 0x274178 ??_Ec_group_filter@@WM@AAPAXI@Z
+// @address 0x274160 ??_Ec_group_filter@@WBA@AAPAXI@Z
+// @address 0x274168 ??_Ec_group_filter@@WBE@AAPAXI@Z
 struct phys_ray_input;
 struct phys_world_ray_input;
 struct phys_collision_input;
@@ -106,7 +106,7 @@ private:
 };
 
 
-// @address 0x262560 ?allows_collision@c_group_filter@@UBA?AVphys_bool@@ABUphys_world_ray_input@@ABVphys_collider@@@Z
+// @address 0x273950 ?allows_collision@c_group_filter@@UBA?AVphys_bool@@ABUphys_world_ray_input@@ABVphys_collider@@@Z
 
 namespace {
 static __forceinline bool havok_collision_filter_is_convex_shape(const phys_shape *shape)
@@ -251,7 +251,7 @@ __forceinline bool c_group_filter::is_primitive_collision(
         is_collision_enabled) != 0;
 }
 
-// @address 0x105330 ?allows_collision@c_group_filter@@UBA?AVphys_bool@@ABUphys_collision_input@@ABVphys_collision_proxy@@1ABVphys_shape_container@@I@Z
+// @address 0x1151f8 ?allows_collision@c_group_filter@@UBA?AVphys_bool@@ABUphys_collision_input@@ABVphys_collision_proxy@@1ABVphys_shape_container@@I@Z
 phys_bool c_group_filter::allows_collision(
     const phys_collision_input &input,
     const phys_collision_proxy &body_a,
@@ -350,7 +350,7 @@ extern "C" bool havok_collision_filter_test_phantom_collision(const phys_collide
     return disabled;
 }
 
-// @address 0x105678 group_filter_is_phantom_shape_versus_phantom_collision
+// @address 0x115540 group_filter_is_phantom_shape_versus_phantom_collision
 extern "C" bool group_filter_is_phantom_shape_versus_phantom_collision(const c_group_filter *filter, const phys_collider *a,
     const phys_collider *b, bool *enabled)
 {
@@ -463,7 +463,7 @@ inline bool group_filter_is_phantom_shape_a_versus_phantom_b_collision(const phy
 }
 
 
-// @address 0x105b40 havok_collision_filter_try_and_get_primitive_collision
+// @address 0x115a08 havok_collision_filter_try_and_get_primitive_collision
 extern "C" unsigned char havok_collision_filter_try_and_get_primitive_collision(const phys_group_filter *filter,
     const phys_collision_proxy *a, const phys_collision_proxy *b, const phys_shape *shape_b, bool *collision)
 {

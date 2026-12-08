@@ -1,8 +1,8 @@
 // blamlibxbox/hs_unit_seats.obj: from the records 0x577d68 0x577e80
 // @flags /TP /O2 /Oc
 #include "memory/static_arrays.h"
-// @address 0x577d68 ?hs_get_unit_seats@@YAJJJW4e_vehicle_seat_desire@@W4e_unit_seat_occupancy_type@@PAUunit_seat_source@@J@Z
-// @address 0x577e80 ?hs_match_unit_seat_internal@@YA_NJJJ@Z
+// @address 0x591b30 ?hs_get_unit_seats@@YAJJJW4e_vehicle_seat_desire@@W4e_unit_seat_occupancy_type@@PAUunit_seat_source@@J@Z
+// @address 0x591c48 ?hs_match_unit_seat_internal@@YA_NJJJ@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>

@@ -117,43 +117,43 @@ enum e_network_http_request_queue_failure_reason;
 struct z_stream_s;
 enum e_zlib_compression_level;
 struct utf8;
-// @address 0x3b6f98 ??0c_online_file_manager@@QAA@XZ
-// @address 0x3b8768 ?async_do_compression@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
-// @address 0x3b9b00 ?async_do_download@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
-// @address 0x80608 GetTickCount
-// @address 0x281be8 ?set@?$c_static_wchar_string@$0BA@@@QAAXPB_W@Z
-// @address 0x281c60 ?trim@?$c_static_wchar_string@$0BA@@@QAAXXZ
-// @address 0x281db0 ?length@?$c_static_wchar_string@$0BA@@@QBAJXZ
-// @address 0x3b6f48 online_files_memory_dispose
-// @address 0x3b7a18 online_files_is_transfer_ready
-// @address 0x3b7708 ?enqueue_for_transfer@c_online_file_manager@@QAAXW4e_queued_work_item_type@@PBUs_online_file_description@@PBD2_K3J_N@Z
-// @address 0x3b7aa0 ?post_connection_error@c_online_file_manager@@QAAX_NPBUs_queued_work_item_status_tracker@@@Z
-// @address 0x3b7b30 ?start_enumerate_files@c_online_file_manager@@AAAXXZ
-// @address 0x3b7c30 ?end_enumerate_files@c_online_file_manager@@AAAXXZ
-// @address 0x3b7f30 ?start_uploading_file@c_online_file_manager@@AAAXPBUs_queued_work_item_status_tracker@@_N@Z
-// @address 0x3b8168 ?start_decompressing_file@c_online_file_manager@@AAAXPBUs_queued_work_item_status_tracker@@@Z
-// @address 0x3bb120 ?start_enumerate_files@c_online_files_active_transfer_tracker@@AAAXXZ
-// @address 0x3bb708 ?get_transfer_status_by_slot@c_online_files_active_transfer_tracker@@QBA_N_KJPAUs_queued_work_item_status@@@Z
-// @address 0x3bb528 ?update_transfer_status@c_online_files_active_transfer_tracker@@QAAXPBDW4e_queued_work_item_status_state@@M@Z
-// @address 0x3b6e90 ?get_base_filename@s_work_item_transfer_task@@QAAXPAV?$c_static_string@$0BB@@@@Z
-// @address 0x3b6ee8 ?online_files_memory_initialize@@YAXW4e_map_memory_configuration@@@Z
-// @address 0x3b7d10 ?setup_task@c_online_file_manager@@AAAXPAUs_work_item_transfer_task@@@Z
-// @address 0x3b7dc0 ?create_file_reference_with_extension@c_online_file_manager@@CAXPAUs_file_reference@@PBD1@Z
-// @address 0x3bb3a0 ?set_transfers@c_online_files_active_transfer_tracker@@QAAXPAUs_queued_work_item_status_tracker@@JPA_N@Z
-// @address 0x3bb638 ?get_transfer_status@c_online_files_active_transfer_tracker@@QBA_NJPAUs_queued_work_item_status@@@Z
-// @address 0x3bc5c8 ?get_controller_index_from_xuid@@YA?AW4e_controller_index@@_K@Z
-// @address 0x3bc708 ?work_item_tracker_sort_proc@@YAHPBX0@Z
-// @address 0x3bc748 buffered_file_writer_set_position
-// @address 0x3bc878 ?print@?$c_static_string@$0BB@@@QAAPBDPBDZZ
-// @address 0x3c3820 online_file_game_api_parser_advance_to_next_line
-// @address 0x3c38b8 online_file_game_api_parser_skip_to_next_section
-// @address 0x3c39a8 ?read_long@c_online_file_game_api_parser@@QAA_NPBDPAJ@Z
-// @address 0x3c3ac8 ?read_dword@c_online_file_game_api_parser@@QAA_NPBDPAK@Z
-// @address 0x3c3bf0 ?read_qword@c_online_file_game_api_parser@@QAA_NPBDPA_K@Z
-// @address 0x3c3d10 ?read_string@c_online_file_game_api_parser@@QAA_NPBDPA_WJ@Z
-// @address 0x3c3e78 ?read_string@c_online_file_game_api_parser@@QAA_NPBDPADJ@Z
-// @address 0x3c3ff0 ?trim_end@?$c_static_string@$0EAA@@@QAAXXZ
-// @address 0x3c4068 ?starts_with@?$c_static_string@$0EAA@@@QBA_NPBD@Z
+// @address 0x3cd3b0 ??0c_online_file_manager@@QAA@XZ
+// @address 0x3ceb80 ?async_do_compression@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x3cff90 ?async_do_download@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x90608 GetTickCount
+// @address 0x293028 ?set@?$c_static_wchar_string@$0BA@@@QAAXPB_W@Z
+// @address 0x2930a0 ?trim@?$c_static_wchar_string@$0BA@@@QAAXXZ
+// @address 0x2931f0 ?length@?$c_static_wchar_string@$0BA@@@QBAJXZ
+// @address 0x3cd360 online_files_memory_dispose
+// @address 0x3cde30 online_files_is_transfer_ready
+// @address 0x3cdb20 ?enqueue_for_transfer@c_online_file_manager@@QAAXW4e_queued_work_item_type@@PBUs_online_file_description@@PBD2_K3J_N@Z
+// @address 0x3cdeb8 ?post_connection_error@c_online_file_manager@@QAAX_NPBUs_queued_work_item_status_tracker@@@Z
+// @address 0x3cdf48 ?start_enumerate_files@c_online_file_manager@@AAAXXZ
+// @address 0x3ce048 ?end_enumerate_files@c_online_file_manager@@AAAXXZ
+// @address 0x3ce348 ?start_uploading_file@c_online_file_manager@@AAAXPBUs_queued_work_item_status_tracker@@_N@Z
+// @address 0x3ce580 ?start_decompressing_file@c_online_file_manager@@AAAXPBUs_queued_work_item_status_tracker@@@Z
+// @address 0x3d1608 ?start_enumerate_files@c_online_files_active_transfer_tracker@@AAAXXZ
+// @address 0x3d1bf0 ?get_transfer_status_by_slot@c_online_files_active_transfer_tracker@@QBA_N_KJPAUs_queued_work_item_status@@@Z
+// @address 0x3d1a10 ?update_transfer_status@c_online_files_active_transfer_tracker@@QAAXPBDW4e_queued_work_item_status_state@@M@Z
+// @address 0x3cd2a8 ?get_base_filename@s_work_item_transfer_task@@QAAXPAV?$c_static_string@$0BB@@@@Z
+// @address 0x3cd300 ?online_files_memory_initialize@@YAXW4e_map_memory_configuration@@@Z
+// @address 0x3ce128 ?setup_task@c_online_file_manager@@AAAXPAUs_work_item_transfer_task@@@Z
+// @address 0x3ce1d8 ?create_file_reference_with_extension@c_online_file_manager@@CAXPAUs_file_reference@@PBD1@Z
+// @address 0x3d1888 ?set_transfers@c_online_files_active_transfer_tracker@@QAAXPAUs_queued_work_item_status_tracker@@JPA_N@Z
+// @address 0x3d1b20 ?get_transfer_status@c_online_files_active_transfer_tracker@@QBA_NJPAUs_queued_work_item_status@@@Z
+// @address 0x3d2ae0 ?get_controller_index_from_xuid@@YA?AW4e_controller_index@@_K@Z
+// @address 0x3d2c20 ?work_item_tracker_sort_proc@@YAHPBX0@Z
+// @address 0x3d2c60 buffered_file_writer_set_position
+// @address 0x3d2d90 ?print@?$c_static_string@$0BB@@@QAAPBDPBDZZ
+// @address 0x3d9d50 online_file_game_api_parser_advance_to_next_line
+// @address 0x3d9de8 online_file_game_api_parser_skip_to_next_section
+// @address 0x3d9ed8 ?read_long@c_online_file_game_api_parser@@QAA_NPBDPAJ@Z
+// @address 0x3d9ff8 ?read_dword@c_online_file_game_api_parser@@QAA_NPBDPAK@Z
+// @address 0x3da120 ?read_qword@c_online_file_game_api_parser@@QAA_NPBDPA_K@Z
+// @address 0x3da240 ?read_string@c_online_file_game_api_parser@@QAA_NPBDPA_WJ@Z
+// @address 0x3da3a8 ?read_string@c_online_file_game_api_parser@@QAA_NPBDPADJ@Z
+// @address 0x3da520 ?trim_end@?$c_static_string@$0EAA@@@QAAXXZ
+// @address 0x3da598 ?starts_with@?$c_static_string@$0EAA@@@QBA_NPBD@Z
 
 
 enum e_map_memory_configuration { _map_memory_configuration_main_menu = 1 };
@@ -341,7 +341,7 @@ __forceinline void c_online_file_manager::memory_initialize(e_map_memory_configu
 
 __forceinline s_online_file_manager_self::s_online_file_manager_self()
 {
-    // match: 0x3b6f98: identify the singleton for alias analysis.
+    // match: 0x3cd3b0: identify the singleton for alias analysis.
     __assume((c_online_file_manager *)this == &g_online_file_manager);
 }
 
@@ -378,7 +378,7 @@ static __forceinline unsigned int string_length(const char *string, unsigned int
 }
 
 
-// @address 0x1e4f80 buffered_file_writer_flush
+// @address 0x1f4ef8 buffered_file_writer_flush
 extern "C" bool buffered_file_writer_flush(s_buffered_file_writer *writer)
 {
     bool success = true;
@@ -391,7 +391,7 @@ extern "C" bool buffered_file_writer_flush(s_buffered_file_writer *writer)
 }
 
 
-// @address 0x2113d0 ?append_print@?$c_static_string@$0EAA@@@QAAPADPBDZZ
+// @address 0x221c40 ?append_print@?$c_static_string@$0EAA@@@QAAPADPBDZZ
 template<long k_capacity>
 char *c_static_string<k_capacity>::append_print(const char *format, ...)
 {
@@ -461,12 +461,12 @@ template<long k_maximum_count> long c_static_wchar_string<k_maximum_count>::leng
 template long c_static_wchar_string<16>::length() const;
 #endif
 extern "C" {
-// @address 0x7f4220 g_online_files_writer_statistics
+// @address 0x8152a0 g_online_files_writer_statistics
 s_online_files_writer_statistics g_online_files_writer_statistics[10];
 }
 
 
-// @address 0x2fedb8 ?is_valid@c_minidump_file_output_secure@@UAA_NXZ
+// @address 0x314c50 ?is_valid@c_minidump_file_output_secure@@UAA_NXZ
 bool c_minidump_file_output_secure::is_valid()
 {
     return m_open;
@@ -474,7 +474,7 @@ bool c_minidump_file_output_secure::is_valid()
 
 
 extern "C" {
-// @address 0x74b5a8 k_online_files_rsa_public_key
+// @address 0x76b5e0 k_online_files_rsa_public_key
 unsigned char k_online_files_rsa_public_key[272] = {
     0x00, 0x00, 0x00, 0x20, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0xa1, 0xfe, 0x18, 0x03, 0x20, 0x2f, 0xd3, 0xff, 0x38, 0x98, 0x2d, 0x54, 0xe8, 0xad, 0x97, 0xf9,
@@ -504,7 +504,7 @@ static __forceinline void online_files_initialize_header(s_minidump_file_output_
     header->flags |= 2;
     header->file_count = object->m_count + 1;
 }
-// @address 0x2feec0 online_files_write_archive_header
+// @address 0x314d58 online_files_write_archive_header
 extern "C" unsigned char online_files_write_archive_header(c_minidump_file_output_secure *object, long value)
 {
     bool success;
@@ -565,7 +565,7 @@ extern "C" unsigned char online_files_write_archive_header(c_minidump_file_outpu
     }
     return success;
 }
-// @address 0x2ff258 online_files_writer_begin_file
+// @address 0x3150f0 online_files_writer_begin_file
 extern "C" unsigned char online_files_writer_begin_file(c_minidump_file_output_secure *object)
 {
     bool success = false;
@@ -581,7 +581,7 @@ extern "C" unsigned char online_files_writer_begin_file(c_minidump_file_output_s
     }
     return success;
 }
-// @address 0x2ff2e8 online_files_writer_end_file
+// @address 0x315180 online_files_writer_end_file
 extern "C" unsigned char online_files_writer_end_file(c_minidump_file_output_secure *object)
 {
     s_online_files_encrypted_writer *writer = &object->encrypted_writer;
@@ -595,7 +595,7 @@ extern "C" unsigned char online_files_writer_end_file(c_minidump_file_output_sec
         success = 1;
     return success;
 }
-// @address 0x2fee30 ?seek@c_minidump_file_output_secure@@UAA_NJ@Z
+// @address 0x314cc8 ?seek@c_minidump_file_output_secure@@UAA_NJ@Z
 bool c_minidump_file_output_secure::seek(long value)
 {
     bool success = false;
@@ -618,7 +618,7 @@ static __forceinline bool flush_and_write_header(c_minidump_file_output_secure *
 {
     return buffered_file_writer_flush(&object->buffered_writer) && online_files_write_archive_header(object, false);
 }
-// @address 0x2fecf0 ?close@c_minidump_file_output_secure@@UAA_NXZ
+// @address 0x314b88 ?close@c_minidump_file_output_secure@@UAA_NXZ
 bool c_minidump_file_output_secure::close()
 {
     bool success = true;
@@ -633,7 +633,7 @@ bool c_minidump_file_output_secure::close()
     return success;
 }
 
-// match: 0x3b8768, 0x3b90b0, 0x3b9b00, 0x3ba368: inline the filename logic while retaining the addressed method.
+// match: 0x3ceb80, 0x3cf4c8, 0x3cff90, 0x3d0850: inline the filename logic while retaining the addressed method.
 static __forceinline void online_files_compress_get_base_filename(
     s_work_item_transfer_task *task, c_static_string<17> *filename)
 {
@@ -664,7 +664,7 @@ extern "C" void online_files_memory_dispose(void)
     }
 }
 
-// @address 0x3b70e8 ?stop@c_online_file_manager@@QAAXXZ
+// @address 0x3cd500 ?stop@c_online_file_manager@@QAAXXZ
 void c_online_file_manager::stop()
 {
     if (m_task_id != -1)
@@ -708,7 +708,7 @@ extern "C" unsigned char online_files_is_transfer_ready(c_online_file_manager *m
     return result;
 }
 
-// @address 0x3b71f8 ?update@c_online_file_manager@@QAAXXZ
+// @address 0x3cd610 ?update@c_online_file_manager@@QAAXXZ
 void c_online_file_manager::update()
 {
     if (m_active && simulation_starting_up() && tls_game_globals()->options.game_mode == 3 && online_files_is_catalogue_ready())
@@ -888,7 +888,7 @@ void c_online_file_manager::end_enumerate_files()
             start_decompressing_file(&m_transfer_data.enumeration.transfers[0]);
             break;
         default:
-            // match: 0x3b7c30: default is unreachable; omits the state range check.
+            // match: 0x3ce048: default is unreachable; omits the state range check.
             __assume(0);
         }
     }
@@ -941,7 +941,7 @@ static __forceinline void online_files_initialize_buffered_writer(s_online_file_
     writer->buffer = writer->write_buffer;
 }
 
-// @address 0x2febf8 ?open@c_minidump_file_output_secure@@UAAXPBD@Z
+// @address 0x314a90 ?open@c_minidump_file_output_secure@@UAAXPBD@Z
 void c_minidump_file_output_secure::open(const char *path)
 {
     bool success = false;
@@ -966,7 +966,7 @@ void c_minidump_file_output_secure::open(const char *path)
         close();
 }
 
-// @address 0x2fedc0 ?write@c_minidump_file_output_secure@@UAA_NPBXJ@Z
+// @address 0x314c58 ?write@c_minidump_file_output_secure@@UAA_NPBXJ@Z
 bool c_minidump_file_output_secure::write(const void *data, long size)
 {
     bool success = false;
@@ -980,13 +980,13 @@ bool c_minidump_file_output_secure::write(const void *data, long size)
     return success;
 }
 
-// @address 0x60d148 ?tell@c_minidump_file_output_secure@@UAAJXZ
+// @address 0x6232e0 ?tell@c_minidump_file_output_secure@@UAAJXZ
 long c_minidump_file_output_secure::tell()
 {
     return m_value;
 }
 
-// @address 0x3b7e20 ?start_compressing_file@c_online_file_manager@@AAAXPBUs_queued_work_item_status_tracker@@@Z
+// @address 0x3ce238 ?start_compressing_file@c_online_file_manager@@AAAXPBUs_queued_work_item_status_tracker@@@Z
 void c_online_file_manager::start_compressing_file(const s_queued_work_item_status_tracker *tracker)
 {
     s_queued_work_item_status_tracker transfer = *tracker;
@@ -1038,7 +1038,7 @@ void c_online_file_manager::start_uploading_file(const s_queued_work_item_status
     m_state = 3;
 }
 
-// @address 0x3b8038 ?start_downloading_file@c_online_file_manager@@AAAXPBUs_queued_work_item_status_tracker@@_N@Z
+// @address 0x3ce450 ?start_downloading_file@c_online_file_manager@@AAAXPBUs_queued_work_item_status_tracker@@_N@Z
 void c_online_file_manager::start_downloading_file(const s_queued_work_item_status_tracker *tracker, bool shared)
 {
     s_queued_work_item_status_tracker transfer = *tracker;
@@ -1095,7 +1095,7 @@ void c_online_file_manager::start_decompressing_file(const s_queued_work_item_st
 }
 
 
-// @address 0x3bae68 ?async_do_bump_transfer_priority@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x3d1350 ?async_do_bump_transfer_priority@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion c_online_file_manager::async_do_bump_transfer_priority(s_async_task *task)
 {
     bool lock_acquired = false;
@@ -1115,7 +1115,7 @@ e_async_completion c_online_file_manager::async_do_bump_transfer_priority(s_asyn
 }
 
 
-// @address 0x3baf28 online_files_async_delete_transfer_files
+// @address 0x3d1410 online_files_async_delete_transfer_files
 extern "C" e_async_completion online_files_async_delete_transfer_files(s_async_task *task)
 {
     const char *extensions[] = {"queued", "compressed", "uploading",
@@ -1141,7 +1141,7 @@ extern "C" e_async_completion online_files_async_delete_transfer_files(s_async_t
     return _async_completion_done;
 }
 
-// @address 0x3bb008 ?async_do_enqueue_for_transfer@c_online_files_enqueuer@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x3d14f0 ?async_do_enqueue_for_transfer@c_online_files_enqueuer@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion c_online_files_enqueuer::async_do_enqueue_for_transfer(s_async_task *task)
 {
     bool success = false;
@@ -1189,7 +1189,7 @@ static __forceinline char *file_reference_get_name(const s_file_reference *refer
     return file_reference_get_name(reference, parts, name, k_size);
 }
 
-// @address 0x3bb1f0 ?async_do_enumerate_files@c_online_files_active_transfer_tracker@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x3d16d8 ?async_do_enumerate_files@c_online_files_active_transfer_tracker@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion c_online_files_active_transfer_tracker::async_do_enumerate_files(s_async_task *task)
 {
     bool lock_acquired = false;
@@ -1260,7 +1260,7 @@ void c_online_files_active_transfer_tracker::set_transfers(
     sort_transfers();
 }
 
-// @address 0x3bb528 ?update_transfer_status@c_online_files_active_transfer_tracker@@QAAXPBDW4e_queued_work_item_status_state@@M@Z
+// @address 0x3d1a10 ?update_transfer_status@c_online_files_active_transfer_tracker@@QAAXPBDW4e_queued_work_item_status_state@@M@Z
 void c_online_files_active_transfer_tracker::update_transfer_status(const char *filename,
     e_queued_work_item_status_state state, float progress)
 {
@@ -1289,7 +1289,7 @@ void c_online_files_active_transfer_tracker::update_transfer_status(const char *
         m_status_dirty = true;
 }
 
-// @address 0x3bb638 ?get_transfer_status@c_online_files_active_transfer_tracker@@QBA_NJPAUs_queued_work_item_status@@@Z
+// @address 0x3d1b20 ?get_transfer_status@c_online_files_active_transfer_tracker@@QBA_NJPAUs_queued_work_item_status@@@Z
 bool c_online_files_active_transfer_tracker::get_transfer_status(long transfer_index, s_queued_work_item_status *status) const
 {
     bool result = false;
@@ -1345,7 +1345,7 @@ bool c_online_files_active_transfer_tracker::get_transfer_status_by_slot(unsigne
 }
 
 
-// @address 0x3bb7c0 ?stop@c_online_files_enumerator@@QAAXXZ
+// @address 0x3d1ca8 ?stop@c_online_files_enumerator@@QAAXXZ
 void c_online_files_enumerator::stop()
 {
     if (is_busy())
@@ -1362,7 +1362,7 @@ void c_online_files_enumerator::stop()
     }
 }
 
-// @address 0x3bb830 ?update@c_online_files_enumerator@@QAAXXZ
+// @address 0x3d1d18 ?update@c_online_files_enumerator@@QAAXXZ
 void c_online_files_enumerator::update()
 {
     if (m_owner_xuid != 0 && m_state == 0)
@@ -1400,7 +1400,7 @@ void c_online_files_enumerator::update()
 }
 
 
-// @address 0x3bc240 ?update@c_online_files_deleter@@QAAXXZ
+// @address 0x3d2738 ?update@c_online_files_deleter@@QAAXXZ
 void c_online_files_deleter::update()
 {
     if (m_owner_xuid != 0 && m_status == 0)
@@ -1424,7 +1424,7 @@ void c_online_files_deleter::update()
     }
 }
 
-// @address 0x3bc338 ?read_queued_file@@YA_NPAUs_file_reference@@PAUs_queued_work_item@@@Z
+// @address 0x3d2850 ?read_queued_file@@YA_NPAUs_file_reference@@PAUs_queued_work_item@@@Z
 bool read_queued_file(s_file_reference *reference, s_queued_work_item *item)
 {
     bool success = false;
@@ -1438,7 +1438,7 @@ bool read_queued_file(s_file_reference *reference, s_queued_work_item *item)
     return success;
 }
 
-// @address 0x3bc3a8 ?write_queued_file@@YA_NPAUs_file_reference@@PBUs_queued_work_item@@@Z
+// @address 0x3d28c0 ?write_queued_file@@YA_NPAUs_file_reference@@PBUs_queued_work_item@@@Z
 bool write_queued_file(s_file_reference *reference, const s_queued_work_item *item)
 {
     bool success = false;
@@ -1460,7 +1460,7 @@ bool write_queued_file(s_file_reference *reference, const s_queued_work_item *it
 
 extern "C" {
 
-// @address 0x3a8620 netdebug_build_upload_text
+// @address 0x3bea30 netdebug_build_upload_text
 void netdebug_build_upload_text(c_http_post_stream *text_owner, const s_netdebug_upload_task *settings)
 {
     c_static_string<1024> *text;
@@ -1480,7 +1480,7 @@ void netdebug_build_upload_text(c_http_post_stream *text_owner, const s_netdebug
     char secure_address_string[128];
     insecure_address_string[0] = 0;
     secure_address_string[0] = 0;
-    // match: 0x3a8620: these clears keep the two zero stores after secure_address_string's; the
+    // match: 0x3bea30: these clears keep the two zero stores after secure_address_string's; the
     // constructor stores alone are scheduled ahead of insecure_address_string's.
     file_crc_string.clear();
     cache_index_string.clear();
@@ -1559,7 +1559,7 @@ static __forceinline unsigned __int64 online_files_controller_get_player_xuid(co
         xuid = online_presence_user_slot(controller->get_user_index()).xuid;
     return xuid;
 }
-// @address 0x3bc440 ?get_work_item_status_from_queued_file@@YA_NPAUs_file_reference@@PAUs_queued_work_item_status@@QADPA_N@Z
+// @address 0x3d2958 ?get_work_item_status_from_queued_file@@YA_NPAUs_file_reference@@PAUs_queued_work_item_status@@QADPA_N@Z
 bool get_work_item_status_from_queued_file(s_file_reference *reference, s_queued_work_item_status *status,
     char *const filename, bool *found)
 {
@@ -1618,8 +1618,8 @@ enum e_controller_index get_controller_index_from_xuid(unsigned __int64 xuid)
 }
 
 // 0x3bc670
-// @address 0x2281d0 content_catalogue_has_pending_tasks
-// match: 0x3b75f0: inline keeps is_catalogue_ready folded and the async_do_compression sum in r30; out of line it moves to r10
+// @address 0x238d80 content_catalogue_has_pending_tasks
+// match: 0x3cda08: inline keeps is_catalogue_ready folded and the async_do_compression sum in r30; out of line it moves to r10
 #if defined(_XBOX) && !defined(__clang__)
 extern "C" inline bool content_catalogue_has_pending_tasks(const c_content_catalogue *storage)
 #else
@@ -1630,7 +1630,7 @@ extern "C" bool content_catalogue_has_pending_tasks(const c_content_catalogue *s
     return catalogue->m_enumeration_task.busy() || catalogue->m_content_item_task.busy();
 }
 
-// @address 0x3bc670 online_files_cleanup_transfer_task
+// @address 0x3d2b88 online_files_cleanup_transfer_task
 extern "C" void online_files_cleanup_transfer_task(s_work_item_transfer_task *task)
 {
     if (task->flag_c)
@@ -1650,7 +1650,7 @@ extern "C" void online_files_cleanup_transfer_task(s_work_item_transfer_task *ta
     }
 }
 
-// @address 0x3b75f0 online_files_is_catalogue_ready
+// @address 0x3cda08 online_files_is_catalogue_ready
 
 static __forceinline bool online_files_catalogue_flag_1_set(const c_content_catalogue *catalogue)
 {
@@ -1733,7 +1733,7 @@ extern "C" bool buffered_file_writer_set_position(s_buffered_file_writer *writer
 
 
 extern "C" {
-// @address 0x73a924 k_online_files_incompressible_blf_types
+// @address 0x75a93c k_online_files_incompressible_blf_types
 const long k_online_files_incompressible_blf_types[4] = { '_blf', '_eof', 'athr', 'chdr' };
 }
 
@@ -1749,7 +1749,7 @@ static __forceinline void online_files_compress_set_truth(long *value, long new_
 {
     online_files_synchronized_set(value, (unsigned char)new_value != 0);
 }
-// @address 0x3b8768 ?async_do_compression@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x3ceb80 ?async_do_compression@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion c_online_file_manager::async_do_compression(s_async_task *task)
 {
     bool success = false;
@@ -2041,7 +2041,7 @@ static __forceinline c_static_string<1024> *online_files_download_headers(s_onli
 }
 
 
-// @address 0x3b90b0 ?async_do_upload@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x3cf4c8 ?async_do_upload@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion c_online_file_manager::async_do_upload(s_async_task *task)
 {
     s_online_file_upload_task *upload = &task->upload_file;
@@ -2184,7 +2184,7 @@ e_async_completion c_online_file_manager::async_do_upload(s_async_task *task)
                 success = true;
             else if (result == 1)
             {
-                // match: 0x3b90b0: the bound and the clamped length are separate locals.
+                // match: 0x3cf4c8: the bound and the clamped length are separate locals.
                 long maximum_length = upload->url_size - 1;
                 long length = position <= maximum_length ? position : maximum_length;
                 upload->url[length] = 0;
@@ -2343,7 +2343,7 @@ e_async_completion c_online_file_manager::async_do_upload(s_async_task *task)
     return (e_async_completion)(finished || !success || cancelled);
 }
 
-// @address 0x3b9b00 ?async_do_download@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x3cff90 ?async_do_download@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion c_online_file_manager::async_do_download(s_async_task *task)
 {
     s_online_file_download_task *download = &task->download_file;
@@ -2578,7 +2578,7 @@ const char *c_static_string<k_capacity>::print(const char *format, ...)
 template const char *c_static_string<17>::print(const char *format, ...);
 
 // 0x3bc8e0
-// @address 0x3bc8e0 online_file_game_api_parser_read_wstring
+// @address 0x3d2df8 online_file_game_api_parser_read_wstring
 extern "C" bool online_file_game_api_parser_read_wstring(
     c_online_file_game_api_parser *parser, const char *key, c_static_wchar_string<256> *message)
 {
@@ -2863,7 +2863,7 @@ static __forceinline bool online_files_parser_read_string(
 }
 
 
-// @address 0x3bb960 ?process_request_result@c_online_files_enumerator@@AAA_NXZ
+// @address 0x3d1e58 ?process_request_result@c_online_files_enumerator@@AAA_NXZ
 bool c_online_files_enumerator::process_request_result()
 {
     c_online_file_game_api_parser parser(m_results, sizeof(m_results));
@@ -3008,7 +3008,7 @@ bool c_online_files_enumerator::process_request_result()
 
 class c_gui_start_menu_hq_service_record_file_share;
 
-// @address 0x4b0b68 gui_start_menu_hq_service_record_file_share_update_enumerator
+// @address 0x4c89b0 gui_start_menu_hq_service_record_file_share_update_enumerator
 extern "C" void gui_start_menu_hq_service_record_file_share_update_enumerator(c_gui_start_menu_hq_service_record_file_share *screen)
 
 {
@@ -3054,7 +3054,7 @@ extern "C" void gui_start_menu_hq_service_record_file_share_update_enumerator(c_
 class c_http_stream;
 struct s_netdebug_upload_task;
 
-// @address 0x3a84e0 netdebug_upload_file
+// @address 0x3be8f0 netdebug_upload_file
 extern "C" int netdebug_upload_file(s_netdebug_upload_task *task)
 {
     s_file_reference *reference;
@@ -3132,7 +3132,7 @@ __forceinline void c_critical_section_scope::release()
         online_files_critical_section_leave(m_critical_section);
     m_locked = false;
 }
-// @address 0x3b8260 ?async_do_enumerate_and_or_cleanup_files@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x3ce678 ?async_do_enumerate_and_or_cleanup_files@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion c_online_file_manager::async_do_enumerate_and_or_cleanup_files(s_async_task *task)
 {
     bool lock_acquired = false;
@@ -3227,7 +3227,7 @@ static __forceinline long online_files_enqueue_peek(const volatile long *value)
     __lwsync();
     return result;
 }
-// @address 0x96650 ?update@c_online_files_enqueuer@@QAAXPA_N@Z
+// @address 0xa6400 ?update@c_online_files_enqueuer@@QAAXPA_N@Z
 void c_online_files_enqueuer::update(bool *changed)
 {
     long task_id = m_task_id;
@@ -3297,7 +3297,7 @@ void c_online_files_enqueuer::update(bool *changed)
     }
 }
 
-// @address 0x3b7938 online_file_manager_delete_transfer
+// @address 0x3cdd50 online_file_manager_delete_transfer
 extern "C" void online_file_manager_delete_transfer(void *p0, const char *p1)
 {
     c_online_file_manager *control = (c_online_file_manager *)p0;
@@ -3317,7 +3317,7 @@ extern "C" void online_file_manager_delete_transfer(void *p0, const char *p1)
         online_files_async_delete_transfer_files, &control->m_download_status, true);
 }
 
-// @address 0x3b7850 ?bump_transfer_priority@c_online_file_manager@@QAAXPBD@Z
+// @address 0x3cdc68 ?bump_transfer_priority@c_online_file_manager@@QAAXPBD@Z
 void c_online_file_manager::bump_transfer_priority(char const *p0)
 {
     if (this->m_upload_id != -1)
@@ -3377,7 +3377,7 @@ static __forceinline bool online_files_decompression_keep_name(bool preserve_nam
     result = result && preserve_name;
     return result || !exists;
 }
-// @address 0x3ba368 ?async_do_decompression@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
+// @address 0x3d0850 ?async_do_decompression@c_online_file_manager@@CA?AW4e_async_completion@@PAUs_async_task@@@Z
 e_async_completion c_online_file_manager::async_do_decompression(s_async_task *task)
 {
     bool success = false;

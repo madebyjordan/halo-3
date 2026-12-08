@@ -2,21 +2,21 @@
 // @flags /TP /O2 /Oc
 // @split_bss
 // @bss_escape svf_new_filter_state_procedure,svf_register_filter_state_proc
-// @address 0x28a708 ?Release@c_remote_voice_ring_buffer_effect@@UAAKXZ
-// @address 0x2f7f38 ?Process@CStateVariableFilterEffect@@UAAJPAUIXAudioFrameBuffer@@0@Z
-// @address 0x2f8368 ?Release@CStateVariableFilterEffect@@UAAKXZ
-// @address 0x2f83a8 state_variable_filter_string_reset
-// @address 0x2f8418 state_variable_filter_string_assign_substring
-// @address 0x2f8528 state_variable_filter_string_shrink_to_short
-// @address 0x2f87b0 state_variable_filter_string_grow
-// @address 0x8c43e0 svf_new_filter_state_procedure
-// @address 0x8c4424 g_state_variable_filter_proc
-// @address 0x42564 ??_7CStateVariableFilterEffect@@6B@
-// @address 0x58dbc0 ?_Xran@_String_base@std@@SAXXZ
-// @address 0x58dac8 ?_Xlen@_String_base@std@@SAXXZ
-// @address 0x58cb80 RtlFreeHeap
-// @address 0x58c298 RtlAllocateHeap
-// @address 0x6c07e0 XAudioFrameBuffer_GetProcessingData
+// @address 0x30ee50 ?Release@c_remote_voice_ring_buffer_effect@@UAAKXZ
+// @address 0x30ddb0 ?Process@CStateVariableFilterEffect@@UAAJPAUIXAudioFrameBuffer@@0@Z
+// @address 0x30e1d0 ?Release@CStateVariableFilterEffect@@UAAKXZ
+// @address 0x30e210 state_variable_filter_string_reset
+// @address 0x30e280 state_variable_filter_string_assign_substring
+// @address 0x30e390 state_variable_filter_string_shrink_to_short
+// @address 0x30e618 state_variable_filter_string_grow
+// @address 0x8e643c svf_new_filter_state_procedure
+// @address 0x8e6480 g_state_variable_filter_proc
+// @address 0x42b9c ??_7CStateVariableFilterEffect@@6B@
+// @address 0x5a3d60 ?_Xran@_String_base@std@@SAXXZ
+// @address 0x5a3c68 ?_Xlen@_String_base@std@@SAXXZ
+// @address 0x5a2d20 RtlFreeHeap
+// @address 0x5a2438 RtlAllocateHeap
+// @address 0x6d6ac0 XAudioFrameBuffer_GetProcessingData
 #include "sound/xenon/dsp/state_variable_filter_effect_externs.h"
 #include <string.h>
 #include <xaudfx.h>
@@ -115,7 +115,7 @@ long CStateVariableFilterEffect::Process(IXAudioFrameBuffer *input, IXAudioFrame
     return 0;
 }
 
-// @address 0x2f8048 ?GetInfo@CStateVariableFilterEffect@@UAAJPAUXAUDIOFXINFO@@@Z
+// @address 0x30dec0 ?GetInfo@CStateVariableFilterEffect@@UAAJPAUXAUDIOFXINFO@@@Z
 long CStateVariableFilterEffect::GetInfo(struct XAUDIOFXINFO *info)
 {
     info->DataFlow = 1;
@@ -123,7 +123,7 @@ long CStateVariableFilterEffect::GetInfo(struct XAUDIOFXINFO *info)
     return 0;
 }
 
-// @address 0x2f8060 ?GetParam@CStateVariableFilterEffect@@UAAJEEPATXAUDIOFXPARAM@@@Z
+// @address 0x30ded8 ?GetParam@CStateVariableFilterEffect@@UAAJEEPATXAUDIOFXPARAM@@@Z
 long CStateVariableFilterEffect::GetParam(unsigned char id, unsigned char type, XAUDIOFXPARAM *out)
 {
     XAUDIOFXPARAM value = {0.0f};
@@ -146,7 +146,7 @@ static svf_callback_entry svf_set_mode_proc, svf_set_frequency_proc;
 #define svf_set_mode_proc (reinterpret_cast<svf_callback_entry &>(sound_xaudio_waves_procedure_slot(7)))
 #define svf_set_frequency_proc (reinterpret_cast<svf_callback_entry &>(sound_xaudio_waves_procedure_slot(6)))
 #endif
-// @address 0x2f81c0 QuerySizeStateVariableFilterEffect
+// @address 0x30e028 QuerySizeStateVariableFilterEffect
 HRESULT QuerySizeStateVariableFilterEffect(const XAUDIOFXINIT *init, unsigned long *value)
 {
     *value = sizeof(CStateVariableFilterEffect);
@@ -154,7 +154,7 @@ HRESULT QuerySizeStateVariableFilterEffect(const XAUDIOFXINIT *init, unsigned lo
 }
 
 
-// @address 0x2f81d0 state_variable_filter_create_surround_effect
+// @address 0x30e038 state_variable_filter_create_surround_effect
 extern "C" long state_variable_filter_create_surround_effect(const XAUDIOFXINIT *init, IXAudioBatchAllocator *allocator, IXAudioEffect **effect)
 {
     void *memory = allocator->Alloc(sizeof(CStateVariableFilterEffect));
@@ -167,7 +167,7 @@ extern "C" long state_variable_filter_create_surround_effect(const XAUDIOFXINIT 
     return 0;
 }
 
-// @address 0x2f8258 state_variable_filter_create_eq1m_effect
+// @address 0x30e0c0 state_variable_filter_create_eq1m_effect
 extern "C" long state_variable_filter_create_eq1m_effect(const XAUDIOFXINIT *init, IXAudioBatchAllocator *allocator, IXAudioEffect **effect)
 {
     void *memory = allocator->Alloc(sizeof(CStateVariableFilterEffect));
@@ -180,7 +180,7 @@ extern "C" long state_variable_filter_create_eq1m_effect(const XAUDIOFXINIT *ini
     return 0;
 }
 
-// @address 0x2f82e0 state_variable_filter_create_eq4m_effect
+// @address 0x30e148 state_variable_filter_create_eq4m_effect
 extern "C" long state_variable_filter_create_eq4m_effect(const XAUDIOFXINIT *init, IXAudioBatchAllocator *allocator, IXAudioEffect **effect)
 {
     void *memory = allocator->Alloc(sizeof(CStateVariableFilterEffect));
@@ -252,7 +252,7 @@ s_string *state_variable_filter_string_assign_substring(s_string *string, const 
     return string;
 }
 
-// @address 0x2f85b0 state_variable_filter_string_assign_buffer
+// @address 0x30e418 state_variable_filter_string_assign_buffer
 s_string *state_variable_filter_string_assign_buffer(s_string *string, const char *pointer, unsigned int count)
 {
     if (svf_string_inside(string, pointer))
@@ -264,7 +264,7 @@ s_string *state_variable_filter_string_assign_buffer(s_string *string, const cha
     return string;
 }
 
-// @address 0x2f86d8 state_variable_filter_string_erase
+// @address 0x30e540 state_variable_filter_string_erase
 extern "C" s_string *state_variable_filter_string_erase(s_string *string, unsigned int offset, unsigned int count)
 {
     if (string->size < offset)
@@ -295,7 +295,7 @@ extern "C" void state_variable_filter_string_shrink_to_short(s_string *string, b
     svf_string_eos(string, new_size);
 }
 
-// @address 0x2f8890 state_variable_filter_string_reallocate
+// @address 0x30e6f8 state_variable_filter_string_reallocate
 extern "C" void state_variable_filter_string_reallocate(s_string *string, unsigned int new_size, unsigned int old_size)
 {
     unsigned int new_capacity = new_size | 15;
@@ -357,16 +357,16 @@ extern "C" unsigned char state_variable_filter_string_grow(s_string *string, uns
 
 
 
-// @address 0x7c8bb4 ?_Raise_handler@std@@3P6AXABVexception@1@@ZA
+// @address 0x7e9c34 ?_Raise_handler@std@@3P6AXABVexception@1@@ZA
 
-// @address 0x2f8990 state_variable_filter_allocate
+// @address 0x30e7f8 state_variable_filter_allocate
 extern "C" void *state_variable_filter_allocate(unsigned int count, const void *hint)
 {
     if (count > 0 && ((unsigned int)(-1) / count) < 1)
         _THROW_NCEE(std::bad_alloc, 0);
     return RtlAllocateHeap(GetProcessHeap(), 0, count);
 }
-// @address 0x2f80f0 ?SetParam@CStateVariableFilterEffect@@UAAJEEPBTXAUDIOFXPARAM@@@Z
+// @address 0x30df68 ?SetParam@CStateVariableFilterEffect@@UAAJEEPBTXAUDIOFXPARAM@@@Z
 long CStateVariableFilterEffect::SetParam(unsigned char id, unsigned char type, const XAUDIOFXPARAM *param)
 {
     long result = 0;
@@ -408,16 +408,16 @@ static __forceinline voice_queue_register_filter_proc state_variable_filter_effe
     return svf_register_filter_state_proc;
 }
 
-// @address 0x2f7de0 state_variable_filter_initialize_effect
+// @address 0x30dc58 state_variable_filter_initialize_effect
 extern "C" IXAudioEffect *state_variable_filter_initialize_effect(
     void *memory, void *effect_context, const char *name, long filter_type, unsigned long sample_rate, long channel_count)
 {
     CStateVariableFilterEffect *effect = (CStateVariableFilterEffect *)memory;
-    // match: 0x2f7de0: pointer __restrict qualifier prevents alias reload
+    // match: 0x30dc58: pointer __restrict qualifier prevents alias reload
     CStateVariableFilterEffect *__restrict initialize;
     initialize = effect;
     const char *context = (const char *)effect_context;
-    // match: 0x2f7de0: memory is non-null from the guarded Alloc callers; default construction stores only the vfptr
+    // match: 0x30dc58: memory is non-null from the guarded Alloc callers; default construction stores only the vfptr
     __assume(initialize != 0);
     new (initialize) CStateVariableFilterEffect;
     s_string *effect_name = &initialize->name;
@@ -452,7 +452,7 @@ extern "C" IXAudioEffect *state_variable_filter_initialize_effect(
     }
     else
     {
-        // match: 0x2f7de0: calling through the pointer keeps the two remaining halt calls before the return epilogue.
+        // match: 0x30dc58: calling through the pointer keeps the two remaining halt calls before the return epilogue.
         void (*error_handler)() = main_halt_and_display_errors;
         error_handler();
     }
@@ -461,7 +461,7 @@ extern "C" IXAudioEffect *state_variable_filter_initialize_effect(
 
 // End of state variable filter unit.
 
-// @address 0x6cea98 ?AddRef@CStateVariableFilterEffect@@UAAKXZ
+// @address 0x6da390 ?AddRef@CStateVariableFilterEffect@@UAAKXZ
 unsigned long CStateVariableFilterEffect::AddRef() { return ++m_reference_count; }
-// @address 0x2f81b0 ?GetContext@CStateVariableFilterEffect@@UAAJPAPAX@Z
+// @address 0x30ecf0 ?GetContext@CStateVariableFilterEffect@@UAAJPAPAX@Z
 long CStateVariableFilterEffect::GetContext(void **context) { *context = m_context; return 0; }

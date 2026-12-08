@@ -1,30 +1,30 @@
 // networkinglibxbox/simulation_watcher.obj: from the records 0x972a8 0x982a8 0xa4af0 0x3d4a78 0x3d4c08 0x3d5030 0x3d53b0 0x3d5498 0x3d5618 0x3d5778 0x3d5920 0x3d59a8 0x3d5a30 0x3d5aa8 0x3d5ba8 0x3d5ce0 0x3d61a8 0x3d62f0 0x3d63d8 0x3d6548 0x3d6678
 // @flags /TP /O2
-// @address 0x982a8 ?in_online_networked_session@c_simulation_watcher@@QBA_NXZ
-// @address 0x3d4a78 ?can_generate_updates@c_simulation_world@@QBA_NXZ
-// @address 0x3d5618 ?need_to_generate_updates@c_simulation_watcher@@QBA_NXZ
-// @address 0x3d5920 ?get_machine_index_by_identifier@c_simulation_watcher@@QBAJPBUs_machine_identifier@@@Z
-// @address 0x3d5a30 ?get_player_is_in_game@c_simulation_watcher@@QBA_NJPBUs_player_identifier@@@Z
-// @address 0x3d5aa8 ?get_machine_connectivity@c_simulation_watcher@@QBA_NPBUs_machine_identifier@@@Z
-// @address 0x3d5778 ?get_pending_acknowledgement@c_simulation_watcher@@QAA_N_NPAKPAUs_machine_identifier@@11PAUs_player_identifier@@@Z
-// @address 0x3d5ba8 ?player_update_find_swap_location@c_simulation_watcher@@CAXPBUs_player_collection@@JPBUs_player_identifier@@PAJPA_N@Z
-// @address 0x3d6678 ?setup_view@c_simulation_watcher@@AAA_NJPBUs_network_session_peer@@J@Z
-// @address 0x980e8 ?iterator_next@c_simulation_world@@QBA_NPAUs_simulation_world_view_iterator@@PAPAVc_simulation_view@@@Z
-// @address 0x3bfb50 ?disconnect@c_simulation_world@@QAAXXZ
-// @address 0x3d81f0 ?kill_view@c_simulation_view@@AAAXW4e_simulation_view_reason@@@Z
-// @address 0x3c9c08 ?get_peer_from_observer_channel@c_network_session_membership@@QBAJJ@Z
-// @address 0x3d9cd0 ?observer_channel_backlogged@c_network_observer@@QBA_NW4e_network_observer_owner@@JW4e_network_message_type@@@Z
-// @address 0x94818 ?network_life_cycle_in_group_session@@YA_NPAPAVc_network_session@@@Z
-// @address 0x4102e0 ?simulation_player_collection_clear@@YAXPAUs_player_collection@@@Z
-// @address 0x410480 ?simulation_player_collection_get_in_game_mask@@YAKPBUs_player_collection@@@Z
-// @address 0x3ca610 ?get_player_from_identifier@c_network_session_membership@@QBAJPBUs_player_identifier@@@Z
-// @address 0x39ff30 ?simulation_remove_view_from_world@@YAXPAVc_simulation_view@@@Z
-// @address 0x3bf538 ?get_client_view_by_machine_identifier@c_simulation_world@@QAAPAVc_simulation_view@@PBUs_machine_identifier@@@Z
+// @address 0xa8058 ?in_online_networked_session@c_simulation_watcher@@QBA_NXZ
+// @address 0x3ed738 ?can_generate_updates@c_simulation_world@@QBA_NXZ
+// @address 0x3ee2d8 ?need_to_generate_updates@c_simulation_watcher@@QBA_NXZ
+// @address 0x3ee5e0 ?get_machine_index_by_identifier@c_simulation_watcher@@QBAJPBUs_machine_identifier@@@Z
+// @address 0x3ee6f0 ?get_player_is_in_game@c_simulation_watcher@@QBA_NJPBUs_player_identifier@@@Z
+// @address 0x3ee768 ?get_machine_connectivity@c_simulation_watcher@@QBA_NPBUs_machine_identifier@@@Z
+// @address 0x3ee438 ?get_pending_acknowledgement@c_simulation_watcher@@QAA_N_NPAKPAUs_machine_identifier@@11PAUs_player_identifier@@@Z
+// @address 0x3ee868 ?player_update_find_swap_location@c_simulation_watcher@@CAXPBUs_player_collection@@JPBUs_player_identifier@@PAJPA_N@Z
+// @address 0x3ef338 ?setup_view@c_simulation_watcher@@AAA_NJPBUs_network_session_peer@@J@Z
+// @address 0xa7e98 ?iterator_next@c_simulation_world@@QBA_NPAUs_simulation_world_view_iterator@@PAPAVc_simulation_view@@@Z
+// @address 0x3d6088 ?disconnect@c_simulation_world@@QAAXXZ
+// @address 0x3f0eb0 ?kill_view@c_simulation_view@@AAAXW4e_simulation_view_reason@@@Z
+// @address 0x3e0228 ?get_peer_from_observer_channel@c_network_session_membership@@QBAJJ@Z
+// @address 0x3f2a38 ?observer_channel_backlogged@c_network_observer@@QBA_NW4e_network_observer_owner@@JW4e_network_message_type@@@Z
+// @address 0xa45b8 ?network_life_cycle_in_group_session@@YA_NPAPAVc_network_session@@@Z
+// @address 0x426de8 ?simulation_player_collection_clear@@YAXPAUs_player_collection@@@Z
+// @address 0x426f88 ?simulation_player_collection_get_in_game_mask@@YAKPBUs_player_collection@@@Z
+// @address 0x3e0c30 ?get_player_from_identifier@c_network_session_membership@@QBAJPBUs_player_identifier@@@Z
+// @address 0x3b5db0 ?simulation_remove_view_from_world@@YAXPAVc_simulation_view@@@Z
+// @address 0x3d5a70 ?get_client_view_by_machine_identifier@c_simulation_world@@QAAPAVc_simulation_view@@PBUs_machine_identifier@@@Z
 
 class c_simulation_world;
 class c_network_observer;
 class c_network_session;
-// @address 0x410560 ?simulation_player_collection_apply_update@@YAXPAUs_player_collection@@PBUsimulation_player_update@@@Z
+// @address 0x427068 ?simulation_player_collection_apply_update@@YAXPAUs_player_collection@@PBUsimulation_player_update@@@Z
 
                                                // size 0x118
 
@@ -141,7 +141,7 @@ bool c_simulation_watcher::in_online_networked_session() const
   return result;
 }
 
-// match: 0x3d4a78: the shared get_world_type() form shrinks this by 20B (SW3 check-4.log).
+// match: 0x3ed738: the shared get_world_type() form shrinks this by 20B (SW3 check-4.log).
 static __forceinline bool simulation_watcher_world_is_synchronous(const c_simulation_world *world)
 {
     return world->m_world_type == 3 || world->m_world_type == 4 || world->m_world_type == 5 || world->m_world_type == 6;
@@ -174,7 +174,7 @@ bool c_simulation_world::can_generate_updates() const
     return can_generate;
 }
 
-// @address 0x3d4c08 ?setup_connection@c_simulation_watcher@@QAAXXZ
+// @address 0x3ed8c8 ?setup_connection@c_simulation_watcher@@QAAXXZ
 void c_simulation_watcher::setup_connection()
 {
     if (watcher_game_is_campaign() || watcher_game_is_multiplayer())
@@ -252,7 +252,7 @@ static __forceinline bool watcher_players_get_local_machine(s_machine_identifier
 }
 }
 
-// @address 0x3d5030 ?handle_new_gamestate@c_simulation_watcher@@QAAXK@Z
+// @address 0x3edcf0 ?handle_new_gamestate@c_simulation_watcher@@QAAXK@Z
 void c_simulation_watcher::handle_new_gamestate(unsigned long flags)
 {
     long local_machine_index = NONE;
@@ -323,7 +323,7 @@ void c_simulation_watcher::handle_new_gamestate(unsigned long flags)
     }
 }
 
-// @address 0x3d53b0 ?handle_player_creation@c_simulation_watcher@@QAAXXZ
+// @address 0x3ee070 ?handle_player_creation@c_simulation_watcher@@QAAXXZ
 void c_simulation_watcher::handle_player_creation()
 {
     simulation_player_collection_clear(&m_players);
@@ -356,7 +356,7 @@ static __forceinline bool simulation_watcher_session_established(const c_network
         established = true;
         break;
     default:
-        // match: 0x3d5498: without it the session-state switch becomes a jump table instead of one cmplwi 4/blt range test
+        // match: 0x3ee158: without it the session-state switch becomes a jump table instead of one cmplwi 4/blt range test
         __assume(0);
     }
     return established;
@@ -383,7 +383,7 @@ static __forceinline void simulation_watcher_world_mark_player_pending_deletion(
     player->set_pending_deletion(true);
 }
 
-// @address 0x3d5498 ?handle_player_leave_game@c_simulation_watcher@@QAAXJ@Z
+// @address 0x3ee158 ?handle_player_leave_game@c_simulation_watcher@@QAAXJ@Z
 void c_simulation_watcher::handle_player_leave_game(long player_index)
 {
     if (m_world->is_authority() && simulation_watcher_world_player_exists(m_world, player_index))
@@ -477,7 +477,7 @@ long c_simulation_watcher::get_machine_index_by_identifier(const s_machine_ident
   return result;
 }
 
-// @address 0x3d59a8 simulation_watcher_handle_machine_boot
+// @address 0x3ee668 simulation_watcher_handle_machine_boot
 extern "C" void simulation_watcher_handle_machine_boot(c_simulation_watcher *watcher, unsigned long mask,
     e_network_session_boot_reason reason)
 {
@@ -530,7 +530,7 @@ bool c_simulation_watcher::get_machine_connectivity(struct s_machine_identifier 
     return connected;
 }
 
-// match: 0x3d5ba8: without __restrict the collection flags word at 0(r3) is reloaded for each slot bit test instead of staying in r27
+// match: 0x3ee868: without __restrict the collection flags word at 0(r3) is reloaded for each slot bit test instead of staying in r27
 void c_simulation_watcher::player_update_find_swap_location(struct s_player_collection const *__restrict collection, long add_player_index,
     struct s_player_identifier const *add_player_identifier, long *swap_player_index, bool *remove_existing_player)
 {
@@ -590,13 +590,13 @@ static __forceinline c_simulation_view *watcher_find_view_by_observer_channel(c_
     return result;
 }
 
-// @address 0x42d380 ?desire_channel_heartbeat@c_simulation_watcher@@UBA_NJ@Z
+// @address 0x55a910 ?desire_channel_heartbeat@c_simulation_watcher@@UBA_NJ@Z
 bool c_simulation_watcher::desire_channel_heartbeat(long observer_channel_index) const
 {
     return true;
 }
 
-// @address 0x3d62f0 ?channel_is_load_bearing@c_simulation_watcher@@UBAJJ@Z
+// @address 0x3eefb0 ?channel_is_load_bearing@c_simulation_watcher@@UBAJJ@Z
 long c_simulation_watcher::channel_is_load_bearing(long observer_channel_index) const
 {
     long result = 1;
@@ -614,18 +614,18 @@ long c_simulation_watcher::channel_is_load_bearing(long observer_channel_index) 
     return result;
 }
 
-// @address 0x42d298 ?attempt_channel_reconnection@c_simulation_watcher@@UBA_NJ_N@Z
+// @address 0x1c3400 ?attempt_channel_reconnection@c_simulation_watcher@@UBA_NJ_N@Z
 bool c_simulation_watcher::attempt_channel_reconnection(long observer_channel_index, bool far_side_requested) const
 {
     return false;
 }
 
-// @address 0x5bec98 ?notify_channel_connection@c_simulation_watcher@@UAAXJK_N@Z
+// @address 0x233de8 ?notify_channel_connection@c_simulation_watcher@@UAAXJK_N@Z
 void c_simulation_watcher::notify_channel_connection(long observer_channel_index, unsigned long connection_identifier, bool connected)
 {
 }
 
-// @address 0x5bec98 ?notify_channel_died@c_simulation_watcher@@UAAXJ@Z
+// @address 0x233de8 ?notify_channel_died@c_simulation_watcher@@UAAXJ@Z
 void c_simulation_watcher::notify_channel_died(long observer_channel_index)
 {
 }
@@ -635,7 +635,7 @@ void c_simulation_watcher::notify_channel_died(long observer_channel_index)
 extern "C" bool port_is_virtual_bot_address(const void *secure_address);
 #endif
 
-// @address 0x3d63d8 ?maintain_simulation_authority@c_simulation_watcher@@AAA_NPAVc_network_session@@JV?$c_static_flags@$0BA@@@PBUs_network_session_peer@@@Z
+// @address 0x3ef098 ?maintain_simulation_authority@c_simulation_watcher@@AAA_NPAVc_network_session@@JV?$c_static_flags@$0BA@@@PBUs_network_session_peer@@@Z
 bool c_simulation_watcher::maintain_simulation_authority(c_network_session *, long local_peer_index, c_static_flags<16>,
     const s_network_session_peer *)
 {
@@ -681,7 +681,7 @@ bool c_simulation_watcher::maintain_simulation_authority(c_network_session *, lo
     return result;
 }
 
-// @address 0x3d6548 ?maintain_simulation_client@c_simulation_watcher@@AAA_NJ@Z
+// @address 0x3ef208 ?maintain_simulation_client@c_simulation_watcher@@AAA_NJ@Z
 bool c_simulation_watcher::maintain_simulation_client(long machine_index)
 {
     bool result = true;
@@ -715,7 +715,7 @@ bool c_simulation_watcher::maintain_simulation_client(long machine_index)
     return result;
 }
 
-// @address 0x3d6678 ?setup_view@c_simulation_watcher@@AAA_NJPBUs_network_session_peer@@J@Z
+// @address 0x3ef338 ?setup_view@c_simulation_watcher@@AAA_NJPBUs_network_session_peer@@J@Z
 bool c_simulation_watcher::setup_view(long machine_index, const s_network_session_peer *session_peer, long observer_channel_index)
 {
     bool result = false;
@@ -746,7 +746,7 @@ bool c_simulation_watcher::setup_view(long machine_index, const s_network_sessio
                 view_type = 3;
                 break;
             default:
-                // match: 0x3d6678: unreachable hint omits dead branch check
+                // match: 0x3ef338: unreachable hint omits dead branch check
                 __assume(0);
             }
 
@@ -772,7 +772,7 @@ bool c_simulation_watcher::setup_view(long machine_index, const s_network_sessio
 
 
 
-// @address 0x3d61a8 ?apply_machines_to_players@c_simulation_watcher@@AAAXXZ
+// @address 0x3eee68 ?apply_machines_to_players@c_simulation_watcher@@AAAXXZ
 void c_simulation_watcher::apply_machines_to_players()
 {
     for (long player_index = 0; player_index < 16; player_index++)
@@ -822,7 +822,7 @@ static __forceinline long watcher_find_machine(const s_machine_identifier *ident
     return -1;
 }
 
-// @address 0x3d5ce0 ?update_machines@c_simulation_watcher@@AAA_NPBUs_transport_secure_address@@JJJV?$c_static_flags@$0BA@@@PBUs_network_session_peer@@@Z
+// @address 0x3ee9a0 ?update_machines@c_simulation_watcher@@AAA_NPBUs_transport_secure_address@@JJJV?$c_static_flags@$0BA@@@PBUs_network_session_peer@@@Z
 bool c_simulation_watcher::update_machines(const s_transport_secure_address *address,
     long local_update, long update, long player_update, c_static_flags<16> valid,
     const s_network_session_peer *peers)
@@ -886,7 +886,7 @@ bool c_simulation_watcher::update_machines(const s_transport_secure_address *add
 
 
 
-// @address 0x972a8 ?maintain_connection@c_simulation_watcher@@QAA_NXZ
+// @address 0xa7058 ?maintain_connection@c_simulation_watcher@@QAA_NXZ
 bool c_simulation_watcher::maintain_connection()
 {
     bool success = true;
@@ -1067,9 +1067,9 @@ __forceinline bool c_simulation_watcher::player_update_must_leave_game(long play
     return must_leave;
 }
 
-// @address 0xa4af0 ?generate_player_updates@c_simulation_watcher@@QAAXPAJJPAUsimulation_player_update@@@Z
+// @address 0xb48d0 ?generate_player_updates@c_simulation_watcher@@QAAXPAJJPAUsimulation_player_update@@@Z
 void c_simulation_watcher::generate_player_updates(
-    // match: 0xa4af0: pointer __restrict qualifier prevents alias reload
+    // match: 0xb48d0: pointer __restrict qualifier prevents alias reload
     long *__restrict player_update_count, long maximum_player_update_count, simulation_player_update *player_updates)
 {
     long previous_update_count = *player_update_count;

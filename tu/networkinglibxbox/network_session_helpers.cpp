@@ -1,6 +1,6 @@
 // networkinglibxbox/network_session_helpers.obj: from the records 0x3a0ed8
 // @flags /TP /O2 /Oc
-// @address 0x3a0ed8 ?transport_secure_address_retrieve@@YA_NPBUtransport_address@@W4e_transport_platform@@PAUs_transport_secure_address@@@Z
+// @address 0x3b6d58 ?transport_secure_address_retrieve@@YA_NPBUtransport_address@@W4e_transport_platform@@PAUs_transport_secure_address@@@Z
 #include <xtl.h>
 #include <ppcintrinsics.h>
 #include <string.h>

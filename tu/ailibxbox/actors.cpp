@@ -168,46 +168,46 @@
 #include "ai/clump_iterator.h"
 #include "ai/objective_access.h"
 #include "objects/object_type_access.h"
-// @address 0x11df840 g_actor_firing_position_hash
+// @address 0x1202040 g_actor_firing_position_hash
 __declspec(thread) s_hash_table *g_actor_firing_position_hash;
-// @address 0x11df80c g_ai_reference_frame_data
+// @address 0x120200c g_ai_reference_frame_data
 __declspec(thread) s_attachment_state *g_ai_reference_frame_data;
-// @address 0x11df65c actor_data
+// @address 0x1201e5c actor_data
 __declspec(thread) s_data_array *actor_data;
 // @flags /TP /O2 /J /Oc
-// @address 0xa8bf0 ?actor_iterator_next@@YAPAUactor_datum@@PAUactor_iterator@@@Z
-// @address 0x5052d0 ?actor_nearby_actors_iterator_next@@YAPAUactor_datum@@PAUactor_nearby_actors_iterator@@@Z
-// @address 0xadb80 ?actor_runtime_within_structure_bsp@@YA_NJ@Z
-// @address 0xae510 ?actor_get_weapon@@YAJJ@Z
-// @address 0xb00a8 actor_is_blind
-// @address 0xb16f8 actor_is_deaf
-// @address 0xb4560 ?actor_has_ranged_weapon@@YA_NJ@Z
-// @address 0xb7eb8 ?actor_destination_tolerance@@YAMJ@Z
-// @address 0xbf208 ?actor_unit_control_lower_weapon@@YAXJ_N@Z
-// @address 0xcb738 ?actor_get_standing@@YAFJ@Z
-// @address 0xcb8a8 ?actor_get_rank@@YAFJ@Z
-// @address 0x1d7550 ?__tls_set_g_actor_data_allocator@@YAXPAX@Z
-// @address 0x504c30 ?actor_unit_control_boost@@YAXJ_N@Z
-// @address 0x505198 ?actor_set_covered@@YAXJ_N@Z
-// @address 0x505818 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_actor_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x500c58 ?actor_handle_deleted_actor@@YAXJJ@Z
-// @address 0x500d78 ?actor_handle_deleted_object@@YAXJJ@Z
-// @address 0x503700 ?actor_broken_update@@YAXJ@Z
-// @address 0x503a60 ?actor_cover_update@@YAXJ@Z
-// @address 0xb4838 ?actor_is_giant@@YA_NPAUactor_datum@@@Z
-// @address 0x4febd0 ?actor_select_character_voice@@YAXJJ@Z
-// @address 0x4fd728 ?__tls_set_g_actor_firing_position_hash_allocator@@YAXPAX@Z
-// @address 0x5016d0 ?actor_get_gravity_scale@@YAMJ@Z
-// @address 0x5018a0 ?actor_flush_prop@@YAXJJ@Z
-// @address 0x501c08 ?actor_flush_position_indices@@YAXJ_N@Z
-// @address 0x501e30 ?actor_flush_structure_indices@@YAXJ@Z
-// @address 0x54eb88 ?flush_object@c_ai_direction@@QAAXJ@Z
-// @address 0x505778 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_actor_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x505838 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_reference_frame_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x5006f0 ?actor_set_active@@YA_NJ_N@Z
-// @address 0x5059b8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_actor_firing_position_hash_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x500580 ?actor_set_team@@YAXJF@Z
-// @address 0x502f20 ?actor_set_active_camo@@YA_NJ_N@Z
+// @address 0xb89d0 ?actor_iterator_next@@YAPAUactor_datum@@PAUactor_iterator@@@Z
+// @address 0x51f110 ?actor_nearby_actors_iterator_next@@YAPAUactor_datum@@PAUactor_nearby_actors_iterator@@@Z
+// @address 0xbd960 ?actor_runtime_within_structure_bsp@@YA_NJ@Z
+// @address 0xbe2f0 ?actor_get_weapon@@YAJJ@Z
+// @address 0xbfe88 actor_is_blind
+// @address 0xc14e0 actor_is_deaf
+// @address 0xc4348 ?actor_has_ranged_weapon@@YA_NJ@Z
+// @address 0xc7ca0 ?actor_destination_tolerance@@YAMJ@Z
+// @address 0xceff8 ?actor_unit_control_lower_weapon@@YAXJ_N@Z
+// @address 0xdb558 ?actor_get_standing@@YAFJ@Z
+// @address 0xdb6c8 ?actor_get_rank@@YAFJ@Z
+// @address 0x1e73a8 ?__tls_set_g_actor_data_allocator@@YAXPAX@Z
+// @address 0x51ea70 ?actor_unit_control_boost@@YAXJ_N@Z
+// @address 0x51efd8 ?actor_set_covered@@YAXJ_N@Z
+// @address 0x51f658 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_actor_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x51aa98 ?actor_handle_deleted_actor@@YAXJJ@Z
+// @address 0x51abb8 ?actor_handle_deleted_object@@YAXJJ@Z
+// @address 0x51d540 ?actor_broken_update@@YAXJ@Z
+// @address 0x51d8a0 ?actor_cover_update@@YAXJ@Z
+// @address 0xc4620 ?actor_is_giant@@YA_NPAUactor_datum@@@Z
+// @address 0x518a10 ?actor_select_character_voice@@YAXJJ@Z
+// @address 0x517568 ?__tls_set_g_actor_firing_position_hash_allocator@@YAXPAX@Z
+// @address 0x51b510 ?actor_get_gravity_scale@@YAMJ@Z
+// @address 0x51b6e0 ?actor_flush_prop@@YAXJJ@Z
+// @address 0x51ba48 ?actor_flush_position_indices@@YAXJ_N@Z
+// @address 0x51bc70 ?actor_flush_structure_indices@@YAXJ@Z
+// @address 0x5689e8 ?flush_object@c_ai_direction@@QAAXJ@Z
+// @address 0x51f5b8 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_actor_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x51f678 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_reference_frame_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x51a530 ?actor_set_active@@YA_NJ_N@Z
+// @address 0x51f7f8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_actor_firing_position_hash_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x51a3c0 ?actor_set_team@@YAXJF@Z
+// @address 0x51cd60 ?actor_set_active_camo@@YA_NJ_N@Z
 
 
 
@@ -487,7 +487,7 @@ short actor_get_rank(long player_index)
   return result;
 }
 
-// match: 0x11ba70: without __restrict the attack_vector j/k loads sink below the stack-copy stw/lfs/fmuls of i
+// match: 0x12b938: without __restrict the attack_vector j/k loads sink below the stack-copy stw/lfs/fmuls of i
 bool actor_attacking_target(long actor_index, real_vector3d *__restrict attack_vector)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -897,7 +897,7 @@ void actor_set_mission_critical(long actor_index, long source_index)
   }
 }
 
-// @address 0x504330 ?actor_get_timeslices@@YAXJ@Z
+// @address 0x51e170 ?actor_get_timeslices@@YAXJ@Z
 void actor_get_timeslices(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1201,7 +1201,7 @@ short actor_get_standing(long player_index)
 }
 
 
-// @address 0x501738 ?actor_has_followers@@YA_NJ@Z
+// @address 0x51b578 ?actor_has_followers@@YA_NJ@Z
 bool actor_has_followers(long actor_index)
 {
     bool result = false;
@@ -1550,7 +1550,7 @@ void actor_flush_structure_indices(long actor_index)
 }
 
 
-// @address 0x503060 ?actor_get_running_blind_vector@@YA_NJPATreal_vector3d@@@Z
+// @address 0x51cea0 ?actor_get_running_blind_vector@@YA_NJPATreal_vector3d@@@Z
 bool actor_get_running_blind_vector(long actor_index, real_vector3d *run_vector)
 {
     bool ok = false;
@@ -1647,7 +1647,7 @@ static __forceinline bool actors_vehicle_ready_for_lockdown(long vehicle_index, 
   }
   return ready;
 }
-// @address 0x503d08 ?actor_vehicle_update@@YAXJ@Z
+// @address 0x51db48 ?actor_vehicle_update@@YAXJ@Z
 void actor_vehicle_update(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1768,7 +1768,7 @@ void actor_vehicle_update(long actor_index)
 /* 0x5054d0: whether the actor may charge with its vehicle: its task style's attitude decides, or (attitude 0) the
    number of the task's actors charging in vehicles of the same type stays under the character's limit */
 
-// @address 0x5054d0 ?actor_can_vehicle_charge@@YA_NJ@Z
+// @address 0x51f310 ?actor_can_vehicle_charge@@YA_NJ@Z
 bool actor_can_vehicle_charge(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1811,7 +1811,7 @@ bool actor_can_vehicle_charge(long actor_index)
 }
 
 // 0x505670
-// @address 0x505670 ?actor_find_props_in_sphere@@YAFJPBTreal_point3d@@MPAJF@Z
+// @address 0x51f4b0 ?actor_find_props_in_sphere@@YAFJPBTreal_point3d@@MPAJF@Z
 short actor_find_props_in_sphere(long actor_index, const real_point3d *point, float radius, long *object_indices, short maximum_count)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -1835,7 +1835,7 @@ template<long k_region_index, void (*k_adopt_function)(void *), void (*k_post_co
 void *t_restricted_allocation_manager<k_region_index, k_adopt_function, k_post_copy_function, k_set_allocator_function>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment)
 {
-  // match: 0x505838: the member is registered with alignment 0, not with the alignment argument
+  // match: 0x51f678: the member is registered with alignment 0, not with the alignment argument
   m_member_index = restricted_region_add_member<t_restricted_allocator_publisher<k_set_allocator_function> >(
       k_region_index, name, type, size, 0, k_set_allocator_function);
   m_thread_id = g_registered_thread_index;
@@ -1872,7 +1872,7 @@ void c_ai_direction::flush_object(long object_index)
     clear();
 }
 
-// @address 0x5058d8 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_reference_frame_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x51f718 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_reference_frame_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_ai_reference_frame_data_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -1958,13 +1958,13 @@ static __forceinline long actors_create_internal_inline(long unit_index, long sw
   return actor_index;
 }
 
-// @address 0x4fdf70 ?actor_create@@YAJJJJ_N@Z
+// @address 0x517db0 ?actor_create@@YAJJJJ_N@Z
 long actor_create(long unit_index, long character_index, long squad_index, bool initially_asleep)
 {
   return actors_create_internal_inline(unit_index, -1, character_index, squad_index, initially_asleep);
 }
 
-// @address 0x4fe198 ?actor_create_internal@@YAJJJJJ_N@Z
+// @address 0x517fd8 ?actor_create_internal@@YAJJJJJ_N@Z
 long actor_create_internal(long unit_index, long swarm_index, long character_index, long squad_index, bool initially_asleep)
 {
   return actors_create_internal_inline(unit_index, swarm_index, character_index, squad_index, initially_asleep);
@@ -1999,7 +1999,7 @@ static __forceinline prop_ref_datum *actors_switch_prop_next(actor_prop_ref_iter
   return result;
 }
 
-// @address 0x500ab8 actor_switch_bsp
+// @address 0x51a8f8 actor_switch_bsp
 unsigned char actor_switch_bsp(long index)
 {
   bool result = false;
@@ -2025,7 +2025,7 @@ unsigned char actor_switch_bsp(long index)
   return result;
 }
 
-// @address 0x503138 actor_change_squad
+// @address 0x51cf78 actor_change_squad
 void actor_change_squad(long actor_index, short squad_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2055,7 +2055,7 @@ void actor_change_squad(long actor_index, short squad_index)
     ::actor_handle_task_change(actor_index, objective_get_task(new_objective_index, new_task_index));
 }
 
-// @address 0x503918 ?actor_suppress_combat_update@@YAXJ@Z
+// @address 0x51d758 ?actor_suppress_combat_update@@YAXJ@Z
 void actor_suppress_combat_update(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2085,11 +2085,11 @@ static __forceinline long actors_change_seconds_to_ticks_round(float seconds)
 }
 
 
-// @address 0x504ee8 ?actor_handle_change_internal@@YAXJ_N0@Z
+// @address 0x51ed28 ?actor_handle_change_internal@@YAXJ_N0@Z
 
 
 // match: preserve the extra floating argument and caller register allocation.
-// match: 0x504ee8: passes the legacy transition-time argument, which the callee ignores.
+// match: 0x51ed28: passes the legacy transition-time argument, which the callee ignores.
 void actor_handle_change_internal(long index, bool changed, bool camo)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, index);
@@ -2104,7 +2104,7 @@ void actor_handle_change_internal(long index, bool changed, bool camo)
   if (!changed || actor->combat_status <= 4)
     actor->suppress_combat = changed;
 #if defined(_XBOX) && !defined(__clang__)
-  // match: 0x504ee8: the float loads through the constant-pool base register the function already holds
+  // match: 0x51ed28: the float loads through the constant-pool base register the function already holds
   ((bool (*)(long, bool, float))actor_set_active_camo)(index, camo, k_real_constant_pool_half[7417]);
 #else
   ((bool (*)(long, bool, float))actor_set_active_camo)(index, camo, 4.0f);
@@ -2124,7 +2124,7 @@ void actor_handle_change_internal(long index, bool changed, bool camo)
   actor_update_goal_status(index);
 }
 
-// @address 0x505120 ?actor_handle_task_change@@YAXJPAUs_task@@@Z
+// @address 0x51ef60 ?actor_handle_task_change@@YAXJPAUs_task@@@Z
 void actor_handle_task_change(long actor_index, struct s_task * task)
 {
   bool changed = false;
@@ -2139,7 +2139,7 @@ void actor_handle_task_change(long actor_index, struct s_task * task)
 }
 
 
-// @address 0x505078 ?actor_update_goal_status@@YAXJ@Z
+// @address 0x51eeb8 ?actor_update_goal_status@@YAXJ@Z
 void actor_update_goal_status(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2168,7 +2168,7 @@ static __forceinline object_datum *actors3_input_object_get(long object_index)
   return (object_datum *)object_get(object_index);
 }
 
-// @address 0xadd38 ?actor_input_sample_position@@YAXJJPAUactor_position_data@@@Z
+// @address 0xbdb18 ?actor_input_sample_position@@YAXJJPAUactor_position_data@@@Z
 void actor_input_sample_position(long actor_index, long object_index, actor_position_data *data)
 {
   object_datum *object = actors3_input_object_get(object_index);
@@ -2233,7 +2233,7 @@ static __forceinline void actors_input_set_gravity_scale(long unit_index, float 
 {
   actors_input_unit_get(unit_index)->biped.gravity_scale = gravity_scale;
 }
-// @address 0x5044d8 ?actor_input_update@@YAXJ@Z
+// @address 0x51e318 ?actor_input_update@@YAXJ@Z
 void actor_input_update(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2379,7 +2379,7 @@ void actor_input_update(long actor_index)
 /* ---- 0x4fd620 actors_initialize ---- */
 struct s_attachment_state;
 
-// @address 0x4fd620 ?actors_initialize@@YAXXZ
+// @address 0x517460 ?actors_initialize@@YAXXZ
 void actors_initialize(void)
 {
   actors3_hash_table *hash;
@@ -2392,7 +2392,7 @@ void actors_initialize(void)
                  "actor firing-position owners");
   if (hash) {
     strncpy(hash->name, "actor firing-position owners", 32);
-    // match: 0x4fd620: storing through a pointer local keeps the allocator store (stw 0x34) after it; name[31] = 0 swaps them
+    // match: 0x517460: storing through a pointer local keeps the allocator store (stw 0x34) after it; name[31] = 0 swaps them
     char *name_end = &hash->name[31];
     *name_end = 0;
     hash->allocator = (c_allocation_base *)&g_actor_firing_position_hash_allocator;
@@ -2407,7 +2407,7 @@ void actors_initialize(void)
 }
 
 /* ---- 0x504cd0 actor_unit_control ---- */
-// @address 0x504cd0 ?actor_unit_control@@YAXJ@Z
+// @address 0x51eb10 ?actor_unit_control@@YAXJ@Z
 void actor_unit_control(long actor_index)
 {
   int unit_control_buffer[32];
@@ -2493,7 +2493,7 @@ static __forceinline void actors_freeze_unit_control(long unit_index)
   ::unit_set_actively_controlled(unit_index, false);
 }
 
-// @address 0x502d80 ?actor_freeze@@YAXJ@Z
+// @address 0x51cbc0 ?actor_freeze@@YAXJ@Z
 void actor_freeze(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2555,7 +2555,7 @@ static __forceinline bool actors9_squad_valid_task(squad_datum *squad)
   return valid;
 }
 
-// @address 0x501138 ?actor_delete@@YAXJ_N@Z
+// @address 0x51af78 ?actor_delete@@YAXJ_N@Z
 void actor_delete(long actor_index, bool erase)
 {
   long actor_offset = (unsigned short)actor_index * 0xa8c;
@@ -2672,7 +2672,7 @@ static __forceinline void actors_set_attention_to_object(actor_datum *actor, lon
   }
 }
 
-// @address 0x501020 actor_handle_weapon_trade_refusal
+// @address 0x51ae60 actor_handle_weapon_trade_refusal
 extern "C" void actor_handle_weapon_trade_refusal(long actor_index, long object_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2693,7 +2693,7 @@ static __forceinline bool actors_weapon_ammo_reduced()
     unsigned long flags = game_globals->options.game_mode == 1 ? game_globals->options.campaign_skulls : 0;
     return (flags & (1UL << 5)) != 0;
 }
-// @address 0x4fe3f8 actor_initialize_weapon_ammo
+// @address 0x518238 actor_initialize_weapon_ammo
 extern "C" void actor_initialize_weapon_ammo(long character_index, long weapon_index)
 {
     object_datum *weapon = object_get(weapon_index);
@@ -2713,7 +2713,7 @@ extern "C" void actor_initialize_weapon_ammo(long character_index, long weapon_i
         }
     }
 }
-// @address 0x4fe5d8 ?actor_customize_unit@@YAXJJJJFJ@Z
+// @address 0x518418 ?actor_customize_unit@@YAXJJJJFJ@Z
 void actor_customize_unit(
     long character_index, long unit_index, long primary_weapon_index, long secondary_weapon_index, short grenade_type, long equipment_index)
 {
@@ -2837,7 +2837,7 @@ static __forceinline long actors_actor_slot_weapon(const actor_datum *actor, boo
         weapon_index = unit->unit.weapon_object_indices[slot];
     return weapon_index;
 }
-// @address 0x502798 ?actor_died@@YAXJ@Z
+// @address 0x51c5d8 ?actor_died@@YAXJ@Z
 void actor_died(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -2927,7 +2927,7 @@ static __forceinline void actors_direction_flush_object(c_ai_direction *directio
     direction->clear();
 }
 
-// @address 0x5695a8 actor_handle_deleted_object_directions
+// @address 0x583438 actor_handle_deleted_object_directions
 extern "C" void actor_handle_deleted_object_directions(long actor_index, long object_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -3031,7 +3031,7 @@ void actor_handle_deleted_object(long actor_index, long object_index)
 }
 
 
-// @address 0x503800 ?actor_berserk_update@@YAXJ@Z
+// @address 0x51d640 ?actor_berserk_update@@YAXJ@Z
 void actor_berserk_update(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -3067,7 +3067,7 @@ static __forceinline bool actors_actor_vocalize(actor_datum *actor, short vocali
   return result;
 }
 
-// @address 0x503b98 ?actor_memory_update@@YAXJ@Z
+// @address 0x51d9d8 ?actor_memory_update@@YAXJ@Z
 void actor_memory_update(long actor_index)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -3124,7 +3124,7 @@ static __forceinline void actors_swarm_kill(long swarm_index, bool killed_by_pla
   }
 }
 
-// @address 0x502650 ?actor_kill@@YAXJ_N0@Z
+// @address 0x51c490 ?actor_kill@@YAXJ_N0@Z
 void actor_kill(long actor_index, bool killed_by_player, bool silent)
 {
   actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -3151,11 +3151,11 @@ void actor_kill(long actor_index, bool killed_by_player, bool silent)
   }
 }
 
-// @rdata 0x8202251c 4
+// @tu0-rdata 0x8202251c 4
 static const float k_actors_general_zero = 0.0f;
-// @rdata 0x82022dc0 4
+// @rdata 0x82022e1c 4
 static const float k_actors_general_half = 0.5f;
-// @rdata 0x82028bec 4
+// @rdata 0x82029144 4
 static const float k_actors_general_damage_decay = 0.99f;
 static __forceinline const float &actors_general_get_decay() { return k_actors_general_damage_decay; }
 static __forceinline long actors_general_seconds_to_ticks_round(float seconds)
@@ -3163,7 +3163,7 @@ static __forceinline long actors_general_seconds_to_ticks_round(float seconds)
     float ticks = seconds * (float)TLS_GAME_TIME_GLOBALS->ticks_per_second;
     return (long)(ticks + 0.5f);
 }
-// @address 0x5035b8 ?actor_general_update@@YA_NJ@Z
+// @address 0x51d3f8 ?actor_general_update@@YA_NJ@Z
 bool actor_general_update(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -3202,11 +3202,11 @@ static __forceinline prop_datum *actor_damage_prop_get(long index)
 {
   return datum_get<prop_datum>(prop_data, index);
 }
-// @rdata 0x82026484
+// @rdata 0x820266e4
 static const float k_actor_handle_damage_perceive_seconds = 1.5f;
-// @rdata 0x82022514
+// @rdata 0x82022570
 static const float k_actor_handle_damage_player_seconds = 0.6f;
-// @address 0x502128 actor_handle_damage
+// @address 0x51bf68 actor_handle_damage
 extern "C" void actor_handle_damage(long actor_index, short damage_type, long damage_definition_index, long responsible_unit_index,
     float damage, const real_vector3d *direction)
 {
@@ -3328,13 +3328,13 @@ extern "C" void actor_handle_damage(long actor_index, short damage_type, long da
   }
 }
 
-// @address 0x72fbf8 ?g_updating_actor_index@@3JA
+// @address 0x74fbf8 ?g_updating_actor_index@@3JA
 long g_updating_actor_index = -1;
 
-// @address 0x72fbfc ?g_movement_mode_names@@3PAJA
+// @address 0x74fbfc ?g_movement_mode_names@@3PAJA
 long g_movement_mode_names[9] = { 0x89, 0x88, 0x8a, 0x91, 0x47, 0xba, 0x33, 0x8b, 0x8c };
 
-// @address 0xad7f0 ?actors_update@@YAXXZ
+// @address 0xbd5d0 ?actors_update@@YAXXZ
 void actors_update()
 {
     short budget = 10;
@@ -3434,7 +3434,7 @@ void actors_update()
     }
 }
 
-// @address 0x5002b8 actor_new_child_from_object
+// @address 0x51a0f8 actor_new_child_from_object
 extern "C" long actor_new_child_from_object(
     long object_index, long swarm_index, long character_index, unsigned short initial_state, short movement_mode, real_point3d *origin)
 {
@@ -3577,7 +3577,7 @@ static __forceinline e_pureform actors_new_get_current_form(long actor_index)
     return form;
 }
 
-// @address 0x4fd748
+// @address 0x517588
 long actor_new(long character_index)
 {
     long actor_index = -1;
@@ -3857,7 +3857,7 @@ static __forceinline void behavior_control(long actor_index)
         static_cast<Primitive_behavior *>(behavior)->control(actor_index, actor_behavior_state_get(actor, actor->layer_count));
 }
 
-// @address 0x503288 ?actor_update@@YAXJ@Z
+// @address 0x51d0c8 ?actor_update@@YAXJ@Z
 void actor_update(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -3952,7 +3952,7 @@ static __forceinline bool actors_place_set_override(
 static __forceinline long actors_place_inventory_weapon(long unit_index, short inventory_index)
 {
     biped_datum *unit = (biped_datum *)object_get(unit_index);
-    // match: 0x4ff238: hoists the object header/datum load above the inventory_index != -1 test
+    // match: 0x519078: hoists the object header/datum load above the inventory_index != -1 test
     __assume(unit != 0);
     long result = -1;
     if (inventory_index != -1) result = unit->unit.weapon_object_indices[inventory_index];
@@ -3978,7 +3978,7 @@ static __forceinline long actors_place_game_mode(const game_globals_storage *glo
 {
     return globals->options.game_mode;
 }
-// @address 0x4ff238 ?actor_place@@YAJJFFPAUactor_starting_location_definition@@F@Z
+// @address 0x519078 ?actor_place@@YAJJFFPAUactor_starting_location_definition@@F@Z
 long actor_place(long character_index, short squad_index, short fire_team_index, actor_starting_location_definition *starting_location,
     short flags)
 {
@@ -4152,7 +4152,7 @@ long actor_place(long character_index, short squad_index, short fire_team_index,
                 if (grenade != -1) grenade_type = (short)grenade;
                 else if (fire_team && fire_team->grenade - 1 != -1) grenade_type = fire_team->grenade - 1;
                 else if (general->grenade_type > 0) grenade_type = general->grenade_type - 1;
-                // match: 0x4ff238: without the const-reference temp r15/r16 swap (cmpwi/lwz -244 at 0x824fff70, mr r4 at 0x82500118)
+                // match: 0x519078: without the const-reference temp r15/r16 swap (cmpwi/lwz -244 at 0x824fff70, mr r4 at 0x82500118)
                 const long &customize_equipment_definition = (long)_rotl(equipment_definition, 0);
                 actor_customize_unit(character_index, unit_index, primary, secondary, grenade_type, customize_equipment_definition);
             }
@@ -4253,7 +4253,7 @@ long actor_place(long character_index, short squad_index, short fire_team_index,
                         chance = drop->heroic_chance;
                         break;
                     default:
-                        // match: 0x4ff238: without it chance gets a frame slot and starting_location moves from its 0x3ac spill to r14
+                        // match: 0x519078: without it chance gets a frame slot and starting_location moves from its 0x3ac spill to r14
                         __assume(0);
                     }
                     chance = MIN(MAX(chance, 0.0f), 1.0f);

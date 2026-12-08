@@ -1,7 +1,7 @@
 // hkdynamics/hkCpuBuildAccumulatorsJob.obj: from the records 0x660b40
 // @compiler xdk6130
 // @flags /TP /O1
-// @address 0x660b40 ?phys_cpu_build_accumulators_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@@Z
+// @address 0x676e60 ?phys_cpu_build_accumulators_job@@YA?AW4job_status@phys_job_queue@@AAUphys_mt_thread_state@@AAV2@AAUjob_queue_entry@2@@Z
 #include "phys/phys_cpu_build_accums_job.h"
 #include "phys/phys_job_queue.h"
 #include "phys/phys_job_queue_util.h"

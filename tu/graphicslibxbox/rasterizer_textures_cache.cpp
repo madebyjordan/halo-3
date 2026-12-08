@@ -9,15 +9,15 @@
 #include "rasterizer/rasterizer_textures_cache.h"
 #include "rasterizer/rasterizer_d3d_allocations.h"
 #include "bitmaps/bitmap_data.h"
-// @address 0x45eee0 ?allocate@c_rasterizer_texture_ref@@SA?AV1@JJJJJ_NW4e_bitmap_type@@0PAX@Z
-// @address 0x45ef68 ?allocate@c_rasterizer_texture_ref@@SA?AV1@PBUbitmap_data@@@Z
-// @address 0x45f090 get_texture_level_desc
-// @address 0x45f0f0 ?get_width_height@c_rasterizer_texture_ref@@QAA_NJPAJ0@Z
-// @address 0x5a4b28 D3DTexture_GetLevelDesc
-// @address 0x5a4b28 D3DCubeTexture_GetLevelDesc
+// @address 0x475cf8 ?allocate@c_rasterizer_texture_ref@@SA?AV1@JJJJJ_NW4e_bitmap_type@@0PAX@Z
+// @address 0x475d80 ?allocate@c_rasterizer_texture_ref@@SA?AV1@PBUbitmap_data@@@Z
+// @address 0x475ea8 get_texture_level_desc
+// @address 0x475f08 ?get_width_height@c_rasterizer_texture_ref@@QAA_NJPAJ0@Z
+// @address 0x5bac10 D3DTexture_GetLevelDesc
+// @address 0x5bac10 D3DCubeTexture_GetLevelDesc
 
-// @address 0x24a48 ?g_gputextureformat_to_srgb_gputextureformat_table@@3QBKB
-// @rdata 0x82024a48..0x82024b48
+// @address 0x24aa8 ?g_gputextureformat_to_srgb_gputextureformat_table@@3QBKB
+// @rdata 0x82024aa8..0x82024ba8
 const unsigned long g_gputextureformat_to_srgb_gputextureformat_table[64] = {
     0x00, 0x01, 0x02, 0x03,
     0x04, 0x05, 0x32, 0x36,

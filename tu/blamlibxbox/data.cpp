@@ -1,20 +1,20 @@
 // blamlibxbox/data.obj: from the records 0x84740 0x85528 0xaae70 0xac7c0 0xd04c8 0xd61b0 0x1018a0 0x1ec160 0x1ec210 0x1ec288 0x1ec2e8 0x1ec360 0x1ec3f8 0x1ec580 0x1ec680 0x1ec740 0x1ec7b0 0x1ec830
 // @flags /TP /O2
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
-// @address 0x85528 ?datum_delete@@YAXPAUs_data_array@@J@Z
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
-// @address 0xac7c0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
-// @address 0xd04c8 ?data_next_index@@YAJPAUs_data_array@@J@Z
-// @address 0x1018a0 ?datum_new_at_index@@YAJPAUs_data_array@@J@Z
-// @address 0x1ec288 ?data_dispose@@YAXPAUs_data_array@@@Z
-// @address 0x1ec2e8 ?data_initialize@@YAXPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
-// @address 0x1ec3f8 ?data_connect@@YAXPAUs_data_array@@JPAX@Z
-// @address 0x1ec580 ?data_delete_all@@YAXPAUs_data_array@@@Z
-// @address 0x1ec680 ?datum_new_at_absolute_index@@YAJPAUs_data_array@@J@Z
-// @address 0x1ec740 ?datum_initialize@@YAXPAUs_data_array@@PAUs_datum_header@@@Z
-// @address 0x1ec7b0 ?data_next_absolute_index@@YAJPBUs_data_array@@J@Z
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0xd61b0 data_iterator_next_with_flags
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0x95528 ?datum_delete@@YAXPAUs_data_array@@J@Z
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0xbc5a0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
+// @address 0xe02f0 ?data_next_index@@YAJPAUs_data_array@@J@Z
+// @address 0x111768 ?datum_new_at_index@@YAJPAUs_data_array@@J@Z
+// @address 0x1fc750 ?data_dispose@@YAXPAUs_data_array@@@Z
+// @address 0x1fc7b0 ?data_initialize@@YAXPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
+// @address 0x1fc8c0 ?data_connect@@YAXPAUs_data_array@@JPAX@Z
+// @address 0x1fca48 ?data_delete_all@@YAXPAUs_data_array@@@Z
+// @address 0x1fcb48 ?datum_new_at_absolute_index@@YAJPAUs_data_array@@J@Z
+// @address 0x1fcc08 ?datum_initialize@@YAXPAUs_data_array@@PAUs_datum_header@@@Z
+// @address 0x1fcc78 ?data_next_absolute_index@@YAJPBUs_data_array@@J@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0xe6000 data_iterator_next_with_flags
 #include "memory/data.h"
 #include <ppcintrinsics.h>
 
@@ -152,7 +152,7 @@ static __forceinline long data_next_index_with_flags(s_data_array *data, long in
     return result;
 }
 
-// @address 0xd61b0 data_iterator_next_with_flags
+// @address 0xe6000 data_iterator_next_with_flags
 extern "C" void *data_iterator_next_with_flags(s_data_iterator *iterator, long offset, unsigned char mask, unsigned char match)
 {
     s_data_array *data = iterator->data;
@@ -190,7 +190,7 @@ long datum_new_at_index(s_data_array *data, long requested_index)
     return -1;
 }
 
-// @address 0x1ec160 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
+// @address 0x1fc628 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
 s_data_array *data_new(const char *name, long maximum_count, long size, long alignment_bits, c_allocation_base *allocator)
 {
     s_data_array *data = (s_data_array *)allocator->allocate(data_allocation_size(maximum_count, size, alignment_bits), name);
@@ -201,7 +201,7 @@ s_data_array *data_new(const char *name, long maximum_count, long size, long ali
     return data;
 }
 
-// @address 0x1ec210 ?data_initialize_disconnected@@YAPAXPBDJJJPAVc_allocation_base@@@Z
+// @address 0x1fc6d8 ?data_initialize_disconnected@@YAPAXPBDJJJPAVc_allocation_base@@@Z
 void *data_initialize_disconnected(const char *name, long maximum_count, long size, long alignment_bits, c_allocation_base *allocator)
 {
 #ifdef HALO3_64BIT
@@ -365,7 +365,7 @@ long data_next_absolute_index(const s_data_array *data, long index)
     return result;
 }
 
-// @address 0x1ec360 data_initialize_header
+// @address 0x1fc828 data_initialize_header
 void data_initialize_header(s_data_array *data, const char *name, long maximum_count, long size, long alignment_bits, c_allocation_base *allocator, char *end)
 {
     memset(data, 0, sizeof(*data));

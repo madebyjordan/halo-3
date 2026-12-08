@@ -4,13 +4,13 @@
 #include "cseries/cseries_types.h"
 #include "math/integer_math_templates.h"
 
-// match: 0x310668: the rotation and translation skip paths need two out-of-line count_bits calls. Without the limit only one survives.
+// match: 0x326460: the rotation and translation skip paths need two out-of-line count_bits calls. Without the limit only one survives.
 #pragma inline_depth(0)
 __forceinline long animation_codec_next_channel(long channel, unsigned long animated_nodes)
 {
     return channel + count_bits(animated_nodes);
 }
-// match: 0x312590: leaving the depth at zero emits a third count_bits call in the scale skip path.
+// match: 0x328388: leaving the depth at zero emits a third count_bits call in the scale skip path.
 #pragma inline_depth()
 
 #if !defined(_XBOX) || defined(__clang__)

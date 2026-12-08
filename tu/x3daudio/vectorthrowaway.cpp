@@ -3,7 +3,7 @@
 #include <xtl.h>
 #include <math.h>
 
-// @address 0x13be28 ?SubtractVector@@YAXPBU_D3DVECTOR@@0PAU1@@Z
+// @address 0x14bda8 ?SubtractVector@@YAXPBU_D3DVECTOR@@0PAU1@@Z
 void SubtractVector(const _D3DVECTOR *a, const _D3DVECTOR *b, _D3DVECTOR *result)
 {
     result->x = a->x - b->x;
@@ -11,7 +11,7 @@ void SubtractVector(const _D3DVECTOR *a, const _D3DVECTOR *b, _D3DVECTOR *result
     result->z = a->z - b->z;
 }
 
-// @address 0x13be60 ?Magnitude@@YAMPBU_D3DVECTOR@@@Z
+// @address 0x14bde0 ?Magnitude@@YAMPBU_D3DVECTOR@@@Z
 float Magnitude(const _D3DVECTOR *vector)
 {
     double x = vector->x;
@@ -21,7 +21,7 @@ float Magnitude(const _D3DVECTOR *vector)
     return (float)sqrt(squared_length);
 }
 
-// @address 0x13c7f8 ?CrossProduct@@YAXPBU_D3DVECTOR@@0PAU1@@Z
+// @address 0x14c778 ?CrossProduct@@YAXPBU_D3DVECTOR@@0PAU1@@Z
 void CrossProduct(const _D3DVECTOR *a, const _D3DVECTOR *b, _D3DVECTOR *result)
 {
     const _D3DVECTOR * b_loc = b;
@@ -42,7 +42,7 @@ void CrossProduct(const _D3DVECTOR *a, const _D3DVECTOR *b, _D3DVECTOR *result)
     }
 }
 
-// @address 0x13d010 ?DotProduct@@YAMPBU_D3DVECTOR@@0@Z
+// @address 0x14cf90 ?DotProduct@@YAMPBU_D3DVECTOR@@0@Z
 float DotProduct(const _D3DVECTOR *a, const _D3DVECTOR *b)
 {
     return a->x * b->x + a->y * b->y + a->z * b->z;

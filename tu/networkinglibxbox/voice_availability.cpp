@@ -3,7 +3,7 @@
 // @flags /TP /O2 /Oc
 #include "shell/shell.h"
 #include "game/game_types.h"
-// @address 0x41e008 ?update_local_outgoing_player_masks@c_voice_availability@@AAAXXZ
+// @address 0x434b10 ?update_local_outgoing_player_masks@c_voice_availability@@AAAXXZ
 #include "cseries/cseries.h"
 #include "cseries/crt_xdk.h"
 #include "networking/online/voice_xenon.h"
@@ -72,7 +72,7 @@ static __forceinline bool voice_availability_player_muted(long player_index, lon
 
 void c_voice_availability::update_local_outgoing_player_masks()
 {
-    // match: 0x41e008: folds this to &g_voice_availability so initialized and outgoing_player_masks use an absolute lis/addi base instead of r3 loads
+    // match: 0x434b10: folds this to &g_voice_availability so initialized and outgoing_player_masks use an absolute lis/addi base instead of r3 loads
     __assume(this == &g_voice_availability);
     if (initialized)
     {
@@ -133,7 +133,7 @@ void c_voice_availability::update_local_outgoing_player_masks()
 }
 unsigned long c_voice_availability::get_outgoing_player_mask(long local_player_index)
 {
-    // match: 0x41dfa0: folds this to &g_voice_availability so outgoing_player_masks indexes off an absolute addi base instead of mr r9,r3
+    // match: 0x434aa8: folds this to &g_voice_availability so outgoing_player_masks indexes off an absolute addi base instead of mr r9,r3
     __assume(this == &g_voice_availability);
     unsigned long outgoing_player_mask = 0;
     if (initialized)

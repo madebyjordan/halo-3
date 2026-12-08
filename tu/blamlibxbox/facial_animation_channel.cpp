@@ -6,8 +6,8 @@
 #endif
 #include "tag_files/tag_groups.h"
 #include "animations/animation_data.h"
-// @address 0x7c888c g_short_fixed_8_scale_initialized
-// @address 0x7c8890 g_short_fixed_8_scale
+// @address 0x7e990c g_short_fixed_8_scale_initialized
+// @address 0x7e9910 g_short_fixed_8_scale
 #include "math/short_fixed_storage.h"
 #include "cseries/cseries_wrapped.h"
 #include "sound/sound_cache_file_gestalt_globals.h"
@@ -21,7 +21,7 @@
 #include "cseries/crt_xdk.h"
 #include "memory/tls_globals.h"
 #include "math/matrix_math_constants.h"
-// @address 0x15b4a0 ?facial_animation_in_progress@c_facial_animation_channel@@QBA_NXZ
+// @address 0x16b510 ?facial_animation_in_progress@c_facial_animation_channel@@QBA_NXZ
 
 #include "animations/mixing_board/channels/facial_animation_channel_types.h"
 #include "animations/animation_search_path_iterator.h"
@@ -64,23 +64,23 @@ struct s_facial_animation_emotion_table
 
 bool c_facial_animation_channel::facial_animation_in_progress() const
 {
-    // match: 0x15b4a0: valid_bit materializes both state flags before branching.
+    // match: 0x16b510: valid_bit materializes both state flags before branching.
     bool emotion_in_progress = m_state_flags.valid_bit(_facial_animation_state_emotion_bit) && m_state_flags.test(_facial_animation_state_emotion_bit);
     bool gesture_in_progress = m_state_flags.valid_bit(_facial_animation_state_gesture_bit) && m_state_flags.test(_facial_animation_state_gesture_bit);
     return emotion_in_progress || gesture_in_progress || lipsync_in_progress() || m_sound_index != -1;
 }
 
 
-// @address 0x2251c g_real_constant_pool_zero
+// @tu0-address 0x2251c g_real_constant_pool_zero
 
-// @address 0x2fdb00 ?apply_gesture_orientations@c_facial_animation_channel@@IAAXPBUrender_model_definition@@MJJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
+// @address 0x313990 ?apply_gesture_orientations@c_facial_animation_channel@@IAAXPBUrender_model_definition@@MJJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
 void c_facial_animation_channel::apply_gesture_orientations(const render_model_definition *model, float weight, long positive_frame,
     long negative_frame, const c_static_flags<255> *mask, long count, real_orientation *orientations,
     void (*callback)(long, const c_model_animation_graph *, c_animation_id, const unsigned long *, float), long callback_arg)
 {
     if (valid()) {
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x2fdb00: 0.0001f and 0.0f load off one 0x8202251c GPR base (literals: each load takes its own lis)
+        // match: 0x313990: 0.0001f and 0.0f load off one 0x8202251c GPR base (literals: each load takes its own lis)
         if (weight > g_real_constant_pool_zero[2300])
 #else
         if (weight > 0.0001f)
@@ -110,7 +110,7 @@ static __forceinline void facial_animation_channel_blend_phoneme(float *phoneme_
     }
 }
 
-// @address 0x2fd580 facial_animation_channel_compute_phoneme_weights
+// @address 0x313410 facial_animation_channel_compute_phoneme_weights
 extern "C" void facial_animation_channel_compute_phoneme_weights(const c_facial_animation_channel *channel, float *phoneme_weights)
 {
     bool success = false;
@@ -183,7 +183,7 @@ extern "C" void facial_animation_channel_compute_phoneme_weights(const c_facial_
 
 
 
-// @rdata 0x8202aaf0..0x8202abe0
+// @rdata 0x8202b048..0x8202b138
 static const s_facial_animation_brow_table k_facial_animation_brow_table = {
     -0.2f,
     { 978, 979, 980, 981, 982, 983, 984, 985, 986 }
@@ -220,7 +220,7 @@ static const s_facial_animation_emotion_table k_facial_animation_emotion_table =
 // @rdata-end
 
 
-// match: 0x2fdc10: the disabled noise branch preserves loop unrolling and value numbering.
+// match: 0x313aa0: the disabled noise branch preserves loop unrolling and value numbering.
 static __forceinline float facial_animation_channel_noise(float value, float speed, float scale, bool enabled)
 {
     if (enabled) {
@@ -241,7 +241,7 @@ static __forceinline float facial_animation_channel_noise(float value, float spe
     return value;
 }
 
-// @address 0x2fdc10 ?apply_node_orientations@c_facial_animation_channel@@IAAXPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
+// @address 0x313aa0 ?apply_node_orientations@c_facial_animation_channel@@IAAXPBUrender_model_definition@@MPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
 void c_facial_animation_channel::apply_node_orientations(
     const render_model_definition *render_model, float weight,
     const c_static_flags<255> *static_flags, long node_count,
@@ -289,7 +289,7 @@ void c_facial_animation_channel::apply_node_orientations(
                     if (total_weight <= 1.0f) {
                         track_weights[0] = MIN(MAX(track_weights[0] + (1.0f - total_weight), 0.0f), 1.0f);
                     } else {
-                        // match: 0x2fdc10: bind the reciprocal once for all emotion tracks.
+                        // match: 0x313aa0: bind the reciprocal once for all emotion tracks.
                         float track_weight;
                         const float &inv_total_weight = (1.0f / total_weight);
                         for (long i = 0; i < 9; i++) {
@@ -372,8 +372,8 @@ void c_facial_animation_channel::apply_node_orientations(
 }
 
 
-// @address 0x79d7e4 k_facial_animation_gesture_duration
-// @address 0x73e648 k_facial_animation_gesture_table
+// @address 0x7bd82c k_facial_animation_gesture_duration
+// @address 0x75e660 k_facial_animation_gesture_table
 
 __forceinline void c_facial_animation_value::pack(float value)
 {
@@ -391,12 +391,12 @@ static __forceinline void facial_animation_channel_import_real(t_short_fixed<8> 
 
 
 
-// @rdata 0x82028bec
+// @rdata 0x82029144
 static const float k_facial_animation_slow_decay = 0.99f;
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float k_facial_animation_minimum_scale = 0.1f;
 
-// @address 0xe5028 ?update@c_facial_animation_channel@@IAA_NXZ
+// @address 0xf4e80 ?update@c_facial_animation_channel@@IAA_NXZ
 bool c_facial_animation_channel::update()
 {
     game_time_globals_definition *game_time = tls_game_time_globals();
@@ -474,9 +474,9 @@ bool c_facial_animation_channel::update()
     return false;
 }
 
-// @address 0x709008 ??__Ek_facial_animation_gesture_duration@@YAXXZ
-// @address 0x79d7e8 ?k_facial_animation_blink_duration@@3V?$t_short_fixed@$07@@B
-// @address 0x709018 ??__Ek_facial_animation_blink_duration@@YAXXZ
+// @address 0x71f208 ??__Ek_facial_animation_gesture_duration@@YAXXZ
+// @address 0x7bd830 ?k_facial_animation_blink_duration@@3V?$t_short_fixed@$07@@B
+// @address 0x71f218 ??__Ek_facial_animation_blink_duration@@YAXXZ
 extern "C" {
 t_short_fixed<8> k_facial_animation_gesture_duration = 85;
 float k_facial_animation_gesture_table[10] = { 0.0f, 0.02f, 0.1f, 0.4f, 1.0f, 0.99f, 0.97f, 0.8f, 0.5f, 0.0f };

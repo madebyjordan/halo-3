@@ -1,13 +1,13 @@
 // hkdynamics/hkStiffSpringConstraintData.obj: from the records 0x64d538 0x64d550 0x64d560 0x64d590 0x64d5b8 0x64d5c0 0x64d5e0 0x64d5f0
 // @flags /TP /O2 /Oc
-// @address 0x64d538 ?destroy_loaded_stiff_spring_data@@YAXPAX@Z
-// @address 0x64d550 ?get_constraint_info@phys_stiff_spring_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
-// @address 0x64d560 ?get_runtime_info@phys_stiff_spring_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
-// @address 0x64d590 ?is_valid_aabb@phys_stiff_spring_data@@UBA?AVphys_bool@@XZ
-// @address 0x64d5b8 ?get_type_id@phys_stiff_spring_data@@UBAHXZ
-// @address 0x64d5c0 ?fixup_loaded_stiff_spring_data@@YAXPAX@Z
-// @address 0x64d5e0 ?get_stiff_spring_data_vtable@@YAPBXXZ
-// @address 0x64d5f0 ??0phys_stiff_spring_data@@QAA@XZ
+// @address 0x663738 ?destroy_loaded_stiff_spring_data@@YAXPAX@Z
+// @address 0x663750 ?get_constraint_info@phys_stiff_spring_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
+// @address 0x663760 ?get_runtime_info@phys_stiff_spring_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
+// @address 0x663790 ?is_valid_aabb@phys_stiff_spring_data@@UBA?AVphys_bool@@XZ
+// @address 0x6637b8 ?get_type_id@phys_stiff_spring_data@@UBAHXZ
+// @address 0x663920 ?fixup_loaded_stiff_spring_data@@YAXPAX@Z
+// @address 0x663940 ?get_stiff_spring_data_vtable@@YAPBXXZ
+// @address 0x6637f0 ??0phys_stiff_spring_data@@QAA@XZ
 #include "phys/phys_stiff_spring_data.h"
 #include "phys/phys_base.h"
 

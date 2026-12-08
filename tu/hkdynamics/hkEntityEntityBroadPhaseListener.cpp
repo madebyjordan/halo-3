@@ -1,12 +1,12 @@
 // hkdynamics/hkEntityEntityBroadPhaseListener.obj: from the records 0x644390 0x65ab38 0x65ab58 0x65abc8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x65ab38 ??0phys_entity_pair_broadphase_listener@@QAA@PAVphys_world@@@Z
-// @address 0x65ab58 ?add_collision_pair@phys_entity_pair_broadphase_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
-// @address 0x65abc8 ?remove_collision_pair@phys_entity_pair_broadphase_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x670df8 ??0phys_entity_pair_broadphase_listener@@QAA@PAVphys_world@@@Z
+// @address 0x670e18 ?add_collision_pair@phys_entity_pair_broadphase_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
+// @address 0x670e88 ?remove_collision_pair@phys_entity_pair_broadphase_listener@@UAAXAAVphys_typed_broadphase_pair@@@Z
 #include "phys/phys_dynamics.h"
 #include "phys/phys_pair_agent_machine.h"
-// @address 0x644390 ??_Gphys_entity_pair_broadphase_listener@@UAAPAXI@Z
+// @address 0x66a268 ??_Gphys_entity_pair_broadphase_listener@@UAAPAXI@Z
 
 #include "phys/phys_typed_broadphase_handle_pair.h"
 #include "phys/phys_broadphase_listener.h"

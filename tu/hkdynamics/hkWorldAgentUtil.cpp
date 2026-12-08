@@ -2,14 +2,14 @@
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
 #include <xtl.h>
-// @address 0x65a320 ?get_any_non_fixed_island@@YAPAVphys_island@@PAV1@0@Z
-// @address 0x65a468 ?island_from_agent_entry@phys_world_agent_util@@SAPAVphys_island@@PAUphys_pair_agent_entry@@PAV2@1@Z
-// @address 0x65a518 ?get_agent_data@@YAPAXPAUphys_pair_agent_entry@@@Z
-// @address 0x65a538 ?refilter_entity_compound@phys_world_agent_util@@SAXPAVphys_entity@@AAUphys_collision_input@@@Z
-// @address 0x65a5f8 ?invalidate_sweep_info@phys_world_agent_util@@SAXPAVphys_entity@@AAUphys_collision_input@@@Z
-// @address 0x65a650 ?warp_time@phys_world_agent_util@@SAXPAVphys_island@@MMAAUphys_collision_input@@@Z
-// @address 0x65a700 ?remove_agent@phys_world_agent_util@@SAXPAUphys_pair_agent_entry@@@Z
-// @address 0x65a7f8 ?remove_agent_and_toi_events@phys_world_agent_util@@SAXPAUphys_pair_agent_entry@@@Z
+// @address 0x670580 ?get_any_non_fixed_island@@YAPAVphys_island@@PAV1@0@Z
+// @address 0x6706c8 ?island_from_agent_entry@phys_world_agent_util@@SAPAVphys_island@@PAUphys_pair_agent_entry@@PAV2@1@Z
+// @address 0x670778 ?get_agent_data@@YAPAXPAUphys_pair_agent_entry@@@Z
+// @address 0x670798 ?refilter_entity_compound@phys_world_agent_util@@SAXPAVphys_entity@@AAUphys_collision_input@@@Z
+// @address 0x670858 ?invalidate_sweep_info@phys_world_agent_util@@SAXPAVphys_entity@@AAUphys_collision_input@@@Z
+// @address 0x6708b0 ?warp_time@phys_world_agent_util@@SAXPAVphys_island@@MMAAUphys_collision_input@@@Z
+// @address 0x670960 ?remove_agent@phys_world_agent_util@@SAXPAUphys_pair_agent_entry@@@Z
+// @address 0x670a58 ?remove_agent_and_toi_events@phys_world_agent_util@@SAXPAUphys_pair_agent_entry@@@Z
 #include "phys/phys_dynamics.h"
 #include "phys/phys_pair_agent_entry.h"
 #include "phys/phys_pair_agent_sector.h"
@@ -36,7 +36,7 @@ phys_island* get_any_non_fixed_island( phys_island* island_a, phys_island* islan
 	return island_a;
 }
 
-// @address 0x65a340 ?add_pair_agent@phys_world_agent_util@@SAPAUphys_pair_agent_entry@@PAVphys_linked_collider@@0ABUphys_process_collision_input@@@Z
+// @address 0x6705a0 ?add_pair_agent@phys_world_agent_util@@SAPAUphys_pair_agent_entry@@PAVphys_linked_collider@@0ABUphys_process_collision_input@@@Z
 phys_pair_agent_entry* phys_world_agent_util::add_pair_agent( phys_linked_collider* collider_a, phys_linked_collider* collider_b,
 	const phys_process_collision_input& input )
 {

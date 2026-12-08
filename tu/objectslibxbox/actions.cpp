@@ -94,65 +94,65 @@
 #include "cseries/crt_xdk.h"
 struct unit_passenger_iterator;
 enum e_action_hoist;
-// @address 0x37a048 ?melee_ai_finished@@YAXJW4e_action@@@Z
-// @address 0x379160 ?unit_action_vehicle_board_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x3794b0 ?unit_action_vehicle_board_update@@YA_NJW4e_action@@@Z
-// @address 0x37aa50 ?unit_action_melee_player_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x37acb0 ?unit_action_melee_player_update@@YA_NJW4e_action@@@Z
-// @address 0x37be20 ?action_vault_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x37bfe0 ?action_hoist_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x37d7f0 ?leap_anticipation_update@@YA_NJW4e_action@@@Z
-// @address 0xedff8 ?action_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x500580 ?actor_set_team@@YAXJF@Z
-// @address 0x24fc40 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
-// @address 0x3aba70 ?simulation_action_unit_board_vehicle@@YAXJ@Z
-// @address 0x3abc40 ?simulation_action_unit_melee_initiate@@YAXJJJJ@Z
-// @address 0x328108 ?unit_add_equipment_to_inventory@@YAXJJ@Z
-// @address 0x473780 ?weapon_get_deterministic_first_person_animation@@YAPBVc_model_animation@@JJPAJ@Z
-// @address 0xa0538 ?action_executing@@YA_NJW4e_action@@@Z
-// @address 0x5286c8 ?actor_hint_reserve@@YA_NJVc_hint_ref@@_N@Z
-// @address 0x9ca90 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
-// @address 0x3559c8 ?motor_animation_busy@@YA_NJ@Z
-// @address 0x354ee0 ?motor_animation_running@@YA_NJJ@Z
-// @address 0x102240 ?motor_animation_task_get_channel@@YAPAVc_animation_channel@@JPAVc_motor_task@@@Z
-// @address 0xe8f00 ?motor_system_in_airborne_state@@YA_NJ@Z
-// @address 0x33e620 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0xdd5b0 ?motor_task_allow@@YA_NJW4e_action@@F@Z
-// @address 0x355ec8 ?motor_task_find_by_action@@YAPAVc_motor_task@@JW4e_action@@@Z
-// @address 0xe3258 ?object_compute_node_matrices@@YAXJ@Z
-// @address 0x110a98 ?object_detach@@YAXJ@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xe2c20 ?object_wake@@YAXJ@Z
-// @address 0x5281e0 ?swarm_spawner_end@@YAXF@Z
-// @address 0xa9548 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
-// @address 0x335928 ?widget_type_new_on_object@@YAXJFJ@Z
-// @address 0x2fb898 ?get_authored_primary_key_time@c_animation_channel@@QBAMXZ
-// @address 0x2fb998 ?get_playback_duration@c_animation_channel@@QBAMXZ
-// @address 0x1d9370 ?player_set_facing@@YAXJPBTreal_vector3d@@@Z
-// @address 0x36d508 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
-// @address 0x355a60 ?motor_task_interrupt@@YAXJFF@Z
-// @address 0x361b20 ?unit_animation_get_key_frame_status@@YA?AW4e_unit_animation_key_frame_status@@J_N@Z
-// @address 0x2fa840 ?enable_looping@c_animation_channel@@QAAX_N@Z
-// @address 0x2fa908 ?jump_to_last_frame_and_stop@c_animation_channel@@QAAXXZ
-// @address 0x2fa988 ?set_frame_position_from_playback_ratio@c_animation_channel@@QAAXM@Z
-// @address 0xdd8d8 ?motor_system_interrupted@@YAXJPAVc_motor_task@@_N@Z
-// @address 0x34ae28 ?weapon_uses_charging_melee@@YA_NJ@Z
-// @address 0x9c9f8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
-// @address 0x32dc58 ?unit_evict_parent_seat_occupant@@YA_NJ_N0@Z
-// @address 0x32dfe0 ?unit_seat_try_opening@@YAXJJ_N00@Z
-// @address 0x327bb0 ?unit_update_driver_and_gunner@@YAXJ@Z
-// @address 0x378fc8 ?unit_allowed_to_launch_board@@YA_NJJF@Z
-// @address 0x37c8c8 ?unit_action_flurry_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x37c718 ?unit_action_deploy_turret_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x379868 ?unit_action_vehicle_ejection_update@@YA_NJW4e_action@@@Z
-// @address 0x37d078 ?unit_action_infection_spew_interrupt@@YAXJW4e_action@@@Z
-// @address 0x37d488 ?unit_action_jump_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x37dc90 ?action_surge_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x379a60 ?unit_action_land_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x37af10 ?unit_action_melee_player_interrupt@@YAXJW4e_action@@@Z
-// @address 0x37e488 ?action_stop_custom_animation_submit@@YA_NJPBUaction_request@@@Z
-// @address 0x37cc20 ?unit_action_emit_ai_finished@@YAXJW4e_action@@@Z
+// @address 0x38ff68 ?melee_ai_finished@@YAXJW4e_action@@@Z
+// @address 0x38efd8 ?unit_action_vehicle_board_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38f328 ?unit_action_vehicle_board_update@@YA_NJW4e_action@@@Z
+// @address 0x390970 ?unit_action_melee_player_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x390bd0 ?unit_action_melee_player_update@@YA_NJW4e_action@@@Z
+// @address 0x391d40 ?action_vault_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x391e58 ?action_hoist_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x393710 ?leap_anticipation_update@@YA_NJW4e_action@@@Z
+// @address 0xfdec0 ?action_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x51a3c0 ?actor_set_team@@YAXJF@Z
+// @address 0x261080 ?game_engine_send_event@@YAXPAUs_game_engine_event_data@@@Z
+// @address 0x3c1e80 ?simulation_action_unit_board_vehicle@@YAXJ@Z
+// @address 0x3c2050 ?simulation_action_unit_melee_initiate@@YAXJJJJ@Z
+// @address 0x33df58 ?unit_add_equipment_to_inventory@@YAXJJ@Z
+// @address 0x48a6f8 ?weapon_get_deterministic_first_person_animation@@YAPBVc_model_animation@@JJPAJ@Z
+// @address 0xb0318 ?action_executing@@YA_NJW4e_action@@@Z
+// @address 0x5424a8 ?actor_hint_reserve@@YA_NJVc_hint_ref@@_N@Z
+// @address 0xac870 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
+// @address 0x36b8a0 ?motor_animation_busy@@YA_NJ@Z
+// @address 0x36adb8 ?motor_animation_running@@YA_NJJ@Z
+// @address 0x112108 ?motor_animation_task_get_channel@@YAPAVc_animation_channel@@JPAVc_motor_task@@@Z
+// @address 0xf8d58 ?motor_system_in_airborne_state@@YA_NJ@Z
+// @address 0x3544f0 ?motor_system_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0xed400 ?motor_task_allow@@YA_NJW4e_action@@F@Z
+// @address 0x36bda0 ?motor_task_find_by_action@@YAPAVc_motor_task@@JW4e_action@@@Z
+// @address 0xf30b0 ?object_compute_node_matrices@@YAXJ@Z
+// @address 0x120960 ?object_detach@@YAXJ@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xf2a78 ?object_wake@@YAXJ@Z
+// @address 0x541fc0 ?swarm_spawner_end@@YAXF@Z
+// @address 0xb9328 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
+// @address 0x34b7f8 ?widget_type_new_on_object@@YAXJFJ@Z
+// @address 0x311728 ?get_authored_primary_key_time@c_animation_channel@@QBAMXZ
+// @address 0x311828 ?get_playback_duration@c_animation_channel@@QBAMXZ
+// @address 0x1e91c8 ?player_set_facing@@YAXJPBTreal_vector3d@@@Z
+// @address 0x3833f0 ?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z
+// @address 0x36b938 ?motor_task_interrupt@@YAXJFF@Z
+// @address 0x377a00 ?unit_animation_get_key_frame_status@@YA?AW4e_unit_animation_key_frame_status@@J_N@Z
+// @address 0x3106d0 ?enable_looping@c_animation_channel@@QAAX_N@Z
+// @address 0x310798 ?jump_to_last_frame_and_stop@c_animation_channel@@QAAXXZ
+// @address 0x310818 ?set_frame_position_from_playback_ratio@c_animation_channel@@QAAXM@Z
+// @address 0xed728 ?motor_system_interrupted@@YAXJPAVc_motor_task@@_N@Z
+// @address 0x360d00 ?weapon_uses_charging_melee@@YA_NJ@Z
+// @address 0xac7d8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
+// @address 0x3436d0 ?unit_evict_parent_seat_occupant@@YA_NJ_N0@Z
+// @address 0x343a58 ?unit_seat_try_opening@@YAXJJ_N00@Z
+// @address 0x33da00 ?unit_update_driver_and_gunner@@YAXJ@Z
+// @address 0x38ee40 ?unit_allowed_to_launch_board@@YA_NJJF@Z
+// @address 0x3927e8 ?unit_action_flurry_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x392638 ?unit_action_deploy_turret_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38f6e0 ?unit_action_vehicle_ejection_update@@YA_NJW4e_action@@@Z
+// @address 0x392f98 ?unit_action_infection_spew_interrupt@@YAXJW4e_action@@@Z
+// @address 0x3933a8 ?unit_action_jump_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x393bb0 ?action_surge_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38f980 ?unit_action_land_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x390e30 ?unit_action_melee_player_interrupt@@YAXJW4e_action@@@Z
+// @address 0x3943a8 ?action_stop_custom_animation_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x392b40 ?unit_action_emit_ai_finished@@YAXJW4e_action@@@Z
 
 
 
@@ -299,15 +299,15 @@ struct s_actions_equipment_pickup_request { long action; s_actions_single_value 
 #include "math/random_math_range.h"
 #include "motor/motor_animation_state.h"
 
-// @address 0x102b18 ?setup_leap_anticipation@c_motor_request@@QAAXW4e_action@@JJMPBTreal_vector3d@@@Z
+// @address 0x1129e0 ?setup_leap_anticipation@c_motor_request@@QAAXW4e_action@@JJMPBTreal_vector3d@@@Z
 void c_motor_request::setup_leap_anticipation(e_action action_index, long animation_name, long animation_index,
     float interpolation, const real_vector3d *direction)
 {
-    // match: 0x102b18: value range assumption guides branch lowering
+    // match: 0x1129e0: value range assumption guides branch lowering
     __assume(action_index == _action_leap_anticipation);
-    // match: 0x102b18: value range assumption guides branch lowering
+    // match: 0x1129e0: value range assumption guides branch lowering
     __assume(animation_index == 871);
-    // match: 0x102b18: value range assumption guides branch lowering
+    // match: 0x1129e0: value range assumption guides branch lowering
     __assume(interpolation == 0.26666668f);
     action = action_index;
     m_task = _motor_task_leap_anticipation;
@@ -326,7 +326,7 @@ void c_motor_request::setup_leap_anticipation(e_action action_index, long animat
 
 
 
-// @address 0x37dc68 ?unit_action_equipment_drop_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x393b88 ?unit_action_equipment_drop_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_equipment_drop_submit(long unit_index, const action_request *request)
 {
     ::unit_drop_current_equipment(unit_index);
@@ -365,9 +365,9 @@ bool action_stop_custom_animation_submit(long unit_index, const action_request *
 
 
 
-// @address 0x22dc0 k_real_half_pool
+// @address 0x22e1c k_real_half_pool
 
-// @address 0x378bf8 ?unit_action_vehicle_entry_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38eb18 ?unit_action_vehicle_entry_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_vehicle_entry_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -455,7 +455,7 @@ bool unit_allowed_to_launch_board(long vehicle_index, long unit_index, short sea
 }
 
 
-// @address 0x379780 ?unit_action_vehicle_ejection_finished@@YAXJW4e_action@@@Z
+// @address 0x38f5f8 ?unit_action_vehicle_ejection_finished@@YAXJW4e_action@@@Z
 void unit_action_vehicle_ejection_finished(long unit_index, e_action action)
 {
     unit_datum *unit=((unit_datum *)object_get_and_verify_type(unit_index,8195));
@@ -473,7 +473,7 @@ bool unit_action_vehicle_ejection_update(long unit_index, e_action action)
 
 
 
-// @address 0x3798b0 ?unit_action_vehicle_exit_and_detach_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38f728 ?unit_action_vehicle_exit_and_detach_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_vehicle_exit_and_detach_submit(long unit_index, const action_request *request)
 {
     c_motor_request motor_request;
@@ -493,7 +493,7 @@ bool unit_action_vehicle_exit_and_detach_submit(long unit_index, const action_re
     return motor_system_submit(unit_index, &motor_request) != 0;
 }
 
-// @address 0x379970 ?unit_action_takeoff_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38f890 ?unit_action_takeoff_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_takeoff_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -505,7 +505,7 @@ bool unit_action_takeoff_submit(long object_index, const action_request *source)
     return motor_system_submit(object_index, &update) != 0;
 }
 
-// @address 0x3799d0 ?unit_action_perch_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38f8f0 ?unit_action_perch_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_perch_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -519,7 +519,7 @@ bool unit_action_perch_submit(long object_index, const action_request *source)
     return motor_system_submit(object_index, &update) != 0;
 }
 
-// @address 0x379b10 ?unit_action_climb_attach_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38fa30 ?unit_action_climb_attach_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_climb_attach_submit(long object_index, const action_request *source)
 {
     c_motor_request motor_request;
@@ -532,7 +532,7 @@ bool unit_action_climb_attach_submit(long object_index, const action_request *so
     return motor_system_submit(object_index, &motor_request) != _motor_result_failed;
 }
 
-// @address 0x379b90 ?unit_action_climb_detach_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38fab0 ?unit_action_climb_detach_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_climb_detach_submit(long object_index, const action_request *source)
 {
     c_motor_request r;
@@ -546,7 +546,7 @@ bool unit_action_climb_detach_submit(long object_index, const action_request *so
 }
 
 // 0x379c18
-// @address 0x379c18 ?unit_action_open_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38fb38 ?unit_action_open_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_open_submit(long object_index, struct action_request const * source)
 {
     c_motor_request update;
@@ -559,7 +559,7 @@ bool unit_action_open_submit(long object_index, struct action_request const * so
     return motor_system_submit(object_index, &update) == 2;
 }
 
-// @address 0x379c80 ?unit_action_close_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38fba0 ?unit_action_close_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_close_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -572,7 +572,7 @@ bool unit_action_close_submit(long object_index, const action_request *source)
     return motor_system_submit(object_index, &update) == 2;
 }
 
-// @address 0x379ce8 ?unit_action_vehicle_flip_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38fc08 ?unit_action_vehicle_flip_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_vehicle_flip_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -584,7 +584,7 @@ bool unit_action_vehicle_flip_submit(long object_index, const action_request *so
     return motor_system_submit(object_index, &update) != 0;
 }
 
-// @address 0x379d48 ?unit_action_wall_lean_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38fc68 ?unit_action_wall_lean_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_wall_lean_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -598,7 +598,7 @@ bool unit_action_wall_lean_submit(long object_index, const action_request *sourc
     return motor_system_submit(object_index, &update) != 0;
 }
 
-// @address 0x379dd8 ?unit_action_wall_lean_open_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38fcf8 ?unit_action_wall_lean_open_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_wall_lean_open_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -612,7 +612,7 @@ bool unit_action_wall_lean_open_submit(long object_index, const action_request *
     return motor_system_submit(object_index, &update) != 0;
 }
 
-// @address 0x37bcf0 ?unit_action_ai_impulse_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x391c10 ?unit_action_ai_impulse_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_ai_impulse_submit(long object_index, const action_request *source)
 {
     bool result = false;
@@ -631,7 +631,7 @@ bool unit_action_ai_impulse_submit(long object_index, const action_request *sour
     return result;
 }
 
-// @address 0x37bf38 unit_action_clear_target
+// @address 0x391f60 unit_action_clear_target
 extern "C" void unit_action_clear_target(long unit_index, long action)
 {
     unit_datum *unit = (unit_datum *)object_header_get(unit_index)->datum;
@@ -645,13 +645,13 @@ extern "C" void unit_action_clear_target(long unit_index, long action)
 }
 
 // 0x37bfd8
-// @address 0x37bfd8 unit_action_reset_target
+// @address 0x392000 unit_action_reset_target
 extern "C" void unit_action_reset_target(long unit_index, long action)
 {
     unit_action_clear_target(unit_index, action);
 }
 
-// @address 0x37cfd0 unit_action_infection_spew_finished
+// @address 0x392ef0 unit_action_infection_spew_finished
 extern "C" void unit_action_infection_spew_finished(unsigned int object_index)
 {
     unit_datum *datum = (unit_datum *)object_header_get(object_index)->datum;
@@ -662,7 +662,7 @@ extern "C" void unit_action_infection_spew_finished(unsigned int object_index)
     }
 }
 
-// @address 0x37d030 unit_action_finish_infection_spew
+// @address 0x392f50 unit_action_finish_infection_spew
 extern "C" void unit_action_finish_infection_spew(long unit_index, long action, long flags)
 {
     unit_datum *datum = (unit_datum *)object_header_get(unit_index)->datum;
@@ -678,7 +678,7 @@ void unit_action_infection_spew_interrupt(long unit_index, e_action action)
     unit_action_infection_spew_finished(unit_index);
 }
 
-// @address 0x37d298 unit_action_reset_player_ticks
+// @address 0x3931b8 unit_action_reset_player_ticks
 extern "C" void unit_action_reset_player_ticks(long handle)
 {
     unit_datum *object = (unit_datum *)object_header_get(handle)->datum;
@@ -702,7 +702,7 @@ bool unit_action_jump_submit(long unit_index, const action_request *request)
     return motor_system_submit(unit_index, &motor_request) != 0;
 }
 
-// @address 0x37d968 ?unit_action_leap_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x393888 ?unit_action_leap_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_leap_submit(long object_index, const action_request *source)
 {
     c_motor_request r;
@@ -746,7 +746,7 @@ static __forceinline bool actions_surge_actor_point_get(actor_datum *actor, real
     return result;
 }
 
-// @address 0x37dd50 ?action_surge_finished@@YAXJW4e_action@@@Z
+// @address 0x393c70 ?action_surge_finished@@YAXJW4e_action@@@Z
 void action_surge_finished(long unit_index, e_action action)
 {
     bool has_point = false;
@@ -799,7 +799,7 @@ void action_surge_finished(long unit_index, e_action action)
     }
 }
 
-// @address 0x37e260 ?action_posture_exit_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x394180 ?action_posture_exit_submit@@YA_NJPBUaction_request@@@Z
 bool action_posture_exit_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -814,7 +814,7 @@ bool action_posture_exit_submit(long object_index, const action_request *source)
     return motor_system_submit(object_index, &update) != 0;
 }
 
-// @address 0x37e4e8 ?action_infect_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x394408 ?action_infect_submit@@YA_NJPBUaction_request@@@Z
 bool action_infect_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -827,7 +827,7 @@ bool action_infect_submit(long object_index, const action_request *source)
     return motor_system_submit(object_index, &update) != 0;
 }
 
-// @address 0x37e550 ?action_get_infected_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x394470 ?action_get_infected_submit@@YA_NJPBUaction_request@@@Z
 bool action_get_infected_submit(long object_index, const action_request *source)
 {
     c_motor_request update;
@@ -846,7 +846,7 @@ static __forceinline void action_interrupt(long index, e_action action)
     if(task) motor_system_interrupted(index, task, true);
 }
 // 0x37e2d0
-// @address 0x37e2d0 ?action_custom_animation_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x3941f0 ?action_custom_animation_submit@@YA_NJPBUaction_request@@@Z
 bool action_custom_animation_submit(long unit_index, const action_request *request)
 {
     bool result = false;
@@ -889,7 +889,7 @@ bool unit_action_deploy_turret_submit(long unit_index, const action_request *req
 }
 
 
-// @address 0x37c800 ?unit_action_deploy_turret_update@@YA_NJW4e_action@@@Z
+// @address 0x392720 ?unit_action_deploy_turret_update@@YA_NJW4e_action@@@Z
 bool unit_action_deploy_turret_update(long unit_index, e_action action)
 {
     bool finished = false;
@@ -907,7 +907,7 @@ bool unit_action_deploy_turret_update(long unit_index, e_action action)
     return !finished;
 }
 
-// @address 0x37c888 ?unit_action_deploy_turret_finished@@YAXJW4e_action@@@Z
+// @address 0x3927a8 ?unit_action_deploy_turret_finished@@YAXJW4e_action@@@Z
 void unit_action_deploy_turret_finished(long unit_index, e_action action)
 {
     unit_datum *datum = (unit_datum *)object_header_get(unit_index)->datum;
@@ -925,7 +925,7 @@ bool unit_action_flurry_submit(long unit_index, const action_request *request)
 }
 
 // 0x37c958
-// @address 0x37c958 launch_emit_animation
+// @address 0x392878 launch_emit_animation
 extern "C" bool launch_emit_animation(long unit_index, mover_state *state)
 {
     bool success = false;
@@ -950,7 +950,7 @@ extern "C" bool launch_emit_animation(long unit_index, mover_state *state)
 }
 
 
-// @address 0x37ca98 unit_action_emit_ai_submit
+// @address 0x3929b8 unit_action_emit_ai_submit
 extern "C" bool unit_action_emit_ai_submit(long index, const action_request *request)
 {
     unit_datum *datum = (unit_datum *)object_header_get(index)->datum;
@@ -1012,7 +1012,7 @@ void unit_action_emit_ai_finished(long unit_index, e_action action)
     launch_emit_animation(unit_index, state);
 }
 
-// @address 0x37cc50 ?unit_action_resurrect_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x392b70 ?unit_action_resurrect_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_resurrect_submit(long index, const action_request *request)
 {
     c_motor_request motor_request;
@@ -1033,7 +1033,7 @@ bool unit_action_resurrect_submit(long index, const action_request *request)
 }
 
 
-// @address 0x37d240 ?unit_action_morph_finished@@YAXJW4e_action@@@Z
+// @address 0x393160 ?unit_action_morph_finished@@YAXJW4e_action@@@Z
 void unit_action_morph_finished(long unit_index, e_action action)
 {
     unit_datum *unit = (unit_datum *)object_header_get(unit_index)->datum;
@@ -1063,7 +1063,7 @@ static __forceinline void actions_object_reset_interpolation(long object_index)
     object_wake(object_index);
 }
 
-// @address 0x37d370 ?unit_action_morph_arrival_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x393290 ?unit_action_morph_arrival_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_morph_arrival_submit(long unit_index, const action_request *request)
 {
     long animation = -1;
@@ -1089,7 +1089,7 @@ bool unit_action_morph_arrival_submit(long unit_index, const action_request *req
     return success;
 }
 
-// @address 0x37e160 ?action_posture_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x394080 ?action_posture_submit@@YA_NJPBUaction_request@@@Z
 bool action_posture_submit(long index, const action_request *request) {
     long result=0;
     c_motor_request motor_request;
@@ -1145,7 +1145,7 @@ static __forceinline bool actions_board_is_authoritative()
 
 
 
-// @address 0x378c68 ?unit_action_vehicle_entry_update@@YA_NJW4e_action@@@Z
+// @address 0x38eb88 ?unit_action_vehicle_entry_update@@YA_NJW4e_action@@@Z
 bool unit_action_vehicle_entry_update(long unit_index, e_action action)
 {
     s_object_header *header = object_header_get(unit_index);
@@ -1161,7 +1161,7 @@ bool unit_action_vehicle_entry_update(long unit_index, e_action action)
     return true;
 }
 
-// @address 0x378f20 ?unit_action_vehicle_exit_update@@YA_NJW4e_action@@@Z
+// @address 0x38f7e8 ?unit_action_vehicle_exit_update@@YA_NJW4e_action@@@Z
 bool unit_action_vehicle_exit_update(long unit_index, e_action action)
 {
     s_object_header *header = object_header_get(unit_index);
@@ -1186,7 +1186,7 @@ static __forceinline bool actions_acceleration_prevents_action(long unit_index)
     unit_datum *unit = (unit_datum *)object_header_get(unit_index)->datum;
     return (unit->unit.unit_flags & 0x01000000) != 0;
 }
-// match: 0x379160, 0x3794b0: return a normalized bit, as the original seat flags test did.
+// match: 0x38efd8, 0x38f328: return a normalized bit, as the original seat flags test did.
 static bool actions_seat_test_flag(const unit_seat *seat, e_unit_seat_flags bit)
 {
     return ((seat->flags >> bit) & 1) != 0;
@@ -1203,7 +1203,7 @@ static __forceinline bool actions_weapon_overcharged(long weapon_index)
     return weapon->triggers[0].state == 1 || weapon->triggers[0].state == 2;
 }
 
-// @address 0x379e68 ?unit_action_melee_ai_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38fd88 ?unit_action_melee_ai_submit@@YA_NJPBUaction_request@@@Z
 
 
 
@@ -1245,7 +1245,7 @@ static __forceinline float actions_dot_product3d(const real_vector3d *a, const r
     return a->i*b->i + (b->j*a->j + b->k*a->k);
 }
 
-// @address 0x37d9f0 ?unit_action_leap_recovery_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x393910 ?unit_action_leap_recovery_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_leap_recovery_submit(long unit_index, const action_request *request)
 {
     bool success = false;
@@ -1302,13 +1302,13 @@ bool unit_action_leap_recovery_submit(long unit_index, const action_request *req
     return success;
 }
 
-// @address 0x37dc10 unit_action_equipment_pickup_submit
+// @address 0x393b30 unit_action_equipment_pickup_submit
 extern "C" int unit_action_equipment_pickup_submit(long unit_index, const s_actions_equipment_pickup_request *request)
 {
     ::unit_drop_current_equipment(unit_index);
     if (request->equipment.v != -1)
     {
-        // match: 0x37dc10: retain the aggregate ABI view for the word rotate.
+        // match: 0x393b30: retain the aggregate ABI view for the word rotate.
         typedef void (*equipment_inventory_call)(long, s_actions_single_value);
         reinterpret_cast<equipment_inventory_call>(&unit_add_equipment_to_inventory)(unit_index, request->equipment);
     }
@@ -1475,7 +1475,7 @@ bool unit_action_vehicle_board_update(long unit_index, e_action action)
     return true;
 }
 
-// @address 0x3796a0 ?unit_action_vehicle_ejection_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x38f518 ?unit_action_vehicle_ejection_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_vehicle_ejection_submit(long unit_index, const action_request *request)
 {
     unit_datum *unit = (unit_datum *)object_header_get(unit_index)->datum;
@@ -1536,8 +1536,8 @@ bool unit_action_melee_ai_submit(long unit_index, const action_request *request)
     return result;
 }
 
-// @address 0x29208 k_player_melee_strikes
-// @rdata 0x82029208..0x82029238
+// @address 0x29760 k_player_melee_strikes
+// @rdata 0x82029760..0x82029790
 const s_unit_action_player_melee_strike k_player_melee_strikes[4] = {
     { _string_id_melee_strike_1, 34, _string_id_melee_strike_1 },
     { _string_id_melee_strike_2, 35, _string_id_melee_strike_2 },
@@ -1546,7 +1546,7 @@ const s_unit_action_player_melee_strike k_player_melee_strikes[4] = {
 };
 // @rdata-end
 
-// @address 0x37a0c0 ?unit_action_melee_player_choose_strike@@YAPBUs_unit_action_player_melee_strike@@J@Z
+// @address 0x38ffe0 ?unit_action_melee_player_choose_strike@@YAPBUs_unit_action_player_melee_strike@@J@Z
 const s_unit_action_player_melee_strike *unit_action_melee_player_choose_strike(long unit_index)
 {
     const s_unit_action_player_melee_strike *result = 0;
@@ -1617,7 +1617,7 @@ static __forceinline void actions_unit_interrupt_reload(long unit_index)
     }
 }
 
-// @address 0x37a1a0 unit_action_start_melee_strike
+// @address 0x3900c0 unit_action_start_melee_strike
 extern "C" bool unit_action_start_melee_strike(long unit_index, long melee_type, long target_object_index, unsigned char target_is_forced, long weapon_slot)
 {
     unit_datum *unit = (unit_datum *)object_header_get(unit_index)->datum;
@@ -2040,7 +2040,7 @@ bool action_hoist_submit(long unit_index, const action_request *request)
 
 
 
-// @address 0x37d510 ?leap_anticipation_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x393430 ?leap_anticipation_submit@@YA_NJPBUaction_request@@@Z
 bool leap_anticipation_submit(long unit_index, const action_request *request)
 {
     bool success = false;
@@ -2148,7 +2148,7 @@ bool leap_anticipation_update(long unit_index, e_action action)
 
 
 
-// @address 0x37d8b0 ?leap_anticipation_finished@@YAXJW4e_action@@@Z
+// @address 0x3937d0 ?leap_anticipation_finished@@YAXJW4e_action@@@Z
 void leap_anticipation_finished(long unit_index, e_action action)
 {
     s_object_header *header = object_header_get(unit_index);
@@ -2163,7 +2163,7 @@ void leap_anticipation_finished(long unit_index, e_action action)
     action_submit(unit_index, &request);
 }
 
-// @address 0x37dfa0 ?action_phase_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x393ec0 ?action_phase_submit@@YA_NJPBUaction_request@@@Z
 bool action_phase_submit(long unit_index, const action_request *request)
 {
     c_motor_request motor_request;
@@ -2213,7 +2213,7 @@ bool action_phase_submit(long unit_index, const action_request *request)
     return submit_result != 0;
 }
 
-// @address 0x37d080 ?unit_action_morph_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x392fa0 ?unit_action_morph_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_morph_submit(long unit_index, const action_request *request)
 {
     unit_datum *unit = (unit_datum *)object_header_get(unit_index)->datum;
@@ -2266,14 +2266,14 @@ bool unit_action_morph_submit(long unit_index, const action_request *request)
 
 
 
-// @address 0x37a030 ?melee_ai_event@@YAXJW4e_action@@J@Z
+// @address 0x38ff50 ?melee_ai_event@@YAXJW4e_action@@J@Z
 void melee_ai_event(long unit_index, e_action action, long event_flags)
 {
     if (event_flags & 1)
         unit_cause_ai_melee_attack(unit_index, 0);
 }
 
-// @address 0x37c940 ?action_flurry_event@@YAXJW4e_action@@J@Z
+// @address 0x392860 ?action_flurry_event@@YAXJW4e_action@@J@Z
 void action_flurry_event(long unit_index, e_action action, long event_flags)
 {
     if (event_flags & 1)
@@ -2293,7 +2293,7 @@ void melee_ai_finished(long unit_index, e_action action)
     ::object_destroy_internal(unit_index, -1, -1, 0, 0);
 }
 
-// @address 0x37c308 ?unit_action_berserk_finished@@YAXJW4e_action@@@Z
+// @address 0x392228 ?unit_action_berserk_finished@@YAXJW4e_action@@@Z
 void unit_action_berserk_finished(long unit_index, e_action action)
 {
     bool has_stowed_weapon = true;
@@ -2307,27 +2307,27 @@ void unit_action_berserk_finished(long unit_index, e_action action)
     unit_animation_set_weapon(unit_index, 135, 0, true);
 }
 
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float actions_infection_zero=0.0f;
-// @rdata 0x82022850
+// @rdata 0x820228ac
 static const float actions_infection_tick_scale=10.0f;
-// @rdata 0x82022bbc
+// @rdata 0x82022c18
 static const float actions_infection_lifetime_max=15.0f;
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float actions_infection_minimum_delay=0.1f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float actions_infection_maximum_delay=0.5f;
-// @rdata 0x82022c0c
+// @rdata 0x82022c68
 static const float actions_infection_velocity_max=2.5f;
-// @rdata 0x82026484
+// @rdata 0x820266e4
 static const float actions_infection_velocity_min=1.5f;
-// @rdata 0x82029240
+// @rdata 0x82029798
 static const float actions_infection_minimum_angle=-0.7853982f;
-// @rdata 0x82029244
+// @rdata 0x8202979c
 static const float actions_infection_maximum_angle=0.7853982f;
-// @rdata 0x8203385c
+// @rdata 0x82033e58
 static const float actions_infection_blend=0.2f;
-// @rdata 0x820397e4
+// @rdata 0x82039de0
 static const float actions_infection_lifetime_min=6.0f;
 
 static __forceinline short actions_swarm_num_spawners_of_type(long definition_index)
@@ -2347,7 +2347,7 @@ static __forceinline void actions_swarm_spawner_definition_new(swarms_spawner_de
  definition->maximum_delay=actions_infection_maximum_delay;
 }
 static __forceinline long actions_infection_spawn_ticks() { return actions_seconds_to_ticks_round(actions_infection_tick_scale); }
-// @address 0x37cd60 ?unit_action_infection_spew_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x392c80 ?unit_action_infection_spew_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_infection_spew_submit(long unit_index,const action_request *request)
 {
  bool result=false;
@@ -2424,7 +2424,7 @@ static __forceinline void actions_smash_object_cause_damage_simple(s_damage_data
 {
     object_cause_damage(damage_data, object_index, -1, -1, -1, 0);
 }
-// match: 0x37b868: a scalar material argument preserves the effect-buffer register and schedule.
+// match: 0x391788: a scalar material argument preserves the effect-buffer register and schedule.
 static __forceinline void actions_smash_material_effect_new(long material_effects_index, long object_index,
     e_effect_type effect_type, e_sweetener_size sweetener_size, short material_index,
     bool underwater, const real_point3d *position, const real_vector3d *normal, const real_vector3d *direction,
@@ -2443,7 +2443,7 @@ static const float k_smash_distance = 3.0f;
 static const float k_smash_forward_scale = 0.1f;
 static const float k_smash_height = 1.5f;
 
-// @address 0x37b868 ?unit_action_smash_update@@YA_NJW4e_action@@@Z
+// @address 0x391788 ?unit_action_smash_update@@YA_NJW4e_action@@@Z
 bool unit_action_smash_update(long unit_index, e_action action)
 {
     mover_datum *unit = actions_smash_object_get(unit_index);
@@ -2549,7 +2549,7 @@ bool unit_action_smash_update(long unit_index, e_action action)
     return true;
 }
 
-// @address 0x37b670 ?unit_action_smash_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x391590 ?unit_action_smash_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_smash_submit(long unit_index, const action_request *request)
 {
     long goal = -1;
@@ -2617,7 +2617,7 @@ bool unit_action_smash_submit(long unit_index, const action_request *request)
     return valid;
 }
 
-// @address 0x37c0e8 ?unit_action_berserk_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x392008 ?unit_action_berserk_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_berserk_submit(long unit_index, const action_request *request)
 {
     bool stow_weapon = false;
@@ -2643,7 +2643,7 @@ bool unit_action_berserk_submit(long unit_index, const action_request *request)
     return true;
 }
 
-// @address 0x37c208 ?unit_action_berserk_event@@YAXJW4e_action@@J@Z
+// @address 0x392128 ?unit_action_berserk_event@@YAXJW4e_action@@J@Z
 void unit_action_berserk_event(long unit_index, e_action action, long event_flags)
 {
     unit_datum *unit = (unit_datum *)object_header_get(unit_index)->datum;
@@ -2652,7 +2652,7 @@ void unit_action_berserk_event(long unit_index, e_action action, long event_flag
         unit_action_weapon_stow_immediate(unit_index, false);
 }
 
-// @address 0x37c258 ?unit_action_berserk_interrupt@@YAXJW4e_action@@@Z
+// @address 0x392178 ?unit_action_berserk_interrupt@@YAXJW4e_action@@@Z
 void unit_action_berserk_interrupt(long unit_index, e_action action)
 {
     unit_datum *unit = (unit_datum *)object_header_get(unit_index)->datum;
@@ -2697,7 +2697,7 @@ static __forceinline bool actions_ping_setup_damage_channel(long unit_index, con
     animation_channel_initialize_and_disable(&channel);
     return result;
 }
-// @address 0x37af48 ?unit_action_ping_submit@@YA_NJPBUaction_request@@@Z
+// @address 0x390e68 ?unit_action_ping_submit@@YA_NJPBUaction_request@@@Z
 bool unit_action_ping_submit(long unit_index, const action_request *request)
 {
     signed char type = request->ping.type;
@@ -2851,7 +2851,7 @@ static __forceinline void *actions_exit_unit_get(long unit_index)
     return object_header_get(unit_index)->datum;
 }
 
-// match: 0x378d10: pointer __restrict qualifier prevents alias reload
+// match: 0x38ec30: pointer __restrict qualifier prevents alias reload
 static __forceinline void actions_exit_passenger_iterator_new(long unit_index, unit_passenger_iterator *__restrict iterator)
 {
     unit_datum *unit = (unit_datum *)actions_exit_unit_get(unit_index);
@@ -2861,7 +2861,7 @@ static __forceinline void actions_exit_passenger_iterator_new(long unit_index, u
     iterator->next_object_index = unit->object.first_child_object_index;
 }
 
-// @address 0x378d10
+// @address 0x38ec30
 bool unit_action_vehicle_exit_submit(long unit_index, const action_request *request)
 {
     unit_datum *unit = (unit_datum *)actions_exit_unit_get(unit_index);
@@ -2924,7 +2924,7 @@ bool unit_action_vehicle_exit_submit(long unit_index, const action_request *requ
 extern "C" {
 }
 
-// @address 0x37c368
+// @address 0x392288
 void deploy_turret(long unit_index)
 {
     biped_datum *unit = (biped_datum *)object_header_get(unit_index)->datum;
@@ -3012,5 +3012,5 @@ void deploy_turret(long unit_index)
     }
     state->turret.deployed = true;
 }
-// @address 0x22db8 k_real_two_fifths_storage
+// @address 0x22e14 k_real_two_fifths_storage
 const float k_real_two_fifths_storage[] = { 0.4f };

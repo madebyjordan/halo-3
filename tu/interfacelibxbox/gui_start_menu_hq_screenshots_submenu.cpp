@@ -35,8 +35,8 @@ struct c_content_catalogue;
 #include "saved_games/content_catalogue_types.h"
 #include "tag_files/string_ids.h"
 extern "C" {
-// @address 0x51ce8 k_gui_start_menu_hq_screenshots_submenu_source_file
-// @rdata 0x82051ce8..0x82051d4c
+// @address 0x524c8 k_gui_start_menu_hq_screenshots_submenu_source_file
+// @rdata 0x820524c8..0x8205252c
 const char k_gui_start_menu_hq_screenshots_submenu_source_file[] =
     "..\\interface\\gui_screens\\start_menu\\panes\\"
     "hq_screenshots\\gui_start_menu_hq_screenshots_submenu.cpp";
@@ -55,14 +55,14 @@ static __forceinline c_gui_screenshot_selected_item *gui_start_menu_hq_screensho
 
 
 
-// @address 0x4b7458 ?initialize@c_gui_start_menu_hq_screenshots_submenu@@UAAXXZ
+// @address 0x4cf270 ?initialize@c_gui_start_menu_hq_screenshots_submenu@@UAAXXZ
 void c_gui_start_menu_hq_screenshots_submenu::initialize()
 {
     c_gui_screen_widget::initialize();
     list = gui_custom_bitmap_storage_get_manager(get_any_responding_controller());
 }
 
-// @address 0x4b7498 ?dispose@c_gui_start_menu_hq_screenshots_submenu@@UAAXXZ
+// @address 0x4cf2b0 ?dispose@c_gui_start_menu_hq_screenshots_submenu@@UAAXXZ
 void c_gui_start_menu_hq_screenshots_submenu::dispose()
 {
     c_gui_screen_widget::dispose();
@@ -70,7 +70,7 @@ void c_gui_start_menu_hq_screenshots_submenu::dispose()
         gui_custom_bitmap_storage_release_manager();
 }
 
-// @address 0x4b74d8 ?create_bitmap_widget@c_gui_screenshot_screen@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4d7bc8 ?create_bitmap_widget@c_gui_screenshot_screen@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
 c_gui_bitmap_widget *c_gui_screenshot_screen::create_bitmap_widget(
     const s_runtime_bitmap_widget_definition *definition)
 {
@@ -93,7 +93,7 @@ c_gui_bitmap_widget *c_gui_screenshot_screen::create_bitmap_widget(
     return 0;
 }
 
-// @address 0x4b7560 ?update@c_gui_start_menu_hq_screenshots_submenu@@UAAXK@Z
+// @address 0x4cf2f0 ?update@c_gui_start_menu_hq_screenshots_submenu@@UAAXK@Z
 void c_gui_start_menu_hq_screenshots_submenu::update(unsigned long current_milliseconds)
 {
     wchar_t case4_title_text[1024];
@@ -272,7 +272,7 @@ void c_gui_start_menu_hq_screenshots_submenu::update(unsigned long current_milli
     }
 }
 
-// @address 0x4b7dd0 ?handle_list_item_chosen@c_gui_start_menu_hq_screenshots_submenu@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4cfb60 ?handle_list_item_chosen@c_gui_start_menu_hq_screenshots_submenu@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_start_menu_hq_screenshots_submenu::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *item, c_gui_data *data)
 {
@@ -317,7 +317,7 @@ bool c_gui_start_menu_hq_screenshots_submenu::handle_list_item_chosen(
     return result;
 }
 
-// @address 0x4b7ee8 ?handle_controller_input_message@c_gui_start_menu_hq_screenshots_submenu@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4cfc78 ?handle_controller_input_message@c_gui_start_menu_hq_screenshots_submenu@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_start_menu_hq_screenshots_submenu::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -332,7 +332,7 @@ bool c_gui_start_menu_hq_screenshots_submenu::handle_controller_input_message(co
     return handled;
 }
 
-// @address 0x4b7f80 ?handle_dialog_result@c_gui_start_menu_hq_screenshots_submenu@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4cfd10 ?handle_dialog_result@c_gui_start_menu_hq_screenshots_submenu@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_gui_start_menu_hq_screenshots_submenu::handle_dialog_result(const c_dialog_result_message *message)
 {
     bool handled = false;
@@ -352,7 +352,7 @@ bool c_gui_start_menu_hq_screenshots_submenu::handle_dialog_result(const c_dialo
     return handled;
 }
 
-// @address 0x4b7fd8 gui_start_menu_hq_screenshots_submenu_get_item_name
+// @address 0x4cfd68 gui_start_menu_hq_screenshots_submenu_get_item_name
 void gui_start_menu_hq_screenshots_submenu_get_item_name(c_gui_start_menu_hq_screenshots_submenu *screen)
 {
     c_gui_screenshot_selected_item *item = gui_start_menu_hq_screenshots_submenu_item_list_get(screen->list, screen->selected_index);
@@ -364,7 +364,7 @@ void gui_start_menu_hq_screenshots_submenu_get_item_name(c_gui_start_menu_hq_scr
         screen->name[0] = 0;
 }
 
-// @address 0x4b80d8 gui_start_menu_hq_screenshots_submenu_get_item_description
+// @address 0x4cfe68 gui_start_menu_hq_screenshots_submenu_get_item_description
 void gui_start_menu_hq_screenshots_submenu_get_item_description(c_gui_start_menu_hq_screenshots_submenu *screen)
 {
     c_gui_screenshot_selected_item *item = gui_start_menu_hq_screenshots_submenu_item_list_get(screen->list, screen->selected_index);

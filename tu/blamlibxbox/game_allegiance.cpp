@@ -4,20 +4,20 @@
 #include "game/game_types.h"
 #include "game/game_allegiance_data.h"
 #include "game/game_globals_storage.h"
-// @address 0x9c990 ?game_team_is_friendly@@YA_NW4e_game_team@@0@Z
-// @address 0x9c9f8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
-// @address 0x9ca90 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
-// @address 0x223168 ?game_allegiance_initialize@@YAXXZ
-// @address 0x2231c0 ?game_allegiance_initialize_for_new_map@@YAXXZ
-// @address 0x223240 game_allegiance_get_player_team
-// @address 0x2232f0 ?game_team_is_traitor@@YA_NW4e_game_team@@0@Z
-// @address 0x2233a0 ?game_allegiance_create@@YAXW4e_game_team@@_N01FF@Z
-// @address 0x2234f0 ?game_allegiance_remove@@YA_NW4e_game_team@@0@Z
-// @address 0x223638 ?game_allegiance_incident@@YA_NW4e_game_team@@0F@Z
-// @address 0x223838 game_allegiance_update_allied_teams
-// @address 0x223918 ?game_allegiance_provoke@@YAXW4e_game_team@@0@Z
-// @address 0x2239f0 ?game_allegiance_broken@@YAXPAUgame_allegiance@@_N11@Z
-// @address 0x223d50 ?__tls_set_g_player_training_globals_allocator@@YAXPAX@Z
+// @address 0xac770 ?game_team_is_friendly@@YA_NW4e_game_team@@0@Z
+// @address 0xac7d8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
+// @address 0xac870 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
+// @address 0x233d10 ?game_allegiance_initialize@@YAXXZ
+// @address 0x233d68 ?game_allegiance_initialize_for_new_map@@YAXXZ
+// @address 0x233df0 game_allegiance_get_player_team
+// @address 0x233ea0 ?game_team_is_traitor@@YA_NW4e_game_team@@0@Z
+// @address 0x233f50 ?game_allegiance_create@@YAXW4e_game_team@@_N01FF@Z
+// @address 0x2340a0 ?game_allegiance_remove@@YA_NW4e_game_team@@0@Z
+// @address 0x2341e8 ?game_allegiance_incident@@YA_NW4e_game_team@@0F@Z
+// @address 0x2343e8 game_allegiance_update_allied_teams
+// @address 0x2344c8 ?game_allegiance_provoke@@YAXW4e_game_team@@0@Z
+// @address 0x2345a0 ?game_allegiance_broken@@YAXPAUgame_allegiance@@_N11@Z
+// @address 0x234900 ?__tls_set_g_player_training_globals_allocator@@YAXPAX@Z
 
 #include <string.h>
 #include "cache/restricted_memory_regions.h"
@@ -106,7 +106,7 @@ void game_allegiance_initialize()
     memset(globals, 0, sizeof(s_game_allegiance_globals));
 }
 
-// @address 0x5bec98 ?game_allegiance_dispose@@YAXXZ
+// @address 0x233de8 ?game_allegiance_dispose@@YAXXZ
 void game_allegiance_dispose(void)
 {
 }
@@ -120,7 +120,7 @@ void game_allegiance_initialize_for_new_map()
     }
 }
 
-// @address 0x5bec98 ?game_allegiance_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?game_allegiance_dispose_from_old_map@@YAXXZ
 void game_allegiance_dispose_from_old_map(void)
 {
 }
@@ -279,9 +279,9 @@ void game_allegiance_provoke(e_game_team team, e_game_team other_team)
 }
 
 
-// @address 0x223ba0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_game_allegiance_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
-// @address 0x223c40 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_game_allegiance_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x223c58 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_game_allegiance_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x234750 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_game_allegiance_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x2347f0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_game_allegiance_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x234808 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_game_allegiance_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 
 // Registers a member of field layout 1 (see c_restricted_memory::add_member) and publishes its
 // per-thread address. One of a family of identical allocators that differ
@@ -340,7 +340,7 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
     restricted_region_free_member(3, value);
 }
 
-// @address 0x11df714 g_game_allegiance_globals
+// @address 0x1201f14 g_game_allegiance_globals
 __declspec(thread) s_game_allegiance_globals *g_game_allegiance_globals;
 
 void __tls_set_g_player_training_globals_allocator(void *value)
@@ -352,7 +352,7 @@ void __tls_set_g_player_training_globals_allocator(void *value)
 
 t_game_allegiance_allocation_manager g_game_allegiance_globals_allocator;
 
-// @address 0x25888 k_observer_default_aspect_ratio
-// @rdata 0x82025888..0x8202588c
+// @address 0x258e8 k_observer_default_aspect_ratio
+// @rdata 0x820258e8..0x820258ec
 const float k_observer_default_aspect_ratio = 1.3333334f;
 // @rdata-end

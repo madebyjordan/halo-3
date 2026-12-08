@@ -39,7 +39,7 @@
 #include "game/game_results_damage_breakdown_types.h"
 #include "game/game_results.h"
 #include "cseries/cseries.h"
-// @address 0x223d60 ?player_training_profile_data_set_completion_count@@YAXPAUs_player_training_profile_data@@JJ@Z
+// @address 0x234910 ?player_training_profile_data_set_completion_count@@YAXPAUs_player_training_profile_data@@JJ@Z
 
 struct player_action;
 struct s_player_training_user;
@@ -83,7 +83,7 @@ struct s_player_training_globals_publisher
 };
 }
 
-// @address 0x11df6d4 player_training_globals
+// @address 0x1201ed4 player_training_globals
 __declspec(thread) s_player_training_globals *player_training_globals;
 
 #include "game/player_access.h"
@@ -142,7 +142,7 @@ __forceinline void c_hold_watcher::check_action(long input_user_index, const pla
     }
 }
 
-// @address 0xa8508 ?player_training_examine_action@@YAXJPBUplayer_action@@@Z
+// @address 0xb82e8 ?player_training_examine_action@@YAXJPBUplayer_action@@@Z
 void player_training_examine_action(long player_index, struct player_action const * action)
 {
     player_datum *player = player_get(player_index);
@@ -181,7 +181,7 @@ static __forceinline bool player_training_profile_union_bits(unsigned long *dst,
     }
     return changed;
 }
-// @address 0x223c78 player_training_profile_merge
+// @address 0x234828 player_training_profile_merge
 extern "C" inline bool player_training_profile_merge(s_training_profile *dst, const s_training_profile *src)
 {
     bool changed = player_training_profile_union_bits(dst->bits, src->bits);
@@ -207,19 +207,19 @@ void player_training_profile_data_set_completion_count(
         data->completion_count_high_bits[training_index >> 5] &= ~(1 << (training_index & 31));
 }
 
-// @address 0x223dc8 ?player_training_initialize@@YAXXZ
+// @address 0x234978 ?player_training_initialize@@YAXXZ
 void player_training_initialize()
 {
     player_training_globals = (s_player_training_globals *)g_player_training_globals_allocator.reserve_memory(
         "player training globals", "globals", sizeof(s_player_training_globals), 0);
 }
 
-// @address 0x5bec98 ?player_training_dispose@@YAXXZ
+// @address 0x233de8 ?player_training_dispose@@YAXXZ
 void player_training_dispose(void)
 {
 }
 
-// @address 0x223e18 ?player_training_initialize_for_new_map@@YAXXZ
+// @address 0x2349c8 ?player_training_initialize_for_new_map@@YAXXZ
 void player_training_initialize_for_new_map()
 {
     s_player_training_globals *globals = (s_player_training_globals *)player_training_globals;
@@ -231,7 +231,7 @@ void player_training_initialize_for_new_map()
     globals->show_scripted_training_text = false;
 }
 
-// @address 0x223e88 ?player_training_dispose_from_old_map@@YAXXZ
+// @address 0x234a38 ?player_training_dispose_from_old_map@@YAXXZ
 void player_training_dispose_from_old_map()
 {
     player_training_save_changes_to_profiles(_training_data_save_old_map);
@@ -240,7 +240,7 @@ void player_training_dispose_from_old_map()
     return;
 }
 
-// @address 0x223e90 ?player_training_handle_saved_game@@YAXJ@Z
+// @address 0x234a40 ?player_training_handle_saved_game@@YAXJ@Z
 void player_training_handle_saved_game(long saved_game_index)
 {
     player_training_save_changes_to_profiles(_training_data_save_saved_game);
@@ -344,7 +344,7 @@ static __forceinline float player_training_target_distance_squared(const real_po
     return magnitude_squared3d(vector_from_points3d(a, b, &delta));
 }
 
-// @address 0x2243b8 ?training_is_triggerable@@YA_NJJ@Z
+// @address 0x234f68 ?training_is_triggerable@@YA_NJJ@Z
 bool training_is_triggerable(long input_user_index, long training_index)
 {
     bool result = false;
@@ -641,7 +641,7 @@ static __forceinline short unit_get_zoom_level(long unit_index)
     return ((unit_datum *)object_get_and_verify_type(unit_index, 0x2003))->unit.zoom_level;
 }
 
-// @address 0x225308 ?training_is_satisfied@@YA_NJJ@Z
+// @address 0x235eb8 ?training_is_satisfied@@YA_NJJ@Z
 bool training_is_satisfied(long input_user_index, long training_index)
 {
     bool result = false;
@@ -960,7 +960,7 @@ bool training_is_satisfied(long input_user_index, long training_index)
 }
 
 // counts one completion of a training; returns true when it is finished
-// @address 0x225d50 ?increment_training_completion@@YA_NJPAUs_player_training_user@@PBUs_player_training_entry_data@@PAUs_player_training_state@@@Z
+// @address 0x236900 ?increment_training_completion@@YA_NJPAUs_player_training_user@@PBUs_player_training_entry_data@@PAUs_player_training_state@@@Z
 bool increment_training_completion(long training_index, struct s_player_training_user *_sym_p1,
     struct s_player_training_entry_data const *_sym_p2, struct s_player_training_state *_sym_p3)
 {
@@ -990,7 +990,7 @@ bool increment_training_completion(long training_index, struct s_player_training
     return result;
 }
 
-// @address 0x225eb8 ?unit_in_driving_seat@@YA_NJJ_N@Z
+// @address 0x236a68 ?unit_in_driving_seat@@YA_NJJ_N@Z
 bool unit_in_driving_seat(long unit_index, long seat_index, bool include_any_driver)
 {
     unit_datum *unit = ((unit_datum *)object_get_and_verify_type(unit_index, 0x2003));
@@ -1010,7 +1010,7 @@ bool unit_in_driving_seat(long unit_index, long seat_index, bool include_any_dri
     return result;
 }
 
-// @address 0x225f78 ?player_training_notify_kill@@YAXJJE@Z
+// @address 0x236b28 ?player_training_notify_kill@@YAXJJE@Z
 void player_training_notify_kill(long player_index, long object_index, unsigned char damage_reporting_info)
 {
     long input_user_index = player_mapping_get_input_user(player_index);
@@ -1042,7 +1042,7 @@ void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_
 reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x2260d0: folding alignment_bits to 0 keeps li r7,0 in the add_member argument setup
+    // match: 0x236c80: folding alignment_bits to 0 keeps li r7,0 in the add_member argument setup
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_member<s_player_training_globals_publisher>(3, name, type, size, alignment_bits,
         __tls_set_g_player_training_globals_allocator, 0, 0);
@@ -1050,7 +1050,7 @@ reserve_memory(
     return restricted_region_get_member_address(3, m_member_index);
 }
 
-// @address 0x226170 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_training_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x236d20 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_training_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),&__tls_set_g_player_training_globals_allocator>::
 allocate(unsigned int size, const char *name)
@@ -1058,7 +1058,7 @@ allocate(unsigned int size, const char *name)
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x226188 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_training_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x236d38 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_training_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_cast<void (*)(void *)>(0),&__tls_set_g_player_training_globals_allocator>::
 deallocate(void *allocation)
@@ -1080,7 +1080,7 @@ static __forceinline long player_training_first_input_user(void)
     return result;
 }
 
-// @address 0x2242a0 player_training_set_user_bit
+// @address 0x234e50 player_training_set_user_bit
 void player_training_set_user_bit(int bit)
 {
     long input_user_index = player_training_first_input_user();
@@ -1094,7 +1094,7 @@ void player_training_set_user_bit(int bit)
     }
 }
 
-// @address 0x224338 ?training_is_completed@@YA_NJJ@Z
+// @address 0x234ee8 ?training_is_completed@@YA_NJJ@Z
 bool training_is_completed(long user_index, long training_index)
 {
     bool result = false;
@@ -1109,7 +1109,7 @@ bool training_is_completed(long user_index, long training_index)
 
 struct c_controller_interface;
 
-// @address 0x223e98 ?player_training_load_profiles@@YAXXZ
+// @address 0x234a48 ?player_training_load_profiles@@YAXXZ
 void player_training_load_profiles(void)
 {
     s_user_globals *users = player_mapping_globals;
@@ -1151,7 +1151,7 @@ void player_training_load_profiles(void)
     }
 }
 
-// @address 0x2240a0 ?player_training_save_changes_to_profiles@@YAXW4e_training_data_save@@@Z
+// @address 0x234c50 ?player_training_save_changes_to_profiles@@YAXW4e_training_data_save@@@Z
 void player_training_save_changes_to_profiles(e_training_data_save training_data_save)
 {
     ::player_training_load_profiles();
@@ -1213,7 +1213,7 @@ static __forceinline void chud_clear_player_training_text(long input_user_index)
         c_chud_manager::x_persistent_user_data[input_user_index].m_display_state.display_active = 0;
 }
 
-// @address 0x118080 ?player_training_update_player@@YAXJ@Z
+// @address 0x127f48 ?player_training_update_player@@YAXJ@Z
 void player_training_update_player(long player_index)
 {
     long input_user_index = player_mapping_get_input_user(player_index);

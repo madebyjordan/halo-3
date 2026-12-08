@@ -36,7 +36,7 @@
 #include "objects/object_definitions.h"
 #include "scenario/scenario_definitions.h"
 
-// @address 0x7ea858 ?m_default_parameters@c_atmosphere_fog_interface@@2Us_weighted_atmosphere_parameters@@A
+// @address 0x80b8d8 ?m_default_parameters@c_atmosphere_fog_interface@@2Us_weighted_atmosphere_parameters@@A
 s_weighted_atmosphere_parameters c_atmosphere_fog_interface::m_default_parameters;
 
 enum
@@ -87,7 +87,7 @@ __forceinline s_atmosphere_constant_tag &atmosphere_vertex_constant_tag()
 // the atmosphere whose constants the device holds
 long atmosphere_constants_index = -1;
 
-// @address 0x16c730 ?populate_atmosphere_parameters@c_atmosphere_fog_interface@@SAXUs_cluster_reference@@PAUs_weighted_atmosphere_parameters@@@Z
+// @address 0x17c7a8 ?populate_atmosphere_parameters@c_atmosphere_fog_interface@@SAXUs_cluster_reference@@PAUs_weighted_atmosphere_parameters@@@Z
 void c_atmosphere_fog_interface::populate_atmosphere_parameters(s_cluster_reference cluster, s_weighted_atmosphere_parameters *parameters)
 {
     if (tls_effect_render_globals()->camera_relative)
@@ -181,9 +181,9 @@ static __forceinline void atmosphere_convert_xyY_to_RGB(const c_color_xyY &xyY, 
     atmosphere_convert_XYZ_to_RGB(xyz, rgb);
 }
 
-// @address 0x16c7d8 atmosphere_get_sun_parameters
+// @address 0x17c850 atmosphere_get_sun_parameters
 extern "C" void atmosphere_get_sun_parameters(s_atmosphere_sky_index sky_index, const c_atmosphere_setting *setting,
-    // match: 0x16c7d8: __restrict keeps xyz in fprs across the color stores (removal adds an lfs xyz reload and recolors the fmuls chain)
+    // match: 0x17c850: __restrict keeps xyz in fprs across the color stores (removal adds an lfs xyz reload and recolors the fmuls chain)
     real_linear_rgb_color *__restrict color, real_vector3d *__restrict direction)
 {
     if (TEST_BIT(setting->flags, 1))
@@ -216,7 +216,7 @@ extern "C" void atmosphere_get_sun_parameters(s_atmosphere_sky_index sky_index, 
     }
 }
 
-// @address 0x16ca48 ?set_constant@c_atmosphere_fog_interface@@SAXPBUs_weighted_atmosphere_parameters@@_N1@Z
+// @address 0x17cac0 ?set_constant@c_atmosphere_fog_interface@@SAXPBUs_weighted_atmosphere_parameters@@_N1@Z
 void c_atmosphere_fog_interface::set_constant(const s_weighted_atmosphere_parameters *parameters, bool enabled, bool vertex_shader)
 {
     if (parameters && tls_effect_render_globals()->camera_relative)
@@ -285,7 +285,7 @@ void c_atmosphere_fog_interface::set_constant(const s_weighted_atmosphere_parame
         disable_atmosphere();
 }
 
-// @address 0x16fbf8 atmosphere_query_sky_sun_parameters
+// @address 0x17fc70 atmosphere_query_sky_sun_parameters
 extern "C" void atmosphere_query_sky_sun_parameters(long index, real_linear_rgb_color *color, real_vector3d *direction)
 {
     color->red = color->green = color->blue = 1.0f;
@@ -295,7 +295,7 @@ extern "C" void atmosphere_query_sky_sun_parameters(long index, real_linear_rgb_
     if (!VALID_INDEX(index, skies->count))
         return;
 
-    // match: 0x16fc60: Byte-scaled sky lookup puts the block base in the first add operand and the scaled index in the second.
+    // match: 0x17fcd8: Byte-scaled sky lookup puts the block base in the first add operand and the scaled index in the second.
     const long &sky_offset = index * static_cast<long>(sizeof(scenario_sky_reference));
     const char *const &sky_data = static_cast<const char *>(skies->address);
     const scenario_sky_reference *sky = reinterpret_cast<const scenario_sky_reference *>(sky_data + sky_offset);
@@ -323,7 +323,7 @@ extern "C" void atmosphere_query_sky_sun_parameters(long index, real_linear_rgb_
     *direction = light->direction;
 }
 
-// @address 0x180618 ?disable_atmosphere@c_atmosphere_fog_interface@@SAXXZ
+// @address 0x190690 ?disable_atmosphere@c_atmosphere_fog_interface@@SAXXZ
 void c_atmosphere_fog_interface::disable_atmosphere()
 {
     D3DDevice *device = c_rasterizer::get_device();
@@ -341,27 +341,27 @@ void c_atmosphere_fog_interface::disable_atmosphere()
 }
 
 // The March release map folds these empty game-system callbacks into the shared blr at 0x5bec98.
-// @address 0x5bec98 ?initialize@c_atmosphere_fog_interface@@SAXXZ
+// @address 0x233de8 ?initialize@c_atmosphere_fog_interface@@SAXXZ
 void c_atmosphere_fog_interface::initialize()
 {
 }
 
-// @address 0x5bec98 ?dispose@c_atmosphere_fog_interface@@SAXXZ
+// @address 0x233de8 ?dispose@c_atmosphere_fog_interface@@SAXXZ
 void c_atmosphere_fog_interface::dispose()
 {
 }
 
-// @address 0x5bec98 ?dispose_from_old_map@c_atmosphere_fog_interface@@SAXXZ
+// @address 0x233de8 ?dispose_from_old_map@c_atmosphere_fog_interface@@SAXXZ
 void c_atmosphere_fog_interface::dispose_from_old_map()
 {
 }
 
-// @address 0x5bec98 ?dispose_from_old_structure_bsp@c_atmosphere_fog_interface@@SAXK@Z
+// @address 0x233de8 ?dispose_from_old_structure_bsp@c_atmosphere_fog_interface@@SAXK@Z
 void c_atmosphere_fog_interface::dispose_from_old_structure_bsp(unsigned long)
 {
 }
 
-// @address 0x23d218 ?initialize_for_new_structure_bsp@c_atmosphere_fog_interface@@SAXK@Z
+// @address 0x24ddc8 ?initialize_for_new_structure_bsp@c_atmosphere_fog_interface@@SAXK@Z
 void c_atmosphere_fog_interface::initialize_for_new_structure_bsp(unsigned long)
 {
     s_game_cluster_bit_vectors old_pvs;
@@ -369,7 +369,7 @@ void c_atmosphere_fog_interface::initialize_for_new_structure_bsp(unsigned long)
     change_pvs(&old_pvs, (const s_game_cluster_bit_vectors *)&tls_game_globals()->cluster_pvs_local, true);
 }
 
-// @address 0x23d268 ?change_pvs@c_atmosphere_fog_interface@@SAXPBUs_game_cluster_bit_vectors@@0_N@Z
+// @address 0x24de18 ?change_pvs@c_atmosphere_fog_interface@@SAXPBUs_game_cluster_bit_vectors@@0_N@Z
 void c_atmosphere_fog_interface::change_pvs(const s_game_cluster_bit_vectors *, const s_game_cluster_bit_vectors *new_pvs, bool force)
 {
     if (force != 1)

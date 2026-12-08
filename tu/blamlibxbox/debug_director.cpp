@@ -1,9 +1,9 @@
 // blamlibxbox/debug_director.obj: from the records 0x2936b8 0x293980 0x2939f0 0x293a00 0x293a08
 // @compiler xdk6130
 // @flags /TP /O2 /J /Oc
-// @address 0x293980 ?should_draw_hud@c_debug_director@@UBA_NXZ
-// @address 0x744618 k_debug_director_camera_modes
-// @address 0x11df8cc ?g_observer_globals@@3PAUs_player_globals@@A
+// @address 0x2a4dd8 ?should_draw_hud@c_debug_director@@UBA_NXZ
+// @address 0x764650 k_debug_director_camera_modes
+// @address 0x12020cc ?g_observer_globals@@3PAUs_player_globals@@A
 #include "math/matrix_math_types.h"
 #include "memory/tls_globals.h"
 #include "memory/data_types.h"
@@ -42,25 +42,25 @@ bool c_debug_director::should_draw_hud() const
     return get_camera()->get_type() != _camera_mode_flying && get_camera()->get_type() != _camera_mode_static;
 }
 
-// @address 0x2939f0 ?should_draw_hud_saved_film@c_debug_director@@UBA_NXZ
+// @address 0x2a4e48 ?should_draw_hud_saved_film@c_debug_director@@UBA_NXZ
 bool c_debug_director::should_draw_hud_saved_film() const
 {
     return should_draw_hud();
 }
 
-// @address 0x293a00 ?inhibits_facing@c_debug_director@@UBA_NXZ
+// @address 0x2a4e58 ?inhibits_facing@c_debug_director@@UBA_NXZ
 bool c_debug_director::inhibits_facing() const
 {
     return m_inhibits_facing;
 }
 
-// @address 0x293a00 ?inhibits_input@c_debug_director@@UBA_NXZ
+// @address 0x2a4e58 ?inhibits_input@c_debug_director@@UBA_NXZ
 bool c_debug_director::inhibits_input() const
 {
     return m_inhibits_facing;
 }
 
-// @address 0x293a08 ?changed_camera@c_debug_director@@AAAXXZ
+// @address 0x2a4e60 ?changed_camera@c_debug_director@@AAAXXZ
 void c_debug_director::changed_camera()
 {
     set_camera_mode(k_debug_director_camera_modes[m_camera_index], 0.0f, 0);
@@ -76,7 +76,7 @@ void c_debug_director::changed_camera()
     }
 }
 
-// @address 0x2936b8 ?update@c_debug_director@@UAAXM@Z
+// @address 0x2a4b10 ?update@c_debug_director@@UAAXM@Z
 void c_debug_director::update(float dt)
 {
     s_collision_test_flags test_flags;

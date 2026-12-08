@@ -1,8 +1,8 @@
 // blamlibxbox/cache_files.obj: from the records 0x82308 0x87af0 0xf17b8 0x1a0e60 0x1a1060 0x1a10b0 0x1a11d0 0x1a17e8 0x1a18d0 0x1a1948 0x1a19d0 0x1a1a30 0x1a1b68 0x1a1c60 0x1a1cf0 0x1f04d8 0x1f5de0 0x1f5e98 0x219bc0 0x2af458
 // @flags /TP /O2 /Oc
 #include "game/game_engine_waypoint_constants.h"
-// @address 0x81e90 cache_files_windows_get_map_status
-// @address 0x82308 ?print@?$c_static_string@$0BAA@@@QAAPBDPBDZZ
+// @address 0x91e90 cache_files_windows_get_map_status
+// @address 0x92308 ?print@?$c_static_string@$0BAA@@@QAAPBDPBDZZ
 #include "cache/cached_map_file_read.h"
 #include "tag_files/tag_groups.h"
 #include "game/game_globals.h"
@@ -40,7 +40,7 @@
 
 #include "cache/security_signature.h"
 #include "shell/shell_build.h"
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f05 g_utility_drive_mounted
 #include "shell/utility_drive.h"
 #include "tag_files/tag_resource_internals_types.h"
 #include "networking/online/voice_observer_constants.h"
@@ -53,12 +53,12 @@
 #include "main/loading_progress.h"
 #include "scenario/scenario.h"
 
-// @address 0x119a3e0 g_maps_directory
+// @address 0x11bcb74 g_maps_directory
 const char *g_maps_directory;
 
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
 const cache_file_tag_instance *global_tag_instances;
-// @address 0x945f50 ?g_cache_file_globals@@3Us_cache_file_globals@@A
+// @address 0x967fb0 ?g_cache_file_globals@@3Us_cache_file_globals@@A
 s_cache_file_globals g_cache_file_globals;
 
 struct s_memory_region_information {
@@ -138,7 +138,7 @@ void *tag_try_and_get_unsafe(unsigned long group_tag, long tag_index)
     return result;
 }
 
-// @address 0xf17b8 tag_group_get_min_ancestor_depth
+// @address 0x101680 tag_group_get_min_ancestor_depth
 extern "C" int tag_group_get_min_ancestor_depth(int initial_group_tag, s_cache_file_ancestor_list ancestors)
 {
     int best = 0x7fffffff;
@@ -151,7 +151,7 @@ extern "C" int tag_group_get_min_ancestor_depth(int initial_group_tag, s_cache_f
     return best;
 }
 
-// @address 0x1a1948 cache_file_compare_digests
+// @address 0x1b18f8 cache_file_compare_digests
 extern "C" int cache_file_compare_digests(const unsigned char *a, unsigned int size, const unsigned char *b, unsigned char full)
 {
     int result = 0;
@@ -171,7 +171,7 @@ static __forceinline bool cache_files_range_contains(const cache_file_allocation
 {
     return address >= (unsigned int)range->start && address <= (unsigned int)(range->start + range->size);
 }
-// @address 0x1a1a30 cache_file_is_tag_address
+// @address 0x1b19e0 cache_file_is_tag_address
 extern "C" unsigned char cache_file_is_tag_address(unsigned int address)
 {
     int result;
@@ -191,7 +191,7 @@ static __forceinline long tag_instance_get_tag_index(const cache_file_tag_instan
 {
     return index | ((long)instance->salt << 16);
 }
-// match: 0x1a1b68: iterator cannot alias the tag globals, so instance_count stays hoisted in r31 across the next_index++ store
+// match: 0x1b1b18: iterator cannot alias the tag globals, so instance_count stays hoisted in r31 across the next_index++ store
 long tag_iterator_next(tag_iterator *__restrict iterator)
 {
     long result = -1;
@@ -220,10 +220,10 @@ long tag_iterator_next(tag_iterator *__restrict iterator)
     return result;
 }
 
-// @address 0x72f77f ?cache_files_enable_memory_protection@@3_NA
+// @address 0x74f77f ?cache_files_enable_memory_protection@@3_NA
 bool cache_files_enable_memory_protection = true;
 
-// @address 0x219bc0 cache_file_try_and_get_memory_region
+// @address 0x22a708 cache_file_try_and_get_memory_region
 extern "C" bool cache_file_try_and_get_memory_region(s_memory_region_information *information)
 {
     bool result = false;
@@ -273,9 +273,9 @@ static __forceinline unsigned long cache_files_parent_group(unsigned long group_
     return parent_group;
 }
 
-// match: 0x1a18d0 0x1a19d0: `inline` lets link-time code generation expand this lookup into those two small
+// match: 0x1b1880 0x1a19d0: `inline` lets link-time code generation expand this lookup into those two small
 // callers; scenario_tags_load calls the out-of-line copy
-// @address 0x1a1060 cache_file_get_security_globals
+// @address 0x1b0fd0 cache_file_get_security_globals
 extern "C" inline s_cache_file_security_globals *cache_file_get_security_globals(void)
 {
     const void *section_address = 0;
@@ -285,7 +285,7 @@ extern "C" inline s_cache_file_security_globals *cache_file_get_security_globals
         return (s_cache_file_security_globals *)section_address;
     return 0;
 }
-// @address 0x1a18d0 cache_file_try_and_get_map_digest
+// @address 0x1b1880 cache_file_try_and_get_map_digest
 extern "C" unsigned char cache_file_try_and_get_map_digest(unsigned long *digest_size, const void **digest_data)
 {
     s_cache_file_security_globals *security_globals = cache_file_get_security_globals();
@@ -298,7 +298,7 @@ extern "C" unsigned char cache_file_try_and_get_map_digest(unsigned long *digest
     }
     return has_map_digest;
 }
-// @address 0x1a19d0 cache_file_reset_security_globals
+// @address 0x1b1980 cache_file_reset_security_globals
 extern "C" void cache_file_reset_security_globals(void)
 {
     s_cache_file_security_globals *security_globals = cache_file_get_security_globals();
@@ -326,7 +326,7 @@ static __forceinline void cache_files_dispose_all_tags(s_cache_file_tags_header 
         } while (tag_index < header->interop_fixup_count);
     }
 }
-// @address 0x1a17e8 scenario_tags_unload
+// @address 0x1b1798 scenario_tags_unload
 extern "C" void scenario_tags_unload(void)
 {
     if (xenon_game_state_globals.active_file_index != -1)
@@ -341,7 +341,7 @@ extern "C" void scenario_tags_unload(void)
     memset(&g_cache_file_globals.header, 0, sizeof(g_cache_file_globals.header));
     g_cache_file_globals.tags_header = 0;
 }
-// @address 0x2af458 tag_group_get_ancestor_depth
+// @address 0x2c4d30 tag_group_get_ancestor_depth
 extern "C" int tag_group_get_ancestor_depth(int initial_group_tag, unsigned int ancestor_group_tag)
 {
     long result = 0x7fffffff;
@@ -368,7 +368,7 @@ static __forceinline bool cache_files_paths_equal(const char *a, const char *b)
     cache_files_windows_get_canonical_map_path(b, &second);
     return strncmp(first.m_string, second.m_string, 256) == 0;
 }
-// @address 0x1a1cf0 ?cache_file_map_progress_helper@@YAMW4e_scenario_type@@PBDW4e_cache_file_progress_type@@@Z
+// @address 0x1b1ca0 ?cache_file_map_progress_helper@@YAMW4e_scenario_type@@PBDW4e_cache_file_progress_type@@@Z
 float cache_file_map_progress_helper(e_scenario_type type, const char *path, e_cache_file_progress_type progress_type)
 {
     float map_weight = 100.0f;
@@ -424,7 +424,7 @@ float cache_file_map_progress_helper(e_scenario_type type, const char *path, e_c
             completed = total - completed;
             break;
         default:
-            // match: 0x1a1cf0: unreachable hint omits dead branch check
+            // match: 0x1b1ca0: unreachable hint omits dead branch check
             __assume(0);
         }
     }
@@ -440,8 +440,8 @@ float cache_file_map_progress_helper(e_scenario_type type, const char *path, e_c
 }
 
 class c_tag_resource_page_table;
-// @address 0x8a1eaf g_cache_files_globals
-// @address 0x1f04d8 cache_file_get_load_progress
+// @address 0x8c3f07 g_cache_files_globals
+// @address 0x2009a0 cache_file_get_load_progress
 extern "C" float cache_file_get_load_progress(int scenario_type, short map_index, const char *path)
 {
     float map_progress = cache_file_map_progress_helper((e_scenario_type)scenario_type, path, _cache_file_progress_fraction);
@@ -474,7 +474,7 @@ extern "C" float cache_file_get_load_progress(int scenario_type, short map_index
     return (result + map_progress) * 0.5f;
 }
 
-// @address 0x1f5e98 cache_file_header_reset_for_hash
+// @address 0x206440 cache_file_header_reset_for_hash
 extern "C" void cache_file_header_reset_for_hash(s_cache_file_header *header)
 {
     header->checksum = 0;
@@ -510,7 +510,7 @@ static __forceinline void cache_files_header_construct(s_cache_file_header *head
     header->ranges[5].start = 0;
     header->ranges[5].size = 0;
 }
-// @address 0x1a10b0 cache_file_header_verify_signature
+// @address 0x1b1020 cache_file_header_verify_signature
 extern "C" unsigned char cache_file_header_verify_signature(const s_cache_file_header *header)
 {
     bool result = false;
@@ -540,7 +540,7 @@ static __forceinline void cache_files_async_yield_until_done(c_synchronized_long
     async_block_until_done(done, simple_yield_function, with_spinner, with_idle, file, line);
 }
 
-// @address 0x1a1c60 ?cache_file_blocking_read@@YA_NJJJPAX@Z
+// @address 0x1b1c10 ?cache_file_blocking_read@@YA_NJJJPAX@Z
 bool cache_file_blocking_read(long file, long offset, long size, void *destination)
 {
     c_synchronized_long done(0);
@@ -553,7 +553,7 @@ bool cache_file_blocking_read(long file, long offset, long size, void *destinati
     return success;
 }
 
-// @address 0x1f5de0 cache_file_get_max_file_size
+// @address 0x206388 cache_file_get_max_file_size
 extern "C" unsigned long cache_file_get_max_file_size(unsigned long mode)
 {
     unsigned long size = 0;
@@ -585,13 +585,13 @@ extern "C" unsigned long cache_file_get_max_file_size(unsigned long mode)
     return 0x7fffffff;
 }
 
-// @address 0x74b868 g_cache_tag_memory_base
-// @address 0x74b86c g_cache_tag_memory_end
+// @address 0x76b8a0 g_cache_tag_memory_base
+// @address 0x76b8a4 g_cache_tag_memory_end
 extern "C" {
 long g_cache_tag_memory_base = -0x60000000;
 long g_cache_tag_memory_end = -0x40400000;
 }
-// @address 0x1a0e60 ?cache_file_header_verify@@YA_NPBUs_cache_file_header@@PBD_N@Z
+// @address 0x1b0dd0 ?cache_file_header_verify@@YA_NPBUs_cache_file_header@@PBD_N@Z
 bool cache_file_header_verify(const s_cache_file_header *game_state_header, const char *file_name, bool p2)
 {
     c_static_string<256> message;
@@ -660,10 +660,10 @@ struct _XHASH_STATE;
 typedef _XHASH_STATE XHASH_STATE;
 }
 class c_interlocked_long;
-// @address 0x8c29b4 ?g_exposed_variable_list@@3PAUs_exposed_variable@@A
+// @address 0x8e4a0c ?g_exposed_variable_list@@3PAUs_exposed_variable@@A
 s_exposed_variable *g_exposed_variable_list = 0;
-// @address 0x8c46c8 g_rasterizer_max_vs_gprs
-// @address 0x8c46cc g_rasterizer_max_ps_gprs
+// @address 0x8e6724 g_rasterizer_max_vs_gprs
+// @address 0x8e6728 g_rasterizer_max_ps_gprs
 static __forceinline s_cache_file_header *cache_file_globals_get_header()
 {
     return &g_cache_file_globals.header;
@@ -723,7 +723,7 @@ static __forceinline void cache_file_close()
         xenon_game_state_globals.active_file_index = -1;
     }
 }
-// @address 0x1a11d0 ?scenario_tags_load@@YA_NPBD@Z
+// @address 0x1b1140 ?scenario_tags_load@@YA_NPBD@Z
 bool scenario_tags_load(const char *scenario_path)
 {
     long scenario_index = -1;

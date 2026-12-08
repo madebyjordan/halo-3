@@ -12,10 +12,10 @@
 #include "networking/simulation/simulation_entity_database_operations.h"
 #include "simulation/simulation_gamestate_entities.h"
 
-// @address 0x40a2c8 ?notify_mark_entity_for_deletion@c_simulation_entity_database@@QAAXJ_N@Z
-// @address 0x40a448 ?entity_delete_internal@c_simulation_entity_database@@AAAXJ@Z
-// @address 0x416858 ?make_all_local@c_replication_entity_manager@@QAAXXZ
-// @address 0x41b9c0 ?mark_entity_for_deletion@c_replication_entity_manager_view@@QAAXJ@Z
+// @address 0x420db8 ?notify_mark_entity_for_deletion@c_simulation_entity_database@@QAAXJ_N@Z
+// @address 0x420f38 ?entity_delete_internal@c_simulation_entity_database@@AAAXJ@Z
+// @address 0x42d360 ?make_all_local@c_replication_entity_manager@@QAAXXZ
+// @address 0x4324c8 ?mark_entity_for_deletion@c_replication_entity_manager_view@@QAAXJ@Z
 
 __forceinline long c_replication_entity_manager::preallocate_entity() {
     long entity_index = -1;
@@ -78,7 +78,7 @@ long c_replication_entity_manager::create_local_entity() {
     return entity_id;
 }
 
-// @address 0x416740 ?delete_local_entity@c_replication_entity_manager@@QAAXJ@Z
+// @address 0x42d248 ?delete_local_entity@c_replication_entity_manager@@QAAXJ@Z
 void c_replication_entity_manager::delete_local_entity(long entity_index) {
     s_replication_entity_data *entity = get_entity(entity_index);
     entity->flags |= 2;
@@ -96,7 +96,7 @@ void c_replication_entity_manager::delete_local_entity(long entity_index) {
     }
 }
 
-// @address 0x4167f0 ?acknowledge_entity_deletion@c_replication_entity_manager@@AAAXJJ@Z
+// @address 0x42d2f8 ?acknowledge_entity_deletion@c_replication_entity_manager@@AAAXJJ@Z
 void c_replication_entity_manager::acknowledge_entity_deletion(long view_index, long entity_index) {
     s_replication_entity_data *entity = get_entity(entity_index);
     if (entity->views == 0) {
@@ -104,7 +104,7 @@ void c_replication_entity_manager::acknowledge_entity_deletion(long view_index, 
     }
 }
 
-// @address 0x416858 ?make_all_local@c_replication_entity_manager@@QAAXXZ
+// @address 0x42d360 ?make_all_local@c_replication_entity_manager@@QAAXXZ
 void c_replication_entity_manager::make_all_local() {
     for (long entity_index = 0; entity_index < 1024; entity_index++) {
         s_replication_entity_data *entity = &m_entity_data[entity_index];

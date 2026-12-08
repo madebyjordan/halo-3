@@ -12,7 +12,7 @@
 #include "game/game_engine_scoring_globals.h"
 #include "memory/data_types.h"
 #include "objects/object_datum.h"
-// @address 0x29ab28 game_engine_respawn_override_timers
+// @address 0x2abf90 game_engine_respawn_override_timers
 extern "C" void game_engine_respawn_override_timers(short team) {
  if(game_simulation::game_is_authoritative() && team>=0 && team<8) {
   c_player_in_game_iterator iterator;

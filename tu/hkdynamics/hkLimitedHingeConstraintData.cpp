@@ -1,19 +1,19 @@
 // hkdynamics/hkLimitedHingeConstraintData.obj: from the records 0x64cdb0 0x64cdc8 0x64ce78 0x64ce88 0x64cea0 0x64cea8 0x64cf58 0x64d0e8 0x64d260 0x64d2a8 0x64d350 0x64d370 0x64d380 0x64d4d0
 // @flags /TP /O2
-// @address 0x64cea8 ??1phys_limited_hinge_data@@UAA@XZ
-// @address 0x64cf58 ?set_in_world_space@phys_limited_hinge_data@@QAAXABVphys_transform@@0ABVphys_vec4@@1@Z
-// @address 0x64d260 ?set_motor_active@phys_limited_hinge_data@@QAAXPAVphys_constraint@@Vphys_bool@@@Z
-// @address 0x64d2a8 ?is_valid_aabb@phys_limited_hinge_data@@UBA?AVphys_bool@@XZ
+// @address 0x6630a8 ??1phys_limited_hinge_data@@UAA@XZ
+// @address 0x663158 ?set_in_world_space@phys_limited_hinge_data@@QAAXABVphys_transform@@0ABVphys_vec4@@1@Z
+// @address 0x663460 ?set_motor_active@phys_limited_hinge_data@@QAAXPAVphys_constraint@@Vphys_bool@@@Z
+// @address 0x6634a8 ?is_valid_aabb@phys_limited_hinge_data@@UBA?AVphys_bool@@XZ
 #include "phys/phys_base_types.h"
-// @address 0x64cdb0 ?destroy_loaded_limited_hinge_data@@YAXPAX@Z
-// @address 0x64cdc8 ?set_hinge_motor@phys_limited_hinge_data@@QAAXPAVphys_motor@@@Z
-// @address 0x64ce78 ?get_constraint_info@phys_limited_hinge_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
-// @address 0x64ce88 ?get_runtime_info@phys_limited_hinge_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
-// @address 0x64cea0 ?get_type_id@phys_limited_hinge_data@@UBAHXZ
-// @address 0x64d350 ?fixup_loaded_limited_hinge_data@@YAXPAX@Z
-// @address 0x64d370 ?get_limited_hinge_data_vtable@@YAPBXXZ
-// @address 0x64d4d0 ??_Gphys_limited_hinge_data@@UAAPAXI@Z
-// @address 0x64d380 ??0phys_limited_hinge_data@@QAA@XZ
+// @address 0x662fb0 ?destroy_loaded_limited_hinge_data@@YAXPAX@Z
+// @address 0x662fc8 ?set_hinge_motor@phys_limited_hinge_data@@QAAXPAVphys_motor@@@Z
+// @address 0x663078 ?get_constraint_info@phys_limited_hinge_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
+// @address 0x663088 ?get_runtime_info@phys_limited_hinge_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
+// @address 0x6630a0 ?get_type_id@phys_limited_hinge_data@@UBAHXZ
+// @address 0x6637c0 ?fixup_loaded_limited_hinge_data@@YAXPAX@Z
+// @address 0x6637e0 ?get_limited_hinge_data_vtable@@YAPBXXZ
+// @address 0x6636d0 ??_Gphys_limited_hinge_data@@UAAPAXI@Z
+// @address 0x663580 ??0phys_limited_hinge_data@@QAA@XZ
 #include "physics/havok_halo_external.h"
 #include "phys/phys_math.h"
 
@@ -152,7 +152,7 @@ phys_limited_hinge_data::phys_limited_hinge_data()
 }
 
 namespace phys_math {  }
-// @address 0x64d0e8 ?set_in_body_space@phys_limited_hinge_data@@QAAXABVphys_vec4@@00000@Z
+// @address 0x6632e8 ?set_in_body_space@phys_limited_hinge_data@@QAAXABVphys_vec4@@00000@Z
 void phys_limited_hinge_data::set_in_body_space(const phys_vec4 &joint_pivot_a, const phys_vec4 &joint_pivot_b, const phys_vec4 &axis_a,
     const phys_vec4 &axis_b, const phys_vec4 &axis_a_perp, const phys_vec4 &axis_b_perp)
 {

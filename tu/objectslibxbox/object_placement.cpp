@@ -95,24 +95,24 @@ static __forceinline definition_tag_lookup definition_tag_lookup_get(long defini
     return result;
 }
 
-// @address 0x11df890 g_object_placement_globals_address
-// @address 0x11df848 g_object_activation_regions
+// @address 0x1202090 g_object_placement_globals_address
+// @address 0x1202048 g_object_activation_regions
 __declspec(thread) s_object_placement_globals *g_object_placement_globals_address;
 __declspec(thread) s_data_array *g_object_activation_regions;
 
-// @address 0x330940 ?__tls_set_g_object_activation_regions_allocator@@YAXPAX@Z
+// @address 0x346808 ?__tls_set_g_object_activation_regions_allocator@@YAXPAX@Z
 void __tls_set_g_object_activation_regions_allocator(void *address)
 {
     data_set_new_base_address(&g_object_activation_regions, (s_data_array *)address);
 }
 
-// @address 0x330958 ?object_activation_regions_initialize@@YAXXZ
+// @address 0x346820 ?object_activation_regions_initialize@@YAXXZ
 void object_activation_regions_initialize(void)
 {
     g_object_activation_regions = data_new("object activation regions", 128, 40, 0, (c_allocation_base *)&g_object_activation_regions_allocator);
 }
 
-// @address 0x3309a0 ?object_activation_regions_delete_all@@YAXXZ
+// @address 0x346868 ?object_activation_regions_delete_all@@YAXXZ
 void object_activation_regions_delete_all(void)
 {
     s_data_array *data = g_object_activation_regions;
@@ -125,19 +125,19 @@ static __forceinline void object_placement_data_make_invalid(s_data_array *data)
     data->valid = 0;
 }
 
-// @address 0x3309b8 object_activation_regions_invalidate
+// @address 0x346880 object_activation_regions_invalidate
 extern "C" void object_activation_regions_invalidate(void)
 {
     object_placement_data_make_invalid(g_object_activation_regions);
 }
 
-// @address 0x3309d0 object_activation_regions_dispose
+// @address 0x346898 object_activation_regions_dispose
 extern "C" void object_activation_regions_dispose(void)
 {
     data_dispose(g_object_activation_regions);
 }
 
-// @address 0x330bc8 ?__tls_set_g_object_placement_globals_allocator@@YAXPAX@Z
+// @address 0x346a90 ?__tls_set_g_object_placement_globals_allocator@@YAXPAX@Z
 void __tls_set_g_object_placement_globals_allocator(void *value)
 {
     g_object_placement_globals_address = (s_object_placement_globals *)value;
@@ -148,7 +148,7 @@ typedef unsigned int uint;
 
 
 template<>
-// @address 0x330b08 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_object_activation_regions_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x3469d0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_object_activation_regions_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_object_activation_regions_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -159,7 +159,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
 }
 
 template<>
-// @address 0x330ba8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_object_activation_regions_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x346a70 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_object_activation_regions_allocator@@YAXPAX@Z@@UAAXPAX@Z
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_object_activation_regions_allocator>::deallocate(void *allocation)
 {
@@ -259,7 +259,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     &__tls_set_g_object_placement_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x332788: assume folds the alignment_bits argument into li r7,0 before the add_member call
+    // match: 0x348650: assume folds the alignment_bits argument into li r7,0 before the add_member call
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_member<c_object_placement_globals_publisher>(
         1, name, type, size, alignment_bits, __tls_set_g_object_placement_globals_allocator, 0, 0);
@@ -267,7 +267,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
     return restricted_region_get_member_address(1, m_member_index);
 }
 
-// @address 0x7fc320 g_scenario_object_offsets
+// @address 0x81d3a0 g_scenario_object_offsets
 c_static_array<long, 14> g_scenario_object_offsets;
 
 void object_placement_initialize(void)
@@ -289,17 +289,17 @@ void object_placement_initialize(void)
     }
 }
 
-// @address 0x5bec98 ?object_placement_dispose@@YAXXZ
+// @address 0x233de8 ?object_placement_dispose@@YAXXZ
 void object_placement_dispose(void)
 {
 }
 
-// @address 0x5bec98 ?object_placement_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?object_placement_dispose_from_old_map@@YAXXZ
 void object_placement_dispose_from_old_map(void)
 {
 }
 
-// @address 0x5bec98 ?object_placement_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x233de8 ?object_placement_dispose_from_old_structure_bsp@@YAXK@Z
 void object_placement_dispose_from_old_structure_bsp(unsigned long)
 {
 }
@@ -333,7 +333,7 @@ void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), stati
 }
 
 
-// @address 0x332840 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_object_placement_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x348708 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_object_placement_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_object_placement_globals_allocator>::deallocate(void *allocation)
@@ -344,7 +344,7 @@ void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static
 }
 
 
-// @address 0x330920 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x3467e8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_interaction_event_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_water_interaction_event_allocator>::deallocate(void *allocation)
@@ -373,9 +373,9 @@ static __forceinline structure_identifier object_placement_structure_identifier(
     return structure;
 }
 
-// @address 0x2b24c8 ?collision_bsp_test_sphere@@YA_NPBUcollision_bsp@@V?$c_flags@W4e_collision_bsp_test_sphere_flag@@K$02@@JPBUs_breakable_surface_set@@PBTreal_point3d@@MPAUcollision_bsp_test_sphere_result@@@Z
+// @address 0x2c7e08 ?collision_bsp_test_sphere@@YA_NPBUcollision_bsp@@V?$c_flags@W4e_collision_bsp_test_sphere_flag@@K$02@@JPBUs_breakable_surface_set@@PBTreal_point3d@@MPAUcollision_bsp_test_sphere_result@@@Z
 
-// @address 0x332470 object_placement_find_surface_from_sphere
+// @address 0x348338 object_placement_find_surface_from_sphere
 extern "C" unsigned char object_placement_find_surface_from_sphere(
     unsigned long active_mask, const real_point3d *point, float radius, surface_identifier *output)
 {
@@ -411,7 +411,7 @@ extern "C" unsigned char object_placement_find_surface_from_sphere(
 
 
 
-// @address 0x3309e0 object_activation_regions_update_for_object
+// @address 0x3468a8 object_activation_regions_update_for_object
 extern "C" void object_activation_regions_update_for_object(int activating_object, unsigned char allocate_region)
 {
     s_object_header *object_header;
@@ -444,14 +444,14 @@ extern "C" void object_activation_regions_update_for_object(int activating_objec
     }
 }
 
-// match: 0x40db30: forwarding boundary pins argument setup order; inlined, mr r3,r31 sinks below the call setup
+// match: 0x424638: forwarding boundary pins argument setup order; inlined, mr r3,r31 sinks below the call setup
 static __forceinline long object_new_from_scenario_bypass_simulation_object_placement_test(
     e_object_type type, long index, s_scenario_object *object, s_tag_block *palette, long definition, bool flag)
 {
     return object_new_from_scenario_internal(type, (short)index, object, palette, definition, false, false, flag);
 }
 
-// @address 0x40db30 object_placement_create_from_simulation
+// @address 0x424638 object_placement_create_from_simulation
 extern "C" long object_placement_create_from_simulation(const s_simulation_object_creation_data *creation)
 {
     s_object_definition *object = ((s_object_definition *)tag_get(0, creation->definition_index));
@@ -477,7 +477,7 @@ extern "C" long object_placement_create_from_simulation(const s_simulation_objec
 }
 
 
-// @address 0x33a848 ?object_placement_deactivate_on_zone_set_switch@@YAXJJ@Z
+// @address 0x350718 ?object_placement_deactivate_on_zone_set_switch@@YAXJJ@Z
 void object_placement_deactivate_on_zone_set_switch(long object_index, long zone_set_index)
 {
     s_model_variant *variant;
@@ -509,11 +509,11 @@ void object_placement_deactivate_on_zone_set_switch(long object_index, long zone
 }
 
 extern "C" {
-// @address 0x8c4438 g_object_placement_sky_objects_enabled
+// @address 0x8e6494 g_object_placement_sky_objects_enabled
 signed char g_object_placement_sky_objects_enabled;
 }
 
-// @address 0x3319b8 object_placement_deactivate_zone_object
+// @address 0x347880 object_placement_deactivate_zone_object
 extern "C" void object_placement_deactivate_zone_object(int object_index)
 {
     object_datum *object = (object_datum *)object_get(object_index);
@@ -549,7 +549,7 @@ static __forceinline s_variant_object_datum *object_placement_variant_placement_
     return result;
 }
 
-// @address 0x35cb10 object_placement_update_multiplayer_item_flags
+// @address 0x3729f0 object_placement_update_multiplayer_item_flags
 extern "C" void object_placement_update_multiplayer_item_flags(long object_index)
 {
     if (game_globals->options.game_mode == 2)
@@ -612,7 +612,7 @@ void object_placement_initialize_for_new_structure_bsp(unsigned long activating_
     progress_done();
 }
 
-// @address 0x330d28 ?object_placement_prepare_for_new_zone_set@@YAXKK@Z
+// @address 0x346bf0 ?object_placement_prepare_for_new_zone_set@@YAXKK@Z
 void object_placement_prepare_for_new_zone_set(unsigned long old_mask, unsigned long new_mask)
 {
     ++g_havok_monitor_globals.lock_count_4c;
@@ -687,7 +687,7 @@ static __forceinline structure_bsp *object_placement_structure_bsp_definition_ge
 }
 
 
-// @address 0x330fa0 ?object_placement_prepare_for_designer_zone_set_switch@@YAXPBUs_game_non_bsp_zone_set@@0PAVc_scenario_resource_registry@@@Z
+// @address 0x346e68 ?object_placement_prepare_for_designer_zone_set_switch@@YAXPBUs_game_non_bsp_zone_set@@0PAVc_scenario_resource_registry@@@Z
 void object_placement_prepare_for_designer_zone_set_switch(
     const s_game_non_bsp_zone_set *old_zone_set, const s_game_non_bsp_zone_set *new_zone_set, c_scenario_resource_registry *pending_zone_registry)
 {
@@ -707,7 +707,7 @@ void object_placement_prepare_for_designer_zone_set_switch(
     --g_havok_monitor_globals.lock_count_4c;
 }
 
-// @address 0xd5ef8 object_activation_regions_update
+// @address 0xe5d48 object_activation_regions_update
 extern "C" void object_activation_regions_update()
 {
     long oldest_region_index = -1;
@@ -739,7 +739,7 @@ extern "C" void object_activation_regions_update()
 // $M symbol numbering is undisturbed)
 // ---------------------------------------------------------------------------
 
-// @address 0x3325b0 object_placement_reinitialize_created_objects
+// @address 0x348478 object_placement_reinitialize_created_objects
 extern "C" void object_placement_reinitialize_created_objects(unsigned long *bitmask, char *scenario_base)
 {
     for (long type = 0; type < 14; type++) {
@@ -826,7 +826,7 @@ static __forceinline void object_placement_pixel_to_color(unsigned long pixel, r
     color->blue = (float)(pixel & 255) * (1.0f / 255.0f);
 }
 
-// @address 0x331088
+// @address 0x346f50
 bool object_placement_data_new_from_scenario_object(e_object_type type, long scenario_index, const s_scenario_object *object,
     s_tag_block *palette, bool force, bool cinematic, object_placement_data *placement)
 {
@@ -1014,7 +1014,7 @@ static __forceinline bool object_placement_map_variant_collect_object_type(e_obj
     return type == _object_type_scenery || type == _object_type_crate || type == _object_type_vehicle || type == _object_type_weapon ||
         type == _object_type_equipment;
 }
-// match: 0x331a98: retain raw flag stores to preserve the shared map-variant flag setter.
+// match: 0x347960: retain raw flag stores to preserve the shared map-variant flag setter.
 static __forceinline void object_placement_variant_object_flag_set(s_variant_object_datum *variant_object, e_variant_object_placement_flags bit, bool enable)
 {
     unsigned short mask = (unsigned short)(1 << bit);
@@ -1034,7 +1034,7 @@ __forceinline void c_map_variant::register_scenario_object(e_object_type type, l
     }
 }
 
-// @address 0x331a98
+// @address 0x347960
 void object_placement_create_global_objects(long game_mode, bool only_unplaced)
 {
     scenario *scenario_data = global_scenario;
@@ -1110,7 +1110,7 @@ static __forceinline bool scenario_object_placed_in_structure_bsps(const s_scena
     return in_active_structure_bsp && placed_automatically;
 }
 
-// @address 0x331de0 ?object_placement_create_active_zone_set_objects@@YAXJ@Z
+// @address 0x347ca8 ?object_placement_create_active_zone_set_objects@@YAXJ@Z
 void object_placement_create_active_zone_set_objects(long mode)
 {
     scenario *scenario_data = global_scenario;

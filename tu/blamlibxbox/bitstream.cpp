@@ -13,8 +13,8 @@ const float k_bitstream_epsilon = 0.0001f;
 
 // The character ranges write_string_wchar_remapped/read_string_wchar_remapped pack into 7 bits (first and last of each:
 // '\0', '0'-'9', 'a'-'z', 'A'-'Z', '('-')', ' ').
-// @address 0x358b0 k_bitstream_remapped_char_ranges
-// @rdata 0x820358b0..0x820358bc
+// @address 0x35eac k_bitstream_remapped_char_ranges
+// @tu0-rdata 0x820358b0..0x820358bc
 #if !defined(_XBOX) || defined(__clang__)
 // PC: one more range, '[' to ']', added after the original six so every original character keeps its code. The built-in
 // bots are named "[BOT] Name", and a name with a character outside these ranges is sent as an empty name: other
@@ -33,7 +33,7 @@ static __forceinline bool bitstream_state_is_reading(long state)
     return state == 3 || state == 4;
 }
 
-// @address 0xa2788 ?begin_writing@c_bitstream@@QAAXJJ_N@Z
+// @address 0xb2568 ?begin_writing@c_bitstream@@QAAXJJ_N@Z
 void c_bitstream::begin_writing(long data_size_alignment, long debug_mode, bool debug_structures)
 {
     switch (data_size_alignment)
@@ -61,7 +61,7 @@ void c_bitstream::begin_writing(long data_size_alignment, long debug_mode, bool 
     m_number_of_position_resets = 0;
 }
 
-// @address 0xa2dc0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
+// @address 0xb2ba0 ?finish_writing@c_bitstream@@QAAXPAJ@Z
 void c_bitstream::finish_writing(long *space_used)
 {
     unsigned long bits_used = m_current.window_bits_used;
@@ -105,7 +105,7 @@ static __forceinline unsigned int bitstream_ustrnlen(const unsigned short *strin
 // 0x220330: the remapped wchar writer. Every character must fall inside one of the six ranges of
 // k_bitstream_remapped_char_ranges, else the whole string is written as one zero; otherwise each character is written as
 // 7 bits of the ranges' compact alphabet (its offset from the range start plus all earlier ranges).
-// @address 0x220330 ?write_string_wchar_remapped@c_bitstream@@QAAXPBDPBGJ@Z
+// @address 0x230e78 ?write_string_wchar_remapped@c_bitstream@@QAAXPBDPBGJ@Z
 void c_bitstream::write_string_wchar_remapped(const char *name, const unsigned short *string, long max_string_length)
 {
     unsigned long length = bitstream_ustrnlen(string, max_string_length);
@@ -147,7 +147,7 @@ void c_bitstream::write_string_wchar_remapped(const char *name, const unsigned s
     }
 }
 
-// @address 0x2204f8 ?axes_compute_reference_internal@c_bitstream@@SAXPBTreal_vector3d@@PAT2@1@Z
+// @address 0x231040 ?axes_compute_reference_internal@c_bitstream@@SAXPBTreal_vector3d@@PAT2@1@Z
 void c_bitstream::axes_compute_reference_internal(const real_vector3d *up, real_vector3d *forward_reference, real_vector3d *left_reference)
 {
   const real_vector3d forward = { 1.0f, 0.0f, 0.0f };
@@ -163,7 +163,7 @@ void c_bitstream::axes_compute_reference_internal(const real_vector3d *up, real_
   ::normalize3d(left_reference);
 }
 
-// @address 0x2205e8 ?axes_to_angle_internal@c_bitstream@@SAMPBTreal_vector3d@@0@Z
+// @address 0x231130 ?axes_to_angle_internal@c_bitstream@@SAMPBTreal_vector3d@@0@Z
 float c_bitstream::axes_to_angle_internal(const real_vector3d *forward, const real_vector3d *up)
 {
     real_vector3d forward_reference;
@@ -187,7 +187,7 @@ static __forceinline real_vector3d *bitstream_rotate_vector(real_vector3d *vecto
     return vector;
 }
 }
-// @address 0x220668 ?angle_to_axes_internal@c_bitstream@@SAXPBTreal_vector3d@@MPAT2@@Z
+// @address 0x2311b0 ?angle_to_axes_internal@c_bitstream@@SAXPBTreal_vector3d@@MPAT2@@Z
 void c_bitstream::angle_to_axes_internal(const real_vector3d *up, float angle, real_vector3d *forward)
 {
     real_vector3d forward_reference;
@@ -215,7 +215,7 @@ __forceinline void c_bitstream::write_logarithmic_quantized_real(const char *nam
     m_encoded_value_bits += size_in_bits;
 }
 
-// @address 0x220790 ?write_vector@c_bitstream@@QAAXPBDPBTreal_vector3d@@MMJ@Z
+// @address 0x2312d8 ?write_vector@c_bitstream@@QAAXPBDPBTreal_vector3d@@MMJ@Z
 void c_bitstream::write_vector(const char *name, const real_vector3d *vector, float min_magnitude, float max_magnitude, long magnitude_size_in_bits)
 {
     real_vector3d direction = *vector;
@@ -234,7 +234,7 @@ void c_bitstream::write_vector(const char *name, const real_vector3d *vector, fl
 }
 
 
-// @address 0x2208b0 ?write_axes@c_bitstream@@QAAXPBDPBTreal_vector3d@@1@Z
+// @address 0x2313f8 ?write_axes@c_bitstream@@QAAXPBDPBTreal_vector3d@@1@Z
 void c_bitstream::write_axes(const char *name, const real_vector3d *forward, const real_vector3d *up)
 {
     real_vector3d quantized_up;
@@ -252,7 +252,7 @@ void c_bitstream::write_axes(const char *name, const real_vector3d *forward, con
     m_encoded_value_bits += 8;
 }
 
-// @address 0x2209d0 ?read_string_wchar@c_bitstream@@QAAXPBDPAGJ@Z
+// @address 0x231518 ?read_string_wchar@c_bitstream@@QAAXPBDPAGJ@Z
 void c_bitstream::read_string_wchar(const char *name, unsigned short *string, long max_string_length)
 {
   long index;
@@ -268,7 +268,7 @@ void c_bitstream::read_string_wchar(const char *name, unsigned short *string, lo
   }
 }
 
-// @address 0x220a50 ?read_string_wchar_remapped@c_bitstream@@QAAXPBDPAGJ@Z
+// @address 0x231598 ?read_string_wchar_remapped@c_bitstream@@QAAXPBDPAGJ@Z
 void c_bitstream::read_string_wchar_remapped(const char *name, unsigned short *string, long max_string_length)
 {
   long index;
@@ -317,7 +317,7 @@ __forceinline float c_bitstream::read_logarithmic_quantized_real(const char *nam
     return value;
 }
 
-// @address 0x220b48 ?read_vector@c_bitstream@@QAAXPBDPATreal_vector3d@@MMJ@Z
+// @address 0x231690 ?read_vector@c_bitstream@@QAAXPBDPATreal_vector3d@@MMJ@Z
 void c_bitstream::read_vector(const char *name, real_vector3d *vector, float min_magnitude, float max_magnitude, long magnitude_size_in_bits)
 {
     if (!read_bool("is-zero"))
@@ -337,7 +337,7 @@ void c_bitstream::read_vector(const char *name, real_vector3d *vector, float min
 
 // the reader of the axes pair: up is the default up or a 19-bit quantized unit
 // vector, forward is an 8-bit angle about up
-// @address 0x220c70 ?read_axes@c_bitstream@@QAAXPBDPATreal_vector3d@@1@Z
+// @address 0x2317b8 ?read_axes@c_bitstream@@QAAXPBDPATreal_vector3d@@1@Z
 void c_bitstream::read_axes(const char *name, real_vector3d *forward, real_vector3d *up)
 {
     if (read_bool("is-default-up"))
@@ -353,7 +353,7 @@ void c_bitstream::read_axes(const char *name, real_vector3d *forward, real_vecto
     angle_to_axes_internal(up, angle, forward);
 }
 
-// @address 0x220d10 ?compare_quantized_reals@c_bitstream@@SA_NMMMMJ_N0@Z
+// @address 0x231858 ?compare_quantized_reals@c_bitstream@@SA_NMMMMJ_N0@Z
 bool c_bitstream::compare_quantized_reals(float first, float second, float minimum, float maximum, long size_in_bits, bool exact_midpoint, bool wrap)
 {
   bool result = false;
@@ -371,7 +371,7 @@ bool c_bitstream::compare_quantized_reals(float first, float second, float minim
 }
 
 
-// @address 0x220e68 ?compare_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0MMJ@Z
+// @address 0x2319b0 ?compare_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0MMJ@Z
 bool c_bitstream::compare_vectors(
     const real_vector3d *first, const real_vector3d *second, float min_magnitude, float max_magnitude, long magnitude_size_in_bits)
 {
@@ -394,7 +394,7 @@ bool c_bitstream::compare_vectors(
     return result;
 }
 
-// @address 0x221030 ?compare_axes@c_bitstream@@SA_NPBTreal_vector3d@@000@Z
+// @address 0x231b78 ?compare_axes@c_bitstream@@SA_NPBTreal_vector3d@@000@Z
 bool c_bitstream::compare_axes(const real_vector3d *forward1, const real_vector3d *up1, const real_vector3d *forward2, const real_vector3d *up2)
 {
     bool result = false;
@@ -407,7 +407,7 @@ bool c_bitstream::compare_axes(const real_vector3d *forward1, const real_vector3
     return result;
 }
 
-// @address 0x2210e8 ?reset@c_bitstream@@QAAXJ@Z
+// @address 0x231c30 ?reset@c_bitstream@@QAAXJ@Z
 void c_bitstream::reset(long state)
 {
   m_state = state;
@@ -448,7 +448,7 @@ void c_bitstream::reset(long state)
   }
 }
 
-// @address 0x221228 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
+// @address 0x231d70 ?write_bits_internal@c_bitstream@@AAAXPBEJ@Z
 void c_bitstream::write_bits_internal(const unsigned char *data, long size_in_bits)
 {
     if ((unsigned long)size_in_bits >= 64)
@@ -486,7 +486,7 @@ void c_bitstream::write_bits_internal(const unsigned char *data, long size_in_bi
 }
 
 
-// @address 0x2212e0 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
+// @address 0x231e28 ?read_bits_internal@c_bitstream@@AAAXPAEJ@Z
 void c_bitstream::read_bits_internal(unsigned char *data, long size_in_bits)
 {
     if ((unsigned long)size_in_bits >= 64)
@@ -580,7 +580,7 @@ void c_bitstream::write_value_internal(unsigned long value, long size_in_bits)
     }
 }
 
-// @address 0x221560 ?write_value_internal@c_bitstream@@QAAX_KJ@Z
+// @address 0x2320a8 ?write_value_internal@c_bitstream@@QAAX_KJ@Z
 void c_bitstream::write_value_internal(unsigned __int64 value, long size_in_bits)
 {
     long bits_used = m_current.window_bits_used;
@@ -652,7 +652,7 @@ unsigned long c_bitstream::read_value_internal(long size_in_bits)
     return result;
 }
 
-// @address 0x220da0 ?compare_logarithmic_quantized_reals@c_bitstream@@SA_NMMMMJ@Z
+// @address 0x2318e8 ?compare_logarithmic_quantized_reals@c_bitstream@@SA_NMMMMJ@Z
 bool c_bitstream::compare_logarithmic_quantized_reals(float first, float second, float minimum, float maximum, long size_in_bits)
 {
     bool result = false;
@@ -665,7 +665,7 @@ bool c_bitstream::compare_logarithmic_quantized_reals(float first, float second,
     return result;
 }
 
-// @address 0x221888 bitstream_read_window_bits
+// @address 0x2323d0 bitstream_read_window_bits
 extern "C" unsigned __int64 bitstream_read_window_bits(c_bitstream *stream, long size_in_bits)
 {
     unsigned __int64 result;
@@ -701,7 +701,7 @@ extern "C" unsigned __int64 bitstream_read_window_bits(c_bitstream *stream, long
     return result;
 }
 
-// @address 0x221998 bitstream_has_data
+// @address 0x2324e0 bitstream_has_data
 extern "C" bool bitstream_has_data(c_bitstream *stream)
 {
     return stream->m_data_size_bytes != -1;
@@ -709,7 +709,7 @@ extern "C" bool bitstream_has_data(c_bitstream *stream)
 
 // 0x2afb18: the encoding bitstream_decode_unit_vector decodes: the face of the cube the vector points through, then its two other
 // components on that face, 8 bits each
-// @address 0x2afb18 bitstream_encode_unit_vector
+// @address 0x2c53f0 bitstream_encode_unit_vector
 long bitstream_encode_unit_vector(const real_vector3d *vector)
 {
     float i = vector->i;
@@ -761,7 +761,7 @@ long bitstream_encode_unit_vector(const real_vector3d *vector)
 }
 
 static __forceinline void bitstream_copy_vector3d(real_vector3d *dst, const real_vector3d *src) { *dst = *src; }
-// @address 0x2afc18 ?bitstream_decode_unit_vector@@YAXJPATreal_vector3d@@@Z
+// @address 0x2c54f0 ?bitstream_decode_unit_vector@@YAXJPATreal_vector3d@@@Z
 void bitstream_decode_unit_vector(long quantization, real_vector3d *vector)
 {
   float a = dequantize_real((quantization >> 3) & 255, -1.0f, 1.0f, 8, true);
@@ -778,7 +778,7 @@ void bitstream_decode_unit_vector(long quantization, real_vector3d *vector)
   normalize3d(vector);
 }
 
-// @address 0x2afd40 ?compare_unit_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0@Z
+// @address 0x2c5618 ?compare_unit_vectors@c_bitstream@@SA_NPBTreal_vector3d@@0@Z
 bool c_bitstream::compare_unit_vectors(const real_vector3d *first, const real_vector3d *second)
 {
     float first_i = fabsf(first->i);

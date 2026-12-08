@@ -1,13 +1,13 @@
 // hkcollide/hkBoxBoxAgent.obj: from the records 0x62ffe8 0x630060 0x630118 0x6302b0 0x630470 0x630488 0x630640 0x630658 0x6306c0
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x62ffe8 ?cleanup@phys_box_box_agent@@UAAXAAVphys_constraint_owner@@@Z
-// @address 0x630470 ?get_closest_points@phys_box_box_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
-// @address 0x630640 ?get_penetrations@phys_box_box_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x630658 ?register_agent@phys_box_box_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x6460f0 ?cleanup@phys_box_box_agent@@UAAXAAVphys_constraint_owner@@@Z
+// @address 0x646578 ?get_closest_points@phys_box_box_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x646748 ?get_penetrations@phys_box_box_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x646760 ?register_agent@phys_box_box_agent@@SAXPAVphys_dispatcher@@@Z
 #include "phys/phys_base.h"
 #include "phys/phys_collectors.h"
-// @address 0x6306c0 ?get_penetrations@phys_box_box_detector@@QAA?AVphys_bool@@XZ
+// @address 0x6467c8 ?get_penetrations@phys_box_box_detector@@QAA?AVphys_bool@@XZ
 
 #include <vectorintrinsics.h>
 #include "phys/phys_collide.h"
@@ -53,7 +53,7 @@ void phys_box_box_agent::cleanup(phys_constraint_owner &owner)
     delete this;
 }
 
-// @address 0x630060 ?create_box_box_agent@phys_box_box_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x646168 ?create_box_box_agent@phys_box_box_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
 phys_agent *phys_box_box_agent::create_box_box_agent(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_contact_manager *agent_contact_manager)
 {
@@ -95,7 +95,7 @@ void phys_box_box_agent::register_agent(phys_dispatcher *dispatcher)
 
 
 
-// @address 0x630118 ?process_collision@phys_box_box_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x646220 ?process_collision@phys_box_box_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_box_box_agent::process_collision(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_process_collision_input &input, phys_process_collision_output &result)
 {
@@ -124,7 +124,7 @@ phys_bool phys_box_box_detector::get_penetrations()
     return PHYS_SUCCESS == check_box_intersection(m_box_tolerance4);
 }
 
-// @address 0x630488 ?static_penetrations@phys_box_box_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x646590 ?static_penetrations@phys_box_box_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void phys_box_box_agent::static_penetrations(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_proxy_pair_collector &collector)
 {
@@ -147,7 +147,7 @@ void phys_box_box_agent::static_penetrations(const phys_collision_proxy &agent_b
     }
 }
 
-// @address 0x6302b0 ?static_closest_points@phys_box_box_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x6463b8 ?static_closest_points@phys_box_box_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_box_box_agent::static_closest_points(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_collision_input &input, phys_hit_collector &collector)
 {

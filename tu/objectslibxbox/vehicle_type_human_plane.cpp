@@ -26,7 +26,7 @@
 #include "effects/decals_globals.h"
 #include "tag_files/string_ids.h"
 
-// @address 0xeeb00 ?compute_function_value@c_vehicle_type_human_plane@@QAA_NJJPAMPA_N@Z
+// @address 0xfe9c8 ?compute_function_value@c_vehicle_type_human_plane@@QAA_NJJPAMPA_N@Z
 bool c_vehicle_type_human_plane::compute_function_value(long vehicle_index, long function, float *value, bool *)
 {
     vehicle_datum *vehicle = (vehicle_datum *)object_get_and_verify_type(vehicle_index, _object_mask_vehicle);
@@ -137,9 +137,9 @@ bool c_vehicle_type_human_plane::compute_function_value(long vehicle_index, long
     return result;
 }
 extern "C" {
-// @address 0x11db300 g_human_plane_drag_scale
+// @address 0x11fdb14 g_human_plane_drag_scale
 float g_human_plane_drag_scale;
-// @address 0x11db304 g_human_plane_init_flags
+// @address 0x11fdb18 g_human_plane_init_flags
 unsigned long g_human_plane_init_flags;
 }
 
@@ -164,7 +164,7 @@ static __forceinline void vehicle_type_human_plane_yaw_vectors(real_vector3d *up
     up->k = cosine * up->k + left.k;
 }
 
-// @address 0xf1cc8
+// @address 0x101b90
 void c_vehicle_type_human_plane::update_physics(long vehicle_index, s_havok_vehicle_physics_instance *instance)
 {
     float delta_time = tls_game_time_globals()->tick_length;
@@ -184,7 +184,7 @@ void c_vehicle_type_human_plane::update_physics(long vehicle_index, s_havok_vehi
     object_get_velocities(vehicle_index, &linear_velocity, &angular_velocity);
     if (vehicle->unit.m_unit_flags.test(_unit_flag_crouching))
         vehicle->unit.throttle.k = -1.0f;
-    // match: 0xf1cc8: zero-bit rotate preserves 32-bit GPR value
+    // match: 0x101b90: zero-bit rotate preserves 32-bit GPR value
     else if (TEST_BIT(((((_rotl(_rotl(vehicle->unit.control_flags, 0), 0))))), 1))
         vehicle->unit.throttle.k = 1.0f;
     const physics_variable_speed *vertical_speed = &definition->vertical_speed;
@@ -296,7 +296,7 @@ void c_vehicle_type_human_plane::update_physics(long vehicle_index, s_havok_vehi
     havok_vehicle_physics_update(vehicle_index, instance, 0.0f, false, &force, &torque, 0);
 }
 
-// @address 0x35a450 vehicle_type_human_plane_find_exit_point
+// @address 0x370328 vehicle_type_human_plane_find_exit_point
 extern "C" void vehicle_type_human_plane_find_exit_point(long vehicle_index, float distance, float height, float radius, short seat_type, real_point3d *point)
 {
     long type = seat_type;
@@ -346,7 +346,7 @@ static __forceinline void vehicle_type_human_plane_create_effect(
     creation_data.structure_bsp_index = -1;
     effect_new_from_creation_data(&creation_data);
 }
-// @address 0xf3368 vehicle_type_human_plane_create_effects
+// @address 0x103230 vehicle_type_human_plane_create_effects
 extern "C" void vehicle_type_human_plane_create_effects(long vehicle_index, float first_scale, float second_scale)
 {
     object_datum *vehicle = (object_datum *)object_get_and_verify_type(vehicle_index, 2);

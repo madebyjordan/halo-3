@@ -83,7 +83,7 @@ struct s_water_physics_model {
 };
 
 
-// @address 0xadfb8 water_physics_try_and_get_material
+// @address 0xbdd98 water_physics_try_and_get_material
 extern "C" bool water_physics_try_and_get_material(const real_point3d *point, c_global_material_type *material_type, long *material_name)
 {
     s_water_physics_test_sphere_result result;
@@ -103,7 +103,7 @@ extern "C" bool water_physics_try_and_get_material(const real_point3d *point, c_
     }
     return found;
 }
-// @address 0x122710 water_physics_get_depth_at_point
+// @address 0x1325e8 water_physics_get_depth_at_point
 extern "C" float water_physics_get_depth_at_point(const real_point3d *point)
 {
     float depth = -3.4028234663852886e+38f;
@@ -114,7 +114,7 @@ extern "C" float water_physics_get_depth_at_point(const real_point3d *point)
     return depth;
 }
 
-// @address 0x122788 water_physics_handle_impact_effects
+// @address 0x132660 water_physics_handle_impact_effects
 extern "C" void water_physics_handle_impact_effects(long material_effects_index, long user_index, e_effect_type effect_type,
     e_sweetener_size sweetener_size, c_global_material_type material_type, bool underwater,
     const real_point3d *position, const real_vector3d *normal, const real_vector3d *direction,
@@ -143,8 +143,8 @@ static __forceinline void water_physics_vector4_from_point3d(phys_vec4 *vector, 
     vector->m_simd_quad = components.quad;
 }
 
-// @address 0x74b548 g_water_physics_flow_minimum
-// @address 0x74b54c g_water_physics_flow_maximum
+// @address 0x76b580 g_water_physics_flow_minimum
+// @address 0x76b584 g_water_physics_flow_maximum
 extern "C" {
 float g_water_physics_flow_minimum = 0.5f;
 float g_water_physics_flow_maximum = 3.0f;
@@ -172,7 +172,7 @@ static __forceinline float water_physics_plane_distance(const real_plane3d *plan
     return dot_product3d(point, &plane->n) - plane->d;
 }
 
-// @address 0x1b9f00 ?water_physics_test_sphere@@YA_N_NPBTreal_point3d@@MPAUs_water_physics_test_sphere_result@@@Z
+// @address 0x1c9e60 ?water_physics_test_sphere@@YA_N_NPBTreal_point3d@@MPAUs_water_physics_test_sphere_result@@@Z
 bool water_physics_test_sphere(bool point_test, const real_point3d *point, float radius, s_water_physics_test_sphere_result *result)
 {
     bool found = false;
@@ -347,7 +347,7 @@ static __forceinline float water_physics_vector_intersect_plane(const real_point
 }
 static __forceinline void water_physics_instance_get_flow(s_water_physics_instance *instance, real_vector3d *flow);
 
-// @address 0xfbbd0 ?water_physics_test_vector@@YA_NPBTreal_point3d@@PBTreal_vector3d@@PAUs_water_physics_test_vector_result@@@Z
+// @address 0x10ba98 ?water_physics_test_vector@@YA_NPBTreal_point3d@@PBTreal_vector3d@@PAUs_water_physics_test_vector_result@@@Z
 bool water_physics_test_vector(const real_point3d *point, const real_vector3d *vector, s_water_physics_test_vector_result *result)
 {
     bool found = false;
@@ -445,11 +445,11 @@ class phys_rigid_body;
 typedef char water_physics_havok_body_size[(sizeof(c_havok_component::c_rigid_body) == 72) ? 1 : -1];
 #endif
 
-// @rdata 0x82021694
+// @rdata 0x82021784
 static const float k_water_physics_extent_minimum_initial = 3.4028234663852886e+38f;
-// @rdata 0x82022024
+// @rdata 0x82022080
 static const float k_water_physics_extent_maximum_initial = -3.4028234663852886e+38f;
-// @rdata 0x8203385c
+// @rdata 0x82033e58
 static const float k_water_physics_multiple_sphere_minimum_extent = 0.2f;
 static __forceinline real_point3d *rectangle3d_center(const real_rectangle3d *rectangle, real_point3d *center)
 {
@@ -476,7 +476,7 @@ static __forceinline long water_physics_model_rigid_body_count(const c_havok_com
         count = MIN(count, 10);
     return count;
 }
-// @address 0xef198 ?water_physics_model_new@@YA_NJPAUs_water_physics_model@@@Z
+// @address 0xff060 ?water_physics_model_new@@YA_NJPAUs_water_physics_model@@@Z
 bool water_physics_model_new(long object_index, s_water_physics_model *model)
 {
     bool result = false;
@@ -585,13 +585,13 @@ bool water_physics_model_new(long object_index, s_water_physics_model *model)
     return result;
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float k_water_physics_update_one = 1.0f;
-// @rdata 0x82022850
+// @rdata 0x820228ac
 static const float k_water_physics_update_density_delay = 10.0f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_water_physics_update_effect_period = 0.5f;
-// @rdata 0x8202a318
+// @rdata 0x8202a870
 static const float k_water_physics_update_ripple_radius = 40.0f;
 
 static __forceinline long water_physics_impact_index(const c_havok_component *component, long index)
@@ -609,7 +609,7 @@ static __forceinline void water_physics_transform_point(const real_matrix4x3 *ma
 }
 static __forceinline bool water_physics_rigid_body_is_dynamic(const c_havok_component *component, long index, bool exclude_keyframed = true)
 {
-    // match: 0xde760: without this the rigid-body m_data[index] address add swaps operands to add r11,r11,r14
+    // match: 0xee5b0: without this the rigid-body m_data[index] address add swaps operands to add r11,r11,r14
     __assume(index >= 0);
     unsigned long type = component->m_rigid_bodies.m_data[index].m_rigid_body->get_motion_type();
     return type != phys_motion::MOTION_FIXED && (!exclude_keyframed || type != phys_motion::MOTION_KEYFRAMED);
@@ -657,7 +657,7 @@ static __forceinline c_flags_no_init<long, unsigned long, 19> water_physics_upda
 {
     return *(const c_flags_no_init<long, unsigned long, 19> *)&object->physics_flags;
 }
-// @address 0xde760 ?water_physics_update@@YA_NJ@Z
+// @address 0xee5b0 ?water_physics_update@@YA_NJ@Z
 bool water_physics_update(long object_index)
 {
     const s_game_globals *globals = global_game_globals;
@@ -671,10 +671,10 @@ bool water_physics_update(long object_index)
     if (globals && (unsigned char)definition->water_density != 6)
     {
         bool update = false;
-        // match: 0xde760: zero-bit rotate preserves 32-bit GPR value
+        // match: 0xee5b0: zero-bit rotate preserves 32-bit GPR value
         const unsigned long &physics_flags = _rotl(water_physics_update_get_flags(object).get_unsafe(), 0);
         bool was_in_water = (bool)(_rotl(physics_flags, 22) & 1);
-        // match: 0xde760: const reference binding preserves temporary lifetime
+        // match: 0xee5b0: const reference binding preserves temporary lifetime
         const bool &was_static = (bool)(_rotl(physics_flags, 23) & 1);
         if ((!was_static || was_in_water) && (bool)(_rotl(physics_flags, 25) & 1) && object->havok_component_index != -1)
         {
@@ -708,7 +708,7 @@ bool water_physics_update(long object_index)
                     {
                         s_water_physics_model::s_rigid_body *water_rigid_body = model.rigid_bodies.get(rigid_body_index);
                         const long &sphere_count = water_rigid_body->spheres.count_reference();
-                        // match: 0xde760: keep the density-derived factor first in the surface-scale multiplication.
+                        // match: 0xee5b0: keep the density-derived factor first in the surface-scale multiplication.
                         long density_index = (long)_rotl(water_rigid_body->alternate, 0);
                         float in_water_time = TLS_GAME_TIME_GLOBALS->tick_length * (float)MAX(object->physics_reconnect_time, 0);
                         if (in_water_time > k_water_physics_update_density_delay)
@@ -719,7 +719,7 @@ bool water_physics_update(long object_index)
                             real_matrix4x3 transform;
                             float volume = zero;
                             bool buoyant = false;
-                            // match: 0xde760: zero-bit rotate preserves the transform index value.
+                            // match: 0xee5b0: zero-bit rotate preserves the transform index value.
                         component->get_rigid_body_transform((long)_rotl(rigid_body_index, 0), &transform);
                             for (long sphere_index = 0; sphere_index < sphere_count; sphere_index++)
                             {
@@ -763,7 +763,7 @@ bool water_physics_update(long object_index)
                                             component->get_rigid_body_linear_velocity_at_point(rigid_body_index, &velocity, &center);
                                             subtract_vectors3d(&velocity, &result.flow, &velocity);
                                             float fraction = result.fraction;
-                                            // match: 0xde760: zero-bit rotate preserves 32-bit GPR value
+                                            // match: 0xee5b0: zero-bit rotate preserves 32-bit GPR value
                                             const unsigned long &apply_buoyancy = _rotl((unsigned long)buoyant, 0);
                                             if (apply_buoyancy || (apply_drag && !static_object && !destroyed))
                                             {
@@ -896,7 +896,7 @@ bool water_physics_update(long object_index)
 
 extern "C" {
 }
-// @rdata 0x82039798..0x820397c8
+// @rdata 0x82039d94..0x82039dc4
 static const float k_water_ripple_depth_limits[3] = { 0.05f, 0.1f, 0.3f };
 static const float k_water_ripple_min_rates[3] = { 6.2f, 8.5f, 12.5f };
 static const float k_water_ripple_max_rates[3] = { 12.0f, 15.0f, 25.0f };
@@ -908,7 +908,7 @@ static __forceinline const s_object_definition *water_physics_object_definition_
     long definition_index = object_get(object_index)->definition_index;
     return (const s_object_definition *)tag_get('obje', definition_index);
 }
-// @address 0x1ba530 water_physics_test_ripple_spawn
+// @address 0x1ca490 water_physics_test_ripple_spawn
 extern "C" unsigned char water_physics_test_ripple_spawn(
     const s_water_physics_model *model, long object_index, float depth, float speed, long sequence, long scale)
 {

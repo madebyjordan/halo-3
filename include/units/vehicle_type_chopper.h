@@ -35,7 +35,7 @@ public:
     void update_physics(long vehicle_index, s_havok_vehicle_physics_instance *instance);
     private:
     void update_damping(long vehicle_index, struct s_havok_vehicle_physics_instance *instance);
-    // match: 0x378a28: static form drops the unused this parameter; March declares it non-static.
+    // match: 0x38e948: static form drops the unused this parameter; March declares it non-static.
     static void update_boost(long vehicle_index, s_havok_vehicle_physics_instance *instance);
 };
 

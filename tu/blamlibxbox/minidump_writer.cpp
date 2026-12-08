@@ -53,8 +53,8 @@ struct s_minidump_thread;
 
 
 #if defined(_MSC_VER) && !defined(__clang__)
-// match: 0x2a7020: a hand-written PowerPC body.
-// @address 0x2a7020 minidump_writer_get_caller_address
+// match: 0x2bc960: a hand-written PowerPC body.
+// @address 0x2bc960 minidump_writer_get_caller_address
 extern "C" __declspec(naked) int minidump_writer_get_caller_address()
 {
     __asm {
@@ -80,7 +80,7 @@ extern "C" int minidump_writer_get_caller_address()
 }
 #endif
 
-// @address 0x2a7788 minidump_writer_write_system_info
+// @address 0x2bd0c8 minidump_writer_write_system_info
 extern "C" bool minidump_writer_write_system_info(s_minidump_writer *writer)
 {
     bool result = false;
@@ -114,7 +114,7 @@ static bool minidump_writer_write_thread_list_header(s_minidump_writer *writer, 
     return result;
 }
 
-// @address 0x2a78f0 minidump_writer_write_thread_list
+// @address 0x2bd230 minidump_writer_write_thread_list
 extern "C" bool minidump_writer_write_thread_list(s_minidump_writer *writer)
 {
     bool result = false;
@@ -169,7 +169,7 @@ static __forceinline bool minidump_writer_add_memory_range(s_minidump_writer *wr
     return result;
 }
 
-// @address 0x2a7b80 minidump_writer_write_thread_entries
+// @address 0x2bd4c0 minidump_writer_write_thread_entries
 extern "C" bool minidump_writer_write_thread_entries(s_minidump_writer *writer, s_thread_information *threads, long thread_count)
 {
     bool result = false;
@@ -208,7 +208,7 @@ extern "C" bool minidump_writer_write_thread_entries(s_minidump_writer *writer, 
     return result;
 }
 
-// @address 0x2a7d08 minidump_writer_write_thread_contexts
+// @address 0x2bd648 minidump_writer_write_thread_contexts
 extern "C" bool minidump_writer_write_thread_contexts(s_minidump_writer *writer, const s_thread_information *threads, long thread_count)
 {
     bool result = false;
@@ -238,7 +238,7 @@ extern "C" bool minidump_writer_write_thread_contexts(s_minidump_writer *writer,
     return result;
 }
 
-// @address 0x2a7df8 minidump_writer_write_module_list
+// @address 0x2bd738 minidump_writer_write_module_list
 extern "C" bool minidump_writer_write_module_list(s_minidump_writer *writer)
 {
     bool result = false;
@@ -273,7 +273,7 @@ extern "C" bool minidump_writer_write_module_list(s_minidump_writer *writer)
     return result;
 }
 
-// @address 0x2a7fd8 minidump_writer_write_module_names
+// @address 0x2bd918 minidump_writer_write_module_names
 extern "C" bool minidump_writer_write_module_names(s_minidump_writer *writer)
 {
     unsigned long index = 0;
@@ -303,7 +303,7 @@ extern "C" bool minidump_writer_write_module_names(s_minidump_writer *writer)
     return result;
 }
 
-// @address 0x2a80b8 minidump_writer_write_exception_stream
+// @address 0x2bd9f8 minidump_writer_write_exception_stream
 extern "C" bool minidump_writer_write_exception_stream(s_minidump_writer *writer)
 {
     bool result = false;
@@ -321,7 +321,7 @@ extern "C" bool minidump_writer_write_exception_stream(s_minidump_writer *writer
     return result;
 }
 
-// @address 0x2a81b8 minidump_writer_write_version_block
+// @address 0x2bdaf8 minidump_writer_write_version_block
 extern "C" bool minidump_writer_write_version_block(s_minidump_writer *writer)
 {
     bool result = false;
@@ -345,7 +345,7 @@ extern "C" bool minidump_writer_write_version_block(s_minidump_writer *writer)
     return result;
 }
 
-// @address 0x2a99f8 minidump_writer_write_string
+// @address 0x2bf338 minidump_writer_write_string
 extern "C" bool minidump_writer_write_string(s_minidump_writer *writer, const char *name)
 {
     bool result = false;
@@ -374,7 +374,7 @@ extern "C" bool minidump_writer_write_string(s_minidump_writer *writer, const ch
     return result;
 }
 
-// @address 0x2a9d18 minidump_writer_initialize_exception_stream
+// @address 0x2bf658 minidump_writer_initialize_exception_stream
 extern "C" void minidump_writer_initialize_exception_stream(s_minidump_writer *writer, MINIDUMP_EXCEPTION_STREAM *stream)
 {
     if (stream == NULL)
@@ -392,7 +392,7 @@ extern "C" void minidump_writer_initialize_exception_stream(s_minidump_writer *w
     stream->thread_context.rva = rva;
 }
 
-// @address 0x2a9df8 minidump_writer_add_directory_entry
+// @address 0x2bf738 minidump_writer_add_directory_entry
 extern "C" void minidump_writer_add_directory_entry(s_minidump_writer *writer, long rva, long data_size, long stream_type)
 {
     if (writer->entry_count < 8)
@@ -407,7 +407,7 @@ extern "C" void minidump_writer_add_directory_entry(s_minidump_writer *writer, l
 struct s_main_block_writer;
 struct s_main_block_writer;
 
-// @address 0x2a8310 minidump_writer_write_memory_list
+// @address 0x2bdc50 minidump_writer_write_memory_list
 extern "C" int minidump_writer_write_memory_list(s_minidump_writer *writer)
 {
     int result = 0;

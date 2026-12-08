@@ -1,32 +1,32 @@
 // hkinternal/hkRagdollConstraintData.obj: from the records 0x683158 0x683170 0x683180 0x683198 0x6831a0 0x6831a8 0x683260 0x683270 0x683278 0x683288 0x683290 0x6832a0 0x6832b0 0x6832b8 0x683438 0x6835b8 0x6835e0 0x683608 0x6836b8 0x6836e0 0x6836f0 0x683718 0x683780 0x6837a0 0x6837b0 0x6839b8 0x683b60 0x683c50
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x683158 ?destroy_loaded_ragdoll_data@@YAXPAX@Z
-// @address 0x683170 ?get_constraint_info@phys_ragdoll_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
-// @address 0x683198 ?set_max_friction_torque@phys_ragdoll_data@@QAAXM@Z
-// @address 0x6831a0 ?get_twist_motor@phys_ragdoll_data@@QBAPAVphys_motor@@XZ
-// @address 0x6831a8 ?set_hinge_motor@phys_ragdoll_data@@QAAXW4motor_slot@1@PAVphys_motor@@@Z
-// @address 0x683260 ?set_twist_motor@phys_ragdoll_data@@QAAXPAVphys_motor@@@Z
-// @address 0x683270 ?get_cone_motor@phys_ragdoll_data@@QBAPAVphys_motor@@XZ
-// @address 0x683278 ?set_cone_motor@phys_ragdoll_data@@QAAXPAVphys_motor@@@Z
-// @address 0x683288 ?get_plane_motor@phys_ragdoll_data@@QBAPAVphys_motor@@XZ
-// @address 0x683290 ?set_plane_motor@phys_ragdoll_data@@QAAXPAVphys_motor@@@Z
-// @address 0x6832a0 ?are_motors_active@phys_ragdoll_data@@QBA?AVphys_bool@@XZ
-// @address 0x6832b0 ?get_type_id@phys_ragdoll_data@@UBAHXZ
-// @address 0x683608 ??1phys_ragdoll_data@@UAA@XZ
-// @address 0x6836b8 ?set_ragdoll_target@phys_ragdoll_data@@QAAXABVphys_mat3@@@Z
-// @address 0x6836e0 ?set_target_from_relative_frame@phys_ragdoll_data@@QAAXABVphys_rotation@@@Z
-// @address 0x683718 ?set_motors_active@phys_ragdoll_data@@QAAXPAVphys_constraint@@Vphys_bool@@@Z
-// @address 0x6837a0 ?get_ragdoll_data_vtable@@YAPBXXZ
+// @address 0x699478 ?destroy_loaded_ragdoll_data@@YAXPAX@Z
+// @address 0x699490 ?get_constraint_info@phys_ragdoll_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
+// @address 0x6994b8 ?set_max_friction_torque@phys_ragdoll_data@@QAAXM@Z
+// @address 0x6994c0 ?get_twist_motor@phys_ragdoll_data@@QBAPAVphys_motor@@XZ
+// @address 0x6994c8 ?set_hinge_motor@phys_ragdoll_data@@QAAXW4motor_slot@1@PAVphys_motor@@@Z
+// @address 0x699580 ?set_twist_motor@phys_ragdoll_data@@QAAXPAVphys_motor@@@Z
+// @address 0x699590 ?get_cone_motor@phys_ragdoll_data@@QBAPAVphys_motor@@XZ
+// @address 0x699598 ?set_cone_motor@phys_ragdoll_data@@QAAXPAVphys_motor@@@Z
+// @address 0x6995a8 ?get_plane_motor@phys_ragdoll_data@@QBAPAVphys_motor@@XZ
+// @address 0x6995b0 ?set_plane_motor@phys_ragdoll_data@@QAAXPAVphys_motor@@@Z
+// @address 0x6995c0 ?are_motors_active@phys_ragdoll_data@@QBA?AVphys_bool@@XZ
+// @address 0x6995d0 ?get_type_id@phys_ragdoll_data@@UBAHXZ
+// @address 0x699928 ??1phys_ragdoll_data@@UAA@XZ
+// @address 0x6999d8 ?set_ragdoll_target@phys_ragdoll_data@@QAAXABVphys_mat3@@@Z
+// @address 0x699a00 ?set_target_from_relative_frame@phys_ragdoll_data@@QAAXABVphys_rotation@@@Z
+// @address 0x699a38 ?set_motors_active@phys_ragdoll_data@@QAAXPAVphys_constraint@@Vphys_bool@@@Z
+// @address 0x699ac0 ?get_ragdoll_data_vtable@@YAPBXXZ
 #include "phys/phys_base_types.h"
 #include "physics/havok_halo_external.h"
 #include "phys/phys_math.h"
 #include "phys/phys_object.h"
-// @address 0x683c50 ??_Gphys_ragdoll_data@@UAAPAXI@Z
-// @address 0x6835b8 ?get_constraint_frame_a@phys_ragdoll_data@@QBAXAAVphys_mat3@@@Z
-// @address 0x6835e0 ?get_constraint_frame_b@phys_ragdoll_data@@QBAXAAVphys_mat3@@@Z
-// @address 0x6836f0 ?get_ragdoll_target@phys_ragdoll_data@@QAAXAAVphys_mat3@@@Z
-// @address 0x683780 ?fixup_loaded_ragdoll_data@@YAXPAX@Z
+// @address 0x699f70 ??_Gphys_ragdoll_data@@UAAPAXI@Z
+// @address 0x6998d8 ?get_constraint_frame_a@phys_ragdoll_data@@QBAXAAVphys_mat3@@@Z
+// @address 0x699900 ?get_constraint_frame_b@phys_ragdoll_data@@QBAXAAVphys_mat3@@@Z
+// @address 0x699a10 ?get_ragdoll_target@phys_ragdoll_data@@QAAXAAVphys_mat3@@@Z
+// @address 0x699aa0 ?fixup_loaded_ragdoll_data@@YAXPAX@Z
 #include "phys/phys_thread_memory.h"
 #include <vectorintrinsics.h>
 #include <math.h>
@@ -45,7 +45,7 @@ struct phys_atom;
 #include "phys/phys_atoms.h"
 #include "phys/phys_ragdoll_data.h"
 #include "phys/phys_vec4_util.h"
-// @address 0x7ceb79 g_phys_ragdoll_flying_colors
+// @address 0x7efbf9 g_phys_ragdoll_flying_colors
 char g_phys_ragdoll_flying_colors;
 #include "phys/phys_solver_check.h"
 #include "phys/phys_memory_class.h"
@@ -62,7 +62,7 @@ void phys_ragdoll_data::get_constraint_info(phys_constraint_data::constraint_inf
     gather_constraint_info(m_data_atoms.get_atoms(), m_data_atoms.get_size_of_all_atoms(), info);
 }
 
-// @address 0x683180 ?get_runtime_info@phys_ragdoll_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
+// @address 0x6994a0 ?get_runtime_info@phys_ragdoll_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
 void phys_ragdoll_data::get_runtime_info(phys_bool, phys_constraint_data::runtime_info &out) const
 {
     out.m_solver_result_count = 12;
@@ -212,7 +212,7 @@ const void *get_ragdoll_data_vtable()
 }
 
 
-// @address 0x6837b0 ??0phys_ragdoll_data@@QAA@XZ
+// @address 0x699ad0 ??0phys_ragdoll_data@@QAA@XZ
 phys_ragdoll_data::phys_ragdoll_data()
 {
     if (g_phys_ragdoll_flying_colors == 0) {
@@ -257,7 +257,7 @@ phys_ragdoll_data::phys_ragdoll_data()
     m_data_atoms.m_planes_limit.m_ang_limits_tau_factor = 0.8f;
 }
 
-// @address 0x683438 ?is_valid_aabb@phys_ragdoll_data@@UBA?AVphys_bool@@XZ
+// @address 0x699758 ?is_valid_aabb@phys_ragdoll_data@@UBA?AVphys_bool@@XZ
 phys_bool phys_ragdoll_data::is_valid_aabb() const
 {
     phys_bool valid = true;
@@ -271,7 +271,7 @@ phys_bool phys_ragdoll_data::is_valid_aabb() const
     return valid;
 }
 
-// @address 0x6832b8 ?set_in_body_space@phys_ragdoll_data@@QAAXABVphys_vec4@@00000@Z
+// @address 0x6995d8 ?set_in_body_space@phys_ragdoll_data@@QAAXABVphys_vec4@@00000@Z
 void phys_ragdoll_data::set_in_body_space(const phys_vec4 &joint_pivot_a, const phys_vec4 &joint_pivot_b, const phys_vec4 &plane_axis_a,
     const phys_vec4 &plane_axis_b, const phys_vec4 &twist_axis_a, const phys_vec4 &twist_axis_b)
 {
@@ -290,7 +290,7 @@ void phys_ragdoll_data::set_in_body_space(const phys_vec4 &joint_pivot_a, const 
     m_data_atoms.m_ragdoll_motors.m_target_frame_a_in_b = m_data_atoms.m_transform_atom.m_transform_b.get_rotation();
 }
 
-// @address 0x6839b8 ?set_in_world_space@phys_ragdoll_data@@QAAXABVphys_transform@@0ABVphys_vec4@@11@Z
+// @address 0x699cd8 ?set_in_world_space@phys_ragdoll_data@@QAAXABVphys_transform@@0ABVphys_vec4@@11@Z
 void phys_ragdoll_data::set_in_world_space(const phys_transform &body_a_transform, const phys_transform &body_b_transform, const phys_vec4 &pivot,
     const phys_vec4 &twist_axis_world, const phys_vec4 &plane_axis_world)
 {
@@ -310,7 +310,7 @@ void phys_ragdoll_data::set_in_world_space(const phys_transform &body_a_transfor
 extern "C" {
 
 }
-// @address 0x683b60 ?set_asymmetric_cone_angle@phys_ragdoll_data@@QAAXMM@Z
+// @address 0x699e80 ?set_asymmetric_cone_angle@phys_ragdoll_data@@QAAXMM@Z
 void phys_ragdoll_data::set_asymmetric_cone_angle(float min_cone_angle, float max_cone_angle)
 {
     float cone_center = (max_cone_angle + min_cone_angle) * 0.5f;

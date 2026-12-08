@@ -3,10 +3,10 @@
 #include "interface/gui_widget.h"
 #include "interface/gui_data.h"
 #include "interface/gui_screens/start_menu/gui_start_menu_hq_transfers.h"
-// @address 0x52020 ??_7c_gui_transfers_selected_item_datasource@@6B@
-// @address 0x4b4128 ?get_column_names@c_gui_transfers_selected_item_datasource@@UAAXQAJPAJ@Z
-// @address 0x4b8d68 ?initialize@c_gui_transfers_selected_item_datasource@@UAA_NJ@Z
-// @address 0x4b8f48 ?handle_list_item_chosen@c_gui_start_menu_hq_transfers_item_selected@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x52800 ??_7c_gui_transfers_selected_item_datasource@@6B@
+// @address 0x4d0af8 ?get_column_names@c_gui_transfers_selected_item_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d0b18 ?initialize@c_gui_transfers_selected_item_datasource@@UAA_NJ@Z
+// @address 0x4d0cf8 ?handle_list_item_chosen@c_gui_start_menu_hq_transfers_item_selected@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -27,7 +27,7 @@ enum e_transfer_menu_string_id
     _transfer_menu_prioritize = 0x1029b
 };
 
-// @address 0x4b8d60 ?get_current_item_count_internal@c_gui_transfers_selected_item_datasource@@MAAJXZ
+// @address 0x4d0af0 ?get_current_item_count_internal@c_gui_transfers_selected_item_datasource@@MAAJXZ
 long c_gui_transfers_selected_item_datasource::get_current_item_count_internal()
 {
     return item_count;
@@ -56,7 +56,7 @@ void c_gui_transfers_selected_item_datasource::get_column_names(long *const colu
     (*column_count)++;
 }
 
-// @address 0x4b8dc8 ?get_string_id_value@c_gui_transfers_selected_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x4d0b78 ?get_string_id_value@c_gui_transfers_selected_item_datasource@@UAA_NJJPAJ@Z
 bool c_gui_transfers_selected_item_datasource::get_string_id_value(long element_handle, long value_name, long *out_value)
 {
     bool result = false;
@@ -67,7 +67,7 @@ bool c_gui_transfers_selected_item_datasource::get_string_id_value(long element_
     return result;
 }
 
-// @address 0x4b8e08 ?initialize_datasource@c_gui_start_menu_hq_transfers_item_selected@@UAAXXZ
+// @address 0x4d0bb8 ?initialize_datasource@c_gui_start_menu_hq_transfers_item_selected@@UAAXXZ
 void c_gui_start_menu_hq_transfers_item_selected::initialize_datasource()
 {
     gui_screen_widget_initialize_datasource(this);
@@ -85,7 +85,7 @@ void c_gui_start_menu_hq_transfers_item_selected::initialize_datasource()
     }
 }
 
-// @address 0x4b8ef0 ?update@c_gui_start_menu_hq_transfers_item_selected@@UAAXK@Z
+// @address 0x4d0ca0 ?update@c_gui_start_menu_hq_transfers_item_selected@@UAAXK@Z
 void c_gui_start_menu_hq_transfers_item_selected::update(unsigned long current_milliseconds)
 
 {

@@ -5,7 +5,7 @@
 // @compiler xdk6021
 #include "interface/gui_selected_items_map_dependencies.h"
 #include "interface/file_share_category_dependencies.h"
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x8c3f05 g_utility_drive_mounted
 #include "memory/static_arrays.h"
 #include <string.h>
 #include <stdlib.h>
@@ -14,31 +14,31 @@
 #include "main/levels_map_datum_types.h"
 #include "main/levels_globals.h"
 #include "interface/gui_screens/start_menu/panes/game_editor/start_menu_game_editor.h"
-// @address 0x4ee148 ?game_variant_category_sort_proc@@YAHPBX0@Z
-// @address 0x1bfe40 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
-// @address 0x1bfeb8 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
-// @address 0x4ebd48 ?initialize@c_gui_map_category_datasource@@UIAA_NJ@Z
-// @address 0x4ebf68 ?get_text_value@c_gui_map_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
-// @address 0x4ec3b0 ??4c_gui_map_selected_item@@QAAAAV0@ABV0@@Z
-// @address 0x4ec978 ?begin_saved_game_files_enumeration@c_gui_map_subitem_selectable_item_datasource@@IAAXJW4e_map_id@@@Z
-// @address 0x4ecb08 ?begin_autosave_queue_enumeration@c_gui_map_subitem_selectable_item_datasource@@IAAXJW4e_map_id@@@Z
-// @address 0x4ec0c8 ??0c_gui_map_subitem_selectable_item_datasource@@QAA@XZ
-// @address 0x491d68 ??0c_gui_simple_selected_item@@QAA@W4e_gui_selected_item_type@@PB_W1W4e_special_item_type@c_gui_selected_item@@W4e_gui_selected_item_location@@JJ@Z
-// @address 0x4ec498 ?begin_enumeration@c_gui_map_subitem_selectable_item_datasource@@IAAXJW4e_map_id@@@Z
-// @address 0x4ebcc8 ?get_file_path@c_gui_map_selected_item@@UBA_NPADJ@Z
-// @address 0x4ec968 ?get_current_item_count_internal@c_gui_map_subitem_selectable_item_datasource@@MAAJXZ
-// @address 0x4ec0a0 ?get_string_id_value@c_gui_map_category_datasource@@UAA_NJJPAJ@Z
-// @address 0x4ec930 ?get_gui_selected_item@c_gui_map_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
-// @address 0x4ebf60 ?get_current_item_count_internal@c_gui_map_category_datasource@@MAAJXZ
-// @address 0x4ec448 ?cancel@c_gui_map_subitem_selectable_item_datasource@@QAAXXZ
-// @address 0x4ec258 ?initialize@c_gui_map_subitem_selectable_item_datasource@@UAA_NJW4e_map_id@@W4e_controller_index@@@Z
-// @address 0x4ecca0 ?is_enumerating@c_gui_map_subitem_selectable_item_datasource@@QAAJXZ
-// @address 0x4ec5e8 ?get_integer_value@c_gui_map_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x4ec4b0 ?get_column_names@c_gui_map_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
-// @address 0x4ec848 ?get_string_id_value@c_gui_map_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
-// @address 0x1aea50 ?file_location_get_full_path@@YAXFPBDPADJ@Z
-// @address 0x58e5c0 memset
-// @address 0x284b30 content_catalogue_item_metadata_matches
+// @address 0x506988 ?game_variant_category_sort_proc@@YAHPBX0@Z
+// @address 0x1cfcc8 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
+// @address 0x1cfd40 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
+// @address 0x505b50 ?initialize@c_gui_map_category_datasource@@UIAA_NJ@Z
+// @address 0x505d70 ?get_text_value@c_gui_map_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x5061b8 ??4c_gui_map_selected_item@@QAAAAV0@ABV0@@Z
+// @address 0x506648 ?begin_saved_game_files_enumeration@c_gui_map_subitem_selectable_item_datasource@@IAAXJW4e_map_id@@@Z
+// @address 0x5067d8 ?begin_autosave_queue_enumeration@c_gui_map_subitem_selectable_item_datasource@@IAAXJW4e_map_id@@@Z
+// @address 0x505ed0 ??0c_gui_map_subitem_selectable_item_datasource@@QAA@XZ
+// @address 0x4a8fe0 ??0c_gui_simple_selected_item@@QAA@W4e_gui_selected_item_type@@PB_W1W4e_special_item_type@c_gui_selected_item@@W4e_gui_selected_item_location@@JJ@Z
+// @address 0x5062a0 ?begin_enumeration@c_gui_map_subitem_selectable_item_datasource@@IAAXJW4e_map_id@@@Z
+// @address 0x505ad0 ?get_file_path@c_gui_map_selected_item@@UBA_NPADJ@Z
+// @address 0x506638 ?get_current_item_count_internal@c_gui_map_subitem_selectable_item_datasource@@MAAJXZ
+// @address 0x505ea8 ?get_string_id_value@c_gui_map_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x506600 ?get_gui_selected_item@c_gui_map_subitem_selectable_item_datasource@@UBAPBVc_gui_selected_item@@J@Z
+// @address 0x505d68 ?get_current_item_count_internal@c_gui_map_category_datasource@@MAAJXZ
+// @address 0x506250 ?cancel@c_gui_map_subitem_selectable_item_datasource@@QAAXXZ
+// @address 0x506060 ?initialize@c_gui_map_subitem_selectable_item_datasource@@UAA_NJW4e_map_id@@W4e_controller_index@@@Z
+// @address 0x506970 ?is_enumerating@c_gui_map_subitem_selectable_item_datasource@@QAAJXZ
+// @address 0x5062b8 ?get_integer_value@c_gui_map_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x507768 ?get_column_names@c_gui_map_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
+// @address 0x506518 ?get_string_id_value@c_gui_map_subitem_selectable_item_datasource@@UAA_NJJPAJ@Z
+// @address 0x1bea30 ?file_location_get_full_path@@YAXFPBDPADJ@Z
+// @address 0x5a4760 memset
+// @address 0x295f80 content_catalogue_item_metadata_matches
 #include <ppcintrinsics.h>
 #include "interface/gui_selected_items_game_variant.h"
 #include "interface/gui_selected_items_hopper.h"
@@ -62,8 +62,8 @@
 #include <wchar.h>
 #include "cseries/async_block.h"
 #include "saved_games/content_catalogue_lookup.h"
-// @address 0x58e090 memcpy
-// @address 0x58f528 wcscmp
+// @address 0x5a4230 memcpy
+// @address 0x5a56c8 wcscmp
 
 // The indexed entry (680 bytes each, from 272) when the index is in range, else null.
 
@@ -76,9 +76,9 @@ class c_gui_selected_item;
 
 #include "interface/gui_selected_item.h"
 #include "interface/gui_selected_items.h"
-// @address 0x565d8 ??_7c_gui_map_selected_item@@6B@
-// @address 0x4ec1a8 ??_Gc_gui_map_subitem_selectable_item_datasource@@UAAPAXI@Z
-// @address 0x4ec1a8 ??_Ec_gui_map_subitem_selectable_item_datasource@@UAAPAXI@Z
+// @address 0x574c0 ??_7c_gui_map_selected_item@@6B@
+// @address 0x505fb0 ??_Gc_gui_map_subitem_selectable_item_datasource@@UAAPAXI@Z
+// @address 0x505fb0 ??_Ec_gui_map_subitem_selectable_item_datasource@@UAAPAXI@Z
 #include "interface/gui_simple_selected_item.h"
 typedef char c_gui_simple_selected_item_size[(sizeof(void *) != 4 || ((sizeof(c_gui_simple_selected_item) == 0x190))) ? 1 : -1];
 typedef char c_gui_map_selected_item_size[(sizeof(void *) != 4 || ((sizeof(c_gui_map_selected_item) == 0x2a8))) ? 1 : -1];
@@ -151,7 +151,7 @@ bool c_gui_map_selected_item::get_file_path(char *buffer, long size) const
 }
 
 // 0x4ebd48
-// match: 0x4ebd48: restrict-qualified this preserves the flag-load scheduling.
+// match: 0x505b50: restrict-qualified this preserves the flag-load scheduling.
 bool c_gui_map_category_datasource::initialize(long mode) __restrict
 {
     this->m_name = mode;
@@ -191,7 +191,7 @@ bool c_gui_map_category_datasource::initialize(long mode) __restrict
 }
 
 // 0x4ebf60
-// @address 0x4f4038 ?get_column_names@c_gui_map_category_datasource@@UAAXQAJPAJ@Z
+// @address 0x50a118 ?get_column_names@c_gui_map_category_datasource@@UAAXQAJPAJ@Z
 void c_gui_map_category_datasource::get_column_names(long *const names, long *count)
 {
     *count = 0;
@@ -286,7 +286,7 @@ void c_gui_map_subitem_selectable_item_datasource::get_column_names(long *const 
 }
 
 // 0x4ec7c0: the entry's display text comes from its metadata block through the saved-files formatter.
-// @address 0x4ec7c0 ?get_text_value@c_gui_map_subitem_selectable_item_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x506490 ?get_text_value@c_gui_map_subitem_selectable_item_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_map_subitem_selectable_item_datasource::get_text_value(long element_handle, long value_name, c_static_wchar_string<1024> *value)
 {
     bool result = false;
@@ -467,7 +467,7 @@ void c_gui_map_subitem_selectable_item_datasource::begin_autosave_queue_enumerat
 }
 
 // The hopper subitem columns fold onto the same bytes: one copy serves both.
-// @address 0x4f3930 ?get_column_names@c_gui_hopper_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
+// @address 0x50a5c0 ?get_column_names@c_gui_hopper_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
 void c_gui_hopper_subitem_selectable_item_datasource::get_column_names(long *const names, long *count)
 {
     *count = 0;
@@ -477,7 +477,7 @@ void c_gui_hopper_subitem_selectable_item_datasource::get_column_names(long *con
 
 // The level subitem columns (March gui_selected_items_level.obj 0x83727c68: title 710, description 711)
 // fold onto the same bytes as the game-variant and hopper copies above.
-// @address 0x4f3930 ?get_column_names@c_gui_level_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
+// @address 0x50a5c0 ?get_column_names@c_gui_level_subitem_selectable_item_datasource@@UAAXQAJPAJ@Z
 void c_gui_level_subitem_selectable_item_datasource::get_column_names(long *const names, long *count)
 {
     *count = 0;
@@ -485,7 +485,7 @@ void c_gui_level_subitem_selectable_item_datasource::get_column_names(long *cons
     names[(*count)++] = _string_id_description;
 }
 
-// @address 0x4eb9e0 ??0c_gui_map_selected_item@@QAA@PBUs_gui_selected_items_block@@W4e_gui_selected_item_location@@JPBUs_file_reference@@JJEE@Z
+// @address 0x5057e8 ??0c_gui_map_selected_item@@QAA@PBUs_gui_selected_items_block@@W4e_gui_selected_item_location@@JPBUs_file_reference@@JJEE@Z
 c_gui_map_selected_item::c_gui_map_selected_item(const s_gui_selected_items_block *metadata, e_gui_selected_item_location location,
     long controller_index, const s_file_reference *file, long sort_order, long, unsigned char enabled, unsigned char corrupt) :
     c_gui_simple_selected_item(_gui_selected_item_map, metadata, location, enabled, corrupt)
@@ -625,7 +625,7 @@ bool c_gui_map_subitem_selectable_item_datasource::get_integer_value(long elemen
     return result;
 }
 
-// @address 0x4eccb8 ?map_selected_item_sort_proc@@YAHPBX0@Z
+// @address 0x5069b8 ?map_selected_item_sort_proc@@YAHPBX0@Z
 int map_selected_item_sort_proc(const void *a, const void *b)
 {
     int result = 0;
@@ -653,7 +653,7 @@ inline s_gui_map_saved_game_queue::~s_gui_map_saved_game_queue()
     async_block_until_done(&done, simple_yield_function, 1, 0, 0, 0);
 }
 
-// @address 0x4ebfd8 ?get_integer_value@c_gui_map_category_datasource@@UAA_NJJPAJ@Z
+// @address 0x505de0 ?get_integer_value@c_gui_map_category_datasource@@UAA_NJJPAJ@Z
 bool c_gui_map_category_datasource::get_integer_value(long element_handle, long value_name, long * value)
 {
     bool result = false;

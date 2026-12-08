@@ -159,7 +159,7 @@ public:
 
     __forceinline void release_memory() {
         if ((m_capacity_and_flags & PHYS_ARRAY_DONT_DEALLOCATE_FLAG) == 0) {
-            // match: 0xfbbd0, 0x6520d8: retain this capacity local; the direct getter changes instructions in both callers.
+            // match: 0x10ba98, 0x668358: retain this capacity local; the direct getter changes instructions in both callers.
             int capacity = m_capacity_and_flags & PHYS_ARRAY_CAPACITY_MASK;
             phys_thread_memory::get_singleton_instance().free_chunk(
                 m_data, capacity * static_cast<int>(sizeof(T)), PHYS_MEM_ARRAY);
@@ -322,7 +322,7 @@ public:
     }
 
     // March 0x83539698: keep the element reference, then increment the size and return it.
-    // match: 0x67e120: the named reference preserves the inlined overlap-test scheduling.
+    // match: 0x694440: the named reference preserves the inlined overlap-test scheduling.
     __forceinline T &expand_one() {
         if (m_size == (m_capacity_and_flags & PHYS_ARRAY_CAPACITY_MASK)) {
             phys_array_util::grow_array_storage(this, static_cast<int>(sizeof(T)));
@@ -375,7 +375,7 @@ public:
         : m_data(buffer), m_size(size), m_capacity_and_flags(capacity | PHYS_ARRAY_DONT_DEALLOCATE_FLAG) {}
 };
 
-// match: 0x6ae030: xdk5632 Havok 4.5 releaseMemory calls getCapacity() inside deallocateChunk without the local kept above for xdk6130.
+// match: 0x6c4350: xdk5632 Havok 4.5 releaseMemory calls getCapacity() inside deallocateChunk without the local kept above for xdk6130.
 template <>
 __forceinline void phys_array<phys_bool>::release_memory() {
     if ((m_capacity_and_flags & PHYS_ARRAY_DONT_DEALLOCATE_FLAG) == 0) {

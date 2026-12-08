@@ -5,22 +5,22 @@
 #include "shell/shell.h"
 #include "saved_games/game_content_types.h"
 #include <string.h>
-// @address 0x2f6830 ?get_display_name@s_content_item@@QBAPA_WPA_WJ@Z
-// @address 0x2f6f20 content_item_get_string_length
-// @address 0x2f6bd0 content_item_try_and_get_metadata
-// @address 0x2f6270 content_item_delete_container
-// @address 0x2f61f8 ?create_from_enumeration@s_content_item@@IAAXW4e_game_content_type@@PAVc_content_catalogue@@PBU_XCONTENT_DATA@@@Z
-// @address 0x2f6348 ?flush@s_content_item@@IAA_N_N@Z
-// @address 0x2f6900 ?get_directory_reference@s_content_item@@QAA_NPAUs_file_reference@@@Z
-// @address 0x2f6ac8 ?get_container_full_path@s_content_item@@QBAPBDPADJ_N@Z
-// @address 0x846a8 ?internal_critical_section_enter@@YAXJ@Z
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0x1aec40 ?file_reference_create_from_path@@YAPAUs_file_reference@@PAU1@PBD_N@Z
-// @address 0x2f63e8 ?open@s_content_item@@QAA_N_N0J0@Z
-// @address 0x2f6640 ?close@s_content_item@@QAAX_N@Z
-// @address 0x2f69b8 ?get_file_reference@s_content_item@@QBA_NPAUs_file_reference@@@Z
-// @address 0x1e84a8 ?game_content_type_to_saved_game_file_type@@YA?AW4e_saved_game_file_type@@W4e_game_content_type@@@Z
-// @address 0x20e6a0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
+// @address 0x30c6b8 ?get_display_name@s_content_item@@QBAPA_WPA_WJ@Z
+// @address 0x30cda8 content_item_get_string_length
+// @address 0x30ca58 content_item_try_and_get_metadata
+// @address 0x30c128 content_item_delete_container
+// @address 0x30c0b0 ?create_from_enumeration@s_content_item@@IAAXW4e_game_content_type@@PAVc_content_catalogue@@PBU_XCONTENT_DATA@@@Z
+// @address 0x30c298 ?flush@s_content_item@@IAA_N_N@Z
+// @address 0x30c788 ?get_directory_reference@s_content_item@@QAA_NPAUs_file_reference@@@Z
+// @address 0x30c950 ?get_container_full_path@s_content_item@@QBAPBDPADJ_N@Z
+// @address 0x946a8 ?internal_critical_section_enter@@YAXJ@Z
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0x1bec20 ?file_reference_create_from_path@@YAPAUs_file_reference@@PAU1@PBD_N@Z
+// @address 0x30c338 ?open@s_content_item@@QAA_N_N0J0@Z
+// @address 0x30c128 ?close@s_content_item@@QAAX_N@Z
+// @address 0x30c840 ?get_file_reference@s_content_item@@QBA_NPAUs_file_reference@@@Z
+// @address 0x1f8970 ?game_content_type_to_saved_game_file_type@@YA?AW4e_saved_game_file_type@@W4e_game_content_type@@@Z
+// @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
 
 #include "cseries/cseries.h"
 #include "cseries/crt_xdk.h"
@@ -39,7 +39,7 @@
 #include "saved_games/saved_game_file_types.h"
 class c_content_catalogue;
 struct s_file_reference;
-// @address 0x59fbe0 XContentFlush
+// @address 0x5b5d80 XContentFlush
 
 #include "saved_games/content_item_types.h"
 
@@ -53,8 +53,8 @@ struct s_content_item;
 #include "saved_games/storage_device.h"
 #include "memory/data_types.h"
 #include "xbox/content_api.h"
-// @address 0x59fb68 XContentCreateEx
-// @address 0x59fbd8 XContentClose
+// @address 0x5b5d08 XContentCreateEx
+// @address 0x5b5d78 XContentClose
 
 #include "saved_games/saved_game_scope_lock.h"
 
@@ -109,7 +109,7 @@ static __forceinline unsigned long content_item_storage_device_id(long controlle
     return storage_device ? storage_device->m_device_id : 0xcacacaca;
 }
 
-// @address 0x2f5f20 content_item_create
+// @address 0x30bdd8 content_item_create
 extern "C" bool content_item_create(s_content_item *item, e_game_content_type game_content_type, c_content_catalogue *catalogue,
     const wchar_t *name, const wchar_t *display_name, long flags, long maximum_size, bool synchronous)
 {
@@ -345,7 +345,7 @@ extern "C" unsigned int content_item_get_string_length(const unsigned short *str
     return length;
 }
 
-// @address 0x284630 ?make_ready_for_access@s_content_item@@QAA_NJ_N@Z
+// @address 0x295a70 ?make_ready_for_access@s_content_item@@QAA_NJ_N@Z
 bool s_content_item::make_ready_for_access(long content_item_index, bool synchronous)
 {
     bool success = false;
@@ -360,7 +360,7 @@ bool s_content_item::make_ready_for_access(long content_item_index, bool synchro
 
  
 
-// @address 0x2846d0 content_catalogue_open_or_create_item
+// @address 0x295b10 content_catalogue_open_or_create_item
 extern "C" long content_catalogue_open_or_create_item(c_content_catalogue *catalogue, const wchar_t *display_name, const wchar_t *name,
     e_game_content_type content_type, bool no_profile_transfer, long maximum_content_size, long unused)
 {
@@ -382,7 +382,7 @@ extern "C" long content_catalogue_open_or_create_item(c_content_catalogue *catal
 }
 
 
-// @address 0x2847d0 content_catalogue_close_item
+// @address 0x295c10 content_catalogue_close_item
 extern "C" void content_catalogue_close_item(c_content_catalogue *catalogue, long content_item_index, bool synchronous)
 {
     if (content_catalogue_has_storage_device(catalogue)) {
@@ -393,7 +393,7 @@ extern "C" void content_catalogue_close_item(c_content_catalogue *catalogue, lon
     }
 }
 
-// @address 0x284858 ?content_catalogue_get_game_content_type@@YA?AW4e_game_content_type@@PAVc_content_catalogue@@J@Z
+// @address 0x295ca8 ?content_catalogue_get_game_content_type@@YA?AW4e_game_content_type@@PAVc_content_catalogue@@J@Z
 e_game_content_type content_catalogue_get_game_content_type(c_content_catalogue *catalogue, long content_item_index)
 {
     e_game_content_type game_content_type = _game_content_type_none;
@@ -419,7 +419,7 @@ static __forceinline long content_item_name_index_of(const c_static_wchar_string
     return index;
 }
 
-// @address 0x2f6cb0 content_item_load_metadata
+// @address 0x30cb38 content_item_load_metadata
 extern "C" bool content_item_load_metadata(s_content_item *content_item)
 {
     bool success = false;

@@ -1,20 +1,20 @@
 // graphicslibxbox/contrail_gpu.obj: from the records 0x14e2f8 0x14e468 0x14e5a0 0x14ffa8 0x45fee0 0x460f78 0x460fe0 0x460ff8 0x461058 0x461070 0x461120 0x461308 0x4614b0 0x461578 0x4616a0 0x461ca8 0x461f98 0x462038 0x462058 0x4620f8 0x462118 0x4621a0 0x4621b8 0x462350 0x4623e0 0x4624e8 0x462568 0x462640 0x462718 0x462b20 0x462c68 0x462f90 0x4632b0 0x4639d8 0x463a38 0x463ba0 0x463d58 0x463e18 0x463f88 0x4641b8 0x70a258 0x70a268 0x70a278 0x70a2d0 0x70a2e0 0x70a2f0 0x70c9d8 0x70c9f0 0x70ca08 0x70ca20 0x70ca38
 #include <xtl.h>
-// @address 0x8c43a8 g_effect_budget_limits
-// @address 0x737664 g_contrail_export_layout
-// @address 0x11df630 g_restricted_address
-// @address 0x11df790 g_particle_instance_owner_data
-// @address 0x11df7e4 g_contrail_chain_data
-// @address 0x11df7f4 g_particle_instance_location_data
-// @address 0x11df810 g_contrail_data_array
-// @address 0x11df814 g_particle_instance_data
+// @address 0x8e6404 g_effect_budget_limits
+// @address 0x757664 g_contrail_export_layout
+// @address 0x1201e30 g_restricted_address
+// @address 0x1201f90 g_particle_instance_owner_data
+// @address 0x1201fe4 g_contrail_chain_data
+// @address 0x1201ff4 g_particle_instance_location_data
+// @address 0x1202010 g_contrail_data_array
+// @address 0x1202014 g_particle_instance_data
 #include "effects/effect_runtime_storage.h"
 #include "rasterizer/rasterizer_implicit_geometry.h"
 #include "gpu_particle/shared_gpu_storage.h"
 #include "gpu_particle/contrail_chain_types.h"
 #include "gpu_particle/constant_table.h"
-// @address 0x11df89c g_contrail_gpu_buffer_address
-// @address 0x11df834 g_contrail_gpu_link_data
+// @address 0x120209c g_contrail_gpu_buffer_address
+// @address 0x1202034 g_contrail_gpu_link_data
 #include "effects/particle_array_globals.h"
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
@@ -35,27 +35,27 @@
 #include "effects/particle_instance_types.h"
 #include "effects/effect_gpu_states.h"
 
-// @address 0x11df804 g_contrail_gpu_data
+// @address 0x1202004 g_contrail_gpu_data
 __declspec(thread) s_data_array *g_contrail_gpu_data;
-// @address 0x11df820 g_contrail_gpu_row_data
+// @address 0x1202020 g_contrail_gpu_row_data
 __declspec(thread) s_data_array *g_contrail_gpu_row_data;
 __declspec(thread) s_data_array *g_contrail_gpu_link_data;
 extern "C" {
 __declspec(thread) void *g_contrail_gpu_buffer_address;
 }
 
-// @address 0x1ec830 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x463810 ?__tls_set_g_animation_threads_allocator@@YAXPAX@Z
-// @address 0x460210 ?initialize@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list@@@@QAAXXZ
-// @address 0x4623e0 ?initialize@?$s_gpu_vertex_shader@Us_spawn_vertex_shader_constant_list@c_contrail_gpu@@@@QAAXXZ
-// @address 0x462568 ?initialize@?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@@QAAXVc_rasterizer_constant_table_ref@@@Z
-// @address 0x462640 ?initialize@?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@@QAAXVc_rasterizer_constant_table_ref@@@Z
-// @address 0x463ba0 ?frame_advance_all@c_contrail_gpu@@SAXM@Z
-// @address 0x14cec0 ?set_vertex_stream@c_rasterizer@@SA_NPBVc_rasterizer_vertex_buffer@@@Z
-// @address 0x14d118 ?set_vertex_shader@c_rasterizer@@SA_NPBVc_rasterizer_vertex_shader@@W4e_vertex_type@@W4e_transfer_vector_vertex_types@@W4e_entry_point@@@Z
-// @address 0x14d4b8 ?set_pixel_shader@c_rasterizer@@SA_NPBVc_rasterizer_pixel_shader@@W4e_entry_point@@@Z
-// @address 0x14e9b8 ?draw_primitive@c_rasterizer@@SAXW4e_primitive_type@c_rasterizer_index_buffer@@JJ@Z
+// @address 0x1fccf8 ?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x47a628 ?__tls_set_g_animation_threads_allocator@@YAXPAX@Z
+// @address 0x477028 ?initialize@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list@@@@QAAXXZ
+// @address 0x4791f8 ?initialize@?$s_gpu_vertex_shader@Us_spawn_vertex_shader_constant_list@c_contrail_gpu@@@@QAAXXZ
+// @address 0x479380 ?initialize@?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@@QAAXVc_rasterizer_constant_table_ref@@@Z
+// @address 0x479458 ?initialize@?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@@QAAXVc_rasterizer_constant_table_ref@@@Z
+// @address 0x47a9b8 ?frame_advance_all@c_contrail_gpu@@SAXM@Z
+// @address 0x15cf30 ?set_vertex_stream@c_rasterizer@@SA_NPBVc_rasterizer_vertex_buffer@@@Z
+// @address 0x15d188 ?set_vertex_shader@c_rasterizer@@SA_NPBVc_rasterizer_vertex_shader@@W4e_vertex_type@@W4e_transfer_vector_vertex_types@@W4e_entry_point@@@Z
+// @address 0x15d528 ?set_pixel_shader@c_rasterizer@@SA_NPBVc_rasterizer_pixel_shader@@W4e_entry_point@@@Z
+// @address 0x15ea28 ?draw_primitive@c_rasterizer@@SAXW4e_primitive_type@c_rasterizer_index_buffer@@JJ@Z
 #include <stdlib.h>
 #include "memory/tls_globals.h"
 #include "multithreading/thread_tls.h"
@@ -105,7 +105,7 @@ struct s_globals_definition;
 #include "render_methods/render_method_shader_definition_types.h"
 #include "rasterizer/rasterizer_shader_tag_types.h"
 #include "gpu_particle/global_vertex_shader.h"
-// @address 0x7be9b8 g_contrail_spawn_shaders
+// @address 0x7df418 g_contrail_spawn_shaders
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_contrail_spawn_shader_pair g_contrail_spawn_shaders =
@@ -115,8 +115,8 @@ s_contrail_spawn_shader_pair g_contrail_spawn_shaders =
 };
 }
 #endif
-// @address 0x7bea08 g_contrail_update_shaders
-// @address 0x7bea84 g_contrail_render_vertex_shader
+// @address 0x7df468 g_contrail_update_shaders
+// @address 0x7df4e4 g_contrail_render_vertex_shader
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_gpu_update_shader_pair<c_contrail_gpu::s_update_vertex_shader_constant_list> g_contrail_update_shaders =
@@ -130,10 +130,10 @@ s_gpu_global_vertex_shader<c_contrail_gpu::s_render_vertex_shader_constant_list>
 };
 }
 #endif
-// @address 0x24c70 ?x_in_place@s_update_vertex_shader_constant_list@c_contrail_gpu@@2QB_NB
-// @address 0x24c78 ?x_in_place@s_render_vertex_shader_constant_list@c_contrail_gpu@@2QB_NB
-// @address 0x24c80 ?x_keys@s_update_vertex_shader_constant_list@c_contrail_gpu@@2QBHB
-// @address 0x24c94 ?x_keys@s_render_vertex_shader_constant_list@c_contrail_gpu@@2QBHB
+// @address 0x24cd0 ?x_in_place@s_update_vertex_shader_constant_list@c_contrail_gpu@@2QB_NB
+// @address 0x24cd8 ?x_in_place@s_render_vertex_shader_constant_list@c_contrail_gpu@@2QB_NB
+// @address 0x24ce0 ?x_keys@s_update_vertex_shader_constant_list@c_contrail_gpu@@2QBHB
+// @address 0x24cf4 ?x_keys@s_render_vertex_shader_constant_list@c_contrail_gpu@@2QBHB
 #if !defined(_XBOX) || defined(__clang__)
 const bool c_contrail_gpu::s_update_vertex_shader_constant_list::x_in_place[slot_count] = { false, false, true, true, true };
 const bool c_contrail_gpu::s_render_vertex_shader_constant_list::x_in_place[slot_count] = { false, false };
@@ -199,7 +199,7 @@ static __forceinline c_contrail_gpu::s_row *contrail_gpu_row_get(long row_index)
 {
     return &((c_contrail_gpu::s_row *)((s_data_array *)g_contrail_gpu_row_data)->data)[(unsigned short)row_index];
 }
-// @address 0x4614b0 ?initialize_shaders@c_contrail_gpu@@CAXXZ
+// @address 0x4782c8 ?initialize_shaders@c_contrail_gpu@@CAXXZ
 void c_contrail_gpu::initialize_shaders()
 {
     g_contrail_spawn_shaders.vertex_shader.initialize();
@@ -223,7 +223,7 @@ void c_contrail_gpu::initialize_shaders()
 template<>
 void s_gpu_vertex_shader<c_contrail_gpu::s_spawn_vertex_shader_constant_list>::initialize()
 {
-    // match: 0x4623e0: this-aliasing assumption folds member accesses to the spawn-shader global
+    // match: 0x4791f8: this-aliasing assumption folds member accesses to the spawn-shader global
     __assume(this == &g_contrail_spawn_shaders.vertex_shader);
     s_game_globals *game_globals = global_game_globals;
     c_rasterizer_globals *rasterizer_globals;
@@ -244,11 +244,11 @@ void s_gpu_vertex_shader<c_contrail_gpu::s_spawn_vertex_shader_constant_list>::i
     constants.slots[0].required = false;
     constants.any_required = constants.any_required || constants.slots[0].required;
 }
-// @address 0x4624e8 ?initialize_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@@AAAPAUs_entry_table@@XZ
+// @address 0x479300 ?initialize_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@@AAAPAUs_entry_table@@XZ
 template<>
 s_entry_table *s_gpu_global_vertex_shader<c_contrail_gpu::s_render_vertex_shader_constant_list>::initialize_constant_table()
 {
-    // match: 0x4624e8: this-aliasing assumption folds member accesses to the render-shader global
+    // match: 0x479300: this-aliasing assumption folds member accesses to the render-shader global
     __assume(this == &g_contrail_render_vertex_shader);
     long pass_index = this->vertex_type;
     const s_tag_reference *source = this->shader_reference;
@@ -302,7 +302,7 @@ void s_gpu_shader<c_contrail_gpu::s_update_vertex_shader_constant_list>::initial
 
 // (thread-local handles of the particle emitter GPU allocator family, field layout 2)
 
-// @address 0x462038 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x478e50 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_contrail_gpu_allocator>::deallocate(void *)
@@ -311,7 +311,7 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x4620f8 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_row_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x478f10 ?deallocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_row_gpu_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_contrail_row_gpu_allocator>::deallocate(void *)
@@ -320,7 +320,7 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(2, m_member_index);
 }
 s_queued_gpu_buffer_system<c_contrail_gpu::s_layout, 128> c_contrail_gpu::x_queued_buffer_system;
-// @address 0x70a2d0 ??__E?x_layout@c_contrail_gpu@@2Us_layout@1@A@@YAXXZ
+// @address 0x7204d0 ??__E?x_layout@c_contrail_gpu@@2Us_layout@1@A@@YAXXZ
 c_contrail_gpu::s_layout c_contrail_gpu::x_layout;
 
 static __forceinline void *contrail_gpu_lock_vertex_buffer(s_gpu_buffer *buffer)
@@ -351,7 +351,7 @@ static __forceinline void contrail_gpu_refresh_vertex_buffer(s_gpu_buffer *buffe
     buffer->address = contrail_gpu_lock_vertex_buffer(buffer);
     contrail_gpu_unlock_vertex_buffer(buffer);
 }
-// @address 0x4621b8 contrail_gpu_refresh_vertex_buffers
+// @address 0x478fd0 contrail_gpu_refresh_vertex_buffers
 extern "C" void contrail_gpu_refresh_vertex_buffers(void)
 {
     for (long i = 0; i < 2; i++) {
@@ -360,7 +360,7 @@ extern "C" void contrail_gpu_refresh_vertex_buffers(void)
     }
 }
 
-// @address 0x461f98 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x478db0 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_contrail_gpu_allocator>::allocate(unsigned int size, const char *name)
@@ -374,7 +374,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
     return g_restricted_address[2] + g_restricted_regions[2].get_member_offset(member_index);
 }
 
-// @address 0x462058 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_row_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x478e70 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_row_gpu_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_contrail_row_gpu_allocator>::allocate(unsigned int size, const char *name)
@@ -397,7 +397,7 @@ static __forceinline bool contrail_gpu_declaration_full(const s_declaration_elem
     return 64 - count < 64 && end[-1].Stream >= 1;
 }
 
-// @address 0x462718 contrail_gpu_initialize_targets
+// @address 0x479530 contrail_gpu_initialize_targets
 void contrail_gpu_initialize_targets(s_gpu_target_table<8> *table, long unused, void *owner)
 {
     unsigned long largest = 0;
@@ -440,7 +440,7 @@ void contrail_gpu_initialize_targets(s_gpu_target_table<8> *table, long unused, 
         padding_type = D3DDECLTYPE_UNUSED;
         break;
     default:
-        // match: 0x462718: keeps padding_type/padding_kind in registers; without it both spill to stack slots and the frame grows 0xd0 to 0xe0
+        // match: 0x479530: keeps padding_type/padding_kind in registers; without it both spill to stack slots and the frame grows 0xd0 to 0xe0
         __assume(0);
     }
 
@@ -525,7 +525,7 @@ static __forceinline const c_contrail_definition *get_contrail_definition(const 
     const s_contrail_system_definition *system_definition = (const s_contrail_system_definition *)tag_get(0, system->definition_index);
     return &system_definition->contrails[contrail->definition_index];
 }
-// @address 0x462f90 ??$set_shader_state@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@@PBVc_contrail_states@@@Z
+// @address 0x479da8 ??$set_shader_state@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@@PBVc_contrail_states@@@Z
 template<>
 void c_contrail_gpu::set_shader_state<c_contrail_gpu::s_render_vertex_shader_constant_list>(
     const s_gpu_constant_table<c_contrail_gpu::s_render_vertex_shader_constant_list> *table, const c_contrail_states *contrail_states) const
@@ -556,7 +556,7 @@ void c_contrail_gpu::set_shader_state<c_contrail_gpu::s_render_vertex_shader_con
     ((c_rasterizer_constant_table_ref const *)(s_gpu_constant_table_base *)table)
         ->set_constants(table->descs, (void const *)(&state));
 }
-// @address 0x462c68 ??$set_shader_state@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@@PBVc_contrail_states@@@Z
+// @address 0x479a80 ??$set_shader_state@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@@PBVc_contrail_states@@@Z
 template<>
 void c_contrail_gpu::set_shader_state<c_contrail_gpu::s_update_vertex_shader_constant_list>(
     const s_gpu_constant_table<c_contrail_gpu::s_update_vertex_shader_constant_list> *table, const c_contrail_states *contrail_states) const
@@ -588,7 +588,7 @@ void c_contrail_gpu::set_shader_state<c_contrail_gpu::s_update_vertex_shader_con
         ->set_constants((c_rasterizer_constant_desc const *)(&table->descs[1]), (void const *)(&state));
 }
 // gathers up to 8 rows of the profile chain into strip entries, newest row last
-// @address 0x4632b0 ??$set_shader_strip@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@@@Z
+// @address 0x47a0c8 ??$set_shader_strip@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_contrail_gpu@@@@@Z
 template<>
 void c_contrail_gpu::set_shader_strip<c_contrail_gpu::s_render_vertex_shader_constant_list>(
     const s_gpu_constant_table<c_contrail_gpu::s_render_vertex_shader_constant_list> *table) const
@@ -610,7 +610,7 @@ void c_contrail_gpu::set_shader_strip<c_contrail_gpu::s_render_vertex_shader_con
 }
 // the same refresh over the particle system's vertex buffer slots
 
-// @address 0x45fee0 particle_block_refresh_vertex_buffers
+// @address 0x476cf8 particle_block_refresh_vertex_buffers
 extern "C" void particle_block_refresh_vertex_buffers(void *storage)
 {
     for (long i = 0; i < 2; i++) {
@@ -621,7 +621,7 @@ extern "C" void particle_block_refresh_vertex_buffers(void *storage)
 
 // 0x460f78: a member of the constant table: sets the constant run of one entry, with count scaled to vec4 units
 
-// @address 0x460f78 ?set_scaled@c_constant_table@@QAAXJJPBX@Z
+// @address 0x477d90 ?set_scaled@c_constant_table@@QAAXJJPBX@Z
 void c_constant_table::set_scaled(long index, long count, const void *data)
 {
     c_rasterizer_constant_desc desc;
@@ -635,14 +635,14 @@ void c_constant_table::set_scaled(long index, long count, const void *data)
     table.set_constants(&desc, data);
 }
 
-// @address 0x460fe0 ?__tls_set_g_contrail_gpu_allocator@@YAXPAX@Z
+// @address 0x477df8 ?__tls_set_g_contrail_gpu_allocator@@YAXPAX@Z
 void __tls_set_g_contrail_gpu_allocator(void *address)
 {
     data_set_new_base_address((s_data_array **)&g_contrail_gpu_data, (s_data_array *)address);
 }
 
 // (datum lookup over the thread's strip data array: the same try-and-get as set_shader_strip uses)
-// @address 0x460ff8 contrail_gpu_row_try_and_get
+// @address 0x477e10 contrail_gpu_row_try_and_get
 extern "C" inline void *contrail_gpu_row_try_and_get(long handle)
 {
     s_data_array *data = (s_data_array *)g_contrail_gpu_row_data;
@@ -659,7 +659,7 @@ extern "C" inline void *contrail_gpu_row_try_and_get(long handle)
     return result;
 }
 
-// @address 0x461058 ?__tls_set_g_contrail_row_gpu_allocator@@YAXPAX@Z
+// @address 0x477e70 ?__tls_set_g_contrail_row_gpu_allocator@@YAXPAX@Z
 void __tls_set_g_contrail_row_gpu_allocator(void *address)
 {
     data_set_new_base_address((s_data_array **)&g_contrail_gpu_row_data, (s_data_array *)address);
@@ -669,12 +669,12 @@ void __tls_set_g_contrail_row_gpu_allocator(void *address)
 // eight entries and keeps a copy of its bounds
 
 extern "C" {
-// @address 0x7be978 g_contrail_gpu_vertex_buffer
+// @address 0x7df3d8 g_contrail_gpu_vertex_buffer
 }
 #if !defined(_XBOX) || defined(__clang__)
 common_gpu_vertex_buffer g_contrail_gpu_vertex_buffer = { 0x12, 0x10, 0xa0 };
 #endif
-// @address 0x461070 contrail_gpu_set_buffer_address
+// @address 0x477e88 contrail_gpu_set_buffer_address
 extern "C" void contrail_gpu_set_buffer_address(void *address)
 {
     c_contrail_gpu::s_layout *layout = &c_contrail_gpu::x_layout;
@@ -689,7 +689,7 @@ extern "C" void contrail_gpu_set_buffer_address(void *address)
     }
 }
 
-// @address 0x461120 ??0s_layout@c_contrail_gpu@@QAA@XZ
+// @address 0x477f38 ??0s_layout@c_contrail_gpu@@QAA@XZ
 inline c_contrail_gpu::s_layout::s_layout() :
     position(0, 0),
     velocity(0, 1),
@@ -711,12 +711,12 @@ inline c_contrail_gpu::s_layout::s_layout() :
 }
 
 extern "C" {
-// @address 0x119a4f4 g_contrail_row_alloc_success
+// @address 0x11bcc8c g_contrail_row_alloc_success
 unsigned char g_contrail_row_alloc_success[4];
 }
 // 0x461308: allocates a row for limit type `allocation` while the thread's row array is under that type's limit,
 // links it to the datum `owner` names and returns its index; else -1. Records the outcome per type in g_contrail_row_alloc_success.
-// @address 0x461308 contrail_gpu_new_row
+// @address 0x478120 contrail_gpu_new_row
 extern "C" long contrail_gpu_new_row(unsigned long allocation_context, long owner)
 {
     long result = -1;
@@ -742,7 +742,7 @@ extern "C" long contrail_gpu_new_row(unsigned long allocation_context, long owne
 
 // (chain element: release the chain its head names, then free the element itself)
 
-// @address 0x4639d8 contrail_gpu_destroy
+// @address 0x47a7f0 contrail_gpu_destroy
 extern "C" void contrail_gpu_destroy(unsigned long handle)
 {
     if (handle != 0xffffffff) {
@@ -756,7 +756,7 @@ extern "C" void contrail_gpu_destroy(unsigned long handle)
 
 // (free-list unlink: take the datum out of its neighbours' links, then free the chain behind it)
 
-// @address 0x463a38 contrail_gpu_destroy_links
+// @address 0x47a850 contrail_gpu_destroy_links
 extern "C" void contrail_gpu_destroy_links(unsigned long handle, int unused)
 {
     if (handle != 0xffffffff) {
@@ -773,14 +773,14 @@ extern "C" void contrail_gpu_destroy_links(unsigned long handle, int unused)
 
 // (the frame's overall vertex stream: a single dynamic buffer the render targets export into)
 extern "C" {
-// @address 0x7bf2f4 g_contrail_frame_vertex_buffer
-// @address 0x7bf4b4 g_effect_shader_cache
+// @address 0x7dfd54 g_contrail_frame_vertex_buffer
+// @address 0x7dff14 g_effect_shader_cache
 }
 #if !defined(_XBOX) || defined(__clang__)
 s_gpu_buffer g_contrail_frame_vertex_buffer = { 0x13, 0x10, 0xa0 };
 #endif
 
-// @address 0x463d58 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x47ab70 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_animation_threads_allocator>::allocate(unsigned int size, const char *name)
@@ -794,7 +794,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
     return g_restricted_address[2] + g_restricted_regions[2].get_member_offset(member_index);
 }
 
-// @address 0x463e18 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_set_contrail_link_array@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x47ac30 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_set_contrail_link_array@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &particle_block_set_contrail_link_array>::allocate(unsigned int size, const char *name)
@@ -809,7 +809,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
 }
 
 // 0x463f88: the render constant table of the shader instance at g_effect_shader_cache
-// @address 0x463f88 contrail_gpu_get_constant_table
+// @address 0x47ad90 contrail_gpu_get_constant_table
 extern "C" s_entry_table *contrail_gpu_get_constant_table(void)
 {
     long pass_index = g_effect_shader_cache.vertex_type;
@@ -826,7 +826,7 @@ extern "C" s_entry_table *contrail_gpu_get_constant_table(void)
     return constant ? constant->get_constant_table() : 0;
 }
 
-// @address 0x4641b8 contrail_gpu_initialize_frame_targets
+// @address 0x47afc0 contrail_gpu_initialize_frame_targets
 void contrail_gpu_initialize_frame_targets(void)
 {
     unsigned long largest = 0;
@@ -869,7 +869,7 @@ void contrail_gpu_initialize_frame_targets(void)
         padding_type = D3DDECLTYPE_UNUSED;
         break;
     default:
-        // match: 0x4641b8: keeps padding_type/padding_kind in registers; without it both spill to stack slots and the frame grows 0xd0 to 0xe0
+        // match: 0x47afc0: keeps padding_type/padding_kind in registers; without it both spill to stack slots and the frame grows 0xd0 to 0xe0
         __assume(0);
     }
 
@@ -924,7 +924,7 @@ void contrail_gpu_initialize_frame_targets(void)
 
 // (effect instance constants: count, scale, timing, location and the overridable parameters)
 
-// @address 0x14e5a0 contrail_gpu_set_effect_constants
+// @address 0x15e610 contrail_gpu_set_effect_constants
 extern "C" void contrail_gpu_set_effect_constants(s_handle *handle, s_gpu_constant_table_base *state, const s_effect_parameters *parameters)
 {
     s_effect_constants constants;
@@ -952,7 +952,7 @@ extern "C" void contrail_gpu_set_effect_constants(s_handle *handle, s_gpu_consta
         ->set_constants((c_rasterizer_constant_desc const *)&state->descs[2], (void const *)(&constants));
 }
 
-// @address 0x14e468 ?set_shader_functions@c_contrail_gpu@@ABAXPAVc_constant_table@@@Z
+// @address 0x15e4d8 ?set_shader_functions@c_contrail_gpu@@ABAXPAVc_constant_table@@@Z
 void c_contrail_gpu::set_shader_functions(c_constant_table *table) const
 {
     s_particle_instance *instance = datum_get<s_particle_instance>(g_particle_instance_data, contrail_index);
@@ -968,7 +968,7 @@ void c_contrail_gpu::set_shader_functions(c_constant_table *table) const
 
 // (update-list gpu data: one 620-byte entry per contrail definition; property/function/color runs)
 
-// @address 0x462b20 ??$set_shader_functions@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@@@Z
+// @address 0x479938 ??$set_shader_functions@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@c_contrail_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_contrail_gpu@@@@@Z
 template<>
 void c_contrail_gpu::set_shader_functions<c_contrail_gpu::s_update_vertex_shader_constant_list>(
     const s_gpu_constant_table<c_contrail_gpu::s_update_vertex_shader_constant_list> *table) const
@@ -980,46 +980,46 @@ void c_contrail_gpu::set_shader_functions<c_contrail_gpu::s_update_vertex_shader
     ((c_constant_table *)table)->set(4, (unsigned char)definition->gpu_properties.count, definition->gpu_properties.address);
 }
 
-// @address 0x70a258 ??__Eg_contrail_gpu_allocator@@YAXXZ
-// @address 0x70c9d8 ??__Fg_contrail_gpu_allocator@@YAXXZ
+// @address 0x720458 ??__Eg_contrail_gpu_allocator@@YAXXZ
+// @address 0x722c48 ??__Fg_contrail_gpu_allocator@@YAXXZ
 t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_contrail_gpu_allocator> g_contrail_gpu_allocator;
 
 extern "C" {
-// @address 0x70a268 ??__Eg_contrail_gpu_row_allocator@@YAXXZ
-// @address 0x70c9f0 ??__Fg_contrail_gpu_row_allocator@@YAXXZ
-// @address 0x7be960 g_contrail_gpu_row_allocator
+// @address 0x720468 ??__Eg_contrail_gpu_row_allocator@@YAXXZ
+// @address 0x722c60 ??__Fg_contrail_gpu_row_allocator@@YAXXZ
+// @address 0x7df3c0 g_contrail_gpu_row_allocator
 t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_contrail_row_gpu_allocator> g_contrail_gpu_row_allocator;
-// @address 0x70a278 ??__Eg_contrail_gpu_emitter_allocator@@YAXXZ
-// @address 0x70ca08 ??__Fg_contrail_gpu_emitter_allocator@@YAXXZ
-// @address 0x7be96c g_contrail_gpu_emitter_allocator
+// @address 0x720478 ??__Eg_contrail_gpu_emitter_allocator@@YAXXZ
+// @address 0x722c78 ??__Fg_contrail_gpu_emitter_allocator@@YAXXZ
+// @address 0x7df3cc g_contrail_gpu_emitter_allocator
 t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &contrail_gpu_set_buffer_address> g_contrail_gpu_emitter_allocator;
-// @address 0x70a2e0 ??__Eg_light_volume_gpu_main_allocator@@YAXXZ
-// @address 0x70ca20 ??__Fg_light_volume_gpu_main_allocator@@YAXXZ
-// @address 0x7bf2d0 g_light_volume_gpu_main_allocator
+// @address 0x7204e0 ??__Eg_light_volume_gpu_main_allocator@@YAXXZ
+// @address 0x722c90 ??__Fg_light_volume_gpu_main_allocator@@YAXXZ
+// @address 0x7dfd30 g_light_volume_gpu_main_allocator
 t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_animation_threads_allocator> g_light_volume_gpu_main_allocator;
-// @address 0x70a2f0 ??__Eg_light_volume_gpu_row_allocator@@YAXXZ
-// @address 0x70ca38 ??__Fg_light_volume_gpu_row_allocator@@YAXXZ
-// @address 0x7bf2dc g_light_volume_gpu_row_allocator
+// @address 0x7204f0 ??__Eg_light_volume_gpu_row_allocator@@YAXXZ
+// @address 0x722ca8 ??__Fg_light_volume_gpu_row_allocator@@YAXXZ
+// @address 0x7dfd3c g_light_volume_gpu_row_allocator
 t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &particle_block_set_contrail_link_array> g_light_volume_gpu_row_allocator;
 }
 
-// @address 0x4b9a0 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_gpu_allocator@@YAXPAX@Z@@6B@
-// @address 0x4b9a8 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_row_gpu_allocator@@YAXPAX@Z@@6B@
-// @address 0x4b9b0 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?contrail_gpu_set_buffer_address@@YAXPAX@Z@@6B@
-// @address 0x4b9e8 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@6B@
-// @address 0x4b9f0 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_set_contrail_link_array@@YAXPAX@Z@@6B@
+// @address 0x4c190 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_gpu_allocator@@YAXPAX@Z@@6B@
+// @address 0x4c198 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_contrail_row_gpu_allocator@@YAXPAX@Z@@6B@
+// @address 0x4c1a0 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?contrail_gpu_set_buffer_address@@YAXPAX@Z@@6B@
+// @address 0x4c1d8 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_animation_threads_allocator@@YAXPAX@Z@@6B@
+// @address 0x4c1e0 ??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?particle_block_set_contrail_link_array@@YAXPAX@Z@@6B@
 
 // 0x14ffa8: draws the batch the next frame buffer collected when it is not empty
 class c_rasterizer_vertex_shader;
 class c_rasterizer_pixel_shader;
 extern "C" {
-// @address 0x7be794 g_particle_gpu_vertex_buffer
-// @address 0x8c4841 g_particle_gpu_block_until_idle
+// @address 0x7df1f4 g_particle_gpu_vertex_buffer
+// @address 0x8e689d g_particle_gpu_block_until_idle
 unsigned char g_particle_gpu_block_until_idle;
 }
 static __forceinline long contrail_gpu_set_spawn_gprs()
@@ -1069,7 +1069,7 @@ static __forceinline void contrail_gpu_swap_spawn_frames(particle_block_queue_sy
     system->next = &system->frames[(index + 1) % 2];
     system->next->count = 0;
 }
-// @address 0x14ffa8 ?spawn_all@c_contrail_gpu@@SAXXZ
+// @address 0x160018 ?spawn_all@c_contrail_gpu@@SAXXZ
 void c_contrail_gpu::spawn_all()
 {
     particle_block_queue_system &frames = g_particle_block_queue_system;
@@ -1103,7 +1103,7 @@ void c_contrail_gpu::spawn_all()
     }
 }
 
-// @address 0x7bf420 g_contrail_frame_shader_pair
+// @address 0x7dfe80 g_contrail_frame_shader_pair
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" {
 s_particle_block_contrail_shader_pair g_contrail_frame_shader_pair =
@@ -1114,7 +1114,7 @@ s_particle_block_contrail_shader_pair g_contrail_frame_shader_pair =
 }
 #endif
 extern "C" {
-// @address 0x8c4428 k_contrail_default_dirty_mask
+// @address 0x8e6484 k_contrail_default_dirty_mask
 }
 // (the state the effect shaders cache across one export: the current system, location and volume)
 extern "C" {
@@ -1124,7 +1124,7 @@ struct s_definition_14;
 }
 
 // Advances this contrail, reusing the caller's cached export state.
-// @address 0x14e2f8 ?frame_advance@c_contrail_gpu@@AAAXPAUs_object_14@@@Z
+// @address 0x15e368 ?frame_advance@c_contrail_gpu@@AAAXPAUs_object_14@@@Z
 void c_contrail_gpu::frame_advance(s_object_14 *states)
 {
     s_particle_instance *instance = datum_get<s_particle_instance>(g_particle_instance_data, this->contrail_index);
@@ -1179,7 +1179,7 @@ static __forceinline void contrail_gpu_frame_set_memexport()
         ->set_constants(g_contrail_frame_shader_pair.vertex_shader.constants.descs,
             (void const *)(&c_light_volume_gpu::x_layout.bounds[0]));
 }
-// @address 0x463ba0 ?frame_advance_all@c_contrail_gpu@@SAXM@Z
+// @address 0x47a9b8 ?frame_advance_all@c_contrail_gpu@@SAXM@Z
 void c_contrail_gpu::frame_advance_all(float delta_time)
 {
     if (g_contrail_chain_data->first_unallocated > 0) {
@@ -1215,7 +1215,7 @@ void c_contrail_gpu::frame_advance_all(float delta_time)
     }
 }
 
-// @address 0x461578 ?allocate_profile@c_contrail_gpu@@AAAKKPBVc_contrail_profile@@@Z
+// @address 0x478390 ?allocate_profile@c_contrail_gpu@@AAAKKPBVc_contrail_profile@@@Z
 unsigned long c_contrail_gpu::allocate_profile(unsigned long allocation, const c_contrail_profile *profile)
 {
     s_row *row = 0;
@@ -1238,7 +1238,7 @@ unsigned long c_contrail_gpu::allocate_profile(unsigned long allocation, const c
         ? row->lifespan : (1.0f - profile->get_age()) * profile->get_lifespan();
     return row->get_last_allocated();
 }
-// @address 0x462118 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?contrail_gpu_set_buffer_address@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x478f30 ?reserve_memory@?$t_restricted_allocation_manager@$01$0A@$0A@$1?contrail_gpu_set_buffer_address@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &contrail_gpu_set_buffer_address>::reserve_memory(const char *name, const char *type, unsigned int size,
@@ -1253,7 +1253,7 @@ void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), stati
     return g_restricted_address[2] + g_restricted_regions[2].get_member_offset(member_index);
 }
 
-// @address 0x4621a0 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?contrail_gpu_set_buffer_address@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x478fb8 ?allocate@?$t_restricted_allocation_manager@$01$0A@$0A@$1?contrail_gpu_set_buffer_address@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &contrail_gpu_set_buffer_address>::allocate(unsigned int size, const char *name)
@@ -1268,7 +1268,7 @@ void t_restricted_allocation_manager<2, static_cast<void (*)(void *)>(0), static
     restricted_region_free_member(2, m_member_index);
 }
 
-// @address 0x462350 ??0?$s_queued_gpu_buffer@Us_layout@c_contrail_gpu@@$0IA@@@QAA@XZ
+// @address 0x479168 ??0?$s_queued_gpu_buffer@Us_layout@c_contrail_gpu@@$0IA@@@QAA@XZ
 template<>
 s_queued_gpu_buffer<c_contrail_gpu::s_layout, 128>::s_queued_gpu_buffer()
 {
@@ -1282,11 +1282,11 @@ s_queued_gpu_buffer<c_contrail_gpu::s_layout, 128>::s_queued_gpu_buffer()
 
 // (render: submit the profile ribbons of one contrail through the render vertex shader)
 struct s_weighted_atmosphere_parameters;
-// @address 0x8c4842 ?g_contrail_gpu_block_until_idle@@3EA
+// @address 0x8e689e ?g_contrail_gpu_block_until_idle@@3EA
 unsigned char g_contrail_gpu_block_until_idle;
 class c_render_method;
 
-// @address 0x461ca8 ?render@c_contrail_gpu@@QBAXPBVc_contrail_states@@@Z
+// @address 0x478ac0 ?render@c_contrail_gpu@@QBAXPBVc_contrail_states@@@Z
 void c_contrail_gpu::render(const c_contrail_states *contrail_states) const
 {
     long saved_cull_mode;
@@ -1303,7 +1303,7 @@ void c_contrail_gpu::render(const c_contrail_states *contrail_states) const
     c_rasterizer::set_vertex_stream(&g_contrail_gpu_vertex_buffer);
     c_rasterizer::get_device()->SetVertexShaderConstantF(32, g_gpu_particle_default_constants, 1);
     unsigned short profile = profile_count;
-    // match: 0x461ca8: value range assumption guides branch lowering
+    // match: 0x478ac0: value range assumption guides branch lowering
     __assume(profile >= 2);
     unsigned long doubled_profile = (unsigned long)profile * 2;
     long strip_primitive_count = (long)doubled_profile - 2;
@@ -1361,7 +1361,7 @@ void c_contrail_gpu::render(const c_contrail_states *contrail_states) const
     render_method_submit_valid();
 }
 
-// @rdata 0x82024ca0..0x82024cd0
+// @rdata 0x82024d00..0x82024d30
 static const s_color_pack_constants k_color_pack = {
     {6.07967376708984375e-5f, 6.07967376708984375e-5f, 6.07967376708984375e-5f, 6.07967376708984375e-5f},
     {0.0001218318939208984375f, 0.0001218318939208984375f, 0.0001218318939208984375f, 2.384185791015625e-7f},
@@ -1409,7 +1409,7 @@ static __forceinline void contrail_gpu_queue_address(s_gpu_storage_ushort2 *stor
     storage->set_value(index, packed.i32);
 }
 
-// @address 0x4616a0 ?queue_profile@c_contrail_gpu@@QAAXKPBVc_contrail_profile@@_N@Z
+// @address 0x4784b8 ?queue_profile@c_contrail_gpu@@QAAXKPBVc_contrail_profile@@_N@Z
 void c_contrail_gpu::queue_profile(unsigned long queue_context, const c_contrail_profile *profile, bool temporary)
 {
     unsigned long allocation = queue_context & 0xff;

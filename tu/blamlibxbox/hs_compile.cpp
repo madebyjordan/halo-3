@@ -1,7 +1,7 @@
 // blamlibxbox/hs_compile.obj: from the records 0x2b96a0
 // @flags /TP /O2 /Oc
 #include "memory/data_types.h"
-// @address 0x2b96a0 ?hs_compile_postprocess_fast@@YAXXZ
+// @address 0x2cefe0 ?hs_compile_postprocess_fast@@YAXXZ
 #include <stdlib.h>
 #include "hs/hs_types.h"
 #include "hs/hs_compile.h"

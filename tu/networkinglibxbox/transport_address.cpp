@@ -1,8 +1,8 @@
 // networkinglibxbox/transport_address.obj: from the records 0x3dd1c0 0x3dd230
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x3dd1c0 ?transport_address_valid@@YA_NPBUtransport_address@@@Z
-// @address 0x3dd230 ?transport_address_equivalent@@YA_NPBUtransport_address@@0_N@Z
+// @address 0x3f5f28 ?transport_address_valid@@YA_NPBUtransport_address@@@Z
+// @address 0x3f5f98 ?transport_address_equivalent@@YA_NPBUtransport_address@@0_N@Z
 #include <string.h>
 #include "networking/transport/transport_address.h"
 

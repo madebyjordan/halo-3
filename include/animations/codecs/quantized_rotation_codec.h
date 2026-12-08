@@ -124,7 +124,7 @@ struct c_8byte_quantized_rotation_only_interpolated_codec
     static __forceinline void decompress_scale(const header_type *header, long node, long frame0, long frame1,
         real w0, real w1, real_orientation *out)
     {
-        // match: 0x30b3f0: unused frame0 multiples keep the inlined address arithmetic in this shape
+        // match: 0x3211e8: unused frame0 multiples keep the inlined address arithmetic in this shape
         long animation_compute_orientations_symbol_pad1 = frame0 * 3;
         long animation_compute_orientations_symbol_pad2 = frame0 * 4;
         long animation_compute_orientations_symbol_pad3 = frame0 * 5;
@@ -387,11 +387,11 @@ struct c_codec_decompressor
     static void decompress_all(const typename t_codec::header_type *header, long node_count,
         unsigned long frame0, unsigned long frame1, real w0, real w1, bool root_only,
         const unsigned long *animated, const unsigned long *requested, unsigned long *flags,
-        // match: 0x310668: __restrict is part of this template instantiation's mangled name
+        // match: 0x326460: __restrict is part of this template instantiation's mangled name
         real_orientation *__restrict out);
     static void decompress_all(const typename t_codec::header_type *header, long node_count, unsigned long frame0,
         unsigned long frame1, real w0, real w1, bool root_only, const s_node_flag_sets *animated,
-        // match: 0x30ca68: __restrict is part of this instantiation's mangled name and prevents alias reload
+        // match: 0x322860: __restrict is part of this instantiation's mangled name and prevents alias reload
         const flags256 *requested, s_node_flag_sets *flags, real_orientation *__restrict out);
 };
 

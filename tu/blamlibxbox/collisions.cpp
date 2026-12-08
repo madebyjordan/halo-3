@@ -147,40 +147,40 @@ struct s_structure_bsp_entry_fraction {
     long structure_bsp_index;
 };
 
-// @address 0x1f98 ??_7c_instanced_geometry_ray_hit_collector@@6B@
-// @address 0x25be10 ??_Ec_instanced_geometry_ray_hit_collector@@UAAPAXI@Z
-// @address 0xb0ab0 ?add_ray_hit@c_instanced_geometry_ray_hit_collector@@MAAXABVphys_collision_proxy@@ABUphys_ray_collector_output@@@Z
-// @address 0x7c5d34 k_null_rectangle3d_storage
-// @address 0x9e7e0 ?collision_test_point@@YA_NUs_collision_test_flags@@PBTreal_point3d@@JJPAW4e_collision_result_type@@@Z
-// @address 0xb0d20 ?instanced_geometry_test_vector_internal@@YA_NPBUs_collision_bsp_test_context@@JKKPBTreal_point3d@@PBTreal_vector3d@@PAUcollision_result@@@Z
-// @address 0x28a790 ?instanced_geometry_test_point@@YA_NPBUs_collision_bsp_test_context@@JKPBTreal_point3d@@@Z
-// @address 0x9d590 ?collision_test_line@@YA_NUs_collision_test_flags@@PBTreal_point3d@@1JJPAUcollision_result@@@Z
-// @address 0x9efa0 ?collision_compute_cull_flags@@YAGUs_collision_test_flags@@@Z
-// @address 0x9eb08 collision_test_cluster_instanced_geometry
-// @address 0x9f390 collision_test_object
-// @address 0xba9b8 ?build_collision_result_from_bsp_result@@YAXPAUcollision_result@@PBUcollision_bsp_test_vector_result@@PBUreal_matrix4x3@@@Z
-// @address 0xe3938 ?collision_compute_object_cull_flags@@YAGJ@Z
-// @address 0x28aea8 ?collisions_compare_floats@@YAHPBM0@Z
-// @address 0x28cd58 ?collision_structure_ground_plane_process_surfaces@@YAJPBUcollision_bsp_test_sphere_result@@PBUreal_matrix4x3@@PBUcollision_bsp@@PBTreal_point3d@@PBTreal_vector3d@@JJPAUreal_plane3d@@@Z
-// @address 0x28a8f0 object_test_point_internal
-// @address 0x28aed8 ?collision_test_cluster@@YA_NPBUs_collision_bsp_test_context@@Us_cluster_reference@@Us_collision_test_flags@@KPBTreal_point3d@@PBTreal_vector3d@@JJJPAUcollision_result@@@Z
-// @address 0xf3db0 ?get_bsp_from_collision_result@@YA_NPAUcollision_result@@PAPBUcollision_bsp@@PAPBUreal_matrix4x3@@@Z
-// @address 0x28c500 ?collision_find_good_projectile_point@@YA_NPBTreal_point3d@@0PAT1@JJ@Z
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// @address 0x9bc18 ?bsp3d_test_point@@YAJPBUbsp3d@@JPBTreal_point3d@@@Z
-// @address 0x9f8f0 ?collision_model_bsp_iterator_new@@YAXPAUcollision_model_bsp_iterator@@PBUs_model_definition@@PBUcollision_model_definition@@PBD@Z
-// @address 0x9f9d0 ?collision_model_bsp_iterator_next@@YA_NPAUcollision_model_bsp_iterator@@@Z
-// @address 0x9fb10 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0x9fbf0 ?matrix4x3_inverse_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
-// @address 0xbaae8 ?matrix4x3_transform_plane@@YAPAUreal_plane3d@@PBUreal_matrix4x3@@PBU1@PAU1@@Z
-// @address 0x9e5d0 ?collision_bsp_test_vector@@YA_NKPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTreal_vector3d@@MPAUcollision_bsp_test_vector_result@@@Z
-// @address 0x9c4f0 ?cluster_partition_get_first_datum_and_payload@@YAJPBUcluster_partition@@PAJUs_cluster_reference@@JPAPBX@Z
-// @address 0x9e520 ?breakable_surface_get_surface_set_count@@YAJJJ@Z
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x9f098 ?fast_vector_intersects_sphere@@YA_NPBTreal_point3d@@PBTreal_vector3d@@0M@Z
-// @address 0x3aac8 k_real_math_identity_matrix_storage
+// @address 0x1f88 ??_7c_instanced_geometry_ray_hit_collector@@6B@
+// @address 0x26b488 ??_Ec_instanced_geometry_ray_hit_collector@@UAAPAXI@Z
+// @address 0xc0890 ?add_ray_hit@c_instanced_geometry_ray_hit_collector@@MAAXABVphys_collision_proxy@@ABUphys_ray_collector_output@@@Z
+// @address 0x7e67ac k_null_rectangle3d_storage
+// @address 0xae5c0 ?collision_test_point@@YA_NUs_collision_test_flags@@PBTreal_point3d@@JJPAW4e_collision_result_type@@@Z
+// @address 0xc0b00 ?instanced_geometry_test_vector_internal@@YA_NPBUs_collision_bsp_test_context@@JKKPBTreal_point3d@@PBTreal_vector3d@@PAUcollision_result@@@Z
+// @address 0x29bc40 ?instanced_geometry_test_point@@YA_NPBUs_collision_bsp_test_context@@JKPBTreal_point3d@@@Z
+// @address 0xad370 ?collision_test_line@@YA_NUs_collision_test_flags@@PBTreal_point3d@@1JJPAUcollision_result@@@Z
+// @address 0xaed80 ?collision_compute_cull_flags@@YAGUs_collision_test_flags@@@Z
+// @address 0xae8e8 collision_test_cluster_instanced_geometry
+// @address 0xaf170 collision_test_object
+// @address 0xca7a8 ?build_collision_result_from_bsp_result@@YAXPAUcollision_result@@PBUcollision_bsp_test_vector_result@@PBUreal_matrix4x3@@@Z
+// @address 0xf3790 ?collision_compute_object_cull_flags@@YAGJ@Z
+// @address 0x29c358 ?collisions_compare_floats@@YAHPBM0@Z
+// @address 0x29e208 ?collision_structure_ground_plane_process_surfaces@@YAJPBUcollision_bsp_test_sphere_result@@PBUreal_matrix4x3@@PBUcollision_bsp@@PBTreal_point3d@@PBTreal_vector3d@@JJPAUreal_plane3d@@@Z
+// @address 0x29bda0 object_test_point_internal
+// @address 0x29c388 ?collision_test_cluster@@YA_NPBUs_collision_bsp_test_context@@Us_cluster_reference@@Us_collision_test_flags@@KPBTreal_point3d@@PBTreal_vector3d@@JJJPAUcollision_result@@@Z
+// @address 0x103c78 ?get_bsp_from_collision_result@@YA_NPAUcollision_result@@PAPBUcollision_bsp@@PAPBUreal_matrix4x3@@@Z
+// @address 0x29d9b0 ?collision_find_good_projectile_point@@YA_NPBTreal_point3d@@0PAT1@JJ@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0xab9f0 ?bsp3d_test_point@@YAJPBUbsp3d@@JPBTreal_point3d@@@Z
+// @address 0xaf6d0 ?collision_model_bsp_iterator_new@@YAXPAUcollision_model_bsp_iterator@@PBUs_model_definition@@PBUcollision_model_definition@@PBD@Z
+// @address 0xaf7b0 ?collision_model_bsp_iterator_next@@YA_NPAUcollision_model_bsp_iterator@@@Z
+// @address 0xaf8f0 ?matrix4x3_inverse_transform_point@@YAPATreal_point3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xaf9d0 ?matrix4x3_inverse_transform_vector@@YAPATreal_vector3d@@PBUreal_matrix4x3@@PBT1@PAT1@@Z
+// @address 0xca8d8 ?matrix4x3_transform_plane@@YAPAUreal_plane3d@@PBUreal_matrix4x3@@PBU1@PAU1@@Z
+// @address 0xae3b0 ?collision_bsp_test_vector@@YA_NKPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTreal_vector3d@@MPAUcollision_bsp_test_vector_result@@@Z
+// @address 0xac2c8 ?cluster_partition_get_first_datum_and_payload@@YAJPBUcluster_partition@@PAJUs_cluster_reference@@JPAPBX@Z
+// @address 0xae300 ?breakable_surface_get_surface_set_count@@YAJJJ@Z
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0xaee78 ?fast_vector_intersects_sphere@@YA_NPBTreal_point3d@@PBTreal_vector3d@@0M@Z
+// @address 0x3b0c4 k_real_math_identity_matrix_storage
 
 
 static __forceinline bool collision_flag_test(unsigned long flags, long bit)
@@ -661,7 +661,7 @@ bool collision_test_cluster(const s_collision_bsp_test_context *context, s_clust
 {
     s_collision_test_flags test_flags = flags;
     bool hit = false;
-    // match: 0x28aed8: without this identity rotation the bucket address add becomes add r29,r11,r19 instead of add r29,r19,r11
+    // match: 0x29c388: without this identity rotation the bucket address add becomes add r29,r11,r19 instead of add r29,r19,r11
     if (collision_flag_test(_rotl(test_flags.collision_flags, 0), 3))
     {
         if (context->structure_bsp->import_version >= 3)
@@ -680,7 +680,7 @@ bool collision_test_cluster(const s_collision_bsp_test_context *context, s_clust
             {
                 const s_mesh_instance_bucket *lists = (const s_mesh_instance_bucket *)cluster_data->instance_buckets.address;
                 const s_mesh_instance_bucket *list = &lists[list_index];
-                // match: 0x28aed8: with the rotation above alone, the instance load becomes lhzx r31,r11,r30; this second pair restores lhzx r31,r30,r11
+                // match: 0x29c388: with the rotation above alone, the instance load becomes lhzx r31,r11,r30; this second pair restores lhzx r31,r30,r11
                 for (long instance_index = 0; instance_index < (long)_rotl((long)_rotl(list->instances.count(), 0), 0); instance_index++)
                 {
                     unsigned short instance = ((const unsigned short *)list->instances.address)[instance_index];
@@ -729,12 +729,12 @@ long collision_structure_ground_plane_process_surfaces(
 }
 
 
-// @address 0xf03b24 k_projectiles_collision_test_flags
+// @address 0xf25be4 k_projectiles_collision_test_flags
 
 const float k_real_max = 3.4028234663852886e+38f;
 
 
-// match: 0x28cf50: aggregate-return subtraction preserves the accepted register assignment.
+// match: 0x29e400: aggregate-return subtraction preserves the accepted register assignment.
 static __forceinline __regfix_ret_collisions_subtract_vectors3d collisions_subtract_vectors3d_rfret(
     const real_vector3d *const &a, const real_vector3d *b, real_vector3d *result)
 {
@@ -768,7 +768,7 @@ static __forceinline void normalize_ground_plane_vector_with_default(real_vector
 
 
 // 0x28cf50
-// @address 0x28cf50 ?collision_structure_ground_plane_calculate@@YAPBTreal_vector3d@@PBTreal_point3d@@PBT1@PAT1@JPBUreal_plane3d@@@Z
+// @address 0x29e400 ?collision_structure_ground_plane_calculate@@YAPBTreal_vector3d@@PBTreal_point3d@@PBT1@PAT1@JPBUreal_plane3d@@@Z
 const real_vector3d *collision_structure_ground_plane_calculate(const real_point3d *point, const real_vector3d *vector,
     real_vector3d *normal, long plane_count, const real_plane3d *planes)
 {
@@ -895,7 +895,7 @@ static __forceinline const collision_bsp *collisions_model_bsp_get(const collisi
 
 // 0xf3db0
 inline bool get_bsp_from_collision_result(
-    // match: 0xf3db0: without __restrict on bsp and matrix the case-1 *bsp store sinks below the instance matrix loads and the null-store branch collapses
+    // match: 0x103c78: without __restrict on bsp and matrix the case-1 *bsp store sinks below the instance matrix loads and the null-store branch collapses
     struct collision_result *collision, struct collision_bsp const **__restrict bsp, struct real_matrix4x3 const **__restrict matrix)
 {
     switch (collision->type) {
@@ -940,7 +940,7 @@ static __forceinline const s_collision_material *collisions_structure_material_g
         const s_collision_material);
 }
 
-// @address 0x1067c0 collision_get_surface_material
+// @address 0x116688 collision_get_surface_material
 extern "C" c_global_material_type collision_get_surface_material(long structure_bsp_index,
     const collision_bsp *structure_bsp_tag, const real_point3d *position, long surface_index,
     long instance_index)
@@ -1010,7 +1010,7 @@ extern "C" c_global_material_type collision_get_surface_material(long structure_
 }
 
 
-// @address 0x1066c8 collision_get_bsp_surface_material
+// @address 0x116590 collision_get_bsp_surface_material
 extern "C" c_global_material_type collision_get_bsp_surface_material(long structure_bsp_index, const real_point3d *position,
     long surface_index, long instance_index)
 {
@@ -1035,7 +1035,7 @@ static __forceinline bool collisions_features_point_in_sphere(const real_point3d
     return vector.j * vector.j + vector.k * vector.k + vector.i * vector.i <= radius * radius;
 }
 
-// @address 0x28b060 ?instanced_geometry_get_features_in_sphere@@YAXPBUs_collision_bsp_test_context@@JKPBTreal_point3d@@MMMPAUcollision_feature_list@@@Z
+// @address 0x29c510 ?instanced_geometry_get_features_in_sphere@@YAXPBUs_collision_bsp_test_context@@JKPBTreal_point3d@@MMMPAUcollision_feature_list@@@Z
 void instanced_geometry_get_features_in_sphere(const s_collision_bsp_test_context *context, long instance_index,
     unsigned long flags, const real_point3d *point, float radius, float feature_radius, float height,
     collision_feature_list *features)
@@ -1067,8 +1067,8 @@ void instanced_geometry_get_features_in_sphere(const s_collision_bsp_test_contex
 }
 
 
-// @address 0x28b218 ?object_get_features_in_sphere@@YAXJUs_collision_test_flags@@PBTreal_point3d@@MMMJJPAUcollision_feature_list@@@Z
-// match: 0x28b218: component store order preserves the matched load schedule.
+// @address 0x29c6c8 ?object_get_features_in_sphere@@YAXJUs_collision_test_flags@@PBTreal_point3d@@MMMJJPAUcollision_feature_list@@@Z
+// match: 0x29c6c8: component store order preserves the matched load schedule.
 static __forceinline real_vector3d *collisions_object_features_vector_from_points3d(const real_point3d *p0, const real_point3d *p1, real_vector3d *v)
 {
     v->i = p1->x - p0->x;
@@ -1182,7 +1182,7 @@ static __forceinline void collisions_project_vector_onto_line(
 }
 
 
-// @address 0x28ba40 ?collision_move_point@@YAFPBTreal_point3d@@PBTreal_vector3d@@PBUcollision_feature_list@@PAT1@PAT2@FPAUcollision_plane@@@Z
+// @address 0x29cef0 ?collision_move_point@@YAFPBTreal_point3d@@PBTreal_vector3d@@PBUcollision_feature_list@@PAT1@PAT2@FPAUcollision_plane@@@Z
 short collision_move_point(const real_point3d *old_position, const real_vector3d *old_velocity, const collision_feature_list *features,
     real_point3d *new_position, real_vector3d *new_velocity, short maximum_collision_count, collision_plane *collisions)
 {
@@ -1266,7 +1266,7 @@ short collision_move_point(const real_point3d *old_position, const real_vector3d
         set_real_vector3d(new_velocity, 0.0f, 0.0f, 0.0f);
         break;
     default:
-        // match: 0x28ba40: without __assume(0) the clip-count switch gains a cmplwi r6,3 / bgt range check before the jump table
+        // match: 0x29cef0: without __assume(0) the clip-count switch gains a cmplwi r6,3 / bgt range check before the jump table
         __assume(0);
     }
 
@@ -1323,7 +1323,7 @@ short collision_move_point(const real_point3d *old_position, const real_vector3d
     return collision_count;
 }
 
-// @address 0x28c3c0 collision_move_point_with_features
+// @address 0x29d870 collision_move_point_with_features
 #if !defined(_XBOX) || defined(__clang__)
 extern "C" short collision_move_point_with_features(s_collision_test_flags flags, const real_point3d *point, const real_vector3d *delta,
     float radius, float margin, long first_ignore, long second_ignore, real_point3d *out_point, real_vector3d *out_delta,
@@ -1359,8 +1359,8 @@ extern "C" short collision_move_point_with_features(unsigned __int64 packed_flag
     return result;
 }
 // 0x9d600
-// @address 0x112cc8 ?real_rectangle3d_enclose_point@@YAPATreal_rectangle3d@@PAT1@PBTreal_point3d@@@Z
-// match: 0x9d600: inline lets collision_test_vector inline the body; out of line it keeps bounds in r30/r31
+// @address 0x122b90 ?real_rectangle3d_enclose_point@@YAPATreal_rectangle3d@@PAT1@PBTreal_point3d@@@Z
+// match: 0xad3e0: inline lets collision_test_vector inline the body; out of line it keeps bounds in r30/r31
 #if defined(_XBOX) && !defined(__clang__)
 inline real_rectangle3d *real_rectangle3d_enclose_point(real_rectangle3d *rectangle, const real_point3d *point)
 #else
@@ -1494,7 +1494,7 @@ static __forceinline void collisions_initialize_vector_result(collision_result *
     collision->breakable_surface = 255;
 }
 
-// @address 0x28ac38 collision_test_instanced_geometry_instance
+// @address 0x29c0e8 collision_test_instanced_geometry_instance
 extern "C" bool collision_test_instanced_geometry_instance(long structure_bsp_index, long instance_index, unsigned long flags,
     const real_point3d *point, const real_vector3d *vector, collision_result *result)
 {
@@ -1507,13 +1507,13 @@ extern "C" bool collision_test_instanced_geometry_instance(long structure_bsp_in
     if (instanced_geometry_test_vector_internal(&context, instance_index, flags, bsp_flags, point, vector, result))
         success = true;
 #else
-    // match: 0x28ac38: without this copy the point argument move (mr r7,r30) is scheduled last, after mr r9,r31
+    // match: 0x29c0e8: without this copy the point argument move (mr r7,r30) is scheduled last, after mr r9,r31
     const unsigned long &query_point = _rotl((unsigned long)point, 0);
-    // match: 0x28ac38: without this copy the flags argument move (mr r5,r28) is scheduled last, after mr r9,r31
+    // match: 0x29c0e8: without this copy the flags argument move (mr r5,r28) is scheduled last, after mr r9,r31
     const unsigned long &query_flags = _rotl(flags, 0);
-    // match: 0x28ac38: without this copy the vector argument move (mr r8,r29) is scheduled last, after mr r9,r31
+    // match: 0x29c0e8: without this copy the vector argument move (mr r8,r29) is scheduled last, after mr r9,r31
     const unsigned long &query_vector = _rotl((unsigned long)vector, 0);
-    // match: 0x28ac38: without this copy the instance argument move (mr r4,r27) is scheduled last, after mr r9,r31
+    // match: 0x29c0e8: without this copy the instance argument move (mr r4,r27) is scheduled last, after mr r9,r31
     const unsigned long &query_instance_index = _rotl((unsigned long)instance_index, 0);
     if (instanced_geometry_test_vector_internal(&context, (long)query_instance_index, query_flags, bsp_flags,
         (const real_point3d *)query_point, (const real_vector3d *)query_vector, result))
@@ -1525,7 +1525,7 @@ extern "C" bool collision_test_instanced_geometry_instance(long structure_bsp_in
 }
 
 
-// @address 0x122d90 ?collision_bsp_test_context_initialize@@YAXJPAUs_collision_bsp_test_context@@@Z
+// @address 0x132c68 ?collision_bsp_test_context_initialize@@YAXJPAUs_collision_bsp_test_context@@@Z
 inline void collision_bsp_test_context_initialize(long structure_bsp_index, s_collision_bsp_test_context *context)
 {
     context->structure_bsp_index = structure_bsp_index;
@@ -1661,7 +1661,7 @@ static __forceinline s_cluster_reference collisions_ground_plane_cluster_referen
 }
 
 // 0x28d490
-// @address 0x28d490 ?collision_structure_ground_plane_calculate@@YAPBTreal_vector3d@@PBTreal_point3d@@PBT1@MPAT1@@Z
+// @address 0x29e940 ?collision_structure_ground_plane_calculate@@YAPBTreal_vector3d@@PBTreal_point3d@@PBT1@MPAT1@@Z
 const real_vector3d *collision_structure_ground_plane_calculate(const real_point3d *point, const real_vector3d *vector,
     float radius, real_vector3d *normal)
 {
@@ -1764,7 +1764,7 @@ const real_vector3d *collision_structure_ground_plane_calculate(const real_point
     return collision_structure_ground_plane_calculate(point, vector, normal, plane_count, planes);
 }
 
-// @address 0x7f4310 g_object_marker_globals
+// @address 0x815390 g_object_marker_globals
 
 static __forceinline void collisions_features_new(collision_feature_list *features)
 {
@@ -1829,7 +1829,7 @@ static __forceinline long collisions_cluster_get_next_collideable_object(long *i
     return collisions_cluster_partition_get_next_datum(&tls_collideable_object_cluster_partition(), iterator);
 }
 
-// @address 0x28b3e8 ?collision_get_features_in_sphere@@YA_N_KPBTreal_point3d@@MMMJJPAUcollision_feature_list@@@Z
+// @address 0x29c898 ?collision_get_features_in_sphere@@YA_N_KPBTreal_point3d@@MMMJJPAUcollision_feature_list@@@Z
 bool collision_get_features_in_sphere(unsigned __int64 test_flags, const real_point3d *point, float radius,
     float feature_radius, float height, long first_ignore_object_index, long second_ignore_object_index,
     collision_feature_list *features)
@@ -1925,7 +1925,7 @@ static __forceinline void collisions_normalize_test_flags(s_collision_test_flags
         flags.collision_flags |= 0x1800;
 }
 
-// @address 0x9d600 collision_test_vector
+// @address 0xad3e0 collision_test_vector
 extern "C" bool collision_test_vector(s_collision_test_flags flags, bool test_exit, const real_point3d *point,
     const real_vector3d *vector, long first_ignore_object_index, long second_ignore_object_index, long ignore_index,
     collision_result *collision)
@@ -2120,7 +2120,7 @@ extern "C" bool collision_test_vector(s_collision_test_flags flags, bool test_ex
     return hit;
 }
 
-// @address 0x9f170 ?object_test_vector_internal@@YA_NJ_NUs_collision_test_flags@@KPBTreal_point3d@@PBTreal_vector3d@@JJJPAUcollision_result@@@Z
+// @address 0xaef50 ?object_test_vector_internal@@YA_NJ_NUs_collision_test_flags@@KPBTreal_point3d@@PBTreal_vector3d@@JJJPAUcollision_result@@@Z
 bool object_test_vector_internal(long object_index, bool test_children, s_collision_test_flags flags,
     unsigned long collision_model_flags, const real_point3d *point, const real_vector3d *vector,
     long first_ignore_object_index, long second_ignore_object_index, long ignore_index, collision_result *collision)
@@ -2171,7 +2171,7 @@ bool object_test_vector_internal(long object_index, bool test_children, s_collis
     return found;
 }
 
-// @address 0x28ad38 ?object_test_vector@@YA_NJUs_collision_test_flags@@PBTreal_point3d@@PBTreal_vector3d@@JJPAUcollision_result@@@Z
+// @address 0x29c1e8 ?object_test_vector@@YA_NJUs_collision_test_flags@@PBTreal_point3d@@PBTreal_vector3d@@JJPAUcollision_result@@@Z
 bool object_test_vector(long object_index, s_collision_test_flags flags, const real_point3d *point,
     const real_vector3d *vector, long first_ignore_object_index, long second_ignore_object_index,
     collision_result *collision)
@@ -2217,9 +2217,9 @@ static __forceinline float collisions_normalize_vector3d(real_vector3d *vector)
 }
 
 
-// @address 0x28c640 ?collision_get_unobstructed_point@@YA_N_KPBTreal_point3d@@MJJPAT1@PAM@Z
+// @address 0x29daf0 ?collision_get_unobstructed_point@@YA_N_KPBTreal_point3d@@MJJPAT1@PAM@Z
 bool collision_get_unobstructed_point(unsigned __int64 test_flags, const real_point3d *center, float radius,
-    // match: 0x28c640: without __restrict on new_radius the face/edge radius store sinks below the three new_center stores
+    // match: 0x29daf0: without __restrict on new_radius the face/edge radius store sinks below the three new_center stores
     long first_ignore_object_index, long second_ignore_object_index, real_point3d *new_center, float *__restrict new_radius)
 {
     bool success = false;
@@ -2375,66 +2375,66 @@ bool collision_get_unobstructed_point(unsigned __int64 test_flags, const real_po
     return success;
 }
 
-// @address 0xf03afc k_collision_test_none
-// @address 0x708558 ??__Ek_collision_test_none@@YAXXZ
+// @address 0xf25bbc k_collision_test_none
+// @address 0x71e720 ??__Ek_collision_test_none@@YAXXZ
 s_collision_test_flags k_collision_test_none = collision_test_flags_new(0, 0);
-// @address 0x708578 ??__Ek_collision_test_structure@@YAXXZ
+// @address 0x71e740 ??__Ek_collision_test_structure@@YAXXZ
 s_collision_test_flags k_collision_test_structure = collision_test_flags_new(0x809, 0);
-// @address 0x708598 ??__Ek_collision_test_structure_and_water@@YAXXZ
+// @address 0x71e760 ??__Ek_collision_test_structure_and_water@@YAXXZ
 s_collision_test_flags k_collision_test_structure_and_water
     = collision_test_flags_new(k_collision_test_structure.collision_flags | 2, k_collision_test_structure.object_flags);
-// @address 0x7085c8 ??__Ek_collision_test_objects@@YAXXZ
+// @address 0x71e790 ??__Ek_collision_test_objects@@YAXXZ
 s_collision_test_flags k_collision_test_objects = collision_test_flags_new(0, 0x2985);
-// @address 0x7085e8 ??__Ek_collision_test_all_objects@@YAXXZ
+// @address 0x71e7b0 ??__Ek_collision_test_all_objects@@YAXXZ
 s_collision_test_flags k_collision_test_all_objects = collision_test_flags_new(0, 0x7ffe);
-// @address 0x708608 ??__Ek_projectiles_collision_test_flags@@YAXXZ
+// @address 0x71e7d0 ??__Ek_projectiles_collision_test_flags@@YAXXZ
 s_collision_test_flags k_projectiles_collision_test_flags
     = collision_test_flags_new(k_collision_test_structure_and_water.collision_flags | 0x24000,
     k_collision_test_structure_and_water.object_flags | 1);
-// @address 0x708640 ??__Ek_projectiles_fat_collision_test_flags@@YAXXZ
+// @address 0x71e808 ??__Ek_projectiles_fat_collision_test_flags@@YAXXZ
 s_collision_test_flags k_projectiles_fat_collision_test_flags = collision_test_flags_new(0x4800, 0x2007);
-// @address 0x708660 ??__Ek_ai_melee_collision_flags@@YAXXZ
+// @address 0x71e828 ??__Ek_ai_melee_collision_flags@@YAXXZ
 s_collision_test_flags k_ai_melee_collision_flags
     = collision_test_flags_new(k_projectiles_collision_test_flags.collision_flags | 0x10000,
     k_projectiles_collision_test_flags.object_flags);
-// @address 0x708690 ??__Ek_collision_test_default@@YAXXZ
+// @address 0x71e858 ??__Ek_collision_test_default@@YAXXZ
 s_collision_test_flags k_collision_test_default
     = collision_test_flags_new(k_collision_test_objects.collision_flags | k_collision_test_structure.collision_flags | 0x6000,
     k_collision_test_objects.object_flags | k_collision_test_structure.object_flags | 1);
-// @address 0x7086d8 ??__Ek_aim_assist_los_collision_flags@@YAXXZ
+// @address 0x71e8a0 ??__Ek_aim_assist_los_collision_flags@@YAXXZ
 s_collision_test_flags k_aim_assist_los_collision_flags
     = collision_test_flags_new(k_collision_test_default.collision_flags | 0x10000, k_collision_test_default.object_flags);
-// @address 0x708708 ??__Ek_collision_test_default_without_instances@@YAXXZ
+// @address 0x71e8d0 ??__Ek_collision_test_default_without_instances@@YAXXZ
 s_collision_test_flags k_collision_test_default_without_instances
     = collision_test_flags_new(k_collision_test_objects.collision_flags | k_collision_test_structure.collision_flags | 0x4000,
     k_collision_test_objects.object_flags | k_collision_test_structure.object_flags | 1);
-// @address 0x708750 ??__Ek_collision_test_default_with_phantoms@@YAXXZ
+// @address 0x71e918 ??__Ek_collision_test_default_with_phantoms@@YAXXZ
 s_collision_test_flags k_collision_test_default_with_phantoms
     = collision_test_flags_new(k_collision_test_default.collision_flags | 0x20, k_collision_test_default.object_flags);
-// @address 0x708780 ??__Ek_collision_test_visibility@@YAXXZ
+// @address 0x71e948 ??__Ek_collision_test_visibility@@YAXXZ
 s_collision_test_flags k_collision_test_visibility = collision_test_flags_new(k_collision_test_objects.collision_flags | 0x24c09,
     k_collision_test_objects.object_flags | 0x11);
-// @address 0x7087b8 ??__Ek_collision_test_visibility_first_person@@YAXXZ
+// @address 0x71e980 ??__Ek_collision_test_visibility_first_person@@YAXXZ
 s_collision_test_flags k_collision_test_visibility_first_person
     = collision_test_flags_new((k_collision_test_visibility.collision_flags & ~0x30000ul) | 0x10000, 0x11);
-// @address 0x7087e8 ??__Ek_collision_test_camera@@YAXXZ
+// @address 0x71e9b0 ??__Ek_collision_test_camera@@YAXXZ
 s_collision_test_flags k_collision_test_camera = collision_test_flags_new(9, 0x9a5);
-// @address 0x708808 ??__Ek_unit_access_collision_flags@@YAXXZ
+// @address 0x71e9d0 ??__Ek_unit_access_collision_flags@@YAXXZ
 s_collision_test_flags k_unit_access_collision_flags
     = collision_test_flags_new(k_collision_test_objects.collision_flags | k_collision_test_structure.collision_flags | 0x4000,
     k_collision_test_objects.object_flags | k_collision_test_structure.object_flags | 1);
-// @address 0x708850 ??__Ek_biped_camera_collision_flags@@YAXXZ
+// @address 0x71ea18 ??__Ek_biped_camera_collision_flags@@YAXXZ
 s_collision_test_flags k_biped_camera_collision_flags
     = collision_test_flags_new(k_collision_test_structure.collision_flags | 0x4000, k_collision_test_structure.object_flags | 0x81);
-// @address 0x708880 ??__Ek_collision_test_camera_excluding_objects@@YAXXZ
+// @address 0x71ea48 ??__Ek_collision_test_camera_excluding_objects@@YAXXZ
 s_collision_test_flags k_collision_test_camera_excluding_objects
     = collision_test_flags_new(k_collision_test_structure.collision_flags | 0x80000, k_collision_test_structure.object_flags | 0x81);
-// @address 0x7088b0 ??__Ek_unit_enter_seat_collision_flags@@YAXXZ
+// @address 0x71ea78 ??__Ek_unit_enter_seat_collision_flags@@YAXXZ
 s_collision_test_flags k_unit_enter_seat_collision_flags = collision_test_flags_new(k_collision_test_structure.collision_flags,
     k_collision_test_structure.object_flags | 0x101);
-// @address 0x708960 ??__Ek_flying_vehicle_collision_flags@@YAXXZ
+// @address 0x71eb28 ??__Ek_flying_vehicle_collision_flags@@YAXXZ
 s_collision_test_flags k_flying_vehicle_collision_flags = collision_test_flags_new(0x1889, 0x985);
-// @address 0x708980 ??__Ek_ai_line_of_sight_default_flags@@YAXXZ
+// @address 0x71eb48 ??__Ek_ai_line_of_sight_default_flags@@YAXXZ
 #if !defined(_XBOX) || defined(__clang__)
 // ai.cpp derives k_ai_alternate_collision_flags during startup, so the default must be constant-initialized.
 s_collision_test_flags k_ai_line_of_sight_default_flags = { 0xd80b, 0x2985 | 0x11 };
@@ -2442,7 +2442,7 @@ s_collision_test_flags k_ai_line_of_sight_default_flags = { 0xd80b, 0x2985 | 0x1
 s_collision_test_flags k_ai_line_of_sight_default_flags
     = collision_test_flags_new(k_collision_test_objects.collision_flags | 0xd80b, k_collision_test_objects.object_flags | 0x11);
 #endif
-// @address 0x7089e0 ??__Ek_collision_test_structure_without_objects@@YAXXZ
+// @address 0x71eba8 ??__Ek_collision_test_structure_without_objects@@YAXXZ
 s_collision_test_flags k_collision_test_structure_without_objects = collision_test_flags_new(0x13801, 0);
-// @address 0x708a08 ??__Ek_collision_test_structure_first_person@@YAXXZ
+// @tu0-address 0x708a08 ??__Ek_collision_test_structure_first_person@@YAXXZ
 s_collision_test_flags k_collision_test_structure_first_person = collision_test_flags_new(0x10801, 0);

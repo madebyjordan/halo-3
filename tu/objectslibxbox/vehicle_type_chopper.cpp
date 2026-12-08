@@ -16,11 +16,11 @@
 #include "game/game_time_inline.h"
 #include "objects/object_datum.h"
 #include "objects/object_placement.h"
-// @address 0x378690 ?compute_function_value@c_vehicle_type_chopper@@QAA_NJJPAMPA_N@Z
-// @address 0x378a28 ?update_boost@c_vehicle_type_chopper@@CAXJPAUs_havok_vehicle_physics_instance@@@Z
-// @address 0x378af8 ?update_damping@c_vehicle_type_chopper@@AAAXJPAUs_havok_vehicle_physics_instance@@@Z
-// @address 0x366be8 ?is_braking@c_vehicle_braking_counter@@QAA_NJ@Z
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x38e5b0 ?compute_function_value@c_vehicle_type_chopper@@QAA_NJJPAMPA_N@Z
+// @address 0x38e948 ?update_boost@c_vehicle_type_chopper@@CAXJPAUs_havok_vehicle_physics_instance@@@Z
+// @address 0x38ea18 ?update_damping@c_vehicle_type_chopper@@AAAXJPAUs_havok_vehicle_physics_instance@@@Z
+// @address 0x37cad0 ?is_braking@c_vehicle_braking_counter@@QAA_NJ@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
 #include <math.h>
 #include "animations/animation_id.h"
 #define CHOPPER_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -111,7 +111,7 @@ static __forceinline c_animation_manager *vehicle_type_chopper_get_animation_man
 
 bool c_vehicle_type_chopper::compute_function_value(long vehicle_index, long function_name, float *value, bool *active)
 {
-    // match: 0x378690: __restrict hoists the throttle_scale load above the *value store; without it the lfs sinks one slot below the stfs.
+    // match: 0x38e5b0: __restrict hoists the throttle_scale load above the *value store; without it the lfs sinks one slot below the stfs.
     vehicle_datum *__restrict vehicle = (vehicle_datum *)object_get_and_verify_type(vehicle_index, _object_mask_vehicle);
     const s_vehicle_chopper_definition *definition = vehicle_get_chopper_definition(vehicle->object.definition_index);
     bool result = true;
@@ -174,7 +174,7 @@ void c_vehicle_type_chopper::update_boost(long vehicle_index, s_havok_vehicle_ph
     }
 }
 
-// @address 0x3784d0 ?process_animation_channels@c_vehicle_type_chopper@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
+// @address 0x38e3f0 ?process_animation_channels@c_vehicle_type_chopper@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
 void c_vehicle_type_chopper::process_animation_channels(long vehicle_index,
     void (*callback)(long, const render_model_definition *, c_animation_channel *, float, float, float, void *),
     void *user_data, c_animation_channel *channel, bool initialize)
@@ -216,7 +216,7 @@ void c_vehicle_type_chopper::update_damping(long vehicle_index, struct s_havok_v
     }
 }
 
-// @address 0x377540 ?update_control@c_vehicle_type_chopper@@QAAXJ@Z
+// @address 0x38d460 ?update_control@c_vehicle_type_chopper@@QAAXJ@Z
 void c_vehicle_type_chopper::update_control(long vehicle_index)
 {
     vehicle_datum *vehicle = (vehicle_datum *)object_get_and_verify_type(vehicle_index, _object_mask_vehicle);
@@ -239,7 +239,7 @@ static __forceinline long vehicle_type_chopper_sign(float value)
 
 #define VEHICLE_TYPE_CHOPPER_ABS(value) ((value) >= 0.0f ? (value) : -(value))
 
-// @address 0x377618 ?chopper_calculate_acceleration_magnitude@@YAMMMMMMMPAM@Z
+// @address 0x38d538 ?chopper_calculate_acceleration_magnitude@@YAMMMMMMMPAM@Z
 float chopper_calculate_acceleration_magnitude(float velocity, float acceleration,
     float deceleration, float maximum_velocity, float target_velocity,
     float exponent, float *scale)
@@ -283,7 +283,7 @@ static __forceinline void *chopper_friction_point_get(void *array, long index, l
 
 static __forceinline float vehicle_type_chopper_normalize2d(real_vector2d *vector);
 
-// @address 0x377818 ?update_physics@c_vehicle_type_chopper@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
+// @address 0x38d738 ?update_physics@c_vehicle_type_chopper@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
 void c_vehicle_type_chopper::update_physics(long vehicle_index, s_havok_vehicle_physics_instance *instance)
 {
     float half_angle = wheel_position * 0.5f;

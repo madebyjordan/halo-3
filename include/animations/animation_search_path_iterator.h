@@ -20,7 +20,7 @@ struct real_matrix4x3;
 class c_model_animation_graph {
 public:
   const c_model_animation *get_animation(c_animation_id reference) const;
-  // match: 0x1206a0: noalias keeps default_transition in r15 for a direct epilogue store; without it the value is reloaded from the stack (gprlr_16)
+  // match: 0x130578: noalias keeps default_transition in r15 for a direct epilogue store; without it the value is reloaded from the stack (gprlr_16)
   __declspec(noalias) c_animation_id find_transition(long mode, long weapon_class, long weapon_type, long state, char direction, char region,
       long destination_mode, long destination_state, char destination_direction, char destination_region, char type) const;
   void get_graph_and_animation(c_animation_id reference, const c_model_animation_graph **out_definition, const c_model_animation **out_part) const;
@@ -42,7 +42,7 @@ public:
   bool animation_contains_movement_data(c_animation_id reference) const;
   __forceinline const c_model_animation_tag_resource_member *get_resource_group_member(c_animation_id reference) const;
   e_foot_tracking_state find_foot_tracking_default_state(long member_index, long mode_name) const;
-  // match: 0x290098: without noalias the two find_animation results in reset_facial_animation_channels spill at 84/88 instead of 80/84
+  // match: 0x2a1548: without noalias the two find_animation results in reset_facial_animation_channels spill at 84/88 instead of 80/84
   __declspec(noalias) c_animation_id find_animation(long name) const;
   c_animation_id find_action(long mode, long weapon_class, long weapon_type, long action, long *out_mode, long *out_class, long *out_type) const;
   c_animation_id find_overlay(long mode, long weapon_class, long weapon_type, long overlay, long *out_mode, long *out_class, long *out_type) const;
@@ -51,16 +51,16 @@ public:
   const animation_aiming_screen_bounds *get_blend_screen_bounds(c_animation_id reference) const;
   bool get_animation_data(c_animation_id reference, c_animation_data *out_data) const;
   bool get_local_animation_data(const c_model_animation *animation, c_animation_data *out_data) const;
-  // match: 0x2fc8d0: __restrict on matrices keeps the shipped PIAU mangling; plain pointers emit PAU and miss the @address name
+  // match: 0x312760: __restrict on matrices keeps the shipped PIAU mangling; plain pointers emit PAU and miss the @address name
   void node_matrices_from_orientations_with_gun_hand_swap(real_matrix4x3 *__restrict matrices,
-      // match: 0x2fc8d0: __restrict on orientations/base keeps the shipped PIBU mangling; plain pointers emit PBU and miss the @address name
+      // match: 0x312760: __restrict on orientations/base keeps the shipped PIBU mangling; plain pointers emit PBU and miss the @address name
       const real_orientation *__restrict orientations, const real_matrix4x3 *__restrict base_matrices, long weapon_root_index,
       long opposite_hand_node_index) const;
 private:
   const c_model_animation_tag_resource_member *get_local_resource_group_member(long group_index, long member_index) const;
-  // match: 0x2fc828: __restrict on matrices keeps the shipped PIAU mangling; plain pointers emit PAU and miss the @address name
+  // match: 0x3126b8: __restrict on matrices keeps the shipped PIAU mangling; plain pointers emit PAU and miss the @address name
   void internal_node_matrices_from_orientations(long start_index, long count, real_matrix4x3 *__restrict matrices,
-      // match: 0x2fc828: __restrict on orientations/base keeps the shipped PIBU mangling; plain pointers emit PBU and miss the @address name
+      // match: 0x3126b8: __restrict on orientations/base keeps the shipped PIBU mangling; plain pointers emit PBU and miss the @address name
       const real_orientation *__restrict orientations, const real_matrix4x3 *__restrict base_matrices) const;
 public:
   __forceinline const animation_graph_node *get_node(long node_index) const;

@@ -44,7 +44,7 @@ struct s_tag_resource_paging_partition
     unsigned __int64 *second;
     s_tag_resource_paging_partition(unsigned __int64 *a, unsigned __int64 *b) : first(a), second(b) {}
 };
-// match: 0x2ad420: noalias preserves caller live registers.
+// match: 0x2c2d08: noalias preserves caller live registers.
 extern "C" __declspec(noalias) s_tag_resource_paging_partition tag_resource_partition_priorities(unsigned __int64 *first, unsigned __int64 *last);
 class c_tag_resource_page_table_control_interface;
 class c_tag_resource_paging_page_filter;

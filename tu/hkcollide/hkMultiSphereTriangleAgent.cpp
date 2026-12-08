@@ -1,14 +1,14 @@
 // hkcollide/hkMultiSphereTriangleAgent.obj: from the records 0x629cb8 0x629d40 0x629db8 0x629e50 0x62a098 0x62a2e8 0x62a568 0x62a7f8 0x62a8c8 0x62a918 0x62a968 0x62ac88 0x62acd8 0x62ad28
 // @flags /TP /O2 /Oc
-// @address 0x629cb8 ?create_multi_sphere_tri_agent@phys_multi_sphere_triangle_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x629d40 ?cleanup@phys_multi_sphere_triangle_agent@@UAAXAAVphys_constraint_owner@@@Z
-// @address 0x629db8 ?create_tri_multi_sphere_agent@phys_multi_sphere_triangle_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x62a7f8 ?register_agent@phys_multi_sphere_triangle_agent@@SAXPAVphys_dispatcher@@@Z
-// @address 0x62a8c8 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x62a918 ?static_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
-// @address 0x62ac88 ?get_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
-// @address 0x62acd8 ?static_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
-// @address 0x62ad28 ?process_collision@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x63fd38 ?create_multi_sphere_tri_agent@phys_multi_sphere_triangle_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x63fdc0 ?cleanup@phys_multi_sphere_triangle_agent@@UAAXAAVphys_constraint_owner@@@Z
+// @address 0x63fe38 ?create_tri_multi_sphere_agent@phys_multi_sphere_triangle_agent@@KAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x640878 ?register_agent@phys_multi_sphere_triangle_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x640a30 ?get_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x640a80 ?static_penetrations@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x640df0 ?get_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x640e40 ?static_closest_points@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x640e90 ?process_collision@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 // match: Havok build configuration: hkVector4 without the user constructors (stack arrays of hkVector4 are plain)
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 #include "phys/phys_base.h"
@@ -102,14 +102,14 @@ void phys_symmetric_agent_linear_cast<phys_multi_sphere_triangle_agent>::process
         point->m_hit_contact.flip();
     if (old_toi != output.m_collision_toi.m_time) output.m_collision_toi.flip();
 }
-// @address 0x5bec98 ?update_compound_filter@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_constraint_owner@@@Z
+// @address 0x233de8 ?update_compound_filter@?$phys_symmetric_agent_linear_cast@Vphys_multi_sphere_triangle_agent@@@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_constraint_owner@@@Z
 template<>
 void phys_symmetric_agent_linear_cast<phys_multi_sphere_triangle_agent>::update_compound_filter(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_constraint_owner &owner)
 {
     phys_multi_sphere_triangle_agent::update_compound_filter(agent_body_b, agent_body_a, input, owner);
 }
-// @address 0x629e50 ?get_penetrations@phys_multi_sphere_triangle_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x63fed0 ?get_penetrations@phys_multi_sphere_triangle_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void phys_multi_sphere_triangle_agent::get_penetrations(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_proxy_pair_collector &collector)
 {
@@ -140,7 +140,7 @@ void phys_multi_sphere_triangle_agent::get_penetrations(const phys_collision_pro
         }
     }
 }
-// @address 0x62a098 ?static_penetrations@phys_multi_sphere_triangle_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x640118 ?static_penetrations@phys_multi_sphere_triangle_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void phys_multi_sphere_triangle_agent::static_penetrations(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_proxy_pair_collector &collector)
 {
@@ -174,7 +174,7 @@ void phys_multi_sphere_triangle_agent::static_penetrations(
     }
 }
 
-// @address 0x62a2e8 ?get_closest_points@phys_multi_sphere_triangle_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x640368 ?get_closest_points@phys_multi_sphere_triangle_agent@@UAAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_multi_sphere_triangle_agent::get_closest_points(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_hit_collector &collector)
 {
@@ -207,7 +207,7 @@ void phys_multi_sphere_triangle_agent::get_closest_points(const phys_collision_p
         }
     }
 }
-// @address 0x62a568 ?static_closest_points@phys_multi_sphere_triangle_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x6405e8 ?static_closest_points@phys_multi_sphere_triangle_agent@@SAXABVphys_collision_proxy@@0ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_multi_sphere_triangle_agent::static_closest_points(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_collision_input &input, phys_hit_collector &collector)
 {
@@ -242,7 +242,7 @@ void phys_multi_sphere_triangle_agent::static_closest_points(
         }
     }
 }
-// @address 0x62a968 ?process_collision@phys_multi_sphere_triangle_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x640ad0 ?process_collision@phys_multi_sphere_triangle_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_multi_sphere_triangle_agent::process_collision(
     const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b, const phys_process_collision_input &input,
         phys_process_collision_output &result)

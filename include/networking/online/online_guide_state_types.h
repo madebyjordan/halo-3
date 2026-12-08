@@ -120,7 +120,7 @@ struct s_online_guide_state_base
 {
     __forceinline s_online_guide_state_base(s_online_guide_state *self)
     {
-        // match: 0x39df30: singleton global constructor specialization
+        // match: 0x3b3e50: singleton global constructor specialization
         __assume(self == &g_online_guide_globals);
     }
 };

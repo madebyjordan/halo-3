@@ -9,7 +9,7 @@
 #include "sound/xenon/dsp/sound_xaudio_globals.h"
 
 
-// @address 0x8c4280 g_sound_xaudio_global_gain
+// @address 0x8e62d8 g_sound_xaudio_global_gain
 
 long c_voice_headset_ring_buffer_effect::Process(IXAudioFrameBuffer *input, IXAudioFrameBuffer *output)
 {
@@ -81,7 +81,7 @@ long c_voice_headset_ring_buffer_effect::xaudio_fx_query_size(const XAUDIOFXINIT
     return 0;
 }
 
-// @address 0x28a5d8 ?xaudio_fx_create_mixbin_effect@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z
+// @address 0x29baa0 ?xaudio_fx_create_mixbin_effect@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z
 long c_voice_headset_ring_buffer_effect::xaudio_fx_create_mixbin_effect(const XAUDIOFXINIT *init, IXAudioBatchAllocator *allocator, IXAudioEffect **effect)
 {
     long result = 0;
@@ -91,7 +91,7 @@ long c_voice_headset_ring_buffer_effect::xaudio_fx_create_mixbin_effect(const XA
     *effect = created;
     return result;
 }
-// @address 0x28a670 ?xaudio_fx_create_output_effect@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z
+// @address 0x29bb38 ?xaudio_fx_create_output_effect@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z
 long c_voice_headset_ring_buffer_effect::xaudio_fx_create_output_effect(const XAUDIOFXINIT *init, IXAudioBatchAllocator *allocator, IXAudioEffect **effect)
 {
     long result = 0;

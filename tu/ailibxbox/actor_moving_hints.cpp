@@ -29,7 +29,7 @@ static __forceinline actor_datum *ai_hint_reserved_next_actor(long *next_index)
     return actor;
 }
 
-// @address 0x5285f0 ?ai_hint_reserved@@YA_NJVc_hint_ref@@@Z
+// @address 0x5423d0 ?ai_hint_reserved@@YA_NJVc_hint_ref@@@Z
 bool ai_hint_reserved(long actor_index, c_hint_ref hint)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -74,7 +74,7 @@ bool actor_hint_reserve(long actor_index, c_hint_ref hint_ref, bool reserve)
 }
 
 static __forceinline float inl_max(float a, float b) { return a > b ? a : b; }
-// @address 0x528780 ai_handle_interaction_failure
+// @address 0x542560 ai_handle_interaction_failure
 extern "C" void ai_handle_interaction_failure(long actor_index, c_interaction_target *target)
 {
     if (target->type) {

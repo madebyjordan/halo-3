@@ -8,17 +8,17 @@
 #include "networking/tools/http_stream.h"
 #include "tag_files/file_reference.h"
 
-// @address 0x82308 ?print@?$c_static_string@$0BAA@@@QAAPBDPBDZZ
-// @address 0x1aaf98 ?length@?$c_static_string@$0BAA@@@QBAJXZ
-// @address 0x1ae380 ?file_get_size@@YA_NPBUs_file_reference@@PAK@Z
-// @address 0x1ae0c8 ?file_set_position@@YA_NPAUs_file_reference@@K_N@Z
-// @address 0x1ae220 ?file_read@@YA_NPAUs_file_reference@@K_NPAX@Z
-// @address 0x1e4fd0 ?length@?$c_static_string@$0IA@@@QBAJXZ
-// @address 0x3c4130 ??0c_http_post_source@@QAA@XZ
-// @address 0x3c41a0 ?set_source_as_file@c_http_post_source@@QAA_NPAUs_file_reference@@@Z
-// @address 0x3c41f8 ??0c_http_post_stream@@QAA@XZ
-// @address 0x3c4898 ?print@?$c_static_string@$0GAA@@@QAAPBDPBDZZ
-// @address 0x3c4900 ?length@?$c_static_string@$0GAA@@@QBAJXZ
+// @address 0x92308 ?print@?$c_static_string@$0BAA@@@QAAPBDPBDZZ
+// @address 0x1baf78 ?length@?$c_static_string@$0BAA@@@QBAJXZ
+// @address 0x1be360 ?file_get_size@@YA_NPBUs_file_reference@@PAK@Z
+// @address 0x1be0a8 ?file_set_position@@YA_NPAUs_file_reference@@K_N@Z
+// @address 0x1be200 ?file_read@@YA_NPAUs_file_reference@@K_NPAX@Z
+// @address 0x1f4f48 ?length@?$c_static_string@$0IA@@@QBAJXZ
+// @address 0x3da660 ??0c_http_post_source@@QAA@XZ
+// @address 0x3da6d0 ?set_source_as_file@c_http_post_source@@QAA_NPAUs_file_reference@@@Z
+// @address 0x3da728 ??0c_http_post_stream@@QAA@XZ
+// @address 0x3dadc8 ?print@?$c_static_string@$0GAA@@@QAAPBDPBDZZ
+// @address 0x3dae30 ?length@?$c_static_string@$0GAA@@@QBAJXZ
 
 // 0x1e4fd0
 template<>
@@ -34,7 +34,7 @@ long c_static_string<128>::length() const
     return len;
 }
 
-// @address 0x3c4118 ?reset@c_http_stream@@UAA_NXZ
+// @address 0x3da648 ?reset@c_http_stream@@UAA_NXZ
 bool c_http_stream::reset()
 {
     bool result = true;
@@ -70,7 +70,7 @@ c_http_post_stream::c_http_post_stream()
     m_epilogue_size = 0;
 }
 
-// @address 0x3c4270 ?build_headers@c_http_post_stream@@MAAXXZ
+// @address 0x3da7a0 ?build_headers@c_http_post_stream@@MAAXXZ
 void c_http_post_stream::build_headers()
 {
     m_boundary.set("\r\n--BUNGIEr0x0rz--\r\n");
@@ -84,7 +84,7 @@ void c_http_post_stream::build_headers()
     m_post_header_size = m_headers.length();
 }
 
-// @address 0x3c4338 ?read@c_http_post_stream@@UAA_NPADJPAJ@Z
+// @address 0x3da868 ?read@c_http_post_stream@@UAA_NPADJPAJ@Z
 bool c_http_post_stream::read(char *buffer, long buffer_size, long *bytes_read)
 {
     bool success = false;
@@ -169,7 +169,7 @@ bool c_http_post_stream::at_end()
     return m_position == m_post_header_size + m_prologue_size + m_post_source.get_contents_length() + m_epilogue_size;
 }
 
-// @address 0x3c45f0 ?reset@c_http_post_stream@@UAA_NXZ
+// @address 0x3dab20 ?reset@c_http_post_stream@@UAA_NXZ
 bool c_http_post_stream::reset()
 {
     bool result = true;
@@ -181,7 +181,7 @@ bool c_http_post_stream::reset()
     return result;
 }
 
-// @address 0x3c4660 ?verify_nescessary_state_is_set@c_http_post_stream@@MAA_NXZ
+// @address 0x3dab90 ?verify_nescessary_state_is_set@c_http_post_stream@@MAA_NXZ
 bool c_http_post_stream::verify_nescessary_state_is_set()
 {
     long source_type = m_post_source.get_source_type();
@@ -224,26 +224,26 @@ bool c_http_get_stream::read(char *buffer, long buffer_size, long *bytes_read)
 }
 
 
-// @address 0x3c46c0 ?build_headers@c_http_get_stream@@MAAXXZ
+// @address 0x3dabf0 ?build_headers@c_http_get_stream@@MAAXXZ
 void c_http_get_stream::build_headers()
 {
     m_headers.print("GET %s HTTP/1.0\r\n%s\r\n", m_url.get_string(), m_content.get_string());
     m_header_size = m_headers.length();
 }
 
-// @address 0x3c4840 ?get_length@c_http_get_stream@@UAAJXZ
+// @address 0x3dad70 ?get_length@c_http_get_stream@@UAAJXZ
 long c_http_get_stream::get_length()
 {
     return m_header_size;
 }
 
-// @address 0x3c4848 ?at_end@c_http_get_stream@@UAA_NXZ
+// @address 0x3dad78 ?at_end@c_http_get_stream@@UAA_NXZ
 bool c_http_get_stream::at_end()
 {
     return m_position == m_header_size;
 }
 
-// @address 0x3c4860 ?verify_nescessary_state_is_set@c_http_get_stream@@MAA_NXZ
+// @address 0x3dad90 ?verify_nescessary_state_is_set@c_http_get_stream@@MAA_NXZ
 bool c_http_get_stream::verify_nescessary_state_is_set()
 {
     return m_url.length() != 0 & 1;

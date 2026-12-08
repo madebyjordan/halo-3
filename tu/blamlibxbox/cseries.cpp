@@ -1,12 +1,12 @@
 // blamlibxbox/cseries.obj: from the records 0x820d0 0x822a8 0x1858b8 0x1989e0 0x198c98 0x19a388 0x19a4a0 0x19a540 0x19a608 0x19a6c0 0x19a738 0x19a7c0 0x19a800 0x1bec80 0x1bed70 0x1bedb8 0x1beed0 0x1bf0a8 0x1bf5e8
 // @flags /TP /O2 /Oc
-// @address 0x820d0 ?csstrtok@@YAPADPADPBD_NPAUcsstrtok_data@@@Z
-// @address 0x19a540 ?csstricmp@@YAHPBD0@Z
-// @address 0x19a608 ?csstrnicmp@@YAHPBD0I@Z
-// @address 0x19a738 ?csnzappendf@@YAPADPADIPBDZZ
-// @address 0x1bec80 ?get_language_suffix@@YAPBDW4e_language@@_N@Z
-// @address 0x1bedb8 ?get_language_iso_639_1_name@@YAPBDW4e_language@@@Z
-// @address 0x1bf5e8 ?get_e_language_from_xbox_language@@YA?AW4e_language@@K@Z
+// @address 0x920d0 ?csstrtok@@YAPADPADPBD_NPAUcsstrtok_data@@@Z
+// @address 0x1aa4b0 ?csstricmp@@YAHPBD0@Z
+// @address 0x1aa578 ?csstrnicmp@@YAHPBD0I@Z
+// @address 0x1aa6a8 ?csnzappendf@@YAPADPADIPBDZZ
+// @address 0x1ceb08 ?get_language_suffix@@YAPBDW4e_language@@_N@Z
+// @address 0x1cec40 ?get_language_iso_639_1_name@@YAPBDW4e_language@@@Z
+// @address 0x1cf470 ?get_e_language_from_xbox_language@@YA?AW4e_language@@K@Z
 #include <xtl.h>
 #include "game/game_globals.h"
 #include "cseries/cseries.h"
@@ -31,54 +31,54 @@
 #include "math/real_math_types.h"
 #include "units/biped_globals.h"
 
-// @address 0x74b540 g_current_language
+// @address 0x76b578 g_current_language
 e_language g_current_language = static_cast<e_language>(-1);
 
-// @address 0x74b544 g_current_locale
+// @address 0x76b57c g_current_locale
 long g_current_locale = -1;
 
-// @address 0x265bc k_biped_aiming_vector_minimum_magnitude
-// @rdata 0x820265bc..0x820265c0
+// @address 0x2681c k_biped_aiming_vector_minimum_magnitude
+// @rdata 0x8202681c..0x82026820
 const float k_biped_aiming_vector_minimum_magnitude = 0.9f;
 // @rdata-end
 
-// @address 0x3acd0 k_argb_green
-// @rdata 0x8203acd0..0x8203ace0
+// @address 0x3b2d0 k_argb_green
+// @rdata 0x8203b2d0..0x8203b2e0
 static const real_argb_color k_argb_green = { 1.0f, 0.0f, 1.0f, 0.0f };
 // @rdata-end
 
-// @address 0x3ace0 k_argb_blue
-// @rdata 0x8203ace0..0x8203acf0
+// @address 0x3b2e0 k_argb_blue
+// @rdata 0x8203b2e0..0x8203b2f0
 static const real_argb_color k_argb_blue = { 1.0f, 0.0f, 0.0f, 1.0f };
 // @rdata-end
 
-// @address 0x3ad10 k_argb_magenta
-// @rdata 0x8203ad10..0x8203ad20
+// @address 0x3b310 k_argb_magenta
+// @rdata 0x8203b310..0x8203b320
 static const real_argb_color k_argb_magenta = { 1.0f, 1.0f, 0.0f, 1.0f };
 // @rdata-end
 
-// @address 0x3ad20 k_argb_pink
-// @rdata 0x8203ad20..0x8203ad30
+// @address 0x3b320 k_argb_pink
+// @rdata 0x8203b320..0x8203b330
 static const real_argb_color k_argb_pink = { 1.0f, 1.0f, 0.41f, 0.7f };
 // @rdata-end
 
-// @address 0x3ad40 k_argb_orange
-// @rdata 0x8203ad40..0x8203ad50
+// @address 0x3b340 k_argb_orange
+// @rdata 0x8203b340..0x8203b350
 static const real_argb_color k_argb_orange = { 1.0f, 1.0f, 0.5f, 0.0f };
 // @rdata-end
 
-// @address 0x74b754 ?global_real_argb_green@@3PBTreal_argb_color@@B
+// @address 0x76b78c ?global_real_argb_green@@3PBTreal_argb_color@@B
 const real_argb_color *global_real_argb_green = &k_argb_green;
-// @address 0x74b758 ?global_real_argb_blue@@3PBTreal_argb_color@@B
+// @address 0x76b790 ?global_real_argb_blue@@3PBTreal_argb_color@@B
 const real_argb_color *global_real_argb_blue = &k_argb_blue;
-// @address 0x74b764 ?global_real_argb_magenta@@3PBTreal_argb_color@@B
+// @address 0x76b79c ?global_real_argb_magenta@@3PBTreal_argb_color@@B
 const real_argb_color *global_real_argb_magenta = &k_argb_magenta;
-// @address 0x74b768 ?global_real_argb_pink@@3PBTreal_argb_color@@B
+// @address 0x76b7a0 ?global_real_argb_pink@@3PBTreal_argb_color@@B
 const real_argb_color *global_real_argb_pink = &k_argb_pink;
-// @address 0x74b770 ?global_real_argb_orange@@3PBTreal_argb_color@@B
+// @address 0x76b7a8 ?global_real_argb_orange@@3PBTreal_argb_color@@B
 const real_argb_color *global_real_argb_orange = &k_argb_orange;
 
-// @address 0x737703 g_catch_exceptions
+// @address 0x757703 g_catch_exceptions
 extern "C" {
 bool g_catch_exceptions = true;
 }
@@ -118,7 +118,7 @@ char *csnzprintf(char *buffer, unsigned int size, const char *format, ...)
   return buffer;
 }
 
-// @address 0x1989e0 ??2@YAPAXI@Z
+// @address 0x1a8950 ??2@YAPAXI@Z
 void *operator new(size_t size)
 {
     return RtlAllocateHeap(GetProcessHeap(), 0, size);
@@ -126,7 +126,7 @@ void *operator new(size_t size)
 
 
 
-// @address 0x19a388 ?cseries_dispose@@YAXXZ
+// @address 0x1aa2f8 ?cseries_dispose@@YAXXZ
 void cseries_dispose(void)
 {
     for (long thread_index = 2; thread_index < 9; ++thread_index) {
@@ -335,7 +335,7 @@ const char *get_language_iso_639_1_name(e_language language)
     return result;
 }
 
-// @address 0x1bf0a8 get_dense_index_from_xbox_value
+// @address 0x1cef30 get_dense_index_from_xbox_value
 extern "C" int get_dense_index_from_xbox_value(int xbox_value)
 {
     int result = 100;
@@ -508,12 +508,12 @@ const char *get_language_suffix(e_language language, bool english_no_suffix)
     case _language_chinese_simplified: return "chs";
     case _language_portuguese: return "pt";
     case _language_polish: return "pl";
-    // match: 0x1bec80: without __assume(0) the jump table gains a cmplwi r3,11 + bgtlr range check and the shared blr moves
+    // match: 0x1ceb08: without __assume(0) the jump table gains a cmplwi r3,11 + bgtlr range check and the shared blr moves
     default: __assume(0);
     }
 }
 
-// @address 0x1bed70 get_current_language_suffix
+// @address 0x1cebf8 get_current_language_suffix
 extern "C" const char *get_current_language_suffix(bool)
 {
     e_language language = get_current_language();
@@ -521,7 +521,7 @@ extern "C" const char *get_current_language_suffix(bool)
     return suffix(language, false);
 }
 
-// @address 0x198c98 scenario_tags_try_and_load
+// @address 0x1a8c08 scenario_tags_try_and_load
 extern "C" unsigned char scenario_tags_try_and_load(long campaign_id, long map_id, char const *scenario_path)
 {
     bool result = false;

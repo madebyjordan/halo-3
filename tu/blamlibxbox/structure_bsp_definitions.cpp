@@ -27,13 +27,13 @@
 #include "physics/collision_model_definitions.h"
 #include "cache/cache_file_tag_resource_vtable_list.h"
 
-// @address 0x58e5c0 memset
+// @address 0x5a4760 memset
 
 struct structure_bsp_portal_reference {
     short value;
 };
 
-// @address 0xd5a40 ?next_index@c_bit_vector_iterator@@QAA_NPAJ@Z
+// @address 0xe5890 ?next_index@c_bit_vector_iterator@@QAA_NPAJ@Z
 bool c_bit_vector_iterator::next_index(long *out_index)
 {
     while (m_word == 0) {
@@ -63,7 +63,7 @@ bool c_bit_vector_iterator::next_index(long *out_index)
     }
 }
 
-// @address 0xd5c88 structure_bsp_get_actor_clusters
+// @address 0xe5ad8 structure_bsp_get_actor_clusters
 extern "C" bool structure_bsp_get_actor_clusters(long index, unsigned long *bit_vector, long count)
 {
     bool result = false;
@@ -121,7 +121,7 @@ static __forceinline void structure_bsp_definitions_intersect(
         } while (--word >= 0);
     }
 }
-// @address 0xd55c8 ?structure_bsp_compute_cluster_active_pvs@@YAXUs_cluster_reference@@PAUs_game_cluster_bit_vectors@@@Z
+// @address 0xe5418 ?structure_bsp_compute_cluster_active_pvs@@YAXUs_cluster_reference@@PAUs_game_cluster_bit_vectors@@@Z
 void structure_bsp_compute_cluster_active_pvs(s_cluster_reference cluster_reference, s_game_cluster_bit_vectors *pvs)
 {
     memset(pvs, 0, sizeof(*pvs));
@@ -207,24 +207,24 @@ void structure_bsp_compute_cluster_active_pvs(s_cluster_reference cluster_refere
     }
 }
 
-// @address 0x1c17c8 ?structure_bsp_tag_resources_postprocess@@YA_NJPAX@Z
+// @address 0x1d15f8 ?structure_bsp_tag_resources_postprocess@@YA_NJPAX@Z
 bool structure_bsp_tag_resources_postprocess(long tag_index, void *resources)
 {
     return collision_model_instance_list_fixup(tag_index, resources);
 }
 
-// @address 0x745d78 ?scenario_structure_bsp_cache_file_tag_resource_vtable@@3Us_cache_file_tag_resource_vtable@@A
+// @address 0x765db0 ?scenario_structure_bsp_cache_file_tag_resource_vtable@@3Us_cache_file_tag_resource_vtable@@A
 s_cache_file_tag_resource_vtable scenario_structure_bsp_cache_file_tag_resource_vtable = {
     { { 0x72d3359d, 0x5bcf4e28, 0xa26904a5, 0xd923e60c } },
     structure_bsp_tag_resources_postprocess,
     0
 };
 
-// @rdata 0x82035954..0x8203596c
+// @rdata 0x82035f50..0x82035f68
 static const s_cache_file_tag_resource_vtable k_null_cache_file_tag_resource_vtable = { 0 };
 // @rdata-end
 
-// @address 0x745d90 ?g_cache_file_tag_resource_vtable_list@@3PAPBUs_cache_file_tag_resource_vtable@@A
+// @address 0x765dc8 ?g_cache_file_tag_resource_vtable_list@@3PAPBUs_cache_file_tag_resource_vtable@@A
 const s_cache_file_tag_resource_vtable *g_cache_file_tag_resource_vtable_list[] = {
     &scenario_structure_bsp_cache_file_tag_resource_vtable,
     &k_null_cache_file_tag_resource_vtable

@@ -1,13 +1,13 @@
 // blamlibxbox/character_physics_mode_melee.obj: from the records 0x2f4910 0x2f4ac8 0x2f4c48 0x2f4d98 0x2f5008 0x2f50e0
 // @flags /TP /O2 /Oc
 #include "cseries/cseries_types.h"
-// @address 0x2f4ac8 character_physics_mode_melee_clamp_velocity
+// @address 0x30a910 character_physics_mode_melee_clamp_velocity
 #include <math.h>
 #include "memory/tls_slot_aliases.h"
 #include "render/render_objects_static_lighting.h"
 #include "physics/character_physics_mode_melee.h"
 #include "physics/character_physics_mode_melee_externs.h"
-// @rdata 0x827c6054
+// @rdata 0x827e6ad4
 static const float k_melee_rate_scale = 0.375f;
 #include "physics/character_physics_input.h"
 #include "physics/character_physics_output.h"
@@ -52,7 +52,7 @@ static __forceinline void character_physics_mode_melee_velocity_offset(const rea
 
 
 
-// @address 0x79d440 g_melee_maximum_angular_speed
+// @address 0x7bd48c g_melee_maximum_angular_speed
 float g_melee_maximum_angular_speed = 18.849556f;
 
 const real character_physics_mode_melee_vertical_tolerance = 0.3f;
@@ -98,7 +98,7 @@ extern "C" bool character_physics_mode_melee_clamp_velocity(const s_melee_clamp_
 
 
 
-// @address 0x2f4c48 ?update@c_character_physics_mode_melee_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
+// @address 0x30aa90 ?update@c_character_physics_mode_melee_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_mode_melee_datum::update(
     s_character_physics_update_output_datum *physics_output, const s_character_physics_update_input_datum *physics_input)
 {
@@ -115,7 +115,7 @@ void c_character_physics_mode_melee_datum::update(
         add_vectors3d(&physics_output->velocity, &physics_input->reference_velocity, &physics_output->velocity);
 }
 
-// @address 0x2f4910 character_physics_mode_melee_compute_rate
+// @address 0x30a758 character_physics_mode_melee_compute_rate
 extern "C" float character_physics_mode_melee_compute_rate(float value, long count, unsigned char fast, long, long)
 {
     float threshold = fast ? 0.15f : 0.1f;
@@ -143,7 +143,7 @@ static __forceinline long character_physics_mode_melee_minimum_long(long a, long
     return a < b ? a : b;
 }
 
-// @address 0x2f5008 character_physics_mode_melee_predict_ticks
+// @address 0x30ae50 character_physics_mode_melee_predict_ticks
 extern "C" float character_physics_mode_melee_predict_ticks(s_rate_input *input, float value)
 {
     float limit = input->maximum;
@@ -165,15 +165,15 @@ extern "C" float character_physics_mode_melee_predict_ticks(s_rate_input *input,
     return result;
 }
 
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float k_melee_prediction_zero = 0.0f;
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float k_melee_prediction_tenth = 0.1f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_melee_prediction_half = 0.5f;
-// @rdata 0x820242d4
+// @rdata 0x82024330
 static const float k_melee_prediction_maximum_rate = 3.0f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float k_melee_prediction_epsilon = 0.0001f;
 
 
@@ -189,7 +189,7 @@ static __forceinline s_melee_velocity_component character_physics_mode_melee_fir
     return component;
 }
 
-// @address 0x2f4d98 character_physics_mode_melee_predict_impact
+// @address 0x30abe0 character_physics_mode_melee_predict_impact
 extern "C" void character_physics_mode_melee_predict_impact(
     s_rate_input *input,
     const real_point3d *target,
@@ -199,11 +199,11 @@ extern "C" void character_physics_mode_melee_predict_impact(
     const real_vector3d *velocity,
     float duration,
     real_point3d * out_position,
-    // match: 0x2f4d98: pointer __restrict qualifier prevents alias reload
+    // match: 0x30abe0: pointer __restrict qualifier prevents alias reload
     real_vector3d *__restrict out_direction,
-    // match: 0x2f4d98: pointer __restrict qualifier prevents alias reload
+    // match: 0x30abe0: pointer __restrict qualifier prevents alias reload
     float *__restrict out_speed,
-    // match: 0x2f4d98: pointer __restrict qualifier prevents alias reload
+    // match: 0x30abe0: pointer __restrict qualifier prevents alias reload
     float *__restrict out_rate,
     bool * out_clamped)
 {
@@ -307,11 +307,11 @@ extern "C" void character_physics_mode_melee_predict_impact(
 
 
 
-// @rdata 0x82024264
+// @rdata 0x820242c0
 static const float k_melee_update_maximum_distance = 5.0f;
-// @rdata 0x82022bc4
+// @rdata 0x82022c20
 static const float k_melee_update_maximum_speed = 3.5f;
-// @rdata 0x820242d4
+// @rdata 0x82024330
 static const float k_melee_update_acceleration_ticks = 3.0f;
 
 static __forceinline float melee_update_dot(const real_vector3d *a, const real_vector3d *b)
@@ -344,7 +344,7 @@ static __forceinline float melee_update_stopping_distance(float rate, float zero
 }
 
 
-// @address 0x2f50e0 ?update_internal@c_character_physics_mode_melee_datum@@AAAXPAUs_character_physics_update_output_datum@@MM_NPBTreal_vector3d@@PBTreal_point3d@@223@Z
+// @address 0x30af28 ?update_internal@c_character_physics_mode_melee_datum@@AAAXPAUs_character_physics_update_output_datum@@MM_NPBTreal_vector3d@@PBTreal_point3d@@223@Z
 void c_character_physics_mode_melee_datum::update_internal(s_character_physics_update_output_datum *physics_output, float time_step,
     float duration, bool enabled, const real_vector3d *velocity, const real_point3d *position, const real_vector3d *forward,
     const real_vector3d *target_velocity, const real_point3d *target)

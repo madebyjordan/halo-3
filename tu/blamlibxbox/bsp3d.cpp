@@ -1,6 +1,6 @@
 // blamlibxbox/bsp3d.obj: from the records 0x9bc18
 // @flags /TP /O2
-// @address 0x9bc18 ?bsp3d_test_point@@YAJPBUbsp3d@@JPBTreal_point3d@@@Z
+// @address 0xab9f0 ?bsp3d_test_point@@YAJPBUbsp3d@@JPBTreal_point3d@@@Z
 #include <ppcintrinsics.h>
 
 #include "math/real_math.h"
@@ -31,7 +31,7 @@ long bsp3d_test_point(const bsp3d *bsp, long unused, const real_point3d *point)
         int front = (int)node.front_child;
         __dcbt(BSP3D_CHILD_INDEX(back) * sizeof(bsp3d_node), nodes);
         __dcbt(BSP3D_CHILD_INDEX(front) * sizeof(bsp3d_node), nodes);
-// match: 0x9bc18: keeps the plane-distance call at 0x9bc78 inside the node loop.
+// match: 0xab9f0: keeps the plane-distance call at 0x9bc78 inside the node loop.
 #pragma inline_depth(0)
         child = plane3d_distance_to_point(&planes[node.plane], point) < 0.0f ? back : front;
     } while (!BSP3D_CHILD_IS_LEAF(child));

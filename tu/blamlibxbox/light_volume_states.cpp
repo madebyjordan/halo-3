@@ -9,7 +9,7 @@
 #include "effects/light_volume_states.h"
 #include "effects/light_volume_types.h"
 
-// @address 0x300688 ?set_light_volume_system@c_light_volume_states@@QAAXPBVc_light_volume_system@@@Z
+// @address 0x316530 ?set_light_volume_system@c_light_volume_states@@QAAXPBVc_light_volume_system@@@Z
 void c_light_volume_states::set_light_volume_system(const c_light_volume_system *system)
 {
     const c_light_volume_system *old = m_system;
@@ -56,7 +56,7 @@ void c_light_volume_states::set_light_volume_system(const c_light_volume_system 
     update_states(3980);
 }
 
-// @address 0x300598 ?update_states@c_light_volume_states@@QAAXK@Z
+// @address 0x316440 ?update_states@c_light_volume_states@@QAAXK@Z
 void c_light_volume_states::update_states(unsigned long mask)
 {
     unsigned long pending = m_flags & ~m_dirty & mask;

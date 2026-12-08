@@ -14,20 +14,20 @@
 #include "cseries/crt_xdk.h"
 extern "C" {
 
-// @address 0x119a53d g_user_interface_memory_allocation_failed
+// @address 0x11bccd5 g_user_interface_memory_allocation_failed
 bool g_user_interface_memory_allocation_failed;
-// @rdata 0x8204e630..0x8204e640
-// @address 0x4e630 k_user_interface_memory_pool_name
+// @rdata 0x8204ee20..0x8204ee30
+// @address 0x4ee20 k_user_interface_memory_pool_name
 const char k_user_interface_memory_pool_name[] = "ui memory pool";
 // @rdata-end
-// @address 0x8c492c g_user_interface_memory_pool
+// @address 0x8e6988 g_user_interface_memory_pool
 s_memory_pool *g_user_interface_memory_pool;
-// @address 0x8c4930 g_user_interface_memory_pool_size
+// @address 0x8e698c g_user_interface_memory_pool_size
 unsigned int g_user_interface_memory_pool_size;
-// @address 0x70d3a4 RtlLeaveCriticalSection
+// @address 0x723574 RtlLeaveCriticalSection
 }
 
-// @address 0x7c1b80 ?g_user_interface_memory_allocator@@3Vc_physical_memory_allocation@@A
+// @address 0x7e25e0 ?g_user_interface_memory_allocator@@3Vc_physical_memory_allocation@@A
 c_physical_memory_allocation g_user_interface_memory_allocator = c_physical_memory_allocation((memory_stage)4);
 namespace {
 class c_user_interface_memory_scope
@@ -55,7 +55,7 @@ void c_user_interface_allocation::deallocate(void *pointer)
 {
     user_interface_free(pointer);
 }
-// @address 0x484da8 user_interface_memory_initialize
+// @address 0x49c058 user_interface_memory_initialize
 extern "C" void user_interface_memory_initialize(e_map_memory_configuration configuration)
 {
     bool use_small_pool;
@@ -72,7 +72,7 @@ extern "C" void user_interface_memory_initialize(e_map_memory_configuration conf
     }
     pool = memory_pool_new(k_user_interface_memory_pool_name, pool_size, 0, (unsigned int *)&g_user_interface_memory_allocator);
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x484da8: shared base register with g_user_interface_memory_pool_size (one lis/addi, stw -4 and 0 off it)
+    // match: 0x49c058: shared base register with g_user_interface_memory_pool_size (one lis/addi, stw -4 and 0 off it)
     ((s_memory_pool **)&g_user_interface_memory_pool_size)[-1] = pool;
 #else
     g_user_interface_memory_pool = pool;

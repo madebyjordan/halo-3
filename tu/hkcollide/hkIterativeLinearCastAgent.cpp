@@ -1,8 +1,8 @@
 // hkcollide/hkIterativeLinearCastAgent.obj: from the records 0x6338d8 0x639560 0x639878
 // @flags /TP /O2 /Oc
-// @address 0x639560 ?sweep_cast@phys_iterative_linear_cast_agent@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x639878 ?static_sweep_cast@phys_iterative_linear_cast_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
-// @address 0x6338d8 ??_Gphys_simple_closest_collector@@UAAPAXI@Z
+// @address 0x64f760 ?sweep_cast@phys_iterative_linear_cast_agent@@UAAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x64fa78 ?static_sweep_cast@phys_iterative_linear_cast_agent@@SAXABVphys_collision_proxy@@0ABUphys_linear_cast_collision_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x6336f8 ??_Gphys_simple_closest_collector@@UAAPAXI@Z
 #include "phys/phys_base_types.h"
 #include "phys/phys_collectors.h"
 #include <vectorintrinsics.h>
@@ -25,7 +25,7 @@
 #include "phys/phys_constraint_owner.h"
 #include "phys/phys_statistics_collector.h"
 
-// @address 0x639560
+// @address 0x64f760
 void phys_iterative_linear_cast_agent::sweep_cast(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_linear_cast_collision_input &input,
     phys_hit_collector &collector, phys_hit_collector *start_collector)
@@ -146,7 +146,7 @@ void phys_iterative_linear_cast_agent::sweep_cast(const phys_collision_proxy &ag
     collector.add_hit(event);
 }
 
-// @address 0x639878
+// @address 0x64fa78
 void phys_iterative_linear_cast_agent::static_sweep_cast(const phys_collision_proxy &agent_body_a,
     const phys_collision_proxy &agent_body_b, const phys_linear_cast_collision_input &input,
     phys_hit_collector &collector, phys_hit_collector *start_collector)

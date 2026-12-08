@@ -48,15 +48,15 @@
 #endif
 struct s_cluster_reference;
 // @flags /TP /O2 /Oc
-// @address 0x2ffec8 ?visibility_render_objects_geometry_in_cache@@YA_NJJPBDPADJ_NPAEPA_N@Z
+// @address 0x315d70 ?visibility_render_objects_geometry_in_cache@@YA_NJJPBDPADJ_NPAEPA_N@Z
 
 struct object_region_information;
 
 struct s_user_globals;
 
-// @address 0x8368d0 g_player_render_tuning
+// @address 0x85843c g_player_render_tuning
 static void *visibility_render_objects_reset_memory_get(long handle);
-// @address 0x1702a8 visibility_render_objects_add_first_person
+// @address 0x180320 visibility_render_objects_add_first_person
 extern "C" void visibility_render_objects_add_first_person(long p0, long p1, bool /*p2*/, bool /*p3*/)
 {
     s_render_object_first_person_globals *globals = &render_object_globals;
@@ -95,7 +95,7 @@ extern "C" void visibility_render_objects_add_first_person(long p0, long p1, boo
 #endif
                         s_render_objects_static_lighting_setup *item = &c_visible_items::m_items.objects.entries[item_index].render_setup;
                         bool model_uses_lighting = false;
-                        // match: 0x1702a8: shared datum access changes register allocation at the visible-item allocation.
+                        // match: 0x180320: shared datum access changes register allocation at the visible-item allocation.
                         object_datum *object = (object_datum *)((s_object_header *)object_header_data->data)[(unsigned short)instance->object_index].datum;
                         long model_index = ((const s_object_material_definition *)tag_get(0, object->definition_index))->model.index;
                         if (model_index != -1)
@@ -192,7 +192,7 @@ extern "C" void visibility_render_objects_add_first_person(long p0, long p1, boo
         c_visible_items::m_items.objects.count = saved_object_count;
     }
 }
-// @address 0x2ffce0 ?visibility_render_objects_get_region_zsort_offsets@@YAXJJPAUs_render_object_info@@@Z
+// @address 0x315b88 ?visibility_render_objects_get_region_zsort_offsets@@YAXJJPAUs_render_object_info@@@Z
 void visibility_render_objects_get_region_zsort_offsets(long object_index, long unused, s_render_object_info *info)
 {
     const object_datum *object = datum_get<s_object_header>(object_header_data, object_index)->datum;
@@ -211,7 +211,7 @@ void visibility_render_objects_get_region_zsort_offsets(long object_index, long 
     }
 }
 
-// @address 0x2ffdc0 ?visibility_render_objects_update_geometry_cache@@YA_NHIIPAFHPAEPAHPA_N@Z
+// @address 0x315c68 ?visibility_render_objects_update_geometry_cache@@YA_NHIIPAFHPAEPAHPA_N@Z
 bool visibility_render_objects_update_geometry_cache(int target_object_index, unsigned int render_model_index,
     unsigned int render_view_index, short *object_lod, int previous_lod_value, unsigned char *region_mask, int *region_total, bool *geometry_changed)
 {
@@ -273,7 +273,7 @@ bool visibility_render_objects_geometry_in_cache(long index, long region_count, 
     return true;
 }
 
-// @address 0x2fffc8 visibility_render_objects_compute_lod
+// @address 0x315e70 visibility_render_objects_compute_lod
 int visibility_render_objects_compute_lod(long object_index, int view_index, const s_model_fade_parameters *fade, float distance, signed char previous_lod)
 {
     float scaled_distance = distance;
@@ -345,7 +345,7 @@ int visibility_render_objects_compute_lod(long object_index, int view_index, con
 }
 
 
-// @address 0x2ffbb8 visibility_render_objects_compute_lod_and_zsort
+// @address 0x315a60 visibility_render_objects_compute_lod_and_zsort
 extern "C" bool visibility_render_objects_compute_lod_and_zsort(long object_index, float distance, long view_index,
     s_render_object_info *info, signed char previous_lod, signed char *lod)
 {

@@ -37,8 +37,8 @@
 #include "networking/network_time_types.h"
 #include "networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match_internals.h"
 
-// @address 0x8c447c g_network_time_globals
-// @address 0x3e53f8 ?get_established_peer_count@c_network_session_membership@@QBAJXZ
+// @address 0x8e64d8 g_network_time_globals
+// @address 0x3fe150 ?get_established_peer_count@c_network_session_membership@@QBAJXZ
 long c_network_session_membership::get_established_peer_count() const
 {
     long established_peer_count = 0;
@@ -50,7 +50,7 @@ long c_network_session_membership::get_established_peer_count() const
     return established_peer_count;
 }
 
-// @address 0x3e56f0 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3fe448 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAA?AW4e_life_cycle_state_transition_type@@XZ
 e_life_cycle_state_transition_type c_life_cycle_state_handler_matchmaking_find_and_assemble_match::update_for_state_transition()
 {
     c_life_cycle_state_manager *m_manager = this->m_manager;
@@ -104,7 +104,7 @@ static __forceinline void find_assemble_seeker_search_end(s_find_assemble_matchm
     ((c_session_tracker *)&session_tracker_globals)->release_storage();
     seeker->m_flags.set(_matchmaking_seeker_flag_0, false);
 }
-// @address 0x3e5888 ?enter@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3fe5e0 ?enter@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::enter(c_life_cycle_state_handler *previous_handler, long entry_data_size, void *entry_data)
 {
     c_life_cycle_state_handler::enter(previous_handler, 0, 0);
@@ -121,7 +121,7 @@ void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::enter(c_lif
         network_join_flush_join_queue();
     g_network_join_data.join_queue_mode = _network_join_queue_joins_to_group;
 }
-// @address 0x3e5960 ?exit@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x3fe6b8 ?exit@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXPAVc_life_cycle_state_handler@@@Z
 void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::exit(c_life_cycle_state_handler *next_handler)
 {
     if (flags.test(2)) {
@@ -136,7 +136,7 @@ void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::exit(c_life
         }
     }
 }
-// @address 0x3e60a0 ?update_leaving@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ
+// @address 0x3fee18 ?update_leaving@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ
 void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::update_leaving()
 {
     if (flags.test(2)) {
@@ -155,7 +155,7 @@ void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::update_leav
     }
 }
 
-// @address 0x3e5458 ?get_search_party_properties@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QAA_NPAUs_matchmaking_search_party_properties@@@Z
+// @address 0x3fe1b0 ?get_search_party_properties@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QAA_NPAUs_matchmaking_search_party_properties@@@Z
 bool c_life_cycle_state_handler_matchmaking_find_and_assemble_match::get_search_party_properties(s_matchmaking_search_party_properties *properties)
 {
     bool result = false;
@@ -171,7 +171,7 @@ bool c_life_cycle_state_handler_matchmaking_find_and_assemble_match::get_search_
     return result;
 }
 
-// @address 0x3e5520 ?get_gather_party_properties@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QAA_NPAUs_matchmaking_gather_party_properties@@@Z
+// @address 0x3fe278 ?get_gather_party_properties@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QAA_NPAUs_matchmaking_gather_party_properties@@@Z
 bool c_life_cycle_state_handler_matchmaking_find_and_assemble_match::get_gather_party_properties(s_matchmaking_gather_party_properties *properties)
 {
     bool result = false;
@@ -207,7 +207,7 @@ static __forceinline void life_cycle_handler_matchmaking_find_and_assemble_match
 extern "C" void port_bots_matchmaking_find_update(void *group_session, void *squad_session, long elapsed_ms);
 #endif
 
-// @address 0x3e5a38 ?update_gathering@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ
+// @address 0x3fe7b0 ?update_gathering@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ
 void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::update_gathering()
 {
     c_network_session *group = m_manager->m_group_session;
@@ -266,7 +266,7 @@ static __forceinline void life_cycle_handler_matchmaking_find_and_assemble_match
     join->request_join_squad_to_target_group = true;
     join->request_join_group_to_group = false;
 }
-// @address 0x3e5c10 ?update_joining@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ
+// @address 0x3fe988 ?update_joining@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ
 void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::update_joining()
 {
     c_life_cycle_state_manager *state_manager = m_manager;
@@ -346,7 +346,7 @@ static __forceinline bool life_cycle_handler_matchmaking_find_and_assemble_match
     return valid;
 }
 
-// @address 0x3e5628 ?update@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXXZ
+// @address 0x3fe380 ?update@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXXZ
 void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::update()
 {
     c_life_cycle_state_manager *state_manager = m_manager;

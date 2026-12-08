@@ -28,9 +28,9 @@
 #include "main/game_preferences_defaults.h"
 #include "cseries/language_types.h"
 #include "cseries/language.h"
-// @address 0x74b540 g_current_language
-// @address 0x11401e8 g_controller_globals
-// @address 0x27298 k_achievement_name_ids
+// @address 0x76b578 g_current_language
+// @address 0x119cb88 g_controller_globals
+// @address 0x27778 k_achievement_name_ids
 #include <string.h>
 #include <stdlib.h>
 #include <time.h>
@@ -39,69 +39,69 @@
 #include "main/thread_globals_lock.h"
 #include "interface/user_interface_controller.h"
 
-// @address 0x8a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
-// @address 0x1ab068 ?ustrnupr@@YAPA_WPA_WJ@Z
-// @address 0x1b7030 ?in_use@c_controller_interface@@QBA_NXZ
-// @address 0x354d48 ?get_multiplayer_customized_model_character@@YAPAUs_multiplayer_customized_model_character@@W4e_player_model_choice@@@Z
-// @address 0x3a53c0 ?gamer_has_achievement@@YA_NW4e_controller_index@@W4e_achievement@@@Z
-// @address 0x47c8a0 ?set_controller_look_inverted@c_player_profile_interface@@QAAX_N0@Z
-// @address 0x47c928 ?set_controller_auto_center_look@c_player_profile_interface@@QAAX_N0@Z
-// @address 0x47c9b0 ?set_controller_flight_inverted@c_player_profile_interface@@QAAX_N0@Z
-// @address 0x47ca38 ?set_button_preset@c_player_profile_interface@@QAAXW4e_button_presets@@_N@Z
-// @address 0x47caa0 ?set_joystick_preset@c_player_profile_interface@@QAAXW4e_joystick_presets@@_N@Z
-// @address 0x47cb08 ?set_unknown_setting_1c@c_player_profile_interface@@QAAXH_N@Z
-// @address 0x47cb70 ?set_unknown_setting_20@c_player_profile_interface@@QAAXH_N@Z
-// @address 0x47cbd8 ?set_unknown_setting_24@c_player_profile_interface@@QAAXH_N@Z
-// @address 0x47cc40 ?set_unknown_setting_28@c_player_profile_interface@@QAAXH_N@Z
-// @address 0x47cca8 ?set_unknown_setting_2c@c_player_profile_interface@@QAAXH_N@Z
-// @address 0x47cd10 ?set_unknown_setting_30@c_player_profile_interface@@QAAXH_N@Z
-// @address 0x47cd78 ?set_look_sensitivity@c_player_profile_interface@@QAAXW4e_look_sensitivity@@_N@Z
-// @address 0x47cde0 ?set_last_campaign_map_played_absolute_index@c_player_profile_interface@@QAAXF_N@Z
-// @address 0x47ce60 ?get_unknown_level_flag_40@c_player_profile_interface@@QBA_NJJW4e_campaign_difficulty_level@@@Z
-// @address 0x47ced0 ?set_unknown_level_flag_40@c_player_profile_interface@@QAAXJJW4e_campaign_difficulty_level@@_N1@Z
-// @address 0x47cf80 ?set_map_completed_at_difficulty_level@c_player_profile_interface@@QAAXFF_N0@Z
-// @address 0x47d080 ?get_map_completed_at_difficulty_level@c_player_profile_interface@@QBA_NFF@Z
-// @address 0x47d0e8 ?set_unknown_flag_9c@c_player_profile_interface@@QAAXF_N0@Z
-// @address 0x47d1a0 ?set_unknown_setting_98@c_player_profile_interface@@QAAXF_N@Z
-// @address 0x47d208 ?set_unknown_setting_9a@c_player_profile_interface@@QAAXF_N@Z
-// @address 0x47d270 ?set_controller_crouch_lock_enabled@c_player_profile_interface@@QAAX_N0@Z
-// @address 0x47d2f8 ?set_campaign_difficulty@c_player_profile_interface@@QAAXW4e_campaign_difficulty_level@@_N@Z
-// @address 0x47d360 ?set_unknown_setting_c4@c_player_profile_interface@@QAAXH_N@Z
-// @address 0x47d3c0 ?get_player_appearance@c_player_profile_interface@@QAAXPAUs_player_appearance@@@Z
-// @address 0x47d4e0 ?set_primary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
-// @address 0x47d548 ?set_secondary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
-// @address 0x47d5b0 ?set_tertiary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
-// @address 0x47d618 ?set_player_model_choice@c_player_profile_interface@@QAAXW4e_player_model_choice@@_N@Z
-// @address 0x47d698 ?set_emblem_info@c_player_profile_interface@@QAAXPBUs_emblem_info@@_N@Z
-// @address 0x47d7a0 ?get_model_customization_selection@c_player_profile_interface@@QBADW4e_player_model_choice@@J@Z
-// @address 0x47d8a0 ?set_model_customization_selection@c_player_profile_interface@@QAAXW4e_player_model_choice@@JD_N@Z
-// @address 0x47d988 ?generate_random_service_tag@c_player_profile_interface@@CAXQA_W@Z
-// @address 0x47da50 ?is_service_tag_validly_formatted@c_player_profile_interface@@SA_NPB_W@Z
-// @address 0x47db28 ?set_desired_service_tag@c_player_profile_interface@@QAAXPB_W_N@Z
-// @address 0x47dc18 ?set_service_tag_validated@c_player_profile_interface@@QAAXPB_W_N@Z
-// @address 0x47dd08 ?set_service_tag_failed_verification@c_player_profile_interface@@QAAX_N0@Z
-// @address 0x47dd70 ?set_voice_output_setting@c_player_profile_interface@@QAAXW4e_voice_output_setting@@_N@Z
-// @address 0x47ddd8 ?set_voice_mask@c_player_profile_interface@@QAAXW4e_voice_mask@@_N@Z
-// @address 0x47de40 ?set_unknown_setting_104@c_player_profile_interface@@QAAXH_N@Z
-// @address 0x47dea8 player_profile_set_global_value
-// @address 0x47df40 ?set_training_data@c_player_profile_interface@@QAAXPBUs_player_training_profile_data@@_N@Z
-// @address 0x47dfe8 ?get_total_achievement_value@c_player_profile_interface@@QBAJXZ
-// @address 0x47e070 ?get_hidden_unlockable_unlocked@c_player_profile_interface@@QBA_NJ@Z
-// @address 0x47e4f8 ?dirty_or@c_player_profile_interface@@AAAX_N@Z
-// @address 0x47e5a8 ?initialize_to_default_settings@c_player_profile_interface@@AAAXXZ
-// @address 0x8a590 ?update@c_player_profile_interface@@QAAXW4e_controller_index@@@Z
-// @address 0x8a6f0 ?update_service_tag@c_player_profile_interface@@AAAXXZ
-// @address 0x3b3110 ?network_squad_session_get_session_class@@YA?AW4e_network_session_class@@XZ
-// @address 0x19f3b0 ??0c_thread_globals_lock@@QAA@XZ
-// @address 0x19f408 ??1c_thread_globals_lock@@QAA@XZ
-// @address 0x47e968 ?propagate_settings@c_player_profile_interface@@QAAXXZ
-// @address 0x20e3e8 ?input_abstraction_get_default_preferences@@YAXPAUs_gamepad_input_preferences@@@Z
-// @address 0x46fc30 ?user_interface_controller_update_network_properties@@YAXW4e_controller_index@@@Z
+// @address 0x9a4c8 ?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ
+// @address 0x1bb048 ?ustrnupr@@YAPA_WPA_WJ@Z
+// @address 0x1c6f80 ?in_use@c_controller_interface@@QBA_NXZ
+// @address 0x36ac20 ?get_multiplayer_customized_model_character@@YAPAUs_multiplayer_customized_model_character@@W4e_player_model_choice@@@Z
+// @address 0x3bb280 ?gamer_has_achievement@@YA_NW4e_controller_index@@W4e_achievement@@@Z
+// @address 0x493810 ?set_controller_look_inverted@c_player_profile_interface@@QAAX_N0@Z
+// @address 0x493898 ?set_controller_auto_center_look@c_player_profile_interface@@QAAX_N0@Z
+// @address 0x493920 ?set_controller_flight_inverted@c_player_profile_interface@@QAAX_N0@Z
+// @address 0x4939a8 ?set_button_preset@c_player_profile_interface@@QAAXW4e_button_presets@@_N@Z
+// @address 0x493a10 ?set_joystick_preset@c_player_profile_interface@@QAAXW4e_joystick_presets@@_N@Z
+// @address 0x493a78 ?set_unknown_setting_1c@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x493ae0 ?set_unknown_setting_20@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x493b48 ?set_unknown_setting_24@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x493bb0 ?set_unknown_setting_28@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x493c18 ?set_unknown_setting_2c@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x493c80 ?set_unknown_setting_30@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x493ce8 ?set_look_sensitivity@c_player_profile_interface@@QAAXW4e_look_sensitivity@@_N@Z
+// @address 0x493d50 ?set_last_campaign_map_played_absolute_index@c_player_profile_interface@@QAAXF_N@Z
+// @address 0x493dd0 ?get_unknown_level_flag_40@c_player_profile_interface@@QBA_NJJW4e_campaign_difficulty_level@@@Z
+// @address 0x493e40 ?set_unknown_level_flag_40@c_player_profile_interface@@QAAXJJW4e_campaign_difficulty_level@@_N1@Z
+// @address 0x493ef0 ?set_map_completed_at_difficulty_level@c_player_profile_interface@@QAAXFF_N0@Z
+// @address 0x493ff0 ?get_map_completed_at_difficulty_level@c_player_profile_interface@@QBA_NFF@Z
+// @address 0x494058 ?set_unknown_flag_9c@c_player_profile_interface@@QAAXF_N0@Z
+// @address 0x494110 ?set_unknown_setting_98@c_player_profile_interface@@QAAXF_N@Z
+// @address 0x494178 ?set_unknown_setting_9a@c_player_profile_interface@@QAAXF_N@Z
+// @address 0x4941e0 ?set_controller_crouch_lock_enabled@c_player_profile_interface@@QAAX_N0@Z
+// @address 0x494268 ?set_campaign_difficulty@c_player_profile_interface@@QAAXW4e_campaign_difficulty_level@@_N@Z
+// @address 0x4a91a8 ?set_unknown_setting_c4@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x494358 ?get_player_appearance@c_player_profile_interface@@QAAXPAUs_player_appearance@@@Z
+// @address 0x494478 ?set_primary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
+// @address 0x4944e0 ?set_secondary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
+// @address 0x494548 ?set_tertiary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
+// @address 0x4945b0 ?set_player_model_choice@c_player_profile_interface@@QAAXW4e_player_model_choice@@_N@Z
+// @address 0x494630 ?set_emblem_info@c_player_profile_interface@@QAAXPBUs_emblem_info@@_N@Z
+// @address 0x494738 ?get_model_customization_selection@c_player_profile_interface@@QBADW4e_player_model_choice@@J@Z
+// @address 0x494858 ?set_model_customization_selection@c_player_profile_interface@@QAAXW4e_player_model_choice@@JD_N@Z
+// @address 0x494940 ?generate_random_service_tag@c_player_profile_interface@@CAXQA_W@Z
+// @address 0x494a08 ?is_service_tag_validly_formatted@c_player_profile_interface@@SA_NPB_W@Z
+// @address 0x494ae0 ?set_desired_service_tag@c_player_profile_interface@@QAAXPB_W_N@Z
+// @address 0x494bd0 ?set_service_tag_validated@c_player_profile_interface@@QAAXPB_W_N@Z
+// @address 0x494cc0 ?set_service_tag_failed_verification@c_player_profile_interface@@QAAX_N0@Z
+// @address 0x494d28 ?set_voice_output_setting@c_player_profile_interface@@QAAXW4e_voice_output_setting@@_N@Z
+// @address 0x494d90 ?set_voice_mask@c_player_profile_interface@@QAAXW4e_voice_mask@@_N@Z
+// @address 0x494df8 ?set_unknown_setting_104@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x494e60 player_profile_set_global_value
+// @address 0x494ef8 ?set_training_data@c_player_profile_interface@@QAAXPBUs_player_training_profile_data@@_N@Z
+// @address 0x494fa0 ?get_total_achievement_value@c_player_profile_interface@@QBAJXZ
+// @address 0x495028 ?get_hidden_unlockable_unlocked@c_player_profile_interface@@QBA_NJ@Z
+// @address 0x495710 ?dirty_or@c_player_profile_interface@@AAAX_N@Z
+// @address 0x4957c0 ?initialize_to_default_settings@c_player_profile_interface@@AAAXXZ
+// @address 0x9a590 ?update@c_player_profile_interface@@QAAXW4e_controller_index@@@Z
+// @address 0x9a6f0 ?update_service_tag@c_player_profile_interface@@AAAXXZ
+// @address 0x3c9520 ?network_squad_session_get_session_class@@YA?AW4e_network_session_class@@XZ
+// @address 0x1af320 ??0c_thread_globals_lock@@QAA@XZ
+// @address 0x1af378 ??1c_thread_globals_lock@@QAA@XZ
+// @address 0x495ba8 ?propagate_settings@c_player_profile_interface@@QAAXXZ
+// @address 0x21ec28 ?input_abstraction_get_default_preferences@@YAXPAUs_gamepad_input_preferences@@@Z
+// @address 0x486ba8 ?user_interface_controller_update_network_properties@@YAXW4e_controller_index@@@Z
 #include "cseries/cseries.h"
 #include "text/unicode.h"
 #include "cseries/cseries_unicode.h"
 #include <wchar.h>
-// @address 0x58f5b0 wcsncmp
+// @address 0x5a5750 wcsncmp
 #include "objects/model_customization.h"
 #include "networking/logic/network_session_interface.h"
 #include "networking/online/online_achievements.h"
@@ -127,7 +127,7 @@ struct s_code { union { wchar_t text[4]; __int64 bits; }; };
 
 
 extern "C" {
-// @address 0x1328 k_two_string_format
+// @address 0x1318 k_two_string_format
 const wchar_t k_two_string_format[] = L"%s%s";
 }
 
@@ -615,7 +615,7 @@ void c_player_profile_interface::set_training_data(const s_player_training_profi
 }
 
 extern "C" {
-// @address 0x8086b8 g_achievement_progress
+// @address 0x829748 g_achievement_progress
 unsigned long g_achievement_progress[49];
 }
 
@@ -761,7 +761,7 @@ void c_player_profile_interface::dirty_or(bool force)
 }
 
 
-// @address 0x47c7a8 ??0c_player_profile_interface@@QAA@XZ
+// @address 0x493728 ??0c_player_profile_interface@@QAA@XZ
 c_player_profile_interface::c_player_profile_interface() :
     flags(0),
     profile_read_retry_count(0),
@@ -936,15 +936,15 @@ void c_player_profile_interface::update(e_controller_index controller_index)
 
 
 extern "C" {
-// @address 0x58ae4 literal_110_0f
+// @tu0-address 0x58ae4 literal_110_0f
 const float literal_110_0f = 110.0f;
-// @address 0x58ae0 literal_140_0f
+// @address 0x599b4 literal_140_0f
 const float literal_140_0f = 140.0f;
-// @address 0x58adc literal_220_0f
+// @address 0x598f0 literal_220_0f
 const float literal_220_0f = 220.0f;
-// @address 0x58ad8 literal_240_0f
+// @address 0x599ac literal_240_0f
 const float literal_240_0f = 240.0f;
-// @address 0x58ad4 literal_260_0f
+// @address 0x599a8 literal_260_0f
 const float literal_260_0f = 260.0f;
 }
 

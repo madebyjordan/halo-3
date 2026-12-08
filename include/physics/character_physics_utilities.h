@@ -6,7 +6,7 @@
 union real_vector3d;
 struct s_character_physics_flying_definition;
 
-// @address 0x7c5d0c k_flying_angular_velocity_threshold
+// @address 0x7e676c k_flying_angular_velocity_threshold
 extern "C" { extern float k_flying_angular_velocity_threshold; }
 
 bool character_physics_flying_update_turning(long object_index, const s_character_physics_flying_definition *definition,

@@ -43,27 +43,27 @@
 #include "networking/logic/network_session_interface_globals.h"
 #include "tag_files/string_ids.h"
 struct s_hopper_information;
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x486f08 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
-// @address 0x4f0a18 ?initialize@c_gui_screen_pregame_lobby@@UAAXXZ
-// @address 0x487450 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4874c0 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
-// @address 0x495440 ?network_squad_session_get_hopper@@YAGXZ
-// @address 0x187710 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
-// @address 0x4c56b8 ?get_start_status_text@c_gui_screen_pregame_lobby_matchmaking@@UAAJ_N@Z
-// @address 0x4c56d8 ?get_lobby_header@c_gui_screen_pregame_lobby_matchmaking@@UAAJXZ
-// @address 0x4c56e8 ?get_lobby_title@c_gui_screen_pregame_lobby_matchmaking@@UAAJXZ
-// @address 0x4c56f8 ?get_start_button_name@c_gui_screen_pregame_lobby_matchmaking@@UAAJXZ
-// @address 0x4c5778 ?initialize@c_gui_screen_pregame_lobby_matchmaking@@UAAXXZ
-// @address 0x4c5d48 ?handle_dialog_result@c_gui_screen_pregame_lobby_matchmaking@@UAA_NPBVc_dialog_result_message@@@Z
-// @address 0x4c6080 ?get_hopper_statistics@c_gui_screen_pregame_lobby_matchmaking@@QAAPBUs_matchmaking_single_hopper_statistics@@XZ
-// @address 0x4c6170 ?parse_xml_lobby_matchmaking_hopper@@YA_NPAXPA_WJ@Z
-// @address 0x4c6280 ?parse_xml_lobby_matchmaking_hopper_population@@YA_NPAXPA_WJ@Z
-// @address 0x4c6308 ?parse_xml_lobby_matchmaking_total_population@@YA_NPAXPA_WJ@Z
-// @address 0x4e6438 ??0c_gui_bitmap_widget@@QAA@XZ
-// @address 0x491eb0 ??0c_gui_custom_bitmap_widget@@QAA@XZ
-// @address 0x4c60e8 ?create_bitmap_widget@c_gui_screen_pregame_lobby_matchmaking@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
-// @address 0x4c5a18 ?update_population@c_gui_screen_pregame_lobby_matchmaking@@AAAXXZ
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x49e1d8 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
+// @address 0x50a8a8 ?initialize@c_gui_screen_pregame_lobby@@UAAXXZ
+// @address 0x49e720 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x49e790 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
+// @address 0x4ac720 ?network_squad_session_get_hopper@@YAGXZ
+// @address 0x197538 ?print@?$c_static_wchar_string@$0BAA@@@QAAPB_WPB_WZZ
+// @address 0x4dd7b0 ?get_start_status_text@c_gui_screen_pregame_lobby_matchmaking@@UAAJ_N@Z
+// @address 0x4dd7d0 ?get_lobby_header@c_gui_screen_pregame_lobby_matchmaking@@UAAJXZ
+// @address 0x4dd7e0 ?get_lobby_title@c_gui_screen_pregame_lobby_matchmaking@@UAAJXZ
+// @address 0x4dd7f0 ?get_start_button_name@c_gui_screen_pregame_lobby_matchmaking@@UAAJXZ
+// @address 0x4dd870 ?initialize@c_gui_screen_pregame_lobby_matchmaking@@UAAXXZ
+// @address 0x4dde40 ?handle_dialog_result@c_gui_screen_pregame_lobby_matchmaking@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4de178 ?get_hopper_statistics@c_gui_screen_pregame_lobby_matchmaking@@QAAPBUs_matchmaking_single_hopper_statistics@@XZ
+// @address 0x4de268 ?parse_xml_lobby_matchmaking_hopper@@YA_NPAXPA_WJ@Z
+// @address 0x4de378 ?parse_xml_lobby_matchmaking_hopper_population@@YA_NPAXPA_WJ@Z
+// @address 0x4de400 ?parse_xml_lobby_matchmaking_total_population@@YA_NPAXPA_WJ@Z
+// @address 0x5000a8 ??0c_gui_bitmap_widget@@QAA@XZ
+// @address 0x4a9128 ??0c_gui_custom_bitmap_widget@@QAA@XZ
+// @address 0x4de1e0 ?create_bitmap_widget@c_gui_screen_pregame_lobby_matchmaking@@UAAPAVc_gui_bitmap_widget@@PBUs_runtime_bitmap_widget_definition@@@Z
+// @address 0x4ddb10 ?update_population@c_gui_screen_pregame_lobby_matchmaking@@AAAXXZ
 
 #include <new>
 
@@ -118,24 +118,24 @@ long c_gui_screen_pregame_lobby_matchmaking::get_start_button_name()
     return 0x102b8;
 }
 
-// @address 0x42d380 ?advanced_options_enabled@c_gui_screen_pregame_lobby_matchmaking@@MAA_NXZ
+// @address 0x55a910 ?advanced_options_enabled@c_gui_screen_pregame_lobby_matchmaking@@MAA_NXZ
 bool c_gui_screen_pregame_lobby_matchmaking::advanced_options_enabled()
 {
     return true;
 }
 
-// @address 0x42d380 ?get_gui_game_mode@c_gui_screen_pregame_lobby_matchmaking@@UAAJXZ
+// @address 0x55a910 ?get_gui_game_mode@c_gui_screen_pregame_lobby_matchmaking@@UAAJXZ
 long c_gui_screen_pregame_lobby_matchmaking::get_gui_game_mode()
 {
     return _gui_game_mode_matchmaking;
 }
 
-// @address 0x5bec98 ?start_fade_during_countdown@c_gui_screen_pregame_lobby_matchmaking@@UAAXXZ
+// @address 0x233de8 ?start_fade_during_countdown@c_gui_screen_pregame_lobby_matchmaking@@UAAXXZ
 void c_gui_screen_pregame_lobby_matchmaking::start_fade_during_countdown()
 {
 }
 
-// @address 0x5bec98 ?stop_fade_during_countdown@c_gui_screen_pregame_lobby_matchmaking@@UAAXXZ
+// @address 0x233de8 ?stop_fade_during_countdown@c_gui_screen_pregame_lobby_matchmaking@@UAAXXZ
 void c_gui_screen_pregame_lobby_matchmaking::stop_fade_during_countdown()
 {
 }
@@ -265,8 +265,8 @@ bool parse_xml_lobby_matchmaking_total_population(void *context, wchar_t *buffer
     return true;
 }
 
-// @address 0x44674 ??_7?$c_http_stored_buffer_downloader@$0JKB@@@6B@
-// @address 0x4c6390 ??0?$c_http_blf_simple_downloader@Us_dynamic_matchmaking_hopper_statistics@@@@QAA@XZ
+// @address 0x4193c ??_7?$c_http_stored_buffer_downloader@$0JKB@@@6B@
+// @address 0x4de488 ??0?$c_http_blf_simple_downloader@Us_dynamic_matchmaking_hopper_statistics@@@@QAA@XZ
 template<> c_http_blf_simple_downloader<s_dynamic_matchmaking_hopper_statistics>::c_http_blf_simple_downloader()
 {
     m_data = 0;
@@ -281,7 +281,7 @@ static __forceinline void gui_screen_pregame_lobby_matchmaking_set_child_visible
     if (child)
     {
 #if defined(_XBOX) && !defined(__clang__)
-        // match: 0x4c5a18: the int goes straight to r4 (`mr r4,rN`) at all three set_visible calls;
+        // match: 0x4ddb10: the int goes straight to r4 (`mr r4,rN`) at all three set_visible calls;
         // visible != 0 adds cntlzw/rlwinm/xori before each.
         union { void (c_gui_widget::*mem)(bool); void (*fn)(c_gui_widget *, int); } set_visible_alias;
         set_visible_alias.mem = &c_gui_widget::set_visible;
@@ -296,7 +296,7 @@ template <typename t_blf_type>
 class c_http_blf_simple_downloader;
 struct s_dynamic_matchmaking_hopper_statistics;
 
-// @address 0x4c58b0 ?update@c_gui_screen_pregame_lobby_matchmaking@@UAAXK@Z
+// @address 0x4dd9a8 ?update@c_gui_screen_pregame_lobby_matchmaking@@UAAXK@Z
 void c_gui_screen_pregame_lobby_matchmaking::update(unsigned long current_milliseconds)
 {
     c_gui_screen_pregame_lobby::update(current_milliseconds);
@@ -330,10 +330,10 @@ void c_gui_screen_pregame_lobby_matchmaking::update(unsigned long current_millis
     update_population();
     update_nightmap();
 }
-// @address 0x4c5a18 ?update_population@c_gui_screen_pregame_lobby_matchmaking@@AAAXXZ
+// @address 0x4ddb10 ?update_population@c_gui_screen_pregame_lobby_matchmaking@@AAAXXZ
 void c_gui_screen_pregame_lobby_matchmaking::update_population()
 {
-    // match: 0x4c5a18: retain the accepted 92-byte result slot (canonical output is 84 bytes).
+    // match: 0x4ddb10: retain the accepted 92-byte result slot (canonical output is 84 bytes).
     struct s_population_hopper_result {
         s_hopper_information information;
         char padding[8];
@@ -380,14 +380,14 @@ void c_gui_screen_pregame_lobby_matchmaking::update_population()
 }
 
 
-// @rdata 0x820452b4..0x820452d8
-// @address 0x452b4 k_matchmaking_nightmap_url_path
+// @rdata 0x82045a48..0x82045a6c
+// @address 0x45a48 k_matchmaking_nightmap_url_path
 extern "C" {
 const char k_matchmaking_nightmap_url_path[36] = "dynamic_matchmaking_nightmap.jpg";
 }
 // @rdata-end
 
-// @address 0x4c5b68 ?update_nightmap@c_gui_screen_pregame_lobby_matchmaking@@AAAXXZ
+// @address 0x4ddc60 ?update_nightmap@c_gui_screen_pregame_lobby_matchmaking@@AAAXXZ
 void c_gui_screen_pregame_lobby_matchmaking::update_nightmap()
 {
     if (!network_session_interface_has_gamestate_bonus())
@@ -444,7 +444,7 @@ void c_gui_screen_pregame_lobby_matchmaking::update_nightmap()
     }
 }
 
-// @address 0x4c5dc8 ?handle_controller_input_message@c_gui_screen_pregame_lobby_matchmaking@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4ddec0 ?handle_controller_input_message@c_gui_screen_pregame_lobby_matchmaking@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_pregame_lobby_matchmaking::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;

@@ -1,4 +1,4 @@
-// @address 0x3e204 ??_7c_overlapped_task@@6B@
+// @address 0x3e80c ??_7c_overlapped_task@@6B@
 // blamlibxbox/game_lsp_statistics.obj: from the records 0x24a6b0 0x24a860 0x24ab60 0x24ae80 0x24aef8 0x24b0b8 0x24b220 0x24b308 0x24b3e8 0x24b560 0x24b5d8 0x24b748 0x24b8b0
 // @flags /TP /O2 /Oc
 #include "game/game_lsp.h"
@@ -9,15 +9,15 @@
 #include "cseries/cseries.h"
 #include "game/player_types.h"
 #include "game/game_results_storage_types.h"
-// @address 0x24aef8 game_lsp_submit_campaign_result
-// @address 0x24b3e8 game_lsp_statistics_copy_game_info
-// @address 0x24b220 game_lsp_submit_matchmaking_quality
-// @address 0x20e770 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
-// @address 0x3a7850 ?network_webstats_submit_buffer@@YA_NW4e_online_lsp_service_type@@PBXJPBDJ@Z
-// @address 0x4470d0 ?rasterizer_main_get_video_mode@@YAPAUXVIDEO_MODE@@XZ
-// @address 0x24b308 ??0s_blffile_webstats_matchmaking_quality@@QAA@XZ
-// @address 0x3ad388 ??0s_blf_chunk_author@@QAA@XZ
-// @address 0x24b5d8 game_lsp_statistics_get_controller_stats
+// @address 0x25c330 game_lsp_submit_campaign_result
+// @address 0x25c820 game_lsp_statistics_copy_game_info
+// @address 0x25c658 game_lsp_submit_matchmaking_quality
+// @address 0x21efb0 ?overlapped_task_block_until_finished@@YAXPAVc_overlapped_task@@@Z
+// @address 0x3bdc60 ?network_webstats_submit_buffer@@YA_NW4e_online_lsp_service_type@@PBXJPBDJ@Z
+// @address 0x45dca8 ?rasterizer_main_get_video_mode@@YAPAUXVIDEO_MODE@@XZ
+// @address 0x25c740 ??0s_blffile_webstats_matchmaking_quality@@QAA@XZ
+// @address 0x3c3798 ??0s_blf_chunk_author@@QAA@XZ
+// @address 0x25ca10 game_lsp_statistics_get_controller_stats
 #include <string.h>
 #include <stdlib.h>
 #include "cseries/async_xoverlapped.h"
@@ -27,16 +27,16 @@
 #include "interface/controller_types.h"
 #include "cseries/pointer_utilities.h"
 #include "interface/player_profile_types.h"
-// @address 0x11401e8 g_controller_globals
+// @address 0x119cb88 g_controller_globals
 #include "networking/session/network_session_interface_types.h"
-// @address 0xf283c8 g_network_session_interface_local_users
+// @address 0xf84c08 g_network_session_interface_local_users
 #include "rasterizer/rasterizer_video_mode_types.h"
 #include "networking/logic/storage/network_http_request_queue.h"
 #include "networking/tools/blf_header_types.h"
 #include "networking/tools/blf_chunk_author_types.h"
 #include "networking/tools/network_webstats.h"
 #include "networking/online/online_lsp_service_type.h"
-// @address 0x24a860 ?game_lsp_submit_multiplayer_result@@YA_NPBUs_game_results@@@Z
+// @address 0x25bc98 ?game_lsp_submit_multiplayer_result@@YA_NPBUs_game_results@@@Z
 #include "game/campaign_metagame_globals.h"
 #include "game/campaign_metagame_player_types.h"
 #include "game/player_configuration.h"
@@ -448,8 +448,8 @@ typedef char lsp_results_players_offset[(offsetof(c_game_results, players) == 0x
 typedef char lsp_results_summary_offset[(offsetof(c_game_results, summary_valid) == 0x41c) ? 1 : -1];
 typedef char lsp_results_unique_id_offset[(offsetof(c_game_results, unique_id) == 0x68) ? 1 : -1];
 
-// @address 0x24b8b0 ??4c_string_verify_task@@QAAAAV0@ABV0@@Z
-// @address 0x24b748 ??4c_player_profile_interface@@QAAAAV0@ABV0@@Z
+// @address 0x25ccf0 ??4c_string_verify_task@@QAAAAV0@ABV0@@Z
+// @address 0x25cb80 ??4c_player_profile_interface@@QAAAAV0@ABV0@@Z
 
 static __forceinline void game_lsp_statistics_copy_wide(unsigned short *destination, const unsigned short *source)
 {
@@ -479,13 +479,13 @@ static __forceinline bool game_lsp_statistics_controller_is_guest(const c_contro
     return result;
 }
 
-// @address 0x24a6b0 ??0s_lsp_local_game_chunk@@QAA@XZ
+// @address 0x25bae8 ??0s_lsp_local_game_chunk@@QAA@XZ
 s_lsp_local_game_chunk::s_lsp_local_game_chunk()
 {
     header.setup('glcp', sizeof(*this), 1, 1);
 }
 
-// @address 0x24ae80 ??1s_lsp_local_game_chunk@@QAA@XZ
+// @address 0x25c2b8 ??1s_lsp_local_game_chunk@@QAA@XZ
 s_lsp_local_game_chunk::~s_lsp_local_game_chunk()
 {
 }
@@ -503,7 +503,7 @@ extern "C" void game_lsp_statistics_get_controller_stats(s_lsp_local_game_chunk 
             stats->controllers[controller_index].machine = controller->is_signed_in_to_machine();
             stats->controllers[controller_index].live = controller->is_signed_in_to_live();
             stats->controllers[controller_index].silver_gold = controller->is_silver_or_gold_live();
-            // match: 0x24b5d8: the profile copy reads its source from &user_index + 6 (r29 = controller + 2);
+            // match: 0x25ca10: the profile copy reads its source from &user_index + 6 (r29 = controller + 2);
             // addressing it from controller keeps controller + 8 live in r29 instead.
             const short *user_index = &controller->user_index;
             stats->controllers[controller_index].guest = game_lsp_statistics_controller_is_guest(controller);
@@ -537,7 +537,7 @@ s_blffile_webstats_matchmaking_quality::s_blffile_webstats_matchmaking_quality()
 {
 }
 
-// @address 0x24b560 game_lsp_statistics_get_display_info
+// @address 0x25c998 game_lsp_statistics_get_display_info
 void game_lsp_statistics_get_display_info(display_statistics *out)
 {
     rectangle2d bounds;
@@ -549,12 +549,12 @@ void game_lsp_statistics_get_display_info(display_statistics *out)
     out->widescreen = wide;
 }
 
-// @address 0x24b0b8 ??0s_blffile_webstats_campaign_result@@QAA@XZ
+// @address 0x25c4f0 ??0s_blffile_webstats_campaign_result@@QAA@XZ
 s_blffile_webstats_campaign_result::s_blffile_webstats_campaign_result()
 {
 }
 
-// @address 0x24ab60 ??0s_blffile_webstats_multiplayer_game_result@@QAA@XZ
+// @address 0x25bf98 ??0s_blffile_webstats_multiplayer_game_result@@QAA@XZ
 s_blffile_webstats_multiplayer_game_result::s_blffile_webstats_multiplayer_game_result()
 {
 }
@@ -712,5 +712,5 @@ bool game_lsp_submit_multiplayer_result(const s_game_results *source) {
 }
 #pragma pack(pop)
 
-// @address 0x7ea8e8 g_game_results_network_statistics
+// @address 0x80b968 g_game_results_network_statistics
 s_game_results_network_statistics g_game_results_network_statistics;

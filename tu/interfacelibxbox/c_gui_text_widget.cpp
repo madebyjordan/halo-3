@@ -31,34 +31,34 @@
 #include "math/color_math.h"
 #include "memory/datum_index.h"
 #include "cseries/global_real_argb_colors.h"
-// @address 0x4e4cb0 ??0c_gui_text_widget@@QAA@XZ
-// @address 0x4e4d70 ?initialize@c_gui_text_widget@@UAAXPBUs_text_widget_block@@@Z
-// @address 0x4e5518 ?set_string_from_string_id@c_gui_text_widget@@AAA_NPAV?$c_static_wchar_string@$0EAA@@@PAVc_gui_widget@@J_N@Z
-// @address 0x4e55b8 ?update_render_state@c_gui_text_widget@@UAAXK@Z
-// @address 0x4e5638 ?set_animated_state_baseline@c_gui_text_widget@@UAAXPAUs_animation_transform@@@Z
-// @address 0x4e5db8 ?add_definition_fields@c_gui_text_widget@@SAXPBUs_text_widget_definition@@PAUs_runtime_text_widget_definition@@PATreal_rectangle2d@@_N@Z
-// @address 0x4e5fb0 ?set_text_internal@c_gui_text_widget@@AAAXPB_WPBUs_text_source_data@1@_N@Z
-// @address 0x4e61a0 ?get_text@c_gui_text_widget@@UAAPB_WXZ
-// @address 0x4e61e0 ?set_text@c_gui_text_widget@@UAAXPB_W@Z
-// @address 0x4e6228 ?set_text_from_string_id@c_gui_text_widget@@UAAXPAVc_gui_screen_widget@@J@Z
+// @address 0x4fe8c0 ??0c_gui_text_widget@@QAA@XZ
+// @address 0x4fe980 ?initialize@c_gui_text_widget@@UAAXPBUs_text_widget_block@@@Z
+// @address 0x4ff128 ?set_string_from_string_id@c_gui_text_widget@@AAA_NPAV?$c_static_wchar_string@$0EAA@@@PAVc_gui_widget@@J_N@Z
+// @address 0x4ff1c8 ?update_render_state@c_gui_text_widget@@UAAXK@Z
+// @address 0x4ff248 ?set_animated_state_baseline@c_gui_text_widget@@UAAXPAUs_animation_transform@@@Z
+// @address 0x4ffa28 ?add_definition_fields@c_gui_text_widget@@SAXPBUs_text_widget_definition@@PAUs_runtime_text_widget_definition@@PATreal_rectangle2d@@_N@Z
+// @address 0x4ffc20 ?set_text_internal@c_gui_text_widget@@AAAXPB_WPBUs_text_source_data@1@_N@Z
+// @address 0x4ffe10 ?get_text@c_gui_text_widget@@UAAPB_WXZ
+// @address 0x4ffe50 ?set_text@c_gui_text_widget@@UAAXPB_W@Z
+// @address 0x4ffe98 ?set_text_from_string_id@c_gui_text_widget@@UAAXPAVc_gui_screen_widget@@J@Z
 
 
 #include "interface/gui_text_widget_colors.h"
-// @address 0x3ac90 global_real_argb_colors
+// @address 0x3b290 global_real_argb_colors
 
-// @address 0x3acc0 k_argb_red
-// @rdata 0x8203acc0..0x8203acd0
+// @address 0x3b2c0 k_argb_red
+// @rdata 0x8203b2c0..0x8203b2d0
 static const real_argb_color k_argb_red = { 1.0f, 1.0f, 0.0f, 0.0f };
 // @rdata-end
 
-// @address 0x3ad00 k_argb_yellow
-// @rdata 0x8203ad00..0x8203ad10
+// @address 0x3b300 k_argb_yellow
+// @rdata 0x8203b300..0x8203b310
 static const real_argb_color k_argb_yellow = { 1.0f, 1.0f, 1.0f, 0.0f };
 // @rdata-end
 
-// @address 0x74b750 g_gui_text_widget_color_1
+// @address 0x76b788 g_gui_text_widget_color_1
 const real_argb_color *g_gui_text_widget_color_1 = &k_argb_red;
-// @address 0x74b760 g_gui_text_widget_color_6
+// @address 0x76b798 g_gui_text_widget_color_6
 const real_argb_color *g_gui_text_widget_color_6 = &k_argb_yellow;
 
 
@@ -162,7 +162,7 @@ void c_gui_text_widget::set_animated_state_baseline(s_animation_transform *basel
     baseline->font = definition.font;
 }
 
-// @address 0x4e56c0 ?compute_layout_bounds@c_gui_text_widget@@AAAXPBTrectangle2d@@Treal_point2d@@MMMMMPAT3@PATreal_rectangle2d@@3PAM@Z
+// @address 0x4ff2d0 ?compute_layout_bounds@c_gui_text_widget@@AAAXPBTrectangle2d@@Treal_point2d@@MMMMMPAT3@PATreal_rectangle2d@@3PAM@Z
 void c_gui_text_widget::compute_layout_bounds(const rectangle2d *rectangle, real_point2d origin, float x,
     float y, float z, float scale_x, float scale_y, real_point2d *out_origin, real_rectangle2d *out_flat, real_rectangle2d *out_rectangle,
     float *out_scale)
@@ -292,7 +292,7 @@ void c_gui_text_widget::set_text_internal(const wchar_t *text, const s_text_sour
                 wcscmp(text, get_text_internal()->get_string()) != 0;
             break;
         default:
-            // match: 0x4e5fb0: unreachable default lets the type switch lower to a biased jump table (addi 1, bctr) instead of cmplwi compare chains
+            // match: 0x4ffc20: unreachable default lets the type switch lower to a biased jump table (addi 1, bctr) instead of cmplwi compare chains
             __assume(0);
         }
     }
@@ -357,7 +357,7 @@ static __forceinline void c_gui_text_widget_global_string_get(long string_id, c_
 }
 
 // 0x4e4e08 (c_gui_text_widget::update)
-// @address 0x4e4e08 ?update@c_gui_text_widget@@UAAXK@Z
+// @address 0x4fea18 ?update@c_gui_text_widget@@UAAXK@Z
 void c_gui_text_widget::update(unsigned long current_milliseconds)
 {
     
@@ -505,7 +505,7 @@ void c_gui_text_widget::update(unsigned long current_milliseconds)
 }
 
 
-// @address 0x4e62a0 ?get_text_bounds@c_gui_text_widget@@QAA_NPAVc_font_cache@@PATrectangle2d@@@Z
+// @address 0x4fff10 ?get_text_bounds@c_gui_text_widget@@QAA_NPAVc_font_cache@@PATrectangle2d@@@Z
 bool c_gui_text_widget::get_text_bounds(c_font_cache *font_cache, rectangle2d *rectangle)
 {
     bool result = false;
@@ -542,7 +542,7 @@ bool c_gui_text_widget::get_text_bounds(c_font_cache *font_cache, rectangle2d *r
     return result;
 }
 
-// @address 0x4e5910 ?assemble_render_data@c_gui_text_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
+// @address 0x4ff520 ?assemble_render_data@c_gui_text_widget@@UAAXPAUs_gui_widget_render_data@@PBTrectangle2d@@W4e_controller_index@@_N33@Z
 void c_gui_text_widget::assemble_render_data(s_gui_widget_render_data *render_data, const rectangle2d *window_bounds,
     e_controller_index local_controller_index, bool a, bool b, bool c)
 {

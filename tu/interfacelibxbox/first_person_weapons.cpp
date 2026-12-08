@@ -1,13 +1,13 @@
 #include "effects/effect_creation.h"
-// @address 0x11df8d4 g_first_person_weapon_orientation_data
+// @address 0x12020d4 g_first_person_weapon_orientation_data
 // interfacelibxbox/first_person_weapons.obj: from the records 0x111620 0x1538e0 0x22e628 0x2dd4c0 0x2dd548 0x2dd5c0 0x317478 0x320aa8 0x4731d8 0x4731e8 0x4731f8 0x4733b8 0x473418 0x4735a0 0x473750 0x473768 0x473780 0x4738c0 0x4739b8 0x473b48 0x473ba0 0x473da8 0x474178 0x474c00 0x474c60 0x474d58 0x474f30 0x474ff0 0x475c10 0x475ce0 0x476988 0x476ca0 0x476d28 0x476f50 0x477600 0x477868 0x477980 0x477c88 0x477ce8 0x477d50 0x477e90 0x478078 0x478170 0x4782d0 0x478448 0x4784e8 0x478500 0x478520 0x4785c0 0x4785d8 0x57a920
 // @flags /TP /O2
 extern "C" {
 __declspec(thread) void *g_first_person_weapon_orientation_data;
 }
-// @address 0x11df8d8 g_first_person_weapon_data
-// @address 0x11df70c g_director_globals
-// @address 0x11df878 g_object_message_queue
+// @address 0x12020d8 g_first_person_weapon_data
+// @address 0x1201f0c g_director_globals
+// @address 0x1202078 g_object_message_queue
 #include "game/player_control_globals.h"
 #include "camera/observer_globals_types.h"
 #include "scenario/scenario.h"
@@ -19,23 +19,23 @@ __declspec(thread) void *g_first_person_weapon_orientation_data;
 #include "math/real_math.h"
 #include "objects/object_placement.h"
 #include "objects/object_types.h"
-// @address 0x4731d8 ?__tls_set_g_first_person_weapon_data_allocator@@YAXPAX@Z
-// @address 0x4731e8 ?__tls_set_g_first_person_weapon_orientation_data_allocator@@YAXPAX@Z
-// @address 0x4785d8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x477868 ?first_person_weapon_build_model@@YAXJJKPBUreal_matrix4x3@@J0PAJPAUrender_first_person_model@@@Z
-// @address 0x22e628 ?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z
-// @address 0x317478 ?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z
-// @address 0x4733b8 ?first_person_weapon_find_user_index_from_weapon@@YAJJ@Z
-// @address 0x473b48 ?first_person_weapon_get_weapon_slot@@YAJJJ@Z
-// @address 0x473780 ?weapon_get_deterministic_first_person_animation@@YAPBVc_model_animation@@JJPAJ@Z
-// @address 0x474c00 ?first_person_weapon_reset_sound@@YAXJJ@Z
-// @address 0x1538e0 ?weapon_get_deterministic_first_person_animation_duration_ticks@@YAFJJF@Z
-// @address 0x2fba78 ?get_frames_remaining@c_animation_channel@@QBAMXZ
-// @address 0x28ef98 ?set_playback_speed@c_animation_channel@@QAAXM@Z
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x24dac0 ?hs_arguments_evaluate@@YAPAJJFPBF_N@Z
-// @address 0x73e758 ?hs_function_table@@3PAPBUhs_function_definition@@A
-// @address 0xab8a0 ?hs_return@@YAXJJ@Z
+// @address 0x48a150 ?__tls_set_g_first_person_weapon_data_allocator@@YAXPAX@Z
+// @address 0x48a160 ?__tls_set_g_first_person_weapon_orientation_data_allocator@@YAXPAX@Z
+// @address 0x48f550 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x48e7e0 ?first_person_weapon_build_model@@YAXJJKPBUreal_matrix4x3@@J0PAJPAUrender_first_person_model@@@Z
+// @address 0x23f1d8 ?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z
+// @address 0x32d2b0 ?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z
+// @address 0x48a330 ?first_person_weapon_find_user_index_from_weapon@@YAJJ@Z
+// @address 0x48aac0 ?first_person_weapon_get_weapon_slot@@YAJJJ@Z
+// @address 0x48a6f8 ?weapon_get_deterministic_first_person_animation@@YAPBVc_model_animation@@JJPAJ@Z
+// @address 0x48bb78 ?first_person_weapon_reset_sound@@YAXJJ@Z
+// @address 0x163950 ?weapon_get_deterministic_first_person_animation_duration_ticks@@YAFJJF@Z
+// @address 0x311908 ?get_frames_remaining@c_animation_channel@@QBAMXZ
+// @address 0x2a0448 ?set_playback_speed@c_animation_channel@@QAAXM@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x25ef00 ?hs_arguments_evaluate@@YAPAJJFPBF_N@Z
+// @address 0x75e770 ?hs_function_table@@3PAPBUhs_function_definition@@A
+// @address 0xbb680 ?hs_return@@YAXJJ@Z
 #include "cseries/cseries.h"
 #include "tag_files/tag_groups.h"
 #include "game/game_globals.h"
@@ -128,7 +128,7 @@ void __tls_set_g_first_person_weapons_allocator(void *allocator)
     g_object_message_queue = (t_message_queue<s_object_render_thread_message, 2048> *)allocator;
 }
 
-// @address 0x473ba0 ?first_person_weapon_state_from_message@@YAJF@Z
+// @address 0x48ab18 ?first_person_weapon_state_from_message@@YAJF@Z
 long first_person_weapon_state_from_message(short unit_message)
 {
     int result = -1;
@@ -235,7 +235,7 @@ void __tls_set_g_first_person_weapon_orientation_data_allocator(void *address)
   g_first_person_weapon_orientation_data = address;
 }
 
-// @address 0x478448 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x48f3c0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<
     3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -252,7 +252,7 @@ void *t_restricted_allocation_manager<
   return restricted_region_get_base_address(3) + g_restricted_regions[3].get_member_offset(member_index);
 }
 
-// @address 0x478520 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x48f498 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<
     3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -269,7 +269,7 @@ void *t_restricted_allocation_manager<
   return restricted_region_get_base_address(3) + g_restricted_regions[3].get_member_offset(member_index);
 }
 
-// @address 0x4784e8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x48f460 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<
     3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -277,7 +277,7 @@ void *t_restricted_allocation_manager<
 {
     return reserve_memory(name, "", size, 0);
 }
-// @address 0x478500 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x48f478 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<
     3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -287,7 +287,7 @@ void t_restricted_allocation_manager<
     g_first_person_weapon_data = 0;
     restricted_region_free_member(3, value);
 }
-// @address 0x4785c0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x48f538 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_first_person_weapon_orientations_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<
     3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
@@ -298,7 +298,7 @@ void *t_restricted_allocation_manager<
 }
 
 
-// @address 0x320aa8 ?deallocate@?$t_restricted_allocation_manager@$02$1?adopt_old_object_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAX0@Z@@UAAXPAX@Z
+// @address 0x3368d0 ?deallocate@?$t_restricted_allocation_manager@$02$1?adopt_old_object_render_message_queue@@YAXPAX@Z$0A@$1?__tls_set_g_first_person_weapons_allocator@@YAX0@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<
     3, &adopt_old_object_render_message_queue, static_cast<void (*)(void *)>(0),
@@ -320,7 +320,7 @@ void t_restricted_allocation_manager<
 
 
 extern "C" {
- // @address 0x79d7dc k_mixing_board_slider_targets
+ // @address 0x7bd824 k_mixing_board_slider_targets
 }
 __forceinline fpw_first_person *fpw_first_person_get(long user){return &((fpw_first_person *)g_first_person_weapon_data)[user];}
 __forceinline fpw_weapon *fpw_weapon_get(fpw_first_person*fp,long slot){return &fp->weapons[slot];}
@@ -380,7 +380,7 @@ __forceinline void transition_set_type(fpw_transition *value, const t_short_fixe
     *f = 3;
     *c = types[3].m_value;
 }
-// @address 0x4731f8 first_person_weapons_initialize_for_new_map
+// @address 0x48a170 first_person_weapons_initialize_for_new_map
 extern "C" void first_person_weapons_initialize_for_new_map(){
  const t_short_fixed<13> *transition_types=k_mixing_board_slider_targets;
  for(long user=0;user<4;++user){
@@ -405,7 +405,7 @@ extern "C" void first_person_weapons_initialize_for_new_map(){
  }
 }
 
-// match: 0x475ce0: this setup path inlines here; the shared setup method remains out of line.
+// match: 0x48cc58: this setup path inlines here; the shared setup method remains out of line.
 static __forceinline bool first_person_weapons_internal_setup_animation_channel_by_index(
     const c_animation_manager *manager, c_animation_channel *channel, c_animation_id id, unsigned long flags)
 {
@@ -449,7 +449,7 @@ void first_person_weapon_reset_sound(long user_index, long slot_index)
     }
 }
 
-// @address 0x474c60 ?first_person_weapon_start_interpolation@@YAXJJM@Z
+// @address 0x48bbd8 ?first_person_weapon_start_interpolation@@YAXJJM@Z
 void first_person_weapon_start_interpolation(long user_index, long slot_index, float interpolation_time)
 {
     fpw_first_person *first_person = fpw_first_person_get(user_index);
@@ -491,7 +491,7 @@ void first_person_weapons_update_camera_estimate(long user_index)
 
 
 
-// @address 0x476ca0 first_person_weapon_reset_channels
+// @address 0x48dc18 first_person_weapon_reset_channels
 void first_person_weapon_reset_channels(long user_index, long slot_index)
 {
     fpw_weapon *weapon = fpw_weapon_get(fpw_first_person_get(user_index), slot_index);
@@ -537,7 +537,7 @@ void first_person_weapon_build_model(long object_index, long render_model_index,
 }
 
 
-// @address 0x477980 first_person_weapon_is_deterministic_animation
+// @address 0x48e8f8 first_person_weapon_is_deterministic_animation
 bool first_person_weapon_is_deterministic_animation(long animation_name)
 {
     bool result = false;
@@ -563,7 +563,7 @@ bool first_person_weapon_is_deterministic_animation(long animation_name)
     return result;
 }
 
-// @address 0x477c88 first_person_weapon_has_custom_animation
+// @address 0x48ec00 first_person_weapon_has_custom_animation
 bool first_person_weapon_has_custom_animation(long unit_index)
 {
     bool result = false;
@@ -579,7 +579,7 @@ extern "C" {
 
 }
 
-// @address 0x477ce8 first_person_weapon_clear_custom_animation
+// @address 0x48ec60 first_person_weapon_clear_custom_animation
 extern "C" void first_person_weapon_clear_custom_animation(long unit_index)
 {
     if (unit_index == -1)
@@ -595,7 +595,7 @@ extern "C" void first_person_weapon_clear_custom_animation(long unit_index)
 
 
 
-// @address 0x2dd4c0 first_person_weapon_set_custom_animation_evaluate
+// @address 0x2f2e10 first_person_weapon_set_custom_animation_evaluate
 extern "C" void first_person_weapon_set_custom_animation_evaluate(short function_index, long thread_index, bool initialize)
 {
     hs_value result;
@@ -608,7 +608,7 @@ extern "C" void first_person_weapon_set_custom_animation_evaluate(short function
     }
 }
 
-// @address 0x2dd548 first_person_weapon_has_custom_animation_evaluate
+// @address 0x2f2e98 first_person_weapon_has_custom_animation_evaluate
 extern "C" void first_person_weapon_has_custom_animation_evaluate(short function_index, long thread_index, bool initialize)
 {
     hs_value result;
@@ -620,7 +620,7 @@ extern "C" void first_person_weapon_has_custom_animation_evaluate(short function
     }
 }
 
-// @address 0x2dd5c0 first_person_weapon_clear_custom_animation_evaluate
+// @address 0x2f2f10 first_person_weapon_clear_custom_animation_evaluate
 extern "C" void first_person_weapon_clear_custom_animation_evaluate(short function_index, long thread_index, bool initialize)
 {
     hs_value *arguments = (hs_value *)hs_macro_function_evaluate(function_index, thread_index, initialize);
@@ -632,7 +632,7 @@ extern "C" void first_person_weapon_clear_custom_animation_evaluate(short functi
 
 
 
-// @address 0x473418 ?first_person_weapon_get_markers_by_string_id@@YAFJJPAUobject_marker@@F@Z
+// @address 0x48a390 ?first_person_weapon_get_markers_by_string_id@@YAFJJPAUobject_marker@@F@Z
 short first_person_weapon_get_markers_by_string_id(long weapon_index, long marker_name, struct object_marker * markers, short maximum_count)
 {
     short marker_count = 0;
@@ -684,7 +684,7 @@ static __forceinline long first_person_weapons_seconds_to_ticks_round(float seco
 }
 
 
-// @address 0x475c10 first_person_weapon_update_visibility
+// @address 0x48cb88 first_person_weapon_update_visibility
 extern "C" bool first_person_weapon_update_visibility(long user_index, long slot_index)
 {
     fpw_weapon *weapon = fpw_weapon_get(fpw_first_person_get(user_index), slot_index);
@@ -693,7 +693,7 @@ extern "C" bool first_person_weapon_update_visibility(long user_index, long slot
         bool inside = g_director_globals->slots[user_index].perspective == 0 && ((const c_animation_manager *)&weapon->animations)->valid();
         result = inside;
     }
-    // match: 0x475c10: reload the weapon flags at 0x475c9c after valid(). Keeping them in r31 grows the frame from 96 to 112 bytes.
+    // match: 0x48cb88: reload the weapon flags at 0x475c9c after valid(). Keeping them in r31 grows the frame from 96 to 112 bytes.
     const volatile unsigned long &updated_flags = weapon->flags;
     unsigned long flags = updated_flags;
     if (result != ((flags >> 1) & 1)) {
@@ -783,7 +783,7 @@ short weapon_get_deterministic_first_person_animation_duration_ticks(long weapon
                 frame_duration = frame_count;
             break;
         default:
-            // match: 0x1538e0: __assume(0) omits the mode<=3 jump-table range check; removal adds cmplwi+bgt and swaps r9/r10
+            // match: 0x163950: __assume(0) omits the mode<=3 jump-table range check; removal adds cmplwi+bgt and swaps r9/r10
             __assume(0);
         }
         if (frame_duration == -1)
@@ -803,7 +803,7 @@ static __forceinline void first_person_weapon_reset_interpolation(long user_inde
     ((c_interpolator_control *)&weapon->animations.elapsed)->disable();
 }
 
-// @address 0x474178 ?first_person_weapon_set_state@@YA_NJJJ_N@Z
+// @address 0x48b0f0 ?first_person_weapon_set_state@@YA_NJJJ_N@Z
 bool first_person_weapon_set_state(long user_index, long slot_index, long state, bool suppress)
 {
     bool result = false;
@@ -998,7 +998,7 @@ void first_person_weapon_suspend_weapon_attachment(long unit_index, bool suspend
     }
 }
 
-// @address 0x477d50 ?first_person_weapon_set_user_state@@YA_NKJ@Z
+// @address 0x48ecc8 ?first_person_weapon_set_user_state@@YA_NKJ@Z
 bool first_person_weapon_set_user_state(unsigned long user_index, long speed_divisor)
 {
     bool result = false;
@@ -1038,7 +1038,7 @@ done:
 }
 
 
-// @address 0x4735a0 ?first_person_weapon_adjust_light@@YA_NJJPATreal_point3d@@PATreal_vector3d@@1@Z
+// @address 0x48a518 ?first_person_weapon_adjust_light@@YA_NJJPATreal_point3d@@PATreal_vector3d@@1@Z
 bool first_person_weapon_adjust_light(long object_index, long marker_name, real_point3d *point, real_vector3d *vector, real_vector3d *vector2)
 {
     // Ultimate parent walk, expanded inline (the out-of-line copy lives in objects.obj).
@@ -1089,23 +1089,23 @@ bool first_person_weapon_adjust_light(long object_index, long marker_name, real_
     }
     return result;
 }
-// @address 0xf07d0 ?matrix4x3_rotation_from_vectors@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@1@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x88cd0 ?observer_try_and_get_camera@@YAPBUs_observer_result@@J@Z
-// @address 0x9cff8 ?render_model_find_marker_group_by_name@@YAJJJ@Z
-// @address 0xdb528 ?reset@c_animation_channel@@QAAXXZ
-// @address 0x28e1a8 ?reset_graph@c_animation_manager@@QAA_NJJ_N@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x28ff10 ?set_goal@c_animation_manager@@QAA_NJJJJJK@Z
-// @address 0x11a2e8 ?set_status@c_interpolator_control@@QAAX_NM@Z
-// @address 0x1a35d0 ?sound_stop_impulse@@YAXJ@Z
-// @address 0x11a238 ?state_channel_finished@c_animation_manager@@QBA_NXZ
-// @address 0xdc770 ?valid@c_animation_manager@@QBA_NXZ
-// @address 0x11a000 ?weapon_definition_get_first_person_interface_by_character@@YAPBUweapon_first_person_interface_definition@@PBUweapon_definition@@J@Z
-// @address 0x28e078 ??0c_animation_manager@@QAA@XZ
-// @address 0x3497f8 ??1c_animation_manager@@QAA@XZ
+// @address 0x100698 ?matrix4x3_rotation_from_vectors@@YAXPAUreal_matrix4x3@@PBTreal_vector3d@@1@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x98cd0 ?observer_try_and_get_camera@@YAPBUs_observer_result@@J@Z
+// @address 0xacdd8 ?render_model_find_marker_group_by_name@@YAJJJ@Z
+// @address 0xeb378 ?reset@c_animation_channel@@QAAXXZ
+// @address 0x29f658 ?reset_graph@c_animation_manager@@QAA_NJJ_N@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x2a13c0 ?set_goal@c_animation_manager@@QAA_NJJJJJK@Z
+// @address 0x12a1b0 ?set_status@c_interpolator_control@@QAAX_NM@Z
+// @address 0x1b3580 ?sound_stop_impulse@@YAXJ@Z
+// @address 0x12a100 ?state_channel_finished@c_animation_manager@@QBA_NXZ
+// @address 0xec5c0 ?valid@c_animation_manager@@QBA_NXZ
+// @address 0x129ec8 ?weapon_definition_get_first_person_interface_by_character@@YAPBUweapon_first_person_interface_definition@@PBUweapon_definition@@J@Z
+// @address 0x29f528 ??0c_animation_manager@@QAA@XZ
+// @address 0x35f6d0 ??1c_animation_manager@@QAA@XZ
 
-// @address 0x476d28 ?first_person_weapon_setup_animations@@YAXJJ_N@Z
+// @address 0x48dca0 ?first_person_weapon_setup_animations@@YAXJJ_N@Z
 void first_person_weapon_setup_animations(long user_index, long slot_index, bool update_goal)
 {
     fpw_first_person *first_person = fpw_first_person_get(user_index);
@@ -1145,7 +1145,7 @@ void first_person_weapon_setup_animations(long user_index, long slot_index, bool
     }
 }
 
-// @address 0x477e90 first_person_weapon_raise
+// @address 0x48ee08 first_person_weapon_raise
 extern "C" bool first_person_weapon_raise(unsigned long user_index, long frames)
 {
     bool result = false;
@@ -1189,19 +1189,19 @@ extern "C" bool first_person_weapon_raise(unsigned long user_index, long frames)
 
 struct s_animation_event_data;
 
-// @address 0x473750 ?first_person_primary_animation_event_callback@@YAXPBUs_animation_event_data@@J@Z
+// @address 0x48a6c8 ?first_person_primary_animation_event_callback@@YAXPBUs_animation_event_data@@J@Z
 void first_person_primary_animation_event_callback(const s_animation_event_data *event, long user_index)
 {
     first_person_weapon_handle_animation_event(user_index, event, 0);
 }
 
-// @address 0x473768 ?first_person_secondary_animation_event_callback@@YAXPBUs_animation_event_data@@J@Z
+// @address 0x48a6e0 ?first_person_secondary_animation_event_callback@@YAXPBUs_animation_event_data@@J@Z
 void first_person_secondary_animation_event_callback(const s_animation_event_data *event, long user_index)
 {
     first_person_weapon_handle_animation_event(user_index, event, 1);
 }
 
-// @address 0x4782d0 first_person_weapon_update_custom_animation
+// @address 0x48f248 first_person_weapon_update_custom_animation
 extern "C" bool first_person_weapon_update_custom_animation(unsigned long user_index)
 {
     bool result = false;
@@ -1251,7 +1251,7 @@ static __forceinline bool first_person_weapons_next_overheated(const weapon_datu
         result = false;
     return result;
 }
-// @address 0x473da8 ?first_person_weapon_next_state@@YAXJJ@Z
+// @address 0x48ad20 ?first_person_weapon_next_state@@YAXJJ@Z
 void first_person_weapon_next_state(long user_index, long slot_index)
 {
     fpw_first_person *first_person = fpw_first_person_get(user_index);
@@ -1320,7 +1320,7 @@ void first_person_weapon_next_state(long user_index, long slot_index)
 
 
 // c_walker_physics::calculate_foot_matrix
-// @address 0x57a920 walker_physics_calculate_foot_matrix
+// @address 0x5946e8 walker_physics_calculate_foot_matrix
 extern "C" void walker_physics_calculate_foot_matrix(const s_walker_physics_definition *definition, long object_index,
     long leg_index, bool use_marker_position, real_matrix4x3 *matrix)
 {
@@ -1345,13 +1345,13 @@ extern "C" void walker_physics_calculate_foot_matrix(const s_walker_physics_defi
     else
         orientation.translation = leg->planted_position;
     real_matrix4x3 marker_matrix;
-    // match: 0x57a920: expanded inline (the image calls only the inner quaternion/product routines); the shared function stays out of line.
+    // match: 0x5946e8: expanded inline (the image calls only the inner quaternion/product routines); the shared function stays out of line.
     matrix3x3_rotation_from_quaternion(&marker_matrix.rotation, &orientation.rotation);
     marker_matrix.position = orientation.translation;
     marker_matrix.scale = orientation.scale;
     matrix4x3_compute_product(node_matrix, &marker_matrix, matrix);
 }
-// @address 0x111620 ?first_person_weapons_handle_deleted_object@@YAXJ@Z
+// @address 0x1214e8 ?first_person_weapons_handle_deleted_object@@YAXJ@Z
 void first_person_weapons_handle_deleted_object(long object_index)
 {
     for (long user_index = 0; user_index < 4; user_index++)
@@ -1410,7 +1410,7 @@ static __forceinline bool first_person_weapons_restore_user(long user_index)
     return result;
 }
 
-// @address 0x478170 first_person_weapon_restore_custom_animation
+// @address 0x48f0e8 first_person_weapon_restore_custom_animation
 extern "C" bool first_person_weapon_restore_custom_animation(long user_index)
 {
     bool result = false;
@@ -1441,7 +1441,7 @@ static __forceinline bool first_person_weapons_set_custom_animation_for_user(
     return result;
 }
 
-// @address 0x478078 first_person_weapon_set_custom_animation
+// @address 0x48eff0 first_person_weapon_set_custom_animation
 extern "C" bool first_person_weapon_set_custom_animation(long unit_index, long graph_index, long animation_name, unsigned char start)
 {
     fpw_first_person *users = (fpw_first_person *)g_first_person_weapon_data;
@@ -1471,11 +1471,11 @@ extern "C" bool first_person_weapon_set_custom_animation(long unit_index, long g
     case true:
         return result;
     default:
-        // match: 0x478078: unreachable hint omits dead branch check
+        // match: 0x48eff0: unreachable hint omits dead branch check
         __assume(0);
     }
 }
-// @address 0x477600 first_person_weapon_apply_weapon_ik
+// @address 0x48e578 first_person_weapon_apply_weapon_ik
 extern "C" void first_person_weapon_apply_weapon_ik(long user_index, render_first_person_model *unit_model, render_first_person_model *weapon_model)
 {
     fpw_first_person *first_person = fpw_first_person_get(user_index);
@@ -1563,7 +1563,7 @@ extern "C" void first_person_weapon_apply_weapon_ik(long user_index, render_firs
 
 struct effect_vector_field;
 
-// @address 0x474d58 first_person_weapon_handle_animation_event
+// @address 0x48bcd0 first_person_weapon_handle_animation_event
 extern "C" void first_person_weapon_handle_animation_event(long user_index, const s_animation_event_data *event, long weapon_slot)
 {
     if (g_director_globals->slots[user_index].perspective == 0)
@@ -1616,7 +1616,7 @@ extern "C" void first_person_weapon_handle_animation_event(long user_index, cons
 }
 
 enum e_unit_messages;
-// @address 0x4739b8 ?first_person_weapon_handle_message@@YAXJJW4e_unit_messages@@J@Z
+// @address 0x48a930 ?first_person_weapon_handle_message@@YAXJJW4e_unit_messages@@J@Z
 void first_person_weapon_handle_message(long unit_index, long weapon_index, e_unit_messages message, long slot_index)
 {
     long state = first_person_weapon_state_from_message((short)message);
@@ -1763,7 +1763,7 @@ static __forceinline const t_type &first_person_weapons_pin(const t_type &value,
 }
 
 
-// @address 0x475ce0 ?first_person_weapon_build_node_matrices@@YAXJJ@Z
+// @address 0x48cc58 ?first_person_weapon_build_node_matrices@@YAXJJ@Z
 void first_person_weapon_build_node_matrices(long user_index, long slot_index)
 {
     fpw_first_person *first_person = fpw_first_person_get(user_index);
@@ -2025,8 +2025,8 @@ static __forceinline long first_person_weapons_graph_find_node_with_flags(const 
     return NONE;
 }
 
-// @address 0x476f50 ?first_person_weapon_attach_weapon_slot@@YAXJJPBUfirst_person_weapon_attachment@@_N@Z
-// match: 0x476f50: pointer __restrict qualifier prevents alias reload
+// @address 0x48dec8 ?first_person_weapon_attach_weapon_slot@@YAXJJPBUfirst_person_weapon_attachment@@_N@Z
+// match: 0x48dec8: pointer __restrict qualifier prevents alias reload
 void first_person_weapon_attach_weapon_slot(long user_index, long slot_index, const first_person_weapon_attachment *__restrict attachment, bool force)
 {
     fpw_first_person *first_person = fpw_first_person_get(user_index);
@@ -2171,7 +2171,7 @@ static __forceinline long first_person_weapon_render_model_node_count(long rende
     return TAG_GET('mode', render_model_definition, render_model_index)->nodes.count;
 }
 
-// @address 0x476988 ?first_person_weapon_attach@@YA_NJJ_N@Z
+// @address 0x48d900 ?first_person_weapon_attach@@YA_NJJ_N@Z
 bool first_person_weapon_attach(long user_index, long unit_index, bool force)
 {
     fpw_first_person *first_person = fpw_first_person_get(user_index);
@@ -2329,9 +2329,9 @@ static inline bool first_person_weapons_slider_active(const c_animation_manager 
     t_short_fixed<13> value = manager->get_slider_value_from_chain(5, _mixing_board_parent_slider_regular);
     const unsigned char *slider = (const unsigned char *)manager + definition->component_types[0].offset
         + (c_mixing_board_definition::get_component_size(0) + 37) * 5;
-    // match: 0x474ff0: u64/u32 ref pair pins register colors; plain values recolor r25/r26, r20-r23, r19/r28
+    // match: 0x48bf68: u64/u32 ref pair pins register colors; plain values recolor r25/r26, r20-r23, r19/r28
     const unsigned __int64 &wide_slider_state = (unsigned char)*slider;
-    // match: 0x474ff0: u64/u32 ref pair pins register colors; plain values recolor r25/r26, r20-r23, r19/r28
+    // match: 0x48bf68: u64/u32 ref pair pins register colors; plain values recolor r25/r26, r20-r23, r19/r28
     const unsigned long &slider_state = (unsigned long)wide_slider_state;
     return slider_state != 1 && value > 0;
 }
@@ -2354,16 +2354,16 @@ static __forceinline bool first_person_weapons_unit_slider_active(long unit_inde
 }
 static __forceinline bool first_person_weapons_camera_channel_valid(const c_animation_channel *channel)
 {
-    // match: 0x474ff0: u64 ref pins the r27/r28 colors in the channel-valid check; a plain value swaps them
+    // match: 0x48bf68: u64 ref pins the r27/r28 colors in the channel-valid check; a plain value swaps them
     const unsigned __int64 &wide_enabled = (unsigned char)channel->m_enabled;
     const unsigned long enabled = (unsigned long)wide_enabled;
     return enabled != 0 && channel->m_graph_index != NONE && channel->m_animation_id.m_animation_index >= 0;
 }
 
-// @rdata 0x8202af7c
+// @rdata 0x8202b4d4
 static const float first_person_weapons_authored_rate = 30.0f;
 
-// @address 0x474ff0 ?first_person_weapon_update@@YAXJ@Z
+// @address 0x48bf68 ?first_person_weapon_update@@YAXJ@Z
 void first_person_weapon_update(long user_index)
 {
     fpw_first_person *first_person = fpw_first_person_get(user_index);
@@ -2403,7 +2403,7 @@ void first_person_weapon_update(long user_index)
             turning_acceleration, turning_deceleration, -1.0f, 1.0f, false);
         real_update_smooth_value(&first_person->turn_pitch, &first_person->turn_pitch_velocity, pitch, first_person_weapons_tick_length(),
             turning_acceleration, turning_deceleration, -1.0f, 1.0f, false);
-        // match: 0x474ff0: zero-bit rotate preserves 32-bit GPR value
+        // match: 0x48bf68: zero-bit rotate preserves 32-bit GPR value
         const long &object_type_bit = _rotl(1, 0);
         const real_euler_angles2d *player_facing = first_person_weapons_facing_get(user_index);
         BLAM_ASSUME(player_facing != NULL);
@@ -2488,7 +2488,7 @@ void first_person_weapon_update(long user_index)
                 {
                     if (!((c_animation_channel *)&weapon->extra_channels[0])->valid() && manager->valid())
                     {
-                        // match: 0x474ff0: zero-bit rotate preserves 32-bit GPR value
+                        // match: 0x48bf68: zero-bit rotate preserves 32-bit GPR value
                         const unsigned long &channel_flags = _rotl(31, 0);
                         manager->setup_animation_channel_by_parallel_impulse(&weapon->extra_channels[0], weapon_class,
                             _string_id_current, _string_id_moving, channel_flags);
@@ -2558,7 +2558,7 @@ void first_person_weapon_update(long user_index)
             first_person->flags = first_person_weapons_flags_get(first_person) & ~FLAG(0);
         if (((c_interpolator_control *)&first_person->elapsed)->enabled())
             ((c_interpolator_control *)&first_person->elapsed)->update();
-        // match: 0x474ff0: zero-bit rotate preserves 32-bit GPR value
+        // match: 0x48bf68: zero-bit rotate preserves 32-bit GPR value
         const fpw_weapon *const &camera_weapon = fpw_weapon_get(first_person, _rotl(0, 0));
         BLAM_ASSUME(camera_weapon != NULL);
         if (camera_weapon->get_weapon_class() != _string_id_dual && first_person->unit_index != NONE)
@@ -2567,7 +2567,7 @@ void first_person_weapon_update(long user_index)
             bool slider_active = first_person_weapons_unit_slider_active(first_person->unit_index, object_type_bit);
             bool animation_allows = false;
             bool immediate = false;
-            // match: 0x474ff0: const reference binding preserves temporary lifetime
+            // match: 0x48bf68: const reference binding preserves temporary lifetime
             const unsigned long &channel_valid = (unsigned char)first_person_weapons_camera_channel_valid((const c_animation_channel *)channel);
             if (channel_valid)
             {
@@ -2612,7 +2612,7 @@ first_person_weapons_allocation_manager g_first_person_weapons_allocator;
 first_person_weapon_orientations_allocation_manager g_first_person_weapon_orientations_allocator;
 
 extern "C" {
-// @address 0x7c1b88 g_user_interface_allocation
+// @address 0x7e25e8 g_user_interface_allocation
 c_user_interface_allocation g_user_interface_allocation;
 }
 

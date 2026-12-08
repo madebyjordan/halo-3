@@ -30,7 +30,7 @@ bool pathfinding_test_line(const real_point3d *point, c_sector_ref sector_ref, c
 struct obstacles;
 struct pathfinding_test_pill2d_result;
 // The callers hold values in registers across this call; removal renumbers colors and repacks frames:
-// match: 0xce208, 0x5743c8, 0xc6b00, 0x576740, 0x576e08: 0xce208 fr27-30 + savefpr_27/28; 0x576740/0x576e08 savegprlr_22/21; 0xc6b00 0x210/0x240.
+// match: 0xde028, 0x58e190, 0xd6920, 0x590508, 0x590bd0: 0xce208 fr27-30 + savefpr_27/28; 0x576740/0x576e08 savegprlr_22/21; 0xc6b00 0x210/0x240.
 __declspec(noalias) bool __cdecl pathfinding_test_pill2d(bool, const obstacles *, short, short, bool, const real_point3d *, c_sector_ref,
     c_sector_ref, const real_vector3d *, float, float, bool, bool, bool, const path_error_info *,
     pathfinding_test_pill2d_result *);

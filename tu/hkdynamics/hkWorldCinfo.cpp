@@ -3,11 +3,11 @@
 // @flags /TP /O2 /Oc
 #include "phys/phys_dynamics.h"
 #include "phys/phys_type_desc.h"
-// @address 0x60a380 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
-// @address 0x5bec98 ?gather_memory_stats@phys_ref_object@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x63c720 ?destroy_loaded_world_desc@@YAXPAX@Z
-// @address 0x63ca48 ?set_broadphase_world_size@phys_world_desc@@QAAXM@Z
-// @address 0x63ca90 ??0phys_world_desc@@QAA@Vphys_fixup_tag@@@Z
+// @address 0x620530 ?free_chunk@phys_thread_memory@@QAAXPAXHW4phys_memory_class@@@Z
+// @address 0x233de8 ?gather_memory_stats@phys_ref_object@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x652980 ?destroy_loaded_world_desc@@YAXPAX@Z
+// @address 0x652ca8 ?set_broadphase_world_size@phys_world_desc@@QAAXM@Z
+// @address 0x652cf0 ??0phys_world_desc@@QAA@Vphys_fixup_tag@@@Z
 #include <vectorintrinsics.h>
 
 void destroy_loaded_world_desc(void *object)
@@ -15,7 +15,7 @@ void destroy_loaded_world_desc(void *object)
     static_cast<phys_world_desc *>(object)->~phys_world_desc();
 }
 
-// @address 0x63c738 ?setup_solver_info@phys_world_desc@@QAAXW4solver_kind@1@@Z
+// @address 0x652998 ?setup_solver_info@phys_world_desc@@QAAXW4solver_kind@1@@Z
 void phys_world_desc::setup_solver_info(solver_kind solver_preset)
 {
     switch (solver_preset) {
@@ -81,7 +81,7 @@ __forceinline phys_world_desc::phys_world_desc(phys_fixup_tag flag)
         m_contact_resting_vel = 3.40282e38f;
 }
 
-// @address 0x63cad0 ?fixup_loaded_world_desc@@YAXPAX@Z
+// @address 0x652d30 ?fixup_loaded_world_desc@@YAXPAX@Z
 void fixup_loaded_world_desc(void *object)
 {
     void * storage = object;
@@ -91,14 +91,14 @@ void fixup_loaded_world_desc(void *object)
         new (storage) phys_world_desc(flag);
 }
 
-// @address 0x63cb10 ?get_world_desc_vtable@@YAPBXXZ
+// @address 0x652d70 ?get_world_desc_vtable@@YAPBXXZ
 const void *get_world_desc_vtable()
 {
     return phys_type_desc::get_vtable<phys_world_desc>();
 }
 
 
-// @address 0x63c890 ??0phys_world_desc@@QAA@XZ
+// @address 0x652af0 ??0phys_world_desc@@QAA@XZ
 phys_world_desc::phys_world_desc()
 {
     m_gravity.set(0.0f, -9.8f, 0.0f);

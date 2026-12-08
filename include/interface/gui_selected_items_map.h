@@ -24,7 +24,7 @@ struct s_gui_selected_items_map_category_entry
 class c_gui_map_category_datasource : public c_gui_ordered_data
 {
 public:
-    // match: 0x4ebd48: restrict-qualified this preserves shipped-image flag-load scheduling.
+    // match: 0x505b50: restrict-qualified this preserves shipped-image flag-load scheduling.
     virtual bool initialize(long name) __restrict;
     virtual void get_column_names(long *const names, long *count);
 protected:

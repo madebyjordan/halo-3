@@ -1,25 +1,25 @@
 // hkdynamics/hkSimpleConstraintContactMgr.obj: from the records 0x655fc0 0x655fc8 0x656008 0x656020 0x656038 0x656098 0x6560b8 0x656218 0x6562e0 0x6563e8 0x6564e0 0x656500 0x656538 0x656558 0x656938 0x656940 0x656aa8 0x656b78 0x656c38 0x656cb8 0x656d18 0x656da8 0x656e30 0x656e98
 // @flags /TP /O2 /Oc
-// @address 0x655fc0 ?get_chain_constraint@phys_simple_contact_manager@@UAAPAVphys_constraint@@XZ
-// @address 0x655fc8 ?reserve_contact_points_impl@phys_simple_contact_manager@@UAA?AW4phys_result@@H@Z
-// @address 0x656008 ?toi_response_begin_callback@phys_simple_contact_manager@@UAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
-// @address 0x656020 ?toi_response_end_callback@phys_simple_contact_manager@@UAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
-// @address 0x656038 ?get_contact_point_id@phys_contact_confirmed_event@@QBAGXZ
-// @address 0x656098 ?get_contact_manager@phys_contact_confirmed_event@@QBAPBVphys_dynamics_contact_manager@@XZ
-// @address 0x6560b8 ?add_toi_impl@phys_simple_contact_manager@@UAA?AW4toi_verdict@phys_contact_manager@@ABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@MAAVphys_contact_point@@PBVphys_simplex_cache@@AAMAAVphys_contact_point_material@@@Z
-// @address 0x656218 ?remove_toi_impl@phys_simple_contact_manager@@UAAXABVphys_collider@@0AAVphys_constraint_owner@@AAVphys_contact_point_material@@@Z
-// @address 0x6562e0 ?process_toi@phys_simple_contact_manager@@UAAXAAUphys_toi_event@@MAAV?$phys_array@PAVphys_entity@@@@@Z
-// @address 0x656538 ??0report_contact_factory@phys_simple_contact_manager@@QAA@PAVphys_world@@@Z
-// @address 0x656938 ?get_all_contact_point_ids@phys_simple_contact_manager@@UBAXAAV?$phys_array@G@@@Z
-// @address 0x656aa8 ?gather_memory_stats@phys_simple_contact_manager@@MBAXPAVphys_statistics_collector@@@Z
-// @address 0x656b78 ??0phys_simple_contact_manager@@QAA@PAVphys_world@@PAVphys_rigid_body@@1@Z
-// @address 0x656c38 ??1phys_simple_contact_manager@@UAA@XZ
-// @address 0x656cb8 ?create_contact_manager@report_contact_factory@phys_simple_contact_manager@@UAAPAVphys_contact_manager@@ABVphys_collider@@0ABUphys_collision_input@@@Z
-// @address 0x656d18 ?get_all_used_ids@phys_contact_point_id_manager@@QBAXAAV?$phys_array@G@@@Z
-// @address 0x656da8 ??1phys_simple_contact_data@@UAA@XZ
+// @address 0x66c220 ?get_chain_constraint@phys_simple_contact_manager@@UAAPAVphys_constraint@@XZ
+// @address 0x66c228 ?reserve_contact_points_impl@phys_simple_contact_manager@@UAA?AW4phys_result@@H@Z
+// @address 0x66c268 ?toi_response_begin_callback@phys_simple_contact_manager@@UAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x66c280 ?toi_response_end_callback@phys_simple_contact_manager@@UAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x66c298 ?get_contact_point_id@phys_contact_confirmed_event@@QBAGXZ
+// @address 0x66c2f8 ?get_contact_manager@phys_contact_confirmed_event@@QBAPBVphys_dynamics_contact_manager@@XZ
+// @address 0x66c318 ?add_toi_impl@phys_simple_contact_manager@@UAA?AW4toi_verdict@phys_contact_manager@@ABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@MAAVphys_contact_point@@PBVphys_simplex_cache@@AAMAAVphys_contact_point_material@@@Z
+// @address 0x66c478 ?remove_toi_impl@phys_simple_contact_manager@@UAAXABVphys_collider@@0AAVphys_constraint_owner@@AAVphys_contact_point_material@@@Z
+// @address 0x66c540 ?process_toi@phys_simple_contact_manager@@UAAXAAUphys_toi_event@@MAAV?$phys_array@PAVphys_entity@@@@@Z
+// @address 0x66c798 ??0report_contact_factory@phys_simple_contact_manager@@QAA@PAVphys_world@@@Z
+// @address 0x66cb98 ?get_all_contact_point_ids@phys_simple_contact_manager@@UBAXAAV?$phys_array@G@@@Z
+// @address 0x66cd08 ?gather_memory_stats@phys_simple_contact_manager@@MBAXPAVphys_statistics_collector@@@Z
+// @address 0x66cdd8 ??0phys_simple_contact_manager@@QAA@PAVphys_world@@PAVphys_rigid_body@@1@Z
+// @address 0x66ce98 ??1phys_simple_contact_manager@@UAA@XZ
+// @address 0x66cf18 ?create_contact_manager@report_contact_factory@phys_simple_contact_manager@@UAAPAVphys_contact_manager@@ABVphys_collider@@0ABUphys_collision_input@@@Z
+// @address 0x66cf78 ?get_all_used_ids@phys_contact_point_id_manager@@QBAXAAV?$phys_array@G@@@Z
+// @address 0x66d008 ??1phys_simple_contact_data@@UAA@XZ
 #include "phys/phys_base_types.h"
-// @address 0x656e30 ??_Gphys_simple_contact_data@@UAAPAXI@Z
-// @address 0x656e98 ??_Gphys_simple_contact_manager@@UAAPAXI@Z
+// @address 0x66d090 ??_Gphys_simple_contact_data@@UAAPAXI@Z
+// @address 0x66d0f8 ??_Gphys_simple_contact_manager@@UAAPAXI@Z
 #include <ppcintrinsics.h>
 #include <stdlib.h>
 #include <math.h>
@@ -55,7 +55,7 @@ struct phys_simple_contact_atom;
 #include "phys/phys_entity_callback_util.h"
 #include "phys/phys_simple_constraint_util.h"
 class phys_report_contact_manager;
-// @address 0x655f40 ?cleanup@phys_contact_manager@@UAAXXZ
+// @address 0x6d6aa0 ?cleanup@phys_contact_manager@@UAAXXZ
 
 #include "phys/phys_toi_event.h"
 #include "phys/phys_manifold_point_added_event.h"
@@ -87,13 +87,13 @@ static __forceinline void notify_contact_point_confirmed(phys_entity *body, phys
 
 class phys_constraint;
 class phys_solver_results;
-// @address 0x5bec98 ?build_jacobian@phys_constraint_data@@UAAXABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
-// @address 0x64cda0 ?needs_jacobian_callback@phys_constraint_data@@UAA?AVphys_bool@@XZ
-// @address 0x5bec98 ?build_jacobian_callback@phys_constraint_data@@UAAXABVphys_constraint_query_in@@@Z
+// @address 0x233de8 ?build_jacobian@phys_constraint_data@@UAAXABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
+// @address 0x662fa0 ?needs_jacobian_callback@phys_constraint_data@@UAA?AVphys_bool@@XZ
+// @address 0x233de8 ?build_jacobian_callback@phys_constraint_data@@UAAXABVphys_constraint_query_in@@@Z
 
 class phys_solver_results;
 
-// @address 0x42d298 ?get_type_id@phys_simple_contact_manager@@UAE?AW4Type@phys_contact_manager@@XZ
+// @address 0x1c3400 ?get_type_id@phys_simple_contact_manager@@UAE?AW4Type@phys_contact_manager@@XZ
 phys_contact_manager::Type phys_simple_contact_manager::get_type_id()
 {
     return CONTACT_MANAGER_SIMPLE_CONSTRAINT;
@@ -201,13 +201,13 @@ static __forceinline phys_contact_point &phys_simple_contact_get_point(phys_simp
     const int index = data.m_id_manager.m_values[id];
     return data.m_contact_atom->get_contact_points()[index];
 }
-// @address 0x6564e0 ?get_process_contact_point@phys_simple_contact_manager@@UAAPAVphys_contact_point@@G@Z
+// @address 0x66c740 ?get_process_contact_point@phys_simple_contact_manager@@UAAPAVphys_contact_point@@G@Z
 phys_contact_point *phys_simple_contact_manager::get_process_contact_point(unsigned short id)
 {
     return &phys_simple_contact_get_point(m_contact_data, id);
 }
 
-// @address 0x656500 ?get_contact_point_props@phys_simple_contact_manager@@UAAPAVphys_contact_point_props@@G@Z
+// @address 0x66c760 ?get_contact_point_props@phys_simple_contact_manager@@UAAPAVphys_contact_point_props@@G@Z
 phys_contact_point_props *phys_simple_contact_manager::get_contact_point_props(unsigned short index)
 {
     phys_simple_contact_data *data = &m_contact_data;
@@ -295,7 +295,7 @@ phys_simple_contact_data::~phys_simple_contact_data()
         phys_simple_contact_atom_util::free_contact_atom(m_contact_atom);
     }
 }
-// @address 0x6563e8 ?remove_contact_point_impl@phys_simple_contact_manager@@UAAXGAAVphys_constraint_owner@@@Z
+// @address 0x66c648 ?remove_contact_point_impl@phys_simple_contact_manager@@UAAXGAAVphys_constraint_owner@@@Z
 void phys_simple_contact_manager::remove_contact_point_impl(unsigned short heightfield_contact_id, phys_constraint_owner &owner)
 {
     phys_simple_contact_data *data = &m_contact_data;
@@ -335,7 +335,7 @@ static __forceinline phys_contact_point &contact_point_of(phys_simple_contact_da
     return data.m_contact_atom->get_contact_points()[data.m_id_manager.m_values.m_data[id]];
 }
 
-// @address 0x656940 ?process_contact_impl@phys_simple_contact_manager@@UAAXABVphys_collider@@0ABUphys_process_collision_input@@AAUphys_process_collision_data@@@Z
+// @address 0x66cba0 ?process_contact_impl@phys_simple_contact_manager@@UAAXABVphys_collider@@0ABUphys_process_collision_input@@AAUphys_process_collision_data@@@Z
 void phys_simple_contact_manager::process_contact_impl(
     const phys_collider &a, const phys_collider &b, const phys_process_collision_input &input, phys_process_collision_data &collision_data)
 {
@@ -365,7 +365,7 @@ void phys_simple_contact_manager::process_contact_impl(
 }
 
 
-// @address 0x656558 ?add_contact_point_impl@phys_simple_contact_manager@@UAAGABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@PBVphys_simplex_cache@@AAVphys_contact_point@@@Z
+// @address 0x66c7b8 ?add_contact_point_impl@phys_simple_contact_manager@@UAAGABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@PBVphys_simplex_cache@@AAVphys_contact_point@@@Z
 unsigned short phys_simple_contact_manager::add_contact_point_impl(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_process_collision_input &input, phys_process_collision_output &output, const phys_simplex_cache *cache, phys_contact_point &point)
 {

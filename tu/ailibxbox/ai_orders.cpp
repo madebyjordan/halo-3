@@ -1,7 +1,7 @@
 // ailibxbox/ai_orders.obj: from the records 0x20ed00 0x210be0 0x210c80 0x210c98
 // @flags /TP /O2
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0x20ed00 ?__tls_set_g_trigger_activations_allocator@@YAXPAX@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x21f540 ?__tls_set_g_trigger_activations_allocator@@YAXPAX@Z
 #include "cache/restricted_memory_regions.h"
 #include "multithreading/thread_tls.h"
 #include "ai/ai_orders.h"
@@ -9,7 +9,7 @@
 #include "cache/restricted_memory.h"
 #include "cache/restricted_memory_registration.h"
 
-// @address 0x11df860 g_bink_prediction_frames
+// @address 0x1202060 g_bink_prediction_frames
 __declspec(thread) int *g_bink_prediction_frames;
 
 void __tls_set_g_trigger_activations_allocator(void *allocator)
@@ -27,7 +27,7 @@ void __tls_set_g_trigger_activations_allocator(void *allocator)
 
 
 
-// @address 0x210be0 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_trigger_activations_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x221420 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_trigger_activations_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_trigger_activations_allocator>::reserve_memory(const char *name, const char *type, unsigned int size, long alignment_bits)
 {
@@ -40,7 +40,7 @@ template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)
   g_bink_prediction_frames = static_cast<int *>(address);
   return restricted_region_get_base_address(3) + restricted_region_get_member_offset(3, member_index);
 }
-// @address 0x210c80 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_trigger_activations_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2214c0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_trigger_activations_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_trigger_activations_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -50,7 +50,7 @@ template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)
 
 
 // 0x210c98
-// @address 0x210c98 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_trigger_activations_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x2214d8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_trigger_activations_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_trigger_activations_allocator>::deallocate(void *address)
 {

@@ -4,7 +4,7 @@
 // Functions defined in tu/networkinglibxbox/online_url.cpp that other units call.
 
 #include "memory/static_arrays.h"
-// match: 0x8fd80: URL qualification separates WPL inline decisions from other string capacities.
+// match: 0x9fc50: URL qualification separates WPL inline decisions from other string capacities.
 typedef c_static_string<256> c_online_url_path;
 template<> bool c_online_url_path::substring(long start_index, long substring_length, c_static_string<256> *output_string) const;
 

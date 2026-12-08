@@ -18,7 +18,7 @@ static __forceinline void convert_point(X3DAUDIO_VECTOR *destination, const real
 }
 }
 void c_xenon_audio_voice_manager::update_listeners(const s_platform_sound_listener *source, c_flags<unsigned long, unsigned long, 4> flags) {
-    // match: 0x139880: folds this to the global address so member stores use absolute lis offsets, not r3-relative.
+    // match: 0x149848: folds this to the global address so member stores use absolute lis offsets, not r3-relative.
     __assume(this == &g_xaudio_voice_manager);
     listener_flags = flags;
     for (long listener_index = 0; listener_index < 4; ++listener_index) {

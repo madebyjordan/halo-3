@@ -35,7 +35,7 @@
 #include "physics/havok_math.h"
 #include "memory/datum_index.h"
 
-// match: 0xf2778: retain the validated-byte ternary while objects.cpp owns the shared out-of-line getter.
+// match: 0x102640: retain the validated-byte ternary while objects.cpp owns the shared out-of-line getter.
 static __forceinline short havok_vehicle_physics_controlling_body_index(const c_havok_component *component)
 {
     return VALID_INDEX(component->m_object_postion_controlling_rigid_body_index, component->get_rigid_body_count())
@@ -93,7 +93,7 @@ static __forceinline c_impact *havok_vehicle_physics_impact_datum_get(long impac
     return (c_impact *)(TLS_IMPACT_DATA->data + (impact_index & 0xffff) * 180);
 }
 
-// @address 0x5798c8 ?havok_vehicle_physics_remove_impacts_for_friction_point_index@@YAXPBUs_havok_vehicle_physics_instance@@J_N@Z
+// @address 0x593690 ?havok_vehicle_physics_remove_impacts_for_friction_point_index@@YAXPBUs_havok_vehicle_physics_instance@@J_N@Z
 void havok_vehicle_physics_remove_impacts_for_friction_point_index(
     const s_havok_vehicle_physics_instance *havok_vehicle_physics_instance, long friction_point_index, bool disconnected_from_physics)
 {
@@ -109,7 +109,7 @@ void havok_vehicle_physics_remove_impacts_for_friction_point_index(
     }
 }
 
-// @address 0x5799c0 ?compute_ground_plane@@YAXPAUs_havok_vehicle_physics_instance@@PBUs_havok_sphere_test@@J@Z
+// @address 0x593788 ?compute_ground_plane@@YAXPAUs_havok_vehicle_physics_instance@@PBUs_havok_sphere_test@@J@Z
 void compute_ground_plane(s_havok_vehicle_physics_instance *instance, const s_havok_sphere_test *test, long friction_point_index)
 {
     s_friction_vehicle_physics_point_datum *point = &instance->friction_points[friction_point_index];
@@ -132,7 +132,7 @@ void compute_ground_plane(s_havok_vehicle_physics_instance *instance, const s_ha
     }
 }
 
-// @address 0x579700 ?havok_vehicle_physics_update_contact_description@@YAJPAUs_havok_vehicle_physics_instance@@PBUs_contact_description@c_impact@@PBTreal_vector3d@@M_N@Z
+// @address 0x5934c8 ?havok_vehicle_physics_update_contact_description@@YAJPAUs_havok_vehicle_physics_instance@@PBUs_contact_description@c_impact@@PBTreal_vector3d@@M_N@Z
 long havok_vehicle_physics_update_contact_description(s_havok_vehicle_physics_instance *havok_vehicle_physics_instance,
     const c_impact::s_contact_description *contact_description, const real_vector3d *effect_direction, float volume, bool vehicle)
 {
@@ -218,7 +218,7 @@ static __forceinline void havok_vehicle_physics_object_get_region_information(
     if (unknown)
         *unknown = base + *region_count * 9;
 }
-// @address 0x577fe8 havok_vehicle_physics_get_update_scale
+// @address 0x591db0 havok_vehicle_physics_get_update_scale
 extern "C" float havok_vehicle_physics_get_update_scale(unsigned long object_index)
 {
     long simulation_type = game_globals->options.simulation_type;
@@ -235,7 +235,7 @@ extern "C" float havok_vehicle_physics_get_update_scale(unsigned long object_ind
         return definition->havok_vehicle_physics.maximum_remote_update_period;
     return definition->havok_vehicle_physics.maximum_update_period;
 }
-// @address 0xf1308 ?havok_vehicle_physics_instance_new@@YA_NPAUs_havok_vehicle_physics_instance@@J_N1@Z
+// @address 0x1011d0 ?havok_vehicle_physics_instance_new@@YA_NPAUs_havok_vehicle_physics_instance@@J_N1@Z
 bool havok_vehicle_physics_instance_new(s_havok_vehicle_physics_instance *instance, long object_index, bool destroyed, bool force_update)
 {
     union real_rectangle3d aabb;
@@ -243,9 +243,9 @@ bool havok_vehicle_physics_instance_new(s_havok_vehicle_physics_instance *instan
     vehicle_datum *object = OBJECT_GET(object_index, vehicle_datum, 2);
     vehicle_definition *vehicle = (vehicle_definition *)tag_get('vehi', object->object.definition_index);
     s_havok_vehicle_physics_definition *definition = &vehicle->havok_vehicle_physics;
-    // match: 0xf1308: pre-existing definition hint; removal changes the address-operand tie.
+    // match: 0x1011d0: pre-existing definition hint; removal changes the address-operand tie.
     BLAM_ASSUME(definition != NULL);
-    // match: 0xf1308: pre-existing object hint; removal changes the address-operand tie.
+    // match: 0x1011d0: pre-existing object hint; removal changes the address-operand tie.
     BLAM_ASSUME(object != NULL);
     long update_period = (long)(havok_vehicle_physics_get_update_scale(object_index) * (float)time_globals->ticks_per_second + 0.5f);
     bool result = false;
@@ -399,7 +399,7 @@ static __forceinline void havok_vehicle_physics_accumulate_anti_gravity_force(re
     *vertical_force += addition->k;
 }
 
-// match: 0x578140: tuned against the old cross_product3d (one more local, i); 6 words differ without it
+// match: 0x591f08: tuned against the old cross_product3d (one more local, i); 6 words differ without it
 static __forceinline real_vector3d *havok_vehicle_physics_cross_product3d(const real_vector3d *a, const real_vector3d *b,
     real_vector3d *result)
 {
@@ -412,7 +412,7 @@ static __forceinline real_vector3d *havok_vehicle_physics_cross_product3d(const 
     return result;
 }
 
-// @address 0x578140
+// @address 0x591f08
 bool havok_vehicle_physics_compute(s_havok_vehicle_physics_instance *instance, bool disable_slip_friction, real_vector3d *force,
     real_vector3d *torque, const real_point3d *force_position)
 {
@@ -489,7 +489,7 @@ bool havok_vehicle_physics_compute(s_havok_vehicle_physics_instance *instance, b
             add_vectors3d(&point->force, &point->spring_force, &point->force);
             cross_product3d(&point->position_offset, &point->force, &point->torque);
             havok_vehicle_physics_accumulate_anti_gravity_force(force, &point->force, &force->k);
-            // match: 0x578140: keep the vertical torque address as an inline parameter after unifying gravity.
+            // match: 0x591f08: keep the vertical torque address as an inline parameter after unifying gravity.
             havok_vehicle_physics_accumulate_anti_gravity_force(torque, &point->torque, &torque->k);
         }
     }
@@ -775,7 +775,7 @@ static __forceinline void apply_rigid_body_linear_velocity(c_havok_component *co
     }
 }
 
-// @address 0xf2778
+// @address 0x102640
 void havok_vehicle_physics_update(long object_index, s_havok_vehicle_physics_instance *instance, float damping, bool disable_slip_friction,
     const real_vector3d *magic_force, const real_vector3d *magic_torque, const real_point3d *force_position)
 {

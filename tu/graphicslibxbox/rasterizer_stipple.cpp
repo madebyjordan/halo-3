@@ -20,7 +20,7 @@
 
 #include "rasterizer/rasterizer_sampler_texture_calls.h"
 
-// match: 0x16d2b8: grouped storage retains the source and both sampler slots
+// match: 0x17d330: grouped storage retains the source and both sampler slots
 // across canonical calls; sampler slots are initialized immediately before use.
 struct s_rasterizer_stipple_texture_slot
 {

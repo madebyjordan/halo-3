@@ -40,7 +40,7 @@ public:
     bool ground_destination();
     bool air_destination();
     bool to_raw(long actor_index, c_path_destination *destination, e_pathfinding_mode *mode);
-    // match: 0x535b88, 0x5458f8: callers keep the point/sector words live across the call; removal reloads both words from memory after the call.
+    // match: 0x54f9f0, 0x55f738: callers keep the point/sector words live across the call; removal reloads both words from memory after the call.
     __declspec(noalias) bool to_point(c_ai_point3d *point, c_sector_ref *sector);
     __forceinline bool to_point(real_point3d *point, c_sector_ref *sector)
     {

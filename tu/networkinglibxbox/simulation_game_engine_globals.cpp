@@ -20,34 +20,34 @@
 #include "networking/simulation/simulation_game_engine_event_definitions.h"
 #include "simulation/simulation_game_entity_definitions.h"
 // hand merge: one game_engine_globals (game_engine_globals) and one s_data_array (player_data) for every record
-// @address 0x43b5c8 ?event_requirements@c_simulation_game_engine_request_boot_player_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
-// @address 0x43bbe8 ?global_update_encode@c_simulation_game_engine_globals_definition@@SA_NKPAKPBUs_game_engine_state_data@@PAVc_bitstream@@J@Z
-// @address 0x43be48 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
-// @address 0x43c3d8 ?event_payload_decode@c_simulation_game_engine_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
-// @address 0x1858b8 ?csnzprintf@@YAPADPADIPBDZZ
-// @address 0x43b520 ?event_type_name@c_simulation_game_engine_event_definition@@UAAPBDXZ
-// @address 0x43b530 ?event_requirements@c_simulation_game_engine_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
-// @address 0x49c94 ??_7c_simulation_game_engine_request_boot_player_event_definition@@6B@
-// @address 0x43b5b0 ?event_type@c_simulation_game_engine_request_boot_player_event_definition@@UAA?AW4e_simulation_event_type@@XZ
-// @address 0x43b5b8 ?event_type_name@c_simulation_game_engine_request_boot_player_event_definition@@UAAPBDXZ
-// @address 0x43b5d8 ?gameworld_attachment_valid@c_simulation_game_engine_globals_definition@@UAA_NJ@Z
-// @address 0x43b668 ?build_baseline_state_data@c_simulation_game_engine_globals_definition@@UAA_NJPBXJPAX@Z
-// @address 0x43b710 ?build_updated_state_data@c_simulation_game_engine_globals_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
-// @address 0x43b7c8 ?update_game_entity@c_simulation_game_engine_globals_definition@@UAA_NJKJPBX@Z
-// @address 0x43b850 ?promote_game_entity_to_authority@c_simulation_game_engine_globals_definition@@UAA_NJ@Z
-// @address 0x43b940 ?create_game_entity@c_simulation_game_engine_globals_definition@@UAA_NJJPBXKJ0@Z
-// @address 0x43b9b0 ?delete_game_entity@c_simulation_game_engine_globals_definition@@UAA_NJ@Z
-// @address 0x43ba28 ?global_update_minimum_required_bits@c_simulation_game_engine_globals_definition@@SAJPBUs_entity_update_data@@@Z
-// @address 0x43bad8 ?global_update_write_description_to_string@c_simulation_game_engine_globals_definition@@SAXPBUs_entity_update_data@@JPAD@Z
-// @address 0x43c060 ?payload_size@c_simulation_game_engine_event_definition@@UAAJXZ
-// @address 0x43c068 ?event_can_be_transmitted@c_simulation_game_engine_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
-// @address 0x43c110 ?minimum_required_bits@c_simulation_game_engine_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
-// @address 0x43c1d0 ?calculate_relevance@c_simulation_game_engine_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
-// @address 0x43c260 ?event_payload_encode@c_simulation_game_engine_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
-// @address 0x43c578 ?apply_game_event@c_simulation_game_engine_event_definition@@UAA_NJPBJJPBX@Z
-// @address 0x43c750 ?event_payload_encode@c_simulation_game_engine_request_boot_player_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
-// @address 0x43c798 ?event_payload_decode@c_simulation_game_engine_request_boot_player_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
-// @address 0x43c7f8 ?apply_game_event@c_simulation_game_engine_request_boot_player_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x4523a8 ?event_requirements@c_simulation_game_engine_request_boot_player_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4529c8 ?global_update_encode@c_simulation_game_engine_globals_definition@@SA_NKPAKPBUs_game_engine_state_data@@PAVc_bitstream@@J@Z
+// @address 0x452c28 ?global_update_decode@c_simulation_game_engine_globals_definition@@SA_NPAKPAUs_game_engine_state_data@@PAVc_bitstream@@@Z
+// @address 0x4531b8 ?event_payload_decode@c_simulation_game_engine_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
+// @address 0x452300 ?event_type_name@c_simulation_game_engine_event_definition@@UAAPBDXZ
+// @address 0x452310 ?event_requirements@c_simulation_game_engine_event_definition@@UAA?AUs_simulation_event_requirements@@PBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x4a49c ??_7c_simulation_game_engine_request_boot_player_event_definition@@6B@
+// @address 0x452390 ?event_type@c_simulation_game_engine_request_boot_player_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x452398 ?event_type_name@c_simulation_game_engine_request_boot_player_event_definition@@UAAPBDXZ
+// @address 0x4523b8 ?gameworld_attachment_valid@c_simulation_game_engine_globals_definition@@UAA_NJ@Z
+// @address 0x452448 ?build_baseline_state_data@c_simulation_game_engine_globals_definition@@UAA_NJPBXJPAX@Z
+// @address 0x4524f0 ?build_updated_state_data@c_simulation_game_engine_globals_definition@@UAA_NPBUs_simulation_entity@@PAKJPAX@Z
+// @address 0x4525a8 ?update_game_entity@c_simulation_game_engine_globals_definition@@UAA_NJKJPBX@Z
+// @address 0x452630 ?promote_game_entity_to_authority@c_simulation_game_engine_globals_definition@@UAA_NJ@Z
+// @address 0x452720 ?create_game_entity@c_simulation_game_engine_globals_definition@@UAA_NJJPBXKJ0@Z
+// @address 0x452790 ?delete_game_entity@c_simulation_game_engine_globals_definition@@UAA_NJ@Z
+// @address 0x452808 ?global_update_minimum_required_bits@c_simulation_game_engine_globals_definition@@SAJPBUs_entity_update_data@@@Z
+// @address 0x4528b8 ?global_update_write_description_to_string@c_simulation_game_engine_globals_definition@@SAXPBUs_entity_update_data@@JPAD@Z
+// @address 0x452e40 ?payload_size@c_simulation_game_engine_event_definition@@UAAJXZ
+// @address 0x452e48 ?event_can_be_transmitted@c_simulation_game_engine_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x452ef0 ?minimum_required_bits@c_simulation_game_engine_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x452fb0 ?calculate_relevance@c_simulation_game_engine_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x453040 ?event_payload_encode@c_simulation_game_engine_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x453358 ?apply_game_event@c_simulation_game_engine_event_definition@@UAA_NJPBJJPBX@Z
+// @address 0x453530 ?event_payload_encode@c_simulation_game_engine_request_boot_player_event_definition@@UAAXJPBXPAVc_bitstream@@_N@Z
+// @address 0x453578 ?event_payload_decode@c_simulation_game_engine_request_boot_player_event_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x4535d8 ?apply_game_event@c_simulation_game_engine_request_boot_player_event_definition@@UAA_NJPBJJPBX@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -66,25 +66,25 @@ const char *c_simulation_game_engine_event_definition::event_type_name()
     return "game_engine";
 }
 
-// @address 0x4313c8 ?event_type@c_simulation_game_engine_event_definition@@UAA?AW4e_simulation_event_type@@XZ
+// @address 0x43dbb0 ?event_type@c_simulation_game_engine_event_definition@@UAA?AW4e_simulation_event_type@@XZ
 e_simulation_event_type c_simulation_game_engine_event_definition::event_type()
 {
     return _simulation_event_type_game_engine;
 }
 
-// @address 0x42d298 ?number_of_entity_references@c_simulation_game_engine_event_definition@@UAAJXZ
+// @address 0x1c3400 ?number_of_entity_references@c_simulation_game_engine_event_definition@@UAAJXZ
 long c_simulation_game_engine_event_definition::number_of_entity_references()
 {
     return 0;
 }
 
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_game_engine_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_game_engine_event_definition@@UAA_NXZ
 bool c_simulation_game_engine_event_definition::reference_delays_entity_deletion()
 {
     return false;
 }
 
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_game_engine_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_game_engine_event_definition@@UAAXJPAX@Z
 void c_simulation_game_engine_event_definition::prepare_event_data_for_gameworld(long payload_size, void *payload)
 {
 }
@@ -121,19 +121,19 @@ s_simulation_event_requirements c_simulation_game_engine_request_boot_player_eve
     return requirements;
 }
 
-// @address 0x42e650 ?payload_size@c_simulation_game_engine_request_boot_player_event_definition@@UAAJXZ
+// @address 0x415190 ?payload_size@c_simulation_game_engine_request_boot_player_event_definition@@UAAJXZ
 long c_simulation_game_engine_request_boot_player_event_definition::payload_size() { return 8; }
-// @address 0x42d298 ?number_of_entity_references@c_simulation_game_engine_request_boot_player_event_definition@@UAAJXZ
+// @address 0x1c3400 ?number_of_entity_references@c_simulation_game_engine_request_boot_player_event_definition@@UAAJXZ
 long c_simulation_game_engine_request_boot_player_event_definition::number_of_entity_references() { return 0; }
-// @address 0x42d298 ?reference_delays_entity_deletion@c_simulation_game_engine_request_boot_player_event_definition@@UAA_NXZ
+// @address 0x1c3400 ?reference_delays_entity_deletion@c_simulation_game_engine_request_boot_player_event_definition@@UAA_NXZ
 bool c_simulation_game_engine_request_boot_player_event_definition::reference_delays_entity_deletion() { return false; }
-// @address 0x42d380 ?event_can_be_transmitted@c_simulation_game_engine_request_boot_player_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?event_can_be_transmitted@c_simulation_game_engine_request_boot_player_event_definition@@UAA_NPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_game_engine_request_boot_player_event_definition::event_can_be_transmitted(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return true; }
-// @address 0x42e650 ?minimum_required_bits@c_simulation_game_engine_request_boot_player_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x415190 ?minimum_required_bits@c_simulation_game_engine_request_boot_player_event_definition@@UAAJPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_game_engine_request_boot_player_event_definition::minimum_required_bits(
     const c_replication_outgoing_event *, const s_simulation_view_telemetry_data *) { return 8; }
-// @address 0x5bec98 ?prepare_event_data_for_gameworld@c_simulation_game_engine_request_boot_player_event_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_event_data_for_gameworld@c_simulation_game_engine_request_boot_player_event_definition@@UAAXJPAX@Z
 void c_simulation_game_engine_request_boot_player_event_definition::prepare_event_data_for_gameworld(long, void *) {}
 
 extern "C" {
@@ -220,7 +220,7 @@ bool c_simulation_game_engine_globals_definition::promote_game_entity_to_authori
 }
 
 /* Formats the "player creation" debug line with the object's relevance. */
-// @address 0x43b8d0 ?write_creation_description_to_string@c_simulation_game_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
+// @address 0x4526b0 ?write_creation_description_to_string@c_simulation_game_engine_globals_definition@@UAAXPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@JPAD@Z
 void c_simulation_game_engine_globals_definition::write_creation_description_to_string(
     const s_simulation_entity *entity, const s_simulation_view_telemetry_data *telemetry, long buffer_size, char *buffer)
 {
@@ -265,33 +265,33 @@ bool c_simulation_game_engine_globals_definition::delete_game_entity(long gamest
 }
 }
 
-// @address 0x42d298 ?creation_data_size@c_simulation_game_engine_globals_definition@@UAAJXZ
+// @address 0x1c3400 ?creation_data_size@c_simulation_game_engine_globals_definition@@UAAJXZ
 long c_simulation_game_engine_globals_definition::creation_data_size() { return 0; }
-// @address 0x42d380 ?entity_replication_required_for_view_activation@c_simulation_game_engine_globals_definition@@UAA_NPBUs_simulation_entity@@@Z
+// @address 0x55a910 ?entity_replication_required_for_view_activation@c_simulation_game_engine_globals_definition@@UAA_NPBUs_simulation_entity@@@Z
 bool c_simulation_game_engine_globals_definition::entity_replication_required_for_view_activation(
     const s_simulation_entity *) { return true; }
-// @address 0x42d298 ?entity_type_is_gameworld_object@c_simulation_game_engine_globals_definition@@UAA_NXZ
+// @address 0x1c3400 ?entity_type_is_gameworld_object@c_simulation_game_engine_globals_definition@@UAA_NXZ
 bool c_simulation_game_engine_globals_definition::entity_type_is_gameworld_object() { return false; }
-// @address 0x42d380 ?entity_can_be_created@c_simulation_game_engine_globals_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x55a910 ?entity_can_be_created@c_simulation_game_engine_globals_definition@@UAA_NPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 bool c_simulation_game_engine_globals_definition::entity_can_be_created(
     const s_simulation_entity *, const s_simulation_view_telemetry_data *) { return true; }
-// @address 0x42d298 ?creation_minimum_required_bits@c_simulation_game_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
+// @address 0x1c3400 ?creation_minimum_required_bits@c_simulation_game_engine_globals_definition@@UAAJPBUs_simulation_entity@@PBUs_simulation_view_telemetry_data@@@Z
 long c_simulation_game_engine_globals_definition::creation_minimum_required_bits(
     const s_simulation_entity *, const s_simulation_view_telemetry_data *) { return 0; }
-// @address 0x5bec98 ?entity_creation_encode@c_simulation_game_engine_globals_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
+// @address 0x233de8 ?entity_creation_encode@c_simulation_game_engine_globals_definition@@UAAXJPBXPBUs_simulation_view_telemetry_data@@PAVc_bitstream@@_N@Z
 void c_simulation_game_engine_globals_definition::entity_creation_encode(long, const void *,
     const s_simulation_view_telemetry_data *, c_bitstream *, bool) {}
-// @address 0x42d380 ?entity_creation_decode@c_simulation_game_engine_globals_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
+// @address 0x55a910 ?entity_creation_decode@c_simulation_game_engine_globals_definition@@UAA_NJPAXPAVc_bitstream@@_N@Z
 bool c_simulation_game_engine_globals_definition::entity_creation_decode(long, void *, c_bitstream *, bool) { return true; }
-// @address 0x42d380 ?entity_creation_lossy_compare@c_simulation_game_engine_globals_definition@@UAA_NPAX0J@Z
+// @address 0x55a910 ?entity_creation_lossy_compare@c_simulation_game_engine_globals_definition@@UAA_NPAX0J@Z
 bool c_simulation_game_engine_globals_definition::entity_creation_lossy_compare(void *, void *, long) { return true; }
-// @address 0x5bec98 ?build_creation_data@c_simulation_game_engine_globals_definition@@UAAXJJPAX@Z
+// @address 0x233de8 ?build_creation_data@c_simulation_game_engine_globals_definition@@UAAXJJPAX@Z
 void c_simulation_game_engine_globals_definition::build_creation_data(long, long, void *) {}
-// @address 0x5bec98 ?rotate_entity_indices@c_simulation_game_engine_globals_definition@@UAAXPBUs_simulation_entity@@@Z
+// @address 0x233de8 ?rotate_entity_indices@c_simulation_game_engine_globals_definition@@UAAXPBUs_simulation_entity@@@Z
 void c_simulation_game_engine_globals_definition::rotate_entity_indices(const s_simulation_entity *) {}
-// @address 0x5bec98 ?prepare_creation_data_for_gameworld@c_simulation_game_engine_globals_definition@@UAAXJPAX@Z
+// @address 0x233de8 ?prepare_creation_data_for_gameworld@c_simulation_game_engine_globals_definition@@UAAXJPAX@Z
 void c_simulation_game_engine_globals_definition::prepare_creation_data_for_gameworld(long, void *) {}
-// @address 0x5bec98 ?prepare_state_data_for_gameworld@c_simulation_game_engine_globals_definition@@UAAXKJPAX@Z
+// @address 0x233de8 ?prepare_state_data_for_gameworld@c_simulation_game_engine_globals_definition@@UAAXKJPAX@Z
 void c_simulation_game_engine_globals_definition::prepare_state_data_for_gameworld(unsigned long, long, void *) {}
 
 long c_simulation_game_engine_globals_definition::global_update_minimum_required_bits(const s_entity_update_data *entity_update_data)
@@ -530,7 +530,7 @@ float c_simulation_game_engine_event_definition::calculate_relevance(const c_rep
     return result;
 }
 
-// @address 0x43c230 ?write_description_to_string@c_simulation_game_engine_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x453010 ?write_description_to_string@c_simulation_game_engine_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_game_engine_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -648,14 +648,14 @@ bool c_simulation_game_engine_event_definition::apply_game_event(
     return result;
 }
 
-// @address 0x43c710 ?calculate_relevance@c_simulation_game_engine_request_boot_player_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
+// @address 0x4534f0 ?calculate_relevance@c_simulation_game_engine_request_boot_player_event_definition@@UAAMPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@M@Z
 float c_simulation_game_engine_request_boot_player_event_definition::calculate_relevance(
     const c_replication_outgoing_event *event, const s_simulation_view_telemetry_data *telemetry, float relevance)
 {
     return 0.8f;
 }
 
-// @address 0x43c720 ?write_description_to_string@c_simulation_game_engine_request_boot_player_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
+// @address 0x453500 ?write_description_to_string@c_simulation_game_engine_request_boot_player_event_definition@@UAAXPBVc_replication_outgoing_event@@PBUs_simulation_view_telemetry_data@@MJPAD@Z
 void c_simulation_game_engine_request_boot_player_event_definition::write_description_to_string(const c_replication_outgoing_event *event,
     const s_simulation_view_telemetry_data *telemetry, float relevance, long buffer_size, char *buffer)
 {
@@ -717,9 +717,9 @@ bool c_simulation_game_engine_request_boot_player_event_definition::apply_game_e
 }
 
 extern "C" {
-// @address 0x49c5c ??_7c_simulation_game_engine_event_definition@@6B@
-// @address 0x7bb528 g_simulation_game_engine_event_definition
+// @address 0x4a464 ??_7c_simulation_game_engine_event_definition@@6B@
+// @address 0x7dbf8c g_simulation_game_engine_event_definition
 c_simulation_game_engine_event_definition g_simulation_game_engine_event_definition;
-// @address 0x7bb52c g_simulation_engine_request_boot_player_event_definition
+// @address 0x7dbf90 g_simulation_engine_request_boot_player_event_definition
 c_simulation_game_engine_request_boot_player_event_definition g_simulation_engine_request_boot_player_event_definition;
 }

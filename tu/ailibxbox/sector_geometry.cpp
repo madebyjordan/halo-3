@@ -49,14 +49,14 @@
 #include "render/render_objects_globals.h"
 #include "math/projection_math.h"
 #include "objects/object_header_access.h"
-// @address 0x11d918 ?pathfinding_test_line@@YA_NPBTreal_point3d@@Vc_sector_ref@@01PBUpath_error_info@@PAUpath_collision_result@@@Z
-// @address 0x51b5c0 ?pill2d_verify_collision_helper@@YA_NPBTreal_point3d@@Vc_sector_ref@@01PBUpath_error_info@@@Z
-// @address 0x51b8e8 ?giant_sector_from_point@@YA?AVc_sector_ref@@PBTreal_point3d@@@Z
-// @address 0x9e680 ?pathfinding_data_get@@YAPAUpathfinding_data@@F@Z
-// @address 0xb2420 ?recursive_traverse_sector_bsp2d_node@@YAJPBUpathfinding_data@@JPBTreal_point2d@@@Z
-// @address 0x9e788 ?scenario_cluster_reference_from_leaf_index@@YA?AUs_cluster_reference@@JJ@Z
-// @address 0x9bb88 ?scenario_leaf_index_from_point@@YAJPBTreal_point3d@@PAJ@Z
-// @address 0xb36b8 ?valid@c_sector_ref@@QBA_NXZ
+// @address 0x12d7e0 ?pathfinding_test_line@@YA_NPBTreal_point3d@@Vc_sector_ref@@01PBUpath_error_info@@PAUpath_collision_result@@@Z
+// @address 0x535430 ?pill2d_verify_collision_helper@@YA_NPBTreal_point3d@@Vc_sector_ref@@01PBUpath_error_info@@@Z
+// @address 0x535758 ?giant_sector_from_point@@YA?AVc_sector_ref@@PBTreal_point3d@@@Z
+// @address 0xae460 ?pathfinding_data_get@@YAPAUpathfinding_data@@F@Z
+// @address 0xc2208 ?recursive_traverse_sector_bsp2d_node@@YAJPBUpathfinding_data@@JPBTreal_point2d@@@Z
+// @address 0xae568 ?scenario_cluster_reference_from_leaf_index@@YA?AUs_cluster_reference@@JJ@Z
+// @address 0xab960 ?scenario_leaf_index_from_point@@YAJPBTreal_point3d@@PAJ@Z
+// @address 0xc34a0 ?valid@c_sector_ref@@QBA_NXZ
 
 
 struct obstacles_test_pill_result
@@ -117,7 +117,7 @@ static __forceinline bool sector_geometry_disc_test_ray(const real_point2d *cent
     return result;
 }
 
-// @address 0xc99d8 ?obstacles_test_pill@@YA_NPBUobstacles@@FPBTreal_point2d@@PBTreal_vector2d@@MM_NPAUobstacles_test_pill_result@@@Z
+// @address 0xd97f8 ?obstacles_test_pill@@YA_NPBUobstacles@@FPBTreal_point2d@@PBTreal_vector2d@@MM_NPAUobstacles_test_pill_result@@@Z
 bool obstacles_test_pill(const obstacles *list, short ignore_index, const real_point2d *point, const real_vector2d *vector, float radius,
     float max_distance, bool skip_flagged, obstacles_test_pill_result *result)
 {
@@ -132,7 +132,7 @@ bool obstacles_test_pill(const obstacles *list, short ignore_index, const real_p
     {
         if (disc_index != ignore_index)
         {
-            // match: 0xc99d8: pointer __restrict qualifier prevents alias reload
+            // match: 0xd97f8: pointer __restrict qualifier prevents alias reload
             const obstacle_disc *__restrict disc = sector_geometry_obstacles_get_disc(list, disc_index);
             if ((!skip_flagged || (disc->flags & 1) == 0) &&
                 sector_geometry_disc_test_ray(&disc->center, disc->radius + radius, point, vector, &distance, &distance_squared))
@@ -155,7 +155,7 @@ bool obstacles_test_pill(const obstacles *list, short ignore_index, const real_p
     return result->disc_index + 1 != 0;
 }
 
-// @address 0xc9b58 pathfinding_test_vector
+// @address 0xd9978 pathfinding_test_vector
 bool pathfinding_test_vector(const real_point3d *point, c_sector_ref sector_ref, c_sector_ref sector_ref2, const real_vector3d *vector,
     float length, const path_error_info *error_info, path_collision_result *result)
 {
@@ -175,7 +175,7 @@ bool pathfinding_test_vector(const real_point3d *point, c_sector_ref sector_ref,
     return pathfinding_test_vector_with_flags(point, sector_ref, sector_ref2, vector, length, flags, error_info, result);
 }
 
-// @address 0x11d918 ?pathfinding_test_line@@YA_NPBTreal_point3d@@Vc_sector_ref@@01PBUpath_error_info@@PAUpath_collision_result@@@Z
+// @address 0x12d7e0 ?pathfinding_test_line@@YA_NPBTreal_point3d@@Vc_sector_ref@@01PBUpath_error_info@@PAUpath_collision_result@@@Z
 bool pathfinding_test_line(const real_point3d *point, c_sector_ref sector_ref, const real_point3d *point2, c_sector_ref sector_ref2,
     const path_error_info *error_info, path_collision_result *result)
 {
@@ -199,7 +199,7 @@ bool pill2d_verify_collision_helper(const real_point3d *point, c_sector_ref sect
     return false;
 }
 
-// @address 0x51b830 ?sector_from_point_and_sector@@YA_NPBTreal_point3d@@Vc_sector_ref@@0PAV2@@Z
+// @address 0x5356a0 ?sector_from_point_and_sector@@YA_NPBTreal_point3d@@Vc_sector_ref@@0PAV2@@Z
 bool sector_from_point_and_sector(const real_point3d *point, c_sector_ref sector_ref, const real_point3d *point2, c_sector_ref *out_sector_ref)
 {
     real_vector3d vector;
@@ -258,7 +258,7 @@ static __forceinline real_matrix4x3 *sector_geometry_surface_node_matrices(long 
     *count = object->node_matrices_size / sizeof(real_matrix4x3);
     return (real_matrix4x3 *)((char *)object + object->node_matrices_offset);
 }
-// @address 0xb1f00 ?collision_surface_get_sector@@YA?AVc_sector_ref@@FJJJKPBTreal_point3d@@@Z
+// @address 0xc1ce8 ?collision_surface_get_sector@@YA?AVc_sector_ref@@FJJJKPBTreal_point3d@@@Z
 c_sector_ref collision_surface_get_sector(short bsp, long surface, long instance_index, long object_index, unsigned long flags, const real_point3d *point)
 {
     long sector_index = -1;
@@ -334,7 +334,7 @@ c_sector_ref collision_surface_get_sector(short bsp, long surface, long instance
     return result;
 }
 
-// @address 0x51b658 pathfinding_find_ground_sector
+// @address 0x5354c8 pathfinding_find_ground_sector
 extern "C" c_sector_ref pathfinding_find_ground_sector(
     const real_point3d *point, const real_vector3d *up, c_ai_point3d *ai_point, collision_result *collision, float offset)
 {
@@ -411,7 +411,7 @@ static __forceinline bool path_error_info_contains_link(const path_error_info *e
 }
 
 
-// @address 0xc9c20 pathfinding_test_vector_with_flags
+// @address 0xd9a40 pathfinding_test_vector_with_flags
 bool pathfinding_test_vector_with_flags(const real_point3d *point, c_sector_ref sector_ref, c_sector_ref sector_ref2,
     const real_vector3d *vector, float length, unsigned long flags, const path_error_info *error_info, path_collision_result *result)
 {
@@ -623,10 +623,10 @@ done:
     return success;
 }
 
-// @address 0xced68 sector_geometry_cross_link
+// @address 0xdeb88 sector_geometry_cross_link
 extern "C" inline void sector_geometry_cross_link(pathfinding_data *data, sector_link *link, c_sector_ref sector_ref,
     unsigned long flags, long link_index, const real_point3d *point, const real_vector2d *vector,
-    // match: 0xced68: pointer __restrict qualifier prevents alias reload
+    // match: 0xdeb88: pointer __restrict qualifier prevents alias reload
     const void *plane, c_sector_ref *__restrict next_sector, pathfinding_data **__restrict next_data, bool forward,
     const real_point2d *p1, const real_point2d *p2, path_collision_result *result)
 {
@@ -691,7 +691,7 @@ extern "C" inline void sector_geometry_cross_link(pathfinding_data *data, sector
     }
 }
 
-// @address 0xc94a0 ?pathfinding_test_pill2d@@YA_N_NPBUobstacles@@FF0PBTreal_point3d@@Vc_sector_ref@@3PBTreal_vector3d@@MM000PBUpath_error_info@@PAUpathfinding_test_pill2d_result@@@Z
+// @address 0xd92c0 ?pathfinding_test_pill2d@@YA_N_NPBUobstacles@@FF0PBTreal_point3d@@Vc_sector_ref@@3PBTreal_vector3d@@MM000PBUpath_error_info@@PAUpathfinding_test_pill2d_result@@@Z
 bool __cdecl pathfinding_test_pill2d(bool, const obstacles *list, short ignore_index, short projection_axis, bool projection_sign,
     const real_point3d *point, c_sector_ref sector, c_sector_ref sector2, const real_vector3d *vector, float radius, float max_distance,
     bool skip_rays, bool subtract_radius, bool skip_flagged, const path_error_info *error_info, pathfinding_test_pill2d_result *result)

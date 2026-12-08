@@ -95,21 +95,21 @@ struct s_player_control_aim_assist_angles
     float pitch;
     float scale;
 };
-// @address 0x11df748 g_player_control_globals_deterministic
+// @address 0x1201f48 g_player_control_globals_deterministic
 __declspec(thread) s_player_control_deterministic_globals *g_player_control_globals_deterministic;
-// @address 0x11df678 player_control_globals
+// @address 0x1201e78 player_control_globals
 __declspec(thread) s_player_control_globals *player_control_globals;
-// @address 0x808560 g_simulation_globals
-// @address 0x11401e8 g_controller_globals
+// @address 0x8295e0 g_simulation_globals
+// @address 0x119cb88 g_controller_globals
 // @flags /TP /O2
-// @address 0x11a288 ?player_control_get_target_autoaim_level@@YAMJ@Z
-// @address 0x11a2b8 ?player_control_get_zoom_level@@YAFJ@Z
+// @address 0x12a150 ?player_control_get_target_autoaim_level@@YAMJ@Z
+// @address 0x12a180 ?player_control_get_zoom_level@@YAFJ@Z
 
 enum e_user_interface_sound_effect;
 const float k_radians_per_degree = 0.017453292f;
-// @address 0x992b8 ?evaluate_piecewise_linear_function@@YAMFQAMM@Z
-// @address 0x217640 ?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z
-// @address 0x232d10 ?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z
+// @address 0xa9090 ?evaluate_piecewise_linear_function@@YAMFQAMM@Z
+// @address 0x228000 ?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z
+// @address 0x243930 ?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z
 
 typedef real_vector2d vector2;
 typedef real_point3d point3;
@@ -140,7 +140,7 @@ static __forceinline s_player_control_state *player_control_get_state(long playe
     return &player_control_globals->states[player_index];
 }
 
-// @address 0x89438 ?down_frames@c_abstract_button@@QBAEXZ
+// @address 0x99438 ?down_frames@c_abstract_button@@QBAEXZ
 
 class c_restricted_memory;
 
@@ -163,11 +163,11 @@ static __forceinline long restricted_region_add_player_control_deterministic_mem
 }
 }
 
-// @address 0x216eb0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x227870 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 
-// @address 0x216f88 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x227948 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 
-// match: 0x211ea8: inline lets player_control_get_controller_input inline down_frames; out of line r29/r25 shift to r7/r9/r26
+// match: 0x222868: inline lets player_control_get_controller_input inline down_frames; out of line r29/r25 shift to r7/r9/r26
 #if defined(_XBOX) && !defined(__clang__)
 inline unsigned char c_abstract_button::down_frames() const
 #else
@@ -181,7 +181,7 @@ unsigned char c_abstract_button::down_frames() const
     return frames;
 }
 
-// @address 0x211cf8 ?down_amount@c_abstract_button@@QAAMXZ
+// @address 0x2226b8 ?down_amount@c_abstract_button@@QAAMXZ
 inline float c_abstract_button::down_amount()
 {
     float amount = 0.0f;
@@ -192,17 +192,17 @@ inline float c_abstract_button::down_amount()
 }
 
 // The March release map folds these empty game-system callbacks into the shared blr at 0x5bec98.
-// @address 0x5bec98 ?player_control_dispose@@YAXXZ
+// @address 0x233de8 ?player_control_dispose@@YAXXZ
 void player_control_dispose()
 {
 }
 
-// @address 0x5bec98 ?player_control_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?player_control_dispose_from_old_map@@YAXXZ
 void player_control_dispose_from_old_map()
 {
 }
 
-// @address 0x98a78 ?player_control_initialize_for_new_map@@YAXXZ
+// @address 0xa8850 ?player_control_initialize_for_new_map@@YAXXZ
 void player_control_initialize_for_new_map()
 {
     player_control_globals->input_locked_flags = 0;
@@ -270,7 +270,7 @@ void *t_restricted_allocation_manager<3,
     &__tls_set_g_player_control_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x216eb0: without this the add_member call drops the li r7,0 that materializes the known-zero alignment_bits
+    // match: 0x227870: without this the add_member call drops the li r7,0 that materializes the known-zero alignment_bits
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_player_control_member(name, type, size, alignment_bits);
     m_thread_id = get_current_thread_index();
@@ -284,7 +284,7 @@ void *t_restricted_allocation_manager<3,
     &__tls_set_g_player_control_globals_deterministic_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x216f88: without this the deterministic add_member call drops the li r7,0 materializing alignment_bits
+    // match: 0x227948: without this the deterministic add_member call drops the li r7,0 materializing alignment_bits
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_add_player_control_deterministic_member(name, type, size, alignment_bits);
     m_thread_id = get_current_thread_index();
@@ -296,23 +296,23 @@ void __tls_set_g_player_control_globals_allocator(void *allocator)
     g_campaing_metagame_globals = (s_campaing_metagame_globals *)allocator;
 }
 
-// @address 0x11df730 g_effect_counts
+// @address 0x1201f30 g_effect_counts
 void __tls_set_g_player_control_globals_deterministic_allocator(void *allocator)
 {
     g_effect_counts = (s_effect_counts *)allocator;
 }
 
 extern "C" {
-// @address 0x3e304 k_player_control_globals_allocation_name
-// @address 0x3e31c k_player_control_deterministic_allocation_name
-// @rdata 0x8203e304..0x8203e344
+// @address 0x3e91c k_player_control_globals_allocation_name
+// @address 0x3e934 k_player_control_deterministic_allocation_name
+// @rdata 0x8203e91c..0x8203e95c
 const char k_player_control_globals_allocation_name[24] = "player control globals";
 const char k_player_control_deterministic_allocation_name[40] = "player control globals deterministic";
 }
 // @rdata-end
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
-// @address 0x211d70 ?player_control_initialize@@YAXXZ
+// @address 0x222730 ?player_control_initialize@@YAXXZ
 void player_control_initialize()
 {
     player_control_globals = (s_player_control_globals *)g_player_control_globals_allocator.reserve_memory(k_player_control_globals_allocation_name,
@@ -334,7 +334,7 @@ void player_control_initialize()
     player_control_globals->e = 0.0f;
 }
 
-// @address 0x211e28 player_control_can_use_debug_controls
+// @address 0x2227e8 player_control_can_use_debug_controls
 extern "C" bool player_control_can_use_debug_controls(void)
 {
     return game_in_progress() && game_globals->options.game_mode != 3 && game_globals->options.game_network_type != 3;
@@ -342,7 +342,7 @@ extern "C" bool player_control_can_use_debug_controls(void)
 
 struct s_input_abstraction_globals;
 
-// @address 0x215130 player_control_update_debug_toggles
+// @address 0x225af0 player_control_update_debug_toggles
 extern "C" void player_control_update_debug_toggles(void)
 {
     int mapped_user_index;
@@ -420,14 +420,14 @@ extern "C" void player_control_update_debug_toggles(void)
 }
 
 
-// @address 0x215358 player_control_is_old_controls_active
+// @address 0x225d18 player_control_is_old_controls_active
 extern "C" bool player_control_is_old_controls_active(void)
 {
     return player_control_can_use_debug_controls() && player_control_globals->thread_active &&
         player_control_globals->thread_enabled;
 }
 
-// @address 0x216f50 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x227910 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0),
     static_cast<void (*)(void *)>(0),
@@ -437,7 +437,7 @@ template<> void *t_restricted_allocation_manager<3,
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x217028 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x2279e8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<>
 void *t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0),
@@ -448,7 +448,7 @@ void *t_restricted_allocation_manager<3,
     return reserve_memory(name, "", size, 0);
 }
 
-// @address 0x217040 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x227a00 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_deterministic_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0),
     static_cast<void (*)(void *)>(0),
@@ -458,7 +458,7 @@ template<> void t_restricted_allocation_manager<3,
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x219400 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_campaing_metagame_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x229ef0 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_campaing_metagame_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0),
     static_cast<void (*)(void *)>(0),
@@ -469,9 +469,9 @@ template<> void t_restricted_allocation_manager<3,
     restricted_region_free_member(3, value);
 }
 
-// @address 0xa1970 ?player_action_clear@@YAXPAUplayer_action@@@Z
+// @address 0xb1750 ?player_action_clear@@YAXPAUplayer_action@@@Z
 
-// @address 0x2153b8 player_control_set_user_unit
+// @address 0x225d78 player_control_set_user_unit
 extern "C" void player_control_set_user_unit(long input_user_index, long unit_index)
 {
     if (input_user_index != -1) {
@@ -489,7 +489,7 @@ extern "C" void player_control_set_user_unit(long input_user_index, long unit_in
     }
 }
 
-// @address 0x215458 ?player_control_set_external_action@@YAXJPBUplayer_action@@@Z
+// @address 0x225e18 ?player_control_set_external_action@@YAXJPBUplayer_action@@@Z
 void player_control_set_external_action(long player_index, const player_action *action)
 {
     control *state = &player_control_get_state(player_index)->action;
@@ -518,7 +518,7 @@ static __forceinline void player_control_flags_set(unsigned long *flags, long bi
         *flags &= ~(1 << bit);
 }
 
-// @address 0x216068 player_control_update_input_flags
+// @address 0x226a28 player_control_update_input_flags
 extern "C" void player_control_update_input_flags(s_game_input_state *input_state, s_player_control_input *input)
 {
     if (input->button_flags & (1 << 2))
@@ -616,7 +616,7 @@ static __forceinline long player_control_first_active_input_user()
     return result;
 }
 
-// @address 0x2166d8 player_control_get_look_pitch
+// @address 0x227098 player_control_get_look_pitch
 extern "C" float player_control_get_look_pitch(void)
 {
     long input_user_index = player_control_first_active_input_user();
@@ -627,7 +627,7 @@ extern "C" float player_control_get_look_pitch(void)
 }
 
 struct cache_file_tag_instance;
-// @address 0xa9548 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
+// @address 0xb9328 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
 namespace {
 static __forceinline bool player_control_object_is_vehicle(long object_index)
 {
@@ -635,7 +635,7 @@ static __forceinline bool player_control_object_is_vehicle(long object_index)
     return ((1 << object->object.object_identifier.m_type) & 2) != 0;
 }
 }
-// @address 0x216868 ?user_currently_piloting_aircraft@@YA_NJ@Z
+// @address 0x227228 ?user_currently_piloting_aircraft@@YA_NJ@Z
 bool user_currently_piloting_aircraft(long input_user_index)
 {
     bool piloting_aircraft = false;
@@ -659,7 +659,7 @@ bool user_currently_piloting_aircraft(long input_user_index)
     return piloting_aircraft;
 }
 
-// @address 0x216a40 player_control_set_input_scale
+// @address 0x227400 player_control_set_input_scale
 extern "C" void player_control_set_input_scale(float value, float duration)
 {
     s_player_control_globals *globals;
@@ -683,7 +683,7 @@ static __forceinline float player_control_clamp_angle(float angle)
 {
     return MIN(MAX(angle, k_real_epsilon), 5000.0f);
 }
-// @address 0x216b08 player_control_set_look_point
+// @address 0x2274c8 player_control_set_look_point
 extern "C" void player_control_set_look_point(long player_index, long point_reference, float angle)
 {
     s_player_control_user_state *user = &player_control_globals->users[player_index];
@@ -706,7 +706,7 @@ static __forceinline void player_control_aim_assist_clear(s_aim_assist_targeting
     result->target_player_index = -1;
 }
 
-// @address 0x216be8 player_control_clear_action
+// @address 0x2275a8 player_control_clear_action
 extern "C" void player_control_clear_action(control *action)
 {
     memset(action, 0, sizeof(*action));
@@ -722,7 +722,7 @@ extern "C" void player_control_clear_action(control *action)
     action->action_context.melee_target_unit = -1;
 }
 
-// @address 0x216c80 player_control_build_action
+// @address 0x227640 player_control_build_action
 extern "C" void player_control_build_action(const control *input, player_action *out)
 {
     player_action_clear(out);
@@ -745,9 +745,9 @@ extern "C" void player_control_build_action(const control *input, player_action 
 struct s_data_array;
 union real_euler_angles2d;
 union real_vector3d;
-// @address 0xc1a90 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
+// @address 0xd18b8 ?euler_angles2d_from_vector3d@@YAPATreal_euler_angles2d@@PAT1@PBTreal_vector3d@@@Z
 
-// @address 0x216d90 player_control_set_action_from_unit
+// @address 0x227750 player_control_set_action_from_unit
 extern "C" void player_control_set_action_from_unit(long unit_index, control *action)
 {
     player_control_clear_action(action);
@@ -762,7 +762,7 @@ extern "C" void player_control_set_action_from_unit(long unit_index, control *ac
     action->zoom = unit->unit.desired_zoom_level;
 }
 
-// @address 0x216e40 player_control_update_state_actions
+// @address 0x227800 player_control_update_state_actions
 extern "C" void player_control_update_state_actions(long user_index)
 {
     s_player_control_user_state *user = &player_control_globals->users[user_index];
@@ -775,7 +775,7 @@ extern "C" void player_control_update_state_actions(long user_index)
     }
 }
 
-// @address 0x216f68 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x227928 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_player_control_globals_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3,
     static_cast<void (*)(void *)>(0),
     static_cast<void (*)(void *)>(0),
@@ -788,7 +788,7 @@ template<> void t_restricted_allocation_manager<3,
 
 class c_window_manager;
 
-// @address 0x216970 player_control_is_ui_blocking_input
+// @address 0x227330 player_control_is_ui_blocking_input
 extern "C" bool player_control_is_ui_blocking_input(e_controller_index controller_index, s_player_control_input *input)
 {
     c_gui_screen_scoreboard *scoreboard = c_gui_screen_scoreboard::get_scoreboard_screen(controller_index);
@@ -815,7 +815,7 @@ extern "C" bool player_control_is_ui_blocking_input(e_controller_index controlle
 // 0x214700: true when anything (director, scoreboard, ui, player control globals, cinematics) blocks this user's input
 
 struct s_game_input_state;
-// @address 0x214700 player_control_is_input_inhibited
+// @address 0x2250c0 player_control_is_input_inhibited
 extern "C" unsigned char player_control_is_input_inhibited(
     long user_index, e_controller_index controller_index, s_game_input_state *input_states, s_player_control_input *input)
 {
@@ -1040,7 +1040,7 @@ static bool player_control_modern_look_rates(e_controller_index controller_index
 }
 #endif
 
-// @address 0x211ea8 ?player_control_get_controller_input@@YAXJW4e_controller_index@@MMPAPAUs_game_input_state@@PAUs_player_control_input@@@Z
+// @address 0x222868 ?player_control_get_controller_input@@YAXJW4e_controller_index@@MMPAPAUs_game_input_state@@PAUs_player_control_input@@@Z
 void player_control_get_controller_input(long input_user_index, e_controller_index controller_index, float world_seconds_elapsed,
     float game_seconds_elapsed, s_game_input_state **input_states, s_player_control_input *input)
 {
@@ -1623,7 +1623,7 @@ static void player_control_diag_presets()
 }
 #endif
 
-// @address 0x98900 ?player_control_update@@YAXMM@Z
+// @address 0xa86d8 ?player_control_update@@YAXMM@Z
 void player_control_update(float world_seconds_elapsed, float game_seconds_elapsed)
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -1653,8 +1653,8 @@ void player_control_update(float world_seconds_elapsed, float game_seconds_elaps
     player_control_update_debug_toggles();
 }
 
-// @address 0x7614dc k_player_control_full_turn
-// @address 0x7614e0 k_player_control_half_turn
+// @address 0x78151c k_player_control_full_turn
+// @address 0x781520 k_player_control_half_turn
 float k_player_control_full_turn = 6.28318530717958647692f;
 float k_player_control_half_turn = 3.14159265358979323846f;
 static __forceinline float player_control_signed_angular_difference(float a, float b)
@@ -1856,7 +1856,7 @@ static void player_control_modify_desired_angles_internal(long user_index, float
     }
 }
 
-// @address 0x215568 ?player_control_modify_desired_angles@@YAXJMMMM@Z
+// @address 0x225f28 ?player_control_modify_desired_angles@@YAXJMMMM@Z
 void player_control_modify_desired_angles(long user_index, float yaw_delta, float pitch_delta, float frame_time, float unused)
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -1984,7 +1984,7 @@ static void player_control_latch_taps(long input_user_index, control *action, fl
 }
 #endif
 
-// @address 0x2147b0 player_control_update_player
+// @address 0x225170 player_control_update_player
 extern "C" void player_control_update_player(
     long player_index, long input_user_index, long controller_index, float world_seconds_elapsed, float game_seconds_elapsed)
 {

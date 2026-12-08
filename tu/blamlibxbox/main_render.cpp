@@ -1,9 +1,9 @@
 // blamlibxbox/main_render.obj: from the records 0x13fb68 0x140640 0x140778 0x140890 0x140970 0x140a90 0x140b98 0x140d68 0x140de8 0x141130 0x141190 0x1413c0 0x141438 0x142420 0x142468 0x142500 0x142558 0x150da0 0x150eb8 0x20d0e0 0x20d230 0x20d3d8 0x20d630 0x20d7c0 0x20dd28 0x20ddf8 0x20de30 0x20dec0 0x20ded8 0x20def0 0x20df08 0x20df20 0x20df38 0x20df50 0x20dfd0 0x20e000 0x20e018 0x21f100 0x21f290 0x21fdb0 0x2413a0 0x449500 0x450c40 0x450f48 0x451168 0x454470 0x4547b8
 #include "main/main_render_storage.h"
 #include "render/object_render_message_queue_tls.h"
-// @address 0x10b0 k_font_cache_vtable
-// @address 0x7e7cb0 g_water_composite_shading_constants
-// @address 0x11df874 g_decal_message_queue
+// @address 0x10a0 k_font_cache_vtable
+// @address 0x808d30 g_water_composite_shading_constants
+// @address 0x1202074 g_decal_message_queue
 #define XVIDEO_MODE main_render_sdk_video_mode
 #include "bink/bink_playback_types.h"
 #undef XVIDEO_MODE
@@ -22,7 +22,7 @@
 #include "cache/cache_file_progress_types.h"
 #include "memory/tls_data_arrays.h"
 // @address 0xe70 ??_7c_ui_view@@6B@
-// @address 0x10f5d30 g_main_render_default_postprocess_settings
+// @address 0x11526d0 g_main_render_default_postprocess_settings
 // @flags /TP /O2 /Oc
 #include "cutscene/cinematic_new_globals_types.h"
 #include "objects/object_reference_types.h"
@@ -164,8 +164,8 @@ struct s_main_render_cluster_result {
 extern "C" {
 #include "multithreading/interlocked_slist.h"
 #include "multithreading/interlocked_slist_push.h"
-// @address 0x8c4038 g_effect_render_message_count
-// @address 0xa31760 g_effect_pending_pool
+// @address 0x8e6090 g_effect_render_message_count
+// @address 0xa53820 g_effect_pending_pool
 }
 #include "effects/decal_message_types.h"
 #include "effects/effect_message.h"
@@ -255,36 +255,36 @@ struct s_main_render_address_interface {
 #include "render/water_renderer.h"
 #include "render/render_player_view_globals.h"
 class c_camera_fx_values;
-// @address 0x72cd36 g_main_render_fence_enabled
+// @address 0x74cd36 g_main_render_fence_enabled
 bool g_main_render_fence_enabled = true;
-// @address 0x72cd37 g_main_render_fence_active
+// @address 0x74cd37 g_main_render_fence_active
 bool g_main_render_fence_active = true;
-// @address 0x72f783 g_main_render_predict_first_person
+// @address 0x74f783 g_main_render_predict_first_person
 bool g_main_render_predict_first_person = true;
-// @address 0x72f7e2 g_main_render_predict_structure
+// @address 0x74f7e2 g_main_render_predict_structure
 bool g_main_render_predict_structure = true;
-// @address 0x72f7e3 g_main_render_predict_pvs
+// @address 0x74f7e3 g_main_render_predict_pvs
 bool g_main_render_predict_pvs = true;
-// @address 0x72fafa g_main_render_predict_objects
+// @address 0x74fafa g_main_render_predict_objects
 bool g_main_render_predict_objects = true;
-// @address 0x72fafb g_main_render_predict_cinematic
+// @address 0x74fafb g_main_render_predict_cinematic
 bool g_main_render_predict_cinematic = true;
-// @address 0x7c5d7c g_main_pregame_frame_scales
+// @address 0x7e67fc g_main_pregame_frame_scales
 float g_main_pregame_frame_scales[] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
-// @address 0x832a84 g_main_render_gpu_fence
+// @address 0x858434 g_main_render_gpu_fence
 unsigned long g_main_render_gpu_fence;
-// @address 0x833fc8 g_main_render_loading_globals
+// @address 0x855b30 g_main_render_loading_globals
 s_main_render_loading_globals g_main_render_loading_globals;
-// @address 0x8c4711 g_main_render_gpu_fence_inserted
+// @address 0x8e676d g_main_render_gpu_fence_inserted
 bool g_main_render_gpu_fence_inserted;
-// @address 0x8c4712 g_main_render_rasterizer_reset
+// @address 0x8e676e g_main_render_rasterizer_reset
 signed char g_main_render_rasterizer_reset;
-// @address 0x8c4713 g_main_render_force_default_tuning
+// @tu0-address 0x8c4713 g_main_render_force_default_tuning
 signed char g_main_render_force_default_tuning;
-// @address 0x119a408 ?g_main_render_lag_counter@@3JA
+// @address 0x11bcba0 ?g_main_render_lag_counter@@3JA
 long g_main_render_lag_counter;
-// @address 0x35ae0 k_main_pregame_frame_colors
-// @rdata 0x82035ae0..0x82035c24
+// @address 0x360e0 k_main_pregame_frame_colors
+// @tu0-rdata 0x82035ae0..0x82035c24
 const s_main_pregame_frame_colors k_main_pregame_frame_colors[] = {
     { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } },
     { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } },
@@ -306,7 +306,7 @@ __forceinline bool main_render_game_paused()
     return paused;
 }
 }
-// @address 0x140778 main_render_get_view_layout
+// @address 0x1507e8 main_render_get_view_layout
 extern "C" s_main_render_view_layout *main_render_get_view_layout(s_main_render_view_layout *layout)
 {
     layout->current_camera_index = 0;
@@ -327,7 +327,7 @@ extern "C" s_main_render_view_layout *main_render_get_view_layout(s_main_render_
     }
     return layout;
 }
-// @address 0x140970 main_render_predict_geometry_resources
+// @address 0x1509e0 main_render_predict_geometry_resources
 extern "C" void main_render_predict_geometry_resources(c_visitor *visitor, long tag)
 {
     if (tag == -1)
@@ -349,12 +349,12 @@ extern "C" void main_render_predict_geometry_resources(c_visitor *visitor, long 
     }
     visitor->leave();
 }
-// @address 0x140a90 ?begin@c_simple_tag_resource_predictor@@UAAJJJJ@Z
+// @address 0x150b00 ?begin@c_simple_tag_resource_predictor@@UAAJJJJ@Z
 long c_simple_tag_resource_predictor::begin(long tag_index, long region_index, long permutation_index)
 {
     return m_collector->get_slot_from_lookup(tag_index, region_index, permutation_index);
 }
-// @address 0x140b98 ?has_handle@c_simple_tag_resource_predictor@@UAAEJ@Z
+// @address 0x150c08 ?has_handle@c_simple_tag_resource_predictor@@UAAEJ@Z
 unsigned char c_simple_tag_resource_predictor::has_handle(long handle)
 {
     unsigned char result = true;
@@ -373,7 +373,7 @@ unsigned char c_simple_tag_resource_predictor::has_handle(long handle)
 
     return result;
 }
-// @address 0x140d68 main_render_predict_model_element
+// @address 0x150dd8 main_render_predict_model_element
 extern "C" void main_render_predict_model_element(c_visitor *visitor, long tag, long index)
 {
     if (tag != -1) {
@@ -385,7 +385,7 @@ extern "C" void main_render_predict_model_element(c_visitor *visitor, long tag, 
         }
     }
 }
-// @address 0x141130 main_render_get_cluster_seams
+// @address 0x1511a0 main_render_get_cluster_seams
 extern "C" s_main_render_cluster_result *main_render_get_cluster_seams(
     s_main_render_cluster_result *result, long scenario_tag, const s_cluster_reference *reference)
 {
@@ -395,7 +395,7 @@ extern "C" s_main_render_cluster_result *main_render_get_cluster_seams(
         result->stack.m_count = 0;
     return result;
 }
-// @address 0x1413c0 main_render_submit_model_sections
+// @address 0x151430 main_render_submit_model_sections
 extern "C" void main_render_submit_model_sections(c_visitor *target, unsigned long tag_handle)
 {
     if (tag_handle == 0xffffffff)
@@ -406,7 +406,7 @@ extern "C" void main_render_submit_model_sections(c_visitor *target, unsigned lo
     for (long section_index = 0; section_index < definition->bitmaps.count; section_index++)
         main_render_submit_model_section(target, tag_handle, section_index);
 }
-// @address 0x141438 main_render_submit_model_section
+// @address 0x1514a8 main_render_submit_model_section
 extern "C" void main_render_submit_model_section(c_visitor *target, unsigned long tag_handle, long section_index)
 {
     if (tag_handle == 0xffffffff)
@@ -458,7 +458,7 @@ void main_render_purge_pending_messages()
     main_render_purge_effect_messages(false);
     c_decal_system::reset_render_message_queue();
 }
-// @address 0x142468 ?main_render_purge_effect_messages@@YAX_N@Z
+// @address 0x1524d8 ?main_render_purge_effect_messages@@YAX_N@Z
 void main_render_purge_effect_messages(bool flush_pending)
 {
     g_effect_render_message_count = 0;
@@ -474,7 +474,7 @@ void main_render_purge_effect_messages(bool flush_pending)
         }
     }
 }
-// @address 0x142500 ?main_render_update_last_milliseconds@@YAXXZ
+// @address 0x152570 ?main_render_update_last_milliseconds@@YAXXZ
 void main_render_update_last_milliseconds()
 {
     __int64 milliseconds = GetTickCount();
@@ -483,9 +483,9 @@ void main_render_update_last_milliseconds()
         milliseconds += 1i64 << 32;
     g_main_time_globals->last_system_milliseconds = milliseconds;
 }
-// @address 0x10f5d70 g_rasterizer_xenon_memory
+// @address 0x1152710 g_rasterizer_xenon_memory
 
-// @address 0x150da0 main_render_sync_rasterizer_memory
+// @address 0x160e10 main_render_sync_rasterizer_memory
 extern "C" void main_render_sync_rasterizer_memory(c_rasterizer_xenon_memory *memory)
 {
     if (c_rasterizer::g_tiling_configuration != g_rasterizer_xenon_memory.m_tiling_configuration) {
@@ -507,8 +507,8 @@ extern "C" void main_render_sync_rasterizer_memory(c_rasterizer_xenon_memory *me
     g_rasterizer_xenon_memory.submit_count = 0;
     g_rasterizer_xenon_memory.collision_count = 0;
 }
-// @address 0x737548 g_game_tuning_players
-// @address 0x150eb8 main_render_update_timing_config
+// @address 0x757548 g_game_tuning_players
+// @address 0x160f28 main_render_update_timing_config
 static __forceinline void player_tuning_select_from_tag(long tuning_tag, long player_count, const s_player_tuning **tuning)
 {
     const s_tag_block *player_tunings = (const s_tag_block *)tag_get('perf', tuning_tag);
@@ -578,37 +578,37 @@ bool c_pvs_cluster_iterator::next()
     bool result = visible_cluster_reference();
     return result;
 }
-// @address 0x20dec0 ?begin@c_demand_collector_visitor@@UAAJJJJ@Z
+// @address 0x21e700 ?begin@c_demand_collector_visitor@@UAAJJJJ@Z
 long c_demand_collector_visitor::begin(long tag_index, long region_index, long permutation_index)
 {
     return m_collector->get_slot_from_lookup(tag_index, region_index, permutation_index);
 }
-// @address 0x20ded8 ?has_handle@c_demand_collector_visitor@@UAAEJ@Z
+// @address 0x21e718 ?has_handle@c_demand_collector_visitor@@UAAEJ@Z
 unsigned char c_demand_collector_visitor::has_handle(long handle)
 {
     return m_collector->test_active_bit(handle);
 }
-// @address 0x20def0 ?enter@c_demand_collector_visitor@@UAAXJ@Z
+// @address 0x21e730 ?enter@c_demand_collector_visitor@@UAAXJ@Z
 void c_demand_collector_visitor::enter(long handle)
 {
     m_collector->set_active_slot(handle);
 }
-// @address 0x20df08 ?leave@c_demand_collector_visitor@@UAAXXZ
+// @address 0x21e748 ?leave@c_demand_collector_visitor@@UAAXXZ
 void c_demand_collector_visitor::leave()
 {
     m_collector->update_active_slot();
 }
-// @address 0x20df20 ?add_resource@c_demand_collector_visitor@@UAAXPBUs_tag_resource@@@Z
+// @address 0x21e760 ?add_resource@c_demand_collector_visitor@@UAAXPBUs_tag_resource@@@Z
 void c_demand_collector_visitor::add_resource(const s_tag_resource *resource)
 {
     m_collector->demand_resource(resource);
 }
-// @address 0x20df38 ?visit@c_demand_collector_visitor@@UAAXH@Z
+// @address 0x21e778 ?visit@c_demand_collector_visitor@@UAAXH@Z
 void c_demand_collector_visitor::visit(int index)
 {
     m_collector->set_key_bits(index);
 }
-// @address 0x20df50 ?enter@c_simple_tag_resource_predictor@@UAAXJ@Z
+// @address 0x21e790 ?enter@c_simple_tag_resource_predictor@@UAAXJ@Z
 void c_simple_tag_resource_predictor::enter(long handle)
 {
     if (handle != -1) {
@@ -619,7 +619,7 @@ void c_simple_tag_resource_predictor::enter(long handle)
         m_active = true;
     }
 }
-// @address 0x20dfd0 ?leave@c_simple_tag_resource_predictor@@UAAXXZ
+// @address 0x21e810 ?leave@c_simple_tag_resource_predictor@@UAAXXZ
 void c_simple_tag_resource_predictor::leave()
 {
     if (m_active) {
@@ -627,12 +627,12 @@ void c_simple_tag_resource_predictor::leave()
         m_collector->update_active_slot();
     }
 }
-// @address 0x20e000 ?add_resource@c_simple_tag_resource_predictor@@UAAXPBUs_tag_resource@@@Z
+// @address 0x21e840 ?add_resource@c_simple_tag_resource_predictor@@UAAXPBUs_tag_resource@@@Z
 void c_simple_tag_resource_predictor::add_resource(const s_tag_resource *resource)
 {
     m_collector->demand_resource(resource);
 }
-// @address 0x20e018 ?visit@c_simple_tag_resource_predictor@@UAAXH@Z
+// @address 0x21e858 ?visit@c_simple_tag_resource_predictor@@UAAXH@Z
 void c_simple_tag_resource_predictor::visit(int index)
 {
     m_collector->set_key_bits(index);
@@ -642,7 +642,7 @@ static __forceinline void main_render_set_instance_bit(unsigned long *bits, long
 {
     bits[index >> 5] |= 1 << (index & 31);
 }
-// @address 0x21f100 main_render_predict_cluster_models
+// @address 0x22fc48 main_render_predict_cluster_models
 extern "C" void main_render_predict_cluster_models(c_visitor *collector, long scenario_index, s_cluster_reference cluster_reference)
 {
     const struct scenario *scenario = (const struct scenario *)tag_get('scnr', scenario_index);
@@ -673,7 +673,7 @@ extern "C" void main_render_predict_cluster_models(c_visitor *collector, long sc
     }
 }
 
-// @address 0x21fdb0 main_render_predict_tag_resources
+// @address 0x2308f8 main_render_predict_tag_resources
 extern "C" void main_render_predict_tag_resources(c_visitor *visitor, long tag)
 {
     long handle = visitor->begin(tag, 17, 0);
@@ -683,7 +683,7 @@ extern "C" void main_render_predict_tag_resources(c_visitor *visitor, long tag)
         visitor->leave();
     }
 }
-// @address 0x21f290 main_render_predict_scenario_tags
+// @address 0x22fdd8 main_render_predict_scenario_tags
 extern "C" void main_render_predict_scenario_tags(c_visitor *collector, long scenario_index, s_cluster_reference cluster_reference)
 {
     const struct scenario *scenario = (const struct scenario *)tag_get('scnr', scenario_index);
@@ -721,7 +721,7 @@ __forceinline struct structure_bsp *main_render_prediction_bsp_get(long scenario
     return (struct structure_bsp *)tag_get('sbsp', structure_bsp);
 }
 }
-// @address 0x141190 ?predict_structure_cluster_resources@@YAXPAVc_tag_resource_collector@@JABUs_cluster_reference@@@Z
+// @address 0x151200 ?predict_structure_cluster_resources@@YAXPAVc_tag_resource_collector@@JABUs_cluster_reference@@@Z
 void predict_structure_cluster_resources(class c_tag_resource_collector * _sym_p0, long scenario_index, struct s_cluster_reference const & _sym_p2)
 {
     const scenario_structure_bsp_reference *reference
@@ -751,7 +751,7 @@ void predict_structure_cluster_resources(class c_tag_resource_collector * _sym_p
         ((c_visitor *)_sym_p0)->leave();
     }
 }
-// @address 0x2413a0 main_render_predict_object_list
+// @address 0x251f50 main_render_predict_object_list
 extern "C" void main_render_predict_object_list(s_cinematic_scene *list, long view_index, long unused, void *user_data)
 {
     c_visitor *visitor = static_cast<c_visitor *>(user_data);
@@ -776,7 +776,7 @@ static __forceinline float main_render_loading_average(float total)
 {
     return total * 0.011111111f;
 }
-// @address 0x450c40 main_render_smooth_loading_progress
+// @address 0x467a58 main_render_smooth_loading_progress
 extern "C" float main_render_smooth_loading_progress(float value)
 {
     long index = g_main_render_loading_globals.history_index;
@@ -840,7 +840,7 @@ static __forceinline void main_render_stamp_progress(float *timestamp, float pos
     if (position < current)
         *timestamp = elapsed;
 }
-// @address 0x450f48 main_render_update_loading_progress
+// @address 0x467d60 main_render_update_loading_progress
 extern "C" void main_render_update_loading_progress(float value)
 {
     unsigned long now = GetTickCount();
@@ -897,7 +897,7 @@ extern "C" void main_render_update_loading_progress(float value)
     g_main_render_loading_globals.delta_elapsed = delta_elapsed;
     g_main_render_loading_globals.last_time = now;
 }
-// @address 0x454470 main_render_test_loading_buttons
+// @address 0x46b288 main_render_test_loading_buttons
 extern "C" unsigned char main_render_test_loading_buttons(void)
 {
     float first_button_amount;
@@ -918,7 +918,7 @@ static __forceinline float main_render_curve_average(const real_point2d *curve, 
     float b = rasterizer_main_evaluate_curve(curve, second);
     return (a + b) * 0.5f;
 }
-// @address 0x4547b8 main_render_evaluate_loading_camera
+// @address 0x46b5d0 main_render_evaluate_loading_camera
 extern "C" float main_render_evaluate_loading_camera(const s_main_render_camera_curves *curves, real_vector3d *position,
     real_vector3d *direction, float time, float projection_time, float *near_plane, float *far_plane)
 {
@@ -950,7 +950,7 @@ extern "C" float main_render_evaluate_loading_camera(const s_main_render_camera_
     return rasterizer_main_evaluate_curve(curves->field_of_view, projection_time);
 }
 
-// @address 0x20d630 main_render_update_loading
+// @address 0x21de70 main_render_update_loading
 extern "C" void main_render_update_loading()
 {
     float progress;
@@ -992,7 +992,7 @@ void c_fullscreen_view::render_setup()
     render_setup_window(get_rasterizer_camera(), get_rasterizer_projection());
 }
 
-// @address 0x449500 ?render@c_fullscreen_view@@UAAXXZ
+// @address 0x460318 ?render@c_fullscreen_view@@UAAXXZ
 void c_fullscreen_view::render()
 {
     rectangle2d display_bounds;
@@ -1005,7 +1005,7 @@ void c_fullscreen_view::render()
 
 
 class c_view;
-// @address 0x81dc04 g_view_stack
+// @address 0x83f770 g_view_stack
 
 
 
@@ -1019,7 +1019,7 @@ static __forceinline bool main_render_bink_active()
     return bink_globals.active && bink_globals.enabled;
 }
 
-// @address 0x20d230 ?main_render_pregame@@YAXW4e_main_pregame_frame@@PBD@Z
+// @address 0x21da70 ?main_render_pregame@@YAXW4e_main_pregame_frame@@PBD@Z
 void main_render_pregame(e_main_pregame_frame frame, const char *text)
 {
     unsigned long lock = _internal_halt_render_thread_and_lock_resources("..\\main\\main_render.cpp", 413);
@@ -1051,8 +1051,8 @@ void main_render_pregame(e_main_pregame_frame frame, const char *text)
     unlock_resources_and_resume_render_thread(lock);
 }
 
-// @address 0x8c4034 g_effect_render_location_count
-// @address 0x20d0e0 ?main_render_process_messages@@YAXXZ
+// @address 0x8e608c g_effect_render_location_count
+// @address 0x21d830 ?main_render_process_messages@@YAXXZ
 void main_render_process_messages()
 {
     if (g_thread_crashed[2].peek() != 1) {
@@ -1082,7 +1082,7 @@ void main_render_process_messages()
 }
 
 
-// @address 0x20d3d8 main_render_draw_message_screen
+// @address 0x21dc18 main_render_draw_message_screen
 extern "C" void main_render_draw_message_screen(const wchar_t *text)
 {
     c_fullscreen_view view;
@@ -1124,7 +1124,7 @@ extern "C" void main_render_draw_message_screen(const wchar_t *text)
     c_view::end();
 }
 
-// @address 0x451168 main_render_draw_loading_screen
+// @address 0x467f80 main_render_draw_loading_screen
 extern "C" void main_render_draw_loading_screen()
 {
     if (g_thread_owning_device.value != g_registered_thread_index || g_main_render_loading_globals.owner_thread != g_registered_thread_index)
@@ -1150,8 +1150,8 @@ extern "C" void main_render_draw_loading_screen()
     chud_loading_draw_screen(g_main_render_loading_globals.chud_loading_screen_header, fade * field_of_view, clip.near_plane, clip.far_plane,
         g_main_render_loading_globals.smoothed_progress, &position, &direction);
 }
-// @address 0x1104 ??_7c_simple_tag_resource_predictor@@6B@
-// @address 0x3e1b4 ??_7c_demand_collector_visitor@@6B@
+// @address 0x10f4 ??_7c_simple_tag_resource_predictor@@6B@
+// @address 0x3e7bc ??_7c_demand_collector_visitor@@6B@
 namespace {
 __forceinline void main_render_first_person_get_render_info(long user_index, s_main_render_first_person_render_info *info)
 {
@@ -1219,7 +1219,7 @@ __forceinline unsigned long main_render_pvs_iterator_bsp_mask(const c_pvs_cluste
     return mask;
 }
 }
-// @address 0x13fb68 ?demand_callback@c_main_render_demand_callback@@UAAXJPAVc_tag_resource_demand_collector@@@Z
+// @address 0x14fbd8 ?demand_callback@c_main_render_demand_callback@@UAAXJPAVc_tag_resource_demand_collector@@@Z
 void c_main_render_demand_callback::demand_callback(long demand_type, c_tag_resource_demand_collector *collector)
 {
     if (!g_active_structure_bsp_mask)
@@ -1352,7 +1352,7 @@ void c_main_render_demand_callback::demand_callback(long demand_type, c_tag_reso
                     case 9:
                         break;
                     default:
-                        // match: 0x13fb68: unreachable hint omits dead branch check
+                        // match: 0x14fbd8: unreachable hint omits dead branch check
                         __assume(0);
                     }
                 }
@@ -1364,7 +1364,7 @@ static __forceinline void main_render_get_target_display_vblank_index(__int64 *t
 {
     memcpy(target, &g_main_time_globals->target_vblank_index, sizeof(*target));
 }
-// @address 0x142558 ?main_render@@YAXXZ
+// @address 0x1525c8 ?main_render@@YAXXZ
 void main_render()
 {
     int render_frame = 1;
@@ -1425,7 +1425,7 @@ static __forceinline bool main_render_optional_handle(long handle) { return c_ta
 class c_tag_resource_controller_page_table_io_listener;
 
 
-// @address 0x140640 main_render_process_demanded_resources
+// @address 0x1506b0 main_render_process_demanded_resources
 extern "C" void main_render_process_demanded_resources(s_main_render_resource_controller *controller, const s_main_render_deferred_flags *requested,
     s_main_render_address_interface *address, c_tag_resource_controller_page_table_io_listener *listener, bool *load)
 {
@@ -1497,7 +1497,7 @@ static __forceinline bool main_render_page_has_io(s_tag_resource_page_datum *pag
     return io_references == 1 || io_references == 3;
 }
 
-// @address 0x140de8 main_render_process_demanded_resource
+// @address 0x150e58 main_render_process_demanded_resource
 extern "C" void main_render_process_demanded_resource(s_main_render_resource_controller *controller, long external_handle, long optional,
     s_main_render_address_interface *address, c_tag_resource_controller_page_table_io_listener *listener, bool *load)
 {
@@ -1550,15 +1550,15 @@ extern "C" void main_render_process_demanded_resource(s_main_render_resource_con
     }
 }
 
-// @address 0x72cdcb g_water_interaction_enabled
-// @address 0x73a184 g_main_render_shader_state
+// @address 0x74cdcb g_water_interaction_enabled
+// @address 0x75a184 g_main_render_shader_state
 
 static __forceinline bool main_render_water_interaction_recent(long last_water_interaction)
 {
     return last_water_interaction != -1 && game_time_globals->time - last_water_interaction < 300;
 }
 
-// @address 0x20d7c0 ?main_render_game@@YAXXZ
+// @address 0x21e000 ?main_render_game@@YAXXZ
 void main_render_game()
 {
     unsigned long lock = _internal_halt_render_thread_and_lock_resources("..\\main\\main_render.cpp", 835);

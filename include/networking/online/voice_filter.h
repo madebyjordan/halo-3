@@ -2,7 +2,7 @@
 #define NETWORKING_ONLINE_VOICE_FILTER_H
 
 typedef long (*voice_queue_get_effect_version_proc)(void *effect, unsigned long *version, unsigned long *platform);
-// @address 0x8c43e8 g_voice_queue_get_effect_version
+// @address 0x8e6444 g_voice_queue_get_effect_version
 #if defined(_MSC_VER) && !defined(__clang__)
 extern "C" { extern voice_queue_get_effect_version_proc g_voice_queue_get_effect_version; }
 #endif

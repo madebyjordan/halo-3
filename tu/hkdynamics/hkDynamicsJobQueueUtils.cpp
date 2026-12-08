@@ -18,7 +18,7 @@
 #include "phys/phys_island.h"
 #include "phys/phys_vel_accum.h"
 #include "phys/phys_constraint_query_in_world.h"
-// @address 0x663190 ?set_capacity@?$phys_queue@Ujob_queue_entry@phys_job_queue@@@@QAAXH@Z
+// @address 0x6794b0 ?set_capacity@?$phys_queue@Ujob_queue_entry@phys_job_queue@@@@QAAXH@Z
 
 template <class T> class phys_array;
 struct phys_dma_utils {
@@ -37,11 +37,11 @@ struct phys_dma_utils {
         *dst_main_mem = value;
     }
 };
-// @address 0x662348 ?upload_open_jobs@@YAXPBUphys_build_jacobian_task_header@@0@Z
+// @address 0x678668 ?upload_open_jobs@@YAXPBUphys_build_jacobian_task_header@@0@Z
 void upload_open_jobs(const phys_build_jacobian_task_header *header, const phys_build_jacobian_task_header *original_header)
 {
 }
-// @address 0x662350 ?pop_dynamics_job@phys_job_queue_util@@SA?AW4job_pop_result@phys_job_queue@@AAV3@PAUjob_queue_dynamic_data@3@AAUjob_queue_entry@3@2@Z
+// @address 0x678670 ?pop_dynamics_job@phys_job_queue_util@@SA?AW4job_pop_result@phys_job_queue@@AAV3@PAUjob_queue_dynamic_data@3@AAUjob_queue_entry@3@2@Z
 phys_job_queue::job_pop_result phys_job_queue_util::pop_dynamics_job(
     phys_job_queue &queue, phys_job_queue::job_queue_dynamic_data *data, phys_job_queue::job_queue_entry &job_in, phys_job_queue::job_queue_entry &next_job_out)
 {
@@ -117,7 +117,7 @@ phys_job_queue::job_pop_result phys_job_queue_util::pop_dynamics_job(
     }
     return phys_job_queue::JOB_QUEUE_POP_ENTRY;
 }
-// @address 0x662730 ?spawn_build_jacobian_jobs@@YAXABVphys_dynamics_job@@ABUphys_build_jacobian_task_header@@AAVphys_job_queue@@PAUjob_queue_dynamic_data@3@AAUjob_queue_entry_input@3@@Z
+// @address 0x678a50 ?spawn_build_jacobian_jobs@@YAXABVphys_dynamics_job@@ABUphys_build_jacobian_task_header@@AAVphys_job_queue@@PAUjob_queue_dynamic_data@3@AAUjob_queue_entry_input@3@@Z
 void spawn_build_jacobian_jobs(const phys_dynamics_job &src_job, const phys_build_jacobian_task_header &header,
     phys_job_queue &queue, phys_job_queue::job_queue_dynamic_data *data, phys_job_queue::job_queue_entry_input &input)
 {
@@ -126,7 +126,7 @@ void spawn_build_jacobian_jobs(const phys_dynamics_job &src_job, const phys_buil
     input.m_job_priority = 0;
     input.m_job_thread_type = 0;
 }
-// @address 0x662790 ?allocate@phys_agent_sector_header@@SAPAU1@H@Z
+// @address 0x678ab0 ?allocate@phys_agent_sector_header@@SAPAU1@H@Z
 phys_agent_sector_header *phys_agent_sector_header::allocate(int job_count)
 {
     int size = get_sector_allocated_size(job_count);
@@ -138,7 +138,7 @@ phys_agent_sector_header *phys_agent_sector_header::allocate(int job_count)
         job_infos[i] = new sector_job_info();
     return header;
 }
-// @address 0x662888 ??0phys_mt_thread_state@@QAA@PAVphys_world@@PAVphys_multithreaded_simulation@@W4worker_thread_kind@phys_job_queue@@@Z
+// @address 0x678ba8 ??0phys_mt_thread_state@@QAA@PAVphys_world@@PAVphys_multithreaded_simulation@@W4worker_thread_kind@phys_job_queue@@@Z
 phys_mt_thread_state::phys_mt_thread_state(phys_world *world, phys_multithreaded_simulation *simulation,
     phys_job_queue::worker_thread_kind type)
 {
@@ -148,7 +148,7 @@ phys_mt_thread_state::phys_mt_thread_state(phys_world *world, phys_multithreaded
     m_collision_input = *world->m_collision_input;
     m_constraint_query_in.set(*world);
 }
-// @address 0x662950 ?deallocate@phys_agent_sector_header@@QAAXXZ
+// @address 0x678c70 ?deallocate@phys_agent_sector_header@@QAAXXZ
 void phys_agent_sector_header::deallocate()
 {
     sector_job_info **job_infos = m_job_info;
@@ -161,7 +161,7 @@ void phys_agent_sector_header::deallocate()
     phys_thread_memory &memory = phys_thread_memory::get_singleton_instance();
     memory.free_chunk(this, size, PHYS_MEM_DYNAMICS);
 }
-// @address 0x662a38 ?spawn_split_island_job@@YAXPBVphys_dynamics_job@@ABUphys_build_jacobian_task_header@@AAVphys_job_queue@@PAUjob_queue_dynamic_data@3@@Z
+// @address 0x678d58 ?spawn_split_island_job@@YAXPBVphys_dynamics_job@@ABUphys_build_jacobian_task_header@@AAVphys_job_queue@@PAUjob_queue_dynamic_data@3@@Z
 __forceinline void spawn_split_island_job(const phys_dynamics_job *src_job, const phys_build_jacobian_task_header &header,
     phys_job_queue &queue, phys_job_queue::job_queue_dynamic_data *data)
 {
@@ -170,7 +170,7 @@ __forceinline void spawn_split_island_job(const phys_dynamics_job *src_job, cons
         data->m_job_queue[0].enqueue_front(split_job.as_job_queue_entry());
     }
 }
-// @address 0x662a90 ?finish_dynamics_job@phys_job_queue_util@@SA?AW4job_creation_status@phys_job_queue@@AAV3@PAUjob_queue_dynamic_data@3@ABUjob_queue_entry@3@AAUjob_queue_entry_input@3@@Z
+// @address 0x678db0 ?finish_dynamics_job@phys_job_queue_util@@SA?AW4job_creation_status@phys_job_queue@@AAV3@PAUjob_queue_dynamic_data@3@ABUjob_queue_entry@3@AAUjob_queue_entry_input@3@@Z
 phys_job_queue::job_creation_status phys_job_queue_util::finish_dynamics_job(
     phys_job_queue &queue, phys_job_queue::job_queue_dynamic_data *data, const phys_job_queue::job_queue_entry &job_in,
         phys_job_queue::job_queue_entry_input &new_job_created)
@@ -368,7 +368,7 @@ template <> void phys_queue<phys_job_queue::job_queue_entry>::set_capacity(int w
     }
 }
 
-// @address 0x663288 ?enqueue_front@?$phys_queue@Ujob_queue_entry@phys_job_queue@@@@QAAXABUjob_queue_entry@phys_job_queue@@@Z
+// @address 0x6795a8 ?enqueue_front@?$phys_queue@Ujob_queue_entry@phys_job_queue@@@@QAAXABUjob_queue_entry@phys_job_queue@@@Z
 template <> void phys_queue<struct phys_job_queue::job_queue_entry>::enqueue_front(struct phys_job_queue::job_queue_entry const &p0)
 {
     if (m_used_count >= m_small_capacity) {

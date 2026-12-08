@@ -1,14 +1,14 @@
 // networkinglibxbox/transport_endpoint_winsock.obj: from the records 0x8f1c0 0x441e18 0x441ea8 0x441f68 0x441fe8 0x4420b8 0x442190 0x442260 0x442360 0x442520 0x4425f8 0x4426a8
 // @flags /TP /O2 /J /Oc
-// @address 0x441f68 ?transport_endpoint_disconnect@@YAXPAUtransport_endpoint@@@Z
-// @address 0x442190 ?transport_endpoint_writeable@@YA_NPAUtransport_endpoint@@@Z
-// @address 0x441e18 ?transport_endpoint_create@@YAPAUtransport_endpoint@@W4e_transport_type@@@Z
-// @address 0x441ea8 ?transport_endpoint_set_blocking@@YA_NPAUtransport_endpoint@@_N@Z
-// @address 0x442520 ?transport_endpoint_create_socket@@YA_NPAUtransport_endpoint@@PBUtransport_address@@@Z
-// @address 0x4425f8 ?transport_endpoint_get_socket_address@@YA_NPBUtransport_address@@PAJQAE@Z
-// @address 0x441fe8 transport_endpoint_read
-// @address 0x442360 transport_endpoint_async_is_connected
-// @address 0x58e5c0 memset
+// @address 0x458d48 ?transport_endpoint_disconnect@@YAXPAUtransport_endpoint@@@Z
+// @address 0x458f70 ?transport_endpoint_writeable@@YA_NPAUtransport_endpoint@@@Z
+// @address 0x458bf8 ?transport_endpoint_create@@YAPAUtransport_endpoint@@W4e_transport_type@@@Z
+// @address 0x458c88 ?transport_endpoint_set_blocking@@YA_NPAUtransport_endpoint@@_N@Z
+// @address 0x459300 ?transport_endpoint_create_socket@@YA_NPAUtransport_endpoint@@PBUtransport_address@@@Z
+// @address 0x4593d8 ?transport_endpoint_get_socket_address@@YA_NPBUtransport_address@@PAJQAE@Z
+// @address 0x458dc8 transport_endpoint_read
+// @address 0x459140 transport_endpoint_async_is_connected
+// @address 0x5a4760 memset
 #define NOD3D
 #include <xtl.h>
 #include "cseries/crt_xdk.h"
@@ -335,8 +335,8 @@ bool transport_endpoint_get_socket_address(const transport_address *address, lon
 }
 
 
-// @address 0x4426a8 transport_endpoint_get_transport_address
-// match: 0x4426a8: pointer __restrict qualifier prevents alias reload
+// @address 0x459488 transport_endpoint_get_transport_address
+// match: 0x459488: pointer __restrict qualifier prevents alias reload
 bool transport_endpoint_get_transport_address(long socket_address_length, const unsigned char *const socket_address, transport_address *__restrict address)
 {
     bool success = false;

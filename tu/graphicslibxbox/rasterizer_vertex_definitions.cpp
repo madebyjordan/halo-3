@@ -1,18 +1,18 @@
 // graphicslibxbox/rasterizer_vertex_definitions.obj: from the records 0x46af10
 // @flags /TP /O2
-// @address 0x46af10 ?rasterizer_vertex_get_stride_from_declaration@@YAEPBUrasterizer_vertex_declaration@@@Z
+// @address 0x481d90 ?rasterizer_vertex_get_stride_from_declaration@@YAEPBUrasterizer_vertex_declaration@@@Z
 
 /* The byte size of a vertex declaration: the sum of its register mappings' sizes up to the terminator (-1); a
    mapping with attribute -2 is padding whose size is its format byte. */
 
 #include "rasterizer/rasterizer_vertex_definitions.h"
 
-// @address 0x24a0c k_vertex_semantic_usages
-// @rdata 0x82024a0c..0x82024a44
+// @address 0x24a6c k_vertex_semantic_usages
+// @rdata 0x82024a6c..0x82024aa4
 const unsigned long k_vertex_semantic_usages[14] = { 0, 2, 1, 5, 3, 7, 6, 5, 10, 10, 0, 3, 2, 1 };
 // @rdata-end
 
-// @address 0x730580 g_rasterizer_vertex_buffer_declarations
+// @address 0x750580 g_rasterizer_vertex_buffer_declarations
 rasterizer_vertex_declaration g_rasterizer_vertex_buffer_declarations[30] = {
     { 0, { { -1 } } },
     { 1, { { 0, 2, 0, 0 }, { 3, 1, 5, 0 }, { 4, 14, 3, 0 }, { 6, 14, 6, 0 }, { 5, 14, 7, 0 }, { -1 } } },
@@ -77,7 +77,7 @@ static __forceinline unsigned char vertex_type_size(signed char type)
     size = 8;
     break;
   default:
-    // match: 0x46af10: unreachable hint omits dead branch check
+    // match: 0x481d90: unreachable hint omits dead branch check
     __assume(0);
   }
   return size;

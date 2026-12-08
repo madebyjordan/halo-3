@@ -54,7 +54,7 @@ struct s_player_appearance {
     };
 };
 
-// match: 0x1b8750: the typed helper preserves the out-of-line appearance clear.
+// match: 0x1c86b0: the typed helper preserves the out-of-line appearance clear.
 static __forceinline void player_appearance_initialize(s_player_appearance *appearance)
 {
     memset(appearance, 0, sizeof(*appearance));

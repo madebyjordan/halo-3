@@ -8,12 +8,12 @@
 #include "phys/phys_dynamics.h"
 #include "phys/phys_collision_input.h"
 #include "phys/phys_swept_transform_util.h"
-// @address 0x639da8 ?commit_potential@phys_simplex_agent@@UAAXG@Z
-// @address 0x639e38 ??0phys_simplex_agent@@IAA@ABVphys_collision_proxy@@0PAVphys_contact_manager@@@Z
-// @address 0x639e80 ?create_simplex_agent@phys_simplex_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
-// @address 0x639f28 ?register_agent@phys_simplex_agent@@SAXPAVphys_dispatcher@@@Z
-// @address 0x639d60 ?bridge_remove_point@phys_simplex_agent@@UAAXG@Z
-// @address 0x639df0 ?mark_zombie_entry@phys_simplex_agent@@UAAXG@Z
+// @address 0x64ffa8 ?commit_potential@phys_simplex_agent@@UAAXG@Z
+// @address 0x650038 ??0phys_simplex_agent@@IAA@ABVphys_collision_proxy@@0PAVphys_contact_manager@@@Z
+// @address 0x650080 ?create_simplex_agent@phys_simplex_agent@@SAPAVphys_agent@@ABVphys_collision_proxy@@0ABUphys_collision_input@@PAVphys_contact_manager@@@Z
+// @address 0x650128 ?register_agent@phys_simplex_agent@@SAXPAVphys_dispatcher@@@Z
+// @address 0x64ff60 ?bridge_remove_point@phys_simplex_agent@@UAAXG@Z
+// @address 0x64fff0 ?mark_zombie_entry@phys_simplex_agent@@UAAXG@Z
 
 #include "phys/phys_simplex_manifold_util.h"
 #include "phys/phys_simplex_manifold.h"
@@ -26,7 +26,7 @@
 #include "phys/phys_memory_class.h"
 #include "phys/phys_statistics_collector.h"
 #include "phys/phys_thread_memory.h"
-// @address 0x6126c0 ?set_mul_inverse_mul@phys_transform@@QAAXABV1@0@Z
+// @address 0x6288c0 ?set_mul_inverse_mul@phys_transform@@QAAXABV1@0@Z
 extern "C" {
 }
 #include "phys/phys_iterative_linear_cast_agent.h"
@@ -34,7 +34,7 @@ extern "C" {
 #include "phys/phys_dispatcher.h"
 #include "phys/phys_simplex_agent.h"
 
-// @address 0x639d10 ?cleanup@phys_simplex_agent@@UAAXAAVphys_constraint_owner@@@Z
+// @address 0x64ff10 ?cleanup@phys_simplex_agent@@UAAXAAVphys_constraint_owner@@@Z
 void phys_simplex_agent::cleanup(phys_constraint_owner &owner)
 {
     phys_simplex_manifold_cleanup(&m_box_manifold, m_contact_manager, owner);
@@ -81,7 +81,7 @@ void phys_simplex_agent::mark_zombie_entry(unsigned short bounding_contact_point
     }
 }
 
-// match: 0x639e80: inline expands the constructor into createGskfAgent; out of line it calls it (28 bytes shorter)
+// match: 0x650080: inline expands the constructor into createGskfAgent; out of line it calls it (28 bytes shorter)
 #if defined(_XBOX) && !defined(__clang__)
 inline phys_simplex_agent::phys_simplex_agent(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     phys_contact_manager *pair_contact_manager)
@@ -117,7 +117,7 @@ void phys_simplex_agent::register_agent(phys_dispatcher *dispatcher)
     dispatcher->register_collision_agent(dispatcher_agent_funcs, PHYS_SHAPE_CONVEX, PHYS_SHAPE_CONVEX);
 }
 
-// @address 0x639f90 ?process_collision_no_sweep@phys_simplex_agent@@IAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x650190 ?process_collision_no_sweep@phys_simplex_agent@@IAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_simplex_agent::process_collision_no_sweep(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_process_collision_input &input, phys_process_collision_output &output)
 {
@@ -142,7 +142,7 @@ void phys_simplex_agent::process_collision_no_sweep(const phys_collision_proxy &
 }
 
 
-// @address 0x63a010 ?process_collision@phys_simplex_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
+// @address 0x650210 ?process_collision@phys_simplex_agent@@UAAXABVphys_collision_proxy@@0ABUphys_process_collision_input@@AAUphys_process_collision_output@@@Z
 void phys_simplex_agent::process_collision(const phys_collision_proxy &agent_body_a, const phys_collision_proxy &agent_body_b,
     const phys_process_collision_input &input, phys_process_collision_output &output)
 {

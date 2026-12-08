@@ -32,26 +32,26 @@
 #include "interface/game_tag_parser.h"
 #include "interface/gui_widget.h"
 
-// @address 0x4c6bf8 ?initialize@c_gui_screen_pregame_lobby_theater@@UAAXXZ
-// @address 0x4c7170 ?handle_list_item_chosen@c_gui_screen_pregame_lobby_theater@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
-// @address 0x4c72b0 gui_screen_pregame_lobby_theater_get_film_name
-// @address 0x4c7338 gui_screen_pregame_lobby_theater_get_map_name
-// @address 0x1bfeb8 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x483240 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
-// @address 0x486578 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
-// @address 0x4f2520 ?handle_list_item_chosen@c_gui_screen_pregame_lobby@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
-// @address 0x486f08 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
-// @address 0x4f0a18 ?initialize@c_gui_screen_pregame_lobby@@UAAXXZ
-// @address 0x487450 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
-// @address 0x4874c0 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
-// @address 0x3b5178 ?user_interface_game_settings_get_game_variant@@YAPBVc_game_variant@@XZ
-// @address 0x484760 user_interface_get_timespan_string
-// @address 0x54084 k_theater_film_name_tag
-// @address 0x540ac k_theater_map_name_tag
-// @address 0x540d4 k_theater_film_map_title_tag
-// @address 0x540fc k_theater_film_duration_tag
-// @rdata 0x82054084..0x82054138
+// @address 0x4ded58 ?initialize@c_gui_screen_pregame_lobby_theater@@UAAXXZ
+// @address 0x4df2d0 ?handle_list_item_chosen@c_gui_screen_pregame_lobby_theater@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4df410 gui_screen_pregame_lobby_theater_get_film_name
+// @address 0x4df498 gui_screen_pregame_lobby_theater_get_map_name
+// @address 0x1cfd40 ?set@?$c_static_wchar_string@$0EAA@@@QAAXPB_W@Z
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x49a518 ??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z
+// @address 0x49d848 ?get_render_window@c_gui_screen_widget@@QAA?AW4e_window_index@@XZ
+// @address 0x50c3b8 ?handle_list_item_chosen@c_gui_screen_pregame_lobby@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x49e1d8 ?add_game_tag_parser@c_gui_screen_widget@@IAAXPAVc_game_tag_parser@@@Z
+// @address 0x50a8a8 ?initialize@c_gui_screen_pregame_lobby@@UAAXXZ
+// @address 0x49e720 ?parse_tag@c_magic_string_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z
+// @address 0x49e790 ?get_magic_string@c_magic_string_game_tag_parser@@UAA_NPA_WJ@Z
+// @address 0x3cb590 ?user_interface_game_settings_get_game_variant@@YAPBVc_game_variant@@XZ
+// @address 0x49ba10 user_interface_get_timespan_string
+// @address 0x54e38 k_theater_film_name_tag
+// @address 0x54e60 k_theater_map_name_tag
+// @address 0x54e88 k_theater_film_map_title_tag
+// @address 0x54eb0 k_theater_film_duration_tag
+// @rdata 0x82054e38..0x82054ee8
 extern "C" {
 const wchar_t k_theater_film_name_tag[] = {
     '<', 'l', 'o', 'b', 'b', 'y', '-', 't', 'h', 'e', 'a', 't', 'e', 'r', '-', 'f', 'i', 'l', 'm', 0
@@ -68,7 +68,7 @@ const wchar_t k_theater_film_duration_tag[] = {
 }
 // @rdata-end
 
-// @address 0x4c6ba8 ?get_start_status_text@c_gui_screen_pregame_lobby_theater@@UAAJ_N@Z
+// @address 0x4ded08 ?get_start_status_text@c_gui_screen_pregame_lobby_theater@@UAAJ_N@Z
 long c_gui_screen_pregame_lobby_theater::get_start_status_text(bool is_leader)
 {
     if (is_leader)
@@ -76,19 +76,19 @@ long c_gui_screen_pregame_lobby_theater::get_start_status_text(bool is_leader)
     return _pregame_lobby_theater_string_options_member_theater;
 }
 
-// @address 0x4c6bc8 ?get_lobby_header@c_gui_screen_pregame_lobby_theater@@UAAJXZ
+// @address 0x4ded28 ?get_lobby_header@c_gui_screen_pregame_lobby_theater@@UAAJXZ
 long c_gui_screen_pregame_lobby_theater::get_lobby_header()
 {
     return _pregame_lobby_theater_string_header_theater;
 }
 
-// @address 0x4c6bd8 ?get_lobby_title@c_gui_screen_pregame_lobby_theater@@UAAJXZ
+// @address 0x4ded38 ?get_lobby_title@c_gui_screen_pregame_lobby_theater@@UAAJXZ
 long c_gui_screen_pregame_lobby_theater::get_lobby_title()
 {
     return _pregame_lobby_theater_string_title_theater;
 }
 
-// @address 0x4c6be8 ?get_start_button_name@c_gui_screen_pregame_lobby_theater@@UAAJXZ
+// @address 0x4ded48 ?get_start_button_name@c_gui_screen_pregame_lobby_theater@@UAAJXZ
 long c_gui_screen_pregame_lobby_theater::get_start_button_name()
 {
     return _pregame_lobby_theater_string_start_theater;
@@ -185,7 +185,7 @@ bool gui_screen_pregame_lobby_theater_get_map_name(void *context, wchar_t *outpu
     return result;
 }
 
-// @address 0x4c7440 gui_screen_pregame_lobby_theater_get_film_duration
+// @address 0x4df5a0 gui_screen_pregame_lobby_theater_get_film_duration
 bool gui_screen_pregame_lobby_theater_get_film_duration(void *context, wchar_t *output, long capacity)
 {
     (void)context;
@@ -215,7 +215,7 @@ static __forceinline void gui_screen_pregame_lobby_theater_delete_data(c_gui_dat
     user_interface_free(data);
 }
 
-// @address 0x4c6d78 ?initialize_datasource@c_gui_screen_pregame_lobby_theater@@UAAXXZ
+// @address 0x4deed8 ?initialize_datasource@c_gui_screen_pregame_lobby_theater@@UAAXXZ
 void c_gui_screen_pregame_lobby_theater::initialize_datasource()
 {
     c_gui_screen_pregame_lobby::initialize_datasource();
@@ -241,7 +241,7 @@ static __forceinline void gui_screen_pregame_lobby_theater_set_widget_visible(
         widget->set_visible(visible);
 }
 
-// @address 0x4c6e58 ?update@c_gui_screen_pregame_lobby_theater@@UAAXK@Z
+// @address 0x4defb8 ?update@c_gui_screen_pregame_lobby_theater@@UAAXK@Z
 void c_gui_screen_pregame_lobby_theater::update(unsigned long milliseconds)
 {
     c_gui_data *film_data = 0;

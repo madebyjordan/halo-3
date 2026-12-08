@@ -93,14 +93,14 @@ struct utf8;
 struct s_network_globals;
 struct s_network_session_host_owner;
 
-// @address 0x3a1660 ?leaving_session@c_network_session@@QBA_NXZ
-// @address 0x3b1ff8 ?user_interface_squad_get_join_permission@@YA?AW4e_squad_join_permission@@XZ
-// @address 0x3a2818 user_interface_leave_squad
-// @address 0x46cb28 ?user_interface_get_session_game_mode@@YA?AW4e_session_game_mode@@XZ
-// @address 0x8c7e8 ?user_interface_squad_exists@@YA_NXZ
-// @address 0x3b5178 ?user_interface_game_settings_get_game_variant@@YAPBVc_game_variant@@XZ
-// @address 0x211560 user_interface_session_get_player_profile_summary
-// @address 0x478e48 ?user_interface_create_new_squad@@YAXW4e_network_session_class@@@Z
+// @address 0x3b74e0 ?leaving_session@c_network_session@@QBA_NXZ
+// @address 0x3c8408 ?user_interface_squad_get_join_permission@@YA?AW4e_squad_join_permission@@XZ
+// @address 0x3b8698 user_interface_leave_squad
+// @address 0x483a08 ?user_interface_get_session_game_mode@@YA?AW4e_session_game_mode@@XZ
+// @address 0x9c770 ?user_interface_squad_exists@@YA_NXZ
+// @address 0x3cb590 ?user_interface_game_settings_get_game_variant@@YAPBVc_game_variant@@XZ
+// @address 0x4942d0 user_interface_session_get_player_profile_summary
+// @address 0x48fdc0 ?user_interface_create_new_squad@@YAXW4e_network_session_class@@@Z
 
 
 static __forceinline int game_mode(void)
@@ -120,7 +120,7 @@ bool user_interface_squad_exists(void)
   return result;
 }
 
-// @address 0x211560 user_interface_session_get_player_profile_summary
+// @address 0x4942d0 user_interface_session_get_player_profile_summary
 
 bool user_interface_session_get_player_profile_summary(e_controller_index controller_index,
     s_player_profile_summary *out)
@@ -151,7 +151,7 @@ bool user_interface_session_get_player_profile_summary(e_controller_index contro
         {
           if (out != 0)
           {
-            // match: 0x211560: lets the five player_data loads issue before the stores to out; without it each lwz waits on the previous stw
+            // match: 0x4942d0: lets the five player_data loads issue before the stores to out; without it each lwz waits on the previous stw
             s_player_profile_summary *__restrict o = out;
             o->global_rank = player_data->host.global_rank;
             o->global_grade = player_data->host.global_grade;
@@ -193,7 +193,7 @@ inline bool c_network_session::leaving_session() const
   return leaving;
 }
 
-// @address 0x24a688 ?established@c_network_session@@QBA_NXZ
+// @address 0x25bac0 ?established@c_network_session@@QBA_NXZ
 
 extern "C" void user_interface_leave_squad(unsigned char leave_reason)
 {
@@ -227,7 +227,7 @@ static __forceinline bool user_interface_session_in_squad_session(s_network_sess
   return result;
 }
 
-// @address 0x3b10e0 ?user_interface_squad_set_start_mode@@YA_NW4e_network_game_start_mode@@@Z
+// @address 0x3c74f0 ?user_interface_squad_set_start_mode@@YA_NW4e_network_game_start_mode@@@Z
 bool user_interface_squad_set_start_mode(enum e_network_game_start_mode value)
 {
   bool result = false;
@@ -267,7 +267,7 @@ static __forceinline bool user_interface_session_film_ready(const c_network_sess
   return (unsigned long)s->current_local_state() >= 4 && (unsigned long)s->current_local_state() < 10;
 }
 
-// @address 0x3b5238 ?user_interface_game_settings_get_film@@YAPBUs_saved_film_description@@XZ
+// @address 0x3cb650 ?user_interface_game_settings_get_film@@YAPBUs_saved_film_description@@XZ
 struct s_saved_film_description const * user_interface_game_settings_get_film(void)
 {
   char *result = 0;
@@ -287,7 +287,7 @@ struct s_saved_film_description const * user_interface_game_settings_get_film(vo
   return (s_saved_film_description const *)result;
 }
 
-// @address 0x3b52f8 user_interface_game_settings_try_and_get_map_variant
+// @address 0x3cb710 user_interface_game_settings_try_and_get_map_variant
 char *user_interface_game_settings_try_and_get_map_variant(void)
 {
   char *result = 0;
@@ -307,7 +307,7 @@ char *user_interface_game_settings_try_and_get_map_variant(void)
   return result;
 }
 
-// @address 0x46b2b8 user_interface_group_exists
+// @address 0x482138 user_interface_group_exists
 bool user_interface_group_exists(void)
 {
   bool result = false;
@@ -332,7 +332,7 @@ e_network_join_refuse_reason user_interface_squad_is_joinable(void)
   return reason;
 }
 
-// @address 0x46b3b8 user_interface_remote_squad_is_joinable
+// @address 0x482238 user_interface_remote_squad_is_joinable
 bool user_interface_remote_squad_is_joinable(const s_network_squad_status_data *squad)
 {
   bool result = false;
@@ -402,7 +402,7 @@ bool user_interface_squad_is_booting_allowed(void)
   return result;
 }
 
-// @address 0x46b750 user_interface_squad_get_join_mode
+// @address 0x4825d0 user_interface_squad_get_join_mode
 long user_interface_squad_get_join_mode(void)
 {
   switch (user_interface_squad_get_join_permission()) {
@@ -415,7 +415,7 @@ long user_interface_squad_get_join_mode(void)
   case _squad_join_permission_closed:
     return 3;
   default:
-    // match: 0x46b750: without it a cmplwi 3 / bgt range check guards the join-permission jump table
+    // match: 0x4825d0: without it a cmplwi 3 / bgt range check guards the join-permission jump table
     __assume(0);
   }
 }
@@ -523,7 +523,7 @@ long user_interface_squad_get_player_at_local_controller(e_controller_index cont
   return player_index;
 }
 
-// @address 0x46bd20 ?user_interface_session_get_player_at_local_controller@@YAJW4e_controller_index@@@Z
+// @address 0x482ba0 ?user_interface_session_get_player_at_local_controller@@YAJW4e_controller_index@@@Z
 long user_interface_session_get_player_at_local_controller(enum e_controller_index controller_index)
 {
   long player_index = -1;
@@ -596,7 +596,7 @@ bool user_interface_group_is_local_player(long player_index)
   return result;
 }
 
-// @address 0x46c170 user_interface_session_is_local_peer_player
+// @address 0x482ff0 user_interface_session_is_local_peer_player
 extern "C" bool user_interface_session_is_local_peer_player(long player_index)
 {
   bool result = false;
@@ -610,7 +610,7 @@ extern "C" bool user_interface_session_is_local_peer_player(long player_index)
   return result;
 }
 
-// @address 0x46c1f8 user_interface_session_is_silver_or_gold_live
+// @address 0x483078 user_interface_session_is_silver_or_gold_live
 extern "C" __int64 user_interface_session_is_silver_or_gold_live(long player_index)
 {
   __int64 result = -1;
@@ -623,7 +623,7 @@ extern "C" __int64 user_interface_session_is_silver_or_gold_live(long player_ind
   return result;
 }
 
-// @address 0x46c298 user_interface_group_get_player_index
+// @address 0x483118 user_interface_group_get_player_index
 long user_interface_group_get_player_index(const s_player_identifier *identifier)
 {
   long result = -1;
@@ -677,7 +677,7 @@ bool user_interface_session_is_player_valid(long player_index)
   return valid;
 }
 
-// @address 0x46c698 user_interface_session_is_local_player
+// @address 0x483578 user_interface_session_is_local_player
 extern "C" const s_player_identifier *user_interface_session_is_local_player(long player_index)
 {
   user_interface_session_identifier_provider provider = network_session_interface_identifier_provider();
@@ -710,7 +710,7 @@ const s_player_identifier *user_interface_squad_get_player_identifier(long playe
   return result;
 }
 
-// @address 0x46c800 user_interface_session_player_get_usable_player_xuid
+// @address 0x4836e0 user_interface_session_player_get_usable_player_xuid
 extern "C" unsigned __int64 user_interface_session_player_get_usable_player_xuid(long player_index)
 {
   unsigned __int64 result = 0;
@@ -732,7 +732,7 @@ static __forceinline unsigned __int64 user_interface_session_membership_get_usab
     xuid = player->configuration.client.xuid;
   return xuid;
 }
-// @address 0x46c890 user_interface_session_get_player_xuid_if_usable
+// @address 0x483770 user_interface_session_get_player_xuid_if_usable
 extern "C" unsigned __int64 user_interface_session_get_player_xuid_if_usable(long player_index)
 {
   unsigned __int64 result = 0;
@@ -800,7 +800,7 @@ static __forceinline bool user_interface_session_get_membership(
   return result;
 }
 
-// @address 0x46c9d0 ?user_interface_session_get_player_data@@YAPBUs_player_configuration@@J@Z
+// @address 0x4838b0 ?user_interface_session_get_player_data@@YAPBUs_player_configuration@@J@Z
 const s_player_configuration *user_interface_session_get_player_data(long session_player_index)
 {
   const s_player_configuration *result = 0;
@@ -816,7 +816,7 @@ const s_player_configuration *user_interface_session_get_player_data(long sessio
   return result;
 }
 
-// @address 0x46beb0 user_interface_session_get_controller_index
+// @address 0x482d30 user_interface_session_get_controller_index
 long user_interface_session_get_controller_index(short player_index)
 {
   long result = -1;
@@ -867,7 +867,7 @@ e_session_game_mode user_interface_get_session_game_mode(void)
       result = 4;
       break;
     default:
-      // match: 0x46cb28: without it a cmplwi 17 / bgtlr range check guards the life-cycle-state jump table
+      // match: 0x483a08: without it a cmplwi 17 / bgtlr range check guards the life-cycle-state jump table
       __assume(0);
     }
   }
@@ -908,7 +908,7 @@ static __forceinline bool user_interface_session_peer_established(const s_networ
     result = true;
     break;
   default:
-    // match: 0x46ddd8: without it a cmplwi 10 / bgt range check guards the session-state jump table (every inlined caller)
+    // match: 0x484c58: without it a cmplwi 10 / bgt range check guards the session-state jump table (every inlined caller)
     __assume(0);
   }
   return result;
@@ -937,7 +937,7 @@ static __forceinline e_campaign_difficulty_level network_life_cycle_session_get_
   return difficulty;
 }
 }
-// @address 0x46d740 ?user_interface_game_settings_get_campaign_difficulty@@YA?AW4e_campaign_difficulty_level@@XZ
+// @address 0x484620 ?user_interface_game_settings_get_campaign_difficulty@@YA?AW4e_campaign_difficulty_level@@XZ
 e_campaign_difficulty_level user_interface_game_settings_get_campaign_difficulty()
 {
   e_campaign_difficulty_level difficulty = network_life_cycle_session_get_campaign_difficulty();
@@ -976,7 +976,7 @@ bool user_interface_interactive_session_is_group(void)
   return result;
 }
 
-// @address 0x46dc18 user_interface_interactive_session_is_squad
+// @address 0x484a98 user_interface_interactive_session_is_squad
 extern "C" bool user_interface_interactive_session_is_squad(void)
 {
   bool result = false;
@@ -986,7 +986,7 @@ extern "C" bool user_interface_interactive_session_is_squad(void)
   return result;
 }
 
-// @address 0x46dc78 user_interface_session_set_name
+// @address 0x484af8 user_interface_session_set_name
 bool user_interface_session_set_name(const wchar_t *name, const wchar_t *session_name)
 {
   if (network_globals.initialized) {
@@ -1003,19 +1003,19 @@ bool user_interface_session_set_name(const wchar_t *name, const wchar_t *session
   return false;
 }
 
-// @address 0x46ddd8 user_interface_squad_try_and_get_session
+// @address 0x484c58 user_interface_squad_try_and_get_session
 bool user_interface_squad_try_and_get_session(s_network_session **session)
 {
   return user_interface_session_in_squad_session(session) && user_interface_session_peer_established(*session);
 }
 
-// @address 0x46de58 user_interface_group_try_and_get_session
+// @address 0x484cd8 user_interface_group_try_and_get_session
 bool user_interface_group_try_and_get_session(s_network_session **session)
 {
   return user_interface_session_in_group_session(session) && user_interface_session_peer_established(*session);
 }
 
-// @address 0x46cbe0 ?user_interface_get_session_game_start_status@@YA?AW4e_session_game_start_status@@PAW4e_session_game_start_error@@PAK@Z
+// @address 0x483ac0 ?user_interface_get_session_game_start_status@@YA?AW4e_session_game_start_status@@PAW4e_session_game_start_error@@PAK@Z
 enum e_session_game_start_status user_interface_get_session_game_start_status(enum e_session_game_start_error * _sym_p0,
         unsigned long * players_out)
 {
@@ -1058,7 +1058,7 @@ bool user_interface_squad_set_map(e_campaign_id campaign_id, e_map_id map_id)
   return result;
 }
 
-// @address 0x46cf88 ?user_interface_session_parameters_are_valid_for_ui_game_mode@@YA_NPBVc_network_session_parameters@@@Z
+// @address 0x483e68 ?user_interface_session_parameters_are_valid_for_ui_game_mode@@YA_NPBVc_network_session_parameters@@@Z
 bool user_interface_session_parameters_are_valid_for_ui_game_mode(class c_network_session_parameters const * parameters)
 {
   bool valid = false;
@@ -1083,7 +1083,7 @@ bool user_interface_session_parameters_are_valid_for_ui_game_mode(class c_networ
   return valid;
 }
 
-// @address 0x46d040 user_interface_squad_can_user_join
+// @address 0x483f20 user_interface_squad_can_user_join
 // whether the local user user_index may take part: not while the squad refuses joins, not past the local player limit,
 // and not while the user's slot is in state 1
 bool user_interface_squad_can_user_join(long user_index)
@@ -1212,13 +1212,13 @@ bool user_interface_get_interactive_session(c_network_session **session)
   return result;
 }
 
-// @address 0x46dd68 user_interface_session_get_usable_player_xuid
+// @address 0x484be8 user_interface_session_get_usable_player_xuid
 bool user_interface_session_get_usable_player_xuid(c_network_session **session)
 {
   return user_interface_get_interactive_session(session) && (*session)->established();
 }
 
-// @address 0x46ded8 ?user_interface_session_get_player_index@@YAJPBUs_player_identifier@@PBVc_network_session@@@Z
+// @address 0x484d58 ?user_interface_session_get_player_index@@YAJPBUs_player_identifier@@PBVc_network_session@@@Z
 long user_interface_session_get_player_index(struct s_player_identifier const * identifier,
     class c_network_session const * session)
 {
@@ -1237,7 +1237,7 @@ long user_interface_session_get_player_index(struct s_player_identifier const * 
   return result;
 }
 
-// @address 0x478e48 ?user_interface_create_new_squad@@YAXW4e_network_session_class@@@Z
+// @address 0x48fdc0 ?user_interface_create_new_squad@@YAXW4e_network_session_class@@@Z
 
 static __forceinline long user_interface_controller_get_next_controller(long controller)
 {
@@ -1253,7 +1253,7 @@ static __forceinline long user_interface_controller_get_next_controller(long con
   return next;
 }
 
-// @address 0x46b1e0 user_interface_squad_restart
+// @address 0x482060 user_interface_squad_restart
 extern "C" int user_interface_squad_restart(int session_class)
 {
   network_life_cycle_end();
@@ -1327,7 +1327,7 @@ void user_interface_create_new_squad(e_network_session_class session_class)
   }
 }
 
-// @address 0x4f32f8 parse_xml_lobby_film_party_leader_requirement
+// @address 0x50d1c0 parse_xml_lobby_film_party_leader_requirement
 bool parse_xml_lobby_film_party_leader_requirement(void *context, wchar_t *output, long capacity)
 {
   bool success = false;
@@ -1344,7 +1344,7 @@ bool parse_xml_lobby_film_party_leader_requirement(void *context, wchar_t *outpu
   return success;
 }
 
-// @address 0x491158 user_interface_session_find_player_xuid
+// @address 0x4a83d0 user_interface_session_find_player_xuid
 
 extern "C" unsigned __int64 user_interface_session_find_player_xuid(const s_player_identifier *identifier)
 {
@@ -1356,7 +1356,7 @@ extern "C" unsigned __int64 user_interface_session_find_player_xuid(const s_play
     if (player_index != -1)
       result = user_interface_session_get_player_xuid_if_usable(player_index);
   }
-  // match: 0x491158: retain the existing compiler barrier across the optional XUID lookup.
+  // match: 0x4a83d0: retain the existing compiler barrier across the optional XUID lookup.
   void _ReadWriteBarrier(void);
   _ReadWriteBarrier();
   if (result == 0) {
@@ -1372,7 +1372,7 @@ extern "C" unsigned __int64 user_interface_session_find_player_xuid(const s_play
   return result;
 }
 
-// @address 0x46cf38 user_interface_squad_set_map_variant_with_verify
+// @address 0x483e18 user_interface_squad_set_map_variant_with_verify
 extern "C" unsigned char user_interface_squad_set_map_variant_with_verify(const c_map_variant *request)
 {
   bool enabled = network_squad_session_get_session_class() == _network_session_class_xbox_live && !request->m_built_in;
@@ -1395,7 +1395,7 @@ static __forceinline c_game_engine_base_variant *user_interface_session_game_wri
   return (c_game_engine_base_variant *)variant->m_variant_storage;
 }
 
-// match: 0x46e080: calling the converter directly merges the two map description buffers and shrinks the frame by 0x100.
+// match: 0x484f00: calling the converter directly merges the two map description buffers and shrinks the frame by 0x100.
 static __forceinline void user_interface_session_description_to_utf8(const wchar_t *source, char *destination)
 {
   wchar_string_to_utf8_string(source, destination, 128, 0);
@@ -1411,7 +1411,7 @@ static __forceinline void user_interface_session_map_description(c_map_variant *
 }
 extern "C"
 {
-  // @address 0x1710 k_user_interface_session_source_file
+  // @address 0x1700 k_user_interface_session_source_file
   const char k_user_interface_session_source_file[] = "..\\interface\\user_interface_session.cpp";
 }
 
@@ -1420,7 +1420,7 @@ static __forceinline void user_interface_session_post_verification_error(long er
   g_gui_error_manager.post_error_with_custom_message(error, 0, 0, static_cast<e_controller_index>(255), false, true);
 }
 
-// @address 0x46e080 user_interface_session_update_string_verification
+// @address 0x484f00 user_interface_session_update_string_verification
 extern "C" void user_interface_session_update_string_verification()
 {
   e_gui_game_mode mode = ::network_life_cycle_squad_session_get_ui_game_mode();
@@ -1568,7 +1568,7 @@ extern "C" void user_interface_session_update_string_verification()
   }
 }
 
-// @address 0x46d168 user_interface_squad_set_game_variant
+// @address 0x484048 user_interface_squad_set_game_variant
 extern "C" bool user_interface_squad_set_game_variant(const c_game_variant *source, bool enabled)
 {
   bool result;
@@ -1619,14 +1619,14 @@ extern "C" bool user_interface_squad_set_game_variant(const c_game_variant *sour
   return result;
 }
 
-// @address 0x46d358 user_interface_squad_set_game_variant_with_verify
+// @address 0x484238 user_interface_squad_set_game_variant_with_verify
 extern "C" bool user_interface_squad_set_game_variant_with_verify(const c_game_variant *variant)
 {
   bool enabled = network_squad_session_get_session_class() == _network_session_class_xbox_live &&
                  !(((const c_game_engine_base_variant *)variant->m_variant_storage)->m_flags.test(_base_variant_flags_built_in));
   return user_interface_squad_set_game_variant(variant, enabled);
 }
-// @address 0x46cd60 user_interface_squad_set_map_variant
+// @address 0x483c40 user_interface_squad_set_map_variant
 extern "C" unsigned char user_interface_squad_set_map_variant(const c_map_variant *source, bool enabled)
 {
   char utf8_description[128];
@@ -1681,7 +1681,7 @@ extern "C" unsigned char user_interface_squad_set_map_variant(const c_map_varian
   return result;
 }
 
-// @address 0x46d3a8 user_interface_squad_set_film
+// @address 0x484288 user_interface_squad_set_film
 extern "C" bool user_interface_squad_set_film(const s_saved_film_description *source, bool enabled)
 {
   bool result = false;
@@ -1743,7 +1743,7 @@ bool (c_network_session::*user_interface_session_leaving_session_ref())(void) co
   return &c_network_session::leaving_session;
 }
 
-// @address 0x46b578 ?user_interface_remote_squad_contains_local_peer@@YA_NPBUs_network_squad_status_data@@@Z
+// @address 0x4823f8 ?user_interface_remote_squad_contains_local_peer@@YA_NPBUs_network_squad_status_data@@@Z
 bool user_interface_remote_squad_contains_local_peer(const s_network_squad_status_data *squad)
 {
     bool result = false;
@@ -1771,7 +1771,7 @@ __forceinline s_user_interface_content_globals::s_user_interface_content_globals
 {
 }
 
-// @address 0x113e5a4 g_user_interface_content_globals
+// @address 0x119af44 g_user_interface_content_globals
 extern "C" {
 s_user_interface_content_globals g_user_interface_content_globals;
 }

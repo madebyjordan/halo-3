@@ -13,7 +13,7 @@
 #include "input/input_xinput.h"
 
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0x808c8: external linkage changes 56 bytes of loads in the
+// match: 0x908c8: external linkage changes 56 bytes of loads in the
 // input_update inlined into input_abstraction_update.
 static s_input_globals input_globals;
 #else
@@ -35,7 +35,7 @@ static __forceinline void input_xenon_update_gamepads(long milliseconds)
     }
 }
 
-// @address 0x80320 ?input_update@@YAXXZ
+// @address 0x90320 ?input_update@@YAXXZ
 void input_update(void)
 {
     if (input_globals.initialized)
@@ -53,8 +53,8 @@ void input_update(void)
 }
 
 extern "C" {
-// @address 0x80800 input_set_gamepad_vibration
-// match: 0x80800: preserve the accepted size-optimized kernel-version compatibility wrapper.
+// @address 0x90800 input_set_gamepad_vibration
+// match: 0x90800: preserve the accepted size-optimized kernel-version compatibility wrapper.
 #pragma optimize("s", on)
 void input_set_gamepad_vibration(unsigned long user_index, const s_xinput_vibration *vibration)
 {
@@ -69,10 +69,10 @@ void input_set_gamepad_vibration(unsigned long user_index, const s_xinput_vibrat
     XamInputSetState(user_index, 0, &state, 0, 0, 0);
 }
 }
-// match: 0x80800: restore the unit's optimization flags after the compatibility wrapper.
+// match: 0x90800: restore the unit's optimization flags after the compatibility wrapper.
 #pragma optimize("", on)
 
-// @address 0x1a1f08 ?input_clear_gamepads_rumble@@YAXXZ
+// @address 0x1b1eb8 ?input_clear_gamepads_rumble@@YAXXZ
 void input_clear_gamepads_rumble(void)
 {
     if (input_globals.gamepad_connected[0])
@@ -98,7 +98,7 @@ void input_clear_gamepads_rumble(void)
     input_update_gamepads_rumble();
 }
 
-// @address 0x1a1f78 ?input_update_gamepads_rumble@@YAXXZ
+// @address 0x1b1f28 ?input_update_gamepads_rumble@@YAXXZ
 void input_update_gamepads_rumble(void)
 {
     bool suppress_rumble = input_globals.rumble_suppressed != 0 || input_globals.input_suppressed;

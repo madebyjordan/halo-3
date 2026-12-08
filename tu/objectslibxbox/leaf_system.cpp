@@ -144,7 +144,7 @@ typedef char leaf_definition_distance_offset[(offsetof(leaf_system_new_definitio
 
 
 
-// @address 0x175230 ?leaf_system_unattached_visible_render@@YAXJ@Z
+// @address 0x1852a8 ?leaf_system_unattached_visible_render@@YAXJ@Z
 void leaf_system_unattached_visible_render(long view)
 {
     for (long index = ::data_next_index(g_leaf_system_data, -1); index != -1;
@@ -156,25 +156,25 @@ void leaf_system_unattached_visible_render(long view)
     }
 }
 
-// @address 0x36a350 ?leaf_system_initialize@@YAXXZ
+// @address 0x380238 ?leaf_system_initialize@@YAXXZ
 void leaf_system_initialize(void)
 {
     g_leaf_system_data = data_new("leaf system", 32, sizeof(s_leaf_system_datum), 0, (c_allocation_base *)&g_leaf_system_data_allocator);
 }
 
-// @address 0x36a398 ?leaf_system_initialize_for_new_map@@YAXXZ
+// @address 0x380280 ?leaf_system_initialize_for_new_map@@YAXXZ
 void leaf_system_initialize_for_new_map(void)
 {
     data_make_valid(g_leaf_system_data);
 }
 
-// @address 0x36a3b0 ?leaf_system_dispose_from_old_map@@YAXXZ
+// @address 0x380298 ?leaf_system_dispose_from_old_map@@YAXXZ
 void leaf_system_dispose_from_old_map(void)
 {
     g_leaf_system_data->valid = false;
 }
 
-// @address 0x36a3c8 ?leaf_system_dispose@@YAXXZ
+// @address 0x3802b0 ?leaf_system_dispose@@YAXXZ
 void leaf_system_dispose(void)
 {
     s_data_array *data = g_leaf_system_data;
@@ -185,18 +185,18 @@ void leaf_system_dispose(void)
     }
 }
 
-// @address 0x5bec98 ?leaf_system_delete@@YAXJ@Z
+// @address 0x233de8 ?leaf_system_delete@@YAXJ@Z
 void leaf_system_delete(long)
 {
 }
 
 // Empty: leaf render-debug drawing is stripped from this build.
-// @address 0x5bec98 ?leaf_system_render_debug@@YAXJJ@Z
+// @address 0x233de8 ?leaf_system_render_debug@@YAXJJ@Z
 void leaf_system_render_debug(long, long)
 {
 }
 
-// @address 0x42d298 ?leaf_system_get_is_transparent@@YA_NJ@Z
+// @address 0x1c3400 ?leaf_system_get_is_transparent@@YA_NJ@Z
 bool leaf_system_get_is_transparent(long)
 {
     return false;
@@ -220,7 +220,7 @@ static __forceinline bool lsv_get_cluster_visible(c_visibility_collection *c, co
     unsigned long bit = 1UL << (cluster & 31);
     return (region->visible_cluster_bits[ref->bsp_index][cluster >> 5] & bit) != 0;
 }
-// @address 0x36a418 ?leaf_system_visible@@YA_NJ@Z
+// @address 0x380300 ?leaf_system_visible@@YA_NJ@Z
 bool leaf_system_visible(long index)
 {
     bool visible = false;
@@ -245,7 +245,7 @@ bool leaf_system_visible(long index)
 
 /* leaf_system_get_location: copy position, location and object index out of leaf system datum */
 
-// @address 0x36ac38 ?leaf_system_get_location@@YAXJPATreal_point3d@@PAUs_location@@PAJ@Z
+// @address 0x380b20 ?leaf_system_get_location@@YAXJPATreal_point3d@@PAUs_location@@PAJ@Z
 void leaf_system_get_location(long leaf_system_index, real_point3d *position, s_location *location, long *object_index)
 {
     s_leaf_system_datum *datum = datum_get<s_leaf_system_datum>(g_leaf_system_data, leaf_system_index);
@@ -254,7 +254,7 @@ void leaf_system_get_location(long leaf_system_index, real_point3d *position, s_
     *object_index = datum->object_index;
 }
 
-// @address 0x36b100 ?leaf_system_cleanup@@YAXJM@Z
+// @address 0x380fe8 ?leaf_system_cleanup@@YAXJM@Z
 void leaf_system_cleanup(long leaf_system_index, float delta)
 {
     s_data_array *data = g_leaf_system_data;
@@ -272,10 +272,10 @@ void leaf_system_cleanup(long leaf_system_index, float delta)
     }
 }
 
-// @rdata 0x8202251c 4
+// @tu0-rdata 0x8202251c 4
 static const float k_leaf_lighting_zero = 0.0f;
 
-// @address 0x36bb88 ?leaf_system_sample_lighting@@YAXJ@Z
+// @address 0x381a70 ?leaf_system_sample_lighting@@YAXJ@Z
 void leaf_system_sample_lighting(long leaf_system_index)
 {
     s_data_array *data = g_leaf_system_data;
@@ -324,7 +324,7 @@ void leaf_system_sample_lighting(long leaf_system_index)
     }
 }
 
-// @address 0x36bd10 ?leaf_system_setup_shader@@YA_NJ@Z
+// @address 0x381bf8 ?leaf_system_setup_shader@@YA_NJ@Z
 bool leaf_system_setup_shader(long index)
 {
     bool result = c_rasterizer::set_explicit_shaders(55, _vertex_type_world, _transfer_vector_vertex_none, _entry_point_default);
@@ -356,7 +356,7 @@ static __forceinline long restricted_region_add_leaf_member(const char *name, un
 }
 }
 
-// @address 0x36bdf8 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_leaf_system_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x381ce0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_leaf_system_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_leaf_system_data_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -366,7 +366,7 @@ template<> void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)
     return restricted_region_get_member_address(3, member_index);
 }
 
-// @address 0x36be98 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_leaf_system_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x381d80 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_leaf_system_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_leaf_system_data_allocator>::deallocate(void *address)
 {
@@ -374,14 +374,14 @@ template<> void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>
     restricted_region_free_member(3, m_member_index);
 }
 
-// @address 0x54a090 ?__tls_set_g_leaf_system_data_allocator@@YAXPAX@Z
+// @address 0x563ef0 ?__tls_set_g_leaf_system_data_allocator@@YAXPAX@Z
 void __tls_set_g_leaf_system_data_allocator(void *address)
 {
     data_set_new_base_address((s_data_array **)&g_ai_squad_group_data, (s_data_array *)address);
 }
 
 
-// @address 0x126db8 ?leaf_system_update@@YAXM@Z
+// @address 0x136ca0 ?leaf_system_update@@YAXM@Z
 void leaf_system_update(float delta)
 {
     delta = MIN(MAX(delta, 0.0001f), TLS_GAME_TIME_GLOBALS->tick_length);
@@ -400,7 +400,7 @@ static __forceinline void leaf_system_new_get_bounding_sphere(long object_index,
     *center = object->bounding_center;
     *radius = object->bounding_radius;
 }
-// @address 0x36a190 ?leaf_system_new@@YAJJJPAUreal_matrix4x3@@@Z
+// @address 0x380078 ?leaf_system_new@@YAJJJPAUreal_matrix4x3@@@Z
 long leaf_system_new(long definition_index, long object_index, real_matrix4x3 *matrix)
 {
     long result = -1;
@@ -456,14 +456,14 @@ static __forceinline real_vector3d *leaf_system_random_direction3d(real_vector3d
     return direction;
 }
 
-// match: 0x36ac90: float_control pragma preserves single-precision rounding
+// match: 0x380b78: float_control pragma preserves single-precision rounding
 #pragma float_control(precise, on, push)
 static __forceinline float leaf_system_random_fraction()
 {
     random_seed_next(get_local_random_seed_address());
     return (float)(*get_local_random_seed_address() >> 16) * (1.0f / 65535.0f);
 }
-// match: 0x36ac90: float_control pragma preserves single-precision rounding
+// match: 0x380b78: float_control pragma preserves single-precision rounding
 #pragma float_control(pop)
 
 static __forceinline void leaf_system_quaternion_from_half_angle_and_vector(real_quaternion *quaternion, float half_angle, const real_vector3d *vector)
@@ -486,7 +486,7 @@ static __forceinline float normalize3d_inline_leaf_system(real_vector3d *vector)
     return 0.0f;
 }
 
-// @address 0x36ac90
+// @address 0x380b78
 void leaf_system_emit(long leaf_system_index, float delta)
 {
     s_leaf_system_datum *datum = datum_get<s_leaf_system_datum>(g_leaf_system_data, leaf_system_index);
@@ -557,7 +557,7 @@ void leaf_system_emit(long leaf_system_index, float delta)
     }
 }
 
-// @address 0x119a480 g_leaf_system_time
+// @address 0x11bcc18 g_leaf_system_time
 extern "C" {
 float g_leaf_system_time;
 }
@@ -594,7 +594,7 @@ __forceinline void c_short_quaternion::set_real_matrix4x3(const real_matrix4x3 *
     set_real_quaternion(&quaternion);
 }
 
-// @address 0x36b208 ?leaf_system_update_physics@@YAXJM@Z
+// @address 0x3810f0 ?leaf_system_update_physics@@YAXJM@Z
 void leaf_system_update_physics(long leaf_system_index, float delta)
 {
     s_leaf_system_datum *datum = datum_get((s_leaf_system_datum *)g_leaf_system_data->data, leaf_system_index);
@@ -780,7 +780,7 @@ static __forceinline float leaf_system_seeded_real_random(unsigned long *seed)
     return fraction;
 }
 
-// @address 0x36a5d8 ?leaf_system_render_opaque@@YAXJJ@Z
+// @address 0x3804c0 ?leaf_system_render_opaque@@YAXJJ@Z
 void leaf_system_render_opaque(long leaf_system_index, long entry_point)
 {
     if (entry_point == 5)
@@ -914,7 +914,7 @@ typedef t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), sta
     &__tls_set_g_leaf_system_data_allocator> t_leaf_system_data_allocator;
 t_leaf_system_data_allocator g_leaf_system_data_allocator;
 
-// @address 0x11df77c g_leaf_system_data
+// @address 0x1201f7c g_leaf_system_data
 extern "C" {
 __declspec(thread) s_data_array *g_leaf_system_data;
 }

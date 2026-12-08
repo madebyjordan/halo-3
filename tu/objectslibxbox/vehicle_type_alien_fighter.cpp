@@ -18,9 +18,9 @@
 #include "units/vehicle_definitions.h"
 #include "units/vehicles.h"
 #include "physics/physics_constants_globals.h"
-// @address 0x373b80 ?compute_function_value@c_vehicle_type_alien_fighter@@QAA_NJJPAMPA_N@Z
-// @address 0x373cd8 ?trick_duration@c_vehicle_type_alien_fighter@@AAAMJ@Z
-// @address 0x373df0 ?start_trick@c_vehicle_type_alien_fighter@@QAAXJW4e_vehicle_trick_type@@@Z
+// @address 0x389aa0 ?compute_function_value@c_vehicle_type_alien_fighter@@QAA_NJJPAMPA_N@Z
+// @address 0x389bf8 ?trick_duration@c_vehicle_type_alien_fighter@@AAAMJ@Z
+// @address 0x389d10 ?start_trick@c_vehicle_type_alien_fighter@@QAAXJW4e_vehicle_trick_type@@@Z
 #include <math.h>
 #include "game/game_time_types.h"
 #include "objects/objects.h"
@@ -56,7 +56,7 @@ typedef char alien_fighter_trick_event_delay_offset[(offsetof(s_network_configur
 
 extern "C" {
 
-// @address 0x58718 k_alien_fighter_thrust_function_scale
+// @address 0x595d8 k_alien_fighter_thrust_function_scale
 const float k_alien_fighter_thrust_function_scale = 6.6666665f;
 
 }
@@ -77,7 +77,7 @@ static __forceinline float alien_fighter_arctangent(float y, float x)
 
 
 
-// @address 0x373a70 ?process_animation_channels@c_vehicle_type_alien_fighter@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
+// @address 0x389990 ?process_animation_channels@c_vehicle_type_alien_fighter@@QAAXJP6AXJPBUrender_model_definition@@PAVc_animation_channel@@MMMPAX@Z21_N@Z
 void c_vehicle_type_alien_fighter::process_animation_channels(long object_index,
     void (*callback)(long, const render_model_definition *, c_animation_channel *, float, float, float, void *),
     void *user, c_animation_channel *channel, bool refresh)
@@ -140,28 +140,28 @@ bool c_vehicle_type_alien_fighter::compute_function_value(long object_index, lon
 
 extern "C" {
 
-// @address 0x587c0 k_alien_fighter_trick_angle_period
+// @address 0x59690 k_alien_fighter_trick_angle_period
 // Two-pi rounded to float, then widened to double.
 const double k_alien_fighter_trick_angle_period = 6.2831855f;
 
 
-// @address 0x587b8 k_alien_fighter_backward_trick_minimum_angle
+// @address 0x59688 k_alien_fighter_backward_trick_minimum_angle
 const float k_alien_fighter_backward_trick_minimum_angle = 2.5132742f;
 
 
-// @address 0x587b4 k_alien_fighter_backward_trick_maximum_angle
+// @address 0x59684 k_alien_fighter_backward_trick_maximum_angle
 const float k_alien_fighter_backward_trick_maximum_angle = 3.7699113f;
 
 
-// @address 0x587b0 k_alien_fighter_roll_trick_minimum_angle
+// @address 0x59680 k_alien_fighter_roll_trick_minimum_angle
 const float k_alien_fighter_roll_trick_minimum_angle = 0.08726646f;
 
 
-// @address 0x587ac k_alien_fighter_roll_trick_maximum_angle
+// @address 0x5967c k_alien_fighter_roll_trick_maximum_angle
 const float k_alien_fighter_roll_trick_maximum_angle = 6.195919f;
 
 }
-// @address 0x373f00 ?compute_new_trick_type@c_vehicle_type_alien_fighter@@CA?AW4e_vehicle_trick_type@@J@Z
+// @address 0x389e20 ?compute_new_trick_type@c_vehicle_type_alien_fighter@@CA?AW4e_vehicle_trick_type@@J@Z
 e_vehicle_trick_type c_vehicle_type_alien_fighter::compute_new_trick_type(long object_index)
 {
   vehicle_datum *vehicle = (vehicle_datum *)object_get_and_verify_type(object_index, NONE);
@@ -206,7 +206,7 @@ float c_vehicle_type_alien_fighter::trick_duration(long object_index)
 const float alien_fighter_real_one = 1.0f;
 const float alien_fighter_real_zero = 0.0f;
 
-// @address 0x373d50 ?compute_trick_t@c_vehicle_type_alien_fighter@@AAAMJ@Z
+// @address 0x389c70 ?compute_trick_t@c_vehicle_type_alien_fighter@@AAAMJ@Z
 float c_vehicle_type_alien_fighter::compute_trick_t(long object_index)
 {
   float elapsed = (float)this->count * tls_game_time_globals()->tick_length;
@@ -245,7 +245,7 @@ void c_vehicle_type_alien_fighter::start_trick(long object_index, e_vehicle_tric
   alien_fighter_request_trick(object_index, trick);
 }
 
-// @address 0x373e80 ?is_running_trick@c_vehicle_type_alien_fighter@@QAA_NJ@Z
+// @address 0x389da0 ?is_running_trick@c_vehicle_type_alien_fighter@@QAA_NJ@Z
 bool c_vehicle_type_alien_fighter::is_running_trick(long fighter_index)
 {
   bool result = false;
@@ -256,7 +256,7 @@ bool c_vehicle_type_alien_fighter::is_running_trick(long fighter_index)
   return result;
 }
 
-// @address 0x3729e8 ?update_control@c_vehicle_type_alien_fighter@@QAAXJ@Z
+// @address 0x388908 ?update_control@c_vehicle_type_alien_fighter@@QAAXJ@Z
 void c_vehicle_type_alien_fighter::update_control(long object_index)
 {
   vehicle_datum *object = (vehicle_datum *)object_get_and_verify_type(object_index, NONE);
@@ -275,7 +275,7 @@ void c_vehicle_type_alien_fighter::update_control(long object_index)
       if (trick == _vehicle_trick_type_roll_left) {
         const real_matrix4x3 *identity = &k_negative_identity4x3;
         identity -= 1;
-        // match: 0x3729e8: value range assumption guides branch lowering
+        // match: 0x388908: value range assumption guides branch lowering
         __assume(identity != &k_negative_identity4x3);
         object->unit.throttle = identity->left;
         float speed = alien_fighter->vertical_speed.positive_limit;
@@ -336,7 +336,7 @@ static __forceinline void alien_fighter_pitch_vectors(real_vector3d *forward, re
   alien_fighter_rotate_vector(up, &negative_forward, sine, cosine);
 }
 
-// @address 0x374058 ?compute_reference_and_trick_rotation@c_vehicle_type_alien_fighter@@AAA_NJPBUs_havok_vehicle_physics_instance@@PAUreal_matrix3x3@@1@Z
+// @address 0x389f78 ?compute_reference_and_trick_rotation@c_vehicle_type_alien_fighter@@AAA_NJPBUs_havok_vehicle_physics_instance@@PAUreal_matrix3x3@@1@Z
 bool c_vehicle_type_alien_fighter::compute_reference_and_trick_rotation(
     long object_index, const s_havok_vehicle_physics_instance *instance, real_matrix3x3 *reference_rotation, real_matrix3x3 *trick_rotation)
 {
@@ -381,7 +381,7 @@ bool c_vehicle_type_alien_fighter::compute_reference_and_trick_rotation(
       break;
     }
     default:
-      // match: 0x374058: unreachable hint omits dead branch check
+      // match: 0x389f78: unreachable hint omits dead branch check
       __assume(0);
     }
     alien_fighter_cross_product3d(&trick_rotation->up, &trick_rotation->forward, &trick_rotation->left);
@@ -466,7 +466,7 @@ static __forceinline real_vector3d *alien_fighter_update_scale_vector3d(const re
   return result;
 }
 
-// @address 0x372b80 ?update_physics@c_vehicle_type_alien_fighter@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
+// @address 0x388aa0 ?update_physics@c_vehicle_type_alien_fighter@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
 void c_vehicle_type_alien_fighter::update_physics(long vehicle_index, s_havok_vehicle_physics_instance *instance)
 {
   vehicle_datum *object = (vehicle_datum *)object_get_and_verify_type(vehicle_index, NONE);
@@ -540,7 +540,7 @@ void c_vehicle_type_alien_fighter::update_physics(long vehicle_index, s_havok_ve
   }
 
   bool running_roll;
-  // match: 0x372b80: zero-bit rotate preserves 32-bit GPR value
+  // match: 0x388aa0: zero-bit rotate preserves 32-bit GPR value
   if (alien_fighter_vehicle_is_running_trick(vehicle_index) && ((long)_rotl(_rotl(_rotl(type, 0), 0), 0) == 1 || type == 2))
     running_roll = true;
   else

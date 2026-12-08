@@ -8,8 +8,8 @@
 #include "networking/logic/storage/network_storage_queue.h"
 #include "networking/logic/storage/network_storage_item.h"
 #include "memory/crc.h"
-// @address 0x26630 k_network_storage_queue_limits
-// @rdata 0x82026630..0x82026638
+// @address 0x26890 k_network_storage_queue_limits
+// @rdata 0x82026890..0x82026898
 extern "C" {
 const long k_network_storage_queue_limits[2] = { 1, 1 };
 }
@@ -29,7 +29,7 @@ static s_network_storage_queue_entry g_network_storage_queue_items[32];
 static __forceinline char *network_storage_queue_lists(s_network_storage_queue_entry *members)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x4042a0: the queue lists are addressed at -0x80 from the member array base register, not by their own lis/addi
+    // match: 0x41afe8: the queue lists are addressed at -0x80 from the member array base register, not by their own lis/addi
     return (char *)members - sizeof(g_network_storage_queues);
 #else
     (void)members;
@@ -48,14 +48,14 @@ static __forceinline s_network_storage_queue_entry *network_storage_queue_get_me
 static __forceinline void network_storage_queue_clear_member(
     c_network_storage_item_interface **active, long *item_index, long *buffer_size, s_network_storage_file_header **buffer, long clear_value, long **current);
 
-// @address 0x4042a0 ?network_storage_queue_dispose_member@@YAXJW4e_network_storage_queue_task_result@@@Z
+// @address 0x41afe8 ?network_storage_queue_dispose_member@@YAXJW4e_network_storage_queue_task_result@@@Z
 void network_storage_queue_dispose_member(long member_index, e_network_storage_queue_task_result task_result)
 {
     s_network_storage_queue_entry *members = g_network_storage_queue_items;
     s_network_storage_queue_entry *entry = &members[member_index];
     if (entry->active != 0) {
         entry->active->notify_task_completed(task_result);
-        // match: 0x4042a0: zero-bit rotate preserves 32-bit GPR value
+        // match: 0x41afe8: zero-bit rotate preserves 32-bit GPR value
         const long clear_value = (long)_rotl(0, 0);
         long *current;
         long slot_index;
@@ -71,13 +71,13 @@ void network_storage_queue_dispose_member(long member_index, e_network_storage_q
             do {
                 if (*current == member_index) {
                     *current = -1;
-                    // match: 0x4042a0: zero-bit rotate preserves 32-bit GPR value
+                    // match: 0x41afe8: zero-bit rotate preserves 32-bit GPR value
                     member_index = (long)_rotl(member_index, 0);
                 }
                 if ((long)slot_index > 0 && current[-1] == -1) {
                     current[-1] = *current;
                     *current = -1;
-                    // match: 0x4042a0: zero-bit rotate preserves 32-bit GPR value
+                    // match: 0x41afe8: zero-bit rotate preserves 32-bit GPR value
                     members = (s_network_storage_queue_entry *)(size_t)_rotl((unsigned long)(size_t)members, 0);
                 }
                 ++slot_index;
@@ -93,7 +93,7 @@ static __forceinline s_network_storage_queue_entry *network_storage_queue_get_me
 }
 
 static __forceinline void network_storage_queue_clear_member(c_network_storage_item_interface ** active,
-    // match: 0x4042a0: __restrict keeps the *active/*item_index stores ahead of the *current store
+    // match: 0x41afe8: __restrict keeps the *active/*item_index stores ahead of the *current store
     long *__restrict item_index, long *__restrict buffer_size, s_network_storage_file_header ** buffer, long clear_value, long **__restrict current)
 {
     const long store_value = (long)clear_value;
@@ -104,7 +104,7 @@ static __forceinline void network_storage_queue_clear_member(c_network_storage_i
     *item_index = -1;
 }
 
-// @address 0x4043a8 ?network_storage_queue_clear@@YAXXZ
+// @address 0x41b0f0 ?network_storage_queue_clear@@YAXXZ
 void network_storage_queue_clear(void)
 {
     memset(network_storage_queue_lists(g_network_storage_queue_items), -1, sizeof(g_network_storage_queues));
@@ -135,7 +135,7 @@ static __forceinline long network_storage_queue_get_unused_queue_entry_index(voi
     }
     return result;
 }
-// @address 0x404538 ?network_storage_queue_download_item@@YAJPAVc_network_storage_item_interface@@PAUs_network_storage_file_header@@J@Z
+// @address 0x41b280 ?network_storage_queue_download_item@@YAJPAVc_network_storage_item_interface@@PAUs_network_storage_file_header@@J@Z
 long network_storage_queue_download_item(c_network_storage_item_interface *item, s_network_storage_file_header *buffer, long buffer_size)
 {
     long member_index = network_storage_queue_get_unused_member_index();
@@ -159,7 +159,7 @@ static __forceinline long network_storage_queue_get_unused_upload_queue_entry_in
     }
     return result;
 }
-// @address 0x404410 ?network_storage_queue_upload_item@@YAJPAVc_network_storage_item_interface@@PAUs_network_storage_file_header@@J@Z
+// @address 0x41b158 ?network_storage_queue_upload_item@@YAJPAVc_network_storage_item_interface@@PAUs_network_storage_file_header@@J@Z
 long network_storage_queue_upload_item(c_network_storage_item_interface *item, s_network_storage_file_header *buffer, long buffer_size)
 {
     long member_index = network_storage_queue_get_unused_member_index();
@@ -185,7 +185,7 @@ static __forceinline long *network_storage_queue_get_slots(s_network_storage_que
     const unsigned long &byte_offset = word_offset * sizeof(long);
     return (long *)(queues + byte_offset);
 }
-// @address 0x959c8 ?network_storage_queue_update@@YAXXZ
+// @address 0xa5768 ?network_storage_queue_update@@YAXXZ
 void network_storage_queue_update(void)
 {
     const long *limits = k_network_storage_queue_limits;
@@ -271,9 +271,9 @@ void network_storage_queue_update(void)
                 --slot_index;
             queue_changed = true;
         }
-        // match: 0x959c8: zero-bit rotate preserves 32-bit GPR value
+        // match: 0xa5768: zero-bit rotate preserves 32-bit GPR value
         limits = (const long *)(size_t)_rotl((unsigned long)(size_t)limits, 0);
-        // match: 0x959c8: zero-bit rotate preserves 32-bit GPR value
+        // match: 0xa5768: zero-bit rotate preserves 32-bit GPR value
         members = (s_network_storage_queue_entry *)(size_t)_rotl((unsigned long)(size_t)members, 0);
     }
 }

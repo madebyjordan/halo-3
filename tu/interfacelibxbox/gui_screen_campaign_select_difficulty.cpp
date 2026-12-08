@@ -36,20 +36,20 @@
 #include <new>
 // @flags /TP /O2 /Oc
 class c_gui_selected_item;
-// @address 0x4c3388 ?initialize@c_gui_screen_campaign_select_difficulty@@UAAXXZ
+// @address 0x4db218 ?initialize@c_gui_screen_campaign_select_difficulty@@UAAXXZ
 
 class c_gui_difficulty_category_datasource;
 
 // ---- record 0x4c34f0 ----
 
-// @address 0x4c3388 ?initialize@c_gui_screen_campaign_select_difficulty@@UAAXXZ
+// @address 0x4db218 ?initialize@c_gui_screen_campaign_select_difficulty@@UAAXXZ
 void c_gui_screen_campaign_select_difficulty::initialize()
 {
     c_gui_screen_widget::initialize();
     set_initial_focus(626, m_initial_difficulty);
 }
 
-// @address 0x4c34f0 ?initialize_datasource@c_gui_screen_campaign_select_difficulty@@UAAXXZ
+// @address 0x4db380 ?initialize_datasource@c_gui_screen_campaign_select_difficulty@@UAAXXZ
 void c_gui_screen_campaign_select_difficulty::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -64,7 +64,7 @@ void c_gui_screen_campaign_select_difficulty::initialize_datasource()
 
 // ---- records 0x4c33c8, 0x4c3660 ----
 
-// @address 0x4c33c8 ?update@c_gui_screen_campaign_select_difficulty@@UAAXK@Z
+// @address 0x4db258 ?update@c_gui_screen_campaign_select_difficulty@@UAAXK@Z
 void c_gui_screen_campaign_select_difficulty::update(unsigned long current_milliseconds)
 {
     c_gui_screen_widget::update(current_milliseconds);
@@ -99,7 +99,7 @@ void c_gui_screen_campaign_select_difficulty::update(unsigned long current_milli
     state->start_state = 1; \
 } while (0)
 
-// @address 0x46f570 gui_screen_campaign_select_difficulty_check_blocked
+// @address 0x4863f8 gui_screen_campaign_select_difficulty_check_blocked
 extern "C" void gui_screen_campaign_select_difficulty_check_blocked(bool *blocked)
 {
     if (blocked)
@@ -112,7 +112,7 @@ extern "C" void gui_screen_campaign_select_difficulty_check_blocked(bool *blocke
     }
 }
 
-// @address 0x4c3660 ?difficulty_chosen_immediate@c_gui_screen_campaign_select_difficulty@@AAAXW4e_controller_index@@@Z
+// @address 0x4db4f0 ?difficulty_chosen_immediate@c_gui_screen_campaign_select_difficulty@@AAAXW4e_controller_index@@@Z
 void c_gui_screen_campaign_select_difficulty::difficulty_chosen_immediate(e_controller_index controller)
 {
     c_gui_data *data = find_data(626, 0);
@@ -167,7 +167,7 @@ static __forceinline bool gui_screen_campaign_select_difficulty_handle_device_se
     return handled;
 }
 
-// @address 0x4c35b0 ?handle_dialog_result@c_gui_screen_campaign_select_difficulty@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4db440 ?handle_dialog_result@c_gui_screen_campaign_select_difficulty@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_gui_screen_campaign_select_difficulty::handle_dialog_result(const c_dialog_result_message *message)
 {
     bool handled = false;
@@ -185,7 +185,7 @@ bool c_gui_screen_campaign_select_difficulty::handle_dialog_result(const c_dialo
 
 // ---- record 0x4c3870 (CLEAN RECORD shape, accepted callee names) ----
 
-// @address 0x4c3870 ?handle_list_item_chosen@c_gui_screen_campaign_select_difficulty@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4db700 ?handle_list_item_chosen@c_gui_screen_campaign_select_difficulty@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_campaign_select_difficulty::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *list_item_widget, c_gui_data *data)
 {
@@ -217,7 +217,7 @@ bool c_gui_screen_campaign_select_difficulty::handle_list_item_chosen(
         }
         choice_handled = true;
     }
-    // match: 0x4c3870: preserves boolean normalization before returning the handled result.
+    // match: 0x4db700: preserves boolean normalization before returning the handled result.
     if (!choice_handled)
         choice_handled = false;
     return choice_handled;

@@ -6,13 +6,13 @@
 #include "rasterizer/xenon/rasterizer_xenon_device_caps.h"
 #include "rasterizer/xenon/rasterizer_xenon_device_info_types.h"
 #include "rasterizer/rasterizer_render_targets.h"
-// @address 0x45ee28 ?bitmap_format_to_hardware_format@c_rasterizer@@SAKF_N00@Z
-// @address 0x16b798 D3DTexture_LockRect
-// @address 0x81dad0 g_rasterizer_xenon_device_info.caps
-// @address 0x81dac8 g_rasterizer_xenon_device_info.display_mode.Format
+// @address 0x475c40 ?bitmap_format_to_hardware_format@c_rasterizer@@SAKF_N00@Z
+// @address 0x17b810 D3DTexture_LockRect
+// @address 0x83f638 g_rasterizer_xenon_device_info.caps
+// @address 0x83f634 g_rasterizer_xenon_device_info.display_mode.Format
 
-// @address 0x4dbc0 g_bitmap_format_to_hardware_format_table
-// @rdata 0x8204dbc0..0x8204dc60
+// @address 0x4e3b0 g_bitmap_format_to_hardware_format_table
+// @rdata 0x8204e3b0..0x8204e450
 extern "C" {
 const unsigned int g_bitmap_format_to_hardware_format_table[] = {
     0x04900102, 0x28000102, 0x1a200102, 0x0800014a,
@@ -31,7 +31,7 @@ const unsigned int g_bitmap_format_to_hardware_format_table[] = {
 
 // Locks level 0 of the texture in *texture_slot and returns its bits, or NULL when the slot holds no texture
 // (0 or -1). The row pitch goes to *pitch. A zero overwrite locks with D3DLOCK_NOOVERWRITE.
-// @address 0x45ed90 rasterizer_texture_lock_bits
+// @address 0x475ba8 rasterizer_texture_lock_bits
 void *rasterizer_texture_lock_bits(D3DTexture **texture_slot, int overwrite, long *pitch)
 {
   void *bits = 0;
@@ -69,7 +69,7 @@ void *rasterizer_texture_lock_bits(D3DTexture **texture_slot, int overwrite, lon
 unsigned long c_rasterizer::bitmap_format_to_hardware_format(short bitmap_format, bool tiled, bool gamma, bool alpha_gamma)
 {
   unsigned int format = g_bitmap_format_to_hardware_format_table[bitmap_format];
-  // match: 0x45ee28: reloading the adapter ordinal through a volatile pointer preserves the separate load from the caps anchor.
+  // match: 0x475c40: reloading the adapter ordinal through a volatile pointer preserves the separate load from the caps anchor.
   volatile unsigned int *adapter_ordinal = &g_rasterizer_device_caps.AdapterOrdinal;
   if (format != D3DFMT_UNKNOWN) {
     if (!tiled) {

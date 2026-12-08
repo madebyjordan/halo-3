@@ -77,32 +77,32 @@
 #include "rasterizer/rasterizer_compiled_shader_types.h"
 #include "scenario/scenario_resource_registry.h"
 
-// @address 0x74b898 g_geometry_globals
-// @address 0x74b910 g_havok_monitor_globals
-// @address 0x8a1ed8 g_active_cinematic_zone_mask
-// @address 0xbab88 ?scenario_location_from_point@@YAXPAUs_location@@PBTreal_point3d@@@Z
-// @address 0xfba48 ?scenario_location_deafening@@YA_NPBUs_location@@@Z
+// @address 0x76b8d0 g_geometry_globals
+// @address 0x76b940 g_havok_monitor_globals
+// @address 0x8c3f30 g_active_cinematic_zone_mask
+// @address 0xca978 ?scenario_location_from_point@@YAXPAUs_location@@PBTreal_point3d@@@Z
+// @address 0x10b910 ?scenario_location_deafening@@YA_NPBUs_location@@@Z
 
 static __forceinline const s_cluster_reference &location_cluster_reference(const s_location *location)
 {
     return location->cluster_reference;
 }
 unsigned long g_active_structure_bsp_mask;
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
 scenario *global_scenario;
-// @address 0x74b794 global_scenario_index
+// @address 0x76b7cc global_scenario_index
 long global_scenario_index = -1;
-// @address 0x74b798 global_scenario_game_globals_index
+// @address 0x76b7d0 global_scenario_game_globals_index
 long global_scenario_game_globals_index = -1;
-// @address 0x74b79c global_zone_set_index
+// @address 0x76b7d4 global_zone_set_index
 long global_zone_set_index = -1;
-// @address 0x7cf604 global_game_globals
+// @address 0x7f0684 global_game_globals
 s_game_globals *global_game_globals;
-// @address 0x8a1ed4 g_active_designer_zone_mask
+// @address 0x8c3f2c g_active_designer_zone_mask
 extern "C" { unsigned long g_active_designer_zone_mask; }
-// @address 0x8a1ed0 ?g_touched_structure_bsp_mask@@3KA
+// @address 0x8c3f28 ?g_touched_structure_bsp_mask@@3KA
 unsigned long g_touched_structure_bsp_mask;
-// @address 0x8a1edc ?g_touched_cinematic_zone_mask@@3KA
+// @address 0x8c3f34 ?g_touched_cinematic_zone_mask@@3KA
 unsigned long g_touched_cinematic_zone_mask;
 
 static __forceinline long global_scenario_index_get() { return global_scenario_index; }
@@ -153,7 +153,7 @@ s_cluster_reference scenario_cluster_reference_from_leaf_index(long structure_bs
     return cluster_reference_from_leaf(structure_bsp_index, leaf_index);
 }
 
-// @address 0x9bb38 ?scenario_cluster_reference_from_point@@YA?AUs_cluster_reference@@PBTreal_point3d@@@Z
+// @address 0xab910 ?scenario_cluster_reference_from_point@@YA?AUs_cluster_reference@@PBTreal_point3d@@@Z
 s_cluster_reference scenario_cluster_reference_from_point(const real_point3d *point)
 {
     long structure_bsp_index;
@@ -172,7 +172,7 @@ inline s_cluster_reference *scenario8_cluster_reference_invalidate(s_cluster_ref
     return cluster_reference;
 }
 
-// match: 0xc14a8: retain the accepted inline body and callee summary.
+// match: 0xd12d0: retain the accepted inline body and callee summary.
 inline s_cluster_reference scenario_cluster_reference_from_point_inline(const real_point3d *point)
 {
     long structure_bsp_index;
@@ -185,7 +185,7 @@ inline s_cluster_reference scenario_cluster_reference_from_point_inline(const re
     return cluster_reference;
 }
 
-// @address 0xc14a8 ?scenario_structure_index_from_point@@YAFPBTreal_point3d@@@Z
+// @address 0xd12d0 ?scenario_structure_index_from_point@@YAFPBTreal_point3d@@@Z
 short scenario_structure_index_from_point(const real_point3d *point)
 {
     short structure_index = -1;
@@ -252,7 +252,7 @@ bool scenario_location_deafening(const s_location *location)
 }
 
 
-// @address 0x122d10 ?global_bsp3d_get@@YAPAUbsp3d@@J@Z
+// @address 0x132be8 ?global_bsp3d_get@@YAPAUbsp3d@@J@Z
 struct bsp3d * global_bsp3d_get(long structure_bsp_index)
 {
     structure_bsp *bsp = global_structure_bsp_get(structure_bsp_index);
@@ -283,7 +283,7 @@ static __forceinline unsigned long scenario_zone_set_designer_zone_required_mask
     return zone_set_index != NONE ? scenario_zone_set_get(zone_set_index)->designer_zone_required_mask : 0;
 }
 
-// @address 0x117f70 scenario_zone_set_is_active
+// @address 0x127e38 scenario_zone_set_is_active
 extern "C" bool scenario_zone_set_is_active(long zone_set_index)
 {
     bool result = false;
@@ -313,7 +313,7 @@ void scenario_initialize()
 }
 
 
-// @address 0x198ab8 ?scenario_initialize_for_new_map@@YAXXZ
+// @address 0x1a8a28 ?scenario_initialize_for_new_map@@YAXXZ
 void scenario_initialize_for_new_map()
 {
     g_touched_structure_bsp_mask = 0;
@@ -338,17 +338,17 @@ void scenario_initialize_for_new_map()
 }
 
 // The March release map folds this empty game-system callback into the shared blr at 0x5bec98.
-// @address 0x5bec98 ?scenario_dispose@@YAXXZ
+// @address 0x233de8 ?scenario_dispose@@YAXXZ
 void scenario_dispose()
 {
 }
 
-// @address 0x5bec98 ?scenario_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?scenario_dispose_from_old_map@@YAXXZ
 void scenario_dispose_from_old_map()
 {
 }
 
-// @address 0x198c48 ?scenario_dispose_from_old_structure_bsp@@YAXK@Z
+// @address 0x1a8bb8 ?scenario_dispose_from_old_structure_bsp@@YAXK@Z
 void scenario_dispose_from_old_structure_bsp(unsigned long structure_bsp_mask)
 {
     for (int i = 0; i < 16; i++)
@@ -360,7 +360,7 @@ void scenario_dispose_from_old_structure_bsp(unsigned long structure_bsp_mask)
     }
 }
 
-// @address 0x198e60 ?scenario_cluster_reference_from_point@@YA?AUs_cluster_reference@@JPBTreal_point3d@@@Z
+// @address 0x1a8dd0 ?scenario_cluster_reference_from_point@@YA?AUs_cluster_reference@@JPBTreal_point3d@@@Z
 s_cluster_reference scenario_cluster_reference_from_point(long bsp_index, const real_point3d *point)
 {
     s_cluster_reference result;
@@ -380,7 +380,7 @@ s_cluster_reference scenario_cluster_reference_from_point(long bsp_index, const 
 }
 
 
-// @address 0x198ef8 ?scenario_object_name_index_from_string@@YAFPAUscenario@@PBD@Z
+// @address 0x1a8e68 ?scenario_object_name_index_from_string@@YAFPAUscenario@@PBD@Z
 short scenario_object_name_index_from_string(scenario *scenario, const char *name)
 {
     scenario = global_scenario_get();
@@ -394,7 +394,7 @@ short scenario_object_name_index_from_string(scenario *scenario, const char *nam
     return NONE;
 }
 
-// @address 0x198f78 scenario_zone_set_get_data
+// @address 0x1a8ee8 scenario_zone_set_get_data
 extern "C" long scenario_zone_set_get_data(void)
 {
     long result = 0;
@@ -408,7 +408,7 @@ extern "C" long scenario_zone_set_get_data(void)
     return result;
 }
 
-// @address 0x1998f0 scenario_notify_designer_zone_change
+// @address 0x1a9860 scenario_notify_designer_zone_change
 extern "C" bool scenario_notify_designer_zone_change(s_scenario_bits_state *state)
 {
     bool changed = state->previous[1] != state->current[1] || state->previous[0] != state->current[0];
@@ -431,7 +431,7 @@ extern "C" bool scenario_notify_designer_zone_change(s_scenario_bits_state *stat
     return true;
 }
 
-// @address 0x3bebc ??_7c_tag_resource_error_receiver@@6B@
+// @address 0x3c4bc ??_7c_tag_resource_error_receiver@@6B@
 
 
 static __forceinline void scenario_commit_resources(c_cache_file_tag_resource_runtime_manager *&storage, bool synchronous,
@@ -460,7 +460,7 @@ static __forceinline void scenario_commit_resources(c_cache_file_tag_resource_ru
     }
 }
 
-// @address 0x198fd8 scenario_commit_zone_resources
+// @address 0x1a8f48 scenario_commit_zone_resources
 extern "C" bool scenario_commit_zone_resources(int reserved)
 {
     bool result = false;
@@ -483,7 +483,7 @@ extern "C" bool scenario_commit_zone_resources(int reserved)
     return result;
 }
 
-// @address 0x199730 scenario_dispose_old_zones
+// @address 0x1a96a0 scenario_dispose_old_zones
 extern "C" void scenario_dispose_old_zones(s_scenario_bits_state *state, bool force)
 {
     bool changed = state->previous[1] != state->current[1] || state->previous[0] != state->current[0];
@@ -529,8 +529,8 @@ extern "C" void scenario_dispose_old_zones(s_scenario_bits_state *state, bool fo
 }
 
 
-// @address 0x199a80 scenario_get_bsp_state
-// match: 0x199a80: pointer __restrict qualifier prevents alias reload
+// @address 0x1a99f0 scenario_get_bsp_state
+// match: 0x1a99f0: pointer __restrict qualifier prevents alias reload
 extern "C" void scenario_get_bsp_state(scenario_bsp_state_out *__restrict out)
 {
     unsigned long a = g_touched_structure_bsp_mask;
@@ -558,7 +558,7 @@ extern "C" void scenario_get_bsp_state(scenario_bsp_state_out *__restrict out)
     }
 }
 
-// @address 0x19a060 ?scenario_game_states_match@@YA_NPBUs_scenario_game_state@@0@Z
+// @address 0x1a9fd0 ?scenario_game_states_match@@YA_NPBUs_scenario_game_state@@0@Z
 bool scenario_game_states_match(const s_scenario_game_state *a, const s_scenario_game_state *b)
 {
     return a->flags == b->flags && a->zone_set_index == b->zone_set_index && a->active_structure_bsp_mask == b->active_structure_bsp_mask &&
@@ -568,7 +568,7 @@ bool scenario_game_states_match(const s_scenario_game_state *a, const s_scenario
 }
 
 
-// @address 0x240f28 cinematic_tag_reference_get_music
+// @address 0x251ad8 cinematic_tag_reference_get_music
 extern "C" long cinematic_tag_reference_get_music(long cinematic_index, long scene_index, long shot_index, long entry_index)
 {
     long result = NONE;
@@ -602,7 +602,7 @@ extern "C" long cinematic_tag_reference_get_music(long cinematic_index, long sce
 }
 
 
-// @address 0x50ae30 flock_create_from_key
+// @address 0x524c70 flock_create_from_key
 extern "C" bool flock_create_from_key(long key)
 {
     scenario *scenario_definition = global_scenario_get();
@@ -627,7 +627,7 @@ extern "C" bool flock_create_from_key(long key)
     return result;
 }
 
-// @address 0x199360 scenario_apply_zone_set_change
+// @address 0x1a92d0 scenario_apply_zone_set_change
 extern "C" bool scenario_apply_zone_set_change(long zone_set_index, unsigned long old_structure_bsp_mask, unsigned long new_structure_bsp_mask,
     long touched_structure_bsp_mask, s_scenario_bits_state *state, long touched_cinematic_zone_mask, bool)
 {
@@ -719,7 +719,7 @@ static __forceinline unsigned long scenario_zone_set_designer_zone_forbidden_mas
 }
 
 
-// @address 0x1999e8 scenario_update_designer_zones
+// @address 0x1a9958 scenario_update_designer_zones
 extern "C" void scenario_update_designer_zones(const s_scenario_bits_change *changes)
 {
     long zone_set_index = global_zone_set_index;
@@ -739,7 +739,7 @@ extern "C" void scenario_update_designer_zones(const s_scenario_bits_change *cha
         zone_set_index, structure_bsp_mask, structure_bsp_mask, touched_structure_bsp_mask, &state, touched_cinematic_zone_mask, false);
 }
 
-// @address 0x199260 scenario_switch_zone_set
+// @address 0x1a91d0 scenario_switch_zone_set
 extern "C" bool scenario_switch_zone_set(long zone_set_index, bool unknown)
 {
     unsigned long new_structure_bsp_mask = scenario_zone_set_bsp_active_mask_get(zone_set_index);
@@ -761,7 +761,7 @@ extern "C" bool scenario_switch_zone_set(long zone_set_index, bool unknown)
 static __forceinline unsigned long scenario_game_state_structure_bsp_mask_get(const s_scenario_game_state *s) { return
     s->active_structure_bsp_mask; }
 
-// @address 0x199f60 scenario_set_game_state
+// @address 0x1a9ed0 scenario_set_game_state
 extern "C" bool scenario_set_game_state(const s_scenario_game_state *p0)
 {
     s_scenario_game_state local;
@@ -792,7 +792,7 @@ extern "C" bool scenario_set_game_state(const s_scenario_game_state *p0)
 }
 
 
-// @address 0x199178 scenario_activate_zone_set
+// @address 0x1a90e8 scenario_activate_zone_set
 extern "C" unsigned char scenario_activate_zone_set(long zone_set_index)
 {
     game_globals_storage *globals = game_globals;
@@ -817,7 +817,7 @@ extern "C" unsigned char scenario_activate_zone_set(long zone_set_index)
     return result;
 }
 
-// @address 0x199c08 ?scenario_tags_fixup@@YAXXZ
+// @address 0x1a9b78 ?scenario_tags_fixup@@YAXXZ
 
 void scenario_tags_fixup()
 {

@@ -1,9 +1,9 @@
 // interfacelibxbox/gui_screen_pregame_switch_lobby.obj: from the records 0x4c74d0 0x4c7630
 // @flags /TP /O2 /Oc
-// @address 0x4c74d0 ?post_initialize@c_gui_screen_pregame_switch_lobby@@UAAXXZ
-// @address 0x485560 ?post_initialize@c_gui_screen_widget@@UAAXXZ
-// @address 0x46f190 ?get_alpha_is_internal_beta@@YA_NXZ
-// @address 0x909d8 ?get_alpha_is_locked_down@@YA_NXZ
+// @address 0x4df630 ?post_initialize@c_gui_screen_pregame_switch_lobby@@UAAXXZ
+// @address 0x49c830 ?post_initialize@c_gui_screen_widget@@UAAXXZ
+// @address 0x486018 ?get_alpha_is_internal_beta@@YA_NXZ
+// @address 0xa08c8 ?get_alpha_is_locked_down@@YA_NXZ
 #include "interface/user_interface_messages.h"
 #include <ppcintrinsics.h>
 #include "interface/user_interface.h"
@@ -57,7 +57,7 @@ void c_gui_screen_pregame_switch_lobby::post_initialize()
     c_gui_screen_widget::post_initialize();
 }
 
-// @address 0x4c7630 ?handle_list_item_chosen@c_gui_screen_pregame_switch_lobby@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// @address 0x4df790 ?handle_list_item_chosen@c_gui_screen_pregame_switch_lobby@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_gui_screen_pregame_switch_lobby::handle_list_item_chosen(
     const c_controller_input_message *message, long list_name, c_gui_list_item_widget *item, c_gui_data *data)
 {

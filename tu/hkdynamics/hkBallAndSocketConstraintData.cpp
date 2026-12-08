@@ -1,15 +1,15 @@
 // hkdynamics/hkBallAndSocketConstraintData.obj: from the records 0x64d6b0 0x64d6c8 0x64d708 0x64d728 0x64d738 0x64d768 0x64d778 0x64d780 0x64d7a0 0x64d7b0
 // @flags /TP /O2
-// @address 0x64d6b0 ?destroy_loaded_ball_socket_data@@YAXPAX@Z
-// @address 0x64d6c8 ?set_in_world_space@phys_ball_socket_data@@QAAXABVphys_transform@@0ABVphys_vec4@@@Z
-// @address 0x64d708 ?set_in_body_space@phys_ball_socket_data@@QAAXABVphys_vec4@@0@Z
-// @address 0x64d728 ?get_constraint_info@phys_ball_socket_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
-// @address 0x64d738 ?get_runtime_info@phys_ball_socket_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
-// @address 0x64d768 ?is_valid_aabb@phys_ball_socket_data@@UBA?AVphys_bool@@XZ
-// @address 0x64d778 ?get_type_id@phys_ball_socket_data@@UBAHXZ
-// @address 0x64d780 ?fixup_loaded_ball_socket_data@@YAXPAX@Z
-// @address 0x64d7a0 ?get_ball_and_socket_data_vtable@@YAPBXXZ
-// @address 0x64d7b0 ??0phys_ball_socket_data@@QAA@XZ
+// @address 0x663850 ?destroy_loaded_ball_socket_data@@YAXPAX@Z
+// @address 0x663868 ?set_in_world_space@phys_ball_socket_data@@QAAXABVphys_transform@@0ABVphys_vec4@@@Z
+// @address 0x6638a8 ?set_in_body_space@phys_ball_socket_data@@QAAXABVphys_vec4@@0@Z
+// @address 0x6638c8 ?get_constraint_info@phys_ball_socket_data@@UBAXAAUconstraint_info@phys_constraint_data@@@Z
+// @address 0x6638d8 ?get_runtime_info@phys_ball_socket_data@@UBAXVphys_bool@@AAUruntime_info@phys_constraint_data@@@Z
+// @address 0x663908 ?is_valid_aabb@phys_ball_socket_data@@UBA?AVphys_bool@@XZ
+// @address 0x663918 ?get_type_id@phys_ball_socket_data@@UBAHXZ
+// @address 0x663e00 ?fixup_loaded_ball_socket_data@@YAXPAX@Z
+// @address 0x663e20 ?get_ball_and_socket_data_vtable@@YAPBXXZ
+// @address 0x663950 ??0phys_ball_socket_data@@QAA@XZ
 #include "phys/phys_base.h"
 #include <vectorintrinsics.h>
 #include "phys/phys_atoms.h"

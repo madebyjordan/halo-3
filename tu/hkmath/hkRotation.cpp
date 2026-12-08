@@ -1,10 +1,10 @@
 // hkmath/hkRotation.obj: from the records 0x7018c0 0x7019a8 0x7019e8 0x701ae8
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x7018c0 ?set@phys_rotation@@QAAXABVphys_quat@@@Z
-// @address 0x7019a8 ?set_axis_angle@phys_rotation@@QAAXABVphys_vec4@@M@Z
-// @address 0x7019e8 ?is_orthonormal@phys_rotation@@QBA?AVphys_bool@@M@Z
-// @address 0x701ae8 ?renormalize_axes@phys_rotation@@QAAXXZ
+// @address 0x717a88 ?set@phys_rotation@@QAAXABVphys_quat@@@Z
+// @address 0x717b70 ?set_axis_angle@phys_rotation@@QAAXABVphys_vec4@@M@Z
+// @address 0x717bb0 ?is_orthonormal@phys_rotation@@QBA?AVphys_bool@@M@Z
+// @address 0x717cb0 ?renormalize_axes@phys_rotation@@QAAXXZ
 #define PHYS_CONFIG_SIMD 1
 
 

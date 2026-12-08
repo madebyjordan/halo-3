@@ -1,7 +1,7 @@
 // networkinglibxbox/logic_matchmaking_composition.obj: from the records 0x43ce98 0x43ceb8 0x43d108 0x43d2a0 0x43d4e0 0x43e110 0x43e240 0x43e648 0x43ec80 0x57ae80
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x43ce98 ?get_big_squad_size_threshold@c_hopper_configuration@@QBAJXZ
+// @address 0x453c78 ?get_big_squad_size_threshold@c_hopper_configuration@@QBAJXZ
 #include <string.h>
 #include "game/multiplayer_game_hopper.h"
 #include "networking/logic/logic_matchmaking_composition_types.h"
@@ -27,7 +27,7 @@ struct c_logic_matchmaking_composition_team_players {
     __forceinline s_network_team_picker_player *begin() { return elements; }
 };
 
-// @address 0x43d108 network_session_matchmaking_composition_build_player_party_indices
+// @address 0x453ee8 network_session_matchmaking_composition_build_player_party_indices
 extern "C" long network_session_matchmaking_composition_build_player_party_indices(const c_network_session_membership *membership,
     const c_hopper_configuration *hopper, s_network_session_matchmaking_composition *composition)
 {
@@ -70,7 +70,7 @@ extern "C" long network_session_matchmaking_composition_build_player_party_indic
    unit and per team; returns 10 when any counted and the option byte is clear, else 18. */
 
 
-// @address 0x43d2a0 network_session_matchmaking_composition_build_guest_statistics
+// @address 0x454080 network_session_matchmaking_composition_build_guest_statistics
 extern "C" long network_session_matchmaking_composition_build_guest_statistics(
     const c_network_session_membership *membership, const c_hopper_configuration *hopper, s_network_session_matchmaking_composition *composition)
 {
@@ -91,7 +91,7 @@ extern "C" long network_session_matchmaking_composition_build_guest_statistics(
     return result;
 }
 
-// @address 0x43e110 ?network_session_matchmaking_composition_build_flags@@YA?AW4e_network_session_matchmaking_composition_build_result@@PBVc_network_session_membership@@PBVc_hopper_configuration@@PAUs_network_session_matchmaking_composition@@@Z
+// @address 0x454ef0 ?network_session_matchmaking_composition_build_flags@@YA?AW4e_network_session_matchmaking_composition_build_result@@PBVc_network_session_membership@@PBVc_hopper_configuration@@PAUs_network_session_matchmaking_composition@@@Z
 e_network_session_matchmaking_composition_build_result network_session_matchmaking_composition_build_flags(
     const c_network_session_membership *membership, const c_hopper_configuration *hopper,
     s_network_session_matchmaking_composition *composition)
@@ -124,7 +124,7 @@ e_network_session_matchmaking_composition_build_result network_session_matchmaki
     return _network_session_matchmaking_composition_build_result_success;
 }
 
-// @address 0x43e240 ?network_session_matchmaking_composition_session_state_ready@@YA_NPBVc_network_session_membership@@PBVc_hopper_configuration@@PAW4e_network_session_matchmaking_composition_build_result@@@Z
+// @address 0x455020 ?network_session_matchmaking_composition_session_state_ready@@YA_NPBVc_network_session_membership@@PBVc_hopper_configuration@@PAW4e_network_session_matchmaking_composition_build_result@@@Z
 bool network_session_matchmaking_composition_session_state_ready(const c_network_session_membership *membership,
     const c_hopper_configuration *hopper, e_network_session_matchmaking_composition_build_result *build_result)
 {
@@ -177,7 +177,7 @@ static __forceinline bool player_in_matchmaking_state(const s_network_session_pl
 }
 }
 
-// @address 0x43ec80 network_matchmaking_composition_build_local_properties
+// @address 0x455a60 network_matchmaking_composition_build_local_properties
 extern "C" long network_matchmaking_composition_build_local_properties(
     const c_network_session_membership *membership, s_network_session_matchmaking_composition *composition)
 {
@@ -209,7 +209,7 @@ extern "C" long network_matchmaking_composition_build_local_properties(
 }
 
 
-// @address 0x57ae80 network_session_matchmaking_composition_session_state_valid
+// @address 0x2b8258 network_session_matchmaking_composition_session_state_valid
 extern "C" int network_session_matchmaking_composition_session_state_valid(void)
 {
     int result;
@@ -256,15 +256,15 @@ static __forceinline long logic_matchmaking_composition_compute_skill_match_delt
     }
     return skill_match_delta;
 }
-// @address 0x258ac k_matchmaking_skill_limits
-// @rdata 0x820258ac..0x820258b4
+// @address 0x2590c k_matchmaking_skill_limits
+// @rdata 0x8202590c..0x82025914
 extern "C" {
 const s_logic_matchmaking_composition_skill_limits k_matchmaking_skill_limits = { 1, 50 };
 }
 // @rdata-end
-// match: 0x43d4e0: without it 8 fadds emit fr0,fr0,fr13 instead of fr0,fr13,fr0
+// match: 0x4542c0: without it 8 fadds emit fr0,fr0,fr13 instead of fr0,fr13,fr0
 #pragma float_control(precise,on)
-// @address 0x43d4e0 ?network_session_matchmaking_composition_build_player_statistics@@YA?AW4e_network_session_matchmaking_composition_build_result@@PBVc_network_session_membership@@PBVc_hopper_configuration@@PAUs_network_session_matchmaking_composition@@@Z
+// @address 0x4542c0 ?network_session_matchmaking_composition_build_player_statistics@@YA?AW4e_network_session_matchmaking_composition_build_result@@PBVc_network_session_membership@@PBVc_hopper_configuration@@PAUs_network_session_matchmaking_composition@@@Z
 e_network_session_matchmaking_composition_build_result network_session_matchmaking_composition_build_player_statistics(
     const c_network_session_membership *membership, const c_hopper_configuration *hopper,
     s_network_session_matchmaking_composition *composition)
@@ -290,9 +290,9 @@ e_network_session_matchmaking_composition_build_result network_session_matchmaki
         s_network_session_party_matchmaking_composition *party = &composition->parties[party_index];
         long skill = party->maximum_skill_level;
         long skill_delta = logic_matchmaking_composition_compute_skill_match_delta(skill);
-        // match: 0x43d4e0: value range assumption guides branch lowering
+        // match: 0x4542c0: value range assumption guides branch lowering
         __assume(k_matchmaking_skill_limits.minimum == 1);
-    // match: 0x43d4e0: value range assumption guides branch lowering
+    // match: 0x4542c0: value range assumption guides branch lowering
     __assume(k_matchmaking_skill_limits.maximum == 50);
         long lower_skill = minimum(
             maximum(skill - skill_delta, k_matchmaking_skill_limits.minimum),
@@ -394,7 +394,7 @@ static __forceinline void logic_matchmaking_composition_initialize_team_player(
     team_player->peer_index = peer_index;
     team_player->squad_index = squad_index;
 }
-// match: 0x43e648: these are c_hopper_configuration::get_maximum_team_imbalance, get_team_count and get_maximum_team_size
+// match: 0x455428: these are c_hopper_configuration::get_maximum_team_imbalance, get_team_count and get_maximum_team_size
 // (life_cycle_manager.cpp). Called by name, they share their setup and the argument
 // moves before network_team_picker_can_add_whole_squad (image check, 2026-11-14).
 static __forceinline long logic_matchmaking_composition_team_count(const c_hopper_configuration *hopper)
@@ -493,7 +493,7 @@ static __forceinline void logic_matchmaking_composition_add_party_size(c_flags_n
 {
     mask->set((party_size ? party_size : 0) - 1, true);
 }
-// @address 0x43e648 ?network_session_matchmaking_composition_build_party_masks@@YA?AW4e_network_session_matchmaking_composition_build_result@@PBVc_network_session_membership@@PBVc_hopper_configuration@@PAUs_network_session_matchmaking_composition@@@Z
+// @address 0x455428 ?network_session_matchmaking_composition_build_party_masks@@YA?AW4e_network_session_matchmaking_composition_build_result@@PBVc_network_session_membership@@PBVc_hopper_configuration@@PAUs_network_session_matchmaking_composition@@@Z
 e_network_session_matchmaking_composition_build_result network_session_matchmaking_composition_build_party_masks(
     const c_network_session_membership *membership, const c_hopper_configuration *hopper,
     s_network_session_matchmaking_composition *composition)
@@ -659,7 +659,7 @@ static __forceinline e_network_session_matchmaking_composition_build_result logi
     return _network_session_matchmaking_composition_build_result_success;
 }
 
-// @address 0x43ceb8 ?network_session_build_matchmaking_composition@@YA?AW4e_network_session_matchmaking_composition_build_result@@PBVc_network_session@@PAUs_network_session_matchmaking_composition@@@Z
+// @address 0x453c98 ?network_session_build_matchmaking_composition@@YA?AW4e_network_session_matchmaking_composition_build_result@@PBVc_network_session@@PAUs_network_session_matchmaking_composition@@@Z
 e_network_session_matchmaking_composition_build_result network_session_build_matchmaking_composition(
     const c_network_session *session, s_network_session_matchmaking_composition *composition)
 {

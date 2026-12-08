@@ -1,7 +1,7 @@
 // blamlibxbox/scenario_definitions.obj: from the records 0x1274c8
 // @compiler xdk6130
 // @flags /TP /O2
-// @address 0x1274c8 ?scenario_zone_set_structure_bsp_cluster_visible_sky_index_get@@YAJPBUscenario@@JJJ@Z
+// @address 0x1373b0 ?scenario_zone_set_structure_bsp_cluster_visible_sky_index_get@@YAJPBUscenario@@JJJ@Z
 #include "tag_files/tag_groups.h"
 #include "scenario/scenario_definitions.h"
 

@@ -108,87 +108,87 @@ enum e_weapon_state
 #include <new>
 class c_tag_index;
 struct effect_vector_field;
-// @address 0x9b278 ?rotate_vector_about_axis@@YAPATreal_vector3d@@PAT1@PBT1@MM@Z
-// @address 0x1a35d0 ?sound_stop_impulse@@YAXJ@Z
-// @address 0x1538e0 ?weapon_get_deterministic_first_person_animation_duration_ticks@@YAFJJF@Z
-// @address 0x350678 ?weapon_magazine_set_state@@YAXJFF@Z
-// @address 0x43a638 weapon_interrupt_reload_and_clear_timer
-// @address 0xa05d8 ?weapon_reloading@@YA_NJJPAF@Z
-// @address 0x34e3d8 ?weapon_trigger_can_begin_charging@@YA_NJF@Z
-// @address 0x9a228 ?weapon_is_tracking@@YA_NJ@Z
-// @address 0xdf848 ?playing@c_animation_channel@@QBA_NXZ
-// @address 0x100748 ?weapon_is_dual_wielded@@YA_NJ@Z
-// @address 0x1301a8 ?weapons_aim_assist_targeting_is_valid_for_plasma_pistol_lock@@YA_NPBUs_aim_assist_targeting_result@@@Z
-// @address 0x130378 ?weapon_get_rounds_inventory@@YAJJJ_N@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x31c7e0 ?object_try_and_get_unsafe_and_verify_type@@YAPAXJK@Z
-// @address 0xc88e0 ?weapon_estimate_time_to_target@@YAMJFM@Z
-// @address 0x100858 ?weapon_barrel_recover@@YAXJF_N@Z
-// @address 0x34b8c0 ?weapon_is_age_based@@YA_NJ@Z
-// @address 0x34e8b8 ?weapon_barrel_finish_recover@@YAXJF@Z
-// @address 0x350348 ?weapon_barrel_start_ejection_port@@YAXJF_N@Z
-// @address 0x350e30 ?weapon_update_first_person_emulation@@YA_NJ@Z
-// @address 0x8087a8 ?g_network_configuration@@3Us_network_configuration@@A
-// @address 0x3513e8 ?weapon_can_be_stowed@@YA_NJJ@Z
-// @address 0x351508 ?weapon_stow@@YAXJJ@Z
-// @address 0x3512d0 ?weapon_has_infinite_ammo@@YA_NJ@Z
-// @address 0x34bf00 ?weapon_barrel_can_fire_this_tick@@YA_NJFPIA_N00@Z
-// @address 0x3497f8 ??1c_animation_manager@@QAA@XZ
-// @address 0x34ad70 ?weapon_is_zoomable@@YA_NJ@Z
-// @address 0x99200 ?weapon_compute_movement_penalty@@YAMJ_N0@Z
-// @address 0x12bb80 ?weapon_rotate_zoom_level@@YAFJF@Z
-// @address 0x1302f0 ?weapon_send_message_to_unit@@YAXJW4e_unit_messages@@@Z
-// @address 0x34b050 weapon_interrupt_reload
-// @address 0x34cd38 ?weapon_magazine_finish_reload@@YAXJF_N@Z
-// @address 0xe2c20 ?object_wake@@YAXJ@Z
-// @address 0x350250 ?projectile_distribute@@YAXPATreal_vector3d@@0FMFF@Z
-// @address 0x28ff10 ?set_goal@c_animation_manager@@QAA_NJJJJJK@Z
-// @address 0x3259f0 ?unit_handle_weapon_state_change@@YAXJJJ@Z
-// @address 0x3503e8 ?weapon_set_state@@YA_NJJ_N@Z
-// @address 0x350958 ?weapon_setup_first_person_emulation@@YA_NJJ@Z
-// @address 0x28e8c0 ?find_impulse_or_state_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJJ@Z
-// @address 0x11a000 ?weapon_definition_get_first_person_interface_by_character@@YAPBUweapon_first_person_interface_definition@@PBUweapon_definition@@J@Z
-// @address 0x3aa930 ?simulation_action_weapon_state_update@@YAXJ@Z
-// @address 0xfcf30 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
-// @address 0x34cbd0 ?weapon_magazine_update_reload@@YAXJF@Z
-// @address 0x110a98 ?object_detach@@YAXJ@Z
-// @address 0x34b6b0 ?weapon_get_trigger_position@@YA_NJFPATreal_point3d@@@Z
-// @address 0xc0500 ?weapon_set_initial_rounds_from_scenario_weapon@@YAXJPBUs_scenario_weapon@@@Z
-// @address 0x110800 ?weapons_fire_barrels@@YAXXZ
-// @address 0x349a08 ?weapon_new@@YA_NJPAUobject_placement_data@@PA_N@Z
-// @address 0x34a1d8 ?weapon_barrel_add_fire_error@@YAXJJ@Z
-// @address 0x34a6d8 ?weapon_ready@@YAXJ_N0@Z
-// @address 0x34a880 ?weapon_put_away@@YA_NJ_N0@Z
-// @address 0x34acb0 ?weapon_can_be_fired@@YA_NJ@Z
-// @address 0x34ae98 ?weapon_reload@@YA_NJJ@Z
-// @address 0x34b1b8 ?weapon_steal_goodies@@YAXJJ@Z
-// @address 0x34b318 ?weapon_set_total_rounds@@YAXJPAF@Z
-// @address 0x34b4c8 ?weapon_set_current_amount@@YAXJM@Z
-// @address 0x34b7d8 ?weapon_report_kill@@YAXJJ@Z
-// @address 0x34c250 ?weapon_barrel_check_for_reload@@YA_NJJ@Z
-// @address 0x34c9f8 ?weapon_magazine_start_or_continue_reload@@YA_NJF@Z
-// @address 0x34cfa8 ?weapon_trigger_fully_charged@@YAXJF@Z
-// @address 0x34e2f8 ?weapon_trigger_recover@@YAXJF_N@Z
-// @address 0x34e498 ?weapon_trigger_begin_tracking@@YAXJF@Z
-// @address 0x34e700 ?weapon_trigger_begin_charging@@YAXJF@Z
-// @address 0x34ea98 ?weapon_reset@@YAXJ@Z
-// @address 0x351588 ?weapon_should_set_targeting_data@@YA_NJPAUs_projectile_targeting_data@@@Z
-// @address 0xdb468 ??0c_animation_channel@@QAA@XZ
-// @address 0x28e078 ??0c_animation_manager@@QAA@XZ
-// @address 0x28e1a8 ?reset_graph@c_animation_manager@@QAA_NJJ_N@Z
-// @address 0xed738 ?setup_animation_channel_by_index@c_animation_manager@@QBA_NPAVc_animation_channel@@Vc_animation_id@@K@Z
-// @address 0xdf7d8 ?update_animation_channel@c_animation_manager@@QBA_NPAVc_animation_channel@@P6AXPBUs_animation_event_data@@J@ZJ@Z
-// @address 0x2345b0 ?effect_stop@@YAXJ_N@Z
-// @address 0xd83c0 ?unit_get_weapon_dual_error_theta@@YAMJJ@Z
-// @address 0x34e510 ?weapon_trigger_begin_locked@@YAXJF@Z
-// @address 0x34e608 ?weapon_trigger_begin_locking@@YAXJF@Z
+// @address 0xab050 ?rotate_vector_about_axis@@YAPATreal_vector3d@@PAT1@PBT1@MM@Z
+// @address 0x1b3580 ?sound_stop_impulse@@YAXJ@Z
+// @address 0x163950 ?weapon_get_deterministic_first_person_animation_duration_ticks@@YAFJJF@Z
+// @address 0x366550 ?weapon_magazine_set_state@@YAXJFF@Z
+// @address 0x451548 weapon_interrupt_reload_and_clear_timer
+// @address 0xb03b8 ?weapon_reloading@@YA_NJJPAF@Z
+// @address 0x3642b0 ?weapon_trigger_can_begin_charging@@YA_NJF@Z
+// @address 0xaa000 ?weapon_is_tracking@@YA_NJ@Z
+// @address 0xef6a0 ?playing@c_animation_channel@@QBA_NXZ
+// @address 0x110610 ?weapon_is_dual_wielded@@YA_NJ@Z
+// @address 0x140118 ?weapons_aim_assist_targeting_is_valid_for_plasma_pistol_lock@@YA_NPBUs_aim_assist_targeting_result@@@Z
+// @address 0x1402e8 ?weapon_get_rounds_inventory@@YAJJJ_N@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x332608 ?object_try_and_get_unsafe_and_verify_type@@YAPAXJK@Z
+// @address 0xd8700 ?weapon_estimate_time_to_target@@YAMJFM@Z
+// @address 0x110720 ?weapon_barrel_recover@@YAXJF_N@Z
+// @address 0x361798 ?weapon_is_age_based@@YA_NJ@Z
+// @address 0x364790 ?weapon_barrel_finish_recover@@YAXJF@Z
+// @address 0x366220 ?weapon_barrel_start_ejection_port@@YAXJF_N@Z
+// @address 0x366d08 ?weapon_update_first_person_emulation@@YA_NJ@Z
+// @address 0x8298b0 ?g_network_configuration@@3Us_network_configuration@@A
+// @address 0x3672c0 ?weapon_can_be_stowed@@YA_NJJ@Z
+// @address 0x3673e0 ?weapon_stow@@YAXJJ@Z
+// @address 0x3671a8 ?weapon_has_infinite_ammo@@YA_NJ@Z
+// @address 0x361dd8 ?weapon_barrel_can_fire_this_tick@@YA_NJFPIA_N00@Z
+// @address 0x35f6d0 ??1c_animation_manager@@QAA@XZ
+// @address 0x360c48 ?weapon_is_zoomable@@YA_NJ@Z
+// @address 0xa8fd8 ?weapon_compute_movement_penalty@@YAMJ_N0@Z
+// @address 0x13baf0 ?weapon_rotate_zoom_level@@YAFJF@Z
+// @address 0x140260 ?weapon_send_message_to_unit@@YAXJW4e_unit_messages@@@Z
+// @address 0x360f28 weapon_interrupt_reload
+// @address 0x362c10 ?weapon_magazine_finish_reload@@YAXJF_N@Z
+// @address 0xf2a78 ?object_wake@@YAXJ@Z
+// @address 0x366128 ?projectile_distribute@@YAXPATreal_vector3d@@0FMFF@Z
+// @address 0x2a13c0 ?set_goal@c_animation_manager@@QAA_NJJJJJK@Z
+// @address 0x33b840 ?unit_handle_weapon_state_change@@YAXJJJ@Z
+// @address 0x3662c0 ?weapon_set_state@@YA_NJJ_N@Z
+// @address 0x366830 ?weapon_setup_first_person_emulation@@YA_NJJ@Z
+// @address 0x29fd70 ?find_impulse_or_state_animation_id@c_animation_manager@@QBA?AVc_animation_id@@JJJ@Z
+// @address 0x129ec8 ?weapon_definition_get_first_person_interface_by_character@@YAPBUweapon_first_person_interface_definition@@PBUweapon_definition@@J@Z
+// @address 0x3c0d40 ?simulation_action_weapon_state_update@@YAXJ@Z
+// @address 0x10cdf8 ?internal_object_get_markers_by_string_id@@YAFJJPAUobject_marker@@F_N@Z
+// @address 0x362aa8 ?weapon_magazine_update_reload@@YAXJF@Z
+// @address 0x120960 ?object_detach@@YAXJ@Z
+// @address 0x361588 ?weapon_get_trigger_position@@YA_NJFPATreal_point3d@@@Z
+// @address 0xd0328 ?weapon_set_initial_rounds_from_scenario_weapon@@YAXJPBUs_scenario_weapon@@@Z
+// @address 0x1206c8 ?weapons_fire_barrels@@YAXXZ
+// @address 0x35f8e0 ?weapon_new@@YA_NJPAUobject_placement_data@@PA_N@Z
+// @address 0x3600b0 ?weapon_barrel_add_fire_error@@YAXJJ@Z
+// @address 0x3605b0 ?weapon_ready@@YAXJ_N0@Z
+// @address 0x360758 ?weapon_put_away@@YA_NJ_N0@Z
+// @address 0x360b88 ?weapon_can_be_fired@@YA_NJ@Z
+// @address 0x360d70 ?weapon_reload@@YA_NJJ@Z
+// @address 0x361090 ?weapon_steal_goodies@@YAXJJ@Z
+// @address 0x3611f0 ?weapon_set_total_rounds@@YAXJPAF@Z
+// @address 0x3613a0 ?weapon_set_current_amount@@YAXJM@Z
+// @address 0x3616b0 ?weapon_report_kill@@YAXJJ@Z
+// @address 0x362128 ?weapon_barrel_check_for_reload@@YA_NJJ@Z
+// @address 0x3628d0 ?weapon_magazine_start_or_continue_reload@@YA_NJF@Z
+// @address 0x362e80 ?weapon_trigger_fully_charged@@YAXJF@Z
+// @address 0x3641d0 ?weapon_trigger_recover@@YAXJF_N@Z
+// @address 0x364370 ?weapon_trigger_begin_tracking@@YAXJF@Z
+// @address 0x3645d8 ?weapon_trigger_begin_charging@@YAXJF@Z
+// @address 0x364970 ?weapon_reset@@YAXJ@Z
+// @address 0x367460 ?weapon_should_set_targeting_data@@YA_NJPAUs_projectile_targeting_data@@@Z
+// @address 0xeb2b8 ??0c_animation_channel@@QAA@XZ
+// @address 0x29f528 ??0c_animation_manager@@QAA@XZ
+// @address 0x29f658 ?reset_graph@c_animation_manager@@QAA_NJJ_N@Z
+// @address 0xfd590 ?setup_animation_channel_by_index@c_animation_manager@@QBA_NPAVc_animation_channel@@Vc_animation_id@@K@Z
+// @address 0xef630 ?update_animation_channel@c_animation_manager@@QBA_NPAVc_animation_channel@@P6AXPBUs_animation_event_data@@J@ZJ@Z
+// @address 0x2451d0 ?effect_stop@@YAXJ_N@Z
+// @address 0xe8210 ?unit_get_weapon_dual_error_theta@@YAMJJ@Z
+// @address 0x3643e8 ?weapon_trigger_begin_locked@@YAXJF@Z
+// @address 0x3644e0 ?weapon_trigger_begin_locking@@YAXJF@Z
 #include "cseries/crt_xdk.h"
 #include <math.h>
 #include <string.h>
 /* object headers and the object header array (object_header_data): as tu/objectslibxbox/motor_animation.cpp declares them */
 
 #include "math/real_math_constants.h"
-// @address 0x3aa90 k_real_math_origin3d
+// @address 0x3b08c k_real_math_origin3d
 
 
 /* tag instances: the definition pointer is at +4 (each use casts it to its definition type) */
@@ -262,7 +262,7 @@ typedef char weapons_depleted_effect_index[(sizeof(void *) != 4 || offsetof(weap
 
 #include "items/projectile_types.h"
 
-// match: 0x34eba0: spelling these accesses through projectile_datum::projectile flips the error-axis rotate FP load order (lfs 240/244/248(r1), 27 words)
+// match: 0x364a78: spelling these accesses through projectile_datum::projectile flips the error-axis rotate FP load order (lfs 240/244/248(r1), 27 words)
 struct weapons_create_projectile : public object_datum, public _projectile_datum
 {
     using _projectile_datum::flags;
@@ -283,7 +283,7 @@ typedef char weapons_create_projectile_shot_offset[(sizeof(void *) != 4 || ((off
 
 #include "objects/damage_data.h"
 
-// match: 0x34eba0: the owner player/actor/targeting reads before the gunner walk and the primary-weapon
+// match: 0x364a78: the owner player/actor/targeting reads before the gunner walk and the primary-weapon
 // lookup read through this view; spelling all of them through unit_datum::unit recolors fr0/fr10-fr13 in the
 // error-axis rotate (27 words); the primary-weapon lookup through owner->unit drops 28 bytes of reloads.
 struct weapons_unit_datum_flat_view : public object_datum, public _unit_datum {};
@@ -296,8 +296,8 @@ typedef char weapons_flat_view_size[(sizeof(weapons_unit_datum_flat_view) == siz
 
 
 
-// @address 0x2251c k_weapon_pitch_throttling_constants
-// @address 0x2251c k_real_zero_storage
+// @tu0-address 0x2251c k_weapon_pitch_throttling_constants
+// @tu0-address 0x2251c k_real_zero_storage
 
 /* game time (tls game_time_globals) and game globals (tls tls_game_globals()): the fields these functions use */
 
@@ -311,7 +311,7 @@ static __forceinline void weapons_initialize_base(c_channel_base *channel)
     channel->clear();
 }
 /* Set a channel frame position from authored time. */
-// match: 0xfe428: c_channel_base::get_animation with an unsigned index test; valid()'s signed test swaps two adds in weapon_update.
+// match: 0x10e2f0: c_channel_base::get_animation with an unsigned index test; valid()'s signed test swaps two adds in weapon_update.
 static __forceinline const c_model_animation *channel_animation_lookup(const c_channel_base *channel)
 {
     const c_model_animation *animation = 0;
@@ -420,14 +420,14 @@ static __forceinline long weapons_pitch_throttling_active_barrel_index(long weap
     return barrel_index;
 }
 
-// @address 0x98b50 ?weapon_get_pitch_throttling@@YAMJ@Z
+// @address 0xa8928 ?weapon_get_pitch_throttling@@YAMJ@Z
 float weapon_get_pitch_throttling(long weapon_index)
 {
     weapon_datum *weapon = weapon_get(weapon_index);
     weapon_definition *definition = weapon_definition_get(weapon->definition_index);
     long barrel_index = weapons_pitch_throttling_active_barrel_index(weapon_index);
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x98b50: 130.0f and 0.0f are read off one k_weapon_pitch_throttling_constants base held in r30;
+    // match: 0xa8928: 130.0f and 0.0f are read off one k_weapon_pitch_throttling_constants base held in r30;
     // plain literals load a base per constant and the function grows by 12 bytes
     float result = k_weapon_pitch_throttling_constants[7594];
 #else
@@ -687,7 +687,7 @@ static __forceinline void weapons_barrel_idle(long weapon_index, short barrel_in
 static void weapon_handle_primary_frame_event(long weapon_index);
 static void weapon_handle_state_finished(long weapon_index, bool looping);
 
-// @address 0xfe428 ?weapon_update@@YA_NJ@Z
+// @address 0x10e2f0 ?weapon_update@@YA_NJ@Z
 bool weapon_update(long weapon_index)
 {
     weapon_datum *weapon = weapon_get(weapon_index);
@@ -756,7 +756,7 @@ bool weapon_update(long weapon_index)
         result = true;
     }
 
-    // match: 0xfe428: volatile parent read keeps the parent load in place in the caller.
+    // match: 0x10e2f0: volatile parent read keeps the parent load in place in the caller.
     const volatile datum_index &parent_object_index = weapon->item.object.parent_object_index;
     if (definition->m_flags.test(_weapon_definition_detonates_when_dropped) && parent_object_index == -1
         && bit_test(weapon->item.object.flags, 8))
@@ -1167,7 +1167,7 @@ bool weapon_update(long weapon_index)
         case 2:
             if (trigger_definition->charging_age_degeneration > 0.0f && !::game_engine_player_has_infinite_ammo(weapon_index)) {
                 weapon->age += trigger_definition->charging_age_degeneration / (float)game_tick_rate();
-                // match: 0xfe428: written out; PIN() here swaps two adds in the barrel loop.
+                // match: 0x10e2f0: written out; PIN() here swaps two adds in the barrel loop.
                 weapon->age = (weapon->age > 0.0f ? weapon->age : 0.0f) < 1.0f ? (weapon->age > 0.0f ? weapon->age : 0.0f) : 1.0f;
                 if (weapon_has_infinite_ammo(weapon_index) && (trigger->flags & 64) == 0) {
                     weapon->age = 1.0f;
@@ -1499,7 +1499,7 @@ bool weapon_is_dual_wielded(long object_index)
 {
   bool result = false;
   weapon_datum *object = weapon_get(object_index);
-  // match: 0x100748: volatile parent reads keep the two seat lookups from sharing one parent load.
+  // match: 0x110610: volatile parent reads keep the two seat lookups from sharing one parent load.
   const volatile datum_index &parent_object_index = object->item.object.parent_object_index;
   long parent_index = parent_object_index;
   if (parent_index != -1) {
@@ -1598,8 +1598,8 @@ static __forceinline long weapons_interface_get_rounds_loaded(long weapon_index,
 }
 
 // 0x12fd70
-// @address 0x12fd70 ?weapon_build_weapon_interface_state@@YAXJPAUweapon_interface_state@@@Z
-// match: 0x12fd70: without __restrict values are re-read after the stores through state (48 bytes longer, frame 0x170 -> 0x160)
+// @address 0x13fce0 ?weapon_build_weapon_interface_state@@YAXJPAUweapon_interface_state@@@Z
+// match: 0x13fce0: without __restrict values are re-read after the stores through state (48 bytes longer, frame 0x170 -> 0x160)
 void weapon_build_weapon_interface_state(long weapon_index, weapon_interface_state *__restrict state)
 {
     weapon_datum *weapon = weapon_get(weapon_index);
@@ -1856,7 +1856,7 @@ static __forceinline bool game_simulation_predicted(void)
     return result;
 }
 
-// @address 0x34ac10 weapon_set_state_update_timer
+// @address 0x360ae8 weapon_set_state_update_timer
 void weapon_set_state_update_timer(long weapon_index)
 {
     if (game_simulation_predicted()) {
@@ -2005,7 +2005,7 @@ bool weapon_is_age_based(long definition_index)
     return result;
 }
 
-// @address 0x34b940 ?weapon_age@@YAXJM@Z
+// @address 0x361818 ?weapon_age@@YAXJM@Z
 void weapon_age(long weapon_index, float age_delta)
 {
     weapon_datum *weapon = weapon_get(weapon_index);
@@ -2038,7 +2038,7 @@ long weapon_get_effect_object_index(long object_index)
     long result = object_index;
     bool hidden = (header->flags & 16) != 0 || (object->item.object.flags & 1) != 0;
     if (hidden || definition->model.index == -1) {
-        // match: 0x34ba40: volatile parent read preserves the inlined effect-owner load.
+        // match: 0x361918: volatile parent read preserves the inlined effect-owner load.
         const volatile datum_index &parent_object_index = object->item.object.parent_object_index;
         long parent = parent_object_index;
         if (parent != -1)
@@ -2070,13 +2070,13 @@ void weapon_barrel_clear_empty_click_bit(long weapon_index, short barrel_index)
 }
 
 
-// @address 0x34bb00 ?weapon_get_projectile_owner_unit_index@@YAJJ@Z
+// @address 0x3619d8 ?weapon_get_projectile_owner_unit_index@@YAJJ@Z
 long weapon_get_projectile_owner_unit_index(long weapon_index)
 {
     s_object_header *object_headers = (s_object_header *)object_header_data->data;
     weapon_datum *weapon = (weapon_datum *)object_headers[datum_index_to_absolute_index(weapon_index)].datum;
     int result = -1;
-    // match: 0xfe428: volatile owner read (with the weapon_state read) keeps weapon_update's add at 0x820feec4 as r27,r10,r29 (r27,r29,r10 without it).
+    // match: 0x10e2f0: volatile owner read (with the weapon_state read) keeps weapon_update's add at 0x820feec4 as r27,r10,r29 (r27,r29,r10 without it).
     const volatile datum_index &parent_object_index = weapon->item.object.parent_object_index;
     int owner_index = parent_object_index;
     if (owner_index != -1) {
@@ -2104,7 +2104,7 @@ const float weapons_timer_real_one = 1.0f;
 const float weapons_timer_real_zero = 0.0f;
 
 
-// @address 0x34bc18 ?weapon_trigger_get_charged_fraction@@YAMJF@Z
+// @address 0x361af0 ?weapon_trigger_get_charged_fraction@@YAMJF@Z
 float weapon_trigger_get_charged_fraction(long object_index, short timer_index)
 {
   weapon_datum *object = weapon_get(object_index);
@@ -2134,7 +2134,7 @@ static __forceinline bool weapons_barrel_is_busy(long weapon_index, short barrel
     return result;
 }
 
-// match: 0x34bf00: without __restrict the bool stores re-read the weapon datum (extra lwz 0x44/0xc) and save one more GPR (r21)
+// match: 0x361dd8: without __restrict the bool stores re-read the weapon datum (extra lwz 0x44/0xc) and save one more GPR (r21)
 bool weapon_barrel_can_fire_this_tick(long weapon_index, short barrel_index, bool *__restrict fire, bool *__restrict exhausted, bool *__restrict blocked)
 {
     weapon_datum *weapon = weapon_get(weapon_index);
@@ -2222,7 +2222,7 @@ void weapon_magazine_finish_reload(long weapon_index, short magazine_index, bool
     ::weapon_magazine_set_state(weapon_index, magazine_index, 5);
 }
 
-// @address 0x34cf10 weapon_try_and_get_magazine_value
+// @address 0x362de8 weapon_try_and_get_magazine_value
 bool weapon_try_and_get_magazine_value(long object_index, short slot_index, short *value)
 {
     bool result = false;
@@ -2245,8 +2245,8 @@ bool weapon_try_and_get_magazine_value(long object_index, short slot_index, shor
 }
 
 
-// @address 0x351028 ?weapon_owner_autoaimed_on_lockable_target@@YA_NJPAJPAD@Z
-// match: 0x351028: without __restrict the function grows 8 bytes and the header-lookup rlwinm moves ahead of li -1
+// @address 0x366f00 ?weapon_owner_autoaimed_on_lockable_target@@YA_NJPAJPAD@Z
+// match: 0x366f00: without __restrict the function grows 8 bytes and the header-lookup rlwinm moves ahead of li -1
 bool weapon_owner_autoaimed_on_lockable_target(long index, long * __restrict target_index, char * __restrict model_target_index)
 {
     unit_datum *unit = (unit_datum *)object_get(index);
@@ -2275,8 +2275,8 @@ bool weapon_owner_autoaimed_on_lockable_target(long index, long * __restrict tar
     return result;
 }
 
-// @address 0x351120 ?weapon_tracked_on_something_trackable@@YA_NJPAJPAD@Z
-// match: 0xfe428: inlined into weapon_update; without __restrict its frame shrinks 0x190 -> 0x180 and 52 stack-slot offsets move
+// @address 0x366ff8 ?weapon_tracked_on_something_trackable@@YA_NJPAJPAD@Z
+// match: 0x10e2f0: inlined into weapon_update; without __restrict its frame shrinks 0x190 -> 0x180 and 52 stack-slot offsets move
 bool weapon_tracked_on_something_trackable(long weapon_index, long * __restrict tracked_target_index, char * __restrict tracked_model_target_index)
 {
     bool result = false;
@@ -2309,7 +2309,7 @@ bool weapon_is_charged_plasma_pistol(long weapon_index, bool any_state)
 
 
 /* natural 0x351268: the object's value at 0x190, or 0 when game_engine_player_has_infinite_ammo holds for it */
-// @address 0x351268 ?weapon_get_age@@YAMJ@Z
+// @address 0x367140 ?weapon_get_age@@YAMJ@Z
 float weapon_get_age(long object_index)
 {
     if (!::game_engine_player_has_infinite_ammo(object_index))
@@ -2321,7 +2321,7 @@ float weapon_get_age(long object_index)
 
 struct effect_vector_field;
 
-// @address 0x34e188 ?weapon_effect_new@@YAJJJJMM@Z
+// @address 0x364060 ?weapon_effect_new@@YAJJJJMM@Z
 long weapon_effect_new(long weapon_index, long old_effect_index, long definition_index, float scale_a, float scale_b)
 {
     long effect_index = -1;
@@ -2366,7 +2366,7 @@ bool weapon_trigger_can_begin_charging(long weapon_index, short trigger_index)
     return result;
 }
 
-// @address 0x34e840 ?weapon_barrel_idle@@YAXJF@Z
+// @address 0x364718 ?weapon_barrel_idle@@YAXJF@Z
 void weapon_barrel_idle(long weapon_index, short barrel_index)
 {
     weapon_datum *object = (weapon_datum *)object_header_get(weapon_index)->datum;
@@ -2514,9 +2514,9 @@ bool weapon_has_infinite_ammo(long weapon_index)
 }
 
 
-// @address 0x34c730 ?weapon_trigger_determine_analog_autofire_behavior@@YAXJJPA_N00@Z
+// @address 0x362608 ?weapon_trigger_determine_analog_autofire_behavior@@YAXJJPA_N00@Z
 void weapon_trigger_determine_analog_autofire_behavior(
-    // match: 0x34c730: without __restrict the function grows 12 bytes and saves one fewer GPR (frame 0xc0 -> 0xb0)
+    // match: 0x362608: without __restrict the function grows 12 bytes and saves one fewer GPR (frame 0xc0 -> 0xb0)
     long weapon_index, long trigger_index, bool *__restrict fire, bool *__restrict alt, bool *__restrict clear)
 {
     weapon_datum *weapon = weapon_get(weapon_index);
@@ -2692,7 +2692,7 @@ bool weapon_setup_first_person_emulation(long weapon_index, long animation_name)
 
 enum e_director_perspective;
 
-// @address 0x350b88 ?emulated_first_person_animation_callback@@YAXPBUs_animation_event_data@@J@Z
+// @address 0x366a60 ?emulated_first_person_animation_callback@@YAXPBUs_animation_event_data@@J@Z
 void emulated_first_person_animation_callback(const s_animation_event_data *event_data, long weapon_index)
 {
     if (weapon_index == -1)
@@ -2770,7 +2770,7 @@ static __forceinline void weapons_inl_clear_first_person_emulation(long weapon_i
     weapon->first_person_emulation.secondary = 0;
 }
 
-// @address 0x3508a0 weapon_stop_first_person_sound
+// @address 0x366778 weapon_stop_first_person_sound
 extern "C" void weapon_stop_first_person_sound(long weapon_index, long animation_name, bool unknown)
 {
     weapon_datum *weapon = weapon_get(weapon_index);
@@ -2856,7 +2856,7 @@ void weapons_fire_barrels()
 
 // 0x349888
 
-// @address 0x349888 ?weapon_fire_barrels@@YAXJPBUs_predicted_weapon_fire_data@@J_NJ@Z
+// @address 0x35f760 ?weapon_fire_barrels@@YAXJPBUs_predicted_weapon_fire_data@@J_NJ@Z
 void weapon_fire_barrels(long weapon_index, const s_predicted_weapon_fire_data *predicted_fire_data, long parent_unit_index, bool force,
     long forced_barrel_index)
 {
@@ -2882,7 +2882,7 @@ static __forceinline void weapons_inl_reset_first_person_emulation(long weapon_i
     weapon->first_person_emulation.secondary = 0;
 }
 
-// @address 0x349958 ?weapon_place@@YAJJPBUs_scenario_weapon@@@Z
+// @address 0x35f830 ?weapon_place@@YAJJPBUs_scenario_weapon@@@Z
 long weapon_place(long weapon_index, const s_scenario_weapon *scenario_weapon)
 {
     weapon_datum *weapon = (weapon_datum *)object_get_and_verify_type(weapon_index, _object_mask_weapon);
@@ -2968,8 +2968,8 @@ struct s_projectile_targeting_data;
 
 // 0x34a308
 
-// @address 0x34a308 ?weapon_handle_potential_inventory_item@@YA_NJJJJPAF@Z
-// match: 0x34a308: without __restrict rounds_picked_up moves to r24 and the prologue gains a li r8,0 (19 words)
+// @address 0x3601e0 ?weapon_handle_potential_inventory_item@@YA_NJJJJPAF@Z
+// match: 0x3601e0: without __restrict rounds_picked_up moves to r24 and the prologue gains a li r8,0 (19 words)
 bool weapon_handle_potential_inventory_item(long weapon_index, long item_index, long unit_index, long player_index, short *__restrict rounds_picked_up)
 {
     bool item_has_rounds = false;
@@ -3321,7 +3321,7 @@ bool weapon_magazine_start_or_continue_reload(long weapon_index, short magazine_
     return result;
 }
 
-// @address 0x34cdf0 ?weapon_magazine_start_chamber@@YAXJF@Z
+// @address 0x362cc8 ?weapon_magazine_start_chamber@@YAXJF@Z
 void weapon_magazine_start_chamber(long weapon_index, short magazine_index)
 {
     weapon_datum *object = weapon_get(weapon_index);
@@ -3355,7 +3355,7 @@ void weapon_trigger_fully_charged(long weapon_index, short trigger_index)
 }
 
 
-// @address 0x34d090
+// @address 0x362f68
 void weapon_trigger_release_charge(long weapon_index, short trigger_index)
 {
     weapon_datum *weapon = weapon_get(weapon_index);
@@ -3581,7 +3581,7 @@ static void weapon_handle_state_finished(long weapon_index, bool looping)
         next_state = 0;
         break;
     }
-    // match: 0xfe428: volatile state read (with the owner read) keeps weapon_update's add at 0x820feec4 as r27,r10,r29 (r27,r29,r10 without it).
+    // match: 0x10e2f0: volatile state read (with the owner read) keeps weapon_update's add at 0x820feec4 as r27,r10,r29 (r27,r29,r10 without it).
     const volatile short &current_state = w->weapon_state;
     if (restart || next_state != current_state)
         weapon_set_state(weapon_index, next_state, true);
@@ -3661,7 +3661,7 @@ bool weapon_set_state(long weapon_index, long state, bool force)
                 animation_state = _string_id_put_away;
                 break;
             default:
-                // match: 0x3503e8: without it the switch gains a cmplwi 10/bgt bound check and animation_state spills (frame 0xb0 -> 0xc0)
+                // match: 0x3662c0: without it the switch gains a cmplwi 10/bgt bound check and animation_state spills (frame 0xb0 -> 0xc0)
                 __assume(0);
             }
             long flags = 130;
@@ -3708,7 +3708,7 @@ static __forceinline long weapons_magazine_message(short state, bool empty)
     case 4:
         break;
     default:
-        // match: 0x350678: without it the inlined state switch compiles to a cmpwi/beq chain instead of the bctr jump table
+        // match: 0x366550: without it the inlined state switch compiles to a cmpwi/beq chain instead of the bctr jump table
         __assume(0);
     }
     return result;
@@ -3752,7 +3752,7 @@ void weapon_magazine_set_state(long weapon_index, short magazine_index, short st
         }
         break;
     default:
-        // match: 0x350678: without it the state switch compiles to a cmpwi/ble chain instead of the bctr jump table
+        // match: 0x366550: without it the state switch compiles to a cmpwi/ble chain instead of the bctr jump table
         __assume(0);
     }
     magazine->state = state;
@@ -3783,7 +3783,7 @@ extern "C" void weapon_interrupt_reload_and_clear_timer(long weapon_index, long 
 }
 
 
-// @address 0xc0898 ?weapon_aim@@YA_NJFPBTreal_point3d@@0PAM_NPATreal_vector3d@@111PA_N@Z
+// @address 0xd06c0 ?weapon_aim@@YA_NJFPBTreal_point3d@@0PAM_NPATreal_vector3d@@111PA_N@Z
 bool weapon_aim(long weapon_index, short barrel_index, const real_point3d *origin, const real_point3d *target, float *maximum_time_scale,
     bool high_arc, real_vector3d *aim_vector, float *unused, float *result_distance, float *result_speed, bool *linear)
 {
@@ -3842,7 +3842,7 @@ static __forceinline long weapons_reload_get_weapon(unit_datum *unit, short inve
         result = unit->unit.weapon_object_indices[inventory_index];
     return result;
 }
-// @address 0x349bd8 weapon_submit_reload_action
+// @address 0x35fab0 weapon_submit_reload_action
 extern "C" bool weapon_submit_reload_action(long weapon_index, short magazine_index, bool forced)
 {
     s_object_header *entries = (s_object_header *)object_header_data->data;
@@ -3875,12 +3875,12 @@ extern "C" bool weapon_submit_reload_action(long weapon_index, short magazine_in
 
 
 
-// match: 0x349e00: calling weapon_submit_reload_action directly swaps r24/r25 between the reload result and the weapon index (5 words)
+// match: 0x35fcd8: calling weapon_submit_reload_action directly swaps r24/r25 between the reload result and the weapon index (5 words)
 static __forceinline bool weapons_owner_submit_reload_action(long weapon_index, short magazine_index, bool forced)
 {
     return weapon_submit_reload_action(weapon_index, magazine_index, forced);
 }
-// @address 0x349e00 ?weapon_magazine_update@@YA_NJJ@Z
+// @address 0x35fcd8 ?weapon_magazine_update@@YA_NJJ@Z
 bool weapon_magazine_update(long weapon_index, long magazine_index)
 {
     bool result = false;
@@ -3958,7 +3958,7 @@ bool weapon_magazine_update(long weapon_index, long magazine_index)
     return result;
 }
 
-// @address 0x34e9d8 ?weapon_detonate@@YAXJ@Z
+// @address 0x3648b0 ?weapon_detonate@@YAXJ@Z
 void weapon_detonate(long weapon_index)
 {
     if (!game_simulation_predicted())
@@ -3994,7 +3994,7 @@ static __forceinline float game_engine_bomb_get_arming_theta(long weapon_index)
     return 0.0f;
 }
 
-// @address 0x1009f0 ?weapon_compute_function_value@@YA_NJJJPAMPA_N1@Z
+// @address 0x1108b8 ?weapon_compute_function_value@@YA_NJJJPAMPA_N1@Z
 bool weapon_compute_function_value(long object_index, long function_name, long argument, float *value, bool *active, bool *deterministic)
 {
     weapon_datum *weapon = weapon_get(object_index);
@@ -4266,7 +4266,7 @@ static __forceinline const s_weapon_trigger *weapons_can_fire_trigger_get(const 
 {
  return &weapon->triggers[trigger_index];
 }
-// @address 0x34c410 ?weapon_barrel_can_fire@@YA_NJF_N@Z
+// @address 0x3622e8 ?weapon_barrel_can_fire@@YA_NJF_N@Z
 bool weapon_barrel_can_fire(long weapon_index, short barrel_index, bool ignore_reload)
 {
     bool result = false;
@@ -4346,10 +4346,10 @@ static __forceinline bool weapons_bcf0_barrel_is_recovering(s_weapon_barrel cons
     bool result = barrel->state_1 == 2 || barrel->state_1 == 3;
     return result;
 }
-// @address 0x34bcf0 weapon_barrel_is_ready_to_fire
-// match: 0x34bcf0: without __restrict on shots and the recovery pointers the function grows 16 bytes (extsh barrel_index hoists, GPRs shift)
+// @address 0x361bc8 weapon_barrel_is_ready_to_fire
+// match: 0x361bc8: without __restrict on shots and the recovery pointers the function grows 16 bytes (extsh barrel_index hoists, GPRs shift)
 extern "C" bool weapon_barrel_is_ready_to_fire(long weapon_index, short barrel_index, long *__restrict shots,
-    // match: 0x34bcf0: see above; recovery_ticks/recovery_duration are part of the same 16-byte change
+    // match: 0x361bc8: see above; recovery_ticks/recovery_duration are part of the same 16-byte change
     long *__restrict recovery_ticks, long *__restrict recovery_duration, long *firing_ticks, long *firing_duration)
 {
     bool result = true;
@@ -4442,7 +4442,7 @@ static __forceinline void weapons_player_control_permanent_impulse(long user_ind
     player_control_update_state_actions(user_index);
 }
 
-// @address 0x34d410 ?weapon_barrel_fire@@YAXJF_N@Z
+// @address 0x3632e8 ?weapon_barrel_fire@@YAXJF_N@Z
 void weapon_barrel_fire(long weapon_index, short barrel_index, bool force)
 {
     weapon_datum *weapon = weapon_get(weapon_index);
@@ -4715,7 +4715,7 @@ void weapon_barrel_fire(long weapon_index, short barrel_index, bool force)
 }
 
 
-// @address 0x3516c0 weapon_replace_with_replacement
+// @address 0x367598 weapon_replace_with_replacement
 extern "C" long weapon_replace_with_replacement(long weapon_index)
 {
     long result_index = weapon_index;
@@ -4776,9 +4776,9 @@ static __forceinline bool weapons_create_early_mover_velocity(long unit_index, r
 }
 
 
-// @rdata 0x82024fd4
+// @rdata 0x82025034
 static const float weapons_create_degrees_to_radians = 0.017453292f;
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float weapons_create_epsilon = 0.0001f;
 
 static inline s_simulation_action_projectile_fire_result &weapons_create_result_at(
@@ -4879,7 +4879,7 @@ typedef char weapons_flat_view_weapons[
 typedef char weapons_flat_view_gunner[
     (sizeof(void *) != 4 || offsetof(weapons_unit_datum_flat_view, gunner_object_index) == offsetof(unit_datum, unit.gunner_object_index)) ? 1 : -1];
 
-// @address 0x34eba0
+// @address 0x364a78
 void weapon_barrel_create_projectiles(
     long weapon_index, short barrel_index, const s_predicted_weapon_fire_data *predicted_fire_data, long predicted_fire_count, bool force)
 {
@@ -5011,7 +5011,7 @@ void weapon_barrel_create_projectiles(
         }
         if (!bit_test(barrel_definition->flags, 6) && owner_unit_index != NONE)
         {
-            // match: 0x34eba0: without the const-ref header temp the owner lookup add swaps to r6,r25 and the error-axis FP block recolors (28 words)
+            // match: 0x364a78: without the const-ref header temp the owner lookup add swaps to r6,r25 and the error-axis FP block recolors (28 words)
             s_object_header *const &object_headers = (s_object_header *)object_header_data->data;
             unit_datum *owner = (unit_datum *)object_headers[datum_index_to_absolute_index(owner_unit_index)].datum;
             long control_unit_index = owner_unit_index;
@@ -5284,12 +5284,12 @@ void weapon_barrel_create_projectiles(
                               long child_index = weapon_index;
                               const cache_file_tag_instance *parent_tag_instances = global_tag_instances;
 #if defined(_XBOX) && !defined(__clang__)
-                              // match: 0x34eba0: without the rotate the following lis/lwz pair takes r10 instead of r6
+                              // match: 0x364a78: without the rotate the following lis/lwz pair takes r10 instead of r6
                               projectile = (weapons_create_projectile *)((s_object_header *)_rotl((unsigned long)projectile_header, 0))->datum;
 #else
                               projectile = (weapons_create_projectile *)projectile_header->datum;
 #endif
-                              // match: 0x34eba0: without the rotate the parent test reuses r11 and drops a mr r9 (4 bytes shorter)
+                              // match: 0x364a78: without the rotate the parent test reuses r11 and drops a mr r9 (4 bytes shorter)
                               if ((long)_rotl((unsigned long)((object_datum *)weapon)->parent_object_index, 0) != NONE)
                               while (parent_index != NONE)
                               {
@@ -5298,7 +5298,7 @@ void weapon_barrel_create_projectiles(
                                 long type_mask = 1 << type;
                                 if (!(type_mask & 0x1003))
                                     break;
-                                // match: 0x34eba0: without the rotate the header add/lbz/slw that build type_mask swap r10 and r11
+                                // match: 0x364a78: without the rotate the header add/lbz/slw that build type_mask swap r10 and r11
                                 type_mask = (long)_rotl((unsigned long)type_mask, 0);
                                 object_datum *parent = (object_datum *)parent_header->datum;
                                 if (type_mask & 2)
@@ -5317,7 +5317,7 @@ void weapon_barrel_create_projectiles(
                                 }
                                 child_index = parent_index;
                                 parent_index = parent->parent_object_index;
-                                // match: 0x34eba0: without the rotate the loop exit becomes bne back-edge + b exit instead of beq exit + b back-edge
+                                // match: 0x364a78: without the rotate the loop exit becomes bne back-edge + b exit instead of beq exit + b back-edge
                                 if ((long)_rotl((unsigned long)parent_index, 0) == NONE)
                                     break;
                               }
@@ -5396,7 +5396,7 @@ void weapon_barrel_create_projectiles(
                             }
                             if (valid_result)
                             {
-                                // match: 0x34eba0: without it the stack reloads of 156/172/152(r1) reorder ahead of the result check
+                                // match: 0x364a78: without it the stack reloads of 156/172/152(r1) reorder ahead of the result check
                                 const long &result_index = (long)_rotl((unsigned long)result_count, 0);
                                 if (result_index < results.get_count())
                                 {
@@ -5444,7 +5444,7 @@ void weapon_barrel_create_projectiles(
 
 static __forceinline unsigned long weapons_create_fire_event_value(bool generate_fire_event)
 {
-    // match: 0x34eba0: the const-ref temporary fixes the spill-slot order (r18 at 188(r1), r24 at 152(r1)); a plain return grows the function 4 bytes
+    // match: 0x364a78: the const-ref temporary fixes the spill-slot order (r18 at 188(r1), r24 at 152(r1)); a plain return grows the function 4 bytes
     const unsigned long &value = (unsigned char)generate_fire_event;
     return value;
 }
@@ -5456,7 +5456,7 @@ static __forceinline bool weapons_create_vehicle_inherits_parent(const vehicle_d
 
 static __forceinline void weapons_create_mark_result(bool *flag)
 {
-    // match: 0x34eba0: without the rotate the constant 1 stays live in r22 across the result stores instead of li 1 before each stb
+    // match: 0x364a78: without the rotate the constant 1 stays live in r22 across the result stores instead of li 1 before each stb
     const unsigned long &valid = _rotl(1, 0);
     *(unsigned char *)flag = (unsigned char)valid;
 }

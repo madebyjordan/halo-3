@@ -40,11 +40,11 @@
 #include "game/game_time_inline.h"
 struct unit_dialogue_information_packet;
 struct ai_information_packet;
-// @address 0x392218 ?infect_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
-// @address 0x3924b8 ?infect_task_interrupted@@YA_NJPAVc_motor_task@@@Z
-// @address 0x3929a8 ?creature_update_movement_desires@@YAXJPAUs_animation_control_data@@W4e_animation_state@s_character_physics_update_output_datum@@@Z
-// @address 0x392c60 ?creature_move_update_jumping@@YA_NJ@Z
-// @address 0x392f68 ?creature_ground_in_airborne_state@@YA_NJ@Z
+// @address 0x3a8138 ?infect_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request@@@Z
+// @address 0x3a83d8 ?infect_task_interrupted@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a88c8 ?creature_update_movement_desires@@YAXJPAUs_animation_control_data@@W4e_animation_state@s_character_physics_update_output_datum@@@Z
+// @address 0x3a8b80 ?creature_move_update_jumping@@YA_NJ@Z
+// @address 0x3a8e88 ?creature_ground_in_airborne_state@@YA_NJ@Z
 
 // The creature motor block (creature_datum::creature.motor_program): the motor program state, then the ground program's own
 // fields.
@@ -116,7 +116,7 @@ static __forceinline void creature_ground_motor_program_infect_request(action_re
   request->initial_animation.animation_mode = -1;
   request->initial_animation.flag_c = true;
 }
-// @address 0x392340 ?infect_task_update@@YA_NJPAVc_motor_task@@@Z
+// @address 0x3a8260 ?infect_task_update@@YA_NJPAVc_motor_task@@@Z
 bool infect_task_update(long object_index, c_motor_task *task)
 {
   long target_index = task->object_index;
@@ -277,7 +277,7 @@ static __forceinline void creature_ground_motor_program_set_airborne(unsigned sh
   else
     flags &= ~(1 << 5);
 }
-// @address 0x392610 ?creature_ground_activate@@YA_NJ@Z
+// @address 0x3a8530 ?creature_ground_activate@@YA_NJ@Z
 bool creature_ground_activate(long object_index)
 {
   creature_datum *creature = creature_ground_motor_program_get(object_index);
@@ -291,12 +291,12 @@ bool creature_ground_activate(long object_index)
   return true;
 }
 
-// @address 0x2b10c k_creature_ground_airborne_delay
+// @address 0x2b664 k_creature_ground_airborne_delay
 static __forceinline float creature_ground_motor_program_airborne_duration(const creature_definition *definition)
 {
   bool longer_duration = (definition->physics.flags >> 3) & 1;
 #if defined(_XBOX) && !defined(__clang__)
-  // match: 0x392d50: the 2.0f scale (-0x6e34) and 0.15f delay load off one 0x8202b10c base; spelled literals reschedule both duration tests
+  // match: 0x3a8c70: the 2.0f scale (-0x6e34) and 0.15f delay load off one 0x8202b10c base; spelled literals reschedule both duration tests
   const float *constants = k_creature_ground_airborne_delay;
   return (longer_duration ? constants[-7053] : 1.0f) * constants[0];
 #else
@@ -311,7 +311,7 @@ static __forceinline float creature_ground_motor_program_dot(const real_vector3d
 {
   return a->i * b->i + a->j * b->j + a->k * b->k;
 }
-// @address 0x3926b0 ?creature_update_turning@@YAXJ@Z
+// @address 0x3a85d0 ?creature_update_turning@@YAXJ@Z
 void creature_update_turning(long object_index)
 {
   creature_datum *creature = creature_ground_motor_program_get(object_index);
@@ -371,7 +371,7 @@ void creature_update_turning(long object_index)
   }
 }
 
-// @address 0x392d50 ?creature_ground_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
+// @address 0x3a8c70 ?creature_ground_move@@YA?AW4e_motor_program@@JPAVc_motor_request@@@Z
 e_motor_program creature_ground_move(long object_index, c_motor_request *request)
 {
   creature_datum *creature = creature_ground_motor_program_get(object_index);
@@ -450,7 +450,7 @@ static __forceinline bool creature_ground_update_control(long object_index, s_an
   return result;
 }
 
-// @address 0x392ab8 ?creature_ground_update@@YA_NJPAUs_animation_control_data@@@Z
+// @address 0x3a89d8 ?creature_ground_update@@YA_NJPAUs_animation_control_data@@@Z
 bool creature_ground_update(long object_index, s_animation_control_data *animation_control_data)
 {
   s_animation_control_data control;

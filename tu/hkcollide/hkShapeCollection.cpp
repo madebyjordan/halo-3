@@ -1,11 +1,11 @@
 // hkcollide/hkShapeCollection.obj: from the records 0x624c90 0x624ca8 0x624d08 0x624ed0 0x624ff8 0x6250a8 0x625228
 // @flags /TP /O2 /Oc
 #include "phys/phys_base_types.h"
-// @address 0x624c90 ?get_shape_container@phys_compound_shape@@UBAPBVphys_shape_container@@XZ
-// @address 0x624ca8 ?gather_memory_stats@phys_compound_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x624ed0 ?get_aabb_impl@phys_compound_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x624ff8 ?get_max_projection@phys_compound_shape@@UBAMABVphys_vec4@@@Z
-// @address 0x625228 ??0phys_compound_shape@@QAA@W4phys_shape_type@@@Z
+// @address 0x63af70 ?get_shape_container@phys_compound_shape@@UBAPBVphys_shape_container@@XZ
+// @address 0x63af88 ?gather_memory_stats@phys_compound_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x63b1b0 ?get_aabb_impl@phys_compound_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x63b2d8 ?get_max_projection@phys_compound_shape@@UBAMABVphys_vec4@@@Z
+// @address 0x63b508 ??0phys_compound_shape@@QAA@W4phys_shape_type@@@Z
 #include <vectorintrinsics.h>
 #include "phys/phys_aabb.h"
 #include "phys/phys_collide.h"
@@ -48,7 +48,7 @@ float phys_compound_shape::get_max_projection(const phys_vec4 &direction) const 
 }
 phys_compound_shape::phys_compound_shape(phys_shape_type compound_type) : phys_shape(compound_type) { m_edge_weld_disabled = false; }
 
-// @address 0x6250a8 ?trace_ray_with_collector@phys_compound_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x63b388 ?trace_ray_with_collector@phys_compound_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
 void phys_compound_shape::trace_ray_with_collector(const phys_ray_input &input, const phys_collision_proxy &collision_proxy,
     phys_ray_hit_collector &collector) const
 {
@@ -71,7 +71,7 @@ void phys_compound_shape::trace_ray_with_collector(const phys_ray_input &input, 
         }
     }
 }
-// @address 0x624d08 ?trace_ray_impl@phys_compound_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x63afe8 ?trace_ray_impl@phys_compound_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool phys_compound_shape::trace_ray_impl(const phys_ray_input &input, phys_ray_output &results) const
 {
     __declspec(align(16)) char shape_scratch_buffer[512];

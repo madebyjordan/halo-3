@@ -7,14 +7,14 @@
 #include "objects/object_header.h"
 #include <ppcintrinsics.h>
 #include "physics/character_physics_utilities.h"
-// @address 0x7c5d0c k_flying_angular_velocity_threshold
+// @address 0x7e676c k_flying_angular_velocity_threshold
 float k_flying_angular_velocity_threshold = 0.034906585f;
 #include "units/units.h"
 
 #include "physics/character_physics_definition_types.h"
 
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float character_physics_utilities_final_axis_epsilon = 0.0001f;
 
 
@@ -29,7 +29,7 @@ static __forceinline float character_physics_game_tick_length()
     return tls_game_time_globals()->tick_length;
 }
 
-// @address 0xe0ed0 ?character_physics_flying_update_turning@@YA_NJPBUs_character_physics_flying_definition@@PBTreal_vector3d@@1MPAM@Z
+// @address 0xf0d28 ?character_physics_flying_update_turning@@YA_NJPBUs_character_physics_flying_definition@@PBTreal_vector3d@@1MPAM@Z
 bool character_physics_flying_update_turning(long object_index, const s_character_physics_flying_definition *definition,
     const real_vector3d *vector, const real_vector3d *vector2, float p4, float *p5)
 {

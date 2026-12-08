@@ -1,8 +1,8 @@
 // blamlibxbox/dead_camera.obj: from the records 0x2976a8 0x2978e0 0x297d28 0x297d40
 // @flags /TP /O2 /Oc
-// @address 0x761454 ?g_observer_default_field_of_view@@3MA
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
-// @address 0x11df8cc ?g_observer_globals@@3PAUs_player_globals@@A
+// @address 0x781494 ?g_observer_default_field_of_view@@3MA
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x12020cc ?g_observer_globals@@3PAUs_player_globals@@A
 #include "math/matrix_math_types.h"
 #include "math/real_math_types.h"
 #include "math/real_math.h"
@@ -24,10 +24,10 @@
 
 #include "camera/observer_globals_types.h"
 
-// @address 0x587e8 k_dead_camera_random_pitch_offset
-// @address 0x587ec k_dead_camera_random_pitch_scale
-// @address 0x587f0 k_dead_camera_target_pitch
-// @rdata 0x820587e8..0x820587f4
+// @address 0x596c4 k_dead_camera_random_pitch_offset
+// @address 0x596c8 k_dead_camera_random_pitch_scale
+// @address 0x596cc k_dead_camera_target_pitch
+// @tu0-rdata 0x820587e8..0x820587f4
 extern "C" {
 const float k_dead_camera_random_pitch_offset = 0.47123894f;
 const float k_dead_camera_random_pitch_scale = 0.6283184f;
@@ -35,7 +35,7 @@ const float k_dead_camera_target_pitch = -0.62831855f;
 }
 // @rdata-end
 
-// @address 0x297d28 ?handle_deleted_player@c_dead_camera@@UAAXJ@Z
+// @address 0x2a91a0 ?handle_deleted_player@c_dead_camera@@UAAXJ@Z
 void c_dead_camera::handle_deleted_player(long player_index)
 {
 	if (m_player_index == player_index)
@@ -44,7 +44,7 @@ void c_dead_camera::handle_deleted_player(long player_index)
 	}
 }
 
-// @address 0x297d40 ?handle_deleted_object@c_dead_camera@@UAAXJ@Z
+// @address 0x2a91b8 ?handle_deleted_object@c_dead_camera@@UAAXJ@Z
 void c_dead_camera::handle_deleted_object(long object_index)
 {
 	if (m_target == object_index)
@@ -58,7 +58,7 @@ void c_dead_camera::handle_deleted_object(long object_index)
 	}
 }
 
-// @address 0x2976a8 ?set_target@c_dead_camera@@UAAXJ@Z
+// @address 0x2a8b20 ?set_target@c_dead_camera@@UAAXJ@Z
 void c_dead_camera::set_target(long target)
 {
 	this->m_field_of_view = g_observer_default_field_of_view;
@@ -108,7 +108,7 @@ void c_dead_camera::set_target(long target)
 		}
 	}
 }
-// @address 0x2978e0 ?update@c_dead_camera@@UAAXJMPAUs_observer_command@@@Z
+// @address 0x2a8d58 ?update@c_dead_camera@@UAAXJMPAUs_observer_command@@@Z
 void c_dead_camera::update(long, float dt, s_observer_command *command)
 {
 	if (this->m_target != -1)

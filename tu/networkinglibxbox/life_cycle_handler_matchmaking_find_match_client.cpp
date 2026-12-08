@@ -1,7 +1,7 @@
 // networkinglibxbox/life_cycle_handler_matchmaking_find_match_client.obj: from the records 0x3e4900 0x3e4a18
 // @flags /TP /O2 /Oc
-// @address 0x3e4900 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_find_match_client@@UAA?AW4e_life_cycle_state_transition_type@@XZ
-// @address 0x3e4a18 ?enter@c_life_cycle_state_handler_matchmaking_find_match_client@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3fd660 ?update_for_state_transition@c_life_cycle_state_handler_matchmaking_find_match_client@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3fd778 ?enter@c_life_cycle_state_handler_matchmaking_find_match_client@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 #include "cseries/cseries_types.h"
 #include "networking/logic/life_cycle/life_cycle_handler_types.h"
 #include <string.h>
@@ -14,8 +14,8 @@
 #include "networking/logic/network_join_queue_types.h"
 
 extern "C" {
-// @address 0x266c0 k_matchmaking_start_entry_data
-// @rdata 0x820266c0..0x820266cc
+// @address 0x2691c k_matchmaking_start_entry_data
+// @rdata 0x8202691c..0x82026928
 const char k_matchmaking_start_entry_data[12] = { 0 };
 // @rdata-end
 }
@@ -51,7 +51,7 @@ void c_life_cycle_state_handler_matchmaking_find_match_client::enter(c_life_cycl
     g_network_join_data.join_queue_mode = _network_join_queue_closed_while_in_matchmaking;
 }
 
-// @address 0x5bec98 ?update@c_life_cycle_state_handler_matchmaking_find_match_client@@UAAXXZ
+// @address 0x233de8 ?update@c_life_cycle_state_handler_matchmaking_find_match_client@@UAAXXZ
 void c_life_cycle_state_handler_matchmaking_find_match_client::update()
 {
 }

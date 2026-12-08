@@ -6,8 +6,8 @@
 #include "scenario/scenario.h"
 #include "scenario/cluster_reference_helpers.h"
 #include "tag_files/tag_groups.h"
-// @address 0x175f40 ?get_cluster_cubemap_index@c_dynamic_cubemap_sample@@SAJUs_cluster_reference@@@Z
-// @address 0x15c670 ?search_for_cubemap_sample_in_cluster@c_dynamic_cubemap_sample@@QAA_NUs_cluster_reference@@PBTreal_point3d@@M@Z
+// @address 0x185fb8 ?get_cluster_cubemap_index@c_dynamic_cubemap_sample@@SAJUs_cluster_reference@@@Z
+// @address 0x16c6e0 ?search_for_cubemap_sample_in_cluster@c_dynamic_cubemap_sample@@QAA_NUs_cluster_reference@@PBTreal_point3d@@M@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -20,8 +20,8 @@
 
 
 
-// @address 0x7cff08 ?global_scenario@@3PAUscenario@@A
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0x7f0f88 ?global_scenario@@3PAUscenario@@A
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
 
 #include "cubemaps/cubemap_sample.h"
 

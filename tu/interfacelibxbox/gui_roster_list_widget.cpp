@@ -13,15 +13,15 @@
 #include "interface/gui_widget.h"
 #include "interface/c_gui_list_widget.h"
 // c_gui_roster_list_widget::update_render_state (gui_roster_list_widget.obj)
-// @address 0x4eb2a8 ?update_render_state@c_gui_roster_list_widget@@UAAXK@Z
-// @address 0x564e0 ??_7c_gui_roster_list_widget@@6B@
-// @address 0x4ea728 ??0c_gui_roster_list_widget@@QAA@_N0@Z
-// @address 0x4e1958 ??0c_gui_list_widget@@QAA@XZ
-// @address 0x489b58 ?get_element_handle@c_gui_widget@@UAAJXZ
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x489840 ?set_visible@c_gui_widget@@QAAX_N@Z
-// @address 0x48a580 ?update_render_state@c_gui_widget@@UAAXK@Z
-// @address 0x4842c0 ?tint_widget_to_change_color@@YAXPAVc_gui_widget@@J_N@Z
+// @address 0x5050b0 ?update_render_state@c_gui_roster_list_widget@@UAAXK@Z
+// @address 0x573c8 ??_7c_gui_roster_list_widget@@6B@
+// @address 0x504458 ??0c_gui_roster_list_widget@@QAA@_N0@Z
+// @address 0x4fb530 ??0c_gui_list_widget@@QAA@XZ
+// @address 0x4a0e28 ?get_element_handle@c_gui_widget@@UAAJXZ
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x4a0b10 ?set_visible@c_gui_widget@@QAAX_N@Z
+// @address 0x4a1760 ?update_render_state@c_gui_widget@@UAAXK@Z
+// @address 0x49b570 ?tint_widget_to_change_color@@YAXPAVc_gui_widget@@J_N@Z
 
 c_gui_roster_list_widget::c_gui_roster_list_widget(bool game_roster_is_local_party, bool is_team_game)
 {
@@ -58,7 +58,7 @@ __forceinline void c_gui_roster_list_widget::update_team_mode()
     }
 }
 
-// @address 0x4ea7b0
+// @address 0x5044e0
 void c_gui_roster_list_widget::update(unsigned long current_milliseconds)
 {
     c_gui_data *data = get_data();

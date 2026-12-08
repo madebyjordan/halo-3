@@ -42,7 +42,7 @@ struct s_autosave_queue_file_header;
 
 struct s_autosave_queue
 {
-    // match: 0x221d70: defer the lock and completion stores until after the manager pointer is published.
+    // match: 0x2328b8: defer the lock and completion stores until after the manager pointer is published.
     __forceinline s_autosave_queue()
         : initialized(false), reference_count(0),
           lock(c_synchronized_long::s_defer_initialization()),

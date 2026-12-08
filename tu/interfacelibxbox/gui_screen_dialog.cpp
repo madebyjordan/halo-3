@@ -37,18 +37,18 @@ class c_gui_data;
 #include "tag_files/string_ids.h"
 #include "interface/gui_screens/start_menu/start_menu_string_ids.h"
 
-// @address 0x8c4950 g_gui_last_dialog_name
+// @address 0x8e69ac g_gui_last_dialog_name
 long g_gui_last_dialog_name;
-// @address 0x4c0e98 ?get_current_item_count_internal@c_dialog_screen_widget_dialog_items_datasource@@MAAJXZ
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
-// @address 0x4869e8 ?set_text_widget_string_id@c_gui_screen_widget@@QAAXJJ@Z
-// @address 0x485350 ?dispose@c_gui_screen_widget@@UAAXXZ
-// @address 0x489948 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
-// @address 0x484e90 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
-// @address 0x58d720 GetProcessHeap
+// @address 0x4d8d48 ?get_current_item_count_internal@c_dialog_screen_widget_dialog_items_datasource@@MAAJXZ
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x49dcb8 ?set_text_widget_string_id@c_gui_screen_widget@@QAAXJJ@Z
+// @address 0x49c600 ?dispose@c_gui_screen_widget@@UAAXXZ
+// @address 0x4a0c18 ?get_any_responding_controller@c_gui_widget@@QBA?AW4e_controller_index@@XZ
+// @address 0x49c140 ?user_interface_malloc_tracked@@YAPAXIPBDJ@Z
+// @address 0x5a38c0 GetProcessHeap
 
-// @address 0x5bec98 ?initialize@c_message@@UAAXXZ
-// @address 0x5bec98 ?update@c_message@@UAAXXZ
+// @address 0x233de8 ?initialize@c_message@@UAAXXZ
+// @address 0x233de8 ?update@c_message@@UAAXXZ
 
 __forceinline c_dialog_result_message::c_dialog_result_message(long screen_name,
     e_controller_index controller, e_window_index window, long dialog_name, e_gui_dialog_choice choice)
@@ -81,7 +81,7 @@ long c_dialog_screen_widget_dialog_items_datasource::get_current_item_count_inte
     return m_current_item_count;
 }
 
-// @address 0x4c0ea0 ?get_string_id_value@c_dialog_screen_widget_dialog_items_datasource@@UAA_NJJPAJ@Z
+// @address 0x4d8d50 ?get_string_id_value@c_dialog_screen_widget_dialog_items_datasource@@UAA_NJJPAJ@Z
 bool c_dialog_screen_widget_dialog_items_datasource::get_string_id_value(long index, long name, long *value)
 {
     bool found = false;
@@ -93,7 +93,7 @@ bool c_dialog_screen_widget_dialog_items_datasource::get_string_id_value(long in
     return found;
 }
 
-// @address 0x4a7d50 ?update@c_sandbox_object_menu_screen_widget@@UAAXK@Z
+// @address 0x4bf630 ?update@c_sandbox_object_menu_screen_widget@@UAAXK@Z
 void c_sandbox_object_menu_screen_widget::update(unsigned long time)
 {
     gui_screen_widget_update(this, time);
@@ -117,14 +117,14 @@ void c_sandbox_object_menu_screen_widget::update(unsigned long time)
     }
 }
 
-// @address 0x4a7f10 ?dispose@c_sandbox_object_menu_screen_widget@@UAAXXZ
+// @address 0x4bf7f0 ?dispose@c_sandbox_object_menu_screen_widget@@UAAXXZ
 void c_sandbox_object_menu_screen_widget::dispose()
 {
     c_gui_screen_widget::dispose();
     g_gui_last_dialog_name = m_category;
 }
 
-// @address 0x4c1160 ?update@c_gui_dialog_screen_widget@@UAAXK@Z
+// @address 0x4d8fb0 ?update@c_gui_dialog_screen_widget@@UAAXK@Z
 void c_gui_dialog_screen_widget::update(unsigned long time)
 {
     c_gui_group_widget *button_key_group = m_current_display_group_widgets[c_gui_screen_widget::_display_group_type_button_key];
@@ -135,13 +135,13 @@ void c_gui_dialog_screen_widget::update(unsigned long time)
     gui_screen_widget_update(this, time);
 }
 
-// @address 0x4c0f98 ?post_initialize@c_gui_dialog_screen_widget@@UAAXXZ
+// @address 0x4d87f0 ?post_initialize@c_gui_dialog_screen_widget@@UAAXXZ
 void c_gui_dialog_screen_widget::post_initialize()
 {
     c_gui_screen_widget::post_initialize();
 }
 
-// @address 0x4c11d0 ?handle_controller_input_message@c_gui_dialog_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4d9020 ?handle_controller_input_message@c_gui_dialog_screen_widget@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_dialog_screen_widget::handle_controller_input_message(const c_controller_input_message *message)
 {
     bool handled = false;
@@ -226,7 +226,7 @@ void c_gui_dialog_screen_widget::send_dialog_result(e_controller_index controlle
     }
 }
 
-// @address 0x4c10a8 ?dispose@c_gui_dialog_screen_widget@@UAAXXZ
+// @address 0x4d8ef8 ?dispose@c_gui_dialog_screen_widget@@UAAXXZ
 void c_gui_dialog_screen_widget::dispose()
 {
     if (!m_result_sent && m_b_button_action != 0 && m_b_button_action != 1)
@@ -247,7 +247,7 @@ void c_gui_dialog_screen_widget::dispose()
             choice = 3;
             break;
         default:
-            // match: 0x4c10a8: unreachable hint omits dead branch check
+            // match: 0x4d8ef8: unreachable hint omits dead branch check
             __assume(0);
         }
         send_dialog_result(this->get_any_responding_controller(), (e_gui_dialog_choice)choice);
@@ -255,11 +255,11 @@ void c_gui_dialog_screen_widget::dispose()
     c_gui_screen_widget::dispose();
 }
 
-// @address 0x53460 ??_7c_dialog_screen_widget_dialog_items_datasource@@6B@
-// @address 0x4c0ee0 ??_Gc_dialog_screen_widget_dialog_items_datasource@@UAAPAXI@Z
-// @address 0x4c0ee0 ??_Ec_dialog_screen_widget_dialog_items_datasource@@UAAPAXI@Z
-// @address 0x4b4128 ?get_column_names@c_dialog_screen_widget_dialog_items_datasource@@UAAXQAJPAJ@Z
-// @address 0x4c0fa0 ?initialize_datasource@c_gui_dialog_screen_widget@@UAAXXZ
+// @address 0x53c40 ??_7c_dialog_screen_widget_dialog_items_datasource@@6B@
+// @address 0x5040a8 ??_Gc_dialog_screen_widget_dialog_items_datasource@@UAAPAXI@Z
+// @address 0x5040a8 ??_Ec_dialog_screen_widget_dialog_items_datasource@@UAAPAXI@Z
+// @address 0x4d0af8 ?get_column_names@c_dialog_screen_widget_dialog_items_datasource@@UAAXQAJPAJ@Z
+// @address 0x4d8df0 ?initialize_datasource@c_gui_dialog_screen_widget@@UAAXXZ
 void c_gui_dialog_screen_widget::initialize_datasource()
 {
     gui_screen_widget_initialize_datasource(this);
@@ -277,10 +277,10 @@ void c_gui_dialog_screen_widget::initialize_datasource()
     }
 }
 
-// @address 0x53398 ??_7c_gui_dialog_screen_widget@@6B@
-// @address 0x4a8838 ??_Ec_gui_dialog_screen_widget@@UAAPAXI@Z
-// @address 0x4c0e90 ?get_render_data_size@c_gui_dialog_screen_widget@@MAA?AW4e_render_data_size@@XZ
-// @address 0x4c0f38 ??0c_gui_dialog_screen_widget@@QAA@J@Z
+// @address 0x53b78 ??_7c_gui_dialog_screen_widget@@6B@
+// @address 0x4a91a8 ??_Ec_gui_dialog_screen_widget@@UAAPAXI@Z
+// @address 0x4d8d40 ?get_render_data_size@c_gui_dialog_screen_widget@@MAA?AW4e_render_data_size@@XZ
+// @address 0x4d8d90 ??0c_gui_dialog_screen_widget@@QAA@J@Z
 c_gui_dialog_screen_widget::c_gui_dialog_screen_widget(long name) :
     c_gui_screen_widget(name),
     m_title(-1),

@@ -1,18 +1,18 @@
 // hkcollide/hkMultiSphereShape.obj: from the records 0x621d08 0x621d20 0x621d28 0x621d88 0x621ec8 0x622050 0x6220d0 0x6220f8 0x622108 0x622168 0x6222e0 0x622328
 // @flags /TP /O2 /Oc
 #include "phys/phys_base_types.h"
-// @address 0x622108 ??0phys_multi_sphere_shape@@QAA@PBVphys_vec4@@H@Z
-// @address 0x6222e0 ?get_collision_spheres_impl@phys_multi_sphere_shape@@UBAPBVphys_sphere@@PAV2@@Z
-// @address 0x621d08 ?destroy_loaded_multi_sphere_shape@@YAXPAX@Z
-// @address 0x621d20 ?get_collision_sphere_count_impl@phys_multi_sphere_shape@@UBAHXZ
-// @address 0x621d28 ?gather_memory_stats@phys_multi_sphere_shape@@UBAXPAVphys_statistics_collector@@@Z
-// @address 0x622050 ?trace_ray_impl@phys_multi_sphere_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
-// @address 0x6220d0 ?fixup_loaded_multi_sphere_shape@@YAXPAX@Z
-// @address 0x6220f8 ?get_multi_sphere_shape_vtable@@YAPBXXZ
-// @address 0x621d88 ?trace_ray_internal@@YAHABUphys_ray_input@@PBVphys_vec4@@HPAMPAH@Z
-// @address 0x621ec8 ?get_best_hit@@YAHPBVphys_vec4@@HPAMPAHHABUphys_ray_input@@AAUphys_ray_output@@@Z
-// @address 0x622168 ?get_aabb_impl@phys_multi_sphere_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x622328 ?trace_ray_with_collector@phys_multi_sphere_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x6383e8 ??0phys_multi_sphere_shape@@QAA@PBVphys_vec4@@H@Z
+// @address 0x6385c0 ?get_collision_spheres_impl@phys_multi_sphere_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x638748 ?destroy_loaded_multi_sphere_shape@@YAXPAX@Z
+// @address 0x638000 ?get_collision_sphere_count_impl@phys_multi_sphere_shape@@UBAHXZ
+// @address 0x638008 ?gather_memory_stats@phys_multi_sphere_shape@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x638330 ?trace_ray_impl@phys_multi_sphere_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x6383b0 ?fixup_loaded_multi_sphere_shape@@YAXPAX@Z
+// @address 0x6383d8 ?get_multi_sphere_shape_vtable@@YAPBXXZ
+// @address 0x638068 ?trace_ray_internal@@YAHABUphys_ray_input@@PBVphys_vec4@@HPAMPAH@Z
+// @address 0x6381a8 ?get_best_hit@@YAHPBVphys_vec4@@HPAMPAHHABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x638448 ?get_aabb_impl@phys_multi_sphere_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x638608 ?trace_ray_with_collector@phys_multi_sphere_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
 #include <vectorintrinsics.h>
 #include <ppcintrinsics.h>
 #include <math.h>

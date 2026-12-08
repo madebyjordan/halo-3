@@ -1,12 +1,12 @@
 // hkmath/hkMatrix6.obj: from the records 0x702d38 0x702d98 0x702ea8 0x702fb8 0x703070 0x703158 0x703478
 // @compiler xdk6021
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x702d38 phys_mat6_set_transpose
-// @address 0x702d98 phys_mat6_add
-// @address 0x702ea8 phys_mat6_sub
-// @address 0x702fb8 phys_mat6_set_mul
-// @address 0x703158 ?set_inverted@phys_mat6@@QAAXABV1@@Z
-// @address 0x703478 phys_mat6_set_invert
+// @address 0x718f00 phys_mat6_set_transpose
+// @address 0x718f60 phys_mat6_add
+// @address 0x719070 phys_mat6_sub
+// @address 0x719180 phys_mat6_set_mul
+// @address 0x719320 ?set_inverted@phys_mat6@@QAAXABV1@@Z
+// @address 0x719640 phys_mat6_set_invert
 #define PHYS_CONFIG_SIMD 1
 #include "phys/phys_math_types.h"
 #include "phys/phys_mat3.h"
@@ -96,7 +96,7 @@ void phys_mat6::set_inverted( const phys_mat6& src_matrix )
 }
 
 
-// @address 0x703070 phys_mat6_set_mul_vec
+// @address 0x719238 phys_mat6_set_mul_vec
 void phys_mat6_set_mul_vec(phys_vec8& out, const phys_mat6& a, const phys_vec8& b)
 {
 	out.set_mul_mat6(a, b);

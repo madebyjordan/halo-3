@@ -23,10 +23,10 @@
 #include "camera/camera.h"
 #include "memory/datum_index.h"
 
-// @address 0x8c42a0 ?g_camera_globals@@3Us_camera_globals@@A
-// @address 0x761454 ?g_observer_default_field_of_view@@3MA
+// @address 0x8e62f8 ?g_camera_globals@@3Us_camera_globals@@A
+// @address 0x781494 ?g_observer_default_field_of_view@@3MA
 
-// @address 0x296408 ?set_forward@c_orbiting_camera@@UAAXPBTreal_vector3d@@@Z
+// @address 0x2a7860 ?set_forward@c_orbiting_camera@@UAAXPBTreal_vector3d@@@Z
 void c_orbiting_camera::set_forward(const real_vector3d *forward)
 {
     euler_angles2d_from_vector3d(&m_angles, forward);
@@ -39,7 +39,7 @@ void c_orbiting_camera::enable_movement(bool enabled) {
     m_movement_enabled = enabled;
 }
 
-// @address 0x296420 ?make_valid_real_euler_angles2d@@YAXPATreal_euler_angles2d@@@Z
+// @address 0x2a7878 ?make_valid_real_euler_angles2d@@YAXPATreal_euler_angles2d@@@Z
 void make_valid_real_euler_angles2d(union real_euler_angles2d * angles)
 {
     while (angles->yaw < 0.0f)
@@ -52,7 +52,7 @@ void make_valid_real_euler_angles2d(union real_euler_angles2d * angles)
         angles->pitch = 1.5707964f;
 }
 
-// match: 0x296900: the aiming vector is read through the object header array as a typed pointer and indexed with
+// match: 0x2a7d58: the aiming vector is read through the object header array as a typed pointer and indexed with
 // the handle mask. Shared accessors (object_header_get, datum_get, datum_index_to_absolute_index) let set_target
 // reuse the header address computed for object_get_type; the inlined March unit_get_aiming_vector recomputes it.
 static __forceinline s_object_header *object_headers_get()
@@ -60,7 +60,7 @@ static __forceinline s_object_header *object_headers_get()
     return (s_object_header *)tls_object_header_data()->data;
 }
 
-// @address 0x296900 ?set_target@c_orbiting_camera@@UAAXJ@Z
+// @address 0x2a7d58 ?set_target@c_orbiting_camera@@UAAXJ@Z
 void c_orbiting_camera::set_target(long target)
 {
     m_target = target;
@@ -79,7 +79,7 @@ void c_orbiting_camera::set_target(long target)
     }
 }
 
-// @address 0x2964a8 ?update@c_orbiting_camera@@UAAXJMPAUs_observer_command@@@Z
+// @address 0x2a7900 ?update@c_orbiting_camera@@UAAXJMPAUs_observer_command@@@Z
 void c_orbiting_camera::update(long user_index, float seconds, s_observer_command *observer_command)
 {
     if (m_target != -1)

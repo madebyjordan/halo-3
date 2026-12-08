@@ -9,18 +9,18 @@
 #include "networking/online/online_managed_session_types.h"
 #include "networking/session/network_session_boot_reason_types.h"
 #include "networking/network_observer_owner_types.h"
-// @address 0x442760 ?handle_peer_connect@c_network_session@@QAAXPBUtransport_address@@PBUs_network_message_peer_connect@@@Z
-// @address 0x442888 ?handle_time_synchronize@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_time_synchronize@@@Z
-// @address 0x442a18 ?handle_session_disband@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_session_disband@@@Z
-// @address 0x442af0 ?handle_session_boot@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_session_boot@@@Z
-// @address 0x442bd8 ?handle_host_handoff@c_network_session@@QAA_NPBUs_network_message_host_handoff@@@Z
-// @address 0x442e58 ?handle_host_reestablish@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_host_reestablish@@@Z
-// @address 0x443110 ?handle_host_decline@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_host_decline@@@Z
-// @address 0x443310 ?handle_peer_establish@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_peer_establish@@@Z
-// @address 0x443c88 ?handle_election_refuse@c_network_session@@QAA_NPBUtransport_address@@@Z
-// @address 0x443fc0 ?handle_boot_machine@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_boot_machine@@@Z
-// @address 0x4440d0 ?handle_player_add@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_player_add@@@Z
-// @address 0x444260 ?handle_player_refuse@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_player_refuse@@@Z
+// @address 0x459540 ?handle_peer_connect@c_network_session@@QAAXPBUtransport_address@@PBUs_network_message_peer_connect@@@Z
+// @address 0x459668 ?handle_time_synchronize@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_time_synchronize@@@Z
+// @address 0x4597f8 ?handle_session_disband@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_session_disband@@@Z
+// @address 0x4598d0 ?handle_session_boot@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_session_boot@@@Z
+// @address 0x4599b8 ?handle_host_handoff@c_network_session@@QAA_NPBUs_network_message_host_handoff@@@Z
+// @address 0x459c38 ?handle_host_reestablish@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_host_reestablish@@@Z
+// @address 0x459ef0 ?handle_host_decline@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_host_decline@@@Z
+// @address 0x45a0f0 ?handle_peer_establish@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_peer_establish@@@Z
+// @address 0x45aa68 ?handle_election_refuse@c_network_session@@QAA_NPBUtransport_address@@@Z
+// @address 0x45ada0 ?handle_boot_machine@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_boot_machine@@@Z
+// @address 0x45aeb0 ?handle_player_add@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_player_add@@@Z
+// @address 0x45b040 ?handle_player_refuse@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_player_refuse@@@Z
 #include <string.h>
 #include "networking/session/network_managed_session.h"
 #include "networking/transport/transport_security.h"
@@ -59,7 +59,7 @@ struct s_network_message_player_properties;
 #pragma pack(pop)
 
 #include "networking/network_time_types.h"
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 struct s_online_session_manager_globals;
 
 #include "networking/session/network_session_message_state_types.h"
@@ -144,12 +144,12 @@ bool c_network_session::handle_time_synchronize(
         } else {
             if ((&m_session_membership)->host_exists_at_incoming_address(transport_address)) {
                 if (network_message_time_synchronize->synchronization_stage == 1) {
-                    // match: 0x442888: volatile keeps 1 r11 load + subf/add before stbx; plain splits 3 ways, swaps r10/r11
+                    // match: 0x459668: volatile keeps 1 r11 load + subf/add before stbx; plain splits 3 ways, swaps r10/r11
                     int first = (int)((const volatile s_network_message_time_synchronize *)network_message_time_synchronize)
                                     ->authority_timestamp[0] -
-                        // match: 0x442888: volatile keeps 1 r11 load + subf/add before stbx; plain splits 3 ways, swaps r10/r11
+                        // match: 0x459668: volatile keeps 1 r11 load + subf/add before stbx; plain splits 3 ways, swaps r10/r11
                         (int)((const volatile s_network_message_time_synchronize *)network_message_time_synchronize)->client_timestamp[0];
-                    // match: 0x442888: volatile keeps 1 r11 load + subf/add before stbx; plain splits 3 ways, swaps r10/r11
+                    // match: 0x459668: volatile keeps 1 r11 load + subf/add before stbx; plain splits 3 ways, swaps r10/r11
                     int second = (int)((const volatile s_network_message_time_synchronize *)network_message_time_synchronize)
                                      ->authority_timestamp[1] -
                         (int)network_message_time_synchronize->client_timestamp[1];
@@ -253,7 +253,7 @@ bool c_network_session::handle_host_handoff(const s_network_message_host_handoff
     return result;
 }
 
-// @address 0x442d40 ?handle_peer_handoff@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_peer_handoff@@@Z
+// @address 0x459b20 ?handle_peer_handoff@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_peer_handoff@@@Z
 bool c_network_session::handle_peer_handoff(c_network_channel *channel, const s_network_message_peer_handoff *message)
 {
     c_network_session *session = this;
@@ -373,7 +373,7 @@ bool c_network_session::handle_host_decline(c_network_channel *network_channel, 
     bool result;
     bool established;
     const c_network_observer::s_channel_observer *observer = m_observer->find_observer_by_channel(network_channel);
-    // match: 0x443110: volatile pins the owner load above the branch on channel state
+    // match: 0x459ef0: volatile pins the owner load above the branch on channel state
     long owner = session->m_session_index;
     if (observer->state != 0 && (observer->owner_flags & (1 << owner)) != 0)
         observer_channel = m_observer->find_observer_index_by_observer(observer);
@@ -408,7 +408,7 @@ bool c_network_session::handle_peer_establish(c_network_channel *network_channel
     int peer;
     const c_network_observer::s_channel_observer *observer = m_observer->find_observer_by_channel(network_channel);
     int channel_state = observer->state;
-    // match: 0x443310: volatile keeps the owner load in r11 before the branch on channel state
+    // match: 0x45a0f0: volatile keeps the owner load in r11 before the branch on channel state
     long owner = session->m_session_index;
     if (channel_state != 0 && (observer->owner_flags & (1 << owner)) != 0)
         observer_channel = m_observer->find_observer_index_by_observer(observer);
@@ -455,7 +455,7 @@ static __forceinline long network_session_message_find_election_peer(
     return -1;
 }
 
-// @address 0x4434c0 ?handle_election@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_election@@PAW4e_network_election_refuse_reason@@PA_NPAUs_transport_secure_address@@@Z
+// @address 0x45a2a0 ?handle_election@c_network_session@@QAA_NPBUtransport_address@@PBUs_network_message_election@@PAW4e_network_election_refuse_reason@@PA_NPAUs_transport_secure_address@@@Z
 bool c_network_session::handle_election(const transport_address *incoming_address,
     const s_network_message_election *message, e_network_election_refuse_reason *refuse_reason,
     bool *alternate_host_valid, s_transport_secure_address *alternate_host_address)
@@ -609,7 +609,7 @@ bool c_network_session::handle_election(const transport_address *incoming_addres
                 {
                     if (!(refused & mask) && peer != election->local_peer)
                     {
-                        // match: 0x4434c0: pointer __restrict qualifier prevents alias reload
+                        // match: 0x45a2a0: pointer __restrict qualifier prevents alias reload
                         const s_network_session_message_election_state * __restrict election_alias = election;
                         unsigned long old_connectivity = election_alias->connectivity[peer];
                         unsigned long new_connectivity = message->peer_update_numbers[peer];
@@ -709,7 +709,7 @@ bool c_network_session::handle_election_refuse(const transport_address *transpor
     return result;
 }
 
-// @address 0x443dc8 ?handle_peer_properties@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_peer_properties@@@Z
+// @address 0x45aba8 ?handle_peer_properties@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_peer_properties@@@Z
 bool c_network_session::handle_peer_properties(c_network_channel *channel, const s_network_message_peer_properties *message)
 {
     c_network_session *session = this;
@@ -750,7 +750,7 @@ bool c_network_session::handle_peer_properties(c_network_channel *channel, const
     return result;
 }
 
-// @address 0x443ed0 ?handle_delegate_leadership@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_delegate_leadership@@@Z
+// @address 0x45acb0 ?handle_delegate_leadership@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_delegate_leadership@@@Z
 bool c_network_session::handle_delegate_leadership(c_network_channel *channel, const s_network_message_delegate_leadership *message)
 {
     c_network_session *session = this;
@@ -911,7 +911,7 @@ static __forceinline int network_session_message_player_remove_index_invalid(int
     return 0;
 }
 
-// @address 0x444340 ?handle_player_remove@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_player_remove@@@Z
+// @address 0x45b120 ?handle_player_remove@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_player_remove@@@Z
 bool c_network_session::handle_player_remove(c_network_channel *channel, const s_network_message_player_remove *message)
 {
     c_network_session *session = this;
@@ -958,7 +958,7 @@ static __forceinline int network_session_message_player_properties_index_invalid
     return 0;
 }
 
-// @address 0x444428 ?handle_player_properties@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_player_properties@@@Z
+// @address 0x45b208 ?handle_player_properties@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_player_properties@@@Z
 bool c_network_session::handle_player_properties(c_network_channel *channel, const s_network_message_player_properties *message)
 {
     c_network_session *session = this;

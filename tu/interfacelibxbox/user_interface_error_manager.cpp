@@ -13,7 +13,7 @@
 #include "game/game_globals_storage.h"
 #include "interface/gui_widget.h"
 #include "interface/user_interface_messages.h"
-// @address 0x1bfe40 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
+// @address 0x1cfcc8 ?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z
 #include <ppcintrinsics.h>
 #include <stdlib.h>
 #include "interface/gui_screens/scoreboard/gui_screen_scoreboard.h"
@@ -40,7 +40,7 @@ struct s_user_interface_error_manager_window_alert
 };
 
 // 0x95e28: the first queued error that matches, or null
-// @address 0x95e28 gui_error_manager_find_queued_error
+// @address 0xa5bd8 gui_error_manager_find_queued_error
 extern "C" c_gui_queued_error *gui_error_manager_find_queued_error(
     c_gui_queued_error *errors, e_controller_index controller_index, long error_name, const wchar_t *custom_message)
 {
@@ -56,7 +56,7 @@ extern "C" c_gui_queued_error *gui_error_manager_find_queued_error(
     return result;
 }
 
-// @address 0x95ea0 gui_queued_error_is_match
+// @address 0xa5c50 gui_queued_error_is_match
 bool gui_queued_error_is_match(const c_gui_queued_error *error, e_controller_index controller_index, long error_name, const wchar_t *custom_message)
 {
     bool result = false;
@@ -70,7 +70,7 @@ bool gui_queued_error_is_match(const c_gui_queued_error *error, e_controller_ind
     return result;
 }
 
-// @address 0x494598 ?set@c_gui_queued_error@@QAAXPAUs_gui_alert_description@@PB_W1W4e_controller_index@@J_N3@Z
+// @address 0x4ab878 ?set@c_gui_queued_error@@QAAXPAUs_gui_alert_description@@PB_W1W4e_controller_index@@J_N3@Z
 void c_gui_queued_error::set(s_gui_alert_description *description, const wchar_t *custom_title, const wchar_t *custom_message,
     e_controller_index controller_index, long posted_time, bool requires_resolution, bool final_flag)
 {
@@ -99,9 +99,9 @@ static __forceinline const s_user_interface_shared_globals *user_interface_error
     return result;
 }
 
-// @address 0x8a1eae g_utility_drive_was_formatted
+// @address 0x8c3f06 g_utility_drive_was_formatted
 
-// @address 0x494650 ?initialize_for_new_map@c_gui_error_manager@@QAAXXZ
+// @address 0x4ab930 ?initialize_for_new_map@c_gui_error_manager@@QAAXXZ
 void c_gui_error_manager::initialize_for_new_map()
 {
     const s_user_interface_shared_globals *shared_globals = ::user_interface_shared_tag_globals_try_and_get();
@@ -132,7 +132,7 @@ void c_gui_error_manager::initialize_for_new_map()
     }
 }
 
-// @address 0x494790 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
+// @address 0x4aba70 ?post_error_with_custom_message@c_gui_error_manager@@QAAXJPB_W0W4e_controller_index@@_N2@Z
 void c_gui_error_manager::post_error_with_custom_message(long error_name, const wchar_t *custom_title, const wchar_t *custom_message,
     e_controller_index controller_index, bool requires_resolution, bool final_flag)
 {
@@ -177,7 +177,7 @@ void c_gui_error_manager::post_error_with_custom_message(long error_name, const 
     }
 }
 
-// @address 0x494920 ?clear_error@c_gui_error_manager@@QAAXJW4e_controller_index@@PB_W@Z
+// @address 0x4abc00 ?clear_error@c_gui_error_manager@@QAAXJW4e_controller_index@@PB_W@Z
 void c_gui_error_manager::clear_error(long error_name, e_controller_index controller_index, const wchar_t *custom_message)
 {
     for (unsigned int index = 0; index < 32; index++)
@@ -224,7 +224,7 @@ static __forceinline e_controller_index user_interface_error_manager_controller_
     return controller_index;
 }
 
-// @address 0x8c580 user_interface_error_manager_count_active_controllers
+// @address 0x9c508 user_interface_error_manager_count_active_controllers
 extern "C" unsigned int user_interface_error_manager_count_active_controllers(void)
 {
     unsigned int count = 0;
@@ -246,7 +246,7 @@ static __forceinline bool user_interface_error_manager_is_alert_dialog(long name
 
 // 0x8d1f0: how errors show (in the UI, or in game while a game runs outside the UI shell), and the controller of the
 // topmost screen that is not an alert dialog
-// @address 0x8d1f0 user_interface_error_manager_get_display_mode
+// @address 0x9d178 user_interface_error_manager_get_display_mode
 extern "C" e_alert_display_mode user_interface_error_manager_get_display_mode(e_controller_index *controller_index)
 {
     e_alert_display_mode display_mode = _alert_display_mode_ui;
@@ -272,7 +272,7 @@ extern "C" e_alert_display_mode user_interface_error_manager_get_display_mode(e_
 
 // 0x8d360: drops the queued errors of controllers no longer in use, and while errors show in the UI, the errors of
 // other controllers that are auto-dismissable (March c_gui_error_manager::clean_out_error_queue)
-// @address 0x8d360 user_interface_error_manager_clear_stale_errors
+// @address 0x9d2e8 user_interface_error_manager_clear_stale_errors
 extern "C" void user_interface_error_manager_clear_stale_errors(c_gui_error_manager *error_manager)
 {
     e_controller_index controller_index;
@@ -291,7 +291,7 @@ extern "C" void user_interface_error_manager_clear_stale_errors(c_gui_error_mana
     }
 }
 // 0x8d7f8: the first valid queued error for this window, or null
-// @address 0x8d7f8 gui_error_manager_find_window_error
+// @address 0x9d780 gui_error_manager_find_window_error
 extern "C" c_gui_queued_error *gui_error_manager_find_window_error(c_gui_error_manager *error_manager, e_window_index window_index)
 {
     c_gui_queued_error *result = 0;
@@ -314,7 +314,7 @@ extern "C" c_gui_queued_error *gui_error_manager_find_window_error(c_gui_error_m
 }
 
 // 0x4c0e18: the queued error the alert screen shows, as the error manager still has it (null when it is gone)
-// @address 0x4c0e18 gui_error_manager_find_alert_screen_error
+// @address 0x4d8cc8 gui_error_manager_find_alert_screen_error
 extern "C" c_gui_queued_error *gui_error_manager_find_alert_screen_error(c_gui_alert_screen_widget *alert_screen)
 {
     c_gui_queued_error *result = 0;
@@ -324,7 +324,7 @@ extern "C" c_gui_queued_error *gui_error_manager_find_alert_screen_error(c_gui_a
     return result;
 }
 
-// @address 0x8ced8 gui_error_manager_update
+// @address 0x9ce60 gui_error_manager_update
 extern "C" void gui_error_manager_update(c_gui_error_manager *error_manager)
 {
     e_controller_index display_controller;

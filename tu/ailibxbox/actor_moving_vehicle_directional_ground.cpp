@@ -8,7 +8,7 @@
 #include "ai/actor_datum.h"
 #include "units/unit_types.h"
 #include "game/game_types.h"
-// @address 0x56af20 ?rate_turn@@YAXJJPAUcharacter_vehicle_properties@@PAUturn_info@@MPATreal_point2d@@PATreal_vector2d@@M3@Z
+// @address 0x584d18 ?rate_turn@@YAXJJPAUcharacter_vehicle_properties@@PAUturn_info@@MPATreal_point2d@@PATreal_vector2d@@M3@Z
 #include <math.h>
 #include "ai/ai_reference_frame.h"
 #include "ai/path_obstacles.h"
@@ -50,7 +50,7 @@ void rate_turn(long a, long b, character_vehicle_properties *properties, turn_in
   turn->rating = rating;
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float directional_ground_normal_epsilon = 0.0001f;
 static __forceinline float directional_ground_normalize(real_vector2d *vector)
 {
@@ -66,7 +66,7 @@ static __forceinline float directional_ground_arccosine(float cosine)
 {
     return (float)acos((double)PIN(cosine, -1.0f, 1.0f));
 }
-// @address 0x56b020 ?generate_turns@@YAFJJPAUcharacter_vehicle_properties@@PATreal_point3d@@PATreal_vector2d@@22MPBTreal_vector3d@@PAUturn_info@@F@Z
+// @address 0x584e18 ?generate_turns@@YAFJJPAUcharacter_vehicle_properties@@PATreal_point3d@@PATreal_vector2d@@22MPBTreal_vector3d@@PAUturn_info@@F@Z
 short generate_turns(long actor_index, long object_index, character_vehicle_properties *properties,
     real_point3d *position, real_vector2d *forward, real_vector2d *right, real_vector2d *facing,
     float radius, const real_vector3d *displacement, turn_info *turns, short maximum_turn_count)
@@ -178,21 +178,21 @@ static __forceinline float directional_ground_dot_product3d(const real_vector3d 
 {
     return a->i * b->i + (a->j * b->j + a->k * b->k);
 }
-// @rdata 0x820226cc
+// @rdata 0x82022728
 static const float directional_ground_side_test_fraction = 0.7f;
-// @rdata 0x82029244
+// @rdata 0x8202979c
 static const float directional_ground_quarter_turn = 0.7853982f;
-// @rdata 0x820340ac
+// @rdata 0x820346a8
 static const float directional_ground_minimum_rating_scale = 0.33f;
-// @rdata 0x82022510
+// @rdata 0x8202256c
 static const float directional_ground_short_side_fraction = 0.8f;
 
-// @address 0x56b5c8 ?test_turn@@YA_NJPAUturn_info@@PAUunit_datum@@PAUcharacter_vehicle_properties@@PATreal_point3d@@PATreal_vector3d@@4MPAUobstacles@@@Z
+// @address 0x5853c0 ?test_turn@@YA_NJPAUturn_info@@PAUunit_datum@@PAUcharacter_vehicle_properties@@PATreal_point3d@@PATreal_vector3d@@4MPAUobstacles@@@Z
 bool test_turn(long actor_index, turn_info *turn, unit_datum *unit, character_vehicle_properties *properties,
     real_point3d *position, real_vector3d *forward, real_vector3d *right, float radius, obstacles *obstacles)
 {
     bool result = true;
-    // match: 0x56b5c8: the raw TLS slot, not tls_actor_data(); the inline getter swaps r10/r11 here (probe 2026-11-14)
+    // match: 0x5853c0: the raw TLS slot, not tls_actor_data(); the inline getter swaps r10/r11 here (probe 2026-11-14)
     actor_datum *actor = &((actor_datum *)actor_data->data)[DATUM_INDEX_TO_ABSOLUTE_INDEX(actor_index)];
     bool left_blocked = false;
     bool center_blocked = false;
@@ -344,7 +344,7 @@ bool test_turn(long actor_index, turn_info *turn, unit_datum *unit, character_ve
                 turn->angle = turn->left ? angle : -angle;
                 turn->rating *= (float)(step - 1) / (float)step_count;
                 result = false;
-                // match: 0x56b5c8: forward skip keeps one angle/rating store pair; break+recheck duplicates them, shifting frame/register colors (436w).
+                // match: 0x5853c0: forward skip keeps one angle/rating store pair; break+recheck duplicates them, shifting frame/register colors (436w).
                 goto finished;
             }
             center_point = new_center.point;
@@ -444,19 +444,19 @@ static __forceinline void directional_ground_obstacles_new(obstacles *list)
     list->unused = 0;
 }
 
-// @rdata 0x820397e4
+// @rdata 0x82039de0
 static const float directional_ground_default_maximum_speed = 6.0f;
-// @rdata 0x82021c3c
+// @rdata 0x82021d2c
 static const float directional_ground_default_error_scale = 4.02f;
-// @rdata 0x82022838
+// @rdata 0x82022894
 static const float directional_ground_minimum_steering_scale = 0.05f;
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float directional_ground_half = 0.5f;
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float directional_ground_two = 2.0f;
 
 
-// @address 0x56c178
+// @address 0x585f70
 e_movement_result actor_move_calculate_directional_ground_movement(long actor_index, long vehicle_index,
     const real_vector3d *displacement, real_vector3d *out_direction, real_vector3d *out_throttle, short iteration)
 {
@@ -481,7 +481,7 @@ e_movement_result actor_move_calculate_directional_ground_movement(long actor_in
     forward.k = 0.0f;
     normalize3d(&forward);
     float facing_angle = signed_angle_between_vectors2d(global_forward2d, &forward.xy);
-    // match: 0x56c178: zero-bit rotate preserves 32-bit GPR value
+    // match: 0x585f70: zero-bit rotate preserves 32-bit GPR value
     if (!TEST_BIT((long)_rotl((unsigned long)actor->flags, 0), 0) || !properties)
     {
         actor->vehicle_turn.throttle = 0.0f;

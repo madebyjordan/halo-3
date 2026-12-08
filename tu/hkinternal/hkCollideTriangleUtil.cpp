@@ -27,7 +27,7 @@ public:
 
 
 
-// @address 0x692c90 ?closest_point_on_segment@phys_collide_triangle_util@@SAHABVphys_vec4@@00AAUpoint_segment_result@1@@Z
+// @address 0x6a8fb0 ?closest_point_on_segment@phys_collide_triangle_util@@SAHABVphys_vec4@@00AAUpoint_segment_result@1@@Z
 int phys_collide_triangle_util::closest_point_on_segment(const phys_vec4 &A, const phys_vec4 &B, const phys_vec4 &B2, point_segment_result &result)
 {
     __vector4 origin = B.m_simd_quad;
@@ -50,7 +50,7 @@ int phys_collide_triangle_util::closest_point_on_segment(const phys_vec4 &A, con
     return 0;
 }
 
-// @address 0x692eb8 ?compute_triangle_plane_dirs@phys_collide_triangle_util@@SAXPBVphys_vec4@@ABUpoint_tri_distance_cache@1@AAVphys_transform@@AAV2@@Z
+// @address 0x6a91d8 ?compute_triangle_plane_dirs@phys_collide_triangle_util@@SAXPBVphys_vec4@@ABUpoint_tri_distance_cache@1@AAVphys_transform@@AAV2@@Z
 void phys_collide_triangle_util::compute_triangle_plane_dirs(
     const phys_vec4 *tri_corners, const point_tri_distance_cache &cache, phys_transform &plane_equations_out, phys_vec4 &normal_out)
 {
@@ -85,7 +85,7 @@ void phys_collide_triangle_util::compute_triangle_plane_dirs(
     plane_equations_out.get_column(3)(0) = -(cache.m_normal_len * cache.m_inv_edge_len[0]);
 }
 
-// @address 0x692df8 ?setup_point_triangle_distance_cache@phys_collide_triangle_util@@SAXPBVphys_vec4@@AAUpoint_tri_distance_cache@1@@Z
+// @address 0x6a9118 ?setup_point_triangle_distance_cache@phys_collide_triangle_util@@SAXPBVphys_vec4@@AAUpoint_tri_distance_cache@1@@Z
 void phys_collide_triangle_util::setup_point_triangle_distance_cache(const phys_vec4 *triangle, point_tri_distance_cache &cache)
 {
     phys_vec4 E0;
@@ -107,7 +107,7 @@ void phys_collide_triangle_util::setup_point_triangle_distance_cache(const phys_
     cache.m_normal_len = dot_products(3) * inv_sqrt_dots(3);
 }
 
-// @address 0x692d20 ?setup_closest_point_triangle_cache@phys_collide_triangle_util@@SAXPBVphys_vec4@@AAUclosest_point_tri_cache@1@@Z
+// @address 0x6a9040 ?setup_closest_point_triangle_cache@phys_collide_triangle_util@@SAXPBVphys_vec4@@AAUclosest_point_tri_cache@1@@Z
 void phys_collide_triangle_util::setup_closest_point_triangle_cache(const phys_vec4 *triangle, closest_point_tri_cache &cache)
 {
     phys_vec4 Q; Q.set_sub4(triangle[0], triangle[1]);
@@ -127,7 +127,7 @@ void phys_collide_triangle_util::setup_closest_point_triangle_cache(const phys_v
     cache.m_values[3] = 1.0f / len;
 }
 
-// @address 0x6933a0 ?compute_barycentric_coords@phys_collide_triangle_util@@SAXABVphys_vec4@@000QAV?$phys_padded@M@@@Z
+// @address 0x6a96c0 ?compute_barycentric_coords@phys_collide_triangle_util@@SAXABVphys_vec4@@000QAV?$phys_padded@M@@@Z
 void phys_collide_triangle_util::compute_barycentric_coords(
     const phys_vec4 &pos, const phys_vec4 &t0, const phys_vec4 &t1, const phys_vec4 &t2, phys_padded<float> *const result)
 {
@@ -188,7 +188,7 @@ void phys_collide_triangle_util::compute_barycentric_coords(
     }
 }
 
-// @address 0x692af0 ?closest_segment_pair@phys_collide_triangle_util@@SAHABVphys_vec4@@000AAUsegment_segment_result@1@@Z
+// @address 0x6a8e10 ?closest_segment_pair@phys_collide_triangle_util@@SAHABVphys_vec4@@000AAUsegment_segment_result@1@@Z
 int phys_collide_triangle_util::closest_segment_pair(
     const phys_vec4 &A, const phys_vec4 &dA, const phys_vec4 &B, const phys_vec4 &dB, segment_segment_result &result)
 {
@@ -286,7 +286,7 @@ const __vector4 phys_simd_vec_half = { 0.5f, 0.5f, 0.5f, 0.5f };
 const signed char phys_collide_triangle_util::mask_to_index[] = { -1, -1, 2, -1, 1, -1, -8, -1, 0, -1, -7, -1, -6, -1, -1, -1 };
 const signed char phys_collide_triangle_util::vertex_to_edge_lut[] = { 2, 0, 1, 2, 0 };
 
-// @address 0x693000 ?closest_point_on_triangle@phys_collide_triangle_util@@SA?AW4closest_point_tri_status@1@ABVphys_vec4@@PBV3@ABUclosest_point_tri_cache@1@AAUclosest_point_tri_result@1@@Z
+// @address 0x6a9320 ?closest_point_on_triangle@phys_collide_triangle_util@@SA?AW4closest_point_tri_status@1@ABVphys_vec4@@PBV3@ABUclosest_point_tri_cache@1@AAUclosest_point_tri_result@1@@Z
 phys_collide_triangle_util::closest_point_tri_status phys_collide_triangle_util::closest_point_on_triangle(
     const phys_vec4 &position, const phys_vec4 *tri_corners, const closest_point_tri_cache &cache, closest_point_tri_result &result)
 {

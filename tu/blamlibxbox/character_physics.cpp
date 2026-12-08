@@ -3,10 +3,10 @@
 // @flags /TP /O2 /Oc
 #include "cseries/cseries.h"
 #include "physics/character_physics_globals.h"
-// @address 0x11df6bc game_time_globals
-// @address 0x11df6a8 object_header_data
-// @address 0x3aa90 k_real_math_zero_vector3d_storage
-// @address 0x2490c k_real_math_epsilon_storage
+// @address 0x1201ebc game_time_globals
+// @address 0x1201ea8 object_header_data
+// @address 0x3b08c k_real_math_zero_vector3d_storage
+// @address 0x2496c k_real_math_epsilon_storage
 #include "math/real_math_constants.h"
 #include "physics/character_physics_mode_melee.h"
 #include "math/matrix_math_types.h"
@@ -58,7 +58,7 @@
 #include "physics/havok_constants_types.h"
 
 
-// match: 0xe29b8: returning the threshold through a one-field struct keeps the comparison operand in its own register.
+// match: 0xf2810: returning the threshold through a one-field struct keeps the comparison operand in its own register.
 struct s_melee_magnitude_threshold { float value; };
 
 
@@ -128,7 +128,7 @@ static __forceinline void character_physics_phantom_info(c_havok_component *comp
 
 
 struct s_melee_clamp_data;
-// @address 0x2251c k_real_zero_storage
+// @tu0-address 0x2251c k_real_zero_storage
 static __forceinline const real_vector3d &character_physics_init_zero() {
     return *global_zero_vector3d;
 }
@@ -145,7 +145,7 @@ __forceinline void c_character_physics_mode_melee_datum::initialize() {
     m_exit_invisible_crouched_uber_melee_offset = 0;
 }
 
-// @address 0x8c426b g_character_physics_flying_noise
+// @address 0x8e62c3 g_character_physics_flying_noise
 bool g_character_physics_flying_noise;
 
 static __forceinline float character_physics_magnitude_squared(const real_vector3d *vector) {
@@ -182,7 +182,7 @@ static __forceinline void character_physics_set_animation(s_character_physics_up
 }
 
 #if defined(_XBOX) && !defined(__clang__)
-// match: 0xe29b8: 0.0f compares load at -0x23f0 off the shared k_real_math_epsilon_storage base; 0.0f adds a lis each
+// match: 0xf2810: 0.0f compares load at -0x23f0 off the shared k_real_math_epsilon_storage base; 0.0f adds a lis each
 #define k_character_physics_real_zero (&k_real_math_epsilon_storage)[-2300]
 #else
 #define k_character_physics_real_zero 0.0f
@@ -228,7 +228,7 @@ static __forceinline void character_physics_animate_flying(s_character_physics_u
 static __forceinline float character_physics_tenth_float(void)
 {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0xe29b8: 0.1f loads at -0x1b50 off the shared k_real_math_epsilon_storage base; 0.1f adds a lis
+    // match: 0xf2810: 0.1f loads at -0x1b50 off the shared k_real_math_epsilon_storage base; 0.1f adds a lis
     return (&k_real_math_epsilon_storage)[-1748];
 #else
     return 0.1f;
@@ -266,7 +266,7 @@ static __forceinline float character_physics_snap_movement(float value) {
 }
 
 
-// @address 0xe29b8 ?update_animation@c_character_physics_component@@AAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
+// @address 0xf2810 ?update_animation@c_character_physics_component@@AAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_component::update_animation(s_character_physics_update_output_datum *output, const s_character_physics_update_input_datum *input)
 {
     if ((input->flags & 256) != 0)
@@ -303,12 +303,12 @@ void c_character_physics_component::update_animation(s_character_physics_update_
         }
         return;
     default:
-        // match: 0xe29b8: unreachable hint omits dead branch check
+        // match: 0xf2810: unreachable hint omits dead branch check
         __assume(0);
     }
 }
 
-// @address 0x10b600 ?character_physics_move_input_datum_initialize@@YAXPAUs_character_physics_move_input_datum@@PAVc_character_physics_component@@PBUs_character_physics_definition@@JJ_N3333333PBTreal_point3d@@PBTreal_vector3d@@55@Z
+// @address 0x11b4c8 ?character_physics_move_input_datum_initialize@@YAXPAUs_character_physics_move_input_datum@@PAVc_character_physics_component@@PBUs_character_physics_definition@@JJ_N3333333PBTreal_point3d@@PBTreal_vector3d@@55@Z
 void character_physics_move_input_datum_initialize(s_character_physics_move_input_datum *input, c_character_physics_component *component,
     const s_character_physics_definition *definition, long object_index, long rigid_body_index,
     bool at_rest, bool airborne, bool interpolating, bool recently_jumped, bool ignored, bool force_ground,
@@ -340,9 +340,9 @@ void character_physics_move_input_datum_initialize(s_character_physics_move_inpu
     input->up = *up;
 }
 
-// @address 0x10b880 ?move@c_character_physics_component@@QAAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z
+// @address 0x11b748 ?move@c_character_physics_component@@QAAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z
 void c_character_physics_component::move(s_character_physics_move_output_datum *output, const s_character_physics_move_input_datum *in) {
-    // match: 0x10b880: pointer __restrict qualifier prevents alias reload
+    // match: 0x11b748: pointer __restrict qualifier prevents alias reload
     s_character_physics_move_output_datum * __restrict out = output;
     out->flags = 0;
     out->contact = k_invalid_contact_point_reference;
@@ -355,7 +355,7 @@ void c_character_physics_component::move(s_character_physics_move_output_datum *
     case 3: get_mode_dead()->move(out, in); break;
     case 4: case 5: get_mode_sentinel()->move(out, in); break;
     case 6: break;
-    // match: 0x10b880: unreachable hint omits dead branch check
+    // match: 0x11b748: unreachable hint omits dead branch check
     default: __assume(0);
     }
     long object_index = out->object_index != -1 ? out->object_index : in->accepted_physics;
@@ -382,7 +382,7 @@ void c_character_physics_component::move(s_character_physics_move_output_datum *
     if (out->flags & 1) m_flags |= 2; else m_flags &= ~2;
 }
 
-// @address 0x2b1610 ?set_mode@c_character_physics_component@@QAAXW4e_mode@1@@Z
+// @address 0x2c6f50 ?set_mode@c_character_physics_component@@QAAXW4e_mode@1@@Z
 void c_character_physics_component::set_mode(e_mode new_mode) {
     e_mode previous_mode = (e_mode)m_mode;
     bool melee_rebuild;
@@ -395,7 +395,7 @@ void c_character_physics_component::set_mode(e_mode new_mode) {
         case _mode_dead: get_mode_dead()->dispose(); break;
         case _mode_melee: object_clamp_melee_velocity((const s_melee_clamp_data *)m_storage, m_object_index); break;
         case _mode_sentinel: case _mode_sentinel_b: get_mode_sentinel()->dispose(m_object_index); break;
-        // match: 0x2b1610: unreachable hint omits dead branch check
+        // match: 0x2c6f50: unreachable hint omits dead branch check
         default: __assume(0);
         }
     }
@@ -411,7 +411,7 @@ void c_character_physics_component::set_mode(e_mode new_mode) {
         get_mode_sentinel()->initialize(m_mode == _mode_sentinel_b, &origin);
         break;
     }
-    // match: 0x2b1610: unreachable hint omits dead branch check
+    // match: 0x2c6f50: unreachable hint omits dead branch check
     default: __assume(0);
     }
     if (previous_mode != (e_mode)m_mode &&
@@ -424,7 +424,7 @@ static __forceinline bool character_physics_uses_player_control(const s_characte
 {
     return ((definition->flags >> 2) & 1) != 0;
 }
-// match: 0xe1640: retain the accessor locals and inline boundaries used by the rotation operand ties.
+// match: 0xf1498: retain the accessor locals and inline boundaries used by the rotation operand ties.
 static __forceinline s_object_header *character_physics_object_header_get(long object_index) {
     long absolute_index = object_index & 0xffff;
     s_object_header *header = &((s_object_header *)object_header_data->data)[absolute_index];
@@ -482,7 +482,7 @@ static __forceinline real_vector3d *character_physics_cross_product(const real_v
 }
 
 
-// @address 0xe1640 character_physics_update_input_datum_initialize
+// @address 0xf1498 character_physics_update_input_datum_initialize
 extern "C" void character_physics_update_input_datum_initialize(long object_index, s_character_physics_update_input_datum *input,
         c_character_physics_component *component,
     const s_character_physics_definition *definition, long havok_component_index, const c_animation_manager *animation_manager,
@@ -575,7 +575,7 @@ extern "C" void character_physics_update_input_datum_initialize(long object_inde
     }
 }
 
-// @address 0xe6e60 ?character_physics_update_input_datum_initialize_ground@@YAXPAUs_character_physics_update_input_datum@@PAVc_character_physics_component@@_N22MM@Z
+// @address 0xf6cb8 ?character_physics_update_input_datum_initialize_ground@@YAXPAUs_character_physics_update_input_datum@@PAVc_character_physics_component@@_N22MM@Z
 void character_physics_update_input_datum_initialize_ground(s_character_physics_update_input_datum *input,
     c_character_physics_component *component, bool disable_player_control, bool sprinting, bool ground_contact,
     float friction, float crouch)
@@ -631,7 +631,7 @@ static __forceinline void character_physics_projection_distance(float distance, 
 {
     result->i = -distance;
 }
-// @address 0xe24a0 ?character_physics_update_input_datum_initialize_flying@@YAXJPAUs_character_physics_update_input_datum@@PAVc_character_physics_component@@MM@Z
+// @address 0xf22f8 ?character_physics_update_input_datum_initialize_flying@@YAXJPAUs_character_physics_update_input_datum@@PAVc_character_physics_component@@MM@Z
 void character_physics_update_input_datum_initialize_flying(
     long node_count, s_character_physics_update_input_datum *input, c_character_physics_component *component, float friction, float boost)
 {
@@ -697,7 +697,7 @@ static __forceinline void object_move_position(
     object_set_requires_motion(object_index);
 }
 
-// @address 0xabe40 ?update@c_character_physics_component@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
+// @address 0xbbc20 ?update@c_character_physics_component@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z
 void c_character_physics_component::update(s_character_physics_update_output_datum *output, const s_character_physics_update_input_datum *input)
 {
     output->flags = 0;
@@ -732,7 +732,7 @@ void c_character_physics_component::update(s_character_physics_update_output_dat
         get_mode_sentinel()->update(output, input);
         break;
     default:
-        // match: 0xabe40: unreachable hint omits dead branch check
+        // match: 0xbbc20: unreachable hint omits dead branch check
         __assume(0);
     }
     update_animation(output, input);

@@ -50,7 +50,7 @@ public:
     static phys_thread_local_data<phys_thread_memory *> s_threadMemoryInstance;
 
     static __forceinline phys_thread_memory *get_instance_ptr() { return s_threadMemoryInstance.get_chain_data(); }
-    // match: 0x61be48: reads the slot itself; March's body (0x826d5588) calls getInstancePtr, and that extra
+    // match: 0x632048: reads the slot itself; March's body (0x826d5588) calls getInstancePtr, and that extra
     // inline level flips an add in hkBvTreeAgent::processCollision.
     static phys_thread_memory &get_singleton_instance() { return *s_threadMemoryInstance.get_chain_data(); }
 

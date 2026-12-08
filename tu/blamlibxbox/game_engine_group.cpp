@@ -1,6 +1,6 @@
 // blamlibxbox/game_engine_group.obj: from the records 0x2bc0e8 0x2bc148
 // @flags /TP /O2
-// @address 0x2bc0e8 ?game_engine_settings_try_and_get@@YAPBUs_game_engine_settings_definition@@XZ
+// @address 0x2d1a28 ?game_engine_settings_try_and_get@@YAPBUs_game_engine_settings_definition@@XZ
 
 #include "game/game_engine_group.h"
 #include "game/game_engine_settings_definitions.h"
@@ -24,7 +24,7 @@ const s_game_engine_settings_definition *game_engine_settings_try_and_get()
     return result;
 }
 
-// @address 0x2bc148 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
+// @address 0x2d1a88 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
 const s_game_engine_player_traits *game_engine_settings_player_traits_get_by_name(long name)
 {
     const s_game_engine_settings_definition *settings = game_engine_settings_try_and_get();

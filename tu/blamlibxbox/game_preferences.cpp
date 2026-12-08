@@ -5,24 +5,24 @@
 #include "game/game_types.h"
 #include "interface/gui_game_mode_types.h"
 #include "cseries/async_helpers.h"
-// @address 0x84468 global_preferences_get_game_setup_storage
-// @address 0x191288 global_preferences_get_subtitle_setting
-// @address 0x195908 global_preferences_get_brightness_setting
-// @address 0x1984d8 shell_mount_utility_drive
-// @address 0x198780 shell_initialize_utility_drive
-// @address 0x119cd8 ?global_preferences_get_betrayal_count@@YAJXZ
-// @address 0x19fb40 ?global_preferences_set_xbox_live_private_privacy_setting@@YAXW4e_gui_network_session_advertisement_mode@@@Z
-// @address 0x19f298 ??0s_game_preferences_file_image@@QAA@XZ
-// @address 0x19f2f0 ??0s_gui_game_setup_storage@@QAA@XZ
-// @address 0x4d6500 ?global_preferences_get_last_game_setup@@YA_NJ@Z
-// @address 0x119d60 ?global_preferences_get_ejection_count@@YAJXZ
-// @address 0x19f6e8 ?global_preferences_set_betrayal_count@@YAXJ@Z
-// @address 0x19f780 ?global_preferences_set_ejection_count@@YAXJ@Z
-// @address 0x19f3b0 ??0c_thread_globals_lock@@QAA@XZ
-// @address 0x19f408 ??1c_thread_globals_lock@@QAA@XZ
-// @address 0x19f938 global_preferences_set_mode_setup
-// @address 0x19fd78 global_preferences_reset_to_defaults
-// @address 0x4a2c08 global_preferences_get_mode_setup
+// @address 0x94468 global_preferences_get_game_setup_storage
+// @address 0x1a0f68 global_preferences_get_subtitle_setting
+// @address 0x1a5660 global_preferences_get_brightness_setting
+// @address 0x1a8448 shell_mount_utility_drive
+// @address 0x1a86f0 shell_initialize_utility_drive
+// @address 0x129ba0 ?global_preferences_get_betrayal_count@@YAJXZ
+// @address 0x1afab0 ?global_preferences_set_xbox_live_private_privacy_setting@@YAXW4e_gui_network_session_advertisement_mode@@@Z
+// @address 0x1af208 ??0s_game_preferences_file_image@@QAA@XZ
+// @address 0x1af260 ??0s_gui_game_setup_storage@@QAA@XZ
+// @address 0x4ee988 ?global_preferences_get_last_game_setup@@YA_NJ@Z
+// @address 0x129c28 ?global_preferences_get_ejection_count@@YAJXZ
+// @address 0x1af658 ?global_preferences_set_betrayal_count@@YAXJ@Z
+// @address 0x1af6f0 ?global_preferences_set_ejection_count@@YAXJ@Z
+// @address 0x1af320 ??0c_thread_globals_lock@@QAA@XZ
+// @address 0x1af378 ??1c_thread_globals_lock@@QAA@XZ
+// @address 0x1af8a8 global_preferences_set_mode_setup
+// @address 0x1afce8 global_preferences_reset_to_defaults
+// @address 0x4ba1a8 global_preferences_get_mode_setup
 
 #include <ppcintrinsics.h>
 #include <string.h>
@@ -45,17 +45,17 @@
 #include "multithreading/threads.h"
 #include "cseries/crt_xdk.h"
 #include "shell/utility_drive.h"
-// @address 0x582158 XMountUtilityDriveEx
-// @address 0x5821a8 XUnmountUtilityDrive
-// @address 0x5821e8 XMountUtilityDriveUseStfc
-// @address 0x8a1ead g_utility_drive_mounted
+// @address 0x5982f8 XMountUtilityDriveEx
+// @address 0x598348 XUnmountUtilityDrive
+// @address 0x598388 XMountUtilityDriveUseStfc
+// @address 0x8c3f05 g_utility_drive_mounted
 #include "cseries/async_completion.h"
 #include "main/game_preferences_inlines.h"
 #include "multithreading/synchronized_value.h"
 #include "multithreading/synchronization_types.h"
 
 extern "C" {
-// @address 0x8a1eae g_utility_drive_was_formatted
+// @address 0x8c3f06 g_utility_drive_was_formatted
 bool g_utility_drive_was_formatted;
 }
 struct s_game_preferences_controller_state {
@@ -73,15 +73,15 @@ typedef char preferences_mode_alignment[(__alignof(s_game_preferences_mode_setti
 typedef char preferences_snapshot_size[(sizeof(s_game_preferences_snapshot) == sizeof(s_pregame_setup_params)) ? 1 : -1];
 
 s_global_preferences_close_state g_global_preferences_close_state = { false, -1 };
-// @address 0x8e3dd8 g_global_preferences
+// @address 0x905e38 g_global_preferences
 s_global_preferences g_global_preferences;
 
-// @address 0x11df698 thread_global_preferences
+// @address 0x1201e98 thread_global_preferences
 #if !defined(_XBOX) || defined(__clang__)
 __declspec(thread) s_global_preferences *thread_global_preferences;
 #endif
 
-// @address 0x81500 ?global_preferences_update@@YAXXZ
+// @address 0x91500 ?global_preferences_update@@YAXXZ
 void global_preferences_update(void)
 {
     c_thread_globals_lock lock(_inline_thread_globals_lock);
@@ -263,7 +263,7 @@ void global_preferences_flush(void)
     }
 }
 
-// @address 0x19f5d8 global_preferences_set_font_language
+// @address 0x1af548 global_preferences_set_font_language
 void global_preferences_set_font_language(long value)
 {
     if (!global_preferences_should_use_defaults()) {
@@ -274,7 +274,7 @@ void global_preferences_set_font_language(long value)
     }
 }
 
-// @address 0x19f660 global_preferences_get_font_language
+// @address 0x1af5d0 global_preferences_get_font_language
 int global_preferences_get_font_language(void)
 {
     int result = -1;
@@ -307,7 +307,7 @@ void global_preferences_set_ejection_count(long value)
     }
 }
 
-// @address 0x19f818 global_preferences_set_last_menu_selection
+// @address 0x1af788 global_preferences_set_last_menu_selection
 void global_preferences_set_last_menu_selection(long value)
 {
     if (!global_preferences_should_use_defaults()) {
@@ -339,7 +339,7 @@ extern "C" void global_preferences_set_mode_setup(int *p)
             break;
         case _gui_game_mode_matchmaking:
         {
-            // match: 0x19f938: retain the accepted restrict qualifier for the color copy.
+            // match: 0x1af8a8: retain the accepted restrict qualifier for the color copy.
             s_game_preferences_color *__restrict destination = &global_preferences_thread_storage()
                 ->primary_file.data.mode_settings.serialized_settings.matchmaking_settings;
             *destination = setup->color;
@@ -369,7 +369,7 @@ void global_preferences_set_xbox_live_private_privacy_setting(e_gui_network_sess
     }
 }
 
-// @address 0x19fbd0 global_preferences_save
+// @address 0x1afb40 global_preferences_save
 extern "C" void global_preferences_save(void)
 {
     if (!global_preferences_thread_storage()->dirty)
@@ -469,7 +469,7 @@ bool global_preferences_get_last_game_setup(long mode)
     return leader && mode != k_gui_game_mode_count;
 }
 
-// @address 0x19fe28 ?global_preferences_init@@YAXXZ
+// @address 0x1afd98 ?global_preferences_init@@YAXXZ
 void global_preferences_init(void)
 {
     bool valid = false;

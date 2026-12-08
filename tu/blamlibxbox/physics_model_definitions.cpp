@@ -1,10 +1,10 @@
 // blamlibxbox/physics_model_definitions.obj: from the records 0x1037b8 0x1038a8 0x104b40 0x1c0098 0x1c00a8 0x1c00b8 0x1c00c8 0x1c00d8 0x1c0180 0x1c0190 0x1c01a0 0x1c01b0 0x1c0238 0x1c0898 0x1c0a08 0x1c0be8 0x1c0c58 0x1c0cc8 0x1c0d78 0x1c0e50 0x1c0ef8 0x1c0fa0 0x1c1008 0x1c10c0 0x1c10c8 0x1c1190 0x1c1240 0x1c1248 0x1c1250 0x1c1258 0x1c1360 0x1c14b8
 // @flags /TP /O2 /Oc
-// @address 0x1038a8 ?get_shape_container@phys_bvh_tree_shape@@UBAPBVphys_shape_container@@XZ
-// @address 0x104b40 ?query_obb@c_mopp_bv_tree_shape@@UBAXABVphys_transform@@ABVphys_vec4@@MAAV?$phys_array@I@@@Z
-// @address 0x1c0fa0 ?shape_query_sphere@c_mopp_bv_tree_shape@@UBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
-// @address 0x1c10c0 ?get_aabb_impl@c_mopp_bv_tree_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x1c1190 ?trace_ray_with_collector@c_mopp_bv_tree_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x113770 ?get_shape_container@phys_bvh_tree_shape@@UBAPBVphys_shape_container@@XZ
+// @address 0x114a08 ?query_obb@c_mopp_bv_tree_shape@@UBAXABVphys_transform@@ABVphys_vec4@@MAAV?$phys_array@I@@@Z
+// @address 0x1d0e30 ?shape_query_sphere@c_mopp_bv_tree_shape@@UBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
+// @address 0x1d0f50 ?get_aabb_impl@c_mopp_bv_tree_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x1d1020 ?trace_ray_with_collector@c_mopp_bv_tree_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
 #include "physics/physics_model_types.h"
 #include "physics/character_physics_shapes.h"
 #include "physics/character_physics_shape_types.h"
@@ -17,22 +17,22 @@
 #include <stddef.h>
 #include "math/real_math.h"
 #include "tag_files/tag_groups.h"
-// @address 0x1037b8 physics_model_is_shape_static
-// @address 0x1c0098 ??_Gc_multi_sphere_shape@@UAAPAXI@Z
-// @address 0x1c00a8 ??_Gc_capsule_shape@@UAAPAXI@Z
-// @address 0x1c00b8 ??_Gc_sphere_shape@@UAAPAXI@Z
-// @address 0x1c00c8 ??_Gc_convex_transform_shape@@UAAPAXI@Z
-// @address 0x1c0180 ??_Gc_box_shape@@UAAPAXI@Z
-// @address 0x1c14b8 ??_Gc_bv_shape@@UAAPAXI@Z
-// @address 0x1c0190 ??_Gc_triangle_shape@@UAAPAXI@Z
-// @address 0x1c01a0 ??_Gc_convex_vertices_shape@@UAAPAXI@Z
-// @address 0x1c01b0 ??_Gc_list_shape@@UAAPAXI@Z
-// @address 0x3c344 ??_7c_phantom_shape@@6B@
-// @address 0x1c0898 ?physics_model_get_shape_from_type_and_index@@YAPAVphys_shape@@PBUs_physics_model_definition@@FF@Z
-// @address 0x1c0d78 ?physics_model_try_and_get_constraint@@YAPAUs_physics_model_constraint_bodies@@PAUs_physics_model_definition@@PBUs_physics_model_constraint_reference@@@Z
-// @address 0x1c1008 ?query_aabb@c_mopp_bv_tree_shape@@UBAXABVphys_aabb@@AAV?$phys_array@I@@@Z
-// @address 0x1c10c8 ?trace_ray_impl@c_mopp_bv_tree_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
-// @address 0x1c1240 ?physics_model_get_multi_sphere_shape_size@@YAHXZ
+// @address 0x113680 physics_model_is_shape_static
+// @address 0x1cff28 ??_Gc_multi_sphere_shape@@UAAPAXI@Z
+// @address 0x1cff38 ??_Gc_capsule_shape@@UAAPAXI@Z
+// @address 0x1cff48 ??_Gc_sphere_shape@@UAAPAXI@Z
+// @address 0x1cff58 ??_Gc_convex_transform_shape@@UAAPAXI@Z
+// @address 0x1d0010 ??_Gc_box_shape@@UAAPAXI@Z
+// @address 0x1cfec0 ??_Gc_bv_shape@@UAAPAXI@Z
+// @address 0x1d0020 ??_Gc_triangle_shape@@UAAPAXI@Z
+// @address 0x1d0030 ??_Gc_convex_vertices_shape@@UAAPAXI@Z
+// @address 0x1d0040 ??_Gc_list_shape@@UAAPAXI@Z
+// @address 0x3c944 ??_7c_phantom_shape@@6B@
+// @address 0x1d0728 ?physics_model_get_shape_from_type_and_index@@YAPAVphys_shape@@PBUs_physics_model_definition@@FF@Z
+// @address 0x1d0c08 ?physics_model_try_and_get_constraint@@YAPAUs_physics_model_constraint_bodies@@PAUs_physics_model_definition@@PBUs_physics_model_constraint_reference@@@Z
+// @address 0x1d0e98 ?query_aabb@c_mopp_bv_tree_shape@@UBAXABVphys_aabb@@AAV?$phys_array@I@@@Z
+// @address 0x1d0f58 ?trace_ray_impl@c_mopp_bv_tree_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x1d10d0 ?physics_model_get_multi_sphere_shape_size@@YAHXZ
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -46,8 +46,8 @@
 #include "scenario/scenario.h"
 #include "phys/phys_collision_proxy.h"
 
-// @address 0x1620 ??_7c_convex_transform_shape@@6B@
-// @address 0x16d4 k_c_transform_shape_vtable
+// @address 0x1610 ??_7c_convex_transform_shape@@6B@
+// @address 0x16c4 k_c_transform_shape_vtable
 class phys_world_object;
 
 #include "math/real_constant_pool_access.h"
@@ -59,7 +59,7 @@ class phys_shape_container;
 #include "phys/phys_aabb_types.h"
 struct phys_ray_output;
 
-// match: 0x1c1360: suppress this destructor's vtable store without changing constructors in other units.
+// match: 0x1d11f8: suppress this destructor's vtable store without changing constructors in other units.
 class __declspec(novtable) phys_convex_hull_shape;
 #include "physics/physics_model_shape_internal.h"
 
@@ -79,9 +79,9 @@ struct physics_model_default_constraint {
     s_physics_model_constraint_reference reference;
 };
 extern "C" {
-// @address 0x119afec g_physics_model_default_constraint_guard
+// @address 0x11bd784 g_physics_model_default_constraint_guard
 int g_physics_model_default_constraint_guard;
-// @address 0x7c5f90 g_physics_model_default_constraint
+// @address 0x7e6a10 g_physics_model_default_constraint
 physics_model_default_constraint g_physics_model_default_constraint = { -1, -1 };
 }
 
@@ -134,7 +134,7 @@ public:
         m_single_child_shape = phys_single_shape_container(shape);
         initialize_tag_shape_reference_count_and_user_data(this, user_data);
     }
-    // match: 0x1c00c8: the tag-owned shape destructor is unreachable.
+    // match: 0x1cff58: the tag-owned shape destructor is unreachable.
     virtual ~c_convex_transform_shape() { __assume(0); }
 };
 #include "phys/phys_bounding_shape.h"
@@ -231,7 +231,7 @@ void c_mopp_bv_tree_shape::query_obb(const phys_transform &transform, const phys
     }
 }
 
-// @address 0x1c00d8 ??0c_transform_shape@@QAA@Vphys_fixup_tag@@JPAVphys_shape@@@Z
+// @address 0x1cff68 ??0c_transform_shape@@QAA@Vphys_fixup_tag@@JPAVphys_shape@@@Z
 c_transform_shape::c_transform_shape(phys_fixup_tag flag, long data, phys_shape *shape) :
     phys_convex_offset_shape(flag)
 {
@@ -269,13 +269,13 @@ s_tag_block *physics_model_constraint_reference_get_tag_block(s_physics_model_de
     case 4: block = &model->ball_and_socket_constraints; *element_size = 120; break;
     case 5: block = &model->prismatic_constraints; *element_size = 132; break;
     case 6: block = &model->powered_chains; *element_size = 24; break;
-    // match: 0x1c0cc8: __assume(0) omits the jump-table bounds check for the unreachable default
+    // match: 0x1d0b58: __assume(0) omits the jump-table bounds check for the unreachable default
     default: __assume(0);
     }
     return block;
 }
 
-// @address 0x1c0d78 physics_model_try_and_get_constraint
+// @address 0x1d0c08 physics_model_try_and_get_constraint
 s_physics_model_constraint_bodies *physics_model_try_and_get_constraint(s_physics_model_definition *model,
     const s_physics_model_constraint_reference *reference)
 {
@@ -304,7 +304,7 @@ s_physics_model_constraint_bodies *physics_model_try_and_get_constraint(s_physic
     return result;
 }
 
-// @address 0x1c0be8 ?init@c_physics_model_constraint_bodies_iterator@@AAAXXZ
+// @address 0x1d0a78 ?init@c_physics_model_constraint_bodies_iterator@@AAAXXZ
 void c_physics_model_constraint_bodies_iterator::init()
 {
     reference.type = 0;
@@ -315,7 +315,7 @@ void c_physics_model_constraint_bodies_iterator::init()
     }
 }
 
-// @address 0x1c0c58 ?next@c_physics_model_constraint_bodies_iterator@@QAAXXZ
+// @address 0x1d0ae8 ?next@c_physics_model_constraint_bodies_iterator@@QAAXXZ
 void c_physics_model_constraint_bodies_iterator::next()
 {
     reference.index++;
@@ -325,7 +325,7 @@ void c_physics_model_constraint_bodies_iterator::next()
     }
 }
 
-// @address 0x1c0e50 ?volume_enter_event@c_phantom_shape@@UAAXPBVphys_collider@@0ABUphys_collision_input@@@Z
+// @address 0x1d0ce0 ?volume_enter_event@c_phantom_shape@@UAAXPBVphys_collider@@0ABUphys_collision_input@@@Z
 void c_phantom_shape::volume_enter_event(const phys_collider *collidable,
     const phys_collider *other_collidable, const phys_collision_input &input)
 {
@@ -342,7 +342,7 @@ void c_phantom_shape::volume_enter_event(const phys_collider *collidable,
     }
 }
 
-// @address 0x1c0ef8 ?volume_leave_event@c_phantom_shape@@UAAXPBVphys_collider@@0@Z
+// @address 0x1d0d88 ?volume_leave_event@c_phantom_shape@@UAAXPBVphys_collider@@0@Z
 void c_phantom_shape::volume_leave_event(const phys_collider *collidable,
     const phys_collider *other_collidable)
 {
@@ -423,31 +423,31 @@ void c_mopp_bv_tree_shape::trace_ray_with_collector(const phys_ray_input &input,
     }
 }
 
-// @address 0x1c1240 physics_model_get_multi_sphere_shape_size
+// @address 0x1d10d0 physics_model_get_multi_sphere_shape_size
 int physics_model_get_multi_sphere_shape_size()
 {
     return 96;
 }
 
-// @address 0x1c1248 ?physics_model_get_sphere_shape_size@@YAHXZ
+// @address 0x1d10d8 ?physics_model_get_sphere_shape_size@@YAHXZ
 int physics_model_get_sphere_shape_size()
 {
     return 48;
 }
 
-// @address 0x1c1250 ?physics_model_get_capsule_shape_size@@YAHXZ
+// @address 0x1d10e8 ?physics_model_get_capsule_shape_size@@YAHXZ
 int physics_model_get_capsule_shape_size()
 {
     return 64;
 }
 
-// @address 0x1c1258 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
+// @address 0x1d10f0 ?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ
 long c_game_engine_base_variant::get_game_engine_name_string_id() const
 {
     return -1;
 }
 
-// @address 0x1c1360 ??1phys_convex_hull_shape@@UAA@XZ
+// @address 0x1d11f8 ??1phys_convex_hull_shape@@UAA@XZ
 phys_convex_hull_shape::~phys_convex_hull_shape()
 {
 }
@@ -498,7 +498,7 @@ static __forceinline s_global_material_definition *physics_model_definitions_mat
 {
     return physics_model_definitions_material_get(physics_model_definitions_material_index(name));
 }
-// @address 0x1c0a08 ?physics_model_compute_best_material_rigid_body@@YAJJJPAVc_global_material_type@@@Z
+// @address 0x1d0898 ?physics_model_compute_best_material_rigid_body@@YAJJJPAVc_global_material_type@@@Z
 long physics_model_compute_best_material_rigid_body(long model_index, long body_index, c_global_material_type *global_material)
 {
     s_physics_model_definition *model = TAG_GET('phmo', s_physics_model_definition, model_index);
@@ -773,7 +773,7 @@ static void physics_model_unpack_shapes_64(s_physics_model_definition *physics_m
     }
 }
 #endif
-// @address 0x1c0238 ?physics_model_fixup@@YAXJ_N@Z
+// @address 0x1d00c8 ?physics_model_fixup@@YAXJ_N@Z
 void physics_model_fixup(long physics_model_index, bool vtables_only)
 {
     vtables_only = false;
@@ -783,7 +783,7 @@ void physics_model_fixup(long physics_model_index, bool vtables_only)
 #endif
     if (!vtables_only)
     {
-        // match: 0x1c0238: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
+        // match: 0x1d00c8: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
         for (long rigid_body_index = 0; rigid_body_index < (long)_rotl(_rotl(physics_model->rigid_bodies.s_tag_block::count, 0), 0); rigid_body_index++)
         {
             s_physics_model_rigid_body *rigid_body = TAG_BLOCK_GET_ELEMENT(&physics_model->rigid_bodies, rigid_body_index, s_physics_model_rigid_body);
@@ -796,19 +796,19 @@ void physics_model_fixup(long physics_model_index, bool vtables_only)
         new (&sphere->shape) c_sphere_shape(phys_fixup_tag(), (phys_ulong)sphere);
         new (&sphere->transform) c_transform_shape(phys_fixup_tag(), 0, (phys_shape *)&sphere->shape);
     }
-    // match: 0x1c0238: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
+    // match: 0x1d00c8: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
     for (long multi_sphere_index = 0; multi_sphere_index < (long)_rotl(physics_model->multi_spheres.s_tag_block::count, 0); multi_sphere_index++)
     {
         physics_fixup_multi_sphere *multi_sphere = TAG_BLOCK_GET_ELEMENT(&physics_model->multi_spheres, multi_sphere_index, physics_fixup_multi_sphere);
         new (&multi_sphere->shape) c_multi_sphere_shape(phys_fixup_tag(), (phys_ulong)multi_sphere);
     }
-    // match: 0x1c0238: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
+    // match: 0x1d00c8: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
     for (long capsule_index = 0; capsule_index < (long)_rotl(_rotl(physics_model->capsules.s_tag_block::count, 0), 0); capsule_index++)
     {
         s_character_physics_capsule *capsule = TAG_BLOCK_GET_ELEMENT(&physics_model->capsules, capsule_index, s_character_physics_capsule);
         new (&capsule->shape) c_capsule_shape(phys_fixup_tag(), (phys_ulong)capsule);
     }
-    // match: 0x1c0238: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
+    // match: 0x1d00c8: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
     for (long box_index = 0; box_index < (long)_rotl(_rotl(physics_model->boxes.s_tag_block::count, 0), 0); box_index++)
     {
         physics_fixup_box *box = TAG_BLOCK_GET_ELEMENT(&physics_model->boxes, box_index, physics_fixup_box);
@@ -826,7 +826,7 @@ void physics_model_fixup(long physics_model_index, bool vtables_only)
     }
     long vertices_index = 0;
     long planes_index = 0;
-    // match: 0x1c0238: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
+    // match: 0x1d00c8: identity rotations shift temp numbering; keeps this loop's element-address add register pairing.
     for (long convex_index = 0; convex_index < (long)_rotl(physics_model->convex_vertices.s_tag_block::count, 0); convex_index++)
     {
         phys_convex_hull_shape::four_vecs *vertices = TAG_BLOCK_GET_ELEMENT(&physics_model->polyhedron_vertices,

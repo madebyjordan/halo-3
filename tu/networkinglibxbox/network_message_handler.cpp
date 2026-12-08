@@ -38,26 +38,26 @@
 #include "networking/messages/network_message_handler.h"
 #include "networking/messages/network_messages_out_of_band.h"
 #include "networking/messages/network_message_broadcast_reply.h"
-// @address 0x80a390 g_broadcast_search_globals
+// @address 0x82be38 g_broadcast_search_globals
 #include "networking/logic/network_broadcast_search_types.h"
-// @address 0xf11308 g_network_life_cycle_globals
+// @address 0xf6db48 g_network_life_cycle_globals
 #include "networking/logic/life_cycle/life_cycle_globals_access.h"
 #include "networking/messages/network_message_handler_types.h"
 #include "simulation/simulation_world_types.h"
 #include "simulation/simulation_view.h"
 #include "simulation/simulation_distributed_view.h"
-// @address 0x11ab038 ?g_network_message_decode_buffer@@3Us_network_message_queue_buffer@@A
+// @address 0x11cd7d0 ?g_network_message_decode_buffer@@3Us_network_message_queue_buffer@@A
 #include "networking/messages/network_message_queue.h"
 #include "networking/delivery/network_link.h"
 #include "networking/logic/network_join.h"
 class c_network_session;
-// @address 0x3d8da0 ?established@c_network_channel@@QBA_NXZ
-// @address 0x3f5440 ?handle_join_abort@c_network_message_handler@@AAAXPBUtransport_address@@PBUs_network_message_join_abort@@@Z
-// @address 0x3f5518 ?handle_join_refuse@c_network_message_handler@@AAAXPBUtransport_address@@PBUs_network_message_join_refuse@@@Z
-// @address 0x3f55f8 ?handle_leave_session@c_network_message_handler@@AAAXPBUtransport_address@@PBUs_network_message_leave_session@@@Z
-// @address 0x3f5770 ?handle_parameters_request@c_network_message_handler@@AAAXPAVc_network_channel@@PBUs_network_message_parameters_request@@@Z
-// @address 0x3f5848 ?network_message_handler_handle_connect_establish@@YAXPAVc_network_channel@@PBUs_network_message_connect_establish@@@Z
-// @address 0x443220 ?handle_peer_reestablish@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_peer_reestablish@@@Z
+// @address 0x3f1a60 ?established@c_network_channel@@QBA_NXZ
+// @address 0x40e148 ?handle_join_abort@c_network_message_handler@@AAAXPBUtransport_address@@PBUs_network_message_join_abort@@@Z
+// @address 0x40e220 ?handle_join_refuse@c_network_message_handler@@AAAXPBUtransport_address@@PBUs_network_message_join_refuse@@@Z
+// @address 0x40e300 ?handle_leave_session@c_network_message_handler@@AAAXPBUtransport_address@@PBUs_network_message_leave_session@@@Z
+// @address 0x40e478 ?handle_parameters_request@c_network_message_handler@@AAAXPAVc_network_channel@@PBUs_network_message_parameters_request@@@Z
+// @address 0x40e550 ?network_message_handler_handle_connect_establish@@YAXPAVc_network_channel@@PBUs_network_message_connect_establish@@@Z
+// @address 0x45a000 ?handle_peer_reestablish@c_network_session@@QAA_NPAVc_network_channel@@PBUs_network_message_peer_reestablish@@@Z
 
 struct s_network_message_peer_reestablish;
 #include "networking/messages/network_messages_connect.h"
@@ -299,7 +299,7 @@ void c_network_message_handler::handle_parameters_request(
     }
 }
 
-// @address 0x3f5680 ?handle_election@c_network_message_handler@@AAAXPBUtransport_address@@PBUs_network_message_election@@@Z
+// @address 0x40e388 ?handle_election@c_network_message_handler@@AAAXPBUtransport_address@@PBUs_network_message_election@@@Z
 void c_network_message_handler::handle_election(const transport_address *address, const s_network_message_election *message)
 {
     c_network_session *session = m_session_manager->get_session(&message->session_id);
@@ -347,7 +347,7 @@ __forceinline bool c_network_session::handle_join_request(const transport_addres
     return true;
 }
 
-// @address 0x3f4108
+// @address 0x40ce10
 void c_network_message_handler::handle_out_of_band_message(
     const transport_address *address, e_network_message_type message_type, long message_storage_size, const void *message_storage)
 {
@@ -483,7 +483,7 @@ void c_network_message_handler::handle_out_of_band_message(
             case 7:
                 break;
             default:
-                // match: 0x3f4108: unreachable hint omits dead branch check
+                // match: 0x40ce10: unreachable hint omits dead branch check
                 __assume(0);
             }
         }
@@ -509,7 +509,7 @@ void c_network_message_handler::handle_out_of_band_message(
     }
 }
 
-// @address 0x3f45c0 ?handle_channel_message@c_network_message_handler@@QAAXPAVc_network_channel@@W4e_network_message_type@@JPBX@Z
+// @address 0x40d2c8 ?handle_channel_message@c_network_message_handler@@QAAXPAVc_network_channel@@W4e_network_message_type@@JPBX@Z
 void c_network_message_handler::handle_channel_message(
     c_network_channel *network_channel, e_network_message_type network_message_type, long message_storage_size, const void *)
 {

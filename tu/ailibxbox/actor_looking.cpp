@@ -46,14 +46,14 @@
 #include "game/game_time_inlines.h"
 #include "game/game_time_inline.h"
 #include "ai/ai_direction_mode_types.h"
-// @address 0xbcf00 ?actor_get_looking_bounds@@YA_NJPIAM000@Z
-// @address 0xc1688 ?aiming_at_target@@YA_NJ@Z
-// @address 0xd1370 ?actor_get_look_interest_time@@YAJJJ@Z
-// @address 0x5689b8 ?actor_record_look_interest@@YAXJJ@Z
-// @address 0x568a60 ?actor_update_look_interest@@YAXJ@Z
-// @address 0x568ed0 ?idle_time_get@@YAJJ_N0@Z
-// @address 0xae678 ?normalize2d@@YAMPATreal_vector2d@@@Z
-// @address 0x1963b0 ?get@c_ai_direction@@QAA_NJW4e_ai_direction_mode@@PBTreal_point3d@@PATreal_vector3d@@PA_NPAT3@@Z
+// @address 0xcccf0 ?actor_get_looking_bounds@@YA_NJPIAM000@Z
+// @address 0xd14b0 ?aiming_at_target@@YA_NJ@Z
+// @address 0xe1198 ?actor_get_look_interest_time@@YAJJJ@Z
+// @address 0x582848 ?actor_record_look_interest@@YAXJJ@Z
+// @address 0x5828f0 ?actor_update_look_interest@@YAXJ@Z
+// @address 0x582d60 ?idle_time_get@@YAJJ_N0@Z
+// @address 0xbe458 ?normalize2d@@YAMPATreal_vector2d@@@Z
+// @address 0x1a6320 ?get@c_ai_direction@@QAA_NJW4e_ai_direction_mode@@PBTreal_point3d@@PATreal_vector3d@@PA_NPAT3@@Z
 #define ACTOR_LOOKING_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define ACTOR_LOOKING_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define ACTOR_LOOKING_PIN(x, lo, hi) ACTOR_LOOKING_MIN(ACTOR_LOOKING_MAX(x, lo), hi)
@@ -62,11 +62,11 @@ union real_vector2d;
 
 
 extern "C" {
-// @address 0x7c5488 k_actor_idle_look_yaw_range
+// @address 0x7e5ee8 k_actor_idle_look_yaw_range
 float k_actor_idle_look_yaw_range = 0.17453292f;
-// @address 0x7c548c k_actor_idle_look_pitch_range
+// @address 0x7e5eec k_actor_idle_look_pitch_range
 float k_actor_idle_look_pitch_range = 0.0872664601f;
-// @address 0x7c5490 k_actor_look_interest_divisor
+// @address 0x7e5ef0 k_actor_look_interest_divisor
 float k_actor_look_interest_divisor = 11.0f;
 }
 
@@ -113,7 +113,7 @@ namespace {
 }
 
 namespace {
-// match: 0x568cc0: retain this validator access shape with its integer-shaped interface.
+// match: 0x582b50: retain this validator access shape with its integer-shaped interface.
 static __forceinline actor_datum *actor_looking_affect_actor_get(long actor_index)
 {
     long absolute_index = actor_index & 0xffff;
@@ -123,7 +123,7 @@ static __forceinline actor_datum *actor_looking_affect_actor_get(long actor_inde
 }
 
 // NOTE: direction mode 3 has no enumerator name (the header only names 0-2), so the casts in this file stay literal.
-// @address 0xb8918 ?actor_look_affect_movement@@YAXJ@Z
+// @address 0xc8700 ?actor_look_affect_movement@@YAXJ@Z
 void actor_look_affect_movement(long actor_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(tls_actor_data(), actor_index);
@@ -144,9 +144,9 @@ void actor_look_affect_movement(long actor_index)
     }
 }
 
-// @rdata 0x820221fc
+// @rdata 0x82023124
 static const float actor_looking_friendly_interest = 1.0f;
-// @rdata 0x8202a1a4
+// @rdata 0x820227d4
 static const float actor_looking_interest_distance = 4.0f;
 static __forceinline short actor_looking_player_index_get(long player)
 {
@@ -193,7 +193,7 @@ static __forceinline unsigned long actor_looking_classify(
 
     return true;
 }
-// @address 0xbcbd8 actor_compute_look_interest
+// @address 0xcc9c8 actor_compute_look_interest
 extern "C" float actor_compute_look_interest(long actor_index, const real_vector3d *reference, long object_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(tls_actor_data(), actor_index);
@@ -234,9 +234,9 @@ extern "C" float actor_compute_look_interest(long actor_index, const real_vector
     return interest;
 }
 
-// match: 0xbcf00: pointer __restrict qualifier prevents alias reload
+// match: 0xcccf0: pointer __restrict qualifier prevents alias reload
 bool actor_get_looking_bounds(long actor_index, float *__restrict looking_deviation,
-    // match: 0xbcf00: pointer __restrict qualifier prevents alias reload
+    // match: 0xcccf0: pointer __restrict qualifier prevents alias reload
     float *__restrict aiming_deviation, float *__restrict left_bound, float *__restrict right_bound)
 {
     bool result = false;
@@ -329,7 +329,7 @@ long actor_get_look_interest_time(long actor_index, long object_index)
 namespace {
 }
 
-// @address 0x568568 ?actor_look_valid_aim_vector@@YA_NMPATreal_vector3d@@0_N@Z
+// @address 0x5823f8 ?actor_look_valid_aim_vector@@YA_NMPATreal_vector3d@@0_N@Z
 bool actor_look_valid_aim_vector(float minimum_dot, real_vector3d *vector, real_vector3d *vector2, bool use_3d)
 {
     bool result = false;
@@ -414,7 +414,7 @@ long idle_time_get(long actor_index, bool scale_up, bool combat)
 namespace {
 }
 
-// @address 0x5694c8 ?allow_idle_looking@@YA_NJ_N@Z
+// @address 0x583358 ?allow_idle_looking@@YA_NJ_N@Z
 bool allow_idle_looking(long actor_index, bool combat)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(tls_actor_data(), actor_index);
@@ -444,8 +444,8 @@ bool allow_idle_looking(long actor_index, bool combat)
     return result;
 }
 
-// match: 0x568cc0: the fully typed validator rewrite changes one FMA operand pair.
-// @address 0x568cc0 actor_looking_valid_idle_vector
+// match: 0x582b50: the fully typed validator rewrite changes one FMA operand pair.
+// @address 0x582b50 actor_looking_valid_idle_vector
 bool actor_looking_valid_idle_vector(long actor_index, const real_vector3d *reference_in, unsigned char aiming, real_vector3d *direction_in)
 {
     bool valid = true;
@@ -497,7 +497,7 @@ bool actor_looking_valid_idle_vector(long actor_index, const real_vector3d *refe
     return valid;
 }
 
-// @address 0x568c40 actor_looking_valid_idle_direction
+// @address 0x582ad0 actor_looking_valid_idle_direction
 unsigned char actor_looking_valid_idle_direction(long looking_actor_index, const real_vector3d *reference_vector,
     unsigned char aiming_flag, c_ai_direction *look_direction)
 {
@@ -508,14 +508,14 @@ unsigned char actor_looking_valid_idle_direction(long looking_actor_index, const
     return result;
 }
 
-// @rdata 0x82022518
+// @rdata 0x82022574
 static const float actor_looking_minimum_interest = 0.3f;
-// @rdata 0x820224f4
+// @rdata 0x82022550
 static const float actor_looking_current_interest_scale = 1.1f;
-// @rdata 0x82022b14
+// @rdata 0x82022adc
 static const float actor_looking_recent_interest_scale = 0.75f;
 
-// @address 0x568a60 ?actor_update_look_interest@@YAXJ@Z
+// @address 0x5828f0 ?actor_update_look_interest@@YAXJ@Z
 void actor_update_look_interest(long actor_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(tls_actor_data(), actor_index);
@@ -591,7 +591,7 @@ static inline void actor_looking_set_vector_k(real_vector3d *vector, float k)
     vector->k = k;
 }
 
-// @address 0x568650 ?actor_look_find_random_vector@@YA_NPBTreal_point3d@@PBTreal_vector3d@@_NMMMMPAT2@@Z
+// @address 0x5824e0 ?actor_look_find_random_vector@@YA_NPBTreal_point3d@@PBTreal_vector3d@@_NMMMMPAT2@@Z
 bool actor_look_find_random_vector(const real_point3d *point, const real_vector3d *vector, bool unused, float minimum_yaw,
     float maximum_yaw, float minimum_pitch, float maximum_pitch, real_vector3d *random_vector)
 {
@@ -665,7 +665,7 @@ bool actor_look_find_random_vector(const real_point3d *point, const real_vector3
     return result;
 }
 
-// @address 0x569028 ?actor_test_looking_direction@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@MPAM@Z
+// @address 0x582eb8 ?actor_test_looking_direction@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@MPAM@Z
 bool actor_test_looking_direction(long actor_index, const real_point3d *point, const real_vector3d *direction, float distance, float *collision_t)
 {
     float t = 1.0f;
@@ -680,7 +680,7 @@ bool actor_test_looking_direction(long actor_index, const real_point3d *point, c
     return clear;
 }
 
-// @rdata 0x82024264
+// @rdata 0x820242c0
 static const float actor_looking_test_distance = 5.0f;
 
 static __forceinline float actor_looking_test_dot(const real_vector3d *a, const real_vector3d *b)
@@ -689,24 +689,24 @@ static __forceinline float actor_looking_test_dot(const real_vector3d *a, const 
 }
 
 extern "C" {
-// @address 0x2b210 k_actor_aiming_test_distance
+// @address 0x2b768 k_actor_aiming_test_distance
 const float k_actor_aiming_test_distance = 1.25f;
 }
 
-// match: 0xbd0c0: float_control pragma preserves single-precision rounding in the alignment blend
+// match: 0xcceb0: float_control pragma preserves single-precision rounding in the alignment blend
 #pragma float_control(precise, on, push)
-// match: 0xbd0c0: fenv_access pragma blocks fmadds contraction in the alignment blend
+// match: 0xcceb0: fenv_access pragma blocks fmadds contraction in the alignment blend
 #pragma fenv_access(on)
 static __forceinline float actor_looking_candidate_alignment(const real_vector3d *candidate, const real_vector3d *direction, float minimum)
 {
     return actor_looking_test_dot(candidate, direction) > minimum ? actor_looking_test_dot(candidate, direction) : minimum;
 }
-// match: 0xbd0c0: fenv_access pragma blocks fmadds contraction in the alignment blend
+// match: 0xcceb0: fenv_access pragma blocks fmadds contraction in the alignment blend
 #pragma fenv_access(off)
-// match: 0xbd0c0: float_control pragma preserves single-precision rounding in the alignment blend
+// match: 0xcceb0: float_control pragma preserves single-precision rounding in the alignment blend
 #pragma float_control(pop)
 
-// @address 0xbd0c0 ?test_stupid_aiming_direction@@YA_NJ_NPBTreal_point3d@@PBTreal_vector3d@@PAT2@PA_N@Z
+// @address 0xcceb0 ?test_stupid_aiming_direction@@YA_NJ_NPBTreal_point3d@@PBTreal_vector3d@@PAT2@PA_N@Z
 bool test_stupid_aiming_direction(long actor_index, bool allow_search, const real_point3d *point,
     const real_vector3d *direction, real_vector3d *result_direction, bool *result_adjusted)
 {
@@ -763,7 +763,7 @@ bool test_stupid_aiming_direction(long actor_index, bool allow_search, const rea
     return result;
 }
 
-// @address 0xd1508 actor_find_idle_look_direction
+// @address 0xe12d8 actor_find_idle_look_direction
 bool actor_find_idle_look_direction(long actor_index, const real_vector3d *reference, bool direction_from_idle, bool aiming, c_ai_direction *direction_out)
 {
     bool result = false;
@@ -812,7 +812,7 @@ bool actor_find_idle_look_direction(long actor_index, const real_vector3d *refer
                         direction_out->to_object(actor->dialogue_object_index);
                         actor_record_look_interest(actor_index, actor->dialogue_object_index);
                         result = true;
-                        // match: 0xd1508: goto joins the shared li r26,1 / mr r3,r26 exit; an early return emits a second __restfpr_26/__restgprlr_25 epilogue.
+                        // match: 0xe12d8: goto joins the shared li r26,1 / mr r3,r26 exit; an early return emits a second __restfpr_26/__restgprlr_25 epilogue.
                         goto done;
                     }
                 }
@@ -902,12 +902,12 @@ done:
     return result;
 }
 
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float actor_looking_idle_time_scale = 0.5f;
 
 
 
-// @address 0x5690d8 actor_update_idle_look_direction
+// @address 0x582f68 actor_update_idle_look_direction
 extern "C" unsigned char actor_update_idle_look_direction(long actor_index, const real_vector3d *reference,
     unsigned char looking, short combat_state, real_vector3d *direction_out,
     bool *valid_out, real_point3d *point_out)
@@ -997,7 +997,7 @@ extern "C" unsigned char actor_update_idle_look_direction(long actor_index, cons
 }
 
 extern "C" {
-// @address 0x239e0 k_behavior_posture_info
+// @address 0x23a38 k_behavior_posture_info
 }
 
 static __forceinline long actor_looking_motor_program(long unit_index)
@@ -1043,7 +1043,7 @@ static __forceinline void actor_looking_exact_facing(long actor_index, bool exac
         actor->control_flags &= ~8ul;
 }
 
-// @address 0xbc0d8 ?actor_look_update@@YAXJ@Z
+// @address 0xcbec8 ?actor_look_update@@YAXJ@Z
 void actor_look_update(long actor_index)
 {
     actor_datum *actor = datum_get_typed<actor_datum>(tls_actor_data(), actor_index);

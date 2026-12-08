@@ -21,36 +21,36 @@ float antenna_update_time_step = 0.0333f;
 #endif
 
 // @split_bss
-// @sparse_bss 0x827e88b4..0x827e8928
-// @address 0x7e88b4 g_point_physics_water_mass_scale
+// @sparse_bss 0x82809934..0x828099a8
+// @address 0x809934 g_point_physics_water_mass_scale
 static float g_point_physics_water_mass_scale;
 static float s_point_physics_air_mass_scale;
 
 // The March release map folds these empty game-system callbacks into the shared blr at 0x5bec98.
-// @address 0x5bec98 ?point_physics_initialize@@YAXXZ
+// @address 0x233de8 ?point_physics_initialize@@YAXXZ
 void point_physics_initialize()
 {
 }
 
-// @address 0x5bec98 ?point_physics_dispose@@YAXXZ
+// @address 0x233de8 ?point_physics_dispose@@YAXXZ
 void point_physics_dispose()
 {
 }
 
 void point_physics_initialize_for_new_map()
 {
-    // match: 0x23cda0: keeps water_density in a register across the air_mass_scale store (without it c2 reloads it)
+    // match: 0x24d950: keeps water_density in a register across the air_mass_scale store (without it c2 reloads it)
     const s_physics_constants *__restrict constants = global_physics_constants_get();
     s_point_physics_air_mass_scale = constants->air_density * 118613.34f;
     g_point_physics_water_mass_scale = constants->water_density * 118613.34f;
 }
 
-// @address 0x5bec98 ?point_physics_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?point_physics_dispose_from_old_map@@YAXXZ
 void point_physics_dispose_from_old_map()
 {
 }
 
-// @address 0x23cdd8
+// @address 0x24d988
 unsigned long point_physics_update(long, const point_physics_definition *definition, s_location *location, short, real_point3d *out_point,
     real_vector3d *in_point, const real_vector3d *, real_vector3d *, c_global_material_type *, float, float scale)
 {

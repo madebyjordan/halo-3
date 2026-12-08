@@ -68,29 +68,29 @@
 #include "game/game_engine_scoring_globals.h"
 #include "game/game_results_incremental_update.h"
 #include "memory/datum_index.h"
-// @address 0x952d8 ?user_interface_get_interactive_session@@YA_NPAPAVc_network_session@@@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
-// @address 0x2a6760 ?game_conditions_allow_achievement@@YA_NJW4e_achievement@@@Z
-// @address 0x208c38 ?game_engine_adjust_player_score@@YA_NJJ@Z
-// @address 0x247650 game_results_grant_top_player_achievement
-// @address 0xa33f80 ?g_current_game_results@@3Vc_game_results@@A
-// @address 0x8c4044 ?g_game_results_globals@@3U0@A
-// @address 0x247838 game_results_sort_players_by_statistics
-// @address 0x247518 game_results_grant_achievement_to_owner
-// @address 0x2a6618 ?game_grant_achievement_to_local_player@@YAXW4e_controller_index@@W4e_achievement@@_N@Z
-// @address 0x244bb8 ?game_results_statistic_increment@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
-// @address 0x244d00 ?game_results_statistic_set@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
-// @address 0x244f60 ?game_results_player_vs_player_statistic_increment@@YAXJJW4e_game_results_player_vs_player_statistic@@J@Z
-// @address 0x247028 ?get_machine_index@c_game_results@@QBAJPBUs_machine_identifier@@@Z
-// @address 0x2470a0 ?get_host_machine_index@c_game_results@@QBAJXZ
-// @address 0x247160 ?fixup_player_machine_references@c_game_results@@QAAXXZ
-// @address 0x247260 ?game_results_count_damage_statistic@@YAJJW4e_game_results_damage_statistic@@W4e_game_results_damage_breakdown_type@@@Z
-// @address 0x2472f8 ?game_results_get_maximum_rounds_completed@@YAJXZ
-// @address 0x2f45f0 game_results_medal_increment
-// @address 0x2a64c8 game_results_try_and_grant_achievement
+// @address 0xa5078 ?user_interface_get_interactive_session@@YA_NPAPAVc_network_session@@@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
+// @address 0x2bc098 ?game_conditions_allow_achievement@@YA_NJW4e_achievement@@@Z
+// @address 0x219388 ?game_engine_adjust_player_score@@YA_NJJ@Z
+// @address 0x258290 game_results_grant_top_player_achievement
+// @address 0xa56040 ?g_current_game_results@@3Vc_game_results@@A
+// @address 0x8e609c ?g_game_results_globals@@3U0@A
+// @address 0x258478 game_results_sort_players_by_statistics
+// @address 0x258158 game_results_grant_achievement_to_owner
+// @address 0x2bbf50 ?game_grant_achievement_to_local_player@@YAXW4e_controller_index@@W4e_achievement@@_N@Z
+// @address 0x255768 ?game_results_statistic_increment@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
+// @address 0x2558b0 ?game_results_statistic_set@@YAXJW4e_game_team@@W4e_game_results_statistic@@J@Z
+// @address 0x255b10 ?game_results_player_vs_player_statistic_increment@@YAXJJW4e_game_results_player_vs_player_statistic@@J@Z
+// @address 0x257bd8 ?get_machine_index@c_game_results@@QBAJPBUs_machine_identifier@@@Z
+// @address 0x257c50 ?get_host_machine_index@c_game_results@@QBAJXZ
+// @address 0x257d10 ?fixup_player_machine_references@c_game_results@@QAAXXZ
+// @address 0x257e10 ?game_results_count_damage_statistic@@YAJJW4e_game_results_damage_statistic@@W4e_game_results_damage_breakdown_type@@@Z
+// @address 0x257ea8 ?game_results_get_maximum_rounds_completed@@YAJXZ
+// @address 0x30a438 game_results_medal_increment
+// @address 0x2bbdf8 game_results_try_and_grant_achievement
 
-// @address 0x7450e0 ?g_game_results_statistic_definitions@@3PAUs_integer_statistic_definition@@A
+// @address 0x765118 ?g_game_results_statistic_definitions@@3PAUs_integer_statistic_definition@@A
 s_integer_statistic_definition g_game_results_statistic_definitions[k_game_results_statistic_count] = {
     { "games-played", 0, 0, 1, 1 },
     { "games-completed", 0, 0, 1, 1 },
@@ -145,7 +145,7 @@ s_integer_statistic_definition g_game_results_statistic_definitions[k_game_resul
     { "infection-time-as-human", 0, 0, 32767, 15 },
 };
 
-// @address 0x745410 ?g_game_results_damage_statistic_definitions@@3PAUs_integer_statistic_definition@@A
+// @address 0x765448 ?g_game_results_damage_statistic_definitions@@3PAUs_integer_statistic_definition@@A
 s_integer_statistic_definition g_game_results_damage_statistic_definitions[5] = {
     { "damage-kills", 0, 0, 1023, 10 },
     { "damage-deaths", 0, 0, 1023, 10 },
@@ -154,13 +154,13 @@ s_integer_statistic_definition g_game_results_damage_statistic_definitions[5] = 
     { "damage-headshots", 0, 0, 32767, 15 },
 };
 
-// @address 0x745460 ?g_game_results_player_vs_player_statistic_definitions@@3PAUs_integer_statistic_definition@@A
+// @address 0x765498 ?g_game_results_player_vs_player_statistic_definitions@@3PAUs_integer_statistic_definition@@A
 s_integer_statistic_definition g_game_results_player_vs_player_statistic_definitions[k_game_results_player_vs_player_statistic_count] = {
     { "player-vs-player-kills", 0, 0, 1023, 10 },
     { "player-vs-player-deaths", 0, 0, 1023, 10 },
 };
 
-// @address 0x745480 ?g_game_results_medal_statistic_definitions@@3PAUs_integer_statistic_definition@@A
+// @address 0x7654b8 ?g_game_results_medal_statistic_definitions@@3PAUs_integer_statistic_definition@@A
 s_integer_statistic_definition g_game_results_medal_statistic_definitions[58] = {
     { "medeal-extermination", 0, 0, 1023, 10 },
     { "medeal-perfection", 0, 0, 1023, 10 },
@@ -222,7 +222,7 @@ s_integer_statistic_definition g_game_results_medal_statistic_definitions[58] = 
     { "unused3", 0, 0, 1023, 10 },
 };
 
-// @address 0x745820 ?g_game_results_achievement_statistic_definitions@@3PAUs_integer_statistic_definition@@A
+// @address 0x765858 ?g_game_results_achievement_statistic_definitions@@3PAUs_integer_statistic_definition@@A
 s_integer_statistic_definition g_game_results_achievement_statistic_definitions[49] = {
     { "_achievement_complete_mission_jungle", 2, 0, 1, 1 },
     { "_achievement_complete_mission_base", 2, 0, 1, 1 },
@@ -296,12 +296,12 @@ static __forceinline void players_get_machines(unsigned long *valid_mask, s_mach
 
 
 
-// @address 0x8c4044 ?g_game_results_globals@@3U0@A
+// @address 0x8e609c ?g_game_results_globals@@3U0@A
 struct g_game_results_globals g_game_results_globals;
 c_game_results g_current_game_results;
 
-// @address 0x33de0 ?g_game_results_medal_info@@3QBUs_medal_info@@B
-// @rdata 0x82033de0..0x820340a4
+// @address 0x343e0 ?g_game_results_medal_info@@3QBUs_medal_info@@B
+// @tu0-rdata 0x82033de0..0x820340a4
 const s_medal_info g_game_results_medal_info[58] = {
     { 0, 2, 0 }, // 0
     { 0, 1, 0 }, // 1
@@ -363,7 +363,7 @@ const s_medal_info g_game_results_medal_info[58] = {
     { 4, 0, 0 }, // 57
 };
 
-// @address 0x33fb0 ?g_game_results_damage_type_descriptions@@3QBUe_game_results_damage_type_description@@B
+// @address 0x345b0 ?g_game_results_damage_type_descriptions@@3QBUe_game_results_damage_type_description@@B
 const e_game_results_damage_type_description g_game_results_damage_type_descriptions[61] = {
     { _game_results_damage_breakdown_type_none }, // 0
     { _game_results_damage_breakdown_type_none }, // 1
@@ -429,12 +429,12 @@ const e_game_results_damage_type_description g_game_results_damage_type_descript
 };
 // @rdata-end
 
-// @address 0x7ea8e4 g_game_results_sort_results
+// @address 0x80b964 g_game_results_sort_results
 extern "C" {
 const c_game_results *g_game_results_sort_results = 0;
 }
 
-// @address 0x119a42f g_game_results_player_left
+// @address 0x11bcbc7 g_game_results_player_left
 extern "C" {
 bool g_game_results_player_left = false;
 }
@@ -467,7 +467,7 @@ __forceinline long game_results_statistic_get_direct(long player_absolute_index,
     return value;
 }
 
-// @address 0x244720 ?game_results_notify_player_indices_changed@@YAXXZ
+// @address 0x2552d0 ?game_results_notify_player_indices_changed@@YAXXZ
 void game_results_notify_player_indices_changed()
 {
     if (game_results_get_game_recording() && !game_results_get_game_finalized()) {
@@ -548,7 +548,7 @@ void game_results_notify_player_indices_changed()
     }
 }
 
-// @address 0x244b10 ?game_results_notify_active_teams_changed@@YAXXZ
+// @address 0x2556c0 ?game_results_notify_active_teams_changed@@YAXXZ
 void game_results_notify_active_teams_changed()
 {
     if (game_results_get_game_recording() && !game_results_get_game_finalized()) {
@@ -596,7 +596,7 @@ void game_results_statistic_set(long player_absolute_index, e_game_team team_ind
   }
 }
 
-// @address 0x244e28 ?game_results_set_final_player_score_and_standing@@YAXJJJ@Z
+// @address 0x2559d8 ?game_results_set_final_player_score_and_standing@@YAXJJJ@Z
 void game_results_set_final_player_score_and_standing(long player_absolute_index, long score, long standing)
 {
     if (game_results_get_game_recording() && !game_results_get_game_finalized() && player_absolute_index != NONE &&
@@ -607,7 +607,7 @@ void game_results_set_final_player_score_and_standing(long player_absolute_index
     }
 }
 
-// @address 0x244ea0 ?game_results_set_final_team_score_and_standing@@YAXW4e_game_team@@JJ@Z
+// @address 0x255a50 ?game_results_set_final_team_score_and_standing@@YAXW4e_game_team@@JJ@Z
 void game_results_set_final_team_score_and_standing(e_game_team team_index, long score, long standing)
 {
     if (game_results_get_game_recording() && !game_results_get_game_finalized() && team_index >= 0 && team_index < 16U &&
@@ -637,7 +637,7 @@ void game_results_player_vs_player_statistic_increment(
   }
 }
 
-// @address 0x245008 game_results_damage_statistic_increment
+// @address 0x255bb8 game_results_damage_statistic_increment
 extern "C" void game_results_damage_statistic_increment(long player, long kind, long damage, long amount)
 {
     if (g_game_results_globals.active && !g_game_results_globals.finished) {
@@ -650,7 +650,7 @@ extern "C" void game_results_damage_statistic_increment(long player, long kind, 
     }
 }
 
-// @address 0x2450e0 ?game_results_insert_event@@YAXPBUs_game_results_event@@@Z
+// @address 0x255c90 ?game_results_insert_event@@YAXPBUs_game_results_event@@@Z
 void game_results_insert_event(const s_game_results_event *event)
 {
     if (game_results_get_game_recording() && !g_game_results_globals.finished) {
@@ -671,7 +671,7 @@ static __forceinline long game_results_tracked_damage_type(unsigned char damage_
     return damage_reporting_info >> 2;
 }
 
-// @address 0x245168 ?game_results_insert_kill_event@@YAXJJE@Z
+// @address 0x255d18 ?game_results_insert_kill_event@@YAXJJE@Z
 void game_results_insert_kill_event(long killing_player_index, long dead_player_index, unsigned char damage_reporting_info)
 {
     if (game_results_get_game_recording() && !g_game_results_globals.finished) {
@@ -691,7 +691,7 @@ void game_results_insert_kill_event(long killing_player_index, long dead_player_
     }
 }
 
-// @address 0x245250 ?game_results_insert_carry_event@@YAXJW4e_game_results_event_carry_type@@J@Z
+// @address 0x255e00 ?game_results_insert_carry_event@@YAXJW4e_game_results_event_carry_type@@J@Z
 void game_results_insert_carry_event(long player_index, e_game_results_event_carry_type carry_type, long carry_value)
 {
     if (game_results_get_game_recording() && !g_game_results_globals.finished) {
@@ -713,7 +713,7 @@ void game_results_insert_carry_event(long player_index, e_game_results_event_car
     }
 }
 
-// @address 0x246e60 ?get_first_unreferenced_machine_index@c_game_results@@QAAJXZ
+// @address 0x257a10 ?get_first_unreferenced_machine_index@c_game_results@@QAAJXZ
 long c_game_results::get_first_unreferenced_machine_index()
 {
     long result = NONE;
@@ -740,7 +740,7 @@ long c_game_results::get_first_unreferenced_machine_index()
     return result;
 }
 
-// @address 0x246f70 ?add_machine@c_game_results@@QAAJPBUs_machine_identifier@@@Z
+// @address 0x257b20 ?add_machine@c_game_results@@QAAJPBUs_machine_identifier@@@Z
 long c_game_results::add_machine(const s_machine_identifier *identifier)
 {
     long machine_index = NONE;
@@ -839,7 +839,7 @@ long game_results_get_maximum_rounds_completed(void)
 
 
 
-// @address 0x2473e8 game_results_get_player_position
+// @address 0x258028 game_results_get_player_position
 unsigned char game_results_get_player_position(long player_index, real_point3d *position)
 {
     bool result = false;
@@ -924,7 +924,7 @@ extern "C" void game_results_grant_achievement_to_owner(long player_index, e_ach
     }
 }
 
-// @address 0x247720 game_results_sort_players_by_standing
+// @address 0x258360 game_results_sort_players_by_standing
 extern "C" int game_results_sort_players_by_standing(const void *a, const void *b)
 {
     int result = 0;
@@ -1085,7 +1085,7 @@ extern "C" int game_results_sort_players_by_statistics(const void *a, const void
     return result;
 }
 
-// @address 0x247d80 game_results_compare_team_score_share
+// @address 0x2589c0 game_results_compare_team_score_share
 int game_results_compare_team_score_share(const s_game_results_player_data *a, const s_game_results_player_data *b)
 {
     int result = 0;
@@ -1105,10 +1105,10 @@ int game_results_compare_team_score_share(const s_game_results_player_data *a, c
 
 
 
-// @address 0x7ea8e8 g_game_results_network_statistics
+// @address 0x80b968 g_game_results_network_statistics
 
 
-// @address 0x24a710 game_results_update_network_statistics
+// @address 0x25bb48 game_results_update_network_statistics
 void game_results_update_network_statistics(void)
 {
     c_network_session *session = NULL;
@@ -1147,7 +1147,7 @@ void game_results_update_network_statistics(void)
     }
 }
 
-// @address 0x8c43d8 g_infection_variant
+// @address 0x8e6434 g_infection_variant
 
 extern "C" void game_results_medal_increment(long player_index)
 {
@@ -1222,7 +1222,7 @@ static_assert(offsetof(c_game_results, statistics) == offsetof(s_game_results_in
 static_assert(offsetof(c_game_results, entries) == offsetof(s_game_results_incremental_storage, entries),
     "entries offset must match");
 
-// @address 0x245320 ?game_results_set_incremental@@YAXPBUs_game_results_incremental@@@Z
+// @address 0x255ed0 ?game_results_set_incremental@@YAXPBUs_game_results_incremental@@@Z
 void game_results_set_incremental(struct s_game_results_incremental const * incremental)
 {
     if (!g_current_game_results.finalized) {
@@ -1271,7 +1271,7 @@ extern "C" void game_results_grant_top_player_achievement(c_game_results *game_r
 }
 
 
-// @address 0x2453f8 game_results_decode_statistics
+// @address 0x255fa8 game_results_decode_statistics
 extern "C" bool game_results_decode_statistics(c_bitstream *packet, s_game_results_statistic *statistics, long count,
     const s_integer_statistic_definition *definitions, long definition_count)
 {
@@ -1313,7 +1313,7 @@ static __forceinline bool &game_results_packet_damage_active(s_game_results_stat
     return *(bool *)((char *)values - offsetof(s_game_results_damage_statistics, values));
 }
 
-// @address 0x2459e8 game_results_decode_packet
+// @address 0x256598 game_results_decode_packet
 extern "C" bool game_results_decode_packet(c_bitstream *packet, s_game_results_incremental_update *results)
 {
     bool success = true;
@@ -1425,8 +1425,8 @@ extern "C" bool game_results_decode_packet(c_bitstream *packet, s_game_results_i
     return success && !packet->error_occurred();
 }
 
-// match: 0x5a0328: SDK header adoption is blocked by this unit's current types/API arguments: 'XNADDR' : redefinition; different basic types.
-// match: 0x609a70: SDK header adoption is blocked by this unit's current types/API arguments: 'XNADDR' : redefinition; different basic types.
+// match: 0x5b64c8: SDK header adoption is blocked by this unit's current types/API arguments: 'XNADDR' : redefinition; different basic types.
+// match: 0x61fc20: SDK header adoption is blocked by this unit's current types/API arguments: 'XNADDR' : redefinition; different basic types.
 
 static __forceinline unsigned short *game_results_ustrncpy(unsigned short *dest, const wchar_t *source, long count)
 {
@@ -1455,7 +1455,7 @@ static __forceinline bool game_results_options_recording_blocked()
     return valid && tls_game_globals()->options.game_playback != 0;
 }
 
-// @address 0x244308 ?game_results_initialize_for_new_map@@YAXXZ
+// @address 0x254eb8 ?game_results_initialize_for_new_map@@YAXXZ
 void game_results_initialize_for_new_map()
 {
     if (game_engine_running())
@@ -1493,7 +1493,7 @@ void game_results_initialize_for_new_map()
             player->player_exists = exists;
             if (exists)
             {
-                // match: 0x244308: aligned identifier copy requires four halfword loads.
+                // match: 0x254eb8: aligned identifier copy requires four halfword loads.
                 memcpy(player->identifier, (const unsigned short *)&options_player->player_identifier, sizeof(player->identifier));
                 memcpy(&player->configuration, &options_player->configuration, sizeof(player->configuration));
                 player->machine_index = (signed char)game_results->get_machine_index((const s_machine_identifier *)options_player->machine_identifier.data);
@@ -1604,7 +1604,7 @@ static __forceinline void game_results_apply_achievement_update(long player_inde
     }
 }
 
-// @address 0x2467b8 ?game_results_apply_incremental_update@@YAXPAUs_game_results_incremental@@PBUs_game_results_incremental_update@@@Z
+// @address 0x257368 ?game_results_apply_incremental_update@@YAXPAUs_game_results_incremental@@PBUs_game_results_incremental_update@@@Z
 void game_results_apply_incremental_update(s_game_results_incremental *results, const s_game_results_incremental_update *update)
 {
     results->summary_valid = update->summary_valid;
@@ -1704,7 +1704,7 @@ static __forceinline void game_results_calculate_statistics_update(const s_game_
     }
 }
 
-// @address 0x245fb8 ?game_results_calculate_incremental_update@@YA_NPBUs_game_results_incremental@@PAUs_game_results_incremental_update@@@Z
+// @address 0x256b68 ?game_results_calculate_incremental_update@@YA_NPBUs_game_results_incremental@@PAUs_game_results_incremental_update@@@Z
 bool game_results_calculate_incremental_update(const s_game_results_incremental *previous_state, s_game_results_incremental_update *incremental_update)
 {
     s_game_results_player_data test_player;
@@ -1857,7 +1857,7 @@ bool game_results_calculate_incremental_update(const s_game_results_incremental 
 
     return update_needed;
 }
-// @address 0xd3f88 ?game_results_update@@YAXXZ
+// @address 0xe3d58 ?game_results_update@@YAXXZ
 void game_results_update()
 {
     if (game_results_get_game_recording() && !g_current_game_results.finalized)

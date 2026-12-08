@@ -1,7 +1,7 @@
 // blamlibxbox/game.obj: from the records 0x807a0 0x8b4f8 0x8bfe0 0x905c8 0x98818 0xa3918 0xa39f0 0xa7860 0xa7940 0xaaca8 0xc1510 0xd5b10 0x1194d8 0x119b98 0x1b7088 0x1b7098 0x1b7160 0x1b7258 0x1b7318 0x1b7440 0x1b7538 0x1b76a8 0x1b77c8 0x1b7828 0x1b7880 0x1b7e40 0x1b8100 0x1b84f8 0x1b8578 0x1b8600 0x1b8708 0x1b8750 0x1b8a00 0x1b8b08 0x1b8c30 0x1b8ca0 0x1b8cf8 0x1b8d38 0x1b9010 0x1b9100 0x1b9180 0x1b9248 0x1b9358 0x1b9548 0x1b98b8 0x1b99d8 0x1b9b38 0x1b9be8 0x1b9c70 0x1b9d88 0x1b9e28 0x1b9e40 0x1e1b58 0x1e2300 0x31d7f8
-// @address 0x8a1ecc ?g_active_structure_bsp_mask@@3KA
-// @address 0x11df85c g_director_camera_scripted
-// @address 0x94e3b0 g_saved_film_timer_globals
+// @address 0x8c3f24 ?g_active_structure_bsp_mask@@3KA
+// @address 0x120205c g_director_camera_scripted
+// @address 0x970410 g_saved_film_timer_globals
 #include "cache/restricted_memory.h"
 #include "rasterizer/rasterizer_hue_saturation.h"
 #include "simulation/simulation_watcher_types.h"
@@ -158,12 +158,12 @@
 #include "cubemaps/cubemap_sample.h"
 struct s_scenario_light;
 struct simulation_update;
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
-// @address 0x98818 ?game_campaign_is_multiplayer@@YA_NXZ
-// @address 0xaaca8 ?game_difficulty_level_get@@YAFXZ
-// @address 0xc1510 ?game_test_cluster_activation@@YA_NPBUs_cluster_reference@@@Z
-// @address 0xd5b10 ?game_clusters_or@@YAXPBUs_game_cluster_bit_vectors@@0PAU1@@Z
-// @address 0x1b7088 ?__tls_set_g_game_globals_allocator@@YAXPAX@Z
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
+// @address 0xa85c8 ?game_campaign_is_multiplayer@@YA_NXZ
+// @address 0xbaa88 ?game_difficulty_level_get@@YAFXZ
+// @address 0xd1338 ?game_test_cluster_activation@@YA_NPBUs_cluster_reference@@@Z
+// @address 0xe5960 ?game_clusters_or@@YAXPBUs_game_cluster_bit_vectors@@0PAU1@@Z
+// @address 0x1c6fd8 ?__tls_set_g_game_globals_allocator@@YAXPAX@Z
 
 struct s_map_variant_validation;
 class c_bitstream;
@@ -243,7 +243,7 @@ extern "C" {
 #include "interface/controller_inline.h"
 #include "memory/datum_index.h"
 
-// @address 0x11df680 game_globals
+// @address 0x1201e80 game_globals
 __declspec(thread) game_globals_storage *game_globals;
 
 bool game_is_cooperative(void)
@@ -253,7 +253,7 @@ bool game_is_cooperative(void)
     return active && globals->options.game_playback != 0;
 }
 
-// @address 0x8bfe0 game_is_map_active
+// @address 0x9bf68 game_is_map_active
 extern "C" bool game_is_map_active(void)
 {
     game_globals_storage *globals = game_globals;
@@ -335,7 +335,7 @@ void game_clusters_or(const s_game_cluster_bit_vectors *a, const s_game_cluster_
             out->bit_vectors[i].get_writeable_bits_direct());
 }
 
-// @address 0x8b4f8 game_is_scoreboard_blocked
+// @address 0x9b480 game_is_scoreboard_blocked
 extern "C" unsigned char game_is_scoreboard_blocked(int *out_reason)
 {
     bool result = false;
@@ -397,12 +397,12 @@ extern "C" unsigned char game_is_scoreboard_blocked(int *out_reason)
     return result;
 }
 
-// @address 0x19b440 ?game_state_prepare_for_revert@@YAXXZ
+// @address 0x1ab3b0 ?game_state_prepare_for_revert@@YAXXZ
 static __forceinline long game_seconds_to_ticks_round_inline(float seconds)
 {
     return (long)((float)game_time_globals->ticks_per_second * seconds + 0.5f);
 }
-// @address 0x1194d8 ?game_lost@@YAX_N@Z
+// @address 0x1293a0 ?game_lost@@YAX_N@Z
 void game_lost(bool lost)
 {
     if (lost && !game_globals->lost)
@@ -422,7 +422,7 @@ static __forceinline long game_decrement_grief_count(long count)
     return count - 1 > 0 ? count - 1 : 0;
 }
 
-// @address 0x119b98 game_update_grief_decay
+// @address 0x129a60 game_update_grief_decay
 extern "C" void game_update_grief_decay(void)
 {
     if (!game_is_cooperative())
@@ -467,189 +467,189 @@ void __tls_set_g_game_globals_allocator(void *value)
     game_globals = (game_globals_storage *)value;
 }
 
-// @address 0x5bec98 ?determinism_debug_manager_initialize@@YAXXZ
+// @address 0x233de8 ?determinism_debug_manager_initialize@@YAXXZ
 void determinism_debug_manager_initialize()
 {
 }
 
-// @address 0x5bec98 ?determinism_debug_manager_dispose@@YAXXZ
+// @address 0x233de8 ?determinism_debug_manager_dispose@@YAXXZ
 void determinism_debug_manager_dispose()
 {
 }
 
-// @address 0x5bec98 ?determinism_debug_manager_initialize_for_new_map@@YAXXZ
+// @address 0x233de8 ?determinism_debug_manager_initialize_for_new_map@@YAXXZ
 void determinism_debug_manager_initialize_for_new_map()
 {
 }
 
-// @address 0x5bec98 ?determinism_debug_manager_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?determinism_debug_manager_dispose_from_old_map@@YAXXZ
 void determinism_debug_manager_dispose_from_old_map()
 {
 }
 
-// @address 0x5bec98 ?telnet_console_initialize@@YAXXZ
+// @address 0x233de8 ?telnet_console_initialize@@YAXXZ
 void telnet_console_initialize()
 {
 }
 
-// @address 0x5bec98 ?telnet_console_dispose@@YAXXZ
+// @address 0x233de8 ?telnet_console_dispose@@YAXXZ
 void telnet_console_dispose()
 {
 }
 
-// @address 0x5bec98 ?collision_log_initialize@@YAXXZ
+// @address 0x233de8 ?collision_log_initialize@@YAXXZ
 void collision_log_initialize()
 {
 }
 
-// @address 0x5bec98 ?collision_log_dispose@@YAXXZ
+// @address 0x233de8 ?collision_log_dispose@@YAXXZ
 void collision_log_dispose()
 {
 }
 
-// @address 0x5bec98 ?profiler_initialize@@YAXXZ
+// @address 0x233de8 ?profiler_initialize@@YAXXZ
 void profiler_initialize()
 {
 }
 
-// @address 0x5bec98 ?profiler_dispose@@YAXXZ
+// @address 0x233de8 ?profiler_dispose@@YAXXZ
 void profiler_dispose()
 {
 }
 
-// @address 0x5bec98 ?profiler_initialize_for_new_map@@YAXXZ
+// @address 0x233de8 ?profiler_initialize_for_new_map@@YAXXZ
 void profiler_initialize_for_new_map()
 {
 }
 
-// @address 0x5bec98 ?profiler_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?profiler_dispose_from_old_map@@YAXXZ
 void profiler_dispose_from_old_map()
 {
 }
 
-// @address 0x5bec98 ?collision_debug_initialize@@YAXXZ
+// @address 0x233de8 ?collision_debug_initialize@@YAXXZ
 void collision_debug_initialize()
 {
 }
 
-// @address 0x5bec98 ?collision_debug_dispose@@YAXXZ
+// @address 0x233de8 ?collision_debug_dispose@@YAXXZ
 void collision_debug_dispose()
 {
 }
 
-// @address 0x5bec98 ?cheats_initialize@@YAXXZ
+// @address 0x233de8 ?cheats_initialize@@YAXXZ
 void cheats_initialize()
 {
 }
 
-// @address 0x5bec98 ?cheats_dispose@@YAXXZ
+// @address 0x233de8 ?cheats_dispose@@YAXXZ
 void cheats_dispose()
 {
 }
 
-// @address 0x5bec98 ?cheats_initialize_for_new_map@@YAXXZ
+// @address 0x233de8 ?cheats_initialize_for_new_map@@YAXXZ
 void cheats_initialize_for_new_map()
 {
 }
 
-// @address 0x5bec98 ?cheats_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?cheats_dispose_from_old_map@@YAXXZ
 void cheats_dispose_from_old_map()
 {
 }
 
-// @address 0x5bec98 ?console_initialize@@YAXXZ
+// @address 0x233de8 ?console_initialize@@YAXXZ
 void console_initialize()
 {
 }
 
-// @address 0x5bec98 ?console_dispose@@YAXXZ
+// @address 0x233de8 ?console_dispose@@YAXXZ
 void console_dispose()
 {
 }
 
-// @address 0x5bec98 ?data_mine_initialize@@YAXXZ
+// @address 0x233de8 ?data_mine_initialize@@YAXXZ
 void data_mine_initialize()
 {
 }
 
-// @address 0x5bec98 ?data_mine_dispose@@YAXXZ
+// @address 0x233de8 ?data_mine_dispose@@YAXXZ
 void data_mine_dispose()
 {
 }
 
-// @address 0x5bec98 ?debug_menu_initialize@@YAXXZ
+// @address 0x233de8 ?debug_menu_initialize@@YAXXZ
 void debug_menu_initialize()
 {
 }
 
-// @address 0x5bec98 ?debug_menu_dispose@@YAXXZ
+// @address 0x233de8 ?debug_menu_dispose@@YAXXZ
 void debug_menu_dispose()
 {
 }
 
-// @address 0x5bec98 ?debug_menu_initialize_for_new_map@@YAXXZ
+// @address 0x233de8 ?debug_menu_initialize_for_new_map@@YAXXZ
 void debug_menu_initialize_for_new_map()
 {
 }
 
-// @address 0x5bec98 ?debug_menu_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?debug_menu_dispose_from_old_map@@YAXXZ
 void debug_menu_dispose_from_old_map()
 {
 }
 
-// @address 0x5bec98 ?game_engine_dispose@@YAXXZ
+// @address 0x233de8 ?game_engine_dispose@@YAXXZ
 void game_engine_dispose()
 {
 }
 
-// @address 0x5bec98 ?remote_command_initialize@@YAXXZ
+// @address 0x233de8 ?remote_command_initialize@@YAXXZ
 void remote_command_initialize()
 {
 }
 
-// @address 0x5bec98 ?remote_command_dispose@@YAXXZ
+// @address 0x233de8 ?remote_command_dispose@@YAXXZ
 void remote_command_dispose()
 {
 }
 
-// @address 0x5bec98 ?xbox_connection_initialize@@YAXXZ
+// @address 0x233de8 ?xbox_connection_initialize@@YAXXZ
 void xbox_connection_initialize()
 {
 }
 
-// @address 0x5bec98 ?xbox_connection_dispose@@YAXXZ
+// @address 0x233de8 ?xbox_connection_dispose@@YAXXZ
 void xbox_connection_dispose()
 {
 }
 
 // Shared empty procs for the table slots whose system has nothing to do; one per field signature.
-// @address 0x5bec98 ?game_system_empty_proc@@YAXXZ
+// @address 0x233de8 ?game_system_empty_proc@@YAXXZ
 void game_system_empty_proc()
 {
 }
 
-// @address 0x5bec98 ?game_system_empty_proc@@YAXKK@Z
+// @address 0x233de8 ?game_system_empty_proc@@YAXKK@Z
 void game_system_empty_proc(unsigned long, unsigned long)
 {
 }
 
-// @address 0x5bec98 ?game_system_empty_proc@@YAXK@Z
+// @address 0x233de8 ?game_system_empty_proc@@YAXK@Z
 void game_system_empty_proc(unsigned long)
 {
 }
 
-// @address 0x5bec98 ?game_system_empty_proc@@YAXPBUs_game_non_bsp_zone_set@@0PAVc_scenario_resource_registry@@@Z
+// @address 0x233de8 ?game_system_empty_proc@@YAXPBUs_game_non_bsp_zone_set@@0PAVc_scenario_resource_registry@@@Z
 void game_system_empty_proc(const s_game_non_bsp_zone_set *, const s_game_non_bsp_zone_set *, c_scenario_resource_registry *)
 {
 }
 
-// @address 0x5bec98 ?game_system_empty_proc@@YAXPBUs_game_non_bsp_zone_set@@@Z
+// @address 0x233de8 ?game_system_empty_proc@@YAXPBUs_game_non_bsp_zone_set@@@Z
 void game_system_empty_proc(const s_game_non_bsp_zone_set *)
 {
 }
 
-// @address 0x397f0 g_game_systems
-// @rdata 0x820397f0..0x8203a930
+// @address 0x39df0 g_game_systems
+// @tu0-rdata 0x820397f0..0x8203a930
 const s_game_system g_game_systems[92] =
 {
     { determinism_debug_manager_initialize, determinism_debug_manager_dispose, determinism_debug_manager_initialize_for_new_map,
@@ -804,7 +804,7 @@ void game_initialize(void)
     } while (remaining != 0);
 }
 
-// @address 0x8a1f02 ?g_default_playtest_mode@@3_NA
+// @address 0x8c3f5a ?g_default_playtest_mode@@3_NA
 bool g_default_playtest_mode;
 
 static __forceinline int game_progression_level_out_of_range(long level)
@@ -817,7 +817,7 @@ static __forceinline int game_progression_level_out_of_range(long level)
 }
 
 extern "C" {
-// @address 0x74b578 k_game_simulation_names
+// @address 0x76b5b0 k_game_simulation_names
 const char *k_game_simulation_names[] = {
     "none",
     "local",
@@ -827,7 +827,7 @@ const char *k_game_simulation_names[] = {
     "dist-server",
 };
 
-// @address 0x74b590 k_game_playback_names
+// @address 0x76b5c8 k_game_playback_names
 const char *k_game_playback_names[] = {
     "none",
     "local",
@@ -846,7 +846,7 @@ static __forceinline void game_set_random_seed_inline(unsigned long seed)
     *tls_random_seed() = seed;
 }
 
-// @address 0x1b7258 ?game_dispose_from_old_map@@YAXXZ
+// @address 0x1c71a8 ?game_dispose_from_old_map@@YAXXZ
 void game_dispose_from_old_map(void)
 {
     game_globals_storage *globals = game_globals;
@@ -866,7 +866,7 @@ void game_dispose_from_old_map(void)
     unlock_resources_and_resume_render_thread(wait_flags);
 }
 
-// @address 0x1b7318 game_dispose_from_old_structure_bsp
+// @address 0x1c7268 game_dispose_from_old_structure_bsp
 extern "C" void game_dispose_from_old_structure_bsp(const game_options *options)
 {
     memcpy(&game_globals->options, options, sizeof(game_options));
@@ -886,7 +886,7 @@ extern "C" void game_dispose_from_old_structure_bsp(const game_options *options)
     main_set_status_value("game_playback", "%s", k_game_playback_names[options->game_playback]);
 }
 
-// @address 0x1b7160 ?game_initialize_for_new_map@@YAXPBUgame_options@@@Z
+// @address 0x1c70b0 ?game_initialize_for_new_map@@YAXPBUgame_options@@@Z
 void game_initialize_for_new_map(const game_options *options)
 {
     game_globals_storage *globals = game_globals;
@@ -928,7 +928,7 @@ static __forceinline void game_simulation_notify_players_created()
     }
 }
 
-// @address 0x1b7538 ?game_create_players@@YAXXZ
+// @address 0x1c7488 ?game_create_players@@YAXXZ
 void game_create_players()
 {
     if (!main_game_reset_in_progress())
@@ -950,7 +950,7 @@ void game_create_players()
     }
 }
 
-// @address 0x1b76a8 game_options_initialize_default
+// @address 0x1c75f8 game_options_initialize_default
 extern "C" void game_options_initialize_default(game_options *options)
 {
     memset(options, 0, sizeof(game_options));
@@ -995,18 +995,18 @@ static __forceinline void game_options_validate(game_options *options)
         map_variant->create_default((e_map_id)map_variant->map_id);
 }
 
-// @address 0x1b77c8 game_options_validate_active_variants
+// @address 0x1c7728 game_options_validate_active_variants
 extern "C" void game_options_validate_active_variants(void)
 {
     game_options_validate(&game_globals->options);
 }
 
-// @address 0x1b7828 game_options_validate_variants
+// @address 0x1c7788 game_options_validate_variants
 extern "C" void game_options_validate_variants(game_options *options)
 {
     game_options_validate(options);
 }
-// @address 0x3ab90 k_zero_identifier
+// @address 0x3b190 k_zero_identifier
 #if !defined(_XBOX) || defined(__clang__)
 // The port links the zero identifier by its C name (game/game_runtime_globals.h): game_options_verify reads
 // 8 zero bytes from it, so this unit owns the one external definition. (360 .rdata placement stays tag-only;
@@ -1016,7 +1016,7 @@ const unsigned char k_zero_identifier[sizeof(s_player_identifier)] = { 0 };
 }
 #endif
 
-// match: 0x1b7880: the canonical break-based helper unrolls the validation scan (+96 bytes).
+// match: 0x1c77e0: the canonical break-based helper unrolls the validation scan (+96 bytes).
 static __forceinline unsigned int game_csstrnlen(const char *string, unsigned int maximum)
 {
     unsigned int length = 0;
@@ -1029,7 +1029,7 @@ static __forceinline unsigned int game_csstrnlen(const char *string, unsigned in
     return length;
 }
 
-// @address 0x1b7880 ?game_options_verify@@YA_NPBUgame_options@@PADJ@Z
+// @address 0x1c77e0 ?game_options_verify@@YA_NPBUgame_options@@PADJ@Z
 bool game_options_verify(const game_options *options, char *error_string, long error_string_length)
 {
     bool valid = true;
@@ -1144,7 +1144,7 @@ bool game_options_verify(const game_options *options, char *error_string, long e
     return valid;
 }
 
-// @address 0x1b7e40 game_options_encode
+// @address 0x1c7da0 game_options_encode
 extern "C" void game_options_encode(c_bitstream *packet, const game_options *options)
 {
     packet->write_integer("game-mode", options->game_mode, 3);
@@ -1186,7 +1186,7 @@ extern "C" void game_options_encode(c_bitstream *packet, const game_options *opt
     packet->write_raw_data("players", options->players, 37888);
 }
 
-// @address 0x1b84f8 game_options_encode_campaign_armaments
+// @address 0x1c8458 game_options_encode_campaign_armaments
 extern "C" void game_options_encode_campaign_armaments(c_bitstream *packet, const s_campaign_armaments *armaments)
 {
     bool data_present = false;
@@ -1203,7 +1203,7 @@ extern "C" void game_options_encode_campaign_armaments(c_bitstream *packet, cons
         packet->write_raw_data("data", armaments, 960);
 }
 
-// @address 0x1b8578 game_options_decode_campaign_armaments
+// @address 0x1c84d8 game_options_decode_campaign_armaments
 bool game_options_decode_campaign_armaments(c_bitstream *packet, s_campaign_armaments *armaments)
 {
     if (packet->read_bool("data-present"))
@@ -1213,7 +1213,7 @@ bool game_options_decode_campaign_armaments(c_bitstream *packet, s_campaign_arma
     return success;
 }
 
-// @address 0x1b8600 ?game_options_match@@YA_NPBUgame_options@@0@Z
+// @address 0x1c8560 ?game_options_match@@YA_NPBUgame_options@@0@Z
 bool game_options_match(const game_options *options1, const game_options *options2)
 {
     bool match = true;
@@ -1252,7 +1252,7 @@ int sort_controllers_ascending(const void *a, const void *b)
 }
 
 
-// @address 0x1b8750 ?game_options_setup_default_players@@YAXJPAUgame_options@@@Z
+// @address 0x1c86b0 ?game_options_setup_default_players@@YAXJPAUgame_options@@@Z
 // The default launch options contain one player.
 void game_options_setup_default_players(long player_count, game_options *options)
 {
@@ -1341,7 +1341,7 @@ static __forceinline long game_options_valid_player_count(const game_options *op
     return player_count;
 }
 
-// @address 0x1b8b08 game_campaign_has_multiple_players
+// @address 0x1c8a68 game_campaign_has_multiple_players
 extern "C" bool game_campaign_has_multiple_players(void)
 {
     bool result = false;
@@ -1368,7 +1368,7 @@ static __forceinline bool game_map_active_inline()
     game_globals_storage *globals = game_globals;
     return globals && (globals->initializing || globals->map_active);
 }
-// @address 0x1b8c30 game_is_film_playback_active
+// @address 0x1c8b90 game_is_film_playback_active
 extern "C" bool game_is_film_playback_active()
 {
     return game_map_active_inline() && game_globals->options.game_playback != 0 && game_globals->options.game_playback != 3;
@@ -1381,7 +1381,7 @@ static __forceinline void game_simulation_notify_game_start()
         (*simulation_globals_get()).world->attach_to_map();
 }
 
-// @address 0x1b8a00 ?game_start@@YAXW4e_game_create_mode@@@Z
+// @address 0x1c8960 ?game_start@@YAXW4e_game_create_mode@@@Z
 void game_start(e_game_create_mode mode)
 {
     game_globals->in_progress = true;
@@ -1406,7 +1406,7 @@ void game_start(e_game_create_mode mode)
     ::tag_resources_unlock_game((*(long *)(&lock)));
 }
 
-// @address 0x1b8ca0 ?game_simulation_set@@YAXW4e_game_simulation_type@@@Z
+// @address 0x1c8c00 ?game_simulation_set@@YAXW4e_game_simulation_type@@@Z
 void game_simulation_set(e_game_simulation_type simulation_type)
 {
     game_globals->options.game_simulation = simulation_type;
@@ -1420,13 +1420,13 @@ static __forceinline bool game_skull_active_inline(long skull)
         return true;
     return false;
 }
-// @address 0x1b8cf8 game_is_coop_respawn_allowed
+// @address 0x1c8c58 game_is_coop_respawn_allowed
 extern "C" bool game_is_coop_respawn_allowed()
 {
     return !game_skull_active_inline(0);
 }
 
-// @address 0x1b9100 ?game_finish@@YAXXZ
+// @address 0x1c9060 ?game_finish@@YAXXZ
 void game_finish()
 {
     if (!game_globals->finished)
@@ -1437,7 +1437,7 @@ void game_finish()
     }
 }
 
-// @address 0x1b9180 game_mark_map_completed_at_difficulty
+// @address 0x1c90e0 game_mark_map_completed_at_difficulty
 void game_mark_map_completed_at_difficulty(short campaign_difficulty)
 {
     if (campaign_difficulty < 0 || campaign_difficulty >= 4)
@@ -1467,7 +1467,7 @@ void game_mark_map_completed_at_difficulty(short campaign_difficulty)
     } while (controller_index != _controller_none);
 }
 
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
 static __forceinline object_datum *game_scripted_object_get(long index)
 {
     return (object_datum *)((s_object_header *)object_header_data->data)[datum_index_to_absolute_index(index)].datum;
@@ -1488,7 +1488,7 @@ static __forceinline bool game_scripted_object_location_valid(const object_datum
     bool result = ((object->flags >> 8) & 1) != 0;
     return result;
 }
-// @address 0x1b9248 ?game_pvs_scripted_get_cluster_reference@@YA?AUs_cluster_reference@@XZ
+// @address 0x1c91a8 ?game_pvs_scripted_get_cluster_reference@@YA?AUs_cluster_reference@@XZ
 s_cluster_reference game_pvs_scripted_get_cluster_reference()
 {
     s_cluster_reference result;
@@ -1553,7 +1553,7 @@ static __forceinline void game_pvs_clear_inactive(s_game_cluster_bit_vectors *pv
     }
 }
 
-// @address 0x1b9358 game_pvs_compute_combined
+// @address 0x1c92b8 game_pvs_compute_combined
 extern "C" void game_pvs_compute_combined(
     s_game_cluster_bit_vectors *pvs, bool use_observers, c_static_array<c_static_array<long, 256>, 16> *activation_reasons)
 {
@@ -1619,13 +1619,13 @@ static __forceinline void game_pvs_bit_vector_or(long count, const unsigned long
         output[word] = a[word] | b[word];
 }
 
-// match: 0x1b9548: the typed copy boundary preserves six register-allocation words.
+// match: 0x1c94a8: the typed copy boundary preserves six register-allocation words.
 static __forceinline void *game_pvs_csmemcpy(c_static_flags_no_init<256> *destination, const c_static_flags_no_init<256> *source, unsigned int size)
 {
     return memcpy(destination, source, size);
 }
 
-// @address 0x1b9548 game_pvs_update
+// @address 0x1c94a8 game_pvs_update
 extern "C" void game_pvs_update()
 {
     s_game_cluster_bit_vectors old_activation = *(const s_game_cluster_bit_vectors *)game_globals->cluster_activation;
@@ -1701,7 +1701,7 @@ static __forceinline unsigned short game_update_random_next(unsigned long *seed)
     return (unsigned short)(*seed >> 16);
 }
 
-// @address 0x1b98b8 ?game_tick_pulse_random_seed_deterministic@@YAXPBUsimulation_update@@@Z
+// @address 0x1c9818 ?game_tick_pulse_random_seed_deterministic@@YAXPBUsimulation_update@@@Z
 void game_tick_pulse_random_seed_deterministic(struct simulation_update const * update)
 {
     if (game_update_in_progress() && game_update_is_campaign())
@@ -1752,7 +1752,7 @@ static __forceinline void game_main_revert_map()
     game_main_requests().revert_map = true;
 }
 
-// @address 0x1b99d8 ?game_loss_update@@YAXXZ
+// @address 0x1c9938 ?game_loss_update@@YAXXZ
 void game_loss_update()
 {
     if (game_is_campaign_inline() && !game_is_predicted_inline())
@@ -1781,7 +1781,7 @@ void game_loss_update()
 
 /* as tu/blamlibxbox/players.cpp declares it */
 
-// @address 0x1b9b38 ?game_can_create_additonal_ragdoll@@YA_NW4e_ragdoll_source@@@Z
+// @address 0x1c9a98 ?game_can_create_additonal_ragdoll@@YA_NW4e_ragdoll_source@@@Z
 bool game_can_create_additonal_ragdoll(e_ragdoll_source ragdoll_source)
 {
     bool result = false;
@@ -1801,7 +1801,7 @@ bool game_can_create_additonal_ragdoll(e_ragdoll_source ragdoll_source)
             result = game_globals->ragdoll_count < 4;
             break;
         default:
-            // match: 0x1b9b38: unreachable hint omits dead branch check
+            // match: 0x1c9a98: unreachable hint omits dead branch check
             __assume(0);
         }
     }
@@ -1813,7 +1813,7 @@ extern "C" {
 }
 class c_restricted_memory;
 
-// @address 0x1b9d88 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_game_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x1c9ce8 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_game_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     __tls_set_g_game_globals_allocator>::reserve_memory(
@@ -1830,9 +1830,9 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
   return g_restricted_address[3] + g_restricted_regions[3].get_member_offset(member_index);
 }
 
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
-// @address 0x1b9be8 ?game_time_get_date_and_time@@YAXPAUs_date_and_time@@@Z
+// @address 0x1c9b48 ?game_time_get_date_and_time@@YAXPAUs_date_and_time@@@Z
 void game_time_get_date_and_time(s_date_and_time *date_and_time)
 {
     memset(date_and_time, 0, sizeof(s_date_and_time));
@@ -1848,7 +1848,7 @@ void game_time_get_date_and_time(s_date_and_time *date_and_time)
 }
 
 // 0x1b9c70: game_time_get_holiday (local/debugnames pairs that name with 0x31d7f8, its caller)
-// @address 0x1b9c70 game_time_compute_holiday
+// @address 0x1c9bd0 game_time_compute_holiday
 extern "C" e_game_time_holiday game_time_compute_holiday()
 {
     e_game_time_holiday holiday = _game_time_holiday_none;
@@ -1876,11 +1876,11 @@ extern "C" e_game_time_holiday game_time_compute_holiday()
 }
 
 extern "C" {
-// @address 0x58a04 k_game_time_july_seventh
+// @address 0x598cc k_game_time_july_seventh
 const float k_game_time_july_seventh = 0.625f;
 }
 
-// @rdata 0x827c6054
+// @rdata 0x827e6ad4
 static const float k_game_time_cinco_de_mayo = 0.375f;
 
 #if defined(_XBOX) && !defined(__clang__)
@@ -1897,7 +1897,7 @@ static const float k_game_time_cinco_de_mayo = 0.375f;
 #define k_game_holiday_one 1.0f
 #endif
 
-// @address 0x31d7f8 game_time_get_holiday
+// @address 0x333620 game_time_get_holiday
 extern "C" float game_time_get_holiday(void)
 {
     float result = k_game_holiday_zero;
@@ -1950,7 +1950,7 @@ void t_restricted_allocation_manager<3,static_cast<void (*)(void *)>(0),static_c
     restricted_region_free_member(3, value);
 }
 
-// @address 0x1e1b58 game_saved_film_start_timer
+// @address 0x1f1ad0 game_saved_film_start_timer
 extern "C" void game_saved_film_start_timer(void)
 {
     bool saved_film_in_progress = false;
@@ -1970,7 +1970,7 @@ static __forceinline bool game_saved_film_in_progress_inline()
     return result;
 }
 
-// @address 0x1e2300 game_saved_film_reset_playback_speed
+// @address 0x1f2278 game_saved_film_reset_playback_speed
 extern "C" void game_saved_film_reset_playback_speed(void)
 {
     if (game_saved_film_in_progress_inline() && game_is_cooperative() && game_is_film_playback_active() && saved_film_test_slot_available())
@@ -2011,7 +2011,7 @@ static __forceinline void game_won_unlock_map(c_player_profile_interface *profil
 }
 
 // 0x1b8d38
-// @address 0x1b8d38 game_record_campaign_completion
+// @address 0x1c8c98 game_record_campaign_completion
 extern "C" void game_record_campaign_completion(void)
 {
     if (!game_won_in_progress() || game_is_cooperative())
@@ -2072,7 +2072,7 @@ extern "C" void game_record_campaign_completion(void)
 
 class c_interlocked_long;
 
-// @address 0xa3918 game_update_ticks
+// @address 0xb36f8 game_update_ticks
 extern "C" void game_update_ticks(long count, float *output)
 {
     g_render_thread_enabled.peek();
@@ -2114,7 +2114,7 @@ static __forceinline s_campaign_metagame_player_globals *game_won_slot_globals_g
     return result;
 }
 
-// @address 0x1b9010 ?game_won@@YAXXZ
+// @address 0x1c8f70 ?game_won@@YAXXZ
 void game_won(void)
 {
     if (simulation_starting_up())
@@ -2136,7 +2136,7 @@ void game_won(void)
     }
 }
 
-// @address 0x1b7440 ?game_create_objects@@YAXW4e_game_create_mode@@@Z
+// @address 0x1c7390 ?game_create_objects@@YAXW4e_game_create_mode@@@Z
 void game_create_objects(enum e_game_create_mode game_create_mode)
 {
     int lock_token[1];
@@ -2179,7 +2179,7 @@ void game_create_objects(enum e_game_create_mode game_create_mode)
 
 struct s_chud_globals_definition;
 extern "C" {
-// @address 0x10f5c80 g_render_postprocess_color_tweaking
+// @address 0x1152620 g_render_postprocess_color_tweaking
 
 }
 static inline long game_tick_user_unit(long user)
@@ -2202,7 +2202,7 @@ static __forceinline void game_tick_destroy_update(simulation_update *update)
         queue->clear();
 }
 
-// @address 0xa39f0 ?game_tick@@YAXXZ
+// @address 0xb37d0 ?game_tick@@YAXXZ
 void game_tick()
 {
     game_globals->game_had_an_update_tick_this_frame = true;
@@ -2325,7 +2325,7 @@ static __forceinline bool game_options_decode_validate_map(c_map_variant *varian
     }
     return valid;
 }
-// @address 0x1b8100 game_options_decode
+// @address 0x1c8060 game_options_decode
 extern "C" unsigned long game_options_decode(c_bitstream *packet, game_options *options)
 {
     options->game_mode = packet->read_integer("game-mode", 3);

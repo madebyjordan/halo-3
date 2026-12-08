@@ -73,39 +73,39 @@
 #include "ai/dialogue_event.h"
 
 
-// @address 0x11df6a0 clump_data
+// @address 0x1201ea0 clump_data
 __declspec(thread) s_data_array *clump_data;
-// @address 0x3aa90 k_real_math_origin3d
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
-// @address 0xaa420 task_group_compute_next_state
-// @address 0xac8e0 ?clump_update_behavior_state@@YAXJ@Z
-// @address 0x51e3b0 ??0c_dialogue_event@@QAA@FJJJFPAUai_information_data@@@Z
-// @address 0x51e898 ?ai_dialogue_event@@YA_NPAVc_dialogue_event@@@Z
-// @address 0x564510 ?clump_get_first_unit@@YAJJ@Z
-// @address 0x564a18 ?clump_dialogue_event_allowed@@YA_NJJ_NW4e_prop_dialogue_event@@PAFPAW4e_dialogue_state@@@Z
-// @address 0xb4560 ?actor_has_ranged_weapon@@YA_NJ@Z
-// @address 0x5191c0 character_definition_charge_entry_get
-// @address 0xbf508 prop_state_get_by_index
-// @address 0x557c60 clump_can_berserk
-// @address 0x556d18 ?clump_new_prop_internal@@YAJPAUclump_datum@@M@Z
-// @address 0x5018a0 ?actor_flush_prop@@YAXJJ@Z
-// @address 0xae098 ?ai_get_root_vehicle@@YAJJ@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x5018a0 ?actor_flush_prop@@YAXJJ@Z
-// @address 0xae098 ?ai_get_root_vehicle@@YAJJ@Z
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0x120098 ?prop_state_new@@YAXPAUprop_state@@@Z
-// @address 0x9ca90 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
-// @address 0xfb958 ?clump_get_clump_prop@@YAJJJ@Z
-// @address 0x555960 ?clump_qsort_compare_temp_props@@YAHPBX0@Z
-// @address 0x557b58 clump_timed_entry_is_recent
-// @address 0x557ba8 clump_group_state_get_search_flag
-// @address 0x557bf8 group_state_attacking_next_state
-// @address 0x557bd0 ?group_state_searching_override@@YA_NPAM0@Z
-// @address 0x557c38 ?group_state_attacking_override@@YA_NPAM0@Z
+// @address 0x3b08c k_real_math_origin3d
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0xba200 task_group_compute_next_state
+// @address 0xbc6c0 ?clump_update_behavior_state@@YAXJ@Z
+// @address 0x538220 ??0c_dialogue_event@@QAA@FJJJFPAUai_information_data@@@Z
+// @address 0x538708 ?ai_dialogue_event@@YA_NPAVc_dialogue_event@@@Z
+// @address 0x57e3a0 ?clump_get_first_unit@@YAJJ@Z
+// @address 0x57e8a8 ?clump_dialogue_event_allowed@@YA_NJJ_NW4e_prop_dialogue_event@@PAFPAW4e_dialogue_state@@@Z
+// @address 0xc4348 ?actor_has_ranged_weapon@@YA_NJ@Z
+// @address 0x533000 character_definition_charge_entry_get
+// @address 0xcf2f8 prop_state_get_by_index
+// @address 0x571ac8 clump_can_berserk
+// @address 0x570b80 ?clump_new_prop_internal@@YAJPAUclump_datum@@M@Z
+// @address 0x51b6e0 ?actor_flush_prop@@YAXJJ@Z
+// @address 0xbde78 ?ai_get_root_vehicle@@YAJJ@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x51b6e0 ?actor_flush_prop@@YAXJJ@Z
+// @address 0xbde78 ?ai_get_root_vehicle@@YAJJ@Z
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0x12ff70 ?prop_state_new@@YAXPAUprop_state@@@Z
+// @address 0xac870 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x10b820 ?clump_get_clump_prop@@YAJJJ@Z
+// @address 0x56f7c8 ?clump_qsort_compare_temp_props@@YAHPBX0@Z
+// @address 0x5719c0 clump_timed_entry_is_recent
+// @address 0x571a10 clump_group_state_get_search_flag
+// @address 0x571a60 group_state_attacking_next_state
+// @address 0x571a38 ?group_state_searching_override@@YA_NPAM0@Z
+// @address 0x571aa0 ?group_state_attacking_override@@YA_NPAM0@Z
 
       /* 0x10 */
 
@@ -141,7 +141,7 @@ struct temp_prop { short type,pad2; long object_index; float weight; long next_i
 
 
 
-// @address 0xa9460 clump_actor_cursor_next
+// @address 0xb9240 clump_actor_cursor_next
 extern "C" void *clump_actor_cursor_next(clump_actor_cursor *cursor)
 {
     void *result = 0;
@@ -255,7 +255,7 @@ static __forceinline float actor_prop_ref_distance(const real_point3d *a, const 
     return sqrtf(squared);
 }
 }
-// @address 0x557338 ?actor_add_prop_ref@@YAXJJ@Z
+// @address 0x5711a0 ?actor_add_prop_ref@@YAXJJ@Z
 void actor_add_prop_ref(long actor_index, long prop_ref_index)
 {
     actor_datum *actor = actor_prop_ref_actor_get(actor_index);
@@ -289,7 +289,7 @@ static __forceinline prop_ref_datum *clump_delete_get_prop_ref(long prop_ref_ind
 }
 }
 
-// @address 0x557400 ?clump_delete_prop@@YAXPAUclump_datum@@J@Z
+// @address 0x571268 ?clump_delete_prop@@YAXPAUclump_datum@@J@Z
 void clump_delete_prop(clump_datum *clump, long prop_index)
 {
     prop_datum *prop = clump_delete_get_prop(prop_index);
@@ -329,7 +329,7 @@ void clump_delete_prop(clump_datum *clump, long prop_index)
     ::datum_delete(::prop_data, prop_index);
 }
 
-// @address 0x557508 ?actor_remove_prop_ref@@YAXPAUprop_ref_datum@@@Z
+// @address 0x571370 ?actor_remove_prop_ref@@YAXPAUprop_ref_datum@@@Z
 void actor_remove_prop_ref(prop_ref_datum *prop_ref)
 {
     prop_ref_datum *entry = (prop_ref_datum *)prop_ref;
@@ -390,7 +390,7 @@ static __forceinline void clump_delete_invitation_clear(invitation_data *invitat
     invitation->slot = -1;
     invitation->mode = 0;
 }
-// @address 0x554fe0 ?clump_delete@@YAXJ@Z
+// @address 0x56ee48 ?clump_delete@@YAXJ@Z
 void clump_delete(long clump_index)
 {
     clump_datum *clump = (clump_datum *)clump_get(clump_index);
@@ -414,7 +414,7 @@ void clump_delete(long clump_index)
     }
     ::datum_delete(clump_data, clump_index);
 }
-// @address 0x555490 clump_remove_actor
+// @address 0x56f2f8 clump_remove_actor
 extern "C" void clump_remove_actor(long clump_index, long actor_index) {
     clump_datum *clump = clump_get(clump_index);
     long *actor_link = &clump->first_actor_index;
@@ -452,7 +452,7 @@ int clump_qsort_compare_temp_props(const void *left_ptr, const void *right_ptr)
     return 0;
 }
 
-// @address 0x556c08 ?clump_cull_props@@YAFJM@Z
+// @address 0x570a70 ?clump_cull_props@@YAFJM@Z
 short clump_cull_props(long clump_index, float delta)
 {
     clump_datum *clump = clump_get(clump_index);
@@ -488,7 +488,7 @@ static __forceinline clump_datum *clump_new_prop_scan_next(clump_actor_cursor *s
     return result;
 }
 static const float k_clump_prop_activation_delta = 0.2f;
-// @address 0x556d18 ?clump_new_prop_internal@@YAJPAUclump_datum@@M@Z
+// @address 0x570b80 ?clump_new_prop_internal@@YAJPAUclump_datum@@M@Z
 long clump_new_prop_internal(clump_datum *clump, float weight)
 {
     long result = -1;
@@ -546,8 +546,8 @@ long clump_new_prop_internal(clump_datum *clump, float weight)
     }
     return result;
 }
-// @address 0x556f48 clump_new_prop_absorb
-// match: 0x556f48: pointer __restrict qualifier prevents alias reload
+// @address 0x570db0 clump_new_prop_absorb
+// match: 0x570db0: pointer __restrict qualifier prevents alias reload
 extern "C" void clump_new_prop_absorb(prop_datum *__restrict dest, const prop_datum *__restrict source)
 {
     dest->status = source->status;
@@ -580,7 +580,7 @@ static __forceinline long clump_prop_creature_actor(long object_index)
 }
 
 }
-// @address 0x557a88 ?clump_get_prop_datum@@YAJJJ@Z
+// @address 0x5718f0 ?clump_get_prop_datum@@YAJJJ@Z
 long clump_get_prop_datum(long clump_index, long object_index)
 {
     long result = -1;
@@ -639,7 +639,7 @@ bool group_state_attacking_override(float *state_fractions, float *cumulative_fr
 }
 
 
-// @address 0x559740 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_clump_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x5735a8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_clump_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_clump_data_allocator>::deallocate(void *memory)
 {
@@ -647,7 +647,7 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
     restricted_region_free_member(1, m_member_index);
 }
 
-// @address 0x557f90 clump_calculate_postombat_result
+// @address 0x571df8 clump_calculate_postombat_result
 
 short clump_calculate_postombat_result(int clump_index)
 {
@@ -689,12 +689,12 @@ short clump_calculate_postombat_result(int clump_index)
     return result;
 }
 
-// match: 0x5559a8: the image sums dx*dx, dz*dz, dy*dy; shared distance3d swaps the fmadds chain.
+// match: 0x56f810: the image sums dx*dx, dz*dz, dy*dy; shared distance3d swaps the fmadds chain.
 static __forceinline float clump_distance3d(const real_point3d *a,const real_point3d *b) {
  float dx=b->x-a->x; float dy=b->y-a->y; float dz=b->z-a->z;
  float s=dx*dx; s+=dz*dz; s+=dy*dy; return sqrtf(s);
 }
-// @address 0x5559a8 ?clump_update_player_distance@@YAXJ@Z
+// @address 0x56f810 ?clump_update_player_distance@@YAXJ@Z
 void clump_update_player_distance(long index) {
  clump_datum *c=datum_get<clump_datum>(clump_data, index);
  float nearest=FLT_MAX;
@@ -715,7 +715,7 @@ void clump_update_player_distance(long index) {
 }
 
 extern "C" {
-// @address 0x72d2b8 k_prop_type_info
+// @address 0x74d2b8 k_prop_type_info
 }
 static __forceinline prop_view *clump_prop_update_view_get(const prop_ref_datum *ref) {
     prop_view *result=0;
@@ -730,7 +730,7 @@ static __forceinline void clump_prop_update_acknowledge(prop_datum *prop,const v
     if(state && (const void *)&prop->state!=state) memcpy(&prop->state,state,sizeof(prop->state));
     else prop_state_refresh(&prop->state,prop->object_index,-1,0);
 }
-// @address 0x554200 ?clump_prop_update@@YAXJJ@Z
+// @address 0x56e068 ?clump_prop_update@@YAXJJ@Z
 void clump_prop_update(long clump_index,long prop_index) {
     prop_datum *prop=datum_get<prop_datum>(::prop_data, prop_index);
     if(prop->ineffability_ticks>0) prop->ineffability_ticks--;
@@ -758,7 +758,7 @@ void clump_prop_update(long clump_index,long prop_index) {
 }
 
  
-// @address 0x5543d8 ?clump_props_update@@YAXJ@Z
+// @address 0x56e240 ?clump_props_update@@YAXJ@Z
 void clump_props_update(long index) {
  clump_datum *c=datum_get<clump_datum>(clump_data, index);
  float weight=0.0f;
@@ -796,7 +796,7 @@ static __forceinline unit_datum *clump_state_object_try_and_get_and_verify_type(
  if(h && ((1<<h->object_type)&mask)) result=(unit_datum *)h->datum;
  return result;
 }
-// @address 0x556788 ?clump_refresh_props@@YAXJ@Z
+// @address 0x5705f0 ?clump_refresh_props@@YAXJ@Z
 void clump_refresh_props(long index)
 {
  clump_prop_iterator it;
@@ -815,7 +815,7 @@ void clump_refresh_props(long index)
 
 
 
-// @address 0x554710 clump_compute_membership_score
+// @address 0x56e578 clump_compute_membership_score
 extern "C" float clump_compute_membership_score(actor_datum *actor, real_point3d *position, clump_datum *clump)
 {
  float minimum_distance;
@@ -836,7 +836,7 @@ extern "C" float clump_compute_membership_score(actor_datum *actor, real_point3d
  }
  return result;
 }
-// match: 0x5545d8: the aliasing pointers keep clump->position reloads.
+// match: 0x56e440: the aliasing pointers keep clump->position reloads.
 static __forceinline real_point3d *clump_position_add(const real_point3d *a,const real_point3d *b,real_point3d *out) {
  out->x=a->x+b->x; out->y=a->y+b->y; out->z=a->z+b->z; return out;
 }
@@ -856,7 +856,7 @@ static __forceinline actor_datum *clump_position_iterator_next(clump_actor_itera
  }
  return result;
 }
-// @address 0x5545d8 ?clump_update_position@@YAXJ@Z
+// @address 0x56e440 ?clump_update_position@@YAXJ@Z
 void clump_update_position(long index) {
  clump_datum *clump=&((clump_datum *)clump_data->data)[datum_index_to_absolute_index(index)];
  clump->position=k_real_math_origin3d;
@@ -875,7 +875,7 @@ void clump_update_position(long index) {
  }
 }
 const float clump_ref_initial_distance=FLT_MAX;
-// match: 0x557150: the signed stimulus alias shares the -1 sentinel.
+// match: 0x570fb8: the signed stimulus alias shares the -1 sentinel.
 static __forceinline void clump_new_ref_init(prop_ref_datum *ref,prop_datum *prop) {
  ref->accumulated_awareness=0.0f; ref->status_refresh_ticks=0; ref->state_refresh_ticks=0; ref->owner_index=-1; ref->stimulus_type=-1;
  ref->object_index=prop->object_index; ref->type=(signed char)prop->type;
@@ -935,7 +935,7 @@ static __forceinline clump_datum *clump_deleted_clump_iterator_next(clump_actor_
     }
     return result;
 }
-// @address 0x557798 ?clump_handle_deleted_object@@YAXJ@Z
+// @address 0x571600 ?clump_handle_deleted_object@@YAXJ@Z
 void clump_handle_deleted_object(long deleted_object_index)
 {
     bool is_swarm = false;
@@ -1027,7 +1027,7 @@ static __forceinline bool clump_consider_object_mark(long index) {
  markers->marks[datum_index_to_absolute_index(index)]=serial;
  return previous!=serial;
 }
-// @rdata 0x82058828
+// @rdata 0x820596f4
 static const float k_clump_minimum_consider_weight = 0.050999999f;
 static __forceinline float clump_consider_distance_squared(const real_point3d *a,const real_point3d *b) {
  float x=b->x-a->x,y=b->y-a->y,z=b->z-a->z;
@@ -1054,7 +1054,7 @@ static __forceinline object_datum *clump_recursive_object_get(long object_index)
 }
 }
 
-// @address 0x556040 ?recursive_clump_consider_object@@YAXJJPAUtemp_prop@@PAF@Z
+// @address 0x56fea8 ?recursive_clump_consider_object@@YAXJJPAUtemp_prop@@PAF@Z
 void recursive_clump_consider_object(long object_index,long clump_index,temp_prop *temp,short *count) {
  clump_datum *clump=datum_get<clump_datum>(clump_data, clump_index);
  while(object_index!=-1 && *count<100) {
@@ -1066,7 +1066,7 @@ void recursive_clump_consider_object(long object_index,long clump_index,temp_pro
  }
 }
 
-// @address 0x556108 ?clump_consider_object@@YAMJJJPAUtemp_prop@@W4e_clump_importance@@@Z
+// @address 0x56ff70 ?clump_consider_object@@YAMJJJPAUtemp_prop@@W4e_clump_importance@@@Z
 float clump_consider_object(long object_index,long clump_index,long prop_index,temp_prop *temp,e_clump_importance importance) {
  clump_datum *clump=datum_get<clump_datum>(clump_data, clump_index);
  float weight=0.0f;
@@ -1177,7 +1177,7 @@ float clump_consider_object(long object_index,long clump_index,long prop_index,t
  return result;
 }
 
-// @address 0x5568c0 ?clump_new_prop_init@@YAXJJFMJ@Z
+// @address 0x570728 ?clump_new_prop_init@@YAXJJFMJ@Z
 void clump_new_prop_init(long clump_index,long prop_index,short type,float weight,long object_index) {
  clump_datum *clump=datum_get<clump_datum>(clump_data, clump_index);
  prop_datum *prop=datum_get<prop_datum>(::prop_data, prop_index);
@@ -1292,7 +1292,7 @@ static __forceinline long clump_perception_new_prop(long clump_index, short type
         clump_new_prop_init(clump_index, prop_index, type, weight, object_index);
     return prop_index;
 }
-// @address 0x555aa0 ?clump_perception_update@@YAXJ@Z
+// @address 0x56f908 ?clump_perception_update@@YAXJ@Z
 void clump_perception_update(long index)
 {
     c_object_iterator<object_datum> iterator;
@@ -1426,7 +1426,7 @@ void clump_perception_update(long index)
     clump->minimum_prop_importance = best_weight;
 }
 
-// @address 0x557150 ?clump_prop_ref_new@@YAJJ@Z
+// @address 0x570fb8 ?clump_prop_ref_new@@YAJJ@Z
 long clump_prop_ref_new(long prop_index) {
  prop_datum *prop=datum_get<prop_datum>(::prop_data, prop_index);
  long result=datum_new(prop_ref_data);
@@ -1451,7 +1451,7 @@ static __forceinline void clump_prop_ref_attach(long prop_index, long prop_ref_i
     prop->first_prop_ref_index = prop_ref_index;
     prop_ref->prop_index = prop_index;
 }
-// @address 0x557230 ?clump_add_prop@@YAXJJ@Z
+// @address 0x571098 ?clump_add_prop@@YAXJJ@Z
 void clump_add_prop(long clump_index, long prop_index)
 {
     clump_datum *clump = datum_get<clump_datum>(clump_data, clump_index);
@@ -1474,7 +1474,7 @@ void clump_add_prop(long clump_index, long prop_index)
 }
 
 
-// @rdata 0x82022dbc 4
+// @rdata 0x82022e18 4
 static const float k_clumps_perception_update_seconds = 0.1f;
 static __forceinline void *clumps_update_iterator_next(clump_actor_cursor *cursor)
 {
@@ -1490,7 +1490,7 @@ static __forceinline void *clumps_update_iterator_next(clump_actor_cursor *curso
     return result;
 }
 
-// @address 0xac440 ?clumps_update@@YAXXZ
+// @address 0xbc220 ?clumps_update@@YAXXZ
 void clumps_update()
 {
     short update_interval = (short)game_seconds_to_ticks_round(1.0f);
@@ -1546,7 +1546,7 @@ void clumps_update()
     ai_globals->age = maximum_age;
 }
 
-// @address 0xac670 clump_delete_stale_props
+// @address 0xbc450 clump_delete_stale_props
 namespace {
 
 static __forceinline void *clump_stale_object_try_and_get(long object_index) {
@@ -1629,7 +1629,7 @@ static __forceinline bool clump_membership_actor_can_join(clump_datum *clump, ac
 }
 }
 
-// @address 0x5547e0 ?clumps_update_actor_membership@@YAXXZ
+// @address 0x56e648 ?clumps_update_actor_membership@@YAXXZ
 void clumps_update_actor_membership(void)
 {
     actor_iterator iterator;
@@ -1675,8 +1675,8 @@ void clumps_update_actor_membership(void)
     }
 }
 
-// @address 0x554dc0 ?clump_new@@YAJPATreal_point3d@@F_N@Z
-// match: 0x554dc0: pointer __restrict qualifier prevents alias reload
+// @address 0x56ec28 ?clump_new@@YAJPATreal_point3d@@F_N@Z
+// match: 0x56ec28: pointer __restrict qualifier prevents alias reload
 long clump_new(real_point3d *__restrict point, short p1, bool p2)
 {
 
@@ -1840,7 +1840,7 @@ void clump_update_behavior_state(long index)
         }
     }
 }
-// @address 0x557088 ?clump_new_prop@@YAJJFMJPAUprop_datum@@@Z
+// @address 0x570ef0 ?clump_new_prop@@YAJJFMJPAUprop_datum@@@Z
 long clump_new_prop(long clump_index,short type,float weight,long object_index,prop_datum *source)
 {
     clump_datum *clump=(clump_datum *)clump_new_get(clump_index);
@@ -1869,7 +1869,7 @@ static __forceinline actor_datum *clump_dead_actor_try_get(long index)
 }
 
 
-// @address 0x554a20 ?cull_dead_clumps@@YAXXZ
+// @address 0x56e888 ?cull_dead_clumps@@YAXXZ
 void cull_dead_clumps()
 {
     clump_actor_cursor iterator;
@@ -1950,7 +1950,7 @@ static __forceinline bool clump_state_has_active_actor(const clump_datum *clump)
 }
 }
 
-// @address 0x5544a8 ?clumps_update_state@@YAXXZ
+// @address 0x56e310 ?clumps_update_state@@YAXXZ
 void clumps_update_state(void)
 {
     clump_actor_cursor iterator;
@@ -1976,7 +1976,7 @@ void clumps_update_state(void)
 }
 
 
-// @address 0x557670 ?clump_aquire_prop@@YAJJJW4e_clump_importance@@@Z
+// @address 0x5714d8 ?clump_aquire_prop@@YAJJJW4e_clump_importance@@@Z
 long clump_aquire_prop(long clump_index, long object_index, e_clump_importance importance)
 {
     temp_prop prop;
@@ -2090,7 +2090,7 @@ static __forceinline bool clump_charge_zero_closer(const long &count)
 {
     return count == 0;
 }
-// match: 0x557c60: the member walk indexes the actor array base loaded once at entry.
+// match: 0x571ac8: the member walk indexes the actor array base loaded once at entry.
 static __forceinline actor_datum *clump_berserk_iterator_next(clump_actor_iterator *iterator, actor_datum *actors) {
     actor_datum *result=0;
     if(iterator->next_actor_index != -1) {
@@ -2108,14 +2108,14 @@ static __forceinline bool clump_berserk_roll() {
 static __forceinline bool clump_charge_roll()
 {
     unsigned long *seed = TLS_RANDOM_SEED;
-    // match: 0x557c60: reference-temporary LCG step; the shared call reassigns 0x557c60 registers.
+    // match: 0x571ac8: reference-temporary LCG step; the shared call reassigns 0x557c60 registers.
     const unsigned long &product = *seed * 1664525;
     *seed = product + 1013904223;
     return 1.5259022e-5f * (float)(*seed >> 16) < 0.7f;
 }
 static __forceinline void clump_berserk_iterator_new(clump_actor_iterator *iterator, clump_datum *clump) { iterator->next_actor_index
     = clump->first_actor_index; }
-// @address 0x557c60 clump_can_berserk
+// @address 0x571ac8 clump_can_berserk
 extern "C" bool clump_can_berserk(long clump_index, long actor_index, long target_index)
 {
     clump_datum *flags = datum_get<clump_datum>(clump_data, clump_index);
@@ -2147,7 +2147,7 @@ extern "C" bool clump_can_berserk(long clump_index, long actor_index, long targe
     actor_datum *member;
     while ((member = clump_berserk_iterator_next(&iterator, actors)) != 0) {
         const long &next_count = count + 1;
-        // match: 0x557c60: const reference binding preserves temporary lifetime
+        // match: 0x571ac8: const reference binding preserves temporary lifetime
         const short &narrowed_count = (short)next_count;
         count = narrowed_count;
         if (member->berserking && ++flagged >= maximum) break;
@@ -2171,7 +2171,7 @@ extern "C" bool clump_can_berserk(long clump_index, long actor_index, long targe
     return result;
 }
 
-// match: 0x555588: datum_get<clump_datum> flips an add operand in clump_absorb_memory.
+// match: 0x56f3f0: datum_get<clump_datum> flips an add operand in clump_absorb_memory.
 static __forceinline clump_datum *clump_absorb_get(long index) { return &((clump_datum *)clump_data->data)[datum_index_to_absolute_index(index)]; }
 static __forceinline swarm_creature_state *clump_absorb_block(creature_datum *object)
 {
@@ -2258,7 +2258,7 @@ static __forceinline void clump_absorb_mark_destination(long destination_index)
         if (single) clump_absorb_mark_with(marker, object_index);
     }
 }
-// @address 0x555588 ?clump_absorb_memory@@YAXJJ@Z
+// @address 0x56f3f0 ?clump_absorb_memory@@YAXJJ@Z
 void clump_absorb_memory(long destination_index, long source_index)
 {
     clump_datum *destination = clump_absorb_get(destination_index);

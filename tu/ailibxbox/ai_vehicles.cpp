@@ -63,36 +63,36 @@
 #include "math/real_constant_pool_ten.h"
 #include "ai/objective_definitions.h"
 // @flags /TP /O2
-// @rdata 0x82033bc0
+// @rdata 0x820341bc
 static const float k_ai_vehicle_maximum_pickup_speed_squared = 0.25f;
-// @rdata 0x820224f4
+// @rdata 0x82022550
 static const float k_ai_vehicle_seat_close_distance = 1.1f;
-// @rdata 0x82022514
+// @rdata 0x82022570
 static const float k_ai_vehicle_seat_can_enter_dot = 0.6f;
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float k_ai_vehicle_seat_zero = 0.0f;
-// @rdata 0x82022db8
+// @rdata 0x82022e14
 static const float k_ai_vehicle_seat_aligned_distance = 0.4f;
-// @address 0x51acf0 ?ai_vehicle_reserve_seat@@YA_NJJJM@Z
-// @address 0x51a178 ?actor_attach_to_seat@@YAXJJFM_N@Z
-// @address 0x51ae28 ?ai_vehicle_cancel_reservation@@YA_NJ@Z
-// @address 0x519cf8 ?actor_handle_vehicle_detach@@YAXJJJF@Z
-// @address 0x3548e8 ?vehicle_get_driver_seat@@YAFJPAJ@Z
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0x9b308 ?normalize3d@@YAMPATreal_vector3d@@@Z
-// @address 0x9ca90 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
-// @address 0xa1ad0 ?vehicle_is_flipped@@YA_NJ@Z
-// @address 0xa9548 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
-// @address 0xae150 ?character_definition_movement_properties_get@@YAPAUcharacter_movement_properties@@J@Z
-// @address 0xae678 ?normalize2d@@YAMPATreal_vector2d@@@Z
-// @address 0xaf9f0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
-// @address 0xbbee0 ?actor_unit_control_crouch@@YAXJ_N@Z
-// @address 0x5006f0 ?actor_set_active@@YA_NJ_N@Z
-// @address 0x55a1b8 ?actor_dynamic_firing_set_support_object@@YAXJJ@Z
-// @address 0x9c9f8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
-// @address 0xd9170 ?unit_get_best_seat_entrance_animation@@YAJJJFPATreal_point3d@@0@Z
-// @address 0x51a838 ?ai_unit_get_seat_score@@YAMJJFM_N@Z
+// @address 0x534b60 ?ai_vehicle_reserve_seat@@YA_NJJJM@Z
+// @address 0x533fb8 ?actor_attach_to_seat@@YAXJJFM_N@Z
+// @address 0x534c98 ?ai_vehicle_cancel_reservation@@YA_NJ@Z
+// @address 0x533b38 ?actor_handle_vehicle_detach@@YAXJJJF@Z
+// @address 0x36a7c0 ?vehicle_get_driver_seat@@YAFJPAJ@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
+// @address 0xac870 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
+// @address 0xb18b0 ?vehicle_is_flipped@@YA_NJ@Z
+// @address 0xb9328 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
+// @address 0xbdf30 ?character_definition_movement_properties_get@@YAPAUcharacter_movement_properties@@J@Z
+// @address 0xbe458 ?normalize2d@@YAMPATreal_vector2d@@@Z
+// @address 0xbf7d0 ?prop_state_get@@YAPAUprop_state@@PBUprop_ref_datum@@@Z
+// @address 0xcbcd0 ?actor_unit_control_crouch@@YAXJ_N@Z
+// @address 0x51a530 ?actor_set_active@@YA_NJ_N@Z
+// @address 0x574020 ?actor_dynamic_firing_set_support_object@@YAXJJ@Z
+// @address 0xac7d8 ?game_team_is_enemy@@YA_NW4e_game_team@@0@Z
+// @address 0xe8fc0 ?unit_get_best_seat_entrance_animation@@YAJJJFPATreal_point3d@@0@Z
+// @address 0x5346a8 ?ai_unit_get_seat_score@@YAMJJFM_N@Z
 
 struct unit_seat_source;
 struct s_task;
@@ -134,7 +134,7 @@ const float ai_vehicles_reservation_expire_delay = 5.0f;
 }
 
 
-// @address 0xb56d0 ?ai_vehicle_occupied_by_enemy@@YA_NJW4e_game_team@@@Z
+// @address 0xc54b8 ?ai_vehicle_occupied_by_enemy@@YA_NJW4e_game_team@@@Z
 bool ai_vehicle_occupied_by_enemy(long vehicle_index, e_game_team team)
 {
     bool result = false;
@@ -201,9 +201,9 @@ static __forceinline short ai_vehicles_player_index_get(long player_index)
     }
     return result;
 }
-// @address 0xd9308 ?unit_has_seat_entrance_animation@@YA_NJJF@Z
+// @address 0xe9158 ?unit_has_seat_entrance_animation@@YA_NJJF@Z
 
-// @address 0xb5978 ?ai_unit_seat_allowed@@YA_NJJFW4e_game_team@@@Z
+// @address 0xc5760 ?ai_unit_seat_allowed@@YA_NJJFW4e_game_team@@@Z
 bool ai_unit_seat_allowed(long actor_index, long unit_index, short seat_index, e_game_team team)
 {
     bool result = false;
@@ -221,7 +221,7 @@ bool ai_unit_seat_allowed(long actor_index, long unit_index, short seat_index, e
     return result;
 }
 
-// @address 0xb5a38 ?ai_unit_seat_disallowed@@YA_NJJFW4e_game_team@@@Z
+// @address 0xc5820 ?ai_unit_seat_disallowed@@YA_NJJFW4e_game_team@@@Z
 bool ai_unit_seat_disallowed(long actor_index, long unit_index, short seat_index, e_game_team team)
 {
     bool result = false;
@@ -290,7 +290,7 @@ done:
     return result;
 }
 
-// @address 0x519440 ?actor_handle_seat_exit@@YAXJJFPAW4e_motor_program@@@Z
+// @address 0x533280 ?actor_handle_seat_exit@@YAXJJFPAW4e_motor_program@@@Z
 void actor_handle_seat_exit(long actor_index, long vehicle_index, short seat_index, e_motor_program *motor_program)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -315,7 +315,7 @@ void actor_handle_seat_exit(long actor_index, long vehicle_index, short seat_ind
 
 
 
-// @address 0x519360 ?actor_handle_seat_exit@@YAXJJF@Z
+// @address 0x5331a0 ?actor_handle_seat_exit@@YAXJJF@Z
 void actor_handle_seat_exit(long actor_index, long vehicle_index, short seat_index)
 {
     if (tls_actor_globals()->enabled
@@ -332,15 +332,15 @@ void actor_handle_seat_exit(long actor_index, long vehicle_index, short seat_ind
     }
 }
 
-// @address 0x22850 literal_10_0f
+// @address 0x228ac literal_10_0f
 struct character_vehicle_properties;
-// @address 0xb6668 ?character_vehicle_properties_get@@YAPAUcharacter_vehicle_properties@@JJ@Z
-// @address 0x54e4f8 ?squad_adoption_distance_to_actor@@YAMJJF@Z
+// @address 0xc6450 ?character_vehicle_properties_get@@YAPAUcharacter_vehicle_properties@@JJ@Z
+// @address 0x568358 ?squad_adoption_distance_to_actor@@YAMJJF@Z
 
 namespace {
 }
 
-// @address 0x519cf8 ?actor_handle_vehicle_detach@@YAXJJJF@Z
+// @address 0x533b38 ?actor_handle_vehicle_detach@@YAXJJJF@Z
 void actor_handle_vehicle_detach(long actor_index, long vehicle_index, long seat_reservation_index, short seat_index)
 {
     if (!tls_actor_globals()->enabled)
@@ -359,7 +359,7 @@ void actor_handle_vehicle_detach(long actor_index, long vehicle_index, long seat
         } else if (actor->original_squad_index != -1
                    && squad_adoption_distance_to_actor(actor->original_squad_index, actor_index, 0)
 #if defined(_XBOX) && !defined(__clang__)
-                          // match: 0x519cf8: 10.0f loads off the 0x82022850 GPR base (literal: fr31, savegpr 24->25)
+                          // match: 0x533b38: 10.0f loads off the 0x82022850 GPR base (literal: fr31, savegpr 24->25)
                           < literal_10_0f[0])
 #else
                           < 10.0f)
@@ -387,7 +387,7 @@ void actor_handle_vehicle_detach(long actor_index, long vehicle_index, long seat
     actor->detach_timer = (short)game_seconds_integer_to_ticks(15);
 }
 
-// @address 0x519e98 ?ai_handle_driver_change@@YAXJ@Z
+// @address 0x533cd8 ?ai_handle_driver_change@@YAXJ@Z
 void ai_handle_driver_change(long unit_index)
 {
     if (tls_actor_globals()->enabled) {
@@ -465,7 +465,7 @@ void actor_attach_to_seat(long actor_index, long vehicle_index, short seat_index
     }
 }
 
-// @address 0x51a030 ?actor_attach_to_vehicle@@YAXJJ_N@Z
+// @address 0x533e70 ?actor_attach_to_vehicle@@YAXJJ_N@Z
 void actor_attach_to_vehicle(long actor_index, long vehicle_index, bool force)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -499,7 +499,7 @@ void actor_attach_to_vehicle(long actor_index, long vehicle_index, bool force)
     }
 }
 
-// @address 0x51a2d0 ?ai_vehicle_choose_seat@@YA_NJ@Z
+// @address 0x534110 ?ai_vehicle_choose_seat@@YA_NJ@Z
 bool ai_vehicle_choose_seat(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -515,7 +515,7 @@ bool ai_vehicle_choose_seat(long actor_index)
     return found;
 }
 
-// @address 0x51a388 ?ai_vehicle_lock_actors@@YAXJW4e_game_team@@@Z
+// @address 0x5341c8 ?ai_vehicle_lock_actors@@YAXJW4e_game_team@@@Z
 void ai_vehicle_lock_actors(long actor_index, e_game_team team)
 {
     unit_seat_source seats[64];
@@ -540,7 +540,7 @@ void ai_vehicle_lock_actors(long actor_index, e_game_team team)
     }
 }
 
-// @address 0x51a480 ?ai_vehicle_check_seat@@YA_NJPAUseat_entry_info@@@Z
+// @address 0x5342c0 ?ai_vehicle_check_seat@@YA_NJPAUseat_entry_info@@@Z
 bool ai_vehicle_check_seat(long actor_index, seat_entry_info *seat_entry)
 {
     bool result = false;
@@ -551,8 +551,8 @@ bool ai_vehicle_check_seat(long actor_index, seat_entry_info *seat_entry)
     return result;
 }
 
-// @address 0x51a4f8 ai_vehicle_find_seat
-// match: 0x51a4f8: pointer __restrict qualifier prevents alias reload
+// @address 0x534338 ai_vehicle_find_seat
+// match: 0x534338: pointer __restrict qualifier prevents alias reload
 extern "C" bool ai_vehicle_find_seat(long actor_index, long unit_index, unit_seat_source *seats, short seat_count, seat_entry_info * __restrict info)
 {
     bool result = false;
@@ -644,7 +644,7 @@ bool ai_vehicle_cancel_reservation(long actor_index)
 
 
 
-// @address 0x51a6d8 ai_unit_get_seat_preference
+// @address 0x534518 ai_unit_get_seat_preference
 float ai_unit_get_seat_preference(int object_index, short slot_index, unsigned char a, unsigned char b, unsigned char c)
 {
     object_header_datum *header = object_header_get(object_index);
@@ -652,7 +652,7 @@ float ai_unit_get_seat_preference(int object_index, short slot_index, unsigned c
     unit_definition *definition = (unit_definition *)tag_get(0, object->definition_index);
     const unit_seat *seat = &((const unit_seat *)definition->seats.address)[slot_index];
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x51a6d8: seat weights load off the k_real_constant_pool base held in r29 (literals: fr31 spill, savegpr 24->25)
+    // match: 0x534518: seat weights load off the k_real_constant_pool base held in r29 (literals: fr31 spill, savegpr 24->25)
     float base = k_real_constant_pool[200];
 #else
     float base = 0.0f;
@@ -719,7 +719,7 @@ float ai_unit_get_seat_preference(int object_index, short slot_index, unsigned c
     return base;
 }
 
-// @address 0x51aef8 ?ai_vehicle_get_reservation@@YAJJJW4e_game_team@@@Z
+// @address 0x534d68 ?ai_vehicle_get_reservation@@YAJJJW4e_game_team@@@Z
 long ai_vehicle_get_reservation(long vehicle_index, long seat_index, enum e_game_team team)
 {
     int result = -1;
@@ -733,7 +733,7 @@ long ai_vehicle_get_reservation(long vehicle_index, long seat_index, enum e_game
     return result;
 }
 
-// @address 0x51b420 ?ai_vehicle_count_nonboarding_seats@@YAFJ_N@Z
+// @address 0x535290 ?ai_vehicle_count_nonboarding_seats@@YAFJ_N@Z
 short ai_vehicle_count_nonboarding_seats(long object_index, bool team)
 {
   short count = 0;
@@ -749,7 +749,7 @@ short ai_vehicle_count_nonboarding_seats(long object_index, bool team)
   return count;
 }
 
-// @address 0x51af98 ?ai_vehicle_handle_allegiance_change@@YAXJ@Z
+// @address 0x534e08 ?ai_vehicle_handle_allegiance_change@@YAXJ@Z
 void ai_vehicle_handle_allegiance_change(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -782,7 +782,7 @@ void ai_vehicle_handle_allegiance_change(long actor_index)
         }
     }
 }
-// @address 0x51b100 ?ai_vehicle_seats_available@@YA_NJJ@Z
+// @address 0x534f70 ?ai_vehicle_seats_available@@YA_NJJ@Z
 bool ai_vehicle_seats_available(long actor_index, long vehicle_index)
 {
     bool result = false;
@@ -803,7 +803,7 @@ bool ai_vehicle_seats_available(long actor_index, long vehicle_index)
     return result;
 }
 
-// @address 0x51b4b8 ?ai_vehicle_get_num_reservations@@YAFJW4e_game_team@@_N@Z
+// @address 0x535328 ?ai_vehicle_get_num_reservations@@YAFJW4e_game_team@@_N@Z
 short ai_vehicle_get_num_reservations(long unit_index, e_game_team team, bool include_self)
 {
     short count = 0;
@@ -819,11 +819,11 @@ short ai_vehicle_get_num_reservations(long unit_index, e_game_team team, bool in
                 ++count;
         }
     }
-    // match: 0x51b4b8: value range assumption guides branch lowering
+    // match: 0x535328: value range assumption guides branch lowering
     __assume(team >= 0);
     return count;
 }
-// @address 0x51b1d8 ?ai_vehicle_turret_valid_angle@@YA_NJJJ@Z
+// @address 0x535048 ?ai_vehicle_turret_valid_angle@@YA_NJJJ@Z
 bool ai_vehicle_turret_valid_angle(long actor_index, long vehicle_index, long prop_index)
 {
     vehicle_datum *vehicle = ai_vehicle_unit_get(vehicle_index);
@@ -875,7 +875,7 @@ bool ai_vehicle_turret_valid_angle(long actor_index, long vehicle_index, long pr
 }
 
 // the driver's seat reservation; the image places it under its record's symbol
-// @address 0x51b3b8 ?ai_vehicle_get_driver@@YAJJW4e_game_team@@@Z
+// @address 0x535228 ?ai_vehicle_get_driver@@YAJJW4e_game_team@@@Z
 long ai_vehicle_get_driver(long unit_index, enum e_game_team _sym_p1)
 {
     int result = -1;
@@ -897,7 +897,7 @@ static __forceinline real_vector3d *ai_vehicles_vector_from_points3d_swapped(con
     v->k = p1->z - p0->z;
     return v;
 }
-// @address 0xb5870 ai_vehicle_enterable
+// @address 0xc5658 ai_vehicle_enterable
 unsigned char ai_vehicle_enterable(unsigned short actor_index, int vehicle_index, float radius, unsigned char check_distance)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -920,7 +920,7 @@ unsigned char ai_vehicle_enterable(unsigned short actor_index, int vehicle_index
 }
 
 
-// @address 0xb5580 ?ai_vehicle_desirable@@YA_NJJ_N0@Z
+// @address 0xc5368 ?ai_vehicle_desirable@@YA_NJJ_N0@Z
 bool ai_vehicle_desirable(long actor_index, long vehicle_index, bool p2, bool p3)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -947,7 +947,7 @@ bool ai_vehicle_desirable(long actor_index, long vehicle_index, bool p2, bool p3
     return result;
 }
 
-// @address 0x519920 ?actor_handle_seat_attach@@YA_NJJF@Z
+// @address 0x533760 ?actor_handle_seat_attach@@YA_NJJF@Z
 bool actor_handle_seat_attach(long actor_index, long vehicle_index, short seat_index)
 {
     bool result = false;
@@ -1041,11 +1041,11 @@ static __forceinline actor_datum *ai_vehicles_evaluate_actor_get(long index)
     return datum_get<actor_datum>(tls_actor_data(), index);
 }
 
-// @address 0x51a9d8 ?ai_vehicle_evaluate_seat@@YA_NJJF_NPAUseat_entry_info@@@Z
+// @address 0x534848 ?ai_vehicle_evaluate_seat@@YA_NJJF_NPAUseat_entry_info@@@Z
 bool ai_vehicle_evaluate_seat(long actor_index, long unit_index, short seat_index, bool use_3d, seat_entry_info *info)
 {
     actor_datum *actor = ai_vehicles_evaluate_actor_get(actor_index);
-    // match: 0x51a9d8: pointer __restrict qualifier prevents alias reload
+    // match: 0x534848: pointer __restrict qualifier prevents alias reload
     seat_entry_info *__restrict evaluation = (seat_entry_info *)info;
     bool result = false;
     if (ai_unit_seat_allowed(actor_index, unit_index, seat_index, (e_game_team)actor->team)) {
@@ -1100,7 +1100,7 @@ bool ai_vehicle_evaluate_seat(long actor_index, long unit_index, short seat_inde
     return result;
 }
 
-// @address 0x519570 ai_player_handle_seat_enter
+// @address 0x5333b0 ai_player_handle_seat_enter
 extern "C" void ai_player_handle_seat_enter(long player_index, long vehicle_index, short seat_index)
 {
     if (tls_actor_globals()->enabled
@@ -1136,7 +1136,7 @@ extern "C" void ai_player_handle_seat_enter(long player_index, long vehicle_inde
     }
 }
 
-// @address 0x519790 ?ai_player_handle_seat_exit@@YAXJJF@Z
+// @address 0x5335d0 ?ai_player_handle_seat_exit@@YAXJJF@Z
 void ai_player_handle_seat_exit(long player_index, long vehicle_index, short seat_index)
 {
     if (tls_actor_globals()->enabled
@@ -1161,7 +1161,7 @@ void ai_player_handle_seat_exit(long player_index, long vehicle_index, short sea
         }
     }
 }
-// @address 0x51a838 ?ai_unit_get_seat_score@@YAMJJFM_N@Z
+// @address 0x5346a8 ?ai_unit_get_seat_score@@YAMJJFM_N@Z
 float ai_unit_get_seat_score(long actor_index, long vehicle_index, short seat_index, float distance, bool immediate)
 {
     float score = 0.0f;

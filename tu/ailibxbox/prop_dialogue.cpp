@@ -32,11 +32,11 @@
 #include "tag_files/tag_groups.h"
 #include "math/random_math.h"
 #include "math/random_math_range.h"
-// @address 0x564510 ?clump_get_first_unit@@YAJJ@Z
-// @address 0x564c58 ?clump_dialogue_allowed@@YA_NJJW4e_dialogue_state@@@Z
-// @address 0x564df8 ?actor_dialogue_allowed@@YAEJJH@Z
+// @address 0x57e3a0 ?clump_get_first_unit@@YAJJ@Z
+// @address 0x57eae8 ?clump_dialogue_allowed@@YA_NJJW4e_dialogue_state@@@Z
+// @address 0x57ec88 ?actor_dialogue_allowed@@YAEJJH@Z
 
-// @address 0x9ca90 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
+// @address 0xac870 ?game_team_is_ally@@YA_NW4e_game_team@@0@Z
 #include "ai/prop_ref_flags.h"
 
 
@@ -56,7 +56,7 @@ static __forceinline short prop_dialogue_team_get(short team)
     return result;
 }
 
-// @address 0x564510 ?clump_get_first_unit@@YAJJ@Z
+// @address 0x57e3a0 ?clump_get_first_unit@@YAJJ@Z
 long clump_get_first_unit(long clump_index) {
  long unit_index=-1;
  clump_actor_iterator iterator;
@@ -80,7 +80,7 @@ static __forceinline bool prop_dialogue_object_is_special(long object_index) {
  return (object->damage_flags & 4)!=0;
 }
 
-// @address 0x564678 ?prop_dialogue_event_play_allowed@@YA_NJJW4e_prop_dialogue_event@@_NPAF@Z
+// @address 0x57e508 ?prop_dialogue_event_play_allowed@@YA_NJJW4e_prop_dialogue_event@@_NPAF@Z
 bool prop_dialogue_event_play_allowed(long clump_index,long prop_index,e_prop_dialogue_event event,bool flag,short *out) {
  clump_datum *clump=datum_get<clump_datum>(tls_clump_data(),clump_index);
  prop_datum *prop=0;
@@ -136,7 +136,7 @@ bool prop_dialogue_event_play_allowed(long clump_index,long prop_index,e_prop_di
  return allowed;
 }
 
-// @address 0x564a18 ?clump_dialogue_event_allowed@@YA_NJJ_NW4e_prop_dialogue_event@@PAFPAW4e_dialogue_state@@@Z
+// @address 0x57e8a8 ?clump_dialogue_event_allowed@@YA_NJJ_NW4e_prop_dialogue_event@@PAFPAW4e_dialogue_state@@@Z
 bool clump_dialogue_event_allowed(
     long clump_index, long prop_index, bool flag, e_prop_dialogue_event event, short *dialogue_index, e_dialogue_state *dialogue_state)
 {
@@ -186,7 +186,7 @@ bool clump_dialogue_event_allowed(
  return allowed;
 }
 
-// @address 0x564b68 ?prop_dialogue_event_internal@@YAXJJW4e_prop_dialogue_event@@FM@Z
+// @address 0x57e9f8 ?prop_dialogue_event_internal@@YAXJJW4e_prop_dialogue_event@@FM@Z
 void prop_dialogue_event_internal(long actor_index,long prop_index,e_prop_dialogue_event event,short dialogue_index,float delay) {
  actor_datum *actor=datum_get<actor_datum>(tls_actor_data(),actor_index);
  prop_ref_datum *prop_ref=datum_get<prop_ref_datum>(tls_prop_ref_data(),prop_index);
@@ -202,7 +202,7 @@ void prop_dialogue_event_internal(long actor_index,long prop_index,e_prop_dialog
  }
 }
 
-// @address 0x564c58 ?clump_dialogue_allowed@@YA_NJJW4e_dialogue_state@@@Z
+// @address 0x57eae8 ?clump_dialogue_allowed@@YA_NJJW4e_dialogue_state@@@Z
 bool clump_dialogue_allowed(long clump_index,long prop_index,e_dialogue_state state) {
  bool allowed=false;
  if(state==0) allowed=true;
@@ -236,7 +236,7 @@ unsigned char actor_dialogue_allowed(long actor_index,long prop_ref_index,int st
  }
  return allowed;
 }
-// @address 0x564e60 ?actor_dialogue_event@@YA_NJFJPAUai_information_data@@@Z
+// @address 0x57ecf0 ?actor_dialogue_event@@YA_NJFJPAUai_information_data@@@Z
 bool actor_dialogue_event(long actor_index,short event,long parameter,ai_information_data *information) {
  bool result=0;
  long unit_index=datum_get<actor_datum>(tls_actor_data(),actor_index)->unit_index;
@@ -247,7 +247,7 @@ bool actor_dialogue_event(long actor_index,short event,long parameter,ai_informa
  }
  return result;
 }
-// @address 0x564ed8 ?actor_dialogue_event@@YA_NJFJW4e_dialogue_state@@PAUai_information_data@@@Z
+// @address 0x57ed68 ?actor_dialogue_event@@YA_NJFJW4e_dialogue_state@@PAUai_information_data@@@Z
 bool actor_dialogue_event(long actor_index,short event,long target,e_dialogue_state state,ai_information_data *information) {
  bool result=false;
  actor_datum *actor=datum_get<actor_datum>(tls_actor_data(),actor_index);
@@ -265,7 +265,7 @@ bool actor_dialogue_event(long actor_index,short event,long target,e_dialogue_st
  }
  return result;
 }
-// @address 0x564f90 ?actor_dialogue_prop_event@@YA_NJFJW4e_dialogue_state@@PAUai_information_data@@@Z
+// @address 0x57ee20 ?actor_dialogue_prop_event@@YA_NJFJW4e_dialogue_state@@PAUai_information_data@@@Z
 bool actor_dialogue_prop_event(long actor_index,short event,long prop_ref_index,e_dialogue_state state,ai_information_data *information) {
  bool result=false;
  actor_datum *actor=datum_get<actor_datum>(tls_actor_data(),actor_index);
@@ -278,7 +278,7 @@ bool actor_dialogue_prop_event(long actor_index,short event,long prop_ref_index,
  return result;
 }
 
-// match: 0xace68: the actor list is read one inline level deep, like actor_prop_ref_iterator_new;
+// match: 0xbcc48: the actor list is read one inline level deep, like actor_prop_ref_iterator_new;
 // the shared clump_actor_iterator_next (zero levels, needed by behavior.cpp) moves its registers.
 static __forceinline actor_datum *prop_dialogue_actor_iterator_next(clump_actor_iterator *iterator) {
  actor_datum *actor=0;
@@ -289,7 +289,7 @@ static __forceinline actor_datum *prop_dialogue_actor_iterator_next(clump_actor_
  }
  return actor;
 }
-// @address 0xace68 ?clump_dialogue_update@@YAXJ@Z
+// @address 0xbcc48 ?clump_dialogue_update@@YAXJ@Z
 void clump_dialogue_update(long clump_index) {
  ai_dialogue_definitions *globals=0;
  if(global_game_globals && global_game_globals->ai_globals.count()>0) {
@@ -428,7 +428,7 @@ void clump_dialogue_update(long clump_index) {
 }
 
 
-// @address 0x564570 ?prop_calculate_dialogue_flags@@YAXJJ@Z
+// @address 0x57e400 ?prop_calculate_dialogue_flags@@YAXJJ@Z
 void prop_calculate_dialogue_flags(long clump_index, long prop_index) {
  prop_datum *prop=datum_get<prop_datum>(tls_ai_prop_data(),prop_index);
  prop->dialogue_flags=0;

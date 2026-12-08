@@ -1,7 +1,7 @@
 // binkxenon/expand.obj: from the records 0x713b10
 // @flags /TP /O2 /Oc
 
-// @address 0x713b10 simpmergesort
+// @address 0x729d10 simpmergesort
 extern "C" unsigned int simpmergesort(unsigned int bits, unsigned char *destination,
                                       const unsigned char *left, const unsigned char *right,
                                       unsigned int count)

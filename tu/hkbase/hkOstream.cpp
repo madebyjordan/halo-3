@@ -1,35 +1,35 @@
 // hkbase/hkOstream.obj: from the records 0x5c9fd8 0x60c708 0x60c778 0x60c7b8 0x60c820 0x60c8a8 0x60c8f8 0x60c960 0x60c9c8 0x60ca30 0x60ca98 0x60cb00 0x60cb68 0x60cbd0 0x60cc38 0x60ccd0 0x60cce8 0x60cd00 0x60cda0 0x60ce00 0x60ce40 0x60ce80 0x60cee0 0x60cf90 0x60cfd8 0x60d050 0x60d0d0 0x60d148 0x60d150 0x60d168 0x60d240
 // @flags /TP /O2 /Oc
-// @address 0x60cc38 ?printf@phys_out_stream@@QAAXPBDZZ
-// @address 0x60d0d0 ?null_terminate@phys_array_writer@@QAAXXZ
+// @address 0x622dd0 ?printf@phys_out_stream@@QAAXPBDZZ
+// @address 0x623268 ?null_terminate@phys_array_writer@@QAAXXZ
 #include "phys/phys_base_types.h"
 #include "phys/phys_out_stream.h"
 #include "phys/phys_buffered_writer.h"
 #include "phys/phys_singleton.h"
-// @address 0x60c118 ??_Gphys_out_stream@@UAAPAXI@Z
-// @address 0x60c708 ?write_text@@YAXPAVphys_writer@@PBD@Z
-// @address 0x60c778 ?is_stream_ok@phys_out_stream@@QBA?AVphys_bool@@XZ
-// @address 0x60c7b8 ??6phys_out_stream@@QAAAAV0@PBX@Z
-// @address 0x60c8a8 ??6phys_out_stream@@QAAAAV0@D@Z
-// @address 0x60c8f8 ??6phys_out_stream@@QAAAAV0@PBD@Z
-// @address 0x60c960 ??6phys_out_stream@@QAAAAV0@F@Z
-// @address 0x60c9c8 ??6phys_out_stream@@QAAAAV0@G@Z
-// @address 0x60ca30 ??6phys_out_stream@@QAAAAV0@H@Z
-// @address 0x60ca98 ??6phys_out_stream@@QAAAAV0@I@Z
-// @address 0x60cb00 ??6phys_out_stream@@QAAAAV0@M@Z
-// @address 0x60cb68 ??6phys_out_stream@@QAAAAV0@_J@Z
-// @address 0x60cbd0 ??6phys_out_stream@@QAAAAV0@_K@Z
-// @address 0x60ccd0 ?flush@phys_out_stream@@QAAXXZ
-// @address 0x60cce8 ?write@phys_out_stream@@QAAHPBDH@Z
-// @address 0x60cd00 ?set_stream_writer@phys_out_stream@@QAAXPAVphys_writer@@@Z
-// @address 0x60cda0 ?endl@phys_out_stream_manip@@YAAAVphys_out_stream@@AAV2@@Z
-// @address 0x60ce00 ?flush@phys_out_stream_manip@@YAAAVphys_out_stream@@AAV2@@Z
-// @address 0x60ce40 ??0phys_out_stream@@QAA@PAVphys_writer@@@Z
-// @address 0x60ce80 ??0phys_out_stream@@QAA@PBD@Z
-// @address 0x60cee0 ??1phys_out_stream@@UAA@XZ
-// @address 0x60cf90 ??6phys_out_stream@@QAAAAV0@ABVphys_string@@@Z
-// @address 0x60cfd8 ??0phys_out_stream@@QAA@PAXHVphys_bool@@@Z
-// @address 0x60d150 ?clear@phys_array_writer@@UAAXXZ
+// @address 0x6234c8 ??_Gphys_out_stream@@UAAPAXI@Z
+// @address 0x6228a0 ?write_text@@YAXPAVphys_writer@@PBD@Z
+// @address 0x622910 ?is_stream_ok@phys_out_stream@@QBA?AVphys_bool@@XZ
+// @address 0x622950 ??6phys_out_stream@@QAAAAV0@PBX@Z
+// @address 0x622a40 ??6phys_out_stream@@QAAAAV0@D@Z
+// @address 0x622a90 ??6phys_out_stream@@QAAAAV0@PBD@Z
+// @address 0x622af8 ??6phys_out_stream@@QAAAAV0@F@Z
+// @address 0x622b60 ??6phys_out_stream@@QAAAAV0@G@Z
+// @address 0x622bc8 ??6phys_out_stream@@QAAAAV0@H@Z
+// @address 0x622c30 ??6phys_out_stream@@QAAAAV0@I@Z
+// @address 0x622c98 ??6phys_out_stream@@QAAAAV0@M@Z
+// @address 0x622d00 ??6phys_out_stream@@QAAAAV0@_J@Z
+// @address 0x622d68 ??6phys_out_stream@@QAAAAV0@_K@Z
+// @address 0x622e68 ?flush@phys_out_stream@@QAAXXZ
+// @address 0x622e80 ?write@phys_out_stream@@QAAHPBDH@Z
+// @address 0x622e98 ?set_stream_writer@phys_out_stream@@QAAXPAVphys_writer@@@Z
+// @address 0x622f38 ?endl@phys_out_stream_manip@@YAAAVphys_out_stream@@AAV2@@Z
+// @address 0x622f98 ?flush@phys_out_stream_manip@@YAAAVphys_out_stream@@AAV2@@Z
+// @address 0x622fd8 ??0phys_out_stream@@QAA@PAVphys_writer@@@Z
+// @address 0x623018 ??0phys_out_stream@@QAA@PBD@Z
+// @address 0x623078 ??1phys_out_stream@@UAA@XZ
+// @address 0x623128 ??6phys_out_stream@@QAAAAV0@ABVphys_string@@@Z
+// @address 0x623170 ??0phys_out_stream@@QAA@PAXHVphys_bool@@@Z
+// @address 0x6232e8 ?clear@phys_array_writer@@UAAXXZ
 #include <stdarg.h>
 #include "phys/phys_string.h"
 #include <stddef.h>
@@ -62,7 +62,7 @@ phys_out_stream &phys_out_stream::operator<<(const void *value)
   return *this;
 }
 
-// @address 0x60c820 ??6phys_out_stream@@QAAAAV0@Vphys_bool@@@Z
+// @address 0x6229b8 ??6phys_out_stream@@QAAAAV0@Vphys_bool@@@Z
 phys_out_stream &phys_out_stream::operator<<(phys_bool value)
 {
     const char *string;
@@ -214,7 +214,7 @@ phys_out_stream::phys_out_stream(void *buffer, int size, phys_bool memory_backed
   m_writer = new phys_buffered_writer(buffer, size, memory_backed);
 }
 
-// @address 0x60d050 ??0phys_out_stream@@QAA@AAV?$phys_array@D@@@Z
+// @address 0x6231e8 ??0phys_out_stream@@QAA@AAV?$phys_array@D@@@Z
 phys_out_stream::phys_out_stream(phys_array<char> &buf)
 {
   m_writer = new phys_array_writer(&buf, phys_array_writer::WRITER_ARRAY_BORROWED);
@@ -231,7 +231,7 @@ void phys_array_writer::null_terminate()
   array->m_data[array->m_size] = 0;
 }
 
-// @address 0x60d148 phys_array_writer_get_position
+// @address 0x6232e0 phys_array_writer_get_position
 extern "C" int phys_array_writer_get_position(phys_array_writer *writer)
 {
   return writer->position;
@@ -244,7 +244,7 @@ void phys_array_writer::clear()
   null_terminate();
 }
 
-// @address 0x60d168 ?write@phys_array_writer@@UAAHPBXH@Z
+// @address 0x623300 ?write@phys_array_writer@@UAAHPBXH@Z
 int phys_array_writer::write(const void *source_buffer, int byte_count)
 {
     phys_array<char> *s = array;
@@ -270,7 +270,7 @@ int phys_array_writer::write(const void *source_buffer, int byte_count)
     return byte_count;
 }
 
-// @address 0x5c9fd8 ?tell@phys_array_writer@@UBAHXZ
+// @address 0x5e01d8 ?tell@phys_array_writer@@UBAHXZ
 int phys_array_writer::tell() const
 {
 #if !defined(_XBOX) || defined(__clang__)
@@ -282,7 +282,7 @@ int phys_array_writer::tell() const
 #endif
 }
 
-// @address 0x60d240 ?seek@phys_array_writer@@UAA?AW4phys_result@@HW4seek_whence@phys_writer@@@Z
+// @address 0x6233d8 ?seek@phys_array_writer@@UAA?AW4phys_result@@HW4seek_whence@phys_writer@@@Z
 phys_result phys_array_writer::seek(int offset, seek_whence seek_origin)
 {
   int abs_offset = position;

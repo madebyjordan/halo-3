@@ -21,7 +21,7 @@
 #include "memory/tls_globals.h"
 #include <xaudio.h>
 #include "math/random_math.h"
-// @address 0x1f7bb0 ?sound_playback_controller_release_reference@@YAXJ@Z
+// @address 0x208300 ?sound_playback_controller_release_reference@@YAXJ@Z
 
 
 struct s_sound_location;
@@ -53,7 +53,7 @@ void sound_playback_controller_release_reference(long index)
 
 c_sound_playback_controller *g_default_playback_controller;
 
-// @address 0x8c29bc g_bink_allocation_count
+// @address 0x8e4a14 g_bink_allocation_count
 long g_bink_allocation_count;
 
 static __forceinline bool sound_playback_controller_sound_is_active()
@@ -120,7 +120,7 @@ static __forceinline long sound_playback_controller_first_active_user()
     return result;
 }
 
-// @address 0x129d58 ?update_controller_source@c_sound_playback_controller@@QAAXPBUs_sound_source@@_N@Z
+// @address 0x139cc8 ?update_controller_source@c_sound_playback_controller@@QAAXPBUs_sound_source@@_N@Z
 void c_sound_playback_controller::update_controller_source(const s_sound_source *source, bool value)
 {
     if (owner_identifier != NONE && flag_a != value)
@@ -140,7 +140,7 @@ void c_sound_playback_controller::update_controller_source(const s_sound_source 
     }
 }
 
-// @address 0x13f6c0 ?sound_playback_controllers_synch_playback@@YAX_N@Z
+// @address 0x14f730 ?sound_playback_controllers_synch_playback@@YAX_N@Z
 void sound_playback_controllers_synch_playback(bool synch)
 {
     for (long controller_index = ::data_next_index(g_sound_playback_controller_data, NONE); controller_index != NONE;
@@ -158,7 +158,7 @@ void sound_playback_controllers_synch_playback(bool synch)
     }
 }
 
-// @address 0x1f7968 ?sound_playback_controller_find_existing@@YAJJ@Z
+// @address 0x2080b8 ?sound_playback_controller_find_existing@@YAJJ@Z
 long sound_playback_controller_find_existing(long owner_identifier)
 {
     long index = NONE;
@@ -181,7 +181,7 @@ long sound_playback_controller_find_existing(long owner_identifier)
     return index;
 }
 
-// @address 0x129f90 ?sound_playback_controller_find_or_create@@YAJJ@Z
+// @address 0x139f00 ?sound_playback_controller_find_or_create@@YAJJ@Z
 long sound_playback_controller_find_or_create(long owner_identifier)
 {
     long index = NONE;
@@ -202,7 +202,7 @@ long sound_playback_controller_find_or_create(long owner_identifier)
     return index;
 }
 
-// @address 0x1f7a30 ?sound_playback_controller_find_add_reference@@YAJJ@Z
+// @address 0x208180 ?sound_playback_controller_find_add_reference@@YAJJ@Z
 long sound_playback_controller_find_add_reference(long owner_identifier)
 {
     long index = NONE;
@@ -218,7 +218,7 @@ long sound_playback_controller_find_add_reference(long owner_identifier)
     return index;
 }
 
-// @address 0x1f7ad8 ?sound_playback_controllers_initialize@@YA_NXZ
+// @address 0x208228 ?sound_playback_controllers_initialize@@YA_NXZ
 bool sound_playback_controllers_initialize(void)
 {
     s_data_array *data = ::runtime_state_data_new((char const *)("sound playback controllers"), 64, sizeof(c_sound_playback_controller));

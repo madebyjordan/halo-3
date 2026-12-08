@@ -5,24 +5,24 @@
 #include "interface/event_manager_globals.h"
 #include "game/map_variant.h"
 #include "interface/c_player_profile.h"
-// @address 0x89300 ?user_interface_controller_update@@YAXXZ
-// @address 0x894e8 user_interface_controller_test_button_hold
-// @address 0x8b0e8 user_interface_controller_get_rumble_enabled
-// @address 0x8d880 ?user_interface_controller_is_player_profile_valid@@YA_NW4e_controller_index@@@Z
-// @address 0x211678 user_interface_controller_clear_signin_cache
-// @address 0x46fc30 ?user_interface_controller_update_network_properties@@YAXW4e_controller_index@@@Z
-// @address 0x46fd00 ?user_interface_controller_get_first_xbox_live_signed_in_non_guest@@YA?AW4e_controller_index@@XZ
-// @address 0x46fde8 ?user_interface_controller_get_player_profile_name@@YAPB_WW4e_controller_index@@@Z
-// @address 0x46fe78 ?user_interface_set_last_campaign_level@@YAXW4e_campaign_id@@W4e_map_id@@@Z
-// @address 0x46ff20 ?user_interface_controller_voice_allowed@@YA_NW4e_controller_index@@@Z
-// @address 0x470030 ?user_interface_controller_voice_is_for_friends_only@@YA_NW4e_controller_index@@@Z
-// @address 0x470108 user_interface_controller_has_blocked_communications
-// @address 0x4701e0 user_interface_controller_has_friends_only_communications
-// @address 0x4702c0 ?user_interface_controller_update_profile_error@@YAXW4e_controller_index@@@Z
-// @address 0x470398 ?event_manager_update@@YAXK@Z
-// @address 0x470d70 ?event_manager_button_pressed@@YAXW4e_controller_index@@E@Z
-// @address 0x470e68 ?user_interface_controller_reset@@YAXW4e_controller_index@@@Z
-// @address 0x4a8b70 ?get_signed_in_controller_count@c_main_menu_screen_widget@@QAAJPAW4e_controller_index@@@Z
+// @address 0x99300 ?user_interface_controller_update@@YAXXZ
+// @address 0x994e8 user_interface_controller_test_button_hold
+// @address 0x9b070 user_interface_controller_get_rumble_enabled
+// @address 0x9d808 ?user_interface_controller_is_player_profile_valid@@YA_NW4e_controller_index@@@Z
+// @tu0-address 0x211678 user_interface_controller_clear_signin_cache
+// @address 0x486ba8 ?user_interface_controller_update_network_properties@@YAXW4e_controller_index@@@Z
+// @address 0x486c78 ?user_interface_controller_get_first_xbox_live_signed_in_non_guest@@YA?AW4e_controller_index@@XZ
+// @address 0x486d60 ?user_interface_controller_get_player_profile_name@@YAPB_WW4e_controller_index@@@Z
+// @address 0x486df0 ?user_interface_set_last_campaign_level@@YAXW4e_campaign_id@@W4e_map_id@@@Z
+// @address 0x486e98 ?user_interface_controller_voice_allowed@@YA_NW4e_controller_index@@@Z
+// @address 0x486fa8 ?user_interface_controller_voice_is_for_friends_only@@YA_NW4e_controller_index@@@Z
+// @address 0x487080 user_interface_controller_has_blocked_communications
+// @address 0x487158 user_interface_controller_has_friends_only_communications
+// @address 0x487238 ?user_interface_controller_update_profile_error@@YAXW4e_controller_index@@@Z
+// @address 0x487310 ?event_manager_update@@YAXK@Z
+// @address 0x487ce8 ?event_manager_button_pressed@@YAXW4e_controller_index@@E@Z
+// @address 0x487de0 ?user_interface_controller_reset@@YAXW4e_controller_index@@@Z
+// @address 0x4c04e8 ?get_signed_in_controller_count@c_main_menu_screen_widget@@QAAJPAW4e_controller_index@@@Z
 #include <stdlib.h>
 #include <stddef.h>
 #include <string.h>
@@ -91,7 +91,7 @@ static const long k_ui_right_stick = 1;
 
 struct s_user_interface_shared_globals;
 
-// @address 0xf283c8 g_network_session_interface_local_users
+// @address 0xf84c08 g_network_session_interface_local_users
 struct s_controller_signin_cache {
   __forceinline s_controller_signin_cache() { memset(entries, 0, sizeof(entries)); }
   char entries[64];
@@ -340,15 +340,15 @@ class c_window_manager;
 enum e_gamepad_stick;
 enum e_controller_component;
 extern "C" {
-// @address 0x119a508 g_event_manager_tab_active
+// @address 0x11bcca0 g_event_manager_tab_active
 bool g_event_manager_tab_active[4];
-// @address 0x119a50c g_event_manager_last_tab_times
+// @address 0x11bcca4 g_event_manager_last_tab_times
 unsigned long g_event_manager_last_tab_times[4];
-// @address 0x119a51c g_event_manager_repeat_start_times
+// @address 0x11bccb4 g_event_manager_repeat_start_times
 unsigned long g_event_manager_repeat_start_times[4];
-// @address 0x119a52c g_event_manager_previous_stick
+// @address 0x11bccc4 g_event_manager_previous_stick
 point2d g_event_manager_previous_stick[4];
-// @address 0x119a53c g_event_manager_tab_enabled
+// @address 0x11bccd4 g_event_manager_tab_enabled
 bool g_event_manager_tab_enabled;
 }
 
@@ -357,8 +357,8 @@ static __forceinline long event_manager_abs(long value)
   return value >= 0 ? value : -value;
 }
 
-// @address 0x470a18 ?event_manager_tab@@YAXW4e_gamepad_stick@@W4e_controller_index@@PBTpoint2d@@KW4e_controller_component@@@Z
-// match: 0x470a18: pointer __restrict qualifier prevents alias reload
+// @address 0x487990 ?event_manager_tab@@YAXW4e_gamepad_stick@@W4e_controller_index@@PBTpoint2d@@KW4e_controller_component@@@Z
+// match: 0x487990: pointer __restrict qualifier prevents alias reload
 void event_manager_tab(e_gamepad_stick gamepad_stick, e_controller_index controller_index, const point2d *__restrict point,
     unsigned long timestamp, e_controller_component controller_component)
 {
@@ -436,14 +436,14 @@ void event_manager_button_pressed(e_controller_index controller_index, unsigned 
   case k_ui_button_back: event.component = 13; break;
   case k_ui_button_left_thumb: event.component = 14; break;
   case k_ui_button_right_thumb: event.component = 15; break;
-  // match: 0x470d70: __assume(0) keeps the button switch an unchecked jump table; without it c2 emits a cmplwi-15 guard plus a default store.
+  // match: 0x487ce8: __assume(0) keeps the button switch an unchecked jump table; without it c2 emits a cmplwi-15 guard plus a default store.
   default: __assume(0);
   }
   event.value = 255;
   g_window_manager.handle_global_controller_event(&event);
 }
 
-// @address 0x8974d0 g_user_interface_controller_globals
+// @address 0x8b9048 g_user_interface_controller_globals
 extern "C" { s_user_interface_controller_globals g_user_interface_controller_globals; }
 static __forceinline void user_interface_controller_activate_as_unsigned_in_user(short controller_index, bool activate)
 {
@@ -508,8 +508,8 @@ void user_interface_controller_update_profile_error(e_controller_index controlle
   user_interface_controller_update_network_properties(controller_index);
 }
 
-// @address 0x89490 ?down_msec@c_abstract_button@@QAAGXZ
-// match: 0x470398: inline lets event_manager_update inline down_msec; out of line it shifts the register allocation
+// @address 0x99490 ?down_msec@c_abstract_button@@QAAGXZ
+// match: 0x487310: inline lets event_manager_update inline down_msec; out of line it shifts the register allocation
 #if defined(_XBOX) && !defined(__clang__)
 inline unsigned short c_abstract_button::down_msec()
 #else
@@ -523,7 +523,7 @@ unsigned short c_abstract_button::down_msec()
 }
 
 extern "C" {
-// @address 0x119a508 g_event_manager_tab_active
+// @address 0x11bcca0 g_event_manager_tab_active
 
 }
 
@@ -673,7 +673,7 @@ void user_interface_controller_reset(e_controller_index controller_index)
   controller->reset_user_index();
 }
 
-// match: 0x46f9b8: #pragma function keeps bl memset out-of-line; without it c2 inlines the zeroing as a stw/bdnz store loop.
+// match: 0x486908: #pragma function keeps bl memset out-of-line; without it c2 inlines the zeroing as a stw/bdnz store loop.
 #pragma function(memset)
 static __forceinline void user_interface_controller_configuration_initialize(s_player_configuration *configuration)
 {
@@ -683,7 +683,7 @@ static __forceinline void user_interface_controller_configuration_initialize(s_p
   configuration->client.desired_team_index = 0;
   configuration->client.repeated_play_coefficient = -1;
 }
-// match: 0x46f9b8: restores intrinsic memset so the later name-clearing memset inlines as stores; without it c2 emits bl memset and swaps r24/r25.
+// match: 0x486908: restores intrinsic memset so the later name-clearing memset inlines as stores; without it c2 emits bl memset and swaps r24/r25.
 #pragma intrinsic(memset)
 static __forceinline bool user_interface_controller_user_valid(long user_index)
 {
@@ -722,7 +722,7 @@ static __forceinline void user_interface_controller_name_copy(wchar_t *destinati
   destination[15] = 0;
 }
 
-// @address 0x46f9b8 ?user_interface_controller_get_player_configuration@@YAXW4e_controller_index@@PAUs_player_identifier@@PAUs_player_configuration@@@Z
+// @address 0x486908 ?user_interface_controller_get_player_configuration@@YAXW4e_controller_index@@PAUs_player_identifier@@PAUs_player_configuration@@@Z
 void user_interface_controller_get_player_configuration(
     e_controller_index controller_index, s_player_identifier *identifier, s_player_configuration *configuration)
 {
@@ -773,7 +773,7 @@ static __forceinline bool user_interface_controller_progress_test(const c_player
 
 
 
-// @address 0x470f68 user_interface_controller_get_campaign_progress
+// @address 0x487ee0 user_interface_controller_get_campaign_progress
 extern "C" long user_interface_controller_get_campaign_progress(c_player_profile_interface *configuration_profile)
 {
   long result = 4;

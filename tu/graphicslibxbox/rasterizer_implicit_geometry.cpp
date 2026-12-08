@@ -1,14 +1,14 @@
 // graphicslibxbox/rasterizer_implicit_geometry.obj: from the records 0x44e660 0x467070 0x467080 0x467118 0x4677e0 0x4678e0 0x467980 0x467998
 // @flags /TP /O2
-// @address 0x11df7d4 g_rasterizer_implicit_geometry_data
+// @address 0x1201fd4 g_rasterizer_implicit_geometry_data
 extern "C" {
 __declspec(thread) void *g_rasterizer_implicit_geometry_data;
 }
-// @address 0x8c4694 g_rasterizer_device
+// @address 0x8e66f0 g_rasterizer_device
 #include "rasterizer/rasterizer_main_globals.h"
 #include "render/render_objects_globals.h"
-// @address 0x467080 implicit_geometry_new_primitive
-// @address 0x467980 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x47dea0 implicit_geometry_new_primitive
+// @address 0x47e7a0 ?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 #include <xtl.h>
 #include "memory/tls_globals.h"
 #include "multithreading/thread_tls.h"
@@ -32,7 +32,7 @@ __declspec(thread) void *g_rasterizer_implicit_geometry_data;
 #include "cache/restricted_memory_registration.h"
 #include "memory/tls_data_arrays.h"
 #include "cache/restricted_memory_layout.h"
-// @address 0x4677e0 ?initialize_circle_strip@@YAXXZ
+// @address 0x47e600 ?initialize_circle_strip@@YAXXZ
 
 // Registers a member of field layout 1 (see c_restricted_memory::add_member) and publishes its
 // per-thread address. One of a family of identical allocators that differ
@@ -46,7 +46,7 @@ struct s_weighted_atmosphere_parameters;
 #include "sky_atm/atmosphere_fog_interface.h"
 #include "render/render_player_view_globals.h"
 extern "C" {
-// @address 0x8c482d g_decorator_albedo_active
+// @address 0x8e6889 g_decorator_albedo_active
 bool g_decorator_albedo_active;
 }
 
@@ -65,7 +65,7 @@ bool render_method_submit_bind_shaders(const c_render_method *render_method,
 void render_method_submit_apply_bindings(const s_render_method_postprocess_definition *postprocess,
     const rasterizer_implicit_geometry_template *shader_template, long entry_point, long *last_sampler_textures);
 
-// @address 0x44e660 render_method_submit_set_shader_state
+// @address 0x465478 render_method_submit_set_shader_state
 extern "C" bool render_method_submit_set_shader_state(const c_render_method *render_method, int vertex_type, int transfer_type, int entry_point, bool force)
 {
     if (!render_method)
@@ -127,7 +127,7 @@ static __forceinline float circle_sine(float angle) { return (float)sin(angle); 
 static __forceinline float circle_cosine(float angle) { return (float)cos(angle); }
 }
 
-// @address 0x467070 ?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z
+// @address 0x47de90 ?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z
 void __tls_set_g_rasterizer_implicit_geometry_data_allocator(void *allocator)
 {
     g_rasterizer_implicit_geometry_data = allocator;
@@ -149,7 +149,7 @@ void *implicit_geometry_new_primitive(int object_index, const void *color, const
     return result;
 }
 
-// @address 0x467118 implicit_geometry_render_primitive
+// @address 0x47df38 implicit_geometry_render_primitive
 extern "C" void implicit_geometry_render_primitive(const void *context, long user)
 {
     const s_implicit_geometry_primitive *primitive = (const s_implicit_geometry_primitive *)context;
@@ -332,7 +332,7 @@ void initialize_circle_strip()
     }
 }
 
-// @address 0x4678e0 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x47e700 ?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_rasterizer_implicit_geometry_data_allocator>::reserve_memory(
@@ -349,9 +349,9 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
   return restricted_region_get_base_address(3) + g_restricted_regions[3].get_member_offset(member_index);
 }
 
-// @address 0x1d6bb0 ?restricted_region_free_member@@YAXJJ@Z
+// @address 0x1e6a08 ?restricted_region_free_member@@YAXJJ@Z
 
-// @address 0x467998 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x47e7b8 ?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<>
 void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_rasterizer_implicit_geometry_data_allocator>::deallocate(void *memory)
@@ -369,6 +369,6 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     return (void *)reserve_memory(name, "", size, 0);
 }
 
-// @address 0x7bf760 ?g_rasterizer_implicit_geometry_data_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@A
+// @address 0x7e01c0 ?g_rasterizer_implicit_geometry_data_allocator@@3V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@A
 t_implicit_geometry_allocation_manager g_rasterizer_implicit_geometry_data_allocator;
 

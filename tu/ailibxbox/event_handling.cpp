@@ -21,8 +21,8 @@
 #include "structures/cluster_bit_vectors.h"
 #include "ai/prop_datum.h"
 #include "cseries/cseries.h"
-// @address 0x51bc58 ?actor_handle_speech@@YA_NJJPAUai_information_data@@@Z
-// @address 0xfb6e8 ?clump_handle_sound@@YAXJJJ_NPAUs_game_cluster_bit_vectors@@PAUai_sound_data@@@Z
+// @address 0x535ac8 ?actor_handle_speech@@YA_NJJPAUai_information_data@@@Z
+// @address 0x10b5b0 ?clump_handle_sound@@YAXJJJ_NPAUs_game_cluster_bit_vectors@@PAUai_sound_data@@@Z
 #include <math.h>
 #include "ai/actor_datum.h"
 
@@ -75,7 +75,7 @@ static __forceinline void event_handling_stimulus_environmental_noise(long index
  }
 }
 
-// @address 0xfb278 actor_handle_sound
+// @address 0x10b140 actor_handle_sound
 extern "C" void actor_handle_sound(long index, long speaker, long object, long prop, ai_sound_data *sound) {
  if (!actor_is_deaf(index) && datum_get<actor_datum>(actor_data,
      index)->position.location.cluster_reference.bsp_index != NONE) {
@@ -89,7 +89,7 @@ extern "C" void actor_handle_sound(long index, long speaker, long object, long p
  }
 }
 
-// @address 0x51bb48 ?test_actor_audibility@@YA_NJJPAUs_game_cluster_bit_vectors@@PATreal_point3d@@PAUs_location@@PAUai_sound_data@@@Z
+// @address 0x5359b8 ?test_actor_audibility@@YA_NJJPAUs_game_cluster_bit_vectors@@PATreal_point3d@@PAUs_location@@PAUai_sound_data@@@Z
 bool test_actor_audibility(long actor_index, long source_actor_index,
     s_game_cluster_bit_vectors *cluster_bits, real_point3d *point, s_location *location, ai_sound_data *sound)
 {
@@ -198,7 +198,7 @@ void clump_handle_sound(long clump_index, long sound_index, long object_index, b
 }
 
 
-// @address 0x51b9d8 ?calculate_pas@@YAPAUs_game_cluster_bit_vectors@@Us_cluster_reference@@@Z
+// @address 0x535848 ?calculate_pas@@YAPAUs_game_cluster_bit_vectors@@Us_cluster_reference@@@Z
 s_game_cluster_bit_vectors *calculate_pas(s_cluster_reference cluster_reference)
 {
  ai_globals_type *ai_globals = ::ai_globals;
@@ -260,7 +260,7 @@ static __forceinline clump_datum *event_handling_clump_iterator_next(clump_actor
  }
  return result;
 }
-// @address 0xfaf30 ?handle_sound@@YAXJJF_NPAUai_sound_data@@@Z
+// @address 0x10adf8 ?handle_sound@@YAXJJF_NPAUai_sound_data@@@Z
 void handle_sound(long actor_index, long object_index, short clump_count, bool test_audibility, ai_sound_data *sound)
 {
  unit_datum *object = (unit_datum *)object_get(object_index);
@@ -337,7 +337,7 @@ static __forceinline void event_handling_stimulus_bumped(prop_ref_datum *prop_re
  prop_ref->awareness = 3;
 }
 
-// @address 0x51bd70 ?actor_handle_bump@@YAXJJ@Z
+// @address 0x535be0 ?actor_handle_bump@@YAXJJ@Z
 void actor_handle_bump(long actor_index, long object_index)
 {
  actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);

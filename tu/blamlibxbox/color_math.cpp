@@ -1,11 +1,11 @@
 // blamlibxbox/color_math.obj: from the records 0x18b4d0 0x298540 0x298678 0x2987c8 0x298858
 // @flags /TP /O2 /Oc
 #include "math/real_math.h"
-// @address 0x298540 real_rgb_color_to_real_hsv_color
-// @address 0x298678 real_hsv_color_to_real_rgb_color
-// @address 0x2987c8 ?pixel32_to_real_argb_color@@YAPATreal_argb_color@@KPAT1@@Z
-// @address 0x18b4d0 ?real_argb_color_to_pixel32@@YAKPBTreal_argb_color@@@Z
-// @address 0x298858 ?rgb_colors_interpolate@@YAPATreal_rgb_color@@PAT1@KPBT1@1M@Z
+// @address 0x2a9998 real_rgb_color_to_real_hsv_color
+// @address 0x2a9ae0 real_hsv_color_to_real_rgb_color
+// @address 0x2a9c30 ?pixel32_to_real_argb_color@@YAPATreal_argb_color@@KPAT1@@Z
+// @address 0x19b2f8 ?real_argb_color_to_pixel32@@YAKPBTreal_argb_color@@@Z
+// @address 0x2a9cc0 ?rgb_colors_interpolate@@YAPATreal_rgb_color@@PAT1@KPBT1@1M@Z
 
 #include <math.h>
 #include "math/color_math.h"
@@ -49,7 +49,7 @@ extern "C" real_hsv_color *real_rgb_color_to_real_hsv_color(const real_rgb_color
     return hsv;
 }
 
-// match: 0x298678: holds hsv->value in registers across the rgb stores (removal adds lfs reloads of 8(r30) on every sector path)
+// match: 0x2a9ae0: holds hsv->value in registers across the rgb stores (removal adds lfs reloads of 8(r30) on every sector path)
 extern "C" real_rgb_color *real_hsv_color_to_real_rgb_color(const real_hsv_color *__restrict hsv, real_rgb_color * rgb)
 {
     float fl = (float)floor((double)hsv->hue);
@@ -102,7 +102,7 @@ extern "C" real_rgb_color *real_hsv_color_to_real_rgb_color(const real_hsv_color
             rgb->blue = q;
             break;
         default:
-            // match: 0x298678: omits the sector range check (removal adds cmplwi r,5 + bgt to the switch epilogue)
+            // match: 0x2a9ae0: omits the sector range check (removal adds cmplwi r,5 + bgt to the switch epilogue)
             __assume(0);
         }
     }

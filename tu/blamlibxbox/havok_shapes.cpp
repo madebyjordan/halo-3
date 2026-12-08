@@ -1,11 +1,11 @@
 // blamlibxbox/havok_shapes.obj: from the records 0x1045f8 0x1048c8 0x1058a0 0x106610 0x1b65a8 0x1c1270 0x25ef50 0x25efa8 0x25f028 0x25f038 0x25f450 0x25f460 0x25f698 0x25f6a0 0x25f6e0 0x25f738 0x25f7f8 0x25f860 0x25f908 0x25fad0 0x25fb08 0x25fce8 0x25fe38 0x25feb0 0x25fec8 0x25ff40 0x25ffd0 0x260138 0x260348 0x4fd610 0x5058f0 0x505910
-// @address 0x25f6a0 ?get_first_key@c_collision_geometry_shape@@UBAIXZ
-// @address 0x25f6e0 ?get_next_key@c_collision_geometry_shape@@UBAII@Z
-// @address 0x25feb0 ?get_aabb_impl@c_environment_surface_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
-// @address 0x25fec8 ?get_child_shape_count@c_environment_surface_shape@@UBAHXZ
+// @address 0x270ae0 ?get_first_key@c_collision_geometry_shape@@UBAIXZ
+// @address 0x270b20 ?get_next_key@c_collision_geometry_shape@@UBAII@Z
+// @address 0x2712f0 ?get_aabb_impl@c_environment_surface_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x271308 ?get_child_shape_count@c_environment_surface_shape@@UBAHXZ
 #include "scenario/scenario_tag.h"
 #include "math/real_math_bounds_storage.h"
-// @address 0x7c5d34 k_null_rectangle3d_storage
+// @address 0x7e67ac k_null_rectangle3d_storage
 #include "scenario/scenario_structure_bsp_reference.h"
 #include "physics/havok_collision_surface_shape.h"
 #include "math/matrix_math_types.h"
@@ -18,19 +18,19 @@
 #include "tag_files/tag_groups.h"
 #include "scenario/scenario_access.h"
 // @flags /TP /O2
-// @address 0x1c1270 ??_Gphys_shape_container@@UAAPAXI@Z
-// @address 0x25f7f8 ??_Gc_environment_mopp_bv_tree_shape@@UAAPAXI@Z
-// @address 0x25fe38 ??_Gc_environment_surface_shape@@UAAPAXI@Z
-// @address 0x260348 ??_Ec_environment_surface_shape@@WBA@AAPAXI@Z
+// @address 0x1d1108 ??_Gphys_shape_container@@UAAPAXI@Z
+// @address 0x270c38 ??_Gc_environment_mopp_bv_tree_shape@@UAAPAXI@Z
+// @address 0x271278 ??_Gc_environment_surface_shape@@UAAPAXI@Z
+// @address 0x271808 ??_Ec_environment_surface_shape@@WBA@AAPAXI@Z
 #include "math/real_math_types.h"
 #include "math/point_math.h"
 #include "multithreading/thread_tls.h"
 #include <stddef.h>
 #include "tag_files/tag_types.h"
 #include "phys/phys_base_types.h"
-// @address 0x106610 ?get_global_material_type@c_collision_surface_shape@@QBA?AVc_global_material_type@@XZ
-// @address 0x1b65a8 ?get_collision_spheres_impl@c_collision_surface_shape@@UBAPBVphys_sphere@@PAV2@@Z
-// @address 0x25ef50 get_bsp_surface_count
+// @address 0x1164d8 ?get_global_material_type@c_collision_surface_shape@@QBA?AVc_global_material_type@@XZ
+// @address 0x26fa68 ?get_collision_spheres_impl@c_collision_surface_shape@@UBAPBVphys_sphere@@PAV2@@Z
+// @address 0x270410 get_bsp_surface_count
 #include <ppcintrinsics.h>
 #include <float.h>
 #include <math.h>
@@ -102,15 +102,15 @@ long get_bsp_surface_count(const collision_bsp *list)
   return result;
 }
 
-// @address 0x25f028 havok_shape_get_source_count
+// @address 0x2704e8 havok_shape_get_source_count
 extern "C" int havok_shape_get_source_count(const c_collision_surface_shape *shape)
 {
     return shape->m_vertex_count;
 }
 
-// @address 0x620a98 ?get_collision_filter_info@phys_shape_container@@UBAII@Z
-// @address 0x103d80 ?get_child_shape@c_environment_surface_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
-// @address 0x25f698 ?get_child_shape_count@c_collision_geometry_shape@@UBAHXZ
+// @address 0x636d78 ?get_collision_filter_info@phys_shape_container@@UBAII@Z
+// @address 0x113c48 ?get_child_shape@c_environment_surface_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
+// @address 0x270ad8 ?get_child_shape_count@c_collision_geometry_shape@@UBAHXZ
 int c_collision_geometry_shape::get_child_shape_count() const
 {
     return get_bsp_surface_count(m_bsp);
@@ -140,7 +140,7 @@ unsigned int c_collision_geometry_shape::get_next_key(unsigned int old_key) cons
 const phys_sphere *c_collision_surface_shape::get_collision_spheres_impl(phys_sphere *spheres) const
 {
     __debugbreak();
-    // match: 0x1b65a8: __assume(0) omits the return epilog after __debugbreak
+    // match: 0x26fa68: __assume(0) omits the return epilog after __debugbreak
     __assume(0);
 }
 
@@ -166,7 +166,7 @@ c_global_material_type c_collision_surface_shape::get_global_material_type(void)
     return result;
 }
 
-// @address 0x25efa8 ?get_aabb_impl@c_collision_surface_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
+// @address 0x270468 ?get_aabb_impl@c_collision_surface_shape@@UBAXABVphys_transform@@MAAVphys_aabb@@@Z
 void c_collision_surface_shape::get_aabb_impl(const phys_transform &transform, float tolerance, phys_aabb &out) const
 {
     phys_vec4 blocks[8];
@@ -175,7 +175,7 @@ void c_collision_surface_shape::get_aabb_impl(const phys_transform &transform, f
     phys_aabb_util::compute_bounds((const float *)blocks, m_vertex_count, 16, out);
 }
 
-// @address 0x25f738 ?get_child_shape@c_collision_geometry_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
+// @address 0x270b78 ?get_child_shape@c_collision_geometry_shape@@UBAPBVphys_shape@@IAAY0CAA@D@Z
 const phys_shape *c_collision_geometry_shape::get_child_shape(unsigned int key, char (&buffer)[512]) const
 {
     bool enabled = true;
@@ -210,7 +210,7 @@ static __forceinline collision_bsp *havok_shapes25ffd0_collision_bsp_get(s_struc
     return havok_shapes25ffd0_resources_get(resource)->collision_bsp;
 }
 }
-// @address 0x25ffd0 ?get_first_key@c_environment_surface_shape@@UBAIXZ
+// @address 0x271410 ?get_first_key@c_environment_surface_shape@@UBAIXZ
 unsigned int c_environment_surface_shape::get_first_key() const
 {
     unsigned int result = (unsigned int)-1;
@@ -239,7 +239,7 @@ unsigned int c_environment_surface_shape::get_first_key() const
     }
     return result;
 }
-// @address 0x25f908 ?query_sphere@c_environment_mopp_bv_tree_shape@@QBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
+// @address 0x270d48 ?query_sphere@c_environment_mopp_bv_tree_shape@@QBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
 void c_environment_mopp_bv_tree_shape::query_sphere(const phys_sphere &sphere, phys_array<unsigned int> &keys) const
 {
     for (int i = 0; i < keys.getSize(); i++) {
@@ -273,14 +273,14 @@ void c_environment_mopp_bv_tree_shape::query_sphere(const phys_sphere &sphere, p
 }
 
 //  0x6205e0 ?querySphere@hkMoppBvTreeShape@@UBAXABVhkSphere@@AAV?$hkArray@I@@@Z
-// @address 0x25fad0 ?shape_query_sphere@c_environment_mopp_bv_tree_shape@@UBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
+// @address 0x270f10 ?shape_query_sphere@c_environment_mopp_bv_tree_shape@@UBAXABVphys_sphere@@AAV?$phys_array@I@@@Z
 void c_environment_mopp_bv_tree_shape::shape_query_sphere(const phys_sphere &sphere, phys_array<unsigned int> &keys) const
 {
     phys_bvh_tree_shape::shape_query_sphere(sphere, keys);
     query_sphere(sphere, keys);
 }
 
-// @address 0x25fb08 ?query_obb@c_environment_mopp_bv_tree_shape@@UBAXABVphys_transform@@ABVphys_vec4@@MAAV?$phys_array@I@@@Z
+// @address 0x270f48 ?query_obb@c_environment_mopp_bv_tree_shape@@UBAXABVphys_transform@@ABVphys_vec4@@MAAV?$phys_array@I@@@Z
 void c_environment_mopp_bv_tree_shape::query_obb(const phys_transform &transform, const phys_vec4 &half_extents, float tolerance,
     phys_array<unsigned int> &keys) const
 {
@@ -314,7 +314,7 @@ void c_environment_mopp_bv_tree_shape::query_obb(const phys_transform &transform
     }
 }
 
-// @address 0x25fce8 ??0c_environment_surface_shape@@QAA@JJ@Z
+// @address 0x271128 ??0c_environment_surface_shape@@QAA@JJ@Z
 c_environment_surface_shape::c_environment_surface_shape(long structure_bsp_index, long) :
     phys_compound_shape(PHYS_SHAPE_COMPOUND)
 {
@@ -360,7 +360,7 @@ int c_environment_surface_shape::get_child_shape_count() const
 }
 
 
-// @address 0x25ff40 ?surface_has_sink@@YA_NPAUcollision_bsp@@J@Z
+// @address 0x271380 ?surface_has_sink@@YA_NPAUcollision_bsp@@J@Z
 bool surface_has_sink(collision_bsp *bsp, long surface_index)
 {
     collision_surface *surface = &((collision_surface *)bsp->surfaces.address)[surface_index];
@@ -382,7 +382,7 @@ bool surface_has_sink(collision_bsp *bsp, long surface_index)
 }
 
 
-// @address 0x25f460 ??0c_collision_geometry_shape@@QAA@JPBUcollision_bsp@@JJJMJPBVphys_vec4@@1@Z
+// @address 0x270920 ??0c_collision_geometry_shape@@QAA@JPBUcollision_bsp@@JJJMJPBVphys_vec4@@1@Z
 c_collision_geometry_shape::c_collision_geometry_shape(long, const collision_bsp *bsp, long, long, long geometry_index,
     float radius, long, const phys_vec4 *aabb_center, const phys_vec4 *aabb_half_extents) :
     phys_compound_shape(PHYS_SHAPE_COMPOUND)
@@ -433,17 +433,17 @@ static __forceinline real_point3d *havok_shapes_matrix4x3_transform_point(const 
     return result;
 }
 }
-// @address 0x61ada8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
-// @address 0x61acb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
-// @address 0x25f450 ?get_first_vertex@c_collision_surface_shape@@UBAXAAVphys_vec4@@@Z
-// @address 0x1045f8 ?get_support_vertex_impl@c_collision_surface_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
-// @address 0x1043d8 ?vertex_ids_to_vertices_impl@c_collision_surface_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
+// @address 0x630fa8 ?trace_ray_with_collector@phys_convex_shape@@UBAXABUphys_ray_input@@ABVphys_collision_proxy@@AAVphys_ray_hit_collector@@@Z
+// @address 0x630eb0 ?weld_contact_point_impl@phys_convex_shape@@MBAHPAGAAEAAVphys_vec4@@PBVphys_transform@@PBV1@32@Z
+// @address 0x270910 ?get_first_vertex@c_collision_surface_shape@@UBAXAAVphys_vec4@@@Z
+// @address 0x1144c0 ?get_support_vertex_impl@c_collision_surface_shape@@UBAXABVphys_vec4@@AAVphys_hull_vertex@@@Z
+// @address 0x1142a0 ?vertex_ids_to_vertices_impl@c_collision_surface_shape@@UBAXPBGHPAVphys_hull_vertex@@@Z
 
 extern "C" {
-// @address 0x7c5ef0 k_negative_flt_max_vector
+// @address 0x7e6970 k_negative_flt_max_vector
 __vector4 k_negative_flt_max_vector = { -FLT_MAX, -FLT_MAX, -FLT_MAX, -FLT_MAX };
 }
-// @address 0x8c425a g_havok_shapes_environment_null_shapes_locked
+// @address 0x8e62b2 g_havok_shapes_environment_null_shapes_locked
 bool g_havok_shapes_environment_null_shapes_locked;
 static __forceinline __vector4 havok_shapes_dot3(__vector4 a, __vector4 b)
 {
@@ -513,7 +513,7 @@ void c_collision_surface_shape::get_support_vertex_impl(const phys_vec4 &directi
     }
     vertex.m_simd_quad = best;
 }
-// @address 0x1058a0 ??0c_collision_surface_shape@@QAA@KJPBUcollision_bsp@@M_N1JJPBUreal_matrix4x3@@W4e_soft_surface_sink_class@@M@Z
+// @address 0x115768 ??0c_collision_surface_shape@@QAA@KJPBUcollision_bsp@@M_N1JJPBUreal_matrix4x3@@W4e_soft_surface_sink_class@@M@Z
 c_collision_surface_shape::c_collision_surface_shape(unsigned long user_data, long structure_bsp_index, const collision_bsp *bsp, float scale,
     bool collidable, bool unpooled, long instance_index, long surface_index, const real_matrix4x3 *matrix,
     e_soft_surface_sink_class sink_class, float sink_scale) :
@@ -556,13 +556,13 @@ c_collision_surface_shape::c_collision_surface_shape(unsigned long user_data, lo
     set_user_data(user_data);
 }
 
-// @address 0x4fd610 ?__tls_set_g_ai_reference_frame_data_allocator@@YAXPAX@Z
+// @address 0x517450 ?__tls_set_g_ai_reference_frame_data_allocator@@YAXPAX@Z
 void __tls_set_g_ai_reference_frame_data_allocator(void *allocator)
 {
     g_ai_reference_frame_data = (s_attachment_state *)allocator;
 }
 
-// @address 0x5058f0 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_reference_frame_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x51f730 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_reference_frame_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_ai_reference_frame_data_allocator>::deallocate(void *address)
 {
@@ -570,7 +570,7 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
     restricted_region_free_member(1, m_member_index);
 }
 
-// @address 0x505910 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_actor_firing_position_hash_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x51f750 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_actor_firing_position_hash_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_actor_firing_position_hash_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -602,7 +602,7 @@ static __forceinline void havok_shapes_identity(phys_transform &transform, phys_
     transform.get_column(2).m_simd_quad = zero.m_simd_quad;
     transform.get_column(2).m_simd_quad.z = 1.0f;
 }
-// @address 0x1048c8 ?query_aabb@c_environment_mopp_bv_tree_shape@@UBAXABVphys_aabb@@AAV?$phys_array@I@@@Z
+// @address 0x114790 ?query_aabb@c_environment_mopp_bv_tree_shape@@UBAXABVphys_aabb@@AAV?$phys_array@I@@@Z
 void c_environment_mopp_bv_tree_shape::query_aabb(const phys_aabb &aabb, phys_array<unsigned int> &keys) const
 {
     phys_vec4 zero;
@@ -686,7 +686,7 @@ static __forceinline void havok_shapes_cross_product(const real_vector3d *a, con
     result->j = a->k * b->i - a->i * b->k;
     result->k = a->i * b->j - a->j * b->i;
 }
-// match: 0x25f038: optimize pragma keeps the vertex-index modulo an unchecked divw sequence
+// match: 0x2704f8: optimize pragma keeps the vertex-index modulo an unchecked divw sequence
 #pragma optimize("c", on)
 static __forceinline const phys_vec4 *havok_shapes_plane_vertex(const c_collision_surface_shape *shape, long index)
 {
@@ -695,7 +695,7 @@ static __forceinline const phys_vec4 *havok_shapes_plane_vertex(const c_collisio
         return &shape->m_vertices[(first + index) % shape->m_vertex_count];
     return &shape->m_vertices[first];
 }
-// @address 0x25f038 ?trace_ray_impl@c_collision_surface_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
+// @address 0x2704f8 ?trace_ray_impl@c_collision_surface_shape@@UBA?AVphys_bool@@ABUphys_ray_input@@AAUphys_ray_output@@@Z
 phys_bool c_collision_surface_shape::trace_ray_impl(const phys_ray_input &input, phys_ray_output &output) const
 {
     phys_bool result;
@@ -736,11 +736,11 @@ phys_bool c_collision_surface_shape::trace_ray_impl(const phys_ray_input &input,
     }
     return result;
 }
-// match: 0x25f038: optimize pragma keeps the vertex-index modulo an unchecked divw sequence
+// match: 0x2704f8: optimize pragma keeps the vertex-index modulo an unchecked divw sequence
 #pragma optimize("c", off)
 
 
-// @address 0x260138 ?get_next_key@c_environment_surface_shape@@UBAII@Z
+// @address 0x271578 ?get_next_key@c_environment_surface_shape@@UBAII@Z
 unsigned int c_environment_surface_shape::get_next_key(unsigned int old_key) const
 {
     structure_bsp *structure = global_structure_bsp_get(m_structure_bsp_index);
@@ -844,17 +844,17 @@ void havok_notify_thread_stopped(void *thread_handle)
 
 // March havok_listeners.obj (0x82cfed30): ASSERT(unreachable) at havok_listeners.cpp:568; release
 // ASSERT compiles out, so the shared trap is explicit like getCollisionSpheresImpl above.
-// @address 0x1b65a8 ?enable_all_reports@c_havok_error@@UAAXXZ
+// @address 0x26fa68 ?enable_all_reports@c_havok_error@@UAAXXZ
 void c_havok_error::enable_all_reports()
 {
     __debugbreak();
-    // match: 0x1b65a8: __assume(0) omits the trailing blr after __debugbreak
+    // match: 0x26fa68: __assume(0) omits the trailing blr after __debugbreak
     __assume(0);
 }
 
 // March havok_shapes.obj (0x82bbaf08): empty body returning 0; collision surfaces provide no spheres.
 // Shares its bytes with the return-0 stubs at 0x42d298.
-// @address 0x42d298 ?get_collision_sphere_count_impl@c_collision_surface_shape@@UBAHXZ
+// @address 0x1c3400 ?get_collision_sphere_count_impl@c_collision_surface_shape@@UBAHXZ
 int c_collision_surface_shape::get_collision_sphere_count_impl() const
 {
     return 0;

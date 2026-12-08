@@ -4,10 +4,10 @@
 #include "math/matrix_math_types.h"
 #include "cache/cache_file_tag_resource_runtime_interface.h"
 #include "animations/animation_definition_storage.h"
-// @address 0x74b898 g_geometry_globals
-// @address 0x2251c k_real_zero_storage
-// @address 0x3aaa8 k_real_math_identity_orientation_storage
-// @address 0x3aac8 k_real_math_identity_matrix_storage
+// @address 0x76b8d0 g_geometry_globals
+// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x3b0a4 k_real_math_identity_orientation_storage
+// @address 0x3b0c4 k_real_math_identity_matrix_storage
 #include "memory/tls_globals.h"
 #include "multithreading/thread_tls.h"
 #include <string.h>
@@ -21,14 +21,14 @@
 #include "cache/tag_resource_cache_thread_lock.h"
 #include "animations/mixing_board/channels/anim_computation_flags_types.h"
 #include "geometry/geometry_block_types.h"
-// @rdata 0x8203af7c
+// @rdata 0x8203b57c
 static const float animation_definitions_frame_rate = 30.0f;
-// @rdata 0x8203aed4
+// @rdata 0x8203b4d0
 static const float animation_definitions_minimum_time = 0.033333335f;
-// @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
-// @address 0xe2220 ?valid@c_animation_data@@QBA_NXZ
-// @address 0x9d068 ?matrix4x3_from_point_and_quaternion@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBUreal_quaternion@@@Z
-// @address 0xe8a20 ?get_next_weapon_type@c_animation_search_path_iterator@@QAAPBVc_weapon_type@@PAJ00@Z
+// @address 0x7f0f8c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
+// @address 0xf2078 ?valid@c_animation_data@@QBA_NXZ
+// @address 0xace48 ?matrix4x3_from_point_and_quaternion@@YAXPAUreal_matrix4x3@@PBTreal_point3d@@PBUreal_quaternion@@@Z
+// @address 0xf8878 ?get_next_weapon_type@c_animation_search_path_iterator@@QAAPBVc_weapon_type@@PAJ00@Z
 #include "cseries/crt_xdk.h"
 #include "cseries/cseries.h"
 #include <math.h>
@@ -102,7 +102,7 @@ class c_model_animation_tag_resource_group { public: long member_count; long res
 struct s_animation_resource_data { s_tag_block members; };
 
 // Damage-type index to animation-name string id.
-// @address 0x73e708 damage_type_string_id_list
+// @address 0x75e720 damage_type_string_id_list
 long damage_type_string_id_list[4] = { 0x93, 0x94, 0x95, 0x96 };
 
 static __forceinline const c_model_animation_graph *definition_get_child(const c_model_animation_graph *definition, long index)
@@ -170,7 +170,7 @@ void c_model_animation_graph::get_graph_and_animation(
     *out_part = part;
 }
 
-// @address 0xe01e0 ?compute_relative_frame_index@@YAMPBVc_model_animation@@0M@Z
+// @address 0xf0038 ?compute_relative_frame_index@@YAMPBVc_model_animation@@0M@Z
 float compute_relative_frame_index(const c_model_animation *source, const c_model_animation *destination, float frame)
 {
     float frame_ratio = (float)destination->frame_count / (float)source->frame_count;
@@ -202,12 +202,12 @@ static __forceinline const s_animation_event_reference *animation_definitions_ef
     result = ((const s_animation_event_reference *)graph->m_effect_references.address) + index;
   return result;
 }
-// @address 0xe0520 check_animation_frame_range_for_events
+// @address 0xf0378 check_animation_frame_range_for_events
 unsigned long check_animation_frame_range_for_events(const c_model_animation_graph *g, const c_model_animation *a,
     s_animation_playback_flags *play, float start, float end, s_animation_event_callback callback, long context)
 {
   unsigned long mask = 0;
-  // match: 0xe0520: preserve the write summary so callers reload playback flags.
+  // match: 0xf0378: preserve the write summary so callers reload playback flags.
   play->storage = play->storage;
   float lower = start > end ? end : start;
   float upper = start > end ? start : end;
@@ -303,7 +303,7 @@ unsigned long check_animation_frame_range_for_events(const c_model_animation_gra
 }
 
 // 0xe2080
-// @address 0xe2080 animation_definitions_try_and_get_data
+// @address 0xf1ed8 animation_definitions_try_and_get_data
 bool animation_definitions_try_and_get_data(const c_channel_base *channel, c_animation_data *out_data)
 {
     bool result = false;
@@ -315,7 +315,7 @@ bool animation_definitions_try_and_get_data(const c_channel_base *channel, c_ani
     return result;
 }
 
-// @address 0xe20f8 ?get_animation_data@c_model_animation_graph@@QBA_NVc_animation_id@@PAVc_animation_data@@@Z
+// @address 0xf1f50 ?get_animation_data@c_model_animation_graph@@QBA_NVc_animation_id@@PAVc_animation_data@@@Z
 bool c_model_animation_graph::get_animation_data(c_animation_id reference, c_animation_data *out_data) const
 {
     bool result = false;
@@ -329,7 +329,7 @@ bool c_model_animation_graph::get_animation_data(c_animation_id reference, c_ani
     return result;
 }
 
-// @address 0xe2180 ?get_local_animation_data@c_model_animation_graph@@QBA_NPBVc_model_animation@@PAVc_animation_data@@@Z
+// @address 0xf1fd8 ?get_local_animation_data@c_model_animation_graph@@QBA_NPBVc_model_animation@@PAVc_animation_data@@@Z
 bool c_model_animation_graph::get_local_animation_data(const c_model_animation *animation, c_animation_data *out_data) const
 {
     bool result = false;
@@ -394,15 +394,15 @@ c_animation_id c_model_animation_graph::find_action(
     return result;
 }
 
-// @address 0xe9830 animation_definitions_compute_blend_and_playback
-// match: 0x2fc8d0: preserve the axis-dot accumulation order.
+// @address 0xf9688 animation_definitions_compute_blend_and_playback
+// match: 0x312760: preserve the axis-dot accumulation order.
 static __forceinline float animation_definitions_dot_product3d_kfirst(const real_vector3d *a, const real_vector3d *b)
 {
     float t = a->j * b->j;
     return a->k * b->k + t + a->i * b->i;
 }
 extern "C" void animation_definitions_compute_blend_and_playback(const c_model_animation_graph *graph, c_animation_id first_id,
-    // match: 0xe9830: keeps the second_id save (mr r29,r5 + stw) above the first_id validity lhz and pins the tail *playback stores
+    // match: 0xf9688: keeps the second_id save (mr r29,r5 + stw) above the first_id validity lhz and pins the tail *playback stores
     c_animation_id second_id, const real_vector3d *velocity, bool limited, float * blend, float *__restrict playback)
 {
     *blend = 0.0f;
@@ -481,7 +481,7 @@ __forceinline const c_model_animation_tag_resource_member *c_model_animation_gra
 }
 
 // 0x1021d0
-// @address 0x1021d0 animation_definitions_animation_has_variation_chain
+// @address 0x112098 animation_definitions_animation_has_variation_chain
 bool animation_definitions_animation_has_variation_chain(const c_model_animation_graph *definition, c_animation_id reference)
 {
     bool result = false;
@@ -501,7 +501,7 @@ static __forceinline c_animation_id animation_definitions_find_top_of_variation_
     }
     return reference;
 }
-// @address 0x101fd0 animation_definitions_find_random_variation
+// @address 0x111e98 animation_definitions_find_random_variation
 c_animation_id *animation_definitions_find_random_variation(
     c_animation_id *out, const c_model_animation_graph *definition, c_animation_id reference, bool deterministic)
 {
@@ -572,8 +572,8 @@ bool c_model_animation_graph::find_next_mode_ik_point(ik_point_iterator *iterato
     return false;
 }
 
-// @address 0x10f950 ?find_next_weapon_ik_point@c_model_animation_graph@@QBA_NPAVik_point_iterator@@@Z
-// match: 0x10f950: the first three search cases inline; the fallback keeps the shared call.
+// @address 0x11f818 ?find_next_weapon_ik_point@c_model_animation_graph@@QBA_NPAVik_point_iterator@@@Z
+// match: 0x11f818: the first three search cases inline; the fallback keeps the shared call.
 bool c_model_animation_graph::find_next_weapon_ik_point(ik_point_iterator *iterator) const
 {
     long next_index = iterator->index + 1;
@@ -633,7 +633,7 @@ bool c_model_animation_graph::find_next_weapon_ik_point(ik_point_iterator *itera
     return false;
 }
 
-// @address 0x120980 ?find_transition@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJDDJJDDD@Z
+// @address 0x130858 ?find_transition@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJDDJJDDD@Z
 c_animation_id c_model_animation_graph::find_transition(long mode, long weapon_class, long weapon_type, long state, char direction,
     char region, long destination_mode, long destination_state, char destination_direction, char destination_region, char type) const
 {
@@ -677,7 +677,7 @@ c_animation_id c_weapon_type::find_transition(long state, char direction, char r
     return result;
 }
 
-// @address 0x1214b0 ?find_overlay@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJPAJ00@Z
+// @address 0x131388 ?find_overlay@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJPAJ00@Z
 c_animation_id c_model_animation_graph::find_overlay(
     long mode, long weapon_class, long weapon_type, long overlay, long *out_mode, long *out_class, long *out_type) const
 {
@@ -703,7 +703,7 @@ c_animation_id c_model_animation_graph::find_overlay(
     return result;
 }
 
-// @address 0x2fc408 ?get_animation@c_model_animation_graph@@QBAPBVc_model_animation@@Vc_animation_id@@@Z
+// @address 0x312298 ?get_animation@c_model_animation_graph@@QBAPBVc_model_animation@@Vc_animation_id@@@Z
 const c_model_animation *c_model_animation_graph::get_animation(c_animation_id reference) const
 {
   const c_model_animation *part = 0;
@@ -721,7 +721,7 @@ const c_weapon_class *c_model_animation_graph::find_weapon_class(long mode_name,
     return result;
 }
 
-// @address 0x2fc4c8 ?find_damage_animation@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJJJPAJ00@Z
+// @address 0x312358 ?find_damage_animation@c_model_animation_graph@@QBA?AVc_animation_id@@JJJJJJPAJ00@Z
 c_animation_id c_model_animation_graph::find_damage_animation(long mode, long weapon_class, long weapon_type, long damage, long direction,
     long region, long *out_mode, long *out_class, long *out_type) const
 {
@@ -816,7 +816,7 @@ const c_model_animation_tag_resource_member *c_model_animation_graph::get_local_
     return member;
 }
 
-// @address 0x2fcbb8 animation_definitions_get_animation_root_matrix
+// @address 0x312a48 animation_definitions_get_animation_root_matrix
 extern "C" void animation_definitions_get_animation_root_matrix(long graph_index, c_animation_id reference, float frame,
     const render_model_definition *model, real_matrix4x3 *matrix)
 {
@@ -855,7 +855,7 @@ static __forceinline void animation_definitions_accumulate_movement(
     }
 }
 
-// @address 0x2fc010 animation_definitions_compute_movement_totals
+// @address 0x311ea0 animation_definitions_compute_movement_totals
 extern "C" void animation_definitions_compute_movement_totals(
     const c_model_animation_graph *graph, c_animation_id reference, short component, float *at_key, float *total)
 {
@@ -903,7 +903,7 @@ __forceinline void c_model_animation_graph::get_animation_root_orientation(
         computation_flags, false, 0.0f, 0.0f);
 }
 
-// @address 0x2fcc58 ?get_animation_root_velocity@c_model_animation_graph@@SAXJVc_animation_id@@MMPBUrender_model_definition@@PATreal_vector3d@@@Z
+// @address 0x312ae8 ?get_animation_root_velocity@c_model_animation_graph@@SAXJVc_animation_id@@MMPBUrender_model_definition@@PATreal_vector3d@@@Z
 void c_model_animation_graph::get_animation_root_velocity(long graph_index, c_animation_id animation_id, float animation_time,
     float playback_rate, const render_model_definition *render_model, real_vector3d *velocity)
 {
@@ -920,7 +920,7 @@ void c_model_animation_graph::get_animation_root_velocity(long graph_index, c_an
     velocity->k = (current_orientation.translation.z - previous_orientation.translation.z) * scale;
 }
 
-// @address 0x2fc828 ?internal_node_matrices_from_orientations@c_model_animation_graph@@ABAXJJPIAUreal_matrix4x3@@PIBUreal_orientation@@PIBU2@@Z
+// @address 0x3126b8 ?internal_node_matrices_from_orientations@c_model_animation_graph@@ABAXJJPIAUreal_matrix4x3@@PIBUreal_orientation@@PIBU2@@Z
 void c_model_animation_graph::internal_node_matrices_from_orientations(long start_index, long count, real_matrix4x3 * matrices,
     const real_orientation * orientations, const real_matrix4x3 * base_matrices) const
 {
@@ -944,7 +944,7 @@ void c_model_animation_graph::internal_node_matrices_from_orientations(long star
     }
 }
 
-// @address 0x2fc8d0 ?node_matrices_from_orientations_with_gun_hand_swap@c_model_animation_graph@@QBAXPIAUreal_matrix4x3@@PIBUreal_orientation@@PIBU2@JJ@Z
+// @address 0x312760 ?node_matrices_from_orientations_with_gun_hand_swap@c_model_animation_graph@@QBAXPIAUreal_matrix4x3@@PIBUreal_orientation@@PIBU2@JJ@Z
 void c_model_animation_graph::node_matrices_from_orientations_with_gun_hand_swap(real_matrix4x3 * matrices,
     const real_orientation * orientations, const real_matrix4x3 * base_matrices, long weapon_root_index,
     long opposite_hand_node_index) const

@@ -3,11 +3,11 @@
 #include "memory/static_arrays.h"
 #include "cseries/crt_xdk.h"
 #include "cseries/cseries.h"
-// @address 0x8fc38 online_url_make_cache_key
-// @address 0x8fcd0 ?starts_with@?$c_static_string@$0BAA@@@QBA_NPBD@Z
-// @address 0x8fd80 ?substring@?$c_static_string@$0BAA@@@QBA_NJJPAV1@@Z
-// @address 0x94860 online_url_set_base_path
-// @address 0x82308 ?print@?$c_static_string@$0BAA@@@QAAPBDPBDZZ
+// @address 0x9fb08 online_url_make_cache_key
+// @address 0x9fba0 ?starts_with@?$c_static_string@$0BAA@@@QBA_NPBD@Z
+// @address 0x9fc50 ?substring@?$c_static_string@$0BAA@@@QBA_NJJPAV1@@Z
+// @address 0xa4600 online_url_set_base_path
+// @address 0x92308 ?print@?$c_static_string@$0BAA@@@QAAPBDPBDZZ
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -27,11 +27,11 @@ struct c_online_url_string
 
 
 extern "C" {
-// @address 0x80a238 g_online_url_name_globals
+// @address 0x10ed580 g_online_url_name_globals
 #include "networking/online/online_url_name_globals.h"
-// @address 0x1014 k_online_url_base_path_format
+// @address 0x1004 k_online_url_base_path_format
 char k_online_url_base_path_format[] = "/storage/title/%s/";
-// @address 0x1028 k_online_default_hopper_name
+// @address 0x1018 k_online_default_hopper_name
 char k_online_default_hopper_name[] = "default_hoppers";
 }
 

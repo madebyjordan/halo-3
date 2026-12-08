@@ -1,14 +1,14 @@
 // blamlibxbox/threads.obj: from the records 0x1acb58 0x1acc40 0x1b5fe8 0x1b6060 0x1b61b0 0x1b6258 0x1b6358 0x1b6400 0x1b64f8 0x1d5da8 0x211d50 0x70b6d0 0x70b6d8 0x70b6e0
-// @address 0x11df674 g_registered_thread_index
+// @address 0x1201e74 g_registered_thread_index
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
 #include "game/player_control_globals.h"
 #include "multithreading/threads_externs.h"
-// @address 0x11df64c g_thread_assert_arguments
-// @address 0x11df826 g_thread_assert_triggered
+// @address 0x1201e4c g_thread_assert_arguments
+// @address 0x1202026 g_thread_assert_triggered
 __declspec(thread) s_thread_assert_arguments g_thread_assert_arguments;
 __declspec(thread) bool g_thread_assert_triggered;
-// @address 0x5a2948 rasterizer_device_prepare_thread_release
+// @address 0x5b8ae8 rasterizer_device_prepare_thread_release
 #include "rasterizer/rasterizer_main_globals.h"
 #include "cache/restricted_memory_regions.h"
 #include "cache/restricted_memory_layout.h"
@@ -32,8 +32,8 @@ enum e_thread_priority { priority_default = 0 };
 
 #include "multithreading/thread_definitions.h"
 
-// @address 0x3a940 k_thread_default_definitions
-// @rdata 0x8203a940..0x8203aa18
+// @address 0x3af38 k_thread_default_definitions
+// @rdata 0x8203af38..0x8203b014
 const s_thread_default_row k_thread_default_definitions[] = {
     { "UNKNOWN_THREAD", 4, 0, 4, 0, 0 },
     { "MAIN_THREAD", 0, 0, 4, 0, 0 },
@@ -65,7 +65,7 @@ static __forceinline bool threads_rasterizer_thread_owns_device() { return g_thr
 
 
 extern "C" {
-// @address 0x7dafcc g_first_exception_tick_count
+// @address 0x7fc04c g_first_exception_tick_count
 unsigned long g_first_exception_tick_count;
 }
 
@@ -107,7 +107,7 @@ static __forceinline void thread_copy_assert_arguments(_EXCEPTION_POINTERS *exce
     }
 }
 
-// @address 0x1d5da8 threads_unlock_restricted_region
+// @address 0x1e5c00 threads_unlock_restricted_region
 extern "C" void threads_unlock_restricted_region(s_field_layout *region_layout)
 {
     c_restricted_memory *region = (c_restricted_memory *)region_layout;
@@ -139,7 +139,7 @@ extern "C" void threads_unlock_restricted_region(s_field_layout *region_layout)
     }
 }
 
-// @address 0x1acb58 thread_copy_exception_record
+// @address 0x1bcb38 thread_copy_exception_record
 extern "C" void thread_copy_exception_record(_EXCEPTION_POINTERS *exception_pointers, s_thread_exception_record *record)
 {
     if (record != NULL) {
@@ -162,7 +162,7 @@ extern "C" void thread_copy_exception_record(_EXCEPTION_POINTERS *exception_poin
     }
 }
 
-// @address 0x1acc40 thread_record_first_exception
+// @address 0x1bcc20 thread_record_first_exception
 extern "C" void thread_record_first_exception(_EXCEPTION_POINTERS *exception_pointers)
 {
     if (g_first_exception_flag.set(1) == 0)
@@ -177,7 +177,7 @@ extern "C" void thread_record_first_exception(_EXCEPTION_POINTERS *exception_poi
     }
 }
 
-// @address 0x1b5fe8 ?SetThreadName@@YAXKPBD@Z
+// @address 0x1c5fc8 ?SetThreadName@@YAXKPBD@Z
 void SetThreadName(unsigned long thread_id, const char *thread_name)
 {
     s_thread_name_info info;
@@ -194,7 +194,7 @@ void SetThreadName(unsigned long thread_id, const char *thread_name)
     }
 }
 
-// @address 0x1b6060 ?thread_execution_crash_handler@@YAHPAU_EXCEPTION_POINTERS@@J@Z
+// @address 0x1c6040 ?thread_execution_crash_handler@@YAHPAU_EXCEPTION_POINTERS@@J@Z
 int thread_execution_crash_handler(_EXCEPTION_POINTERS *exception_pointers, long thread_index)
 {
     g_thread_crashed[thread_index].set(1);
@@ -211,7 +211,7 @@ int thread_execution_crash_handler(_EXCEPTION_POINTERS *exception_pointers, long
     return EXCEPTION_CONTINUE_SEARCH;
 }
 
-// @address 0x1b61b0 thread_execute_start_routine
+// @address 0x1c6190 thread_execute_start_routine
 extern "C" int thread_execute_start_routine(int thread_index)
 {
     int result = 1;
@@ -227,7 +227,7 @@ extern "C" int thread_execute_start_routine(int thread_index)
     return result;
 }
 
-// @address 0x1b6258 ?initialize_thread_management@@YAXXZ
+// @address 0x1c6238 ?initialize_thread_management@@YAXXZ
 void initialize_thread_management()
 {
     SetThreadName(GetCurrentThreadId(), "MAIN_THREAD");
@@ -275,13 +275,13 @@ void thread_set_priority(long thread_index, e_thread_priority priority)
         native_priority = 15;
         break;
     default:
-        // match: 0x1b6358: without this the switch gains a cmplwi-6/bgt range check, a 0x60 frame, and bl+epilogue instead of the tail call
+        // match: 0x1c6338: without this the switch gains a cmplwi-6/bgt range check, a 0x60 frame, and bl+epilogue instead of the tail call
         __assume(0);
     }
     SetThreadPriority((HANDLE)g_thread_globals.handles[thread_index], native_priority);
 }
 
-// @address 0x1b6400 ?start_thread@@YAXJ@Z
+// @address 0x1c63e0 ?start_thread@@YAXJ@Z
 void start_thread(long thread_index)
 {
     g_thread_should_exit[thread_index].set(0);
@@ -316,7 +316,7 @@ bool wait_for_thread_to_exit(long thread_index, unsigned long timeout_in_millise
     return true;
 }
 
-// @address 0x211d50 ?havok_notify_thread_running@@YAXPAX@Z
+// @address 0x222710 ?havok_notify_thread_running@@YAXPAX@Z
 void havok_notify_thread_running(void *field)
 {
     player_control_globals = static_cast<s_player_control_globals *>(field);
@@ -349,6 +349,6 @@ c_interlocked_long g_thread_should_exit[9];
 c_interlocked_long g_thread_crashed[9];
 c_interlocked_long g_thread_system_initialized;
 
-// @address 0x8a1f08 g_thread_globals
+// @address 0x8c3f60 g_thread_globals
 s_thread_system_globals g_thread_globals;
 

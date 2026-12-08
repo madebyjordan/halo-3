@@ -13,11 +13,11 @@
 #include "interface/ui_allocation_marker_types.h"
 #include "interface/user_interface_allocation.h"
 #include "interface/c_gui_list_widget.h"
-// @address 0x4d3198 ?parse_party_size@@YA_NPAXPA_WJ@Z
-// @address 0x3b0b28 ?network_squad_session_get_maximum_player_count@@YAJXZ
-// @address 0x3b2110 ?user_interface_networking_get_closed@@YA_NXZ
-// @address 0x485560 ?post_initialize@c_gui_screen_widget@@UAAXXZ
-// @address 0x48bfa0 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
+// @address 0x4eb5d0 ?parse_party_size@@YA_NPAXPA_WJ@Z
+// @address 0x3c6f38 ?network_squad_session_get_maximum_player_count@@YAJXZ
+// @address 0x3c8520 ?user_interface_networking_get_closed@@YA_NXZ
+// @address 0x49c830 ?post_initialize@c_gui_screen_widget@@UAAXXZ
+// @address 0x4a3180 ?get_child_widget@c_gui_widget@@QAAPAV1@W4e_gui_widget_type@@J@Z
 
 
 #include "interface/c_gui_screen_widget.h"
@@ -41,7 +41,7 @@ bool parse_party_size(void *context, wchar_t *buffer, long count)
 
 
 
-// @address 0x4d2d58 ?initialize@c_gui_screen_maximum_party_size@@UAAXXZ
+// @address 0x4eb190 ?initialize@c_gui_screen_maximum_party_size@@UAAXXZ
 void c_gui_screen_maximum_party_size::initialize()
 {
     c_gui_screen_widget::initialize();
@@ -57,7 +57,7 @@ static __forceinline bool c_gui_screen_maximum_party_size_size_is_available(long
     return party_size >= user_interface_networking_get_current_party_size() && party_size <= 16;
 }
 
-// @address 0x4d2de0 ?update_availability@c_gui_screen_maximum_party_size@@QAAXXZ
+// @address 0x4eb218 ?update_availability@c_gui_screen_maximum_party_size@@QAAXXZ
 void c_gui_screen_maximum_party_size::update_availability()
 {
     long name = m_name;
@@ -85,14 +85,14 @@ void c_gui_screen_maximum_party_size::update_availability()
 }
 
 
-// @address 0x4d2f30 ?update@c_gui_screen_maximum_party_size@@UAAXK@Z
+// @address 0x4eb368 ?update@c_gui_screen_maximum_party_size@@UAAXK@Z
 void c_gui_screen_maximum_party_size::update(unsigned long current_milliseconds)
 {
     update_availability();
     c_gui_screen_widget::update(current_milliseconds);
 }
 
-// @address 0x4d2f78 ?post_initialize@c_gui_screen_maximum_party_size@@UAAXXZ
+// @address 0x4eb3b0 ?post_initialize@c_gui_screen_maximum_party_size@@UAAXXZ
 void c_gui_screen_maximum_party_size::post_initialize()
 {
     c_gui_screen_widget::post_initialize();
@@ -110,7 +110,7 @@ void c_gui_screen_maximum_party_size::post_initialize()
     }
 }
 
-// @address 0x4d3040 ?handle_controller_input_message@c_gui_screen_maximum_party_size@@UAA_NPBVc_controller_input_message@@@Z
+// @address 0x4eb478 ?handle_controller_input_message@c_gui_screen_maximum_party_size@@UAA_NPBVc_controller_input_message@@@Z
 bool c_gui_screen_maximum_party_size::handle_controller_input_message(const c_controller_input_message *message)
 {
     long event_type = message->get_event_type();

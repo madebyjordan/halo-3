@@ -41,16 +41,16 @@
 #include "saved_games/saved_film_tick.h"
 #include "simulation/simulation_world_types.h"
 #include "memory/data_inline.h"
-// @address 0x1d7098 ?game_time_set_rate_scale_direct@@YAXM@Z
+// @address 0x1e6ef0 ?game_time_set_rate_scale_direct@@YAXM@Z
 
 
-// @address 0x11df680 game_globals
-// @address 0x11df6bc game_time_globals
+// @address 0x1201e80 game_globals
+// @address 0x1201ebc game_time_globals
 __declspec(thread) game_time_globals_definition *game_time_globals;
-// @address 0x11401e8 g_controller_globals
-// @address 0x808560 g_simulation_globals
-// @address 0x94e3b0 g_saved_film_timer_globals
-// @address 0x94e3ac g_saved_film_playback_tick
+// @address 0x119cb88 g_controller_globals
+// @address 0x8295e0 g_simulation_globals
+// @address 0x970410 g_saved_film_timer_globals
+// @address 0x97040c g_saved_film_playback_tick
 
 
 
@@ -62,12 +62,12 @@ struct s_flags_iterator {
 
 // 0x80668
 
-// @address 0x80668 game_time_is_paused
+// @address 0x90668 game_time_is_paused
 extern "C" bool game_time_is_paused(void)
 {
     bool result = false;
     if (game_time_globals->initialized) {
-        // match: 0x291b40: preserve the original volatile TLS read in game_time_is_paused.
+        // match: 0x2a2f98: preserve the original volatile TLS read in game_time_is_paused.
         bool campaign = static_cast<game_globals_storage *volatile &>(game_globals)->options.game_mode == 1;
         bool paused = game_is_cooperative() && !game_is_film_playback_active();
         const bool allowed = campaign && !paused;
@@ -83,7 +83,7 @@ extern "C" bool game_time_is_paused(void)
     return result;
 }
 
-// @address 0xd5d60 game_time_update_water_ripples
+// @address 0xe5bb0 game_time_update_water_ripples
 extern "C" void game_time_update_water_ripples(void)
 {
     s_water_interaction_data *data = g_water_interaction_data_address;
@@ -123,7 +123,7 @@ extern "C" void game_time_update_water_ripples(void)
     }
 }
 
-// @address 0xd5e80 flags_iterator_next
+// @address 0xe5cd0 flags_iterator_next
 extern "C" int flags_iterator_next(s_flags_iterator *iterator)
 {
     int result = -1;
@@ -139,7 +139,7 @@ extern "C" int flags_iterator_next(s_flags_iterator *iterator)
     return result;
 }
 
-// @address 0xf1968 game_time_add_water_ripple
+// @address 0x101830 game_time_add_water_ripple
 extern "C" int game_time_add_water_ripple(int key, int period, float amplitude)
 {
     int result = -1;
@@ -214,7 +214,7 @@ void *t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), stati
     &__tls_set_g_game_time_globals_allocator>::reserve_memory(
     const char *name, const char *type, unsigned int size, long alignment_bits)
 {
-    // match: 0x1d6ed8: assumption keeps the zero alignment-bits load (li r7,0) in reserve_memory.
+    // match: 0x1e6d30: assumption keeps the zero alignment-bits load (li r7,0) in reserve_memory.
     __assume(alignment_bits == 0);
     m_member_index = restricted_region_register_member(3, name, type, size, alignment_bits, __tls_set_g_cinematic_globals_allocator, 0, 0);
     m_thread_id = get_current_thread_index();
@@ -231,7 +231,7 @@ game_time_globals = (game_time_globals_definition *)g_game_time_globals_allocato
 void game_time_initialize_for_new_map()
 {
     memset(game_time_globals, 0, sizeof(game_time_globals_definition));
-    // match: 0x1d6f30: preserve the original volatile TLS read during new-map initialization.
+    // match: 0x1e6d88: preserve the original volatile TLS read during new-map initialization.
     game_time_globals->ticks_per_second = static_cast<game_globals_storage *volatile &>(game_globals)->options.game_tick_rate;
     game_time_globals->tick_length = 1.0f / (float)game_time_globals->ticks_per_second;
     game_time_globals->rate_scale = 1.0f;
@@ -243,13 +243,13 @@ void game_time_dispose_from_old_map()
         game_time_globals->initialized = false;
 }
 
-// @address 0x5bec98 ?game_time_dispose@@YAXXZ
+// @address 0x233de8 ?game_time_dispose@@YAXXZ
 void game_time_dispose()
 {
 }
 void game_time_set_rate_scale_direct(float rate_scale)
 {
-    // match: 0x1d7098: preserve the original volatile TLS read for the direct rate-scale options.
+    // match: 0x1e6ef0: preserve the original volatile TLS read for the direct rate-scale options.
     const s_game_options *options = &static_cast<game_globals_storage *volatile &>(game_globals)->options;
     float scale = rate_scale > 0.01f ? rate_scale : 0.01f;
     int ticks_per_second = (int)((float)options->game_tick_rate / scale + 0.5f);
@@ -258,8 +258,8 @@ void game_time_set_rate_scale_direct(float rate_scale)
     game_time_globals->rate_scale = (float)options->game_tick_rate / (float)ticks_per_second;
 }
 
-// @address 0x3cc64 k_game_time_controller_pause_reasons
-// @rdata 0x8203cc64..0x8203cc74
+// @address 0x3d264 k_game_time_controller_pause_reasons
+// @rdata 0x8203d264..0x8203d274
 extern "C" {
 const long k_game_time_controller_pause_reasons[4] = { 3, 4, 5, 6 };
 }
@@ -314,7 +314,7 @@ static __forceinline bool game_time_user_interface_active()
     return bink_globals.active && bink_globals.enabled;
 }
 
-// @address 0x1d6fe8 game_time_set_pause_reason
+// @address 0x1e6e40 game_time_set_pause_reason
 extern "C" void game_time_set_pause_reason(bool set, long reason)
 {
     game_time_globals_definition *globals = game_time_globals;
@@ -332,15 +332,15 @@ extern "C" void game_time_set_pause_reason(bool set, long reason)
     }
 }
 
-// @address 0x1d7148 game_time_update_pause_state
+// @address 0x1e6fa0 game_time_update_pause_state
 extern "C" void game_time_update_pause_state(void)
 {
     game_time_globals_definition *globals = game_time_globals;
     if (!globals->initialized || (globals->flags & 1))
         return;
-    // match: 0x1d7148: preserve the original volatile TLS-slot read before setting the pause flags.
+    // match: 0x1e6fa0: preserve the original volatile TLS-slot read before setting the pause flags.
     game_globals_storage *game = static_cast<game_globals_storage *volatile &>(game_globals);
-    // match: 0x1d7148: volatile pointer cast preserves memory access order
+    // match: 0x1e6fa0: volatile pointer cast preserves memory access order
     ((volatile game_time_globals_definition *)globals)->flags |= 1;
 
     unsigned char can_pause = game_time_pausing_allowed(game);
@@ -354,7 +354,7 @@ extern "C" void game_time_update_pause_state(void)
     e_controller_index controller_index = _controller0;
     do {
         c_controller_interface *controller = &g_controller_globals.controllers[controller_index];
-        // match: 0x1d7148: unsigned-short read keeps the controller flag test an unsigned compare (cmplwi).
+        // match: 0x1e6fa0: unsigned-short read keeps the controller flag test an unsigned compare (cmplwi).
         if (controller_in_use(controller) && !((unsigned short)controller->flags.m_storage & 1) && can_pause && controller->user_index != -1) {
             game_time_set_pause_reason(1, pause_reasons[controller_index]);
         } else if (game_time_pause_reason_mask_test(pause_reasons[controller_index])) {
@@ -397,7 +397,7 @@ void t_restricted_allocation_manager<3, static_cast<void (*)(void *)>(0), static
 
 static __forceinline bool game_time_saved_film_in_progress()
 {
-    // match: 0x1e1d88: preserve the original volatile TLS read in the saved-film predicate.
+    // match: 0x1f1d00: preserve the original volatile TLS read in the saved-film predicate.
     game_globals_storage *globals = static_cast<game_globals_storage *volatile &>(game_globals);
     bool result = false;
     if (globals && globals->in_progress && !globals->initializing && globals->map_active)
@@ -406,7 +406,7 @@ static __forceinline bool game_time_saved_film_in_progress()
 }
 
 // 0x1e1d88
-// @address 0x1e1d88 game_time_get_film_ticks_remaining
+// @address 0x1f1d00 game_time_get_film_ticks_remaining
 extern "C" unsigned char game_time_get_film_ticks_remaining(long *out)
 {
     bool result = false;
@@ -426,7 +426,7 @@ class c_simulation_world;
 
 
 
-// match: 0x983e0: helper boundary retains the networked predicate materialization.
+// match: 0xa8190: helper boundary retains the networked predicate materialization.
 static __forceinline bool game_time_is_networked(const s_game_options *options)
 {
     bool result = false;
@@ -467,7 +467,7 @@ static __forceinline void game_time_advance_rate_scale_timer(float &timer, float
     timer = previous_timer + seconds;
 }
 
-// @address 0x983e0
+// @address 0xa8190
 bool game_time_update(float world_seconds_elapsed, float *game_seconds_elapsed_out, long *game_ticks_elapsed_out)
 {
     bool result = false;
@@ -483,7 +483,7 @@ bool game_time_update(float world_seconds_elapsed, float *game_seconds_elapsed_o
     if (game_is_cooperative())
         game_time_globals->rate_scale = g_saved_film_timer_globals.playback_speed;
 
-    // match: 0x983e0: preserve the original volatile TLS snapshot read in game_time_update.
+    // match: 0xa8190: preserve the original volatile TLS snapshot read in game_time_update.
     const game_globals_storage *game = static_cast<game_globals_storage *volatile &>(game_globals);
     if (game_time_update_in_progress(game) && game_time_globals->rate_scale_duration > 0.0f)
     {

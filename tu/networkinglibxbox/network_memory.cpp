@@ -1,40 +1,40 @@
 // networkinglibxbox/network_memory.obj: from the records 0x126a50 0x219b30 0x3b5f38 0x3b5f70 0x3b5fa8 0x3b6140 0x3b61b8 0x3b6290 0x3b6318 0x3b63e0 0x3b66c0 0x3b67a0 0x3b6a30 0x3b6b48 0x3b6cb0 0x3b6cf0 0x3b6d48 0x3b6e28 0x42d298
 // @flags /TP /O2 /Oc
-// @address 0x448b8 ??_7c_network_connection@@6B@
-// @address 0x448d8 ??_7c_network_message_queue@@6B@
-// @address 0x448f8 ??_7c_network_channel_simulation_gatekeeper@@6B@
-// @address 0x44890 ??_7c_network_session@@6B@
-// @address 0x4488c ??_7c_network_message_gateway@B@
-// @address 0x448a4 ??_7c_simulation_watcher@@6B@
-// @address 0x42d298 ?get_client_name@c_network_connection@@UBAPBDXZ
-// @address 0x42d298 ?get_client_name@c_network_message_queue@@UBAPBDXZ
-// @address 0x42d298 ?get_client_name@c_network_channel_simulation_gatekeeper@@UBAPBDXZ
-// @address 0x1b65a8 ?notify_packet_acknowledged@c_network_connection@@UAAXJ@Z
-// @address 0x1b65a8 ?notify_packet_retired@c_network_connection@@UAAXJ_N@Z
-// @address 0x1b65a8 ?notify_packet_acknowledged@c_network_message_queue@@UAAXJ@Z
-// @address 0x1b65a8 ?notify_packet_acknowledged@c_network_channel_simulation_gatekeeper@@UAAXJ@Z
-// @address 0x1b65a8 ?notify_packet_retired@c_network_channel_simulation_gatekeeper@@UAAXJ_N@Z
-// @address 0x42d298 ?connection_lost@c_network_channel_simulation_gatekeeper@@UBA_NPAW4e_network_channel_closure_reason@@@Z
-// @address 0x42d298 ?has_data_to_transmit@c_network_channel_simulation_gatekeeper@@UBA_NPA_N@Z
-// @address 0x42d380 ?space_required_bits@c_network_channel_simulation_gatekeeper@@UAAJJJ@Z
-// @address 0x3fc598 ?space_required_bits@c_network_message_queue@@UAAJJJ@Z
+// @address 0x44fe4 ??_7c_network_connection@@6B@
+// @address 0x45004 ??_7c_network_message_queue@@6B@
+// @address 0x45024 ??_7c_network_channel_simulation_gatekeeper@@6B@
+// @address 0x44fbc ??_7c_network_session@@6B@
+// @address 0x44fb8 ??_7c_network_message_gateway@B@
+// @address 0x44fd0 ??_7c_simulation_watcher@@6B@
+// @address 0x1c3400 ?get_client_name@c_network_connection@@UBAPBDXZ
+// @address 0x1c3400 ?get_client_name@c_network_message_queue@@UBAPBDXZ
+// @address 0x1c3400 ?get_client_name@c_network_channel_simulation_gatekeeper@@UBAPBDXZ
+// @address 0x26fa68 ?notify_packet_acknowledged@c_network_connection@@UAAXJ@Z
+// @address 0x26fa68 ?notify_packet_retired@c_network_connection@@UAAXJ_N@Z
+// @address 0x26fa68 ?notify_packet_acknowledged@c_network_message_queue@@UAAXJ@Z
+// @address 0x26fa68 ?notify_packet_acknowledged@c_network_channel_simulation_gatekeeper@@UAAXJ@Z
+// @address 0x26fa68 ?notify_packet_retired@c_network_channel_simulation_gatekeeper@@UAAXJ_N@Z
+// @address 0x1c3400 ?connection_lost@c_network_channel_simulation_gatekeeper@@UBA_NPAW4e_network_channel_closure_reason@@@Z
+// @address 0x1c3400 ?has_data_to_transmit@c_network_channel_simulation_gatekeeper@@UBA_NPA_N@Z
+// @address 0x55a910 ?space_required_bits@c_network_channel_simulation_gatekeeper@@UAAJJJ@Z
+// @address 0x415268 ?space_required_bits@c_network_message_queue@@UAAJJJ@Z
 #include "memory/data.h"
 #include "networking/network_memory_types.h"
 #include "networking/delivery/network_link.h"
 #include "networking/messages/network_message_gateway.h"
 #include "networking/delivery/network_channel_closure_reason_types.h"
-// @address 0x3b6290 ??0s_network_session_shared_membership@@QAA@XZ
-// @address 0x3b6318 ??0s_network_distributed_view@@QAA@XZ
-// @address 0x3b5fa8 ??0c_network_channel@@QAA@XZ
-// @address 0x3b6a30 ?network_memory_base_dispose@@YAXXZ
-// @address 0x3b6cb0 ?network_memory_shared_dispose@@YAXXZ
-// @address 0x126a50 ?network_channel_iterate@@YAPAVc_network_channel@@PAV1@@Z
-// @address 0x3b5f38 ?connection_lost@c_network_connection@@UBA_NPAW4e_network_channel_closure_reason@@@Z
-// @address 0x3b5f70 ?connection_lost@c_network_message_queue@@UBA_NPAW4e_network_channel_closure_reason@@@Z
-// @address 0x42d298 ?get_client_name@c_replication_scheduler@@UBAPBDXZ
-// @address 0xaae70 ?datum_new@@YAJPAUs_data_array@@@Z
-// @address 0x3b6140 ??1c_network_channel@@QAA@XZ
-// @address 0x4153c0 ?reset@c_network_message_queue@@QAAXXZ
+// @address 0x3cc6a8 ??0s_network_session_shared_membership@@QAA@XZ
+// @address 0x3cc730 ??0s_network_distributed_view@@QAA@XZ
+// @address 0x3cc3c0 ??0c_network_channel@@QAA@XZ
+// @address 0x3cce48 ?network_memory_base_dispose@@YAXXZ
+// @address 0x3cd0c8 ?network_memory_shared_dispose@@YAXXZ
+// @address 0x136938 ?network_channel_iterate@@YAPAVc_network_channel@@PAV1@@Z
+// @address 0x3cc350 ?connection_lost@c_network_connection@@UBA_NPAW4e_network_channel_closure_reason@@@Z
+// @address 0x3cc388 ?connection_lost@c_network_message_queue@@UBA_NPAW4e_network_channel_closure_reason@@@Z
+// @address 0x1c3400 ?get_client_name@c_replication_scheduler@@UBAPBDXZ
+// @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
+// @address 0x3cc558 ??1c_network_channel@@QAA@XZ
+// @address 0x42bec8 ?reset@c_network_message_queue@@QAAXXZ
 #include <string.h>
 #include "networking/logic/network_life_cycle.h"
 #include "networking/network_globals.h"
@@ -106,7 +106,7 @@ struct s_network_memory_event_handler {
     c_simulation_entity_database *entity_database;
 };
 
-// match: 0x3b6b48: construction initializes the database and handler
+// match: 0x3ccf60: construction initializes the database and handler
 // without vptrs; the canonical virtual interfaces cannot express these stores.
 class c_network_memory_distributed_world {
 public:
@@ -119,7 +119,7 @@ public:
         for (long remaining = 1023; remaining >= 0; --remaining, ++entry)
             entry->flags = 0;
         database.initialized = false; database.world = 0; database.entity_manager = 0; database.types = 0;
-        // match: 0x3b6b48: retain construction through the handler subobject;
+        // match: 0x3ccf60: retain construction through the handler subobject;
         // flattened high-offset stores generate separate indexed addresses.
         s_network_memory_event_handler *h = &handler;
         h->initialized = false; h->world = 0; h->event_manager = 0; h->types = 0; h->entity_database = 0;
@@ -226,7 +226,7 @@ c_network_channel *network_channel_iterate(c_network_channel *channel) {
 class c_simulation_distributed_world;
 class c_rockall_heap;
 
-// @address 0x219b30 network_shared_memory_get_bounds
+// @address 0x22a678 network_shared_memory_get_bounds
 extern "C" bool network_shared_memory_get_bounds(buffer *bounds)
 {
     void *low = network_shared_memory_globals.low;
@@ -288,11 +288,11 @@ s_network_session_shared_membership::s_network_session_shared_membership()
 {
 }
 
-// @address 0x44918 ??_7c_replication_scheduler@@6B@
-// @address 0x44938 ??_7c_replication_event_manager_view@@6B@
-// @address 0x4495c ??_7c_replication_entity_manager_view@B@
-// @address 0x45fc28 ?terminator_required_bits@c_replication_entity_manager_view@@UBAJXZ
-// @address 0x44980 ??_7c_replication_control_view@@6B@
+// @address 0x45044 ??_7c_replication_scheduler@@6B@
+// @address 0x45064 ??_7c_replication_event_manager_view@@6B@
+// @address 0x45088 ??_7c_replication_entity_manager_view@B@
+// @address 0x55abc8 ?terminator_required_bits@c_replication_entity_manager_view@@UBAJXZ
+// @address 0x450ac ??_7c_replication_control_view@@6B@
 typedef char network_memory_view_table_offset[(sizeof(void *) != 4 || ((offsetof(s_network_distributed_view, m_table) == 48))) ? 1 : -1];
 typedef char network_memory_view_events_offset[(sizeof(void *) != 4 || ((offsetof(s_network_distributed_view, m_events) == 16624))) ? 1 : -1];
 typedef char network_memory_view_control_offset[(sizeof(void *) != 4 || ((offsetof(s_network_distributed_view, m_control) == 16664))) ? 1 : -1];
@@ -315,7 +315,7 @@ static __forceinline bool map_memory_configuration_is_campaign(e_map_memory_conf
     return configuration == 4 || configuration == 5 || configuration == 6;
 }
 // 0x3b6a30
-// @address 0x3b6a30 ?network_memory_base_dispose@@YAXXZ
+// @address 0x3cce48 ?network_memory_base_dispose@@YAXXZ
 void network_memory_base_dispose() {
     network_base_memory_globals.observer.destroy_channels();
     if (network_shared_memory_globals.views) {
@@ -334,7 +334,7 @@ void network_memory_base_dispose() {
     network_shared_memory_globals.high = 0;
 }
 
-// @address 0x3b6b48 network_memory_shared_initialize
+// @address 0x3ccf60 network_memory_shared_initialize
 extern "C" void network_memory_shared_initialize(e_map_memory_configuration configuration) {
     network_shared_memory_globals.initialized = !map_memory_configuration_is_campaign(configuration);
     if (network_shared_memory_globals.initialized) {
@@ -362,7 +362,7 @@ void network_memory_shared_dispose() {
     network_shared_memory_globals.initialized = false;
 }
 
-// @address 0x3b6cf0 ?network_memory_track_physical_allocation@@YAXJPAX@Z
+// @address 0x3cd108 ?network_memory_track_physical_allocation@@YAXJPAX@Z
 void network_memory_track_physical_allocation(long size, void *address)
 {
     char *end = (char *)address + size;
@@ -378,8 +378,8 @@ void network_memory_track_physical_allocation(long size, void *address)
     network_shared_memory_globals.total += size;
 }
 
-// @address 0x3b6d48 network_shared_memory_new_view
-// match: 0x3b6d48: pointer __restrict qualifier prevents alias reload
+// @address 0x3cd160 network_shared_memory_new_view
+// match: 0x3cd160: pointer __restrict qualifier prevents alias reload
 extern "C" long network_shared_memory_new_view(view **out_view, s_network_distributed_view **__restrict out_distributed) {
     view *result = 0;
     s_network_distributed_view *distributed = 0;
@@ -402,7 +402,7 @@ extern "C" long network_shared_memory_new_view(view **out_view, s_network_distri
 }
 
 // 0x3b6e28
-// @address 0x3b6e28 ?network_heap_free_block@@YAXPAX@Z
+// @address 0x3cd240 ?network_heap_free_block@@YAXPAX@Z
 void network_heap_free_block(void * block)
 {
     char block_space[8];
@@ -464,7 +464,7 @@ inline c_network_message_gateway::~c_network_message_gateway()
     }
 }
 
-// @address 0x3b61b8 ??0c_network_session@@QAA@XZ
+// @address 0x3cc5d0 ??0c_network_session@@QAA@XZ
 c_network_session::c_network_session()
 {
     c_network_session_parameters *parameters = get_session_parameters();
@@ -480,10 +480,10 @@ c_network_session::c_network_session()
     m_local_state = (e_network_session_state)NONE;
 }
 
-// @address 0x3b66c0 ??1s_network_base_memory_globals@@QAA@XZ
+// @address 0x3ccad8 ??1s_network_base_memory_globals@@QAA@XZ
 s_network_base_memory_globals::~s_network_base_memory_globals()
 {
-    // match: 0x3b66c0: teardown loads the global into r31 before the watcher vptr store; a generic this stays in r29.
+    // match: 0x3ccad8: teardown loads the global into r31 before the watcher vptr store; a generic this stays in r29.
     __assume(this == &network_base_memory_globals);
 }
 
@@ -495,12 +495,12 @@ typedef char network_memory_globals_types_offset[(sizeof(void *) != 4 || ((offse
 
 static __forceinline c_network_link network_memory_create_link(s_network_base_memory_globals *globals)
 {
-    // match: 0x3b63e0: specialize the receiver before the first statistics stores; using the incoming this shortens the constructor by 84 bytes.
+    // match: 0x3cc7f8: specialize the receiver before the first statistics stores; using the incoming this shortens the constructor by 84 bytes.
     __assume(globals == &network_base_memory_globals);
     return c_network_link();
 }
 
-// @address 0x3b63e0 ??0s_network_base_memory_globals@@QAA@XZ
+// @address 0x3cc7f8 ??0s_network_base_memory_globals@@QAA@XZ
 s_network_base_memory_globals::s_network_base_memory_globals()
     : link(network_memory_create_link(this))
 {
@@ -556,7 +556,7 @@ static __forceinline void network_memory_publish_interfaces(
     *session_parameter_types = &network_base_memory_globals.session_parameter_types;
 }
 
-// @address 0x3b67a0 network_memory_initialize
+// @address 0x3ccbb8 network_memory_initialize
 extern "C" bool network_memory_initialize(c_network_link **, c_network_message_type_collection **, c_network_message_gateway **,
     c_network_message_handler **, c_network_observer **, c_network_session **, c_network_session_manager **,
     c_network_session_parameter_type_collection **) {

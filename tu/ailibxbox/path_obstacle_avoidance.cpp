@@ -47,9 +47,9 @@
 #include "physics/havok_component_class.h"
 #include "math/projection_math.h"
 #include "math/integer_math.h"
-// @address 0x575d28 ?heap_down@@YAXPAUobstacle_path@@F@Z
-// @address 0x5761c8 path_new
-// @address 0xc92d8 ?actor_test_ignorable_obstacles@@YA_NJPBUobstacles@@F_NPBTreal_point3d@@Vc_sector_ref@@PBTreal_vector3d@@MMPAJPAF@Z
+// @address 0x58faf0 ?heap_down@@YAXPAUobstacle_path@@F@Z
+// @address 0x58ff90 path_new
+// @address 0xd90f8 ?actor_test_ignorable_obstacles@@YA_NJPBUobstacles@@F_NPBTreal_point3d@@Vc_sector_ref@@PBTreal_vector3d@@MMPAJPAF@Z
 
 
 struct obstacles;
@@ -64,7 +64,7 @@ union real_vector3d;
 
 
 
-// match: 0x196b98: tuned against the old c_flags_no_init::set (a named `mask` local); 7 words differ without it.
+// match: 0x1a6b08: tuned against the old c_flags_no_init::set (a named `mask` local); 7 words differ without it.
 // A member function, as the old set was: a free function taking the flags by pointer or reference leaves 1 word.
 struct c_obstacle_disc_flags : c_flags_no_init<long, short, 16>
 {
@@ -149,7 +149,7 @@ extern "C" bool path_new(obstacle_path *path, const obstacles *o, bool flag, flo
 }
 
 bool actor_test_ignorable_obstacles(long actor, struct obstacles const *obs, short type, bool test, union real_point3d const *point,
-    // match: 0xc92d8: without __restrict on object the *object store moves above the obstacle->flags lhz/extsh and object stays in r9 across it.
+    // match: 0xd90f8: without __restrict on object the *object store moves above the obstacle->flags lhz/extsh and object stays in r9 across it.
     class c_sector_ref sector, union real_vector3d const *direction, float radius, float height, long *__restrict object, short *flags)
 {
     bool result = false;
@@ -193,7 +193,7 @@ static __forceinline bool path_obstacle_avoidance_heap_insert(obstacle_path *pat
     }
     return false;
 }
-// @address 0x575e38 ?path_add_step@@YAFPAUobstacle_path@@PBTreal_point3d@@Vc_sector_ref@@F_N3FMF@Z
+// @address 0x58fc00 ?path_add_step@@YAFPAUobstacle_path@@PBTreal_point3d@@Vc_sector_ref@@F_N3FMF@Z
 short path_add_step(obstacle_path *path, const real_point3d *point, c_sector_ref sector, short obstacle_index, bool side, bool turning_point, short disc_index,
     float base_cost, short parent_index)
 {
@@ -271,7 +271,7 @@ short path_add_step(obstacle_path *path, const real_point3d *point, c_sector_ref
     return result;
 }
 
-// @address 0x577480 ?path_find@@YA_NPBUpath_state@@PAUobstacle_path@@_NPBUobstacles@@MPBTreal_point3d@@Vc_sector_ref@@45F222@Z
+// @address 0x591248 ?path_find@@YA_NPBUpath_state@@PAUobstacle_path@@_NPBUobstacles@@MPBTreal_point3d@@Vc_sector_ref@@45F222@Z
 bool path_find(const path_state *path_state, obstacle_path *path, bool flag, const obstacles *o, float radius, const real_point3d *start,
     c_sector_ref start_sector, const real_point3d *goal, c_sector_ref goal_sector, short projection_axis, bool projection_sign, bool partial,
     bool skip_flagged)
@@ -397,7 +397,7 @@ static __forceinline float path_obstacle_avoidance_marker_distance(const object_
 }
 
 // 0x196b98 obstacle_object_test
-// @address 0x196b98 path_obstacle_avoidance_add_object_discs
+// @address 0x1a6b08 path_obstacle_avoidance_add_object_discs
 extern "C" bool path_obstacle_avoidance_add_object_discs(long actor_index, long object_index, s_obstacle_profile *profile,
     short projection_axis, bool projection_sign, obstacles *obstacle_list, obstacles *ignorable_obstacle_list)
 {
@@ -757,14 +757,14 @@ static __forceinline void path_obstacle_avoidance_inverse_project_point3d(const 
 }
 
 
-// match: 0x576740: the typed vector projection rewrite changes one FMA operand pair.
+// match: 0x590508: the typed vector projection rewrite changes one FMA operand pair.
 static __forceinline real_vector3d *inverse_project_vector3d(const real_vector3d *vector, short projection, bool sign, real_vector3d *result)
 {
     return (real_vector3d *)inverse_project_point3d((const real_point3d *)vector, projection, sign, (real_point3d *)result);
 }
 
 
-// @address 0x576438 ?path_add_turning_point_step@@YAFPAUobstacle_path@@FPBTreal_point3d@@FG_N2@Z
+// @address 0x590200 ?path_add_turning_point_step@@YAFPAUobstacle_path@@FPBTreal_point3d@@FG_N2@Z
 short path_add_turning_point_step(obstacle_path *path, short step_index, const real_point3d *point, short structure_bsp_index,
     unsigned short link_index, bool clockwise, bool flag)
 {
@@ -804,7 +804,7 @@ short path_add_turning_point_step(obstacle_path *path, short step_index, const r
 }
 
 
-// @address 0x576740 ?path_add_steps@@YAFPAUobstacle_path@@FF@Z
+// @address 0x590508 ?path_add_steps@@YAFPAUobstacle_path@@FF@Z
 short path_add_steps(obstacle_path *path, short step_index, short seed_disc_index)
 {
     short steps_added = 0;
@@ -941,7 +941,7 @@ static __forceinline void path_iterate_step_failed(obstacle_path *path, short st
     } while (step_index != -1);
 }
 
-// @address 0x576e08 ?path_iterate@@YA_NPAUobstacle_path@@_N@Z
+// @address 0x590bd0 ?path_iterate@@YA_NPAUobstacle_path@@_N@Z
 bool path_iterate(obstacle_path *path, bool partial)
 {
     short step_index = path_iterate_heap_pop(path);

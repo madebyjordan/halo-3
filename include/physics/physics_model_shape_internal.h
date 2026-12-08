@@ -21,7 +21,7 @@ public:
     {
         initialize_tag_shape_reference_count_and_user_data(this, user_data);
     }
-    // match: 0x1c00b8: the tag-owned shape destructor is unreachable.
+    // match: 0x1cff48: the tag-owned shape destructor is unreachable.
     virtual ~c_sphere_shape() { __assume(0); }
 };
 
@@ -36,7 +36,7 @@ public:
     {
         initialize_tag_shape_reference_count_and_user_data(this, user_data);
     }
-    // match: 0x1c00a8: the tag-owned shape destructor is unreachable.
+    // match: 0x1cff38: the tag-owned shape destructor is unreachable.
     virtual ~c_capsule_shape() { __assume(0); }
 };
 
@@ -51,7 +51,7 @@ public:
     {
         initialize_tag_shape_reference_count_and_user_data(this, 0);
     }
-    // match: 0x1c0098: the tag-owned shape destructor is unreachable.
+    // match: 0x1cff28: the tag-owned shape destructor is unreachable.
     virtual ~c_multi_sphere_shape() { __assume(0); }
 };
 
@@ -65,7 +65,7 @@ public:
         m_rotated_vertices.m_data = rotated_vertices;
         m_plane_equations.m_data = plane_equations;
     }
-    // match: 0x1c01a0: the tag-owned shape destructor is unreachable.
+    // match: 0x1d0030: the tag-owned shape destructor is unreachable.
     virtual ~c_convex_vertices_shape() { __assume(0); }
 };
 
@@ -82,7 +82,7 @@ public:
         initialize_tag_shape_reference_count_and_user_data(this, user_data);
         m_child_info.m_data = child_info;
     }
-    // match: 0x1c01b0: the tag-owned shape destructor is unreachable.
+    // match: 0x1d0040: the tag-owned shape destructor is unreachable.
     virtual ~c_list_shape() { __assume(0); }
 };
 
@@ -93,7 +93,7 @@ public:
     {
         initialize_tag_shape_reference_count_and_user_data(this, user_data);
     }
-    // match: 0x1c0180: the tag-owned shape destructor is unreachable.
+    // match: 0x1d0010: the tag-owned shape destructor is unreachable.
     virtual ~c_box_shape() { __assume(0); }
 };
 
@@ -104,7 +104,7 @@ public:
     {
         initialize_tag_shape_reference_count_and_user_data(this, user_data);
     }
-    // match: 0x1c0190: the tag-owned shape destructor is unreachable.
+    // match: 0x1d0020: the tag-owned shape destructor is unreachable.
     virtual ~c_triangle_shape() { __assume(0); }
 };
 
@@ -132,7 +132,7 @@ struct c_mopp_bv_tree_shape : phys_bvh_tree_shape {
 class c_transform_shape : public phys_convex_offset_shape {
 public:
     c_transform_shape(phys_fixup_tag flag, long data, phys_shape *shape);
-    // match: 0x1c0170: the tag-owned shape destructor is unreachable.
+    // match: 0x1d0000: the tag-owned shape destructor is unreachable.
     virtual ~c_transform_shape() { __assume(0); }
 };
 

@@ -31,12 +31,12 @@
 #include "game/multiplayer_runtime_globals.h"
 #include "objects/object_definitions.h"
 #include "game/player_access.h"
-// @address 0x2ed458 ?multiplayer_object_calculate_boundary_geometry@@YAXPAUs_multiplayer_object_boundary_geometry_data@@J@Z
-// @address 0x351c40 ?multiplayer_get_spawn_object_position_and_facing_vectors@@YAXJPATreal_point3d@@PATreal_vector3d@@1@Z
-// @address 0x351d30 ?point_in_multiplayer_object_boundary@@YA_NPBTreal_point3d@@PBUs_multiplayer_object_boundary_geometry_data@@@Z
-// @address 0x351e38 ?player_in_multiplayer_object_boundary@@YA_NJPBUs_multiplayer_object_boundary_geometry_data@@@Z
-// @address 0x352080 ?multiplayer_object_calculate_boundary_geometry_from_properties@@YAXJPBUs_multiplayer_object_properties@@PAUs_multiplayer_object_boundary_geometry_data@@_N@Z
-// @address 0x352288 ?multiplayer_object_calculate_box_boundary_geometry@@YAXPBUs_multiplayer_object_properties@@PAUs_multiplayer_object_boundary_geometry_data@@@Z
+// @address 0x302da8 ?multiplayer_object_calculate_boundary_geometry@@YAXPAUs_multiplayer_object_boundary_geometry_data@@J@Z
+// @address 0x367b18 ?multiplayer_get_spawn_object_position_and_facing_vectors@@YAXJPATreal_point3d@@PATreal_vector3d@@1@Z
+// @address 0x367c08 ?point_in_multiplayer_object_boundary@@YA_NPBTreal_point3d@@PBUs_multiplayer_object_boundary_geometry_data@@@Z
+// @address 0x367d10 ?player_in_multiplayer_object_boundary@@YA_NJPBUs_multiplayer_object_boundary_geometry_data@@@Z
+// @address 0x367f58 ?multiplayer_object_calculate_boundary_geometry_from_properties@@YAXJPBUs_multiplayer_object_properties@@PAUs_multiplayer_object_boundary_geometry_data@@_N@Z
+// @address 0x368160 ?multiplayer_object_calculate_box_boundary_geometry@@YAXPBUs_multiplayer_object_properties@@PAUs_multiplayer_object_boundary_geometry_data@@@Z
 
 template<typename t_enum, typename t_storage, long k_minimum, long k_maximum>
 static __forceinline bool multiplayer_game_objects_enum_in_range(const c_enum<t_enum, t_storage, k_minimum, k_maximum> &value)
@@ -54,7 +54,7 @@ static __forceinline bool multiplayer_game_objects_flags_valid(const c_flags_no_
     return ((unsigned long)flags.get_unsafe() & ~mask) == 0;
 }
 
-// @rdata 0x8202490c
+// @rdata 0x8202496c
 static const float multiplayer_game_objects_boundary_size_epsilon = 0.0001f;
 
 void multiplayer_object_calculate_boundary_geometry(s_multiplayer_object_boundary_geometry_data *out_geometry_data, long target_object_index)
@@ -89,7 +89,7 @@ void multiplayer_object_calculate_boundary_geometry(s_multiplayer_object_boundar
     }
 }
 
-// @address 0x351830 ?initialize_from_object_definition_and_scenario_placement@s_multiplayer_object_properties@@QAAXJPBUs_multiplayer_object_properties_definition@@PBUs_scenario_multiplayer_object_properties@@@Z
+// @address 0x367708 ?initialize_from_object_definition_and_scenario_placement@s_multiplayer_object_properties@@QAAXJPBUs_multiplayer_object_properties_definition@@PBUs_scenario_multiplayer_object_properties@@@Z
 void s_multiplayer_object_properties::initialize_from_object_definition_and_scenario_placement(long definition_index,
     const s_multiplayer_object_properties_definition *definition,
     const s_scenario_multiplayer_object_properties *placement)
@@ -175,7 +175,7 @@ void s_multiplayer_object_properties::initialize_from_object_definition_and_scen
     validate_and_report(definition_index);
 }
 
-// @address 0x351b40 ?validate_and_report@s_multiplayer_object_properties@@QAAXJ@Z
+// @address 0x367a18 ?validate_and_report@s_multiplayer_object_properties@@QAAXJ@Z
 void s_multiplayer_object_properties::validate_and_report(long definition_index)
 {
     const bool &flags_valid = multiplayer_game_objects_flags_valid(flags);

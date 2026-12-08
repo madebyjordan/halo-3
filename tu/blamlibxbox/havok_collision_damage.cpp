@@ -91,13 +91,13 @@ struct s_havok_collision_damage_game_cache {
   float impulse;
   c_global_material_type material_type;
 };
-// @address 0x74b910 g_havok_monitor_globals
-// @address 0x7f4310 g_object_marker_globals
-// @address 0x11df680 game_globals
-// @address 0x8c425b havok_collision_damage_disabled
+// @address 0x76b940 g_havok_monitor_globals
+// @address 0x815390 g_object_marker_globals
+// @address 0x1201e80 game_globals
+// @address 0x8e62b3 havok_collision_damage_disabled
 bool havok_collision_damage_disabled;
 
-// @address 0x261d50 havok_collision_damage_collect_objects
+// @address 0x273140 havok_collision_damage_collect_objects
 extern "C" void havok_collision_damage_collect_objects(int object_index, int *indices)
 {
   s_object_header *header = object_header_get(object_index);
@@ -123,7 +123,7 @@ extern "C" void havok_collision_damage_collect_objects(int object_index, int *in
   }
 }
 
-// @address 0x2618f0 havok_collision_damage_apply_absolute_to_hierarchy
+// @address 0x272ce0 havok_collision_damage_apply_absolute_to_hierarchy
 extern "C" void havok_collision_damage_apply_absolute_to_hierarchy(const s_collision_damage_definition *collision_damage,
     const real_point3d *point, long object_index, float impulse, c_global_material_type material_type, float speed, float relative_speed,
     long damage_owner_object_index)
@@ -136,7 +136,7 @@ extern "C" void havok_collision_damage_apply_absolute_to_hierarchy(const s_colli
         collision_damage, point, indices[i + 1], impulse, material_type, speed, relative_speed, false, damage_owner_object_index);
 }
 
-// @address 0x261e38 havok_collision_damage_can_damage_objects
+// @address 0x273228 havok_collision_damage_can_damage_objects
 extern "C" bool havok_collision_damage_can_damage_objects(long object_index1, long object_index2)
 {
   bool result = true;
@@ -174,7 +174,7 @@ extern "C" bool havok_collision_damage_can_damage_objects(long object_index1, lo
   return result;
 }
 
-// @address 0x261fa0 havok_collision_damage_test_biped_state
+// @address 0x273390 havok_collision_damage_test_biped_state
 extern "C" bool havok_collision_damage_test_biped_state(long object_index)
 {
   s_object_header *header = object_header_get(object_index);
@@ -189,7 +189,7 @@ extern "C" bool havok_collision_damage_test_biped_state(long object_index)
 
 static __forceinline object_datum *havok_collision_damage_get_object_datum(long object_index)
 {
-  // match: 0x260f70: the header table read directly; object_get_and_verify_type() here swaps one fmuls operand pair
+  // match: 0x272360: the header table read directly; object_get_and_verify_type() here swaps one fmuls operand pair
   return (object_datum *)((s_object_header *)object_header_data->data)[datum_index_to_absolute_index(object_index)].datum;
 }
 
@@ -203,12 +203,12 @@ static __forceinline s_game_globals *havok_collision_damage_get_game_globals()
   return ((s_game_globals *)global_game_globals);
 }
 
-// @rdata 0x82022838
+// @rdata 0x82022894
 static const float k_havok_collision_damage_scale = 0.05f;
 
 // 0x262000 (dev name ?havok_collision_damage_collision_damage_definition_get@@YA_NJPAUs_collision_damage_definition@@@Z)
-// @address 0x262000 havok_collision_damage_collision_damage_definition_get
-// match: 0x262000: pointer __restrict qualifier prevents alias reload
+// @address 0x2733f0 havok_collision_damage_collision_damage_definition_get
+// match: 0x2733f0: pointer __restrict qualifier prevents alias reload
 extern "C" bool havok_collision_damage_collision_damage_definition_get(long object_index, s_collision_damage_definition *__restrict out)
 {
   object_datum *datum = havok_collision_damage_get_object_datum(object_index);
@@ -258,20 +258,20 @@ extern "C" bool havok_collision_damage_collision_damage_definition_get(long obje
 }
 
 // TU-owned .rdata scalars.
-// @rdata 0x82022dc0
+// @rdata 0x82022e1c
 static const float k_havok_collision_damage_rounding = 0.5f;
-// @rdata 0x82022dbc
+// @rdata 0x82022e18
 static const float k_havok_collision_damage_contact_duration = 0.1f;
-// @rdata 0x82029c6c
+// @rdata 0x8202a1c4
 static const float k_havok_collision_damage_keyframe_duration = 0.125f;
-// @rdata 0x820242d8
+// @rdata 0x82024334
 static const float k_havok_collision_damage_reconnect_duration = 2.0f;
-// @rdata 0x82033840
+// @rdata 0x82033e3c
 static const float k_havok_collision_damage_keyframe_penetration = -0.125f;
-// @rdata 0x8203384c
+// @rdata 0x82033e48
 static const float k_havok_collision_damage_environment_penetration = -0.075f;
 
-// @address 0x262298 havok_collision_damage_compute_multiplier
+// @address 0x273688 havok_collision_damage_compute_multiplier
 extern "C" float havok_collision_damage_compute_multiplier(int tag_index, int object_index, float fraction, bool *full_out)
 {
   s_damage_effect_definition *definition = (s_damage_effect_definition *)tag_get(0, tag_index);
@@ -289,7 +289,7 @@ extern "C" float havok_collision_damage_compute_multiplier(int tag_index, int ob
   *full_out = full;
   if (!full) {
 #if defined(_XBOX) && !defined(__clang__)
-    // match: 0x262298: 0.05f and 0.0001f load off one 0x820221fc GPR base (literals: separate lis per load)
+    // match: 0x273688: 0.05f and 0.0001f load off one 0x820221fc GPR base (literals: separate lis per load)
     float minimum = (maximum_body_vitality + maximum_shield_vitality) * k_real_constant_pool_one[399];
 #else
     float minimum = (maximum_body_vitality + maximum_shield_vitality) * 0.05f;
@@ -301,7 +301,7 @@ extern "C" float havok_collision_damage_compute_multiplier(int tag_index, int ob
     return result;
   float divisor = scale * fraction;
 #if defined(_XBOX) && !defined(__clang__)
-  // match: 0x262298: 0.0001f loads off the 0x820221fc GPR base shared with 0.05f
+  // match: 0x273688: 0.0001f loads off the 0x820221fc GPR base shared with 0.05f
   if (divisor <= k_real_constant_pool_one[2500])
 #else
   if (divisor <= 0.0001f)
@@ -317,7 +317,7 @@ typedef char collision_damage_rigid_body_size[(sizeof(void *) != 4 || ((sizeof(c
 typedef char collision_damage_component_size[(sizeof(void *) != 4 || ((sizeof(c_havok_component) == 0x90))) ? 1 : -1];
 typedef char collision_damage_component_bodies_offset[(offsetof(c_havok_component, m_rigid_bodies) == 0x20) ? 1 : -1];
 
-// match: 0x260f70: preserve the inline validated-index boundary; the shared getter has a strong owner in objects.cpp.
+// match: 0x272360: preserve the inline validated-index boundary; the shared getter has a strong owner in objects.cpp.
 static __forceinline short havok_collision_damage_controlling_rigid_body_index(const c_havok_component *component)
 {
   long result;
@@ -354,7 +354,7 @@ static __forceinline unsigned char damage_reporting_info_build(unsigned char typ
   return (unsigned char)((type << 2) | modifier);
 }
 
-// @address 0x260bc8
+// @address 0x271fb8
 bool havok_collision_damage_apply_breakable_surface_damage(long object_index, s_havok_contact_point_reference havok_contact_point_reference,
     s_breakable_surface_damage_cache *breakable_surface_damage_cache)
 {
@@ -483,7 +483,7 @@ static __forceinline bool havok_collision_damage_test_physics_flag(unsigned long
   return result;
 }
 
-// @address 0x261998
+// @address 0x272d88
 bool havok_collision_damage_apply_absolute_damage(const s_collision_damage_definition *collision_damage, const real_point3d *point,
     long object_index, float impulse, c_global_material_type material_type, float speed, float relative_speed, bool damage_owner_valid,
     long damage_owner_object_index)
@@ -535,7 +535,7 @@ bool havok_collision_damage_apply_absolute_damage(const s_collision_damage_defin
   return result;
 }
 
-// match: 0x260f70: keep the unit-private squared-magnitude expression; the shared helper loses a schedule tie here.
+// match: 0x272360: keep the unit-private squared-magnitude expression; the shared helper loses a schedule tie here.
 static __forceinline float havok_collision_damage_magnitude_squared3d(const real_vector3d *vector)
 {
   return ((vector->i * vector->i) + vector->j * vector->j) + vector->k * vector->k;
@@ -589,7 +589,7 @@ static __forceinline float havok_collision_damage_calculate_multiplier(long dama
 static const float k_havok_collision_damage_slow_speed = 1.5f;
 static const float k_havok_collision_damage_death_acceleration = 1.6f;
 
-// @address 0x260f70 havok_collision_damage_apply_impact_damage
+// @address 0x272360 havok_collision_damage_apply_impact_damage
 extern "C" bool havok_collision_damage_apply_impact_damage(const s_collision_damage_definition *collision_damage, const
     s_collision_damage_definition *other_collision_damage,
     const real_point3d *point, long object_index, float speed, const real_vector3d *velocity_direction, const real_vector3d *normal,
@@ -617,7 +617,7 @@ extern "C" bool havok_collision_damage_apply_impact_damage(const s_collision_dam
       velocity = *other_havok_component->get_rigid_body_pre_simulation_linear_velocity(0);
       float velocity_magnitude = square_root(havok_collision_damage_magnitude_squared3d(&velocity));
       if (speed >= 0.001f) {
-        // match: 0x260f70: first-reference order preserves the projection multiply-add operands.
+        // match: 0x272360: first-reference order preserves the projection multiply-add operands.
         float projection_scale = 0.0f;
         const float normal_j = normal->j;
         float dot = normal->i * velocity.i + (normal_j * velocity.j + normal->k * velocity.k);
@@ -739,7 +739,7 @@ extern "C" bool havok_collision_damage_apply_impact_damage(const s_collision_dam
   }
   return result;
 }
-// @address 0x260e70 havok_collision_damage_apply_impact_to_hierarchy
+// @address 0x272260 havok_collision_damage_apply_impact_to_hierarchy
 extern "C" void havok_collision_damage_apply_impact_to_hierarchy(const s_collision_damage_definition *collision_damage, const
     s_collision_damage_definition *other_collision_damage,
     const real_point3d *position, long object_index, float speed, const real_vector3d *normal, const real_vector3d *velocity,
@@ -831,7 +831,7 @@ static __forceinline void havok_collision_damage_set_physics_flag(unsigned long 
     *flags &= ~FLAG(23);
 }
 
-// @address 0x108628 havok_collision_damage_update_object
+// @address 0x1184f0 havok_collision_damage_update_object
 extern "C" void havok_collision_damage_update_object(long object_index, long havok_component_index)
 {
   c_havok_component *havok_component_a = havok_collision_damage_get_havok_component(havok_component_index);

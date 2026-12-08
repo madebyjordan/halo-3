@@ -1,6 +1,6 @@
 // blamlibxbox/game_save.obj: from the records 0x1195b0 0x243300 0x243348 0x243388 0x2436a8 0x243748 0x243760
 // @flags /TP /O2 /Oc
-// @address 0x11df718 g_game_save_globals
+// @address 0x1201f18 g_game_save_globals
 #include "game/game_save_globals.h"
 #include "game/game_save_allocator.h"
 #include "memory/tls_data_arrays.h"
@@ -45,29 +45,29 @@ void game_save_initialize(void)
             ->reserve_memory("game save globals", 0, 24, 0);
 }
 
-// @address 0x5bec98 ?game_save_dispose@@YAXXZ
+// @address 0x233de8 ?game_save_dispose@@YAXXZ
 void game_save_dispose(void)
 {
 }
 
-// @address 0x243348 ?game_save_initialize_for_new_map@@YAXXZ
+// @address 0x253ef8 ?game_save_initialize_for_new_map@@YAXXZ
 void game_save_initialize_for_new_map(void)
 {
     s_game_save_globals *globals = g_game_save_globals;
     memset(globals, 0, sizeof(*globals));
-    // match: 0x243348: volatile keeps stw r11,14h(r10) first; without it stw r8,0(r10) hoists above both -1 stores
+    // match: 0x253ef8: volatile keeps stw r11,14h(r10) first; without it stw r8,0(r10) hoists above both -1 stores
     *(volatile long *)&globals->dangerous_object_index = -1;
     globals->last_save_time = -1;
-    // match: 0x243348: volatile keeps stw r8,0(r10) last; without it the state=0 store hoists above both -1 stores
+    // match: 0x253ef8: volatile keeps stw r8,0(r10) last; without it the state=0 store hoists above both -1 stores
     *(volatile long *)&globals->state = 0;
 }
 
-// @address 0x5bec98 ?game_save_dispose_from_old_map@@YAXXZ
+// @address 0x233de8 ?game_save_dispose_from_old_map@@YAXXZ
 void game_save_dispose_from_old_map(void)
 {
 }
 
-// @address 0x2436a8 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
+// @address 0x254258 ?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z
 template<>
 void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_game_save_globals_allocator>::reserve_memory(
@@ -103,7 +103,7 @@ void t_restricted_allocation_manager<1,static_cast<void (*)(void *)>(0),static_c
 }
 
 
-// @address 0x243388 ?game_safe_to_save_internal@@YA_N_N@Z
+// @address 0x253f38 ?game_safe_to_save_internal@@YA_N_N@Z
 bool game_safe_to_save_internal(bool unused)
 {
     bool result = true;
@@ -167,7 +167,7 @@ bool game_safe_to_save_internal(bool unused)
 static __forceinline bool cinematic_in_progress()
 {
     bool result = false;
-    // match: 0x1195b0: an ordered pointer test against null keeps the unsigned compare.
+    // match: 0x129478: an ordered pointer test against null keeps the unsigned compare.
     if (tls_cinematic_globals() > static_cast<s_cinematic_globals_definition *>(0))
         result = tls_cinematic_globals()->in_progress;
     return result;
@@ -187,7 +187,7 @@ static __forceinline void main_save_map()
     main_globals.reset_requested = true;
 }
 
-// @address 0x1195b0
+// @address 0x129478
 void game_save_update(void)
 {
     bool cancel = false;

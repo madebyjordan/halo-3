@@ -1,8 +1,8 @@
 // hkinternal/hkGeomHull.obj: from the records 0x6b3500 0x6b3580 0x6b3650 0x6b3a00 0x6b3a70 0x6b3b88
 // @compiler xdk5632
 // @flags /TP /O2 /Oc
-// @address 0x6b3500 ?init_from_vertex@phys_geom_hull@@QAAXH@Z
-// @address 0x6b3580 ?init_from_edge@phys_geom_hull@@QAAXHH@Z
+// @address 0x6c9820 ?init_from_vertex@phys_geom_hull@@QAAXH@Z
+// @address 0x6c98a0 ?init_from_edge@phys_geom_hull@@QAAXHH@Z
 #include "phys/phys_geom_hull.h"
 void phys_geom_hull::init_from_vertex(int vertex)
 {
@@ -28,14 +28,14 @@ void phys_geom_hull::init_from_edge(int vertex0, int vertex1)
     m_hull_edges.array_push_back(second_edge);
 }
 
-// @address 0x6b3a00 ??0phys_geom_hull@@QAA@XZ
+// @address 0x6c9d20 ??0phys_geom_hull@@QAA@XZ
 phys_geom_hull::phys_geom_hull()
     : m_vertex_base(0)
 {
     m_hull_edges.set_array_size(0);
 }
 
-// @address 0x6b3b88 ?is_valid_topology@phys_geom_hull@@QAA?AVphys_bool@@XZ
+// @address 0x6c9ea8 ?is_valid_topology@phys_geom_hull@@QAA?AVphys_bool@@XZ
 phys_bool phys_geom_hull::is_valid_topology()
 {
     phys_geom_edge *edge_base = m_hull_edges.m_data;
@@ -69,7 +69,7 @@ phys_bool phys_geom_hull::is_valid_topology()
     return result;
 }
 
-// @address 0x6b3650 ?init_from_triangle@phys_geom_hull@@QAAXHHH@Z
+// @address 0x6c9970 ?init_from_triangle@phys_geom_hull@@QAAXHHH@Z
 void phys_geom_hull::init_from_triangle(int v0, int v1, int v2)
 {
     m_hull_edges.m_size = 0;
@@ -141,7 +141,7 @@ void phys_geom_hull::init_from_triangle(int v0, int v1, int v2)
     }
 }
 
-// @address 0x6b3a70 ?visit_next_and_mirror_edges@phys_geom_hull@@QAAXPAVphys_geom_edge@@@Z
+// @address 0x6c9d90 ?visit_next_and_mirror_edges@phys_geom_hull@@QAAXPAVphys_geom_edge@@@Z
 void phys_geom_hull::visit_next_and_mirror_edges(phys_geom_edge *edge)
 {
     phys_geom_edge *base = m_hull_edges.begin();

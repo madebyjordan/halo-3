@@ -1,5 +1,5 @@
 // graphicslibxbox/camera_fx_settings.obj: from the records 0x16ae48 0x16b4b8 0x16b908 0x16ba68 0x16bc40 0x44d620 0x44d630 0x44d678 0x44d6d0 0x44d778 0x44d7d8 0x44d958 0x44dab8
-// @address 0x11df6e0 camera_fx_globals
+// @address 0x1201ee0 camera_fx_globals
 // @flags /TP /O2 /Oc
 #include "render/camera_fx_globals_types.h"
 __declspec(thread) s_camera_fx_globals *camera_fx_globals;
@@ -9,8 +9,8 @@ __declspec(thread) s_camera_fx_globals *camera_fx_globals;
 #include "render/screen_postprocess.h"
 #include "camera/camera_fx_settings.h"
 #include "camera/cinematic_lightmap_shadow.h"
-// @address 0x44d7d8 ?animate_global_exposure_modifier@@YAXPAUs_global_modifier@@M@Z
-// @address 0x44dab8 ?get_max_historic_exposure@c_exposure@@QAAMM@Z
+// @address 0x4645f0 ?animate_global_exposure_modifier@@YAXPAUs_global_modifier@@M@Z
+// @address 0x4648d0 ?get_max_historic_exposure@c_exposure@@QAAMM@Z
 #include <float.h>
 #include "memory/tls_globals.h"
 #include <math.h>
@@ -36,10 +36,10 @@ extern "C" unsigned int port_vk_frame_rate();
 #include "render/camera_fx_settings_types.h"
 
 
-// @address 0x8c4839 g_cinematic_lightmap_shadow_enabled
+// @address 0x8e6895 g_cinematic_lightmap_shadow_enabled
 unsigned char g_cinematic_lightmap_shadow_enabled;
 
-// @address 0x73a170 ?g_HDR_target_stops@c_camera_fx_values@@2MA
+// @address 0x75a170 ?g_HDR_target_stops@c_camera_fx_values@@2MA
 float c_camera_fx_values::g_HDR_target_stops = 7.0f;
 
 #ifndef MIN
@@ -61,7 +61,7 @@ static __forceinline void camera_fx_settings_update_exposure_buffer(c_exposure &
         exposure.next_index = 0;
 }
 
-// @address 0x16b4b8 ?calculate_new_value@s_real_exposure_parameter@c_camera_fx_settings@@QBAXAAVc_exposure@@KMMMM@Z
+// @address 0x17b530 ?calculate_new_value@s_real_exposure_parameter@c_camera_fx_settings@@QBAXAAVc_exposure@@KMMMM@Z
 void c_camera_fx_settings::s_real_exposure_parameter::calculate_new_value(c_exposure &exposure, unsigned long flags,
     float target, float adjustment, float minimum, float maximum) const
 {
@@ -146,7 +146,7 @@ static __forceinline float camera_fx_settings_apply_global_exposure(const s_came
     float blended = (1.0f - globals->current_b) * current + globals->current_a * globals->current_b;
     return (blended + globals->exposure_offset - offset) * scale + offset;
 }
-// @address 0x16ae48 ?update@c_camera_fx_values@@QAAPBUs_real_exposure_parameter@c_camera_fx_settings@@PBV3@PBUstructure_camera_fx_palette_entry@@00M@Z
+// @address 0x17aec0 ?update@c_camera_fx_values@@QAAPBUs_real_exposure_parameter@c_camera_fx_settings@@PBV3@PBUstructure_camera_fx_palette_entry@@00M@Z
 const c_camera_fx_settings::s_real_exposure_parameter *c_camera_fx_values::update(
     const c_camera_fx_settings *base, const structure_camera_fx_palette_entry *palette, const c_camera_fx_settings *c,
     const c_camera_fx_settings *d, float value)
@@ -222,7 +222,7 @@ const c_camera_fx_settings::s_real_exposure_parameter *c_camera_fx_values::updat
     return exposure;
 }
 
-// match: 0x15efc8: inline lets cl expand this into geometry_sampling_get_lightmap_probe and
+// match: 0x16f038: inline lets cl expand this into geometry_sampling_get_lightmap_probe and
 // render_objects_decode_lightprobe; plain, both keep the calls and grow 8 bytes
 #if defined(_XBOX) && !defined(__clang__)
 inline float half_to_real(unsigned short half)
@@ -298,19 +298,19 @@ inline float c_camera_fx_settings::s_real_parameter::calculate_new_value(float c
     return limited_change + current_value;
 }
 
-// @address 0x44d620 camera_fx_set_globals_address
+// @address 0x464438 camera_fx_set_globals_address
 extern "C" void camera_fx_set_globals_address(void *value)
 {
     camera_fx_globals = (s_camera_fx_globals *)value;
 }
 
-// @address 0x44d630 camera_fx_allocate_globals
+// @address 0x464448 camera_fx_allocate_globals
 extern "C" void camera_fx_allocate_globals(void)
 {
     camera_fx_globals = (s_camera_fx_globals *)g_camera_fx_globals_allocator.reserve_memory("scripted exposure globals", 0, sizeof(s_camera_fx_globals), 0);
 }
 
-// @address 0x44d678 camera_fx_initialize_globals
+// @address 0x464490 camera_fx_initialize_globals
 extern "C" void camera_fx_initialize_globals(void)
 {
     camera_fx_globals->flags = 0;
@@ -328,7 +328,7 @@ extern "C" void camera_fx_initialize_globals(void)
     camera_fx_globals->hold_ticks = 0;
 }
 
-// @address 0x44d6d0 camera_fx_animate_exposure
+// @address 0x4644e8 camera_fx_animate_exposure
 extern "C" void camera_fx_animate_exposure(float start_a, float target_a, float start_b, float target_b, float duration_seconds)
 {
     camera_fx_globals->flags |= 4;
@@ -340,7 +340,7 @@ extern "C" void camera_fx_animate_exposure(float start_a, float target_a, float 
     camera_fx_globals->end_time = camera_fx_globals->start_time + (long)ceilf((float)tls_game_time_globals()->ticks_per_second * duration_seconds);
 }
 
-// @address 0x44d778 camera_fx_set_exposure
+// @address 0x464590 camera_fx_set_exposure
 extern "C" void camera_fx_set_exposure(float scale)
 {
     camera_fx_globals->exposure_offset = -scale;
@@ -407,7 +407,7 @@ static __forceinline void camera_fx_settings_init_color(c_camera_fx_settings::s_
     p->green = 1.0f;
     p->blue = 1.0f;
 }
-// @address 0x44d958 camera_fx_settings_initialize
+// @address 0x464770 camera_fx_settings_initialize
 extern "C" void camera_fx_settings_initialize(c_camera_fx_settings *s, bool enabled)
 {
     unsigned short flags = 1;

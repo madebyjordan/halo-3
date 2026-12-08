@@ -44,22 +44,22 @@
 struct s_unit_scripting_request : action_request {
     __forceinline s_unit_scripting_request() { memset(this, 0, sizeof(*this)); }
 };
-// @address 0x2dd450 unit_scripting_set_component_flag_8_evaluate
-// @address 0x35a958 ?unit_scripting_set_maximum_vitality@@YAXJMM@Z
-// @address 0x35a9c0 ?unit_scripting_list_set_maximum_vitality@@YAXJMM@Z
-// @address 0x35ad08 ?unit_scripting_list_set_object_flag_40000@@YAXJ_N@Z
-// @address 0x35ae78 ?unit_scripting_list_set_object_flag_8000@@YAXJ@Z
-// @address 0x35af70 ?unit_scripting_set_component_flag_8@@YAXJ_N@Z
-// @address 0x35b010 ?unit_scripting_start_user_animation_list@@YA_NJJJ_N@Z
-// @address 0x35b190 ?unit_scripting_vehicle_test_seat@@YA_NJJJ@Z
-// @address 0x35b280 ?unit_scripting_vehicle_test_seat_list@@YA_NJJJ@Z
-// @address 0x35b478 ?unit_scripting_enter_vehicle@@YAXJJJ@Z
-// @address 0x35b5e8 ?unit_scripting_exit_vehicle2@@YAXJF@Z
+// @address 0x2f2da0 unit_scripting_set_component_flag_8_evaluate
+// @address 0x370838 ?unit_scripting_set_maximum_vitality@@YAXJMM@Z
+// @address 0x3708a0 ?unit_scripting_list_set_maximum_vitality@@YAXJMM@Z
+// @address 0x370be8 ?unit_scripting_list_set_object_flag_40000@@YAXJ_N@Z
+// @address 0x370d58 ?unit_scripting_list_set_object_flag_8000@@YAXJ@Z
+// @address 0x370e50 ?unit_scripting_set_component_flag_8@@YAXJ_N@Z
+// @address 0x370ef0 ?unit_scripting_start_user_animation_list@@YA_NJJJ_N@Z
+// @address 0x371070 ?unit_scripting_vehicle_test_seat@@YA_NJJJ@Z
+// @address 0x371160 ?unit_scripting_vehicle_test_seat_list@@YA_NJJJ@Z
+// @address 0x371358 ?unit_scripting_enter_vehicle@@YAXJJJ@Z
+// @address 0x3714c8 ?unit_scripting_exit_vehicle2@@YAXJF@Z
 
-// @address 0x35b870 ?vehicle_scripting_load_magic@@YAFJJJ@Z
-// @address 0x35bae0 ?unit_scripting_magic_melee_attack@@YAXXZ
-// @address 0x35bbb0 ?unit_start_user_animation@@YA_NJJJ_N@Z
-// @address 0x35bc40 ?unit_start_user_animation_relative@@YA_NJJJ_NJ@Z
+// @address 0x371750 ?vehicle_scripting_load_magic@@YAFJJJ@Z
+// @address 0x3719c0 ?unit_scripting_magic_melee_attack@@YAXXZ
+// @address 0x371a90 ?unit_start_user_animation@@YA_NJJJ_N@Z
+// @address 0x371b20 ?unit_start_user_animation_relative@@YA_NJJJ_NJ@Z
 
 
 
@@ -152,7 +152,7 @@ void unit_scripting_list_set_maximum_vitality(long list_index, float maximum_bod
 }
 
 
-// @address 0x35ac18 unit_scripting_list_set_current_vitality
+// @address 0x370af8 unit_scripting_list_set_current_vitality
 extern "C" void unit_scripting_list_set_current_vitality(long list_index, float current_body, float current_shield)
 {
     long iterator;
@@ -556,7 +556,7 @@ bool unit_start_user_animation_relative(long unit_index, long animation, long fl
         return false;
     }
 }
-// @address 0x35aae8 ?unit_scripting_set_current_vitality@@YAXJMM@Z
+// @address 0x3709c8 ?unit_scripting_set_current_vitality@@YAXJMM@Z
 void unit_scripting_set_current_vitality(long unit_index, float body_vitality, float shield_vitality)
 {
     if (unit_index != -1)

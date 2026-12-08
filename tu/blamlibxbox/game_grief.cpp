@@ -19,15 +19,15 @@
 #include "interface/user_interface_controller_globals.h"
 #include "game/game_variant_inline.h"
 #include "memory/datum_index.h"
-// @address 0x7e86cc g_game_grief_globals
+// @address 0x80974c g_game_grief_globals
 game_grief_timers g_game_grief_globals;
 
-// @address 0x80608 GetTickCount
-// @address 0x807a0 ?game_is_cooperative@@YA_NXZ
-// @address 0x119d60 global_preferences_get_ejection_count
-// @address 0x119cd8 ?global_preferences_get_betrayal_count@@YAJXZ
-// @address 0x19f6e8 global_preferences_set_betrayal_count
-// @address 0x46fc30 ?user_interface_controller_update_network_properties@@YAXW4e_controller_index@@@Z
+// @address 0x90608 GetTickCount
+// @address 0x907a0 ?game_is_cooperative@@YA_NXZ
+// @address 0x129c28 global_preferences_get_ejection_count
+// @address 0x129ba0 ?global_preferences_get_betrayal_count@@YAJXZ
+// @address 0x1af658 global_preferences_set_betrayal_count
+// @address 0x486ba8 ?user_interface_controller_update_network_properties@@YAXW4e_controller_index@@@Z
 
 static inline game_options *game_grief_options_get()
 {
@@ -39,7 +39,7 @@ static inline bool game_grief_betrayal_booting_enabled(const c_game_variant *var
     return _rotl(variant->social_options_flags, 31) & 1;
 }
 
-// @address 0x222f78 ?game_grief_initialize@@YAXXZ
+// @address 0x233b20 ?game_grief_initialize@@YAXXZ
 void game_grief_initialize(void)
 {
     memset(&g_game_grief_globals, 0, offsetof(game_grief_timers, reprieve_time));
@@ -47,12 +47,12 @@ void game_grief_initialize(void)
     memset(g_game_grief_globals.player_betrayed, 0, sizeof(g_game_grief_globals.player_betrayed));
 }
 
-// @address 0x5bec98 ?game_grief_dispose@@YAXXZ
+// @address 0x233de8 ?game_grief_dispose@@YAXXZ
 void game_grief_dispose(void)
 {
 }
 
-// @address 0x222fa0 ?game_grief_reset_betrayals@@YAXXZ
+// @address 0x233b48 ?game_grief_reset_betrayals@@YAXXZ
 void game_grief_reset_betrayals(void)
 {
     g_game_grief_globals.reprieve_time = 0;
@@ -61,7 +61,7 @@ void game_grief_reset_betrayals(void)
     }
 }
 
-// @address 0x222fc8 ?game_grief_record_betrayal@@YAXJ@Z
+// @address 0x233b70 ?game_grief_record_betrayal@@YAXJ@Z
 void game_grief_record_betrayal(long player_index)
 {
     if (!game_is_cooperative()) {
@@ -77,7 +77,7 @@ void game_grief_record_betrayal(long player_index)
     }
 }
 
-// @address 0x223098 game_grief_can_boot_betrayer
+// @address 0x233c40 game_grief_can_boot_betrayer
 extern "C" bool game_grief_can_boot_betrayer(long)
 {
     bool result = false;

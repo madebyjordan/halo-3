@@ -1,7 +1,7 @@
 // hkmath/hkMotionState.obj: from the records 0x702b18
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x702b18 ?init_motion_state@phys_motion_state@@QAAXABVphys_vec4@@ABVphys_quat@@@Z
+// @address 0x718ce0 ?init_motion_state@phys_motion_state@@QAAXABVphys_vec4@@ABVphys_quat@@@Z
 #define PHYS_CONFIG_SIMD 1
 
 

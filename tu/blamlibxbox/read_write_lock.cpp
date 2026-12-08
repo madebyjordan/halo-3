@@ -1,8 +1,8 @@
 // blamlibxbox/read_write_lock.obj: from the records 0x21c560 0x21c5d8 0x21c690
 // @flags /TP /O2 /Oc
-// @address 0x21c560 ?setup@c_read_write_lock@@QAAXW4e_critical_sections@@W4e_synchronization_semaphore@@@Z
-// @address 0x21c5d8 ?write_lock@c_read_write_lock@@QAAXXZ
-// @address 0x21c690 ?write_unlock@c_read_write_lock@@QAAXXZ
+// @address 0x22d0a8 ?setup@c_read_write_lock@@QAAXW4e_critical_sections@@W4e_synchronization_semaphore@@@Z
+// @address 0x22d120 ?write_lock@c_read_write_lock@@QAAXXZ
+// @address 0x22d1d8 ?write_unlock@c_read_write_lock@@QAAXXZ
 #include "multithreading/read_write_lock.h"
 #include "multithreading/synchronization.h"
 #include "multithreading/synchronization_types.h"

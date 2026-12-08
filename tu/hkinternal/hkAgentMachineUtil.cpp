@@ -1,8 +1,8 @@
 // hkinternal/hkAgentMachineUtil.obj: from the records 0x691980 0x691a68 0x691bc8
 // @flags /TP /O2 /Oc
-// @address 0x691980 ?gather_batch_agent_stats@phys_agent_machine_util@@SAXABUphys_batch_agent_track@@PAVphys_statistics_collector@@@Z
-// @address 0x691bc8 ?gather_contact_manager_stats@phys_agent_machine_util@@SAXABUphys_pair_agent_track@@PAVphys_statistics_collector@@@Z
-// @address 0x691a68 ?gather_pair_agent_stats@phys_agent_machine_util@@SAXABUphys_pair_agent_track@@PAVphys_statistics_collector@@@Z
+// @address 0x6a7ca0 ?gather_batch_agent_stats@phys_agent_machine_util@@SAXABUphys_batch_agent_track@@PAVphys_statistics_collector@@@Z
+// @address 0x6a7ee8 ?gather_contact_manager_stats@phys_agent_machine_util@@SAXABUphys_pair_agent_track@@PAVphys_statistics_collector@@@Z
+// @address 0x6a7d88 ?gather_pair_agent_stats@phys_agent_machine_util@@SAXABUphys_pair_agent_track@@PAVphys_statistics_collector@@@Z
 #include "phys/phys_statistics_collector.h"
 #include "phys/phys_agent_machine_util.h"
 #include "phys/phys_batch_agent_track.h"

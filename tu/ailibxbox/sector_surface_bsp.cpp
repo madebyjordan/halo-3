@@ -31,7 +31,7 @@ static __forceinline real_plane3d *sector_surface_bsp_get_plane_from_designator(
     return plane;
 }
 
-// @address 0xb2258 ?sector_bsp2d_traverse@@YAJPBUpathfinding_data@@PBUcollision_bsp@@JPBUs_tag_block@@PBTreal_point3d@@PBUreal_matrix4x3@@@Z
+// @address 0xc2040 ?sector_bsp2d_traverse@@YAJPBUpathfinding_data@@PBUcollision_bsp@@JPBUs_tag_block@@PBTreal_point3d@@PBUreal_matrix4x3@@@Z
 long sector_bsp2d_traverse(const pathfinding_data *data, const collision_bsp *bsp, long index, const s_tag_block *block,
     const real_point3d *point, const real_matrix4x3 *matrix)
 {
@@ -56,7 +56,7 @@ long sector_bsp2d_traverse(const pathfinding_data *data, const collision_bsp *bs
     return result;
 }
 
-// @address 0xb2420 ?recursive_traverse_sector_bsp2d_node@@YAJPBUpathfinding_data@@JPBTreal_point2d@@@Z
+// @address 0xc2208 ?recursive_traverse_sector_bsp2d_node@@YAJPBUpathfinding_data@@JPBTreal_point2d@@@Z
 long recursive_traverse_sector_bsp2d_node(const pathfinding_data *data, long node_index, const real_point2d *point)
 {
     if (node_index != -1 && (node_index & FLAG(31)) != 0)

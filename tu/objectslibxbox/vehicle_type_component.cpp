@@ -7,12 +7,12 @@
 #include "objects/object_datum.h"
 #include "units/vehicle_types.h"
 #include "cseries/cseries.h"
-// @address 0xf12a0 ?is_e_braking@c_vehicle_type_component@@QAA_NJ@Z
-// @address 0x195998 ?should_override_deactivation@c_vehicle_type_component@@QAA_NJ@Z
-// @address 0x353ac8 vehicle_get_auto_control
-// @address 0xa9548 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
-// @address 0x366800 ?vehicle_compute_throttle1d@@YAMJ@Z
-// @address 0x3665f0 ?vehicle_scale_gravity_for_friction_point_vehicle@@YAXJPBTreal_vector3d@@PAT1@M@Z
+// @address 0x101168 ?is_e_braking@c_vehicle_type_component@@QAA_NJ@Z
+// @address 0x1a5908 ?should_override_deactivation@c_vehicle_type_component@@QAA_NJ@Z
+// @address 0x3699a0 vehicle_get_auto_control
+// @address 0xb9328 ?vehicle_get_type@@YA?AW4e_vehicle_type@@J@Z
+// @address 0x37c6e8 ?vehicle_compute_throttle1d@@YAMJ@Z
+// @address 0x37c4d8 ?vehicle_scale_gravity_for_friction_point_vehicle@@YAXJPBTreal_vector3d@@PAT1@M@Z
 #include "math/real_math.h"
 #include "objects/objects.h"
 #include "units/vehicle_type_component.h"
@@ -98,7 +98,7 @@ __forceinline bool c_vehicle_type_chopper::should_override_deactivation(long obj
     return (unsigned char)engine.gear != 255 || vehicle_compute_throttle1d(object_index) != 0.0f;
 }
 
-// @address 0xdc5b8 ?kills_riders_at_terminal_velocity@c_vehicle_type_component@@QAA_NJ@Z
+// @address 0xec408 ?kills_riders_at_terminal_velocity@c_vehicle_type_component@@QAA_NJ@Z
 bool c_vehicle_type_component::kills_riders_at_terminal_velocity(long object_index)
 {
     bool kills_riders = false;
@@ -135,13 +135,13 @@ bool c_vehicle_type_component::kills_riders_at_terminal_velocity(long object_ind
         kills_riders = get_type_chopper()->kills_riders_at_terminal_velocity(object_index);
         break;
     default:
-        // match: 0xdc5b8: unreachable hint omits dead branch check
+        // match: 0xec408: unreachable hint omits dead branch check
         __assume(0);
     }
     return kills_riders;
 }
 
-// @address 0xf1b88 ?update_physics@c_vehicle_type_component@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
+// @address 0x101a50 ?update_physics@c_vehicle_type_component@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
 void c_vehicle_type_component::update_physics(long vehicle_index, s_havok_vehicle_physics_instance *instance)
 {
     e_vehicle_type type = vehicle_get_type(vehicle_index);
@@ -176,7 +176,7 @@ void c_vehicle_type_component::update_physics(long vehicle_index, s_havok_vehicl
         get_type_chopper()->update_physics(vehicle_index, instance);
         break;
     default:
-        // match: 0xf1b88: unreachable hint omits dead branch check
+        // match: 0x101a50: unreachable hint omits dead branch check
         __assume(0);
     }
     vehicle_try_to_join_local_physics(vehicle_index, instance);
@@ -219,7 +219,7 @@ bool c_vehicle_type_component::compute_function_value(long vehicle_index, long f
         result = get_type_chopper()->compute_function_value(vehicle_index, function, value, active);
         break;
     default:
-        // match: 0xdc638: __assume(0) omits the cmplwi-9/bgt bounds check before the jump table
+        // match: 0xec488: __assume(0) omits the cmplwi-9/bgt bounds check before the jump table
         __assume(0);
     }
     return result;
@@ -271,7 +271,7 @@ bool c_vehicle_type_component::should_override_deactivation(long object_index)
         should_override = get_type_chopper()->should_override_deactivation(object_index);
         break;
     default:
-        // match: 0x195998: __assume(0) omits the cmplwi-9/bgt bounds check and the should_override stack spill
+        // match: 0x1a5908: __assume(0) omits the cmplwi-9/bgt bounds check and the should_override stack spill
         __assume(0);
     }
     return should_override;
@@ -309,7 +309,7 @@ static __forceinline void vehicle_type_component_mantis_adjust_gravity(c_vehicle
         add_vectors3d(&perpendicular, &parallel, gravity);
     }
 }
-// @address 0x195c50 ?adjust_gravity@c_vehicle_type_component@@QAAXJPATreal_vector3d@@@Z
+// @address 0x1a5bc0 ?adjust_gravity@c_vehicle_type_component@@QAAXJPATreal_vector3d@@@Z
 void c_vehicle_type_component::adjust_gravity(long index, real_vector3d *gravity)
 {
     switch (vehicle_get_type(index)) {
@@ -320,12 +320,12 @@ void c_vehicle_type_component::adjust_gravity(long index, real_vector3d *gravity
     case _vehicle_type_turret: break;
     case _vehicle_type_mantis: vehicle_type_component_mantis_adjust_gravity(get_type_mantis(), index, gravity); break;
     case _vehicle_type_vtol: case _vehicle_type_chopper: case _vehicle_type_guardian: break;
-    // match: 0x195c50: __assume(0) omits the cmplwi-6/bgt bounds check and keeps the 10-entry jump table
+    // match: 0x1a5bc0: __assume(0) omits the cmplwi-6/bgt bounds check and keeps the 10-entry jump table
     default: __assume(0);
     }
 }
 
-// @address 0x3538e0 ?deplete_function_variables@c_vehicle_type_component@@QAAXJ@Z
+// @address 0x3697b8 ?deplete_function_variables@c_vehicle_type_component@@QAAXJ@Z
 void c_vehicle_type_component::deplete_function_variables(long object_index)
 {
     e_vehicle_type vehicle_type;
@@ -386,7 +386,7 @@ void c_vehicle_type_component::deplete_function_variables(long object_index)
         vehicle_degrade_variable(&get_type_chopper()->engine.rpm);
         vehicle_degrade_variable(&get_type_chopper()->wheel_position);
         return;
-    // match: 0x3538e0: unreachable hint omits dead branch check
+    // match: 0x3697b8: unreachable hint omits dead branch check
     default: __assume(0);
     }
 }
@@ -403,13 +403,13 @@ extern "C" s_vehicle_auto_control *vehicle_get_auto_control(void *storage, long 
     }
     return result;
 }
-// @address 0x79dcf0 k_human_plane_control_limit_fallback
+// @address 0x7bdd38 k_human_plane_control_limit_fallback
 // The two fallback initializers must be spelled differently: identical
 // spellings merge into one symbol, and a plain literal lands in .rdata.
 extern "C" {
 const float k_human_plane_control_limit_fallback = 2.0f * k_pi;
 }
-// @address 0xf0bd0 ?update_control@c_vehicle_type_human_plane@@QAAXJ@Z
+// @address 0x100a98 ?update_control@c_vehicle_type_human_plane@@QAAXJ@Z
 void c_vehicle_type_human_plane::update_control(long index)
 {
     vehicle_datum *vehicle = ((vehicle_datum *)object_get_and_verify_type(index, _object_mask_vehicle));
@@ -424,12 +424,12 @@ void c_vehicle_type_human_plane::update_control(long index)
     float step = PIN(m_control - m_smoothed_control, -limit, limit);
     m_smoothed_control = step * scale + m_smoothed_control;
 }
-// @address 0x79dcf4 k_alien_scout_control_limit_fallback
+// @address 0x7bdd3c k_alien_scout_control_limit_fallback
 // Spelling differs from k_human_plane_control_limit_fallback on purpose (see above).
 extern "C" {
 const float k_alien_scout_control_limit_fallback = k_pi * 2.0f;
 }
-// @address 0x371320 ?update_control@c_vehicle_type_alien_scout@@QAAXJ@Z
+// @address 0x387240 ?update_control@c_vehicle_type_alien_scout@@QAAXJ@Z
 void c_vehicle_type_alien_scout::update_control(long index)
 {
     vehicle_datum *vehicle = ((vehicle_datum *)object_get_and_verify_type(index, _object_mask_vehicle));
@@ -472,7 +472,7 @@ __forceinline void c_vehicle_type_vtol::update_control(long vehicle_index)
     m_steering = vehicle_update_control_classic(vehicle_index, &vehicle->object.forward, &vehicle->object.up, throttle.i, throttle.j,
         &steering, turning, 0, 0, false, false, &m_turn_position, 0, 0);
 }
-// @address 0xdc348 ?update_control@c_vehicle_type_component@@QAAXJ@Z
+// @address 0xec198 ?update_control@c_vehicle_type_component@@QAAXJ@Z
 void c_vehicle_type_component::update_control(long object_index)
 {
     e_vehicle_type type = vehicle_get_type(object_index);
@@ -508,22 +508,22 @@ void c_vehicle_type_component::update_control(long object_index)
         get_type_chopper()->update_control(object_index);
         break;
     default:
-        // match: 0xdc348: unreachable hint omits dead branch check
+        // match: 0xec198: unreachable hint omits dead branch check
         __assume(0);
     }
 }
 
-// @rdata 0x8203ac90..0x8203aca0
+// @rdata 0x8203b290..0x8203b2a0
 static const float vehicle_type_component_argb_white[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 // @rdata-end
 const real_argb_color *objects_get_default_argb_white()
 {
     return (const real_argb_color *)vehicle_type_component_argb_white;
 }
-// @rdata 0x8202251c
+// @tu0-rdata 0x8202251c
 static const float k_vehicle_type_component_zero = 0.0f;
 static __forceinline const float &vehicle_type_component_reset_zero() { return k_vehicle_type_component_zero; }
-// @address 0x3535b8 ?reset@c_vehicle_type_component@@QAAXJ@Z
+// @address 0x369490 ?reset@c_vehicle_type_component@@QAAXJ@Z
 void c_vehicle_type_component::reset(long object_index)
 {
     m_type = (signed char)vehicle_get_type(object_index);
@@ -641,7 +641,7 @@ void c_vehicle_type_component::reset(long object_index)
         return;
     }
     default:
-        // match: 0x3535b8: unreachable hint omits dead branch check
+        // match: 0x369490: unreachable hint omits dead branch check
         __assume(0);
     }
 }

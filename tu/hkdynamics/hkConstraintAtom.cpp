@@ -1,11 +1,11 @@
 // hkdynamics/hkConstraintAtom.obj: from the records 0x65e058 0x65e068 0x65e080 0x65e118 0x65e120 0x65e160 0x65e240 0x65e288 0x65e2d0 0x65e328
 // @flags /TP /O2
-// @address 0x65e058 ?phys_bridge_atom_call_data@@YAXPAVphys_constraint_data@@ABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
-// @address 0x65e160 ?collision_response_end_callback@phys_soft_contact_modifier_atom@@QAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
-// @address 0x65e2d0 ?add_modifier_info@phys_modifier_atom@@QBAHAAUphys_constraint_info@@@Z
-// @address 0x65e068 ?init@phys_bridge_atom@@QAAXPAVphys_constraint_data@@@Z
-// @address 0x65e118 ?collision_response_end_callback@phys_mass_changer_atom@@QAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
-// @address 0x65e120 ?collision_response_begin_callback@phys_soft_contact_modifier_atom@@QAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x674378 ?phys_bridge_atom_call_data@@YAXPAVphys_constraint_data@@ABVphys_constraint_query_in@@AAVphys_constraint_query_out@@@Z
+// @address 0x674480 ?collision_response_end_callback@phys_soft_contact_modifier_atom@@QAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x6745f0 ?add_modifier_info@phys_modifier_atom@@QBAHAAUphys_constraint_info@@@Z
+// @address 0x674388 ?init@phys_bridge_atom@@QAAXPAVphys_constraint_data@@@Z
+// @address 0x674438 ?collision_response_end_callback@phys_mass_changer_atom@@QAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x674440 ?collision_response_begin_callback@phys_soft_contact_modifier_atom@@QAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
 #include "phys/phys_simple_constraint_util.h"
 #include <ppcintrinsics.h>
 #include <vectorintrinsics.h>
@@ -16,7 +16,7 @@
 #include "phys/phys_atom.h"
 class phys_constraint_data;
 struct phys_atom;
-// @address 0x7ceb30 g_phys_soft_contact_body_vels
+// @address 0x7efbb0 g_phys_soft_contact_body_vels
 
 
 
@@ -32,7 +32,7 @@ void phys_bridge_atom::init(phys_constraint_data *data)
     m_build_jacobian_func = &phys_bridge_atom_call_data;
 }
 
-// @address 0x65e080 ?collision_response_begin_callback@phys_mass_changer_atom@@QAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x6743a0 ?collision_response_begin_callback@phys_mass_changer_atom@@QAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
 void phys_mass_changer_atom::collision_response_begin_callback(const phys_contact_point &, phys_simple_constraint_init_input &agent_body_a,
     phys_body_vel &, phys_simple_constraint_init_input &agent_body_b, phys_body_vel &)
 {
@@ -82,7 +82,7 @@ void phys_soft_contact_modifier_atom::collision_response_end_callback(const phys
 }
 
 
-// @address 0x65e240 ?collision_response_begin_callback@phys_moving_surface_atom@@QAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x674560 ?collision_response_begin_callback@phys_moving_surface_atom@@QAAXABVphys_contact_point@@AAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
 void phys_moving_surface_atom::collision_response_begin_callback(const phys_contact_point &contact, phys_simple_constraint_init_input &,
     phys_body_vel &, phys_simple_constraint_init_input &, phys_body_vel &velocity_b)
 {
@@ -94,7 +94,7 @@ void phys_moving_surface_atom::collision_response_begin_callback(const phys_cont
     velocity_b.m_lin_parts.add4(velocity);
 }
 
-// @address 0x65e288 ?collision_response_end_callback@phys_moving_surface_atom@@QAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
+// @address 0x6745a8 ?collision_response_end_callback@phys_moving_surface_atom@@QAAXABVphys_contact_point@@MAAUphys_simple_constraint_init_input@@AAUphys_body_vel@@12@Z
 void phys_moving_surface_atom::collision_response_end_callback(const phys_contact_point &contact, float,
     phys_simple_constraint_init_input &, phys_body_vel &, phys_simple_constraint_init_input &, phys_body_vel &velocity_b)
 {
@@ -122,7 +122,7 @@ int phys_modifier_atom::add_modifier_info(phys_constraint_info &info) const
     return result;
 }
 
-// @address 0x65e328 ?add_all_modifier_info@phys_modifier_atom@@SAHPAU1@AAUphys_constraint_info@@@Z
+// @address 0x674648 ?add_all_modifier_info@phys_modifier_atom@@SAHPAU1@AAUphys_constraint_info@@@Z
 int phys_modifier_atom::add_all_modifier_info(phys_modifier_atom *modifier, phys_constraint_info &info)
 {
     int atom_callback_req = 0;

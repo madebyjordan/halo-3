@@ -14,9 +14,9 @@
 #include "interface/controller_inline.h"
 #include "scenario/scenario.h"
 // @flags /TP /O2 /Oc
-// @address 0x2251c k_real_zero_storage
-// @address 0x11401e8 g_controller_globals
-// @address 0x96e058 ?g_level_globals@@3Us_levels_globals@@A
+// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x119cb88 g_controller_globals
+// @address 0x9900b8 ?g_level_globals@@3Us_levels_globals@@A
 #include "interface/c_gui_screen_widget.h"
 #include "interface/c_gui_list_item_widget.h"
 #include "interface/gui_data.h"
@@ -205,7 +205,7 @@ bool c_gui_gametype_category_datasource::get_integer_value(long element_handle, 
 
 
 
-// @address 0x4ad988 ?get_text_value@c_gui_gametype_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
+// @address 0x4c5708 ?get_text_value@c_gui_gametype_category_datasource@@UAA_NJJPAV?$c_static_wchar_string@$0EAA@@@@Z
 bool c_gui_gametype_category_datasource::get_text_value(long element_handle, long value_name, c_static_wchar_string<1024> *text)
 {
     c_static_wchar_string_1024 *value = (c_static_wchar_string_1024 *)text;
@@ -245,7 +245,7 @@ static __forceinline unsigned long start_menu_game_editor_milliseconds()
 class c_controller_input_message;
 class c_dialog_result_message;
 
-// @address 0x284d70 ?load_progress_ui@c_start_menu_game_editor@@IAA_NW4e_controller_index@@PAUs_file_reference@@@Z
+// @address 0x2961c0 ?load_progress_ui@c_start_menu_game_editor@@IAA_NW4e_controller_index@@PAUs_file_reference@@@Z
 bool c_start_menu_game_editor::load_progress_ui(e_controller_index controller_index, s_file_reference *reference)
 {
     bool success = false;
@@ -265,7 +265,7 @@ static __forceinline c_map_variant *start_menu_game_editor_game_variant() { retu
 static __forceinline const wchar_t *start_menu_game_editor_variant_name(const c_map_variant *variant) { return variant->m_metadata.name; }
 static __forceinline c_content_catalogue *start_menu_game_editor_catalogue(int controller) { return &content_catalogues().catalogues[controller]; }
 
-// @address 0x4ad220 start_menu_game_editor_request_save_variant
+// @address 0x4c4fa0 start_menu_game_editor_request_save_variant
 extern "C" void start_menu_game_editor_request_save_variant(c_start_menu_game_editor *p0, const c_controller_input_message *p1)
 {
     c_content_catalogue *catalogue = start_menu_game_editor_catalogue(p1->m_controller);
@@ -301,7 +301,7 @@ extern "C" {
 
 }
 
-// @address 0x4ad310 start_menu_game_editor_begin_save_variant
+// @address 0x4c5090 start_menu_game_editor_begin_save_variant
 extern "C" void start_menu_game_editor_begin_save_variant(c_start_menu_game_editor *editor, int controller_index)
 {
     wchar_t variant_description[128];
@@ -340,7 +340,7 @@ extern "C" void start_menu_game_editor_begin_save_variant(c_start_menu_game_edit
     }
 }
 
-// @address 0x4ad848 start_menu_game_editor_post_progress_message
+// @address 0x4c55c8 start_menu_game_editor_post_progress_message
 extern "C" void start_menu_game_editor_post_progress_message(c_start_menu_game_editor *editor, e_controller_index controller)
 {
     void *memory = user_interface_malloc_tracked(sizeof(c_load_in_progress_screen_message), 0, 0);
@@ -356,7 +356,7 @@ extern "C" void start_menu_game_editor_post_progress_message(c_start_menu_game_e
     }
 }
 
-// @address 0x4b7c78 start_menu_game_editor_update_loading_message
+// @address 0x4cfa08 start_menu_game_editor_update_loading_message
 extern "C" void start_menu_game_editor_update_loading_message(s_gui_start_menu_hq_screenshots_submenu *editor, bool loading, bool *message_active)
 {
     if (!loading)
@@ -391,12 +391,12 @@ extern "C" void start_menu_game_editor_update_loading_message(s_gui_start_menu_h
         *message_active = editor->timestamp != -1 || editor->message_shown_time != -1;
 }
 
-// @address 0x50f70 ??_7c_start_menu_game_editor@@6B@
-// @address 0x4a8838 ??_Ec_start_menu_game_editor@@UAAPAXI@Z
-// @address 0x4a8838 ??_Gc_start_menu_game_editor@@UAAPAXI@Z
-// @address 0x42d380 ?controller_event_should_go_to_parent@c_start_menu_game_editor@@MAA_NPBVc_controller_input_message@@@Z
+// @address 0x51750 ??_7c_start_menu_game_editor@@6B@
+// @address 0x4a91a8 ??_Ec_start_menu_game_editor@@UAAPAXI@Z
+// @address 0x4a91a8 ??_Gc_start_menu_game_editor@@UAAPAXI@Z
+// @address 0x55a910 ?controller_event_should_go_to_parent@c_start_menu_game_editor@@MAA_NPBVc_controller_input_message@@@Z
 
-// @address 0x4ab780 ??0c_start_menu_game_editor@@QAA@J@Z
+// @address 0x4c3398 ??0c_start_menu_game_editor@@QAA@J@Z
 c_start_menu_game_editor::c_start_menu_game_editor(long name) :
     c_start_menu_pane_screen_widget(name, NONE),
     m_operation(0),
@@ -422,14 +422,14 @@ c_start_menu_game_editor::c_start_menu_game_editor(long name) :
     m_automatic_button_key = _string_id_a_confirm_b_cancel;
 }
 
-// @address 0x4ab8a0 ?initialize@c_start_menu_game_editor@@UAAXXZ
+// @address 0x4c34b8 ?initialize@c_start_menu_game_editor@@UAAXXZ
 void c_start_menu_game_editor::initialize()
 {
     c_gui_screen_widget::initialize();
     add_game_tag_parser(new(0, 0, _ui_allocation_marker_dummy) c_magic_string_game_tag_parser(L"<lobby-privacy", this, parse_lobby_privacy));
 }
 
-// @address 0x4ab160 ?submenu_invoked@c_start_menu_game_editor@@UAAXPAVc_gui_list_widget@@@Z
+// @address 0x4c4f28 ?submenu_invoked@c_start_menu_game_editor@@UAAXPAVc_gui_list_widget@@@Z
 void c_start_menu_game_editor::submenu_invoked(c_gui_list_widget *list)
 {
     if (list->m_name == _start_menu_string_change_teams)
@@ -446,11 +446,11 @@ void c_start_menu_game_editor::submenu_invoked(c_gui_list_widget *list)
 
 extern "C" {
 
-// @address 0x51040 ??_7c_gui_gametype_category_datasource@@6B@
+// @address 0x51820 ??_7c_gui_gametype_category_datasource@@6B@
 
 }
 
-// @address 0x4ab928 ?initialize_datasource@c_start_menu_game_editor@@UAAXXZ
+// @address 0x4c3540 ?initialize_datasource@c_start_menu_game_editor@@UAAXXZ
 void c_start_menu_game_editor::initialize_datasource()
 {
     c_gui_screen_widget::initialize_datasource();
@@ -522,7 +522,7 @@ void c_start_menu_game_editor::initialize_datasource()
 }
 
 
-// @address 0x4abd30 start_menu_game_editor_build_map_variant_file
+// @address 0x4c39d8 start_menu_game_editor_build_map_variant_file
 extern "C" void start_menu_game_editor_build_map_variant_file(c_start_menu_game_editor *screen,
     s_blffile_map_variant *file, const wchar_t *name, const wchar_t *description, e_map_id map_id,
     const c_map_variant *variant)
@@ -540,7 +540,7 @@ extern "C" void start_menu_game_editor_build_map_variant_file(c_start_menu_game_
 
 
 
-// @address 0x4abdc8 ?update@c_start_menu_game_editor@@UAAXK@Z
+// @address 0x4c3a70 ?update@c_start_menu_game_editor@@UAAXK@Z
 void c_start_menu_game_editor::update(unsigned long current_milliseconds)
 {
     c_gui_data *data = find_data(0x10017, 0);
@@ -577,7 +577,7 @@ void c_start_menu_game_editor::update(unsigned long current_milliseconds)
         start_menu_game_editor_finish_save_variant_as(this);
         break;
     default:
-        // match: 0x4abdc8: __assume(0) omits the switch bound check; removal emits cmplwi r11,3 and renumbers the find_data loop registers
+        // match: 0x4c3a70: __assume(0) omits the switch bound check; removal emits cmplwi r11,3 and renumbers the find_data loop registers
         __assume(0);
     }
     c_start_menu_pane_screen_widget::update(current_milliseconds);
@@ -588,7 +588,7 @@ void c_start_menu_game_editor::update(unsigned long current_milliseconds)
 
 
 
-// @address 0x4ac7d8 ?handle_dialog_result@c_start_menu_game_editor@@UAA_NPBVc_dialog_result_message@@@Z
+// @address 0x4c4480 ?handle_dialog_result@c_start_menu_game_editor@@UAA_NPBVc_dialog_result_message@@@Z
 bool c_start_menu_game_editor::handle_dialog_result(const c_dialog_result_message *message)
 {
     bool handled = c_start_menu_game_multiplayer::handle_leave_game_response(this, message);
@@ -675,11 +675,11 @@ bool c_start_menu_game_editor::handle_dialog_result(const c_dialog_result_messag
 
 
 extern "C" {
-// @address 0x510b0 ??_7c_load_game_editor_variant_screen_message@@6B@
+// @address 0x51890 ??_7c_load_game_editor_variant_screen_message@@6B@
 }
 
 
-// @address 0x4ada80 ?apply_initial_state@c_load_game_editor_variant_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
+// @address 0x4c5800 ?apply_initial_state@c_load_game_editor_variant_screen_message@@UBAXPAVc_gui_screen_widget@@@Z
 void c_load_game_editor_variant_screen_message::apply_initial_state(c_gui_screen_widget *screen) const
 {
     c_gui_screen_alpha_motd_editor *prompt = static_cast<c_gui_screen_alpha_motd_editor *>(screen);
@@ -700,8 +700,8 @@ static __forceinline void start_menu_game_editor_load_variant(c_start_menu_game_
     }
 }
 
-// match: 0x4acae8: direct TLS slot reads preserve the original pointer/index register allocation.
-// @address 0x4acae8 ?handle_list_item_chosen@c_start_menu_game_editor@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
+// match: 0x4c4790: direct TLS slot reads preserve the original pointer/index register allocation.
+// @address 0x4c4790 ?handle_list_item_chosen@c_start_menu_game_editor@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_start_menu_game_editor::handle_list_item_chosen(const c_controller_input_message *message, long list, c_gui_list_item_widget *item, c_gui_data *data)
 {
     bool handled = false;
@@ -874,7 +874,7 @@ bool c_start_menu_game_editor::handle_list_item_chosen(const c_controller_input_
                         case _game_engine_infection: game_engine = _game_engine_territories; break;
                         case 7: game_engine = 4; break;
                         case 0: game_engine = 10; break;
-                        // match: 0x4acae8: unreachable hint omits dead branch check
+                        // match: 0x4c4790: unreachable hint omits dead branch check
                         default: __assume(0);
                         }
                         action.subtype = game_engine;
@@ -913,7 +913,7 @@ extern "C" {
 
 }
 
-// @address 0x4ad4f0 start_menu_game_editor_request_save_variant_as
+// @address 0x4c5270 start_menu_game_editor_request_save_variant_as
 extern "C" void start_menu_game_editor_request_save_variant_as(c_start_menu_game_editor *screen, e_controller_index controller_index)
 {
     wchar_t name[256];
@@ -1012,7 +1012,7 @@ extern "C" {
 
 }
 
-// @address 0x4ac028 start_menu_game_editor_finish_save_variant
+// @address 0x4c3cd0 start_menu_game_editor_finish_save_variant
 extern "C" void start_menu_game_editor_finish_save_variant(c_start_menu_game_editor *screen)
 {
     bool complete = false;
@@ -1067,7 +1067,7 @@ extern "C" {
 }
 
 
-// @address 0x4ac1e0 start_menu_game_editor_finish_save_variant_as
+// @address 0x4c3e88 start_menu_game_editor_finish_save_variant_as
 extern "C" void start_menu_game_editor_finish_save_variant_as(c_start_menu_game_editor *screen)
 {
     bool complete = false;

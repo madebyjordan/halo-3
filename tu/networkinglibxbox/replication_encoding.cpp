@@ -1,16 +1,16 @@
 // networkinglibxbox/replication_encoding.obj: from the records 0x40f268 0x40f458 0x40f690 0x40f9a8 0x40fb00 0x40fc68 0x40fe48 0x40ff80 0x410130
 // @flags /TP /O2 /Oc
 #include "math/real_math.h"
-// @address 0x40ff80 ?player_prediction_compare_identical@@YA_NPBUs_player_prediction@@0@Z
-// @address 0x40f268 ?player_motion_encode@@YAXPAVc_bitstream@@PBUs_player_motion@@@Z
-// @address 0x40f458 ?player_motion_decode@@YA_NPAVc_bitstream@@PAUs_player_motion@@@Z
-// @address 0x40f690 ?player_motion_valid@@YA_NPBUs_player_motion@@@Z
-// @address 0x40f9a8 ?predicted_aim_assist_encode@@YAXPAVc_bitstream@@PBUs_player_predicted_aim_assist@@@Z
-// @address 0x40fb00 ?predicted_aim_assist_decode@@YA_NPAVc_bitstream@@PAUs_player_predicted_aim_assist@@@Z
-// @address 0x40fe48 ?player_prediction_decode@@YA_NPAVc_bitstream@@PAUs_player_prediction@@_N@Z
-// @address 0x410130 ?player_prediction_valid@@YA_NPBUs_player_prediction@@@Z
-// @address 0x205af8 ?valid_real_vector3d@@YA_NPBTreal_vector3d@@@Z
-// @address 0x40fc68 ?player_prediction_encode@@YAXPAVc_bitstream@@PBUs_player_prediction@@_N@Z
+// @address 0x426a88 ?player_prediction_compare_identical@@YA_NPBUs_player_prediction@@0@Z
+// @address 0x425d70 ?player_motion_encode@@YAXPAVc_bitstream@@PBUs_player_motion@@@Z
+// @address 0x425f60 ?player_motion_decode@@YA_NPAVc_bitstream@@PAUs_player_motion@@@Z
+// @address 0x426198 ?player_motion_valid@@YA_NPBUs_player_motion@@@Z
+// @address 0x4264b0 ?predicted_aim_assist_encode@@YAXPAVc_bitstream@@PBUs_player_predicted_aim_assist@@@Z
+// @address 0x426608 ?predicted_aim_assist_decode@@YA_NPAVc_bitstream@@PAUs_player_predicted_aim_assist@@@Z
+// @address 0x426950 ?player_prediction_decode@@YA_NPAVc_bitstream@@PAUs_player_prediction@@_N@Z
+// @address 0x426c38 ?player_prediction_valid@@YA_NPBUs_player_prediction@@@Z
+// @address 0x216240 ?valid_real_vector3d@@YA_NPBTreal_vector3d@@@Z
+// @address 0x426770 ?player_prediction_encode@@YAXPAVc_bitstream@@PBUs_player_prediction@@_N@Z
 #include <math.h>
 #include <string.h>
 #include "networking/replication/replication_encoding.h"

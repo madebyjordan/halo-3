@@ -1,5 +1,5 @@
 // ailibxbox/cl_engine.obj: from the records 0xb5da8 0xb70f0 0xb75a0 0xb7b98 0xd4e10 0xd5140 0x4fb860 0x4fba58 0x4fbb30 0x4fbc70 0x4fbd30 0x4fbdf0 0x4fbe40 0x4fbff8 0x4fc080 0x4fc188 0x4fc588 0x4fc878 0x4fcd58 0x4fcf80 0x4fcfb0 0x4fd0e8 0x4fd1b0 0x4fd228 0x4fd378 0x4fd380 0x4fd400 0x4fd490 0x4fd538 0x4fd5d8 0x552d30
-// @address 0x11df694 command_script_data
+// @address 0x1201e94 command_script_data
 #include "hs/hs_thread_deterministic_data.h"
 #include "ai/actor_perception.h"
 #include "ai/actor_type_flood_types.h"
@@ -67,9 +67,9 @@ struct s_role_set {
   short count;
 };
 
-// @address 0x8974cc global_new_state_data
+// @address 0x8b93d4 global_new_state_data
 c_behavior_state *global_new_state_data;
-// @address 0x89785c global_new_behavior
+// @address 0x8b9e70 global_new_behavior
 short *global_new_behavior;
 #if !defined(_XBOX) || defined(__clang__)
 // The image holds this table at rva 0x72fc20, indexed by e_ai_atom.
@@ -105,7 +105,7 @@ s_atom_definition *g_atom_definitions[29] = {
     &g_atom_swarm_from,
 };
 #endif
-// @address 0x72fc98 g_atom_info
+// @address 0x74fc98 g_atom_info
 // pad0 carries the atom index in the high halfword.
 s_atom_info g_atom_info[29] = {
     { 0x00000000, 0, 1 },
@@ -140,12 +140,12 @@ s_atom_info g_atom_info[29] = {
 };
 
 // @flags /TP /O2 /Oc
-// @address 0x4fbc70 ?cs_stack_command_script@@YAJJFJ@Z
-// @address 0x4fbd30 ?cs_queue_command_script@@YAJJFJ@Z
-// @address 0x4fbdf0 ?cs_abort_thread@@YAXJ@Z
-// @address 0x4fd538 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_effect_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
-// @address 0x4fd5d8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_effect_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
-// @address 0x552d30 ?__tls_set_g_command_script_allocator@@YAXPAX@Z
+// @address 0x515ab0 ?cs_stack_command_script@@YAJJFJ@Z
+// @address 0x515b70 ?cs_queue_command_script@@YAJJFJ@Z
+// @address 0x515c30 ?cs_abort_thread@@YAXJ@Z
+// @address 0x517378 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_effect_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x517418 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_effect_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x56cb98 ?__tls_set_g_command_script_allocator@@YAXPAX@Z
 typedef unsigned int uint;
 
 enum e_prop_stimulus;
@@ -189,7 +189,7 @@ static __forceinline void cl_engine_actor_path_clear(long actor_index)
 }
 }
 
-// @address 0x4fbff8 ?actor_allow_vignette@@YA_NJJFPA_N@Z
+// @address 0x515e38 ?actor_allow_vignette@@YA_NJJFPA_N@Z
 bool actor_allow_vignette(long actor_index,long script_index,short priority,bool *blocked)
 {
     bool result=true;
@@ -208,7 +208,7 @@ bool actor_allow_vignette(long actor_index,long script_index,short priority,bool
     return result;
 }
 
-// @address 0x4fcd58 ?cs_helper@@YAFJFP6AFJJPAUcs_command@@PAUs_atom_control@@J@ZJ@Z
+// @address 0x516b98 ?cs_helper@@YAFJFP6AFJJPAUcs_command@@PAUs_atom_control@@J@ZJ@Z
 short cs_helper(long actor_index,short mask,cl_engine_command_function function,long script_index)
 {
     actor_datum *a=datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -250,7 +250,7 @@ short cs_helper(long actor_index,short mask,cl_engine_command_function function,
 }
 
 struct s_atom_info;
-// @address 0x4fcf80 ?cs_control_clear@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x516dc0 ?cs_control_clear@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short cs_control_clear(long actor_index,long script_index,cs_command *command,s_atom_control *control,long argument)
 {
     long *words=(long *)control;
@@ -261,7 +261,7 @@ short cs_control_clear(long actor_index,long script_index,cs_command *command,s_
     return -1;
 }
 
-// @address 0x4fcfb0 ?cs_command_start@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x516df0 ?cs_command_start@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short cs_command_start(long actor_index,long script_index,cs_command *command,s_atom_control *control,long argument)
 {
     s_atom_definition *definition = g_atom_definitions[command->atom_type];
@@ -284,7 +284,7 @@ short cs_command_start(long actor_index,long script_index,cs_command *command,s_
     return result;
 }
 
-// @address 0x4fd1b0 ?cs_command_end@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x516ff0 ?cs_command_end@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short cs_command_end(long actor_index, long script_index, cs_command *command, s_atom_control *control, long argument)
 {
     short type = control->atom_type;
@@ -295,7 +295,7 @@ short cs_command_end(long actor_index, long script_index, cs_command *command, s
     return 0;
 }
 
-// @address 0x4fd378 cs_command_get_status
+// @address 0x5171b8 cs_command_get_status
 extern "C" short cs_command_get_status(long actor_index,long script_index,cs_command *command,s_atom_control *control,long argument)
 {
     return control->status;
@@ -319,7 +319,7 @@ bool valid_point_ref(long point_reference)
     return result;
 }
 
-// match: 0x4fd400: volatile access to the typed script-data address preserves the second reload.
+// match: 0x517240: volatile access to the typed script-data address preserves the second reload.
 
 bool valid_point_set(long point_set_reference)
 {
@@ -385,7 +385,7 @@ __forceinline long command_script_control_clear(long actor_index, long script_in
 }
 }
 
-// @address 0x4fb860 ?command_script_new@@YAJJJJ@Z
+// @address 0x5156a0 ?command_script_new@@YAJJJJ@Z
 long command_script_new(long owner_index, long script_index, long thread_index)
 {
     long command_script_index = datum_new(tls_command_script_data());
@@ -455,7 +455,7 @@ long command_script_new(long owner_index, long script_index, long thread_index)
     return command_script_index;
 }
 
-// @address 0x4fba58 cs_initialize_command
+// @address 0x515898 cs_initialize_command
 cs_command *cs_initialize_command(long owner_index, short type, bool active)
 {
   cs_command *result = 0;
@@ -483,7 +483,7 @@ static __forceinline int cl_engine_object_variant_int(object_datum *object)
     return motor->program;
 }
 }
-// @address 0x4fbe40 cs_remove_command_script
+// @address 0x515c80 cs_remove_command_script
 extern "C" void cs_remove_command_script(long owner_index, long member_index)
 {
     actor_datum *owner = datum_get<actor_datum>(tls_actor_data(), owner_index);
@@ -523,7 +523,7 @@ extern "C" void cs_remove_command_script(long owner_index, long member_index)
     ::datum_delete(tls_command_script_data(), member_index);
 }
 
-// @address 0x4fbb30 ?cs_attach_command_script@@YAJJFJ@Z
+// @address 0x515970 ?cs_attach_command_script@@YAJJFJ@Z
 long cs_attach_command_script(long actor_index, short script_index, long thread_index)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -611,7 +611,7 @@ static __forceinline bool cl_engine_reserve_allowed(long actor_index, long threa
 }
 }
 
-// @address 0x4fc080 ?cs_reserve@@YAJJJ_NF@Z
+// @address 0x515ec0 ?cs_reserve@@YAJJJ_NF@Z
 long cs_reserve(long actor_index, long thread_index, bool mandatory, short priority)
 {
     long script_index = -1;
@@ -632,7 +632,7 @@ long cs_reserve(long actor_index, long thread_index, bool mandatory, short prior
     return script_index;
 }
 
-// @address 0x4fd0e8 ?cs_command_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
+// @address 0x516f28 ?cs_command_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z
 short cs_command_update(long actor_index,long script_index,cs_command *command,s_atom_control *control,long argument)
 {
     short result=control->status;
@@ -650,7 +650,7 @@ short cs_command_update(long actor_index,long script_index,cs_command *command,s
     return result;
 }
 
-// @address 0x4fd228 ?cs_handle_deleted_object@@YAXJJ@Z
+// @address 0x517068 ?cs_handle_deleted_object@@YAXJJ@Z
 void cs_handle_deleted_object(long actor_index, long thread_index)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -685,7 +685,7 @@ void cs_handle_deleted_object(long actor_index, long thread_index)
 
 
 
-// @address 0x4fd490 point_try_and_get_frame
+// @address 0x5172d0 point_try_and_get_frame
 extern "C" bool point_try_and_get_frame(long point_reference, real_point3d *position, real_vector3d *forward, real_vector3d *up)
 {
     bool result = false;
@@ -742,7 +742,7 @@ void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static
 
 
 namespace {
-// match: 0xb5da8: keep the target update expanded at its call site.
+// match: 0xc5b90: keep the target update expanded at its call site.
 // Inline expansion of actor_perception_set_target (actor_perception.obj keeps the out-of-line copy).
 static __forceinline void actor_perception_set_target_inline(long actor_index, long target_index)
 {
@@ -756,7 +756,7 @@ static __forceinline void actor_perception_set_target_inline(long actor_index, l
 }
 }
 
-// @address 0xb5da8 ?cs_actor_update@@YAXJ@Z
+// @address 0xc5b90 ?cs_actor_update@@YAXJ@Z
 void cs_actor_update(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -837,7 +837,7 @@ void cs_actor_update(long actor_index)
 }
 
 
-// @address 0xb70f0 ?cs_actor_execute_command_script@@YAXJJPAFPAVc_behavior_state@@@Z
+// @address 0xc6ed8 ?cs_actor_execute_command_script@@YAXJJPAFPAVc_behavior_state@@@Z
 void cs_actor_execute_command_script(long actor_index, long script_index, short *result, c_behavior_state *behavior_state)
 {
     command_script_datum *script = datum_get<command_script_datum>(tls_command_script_data(), script_index);
@@ -857,7 +857,7 @@ void cs_actor_execute_command_script(long actor_index, long script_index, short 
     }
 }
 
-// @address 0xb7b98 ?cs_atom_executing@@YA_NJJF@Z
+// @address 0xc7980 ?cs_atom_executing@@YA_NJJF@Z
 bool cs_atom_executing(long actor_handle, long command_script_handle, short atom_mask)
 {
     bool result = false;
@@ -883,7 +883,7 @@ bool cs_atom_executing(long actor_handle, long command_script_handle, short atom
 
 struct squad_group_datum;
 
-// @address 0xd4e10 ?cs_blocked@@YA_NJ@Z
+// @address 0xe4c60 ?cs_blocked@@YA_NJ@Z
 bool cs_blocked(long thread_index)
 {
     hs_thread *thread = hs_thread_get(thread_index);
@@ -918,7 +918,7 @@ bool cs_blocked(long thread_index)
     return result;
 }
 
-// @address 0xd5140 ?cs_index_from_thread@@YAJJJ_N@Z
+// @address 0xe4f90 ?cs_index_from_thread@@YAJJJ_N@Z
 long cs_index_from_thread(long actor_index, long thread_index, bool create)
 {
     long script_index = -1;
@@ -975,7 +975,7 @@ static __forceinline character_general_properties *cl_engine_character_general_p
   return result;
 }
 
-// @address 0x4fc188 ?actor_can_fill_role@@YAMJJFPBUmission_dialogue_line@@PAUs_role_set@@FPAJPAFPA_N@Z
+// @address 0x515fc8 ?actor_can_fill_role@@YAMJJFPBUmission_dialogue_line@@PAUs_role_set@@FPAJPAFPA_N@Z
 float actor_can_fill_role(long actor_index, long script_index, short priority, const mission_dialogue_line *line, s_role_set *role_set,
     short role_count, long *out_id, short *out_index, bool *out_allowed)
 {
@@ -1078,7 +1078,7 @@ float actor_can_fill_role(long actor_index, long script_index, short priority, c
   return result;
 }
 
-// @address 0x4fc588 ?cs_cast_internal@@YA_NJ_NFPAPBUmission_dialogue_line@@FFPAUs_role_set@@PAFFJPAJ3@Z
+// @address 0x5163c8 ?cs_cast_internal@@YA_NJ_NFPAPBUmission_dialogue_line@@FFPAUs_role_set@@PAFFJPAJ3@Z
 bool cs_cast_internal(long script_index, bool partial, short priority, const mission_dialogue_line **lines, short role_count,
     short role_index, s_role_set *sets, short *set_count, short max_sets, long ai_index, long *filled_roles, short *actor_count)
 {
@@ -1176,7 +1176,7 @@ static __forceinline void cl_engine_unit_dialogue_set(long unit_index, long dial
     dialogue->designator = designator;
 }
 
-// @address 0x4fc878 ?cs_cast@@YA_NJJ_NFPAJF@Z
+// @address 0x5166b8 ?cs_cast@@YA_NJJ_NFPAJF@Z
 bool cs_cast(long thread_index, long ai_index, bool mandatory, short priority, long *role_names, short role_count)
 {
     bool success = false;
@@ -1273,7 +1273,7 @@ static __forceinline void ai_globals_dialogue_suppress(float seconds)
 }
 
 
-// @address 0xb75a0 ?cs_apply_persistent_state@@YAXJ@Z
+// @address 0xc7388 ?cs_apply_persistent_state@@YAXJ@Z
 void cs_apply_persistent_state(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);

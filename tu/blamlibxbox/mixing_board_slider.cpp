@@ -2,10 +2,10 @@
 // @flags /TP /O2 /Oc
 #include "cseries/cseries_wrapped.h"
 #include "cseries/cseries.h"
-// @address 0xdbed0 ?move_to_target@c_mixing_board_slider@@QAAXW4e_slider_target_positions@@W4e_slider_movement_pattern@@M@Z
-// @address 0xdbf90 ?move_to_target@c_mixing_board_slider@@QAAXW4e_slider_target_positions@@W4e_slider_movement_pattern@@V?$t_short_fixed@$07@@@Z
-// @address 0xf0868 ?export_real@?$t_short_fixed@$07@@QBAMXZ
-// @address 0x2fd460 ?snap_to_position@c_mixing_board_slider@@QAAXM@Z
+// @address 0xebd20 ?move_to_target@c_mixing_board_slider@@QAAXW4e_slider_target_positions@@W4e_slider_movement_pattern@@M@Z
+// @address 0xebde0 ?move_to_target@c_mixing_board_slider@@QAAXW4e_slider_target_positions@@W4e_slider_movement_pattern@@V?$t_short_fixed@$07@@@Z
+// @address 0x100730 ?export_real@?$t_short_fixed@$07@@QBAMXZ
+// @address 0x3132f0 ?snap_to_position@c_mixing_board_slider@@QAAXM@Z
 
 #include "animations/mixing_board/mixing_board_slider.h"
 #include "units/slider_movement_pattern_types.h"
@@ -67,8 +67,8 @@ void c_mixing_board_slider::snap_to_position(float position)
     m_position.import_real(position);
 }
 
-// @address 0x79d7dc k_mixing_board_slider_targets
-// @address 0x708ff8 ??__Ek_mixing_board_slider_targets@@YAXXZ
+// @address 0x7bd824 k_mixing_board_slider_targets
+// @address 0x71f1f8 ??__Ek_mixing_board_slider_targets@@YAXXZ
 
 static __forceinline float mixing_board_slider_seconds_per_tick()
 {
@@ -85,7 +85,7 @@ static __forceinline void mixing_board_slider_import_duration(t_short_fixed<8> *
     duration->m_value = (short)(g_short_fixed_8_scale * value);
 }
 
-// match: 0xd7278: precise keeps the case-1..6 easing fmuls+fadds chains split (xdk c2 fuses them into fmadds)
+// match: 0xe70c8: precise keeps the case-1..6 easing fmuls+fadds chains split (xdk c2 fuses them into fmadds)
 #pragma float_control(precise, on, push)
 static __forceinline float evaluate_slider_movement_pattern(float fraction, e_slider_movement_pattern movement_pattern)
 {
@@ -131,12 +131,12 @@ static __forceinline float evaluate_slider_movement_pattern(float fraction, e_sl
         }
         break;
     default:
-        // match: 0xd7278: __assume(0) omits the movement_pattern range check before the easing jump table
+        // match: 0xe70c8: __assume(0) omits the movement_pattern range check before the easing jump table
         __assume(0);
     }
     return fraction;
 }
-// match: 0xd7278: precise keeps the case-1..6 easing fmuls+fadds chains split (xdk c2 fuses them into fmadds)
+// match: 0xe70c8: precise keeps the case-1..6 easing fmuls+fadds chains split (xdk c2 fuses them into fmadds)
 #pragma float_control(pop)
 
 
@@ -197,7 +197,7 @@ __forceinline bool c_mixing_board_slider::update()
     return false;
 }
 
-// @address 0xd7278 mixing_board_slider_update
+// @address 0xe70c8 mixing_board_slider_update
 extern "C" bool mixing_board_slider_update(c_mixing_board_slider *slider)
 {
     return slider->update();
@@ -207,9 +207,9 @@ extern "C" {
 const t_short_fixed<13> k_mixing_board_slider_targets[4] = { 0, 0, 4096, 8192 };
 }
 
-// @address 0x332b0 literal_256_0f
-// @address 0x7c888c g_short_fixed_8_scale_initialized
-// @address 0x7c8890 g_short_fixed_8_scale
+// @address 0x338ac literal_256_0f
+// @address 0x7e990c g_short_fixed_8_scale_initialized
+// @address 0x7e9910 g_short_fixed_8_scale
 extern "C" {
 const float literal_256_0f = 256.0f;
 unsigned long g_short_fixed_8_scale_initialized;

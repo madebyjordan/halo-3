@@ -27,7 +27,7 @@ void c_tag_resource_cache_thread_lock_lock_freeish::release_unlocked_access_cach
 }
 
 
-// @address 0x88450 ?publish_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@QAAXPAVc_tag_resource_cache_file_access_cache@@@Z
+// @address 0x98450 ?publish_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@QAAXPAVc_tag_resource_cache_file_access_cache@@@Z
 void c_tag_resource_cache_thread_lock_lock_freeish::publish_access_cache(c_tag_resource_cache_file_access_cache *cache)
 {
     c_synchronized_access_cache *synchronized_access_cache = get_owned_access_cache(cache);
@@ -40,7 +40,7 @@ void c_tag_resource_cache_thread_lock_lock_freeish::publish_access_cache(c_tag_r
 }
 
 
-// @address 0x88ef8 ?release_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@QAAXPAVc_tag_resource_cache_file_access_cache@@@Z
+// @address 0x98ef8 ?release_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@QAAXPAVc_tag_resource_cache_file_access_cache@@@Z
 void c_tag_resource_cache_thread_lock_lock_freeish::release_access_cache(c_tag_resource_cache_file_access_cache *cache)
 {
     if (cache)
@@ -51,7 +51,7 @@ void c_tag_resource_cache_thread_lock_lock_freeish::release_access_cache(c_tag_r
     m_access_lock.read_unlock();
 }
 
-// @address 0x2aa950 ?dequeue_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@SAPAVc_synchronized_access_cache@1@PAV?$t_event_queue@Us_access_cache_available_event@c_tag_resource_cache_thread_lock_lock_freeish@@$02@@_N@Z
+// @address 0x2c0238 ?dequeue_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@SAPAVc_synchronized_access_cache@1@PAV?$t_event_queue@Us_access_cache_available_event@c_tag_resource_cache_thread_lock_lock_freeish@@$02@@_N@Z
 c_tag_resource_cache_thread_lock_lock_freeish::c_synchronized_access_cache *
 c_tag_resource_cache_thread_lock_lock_freeish::dequeue_access_cache(t_access_cache_event_queue *queue, bool block)
 {
@@ -79,7 +79,7 @@ bool c_tag_resource_cache_thread_lock_lock_freeish::c_synchronized_access_cache:
 
 template<> void t_event_queue<c_tag_resource_cache_thread_lock_lock_freeish::s_access_cache_available_event,3>::initialize(long starting_entry_limit)
 {
-    // match: 0x2aaa40: value range assumption guides branch lowering
+    // match: 0x2c0328: value range assumption guides branch lowering
     __assume(starting_entry_limit == 3);
     m_pending = 0;
     m_free = 0;
@@ -105,12 +105,12 @@ template<> void t_event_queue<c_tag_resource_cache_thread_lock_lock_freeish::s_a
         event = release_top_event_queue_member(event);
 }
 
-// @address 0x4163c ??_7?$c_wrapped_array_allocation_description@PAX@@6B@
-// @address 0x4163c ??_7?$c_wrapped_array_allocation_description@K@@6B@
-// @address 0x2aeee0 ?get_unaligned_size@?$c_wrapped_array_allocation_description@PAX@@UBAKXZ
-// @address 0x2ffad0 ?assign_storage@?$c_wrapped_array_allocation_description@PAX@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
-// @address 0x2aeee0 ?get_unaligned_size@?$c_wrapped_array_allocation_description@K@@UBAKXZ
-// @address 0x2ffad0 ?assign_storage@?$c_wrapped_array_allocation_description@K@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x42f4c ??_7?$c_wrapped_array_allocation_description@PAX@@6B@
+// @address 0x42f4c ??_7?$c_wrapped_array_allocation_description@K@@6B@
+// @address 0x315968 ?get_unaligned_size@?$c_wrapped_array_allocation_description@PAX@@UBAKXZ
+// @address 0x315978 ?assign_storage@?$c_wrapped_array_allocation_description@PAX@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
+// @address 0x315968 ?get_unaligned_size@?$c_wrapped_array_allocation_description@K@@UBAKXZ
+// @address 0x315978 ?assign_storage@?$c_wrapped_array_allocation_description@K@@UBAXAAVc_raw_storage_buffer_iterator@@@Z
 template <>
 unsigned long c_wrapped_array_allocation_description<void *>::get_unaligned_size() const
 {
@@ -145,17 +145,17 @@ __forceinline void c_tag_resource_cache_file_access_cache::initialize(unsigned l
         { values_description },
         { handles_description },
         { pages_description },
-        // match: 0x2aa838: building the flags description in place schedules its target store after holders[2]
+        // match: 0x2c0120: building the flags description in place schedules its target store after holders[2]
         { c_wrapped_array_allocation_description<unsigned long>(m_resource_flags, count) }
     };
-    // match: 0x2aa838: storing the allocator after the descriptions keeps the loop pointer based at m_resource_handles
+    // match: 0x2c0120: storing the allocator after the descriptions keeps the loop pointer based at m_resource_handles
     m_allocator = allocator;
     c_wrapped_array<s_allocation_description_holder> *list =
         new (&list_storage) c_wrapped_array<s_allocation_description_holder>(descriptions);
     allocate_list_contiguous(allocator, *list, "tag resource access cache", &m_allocation, 0);
 }
 
-// @address 0x2aa838 ?initialize_for_new_map@c_tag_resource_cache_thread_lock_lock_freeish@@QAAXKPAVc_allocation_base@@@Z
+// @address 0x2c0120 ?initialize_for_new_map@c_tag_resource_cache_thread_lock_lock_freeish@@QAAXKPAVc_allocation_base@@@Z
 void c_tag_resource_cache_thread_lock_lock_freeish::initialize_for_new_map(unsigned long count, c_allocation_base *allocator)
 {
     m_available_caches.reset();

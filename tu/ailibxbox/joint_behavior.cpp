@@ -1,13 +1,13 @@
 // ailibxbox/joint_behavior.obj: from the records 0xb6060 0xc4650 0xc4968 0xc82c0 0x5541e8 0x558138 0x5581d8 0x558210 0x558338 0x558478 0x5584f0 0x558718 0x558808 0x5588a8 0x558950 0x5589a8 0x558a98 0x558b38 0x558c28 0x558c80 0x558db0 0x558e88 0x558f60 0x559018 0x559190 0x559218 0x5592f0 0x559548 0x559620 0x5596a0
-// @address 0x11df6b4 g_joint_data
+// @address 0x1201eb4 g_joint_data
 // @compiler xdk6130
 // @flags /TP /O2 /Oc
-// @address 0x559018 ?joint_accept@@YAJJPAUinvitation_data@@PAVc_joint_behavior_data@@@Z
-// @address 0x559190 ?joint_decline@@YA_NPAUinvitation_data@@@Z
+// @address 0x572e80 ?joint_accept@@YAJJPAUinvitation_data@@PAVc_joint_behavior_data@@@Z
+// @address 0x572ff8 ?joint_decline@@YA_NPAUinvitation_data@@@Z
 
-// @address 0x5541e8 ?__tls_set_g_joint_data_allocator@@YAXPAX@Z
-// @address 0x558210 ??0Joint_mutex_group@@QAA@FJP6AFJPBUs_behavior_input@@PBUs_behavior_arguments@@@ZP6AFJPAVc_behavior_state@@3@ZP6AJJ3@ZP6AXJ3PAUjoint_state_datum@@@ZFP6AFJF36@ZFPAUchild_entry@@W4e_joint_type@@P6AFJJ3@ZFFMP6AXJ3J@ZP6AXJ3J@ZP6AXJ3J@ZP6AXJ3@ZP6AXJ3_N@Z7P6AX3@Z@Z
-// @address 0x559218 joint_reject
+// @address 0x56e050 ?__tls_set_g_joint_data_allocator@@YAXPAX@Z
+// @address 0x572078 ??0Joint_mutex_group@@QAA@FJP6AFJPBUs_behavior_input@@PBUs_behavior_arguments@@@ZP6AFJPAVc_behavior_state@@3@ZP6AJJ3@ZP6AXJ3PAUjoint_state_datum@@@ZFP6AFJF36@ZFPAUchild_entry@@W4e_joint_type@@P6AFJJ3@ZFFMP6AXJ3J@ZP6AXJ3J@ZP6AXJ3J@ZP6AXJ3@ZP6AXJ3_N@Z7P6AX3@Z@Z
+// @address 0x573080 joint_reject
 
 #include "memory/tls_globals.h"
 #include "multithreading/thread_tls.h"
@@ -68,7 +68,7 @@ static __forceinline void invitation_clear(invitation_data *invitation)
     invitation->mode = 0;
 }
 }
-// @address 0xb6060 ?actor_invitations_update@@YAXJ@Z
+// @address 0xc5e48 ?actor_invitations_update@@YAXJ@Z
 void actor_invitations_update(long actor_index)
 {
     for (short index = 0; index < 4; index++) {
@@ -80,7 +80,7 @@ void actor_invitations_update(long actor_index)
         }
     }
 }
-// @address 0xc4968 ?actor_invited@@YA_NJF@Z
+// @address 0xd4788 ?actor_invited@@YA_NJF@Z
 bool actor_invited(long actor_index, short invitation_type)
 {
     bool invited = false;
@@ -93,7 +93,7 @@ bool actor_invited(long actor_index, short invitation_type)
     }
     return invited;
 }
-// @address 0xc82c0 ?joint_invitation_iterator_next@@YAPAUinvitation_data@@PAUjoint_invitation_iterator@@@Z
+// @address 0xd80e0 ?joint_invitation_iterator_next@@YAPAUinvitation_data@@PAUjoint_invitation_iterator@@@Z
 invitation_data *joint_invitation_iterator_next(joint_invitation_iterator *iterator)
 {
     invitation_data *result = 0;
@@ -147,7 +147,7 @@ static __forceinline void joint_behavior_invitation_iterator_new(long actor_inde
     iterator->done = false;
 }
 // 0xc4650
-// @address 0xc4650 ?behavior_surprise_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0xd4470 ?behavior_surprise_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
 short behavior_surprise_get_desire(long actor_index, const s_behavior_input *, const s_behavior_arguments *)
 {
     short desire = 0;
@@ -203,7 +203,7 @@ void __tls_set_g_joint_data_allocator(void *allocator)
 {
   data_set_new_base_address(&clump_data, (s_data_array *)allocator);
 }
-// @address 0x558c80 ?actor_find_empty_invitation_index@@YAFJF@Z
+// @address 0x572ae8 ?actor_find_empty_invitation_index@@YAFJF@Z
 short actor_find_empty_invitation_index(long actor_index, short invitation_type)
 {
   short invitation_index = -1;
@@ -229,7 +229,7 @@ short actor_find_empty_invitation_index(long actor_index, short invitation_type)
   return invitation_index;
 }
 
-// @address 0x558db0 ?invite_actor@@YA_NJJJFM@Z
+// @address 0x572c18 ?invite_actor@@YA_NJJJFM@Z
 bool invite_actor(long inviter_index, long actor_index, long joint_index, short invitation_type, float weight)
 {
     bool success = false;
@@ -249,10 +249,10 @@ bool invite_actor(long inviter_index, long actor_index, long joint_index, short 
     }
     return success;
 }
-// @address 0x558e88 ?joint_submit_invitation_all@@YAXJPAUinvitation_data@@@Z
+// @address 0x572cf0 ?joint_submit_invitation_all@@YAXJPAUinvitation_data@@@Z
 void joint_submit_invitation_all(long actor_index, invitation_data *invitation)
 {
-    // match: 0x558e88: pointer __restrict qualifier prevents alias reload
+    // match: 0x572cf0: pointer __restrict qualifier prevents alias reload
     invitation_data *__restrict source = invitation;
     joint_state_datum *joint = joint_get(invitation->handle);
     for (short participant = 0; participant < 10; participant++) {
@@ -268,7 +268,7 @@ void joint_submit_invitation_all(long actor_index, invitation_data *invitation)
     }
 }
 namespace {
-// match: 0x5584f0: __restrict keeps the invitation copy as 3 bulk loads then 3 stores; without it each word copies as an interleaved lwz/stw pair
+// match: 0x572358: __restrict keeps the invitation copy as 3 bulk loads then 3 stores; without it each word copies as an interleaved lwz/stw pair
 __forceinline void joint_behavior_clump_post_invitation(long index, invitation_data *__restrict invitation) {
     clump_datum *clump = datum_get<clump_datum>(tls_clump_data(), index);
     invitation_data *entry = 0;
@@ -286,7 +286,7 @@ static __forceinline short joint_behavior_num_undecided(joint_state_datum *state
             ++count;
     return count;
 }
-// @address 0x558338 ?joint_state_update@@YAXJ@Z
+// @address 0x5721a0 ?joint_state_update@@YAXJ@Z
 void joint_state_update(long i)
 {
     joint_state_datum *state = joint_get(i);
@@ -308,7 +308,7 @@ void joint_state_update(long i)
     }
 }
 
-// @address 0x558478 actor_joint_state_update
+// @address 0x5722e0 actor_joint_state_update
 extern "C" bool actor_joint_state_update(long actor_index, c_joint_behavior_data *data, long joint_index, short minimum, short maximum)
 {
     joint_state_datum *jstate = joint_get(joint_index);
@@ -321,7 +321,7 @@ extern "C" bool actor_joint_state_update(long actor_index, c_joint_behavior_data
     return result;
 }
 
-// @address 0x5584f0 joint_post_invitation
+// @address 0x572358 joint_post_invitation
 extern "C" bool joint_post_invitation(long actor_index, c_joint_behavior_data *data, long joint_index, long type, short minimum,
     float seconds, short (*count)(long, long, c_behavior_state *))
 {
@@ -382,7 +382,7 @@ static __forceinline long joint_new_internal(long actor_index, short behavior_in
     return joint_index;
 }
 }
-// @address 0x558f60 ?joint_new@@YAJJFPAVc_joint_behavior_data@@@Z
+// @address 0x572dc8 ?joint_new@@YAJJFPAVc_joint_behavior_data@@@Z
 long joint_new(long actor_index, short behavior_index, c_joint_behavior_data *joint_behavior)
 {
     long joint_index = joint_new_internal(actor_index, behavior_index);
@@ -467,7 +467,7 @@ void joint_reject(long index, short slot_index)
   }
   participant->status = 2;
 }
-// @address 0x559548 ?choose_participants@@YAXJFF@Z
+// @address 0x5733b0 ?choose_participants@@YAXJFF@Z
 void choose_participants(long joint_index, short minimum_participants, short maximum_participants)
 {
     joint_state_datum *joint = joint_get(joint_index);
@@ -499,7 +499,7 @@ template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)
     return restricted_region_get_member_address(1, m_member_index);
 }
 
-// @address 0x5581d8 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_joint_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
+// @address 0x572040 ?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_joint_data_allocator@@YAXPAX@Z@@UAAXPAX@Z
 template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_joint_data_allocator>::deallocate(void *memory)
 {
@@ -507,7 +507,7 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
     restricted_region_free_member(1, m_member_index);
 }
 
-// @address 0x5592f0 joint_withdraw
+// @address 0x573158 joint_withdraw
 static __forceinline short grow_find_invitation(long actor_index, long joint_index)
 {
     actor_datum *actor = datum_get<actor_datum>(tls_actor_data(), actor_index);
@@ -563,7 +563,7 @@ extern "C" void joint_withdraw(long actor_index, c_joint_behavior_data *data)
     }
 }
 
-// @address 0x558718 ?joint_primitive_behavior_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x572580 ?joint_primitive_behavior_activate@@YA_NJPAVc_behavior_state@@@Z
 bool joint_primitive_behavior_activate(long a, c_behavior_state *state)
 {
     c_joint_behavior_data *thing = (c_joint_behavior_data *)state;
@@ -585,7 +585,7 @@ bool joint_primitive_behavior_activate(long a, c_behavior_state *state)
     return result;
 }
 
-// @address 0x558808 ?joint_primitive_behavior_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x572670 ?joint_primitive_behavior_deactivate@@YAXJPAVc_behavior_state@@@Z
 void joint_primitive_behavior_deactivate(long a, c_behavior_state *state)
 {
     c_joint_behavior_data *thing = (c_joint_behavior_data *)state;
@@ -599,7 +599,7 @@ void joint_primitive_behavior_deactivate(long a, c_behavior_state *state)
     }
 }
 
-// @address 0x558950 ?joint_primitive_behavior_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x5727b8 ?joint_primitive_behavior_control@@YAXJPAVc_behavior_state@@@Z
 void joint_primitive_behavior_control(long a, c_behavior_state *state)
 {
     c_joint_behavior_data *thing = static_cast<c_joint_behavior_data *>(state);
@@ -609,7 +609,7 @@ void joint_primitive_behavior_control(long a, c_behavior_state *state)
         handler(a, thing, joint_get(thing->joint_index));
 }
 
-// @address 0x5589a8 ?joint_mutex_group_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x572810 ?joint_mutex_group_activate@@YA_NJPAVc_behavior_state@@@Z
 bool joint_mutex_group_activate(long a, c_behavior_state *state)
 {
     c_joint_behavior_data *thing = (c_joint_behavior_data *)state;
@@ -631,7 +631,7 @@ bool joint_mutex_group_activate(long a, c_behavior_state *state)
     return result;
 }
 
-// @address 0x558a98 ?joint_mutex_group_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x572900 ?joint_mutex_group_deactivate@@YAXJPAVc_behavior_state@@@Z
 void joint_mutex_group_deactivate(long a, c_behavior_state *state)
 {
     c_joint_behavior_data *thing = (c_joint_behavior_data *)state;
@@ -644,7 +644,7 @@ void joint_mutex_group_deactivate(long a, c_behavior_state *state)
     }
 }
 
-// @address 0x558c28 ?joint_mutex_group_debug@@YAXJPAVc_behavior_state@@@Z
+// @address 0x572a90 ?joint_mutex_group_debug@@YAXJPAVc_behavior_state@@@Z
 void joint_mutex_group_debug(long a, c_behavior_state *state)
 {
     c_joint_behavior_data *thing = static_cast<c_joint_behavior_data *>(state);
@@ -653,7 +653,7 @@ void joint_mutex_group_debug(long a, c_behavior_state *state)
         handler(a, thing, joint_get(thing->joint_index));
 }
 
-// @address 0x559620 ?joint_behavior_get_participant_limits@@YA_NFPAF0@Z
+// @address 0x573488 ?joint_behavior_get_participant_limits@@YA_NFPAF0@Z
 bool joint_behavior_get_participant_limits(short behavior_index, short *minimum_participants, short *maximum_participants)
 {
     Behavior_header *definition = global_behavior_info[behavior_index].header;
@@ -684,7 +684,7 @@ bool joint_behavior_get_participant_limits(short behavior_index, short *minimum_
     return success;
 }
 
-// @address 0x5588a8 ?joint_primitive_behavior_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x572710 ?joint_primitive_behavior_perform@@YA_NJPAVc_behavior_state@@@Z
 bool joint_primitive_behavior_perform(long actor, c_behavior_state *state)
 {
     c_joint_behavior_data *data = (c_joint_behavior_data *)state;
@@ -705,7 +705,7 @@ static __forceinline c_joint_behavior_data *grow_actor_behavior_state_get(actor_
         result = (c_joint_behavior_data *)(actor->behavior_state_data + actor->state_offsets[layer]);
     return result;
 }
-// @address 0x558b38 ?joint_mutex_group_decide@@YAFJFPAVc_behavior_state@@@Z
+// @address 0x5729a0 ?joint_mutex_group_decide@@YAFJFPAVc_behavior_state@@@Z
 short joint_mutex_group_decide(long index, short layer, c_behavior_state *state)
 {
     short result = -1;
@@ -742,7 +742,7 @@ Joint_mutex_group::Joint_mutex_group(
     void (*update_fn)(long, c_behavior_state *, joint_state_datum *),
     void (*debug_fn)(c_behavior_state *))
 {
-    // match: 0x558210: this constructor initializes presearch_behavior exclusively.
+    // match: 0x572078: this constructor initializes presearch_behavior exclusively.
     __assume(this == &presearch_behavior);
     (void)behavior_index_arg;
     (void)flags;
@@ -800,7 +800,7 @@ Joint_mutex_group::Joint_mutex_group(
 
 // Registers a dynamic-firing-set member in region 1 and publishes its base through the joint data slot (the
 // thread-local g_joint_data, not the allocator's own slot); the allocation records the member index and thread index.
-// @address 0x5596a0 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_clump_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
+// @address 0x573508 ?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_clump_data_allocator@@YAXPAX@Z@@UAAPAXIPBD@Z
 template<> void *t_restricted_allocation_manager<1, static_cast<void (*)(void *)>(0), static_cast<void (*)(void *)>(0),
     &__tls_set_g_clump_data_allocator>::allocate(unsigned int size, const char *name)
 {
@@ -819,7 +819,7 @@ joint_state_allocation_manager g_ai_joint_state_allocator;
 }
 
 
-// @address 0x558c28 ?joint_primitive_behavior_debug@@YAXJPAVc_behavior_state@@@Z
+// @address 0x572a90 ?joint_primitive_behavior_debug@@YAXJPAVc_behavior_state@@@Z
 void joint_primitive_behavior_debug(long actor_index, c_behavior_state *state)
 {
     c_joint_behavior_data *data = static_cast<c_joint_behavior_data *>(state);

@@ -3,7 +3,7 @@
 // @flags /TP /O1 /Oc
 #include <xtl.h>
 #include <string.h>
-// match: 0x19a310: inlines both memsets as std/stw zero stores (without it they compile to bl memset calls)
+// match: 0x1aa280: inlines both memsets as std/stw zero stores (without it they compile to bl memset calls)
 #pragma intrinsic(memset)
 #include "cseries/cseries_windows.h"
 #include "tag_files/files.h"
@@ -31,7 +31,7 @@ void system_memory_information_get(s_system_memory_information *information)
 }
 
 
-// @address 0x1e4b98 main_get_crash_report_reference
+// @address 0x1f4b10 main_get_crash_report_reference
 extern "C" bool main_get_crash_report_reference(long unused, s_file_reference *reference)
 {
     c_main_crash_report_path crash_report_path;

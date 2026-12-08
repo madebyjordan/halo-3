@@ -1,9 +1,9 @@
 // hkdynamics/hkConstraintData.obj: from the records 0x65dc40 0x65dc60 0x65dc68
 // @compiler xdk6130
 // @flags /TP /O2 /Oc /GF /EHs-c- /GR-
-// @address 0x65dc60 ?get_solver_results@phys_constraint_data@@UAAPAVphys_solver_results@@PAX@Z
-// @address 0x65dc40 ?add_constraint_instance@phys_constraint_data@@UBAXPAVphys_constraint@@PAXH@Z
-// @address 0x65dc68 ?gather_constraint_info@phys_constraint_data@@SAXPBUphys_atom@@HAAUconstraint_info@1@@Z
+// @address 0x673f80 ?get_solver_results@phys_constraint_data@@UAAPAVphys_solver_results@@PAX@Z
+// @address 0x673f60 ?add_constraint_instance@phys_constraint_data@@UBAXPAVphys_constraint@@PAXH@Z
+// @address 0x673f88 ?gather_constraint_info@phys_constraint_data@@SAXPBUphys_atom@@HAAUconstraint_info@1@@Z
 #define PHYS_CONFIG_SIMD 1
 #include "phys/phys_solver.h"
 

@@ -28,14 +28,14 @@
 #include "networking/simulation/simulation_entity_database_operations.h"
 #include "networking/simulation/simulation_accessors.h"
 struct s_replication_entity_manager_view_outgoing_database;
-// @address 0x40a2c8 ?notify_mark_entity_for_deletion@c_simulation_entity_database@@QAAXJ_N@Z
-// @address 0x40a448 ?entity_delete_internal@c_simulation_entity_database@@AAAXJ@Z
-// @address 0x4167f0 ?acknowledge_entity_deletion@c_replication_entity_manager@@AAAXJJ@Z
-// @address 0x41a690 ?reset@c_replication_entity_manager_view@@QAAXXZ
-// @address 0x41bac8 ?set_state@c_replication_entity_manager_view@@AAAXJW4e_replication_entity_view_state@@@Z
-// @address 0x57ead8 ?allocate@c_rockall_heap@@QAAPAXJ@Z
-// @address 0x58e5c0 memset
-// @address 0x80608 GetTickCount
+// @address 0x420db8 ?notify_mark_entity_for_deletion@c_simulation_entity_database@@QAAXJ_N@Z
+// @address 0x420f38 ?entity_delete_internal@c_simulation_entity_database@@AAAXJ@Z
+// @address 0x42d2f8 ?acknowledge_entity_deletion@c_replication_entity_manager@@AAAXJJ@Z
+// @address 0x431198 ?reset@c_replication_entity_manager_view@@QAAXXZ
+// @address 0x4325d0 ?set_state@c_replication_entity_manager_view@@AAAXJW4e_replication_entity_view_state@@@Z
+// @address 0x594bc8 ?allocate@c_rockall_heap@@QAAPAXJ@Z
+// @address 0x5a4760 memset
+// @address 0x90608 GetTickCount
 
 
 
@@ -138,7 +138,7 @@ __forceinline void c_replication_entity_manager_view::push_status_record(long en
     }
 }
 
-// @address 0x41a690 ?reset@c_replication_entity_manager_view@@QAAXXZ
+// @address 0x431198 ?reset@c_replication_entity_manager_view@@QAAXXZ
 void c_replication_entity_manager_view::reset()
 {
     while (packets != 0) {
@@ -164,7 +164,7 @@ void c_replication_entity_manager_view::reset()
     statistics.updates_completed = 0;
 }
 
-// @address 0x41a780 ?set_entity_dirty@c_replication_entity_manager_view@@QAAXJK@Z
+// @address 0x431288 ?set_entity_dirty@c_replication_entity_manager_view@@QAAXJK@Z
 void c_replication_entity_manager_view::set_entity_dirty(long entity_index, unsigned long update_mask)
 {
     s_replication_entity_view_entry *view_data = get_entity(entity_index);
@@ -177,7 +177,7 @@ void c_replication_entity_manager_view::set_entity_dirty(long entity_index, unsi
     view_data->update_mask |= update_mask;
 }
 
-// @address 0x41a808 ?has_data_to_transmit@c_replication_entity_manager_view@@UAA_NXZ
+// @address 0x431310 ?has_data_to_transmit@c_replication_entity_manager_view@@UAA_NXZ
 bool c_replication_entity_manager_view::has_data_to_transmit()
 {
     bool has_data = false;
@@ -189,14 +189,14 @@ bool c_replication_entity_manager_view::has_data_to_transmit()
     return has_data;
 }
 
-// @address 0x41b030 ?write_terminator_to_packet@c_replication_entity_manager_view@@UAAXJPAVc_bitstream@@@Z
+// @address 0x431b38 ?write_terminator_to_packet@c_replication_entity_manager_view@@UAAXJPAVc_bitstream@@@Z
 void c_replication_entity_manager_view::write_terminator_to_packet(long packet_index, c_bitstream *packet)
 {
     packet->write_integer("code", 0, 3);
     packet_entity_count = 0;
 }
 
-// @address 0x41aab8 ?write_to_packet@c_replication_entity_manager_view@@UAAXJJPBXJPAVc_bitstream@@J@Z
+// @address 0x4315c0 ?write_to_packet@c_replication_entity_manager_view@@UAAXJJPBXJPAVc_bitstream@@J@Z
 void c_replication_entity_manager_view::write_to_packet(
     LONG_PTR absolute_index, long request_type, const void *data, long request_size, c_bitstream *packet, long bits_reserved)
 {
@@ -233,9 +233,9 @@ void c_replication_entity_manager_view::write_to_packet(
 }
 
 
-// @address 0x41abe0 ?write_creation_to_packet@c_replication_entity_manager_view@@AAA_NJPBXPAVc_bitstream@@J@Z
+// @address 0x4316e8 ?write_creation_to_packet@c_replication_entity_manager_view@@AAA_NJPBXPAVc_bitstream@@J@Z
 bool c_replication_entity_manager_view::write_creation_to_packet(
-    // match: 0x41abe0: pointer __restrict qualifier prevents alias reload
+    // match: 0x4316e8: pointer __restrict qualifier prevents alias reload
     long absolute_index, const void * data, c_bitstream *__restrict packet, long bits_reserved)
 {
     bool success = false;
@@ -270,8 +270,8 @@ bool c_replication_entity_manager_view::write_creation_to_packet(
     return success;
 }
 
-// @address 0x41ad88 ?write_deletion_to_packet@c_replication_entity_manager_view@@AAA_NJPBXPAVc_bitstream@@J@Z
-// match: 0x41ad88: pointer __restrict qualifier prevents alias reload
+// @address 0x431890 ?write_deletion_to_packet@c_replication_entity_manager_view@@AAA_NJPBXPAVc_bitstream@@J@Z
+// match: 0x431890: pointer __restrict qualifier prevents alias reload
 bool c_replication_entity_manager_view::write_deletion_to_packet(long absolute_index, const void *data, c_bitstream * __restrict packet, long bits_reserved)
 {
     bool success = false;
@@ -289,7 +289,7 @@ bool c_replication_entity_manager_view::write_deletion_to_packet(long absolute_i
     return success;
 }
 
-// @address 0x41aeb0 ?write_update_to_packet@c_replication_entity_manager_view@@AAA_NJPBXPAVc_bitstream@@J@Z
+// @address 0x4319b8 ?write_update_to_packet@c_replication_entity_manager_view@@AAA_NJPBXPAVc_bitstream@@J@Z
 bool c_replication_entity_manager_view::write_update_to_packet(long absolute_index, const void *data, c_bitstream *packet, long bits_reserved)
 {
     bool success = false;
@@ -313,7 +313,7 @@ bool c_replication_entity_manager_view::write_update_to_packet(long absolute_ind
 }
 
 
-// @address 0x41b070 ?record_entity_update@c_replication_entity_manager_view@@AAAXJK@Z
+// @address 0x431b78 ?record_entity_update@c_replication_entity_manager_view@@AAAXJK@Z
 void c_replication_entity_manager_view::record_entity_update(long entity_index, unsigned long update_mask)
 {
     c_replication_entity_update_record *record = new c_replication_entity_update_record;
@@ -362,7 +362,7 @@ static __forceinline void replication_entity_manager_view_process_update(c_repli
     ::network_heap_free_block(blocks[1].block_data);
     memset(&blocks[1], 0, sizeof(s_replication_allocation_block));
 }
-// @address 0x41b1d8 ?read_from_packet@c_replication_entity_manager_view@@UAA?AW4e_network_read_result@@JPAVc_bitstream@@JPAUs_replication_incoming_request@@PAJ@Z
+// @address 0x431ce0 ?read_from_packet@c_replication_entity_manager_view@@UAA?AW4e_network_read_result@@JPAVc_bitstream@@JPAUs_replication_incoming_request@@PAJ@Z
 e_network_read_result c_replication_entity_manager_view::read_from_packet(
     long packet_index, c_bitstream *packet, long maximum_requests, s_replication_incoming_request *requests, long *request_count)
 {
@@ -437,7 +437,7 @@ e_network_read_result c_replication_entity_manager_view::read_from_packet(
     return result;
 }
 
-// @address 0x41b448 ?process_incoming_request@c_replication_entity_manager_view@@UAAXPAUs_replication_incoming_request@@@Z
+// @address 0x431f50 ?process_incoming_request@c_replication_entity_manager_view@@UAAXPAUs_replication_incoming_request@@@Z
 void c_replication_entity_manager_view::process_incoming_request(s_replication_incoming_request *replication_incoming_request)
 {
     s_replication_incoming_request *r = replication_incoming_request;
@@ -469,12 +469,12 @@ void c_replication_entity_manager_view::process_incoming_request(s_replication_i
         replication_entity_manager_view_process_update(definitions, index, data->entity_update_mask, r->block_count, r->blocks);
         break;
     }
-    // match: 0x41b448: unreachable hint omits dead branch check
+    // match: 0x431f50: unreachable hint omits dead branch check
     default: __assume(0);
     }
 }
 
-// @address 0x41b5f8 ?handle_incoming_creation@c_replication_entity_manager_view@@AAA_NJJPBUs_replication_allocation_block@@@Z
+// @address 0x432100 ?handle_incoming_creation@c_replication_entity_manager_view@@AAA_NJJPBUs_replication_allocation_block@@@Z
 bool c_replication_entity_manager_view::handle_incoming_creation(long entity_index, long entity_type, const s_replication_allocation_block *blocks)
 {
     bool result = false;
@@ -502,7 +502,7 @@ bool c_replication_entity_manager_view::handle_incoming_creation(long entity_ind
     return result;
 }
 
-// @address 0x41b9c0 ?mark_entity_for_deletion@c_replication_entity_manager_view@@QAAXJ@Z
+// @address 0x4324c8 ?mark_entity_for_deletion@c_replication_entity_manager_view@@QAAXJ@Z
 void c_replication_entity_manager_view::mark_entity_for_deletion(long entity_index)
 {
     s_replication_entity_data *entity_data = definitions->get_entity(entity_index);
@@ -580,7 +580,7 @@ void c_replication_entity_manager_view::notify_packet_acknowledged(long sequence
 {
 }
 
-// @address 0x41b6e8 ?notify_packet_retired@c_replication_entity_manager_view@@UAAXJ_N@Z
+// @address 0x4321f0 ?notify_packet_retired@c_replication_entity_manager_view@@UAAXJ_N@Z
 void c_replication_entity_manager_view::notify_packet_retired(long packet_index, bool delivered)
 {
     s_replication_entity_view_packet **prev = &packets;
@@ -686,7 +686,7 @@ static __forceinline unsigned __int64 replication_entity_manager_view_pending_bi
 {
     return pending & 1;
 }
-// @address 0x41a858 ?build_outgoing_requests@c_replication_entity_manager_view@@UAAJPBXJPAUs_replication_outgoing_request@@@Z
+// @address 0x431360 ?build_outgoing_requests@c_replication_entity_manager_view@@UAAJPBXJPAUs_replication_outgoing_request@@@Z
 long c_replication_entity_manager_view::build_outgoing_requests(const void *data, long maximum_requests, s_replication_outgoing_request *requests)
 {
     long view_mask = 1 << local_index;
@@ -704,7 +704,7 @@ long c_replication_entity_manager_view::build_outgoing_requests(const void *data
                     if (pending_bit != 0) {
                         if (count >= maximum_requests) return count;
                         const long &state_word = entries[absolute_index].state;
-                        // match: 0x41a858: const reference binding preserves temporary lifetime
+                        // match: 0x431360: const reference binding preserves temporary lifetime
                         const unsigned long &state_value = (unsigned short)state_word;
                         if (state_value == 3) {
                             long entity_index = entries[absolute_index].id;

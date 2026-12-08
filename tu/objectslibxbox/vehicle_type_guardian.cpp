@@ -24,7 +24,7 @@ __forceinline const s_vehicle_guardian_definition *c_vehicle_type_guardian::get_
         global_tag_instances[DATUM_INDEX_TO_ABSOLUTE_INDEX(vehicle->object.definition_index)].definition)->guardian.address;
 }
 
-// @address 0x375370 ?update_physics@c_vehicle_type_guardian@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
+// @address 0x38b290 ?update_physics@c_vehicle_type_guardian@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z
 void c_vehicle_type_guardian::update_physics(long vehicle_index, s_havok_vehicle_physics_instance *instance)
 {
     const s_vehicle_guardian_definition *definition = get_type_definition(vehicle_index);

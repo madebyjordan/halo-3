@@ -107,7 +107,7 @@ union real_rgb_color;
 
 extern "C" int players_get_active_user_count(void);
 extern "C" long player_get_user_from_controller(long controller_index);
-// match: 0x131c80: pointer __restrict qualifier prevents alias reload
+// match: 0x141bf0: pointer __restrict qualifier prevents alias reload
 extern "C" real_rgb_color *player_profile_get_rgb_color(real_rgb_color * __restrict color, long index);
 extern "C" bool players_any_are_in_the_air(long *out_unit_index);
 

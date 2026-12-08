@@ -17,7 +17,7 @@
 #include "cache/cache_file_globals.h"
 #include "render/render.h"
 
-// @address 0x74b898 g_geometry_globals
+// @address 0x76b8d0 g_geometry_globals
 
 #ifdef HALO3_64BIT
 namespace
@@ -65,9 +65,9 @@ __declspec(thread) s_bitmap_format_cache g_bitmap_format_cache;
 }
 #endif
 
-// @address 0x1677a0 ?bitmap_group_get_xenon_hardware_format@@YAEJJPAVc_rasterizer_texture_ref@@PAPBUbitmap_data@@PA_J@Z
+// @address 0x177810 ?bitmap_group_get_xenon_hardware_format@@YAEJJPAVc_rasterizer_texture_ref@@PAPBUbitmap_data@@PA_J@Z
 inline unsigned char bitmap_group_get_xenon_hardware_format(long tag_index, long index, class c_rasterizer_texture_ref *out_element,
-    // match: 0x1677a0: pointer __restrict qualifier prevents alias reload
+    // match: 0x177810: pointer __restrict qualifier prevents alias reload
     struct bitmap_data const **__restrict out_entry, __int64 *out_datum)
 {
     const auto *definition = TAG_GET('bitm', bitmap_group, tag_index);
@@ -164,7 +164,7 @@ inline unsigned char bitmap_group_get_xenon_hardware_format(long tag_index, long
 }
 
 
-// @address 0x2a5eb8 bitmap_group_get_sprite_bounds_from_sequence
+// @address 0x2b77e8 bitmap_group_get_sprite_bounds_from_sequence
 extern "C" real_rectangle2d *bitmap_group_get_sprite_bounds_from_sequence(long bitmap_group_index, short sequence_index, short frame_index)
 {
     real_rectangle2d *bounds = 0;
@@ -219,7 +219,7 @@ long bitmap_group_get_bitmap_index_from_sequence(long bitmap_group_index, short 
     return bitmap_index;
 }
 
-// @address 0x2a6000 ?bitmap_group_get_bitmap_from_sequence@@YAPAUbitmap_data@@JFF@Z
+// @address 0x2b7930 ?bitmap_group_get_bitmap_from_sequence@@YAPAUbitmap_data@@JFF@Z
 bitmap_data *bitmap_group_get_bitmap_from_sequence(long bitmap_group_index, short sequence_index, short frame_index)
 {
     bitmap_data *bitmap = 0;

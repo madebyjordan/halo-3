@@ -1,7 +1,7 @@
 // blamlibxbox/physics_variables.obj: from the records 0xf1138 0xf11c8 0x577f38
 // @flags /TP /O2 /Oc
-// @address 0xf11c8 ?physics_variable_speed_update@@YAXPAMPBUphysics_variable_speed@@MM@Z
-// @address 0x577f38 ?physics_variable_position_update_seek@@YA_NPAMPBUphysics_variable_position@@_NMMM@Z
+// @address 0x101090 ?physics_variable_speed_update@@YAXPAMPBUphysics_variable_speed@@MM@Z
+// @address 0x591d00 ?physics_variable_position_update_seek@@YA_NPAMPBUphysics_variable_position@@_NMMM@Z
 #include <math.h>
 #include "physics/physics_variables.h"
 
@@ -63,7 +63,7 @@ bool physics_variable_position_update_seek(float *value, const physics_variable_
 }
 
 
-// @address 0xf1138 physics_variable_speed_update_seek
+// @address 0x101000 physics_variable_speed_update_seek
 int physics_variable_speed_update_seek(float *v, const physics_variable_speed *s, float target, float unused, float dt)
 {
     int result = 1;

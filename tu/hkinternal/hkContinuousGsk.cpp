@@ -1,7 +1,7 @@
 // hkinternal/hkContinuousGsk.obj: from the records 0x69b478 0x69b558 0x69b678 0x69b7e0 0x69b920 0x69ba50 0x69bba0 0x69bd10 0x69bfe8 0x69cbb0
 // @flags /TP /O2 /Oc
 // @compiler xdk5632
-// match: 0x69cbb0: hkVector4 arrays require trivial construction.
+// match: 0x6b2ed0: hkVector4 arrays require trivial construction.
 #define PHYS_DISABLE_VEC4_CONSTRUCTORS
 #include <xtl.h>
 #include <math.h>
@@ -69,7 +69,7 @@ struct phys_4d_simplex_collide_mats
     phys_vec4 m_com_a;
     phys_vec4 m_com_b;
 };
-// @address 0x69b478 ?phys_4d_simplex_worst_projected_vel@@YAXPBVphys_motion_state@@0ABVphys_vec4@@1PBV2@AAM3@Z
+// @address 0x6b1798 ?phys_4d_simplex_worst_projected_vel@@YAXPBVphys_motion_state@@0ABVphys_vec4@@1PBV2@AAM3@Z
 void phys_4d_simplex_worst_projected_vel(const phys_motion_state *motion_state_a, const phys_motion_state *motion_state_b, const phys_vec4 &normal,
     const phys_vec4 &keyframe_lin_vel, const phys_vec4 *ang_velocity, float &lin_projection, float &ang_projection)
 {
@@ -84,7 +84,7 @@ void phys_4d_simplex_worst_projected_vel(const phys_motion_state *motion_state_a
     ang_projection = proj_b + proj_a;
     lin_projection = keyframe_lin_vel.dot3(normal);
 }
-// @address 0x69b558 ?phys_4d_simplex_point_vel@@YAMPBVphys_motion_state@@0ABVphys_vec4@@11PBV2@M@Z
+// @address 0x6b1878 ?phys_4d_simplex_point_vel@@YAMPBVphys_motion_state@@0ABVphys_vec4@@11PBV2@M@Z
 __forceinline float phys_4d_simplex_point_vel(const phys_motion_state *motion_state_a, const phys_motion_state *motion_state_b, const phys_vec4 &point,
     const phys_vec4 &normal, const phys_vec4 &keyframe_lin_vel, const phys_vec4 *ang_velocity, float time)
 {
@@ -106,7 +106,7 @@ __forceinline float phys_4d_simplex_point_vel(const phys_motion_state *motion_st
     velocity.sub4(toi_cross_b);
     return velocity.dot3(normal);
 }
-// @address 0x69b678 ?phys_4d_simplex_point_vel_ang_err@@YAMPBVphys_motion_state@@0ABVphys_vec4@@11PBV2@M@Z
+// @address 0x6b1998 ?phys_4d_simplex_point_vel_ang_err@@YAMPBVphys_motion_state@@0ABVphys_vec4@@11PBV2@M@Z
 float phys_4d_simplex_point_vel_ang_err(const phys_motion_state *motion_state_a, const phys_motion_state *motion_state_b, const phys_vec4 &point,
     const phys_vec4 &normal, const phys_vec4 &keyframe_lin_vel, const phys_vec4 *ang_velocity, float time)
 {
@@ -150,7 +150,7 @@ float phys_4d_simplex_point_vel_ang_err(const phys_motion_state *motion_state_a,
     }
     return contact_projected_vel;
 }
-// @address 0x69b7e0 ?phys_4d_simplex_collide_init_matrices@@YAXABUphys_4d_simplex_vertex_input@@MAAUphys_4d_simplex_collide_mats@@@Z
+// @address 0x6b1b00 ?phys_4d_simplex_collide_init_matrices@@YAXABUphys_4d_simplex_vertex_input@@MAAUphys_4d_simplex_collide_mats@@@Z
 void phys_4d_simplex_collide_init_matrices(const phys_4d_simplex_vertex_input &input, float time, phys_4d_simplex_collide_mats &m)
 {
     const phys_step_info *step_info = input.m_step_info;
@@ -166,7 +166,7 @@ void phys_4d_simplex_collide_init_matrices(const phys_4d_simplex_vertex_input &i
     m.m_com_b.vec_set_transformed_pos(m.m_a_to_b, input.m_motion_b->get_swept_transform().m_center_of_mass_local);
     m.m_dir_e0.vec_set_rotated_inverse_dir(m.m_world_from_a.get_rotation(), input.m_dir_50);
 }
-// @address 0x69bba0 ?phys_4d_simplex_point_plane_final@@YAMABUphys_4d_simplex_vertex_input@@ABUphys_4d_simplex_tolerances@@ABVphys_vec4@@MMMMMAAUphys_4d_simplex_vertex_output@@@Z
+// @address 0x6b1ec0 ?phys_4d_simplex_point_plane_final@@YAMABUphys_4d_simplex_vertex_input@@ABUphys_4d_simplex_tolerances@@ABVphys_vec4@@MMMMMAAUphys_4d_simplex_vertex_output@@@Z
 float phys_4d_simplex_point_plane_final(struct phys_4d_simplex_vertex_input const &p0, struct phys_4d_simplex_tolerances const &p1,
     class phys_vec4 const &p2, float p3, float p4, float p5, float p6, float p7, struct phys_4d_simplex_vertex_output &p8)
 {
@@ -220,7 +220,7 @@ float phys_4d_simplex_point_plane_final(struct phys_4d_simplex_vertex_input cons
     return p8.m_toi_rt;
 }
 
-// @address 0x69b920 ?phys_4d_simplex_separating_normal@@YAXABVphys_transform@@0PBVphys_convex_shape@@1AAVphys_simplex@@AAVphys_vec4@@3@Z
+// @address 0x6b1c40 ?phys_4d_simplex_separating_normal@@YAXABVphys_transform@@0PBVphys_convex_shape@@1AAVphys_simplex@@AAVphys_vec4@@3@Z
 __forceinline void phys_4d_simplex_separating_normal(class phys_transform const &p0, class phys_transform const &p1,
     class phys_convex_shape const *p2, class phys_convex_shape const *p3, class phys_simplex &p4, class phys_vec4 &p5, class phys_vec4 &p6)
 {
@@ -244,7 +244,7 @@ __forceinline void phys_4d_simplex_separating_normal(class phys_transform const 
 
     p5(3) = closest(3) - p2->get_convex_radius() - p3->get_convex_radius();
 }
-// @address 0x69ba50 ?phys_4d_simplex_coll_input_init@@YAXABUphys_narrow_agent_process_input@@AAUphys_4d_simplex_vertex_input@@@Z
+// @address 0x6b1d70 ?phys_4d_simplex_coll_input_init@@YAXABUphys_narrow_agent_process_input@@AAUphys_4d_simplex_vertex_input@@@Z
 void phys_4d_simplex_coll_input_init(const phys_narrow_agent_process_input &input, phys_4d_simplex_vertex_input &out)
 {
     const phys_convex_shape *penetration_shape_a = static_cast<const phys_convex_shape *>(input.m_body_a->get_shape());
@@ -278,7 +278,7 @@ template <typename T> __forceinline void swap_16_bytes(T &x, T &y)
     y = t;
 }
 }
-// @address 0x69bd10 phys_4d_simplex_points_vs_plane
+// @address 0x6b2030 phys_4d_simplex_points_vs_plane
 extern "C" void phys_4d_simplex_points_vs_plane(const phys_4d_simplex_vertex_input &input, const phys_4d_simplex_tolerances &hull_tol,
     phys_4d_simplex_vertex_output &out)
 {
@@ -629,7 +629,7 @@ static __forceinline void phys_continuous_simplex_toi_final(const phys_narrow_ag
         output.m_collision_toi.m_simplex_cache.set(cache);
     }
 }
-// @address 0x69bfe8 ?phys_4d_simplex_toi_final@@YAXABUphys_narrow_agent_process_input@@AAUphys_4d_simplex_tolerances@@AAVphys_simplex@@HABVphys_vec4@@PBV4@MMMMAAUphys_process_collision_output@@@Z
+// @address 0x6b2308 ?phys_4d_simplex_toi_final@@YAXABUphys_narrow_agent_process_input@@AAUphys_4d_simplex_tolerances@@AAVphys_simplex@@HABVphys_vec4@@PBV4@MMMMAAUphys_process_collision_output@@@Z
 void phys_4d_simplex_toi_final(const phys_narrow_agent_process_input &input, phys_4d_simplex_tolerances &hull_tol, phys_simplex &gsk, int need_closest_feature,
     const phys_vec4 &sep_normal_ws, const phys_vec4 *ang_velocity, float rt_lo, float rt_hi, float sep_at_rt0, float sep_at_rt1,
     phys_process_collision_output &output)
@@ -824,7 +824,7 @@ void phys_4d_simplex_toi_final(const phys_narrow_agent_process_input &input, phy
         output.m_collision_toi.m_simplex_cache.set(cache);
     }
 }
-// @address 0x69cbb0 phys_4d_simplex_collide_toi
+// @address 0x6b2ed0 phys_4d_simplex_collide_toi
 extern "C" void phys_4d_simplex_collide_toi(const phys_narrow_agent_process_input &narrow_input, const float allowed_penetration_depth,
     const float min_separation,
     const float toi_separation, phys_simplex_cache &simplex_cache, phys_vec4 &simplex_separating_normal, phys_process_collision_output &output)

@@ -1,41 +1,41 @@
 // hkdynamics/hkWorld.obj: from the records 0x63cb68 0x63cb78 0x63cce8 0x63ccf8 0x63cd00 0x63cd08 0x63cda0 0x63cdb8 0x63cdd0 0x63ce68 0x63ce70 0x63ce78 0x63ce80 0x63ce88 0x63ce90 0x63cf00 0x63cf08 0x63cf10 0x63cf28 0x63cf40 0x63cf58 0x63cf60 0x63cf68 0x63d018 0x63d020 0x63d0e0 0x63d0e8 0x63d140 0x63d158 0x63d160 0x63d178 0x63d198 0x63d1b8 0x63d3b0 0x63d538 0x63d638 0x63d768 0x63d7b0 0x63d7f8 0x63d840 0x63d888 0x63d8d0 0x63d918 0x63d960 0x63d9a8 0x63d9f0 0x63da38 0x63da80 0x63dac8 0x63dc60 0x63dcb8 0x63ddf8 0x63dea8 0x63df08 0x63dfb8 0x63e060 0x63e170 0x63e258 0x63e308 0x63e378 0x63e3f0 0x63e540 0x63e5a8 0x63e610 0x63e628 0x63e6f0 0x63e810 0x63e880 0x63e8f0 0x63e960 0x63e9d0 0x63ea40 0x63eab0 0x63eb20 0x63eb90 0x63ec00 0x63ec70 0x63ece0 0x63ed50 0x63f488 0x63f510 0x63f670 0x63fff0 0x640130 0x640368 0x640720 0x640e30 0x6411e0 0x6413d8 0x641670 0x6417c8 0x641c90 0x642058 0x6432e0 0x643468 0x643600 0x6439d8 0x643b20 0x643b98 0x643c78 0x643cd8 0x643db0 0x643ed8 0x643fe8 0x644058 0x6440e0 0x6440e8 0x6440f0 0x6440f8 0x644100 0x644220 0x6442d8 0x6443f0
 // @flags /TP /O2 /Oc
-// @address 0x42d298 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
+// @address 0x1c3400 ?havok_override_thread_memory_stack_allocations@@YA_NXZ
 #include "phys/phys_agent_vtables.h"
 // @address 0x167ac ??_7phys_null_contact_manager@@6B@
 // @address 0x16800 ??_7phys_null_contact_manager_factory@@6B@
 // @address 0x1687c k_hk_world_linear_caster_vtable
 #include "phys/phys_world_op_queue.h"
 #include "phys/phys_world_callback_util.h"
-// @address 0x63e258 ?get_world_as_one_system@phys_world@@QBAPAVphys_physics_system@@XZ
-// @address 0x63e540 ?get_integration_mem_usage@phys_world@@QAAHXZ
-// @address 0x63e5a8 ?lock@phys_world@@QAAXXZ
-// @address 0x63e810 ?add_action_listener@phys_world@@QAAXPAVphys_action_listener@@@Z
-// @address 0x63e880 ?add_constraint_listener@phys_world@@QAAXPAVphys_constraint_listener@@@Z
-// @address 0x63e8f0 ?add_entity_listener@phys_world@@QAAXPAVphys_entity_listener@@@Z
-// @address 0x63e960 ?add_volume_listener@phys_world@@QAAXPAVphys_volume_listener@@@Z
-// @address 0x63e9d0 ?add_island_activation_listener@phys_world@@QAAXPAVphys_island_activation_listener@@@Z
-// @address 0x63ea40 ?add_post_collide_listener@phys_world@@QAAXPAVphys_post_collide_listener@@@Z
-// @address 0x63eab0 ?add_post_simulation_listener@phys_world@@QAAXPAVphys_post_simulation_listener@@@Z
-// @address 0x63eb20 ?add_post_integrate_listener@phys_world@@QAAXPAVphys_post_integrate_listener@@@Z
-// @address 0x63eb90 ?add_island_post_collide_listener@phys_world@@QAAXPAVphys_island_post_collide_listener@@@Z
-// @address 0x63ec00 ?add_island_post_integrate_listener@phys_world@@QAAXPAVphys_island_post_integrate_listener@@@Z
-// @address 0x63ec70 ?add_collision_listener@phys_world@@QAAXPAVphys_collision_listener@@@Z
-// @address 0x63ece0 ?add_world_delete_listener@phys_world@@QAAXPAVphys_world_deletion_listener@@@Z
-// @address 0x63fff0 ?activate_region@phys_world@@QAAXABVphys_aabb@@@Z
-// @address 0x643c78 ?remove_action@phys_world@@QAAXPAVphys_action@@@Z
-// @address 0x63d1b8 ?phys_world_setup_contact_factories@@YAXPAVphys_world@@PAVphys_dispatcher@@@Z
-// @address 0x63e378 ?find_initial_contacts@phys_world@@QAAXPAPAVphys_entity@@H@Z
-// @address 0x63e3f0 ?find_all_initial_contacts@phys_world@@QAAXXZ
-// @address 0x63e6f0 ?add_volume@phys_world@@QAAPAVphys_volume@@PAV2@@Z
-// @address 0x6440e0 ??_Ephys_null_collision_filter@@W7AAPAXI@Z
-// @address 0x6440e8 ??_Ephys_null_collision_filter@@WM@AAPAXI@Z
-// @address 0x6440f0 ??_Ephys_null_collision_filter@@WBA@AAPAXI@Z
-// @address 0x6440f8 ??_Ephys_null_collision_filter@@WBE@AAPAXI@Z
-// @address 0x644100 ??_Gphys_null_collision_filter@@UAAPAXI@Z
-// @address 0x644220 ??_Gphys_typed_broadphase_dispatcher@@QAAPAXI@Z
-// @address 0x6442d8 ??_Gphys_world_op_queue@@QAAPAXI@Z
-// @address 0x6443f0 ??_Gphys_world@@UAAPAXI@Z
+// @address 0x654470 ?get_world_as_one_system@phys_world@@QBAPAVphys_physics_system@@XZ
+// @address 0x654758 ?get_integration_mem_usage@phys_world@@QAAHXZ
+// @address 0x6547c0 ?lock@phys_world@@QAAXXZ
+// @address 0x654a28 ?add_action_listener@phys_world@@QAAXPAVphys_action_listener@@@Z
+// @address 0x654a98 ?add_constraint_listener@phys_world@@QAAXPAVphys_constraint_listener@@@Z
+// @address 0x654b08 ?add_entity_listener@phys_world@@QAAXPAVphys_entity_listener@@@Z
+// @address 0x654b78 ?add_volume_listener@phys_world@@QAAXPAVphys_volume_listener@@@Z
+// @address 0x654be8 ?add_island_activation_listener@phys_world@@QAAXPAVphys_island_activation_listener@@@Z
+// @address 0x654c58 ?add_post_collide_listener@phys_world@@QAAXPAVphys_post_collide_listener@@@Z
+// @address 0x654cc8 ?add_post_simulation_listener@phys_world@@QAAXPAVphys_post_simulation_listener@@@Z
+// @address 0x654d38 ?add_post_integrate_listener@phys_world@@QAAXPAVphys_post_integrate_listener@@@Z
+// @address 0x654da8 ?add_island_post_collide_listener@phys_world@@QAAXPAVphys_island_post_collide_listener@@@Z
+// @address 0x654e18 ?add_island_post_integrate_listener@phys_world@@QAAXPAVphys_island_post_integrate_listener@@@Z
+// @address 0x654e88 ?add_collision_listener@phys_world@@QAAXPAVphys_collision_listener@@@Z
+// @address 0x654ef8 ?add_world_delete_listener@phys_world@@QAAXPAVphys_world_deletion_listener@@@Z
+// @address 0x656208 ?activate_region@phys_world@@QAAXABVphys_aabb@@@Z
+// @address 0x659e90 ?remove_action@phys_world@@QAAXPAVphys_action@@@Z
+// @address 0x6533d0 ?phys_world_setup_contact_factories@@YAXPAVphys_world@@PAVphys_dispatcher@@@Z
+// @address 0x654590 ?find_initial_contacts@phys_world@@QAAXPAPAVphys_entity@@H@Z
+// @address 0x654608 ?find_all_initial_contacts@phys_world@@QAAXXZ
+// @address 0x654908 ?add_volume@phys_world@@QAAPAVphys_volume@@PAV2@@Z
+// @address 0x65a2f8 ??_Ephys_null_collision_filter@@W7AAPAXI@Z
+// @address 0x65a300 ??_Ephys_null_collision_filter@@WM@AAPAXI@Z
+// @address 0x65a308 ??_Ephys_null_collision_filter@@WBA@AAPAXI@Z
+// @address 0x65a310 ??_Ephys_null_collision_filter@@WBE@AAPAXI@Z
+// @address 0x2740f8 ??_Gphys_null_collision_filter@@UAAPAXI@Z
+// @address 0x65a438 ??_Gphys_typed_broadphase_dispatcher@@QAAPAXI@Z
+// @address 0x65a4f0 ??_Gphys_world_op_queue@@QAAPAXI@Z
+// @address 0x65a5f0 ??_Gphys_world@@UAAPAXI@Z
 #include <vectorintrinsics.h>
 #include <math.h>
 #include <ppcintrinsics.h>
@@ -292,73 +292,73 @@ static __forceinline void mark_island_dirty(phys_world *world, phys_island *isla
 }
 }
 
-// @address 0x63cb68 ??0phys_multithread_config@@QAA@XZ
-// @address 0x63cdb8 ?collide@phys_world@@QAA?AW4phys_step_result@@XZ
-// @address 0x63ce80 ?step_begin_st@phys_world@@QAAXM@Z
-// @address 0x63cf58 ?check_determinism@phys_world@@QAAXXZ
-// @address 0x63cda0 ?integrate_world@phys_world@@QAA?AW4phys_step_result@@M@Z
-// @address 0x63ce78 ?sim_at_psi@phys_world@@QBA_NXZ
-// @address 0x63cf10 ?get_job_queue@phys_world@@QAAPAVphys_job_queue@@XZ
-// @address 0x63cf08 ?reset_thread_tokens@phys_world@@QAAXXZ
-// @address 0x63cf60 ?get_memory_watchdog@phys_world@@QBAPAVphys_world_memory_watchdog@@XZ
-// @address 0x63cd00 ?set_low_freq_sleep_period@phys_world@@QAAXM@Z
-// @address 0x63d158 ?queue_world_op@phys_world@@QAAXABUbase_op@phys_world_op@@@Z
-// @address 0x63ce70 ?sim_at_marker@phys_world@@QBA_NXZ
-// @address 0x63ce88 ?step_process_mt@phys_world@@QAAXABW4phys_thread_token@@@Z
-// @address 0x63cf28 ?get_multithread_config@phys_world@@QAAXAAUphys_multithread_config@@@Z
-// @address 0x63d140 ?execute_pending_ops@phys_world@@AAAXXZ
-// @address 0x63ccf8 ?set_high_freq_sleep_period@phys_world@@QAAXM@Z
-// @address 0x63ce68 ?set_frame_time_marker@phys_world@@QAAXM@Z
-// @address 0x63cf40 ?set_multithread_config@phys_world@@QAAXABUphys_multithread_config@@@Z
-// @address 0x63d018 ?check_access_active_islands@phys_world@@QBAXXZ
-// @address 0x63d0e0 ?get_broadphase_border@phys_world@@QBAPAVphys_broadphase_border@@XZ
-// @address 0x63da80 ?remove_world_deletion_listener@phys_world@@QAAXPAVphys_world_deletion_listener@@@Z
-// @address 0x63d840 ?remove_volume_listener@phys_world@@QAAXPAVphys_volume_listener@@@Z
-// @address 0x63d9f0 ?remove_island_post_integrate_listener@phys_world@@QAAXPAVphys_island_post_integrate_listener@@@Z
-// @address 0x63d918 ?remove_world_post_simulation_listener@phys_world@@QAAXPAVphys_post_simulation_listener@@@Z
-// @address 0x63d160 ?unlock@phys_world@@QAAXXZ
-// @address 0x63d7f8 ?remove_entity_listener@phys_world@@QAAXPAVphys_entity_listener@@@Z
-// @address 0x63da38 ?remove_collision_listener@phys_world@@QAAXPAVphys_collision_listener@@@Z
-// @address 0x63d9a8 ?remove_island_post_collide_listener@phys_world@@QAAXPAVphys_island_post_collide_listener@@@Z
-// @address 0x63d7b0 ?remove_constraint_listener@phys_world@@QAAXPAVphys_constraint_listener@@@Z
-// @address 0x63d198 ?unlock_island_constraints@phys_world@@QAAXPAVphys_island@@@Z
-// @address 0x63d178 ?is_locked@phys_world@@QAA_NXZ
-// @address 0x63d8d0 ?remove_world_post_collide_listener@phys_world@@QAAXPAVphys_post_collide_listener@@@Z
-// @address 0x63d768 ?remove_action_listener@phys_world@@QAAXPAVphys_action_listener@@@Z
-// @address 0x63d888 ?remove_island_activation_listener@phys_world@@QAAXPAVphys_island_activation_listener@@@Z
-// @address 0x63d960 ?remove_world_post_integrate_listener@phys_world@@QAAXPAVphys_post_integrate_listener@@@Z
-// @address 0x63cd08 ?step_delta_time@phys_world@@QAA?AW4phys_step_result@@M@Z
-// @address 0x63cdd0 ?advance_time@phys_world@@QAA?AW4phys_step_result@@XZ
-// @address 0x63ce90 ?step_end_st@phys_world@@QAAXXZ
-// @address 0x63cf68 ?set_memory_watchdog@phys_world@@QAAXPAVphys_world_memory_watchdog@@@Z
-// @address 0x63d020 ?set_broadphase_border@phys_world@@QAAXPAVphys_broadphase_border@@@Z
-// @address 0x63e308 ?queue_callback@phys_world@@QAAPAVuser_callback@phys_world_op@@PAV23@PAX@Z
-// @address 0x63e610 ?lock_island_for_constraints@phys_world@@QAAXPAVphys_island@@@Z
-// @address 0x643fe8 ?create_contact_manager@phys_null_contact_manager_factory@@UAAPAVphys_contact_manager@@ABVphys_collider@@0ABUphys_collision_input@@@Z
-// @address 0x63dcb8 ?enumerate_inactive_entities@@YA?AVphys_bool@@PBVphys_world@@PAVphys_physics_system@@@Z
-// @address 0x63ddf8 ?enumerate_active_entities@@YA?AVphys_bool@@PBVphys_world@@PAVphys_physics_system@@@Z
-// @address 0x63dea8 ?enumerate_world_entities@@YAXPBVphys_world@@PAVphys_physics_system@@@Z
-// @address 0x63df08 ?enumerate_island_constraints@@YAXPAVphys_island@@PAVphys_physics_system@@@Z
-// @address 0x63dfb8 ?enumerate_world_constraints@@YAXPBVphys_world@@PAVphys_physics_system@@@Z
-// @address 0x63e060 ?enumerate_world_actions@@YAXPBVphys_world@@PAVphys_physics_system@@@Z
-// @address 0x63e170 ?enumerate_world_volumes@@YAXPBVphys_world@@PAVphys_physics_system@@@Z
-// @address 0x63e628 ?attach_action_to_entity@phys_world@@QAAXPAVphys_action@@PAVphys_entity@@@Z
-// @address 0x63d3b0 ?add_chain_entity@phys_world@@QAAPAVphys_entity@@PAV2@W4phys_entity_activation@@@Z
-// @address 0x63d538 ?remove_entity@phys_world@@QAA?AVphys_bool@@PAVphys_entity@@@Z
-// @address 0x63d638 ?remove_volume@phys_world@@QAAXPAVphys_volume@@@Z
-// @address 0x63f510 ?get_world_as_systems@phys_world@@QBAXAAV?$phys_array@PAVphys_physics_system@@@@@Z
-// @address 0x643b20 ?create_and_add_constraint@phys_world@@QAAPAVphys_constraint@@PAVphys_rigid_body@@0PAVphys_constraint_data@@@Z
-// @address 0x63cb78 ?phys_world_update_volume_filter@@YAXPAVphys_volume@@PAVphys_collider@@PAVphys_collision_filter@@@Z
-// @address 0x6439d8 ?add_world_constraint@phys_world@@QAAPAVphys_constraint@@PAV2@@Z
-// @address 0x643b98 ?remove_constraint@phys_world@@QAA?AVphys_bool@@PAVphys_constraint@@@Z
-// @address 0x6411e0 ?add_world_action@phys_world@@QAAPAVphys_action@@PAV2@@Z
-// @address 0x6413d8 ?remove_action_now@phys_world@@QAAXPAVphys_action@@@Z
-// @address 0x641670 ?detach_entity_action@phys_world@@QAAXPAVphys_action@@PAVphys_entity@@@Z
-// @address 0x643ed8 ?set_collision_filter@phys_world@@QAAXPAVphys_collision_filter@@Vphys_bool@@W4phys_world_filter_update_mode@@W4phys_compound_filter_update_mode@@@Z
-// @address 0x644058 ??0phys_null_collision_filter@@QAA@XZ
-// @address 0x63cf00 ?get_thread_token@phys_world@@QAA?AW4phys_thread_token@@XZ
-// @address 0x63d0e8 ?trace_ray@phys_world@@QBAXABUphys_world_ray_input@@AAVphys_ray_hit_collector@@@Z
-// @address 0x63dc60 ?trace_ray@phys_world@@QBAXABUphys_world_ray_input@@AAUphys_world_ray_output@@@Z
+// @address 0x652d80 ??0phys_multithread_config@@QAA@XZ
+// @address 0x652fd0 ?collide@phys_world@@QAA?AW4phys_step_result@@XZ
+// @address 0x653098 ?step_begin_st@phys_world@@QAAXM@Z
+// @address 0x653170 ?check_determinism@phys_world@@QAAXXZ
+// @address 0x652fb8 ?integrate_world@phys_world@@QAA?AW4phys_step_result@@M@Z
+// @address 0x653090 ?sim_at_psi@phys_world@@QBA_NXZ
+// @address 0x653128 ?get_job_queue@phys_world@@QAAPAVphys_job_queue@@XZ
+// @address 0x653120 ?reset_thread_tokens@phys_world@@QAAXXZ
+// @address 0x653178 ?get_memory_watchdog@phys_world@@QBAPAVphys_world_memory_watchdog@@XZ
+// @address 0x652f18 ?set_low_freq_sleep_period@phys_world@@QAAXM@Z
+// @address 0x653370 ?queue_world_op@phys_world@@QAAXABUbase_op@phys_world_op@@@Z
+// @address 0x653088 ?sim_at_marker@phys_world@@QBA_NXZ
+// @address 0x6530a0 ?step_process_mt@phys_world@@QAAXABW4phys_thread_token@@@Z
+// @address 0x653140 ?get_multithread_config@phys_world@@QAAXAAUphys_multithread_config@@@Z
+// @address 0x653358 ?execute_pending_ops@phys_world@@AAAXXZ
+// @address 0x652f10 ?set_high_freq_sleep_period@phys_world@@QAAXM@Z
+// @address 0x653080 ?set_frame_time_marker@phys_world@@QAAXM@Z
+// @address 0x653158 ?set_multithread_config@phys_world@@QAAXABUphys_multithread_config@@@Z
+// @address 0x653230 ?check_access_active_islands@phys_world@@QBAXXZ
+// @address 0x6532f8 ?get_broadphase_border@phys_world@@QBAPAVphys_broadphase_border@@XZ
+// @address 0x653c98 ?remove_world_deletion_listener@phys_world@@QAAXPAVphys_world_deletion_listener@@@Z
+// @address 0x653a58 ?remove_volume_listener@phys_world@@QAAXPAVphys_volume_listener@@@Z
+// @address 0x653c08 ?remove_island_post_integrate_listener@phys_world@@QAAXPAVphys_island_post_integrate_listener@@@Z
+// @address 0x653b30 ?remove_world_post_simulation_listener@phys_world@@QAAXPAVphys_post_simulation_listener@@@Z
+// @address 0x653378 ?unlock@phys_world@@QAAXXZ
+// @address 0x653a10 ?remove_entity_listener@phys_world@@QAAXPAVphys_entity_listener@@@Z
+// @address 0x653c50 ?remove_collision_listener@phys_world@@QAAXPAVphys_collision_listener@@@Z
+// @address 0x653bc0 ?remove_island_post_collide_listener@phys_world@@QAAXPAVphys_island_post_collide_listener@@@Z
+// @address 0x6539c8 ?remove_constraint_listener@phys_world@@QAAXPAVphys_constraint_listener@@@Z
+// @address 0x6533b0 ?unlock_island_constraints@phys_world@@QAAXPAVphys_island@@@Z
+// @address 0x653390 ?is_locked@phys_world@@QAA_NXZ
+// @address 0x653ae8 ?remove_world_post_collide_listener@phys_world@@QAAXPAVphys_post_collide_listener@@@Z
+// @address 0x653980 ?remove_action_listener@phys_world@@QAAXPAVphys_action_listener@@@Z
+// @address 0x653aa0 ?remove_island_activation_listener@phys_world@@QAAXPAVphys_island_activation_listener@@@Z
+// @address 0x653b78 ?remove_world_post_integrate_listener@phys_world@@QAAXPAVphys_post_integrate_listener@@@Z
+// @address 0x652f20 ?step_delta_time@phys_world@@QAA?AW4phys_step_result@@M@Z
+// @address 0x652fe8 ?advance_time@phys_world@@QAA?AW4phys_step_result@@XZ
+// @address 0x6530a8 ?step_end_st@phys_world@@QAAXXZ
+// @address 0x653180 ?set_memory_watchdog@phys_world@@QAAXPAVphys_world_memory_watchdog@@@Z
+// @address 0x653238 ?set_broadphase_border@phys_world@@QAAXPAVphys_broadphase_border@@@Z
+// @address 0x654520 ?queue_callback@phys_world@@QAAPAVuser_callback@phys_world_op@@PAV23@PAX@Z
+// @address 0x654828 ?lock_island_for_constraints@phys_world@@QAAXPAVphys_island@@@Z
+// @address 0x65a200 ?create_contact_manager@phys_null_contact_manager_factory@@UAAPAVphys_contact_manager@@ABVphys_collider@@0ABUphys_collision_input@@@Z
+// @address 0x653ed0 ?enumerate_inactive_entities@@YA?AVphys_bool@@PBVphys_world@@PAVphys_physics_system@@@Z
+// @address 0x654010 ?enumerate_active_entities@@YA?AVphys_bool@@PBVphys_world@@PAVphys_physics_system@@@Z
+// @address 0x6540c0 ?enumerate_world_entities@@YAXPBVphys_world@@PAVphys_physics_system@@@Z
+// @address 0x654120 ?enumerate_island_constraints@@YAXPAVphys_island@@PAVphys_physics_system@@@Z
+// @address 0x6541d0 ?enumerate_world_constraints@@YAXPBVphys_world@@PAVphys_physics_system@@@Z
+// @address 0x654278 ?enumerate_world_actions@@YAXPBVphys_world@@PAVphys_physics_system@@@Z
+// @address 0x654388 ?enumerate_world_volumes@@YAXPBVphys_world@@PAVphys_physics_system@@@Z
+// @address 0x654840 ?attach_action_to_entity@phys_world@@QAAXPAVphys_action@@PAVphys_entity@@@Z
+// @address 0x6535c8 ?add_chain_entity@phys_world@@QAAPAVphys_entity@@PAV2@W4phys_entity_activation@@@Z
+// @address 0x653750 ?remove_entity@phys_world@@QAA?AVphys_bool@@PAVphys_entity@@@Z
+// @address 0x653850 ?remove_volume@phys_world@@QAAXPAVphys_volume@@@Z
+// @address 0x655728 ?get_world_as_systems@phys_world@@QBAXAAV?$phys_array@PAVphys_physics_system@@@@@Z
+// @address 0x659d38 ?create_and_add_constraint@phys_world@@QAAPAVphys_constraint@@PAVphys_rigid_body@@0PAVphys_constraint_data@@@Z
+// @address 0x652d90 ?phys_world_update_volume_filter@@YAXPAVphys_volume@@PAVphys_collider@@PAVphys_collision_filter@@@Z
+// @address 0x659bf0 ?add_world_constraint@phys_world@@QAAPAVphys_constraint@@PAV2@@Z
+// @address 0x659db0 ?remove_constraint@phys_world@@QAA?AVphys_bool@@PAVphys_constraint@@@Z
+// @address 0x6573f8 ?add_world_action@phys_world@@QAAPAVphys_action@@PAV2@@Z
+// @address 0x6575f0 ?remove_action_now@phys_world@@QAAXPAVphys_action@@@Z
+// @address 0x657888 ?detach_entity_action@phys_world@@QAAXPAVphys_action@@PAVphys_entity@@@Z
+// @address 0x65a0f0 ?set_collision_filter@phys_world@@QAAXPAVphys_collision_filter@@Vphys_bool@@W4phys_world_filter_update_mode@@W4phys_compound_filter_update_mode@@@Z
+// @address 0x65a270 ??0phys_null_collision_filter@@QAA@XZ
+// @address 0x653118 ?get_thread_token@phys_world@@QAA?AW4phys_thread_token@@XZ
+// @address 0x653300 ?trace_ray@phys_world@@QBAXABUphys_world_ray_input@@AAVphys_ray_hit_collector@@@Z
+// @address 0x653e78 ?trace_ray@phys_world@@QBAXABUphys_world_ray_input@@AAUphys_world_ray_output@@@Z
 // 0x63cb68 (natural source)
 phys_multithread_config::phys_multithread_config() { m_max_serial_constraints = 70; }
 
@@ -392,7 +392,7 @@ void phys_world_update_volume_filter(phys_volume *phantom, phys_collider *collid
     }
 }
 
-// @address 0x63cce8 ?set_world_gravity@phys_world@@QAAXABVphys_vec4@@@Z
+// @address 0x652f00 ?set_world_gravity@phys_world@@QAAXABVphys_vec4@@@Z
 void phys_world::set_world_gravity(const phys_vec4 &v)
 {
     m_gravity = v;
@@ -743,7 +743,7 @@ void phys_world::remove_world_deletion_listener(phys_world_deletion_listener *li
     m_world_delete_listeners.m_data[index] = 0;
 }
 
-// @address 0x63dac8 ?get_desc@phys_world@@QBAXAAVphys_world_desc@@@Z
+// @address 0x653ce0 ?get_desc@phys_world@@QBAXAAVphys_world_desc@@@Z
 void phys_world::get_desc(phys_world_desc &c) const
 {
     c.m_gravity = m_gravity;
@@ -953,7 +953,7 @@ void phys_world::lock()
 {
     phys_critical_section *lock = m_world_lock;
     if (!RtlTryEnterCriticalSection(&lock->m_section)) {
-        // match: 0x63e5a8: retain m_timeLocks branch so RtlTryEnterCriticalSection keeps a single cmpwi
+        // match: 0x6547c0: retain m_timeLocks branch so RtlTryEnterCriticalSection keeps a single cmpwi
         if (phys_critical_section::m_time_locks.get_chain_data() != 0)
             RtlEnterCriticalSection(&lock->m_section);
         else
@@ -1303,7 +1303,7 @@ void phys_world_setup_contact_factories(phys_world *world, phys_dispatcher *worl
     remove_object_ref(none);
 }
 
-// @address 0x643468 ?get_penetrations@phys_world@@QBAXPBVphys_collider@@ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
+// @address 0x659680 ?get_penetrations@phys_world@@QBAXPBVphys_collider@@ABUphys_collision_input@@AAVphys_proxy_pair_collector@@@Z
 void phys_world::get_penetrations(const phys_collider *collider_a, const phys_collision_input &input, phys_proxy_pair_collector &collector) const
 {
     phys_aabb aabb;
@@ -1327,7 +1327,7 @@ void phys_world::get_penetrations(const phys_collider *collider_a, const phys_co
     }
 }
 
-// @address 0x640130 ?refilter_volume@phys_world@@QAAXPAVphys_volume@@W4phys_compound_filter_update_mode@@@Z
+// @address 0x656348 ?refilter_volume@phys_world@@QAAXPAVphys_volume@@W4phys_compound_filter_update_mode@@@Z
 void phys_world::refilter_volume(phys_volume *phantom, phys_compound_filter_update_mode update_compound_filter)
 {
     if (m_critical_ops_lock_count != 0) {
@@ -1352,7 +1352,7 @@ void phys_world::refilter_volume(phys_volume *phantom, phys_compound_filter_upda
     unlock_and_try_world_ops(this);
 }
 
-// @address 0x640368 ?refilter_entity@phys_world@@QAAXPAVphys_entity@@W4phys_entity_filter_update_mode@@W4phys_compound_filter_update_mode@@@Z
+// @address 0x656580 ?refilter_entity@phys_world@@QAAXPAVphys_entity@@W4phys_entity_filter_update_mode@@W4phys_compound_filter_update_mode@@@Z
 void phys_world::refilter_entity(
     phys_entity *entity, phys_entity_filter_update_mode entity_filter_update_mode, phys_compound_filter_update_mode update_compound_filter)
 {
@@ -1416,7 +1416,7 @@ void phys_world::refilter_entity(
     unlock_and_try_world_ops(this);
 }
 
-// @address 0x643600 ?refilter_world@phys_world@@QAAXW4phys_world_filter_update_mode@@W4phys_compound_filter_update_mode@@@Z
+// @address 0x659818 ?refilter_world@phys_world@@QAAXW4phys_world_filter_update_mode@@W4phys_compound_filter_update_mode@@@Z
 void phys_world::refilter_world(phys_world_filter_update_mode entity_filter_update_mode, phys_compound_filter_update_mode update_compound_filter)
 {
     if (m_critical_ops_lock_count != 0) {
@@ -1498,7 +1498,7 @@ void phys_world::refilter_world(phys_world_filter_update_mode entity_filter_upda
     try_pending_world_ops(this);
 }
 
-// @address 0x643db0 ?remove_physics_system@phys_world@@QAAXPBVphys_physics_system@@@Z
+// @address 0x659fc8 ?remove_physics_system@phys_world@@QAAXPBVphys_physics_system@@@Z
 void phys_world::remove_physics_system(const phys_physics_system *system)
 {
     int c = 0;
@@ -1532,7 +1532,7 @@ void phys_world::remove_physics_system(const phys_physics_system *system)
         remove_volume_batch(system->get_volumes().m_data, count);
 }
 
-// @address 0x6432e0 ?get_closest_points@phys_world@@QBAXPBVphys_collider@@ABUphys_collision_input@@AAVphys_hit_collector@@@Z
+// @address 0x6594f8 ?get_closest_points@phys_world@@QBAXPBVphys_collider@@ABUphys_collision_input@@AAVphys_hit_collector@@@Z
 void phys_world::get_closest_points(const phys_collider *collider_a, const phys_collision_input &input, phys_hit_collector &collector) const
 {
     phys_aabb aabb;
@@ -1555,7 +1555,7 @@ void phys_world::get_closest_points(const phys_collider *collider_a, const phys_
     }
 }
 
-// @address 0x63f488 ?sweep_cast@phys_world@@QBAXPBVphys_collider@@ABUphys_linear_cast_input@@AAVphys_hit_collector@@PAV4@@Z
+// @address 0x6556a0 ?sweep_cast@phys_world@@QBAXPBVphys_collider@@ABUphys_linear_cast_input@@AAVphys_hit_collector@@PAV4@@Z
 void phys_world::sweep_cast(const phys_collider *collider_a, const phys_linear_cast_input &input, phys_hit_collector &cast_hit_collector,
     phys_hit_collector *start_point_collector) const
 {
@@ -1564,7 +1564,7 @@ void phys_world::sweep_cast(const phys_collider *collider_a, const phys_linear_c
         m_collision_input->m_agent_config, cast_hit_collector, start_point_collector);
 }
 
-// @address 0x643cd8 ?add_physics_system@phys_world@@QAAXPBVphys_physics_system@@@Z
+// @address 0x659ef0 ?add_physics_system@phys_world@@QAAXPBVphys_physics_system@@@Z
 void phys_world::add_physics_system(const phys_physics_system *system)
 {
     if (system->get_rigid_bodies().getSize() > 0) {
@@ -1584,7 +1584,7 @@ void phys_world::add_physics_system(const phys_physics_system *system)
     }
 }
 
-// @address 0x640e30 ?remove_entity_batch@phys_world@@QAAXPBQAVphys_entity@@H@Z
+// @address 0x657048 ?remove_entity_batch@phys_world@@QAAXPBQAVphys_entity@@H@Z
 void phys_world::remove_entity_batch(phys_entity *const *entity_batch, int solver_entity_count)
 {
     if (solver_entity_count < 1)
@@ -1631,7 +1631,7 @@ void phys_world::remove_entity_batch(phys_entity *const *entity_batch, int solve
     unlock_and_try_world_ops(this);
 }
 
-// @address 0x6417c8 ?add_volume_batch@phys_world@@QAAXPBQAVphys_volume@@H@Z
+// @address 0x6579e0 ?add_volume_batch@phys_world@@QAAXPBQAVphys_volume@@H@Z
 void phys_world::add_volume_batch(phys_volume *const *volume_batch, int world_volume_count)
 {
     if (m_critical_ops_lock_count + m_critical_ops_volume_locks != 0) {
@@ -1666,7 +1666,7 @@ void phys_world::add_volume_batch(phys_volume *const *volume_batch, int world_vo
     unlock_and_try_world_ops(this);
 }
 
-// @address 0x641c90 ?remove_volume_batch@phys_world@@QAAXPBQAVphys_volume@@H@Z
+// @address 0x657ea8 ?remove_volume_batch@phys_world@@QAAXPBQAVphys_volume@@H@Z
 void phys_world::remove_volume_batch(phys_volume *const *volume_batch, int world_volume_count)
 {
     if (m_critical_ops_lock_count + m_critical_ops_volume_locks != 0) {
@@ -1701,7 +1701,7 @@ void phys_world::remove_volume_batch(phys_volume *const *volume_batch, int world
     unlock_and_try_world_ops(this);
 }
 
-// @address 0x640720 ?add_entity_batch@phys_world@@QAAXPBQAVphys_entity@@HW4phys_entity_activation@@@Z
+// @address 0x656938 ?add_entity_batch@phys_world@@QAAXPBQAVphys_entity@@HW4phys_entity_activation@@@Z
 void phys_world::add_entity_batch(phys_entity *const *entity_batch, int solver_entity_count, phys_entity_activation initial_activation)
 {
     if (solver_entity_count == 0)
@@ -1787,7 +1787,7 @@ void phys_world::add_entity_batch(phys_entity *const *entity_batch, int solver_e
     unlock_and_try_world_ops(this);
 }
 
-// @address 0x63ed50 ?gather_memory_stats@phys_world@@UBAXPAVphys_statistics_collector@@@Z
+// @address 0x654f68 ?gather_memory_stats@phys_world@@UBAXPAVphys_statistics_collector@@@Z
 void phys_world::gather_memory_stats(phys_statistics_collector *collector) const
 {
     phys_statistics_collector * local_collector = collector;
@@ -1849,7 +1849,7 @@ void phys_world::gather_memory_stats(phys_statistics_collector *collector) const
     local_collector->end_object();
 }
 
-// @address 0x63f670 ??1phys_world@@UAA@XZ
+// @address 0x655888 ??1phys_world@@UAA@XZ
 phys_world::~phys_world()
 {
     remove_object_ref((phys_ref_object *)m_maintenance_manager);
@@ -1925,15 +1925,15 @@ phys_world::~phys_world()
 
 extern "C" {
 /* hkBroadPhase::m_defaultCreationFunction */
-// @address 0x726480 g_phys_broadphase_default_factory
+// @address 0x746480 g_phys_broadphase_default_factory
 phys_broadphase *(*g_phys_broadphase_default_factory)(const phys_vec4 &min, const phys_vec4 &max, int sweep_marker_count) =
     phys_axis_sweep16_create_broadphase;
 /* hkWorld::m_forceMultithreadedSimulation */
-// @address 0x7ceae8 g_phys_world_force_mt_simulation
+// @address 0x7efb68 g_phys_world_force_mt_simulation
 phys_bool g_phys_world_force_mt_simulation;
 }
 
-// @address 0x642058 ??0phys_world@@QAA@ABVphys_world_desc@@I@Z
+// @address 0x658270 ??0phys_world@@QAA@ABVphys_world_desc@@I@Z
 phys_world::phys_world(const phys_world_desc &info, unsigned int sdk_version)
 {
     m_last_entity_uid = (unsigned int)-1;

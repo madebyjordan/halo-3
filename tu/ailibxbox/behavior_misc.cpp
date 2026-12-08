@@ -16,11 +16,11 @@
 #include "cseries/cseries.h"
 #include "tag_files/tag_groups.h"
 #include "units/action_request.h"
-// @address 0x56fa20 ?behavior_blind_panic_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
-// @address 0x56fcf0 ?behavior_blind_panic_deactivate@@YAXJPAVc_behavior_state@@@Z
-// @address 0x56fd38 ?behavior_blind_panic_next@@YAFJPAVc_behavior_state@@0@Z
-// @address 0x56fe58 ?behavior_blind_panic_control@@YAXJPAVc_behavior_state@@@Z
-// @address 0x5701b8 ?behavior_try_to_throw_grenade@@YA_NJ@Z
+// @address 0x589820 ?behavior_blind_panic_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z
+// @address 0x589af0 ?behavior_blind_panic_deactivate@@YAXJPAVc_behavior_state@@@Z
+// @address 0x589b38 ?behavior_blind_panic_next@@YAFJPAVc_behavior_state@@0@Z
+// @address 0x589c58 ?behavior_blind_panic_control@@YAXJPAVc_behavior_state@@@Z
+// @address 0x589fb8 ?behavior_try_to_throw_grenade@@YA_NJ@Z
 
 #include <math.h>
 #include "motor/action_system.h"
@@ -133,7 +133,7 @@ static __forceinline sector_link *behavior_misc_link_get(pathfinding_data *data,
 {
     return &((sector_link *)data->links.address)[index];
 }
-// @address 0x56fea8 ?smash_obstacle_test_direction@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@Vc_sector_ref@@PAM@Z
+// @address 0x589ca8 ?smash_obstacle_test_direction@@YA_NJPBTreal_point3d@@PBTreal_vector3d@@Vc_sector_ref@@PAM@Z
 bool smash_obstacle_test_direction(long actor_index, const real_point3d *point, const real_vector3d *direction, c_sector_ref sector, float *distance)
 {
     path_collision_result collision;
@@ -160,7 +160,7 @@ static __forceinline long behavior_misc_unit_get_motor_program(long unit_index)
     return *(long *)((char *)unit + unit->unit.motor_program_offset);
 }
 
-// @address 0x56ff70 ?behavior_plan_grenade_throw@@YA_NJPBVc_ai_point3d@@JF@Z
+// @address 0x589d70 ?behavior_plan_grenade_throw@@YA_NJPBVc_ai_point3d@@JF@Z
 bool behavior_plan_grenade_throw(long actor_index, const c_ai_point3d *target, long target_unit, short flags)
 {
     bool success = false;
@@ -212,12 +212,12 @@ bool behavior_plan_grenade_throw(long actor_index, const c_ai_point3d *target, l
     return success;
 }
 
-// @address 0x5701b8 ?behavior_try_to_throw_grenade@@YA_NJ@Z
+// @address 0x589fb8 ?behavior_try_to_throw_grenade@@YA_NJ@Z
 bool behavior_try_to_throw_grenade(long actor_index)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
     bool result = false;
-    // match: 0x5701b8: the object header table is read once and kept across the calls below.
+    // match: 0x589fb8: the object header table is read once and kept across the calls below.
     s_object_header *headers = ((s_object_header *)object_header_data->data);
     unit_datum *unit = (unit_datum *)headers[datum_index_to_absolute_index(actor->unit_index)].datum;
     if (!motor_animation_busy(actor->unit_index) && unit->object.current_body_damage == 0.0f) {
@@ -273,7 +273,7 @@ static __forceinline c_character_physics_component::e_mode behavior_misc_actor_g
     return mode;
 }
 
-// @address 0x56fa58 ?behavior_blind_panic_activate@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x589858 ?behavior_blind_panic_activate@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_blind_panic_activate(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -328,7 +328,7 @@ bool behavior_blind_panic_activate(long actor_index, c_behavior_state *state)
 }
 
 
-// @address 0xc2938 ?smash_obstacle_get_impulse@@YAFJPAVc_behavior_state@@@Z
+// @address 0xd2760 ?smash_obstacle_get_impulse@@YAFJPAVc_behavior_state@@@Z
 short smash_obstacle_get_impulse(long actor_index, c_behavior_state *state)
 {
     actor_datum *actor = datum_get<actor_datum>(actor_data, actor_index);
@@ -460,16 +460,16 @@ short smash_obstacle_get_impulse(long actor_index, c_behavior_state *state)
     return -1;
 }
 
-// @address 0x42d380 ?behavior_blind_panic_perform@@YA_NJPAVc_behavior_state@@@Z
+// @address 0x55a910 ?behavior_blind_panic_perform@@YA_NJPAVc_behavior_state@@@Z
 bool behavior_blind_panic_perform(long, c_behavior_state *)
 {
     return true;
 }
 
-// @address 0x7c5544 ?smash_obstacle_impulse@@3VBehavior_impulse@@A
+// @address 0x7e5fa4 ?smash_obstacle_impulse@@3VBehavior_impulse@@A
 Behavior_impulse smash_obstacle_impulse = Behavior_impulse(8, 0x3ff007f8, smash_obstacle_get_impulse);
 
-// @address 0x7c54f8 ?blind_panic_behavior@@3VPrimitive_behavior@@A
+// @address 0x7e5f58 ?blind_panic_behavior@@3VPrimitive_behavior@@A
 Primitive_behavior blind_panic_behavior = Primitive_behavior(12, -1, behavior_blind_panic_get_desire,
     behavior_blind_panic_next, behavior_blind_panic_activate, behavior_blind_panic_deactivate, -1,
     behavior_blind_panic_perform, behavior_blind_panic_control);

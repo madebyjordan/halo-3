@@ -10,11 +10,11 @@
 #include "phys/phys_vel_accum.h"
 #include "phys/phys_math_prefetch.h"
 #include "phys/phys_vec4_util.h"
-// @address 0x6f49f4 __savevmx_120
-// @address 0x6f4c8c __restvmx_120
-// @address 0x65b810 ?compute_sleep_velocity@@YAMABVphys_motion@@M@Z
+// @address 0x70abb4 __savevmx_120
+// @address 0x70ae4c __restvmx_120
+// @address 0x671ad0 ?compute_sleep_velocity@@YAMABVphys_motion@@M@Z
 
-// match: 0x65b948/0x65be10/0x65d040 retain the native scalar helper's rounding boundary.
+// match: 0x671c08/0x65be10/0x65d040 retain the native scalar helper's rounding boundary.
 static __forceinline float phys_rigid_motion_sqrt_inv(float r)
 {
     return (1.0f / __fsqrts(r));
@@ -28,7 +28,7 @@ namespace phys_swept_transform_util {
     }
 }
 
-// @address 0xfa0 k_phys_rigid_motion_max_vel
+// @address 0xf90 k_phys_rigid_motion_max_vel
 const __vector4 k_phys_rigid_motion_max_vel = { 1000000.0f, 1000000.0f, 1000000.0f, 1000000.0f };
 
 namespace phys_swept_transform_util {
@@ -153,7 +153,7 @@ float compute_sleep_velocity(const phys_motion &motion, float radius)
     return ang_speed_sq * radius * radius + lin_speed_sq;
 }
 
-// @address 0x65b850 phys_rigid_motion_can_sleep_final
+// @address 0x671b10 phys_rigid_motion_can_sleep_final
 extern "C" unsigned char phys_rigid_motion_can_sleep_final(
     const phys_solver_info *solver_info, void *step_info, phys_motion *const *motion_list, int motion_count, int motion_offset)
 {
@@ -185,7 +185,7 @@ extern "C" unsigned char phys_rigid_motion_can_sleep_final(
     return 1;
 }
 
-// @address 0x65b948 phys_rigid_motion_step
+// @address 0x671c08 phys_rigid_motion_step
 extern "C" void phys_rigid_motion_step(const phys_step_info &info, phys_motion *const *motion_list, int motion_count, int motion_offset)
 {
     for (int i = motion_count - 1; i >= 0; motion_list++, i--)
@@ -273,7 +273,7 @@ static __forceinline int phys_rigid_motion_check_sleep(const phys_solver_info &s
     return phys_math::max_of_two(motion.get_inactive_frame_count(0), motion.get_inactive_frame_count(1));
 }
 
-// @address 0x65be10 phys_rigid_motion_force_step
+// @address 0x6720d0 phys_rigid_motion_force_step
 extern "C" int phys_rigid_motion_force_step(const phys_solver_info &solver_info, const phys_step_info &info, const phys_vec4 &delta_vel,
     phys_motion *const *motion_list, int motion_count, int motion_offset)
 {
@@ -337,7 +337,7 @@ check_deactivation_label:
     return inactive_frame_count;
 }
 
-// @address 0x65cbe8 phys_rigid_motion_build_accums
+// @address 0x672ea8 phys_rigid_motion_build_accums
 extern "C" phys_vel_accum *phys_rigid_motion_build_accums(
     const phys_step_info &info, phys_motion *const *motion_list, int motion_count, int motion_offset, phys_vel_accum *accums_out)
 {
@@ -427,7 +427,7 @@ extern "C" phys_vel_accum *phys_rigid_motion_build_accums(
     return accums_out;
 }
 
-// @address 0x65d040 phys_rigid_motion_apply_accums
+// @address 0x673300 phys_rigid_motion_apply_accums
 extern "C" int phys_rigid_motion_apply_accums(const phys_solver_info &solver_info, const phys_step_info &info,
     const phys_vel_accum *accum_array, phys_motion *const *motion_list, int motion_count, int motion_offset)
 {

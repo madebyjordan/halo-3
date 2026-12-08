@@ -25,16 +25,16 @@
 #include "simulation/simulation_distributed_view.h"
 #include "networking/replication/replication_entity_manager.h"
 
-// @address 0x446e00 ?entity_is_active@c_simulation_view_telemetry_provider@@QBA_NJ@Z
-// @address 0x446d00 ?calculate_control_relevance@c_simulation_view_telemetry_provider@@QAAXJPBXPAMPAJ@Z
-// @address 0x446a90 ?get_telemetry_for_for_view@c_simulation_view_telemetry_provider@@QAAPBXXZ
-// @address 0x80618 ?simulation_starting_up@@YA_NXZ
-// @address 0x9a080 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
-// @address 0xac748 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
-// @address 0xac7c0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
-// @address 0x8087a8 ?g_network_configuration@@3Us_network_configuration@@A
-// @address 0x40ea10 ?simulation_calculate_position_relevance@@YAMPBTreal_point3d@@MPBUs_simulation_view_telemetry_data@@@Z
-// @address 0x3d3598 ?simulation_calculate_transmission_period@@YAJMMMJJ@Z
+// @address 0x45d9d8 ?entity_is_active@c_simulation_view_telemetry_provider@@QBA_NJ@Z
+// @address 0x45d8d8 ?calculate_control_relevance@c_simulation_view_telemetry_provider@@QAAXJPBXPAMPAJ@Z
+// @address 0x45d668 ?get_telemetry_for_for_view@c_simulation_view_telemetry_provider@@QAAPBXXZ
+// @address 0x90618 ?simulation_starting_up@@YA_NXZ
+// @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
+// @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
+// @address 0xbc5a0 ?datum_try_and_get@@YAPAXPBUs_data_array@@J@Z
+// @address 0x8298b0 ?g_network_configuration@@3Us_network_configuration@@A
+// @address 0x425518 ?simulation_calculate_position_relevance@@YAMPBTreal_point3d@@MPBUs_simulation_view_telemetry_data@@@Z
+// @address 0x3ec258 ?simulation_calculate_transmission_period@@YAJMMMJJ@Z
 
 // 0x446a90
 const void *c_simulation_view_telemetry_provider::get_telemetry_for_for_view()
@@ -134,7 +134,7 @@ void c_simulation_view_telemetry_provider::calculate_control_relevance(long cont
     if (actor->m_simulation_actor_index != -1)
       object_index = actor->m_unit_index;
 #else
-    // match: 0x446d00: separate stride cursor preserves the -16 addi before the actor field loads.
+    // match: 0x45d8d8: separate stride cursor preserves the -16 addi before the actor field loads.
     const s_simulation_world_actor_stride *actor =
         (const s_simulation_world_actor_stride *)data + (control_index - 16);
     const s_simulation_world_actor_control_view *actor_view =

@@ -45,7 +45,7 @@
 #include "networking/network_configuration_types.h"
 #include "networking/network_configuration.h"
 #include "networking/logic/life_cycle/life_cycle_session.h"
-// @address 0x494920 ?clear_error@c_gui_error_manager@@QAAXJW4e_controller_index@@PB_W@Z
+// @address 0x4abc00 ?clear_error@c_gui_error_manager@@QAAXJW4e_controller_index@@PB_W@Z
 
 enum e_network_game_start_mode;
 class c_network_session;
@@ -92,7 +92,7 @@ static __forceinline bool life_cycle_handler_pre_game_level_hidden(const levels_
     return ((level->flags >> 2) & 1) != 0;
 }
 
-// @address 0x3e0b70 ?reset_map_request@c_life_cycle_state_handler_pre_game@@AAAXXZ
+// @address 0x3f98c8 ?reset_map_request@c_life_cycle_state_handler_pre_game@@AAAXXZ
 void c_life_cycle_state_handler_pre_game::reset_map_request()
 {
     c_network_session *state = get_manager()->get_active_squad_session();
@@ -131,7 +131,7 @@ void c_life_cycle_state_handler_pre_game::reset_map_request()
 class c_life_cycle_state_manager;
 class c_network_session;
 extern "C" {
-// @address 0x8c447c g_network_time_globals
+// @address 0x8e64d8 g_network_time_globals
 }
 static __forceinline c_network_session_parameters::s_network_session_parameters_internal
     *life_cycle_handler_pre_game_get_session_parameters(c_network_session *session)
@@ -161,7 +161,7 @@ static __forceinline e_network_session_mode life_cycle_handler_pre_game_squad_se
         *)&squad_session->get_session_parameters()->m_parameters.session_mode);
 }
 
-// @address 0x3df030 ?update@c_life_cycle_state_handler_pre_game@@UAAXXZ
+// @address 0x3f7d88 ?update@c_life_cycle_state_handler_pre_game@@UAAXXZ
 void c_life_cycle_state_handler_pre_game::update()
 {
     c_network_session *squad_session = get_manager()->get_active_squad_session();
@@ -184,7 +184,7 @@ void c_life_cycle_state_handler_pre_game::update()
     }
 }
 
-// @address 0x3df4f8 ?exit@c_life_cycle_state_handler_pre_game@@UAAXPAVc_life_cycle_state_handler@@@Z
+// @address 0x3f8250 ?exit@c_life_cycle_state_handler_pre_game@@UAAXPAVc_life_cycle_state_handler@@@Z
 void c_life_cycle_state_handler_pre_game::exit(c_life_cycle_state_handler *handler)
 {
     c_network_session *state = get_manager()->get_active_squad_session();
@@ -230,7 +230,7 @@ static __forceinline void life_cycle_handler_pre_game_set_join_queue_mode(e_netw
     *join_queue_mode = mode;
 }
 
-// @address 0x3df3e8 ?enter@c_life_cycle_state_handler_pre_game@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
+// @address 0x3f8140 ?enter@c_life_cycle_state_handler_pre_game@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z
 void c_life_cycle_state_handler_pre_game::enter(c_life_cycle_state_handler *from_handler, long entry_data_size, void *entry_data)
 {
     unsigned short cleared_out_of_sync[2];
@@ -255,7 +255,7 @@ void c_life_cycle_state_handler_pre_game::enter(c_life_cycle_state_handler *from
 }
 
 static __forceinline s_networking_join_data *life_cycle_handler_pre_game_join_data() { return (s_networking_join_data *)(&g_network_join_data); }
-// @address 0x3df5b8 ?leader_update_countdown@c_life_cycle_state_handler_pre_game@@AAAXXZ
+// @address 0x3f8310 ?leader_update_countdown@c_life_cycle_state_handler_pre_game@@AAAXXZ
 void c_life_cycle_state_handler_pre_game::leader_update_countdown()
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -282,7 +282,7 @@ void c_life_cycle_state_handler_pre_game::leader_update_countdown()
     }
 }
 
-// @address 0x3df6b0 ?host_update_countdown@c_life_cycle_state_handler_pre_game@@AAAXXZ
+// @address 0x3f8408 ?host_update_countdown@c_life_cycle_state_handler_pre_game@@AAAXXZ
 void c_life_cycle_state_handler_pre_game::host_update_countdown()
 {
     long countdown_value = -1;
@@ -373,8 +373,8 @@ void c_life_cycle_state_handler_pre_game::host_update_countdown()
         ((c_network_session_parameter_countdown_timer *)countdown)->request_change(false, 0, _network_game_countdown_delayed_reason_none, NULL);
 }
 
-// @address 0x4113f0 ?set@c_network_session_parameter_game_start_status@@QAA_NPBUs_network_session_parameter_game_start_status@@@Z
-// match: 0x4113f0: __restrict lets the m_flags load (lwz 0x28) schedule before the 12-byte m_data copy instead of reloading after it
+// @address 0x427ef8 ?set@c_network_session_parameter_game_start_status@@QAA_NPBUs_network_session_parameter_game_start_status@@@Z
+// match: 0x427ef8: __restrict lets the m_flags load (lwz 0x28) schedule before the 12-byte m_data copy instead of reloading after it
 bool c_network_session_parameter_game_start_status::set(const s_network_session_parameter_game_start_status *__restrict start_status)
 {
     bool result = false;
@@ -388,7 +388,7 @@ bool c_network_session_parameter_game_start_status::set(const s_network_session_
     return result;
 }
 
-// @address 0x3df160 ?update_for_state_transition@c_life_cycle_state_handler_pre_game@@UAA?AW4e_life_cycle_state_transition_type@@XZ
+// @address 0x3f7eb8 ?update_for_state_transition@c_life_cycle_state_handler_pre_game@@UAA?AW4e_life_cycle_state_transition_type@@XZ
 e_life_cycle_state_transition_type c_life_cycle_state_handler_pre_game::update_for_state_transition()
 {
     e_life_cycle_state_transition_type transition = _life_cycle_state_transition_none;
@@ -540,7 +540,7 @@ static __forceinline const t_type &life_cycle_handler_pre_game_min(const t_type 
     return (right < left) ? right : left;
 }
 
-// @address 0x3dfa48 ?matchmaking_host_update@c_life_cycle_state_handler_pre_game@@AAAXXZ
+// @address 0x3f87a0 ?matchmaking_host_update@c_life_cycle_state_handler_pre_game@@AAAXXZ
 void c_life_cycle_state_handler_pre_game::matchmaking_host_update()
 {
     c_life_cycle_state_manager *manager = get_manager();
@@ -695,7 +695,7 @@ static __forceinline void life_cycle_handler_pre_game_add_peer_players(const s_n
     }
 }
 
-// @address 0x3e0068 ?squad_game_start_status_update@c_life_cycle_state_handler_pre_game@@AAAXXZ
+// @address 0x3f8dc0 ?squad_game_start_status_update@c_life_cycle_state_handler_pre_game@@AAAXXZ
 void c_life_cycle_state_handler_pre_game::squad_game_start_status_update()
 {
     c_network_session *squad_session = get_manager()->get_active_squad_session();

@@ -9,7 +9,7 @@
 #include "devices/device_controls.h"
 #include "devices/device_definitions.h"
 
-// @address 0x36f618 ?control_place@@YAXJPAUs_scenario_control@@@Z
+// @address 0x385538 ?control_place@@YAXJPAUs_scenario_control@@@Z
 void control_place(long object_index, s_scenario_control *placement)
 {
     control_datum *control = OBJECT_GET(object_index, control_datum, _object_mask_control);
@@ -25,7 +25,7 @@ void control_place(long object_index, s_scenario_control *placement)
     control->custom_label_index = (short)(placement->custom_label - 1);
 }
 
-// @address 0x36f6b8 ?control_toggle@@YAXJ@Z
+// @address 0x3855d8 ?control_toggle@@YAXJ@Z
 void control_toggle(long object_index)
 {
     control_datum *control = OBJECT_GET(object_index, control_datum, _object_mask_control);
@@ -54,7 +54,7 @@ void control_toggle(long object_index)
             value = definition->call_value;
             break;
         default:
-            // match: 0x36f6b8: unreachable hint omits dead branch check
+            // match: 0x3855d8: unreachable hint omits dead branch check
             __assume(0);
         }
         if (device_group_set_desired_value(object_index, group_index, value)) {

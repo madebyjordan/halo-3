@@ -1,20 +1,20 @@
 // blamlibxbox/xbox_sound_cache.obj: from the records 0xfaa18 0x137aa8 0x1f6050 0x1f6118 0x1f6230 0x1f6298 0x1f62d0 0x21a850 0x21a998 0x21aaa8 0x21ab38
 // @compiler xdk6130
 // @flags /TP /O1 /Oc
-// @address 0x74b80c g_runtime_state_allocation
+// @address 0x76b844 g_runtime_state_allocation
 #include "memory/data_types.h"
 #include "memory/runtime_state_allocation.h"
 #include "memory/datum_index.h"
 #include "tag_files/tag_types.h"
 
-// @address 0x1f6050 ?sound_cache_new@@YAXXZ
-// @address 0x1f6118 ?sound_cache_flush_all_sound_guaranteed@@YAXXZ
-// @address 0x84740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
-// @address 0x815a8 ?async_idle@@YAXXZ
-// @address 0x80608 GetTickCount
-// @address 0x1ec160 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
-// @address 0x2865e0 ?lruv_new@@YAPAUs_lruv_cache@@PBDJJJPAXP6AX1J_N@ZP6A_N1J@ZP6AE1J@ZPAVc_allocation_base@@J@Z
-// @address 0x101960 ?submit_indirect_async_read@c_asynchronous_io_arena@@QAA_NPAVc_indirect_cache_file_location_atlas@@PBUs_indirect_cache_file_read_request@@PAVc_asynchronous_io_marker@@@Z
+// @address 0x206c90 ?sound_cache_new@@YAXXZ
+// @address 0x206d58 ?sound_cache_flush_all_sound_guaranteed@@YAXXZ
+// @address 0x94740 ?data_iterator_next@@YAPAXPAUs_data_iterator@@@Z
+// @address 0x915a8 ?async_idle@@YAXXZ
+// @address 0x90608 GetTickCount
+// @address 0x1fc628 ?data_new@@YAPAUs_data_array@@PBDJJJPAVc_allocation_base@@@Z
+// @address 0x297aa8 ?lruv_new@@YAPAUs_lruv_cache@@PBDJJJPAXP6AX1J_N@ZP6A_N1J@ZP6AE1J@ZPAVc_allocation_base@@J@Z
+// @address 0x111828 ?submit_indirect_async_read@c_asynchronous_io_arena@@QAA_NPAVc_indirect_cache_file_location_atlas@@PBUs_indirect_cache_file_read_request@@PAVc_asynchronous_io_marker@@@Z
 #include <ppcintrinsics.h>
 #include "cache/xbox_sound_cache.h"
 #include "cseries/async.h"
@@ -48,10 +48,10 @@ static __forceinline s_cache_sound_datum *sound_cache_get_datum(long block_index
 }
 
 
-// match: 0x137aa8, 0xfaa18: keeps release frameless with shift/add datum scaling; removal adds stwu frame+pdata, mulli scaling, record-form bit tests
+// match: 0x147a18, 0x10a8e0: keeps release frameless with shift/add datum scaling; removal adds stwu frame+pdata, mulli scaling, record-form bit tests
 #pragma optimize("t", on)
 
-// @address 0x137aa8 sound_cache_sound_release
+// @address 0x147a18 sound_cache_sound_release
 extern "C" void sound_cache_sound_release(s_sound_permutation_chunk *sound_permutation_chunk)
 {
     s_sound_cache_globals *globals = &g_sound_cache_globals;
@@ -81,7 +81,7 @@ static __forceinline bool xbox_sound_cache_sound_io_pending(const s_cache_sound_
     return io_status == 0;
 }
 
-// @address 0xfaa18 ?_sound_cache_sound_request@@YAKJPAUs_sound_permutation_chunk@@K@Z
+// @address 0x10a8e0 ?_sound_cache_sound_request@@YAKJPAUs_sound_permutation_chunk@@K@Z
 unsigned long _sound_cache_sound_request(long definition_index, s_sound_permutation_chunk *chunk, unsigned long request)
 {
     unsigned long result = 0;
@@ -163,7 +163,7 @@ void sound_cache_flush_all_sound_guaranteed(void)
     }
 }
 
-// @address 0x1f6230 sound_cache_is_block_locked
+// @address 0x206e70 sound_cache_is_block_locked
 extern "C" bool sound_cache_is_block_locked(void *client_data, long block_index)
 {
     s_cache_sound_datum *cache_sound = sound_cache_get_datum(block_index);
@@ -178,7 +178,7 @@ extern "C" bool sound_cache_is_block_locked(void *client_data, long block_index)
     return locked;
 }
 
-// @address 0x1f6298 ?sound_cache_delete_block_proc@@YAXPAXJ_N@Z
+// @address 0x206ed8 ?sound_cache_delete_block_proc@@YAXPAXJ_N@Z
 void sound_cache_delete_block_proc(void *client_data, long block_index, bool purge)
 {
     s_cache_sound_datum *cache_sound = sound_cache_get_datum(block_index);
@@ -187,7 +187,7 @@ void sound_cache_delete_block_proc(void *client_data, long block_index, bool pur
     ::datum_delete(globals->sounds, block_index);
 }
 
-// @address 0x21a850 sound_cache_start_loading_sound
+// @address 0x22b398 sound_cache_start_loading_sound
 extern "C" bool sound_cache_start_loading_sound(c_asynchronous_io_arena *arena,
     c_indirect_cache_file_location_atlas *atlas,c_indirect_cache_file_bulk_read_iterator *iterator,
  const s_indirect_cache_file_read_request *request,unsigned long offset,unsigned long limit,
@@ -210,7 +210,7 @@ static __forceinline unsigned long xbox_sound_cache_align_size(unsigned long siz
 {
     return (size + 4095) & ~4095;
 }
-// @address 0x21a998 indirect_cache_file_read_blocking
+// @address 0x22b4e0 indirect_cache_file_read_blocking
 extern "C" long indirect_cache_file_read_blocking(c_asynchronous_io_arena *arena, c_indirect_cache_file_location_atlas *atlas,
     c_indirect_cache_file_bulk_read_iterator *iterator, const s_indirect_cache_file_read_request *request, unsigned long offset,
     unsigned long limit, const c_basic_buffer<void> *override_buffer, unsigned long *out_size, unsigned long *total_bytes)
@@ -231,7 +231,7 @@ extern "C" long indirect_cache_file_read_blocking(c_asynchronous_io_arena *arena
     }
     return result;
 }
-// @address 0x21aaa8 ?start_read@c_cache_file_tag_resource_bulk_reader@@UAA_NV?$c_basic_buffer@X@@KPAKJ@Z
+// @address 0x22b5f0 ?start_read@c_cache_file_tag_resource_bulk_reader@@UAA_NV?$c_basic_buffer@X@@KPAKJ@Z
 bool c_cache_file_tag_resource_bulk_reader::start_read(
     c_basic_buffer<void> buffer, unsigned long offset, unsigned long *out_size, long request_index)
 {
@@ -245,7 +245,7 @@ bool c_cache_file_tag_resource_bulk_reader::start_read(
     return result;
 }
 
-// @address 0x21ab38 ?read_complete@c_cache_file_tag_resource_bulk_reader@@UAA_NJPAKPA_N@Z
+// @address 0x22b680 ?read_complete@c_cache_file_tag_resource_bulk_reader@@UAA_NJPAKPA_N@Z
 bool c_cache_file_tag_resource_bulk_reader::read_complete(
     long request_index, unsigned long *out_bytes_read, bool *out_success)
 {
@@ -313,7 +313,7 @@ static __forceinline unsigned char xbox_sound_cache_read_permutation_chunk(const
     }
     return success;
 }
-// @address 0x1f62d0 sound_cache_allocate_and_read_block
+// @address 0x206f10 sound_cache_allocate_and_read_block
 extern "C" void sound_cache_allocate_and_read_block(long sound_index, s_sound_permutation_chunk *chunk, bool *out_failed)
 {
     s_sound_cache_globals *globals = &g_sound_cache_globals;
@@ -342,4 +342,4 @@ extern "C" void sound_cache_allocate_and_read_block(long sound_index, s_sound_pe
     }
 }
 
-// @address 0x7e3634 g_sound_cache_globals
+// @address 0x8046b4 g_sound_cache_globals

@@ -1,13 +1,13 @@
 // blamlibxbox/crc.obj: from the records 0x183ef0 0x1c21d0
 // @flags /TP /O2 /Oc
-// @address 0x183ef0 ?crc_checksum_buffer@@YAKKPBXJ@Z
+// @address 0x193f68 ?crc_checksum_buffer@@YAKKPBXJ@Z
 
 #define CRC32_POLYNOMIAL 0xEDB88320L
 #include "memory/crc.h"
 extern "C" {
-// @address 0x119a3ed g_crc_table_initialized
+// @address 0x11bcb81 g_crc_table_initialized
 bool g_crc_table_initialized;
-// @address 0x119aa58 g_crc_table
+// @address 0x11bd1f0 g_crc_table
 unsigned long g_crc_table[256];
 }
 static void crc_build_table(unsigned long *table)
@@ -47,7 +47,7 @@ unsigned long crc_checksum_buffer(unsigned long crc, const void *buffer, long bu
     return crc;
 }
 
-// @address 0x1c21d0 ?fast_checksum_buffer@@YAKKPBXJ@Z
+// @address 0x1d2000 ?fast_checksum_buffer@@YAKKPBXJ@Z
 unsigned long fast_checksum_buffer(unsigned long checksum, const void *buffer, long buffer_size)
 {
     unsigned long a, b, c;

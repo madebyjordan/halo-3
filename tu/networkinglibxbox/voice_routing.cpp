@@ -1,12 +1,12 @@
 // networkinglibxbox/voice_routing.obj: from the records 0x41f0f0 0x41f158 0x41f430 0x41f6b0
 // @flags /TP /O2 /Oc
-// @address 0x41f430 ?consume_voice_channels_by_desired_peer_mask@c_voice_routing@@CAXPAKKPAGPAJ_NJPA_N@Z
-// @address 0x3c0a58 ?voice_get_squad_session_peer_mask_by_group_session@@YAKXZ
-// @address 0x809e78 ?g_voice_interface_globals@@3Us_voice_interface_globals@@A
-// @address 0x108eee4 ?g_voice_routing@@3Vc_voice_routing@@A
-// @address 0x41f0f0 ?get_voice_route_by_player_mask@c_voice_routing@@QAAXKPAUs_voice_route@@@Z
-// @address 0x41f158 ?get_voice_route_by_peer_mask@c_voice_routing@@QAAXKPAUs_voice_route@@@Z
-// @address 0x41f6b0 ?get_desired_peer_mask_by_player_mask@c_voice_routing@@AAAKK@Z
+// @address 0x435f38 ?consume_voice_channels_by_desired_peer_mask@c_voice_routing@@CAXPAKKPAGPAJ_NJPA_N@Z
+// @address 0x3d6f90 ?voice_get_squad_session_peer_mask_by_group_session@@YAKXZ
+// @address 0x82b9a8 ?g_voice_interface_globals@@3Us_voice_interface_globals@@A
+// @address 0x10eb724 ?g_voice_routing@@3Vc_voice_routing@@A
+// @address 0x435bf8 ?get_voice_route_by_player_mask@c_voice_routing@@QAAXKPAUs_voice_route@@@Z
+// @address 0x435c60 ?get_voice_route_by_peer_mask@c_voice_routing@@QAAXKPAUs_voice_route@@@Z
+// @address 0x4361b8 ?get_desired_peer_mask_by_player_mask@c_voice_routing@@AAAKK@Z
 
 #include "networking/online/voice_xenon.h"
 #include "networking/online/voice_routing.h"
@@ -47,9 +47,9 @@ unsigned long c_voice_routing::get_desired_peer_mask_by_player_mask(unsigned lon
 }
 
 void c_voice_routing::consume_voice_channels_by_desired_peer_mask(unsigned long * desired_peer_mask,
-    // match: 0x41f430: keeps *desired_peer_mask in r30 across the store (andc reuses it, no lwz) and the decremented count in a register
+    // match: 0x435f38: keeps *desired_peer_mask in r30 across the store (andc reuses it, no lwz) and the decremented count in a register
     unsigned long eligible_peer_mask, unsigned short *__restrict routed_peer_mask, long *__restrict available_outgoing_voice_channel_count,
-    // match: 0x41f430: removing it swaps the r30/r31 color assignment across the loop body and reorders the callers' init stores
+    // match: 0x435f38: removing it swaps the r30/r31 color assignment across the loop body and reorders the callers' init stores
     bool voice_repeater_available, long repeater_peer_index, bool *__restrict use_voice_repeater)
 {
     for (long peer_index = 0; peer_index < 16; peer_index++) {
@@ -69,7 +69,7 @@ void c_voice_routing::consume_voice_channels_by_desired_peer_mask(unsigned long 
     }
 }
 
-// match: 0x41f0f0: hoists the m_initialized lbz/cmplwi between the two voice_route zero-init sths (without it the load sinks below both stores)
+// match: 0x435bf8: hoists the m_initialized lbz/cmplwi between the two voice_route zero-init sths (without it the load sinks below both stores)
 void c_voice_routing::get_voice_route_by_player_mask(unsigned long player_mask, s_voice_route *__restrict voice_route)
 {
     voice_route->repeater_peer_mask = 0;
@@ -158,7 +158,7 @@ static __forceinline unsigned long voice_routing_get_local_peer_connectivity_mas
     return result;
 }
 
-// match: 0x41f158: hoists the m_initialized lbz above the voice_route zero-init stores (without it the load sinks below both sths)
+// match: 0x435c60: hoists the m_initialized lbz above the voice_route zero-init stores (without it the load sinks below both sths)
 void c_voice_routing::get_voice_route_by_peer_mask(unsigned long peer_mask, s_voice_route *__restrict voice_route)
 {
     voice_route->repeater_peer_mask = 0;

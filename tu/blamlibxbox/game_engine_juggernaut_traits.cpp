@@ -1,26 +1,26 @@
 // blamlibxbox/game_engine_juggernaut_traits.obj: from the records 0x26af40 0x26af98 0x26b240 0x26ba10 0x26bb58 0x26bbb0 0x26c060 0x26c190
 // @flags /TP /O2 /Oc
-// @address 0x221480 ?write_value_internal@c_bitstream@@QAAXKJ@Z
-// @address 0x221398 ?write_bit_internal@c_bitstream@@AAAX_N@Z
-// @address 0x221768 ?read_value_internal@c_bitstream@@AAAKJ@Z
-// @address 0x221648 ?read_bit_internal@c_bitstream@@AAA_NXZ
+// @address 0x231fc8 ?write_value_internal@c_bitstream@@QAAXKJ@Z
+// @address 0x231ee0 ?write_bit_internal@c_bitstream@@AAAX_N@Z
+// @address 0x2322b0 ?read_value_internal@c_bitstream@@AAAKJ@Z
+// @address 0x232190 ?read_bit_internal@c_bitstream@@AAA_NXZ
 #include "game/game_types.h"
 #include "cseries/cseries_wrapped.h"
-// @address 0x26af40 ?validate@c_game_engine_vip_variant@@UAAXXZ
-// @address 0x26af98 ?set@c_game_engine_vip_variant@@QAAXPBV1@@Z
-// @address 0x26b240 game_engine_territories_variant_set_from_definition
-// @address 0x26bb58 ?validate@c_game_engine_juggernaut_variant@@UAAXXZ
-// @address 0x26bbb0 ?set@c_game_engine_juggernaut_variant@@QAAXPBV1@@Z
-// @address 0x26c060 ?encode@c_game_engine_juggernaut_variant@@UBAXPAVc_bitstream@@@Z
-// @address 0x1c2690 ?get_game_engine_name_string_id@c_game_engine_juggernaut_variant@@MBAJXZ
-// @address 0x1c2698 ?get_game_engine_default_description_string_id@c_game_engine_juggernaut_variant@@MBAJXZ
-// @address 0x26ba10 ?initialize@c_game_engine_juggernaut_variant@@UAAXXZ
-// @address 0x26c190 ?decode@c_game_engine_juggernaut_variant@@UAAXPAVc_bitstream@@@Z
-// @address 0x1c26a0 ?can_be_cast_to@c_game_engine_juggernaut_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
-// @address 0x1c24b0 ?get_score_to_win_round@c_game_engine_juggernaut_variant@@UBAJXZ
-// @address 0x266a50 ?set@c_player_traits@@QAAXPBV1@_N@Z
-// @address 0x266b48 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
-// @address 0x2bc148 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
+// @address 0x27c358 ?validate@c_game_engine_vip_variant@@UAAXXZ
+// @address 0x27c3b0 ?set@c_game_engine_vip_variant@@QAAXPBV1@@Z
+// @address 0x27c658 game_engine_territories_variant_set_from_definition
+// @address 0x27cf70 ?validate@c_game_engine_juggernaut_variant@@UAAXXZ
+// @address 0x27cfc8 ?set@c_game_engine_juggernaut_variant@@QAAXPBV1@@Z
+// @address 0x27d478 ?encode@c_game_engine_juggernaut_variant@@UBAXPAVc_bitstream@@@Z
+// @address 0x1d24b0 ?get_game_engine_name_string_id@c_game_engine_juggernaut_variant@@MBAJXZ
+// @address 0x1d24b8 ?get_game_engine_default_description_string_id@c_game_engine_juggernaut_variant@@MBAJXZ
+// @address 0x27ce28 ?initialize@c_game_engine_juggernaut_variant@@UAAXXZ
+// @address 0x27d5a8 ?decode@c_game_engine_juggernaut_variant@@UAAXPAVc_bitstream@@@Z
+// @address 0x1d24c0 ?can_be_cast_to@c_game_engine_juggernaut_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z
+// @address 0x1d24e8 ?get_score_to_win_round@c_game_engine_juggernaut_variant@@UBAJXZ
+// @address 0x277ea0 ?set@c_player_traits@@QAAXPBV1@_N@Z
+// @address 0x277f98 ?set@c_player_traits@@QAAXPBUs_game_engine_player_traits@@_N@Z
+// @address 0x2d1a88 ?game_engine_settings_player_traits_get_by_name@@YAPBUs_game_engine_player_traits@@J@Z
 #include <ppcintrinsics.h>
 #include <math.h>
 #include <stdlib.h>
@@ -28,7 +28,7 @@
 #include "game/game_engine_group.h"
 #include "memory/bitstream.h"
 
-// @address 0x3cb0c ??_7c_game_engine_vip_variant@@6B@
+// @address 0x3d10c ??_7c_game_engine_vip_variant@@6B@
 #include "game/game_engine_juggernaut_traits_internals.h"
 
 #include "game/game_engine_base_variant.h"
@@ -361,7 +361,7 @@ static __forceinline void game_engine_juggernaut_traits_set_teams_enabled(unsign
     else *flags &= ~1;
 }
 
-// match: 0x26ba10: copying the default setting's storage byte from a separate constant keeps the
+// match: 0x27ce28: copying the default setting's storage byte from a separate constant keeps the
 // c_enum zero temporaries from coalescing (8 bytes).
 static const unsigned char k_game_engine_juggernaut_traits_default_next = _juggernaut_next_juggernaut_killer;
 

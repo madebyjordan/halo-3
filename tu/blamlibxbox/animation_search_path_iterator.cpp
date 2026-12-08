@@ -6,7 +6,7 @@
 
 static const long k_string_id_none = 200;
 
-// @address 0xe8a20 ?get_next_weapon_type@c_animation_search_path_iterator@@QAAPBVc_weapon_type@@PAJ00@Z
+// @address 0xf8878 ?get_next_weapon_type@c_animation_search_path_iterator@@QAAPBVc_weapon_type@@PAJ00@Z
 const c_weapon_type *c_animation_search_path_iterator::get_next_weapon_type(
     long *result_mode, long *result_weapon_class, long *result_weapon_type)
 {
