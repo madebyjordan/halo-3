@@ -15786,7 +15786,7 @@ extern "C" void cinematic_start_screen_effect_evaluate(short function_index, lon
 namespace {
 static __forceinline long hs_function_achievement_from_name(long name)
 {
-    for (long achievement = 0; achievement < 49; achievement++) {
+    for (long achievement = 0; achievement < k_number_of_achievements; achievement++) {
         if (k_achievement_name_ids[achievement] == name)
             return achievement;
     }
@@ -15797,7 +15797,7 @@ static __forceinline bool hs_function_gamer_has_achievement_by_name(e_controller
     e_controller_index controller = controller_index;
     bool result;
     long achievement = hs_function_achievement_from_name(name);
-    if (achievement >= 0 && achievement < 49)
+    if (achievement >= 0 && achievement < k_number_of_achievements)
         result = gamer_has_achievement(controller, (e_achievement)achievement);
     else
         result = false;
@@ -15807,7 +15807,7 @@ static __forceinline void hs_function_gamer_grant_achievement_by_name(e_controll
 {
     e_controller_index controller = controller_index;
     long achievement = hs_function_achievement_from_name(name);
-    if (achievement >= 0 && achievement < 49)
+    if (achievement >= 0 && achievement < k_number_of_achievements)
         gamer_grant_achievement(controller, (e_achievement)achievement);
 }
 }

@@ -35,7 +35,7 @@
 const wchar_t k_empty_wide_string[] = { 0 };
 
 // @address 0x7be248 k_network_compatible_version
-const long k_network_compatible_version = 11855;
+const long k_network_compatible_version = 12070;
 
 extern "C" bool network_player_name_is_random(const wchar_t *name)
 {

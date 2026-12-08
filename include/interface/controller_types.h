@@ -38,7 +38,7 @@ enum e_achievement;
 // March's controller methods assert in interface\c_controller.cpp; no header
 // assertion survives. This leaf sits beside c_controller.h to avoid pulling the
 // record into callers which still have private controller/profile definitions.
-// The record is 0x9d0 bytes (March: 0x9a0); the display-name offset grew by 0x48.
+// The record is 0xad8 bytes in TU2 (12070; TU0 0x9d0, March 0x9a0): the profile grew by 0x100 and the achievement bits by 4.
 struct c_controller_interface
 {
 public:
@@ -101,7 +101,7 @@ public:
     wchar_t display_name[16];
     unsigned __int64 hash_bits;
     unsigned __int64 hash_key;
-    c_static_flags_no_init<64> achievements;   // March: c_static_flags (bit_vector of 64 achievements)
+    c_static_flags_no_init<96> achievements;   // TU2 (12070): 96 bits (79 achievements); TU0: 64
     void *m_user;                                // controller update state
     unsigned long sign_out_time;
 };
@@ -129,15 +129,15 @@ inline e_controller_index c_controller_interface::get_controller_index() const
     return (e_controller_index)(this - g_controller_globals.controllers);
 }
 
-typedef char controller_size_check[(sizeof(void *) != 4 || ((sizeof(c_controller_interface) == 0x9d0) )) ? 1 : -1];
+typedef char controller_size_check[(sizeof(void *) != 4 || ((sizeof(c_controller_interface) == 0xad8) )) ? 1 : -1];
 typedef char controller_user_index_offset_check[(offsetof(c_controller_interface, user_index) == 2) ? 1 : -1];
 typedef char controller_profile_offset_check[(offsetof(c_controller_interface, player_profile) == 8) ? 1 : -1];
-typedef char controller_user_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, m_user) == 0x9c8))) ? 1 : -1];
-typedef char controller_display_name_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, display_name) == 0x990))) ? 1 : -1];
-typedef char controller_hash_bits_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, hash_bits) == 0x9b0))) ? 1 : -1];
-typedef char controller_hash_key_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, hash_key) == 0x9b8))) ? 1 : -1];
-typedef char controller_achievements_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, achievements) == 0x9c0))) ? 1 : -1];
-typedef char controller_sign_out_time_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, sign_out_time) == 0x9cc) )) ? 1 : -1];
-typedef char controller_windows_offset_check[(sizeof(void *) != 4 || ((offsetof(s_controller_globals, controller_windows) == 0x2740) )) ? 1 : -1];
+typedef char controller_user_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, m_user) == 0xacc))) ? 1 : -1];
+typedef char controller_display_name_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, display_name) == 0xa90))) ? 1 : -1];
+typedef char controller_hash_bits_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, hash_bits) == 0xab0))) ? 1 : -1];
+typedef char controller_hash_key_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, hash_key) == 0xab8))) ? 1 : -1];
+typedef char controller_achievements_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, achievements) == 0xac0))) ? 1 : -1];
+typedef char controller_sign_out_time_offset_check[(sizeof(void *) != 4 || ((offsetof(c_controller_interface, sign_out_time) == 0xad0) )) ? 1 : -1];
+typedef char controller_windows_offset_check[(sizeof(void *) != 4 || ((offsetof(s_controller_globals, controller_windows) == 0x2b60) )) ? 1 : -1];
 
 #endif // INTERFACE_CONTROLLER_TYPES_H

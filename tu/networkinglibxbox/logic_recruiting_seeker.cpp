@@ -377,8 +377,8 @@ void c_recruiting_seeker::build_online_query_from_query(const s_recruiting_sessi
         parameters->property_count++;
     }
     if (query->flags & (1 << 2)) {
-        parameters->properties[parameters->property_count].id = 32;
-        parameters->properties[parameters->property_count].type = online_constant_get_property_data_type(32);
+        parameters->properties[parameters->property_count].id = 34;   // TU2 (12070): 34; TU0: 32
+        parameters->properties[parameters->property_count].type = online_constant_get_property_data_type(34);
         parameters->properties[parameters->property_count].value = 0;
         parameters->property_count++;
     }

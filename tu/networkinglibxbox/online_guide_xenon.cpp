@@ -844,7 +844,7 @@ static __forceinline bool online_guide_xenon_build_compatible(long build_type, l
     bool compatible = true;
     compatible = compatible && build_type == 5;
     compatible = compatible && minimum_build >= minimum_required;
-    compatible = compatible && maximum_build <= 11855;
+    compatible = compatible && maximum_build <= 12070;
     return compatible;
 }
 

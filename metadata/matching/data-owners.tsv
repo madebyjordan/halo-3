@@ -4701,7 +4701,7 @@ retail_va	dev_va	votes	pairs	symbol	offset	owner
 0x827e6760	-	0	0	k_combat_range_ideal_scale	0	ailibxbox 360cache_release:combat_range.obj
 0x827e6764	-	0	0	k_combat_range_spread_scale	0	ailibxbox 360cache_release:combat_range.obj
 0x827e676c	-	0	0	k_flying_angular_velocity_threshold	0	blamlibxbox 360cache_release:character_physics_utilities.obj
-0x827e679c	0x8279d9c0	1	1	g_shell_compatible_builds	0	blamlibxbox 360cache_release:shell.obj
+0x827e678c	0x8279d9c0	1	1	g_shell_compatible_builds	0	blamlibxbox 360cache_release:shell.obj
 0x827e67ac	0x8279d9e0	0	0	k_null_rectangle3d_storage	0	blamlibxbox 360cache_release:real_math.obj
 0x827e67e0	-	0	0	g_sound_preferences	0	blamlibxbox 360cache_release:sound_manager.obj
 0x827e67fc	-	0	0	g_main_pregame_frame_scales	0	blamlibxbox 360cache_release:main_render.obj

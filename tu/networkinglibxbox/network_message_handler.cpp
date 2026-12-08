@@ -340,7 +340,7 @@ __forceinline bool c_network_session::handle_join_request(const transport_addres
 {
     if (message->current_network_version < k_network_compatible_version)
         acknowledge_join_request(address, _network_join_refuse_reason_peer_version_too_low);
-    else if (message->minimum_network_version > 11855)
+    else if (message->minimum_network_version > 12070)
         acknowledge_join_request(address, _network_join_refuse_reason_host_version_too_low);
     else
         network_join_add_join_to_queue(this, address, (const s_network_session_join_request *)&message->join_nonce);

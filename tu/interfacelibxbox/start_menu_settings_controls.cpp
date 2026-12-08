@@ -229,8 +229,8 @@ extern "C" void player_profile_interface_apply_global_settings(
     c_player_profile_interface *p, const start_menu_settings_result *settings,
     const unsigned long *setting_ids, int count)
 {
- if(settings->count==14) {
-  for(long i=0;i<14;i++) {
+ if(settings->count==15) {
+  for(long i=0;i<15;i++) {
    const XUSER_PROFILE_SETTING *setting=&settings->settings[i];
    if(setting->source==1) {
     const XUSER_DATA *d=&setting->data;
@@ -1234,16 +1234,16 @@ bool c_start_menu_settings_film_autosave::handle_controller_input_message(const 
     return handled;
 }
 
-// Typed replacements for the former controls/profile partial views.
-typedef char settings_controls_desired_service_tag_offset[(offsetof(c_player_profile_interface, customization.desired_service_tag) == 0xf0) ? 1 : -1];
-typedef char settings_controls_voice_output_setting_offset[(offsetof(c_player_profile_interface, voice.voice_output_setting) == 0xfc) ? 1 : -1];
-typedef char settings_controls_voice_mask_offset[(offsetof(c_player_profile_interface, voice.voice_mask) == 0x100) ? 1 : -1];
-typedef char settings_controls_unknown_setting_104_offset[(offsetof(c_player_profile_interface, voice.unknown_setting_104) == 0x104) ? 1 : -1];
-typedef char settings_controls_xbox_voice_output_setting_offset[(offsetof(c_player_profile_interface, voice.xbox_voice_output_setting) == 0x10c) ? 1 : -1];
-typedef char settings_controls_xbox_voice_muted_offset[(offsetof(c_player_profile_interface, voice.xbox_voice_muted) == 0x110) ? 1 : -1];
-typedef char settings_controls_unknown_bool_114_offset[(offsetof(c_player_profile_interface, unknown_bool_114) == 0x114) ? 1 : -1];
-typedef char settings_controls_unknown_bool_115_offset[(offsetof(c_player_profile_interface, unknown_bool_115) == 0x115) ? 1 : -1];
-typedef char settings_controls_unknown_bool_116_offset[(offsetof(c_player_profile_interface, unknown_bool_116) == 0x116) ? 1 : -1];
+// Typed replacements for the former controls/profile partial views. TU2 (12070) offsets.
+typedef char settings_controls_desired_service_tag_offset[(offsetof(c_player_profile_interface, customization.desired_service_tag) == 0x1ec) ? 1 : -1];
+typedef char settings_controls_voice_output_setting_offset[(offsetof(c_player_profile_interface, voice.voice_output_setting) == 0x1f8) ? 1 : -1];
+typedef char settings_controls_voice_mask_offset[(offsetof(c_player_profile_interface, voice.voice_mask) == 0x1fc) ? 1 : -1];
+typedef char settings_controls_unknown_setting_104_offset[(offsetof(c_player_profile_interface, voice.unknown_setting_104) == 0x200) ? 1 : -1];
+typedef char settings_controls_xbox_voice_output_setting_offset[(offsetof(c_player_profile_interface, voice.xbox_voice_output_setting) == 0x208) ? 1 : -1];
+typedef char settings_controls_xbox_voice_muted_offset[(offsetof(c_player_profile_interface, voice.xbox_voice_muted) == 0x20c) ? 1 : -1];
+typedef char settings_controls_unknown_bool_114_offset[(offsetof(c_player_profile_interface, unknown_bool_114) == 0x218) ? 1 : -1];
+typedef char settings_controls_unknown_bool_115_offset[(offsetof(c_player_profile_interface, unknown_bool_115) == 0x219) ? 1 : -1];
+typedef char settings_controls_unknown_bool_116_offset[(offsetof(c_player_profile_interface, unknown_bool_116) == 0x21a) ? 1 : -1];
 
 typedef char settings_controls_xuser_data_size[(sizeof(void *) != 4 || ((sizeof(XUSER_DATA) == 16))) ? 1 : -1];
 typedef char settings_controls_xuser_setting_data_offset[(offsetof(XUSER_PROFILE_SETTING, data) == 24) ? 1 : -1];

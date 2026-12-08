@@ -2526,7 +2526,7 @@ static __forceinline bool saved_film_is_authoritative()
 static __forceinline void saved_film_network_build_identifiers(long *network_version, long *build_number, long *compatible_version)
 {
     *network_version = 5;
-    *build_number = 11855;
+    *build_number = 12070;
     *compatible_version = k_network_compatible_version;
 }
 
@@ -2576,9 +2576,9 @@ extern "C" bool saved_film_new_recording(c_saved_film *film, const char *file_pa
         saved_film_copy_header_string(header->m_start.m_start_of_file.name, "halo 3 saved film", 32);
         saved_film_copy_header_string(header->m_author.build_name, "", 16);
         header->m_author.build_identifier = 0x100002e4fui64;
-        saved_film_copy_header_string(header->m_author.build_string, "11855.07.08.20.2317.halo3_ship", 28);
+        saved_film_copy_header_string(header->m_author.build_string, "12070.08.09.05.2031.halo3_ship", 28);
         saved_film_copy_header_string(header->m_author.author_name, "", 16);
-        saved_film_copy_header_string(header->m_header.build_string, "11855.07.08.20.2317.halo3_ship", 32);
+        saved_film_copy_header_string(header->m_header.build_string, "12070.08.09.05.2031.halo3_ship", 32);
         saved_film_network_build_identifiers(&header->m_header.network_version, &header->m_header.build_number, &header->m_header.compatible_version);
         unsigned long content_name_size = 0;
         const void *content_name = 0;

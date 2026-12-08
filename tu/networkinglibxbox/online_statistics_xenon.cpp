@@ -67,261 +67,326 @@ static const s_online_statistics_xenon_column_id k_online_statistics_hopper_skil
     { 0x0040, 0, 1 },
 };
 
-// Hopper suffixes are XLAST indices.
+// Hopper suffixes are XLAST indices. TU2 (12070): six columns a playlist (ids 5 and 6 are the playlist experience
+// pair); TU0 had four, columns 15 + 4h.
 static const s_online_statistics_xenon_column_id k_online_statistics_hopper_0_columns[] =
 {
     { 0x0004, 0, 15 },
     { 0x0001, 0, 16 },
     { 0x0002, 0, 17 },
     { 0x0003, 0, 18 },
+    { 0x0005, 0, 19 },
+    { 0x0006, 0, 20 },
 };
 
 static const s_online_statistics_xenon_column_id k_online_statistics_hopper_1_columns[] =
 {
-    { 0x0004, 0, 19 },
-    { 0x0001, 0, 20 },
-    { 0x0002, 0, 21 },
-    { 0x0003, 0, 22 },
+    { 0x0004, 0, 21 },
+    { 0x0001, 0, 22 },
+    { 0x0002, 0, 23 },
+    { 0x0003, 0, 24 },
+    { 0x0005, 0, 25 },
+    { 0x0006, 0, 26 },
 };
 
 static const s_online_statistics_xenon_column_id k_online_statistics_hopper_2_columns[] =
-{
-    { 0x0004, 0, 23 },
-    { 0x0001, 0, 24 },
-    { 0x0002, 0, 25 },
-    { 0x0003, 0, 26 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_3_columns[] =
 {
     { 0x0004, 0, 27 },
     { 0x0001, 0, 28 },
     { 0x0002, 0, 29 },
     { 0x0003, 0, 30 },
+    { 0x0005, 0, 31 },
+    { 0x0006, 0, 32 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_3_columns[] =
+{
+    { 0x0004, 0, 33 },
+    { 0x0001, 0, 34 },
+    { 0x0002, 0, 35 },
+    { 0x0003, 0, 36 },
+    { 0x0005, 0, 37 },
+    { 0x0006, 0, 38 },
 };
 
 static const s_online_statistics_xenon_column_id k_online_statistics_hopper_4_columns[] =
-{
-    { 0x0004, 0, 31 },
-    { 0x0001, 0, 32 },
-    { 0x0002, 0, 33 },
-    { 0x0003, 0, 34 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_5_columns[] =
-{
-    { 0x0004, 0, 35 },
-    { 0x0001, 0, 36 },
-    { 0x0002, 0, 37 },
-    { 0x0003, 0, 38 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_6_columns[] =
 {
     { 0x0004, 0, 39 },
     { 0x0001, 0, 40 },
     { 0x0002, 0, 41 },
     { 0x0003, 0, 42 },
+    { 0x0005, 0, 43 },
+    { 0x0006, 0, 44 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_7_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_5_columns[] =
 {
-    { 0x0004, 0, 43 },
-    { 0x0001, 0, 44 },
-    { 0x0002, 0, 45 },
-    { 0x0003, 0, 46 },
+    { 0x0004, 0, 45 },
+    { 0x0001, 0, 46 },
+    { 0x0002, 0, 47 },
+    { 0x0003, 0, 48 },
+    { 0x0005, 0, 49 },
+    { 0x0006, 0, 50 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_8_columns[] =
-{
-    { 0x0004, 0, 47 },
-    { 0x0001, 0, 48 },
-    { 0x0002, 0, 49 },
-    { 0x0003, 0, 50 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_9_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_6_columns[] =
 {
     { 0x0004, 0, 51 },
     { 0x0001, 0, 52 },
     { 0x0002, 0, 53 },
     { 0x0003, 0, 54 },
+    { 0x0005, 0, 55 },
+    { 0x0006, 0, 56 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_10_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_7_columns[] =
 {
-    { 0x0004, 0, 55 },
-    { 0x0001, 0, 56 },
-    { 0x0002, 0, 57 },
-    { 0x0003, 0, 58 },
+    { 0x0004, 0, 57 },
+    { 0x0001, 0, 58 },
+    { 0x0002, 0, 59 },
+    { 0x0003, 0, 60 },
+    { 0x0005, 0, 61 },
+    { 0x0006, 0, 62 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_11_columns[] =
-{
-    { 0x0004, 0, 59 },
-    { 0x0001, 0, 60 },
-    { 0x0002, 0, 61 },
-    { 0x0003, 0, 62 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_12_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_8_columns[] =
 {
     { 0x0004, 0, 63 },
     { 0x0001, 0, 64 },
     { 0x0002, 0, 65 },
     { 0x0003, 0, 66 },
+    { 0x0005, 0, 67 },
+    { 0x0006, 0, 68 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_13_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_9_columns[] =
 {
-    { 0x0004, 0, 67 },
-    { 0x0001, 0, 68 },
-    { 0x0002, 0, 69 },
-    { 0x0003, 0, 70 },
+    { 0x0004, 0, 69 },
+    { 0x0001, 0, 70 },
+    { 0x0002, 0, 71 },
+    { 0x0003, 0, 72 },
+    { 0x0005, 0, 73 },
+    { 0x0006, 0, 74 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_14_columns[] =
-{
-    { 0x0004, 0, 71 },
-    { 0x0001, 0, 72 },
-    { 0x0002, 0, 73 },
-    { 0x0003, 0, 74 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_15_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_10_columns[] =
 {
     { 0x0004, 0, 75 },
     { 0x0001, 0, 76 },
     { 0x0002, 0, 77 },
     { 0x0003, 0, 78 },
+    { 0x0005, 0, 79 },
+    { 0x0006, 0, 80 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_16_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_11_columns[] =
 {
-    { 0x0004, 0, 79 },
-    { 0x0001, 0, 80 },
-    { 0x0002, 0, 81 },
-    { 0x0003, 0, 82 },
+    { 0x0004, 0, 81 },
+    { 0x0001, 0, 82 },
+    { 0x0002, 0, 83 },
+    { 0x0003, 0, 84 },
+    { 0x0005, 0, 85 },
+    { 0x0006, 0, 86 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_17_columns[] =
-{
-    { 0x0004, 0, 83 },
-    { 0x0001, 0, 84 },
-    { 0x0002, 0, 85 },
-    { 0x0003, 0, 86 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_18_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_12_columns[] =
 {
     { 0x0004, 0, 87 },
     { 0x0001, 0, 88 },
     { 0x0002, 0, 89 },
     { 0x0003, 0, 90 },
+    { 0x0005, 0, 91 },
+    { 0x0006, 0, 92 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_19_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_13_columns[] =
 {
-    { 0x0004, 0, 91 },
-    { 0x0001, 0, 92 },
-    { 0x0002, 0, 93 },
-    { 0x0003, 0, 94 },
+    { 0x0004, 0, 93 },
+    { 0x0001, 0, 94 },
+    { 0x0002, 0, 95 },
+    { 0x0003, 0, 96 },
+    { 0x0005, 0, 97 },
+    { 0x0006, 0, 98 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_20_columns[] =
-{
-    { 0x0004, 0, 95 },
-    { 0x0001, 0, 96 },
-    { 0x0002, 0, 97 },
-    { 0x0003, 0, 98 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_21_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_14_columns[] =
 {
     { 0x0004, 0, 99 },
     { 0x0001, 0, 100 },
     { 0x0002, 0, 101 },
     { 0x0003, 0, 102 },
+    { 0x0005, 0, 103 },
+    { 0x0006, 0, 104 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_22_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_15_columns[] =
 {
-    { 0x0004, 0, 103 },
-    { 0x0001, 0, 104 },
-    { 0x0002, 0, 105 },
-    { 0x0003, 0, 106 },
+    { 0x0004, 0, 105 },
+    { 0x0001, 0, 106 },
+    { 0x0002, 0, 107 },
+    { 0x0003, 0, 108 },
+    { 0x0005, 0, 109 },
+    { 0x0006, 0, 110 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_23_columns[] =
-{
-    { 0x0004, 0, 107 },
-    { 0x0001, 0, 108 },
-    { 0x0002, 0, 109 },
-    { 0x0003, 0, 110 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_24_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_16_columns[] =
 {
     { 0x0004, 0, 111 },
     { 0x0001, 0, 112 },
     { 0x0002, 0, 113 },
     { 0x0003, 0, 114 },
+    { 0x0005, 0, 115 },
+    { 0x0006, 0, 116 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_25_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_17_columns[] =
 {
-    { 0x0004, 0, 115 },
-    { 0x0001, 0, 116 },
-    { 0x0002, 0, 117 },
-    { 0x0003, 0, 118 },
+    { 0x0004, 0, 117 },
+    { 0x0001, 0, 118 },
+    { 0x0002, 0, 119 },
+    { 0x0003, 0, 120 },
+    { 0x0005, 0, 121 },
+    { 0x0006, 0, 122 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_26_columns[] =
-{
-    { 0x0004, 0, 119 },
-    { 0x0001, 0, 120 },
-    { 0x0002, 0, 121 },
-    { 0x0003, 0, 122 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_27_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_18_columns[] =
 {
     { 0x0004, 0, 123 },
     { 0x0001, 0, 124 },
     { 0x0002, 0, 125 },
     { 0x0003, 0, 126 },
+    { 0x0005, 0, 127 },
+    { 0x0006, 0, 128 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_28_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_19_columns[] =
 {
-    { 0x0004, 0, 127 },
-    { 0x0001, 0, 128 },
-    { 0x0002, 0, 129 },
-    { 0x0003, 0, 130 },
+    { 0x0004, 0, 129 },
+    { 0x0001, 0, 130 },
+    { 0x0002, 0, 131 },
+    { 0x0003, 0, 132 },
+    { 0x0005, 0, 133 },
+    { 0x0006, 0, 134 },
 };
 
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_29_columns[] =
-{
-    { 0x0004, 0, 131 },
-    { 0x0001, 0, 132 },
-    { 0x0002, 0, 133 },
-    { 0x0003, 0, 134 },
-};
-
-static const s_online_statistics_xenon_column_id k_online_statistics_hopper_30_columns[] =
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_20_columns[] =
 {
     { 0x0004, 0, 135 },
     { 0x0001, 0, 136 },
     { 0x0002, 0, 137 },
     { 0x0003, 0, 138 },
+    { 0x0005, 0, 139 },
+    { 0x0006, 0, 140 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_21_columns[] =
+{
+    { 0x0004, 0, 141 },
+    { 0x0001, 0, 142 },
+    { 0x0002, 0, 143 },
+    { 0x0003, 0, 144 },
+    { 0x0005, 0, 145 },
+    { 0x0006, 0, 146 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_22_columns[] =
+{
+    { 0x0004, 0, 147 },
+    { 0x0001, 0, 148 },
+    { 0x0002, 0, 149 },
+    { 0x0003, 0, 150 },
+    { 0x0005, 0, 151 },
+    { 0x0006, 0, 152 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_23_columns[] =
+{
+    { 0x0004, 0, 153 },
+    { 0x0001, 0, 154 },
+    { 0x0002, 0, 155 },
+    { 0x0003, 0, 156 },
+    { 0x0005, 0, 157 },
+    { 0x0006, 0, 158 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_24_columns[] =
+{
+    { 0x0004, 0, 159 },
+    { 0x0001, 0, 160 },
+    { 0x0002, 0, 161 },
+    { 0x0003, 0, 162 },
+    { 0x0005, 0, 163 },
+    { 0x0006, 0, 164 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_25_columns[] =
+{
+    { 0x0004, 0, 165 },
+    { 0x0001, 0, 166 },
+    { 0x0002, 0, 167 },
+    { 0x0003, 0, 168 },
+    { 0x0005, 0, 169 },
+    { 0x0006, 0, 170 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_26_columns[] =
+{
+    { 0x0004, 0, 171 },
+    { 0x0001, 0, 172 },
+    { 0x0002, 0, 173 },
+    { 0x0003, 0, 174 },
+    { 0x0005, 0, 175 },
+    { 0x0006, 0, 176 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_27_columns[] =
+{
+    { 0x0004, 0, 177 },
+    { 0x0001, 0, 178 },
+    { 0x0002, 0, 179 },
+    { 0x0003, 0, 180 },
+    { 0x0005, 0, 181 },
+    { 0x0006, 0, 182 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_28_columns[] =
+{
+    { 0x0004, 0, 183 },
+    { 0x0001, 0, 184 },
+    { 0x0002, 0, 185 },
+    { 0x0003, 0, 186 },
+    { 0x0005, 0, 187 },
+    { 0x0006, 0, 188 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_29_columns[] =
+{
+    { 0x0004, 0, 189 },
+    { 0x0001, 0, 190 },
+    { 0x0002, 0, 191 },
+    { 0x0003, 0, 192 },
+    { 0x0005, 0, 193 },
+    { 0x0006, 0, 194 },
+};
+
+static const s_online_statistics_xenon_column_id k_online_statistics_hopper_30_columns[] =
+{
+    { 0x0004, 0, 195 },
+    { 0x0001, 0, 196 },
+    { 0x0002, 0, 197 },
+    { 0x0003, 0, 198 },
+    { 0x0005, 0, 199 },
+    { 0x0006, 0, 200 },
 };
 
 static const s_online_statistics_xenon_column_id k_online_statistics_hopper_31_columns[] =
 {
-    { 0x0004, 0, 139 },
-    { 0x0001, 0, 140 },
-    { 0x0002, 0, 141 },
-    { 0x0003, 0, 142 },
+    { 0x0004, 0, 201 },
+    { 0x0001, 0, 202 },
+    { 0x0002, 0, 203 },
+    { 0x0003, 0, 204 },
+    { 0x0005, 0, 205 },
+    { 0x0006, 0, 206 },
 };
 
 static const s_online_statistics_xenon_column_view k_online_statistics_column_views[] =
@@ -329,100 +394,100 @@ static const s_online_statistics_xenon_column_view k_online_statistics_column_vi
     { 0xffff0000, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0x00000001, k_online_statistics_global_columns, 0x0000000b },
     { 0x00000003, k_online_statistics_custom_games_columns, 0x00000002 },
-    { 0x00000002, k_online_statistics_hopper_0_columns, 0x00000004 },
+    { 0x00000002, k_online_statistics_hopper_0_columns, 0x00000006 },
     { 0xffff0001, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0001, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000004, k_online_statistics_hopper_1_columns, 0x00000004 },
+    { 0x00000004, k_online_statistics_hopper_1_columns, 0x00000006 },
     { 0xffff0002, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0002, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000005, k_online_statistics_hopper_2_columns, 0x00000004 },
+    { 0x00000005, k_online_statistics_hopper_2_columns, 0x00000006 },
     { 0xffff0003, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0003, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000006, k_online_statistics_hopper_3_columns, 0x00000004 },
+    { 0x00000006, k_online_statistics_hopper_3_columns, 0x00000006 },
     { 0xffff0004, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0004, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000007, k_online_statistics_hopper_4_columns, 0x00000004 },
+    { 0x00000007, k_online_statistics_hopper_4_columns, 0x00000006 },
     { 0xffff0005, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0005, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000008, k_online_statistics_hopper_5_columns, 0x00000004 },
+    { 0x00000008, k_online_statistics_hopper_5_columns, 0x00000006 },
     { 0xffff0006, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0006, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000009, k_online_statistics_hopper_6_columns, 0x00000004 },
+    { 0x00000009, k_online_statistics_hopper_6_columns, 0x00000006 },
     { 0xffff0007, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0007, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000000a, k_online_statistics_hopper_7_columns, 0x00000004 },
+    { 0x0000000a, k_online_statistics_hopper_7_columns, 0x00000006 },
     { 0xffff0008, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0008, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000000b, k_online_statistics_hopper_8_columns, 0x00000004 },
+    { 0x0000000b, k_online_statistics_hopper_8_columns, 0x00000006 },
     { 0xffff0009, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0009, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000000c, k_online_statistics_hopper_9_columns, 0x00000004 },
+    { 0x0000000c, k_online_statistics_hopper_9_columns, 0x00000006 },
     { 0xffff000a, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe000a, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000000d, k_online_statistics_hopper_10_columns, 0x00000004 },
+    { 0x0000000d, k_online_statistics_hopper_10_columns, 0x00000006 },
     { 0xffff000b, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe000b, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000000e, k_online_statistics_hopper_11_columns, 0x00000004 },
+    { 0x0000000e, k_online_statistics_hopper_11_columns, 0x00000006 },
     { 0xffff000c, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe000c, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000000f, k_online_statistics_hopper_12_columns, 0x00000004 },
+    { 0x0000000f, k_online_statistics_hopper_12_columns, 0x00000006 },
     { 0xffff000d, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe000d, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000010, k_online_statistics_hopper_13_columns, 0x00000004 },
+    { 0x00000010, k_online_statistics_hopper_13_columns, 0x00000006 },
     { 0xffff000e, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe000e, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000011, k_online_statistics_hopper_14_columns, 0x00000004 },
+    { 0x00000011, k_online_statistics_hopper_14_columns, 0x00000006 },
     { 0xffff000f, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe000f, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000012, k_online_statistics_hopper_15_columns, 0x00000004 },
+    { 0x00000012, k_online_statistics_hopper_15_columns, 0x00000006 },
     { 0xffff0010, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0010, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000013, k_online_statistics_hopper_16_columns, 0x00000004 },
+    { 0x00000013, k_online_statistics_hopper_16_columns, 0x00000006 },
     { 0xffff0011, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0011, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000014, k_online_statistics_hopper_17_columns, 0x00000004 },
+    { 0x00000014, k_online_statistics_hopper_17_columns, 0x00000006 },
     { 0xffff0012, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0012, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000015, k_online_statistics_hopper_18_columns, 0x00000004 },
+    { 0x00000015, k_online_statistics_hopper_18_columns, 0x00000006 },
     { 0xffff0013, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0013, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000016, k_online_statistics_hopper_19_columns, 0x00000004 },
+    { 0x00000016, k_online_statistics_hopper_19_columns, 0x00000006 },
     { 0xffff0014, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0014, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000021, k_online_statistics_hopper_20_columns, 0x00000004 },
+    { 0x00000021, k_online_statistics_hopper_20_columns, 0x00000006 },
     { 0xffff0015, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0015, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000018, k_online_statistics_hopper_21_columns, 0x00000004 },
+    { 0x00000018, k_online_statistics_hopper_21_columns, 0x00000006 },
     { 0xffff0016, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0016, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000019, k_online_statistics_hopper_22_columns, 0x00000004 },
+    { 0x00000019, k_online_statistics_hopper_22_columns, 0x00000006 },
     { 0xffff0017, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0017, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000001a, k_online_statistics_hopper_23_columns, 0x00000004 },
+    { 0x0000001a, k_online_statistics_hopper_23_columns, 0x00000006 },
     { 0xffff0018, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0018, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000001b, k_online_statistics_hopper_24_columns, 0x00000004 },
+    { 0x0000001b, k_online_statistics_hopper_24_columns, 0x00000006 },
     { 0xffff0019, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0019, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000001c, k_online_statistics_hopper_25_columns, 0x00000004 },
+    { 0x0000001c, k_online_statistics_hopper_25_columns, 0x00000006 },
     { 0xffff001a, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe001a, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000001d, k_online_statistics_hopper_26_columns, 0x00000004 },
+    { 0x0000001d, k_online_statistics_hopper_26_columns, 0x00000006 },
     { 0xffff001b, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe001b, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000001e, k_online_statistics_hopper_27_columns, 0x00000004 },
+    { 0x0000001e, k_online_statistics_hopper_27_columns, 0x00000006 },
     { 0xffff001c, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe001c, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x0000001f, k_online_statistics_hopper_28_columns, 0x00000004 },
+    { 0x0000001f, k_online_statistics_hopper_28_columns, 0x00000006 },
     { 0xffff001d, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe001d, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000020, k_online_statistics_hopper_29_columns, 0x00000004 },
+    { 0x00000020, k_online_statistics_hopper_29_columns, 0x00000006 },
     { 0xffff001e, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe001e, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000017, k_online_statistics_hopper_30_columns, 0x00000004 },
+    { 0x00000017, k_online_statistics_hopper_30_columns, 0x00000006 },
     { 0xffff001f, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe001f, k_online_statistics_hopper_skill_columns, 0x00000002 },
-    { 0x00000022, k_online_statistics_hopper_31_columns, 0x00000004 },
+    { 0x00000022, k_online_statistics_hopper_31_columns, 0x00000006 },
     { 0xffff0020, k_online_statistics_hopper_skill_columns, 0x00000002 },
     { 0xfffe0020, k_online_statistics_hopper_skill_columns, 0x00000002 },
 };

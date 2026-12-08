@@ -525,7 +525,7 @@ bool c_network_session::create_host_session(c_flags<e_session_creation_flags, un
 #if !defined(_XBOX) || defined(__clang__)
         else if (m_session_membership.add_peer(0, _network_session_peer_state_connected, port_local_peer_network_version(), &secure_address, party_nonce, m_host_join_nonce))
 #else
-        else if (m_session_membership.add_peer(0, _network_session_peer_state_connected, 11855, &secure_address, party_nonce, m_host_join_nonce))
+        else if (m_session_membership.add_peer(0, _network_session_peer_state_connected, 12070, &secure_address, party_nonce, m_host_join_nonce))
 #endif
         {
             m_session_membership.set_host_peer_index(0);
@@ -1500,7 +1500,7 @@ bool c_network_session::join_remote_session(c_flags<e_session_creation_flags, un
 #if !defined(_XBOX) || defined(__clang__)
         join_request.joining_peers[0].network_version = port_local_peer_network_version();
 #else
-        join_request.joining_peers[0].network_version = 11855;
+        join_request.joining_peers[0].network_version = 12070;
 #endif
         success = transport_secure_address_get(&join_request.joining_peers[0].address);
         if (success)

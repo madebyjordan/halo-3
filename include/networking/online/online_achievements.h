@@ -5,9 +5,9 @@
 
 enum e_achievement;
 
-extern "C" const unsigned long k_online_achievement_ids[49];
+extern "C" const unsigned long k_online_achievement_ids[79];   // TU2 (12070): 79; TU0: 49
 // @address 0x829748 g_achievement_progress
-extern "C" unsigned long g_achievement_progress[49];
+extern "C" unsigned long g_achievement_progress[79];
 
 // Functions defined in tu/networkinglibxbox/online_achievements.cpp that other units call.
 

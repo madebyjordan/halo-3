@@ -396,34 +396,34 @@ void c_matchmaking_seeker::build_online_query_from_query(const s_matchmaking_ses
     parameters->contexts[parameters->context_count].value = m_game_mode;
     ++parameters->context_count;
     parameters->property_count = 0;
-    parameters->properties[parameters->property_count].id = 28;
-    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(28);
+    parameters->properties[parameters->property_count].id = 30;
+    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(30);
     parameters->properties[parameters->property_count].value = hopper_identifier;
     ++parameters->property_count;
-    parameters->properties[parameters->property_count].id = 56;
-    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(56);
+    parameters->properties[parameters->property_count].id = 58;
+    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(58);
     parameters->properties[parameters->property_count].value = query->minimum_skill;
     ++parameters->property_count;
-    parameters->properties[parameters->property_count].id = 57;
-    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(57);
+    parameters->properties[parameters->property_count].id = 59;
+    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(59);
     parameters->properties[parameters->property_count].value = query->maximum_skill;
     ++parameters->property_count;
-    parameters->properties[parameters->property_count].id = 38;
-    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(38);
+    parameters->properties[parameters->property_count].id = 40;
+    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(40);
     parameters->properties[parameters->property_count].value = query->composition_flag_2 != 0;
     ++parameters->property_count;
-    parameters->properties[parameters->property_count].id = 48;
-    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(48);
+    parameters->properties[parameters->property_count].id = 50;
+    parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(50);
     parameters->properties[parameters->property_count].value = query->nat_type;
     ++parameters->property_count;
     if (query->hopper_ranking > 8)
     {
-        parameters->properties[parameters->property_count].id = 47;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(47);
+        parameters->properties[parameters->property_count].id = 49;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(49);
     }
     else
     {
-        long hopper_ranking_property = query->hopper_ranking + 38;
+        long hopper_ranking_property = query->hopper_ranking + 40;
         parameters->properties[parameters->property_count].id = hopper_ranking_property;
         parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(hopper_ranking_property);
     }
@@ -431,62 +431,62 @@ void c_matchmaking_seeker::build_online_query_from_query(const s_matchmaking_ses
     ++parameters->property_count;
     if (!(bool)(_rotl(query->flags.m_storage, 25) & 1))
     {
-        parameters->properties[parameters->property_count].id = 34;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(34);
+        parameters->properties[parameters->property_count].id = 36;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(36);
         parameters->properties[parameters->property_count].value = query->composition_flag_0 != 0;
         ++parameters->property_count;
     }
     if (!(bool)(_rotl(query->flags.m_storage, 27) & 1))
     {
-        parameters->properties[parameters->property_count].id = 35;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(35);
+        parameters->properties[parameters->property_count].id = 37;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(37);
         parameters->properties[parameters->property_count].value = query->region;
         ++parameters->property_count;
     }
     if (!(bool)(_rotl(query->flags.m_storage, 29) & 1))
     {
-        parameters->properties[parameters->property_count].id = 36;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(36);
+        parameters->properties[parameters->property_count].id = 38;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(38);
         parameters->properties[parameters->property_count].value = query->language;
         ++parameters->property_count;
     }
     if (!(bool)(_rotl(query->flags.m_storage, 28) & 1))
     {
-        parameters->properties[parameters->property_count].id = 37;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(37);
+        parameters->properties[parameters->property_count].id = 39;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(39);
         parameters->properties[parameters->property_count].value = query->country;
         ++parameters->property_count;
     }
     if (!(bool)(query->flags.m_storage & 1))
     {
-        parameters->properties[parameters->property_count].id = 50;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(50);
+        parameters->properties[parameters->property_count].id = 52;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(52);
         parameters->properties[parameters->property_count].value = query->minimum_average_skill_level;
         ++parameters->property_count;
-        parameters->properties[parameters->property_count].id = 51;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(51);
+        parameters->properties[parameters->property_count].id = 53;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(53);
         parameters->properties[parameters->property_count].value = query->maximum_average_skill_level;
         ++parameters->property_count;
     }
     if (!(bool)(_rotl(query->flags.m_storage, 30) & 1))
     {
-        parameters->properties[parameters->property_count].id = 52;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(52);
+        parameters->properties[parameters->property_count].id = 54;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(54);
         parameters->properties[parameters->property_count].value = query->minimum_average_experience;
         ++parameters->property_count;
-        parameters->properties[parameters->property_count].id = 53;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(53);
+        parameters->properties[parameters->property_count].id = 55;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(55);
         parameters->properties[parameters->property_count].value = query->maximum_average_experience;
         ++parameters->property_count;
     }
     if (!(bool)(_rotl(query->flags.m_storage, 31) & 1))
     {
-        parameters->properties[parameters->property_count].id = 54;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(54);
+        parameters->properties[parameters->property_count].id = 56;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(56);
         parameters->properties[parameters->property_count].real_value = query->minimum_average_mu;
         ++parameters->property_count;
-        parameters->properties[parameters->property_count].id = 55;
-        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(55);
+        parameters->properties[parameters->property_count].id = 57;
+        parameters->properties[parameters->property_count].type = logic_matchmaking_seeker_get_property_data_type(57);
         parameters->properties[parameters->property_count].real_value = query->maximum_average_mu;
         ++parameters->property_count;
     }

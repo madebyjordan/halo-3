@@ -7,7 +7,7 @@ struct shell_name_entry {
 };
 
 struct shell_name_table {
-    shell_name_entry entries[1];
+    shell_name_entry entries[4];   // TU2 (12070): 4; TU0 (11855): 1
 };
 
 extern "C" {

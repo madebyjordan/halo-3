@@ -189,7 +189,7 @@ static __forceinline long online_session_search_xenon_get_context_value_by_value
 static __forceinline long online_session_search_xenon_get_property_by_id(unsigned long id)
 {
     long result = -1;
-    for (long index = 0; index < 59u; ++index)
+    for (long index = 0; index < 61u; ++index)   // TU2 (12070): 61 properties; TU0: 59
         if (id == k_online_property_id_map[index])
         {
             result = index;

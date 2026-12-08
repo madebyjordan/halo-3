@@ -38,7 +38,7 @@ static __forceinline void network_web_event_build(web_event *event,unsigned long
  event->start=0x626e7765;
  event->version=2;
  event->flags=0;
- event->build=11855;
+ event->build=12070;
  event->end=0x656e7765;
  event->type=type;
  memcpy(event->payload,payload,length);

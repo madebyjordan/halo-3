@@ -7,7 +7,7 @@ static inline void network_get_build_identifiers(
     long *executable_type, long *executable_version, long *compatible_version)
 {
     *executable_type = 5;
-    *executable_version = 11855;
+    *executable_version = 12070;
     *compatible_version = k_network_compatible_version;
 }
 static inline bool network_build_is_compatible(

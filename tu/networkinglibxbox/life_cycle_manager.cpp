@@ -76,7 +76,7 @@ enum e_matchmaking_search_stage { _matchmaking_search_stage_none };
 #define max(a,b) ((a) > (b) ? (a) : (b))
 #define min(a,b) ((a) < (b) ? (a) : (b))
 
-// Values are the 59 longs at 0x8273a6b0..0x8273a79b. Each entry is an XUSER_DATA_TYPE_* code: the map feeds
+// Values are the 61 longs at 0x8275a6b8 (TU2; TU0 had 59 at 0x8273a6b0). Each entry is an XUSER_DATA_TYPE_* code: the map feeds
 // XUSER_DATA.type directly (network_leaderboard_build_property_from_statistic_and_results writes it into XUSER_PROPERTY).
 // @address 0x75a6b8 k_online_property_data_type_map
 e_online_data_type k_online_property_data_type_map[] =
@@ -97,6 +97,9 @@ e_online_data_type k_online_property_data_type_map[] =
     (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32,
     (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32,
     (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32,
+    // TU2 (12070): two more 32-bit entries for the two new properties (ids 14 and 15; every entry from 7 to 50 is INT32,
+    // so adding them here gives the same table)
+    (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32,
     (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_FLOAT, (e_online_data_type)XUSER_DATA_TYPE_INT32,
     (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32, (e_online_data_type)XUSER_DATA_TYPE_INT32,
     (e_online_data_type)XUSER_DATA_TYPE_FLOAT, (e_online_data_type)XUSER_DATA_TYPE_FLOAT, (e_online_data_type)XUSER_DATA_TYPE_INT32,
@@ -426,20 +429,20 @@ void c_life_cycle_state_handler::update_advertised_session(const s_matchmaking_s
     e_controller_index controller_index = user_interface_controller_get_first_xbox_live_signed_in_non_guest();
     if (controller_index == k_no_controller)
         controller_index = _controller_index0;
-    life_cycle_manager_set_integer_property(controller_index, 28, session_properties->hopper_identifier);
-    life_cycle_manager_set_integer_property(controller_index, 29, session_properties->maximum_skill_level);
-    life_cycle_manager_set_integer_property(controller_index, 30, session_properties->minimum_skill_level);
-    life_cycle_manager_set_integer_property(controller_index, 31, session_properties->average_skill_level);
-    life_cycle_manager_set_integer_property(controller_index, 32, session_properties->average_experience);
-    life_cycle_manager_set_integer_property(controller_index, 34, (session_properties->composition_flags >> 0) & 1);
-    life_cycle_manager_set_integer_property(controller_index, 35, session_properties->region);
-    life_cycle_manager_set_integer_property(controller_index, 36, session_properties->language);
-    life_cycle_manager_set_integer_property(controller_index, 37, session_properties->country);
-    life_cycle_manager_set_integer_property(controller_index, 38, (session_properties->composition_flags >> 2) & 1);
+    life_cycle_manager_set_integer_property(controller_index, 30, session_properties->hopper_identifier);
+    life_cycle_manager_set_integer_property(controller_index, 31, session_properties->maximum_skill_level);
+    life_cycle_manager_set_integer_property(controller_index, 32, session_properties->minimum_skill_level);
+    life_cycle_manager_set_integer_property(controller_index, 33, session_properties->average_skill_level);
+    life_cycle_manager_set_integer_property(controller_index, 34, session_properties->average_experience);
+    life_cycle_manager_set_integer_property(controller_index, 36, (session_properties->composition_flags >> 0) & 1);
+    life_cycle_manager_set_integer_property(controller_index, 37, session_properties->region);
+    life_cycle_manager_set_integer_property(controller_index, 38, session_properties->language);
+    life_cycle_manager_set_integer_property(controller_index, 39, session_properties->country);
+    life_cycle_manager_set_integer_property(controller_index, 40, (session_properties->composition_flags >> 2) & 1);
     for (long i = 0; i < 9; i++)
-        life_cycle_manager_set_integer_property(controller_index, 39 + i, (session_properties->acceptable_party_size_mask & (1 << i)) != 0);
-    life_cycle_manager_set_integer_property(controller_index, 48, session_properties->worst_nat_type);
-    life_cycle_manager_set_real_property(controller_index, 49, session_properties->average_mu);
+        life_cycle_manager_set_integer_property(controller_index, 41 + i, (session_properties->acceptable_party_size_mask & (1 << i)) != 0);
+    life_cycle_manager_set_integer_property(controller_index, 50, session_properties->worst_nat_type);
+    life_cycle_manager_set_real_property(controller_index, 51, session_properties->average_mu);
 }
 
 // @address 0x3f6450 ?squad_session_host_abort_matchmaking@c_life_cycle_state_handler@@IAAXXZ

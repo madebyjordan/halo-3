@@ -349,7 +349,7 @@ void cache_files_windows_update_build_number(void)
             c_thread_globals_lock lock;
             build_number = global_preferences_thread_storage()->primary_file.data.map_count;
         }
-        if (build_number == 11855)
+        if (build_number == 12070)
             return;
     }
     ::cached_map_files_delete(_map_file_index_mainmenu, k_number_of_map_files);
@@ -357,7 +357,7 @@ void cache_files_windows_update_build_number(void)
     if ((((unsigned char)blocked) == 0)) {
         c_thread_globals_lock lock;
         s_global_preferences *prefs = global_preferences_thread_storage();
-        prefs->primary_file.data.map_count = 11855;
+        prefs->primary_file.data.map_count = 12070;
         prefs->dirty = 1;
     }
 }

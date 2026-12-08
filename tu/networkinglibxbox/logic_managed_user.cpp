@@ -26,6 +26,8 @@ unsigned long k_online_property_id_map[] =
     0x10000003,
     0x10000004,
     0x10000005,
+    0x10000050,   // TU2 (12070): two new properties at 14 and 15; every later id moves up 2
+    0x10000051,
     0x10000006,
     0x10000007,
     0x10000008,

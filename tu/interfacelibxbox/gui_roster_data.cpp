@@ -58,8 +58,9 @@ typedef char gui_roster_configuration_offset[(offsetof(c_gui_roster_data::s_play
 typedef char gui_roster_team_offset[(offsetof(c_gui_roster_data::s_player_row, team_index) == 0x12c) ? 1 : -1];
 
 typedef char gui_roster_flags_offset[(offsetof(c_gui_roster_data::s_player_row, flags) == 0x15c) ? 1 : -1];
+typedef char gui_roster_party_skill_offset[(offsetof(c_gui_roster_data::s_player_row, party_skill) == 0x164) ? 1 : -1];
 
-typedef char gui_roster_row_size[(sizeof(c_gui_roster_data::s_player_row) == 0x168) ? 1 : -1];
+typedef char gui_roster_row_size[(sizeof(c_gui_roster_data::s_player_row) == 0x170) ? 1 : -1];
 
 typedef char gui_roster_voice_settings_offset[(sizeof(void *) != 4 || ((offsetof(s_voice_player_state, settings) == 0x20) )) ? 1 : -1];
 

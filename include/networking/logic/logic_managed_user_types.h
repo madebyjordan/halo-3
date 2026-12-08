@@ -27,7 +27,7 @@ struct s_managed_user_property_data
 struct s_managed_user
 {
     s_managed_user_context_data contexts[59];
-    s_managed_user_property_data properties[59];
+    s_managed_user_property_data properties[61];   // TU2 (12070): 61; TU0: 59
 };
 struct s_managed_user_globals
 {

@@ -54,7 +54,7 @@
 // @address 0x41efa8 ?online_stats_query_get_status@@YA?AW4e_online_stats_query_status@@J@Z
 // @address 0x41f020 ?online_stats_query_get_results@@YA_NJPAUs_online_stat_query_result@@@Z
 // @address 0x3dd370 ?network_leaderboard_update_writes_in_progress@@YAXXZ
-// @tu0-address 0x3c6f10 network_leaderboard_get_property_id_by_statistic
+// @address 0x3dd518 network_leaderboard_get_property_id_by_statistic
 // @address 0x3dd618 ?network_leaderboard_user_query_failed@@YAXJ@Z
 // @address 0x3dcbc0 ?network_leaderboard_build_user_stats@@YAXJPAUs_queried_player_statistics@@@Z
 // @address 0x3dd018 ?network_leaderboard_notify_user_stats_updated@@YAXJ@Z
@@ -102,6 +102,9 @@ enum e_leaderboard_statistic {
   _leaderboard_statistic_hopper_games_played,
   _leaderboard_statistic_hopper_games_won,
   _leaderboard_statistic_hopper_games_lost,
+  // TU2 (12070): the playlist's own experience, kept like the global pair below (properties 14 and 15)
+  _leaderboard_statistic_hopper_experience_base,
+  _leaderboard_statistic_hopper_experience_penalty,
   _leaderboard_statistic_experience_base,
   _leaderboard_statistic_experience_penalty,
   _leaderboard_statistic_highest_skill,
@@ -119,7 +122,7 @@ enum e_leaderboard_statistic {
 };
 struct s_online_stat_column { long statistic; long column; };
 struct s_online_stat_table { long leaderboard_id; const s_online_stat_column *columns; long column_count; };
-// @tu0-rdata 0x82026750..0x820270b0
+// @rdata 0x820269b0..0x82027514
 static const s_online_stat_column k_global_statistic_columns[11] =
 {
     { _leaderboard_statistic_experience_base, 4 },
@@ -144,200 +147,265 @@ static const s_online_stat_column k_hopper_skill_statistic_columns[2] =
     { _leaderboard_statistic_hopper_sigma, 1 },
     { _leaderboard_statistic_hopper_mu, 0 },
 };
-static const s_online_stat_column k_hopper_statistic_columns[32][4] =
+// TU2 (12070): six columns a playlist (adds the playlist experience pair); TU0 had four, columns 15 + 4h.
+static const s_online_stat_column k_hopper_statistic_columns[32][6] =
 {
     {
         { _leaderboard_statistic_hopper_skill, 15 },
         { _leaderboard_statistic_hopper_games_played, 17 },
         { _leaderboard_statistic_hopper_games_won, 16 },
-        { _leaderboard_statistic_hopper_games_lost, 18 }
+        { _leaderboard_statistic_hopper_games_lost, 18 },
+        { _leaderboard_statistic_hopper_experience_base, 19 },
+        { _leaderboard_statistic_hopper_experience_penalty, 20 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 19 },
-        { _leaderboard_statistic_hopper_games_played, 21 },
-        { _leaderboard_statistic_hopper_games_won, 20 },
-        { _leaderboard_statistic_hopper_games_lost, 22 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 23 },
-        { _leaderboard_statistic_hopper_games_played, 25 },
-        { _leaderboard_statistic_hopper_games_won, 24 },
-        { _leaderboard_statistic_hopper_games_lost, 26 }
+        { _leaderboard_statistic_hopper_skill, 21 },
+        { _leaderboard_statistic_hopper_games_played, 23 },
+        { _leaderboard_statistic_hopper_games_won, 22 },
+        { _leaderboard_statistic_hopper_games_lost, 24 },
+        { _leaderboard_statistic_hopper_experience_base, 25 },
+        { _leaderboard_statistic_hopper_experience_penalty, 26 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 27 },
         { _leaderboard_statistic_hopper_games_played, 29 },
         { _leaderboard_statistic_hopper_games_won, 28 },
-        { _leaderboard_statistic_hopper_games_lost, 30 }
+        { _leaderboard_statistic_hopper_games_lost, 30 },
+        { _leaderboard_statistic_hopper_experience_base, 31 },
+        { _leaderboard_statistic_hopper_experience_penalty, 32 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 31 },
-        { _leaderboard_statistic_hopper_games_played, 33 },
-        { _leaderboard_statistic_hopper_games_won, 32 },
-        { _leaderboard_statistic_hopper_games_lost, 34 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 35 },
-        { _leaderboard_statistic_hopper_games_played, 37 },
-        { _leaderboard_statistic_hopper_games_won, 36 },
-        { _leaderboard_statistic_hopper_games_lost, 38 }
+        { _leaderboard_statistic_hopper_skill, 33 },
+        { _leaderboard_statistic_hopper_games_played, 35 },
+        { _leaderboard_statistic_hopper_games_won, 34 },
+        { _leaderboard_statistic_hopper_games_lost, 36 },
+        { _leaderboard_statistic_hopper_experience_base, 37 },
+        { _leaderboard_statistic_hopper_experience_penalty, 38 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 39 },
         { _leaderboard_statistic_hopper_games_played, 41 },
         { _leaderboard_statistic_hopper_games_won, 40 },
-        { _leaderboard_statistic_hopper_games_lost, 42 }
+        { _leaderboard_statistic_hopper_games_lost, 42 },
+        { _leaderboard_statistic_hopper_experience_base, 43 },
+        { _leaderboard_statistic_hopper_experience_penalty, 44 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 43 },
-        { _leaderboard_statistic_hopper_games_played, 45 },
-        { _leaderboard_statistic_hopper_games_won, 44 },
-        { _leaderboard_statistic_hopper_games_lost, 46 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 47 },
-        { _leaderboard_statistic_hopper_games_played, 49 },
-        { _leaderboard_statistic_hopper_games_won, 48 },
-        { _leaderboard_statistic_hopper_games_lost, 50 }
+        { _leaderboard_statistic_hopper_skill, 45 },
+        { _leaderboard_statistic_hopper_games_played, 47 },
+        { _leaderboard_statistic_hopper_games_won, 46 },
+        { _leaderboard_statistic_hopper_games_lost, 48 },
+        { _leaderboard_statistic_hopper_experience_base, 49 },
+        { _leaderboard_statistic_hopper_experience_penalty, 50 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 51 },
         { _leaderboard_statistic_hopper_games_played, 53 },
         { _leaderboard_statistic_hopper_games_won, 52 },
-        { _leaderboard_statistic_hopper_games_lost, 54 }
+        { _leaderboard_statistic_hopper_games_lost, 54 },
+        { _leaderboard_statistic_hopper_experience_base, 55 },
+        { _leaderboard_statistic_hopper_experience_penalty, 56 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 55 },
-        { _leaderboard_statistic_hopper_games_played, 57 },
-        { _leaderboard_statistic_hopper_games_won, 56 },
-        { _leaderboard_statistic_hopper_games_lost, 58 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 59 },
-        { _leaderboard_statistic_hopper_games_played, 61 },
-        { _leaderboard_statistic_hopper_games_won, 60 },
-        { _leaderboard_statistic_hopper_games_lost, 62 }
+        { _leaderboard_statistic_hopper_skill, 57 },
+        { _leaderboard_statistic_hopper_games_played, 59 },
+        { _leaderboard_statistic_hopper_games_won, 58 },
+        { _leaderboard_statistic_hopper_games_lost, 60 },
+        { _leaderboard_statistic_hopper_experience_base, 61 },
+        { _leaderboard_statistic_hopper_experience_penalty, 62 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 63 },
         { _leaderboard_statistic_hopper_games_played, 65 },
         { _leaderboard_statistic_hopper_games_won, 64 },
-        { _leaderboard_statistic_hopper_games_lost, 66 }
+        { _leaderboard_statistic_hopper_games_lost, 66 },
+        { _leaderboard_statistic_hopper_experience_base, 67 },
+        { _leaderboard_statistic_hopper_experience_penalty, 68 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 67 },
-        { _leaderboard_statistic_hopper_games_played, 69 },
-        { _leaderboard_statistic_hopper_games_won, 68 },
-        { _leaderboard_statistic_hopper_games_lost, 70 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 71 },
-        { _leaderboard_statistic_hopper_games_played, 73 },
-        { _leaderboard_statistic_hopper_games_won, 72 },
-        { _leaderboard_statistic_hopper_games_lost, 74 }
+        { _leaderboard_statistic_hopper_skill, 69 },
+        { _leaderboard_statistic_hopper_games_played, 71 },
+        { _leaderboard_statistic_hopper_games_won, 70 },
+        { _leaderboard_statistic_hopper_games_lost, 72 },
+        { _leaderboard_statistic_hopper_experience_base, 73 },
+        { _leaderboard_statistic_hopper_experience_penalty, 74 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 75 },
         { _leaderboard_statistic_hopper_games_played, 77 },
         { _leaderboard_statistic_hopper_games_won, 76 },
-        { _leaderboard_statistic_hopper_games_lost, 78 }
+        { _leaderboard_statistic_hopper_games_lost, 78 },
+        { _leaderboard_statistic_hopper_experience_base, 79 },
+        { _leaderboard_statistic_hopper_experience_penalty, 80 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 79 },
-        { _leaderboard_statistic_hopper_games_played, 81 },
-        { _leaderboard_statistic_hopper_games_won, 80 },
-        { _leaderboard_statistic_hopper_games_lost, 82 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 83 },
-        { _leaderboard_statistic_hopper_games_played, 85 },
-        { _leaderboard_statistic_hopper_games_won, 84 },
-        { _leaderboard_statistic_hopper_games_lost, 86 }
+        { _leaderboard_statistic_hopper_skill, 81 },
+        { _leaderboard_statistic_hopper_games_played, 83 },
+        { _leaderboard_statistic_hopper_games_won, 82 },
+        { _leaderboard_statistic_hopper_games_lost, 84 },
+        { _leaderboard_statistic_hopper_experience_base, 85 },
+        { _leaderboard_statistic_hopper_experience_penalty, 86 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 87 },
         { _leaderboard_statistic_hopper_games_played, 89 },
         { _leaderboard_statistic_hopper_games_won, 88 },
-        { _leaderboard_statistic_hopper_games_lost, 90 }
+        { _leaderboard_statistic_hopper_games_lost, 90 },
+        { _leaderboard_statistic_hopper_experience_base, 91 },
+        { _leaderboard_statistic_hopper_experience_penalty, 92 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 91 },
-        { _leaderboard_statistic_hopper_games_played, 93 },
-        { _leaderboard_statistic_hopper_games_won, 92 },
-        { _leaderboard_statistic_hopper_games_lost, 94 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 95 },
-        { _leaderboard_statistic_hopper_games_played, 97 },
-        { _leaderboard_statistic_hopper_games_won, 96 },
-        { _leaderboard_statistic_hopper_games_lost, 98 }
+        { _leaderboard_statistic_hopper_skill, 93 },
+        { _leaderboard_statistic_hopper_games_played, 95 },
+        { _leaderboard_statistic_hopper_games_won, 94 },
+        { _leaderboard_statistic_hopper_games_lost, 96 },
+        { _leaderboard_statistic_hopper_experience_base, 97 },
+        { _leaderboard_statistic_hopper_experience_penalty, 98 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 99 },
         { _leaderboard_statistic_hopper_games_played, 101 },
         { _leaderboard_statistic_hopper_games_won, 100 },
-        { _leaderboard_statistic_hopper_games_lost, 102 }
+        { _leaderboard_statistic_hopper_games_lost, 102 },
+        { _leaderboard_statistic_hopper_experience_base, 103 },
+        { _leaderboard_statistic_hopper_experience_penalty, 104 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 103 },
-        { _leaderboard_statistic_hopper_games_played, 105 },
-        { _leaderboard_statistic_hopper_games_won, 104 },
-        { _leaderboard_statistic_hopper_games_lost, 106 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 107 },
-        { _leaderboard_statistic_hopper_games_played, 109 },
-        { _leaderboard_statistic_hopper_games_won, 108 },
-        { _leaderboard_statistic_hopper_games_lost, 110 }
+        { _leaderboard_statistic_hopper_skill, 105 },
+        { _leaderboard_statistic_hopper_games_played, 107 },
+        { _leaderboard_statistic_hopper_games_won, 106 },
+        { _leaderboard_statistic_hopper_games_lost, 108 },
+        { _leaderboard_statistic_hopper_experience_base, 109 },
+        { _leaderboard_statistic_hopper_experience_penalty, 110 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 111 },
         { _leaderboard_statistic_hopper_games_played, 113 },
         { _leaderboard_statistic_hopper_games_won, 112 },
-        { _leaderboard_statistic_hopper_games_lost, 114 }
+        { _leaderboard_statistic_hopper_games_lost, 114 },
+        { _leaderboard_statistic_hopper_experience_base, 115 },
+        { _leaderboard_statistic_hopper_experience_penalty, 116 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 115 },
-        { _leaderboard_statistic_hopper_games_played, 117 },
-        { _leaderboard_statistic_hopper_games_won, 116 },
-        { _leaderboard_statistic_hopper_games_lost, 118 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 119 },
-        { _leaderboard_statistic_hopper_games_played, 121 },
-        { _leaderboard_statistic_hopper_games_won, 120 },
-        { _leaderboard_statistic_hopper_games_lost, 122 }
+        { _leaderboard_statistic_hopper_skill, 117 },
+        { _leaderboard_statistic_hopper_games_played, 119 },
+        { _leaderboard_statistic_hopper_games_won, 118 },
+        { _leaderboard_statistic_hopper_games_lost, 120 },
+        { _leaderboard_statistic_hopper_experience_base, 121 },
+        { _leaderboard_statistic_hopper_experience_penalty, 122 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 123 },
         { _leaderboard_statistic_hopper_games_played, 125 },
         { _leaderboard_statistic_hopper_games_won, 124 },
-        { _leaderboard_statistic_hopper_games_lost, 126 }
+        { _leaderboard_statistic_hopper_games_lost, 126 },
+        { _leaderboard_statistic_hopper_experience_base, 127 },
+        { _leaderboard_statistic_hopper_experience_penalty, 128 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 127 },
-        { _leaderboard_statistic_hopper_games_played, 129 },
-        { _leaderboard_statistic_hopper_games_won, 128 },
-        { _leaderboard_statistic_hopper_games_lost, 130 }
-    },
-    {
-        { _leaderboard_statistic_hopper_skill, 131 },
-        { _leaderboard_statistic_hopper_games_played, 133 },
-        { _leaderboard_statistic_hopper_games_won, 132 },
-        { _leaderboard_statistic_hopper_games_lost, 134 }
+        { _leaderboard_statistic_hopper_skill, 129 },
+        { _leaderboard_statistic_hopper_games_played, 131 },
+        { _leaderboard_statistic_hopper_games_won, 130 },
+        { _leaderboard_statistic_hopper_games_lost, 132 },
+        { _leaderboard_statistic_hopper_experience_base, 133 },
+        { _leaderboard_statistic_hopper_experience_penalty, 134 }
     },
     {
         { _leaderboard_statistic_hopper_skill, 135 },
         { _leaderboard_statistic_hopper_games_played, 137 },
         { _leaderboard_statistic_hopper_games_won, 136 },
-        { _leaderboard_statistic_hopper_games_lost, 138 }
+        { _leaderboard_statistic_hopper_games_lost, 138 },
+        { _leaderboard_statistic_hopper_experience_base, 139 },
+        { _leaderboard_statistic_hopper_experience_penalty, 140 }
     },
     {
-        { _leaderboard_statistic_hopper_skill, 139 },
-        { _leaderboard_statistic_hopper_games_played, 141 },
-        { _leaderboard_statistic_hopper_games_won, 140 },
-        { _leaderboard_statistic_hopper_games_lost, 142 }
+        { _leaderboard_statistic_hopper_skill, 141 },
+        { _leaderboard_statistic_hopper_games_played, 143 },
+        { _leaderboard_statistic_hopper_games_won, 142 },
+        { _leaderboard_statistic_hopper_games_lost, 144 },
+        { _leaderboard_statistic_hopper_experience_base, 145 },
+        { _leaderboard_statistic_hopper_experience_penalty, 146 }
     },
+    {
+        { _leaderboard_statistic_hopper_skill, 147 },
+        { _leaderboard_statistic_hopper_games_played, 149 },
+        { _leaderboard_statistic_hopper_games_won, 148 },
+        { _leaderboard_statistic_hopper_games_lost, 150 },
+        { _leaderboard_statistic_hopper_experience_base, 151 },
+        { _leaderboard_statistic_hopper_experience_penalty, 152 }
+    },
+    {
+        { _leaderboard_statistic_hopper_skill, 153 },
+        { _leaderboard_statistic_hopper_games_played, 155 },
+        { _leaderboard_statistic_hopper_games_won, 154 },
+        { _leaderboard_statistic_hopper_games_lost, 156 },
+        { _leaderboard_statistic_hopper_experience_base, 157 },
+        { _leaderboard_statistic_hopper_experience_penalty, 158 }
+    },
+    {
+        { _leaderboard_statistic_hopper_skill, 159 },
+        { _leaderboard_statistic_hopper_games_played, 161 },
+        { _leaderboard_statistic_hopper_games_won, 160 },
+        { _leaderboard_statistic_hopper_games_lost, 162 },
+        { _leaderboard_statistic_hopper_experience_base, 163 },
+        { _leaderboard_statistic_hopper_experience_penalty, 164 }
+    },
+    {
+        { _leaderboard_statistic_hopper_skill, 165 },
+        { _leaderboard_statistic_hopper_games_played, 167 },
+        { _leaderboard_statistic_hopper_games_won, 166 },
+        { _leaderboard_statistic_hopper_games_lost, 168 },
+        { _leaderboard_statistic_hopper_experience_base, 169 },
+        { _leaderboard_statistic_hopper_experience_penalty, 170 }
+    },
+    {
+        { _leaderboard_statistic_hopper_skill, 171 },
+        { _leaderboard_statistic_hopper_games_played, 173 },
+        { _leaderboard_statistic_hopper_games_won, 172 },
+        { _leaderboard_statistic_hopper_games_lost, 174 },
+        { _leaderboard_statistic_hopper_experience_base, 175 },
+        { _leaderboard_statistic_hopper_experience_penalty, 176 }
+    },
+    {
+        { _leaderboard_statistic_hopper_skill, 177 },
+        { _leaderboard_statistic_hopper_games_played, 179 },
+        { _leaderboard_statistic_hopper_games_won, 178 },
+        { _leaderboard_statistic_hopper_games_lost, 180 },
+        { _leaderboard_statistic_hopper_experience_base, 181 },
+        { _leaderboard_statistic_hopper_experience_penalty, 182 }
+    },
+    {
+        { _leaderboard_statistic_hopper_skill, 183 },
+        { _leaderboard_statistic_hopper_games_played, 185 },
+        { _leaderboard_statistic_hopper_games_won, 184 },
+        { _leaderboard_statistic_hopper_games_lost, 186 },
+        { _leaderboard_statistic_hopper_experience_base, 187 },
+        { _leaderboard_statistic_hopper_experience_penalty, 188 }
+    },
+    {
+        { _leaderboard_statistic_hopper_skill, 189 },
+        { _leaderboard_statistic_hopper_games_played, 191 },
+        { _leaderboard_statistic_hopper_games_won, 190 },
+        { _leaderboard_statistic_hopper_games_lost, 192 },
+        { _leaderboard_statistic_hopper_experience_base, 193 },
+        { _leaderboard_statistic_hopper_experience_penalty, 194 }
+    },
+    {
+        { _leaderboard_statistic_hopper_skill, 195 },
+        { _leaderboard_statistic_hopper_games_played, 197 },
+        { _leaderboard_statistic_hopper_games_won, 196 },
+        { _leaderboard_statistic_hopper_games_lost, 198 },
+        { _leaderboard_statistic_hopper_experience_base, 199 },
+        { _leaderboard_statistic_hopper_experience_penalty, 200 }
+    },
+    {
+        { _leaderboard_statistic_hopper_skill, 201 },
+        { _leaderboard_statistic_hopper_games_played, 203 },
+        { _leaderboard_statistic_hopper_games_won, 202 },
+        { _leaderboard_statistic_hopper_games_lost, 204 },
+        { _leaderboard_statistic_hopper_experience_base, 205 },
+        { _leaderboard_statistic_hopper_experience_penalty, 206 }
+    }
 };
 static const s_online_stat_table k_online_statistic_tables[98] =
 {
@@ -345,107 +413,108 @@ static const s_online_stat_table k_online_statistic_tables[98] =
     { 2, k_custom_games_statistic_columns, 2 },
     { 4, k_hopper_skill_statistic_columns, 2 },
     { 5, k_hopper_skill_statistic_columns, 2 },
-    { 3, k_hopper_statistic_columns[0], 4 },
+    { 3, k_hopper_statistic_columns[0], 6 },
     { 7, k_hopper_skill_statistic_columns, 2 },
     { 8, k_hopper_skill_statistic_columns, 2 },
-    { 6, k_hopper_statistic_columns[1], 4 },
+    { 6, k_hopper_statistic_columns[1], 6 },
     { 10, k_hopper_skill_statistic_columns, 2 },
     { 11, k_hopper_skill_statistic_columns, 2 },
-    { 9, k_hopper_statistic_columns[2], 4 },
+    { 9, k_hopper_statistic_columns[2], 6 },
     { 13, k_hopper_skill_statistic_columns, 2 },
     { 14, k_hopper_skill_statistic_columns, 2 },
-    { 12, k_hopper_statistic_columns[3], 4 },
+    { 12, k_hopper_statistic_columns[3], 6 },
     { 16, k_hopper_skill_statistic_columns, 2 },
     { 17, k_hopper_skill_statistic_columns, 2 },
-    { 15, k_hopper_statistic_columns[4], 4 },
+    { 15, k_hopper_statistic_columns[4], 6 },
     { 19, k_hopper_skill_statistic_columns, 2 },
     { 20, k_hopper_skill_statistic_columns, 2 },
-    { 18, k_hopper_statistic_columns[5], 4 },
+    { 18, k_hopper_statistic_columns[5], 6 },
     { 22, k_hopper_skill_statistic_columns, 2 },
     { 23, k_hopper_skill_statistic_columns, 2 },
-    { 21, k_hopper_statistic_columns[6], 4 },
+    { 21, k_hopper_statistic_columns[6], 6 },
     { 25, k_hopper_skill_statistic_columns, 2 },
     { 26, k_hopper_skill_statistic_columns, 2 },
-    { 24, k_hopper_statistic_columns[7], 4 },
+    { 24, k_hopper_statistic_columns[7], 6 },
     { 28, k_hopper_skill_statistic_columns, 2 },
     { 29, k_hopper_skill_statistic_columns, 2 },
-    { 27, k_hopper_statistic_columns[8], 4 },
+    { 27, k_hopper_statistic_columns[8], 6 },
     { 31, k_hopper_skill_statistic_columns, 2 },
     { 32, k_hopper_skill_statistic_columns, 2 },
-    { 30, k_hopper_statistic_columns[9], 4 },
+    { 30, k_hopper_statistic_columns[9], 6 },
     { 34, k_hopper_skill_statistic_columns, 2 },
     { 35, k_hopper_skill_statistic_columns, 2 },
-    { 33, k_hopper_statistic_columns[10], 4 },
+    { 33, k_hopper_statistic_columns[10], 6 },
     { 37, k_hopper_skill_statistic_columns, 2 },
     { 38, k_hopper_skill_statistic_columns, 2 },
-    { 36, k_hopper_statistic_columns[11], 4 },
+    { 36, k_hopper_statistic_columns[11], 6 },
     { 40, k_hopper_skill_statistic_columns, 2 },
     { 41, k_hopper_skill_statistic_columns, 2 },
-    { 39, k_hopper_statistic_columns[12], 4 },
+    { 39, k_hopper_statistic_columns[12], 6 },
     { 43, k_hopper_skill_statistic_columns, 2 },
     { 44, k_hopper_skill_statistic_columns, 2 },
-    { 42, k_hopper_statistic_columns[13], 4 },
+    { 42, k_hopper_statistic_columns[13], 6 },
     { 46, k_hopper_skill_statistic_columns, 2 },
     { 47, k_hopper_skill_statistic_columns, 2 },
-    { 45, k_hopper_statistic_columns[14], 4 },
+    { 45, k_hopper_statistic_columns[14], 6 },
     { 49, k_hopper_skill_statistic_columns, 2 },
     { 50, k_hopper_skill_statistic_columns, 2 },
-    { 48, k_hopper_statistic_columns[15], 4 },
+    { 48, k_hopper_statistic_columns[15], 6 },
     { 52, k_hopper_skill_statistic_columns, 2 },
     { 53, k_hopper_skill_statistic_columns, 2 },
-    { 51, k_hopper_statistic_columns[16], 4 },
+    { 51, k_hopper_statistic_columns[16], 6 },
     { 55, k_hopper_skill_statistic_columns, 2 },
     { 56, k_hopper_skill_statistic_columns, 2 },
-    { 54, k_hopper_statistic_columns[17], 4 },
+    { 54, k_hopper_statistic_columns[17], 6 },
     { 58, k_hopper_skill_statistic_columns, 2 },
     { 59, k_hopper_skill_statistic_columns, 2 },
-    { 57, k_hopper_statistic_columns[18], 4 },
+    { 57, k_hopper_statistic_columns[18], 6 },
     { 61, k_hopper_skill_statistic_columns, 2 },
     { 62, k_hopper_skill_statistic_columns, 2 },
-    { 60, k_hopper_statistic_columns[19], 4 },
+    { 60, k_hopper_statistic_columns[19], 6 },
     { 64, k_hopper_skill_statistic_columns, 2 },
     { 65, k_hopper_skill_statistic_columns, 2 },
-    { 63, k_hopper_statistic_columns[20], 4 },
+    { 63, k_hopper_statistic_columns[20], 6 },
     { 67, k_hopper_skill_statistic_columns, 2 },
     { 68, k_hopper_skill_statistic_columns, 2 },
-    { 66, k_hopper_statistic_columns[21], 4 },
+    { 66, k_hopper_statistic_columns[21], 6 },
     { 70, k_hopper_skill_statistic_columns, 2 },
     { 71, k_hopper_skill_statistic_columns, 2 },
-    { 69, k_hopper_statistic_columns[22], 4 },
+    { 69, k_hopper_statistic_columns[22], 6 },
     { 73, k_hopper_skill_statistic_columns, 2 },
     { 74, k_hopper_skill_statistic_columns, 2 },
-    { 72, k_hopper_statistic_columns[23], 4 },
+    { 72, k_hopper_statistic_columns[23], 6 },
     { 76, k_hopper_skill_statistic_columns, 2 },
     { 77, k_hopper_skill_statistic_columns, 2 },
-    { 75, k_hopper_statistic_columns[24], 4 },
+    { 75, k_hopper_statistic_columns[24], 6 },
     { 79, k_hopper_skill_statistic_columns, 2 },
     { 80, k_hopper_skill_statistic_columns, 2 },
-    { 78, k_hopper_statistic_columns[25], 4 },
+    { 78, k_hopper_statistic_columns[25], 6 },
     { 82, k_hopper_skill_statistic_columns, 2 },
     { 83, k_hopper_skill_statistic_columns, 2 },
-    { 81, k_hopper_statistic_columns[26], 4 },
+    { 81, k_hopper_statistic_columns[26], 6 },
     { 85, k_hopper_skill_statistic_columns, 2 },
     { 86, k_hopper_skill_statistic_columns, 2 },
-    { 84, k_hopper_statistic_columns[27], 4 },
+    { 84, k_hopper_statistic_columns[27], 6 },
     { 88, k_hopper_skill_statistic_columns, 2 },
     { 89, k_hopper_skill_statistic_columns, 2 },
-    { 87, k_hopper_statistic_columns[28], 4 },
+    { 87, k_hopper_statistic_columns[28], 6 },
     { 91, k_hopper_skill_statistic_columns, 2 },
     { 92, k_hopper_skill_statistic_columns, 2 },
-    { 90, k_hopper_statistic_columns[29], 4 },
+    { 90, k_hopper_statistic_columns[29], 6 },
     { 94, k_hopper_skill_statistic_columns, 2 },
     { 95, k_hopper_skill_statistic_columns, 2 },
-    { 93, k_hopper_statistic_columns[30], 4 },
+    { 93, k_hopper_statistic_columns[30], 6 },
     { 97, k_hopper_skill_statistic_columns, 2 },
     { 98, k_hopper_skill_statistic_columns, 2 },
-    { 96, k_hopper_statistic_columns[31], 4 },
+    { 96, k_hopper_statistic_columns[31], 6 },
 };
 static const e_leaderboard_statistic k_network_leaderboard_submit_statistics[] = {
   _leaderboard_statistic_hopper_mu, _leaderboard_statistic_hopper_sigma,
 };
 static const e_leaderboard_statistic k_skill_statistics[] = {
   _leaderboard_statistic_hopper_skill, _leaderboard_statistic_hopper_games_played, _leaderboard_statistic_hopper_games_won,
-      _leaderboard_statistic_hopper_games_lost,
+      _leaderboard_statistic_hopper_games_lost, _leaderboard_statistic_hopper_experience_base,
+      _leaderboard_statistic_hopper_experience_penalty,
 };
 static const e_leaderboard_statistic k_global_statistics[] = {
   _leaderboard_statistic_experience_base, _leaderboard_statistic_experience_penalty, _leaderboard_statistic_highest_skill,
@@ -468,7 +537,7 @@ typedef char leaderboard_queried_statistics_hopper_offset[(offsetof(s_queried_pl
 
 struct s_leaderboard_stat_array
 {
- s_managed_user_property_data data[19];
+ s_managed_user_property_data data[k_leaderboard_statistic_count];   // TU2 (12070): 21; TU0: 19
  __forceinline s_managed_user_property_data &operator[](long index) { return data[index]; }
 };
 
@@ -900,22 +969,32 @@ void network_leaderboard_build_user_stats(long user_index,s_queried_player_stati
   memset(&statistics->hopper,0,sizeof(statistics->hopper));
   statistics->hopper.valid=false;
  }
- statistics->global.experience_base=network_leaderboard_pin(user->statistics[6].data.value.integer,0,0x1ffff);
- statistics->global.experience_penalty=network_leaderboard_pin(user->statistics[7].data.value.integer,-0x1ffff,0x1ffff);
- statistics->global.highest_skill=network_leaderboard_pin(user->statistics[8].data.value.integer,1,50);
+ // TU2 (12070): statistics are indexed by e_leaderboard_statistic, so the global ones sit 2 later (6 and 7 are the
+ // playlist experience pair).
+ statistics->global.experience_base=network_leaderboard_pin(user->statistics[_leaderboard_statistic_experience_base].data.value.integer,0,0x1ffff);
+ statistics->global.experience_penalty=network_leaderboard_pin(user->statistics[_leaderboard_statistic_experience_penalty].data.value.integer,-0x1ffff,0x1ffff);
+ statistics->global.highest_skill=network_leaderboard_pin(user->statistics[_leaderboard_statistic_highest_skill].data.value.integer,1,50);
  if (user->highest_skill_valid==1) statistics->global.highest_skill=NETWORK_LEADERBOARD_MAX(statistics->global.highest_skill,user->highest_skill);
- statistics->displayed.ranked_played=network_leaderboard_pin(user->statistics[9].data.value.integer,0,0x1ffff);
- statistics->displayed.ranked_completed=network_leaderboard_pin(user->statistics[10].data.value.integer,0,0x1ffff);
- statistics->displayed.ranked_won=network_leaderboard_pin(user->statistics[11].data.value.integer,0,0x1ffff);
- statistics->displayed.unranked_played=network_leaderboard_pin(user->statistics[12].data.value.integer,0,0x1ffff);
- statistics->displayed.unranked_completed=network_leaderboard_pin(user->statistics[13].data.value.integer,0,0x1ffff);
- statistics->displayed.unranked_won=network_leaderboard_pin(user->statistics[14].data.value.integer,0,0x1ffff);
- if (user->statistics[15].valid) statistics->displayed.first_played=user->statistics[15].data.value.integer;
+ statistics->displayed.ranked_played=network_leaderboard_pin(user->statistics[_leaderboard_statistic_ranked_games_played].data.value.integer,0,0x1ffff);
+ statistics->displayed.ranked_completed=network_leaderboard_pin(user->statistics[_leaderboard_statistic_ranked_games_won].data.value.integer,0,0x1ffff);
+ statistics->displayed.ranked_won=network_leaderboard_pin(user->statistics[_leaderboard_statistic_ranked_games_lost].data.value.integer,0,0x1ffff);
+ statistics->displayed.unranked_played=network_leaderboard_pin(user->statistics[_leaderboard_statistic_kills].data.value.integer,0,0x1ffff);
+ statistics->displayed.unranked_completed=network_leaderboard_pin(user->statistics[_leaderboard_statistic_deaths].data.value.integer,0,0x1ffff);
+ if (user->statistics[_leaderboard_statistic_first_game_played_date].valid) statistics->displayed.first_played=user->statistics[_leaderboard_statistic_first_game_played_date].data.value.integer;
  else statistics->displayed.first_played=(long)_time64(0);
- if (user->statistics[16].valid) statistics->displayed.last_played=user->statistics[16].data.value.integer;
+ if (user->statistics[_leaderboard_statistic_last_game_played_date].valid) statistics->displayed.last_played=user->statistics[_leaderboard_statistic_last_game_played_date].data.value.integer;
  else statistics->displayed.last_played=(long)_time64(0);
- statistics->displayed.custom_completed=network_leaderboard_pin(user->statistics[17].data.value.integer,0,0x1ffff);
- statistics->displayed.custom_won=network_leaderboard_pin(user->statistics[18].data.value.integer,0,0x1ffff);
+ statistics->displayed.custom_completed=network_leaderboard_pin(user->statistics[_leaderboard_statistic_custom_games_played].data.value.integer,0,0x1ffff);
+ // TU2 (12070): unranked_won and custom_won no longer carry TU0's values; they carry the playlist's experience base
+ // and penalty (0 without a playlist). TU2-STAGE3: the UI that reads these fields changed with it.
+ if (statistics->hopper.valid && user->statistics[_leaderboard_statistic_hopper_experience_base].valid
+     && user->statistics[_leaderboard_statistic_hopper_experience_penalty].valid) {
+  statistics->displayed.unranked_won=network_leaderboard_pin(user->statistics[_leaderboard_statistic_hopper_experience_base].data.value.integer,0,0x1ffff);
+  statistics->displayed.custom_won=network_leaderboard_pin(user->statistics[_leaderboard_statistic_hopper_experience_penalty].data.value.integer,0,0x1ffff);
+ } else {
+  statistics->displayed.unranked_won=0;
+  statistics->displayed.custom_won=0;
+ }
  statistics->global.valid=true;
  statistics->displayed.valid=true;
 }
@@ -961,24 +1040,27 @@ void network_leaderboard_update_writes_in_progress(void)
 }
 
 extern "C" int network_leaderboard_get_property_id_by_statistic(int requested_statistic) {
+    // TU2 (12070): the two playlist experience statistics use the new properties 14 and 15; later ids move up 2.
     switch (requested_statistic) {
-    case 2: return 10;
-    case 3: return 11;
-    case 4: return 12;
-    case 5: return 13;
-    case 6: return 14;
-    case 7: return 15;
-    case 8: return 16;
-    case 9: return 17;
-    case _leaderboard_statistic_ranked_games_won: return 18;
-    case _leaderboard_statistic_ranked_games_lost: return 19;
-    case _leaderboard_statistic_kills: return 20;
-    case _leaderboard_statistic_deaths: return 21;
-    case _leaderboard_statistic_assists: return 22;
-    case _leaderboard_statistic_custom_games_played: return 24;
-    case _leaderboard_statistic_custom_games_won: return 25;
-    case _leaderboard_statistic_first_game_played_date: return 26;
-    case _leaderboard_statistic_last_game_played_date: return 27;
+    case _leaderboard_statistic_hopper_skill: return 10;
+    case _leaderboard_statistic_hopper_games_played: return 11;
+    case _leaderboard_statistic_hopper_games_won: return 12;
+    case _leaderboard_statistic_hopper_games_lost: return 13;
+    case _leaderboard_statistic_hopper_experience_base: return 14;
+    case _leaderboard_statistic_hopper_experience_penalty: return 15;
+    case _leaderboard_statistic_experience_base: return 16;
+    case _leaderboard_statistic_experience_penalty: return 17;
+    case _leaderboard_statistic_highest_skill: return 18;
+    case _leaderboard_statistic_ranked_games_played: return 19;
+    case _leaderboard_statistic_ranked_games_won: return 20;
+    case _leaderboard_statistic_ranked_games_lost: return 21;
+    case _leaderboard_statistic_kills: return 22;
+    case _leaderboard_statistic_deaths: return 23;
+    case _leaderboard_statistic_assists: return 24;
+    case _leaderboard_statistic_custom_games_played: return 26;
+    case _leaderboard_statistic_custom_games_won: return 27;
+    case _leaderboard_statistic_first_game_played_date: return 28;
+    case _leaderboard_statistic_last_game_played_date: return 29;
     // match: 0x3c6f10: without __assume(0), c2 emits the switch range check (cmplwi 16; bgtlr)
     default: __assume(0);
     }
@@ -1060,6 +1142,7 @@ void network_leaderboard_build_property_from_statistic_and_results(e_leaderboard
  case _leaderboard_statistic_hopper_games_played: property->value.nData=player->exists!=0; break;
  case _leaderboard_statistic_hopper_games_won: property->value.nData=player->played!=0; break;
  case _leaderboard_statistic_hopper_games_lost: property->value.nData=player->finished!=0; break;
+ case _leaderboard_statistic_hopper_experience_base:
  case _leaderboard_statistic_experience_base:
   if (player->played && player->finished && !player->stats.experience_growth_banned
       && !(player->stats.player_flags & (1<<9))) property->value.nData=game->score;
@@ -1068,6 +1151,7 @@ void network_leaderboard_build_property_from_statistic_and_results(e_leaderboard
       && player->stats.global_statistics.experience_penalty == 0)
       property->value.nData = property->value.nData < 1 ? 1 : property->value.nData;
   break;
+ case _leaderboard_statistic_hopper_experience_penalty:
  case _leaderboard_statistic_experience_penalty: if (!player->played) property->value.nData=game->map; break;
  case _leaderboard_statistic_highest_skill: property->value.nData=game->ranked ? player->properties.hopper_skill : 1; break;
  case _leaderboard_statistic_ranked_games_played: if (game->ranked
@@ -1103,7 +1187,7 @@ void network_leaderboard_submit_query_for_user(long user_index)
  long query_count = 2;
  if (network_leaderboard_globals.playlist_skill_leaderboard != -1) {
   network_leaderboard_build_query_from_statistic_list(
-      &queries[2], network_leaderboard_globals.playlist_skill_leaderboard, 4, k_skill_statistics);
+      &queries[2], network_leaderboard_globals.playlist_skill_leaderboard, 6, k_skill_statistics);
   query_count = 3;
  }
  if (network_leaderboard_globals.playlist_leaderboard != -1) {
@@ -1148,9 +1232,9 @@ static __forceinline bool managed_session_get_handle(long index, void **handle)
 static __forceinline void network_leaderboard_stat_write_add_extra_property(s_online_stat_write *write)
 {
  XUSER_PROPERTY *property=&write->properties[write->property_count];
- property->dwPropertyId=58;
+ property->dwPropertyId=60;   // TU2 (12070): 60; TU0: 58
  unsigned char *type=&property->value.type;
- *type=network_leaderboard_property_type(58);
+ *type=network_leaderboard_property_type(60);
  property->value.i64Data=0;
  write->property_count++;
 }
@@ -1228,7 +1312,7 @@ void network_leaderboard_write_stats_internal(long session_index, const s_networ
      writes[0].properties[2].dwPropertyId=9;
      writes[0].properties[2].value.type=1;
      writes[0].properties[2].value.nData=player->properties.hopper_weight;
-     network_leaderboard_build_stat_write(&writes[1],network_leaderboard_globals.playlist_skill_leaderboard,4,k_skill_statistics,game,player);
+     network_leaderboard_build_stat_write(&writes[1],network_leaderboard_globals.playlist_skill_leaderboard,6,k_skill_statistics,game,player);   // TU2 (12070): 6
      network_leaderboard_build_stat_write(&writes[2],network_leaderboard_globals.global_leaderboard,11,k_global_statistics,game,player);
      network_leaderboard_globals.slots[player_index + 1].state =
          online_stats_write_initiate(player_index, session_handle, player->xuid, 3, writes) ? 1 : 2;

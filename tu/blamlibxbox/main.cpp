@@ -2013,11 +2013,14 @@ void __tls_set_g_main_render_timing_data_allocator(void *allocator)
 
 
 
+// TU2-STAGE3: TU2 (12070) rewrote this around per-playlist ranks: the sign-in cache (now 0x24 bytes an entry,
+// filled by the new 0x221f88/0x221d38 from the matchmaking hopper and its statistics) names a hopper and a profile
+// slot, and the shown rank is kept in c_player_profile_interface::last_played.hopper_ranks. Until that is ported,
+// this keeps TU0's in-session check: the dialog shows when the live rank passes the cached one, and nothing is saved.
 // @address 0x2221b8 main_update_profile_rank_grade
 extern "C" void main_update_profile_rank_grade(void)
 {
     s_controller_signin_cache_entry *signin_cache;
-    c_player_profile_interface *player_profile;
     int global_rank;
     int global_grade;
     int cached_rank;
@@ -2030,13 +2033,11 @@ extern "C" void main_update_profile_rank_grade(void)
     int current_rank_grade;
     int cached_rank_grade;
     int promoted_rank_grade;
-    int profile_rank_grade;
     s_player_profile_summary profile_summary;
     controller_index = 0;
     do {
         signin_cache = &g_controller_signin_cache[controller_index];
         if (((unsigned int)(signed char)signin_cache->valid != 0)) {
-            player_profile = g_controller_globals.controllers[controller_index].get_player_profile_interface();
             user_interface_session_get_player_profile_summary((e_controller_index)controller_index, &profile_summary);
             // match: 0x2221b8: volatile reads load rank and grade straight into r31/r28; plain reads load r11/r10 and copy
             const volatile s_player_profile_summary &live_summary = profile_summary;
@@ -2055,7 +2056,7 @@ extern "C" void main_update_profile_rank_grade(void)
                 promoted_rank_grade = -1;
                 if (((unsigned int)global_rank <= 13) && ((unsigned int)global_grade <= 3))
                     promoted_rank_grade = g_experience_rank_icon_element_handles[global_rank][global_grade];
-                if ((promoted_rank_grade > player_profile->last_played.unknown_setting_c4)) {
+                if ((promoted_rank_grade >= 0)) {
                     message_storage = user_interface_malloc_tracked(sizeof(c_load_campaign_select_difficulty_screen_message), 0, 0);
                     if ((message_storage != 0)) {
                         message_previous_grade = signin_cache->global_grade;
@@ -2066,10 +2067,6 @@ extern "C" void main_update_profile_rank_grade(void)
                                 message_previous_rank, message_previous_grade, global_rank, global_grade);
                         ::user_interface_messaging_post(message);
                     }
-                    profile_rank_grade = -1;
-                    if (((unsigned int)global_rank <= 13) && ((unsigned int)global_grade <= 3))
-                        profile_rank_grade = g_experience_rank_icon_element_handles[global_rank][global_grade];
-                    player_profile->set_unknown_setting_c4(profile_rank_grade, true);
                 }
                 signin_cache->info_key = global_rank;
                 signin_cache->global_grade = global_grade;
@@ -2205,6 +2202,8 @@ extern "C" void main_update_scenario_bits(void)
 }
 
 
+// TU2-STAGE3: TU2 (12070) also grants two Vidmaster achievements here (Lightswitch and 7 on 7, ids 77 and 78)
+// after the rank update; not ported yet.
 // @address 0x222408 main_update_profile_messages
 extern "C" void main_update_profile_messages(void *signin_cache)
 {
@@ -3824,7 +3823,7 @@ extern "C" long main_exception_handle_crash(void)
                 synchronization_leave_registered_sections();
                 main_crash_initialize_report_directory();
                 void *exception_address = g_main_crash_data.exception_address;
-                text.print("version:\r\n%s\r\n", "halo3 cache release xenon 11855.07.08.20.2317.halo3_ship  Aug 20 2007 23:19:46");
+                text.print("version:\r\n%s\r\n", "halo3 cache release xenon 12070.08.09.05.2031.halo3_ship  Sep  5 2008 20:34:25");
                 text.append_print("thread information:\r\n thread_name: %s, thread_id: %08lx\r\n", thread_name, thread_id);
                 if (exception_code == 0x61737274 && g_main_crash_data.parameter_count >= 4)
                 {

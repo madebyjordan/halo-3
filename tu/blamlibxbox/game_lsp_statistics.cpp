@@ -123,7 +123,7 @@ struct s_game_lsp_controller_statistics {
 };
 typedef char lsp_controller_identifier_offset[(offsetof(s_game_lsp_controller_statistics, identifier) == 8) ? 1 : -1];
 typedef char lsp_controller_statistics_offset[(offsetof(s_game_lsp_controller_statistics, profile) == 0x10) ? 1 : -1];
-typedef char lsp_controller_statistics_size[(sizeof(void *) != 4 || ((sizeof(s_game_lsp_controller_statistics) == 0x998))) ? 1 : -1];
+typedef char lsp_controller_statistics_size[(sizeof(void *) != 4 || ((sizeof(s_game_lsp_controller_statistics) == 0xa98))) ? 1 : -1];
 
 // 'glcp': one statistics record, with a copy of the signed-in profile, per controller.
 struct s_lsp_local_game_chunk
@@ -136,7 +136,7 @@ struct s_lsp_local_game_chunk
 };
 #pragma pack(pop)
 typedef char lsp_local_game_chunk_controllers_offset[(offsetof(s_lsp_local_game_chunk, controllers) == 0x10) ? 1 : -1];
-typedef char lsp_local_game_chunk_size[(sizeof(void *) != 4 || ((sizeof(s_lsp_local_game_chunk) == 0x2670))) ? 1 : -1];
+typedef char lsp_local_game_chunk_size[(sizeof(void *) != 4 || ((sizeof(s_lsp_local_game_chunk) == 0x2a70))) ? 1 : -1];
 
 #pragma pack(push, 8)
 struct s_lsp_campaign_chunk
@@ -208,9 +208,9 @@ struct s_blffile_webstats_campaign_result
 typedef char campaign_metagame_globals_chunk_size[(sizeof(s_blf_chunk_campaign_metagame_globals) == 0x2448) ? 1 : -1];
 typedef char campaign_metagame_player_globals_chunk_size[(sizeof(s_blf_chunk_campaign_metagame_player_globals) == 120) ? 1 : -1];
 typedef char campaign_extended_results_offset_check[
-    (sizeof(void *) != 4 || ((offsetof(s_blffile_webstats_campaign_result, metagame_globals.globals) == 0x11f20))) ? 1 : -1];
+    (sizeof(void *) != 4 || ((offsetof(s_blffile_webstats_campaign_result, metagame_globals.globals) == 0x12320))) ? 1 : -1];
 typedef char campaign_lsp_offset_check[(offsetof(s_blffile_webstats_campaign_result, local_game_lsp) == 0xf8a0) ? 1 : -1];
-typedef char campaign_file_size_check[(sizeof(void *) != 4 || ((sizeof(s_blffile_webstats_campaign_result) == 0x143fc))) ? 1 : -1];
+typedef char campaign_file_size_check[(sizeof(void *) != 4 || ((sizeof(s_blffile_webstats_campaign_result) == 0x147fc))) ? 1 : -1];
 
 #pragma pack(push,1)
 struct s_lsp_machine_statistics
@@ -432,7 +432,7 @@ struct s_blffile_webstats_multiplayer_game_result
 #pragma pack(pop)
 #pragma pack(pop)
 #pragma pack(pop)
-typedef char multiplayer_result_file_size_check[(sizeof(void *) != 4 || ((sizeof(s_blffile_webstats_multiplayer_game_result) == 72724))) ? 1 : -1];
+typedef char multiplayer_result_file_size_check[(sizeof(void *) != 4 || ((sizeof(s_blffile_webstats_multiplayer_game_result) == 73748))) ? 1 : -1];
 typedef char multiplayer_lsp_offset_check[(offsetof(s_blffile_webstats_multiplayer_game_result, local_game_lsp) == 62840) ? 1 : -1];
 typedef char s_blf_chunk_multiplayer_teams_data_offset_check[(offsetof(s_blf_chunk_multiplayer_teams, data) == 0x10) ? 1 : -1];
 typedef char s_blf_chunk_multiplayer_teams_size_check[(sizeof(s_blf_chunk_multiplayer_teams) == 0x50) ? 1 : -1];
@@ -525,7 +525,7 @@ extern "C" bool game_lsp_submit_matchmaking_quality(const void *data) {
  csstrnzcpy(file.start_of_file.name,"halo3 match qual",32);
  csstrnzcpy(file.author.build_name,"",16);
  file.author.build_identifier=0x100002e4fui64;
- csstrnzcpy(file.author.build_string,"11855.07.08.20.2317.halo3_ship", 28);
+ csstrnzcpy(file.author.build_string,"12070.08.09.05.2031.halo3_ship", 28);
  csstrnzcpy(file.author.author_name,"",16);
  memcpy(&file.matchmaking_quality.quality.m_aborted,data,c_matchmaking_quality::k_serialized_data_size);
  file.end_of_file.total_file_size=offsetof(s_blffile_webstats_matchmaking_quality, end_of_file);
@@ -567,7 +567,7 @@ bool game_lsp_submit_campaign_result(game_options *options, s_campaing_metagame_
     csstrnzcpy(campaign_file.start_of_file.name, "halo3 campaign", 32);
     csstrnzcpy(campaign_file.author.build_name, "", 16);
     campaign_file.author.build_identifier = 0x100002e4fui64;
-    csstrnzcpy(campaign_file.author.build_string, "11855.07.08.20.2317.halo3_ship", 28);
+    csstrnzcpy(campaign_file.author.build_string, "12070.08.09.05.2031.halo3_ship", 28);
     csstrnzcpy(campaign_file.author.author_name, "", 16);
     campaign_file.campaign.state = *options;
     game_lsp_statistics_get_controller_stats(&campaign_file.local_game_lsp);
@@ -692,7 +692,7 @@ bool game_lsp_submit_multiplayer_result(const s_game_results *source) {
  csstrnzcpy(file.start_of_file.name,"halo3 multiplayer",32);
  csstrnzcpy(file.author.build_name,"",16);
  file.author.build_identifier=0x100002e4fui64;
- csstrnzcpy(file.author.build_string,"11855.07.08.20.2317.halo3_ship", 28);
+ csstrnzcpy(file.author.build_string,"12070.08.09.05.2031.halo3_ship", 28);
  csstrnzcpy(file.author.author_name,"",16);
  game_lsp_statistics_copy_game_info(&file,results);
  game_lsp_statistics_fill_description(&file,results);

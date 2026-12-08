@@ -312,7 +312,7 @@ bool user_interface_networking_build_is_compatible(long type, long version, long
     break;
   }
   bool version_valid = type_matches && version >= minimum_version;
-  return version_valid && build <= 11855;
+  return version_valid && build <= 12070;
 }
 
 

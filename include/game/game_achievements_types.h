@@ -55,10 +55,43 @@ enum e_achievement
     _achievement_used_car_salesman,
     _achievement_we_re_in_for_some_chop,
 
+    // TU2 (12070): the map pack and Vidmaster achievements (online ids 0x3f..0x5c). Names from the title's
+    // achievement table; no script name refers to them (k_achievement_name_ids holds -1).
+    _achievement_vidmaster_annual,
+    _achievement_double_double,
+    _achievement_alas_poor_yorick,
+    _achievement_came_from_behind,
+    _achievement_defend_this,
+    _achievement_flag_dropped,
+    _achievement_road_rage,
+    _achievement_look_both_ways,
+    _achievement_hammer_time,
+    _achievement_pull,
+    _achievement_blades_of_fury,
+    _achievement_ghost_patrol,
+    _achievement_post_mortem,
+    _achievement_get_the_horns,
+    _achievement_awww_too_bad,
+    _achievement_killtacular,
+    _achievement_have_fun_respawning,
+    _achievement_save_this_film,
+    _achievement_delicious_brains,
+    _achievement_zombie_repeller,
+    _achievement_tank_dropper,
+    _achievement_assembly_skull,
+    _achievement_citadel_skull,
+    _achievement_heretic_skull,
+    _achievement_longshore_skull,
+    _achievement_orbital_skull,
+    _achievement_sandbox_skull,
+    _achievement_vidmaster_brainpan,
+    _achievement_vidmaster_lightswitch,
+    _achievement_vidmaster_7_on_7,
+
     k_number_of_achievements
 };
 
-typedef char game_achievements_count_check[(k_number_of_achievements == 49) ? 1 : -1];
+typedef char game_achievements_count_check[(k_number_of_achievements == 79) ? 1 : -1];
 
 // String identifiers indexed by e_achievement.
 extern "C" const long k_achievement_name_ids[k_number_of_achievements];

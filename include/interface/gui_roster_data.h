@@ -69,6 +69,9 @@ public:
         bool is_squad_leader;
         bool show_teams;
         long flags;
+        // TU2 (12070): set when the squad's game mode is multiplayer; picks which of the player's two ranks the row
+        // shows (string 0x10073 reads it). TU2-STAGE3: add_player_internal takes it as a new last argument; not set yet.
+        bool unknown_bool_160;
         long party_skill;
         long party_experience;
     };

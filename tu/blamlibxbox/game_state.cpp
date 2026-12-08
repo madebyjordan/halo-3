@@ -357,7 +357,7 @@ void game_state_initialize_for_new_map()
     game_state_initialize_scenario(&game_state_current_header()->scenario);
     game_state_current_header()->size = game_state_globals.header_size;
     csstrnzcpy(game_state_current_header()->scenario_name, g_cache_file_globals.header.scenario_path, 256);
-    csstrnzcpy(game_state_current_header()->build, "11855.07.08.20.2317.halo3_ship", 32);
+    csstrnzcpy(game_state_current_header()->build, "12070.08.09.05.2031.halo3_ship", 32);
     game_state_current_header()->checksum = crc_checksum_buffer(-1, &g_cache_file_globals.header.digest.hashes[2], sizeof(s_network_http_request_hash));
     memcpy(&game_state_current_header()->game_options, &tls_game_globals()->options, sizeof(game_options));
     game_state_globals.loaded_from_persistent_storage = false;

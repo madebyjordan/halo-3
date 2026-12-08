@@ -46,7 +46,7 @@ s_blf_chunk_author::s_blf_chunk_author()
 s_blf_chunk_content_header::s_blf_chunk_content_header()
 {
     header.setup('chdr', sizeof(*this), 9, 2);
-    build_number = 11855;
+    build_number = 12070;
     int slot_index = -1;
     if (global_scenario)
     {

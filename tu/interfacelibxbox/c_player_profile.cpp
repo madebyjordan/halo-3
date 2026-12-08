@@ -66,7 +66,7 @@
 // @address 0x494178 ?set_unknown_setting_9a@c_player_profile_interface@@QAAXF_N@Z
 // @address 0x4941e0 ?set_controller_crouch_lock_enabled@c_player_profile_interface@@QAAX_N0@Z
 // @address 0x494268 ?set_campaign_difficulty@c_player_profile_interface@@QAAXW4e_campaign_difficulty_level@@_N@Z
-// @address 0x4942d0 ?set_unknown_setting_c4@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x4942d0 ?set_hopper_rank@c_player_profile_interface@@QAAXJFJ_N@Z
 // @address 0x494358 ?get_player_appearance@c_player_profile_interface@@QAAXPAUs_player_appearance@@@Z
 // @address 0x494478 ?set_primary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
 // @address 0x4944e0 ?set_secondary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
@@ -362,10 +362,13 @@ void c_player_profile_interface::set_campaign_difficulty(e_campaign_difficulty_l
     }
 }
 
-void c_player_profile_interface::set_unknown_setting_c4(int value, bool dirty)
+// TU2 (12070): replaces TU0's set_unknown_setting_c4 at the same address.
+void c_player_profile_interface::set_hopper_rank(long index, short hopper_identifier, long rank_grade, bool dirty)
 {
-    dirty_or(dirty && value != last_played.unknown_setting_c4);
-    last_played.unknown_setting_c4 = value;
+    s_player_profile_hopper_rank *entry = &last_played.hopper_ranks[index];
+    dirty_or(dirty && ((unsigned short)entry->hopper_identifier != (unsigned short)hopper_identifier || entry->rank_grade != rank_grade));
+    entry->hopper_identifier = hopper_identifier;
+    entry->rank_grade = rank_grade;
 }
 
 // 0x47d3c0
@@ -616,13 +619,13 @@ void c_player_profile_interface::set_training_data(const s_player_training_profi
 
 extern "C" {
 // @address 0x829748 g_achievement_progress
-unsigned long g_achievement_progress[49];
+unsigned long g_achievement_progress[79];
 }
 
 
 static __forceinline unsigned long c_player_profile_get_achievement_value(long achievement)
 {
-    if ((unsigned long)achievement <= 48)
+    if ((unsigned long)achievement <= k_number_of_achievements - 1)
         return g_achievement_progress[achievement];
     return 0;
 }
@@ -631,7 +634,7 @@ static __forceinline unsigned long c_player_profile_get_achievement_value(long a
 long c_player_profile_interface::get_total_achievement_value() const
 {
     long total = 0;
-    for (long achievement = 0; achievement < 49; achievement++) {
+    for (long achievement = 0; achievement < k_number_of_achievements; achievement++) {
         if (gamer_has_achievement((e_controller_index)controller_index, (e_achievement)achievement))
             total += c_player_profile_get_achievement_value(achievement);
     }
@@ -651,7 +654,7 @@ static __forceinline bool c_player_profile_ui_controller_test_flag(long controll
 
 static __forceinline long c_player_profile_achievement_from_name(long name)
 {
-    for (long achievement = 0; achievement < 49; achievement++) {
+    for (long achievement = 0; achievement < k_number_of_achievements; achievement++) {
         if (k_achievement_name_ids[achievement] == name)
             return achievement;
     }
@@ -662,7 +665,7 @@ static __forceinline bool c_player_profile_gamer_has_achievement_by_name(e_contr
 {
     e_controller_index controller = controller_index;
     long achievement = c_player_profile_achievement_from_name(name);
-    if (achievement >= 0 && achievement < 49)
+    if (achievement >= 0 && achievement < k_number_of_achievements)
         return gamer_has_achievement(controller, (e_achievement)achievement);
     return false;
 }
@@ -849,7 +852,10 @@ void c_player_profile_interface::initialize_to_default_settings()
     set_unknown_bool_115(true, false);
     set_unknown_bool_116(true, false);
     set_campaign_difficulty_inline(_campaign_difficulty_level_easy, false);
-    set_unknown_setting_c4(-1, false);
+    for (long index = 0; index < 32; index++)
+        set_hopper_rank(index, -1, -1, false);
+    set_unknown_setting_210(0, false);
+    set_unknown_setting_214(0, false);
 }
 
 // 0x8a6f0

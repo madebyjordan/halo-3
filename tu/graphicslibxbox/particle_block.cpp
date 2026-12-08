@@ -1817,8 +1817,9 @@ const float *g_gpu_particle_default_constants = k_gpu_particle_default_constant_
 // @rdata 0x820246e0..0x8202471c
 // @address 0x246e0 g_xenon_profile_setting_ids
 extern "C" {
-const unsigned long g_xenon_profile_setting_ids[14] = {
+const unsigned long g_xenon_profile_setting_ids[15] = {   // TU2 (12070): 15, the per-playlist rank block second; TU0: 14
     XPROFILE_TITLE_SPECIFIC1,
+    XPROFILE_TITLE_SPECIFIC2,
     XPROFILE_OPTION_CONTROLLER_VIBRATION,
     XPROFILE_GAMER_YAXIS_INVERSION,
     XPROFILE_GAMERCARD_ZONE,

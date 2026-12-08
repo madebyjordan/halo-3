@@ -84,6 +84,13 @@ struct s_player_profile_campaign
     unsigned long campaign_map_completion[4];
 };
 
+// TU2 (12070): the rank and grade last shown for a playlist (rank * 4 + grade), one per profile slot.
+struct s_player_profile_hopper_rank
+{
+    short hopper_identifier;
+    long rank_grade;
+};
+
 struct s_player_profile_last_played
 {
     short last_network_game_hopper_played;
@@ -91,7 +98,8 @@ struct s_player_profile_last_played
     long last_variant_game_engine;
     long last_variant_played;
     e_campaign_difficulty_level campaign_difficulty;
-    int unknown_setting_c4;
+    // TU2 (12070): 32 per-playlist ranks at 0xc4..0x1c4. TU0 (11855) kept one rank_grade here (unknown_setting_c4).
+    s_player_profile_hopper_rank hopper_ranks[32];
 };
 
 struct s_player_profile_customization
@@ -159,7 +167,10 @@ class c_player_profile_interface { public:
     s_player_profile_last_played last_played;
     s_player_profile_customization customization;
     s_player_profile_voice_settings voice;
-    bool unknown_bool_114;
+    // TU2 (12070): two values saved after the per-playlist ranks (XPROFILE_TITLE_SPECIFIC2 0x108/0x10c).
+    long unknown_setting_210;
+    long unknown_setting_214;
+    bool unknown_bool_114;   // TU2 0x218; the name keeps the TU0 offset
     bool unknown_bool_115;
     bool unknown_bool_116;
     long gamer_region;
@@ -510,7 +521,9 @@ class c_player_profile_interface { public:
     void set_unknown_setting_9a(short value, bool dirty);
     void set_voice_output_setting(e_voice_output_setting value, bool dirty);
     void set_voice_mask(e_voice_mask value, bool dirty);
-    void set_unknown_setting_c4(int value, bool dirty);
+    void set_hopper_rank(long index, short hopper_identifier, long rank_grade, bool dirty);
+    __forceinline void set_unknown_setting_210(long value, bool dirty) { dirty_or(dirty && value != unknown_setting_210); unknown_setting_210 = value; }
+    __forceinline void set_unknown_setting_214(long value, bool dirty) { dirty_or(dirty && value != unknown_setting_214); unknown_setting_214 = value; }
     void set_unknown_setting_104(int value, bool dirty);
     void set_last_campaign_map_played_absolute_index(short index, bool notify);
     void set_player_model_choice(e_player_model_choice choice, bool dirty);
@@ -535,21 +548,26 @@ private:
     void dirty_or(bool force);
 };
 
-typedef char player_profile_size_check[(sizeof(void *) != 4 || ((sizeof(c_player_profile_interface) == 0x988) )) ? 1 : -1];
-typedef char player_profile_verify_task_offset_check[(offsetof(c_player_profile_interface, m_verify_task) == 0x140) ? 1 : -1];
+typedef char player_profile_size_check[(sizeof(void *) != 4 || ((sizeof(c_player_profile_interface) == 0xa88) )) ? 1 : -1];
+// 32-bit only: on 64-bit the task's vtable pointer aligns it to 0x248.
+typedef char player_profile_verify_task_offset_check[(sizeof(void *) != 4 || ((offsetof(c_player_profile_interface, m_verify_task) == 0x244))) ? 1 : -1];
 typedef char player_profile_read_retry_count_offset[(offsetof(c_player_profile_interface, profile_read_retry_count) == 0x4) ? 1 : -1];
 typedef char player_profile_read_retry_time_offset[(offsetof(c_player_profile_interface, profile_read_retry_time) == 0x8) ? 1 : -1];
 typedef char player_profile_map_unlocked_offset[(offsetof(c_player_profile_interface, campaign.campaign_map_unlocked) == 0x9c) ? 1 : -1];
 typedef char player_profile_custom_map_offset[(offsetof(c_player_profile_interface, last_played.last_custom_multiplayer_map_played) == 0xb4) ? 1 : -1];
-typedef char player_profile_voice_output_offset[(offsetof(c_player_profile_interface, voice.voice_output_setting) == 0xfc) ? 1 : -1];
-typedef char player_profile_gamer_region_offset[(offsetof(c_player_profile_interface, gamer_region) == 0x118) ? 1 : -1];
+typedef char player_profile_voice_output_offset[(offsetof(c_player_profile_interface, voice.voice_output_setting) == 0x1f8) ? 1 : -1];
+typedef char player_profile_gamer_region_offset[(offsetof(c_player_profile_interface, gamer_region) == 0x21c) ? 1 : -1];
 
 // Functions defined in tu/interfacelibxbox/c_player_profile.cpp that other units call.
 
 extern "C" void player_profile_set_global_value(long value);
 
-typedef char player_profile_xbox_voice_output_offset[(offsetof(c_player_profile_interface, voice.xbox_voice_output_setting) == 0x10c) ? 1 : -1];
-typedef char player_profile_xbox_voice_muted_offset[(offsetof(c_player_profile_interface, voice.xbox_voice_muted) == 0x110) ? 1 : -1];
-typedef char player_profile_following_settings_offset[(offsetof(c_player_profile_interface, unknown_bool_114) == 0x114) ? 1 : -1];
+typedef char player_profile_xbox_voice_output_offset[(offsetof(c_player_profile_interface, voice.xbox_voice_output_setting) == 0x208) ? 1 : -1];
+typedef char player_profile_xbox_voice_muted_offset[(offsetof(c_player_profile_interface, voice.xbox_voice_muted) == 0x20c) ? 1 : -1];
+typedef char player_profile_following_settings_offset[(offsetof(c_player_profile_interface, unknown_bool_114) == 0x218) ? 1 : -1];
+typedef char player_profile_hopper_ranks_offset[(offsetof(c_player_profile_interface, last_played.hopper_ranks) == 0xc4) ? 1 : -1];
+typedef char player_profile_customization_offset[(offsetof(c_player_profile_interface, customization) == 0x1c4) ? 1 : -1];
+typedef char player_profile_unknown_setting_210_offset[(offsetof(c_player_profile_interface, unknown_setting_210) == 0x210) ? 1 : -1];
+typedef char player_profile_training_data_offset[(offsetof(c_player_profile_interface, training_data) == 0x224) ? 1 : -1];
 
 #endif // INTERFACE_C_PLAYER_PROFILE_H

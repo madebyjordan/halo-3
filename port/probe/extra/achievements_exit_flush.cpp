@@ -27,9 +27,9 @@ void achievements_exit_flush()
 {
     for (unsigned long controller = 0; controller < 4; controller++) {
         const s_controller_achievements &pending = g_achievement_globals.controllers[controller];
-        XUSER_ACHIEVEMENT achievements[49];
+        XUSER_ACHIEVEMENT achievements[79];
         unsigned long count = 0;
-        for (unsigned long achievement = 0; achievement < 49; achievement++) {
+        for (unsigned long achievement = 0; achievement < 79; achievement++) {
             if ((pending.flags[achievement >> 5] & (1ul << (achievement & 31))) == 0)
                 continue;
             achievements[count].dwUserIndex = controller;

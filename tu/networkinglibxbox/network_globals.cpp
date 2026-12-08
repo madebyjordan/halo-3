@@ -982,7 +982,7 @@ void network_initialize()
                 guide->player_details_pending = 0;
                 guide->service_record_mode = 0;
                 XEnableGuestSignin(true);
-                g_storage_url_subdirectory.print("tracked%c%05u", '/', 11855);
+                g_storage_url_subdirectory.print("tracked%c%05u", '/', 12070);
             }
             if (success)
             {

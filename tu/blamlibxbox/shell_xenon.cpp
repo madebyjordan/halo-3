@@ -356,7 +356,7 @@ extern "C" unsigned char shell_initialize(long parameter) {
     strncpy(system_name, "unknown_system", sizeof(system_name));
     system_name[sizeof(system_name) - 1] = 0;
     netdebug_initialize("halo3",
-        "11855.07.08.20.2317.halo3_ship__cache_release", system_name);
+        "12070.08.09.05.2031.halo3_ship__cache_release", system_name);
     {
         c_thread_globals_lock lock(_inline_thread_globals_lock);
         global_preferences_init();

@@ -239,7 +239,7 @@ static __forceinline void logic_qos_reply_manager_status_initialize(s_network_sq
     status->protocol = 7;
     status->type = 5;
     status->flags = 0;
-    status->version = 11855;
+    status->version = 12070;
     status->state = 0;
 }
 // @tu0-address 0x3ece18 ?get_qos_status@c_squad_session_qos_reply_manager@@MAA_NPAUs_network_squad_status_data@@@Z

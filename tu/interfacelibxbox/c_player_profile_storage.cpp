@@ -83,8 +83,24 @@ struct s_storage_block_version15
     bool unknown_bool_115;
     bool unknown_bool_116;
     long campaign_difficulty;
-    long unknown_setting_c4;
+    long unused_128;   // TU0 (11855): unknown_setting_c4. TU2 (12070) leaves it 0 and ignores it on read.
     long reserved;
+};
+
+// TU2 (12070): the second title-specific setting (0x63e83ffe), the per-playlist ranks.
+struct s_storage_block_hopper_rank
+{
+    short hopper_identifier;
+    short pad;
+    long rank_grade;
+};
+struct s_storage_block_hopper_ranks
+{
+    long version;   // 0
+    long reserved;
+    s_storage_block_hopper_rank hopper_ranks[32];
+    long unknown_setting_210;
+    long unknown_setting_214;
 };
 #pragma pack(pop)
 
@@ -119,22 +135,28 @@ public:
     virtual void complete();
     long controller_index;
     XUSER_PROFILE_SETTING *settings;
+    long setting_count;   // TU2 (12070): 2
 };
 
 struct s_async_profile_io_storage {
     XUSER_READ_PROFILE_SETTING_RESULT *read_results_buffer;
     c_profile_read_overlapped_task *read_overlapped_task;
     c_profile_write_overlapped_task *write_overlapped_task;
-    XUSER_PROFILE_SETTING write_request;
+    XUSER_PROFILE_SETTING write_request[2];   // TU2 (12070): 2; TU0: 1
     s_storage_block_version15 write_storage;
+    s_storage_block_hopper_ranks write_storage_hopper_ranks;
 };
 typedef char profile_version15_size[(sizeof(s_storage_block_version15) == 0x130) ? 1 : -1];
 typedef char profile_version15_emblem_offset[(offsetof(s_storage_block_version15, emblem_info) == 0xcc) ? 1 : -1];
 typedef char profile_version15_voice_output_offset[(offsetof(s_storage_block_version15, voice_output_setting) == 0xe8) ? 1 : -1];
-typedef char profile_version15_unknown_setting_c4_offset[(offsetof(s_storage_block_version15, unknown_setting_c4) == 0x128) ? 1 : -1];
+typedef char profile_version15_unused_128_offset[(offsetof(s_storage_block_version15, unused_128) == 0x128) ? 1 : -1];
+typedef char profile_hopper_ranks_size[(sizeof(s_storage_block_hopper_ranks) == 0x110) ? 1 : -1];
+typedef char profile_hopper_ranks_210_offset[(offsetof(s_storage_block_hopper_ranks, unknown_setting_210) == 0x108) ? 1 : -1];
+typedef char profile_write_task_count_offset[(sizeof(void *) != 4 || ((offsetof(c_profile_write_overlapped_task, setting_count) == 0x10))) ? 1 : -1];
 typedef char profile_io_write_request_offset[(sizeof(void *) != 4 || ((offsetof(s_async_profile_io_storage, write_request) == 0x10))) ? 1 : -1];
-typedef char profile_io_write_storage_offset[(sizeof(void *) != 4 || ((offsetof(s_async_profile_io_storage, write_storage) == 0x38))) ? 1 : -1];
-typedef char profile_io_storage_size[(sizeof(void *) != 4 || ((sizeof(s_async_profile_io_storage) == 0x168))) ? 1 : -1];
+typedef char profile_io_write_storage_offset[(sizeof(void *) != 4 || ((offsetof(s_async_profile_io_storage, write_storage) == 0x60))) ? 1 : -1];
+typedef char profile_io_storage_size[(sizeof(void *) != 4 || ((sizeof(s_async_profile_io_storage) == 0x2a0))) ? 1 : -1];
+typedef char profile_io_hopper_ranks_offset[(sizeof(void *) != 4 || ((offsetof(s_async_profile_io_storage, write_storage_hopper_ranks) == 0x190))) ? 1 : -1];
 
 // @address 0x246e0 g_xenon_profile_setting_ids
 // @address 0x8b93d8 g_async_profile_io_storage
@@ -149,7 +171,7 @@ unsigned long c_profile_read_overlapped_task::start(void *overlapped)
 {
     unsigned long result;
     if (controller_get((e_controller_index)controller_index)->is_signed_in_to_machine())
-        result = XUserReadProfileSettings(title_id, controller_index, 14, g_xenon_profile_setting_ids,
+        result = XUserReadProfileSettings(title_id, controller_index, 15, g_xenon_profile_setting_ids,
             &buffer_size, results, (XOVERLAPPED *)overlapped);
     else
         result = 0x80004005;
@@ -171,7 +193,10 @@ static __forceinline unsigned long get_profile_read_buffer_size(e_controller_ind
     return buffer_size;
 }
 }
-// @tu0-address 0x4a4a20 ?success@c_profile_read_overlapped_task@@UAAXK@Z
+void player_profile_interface_apply_storage_blocks(c_player_profile_interface *profile, const void *const *blocks,
+    const unsigned long *blob_sizes, XUSER_READ_PROFILE_SETTING_RESULT *results, const unsigned long *setting_ids, long setting_count);
+// TU2 (12070): rewritten for two blocks; TU0 0x4a4a20.
+// @address 0x4bc0a0 ?success@c_profile_read_overlapped_task@@UAAXK@Z
 void c_profile_read_overlapped_task::success(unsigned long return_result)
 {
     c_player_profile_storage_scope_lock lock;
@@ -179,51 +204,48 @@ void c_profile_read_overlapped_task::success(unsigned long return_result)
         = (XUSER_READ_PROFILE_SETTING_RESULT *)profile_io_storage((e_controller_index)controller_index).read_results_buffer;
     profile_io_storage((e_controller_index)controller_index).read_results_buffer = 0;
     c_player_profile_interface *profile = controller_get((e_controller_index)controller_index)->get_player_profile_interface();
-    const s_storage_block_version15 *block = 0;
-    int blob_size = 0;
+    // TU2 (12070): two title-specific blocks, 0 = settings (0x63e83fff), 1 = per-playlist ranks (0x63e83ffe).
+    unsigned long blob_sizes[2] = { 0, 0 };
+    const void *blocks[2] = { 0, 0 };
+    bool found_blob[2] = { false, false };
+    bool valid_blob[2] = { false, false };
     bool no_settings = results->dwSettingsLen == 0;
-    bool valid_settings = results->dwSettingsLen >= 13;
-    bool found_blob = false;
-    bool valid_blob = false;
+    bool valid_settings = results->dwSettingsLen >= 14;
     bool previously_retrieved = profile->get_title_specific_settings_previously_retrieved();
     if (valid_settings)
         profile->set_unsafe_to_save(false);
     for (unsigned int index = 0; index < results->dwSettingsLen; ++index) {
         XUSER_PROFILE_SETTING *setting = &results->pSettings[index];
-        if (setting->dwSettingId == 0x63e83fff && setting->source == XSOURCE_TITLE && setting->data.type == XUSER_DATA_TYPE_BINARY) {
-            found_blob = true;
-            blob_size = setting->data.binary.cbData;
-            if (blob_size > 0) {
-                block = (const s_storage_block_version15 *)setting->data.binary.pbData;
-                if (block != 0)
-                    valid_blob = true;
+        long block_index;
+        if (setting->dwSettingId == XPROFILE_TITLE_SPECIFIC1)
+            block_index = 0;
+        else if (setting->dwSettingId == XPROFILE_TITLE_SPECIFIC2)
+            block_index = 1;
+        else
+            continue;
+        if (setting->source == XSOURCE_TITLE && setting->data.type == XUSER_DATA_TYPE_BINARY) {
+            blob_sizes[block_index] = setting->data.binary.cbData;
+            found_blob[block_index] = true;
+            if ((long)blob_sizes[block_index] > 0) {
+                blocks[block_index] = setting->data.binary.pbData;
+                if (blocks[block_index] != 0)
+                    valid_blob[block_index] = true;
                 else
-                    blob_size = 0;
+                    blob_sizes[block_index] = 0;
             }
-            break;
         }
     }
-    if (previously_retrieved && (!found_blob || !valid_blob))
+    if (previously_retrieved && (!found_blob[0] || !valid_blob[0]))
         profile->set_unsafe_to_save(true);
-    if (found_blob && !valid_blob)
+    bool blobs_valid = true;
+    for (long block_index = 0; block_index < 2; block_index++) {
+        if (found_blob[block_index] && !valid_blob[block_index])
+            blobs_valid = false;
+    }
+    if (!blobs_valid)
         profile->set_unsafe_to_save(true);
     if (valid_settings) {
-        bool initialized = false;
-        if (block) {
-            if ((unsigned int)blob_size >= sizeof(block->version) && block->version == 15 && (unsigned int)blob_size == sizeof(*block)) {
-                initialize_interface_with_xenon_global_gamercard_settings(block, profile);
-                initialized = true;
-            } else {
-                profile->set_unsafe_to_save(true);
-            }
-        }
-        const unsigned long *setting_ids = (const unsigned long *)g_xenon_profile_setting_ids;
-        if (initialized) {
-            profile->set_title_specific_settings_previously_retrieved(true);
-        } else {
-            player_profile_interface_apply_global_settings(profile, (const start_menu_settings_result *)results, setting_ids, 14);
-        }
-        player_profile_interface_apply_settings(profile, results, setting_ids);
+        player_profile_interface_apply_storage_blocks(profile, blocks, blob_sizes, results, g_xenon_profile_setting_ids, 15);
     } else if (no_settings) {
         profile->set_unsafe_to_save(true);
     } else {
@@ -272,7 +294,7 @@ unsigned long c_profile_write_overlapped_task::start(void *overlapped)
 {
     unsigned long result;
     if (controller_get((e_controller_index)controller_index)->is_signed_in_to_machine())
-        result = XUserWriteProfileSettings(controller_index, 1, settings, (XOVERLAPPED *)overlapped);
+        result = XUserWriteProfileSettings(controller_index, setting_count, settings, (XOVERLAPPED *)overlapped);
     else
         result = 0x80004005;
     return result;
@@ -349,7 +371,7 @@ void read_player_profile_interface_from_xenon_profile(e_controller_index control
     if (controller_index >= 0 && controller_index < 4) {
         if (!profile_io_storage(controller_index).read_results_buffer) {
             unsigned long title_id = 0;
-            unsigned long buffer_size = get_profile_read_buffer_size(controller_index, 14, g_xenon_profile_setting_ids);
+            unsigned long buffer_size = get_profile_read_buffer_size(controller_index, 15, g_xenon_profile_setting_ids);
             if (buffer_size > 0) {
                 c_player_profile_storage_scope_lock lock;
                 profile->set_async_io_busy(true);
@@ -360,7 +382,7 @@ void read_player_profile_interface_from_xenon_profile(e_controller_index control
                     profile_io_storage(controller_index).read_overlapped_task->initialize(title_id, controller_index,
                         profile_io_storage(controller_index).read_results_buffer, buffer_size);
                     if (!overlapped_task_start_internal(profile_io_storage(controller_index).read_overlapped_task,
-                        "..\\interface\\c_player_profile_storage.cpp", 1342)) {
+                        "..\\interface\\c_player_profile_storage.cpp", 687)) {
                         overlapped_free(profile_io_storage(controller_index).read_results_buffer);
                         profile_io_storage(controller_index).read_results_buffer = 0;
                         profile->set_async_io_busy(false);
@@ -493,7 +515,6 @@ void initialize_saved_game_block_from_profile_interface(const c_player_profile_i
     block->unknown_bool_115 = profile->unknown_bool_115;
     block->unknown_bool_116 = profile->unknown_bool_116;
     block->campaign_difficulty = profile->last_played.campaign_difficulty;
-    block->unknown_setting_c4 = profile->last_played.unknown_setting_c4;
 }
 
 
@@ -501,28 +522,91 @@ void initialize_saved_game_block_from_profile_interface(const c_player_profile_i
 void write_player_profile_interface_to_xenon_profile(e_controller_index controller_index, c_player_profile_interface *profile)
 {
     c_player_profile_storage_scope_lock lock;
-    XUSER_PROFILE_SETTING *request = &profile_io_storage(controller_index).write_request;
+    XUSER_PROFILE_SETTING *request = profile_io_storage(controller_index).write_request;
     s_storage_block_version15 *block = &profile_io_storage(controller_index).write_storage;
     initialize_saved_game_block_from_profile_interface(profile, block);
+    // TU2 (12070): the per-playlist ranks go out as a second setting.
+    s_storage_block_hopper_ranks *ranks = &profile_io_storage(controller_index).write_storage_hopper_ranks;
+    memset(ranks, 0, sizeof(*ranks));
+    ranks->version = 0;
+    ranks->reserved = 0;
+    for (long index = 0; index < 32; index++) {
+        ranks->hopper_ranks[index].rank_grade = profile->last_played.hopper_ranks[index].rank_grade;
+        ranks->hopper_ranks[index].hopper_identifier = profile->last_played.hopper_ranks[index].hopper_identifier;
+    }
+    ranks->unknown_setting_210 = profile->unknown_setting_210;
+    ranks->unknown_setting_214 = profile->unknown_setting_214;
     profile->set_async_io_busy(true);
-    request->source = XSOURCE_TITLE;
-    request->user.dwUserIndex = controller_index;
-    request->dwSettingId = 0x63e83fff;
-    request->data.type = XUSER_DATA_TYPE_BINARY;
-    request->data.binary.cbData = 0x130;
-    request->data.binary.pbData = (unsigned char *)block;
+    request[0].source = XSOURCE_TITLE;
+    request[0].user.dwUserIndex = controller_index;
+    request[0].dwSettingId = XPROFILE_TITLE_SPECIFIC1;
+    request[0].data.type = XUSER_DATA_TYPE_BINARY;
+    request[0].data.binary.cbData = sizeof(*block);
+    request[0].data.binary.pbData = (unsigned char *)block;
+    request[1].source = XSOURCE_TITLE;
+    request[1].user.dwUserIndex = controller_index;
+    request[1].dwSettingId = XPROFILE_TITLE_SPECIFIC2;
+    request[1].data.type = XUSER_DATA_TYPE_BINARY;
+    request[1].data.binary.cbData = sizeof(*ranks);
+    request[1].data.binary.pbData = (unsigned char *)ranks;
     c_profile_write_overlapped_task *write_task = profile_io_storage(controller_index).write_overlapped_task;
     write_task->controller_index = controller_index;
     write_task->settings = request;
+    write_task->setting_count = 2;
 #if !defined(_XBOX) || defined(__clang__)
-    if (overlapped_task_start_internal(profile_io_storage(controller_index).write_overlapped_task, "..\\interface\\c_player_profile_storage.cpp", 1404))
+    if (overlapped_task_start_internal(profile_io_storage(controller_index).write_overlapped_task, "..\\interface\\c_player_profile_storage.cpp", 758))
         profile->flags &= ~0x20ul;
     else
         profile->set_async_io_busy(false);
 #else
-    if (!overlapped_task_start_internal(profile_io_storage(controller_index).write_overlapped_task, "..\\interface\\c_player_profile_storage.cpp", 1404))
+    if (!overlapped_task_start_internal(profile_io_storage(controller_index).write_overlapped_task, "..\\interface\\c_player_profile_storage.cpp", 758))
         profile->set_async_io_busy(false);
 #endif
+}
+
+// TU2 (12070): applies the two title-specific blocks the read found, then the gamercard settings.
+// @address 0x4bcb40 player_profile_interface_apply_storage_blocks
+void player_profile_interface_apply_storage_blocks(c_player_profile_interface *profile, const void *const *blocks,
+    const unsigned long *blob_sizes, XUSER_READ_PROFILE_SETTING_RESULT *results, const unsigned long *setting_ids, long setting_count)
+{
+    bool initialized = false;
+    const s_storage_block_version15 *block = (const s_storage_block_version15 *)blocks[0];
+    if (block) {
+        if (blob_sizes[0] >= sizeof(block->version)) {
+            if (block->version == 15) {
+                if (blob_sizes[0] == sizeof(*block)) {
+                    initialize_interface_with_xenon_global_gamercard_settings(block, profile);
+                    initialized = true;
+                } else {
+                    profile->set_unsafe_to_save(true);
+                }
+            }
+        } else {
+            profile->set_unsafe_to_save(true);
+        }
+    }
+    if (initialized)
+        profile->set_title_specific_settings_previously_retrieved(true);
+    else
+        player_profile_interface_apply_global_settings(profile, (const start_menu_settings_result *)results, g_xenon_profile_setting_ids, 15);
+    const s_storage_block_hopper_ranks *ranks = (const s_storage_block_hopper_ranks *)blocks[1];
+    if (ranks) {
+        if (blob_sizes[1] >= 8) {
+            if (ranks->version == 0) {
+                if (blob_sizes[1] <= sizeof(*ranks)) {
+                    for (long index = 0; index < 32; index++)
+                        profile->set_hopper_rank(index, ranks->hopper_ranks[index].hopper_identifier, ranks->hopper_ranks[index].rank_grade, false);
+                    profile->set_unknown_setting_210(ranks->unknown_setting_210, false);
+                    profile->set_unknown_setting_214(ranks->unknown_setting_214, false);
+                } else {
+                    profile->set_unsafe_to_save(true);
+                }
+            }
+        } else {
+            profile->set_unsafe_to_save(true);
+        }
+    }
+    player_profile_interface_apply_settings(profile, results, g_xenon_profile_setting_ids);
 }
 
 // @address 0x4bd0b0 initialize_interface_with_xenon_global_gamercard_settings
@@ -660,7 +744,4 @@ void initialize_interface_with_xenon_global_gamercard_settings(const s_storage_b
         profile->dirty_or_from_gamercard(false);
         profile->last_played.campaign_difficulty = (e_campaign_difficulty_level)campaign_difficulty;
     }
-    long unknown_setting_c4 = block->unknown_setting_c4;
-    profile->dirty_or_from_gamercard(false);
-    profile->last_played.unknown_setting_c4 = unknown_setting_c4;
 }

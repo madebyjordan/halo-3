@@ -9,5 +9,5 @@ struct start_menu_settings_result
 };
 extern "C" void player_profile_interface_apply_global_settings(c_player_profile_interface *profile,
     const start_menu_settings_result *settings, const unsigned long *setting_ids, int count);
-extern "C" const unsigned long g_xenon_profile_setting_ids[14];
+extern "C" const unsigned long g_xenon_profile_setting_ids[15];
 #endif
