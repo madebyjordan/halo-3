@@ -5068,16 +5068,40 @@ extern "C" void unit_handle_synchronized_melee_damage(long unit_index, long dama
             }
             else
             {
-                bool unit_wins = unit->object.body_vitality >= target_unit->object.body_vitality;
-                if (unit_wins)
+                // TU2: from determinism version 2 on, two near-equal melees (vitality within 0.59) trade: both attack,
+                // neither survives. Version 1 (and 3) keep the retail rule; the higher vitality wins.
+                long determinism_version = game_globals->options.determinism_version;
+                bool compare_vitality = false;
+                if (determinism_version == 1 || determinism_version == 3)
                 {
-                    unit_survives = true;
-                    unit_attacks = true;
+                    compare_vitality = true;
                 }
-                else
+                else if (determinism_version == 2 || determinism_version > 3)
                 {
-                    target_survives = true;
-                    target_attacks = true;
+                    real vitality_difference = unit->object.body_vitality - target_unit->object.body_vitality;
+                    if (fabsf(vitality_difference) >= 0.59f)
+                    {
+                        compare_vitality = true;
+                    }
+                    else
+                    {
+                        unit_attacks = true;
+                        target_attacks = true;
+                    }
+                }
+                if (compare_vitality)
+                {
+                    bool unit_wins = unit->object.body_vitality >= target_unit->object.body_vitality;
+                    if (unit_wins)
+                    {
+                        unit_survives = true;
+                        unit_attacks = true;
+                    }
+                    else
+                    {
+                        target_survives = true;
+                        target_attacks = true;
+                    }
                 }
             }
             if (unit_survives)

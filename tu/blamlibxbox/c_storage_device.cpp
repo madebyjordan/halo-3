@@ -25,6 +25,8 @@
 #include "interface/controller_types.h"
 #include "interface/controller_state_flags.h"
 #include "saved_games/storage_device_xdk.h"
+#include "saved_games/game_state_xenon_types.h"
+#include "cache/cache_files_windows_paths.h"
 class c_storage_device;
 
 #include "cseries/async_xoverlapped_types.h"
@@ -116,6 +118,13 @@ void c_storage_device::storage_device_selection_succeeded(unsigned long return_r
         long written;
         wchar_string_to_ascii_string(name, ascii_name, 128, &written);
         g_content_catalogue_globals.catalogues[get_controller_index()].begin_enumeration();
+        // TU2: the new storage device may hold maps that failed before, so forget the failures of maps
+        // that live outside the map directory
+        for (long index = 0; index < NUMBEROF(xenon_game_state_globals.failed_maps); index++) {
+            s_failed_map *failed_map = &xenon_game_state_globals.failed_maps[index];
+            if (cache_files_windows_is_external_map_path(failed_map->name.m_string))
+                memset(failed_map, 0, sizeof(*failed_map));
+        }
     }
 }
 

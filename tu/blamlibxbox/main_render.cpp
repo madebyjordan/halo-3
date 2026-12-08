@@ -53,6 +53,7 @@
 #include "scenario/scenario_pvs_types.h"
 #include "multithreading/synchronized_value.h"
 #include "rasterizer/rasterizer_main.h"
+#include "cseries/global_real_argb_colors.h"
 #include "render/render_water.h"
 #include "render/render_water_globals.h"
 #include "scenario/scenario_lightmap_definitions.h"
@@ -1017,6 +1018,19 @@ static __forceinline bool main_render_pregame_frame_has_text(e_main_pregame_fram
 static __forceinline bool main_render_bink_active()
 {
     return bink_globals.active && bink_globals.enabled;
+}
+
+// TU2 (12070), guessed name. main_loop_enter draws one frame of the user interface windows over black, inside its own
+// render lock, before the render threads start.
+// @address 0x21d980 main_render_user_interface_blank_frame
+extern "C" void main_render_user_interface_blank_frame(void)
+{
+    c_fullscreen_view view;
+    view.setup_camera(NULL);
+    c_view::begin(&view);
+    c_fullscreen_view::render_blank_frame(&global_real_argb_colors[_real_argb_black].rgb);
+    view.render();
+    c_view::end();
 }
 
 // @address 0x21da70 ?main_render_pregame@@YAXW4e_main_pregame_frame@@PBD@Z

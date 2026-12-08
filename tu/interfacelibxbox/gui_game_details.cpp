@@ -971,7 +971,7 @@ void c_gui_game_details::initialize_datasource()
         memcpy(configuration, &details->players[i].configuration, sizeof(*configuration));
         roster
             ->add_player_internal(c_gui_roster_data::_player_row_player, -1, &details->players[i].identifier,
-                (const s_player_configuration *)configuration, k_no_controller, c_gui_roster_data::_voice_not_talking, 0, false);
+                (const s_player_configuration *)configuration, k_no_controller, c_gui_roster_data::_voice_not_talking, 0, false, false);
       }
       add_datasource(roster);
     } else {

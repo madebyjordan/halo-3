@@ -977,9 +977,10 @@ extern "C" void game_options_initialize_default(game_options *options)
     options->campaign_id = _campaign_id_none;
     options->map_id = _map_id_none;
 
+    // TU2: games start at the network configuration's determinism version instead of 1.
     long *p = &options->determinism_version;
     if (p != 0)
-        *p = 1;
+        *p = g_network_configuration.determinism_version;
 
     transport_secure_random(8, options->random_data);
     options->random_seed = 0x78a8;
@@ -2037,8 +2038,7 @@ extern "C" void game_record_campaign_completion(void)
         c_player_profile_interface *profile = controller->get_player_profile_interface();
         if (first_insertion_point)
         {
-            if (difficulty > 0)
-                campaign_metagame_grant_map_achievement(controller_index, options->map_id);
+            campaign_metagame_grant_map_achievement(controller_index, options->map_id, difficulty); // TU2: checks difficulty itself
             profile->set_unknown_level_flag_40(campaign_game_mode, map_index, (e_campaign_difficulty_level)difficulty, true, true);
             if (game_won_controller_signed_in(controller))
             {

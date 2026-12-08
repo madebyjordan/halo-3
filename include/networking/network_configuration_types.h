@@ -130,6 +130,11 @@ struct s_network_configuration_map_entry
 {
     long map_id;
     long map_status;
+    // TU2 (guessed names): which map pack the map comes in, an index into
+    // s_network_configuration::map_pack_package_names (-1 for disc maps), and the pack's kind
+    // (levels_get_multiplayer_map_ids tests it against 2).
+    long map_pack_index;
+    long map_pack_type;
 };
 
 struct s_online_lsp_configuration
@@ -364,6 +369,10 @@ struct s_network_configuration
     long skill_level_experience_thresholds[k_network_configuration_skill_level_count];
     long rank_grade_thresholds[56];
     long rank_experience_thresholds[14];
+    // TU2 (guessed names): a second pair of rank tables laid out like the two above. TU2's player class
+    // check and the NEW 0x2b8cb8 rank code read rank_experience_thresholds_v2 instead of the old table.
+    long rank_grade_thresholds_v2[56];
+    long rank_experience_thresholds_v2[14];
     char disable_game;
     char custom_games_disabled;
     long alpha_locked_down;
@@ -372,9 +381,21 @@ struct s_network_configuration
     long crash_minidump_mode;
     s_online_lsp_configuration online_lsp;
     s_network_configuration_map_entry map_table[32];
+    // TU2 (guessed name): 42-character content package names of the map packs, picked by
+    // s_network_configuration_map_entry::map_pack_index.
+    char map_pack_package_names[16][128];
     bool allow_mismatched_peer_properties;
     bool require_matching_peer_properties;
     char disallow_cross_language_coop;
+    // TU2 (guessed names). Set: either party's latency preference applies the latency limit (TU0 behaviour);
+    // clear: a searcher asking for low latency is turned away by a gatherer that did not.
+    bool matchmaking_latency_preference_from_either_party;
+    // Set: the campaign four-player achievement can be granted (campaign_metagame_set_profile_bit_and_grant_achievement).
+    bool campaign_four_player_achievement_enabled;
+    // Determinism version (TU0 hard-coded 1): game options start at determinism_version, saved films must be
+    // inside [determinism_compatible_version, determinism_version], and each peer reports both in its peer properties.
+    long determinism_version;
+    long determinism_compatible_version;
 };
 
 typedef char network_configuration_betrayal_decay_offset[(offsetof(s_network_configuration, betrayal_decay_interval) == 0x1310) ? 1 : -1];
@@ -402,7 +423,7 @@ typedef char network_configuration_simulation_join_offset[(offsetof(s_network_co
 typedef char network_configuration_simulation_queue_offset[(offsetof(s_network_configuration, simulation_queue_allocated_bytes_limit) == 0x46c) ? 1 : -1];
 typedef char network_configuration_friendly_assist_amount_offset[
     (offsetof(s_network_configuration, friendly_assist_amount) == 0x1320) ? 1 : -1];
-typedef char network_configuration_size[(sizeof(s_network_configuration) == 0x1648) ? 1 : -1];
+typedef char network_configuration_size[(sizeof(s_network_configuration) == 0x206c) ? 1 : -1];
 typedef char network_configuration_bandwidth_size[(sizeof(s_bandwidth_configuration) == 0x13c) ? 1 : -1];
 typedef char network_configuration_bandwidth_offset[(offsetof(s_network_configuration, bandwidth) == 0x0c) ? 1 : -1];
 typedef char network_configuration_flip_offset[(offsetof(s_network_configuration, event_relevance)
@@ -438,7 +459,7 @@ typedef char network_configuration_records_offset[(offsetof(s_network_configurat
 typedef char network_configuration_supercombine_offset[(offsetof(s_network_configuration, supercombine_minimum_time) == 0xdb4) ? 1 : -1];
 typedef char network_configuration_replication_limit_offset[(offsetof(s_network_configuration, replication_request_limit) == 0xdec) ? 1 : -1];
 typedef char network_configuration_theater_offset[(offsetof(s_network_configuration, maximum_theater_player_count) == 0x1330) ? 1 : -1];
-typedef char network_configuration_alpha_offset[(offsetof(s_network_configuration, alpha_locked_down) == 0x1520) ? 1 : -1];
+typedef char network_configuration_alpha_offset[(offsetof(s_network_configuration, alpha_locked_down) == 0x1638) ? 1 : -1];
 typedef char network_configuration_join_host_offset[(offsetof(s_network_configuration, join_host_timeout) == 0x238) ? 1 : -1];
 typedef char network_configuration_user_file_offset[(offsetof(s_network_configuration, user_file_timeout_msec) == 0x3c8) ? 1 : -1];
 typedef char network_configuration_position_relevance_offset[(offsetof(s_network_configuration, position_relevance) == 0x3fc) ? 1 : -1];
@@ -472,7 +493,7 @@ typedef char network_configuration_player_respawn_delay_offset[(offsetof(s_netwo
 typedef char network_configuration_skill_thresholds_offset[(offsetof(s_network_configuration, skill_level_experience_thresholds) == 0x133c) ? 1 : -1];
 typedef char network_configuration_rank_grades_offset[(offsetof(s_network_configuration, rank_grade_thresholds) == 0x1404) ? 1 : -1];
 typedef char network_configuration_rank_thresholds_offset[(offsetof(s_network_configuration, rank_experience_thresholds) == 0x14e4) ? 1 : -1];
-typedef char network_configuration_map_table_offset[(offsetof(s_network_configuration, map_table) == 0x1544) ? 1 : -1];
+typedef char network_configuration_map_table_offset[(offsetof(s_network_configuration, map_table) == 0x165c) ? 1 : -1];
 
 typedef char network_configuration_control_growth_offset[(offsetof(s_network_configuration, control_growth_base) == 0x3e8) ? 1 : -1];
 typedef char network_configuration_control_recover_offset[(offsetof(s_network_configuration, control_recover_time) == 0x3f8) ? 1 : -1];
@@ -750,8 +771,20 @@ typedef char network_configuration_network_heap_large_size_offset[(offsetof(s_ne
 typedef char network_configuration_network_heap_small_size_offset[(offsetof(s_network_configuration, network_heap_small_size) == 0x1328) ? 1 : -1];
 typedef char network_configuration_allow_matchmaking_abort_interval_msec_offset[
     (offsetof(s_network_configuration, allow_matchmaking_abort_interval_msec) == 0x132c) ? 1 : -1];
-typedef char network_configuration_disable_game_offset[(offsetof(s_network_configuration, disable_game) == 0x151c) ? 1 : -1];
-typedef char network_configuration_custom_games_disabled_offset[(offsetof(s_network_configuration, custom_games_disabled) == 0x151d) ? 1 : -1];
-typedef char network_configuration_disallow_cross_language_coop_offset[(offsetof(s_network_configuration, disallow_cross_language_coop) == 0x1646) ? 1 : -1];
+typedef char network_configuration_disable_game_offset[(offsetof(s_network_configuration, disable_game) == 0x1634) ? 1 : -1];
+typedef char network_configuration_custom_games_disabled_offset[(offsetof(s_network_configuration, custom_games_disabled) == 0x1635) ? 1 : -1];
+typedef char network_configuration_disallow_cross_language_coop_offset[(offsetof(s_network_configuration, disallow_cross_language_coop) == 0x205e) ? 1 : -1];
+typedef char network_configuration_map_entry_size[(sizeof(s_network_configuration_map_entry) == 0x10) ? 1 : -1];
+typedef char network_configuration_rank_grades_v2_offset[(offsetof(s_network_configuration, rank_grade_thresholds_v2) == 0x151c) ? 1 : -1];
+typedef char network_configuration_rank_thresholds_v2_offset[(offsetof(s_network_configuration, rank_experience_thresholds_v2) == 0x15fc) ? 1 : -1];
+typedef char network_configuration_map_pack_names_offset[(offsetof(s_network_configuration, map_pack_package_names) == 0x185c) ? 1 : -1];
+typedef char network_configuration_allow_mismatched_offset[(offsetof(s_network_configuration, allow_mismatched_peer_properties) == 0x205c) ? 1 : -1];
+typedef char network_configuration_latency_preference_offset[
+    (offsetof(s_network_configuration, matchmaking_latency_preference_from_either_party) == 0x205f) ? 1 : -1];
+typedef char network_configuration_four_player_achievement_offset[
+    (offsetof(s_network_configuration, campaign_four_player_achievement_enabled) == 0x2060) ? 1 : -1];
+typedef char network_configuration_determinism_version_offset[(offsetof(s_network_configuration, determinism_version) == 0x2064) ? 1 : -1];
+typedef char network_configuration_determinism_compatible_version_offset[
+    (offsetof(s_network_configuration, determinism_compatible_version) == 0x2068) ? 1 : -1];
 
 #endif

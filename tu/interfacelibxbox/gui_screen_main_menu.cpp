@@ -238,7 +238,9 @@ void c_main_menu_screen_widget::update_main_menu()
         if (this->m_datasource[i]->get_name() == _main_menu_string_main_menu) {
             c_gui_data *menu = this->m_datasource[i];
             if (menu) {
-                has_storage = (gui_screen_main_menu_find_resume_controller(k_no_controller, 0) != k_no_controller);
+                // TU2 (12070) 0x4c0590: the alternate title (Mythic) never offers Resume Campaign.
+                has_storage = !g_user_interface_is_alternate_title &&
+                    (gui_screen_main_menu_find_resume_controller(k_no_controller, 0) != k_no_controller);
                 menu->clear_disabled_elements();
                 if (has_storage)
                     menu->set_disabled_element(_main_menu_string_name, _main_menu_string_start_new_campaign);
@@ -262,7 +264,8 @@ void c_main_menu_screen_widget::update_main_menu()
             break;
         }
     }
-    c_gui_widget *child = this->get_child_widget(_gui_list_widget, _main_menu_string_main_menu);
+    // TU2 (12070) 0x4c0590: skipped on the alternate title (Mythic).
+    c_gui_widget *child = g_user_interface_is_alternate_title ? 0 : this->get_child_widget(_gui_list_widget, _main_menu_string_main_menu);
     if (child) {
         c_gui_widget *target = gui_widget_find_child_by_name(child, 5);
         if (target) {
@@ -319,6 +322,9 @@ void c_main_menu_screen_widget::update(unsigned long current_milliseconds)
         memcpy(this->block, identifiers, sizeof(identifiers));
         dirty = true;
     }
+    // TU2-STAGE3 (ui-lobby) DEFERRED: TU2 (12070) 0x4c0820 calls 0x4c14d0 here (pump the motd_popup.bin download)
+    // and 0x4c15e8 before the display-group update below (post the MOTD popup screen 0x10005). The MOTD popup
+    // feature is not ported yet; see D:/data/halo3/tu2/stage3/notes/ui-lobby.md.
 
     if (gui_screen_main_menu_signed_in_count() != g_main_menu_last_active_count ||
         gui_screen_main_menu_persistent_mask() != g_main_menu_last_persistent_mask ||
@@ -371,7 +377,7 @@ void c_main_menu_screen_widget::update(unsigned long current_milliseconds)
     }
     if (dirty)
         this->c_main_menu_screen_widget::update_main_menu();
-    if (this->m_catalogues_busy) {
+    if (this->m_catalogues_busy && !g_user_interface_is_alternate_title) { // TU2 (12070) 0x4c0820: not on Mythic
         c_gui_widget *child = this->get_child_widget(_gui_list_widget, _main_menu_string_main_menu);
         if (child) {
             c_gui_widget *target = gui_widget_find_child_by_name(child, 5);

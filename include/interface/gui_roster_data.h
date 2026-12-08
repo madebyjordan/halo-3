@@ -36,6 +36,7 @@ enum e_roster_data_column
     _roster_data_column_state = 0x103cb,
     _roster_data_column_disabled = 0x103d7,
     _roster_data_column_bungienet_user = 0x103da,
+    _roster_data_column_matchmaking = 0x10073, // TU2 (12070)
 };
 
 class c_gui_roster_data : public c_gui_ordered_data {
@@ -69,9 +70,9 @@ public:
         bool is_squad_leader;
         bool show_teams;
         long flags;
-        // TU2 (12070): set when the squad's game mode is multiplayer; picks which of the player's two ranks the row
-        // shows (string 0x10073 reads it). TU2-STAGE3: add_player_internal takes it as a new last argument; not set yet.
-        bool unknown_bool_160;
+        // TU2 (12070): set when the squad's UI game mode is matchmaking (_gui_game_mode_matchmaking). Read back as the
+        // "matchmaking" column (0x10073), and picks which of the player's two ranks the rank column shows.
+        bool matchmaking;
         long party_skill;
         long party_experience;
     };
@@ -91,7 +92,8 @@ protected:
     virtual long get_current_item_count_internal();
     s_player_row *add_player_internal(e_player_row_type row_type, long player_index,
         const s_player_identifier *identifier, const s_player_configuration *configuration,
-        e_controller_index controller, e_voice_talking_state voice, long flags, bool use_team_overrides);
+        e_controller_index controller, e_voice_talking_state voice, long flags, bool use_team_overrides,
+        bool matchmaking);
     void update_matchmaking_slots(void);
     long m_wanted_player_slot_count;
     long m_party_player_slot_count;

@@ -19,7 +19,7 @@ struct s_saved_film_playback;
 struct s_file_reference;
 extern "C" long D3DDevice_IsFencePending(long fence);
 extern "C" void saved_film_encode_screenshot_header(char *buffer, long size, e_controller_index controller, long content_type,
-    const wchar_t *title, const wchar_t *description, __int64 length, long flags);
+    const wchar_t *title, const wchar_t *description, __int64 length, long flags, const void *camera_data);
 extern "C" long saved_film_initialize_upload(s_saved_film_playback *playback, e_controller_index controller, long content_index,
     const s_file_reference *source, unsigned __int64 game_instance);
 
@@ -34,7 +34,8 @@ struct D3DBaseTexture;
 extern "C" {
 long XGSetTextureHeader(unsigned long, unsigned long, unsigned long, long, long, long, long, long, long, D3DBaseTexture *, long *, long *);
 unsigned char main_screenshot_start_capture(
-    long width, long height, unsigned long texture_width, unsigned long texture_height, void *buffer, long buffer_size, long volatile *lock);
+    long width, long height, unsigned long texture_width, unsigned long texture_height, void *buffer, long buffer_size,
+    void *camera_data, long volatile *lock);
 
 }
 

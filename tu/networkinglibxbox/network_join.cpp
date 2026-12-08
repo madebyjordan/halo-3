@@ -618,7 +618,10 @@ extern "C" unsigned char network_join_is_busy(void)
 {
   unsigned long busy_catalogue_mask;
   unsigned char result = network_join_test_catalogues_busy(&busy_catalogue_mask);
-  return result | network_join_globals_idle();
+  // TU2: joining also waits while the level enumeration still has info or DLC files to read.
+  const s_levels_globals *levels = &network_join_levels_globals();
+  bool levels_busy = levels->enumerate_info_files || levels->enumerate_dlc_files || network_join_globals_idle();
+  return result | levels_busy;
 }
 
 static __forceinline const c_storage_device *network_join_storage_device_get(unsigned long controller_index)

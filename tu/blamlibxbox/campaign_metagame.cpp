@@ -116,6 +116,10 @@ struct e_game_results_damage_type_description;
 #include "ai/dialogue_event.h"
 #include "game/game_globals_inline.h"
 #include "game/game_time_inline.h"
+#include "game/player_in_game_iterator.h"
+#include "units/vehicles.h"
+#include "networking/network_configuration.h"
+#include "networking/network_configuration_types.h"
 
 enum { _string_id_multiplier_default = 0x105b6 };
 
@@ -212,9 +216,38 @@ void campaign_metagame_update_object_score(long object_index, short score_delta)
 
 // @address 0x2bbf50 ?game_grant_achievement_to_local_player@@YAXW4e_controller_index@@W4e_achievement@@_N@Z
 
-// @address 0x2284b0 campaign_metagame_grant_map_achievement
-extern "C" void campaign_metagame_grant_map_achievement(long player_index, long key)
+// TU2 (12070), guessed name: Vidmaster Annual, finishing Halo on Legendary in four-player co-op with the
+// Iron skull on and all four players riding vehicles of type 3 (needs the network configuration's switch).
+// @address 0x228398 campaign_metagame_try_and_grant_vidmaster_annual
+static void campaign_metagame_try_and_grant_vidmaster_annual(long controller_index, long difficulty)
 {
+    if (difficulty != _campaign_difficulty_level_legendary || players_get_active_and_in_game_count(false) != 4)
+        return;
+    if (!g_network_configuration.campaign_four_player_achievement_enabled)
+        return;
+    if (!(tls_game_globals()->options.primary_skulls & 1))
+        return;
+    long riding_player_count = 0;
+    c_player_in_game_iterator iterator;
+    iterator.begin();
+    while (iterator.next())
+    {
+        player_datum *player = (player_datum *)iterator.get_datum();
+        if (player->unit_index == -1)
+            continue;
+        long parent_index = object_get_ultimate_parent(player->unit_index);
+        if (object_header_get(parent_index)->object_type == _object_type_vehicle && vehicle_get_type(parent_index) == 3)
+            riding_player_count++;
+    }
+    if (riding_player_count == 4)
+        game_grant_achievement_to_local_player((e_controller_index)controller_index, _achievement_vidmaster_annual, false);
+}
+
+// @address 0x2284b0 campaign_metagame_grant_map_achievement
+extern "C" void campaign_metagame_grant_map_achievement(long player_index, long key, long difficulty)
+{
+    if (difficulty <= 0)
+        return;
     struct s_achievement_pair {
         long key;
         long achievement;
@@ -226,8 +259,11 @@ extern "C" void campaign_metagame_grant_map_achievement(long player_index, long 
     for (unsigned long i = 0; i < 9; i++) {
         if (pairs[i].key == key) {
             long achievement = pairs[i].achievement;
-            if (achievement != -1)
-                game_grant_achievement_to_local_player((e_controller_index)player_index, (e_achievement)achievement, false);
+            if (achievement == -1)
+                return;
+            game_grant_achievement_to_local_player((e_controller_index)player_index, (e_achievement)achievement, false);
+            if (key == 0xc30) // TU2: Halo, the last level
+                campaign_metagame_try_and_grant_vidmaster_annual(player_index, difficulty);
             return;
         }
     }

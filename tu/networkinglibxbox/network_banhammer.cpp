@@ -59,6 +59,11 @@
 #include "networking/network_time_access.h"
 #include "interface/controller_inline.h"
 #include "interface/gui_screens/start_menu/gui_start_menu_hq_transfers_item_selected.h"
+#include "interface/user_interface_squad_session.h"
+#include "networking/online/online_managed_session_access.h"
+#include "networking/online/online_url_name_globals.h"
+#include "networking/session/network_session_class.h"
+#include "networking/logic/life_cycle/life_cycle_manager.h"
 #include "networking/network_configuration_types.h"
 #include "networking/network_configuration.h"
 #include "cseries/crt_xdk.h"
@@ -111,6 +116,7 @@ struct s_banhammer_file_entry
 {
     unsigned __int64 requester_xuid;
     long slot;
+    short transfer_type; // TU2 (guessed name): was padding; only types 0, 1, 2 and 4 are queued for download
     unsigned __int64 xuid;
     wchar_t name[16];
     long file_type;
@@ -154,6 +160,7 @@ struct s_banhammer_message_chunk
 
 typedef char banhammer_file_entry_size[(sizeof(s_banhammer_file_entry) == 0x50) ? 1 : -1];
 typedef char banhammer_file_entry_xuid_offset[(offsetof(s_banhammer_file_entry, xuid) == 0x10) ? 1 : -1];
+typedef char banhammer_file_entry_transfer_type_offset[(offsetof(s_banhammer_file_entry, transfer_type) == 0xc) ? 1 : -1];
 typedef char banhammer_ban_chunk_entries_offset[(offsetof(s_banhammer_ban_chunk, entries) == 8) ? 1 : -1];
 typedef char banhammer_ban_upload_size[(sizeof(s_banhammer_ban_upload) == 0x40) ? 1 : -1];
 typedef char banhammer_ban_upload_flags_offset[(offsetof(s_banhammer_ban_upload, player_flags) == 4) ? 1 : -1];
@@ -458,6 +465,67 @@ void network_banhammer_report_on_cheaters(void)
     }
 }
 
+// A guest xuid: online type 9 with a guest number in the top halfword.
+static __forceinline bool network_banhammer_xuid_is_guest(unsigned __int64 xuid)
+{
+    unsigned short type = (unsigned short)(xuid >> 48);
+    return (type & 0xF) == 9 && (type & 0xC0) != 0;
+}
+
+static __forceinline bool network_banhammer_session_is_online(const c_network_session *session)
+{
+    return !session->disconnected() && session->established() && session->session_class() != _network_session_class_offline;
+}
+
+// @address 0x3ea550 network_banhammer_update_banned_sessions
+// TU2, guessed name; network_update calls it after network_banhammer_report_on_cheaters. A signed-in, non-guest
+// controller holding ban type 8 may not stay in an online squad or group session: in the pre-game lobby (or with
+// no life cycle state) the squad session is made offline and re-created with us as host, otherwise the squad is left.
+extern "C" void network_banhammer_update_banned_sessions(void)
+{
+    for (e_controller_index controller_index = _controller0; controller_index != -1; controller_index = next_controller(controller_index))
+    {
+        c_controller_interface *controller = controller_get(controller_index);
+        if (!controller->is_signed_in_to_machine() && !controller->is_unsigned_in_user())
+            continue;
+        if (network_banhammer_xuid_is_guest(network_banhammer2_get_player_xuid(controller)))
+            continue;
+        if (!TEST_BIT(network_banhammer_get_controller_ban_flags(controller_index), 8))
+            continue;
+
+        s_life_cycle_globals *life_cycle = network_life_cycle_globals_get();
+        bool in_online_session = false;
+        if (life_cycle->initialized)
+        {
+            c_network_session *squad_session = life_cycle->manager.m_active_squad_session;
+            if (network_banhammer_session_is_online(squad_session))
+                in_online_session = true;
+            c_network_session *group_session = life_cycle->manager.m_group_session;
+            if (network_banhammer_session_is_online(group_session))
+                in_online_session = true;
+        }
+        if (!in_online_session)
+            continue;
+
+        e_life_cycle_state state = life_cycle->initialized ? life_cycle->manager.get_current_state() : _life_cycle_state_none;
+        if (state == _life_cycle_state_leaving)
+            continue;
+        if (state != _life_cycle_state_none && state != _life_cycle_state_pre_game)
+        {
+            user_interface_leave_squad(0);
+            continue;
+        }
+        c_network_session *session = 0;
+        if (network_life_cycle_try_and_get_squad_session(&session)
+            && session->established() && session->session_class() != _network_session_class_offline)
+        {
+            session->m_session_class = _network_session_class_offline;
+            online_session_get(session->managed_session_index())->flags |= 1 << 3;
+            session->disband_and_reestablish_as_host(false);
+        }
+    }
+}
+
 // session types for find_cheaters_in_current_session and 0x46da20
 
 // @address 0x401a88 network_banhammer_test_local_player_xuids
@@ -623,6 +691,8 @@ static __forceinline long network_banhammer7_simple_get_data(c_http_blf_simple_d
     long size;
     const char *data;
     long result;
+    // TU2 polls the downloader once more before reading it.
+    downloader->buffer_downloader()->get_data();
     size = 0;
     data = 0;
     result = downloader->get_data(&data, &size);
@@ -695,6 +765,22 @@ static __forceinline unsigned __int64 network_banhammer7_player_xuid_get(
         result = slots.users[user_index].configuration.client.xuid;
     return result;
 }
+// @address 0x3e9270 network_banhammer_get_activity_gamepad_state
+// TU2, guessed name: the triggers as they are, every button frame and millisecond count as 0 or 1, sticks cleared.
+static void network_banhammer_get_activity_gamepad_state(const gamepad_state *gamepad, gamepad_state *state)
+{
+    memset(state, 0, sizeof(*state));
+    state->trigger[0] = gamepad->trigger[0];
+    state->trigger[1] = gamepad->trigger[1];
+    state->trigger_threshold[0] = gamepad->trigger_threshold[0];
+    state->trigger_threshold[1] = gamepad->trigger_threshold[1];
+    for (long button = 0; button < 16; button++)
+    {
+        state->button_frames[button] = gamepad->button_frames[button] != 0;
+        state->button_milliseconds[button] = gamepad->button_milliseconds[button] != 0;
+    }
+}
+
 // @address 0x3e9478 ?network_banhammer_update_controllers@@YAXXZ
 void network_banhammer_update_controllers()
 {
@@ -746,15 +832,22 @@ void network_banhammer_update_controllers()
         const gamepad_state *gamepad = network_banhammer2_input_get_gamepad_state((short)controller_index);
         if (gamepad != 0)
         {
-            memcpy(&state, gamepad, sizeof(state));
-            network_banhammer2_csmemset_short(&state.sticks, 0, 4);
+            // TU2: activity compares a digital snapshot (held or not) instead of raw frame and millisecond counts,
+            // and both stored states are now updated when they change (TU0 never stored them).
+            network_banhammer_get_activity_gamepad_state(gamepad, &state);
             if (memcmp(&controller_data->activity_gamepad_state, &state, sizeof(state)) != 0)
+            {
+                memcpy(&controller_data->activity_gamepad_state, &state, sizeof(state));
                 controller_data->last_activity_time = network_banhammer7_time_get(time_globals);
+            }
 
             gamepad_state session_state = {0};
             memcpy(session_state.sticks, gamepad->sticks, sizeof(session_state.sticks));
             if (memcmp(&controller_data->session_gamepad_state, &session_state, sizeof(session_state)) != 0)
+            {
+                memcpy(&controller_data->session_gamepad_state, &session_state, sizeof(session_state));
                 controller_data->session_start_time = network_banhammer7_time_get(time_globals);
+            }
         }
 
         if (controller_flags->test(_network_banhammer_controller_user_loaded))
@@ -879,7 +972,9 @@ void network_banhammer_update_controllers()
                         for (long index = 0; index < NUMBEROF(file_chunk->entries); index++)
                         {
                             s_banhammer_file_entry *entry = &file_chunk->entries[index];
-                            if (entry->xuid != 0)
+                            if (entry->xuid != 0
+                                && (entry->transfer_type == 0 || entry->transfer_type == 1 || entry->transfer_type == 2
+                                    || entry->transfer_type == 4))
                             {
                                 c_static_string<33> identifier;
                                 identifier.print(identifier_format, entry->xuid);
@@ -1130,6 +1225,7 @@ void network_banhammer_update_machine(void)
    c_http_buffer_downloader *downloader=&globals->network_statistics_upload_downloader;
    downloader->m_post_source=source; downloader->m_has_extra_headers=true;
    c_static_string<1024> *header_string=(c_static_string<1024> *)headers;
+   header_string->append_print("title: \"%s\"\r\n",online_url_get_title_id()); // TU2
    header_string->append_print("machineid: \"%016I64x\"\r\n",machine);
    http_buffer_downloader_set_extra_headers(&globals->network_statistics_upload_downloader,headers);
    globals->network_statistics_upload_downloader.get_data();
@@ -1159,10 +1255,13 @@ static __forceinline void network_banhammer_apply_map_manifest(const s_files_mac
     g_network_banhammer_globals.map_signatures.last_retry_count = retry_count;
 }
 
-static __forceinline long network_banhammer_get_map_manifest(
+// @address 0x3ea928 network_banhammer_get_map_manifest
+// Guessed name. TU2 no longer inlines this, and it polls the downloader once more before reading it.
+static long network_banhammer_get_map_manifest(
     c_http_blf_simple_downloader<s_files_machine_banhammer_messages> *downloader,
     const s_files_machine_banhammer_messages **out_data)
 {
+    downloader->buffer_downloader()->get_data();
     long size = 0;
     const char *data = 0;
     long result = downloader->get_data(&data, &size);

@@ -1175,15 +1175,16 @@ void c_gui_pregame_setup_manager::set_selected_item(
                 if (setup.theater().options.campaign_id == -1)
                 {
                     user_interface_squad_set_game_variant_with_verify(&setup.theater().options.game_variant);
+                    // TU2 (12070) 0x4b9468: a map variant that fails verification now fails the film.
                     if (setup.theater().options.map_variant.m_map_id != _map_id_none)
                     {
-                        user_interface_squad_set_map_variant_with_verify((s_user_interface_session_privacy_request *)&setup.theater().options.map_variant);
+                        film_valid = user_interface_squad_set_map_variant_with_verify((s_user_interface_session_privacy_request *)&setup.theater().options.map_variant);
                     }
                     else if (setup.theater().options.map_id != _map_id_none)
                     {
                         c_map_variant map_variant;
                         map_variant.create_default(setup.theater().options.map_id);
-                        user_interface_squad_set_map_variant_with_verify((s_user_interface_session_privacy_request *)&map_variant);
+                        film_valid = user_interface_squad_set_map_variant_with_verify((s_user_interface_session_privacy_request *)&map_variant);
                     }
                     else
                     {
@@ -1211,7 +1212,14 @@ void c_gui_pregame_setup_manager::set_selected_item(
         }
         if (!film_valid)
         {
-            g_gui_error_manager.post_error(0x20050, k_any_controller, false);
+            // TU2 (12070) 0x4b9468: a film that can't load is cleared from the squad (film type 6, empty),
+            // and only the squad leader is shown the error.
+            s_saved_film_description cleared_film;
+            memset(&cleared_film, 0, sizeof(cleared_film));
+            cleared_film.film_type = 6;
+            user_interface_squad_set_film(&cleared_film, network_squad_session_get_session_class() == 2);
+            if (::network_life_cycle_squad_local_peer_is_leader())
+                g_gui_error_manager.post_error(0x20050, k_any_controller, false);
             parent_screen_index = -1;
         }
         break;

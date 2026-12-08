@@ -7,7 +7,8 @@ extern "C" c_level campaign_metagame_get_highest_level(void);
 
 // Functions defined in tu/blamlibxbox/campaign_metagame.cpp.
 
-extern "C" void campaign_metagame_grant_map_achievement(long player_index, long key);
+// TU2 (12070): takes the difficulty too (TU0's caller only called it above easy).
+extern "C" void campaign_metagame_grant_map_achievement(long player_index, long key, long difficulty);
 extern "C" void campaign_metagame_update_scores_before_revert(void);
 extern "C" void campaign_metagame_update_scores_after_revert(void);
 extern "C" void campaign_metagame_reset_finished(void);

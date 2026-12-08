@@ -1180,13 +1180,8 @@ bool c_network_session_membership::handle_membership_update(const s_network_mess
                 if (is_peer_valid(peer->peer_index)) {
                     long observer_channel = m_peer_channels[peer->peer_index].observer_channel_index;
                     if (peer->update_type == 0) {
-                        if (observer_channel != -1 && network_session->m_session_class == 2) {
-                            c_network_observer *observer = network_session->m_observer;
-                            c_network_observer::s_channel_observer *channel = &observer->m_channel_observers[observer_channel];
-                            if (channel->voice_active && channel->voice_talker)
-                                observer->quality_statistics_report_badness(
-                                    observer->find_observer_index_by_observer(channel), false, k_network_peer_leave_quality_reason);
-                        }
+                        if (observer_channel != -1 && network_session->m_session_class == 2)
+                            network_session->m_observer->quality_statistics_notify_peer_left(network_session->observer_owner(), observer_channel); // TU2
                     }
                     if (peer->update_type == 0 || peer->info_updated) {
                         s_network_session_peer *session_peer = &m_current_membership.peers[peer->peer_index];

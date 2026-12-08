@@ -237,6 +237,7 @@ c_content_catalogue::c_content_catalogue() :
 }
 
 // @address 0x296340 content_catalogue_block_until_finished
+// TU2: the content item task is only waited on when the second flag is set (TU0 ignored it)
 void content_catalogue_block_until_finished(c_content_catalogue *catalogue, const s_content_item *item, bool first, bool second)
 {
     if (first) {
@@ -247,7 +248,7 @@ void content_catalogue_block_until_finished(c_content_catalogue *catalogue, cons
             catalogue->last_content_index = -1;
         }
     }
-    if (catalogue->m_content_item_task.busy() && (item == 0 || item == catalogue->m_content_item_task.get_content_item()))
+    if (second && catalogue->m_content_item_task.busy() && (item == 0 || item == catalogue->m_content_item_task.get_content_item()))
         overlapped_task_block_until_finished(&catalogue->m_content_item_task);
 }
 
@@ -265,7 +266,9 @@ void content_catalogue_reset_controller_state(c_content_catalogue *catalogue, lo
     catalogue->m_flags.set(3, bit3);
 }
 
-static __forceinline void content_catalogue_delete_item_array(s_content_item *items)
+// @address 0x296e08 content_catalogue_delete_item_array
+// guessed name: TU2 no longer inlines this array delete (close every item, then free the allocation)
+extern "C" void content_catalogue_delete_item_array(s_content_item *items)
 {
     unsigned __int64 *allocation = (unsigned __int64 *)items - 1;
     for (long index = 0; index < *allocation; ++index)
@@ -345,18 +348,23 @@ void c_content_catalogue::content_enumeration_success(_XCONTENT_DATA *content_da
             for (long index = total_count - 1; index >= 0; --index) {
                 const _XCONTENT_DATA *data = &content_data[index];
                 s_content_item *item = &m_items[index];
+                bool created = false;
                 switch (content_catalogue_enumeration_range(index, content_count, total_count)) {
                 case 0: {
                     e_game_content_type type = content_catalogue_get_saved_game_file_type_from_container_name(data->szFileName);
-                    if ((unsigned long)type <= _game_content_type_shot)
+                    if ((unsigned long)type <= _game_content_type_shot) {
                         item->create_from_enumeration(type, this, data);
+                        created = true;
+                    }
                     break;
                 }
                 case 1:
                     item->create_from_enumeration(_game_content_type_savegame, this, data);
+                    created = true;
                     break;
                 }
-                item->identifier = -1;
+                // TU2: only items that were created are marked in use; unrecognised containers stay free
+                item->identifier = created ? -1 : 0;
             }
             long remaining_count = 151 - total_count;
             if (remaining_count > 0)
@@ -502,7 +510,7 @@ static __forceinline c_content_catalogue *content_catalogue_get_from_controller(
 
 
 // @address 0x2946a0 content_catalogue_make_ready_for_path
-extern "C" bool content_catalogue_make_ready_for_path(const char *path)
+extern "C" bool content_catalogue_make_ready_for_path(const char *path, bool synchronous)
 {
     bool result = false;
     char root_path[256];
@@ -544,7 +552,7 @@ extern "C" bool content_catalogue_make_ready_for_path(const char *path)
             long content_item_index;
             s_content_item *item = catalogue->try_and_get_item_by_file_reference(&directory, &content_item_index);
             if (item != 0 && item->game_content_type == 0)
-                success = ((s_content_item *)catalogue)->make_ready_for_access(content_item_index, true);
+                success = ((s_content_item *)catalogue)->make_ready_for_access(content_item_index, synchronous); // TU2: caller's flag, was always true
         }
             result = success;
     }
@@ -686,7 +694,11 @@ s_content_item *c_content_catalogue::try_and_get_item_by_file_reference(const s_
             if (!item->is_valid() || !item->get_directory_reference(&directory))
                 continue;
             if (compare_paths) {
-                if (!content_catalogue_file_references_equal(&directory, file))
+                // TU2: a reference that differs exactly still matches when the names match ignoring case
+                char directory_name[256];
+                file_reference_get_name(&directory, 13, directory_name, sizeof(directory_name));
+                if (!content_catalogue_file_references_equal(&directory, file) &&
+                    csstricmp(directory_name, file_name) != 0)
                     continue;
             } else {
                 char directory_name[256];
@@ -905,7 +917,7 @@ extern "C" void content_catalogue_close_unlisted_map_items(c_content_catalogue *
             item->get_container_full_path(container_name, 0x100, false);
             for (long index = 0; index < count; index++) {
                 char name[256];
-                levels_get_map_scenario_path(left[index], right[index], name, 0x100);
+                levels_get_map_original_scenario_path(left[index], right[index], name, 0x100); // TU2: unredirected path
                 if (strstr(name, container_name) != 0) {
                     found = true;
                     break;

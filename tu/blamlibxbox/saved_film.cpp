@@ -72,6 +72,10 @@ struct simulation_update;
 #include "multithreading/thread_tls.h"
 #include "memory/gameplay_tls_globals.h"
 #include "game/game_time_types.h"
+#include "game/game_time_access.h"
+#include "networking/online/online_url_name_globals.h"
+#include "networking/network_configuration.h"
+#include "networking/network_configuration_types.h"
 #include <stdio.h>
 #include "game/game_types.h"
 #include "game/game_globals_storage.h"
@@ -311,10 +315,22 @@ struct s_saved_film_game_state_header
     s_saved_film_game_state_metadata metadata;
 };
 
+// TU2 (12070): the screenshot's camera, written by the capture (main_screenshot_start_capture), stored in a
+// new 'scnc' chunk (version 2.1, 0x170 bytes) between the content header and the 'scnd' data chunk.
+struct s_saved_film_screenshot_camera_chunk
+{
+    s_blf_header header;
+    long data_size;
+    char camera_data[0x158];
+    long game_time;
+    long film_storage_used; // guessed name: g_saved_film_timer_globals.film.m_storage_used
+};
+
 struct s_saved_film_screenshot_header
 {
     __forceinline s_saved_film_screenshot_header() {}
     s_blffile_saved_game_file file;
+    s_saved_film_screenshot_camera_chunk camera;
     s_blf_header screenshot;
     long data_size;
 };
@@ -333,7 +349,8 @@ struct s_saved_film_chunk_header
 };
 
 typedef char saved_film_timer_globals_size[(sizeof(void *) != 4 || ((sizeof(s_saved_film_timer_globals) == 0x10258))) ? 1 : -1];
-typedef char saved_film_screenshot_header_size[(sizeof(s_saved_film_screenshot_header) == 0x148) ? 1 : -1];
+typedef char saved_film_screenshot_camera_chunk_size[(sizeof(s_saved_film_screenshot_camera_chunk) == 0x170) ? 1 : -1];
+typedef char saved_film_screenshot_header_size[(sizeof(s_saved_film_screenshot_header) == 0x2b8) ? 1 : -1];
 typedef char saved_film_screenshot_chunk_flags_offset[(offsetof(s_saved_film_screenshot_chunk, flags) == 0x10) ? 1 : -1];
 
 // match: 0x140d00: speed form keeps the plain add (size form fuses addic.)
@@ -1173,6 +1190,8 @@ extern "C" int saved_film_initialize_upload(
                         content_type[31] = 0;
                         memcpy(&downloader->m_post_source, playback, sizeof(downloader->m_post_source));
                         downloader->m_has_extra_headers = true;
+                        // TU2: the upload names the title first
+                        headers.append_print("title: \"%s\"\r\n", online_url_get_title_id());
                         __int64 xuid = 0;
                         short user_index = ((s_controller *)controller)->user_index;
                         if (user_index >= 0 && user_index < 4)
@@ -1484,7 +1503,9 @@ bool c_saved_film::write_finish()
 
 static __forceinline bool saved_film_determinism_version_compatible(long determinism_version)
 {
-    return determinism_version >= 1 && determinism_version <= 1;
+    // TU2: the range comes from the network configuration (TU0 accepted only version 1)
+    return determinism_version >= g_network_configuration.determinism_compatible_version &&
+           determinism_version <= g_network_configuration.determinism_version;
 }
 
 // @address 0x290540 ?read_data@c_saved_film@@AAA_NPAXJ@Z
@@ -2321,8 +2342,10 @@ extern "C" void saved_film_update_playback_download(s_saved_film_playback *unuse
 
 
 // @address 0x2c5740 saved_film_encode_screenshot_header
+// TU2: camera_data (0x158 bytes) goes into a new 'scnc' chunk (size 0x170, version 2.1) after the content header,
+// with the game time and the film's storage position; the header grows 0x148 -> 0x2b8.
 extern "C" void saved_film_encode_screenshot_header(char *p0, long p1, e_controller_index p2, long p3, const wchar_t *p4,
-                                                    const wchar_t *p5, __int64 p6, long flags)
+                                                    const wchar_t *p5, __int64 p6, long flags, const void *camera_data)
 {
     s_saved_film_screenshot_header header;
     header.data_size = p1;
@@ -2335,9 +2358,17 @@ extern "C" void saved_film_encode_screenshot_header(char *p0, long p1, e_control
     chunk.header.major_version = 1;
     chunk.header.minor_version = 1;
     chunk.flags = 0;
+    header.camera.header.chunk_type = 'scnc';
+    header.camera.header.chunk_size = sizeof(s_saved_film_screenshot_camera_chunk);
+    header.camera.header.major_version = 2;
+    header.camera.header.minor_version = 1;
+    memcpy(header.camera.camera_data, camera_data, sizeof(header.camera.camera_data));
+    header.camera.data_size = p1;
+    header.camera.game_time = game_time_get();
+    header.camera.film_storage_used = g_saved_film_timer_globals.film.m_storage_used;
     header.screenshot.chunk_size = p1 + 16;
     strncpy(header.file.m_start_of_file.name, "halo 3 saved screenshot", 32);
-    int tr31 = p1 + 328;
+    int tr31 = p1 + (int)sizeof(s_saved_film_screenshot_header);
     header.file.m_start_of_file.name[31] = 0;
     chunk.eof_offset = tr31;
     new (&header.file.m_content_header) s_blf_chunk_content_header();

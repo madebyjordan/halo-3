@@ -714,14 +714,40 @@ void c_game_state_autosave_listener::dispose(void *)
 c_game_state_autosave_listener g_game_state_autosave_listener;
 #endif
 
+// @address 0x233080 autosave_queue_update_load_task
+// guessed name: TU2 split the finished-load check out of autosave_queue_update
+static void autosave_queue_update_load_task(s_autosave_queue *queue)
+{
+    if (queue->busy == 2) {
+        if (queue->task_id != -1) {
+            if (queue->task_done.peek() == 1) {
+                if (queue->lock.peek() == 1) {
+                    // TU2 looks the screenshot chunk up and requires a fixed minimum file size
+                    // instead of trusting the header's total_file_size
+                    network_blf_find_chunk_in_file((const char *)queue->buffer, queue->buffer_size, 'scnd', 1,
+                        _blf_file_authentication_none, NULL);
+                    if (queue->file_size >= 0x2c9) {
+                        queue->selected_index = queue->loading_item_index;
+                        queue->selection_valid = 1;
+                    }
+                } else {
+                    queue->selected_index = queue->loading_item_index;
+                    queue->selection_valid = 0;
+                }
+                autosave_queue_finish_task(queue);
+            }
+        }
+    }
+}
+
 // @address 0x2336e0 autosave_queue_update
 extern "C" void autosave_queue_update(s_autosave_queue *queue)
 {
     if (!queue->initialized) {
         bool started = true;
         volatile s_autosave_queue *manager = g_gui_custom_bitmap_storage_manager;
-        manager->buffer_size = 0x96159;
-        void *result = game_state_procs_try_and_get_slot(2, 0, 0x96159,
+        manager->buffer_size = 0x962c9;
+        void *result = game_state_procs_try_and_get_slot(2, 0, 0x962c9,
             &g_game_state_autosave_listener);
         manager->buffer = static_cast<s_autosave_queue_file_header *>(result);
         if (result != 0)
@@ -736,22 +762,7 @@ extern "C" void autosave_queue_update(s_autosave_queue *queue)
     if (!queue->initialized)
         return;
     autosave_queue_populate_from_catalogue(queue);
-    if (queue->busy == 2) {
-        if (queue->task_id != -1) {
-            if (queue->task_done.peek() == 1) {
-                if (queue->lock.peek() == 1) {
-                    if (queue->file_size >= (unsigned long)(queue->buffer->end_of_file.total_file_size + 0x159)) {
-                        queue->selected_index = queue->loading_item_index;
-                        queue->selection_valid = 1;
-                    }
-                } else {
-                    queue->selected_index = queue->loading_item_index;
-                    queue->selection_valid = 0;
-                }
-                autosave_queue_finish_task(queue);
-            }
-        }
-    }
+    autosave_queue_update_load_task(queue);
     if (queue->busy == 3 && queue->task_id != -1 && queue->task_done.peek() == 1) {
         c_synchronized_long *lock = &queue->lock;
         lock->peek();

@@ -53,6 +53,8 @@
 #include "saved_games/game_state_procs_types.h"
 #include "networking/logic/network_storage_cache_services.h"
 #include "main/loading.h"
+#include "main/levels.h"
+#include "shell/shell.h"
 
 // @flags /TP /O2 /Oc
 // @address 0x7fc254 g_async_file_io_error
@@ -352,6 +354,17 @@ void cache_files_windows_update_build_number(void)
         if (build_number == 12070)
             return;
     }
+    // TU2: the caches are kept when this build is in the compatible build list. It always is (entry 0),
+    // so in practice TU2 never wipes the cached maps on a build change.
+    bool compatible = false;
+    for (unsigned long index = 0; index < NUMBEROF(g_shell_compatible_builds.entries); index++) {
+        if (g_shell_compatible_builds.entries[index].build_number == 12070) {
+            compatible = true;
+            break;
+        }
+    }
+    if (compatible)
+        return;
     ::cached_map_files_delete(_map_file_index_mainmenu, k_number_of_map_files);
     blocked = cache_files_requests_blocked();
     if ((((unsigned char)blocked) == 0)) {
@@ -530,7 +543,7 @@ extern "C" bool cache_files_windows_get_active_copy_progress(float *progress_out
     bool result = false;
     float progress = 0.0f;
     if (g_cache_files_windows_pending_load.countdown != 0) {
-        if (g_cache_files_windows_pending_load.countdown < 15) {
+        if (g_cache_files_windows_pending_load.countdown < _cache_file_copy_stream_finished) {
             progress = 0.0f;
         } else {
             if (g_cache_files_windows_stream_state.active) {
@@ -538,7 +551,7 @@ extern "C" bool cache_files_windows_get_active_copy_progress(float *progress_out
                 __lwsync();
 
                 progress = (float)done / (float)g_cache_files_windows_pending_load.bytes_total;
-            } else if (g_cache_files_windows_pending_load.countdown > 12) {
+            } else if (g_cache_files_windows_pending_load.countdown > _cache_file_copy_chunk_copied) {
                 progress = 1.0f;
             } else if (g_cache_files_windows_pending_load.bytes_total != 0) {
                 progress = (float)g_cache_files_windows_pending_load.bytes_done / (float)g_cache_files_windows_pending_load.bytes_total;
@@ -580,7 +593,7 @@ void cache_files_windows_cancel_active_copy(void)
     long countdown = g_cache_files_windows_pending_load.countdown;
     if (countdown == 0)
         return;
-    unsigned char at_limit = (countdown >= 20);
+    unsigned char at_limit = (countdown >= _cache_file_copy_cancel);
     if (at_limit != 0)
         return;
     __lwsync();
@@ -814,8 +827,12 @@ extern "C" void cache_files_windows_get_canonical_map_path(const char *path, c_s
     const char *last;
 
     if (cache_files_windows_is_external_map_path(path)) {
+        // TU2: a map redirected into a map pack keeps its own (map directory) name as its canonical path
+        char unredirected_path[256];
+        unredirected_path[0] = 0;
+        levels_get_unredirected_map_path(path, unredirected_path);
         clean_path[0] = 0;
-        cache_files_windows_strip_extension_lowercase(path, clean_path);
+        cache_files_windows_strip_extension_lowercase(unredirected_path, clean_path);
         buffer->print("%s.map", clean_path);
     } else {
         last = strrchr(path, '\\');
@@ -917,6 +934,14 @@ extern "C" void cache_files_windows_initialize(void)
 extern "C" bool cache_files_windows_set_active_map(const char *path, s_cache_file_header *header)
 {
     bool result = false;
+    // TU2: an external (storage device) map is always reopened, so a stale handle from an earlier mount
+    // is closed first
+    if (cache_files_windows_is_external_map_path(path) && cache_files_windows_is_caching_enabled())
+    {
+        long stale_file_index = game_state_xenon_find_file_by_path(path);
+        if (stale_file_index != -1)
+            cached_map_file_close(stale_file_index);
+    }
     long file_index = game_state_xenon_find_file_by_path(path);
     if (cache_files_windows_is_external_map_path(path))
         content_catalogue_make_ready_for_path(path, true);
@@ -985,10 +1010,9 @@ static __forceinline s_xenon_game_state_file *cached_map_file_get_for_level(long
 static __forceinline bool cache_files_windows_read_header(const char *path, s_cache_file_header *header)
 {
     bool result = false;
-    c_static_string<256> map_name;
-    map_name.m_string[0] = 0;
-    cache_files_windows_get_canonical_map_path(path, &map_name);
-    void *handle = CreateFileA(map_name.m_string, GENERIC_READ, 0, 0, OPEN_EXISTING, 0, 0);
+    // TU2: the cached header's source path is opened as stored (it may be a redirected map path),
+    // no longer rewritten through cache_files_windows_get_canonical_map_path
+    void *handle = CreateFileA(path, GENERIC_READ, 0, 0, OPEN_EXISTING, 0, 0);
     if (handle != (void *)-1)
     {
         unsigned long bytes_read;
@@ -996,7 +1020,7 @@ static __forceinline bool cache_files_windows_read_header(const char *path, s_ca
             && bytes_read == sizeof(*header))
         {
             cache_file_header_to_host(header);
-            if (cache_file_header_verify(header, map_name.m_string, true))
+            if (cache_file_header_verify(header, path, true))
                 result = true;
         }
         CloseHandle(handle);
@@ -1352,11 +1376,17 @@ extern "C" bool cache_files_windows_update_map_copy()
                     &g_cache_files_windows_pending_load.m_current_map_name);
                 memcpy(&g_cache_files_windows_pending_load.m_cached_maps[0], &g_cache_files_windows_pending_load.m_cached_maps[1],
                     sizeof(g_cache_files_windows_pending_load.m_cached_maps[0]));
-                next_state = _cache_file_copy_open_source;
+                // TU2: an external map's storage is made ready first
+                next_state = cache_files_windows_is_external_map_path(g_cache_files_windows_pending_load.m_current_map_name.m_string)
+                    ? _cache_file_copy_make_source_ready : _cache_file_copy_open_source;
             }
         }
         memset(&g_cache_files_windows_pending_load.m_cached_maps[1], 0, sizeof(g_cache_files_windows_pending_load.m_cached_maps[1]));
         g_cache_files_windows_pending_load.phase = _cache_file_copy_pending;
+        break;
+    case _cache_file_copy_make_source_ready:
+        content_catalogue_make_ready_for_path(g_cache_files_windows_pending_load.m_current_map_name.m_string, true);
+        next_state = _cache_file_copy_open_source;
         break;
     case _cache_file_copy_open_source:
         g_cache_files_windows_pending_load.task_id = cache_files_windows_async_create_file(

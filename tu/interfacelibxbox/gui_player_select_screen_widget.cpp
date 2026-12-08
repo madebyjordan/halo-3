@@ -79,6 +79,15 @@
 #include "interface/user_interface_memory.h"
 #include "interface/user_interface_session.h"
 #include "networking/logic/network_session_interface.h"
+#include "game/multiplayer_game_hopper.h"
+#include "game/player_configuration.h"
+#include "cseries/language.h"
+#include "interface/c_gui_text_widget.h"
+#include "interface/gui_game_mode_types.h"
+#include "interface/gui_widget_enums.h"
+#include "interface/hopper_information_types.h"
+#include "interface/interface_constants.h"
+#include "interface/user_interface_matchmaking.h"
 #include "text/unicode.h"
 #include "ai/ai_script.h"
 #include "interface/user_interface_networking.h"
@@ -1946,6 +1955,76 @@ bool c_gui_player_select_screen_widget::update_player_information(short player_i
     }
     return result;
 }
+// TU2 (12070), guessed name. In matchmaking, the player select screen (0x100af) shows the playlist and the player's
+// experience in it on the eighth text widget of its first group: "<playlist> EXP: <n>" between two font glyphs, in a
+// fixed grey with fixed authored bounds.
+extern "C" c_gui_widget *gui_widget_get_next_sibling_of_type(c_gui_widget *widget, e_gui_widget_type type);
+void scale_and_position_rectangle_for_display_resolution(e_gui_widget_type widget_type, real_rectangle2d *rectangle, e_widget_anchoring anchoring);
+// @address 0x4e5e80 player_select_update_playlist_experience_display
+extern "C" void player_select_update_playlist_experience_display(c_gui_player_select_screen_widget *screen)
+{
+    if (((c_gui_widget *)screen)->get_name() != 0x100af)
+        return;
+    c_gui_widget *group = (c_gui_widget *)gui_widget_find_child_by_name((c_gui_widget *)screen, _gui_group_widget);
+    c_gui_widget *text_widget = (c_gui_widget *)gui_widget_find_child_by_name(group, _gui_text_widget);
+    for (long index = 7; index != 0; index--)
+        text_widget = gui_widget_get_next_sibling_of_type(text_widget, _gui_text_widget);
+    if (network_life_cycle_squad_session_get_ui_game_mode() != _gui_game_mode_matchmaking)
+        return;
+    s_hopper_information hopper_information;
+    if (!user_interface_matchmaking_get_hopper_information(network_squad_session_get_hopper(), &hopper_information))
+        return;
+    const s_player_configuration *configuration = screen->m_valid ? &screen->m_configuration : 0;
+    long experience = 0;
+    const wchar_t *experience_label = L"EXP:";
+    switch (get_current_language())
+    {
+    case _language_german:
+        experience_label = L"EP:";
+        break;
+    case _language_italian:
+        experience_label = L"ESP:";
+        break;
+    case _language_chinese_traditional:
+        experience_label = L"\x7e3d\x7d93\x9a57\x503c\xff1a";
+        break;
+    }
+    if (configuration != 0)
+    {
+        long global_experience = 0;
+        long global_rank = 0;
+        long global_grade = 0;
+        long hopper_rank = 0;
+        long hopper_grade = 0;
+        multiplayer_game_hopper_get_player_experience_ranks(configuration, &global_experience, &global_rank, &global_grade,
+            &experience, &hopper_rank, &hopper_grade);
+        if (experience <= 0)
+            experience = 0;
+    }
+    wchar_t glyphs[5] = { (wchar_t)0xb1ff, (wchar_t)0xb176, (wchar_t)0xb1a1, (wchar_t)0xb1d3, 0 };
+    wchar_t text[256];
+    text[0] = 0;
+    ((c_static_wchar_string<256> *)text)->print(L"%c%s%s %s%c %d", (wchar_t)0xe301, glyphs,
+        (const wchar_t *)hopper_information.name, experience_label, (wchar_t)0xe409, experience);
+    c_gui_text_widget *experience_text = (c_gui_text_widget *)text_widget;
+    experience_text->set_text(text);
+    experience_text->definition.string_list = 0;
+    experience_text->definition.color.alpha = 1.0f;
+    experience_text->definition.color.rgb.red = 216.0f / 255.0f;
+    experience_text->definition.color.rgb.green = 216.0f / 255.0f;
+    experience_text->definition.color.rgb.blue = 216.0f / 255.0f;
+    real_vector2d scaling = interface_get_authoring_aspect_conversion_scaling(interface_get_closest_authored_ui_aspect_ratio());
+    real_rectangle2d bounds;
+    bounds.x0 = scaling.i * -101.0f;
+    bounds.x1 = scaling.i * 250.0f;
+    bounds.y0 = scaling.j * 49.0f;
+    bounds.y1 = scaling.j * 78.0f;
+    s_runtime_core_widget_definition *definition = text_widget->get_core_definition();
+    definition->authored_bounds = bounds;
+    scale_and_position_rectangle_for_display_resolution(text_widget->get_type(), &bounds, (e_widget_anchoring)definition->unknown);
+    definition->current_bounds = bounds;
+}
+
 // @address 0x4e6158 player_select_update_statistics_display
 extern "C" void player_select_update_statistics_display(c_gui_player_select_screen_widget *screen)
 {
@@ -2095,6 +2174,8 @@ extern "C" void player_select_update_statistics_display(c_gui_player_select_scre
         if (service_record) service_record->set_visible(false);
         if (service_record_description) service_record_description->set_visible(false);
     }
+    // TU2 (12070)
+    player_select_update_playlist_experience_display(screen);
 }
 
 static inline c_gui_list_widget *gui_player_select_screen_widget_get_child_list_widget(c_gui_widget *widget, long name)

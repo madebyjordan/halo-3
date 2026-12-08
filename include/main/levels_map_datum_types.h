@@ -19,6 +19,9 @@ struct levels_map_datum
     unsigned char mp_minimum_desired_players;
     unsigned char mp_maximum_desired_players;
     signed char maximum_teams[11];
+    // TU2 (guessed name; was padding): set by levels_add_map for maps on the disc (not downloadable); such maps
+    // can be redirected to a map pack package by the network configuration's map table
+    bool disc_map;
 };
 
 typedef char levels_map_datum_size[(sizeof(levels_map_datum) == 0x360) ? 1 : -1];
@@ -26,5 +29,6 @@ typedef char levels_map_datum_description_offset[(offsetof(levels_map_datum, des
 typedef char levels_map_datum_name_offset[(offsetof(levels_map_datum, name) == 0x148) ? 1 : -1];
 
 typedef char levels_map_maximum_teams_offset[(offsetof(levels_map_datum, maximum_teams) == 0x352) ? 1 : -1];
+typedef char levels_map_disc_map_offset[(offsetof(levels_map_datum, disc_map) == 0x35d) ? 1 : -1];
 
 #endif // MAIN_LEVELS_MAP_DATUM_TYPES_H

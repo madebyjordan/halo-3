@@ -15786,6 +15786,9 @@ extern "C" void cinematic_start_screen_effect_evaluate(short function_index, lon
 namespace {
 static __forceinline long hs_function_achievement_from_name(long name)
 {
+    // TU2: an empty name (-1) matches no achievement
+    if (name == -1)
+        return -1;
     for (long achievement = 0; achievement < k_number_of_achievements; achievement++) {
         if (k_achievement_name_ids[achievement] == name)
             return achievement;

@@ -28,6 +28,11 @@ extern "C" void multiplayer_game_hopper_update(void);
 long multiplayer_game_hopper_compute_skill_level(float skill_mean, float skill_deviation, long experience);
 extern "C" void multiplayer_game_hopper_compute_experience_rank(long score, long baseline, long level_points,
     long *difference_out, long *rank_out, long *grade_out);
+struct s_player_configuration;
+// TU2 (12070) 0x2b8cb8: global experience/rank/grade plus the player's rank in their current playlist.
+extern "C" void multiplayer_game_hopper_get_player_experience_ranks(const s_player_configuration *player,
+    long *global_experience, long *global_rank, long *global_grade,
+    long *hopper_experience, long *hopper_rank, long *hopper_grade);
 long multiplayer_game_hopper_compute_skill_update_weight(long skill_delta, long skill);
 extern "C" bool multiplayer_game_hopper_is_hopper_visible(unsigned short identifier, const void *membership);
 

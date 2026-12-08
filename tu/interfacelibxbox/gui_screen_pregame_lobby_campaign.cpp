@@ -42,6 +42,11 @@
 #include "saved_games/content_item_storage.h"
 #include "interface/user_interface_clock.h"
 #include "saved_games/campaign_autosave.h"
+#include "cseries/language.h"
+#include "game/player_configuration.h"
+#include "interface/c_gui_text_widget.h"
+#include "interface/gui_screen_pregame_lobby_externs.h"
+#include "interface/gui_widget_hierarchy.h"
 
 class c_message;
 struct s_data_array;
@@ -90,6 +95,87 @@ void c_gui_screen_pregame_lobby_campaign::initialize()
             c_magic_string_game_tag_parser(L"<lobby-campaign-difficulty", this, parse_xml_lobby_campaign_difficulty));
     add_game_tag_parser(new (0, 0, _ui_allocation_marker_dummy) c_magic_string_game_tag_parser(
         L"<lobby-campaign-insertion", this, parse_xml_lobby_campaign_insertion_point));
+}
+
+// @address 0x4dd330 ?update_start_widget@c_gui_screen_pregame_lobby_campaign@@UAAXXZ
+// TU2 (12070): new override of the new c_gui_screen_pregame_lobby::update_start_widget virtual. Same as the
+// base, except when the campaign can't start only because of players running HALO 3: MYTHIC (the alternate
+// title): then the status line shows a hard-coded, per-language message instead of the usual string id.
+static const wchar_t *gui_screen_pregame_lobby_campaign_mythic_players_text()
+{
+    // Retail table: Spanish (Spain) falls back to English and Mexican Spanish gets the Spanish text.
+    switch (get_current_language())
+    {
+    case _language_japanese:
+        return L"HALO 3: MYTHIC \u30c7\u30a3\u30b9\u30af (\u30de\u30eb\u30c1\u30d7\u30ec\u30a4\u5c02\u7528\u30c7\u30a3\u30b9\u30af)\u00a0 \u3092\u4f7f\u7528\u3057\u3066\u3044\u308b\u305f\u3081\u3001\u30ad\u30e3\u30f3\u30da\u30fc\u30f3\u306b\u53c2\u52a0\u3067\u304d\u306a\u3044\u30d7\u30ec\u30a4\u30e4\u30fc\u304c\u3044\u307e\u3059";
+    case _language_german:
+        return L"Ein oder mehr Spieler k\u00f6nnen nicht an der Kampagne teilnehmen, da sie HALO 3: MYTHIC verwenden.\r";
+    case _language_french:
+        return L"Un ou plusieurs joueurs ne peuvent se joindre \u00e0 la campagne : ils utilisent HALO 3 : MYTHIC.\r";
+    case _language_mexican:
+        return L"Uno o m\u00e1s jugadores no pueden participar en la Campa\u00f1a porque usan HALO 3: MYTHIC.\r";
+    case _language_italian:
+        return L"Uno o pi\u00f9 giocatori non possono partecipare alla Campagna perch\u00e9 stanno usando HALO 3: MYTHIC.\r";
+    case _language_korean:
+        return L"\ud55c \uba85 \uc774\uc0c1\uc758 \ud50c\ub808\uc774\uc5b4\uac00 HALO 3: MYTHIC \ud655\uc7a5 \ud329\uc744 \uc0ac\uc6a9\ud558\uace0 \uc788\uae30 \ub54c\ubb38\uc5d0 \ucea0\ud398\uc778\uc5d0 \ucc38\uac00\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.\r";
+    case _language_chinese_traditional:
+        return L"\u90e8\u5206\u73a9\u5bb6\u7121\u6cd5\u52a0\u5165\u6230\u5f79\u904a\u6232\uff0c\u56e0\u70ba\u4f7f\u7528 HALO 3\uff1aMYTHIC\u3002\r";
+    case _language_portuguese:
+        return L"Um ou mais jogadores n\u00e3o podem participar em Campanha porque est\u00e3o usando HALO 3: MYTHIC.\r";
+    default:
+        return L"One or more players cannot participate in Campaign because they are using HALO 3: MYTHIC.";
+    }
+}
+
+void c_gui_screen_pregame_lobby_campaign::update_start_widget()
+{
+    // start status labels (string ids) the Mythic message can replace
+    const long k_start_label_players_missing = 0x50006;
+    const long k_start_label_leader_missing = 0x50005;
+    const unsigned long k_player_on_alternate_title_flag = 0x80000000; // TU2: high bit of client +0x54
+
+    c_gui_text_widget *start_text =
+        (c_gui_text_widget *)get_child_widget(_gui_text_widget, _pregame_lobby_string_lobby_status);
+    c_gui_widget *start_item = gui_screen_widget_find_list_item_by_value((c_gui_widget *)this,
+        _pregame_lobby_string_lobby_list, _pregame_lobby_string_name, _pregame_lobby_string_start_game);
+    unsigned long blocking_players = 0;
+    bool start_status_is_seven =
+        ::user_interface_get_session_game_start_status(0, &blocking_players) == (e_session_game_start_status)7;
+    if (start_text)
+    {
+        long label = (long)gui_screen_pregame_lobby_get_start_label(::network_life_cycle_squad_local_peer_is_leader());
+        unsigned long alternate_title_players = 0;
+        for (long player_index = 0; player_index < 16; player_index++)
+        {
+            if (!user_interface_session_is_player_valid(player_index))
+                continue;
+            const s_player_configuration *configuration = user_interface_session_get_player_data(player_index);
+            if (!configuration)
+                continue;
+            if ((unsigned long)configuration->client.bungienet_user & k_player_on_alternate_title_flag)
+                alternate_title_players |= 1UL << player_index;
+            else
+                alternate_title_players &= ~(1UL << player_index);
+        }
+        long leader_player_index = user_interface_squad_get_leader_player_index();
+        bool players_on_alternate_title =
+            label == k_start_label_players_missing && blocking_players == alternate_title_players;
+        // PPC slw gives 0 for out-of-range shifts (e.g. no leader, -1); keep that on PC.
+        unsigned long leader_mask = (unsigned long)leader_player_index < 32 ? 1UL << leader_player_index : 0;
+        bool leader_on_alternate_title =
+            label == k_start_label_leader_missing && (leader_mask & alternate_title_players) != 0;
+        if (players_on_alternate_title || leader_on_alternate_title)
+            start_text->set_text(gui_screen_pregame_lobby_campaign_mythic_players_text());
+        else
+            start_text->set_text_from_string_id(this, label);
+        gui_widget_set_alternate_state(start_text, start_status_is_seven);
+    }
+    if (start_item)
+    {
+        bool enabled = ::network_life_cycle_squad_local_peer_is_leader() && !user_interface_squad_in_or_after_countdown() &&
+            !start_status_is_seven;
+        start_item->set_enabled(enabled);
+    }
 }
 
 extern "C" {

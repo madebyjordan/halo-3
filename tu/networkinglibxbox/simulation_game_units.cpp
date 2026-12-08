@@ -2325,6 +2325,22 @@ bool c_simulation_unit_melee_damage_event_definition::apply_game_event(long refe
                         if (!action_executing(unit_index, _action_melee_player) || action->silent == 0) {
                             if (action->last_melee_time == -1
                                 || game_time_globals->time - action->last_melee_time >= game_seconds_to_ticks_round(0.3f)) {
+                                // TU2: from determinism version 2 on, a silent melee within half a second of the last one
+                                // only lands if the player's melee recovery is under 0.2 seconds
+                                bool melee_allowed = true;
+                                if (game_globals->options.determinism_version > 1
+                                    && !action_executing(unit_index, _action_melee_player)
+                                    && action->silent
+                                    && action->last_melee_time != -1
+                                    && game_time_globals->time - action->last_melee_time < game_seconds_to_ticks_round(0.5f)) {
+                                    long minimum_recovery_ticks = game_seconds_to_ticks_round(0.2f);
+                                    long melee_recovery_ticks = 0;
+                                    if (unit->unit.player_index != -1)
+                                        melee_recovery_ticks = player_get(unit->unit.player_index)->melee_remaining_ticks;
+                                    if (melee_recovery_ticks >= minimum_recovery_ticks)
+                                        melee_allowed = false;
+                                }
+                                if (melee_allowed) {
                                 s_simulation_unit_melee_damage_target damage_target;
                                 damage_target.global_material_index = -1;
                                 memset(&damage_target, 0, sizeof(damage_target));
@@ -2373,6 +2389,7 @@ bool c_simulation_unit_melee_damage_event_definition::apply_game_event(long refe
                                 }
                                 unit_handle_synchronized_melee_damage(unit_index, event_data->damage_definition_index,
                                     event_data->clang_damage_definition_index, &owner, &damage_target, valid_a, valid_b);
+                                } // melee_allowed
                             }
                         }
                     }

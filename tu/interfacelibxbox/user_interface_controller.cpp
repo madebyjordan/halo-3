@@ -94,7 +94,7 @@ struct s_user_interface_shared_globals;
 // @address 0xf84c08 g_network_session_interface_local_users
 struct s_controller_signin_cache {
   __forceinline s_controller_signin_cache() { memset(entries, 0, sizeof(entries)); }
-  char entries[64];
+  char entries[0x90];   // TU2 (12070): four 0x24-byte entries; TU0: four 0x10-byte entries
 };
 extern "C" {
 s_controller_signin_cache g_controller_signin_cache;
@@ -752,6 +752,11 @@ void user_interface_controller_get_player_configuration(
     // scoreboard's first mark). Bungie's servers gave it to linked accounts; ours have none to link, so all people get
     // it, and Halo 3 Online's bots (mp_bots_profiles.inl) do not: that is how a player tells a bot apart.
     result->client.bungienet_user = ui_controller->flags | 1;
+    // TU2 (12070): the top bit tells other players this one runs the alternate title.
+    if (g_user_interface_is_alternate_title)
+      result->client.bungienet_user = (long)((unsigned long)result->client.bungienet_user | 0x80000000ul);
+    else
+      result->client.bungienet_user = (long)((unsigned long)result->client.bungienet_user & 0x7ffffffful);
     result->client.is_content_creator = ((c_controller_interface *)controller)->flags & 1;
     result->client.desired_team_index = -1;
     memcpy(&result->client.ready, &ui_controller->desires_veto, sizeof(result->client.ready));

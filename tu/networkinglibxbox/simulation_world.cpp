@@ -39,6 +39,9 @@
 #include "saved_games/game_state_procs.h"
 #include "saved_games/saved_film.h"
 #include "simulation/simulation_view.h"
+#include "tag_files/file_reference.h"
+#include "tag_files/files.h"
+#include "tag_files/files_windows.h"
 #include "simulation/simulation_world.h"
 #include "networking/messages/network_message_type_collection.h"
 #include "networking/messages/network_messages_simulation_synchronous.h"
@@ -321,6 +324,12 @@ extern "C" void simulation_world_set_out_of_sync(c_simulation_world *world, bool
         out_of_sync.out_of_sync = determinism_failure;
         ((c_network_session_parameters *)network_life_cycle_globals_get()
             ->manager.m_active_squad_session->m_session_parameters)->m_parameters.synchronous_out_of_sync.request_change(&out_of_sync);
+        if (determinism_failure) {
+            // TU2: leave an empty marker file behind when the game went out of sync on a determinism failure
+            s_file_reference oos_file;
+            file_reference_create_from_path(&oos_file, "cache1:\\oos.txt", false);
+            file_create(&oos_file);
+        }
         world->m_out_of_sync = true;
         world->m_out_of_sync_determinism_failure = determinism_failure;
     }

@@ -112,6 +112,7 @@ bool game_conditions_allow_achievement(long player_index, e_achievement achievem
             case _achievement_vanguard:
             case _achievement_orpheus:
             case _achievement_reclaimer:
+            case _achievement_vidmaster_annual: // TU2: the Vidmaster Annual (campaign) achievement
                 if (campaign)
                     result = true;
                 break;

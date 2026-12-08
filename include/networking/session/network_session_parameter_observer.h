@@ -106,6 +106,7 @@ public:
     {
         return m_channel_observers[observer_index].state == _observer_state_dead;
     }
+    void quality_statistics_notify_peer_left(e_network_observer_owner owner, long observer_index); // TU2 0x3f1fd8
     __forceinline void observer_channel_set_quality_statistics_ignored(long observer_channel_index, bool ignored)
     {
         m_channel_observers[observer_channel_index].quality_statistics_ignored = ignored;

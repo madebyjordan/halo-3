@@ -548,6 +548,7 @@ extern "C" void network_update(void)
         network_banhammer_update_controllers();
         network_banhammer_find_cheaters_in_session();
         network_banhammer_report_on_cheaters();
+        network_banhammer_update_banned_sessions();
         for (unsigned long session_index = 0; session_index < 8; ++session_index)
         {
             unsigned long flags = online_session_manager_globals.sessions[session_index].flags;
@@ -843,6 +844,18 @@ static s_network_observer_setup_result network_globals_observer_setup(bool initi
     return result;
 }
 
+// @address 0x3dafa0 ?print@?$c_static_string@$03@@QAAPBDPBDZZ
+// TU2: new instantiation, used by network_initialize for g_online_url_name_globals.title_ids.
+template<>
+const char *c_static_string<4>::print(const char *format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    _vsnprintf(m_string, 3, format, args);
+    m_string[3] = 0;
+    return m_string;
+}
+
 // @address 0x3b9b48 ?network_initialize@@YAXXZ
 void network_initialize()
 {
@@ -956,6 +969,8 @@ void network_initialize()
                     g_online_cached_users[index].can_use_friends_user_created_content = true;
                 }
                 memset(&g_online_url_name_globals, 0, sizeof(g_online_url_name_globals));
+                for (long title_index = 0; title_index < 5; ++title_index)
+                    reinterpret_cast<c_static_string<4> *>(g_online_url_name_globals.title_ids[title_index])->print("%d", title_index);
                 network_storage_queue_clear();
                 c_network_storage_manifest *storage_manifest = network_storage_manifest_get();
                 if (storage_manifest)

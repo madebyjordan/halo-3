@@ -69,6 +69,8 @@
 #include "game/game_results_incremental_update.h"
 #include "game/game_results_incremental_storage.h"
 #include "networking/network_time_since_access.h"
+#include "networking/online/online_url_name_globals.h"
+extern template char *c_static_string<1024>::append_print(const char *format, ...);
 struct s_simulation_view_bitmap_header
 {
     s_blf_header header;
@@ -1110,6 +1112,10 @@ extern "C" void gui_screen_download_widget_update(c_gui_screen_download_widget *
                 url.value.queue_type = 1;
                 url.value.service_type = 2;
                 http_buffer_downloader_set_url(&screen->m_content_downloader, &url.value);
+                // TU2: the content request carries a "title" header
+                c_static_string<1024> headers;
+                headers.append_print("title: \"%s\"\r\n", online_url_get_title_id());
+                http_buffer_downloader_set_extra_headers(&screen->m_content_downloader, headers.get_string());
                 screen->m_download_state = 2;
                 return;
             }
@@ -1125,9 +1131,9 @@ extern "C" void gui_screen_download_widget_update(c_gui_screen_download_widget *
     {
         c_static_string<256> name;
         s_simulation_view_download_url url;
-        name.print("/gameapi/FilesStageForDownload.ashx?userId=%016I64x&shareId=%016I64x&slot=%d&serverId=%s"
-            "&startPosition=%d&fromAutoQueue=%d&preview=%d",
-            screen->m_owner_xuid, screen->m_target_xuid, screen->m_slot, screen->m_filename, 0, 0, 1);
+        name.print("/gameapi/FilesStageForDownload.ashx?title=%s&userId=%016I64x&shareId=%016I64x&slot=%d&serverId=%s"
+            "&startPosition=%d&fromAutoQueue=%d&preview=%d", online_url_get_title_id(), // TU2: title
+            screen->m_owner_xuid,screen->m_target_xuid, screen->m_slot, screen->m_filename, 0, 0, 1);
         url.set(name.get_string());
         url.value.queue_type = 1;
         url.value.service_type = 2;

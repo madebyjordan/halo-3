@@ -2281,13 +2281,13 @@ unsigned long k_rasterizer_pixel_shader_7[73] = {
 void rasterizer_main_dispose_shared_shaders(void)
 {
     rasterizer_text_dispose();
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < k_rasterizer_shared_shader_count; i++) {
         if (g_rasterizer_shared_shader_cache.pixel_shaders[i]) {
             D3DResource_Release(g_rasterizer_shared_shader_cache.pixel_shaders[i]);
             g_rasterizer_shared_shader_cache.pixel_shaders[i] = 0;
         }
     }
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < k_rasterizer_shared_shader_count; i++) {
         if (g_rasterizer_shared_shader_cache.vertex_shaders[i]) {
             D3DResource_Release(g_rasterizer_shared_shader_cache.vertex_shaders[i]);
             g_rasterizer_shared_shader_cache.vertex_shaders[i] = 0;
@@ -2300,11 +2300,15 @@ void rasterizer_main_dispose_shared_shaders(void)
 void rasterizer_main_initialize_shared_shaders(void)
 {
     rasterizer_main_shader_cache *shader_cache = &g_rasterizer_shared_shader_cache;
-    for (long i = 0; i < 8; i++) {
+    // TU2 (12070) adds shared shaders 8 and 9 (pixel 0x7e9378 [140 words] and 0x7e95a8 [102], vertex 0x7e7d48 and
+    // 0x7e7e60 [69 each]). TU2-STAGE3: their microcode is not in source (cleanroom: retail shader bytecode), so those
+    // slots stay empty and explicit shader index -2/-3 in rasterizer_draw_dynamic_screen_quad binds no shader.
+    for (long i = 0; i < k_rasterizer_shared_shader_count; i++) {
         {
-            const DWORD *pixel_shader_functions[8] = {
+            const DWORD *pixel_shader_functions[k_rasterizer_shared_shader_count] = {
                 k_rasterizer_pixel_shader_0, k_rasterizer_pixel_shader_1, k_rasterizer_pixel_shader_2, k_rasterizer_pixel_shader_3,
-                k_rasterizer_pixel_shader_4, k_rasterizer_pixel_shader_5, k_rasterizer_pixel_shader_6, k_rasterizer_pixel_shader_7
+                k_rasterizer_pixel_shader_4, k_rasterizer_pixel_shader_5, k_rasterizer_pixel_shader_6, k_rasterizer_pixel_shader_7,
+                NULL, NULL
             };
             const DWORD *function = pixel_shader_functions[i];
             D3DPixelShader *shader = 0;
@@ -2312,9 +2316,10 @@ void rasterizer_main_initialize_shared_shaders(void)
                 shader_cache->pixel_shaders[i] = shader;
         }
         {
-            const DWORD *vertex_shader_functions[8] = {
+            const DWORD *vertex_shader_functions[k_rasterizer_shared_shader_count] = {
                 k_rasterizer_vertex_shader_1, k_rasterizer_vertex_shader_1, k_rasterizer_vertex_shader_2, k_rasterizer_vertex_shader_3,
-                k_rasterizer_vertex_shader_4, k_rasterizer_vertex_shader_5, k_rasterizer_vertex_shader_6, k_rasterizer_vertex_shader_7
+                k_rasterizer_vertex_shader_4, k_rasterizer_vertex_shader_5, k_rasterizer_vertex_shader_6, k_rasterizer_vertex_shader_7,
+                NULL, NULL
             };
             const DWORD *function = vertex_shader_functions[i];
             D3DVertexShader *shader = 0;

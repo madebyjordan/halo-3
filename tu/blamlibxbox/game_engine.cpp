@@ -140,6 +140,11 @@
 #include "game/game_engine_string_types.h"
 #include "game/game_engine_settings_definitions.h"
 #include "game/multiplayer_runtime_globals.h"
+#include "game/multiplayer_constants.h"
+#include "main/main_game.h"
+#include "cache/cache_file_globals.h"
+#include "cseries/xdk_memory.h"
+#include "scenario/scenario_objects.h"
 #include "scenario/scenario.h"
 #include <ppcintrinsics.h>
 #include "networking/session/network_session.h"
@@ -2062,6 +2067,59 @@ void game_engine_initialize(void)
 struct s_map_variant_validation;
 
 
+static __forceinline void game_engine_set_player_spawn_influence(s_player_spawn_influence *influence,
+    float inner_radius, float outer_radius, float upper_height, float lower_height, float weight)
+{
+    influence->inner_radius = inner_radius;
+    influence->outer_radius = outer_radius;
+    influence->upper_height = upper_height;
+    influence->lower_height = lower_height;
+    influence->weight = weight;
+}
+
+// TU2 (12070), guessed name (in game_engine_teleporters.obj's part of the image, called only from here): fixes
+// TU2 makes to the loaded tags of two maps, from determinism version 4 on. Lockout (map 520) gets new player
+// spawn influences; Avalanche (map 470) takes the script name off one of its vehicle placements.
+// @address 0x2af930 game_engine_apply_map_fixups
+static void game_engine_apply_map_fixups(const game_options *options)
+{
+    if (main_game_globals.reset_in_progress || options->determinism_version < 4)
+        return;
+    if (options->map_id == 520)
+    {
+        XPhysicalProtect(g_cache_file_globals.tag_cache_base_address, g_cache_file_globals.header.total_tags_size, 4);
+        s_multiplayer_constants *constants = 0;
+        if (global_game_globals && global_game_globals->multiplayer_globals_index != -1)
+        {
+            const s_multiplayer_globals_definition *definition = (const s_multiplayer_globals_definition *)
+                global_tag_instances[datum_index_to_absolute_index(global_game_globals->multiplayer_globals_index)].definition;
+            if (definition && definition->runtime.count > 0 && definition->runtime.address)
+                constants = (s_multiplayer_constants *)((const s_multiplayer_runtime_globals_definition *)
+                    definition->runtime.address)->multiplayer_constants.address;
+        }
+        if (constants)
+        {
+            game_engine_set_player_spawn_influence(&constants->ally_bias_influence, 2.5f, 2.5f, 3.0f, -2.5f, -1000.0f);
+            game_engine_set_player_spawn_influence(&constants->enemy_bias_influence, 6.0f, 8.0f, 3.0f, -2.5f, -200.0f);
+            game_engine_set_player_spawn_influence(&constants->vehicle_influence, 6.0f, 6.0f, 2.0f, -1.0f, 50.0f);
+            game_engine_set_player_spawn_influence(&constants->projectile_influence, 6.0f, 6.0f, 2.0f, -1.0f, 75.0f);
+            game_engine_set_player_spawn_influence(&constants->dead_teammate_influence, 4.0f, 6.0f, 3.0f, -1.0f, -500.0f);
+        }
+    }
+    else if (options->map_id == 470)
+    {
+        XPhysicalProtect(g_cache_file_globals.tag_cache_base_address, g_cache_file_globals.header.total_tags_size, 4);
+        c_object_identifier identifier;
+        identifier.m_unique_id = 0x9e540001;
+        identifier.m_origin_bsp_index = -1;
+        identifier.m_type = _object_type_vehicle;
+        identifier.m_source = 1;
+        s_scenario_object *scenario_object = identifier.find_scenario_object_from_scenario(global_scenario, 0);
+        if (scenario_object)
+            scenario_object->name_index = -1;
+    }
+}
+
 // @address 0x216710 ?game_engine_initialize_for_new_map@@YAXXZ
 void game_engine_initialize_for_new_map(void)
 {
@@ -2145,6 +2203,7 @@ void game_engine_initialize_for_new_map(void)
     ((c_area_set<c_teleporter_area, 32> *)game_engine_globals->teleporter_slot_table)->initialize(0x440, 112, _multiplayer_team_designator_none);
     game_engine_globals->last_respawn_time = 0;
     game_engine_globals->respawn_count = 0;
+    game_engine_apply_map_fixups(&game_globals->options); // TU2
 }
 
 c_datamine::~c_datamine() {}
@@ -2982,6 +3041,8 @@ extern "C" void game_engine_boot_player(long player_index)
     event.effect_player_index = player_index;
     event.effect_team_index = ((player_datum *)(players->data + player_absolute_index * sizeof(player_datum)))->configuration.host.team_index;
     game_engine_send_event(&event);
+    // TU2: the booted player's machine is marked in the game results
+    game_results_notify_machine_left(&player->machine);
     if (game_is_cooperative())
         return;
     c_simulation_watcher *watcher = g_simulation_globals.watcher;

@@ -193,7 +193,13 @@ inline s_bitmap_widget_definition::s_bitmap_widget_definition() :
     bitmap.index = -1;
     shader.index = -1;
 }
-__forceinline s_text_widget_block::s_text_widget_block()
+// @address 0x4a53e0 ??0s_text_widget_block@@QAA@XZ
+// TU2 (12070): out of line (TU0 inlined it); the message-of-the-day screen builds text blocks too.
+#if defined(_XBOX) && !defined(__clang__)
+inline s_text_widget_block::s_text_widget_block()
+#else
+s_text_widget_block::s_text_widget_block()
+#endif
 {
     s_gui_tag_reference defaults('txt3');
     text_widget_template = defaults;

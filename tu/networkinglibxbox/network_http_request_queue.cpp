@@ -10,6 +10,7 @@
 #include "networking/logic/storage/network_http_request_cache.h"
 #include "text/font_cache.h"
 #include "interface/user_interface_networking.h"
+#include "networking/logic/network_session_interface.h"
 #include "networking/logic/storage/network_http_request_queue.h"
 #include "networking/logic/storage/network_http_request_queue_internals.h"
 #include "networking/online_lsp_server_acquire_result_types.h"
@@ -286,7 +287,8 @@ e_network_http_request_result c_network_http_request_queue::read_bytes_internal(
     *out_item_was_removed = false;
     if (item_index == 0) {
         if (item->phase == 0) {
-            if (!user_interface_networking_is_throttled())
+            // TU2 (12070): matchmaking requests ignore the UI networking throttle
+            if (network_life_cycle_in_matchmaking() || !user_interface_networking_is_throttled())
                 result = acquire_server(request_item);
             else result = 0;
         } else if (item->phase == 1) {

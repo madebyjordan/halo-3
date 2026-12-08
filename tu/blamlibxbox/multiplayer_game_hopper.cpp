@@ -529,6 +529,64 @@ long multiplayer_game_hopper_compute_skill_match_delta(long index)
   return skill_match_delta;
 }
 
+// TU2 (12070), guessed name (written by the profile-ranks stage 3 helper). Hands back a player's global experience,
+// rank and grade (the host's calculated statistics, 0 when not valid) and the rank in the player's current playlist:
+// the playlist's experience pair (TU2 carries it in displayed_statistics.unranked_won/custom_won, see
+// network_leaderboard_build_user_stats) ranked against the second rank tables, capped by the global highest skill.
+// Called by main_update_signin_cache_entry, gui_screen_in_progress_update_player_display and the player select
+// and start menu statistics displays.
+// @address 0x2b8cb8 multiplayer_game_hopper_get_player_experience_ranks
+extern "C" void multiplayer_game_hopper_get_player_experience_ranks(const s_player_configuration *player,
+    long *global_experience, long *global_rank, long *global_grade,
+    long *hopper_experience, long *hopper_rank, long *hopper_grade)
+{
+  const s_calculated_player_statistics *calculated = &player->host.calculated_statistics;
+  long experience = 0;
+  long rank = 0;
+  long grade = 0;
+  if (calculated->global_valid) {
+    experience = calculated->experience;
+    rank = calculated->experience_rank;
+    grade = calculated->experience_grade;
+  }
+  *global_experience = experience;
+  *global_rank = rank;
+  *global_grade = grade;
+  const s_player_configuration_from_client *client = &player->client;
+  long difference = 0;
+  long playlist_rank = 0;
+  long playlist_grade = 0;
+  if (client->hopper_statistics.valid && client->displayed_statistics.valid && client->global_statistics.valid) {
+    long score = client->displayed_statistics.unranked_won;
+    difference = score - client->displayed_statistics.custom_won;
+    long highest_skill = client->global_statistics.highest_skill;
+    if (score == 0) {
+      // playlist_rank and playlist_grade stay 0
+    } else if (difference <= 0) {
+      playlist_rank = 1;
+    } else {
+      long skill_rank = 0;
+      for (long index = 14; index-- > 0; ) {
+        if (g_network_configuration.rank_experience_thresholds_v2[index] <= highest_skill) {
+          skill_rank = index;
+          break;
+        }
+      }
+      long step;
+      for (step = (skill_rank << 2) | 3; step > 0; --step) {
+        long threshold = g_network_configuration.rank_grade_thresholds_v2[step];
+        if (threshold != 0 && threshold <= difference)
+          break;
+      }
+      playlist_rank = step >> 2;
+      playlist_grade = step & 3;
+    }
+  }
+  *hopper_experience = difference;
+  *hopper_rank = playlist_rank;
+  *hopper_grade = playlist_grade;
+}
+
 // @address 0x2b8e00 multiplayer_game_hopper_compute_experience_rank
 extern "C" void multiplayer_game_hopper_compute_experience_rank(
     long score, long baseline, long level_points, long *difference_out, long *rank_out, long *grade_out)
@@ -749,9 +807,8 @@ extern "C" void multiplayer_game_hopper_client_compute_repeated_play_adjustment_
     if (matches > maximum_matches)
       maximum_matches = matches;
   }
-  if (flags & 256)
-    weight = 0;
-  else if (penalty_end != 0 && maximum_matches > 0 && maximum_matches >= penalty_end)
+  // TU2 dropped TU0's first rule here (ban flag 0x100 zeroed the weight); only flag 0x200 still forbids.
+  if (penalty_end != 0 && maximum_matches > 0 && maximum_matches >= penalty_end)
     weight = 0;
   else if (penalty_start != 0 && maximum_matches >= penalty_start)
     weight = (penalty_start - maximum_matches) * 100 / (penalty_end - penalty_start) + 100;
@@ -1032,7 +1089,16 @@ extern "C" int multiplayer_game_hopper_get_configuration_data(char *storage, voi
 
   size = 0;
   data = 0;
-  status = ((c_http_buffer_downloader *)storage)->get_data((const char **)&data, (long *)&size);
+  // TU2: reads the downloader state without updating it; multiplayer_game_hopper_update updates the downloader first
+  {
+    const c_http_buffer_downloader *downloader = (const c_http_buffer_downloader *)storage;
+    if (downloader->m_internal_status == c_http_buffer_downloader::_internal_status_cache_ready ||
+        downloader->m_internal_status == c_http_buffer_downloader::_internal_status_cache_submitting) {
+      data = downloader->m_buffer;
+      size = downloader->m_bytes_received;
+    }
+    status = network_http_buffer_downloader_get_public_status(downloader->m_internal_status);
+  }
   if (status == multiplayer_game_hopper_download_complete && data != 0) {
     if (block->download_id != ((c_http_buffer_downloader *)storage)->m_retry_count) {
       block->data = network_blf_find_chunk_in_file((const char *)data, size, 0x6d686366, 11, _blf_file_authentication_none, (unsigned long *)&block->size);
@@ -1064,7 +1130,16 @@ extern "C" int multiplayer_game_hopper_get_description_data(char *storage, void 
 
   size = 0;
   data = 0;
-  status = ((c_http_buffer_downloader *)storage)->get_data((const char **)&data, (long *)&size);
+  // TU2: reads the downloader state without updating it; multiplayer_game_hopper_update updates the downloader first
+  {
+    const c_http_buffer_downloader *downloader = (const c_http_buffer_downloader *)storage;
+    if (downloader->m_internal_status == c_http_buffer_downloader::_internal_status_cache_ready ||
+        downloader->m_internal_status == c_http_buffer_downloader::_internal_status_cache_submitting) {
+      data = downloader->m_buffer;
+      size = downloader->m_bytes_received;
+    }
+    status = network_http_buffer_downloader_get_public_status(downloader->m_internal_status);
+  }
   if (status == multiplayer_game_hopper_download_complete && data != 0) {
     if (block->download_id != ((c_http_buffer_downloader *)storage)->m_retry_count) {
       block->data = network_blf_find_chunk_in_file((const char *)data, size, 0x6d686466, 3, _blf_file_authentication_none, (unsigned long *)&block->size);
@@ -1096,7 +1171,16 @@ extern "C" int multiplayer_game_hopper_get_game_set_data(char *storage, void **o
 
   size = 0;
   data = 0;
-  status = ((c_http_buffer_downloader *)storage)->get_data((const char **)&data, (long *)&size);
+  // TU2: reads the downloader state without updating it; multiplayer_game_hopper_update updates the downloader first
+  {
+    const c_http_buffer_downloader *downloader = (const c_http_buffer_downloader *)storage;
+    if (downloader->m_internal_status == c_http_buffer_downloader::_internal_status_cache_ready ||
+        downloader->m_internal_status == c_http_buffer_downloader::_internal_status_cache_submitting) {
+      data = downloader->m_buffer;
+      size = downloader->m_bytes_received;
+    }
+    status = network_http_buffer_downloader_get_public_status(downloader->m_internal_status);
+  }
   if (status == multiplayer_game_hopper_download_complete && data != 0) {
     if (block->download_id != ((c_http_buffer_downloader *)storage)->m_retry_count) {
       block->data = network_blf_find_chunk_in_file((const char *)data, size, 0x67736574, 6, _blf_file_authentication_none, (unsigned long *)&block->size);
@@ -1843,6 +1927,7 @@ extern "C" void multiplayer_game_hopper_update(void)
     long configuration_download_id = globals.configuration_downloader.m_retry_count;
     if (globals.configuration_download_id != configuration_download_id && network_life_cycle_can_download_files())
     {
+        globals.configuration_downloader.get_data();
         long status = multiplayer_game_hopper_get_configuration_data((char *)&globals.configuration_downloader, &buffer, (unsigned int *)&buffer_size);
         if (status == 2)
         {
@@ -1883,6 +1968,7 @@ extern "C" void multiplayer_game_hopper_update(void)
     long description_download_id = globals.description_downloader.m_retry_count;
     if (globals.description_download_id != description_download_id && network_life_cycle_can_download_files())
     {
+        globals.description_downloader.get_data();
         long status = multiplayer_game_hopper_get_description_data((char *)&globals.description_downloader, &buffer, (unsigned int *)&buffer_size);
         if (status == 2)
         {
@@ -1908,6 +1994,7 @@ extern "C" void multiplayer_game_hopper_update(void)
     long game_set_download_id = globals.game_set_downloader.m_retry_count;
     if (globals.game_set_download_id != game_set_download_id && network_life_cycle_can_download_files())
     {
+        globals.game_set_downloader.get_data();
         long status = multiplayer_game_hopper_get_game_set_data((char *)&globals.game_set_downloader, &buffer, (unsigned int *)&buffer_size);
         if (status == 2)
         {
@@ -1931,6 +2018,7 @@ extern "C" void multiplayer_game_hopper_update(void)
         }
     }
 
+    globals.game_variant_downloader.get_data();
     long game_variant_status = network_http_buffer_downloader_get_game_variant(&globals.game_variant_downloader, &buffer, &buffer_size);
     if (game_variant_status == 2)
     {
@@ -1957,6 +2045,7 @@ extern "C" void multiplayer_game_hopper_update(void)
         globals.game_variant_downloader.clear_hash();
     }
 
+    globals.map_variant_downloader.get_data();
     long map_variant_status = network_http_buffer_downloader_get_map_variant(&globals.map_variant_downloader, &buffer, &buffer_size);
     if (map_variant_status == 2)
     {

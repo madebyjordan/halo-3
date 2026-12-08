@@ -28,6 +28,10 @@ extern "C" long levels_get_default_multiplayer_map_id(void);
 extern "C" bool levels_is_map_type_allowed(long type);
 extern "C" void levels_get_multiplayer_map_ids(long *unique_ids, long *count);
 extern "C" char *levels_get_map_scenario_path(long campaign_id, long map_id, char *name, long name_size);
+// TU2 (guessed names)
+extern "C" char *levels_get_map_original_scenario_path(long campaign_id, long map_id, char *name, long name_size);
+extern "C" char *levels_get_unredirected_map_path(const char *path, char *result);
+extern "C" bool levels_map_pack_type_2_map_installed();
 extern "C" bool levels_try_and_get_datum(s_data_array *data, int unique_id, s_datum *result);
 extern "C" unsigned char levels_is_index_in_range(const s_cache_file_resource_element_set *set, long index);
 extern "C" void levels_get_campaign_map_ids(long campaign_id, long *map_ids, long *count);

@@ -42,6 +42,7 @@
 #include "interface/queued_work_item_status_state_types.h"
 #include "interface/gui_screens/start_menu/panes/hq_service_record_file_share/gui_start_menu_hq_service_record_file_share.h"
 #include "networking/online/online_lsp.h"
+#include "networking/online/online_url_name_globals.h"
 #include "interface/c_signed_in_users_watcher.h"
 #include "zlib/blam_zlib_memory_types.h"
 #include "networking/tools/blf_header_types.h"
@@ -1371,7 +1372,9 @@ void c_online_files_enumerator::update()
         {
             c_static_string<256> url;
             url.m_string[0] = 0;
-            url.print("/gameapi/FilesGetCatalog.ashx?userId=%016I64x&shareId=%016I64x&locale=%s", m_xuid, m_owner_xuid, get_current_language_suffix(0));
+            // TU2 (12070): the URL carries the title id first
+            const char *title_id = online_url_get_title_id();
+            url.print("/gameapi/FilesGetCatalog.ashx?title=%s&userId=%016I64x&shareId=%016I64x&locale=%s", title_id, m_xuid, m_owner_xuid, get_current_language_suffix(0));
             c_network_http_request_description description(url.m_string, _http_request_type_get);
             c_network_http_request_queue *queue = c_network_http_request_queue::get(_network_http_request_queue_files);
             m_request_cookie = queue->start_request_into_buffer(online_lsp_service_shr, &description, m_results, sizeof(m_results));
@@ -1409,7 +1412,8 @@ void c_online_files_deleter::update()
         {
             c_static_string<256> url;
             url.m_string[0] = 0;
-            url.print("/gameapi/FilesDelete.ashx?userId=%016I64x&shareId=%016I64x&slot=%d&serverId=%s", m_xuid, m_owner_xuid, m_slot_index, m_name);
+            // TU2 (12070): the URL carries the title id first
+            url.print("/gameapi/FilesDelete.ashx?title=%s&userId=%016I64x&shareId=%016I64x&slot=%d&serverId=%s", online_url_get_title_id(), m_xuid, m_owner_xuid, m_slot_index, m_name);
             c_network_http_request_description description(url.m_string, _http_request_type_get);
             m_request_cookie = c_network_http_request_queue::get(_network_http_request_queue_files)
                                    ->start_request_into_buffer(online_lsp_service_shr, &description, m_results, sizeof(m_results));
@@ -2070,9 +2074,10 @@ e_async_completion c_online_file_manager::async_do_upload(s_async_task *task)
                     if (file_get_size(upload->transfer.source_file, &size))
                     {
                         upload->file_size = size;
-                        url.print("/gameapi/FilesNewUpload.ashx?userId=%016I64x&shareId=%016I64x&slot=%d"
+                        // TU2 (12070): the URL carries the title id first
+                        url.print("/gameapi/FilesNewUpload.ashx?title=%s&userId=%016I64x&shareId=%016I64x&slot=%d"
                             "&uniqueId=%016I64x&fileType=%d&uncompressedSize=%d&compressedSize=%d",
-                            upload->work_item->owner_xuid,
+                            online_url_get_title_id(), upload->work_item->owner_xuid,
                             upload->work_item->requester_xuid, upload->work_item->slot, metadata.unique_id, metadata.file_type,
                             metadata.size_in_bytes, size);
                         c_network_http_request_description description(url.m_string, _http_request_type_get);
@@ -2150,9 +2155,10 @@ e_async_completion c_online_file_manager::async_do_upload(s_async_task *task)
                         c_static_string<256> url;
                         url.m_string[0] = 0;
                         upload->file_size = size;
+                        // TU2 (12070): the URL carries the title id first
                         url.print(
-                            "/gameapi/FilesGetUploadProgress.ashx?userId=%016I64x&shareId=%016I64x&slot=%d&serverId=%s",
-                            upload->work_item->owner_xuid, upload->work_item->requester_xuid,
+                            "/gameapi/FilesGetUploadProgress.ashx?title=%s&userId=%016I64x&shareId=%016I64x&slot=%d&serverId=%s",
+                            online_url_get_title_id(), upload->work_item->owner_xuid, upload->work_item->requester_xuid,
                             upload->work_item->slot, upload->work_item->hash);
                         c_network_http_request_description description(url.m_string, _http_request_type_get);
                         upload->request_id = c_network_http_request_queue::get(_network_http_request_queue_files)
@@ -2226,6 +2232,9 @@ e_async_completion c_online_file_manager::async_do_upload(s_async_task *task)
             requester.print("%016I64x", upload->work_item->requester_xuid);
             slot.print("%d", upload->work_item->slot);
             online_files_upload_headers(upload)->m_string[0] = 0;
+            // TU2 (12070): a "title" header goes first
+            online_files_upload_headers(upload)->append_print( "%s: \"%s\"\r\n", "title",
+                online_url_get_title_id());
             online_files_upload_headers(upload)->append_print( "%s: \"%s\"\r\n", "serverId",
                 upload->work_item->hash);
             online_files_upload_headers(upload)->append_print( "%s: \"%s\"\r\n",
@@ -2385,9 +2394,10 @@ e_async_completion c_online_file_manager::async_do_download(s_async_task *task)
                                 download->transfer.get_base_filename(&base_filename);
                                 c_static_string<256> url;
                                 url.m_string[0] = 0;
-                                url.print("/gameapi/FilesStageForDownload.ashx?userId=%016I64x&shareId=%016I64x&slot=%d&serverId=%s"
+                                // TU2 (12070): the URL carries the title id first
+                                url.print("/gameapi/FilesStageForDownload.ashx?title=%s&userId=%016I64x&shareId=%016I64x&slot=%d&serverId=%s"
                                     "&startPosition=%d&fromAutoQueue=%d&preview=%d",
-                                    download->work_item->owner_xuid, download->work_item->requester_xuid,
+                                    online_url_get_title_id(), download->work_item->owner_xuid, download->work_item->requester_xuid,
                                     download->work_item->slot, download->work_item->hash, download->flags,
                                     download->work_item->user_initiated != 0, 0);
                                 c_network_http_request_description description(url.m_string, _http_request_type_get);
@@ -2463,6 +2473,9 @@ e_async_completion c_online_file_manager::async_do_download(s_async_task *task)
                 share_id.print("%016I64x", download->work_item->requester_xuid);
                 slot.print("%d", download->work_item->slot);
                 online_files_download_headers(download)->m_string[0] = 0;
+                // TU2 (12070): a "title" header goes first
+                online_files_download_headers(download)->append_print("%s: \"%s\"\r\n",
+                    "title", online_url_get_title_id());
                 online_files_download_headers(download)->append_print("%s: \"%s\"\r\n",
                     "serverId", download->work_item->hash);
                 online_files_download_headers(download)->append_print("%s: \"%s\"\r\n",

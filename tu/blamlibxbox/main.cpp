@@ -341,6 +341,12 @@ union u_main_word_pair
 };
 
 #include "interface/controller_signin_cache.h"
+#include "game/player_configuration.h"
+#include "game/date_and_time_types.h"
+#include "game/multiplayer_game_hopper.h"
+#include "game/hopper_configuration.h"
+#include "networking/logic/network_leaderboard_globals_types.h"
+#include "networking/network_configuration_globals.h"
 
 #include "game/game_achievements.h"
 
@@ -2013,134 +2019,172 @@ void __tls_set_g_main_render_timing_data_allocator(void *allocator)
 
 
 
-// TU2-STAGE3: TU2 (12070) rewrote this around per-playlist ranks: the sign-in cache (now 0x24 bytes an entry,
-// filled by the new 0x221f88/0x221d38 from the matchmaking hopper and its statistics) names a hopper and a profile
-// slot, and the shown rank is kept in c_player_profile_interface::last_played.hopper_ranks. Until that is ported,
-// this keeps TU0's in-session check: the dialog shows when the live rank passes the cached one, and nothing is saved.
-// @address 0x2221b8 main_update_profile_rank_grade
-extern "C" void main_update_profile_rank_grade(void)
+// TU2 (12070), guessed name: fills one controller's sign-in cache entry from the playlist the player is in (their
+// hopper statistics, the playlist's rank and the leaderboard's highest skill) and works out the player's spartan
+// milestone in it, as TU0's network_configuration_get_player_class did from the global rank. False when the player
+// has no playlist statistics yet.
+// @address 0x221d38 main_update_signin_cache_entry
+extern "C" bool main_update_signin_cache_entry(s_controller_signin_cache_entry *signin_cache, long controller_index)
 {
-    s_controller_signin_cache_entry *signin_cache;
-    int global_rank;
-    int global_grade;
-    int cached_rank;
-    int cached_grade;
-    void *message_storage;
-    int message_previous_grade;
-    int message_previous_rank;
-    int next_rank_controller;
-    int controller_index;
-    int current_rank_grade;
-    int cached_rank_grade;
-    int promoted_rank_grade;
-    s_player_profile_summary profile_summary;
-    controller_index = 0;
-    do {
-        signin_cache = &g_controller_signin_cache[controller_index];
-        if (((unsigned int)(signed char)signin_cache->valid != 0)) {
-            user_interface_session_get_player_profile_summary((e_controller_index)controller_index, &profile_summary);
-            // match: 0x2221b8: volatile reads load rank and grade straight into r31/r28; plain reads load r11/r10 and copy
-            const volatile s_player_profile_summary &live_summary = profile_summary;
-            global_rank = live_summary.global_rank;
-            global_grade = live_summary.global_grade;
-            current_rank_grade = -1;
-            if (((unsigned int)global_rank <= 13) && ((unsigned int)global_grade <= 3))
-                current_rank_grade = g_experience_rank_icon_element_handles[global_rank][global_grade];
-            cached_rank = signin_cache->info_key;
-            cached_rank_grade = -1;
-            cached_grade = signin_cache->global_grade;
-            if (((unsigned int)cached_rank <= 13) && ((unsigned int)cached_grade <= 3))
-                cached_rank_grade = g_experience_rank_icon_element_handles[cached_rank][cached_grade];
-            if ((current_rank_grade > cached_rank_grade) &&
-                ((((unsigned char)window_manager_is_profile_screen_present(g_controller_signin_cache)) == 0))) {
-                promoted_rank_grade = -1;
-                if (((unsigned int)global_rank <= 13) && ((unsigned int)global_grade <= 3))
-                    promoted_rank_grade = g_experience_rank_icon_element_handles[global_rank][global_grade];
-                if ((promoted_rank_grade >= 0)) {
-                    message_storage = user_interface_malloc_tracked(sizeof(c_load_campaign_select_difficulty_screen_message), 0, 0);
-                    if ((message_storage != 0)) {
-                        message_previous_grade = signin_cache->global_grade;
-                        message_previous_rank = signin_cache->info_key;
-                        c_load_campaign_select_difficulty_screen_message *message =
-                            new (message_storage) c_load_campaign_select_difficulty_screen_message(_string_id_spartan_rank_dialog,
-                                (e_controller_index)(controller_index), _console_window, _string_id_top_most,
-                                message_previous_rank, message_previous_grade, global_rank, global_grade);
-                        ::user_interface_messaging_post(message);
-                    }
-                }
-                signin_cache->info_key = global_rank;
-                signin_cache->global_grade = global_grade;
-            }
+    s_controller_signin_cache_entry *entry = &signin_cache[controller_index];
+    if (controller_index == -1)
+        return false;
+    long player_index = user_interface_session_get_player_at_local_controller((e_controller_index)controller_index);
+    if (player_index == -1)
+        return false;
+    const s_player_configuration *player = user_interface_session_get_player_data(player_index);
+    if (player == 0 || !player->client.hopper_statistics.valid)
+        return false;
+    const c_hopper_configuration *hopper = multiplayer_game_hoppers_get_hopper_configuration(player->client.hopper_statistics.hopper_identifier);
+    if (hopper == 0)
+        return false;
+    bool skill_valid = false;
+    long user_index = g_controller_globals.controllers[controller_index].user_index;
+    if ((unsigned long)user_index <= 3) {
+        const s_leaderboard_user *user = &network_leaderboard_globals.users[user_index];
+        if (user->valid && (user->highest_skill_valid == 1 || user->highest_skill_valid == 2)) {
+            // statistics[10] is the leaderboard's highest skill (_leaderboard_statistic_highest_skill).
+            long highest_skill = user->statistics[10].data.value.integer;
+            if (highest_skill <= 1)
+                highest_skill = 1;
+            else if (highest_skill >= 50)
+                highest_skill = 50;
+            entry->highest_skill = highest_skill;
+            if (highest_skill <= user->highest_skill)
+                highest_skill = user->highest_skill;
+            entry->highest_skill = highest_skill;
+            skill_valid = true;
         }
-        next_rank_controller = -1;
-        if (((unsigned int)controller_index <= 2))
-            next_rank_controller = (controller_index + 1);
-        controller_index = next_rank_controller;
-    } while ((next_rank_controller != -1));
+    }
+    if (!skill_valid)
+        return false;
+    long global_experience = 0;
+    long global_rank = 0;
+    long global_grade = 0;
+    entry->hopper_identifier = hopper->get_hopper_identifier();
+    entry->hopper_rank_index = hopper->get_hopper_configuration()->image_index;
+    multiplayer_game_hopper_get_player_experience_ranks(player, &global_experience, &global_rank, &global_grade,
+        &entry->hopper_experience, &entry->hopper_rank, &entry->hopper_grade);
+    entry->games_completed = player->client.hopper_statistics.games_completed;
+    long player_class = 0;
+    if (entry->highest_skill != -1 && !g_network_configuration_state.download_failed && g_network_configuration_state.downloaded_data_valid) {
+        if (entry->hopper_rank >= 7 && entry->highest_skill >= g_network_configuration.rank_experience_thresholds_v2[7])
+            player_class = 4;
+        else if (entry->hopper_rank >= 5)
+            player_class = 3;
+        else if (entry->hopper_experience >= g_network_configuration.basic_training_completion_minimum_experience
+            || entry->games_completed >= g_network_configuration.basic_training_completion_minimum_games_completed)
+            player_class = 2;
+        else if (entry->hopper_rank >= 1 || entry->games_completed > 0)
+            player_class = 1;
+    }
+    entry->player_class = player_class;
+    return true;
 }
 
-// 0x211690: one pass over the four controllers. Each signed-in controller's cached campaign difficulty is compared
-// with the live summary element handle; when the live handle is better, a load screen message is posted,
-// achievements are granted, the profile gets the handle, and the cache takes the handle.
-// @address 0x222088 main_update_campaign_achievements
-extern "C" void main_update_campaign_achievements(void)
+// TU2 (12070), guessed name; replaces TU0's controller_update_signin_cache (0x8ea58). Every controller signed in to the
+// machine as a real (not guest, not unsigned-in) user gets its entry refilled; the rest are marked not valid.
+// @address 0x221f88 main_update_signin_cache
+extern "C" void main_update_signin_cache(s_controller_signin_cache_entry *signin_cache)
 {
-    s_controller_signin_cache_entry *signin_cache;
-    c_player_profile_interface *player_profile;
-    int campaign_difficulty;
-    int cached_difficulty;
-    void *message_storage;
-    int next_slot;
-    int controller_index;
-    long *best_difficulty;
-    long difficulty_storage;
-    s_player_profile_summary profile_summary;
-    controller_index = 0;
+    long controller_index = 0;
+    long next_controller_index;
     do {
-        signin_cache = &g_controller_signin_cache[controller_index];
-        if (((unsigned int)(signed char)signin_cache->valid != 0)) {
-            player_profile = g_controller_globals.controllers[controller_index].get_player_profile_interface();
-            user_interface_session_get_player_profile_summary((e_controller_index)controller_index, &profile_summary);
-            campaign_difficulty = network_configuration_get_player_class(&profile_summary);
-            cached_difficulty = signin_cache->key;
-            difficulty_storage = campaign_difficulty;
-            if ((campaign_difficulty > cached_difficulty)) {
-                // match: 0x222088: keeps g_controller_globals in r27 and the message vtable address in r26; without it they swap
-                __assume(&g_controller_globals != 0);
-                if ((((unsigned char)window_manager_is_profile_screen_present(g_controller_signin_cache)) == 0)) {
-                    if ((campaign_difficulty > player_profile->last_played.campaign_difficulty)) {
-                        message_storage = user_interface_malloc_tracked(sizeof(c_load_object_creation_screen_message), 0, 0);
-                        if (message_storage != 0) {
-                            c_load_object_creation_screen_message *message = new (message_storage) c_load_object_creation_screen_message(
-                                _string_id_spartan_milestone_dialog, (e_controller_index)controller_index,
-                                _console_window, _string_id_top_most, campaign_difficulty);
-                            ::user_interface_messaging_post(message);
-                        }
-                        switch (campaign_difficulty) {
-                        case 2:
-                            game_grant_achievement_to_local_player((e_controller_index)controller_index, _achievement_graduate, true);
-                            break;
-                        case 3:
-                            game_grant_achievement_to_local_player((e_controller_index)controller_index, _achievement_unsc_spartan, true);
-                            break;
-                        case 4:
-                            game_grant_achievement_to_local_player((e_controller_index)controller_index, _achievement_spartan_officer, true);
-                            break;
-                        }
-                        if ((campaign_difficulty >= 0))
-                            player_profile->set_campaign_difficulty((e_campaign_difficulty_level)campaign_difficulty, true);
-                    }
-                    if ((campaign_difficulty > signin_cache->key)) best_difficulty = &difficulty_storage;
-                    else best_difficulty = &signin_cache->key;
-                    signin_cache->key = *best_difficulty;
+        c_controller_interface *controller = &g_controller_globals.controllers[controller_index];
+        bool valid = false;
+        if (controller != 0 && controller->is_signed_in_to_machine() && !controller->is_guest() &&
+            !controller->is_unsigned_in_user())
+            valid = main_update_signin_cache_entry(signin_cache, controller_index);
+        signin_cache[controller_index].valid = valid;
+        next_controller_index = -1;
+        if ((unsigned long)controller_index <= 2)
+            next_controller_index = controller_index + 1;
+        controller_index = next_controller_index;
+    } while (next_controller_index != -1);
+}
+
+// TU2 (12070): ranks are kept per playlist. Each valid cache entry names a playlist and its profile slot
+// (c_player_profile_interface::last_played.hopper_ranks); a slot that held another playlist is reset to 0, and when the
+// cached rank_grade passes the one saved in the slot the rank dialog is posted and the slot is saved with it.
+// TU0 compared the global rank against the cache and saved nothing.
+// @address 0x2221b8 main_update_profile_rank_grade
+extern "C" void main_update_profile_rank_grade(s_controller_signin_cache_entry *signin_cache)
+{
+    long controller_index = 0;
+    long next_controller_index;
+    do {
+        s_controller_signin_cache_entry *entry = &signin_cache[controller_index];
+        if (entry->valid) {
+            c_player_profile_interface *player_profile = g_controller_globals.controllers[controller_index].get_player_profile_interface();
+            long rank_grade = (entry->hopper_rank << 2) | entry->hopper_grade;
+            const s_player_profile_hopper_rank *saved = &player_profile->last_played.hopper_ranks[entry->hopper_rank_index];
+            long saved_rank_grade = saved->rank_grade;
+            if ((unsigned short)saved->hopper_identifier != entry->hopper_identifier) {
+                player_profile->set_hopper_rank(entry->hopper_rank_index, entry->hopper_identifier, 0, true);
+                saved_rank_grade = 0;
+            }
+            if (rank_grade > saved_rank_grade &&
+                ((unsigned char)window_manager_is_profile_screen_present(signin_cache)) == 0) {
+                void *message_storage = user_interface_malloc_tracked(sizeof(c_load_campaign_select_difficulty_screen_message), 0, 0);
+                if (message_storage != 0) {
+                    c_load_campaign_select_difficulty_screen_message *message =
+                        new (message_storage) c_load_campaign_select_difficulty_screen_message(_string_id_spartan_rank_dialog,
+                            (e_controller_index)controller_index, _console_window, _string_id_top_most,
+                            saved_rank_grade >> 2, saved_rank_grade & 3, entry->hopper_rank, entry->hopper_grade);
+                    ::user_interface_messaging_post(message);
                 }
+                player_profile->set_hopper_rank(entry->hopper_rank_index, entry->hopper_identifier, rank_grade, true);
             }
         }
-        next_slot = -1;
-        if (((unsigned int)controller_index <= 2))
-            next_slot = (controller_index + 1);
-        controller_index = next_slot;
-    } while ((next_slot != -1));
+        next_controller_index = -1;
+        if ((unsigned long)controller_index <= 2)
+            next_controller_index = controller_index + 1;
+        controller_index = next_controller_index;
+    } while (next_controller_index != -1);
+}
+
+// TU2 (12070): the spartan milestone now comes from the sign-in cache (the player's class in their playlist). When it
+// passes the one saved in the profile (last_played.campaign_difficulty), the milestone dialog is posted, the matching
+// achievement is granted and the profile saves it. TU0 compared the global player class against the cache and
+// updated the cache too.
+// @address 0x222088 main_update_campaign_achievements
+extern "C" void main_update_campaign_achievements(s_controller_signin_cache_entry *signin_cache)
+{
+    long controller_index = 0;
+    long next_controller_index;
+    do {
+        s_controller_signin_cache_entry *entry = &signin_cache[controller_index];
+        if (entry->valid) {
+            c_player_profile_interface *player_profile = g_controller_globals.controllers[controller_index].get_player_profile_interface();
+            if (entry->player_class > player_profile->last_played.campaign_difficulty &&
+                ((unsigned char)window_manager_is_profile_screen_present(signin_cache)) == 0) {
+                void *message_storage = user_interface_malloc_tracked(sizeof(c_load_object_creation_screen_message), 0, 0);
+                if (message_storage != 0) {
+                    c_load_object_creation_screen_message *message = new (message_storage) c_load_object_creation_screen_message(
+                        _string_id_spartan_milestone_dialog, (e_controller_index)controller_index,
+                        _console_window, _string_id_top_most, entry->player_class);
+                    ::user_interface_messaging_post(message);
+                }
+                switch (entry->player_class) {
+                case 2:
+                    game_grant_achievement_to_local_player((e_controller_index)controller_index, _achievement_graduate, true);
+                    break;
+                case 3:
+                    game_grant_achievement_to_local_player((e_controller_index)controller_index, _achievement_unsc_spartan, true);
+                    break;
+                case 4:
+                    game_grant_achievement_to_local_player((e_controller_index)controller_index, _achievement_spartan_officer, true);
+                    break;
+                }
+                if (entry->player_class >= 0)
+                    player_profile->set_campaign_difficulty((e_campaign_difficulty_level)entry->player_class, true);
+            }
+        }
+        next_controller_index = -1;
+        if ((unsigned long)controller_index <= 2)
+            next_controller_index = controller_index + 1;
+        controller_index = next_controller_index;
+    } while (next_controller_index != -1);
 }
 
 // 0x211ab8: refresh the controller sign-in cache, then post campaign-difficulty
@@ -2202,20 +2246,18 @@ extern "C" void main_update_scenario_bits(void)
 }
 
 
-// TU2-STAGE3: TU2 (12070) also grants two Vidmaster achievements here (Lightswitch and 7 on 7, ids 77 and 78)
-// after the rank update; not ported yet.
+// TU2 (12070): one flag gates both updates (TU0 kept two that were always equal), the sign-in cache is refilled by
+// main_update_signin_cache, and after the rank update two Vidmaster achievements are granted: Lightswitch for rank 7
+// in the playlist, 7 on 7 for 7 playlist experience on the 7th day of a month.
 // @address 0x222408 main_update_profile_messages
 extern "C" void main_update_profile_messages(void *signin_cache)
 {
-    bool show_first = true;
-    bool show_second = true;
+    bool show = true;
     c_gui_screen_widget *node = g_window_manager.get_topmost_screen(_console_window);
     game_globals_storage *globals = tls_game_globals();
     bool active = globals && (globals->initializing || globals->map_active);
-    if (!active || globals->options.game_mode != 3) {
-        show_second = false;
-        show_first = false;
-    }
+    if (!active || globals->options.game_mode != 3)
+        show = false;
     if (node) {
         switch (node->get_name()) {
         case _string_id_spartan_milestone_dialog:
@@ -2226,17 +2268,31 @@ extern "C" void main_update_profile_messages(void *signin_cache)
         case _string_id_gui_dialog_two_items:
         case _string_id_gui_dialog_four_items:
         case _string_id_in_progress:
-            show_second = false;
-            show_first = false;
+            show = false;
             break;
         }
     }
-    ((void (*)(void *))controller_update_signin_cache)(g_controller_signin_cache);
-    if (show_first) {
-        ((void (*)(void *))main_update_campaign_achievements)(g_controller_signin_cache);
-    }
-    if (show_second) {
-        ((void (*)(void *))main_update_profile_rank_grade)(g_controller_signin_cache);
+    main_update_signin_cache(g_controller_signin_cache);
+    if (show) {
+        main_update_campaign_achievements(g_controller_signin_cache);
+        main_update_profile_rank_grade(g_controller_signin_cache);
+        long controller_index = 0;
+        long next_controller_index;
+        do {
+            s_controller_signin_cache_entry *entry = &g_controller_signin_cache[controller_index];
+            if (entry->valid) {
+                if (entry->hopper_rank == 7)
+                    game_grant_achievement_to_local_player((e_controller_index)controller_index, _achievement_vidmaster_lightswitch, true);
+                s_date_and_time date_and_time;
+                game_time_get_date_and_time(&date_and_time);
+                if (date_and_time.day == 7 && entry->hopper_experience == 7)
+                    game_grant_achievement_to_local_player((e_controller_index)controller_index, _achievement_vidmaster_7_on_7, true);
+            }
+            next_controller_index = -1;
+            if ((unsigned long)controller_index <= 2)
+                next_controller_index = controller_index + 1;
+            controller_index = next_controller_index;
+        } while (next_controller_index != -1);
     }
 }
 
@@ -2593,6 +2649,14 @@ void main_loop_enter()
     main_time_update_sync_milliseconds();
     main_render_update_last_milliseconds();
     rasterizer_main_initialize_render_thread_wake();
+    // TU2 (12070): draws one frame of the user interface over black before the render threads start.
+    unsigned long lock = _internal_halt_render_thread_and_lock_resources("..\\main\\main.cpp", 1192);
+    c_rasterizer::begin_frame();
+    rasterizer_set_default_render_targets();
+    main_render_user_interface_blank_frame();
+    main_time_throttle(0);
+    c_rasterizer::end_frame();
+    unlock_resources_and_resume_render_thread(lock);
     c_rasterizer::rasterizer_device_release_thread();
     start_thread(2);
     start_thread(5);

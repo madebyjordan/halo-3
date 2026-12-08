@@ -52,6 +52,10 @@
 #include "xbox/system_time.h"
 #include "main/loading_progress.h"
 #include "scenario/scenario.h"
+#include "sound/sound_classes.h"
+#include "sound/sound_globals_reference_types.h"
+#include "sound/sound_cache_file_definitions.h"
+#include "objects/object_definitions.h"
 
 // @address 0x11bcb74 g_maps_directory
 const char *g_maps_directory;
@@ -723,6 +727,61 @@ static __forceinline void cache_file_close()
         xenon_game_state_globals.active_file_index = -1;
     }
 }
+// @address 0x2069e8 scenario_tags_apply_sound_fixes
+// guessed name: TU2 patches the loaded sound tags in place. Sound classes 1/3/4/15 get a fixed -10/-9 dB
+// gain scale; on multiplayer scenarios class 16 becomes a short-range copy of class 42 and the melee
+// sound of player representations 2 and 3 moves from class 42 to class 16.
+static void scenario_tags_apply_sound_fixes(long game_globals_index, long scenario_index)
+{
+    if (game_globals_index == -1)
+        return;
+    s_game_globals *game_globals = (s_game_globals *)tag_get('matg', game_globals_index);
+    if (!game_globals || game_globals->sound_globals.count() == 0 || !game_globals->sound_globals.address)
+        return;
+    sound_classes *classes_tag = (sound_classes *)tag_get('sncl', game_globals->sound_globals.begin()->sound_classes.index);
+    if (!classes_tag)
+        return;
+    sound_class_definition *classes = classes_tag->classes;
+    const short k_gain_10_classes[] = { 1, 3 };
+    const short k_gain_9_classes[] = { 4, 15 };
+    for (long i = 0; i < NUMBEROF(k_gain_9_classes); i++)
+    {
+        sound_class_definition *sound_class = &classes[k_gain_9_classes[i]];
+        if (sound_class)
+        {
+            sound_class->scale_gain_lower.value = -9.0f;
+            sound_class->scale_gain_upper.value = -9.0f;
+        }
+    }
+    for (long i = 0; i < NUMBEROF(k_gain_10_classes); i++)
+    {
+        sound_class_definition *sound_class = &classes[k_gain_10_classes[i]];
+        if (sound_class)
+        {
+            sound_class->scale_gain_lower.value = -10.0f;
+            sound_class->scale_gain_upper.value = -10.0f;
+        }
+    }
+    if (scenario_index == -1 || ((scenario *)tag_get('scnr', scenario_index))->type != _scenario_type_multiplayer)
+        return;
+    memcpy(&classes[16], &classes[42], sizeof(sound_class_definition));
+    classes[16].minimum_distance = 3.0f;
+    classes[16].maximum_distance = 15.0f;
+    const s_player_representation *representations = game_globals->player_representations.begin();
+    for (long representation_index = 2; representation_index <= 3; representation_index++)
+    {
+        long unit_index = representations[representation_index].third_person_unit.index;
+        if (unit_index == -1)
+            continue;
+        s_object_definition *unit = (s_object_definition *)tag_get('obje', unit_index);
+        if (unit->melee_sound.index == -1)
+            continue;
+        s_cache_file_sound_definition *melee_sound = (s_cache_file_sound_definition *)tag_get('snd!', unit->melee_sound.index);
+        if (melee_sound->sound_class == 42)
+            melee_sound->sound_class = 16;
+    }
+}
+
 // @address 0x1b1140 ?scenario_tags_load@@YA_NPBD@Z
 bool scenario_tags_load(const char *scenario_path)
 {
@@ -824,6 +883,7 @@ bool scenario_tags_load(const char *scenario_path)
                 g_exposed_variable_list = s_exposed_variable::get_global_array();
                 g_cache_file_globals.tags_loaded = true;
                 scenario_index = cache_file_get_global_tag_index('scnr');
+                scenario_tags_apply_sound_fixes(cache_file_get_global_tag_index('matg'), scenario_index);
             }
         }
     }

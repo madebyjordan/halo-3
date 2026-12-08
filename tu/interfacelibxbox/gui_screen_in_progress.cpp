@@ -18,6 +18,7 @@
 #include "tag_files/string_ids.h"
 
 #include "game/player_configuration.h"
+#include "game/multiplayer_game_hopper.h"
 
 class c_font_cache;
 class c_gui_widget;
@@ -83,6 +84,12 @@ void c_gui_screen_spartan_milestone_dialog::update(unsigned long current_millise
                     {
                         sprite->set_visible(true);
                         ((c_gui_bitmap_widget *)sprite)->set_sprite_frame(title);
+                        // TU2 (12070): flag 0x400 draws the icon with explicit shader -2 (see c_gui_bitmap_widget::
+                        // assemble_render_data); set for the first milestone, cleared for the others.
+                        if (m_milestone == 1)
+                            ((c_gui_bitmap_widget *)sprite)->m_definition.flags |= 0x400;
+                        else
+                            ((c_gui_bitmap_widget *)sprite)->m_definition.flags &= ~0x400;
                     }
                     else
                     {
@@ -123,6 +130,15 @@ extern "C" void gui_screen_in_progress_update_player_display(c_gui_screen_widget
         screen->transition_out_with_transition_type(0, _screen_transition_normal);
         return;
     }
+    // TU2 (12070): the rank, its text and the experience shown are the player's rank in their current playlist.
+    long global_experience = 0;
+    long global_rank = 0;
+    long global_grade = 0;
+    long hopper_experience = 0;
+    long hopper_rank = 0;
+    long hopper_grade = 0;
+    multiplayer_game_hopper_get_player_experience_ranks(info, &global_experience, &global_rank, &global_grade,
+        &hopper_experience, &hopper_rank, &hopper_grade);
     widget = screen->get_child_widget(_gui_text_widget, 686);
     if (widget)
         ((c_gui_text_widget *)widget)->set_text(info->host.name);
@@ -140,17 +156,14 @@ extern "C" void gui_screen_in_progress_update_player_display(c_gui_screen_widget
     widget = screen->get_child_widget(_gui_bitmap_widget, 0x103bc);
     if (widget)
     {
-        bool enabled = info->host.global_stats_valid;
-        widget->set_visible(enabled);
-        if (enabled)
-        {
-            unsigned int row = info->host.global_rank;
-            unsigned int column = info->host.global_grade;
-            int value = -1;
-            if (row <= 13 && column <= 3)
-                value = g_experience_rank_icon_element_handles[row][column];
-            ((c_gui_bitmap_widget *)widget)->set_sprite_frame(value);
-        }
+        widget->set_visible(true);
+        unsigned int row = hopper_rank;
+        unsigned int column = hopper_grade;
+        int value = -1;
+        if (row <= 13 && column <= 3)
+            value = g_experience_rank_icon_element_handles[row][column];
+        ((c_gui_bitmap_widget *)widget)->set_sprite_frame(value);
+        ((c_gui_bitmap_widget *)widget)->m_definition.flags |= 0x400;
     }
     widget = screen->get_child_widget(_gui_bitmap_widget, 0x103ba);
     if (widget)
@@ -164,9 +177,8 @@ extern "C" void gui_screen_in_progress_update_player_display(c_gui_screen_widget
     if (widget)
     {
         row_text[0] = 0;
-        if (info->host.global_stats_valid &&
-            user_interface_get_player_rank_and_grade_string(
-                (e_experience_rank)info->host.global_rank, (e_experience_grade)info->host.global_grade, true, (c_static_wchar_string<1024> *)row_text))
+        if (user_interface_get_player_rank_and_grade_string(
+                (e_experience_rank)hopper_rank, (e_experience_grade)hopper_grade, true, (c_static_wchar_string<1024> *)row_text))
         {
             widget->set_visible(true);
             ((c_gui_text_widget *)widget)->set_text(row_text);
@@ -180,7 +192,7 @@ extern "C" void gui_screen_in_progress_update_player_display(c_gui_screen_widget
     if (widget)
     {
         category_text[0] = 0;
-        if (info->host.global_stats_valid && user_interface_get_player_total_xp(info->host.global_experience, (c_static_wchar_string<1024> *)category_text))
+        if (user_interface_get_player_total_xp(hopper_experience, (c_static_wchar_string<1024> *)category_text))
         {
             widget->set_visible(true);
             ((c_gui_text_widget *)widget)->set_text(category_text);
@@ -299,6 +311,7 @@ extern "C" void gui_screen_in_progress_update_rank_widget(c_gui_widget *widget, 
         {
             sprite->set_visible(true);
             ((c_gui_bitmap_widget *)sprite)->set_sprite_frame(frame);
+            ((c_gui_bitmap_widget *)sprite)->m_definition.flags |= 0x400;   // TU2 (12070)
         }
         else
         {

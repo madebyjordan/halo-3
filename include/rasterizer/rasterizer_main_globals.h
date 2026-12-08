@@ -11,13 +11,16 @@ class c_interlocked_long;
 
 extern c_interlocked_long g_thread_owning_device;
 
+// TU2 (12070): 10 shared shaders (TU0 8). Slots 8 and 9 are drawn by rasterizer_draw_dynamic_screen_quad for
+// explicit shader index -2 and -3.
+#define k_rasterizer_shared_shader_count 10
 struct rasterizer_main_shader_cache
 {
-    D3DPixelShader *pixel_shaders[8];
-    D3DVertexShader *vertex_shaders[8];
+    D3DPixelShader *pixel_shaders[k_rasterizer_shared_shader_count];
+    D3DVertexShader *vertex_shaders[k_rasterizer_shared_shader_count];
 };
 
-typedef char rasterizer_main_shader_cache_size[(sizeof(rasterizer_main_shader_cache) == 16 * sizeof(void *)) ? 1 : -1];
+typedef char rasterizer_main_shader_cache_size[(sizeof(rasterizer_main_shader_cache) == 20 * sizeof(void *)) ? 1 : -1];
 
 extern "C" rasterizer_main_shader_cache g_rasterizer_shared_shader_cache;
 

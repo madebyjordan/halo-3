@@ -462,11 +462,11 @@ char c_player_profile_interface::get_model_customization_selection(e_player_mode
                 (s_multiplayer_customized_model_permutation *)selection->permutations.address)[customization.model_customization_selections[model][part]];
             bool allowed = true;
             if (entry->flags & 1) {
-                if (!get_hidden_unlockable_unlocked(entry->unlockable))
+                if (!get_hidden_unlockable_unlocked(entry->unlockable, model, part, customization.model_customization_selections[model][part]))
                     allowed = false;
             }
             if (entry->flags & 2) {
-                if (!get_hidden_unlockable_unlocked(entry->unlockable))
+                if (!get_hidden_unlockable_unlocked(entry->unlockable, model, part, customization.model_customization_selections[model][part]))
                     allowed = false;
             }
             if (allowed)
@@ -671,7 +671,7 @@ static __forceinline bool c_player_profile_gamer_has_achievement_by_name(e_contr
 }
 
 // 0x47e070
-bool c_player_profile_interface::get_hidden_unlockable_unlocked(long unlockable) const
+bool c_player_profile_interface::get_hidden_unlockable_unlocked(long unlockable, long character, long region, char selection) const
 {
     bool unlocked;
     switch (unlockable) {
@@ -744,6 +744,9 @@ bool c_player_profile_interface::get_hidden_unlockable_unlocked(long unlockable)
         unlocked = (unlockable != -1 && unlockable != 0
                 && c_player_profile_gamer_has_achievement_by_name((e_controller_index)controller_index, unlockable))
             || c_player_profile_unlock_all_hidden_unlockables();
+        // TU2 (12070): permutation 4 of the elite's regions 1 and 2 is always unlocked.
+        if (!unlocked && character == 1 && (region == 1 || region == 2) && selection == 4)
+            unlocked = true;
         break;
     }
     return unlocked;
@@ -868,23 +871,17 @@ void c_player_profile_interface::update_service_tag()
     if (in_use && ::online_local_xuid_is_online_enabled() && wcsncmp(customization.desired_service_tag, customization.service_tag, 4) != 0 &&
         !customization.service_tag_failed_verification) {
         if (!m_verify_task.busy()) {
-            wchar_t strings[3][256];
-            const wchar_t *strings_to_verify[3];
-            const wchar_t *player_name = profile_controller->display_name;
-            ustrnzcpy_inline(strings[0], customization.desired_service_tag, 256);
-            usnzprintf(strings[1], 256, k_two_string_format, customization.desired_service_tag, player_name);
-            usnzprintf(strings[2], 256, k_two_string_format, player_name, customization.desired_service_tag);
-            strings_to_verify[0] = strings[0];
-            strings_to_verify[1] = strings[1];
-            strings_to_verify[2] = strings[2];
+            // TU2 (12070): only the desired service tag itself is verified (TU0 also verified it joined with the
+            // gamertag both ways round).
+            wchar_t string[256];
+            const wchar_t *strings_to_verify[1];
+            ustrnzcpy_inline(string, customization.desired_service_tag, 256);
+            strings_to_verify[0] = string;
             bool strings_match = false;
-            if (m_verify_task.get_strings_to_verify_count() == 3) {
-                strings_match = true;
-                for (int i = 0; i < 3; i++)
-                    strings_match &= wcsncmp(m_verify_task.get_string_to_verify(i), strings[i], 256) == 0;
-            }
+            if (m_verify_task.get_strings_to_verify_count() == 1)
+                strings_match = wcsncmp(m_verify_task.get_string_to_verify(0), string, 256) == 0;
             if (strings_match) {
-                if ((m_verify_task.string_verify_succeeded(2) & m_verify_task.string_verify_succeeded(1) & m_verify_task.string_verify_succeeded(0) & 1) != 0) {
+                if ((m_verify_task.string_verify_succeeded(0) & 1) != 0) {
                     set_service_tag_validated(customization.desired_service_tag, true);
                 } else if (customization.service_tag_was_randomly_generated) {
                     generate_random_service_tag(customization.desired_service_tag);
@@ -894,8 +891,8 @@ void c_player_profile_interface::update_service_tag()
                         language = ::get_e_language_from_xbox_language(XTLGetLanguage());
                         g_current_language = (e_language)language;
                     }
-                    string_verify_task_set_strings(&m_verify_task, language, strings_to_verify, 3);
-                    overlapped_task_start_internal(&m_verify_task, "..\\interface\\c_player_profile.cpp", 213);
+                    string_verify_task_set_strings(&m_verify_task, language, strings_to_verify, 1);
+                    overlapped_task_start_internal(&m_verify_task, "..\\interface\\c_player_profile.cpp", 209);
                 } else {
                     set_service_tag_failed_verification(true, true);
                     g_gui_error_manager.post_error(0x2005f, (e_controller_index)controller_index, false);
@@ -907,8 +904,8 @@ void c_player_profile_interface::update_service_tag()
                     language = ::get_e_language_from_xbox_language(XTLGetLanguage());
                     g_current_language = (e_language)language;
                 }
-                string_verify_task_set_strings(&m_verify_task, language, strings_to_verify, 3);
-                overlapped_task_start_internal(&m_verify_task, "..\\interface\\c_player_profile.cpp", 229);
+                string_verify_task_set_strings(&m_verify_task, language, strings_to_verify, 1);
+                overlapped_task_start_internal(&m_verify_task, "..\\interface\\c_player_profile.cpp", 225);
             }
         }
     }

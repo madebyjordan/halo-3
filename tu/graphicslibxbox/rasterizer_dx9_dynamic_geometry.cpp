@@ -76,6 +76,8 @@ const float k_rasterizer_screen_x_offset_scale = -2.0f;
 #include "render/views/player_view_types.h"
 #include "rasterizer/dx9/rasterizer_screenshot_types.h"
 #include "rasterizer/dx9/rasterizer_dynamic_screen_geometry_types.h"
+#include "render/render_cameras.h"
+#include <string.h>
 #include "rasterizer/dx9/rasterizer_dynamic_screen_calls.h"
 #include "rasterizer/rasterizer_quad.h"
 #include "render/water_renderer.h"
@@ -281,7 +283,8 @@ const void *rasterizer_dx9_dynamic_geometry_bss_padding_anchor = g_rasterizer_ti
 
 }
 
-// @tu0-address 0x2a5560 rasterizer_tiling_initialize
+// TU2 (12070) 0x2b6e80 (a leaf, so stage 1 could not place it by pdata); TU2 also clears camera_data.
+// @address 0x2b6e80 rasterizer_tiling_initialize
 extern "C" unsigned char rasterizer_tiling_initialize(short width, short height)
 {
     volatile s_rasterizer_tiling_state *tiling = (s_rasterizer_tiling_state *)&g_rasterizer_tiling_globals;
@@ -293,6 +296,7 @@ extern "C" unsigned char rasterizer_tiling_initialize(short width, short height)
     tiling->include_ui = true;
     tiling->end_callback = 0;
     tiling->pad_to_tile_grid = false;
+    tiling->camera_data = 0;
     tiling->fence_destination = 0;
     tiling->render_bloom = c_screen_postprocess::x_editable_settings.bloom_mode != 0;
     tiling->render_flares = tiling->render_bloom;
@@ -1057,19 +1061,43 @@ extern "C" void rasterizer_draw_dynamic_screen_quad(const rasterizer_dynamic_scr
     s_game_globals *globals = ((s_game_globals *)global_game_globals);
     c_rasterizer_globals *rasterizer_globals = globals->rasterizer_globals_ref.index != NONE
         ? (c_rasterizer_globals *)tag_get('rasg', globals->rasterizer_globals_ref.index) : NULL;
-    const s_tag_reference *vertex_reference = &rasterizer_globals->get_explicit_shaders(
-        parameters->explicit_shader_index == NONE ? 2 : parameters->explicit_shader_index)->vertex;
-    const s_tag_reference *pixel_reference = &rasterizer_globals->get_explicit_shaders(
-        parameters->explicit_shader_index == NONE ? 2 : parameters->explicit_shader_index)->pixel;
-    const c_rasterizer_vertex_shader *vertex_shader = vertex_reference->index != NONE ? c_rasterizer_vertex_shader::get(vertex_reference->index) : NULL;
-    const c_rasterizer_pixel_shader *const &pixel_shader = pixel_reference->index != NONE ? c_rasterizer_pixel_shader::get(pixel_reference->index) : NULL;
-    // match: 0x19fee8: testing pixel_shader directly sends the missing-index branch to the exit and drops li r31,0 at 0x19035c.
-    if ((pixel_shader + (long)_rotl(_rotl(0, 16), 16)) && vertex_shader)
+    // TU2 (12070): explicit shader index -2 and -3 draw with the shared shaders 8 and 9 instead of a rasterizer globals
+    // explicit shader (c_gui_bitmap_widget_render asks for them).
+    long explicit_shader_index = parameters->explicit_shader_index;
+    bool shared_shader = explicit_shader_index == -2 || explicit_shader_index == -3;
+    const c_rasterizer_vertex_shader *vertex_shader = NULL;
+    const c_rasterizer_pixel_shader *pixel_shader = NULL;
+    if (!shared_shader)
+    {
+        const s_tag_reference *vertex_reference = &rasterizer_globals->get_explicit_shaders(
+            explicit_shader_index == NONE ? 2 : explicit_shader_index)->vertex;
+        const s_tag_reference *pixel_reference = &rasterizer_globals->get_explicit_shaders(
+            explicit_shader_index == NONE ? 2 : explicit_shader_index)->pixel;
+        vertex_shader = vertex_reference->index != NONE ? c_rasterizer_vertex_shader::get(vertex_reference->index) : NULL;
+        pixel_shader = pixel_reference->index != NONE ? c_rasterizer_pixel_shader::get(pixel_reference->index) : NULL;
+    }
+    if (shared_shader || (pixel_shader && vertex_shader))
     {
         if (parameters->textures[0].valid())
         {
-            c_rasterizer::set_vertex_shader(vertex_shader, _vertex_type_screen, _transfer_vector_vertex_none, _entry_point_default);
-            c_rasterizer::set_pixel_shader(pixel_shader, _entry_point_default);
+            if (shared_shader)
+            {
+                if (explicit_shader_index == -2)
+                {
+                    D3DDevice_SetPixelShader(c_rasterizer::get_device(), g_rasterizer_shared_shader_cache.pixel_shaders[8]);
+                    D3DDevice_SetVertexShader(c_rasterizer::get_device(), g_rasterizer_shared_shader_cache.vertex_shaders[8]);
+                }
+                else if (explicit_shader_index == -3)
+                {
+                    D3DDevice_SetPixelShader(c_rasterizer::get_device(), g_rasterizer_shared_shader_cache.pixel_shaders[9]);
+                    D3DDevice_SetVertexShader(c_rasterizer::get_device(), g_rasterizer_shared_shader_cache.vertex_shaders[9]);
+                }
+            }
+            else
+            {
+                c_rasterizer::set_vertex_shader(vertex_shader, _vertex_type_screen, _transfer_vector_vertex_none, _entry_point_default);
+                c_rasterizer::set_pixel_shader(pixel_shader, _entry_point_default);
+            }
             c_rasterizer::set_sampler_texture(0, parameters->textures[0]);
             c_rasterizer::e_sampler_address_mode address0 = (c_rasterizer::e_sampler_address_mode)!parameters->texture_address[0];
             c_rasterizer::set_sampler_address_mode(0, address0, address0, address0);
@@ -1249,6 +1277,18 @@ extern "C" unsigned char rasterizer_render_screenshot(rasterizer_dx9_dynamic_geo
             }
             render_objects_compute_screen_effect(&parameters->view->get_rasterizer_camera()->position, &parameters->view->get_rasterizer_camera()->forward,
                 (render_objects_static_lighting_screen_effect_settings *)parameters->screen_effects, 0);
+            // TU2 (12070): hand the screenshot's camera back to main_screenshot_start_capture's caller: the render_camera
+            // (0x88 bytes), then its viewport frustum bounds (+0x88) and projection (+0x98).
+            if (g_rasterizer_tiling_globals.camera_data)
+            {
+                memcpy(g_rasterizer_tiling_globals.camera_data, parameters->view->get_rasterizer_camera(), sizeof(render_camera));
+                render_camera_build_viewport_frustum_bounds(parameters->view->get_rasterizer_camera(),
+                    (real_rectangle2d *)((char *)g_rasterizer_tiling_globals.camera_data + sizeof(render_camera)));
+                render_camera_build_projection(parameters->view->get_rasterizer_camera(),
+                    (const real_rectangle2d *)((char *)g_rasterizer_tiling_globals.camera_data + sizeof(render_camera)),
+                    (render_projection *)((char *)g_rasterizer_tiling_globals.camera_data + sizeof(render_camera) + sizeof(real_rectangle2d)),
+                    0.0f);
+            }
             if (!g_rasterizer_tiling_globals.render_bloom && !g_rasterizer_tiling_globals.render_flares)
                 rasterizer_clear_postprocess_target(0xff000000);
             else
@@ -1287,6 +1327,7 @@ extern "C" unsigned char rasterizer_render_screenshot(rasterizer_dx9_dynamic_geo
         g_rasterizer_tiling_globals.reserved_tiling_flag = false;
         g_rasterizer_tiling_globals.end_callback = 0;
         g_rasterizer_tiling_globals.pad_to_tile_grid = false;
+        g_rasterizer_tiling_globals.camera_data = 0;
         g_rasterizer_tiling_globals.fence_destination = 0;
     }
     return parameters->active;

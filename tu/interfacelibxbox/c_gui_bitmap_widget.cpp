@@ -365,10 +365,23 @@ void c_gui_bitmap_widget::assemble_render_data(s_gui_widget_render_data *render_
         bitmap_render_data->flags |= 4;
     else
         bitmap_render_data->flags &= ~4;
+    // TU2 (12070): two runtime-only definition flags, set by c_gui_roster_list_widget::update on matchmaking
+    // rows (0x400 on the rank icons, 0x800 on the player bitmaps 0x103c6/0x103c7), passed on as render
+    // flags 0x40/0x80; c_gui_bitmap_widget_render draws them with explicit shader -2/-3.
+    bool alternate_shader_0 = (definition_flags >> 10) & 1;
+    bool alternate_shader_1 = (definition_flags >> 11) & 1;
     if (player_emblem)
         bitmap_render_data->flags |= 8;
     else
         bitmap_render_data->flags &= ~8;
+    if (alternate_shader_0)
+        bitmap_render_data->flags |= 0x40;
+    else
+        bitmap_render_data->flags &= ~0x40;
+    if (alternate_shader_1)
+        bitmap_render_data->flags |= 0x80;
+    else
+        bitmap_render_data->flags &= ~0x80;
     long bitmap_definition_index = m_override_bitmap_index;
     if (bitmap_definition_index == -1)
         bitmap_definition_index = m_definition.bitmap_definition_index;
@@ -705,6 +718,11 @@ extern "C" void c_gui_bitmap_widget_render(const s_gui_bitmap_widget_render_data
                 }
             }
             flipped = bitmap ? TEST_BIT(bitmap->flags, 2) : false;
+            // TU2 (12070): see c_gui_bitmap_widget::assemble_render_data.
+            if (TEST_BIT(render_data->flags, 6))
+                shader_index = -2;
+            else if (TEST_BIT(render_data->flags, 7))
+                shader_index = -3;
         }
 
         bool bitmaps_ready = true;

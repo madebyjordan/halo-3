@@ -37,7 +37,7 @@
 // @address 0x50ae20 ?update@c_gui_screen_pregame_lobby@@UAAXK@Z
 // @address 0x50a8a8 ?initialize@c_gui_screen_pregame_lobby@@UAAXXZ
 // @address 0x50ad90 ?post_initialize@c_gui_screen_pregame_lobby@@UAAXXZ
-// @address 0x50b3f8 gui_screen_pregame_lobby_update_start_widget
+// @address 0x50b3f8 ?update_start_widget@c_gui_screen_pregame_lobby@@UAAXXZ
 // @address 0x50b4e0 gui_screen_pregame_lobby_update_count_badge
 // @address 0x50b5b8 ?update_widget_visiblility@c_gui_screen_pregame_lobby@@AAAXXZ
 // @address 0x50c3b8 ?handle_list_item_chosen@c_gui_screen_pregame_lobby@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
@@ -114,6 +114,7 @@ enum e_session_game_start_error;
 #include "cseries/compiler_intrinsics.h"
 #include "interface/gui_screens/game_options/gui_screen_game_options.h"
 #include "networking/logic/life_cycle/life_cycle_globals_types.h"
+#include "interface/user_interface.h"
 
 void c_gui_screen_pregame_lobby::initialize()
 {
@@ -205,17 +206,18 @@ void c_gui_screen_pregame_lobby::stop_fade_during_countdown()
 
 
 // sets the start label and the visibility of the start_game list item
-extern "C" void gui_screen_pregame_lobby_update_start_widget(c_gui_screen_widget *screen)
+// TU2 (12070): was the free function gui_screen_pregame_lobby_update_start_widget; now a virtual method.
+void c_gui_screen_pregame_lobby::update_start_widget()
 {
-    c_gui_widget *start_text = ((c_gui_widget *)screen)->get_child_widget(_gui_text_widget, _pregame_lobby_string_lobby_status);
-    c_gui_widget *visible_widget = gui_screen_widget_find_list_item_by_value((c_gui_widget *)screen,
+    c_gui_widget *start_text = get_child_widget(_gui_text_widget, _pregame_lobby_string_lobby_status);
+    c_gui_widget *visible_widget = gui_screen_widget_find_list_item_by_value((c_gui_widget *)this,
         _pregame_lobby_string_lobby_list, _pregame_lobby_string_name, _pregame_lobby_string_start_game);
     bool start_status_is_seven =
         (((unsigned int)::user_interface_get_session_game_start_status(0, (unsigned long *)(0))) - 7 ==
             0);
     bool is_leader = ::network_life_cycle_squad_local_peer_is_leader();
     unsigned int label = gui_screen_pregame_lobby_get_start_label(is_leader);
-    screen->set_text_widget_string_id(_pregame_lobby_string_lobby_status, label);
+    set_text_widget_string_id(_pregame_lobby_string_lobby_status, label);
     if (start_text != 0)
         gui_widget_set_alternate_state(start_text, start_status_is_seven);
     if (visible_widget != 0) {
@@ -628,8 +630,11 @@ bool c_gui_screen_pregame_lobby::handle_list_item_chosen(
                                 (screen_name = this->name));
                         if (load_message) {
                             load_message->set_parent_screen_index(this->m_screen_index);
-                            load_message->set_focus_on_load_by_name(_pregame_lobby_string_switch_lobby, _pregame_lobby_string_name,
-                                gui_screen_pregame_lobby_get_name_from_gui_game_mode(get_gui_game_mode()));
+                            // TU2 (12070) 0x50c3b8: no focus target on the alternate title (Mythic) from the campaign lobby.
+                            if (!(g_user_interface_is_alternate_title &&
+                                    network_life_cycle_squad_session_get_ui_game_mode() == _gui_game_mode_campaign))
+                                load_message->set_focus_on_load_by_name(_pregame_lobby_string_switch_lobby, _pregame_lobby_string_name,
+                                    gui_screen_pregame_lobby_get_name_from_gui_game_mode(get_gui_game_mode()));
                             ::user_interface_messaging_post(load_message);
                         }
                     } else if (column_value == _pregame_lobby_string_start_game) {
@@ -1094,7 +1099,7 @@ void c_gui_screen_pregame_lobby::update(unsigned long milliseconds)
         c_gui_widget *options_text = this->get_child_widget(_gui_text_widget, _pregame_lobby_string_not_squad_leader);
         if (options_text != 0)
             options_text->set_visible(!is_leader);
-        gui_screen_pregame_lobby_update_start_widget(this);
+        update_start_widget(); // TU2 (12070) 0x50ae20: virtual call
         gui_screen_pregame_lobby_update_count_badge(this, milliseconds);
         update_widget_visiblility();
         if (map_image != 0)

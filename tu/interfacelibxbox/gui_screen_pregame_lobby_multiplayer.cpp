@@ -1,3 +1,4 @@
+#include "interface/user_interface.h"
 #include "interface/gui_screens/pregame_lobby/gui_screen_pregame_lobby_mapeditor.h"
 #include "interface/gui_screens/pregame_lobby/gui_screen_pregame_lobby_campaign.h"
 // interfacelibxbox/gui_screen_pregame_lobby_multiplayer.obj: from the records 0x4c52c8 0x4c63e8 0x4c6408 0x4c6418 0x4c6428 0x4c6438 0x4c6530 0x4c65b0 0x4c66f8 0x4c6788 0x4c6800
@@ -167,7 +168,8 @@ bool c_gui_screen_pregame_lobby_campaign::handle_controller_input_message(const 
         {
             ::user_interface_squad_stop_countdown_timer(message->get_controller(), -1, false);
         }
-        else if (::network_life_cycle_squad_local_peer_is_leader())
+        // TU2 (12070): no campaign settings screen with the alternate title flag set.
+        else if (::network_life_cycle_squad_local_peer_is_leader() && !g_user_interface_is_alternate_title)
         {
             c_load_screen_message *load = (c_load_screen_message *)::user_interface_malloc_tracked(sizeof(c_load_screen_message), 0, 0);
             if (load)

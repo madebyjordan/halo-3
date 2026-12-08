@@ -52,8 +52,9 @@ static __forceinline void main_screenshot_set_memexport_stream(s_gpu_memexport_s
 }
 
 // @address 0x2b7698 main_screenshot_start_capture
+// TU2: camera_data is stored in the tiling state (+0x30); rasterizer_render_screenshot fills it for the 'scnc' chunk.
 extern "C" unsigned char main_screenshot_start_capture(long width, long height, unsigned long texture_width, unsigned long texture_height,
-    void *buffer, long buffer_size, long volatile *fence_destination)
+    void *buffer, long buffer_size, void *camera_data, long volatile *fence_destination)
 {
     volatile s_rasterizer_tiling_state *tiling = rasterizer_tiling_get_state();
     unsigned char result = false;
@@ -74,6 +75,7 @@ extern "C" unsigned char main_screenshot_start_capture(long width, long height, 
         XGOffsetBaseTextureAddress((D3DBaseTexture *)&tiling->texture, buffer, buffer);
         main_screenshot_set_memexport_stream((s_gpu_memexport_stream_constant *)&tiling->export_stream, buffer, buffer_size);
         __lwsync();
+        tiling->camera_data = camera_data;
         tiling->screenshot_active = true;
         result = true;
     }

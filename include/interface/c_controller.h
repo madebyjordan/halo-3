@@ -6,7 +6,6 @@
 // Functions defined in tu/interfacelibxbox/c_controller.cpp.
 
 extern "C" void controller_update_all(unsigned long milliseconds);
-extern "C" void controller_update_signin_cache(void);
 extern "C" unsigned long controller_get_signed_in_mask1();
 extern "C" unsigned long controller_get_signed_in_mask();
 extern "C" void controller_handle_xenon_messages();

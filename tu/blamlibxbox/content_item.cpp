@@ -17,7 +17,7 @@
 // @address 0x195930 ?csnzprintf@@YAPADPADIPBDZZ
 // @address 0x1bec20 ?file_reference_create_from_path@@YAPAUs_file_reference@@PAU1@PBD_N@Z
 // @address 0x30c338 ?open@s_content_item@@QAA_N_N0J0@Z
-// @address 0x30c128 ?close@s_content_item@@QAAX_N@Z
+// @address 0x30c570 ?close@s_content_item@@QAAX_N@Z
 // @address 0x30c840 ?get_file_reference@s_content_item@@QBA_NPAUs_file_reference@@@Z
 // @address 0x1f8970 ?game_content_type_to_saved_game_file_type@@YA?AW4e_saved_game_file_type@@W4e_game_content_type@@@Z
 // @address 0x21eee0 ?overlapped_task_start_internal@@YA_NPAVc_overlapped_task@@PBDJ@Z
@@ -187,11 +187,12 @@ bool s_content_item::open(bool create, bool no_profile_transfer, long maximum_co
 {
     bool success = false;
     if (is_valid()) {
+        // TU2: wait for a pending task first, then test is_open once before taking the lock
+        if (is_busy())
+            block_until_finished();
         if (!is_open()) {
-            if (is_busy())
-                block_until_finished();
             c_saved_game_scope_lock lock;
-            if (!is_open()) {
+            {
                 if (synchronous) {
                     unsigned long content_flags = create ? 2 : 3;
                     unsigned __int64 content_size = maximum_content_size_bytes;
@@ -213,12 +214,10 @@ bool s_content_item::open(bool create, bool no_profile_transfer, long maximum_co
                     task->set_content_creation_flags((create ? 1 : 2) | (no_profile_transfer ? 4 : 0));
                     task->set_maximum_content_size_bytes(maximum_content_size_bytes);
                     task->set_task_type(_content_item_task_type_create);
-                    success = overlapped_task_start_internal(task, "..\\saved_games\\content_item.cpp", 397);
+                    success = overlapped_task_start_internal(task, "..\\saved_games\\content_item.cpp", 395);
                     if (success)
                         set_busy(true);
                 }
-            } else {
-                success = true;
             }
         } else {
             success = true;
@@ -227,23 +226,14 @@ bool s_content_item::open(bool create, bool no_profile_transfer, long maximum_co
     return success;
 }
 
+// TU2: closing is always synchronous; the overlapped close path is gone and the argument is unused
 void s_content_item::close(bool synchronous)
 {
+    (void)synchronous;
     if (is_open()) {
-        if (synchronous) {
-            char full_path[256];
-            XContentClose(get_container_full_path(full_path, sizeof(full_path), false), 0);
-            set_open(false);
-        } else {
-            block_until_finished();
-            c_saved_game_scope_lock lock;
-            c_content_item_overlapped_task *task = get_content_catalogue()->get_content_item_task();
-            task->reset();
-            task->set_content_item(this);
-            task->set_task_type(_content_item_task_type_close);
-            if (overlapped_task_start_internal(task, "..\\saved_games\\content_item.cpp", 466))
-                set_busy(true);
-        }
+        char full_path[256];
+        XContentClose(get_container_full_path(full_path, sizeof(full_path), false), 0);
+        set_open(false);
     }
 }
 
@@ -313,14 +303,25 @@ void s_content_item::set_content_data(const _XCONTENT_DATA *data)
 
 
 
-extern "C" void content_item_delete_container(s_content_item *content_item)
+// TU2 adds the overlapped (asynchronous) delete
+extern "C" void content_item_delete_container(s_content_item *content_item, bool synchronous)
 {
     if (content_item->is_valid()) {
         content_item->block_until_finished();
-        c_content_catalogue *catalogue = content_item->content_catalogue;
-        e_controller_index controller_index = catalogue != 0 ? catalogue->get_controller_index() : k_no_controller;
-        if (controller_get(controller_index)->is_signed_in_to_machine())
-            XContentDelete(controller_index, &content_item->content_data, 0);
+        if (synchronous) {
+            c_content_catalogue *catalogue = content_item->content_catalogue;
+            e_controller_index controller_index = catalogue != 0 ? catalogue->get_controller_index() : k_no_controller;
+            if (controller_get(controller_index)->is_signed_in_to_machine())
+                XContentDelete(controller_index, &content_item->content_data, 0);
+        } else {
+            c_saved_game_scope_lock lock;
+            c_content_item_overlapped_task *task = content_item->content_catalogue->get_content_item_task();
+            task->reset();
+            task->set_content_item(content_item);
+            task->set_task_type(_content_item_task_type_delete);
+            if (overlapped_task_start_internal(task, "..\\saved_games\\content_item.cpp", 235))
+                content_item->flags.set_bit(3, true); // busy
+        }
     }
 }
 
@@ -389,7 +390,7 @@ extern "C" void content_catalogue_close_item(c_content_catalogue *catalogue, lon
         c_saved_game_scope_lock lock;
         s_content_item *content_item = content_catalogue_try_and_get_item(catalogue, content_item_index);
         if (content_item != 0)
-            content_item->close(synchronous);
+            content_item->close(true); // TU2: always synchronous
     }
 }
 

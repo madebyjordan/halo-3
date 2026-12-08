@@ -409,8 +409,18 @@ e_matchmaking_desirability_result network_matchmaking_compute_session_desirabili
             (gather->session_properties.maximum_skill_level < search->preferences.minimum ||
              gather->session_properties.minimum_skill_level > search->preferences.maximum))
             result = _matchmaking_desirability_incompatible;
-        if ((gather->preferences.type == 2 || search->preferences.type == 2) &&
-            search->latency > g_network_configuration.maximum_latency)
+        // TU2: unless the configuration says either party's latency preference counts (the TU0 rule), a searcher
+        // that asked for low latency is turned away by a gatherer that did not, and only the gatherer's preference
+        // applies the latency limit.
+        bool latency_check;
+        if (g_network_configuration.matchmaking_latency_preference_from_either_party) {
+            latency_check = gather->preferences.type == 2 || search->preferences.type == 2;
+        } else {
+            if (search->preferences.type == 2 && gather->preferences.type != 2)
+                result = _matchmaking_desirability_incompatible;
+            latency_check = gather->preferences.type == 2;
+        }
+        if (latency_check && search->latency > g_network_configuration.maximum_latency)
             result = _matchmaking_desirability_incompatible;
         if ((gather->preferences.type == 3 || search->preferences.type == 3) &&
             gather->session_properties.region != search->session_properties.region)

@@ -1075,6 +1075,9 @@ extern "C" unsigned char teleporter_teleport_object(c_teleporter_area *area, c_t
         real_vector3d linear_velocity;
         real_vector3d angular_velocity;
 
+        // TU2: from determinism version 4 on, a teleported object jumps on clients instead of sliding across.
+        if (tls_game_globals()->options.determinism_version >= 4)
+            simulation_disable_object_interpolation(object_index);
         multiplayer_get_spawn_object_position_and_facing_vectors(receiver->m_object_index, &position, &forward, &up);
         teleporter_compute_destination(area, receiver, object_index, &position);
 

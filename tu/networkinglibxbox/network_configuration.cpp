@@ -694,7 +694,8 @@ extern "C" long network_configuration_try_and_get_data(s_network_configuration_d
     {
         if (downloader->m_last_retry_count != downloader->m_downloader.m_retry_count)
         {
-            downloader->m_data = network_blf_find_chunk_in_file(data, size, 0x6e657463, 125, _blf_file_authentication_none, &downloader->m_data_size);
+            // TU2: the 'netc' chunk is version 135 (TU0 125), the grown 0x206c-byte layout.
+            downloader->m_data = network_blf_find_chunk_in_file(data, size, 0x6e657463, 135, _blf_file_authentication_none, &downloader->m_data_size);
         }
     }
     else
@@ -738,7 +739,8 @@ int network_configuration_get_player_class(s_player_profile_summary *profile)
 {
     int result = 0;
     if (profile->highest_skill != -1 && !g_network_configuration_state.download_failed && g_network_configuration_state.downloaded_data_valid) {
-        if (profile->global_rank >= 7 && profile->highest_skill >= g_network_configuration.rank_experience_thresholds[7])
+        // TU2 (inlined in the NEW 0x221d38) checks the second rank table.
+        if (profile->global_rank >= 7 && profile->highest_skill >= g_network_configuration.rank_experience_thresholds_v2[7])
             result = 4;
         else if (profile->global_rank >= 5)
             result = 3;
@@ -767,7 +769,7 @@ static_assert(sizeof(s_observer_connection_initiation_retry_parameters) == 0x24,
 static_assert(sizeof(s_network_observer_stream_parameters) == 0x30, "Network configuration layout");
 static_assert(sizeof(s_channel_configuration) == 0x10, "Network configuration layout");
 static_assert(sizeof(s_online_lsp_configuration) == 0x14, "Network configuration layout");
-static_assert(sizeof(s_network_configuration_map_entry) == 0x8, "Network configuration layout");
+static_assert(sizeof(s_network_configuration_map_entry) == 0x10, "Network configuration layout");
 
 template<typename t_scalar>
 static void network_configuration_byte_swap(t_scalar &value)
@@ -1130,6 +1132,8 @@ static void network_configuration_byte_swap(s_network_configuration_map_entry &c
 {
     network_configuration_byte_swap(configuration.map_id);
     network_configuration_byte_swap(configuration.map_status);
+    network_configuration_byte_swap(configuration.map_pack_index);
+    network_configuration_byte_swap(configuration.map_pack_type);
 }
 
 static void network_configuration_byte_swap(s_network_configuration &configuration)
@@ -1360,12 +1364,18 @@ static void network_configuration_byte_swap(s_network_configuration &configurati
         network_configuration_byte_swap(entry);
     for (long &entry : configuration.rank_experience_thresholds)
         network_configuration_byte_swap(entry);
+    for (long &entry : configuration.rank_grade_thresholds_v2)
+        network_configuration_byte_swap(entry);
+    for (long &entry : configuration.rank_experience_thresholds_v2)
+        network_configuration_byte_swap(entry);
     network_configuration_byte_swap(configuration.alpha_locked_down);
     network_configuration_byte_swap(configuration.maximum_players_per_peer);
     network_configuration_byte_swap(configuration.crash_minidump_mode);
     network_configuration_byte_swap(configuration.online_lsp);
     for (s_network_configuration_map_entry &entry : configuration.map_table)
         network_configuration_byte_swap(entry);
+    network_configuration_byte_swap(configuration.determinism_version);
+    network_configuration_byte_swap(configuration.determinism_compatible_version);
 }
 #endif
 
@@ -1373,7 +1383,7 @@ static void network_configuration_byte_swap(s_network_configuration &configurati
 
 
 // PC broadband observer, bandwidth, and entity-relevance overrides.
-// Applied after default initialization and after Live network_configuration_125.bin
+// Applied after default initialization and after Live network_configuration_135.bin (TU0: _125)
 // downloads so Live hopper/skill/rank/banhammer tables are preserved without
 // clobbering PC broadband limits with 2007 Xbox 360 constraints.
 static void apply_pc_broadband_network_configuration(s_network_configuration *config)
@@ -1464,7 +1474,7 @@ extern "C" void network_configuration_update(void)
         url.queue_type = 0;
         url.lifetime_seconds = 0x258;
         online_url_set_base_path((c_online_url_string *)&url);
-        ((c_static_string<256> *)url.name)->append_print("network_configuration_%03u.bin", 125);
+        ((c_static_string<256> *)url.name)->append_print("network_configuration_%03u.bin", 135);
         url.queue_type = 0;
         url.cache_mode = 1;
         http_buffer_downloader_set_url(&g_network_configuration_state.download.m_downloader, &url);
@@ -1472,6 +1482,8 @@ extern "C" void network_configuration_update(void)
     g_network_configuration_state.download.m_downloader.get_data();
     if (g_network_configuration_state.last_processed_retry_count == g_network_configuration_state.download.m_downloader.m_retry_count)
         return;
+    // TU2 polls the downloader once more before reading the result.
+    g_network_configuration_state.download.m_downloader.get_data();
     void *out_data;
     unsigned long out_data_size;
     switch (network_configuration_try_and_get_data(&g_network_configuration_state.download, &out_data, &out_data_size)) {
@@ -1723,9 +1735,9 @@ void network_configuration_initialize_private(bool unused)
     block->strict_skill_level_delta_end = 2;
     block->strict_experience_delta_start = 0;
     block->any_mu_delta = 6.0f;
-    block->maximum_latency = 200;
+    block->maximum_latency = 150;
     block->skill_steps = 3;
-    block->skill_limit = 200;
+    block->skill_limit = 180;
     block->matchmaking_search_state_timeout = 4;
     block->any_maximum_latency = 1000;
     block->any_skill_level_delta = 10;
@@ -1905,6 +1917,50 @@ void network_configuration_initialize_private(bool unused)
     block->rank_experience_thresholds[11] = 40;
     block->rank_experience_thresholds[12] = 45;
     block->rank_experience_thresholds[13] = 50;
+    block->rank_grade_thresholds_v2[4] = 1;
+    block->rank_grade_thresholds_v2[8] = 2;
+    block->rank_grade_thresholds_v2[9] = 3;
+    block->rank_grade_thresholds_v2[12] = 4;
+    block->rank_grade_thresholds_v2[13] = 5;
+    block->rank_grade_thresholds_v2[16] = 7;
+    block->rank_grade_thresholds_v2[17] = 10;
+    block->rank_grade_thresholds_v2[20] = 12;
+    block->rank_grade_thresholds_v2[21] = 15;
+    block->rank_grade_thresholds_v2[22] = 20;
+    block->rank_grade_thresholds_v2[24] = 25;
+    block->rank_grade_thresholds_v2[25] = 30;
+    block->rank_grade_thresholds_v2[26] = 35;
+    block->rank_grade_thresholds_v2[27] = 40;
+    block->rank_grade_thresholds_v2[28] = 50;
+    block->rank_grade_thresholds_v2[29] = 60;
+    block->rank_grade_thresholds_v2[30] = 70;
+    block->rank_grade_thresholds_v2[31] = 85;
+    block->rank_grade_thresholds_v2[32] = 100;
+    block->rank_grade_thresholds_v2[33] = 110;
+    block->rank_grade_thresholds_v2[34] = 120;
+    block->rank_grade_thresholds_v2[35] = 135;
+    block->rank_grade_thresholds_v2[36] = 150;
+    block->rank_grade_thresholds_v2[37] = 160;
+    block->rank_grade_thresholds_v2[38] = 170;
+    block->rank_grade_thresholds_v2[39] = 185;
+    block->rank_grade_thresholds_v2[40] = 200;
+    block->rank_grade_thresholds_v2[41] = 225;
+    block->rank_grade_thresholds_v2[42] = 250;
+    block->rank_grade_thresholds_v2[43] = 275;
+    block->rank_grade_thresholds_v2[44] = 300;
+    block->rank_grade_thresholds_v2[45] = 325;
+    block->rank_grade_thresholds_v2[46] = 350;
+    block->rank_grade_thresholds_v2[47] = 375;
+    block->rank_grade_thresholds_v2[48] = 400;
+    block->rank_grade_thresholds_v2[49] = 425;
+    block->rank_grade_thresholds_v2[50] = 450;
+    block->rank_grade_thresholds_v2[51] = 475;
+    block->rank_grade_thresholds_v2[52] = 500;
+    block->rank_grade_thresholds_v2[53] = 1000;
+    block->rank_grade_thresholds_v2[54] = 1500;
+    block->rank_grade_thresholds_v2[55] = 2000;
+    for (long i = 0; i < 14; i++)
+        block->rank_experience_thresholds_v2[i] = 0;
     block->disable_game = 0;
     block->custom_games_disabled = 0;
     block->maximum_players_per_peer = 4;
@@ -1922,6 +1978,8 @@ void network_configuration_initialize_private(bool unused)
         {
             entry->map_id = -1;
             entry->map_status = 0;
+            entry->map_pack_index = -1;
+            entry->map_pack_type = 0;
         }
     }
     block->map_table[0].map_id = 380;
@@ -1938,8 +1996,65 @@ void network_configuration_initialize_private(bool unused)
     block->map_table[11].map_id = 301;
     block->map_table[12].map_id = 302;
     block->map_table[13].map_id = 303;
+    // TU2: 301-303 are marked available, and the downloadable maps are listed with their map pack.
+    block->map_table[11].map_status = 1;
+    block->map_table[12].map_status = 1;
+    block->map_table[13].map_status = 1;
+    {
+        static const long k_tu2_map_table_defaults[18][3] =
+        {
+            // map_id, map_pack_index, map_pack_type
+            { 410, 0, 1 },
+            { 420, -1, 0 },
+            { 430, -1, 0 },
+            { 440, 4, 3 },
+            { 450, -1, 0 },
+            { 460, -1, 0 },
+            { 470, 1, 2 },
+            { 480, 0, 1 },
+            { 490, 3, 3 },
+            { 500, 3, 3 },
+            { 510, -1, 0 },
+            { 520, 1, 2 },
+            { 580, 0, 1 },
+            { 590, 1, 2 },
+            { 600, 2, 0 },
+            { 720, 4, 3 },
+            { 730, 3, 3 },
+            { 740, 4, 3 },
+        };
+        for (long i = 0; i < 18; i++)
+        {
+            s_network_configuration_map_entry *entry = &block->map_table[14 + i];
+            entry->map_id = k_tu2_map_table_defaults[i][0];
+            entry->map_status = 1;
+            entry->map_pack_index = k_tu2_map_table_defaults[i][1];
+            entry->map_pack_type = k_tu2_map_table_defaults[i][2];
+        }
+    }
+    {
+        // The first byte of each name has its top bit set, exactly as stored in TU2's image.
+        static const char *const k_map_pack_package_names[5] =
+        {
+            "\xC1" "625E0D7ED51ADDA217AD5F150C843988717E9BD4D",
+            "\xB3" "6F0FA570C01BA9F0FED91C6FAEDF2035AAACC244D",
+            "\xC5" "1AE0F002B64A4D0043DC696ADB2208752C8DFDC4D",
+            "\xC6" "8D38D3EA9983BD6C9E364ADDFF7E380A998AE5C4D",
+            "\xC6" "CFE205A564DD53376FC3EFD5C58E93A597D9E434D",
+        };
+        for (long i = 0; i < 16; i++)
+        {
+            strncpy(block->map_pack_package_names[i], i < 5 ? k_map_pack_package_names[i] : "\xB4" "FEEDFEEDFEEDFEED",
+                sizeof(block->map_pack_package_names[i]));
+            block->map_pack_package_names[i][sizeof(block->map_pack_package_names[i]) - 1] = 0;
+        }
+    }
     block->allow_mismatched_peer_properties = 0;
     block->require_matching_peer_properties = 0;
     block->disallow_cross_language_coop = 0;
+    block->matchmaking_latency_preference_from_either_party = 0;
+    block->campaign_four_player_achievement_enabled = 0;
+    block->determinism_version = 4;
+    block->determinism_compatible_version = 1;
     apply_pc_broadband_network_configuration(block);
 }

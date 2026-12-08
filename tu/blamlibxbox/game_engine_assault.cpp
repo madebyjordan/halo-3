@@ -981,11 +981,15 @@ void c_assault_engine::process_player_holding_object(long player_index, long obj
                 game_engine_send_event((s_game_engine_event_data *)&event_data2);
                 simulation_action_game_engine_globals_update(0x4000);
             }
-        } else {
-            const s_multiplayer_weapon_tracker *weapon = game_engine_multiplayer_weapon_get((short)object_index);
-            if (weapon)
-                bomb_place_on_enemy_post(weapon->weapon_index, player_index, area);
+            // TU2: from determinism version 3 on, a bomb that finishes arming is planted in the same tick
+            // (version 1-2 games plant it on the next tick the carrier is still in the area).
+            if (tls_game_globals()->options.determinism_version <= 2 ||
+                !(assault_shared_globals()->bomb_weapon_flags[object_index] & 4))
+                return;
         }
+        const s_multiplayer_weapon_tracker *weapon = game_engine_multiplayer_weapon_get((short)object_index);
+        if (weapon)
+            bomb_place_on_enemy_post(weapon->weapon_index, player_index, area);
     }
 }
 

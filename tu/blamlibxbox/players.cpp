@@ -91,6 +91,7 @@
 #include "game/game_engine_notifications.h"
 #include "game/game_engine_player_traits.h"
 #include "game/game_engine_sandbox.h"
+#include "game/game_state_accessors.h"
 #include "game/game_engine_spawn_influencer.h"
 #include "game/game_engine_spawning.h"
 #include "game/game_engine_team.h"
@@ -369,7 +370,8 @@ long players_get_active_and_in_game_count(bool include_respawning)
     iterator.begin(player_data);
     while (iterator.next()) {
         player_datum *player = iterator.get_datum();
-        if (!TEST_BIT(player->flags, 1) && TEST_BIT(player->flags, 0))
+        // TU2: flag 13 players are counted only when include_respawning is set
+        if (!TEST_BIT(player->flags, 1) && TEST_BIT(player->flags, 0) && (include_respawning || !TEST_BIT(player->flags, 13)))
             player_count++;
     }
     return player_count;
@@ -6435,6 +6437,21 @@ static __forceinline float players_weapon_distance_squared(const real_point3d *a
     float dz = b->z - a->z;
     return (dx * dx + dy * dy) + dz * dz;
 }
+// TU2: an oddball that is only visible in the map editor cannot be picked up outside Forge
+// (multiplayer, determinism version 4 and later)
+// @address 0x1f0728 player_weapon_can_be_picked_up (name guessed)
+static bool player_weapon_can_be_picked_up(long weapon_index)
+{
+    game_globals_storage *globals = tls_game_globals();
+    if (!game_in_progress(globals) || globals->options.game_mode != 2 || globals->options.determinism_version < 4)
+        return true;
+    if (game_engine_sandbox_is_active())
+        return true;
+    object_datum *object = object_get(weapon_index);
+    if (weapon_definition_multiplayer_type(weapon_index) != 2 || (unsigned short)object->multiplayer_data_offset == 0xffff)
+        return true;
+    return !(*(unsigned short *)((char *)object + (short)object->multiplayer_data_offset) & 1);
+}
 // @address 0x1ed828 ?player_consider_weapon_interaction@@YA_NJJPAUs_player_action_context@@@Z
 bool player_consider_weapon_interaction(long player_index, long weapon_index, s_player_action_context *context)
 {
@@ -6447,7 +6464,8 @@ bool player_consider_weapon_interaction(long player_index, long weapon_index, s_
     if (weapon->owner_relation == 0
         && weapon->toss_unit_index != player->unit_index
         && players_weapon_distance_squared(&unit->object.bounding_center, &weapon->object.bounding_center) < radius * radius
-        && !players_object_is_multiplayer_cinematic_object(weapon_index))
+        && !players_object_is_multiplayer_cinematic_object(weapon_index)
+        && player_weapon_can_be_picked_up(weapon_index))
     {
         unit_weapon_pickup_result pickup_result;
         if (unit_can_pickup_weapon(player->unit_index, weapon_index, _weapon_addition_method_none, &pickup_result))

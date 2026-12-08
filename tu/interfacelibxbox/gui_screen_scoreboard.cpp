@@ -14,6 +14,7 @@
 // @address 0x4a5478 gui_screen_scoreboard_is_interactive
 // @address 0x8e69a5 g_user_interface_network_search_started
 
+#include "text/font_cache_types.h"
 #include "cseries/cseries.h"
 #include "cseries/language.h"
 #include "interface/user_interface_allocation.h"
@@ -467,6 +468,8 @@ void c_gui_screen_scoreboard::hide_scoreboard(e_controller_index index)
 // @address 0x19e7c0 ?is_scoreboard_displayed@c_gui_screen_scoreboard@@SA_NW4e_controller_index@@@Z
 bool c_gui_screen_scoreboard::is_scoreboard_displayed(e_controller_index controller_index)
 {
+    // TU2 (12070): holds the font cache lock while it looks at the screens.
+    c_font_cache_scope_lock font_cache_lock;
     bool result = false;
     e_window_index window_index = (e_window_index)player_get_user_from_controller(controller_index);
     c_gui_screen_widget *screen = (c_gui_screen_widget *)get_scoreboard_screen(controller_index);

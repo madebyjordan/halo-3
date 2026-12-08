@@ -55,6 +55,9 @@ extern "C" const c_game_results *g_game_results_sort_results;
 void game_results_player_vs_player_statistic_increment(long player_absolute_index, long opponent_absolute_index,
     e_game_results_player_vs_player_statistic statistic, long amount);
 long game_results_count_damage_statistic(long player_absolute_index, e_game_results_damage_statistic statistic, e_game_results_damage_breakdown_type category);
+// TU2 (12070): whether the map comes in the Mythic map pack (network configuration map table); defined in
+// game_results.cpp.
+bool levels_map_is_in_mythic_map_pack(long map_id);
 
 // Data defined in tu/blamlibxbox/game_results.cpp that other units use.
 struct g_game_results_globals
@@ -74,6 +77,9 @@ extern struct g_game_results_globals g_game_results_globals;
 
 extern const e_game_results_damage_type_description g_game_results_damage_type_descriptions[];
 extern c_game_results g_current_game_results;
+
+struct s_machine_identifier;
+void game_results_notify_machine_left(const s_machine_identifier *identifier); // TU2 0x257f98
 
 extern "C" void game_results_damage_statistic_increment(long player_index, long statistic, long damage_type, long amount);
 

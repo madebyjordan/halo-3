@@ -52,6 +52,8 @@
 #include "interface/gui_roster_data.h"
 #include "main/player_profile_summary_types.h"
 #include "networking/network_configuration.h"
+#include "networking/network_configuration_globals.h"
+#include "networking/network_configuration_types.h"
 //  0x74b540 g_current_language
 // @address 0xf84c08 g_network_session_interface_local_users
 // @address 0x8c3f05 g_utility_drive_mounted
@@ -236,8 +238,10 @@ void c_gui_start_menu_hq_service_record::update(unsigned long current_millisecon
         url.m_lifetime_seconds = 0x258;
         url.m_queue_type = 0;
         online_url_set_base_path((c_online_url_string *)&url);
+        // TU2 (12070): the alternate title fetches "blue_motd.bin".
+        const char *prefix = g_user_interface_is_alternate_title ? "blue_" : "";
         long language = get_current_language();
-        url.m_string.append_print("%s/motd.bin", get_language_suffix((e_language)language, false));
+        url.m_string.append_print("%s/%smotd.bin", get_language_suffix((e_language)language, false), prefix);
         url.m_cache_mode = 2;
         url.m_queue_type = 1;
         http_buffer_downloader_set_url(m_motd_downloader.buffer_downloader(), (const s_network_http_buffer_url *)&url);
@@ -303,8 +307,10 @@ void c_gui_start_menu_hq_service_record::update(unsigned long current_millisecon
             url.m_lifetime_seconds = 0x258;
             url.m_queue_type = 0;
             online_url_set_base_path((c_online_url_string *)&url);
+            // TU2 (12070): the alternate title fetches "blue_motd_image.jpg".
+            const char *prefix = g_user_interface_is_alternate_title ? "blue_" : "";
             long language = get_current_language();
-            url.m_string.append_print("%s/motd_image.jpg", get_language_suffix((e_language)language, false));
+            url.m_string.append_print("%s/%smotd_image.jpg", get_language_suffix((e_language)language, false), prefix);
             url.m_cache_mode = 2;
             url.m_queue_type = 1;
             http_buffer_downloader_set_url(&m_image_downloader, (const s_network_http_buffer_url *)&url);
@@ -417,6 +423,25 @@ static __forceinline void set_named_text_widget(c_gui_widget *screen, long name,
         widget->set_text(text);
 }
 
+// TU2 (12070): network_configuration_get_player_class is gone; this pane inlines its own copy, which (unlike
+// main_update_signin_cache_entry) still checks the first rank table for the officer milestone.
+static __forceinline long service_record_get_player_class(const s_player_profile_summary *profile)
+{
+    long result = 0;
+    if (profile->highest_skill != -1 && !g_network_configuration_state.download_failed && g_network_configuration_state.downloaded_data_valid) {
+        if (profile->global_rank >= 7 && profile->highest_skill >= g_network_configuration.rank_experience_thresholds[7])
+            result = 4;
+        else if (profile->global_rank >= 5)
+            result = 3;
+        else if (profile->experience_base >= g_network_configuration.basic_training_completion_minimum_experience
+            || profile->games_completed >= g_network_configuration.basic_training_completion_minimum_games_completed)
+            result = 2;
+        else if (profile->global_rank >= 1 || profile->games_completed > 0)
+            result = 1;
+    }
+    return result;
+}
+
 // @address 0x4c6e68 ?update@c_gui_start_menu_hq_service_record_pane@@UAAXK@Z
 void c_gui_start_menu_hq_service_record_pane::update(unsigned long current_milliseconds)
 {
@@ -517,7 +542,7 @@ void c_gui_start_menu_hq_service_record_pane::update(unsigned long current_milli
         profile.highest_skill = dynamic_identity->highest_skill;
         profile.games_completed = dynamic_identity->games_played;
         profile.experience_base = dynamic_identity->hopper_weight;
-        long player_class = network_configuration_get_player_class(&profile);
+        long player_class = service_record_get_player_class(&profile);
         bool has_rank = player_class >= 2;
         bool has_grade = player_class >= 3;
         const long &has_skill = static_cast<unsigned char>(player_class >= 4);

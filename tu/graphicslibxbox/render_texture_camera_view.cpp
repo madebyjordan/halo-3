@@ -1,5 +1,8 @@
 // graphicslibxbox/render_texture_camera_view.obj: from the records 0x45db10 0x4664e8 0x466650 0x466760 0x466828 0x466870 0x466e58
 // @flags /TP /O2 /Oc
+#include "cseries/cseries.h"
+#define XVIDEO_MODE XDK_XVIDEO_MODE
+#include <xtl.h>
 #include "render/camera_fx_globals_types.h"
 #include "camera/observer_globals_types.h"
 #include "render/render_object_storage.h"
@@ -40,6 +43,8 @@
 
 #include "rasterizer/rasterizer_textures_cache.h"
 #include "rasterizer/rasterizer.h"
+#include "interface/user_interface.h"
+#include <math.h>
 struct s_observer_result;
 
 enum e_render_texture_camera_mode
@@ -292,6 +297,37 @@ static __forceinline void render_texture_camera_render_lights(c_lights_view *lig
         void *))render_lights_render_light);
 }
 
+// TU2 (12070): guessed name. render_player_view_set_exposure_constants with the texture camera's own exposure and
+// 7 stops, except the alpha multiplier (w) is a fixed 1.0. c_texture_camera_view::render calls it instead when
+// g_user_interface_is_alternate_title is set.
+// @address 0x45fbd8 render_texture_camera_set_exposure_constants
+static void render_texture_camera_set_exposure_constants()
+{
+    float exposure = g_texture_camera_exposure;
+    float multiplier = g_texture_camera_exposure_multiplier;
+
+    real_vector4d constants;
+    constants.n[0] = exposure;
+    constants.n[1] = (float)pow(2.0, 7.0);
+    constants.n[2] = c_rasterizer::get_render_target_alpha_multiplier(1);
+    constants.n[3] = k_render_texture_camera_one;
+    g_rasterizer_device->SetVertexShaderConstantF(232, (const float *)&constants, 1);
+    g_rasterizer_device->SetPixelShaderConstantF(0, (const float *)&constants, 1);
+
+    real_vector4d scale;
+    scale.n[0] = multiplier;
+    scale.n[1] = exposure * multiplier;
+    scale.n[3] = k_render_texture_camera_zero;
+    scale.n[2] = k_render_texture_camera_zero;
+    g_rasterizer_device->SetVertexShaderConstantF(239, (const float *)&scale, 1);
+    g_rasterizer_device->SetPixelShaderConstantF(12, (const float *)&scale, 1);
+
+    int flags[2];
+    flags[0] = c_rasterizer::g_LDR_render_mode == 2 && !c_rasterizer::g_HDR_alpha_blend;
+    flags[1] = c_rasterizer::g_HDR_render_mode == 2 && !c_rasterizer::g_HDR_alpha_blend;
+    g_rasterizer_device->SetPixelShaderConstantB(14, flags, 2);
+}
+
 // @address 0x47d678 ?render@c_texture_camera_view@@UAAXXZ
 void c_texture_camera_view::render()
 {
@@ -336,7 +372,10 @@ void c_texture_camera_view::render()
         c_rasterizer::set_render_target(1, (c_rasterizer::e_surface)0);
         if (render_texture_camera_get_render_mode() == _render_texture_camera_mode_object || (view->m_flags & 2))
             c_rasterizer::clear(15, 0, k_render_texture_camera_one, 0);
-        render_player_view_set_exposure_constants(g_texture_camera_exposure, g_texture_camera_exposure_multiplier, 7.0f, false);
+        if (g_user_interface_is_alternate_title)
+            render_texture_camera_set_exposure_constants();
+        else
+            render_player_view_set_exposure_constants(g_texture_camera_exposure, g_texture_camera_exposure_multiplier, 7.0f, false);
         c_rasterizer::end_high_quality_blend();
         render_texture_camera_submit_simple_lights(&view->lights_view);
         c_rasterizer::set_using_albedo_sampler(true);

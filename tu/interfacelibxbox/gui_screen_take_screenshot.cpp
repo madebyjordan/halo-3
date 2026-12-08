@@ -290,8 +290,9 @@ static __forceinline void gui_screen_take_screenshot_virtual_reset(void *screen)
 }
 
 typedef char screenshot_capture_row_offset[(sizeof(void *) != 4 || ((offsetof(s_screenshot_capture_storage, row) == 0x2a) )) ? 1 : -1];
-typedef char screenshot_capture_lock_offset[(sizeof(void *) != 4 || ((offsetof(s_screenshot_capture_storage, lock) == 0x34) )) ? 1 : -1];
-typedef char screenshot_capture_storage_size[(sizeof(void *) != 4 || ((sizeof(s_screenshot_capture_storage) == 0x38) )) ? 1 : -1];
+// TU2 (12070): camera_data (0x158) moves the lock 0x34 -> 0x18c.
+typedef char screenshot_capture_lock_offset[(sizeof(void *) != 4 || ((offsetof(s_screenshot_capture_storage, lock) == 0x18c) )) ? 1 : -1];
+typedef char screenshot_capture_storage_size[(sizeof(void *) != 4 || ((sizeof(s_screenshot_capture_storage) == 0x190) )) ? 1 : -1];
 
 // @address 0x8e4a18 g_saved_film_playback
 class c_content_catalogue;
@@ -457,12 +458,13 @@ void c_gui_screen_take_screenshot::update(unsigned long time)
             if (storage->valid)
             {
                 buffer = storage->scratch_buffer;
+                // TU2 (12070): also passes the capture's camera data (the new 'scnc' chunk, 0x170 more bytes).
                 saved_film_encode_screenshot_header(buffer, storage->data_size, m_controller_index, 13, m_title,
-                    m_description, (__int64)(long)storage->data_size, 0);
+                    m_description, (__int64)(long)storage->data_size, 0, storage->camera_data);
             }
             task.buffer = reinterpret_cast<const void *>(buffer);
             unsigned long buffer_size = 0;
-            if (storage->valid) buffer_size = storage->data_size + 345;
+            if (storage->valid) buffer_size = storage->data_size + 713;
             task.buffer_size = buffer_size;
             task.file = &m_file;
             task.content_item_index = &m_content_item_index;
@@ -726,8 +728,9 @@ extern "C" bool gui_screen_take_screenshot_begin_capture(s_screenshot_capture_st
                 storage->secondary_buffer = storage->scratch_buffer + storage->scratch_size;
                 __lwsync();
                 _InterlockedExchange(&storage->lock.value, 0);
+                // TU2 (12070): the capture also fills the storage's camera data.
                 main_screenshot_start_capture(texture_width * 2, texture_height * 2, texture_width, texture_height, storage->buffer,
-                    storage->texture_size, &storage->lock.value);
+                    storage->texture_size, storage->camera_data, &storage->lock.value);
                 result = true;
             }
         }

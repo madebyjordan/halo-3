@@ -304,6 +304,11 @@ real_vector2d g_interface_authoring_to_target_dimensions_scaling = { 1.0f, 1.0f 
 // @address 0x8e6934 ?g_user_interface_is_alpha@@3_NA
 bool g_user_interface_is_alpha;
 
+// TU2 (12070): guessed name. Set by the NEW 0x486498 (called from user_interface_initialize_for_new_map) from a global
+// datasource; picks title id "2" instead of "1" for /gameapi/ URLs (online_url_get_title_id).
+// @address 0x8e6935 ?g_user_interface_is_alternate_title@@3_NA
+bool g_user_interface_is_alternate_title;
+
 // @address 0x74c4e3 ?g_eula_accepted@@3_NA
 #if !defined(_XBOX) || defined(__clang__)
 bool g_eula_accepted = true;
@@ -472,10 +477,13 @@ extern "C" {
 static __forceinline bool user_interface_idle_screen_is_open()
 {
     c_window_manager *stacks = &g_window_manager;
-    c_gui_screen_widget *screen;
-    return stacks->m_screen_count[4].peek() > 0
-        && (screen = stacks->m_screens[4][stacks->m_screen_count[4].peek() - 1]) != 0
-        && screen->get_name() == 0x10080;
+    c_gui_screen_widget *screen = 0;
+    long screen_name = NONE;
+    if (stacks->m_screen_count[4].peek() > 0
+        && (screen = stacks->m_screens[4][stacks->m_screen_count[4].peek() - 1]) != 0)
+        screen_name = screen->get_name();
+    // TU2 (12070): the message-of-the-day popup (0x10005) over the main menu counts as idle too.
+    return screen_name == 0x10080 || screen_name == 0x10005;
 }
 
 // @address 0x9dc80 user_interface_is_idle_timeout_expired
@@ -622,6 +630,28 @@ void user_interface_initialize_global_datasources(void)
 
 // match: intrinsic pragma selects hardware instruction form
 
+// @address 0x486498 user_interface_update_alternate_title
+// TU2 (12070): new; guessed name. Reads the first row of global datasource 0x105bb that has an integer 0x105bb
+// and sets g_user_interface_is_alternate_title when it's non-zero; leaves the flag alone without one.
+static void user_interface_update_alternate_title(void)
+{
+    const long k_alternate_title_name = 0x105bb;
+    c_gui_data *datasource = interface_get_global_datasource(k_alternate_title_name);
+    if (datasource)
+    {
+        for (long element_handle = datasource->get_first_element_handle(); element_handle != NONE;
+             element_handle = datasource->get_next_element_handle(element_handle))
+        {
+            long value = NONE;
+            if (datasource->get_integer_value(element_handle, k_alternate_title_name, &value))
+            {
+                g_user_interface_is_alternate_title = value != 0;
+                return;
+            }
+        }
+    }
+}
+
 // @address 0x485938 ?user_interface_initialize_for_new_map@@YAXXZ
 void user_interface_initialize_for_new_map(void)
 {
@@ -646,6 +676,7 @@ void user_interface_initialize_for_new_map(void)
     // match: 0x485938: volatile pointer cast preserves memory access order
     _InterlockedExchange(&g_user_interface_globals.shell_last_input.value, 0);
     user_interface_initialize_global_datasources();
+    user_interface_update_alternate_title();
     user_interface_set_player_count_mode();
     if (tls_game_globals()->options.game_mode == 2)
         network_banhammer_test_map_signature(cache_files_get_header()->signature);

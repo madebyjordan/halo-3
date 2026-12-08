@@ -26,6 +26,8 @@
 #include "cache/cache_files_pending_load_types.h"
 #include "cseries/crt_xdk.h"
 #include "main/main_halt.h"
+#include "networking/logic/network_storage_cache_services.h"
+extern "C" bool cache_files_windows_is_external_map_path(const char *path);
 // @address 0x206080 ?cached_map_file_get_path@@YAXW4e_map_file_index@@PADI@Z
 
 // @address 0x94f90 ?simple_yield_function@@YA_NPAVc_synchronized_long@@@Z
@@ -59,6 +61,9 @@ extern "C" bool game_state_xenon_open_file(long file_index, const char *path)
     s_xenon_game_state_file *file = &xenon_game_state_globals.files[file_index];
 
     cache_files_windows_get_canonical_map_path(path, clean_path);
+    // TU2: an external map's content package is mounted before the map is opened
+    if (cache_files_windows_is_external_map_path(clean_path))
+        content_catalogue_make_ready_for_path(clean_path, true);
     if (cached_map_file_open((s_file_handle *)&file->file_handle, clean_path) && game_state_read_from_file(file_index) &&
         game_state_xenon_header_matches(file_index))
     {
@@ -124,7 +129,8 @@ extern "C" long game_state_xenon_get_file_version(const char *path)
     long file_index = game_state_xenon_find_file_by_path(path);
     if (file_index != -1 && game_state_xenon_file_index_valid(file_index))
         result = xenon_game_state_globals.files[file_index].header.file_size;
-    else if (cache_files_windows_get_map_status(path) == 2 && g_cache_files_windows_pending_load.countdown >= 7)
+    else if (cache_files_windows_get_map_status(path) == 2 &&
+        g_cache_files_windows_pending_load.countdown >= _cache_file_copy_create_destination)
         result = g_cache_files_windows_pending_load.bytes_total;
     return result;
 }

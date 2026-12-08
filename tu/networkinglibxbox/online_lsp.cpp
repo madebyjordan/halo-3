@@ -234,8 +234,11 @@ bool c_online_lsp_manager::service_type_in_list(const c_static_string<4> *servic
         done = (strncmp((char *)entry, service_type->m_string, 200) == 0) | done;
         strncpy((char *)entry, (char *)remaining, 200);
         entry[199] = 0;
-        rest_length = ((const c_static_string<200> *)entry)->length() - separator_offset - 1;
         rest_start = separator_offset + 1;
+        // TU2 (12070): stop once the separator was the last character (TU0 could loop forever on a trailing ',')
+        if (rest_start >= ((const c_static_string<200> *)entry)->length())
+            break;
+        rest_length = ((const c_static_string<200> *)entry)->length() - separator_offset - 1;
         if (rest_start >= 0 && rest_length > 0 && rest_start + rest_length <= ((const c_static_string<200> *)entry)->length()) {
             copy_length = rest_length + 1;
             if (copy_length > 200)

@@ -226,7 +226,8 @@ unsigned long c_content_enumeration_overlapped_task::start(void *overlapped)
             void **enumeration_handle = &m_enumeration_handle;
             int buffer_size[2];
             int enumerator_result;
-            enumerator_result = XContentCreateEnumerator(m_controller_index, m_device_id, content_type, 0,
+            // TU2: marketplace content is enumerated on every device (device id 0), not only the selected one
+            enumerator_result = XContentCreateEnumerator(m_controller_index, m_content_type == 1 ? 0 : m_device_id, content_type, 0,
                 remaining_count, (unsigned long *)&buffer_size, enumeration_handle);
             result = enumerator_result;
             if ((unsigned int)enumerator_result == 0) {
@@ -329,14 +330,8 @@ void c_content_enumeration_overlapped_task::failure(unsigned long calling_result
 {
     m_catalogue->dispose_content_item_array();
 }
-static __forceinline void content_catalogue_tasks_delete_item_array(s_content_item *items)
-{
-    unsigned __int64 *count = (unsigned __int64 *)items - 1;
-    s_content_item_array *array = (s_content_item_array *)count;
-    for (long index = 0; index < array->count; index++)
-        items[index].close(true);
-    overlapped_free(array);
-}
+// TU2 calls the out-of-line copy in content_catalogue.cpp (0x296e08)
+extern "C" void content_catalogue_delete_item_array(s_content_item *items);
 // @address 0x30d580 ?complete@c_content_enumeration_overlapped_task@@UAAXXZ
 void c_content_enumeration_overlapped_task::complete()
 {
@@ -351,7 +346,7 @@ void c_content_enumeration_overlapped_task::complete()
             m_enumeration_handle = 0;
         }
         if (m_content_data != 0)
-            content_catalogue_tasks_delete_item_array((s_content_item *)m_content_data);
+            content_catalogue_delete_item_array((s_content_item *)m_content_data);
         m_content_data = 0;
         m_enumeration_handle = 0;
         reset();

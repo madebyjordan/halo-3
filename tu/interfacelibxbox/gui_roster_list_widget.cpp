@@ -58,7 +58,9 @@ __forceinline void c_gui_roster_list_widget::update_team_mode()
     }
 }
 
-// @address 0x5044e0
+// @address 0x5044e0 ?update@c_gui_roster_list_widget@@UAAXK@Z
+// TU2 (12070): reads the roster's "matchmaking" column and flags the rank icons and two player bitmaps for
+// the matchmaking-only shaders.
 void c_gui_roster_list_widget::update(unsigned long current_milliseconds)
 {
     c_gui_data *data = get_data();
@@ -90,8 +92,8 @@ void c_gui_roster_list_widget::update(unsigned long current_milliseconds)
             c_gui_bitmap_widget *skill_bitmap_1 = (c_gui_bitmap_widget *)list_item->get_child_widget(_gui_bitmap_widget, 0x10000 + 955);
             c_gui_bitmap_widget *experience_bitmap_0 = (c_gui_bitmap_widget *)list_item->get_child_widget(_gui_bitmap_widget, 0x10000 + 956);
             c_gui_bitmap_widget *experience_bitmap_1 = (c_gui_bitmap_widget *)list_item->get_child_widget(_gui_bitmap_widget, 0x10000 + 957);
-            c_gui_widget *player_bitmap_2 = list_item->get_child_widget(_gui_bitmap_widget, 0x10000 + 966);
-            c_gui_widget *player_bitmap_3 = list_item->get_child_widget(_gui_bitmap_widget, 0x10000 + 967);
+            c_gui_bitmap_widget *player_bitmap_2 = (c_gui_bitmap_widget *)list_item->get_child_widget(_gui_bitmap_widget, 0x10000 + 966);
+            c_gui_bitmap_widget *player_bitmap_3 = (c_gui_bitmap_widget *)list_item->get_child_widget(_gui_bitmap_widget, 0x10000 + 967);
             long element_handle = list_item->get_element_handle();
             long team_index = -1;
             long player_state = 0;
@@ -101,6 +103,7 @@ void c_gui_roster_list_widget::update(unsigned long current_milliseconds)
             long experience_frame = -1;
             long skill_frame = -1;
             long rank_flags = 0;
+            long matchmaking = 0;
             if (base_color_bitmap && rank_bitmap && name_text && name_text_focused && status_bitmap && voice_bitmap &&
                 searching_text && searching_bitmap && empty_text && empty_bitmap && voice_talking_bitmap &&
                 joining_text && joining_bitmap && joining_bitmap_1 && joining_bitmap_2 &&
@@ -113,7 +116,9 @@ void c_gui_roster_list_widget::update(unsigned long current_milliseconds)
                 data->get_integer_value(element_handle, 0x10000 + 983, &voice_state) &&
                 data->get_integer_value(element_handle, 0x10000 + 956, &experience_frame) &&
                 data->get_integer_value(element_handle, 0x10000 + 954, &skill_frame) &&
-                data->get_integer_value(element_handle, 0x10000 + 986, &rank_flags))
+                data->get_integer_value(element_handle, 0x10000 + 986, &rank_flags) &&
+                // TU2 (12070): the roster's new "matchmaking" column
+                data->get_integer_value(element_handle, 0x10000 + 0x73, &matchmaking))
             {
                 long state = player_state;
                 bool player_present = state == 0;
@@ -125,6 +130,7 @@ void c_gui_roster_list_widget::update(unsigned long current_milliseconds)
                 bool text_set = false;
                 bool team_game = get_is_team_game();
                 long rank_frame = 0;
+                bool matchmaking_row = matchmaking > 0;
                 if (player_present)
                     selectable_item_count++;
 
@@ -171,10 +177,32 @@ void c_gui_roster_list_widget::update(unsigned long current_milliseconds)
                 {
                     experience_bitmap_0->set_sprite_frame(experience_frame);
                     experience_bitmap_1->set_sprite_frame(experience_frame);
+                    // TU2 (12070): matchmaking rows draw the rank icons with explicit shader -2
+                    // (see c_gui_bitmap_widget::assemble_render_data).
+                    if (matchmaking_row)
+                        experience_bitmap_0->m_definition.flags |= 0x400;
+                    else
+                        experience_bitmap_0->m_definition.flags &= ~0x400;
+                    if (matchmaking_row)
+                        experience_bitmap_1->m_definition.flags |= 0x400;
+                    else
+                        experience_bitmap_1->m_definition.flags &= ~0x400;
                 }
 
                 player_bitmap_2->set_visible(player_present);
                 player_bitmap_3->set_visible(player_present);
+                if (player_present)
+                {
+                    // TU2 (12070): and these two with explicit shader -3.
+                    if (matchmaking_row)
+                        player_bitmap_2->m_definition.flags |= 0x800;
+                    else
+                        player_bitmap_2->m_definition.flags &= ~0x800;
+                    if (matchmaking_row)
+                        player_bitmap_3->m_definition.flags |= 0x800;
+                    else
+                        player_bitmap_3->m_definition.flags &= ~0x800;
+                }
 
                 if (voice == 2)
                     voice_bitmap->set_sprite_frame(0);

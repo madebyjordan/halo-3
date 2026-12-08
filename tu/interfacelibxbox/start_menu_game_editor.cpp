@@ -44,6 +44,10 @@
 #include "text/unicode.h"
 #include "cseries/async_xoverlapped.h"
 #include "networking/logic/network_life_cycle.h"
+#include "simulation/simulation.h"
+#include "game/game_engine_sandbox.h"
+#include "game/game_engine_sandbox_variant.h"
+#include "game/game_variant_inline.h"
 #include "tag_files/files.h"
 #include "game/game_engine.h"
 #include "game/game_engine_variant.h"
@@ -484,7 +488,26 @@ void c_start_menu_game_editor::initialize_datasource()
             if (!in_edit_mode)
                 data->set_disabled_element(_start_menu_string_name, _start_menu_string_change_gametype);
         }
-        if (in_edit_mode)
+        // TU2 (12070) 0x4c3540: both edit-mode toggles are disabled unless a sandbox game is running
+        // and this player may edit (the leader, or anyone when the edit mode is not "leader only").
+        bool can_toggle_edit_mode = false;
+        if (simulation_starting_up() && game_engine_sandbox_is_active())
+        {
+            can_toggle_edit_mode = true;
+            if (!::network_life_cycle_squad_local_peer_is_leader())
+            {
+                const c_game_engine_sandbox_variant *sandbox =
+                    (const c_game_engine_sandbox_variant *)current_game_variant()->get_active_variant();
+                if (sandbox->m_edit_mode == c_game_engine_sandbox_variant::_sandbox_edit_mode_leader_only)
+                    can_toggle_edit_mode = false;
+            }
+        }
+        if (!can_toggle_edit_mode)
+        {
+            data->set_disabled_element(_start_menu_string_name, _start_menu_string_enter_editor_mode);
+            data->set_disabled_element(_start_menu_string_name, _start_menu_string_exit_editor_mode);
+        }
+        else if (in_edit_mode)
             data->set_disabled_element(_start_menu_string_name, _start_menu_string_enter_editor_mode);
         else
             data->set_disabled_element(_start_menu_string_name, _start_menu_string_exit_editor_mode);
@@ -779,6 +802,10 @@ bool c_start_menu_game_editor::handle_list_item_chosen(const c_controller_input_
             case _start_menu_string_enter_editor_mode:
             case _start_menu_string_exit_editor_mode:
             {
+                // TU2 (12070) 0x4c4790: the toggle now needs a running sandbox game, and when the
+                // sandbox variant's edit mode is "leader only" a non-leader may not toggle it.
+                if (!simulation_starting_up() || !game_engine_sandbox_is_active())
+                    break;
                 c_controller_interface *controller = &g_controller_globals.controllers[message->get_controller()];
                 if (controller)
                 {
@@ -788,6 +815,13 @@ bool c_start_menu_game_editor::handle_list_item_chosen(const c_controller_input_
                         long player_index = player_mapping_get_player_for_user(user_index);
                         if (player_index != -1)
                         {
+                            if (!::network_life_cycle_squad_local_peer_is_leader())
+                            {
+                                const c_game_engine_sandbox_variant *sandbox =
+                                    (const c_game_engine_sandbox_variant *)current_game_variant()->get_active_variant();
+                                if (sandbox->m_edit_mode == c_game_engine_sandbox_variant::_sandbox_edit_mode_leader_only)
+                                    break;
+                            }
                             game_engine_sandbox_editor_action action;
                             action.properties.placement_flags.set_unsafe(12);
                             action.properties.game_engine_flags.clear();

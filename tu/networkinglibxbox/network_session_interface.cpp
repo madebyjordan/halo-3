@@ -61,6 +61,7 @@
 #include "networking/session/network_session_types.h"
 #include "networking/logic/storage/network_http_buffer_downloader.h"
 #include "networking/session/network_session_parameter_game_types.h"
+#include "networking/online/online_url_name_globals.h"
 #include "simulation/simulation_globals.h"
 #include "networking/transport/transport_security_types.h"
 #include "networking/logic/network_game_privacy_types.h"
@@ -2062,8 +2063,9 @@ void network_session_update_peer_properties(c_network_session *session, const s_
     }
     properties.has_gamestate_bonus = network_session_interface_has_gamestate_bonus();
     properties.map_content_mask = network_session_interface_content_mask();
-    properties.determinism_version = 1;
-    properties.determinism_compatible_version = 1;
+    // TU2: from the network configuration (TU0: both 1).
+    properties.determinism_version = g_network_configuration.determinism_version;
+    properties.determinism_compatible_version = g_network_configuration.determinism_compatible_version;
     properties.hopper_identifier = g_network_session_interface_globals.peer.hopper_identifier;
     properties.hopper_error = g_network_session_interface_globals.peer.hopper_error;
     properties.map_id = g_network_session_interface_globals.peer.map_id;
@@ -2438,7 +2440,7 @@ extern "C" void network_session_update_team_indices(void)
           url.cache_mode = 0;
           url.lifetime_seconds = 600;
           url.queue_type = 0;
-          ((c_static_string<256> *)url.name)->print("/gameapi/UserUpdatePlayerStats.ashx?userId=%016I64X&highestSkill=%d", user->xuid, user->highest_skill);
+          ((c_static_string<256> *)url.name)->print("/gameapi/UserUpdatePlayerStats.ashx?title=%s&userId=%016I64X&highestSkill=%d", online_url_get_title_id(), user->xuid, user->highest_skill); // TU2: title
           url.cache_mode = 0;
           url.service_type = 2;
           url.queue_type = 1;

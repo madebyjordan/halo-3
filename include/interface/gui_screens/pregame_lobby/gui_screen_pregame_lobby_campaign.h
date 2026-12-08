@@ -41,6 +41,7 @@ public:
     virtual long get_start_status_text(bool is_leader);
     virtual long get_start_button_name();
     virtual long get_gui_game_mode();
+    virtual void update_start_widget();
     virtual void initialize();
     virtual bool handle_list_item_chosen(const c_controller_input_message *message, long list, c_gui_list_item_widget *list_item_widget, c_gui_data *data);
     long m_player_count;

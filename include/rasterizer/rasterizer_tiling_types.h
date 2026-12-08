@@ -27,14 +27,18 @@ struct __declspec(align(16)) s_rasterizer_tiling_state : s_rasterizer_tiling_sta
     bool use_half_size_tiles;
     void (*end_callback)(long, long, long, long, long, long, long, long);
     bool pad_to_tile_grid;
+    // TU2 (12070): main_screenshot_start_capture's camera_data. When set, rasterizer_render_screenshot copies the
+    // screenshot's render_camera into it, followed by its frustum bounds and projection (s_rasterizer_screenshot_camera_data).
+    void *camera_data;
     D3DBaseTexture texture;
     s_gpu_memexport_stream_constant export_stream;
     long volatile *fence_destination;
 };
 
-typedef char rasterizer_tiling_texture_offset[(sizeof(void *) != 4 || ((offsetof(s_rasterizer_tiling_state, texture) == 0x30))) ? 1 : -1];
-typedef char rasterizer_tiling_export_offset[(sizeof(void *) != 4 || ((offsetof(s_rasterizer_tiling_state, export_stream) == 0x64))) ? 1 : -1];
-typedef char rasterizer_tiling_fence_offset[(sizeof(void *) != 4 || ((offsetof(s_rasterizer_tiling_state, fence_destination) == 0x74))) ? 1 : -1];
-typedef char rasterizer_tiling_size[(sizeof(s_rasterizer_tiling_state) == 0x80) ? 1 : -1];
+typedef char rasterizer_tiling_camera_data_offset[(sizeof(void *) != 4 || ((offsetof(s_rasterizer_tiling_state, camera_data) == 0x30))) ? 1 : -1];
+typedef char rasterizer_tiling_texture_offset[(sizeof(void *) != 4 || ((offsetof(s_rasterizer_tiling_state, texture) == 0x34))) ? 1 : -1];
+typedef char rasterizer_tiling_export_offset[(sizeof(void *) != 4 || ((offsetof(s_rasterizer_tiling_state, export_stream) == 0x68))) ? 1 : -1];
+typedef char rasterizer_tiling_fence_offset[(sizeof(void *) != 4 || ((offsetof(s_rasterizer_tiling_state, fence_destination) == 0x78))) ? 1 : -1];
+typedef char rasterizer_tiling_size[(sizeof(void *) != 4 || (sizeof(s_rasterizer_tiling_state) == 0x80)) ? 1 : -1];
 
 #endif

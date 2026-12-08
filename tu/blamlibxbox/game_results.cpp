@@ -68,6 +68,18 @@
 #include "game/game_engine_scoring_globals.h"
 #include "game/game_results_incremental_update.h"
 #include "memory/datum_index.h"
+#include "game/game_state_accessors.h"
+#include "game/game_engine_sandbox.h"
+#include "networking/network_configuration.h"
+#include "networking/network_configuration_types.h"
+#include "networking/online/online_achievements.h"
+#include "main/levels.h"
+#include "game/player_mapping_types.h"
+#include "units/unit_types.h"
+#include "items/weapon_definitions.h"
+#include "tag_files/tag_groups.h"
+#include "objects/damage_reporting_types.h"
+#include "objects/object_header_access.h"
 // @address 0xa5078 ?user_interface_get_interactive_session@@YA_NPAPAVc_network_session@@@Z
 // @address 0xa9e58 ?object_get_origin@@YAPATreal_point3d@@JPAT1@@Z
 // @address 0x907a0 ?game_is_cooperative@@YA_NXZ
@@ -763,6 +775,21 @@ long c_game_results::add_machine(const s_machine_identifier *identifier)
     return machine_index;
 }
 
+// @address 0x257f98 game_results_notify_machine_left (guessed name)
+// TU2: a machine that leaves mid-game is marked excluded in the current game results.
+void game_results_notify_machine_left(const s_machine_identifier *identifier)
+{
+    if (!g_game_results_globals.active || g_current_game_results.finalized)
+        return;
+    for (unsigned long i = 0; i < 16; i++) {
+        s_entry *entry = &g_current_game_results.entries[i];
+        if (entry->valid != 0 && memcmp(entry->key, identifier->data, sizeof(identifier->data)) == 0) {
+            entry->excluded = 1;
+            return;
+        }
+    }
+}
+
 long c_game_results::get_machine_index(const s_machine_identifier *identifier) const
 {
     long result = -1;
@@ -1184,6 +1211,10 @@ extern "C" void game_results_try_and_grant_achievement(short player_index, e_ach
     if (tls_game_globals()->options.game_simulation == 4)
         skip_simulation = true;
     if (skip_simulation)
+        return;
+    // TU2: the game results only keep the original 49 achievements; the map pack and Vidmaster ones
+    // are not recorded.
+    if ((unsigned long)achievement > _achievement_we_re_in_for_some_chop)
         return;
     if (!g_game_results_globals.active || g_game_results_globals.finished)
         return;
@@ -1857,6 +1888,187 @@ bool game_results_calculate_incremental_update(const s_game_results_incremental 
 
     return update_needed;
 }
+// TU2 map pack achievements. The network configuration's map table tags each downloadable map with its
+// map pack's kind: 1 Heroic, 2 Legendary, 3 Mythic (0 for none and for Cold Storage).
+static __forceinline long game_results_map_pack_type_get(long map_id)
+{
+    for (long map_index = 0; map_index < NUMBEROF(g_network_configuration.map_table); map_index++)
+    {
+        if (g_network_configuration.map_table[map_index].map_id == map_id)
+            return g_network_configuration.map_table[map_index].map_pack_type;
+    }
+    return 0;
+}
+
+// TU2 (12070), guessed name (levels.obj in the image; only the TU2 achievement checks call it).
+// @address 0x1f5a58 levels_map_is_in_mythic_map_pack
+bool levels_map_is_in_mythic_map_pack(long map_id)
+{
+    return game_results_map_pack_type_get(map_id) == 3;
+}
+
+static __forceinline player_datum *game_results_player_try_and_get(long player_absolute_index)
+{
+    return (player_datum *)datum_try_and_get_absolute(player_data, player_absolute_index);
+}
+
+static __forceinline long game_results_medal_count(const s_game_results_player_statistics *statistics, long medal)
+{
+    return statistics->medals[medal].value;
+}
+
+static __forceinline long game_results_damage_kills(const s_game_results_player_statistics *statistics, long damage_type)
+{
+    return statistics->damage_statistics[damage_type].values[0].value;
+}
+
+// TU2 (12070), guessed name: the Legendary map pack achievements, earned in matchmaking on a Legendary map
+// (a Mythic map counts too once a Legendary map is installed).
+// @address 0x258a90 game_results_grant_map_pack_achievements
+static void game_results_grant_map_pack_achievements(long player_absolute_index)
+{
+    c_game_results *results = &g_current_game_results;
+    if (results->hopper_identifier == 0xffff)
+        return;
+    if (game_results_map_pack_type_get(results->map_id) != 2 &&
+        (!levels_map_is_in_mythic_map_pack(results->map_id) || !levels_map_pack_type_2_map_installed()))
+        return;
+
+    const s_game_results_player_statistics *statistics = &results->statistics.player[player_absolute_index];
+    e_controller_index controller_index = (e_controller_index)game_results_player_try_and_get(player_absolute_index)->controller_index;
+    if (game_results_medal_count(statistics, 2) >= 2)
+        game_grant_achievement_to_local_player(controller_index, _achievement_double_double, true);
+    if (game_results_medal_count(statistics, 50) >= 3)
+        game_grant_achievement_to_local_player(controller_index, _achievement_alas_poor_yorick, true);
+    if (game_results_medal_count(statistics, 42) >= 3)
+        game_grant_achievement_to_local_player(controller_index, _achievement_came_from_behind, true);
+    if (game_results_medal_count(statistics, 53) >= 1)
+        game_grant_achievement_to_local_player(controller_index, _achievement_defend_this, true);
+    if (game_results_medal_count(statistics, 52) >= 2)
+        game_grant_achievement_to_local_player(controller_index, _achievement_flag_dropped, true);
+    if (game_results_damage_kills(statistics, 48) + game_results_damage_kills(statistics, 47) >= 5)
+        game_grant_achievement_to_local_player(controller_index, _achievement_road_rage, true);
+    if (game_results_medal_count(statistics, 21) >= 1)
+        game_grant_achievement_to_local_player(controller_index, _achievement_look_both_ways, true);
+}
+
+// TU2 (12070), guessed name: whether the player carries one of the Mythic maps' hidden skulls (a ball-type
+// weapon placed with the "only visible in editor" flag).
+// @address 0x258c68 game_results_player_is_holding_skull
+static bool game_results_player_is_holding_skull(long player_absolute_index)
+{
+    player_datum *player = game_results_player_try_and_get(player_absolute_index);
+    if (player->unit_index == -1)
+        return false;
+    unit_datum *unit = (unit_datum *)object_get(player->unit_index);
+    for (long weapon_slot = 0; weapon_slot < 4; weapon_slot++)
+    {
+        long weapon_index = unit->unit.weapon_object_indices[weapon_slot];
+        if (weapon_index == -1)
+            continue;
+        object_datum *weapon = (object_datum *)object_get(weapon_index);
+        if (TAG_GET('weap', weapon_definition, weapon->definition_index)->multiplayer_weapon_type == 2 &&
+            (*(const unsigned short *)((const char *)weapon + weapon->multiplayer_data_offset) & 1))
+            return true;
+    }
+    return false;
+}
+
+// TU2 (12070), guessed name: the Mythic map pack achievements. In matchmaking: the map ones and the
+// general ones; in Forge: carrying each map's skull, and Vidmaster Brainpan for all six skulls.
+// @address 0x258d58 game_results_grant_mythic_map_pack_achievements
+static void game_results_grant_mythic_map_pack_achievements(long player_absolute_index)
+{
+    c_game_results *results = &g_current_game_results;
+    if (!levels_map_is_in_mythic_map_pack(results->map_id))
+        return;
+
+    e_controller_index controller_index = (e_controller_index)game_results_player_try_and_get(player_absolute_index)->controller_index;
+    if (results->hopper_identifier != 0xffff)
+    {
+        const s_game_results_player_statistics *statistics = &results->statistics.player[player_absolute_index];
+        switch (results->map_id)
+        {
+        case 490: // Assembly
+            if (game_results_damage_kills(statistics, 26) >= 5)
+                game_grant_achievement_to_local_player(controller_index, _achievement_hammer_time, true);
+            break;
+        case 740: // Citadel
+            if (game_results_medal_count(statistics, 19) >= 1)
+                game_grant_achievement_to_local_player(controller_index, _achievement_pull, true);
+            break;
+        case 720: // Heretic
+            if (game_results_medal_count(statistics, 23) >= 1)
+                game_grant_achievement_to_local_player(controller_index, _achievement_blades_of_fury, true);
+            break;
+        case 440: // Longshore
+            if (game_results_damage_kills(statistics, _damage_reporting_type_ghost) >= 3)
+                game_grant_achievement_to_local_player(controller_index, _achievement_ghost_patrol, true);
+            break;
+        case 500: // Orbital
+            if (game_results_medal_count(statistics, 37) >= 2)
+                game_grant_achievement_to_local_player(controller_index, _achievement_post_mortem, true);
+            break;
+        }
+        if (game_results_medal_count(statistics, 33) >= 1)
+            game_grant_achievement_to_local_player(controller_index, _achievement_get_the_horns, true);
+        if (game_results_medal_count(statistics, 38) >= 1)
+            game_grant_achievement_to_local_player(controller_index, _achievement_awww_too_bad, true);
+        if (game_results_medal_count(statistics, 5) >= 1)
+            game_grant_achievement_to_local_player(controller_index, _achievement_killtacular, true);
+        if (game_results_medal_count(statistics, 0) >= 1)
+            game_grant_achievement_to_local_player(controller_index, _achievement_have_fun_respawning, true);
+        if (game_results_medal_count(statistics, 1) >= 1)
+            game_grant_achievement_to_local_player(controller_index, _achievement_save_this_film, true);
+        if (statistics->game_statistics[_game_results_statistic_infection_infections].value >= 2)
+            game_grant_achievement_to_local_player(controller_index, _achievement_delicious_brains, true);
+        if (statistics->game_statistics[_game_results_statistic_infection_zombie_kills].value >= 2)
+            game_grant_achievement_to_local_player(controller_index, _achievement_zombie_repeller, true);
+        return;
+    }
+
+    if (!game_engine_sandbox_is_active())
+        return;
+    e_achievement skull_achievement = _achievement_none;
+    switch (results->map_id)
+    {
+    case 490: skull_achievement = _achievement_assembly_skull; break;
+    case 740: skull_achievement = _achievement_citadel_skull; break;
+    case 720: skull_achievement = _achievement_heretic_skull; break;
+    case 440: skull_achievement = _achievement_longshore_skull; break;
+    case 500: skull_achievement = _achievement_orbital_skull; break;
+    case 730: skull_achievement = _achievement_sandbox_skull; break; // Sandbox
+    }
+    if (skull_achievement != _achievement_none && game_results_player_is_holding_skull(player_absolute_index))
+        game_grant_achievement_to_local_player(controller_index, skull_achievement, true);
+    if (gamer_has_achievement(controller_index, _achievement_assembly_skull) &&
+        gamer_has_achievement(controller_index, _achievement_citadel_skull) &&
+        gamer_has_achievement(controller_index, _achievement_heretic_skull) &&
+        gamer_has_achievement(controller_index, _achievement_longshore_skull) &&
+        gamer_has_achievement(controller_index, _achievement_orbital_skull) &&
+        gamer_has_achievement(controller_index, _achievement_sandbox_skull))
+        game_grant_achievement_to_local_player(controller_index, _achievement_vidmaster_brainpan, true);
+}
+
+// TU2 (12070), guessed name: runs the map pack achievement checks for every local player in the results.
+// @address 0x259188 game_results_update_map_pack_achievements
+static void game_results_update_map_pack_achievements()
+{
+    for (long player_absolute_index = 0; player_absolute_index < 16; player_absolute_index++)
+    {
+        if (!g_current_game_results.players[player_absolute_index].player_exists)
+            continue;
+        player_datum *player = game_results_player_try_and_get(player_absolute_index);
+        if (player &&
+            tls_player_mapping_globals()->player_input_controller_mapping[player_absolute_index] != -1 &&
+            player->controller_index != -1)
+        {
+            game_results_grant_map_pack_achievements(player_absolute_index);
+            game_results_grant_mythic_map_pack_achievements(player_absolute_index);
+        }
+    }
+}
+
 // @address 0xe3d58 ?game_results_update@@YAXXZ
 void game_results_update()
 {
@@ -1951,4 +2163,8 @@ void game_results_update()
             game_results_update_network_statistics();
         }
     }
+    // TU2: local players earn the map pack achievements from the running game's results.
+    if (game_in_progress() && tls_game_globals()->options.game_mode == 2 &&
+        (g_game_results_globals.updating || g_game_results_globals.active))
+        game_results_update_map_pack_achievements();
 }

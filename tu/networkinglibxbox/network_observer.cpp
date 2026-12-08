@@ -92,6 +92,9 @@ enum e_transport_platform;
 #include <string.h>
 #include <ppcintrinsics.h>
 #include "networking/session/network_session.h"
+#include "networking/session/network_session_strings.h"
+#include "game/game_results.h"
+#include "game/player_identifier_types.h"
 // @address 0x3f1c58 ?reset_bandwidth@c_network_observer@@QAAXXZ
 
 #include "networking/delivery/network_channel.h"
@@ -1834,6 +1837,21 @@ void c_network_observer::quality_statistics_notify_established_connectivity(long
     {
         network_observer_quality_connectivity_add(&m_network_quality_statistics.quality_statistics, !good);
         observer->quality_statistics_connectivity_reported = true;
+    }
+}
+
+// @address 0x3f1fd8 c_network_observer::quality_statistics_notify_peer_left (guessed name)
+// TU2: a peer leaving with an active voice channel is still reported as a graceful leave,
+// and its machine is now marked excluded in the current game results.
+void c_network_observer::quality_statistics_notify_peer_left(e_network_observer_owner owner, long observer_index)
+{
+    (void)owner;
+    s_channel_observer *observer = &m_channel_observers[observer_index];
+    if (observer->voice_active && observer->voice_talker) {
+        quality_statistics_report_badness(find_observer_index_by_observer(observer), false, k_network_peer_leave_quality_reason);
+        s_machine_identifier machine_identifier;
+        memcpy(&machine_identifier, observer->secure_identifier.identifier, sizeof(machine_identifier));
+        game_results_notify_machine_left(&machine_identifier);
     }
 }
 

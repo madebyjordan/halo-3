@@ -49,6 +49,10 @@
 #include "game/game_simulation_inline.h"
 #include "game/game_engine_current_entry.h"
 #include "objects/damage_reporting_types.h"
+#include "game/game_state_accessors.h"
+#include "game/game_engine_sandbox.h"
+#include "game/game_achievements.h"
+#include "game/game_achievements_types.h"
 
 class c_allocation_base;
 
@@ -214,6 +218,18 @@ static __forceinline long game_statborg_results_statistic_get_current(long playe
  }
  return result;
 }
+// TU2 (12070), guessed name: Tank Dropper, a kill made from Forge's editor (as the monitor) on a Mythic map.
+// Called for the killer on the host and, from statborg updates, on clients.
+// @address 0x2ad978 game_statborg_try_and_grant_forge_kill_achievement
+static void game_statborg_try_and_grant_forge_kill_achievement(long player_index)
+{
+ if(game_in_progress() && game_engine_sandbox_is_active() && game_engine_is_player_in_edit_mode(player_index,0,0) &&
+    levels_map_is_in_mythic_map_pack(tls_game_globals()->options.map_id)) {
+  long controller_index=tls_player_mapping_globals()->player_input_controller_mapping[(unsigned short)player_index];
+  if(controller_index!=-1)
+   game_grant_achievement_to_local_player((e_controller_index)controller_index,_achievement_tank_dropper,true);
+ }
+}
 void c_game_statborg::record_player_kill(long killer_index, long victim_index, long multikill_time, unsigned char damage_info)
 {
  long damage_type=damage_info>>2;
@@ -278,6 +294,7 @@ void c_game_statborg::record_player_kill(long killer_index, long victim_index, l
  stats[absolute].last_kill_time=game_time_get();
  for(long i=0;i<2;i++) g_game_engine_score_cache[i].time=-1;
  tls_game_engine_globals()->flags|=1;
+ game_statborg_try_and_grant_forge_kill_achievement(killer_index); // TU2
 }
 static __forceinline void game_statborg_scoring_leaders_make_dirty()
 {
@@ -346,6 +363,11 @@ bool c_game_statborg::apply_statborg_update(unsigned long mask,long size,const v
     if(player!=-1 && tls_player_mapping_globals()->player_input_user_mapping[datum_index_to_absolute_index(player)]!=-1) {
      while(betrayals--) game_grief_record_betrayal(player);
     }
+   }
+   // TU2: a client hears of its player's kills here.
+   if(update->players[i].stats.values[2]-m_player_stats[i][2]>0) {
+    long player=player_try_and_get_player_index_from_absolute_player_index(i);
+    if(player!=-1) game_statborg_try_and_grant_forge_kill_achievement(player);
    }
    memcpy(m_player_stats[i],&update->players[i].stats,sizeof(s_apply_stat_values));
    players[i].round_locked=update->players[i].flag;
@@ -500,7 +522,9 @@ void c_game_statborg::record_kill(long unit_index,long killer_player_index,e_gam
   }
  }
  if(dead_player_index!=-1) {
-  if(tls_game_globals()->options.game_mode==2) {
+  // TU2: only determinism version 1 games still re-judge juggernaut betrayals here; TU2's juggernaut
+  // engine works them out itself (c_juggernaut_engine::player_killed_player).
+  if(tls_game_globals()->options.determinism_version==1 && tls_game_globals()->options.game_mode==2) {
    const c_game_engine *engine=current_game_engine_entry();
    if(engine && engine->get_type()==7) {
     betrayal_known=true;

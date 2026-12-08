@@ -284,18 +284,20 @@ void c_life_cycle_state_handler_matchmaking_prepare_map::request_next_game_and_m
         progress->countdown_timer = *countdown;
         if (*countdown == 0)
         {
+            // TU2: the current game is copied into the matchmaking quality record whether or not it gets vetoed;
+            // only m_vetoed depends on the vote.
+            const s_game_hopper_picked_game_collection *games = NULL;
+            const c_generic_network_session_parameter<s_game_hopper_picked_game_collection> *parameter =
+                &group->get_session_parameters()->m_parameters.matchmaking_game_list;
+            if (parameter->get_allowed())
+                games = parameter->get();
+            long game_index = progress->game_map_index;
+            const s_game_hopper_picked_game *vetoed_game = &games->games[game_index];
+            c_matchmaking_quality *quality = manager->get_matchmaking_quality();
+            memcpy(&quality->m_vetoed_game, vetoed_game, sizeof(s_game_hopper_picked_game));
             if (progress->current_veto_count > progress->max_veto_count / 2)
             {
-                const s_game_hopper_picked_game_collection *games = NULL;
-                const c_generic_network_session_parameter<s_game_hopper_picked_game_collection> *parameter =
-                    &group->get_session_parameters()->m_parameters.matchmaking_game_list;
-                if (parameter->get_allowed())
-                    games = parameter->get();
-                long game_index = progress->game_map_index;
-                const s_game_hopper_picked_game *vetoed_game = &games->games[game_index];
-                c_matchmaking_quality *quality = manager->get_matchmaking_quality();
                 quality->m_vetoed = true;
-                memcpy(&quality->m_vetoed_game, vetoed_game, sizeof(s_game_hopper_picked_game));
                 long next_game_index = game_index + 1;
                 if (next_game_index >= 4)
                     PORT_NOTE_DISBAND("prepare map") disband_group_session();

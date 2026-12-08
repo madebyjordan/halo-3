@@ -41,6 +41,8 @@
 
 class c_gui_selected_item;
 
+#include "game/multiplayer_game_hopper.h" // TU2 (12070) 0x2b8cb8 multiplayer_game_hopper_get_player_experience_ranks
+
 struct s_network_session_peer;
 
 class IXAudioVoice;
@@ -92,7 +94,7 @@ c_gui_squad_roster_data::c_gui_squad_roster_data(e_controller_index controller_i
 c_gui_roster_data::s_player_row *c_gui_roster_data::add_player_internal(
     e_player_row_type row_type, long player_index, const s_player_identifier *identifier,
     const s_player_configuration *configuration, e_controller_index controller,
-    e_voice_talking_state voice, long flags, bool use_team_overrides) {
+    e_voice_talking_state voice, long flags, bool use_team_overrides, bool matchmaking) {
     s_player_row *result = 0;
     bool space_available = m_player_count < 16;
     if (space_available) {
@@ -118,6 +120,7 @@ c_gui_roster_data::s_player_row *c_gui_roster_data::add_player_internal(
         row->voice = voice;
         row->state = 0;
         row->flags = flags;
+        row->matchmaking = matchmaking;
         ++m_player_count;
         result = row;
     }
@@ -158,6 +161,9 @@ void c_gui_roster_data::get_column_names(long *const column_names, long *column_
     column_names[*column_count] = _roster_data_column_state;
     ++*column_count;
     column_names[*column_count] = _roster_data_column_disabled;
+    ++*column_count;
+    // TU2 (12070)
+    column_names[*column_count] = _roster_data_column_matchmaking;
     ++*column_count;
 }
 
@@ -240,14 +246,30 @@ bool c_gui_roster_data::get_integer_value(long element_handle, long value_name, 
             result = true;
             break;
         case _roster_data_column_rank: {
-            long rank_image_index = -1;
-            if (row->configuration.host.global_stats_valid) {
-                rank_image_index = gui_roster_data_get_player_rank_image_index(row->configuration.host.global_rank, row->configuration.host.global_grade);
+            // TU2 (12070): both ranks come from the new helper (0 when the stats aren't valid, so an
+            // unranked row shows icon [0][0] instead of none); matchmaking rows show the computed rank.
+            long global_experience = 0;
+            long global_rank = 0;
+            long global_grade = 0;
+            long computed_difference = 0;
+            long computed_rank = 0;
+            long computed_grade = 0;
+            multiplayer_game_hopper_get_player_experience_ranks(&row->configuration, &global_experience, &global_rank,
+                &global_grade, &computed_difference, &computed_rank, &computed_grade);
+            long rank = global_rank;
+            long grade = global_grade;
+            if (row->matchmaking) {
+                rank = computed_rank;
+                grade = computed_grade;
             }
-            *value = rank_image_index;
+            *value = gui_roster_data_get_player_rank_image_index(rank, grade);
             result = true;
             break;
         }
+        case _roster_data_column_matchmaking:
+            *value = row->matchmaking ? 1 : 0;
+            result = true;
+            break;
         case _roster_data_column_skill:
             *value = row->team_index;
             result = true;
@@ -347,6 +369,7 @@ static __forceinline void gui_roster_data_add_slot(c_gui_roster_data *roster, in
         s->voice = c_gui_roster_data::_voice_not_talking;
         s->state = 0;
         s->flags = 0;
+        s->matchmaking = false;
         roster->m_player_count = roster->m_player_count + 1;
     }
 }
@@ -511,6 +534,7 @@ void gui_roster_data_add_joinable_controllers(c_gui_roster_data *roster)
         row->voice = c_gui_roster_data::_voice_not_talking;
         row->state = 0;
         row->flags = 0;
+        row->matchmaking = false;
         ++roster->m_player_count;
     }
 }
@@ -813,6 +837,8 @@ void c_gui_squad_roster_data::update()
 
             if (user_interface_session_is_local_peer_player(player_index))
                 controller_index = (e_controller_index)user_interface_session_get_controller_index(player_index);
+            // TU2 (12070): rows remember whether the squad is in the matchmaking lobby.
+            bool matchmaking = network_life_cycle_squad_session_get_ui_game_mode() == _gui_game_mode_matchmaking;
 
             c_gui_roster_data::s_player_row *row = add_player_internal(
                 c_gui_roster_data::_player_row_player,
@@ -822,7 +848,8 @@ void c_gui_squad_roster_data::update()
                 controller_index,
                 c_gui_roster_data::get_voice_for_player(m_controller_index, player_index),
                 special_status,
-                user_interface_networking_has_found_game());
+                user_interface_networking_has_found_game(),
+                matchmaking);
             if (row != 0)
             {
                 if (user_interface_interactive_session_is_squad())

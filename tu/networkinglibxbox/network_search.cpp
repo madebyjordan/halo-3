@@ -51,7 +51,7 @@ struct s_search_globals
     s_transport_globals transport;
     s_voice_interface_globals voice;
     __declspec(align(8)) s_online_url_name_globals url;
-    s_transport_qos_globals qos;
+    __declspec(align(8)) s_transport_qos_globals qos; // TU2: url grew to 0x94; qos stays 8-aligned (0x10ed618)
     s_bandwidth_globals bandwidth;
     s_available_squad_globals squads;
     s_online_lsp_globals lsp;
@@ -59,11 +59,11 @@ struct s_search_globals
 };
 typedef char network_search_voice_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, voice) == 0x88))) ? 1 : -1];
 typedef char network_search_url_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, url) == 0x448))) ? 1 : -1];
-typedef char network_search_qos_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, qos) == 0x4c8))) ? 1 : -1];
-typedef char network_search_bandwidth_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, bandwidth) == 0x4d0))) ? 1 : -1];
-typedef char network_search_lsp_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, lsp) == 0x510))) ? 1 : -1];
-typedef char network_search_squads_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, squads) == 0x4f4))) ? 1 : -1];
-typedef char network_search_broadcast_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, search) == 0x5a0))) ? 1 : -1];
+typedef char network_search_qos_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, qos) == 0x4e0))) ? 1 : -1];
+typedef char network_search_bandwidth_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, bandwidth) == 0x4e8))) ? 1 : -1];
+typedef char network_search_lsp_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, lsp) == 0x528))) ? 1 : -1];
+typedef char network_search_squads_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, squads) == 0x50c))) ? 1 : -1];
+typedef char network_search_broadcast_offset[(sizeof(void *) != 4 || ((offsetof(s_search_globals, search) == 0x5b8))) ? 1 : -1];
 
 #include "networking/logic/life_cycle/life_cycle_matchmaking_quality.h"
 

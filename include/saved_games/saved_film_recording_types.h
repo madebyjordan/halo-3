@@ -49,7 +49,8 @@ struct s_blf_chunk_content_header
 typedef char saved_film_content_header_size[(sizeof(s_blf_chunk_content_header) == 0x108) ? 1 : -1];
 typedef char saved_film_content_header_metadata_offset[(offsetof(s_blf_chunk_content_header, metadata) == 0x10) ? 1 : -1];
 
-extern "C" void saved_film_encode_screenshot_header(char *buffer, long, e_controller_index, long, const wchar_t *, const wchar_t *, __int64, long);
+// TU2 (12070): new last argument, the 0x158 bytes of the 'scnc' (screenshot camera) chunk.
+extern "C" void saved_film_encode_screenshot_header(char *buffer, long, e_controller_index, long, const wchar_t *, const wchar_t *, __int64, long, const void *);
 
 class s_blffile_saved_game_file
 {
@@ -59,7 +60,7 @@ public:
     const s_saved_game_item_metadata_packed &get_metadata() const { return m_content_header.metadata; }
 private:
     friend class c_saved_film;
-    friend void saved_film_encode_screenshot_header(char *, long, e_controller_index, long, const wchar_t *, const wchar_t *, __int64, long);
+    friend void saved_film_encode_screenshot_header(char *, long, e_controller_index, long, const wchar_t *, const wchar_t *, __int64, long, const void *);
     friend bool saved_film_new_recording(c_saved_film *, const char *, const s_game_options *, e_controller_index);
     friend bool saved_film_load_game_state(long index);
     s_blf_chunk_start_of_file m_start_of_file;
@@ -201,6 +202,7 @@ private:
     friend bool saved_film_update_storage(c_saved_film *film, const simulation_update *update);
     friend void saved_film_update_recording(const simulation_update *update);
     friend void saved_film_close(void);
+    friend void saved_film_encode_screenshot_header(char *, long, e_controller_index, long, const wchar_t *, const wchar_t *, __int64, long, const void *); // TU2
     friend bool saved_film_encode_game_state(long, const void *, long);
     bool write_game_state_internal(long zone_set_index, void *buffer, long size);
 #ifdef HALO3_64BIT

@@ -45,6 +45,9 @@
 #include "cseries/language.h"
 #include "cseries/bit_operations.h"
 #include "cache/cache_file_resource_element_set.h"
+#include "networking/network_configuration.h"
+#include "networking/network_configuration_types.h"
+#include "cache/cache_files_windows_paths.h"
 
 
 struct levels_campaign_datum
@@ -329,8 +332,82 @@ extern "C" void levels_get_multiplayer_map_ids(long *unique_ids, long *count)
     *count = written;
 }
 
-// @address 0x1f5cb8 levels_get_map_scenario_path
+// @address 0x1f5990 levels_map_pack_type_2_map_installed
+// guessed name (TU2): whether any listed multiplayer map comes in a map pack of kind 2 (game_results.cpp has an
+// inline copy for the TU2 achievement checks)
+extern "C" bool levels_map_pack_type_2_map_installed()
+{
+    long map_ids[32];
+    long map_count = NUMBEROF(map_ids);
+    levels_get_multiplayer_map_ids(map_ids, &map_count);
+    for (long index = 0; index < map_count; index++) {
+        for (long entry_index = 0; entry_index < NUMBEROF(g_network_configuration.map_table); entry_index++) {
+            const s_network_configuration_map_entry *entry = &g_network_configuration.map_table[entry_index];
+            if (entry->map_id == map_ids[index]) {
+                if (entry->map_pack_type == 2)
+                    return true;
+                break;
+            }
+        }
+    }
+    return false;
+}
+
+// @address 0x1f5ab8 levels_get_map_scenario_path
+// TU2: a disc map that the network configuration's map table places in a map pack is loaded from that pack's
+// content package ("<package>:\<file>") instead of from the map directory
 extern "C" char *levels_get_map_scenario_path(long campaign_id, long map_id, char *name, long name_size)
+{
+    internal_critical_section_enter(22);
+    name[0] = 0;
+    if (map_id == 0x10231971) {
+        strncpy(name, g_level_globals.default_map.name, name_size);
+        name[name_size - 1] = 0;
+    } else {
+        c_data_iterator<s_datum> iterator;
+        iterator.begin(campaign_id == -1 ? g_level_globals.multiplayer_levels : g_level_globals.map_levels);
+        while (iterator.next()) {
+            if (iterator.get_datum()->unique_id == map_id) {
+                levels_map_datum *map = iterator.get_datum();
+                bool use_original_path = true;
+                if (map->disc_map) {
+                    const s_network_configuration_map_entry *entry = NULL;
+                    for (long entry_index = 0; entry_index < NUMBEROF(g_network_configuration.map_table); entry_index++) {
+                        if (g_network_configuration.map_table[entry_index].map_id == map->unique_id) {
+                            entry = &g_network_configuration.map_table[entry_index];
+                            break;
+                        }
+                    }
+                    if (entry && entry->map_pack_index != -1) {
+                        char package_name[256];
+                        package_name[0] = 0;
+                        if (entry->map_pack_index >= 0 && entry->map_pack_index < NUMBEROF(g_network_configuration.map_pack_package_names)) {
+                            strncpy(package_name, g_network_configuration.map_pack_package_names[entry->map_pack_index], sizeof(package_name));
+                            package_name[sizeof(package_name) - 1] = 0;
+                        }
+                        const char *map_directory = cache_files_map_directory();
+                        if (strstr(map->name, map_directory) == map->name) {
+                            use_original_path = false;
+                            csnzprintf(name, name_size, "%s:\\%s", package_name, map->name + strlen(map_directory));
+                        }
+                    }
+                }
+                if (use_original_path) {
+                    strncpy(name, map->name, name_size);
+                    name[name_size - 1] = 0;
+                }
+                break;
+            }
+        }
+    }
+    internal_critical_section_leave(22);
+    return name;
+}
+
+// @address 0x1f5cb8 levels_get_map_original_scenario_path
+// guessed name: TU0's levels_get_map_scenario_path, unchanged in TU2 (no map pack redirection). Only
+// content_catalogue_close_unlisted_map_items still calls it, always with a 256-byte buffer.
+extern "C" char *levels_get_map_original_scenario_path(long campaign_id, long map_id, char *name, long name_size)
 {
     internal_critical_section_enter(22);
     name[0] = 0;
@@ -351,6 +428,51 @@ extern "C" char *levels_get_map_scenario_path(long campaign_id, long map_id, cha
     }
     internal_critical_section_leave(22);
     return name;
+}
+
+// @address 0x1f5d98 levels_find_map_by_scenario_path
+// guessed name (TU2): the last map in the array whose (possibly redirected) scenario path is the given path
+static bool levels_find_map_by_scenario_path(const char *path, long campaign_id, s_data_array *data, s_datum *result)
+{
+    bool found = false;
+    c_data_iterator<s_datum> iterator;
+    iterator.begin(data);
+    while (iterator.next()) {
+        char scenario_path[128];
+        levels_get_map_scenario_path(campaign_id, iterator.get_datum()->unique_id, scenario_path, sizeof(scenario_path));
+        if (csstricmp(scenario_path, path) == 0) {
+            memcpy(result, iterator.get_datum(), sizeof(s_datum));
+            found = true;
+        }
+    }
+    return found;
+}
+
+// @address 0x1f5e40 levels_get_unredirected_map_path
+// guessed name (TU2): turns a map path that levels_get_map_scenario_path redirected into a map pack back into
+// the map's own path; any other path is copied unchanged
+extern "C" char *levels_get_unredirected_map_path(const char *path, char *result)
+{
+    bool found = false;
+    if (cache_files_windows_is_external_map_path(path)) {
+        internal_critical_section_enter(22);
+        s_datum map;
+        bool map_found = false;
+        if (levels_find_map_by_scenario_path(path, -1, g_level_globals.multiplayer_levels, &map) ||
+            levels_find_map_by_scenario_path(path, 1, g_level_globals.map_levels, &map))
+            map_found = true;
+        if (map_found) {
+            strncpy(result, map.name, 256);
+            found = true;
+            result[255] = 0;
+        }
+        internal_critical_section_leave(22);
+    }
+    if (!found) {
+        strncpy(result, path, 256);
+        result[255] = 0;
+    }
+    return result;
 }
 
 // @address 0x1f7700 levels_try_and_get_datum
@@ -615,9 +737,23 @@ extern "C" void levels_add_map(const s_levels_map_source *source, bool byte_swap
     else if ((flags & (1 << 5)) || (flags & (1 << 6)))
     {
         s_data_array *levels_data = (flags & (1 << 5)) ? g_level_globals.map_levels : g_level_globals.multiplayer_levels;
-        long map_index = datum_new(levels_data);
-        if (map_index != -1)
-            map = datum_get<levels_map_datum>(levels_data, map_index);
+        // TU2: a downloadable map whose id is already listed as a multiplayer map is not added again
+        // (TU2 really does the same multiplayer lookup twice)
+        bool add_map = true;
+        if (downloadable)
+        {
+            long map_id = byte_swap ? byte_swap_long(source->map_id) : source->map_id;
+            s_datum existing_map;
+            add_map = !(g_level_globals.enabled &&
+                (levels_try_and_get_datum(g_level_globals.multiplayer_levels, map_id, &existing_map) ||
+                 levels_try_and_get_datum(g_level_globals.multiplayer_levels, map_id, &existing_map)));
+        }
+        if (add_map)
+        {
+            long map_index = datum_new(levels_data);
+            if (map_index != -1)
+                map = datum_get<levels_map_datum>(levels_data, map_index);
+        }
     }
 
     if (map != NULL)
@@ -714,6 +850,7 @@ extern "C" void levels_add_map(const s_levels_map_source *source, bool byte_swap
         {
             csnzprintf(map->name, 256, "%s%s", levels_get_default_map_directory(), source->scenario_file);
             csnzprintf(map->image_file_base, 256, "%simages\\%s", levels_get_default_map_directory(), source->image_file_base);
+            map->disc_map = true; // TU2
         }
     }
 

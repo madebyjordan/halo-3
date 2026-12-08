@@ -1613,12 +1613,8 @@ bool c_network_session::handle_leave_internal(long peer_index)
 {
     bool result = false;
     long observer_channel_index = m_session_membership.get_observer_channel_index(peer_index);
-    if (m_session_class == 2) {
-        c_network_observer *observer = m_observer;
-        c_network_observer::s_channel_observer *channel = &observer->m_channel_observers[observer_channel_index];
-        if (channel->voice_active != 0 && channel->voice_talker != 0)
-            observer->quality_statistics_report_badness(observer->find_observer_index_by_observer(channel), false, k_network_peer_leave_quality_reason);
-    }
+    if (m_session_class == 2)
+        m_observer->quality_statistics_notify_peer_left(observer_owner(), observer_channel_index); // TU2
     long state = m_local_state;
     bool membership_locked = state == 8 || state == 7 || state == 9;
     if (!membership_locked && (m_session_membership.m_current_membership.valid_peer_mask.m_storage[peer_index >> 5] & (1 << (peer_index & 31))) != 0) {
@@ -2594,6 +2590,7 @@ __forceinline void c_network_session::idle()
 #if !defined(_XBOX) || defined(__clang__)
                             && !port_session_has_virtual_bots(this) // (hosting stays with the bots; the peer goes)
 #endif
+                            && !network_life_cycle_in_matchmaking() // TU2: no host migration on channel death in matchmaking
                             && !network_owner_entry_is_pending(&m_session_membership, peer_index)
                             && m_session_membership.get_peer(peer_index)->connection_state == 8
                             && host_badness >= m_session_membership.get_peer(peer_index)->properties.host_badness)

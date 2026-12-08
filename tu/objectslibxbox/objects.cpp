@@ -1882,8 +1882,8 @@ static __forceinline s_tag_block *objects_identifier_scenario_datums(scenario *s
 // 0x319108
 s_scenario_object *c_object_identifier::find_scenario_object_from_scenario(scenario *scenario, long *scenario_datum_index) const throw()
 {
-    struct scenario *current_scenario = global_scenario;
-    memcpy(&scenario, &current_scenario, sizeof(scenario));
+    // TU2 searches the scenario it is given; TU0 ignored the argument and always read global_scenario
+    // (every caller passes global_scenario, so the result is the same).
     s_scenario_object *result = 0;
     long source = m_source;
     if (source == 1 || source == 0) {

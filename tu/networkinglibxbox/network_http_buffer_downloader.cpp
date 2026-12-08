@@ -183,7 +183,14 @@ extern "C" long network_http_buffer_downloader_get_game_variant(
     long result;
     size = 0;
     data = 0;
-    result = downloader->m_downloader.get_data(&data, &size);
+    // TU2: reads the downloader state without updating it; multiplayer_game_hopper_update updates the downloader first
+    if (downloader->m_downloader.m_internal_status == c_http_buffer_downloader::_internal_status_cache_ready ||
+        downloader->m_downloader.m_internal_status == c_http_buffer_downloader::_internal_status_cache_submitting)
+    {
+        data = downloader->m_downloader.m_buffer;
+        size = downloader->m_downloader.m_bytes_received;
+    }
+    result = network_http_buffer_downloader_get_public_status(downloader->m_downloader.m_internal_status);
     if (result == 2 && data != 0)
     {
         if (downloader->m_last_retry_count != downloader->m_downloader.m_retry_count)
@@ -445,7 +452,14 @@ extern "C" long network_http_buffer_downloader_get_map_variant(
     long result;
     size = 0;
     data = 0;
-    result = downloader->m_downloader.get_data(&data, &size);
+    // TU2: reads the downloader state without updating it; multiplayer_game_hopper_update updates the downloader first
+    if (downloader->m_downloader.m_internal_status == c_http_buffer_downloader::_internal_status_cache_ready ||
+        downloader->m_downloader.m_internal_status == c_http_buffer_downloader::_internal_status_cache_submitting)
+    {
+        data = downloader->m_downloader.m_buffer;
+        size = downloader->m_downloader.m_bytes_received;
+    }
+    result = network_http_buffer_downloader_get_public_status(downloader->m_downloader.m_internal_status);
     if (result == 2 && data != 0)
     {
         if (downloader->m_last_retry_count != downloader->m_downloader.m_retry_count)

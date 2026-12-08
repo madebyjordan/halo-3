@@ -323,32 +323,8 @@ extern "C" {
 
 }
 
-extern "C" void controller_update_signin_cache(void)
-{
-    for (e_controller_index index = first_controller(); index != _controller_none; index = next_controller(index))
-    {
-        c_controller_interface *controller = controller_get(index);
-        bool valid = false;
-        if (controller != 0 && controller->is_signed_in_to_machine() && ((c_controller_interface *)controller)->user_index != -1)
-            valid = true;
-        s_controller_signin_cache_entry *entry = &g_controller_signin_cache[index];
-        if (valid != entry->valid)
-        {
-            if (valid)
-            {
-                s_player_profile_summary info;
-                if (user_interface_session_get_player_profile_summary(index, &info))
-                {
-                    entry->key = network_configuration_get_player_class(&info);
-                    entry->info_key = info.global_rank;
-                    entry->valid = 1;
-                }
-            }
-            else
-                entry->valid = 0;
-        }
-    }
-}
+// TU2 (12070): TU0's controller_update_signin_cache (0x8ea58) is gone; main_update_signin_cache (0x221f88, main.cpp)
+// refills the larger per-playlist cache entries instead.
 
 e_controller_index controller_get_first_signed_in_controller()
 {
@@ -468,6 +444,8 @@ __forceinline void c_controller_interface::controller_reset_achievements()
 {
     memset(&achievements.get_writeable_bits_direct()[0], 0, sizeof(unsigned long));
     memset(&achievements.get_writeable_bits_direct()[1], 0, sizeof(unsigned long));
+    // TU2 (12070): 96 achievement bits, so a third word.
+    memset(&achievements.get_writeable_bits_direct()[2], 0, sizeof(unsigned long));
 }
 
 // @address 0x493140 ?sign_out_controller@c_controller_interface@@AAAX_N@Z

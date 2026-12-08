@@ -2105,12 +2105,17 @@ extern "C" void map_variant_initialize_for_new_map(c_map_variant *map_variant)
             variant_index = map_variant->get_object_index((e_object_type)object->object_type, scenario_index);
         }
         if (variant_index != -1) {
+          // TU2: an object already being deleted is not registered with the game engine
+          bool being_deleted = (object_header_get(iterator.get_index())->flags & 0x10) != 0;
           s_variant_object_datum *variant = &map_variant->objects[variant_index];
           if (!variant->flags.is_empty() &&
               !variant->flags.test(_variant_object_placement_scenario_object_removed_bit) &&
               !variant->flags.test(_variant_object_placement_registered_bit)) {
             if (variant->object_index == iterator.get_index()) {
-              game_engine_register_object(iterator.get_index());
+              if (being_deleted)
+                map_variant->remove_object(variant_index, _object_removal_origin_2);
+              else
+                game_engine_register_object(iterator.get_index());
               continue;
             }
             if (variant->object_index != -1) {
@@ -2120,9 +2125,8 @@ extern "C" void map_variant_initialize_for_new_map(c_map_variant *map_variant)
               }
               map_variant->remove_object(variant_index, _object_removal_origin_2);
             }
-            c_map_variant::find_definition_index(iterator.get_index(), variant_index, 1);
-            game_engine_register_object(iterator.get_index());
-          } else {
+          }
+          if (!being_deleted) {
             c_map_variant::find_definition_index(iterator.get_index(), variant_index, 1);
             game_engine_register_object(iterator.get_index());
           }
