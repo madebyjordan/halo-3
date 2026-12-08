@@ -2186,7 +2186,20 @@ async function routeBeta(req, m, p, url, body) {
     }
     if (m === 'GET' && (p === '/beta/v1/release' || p === '/beta/v1/asset')) {
         const { entry, use, admin, who } = betaAccess(req, req.headers['x-halo3-beta-code']);
-        const channel = betaChannels(admin, entry).find((c) => c.id === url.searchParams.get('channel'));
+        const asked = String(url.searchParams.get('channel') || '');
+        const open = betaChannels(admin, entry);
+        let channel = open.find((c) => c.id === asked);
+        // A line that another has taken over (beta.js move): a code that opens the new line is answered with it,
+        // and the launcher follows the new line from then on. A launcher still on an older build of the old line
+        // is first given that line's last build, as only a launcher that knows about moving can follow the move.
+        const next = !channel && BETA_CHANNEL.test(asked) && admin.channels[asked] && admin.channels[asked].next;
+        if (next && open.some((c) => c.id === next)) {
+            const last = (await betaBuilds(admin.repo, false)).get(asked);
+            const have = BETA_TAG.exec(String(req.headers['x-halo3-launcher'] || '').trim());
+            channel = last && have && have[4] === asked && have[0] !== last.tag_name
+                ? { id: asked, name: String(admin.channels[asked].name || asked).slice(0, 24) }
+                : open.find((c) => c.id === next);
+        }
         if (!channel) {
             betaLog('refused: beta finished', { ...who, channel: String(url.searchParams.get('channel') || '').slice(0, 16) });
             throw new HttpError(403, 'beta_closed', 'This beta has finished.');

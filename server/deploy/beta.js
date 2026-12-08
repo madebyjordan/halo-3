@@ -11,6 +11,9 @@
 //   node beta.js unlock <code or who>      forget which gamertag a code belongs to (the next one to use it keeps it)
 //   node beta.js grant <code or who> <id>  open another build line to a code that exists
 //   node beta.js close <id> | open <id>    finish a build line for everyone, or open it again
+//   node beta.js move <old id> <new id>    finish a build line and move its players onto another one: every code
+//                                          for the old line opens the new one too, and a launcher that followed the
+//                                          old line follows the new one from then on, without the player doing anything
 //   node beta.js log [lines]               what happened lately (codes used, refused, builds downloaded)
 //   node beta.js repo <owner/name>         the private GitHub repository the builds are in
 //   node beta.js token                     save the GitHub token that reads that repository (typed or piped in)
@@ -149,10 +152,36 @@ case 'open': {
     if (!admin.channels[id])
         fail(`No build line "${id}".`);
     admin.channels[id].closed = command === 'close' ? new Date().toISOString() : undefined;
+    if (command === 'open')
+        admin.channels[id].next = undefined;
     save();
     console.log(command === 'close'
         ? `"${id}" is finished: nobody gets its builds now, and its players go back to Release.`
         : `"${id}" is open again.`);
+    break;
+}
+case 'move': {
+    const from = channel(a1), to = channel(a2);
+    if (!admin.channels[from])
+        fail(`No build line "${from}".`);
+    if (!admin.channels[to])
+        fail(`No build line "${to}" yet. Add it first: node beta.js channel ${to} "<name players see>"`);
+    if (from === to || admin.channels[to].closed)
+        fail(`"${to}" cannot take over from "${from}".`);
+    let moved = 0;
+    for (const code of Object.keys(admin.codes)) {
+        const list = new Set(admin.codes[code].channels || []);
+        if (!list.has(from))
+            continue;
+        list.add(to);
+        admin.codes[code].channels = [...list];
+        moved++;
+    }
+    admin.channels[from].closed = admin.channels[from].closed || new Date().toISOString();
+    admin.channels[from].next = to;
+    save();
+    console.log(`"${from}" is finished and "${to}" has taken over: ${moved} code(s) now open "${admin.channels[to].name}".`);
+    console.log(`A launcher on an older "${from}" build is given its last one first, then moves to "${to}" on its own.`);
     break;
 }
 case 'invite': {
@@ -243,7 +272,7 @@ case 'list': {
     const names = Object.keys(admin.channels);
     console.log('Build lines:' + (names.length ? '' : ' none yet'));
     for (const id of names)
-        console.log(`  ${id.padEnd(10)} "${admin.channels[id].name}"${admin.channels[id].closed ? '  (finished)' : ''}`);
+        console.log(`  ${id.padEnd(10)} "${admin.channels[id].name}"${admin.channels[id].closed ? '  (finished' + (admin.channels[id].next ? `, moved to ${admin.channels[id].next})` : ')') : ''}`);
     const codes = Object.keys(admin.codes);
     console.log('\nCodes:' + (codes.length ? '' : ' none yet'));
     for (const code of codes) {

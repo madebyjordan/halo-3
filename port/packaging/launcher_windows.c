@@ -171,6 +171,7 @@ typedef struct {
     int      switching;    // another version was chosen: what the look for it finds is installed at once
     int      look_again;   // a version was chosen while a look was under way: look again when it is over
     char     beta_ended[16]; // set by an install whose access code no longer opens the version it followed
+    char     beta_moved[CHANNEL_ID_CAP + CHANNEL_NAME_CAP]; // "<id> <name>": the version that took over from it
 
     int      busy;
     int      publishing;
@@ -1643,11 +1644,33 @@ static void beta_ended(const char *why) {
     save_launcher_prefs();
 }
 
+// Another beta version has taken over from the one this copy followed (the updater's BETA_MOVED "<id> <name>"),
+// and the access code opens it: this copy follows the new one from now on, in place of the old one.
+static void beta_moved(const char *said) {
+    char id[CHANNEL_ID_CAP];
+    const char *name = strchr(said, ' ');
+    if (!name || name == said || (size_t)(name - said) >= sizeof(id) || !g_cfg.beta_code[0]) return;
+    memcpy(id, said, (size_t)(name - said));
+    id[name - said] = 0;
+    if (!plain_word(id, 1, CHANNEL_ID_CAP - 1, 0)) return;
+    for (int i = 0; i < g_cfg.channel_count; ++i) {
+        if (strcmp(g_cfg.channels[i].id, g_cfg.channel) != 0) continue;
+        for (int j = i + 1; j < g_cfg.channel_count; ++j) g_cfg.channels[j - 1] = g_cfg.channels[j];
+        g_cfg.channel_count--;
+        break;
+    }
+    add_channel(id, name + 1);
+    if (!channel_name(id)) return;
+    snprintf(g_cfg.channel, sizeof(g_cfg.channel), "%s", id);
+    save_launcher_prefs();
+}
+
 // What a look for a newer release found: its version and, in plain text, what its release notes say.
 typedef struct {
     wchar_t version[64];
     wchar_t *notes;  // from malloc, or NULL
     char ended[16];  // why the access code no longer opens the beta version that was followed, or ""
+    char moved[CHANNEL_ID_CAP + CHANNEL_NAME_CAP]; // "<id> <name>" of the beta version that took over, or ""
     int empty;       // the beta version that is followed has no build yet
 } UpdateFound;
 
@@ -1666,6 +1689,8 @@ static void update_check_said(const char *line, void *ctx) {
         MultiByteToWideChar(CP_UTF8, 0, line + 7, -1, found->version, 63);
     } else if (strncmp(line, "BETA_ENDED ", 11) == 0) {
         snprintf(found->ended, sizeof(found->ended), "%s", line + 11);
+    } else if (strncmp(line, "BETA_MOVED ", 11) == 0) {
+        snprintf(found->moved, sizeof(found->moved), "%s", line + 11);
     } else if (strcmp(line, "BETA_EMPTY") == 0) {
         found->empty = 1;
     } else if (strncmp(line, "NOTES ", 6) == 0 && !found->notes) {
@@ -1713,6 +1738,8 @@ static void update_install_said(const char *line, void *ctx) {
     } else if (strncmp(line, "BETA_ENDED ", 11) == 0) {
         // Read by the window once the updater is over.
         snprintf(g_ui.beta_ended, sizeof(g_ui.beta_ended), "%s", line + 11);
+    } else if (strncmp(line, "BETA_MOVED ", 11) == 0) {
+        snprintf(g_ui.beta_moved, sizeof(g_ui.beta_moved), "%s", line + 11);
     }
 }
 
@@ -1940,6 +1967,7 @@ static void maybe_auto_update(int window_will_open) {
         ? run_update_script(g_cfg.do_update > 0, 1, 0, NULL, &follow, 0, update_check_said, &found)
         : run_update_script(g_cfg.do_update > 0, 0, 0, NULL, NULL, 0, NULL, NULL);
     free(found.notes);
+    if (found.moved[0]) beta_moved(found.moved);
     if (found.ended[0]) beta_ended(found.ended);
     if (code == 10) relaunch_after_update(NULL);
 }

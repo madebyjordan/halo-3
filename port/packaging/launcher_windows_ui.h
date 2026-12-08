@@ -1506,6 +1506,7 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         // The access code stopped opening the beta version that was followed: back to the releases, which
         // the updater has looked at instead.
         const wchar_t *ended = NULL;
+        if (found && found->moved[0]) beta_moved(found->moved);
         if (found && found->ended[0]) {
             ended = beta_ended_text(found->ended);
             beta_ended(found->ended);
@@ -1562,6 +1563,11 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         g_ui.updating = UPDATE_IDLE;
         if (g_ui.update_cancel) CloseHandle(g_ui.update_cancel);
         g_ui.update_cancel = NULL;
+        // Another beta version took over from the one followed: noted before the new launcher starts.
+        if (g_ui.beta_moved[0]) {
+            beta_moved(g_ui.beta_moved);
+            g_ui.beta_moved[0] = 0;
+        }
         // A newer version is in place: start it, with this window showing again. That call only comes back
         // if the new launcher could not be started.
         if (wp == 10) relaunch_after_update(L"--setup");

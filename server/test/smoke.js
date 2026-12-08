@@ -1169,6 +1169,7 @@ async function main() {
             build('v0.20.0-bots.2', package_(20)),
             build('v0.20.0-bots.3', package_(30), { draft: true }), // not published yet
             build('v0.21.0-forge.1', package_(40)),
+            build('v0.21.0-beta.1', package_(80)),                  // a line that takes over from "bots" later
             build('v0.19.0', package_(50)),                         // not a beta build
             build('v0.20.0-BOTS.9', package_(60)),                  // not a tag a beta build has
         ];
@@ -1297,6 +1298,35 @@ async function main() {
             assert.strictEqual(r0.error, 'beta_closed');
             [s0, r0] = await call('POST', '/beta/v1/redeem', { code: other }, b.token);
             assert.deepStrictEqual(r0.channels, [{ id: 'bots', name: 'Bots beta' }]);
+
+            // a line that another has taken over: a launcher on the old line's last build is moved to the new line;
+            // one on an older build of the old line is given that last build first (it could not follow the move)
+            admin('channel', 'beta', 'Beta');
+            assert.match(admin('move', 'bots', 'beta'), /2 code\(s\) now open "Beta"/);
+            assert.match(admin('list'), /bots\s+"Bots beta"\s+\(finished, moved to beta\)/);
+            const on = (tag) => ({ 'X-Halo3-Beta-Code': other, 'X-Halo3-Launcher': tag });
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, b.token, on('v0.20.0-bots.2'));
+            assert.strictEqual(s0, 200);
+            assert.deepStrictEqual(r0.channel, { id: 'bots', name: 'Bots beta' });
+            assert.strictEqual(r0.release.tag_name, 'v0.20.0-bots.10');
+            [s0, r0] = await call('GET', r0.release.assets[0].path, undefined, b.token, on('v0.20.0-bots.2'));
+            assert.strictEqual(s0, 200, "the old line's last build can still be downloaded");
+            for (const tag of ['v0.20.0-bots.10', 'v0.19.0', 'v0.21.0-beta.1']) {
+                [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, b.token, on(tag));
+                assert.strictEqual(s0, 200, tag);
+                assert.deepStrictEqual(r0.channel, { id: 'beta', name: 'Beta' }, tag);
+                assert.strictEqual(r0.release.tag_name, 'v0.21.0-beta.1', tag);
+            }
+            assert.strictEqual(r0.release.assets[0].path, '/beta/v1/asset?channel=beta&id=81');
+            [s0, r0] = await call('GET', r0.release.assets[0].path, undefined, b.token, on('v0.20.0-bots.10'));
+            assert.strictEqual(s0, 200);
+            [s0, r0] = await call('POST', '/beta/v1/redeem', { code: other }, b.token);
+            assert.deepStrictEqual(r0.channels, [{ id: 'beta', name: 'Beta' }]);
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=forge', undefined, b.token, on('v0.21.0-forge.1'));
+            assert.strictEqual(r0.error, 'beta_closed', 'a line that only finished moves nobody');
+            admin('open', 'bots');
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, b.token, on('v0.20.0-bots.10'));
+            assert.deepStrictEqual(r0.channel, { id: 'bots', name: 'Bots beta' }, 'opened again: no longer moved');
 
             // GitHub away: the last list of builds still answers, a file does not
             await new Promise((r) => github.close(r));

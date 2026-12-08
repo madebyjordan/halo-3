@@ -18,6 +18,7 @@
 #                   a code ever sees. With a channel, -Report can also print
 #                     BETA_ENDED <why>   the code no longer opens this channel: this copy follows the releases again
 #                     BETA_EMPTY         the channel has no build yet
+#                     BETA_MOVED <id> <name>  another channel has taken over from this one: this copy follows it now
 #                   and exit with 35 when the beta service does not know this PC's gamertag.
 #   -Redeem         only asks the server what a code opens: prints "CHANNEL <id> <name>" for each channel and
 #                   exits with 30, or 31 the server could not be reached, 32 wrong code, 33 the code is switched
@@ -327,8 +328,16 @@ if ($Channel) {
     } elseif ($Answer) {
         exit $CheckFailed
     } else {
-        $Beta = $null
-        try { $Beta = ($Page.Text | ConvertFrom-Json).release } catch { exit $CheckFailed }
+        $Answered = $null
+        try { $Answered = $Page.Text | ConvertFrom-Json } catch { exit $CheckFailed }
+        $Beta = $Answered.release
+        # Another line has taken over from the one this copy followed: it follows that one from now on.
+        $Moved = $Answered.channel
+        if ($Moved -and ([string]$Moved.id) -cmatch '^[a-z][a-z0-9]{0,15}\z' -and [string]$Moved.id -cne $Channel) {
+            $MovedName = ([string]$Moved.name) -replace '[^\x20-\x7E]', ''
+            Send-Report "BETA_MOVED $($Moved.id) $MovedName"
+            $Channel = [string]$Moved.id
+        }
         $BetaVersion = if ($Beta -and $Beta.tag_name) { Get-BuildVersion $Beta.tag_name } else { $null }
         if ($null -eq $BetaVersion -or $BetaVersion.Line -ne $Channel) {
             Send-Report "BETA_EMPTY"
