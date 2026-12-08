@@ -1942,9 +1942,9 @@ function routeAchievements(req, body) {
 // the game keeps on their PC), so a code that is passed on does not work for anyone else.
 //
 // The builds are the releases of a private GitHub repository, tagged vX.Y.Z-<channel>.<N>. This server reads that
-// repository with a token of its own and, for a player whose code is good, hands out GitHub's own short-lived link
-// to a file (about five minutes to start the download). The file itself goes from GitHub to the player and never
-// through this server.
+// repository with a token of its own and, for a player whose code is good, hands out GitHub's own signed link to a
+// file. The file itself goes from GitHub to the player and never through this server. The link is not a secret that
+// reliably dies: GitHub's delivery network can keep serving a used link past its signed hour (see README).
 //
 //   POST /beta/v1/redeem   {"code":"..."}            -> {"gamertag","channels":[{"id","name"}]}
 //   GET  /beta/v1/release?channel=<id>               -> {"channel":{"id","name"},"release":null | {"tag_name","body",

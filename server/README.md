@@ -81,8 +81,11 @@ newest build. Everyone else sees only "Release". The server's part is `/beta/v1`
   that is passed on does not work for anyone else. Each can be switched off by itself.
 - **Builds** are pre-releases tagged `vX.Y.Z-<line>.N` in a *private* GitHub repository, published with
   `port/tools/beta/publish-beta.js`. The server only lists them and, for a player whose code is good, asks GitHub for
-  a link to the file that works for a short while (about an hour) and passes that on. The file itself never comes
-  through this server, so it does not count against a data cap.
+  a signed link to the file and passes that on. The file itself never comes through this server, so it does not
+  count against a data cap. Do not count on that link going dead: GitHub signs it for about an hour, but once a file
+  has been downloaded through a link, GitHub's delivery network can go on serving that exact link for longer
+  (measured 2026-12-08: still working after its hour, and after the release was deleted). It is only ever given to
+  the owner of a good code, who has the file anyway.
 - The server needs a token that can read that repository: a fine-grained personal access token with read-only
   "Contents" on that one repository. `beta.js token` saves it as `DATA_DIR/beta-github.token`.
 
