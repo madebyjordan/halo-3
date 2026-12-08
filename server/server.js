@@ -2196,13 +2196,19 @@ async function routeBeta(req, m, p, url, body) {
         const open = betaChannels(admin, entry);
         let channel = open.find((c) => c.id === asked);
         // A line that another has taken over (beta.js move): a code that opens the new line is answered with it,
-        // and the launcher follows the new line from then on. A launcher still on an older build of the old line
-        // is first given that line's last build, as only a launcher that knows about moving can follow the move.
+        // and the launcher follows the new line from then on. A launcher older than the old line's last build (an
+        // earlier build of it, or a release from before it) is first given that last build, as only a launcher
+        // that knows about moving can follow the move.
         const next = !channel && BETA_CHANNEL.test(asked) && admin.channels[asked] && admin.channels[asked].next;
         if (next && open.some((c) => c.id === next)) {
             const last = (await betaBuilds(admin.repo, false)).get(asked);
-            const have = BETA_TAG.exec(String(req.headers['x-halo3-launcher'] || '').trim());
-            channel = last && have && have[4] === asked && have[0] !== last.tag_name
+            const launcher = String(req.headers['x-halo3-launcher'] || '').trim();
+            const build = BETA_TAG.exec(launcher);
+            const release = /^v(\d{1,4})\.(\d{1,4})\.(\d{1,4})(?:-\d+-g[0-9a-f]+)?$/.exec(launcher);
+            const lastAt = last && BETA_TAG.exec(last.tag_name);
+            const before = (m) => [1, 2, 3].reduce((r, i) => r !== 0 ? r : Math.sign(+m[i] - +lastAt[i]), 0) < 0;
+            const behind = lastAt && (build ? build[4] === asked && build[0] !== last.tag_name : release && before(release));
+            channel = behind
                 ? { id: asked, name: String(admin.channels[asked].name || asked).slice(0, 24) }
                 : open.find((c) => c.id === next);
         }

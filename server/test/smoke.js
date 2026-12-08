@@ -1311,7 +1311,9 @@ async function main() {
             assert.strictEqual(r0.release.tag_name, 'v0.20.0-bots.10');
             [s0, r0] = await call('GET', r0.release.assets[0].path, undefined, b.token, on('v0.20.0-bots.2'));
             assert.strictEqual(s0, 200, "the old line's last build can still be downloaded");
-            for (const tag of ['v0.20.0-bots.10', 'v0.19.0', 'v0.21.0-beta.1']) {
+            [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, b.token, on('v0.19.0'));
+            assert.strictEqual(r0.release.tag_name, 'v0.20.0-bots.10', 'a release from before the old line: its last build first');
+            for (const tag of ['v0.20.0-bots.10', 'v0.20.0', 'v0.21.0-beta.1']) {
                 [s0, r0] = await call('GET', '/beta/v1/release?channel=bots', undefined, b.token, on(tag));
                 assert.strictEqual(s0, 200, tag);
                 assert.deepStrictEqual(r0.channel, { id: 'beta', name: 'Beta' }, tag);
