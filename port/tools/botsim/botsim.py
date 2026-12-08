@@ -62,8 +62,12 @@ def run_one(args, tag):
     })
     env.pop("HALO3_INPUT_SCRIPT", None)
     for name in ("HALO3_BOT_SIM_AB", "HALO3_BOT_SIM_TEAMS", "HALO3_BOT_SIM_MAPS", "HALO3_BOT_SIM_ENGINE",
-                 "HALO3_BOT_SIM_SURVEY"):
+                 "HALO3_BOT_SIM_SURVEY", "HALO3_BOT_SIM_WEAPON"):
         env.pop(name, None)
+    if args.weapon and not args.engine:
+        args.engine = "slayer"
+    if args.weapon:
+        env["HALO3_BOT_SIM_WEAPON"] = args.weapon
     if args.engine:
         env["HALO3_BOT_SIM_ENGINE"] = str(ENGINES.get(args.engine, args.engine))
     if args.teams is not None:
@@ -167,6 +171,9 @@ def main():
     ap.add_argument("--engine", default="",
                     help="game type, the game's default variant of it: " + ", ".join(sorted(ENGINES)) +
                          " (or its number). Default: whatever the lobby opens on (Slayer)")
+    ap.add_argument("--weapon", default="",
+                    help="what everyone starts with: its number in the game's list of starting weapons, and "
+                         "optionally the second weapon's (-1 none), e.g. 6,-1. For testing one weapon")
     ap.add_argument("--survey", action="store_true",
                     help="survey each level as it loads (as for a Forge map variant), not the shipped or saved map")
     ap.add_argument("--no-analyze", action="store_true")

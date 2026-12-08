@@ -21,12 +21,13 @@ import sys
 
 import paths
 
-HEADER = struct.Struct("<IHHiIiiHBBiIB5B2x")
+HEADER = struct.Struct("<IHHiIiiHBBiIB5BBx")
 SELF = struct.Struct("<BBHi3f3f2fbbBBIbb2bBBHHhhBB4bHbBh")
 WORLD = struct.Struct("<BBhi")
 OTHER = struct.Struct("<BB3hbbBBHh")
 EVENT = struct.Struct("<BBbBi3f")
 WEAPON = struct.Struct("<BBBBHhhh7f")
+SHOT = struct.Struct("<BBBbiHBbHBBBB")  # type 5 (mp_bots_shots.inl): one shot of any player, on the host's machine
 TICKS = 30.0
 
 # action flags (player_action.flags), checked against a person's recordings: jump presses match leaving the ground,
@@ -36,6 +37,8 @@ F_CROUCH, F_JUMP, F_EQUIPMENT, F_MELEE, F_FIRE, F_GRENADE = 1 << 0, 1 << 1, 1 <<
 S_GROUND, S_VEHICLE, S_CROUCHED, S_ZOOMED, S_DUAL, S_EQUIPMENT, S_PICKUP = 1, 2, 4, 8, 16, 32, 64
 # other state
 O_ENEMY, O_SIGHT, O_VEHICLE, O_CROUCHED, O_FIRING, O_ZOOMED, O_BOT = 1, 2, 4, 8, 16, 32, 64
+# shot state
+H_LANDED, H_ENEMY, H_BOT, H_ZOOMED, H_VEHICLE, H_SIGHT, H_CROUCHED = 1, 2, 4, 8, 16, 32, 64
 
 
 def weapon_name(w):
@@ -74,6 +77,7 @@ class Match:
         self.worlds = {}   # tick -> [(abs, state, pos, yaw, pitch, shield, body, weapon, kills)]
         self.events = []   # (tick, kind, a, amount, pos)
         self.weapons = {}  # def -> tuple
+        self.shots = []    # every player's shots (files from December 2026 on, host's machine only)
 
 
 def load(folder):
@@ -86,6 +90,7 @@ def load(folder):
         (magic, version, header_size, map_id, layout, engine, started, chunk, team_game, authority, first_tick, size,
          self_abs) = h[:13]
         sizes = h[13:18]
+        shot_size = h[18]
         if version != 1 or list(sizes) != [SELF.size, WORLD.size, OTHER.size, EVENT.size, WEAPON.size]:
             print("skipped (another version):", path)
             continue
@@ -118,15 +123,54 @@ def load(folder):
             elif kind == 3:
                 r = EVENT.unpack_from(data, at)
                 at += EVENT.size
-                m.events.append(dict(tick=r[4], kind=r[1], a=r[2], amount=r[3] / 255.0 * 2.0, pos=r[5:8]))
+                m.events.append(dict(tick=r[4], kind=r[1], a=r[2], amount=r[3] / 255.0 * 2.0, pos=r[5:8], raw=r[3]))
             elif kind == 4:
                 r = WEAPON.unpack_from(data, at)
                 at += WEAPON.size
                 m.weapons[r[4]] = (r[1], r[2]) + r[5:15]
+            elif kind == 5 and shot_size:
+                if shot_size == SHOT.size:
+                    m.shots.append(shot_of(SHOT.unpack_from(data, at)))
+                at += shot_size
             else:
                 print("unreadable record in", path)
                 break
     return [m for m in matches.values() if m.selfs]
+
+
+def shot_of(r):
+    """A shot record as a dict: dist in world units, err in degrees, speeds in world units a second (None: no
+    enemy within 25 degrees of the crosshair)."""
+    aimed = r[7] >= 0
+    return dict(abs=r[1], state=r[2], victim=r[3], tick=r[4], weapon=r[5], kind=r[6], target=r[7],
+                dist=r[8] / 50.0 if aimed else None, err=r[9] / 10.0 if aimed else None,
+                target_speed=r[10] / 20.0 if aimed else None, firer_speed=r[11] / 20.0, landed_after=r[12])
+
+
+BOT_KINDS = ["rusher", "slayer", "anchor", "support", "tactician", "marksman", "runner"]
+BOT_APPROACH = ["easing off", "as it comes", "leaning in"]
+
+
+def characters_of(m):
+    """Who each bot in a recorded match was (event kinds 4 and 5, written once a minute by the host's game since
+    December 2026): {player number: dict(kind, approaches, bold, reach, patient, team, objective, flank, form)}.
+    `approaches` lists the bot's approach each time it was written, so changes through the match show. Empty for
+    recordings from before, or from a machine that was not hosting."""
+    out = {}
+    for e in sorted(m.events, key=lambda e: e["tick"]):
+        if e["kind"] not in (4, 5):
+            continue
+        raw = e.get("raw", int(round(e["amount"] * 255.0 / 2.0)))
+        c = out.setdefault(e["a"], dict(approaches=[]))
+        if e["kind"] == 4:
+            kind = raw % 16
+            c["kind"] = BOT_KINDS[kind] if kind < len(BOT_KINDS) else "?"
+            c["approaches"].append(BOT_APPROACH[min(raw // 16, 2)])
+            c["bold"], c["reach"], c["patient"] = e["pos"]
+        else:
+            c["form"] = raw / 100.0 - 1.0
+            c["team"], c["objective"], c["flank"] = e["pos"]
+    return out
 
 
 def dist(a, b):

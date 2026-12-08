@@ -33,6 +33,16 @@ struct s_bot_threat {
     float relevance;     // what fighting him does for winning (mp_bots_game.inl): 1 in Slayer
 };
 
+// Danger and worth together, in so far as the bot has a chance against him, and more the nearer he is: of two
+// enemies much alike the nearer is the one, and a farther one has to be a good deal more of a danger or a prize
+// (hitting the bot, nearly down, carrying the flag) to be turned to past him. Without `near_counts` nearness only
+// settled ties, and a bot would shoot past the enemy beside it at one across the room who happened to look its way.
+static float bot_threat_attention(float danger, float value, float chance, float dist, bool near_counts)
+{
+    float nearness = near_counts ? 0.6f + 0.8f / (1.0f + dist * 0.125f) : 1.0f; // 1.4 touching, 1 at 8 wu, 0.8 at 24
+    return (danger + value) * (0.25f + 0.75f * chance) * nearness + 0.8f / (1.0f + dist * 0.25f);
+}
+
 static void bot_assess_threat(long now_tick, const s_bot_brain &brain, const real_point3d &my_pos,
     const s_bot_weapon_use &my_use, bool my_gun_empty, long other_handle, long other_unit_index, const unit_datum *eu,
     const real_point3d &epos, float dist, bool weak, s_bot_threat *out)
@@ -122,8 +132,7 @@ static void bot_assess_threat(long now_tick, const s_bot_brain &brain, const rea
     out->danger = danger;
     out->value = value;
     out->chance = chance;
-    // (The last part keeps two enemies who are otherwise alike in order of nearness.)
-    out->attention = (danger + value) * (0.25f + 0.75f * chance) + 0.8f / (1.0f + dist * 0.25f);
+    out->attention = bot_threat_attention(danger, value, chance, dist, true);
 }
 
 // ---- What has not been working ----

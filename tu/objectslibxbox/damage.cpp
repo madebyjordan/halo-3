@@ -36,6 +36,9 @@
 #include "units/unit_seat.h"
 #include "units/action_request.h"
 #include "units/unit_types.h"
+#if !defined(_XBOX) || defined(__clang__)
+extern "C" void port_bot_shot_landed(long owner_player_index, long victim_player_index, short shot_id);
+#endif
 // @address 0x7cff0c ?global_tag_instances@@3PBUcache_file_tag_instance@@B
 // @address 0x7832dc ?k_global_material_type_invalid@@3Vc_global_material_type@@B
 // @address 0xf58a8 ?bsearch_elements@@YAJPBX0JJP6AJ000@Z0@Z
@@ -3881,6 +3884,10 @@ void object_cause_damage(s_damage_data *damage_data, long object_index, short no
         if (damage_data->shot_id != NONE && damage_data->owner_data.player_index != NONE &&
             ((1 << object->object_type) & 0x1003) != 0 && object->unit.player_index != NONE)
         {
+#if !defined(_XBOX) || defined(__clang__)
+            // The port's count of shots fired and landed (port/sdk/online/mp_bots_shots.inl). Reads only.
+            port_bot_shot_landed(damage_data->owner_data.player_index, object->unit.player_index, damage_data->shot_id);
+#endif
             damage_data->shot_id = NONE;
         }
 

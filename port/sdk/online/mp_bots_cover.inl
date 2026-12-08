@@ -149,14 +149,32 @@ static bool bot_find_local_cover(const real_point3d &my_pos, const real_point3d 
 // fight? Stops bots from turning their backs and sprinting away at 65% shields, at point-blank range, or when
 // contesting a hill with comparable shields.
 static bool bot_should_disengage_for_cover(float cur_shield, bool has_enemy, float enemy_shield, float enemy_dist,
-    bool holding_melee_only, bool in_objective_area, bool objective_push, bool recently_hit, int nearby_enemies)
+    bool holding_melee_only, bool in_objective_area, bool objective_push, bool recently_hit, int nearby_enemies,
+    bool break_early, float bold)
 {
+    // (`bold`, -1 to 1, is the bot's own leaning: mp_bots_character.inl. A bold one stays in a little longer and
+    // a careful one leaves a little sooner. The plain cases further down are the same for everyone.)
     if (holding_melee_only) {
         // Inside close melee/footsies range, stay in the fight; caught in the open against distant fire with low
         // shields, duck behind cover to recharge and force an ambush instead of W-keying to death.
         if (has_enemy && enemy_dist < 4.8f)
             return false;
         return cur_shield <= 0.35f && (recently_hit || (has_enemy && enemy_dist >= 4.8f));
+    }
+    // Behind in the trade, with shield still to spare. Waiting for the shield to go before backing off is waiting
+    // until one more shot ends it, and that was the bots' way: most of them were dead within five seconds of
+    // getting low, where people mostly were not. A player who has taken two bursts and given next to nothing back
+    // does not stand there for the other two: he puts something between them and starts again on better terms. So
+    // does one being hit from somewhere he cannot see, or with two of them in front of him. (Not point blank, where
+    // turning away is the end of it; not from a hill or on the way to a flag, which are worth more than a shield.)
+    if (break_early && !holding_melee_only && recently_hit && !in_objective_area && !objective_push && cur_shield > 0.38f) {
+        // (Hit from somewhere it cannot see: the first burst is enough. Standing in the open to look for him is how
+        // the second, third and fourth arrive.)
+        if (!has_enemy)
+            return cur_shield <= 0.80f - 0.10f * bold;
+        if (cur_shield > 0.62f - 0.08f * bold || enemy_dist < 3.0f)
+            return false;
+        return nearby_enemies >= 2 || enemy_shield >= cur_shield + 0.35f + 0.10f * bold;
     }
     // Healthy shields: keep fighting.
     if (cur_shield > 0.38f)
@@ -178,5 +196,5 @@ static bool bot_should_disengage_for_cover(float cur_shield, bool has_enemy, flo
     if (objective_push)
         return (cur_shield <= 0.18f) || (cur_shield <= 0.30f && enemy_shield >= cur_shield + 0.28f);
     // Standard duel: disengage behind nearby corner when shields are popped or clearly behind.
-    return (cur_shield <= 0.22f) || (cur_shield <= 0.35f && enemy_shield >= cur_shield + 0.25f);
+    return (cur_shield <= 0.22f - 0.05f * bold) || (cur_shield <= 0.35f && enemy_shield >= cur_shield + 0.25f + 0.08f * bold);
 }

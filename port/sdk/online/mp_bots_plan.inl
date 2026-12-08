@@ -200,6 +200,25 @@ static bool plan_fight_of(int mate, long now_tick, int *enemy, real_point3d *ene
     return false;
 }
 
+// How many others on the side are shooting at this enemy right now, bots and people alike. (Anyone can see that:
+// it is who the tracers are going to.) Nobody in a free-for-all has a side.
+static int plan_mates_shooting(int self, int side, int enemy, long now_tick)
+{
+    if (plan_side_slot(side) < 0)
+        return 0;
+    int n = 0;
+    for (int m = 0; m < 16; m++) {
+        if (m == self || g_obj_players[m].side != side)
+            continue;
+        int e = -1;
+        real_point3d pos;
+        long tick = 0;
+        if (plan_fight_of(m, now_tick, &e, &pos, &tick) && e == enemy && now_tick >= tick && now_tick - tick <= 45)
+            n++;
+    }
+    return n;
+}
+
 // How many of the side's bots are already on their way to deal with this enemy (or to this spot).
 static int plan_others_on(int self, int side, int kind, int enemy, const real_point3d &pos)
 {
@@ -577,7 +596,11 @@ static bool bot_plan_tick(s_bot_brain &brain, const s_plan_ctx &c, real_point3d 
         int best_kind = _plan_none, best_player = -1, best_mate = -1, best_node = -1;
         real_point3d best_pos = c.my_pos;
         long best_pos_tick = now;
-        float best = 1.0f + (c.holding_spot ? 0.6f : 0.0f) + (brain.plan_kind == _plan_none ? 0.3f : 0.0f);
+        // (What the bot's own leanings add to each: mp_bots_character.inl.)
+        s_bot_temper tp;
+        bot_char_temper(c.abs, &tp);
+        float best = 1.0f + (c.holding_spot ? 0.6f + 0.7f * (tp.patient > 0.0f ? tp.patient : 0.0f) +
+            (brain.settle_recharge ? 1.2f : 0.0f) : 0.0f) + (brain.plan_kind == _plan_none ? 0.3f : 0.0f);
         bool current_still_on = false; // (the plan in hand came up again as an option, and not a hopeless one)
         auto consider = [&](int kind, float score, int player, int mate, const real_point3d &pos, long pos_tick) {
             if (!plan_task_allows(c, pos))
@@ -620,7 +643,12 @@ static bool bot_plan_tick(s_bot_brain &brain, const s_plan_ctx &c, real_point3d 
                 float d = vec_dist(c.my_pos, pos);
                 if (brain.plan_kind == _plan_hunt && brain.plan_player == e)
                     pos = brain.plan_pos; // (keeps the stage it has got to)
-                consider(_plan_hunt, 3.0f + (weak ? 1.5f : 0.0f) - (c.cur_shield < 0.4f ? 1.5f : 0.0f) - d * 0.02f,
+                // (One or two go after a man who got away. The whole side on his heels leaves everyone else of
+                // theirs a free hand, so each one already after him makes it less worth joining in.)
+                float crowd = (slot >= 0 && !bot_ab_off(c.abs, _bot_ab_spread))
+                    ? 0.7f * (float)plan_others_on(c.abs, c.side, _plan_hunt, e, pos) : 0.0f;
+                consider(_plan_hunt, 3.0f + 0.8f * tp.bold - 1.2f * bot_char_wary_of(c.abs, e) + (weak ? 1.5f : 0.0f) -
+                    (c.cur_shield < 0.4f - 0.1f * tp.bold ? 1.5f : 0.0f) - d * 0.02f - crowd,
                     e, -1, pos, pos_tick);
             }
         }
@@ -640,8 +668,8 @@ static bool bot_plan_tick(s_bot_brain &brain, const s_plan_ctx &c, real_point3d 
                 float d = vec_dist(c.my_pos, epos);
                 if (d > 42.0f || d < 6.0f)
                     continue;
-                float s = 2.2f - d * 0.03f - 0.7f * (float)plan_others_on(c.abs, c.side, _plan_support, enemy, epos) -
-                    brain.positional * 0.6f;
+                float s = 2.2f + 0.7f * tp.team - d * 0.03f -
+                    0.7f * (float)plan_others_on(c.abs, c.side, _plan_support, enemy, epos) - brain.positional * 0.6f;
                 if (g_plan_seen[slot][enemy].weak)
                     s += 0.7f;
                 if (!mo.bot)
@@ -667,14 +695,14 @@ static bool bot_plan_tick(s_bot_brain &brain, const s_plan_ctx &c, real_point3d 
             if (seen_e >= 0) {
                 const real_point3d &sp = g_plan_seen[slot][seen_e].pos;
                 float d = vec_dist(c.my_pos, sp);
-                consider(_plan_push, 1.4f - d * 0.012f - 0.4f * (float)plan_others_on(c.abs, c.side, _plan_push, -1, sp) -
+                consider(_plan_push, 1.4f + 0.5f * tp.bold - d * 0.012f - 0.4f * (float)plan_others_on(c.abs, c.side, _plan_push, -1, sp) -
                     brain.positional * 0.5f, -1, -1, brain.plan_kind == _plan_push ? brain.plan_pos : sp, seen_tick);
             }
         }
         // To gunfire.
         if (c.action_heard) {
             float d = vec_dist(c.my_pos, c.action_pos);
-            consider(_plan_investigate, 1.5f - d * 0.02f, -1, -1,
+            consider(_plan_investigate, 1.5f + 0.45f * tp.bold - 0.25f * tp.patient - d * 0.02f, -1, -1,
                 brain.plan_kind == _plan_investigate ? brain.plan_pos : c.action_pos, now);
         }
         // Rotate to contest / time a power weapon, powerup (Overshield / Active Camo), or strong equipment pad!

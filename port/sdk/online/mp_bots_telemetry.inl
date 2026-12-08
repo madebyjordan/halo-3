@@ -328,6 +328,36 @@ static void bot_telemetry_flush_and_reset(void)
         bt_j_f2(&jb, disengage_shield);
         bt_j_str(&jb, ",\"disengageCount\":");
         bt_j_int(&jb, g_bt.disengage_count);
+        // Shots fired and landed on an enemy, by the game's kind of shot (mp_bots_shots.inl), when this machine
+        // hosted: [kind, fired, landed] for this player, for the bots together and for the other people together.
+        if (g_bt.authority && g_shots.valid) {
+            static const char *const k_groups[3] = { ",\"acc\":{\"self\":[", "],\"bots\":[", "],\"others\":[" };
+            for (int group = 0; group < 3; group++) {
+                bt_j_str(&jb, k_groups[group]);
+                bool first = true;
+                for (int k = 0; k < BOT_SHOT_KINDS; k++) {
+                    unsigned long fired = 0, landed = 0;
+                    for (int a = 0; a < 16; a++) {
+                        int of = (a == (int)g_bt.self_abs) ? 0 : (g_shots.bot[a] ? 1 : 2);
+                        if (of == group) {
+                            fired += g_shots.fired[a][k];
+                            landed += g_shots.landed[a][k];
+                        }
+                    }
+                    if (fired == 0)
+                        continue;
+                    bt_j_str(&jb, first ? "[" : ",[");
+                    first = false;
+                    bt_j_int(&jb, k);
+                    bt_j_str(&jb, ",");
+                    bt_j_ulong(&jb, fired);
+                    bt_j_str(&jb, ",");
+                    bt_j_ulong(&jb, landed);
+                    bt_j_str(&jb, "]");
+                }
+            }
+            bt_j_str(&jb, "]}");
+        }
         bt_j_str(&jb, "}");
 
         // Top 64 nav nodes by activity (only when graph was active on this machine)

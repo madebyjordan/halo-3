@@ -658,11 +658,13 @@ static bool bot_eval_equipment_use(const s_bot_equip_info &ei, const s_bot_equip
 // melee-only weapon (Energy Sword, Gravity Hammer, or Flag/Bomb/Oddball), replacing mindless W-keying.
 static void bot_melee_footsies_move(long now_tick, s_bot_brain &brain, const s_bot_skill_profile &skill,
     const s_bot_weapon_use &my_use, const s_bot_weapon_use &enemy_use,
-    float enemy_dist, float enemy_facing, float cur_shield, bool under_fire,
+    float enemy_dist, float enemy_facing, float cur_shield, bool under_fire, bool blade,
     float *out_fwd, float *out_left, bool *out_want_jump)
 {
     *out_want_jump = false;
     bool on_cooldown = (now_tick < brain.melee_cooldown_tick);
+    // (`blade`: a sword, played by the game's lunge rule. The lunge wants the target close to the crosshair, so the
+    // last few steps are straight at them, not round them.)
     bool enemy_hammer = (enemy_use.valid && enemy_use.melee_class == _bot_melee_hammer);
     bool enemy_sword = (enemy_use.valid && enemy_use.melee_class == _bot_melee_sword);
     bool enemy_looking = (enemy_facing > 0.30f);
@@ -689,6 +691,13 @@ static void bot_melee_footsies_move(long now_tick, s_bot_brain &brain, const s_b
     }
 
     // Post-swing recovery cooldown: step sideways/back out of counter-swing range instead of face-tanking!
+    if (blade && on_cooldown && enemy_sword && enemy_dist < 3.6f) {
+        // Sword against sword: stepping back does not get out of a lunge, and turning side-on gives up the answer
+        // to it. Stay facing them and keep at it.
+        *out_fwd = 0.55f;
+        *out_left = (float)brain.strafe_dir * 0.20f;
+        return;
+    }
     if (on_cooldown && enemy_dist < 3.6f) {
         *out_fwd = (enemy_hammer || enemy_sword) ? -0.55f : -0.25f;
         *out_left = (float)brain.strafe_dir * 1.0f;
@@ -728,7 +737,10 @@ static void bot_melee_footsies_move(long now_tick, s_bot_brain &brain, const s_b
     // Sword lunge-range discipline or Hammer vs ranged/Sword:
     // Close along an evasive diagonal (weaving to dodge shots) and tighten into strike distance cleanly.
     float strike_edge = (my_use.melee_lunge > 1.2f) ? my_use.melee_lunge : 2.0f;
-    if (enemy_dist > strike_edge + 0.6f) {
+    if (blade && enemy_dist <= strike_edge + 1.6f) {
+        *out_fwd = 1.0f;
+        *out_left = (float)brain.strafe_dir * (enemy_dist > strike_edge + 0.6f ? 0.30f : 0.12f);
+    } else if (enemy_dist > strike_edge + 0.6f) {
         *out_fwd = 0.88f;
         *out_left = (float)brain.strafe_dir * (under_fire ? 0.88f : 0.68f);
         if (under_fire && enemy_dist < 8.0f && bot_rand_float() < 0.07f * skill.jump_combat_chance)

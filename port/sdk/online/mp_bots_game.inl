@@ -528,6 +528,12 @@ static int game_decide_focus(s_bot_brain &brain, long player_abs, const s_bot_ta
             objective += 0.3f;
         // Behind, the other side close to winning, the clock running out: the objective is worth more than ever.
         objective += 0.35f * world_urgency(g_obj_players[player_abs & 15].side);
+        // (And each bot's own leaning: some play the game, some play for kills. mp_bots_character.inl.)
+        {
+            s_bot_temper tp;
+            bot_char_temper((int)player_abs, &tp);
+            objective += 0.20f * tp.objective;
+        }
         float fight = g_game.kill_share * in.relevance;
         if (in.enemy_dist < 4.0f)
             fight += 0.6f;
