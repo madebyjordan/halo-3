@@ -23,7 +23,8 @@ extern double strtod(const char *, char **);
 // to that (the session messages, the simulation, what a joining machine is sent) takes the next number, and the
 // server then only matches games with the same one (server.js canMeet; CROSSPLAY_NETS for other ports).
 #define PORT_LIVE_CLIENT_PORT "halo3online"
-#define PORT_LIVE_NET_VERSION 1
+// 2: Title Update 2 (build 12070): new session, simulation and statistics formats; never meets net 1 (TU0) games.
+#define PORT_LIVE_NET_VERSION 2
 #endif
 
 #define LIVE_TITLE_ID "4D5307E6"

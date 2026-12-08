@@ -15,6 +15,8 @@
 //                 the Host the game used)
 //   DATA_DIR      where accounts, friends, player statistics (EXP) and the ticket key are kept (default ./data)
 //   STORAGE_DIR   title storage root (default ./title_storage)
+//   STORAGE_DIR_12070  title storage for Title Update 2 games (build 12070; default ./title_storage_12070). Only used
+//                 when it has a default_hoppers folder; until then every build is served STORAGE_DIR.
 //   API_HOST      address the API listens on (default 127.0.0.1: behind the HTTPS proxy)
 //   MONTHLY_MB    outgoing data allowed a calendar month (0 = no limit). Past it the relay stops carrying game
 //                 traffic (only players who cannot connect directly need that); everything else keeps working.
@@ -39,6 +41,7 @@ const RELAY_PORT = +(process.env.RELAY_PORT || 3075);
 const STORAGE_PORT = +(process.env.STORAGE_PORT || 8000);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const STORAGE_DIR = path.resolve(process.env.STORAGE_DIR || path.join(__dirname, 'title_storage'));
+const STORAGE_DIR_12070 = path.resolve(process.env.STORAGE_DIR_12070 || path.join(__dirname, 'title_storage_12070'));
 const PUBLIC_IP = process.env.PUBLIC_IP || '';
 const VERBOSE = process.env.LOG === '1';
 // TLS_CERT / TLS_KEY (PEM files): serve the API over HTTPS directly, for testing without a proxy
@@ -2725,9 +2728,14 @@ function routeGameResult(body, ip) {
 // ---------------------------------------------------------------------------------------------------------------
 // title storage: the game's own HTTP/1.0 client (no Host header, needs an exact "Content-Length: n" header)
 
-const TITLE_PREFIX = /^\/storage\/title\/tracked\/\d+\/[^/]+\/(.+)$/;
-const storageCache = new Map(); // relative path -> Buffer | null
-let hopperFilePatched = false;
+const TITLE_PREFIX = /^\/storage\/title\/tracked\/(\d+)\/[^/]+\/(.+)$/;
+const storageCache = new Map(); // storage root + relative path -> Buffer | null
+const hopperFilePatched = new Map(); // storage root -> whether its matchmaking_hopper_011.bin was patched
+
+// The title storage a game of this build is served: Title Update 2 games (12070) their own tree once there is one.
+function storageRoot(build) {
+    return build === '12070' && fs.existsSync(path.join(STORAGE_DIR_12070, 'default_hoppers')) ? STORAGE_DIR_12070 : STORAGE_DIR;
+}
 
 // Locate a BLF chunk (and check _eof auth) using the exact header rules of network_blf_find_chunk_in_file.
 function blfLocateChunk(buf, targetType, targetMajor) {
@@ -2906,13 +2914,14 @@ function stripManifestEntry(buf, suffix) {
     return out;
 }
 
-function storageFile(rel) {
-    if (storageCache.has(rel))
-        return storageCache.get(rel);
+function storageFile(rel, root = STORAGE_DIR) {
+    const key = root + '|' + rel;
+    if (storageCache.has(key))
+        return storageCache.get(key);
     let data = null;
     if (!rel.split('/').some((part) => part === '..' || part === '' || part.startsWith('.'))) {
         try {
-            data = fs.readFileSync(path.join(STORAGE_DIR, 'default_hoppers', ...rel.split('/')));
+            data = fs.readFileSync(path.join(root, 'default_hoppers', ...rel.split('/')));
         } catch { /* 404 */ }
     }
     if (data && RANKED_SKILL_MATCH_DELTA > 0) {
@@ -2920,16 +2929,16 @@ function storageFile(rel) {
         if (lowerRel === 'matchmaking_hopper_011.bin') {
             const patched = widenHopperSkillDelta(data, RANKED_SKILL_MATCH_DELTA);
             data = patched.data;
-            hopperFilePatched = patched.changed;
+            hopperFilePatched.set(root, patched.changed);
             if (patched.changed)
                 log('title storage: widened ranked skill match delta in', rel, 'to', RANKED_SKILL_MATCH_DELTA);
         } else if (lowerRel === 'manifest_001.bin') {
-            storageFile('matchmaking_hopper_011.bin');
-            if (hopperFilePatched)
+            storageFile('matchmaking_hopper_011.bin', root);
+            if (hopperFilePatched.get(root))
                 data = stripManifestEntry(data, 'matchmaking_hopper_011.bin');
         }
     }
-    storageCache.set(rel, data);
+    storageCache.set(key, data);
     return data;
 }
 
@@ -2978,7 +2987,7 @@ const SHARE_TYPE_NAMES = ['', 'GameVariantCtf', 'GameVariantSlayer', 'GameVarian
     'MapVariant', 'Film', 'FilmClip', 'Screenshot'];
 const fourcc = (s) => s.split('').reduce((v, c) => v * 256 + c.charCodeAt(0), 0); // the game's 'abcd' constants
 const BLF = { blf: fourcc('_blf'), eof: fourcc('_eof'), cmp: fourcc('_cmp'), chdr: fourcc('chdr'), athr: fourcc('athr'),
-    mpvr: fourcc('mpvr'), mapv: fourcc('mapv'), scnd: fourcc('scnd') };
+    mpvr: fourcc('mpvr'), mapv: fourcc('mapv'), scnd: fourcc('scnd'), scnc: fourcc('scnc') };
 // what each file type may hold: its content chunk, and the largest that chunk and the uploaded file may be. A screenshot
 // is shown before download through a buffer of 0x4D800 bytes (simulation_view.cpp), so it can be no bigger.
 const shareKind = (type) => type >= 1 && type <= 9 ? { chunk: BLF.mpvr, chunkMax: 0x1000, fileMax: 0x2000 }
@@ -3084,7 +3093,7 @@ function shareTrimPadding(data) {
 
 function checkShareFile(data, fileType, fullSize) {
     const kind = shareKind(fileType);
-    let meta = null, content = 0, pos = 0, ended = false;
+    let meta = null, content = 0, camera = 0, pos = 0, ended = false;
     while (pos < data.length) {
         if (pos + 12 > data.length)
             return 'a chunk runs past the end';
@@ -3111,6 +3120,10 @@ function checkShareFile(data, fileType, fullSize) {
                 return meta;
         } else if (type === BLF.athr) {
             // who built the file: kept as it is
+        } else if (type === BLF.scnc && kind.chunk === BLF.scnd) {
+            // Title Update 2 screenshots: the camera the shot was taken with (one chunk, version 2, 0x170 bytes)
+            if (camera++ || content || major !== 2 || size !== 0x170)
+                return 'a bad scnc';
         } else {
             let inner = c;
             if (type === BLF.cmp) {
@@ -3303,7 +3316,7 @@ const storage = net.createServer((sock) => {
             storageReply(sock, status, reply);
         } else if (method === 'GET') {
             const m = TITLE_PREFIX.exec(p);
-            const data = m ? storageFile(m[1]) : null;
+            const data = m ? storageFile(m[2], storageRoot(m[1])) : null;
             storageReply(sock, data ? 200 : 404, data || Buffer.alloc(0));
         } else if (method === 'POST' && /^\/upload_server\/stats\.ashx$/i.test(p)) {
             // the game sends its campaign results and matchmaking quality here too: only a multiplayer game is kept.

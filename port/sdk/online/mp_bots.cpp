@@ -646,7 +646,7 @@ static bool add_virtual_bot_peer(c_network_session *session, unsigned __int64 fo
 
     long host_peer_index = membership->local_peer_index();
     const s_network_session_peer *host_peer = (host_peer_index >= 0) ? membership->get_peer(host_peer_index) : 0;
-    long peer_version = host_peer ? host_peer->peer_version : 11855;
+    long peer_version = host_peer ? host_peer->peer_version : 12070;
 
     // Note: c_network_session_membership::add_peer takes (join_nonce, party_nonce) and stores them as
     // peer->party_nonce = arg4, peer->join_nonce = arg5! Pass party_nonce first so peer->party_nonce matches.
@@ -6747,10 +6747,10 @@ extern "C" long port_squad_session_human_peer_count(void)
 // In a matchmaking group that is choosing its host, the bots now count as having answered on both machines and
 // stay in the session; the new host plays them from then on. Hosting is only offered to a game that does this,
 // which it says with the network version its peer carries in the membership (nothing else reads that number;
-// older games report 11855). Anywhere else (a Custom Games lobby, a game in progress) a session with bots keeps
+// retail TU2 games report 12070, this port one more: TU0 builds of this port reported 11856). Anywhere else (a Custom Games lobby, a game in progress) a session with bots keeps
 // its host: c_network_session::host_delegate_host.
 
-static const long k_peer_network_version_bots_follow_host = 11856;
+static const long k_peer_network_version_bots_follow_host = 12071;
 
 extern "C" long port_local_peer_network_version(void)
 {
