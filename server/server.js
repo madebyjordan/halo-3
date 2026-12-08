@@ -733,6 +733,9 @@ const GLOBAL_STATS = {
 const CUSTOM_STATS = { '10000010': [1, 'sum', 0, 1], '10000011': [3, 'sum', 0, 1] }; // custom games: completed, won
 const PLAYLIST_STATS = { // one view per playlist: skill, then games played, completed, won
     '10000016': [4, 'last', 1, 50], '10000003': [2, 'sum', 0, 1], '10000004': [1, 'sum', 0, 1], '10000005': [3, 'sum', 0, 1],
+    // Title Update 2 (12070) games also write the playlist's own EXP, earned and lost for quitting, like the global
+    // 10000006/10000007; TU2 shows a rank per playlist from them. TU0 games never send these.
+    '10000050': [5, 'sum', 0, 10], '10000051': [6, 'sum', 0, 10],
 };
 const STATS_REPEAT_MS = 60000;
 
