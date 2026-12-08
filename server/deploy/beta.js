@@ -48,21 +48,25 @@ if (ssh && !dataDir) {
     // Run this same file on the server, as the server's own user. It is sent from this PC each time.
     const quote = (s) => "'" + String(s).replace(/'/g, "'\\''") + "'";
     let remote = 'sudo -u halo3 node - ' + args.map(quote).join(' ');
-    let input = fs.readFileSync(__filename);
-    if (args[0] === 'token') {
-        // The token arrives on the input, so the file travels inside the command instead.
+    const input = fs.readFileSync(__filename);
+    const token = args[0] === 'token';
+    if (token) {
+        // The token arrives on the input as well: the server takes exactly this file's bytes off the front, and
+        // what is typed or piped in follows. (The file cannot ride in the command itself: it is too long for one.)
         if (process.stdin.isTTY)
             console.error('Paste the GitHub token and press Enter:');
-        remote = 'T=$(mktemp) && echo ' + input.toString('base64') + ' | base64 -d > "$T" && chmod 644 "$T" && ' +
+        remote = `T=$(mktemp) && dd bs=${input.length} count=1 iflag=fullblock of="$T" 2>/dev/null && chmod 644 "$T" && ` +
             'sudo -u halo3 node "$T" token; R=$?; rm -f "$T"; exit $R';
-        input = null;
     }
     const child = require('child_process').spawn('ssh', [...ssh.split(/\s+/).filter(Boolean), remote],
-        { stdio: [input ? 'pipe' : 'inherit', 'inherit', 'inherit'] });
+        { stdio: ['pipe', 'inherit', 'inherit'] });
     child.on('error', (e) => fail('ssh could not be started: ' + e.message));
     child.on('exit', (code) => process.exit(code === null ? 1 : code));
-    if (input) {
-        child.stdin.on('error', () => {});
+    child.stdin.on('error', () => {});
+    if (token) {
+        child.stdin.write(input);
+        process.stdin.pipe(child.stdin);
+    } else {
         child.stdin.end(input);
     }
 } else {
