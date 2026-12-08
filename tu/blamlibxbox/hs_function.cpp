@@ -15306,7 +15306,7 @@ extern "C" void bink_stop_evaluate(short function_index, long thread_index, bool
 
 // Named 4.0f pool word: no translation unit in this tree owns the pool this folded load reads,
 // so the value cannot be spelled as a literal here.
-// @address 0x227d4 literal_4_0f
+// @address 0x2a6fc literal_4_0f
 extern "C" {
 const float literal_4_0f = 4.0f;
 }

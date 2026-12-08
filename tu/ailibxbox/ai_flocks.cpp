@@ -3,7 +3,7 @@
 #include "math/real_math_constants.h"
 #include "units/biped_globals.h"
 #include "ai/ai_tls_data.h"
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 // @flags /TP /O2 /Oc
 #include "objects/object_reference_types.h"
 #include "memory/tls_globals.h"
@@ -1054,9 +1054,9 @@ static __forceinline float ai_flocks_target_hysteresis_scale()
     return global_lean_pivot_offset;
 }
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_flock_zero = 0.0f;
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_flock_one = 1.0f;
 // @rdata 0x8202496c
 static const float k_flock_epsilon = 0.0001f;

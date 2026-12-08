@@ -281,7 +281,7 @@ const void *rasterizer_dx9_dynamic_geometry_bss_padding_anchor = g_rasterizer_ti
 
 }
 
-// @address 0x2b6e80 rasterizer_tiling_initialize
+// @tu0-address 0x2a5560 rasterizer_tiling_initialize
 extern "C" unsigned char rasterizer_tiling_initialize(short width, short height)
 {
     volatile s_rasterizer_tiling_state *tiling = (s_rasterizer_tiling_state *)&g_rasterizer_tiling_globals;

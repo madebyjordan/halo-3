@@ -83,7 +83,7 @@ float g_flying_camera_max_field_of_view = 2.6179938f;
 long g_flying_camera_editor_speed_index;
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_flying_camera_one = 1.0f;
 // @rdata 0x82025034
 static const float k_flying_camera_radians_per_degree = 0.017453292f;

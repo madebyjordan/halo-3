@@ -2198,7 +2198,7 @@ extern "C" unsigned char biped_update_melee_aiming(long p0, long p1)
     return result;
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float bipeds_ik_one = 1.0f;
 // @rdata 0x8202496c
 static const float bipeds_ik_epsilon = 0.0001f;

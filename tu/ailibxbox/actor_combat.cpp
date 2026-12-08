@@ -1459,7 +1459,7 @@ static __forceinline long actor_combat_update_ultimate_parent(long object_index)
  return result;
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_actor_combat_update_one = 1.0f;
 // @rdata 0x82029ca4
 static const float k_actor_combat_update_sqrt_half = 0.70710677f;

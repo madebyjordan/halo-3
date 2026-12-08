@@ -1672,7 +1672,7 @@ unsigned long k_rasterizer_vertex_shader_1[69] = {
     0x00000000, 0xc2000000, 0x00000000, 0x00000000,
     0x00000000,
 };
-// @address 0x7e7a18 k_rasterizer_vertex_shader_2
+// @address 0x7e6e80 k_rasterizer_vertex_shader_2
 unsigned long k_rasterizer_vertex_shader_2[190] = {
     0x102a1101, 0x00000180, 0x00000178, 0x00000000,
     0x00000024, 0x00000100, 0x00000128, 0x00000000,
@@ -1723,7 +1723,7 @@ unsigned long k_rasterizer_vertex_shader_2[190] = {
     0xc8018003, 0x00c6b16c, 0x8b000b0b, 0x00000000,
     0x00000000, 0x00000000,
 };
-// @address 0x7e7b08 k_rasterizer_vertex_shader_3
+// @address 0x7e7178 k_rasterizer_vertex_shader_3
 unsigned long k_rasterizer_vertex_shader_3[255] = {
     0x102a1101, 0x000001b8, 0x00000244, 0x00000000,
     0x00000024, 0x00000158, 0x00000180, 0x00000000,
@@ -1790,7 +1790,7 @@ unsigned long k_rasterizer_vertex_shader_3[255] = {
     0xc2010100, 0x1410c000, 0x0000006c, 0xe2000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7e7c58 k_rasterizer_vertex_shader_4
+// @address 0x7e7578 k_rasterizer_vertex_shader_4
 unsigned long k_rasterizer_vertex_shader_4[295] = {
     0x102a1101, 0x000001d0, 0x000002cc, 0x00000000,
     0x00000024, 0x00000170, 0x00000198, 0x00000000,
@@ -1867,7 +1867,7 @@ unsigned long k_rasterizer_vertex_shader_4[295] = {
     0xc1010200, 0xc80f8000, 0x006c6c00, 0xc2000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7e7d48 k_rasterizer_vertex_shader_5
+// @address 0x7e7a18 k_rasterizer_vertex_shader_5
 unsigned long k_rasterizer_vertex_shader_5[60] = {
     0x102a1101, 0x00000090, 0x00000060, 0x00000000,
     0x00000024, 0x00000000, 0x00000058, 0x00000000,
@@ -1885,7 +1885,7 @@ unsigned long k_rasterizer_vertex_shader_5[60] = {
     0x00c0c000, 0xc2010100, 0xc8038000, 0x00b0b000,
     0xc2000000, 0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7e7e60 k_rasterizer_vertex_shader_6
+// @address 0x7e7b08 k_rasterizer_vertex_shader_6
 unsigned long k_rasterizer_vertex_shader_6[83] = {
     0x102a1101, 0x000000c8, 0x00000084, 0x00000000,
     0x00000024, 0x00000000, 0x00000090, 0x00000000,
@@ -1927,7 +1927,7 @@ unsigned long k_rasterizer_vertex_shader_7[60] = {
     0x00c0c000, 0xc2010100, 0xc8038000, 0x00b0b000,
     0xc2000000, 0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7e80b0 k_rasterizer_pixel_shader_0
+// @address 0x7e7f78 k_rasterizer_pixel_shader_0
 unsigned long k_rasterizer_pixel_shader_0[77] = {
     0x102a1100, 0x000000e0, 0x00000054, 0x00000000,
     0x00000024, 0x00000000, 0x000000b8, 0x00000000,
@@ -1950,7 +1950,7 @@ unsigned long k_rasterizer_pixel_shader_0[77] = {
     0x00fc016c, 0xa1010100, 0x00000000, 0x00000000,
     0x00000000,
 };
-// @address 0x7e8320 k_rasterizer_pixel_shader_1
+// @address 0x7e80b0 k_rasterizer_pixel_shader_1
 unsigned long k_rasterizer_pixel_shader_1[156] = {
     0x102a1100, 0x00000194, 0x000000dc, 0x00000000,
     0x00000024, 0x00000144, 0x0000016c, 0x00000000,
@@ -1992,7 +1992,7 @@ unsigned long k_rasterizer_pixel_shader_1[156] = {
     0x00003e00, 0x8f020400, 0xa8858000, 0x006db200,
     0xc0010006, 0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7e87f8 k_rasterizer_pixel_shader_2
+// @address 0x7e8320 k_rasterizer_pixel_shader_2
 unsigned long k_rasterizer_pixel_shader_2[309] = {
     0x102a1100, 0x000001fc, 0x000002d8, 0x00000000,
     0x00000024, 0x000001a4, 0x000001cc, 0x00000000,
@@ -2073,7 +2073,7 @@ unsigned long k_rasterizer_pixel_shader_2[309] = {
     0x00716c00, 0xc1000300, 0x00000000, 0x00000000,
     0x00000000,
 };
-// @address 0x7e8a48 k_rasterizer_pixel_shader_3
+// @address 0x7e87f8 k_rasterizer_pixel_shader_3
 unsigned long k_rasterizer_pixel_shader_3[148] = {
     0x102a1100, 0x00000144, 0x0000010c, 0x00000000,
     0x00000024, 0x000000f8, 0x00000120, 0x00000000,
@@ -2113,7 +2113,7 @@ unsigned long k_rasterizer_pixel_shader_3[148] = {
     0x001bc66c, 0xeb020000, 0xc8078000, 0x006c1b00,
     0x81000a00, 0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7e8c00 k_rasterizer_pixel_shader_4
+// @address 0x7e8a48 k_rasterizer_pixel_shader_4
 unsigned long k_rasterizer_pixel_shader_4[110] = {
     0x102a1100, 0x00000118, 0x000000a0, 0x00000000,
     0x00000024, 0x000000cc, 0x000000f4, 0x00000000,
@@ -2144,7 +2144,7 @@ unsigned long k_rasterizer_pixel_shader_4[110] = {
     0xc80f8000, 0x00001b00, 0x81000a00, 0x00000000,
     0x00000000, 0x00000000,
 };
-// @address 0x7e9000 k_rasterizer_pixel_shader_5
+// @address 0x7e8c00 k_rasterizer_pixel_shader_5
 unsigned long k_rasterizer_pixel_shader_5[255] = {
     0x102a1100, 0x00000170, 0x0000028c, 0x00000000,
     0x00000024, 0x00000124, 0x0000014c, 0x00000000,
@@ -2211,7 +2211,7 @@ unsigned long k_rasterizer_pixel_shader_5[255] = {
     0xc20000ff, 0xc80f8000, 0x00000000, 0xc2000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7e9250 k_rasterizer_pixel_shader_6
+// @address 0x7e9000 k_rasterizer_pixel_shader_6
 unsigned long k_rasterizer_pixel_shader_6[147] = {
     0x102a1100, 0x00000110, 0x0000013c, 0x00000000,
     0x00000024, 0x000000c4, 0x000000ec, 0x00000000,
@@ -2251,7 +2251,7 @@ unsigned long k_rasterizer_pixel_shader_6[147] = {
     0xc00100ff, 0xc80f8000, 0x01001b6c, 0xab01ff00,
     0x00000000, 0x00000000, 0x00000000,
 };
-// @address 0x7e9378 k_rasterizer_pixel_shader_7
+// @address 0x7e9250 k_rasterizer_pixel_shader_7
 unsigned long k_rasterizer_pixel_shader_7[73] = {
     0x102a1100, 0x000000dc, 0x00000048, 0x00000000,
     0x00000024, 0x00000000, 0x000000b8, 0x00000000,

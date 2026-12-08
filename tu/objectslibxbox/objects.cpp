@@ -6244,7 +6244,7 @@ static __forceinline bool objects_lw_placement_is_multiplayer_cinematic_object(l
     return (bool)((object->flags_d6 >> 1) & 1);
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float objects_placement_default_scale = 1.0f;
 // @rdata 0x82029c78..0x82029c88
 static const s_placement_owner_constants objects_placement_owner = { { -1, -1, -1, 0 }, 0.033333335f };
@@ -7142,7 +7142,7 @@ inline float objects_soft_ceiling_dot(const real_vector3d *a, const real_vector3
     return a->i * b->i + a->j * b->j + a->k * b->k;
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float objects_soft_ceiling_one = 1.0f;
 // @rdata 0x82024334
 static const float objects_soft_ceiling_two = 2.0f;

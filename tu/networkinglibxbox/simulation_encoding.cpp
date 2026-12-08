@@ -307,7 +307,7 @@ struct s_player_configuration_from_client;
 struct s_player_configuration_from_host;
 
 extern "C" {
-// @address 0x23124 k_real_constant_pool
+// @address 0x222ec k_real_constant_pool
 // @address 0x32f30 k_simulation_encoding_signed_unit_pool
 // @address 0xc20 k_simulation_encoding_negative_half_pi
 }

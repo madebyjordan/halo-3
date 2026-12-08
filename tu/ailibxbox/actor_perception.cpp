@@ -1628,7 +1628,7 @@ void actor_acknowledged_props_update(long actor_index)
     }
 }
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_actor_perception_zero_salience = 0.0f;
 
 static __forceinline void actor_perception_refresh_awareness_count(actor_datum *actor)

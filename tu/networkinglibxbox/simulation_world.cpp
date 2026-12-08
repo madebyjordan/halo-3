@@ -1628,7 +1628,7 @@ void c_simulation_world::change_state_disconnected()
     }
 }
 
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 
 // @address 0x3cb7d0 simulation_world_compute_frame_rate_tier
 extern "C" int simulation_world_compute_frame_rate_tier(void)

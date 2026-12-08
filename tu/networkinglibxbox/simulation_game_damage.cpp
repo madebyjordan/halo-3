@@ -482,7 +482,7 @@ void c_simulation_map_variant_group_entity_definition::build_creation_data(long 
 }
 
 
-// @tu0-rdata 0x8202251c 4
+// @rdata 0x82022578 4
 static const float k_dmg_zero = 0.0f;
 // @rdata 0x820244a4 4
 static const float k_dmg_25 = 25.0f;

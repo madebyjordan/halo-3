@@ -417,9 +417,9 @@ void behavior_scarab_search_pause_control(long actor_index, c_behavior_state *st
 
 
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_scarab_pursuit_zero = 0.0f;
-// @rdata 0x820227d4
+// @rdata 0x8202a6fc
 static const float k_scarab_pursuit_distance = 4.0f;
 static __forceinline float actor_type_scarab_pursuit_zero()
 {

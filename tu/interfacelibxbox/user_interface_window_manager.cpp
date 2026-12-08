@@ -1268,7 +1268,7 @@ void c_window_manager::insert_screen_after_named_screen(e_window_index window_in
 // @address 0x51310 ??_7c_error_dialog_ok_screen_widget@@6B@
 // @address 0x4a91a8 ??_Ec_error_dialog_ok_screen_widget@@UAAPAXI@Z
 // @address 0x55a910 ?handle_focused_widget_selected@c_error_dialog_ok_screen_widget@@UAA_NPBVc_controller_input_message@@PAVc_gui_widget@@@Z
-// @address 0x513d8 ??_7c_main_menu_screen_widget@@6B@
+// @tu0-address 0x50be8 ??_7c_main_menu_screen_widget@@6B@
 // @address 0x4a91a8 ??_Ec_main_menu_screen_widget@@UAAPAXI@Z
 // @address 0x1c3400 ?get_gui_location@c_main_menu_screen_widget@@UBA?AW4e_gui_location@@XZ
 // @address 0x51518 ??_7c_start_menu_game_campaign@@6B@
@@ -1364,7 +1364,7 @@ void c_window_manager::insert_screen_after_named_screen(e_window_index window_in
 // @address 0x54178 ??_7c_gui_screen_campaign_select_level@@6B@
 // @address 0x54908 ??_7c_gui_screen_pregame_lobby_campaign@@6B@
 // @address 0x4a91a8 ??_Ec_gui_screen_pregame_lobby_campaign@@UAAPAXI@Z
-// @address 0x54ad8 ??_7c_gui_screen_pregame_lobby_matchmaking@@6B@
+// @tu0-address 0x53d30 ??_7c_gui_screen_pregame_lobby_matchmaking@@6B@
 // @address 0x4dd800 ??_Gc_gui_screen_pregame_lobby_matchmaking@@UAAPAXI@Z
 // @address 0x4dd800 ??_Ec_gui_screen_pregame_lobby_matchmaking@@UAAPAXI@Z
 // @address 0x54c28 ??_7c_gui_screen_pregame_lobby_multiplayer@@6B@
@@ -1373,13 +1373,13 @@ void c_window_manager::insert_screen_after_named_screen(e_window_index window_in
 // @address 0x54d48 ??_7c_gui_screen_pregame_lobby_mapeditor@@6B@
 // @address 0x4a91a8 ??_Ec_gui_screen_pregame_lobby_mapeditor@@UAAPAXI@Z
 // @address 0x55abc8 ?get_gui_game_mode@c_gui_screen_pregame_lobby_mapeditor@@UAAJXZ
-// @address 0x54ee8 ??_7c_gui_screen_pregame_lobby_theater@@6B@
+// @tu0-address 0x54138 ??_7c_gui_screen_pregame_lobby_theater@@6B@
 // @address 0x4a91a8 ??_Ec_gui_screen_pregame_lobby_theater@@UAAPAXI@Z
 // @address 0x4a91a8 ??_Gc_gui_screen_pregame_lobby_theater@@UAAPAXI@Z
 // @address 0x1c3400 ?team_switching_allowed@c_gui_screen_pregame_lobby_theater@@MAA_NXZ
 // @address 0x1c3400 ?advanced_options_enabled@c_gui_screen_pregame_lobby_theater@@UAA_NXZ
 // @address 0x415240 ?get_gui_game_mode@c_gui_screen_pregame_lobby_theater@@UAAJXZ
-// @address 0x54fd8 ??_7c_gui_screen_pregame_switch_lobby@@6B@
+// @tu0-address 0x54228 ??_7c_gui_screen_pregame_switch_lobby@@6B@
 // @address 0x55290 ??_7c_gui_screen_matchmaking_advanced_options@@6B@
 // @address 0x4e2ef8 ??_Ec_gui_screen_matchmaking_advanced_options@@UAAPAXI@Z
 // @address 0x55398 ??_7c_gui_screen_postgame_lobby@@6B@
@@ -1418,13 +1418,13 @@ void c_window_manager::insert_screen_after_named_screen(e_window_index window_in
 // @address 0x4a91a8 ??_Gc_observer_camera_list_screen@@UAAPAXI@Z
 // @address 0x569f8 ??_7c_saved_film_control_pad@@6B@
 // @address 0x4a91a8 ??_Ec_saved_film_control_pad@@UAAPAXI@Z
-// @address 0x56b28 ??_7c_gui_screen_take_screenshot@@6B@
+// @tu0-address 0x55d28 ??_7c_gui_screen_take_screenshot@@6B@
 // @address 0x4a91a8 ??_Ec_gui_screen_take_screenshot@@UAAPAXI@Z
 // @address 0x4a91a8 ??_Gc_gui_screen_take_screenshot@@UAAPAXI@Z
-// @address 0x56bf0 ??_7c_gui_screen_saved_film_snippet@@6B@
+// @tu0-address 0x55df0 ??_7c_gui_screen_saved_film_snippet@@6B@
 // @address 0x4a91a8 ??_Ec_gui_screen_saved_film_snippet@@UAAPAXI@Z
 // @address 0x4a91a8 ??_Gc_gui_screen_saved_film_snippet@@UAAPAXI@Z
-// @address 0x4eba8 ??_7c_gui_screen_terminal@@6B@
+// @tu0-address 0x4e3b8 ??_7c_gui_screen_terminal@@6B@
 // @address 0x4a91a8 ??_Ec_gui_screen_terminal@@UAAPAXI@Z
 
 template<typename t_type> static __forceinline void store_ordered(t_type *destination, t_type value)

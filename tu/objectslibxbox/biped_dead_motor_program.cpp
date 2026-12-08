@@ -1513,7 +1513,7 @@ bool biped_start_relaxation(long object_index, bool lift)
     return relaxed;
 }
 
-// @tu0-address 0x2251c biped_dead_update_pool
+// @address 0x22578 biped_dead_update_pool
 // @address 0x39ece8 ?biped_dead_update@@YA_NJPAUs_animation_control_data@@@Z
 bool biped_dead_update(long biped_index, s_animation_control_data *animation_control_data)
 {

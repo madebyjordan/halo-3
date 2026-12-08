@@ -415,7 +415,7 @@ extern "C" bool cloth_is_update_due(long index)
     return result;
 }
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float cloth_collision_zero = 0.0f;
 // @rdata 0x8202496c
 static const float cloth_collision_epsilon = 0.0001f;

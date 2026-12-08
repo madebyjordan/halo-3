@@ -32,6 +32,7 @@ rva	state	obj
 0x46060	prebuilt	
 0x50a68	prebuilt	
 0x52800	prebuilt	
+0x572cc	prebuilt	
 0x900c8	prebuilt	xapilib/xmemset.obj
 0x90608	prebuilt	xapilib/gettickcount.obj
 0x91228	prebuilt	LIBCMT/atan.obj

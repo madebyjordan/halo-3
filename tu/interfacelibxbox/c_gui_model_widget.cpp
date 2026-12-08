@@ -270,7 +270,7 @@ static const float k_model_degrees_to_radians = 0.017453292f;
 static const float k_model_minimum_camera_distance = 0.01f;
 // @rdata 0x82038c74
 static const float k_model_radians_to_degrees = 57.29578f;
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_model_unit_range = 1.0f;
 // @rdata 0x8202496c
 static const float k_model_distance_epsilon = 0.0001f;

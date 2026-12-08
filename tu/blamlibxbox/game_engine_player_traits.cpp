@@ -162,7 +162,7 @@ void c_player_trait_shield_vitality::decode(c_bitstream *packet)
     set_shield_multiplier_setting(packet->read_integer("player-traits-shield-vitality-shield-multiplier", 3), true);
 }
 // match: 0x277148: named constants leave 10.0f and 20.0f as the float pool bases.
-// @rdata 0x82023124 pooled
+// @rdata 0x820222ec pooled
 static const float k_damage_resistance_default_percentage = 1.0f;
 // @rdata 0x82033cec pooled
 static const float k_damage_resistance_maximum_percentage = 1000.0f;

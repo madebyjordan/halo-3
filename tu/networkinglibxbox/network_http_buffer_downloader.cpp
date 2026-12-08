@@ -174,7 +174,7 @@ void c_http_buffer_downloader::get_data()
     }
 }
 
-// @address 0x2bbc20 network_http_buffer_downloader_get_game_variant
+// @tu0-address 0x93218 network_http_buffer_downloader_get_game_variant
 extern "C" long network_http_buffer_downloader_get_game_variant(
     s_network_http_buffer_blf_downloader_a *downloader, void **out_data, unsigned long *out_data_size)
 {
@@ -436,7 +436,7 @@ extern "C" void http_buffer_downloader_set_url(c_http_buffer_downloader *downloa
     }
 }
 
-// @address 0x2bbd00 network_http_buffer_downloader_get_map_variant
+// @tu0-address 0x93568 network_http_buffer_downloader_get_map_variant
 extern "C" long network_http_buffer_downloader_get_map_variant(
     s_network_http_buffer_blf_downloader_b *downloader, void **out_data, unsigned long *out_data_size)
 {
@@ -467,7 +467,7 @@ extern "C" long network_http_buffer_downloader_get_map_variant(
 #if defined(__clang__)
         *out_data_size = downloader->m_data ? downloader->m_data_size : 0;
 #else
-        // match: 0x2bbd00: int-typed null test keeps the two *out_data_size store/return tails apart (a pointer test merges them, function shrinks 232B -> 212B)
+        // match: 0x93568: int-typed null test keeps the two *out_data_size store/return tails apart (a pointer test merges them, function shrinks 232B -> 212B)
         unsigned long cached_data = (unsigned long)downloader->m_data;
         *out_data_size = cached_data ? downloader->m_data_size : cached_data;
 #endif

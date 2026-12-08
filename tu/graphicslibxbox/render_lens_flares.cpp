@@ -240,7 +240,7 @@ lens_flare_globals g_lens_flare_globals;
 // @address 0x8e6709 g_rasterizer_in_ui_shell
 // @address 0x8e6910 g_frame_texture_flags
 unsigned long g_frame_texture_flags;
-// @address 0x8e6914 g_lens_flare_previous_frame_texture_flags
+// @tu0-address 0x8c48b8 g_lens_flare_previous_frame_texture_flags
 int g_lens_flare_previous_frame_texture_flags;
 }
 

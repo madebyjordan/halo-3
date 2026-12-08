@@ -66,7 +66,7 @@
 // @address 0x494178 ?set_unknown_setting_9a@c_player_profile_interface@@QAAXF_N@Z
 // @address 0x4941e0 ?set_controller_crouch_lock_enabled@c_player_profile_interface@@QAAX_N0@Z
 // @address 0x494268 ?set_campaign_difficulty@c_player_profile_interface@@QAAXW4e_campaign_difficulty_level@@_N@Z
-// @address 0x4a91a8 ?set_unknown_setting_c4@c_player_profile_interface@@QAAXH_N@Z
+// @address 0x4942d0 ?set_unknown_setting_c4@c_player_profile_interface@@QAAXH_N@Z
 // @address 0x494358 ?get_player_appearance@c_player_profile_interface@@QAAXPAUs_player_appearance@@@Z
 // @address 0x494478 ?set_primary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
 // @address 0x4944e0 ?set_secondary_change_color@c_player_profile_interface@@QAAXW4e_player_color_index@@_N@Z
@@ -940,7 +940,7 @@ extern "C" {
 const float literal_110_0f = 110.0f;
 // @address 0x599b4 literal_140_0f
 const float literal_140_0f = 140.0f;
-// @address 0x598f0 literal_220_0f
+// @address 0x599b0 literal_220_0f
 const float literal_220_0f = 220.0f;
 // @address 0x599ac literal_240_0f
 const float literal_240_0f = 240.0f;

@@ -24,7 +24,7 @@
 #include "simulation/simulation_entity_types.h"
 #include "simulation/simulation_game_entity_definitions.h"
 #include "simulation/game_interface/simulation_game_internal.h"
-// @address 0x23124 k_real_constant_pool
+// @address 0x222ec k_real_constant_pool
 // @address 0x441950 simulation_game_engine_player_index_from_gamestate_index
 
 #include "game/game_engine_default.h"
@@ -36,7 +36,7 @@
 #include "simulation/game_interface/simulation_game_engine_player_types.h"
 
 // match: 0x441cc8, 0x442130: named bounds preserve the shared 1.0f constant-pool base.
-// @tu0-rdata 0x8202251c pooled
+// @rdata 0x82022578 pooled
 static const float k_player_editor_minimum_distance = 0.0f;
 // @rdata 0x82022c00 pooled
 static const float k_player_editor_maximum_boundary = 100.0f;

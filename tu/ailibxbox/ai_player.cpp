@@ -177,7 +177,7 @@ unsigned char ai_player_try_and_get_combat_position(long object_index, real_vect
 
 // @rdata 0x82024334 k_vehicle_boarding_minimum_seconds
 static const float k_vehicle_boarding_minimum_seconds = 2.0f;
-// @rdata 0x820227d4 k_vehicle_boarding_maximum_decay_seconds
+// @rdata 0x8202a6fc k_vehicle_boarding_maximum_decay_seconds
 static const float k_vehicle_boarding_maximum_decay_seconds = 4.0f;
 
 static __forceinline long ai_player_seconds_to_ticks_round(float seconds)

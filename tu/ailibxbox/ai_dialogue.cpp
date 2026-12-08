@@ -115,7 +115,7 @@ const float k_real_constant_pool_half[] = { 0.5f };
 #include "units/unit_definitions.h"
 #include "math/real_math_constants.h"
 #include "ai/ai_math_constants.h"
-// @tu0-address 0x2251c k_ai_dialogue_real_constants
+// @address 0x22578 k_ai_dialogue_real_constants
 #include "ai/ai_information_packet.h"
 #include "ai/team_dialogue_state.h"
 #include "units/unit_dialogue_internals.h"
@@ -1736,7 +1736,7 @@ void ai_dialogue_started(long unit_index, unit_speech_item *item)
 
 // @rdata 0x82021784
 static const float ai_dialogue_range_maximum = FLT_MAX;
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float ai_dialogue_range_one = 1.0f;
 // @rdata 0x8202449c
 static const float ai_dialogue_range_nine = 9.0f;

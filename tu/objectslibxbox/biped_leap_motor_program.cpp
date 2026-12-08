@@ -150,7 +150,7 @@ const float biped_leap_twist_power = 0.5f;
 
 // @address 0x7bd824 k_mixing_board_slider_targets
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float biped_leap_animation_one = 1.0f;
 // @rdata 0x82022e1c
 static const float biped_leap_animation_half = 0.5f;

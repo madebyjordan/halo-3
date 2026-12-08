@@ -17,7 +17,7 @@
 #include "game/game_globals.h"
 #include "game/falling_damage_types.h"
 #include "math/real_math_constants.h"
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 #include "animations/animation_id.h"
 #include "units/motor_task.h"
 // @address 0xe7508 ?motor_animation_resource_get_channel@@YAPAVc_animation_channel@@JW4e_motor_resource@@@Z
@@ -924,7 +924,7 @@ static __forceinline real_vector3d *biped_ground_set_real_vector3d(real_vector3d
     return vector;
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_biped_ground_maximum_throttle = 1.0f;
 
 // @address 0x3990e8 ?biped_ground_update_turning@@YA_NJPAUs_animation_control_data@@@Z

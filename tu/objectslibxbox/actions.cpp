@@ -2307,7 +2307,7 @@ void unit_action_berserk_finished(long unit_index, e_action action)
     unit_animation_set_weapon(unit_index, 135, 0, true);
 }
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float actions_infection_zero=0.0f;
 // @rdata 0x820228ac
 static const float actions_infection_tick_scale=10.0f;

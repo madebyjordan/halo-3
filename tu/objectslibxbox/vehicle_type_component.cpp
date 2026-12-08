@@ -520,7 +520,7 @@ const real_argb_color *objects_get_default_argb_white()
 {
     return (const real_argb_color *)vehicle_type_component_argb_white;
 }
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_vehicle_type_component_zero = 0.0f;
 static __forceinline const float &vehicle_type_component_reset_zero() { return k_vehicle_type_component_zero; }
 // @address 0x369490 ?reset@c_vehicle_type_component@@QAAXJ@Z

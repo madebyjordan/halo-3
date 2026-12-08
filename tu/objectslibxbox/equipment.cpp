@@ -234,7 +234,7 @@ struct s_animation_event_data;
 union real_rgb_color;
 struct effect_vector_field;
 
-// @rdata 0x820227d4
+// @rdata 0x8202a6fc
 static const float equipment_default_transition_time = 4.0f;
 
 // @address 0x3704c0 equipment_activate

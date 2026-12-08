@@ -1467,7 +1467,7 @@ extern "C" void actor_moving_update_vehicle_throttle(long actor_index)
     }
 }
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float actor_moving_rays_zero = 0.0f;
 // @rdata 0x8202496c
 static const float actor_moving_rays_epsilon = 0.0001f;

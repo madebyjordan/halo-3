@@ -165,7 +165,7 @@ extern "C" float character_physics_mode_melee_predict_ticks(s_rate_input *input,
     return result;
 }
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_melee_prediction_zero = 0.0f;
 // @rdata 0x82022e18
 static const float k_melee_prediction_tenth = 0.1f;

@@ -9,7 +9,7 @@
 // @address 0x50d228 network_configuration_parse_lobby_forge_max_players
 // @address 0x50d268 network_configuration_parse_lobby_coop_max_players
 // @address 0x3bc630 ?network_configuration_initialize_simulation_event_constants@@YAXXZ
-// @address 0x3bc890 ?network_configuration_initialize_simulation_entity_creation_constants@@YAXXZ
+// @tu0-address 0x3a6498 ?network_configuration_initialize_simulation_entity_creation_constants@@YAXXZ
 // @address 0x3bccf8 ?network_configuration_initialize_simulation_constants@@YAXXZ
 #include "cseries/crt_xdk.h"
 #include "math/real_math_types.h"

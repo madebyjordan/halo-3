@@ -99,7 +99,7 @@ struct s_network_session_host_owner;
 // @address 0x483a08 ?user_interface_get_session_game_mode@@YA?AW4e_session_game_mode@@XZ
 // @address 0x9c770 ?user_interface_squad_exists@@YA_NXZ
 // @address 0x3cb590 ?user_interface_game_settings_get_game_variant@@YAPBVc_game_variant@@XZ
-// @address 0x4942d0 user_interface_session_get_player_profile_summary
+// @tu0-address 0x211560 user_interface_session_get_player_profile_summary
 // @address 0x48fdc0 ?user_interface_create_new_squad@@YAXW4e_network_session_class@@@Z
 
 
@@ -120,7 +120,7 @@ bool user_interface_squad_exists(void)
   return result;
 }
 
-// @address 0x4942d0 user_interface_session_get_player_profile_summary
+// @tu0-address 0x211560 user_interface_session_get_player_profile_summary
 
 bool user_interface_session_get_player_profile_summary(e_controller_index controller_index,
     s_player_profile_summary *out)
@@ -151,7 +151,7 @@ bool user_interface_session_get_player_profile_summary(e_controller_index contro
         {
           if (out != 0)
           {
-            // match: 0x4942d0: lets the five player_data loads issue before the stores to out; without it each lwz waits on the previous stw
+            // match: 0x211560: lets the five player_data loads issue before the stores to out; without it each lwz waits on the previous stw
             s_player_profile_summary *__restrict o = out;
             o->global_rank = player_data->host.global_rank;
             o->global_grade = player_data->host.global_grade;

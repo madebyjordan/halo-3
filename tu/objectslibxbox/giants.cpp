@@ -224,7 +224,7 @@ bool giant_new(long giant_index, struct object_placement_data *placement, bool *
     return true;
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_giant_active_interpolation_time = 1.0f;
 // @address 0x374080 ?giant_update@@YA_NJ@Z
 bool giant_update(long giant_index)

@@ -214,7 +214,7 @@ static __forceinline void hash_table_set_functions(s_hash_table *table, unsigned
 typedef void (*field_proc_t)(void *field);
 /* Ordering predicate: true when a sorts before b (by the word at +8 descending, then by the byte at +0 ascending). */
 // @address 0x1201f14 g_game_allegiance_globals
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 // @address 0x3b0c4 k_real_math_identity_matrix_storage
 
 
@@ -2178,7 +2178,7 @@ extern "C" bool ai_test_short_line_of_sight(long actor_index, long ignore_object
 }
 
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_ai_sense_ray_weight = 1.0f;
 // @rdata 0x82022728
 static const float k_ai_avoidance_ray_weight = 0.7f;

@@ -123,9 +123,9 @@ extern "C" {
 const float k_random_word_normalization = 0.000015259022f;
 }
 #endif
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 // @address 0x12020d8 g_first_person_weapon_data
-// @address 0x23124 k_real_constant_pool
+// @address 0x222ec k_real_constant_pool
 // @address 0x1201fdc g_static_lighting_effect_attachments
 // @address 0x1201f0c g_director_globals
 // @address 0xa09f50 g_visibility_globals

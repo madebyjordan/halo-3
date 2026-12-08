@@ -54,7 +54,7 @@
 // @address 0x41efa8 ?online_stats_query_get_status@@YA?AW4e_online_stats_query_status@@J@Z
 // @address 0x41f020 ?online_stats_query_get_results@@YA_NJPAUs_online_stat_query_result@@@Z
 // @address 0x3dd370 ?network_leaderboard_update_writes_in_progress@@YAXXZ
-// @address 0x3dd518 network_leaderboard_get_property_id_by_statistic
+// @tu0-address 0x3c6f10 network_leaderboard_get_property_id_by_statistic
 // @address 0x3dd618 ?network_leaderboard_user_query_failed@@YAXJ@Z
 // @address 0x3dcbc0 ?network_leaderboard_build_user_stats@@YAXJPAUs_queried_player_statistics@@@Z
 // @address 0x3dd018 ?network_leaderboard_notify_user_stats_updated@@YAXJ@Z
@@ -979,7 +979,7 @@ extern "C" int network_leaderboard_get_property_id_by_statistic(int requested_st
     case _leaderboard_statistic_custom_games_won: return 25;
     case _leaderboard_statistic_first_game_played_date: return 26;
     case _leaderboard_statistic_last_game_played_date: return 27;
-    // match: 0x3dd518: without __assume(0), c2 emits the switch range check (cmplwi 16; bgtlr)
+    // match: 0x3c6f10: without __assume(0), c2 emits the switch range check (cmplwi 16; bgtlr)
     default: __assume(0);
     }
 }

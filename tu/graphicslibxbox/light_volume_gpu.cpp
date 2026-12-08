@@ -56,7 +56,7 @@ __declspec(thread) s_data_array *g_light_volume_gpu_row_data;
 // @address 0x1201fdc g_static_lighting_effect_attachments
 // @address 0x1201fe4 g_contrail_chain_data
 // @address 0x1201ff8 g_light_volume_location_data
-// @tu0-address 0x2251c k_light_volume_gpu_zero
+// @address 0x22578 k_light_volume_gpu_zero
 #include "gpu_particle/shader_slot_types.h"
 #include "rasterizer/c_rasterizer_constant_table_ref.h"
 #include "rasterizer/rasterizer_shader_definitions.h"

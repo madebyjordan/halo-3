@@ -128,7 +128,7 @@ static __forceinline void character_physics_phantom_info(c_havok_component *comp
 
 
 struct s_melee_clamp_data;
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 static __forceinline const real_vector3d &character_physics_init_zero() {
     return *global_zero_vector3d;
 }

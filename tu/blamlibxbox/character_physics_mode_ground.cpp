@@ -40,7 +40,7 @@
 #include "units/vehicle_counters.h"
 #include "math/real_math_constants.h"
 #include "physics/character_physics_ground_helpers.h"
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 
 
 class phys_shape;
@@ -436,9 +436,9 @@ static __forceinline void character_physics_mode_ground_get_normal(const c_havok
 static const float k_character_physics_mode_ground_minimum_surface_normal_dot = -0.002f;
 // @rdata 0x8202496c character_physics_mode_ground_epsilon
 static const float character_physics_mode_ground_epsilon = 0.0001f;
-// @rdata 0x82023124 character_physics_mode_ground_one
+// @rdata 0x820222ec character_physics_mode_ground_one
 static const float character_physics_mode_ground_one = 1.0f;
-// @tu0-rdata 0x8202251c character_physics_mode_ground_zero
+// @rdata 0x82022578 character_physics_mode_ground_zero
 static const float character_physics_mode_ground_zero = 0.0f;
 static __forceinline void character_physics_mode_ground_project_up(const real_vector3d *normal, float distance, real_vector3d *plane)
 {

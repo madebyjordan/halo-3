@@ -901,9 +901,9 @@ template<> void t_restricted_allocation_manager<1, static_cast<void (*)(void *)>
 
 // @address 0xab0e0 ?normalize3d@@YAMPATreal_vector3d@@@Z
 
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 // @address 0x3b08c k_real_math_origin3d
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float props_repulsion_one = 1.0f;
 
 static __forceinline real_vector3d *props_battle_direction(const real_point3d *from, const real_point3d *to, real_vector3d *direction)
@@ -1509,9 +1509,9 @@ bool prop_acknowledge(long actor_index, long prop_ref_index, bool p2)
     return result;
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float props_avoidance_one = 1.0f;
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float props_avoidance_zero = 0.0f;
 // @rdata 0x82024330
 static const float props_avoidance_three = 3.0f;

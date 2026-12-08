@@ -6,15 +6,14 @@ retail_va	dev_va	votes	pairs	symbol	offset	owner
 0x820058ae0	-	0	0	literal_140_0f	0	interfacelibxbox 360cache_release:c_player_profile.obj
 0x820058ae4	-	0	0	literal_110_0f	0	interfacelibxbox 360cache_release:c_player_profile.obj
 0x82021290	0x8205b698	0	0	??_C@_0P@GHFPNOJB@bad?5allocation?$AA@GGKCOIBI@	0	graphicslibxbox 360cache_release:rasterizer_textures_cache.obj
-0x8202251c	-	0	0	?visibility_projections_and_volumes_zero@@3MB	0	blamlibxbox 360cache_release:visibility_projections_and_volumes.obj
 0x8202a9e0	-	0	0	DAT_8202a9e0	0	blamlibxbox 360cache_release:animation_compute_orientations.obj
-0x820340a4	-	0	0	k_game_results_maximum_statistic	0	blamlibxbox 360cache_release:game_state.obj
+0x82039540	-	0	0	k_saved_film_sound_gain	0	blamlibxbox 360cache_release:saved_film.obj
 0x8204182c	-	1	1	??_7?$t_restricted_allocation_manager@$01$0A@$0A@$1?__tls_set_g_light_volume_system_allocator@@YAXPAX@Z@@6B@	0	blamlibxbox 360cache_release:light_volumes.obj
+0x820451f4	-	0	0	k_network_configuration_url_format	0	networkinglibxbox 360cache_release:network_configuration.obj
 0x820474c8	-	0	0	??_7c_simulation_slayer_engine_globals_definition@B@	0	networkinglibxbox 360cache_release:simulation_game_engine_slayer.obj
-0x8204e480	-	0	0	??_7c_controller_input_message@@6B@	0	interfacelibxbox 360cache_release:user_interface_messages.obj
-0x8204e480	-	0	0	??_7c_dialog_result_message@@6B@	0	interfacelibxbox 360cache_release:user_interface_messages.obj
-0x8204e480	-	0	0	??_7c_xenon_message@@6B@	0	interfacelibxbox 360cache_release:user_interface_messages.obj
-0x8204e480	0x820660d4	4	4	??_7c_message@@6B@	0	interfacelibxbox 360cache_release:user_interface_messages.obj
+0x82054138	-	0	0	??_7c_gui_screen_pregame_lobby_theater@@6B@	0	interfacelibxbox 360cache_release:gui_screen_pregame_lobby_theater.obj
+0x82055d28	-	0	0	??_7c_gui_screen_take_screenshot@@6B@	0	interfacelibxbox 360cache_release:gui_screen_take_screenshot.obj
+0x82055df0	-	0	0	??_7c_gui_screen_saved_film_snippet@@6B@	0	interfacelibxbox 360cache_release:gui_screen_take_screenshot.obj
 0x820561a8	-	1	1	??_C@_1BC@IACMHOGI@?$DM?$AAt?$AAi?$AAm?$AAe?$AA_?$AAh?$AAm?$AA?$AA?$AA@	0	interfacelibxbox 360cache_release:user_interface_global_text_parsers.obj
 0x82058370	-	1	1	??_7?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_tracking_data_allocator@@YAXPAX@Z@@6B@	0	ailibxbox 360cache_release:props.obj
 0x822f6fbc	0x822e0174	1	1	patterns	2378348	binkxenon:bitplane.obj
@@ -27,11 +26,13 @@ retail_va	dev_va	votes	pairs	symbol	offset	owner
 0x8272d077	0x82681163	0	0	?player_effects_enabled@@3_NA	0	blamlibxbox 360cache_release:player_effects.obj
 0x8279d450	0x84c62000	1	1	?k_aiming_interpolation_start_delta@@3MA	0	blamlibxbox 360cache_release:aiming_channel.obj
 0x827c5d30	0x8279d9c4	2	2	DAT_827c5d30	0	blamlibxbox 360cache_release:shell.obj
+0x8281be78	0x8286e1b0	1	1	?managed_user_globals@@3Us_managed_user_globals@@A	472	networkinglibxbox 360cache_release:logic_managed_user.obj
 0x82825548	-	0	0	?g_water_render_structure_part_indices@@3PAJA	0	graphicslibxbox 360cache_release:render_water.obj
 0x82825548	-	0	0	g_water_cluster_part_indices	0	graphicslibxbox 360cache_release:render_water.obj
 0x828368cc	-	0	0	g_command_buffer_device	0	graphicslibxbox 360cache_release:rasterizer_xenon_main.obj
 0x82897e18	0x8286cd2c	6	6	?global_script_context@@3Uai_script_context@@A	0	ailibxbox 360cache_release:ai_script.obj
 0x828c4688	-	0	0	g_rasterizer_viewport_offset	0	graphicslibxbox 360cache_release:rasterizer_render_targets.obj
 0x828c4713	-	0	0	g_main_render_force_default_tuning	0	blamlibxbox 360cache_release:main_render.obj
-0x83093268	0x82a68290	1	1	?g_simulation_catchup_bandwidth_limit@@3JA	0	networkinglibxbox 360cache_release:simulation_view.obj
-0x83093270	-	0	0	?g_qos_reply_manager_globals@@3Us_qos_reply_manager_globals@@A	0	networkinglibxbox 360cache_release:logic_qos_reply_manager.obj
+0x828c48b8	-	0	0	g_lens_flare_previous_frame_texture_flags	0	graphicslibxbox 360cache_release:render_lens_flares.obj
+0x831db514	0x82ac12d4	1	1	__mbctype_initialized	0	<common>
+0x82050be8	-	0	0	??_7c_main_menu_screen_widget@@6B@	0	interfacelibxbox 360cache_release:user_interface_window_manager.obj

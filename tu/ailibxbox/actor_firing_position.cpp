@@ -1587,7 +1587,7 @@ void firing_position_compute_line_of_sight(long actor_index, firing_position_eva
 static const float actor_firing_position_relocate_maximum_distance_squared = 3.402823466e+38F;
 // @rdata 0x8202496c
 static const float actor_firing_position_relocate_epsilon = 0.0001f;
-// @rdata 0x820227d4 pooled
+// @rdata 0x8202a6fc pooled
 static const float actor_firing_position_relocate_camo_transition_time = 4.0f;
 static __forceinline float actor_firing_position_relocate_normalize3d(real_vector3d *vector)
 {
@@ -3160,7 +3160,7 @@ static const float actor_firing_position_cornering_ray_length = 0.35f;
 static const float actor_firing_position_cornering_back_distance = 0.15f;
 // @rdata 0x820341bc
 static const float actor_firing_position_cornering_side_distance = 0.25f;
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float actor_firing_position_cornering_zero = 0.0f;
 static __forceinline float actor_firing_position_cornering_dot(const real_vector3d *a, const real_vector3d *b)
 {

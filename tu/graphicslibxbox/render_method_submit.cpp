@@ -261,7 +261,7 @@ static const s_render_method_binding_plan &render_method_submit_get_binding_plan
 }
 }
 
-// @address 0x23124 k_real_constant_pool
+// @address 0x222ec k_real_constant_pool
 // @address 0x76b8d0 g_geometry_globals
 // @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
 // @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A

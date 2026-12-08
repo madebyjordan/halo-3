@@ -1235,8 +1235,8 @@ extern "C" void game_state_close_save_files(void)
 // Shipped-image .rdata word at 0x340a4: the 32767 bound game_results_clamp_high loads.
 // Hosted in this TU (which never reads it): a same-TU visible initializer folds the clamp's
 // .rdata load into `li r11, 32767` plus a stack spill; the load must survive.
-// @tu0-rdata 0x820340a4..0x820340a8
-// @tu0-address 0x340a4 k_game_results_maximum_statistic
+// @rdata 0x820346a4..0x820346a4
+// @address 0x346a4 k_game_results_maximum_statistic
 const long k_game_results_maximum_statistic = 32767;
 // @rdata-end
 

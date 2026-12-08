@@ -272,7 +272,7 @@ void leaf_system_cleanup(long leaf_system_index, float delta)
     }
 }
 
-// @tu0-rdata 0x8202251c 4
+// @rdata 0x82022578 4
 static const float k_leaf_lighting_zero = 0.0f;
 
 // @address 0x381a70 ?leaf_system_sample_lighting@@YAXJ@Z

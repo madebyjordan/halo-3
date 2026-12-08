@@ -931,7 +931,7 @@ void c_animation_channel::get_motion_data(real_vector3d *vector, float *__restri
     }
 }
 
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 // @address 0x310ec0 ?get_motion_offsets@c_animation_channel@@QBAXPATreal_vector3d@@PAM@Z
 // match: 0x310ec0: pointer __restrict qualifier prevents alias reload
 void c_animation_channel::get_motion_offsets(union real_vector3d * __restrict translation, float * __restrict yaw) const
@@ -953,9 +953,9 @@ void c_animation_channel::get_motion_offsets(union real_vector3d * __restrict tr
 
 // @rdata 0x820341bc animation_channel_default_blend
 static const float animation_channel_default_blend = 0.25f;
-// @rdata 0x82023124 animation_channel_blend_one
+// @rdata 0x820222ec animation_channel_blend_one
 static const float animation_channel_blend_one = 1.0f;
-// @tu0-rdata 0x8202251c animation_channel_blend_zero
+// @rdata 0x82022578 animation_channel_blend_zero
 static const float animation_channel_blend_zero = 0.0f;
 // @address 0x7e9914 ?s_real_one@?1??import_real@?$t_short_fixed@$0N@@@QAAXM@Z@4MB
 // @address 0x7e9918 ??_B?1??import_real@?$t_short_fixed@$0N@@@QAAXM@Z@51

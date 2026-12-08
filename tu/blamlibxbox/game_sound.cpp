@@ -2666,9 +2666,9 @@ void update_potentially_audible_looping_sound(long looping_sound_index)
     }
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_azimuth_one = 1.0f;
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_azimuth_zero = 0.0f;
 // @rdata 0x82024a28
 static const float k_azimuth_two_pi = 6.2831855f;

@@ -585,7 +585,7 @@ bool water_physics_model_new(long object_index, s_water_physics_model *model)
     return result;
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_water_physics_update_one = 1.0f;
 // @rdata 0x820228ac
 static const float k_water_physics_update_density_delay = 10.0f;

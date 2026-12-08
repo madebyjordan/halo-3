@@ -301,7 +301,7 @@ struct g_game_results_globals g_game_results_globals;
 c_game_results g_current_game_results;
 
 // @address 0x343e0 ?g_game_results_medal_info@@3QBUs_medal_info@@B
-// @tu0-rdata 0x82033de0..0x820340a4
+// @rdata 0x820343e0..0x820346a4
 const s_medal_info g_game_results_medal_info[58] = {
     { 0, 2, 0 }, // 0
     { 0, 1, 0 }, // 1

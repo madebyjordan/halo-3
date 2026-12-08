@@ -797,13 +797,13 @@ void c_territories_engine::player_killed_player(
 }
 
 struct s_game_globals;
-// @rdata 0x820227d4 4
+// @rdata 0x8202a6fc 4
 static const float k_territories_navpoint_frequency = 4.0f;
 // @rdata 0x820221b8 4
 static const float k_territories_navpoint_maximum = 0.95f;
-// @tu0-rdata 0x8202251c 4
+// @rdata 0x82022578 4
 static const float k_territories_navpoint_zero = 0.0f;
-// @rdata 0x82023124 4
+// @rdata 0x820222ec 4
 static const float k_territories_navpoint_one = 1.0f;
 static __forceinline const float &territories_navpoint_get_one() { return k_territories_navpoint_one; }
 static __forceinline void territories_navpoint_point_from_line(const real_point3d *point, const real_vector3d *vector, float t,

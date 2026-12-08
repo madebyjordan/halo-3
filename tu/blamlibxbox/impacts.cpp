@@ -1730,7 +1730,7 @@ static const float k_impact_minimum_rolling_speed = 0.05f;
 static const float k_impact_vehicle_maximum_rolling_speed = 7.0f;
 // @rdata 0x82022e1c
 static const float k_impact_maximum_rolling_speed = 0.5f;
-// @rdata 0x820227d4
+// @rdata 0x8202a6fc
 static const float k_impact_maximum_sliding_speed = 4.0f;
 // @rdata 0x820266e0
 static const float k_impact_vehicle_rolling_speed_ratio = 8.0f;

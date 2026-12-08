@@ -358,11 +358,11 @@ float c_gui_screen_terminal::get_scroll_rate() const
     return k_terminal_scroll_rates[index];
 }
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_terminal_zero = 0.0f;
 // @rdata 0x82029ca4
 static const float k_terminal_facing_cosine = 0.70710677f;
-// @rdata 0x820227d4 pooled
+// @rdata 0x8202a6fc pooled
 static const float k_terminal_player_distance_squared = 4.0f;
 
 static __forceinline void device_terminals_direction(const real_point3d *position, const real_point3d *origin, real_vector3d *direction)
@@ -538,7 +538,7 @@ static __forceinline void device_terminals_screen_set_final_state(c_gui_screen_t
     }
 }
 
-// @rdata 0x820227d4 pooled
+// @rdata 0x8202a6fc pooled
 static const float device_terminals_activation_seconds = 4.0f;
 // @rdata 0x82022c68
 static const float device_terminals_seek_seconds = 2.5f;

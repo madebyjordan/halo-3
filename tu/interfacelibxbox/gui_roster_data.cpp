@@ -600,7 +600,7 @@ long gui_roster_data_compare_squad_rows(const c_gui_roster_data::s_player_row *a
 }
 
 extern "C" {
-// @address 0x5042a8 gui_roster_data_compare_group_rows
+// @tu0-address 0x4ea578 gui_roster_data_compare_group_rows
 long gui_roster_data_compare_group_rows(const c_gui_roster_data::s_player_row *a, const c_gui_roster_data::s_player_row *b)
 {
     long result = 0;

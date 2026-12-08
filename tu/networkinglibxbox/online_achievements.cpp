@@ -224,8 +224,8 @@ unsigned long c_achievement_write_overlapped_task::start(void *overlapped)
     return 0;
 }
 
-// @address 0x44c6c ??_7c_achievements_enumerate_overlapped_task@@6B@
-// @address 0x44c90 ??_7c_achievement_write_overlapped_task@@6B@
+// @tu0-address 0x4462c ??_7c_achievements_enumerate_overlapped_task@@6B@
+// @tu0-address 0x44650 ??_7c_achievement_write_overlapped_task@@6B@
 
 void achievements_initialize(void)
 {

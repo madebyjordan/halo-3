@@ -1316,7 +1316,7 @@ extern "C" long rasterizer_text_allocate_and_upload_glyph(
     return hardware_character_index;
 }
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_rasterizer_text_zero = 0.0f;
 static __forceinline real_vector2d rasterizer_text_get_aspect_ratio_scaling()
 {

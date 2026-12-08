@@ -144,9 +144,9 @@ void actor_look_affect_movement(long actor_index)
     }
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float actor_looking_friendly_interest = 1.0f;
-// @rdata 0x820227d4
+// @rdata 0x8202a6fc
 static const float actor_looking_interest_distance = 4.0f;
 static __forceinline short actor_looking_player_index_get(long player)
 {

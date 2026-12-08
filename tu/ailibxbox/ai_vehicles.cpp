@@ -69,7 +69,7 @@ static const float k_ai_vehicle_maximum_pickup_speed_squared = 0.25f;
 static const float k_ai_vehicle_seat_close_distance = 1.1f;
 // @rdata 0x82022570
 static const float k_ai_vehicle_seat_can_enter_dot = 0.6f;
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_ai_vehicle_seat_zero = 0.0f;
 // @rdata 0x82022e14
 static const float k_ai_vehicle_seat_aligned_distance = 0.4f;

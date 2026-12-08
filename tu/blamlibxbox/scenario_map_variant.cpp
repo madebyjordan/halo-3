@@ -139,7 +139,7 @@ struct s_datum;
 #define SCENARIO_MAP_VARIANT_QUOTA_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define SCENARIO_MAP_VARIANT_QUOTA_MIN(a, b) ((a) < (b) ? (a) : (b))
 struct cache_file_tag_instance;
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 struct s_network_http_request_hash;
 
 

@@ -3,8 +3,8 @@
 #include "sound/game_sound_globals.h"
 // @address 0x76b8d0 g_geometry_globals
 // @address 0x97040c g_saved_film_playback_tick
-// @address 0x23124 k_real_constant_pool
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x222ec k_real_constant_pool
+// @address 0x22578 k_real_zero_storage
 // @address 0x3b08c k_real_math_zero_vector_storage
 // @address 0x12020cc g_observer_globals
 // @address 0x1201f0c g_director_globals

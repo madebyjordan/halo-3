@@ -82,13 +82,13 @@ template<class t_point> void real_math_interpolate_points(const t_point *a, cons
 template void real_math_interpolate_points<real_point3d>(const real_point3d *, const real_point3d *, float, real_point3d *__restrict);
 
 extern "C" {
-// @address 0x23124 k_real_constant_pool
+// @address 0x222ec k_real_constant_pool
 #if !defined(_XBOX) || defined(__clang__)
 extern const float k_real_constant_pool[] = { 1.0f };
 #endif
-// @address 0x23124 k_real_constant_pool_one
-// @tu0-address 0x2251c k_real_zero_storage
-// @tu0-address 0x2251c k_real_constant_pool_zero
+// @address 0x222ec k_real_constant_pool_one
+// @address 0x22578 k_real_zero_storage
+// @address 0x22578 k_real_constant_pool_zero
 // @address 0x76b848 k_two_pi_global
 float k_two_pi_global = 6.28318530717958647692f;
 // @address 0x76b84c k_pi_global

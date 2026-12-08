@@ -46,7 +46,7 @@
 #include "units/giants.h"
 #include "units/unit_animation.h"
 
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 // @address 0x22e1c k_real_half_pool
 // @address 0x3b08c k_real_math_zero_vector3d_storage
 // @flags /TP /O2 /Oc /Ob1

@@ -112,7 +112,7 @@ static __forceinline bool gui_screen_main_menu_widget_handle_dialog_result(const
 }
 
 
-// @address 0x23124 k_real_constant_pool
+// @address 0x222ec k_real_constant_pool
 // @address 0x119cb88 g_controller_globals
 
 // @address 0x4c0218 ?post_initialize@c_main_menu_screen_widget@@UAAXXZ

@@ -1252,7 +1252,7 @@ bool player_aim_projectile(long player_index, const s_aim_assist_targeting_resul
 
 
 
-// @rdata 0x82023124 4
+// @rdata 0x820222ec 4
 static const float aim_assist_one = 1.0f;
 // @rdata 0x82022c18 4
 static const float aim_assist_maximum_lead_distance = 15.0f;

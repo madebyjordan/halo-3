@@ -65,7 +65,7 @@ bool biped_posture_activate(long object_index)
 
 
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float biped_posture_disabled_interpolation_time = 0.0f;
 
 static __forceinline mover_datum *posture_object_datum_get(long index) {

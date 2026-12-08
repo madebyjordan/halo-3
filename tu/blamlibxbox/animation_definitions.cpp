@@ -5,7 +5,7 @@
 #include "cache/cache_file_tag_resource_runtime_interface.h"
 #include "animations/animation_definition_storage.h"
 // @address 0x76b8d0 g_geometry_globals
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 // @address 0x3b0a4 k_real_math_identity_orientation_storage
 // @address 0x3b0c4 k_real_math_identity_matrix_storage
 #include "memory/tls_globals.h"

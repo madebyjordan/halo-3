@@ -396,7 +396,7 @@ void havok_proxies_apply_hard_key_frame(const phys_vec4 &next_position, const ph
     rigid_body->set_angular_velocity(angular_velocity);
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float havok_proxies_normalize_one = 1.0f;
 // @rdata 0x8202496c
 static const float havok_proxies_normalize_epsilon = 0.0001f;

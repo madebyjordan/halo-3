@@ -401,7 +401,7 @@ static __forceinline long simulation_game_action_breakable_group_count(long bsp_
 // @address 0x3c13d0 ?simulation_action_damage_section_response@@YAXJJJW4e_damage_section_response_type@@@Z
 
 // @address 0x3b0c4 k_real_math_identity_matrix_storage
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 // @address 0x22894 k_simulation_object_interpolation_constant_pool
 
 

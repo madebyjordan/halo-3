@@ -70,7 +70,7 @@ struct s_postprocess_color_settings {
 // @address 0x17fda0 rasterizer_set_alpha_test_enabled
 // @address 0x7e6bf8 g_rasterizer_sampler_filter_modes
 // @address 0x1a5df8 rasterizer_device_set_sampler_filter_modes
-// @address 0x23124 k_postprocess_real_constants
+// @address 0x222ec k_postprocess_real_constants
 // @address 0x8e6760 g_postprocess_exposure_offset
 // @address 0x85843c g_player_render_tuning
 // @address 0x8e6740 g_rasterizer_distortion_visible

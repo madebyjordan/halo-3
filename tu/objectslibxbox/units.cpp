@@ -6613,7 +6613,7 @@ extern "C" void unit_clamp_point_to_physics_shape(long object_index, real_point3
 }
 
 
-// @rdata 0x820227d4
+// @rdata 0x8202a6fc
 static const float k_unit_died_camouflage_duration = 4.0f;
 static __forceinline long unit_died_seconds_to_ticks(long seconds)
 {
@@ -7998,7 +7998,7 @@ bool unit_add_weapon_to_inventory(long unit_index, long object_index, e_weapon_a
 
 // match: noalias declaration preserves caller live registers
 
-// @rdata 0x820227d4
+// @rdata 0x8202a6fc
 static const float units_toss_maximum_speed = 4.0f;
 
 static __forceinline long units_toss_accepted_physics_object(long object_index)

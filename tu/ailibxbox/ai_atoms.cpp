@@ -1246,7 +1246,7 @@ bool swarm_to_start(long actor_index, long unit_index, cs_command *command, s_at
     return result;
 }
 
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_approach_zero = 0.0f;
 // @rdata 0x82022e14
 static const float k_approach_contact_distance = 0.4f;

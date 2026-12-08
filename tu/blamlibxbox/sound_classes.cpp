@@ -34,7 +34,7 @@
 // @address 0x20b7a0 ?sound_classes_dispose_from_old_map@@YAXXZ
 // @address 0x20b7b0 ?sound_classes_dispose@@YAXXZ
 // @address 0x20b9c0 ?sound_class_set_gain_db@@YAXPBDUreal_decibel@@MJ@Z
-// @tu0-address 0x2251c k_sound_class_minimum_fade_time
+// @address 0x22578 k_sound_class_minimum_fade_time
 #if !defined(_XBOX) || defined(__clang__)
 const float k_sound_class_minimum_fade_time = 0.0f;
 #endif

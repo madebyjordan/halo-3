@@ -64,7 +64,7 @@
 #include "math/random_math_range.h"
 #include "objects/object_header_access.h"
 // @address 0x32f30 k_real_constants_minus_one
-// @address 0x23124 k_real_constant_pool
+// @address 0x222ec k_real_constant_pool
 // @address 0x8e6738 ?x_current_player_view@c_player_view@@1PAV1@A
 // @address 0x153f08 ?interpolate@?$c_editable_property_type_base@Treal_vector3d@@@@IBA?BTreal_vector3d@@M@Z
 // @address 0xbac50 ?datum_new@@YAJPAUs_data_array@@@Z
@@ -72,7 +72,7 @@
 // @address 0xbc528 ?object_try_and_get_and_verify_type@@YAPAXJK@Z
 
 // @address 0x8e6404 g_effect_budget_limits
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 
 // @address 0x11bcbf8 g_particle_emitter_type_created
 bool g_particle_emitter_type_created[4];

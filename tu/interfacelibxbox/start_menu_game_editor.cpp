@@ -14,7 +14,7 @@
 #include "interface/controller_inline.h"
 #include "scenario/scenario.h"
 // @flags /TP /O2 /Oc
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_real_zero_storage
 // @address 0x119cb88 g_controller_globals
 // @address 0x9900b8 ?g_level_globals@@3Us_levels_globals@@A
 #include "interface/c_gui_screen_widget.h"

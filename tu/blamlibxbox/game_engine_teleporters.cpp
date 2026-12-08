@@ -68,9 +68,9 @@ struct s_game_engine_globals;
 
 
 
-// @tu0-rdata 0x8202251c 4
+// @rdata 0x82022578 4
 static const float k_teleporter_zero = 0.0f;
-// @rdata 0x82023124 4
+// @rdata 0x820222ec 4
 static const float k_teleporter_one = 1.0f;
 
 

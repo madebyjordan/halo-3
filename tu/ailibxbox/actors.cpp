@@ -3151,7 +3151,7 @@ void actor_kill(long actor_index, bool killed_by_player, bool silent)
   }
 }
 
-// @tu0-rdata 0x8202251c 4
+// @rdata 0x82022578 4
 static const float k_actors_general_zero = 0.0f;
 // @rdata 0x82022e1c 4
 static const float k_actors_general_half = 0.5f;

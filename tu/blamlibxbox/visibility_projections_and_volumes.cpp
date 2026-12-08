@@ -226,7 +226,7 @@ static const float visibility_projections_and_volumes_minus_one = -1.0f;
 // visibility/visibility_projections_and_volumes.h; the namespace-scope static above is a different object
 const float visibility_projections_and_volumes_minus_one = -1.0f;
 #endif
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 const float visibility_projections_and_volumes_zero = 0.0f;
 static __forceinline real_plane3d *visibility_projections_and_volumes_plane(real_plane3d *plane, const real_point3d *point, const real_vector3d *normal)
 {

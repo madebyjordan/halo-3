@@ -1052,8 +1052,8 @@ const real_vector3d k_random_direction_table[1026] =
 #endif
 // @address 0x207358 ?random_math_initialize@@YAXXZ
 // @address 0x2073a8 ?generate_random_seed@@YAKXZ
-// @address 0x23124 k_real_constant_pool
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x222ec k_real_constant_pool
+// @address 0x22578 k_real_zero_storage
 
 // @address 0x8046c4 g_random_seed_use_count
 static long g_random_seed_use_count;

@@ -244,9 +244,9 @@ c_rasterizer_texture_ref g_albedo_buffer_source_texture;
 // @address 0x7dc030 g_normal_buffer_source_texture
 c_rasterizer_texture_ref g_normal_buffer_source_texture;
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_render_texture_camera_one = 1.0f;
-// @tu0-rdata 0x8202251c
+// @rdata 0x82022578
 static const float k_render_texture_camera_zero = 0.0f;
 
 static __forceinline void render_texture_camera_build_simple_lights(c_lights_view *lights)

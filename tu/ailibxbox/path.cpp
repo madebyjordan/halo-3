@@ -622,7 +622,7 @@ static __forceinline void path_begin_heap_insert(path_state *state, short node_i
     }
 }
 
-// @tu0-rdata 0x8202251c path_begin_zero
+// @rdata 0x82022578 path_begin_zero
 static const float path_begin_zero = 0.0f;
 // @rdata 0x820228ac path_begin_cost_scale
 static const float path_begin_cost_scale = 10.0f;

@@ -296,8 +296,8 @@ typedef char weapons_flat_view_size[(sizeof(weapons_unit_datum_flat_view) == siz
 
 
 
-// @tu0-address 0x2251c k_weapon_pitch_throttling_constants
-// @tu0-address 0x2251c k_real_zero_storage
+// @address 0x22578 k_weapon_pitch_throttling_constants
+// @address 0x22578 k_real_zero_storage
 
 /* game time (tls game_time_globals) and game globals (tls tls_game_globals()): the fields these functions use */
 

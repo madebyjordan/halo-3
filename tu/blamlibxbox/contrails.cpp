@@ -922,7 +922,7 @@ extern "C" void contrail_create_profiles(c_contrail *contrail, unsigned long que
 
 // match: the canonical noalias declaration changes the accepted pulse schedule.
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_contrails_pulse_one = 1.0f;
 // @address 0x2cb448 ?pulse@c_contrail@@QAAXM_NPAVc_contrail_states@@@Z
 void c_contrail::pulse(float delta_time, bool force, c_contrail_states *states)

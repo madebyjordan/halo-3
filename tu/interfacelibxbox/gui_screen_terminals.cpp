@@ -156,7 +156,7 @@ float k_terminal_first_page_text_rate = 0.065f;
 
 // @rdata 0x82022894
 static const float k_gui_screen_terminals_text_rate = 0.05f;
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_gui_screen_terminals_one = 1.0f;
 
 static const wchar_t *next_newline(const wchar_t *string, const wchar_t *current, short length)

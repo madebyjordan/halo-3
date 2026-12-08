@@ -71,7 +71,7 @@ bool c_facial_animation_channel::facial_animation_in_progress() const
 }
 
 
-// @tu0-address 0x2251c g_real_constant_pool_zero
+// @address 0x22578 g_real_constant_pool_zero
 
 // @address 0x313990 ?apply_gesture_orientations@c_facial_animation_channel@@IAAXPBUrender_model_definition@@MJJPBV?$c_static_flags@$0PP@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z
 void c_facial_animation_channel::apply_gesture_orientations(const render_model_definition *model, float weight, long positive_frame,

@@ -62,9 +62,9 @@ static const float k_vault_score_numerator = 3.0f;
 static const float k_vault_score_scale = 2.0f;
 // @rdata 0x82021784 k_vault_initial_score
 static const float k_vault_initial_score = FLT_MAX;
-// @tu0-rdata 0x8202251c k_vault_score_zero
+// @rdata 0x82022578 k_vault_score_zero
 static const float k_vault_score_zero = 0.0f;
-// @rdata 0x82023124 k_vault_score_one
+// @rdata 0x820222ec k_vault_score_one
 static const float k_vault_score_one = 1.0f;
 // @rdata 0x820221b8 k_vault_marker_vertical_threshold
 static const float k_vault_marker_vertical_threshold = 0.95f;

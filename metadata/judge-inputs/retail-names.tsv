@@ -6371,7 +6371,6 @@ rva	size	method	refs	dev_va	dev_size	name	demangled	lib	obj	aliases
 0x3bb320	196	callee	-	0x82419898	212	?gamer_grant_achievement@@YAXW4e_controller_index@@W4e_achievement@@@Z	gamer_grant_achievement	networkinglibxbox 360cache_release	online_achievements.obj	
 0x3bb3e8	4680	haiku	-	0x82428dc8	3104	?network_configuration_initialize_private@@YAX_N@Z	?network_configuration_initialize_private@@YAX_N@Z	networkinglibxbox 360cache_play	network_configuration.obj	
 0x3bc630	608	haiku	-	0x824299e8	576	?network_configuration_initialize_simulation_event_constants@@YAXXZ	?network_configuration_initialize_simulation_event_constants@@YAXXZ	networkinglibxbox 360cache_play	network_configuration.obj	
-0x3bc890	220	haiku	-	0x82429c28	216	?network_configuration_initialize_simulation_entity_creation_constants@@YAXXZ	?network_configuration_initialize_simulation_entity_creation_constants@@YAXXZ	networkinglibxbox 360cache_play	network_configuration.obj	
 0x3bc978	896	haiku	-	0x82429d00	856	?network_configuration_initialize_simulation_entity_update_constants@@YAXXZ	?network_configuration_initialize_simulation_entity_update_constants@@YAXXZ	networkinglibxbox 360cache_play	network_configuration.obj	
 0x3bccf8	460	haiku	-	0x8242a058	400	?network_configuration_initialize_simulation_constants@@YAXXZ	?network_configuration_initialize_simulation_constants@@YAXXZ	networkinglibxbox 360cache_play	network_configuration.obj	
 0x3bcec8	1848	haiku	-	0x8242a1e8	1360	?network_configuration_initialize_observer_constants@@YAXXZ	?network_configuration_initialize_observer_constants@@YAXXZ	networkinglibxbox 360cache_play	network_configuration.obj	
@@ -6682,7 +6681,6 @@ rva	size	method	refs	dev_va	dev_size	name	demangled	lib	obj	aliases
 0x3dd018	148	callee	-	0x8245bdc0	100	?network_leaderboard_notify_user_stats_updated@@YAXJ@Z	network_leaderboard_notify_user_stats_updated	CIL library: CIL module		
 0x3dd0b0	700	caller	-	0x8245be28	740	?network_leaderboard_get_results@@YAXJ@Z	network_leaderboard_get_results	CIL library: CIL module		
 0x3dd370	420	calls+shape	-	0x8245c110	420	?network_leaderboard_update_writes_in_progress@@YAXXZ	network_leaderboard_update_writes_in_progress	CIL library: CIL module		
-0x3dd518	232	callee	-	0x8245c2b8	232	?network_leaderboard_get_property_id_by_statistic@@YA?AW4e_online_property_id@@W4e_leaderboard_statistic@@@Z	network_leaderboard_get_property_id_by_statistic	CIL library: CIL module		
 0x3dd618	200	callee	-	0x8245c3a0	152	?network_leaderboard_user_query_failed@@YAXJ@Z	network_leaderboard_user_query_failed	CIL library: CIL module		
 0x3dd7d0	928	loose	-	0x82423430	928	?squad_status_verify@@YA_NPBUs_network_squad_status_data@@@Z	squad_status_verify	networkinglibxbox 360cache_release	network_game_definitions.obj	
 0x3ddb70	2144	order	-	0x824237d0	1752	?squad_status_encode@@YAXPAVc_bitstream@@PBUs_network_squad_status_data@@@Z	squad_status_encode	networkinglibxbox 360cache_release	network_game_definitions.obj	

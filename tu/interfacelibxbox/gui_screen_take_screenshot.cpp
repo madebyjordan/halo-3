@@ -70,7 +70,7 @@ extern "C" {
 // @address 0x508c4 k_magic_string_difficulty
 // @address 0x5099c k_game_details_tag_campaign_name
 // @address 0x509dc k_magic_string_map_name
-// @rdata 0x82056b04..0x82056b28
+// @tu0-rdata 0x82055d04..0x82055d28
 // @address 0x56b04 k_magic_string_date
 const wchar_t k_magic_string_date[] = {
     '<', 't', 'i', 'm', 'e', 's', 't', 'a', 'm', 'p', '-', 'i', 'n', 'f', 'o', 0, 0, 0

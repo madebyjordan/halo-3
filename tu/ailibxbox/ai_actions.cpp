@@ -1029,7 +1029,7 @@ struct character_vitality_properties;
 
 // @rdata 0x82021784
 static const float k_ai_actions_resurrection_max_distance = 3.402823466e+38f;
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float k_ai_actions_resurrection_search_radius = 1.0f;
 
 static __forceinline long ai_actions_resurrection_weapon_get(long unit_index, short inventory_index)

@@ -1,5 +1,7 @@
 rva	size	method	refs	dev_va	dev_size	name	demangled	lib	obj	aliases
 0x2ee200	144	order	-	0x822d9818	132	?team_is_enemy@c_juggernaut_engine@@UBA_NW4e_game_team@@0@Z	c_juggernaut_engine::team_is_enemy	blamlibxbox 360cache_release	game_engine_juggernaut.obj	
+0x3a6498	220	haiku	-	0x82429c28	216	?network_configuration_initialize_simulation_entity_creation_constants@@YAXXZ	?network_configuration_initialize_simulation_entity_creation_constants@@YAXXZ	networkinglibxbox 360cache_play	network_configuration.obj	
+0x3c6f10	232	callee	-	0x8245c2b8	232	?network_leaderboard_get_property_id_by_statistic@@YA?AW4e_online_property_id@@W4e_leaderboard_statistic@@@Z	network_leaderboard_get_property_id_by_statistic	CIL library: CIL module		
 0x3ece18	56	loose	-	0x824738e0	56	?get_qos_status@c_squad_session_qos_reply_manager@@MAA_NPAUs_network_squad_status_data@@@Z	c_squad_session_qos_reply_manager::get_qos_status	networkinglibxbox 360cache_release	logic_qos_reply_manager.obj	
 0x4a4a20	608	order	-	0x823ef070	472	?success@c_profile_read_overlapped_task@@UAAXK@Z	c_profile_read_overlapped_task::success	interfacelibxbox 360cache_release	c_player_profile_storage.obj	
 0x4a4ef0	44	loose	-	0x823ef4b0	44	?complete@c_profile_write_overlapped_task@@UAAXXZ	c_profile_write_overlapped_task::complete	interfacelibxbox 360cache_release	c_player_profile_storage.obj	

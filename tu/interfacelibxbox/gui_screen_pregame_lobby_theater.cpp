@@ -51,7 +51,7 @@
 // @address 0x54e60 k_theater_map_name_tag
 // @address 0x54e88 k_theater_film_map_title_tag
 // @address 0x54eb0 k_theater_film_duration_tag
-// @rdata 0x82054e38..0x82054ee8
+// @tu0-rdata 0x82054084..0x82054138
 extern "C" {
 const wchar_t k_theater_film_name_tag[] = {
     '<', 'l', 'o', 'b', 'b', 'y', '-', 't', 'h', 'e', 'a', 't', 'e', 'r', '-', 'f', 'i', 'l', 'm', 0

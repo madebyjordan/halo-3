@@ -14045,7 +14045,7 @@ bool postcombat_behavior_perform(long actor_index, c_behavior_state *state)
 }
 
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float behavior_huddle_one = 1.0f;
 // @rdata 0x82024390
 static const float behavior_huddle_two = 2.0f;
@@ -14136,7 +14136,7 @@ bool behavior_huddle_perform(long actor_index, c_behavior_state *behavior_state,
     return result;
 }
 
-// @rdata 0x82023124
+// @rdata 0x820222ec
 static const float behavior_destination_height_offset = 1.0f;
 
 
