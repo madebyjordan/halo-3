@@ -44,6 +44,11 @@ struct s_gaze_ctx {
     bool has_enemy_area;       // general direction of enemy presence / objective pressure
     real_point3d enemy_area_pos;
     float positional;          // 0..1 personality: positional players pre-aim tighter and hold lanes longer
+    // The ways an enemy is likeliest to come into view from here, by the bot's picture of the match (the likeliest
+    // first, each with how much it counts against the first). None when it has no picture.
+    int watch_count;
+    real_point3d watch_pos[3];
+    float watch_weight[3];
 };
 
 struct s_bot_gaze_state {
@@ -105,9 +110,9 @@ static float gaze_natural_pitch(const real_point3d &eye, const real_point3d &tar
 static void gaze_pick_watch_lane(s_bot_gaze_state &st, const s_gaze_ctx &c, bool cover_peek)
 {
     const float k_probe = 18.0f;
-    float cand_yaw[10];
-    float cand_pitch[10];
-    float cand_bonus[10];
+    float cand_yaw[13];
+    float cand_pitch[13];
+    float cand_bonus[13];
     int n = 0;
 
     // 8 compass bearings offset slightly so bots don't all snap to identical cardinal angles.
@@ -135,6 +140,18 @@ static void gaze_pick_watch_lane(s_bot_gaze_state &st, const s_gaze_ctx &c, bool
             cand_yaw[n] = wrap_yaw(atan2f(dy, dx));
             cand_pitch[n] = gaze_natural_pitch(c.my_eye, c.enemy_area_pos, 0.45f, 0.45f);
             cand_bonus[n] = 1.0f;
+            n++;
+        }
+    }
+
+    // The ways in that its picture of the match says are worth watching: the likeliest counts nearly as much as
+    // somebody known to be there, the others less, so its eyes go between them and rest longest on the likeliest.
+    for (int i = 0; i < c.watch_count && i < 3; i++) {
+        float dx = c.watch_pos[i].x - c.my_eye.x, dy = c.watch_pos[i].y - c.my_eye.y;
+        if (dx * dx + dy * dy > 0.5f) {
+            cand_yaw[n] = wrap_yaw(atan2f(dy, dx));
+            cand_pitch[n] = gaze_natural_pitch(c.my_eye, c.watch_pos[i], 0.45f, 0.45f);
+            cand_bonus[n] = 0.5f + 0.8f * c.watch_weight[i];
             n++;
         }
     }
@@ -315,7 +332,23 @@ static bool bot_gaze_compute(const s_gaze_ctx &c, float *out_yaw, float *out_pit
         (c.has_threat || c.has_enemy_area))
     {
         st.glance_cooldown_tick = c.now_tick + 38 + (long)(bot_rand() % 38u);
-        const real_point3d &interest = c.has_threat ? c.threat_pos : c.enemy_area_pos;
+        // (With a picture of the match and nobody known to be anywhere in particular: one of the ways in worth
+        // watching, the likelier the oftener.)
+        int pick = -1;
+        if (!c.has_threat && c.watch_count > 0) {
+            float total = 0.0f;
+            for (int i = 0; i < c.watch_count && i < 3; i++)
+                total += c.watch_weight[i];
+            float r = bot_rand_float() * total;
+            for (int i = 0; i < c.watch_count && i < 3 && pick < 0; i++) {
+                r -= c.watch_weight[i];
+                if (r <= 0.0f)
+                    pick = i;
+            }
+            if (pick < 0)
+                pick = 0;
+        }
+        const real_point3d &interest = c.has_threat ? c.threat_pos : (pick >= 0) ? c.watch_pos[pick] : c.enemy_area_pos;
         float id = vec_dist_2d(c.my_pos, interest);
         if (id > 4.0f && id < 45.0f) {
             float iyaw = wrap_yaw(atan2f(interest.y - c.my_eye.y, interest.x - c.my_eye.x));

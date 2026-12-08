@@ -4030,6 +4030,8 @@ static bool bot_on_leg(const real_point3d &pos, int a, int b, float beside)
     return pos.z >= lo && pos.z <= hi;
 }
 
+#include "mp_bots_places.inl"
+
 // ---- Choosing between ways to get somewhere ----
 // Left to the shortest path, every bot takes the same way to the same place every time: all of them over the top of
 // the bridge, into the same guns, for the whole match. Players do not. Three things bend a bot's routes:
@@ -4062,6 +4064,8 @@ struct s_route_prefs {
     int avoid_count;     // parts of the map it means to keep clear of this time (where its own last lives ended)
     real_point3d avoid_pos[4];
     float avoid_weight[4];
+    const float *place_cost; // per place (mp_bots_places.inl): how much enemy it reckons can see into it (0: not asked)
+    float place_weight;      // ... and how much longer ground counts for each point of that
 };
 
 // Which danger memory a bot goes by.
@@ -4199,6 +4203,10 @@ static int nav_next_step(int start_node, int goal_node, float height_pref = 0.0f
                 float d2 = vec_dist_sq(g_nav.nodes[i].pos, prefs->avoid_pos[a]);
                 if (d2 < 9.0f * 9.0f)
                     w += prefs->avoid_weight[a] * (1.0f - sqrtf(d2) / 9.0f);
+            }
+            if (prefs->place_cost && g_places.ready && i < g_places.nav_count && g_places.of_node[i] < g_places.count) {
+                float seen = prefs->place_cost[g_places.of_node[i]];
+                w += prefs->place_weight * (seen > 2.0f ? 2.0f : seen);
             }
             if (prefs->who && bot_node_unreachable(prefs->who, i, prefs->now_tick))
                 w += 40.0f;
@@ -6232,6 +6240,7 @@ enum {
     _bot_ab_break = 262144,   // out of a fight it is well behind in while there is shield left, if cover is near (off: as before)
     _bot_ab_character = 524288, // each bot its own leanings, form and mood (mp_bots_character.inl; off: all alike, as before)
     _bot_ab_blade = 1048576,  // the sword by the game's own lunge rule: swing when the game gives the lunge (off: from 2.4 wu, as before)
+    _bot_ab_places = 2097152, // the map as places and a picture of where the enemy is (mp_bots_places.inl, mp_bots_picture.inl; off: as before)
 };
 
 static int bot_sim_ab_mask(void)
@@ -6392,7 +6401,8 @@ static const s_bot_hazard *find_threatening_hazard(const real_point3d &my_pos, c
 // A nearby waypoint the threat cannot see, to fall back to when hurt: close, not on the far side of the threat,
 // and a few steps along the waypoint graph from where the bot is (so it is somewhere it can actually get to).
 static bool find_cover_position(const real_point3d &my_pos, const real_point3d &threat_pos, int from_node,
-    int exclude_node, real_point3d *out_pos, int *out_node, const short *tried = 0, const real_point3d *keep_near = 0)
+    int exclude_node, real_point3d *out_pos, int *out_node, const short *tried = 0, const real_point3d *keep_near = 0,
+    const float *place_threat = 0)
 {
     // Waypoints within five steps of from_node.
     signed char steps[BOT_MAX_WAYPOINTS];
@@ -6462,6 +6472,12 @@ static bool find_cover_position(const real_point3d &my_pos, const real_point3d &
             float lost = vec_dist_2d(np, *keep_near) - vec_dist_2d(my_pos, *keep_near);
             if (lost > 0.0f)
                 score += lost * 0.9f;
+        }
+        // Out of this one's sight and into someone else's is no cover: what the bot reckons can see into the place
+        // the spot is in counts against it (mp_bots_picture.inl).
+        if (place_threat && g_places.ready && i < g_places.nav_count && g_places.of_node[i] < g_places.count) {
+            float seen = place_threat[g_places.of_node[i]];
+            score += 1.8f * (seen > 2.0f ? 2.0f : seen);
         }
         if (score >= best)
             continue;
@@ -7193,6 +7209,7 @@ static bool g_sim_round_over_logged = false;
 #include "mp_bots_combat.inl"
 #include "mp_bots_control.inl"
 #include "mp_bots_plan.inl"
+#include "mp_bots_picture.inl"
 #include "mp_bots_obj.inl"
 #include "mp_bots_lifts.inl"
 #include "mp_bots_gaze.inl"
@@ -7216,6 +7233,7 @@ static void bots_shared_tick(long now_tick, s_data_array *players)
     bool restarted = (now_tick < g_shared_tick);
     g_shared_tick = now_tick;
     nav_ensure_built(now_tick);
+    places_tick(now_tick);
     obj_update_roster(now_tick, players);
     {
         bool present[16], alive[16], is_bot[16];
@@ -7237,6 +7255,7 @@ static void bots_shared_tick(long now_tick, s_data_array *players)
     update_hazards(now_tick);
     danger_tick(now_tick);
     plan_scan_fights(now_tick);
+    picture_shared_tick(now_tick);
     game_sense_tick(now_tick);
     game_world_tick(now_tick);
     bot_control_tick(now_tick);
@@ -8282,6 +8301,11 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
     // or heard gunfire — NEVER omniscient live positions of unseen enemies!).
     bool has_enemy_area = false;
     real_point3d enemy_area_pos = my_pos;
+    // The ways an enemy is likeliest to come into view from where the bot stands, by its picture of the match
+    // (mp_bots_picture.inl): what its eyes go between while it waits or walks.
+    int pic_watch_count = 0;
+    real_point3d pic_watch_pos[4];
+    float pic_watch_weight[4];
     float enemy_area_dist = 1e30f;
     // The motion tracker. Nobody watches theirs all the time: the bot glances at it a few times a second, less
     // often in the middle of a fight, and goes by what it showed then.
@@ -8303,6 +8327,9 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
 
     const bool threat_sense = !bot_ab_off(player_absolute_index, _bot_ab_threat);
     const bool spread_sense = !bot_ab_off(player_absolute_index, _bot_ab_spread);
+    // The map as places, and a picture of where the enemy is, to decide by (mp_bots_places.inl, mp_bots_picture.inl).
+    const bool places_sense = !bot_ab_off(player_absolute_index, _bot_ab_places) && places_ready();
+    const int my_place = places_sense ? (int)g_pic_player_place[player_absolute_index & 15] : -1;
     // Whoever has just hit the bot, and whether that is someone other than the one it is fighting. (Bots shot from
     // the side while busy with someone else used to carry on as if nothing had happened, and die of it.)
     const bool answer_sense = !bot_ab_off(player_absolute_index, _bot_ab_break);
@@ -8407,8 +8434,10 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
         float score = dist;
         bool is_current = (other_handle == brain.target_player_index);
         bool weak = (eu->object.shield_vitality <= 0.30f);
-        // What it sees, its side knows (mp_bots_plan.inl).
+        // What it sees, its side knows (mp_bots_plan.inl), and it goes into its own picture (mp_bots_picture.inl).
         plan_note_sighting(g_obj_players[player_absolute_index & 15].side, (int)(other_handle & 0xFFFF), epos, now_tick, weak);
+        if (places_sense)
+            picture_note((int)(player_absolute_index & 15), (int)(other_handle & 0xFFFF), epos, now_tick, _pic_seen);
         s_bot_threat th;
         memset(&th, 0, sizeof(th));
         if (threat_sense) {
@@ -8497,6 +8526,8 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
     if (radar_read) {
         brain.radar_next_read_tick = now_tick +
             (best_enemy_unit ? 24 + (long)(bot_rand() % 26u) : 7 + (long)(bot_rand() % 9u));
+        if (radar_best_handle != NONE && places_sense)
+            picture_note((int)(player_absolute_index & 15), (int)(radar_best_handle & 0xFFFF), radar_best_pos, now_tick, _pic_tracker);
         if (radar_best_handle != NONE) {
             // A different player's dot at the spot the bot is already minding is the same business (several enemies
             // standing together: the nearest of them changes from glance to glance, and starting afresh each time
@@ -8623,6 +8654,18 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                     enemy_area_pos = heard_ea;
                     enemy_area_dist = vec_dist(my_pos, heard_ea);
                 }
+            }
+        }
+        // Nothing seen, heard or called out lately: where its picture says the enemy is likeliest to come into
+        // view from here. (That is where a player's eyes rest while he waits or walks.)
+        if (places_sense) {
+            picture_refresh((int)(player_absolute_index & 15), now_tick, my_pos, my_place);
+            pic_watch_count = picture_watch_list((int)(player_absolute_index & 15), my_place, my_pos, pic_watch_pos,
+                pic_watch_weight, 3);
+            if (!has_enemy_area && pic_watch_count > 0) {
+                has_enemy_area = true;
+                enemy_area_pos = pic_watch_pos[0];
+                enemy_area_dist = vec_dist(my_pos, pic_watch_pos[0]);
             }
         }
     }
@@ -9033,7 +9076,7 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                 need_crouch = false;
                 int from_node = nav_find_nearest_reachable(my_pos, me->unit_index, &brain, now_tick);
                 got_cover = find_cover_position(my_pos, brain.threat_pos, from_node, -1, &cover_pos, &cover_node, 0,
-                    keep_near);
+                    keep_near, places_sense ? g_pic_threat[player_absolute_index & 15] : 0);
             }
             if (got_cover && early_break && vec_dist_2d(my_pos, cover_pos) > 7.0f)
                 got_cover = false;
@@ -9192,7 +9235,8 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                         if (!repicked) {
                             repick_crouch = false;
                             repicked = find_cover_position(my_pos, brain.threat_pos, from_node, exposed ? brain.cover_node : -1,
-                                &cover_pos, &cover_node, brain.cover_tried, keep_near);
+                                &cover_pos, &cover_node, brain.cover_tried, keep_near,
+                                places_sense ? g_pic_threat[player_absolute_index & 15] : 0);
                         }
                     }
                     if (repicked) {
@@ -9498,6 +9542,27 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
     // ---- 3b. Unified Scored Intent Arbiter (mp_bots_intent.inl) ----
     // Prepare combat sub-options (high-ground fight spot & route-around approach), stand-in-area spot,
     // and patrol/guard/hold waypoint so every candidate competes cleanly in ONE utility arbiter.
+    // How far off it means to fight this one. The weapon says what is best; the kind of player it is says whether
+    // to go and get that. Someone holding a piece of ground, or patient by nature, with the enemy already inside
+    // the distance the weapon is good at, fights from where he stands and lets the enemy do the walking: closing in
+    // is giving up the ground he chose and whatever he chose it for. (Not from so far off that the shots are
+    // wasted, not to finish a man nearly down, and not with a hill or a flag to get to.)
+    float stand_ideal = wep_ideal;
+    bool stands_ground = false;
+    if (places_sense && best_enemy_unit && !holding_melee_only && !in_vehicle && !enemy_weak && !objective_focus &&
+        task.kind == _bot_task_none)
+    {
+        bool on_its_ground = (now_tick < brain.hold_until_tick && brain.hold_node >= 0 && brain.hold_node < g_nav.count &&
+            vec_dist_2d(my_pos, g_nav.nodes[brain.hold_node].pos) < 6.0f);
+        float patient_up = temper.patient > 0.0f ? temper.patient : 0.0f;
+        if ((on_its_ground || patient_up > 0.35f) &&
+            best_enemy_dist > wep_ideal && best_enemy_dist < wep_ideal * (1.45f + 0.75f * patient_up) &&
+            best_enemy_dist < wep_reach * 0.9f)
+        {
+            stand_ideal = best_enemy_dist;
+            stands_ground = true;
+        }
+    }
     real_point3d engage_target = best_enemy_unit ? enemy_pos : my_pos;
     bool engage_to_fight_spot = false;
     bool engage_approach_route = false;
@@ -9555,7 +9620,7 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
             float dz = my_pos.z - enemy_pos.z;
             bool keeping_height = (dz > 0.7f && best_enemy_dist < reach);
             bool keeping_spot = (now_tick < brain.hold_until_tick && brain.hold_node >= 0 && best_enemy_dist < reach);
-            float ideal = wep_ideal;
+            float ideal = stand_ideal;
             bool wants_closer = holding_melee_only ||
                 (enemy_weak && cur_shield > 0.35f && best_enemy_dist < 14.0f) ||
                 (best_enemy_dist > ideal + 1.8f && !keeping_height && !keeping_spot);
@@ -9660,6 +9725,12 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                 brain.hold_node = brain.goal_node;
                 // 7..15 seconds, half as long again for the most patient and half as long for the least
                 brain.hold_until_tick = now_tick + (long)((210.0f + (float)(bot_rand() % 240u)) * (1.0f + 0.25f * temper.patient));
+                // (Somewhere chosen to watch from by its picture of the match is worth a patient player's while
+                // for longer: up to about twice that. When the time is up it looks again, and may well stay.)
+                if (places_sense && temper.patient > 0.0f && task.kind == _bot_task_none)
+                    brain.hold_until_tick = now_tick + (long)((210.0f + (float)(bot_rand() % 240u)) * (1.0f + 0.9f * temper.patient));
+                else if (places_sense && task.kind == _bot_task_none)
+                    brain.hold_until_tick = now_tick + (long)((120.0f + (float)(bot_rand() % 150u)) * (1.0f + 0.5f * temper.patient));
                 if (task.kind == _bot_task_escort || task.shy)
                     brain.hold_until_tick = now_tick + 60 + (long)(bot_rand() % 60u);
                 else if (task.kind == _bot_task_guard)
@@ -9673,9 +9744,29 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                 tele_event(now_tick, player_absolute_index, "hold", brain.hold_node,
                     (long)(g_nav.nodes[brain.hold_node].vantage * 100.0f));
             } else {
-                if (brain.goal_node < 0 || brain.goal_node >= g_nav.count || arrived ||
-                    now_tick - brain.path_recalc_tick > 600)
+                s_pic_choice pick;
+                memset(&pick, 0, sizeof(pick));
+                bool repick = (brain.goal_node < 0 || brain.goal_node >= g_nav.count || arrived ||
+                    now_tick - brain.path_recalc_tick > 600);
+                // With nothing the game asks of it: by its picture of the match and the kind of player it is
+                // (mp_bots_picture.inl). Otherwise, and until the map's places are made, as before.
+                if (repick && places_sense)
+                    picture_pick_over((int)(player_absolute_index & 15), now_tick, arrived);
+                const bool at_ledge = (now_tick - brain.edge_stop_tick <= 45 && now_tick >= brain.edge_stop_tick);
+                if (repick && places_sense && !task_roam && task.kind == _bot_task_none && !in_vehicle && !at_ledge &&
+                    picture_choose((int)(player_absolute_index & 15), now_tick,
+                        nav_find_nearest_reachable(my_pos, me->unit_index, &brain, now_tick), temper, brain.positional,
+                        wep_ideal, team_game, &pick))
                 {
+                    brain.goal_node = pick.node;
+                    brain.path_recalc_tick = now_tick;
+                    brain.route_tick = 0;
+                    // (Chose to be where it already is: then it stays a while, and does not choose again next tick.)
+                    brain.hold_on_arrival = pick.hold || (vec_dist_2d(my_pos, g_nav.nodes[pick.node].pos) < 1.8f &&
+                        fabsf(my_pos.z - g_nav.nodes[pick.node].pos.z) < 1.0f);
+                    tele_event(now_tick, player_absolute_index, pick.kept ? "keep" : "goto", (long)pick.place * 10 + (pick.hold ? 1 : 0),
+                        (long)(pick.shoot * 100.0f) * 1000 + (long)(clampf(pick.near, 0.0f, 9.0f) * 100.0f));
+                } else if (repick) {
                     int best_pick = (int)(bot_rand() % (unsigned int)g_nav.count);
                     if (task_roam && roam_pool_count == 0) {
                         int near_post = nav_find_nearest(task.pos);
@@ -9782,6 +9873,12 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                     brain.hold_on_arrival = task_roam || (g_nav.vantage_ready && likes_high_ground &&
                         g_nav.nodes[best_pick].vantage >= g_nav.vantage_good * (0.75f - 0.15f * (temper.patient > 0.0f ? temper.patient : 0.0f)) &&
                         bot_rand_float() < 0.30f + 0.60f * brain.positional);
+                    // (Only a few steps back from a ledge: in three seconds it looks again, and goes on to where
+                    // it meant to go.)
+                    if (at_ledge && places_sense && !task_roam && task.kind == _bot_task_none) {
+                        brain.path_recalc_tick = now_tick - 510;
+                        brain.hold_on_arrival = false;
+                    }
                 }
                 roam_target = g_nav.nodes[brain.goal_node].pos;
                 roam_ready = true;
@@ -10108,6 +10205,12 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                 prefs.who = &brain;
                 prefs.avoid_count = (running_to_cover || bot_ab_off(player_absolute_index, _bot_ab_adapt)) ? 0
                     : bot_adapt_marks((int)player_absolute_index, now_tick, prefs.avoid_pos, prefs.avoid_weight);
+                // Ground it reckons the enemy can see into counts as longer: hardly at all for the bold, who go
+                // straight at them, a good deal for the careful and for those who like to come round the side.
+                // (Not once the fight is on: then the way is to him, or away from him.)
+                prefs.place_cost = (places_sense && !best_enemy_unit) ? g_pic_threat[player_absolute_index & 15] : 0;
+                prefs.place_weight = clampf(0.45f - 0.45f * temper.bold + (temper.flank > 0.0f ? 1.3f : 0.6f) * temper.flank,
+                    0.0f, 1.8f);
                 bool bend = !bot_ab_off(player_absolute_index, _bot_ab_routes);
                 int first = (my_wp == dst_wp) ? my_wp : nav_next_step(my_wp, dst_wp, height_pref, bend ? &prefs : 0);
                 brain.route_state = (first >= 0) ? 1 : 3;
@@ -10227,6 +10330,7 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
                         brain.route_len = 1;
                     } else if (mode == _bot_mode_roam) {
                         brain.goal_node = -1;
+                        picture_goal_no_way((int)(player_absolute_index & 15));
                     } else if (mode == _bot_mode_chase && radar_hunt) {
                         // No way to where the dot is.
                         brain.radar_ignore_player = brain.radar_player;
@@ -10841,12 +10945,17 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
         } else if (brain.guard_alert) {
             gc.has_threat = true;
             gc.threat_pos = brain.guard_alert_pos;
-        } else if (brain.has_last_known_enemy && now_tick - brain.target_lost_tick <= 240) {
+        } else if (brain.has_last_known_enemy && now_tick - brain.target_lost_tick <= (pic_watch_count > 0 ? 120 : 240)) {
             gc.has_threat = true;
             gc.threat_pos = brain.last_known_enemy_pos;
         }
         gc.has_enemy_area = has_enemy_area;
         gc.enemy_area_pos = enemy_area_pos;
+        gc.watch_count = pic_watch_count;
+        for (int i = 0; i < pic_watch_count && i < 3; i++) {
+            gc.watch_pos[i] = pic_watch_pos[i];
+            gc.watch_weight[i] = pic_watch_weight[i];
+        }
         gc.positional = brain.positional;
         bot_gaze_compute(gc, &desired_yaw, &desired_pitch);
     }
@@ -11156,7 +11265,7 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
         bool press = (enemy_weak && !i_am_weak &&
             (cur_shield > 0.35f - 0.12f * temper.bold || best_enemy_unit->object.shield_vitality < cur_shield) &&
             best_enemy_dist < 14.0f + 4.0f * temper.bold);
-        float ideal_dist = wep_ideal;
+        float ideal_dist = stand_ideal;
         float strafe_scale = brain.strafe_active ? 1.0f : 0.25f;
         bool back_smack_chance = (!in_vehicle && best_threat.vehicle == NONE && best_threat.facing < -0.50f &&
             best_enemy_dist < 3.6f && !i_am_weak && (!wep_use.headshot_through_shields || best_enemy_dist < 2.2f));
@@ -13002,14 +13111,17 @@ extern "C" bool port_bot_ai_generate_action(long player_absolute_index, void *ou
             // fell, why it put the objective or the fight first, retreating, holding a spot, its side's urgency.
             char line2[320];
             csnzprintf(line2, sizeof(line2),
-                "botsim S2 t=%ld p=%ld tx=%ld ty=%ld tz=%ld nx=%ld ny=%ld nz=%ld nav=%d rs=%d ug=%ld fw=%d ret=%d hold=%d urg=%d cut=%d plan=%d veh=%ld\n",
+                "botsim S2 t=%ld p=%ld tx=%ld ty=%ld tz=%ld nx=%ld ny=%ld nz=%ld nav=%d rs=%d ug=%ld fw=%d ret=%d hold=%d urg=%d cut=%d plan=%d veh=%ld pl=%d thr=%d sg=%d\n",
                 now_tick, player_absolute_index, (long)(task.pos.x * 100.0f), (long)(task.pos.y * 100.0f),
                 (long)(task.pos.z * 100.0f), (long)(nav_target.x * 100.0f), (long)(nav_target.y * 100.0f),
                 (long)(nav_target.z * 100.0f), has_nav_target ? 1 : 0, brain.route_state,
                 (now_tick - brain.unreach_last_tick < 60) ? (long)(brain.unreach_gap * 100.0f) : -1L, brain.focus_why,
                 running_to_cover ? 2 : (retreating ? 1 : 0), holding ? 1 : 0,
                 (int)(world_urgency(g_obj_players[player_absolute_index & 15].side) * 100.0f), brain.hunt_cutting_off ? 1 : 0,
-                brain.plan_kind, brain.veh_want != NONE ? (long)(brain.veh_want & 0xFFFF) : -1L);
+                brain.plan_kind, brain.veh_want != NONE ? (long)(brain.veh_want & 0xFFFF) : -1L,
+                // (The place it is in, and how much enemy it reckons can see into it: mp_bots_picture.inl.)
+                my_place, (my_place >= 0) ? (int)(g_pic_threat[player_absolute_index & 15][my_place] * 100.0f) : -1,
+                stands_ground ? 1 : 0);
             bot_tele_out(line2);
             brain.tele_distance = 0.0f;
             if (bot_sim_enabled())
