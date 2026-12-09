@@ -64,6 +64,22 @@ game asks for what waits (invites, friend requests) every 5 seconds while signed
 The routes, with the bodies they take and return, are listed in `port/sdk/online/live.c`. A refusal is never a 404:
 the game takes a 404 on these routes to mean the server has none of them.
 
+## Halo 3: ODST
+
+Halo 3: ODST (Campaign disc, title `4D530877`) uses the same server: any ODST port, Summer's (summers-aaron/halo-3-odst)
+or ODST Reloaded, set to this server's address. A request is ODST's when its path names that title, its body has
+`"titleId":"4D530877"`, or its User-Agent is `halo3-odst/...` (every ODST port sends it); anything else is Halo 3's.
+
+- Shared: accounts (one gamertag and sign-in for both games), friends and friend requests, the relay.
+- Each game to itself: lobbies and searches, game invites (one from the other game waits until the player is back in
+  that game), host moves. Every ODST port meets every other (ODST has no bots).
+- Halo 3's only: statistics, ranks, careers and File Share. ODST's statistics writes are taken and dropped, and its
+  reads find nothing.
+- A Halo 3 player's Friends list shows a friend in ODST as playing "Halo 3: ODST" (`game` in `GET friends`).
+- ODST makes its Firefight and Campaign playlists itself; it downloads Halo 3's title storage (build 13895 is served
+  the same tree, as SlopBox did) and keeps only the network configuration from it.
+- `/status` counts players per game in `playersOnlineByGame`.
+
 ## Title storage
 
 `title_storage/default_hoppers/` mirrors the game's `/storage/title/tracked/11855/default_hoppers/` tree: the

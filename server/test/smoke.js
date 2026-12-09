@@ -719,6 +719,94 @@ async function main() {
         [st] = await call('POST', `${T}/sessions/${osid}/migrate`, { hostXuid: oldMate.xuid, hostAddress: '127.0.0.1',
             macAddress: oldMate.macHex, port: 3074, xnaddr: b64(36, 9), xnkey: b64(16, 10) }, oldMate.token);
         assert.strictEqual(st, 200, 'a match of the old game moves host as before');
+
+        // Halo 3: ODST on the same server. Every ODST port says so in its User-Agent ("halo3-odst/1"; ODST Reloaded
+        // also names itself): one account for both games, friends across them, but each game's lobbies, searches,
+        // invites and statistics to itself, and every ODST port meets every other
+        const OT = '/xlive/v1/titles/4D530877';
+        const summer = { 'User-Agent': 'halo3-odst/1' };
+        const odstR = { 'User-Agent': 'halo3-odst/1', 'X-Halo3-Client': 'odstreloaded/0.1.0; net=1' };
+        const odstBeat = (who, hdr) => call('POST', '/xlive/v1/players', { xuid: who.xuid, gamertag: who.name,
+            machineId: who.machineId, macAddress: who.macHex, hostAddress: '127.0.0.1', port: 3074, titleId: '4D530877' },
+        who.token, hdr);
+        // mate (made by Halo 3 Online's Halo 3) signs in to ODST with the same account
+        [st, body] = await call('POST', '/xlive/v1/accounts', { gamertag: 'Online Mate' }, mate.token, odstR);
+        assert.strictEqual(st, 200);
+        assert.strictEqual(body.xuid, mate.xuid, 'the same account in both games');
+        [st] = await odstBeat(mate, odstR);
+        assert.strictEqual(st, 200);
+        const firefighter = oldMate; // (no new account: the test's address may only make 10 an hour)
+        [st] = await call('POST', '/xlive/v1/accounts', { gamertag: 'Old Mate' }, firefighter.token, summer);
+        assert.strictEqual(st, 200, "signed in from Summer's ODST");
+        [st] = await odstBeat(firefighter, summer);
+        assert.strictEqual(st, 200);
+        const fsid = '0D570000000F1F01', ffProps = [{ id: '10000015', type: 'int32', value: 0x410 }];
+        [st] = await call('POST', `${OT}/sessions`, { sessionId: fsid, flags: 0x3b, hostXuid: mate.xuid,
+            hostAddress: '127.0.0.1', macAddress: mate.macHex, port: 3074, xnaddr: b64(36, 11), xnkey: b64(16, 12),
+            publicSlots: 4, privateSlots: 0, properties: ffProps, contexts: ctxs }, mate.token, odstR);
+        assert.strictEqual(st, 200);
+        [st] = await call('POST', `${OT}/sessions/${fsid}/modify`, { qosEnabled: true }, mate.token, odstR);
+        assert.strictEqual(st, 200);
+        const ffFinds = async (who, path, hdr) => (await call('POST', `${path}/sessions/search`, { procedureIndex: 0,
+            maxResults: 50, numUsers: 1, excludeXuid: who.xuid, properties: ffProps, contexts: ctxs }, who.token, hdr))[1].sessions.length;
+        assert.strictEqual(await ffFinds(firefighter, OT, summer), 1, "Summer's ODST finds ODST Reloaded's lobby");
+        assert.strictEqual(await ffFinds(other, T, {}), 0, 'Halo 3 never finds an ODST lobby');
+        [st] = await call('GET', `${T}/sessions/${fsid}`, undefined, other.token);
+        assert.strictEqual(st, 404, "an ODST session is not Halo 3's");
+        [st] = await call('POST', `${OT}/sessions/${fsid}/join`, { players: [{ xuid: firefighter.xuid, private: false }] },
+            firefighter.token, summer);
+        assert.strictEqual(st, 200);
+        [st] = await call('POST', `${OT}/sessions/${fsid}/migrate`, { hostXuid: firefighter.xuid, hostAddress: '127.0.0.1',
+            macAddress: firefighter.macHex, port: 3074, xnaddr: b64(36, 13), xnkey: b64(16, 14) }, firefighter.token, summer);
+        assert.strictEqual(st, 200, 'ODST ports take over from each other freely');
+        assert.strictEqual(await ffFinds(host, T, ours1), 0, 'nor does a Halo 3 search see it after the move');
+        // ODST keeps no statistics: a write is taken and dropped, a read finds nothing
+        const before = await call('POST', `${T}/stats/read`, { xuids: [mate.xuid], specs: [{ viewId: 1, columnIds: [4, 5, 7] }] }, mate.token, ours1);
+        [st] = await call('POST', `${OT}/sessions/${fsid}/stats`, { xuid: mate.xuid, views: [{ viewId: 1, properties: [
+            { id: '10000006', value: 10 }, { id: '10000009', value: 1 }] }] }, mate.token, odstR);
+        assert.strictEqual(st, 200);
+        [st, body] = await call('POST', `${OT}/stats/read`, { xuids: [mate.xuid], specs: [{ viewId: 1, columnIds: [4] }] }, mate.token, odstR);
+        assert.deepStrictEqual(body, { views: [{ viewId: 1, rows: [] }] });
+        assert.deepStrictEqual(await call('POST', `${T}/stats/read`, { xuids: [mate.xuid], specs: [{ viewId: 1, columnIds: [4, 5, 7] }] },
+            mate.token, ours1), before, "an ODST game leaves Halo 3's numbers alone");
+        [st] = await call('POST', '/xlive/v1/titles/DEADBEEF/sessions/search', { properties: [] }, mate.token);
+        assert.strictEqual(st, 404, 'an unknown game');
+        // friends across the games; each game's invites only reach a player in that game
+        [st] = await call('POST', '/xlive/v1/friends/request', { xuid: firefighter.xuid }, host.token, ours1);
+        [st, body] = await call('POST', '/xlive/v1/friends/answer', { xuid: host.xuid, accepted: true }, firefighter.token, summer);
+        assert.strictEqual(body.status, 'friends');
+        [st, body] = await call('GET', '/xlive/v1/friends', undefined, host.token, ours1);
+        const ff = body.friends.find((f) => f.xuid === firefighter.xuid);
+        assert.strictEqual(ff.online, true);
+        assert.strictEqual(ff.game, 'Halo 3: ODST');
+        assert.strictEqual(ff.activity, 'Halo 3: ODST', 'a Halo 3 player sees their friend is in ODST');
+        const lobby = { sessionId: xsid, xnaddr: b64(36, 3), xnkey: b64(16, 4) };
+        [st] = await call('POST', '/xlive/v1/invites/send', { to: [firefighter.xuid], titleId: '4D5307E6', sessionClass: 1, session: lobby },
+            host.token, ours1);
+        assert.strictEqual(st, 200);
+        [st, body] = await call('GET', '/xlive/v1/invites/poll', undefined, firefighter.token, summer);
+        assert.deepStrictEqual(body.invites, [], "a Halo 3 lobby's invite does not reach ODST");
+        [st] = await call('POST', '/xlive/v1/players', { xuid: firefighter.xuid, gamertag: 'Old Mate', machineId: firefighter.machineId,
+            macAddress: firefighter.macHex, hostAddress: '127.0.0.1', port: 3074 }, firefighter.token);
+        [st, body] = await call('GET', '/xlive/v1/invites/poll', undefined, firefighter.token);
+        assert.strictEqual(body.invites.length, 1, 'it waits for them in Halo 3');
+        assert.strictEqual(body.invites[0].title, undefined);
+        await odstBeat(firefighter, summer);
+        [st] = await call('POST', '/xlive/v1/friends/request', { xuid: mate.xuid }, firefighter.token, summer);
+        [st] = await call('POST', '/xlive/v1/friends/answer', { xuid: firefighter.xuid, accepted: true }, mate.token, odstR);
+        [st] = await call('POST', '/xlive/v1/invites/send', { to: [firefighter.xuid], titleId: '4D530877', sessionClass: 1,
+            session: { sessionId: fsid, xnaddr: b64(36, 11), xnkey: b64(16, 12) } }, mate.token, odstR);
+        [st, body] = await call('GET', '/xlive/v1/invites/poll', undefined, firefighter.token, summer);
+        assert.deepStrictEqual(body.invites.map((i) => i.session.sessionId), [fsid], 'ODST to ODST');
+        [st, body] = await call('GET', '/status');
+        assert.strictEqual(body.playersOnlineByGame.odst, 2);
+        // back in Halo 3 (its game sends no title): Halo 3 again
+        [st] = await call('POST', '/xlive/v1/players', { xuid: mate.xuid, gamertag: 'Online Mate', machineId: mate.machineId,
+            macAddress: mate.macHex, hostAddress: '127.0.0.1', port: 3074 }, mate.token, ours1);
+        [st, body] = await call('GET', '/status');
+        assert.strictEqual(body.playersOnlineByGame.odst, 1);
+        [st, body] = await call('POST', '/xlive/v1/players/ports', { xuids: [mate.xuid] }, host.token, ours1);
+        assert.strictEqual(body.ports[mate.xuid], 'halo3online', "playing ODST doesn't change which Halo 3 port an account is");
     }
 
     // skill: a ranked match on playlist view 4 (XLAST index 1), a on team 0 beats c on team 1; the server works out

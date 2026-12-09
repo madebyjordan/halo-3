@@ -46,6 +46,11 @@ const TLS_CERT = process.env.TLS_CERT || '';
 const TLS_KEY = process.env.TLS_KEY || '';
 
 const TITLE = '4D5307E6';
+// Halo 3: ODST (Campaign disc) shares this server with Halo 3: the same accounts, friends, invites and relay, but its
+// own lobbies and searches, and none of Halo 3's statistics, ranks, careers or File Share. Any ODST port: Summer's
+// (summers-aaron/halo-3-odst) and ODST Reloaded meet each other freely (no bots, the same game on the wire).
+const ODST_TITLE = '4D530877';
+const TITLE_NAMES = { [TITLE]: 'Halo 3', [ODST_TITLE]: 'Halo 3: ODST' };
 const PROTOCOL_VERSION = 1;
 const PLAYER_TIMEOUT_MS = 60000; // the game heartbeats every 15 s
 const RELAY_REGISTRATION_MS = 20000; // the game re-registers every 5 s
@@ -425,10 +430,30 @@ function clientOf(req) {
     return m ? { port: m[1].toLowerCase(), version: m[2], net: m[3] ? +m[3] : 1 } : null;
 }
 
+// Which game a request comes from: the title in its path, the titleId in its body (ODST's heartbeat and invites), or
+// its User-Agent (every ODST port sends "halo3-odst/<n>" on every request; Halo 3 ports send none). Otherwise Halo 3.
+function requestTitle(req, p, body) {
+    const m = /^\/xlive\/v1\/titles\/([0-9A-Fa-f]{8})(?:\/|$)/.exec(p);
+    if (m && TITLE_NAMES[upper(m[1])])
+        return upper(m[1]);
+    if (body && typeof body.titleId === 'string' && TITLE_NAMES[upper(body.titleId)])
+        return upper(body.titleId);
+    const told = clientOf(req);
+    if (/^halo3-odst\b/i.test(String(req.headers['user-agent'] || '')) || (told && /^odst/.test(told.port)))
+        return ODST_TITLE;
+    return TITLE;
+}
+
 function noteClient(account, req) {
     const told = clientOf(req);
+    const title = req.title || TITLE;
+    if (title === ODST_TITLE) {
+        // the port an account belongs to is about Halo 3's cross-play: an ODST game leaves it as it is
+        clientByXuid.set(account.xuid, { ...(told || { port: 'other', version: '', net: 1 }), named: !!told, title });
+        return;
+    }
     const client = told ? { ...told, named: true } : { port: account.port || 'other', version: '', net: 1, named: false };
-    clientByXuid.set(account.xuid, client);
+    clientByXuid.set(account.xuid, { ...client, title });
     if (told && account.port !== told.port) {
         account.port = told.port;
         saveAccounts();
@@ -436,7 +461,8 @@ function noteClient(account, req) {
 }
 
 const clientFor = (xuid) => clientByXuid.get(xuid) ||
-    { port: (accounts.get(xuid) && accounts.get(xuid).port) || 'other', version: '', net: 1 };
+    { port: (accounts.get(xuid) && accounts.get(xuid).port) || 'other', version: '', net: 1, title: TITLE };
+const titleOf = (xuid) => clientFor(xuid).title || TITLE;
 
 // Whether two players' games may meet in matchmaking.
 function canMeet(a, b) {
@@ -685,7 +711,7 @@ function routeCreate(req, body) {
     if (hostXuid !== account.xuid && sponsorOf(hostXuid) !== account.xuid)
         throw new HttpError(403, 'forbidden', 'Not your session.');
     const s = {
-        sid, ownerXuid: account.xuid, hostXuid, flags: +body.flags || 0,
+        sid, title: req.title || TITLE, ownerXuid: account.xuid, hostXuid, flags: +body.flags || 0,
         publicSlots: Math.min(32, Math.max(0, +body.publicSlots || 0)),
         privateSlots: Math.min(32, Math.max(0, +body.privateSlots || 0)),
         members: new Map(), properties: propsMap(body.properties), contexts: propsMap(body.contexts),
@@ -693,7 +719,8 @@ function routeCreate(req, body) {
     };
     hostFields(s, body);
     sessions.set(sid, s); // a session with this id from an earlier run is replaced
-    matchPlayers(sid, [hostXuid, account.xuid], [hostXuid, account.xuid]);
+    if (s.title === TITLE) // only Halo 3's matches count towards statistics and careers
+        matchPlayers(sid, [hostXuid, account.xuid], [hostXuid, account.xuid]);
     if (VERBOSE)
         log('session', sid, 'created by', account.gamertag, 'flags', s.flags, 'slots', s.publicSlots);
     return [200, {}];
@@ -1185,7 +1212,8 @@ function routeSession(req, sid, action, body) {
         for (const p of incoming)
             if (!s.members.has(upper(p.xuid)))
                 s.members.set(upper(p.xuid), !!p.private);
-        matchPlayers(sid, incoming.map((p) => upper(p.xuid)));
+        if (s.title === TITLE)
+            matchPlayers(sid, incoming.map((p) => upper(p.xuid)));
         return [200, {}];
     }
     case 'leave': {
@@ -1208,14 +1236,15 @@ function routeSession(req, sid, action, body) {
         // cross-play: another port's game may not take a match from a host that is still there (one that lost sight
         // of the host takes it otherwise, and the host's own calls then fail); a host that has gone is replaced. Only
         // a host whose game names itself (X-Halo3-Client) is kept: a game from before cross-play is left as it was.
-        if (account.xuid !== s.hostXuid && account.xuid !== s.ownerXuid && online(s.hostXuid) &&
+        if (s.title === TITLE && account.xuid !== s.hostXuid && account.xuid !== s.ownerXuid && online(s.hostXuid) &&
             clientFor(s.hostXuid).named && clientFor(account.xuid).port !== clientFor(s.hostXuid).port)
             throw new HttpError(409, 'host_present', 'The host is still in this session.');
         const hostXuid = upper(body.hostXuid || account.xuid);
         hostFields(s, body);
         s.hostXuid = hostXuid;
         s.ownerXuid = account.xuid;
-        matchPlayers(sid, [hostXuid, account.xuid], [hostXuid, account.xuid]);
+        if (s.title === TITLE)
+            matchPlayers(sid, [hostXuid, account.xuid], [hostXuid, account.xuid]);
         return [200, {}];
     }
     case 'arbitration': {
@@ -1235,6 +1264,8 @@ function routeSession(req, sid, action, body) {
         return [200, { totalPlayers: out.reduce((n, m) => n + m.players.length, 0), machines: out }];
     }
     case 'stats': {
+        if (req.title === ODST_TITLE)
+            return [200, {}]; // ODST keeps no statistics here
         // the session itself may be gone by now; what counts is who was in it
         const match = matches.get(sid);
         if (!match || !match.players.has(account.xuid)) {
@@ -1315,15 +1346,18 @@ function routeSearch(req, body) {
     const exclude = upper(body.excludeXuid || account.xuid);
     const EXACT = ['10000015', '10000030', '10000037', '10000038', '10000039'];
     const me = clientFor(account.xuid);
+    const title = req.title || TITLE;
     const results = [];
     for (const s of sessions.values()) {
         if (!(s.flags & 0x08) || !s.qosEnabled || !online(s.hostXuid))
             continue;
         if (s.hostXuid === exclude || s.members.has(exclude))
             continue;
+        if ((s.title || TITLE) !== title)
+            continue; // Halo 3 and ODST never find each other's lobbies
         // cross-play: only games that can play together, and never another port's game into Halo 3 Online's bots
-        // (they are players only Halo 3 Online's game knows how to play with)
-        if (!canMeet(me, clientFor(s.hostXuid)) || (me.port !== OURS && s.bots > 0))
+        // (they are players only Halo 3 Online's game knows how to play with). Every ODST port meets every other.
+        if (title === TITLE && (!canMeet(me, clientFor(s.hostXuid)) || (me.port !== OURS && s.bots > 0)))
             continue;
         if (s.state === 'in_game' && (s.flags & 0x400))
             continue;
@@ -1411,17 +1445,25 @@ function sessionsOf(xuid) {
 
 function routeFriends(req) {
     const me = authAccount(req).xuid;
+    const myTitle = req.title || titleOf(me);
     const mine = sessionsOf(me);
     const friends = [...(friendsOf.get(me) || [])].filter((x) => accounts.has(x)).map((x) => {
         const on = !!online(x);
         const friend = { ...named(x), online: on, state: !on ? 'offline' : inMatch(x) ? 'in_game' : 'online' };
         const p = on && players.get(x);
+        const theirs = on ? titleOf(x) : TITLE;
         if (p && p.activity) { // what they are doing, as their game said; a match's clock as of now
             friend.activity = p.activity;
             if (p.matchStarted)
                 friend.matchSeconds = Math.max(0, Math.floor((now() - p.matchStarted) / 1000));
             if (p.look)
                 friend.look = p.look;
+        }
+        if (on && theirs !== myTitle) { // in the other game: name it
+            friend.game = TITLE_NAMES[theirs];
+            friend.activity = (friend.activity ? `${TITLE_NAMES[theirs]}: ${friend.activity}` : TITLE_NAMES[theirs])
+                .slice(0, ACTIVITY_MAX);
+            delete friend.look; // a nameplate from the other game's ranks would show wrongly
         }
         const g = on && (stats.get(x) || {})[1];
         if (g) { // what their rank is worked out from (as the website shows it), for games that send no look
@@ -1552,6 +1594,7 @@ function routeInvites(req, action, body) {
             const list = waitingInvites(xuid).filter((i) => i.from !== me.xuid);
             list.push({
                 id: crypto.randomBytes(12).toString('hex'), from: me.xuid, fromGamertag: me.gamertag, sessionClass,
+                title: req.title || titleOf(me.xuid),
                 session: { sessionId: upper(session.sessionId), xnaddr: session.xnaddr, xnkey: session.xnkey },
                 expires: now() + INVITE_TTL_MS,
             });
@@ -1565,7 +1608,10 @@ function routeInvites(req, action, body) {
     case 'poll':
         // what waits for this player: the game invites, and the friend requests (the game announces a new one)
         return [200, {
-            invites: waitingInvites(me.xuid).map(({ expires, ...invite }) => invite), requests: requestsFor(me.xuid),
+            // only invites from the game this player is in: a Halo 3 lobby means nothing to ODST, and the other way
+            // round (one from the other game waits, for as long as invites do, in case they switch)
+            invites: waitingInvites(me.xuid).filter((i) => (i.title || TITLE) === (req.title || titleOf(me.xuid)))
+                .map(({ expires, title, ...invite }) => invite), requests: requestsFor(me.xuid),
             friendsStamp: friendsStamp(me.xuid),
         }];
     case 'ack':
@@ -2321,15 +2367,19 @@ async function handleApi(req, res, raw) {
             body = {};
     }
     const version = +(req.headers['x-halo3-protocol-version'] || PROTOCOL_VERSION);
-    const T = `/xlive/v1/titles/${TITLE}`;
+    req.title = requestTitle(req, p, body);
+    const T = `/xlive/v1/titles/${req.title}`;
     const m = req.method;
 
     if (m === 'GET' && p.startsWith('/web/'))
         return routeWeb(p, url);
     if (m === 'GET' && p === '/status') {
         const notice = activeNotice();
+        const on = [...players.values()].filter((x) => online(x.xuid));
         return [200, {
-            playersOnline: [...players.values()].filter((x) => online(x.xuid)).length,
+            playersOnline: on.length,
+            playersOnlineByGame: { halo3: on.filter((x) => titleOf(x.xuid) === TITLE).length,
+                odst: on.filter((x) => titleOf(x.xuid) === ODST_TITLE).length },
             sessions: sessions.size, relayConsoles: relayByMac.size, accounts: accounts.size,
             dataThisMonthMB: Math.round(usage.bytes / 10485.76) / 100, monthlyLimitMB: MONTHLY_BYTES / 1048576,
             ...(notice ? { notice } : {}),
@@ -2373,11 +2423,17 @@ async function handleApi(req, res, raw) {
         return routeSearch(req, body);
     if (m === 'POST' && P === `${T}/STATS/READ`.toUpperCase()) {
         authAccount(req);
+        if (req.title === ODST_TITLE) // nothing kept for ODST: every player starts from zero, as on its disc
+            return [200, { views: (Array.isArray(body.specs) ? body.specs : []).slice(0, 8)
+                .map((spec) => ({ viewId: spec ? Number(spec.viewId) || 0 : 0, rows: [] })) }];
         return routeStatsRead(body);
     }
     const sm = new RegExp(`^${T}/sessions/([0-9A-Fa-f]{16})(?:/([a-z]+))?$`, 'i').exec(p);
     if (sm) {
         const sid = upper(sm[1]);
+        const other = sessions.get(sid);
+        if (other && other.title !== (req.title || TITLE))
+            throw new HttpError(404, 'not_found', 'No such session.'); // the other game's session
         if (!sm[2] && m === 'GET') {
             authAccount(req);
             return [200, full(sessionFor(sid))];
@@ -2683,8 +2739,11 @@ function routeGameResult(body, ip) {
     });
     if (!known.length)
         return 'no players with accounts';
-    if (!known.some((p) => players.has(p.xuid) && players.get(p.xuid).ip === ip))
+    const senders = known.filter((p) => players.has(p.xuid) && players.get(p.xuid).ip === ip);
+    if (!senders.length)
         return 'not sent by a player in it';
+    if (senders.every((p) => titleOf(p.xuid) !== TITLE))
+        return 'not a Halo 3 game'; // ODST's games are not kept in Halo 3's careers
     if (![...matches.values()].some((m) => known.every((p) => m.players.has(p.xuid))))
         return 'its players were not in a session together';
     const t = now();
@@ -3186,6 +3245,8 @@ function routeGameApi(name, query, headers, body, head, ip) {
     };
     if (!user || !accounts.has(user) || guestNumber(user) !== 0 || !online(user) || players.get(user).ip !== ip)
         return fail(404);
+    if (titleOf(user) !== TITLE)
+        return fail(404); // File Share is Halo 3's: an ODST film or screenshot is no use there (not yet one of its own)
     const own = owner === user;
     const rec = owner && Number.isInteger(slot) ? shareOf(owner).get(slot) : null;
     const found = rec && rec.serverId === serverId;
