@@ -7,6 +7,8 @@
 //     then Play, with the gamertag and "Check for update" along the top
 //   - Stores all user game data in %LOCALAPPDATA%\halo3 (OS-standard; matches storage_windows.c)
 //     and config in %APPDATA%\Halo3\halo3.ini (matches config_windows.c)
+//   - Keeps a player's profile, sign-in and settings when they reinstall or move between the installed and the
+//     portable game: carried over by itself, or brought in with "Import saves" (launcher_saves_windows.h)
 //   - Hold Shift while launching (or pass --setup) to open Setup / Maintenance anytime
 //   - Beta versions for invited players: an access code, typed once, adds the test versions it opens to the
 //     Version box under the version number. Without a code there is only "Release", and nothing else changes.
@@ -54,6 +56,7 @@ __declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
 #define IDC_BTN_CODE_OK   1018
 #define IDC_LNK_CODE_BACK 1019
 #define IDC_BTN_SWITCH    1020
+#define IDC_LNK_IMPORT    1021
 #define IDM_PROF_BASE     2000
 #define IDM_PROF_NEW      2100
 #define IDM_CHAN_BASE     2200  // "Release", then the beta versions the access code opens
@@ -112,6 +115,7 @@ typedef struct {
     int     skip_launcher;
     int     custom_shader_pack;
     int     portable_mode;
+    int     data_chosen;   // the data folder was named by HALO3_DATA or --data (tests, developers)
     int     reextract;
     int     rebuild_shaders;
     int     force_setup;
@@ -618,6 +622,8 @@ static void save_launcher_prefs(void) {
         DeleteFileW(tmp);
 }
 
+static void saved_gamertag_spelling(char *tag);
+
 static int commit_selected_profile(wchar_t *err_out, size_t err_cap) {
     // What was typed only replaces the saved gamertag once it is known to be a good one.
     char typed[64] = {0};
@@ -640,6 +646,7 @@ static int commit_selected_profile(wchar_t *err_out, size_t err_cap) {
         if (err_out) format_wide(err_out, err_cap, L"A gamertag starts with a letter and has up to 15 letters, numbers and single spaces.");
         return 0;
     }
+    saved_gamertag_spelling(cleaned);
     snprintf(g_cfg.profile_name, sizeof(g_cfg.profile_name), "%s", cleaned);
     add_profile_unique(cleaned);
     save_launcher_prefs();
@@ -701,6 +708,8 @@ static void parent_dir(const wchar_t *path, wchar_t *out, size_t cap) {
     else if (slash) *slash = 0;
     else out[0] = 0;
 }
+
+#include "launcher_saves_windows.h"
 
 static int normalize_disc_dir(wchar_t out[PATH_CAP], const wchar_t *path) {
     wchar_t candidate[PATH_CAP];
@@ -2095,7 +2104,7 @@ static int init_defaults(void) {
     g_cfg.portable_mode = file_exists(f);
 
     len = GetEnvironmentVariableW(L"RECOMPLAUNCHER_DATA", g_cfg.data_dir, PATH_CAP);
-    if (!len) len = GetEnvironmentVariableW(L"HALO3_DATA", g_cfg.data_dir, PATH_CAP);
+    if (!len) g_cfg.data_chosen = (len = GetEnvironmentVariableW(L"HALO3_DATA", g_cfg.data_dir, PATH_CAP)) != 0;
     if (len >= PATH_CAP) return 0;
     if (!len) {
         if (g_cfg.portable_mode) {
@@ -2155,6 +2164,7 @@ static int parse_args(int argc, wchar_t **argv) {
             i++;
         } else if (_wcsicmp(a, L"--data") == 0 && v) {
             if (!absolute_path(g_cfg.data_dir, v)) goto path_error;
+            g_cfg.data_chosen = 1;
             i++;
 #ifndef HALO3_RELEASE_BUILD
         } else if (_wcsicmp(a, L"--shader-pack") == 0 && v) {
@@ -2316,6 +2326,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nCmdSh
     if (pr != 0) return pr;
 
     load_launcher_prefs();
+    saves_at_start();
     if (prepare_only) {
         InitializeCriticalSection(&g_ui.lock);
         DWORD rc = setup_worker_proc(NULL);

@@ -444,7 +444,7 @@ static void ui_layout(void) {
     const wchar_t *dlc_hint = g_ui.dlc_loaded
         ? L"The extra maps are installed. Choose the Halo 3: ODST Disc 2 .iso again to replace them."
         : L"Optional. The Halo 3: ODST Disc 2 .iso adds 13 more multiplayer maps, which many online playlists use.";
-    Widget links[3];
+    Widget links[4];
     int count = 0;
     if (screen == SCREEN_NOTES) {
         links[count++] = (Widget){ IDC_LNK_NOTES, WIDGET_LINK, 0, 0, 0, 0, L"Back", NULL, 0, 0, 0 };
@@ -466,6 +466,8 @@ static void ui_layout(void) {
             L"Choose a different Halo 3 .iso. The game is copied from it again.", 0, 0, 0 };
         links[count++] = (Widget){ IDC_BTN_REBUILD, WIDGET_LINK, 0, 0, 0, 0, L"Rebuild shaders",
             L"Try this if the picture looks wrong after a graphics driver update. It takes a few minutes.", 0, 0, 0 };
+        links[count++] = (Widget){ IDC_LNK_IMPORT, WIDGET_LINK, 0, 0, 0, 0, L"Import saves",
+            L"Bring in your profile, sign-in and settings from another copy of the game or a backup folder.", 0, 0, 0 };
         links[count++] = (Widget){ IDC_BTN_DATA, WIDGET_LINK, 0, 0, 0, 0, L"Open data folder",
             L"Where your saves, settings and logs are kept.", 0, 0, 0 };
     } else {
@@ -492,7 +494,9 @@ static void ui_layout(void) {
     if (g_ui.editing_name)
         add_widget(IDC_EDIT_PROFILE, WIDGET_EDIT, UI_LEFT - 9, UI_TOP_Y - 18, UI_LEFT + 231, UI_TOP_Y + 18, NULL, NULL);
     add_widget(IDC_LNK_PROFILE, WIDGET_LINK, UI_LEFT, UI_SUB_Y - 12, UI_LEFT + text_width(g_ui.font_small, change), UI_SUB_Y + 12,
-               change, g_ui.editing_name ? NULL : L"Your name in the game and online.");
+               change, g_ui.editing_name ? NULL : gamertag_unset()
+                   ? L"Type the gamertag you play as, so the game opens your profile. Without one you play as Player 1."
+                   : L"Your name in the game and online.");
 
     // The top row, right, under the version. A newer version that is waiting gets a button of its own and,
     // if its release says anything, "What's new". Otherwise there is "Check for update".
@@ -760,13 +764,16 @@ static void ui_render(void) {
     }
     shapes_end();
 
-    // The gamertag, with its first letter as the picture beside it.
+    // The gamertag, with its first letter as the picture beside it. With none chosen yet, a prompt to type one: the
+    // game would quietly start as Player 1, with an empty profile.
     wchar_t name[64] = {0}, letter[2] = {0};
+    int unset = gamertag_unset();
     MultiByteToWideChar(CP_UTF8, 0, g_cfg.profile_name[0] ? g_cfg.profile_name : "Player 1", -1, name, 63);
-    letter[0] = (wchar_t)towupper(name[0]);
+    letter[0] = unset ? 0 : (wchar_t)towupper(name[0]);
     draw_text(dc, g_ui.font_avatar, COL_AVATAR_TEXT, letter, 24, UI_TOP_Y - 20, 64, UI_TOP_Y + 20, DT_CENTER);
     if (!g_ui.editing_name)
-        draw_text(dc, g_ui.font_name, COL_TEXT, name, UI_LEFT, UI_TOP_Y - 20, UI_W / 2 - 60, UI_TOP_Y + 20, DT_LEFT | DT_END_ELLIPSIS);
+        draw_text(dc, g_ui.font_name, unset ? COL_LABEL : COL_TEXT, unset ? L"Type your gamertag" : name, UI_LEFT,
+                  UI_TOP_Y - 20, UI_W / 2 - 60, UI_TOP_Y + 20, DT_LEFT | DT_END_ELLIPSIS);
 
     for (int i = 0; i < g_widget_count; ++i) widget_text(dc, &g_widgets[i]);
 
@@ -833,6 +840,8 @@ static void ui_render(void) {
         color = COL_TITLE;
     } else if (detail[0]) {
         message = detail;
+    } else if (screen == SCREEN_READY && g_saves_note[0]) {
+        message = g_saves_note;
     }
     if (screen == SCREEN_READY) {
         // Nothing but "Play" unless there is something to say, and then it is said under the button.
@@ -864,6 +873,7 @@ static void begin_name_edit(void) {
     if (g_ui.busy || !g_ui.edit_profile) return;
     g_ui.editing_name = 1;
     g_ui.profile_err[0] = 0;
+    if (gamertag_unset()) SetWindowTextW(g_ui.edit_profile, L"");
     ui_refresh();
     g_ui.focus = IDC_EDIT_PROFILE;
     SetFocus(g_ui.edit_profile);
@@ -1151,6 +1161,53 @@ static void start_update_install(void) {
         return;
     }
     CloseHandle(thread);
+}
+
+// A folder, from Windows' folder picker.
+static int pick_folder(HWND hwnd, const wchar_t *title, wchar_t path[PATH_CAP]) {
+    path[0] = 0;
+#ifndef HALO3_RELEASE_BUILD
+    // Tests: the folder the picker would give.
+    DWORD n = GetEnvironmentVariableW(L"HALO3_LAUNCHER_IMPORT", path, PATH_CAP);
+    if (n && n < PATH_CAP) return 1;
+#endif
+    // CLSID_FileOpenDialog and IID_IFileOpenDialog, here so the launcher links against nothing new.
+    static const CLSID clsid = { 0xDC1C5A9C, 0xE88A, 0x4DDE, { 0xA5, 0xA1, 0x60, 0xF8, 0x2A, 0x20, 0xAE, 0xF7 } };
+    static const IID iid = { 0xD57C7288, 0xD4AD, 0x4768, { 0xBE, 0x02, 0x9D, 0x96, 0x95, 0x32, 0xD9, 0x60 } };
+    IFileOpenDialog *dialog = NULL;
+    if (FAILED(CoCreateInstance(&clsid, NULL, CLSCTX_INPROC_SERVER, &iid, (void **)&dialog)) || !dialog) return 0;
+    FILEOPENDIALOGOPTIONS options = 0;
+    IFileOpenDialog_GetOptions(dialog, &options);
+    IFileOpenDialog_SetOptions(dialog, options | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST);
+    IFileOpenDialog_SetTitle(dialog, title);
+    IShellItem *item = NULL;
+    wchar_t *chosen = NULL;
+    if (SUCCEEDED(IFileOpenDialog_Show(dialog, hwnd)) && SUCCEEDED(IFileOpenDialog_GetResult(dialog, &item)) && item &&
+        SUCCEEDED(IShellItem_GetDisplayName(item, SIGDN_FILESYSPATH, &chosen)) && chosen && wcslen(chosen) < PATH_CAP)
+        wcscpy(path, chosen);
+    CoTaskMemFree(chosen);
+    if (item) IShellItem_Release(item);
+    IFileOpenDialog_Release(dialog);
+    return path[0] != 0;
+}
+
+// "Import saves": the player picks another copy of the game, its data folder or a backup, and its profile, sign-in
+// and settings are brought in, with the gamertag they are for.
+static void import_saves(HWND hwnd) {
+    wchar_t folder[PATH_CAP], said[400];
+    if (!end_name_edit(1) ||
+        !pick_folder(hwnd, L"Choose your other Halo 3 folder, its data folder, or your backup", folder))
+        return;
+    saves_import(folder, said, 400);
+    if (g_ui.edit_profile) {
+        wchar_t name[64] = {0};
+        MultiByteToWideChar(CP_UTF8, 0, g_cfg.profile_name[0] ? g_cfg.profile_name : "Player 1", -1, name, 63);
+        SetWindowTextW(g_ui.edit_profile, name);
+    }
+    g_saves_note[0] = 0;
+    g_ui.profile_err[0] = 0;
+    ui_set_status(-1, 0, L"", said);
+    ui_refresh();
 }
 
 // What a file or folder given to the launcher is, and the setup it starts.
@@ -1466,6 +1523,9 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             g_ui.odst_only_job = 0;
             start_setup_worker();
             return 0;
+        case IDC_LNK_IMPORT:
+            import_saves(hwnd);
+            return 0;
         case IDC_BTN_DATA:
             ensure_dir_recursive(g_cfg.data_dir);
             ShellExecuteW(hwnd, L"open", g_cfg.data_dir, NULL, NULL, SW_SHOWNORMAL);
@@ -1650,7 +1710,9 @@ static HFONT ui_font(double size, int weight, const wchar_t *face) {
 // Development: HALO3_LAUNCHER_PREVIEW shows a screen without doing any setup. It is a list of words:
 // start, work, ready, error, dlc, hover=<id>, keys, profiles, skip, edit, noupdate, looking, checked, update,
 // notes, starting, downloading, installing; and for beta versions: beta (an access code is in), onbeta (and
-// its version is followed), code (the access code screen), codeerr, codecheck, unlocked, ended. With
+// its version is followed), code (the access code screen), codeerr, codecheck, unlocked, ended. For saves:
+// noname (no gamertag chosen), carried (saves brought in at start), import (runs "Import saves" on the folder
+// HALO3_LAUNCHER_IMPORT names, for real). With
 // HALO3_LAUNCHER_SHOT=<file.bmp> the screen is written to that file and the launcher exits without showing a
 // window.
 static int ui_preview(void) {
@@ -1700,6 +1762,9 @@ static int ui_preview(void) {
         add_profile_unique("Spartan 117");
         add_profile_unique("Buddy One");
     }
+    if (wcsstr(words, L"noname")) snprintf(g_cfg.profile_name, sizeof(g_cfg.profile_name), "Player 1");
+    if (wcsstr(words, L"carried"))
+        format_wide(g_saves_note, 200, L"Brought in your profile, sign-in and settings from your other copy of Halo 3.");
     if (g_ui.updating == UPDATE_STARTING) ui_set_status(0, 0, L"Updating to v0.13.0", L"Starting the download");
     else if (g_ui.updating == UPDATE_DOWNLOADING) ui_set_status(37, 0, L"Updating to v0.13.0", L"Downloading (51 of 138 MB)");
     else if (g_ui.updating) ui_set_status(96, 0, L"Updating to v0.13.0", L"Installing");
@@ -1710,6 +1775,7 @@ static int ui_preview(void) {
                                                      L"Choose the .iso of a retail Halo 3 disc for Xbox 360.");
     else ui_set_status(0, 0, L"", L"");
     ui_refresh();
+    if (wcsstr(words, L"import")) import_saves(g_ui.hwnd);
     const wchar_t *hover = wcsstr(words, L"hover=");
     if (hover) g_ui.hover = _wtoi(hover + 6);
     if (wcsstr(words, L"keys")) {
