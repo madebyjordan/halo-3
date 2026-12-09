@@ -1,0 +1,16 @@
+{
+  "name": "halo3-issuebot",
+  "private": true,
+  "description": "Discord bot that answers Halo 3 Reloaded problems when it is @mentioned",
+  "type": "module",
+  "main": "bot.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node bot.js",
+    "ask": "node bot.js --ask"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.19.0",
+    "discord.js": "14.28.1"
+  }
+}
