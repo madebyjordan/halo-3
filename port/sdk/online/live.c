@@ -2907,7 +2907,10 @@ static PORT_MS_ABI void ports_lookup_job(const void *data)
 
 PORT_MS_ABI int port_live_players_other_port(const unsigned long long *xuids, unsigned int count)
 {
-    if (xuids == 0 || count == 0 || !port_live_enabled())
+    // Not signed in (no connection, or offline): the server cannot be asked, and nobody from another port can be in
+    // the lobby with us either (they only meet us through the server), so the answer is no. Asking anyway would wait
+    // for an answer that never comes, and keep every bot out of an offline Custom Games lobby.
+    if (xuids == 0 || count == 0 || !port_live_enabled() || !port_live_signed_in())
         return 0;
     const u64 now = lan_host_microseconds() | 1;
     live_ports_job job;

@@ -6894,8 +6894,10 @@ extern "C" void port_bots_session_idle(void *network_session)
         }
 
         int desired_bots = port_config_custom_bots();
-        // cross-play: no bots in a lobby with another port's player (none added while it is not known yet)
-        const int other_port = lobby_has_other_port_player(membership);
+        // cross-play: no bots in a lobby with another port's player (none added while it is not known yet). A Local
+        // lobby has nobody else in it, so there is nothing to ask.
+        const int other_port = session->m_session_class == _network_session_class_offline
+            ? 0 : lobby_has_other_port_player(membership);
         if (other_port == 1)
             desired_bots = 0;
         else if (other_port == -1 && desired_bots > cur_bots)
