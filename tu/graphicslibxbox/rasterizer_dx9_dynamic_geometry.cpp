@@ -1064,6 +1064,14 @@ extern "C" void rasterizer_draw_dynamic_screen_quad(const rasterizer_dynamic_scr
     // TU2 (12070): explicit shader index -2 and -3 draw with the shared shaders 8 and 9 instead of a rasterizer globals
     // explicit shader (c_gui_bitmap_widget_render asks for them).
     long explicit_shader_index = parameters->explicit_shader_index;
+#if !defined(_XBOX) || defined(__clang__)
+    // PC: shared shaders 8 and 9 are not in this build (rasterizer_main_initialize_shared_shaders leaves them empty),
+    // so a bitmap that asks for one (the lobby's rank badges and player bitmaps in matchmaking) is drawn the way TU0
+    // drew it, with the default explicit shader, instead of not at all.
+    if ((explicit_shader_index == -2 && !g_rasterizer_shared_shader_cache.pixel_shaders[8]) ||
+        (explicit_shader_index == -3 && !g_rasterizer_shared_shader_cache.pixel_shaders[9]))
+        explicit_shader_index = NONE;
+#endif
     bool shared_shader = explicit_shader_index == -2 || explicit_shader_index == -3;
     const c_rasterizer_vertex_shader *vertex_shader = NULL;
     const c_rasterizer_pixel_shader *pixel_shader = NULL;
