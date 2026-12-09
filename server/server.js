@@ -122,8 +122,16 @@ function saveAccounts() {
 const STATS_FILE = path.join(DATA_DIR, 'stats.json');
 const stats = new Map();
 try {
-    for (const [xuid, views] of Object.entries(JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'))))
+    for (const [xuid, views] of Object.entries(JSON.parse(fs.readFileSync(STATS_FILE, 'utf8')))) {
+        // Title Update 2 ranks a player in each playlist from that playlist's own EXP (column 5), which only TU2
+        // games write. For the games before it, a win earned 1 EXP (a playlist's xp_win), so a playlist's EXP is at
+        // least its wins (column 3). Since writeStats keeps column 5 up to date for every game this changes nothing
+        // after the first start; it fills in the history of players who played before TU2 came.
+        for (const [viewId, columns] of Object.entries(views))
+            if (+viewId >= 2 && +viewId <= 0x22 && +viewId !== 3 && columns && (columns[3] || 0) > (columns[5] || 0))
+                columns[5] = columns[3];
         stats.set(xuid, views);
+    }
 } catch (e) {
     if (e.code !== 'ENOENT')
         throw e;
@@ -815,6 +823,17 @@ function writeStats(session, xuid, body) {
                 columns[column] = Math.max(old || 0, value);
             else if (how === 'last' || !old)
                 columns[column] = value;
+        }
+        // A game before Title Update 2 (11855) writes its EXP only to the global view; TU2 also writes it to the
+        // playlist's (10000050/10000051), from the same numbers. Count it there too, so a player who moves to TU2
+        // keeps the rank in each playlist that those games earned.
+        if (statRules(v.viewId) === PLAYLIST_STATS && global && !v.properties.has('10000050')) {
+            for (const [from, to] of [['10000006', '10000050'], ['10000007', '10000051']]) {
+                const [column, , lowest, highest] = PLAYLIST_STATS[to];
+                if (global.properties.has(from))
+                    columns[column] = (columns[column] || 0)
+                        + Math.min(highest, Math.max(lowest, global.properties.get(from)));
+            }
         }
         mine[v.viewId] = columns;
     }

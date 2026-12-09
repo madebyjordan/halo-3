@@ -317,7 +317,7 @@ async function main() {
                 int('10000013', 1700000000 + exp), { id: '20000014', type: 'int64', value: 0 }], contexts: [] }] }, token);
     const read = async (xuid) => {
         const [status, out] = await call('POST', `${T}/stats/read`, { xuids: [xuid], specs: [
-            { viewId: 1, columnIds: [4, 5, 7, 9, 10, 11, 12, 13, 14, 6, 8] }, { viewId: 2, columnIds: [4, 1, 2, 3] },
+            { viewId: 1, columnIds: [4, 5, 7, 9, 10, 11, 12, 13, 14, 6, 8] }, { viewId: 2, columnIds: [4, 1, 2, 3, 5, 6] },
             { viewId: 4294901762, columnIds: [63, 64] }] }, a.token);
         assert.strictEqual(status, 200);
         assert.deepStrictEqual(out.views.map((v) => v.viewId), [1, 2, 4294901762]);
@@ -329,10 +329,10 @@ async function main() {
         [st] = await write(t, b.xuid, 0, 1, 0, 0);
     assert.strictEqual(st, 200);
     assert.deepStrictEqual(await read(b.xuid), [{ 4: 0, 5: 1, 7: 1, 13: 1, 12: 0, 14: 0, 6: 1700000000, 8: 1700000000 },
-        { 4: 1, 2: 1, 1: 0, 3: 0 }, null], 'a game played and the quit penalty up front');
+        { 4: 1, 2: 1, 1: 0, 3: 0, 5: 0, 6: 1 }, null], 'a game played and the quit penalty up front, in the playlist too');
     for (const t of [a.token, b.token])
         await write(t, b.xuid, 1, 0, 1, 1);
-    const won = [{ 4: 1, 5: 0, 7: 1, 13: 1, 12: 1, 14: 1, 6: 1700000000, 8: 1700000001 }, { 4: 1, 2: 1, 1: 1, 3: 1 }, null];
+    const won = [{ 4: 1, 5: 0, 7: 1, 13: 1, 12: 1, 14: 1, 6: 1700000000, 8: 1700000001 }, { 4: 1, 2: 1, 1: 1, 3: 1, 5: 1, 6: 0 }, null]; // a game before TU2: its EXP counts for the playlist too
     assert.deepStrictEqual(await read(b.xuid), won, 'the end of the match replaces its start');
     await write(a.token, guest, 1, 0, 1, 1);
     await write(a.token, '0009000000000AAA', 1, 0, 1, 1);
@@ -618,7 +618,7 @@ async function main() {
     // a result that arrives after its session is gone still counts, also across a restart of the server
     const quit = await read(b.xuid);
     await write(a.token, b.xuid, 1, 0, 1, 1);
-    const stayed = [{ ...quit[0], 4: 2, 5: 0, 12: 2, 14: 2, 8: 1700000001 }, { 4: 1, 2: 2, 1: 2, 3: 2 }, null];
+    const stayed = [{ ...quit[0], 4: 2, 5: 0, 12: 2, 14: 2, 8: 1700000001 }, { 4: 1, 2: 2, 1: 2, 3: 2, 5: 2, 6: 0 }, null];
     assert.deepStrictEqual(await read(b.xuid), stayed, 'after the session was deleted');
     await write(b.token, a.xuid, 0, 1, 0, 0); // a's match starts
     await new Promise((r) => setTimeout(r, 1300));
