@@ -28,6 +28,8 @@ PORT_HOST_IMPORT(int, GetFileSizeEx, 8, (void *h, long long *size));
 PORT_HOST_IMPORT(int, FlushFileBuffers, 4, (void *h));
 PORT_HOST_IMPORT(int, MoveFileExA, 12, (const char *from, const char *to, unsigned long flags));
 PORT_HOST_IMPORT(int, DeleteFileA, 4, (const char *path));
+PORT_HOST_IMPORT(int, CreateDirectoryA, 8, (const char *path, void *security));
+PORT_HOST_IMPORT(unsigned long, GetFileAttributesA, 4, (const char *path));
 
 typedef __UINTPTR_TYPE__ w_socket;
 #define W_INVALID_SOCKET (~(w_socket)0)
@@ -778,4 +780,17 @@ int live_host_write_file(const char *path, const char *data, unsigned int size)
         return (int)total;
     host_DeleteFileA(temporary);
     return -1;
+}
+
+int live_host_make_directory(const char *path)
+{
+    if (host_CreateDirectoryA(path, 0))
+        return 0;
+    const unsigned long attributes = host_GetFileAttributesA(path);
+    return attributes != 0xfffffffful && (attributes & 0x10ul) ? 0 : -1; // FILE_ATTRIBUTE_DIRECTORY
+}
+
+int live_host_remove_file(const char *path)
+{
+    return host_DeleteFileA(path) ? 0 : -1;
 }

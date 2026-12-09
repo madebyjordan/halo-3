@@ -555,6 +555,7 @@ EOF
         --device=all \
         --share=network \
         --talk-name=org.freedesktop.portal.Desktop \
+        --filesystem=xdg-data/halo3online:create \
         --env=HALO3_VULKAN=1 \
         --env=PORT_STUB_CONTINUE=1 >/dev/null
 

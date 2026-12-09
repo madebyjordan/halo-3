@@ -535,7 +535,10 @@ function routeAccounts(req, body) {
     if (offensiveGamertag(wanted))
         throw new HttpError(400, 'invalid', NOT_ALLOWED);
     if (byName.has(wanted.toLowerCase()))
-        throw new HttpError(409, 'taken', 'That gamertag is taken.');
+        // Halo 3 Reloaded and ODST Reloaded share accounts through a folder on the PC (port/sdk/online/live.c, "accounts
+        // shared with the other game"): a player whose name this is has made it in the other game. (128 bytes at most.)
+        throw new HttpError(409, 'taken',
+            "That gamertag is taken. If it's yours, start the game you made it in once on this PC, then try again.");
     if (!creationAllowed(req.clientIp))
         throw new HttpError(429, 'rate_limited', 'Too many new accounts from this address. Try again later.');
     const token = crypto.randomBytes(36).toString('base64url');
