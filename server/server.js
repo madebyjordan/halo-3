@@ -254,6 +254,37 @@ try {
     if (e.code !== 'ENOENT')
         throw e;
 }
+// Halo 3: ODST careers, for the website's ODST service record: what each player did in the Firefight games and
+// campaign missions whose results their game sent (see routeOdstResult): xuid -> { firefight, campaign: totals of
+// each, arenas: { "<map id>/<insertion>" -> { games, best, bestDifficulty, kills } }, missions: { map id ->
+// { completed, hardest, best } }, recent }. games: result hash -> when it was counted, so each counts once.
+const ODST_FILE = path.join(DATA_DIR, 'odst.json');
+const odstCareers = new Map();
+const odstGames = new Map();
+try {
+    const kept = JSON.parse(fs.readFileSync(ODST_FILE, 'utf8'));
+    for (const [xuid, career] of Object.entries(kept.players || {}))
+        odstCareers.set(xuid, career);
+    for (const [id, t] of Object.entries(kept.games || {}))
+        if (Date.now() - t < GAME_KEEP_MS)
+            odstGames.set(id, t);
+} catch (e) {
+    if (e.code !== 'ENOENT')
+        throw e;
+}
+let odstTimer = null;
+function writeOdstFile() {
+    odstTimer = null;
+    const tmp = ODST_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify({ players: Object.fromEntries(odstCareers), games: Object.fromEntries(odstGames) }),
+        { mode: 0o600 });
+    fs.renameSync(tmp, ODST_FILE);
+}
+function saveOdst() {
+    if (!odstTimer)
+        odstTimer = setTimeout(writeOdstFile, 1000);
+}
+
 let careersTimer = null;
 function writeCareersFile() {
     careersTimer = null;
@@ -290,6 +321,10 @@ for (const signal of ['SIGTERM', 'SIGINT'])
         if (careersTimer) {
             clearTimeout(careersTimer);
             writeCareersFile();
+        }
+        if (odstTimer) {
+            clearTimeout(odstTimer);
+            writeOdstFile();
         }
         if (betaUseTimer) {
             clearTimeout(betaUseTimer);
@@ -1660,6 +1695,24 @@ function serviceRecord(account) {
             .map(([id, t]) => ({ id: +id, earned: new Date(t * 1000).toISOString() }))
             .sort((a, b) => a.earned.localeCompare(b.earned) || a.id - b.id),
         career: careerRecord(careers.get(account.xuid)),
+        odst: odstRecord(odstCareers.get(account.xuid)),
+    };
+}
+
+// Halo 3: ODST (routeOdstResult); null before the first game. Maps by the game's map id (and insertion point, for a
+// Firefight arena); the website has their names. killsBy: infantry, leader, hero, specialist, light, heavy, giant,
+// standard. score: the team's final score (null when scoring was off).
+function odstRecord(c) {
+    if (!c)
+        return null;
+    return {
+        firefight: c.firefight, campaign: c.campaign,
+        arenas: Object.entries(c.arenas).map(([where, a]) => {
+            const [map, insertion] = where.split('/').map(Number);
+            return { map, insertion, ...a };
+        }).sort((a, b) => b.best - a.best || b.games - a.games),
+        missions: Object.entries(c.missions).map(([map, m]) => ({ map: +map, ...m })).sort((a, b) => a.map - b.map),
+        recent: c.recent,
     };
 }
 
@@ -2311,7 +2364,7 @@ function routeWeb(p, url) {
             .filter((x) => x.at >= 0 && !offensiveGamertag(x.a.gamertag))
             .sort((x, y) => (x.at > 0) - (y.at > 0) || x.a.gamertag.localeCompare(y.a.gamertag))
             .slice(0, 8)
-            .map((x) => ({ gamertag: x.a.gamertag, hasStats: stats.has(x.a.xuid) }));
+            .map((x) => ({ gamertag: x.a.gamertag, hasStats: stats.has(x.a.xuid) || odstCareers.has(x.a.xuid) }));
         return [200, { players: found }];
     }
     const pm = /^\/web\/v1\/players\/([^/]{1,48})$/.exec(p);
@@ -2787,6 +2840,149 @@ function routeGameResult(body, ip) {
     saveCareers();
     log('game result:', JSON.stringify(game.map), JSON.stringify(game.playlist || 'custom game'), 'for',
         known.map((p) => JSON.stringify(accounts.get(p.xuid).gamertag)).join(', '));
+    return null;
+}
+
+// Halo 3: ODST's results (s_blffile_webstats_campaign_result, game_lsp_submit_campaign_result), which every ODST
+// machine sends at the end of each Firefight game (game over, quit or restart) and of each campaign mission won.
+// The PC ports' layout: little-endian, with Halo 3's game_options shape ('gmop', the options at +0x10), the scoring
+// ('cmrp', s_campaing_metagame_globals at +0x10) and the deaths ('cmrs', at +0x10). It names no xuid or gamertag:
+// the options say which machine sent it and which machine each player is on. The numbers are those of ODST's own
+// post-game screen (c_gui_campaign_metagame_data::get_integer_value).
+const ODST_GMOP_SIZE = 0xf920; // Halo 3's is 0xf820: its campaign results come here too, and are not ODST's
+const ODST_TICKS_PER_SECOND = 30;
+const RECENT_ODST = 10;
+function parseOdstResult(body) {
+    if (body.length < 16 || body.length > MAX_UPLOAD)
+        return null;
+    let file = null;
+    for (const inflate of [zlib.inflateSync, zlib.inflateRawSync]) {
+        try {
+            file = inflate(body.subarray(12), { maxOutputLength: 1 << 20 });
+            break;
+        } catch { /* try the other */ }
+    }
+    const gmop = file && blfChunk(file, 'gmop', ODST_GMOP_SIZE, ODST_GMOP_SIZE, true);
+    const cmrp = file && blfChunk(file, 'cmrp', 0x2448, 0x2448, true);
+    const cmrs = file && blfChunk(file, 'cmrs', 0x78, 0x78, true);
+    if (!gmop || !cmrp || !cmrs)
+        return null;
+    const o = gmop.subarray(16), g = cmrp.subarray(16);
+    if (o.readInt32LE(0) !== 1)
+        return null; // not a campaign game (Firefight is one)
+    const hex = (b, at, n) => b.subarray(at, at + n).toString('hex').toUpperCase();
+    const game = {
+        hash: crypto.createHash('sha256').update(gmop).update(cmrp).update(cmrs).digest('hex').slice(0, 24),
+        map: o.readInt32LE(0x20), insertion: o.readInt16LE(0x13e), difficulty: o.readInt16LE(0x13c),
+        scoring: !!o[0x142], firefight: !!o[0x143], skulls: [o.readUInt32LE(0x240), o.readUInt32LE(0x244)],
+        seconds: Math.round(Math.max(0, cmrs.readInt32LE(16)) / ODST_TICKS_PER_SECOND),
+        localMachine: o[0xe684] ? hex(o, 0xe685, 6) : '',
+        // the game's options.players: which machine each is on, and the identifier its scoring row has
+        options: [],
+        timeMultiplier: g.readFloatLE(0x2430), finalScore: Math.round(g.readFloatLE(0x2434)),
+        rows: [],
+    };
+    if (game.difficulty < 0 || game.difficulty > 3)
+        return null;
+    for (let j = 0; j < 16; j++) {
+        const at = 0xe690 + j * 0x128;
+        if (o[at])
+            game.options.push({ index: j, userIndex: o.readInt16LE(at + 2), machine: hex(o, at + 8, 6),
+                identifier: hex(o, at + 0xe, 8) });
+    }
+    const valid = !!cmrp[12];
+    for (let i = 0; valid && i < 4; i++) {
+        const p = 0x68 + i * 0x3f0, s = 24 + i * 0x18;
+        const identifier = hex(g, p, 8);
+        if (/^0+$/.test(identifier))
+            continue; // no player in this row (carnage_report_has_player)
+        const scaled = g.readInt32LE(p + 0x3ec);
+        game.rows.push({
+            index: i, identifier,
+            score: Math.round(scaled / (game.timeMultiplier || 1)), // before the time bonus, as the game shows it
+            kills: g.readInt32LE(p + 0x3e0), medals: g.readInt32LE(p + 0x3e4),
+            // infantry, leader, hero, specialist, light, heavy, giant, standard (the game's sums[] order)
+            killsBy: [0, 1, 2, 3, 4, 5, 6, 7].map((k) => g.readInt16LE(p + 0x3d0 + k * 2)),
+            deaths: hex(cmrs, s, 8) === identifier ? cmrs.readInt32LE(s + 8) : 0,
+            betrayals: hex(cmrs, s, 8) === identifier ? cmrs.readInt32LE(s + 12) : 0,
+        });
+    }
+    return game;
+}
+
+// An ODST result counts once, for the one ODST player signed in from the machine that sent it (by its address, and
+// its network card when the game says which machine it is), with that player's own row of the scoring.
+function routeOdstResult(body, ip) {
+    let game = null;
+    try {
+        game = parseOdstResult(body);
+    } catch { /* a broken file */ }
+    if (!game)
+        return 'not an ODST result';
+    let senders = [...players.values()].filter((p) => p.ip === ip && guestNumber(p.xuid) === 0 &&
+        accounts.has(p.xuid) && online(p.xuid) && titleOf(p.xuid) === ODST_TITLE);
+    const cardOf = (p) => String(p.mac || '').replace(/[^0-9A-F]/g, '');
+    if (game.localMachine && senders.some(cardOf)) // the machine's network card (each game's heartbeat says it)
+        senders = senders.filter((p) => cardOf(p) === game.localMachine);
+    if (senders.length !== 1)
+        return senders.length ? 'more than one ODST player at that address' : 'no ODST player at that address';
+    const xuid = senders[0].xuid;
+    const key = `${game.hash}:${xuid}`;
+    if (odstGames.has(key))
+        return 'counted already';
+    // this machine's signed-in player: the first local one in the options, and the scoring row with its identifier
+    const mine = game.options.filter((x) => !game.localMachine || x.machine === game.localMachine)
+        .sort((a, b) => a.userIndex - b.userIndex)[0];
+    let row = null;
+    if (mine) {
+        const same = game.rows.filter((r) => r.identifier === mine.identifier);
+        row = same.length === 1 ? same[0] : same.find((r) => r.index === mine.index) || null;
+    } else if (game.rows.length === 1) {
+        row = game.rows[0];
+    }
+    const t = now();
+    odstGames.set(key, t);
+    for (const [id, when] of odstGames)
+        if (t - when > GAME_KEEP_MS)
+            odstGames.delete(id);
+    const totals = () => ({ games: 0, seconds: 0, score: 0, kills: 0, deaths: 0, betrayals: 0, medals: 0,
+        killsBy: [0, 0, 0, 0, 0, 0, 0, 0] });
+    const c = odstCareers.get(xuid) || { firefight: totals(), campaign: totals(), arenas: {}, missions: {}, recent: [] };
+    const mode = game.firefight ? c.firefight : c.campaign;
+    mode.games++;
+    mode.seconds += game.seconds;
+    if (row) {
+        mode.score += Math.max(0, row.score);
+        for (const k of ['kills', 'deaths', 'betrayals', 'medals'])
+            mode[k] += Math.max(0, row[k]);
+        row.killsBy.forEach((n, k) => { mode.killsBy[k] += Math.max(0, n); });
+    }
+    const score = game.scoring ? game.finalScore : null; // the team's, with the time bonus: the score the game ends on
+    if (game.firefight) {
+        const where = `${game.map}/${game.insertion}`;
+        const a = c.arenas[where] || (c.arenas[where] = { games: 0, best: 0, bestDifficulty: 0, kills: 0 });
+        a.games++;
+        a.kills += row ? Math.max(0, row.kills) : 0;
+        if (score !== null && score > a.best) {
+            a.best = score;
+            a.bestDifficulty = game.difficulty;
+        }
+    } else {
+        const m = c.missions[game.map] || (c.missions[game.map] = { completed: 0, hardest: 0, best: 0 });
+        m.completed++;
+        m.hardest = Math.max(m.hardest, game.difficulty);
+        if (score !== null)
+            m.best = Math.max(m.best, score);
+    }
+    c.recent.unshift({ at: new Date(t).toISOString(), firefight: game.firefight, map: game.map,
+        insertion: game.insertion, difficulty: game.difficulty, skulls: game.skulls,
+        players: Math.max(1, game.rows.length), seconds: game.seconds, score,
+        ...(row ? { kills: row.kills, deaths: row.deaths, medals: row.medals } : {}) });
+    c.recent.length = Math.min(c.recent.length, RECENT_ODST);
+    odstCareers.set(xuid, c);
+    saveOdst();
+    log('odst result:', game.firefight ? 'firefight' : 'mission', game.map, 'for',
+        JSON.stringify(accounts.get(xuid).gamertag), row ? '' : '(no scoring row)');
     return null;
 }
 
@@ -3376,13 +3572,17 @@ const storage = net.createServer((sock) => {
             const data = m ? storageFile(m[1]) : null;
             storageReply(sock, data ? 200 : 404, data || Buffer.alloc(0));
         } else if (method === 'POST' && /^\/upload_server\/stats\.ashx$/i.test(p)) {
-            // the game sends its campaign results and matchmaking quality here too: only a multiplayer game is kept.
-            // Always DONE: the game would only send it again.
+            // the game sends its campaign results and matchmaking quality here too: Halo 3's multiplayer games and
+            // ODST's Firefight games and missions are kept. Always DONE: the game would only send it again.
             const part = uploadPart(head, buf.subarray(end + 4, end + 4 + length));
             if (/x-halo3-multi/i.test(part.type)) {
                 const why = routeGameResult(part.data, plainIp(sock.remoteAddress));
                 if (why)
                     log('game result not kept:', why);
+            } else if (/x-halo3-campaign/i.test(part.type)) {
+                const why = routeOdstResult(part.data, plainIp(sock.remoteAddress));
+                if (why && why !== 'not an ODST result') // Halo 3's campaign results are not kept
+                    log('odst result not kept:', why);
             }
             storageReply(sock, 200, Buffer.from('DONE'));
         } else {
