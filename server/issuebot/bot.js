@@ -16,9 +16,16 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const MODEL = process.env.ISSUEBOT_MODEL || "claude-haiku-5-5";
 const KNOWLEDGE_FILE = process.env.KNOWLEDGE_FILE || path.join(here, "knowledge.md");
 const DATA_DIR = process.env.DATA_DIR || path.join(here, "data");
-const DAILY_LIMIT = Number(process.env.DAILY_LIMIT || 300);          // answers a day, all users together
-const USER_COOLDOWN_MS = Number(process.env.USER_COOLDOWN_S || 20) * 1000;
+// Limits, so nobody can run up the API bill. Counters are kept in $DATA_DIR/limits.json and survive restarts.
+const MONTHLY_BUDGET_USD = Number(process.env.MONTHLY_BUDGET_USD || 5);  // stop answering for the month past this
+const DAILY_LIMIT = Number(process.env.DAILY_LIMIT || 100);              // answers a day, everyone together
+const USER_DAILY_LIMIT = Number(process.env.USER_DAILY_LIMIT || 8);      // answers a day for one person
+const USER_COOLDOWN_MS = Number(process.env.USER_COOLDOWN_S || 60) * 1000;
+const MIN_ACCOUNT_AGE_MS = Number(process.env.MIN_ACCOUNT_AGE_DAYS || 7) * 86400000; // brand-new Discord accounts are ignored
 const CHANNELS = (process.env.CHANNELS || "").split(",").map((s) => s.trim()).filter(Boolean); // empty = any
+// Claude Haiku 5.5 prices in $ per million tokens (prompts under 100K tokens), for the monthly budget.
+// Change these with ISSUEBOT_MODEL. The 5-minute cache write is 1.25x input, a cache read 0.1x.
+const PRICE = { input: 0.10, output: 0.50, cacheWrite: 0.125, cacheRead: 0.01 };
 
 const MAX_IMAGES = 3;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -138,6 +145,25 @@ async function answer(parts) {
   return { reply: reply || "i couldn't work that one out, a dev will take a look", usage: response.usage, stop: response.stop_reason };
 }
 
+// ---------------------------------------------------------------------------------------------
+// Spending and answer counters, saved to disk.
+const LIMITS_FILE = path.join(DATA_DIR, "limits.json");
+let limits = { month: "", spentUsd: 0, day: "", answered: 0, users: {}, toldOverLimit: {} };
+try { limits = { ...limits, ...JSON.parse(fs.readFileSync(LIMITS_FILE, "utf8")) }; } catch { /* first run */ }
+
+function rollLimits() {
+  const now = new Date().toISOString();
+  if (limits.month !== now.slice(0, 7)) { limits.month = now.slice(0, 7); limits.spentUsd = 0; }
+  if (limits.day !== now.slice(0, 10)) { limits.day = now.slice(0, 10); limits.answered = 0; limits.users = {}; limits.toldOverLimit = {}; }
+}
+function saveLimits() {
+  fs.writeFile(LIMITS_FILE, JSON.stringify(limits), () => {});
+}
+function costOf(u) {
+  return ((u.input_tokens || 0) * PRICE.input + (u.output_tokens || 0) * PRICE.output +
+    (u.cache_creation_input_tokens || 0) * PRICE.cacheWrite + (u.cache_read_input_tokens || 0) * PRICE.cacheRead) / 1e6;
+}
+
 function logReply(entry) {
   fs.appendFile(path.join(DATA_DIR, "replies.jsonl"), JSON.stringify({ at: new Date().toISOString(), ...entry }) + "\n", () => {});
 }
@@ -173,13 +199,13 @@ async function askMode(argv) {
   }
   const r = await answer({ context: [], target: null, asker: { who: "a player", text: question }, attachments });
   console.log(r.reply);
-  console.error(`\n[${r.stop}] in ${r.usage.input_tokens} + cached ${r.usage.cache_read_input_tokens ?? 0} + cache write ${r.usage.cache_creation_input_tokens ?? 0}, out ${r.usage.output_tokens}`);
+  console.error(`\n[${r.stop}] $${costOf(r.usage).toFixed(5)}, in ${r.usage.input_tokens} + cached ${r.usage.cache_read_input_tokens ?? 0} + cache write ${r.usage.cache_creation_input_tokens ?? 0}, out ${r.usage.output_tokens}`);
 }
 
 // ---------------------------------------------------------------------------------------------
 // Discord.
 async function discordMode() {
-  const { Client, GatewayIntentBits, Options, Events } = await import("discord.js");
+  const { Client, GatewayIntentBits, Options, Events, PermissionFlagsBits } = await import("discord.js");
   if (!process.env.DISCORD_TOKEN) throw new Error("DISCORD_TOKEN is not set");
 
   const client = new Client({
@@ -196,8 +222,9 @@ async function discordMode() {
   });
 
   const lastAsked = new Map();
-  let day = "", answeredToday = 0;
   const busy = new Set();
+  const MAX_IN_FLIGHT = 3;   // answers being written at once, everyone together
+  let inFlight = 0;
 
   const nameOf = (m) => (m.author.id === client.user.id ? "issuebot (you)" : m.member?.displayName || m.author.globalName || m.author.username);
   const attsOf = (m) => [...m.attachments.values()].map((a) => ({ name: a.name, url: a.url, size: a.size, contentType: a.contentType }));
@@ -225,20 +252,32 @@ async function discordMode() {
       if (CHANNELS.length && !CHANNELS.includes(msg.channelId) && !CHANNELS.includes(msg.channel.parentId)) return;
 
       const now = Date.now();
-      const today = new Date().toISOString().slice(0, 10);
-      if (today !== day) { day = today; answeredToday = 0; }
-      if (busy.has(msg.author.id)) return;
-      if (now - (lastAsked.get(msg.author.id) || 0) < USER_COOLDOWN_MS) {
+      const uid = msg.author.id;
+      // moderators (Manage Messages) skip the per-person limits, never the daily or monthly ones
+      const isMod = msg.member?.permissions.has(PermissionFlagsBits.ManageMessages) ?? false;
+      rollLimits();
+      // says why once a day per person, then only reacts, so the bot can't be made to spam the channel
+      const refuse = async (why) => {
+        if (limits.toldOverLimit[uid]) { await msg.react("⏳").catch(() => {}); return; }
+        limits.toldOverLimit[uid] = true;
+        saveLimits();
+        await msg.reply(why).catch(() => {});
+      };
+      if (busy.has(uid)) return;
+      if (!isMod && now - msg.author.createdTimestamp < MIN_ACCOUNT_AGE_MS) return;
+      if (limits.spentUsd >= MONTHLY_BUDGET_USD) return refuse("i'm out of answers for this month, a dev will take a look");
+      if (limits.answered >= DAILY_LIMIT) return refuse("i'm out of answers for today, a dev will take a look");
+      if (!isMod && (limits.users[uid] || 0) >= USER_DAILY_LIMIT) return refuse("that's all the answers i can give you today, a dev will take a look");
+      if (inFlight >= MAX_IN_FLIGHT || (!isMod && now - (lastAsked.get(uid) || 0) < USER_COOLDOWN_MS)) {
         await msg.react("⏳").catch(() => {});
         return;
       }
-      if (answeredToday >= DAILY_LIMIT) {
-        await msg.reply("i've hit my limit of answers for today, a dev will take a look");
-        return;
-      }
-      lastAsked.set(msg.author.id, now);
-      busy.add(msg.author.id);
-      answeredToday++;
+      lastAsked.set(uid, now);
+      busy.add(uid);
+      inFlight++;
+      limits.answered++;
+      limits.users[uid] = (limits.users[uid] || 0) + 1;
+      saveLimits();
 
       await msg.channel.sendTyping().catch(() => {});
       const typing = setInterval(() => msg.channel.sendTyping().catch(() => {}), 8000);
@@ -266,6 +305,9 @@ async function discordMode() {
           attachments,
         };
         const r = await answer(parts);
+        rollLimits();
+        limits.spentUsd += costOf(r.usage);
+        saveLimits();
         const chunks = splitForDiscord(r.reply);
         let first = true;
         for (const chunk of chunks) {
@@ -276,11 +318,12 @@ async function discordMode() {
         logReply({
           guild: msg.guild.name, channel: msg.channel.name, asker: nameOf(msg), url: msg.url,
           question: asked, target: parts.target?.text ?? null, attachments: attachments.map((a) => a.name),
-          reply: r.reply, stop: r.stop, usage: r.usage,
+          reply: r.reply, stop: r.stop, usage: r.usage, costUsd: costOf(r.usage), monthUsd: limits.spentUsd,
         });
       } finally {
         clearInterval(typing);
-        busy.delete(msg.author.id);
+        busy.delete(uid);
+        inFlight--;
       }
     } catch (e) {
       console.error("answer failed:", e);

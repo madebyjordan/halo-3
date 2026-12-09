@@ -4,7 +4,8 @@
 # The two secrets live in /etc/halo3-issuebot.env (readable by root only), never in the repo:
 #   DISCORD_TOKEN=...
 #   ANTHROPIC_API_KEY=...
-# Optional there too: CHANNELS=<id>,<id> (only answer in these), DAILY_LIMIT=300, USER_COOLDOWN_S=20
+# Optional there too (defaults shown): MONTHLY_BUDGET_USD=5 DAILY_LIMIT=100 USER_DAILY_LIMIT=8
+#   USER_COOLDOWN_S=60 MIN_ACCOUNT_AGE_DAYS=7 CHANNELS=<id>,<id> (only answer in these channels)
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
