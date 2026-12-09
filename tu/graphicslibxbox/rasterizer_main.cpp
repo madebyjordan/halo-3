@@ -1927,6 +1927,46 @@ unsigned long k_rasterizer_vertex_shader_7[60] = {
     0x00c0c000, 0xc2010100, 0xc8038000, 0x00b0b000,
     0xc2000000, 0x00000000, 0x00000000, 0x00000000,
 };
+// @address 0x7e7d48 k_rasterizer_vertex_shader_8
+unsigned long k_rasterizer_vertex_shader_8[69] = {
+    0x102a1101, 0x0000009c, 0x00000078, 0x00000000,
+    0x00000024, 0x00000000, 0x00000058, 0x00000000,
+    0x00000000, 0x00000030, 0x0000001c, 0x00000023,
+    0xfffe0300, 0x00000000, 0x00000000, 0x00000000,
+    0x0000001c, 0x76735f33, 0x5f300032, 0x2e302e36,
+    0x3133322e, 0x3000abab, 0x00000000, 0x00000078,
+    0x00110002, 0x00000000, 0x00000000, 0x00001842,
+    0x00000001, 0x00000003, 0x00000002, 0x00000290,
+    0x00100003, 0x00005004, 0x0030a005, 0x00003050,
+    0x0001f151, 0x00001007, 0x00001008, 0x70153003,
+    0x00001200, 0xc2000000, 0x00001006, 0x00001200,
+    0xc4000000, 0x00002007, 0x00002200, 0x00000000,
+    0x05f82000, 0x00000f48, 0x00000000, 0x05f81000,
+    0x00000fc8, 0x00000000, 0x05f80000, 0x00000688,
+    0x00000000, 0xc80f803e, 0x00c0c000, 0xc2020200,
+    0xc8038000, 0x00b0b000, 0xc2010100, 0xc80f8001,
+    0x00000000, 0xc2000000,
+};
+// @address 0x7e7e60 k_rasterizer_vertex_shader_9
+unsigned long k_rasterizer_vertex_shader_9[69] = {
+    0x102a1101, 0x0000009c, 0x00000078, 0x00000000,
+    0x00000024, 0x00000000, 0x00000058, 0x00000000,
+    0x00000000, 0x00000030, 0x0000001c, 0x00000023,
+    0xfffe0300, 0x00000000, 0x00000000, 0x00000000,
+    0x0000001c, 0x76735f33, 0x5f300032, 0x2e302e36,
+    0x3133322e, 0x3000abab, 0x00000000, 0x00000078,
+    0x00110002, 0x00000000, 0x00000000, 0x00001842,
+    0x00000001, 0x00000003, 0x00000002, 0x00000290,
+    0x00100003, 0x00005004, 0x0030a005, 0x00003050,
+    0x0001f151, 0x00001007, 0x00001008, 0x70153003,
+    0x00001200, 0xc2000000, 0x00001006, 0x00001200,
+    0xc4000000, 0x00002007, 0x00002200, 0x00000000,
+    0x05f82000, 0x00000f48, 0x00000000, 0x05f81000,
+    0x00000fc8, 0x00000000, 0x05f80000, 0x00000688,
+    0x00000000, 0xc80f803e, 0x00c0c000, 0xc2020200,
+    0xc8038000, 0x00b0b000, 0xc2010100, 0xc80f8001,
+    0x00000000, 0xc2000000,
+};
 // @address 0x7e7f78 k_rasterizer_pixel_shader_0
 unsigned long k_rasterizer_pixel_shader_0[77] = {
     0x102a1100, 0x000000e0, 0x00000054, 0x00000000,
@@ -2273,6 +2313,72 @@ unsigned long k_rasterizer_pixel_shader_7[73] = {
     0x00000000, 0xc2000000, 0x00000000, 0x00000000,
     0x00000000,
 };
+// @address 0x7e9378 k_rasterizer_pixel_shader_8
+unsigned long k_rasterizer_pixel_shader_8[140] = {
+    0x102a1100, 0x00000124, 0x0000010c, 0x00000000,
+    0x00000024, 0x000000d4, 0x000000fc, 0x00000000,
+    0x00000000, 0x000000ac, 0x0000001c, 0x000000a1,
+    0xffff0300, 0x00000003, 0x0000001c, 0x00000000,
+    0x0000009a, 0x00000058, 0x00020002, 0x00010000,
+    0x00000060, 0x00000000, 0x00000070, 0x00030000,
+    0x00010000, 0x00000080, 0x00000000, 0x00000090,
+    0x00020064, 0x00010000, 0x00000060, 0x00000000,
+    0x7363616c, 0x6500abab, 0x00010003, 0x00010004,
+    0x00010000, 0x00000000, 0x736f7572, 0x63655f73,
+    0x616d706c, 0x657200ab, 0x0004000c, 0x00010001,
+    0x00010000, 0x00000000, 0x75765f63, 0x6f6f7264,
+    0x73007073, 0x5f335f30, 0x00322e30, 0x2e363133,
+    0x322e3000, 0x00000000, 0x00000001, 0x00000000,
+    0x00000000, 0x00000014, 0x01fc0010, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000040,
+    0x000000cc, 0x10000300, 0x00000004, 0x00000000,
+    0x00001842, 0x00030003, 0x00000001, 0x00003050,
+    0x0000f151, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x3f800000, 0x3e4ccccd, 0x3f4ccccd,
+    0x00000000, 0x01555002, 0x00001200, 0xc4000000,
+    0x00006007, 0x300d1200, 0x22000000, 0x10080001,
+    0x1f1ffeff, 0x00004000, 0x10082001, 0x1f1ffffb,
+    0x001e4000, 0x10082001, 0x1f1fffdf, 0x00024000,
+    0x10082001, 0x1f1ffeff, 0x00404000, 0x10082001,
+    0x1f1ff7ff, 0x03c04000, 0xc8050003, 0x006dc700,
+    0x85006400, 0x140a0003, 0x0061616c, 0x65640001,
+    0xc80f0002, 0x00a700c6, 0xec030200, 0x0c210300,
+    0x00ba6cc6, 0x9002ffff, 0x14010000, 0x00c66cb1,
+    0xe0000001, 0x0c410300, 0x006c6cc6, 0xc00002ff,
+    0x14010000, 0x006cb1c6, 0xa100ff01, 0x0c810303,
+    0x006c1bc6, 0xc10001ff, 0xc80f8000, 0x00550000,
+    0x81030200,
+};
+// @address 0x7e95a8 k_rasterizer_pixel_shader_9
+unsigned long k_rasterizer_pixel_shader_9[102] = {
+    0x102a1100, 0x000000d4, 0x000000c4, 0x00000000,
+    0x00000024, 0x00000084, 0x000000ac, 0x00000000,
+    0x00000000, 0x0000005c, 0x0000001c, 0x0000004f,
+    0xffff0300, 0x00000001, 0x0000001c, 0x00000000,
+    0x00000048, 0x00000030, 0x00020002, 0x00010000,
+    0x00000038, 0x00000000, 0x7363616c, 0x6500abab,
+    0x00010003, 0x00010004, 0x00010000, 0x00000000,
+    0x70735f33, 0x5f300032, 0x2e302e36, 0x3133322e,
+    0x3000abab, 0x00000000, 0x00000001, 0x00000000,
+    0x00000000, 0x00000014, 0x01fc0010, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000040,
+    0x00000084, 0x10000100, 0x00000004, 0x00000000,
+    0x00001842, 0x00030003, 0x00000001, 0x00003050,
+    0x0000f151, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x3f333333, 0x00000000, 0x3da1af28,
+    0x3f0d7943, 0x3f000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x6002c400, 0x12000000,
+    0x00002008, 0x00002200, 0x00000000, 0xc8040000,
+    0x00c66c00, 0x46fe0000, 0xc8080000, 0x001b6c00,
+    0x45fe0000, 0xc8010000, 0x006c6c00, 0x8600ff00,
+    0xc8010000, 0x001b6c00, 0xc1000000, 0xc8010000,
+    0x006c6cb1, 0x8c00fefe, 0xc8010000, 0x00c66cb1,
+    0xcc0000fe, 0xc8010000, 0x006c1b00, 0xc1000100,
+    0xa880c000, 0x00000000, 0xc2000002,
+};
 }
 
 // 0x447848
@@ -2300,15 +2406,14 @@ void rasterizer_main_dispose_shared_shaders(void)
 void rasterizer_main_initialize_shared_shaders(void)
 {
     rasterizer_main_shader_cache *shader_cache = &g_rasterizer_shared_shader_cache;
-    // TU2 (12070) adds shared shaders 8 and 9 (pixel 0x7e9378 [140 words] and 0x7e95a8 [102], vertex 0x7e7d48 and
-    // 0x7e7e60 [69 each]). TU2-STAGE3: their microcode is not in source (cleanroom: retail shader bytecode), so those
-    // slots stay empty and explicit shader index -2/-3 in rasterizer_draw_dynamic_screen_quad binds no shader.
+    // TU2 (12070) adds shared shaders 8 and 9: explicit shader index -2/-3 in rasterizer_draw_dynamic_screen_quad, which
+    // c_gui_bitmap_widget_render asks for to draw a matchmaking lobby's rank badges and player bitmaps.
     for (long i = 0; i < k_rasterizer_shared_shader_count; i++) {
         {
             const DWORD *pixel_shader_functions[k_rasterizer_shared_shader_count] = {
                 k_rasterizer_pixel_shader_0, k_rasterizer_pixel_shader_1, k_rasterizer_pixel_shader_2, k_rasterizer_pixel_shader_3,
                 k_rasterizer_pixel_shader_4, k_rasterizer_pixel_shader_5, k_rasterizer_pixel_shader_6, k_rasterizer_pixel_shader_7,
-                NULL, NULL
+                k_rasterizer_pixel_shader_8, k_rasterizer_pixel_shader_9
             };
             const DWORD *function = pixel_shader_functions[i];
             D3DPixelShader *shader = 0;
@@ -2319,7 +2424,7 @@ void rasterizer_main_initialize_shared_shaders(void)
             const DWORD *vertex_shader_functions[k_rasterizer_shared_shader_count] = {
                 k_rasterizer_vertex_shader_1, k_rasterizer_vertex_shader_1, k_rasterizer_vertex_shader_2, k_rasterizer_vertex_shader_3,
                 k_rasterizer_vertex_shader_4, k_rasterizer_vertex_shader_5, k_rasterizer_vertex_shader_6, k_rasterizer_vertex_shader_7,
-                NULL, NULL
+                k_rasterizer_vertex_shader_8, k_rasterizer_vertex_shader_9
             };
             const DWORD *function = vertex_shader_functions[i];
             D3DVertexShader *shader = 0;

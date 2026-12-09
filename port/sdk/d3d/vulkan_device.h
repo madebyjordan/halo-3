@@ -75,9 +75,11 @@ void PORT_MS_ABI port_vk_set_shadows(const struct s_port_vk_shadows *shadows);
 #define PORT_VK_STAGE_VERTEX 0u
 #define PORT_VK_STAGE_PIXEL 1u
 
-/* Associates a shader object with its physical microcode (see shader_pack_hash_microcode for the byte order). */
+/* Associates a shader object with its physical microcode (see shader_pack_hash_microcode for the byte order).
+ * semantics: the hash of the semantics its container declares (null_device.cpp shader_semantics, 0 if unknown); a pack
+ * keeps a shader whose microcode an earlier one shares, but with other semantics, under microcode hash ^ semantics. */
 void PORT_MS_ABI port_vk_shader_register(const void *object, uint32_t stage, const void *microcode, uint32_t size_bytes,
-                             uint32_t words_in_host_order);
+                             uint32_t words_in_host_order, uint64_t semantics);
 void PORT_MS_ABI port_vk_shader_forget(const void *object);
 /* The pack shader of a registered object (SHADER_PACK_NOT_FOUND if unknown or the pack has no counterpart). */
 uint32_t PORT_MS_ABI port_vk_shader_pack_index(const void *object);

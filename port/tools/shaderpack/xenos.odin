@@ -17,6 +17,7 @@ package main
 import "core:fmt"
 import "core:hash"
 import "core:os"
+import "core:path/filepath"
 import "core:slice"
 import "core:strings"
 import "core:sync"
@@ -107,7 +108,28 @@ put_module_meta :: proc(table: ^[dynamic]u8, meta: xenos.Module_Meta) {
 }
 
 // Translates every shader of the set and writes the version 3 pack to opts.out (+ .tsv manifest).
+// Title Update 2's shared shaders 8 and 9 (a matchmaking lobby's rank badges) are only in the PC game, not in the
+// retail PE: --game, or the game next to this tool.
+read_game_shaders :: proc(mc: ^Microcode_Set) {
+	path := opts.game
+	if path == "" {
+		dir := filepath.dir(os.args[0])
+		for name in ([]string{"halo3.exe", "halo3"}) {
+			p, _ := filepath.join({dir, name})
+			if os.exists(p) {path = p; break}
+		}
+	}
+	if path == "" {
+		fmt.eprintln("shaderpack: no game (halo3.exe) next to shaderpack: Title Update 2's shared shaders are left out")
+		return
+	}
+	if n, ok := microcode_read_game_executable(path, mc); ok {
+		fmt.printfln("shaderpack: %s: %d shader functions only the game has", path, n)
+	}
+}
+
 xenos_build :: proc(mc: ^Microcode_Set, maps: int) {
+	read_game_shaders(mc)
 	n := len(mc.shaders)
 	if n == 0 {fail("no retail shaders in the given maps")}
 	abi6 := opts.xenos_abi == xenos.ABI_VERSION_BINDLESS

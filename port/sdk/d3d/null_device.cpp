@@ -1191,11 +1191,39 @@ uint64_t take_draw_dirty(s_port_device *pd)
 // Shaders: the microcode a D3D shader object runs, registered with the renderer by hash.
 const DWORD k_container_magic = 0x102a1100u;
 
+// The semantics a container declares (a vertex shader's vertex elements and interpolators, a pixel shader's
+// interpolators), as port/tools/shaderpack/microcode.odin microcode_semantics hashes them: FNV-1a 64 over the words'
+// big-endian bytes, 0 if the record does not fit. The same microcode can declare different ones (Title Update 2's
+// shared vertex shader 8 is vertex shader 1's microcode with Texcoord1 for Color0), and the translation binds by them.
+uint64_t shader_semantics(uint32_t stage, const DWORD *header, bool host)
+{
+    const auto word = [&](uint64_t i) { return (uint64_t)(host ? header[i] : swap32(header[i])); };
+    const uint64_t vsize = word(1), so = word(6);
+    if (vsize < 0x24 || (vsize & 3) || (so & 3) || so < 0x24 || so + 0x24 > vsize)
+        return 0;
+    uint64_t at = so + 0x20, end = vsize;
+    if (stage == PORT_VK_STAGE_VERTEX) {
+        uint64_t interpolators = ((word(so / 4 + 2) >> 20) & 0xf) + 1;
+        const uint64_t elements = word(so / 4 + 7), patches = word(so / 4 + 8);
+        const uint64_t base = so + 0x24 + 4 * word(so / 4 + 6);
+        if (base + 4 * (elements + interpolators + patches) > vsize)
+            interpolators = 0;
+        if (base > vsize)
+            return 0;
+        at = base;
+        end = base + 4 * (elements + interpolators) < vsize ? base + 4 * (elements + interpolators) : vsize;
+    }
+    uint64_t h = 0xcbf29ce484222325ull;
+    for (uint64_t i = at; i < end; i++)
+        h = (h ^ ((word(i / 4) >> (24 - 8 * (i & 3))) & 0xff)) * 0x100000001b3ull;
+    return h;
+}
+
 void register_shader(const void *object, uint32_t stage, const DWORD *header, const void *physical, bool host)
 {
     const auto word = [&](DWORD i) { return host ? header[i] : swap32(header[i]); };
     const DWORD size = word(2);
-    port_vk_shader_register(object, stage, physical, size, host);
+    port_vk_shader_register(object, stage, physical, size, host, shader_semantics(stage, header, host));
 #ifdef HALO3_64BIT
     if (stage == PORT_VK_STAGE_PIXEL && physical && word(1) >= 0x24) {
         const DWORD record = word(6);

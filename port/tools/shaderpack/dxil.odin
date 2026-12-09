@@ -211,6 +211,7 @@ dxil_check_container :: proc(m: ^Dxil_Module) -> string {
 
 // Translates every shader of the set with both backends, compiles the HLSL modules and writes the version 4 pack.
 dxil_build :: proc(mc: ^Microcode_Set, maps: int) {
+	read_game_shaders(mc)
 	n := len(mc.shaders)
 	if n == 0 {fail("no retail shaders in the given maps")}
 	t0 := time.tick_now()

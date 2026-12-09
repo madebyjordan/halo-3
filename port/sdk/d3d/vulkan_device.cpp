@@ -7058,7 +7058,7 @@ void PORT_MS_ABI port_vk_set_shadows(const s_port_vk_shadows *shadows)
 }
 
 void PORT_MS_ABI port_vk_shader_register(const void *object, uint32_t stage, const void *microcode, uint32_t size_bytes,
-                             uint32_t words_in_host_order)
+                             uint32_t words_in_host_order, uint64_t semantics)
 {
     if (record_remote()) {
         auto &hint = record_linear_vs_slot(object);
@@ -7068,7 +7068,7 @@ void PORT_MS_ABI port_vk_shader_register(const void *object, uint32_t stage, con
             __atomic_store_n(&hint.shader, (const void *)nullptr, __ATOMIC_RELEASE);
         }
         return record_array((const uint8_t *)microcode, size_bytes, [=](const uint8_t *copy) {
-            port_vk_shader_register(object, stage, copy, size_bytes, words_in_host_order);
+            port_vk_shader_register(object, stage, copy, size_bytes, words_in_host_order, semantics);
             if (stage == PORT_VK_STAGE_VERTEX) {
                 const auto *entry = shader_entry(object);
                 s_shader_pack_xenos meta;
@@ -7111,6 +7111,16 @@ void PORT_MS_ABI port_vk_shader_register(const void *object, uint32_t stage, con
         return;
     uint32_t lo, hi;
     shader_pack_hash_microcode(microcode, size_bytes, (int)words_in_host_order, &lo, &hi);
+    // a shader whose microcode an earlier one shares but whose container declares other semantics is in the pack under
+    // its microcode hash ^ semantics (shaderpack microcode_find)
+    if (semantics) {
+        const uint32_t variant_lo = lo ^ (uint32_t)semantics, variant_hi = hi ^ (uint32_t)(semantics >> 32);
+        if (shader_pack_find_microcode(g_pack, stage, variant_lo, variant_hi, 0) != SHADER_PACK_NOT_FOUND ||
+            (g_xenos && shader_pack_find_xenos(g_pack, stage, variant_lo, variant_hi, 0) != SHADER_PACK_NOT_FOUND)) {
+            lo = variant_lo;
+            hi = variant_hi;
+        }
+    }
     entry->hash_lo = lo;
     entry->hash_hi = hi;
     s_shader_pack_microcode m;

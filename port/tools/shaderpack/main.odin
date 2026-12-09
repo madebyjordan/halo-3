@@ -23,6 +23,8 @@
 //                      DXIL by DXC ($DXC, default DXC_DEFAULT; default --out tmp/shaders-work/halo3_shaders_dxil.pack);
 //                      takes the --xenos options
 //     --dxil-work DIR  with --dxil: sources, containers, DXC logs and the compile cache (default tmp/shaders-work/dxil)
+//     --game F         with --xenos / --dxil: the PC game (default halo3.exe or halo3 next to shaderpack), for the
+//                      shared shaders Title Update 2 added (microcode_read_game_executable)
 //     --executable F   the retail executable image (PE, e.g. $HALO3_RETAIL_PE): its embedded D3D shader functions
 //                      (CreateVertexShader / CreatePixelShader) get microcode entries; the HLSL files that carry
 //                      //@function vs|ps <fnv64> (port/shaders/hlsl_2007) implement them
@@ -138,6 +140,7 @@ Options :: struct {
 	survey:    bool,
 	dump:      string,
 	executable: string,
+	game:      string, // --game: the PC game whose own shader functions are read too (default: next to this tool)
 	dxc:       string,
 	fingerprint: u64,
 	cache_dir: string,
@@ -203,6 +206,7 @@ main :: proc() {
 		case "--survey-microcode": opts.survey = true
 		case "--dump-microcode": opts.dump = value(args, &i)
 		case "--executable": opts.executable = value(args, &i)
+		case "--game": opts.game = value(args, &i)
 		case:
 			if strings.has_prefix(a, "-j") {
 				n, ok := strconv.parse_int(a[2:])

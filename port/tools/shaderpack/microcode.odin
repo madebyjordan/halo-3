@@ -80,6 +80,7 @@ Microcode_Shader :: struct {
 	// virtual part, and the physical part (the hashed bytes)
 	object:  []u8,
 	ucode:   []u8,
+	semantics: u64, // microcode_semantics of its container
 }
 
 // Resolve the authored mask binding from each compiled permutation's Xbox constant table.
@@ -111,6 +112,41 @@ Microcode_Set :: struct {
 
 microcode_key :: proc(h: u64, stage: Stage) -> u64 {return h ~ (u64(stage) + 1) * 0x9e3779b97f4a7c15}
 
+// The semantics a microcode container declares: a vertex shader's vertex elements and interpolators, a pixel shader's
+// interpolators (the words port/tools/xenos_spirv container_parse reads), as FNV-1a 64 over their big-endian bytes; 0
+// when the container's record does not fit. The translation binds inputs and outputs by them, and the same microcode
+// can declare different ones: Title Update 2's shared vertex shader 8 is vertex shader 1's microcode with its second
+// interpolator Texcoord1 instead of Color0. The runtime computes the same (null_device.cpp shader_semantics).
+microcode_semantics :: proc(c: []u8, stage: Stage) -> u64 {
+	if len(c) < 0x24 {return 0}
+	vsize := int(be32(c, 4))
+	so := int(be32(c, 0x18))
+	if vsize > len(c) || vsize % 4 != 0 || so % 4 != 0 || so < 0x24 || so + 0x24 > vsize {return 0}
+	at, end := so + 0x20, vsize
+	if stage == .VS {
+		nint := u64((be32(c, so + 8) >> 20) & 0xf) + 1
+		nve, npatch := u64(be32(c, so + 0x1c)), u64(be32(c, so + 0x20))
+		base := u64(so + 0x24) + 4 * u64(be32(c, so + 0x18))
+		if base + 4 * (nve + nint + npatch) > u64(vsize) {nint = 0}
+		if base > u64(vsize) {return 0}
+		at = int(base)
+		end = int(min(base + 4 * (nve + nint), u64(vsize)))
+	}
+	return hash.fnv64a(c[at:end])
+}
+
+// The shader with this microcode and these semantics, and the hash the pack keys it by: the first one seen keeps the
+// microcode's own hash, a later one that declares other semantics is kept apart under hash ~ semantics (the runtime
+// looks for that first).
+microcode_find :: proc(set: ^Microcode_Set, h, semantics: u64, stage: Stage) -> (key_hash: u64, index: int, found: bool) {
+	i, ok := set.index[microcode_key(h, stage)]
+	if !ok {return h, 0, false}
+	if semantics == 0 || set.shaders[i].semantics == semantics {return h, i, true}
+	v := h ~ semantics
+	j, okv := set.index[microcode_key(v, stage)]
+	return v, j, okv
+}
+
 // microcode and constants of the compiled shader element at tag-space address `element`
 microcode_read_compiled :: proc(m: ^Map, set: ^Microcode_Set, element: u32, stage: Stage, src: Microcode_Source) -> bool {
 	e := map_at(m, element, 0x50) or_return
@@ -138,16 +174,14 @@ microcode_read_compiled :: proc(m: ^Map, set: ^Microcode_Set, element: u32, stag
 		k := map_at(m, cp + u32(8 * c), 8) or_return
 		append(&s.constants, Xbox_Constant{name = map_sid(m, be32(b, k)), reg = u16(be16(b, k + 4)), count = b[k + 6], set = b[k + 7]})
 	}
-	h := hash.fnv64a(b[phys:][:psize])
-	key := microcode_key(h, stage)
-	i, found := set.index[key]
+	vsize := int(be32(b, rt + ch + 4))
+	obj := map_at(m, rtp, ch + vsize) or_return
+	h, i, found := microcode_find(set, hash.fnv64a(b[phys:][:psize]), microcode_semantics(b[obj + ch:][:vsize], stage), stage)
 	if !found {
 		i = len(set.shaders)
-		set.index[key] = i
-		sh := Microcode_Shader{hash = h, size = psize, stage = stage}
+		set.index[microcode_key(h, stage)] = i
+		sh := Microcode_Shader{hash = h, size = psize, stage = stage, semantics = microcode_semantics(b[obj + ch:][:vsize], stage)}
 		if set.keep_code {
-			vsize := int(be32(b, rt + ch + 4))
-			obj := map_at(m, rtp, ch + vsize) or_return
 			sh.object = slice.clone(b[obj:][:ch + vsize])
 			sh.ucode = slice.clone(b[phys:][:psize])
 		}
@@ -177,6 +211,28 @@ microcode_read_executable :: proc(path: string, set: ^Microcode_Set) -> (found: 
 		return 0, false
 	}
 	defer delete(data)
+	return microcode_read_executable_image(data, set), true
+}
+
+// The PC game itself (halo3.exe) keeps the shared shaders Title Update 2 added to the executable (rasterizer_main.cpp
+// k_rasterizer_*_shader_8/9) as arrays of 32-bit words in its own, little-endian, byte order. The retail PE a player
+// unpacks from a disc predates them, so the pack reads them from the game: the image with every word byte-swapped is
+// read like a retail PE (functions already known from the retail PE or the maps are skipped).
+microcode_read_game_executable :: proc(path: string, set: ^Microcode_Set) -> (found: int, ok: bool) {
+	data, err := os.read_entire_file(path, context.allocator)
+	if err != nil {
+		fmt.eprintfln("shaderpack: cannot read %s", path)
+		return 0, false
+	}
+	defer delete(data)
+	for i := 0; i + 4 <= len(data); i += 4 {
+		data[i], data[i + 3] = data[i + 3], data[i]
+		data[i + 1], data[i + 2] = data[i + 2], data[i + 1]
+	}
+	return microcode_read_executable_image(data, set), true
+}
+
+microcode_read_executable_image :: proc(data: []u8, set: ^Microcode_Set) -> (found: int) {
 	b := data
 	n := len(b)
 	for at := 0; at + 0x28 <= n; at += 4 {
@@ -209,15 +265,15 @@ microcode_read_executable :: proc(path: string, set: ^Microcode_Set) -> (found: 
 			continue
 		}
 		phys := b[at + vsize:][:psize]
-		h := hash.fnv64a(phys)
-		key := microcode_key(h, stage)
-		if _, seen := set.index[key]; seen {
-			delete(src.constants) // the same microcode is already known (a tag, or an earlier copy in the image)
+		semantics := microcode_semantics(b[at:][:vsize], stage)
+		h, _, seen := microcode_find(set, hash.fnv64a(phys), semantics, stage)
+		if seen {
+			delete(src.constants) // the same shader is already known (a tag, or an earlier copy in the image)
 			continue
 		}
 		src.name = fmt.aprintf("executable+0x%x", at)
-		set.index[key] = len(set.shaders)
-		sh := Microcode_Shader{hash = h, size = psize, stage = stage}
+		set.index[microcode_key(h, stage)] = len(set.shaders)
+		sh := Microcode_Shader{hash = h, size = psize, stage = stage, semantics = semantics}
 		if set.keep_code {
 			// a function is the container alone: the translator reads it after an (absent, zeroed) shader object
 			ch := stage == .PS ? 0x28 : 0x368
@@ -230,7 +286,7 @@ microcode_read_executable :: proc(path: string, set: ^Microcode_Set) -> (found: 
 		found += 1
 		at += vsize + psize - 4
 	}
-	return found, true
+	return found
 }
 
 // compiled shader block of a vtsh / pixl (at +0x14) or glvs / glps (at +0x10): (count, address)
