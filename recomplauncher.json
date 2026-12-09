@@ -227,6 +227,42 @@
       "defaults": { "display/splitscreen_quality": "1" }
     },
     {
+      "id": "splitscreen_symmetric_hud",
+      "label": "Split-screen HUD",
+      "group": "Display",
+      "help": "Keep each player's HUD the same distance from the edges of their view.",
+      "choices": [
+        { "label": "Original (TV margins)", "set": { "display/splitscreen_symmetric_hud": "0" } },
+        { "label": "Even margins", "set": { "display/splitscreen_symmetric_hud": "1" } }
+      ],
+      "defaults": { "display/splitscreen_symmetric_hud": "1" }
+    },
+    {
+      "id": "field_of_view",
+      "label": "Field of view",
+      "group": "Gameplay",
+      "help": "70 is Halo 3's own. A wider view shows more around you; the weapon in hand widens with it.",
+      "slider": {
+        "key": "display/field_of_view",
+        "min": 70,
+        "max": 90,
+        "step": 1,
+        "format": "%d"
+      },
+      "defaults": { "display/field_of_view": "70" }
+    },
+    {
+      "id": "crosshair_position",
+      "label": "Crosshair position",
+      "group": "Gameplay",
+      "help": "Halo 3 aims a little below the middle of the screen. Centered puts the crosshair and your aim in the middle.",
+      "choices": [
+        { "label": "Lowered (Original)", "set": { "display/crosshair_position": "lowered" } },
+        { "label": "Centered", "set": { "display/crosshair_position": "centered" } }
+      ],
+      "defaults": { "display/crosshair_position": "lowered" }
+    },
+    {
       "id": "microphone",
       "label": "Voice chat microphone",
       "group": "Audio",
@@ -273,6 +309,41 @@
       "defaults": { "input/crouch_hold": "1" }
     },
     {
+      "id": "kbm_preset",
+      "label": "Keyboard layout",
+      "group": "Controls",
+      "help": "Classic puts grenades on the right mouse button and zoom on the middle one.",
+      "choices": [
+        { "label": "Modern", "set": { "input/kbm_preset": "modern" } },
+        { "label": "Classic", "set": { "input/kbm_preset": "classic" } }
+      ],
+      "defaults": { "input/kbm_preset": "modern" }
+    },
+    {
+      "id": "controller_aiming",
+      "label": "Controller aiming",
+      "group": "Controls",
+      "help": "Modern reads the look stick as one direction: a small round dead zone and even diagonals.",
+      "choices": [
+        { "label": "Original", "set": { "input/controller_aiming": "original" } },
+        { "label": "Modern", "set": { "input/controller_aiming": "modern" } }
+      ],
+      "defaults": { "input/controller_aiming": "original" }
+    },
+    {
+      "id": "vibration",
+      "label": "Controller vibration",
+      "group": "Controls",
+      "slider": {
+        "key": "input/vibration",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "format": "%d"
+      },
+      "defaults": { "input/vibration": "100" }
+    },
+    {
       "id": "lan",
       "label": "System Link",
       "group": "Multiplayer",
@@ -282,6 +353,40 @@
         { "label": "Off", "set": { "network/lan": "0" } }
       ],
       "defaults": { "network/lan": "1" }
+    },
+    {
+      "id": "coop_4p",
+      "label": "Four-player co-op",
+      "group": "Multiplayer",
+      "help": "Let four players play the campaign together, on one PC or over System Link.",
+      "choices": [
+        { "label": "On", "set": { "network/coop_4p": "1" } },
+        { "label": "Off", "set": { "network/coop_4p": "0" } }
+      ],
+      "defaults": { "network/coop_4p": "1" }
+    },
+    {
+      "id": "bot_backfill",
+      "label": "Matchmaking bots",
+      "group": "Multiplayer",
+      "help": "Bots fill empty places while a match gathers players. Wait for people holds places for players for 45 seconds first.",
+      "choices": [
+        { "label": "On", "set": { "network/bot_backfill": "normal" } },
+        { "label": "Wait for people", "set": { "network/bot_backfill": "delay" } },
+        { "label": "Off", "set": { "network/bot_backfill": "off" } }
+      ],
+      "defaults": { "network/bot_backfill": "normal" }
+    },
+    {
+      "id": "lobby_friends",
+      "label": "Friends in lobbies",
+      "group": "Multiplayer",
+      "help": "List your friends who are online under the players in a lobby, with what they are doing and an Invite.",
+      "choices": [
+        { "label": "Off", "set": { "network/lobby_friends": "0" } },
+        { "label": "On", "set": { "network/lobby_friends": "1" } }
+      ],
+      "defaults": { "network/lobby_friends": "0" }
     }
   ],
   "saves": [
@@ -290,7 +395,8 @@
     "{data}/cache0/preferences.dat",
     "{data}/cache1/savegame*.bin",
     "{data}/cache1/autosave",
-    "{data}/halo3.ini"
+    "{data}/halo3.ini",
+    "{data}/live_account.*.json"
   ],
   "folders": {
     "saves": [
