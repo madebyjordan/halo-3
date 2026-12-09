@@ -769,6 +769,96 @@ async function main() {
         assert.deepStrictEqual(body, { views: [{ viewId: 1, rows: [] }] });
         assert.deepStrictEqual(await call('POST', `${T}/stats/read`, { xuids: [mate.xuid], specs: [{ viewId: 1, columnIds: [4, 5, 7] }] },
             mate.token, ours1), before, "an ODST game leaves Halo 3's numbers alone");
+        // ODST's own results, for its service record: a Firefight game as the PC ports send it (little-endian, Halo 3's
+        // game_options shape), with no xuid in it: the sending machine's network card says whose it is
+        const odstResult = ({ mac, map = 6130, insertion = 5, difficulty = 2, firefight = true, kills = 0, deaths = 0,
+            scaled = 0, final = 0, ticks = 0, sums = [], medals = 0, rows = 1, gmopSize = 0xf920 }) => {
+            const chunk = (type, size, fill) => {
+                const c = Buffer.alloc(size);
+                c.write([...type].reverse().join(''), 0, 'latin1');
+                c.writeInt32LE(size, 4);
+                fill(c);
+                return c;
+            };
+            const id = (i) => Buffer.from([i, 0xff, 0xff, 0xff, 0, 0, 0, 0]);
+            const file = Buffer.concat([
+                chunk('_blf', 48, () => {}),
+                chunk('gmop', gmopSize, (c) => {
+                    const o = 16;
+                    c.writeInt32LE(1, o);
+                    c.writeInt32LE(map, o + 0x20);
+                    c.writeInt16LE(difficulty, o + 0x13c);
+                    c.writeInt16LE(insertion, o + 0x13e);
+                    c[o + 0x142] = 1;
+                    c[o + 0x143] = firefight ? 1 : 0;
+                    c[o + 0xe684] = 1;
+                    Buffer.from(mac, 'hex').copy(c, o + 0xe685);
+                    for (let i = 0; i < rows; i++) { // the other rows are players on another machine
+                        const at = o + 0xe690 + i * 0x128;
+                        c[at] = 1;
+                        (i ? Buffer.alloc(6, 0x42) : Buffer.from(mac, 'hex')).copy(c, at + 8);
+                        id(i).copy(c, at + 0xe);
+                    }
+                }),
+                chunk('cmrp', 0x2448, (c) => {
+                    c[12] = 1;
+                    const g = 16;
+                    c.writeFloatLE(1, g + 0x2430);
+                    c.writeFloatLE(final, g + 0x2434);
+                    for (let i = 0; i < rows; i++) {
+                        const p = g + 0x68 + i * 0x3f0;
+                        id(i).copy(c, p);
+                        c.writeInt32LE(i ? 1 : kills, p + 0x3e0);
+                        c.writeInt32LE(i ? 0 : medals, p + 0x3e4);
+                        c.writeInt32LE(i ? 5 : scaled, p + 0x3ec);
+                        (i ? [] : sums).forEach((n, k) => c.writeInt16LE(n, p + 0x3d0 + k * 2));
+                    }
+                }),
+                chunk('cmrs', 0x78, (c) => {
+                    c.writeInt32LE(ticks, 16);
+                    c[20] = 1;
+                    for (let i = 0; i < rows; i++) {
+                        id(i).copy(c, 24 + i * 0x18);
+                        c.writeInt32LE(i ? 9 : deaths, 24 + i * 0x18 + 8);
+                    }
+                }),
+                chunk('_eof', 17, () => {}),
+            ]);
+            const packed = zlib.deflateSync(file), head = Buffer.alloc(12);
+            head.writeInt32LE(packed.length + 12, 0);
+            head.writeInt32LE(1, 4);
+            head.writeInt32LE(file.length, 8);
+            const form = Buffer.concat([Buffer.from('--BUNGIEr0x0rz\r\nContent-Disposition: form-data; name="upload"; ' +
+                'filename="blob"\r\nContent-Type: application/x-halo3-campaign\r\n\r\n', 'latin1'), head, packed,
+            Buffer.from('\r\n--BUNGIEr0x0rz--\r\n', 'latin1')]);
+            return rawStorage(Buffer.concat([Buffer.from('POST /upload_server/stats.ashx HTTP/1.0\r\n' +
+                'Content-type: multipart/form-data; boundary=BUNGIEr0x0rz\r\n' +
+                `Content-Length: ${form.length}\r\n\r\n`, 'latin1'), form]));
+        };
+        [ws, rec] = await web('/web/v1/players/' + encodeURIComponent(mate.name));
+        assert.strictEqual(rec.odst, null, 'no ODST games yet');
+        await odstBeat(mate, odstR); // in ODST again (the Halo 3 read above was from Halo 3)
+        const ffGame = { mac: mate.macHex, kills: 31, deaths: 2, scaled: 12000, final: 15400, ticks: 30 * 600, medals: 7,
+            sums: [20, 5, 1, 2, 1, 0, 0, 2], rows: 2 };
+        assert.ok((await odstResult(ffGame)).endsWith('DONE'));
+        assert.ok((await odstResult(ffGame)).endsWith('DONE'), 'the same game again');
+        await odstResult({ ...ffGame, mac: 'AABBCCDDEEFF' }); // a machine nobody here signed in from
+        await odstResult({ ...ffGame, gmopSize: 0xf820, kills: 99 }); // Halo 3's campaign results are not ODST's
+        await odstResult({ mac: mate.macHex, map: 6100, firefight: false, difficulty: 3, kills: 50, final: 30000,
+            ticks: 30 * 1200 }); // a mission won on Legendary
+        await new Promise((r) => setTimeout(r, 100));
+        [ws, rec] = await web('/web/v1/players/' + encodeURIComponent(mate.name));
+        const odst = rec.odst;
+        assert.deepStrictEqual([odst.firefight.games, odst.firefight.kills, odst.firefight.deaths, odst.firefight.score,
+            odst.firefight.medals, odst.firefight.seconds, odst.firefight.killsBy], [1, 31, 2, 12000, 7, 600,
+            [20, 5, 1, 2, 1, 0, 0, 2]], JSON.stringify(odst.firefight));
+        assert.deepStrictEqual(odst.arenas, [{ map: 6130, insertion: 5, games: 1, best: 15400, bestDifficulty: 2, kills: 31 }]);
+        assert.deepStrictEqual([odst.campaign.games, odst.campaign.kills], [1, 50]);
+        assert.deepStrictEqual(odst.missions, [{ map: 6100, completed: 1, hardest: 3, best: 30000 }]);
+        assert.deepStrictEqual(odst.recent.map((g) => [g.firefight, g.map, g.players, g.score, g.kills, g.deaths]),
+            [[false, 6100, 1, 30000, 50, 0], [true, 6130, 2, 15400, 31, 2]], 'newest first');
+        [ws, rec] = await web('/web/v1/players/' + encodeURIComponent(firefighter.name));
+        assert.strictEqual(rec.odst, null, 'the other ODST player at that address is not credited');
         [st] = await call('POST', '/xlive/v1/titles/DEADBEEF/sessions/search', { properties: [] }, mate.token);
         assert.strictEqual(st, 404, 'an unknown game');
         // friends across the games; each game's invites only reach a player in that game
