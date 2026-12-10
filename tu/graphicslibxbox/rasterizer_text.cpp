@@ -70,6 +70,7 @@
 #include "text/draw_string.h"
 #include "text/font_package_types.h"
 #include "../../port/probe/extra/hd_text_atlas.h"
+#include "../../port/sdk/runtime/hd_font.h"
 #endif
 
 // @address 0x10a0 k_font_cache_vtable
@@ -1077,14 +1078,14 @@ struct s_rasterizer_text_hd_slot
 {
     e_port_hd_font_family family;
     int strike_size;
-    short width, height, top;
-    float ink_center_x;
+    short width, height, bearing, top;
 };
 
 static s_rasterizer_text_hd_slot g_hd_glyph_slots[512];
 
-static int rasterizer_text_hd_strike(const char *name, e_port_hd_font_family *family)
+static int rasterizer_text_hd_strike(const s_font_header *header, e_port_hd_font_family *family)
 {
+    const char *name = header->name;
     if (!strncmp(name, "conduit-", 8))
     {
         name += 8;
@@ -1101,6 +1102,39 @@ static int rasterizer_text_hd_strike(const char *name, e_port_hd_font_family *fa
     while (*name >= '0' && *name <= '9' && size < 192)
         size = size * 10 + *name++ - '0';
     return *name == 0 && size <= 192 ? size : 0;
+}
+
+// A character HD text can draw: printable, and neither a private glyph (button icons) nor a retail checkbox,
+// whose frame is translucent.
+static bool rasterizer_text_hd_character(unsigned long codepoint)
+{
+    return codepoint >= 0x20 && codepoint <= 0xffff && (codepoint < 0xe000 || codepoint > 0xf8ff) &&
+        codepoint != 0x2610 && codepoint != 0x2611;
+}
+
+// HD text keeps the game's tracking, so a line is as long as the game drew it.
+static float rasterizer_text_hd_tracking(e_port_hd_font_family family)
+{
+    return family == PORT_HD_FONT_CONDUIT ? k_port_hd_conduit_tracking : 0.0f;
+}
+
+bool port_hd_text_spacing(const s_font_header *header, unsigned long previous, unsigned long character,
+    s_port_hd_text_spacing *spacing)
+{
+    e_port_hd_font_family family;
+    int strike;
+    float advance;
+    if (!header || !rasterizer_text_hd_character(character) || !port_ui_hd_text_enabled() || !port_hd_font_available() ||
+        !(strike = rasterizer_text_hd_strike(header, &family)))
+        return false;
+    const unsigned int codepoint = port_ui_hd_text_codepoint(family, strike, character);
+    if (!port_hd_font_advance(family, codepoint, &advance))
+        return false;
+    spacing->advance = (advance + rasterizer_text_hd_tracking(family)) * strike;
+    spacing->kerning = rasterizer_text_hd_character(previous)
+        ? port_hd_font_kerning(family, port_ui_hd_text_codepoint(family, strike, previous), codepoint) * strike
+        : 0.0f;
+    return true;
 }
 
 int port_hd_hud_slot(const real_rectangle2d &texels)
@@ -1120,42 +1154,56 @@ int port_hd_hud_slot(const real_rectangle2d &texels)
     return -1;
 }
 
-// Map the outline's ink into the retail bitmap before applying the existing clip.
-// Both rectangles describe the same visible piece of the retail glyph. This also
-// works for a curved HUD quad whose local coordinates have already been scaled.
-D3DTexture *port_hd_place_glyph(int slot, float screen_scale, real_rectangle2d *position,
+D3DTexture *port_hd_place_glyph(int slot, float pixels_x, float pixels_y, bool pixel_grid, real_rectangle2d *position,
     const real_rectangle2d *retail_texels, real_rectangle2d *uv)
 {
     const s_rasterizer_text_hd_slot &retail = g_hd_glyph_slots[slot];
     const s_hardware_character &tile = g_rasterizer_text_glyph_cache.entries[slot];
-    if (!retail.strike_size || retail.ink_center_x == 0 || screen_scale <= 0)
-        return NULL;
     const float texel_width = retail_texels->x1 - retail_texels->x0;
     const float texel_height = retail_texels->y1 - retail_texels->y0;
-    if (texel_width <= 0 || texel_height <= 0)
+    if (!retail.strike_size || pixels_x <= 0 || pixels_y <= 0 || texel_width <= 0 || texel_height <= 0)
         return NULL;
-    const float px = retail.strike_size * screen_scale;
-    const unsigned int height = px >= 192.0f ? 192 : (unsigned int)(px + 0.5f);
-    s_port_ui_hd_glyph hd;
-    D3DTexture *texture = port_ui_hd_text_glyph(retail.family, height, tile.key & 0xffff, &hd, uv);
-    if (!texture || hd.ink_center_x == 0)
-        return NULL;
-
+    // The caller's units to a retail texel, and where the whole tile is (the layout may have clipped it).
     const float sx = (position->x1 - position->x0) / texel_width;
     const float sy = (position->y1 - position->y0) / texel_height;
-    // A strike has one scale for every outline. Bitmap antialiasing widens narrow stems.
-    const float strike_texels_per_pixel = (float)retail.strike_size / height;
-    const float dx = sx * strike_texels_per_pixel;
-    const float dy = sy * strike_texels_per_pixel;
-    const float x = position->x0 + (tile.x - retail_texels->x0 + retail.ink_center_x) * sx - hd.ink_center_x * dx;
-    // The sharpened Conduit atlas has its half-coverage baseline slightly above retail.
-    const float baseline_offset = retail.family == PORT_HD_FONT_CONDUIT ? 0.0625f : 0.0f;
-    const float baseline_y = position->y0 + (tile.y - retail_texels->y0 + retail.top + baseline_offset) * sy;
-    const float y = baseline_y - hd.bearing_y * dy;
-    const float w = hd.width * dx, h = hd.height * dy;
+    const float tile_x = position->x0 + (tile.x - retail_texels->x0) * sx;
+    const float tile_y = position->y0 + (tile.y - retail_texels->y0) * sy;
+    // The HD glyph in render target pixels, at the layout's pen and baseline: the retail bitmap sits its bearing right of
+    // the pen, its top above the baseline.
+    float pen = (tile_x - retail.bearing * sx) * pixels_x;
+    float baseline = (tile_y + retail.top * sy) * pixels_y;
+    int phase = 0;
+    if (pixel_grid)
+    {
+        // A whole pixel baseline, and the pen's whole pixel with its phase, so every texel lands on one pixel. A pen
+        // that rounds up to the next whole pixel takes it, at phase 0.
+        const float whole = floorf(pen);
+        phase = (int)((pen - whole) * k_port_hd_pen_phases + 0.5f);
+        pen = whole + phase / k_port_hd_pen_phases;
+        phase %= k_port_hd_pen_phases;
+        baseline = floorf(baseline + 0.5f);
+    }
+    s_port_ui_hd_glyph hd;
+    D3DTexture *texture = port_ui_hd_text_glyph(retail.family, retail.strike_size, retail.strike_size * sx * pixels_x,
+        retail.strike_size * sy * pixels_y, phase, tile.key & 0xffff, &hd, uv);
+    if (!texture)
+        return NULL;
+    float x = pen + hd.bearing_x;
+    float y = baseline - hd.bearing_y;
+    float w = (float)hd.width;
+    float h = (float)hd.height;
+    x /= pixels_x;
+    y /= pixels_y;
+    w /= pixels_x;
+    h /= pixels_y;
+    // Clip only the sides the layout clipped (a scrolling list, a text box); an outline may reach past its retail bitmap.
+    const float tile_x1 = tile.x + retail.width, tile_y1 = tile.y + retail.height;
     real_rectangle2d clipped;
-    set_rectangle2d_corners(&clipped, MAX(position->x0, x), MIN(position->x1, x + w),
-        MAX(position->y0, y), MIN(position->y1, y + h));
+    set_rectangle2d_corners(&clipped,
+        retail_texels->x0 > tile.x ? MAX(position->x0, x) : x,
+        retail_texels->x1 < tile_x1 ? MIN(position->x1, x + w) : x + w,
+        retail_texels->y0 > tile.y ? MAX(position->y0, y) : y,
+        retail_texels->y1 < tile_y1 ? MIN(position->y1, y + h) : y + h);
     if (clipped.x1 <= clipped.x0 || clipped.y1 <= clipped.y0)
         return NULL;
     const float du = (uv->x1 - uv->x0) / w, dv = (uv->y1 - uv->y0) / h;
@@ -1237,6 +1285,7 @@ extern "C" long rasterizer_text_allocate_and_upload_glyph(
     hd_slot.strike_size = 0;
     hd_slot.width = font_character->width;
     hd_slot.height = font_character->height;
+    hd_slot.bearing = font_character->bearing;
     hd_slot.top = font_character->top;
 #endif
     if (!g_font_globals.disabled)
@@ -1254,15 +1303,11 @@ extern "C" long rasterizer_text_allocate_and_upload_glyph(
         const s_font_package *package = g_font_globals.package;
         const unsigned long physical_font = key >> 16;
         const unsigned int codepoint = key & 0xffff;
-        if (package && physical_font < (unsigned long)package->font_count &&
-            codepoint >= 0x20 && (codepoint < 0xe000 || codepoint > 0xf8ff) &&
-            codepoint != 0x2610 && codepoint != 0x2611) // retail checkboxes have a translucent frame
+        if (package && physical_font < (unsigned long)package->font_count && rasterizer_text_hd_character(codepoint))
         {
             // The cache key identifies the actual strike, including language and fallback selection.
             const s_font_header *header = (const s_font_header *)((const char *)package + package->fonts[physical_font].header_offset);
-            hd_slot.strike_size = rasterizer_text_hd_strike(header->name, &hd_slot.family);
-            if (hd_slot.strike_size)
-                hd_slot.ink_center_x = port_ui_retail_glyph_center_x(pixels, font_character->width, font_character->height);
+            hd_slot.strike_size = rasterizer_text_hd_strike(header, &hd_slot.family);
         }
 #endif
         c_rasterizer_texture_ref texture_ref(-1);
@@ -1318,6 +1363,30 @@ extern "C" long rasterizer_text_allocate_and_upload_glyph(
 
 // @rdata 0x82022578
 static const float k_rasterizer_text_zero = 0.0f;
+#if !defined(_XBOX) || defined(__clang__)
+// port_hd_place_glyph puts a glyph on the pixel grid on whole render target pixels at one texel to a pixel, where
+// filtering leaves it as sharp as it was drawn; this keeps it there through the scaling's float rounding. `corners` are
+// in render target pixels.
+static void rasterizer_text_snap_hd_glyph(rasterizer_vertex_screen *corners, const real_rectangle2d &uv)
+{
+    float texels_x, texels_y;
+    port_ui_hd_atlas_texels(&uv, &texels_x, &texels_y);
+    float width = corners[1].x - corners[0].x;
+    float height = corners[3].y - corners[0].y;
+    // A glyph stretched further than its rounding (another aspect ratio) keeps its size.
+    if (fabsf(width - texels_x) <= 1.0f)
+        width = texels_x;
+    if (fabsf(height - texels_y) <= 1.0f)
+        height = texels_y;
+    const float x = floorf(corners[0].x + 0.5f);
+    const float y = floorf(corners[0].y + 0.5f);
+    corners[0].x = corners[3].x = x;
+    corners[1].x = corners[2].x = x + width;
+    corners[0].y = corners[1].y = y;
+    corners[2].y = corners[3].y = y + height;
+}
+#endif
+
 static __forceinline real_vector2d rasterizer_text_get_aspect_ratio_scaling()
 {
     calculate_aspect_ratio_scaling();
@@ -1386,9 +1455,10 @@ bool c_rasterizer_draw_string::render_glyphs_with_color_and_offset(c_font_cache 
             if (hd_enabled)
             {
                 real_rectangle2d position, texels;
-                set_rectangle2d_corners(&position, left, corners[1].x, top, corners[2].y);
+                set_rectangle2d_corners(&position, left, width * scale + left, top, height * scale + top);
                 set_rectangle2d_corners(&texels, u_base, u_base + width, v_base, v_base + height);
-                hd_texture = port_hd_place_glyph(hardware_index, scale * render_scale.j, &position, &texels, &hd_uv);
+                hd_texture = port_hd_place_glyph(hardware_index, render_scale.i, render_scale.j,
+                    sine_rotation == k_rasterizer_text_zero, &position, &texels, &hd_uv);
                 if (hd_texture)
                 {
                     corners[0].x = corners[3].x = position.x0;
@@ -1434,6 +1504,10 @@ bool c_rasterizer_draw_string::render_glyphs_with_color_and_offset(c_font_cache 
             }
 #endif
             rasterizer_scale_screen_vertices(corners, 4, &render_scale);
+#if !defined(_XBOX) || defined(__clang__)
+            if (hd_texture && sine_rotation == k_rasterizer_text_zero)
+                rasterizer_text_snap_hd_glyph(corners, hd_uv);
+#endif
             float x_scale = inv_width * 2.0f;
             float y_scale = inv_height * 2.0f;
             float x_offset = (float)(double)window_x0 * inv_width * -2.0f;
