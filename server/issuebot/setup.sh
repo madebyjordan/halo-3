@@ -44,7 +44,8 @@ EnvironmentFile=/etc/halo3-issuebot.env
 Environment=DATA_DIR=/opt/halo3-issuebot/data
 ExecStart=/usr/bin/node /opt/halo3-issuebot/bot.js
 Restart=always
-RestartSec=10
+# Discord allows 1000 logins a day: never restart in a tight loop (bot.js also waits before exiting)
+RestartSec=60
 NoNewPrivileges=true
 ProtectSystem=strict
 ReadWritePaths=/opt/halo3-issuebot/data

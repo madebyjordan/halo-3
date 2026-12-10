@@ -334,6 +334,33 @@ async function discordMode() {
   await client.login(process.env.DISCORD_TOKEN);
 }
 
+// Discord allows only 1000 logins a day. A bot that crashes and restarts every few seconds uses them up and is
+// then locked out for the rest of the day, so a failed login waits here before exiting (systemd starts it again).
+async function waitThenExit(e) {
+  const text = String(e?.message || e);
+  let waitMs = 5 * 60 * 1000;
+  let why = text;
+  const reset = text.match(/resets at (\S+?)(?:[;,\s]|$)/);
+  if (reset) {
+    waitMs = Math.max(60 * 1000, Date.parse(reset[1]) - Date.now() + 60 * 1000);
+    why = `Discord's daily login allowance is used up (resets ${reset[1]})`;
+  } else if (/disallowed intents/i.test(text)) {
+    waitMs = 15 * 60 * 1000;
+    why = "Discord refused the login: switch on Message Content Intent (developer portal, Bot tab) and save";
+  } else if (/token/i.test(text) && /invalid|incorrect/i.test(text)) {
+    waitMs = 60 * 60 * 1000;
+    why = "Discord says the bot token is wrong: reset it in the developer portal and put the new one in /etc/halo3-issuebot.env";
+  }
+  console.error(`${why}. Trying again in ${Math.round(waitMs / 60000)} min.`);
+  await new Promise((r) => setTimeout(r, waitMs));
+  process.exit(1);
+}
+
 const args = process.argv.slice(2);
-if (args[0] === "--ask") await askMode(args.slice(1));
-else await discordMode();
+if (args[0] === "--ask") {
+  await askMode(args.slice(1));
+} else {
+  process.on("uncaughtException", waitThenExit);
+  process.on("unhandledRejection", waitThenExit);
+  await discordMode().catch(waitThenExit);
+}
