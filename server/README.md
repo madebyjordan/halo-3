@@ -87,31 +87,16 @@ manifest, network configuration, map signature list, playlist list and descripti
 with its game set, game variants and map variants. Files are Bungie BLF files; the game checks variant hashes against
 the game set and playlist files, not signatures. It is not kept in git.
 
-## Beta builds (invite only)
+## Beta builds
 
-A player with an access code can pick a beta version in the Windows launcher's **Version** box and is kept on its
-newest build. Everyone else sees only "Release". The server's part is `/beta/v1` in `server.js`:
+Anyone can follow the beta: the Windows launcher's **Version** box has **Release** and **Beta**. Beta builds are
+public pre-releases tagged `vX.Y.Z-beta.N` on the main GitHub repository, published by
+`port/tools/beta/publish-beta.js`, and the launcher's updater reads them from GitHub itself. This server plays no
+part in it.
 
-- **Codes** are made with `deploy/beta.js`, one per person, and name the build lines they open. A code belongs to the
-  first account that uses it (the launcher proves which account with the sign-in the game saved on that PC), so a code
-  that is passed on does not work for anyone else. Each can be switched off by itself.
-- **Builds** are pre-releases tagged `vX.Y.Z-<line>.N` in a *private* GitHub repository, published with
-  `port/tools/beta/publish-beta.js`. The server only lists them and, for a player whose code is good, asks GitHub for
-  a signed link to the file and passes that on. The file itself never comes through this server, so it does not
-  count against a data cap. Do not count on that link going dead: GitHub signs it for about an hour, but once a file
-  has been downloaded through a link, GitHub's delivery network can go on serving that exact link for longer
-  (measured 2026-12-08: still working after its hour, and after the release was deleted). It is only ever given to
-  the owner of a good code, who has the file anyway.
-- The server needs a token that can read that repository: a fine-grained personal access token with read-only
-  "Contents" on that one repository. `beta.js token` saves it as `DATA_DIR/beta-github.token`.
-
-```sh
-node deploy/beta.js channel bots "Bots beta"   # a build line, and the name players see for it
-node deploy/beta.js invite "Steven" bots       # prints the code to give to Steven
-node deploy/beta.js list                       # who has used which code, and the build they were offered
-node deploy/beta.js off Steven                 # switch his code off; nobody else is affected
-node deploy/beta.js log                        # what happened lately
-```
+Until 2026-12-10 the beta was invite only: access codes made with `deploy/beta.js`, builds in a private repository,
+handed out by `/beta/v1` in `server.js`. That route is still served for launchers from that time (v0.20.x), so a
+player who still has a code is offered the build that moves them to the new launcher. It can go once nobody uses it.
 
 `beta.js` edits `DATA_DIR/beta.json`, which the server reads again whenever it changes: no restart. Run it on the
 server, or from your own PC with `--ssh "<user@host and any ssh options>"` (or `HALO3_BETA_SSH`), which sends the

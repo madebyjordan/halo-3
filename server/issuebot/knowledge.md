@@ -125,19 +125,18 @@ flatpak run io.github.summers_aaron.Halo3
 - **Test or dev builds never update themselves.** The message is "This is a test build, so it does not update itself."
 - **Everyone in a lobby should be on the same version.** Some features only work when everyone has the newest version, for example the DLC maps in playlists and friends features.
 
-### The beta channel (Windows launcher only)
+### The beta (Windows launcher only)
 
-- Some players are invited to try builds before release. They get a personal **access code**.
-- In the launcher, click **Have an access code?**, or open the **Version box** (the small dropdown next to the version number) and choose **Enter an access code...**.
-- **The code is tied to one gamertag.** You must have played on Halo 3 Online as that gamertag from that PC before the code works.
-- Once unlocked, the Version box lists the beta.
-  - Choosing it downloads and installs the newest beta build. It then stays up to date by itself.
-  - To go back, choose **Release** in the Version box. Switching back is safe; your profile, rank and saved files carry over.
+- **Anyone can try the beta.** No access code is needed any more.
+- Open the **Version box** (the small dropdown next to **Check for update**) and choose **Beta**. The launcher downloads and installs the newest beta build straight away. It then stays up to date by itself.
+- To go back, choose **Release** in the Version box. Switching back is safe; your profile, rank and saved files carry over.
+- The beta builds are also on the GitHub Releases page, marked **Pre-release**. A copy installed from one of them follows the beta by itself.
+- **Older launchers (v0.20.3 and before)** have no Beta choice; they show **Have an access code?** instead, which is no longer used. Either download the newest Pre-release from GitHub, or wait for the next release, which adds the Beta choice.
 - **What the current beta (v0.21.0) changes:**
   - It has Title Update 2: Bungie's last gameplay fixes, ranks per playlist and the Mythic playlists set up Bungie's way.
   - **While on the beta you only play online with other beta players.** People on the normal release can't join your games, and you can't join theirs.
   - Films saved before this update still open in Theater, but might not play back exactly right.
-- Beta builds are Windows only. The Linux launcher has no Version box and cannot use access codes.
+- Beta builds are Windows only. The Linux launcher has no Version box.
 - A PC on a beta moves back to the release automatically when a release catches up with the beta.
 
 ### Where the game keeps its files
@@ -157,7 +156,7 @@ What's in the data folder:
 | `import.log` | Log of **Import saves** (beta launcher only). |
 | `profiles\` | Your game profiles: settings, controls, achievements, campaign progress. |
 | `live_account.<gamertag>.<code>.json` | Your Halo 3 Online sign-in. **This file is your online account.** Older builds may also have `live_account.json`. |
-| `launcher.ini` | Launcher choices: gamertag, skip screen, disc path, beta code. |
+| `launcher.ini` | Launcher choices: gamertag, skip screen, disc path, Release or Beta. |
 | `disc\` | The game copied from your disc. |
 | `dlc\odst_mythic\` | The extra maps. |
 | `shaders\` | The built shaders. |
@@ -206,7 +205,7 @@ What's in the data folder:
   - The gamertag picks which profile the game opens. On the stable launcher it shows "Player 1" when none is chosen.
   - A gamertag starts with a letter and has up to 15 letters, numbers and single spaces.
 - **Middle:** the title "HALO 3 RELOADED".
-- **Right:** the version number, with **Check for update** or **Update available** and **What's new** under it, the **Version box**, and **Have an access code?**.
+- **Right:** the version number, with **Check for update** or **Update available** and **What's new** under it, and the **Version box** (Release or Beta).
 
 **Start screen (no game set up yet):**
 
@@ -254,7 +253,7 @@ It is a simpler setup window with these buttons:
 - A **Gamertag** box
 - **Skip launcher (run with --setup to re-open)**
 
-The Linux launcher has no update button, Version box, access codes, What's new or Import saves. The AppImage still updates itself at start.
+The Linux launcher has no update button, Version box (so no beta), What's new or Import saves. The AppImage still updates itself at start.
 
 ### Launch options (for advanced players)
 
@@ -815,17 +814,10 @@ First steps that fix a lot:
 - Films and clips can't be shared.
 - A file the server can't load is refused.
 
-**Beta access code errors** (Windows launcher, **Have an access code?**)
-- "That code is too short." / "That code isn't right. Check it and try again." Re-type it. Dashes and spaces are ignored.
-- "<gamertag> has not played online from this PC yet. Play a game on Halo 3 Online, then enter the code again."
-  1. Make sure the gamertag at the top left of the launcher is the gamertag the code is for.
-  2. Sign in and play online once from this PC.
-  3. Enter the code again.
-- "Test versions go with the gamertag X..." The beta follows the gamertag that redeemed the code. Play online as that gamertag on this PC.
-- "This access code belongs to another player. Ask for one of your own." Codes are personal and lock to the first account that uses them.
-- "This access code has been switched off." / "The test this code was for has finished." The PC goes back to the release version.
-- "Too many wrong codes. Wait an hour and try again."
-- "Test versions are not available yet." / "That version has no build yet." Try again later.
+**Beta problems** (Windows launcher, **Version box**)
+- "The new version could not be reached. Is this PC connected to the internet?" Check the connection; it is tried again the next time the launcher opens.
+- "This PC follows the beta now. It gets the next beta build as soon as there is one." There was no beta build newer than the release at that moment. Nothing is wrong.
+- Access codes are no longer used. If an older launcher asks for one, see "The beta" above.
 - On Linux there is no Version box, so betas aren't available.
 
 **I'm on the beta and can't find or join my friends**

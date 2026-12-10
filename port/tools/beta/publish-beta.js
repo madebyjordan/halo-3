@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Publish a beta build: a Windows build that only players with an access code get, through the launcher's
-// Version box. The files go to a PRIVATE GitHub repository as a pre-release; the Halo 3 Online server hands them
-// to the launchers of invited players (server/server.js, "/beta/v1"; codes are made with server/deploy/beta.js).
+// Publish a beta build: a Windows build that anyone can get by choosing Beta in the launcher's Version box. The
+// files go to the public repository as a pre-release tagged vX.Y.Z-<line>.N; the updater (update-windows.ps1,
+// -Channel beta) offers the newest of them. The launcher only follows the line "beta".
 //
 //   node publish-beta.js <line> --next
 //       Say which version the next build of this line must be stamped with (HALO3_VERSION), and stop.
@@ -14,20 +14,21 @@
 //       The same, building first: <command> is run with HALO3_VERSION set to the build's version and must leave
 //       the four files in <folder> (default: build-pc/dist).
 //
-//   <line> is the build line's id, the short word given to "node server/deploy/beta.js channel", such as "bots".
+//   <line> is the build line, "beta".
 //
 // Options:  --base X.Y.Z       the release this beta is heading for (default: one minor version after the newest
 //                              release, or the line's own while that is still ahead of the releases)
-//           --source <commit>  also keep the source the build was made from (a branch, a commit, or HEAD): it is
-//                              pushed to the private repository as the branch <line>, and the build is tagged
-//                              there. Nothing is ever pushed to the public repository by this script.
+//           --source <commit>  also publish the source the build was made from (a branch, a commit, or HEAD): it
+//                              is pushed to the repository as the branch <line>, and the build is tagged there
 //           --dry-run          check everything and say what would happen; publish nothing
-// Environment: HALO3_BETA_REPO (default madebyjordan/halo-3-reloaded-beta),
-//              HALO3_PUBLIC_REPO (default madebyjordan/halo-3-reloaded)
+// Environment: HALO3_BETA_REPO (where the beta builds go; default the public repository),
+//              HALO3_PUBLIC_REPO (default madebyjordan/halo-3-reloaded),
+//              HALO3_OLD_BETA_REPO (default madebyjordan/halo-3-reloaded-beta: the private repository the betas went
+//              to while they needed an access code; its builds still count when the next number is chosen)
 //
 // Versions: a beta build is vX.Y.Z-<line>.N. A launcher that follows the line takes every newer N; it goes back to
 // the releases when release vX.Y.Z (or a later one) is out, because the beta has become that release by then.
-// Needs the GitHub command line tool (gh), signed in to an account that can write to the private repository.
+// Needs the GitHub command line tool (gh), signed in to an account that can write to the repository.
 'use strict';
 
 const crypto = require('crypto');
@@ -36,8 +37,9 @@ const path = require('path');
 const zlib = require('zlib');
 const { spawnSync } = require('child_process');
 
-const BETA_REPO = process.env.HALO3_BETA_REPO || 'madebyjordan/halo-3-reloaded-beta';
 const PUBLIC_REPO = process.env.HALO3_PUBLIC_REPO || 'madebyjordan/halo-3-reloaded';
+const BETA_REPO = process.env.HALO3_BETA_REPO || PUBLIC_REPO;
+const OLD_BETA_REPO = process.env.HALO3_OLD_BETA_REPO ?? 'madebyjordan/halo-3-reloaded-beta';
 const FILES = ['Halo3-Setup.exe', 'Halo3-Setup.exe.sha256', 'Halo3-Windows-Portable.zip', 'Halo3-Windows-Portable.zip.sha256'];
 
 function fail(text) {
@@ -85,11 +87,6 @@ const ahead = (a, b) => { // is version a after version b
     return false;
 };
 
-// The files must never be readable by everyone.
-const repo = JSON.parse(gh(['api', `repos/${BETA_REPO}`]));
-if (repo.private !== true)
-    fail(`${BETA_REPO} is not a private repository. Beta builds are only published to a private one.`);
-
 // The newest release everyone has, and the builds this line has had.
 const releases = JSON.parse(gh(['api', `repos/${PUBLIC_REPO}/releases?per_page=100`]));
 let latest = '0.0.0';
@@ -98,7 +95,13 @@ for (const r of releases) {
     if (m && !r.draft && !r.prerelease && ahead(m[1], latest))
         latest = m[1];
 }
-const builds = JSON.parse(gh(['api', `repos/${BETA_REPO}/releases?per_page=100`]));
+// Builds in the old private repository count too, so a number is never given twice.
+const builds = BETA_REPO === PUBLIC_REPO ? releases.slice() : JSON.parse(gh(['api', `repos/${BETA_REPO}/releases?per_page=100`]));
+if (OLD_BETA_REPO && OLD_BETA_REPO !== BETA_REPO) {
+    const old = gh(['api', `repos/${OLD_BETA_REPO}/releases?per_page=100`], { allowFail: true });
+    if (old)
+        builds.push(...JSON.parse(old));
+}
 let lineBase = '';
 const taken = new Map(); // base -> highest N, drafts included
 for (const r of builds) {
@@ -185,7 +188,7 @@ if (opt.notesFile)
 notes = notes.trim() || `Build ${tag.split('.').pop()} of this beta.`;
 
 const size = (name) => (fs.statSync(path.join(dist, name)).size / 1048576).toFixed(1) + ' MB';
-console.log(`${tag} -> ${BETA_REPO} (private)`);
+console.log(`${tag} -> ${BETA_REPO} (pre-release)`);
 console.log(`  Halo3-Setup.exe ${size('Halo3-Setup.exe')}, Halo3-Windows-Portable.zip ${size('Halo3-Windows-Portable.zip')}`);
 console.log(`  newest release for everyone: v${latest}`);
 if (opt.dry) {
@@ -195,7 +198,7 @@ if (opt.dry) {
 
 const create = ['release', 'create', tag, '-R', BETA_REPO, '--draft', '--prerelease', '--title', tag, '--notes-file', '-'];
 if (opt.source) {
-    // The source this build was made from, kept next to it and nowhere public.
+    // The source this build was made from, next to it. Not forced: a branch that went back in time stops the publish.
     const git = (args) => {
         const r = spawnSync('git', args, { encoding: 'utf8' });
         if (r.status !== 0)
@@ -206,7 +209,7 @@ if (opt.source) {
     const commit = git(['rev-parse', '--verify', `${ref}^{commit}`]);
     if (ref === 'HEAD' && git(['status', '--porcelain', '--untracked-files=no']))
         fail('--source HEAD keeps the commit you are on, but there are changes that are not committed. Commit them first.');
-    git(['push', `https://github.com/${BETA_REPO}.git`, `+${commit}:refs/heads/${opt.line}`]);
+    git(['push', `https://github.com/${BETA_REPO}.git`, `${commit}:refs/heads/${opt.line}`]);
     create.push('--target', commit);
     console.log(`  source (${commit.slice(0, 9)}) kept as the branch "${opt.line}" of ${BETA_REPO}`);
 }
@@ -221,4 +224,4 @@ if (up.join() !== [...FILES].sort().join())
 gh(['release', 'edit', tag, '-R', BETA_REPO, '--draft=false', '--prerelease']);
 
 console.log(`Published ${tag}.`);
-console.log(`Players with a code for "${opt.line}" get it the next time their launcher looks (it looks every time it opens).`);
+console.log(`Everyone whose launcher follows the beta gets it the next time it looks (it looks every time it opens).`);
