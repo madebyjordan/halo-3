@@ -4061,6 +4061,23 @@ static __forceinline int chud_grenade_type_valid(long grenade_type)
     return 1;
 }
 
+#if !defined(_XBOX) || defined(__clang__)
+// PC: the user's player is zoomed in with the binoculars: zoomed, holding no weapon that zooms itself
+// (unit_rotate_zoom_level's test). chud_draw.cpp keeps the binoculars' frame
+// where Halo 3 draws it when Crosshair Position is Centered.
+extern "C" bool chud_user_zoomed_with_binoculars(long user_index)
+{
+    const long player_index = player_index_from_user_index_render(user_index);
+    if (player_index == -1 || ((s_controllers *)g_director_globals)->slots[user_index].perspective != 0)
+        return false;
+    const long unit_index = player_get(player_index)->unit_index;
+    if (unit_index == -1 || OBJECT_GET(unit_index, unit_datum, _object_mask_unit)->unit.zoom_level == -1)
+        return false;
+    const long weapon_index = unit_get_current_weapon_verified(unit_index);
+    return weapon_index == -1 || !weapon_is_zoomable(weapon_index);
+}
+#endif
+
 // @address 0x13daa8 chud_update_user_data_build
 extern "C" c_chud_update_user_data *chud_update_user_data_build(c_chud_update_user_data *update_data, long user_index, long last_unit_index, bool force)
 {

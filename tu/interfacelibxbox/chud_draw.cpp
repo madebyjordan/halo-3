@@ -104,6 +104,9 @@
 #if !defined(_XBOX) || defined(__clang__)
 #include "rasterizer/rasterizer_text_glyph_cache_types.h"
 #include "../../port/probe/extra/hd_text_atlas.h"
+#include "camera/camera_crosshair_setting.h"
+#include "game/game_globals.h"
+#include "game/player_control_constants.h"
 #endif
 
 class c_rasterizer_texture_ref;
@@ -2467,6 +2470,28 @@ extern "C" unsigned char chud_compute_parent_widget_transform(long user_index, s
     return result;
 }
 
+#if !defined(_XBOX) || defined(__clang__)
+extern "C" bool chud_user_zoomed_with_binoculars(long user_index); // chud.cpp
+#endif
+
+// Where the crosshair and reticle anchors sit: the aim point, direction_error below the view's center.
+// PC: with Crosshair Position Centered the aim point is the center. The binoculars' frame (no reticle of its own) is
+// anchored to the crosshair but was laid out for Halo 3's lowered aim point: following the centered one it rose and
+// left the bottom of the screen uncovered (issue #29). While zoomed with the binoculars it stays where Halo 3 draws
+// it, at the aim point the lowered crosshair would have: tan(half the vertical view) * crosshair_location.y
+// (observer_result_compute_parameters). Reticles and everything else follow the centered aim point.
+static __forceinline float chud_anchor_direction_error(s_player_globals *observer, long user_index, long anchor)
+{
+#if !defined(_XBOX) || defined(__clang__)
+    if (anchor == _chud_draw_anchor_crosshair && port_config_centered_crosshair() &&
+        chud_user_zoomed_with_binoculars(user_index))
+        return (float)tan(0.5f * observer->blocks[user_index].camera_result.vertical_field_of_view) *
+            global_game_globals->player_control[0].crosshair_location.y;
+#else
+    (void)anchor;
+#endif
+    return observer->blocks[user_index].camera_result.direction_error;
+}
 
 // @address 0x4b2d58 chud_compute_anchor_basis
 extern "C" unsigned char chud_compute_anchor_basis(long user_index, s_chud_draw_widget_data *draw, long anchor, real_matrix4x3 *basis)
@@ -2535,7 +2560,7 @@ extern "C" unsigned char chud_compute_anchor_basis(long user_index, s_chud_draw_
         real_point2d viewport_point;
         real_point3d project_point;
         project_point.x = 0.0f;
-        project_point.y = -observer->blocks[draw->user_index].camera_result.direction_error;
+        project_point.y = -chud_anchor_direction_error(observer, draw->user_index, anchor);
         project_point.z = -1.0f;
         chud_draw_try_and_get_screen_point(camera, projection, bounds, project_point.n, &viewport_point);
         float x;
@@ -3508,7 +3533,7 @@ static __forceinline unsigned char chud_draw_directional_anchor(long user_index,
         real_point2d viewport_point;
         real_point3d project_point;
         project_point.x = 0.0f;
-        project_point.y = -observer->blocks[draw->user_index].camera_result.direction_error;
+        project_point.y = -chud_anchor_direction_error(observer, draw->user_index, anchor);
         project_point.z = -1.0f;
         chud_draw_try_and_get_screen_point(camera, projection, bounds, project_point.n, &viewport_point);
         float x;
