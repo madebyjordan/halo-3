@@ -7,12 +7,13 @@
 //       Say which version the next build of this line must be stamped with (HALO3_VERSION), and stop.
 //
 //   node publish-beta.js <line> --dist <folder> [--notes "<what changed>" | --notes-file <file>]
-//       Publish the build in <folder>: Halo3-Setup.exe, Halo3-Windows-Portable.zip and their .sha256 files, as
-//       port/build/container/build.sh makes them (targets windows-exe and windows-zip, or release).
+//       Publish the build in <folder>: Halo3-Setup.exe, Halo3-Windows-Portable.zip, Halo3-x86_64.AppImage and their
+//       .sha256 files (and the Linux .tar.gz when it is there), as port/build/container/build.sh makes them (targets
+//       windows-exe, windows-zip and appimage).
 //
 //   node publish-beta.js <line> --build "<command>" [--dist <folder>] [--notes ...]
 //       The same, building first: <command> is run with HALO3_VERSION set to the build's version and must leave
-//       the four files in <folder> (default: build-pc/dist).
+//       those files in <folder> (default: build-pc/dist).
 //
 //   <line> is the build line, "beta".
 //
@@ -40,7 +41,10 @@ const { spawnSync } = require('child_process');
 const PUBLIC_REPO = process.env.HALO3_PUBLIC_REPO || 'madebyjordan/halo-3-reloaded';
 const BETA_REPO = process.env.HALO3_BETA_REPO || PUBLIC_REPO;
 const OLD_BETA_REPO = process.env.HALO3_OLD_BETA_REPO ?? 'madebyjordan/halo-3-reloaded-beta';
-const FILES = ['Halo3-Setup.exe', 'Halo3-Setup.exe.sha256', 'Halo3-Windows-Portable.zip', 'Halo3-Windows-Portable.zip.sha256'];
+// Windows (installer and portable zip) and Linux (the AppImage, which updates itself; the .tar.gz is for people who
+// unpack it by hand). The Flatpak is left out: its copies are updated by their store, never to a beta.
+const FILES = ['Halo3-Setup.exe', 'Halo3-Setup.exe.sha256', 'Halo3-Windows-Portable.zip', 'Halo3-Windows-Portable.zip.sha256',
+    'Halo3-x86_64.AppImage', 'Halo3-x86_64.AppImage.sha256'];
 
 function fail(text) {
     console.error('publish-beta: ' + text);
@@ -163,6 +167,9 @@ function zipVersion(file) {
     return '';
 }
 
+const archive = `Halo3-${tag}-Linux-x86_64.tar.gz`;
+if (fs.existsSync(path.join(dist, archive)) && fs.existsSync(path.join(dist, archive + '.sha256')))
+    FILES.push(archive, archive + '.sha256');
 for (const name of FILES)
     if (!fs.existsSync(path.join(dist, name)))
         fail(`${path.join(dist, name)} is missing. A beta needs all of: ${FILES.join(', ')}.`);

@@ -125,18 +125,19 @@ flatpak run io.github.summers_aaron.Halo3
 - **Test or dev builds never update themselves.** The message is "This is a test build, so it does not update itself."
 - **Everyone in a lobby should be on the same version.** Some features only work when everyone has the newest version, for example the DLC maps in playlists and friends features.
 
-### The beta (Windows launcher only)
+### The beta
 
 - **Anyone can try the beta.** No access code is needed any more.
-- Open the **Version box** (the small dropdown next to **Check for update**) and choose **Beta**. The launcher downloads and installs the newest beta build straight away. It then stays up to date by itself.
-- To go back, choose **Release** in the Version box. Switching back is safe; your profile, rank and saved files carry over.
+- **Windows:** open the **Version box** (the small dropdown next to **Check for update**) and choose **Beta**. The launcher downloads and installs the newest beta build straight away. It then stays up to date by itself.
+- **Linux (AppImage):** click **Beta** in the **Release | Beta** switch at the top right of the launcher window. It downloads the beta, then the launcher opens again on it. The AppImage file and its folder must be writable, as for normal updates.
+- To go back, choose **Release** the same way. Switching back is safe; your profile, rank and saved files carry over.
 - The beta builds are also on the GitHub Releases page, marked **Pre-release**. A copy installed from one of them follows the beta by itself.
-- **Older launchers (v0.20.3 and before)** have no Beta choice; they show **Have an access code?** instead, which is no longer used. Either download the newest Pre-release from GitHub, or wait for the next release, which adds the Beta choice.
+- **Older launchers (v0.20.3 and before)** have no Beta choice (on Windows they show **Have an access code?**, which is no longer used). Update to v0.20.4 or later, or download the newest Pre-release from GitHub.
 - **What the current beta (v0.21.0) changes:**
   - It has Title Update 2: Bungie's last gameplay fixes, ranks per playlist and the Mythic playlists set up Bungie's way.
   - **While on the beta you only play online with other beta players.** People on the normal release can't join your games, and you can't join theirs.
   - Films saved before this update still open in Theater, but might not play back exactly right.
-- Beta builds are Windows only. The Linux launcher has no Version box.
+- The Flatpak and the Linux .tar.gz can't follow the beta (they never update themselves). Use the AppImage, or download the beta's .tar.gz from the Pre-release by hand.
 - A PC on a beta moves back to the release automatically when a release catches up with the beta.
 
 ### Where the game keeps its files
@@ -253,7 +254,7 @@ It is a simpler setup window with these buttons:
 - A **Gamertag** box
 - **Skip launcher (run with --setup to re-open)**
 
-The Linux launcher has no update button, Version box (so no beta), What's new or Import saves. The AppImage still updates itself at start.
+The Linux launcher has no update button, What's new or Import saves. The AppImage still updates itself at start. Its **Release | Beta** switch (top right, AppImage only) picks what it follows.
 
 ### Launch options (for advanced players)
 
@@ -818,7 +819,7 @@ First steps that fix a lot:
 - "The new version could not be reached. Is this PC connected to the internet?" Check the connection; it is tried again the next time the launcher opens.
 - "This PC follows the beta now. It gets the next beta build as soon as there is one." There was no beta build newer than the release at that moment. Nothing is wrong.
 - Access codes are no longer used. If an older launcher asks for one, see "The beta" above.
-- On Linux there is no Version box, so betas aren't available.
+- Linux: "This copy cannot update itself" means the AppImage file or its folder isn't writable. Move the AppImage somewhere in your home folder and try again.
 
 **I'm on the beta and can't find or join my friends**
 - Beta players only play online with other beta players.
@@ -913,8 +914,9 @@ First steps that fix a lot:
 - Otherwise download the new AppImage by hand.
 - Flatpak and tar.gz never update themselves.
 
-**Linux players can't use the beta**
-- That's correct. The Linux launcher has no Version box.
+**Linux players and the beta**
+- The AppImage can: **Release | Beta** switch at the top right of the launcher window (v0.20.4 or later).
+- The Flatpak can't. The .tar.gz can only be swapped by hand.
 
 ### DLC
 
@@ -967,7 +969,7 @@ The bot can read attached `.log`, `.txt` and `.ini` files and screenshots.
 - Players can't rename their own account.
 - No film or clip sharing in File Share.
 - No bot difficulty setting.
-- No beta access on Linux or under Recomp Launcher.
+- No beta under Recomp Launcher or in the Flatpak.
 - The download includes no game files. Players need their own Halo 3 disc image.
 - Don't tell players to change the `renderer` setting. The game uses Vulkan.
 
