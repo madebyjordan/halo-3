@@ -90,6 +90,14 @@ static __forceinline long achievement_get_by_id(unsigned long id) {
  for(long achievement=0;achievement<k_number_of_achievements;achievement++) { if(k_online_achievement_ids[achievement]==id) { result=achievement; break; } }
  return result;
 }
+#if !defined(_XBOX) || defined(__clang__)
+// PC: whether `id` is one of this build's achievements (the port's XUserWriteAchievements keeps those even when the
+// achievement list it has, the SPA, lacks them: the disc's has 49, Title Update 2 grants 79).
+extern "C" bool online_achievement_id_is_known(unsigned long id)
+{
+ return achievement_get_by_id(id) >= 0;
+}
+#endif
 #define BIT_VECTOR_TEST_FLAG(v, i) (((v)[(i) >> 5] & (1 << ((i) & 31))) != 0)
 static __forceinline bool controller_has_achievement(const c_controller_interface *controller, long achievement)
 {
@@ -133,9 +141,24 @@ void c_achievements_enumerate_overlapped_task::success(unsigned long return_resu
  c_controller_interface *controller=controller_get(controller_index);
  long achievement_count=return_result;
  if(achievement_count>k_number_of_achievements) achievement_count=k_number_of_achievements;
+#if !defined(_XBOX) || defined(__clang__)
+ // PC fix for the 2008 Security armor glitch. Bungie stored each achievement's gamerscore by its place in the
+ // enumeration (the SPA's order, by id), but the armor unlocks (c_player_profile_interface::
+ // get_total_achievement_value) read it by the game's own achievement index, whose order differs from index 12
+ // on. The total then added the wrong achievements' gamerscore and the 250/500/750/1000 unlocks came early, late
+ // or never. Each value is now stored under the achievement it belongs to; one the game does not know is skipped.
+ memset(g_achievement_progress, 0, sizeof(g_achievement_progress));
+#endif
  for(long achievement_index=0;achievement_index<achievement_count;achievement_index++) {
   bool earned=(details[achievement_index].dwFlags & 0x20000)!=0;
+#if !defined(_XBOX) || defined(__clang__)
+  {
+   long achievement=achievement_get_by_id(details[achievement_index].dwId);
+   if(achievement>=0 && achievement<k_number_of_achievements) g_achievement_progress[achievement]=details[achievement_index].dwCred;
+  }
+#else
   g_achievement_progress[achievement_index]=details[achievement_index].dwCred;
+#endif
   if(earned) {
    unsigned long id=details[achievement_index].dwId;
    long achievement=achievement_get_by_id(id);
