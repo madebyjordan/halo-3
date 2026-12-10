@@ -41,19 +41,20 @@ enum e_achievement
     _achievement_spartan_officer,
     _achievement_two_for_one,
     _achievement_mvp,
-    _achievement_too_close_to_the_sun,
+    // 36..48 named by k_online_achievement_ids (ids 0x24 0x25 0x2a 0x2b 0x2c 0x2d 0x26 0x35 0x2e 0x23 0x30 0x28 0x31)
     _achievement_triple_kill,
     _achievement_overkill,
-    _achievement_lee_r_wilson_memorial,
     _achievement_killing_frenzy,
     _achievement_steppin_razor,
     _achievement_mongoose_mowdown,
-    _achievement_maybe_next_time_buddy,
     _achievement_up_close_and_personal,
+    _achievement_lee_r_wilson_memorial,
+    _achievement_maybe_next_time_buddy,
     _achievement_fear_the_pink_mist,
+    _achievement_too_close_to_the_sun,
     _achievement_headshot_honcho,
-    _achievement_used_car_salesman,
     _achievement_we_re_in_for_some_chop,
+    _achievement_used_car_salesman,
 
     // TU2 (12070): the map pack and Vidmaster achievements (online ids 0x3f..0x5c). Names from the title's
     // achievement table; no script name refers to them (k_achievement_name_ids holds -1).

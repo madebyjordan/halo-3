@@ -2645,10 +2645,14 @@ static int authenticate_user(unsigned int user_index, u32 generation, const char
 
 // ---- achievements on the server ----
 //
-//   POST /xlive/v1/achievements {"achievements":[{"id":<n>,"earned":<unix seconds>},...]} -> {"count":<kept>}
+//   POST /xlive/v1/achievements {"achievements":[{"id":<n>,"earned":<unix seconds>},...]}
+//     -> {"count":<kept>,"achievements":[{"id":<n>,"earned":<unix seconds>},...]} (every one the server keeps for the
+//     player; an older server sends only "count"). Those this PC lacks go back into the profile
+//     (port_achievements_restore): a new PC, or a profile made again, gets its achievements and armor back.
 
 typedef struct {
-    u32 generation; // user 0's sign-in when posted
+    u32 user_index;
+    u32 generation; // that user's sign-in when posted
     u32 count;
     u32 ids[PORT_LIVE_ACHIEVEMENTS_MAX];
     u64 earned[PORT_LIVE_ACHIEVEMENTS_MAX];
@@ -2660,7 +2664,8 @@ static PORT_MS_ABI void achievements_upload_job(const void *data)
     const live_achievements_job *job = (const live_achievements_job *)data;
     live_account account;
     live_host_lock();
-    const int current = g_live.users[0].generation == job->generation && snapshot_account_locked(0, &account);
+    const u32 user = job->user_index;
+    const int current = g_live.users[user].generation == job->generation && snapshot_account_locked(user, &account);
     live_host_unlock();
     if (!current || !account.token[0])
         return;
@@ -2678,20 +2683,45 @@ static PORT_MS_ABI void achievements_upload_job(const void *data)
         sb_char(&b, '}');
     }
     sb_str(&b, "]}");
-    char response[256];
+    static char response[64 + 48 * PORT_LIVE_ACHIEVEMENTS_MAX]; // the Live worker is one thread
     // an older server has no such route (404): nothing is lost, the next sign-in sends them all again
-    live_http_request_auth("POST", "/xlive/v1/achievements", body, account.token, response, sizeof(response));
+    if (live_http_request_auth("POST", "/xlive/v1/achievements", body, account.token, response, sizeof(response)) != 200)
+        return;
+    const char *list = json_find_key(response, "achievements");
+    if (list == 0 || *(list = skip_ws(list)) != '[')
+        return;
+    u32 ids[PORT_LIVE_ACHIEVEMENTS_MAX];
+    unsigned long long earned[PORT_LIVE_ACHIEVEMENTS_MAX];
+    u32 count = 0;
+    const char *p = skip_ws(list + 1);
+    while (*p == '{' && count < PORT_LIVE_ACHIEVEMENTS_MAX) {
+        const char *id = json_find_key(p, "id"), *when = json_find_key(p, "earned");
+        u32 id_value = 0, when_value = 0;
+        if (id != 0 && when != 0 && json_read_uint(id, &id_value) && json_read_uint(when, &when_value) && id_value != 0) {
+            ids[count] = id_value;
+            earned[count++] = when_value;
+        }
+        p = skip_ws(json_skip_value(p));
+        if (*p == ',')
+            p = skip_ws(p + 1);
+    }
+    live_host_lock();
+    const int still = g_live.users[user].generation == job->generation && g_live.users[user].signed_in;
+    live_host_unlock();
+    if (still && count != 0)
+        port_achievements_restore(user, count, ids, earned);
 }
 
 PORT_MS_ABI void port_live_achievements_upload(unsigned int user_index, unsigned int count, const unsigned int *ids,
     const unsigned long long *earned)
 {
-    if (user_index != 0 || count == 0 || ids == 0 || earned == 0 || !port_live_enabled())
+    if (user_index >= 4 || (count != 0 && (ids == 0 || earned == 0)) || !port_live_enabled())
         return;
     live_achievements_job job;
     live_host_lock();
-    const int signed_in = g_live.users[0].signed_in;
-    job.generation = g_live.users[0].generation;
+    const int signed_in = g_live.users[user_index].signed_in;
+    job.user_index = user_index;
+    job.generation = g_live.users[user_index].generation;
     live_host_unlock();
     if (!signed_in)
         return;
@@ -3238,8 +3268,9 @@ PORT_MS_ABI void port_live_session_bots(const unsigned char xnkid[8], unsigned i
 void port_live_finish_signin(unsigned int user_index)
 {
     register_soon();
+    if (user_index < 4)
+        port_achievements_sync(user_index); // those earned offline or before the server kept them; and back from it
     if (user_index == 0) {
-        port_achievements_sync(0); // those earned offline, or before the server kept them
         refresh_relay_if_due();
         live_host_lock();
         const int prefetch = g_live.users[0].signed_in && !g_live.title_servers_refreshing && g_live.title_server_count == 0;

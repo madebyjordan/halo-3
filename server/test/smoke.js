@@ -394,10 +394,18 @@ async function main() {
     assert.strictEqual(st, 401, 'only a signed-in player');
     [st, body] = await call('POST', '/xlive/v1/achievements',
         { achievements: [{ id: 6, earned: 1700000500 }, { id: 9, earned: 1700000100 }] }, b.token);
-    assert.deepStrictEqual([st, body], [200, { count: 2 }]);
+    assert.deepStrictEqual([st, body], [200, { count: 2,
+        achievements: [{ id: 6, earned: 1700000500 }, { id: 9, earned: 1700000100 }] }]);
     [st, body] = await call('POST', '/xlive/v1/achievements',
         { achievements: [{ id: 6, earned: 1700000900 }, { id: 9, earned: 1700000000 }, { id: 12, earned: 99 }] }, b.token);
-    assert.deepStrictEqual([st, body], [200, { count: 3 }]);
+    assert.strictEqual(st, 200);
+    assert.strictEqual(body.count, 3);
+    assert.deepStrictEqual(body.achievements.slice(0, 2), [{ id: 6, earned: 1700000500 }, { id: 9, earned: 1700000000 }],
+        'the answer lists every one kept (a new PC gets them back), each at its earliest');
+    [st, body] = await call('POST', '/xlive/v1/achievements', { achievements: [{ id: 200, earned: 1700000000 }] }, b.token);
+    assert.deepStrictEqual([st, body.count], [200, 3], 'an id that is not a Halo 3 achievement is not kept');
+    [st, body] = await call('POST', '/xlive/v1/achievements', { achievements: [] }, b.token);
+    assert.deepStrictEqual([st, body.achievements.map((x) => x.id)], [200, [6, 9, 12]], 'a game with none gets them all');
     [st] = await call('POST', '/xlive/v1/achievements', { achievements: [{ id: 0, earned: 1700000000 }] }, b.token);
     assert.strictEqual(st, 400, 'not an achievement id');
     [st] = await call('POST', '/xlive/v1/achievements', { achievements: 'all of them' }, b.token);

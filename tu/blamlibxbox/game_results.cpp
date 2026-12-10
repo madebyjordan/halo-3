@@ -1214,7 +1214,7 @@ extern "C" void game_results_try_and_grant_achievement(short player_index, e_ach
         return;
     // TU2: the game results only keep the original 49 achievements; the map pack and Vidmaster ones
     // are not recorded.
-    if ((unsigned long)achievement > _achievement_we_re_in_for_some_chop)
+    if ((unsigned long)achievement > _achievement_used_car_salesman)
         return;
     if (!g_game_results_globals.active || g_game_results_globals.finished)
         return;

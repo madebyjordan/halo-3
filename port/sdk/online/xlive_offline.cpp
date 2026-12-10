@@ -1798,8 +1798,9 @@ DWORD XUserWriteAchievements(DWORD dwNumAchievements, const XUSER_ACHIEVEMENT *p
         guide_toast_post_icon(GUIDE_TOAST_ACHIEVEMENT, toast.image_id, "Achievement Unlocked", toast.label,
                               toast.gamerscore, "");
     }
-    if ((earned_by & 1u) != 0)
-        port_achievements_sync(0); // the Xbox Live player's service record on the website
+    for (DWORD user_index = 0; user_index < XUSER_MAX_COUNT; user_index++)
+        if ((earned_by & (1u << user_index)) != 0)
+            port_achievements_sync(user_index); // that player's service record on the website (if signed in to it)
     return complete(pOverlapped, result);
 }
 
@@ -1881,18 +1882,21 @@ extern "C" long port_achievements_earned_gamerscore(long user_index)
     return total;
 }
 
-// live.h: user 0's earned achievements to the server (port_live_achievements_upload), for the website.
+// live.h: a user's earned achievements to the server (port_live_achievements_upload), for the website; its answer
+// brings back those the profile lacks (port_achievements_restore). Split-screen players signed in to Halo 3 Online
+// with their own account count as much as player 1.
 PORT_MS_ABI void port_achievements_sync(unsigned int user_index)
 {
-    if (user_index != 0 || !port_live_user_signed_in(0) || !port_profile_signed_in(0)
-        || port_profile_user_is_guest(0))
+    if (user_index >= XUSER_MAX_COUNT || !port_live_user_signed_in(user_index) || !port_profile_signed_in(user_index)
+        || port_profile_user_is_guest(user_index))
         return;
     unsigned int ids[PORT_LIVE_ACHIEVEMENTS_MAX];
     unsigned long long earned[PORT_LIVE_ACHIEVEMENTS_MAX];
     unsigned int count = 0;
     lock_enter(&g_lock);
-    const s_achievements *table = achievements_load(0);
-    for (DWORD i = 0; table->store == _store_ready && i < table->count && count < PORT_LIVE_ACHIEVEMENTS_MAX; i++) {
+    const s_achievements *table = achievements_load(user_index);
+    const bool ready = table->store == _store_ready;
+    for (DWORD i = 0; ready && i < table->count && count < PORT_LIVE_ACHIEVEMENTS_MAX; i++) {
         unsigned long long ticks; // 100 ns since 1601, UTC
         memcpy(&ticks, &table->records[i].achieved, sizeof(ticks));
         const unsigned long long k_unix_epoch_seconds = 11644473600ull;
@@ -1901,8 +1905,56 @@ PORT_MS_ABI void port_achievements_sync(unsigned int user_index)
         earned[count++] = seconds > k_unix_epoch_seconds ? seconds - k_unix_epoch_seconds : 0;
     }
     lock_leave(&g_lock);
-    if (count != 0)
-        port_live_achievements_upload(0, count, ids, earned);
+    if (ready) // none earned yet is sent too: the answer may bring some back
+        port_live_achievements_upload(user_index, count, ids, earned);
+}
+
+namespace {
+volatile long g_achievements_restored[XUSER_MAX_COUNT]; // set by the Live worker, taken by the game's update
+} // namespace
+
+// live.h. Only into a profile file that loaded (a file that could not be read is left alone), only ids the game or the
+// SPA knows, never one the profile has already.
+PORT_MS_ABI void port_achievements_restore(unsigned int user_index, unsigned int count, const unsigned int *ids,
+    const unsigned long long *earned)
+{
+    if (user_index >= XUSER_MAX_COUNT || ids == 0 || earned == 0 || !port_profile_signed_in(user_index)
+        || port_profile_user_is_guest(user_index))
+        return;
+    DWORD added = 0;
+    lock_enter(&g_lock);
+    s_achievements *table = achievements_load(user_index);
+    const bool known_ids = spa_get().achievement_count != 0;
+    for (unsigned int i = 0; table->store == _store_ready && i < count; i++) {
+        if (ids[i] == 0 || !achievement_id_usable(known_ids, ids[i]) || achievement_record_find(table, ids[i]) != 0)
+            continue;
+        if (table->count == k_achievement_record_capacity)
+            break;
+        s_achievement_record *record = &table->records[table->count++];
+        record->id = ids[i];
+        record->flags = k_xachievement_details_achieved;
+        const unsigned long long k_unix_epoch_seconds = 11644473600ull;
+        const unsigned long long ticks = (earned[i] + k_unix_epoch_seconds) * 10000000ull; // 100 ns since 1601
+        memcpy(&record->achieved, &ticks, sizeof(ticks));
+        added++;
+        if (trace_on()) {
+            s_trace_line line;
+            line.add("achievements: user ").number(user_index).add(" restored ").hex(ids[i]).add(" from the server");
+            line.write();
+        }
+    }
+    if (added != 0)
+        achievements_save(user_index);
+    lock_leave(&g_lock);
+    if (added != 0)
+        __atomic_store_n(&g_achievements_restored[user_index], 1, __ATOMIC_RELEASE);
+}
+
+// tu/networkinglibxbox/online_achievements.cpp (achievements_update, the game's thread): whether achievements came back
+// for this user since it last asked, so the game reads the list again (its armor unlocks count them).
+extern "C" int port_achievements_take_restored(unsigned long user_index)
+{
+    return user_index < XUSER_MAX_COUNT && __atomic_exchange_n(&g_achievements_restored[user_index], 0, __ATOMIC_ACQ_REL);
 }
 
 DWORD XFriendsCreateEnumerator(DWORD dwUserIndex, DWORD dwStartingIndex, DWORD dwFriendsToReturn, DWORD *pcbBuffer,

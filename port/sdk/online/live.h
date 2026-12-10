@@ -229,16 +229,22 @@ PORT_MS_ABI void port_live_session_bots(const unsigned char xnkid[8], unsigned i
 
 // ---- achievements on the server ----
 //
-// The Xbox Live player's earned achievements (ids, and when: Unix seconds) to the server, which keeps them for the
-// website's service record: every one earned, so the server catches up on those earned offline or before it kept
-// them. Only user 0, whose profile is the Xbox Live account. Queued on the Live worker and dropped if that sign-in has
-// ended by then; at most PORT_LIVE_ACHIEVEMENTS_MAX. Never waits.
+// A signed-in player's earned achievements (ids, and when: Unix seconds) to the server, which keeps them for the
+// website's service record: every one earned (none is fine), so the server catches up on those earned offline or
+// before it kept them. The server answers with all it keeps for the player, and those the profile lacks are added to
+// it (port_achievements_restore). Any of the 4 users signed in to Halo 3 Online. Queued on the Live worker and dropped
+// if that sign-in has ended by then; at most PORT_LIVE_ACHIEVEMENTS_MAX. Never waits.
 #define PORT_LIVE_ACHIEVEMENTS_MAX 128u
 PORT_MS_ABI void port_live_achievements_upload(unsigned int user_index, unsigned int count, const unsigned int *ids,
     const unsigned long long *earned);
-// xlive_offline.cpp: sends user `user_index`'s earned achievements with port_live_achievements_upload (user 0 signed
-// in to Xbox Live with a profile; otherwise nothing). Takes the achievements lock briefly, so never under it.
+// xlive_offline.cpp: sends user `user_index`'s earned achievements with port_live_achievements_upload (that user
+// signed in to Halo 3 Online with a profile; otherwise nothing). Takes the achievements lock briefly, so never under it.
 PORT_MS_ABI void port_achievements_sync(unsigned int user_index);
+// xlive_offline.cpp, from the Live worker: achievements the server keeps for user `user_index` that its profile lacks
+// are added to it (each at the time it was first earned, no toast) and the game re-reads the list (armor unlocks).
+// Ids the game does not know are left out.
+PORT_MS_ABI void port_achievements_restore(unsigned int user_index, unsigned int count, const unsigned int *ids,
+    const unsigned long long *earned);
 
 // ---- opt-in community bot telemetry (live.c) ----
 //

@@ -1290,7 +1290,7 @@ extern "C" void damage_handle_kill_achievements(int object_index, int player_ind
                         value = value & 255;
                         player->achievement_kill_counters[0] = (unsigned char)value;
                         if ((unsigned int)value >= 5) {
-                            game_results_try_and_grant_achievement(player_index, _achievement_up_close_and_personal);
+                            game_results_try_and_grant_achievement(player_index, _achievement_fear_the_pink_mist);
                             return;
                         } else {
                             return;
@@ -1311,7 +1311,7 @@ extern "C" void damage_handle_kill_achievements(int object_index, int player_ind
                                             value = object_header_get(value)->datum->parent_object_index;
                                         } while (value != -1);
                                         if ((unsigned char)vehicle_has_element_value(result, 863) != 0) {
-                                            game_results_try_and_grant_achievement(player_index, _achievement_fear_the_pink_mist);
+                                            game_results_try_and_grant_achievement(player_index, _achievement_too_close_to_the_sun);
                                             return;
                                         } else {
                                             return;
@@ -4063,9 +4063,9 @@ void object_cause_damage(s_damage_data *damage_data, long object_index, short no
             if (player_index != NONE)
             {
                 if (damage_reporting_info_get_type(damage_data->reporting_info) == 59 && driver_is_enemy)
-                    game_results_try_and_grant_achievement(player_index, _achievement_used_car_salesman);
-                if (enemy_passenger_count >= 3)
                     game_results_try_and_grant_achievement(player_index, _achievement_we_re_in_for_some_chop);
+                if (enemy_passenger_count >= 3)
+                    game_results_try_and_grant_achievement(player_index, _achievement_used_car_salesman);
             }
         }
         if (game_is_predicted())

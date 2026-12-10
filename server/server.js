@@ -2028,8 +2028,13 @@ function routeBotRecording(req, rawBuf) {
 }
 
 // POST /xlive/v1/achievements {"achievements":[{"id":<n>,"earned":<unix seconds>},...]}: the signed-in player's
-// earned achievements, all of them each time. Ids are the game's (1..255); a time that can't be right (before 2007 or
-// in the future) becomes now. One earned already keeps its earliest time.
+// earned achievements, all of them each time. Ids are the game's (1..255); one that is not a Halo 3 achievement (the
+// 79 of the game's SPA) is not kept; a time that can't be right (before 2007 or in the future) becomes now. One earned
+// already keeps its earliest time. The answer lists every one kept for the player, so a game on a new PC or a profile
+// made again gets them back (from v0.21: older games read only `count`).
+const HALO3_ACHIEVEMENT_IDS = new Set([6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+    31, 32, 33, 34, 35, 36, 37, 38, 40, 42, 43, 44, 45, 46, 48, 49,
+    ...Array.from({ length: 92 - 51 + 1 }, (_, i) => 51 + i)]);
 function routeAchievements(req, body) {
     const account = authAccount(req);
     const list = Array.isArray(body.achievements) ? body.achievements : null;
@@ -2042,6 +2047,8 @@ function routeAchievements(req, body) {
         const id = item && item.id;
         if (!Number.isInteger(id) || id < 1 || id > 255)
             throw new HttpError(400, 'invalid', 'Achievement ids are 1 to 255.');
+        if (!HALO3_ACHIEVEMENT_IDS.has(id))
+            continue;
         let t = Number(item.earned);
         if (!Number.isFinite(t) || t < 1167609600 || t > nowSeconds + 86400) // 2007-01-01
             t = nowSeconds;
@@ -2057,7 +2064,8 @@ function routeAchievements(req, body) {
         achievementsOf.set(account.xuid, earned);
         saveAchievements();
     }
-    return [200, { count: Object.keys(earned).length }];
+    const kept = Object.keys(earned).map(Number).filter((id) => HALO3_ACHIEVEMENT_IDS.has(id)).sort((a, b) => a - b);
+    return [200, { count: Object.keys(earned).length, achievements: kept.map((id) => ({ id, earned: earned[id] })) }];
 }
 
 // ---------------------------------------------------------------------------------------------------------------

@@ -129,13 +129,13 @@ bool game_conditions_allow_achievement(long player_index, e_achievement achievem
                     result = true;
                 break;
             case _achievement_two_for_one:
-            case _achievement_too_close_to_the_sun:
             case _achievement_triple_kill:
             case _achievement_overkill:
-            case _achievement_lee_r_wilson_memorial:
             case _achievement_killing_frenzy:
             case _achievement_steppin_razor:
             case _achievement_mongoose_mowdown:
+            case _achievement_up_close_and_personal:
+            case _achievement_lee_r_wilson_memorial:
                 if (ranked && !teams)
                     result = true;
                 break;
@@ -147,20 +147,20 @@ bool game_conditions_allow_achievement(long player_index, e_achievement achievem
                 if (matchmaking && !teams)
                     result = true;
                 break;
-            case _achievement_up_close_and_personal:
+            case _achievement_fear_the_pink_mist:
             case _achievement_headshot_honcho:
                 if ((ranked && !teams) || campaign)
                     result = true;
                 break;
-            case _achievement_fear_the_pink_mist:
-                if (ranked || campaign)
-                    result = true;
-                break;
-            case _achievement_used_car_salesman:
+            case _achievement_too_close_to_the_sun:
                 if (ranked || campaign)
                     result = true;
                 break;
             case _achievement_we_re_in_for_some_chop:
+                if (ranked || campaign)
+                    result = true;
+                break;
+            case _achievement_used_car_salesman:
                 if (ranked || campaign)
                     result = true;
                 break;

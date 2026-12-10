@@ -97,6 +97,7 @@ extern "C" bool online_achievement_id_is_known(unsigned long id)
 {
  return achievement_get_by_id(id) >= 0;
 }
+extern "C" int port_achievements_take_restored(unsigned long user_index); // port/sdk/online/xlive_offline.cpp
 #endif
 #define BIT_VECTOR_TEST_FLAG(v, i) (((v)[(i) >> 5] & (1 << ((i) & 31))) != 0)
 static __forceinline bool controller_has_achievement(const c_controller_interface *controller, long achievement)
@@ -324,6 +325,13 @@ static __forceinline void achievement_write_initialize(c_achievement_write_overl
 void achievements_update(float elapsed)
 {
  s_achievement_globals *globals = &g_achievement_globals;
+#if !defined(_XBOX) || defined(__clang__)
+ // PC: achievements the server gave back to a profile (a new PC, a profile made again) are read again, so the armor
+ // unlocks count them (port/sdk/online/xlive_offline.cpp port_achievements_restore).
+ for (long controller = 0; controller < 4; ++controller)
+  if (port_achievements_take_restored(controller))
+   globals->enumeration_pending[controller] = 1;
+#endif
  long enumeration_controller = -1;
  long write_controller = -1;
  for (long controller = 0; controller < 4; ++controller)
