@@ -4,6 +4,15 @@
 # Handles optional AppImage self-updates (when running from a writable .AppImage),
 # then hands off directly to usr/bin/halo3-launcher (native GUI setup, XDG Desktop
 # Portal ISO picker, live progress bar, preflight checks, and game launch).
+#
+# The public beta. Anyone can follow it: "channel=beta" in the launcher's launcher.ini (the launcher window's
+# Release / Beta switch writes it). Its builds are the repository's pre-releases, tagged vX.Y.Z-beta.<n>. A copy
+# that follows the beta gets the newest of them, or the release once the release has gone past them. A copy
+# whose choice was never made follows the beta when it runs a beta build. "channel=release" (or a copy on a
+# release build that never chose) follows the releases only, and a copy on a beta build is moved back to the
+# release. "AppRun --follow beta|release" is how the launcher window switches: it looks and installs at once,
+# without starting anything, and exits 10 when it installed a build, 0 when there was nothing to install,
+# 1 when it could not look or the download failed, 2 when this copy cannot update itself.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,7 +24,11 @@ LOCAL_VERSION="unknown"
 [[ -f "$SHARE/VERSION" ]] && LOCAL_VERSION="$(tr -d '\r\n' < "$SHARE/VERSION")"
 
 DO_UPDATE="auto"
+DATA_ARG=""
+prev=""
 for a in "$@"; do
+  [[ "$prev" == "--data" ]] && DATA_ARG="$a"
+  prev="$a"
   case "$a" in
     --version|-h|--help|--prepare|--play)
       exec "$BIN/halo3-launcher" "$@"
@@ -29,16 +42,42 @@ for a in "$@"; do
   esac
 done
 
+# The launcher's data folder, found the way the launcher finds it.
+data_dir() {
+  if [[ -n "$DATA_ARG" ]]; then printf '%s' "$DATA_ARG"
+  elif [[ -n "${RECOMPLAUNCHER_DATA:-}" ]]; then printf '%s' "$RECOMPLAUNCHER_DATA"
+  elif [[ -n "${HALO3_DATA:-}" ]]; then printf '%s' "$HALO3_DATA"
+  elif [[ -n "${XDG_DATA_HOME:-}" ]]; then printf '%s/halo3' "$XDG_DATA_HOME"
+  else printf '%s/.local/share/halo3' "${HOME:-/tmp}"
+  fi
+}
+
+# What this copy follows: "beta" or "release".
+followed_channel() {
+  local ini channel=""
+  ini="$(data_dir)/launcher.ini"
+  [[ -f "$ini" ]] && channel="$(sed -n 's/^channel=//p' -- "$ini" 2>/dev/null | tr -d '\r' | tail -n 1)" || true
+  case "$channel" in
+    beta|release) printf '%s' "$channel" ;;
+    *) if [[ "$LOCAL_VERSION" == *-beta.* ]]; then printf beta; else printf release; fi ;;
+  esac
+}
+
+# Looks for what this copy should run and installs it. Returns 10 when a build was installed (UPDATED_TAG names
+# it), 0 when there was nothing to install or updating is switched off, 1 when it could not look or the download
+# failed, 2 when this copy cannot replace itself. Run as a condition, so a failed step ends it, not the script.
+UPDATED_TAG=""
 check_and_apply_update() {
-  local mode="$1"
+  local mode="$1" follow="$2"
   [[ "${RECOMPLAUNCHER:-}" == "1" ]] && return 0
   [[ "$mode" == "no" ]] && return 0
   [[ "${HALO3_NO_UPDATE:-0}" == "1" && "$mode" != "force" ]] && return 0
   [[ "${HALO3_WINDOW:-1}" == "0" && "$mode" != "force" ]] && return 0
-  [[ -n "${FLATPAK_ID:-}" || -e /.flatpak-info ]] && return 0
+  [[ -n "${FLATPAK_ID:-}" || -e /.flatpak-info ]] && return 2
   local version_pattern='v?([0-9]+)\.([0-9]+)\.([0-9]+)(-([0-9]+)-g[0-9a-fA-F]+)?(-dirty)?'
-  [[ "$LOCAL_VERSION" =~ ^$version_pattern$ ]] || return 0
-  command -v curl python3 sha256sum flock >/dev/null 2>&1 || return 0
+  local beta_pattern='v?([0-9]+)\.([0-9]+)\.([0-9]+)-beta\.([0-9]{1,5})'
+  [[ "$LOCAL_VERSION" =~ ^$version_pattern$ || "$LOCAL_VERSION" =~ ^$beta_pattern$ ]] || return 2
+  command -v curl python3 sha256sum flock >/dev/null 2>&1 || return 2
 
   local dir original_id
   dir="$(dirname -- "${APPIMAGE:-.}")"
@@ -46,9 +85,9 @@ check_and_apply_update() {
     if [[ "$mode" == "force" ]]; then
       echo "halo3: cannot self-update (a writable AppImage and parent directory are required)" >&2
     fi
-    return 0
+    return 2
   fi
-  original_id="$(stat -Lc '%d:%i' -- "$APPIMAGE" 2>/dev/null)" || return 0
+  original_id="$(stat -Lc '%d:%i' -- "$APPIMAGE" 2>/dev/null)" || return 1
 
   local repo="${HALO3_UPDATE_REPO:-madebyjordan/halo-3-reloaded}"
   local api_url="${HALO3_UPDATE_API_URL:-https://api.github.com/repos/${repo}/releases/latest}"
@@ -72,21 +111,20 @@ check_and_apply_update() {
   local web_url="${HALO3_UPDATE_WEB_URL:-}"
   [[ -z "$web_url" && -z "${HALO3_UPDATE_API_URL:-}" ]] && web_url="https://github.com/${repo}"
   web_url="${web_url%/}"
+  local web_protocols='=https'
+  [[ "$web_url" == http://* ]] && web_protocols='=http,https'
+  # Nothing on the website needs the token, and it is never sent there.
+  local web_opts=("${curl_base[@]}" -L --proto "$web_protocols" --proto-redir "$web_protocols")
 
   local json parsed
   if ! json="$(curl "${curl_opts[@]}" --max-time 5 --max-filesize 1048576 \
     -H "Accept: application/vnd.github+json" -- "$api_url" 2>/dev/null)"; then
-    [[ "$web_url" == https://* || "$web_url" == http://* ]] || return 0
-    protocols='=https'
-    [[ "$web_url" == http://* ]] && protocols='=http,https'
+    [[ "$web_url" == https://* || "$web_url" == http://* ]] || return 1
     local page tag
-    page="$(curl "${curl_base[@]}" --proto "$protocols" --max-time 5 -o /dev/null -w '%{redirect_url}' \
-      -- "$web_url/releases/latest" 2>/dev/null)" || return 0
+    page="$(curl "${curl_base[@]}" --proto "$web_protocols" --max-time 5 -o /dev/null -w '%{redirect_url}' \
+      -- "$web_url/releases/latest" 2>/dev/null)" || return 1
     tag="${page##*/releases/tag/}"
-    [[ "$page" == */releases/tag/* && "$tag" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]] || return 0
-    # Nothing on the website needs the token, and it is never sent there.
-    asset_url_key=browser_download_url
-    curl_opts=("${curl_base[@]}" -L --proto "$protocols" --proto-redir "$protocols")
+    [[ "$page" == */releases/tag/* && "$tag" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]] || return 1
     json="$(python3 -c '
 import json
 import sys
@@ -94,41 +132,124 @@ import sys
 base, tag = sys.argv[1:3]
 names = ("Halo3-x86_64.AppImage", "Halo3-x86_64.AppImage.sha256")
 assets = [{"name": name, "browser_download_url": f"{base}/releases/download/{tag}/{name}"} for name in names]
-print(json.dumps({"tag_name": tag, "assets": assets}))
-' "$web_url" "$tag" 2>/dev/null)" || return 0
+print(json.dumps({"tag_name": tag, "assets": assets, "from_web": True}))
+' "$web_url" "$tag" 2>/dev/null)" || return 1
   fi
 
-  # Compare the numeric tag and commit distance. Builds without an ordered
-  # version cannot safely be replaced, and dirty builds keep their base order.
+  # A copy that follows the beta also reads the list of releases, which has the pre-releases (or, when the API
+  # does not answer, the website's feed of releases). When the betas cannot be read nothing is done, or a copy
+  # on a beta build would be taken back to the release. HALO3_UPDATE_BETA_API_URL names another list, for tests.
+  local list_file=""
+  if [[ "$follow" == "beta" ]]; then
+    list_file="$(mktemp)" || return 1
+    local list_url="${HALO3_UPDATE_BETA_API_URL:-}" list_protocols="$protocols" atom
+    [[ -z "$list_url" && -z "${HALO3_UPDATE_API_URL:-}" ]] && list_url="https://api.github.com/repos/${repo}/releases?per_page=20"
+    [[ "$list_url" == http://* ]] && list_protocols='=http,https'
+    if [[ -z "$list_url" ]] || ! curl "${curl_base[@]}" -L --proto "$list_protocols" --proto-redir "$list_protocols" \
+        "${curl_auth[@]}" --max-time 8 --max-filesize 8388608 -H "Accept: application/vnd.github+json" \
+        -o "$list_file" -- "$list_url" 2>/dev/null; then
+      if [[ "$web_url" == https://* || "$web_url" == http://* ]] &&
+          atom="$(curl "${web_opts[@]}" --max-time 8 --max-filesize 8388608 -- "$web_url/releases.atom" 2>/dev/null)"; then
+        python3 -c '
+import json
+import re
+import sys
+
+base = sys.argv[1]
+names = ("Halo3-x86_64.AppImage", "Halo3-x86_64.AppImage.sha256")
+tags = sorted(set(re.findall(r"/releases/tag/(v?[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]{1,5})\"", sys.stdin.read())))
+print(json.dumps([{"tag_name": tag, "prerelease": True, "from_web": True,
+                   "assets": [{"name": name, "browser_download_url": f"{base}/releases/download/{tag}/{name}"}
+                              for name in names]} for tag in tags]))
+' "$web_url" <<< "$atom" > "$list_file" 2>/dev/null || { rm -f -- "$list_file"; return 1; }
+      else
+        rm -f -- "$list_file"
+        return 1
+      fi
+    fi
+  fi
+
+  # What to install: the newest release, or for a copy that follows the beta the newest beta build when it is
+  # further on (a release is further on than the betas that led up to it). Within one line only a newer build
+  # replaces this one; moving between the releases and the beta always installs what is followed. Builds
+  # without an ordered version cannot safely be replaced, and dirty builds keep their base order.
+  local rc=0
   parsed="$(python3 -c '
 import json
 import re
 import sys
 
+local, url_key, release_pattern, beta_pattern, follow, list_file = sys.argv[1:7]
+names = ("Halo3-x86_64.AppImage", "Halo3-x86_64.AppImage.sha256")
+
 def version(text):
-    match = re.fullmatch(sys.argv[3], text)
+    match = re.fullmatch(release_pattern, text or "")
     if match:
         major, minor, patch, _, distance, _ = match.groups()
-        return int(major), int(minor), int(patch), int(distance or 0)
+        return (int(major), int(minor), int(patch), 1, int(distance or 0)), ""
+    match = re.fullmatch(beta_pattern, text or "")
+    if match:
+        major, minor, patch, build = match.groups()
+        return (int(major), int(minor), int(patch), 0, int(build)), "beta"
+    return None, None
 
-release = json.load(sys.stdin)
+def files(release):
+    if not isinstance(release, dict) or release.get("draft"):
+        return None
+    assets = {a.get("name"): a for a in release.get("assets") or [] if isinstance(a, dict)}
+    return assets if all(name in assets for name in names) else None
+
+best = None
+try:
+    latest = json.load(sys.stdin)
+except ValueError:
+    latest = None
+if isinstance(latest, dict) and not latest.get("prerelease"):
+    key, line = version(latest.get("tag_name"))
+    assets = files(latest)
+    if key is not None and line == "" and assets:
+        best = (key, latest, assets)
+if follow == "beta":
+    try:
+        with open(list_file, encoding="utf-8") as f:
+            candidates = json.load(f)
+    except (OSError, ValueError):
+        sys.exit(3)
+    if not isinstance(candidates, list):
+        sys.exit(3)
+    for release in candidates:
+        if not isinstance(release, dict) or not release.get("prerelease"):
+            continue
+        key, line = version(release.get("tag_name"))
+        assets = files(release)
+        if key is not None and line == "beta" and assets and (best is None or key > best[0]):
+            best = (key, release, assets)
+if best is None:
+    sys.exit(3)
+
+key, release, assets = best
 tag = release["tag_name"]
-current, latest = version(sys.argv[1]), version(tag)
-if current is None or latest is None or latest <= current:
+current, current_line = version(local)
+_, line = version(tag)
+if current is None or tag.lstrip("v") == local.lstrip("v") or (line == current_line and key <= current):
     sys.exit(1)
 
-url_key = sys.argv[2]
-assets = {asset["name"]: asset for asset in release["assets"]}
-urls = [assets[name][url_key] for name in ("Halo3-x86_64.AppImage", "Halo3-x86_64.AppImage.sha256")]
+key_name = "browser_download_url" if release.get("from_web") else url_key
+urls = [assets[name].get(key_name) or "" for name in names]
 for url in urls:
     if not re.fullmatch(r"https?://[^\s\x00-\x1f\x7f]+", url):
-        sys.exit(1)
-    if url_key == "url" and not url.startswith("https://api.github.com/"):
-        sys.exit(1)
-print(tag, *urls, sep="\n")
-' "$LOCAL_VERSION" "$asset_url_key" "$version_pattern" <<< "$json" 2>/dev/null)" || return 0
+        sys.exit(3)
+    if key_name == "url" and not url.startswith("https://api.github.com/"):
+        sys.exit(3)
+print(tag, *urls, "web" if release.get("from_web") else "api", sep="\n")
+' "$LOCAL_VERSION" "$asset_url_key" "$version_pattern" "$beta_pattern" "$follow" "${list_file:-/nonexistent}" \
+    <<< "$json" 2>/dev/null)" || rc=$?
+  [[ -n "$list_file" ]] && rm -f -- "$list_file"
+  [[ $rc -eq 1 ]] && return 0
+  [[ $rc -eq 0 ]] || return 1
   local release=()
   mapfile -t release <<< "$parsed"
+  [[ "${release[3]:-}" == "web" ]] && curl_opts=("${web_opts[@]}")
 
   if ! (
     # Lock the current inode, and confirm another launcher did not replace it
@@ -156,18 +277,30 @@ print(tag, *urls, sep="\n")
     [[ "${actual%% *}" == "$expected" && "$APPIMAGE" -ef /proc/self/fd/9 ]] || exit 1
     chmod --reference=/proc/self/fd/9 -- "$tmp_app" && mv -fT -- "$tmp_app" "$APPIMAGE"
   ) 2>/dev/null 9< "$APPIMAGE"; then
-    return 0
+    return 1
   fi
+  UPDATED_TAG="${release[0]}"
+  return 10
+}
 
-  echo "==> Updated to ${release[0]}! Relaunching..."
-  local a relaunch_args=()
+# The launcher window's Release / Beta switch: look and install now, start nothing.
+if [[ "${1:-}" == "--follow" ]]; then
+  case "${2:-}" in beta|release) ;; *) echo "halo3: --follow beta|release" >&2; exit 2 ;; esac
+  rc=0
+  check_and_apply_update force "$2" || rc=$?
+  exit "$rc"
+fi
+
+rc=0
+check_and_apply_update "$DO_UPDATE" "$(followed_channel)" || rc=$?
+if [[ $rc -eq 10 ]]; then
+  echo "==> Updated to ${UPDATED_TAG}! Relaunching..."
+  relaunch_args=()
   for a in "${ORIG_ARGS[@]}"; do
     [[ "$a" == "--update" ]] && continue
     relaunch_args+=("$a")
   done
   export HALO3_NO_UPDATE=1
   exec "$APPIMAGE" "${relaunch_args[@]}"
-}
-
-check_and_apply_update "$DO_UPDATE"
+fi
 exec "$BIN/halo3-launcher" "$@"

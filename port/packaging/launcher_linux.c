@@ -103,10 +103,18 @@ typedef struct {
     int  headless;
     int  is_flatpak;
     int  jobs;
+    int  channel;  // what this copy follows, as chosen: one of CHANNEL_*
 } LauncherConfig;
+
+// The public beta: the releases, or the beta (the repository's pre-releases tagged vX.Y.Z-beta.N). AppRun reads
+// the choice from launcher.ini and does the updating; a copy whose choice was never made follows the beta when it
+// runs a beta build.
+enum { CHANNEL_UNSET, CHANNEL_RELEASE, CHANNEL_BETA };
 
 static LauncherConfig g_cfg;
 static int prepare_only, direct_play;
+static int g_main_argc;
+static char **g_main_argv;
 
 enum {
     BTN_NONE = 0,
@@ -148,6 +156,8 @@ typedef struct {
     int             wake_pipe[2];
     int             done_flag;
     int             done_ok;
+    int             switching;        // the Release / Beta switch is fetching what was chosen
+    int             switch_relaunch;  // it installed a build: start it once the window is closed
 } UiState;
 
 static UiState g_ui;
@@ -435,6 +445,9 @@ static void load_launcher_prefs(void) {
             } else if (strncmp(line, "disc_path=", 10) == 0) {
                 if (strlen(line + 10) < sizeof(g_cfg.saved_disc_path))
                     strcpy(g_cfg.saved_disc_path, line + 10);
+            } else if (strncmp(line, "channel=", 8) == 0) {
+                g_cfg.channel = strcmp(line + 8, "beta") == 0    ? CHANNEL_BETA :
+                                strcmp(line + 8, "release") == 0 ? CHANNEL_RELEASE : CHANNEL_UNSET;
             }
         }
         fclose(f);
@@ -487,6 +500,8 @@ static int write_launcher_prefs_stream(FILE *f, const char *disc) {
             g_cfg.skip_launcher ? 1 : 0) >= 0;
     if (disc[0])
         ok = ok && !strpbrk(disc, "\r\n") && fprintf(f, "disc_path=%s\n", disc) >= 0;
+    if (g_cfg.channel != CHANNEL_UNSET)
+        ok = ok && fprintf(f, "channel=%s\n", g_cfg.channel == CHANNEL_BETA ? "beta" : "release") >= 0;
     return fclose(f) == 0 && ok;
 }
 
@@ -2059,6 +2074,8 @@ typedef struct {
     int       dropdown_hover;
     int       chk_hover;
     int       drop_btn_hover;
+    int       can_switch;   // the Release / Beta switch is shown: this copy is an AppImage that updates itself
+    int       chan_hover;   // CHANNEL_RELEASE or CHANNEL_BETA under the pointer, else 0
     char      profile_err[96];
 } XGui;
 
@@ -2070,6 +2087,123 @@ static const int UI_CHK_X  = 48,  UI_CHK_Y = 254, UI_CHK_W = 360, UI_CHK_H = 24;
 
 static int pt_in(int mx, int my, int x, int y, int w, int h) {
     return mx >= x && mx < x + w && my >= y && my < y + h;
+}
+
+// The Release / Beta switch, at the right of the title: two halves of one box.
+static const int UI_CHAN_Y = 31, UI_CHAN_H = 28, UI_CHAN_W = 76, UI_CHAN_X = 660 - 28 - 2 * 76;
+
+static int follows_beta(void) {
+    if (g_cfg.channel != CHANNEL_UNSET) return g_cfg.channel == CHANNEL_BETA;
+    return strstr(g_cfg.local_version, "-beta.") != NULL;
+}
+
+// The half of the switch under a point: CHANNEL_RELEASE, CHANNEL_BETA, or 0.
+static int channel_at(int mx, int my) {
+    if (!pt_in(mx, my, UI_CHAN_X, UI_CHAN_Y, 2 * UI_CHAN_W, UI_CHAN_H)) return 0;
+    return mx < UI_CHAN_X + UI_CHAN_W ? CHANNEL_RELEASE : CHANNEL_BETA;
+}
+
+// AppRun inside the AppImage that is running, when this copy can update itself at all: an AppImage (not the
+// Flatpak, which its store updates) with a numbered version (a test build is never updated).
+static int find_apprun(char *out, size_t cap) {
+    const char *appdir = getenv("APPDIR"), *appimage = getenv("APPIMAGE");
+    if (g_cfg.is_flatpak || !appdir || !appdir[0] || !appimage || !appimage[0]) return 0;
+    if (g_cfg.local_version[0] != 'v' || !isdigit((unsigned char)g_cfg.local_version[1])) return 0;
+    if (snprintf(out, cap, "%s/AppRun", appdir) >= (int)cap) return 0;
+    return access(out, X_OK) == 0 && access(appimage, F_OK) == 0;
+}
+
+// Fetching what was chosen in the switch, on a thread of its own: AppRun --follow looks and installs at once.
+static void *channel_switch_proc(void *arg) {
+    const char *follow = (const char *)arg;
+    char apprun[PATH_CAP];
+    int rc = 1;
+    if (find_apprun(apprun, sizeof(apprun))) {
+        pid_t pid = fork();
+        if (pid == 0) {
+            setenv("HALO3_DATA", g_cfg.data_dir, 1);
+            char *const argv[] = { apprun, "--follow", (char *)follow, NULL };
+            execv(apprun, argv);
+            _exit(1);
+        }
+        if (pid > 0) {
+            pthread_mutex_lock(&g_ui.lock);
+            g_ui.active_child = pid;
+            pthread_mutex_unlock(&g_ui.lock);
+            int status = 0;
+            while (waitpid(pid, &status, 0) < 0 && errno == EINTR) {}
+            pthread_mutex_lock(&g_ui.lock);
+            g_ui.active_child = 0;
+            pthread_mutex_unlock(&g_ui.lock);
+            rc = WIFEXITED(status) ? WEXITSTATUS(status) : 1;
+        }
+    }
+    int beta = strcmp(follow, "beta") == 0;
+    if (rc == 10) {
+        ui_set_status(100, 0, beta ? "Beta installed" : "Release installed", "Starting it...");
+    } else if (g_ui.cancel_requested) {
+        ui_set_status(0, 0, "Switch cancelled", "Nothing was changed. The new choice is tried again next time Halo 3 starts.");
+    } else if (rc == 0) {
+        ui_set_status(0, 0, beta ? "This PC follows the beta now" : "This PC follows the releases now",
+                      beta ? "It gets the next beta build as soon as there is one."
+                           : "It gets every new release when Halo 3 starts.");
+    } else if (rc == 2) {
+        ui_set_status(0, 1, "This copy cannot update itself",
+                      "Move the AppImage to a folder you can write to, then choose again.");
+    } else {
+        ui_set_status(0, 1, "The new version could not be reached",
+                      "Is this PC connected to the internet? It is tried again next time Halo 3 starts.");
+    }
+    pthread_mutex_lock(&g_ui.lock);
+    g_ui.switch_relaunch = rc == 10;
+    g_ui.done_flag = 1;
+    g_ui.done_ok = 1;
+    pthread_mutex_unlock(&g_ui.lock);
+    ui_wake();
+    return NULL;
+}
+
+// Another choice in the switch: kept in launcher.ini (AppRun reads it at every start) and fetched at once.
+static void choose_channel(int channel) {
+    if (g_ui.busy || follows_beta() == (channel == CHANNEL_BETA)) return;
+    g_cfg.channel = channel;
+    save_launcher_prefs();
+    pthread_mutex_lock(&g_ui.lock);
+    g_ui.cancel_requested = 0;
+    g_ui.busy = 1;
+    g_ui.switching = 1;
+    g_ui.has_error = 0;
+    g_ui.done_flag = 0;
+    g_ui.done_ok = 0;
+    g_ui.switch_relaunch = 0;
+    pthread_mutex_unlock(&g_ui.lock);
+    int beta = channel == CHANNEL_BETA;
+    ui_set_status(35, 0, beta ? "Switching to the beta" : "Switching to the release",
+                  "Downloading it and checking its SHA-256 checksum...");
+    if (pthread_create(&g_ui.worker, NULL, channel_switch_proc, (void *)(beta ? "beta" : "release")) == 0) {
+        g_ui.worker_started = 1;
+    } else {
+        g_ui.busy = 0;
+        g_ui.switching = 0;
+        ui_set_status(0, 1, "The switch could not start", "The new choice is tried next time Halo 3 starts.");
+    }
+}
+
+// After the switch installed a build: the AppImage (now the new build) is started again with this window.
+static void relaunch_after_switch(void) {
+    const char *appimage = getenv("APPIMAGE");
+    if (!appimage || !appimage[0]) return;
+    char **argv = calloc((size_t)g_main_argc + 3, sizeof(char *));
+    if (!argv) return;
+    int n = 0;
+    argv[n++] = (char *)appimage;
+    for (int i = 1; i < g_main_argc; ++i)
+        if (strcmp(g_main_argv[i], "--update") != 0 && strcmp(g_main_argv[i], "--setup") != 0) argv[n++] = g_main_argv[i];
+    argv[n++] = "--setup";
+    argv[n] = NULL;
+    setenv("HALO3_NO_UPDATE", "1", 1);
+    execv(appimage, argv);
+    free(argv);
 }
 
 static void surf_draw_chevron_down(Surface *s, int cx, int cy, uint32_t col) {
@@ -2145,7 +2279,33 @@ static void xgui_render(XGui *g) {
     snprintf(sub, sizeof(sub), "%s%s",
              g_cfg.local_version[0] ? g_cfg.local_version : "Linux",
              g_cfg.is_flatpak ? "  (Flatpak)" : "");
-    surf_draw_text(s, pad + 64, 55, 13, COL_TEXT_DIM, sub, s->w - pad * 2 - 64);
+    surf_draw_text(s, pad + 64, 55, 13, COL_TEXT_DIM, sub, s->w - pad * 2 - 64 - (g->can_switch ? 2 * UI_CHAN_W : 0));
+
+    if (g->can_switch) {
+        int on = follows_beta() ? CHANNEL_BETA : CHANNEL_RELEASE, idle = !g_ui.busy;
+        surf_round_rect(s, UI_CHAN_X, UI_CHAN_Y, 2 * UI_CHAN_W, UI_CHAN_H, 6, COL_BAR_BG, COL_CARD_BORDER);
+        for (int c = CHANNEL_RELEASE; c <= CHANNEL_BETA; ++c) {
+            int x = UI_CHAN_X + (c == CHANNEL_BETA ? UI_CHAN_W : 0);
+            const char *label = c == CHANNEL_BETA ? "Beta" : "Release";
+            uint32_t fg = COL_TEXT_DIM;
+            if (c == on) {
+                surf_round_rect(s, x + 2, UI_CHAN_Y + 2, UI_CHAN_W - 4, UI_CHAN_H - 4, 5, COL_ACCENT, COL_ACCENT_HI);
+                fg = 0xFFFFFFu;
+            } else if (idle && g->chan_hover == c) {
+                surf_round_rect(s, x + 2, UI_CHAN_Y + 2, UI_CHAN_W - 4, UI_CHAN_H - 4, 5, COL_BTN_HI, COL_ACCENT);
+                fg = COL_TEXT;
+            }
+            if (!idle && c != on) fg = COL_TEXT_DIS;
+            int tw = text_width_px(label, 12);
+            surf_draw_text(s, x + (UI_CHAN_W - tw) / 2, UI_CHAN_Y + 8, 12, fg, label, UI_CHAN_W - 8);
+        }
+        if (g->chan_hover && idle) {
+            const char *hint = follows_beta() ? "This PC follows the beta. Choose Release to go back."
+                                              : "Choose Beta to try what comes next, before it is released. Anyone can.";
+            int hw = text_width_px(hint, 11);
+            surf_draw_text(s, s->w - pad - hw, UI_CHAN_Y + UI_CHAN_H + 6, 11, COL_TEXT_HINT, hint, s->w - pad * 2);
+        }
+    }
 
     // Main card
     surf_round_rect(s, UI_CARD_X, UI_CARD_Y, UI_CARD_W, UI_CARD_H, 10, COL_CARD, COL_CARD_BORDER);
@@ -2468,6 +2628,10 @@ static int run_setup_gui(int auto_start, int error_only, const char *err_title, 
 
     g_ui.error_only_mode = error_only;
     g_ui.dlc_loaded = check_odst_dlc_installed();
+    {
+        char apprun[PATH_CAP];
+        g.can_switch = !error_only && find_apprun(apprun, sizeof(apprun));
+    }
     if (error_only) {
         ui_set_status(0, 1, err_title ? err_title : "Halo 3 - Error", err_msg ? err_msg : "");
     } else {
@@ -2505,8 +2669,13 @@ static int run_setup_gui(int auto_start, int error_only, const char *err_title, 
                 g_ui.worker_started = 0;
             }
             g_ui.busy = 0;
-            g_ui.dlc_loaded = check_odst_dlc_installed();
-            g_ui.ready_to_play = ok && check_setup_ready(NULL, 0);
+            if (g_ui.switching) {
+                g_ui.switching = 0;
+                if (g_ui.switch_relaunch) running = 0;  // the window closes and the new build starts
+            } else {
+                g_ui.dlc_loaded = check_odst_dlc_installed();
+                g_ui.ready_to_play = ok && check_setup_ready(NULL, 0);
+            }
             need_draw = 1;
         }
 
@@ -2581,11 +2750,14 @@ static int run_setup_gui(int auto_start, int error_only, const char *err_title, 
                 if (chov != g.chk_hover) { g.chk_hover = chov; need_draw = 1; }
                 int dh = (!g_ui.busy && !g_ui.error_only_mode && g_cfg.profile_count > 1 && pt_in(mx, my, UI_DRP_X, UI_DRP_Y, UI_DRP_W, UI_DRP_H));
                 if (dh != g.drop_btn_hover) { g.drop_btn_hover = dh; need_draw = 1; }
+                int ch = g.can_switch ? channel_at(mx, my) : 0;
+                if (ch != g.chan_hover) { g.chan_hover = ch; need_draw = 1; }
                 break;
             }
             case LeaveNotify:
-                if (g.hover_id != BTN_NONE || g.chk_hover || g.drop_btn_hover || g.dropdown_hover != -1) {
+                if (g.hover_id != BTN_NONE || g.chk_hover || g.drop_btn_hover || g.dropdown_hover != -1 || g.chan_hover) {
                     g.hover_id = BTN_NONE;
+                    g.chan_hover = 0;
                     g.chk_hover = 0;
                     g.drop_btn_hover = 0;
                     g.dropdown_hover = -1;
@@ -2632,6 +2804,12 @@ static int run_setup_gui(int auto_start, int error_only, const char *err_title, 
                             need_draw = 1;
                             break;
                         }
+                    }
+                    if (g.can_switch && !g_ui.busy && channel_at(mx, my)) {
+                        g.input_focused = 0;
+                        choose_channel(channel_at(mx, my));
+                        need_draw = 1;
+                        break;
                     }
                     if (g.input_focused) { g.input_focused = 0; need_draw = 1; }
                     int h = xgui_hit_button(&g, mx, my);
@@ -2808,6 +2986,10 @@ static int run_setup_gui(int auto_start, int error_only, const char *err_title, 
     g_x11.XCloseDisplay(dpy);
     if (g_ui.wake_pipe[0] >= 0) { close(g_ui.wake_pipe[0]); close(g_ui.wake_pipe[1]); }
     ft_shutdown();
+    if (g_ui.switch_relaunch) {
+        relaunch_after_switch();
+        return 0;  // only when the new build could not be started
+    }
     return g_ui.launch_after_ui;
 }
 
@@ -3219,6 +3401,8 @@ static int launch_game(void) {
 }
 
 int main(int argc, char **argv) {
+    g_main_argc = argc;
+    g_main_argv = argv;
     // Easy Setup passes the mode first. Initialization errors must be windowless too.
     prepare_only = argc > 1 && strcmp(argv[1], "--prepare") == 0;
     direct_play = argc > 1 && strcmp(argv[1], "--play") == 0;
