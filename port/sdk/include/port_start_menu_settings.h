@@ -9,7 +9,7 @@ extern "C" {
 #define PORT_SETTINGS_TITLE_ID 0x70000000
 #define PORT_SETTINGS_HINT_ID  0x71000000
 #define PORT_SETTINGS_RESET_LABEL "Reset PC Defaults"
-#define PORT_SETTINGS_RESET_HINT "Restore PC options to their defaults. Keyboard & Mouse has its own preset-aware reset."
+#define PORT_SETTINGS_RESET_HINT "Restore PC options to their defaults. Keyboard & Mouse, in Game Controls, has its own reset."
 
 #define PORT_SETTING_VALUES 7
 
@@ -49,6 +49,23 @@ PORT_MS_ABI void port_settings_cancel(int owner);
 PORT_MS_ABI int port_settings_take_key(int owner);
 PORT_MS_ABI int port_settings_listening(int owner);
 PORT_MS_ABI void port_settings_reset_defaults(void);
+
+// Game Controls' two views: Halo 3's own Controller page and the Keyboard & Mouse page (this card, which the Settings
+// list leaves out: the categories before it are the ones listed, and the Reset row keeps the id after the last).
+PORT_MS_ABI int port_settings_kbm_category(void);
+PORT_MS_ABI int port_settings_listed_count(void);
+// The keyboard map's view of the bindings (port/sdk/input/kbm_bindings.h codes): every action's two inputs
+// (`out`: PORT_SETTINGS_ACTIONS x 2), an input's and an action's names, and whether an action is fixed (Pause).
+#define PORT_SETTINGS_ACTIONS 24
+PORT_MS_ABI void port_settings_binding_codes(unsigned char *out);
+PORT_MS_ABI const char *port_settings_code_label(int code);
+PORT_MS_ABI const char *port_settings_action_label(int action);
+PORT_MS_ABI int port_settings_action_fixed(int action);
+// Two codes name the same input (equal, or the wheel and one of its directions).
+PORT_MS_ABI int port_settings_codes_overlap(int a, int b);
+// Moves everything input `from` presses onto input `to` (Delete: unbinds them). Returns the bindings changed, 0 when
+// none could be (nothing on `from`, a fixed action), -1 when `to` is reserved (Escape).
+PORT_MS_ABI int port_settings_rebind_input(int from, int to);
 
 #ifdef __cplusplus
 }

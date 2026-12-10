@@ -127,7 +127,8 @@ static const port_settings_category k_categories[] = {
     { "Gameplay / HUD", "Field of view, crosshair position, controller aiming and vibration, co-op and split-screen HUD.", k_gameplay_rows, ROW_COUNT(k_gameplay_rows), 0 },
     { "Audio", "Volume of music, dialogue, sound effects, menus and voice chat, and the microphone.", k_audio_rows, ROW_COUNT(k_audio_rows), 0 },
     { "Network", "System Link, bots and multiplayer connectivity.", k_network_rows, ROW_COUNT(k_network_rows), 0 },
-    { "Keyboard & Mouse", "Mouse look, crouch behavior and key bindings.", k_kbm_rows, ROW_COUNT(k_kbm_rows), 1 },
+    // Not in the Settings list: Game Controls' Keyboard & Mouse view (LB / RB, or Q / E, switch the views).
+    { "Game Controls", "Mouse look, crouch behavior and key bindings.", k_kbm_rows, ROW_COUNT(k_kbm_rows), 1 },
 };
 
 PORT_MS_ABI const port_settings_category *port_settings_categories(int *count)
@@ -538,4 +539,64 @@ PORT_MS_ABI int port_settings_bind(int action, int slot, int code)
         port_write_error("\n");
     }
     return 1;
+}
+
+// ---- Game Controls' Keyboard & Mouse view (port/probe/extra/start_menu_pc_settings.cpp: its keyboard map) ----
+
+typedef char settings_actions_match[PORT_SETTINGS_ACTIONS == PORT_KBM_ACTION_COUNT ? 1 : -1];
+
+PORT_MS_ABI int port_settings_kbm_category(void)
+{
+    for (int c = 0; c < ROW_COUNT(k_categories); ++c)
+        if (k_categories[c].has_bindings)
+            return c;
+    return -1;
+}
+
+PORT_MS_ABI int port_settings_listed_count(void)
+{
+    int count = 0;
+    while (count < ROW_COUNT(k_categories) && !k_categories[count].has_bindings)
+        count++;
+    return count;
+}
+
+PORT_MS_ABI void port_settings_binding_codes(unsigned char *out)
+{
+    port_kbm_bindings bindings;
+    port_config_kbm_bindings(&bindings);
+    __builtin_memcpy(out, bindings.codes, sizeof(bindings.codes));
+}
+
+PORT_MS_ABI const char *port_settings_code_label(int code) { return port_kbm_code_label(code); }
+PORT_MS_ABI const char *port_settings_action_label(int action) { return port_kbm_action_label(action); }
+PORT_MS_ABI int port_settings_action_fixed(int action) { return port_kbm_action_fixed(action); }
+PORT_MS_ABI int port_settings_codes_overlap(int a, int b) { return port_kbm_codes_overlap(a, b); }
+
+PORT_MS_ABI int port_settings_rebind_input(int from, int to)
+{
+    if (from <= PORT_KBM_NONE || to <= PORT_KBM_NONE)
+        return 0;
+    if (to == k_port_key_escape)
+        return -1;
+    port_kbm_bindings bindings;
+    port_config_kbm_bindings(&bindings);
+    // what `from` presses now, taken before any of it moves (a move may hand another action an input in exchange)
+    int actions[PORT_KBM_ACTION_COUNT * PORT_KBM_BINDS], slots[PORT_KBM_ACTION_COUNT * PORT_KBM_BINDS], count = 0;
+    for (int action = 0; action < PORT_KBM_ACTION_COUNT; ++action) {
+        if (port_kbm_action_fixed(action))
+            continue;
+        for (int slot = 0; slot < PORT_KBM_BINDS; ++slot) {
+            if (bindings.codes[action][slot] && port_kbm_codes_overlap(bindings.codes[action][slot], from)) {
+                actions[count] = action;
+                slots[count++] = slot;
+            }
+        }
+    }
+    if (count == 0 || port_kbm_codes_overlap(from, to))
+        return 0;
+    int changed = 0;
+    for (int i = 0; i < count; ++i)
+        changed += port_settings_bind(actions[i], slots[i], to);
+    return changed;
 }

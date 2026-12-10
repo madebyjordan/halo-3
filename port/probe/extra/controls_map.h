@@ -1,0 +1,46 @@
+// port/probe/extra: Game Controls' two views, Controller (Halo 3's own page) and Keyboard & Mouse (the PC settings
+// card with the bindings, start_menu_pc_settings.cpp), and the Keyboard & Mouse view's keyboard map. PC-only game
+// code; the console build has no such unit.
+//
+// start_menu_pc_settings.cpp, on the main thread once per UI update (controls_map_update, from port_ui_mouse_tick),
+// finds Game Controls on top of the Start Menu and publishes what the views show: where the page's title is (the
+// header's view switch and the map are placed from it, so they move and fade with the page), the bindings, the row in
+// focus and a capture in progress. guide_ingame_ui.cpp draws them over the frame (guide_ingame_ui_render, before the
+// Guide) with the Guide's own drawing, and publishes where it drew the keys and the switch's arrows; the mouse
+// (ui_mouse.cpp) asks controls_map_pointer about those first: hovering a key shows what it does, clicking one records
+// the next key or button pressed and moves the key's actions onto it, the arrows switch the view.
+#ifndef PORT_PROBE_EXTRA_CONTROLS_MAP_H
+#define PORT_PROBE_EXTRA_CONTROLS_MAP_H
+
+enum { k_controls_map_actions = 24, k_controls_map_hits = 128 };
+enum e_controls_view { k_controls_view_none, k_controls_view_controller, k_controls_view_kbm };
+// What a place on the map is: an input (port/sdk/input/kbm_bindings.h's port_kbm_code), or the header's arrows.
+enum { k_controls_target_previous = -1, k_controls_target_next = -2 };
+
+struct controls_map_view
+{
+    int view;              // e_controls_view
+    float x, y;            // the page's title text, its top left, in the frame's pixels
+    float alpha;           // the title's
+    int focused_action;    // the row in focus is this action's binding (-1: not a binding)
+    int capture_code;      // the input the map is moving to the next key pressed (0: none)
+    int capture_action;    // the binding row capturing a key (-1: none)
+    unsigned char codes[k_controls_map_actions][2];
+};
+
+struct controls_map_hit
+{
+    float x0, y0, x1, y1;  // the frame's pixels
+    int target;
+};
+
+// The main thread, once per UI update.
+void controls_map_update();
+// The main thread: the mouse at (x, y) in the frame's pixels (negative: outside it); `choose`: clicked. True when it is
+// on the map or the switch (the page does not see it).
+bool controls_map_pointer(float x, float y, bool choose);
+// The render thread: the view to draw (false: none) and the target under the mouse (0: none); then where it drew.
+bool controls_map_snapshot(controls_map_view *view, int *hover);
+void controls_map_set_hits(const controls_map_hit *hits, int count);
+
+#endif

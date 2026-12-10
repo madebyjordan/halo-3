@@ -36,6 +36,7 @@
 #include "xam/guide.h"
 #include "xam/xam_ui.h"
 #include "lobby_friends.h"
+#include "controls_map.h"
 
 namespace {
 
@@ -1009,6 +1010,10 @@ bool handle_pointer(c_gui_screen_widget *screen, e_window_index window, const po
         port_vk_presented_extent(&target_w, &target_h);
         float u, v;
         const bool in_frame = port_pointer_in_frame(event.x, event.y, event.width, event.height, target_w, target_h, &u, &v);
+        // Game Controls' view switch and keyboard map (controls_map.h): drawn over the frame too
+        if (controls_map_pointer(in_frame ? u * (float)width : -1.0f, in_frame ? v * (float)height : -1.0f,
+                                 event.action == port_ui_mouse_choose))
+            return true;
         if (lobby_friends_pointer(in_frame ? u * (float)width : -1.0f, in_frame ? v * (float)height : -1.0f,
                                   event.action == port_ui_mouse_choose))
             return true;
@@ -1083,6 +1088,7 @@ bool handle_pointer(c_gui_screen_widget *screen, e_window_index window, const po
 void port_ui_mouse_tick()
 {
     lobby_friends_update(); // after user_interface_update: this update's widgets
+    controls_map_update();
     e_window_index window = _console_window;
     c_gui_screen_widget *screen = input_abstraction_keyboard_screen(&window);
     // Keep cursor mode active while a title screen is underneath the Guide so closing the Guide

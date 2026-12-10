@@ -1068,10 +1068,19 @@ extern "C" bool parse_xml_flags_description(void *context, wchar_t *output, long
     return success;
 }
 
+#if !defined(_XBOX) || defined(__clang__)
+// PC: LB / RB switch Game Controls to its Keyboard & Mouse view (port/probe/extra/start_menu_pc_settings.cpp).
+extern "C" bool start_menu_pc_controls_view_input(c_gui_screen_widget *pane, const c_controller_input_message *message);
+#endif
+
 // 0x4b9718
 // @address 0x4d14c0 ?handle_controller_input_message@c_start_menu_settings_controls@@UAA_NPBVc_controller_input_message@@@Z
 bool c_start_menu_settings_controls::handle_controller_input_message(const c_controller_input_message *message)
 {
+#if !defined(_XBOX) || defined(__clang__)
+    if (start_menu_pc_controls_view_input(this, message))
+        return true;
+#endif
     c_gui_widget *widget = this;
     bool handled = false;
     c_gui_widget *focused;

@@ -866,6 +866,7 @@ extern "C" void start_menu_settings_update_preview_bitmap(s_gui_start_menu_setti
 
 #if !defined(_XBOX) || defined(__clang__)
 #include "port_start_menu_settings.h"
+#include "../../port/sdk/input/port_input.h"
 #include "interface/user_interface_data.h"
 #include "text/ascii_wchar_conversion.h"
 #include "interface/c_gui_text_widget.h"
@@ -881,7 +882,8 @@ public:
         c_gui_tag_datasource(source), m_native_count(c_gui_tag_datasource::get_current_item_count_internal()),
         m_display_group(NONE)
     {
-        port_settings_categories(&m_category_count);
+        port_settings_categories(&m_all_count);
+        m_category_count = port_settings_listed_count(); // Keyboard & Mouse is Game Controls' other view
         for (long i = 0; i < m_native_count; ++i)
         {
             long pane;
@@ -902,14 +904,16 @@ public:
             return c_gui_tag_datasource::get_string_id_value(element, column, value);
         if (element >= get_current_item_count_internal())
             return false;
+        // the Reset row keeps the id after the last category's
+        const long category = element - m_native_count < m_category_count ? element - m_native_count : m_all_count;
         if (column == _start_menu_string_name || column == _start_menu_string_display_name)
-            *value = PORT_SETTINGS_TITLE_ID + element - m_native_count;
+            *value = PORT_SETTINGS_TITLE_ID + category;
         else if (column == _start_menu_string_screen_name && element < m_native_count + m_category_count)
-            *value = PORT_SETTINGS_PANE_ID + element - m_native_count;
+            *value = PORT_SETTINGS_PANE_ID + category;
         else if (column == k_display_group_column && m_display_group != NONE)
             *value = m_display_group;
         else if (column == _start_menu_string_description)
-            *value = PORT_SETTINGS_HINT_ID + element - m_native_count;
+            *value = PORT_SETTINGS_HINT_ID + category;
         else
             return false;
         return true;
@@ -918,7 +922,7 @@ private:
     enum { k_display_group_column = 0x10012 };
     long m_native_count;
     long m_display_group;
-    int m_category_count;
+    int m_category_count, m_all_count;
 };
 
 // The retail skin has nine slots. Extend its last row by one authored
@@ -1038,7 +1042,7 @@ void c_start_menu_settings::update(unsigned long current_milliseconds)
         if (description)
         {
             if (m_pc_defaults_restored && hint == PORT_SETTINGS_HINT_ID + count)
-                description->set_text(L"PC defaults restored. Keyboard & Mouse has its own reset.");
+                description->set_text(L"PC defaults restored. Keyboard & Mouse, in Game Controls, has its own reset.");
             else
                 description->set_text_from_string_id(this, hint);
         }
@@ -1066,6 +1070,21 @@ bool c_start_menu_settings::handle_list_item_chosen(
             m_pc_defaults_restored = true;
             return true;
         }
+    }
+    long pane = NONE;
+    if (list == _start_menu_string_start_menu_items && data && port_input_last_source_is_kbm() &&
+        data->get_string_id_value(item->get_element_handle(), _start_menu_string_screen_name, &pane) &&
+        pane == _start_menu_string_start_menu_settings_controls && item->get_enabled())
+    {
+        // Game Controls opens on its Keyboard & Mouse view for a player using the keyboard and mouse
+        c_start_menu_screen_widget *menu = (c_start_menu_screen_widget *)get_parent_screen();
+        if (menu)
+        {
+            menu->load_pane(PORT_SETTINGS_PANE_ID + port_settings_kbm_category(), false, _screen_transition_custom0,
+                -1, -1, m_translation, m_rotation);
+            item->start_animation_at_time(_animation_state_custom0, (unsigned long)-1, true);
+        }
+        return true;
     }
 #endif
     game_globals_storage *session = tls_game_globals();

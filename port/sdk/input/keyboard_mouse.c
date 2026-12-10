@@ -549,9 +549,11 @@ PORT_MS_ABI int port_input_mouse_look(unsigned int user, int stick_looking, floa
 //                       held longer repeats as Halo 3's menus do (port/sdk/xam/guide.h)
 //   text=<characters>   (the in-game guide) each character typed (up to the next ','; at most 191: a lobby code)
 //   move=<x>x<y>        (the in-game guide) the pointer moved to (x, y): pixels of the game's frame (the window's
-//                       client area when the window is the frame's size)
-//   click=<x>x<y>, rclick=<x>x<y>, wheelup=<x>x<y>, wheeldown=<x>x<y>
-//                       (the in-game guide) a left / right button press or a wheel notch there
+//                       client area when the window is the frame's size); while the guide does not show, the title's
+//                       menus' pointer, at (x, y) of a 1280 x 720 window
+//   click=<x>x<y>       (the in-game guide, or the title's menus as move= has them) a left button press there
+//   rclick=<x>x<y>, wheelup=<x>x<y>, wheeldown=<x>x<y>
+//                       (the in-game guide) a right button press or a wheel notch there
 //   kbm=<input>[:<ms>]  a key or mouse button of the keyboard and mouse, by its binding name (kbm_bindings.h: space,
 //                       f, lctrl, mouse_left, mouse4, wheel_up, ...), pressed and held <ms> (default 150; a wheel
 //                       notch is a press of one poll): the game's while the in-game guide does not show, the
@@ -796,8 +798,22 @@ static void script_window_deliver(void)
             for (const char *c = g_script.window[i].text; *c != 0; c++)
                 guide_ingame_key(GUIDE_KEY_CHARACTER, (unsigned char)*c);
             break;
-        case k_window_move: guide_ingame_pointer(GUIDE_POINTER_MOVE, 0, x, y, 0, 0); break;
-        case k_window_click: guide_ingame_pointer(GUIDE_POINTER_PRESS, 1, x, y, 0, 0); break;
+        // the title's menus take the pointer while the guide does not show (as a 1280 x 720 window's)
+        case k_window_move:
+            if (guide_showing())
+                guide_ingame_pointer(GUIDE_POINTER_MOVE, 0, x, y, 0, 0);
+            else
+                port_input_mouse_position(x, y, 1280, 720);
+            break;
+        case k_window_click:
+            if (guide_showing()) {
+                guide_ingame_pointer(GUIDE_POINTER_PRESS, 1, x, y, 0, 0);
+            } else {
+                port_input_mouse_position(x, y, 1280, 720);
+                port_input_mouse_button(k_port_mouse_left, 1);
+                port_input_mouse_button(k_port_mouse_left, 0);
+            }
+            break;
         case k_window_rclick: guide_ingame_pointer(GUIDE_POINTER_PRESS, 3, x, y, 0, 0); break;
         case k_window_wheel_up: guide_ingame_pointer(GUIDE_POINTER_WHEEL, -1, x, y, 0, 0); break;
         case k_window_wheel_down: guide_ingame_pointer(GUIDE_POINTER_WHEEL, 1, x, y, 0, 0); break;

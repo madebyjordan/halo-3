@@ -76,6 +76,9 @@
 #include "slopbox_live_logo.h"
 #include "input/kbm_glyph.h"
 #include "xam/guide_ingame.h"
+#include "input/kbm_bindings.h"
+#include "port_start_menu_settings.h"
+#include "controls_map.h"
 
 extern "C" void port_write_error(const char *text);
 
@@ -2518,6 +2521,285 @@ D3DTexture *port_ui_hd_keycap_glyph(unsigned int character, unsigned int width, 
     return g_hd_atlas.texture;
 }
 
+// ---- Game Controls' view switch and keyboard map (controls_map.h) ----
+
+namespace {
+
+// From the page's title text (its top left): the switch's middle, and the map's top middle (under the list's hint),
+// in authored pixels.
+const float k_switch_dx = 424.0f, k_switch_dy = 16.0f;
+const float k_map_dx = 364.0f, k_map_dy = 312.0f;
+const float k_key = 23.5f;        // a key's unit
+const float k_key_gap = 2.0f;     // between two keys
+const float k_map_units = 21.45f; // the map's width in keys: the keyboard, the arrows and the mouse
+const float k_legend_scale = 0.78f;
+
+struct s_map_key
+{
+    unsigned char code; // port_kbm_code; 0: a key no binding takes (drawn, never lit)
+    float x, y, w;      // in keys
+    const char *legend;
+};
+
+// A keyboard without its number pad (Halo 3's bindings take none of it), its function row a little shorter.
+const float k_row_f = 0.0f, k_row_h_f = 0.8f;
+#define ROW(n) (0.95f + (float)((n) - 1))
+const s_map_key k_map_keys[] = {
+    { k_port_key_escape, 0, k_row_f, 1, "Esc" },
+    { k_port_key_f1, 2, k_row_f, 1, "F1" }, { k_port_key_f2, 3, k_row_f, 1, "F2" },
+    { k_port_key_f3, 4, k_row_f, 1, "F3" }, { k_port_key_f4, 5, k_row_f, 1, "F4" },
+    { k_port_key_f5, 6.5f, k_row_f, 1, "F5" }, { k_port_key_f6, 7.5f, k_row_f, 1, "F6" },
+    { k_port_key_f7, 8.5f, k_row_f, 1, "F7" }, { k_port_key_f8, 9.5f, k_row_f, 1, "F8" },
+    { k_port_key_f9, 11, k_row_f, 1, "F9" }, { k_port_key_f10, 12, k_row_f, 1, "F10" },
+    { k_port_key_f11, 13, k_row_f, 1, "F11" }, { k_port_key_f12, 14, k_row_f, 1, "F12" },
+    { k_port_key_grave, 0, ROW(1), 1, "`" }, { k_port_key_1, 1, ROW(1), 1, "1" }, { k_port_key_2, 2, ROW(1), 1, "2" },
+    { k_port_key_3, 3, ROW(1), 1, "3" }, { k_port_key_4, 4, ROW(1), 1, "4" }, { k_port_key_5, 5, ROW(1), 1, "5" },
+    { k_port_key_6, 6, ROW(1), 1, "6" }, { k_port_key_7, 7, ROW(1), 1, "7" }, { k_port_key_8, 8, ROW(1), 1, "8" },
+    { k_port_key_9, 9, ROW(1), 1, "9" }, { k_port_key_0, 10, ROW(1), 1, "0" }, { k_port_key_minus, 11, ROW(1), 1, "-" },
+    { k_port_key_equals, 12, ROW(1), 1, "=" }, { k_port_key_backspace, 13, ROW(1), 2, "Back" },
+    { k_port_key_tab, 0, ROW(2), 1.5f, "Tab" }, { k_port_key_q, 1.5f, ROW(2), 1, "Q" },
+    { k_port_key_w, 2.5f, ROW(2), 1, "W" }, { k_port_key_e, 3.5f, ROW(2), 1, "E" }, { k_port_key_r, 4.5f, ROW(2), 1, "R" },
+    { k_port_key_t, 5.5f, ROW(2), 1, "T" }, { k_port_key_y, 6.5f, ROW(2), 1, "Y" }, { k_port_key_u, 7.5f, ROW(2), 1, "U" },
+    { k_port_key_i, 8.5f, ROW(2), 1, "I" }, { k_port_key_o, 9.5f, ROW(2), 1, "O" }, { k_port_key_p, 10.5f, ROW(2), 1, "P" },
+    { k_port_key_lbracket, 11.5f, ROW(2), 1, "[" }, { k_port_key_rbracket, 12.5f, ROW(2), 1, "]" },
+    { k_port_key_backslash, 13.5f, ROW(2), 1.5f, "\\" },
+    { k_port_key_capslock, 0, ROW(3), 1.75f, "Caps" }, { k_port_key_a, 1.75f, ROW(3), 1, "A" },
+    { k_port_key_s, 2.75f, ROW(3), 1, "S" }, { k_port_key_d, 3.75f, ROW(3), 1, "D" }, { k_port_key_f, 4.75f, ROW(3), 1, "F" },
+    { k_port_key_g, 5.75f, ROW(3), 1, "G" }, { k_port_key_h, 6.75f, ROW(3), 1, "H" }, { k_port_key_j, 7.75f, ROW(3), 1, "J" },
+    { k_port_key_k, 8.75f, ROW(3), 1, "K" }, { k_port_key_l, 9.75f, ROW(3), 1, "L" },
+    { k_port_key_semicolon, 10.75f, ROW(3), 1, ";" }, { k_port_key_apostrophe, 11.75f, ROW(3), 1, "'" },
+    { k_port_key_return, 12.75f, ROW(3), 2.25f, "Enter" },
+    { k_port_key_lshift, 0, ROW(4), 2.25f, "Shift" }, { k_port_key_z, 2.25f, ROW(4), 1, "Z" },
+    { k_port_key_x, 3.25f, ROW(4), 1, "X" }, { k_port_key_c, 4.25f, ROW(4), 1, "C" }, { k_port_key_v, 5.25f, ROW(4), 1, "V" },
+    { k_port_key_b, 6.25f, ROW(4), 1, "B" }, { k_port_key_n, 7.25f, ROW(4), 1, "N" }, { k_port_key_m, 8.25f, ROW(4), 1, "M" },
+    { k_port_key_comma, 9.25f, ROW(4), 1, "," }, { k_port_key_period, 10.25f, ROW(4), 1, "." },
+    { k_port_key_slash, 11.25f, ROW(4), 1, "/" }, { k_port_key_rshift, 12.25f, ROW(4), 2.75f, "Shift" },
+    { k_port_key_lctrl, 0, ROW(5), 1.25f, "Ctrl" }, { 0, 1.25f, ROW(5), 1.25f, "" },
+    { k_port_key_lalt, 2.5f, ROW(5), 1.25f, "Alt" }, { k_port_key_space, 3.75f, ROW(5), 6.25f, "Space" },
+    { k_port_key_ralt, 10, ROW(5), 1.25f, "Alt" }, { 0, 11.25f, ROW(5), 1.25f, "" }, { 0, 12.5f, ROW(5), 1.25f, "" },
+    { k_port_key_rctrl, 13.75f, ROW(5), 1.25f, "Ctrl" },
+    { k_port_key_insert, 15.35f, ROW(1), 1, "Ins" }, { k_port_key_home, 16.35f, ROW(1), 1, "Home" },
+    { k_port_key_pageup, 17.35f, ROW(1), 1, "PgUp" }, { k_port_key_delete, 15.35f, ROW(2), 1, "Del" },
+    { k_port_key_end, 16.35f, ROW(2), 1, "End" }, { k_port_key_pagedown, 17.35f, ROW(2), 1, "PgDn" },
+    { k_port_key_up, 16.35f, ROW(4), 1, "" }, { k_port_key_left, 15.35f, ROW(5), 1, "" },
+    { k_port_key_down, 16.35f, ROW(5), 1, "" }, { k_port_key_right, 17.35f, ROW(5), 1, "" },
+};
+#undef ROW
+
+// The mouse, right of the arrows: its body (in keys), its buttons, the wheel's two notches and its side buttons.
+const float k_mouse_x0 = 18.85f, k_mouse_x1 = 21.45f, k_mouse_y0 = 0.95f, k_mouse_y1 = 5.95f;
+struct s_map_button
+{
+    unsigned char code;
+    float x0, y0, x1, y1;
+    const char *legend;
+};
+const s_map_button k_map_mouse[] = {
+    { PORT_KBM_MOUSE(k_port_mouse_left), 18.85f, 0.95f, 19.80f, 2.85f, "L" },
+    { PORT_KBM_MOUSE(k_port_mouse_right), 20.50f, 0.95f, 21.45f, 2.85f, "R" },
+    { PORT_KBM_MOUSE(k_port_mouse_middle), 19.86f, 1.05f, 20.44f, 1.55f, "M" },
+    { PORT_KBM_WHEEL_UP, 19.86f, 1.62f, 20.44f, 2.17f, "" },
+    { PORT_KBM_WHEEL_DOWN, 19.86f, 2.22f, 20.44f, 2.77f, "" },
+    { PORT_KBM_MOUSE(k_port_mouse_5), 18.85f, 3.20f, 19.50f, 3.90f, "M5" },
+    { PORT_KBM_MOUSE(k_port_mouse_4), 18.85f, 3.95f, 19.50f, 4.65f, "M4" },
+};
+
+// The actions an input presses (a bit each), and whether any of them can be rebound.
+unsigned long map_actions(const controls_map_view &view, int code)
+{
+    unsigned long actions = 0;
+    for (int action = 0; action < k_controls_map_actions; action++)
+        for (int slot = 0; slot < 2; slot++)
+            if (view.codes[action][slot] && port_settings_codes_overlap(view.codes[action][slot], code))
+                actions |= 1ul << action;
+    return actions;
+}
+
+struct s_map_drawn
+{
+    controls_map_hit hits[k_controls_map_hits];
+    int count;
+    float hover_x0, hover_y0, hover_x1, hover_y1; // the hovered key, authored
+};
+
+void map_hit(const s_frame *frame, s_map_drawn *drawn, float x0, float y0, float x1, float y1, int target)
+{
+    if (drawn->count >= k_controls_map_hits)
+        return;
+    controls_map_hit &hit = drawn->hits[drawn->count++];
+    hit.x0 = fx(frame, x0);
+    hit.y0 = fy(frame, y0);
+    hit.x1 = fx(frame, x1);
+    hit.y1 = fy(frame, y1);
+    hit.target = target;
+}
+
+// One key: lit when bound (Halo 3's ice blue), amber for the binding in focus, pulsing while it is being changed.
+void map_key(s_frame *frame, s_map_drawn *drawn, const controls_map_view &view, int hover, int code, float x0, float y0,
+    float x1, float y1, const char *legend)
+{
+    const unsigned long actions = code ? map_actions(view, code) : 0;
+    const bool focus = view.focused_action >= 0 && (actions >> view.focused_action & 1);
+    const bool capture = code && ((view.capture_code && port_settings_codes_overlap(view.capture_code, code)) ||
+                                  (view.capture_action >= 0 && (actions >> view.capture_action & 1)));
+    const bool hovered = code && hover == code;
+    unsigned long fill_color = 0x40101a2a, border = 0x40698cbc, ink = k_disabled;
+    if (!code) {
+        fill_color = 0x200a1220;
+        border = 0x24698cbc;
+        ink = 0;
+    } else if (capture) {
+        const float pulse = 0.5f + 0.5f * cosf((float)(frame->now % 900u) / 900.0f * 6.2831853f);
+        fill_color = mix(0x99e38b4f, 0x40e38b4f, pulse);
+        border = k_amber;
+        ink = k_white;
+    } else if (focus) {
+        fill_color = 0x99a8682f;
+        border = k_amber;
+        ink = k_white;
+    } else if (actions) {
+        fill_color = 0x993d6a99;
+        border = 0xc0a3c3dc;
+        ink = k_white;
+    }
+    if (hovered) {
+        border = k_hilite;
+        fill_color = (fill_color & 0x00ffffff) | (((fill_color >> 24) + 0x30 > 0xff ? 0xff : (fill_color >> 24) + 0x30) << 24);
+        drawn->hover_x0 = x0;
+        drawn->hover_y0 = y0;
+        drawn->hover_x1 = x1;
+        drawn->hover_y1 = y1;
+    }
+    fill(frame, x0, y0, x1, y1, fill_color);
+    outline(frame, x0, y0, x1, y1, border);
+    if (code)
+        map_hit(frame, drawn, x0, y0, x1, y1, code);
+    const float cx = (x0 + x1) * 0.5f, cy = (y0 + y1) * 0.5f;
+    if (code == k_port_key_up || code == k_port_key_down)
+        arrow(frame, cx, cy, 4.0f, code == k_port_key_up, ink);
+    else if (code == k_port_key_left || code == k_port_key_right)
+        side_arrow(frame, cx, cy, 4.0f, code == k_port_key_left, ink);
+    else if (code == PORT_KBM_WHEEL_UP || code == PORT_KBM_WHEEL_DOWN)
+        arrow(frame, cx, cy, 3.5f, code == PORT_KBM_WHEEL_UP, ink);
+    else if (legend[0] && ink) {
+        wchar_t wide[16];
+        to_wide(legend, wide, 16, false);
+        const float text_scale = frame->text_scale;
+        frame->text_scale *= k_legend_scale;
+        // a long legend ("PgUp") shrinks to fit its key
+        const float width = text_width(frame, wide, k_font_small), room = x1 - x0 - 3.0f;
+        float scale = k_legend_scale;
+        if (width > room && width > 0.0f) {
+            scale *= room / width;
+            scale = scale < 0.5f ? 0.5f : scale;
+            frame->text_scale = text_scale * scale;
+        }
+        const float line = k_line_small * scale;
+        text(frame, wide, k_font_small, x0 - 8.0f, cy - line * 0.5f - 1.0f, x1 + 8.0f, cy + line, ink,
+             _text_justification_center, false);
+        frame->text_scale = text_scale;
+    }
+}
+
+// What the hovered input does, in a box over it.
+void map_tooltip(s_frame *frame, const s_map_drawn &drawn, const controls_map_view &view, int code)
+{
+    const unsigned long actions = map_actions(view, code);
+    wchar_t lines[6][64];
+    unsigned long colors[6];
+    long count = 0;
+    to_wide(port_settings_code_label(code), lines[count], 64, true);
+    colors[count++] = k_amber;
+    bool changeable = false;
+    for (int action = 0; action < k_controls_map_actions && count < 5; action++) {
+        if (!(actions >> action & 1))
+            continue;
+        to_wide(port_settings_action_label(action), lines[count], 64, false);
+        colors[count++] = k_white;
+        changeable = changeable || !port_settings_action_fixed(action);
+    }
+    if (count == 1) {
+        to_wide("Not bound", lines[count], 64, false);
+        colors[count++] = k_dim;
+    } else if (view.capture_code == code) {
+        to_wide("Press the new key or button", lines[count], 64, false);
+        colors[count++] = k_amber;
+    } else if (changeable) {
+        to_wide("Click to change", lines[count], 64, false);
+        colors[count++] = k_dim;
+    }
+    float width = 0.0f;
+    for (long i = 0; i < count; i++) {
+        const float w = text_width(frame, lines[i], k_font_small);
+        width = w > width ? w : width;
+    }
+    width += 20.0f;
+    const float height = (float)count * k_line_small + 12.0f;
+    float x0 = (drawn.hover_x0 + drawn.hover_x1 - width) * 0.5f;
+    float y0 = drawn.hover_y0 - height - 6.0f;
+    if (y0 < 8.0f)
+        y0 = drawn.hover_y1 + 6.0f;
+    const float left = -frame->x / frame->scale + 8.0f, right = (frame->width - frame->x) / frame->scale - 8.0f;
+    x0 = x0 < left ? left : x0 + width > right ? right - width : x0;
+    fill_vertical(frame, x0, y0, x0 + width, y0 + height, k_card_top | 0xff000000, k_card_bottom | 0xff000000);
+    outline(frame, x0, y0, x0 + width, y0 + height, k_card_border);
+    fill(frame, x0, y0, x0 + width, y0 + 2.0f, k_amber);
+    for (long i = 0; i < count; i++)
+        text(frame, lines[i], k_font_small, x0 + 10.0f, y0 + 6.0f + (float)i * k_line_small, x0 + width,
+             y0 + 6.0f + (float)(i + 1) * k_line_small + 4.0f, colors[i], _text_justification_left, false);
+}
+
+void draw_controls_map(s_frame *frame, const controls_map_view &view, int hover)
+{
+    const float frame_alpha = frame->alpha;
+    frame->alpha = view.alpha;
+    s_map_drawn drawn;
+    drawn.count = 0;
+    const float ax = (view.x - frame->x) / frame->scale, ay = (view.y - frame->y) / frame->scale;
+
+    // the switch: < CONTROLLER > / < KEYBOARD & MOUSE >
+    {
+        wchar_t name[32];
+        to_wide(view.view == k_controls_view_kbm ? "Keyboard & Mouse" : "Controller", name, 32, true);
+        const float cx = ax + k_switch_dx, cy = ay + k_switch_dy;
+        const float half = text_width(frame, name, k_font_heading) * 0.5f;
+        text(frame, name, k_font_heading, cx - half - 4.0f, cy - k_line_body * 0.5f - 3.0f, cx + half + 4.0f,
+             cy + k_line_body, k_hilite, _text_justification_center, false);
+        const float lx = cx - half - 22.0f, rx = cx + half + 22.0f;
+        side_arrow(frame, lx, cy, 8.0f, true, hover == k_controls_target_previous ? k_white : k_ice);
+        side_arrow(frame, rx, cy, 8.0f, false, hover == k_controls_target_next ? k_white : k_ice);
+        map_hit(frame, &drawn, lx - 14.0f, cy - 14.0f, lx + 12.0f, cy + 14.0f, k_controls_target_previous);
+        map_hit(frame, &drawn, rx - 12.0f, cy - 14.0f, rx + 14.0f, cy + 14.0f, k_controls_target_next);
+    }
+
+    if (view.view == k_controls_view_kbm) {
+        const float x0 = ax + k_map_dx - k_map_units * k_key * 0.5f, y0 = ay + k_map_dy;
+        const float gap = k_key_gap * 0.5f;
+        for (size_t i = 0; i < sizeof(k_map_keys) / sizeof(k_map_keys[0]); i++) {
+            const s_map_key &key = k_map_keys[i];
+            const float h = key.y == k_row_f ? k_row_h_f : 1.0f;
+            map_key(frame, &drawn, view, hover, key.code, x0 + key.x * k_key + gap, y0 + key.y * k_key + gap,
+                    x0 + (key.x + key.w) * k_key - gap, y0 + (key.y + h) * k_key - gap, key.legend);
+        }
+        // the mouse: its body under its buttons
+        const float mx0 = x0 + k_mouse_x0 * k_key, mx1 = x0 + k_mouse_x1 * k_key;
+        const float my0 = y0 + k_mouse_y0 * k_key, my1 = y0 + k_mouse_y1 * k_key;
+        fill_vertical(frame, mx0, my0, mx1, my1, 0x40101a2a, 0x18101a2a);
+        outline(frame, mx0, my0, mx1, my1, 0x59698cbc);
+        for (size_t i = 0; i < sizeof(k_map_mouse) / sizeof(k_map_mouse[0]); i++) {
+            const s_map_button &button = k_map_mouse[i];
+            map_key(frame, &drawn, view, hover, button.code, x0 + button.x0 * k_key + gap, y0 + button.y0 * k_key + gap,
+                    x0 + button.x1 * k_key - gap, y0 + button.y1 * k_key - gap, button.legend);
+        }
+        if (hover > 0)
+            map_tooltip(frame, drawn, view, hover);
+    }
+    controls_map_set_hits(drawn.hits, drawn.count);
+    frame->alpha = frame_alpha;
+}
+
+} // namespace
+
 extern "C" unsigned long g_rasterizer_resolved_surface_mask[7];
 
 extern "C" void guide_ingame_ui_render(void)
@@ -2555,7 +2837,11 @@ extern "C" void guide_ingame_ui_render(void)
     // a toast, over the guide (asked every frame, the guide shown or not: its clock runs in drawable frames)
     guide_toast toast;
     const bool toast_shows = guide_ingame_toast_frame(now, drawable, &toast) != 0;
-    if (!guide && !toast_shows)
+    // Game Controls' view switch and keyboard map, under the guide (it is not drawn while the guide shows)
+    controls_map_view map_view;
+    int map_hover = 0;
+    const bool map_shows = drawable && controls_map_snapshot(&map_view, &map_hover);
+    if (!guide && !toast_shows && !map_shows)
         return; // nothing to draw: no state touched
     s_frame frame;
     frame.width = (float)c_rasterizer::render_globals.width;
@@ -2621,6 +2907,8 @@ extern "C" void guide_ingame_ui_render(void)
     bounds.y1 = (short)frame.height;
     c_rasterizer::begin(bounds, bounds);
 
+    if (map_shows)
+        draw_controls_map(&frame, map_view, map_hover);
     float card[2] = { 0.0f, 0.0f };
     if (guide) {
         // the card rises into place as it fades in (easing out), and sinks back a little as it fades out
