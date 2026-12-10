@@ -68,6 +68,12 @@ static const char *const k_kbm_presets[] = { "modern", "classic", 0 }; // port_k
 static const char *const k_controller_aimings[] = { "original", "modern", 0 };
 static const char *const k_crosshair_positions[] = { "lowered", "centered", 0 };
 
+#ifdef __APPLE__
+#define PORT_CONFIG_DEFAULT_WINDOW_MODE "windowed"
+#else
+#define PORT_CONFIG_DEFAULT_WINDOW_MODE "fullscreen"
+#endif
+
 typedef struct {
     int section;
     const char *key, *variable;
@@ -79,7 +85,7 @@ typedef struct {
 } config_setting;
 
 static const config_setting k_settings[PORT_SETTING_COUNT] = {
-    { k_section_display, "window_mode", "HALO3_WINDOW_MODE", k_kind_choice, 1, 0, 0, k_window_modes, "fullscreen",
+    { k_section_display, "window_mode", "HALO3_WINDOW_MODE", k_kind_choice, 1, 0, 0, k_window_modes, PORT_CONFIG_DEFAULT_WINDOW_MODE,
       "windowed, borderless (no frame, filling the screen's work area) or fullscreen" },
     { k_section_display, "resolution", "HALO3_RESOLUTION", k_kind_resolution, 1, 0, 0, 0, "native",
       "native (the game's own 1152x640, shown 16:9; res_scale applies) or the size the game renders at:\n"
@@ -245,7 +251,7 @@ static char g_text[CONFIG_TEXT_MAX];
 static void config_lock(void)
 {
     while (__atomic_test_and_set(&g_config.busy, __ATOMIC_ACQUIRE))
-        __builtin_ia32_pause();
+        port_spin_wait_hint();
 }
 static void config_unlock(void) { __atomic_clear(&g_config.busy, __ATOMIC_RELEASE); }
 
@@ -1361,7 +1367,7 @@ unsigned long port_config_save(void)
     if (!g_config.active)
         return CONFIG_ERROR_NOT_SUPPORTED;
     while (__atomic_test_and_set(&g_save_busy, __ATOMIC_ACQUIRE))
-        __builtin_ia32_pause();
+        port_spin_wait_hint();
     static char values[PORT_SETTING_COUNT][PORT_CONFIG_VALUE]; // (under g_save_busy)
     config_lock();
     __builtin_memcpy(values, g_config.value, sizeof(values));
