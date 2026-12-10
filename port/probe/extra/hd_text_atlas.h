@@ -17,7 +17,8 @@ struct s_port_ui_hd_glyph
 // HD glyphs are drawn at a pen position to a quarter of a pixel.
 const int k_port_hd_pen_phases = 4;
 // The game sets its Conduit strikes with open letter-spacing: Halo 3's menu lines measure about 50/1000 em per letter
-// wider than the font's own advances (ODST's strikes are wider, 75/1000). HD text keeps that tracking.
+// wider than the font's own advances (ODST's strikes are wider, 75/1000). HD text and key prompt legends keep that
+// tracking.
 const float k_port_hd_conduit_tracking = 0.05f;
 
 // The HD font's spacing for a character of a strike, in the strike's pixels: the advance from its pen to the next pen,
@@ -50,5 +51,7 @@ D3DTexture *port_ui_hd_text_glyph(e_port_hd_font_family family, int strike_size,
     unsigned int codepoint, s_port_ui_hd_glyph *out_glyph, real_rectangle2d *uv);
 // The size in atlas texels of `uv`, a piece of the HD glyph atlas.
 void port_ui_hd_atlas_texels(const real_rectangle2d *uv, float *width, float *height);
+// A keyboard and mouse prompt keycap (keycap.h) drawn whole at width x height pixels, from the HD glyph atlas.
+D3DTexture *port_ui_hd_keycap_glyph(unsigned int character, unsigned int width, unsigned int height, real_rectangle2d *uv);
 
 #endif

@@ -89,6 +89,9 @@ struct s_synchronization_globals;
 struct s_font_cache_out { long *ptr; };
 
 #include "text/font_cache_character_types.h"
+#if !defined(_XBOX) || defined(__clang__)
+#include "../../port/sdk/input/keycap.h"
+#endif
 
 
 
@@ -827,6 +830,32 @@ extern "C" long font_cache_try_and_get_metrics(
     if (!g_font_globals.disabled) {
         s_font_package_header *table = g_font_globals.package;
         if (table) {
+#if !defined(_XBOX) || defined(__clang__)
+            // A keyboard and mouse prompt (keycap.h): the baked strike nearest the font's line height, its key's
+            // middle on the cap height's middle where the line has room.
+            unsigned int code = key & 0xffff;
+            if (code >= k_keycap_first && code < k_keycap_first + k_keycap_color_count * k_keycap_stride &&
+                (key >> 16) < (unsigned long)table->font_count) {
+                const s_font_header *header = (const s_font_header *)((const char *)table + table->fonts[key >> 16].header_offset);
+                const s_font_cache_character_metrics *metrics = (const s_font_cache_character_metrics *)
+                    port_keycap_record(code, header->ascending_height + header->descending_height);
+                if (metrics) {
+                    static __declspec(thread) s_font_cache_character_metrics adjusted;
+                    adjusted = *metrics;
+                    int asc = header->ascending_height;
+                    int desc = header->descending_height;
+                    int top = (5 * adjusted.height + 4 * asc + 5) / 10;
+                    if (top < adjusted.height - desc)
+                        top = adjusted.height - desc;
+                    if (top > asc)
+                        top = asc;
+                    adjusted.origin_y = (short)top;
+                    *out_character = &adjusted;
+                    *out_pixels = metrics + 1;
+                    return 2;
+                }
+            }
+#endif
             const void *ranges = (const char *)table + table->package_size;
             long page_index = bsearch_elements((const void *)(uintptr_t)key, ranges, table->character_count, 8,
                 (long (*)(const void *, const void *, const void *))font_cache_compare_range, 0);

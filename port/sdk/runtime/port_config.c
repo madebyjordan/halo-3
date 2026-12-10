@@ -93,7 +93,7 @@ static const config_setting k_settings[PORT_SETTING_COUNT] = {
     { k_section_display, "renderer", "HALO3_RENDERER", k_kind_choice, 0, 0, 0, k_renderers, "auto",
       "the graphics API: auto (Vulkan), vulkan, or d3d12 (Direct3D 12, Windows; Vulkan when it cannot start)" },
     { k_section_display, "hd_text", "HALO3_HD_TEXT", k_kind_flag, 1, 0, 0, 0, "1",
-      "1: use high-resolution menu and Guide fonts where available; 0: use the original fonts" },
+      "1: use high-resolution menu and Guide fonts and key prompts where available; 0: use the original fonts" },
     { k_section_display, "draw_distance", "HALO3_DRAW_DISTANCE", k_kind_choice, 1, 0, 0, k_draw_distances, "2",
       "object and decorator draw distance: 1 (original), 2 (high), or 4 (ultra)" },
     { k_section_display, "anisotropy", "HALO3_ANISOTROPY", k_kind_choice, 1, 0, 0, k_anisotropies, "16",

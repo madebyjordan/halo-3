@@ -174,8 +174,6 @@ const float k_slide = 10.0f;                 // the card rises this far as it fa
 const long k_single_rows = 9;                // rows a one-pane card shows at most
 const long k_hint_lines = 3;
 const unsigned long k_bracket = 0xb0a8c4e4;  // Halo 2-inspired corner brackets
-const unsigned long k_keycap_bg = 0x801c2c44;
-const unsigned long k_keycap_border = 0x998aa8cf;
 
 // ---- the frame being drawn ----
 
@@ -896,6 +894,124 @@ static const s_hd_atlas_glyph *hd_atlas_glyph(s_hd_atlas &atlas, bool sdf, e_por
     return entry;
 }
 
+// A keyboard and mouse prompt (keycap.h) at an exact pixel size: port/tools/keycaps/generate_keycap.py's design drawn
+// at the screen's resolution, a frame in the menus' blue over a faint fill of it with the key's name in capitals in
+// Conduit (ODST Reloaded's keys, in Halo 3's colour).
+const int k_keycap_max_width = 1023;
+const int k_keycap_max_legend = 16;
+// Halo 3's menu blue: it shows as the menu items' (147, 175, 211) on screen, through the text's tint (measured on a
+// 1280x720 frame). generate_keycap.py's COLOR is the nearest the baked fallback's 4-bit channels hold.
+const float k_keycap_color[3] = { 0xa3 / 255.0f, 0xc3 / 255.0f, 0xdc / 255.0f };
+const float k_keycap_cap_height = 0.5f;    // of the key's height (14 of 28)
+const float k_keycap_frame = 0.025f;       // of the key's height, at least a pixel
+const float k_keycap_fill_opacity = 0.2f;
+const float k_conduit_cap_height = 0.849f; // of an em (halo3.otf's OS/2 cap height)
+
+static unsigned int keycap_legend_character(char c)
+{
+    return (unsigned char)(c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c);
+}
+
+// The coverage of a legend glyph whose pen is at `pen` pixels, and its left edge's whole pixel.
+static bool keycap_legend_glyph(float ppem, float pen, unsigned int character, s_port_hd_glyph *glyph, int *left,
+    uint8_t *coverage, uint32_t capacity)
+{
+    const float whole = floorf(pen);
+    const int phase = (int)((pen - whole) * k_port_hd_pen_phases + 0.5f);
+    if (!port_hd_font_render(PORT_HD_FONT_CONDUIT, ppem, ppem, (float)phase / k_port_hd_pen_phases, character, glyph,
+            coverage, capacity))
+        return false;
+    *left = (int)whole + glyph->bearing_x;
+    return glyph->width > 0 && glyph->height > 0;
+}
+
+static const s_hd_atlas_glyph *hd_atlas_keycap(s_hd_atlas &atlas, unsigned int character, int width, int height)
+{
+    const char *label = port_keycap_label(character);
+    if (!label || width <= 0 || width > k_keycap_max_width || height <= 0 || height > k_hd_max_pixel_height)
+        return NULL;
+    // Text glyph keys keep their family, from 1, in the top byte. Every color of a key looks the same.
+    const uint64_t key = 0xffull << 56 | ((uint64_t)height << 20) | ((uint64_t)width << 10) |
+        ((character - k_keycap_first) % k_keycap_stride);
+    bool found;
+    s_hd_atlas_glyph *entry = hd_atlas_entry(atlas, key, &found);
+    if (!entry || found)
+        return entry;
+
+    // The legend spaced as the menus' text is, its ink centered on the key and its cap height centered on the key.
+    static uint8_t legend[k_keycap_max_width * k_hd_max_pixel_height];
+    static uint8_t coverage[4 * k_hd_max_pixel_height * k_hd_max_pixel_height];
+    memset(legend, 0, (size_t)width * height);
+    const float cap = height * k_keycap_cap_height;
+    const float ppem = cap / k_conduit_cap_height;
+    float pens[k_keycap_max_legend];
+    int count = 0, left = width, right = 0;
+    float pen = 0.0f;
+    for (const char *c = label; *c && count < k_keycap_max_legend; c++, count++) {
+        const unsigned int code = keycap_legend_character(*c);
+        if (count > 0)
+            pen += port_hd_font_kerning(PORT_HD_FONT_CONDUIT, keycap_legend_character(c[-1]), code) * ppem;
+        pens[count] = pen;
+        float advance = 0.0f;
+        port_hd_font_advance(PORT_HD_FONT_CONDUIT, code, &advance);
+        pen += (advance + k_port_hd_conduit_tracking) * ppem;
+        s_port_hd_glyph glyph;
+        int x;
+        if (keycap_legend_glyph(ppem, pens[count], code, &glyph, &x, coverage, sizeof(coverage))) {
+            left = MIN(left, x);
+            right = MAX(right, x + glyph.width);
+        }
+    }
+    // Whole pixels, so each glyph keeps the phase it was measured at.
+    const int origin = (width - (right - left)) / 2 - left;
+    const int baseline = (int)((height + cap) * 0.5f + 0.5f);
+    for (int i = 0; i < count && left < right; i++) {
+        s_port_hd_glyph glyph;
+        int x;
+        if (!keycap_legend_glyph(ppem, pens[i], keycap_legend_character(label[i]), &glyph, &x, coverage, sizeof(coverage)))
+            continue;
+        for (int y = 0; y < glyph.height; y++) {
+            const int ty = baseline - glyph.bearing_y + y;
+            for (int gx = 0; gx < glyph.width && ty >= 0 && ty < height; gx++) {
+                const int tx = origin + x + gx;
+                if (tx >= 0 && tx < width)
+                    legend[ty * width + tx] = MAX(legend[ty * width + tx], coverage[y * glyph.width + gx]);
+            }
+        }
+    }
+
+    int tile_x, tile_y;
+    unsigned int pitch;
+    uint32_t *dest = hd_atlas_place(atlas, width + 2, height + 2, &tile_x, &tile_y, &pitch);
+    if (!dest)
+        return NULL;
+    const float frame = MAX(1.0f, height * k_keycap_frame);
+    const uint32_t color = (uint32_t)(k_keycap_color[0] * 255.0f + 0.5f) << 16 |
+        (uint32_t)(k_keycap_color[1] * 255.0f + 0.5f) << 8 | (uint32_t)(k_keycap_color[2] * 255.0f + 0.5f);
+    for (int y = 0; y < height + 2; y++)
+        for (int x = 0; x < width + 2; x++) {
+            float alpha = 0.0f;
+            if (x > 0 && x <= width && y > 0 && y <= height) {
+                // The share of the texel inside the frame, then the frame over the fill under the legend.
+                const float fill_x = MIN(x - frame, width - frame - (x - 1));
+                const float fill_y = MIN(y - frame, height - frame - (y - 1));
+                const float fill = clamp(fill_x, 0.0f, 1.0f) * clamp(fill_y, 0.0f, 1.0f);
+                const float ink = legend[(y - 1) * width + x - 1] / 255.0f;
+                alpha = ink + (1.0f - ink) * (1.0f - fill + fill * k_keycap_fill_opacity);
+            }
+            // The transparent border keeps the key's color, so filtering never darkens its edge.
+            dest[XGAddress2DTiledOffset(tile_x + x, tile_y + y, pitch, sizeof(*dest))] =
+                ((uint32_t)(alpha * 255.0f + 0.5f) << 24) | color;
+        }
+    atlas.texture->UnlockRect(0);
+    entry->key = key;
+    entry->x = tile_x + 1;
+    entry->y = tile_y + 1;
+    entry->glyph.width = width;
+    entry->glyph.height = height;
+    return entry;
+}
+
 static void draw_sdf_glyph(const s_frame *frame, const s_hd_atlas_glyph &entry, float x, float baseline,
     const real_rectangle2d &bounds, unsigned long color)
 {
@@ -949,7 +1065,8 @@ static bool layout_sdf_text(const s_frame *frame, const wchar_t *string, long fo
         character = { code, 0.0f, NULL };
         if (code == '\r' || code == '\n')
             continue;
-        if (code >= 0xe100 && code <= 0xe1ff) {
+        if ((code >= 0xe100 && code <= 0xe1ff) ||
+            (code >= k_keycap_first && code < k_keycap_first + k_keycap_stride * k_keycap_color_count)) {
             const wchar_t button[] = { code, 0 };
             float button_height;
             measure_bitmap(frame, button, font, 0.0f, &character.advance, &button_height);
@@ -1437,21 +1554,13 @@ static void draw_card_brackets(const s_frame *frame, float x0, float y0, float x
     fill(frame, x1 - t, y1 - lv, x1, y1, k_bracket);
 }
 
-// A crisp keyboard keycap badge ("ENTER", "ESC", "Q", "E"); returns its width.
-static float draw_keycap(const s_frame *frame, const char *key, float x, float y_center, unsigned long text_color)
+// A button's glyph: the controller's, or on keyboard and mouse its key's keycap (keycap.h; 0 for an unbound key).
+static wchar_t guide_prompt_character(bool kbm, wchar_t button)
 {
-    wchar_t wide[32];
-    to_wide(key, wide, 32, true);
-    const float w = text_width(frame, wide, k_font_small);
-    const float pad_x = 7.0f;
-    const float box_w = w + pad_x * 2.0f;
-    const float box_h = 22.0f;
-    const float y0 = y_center - box_h * 0.5f;
-    fill(frame, x, y0, x + box_w, y0 + box_h, k_keycap_bg);
-    outline(frame, x, y0, x + box_w, y0 + box_h, k_keycap_border);
-    text(frame, wide, k_font_small, x, y0 + (box_h - k_line_small) * 0.5f - 1.0f, x + box_w, y0 + box_h + 2.0f,
-         text_color, _text_justification_center, false);
-    return box_w;
+    if (!kbm) return button;
+    unsigned control = port_kbm_glyph_control(button);
+    return (wchar_t)port_keycap_character(port_input_guide_button_label(k_kbm_guide, control),
+        port_kbm_control_color(control));
 }
 
 // A legend's button glyph (gamepad) or keycap (KBM) and its label; returns total width.
@@ -1459,25 +1568,18 @@ static float draw_prompt(const s_frame *frame, bool kbm, wchar_t glyph, const ch
     float y_center, unsigned long color)
 {
     const float line_top = y_center - k_line_body * 0.5f - 1.0f;
-    if (!kbm) {
-        wchar_t wide[GUIDE_LABEL + 2];
-        wide[0] = glyph;
-        wide[1] = ' ';
-        to_wide(label, wide + 2, GUIDE_LABEL, true);
-        const float width = text_width(frame, wide, k_font_body);
-        text(frame, wide, k_font_body, x, line_top, x + width + 8.0f, line_top + k_line_body + 4.0f, color,
-             _text_justification_left, false);
-        return width;
+    wchar_t wide[GUIDE_LABEL + 2];
+    wchar_t code = guide_prompt_character(kbm, glyph);
+    int prefix = 0;
+    if (code) {
+        wide[prefix++] = code;
+        wide[prefix++] = ' ';
     }
-    const char *key = port_input_guide_button_label(k_kbm_guide, port_kbm_glyph_control(glyph));
-    const float cap_w = draw_keycap(frame, key, x, y_center, color);
-    wchar_t wide[GUIDE_LABEL];
-    to_wide(label, wide, GUIDE_LABEL, true);
-    const float label_w = text_width(frame, wide, k_font_body);
-    const float gap = 8.0f;
-    text(frame, wide, k_font_body, x + cap_w + gap, line_top, x + cap_w + gap + label_w + 8.0f,
-         line_top + k_line_body + 4.0f, color, _text_justification_left, false);
-    return cap_w + gap + label_w;
+    to_wide(label, wide + prefix, GUIDE_LABEL, true);
+    const float width = text_width(frame, wide, k_font_body);
+    text(frame, wide, k_font_body, x, line_top, x + width + 8.0f, line_top + k_line_body + 4.0f, color,
+         _text_justification_left, false);
+    return width;
 }
 
 // The card's footer: minimal, non-redundant prompts matching the active input device (Gamepad or Keyboard & Mouse).
@@ -1505,25 +1607,14 @@ static void draw_tabs(const s_frame *frame, const guide_view_pane *pane, float x
     rule(frame, x0, x1, y1 - 1.0f, k_rule);
     const bool kbm = port_input_last_source_is_kbm() != 0;
     const float left = x0 + k_padding, right = x1 - k_padding;
-    const float y_center = (y0 + y1) * 0.5f;
-    float lb_width = 0.0f, rb_width = 0.0f;
-    if (!kbm) {
-        const wchar_t lb[] = { _ui_character_left_bumper, 0 }, rb[] = { _ui_character_right_bumper, 0 };
-        lb_width = text_width(frame, lb, k_font_body);
-        rb_width = text_width(frame, rb, k_font_body);
-        const float glyph_top = y0 + (k_tabs_height - k_line_body) * 0.5f - 1.0f;
-        text(frame, lb, k_font_body, left, glyph_top, left + lb_width + 8.0f, glyph_top + k_line_body + 4.0f, k_white,
-             _text_justification_left, false);
-        text(frame, rb, k_font_body, right - rb_width - 4.0f, glyph_top, right + 4.0f, glyph_top + k_line_body + 4.0f,
-             k_white, _text_justification_right, false);
-    } else {
-        lb_width = draw_keycap(frame, port_input_guide_button_label(k_kbm_guide, PORT_XINPUT_LEFT_SHOULDER), left, y_center, k_hilite);
-        const char *next = port_input_guide_button_label(k_kbm_guide, PORT_XINPUT_RIGHT_SHOULDER);
-        wchar_t wide[32];
-        to_wide(next, wide, 32, true);
-        const float next_width = text_width(frame, wide, k_font_small) + 14.0f;
-        rb_width = draw_keycap(frame, next, right - next_width, y_center, k_hilite);
-    }
+    const wchar_t lb[] = { guide_prompt_character(kbm, _ui_character_left_bumper), 0 };
+    const wchar_t rb[] = { guide_prompt_character(kbm, _ui_character_right_bumper), 0 };
+    const float lb_width = text_width(frame, lb, k_font_body), rb_width = text_width(frame, rb, k_font_body);
+    const float glyph_top = y0 + (k_tabs_height - k_line_body) * 0.5f - 1.0f;
+    text(frame, lb, k_font_body, left, glyph_top, left + lb_width + 8.0f, glyph_top + k_line_body + 4.0f, k_white,
+         _text_justification_left, false);
+    text(frame, rb, k_font_body, right - rb_width - 4.0f, glyph_top, right + 4.0f, glyph_top + k_line_body + 4.0f,
+         k_white, _text_justification_right, false);
     add_hit(frame, left - 8.0f, y0, left + lb_width + 8.0f, y1, GUIDE_TARGET_PREVIOUS_TAB, -1, -1);
     add_hit(frame, right - rb_width - 8.0f, y0, right + 8.0f, y1, GUIDE_TARGET_NEXT_TAB, -1, -1);
     const float inner0 = left + lb_width + 12.0f, inner1 = right - rb_width - 12.0f;
@@ -2411,6 +2502,20 @@ void port_ui_hd_atlas_texels(const real_rectangle2d *uv, float *width, float *he
 {
     *width = (uv->x1 - uv->x0) * k_hd_atlas_width;
     *height = (uv->y1 - uv->y0) * k_hd_atlas_height;
+}
+
+D3DTexture *port_ui_hd_keycap_glyph(unsigned int character, unsigned int width, unsigned int height, real_rectangle2d *uv)
+{
+    if (!g_hd_atlas.texture)
+        return NULL;
+    const s_hd_atlas_glyph *entry = hd_atlas_keycap(g_hd_atlas, character, (int)width, (int)height);
+    if (!entry)
+        return NULL;
+    uv->x0 = (float)entry->x / k_hd_atlas_width;
+    uv->x1 = (float)(entry->x + entry->glyph.width) / k_hd_atlas_width;
+    uv->y0 = (float)entry->y / k_hd_atlas_height;
+    uv->y1 = (float)(entry->y + entry->glyph.height) / k_hd_atlas_height;
+    return g_hd_atlas.texture;
 }
 
 extern "C" unsigned long g_rasterizer_resolved_surface_mask[7];

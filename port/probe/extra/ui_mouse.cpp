@@ -29,6 +29,7 @@
 
 #include "d3d/vulkan_device.h"
 #include "input/input_abstraction_keyboard.h"
+#include "input/kbm_glyph.h"
 #include "input/pointer_viewport.h"
 #include "input/port_input.h"
 #include "port_start_menu_settings.h"
@@ -749,19 +750,50 @@ bool glyph_to_binding(wchar_t ch, e_event_type &type, e_controller_component &co
     }
 }
 
+// A key prompt's keycap (keycap.h) is this many letters of the prompt's text wide per keycap height of its width
+// (measured on the Campaign lobby's bar: 9.2 pixel letters, 23 pixel keys).
+const float k_keycap_letters_per_height = 2.5f;
+
+// The width of a keyboard and mouse prompt, in the letters of text the weights below count: its keycap, as wide for
+// its height as its baked strike, or the label in brackets when the pack has no key for it.
+float kbm_label_weight(const char *label)
+{
+    const unsigned character = port_keycap_character(label, k_keycap_silver);
+    // the record's native s_font_cache_character_metrics: advance, pixel count, width, height (shorts)
+    const unsigned char *record = character ? (const unsigned char *)port_keycap_record(character, 24) : nullptr;
+    if (record) {
+        short width, height;
+        memcpy(&width, record + 4, sizeof(width));
+        memcpy(&height, record + 6, sizeof(height));
+        if (width > 0 && height > 0)
+            return k_keycap_letters_per_height * (float)width / (float)height;
+    }
+    return label && label[0] ? (float)strlen(label) + 2.0f : 7.0f; // "[label]", or "Unbound"
+}
+
 float glyph_display_weight(wchar_t ch, bool kbm)
 {
     if (!kbm)
         return 2.0f;
-    switch (ch) {
-    case _ui_character_a_button:      return 7.0f; // [Enter]
-    case _ui_character_b_button:      return 5.0f; // [Esc]
-    case _ui_character_start_button:  return 4.0f; // [F1]
-    case _ui_character_back_button:   return 5.0f; // [Tab]
-    case _ui_character_left_trigger:
-    case _ui_character_right_trigger: return 6.0f; // [PgUp] / [PgDn]
-    default:                          return 3.0f; // [X] / [Y] / [Q] / [E]
+    const unsigned control = port_kbm_glyph_control(ch);
+    return kbm_label_weight(control ? port_input_kbm_control_label(control) : nullptr);
+}
+
+// A keycap character of a rendered prompt (keycap.h): the button whose key it shows, the first of the prompt glyphs
+// whose key has its label.
+bool match_keycap(wchar_t ch, e_event_type &type, e_controller_component &component, float &weight)
+{
+    const char *label = port_keycap_label((unsigned)ch);
+    if (!label)
+        return false;
+    weight = kbm_label_weight(label);
+    for (wchar_t glyph = _ui_character_a_button; glyph <= _ui_character_right_thumb; ++glyph) {
+        const char *bound = port_input_kbm_control_label(port_kbm_glyph_control(glyph));
+        if (bound && strcmp(bound, label) == 0 && glyph_to_binding(glyph, type, component))
+            return true;
     }
+    type = _event_type_none;
+    return true;
 }
 
 bool match_kbm_token(const wchar_t *s, int &len, e_event_type &type, e_controller_component &component)
@@ -829,7 +861,17 @@ int parse_button_key_prompts(const wchar_t *raw, const wchar_t *rendered, prompt
         e_event_type type;
         e_controller_component comp;
         int tok_len = 0;
-        if (glyph_to_binding(*p, type, comp)) {
+        float keycap_weight = 0.0f;
+        if (match_keycap(*p, type, comp, keycap_weight)) {
+            if (type != _event_type_none && count < cap) {
+                out[count].type = type;
+                out[count].component = comp;
+                out[count].weight_offset = total_weight;
+                ++count;
+            }
+            total_weight += keycap_weight;
+            ++p;
+        } else if (glyph_to_binding(*p, type, comp)) {
             if (count < cap) {
                 out[count].type = type;
                 out[count].component = comp;

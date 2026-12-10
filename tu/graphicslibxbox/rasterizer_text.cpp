@@ -71,6 +71,7 @@
 #include "text/font_package_types.h"
 #include "../../port/probe/extra/hd_text_atlas.h"
 #include "../../port/sdk/runtime/hd_font.h"
+#include "../../port/sdk/input/keycap.h"
 #endif
 
 // @address 0x10a0 k_font_cache_vtable
@@ -1079,6 +1080,7 @@ struct s_rasterizer_text_hd_slot
     e_port_hd_font_family family;
     int strike_size;
     short width, height, bearing, top;
+    unsigned short keycap; // a keyboard and mouse prompt (keycap.h), drawn whole at the screen's resolution
 };
 
 static s_rasterizer_text_hd_slot g_hd_glyph_slots[512];
@@ -1104,7 +1106,7 @@ static int rasterizer_text_hd_strike(const s_font_header *header, e_port_hd_font
     return *name == 0 && size <= 192 ? size : 0;
 }
 
-// A character HD text can draw: printable, and neither a private glyph (button icons) nor a retail checkbox,
+// A character HD text can draw: printable, and neither a private glyph (button icons, keycaps) nor a retail checkbox,
 // whose frame is translucent.
 static bool rasterizer_text_hd_character(unsigned long codepoint)
 {
@@ -1168,30 +1170,54 @@ D3DTexture *port_hd_place_glyph(int slot, float pixels_x, float pixels_y, bool p
     const float sy = (position->y1 - position->y0) / texel_height;
     const float tile_x = position->x0 + (tile.x - retail_texels->x0) * sx;
     const float tile_y = position->y0 + (tile.y - retail_texels->y0) * sy;
-    // The HD glyph in render target pixels, at the layout's pen and baseline: the retail bitmap sits its bearing right of
-    // the pen, its top above the baseline.
-    float pen = (tile_x - retail.bearing * sx) * pixels_x;
-    float baseline = (tile_y + retail.top * sy) * pixels_y;
-    int phase = 0;
-    if (pixel_grid)
+    // The HD glyph in render target pixels.
+    float x, y, w, h;
+    D3DTexture *texture;
+    if (retail.keycap)
     {
-        // A whole pixel baseline, and the pen's whole pixel with its phase, so every texel lands on one pixel. A pen
-        // that rounds up to the next whole pixel takes it, at phase 0.
-        const float whole = floorf(pen);
-        phase = (int)((pen - whole) * k_port_hd_pen_phases + 0.5f);
-        pen = whole + phase / k_port_hd_pen_phases;
-        phase %= k_port_hd_pen_phases;
-        baseline = floorf(baseline + 0.5f);
+        // The whole key at the pixel size of its baked tile on screen, drawn over that tile.
+        const float px = retail.height * sy * pixels_y;
+        const unsigned int height = px >= 192.0f ? 192 : (unsigned int)(px + 0.5f);
+        const unsigned int width = (unsigned int)(retail.width * sx * pixels_x * height / px + 0.5f);
+        texture = height ? port_ui_hd_keycap_glyph(retail.keycap, width, height, uv) : NULL;
+        if (!texture)
+            return NULL;
+        x = tile_x * pixels_x;
+        y = tile_y * pixels_y;
+        if (pixel_grid)
+        {
+            x = floorf(x + 0.5f);
+            y = floorf(y + 0.5f);
+        }
+        w = (float)width;
+        h = (float)height;
     }
-    s_port_ui_hd_glyph hd;
-    D3DTexture *texture = port_ui_hd_text_glyph(retail.family, retail.strike_size, retail.strike_size * sx * pixels_x,
-        retail.strike_size * sy * pixels_y, phase, tile.key & 0xffff, &hd, uv);
-    if (!texture)
-        return NULL;
-    float x = pen + hd.bearing_x;
-    float y = baseline - hd.bearing_y;
-    float w = (float)hd.width;
-    float h = (float)hd.height;
+    else
+    {
+        // The layout's pen and baseline: the retail bitmap sits its bearing right of the pen, its top above the baseline.
+        float pen = (tile_x - retail.bearing * sx) * pixels_x;
+        float baseline = (tile_y + retail.top * sy) * pixels_y;
+        int phase = 0;
+        if (pixel_grid)
+        {
+            // A whole pixel baseline, and the pen's whole pixel with its phase, so every texel lands on one pixel. A pen
+            // that rounds up to the next whole pixel takes it, at phase 0.
+            const float whole = floorf(pen);
+            phase = (int)((pen - whole) * k_port_hd_pen_phases + 0.5f);
+            pen = whole + phase / k_port_hd_pen_phases;
+            phase %= k_port_hd_pen_phases;
+            baseline = floorf(baseline + 0.5f);
+        }
+        s_port_ui_hd_glyph hd;
+        texture = port_ui_hd_text_glyph(retail.family, retail.strike_size, retail.strike_size * sx * pixels_x,
+            retail.strike_size * sy * pixels_y, phase, tile.key & 0xffff, &hd, uv);
+        if (!texture)
+            return NULL;
+        x = pen + hd.bearing_x;
+        y = baseline - hd.bearing_y;
+        w = (float)hd.width;
+        h = (float)hd.height;
+    }
     x /= pixels_x;
     y /= pixels_y;
     w /= pixels_x;
@@ -1283,6 +1309,7 @@ extern "C" long rasterizer_text_allocate_and_upload_glyph(
 #if !defined(_XBOX) || defined(__clang__)
     s_rasterizer_text_hd_slot &hd_slot = g_hd_glyph_slots[hardware_character_index];
     hd_slot.strike_size = 0;
+    hd_slot.keycap = 0;
     hd_slot.width = font_character->width;
     hd_slot.height = font_character->height;
     hd_slot.bearing = font_character->bearing;
@@ -1308,6 +1335,11 @@ extern "C" long rasterizer_text_allocate_and_upload_glyph(
             // The cache key identifies the actual strike, including language and fallback selection.
             const s_font_header *header = (const s_font_header *)((const char *)package + package->fonts[physical_font].header_offset);
             hd_slot.strike_size = rasterizer_text_hd_strike(header, &hd_slot.family);
+        }
+        else if (port_keycap_label(codepoint) && font_character->width > 0 && font_character->height > 0)
+        {
+            hd_slot.strike_size = font_character->height;
+            hd_slot.keycap = (unsigned short)codepoint;
         }
 #endif
         c_rasterizer_texture_ref texture_ref(-1);
@@ -1406,7 +1438,9 @@ bool c_rasterizer_draw_string::render_glyphs_with_color_and_offset(c_font_cache 
         float cosine_rotation = m_cosine;
         real_vector2d render_scale = rasterizer_text_get_aspect_ratio_scaling();
 #if !defined(_XBOX) || defined(__clang__)
-        const bool hd_enabled = port_ui_hd_text_enabled() && port_ui_hd_text_prepare_atlas();
+        // Keyboard and mouse prompts follow the HD Text setting even where the Guide draws its text another way.
+        const bool hd_text = port_ui_hd_text_enabled();
+        const bool hd_enabled = (hd_text || port_menu_hd_text_enabled()) && port_ui_hd_text_prepare_atlas();
 #endif
         rectangle2d bounds;
         if (c_player_view::get_current())
@@ -1457,8 +1491,9 @@ bool c_rasterizer_draw_string::render_glyphs_with_color_and_offset(c_font_cache 
                 real_rectangle2d position, texels;
                 set_rectangle2d_corners(&position, left, width * scale + left, top, height * scale + top);
                 set_rectangle2d_corners(&texels, u_base, u_base + width, v_base, v_base + height);
-                hd_texture = port_hd_place_glyph(hardware_index, render_scale.i, render_scale.j,
-                    sine_rotation == k_rasterizer_text_zero, &position, &texels, &hd_uv);
+                if (hd_text || g_hd_glyph_slots[hardware_index].keycap)
+                    hd_texture = port_hd_place_glyph(hardware_index, render_scale.i, render_scale.j,
+                        sine_rotation == k_rasterizer_text_zero, &position, &texels, &hd_uv);
                 if (hd_texture)
                 {
                     corners[0].x = corners[3].x = position.x0;
