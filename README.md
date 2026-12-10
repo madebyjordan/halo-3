@@ -3,10 +3,10 @@
 Play the original **Halo 3 (2007)** natively on your PC, with online matchmaking on **Halo 3 Online**.
 
 News, the leaderboard and service records are on **[halo3online.net](https://halo3online.net)**.
-Chat with other players, find games and get help on our **[Discord](https://discord.gg/zyjndTeGp)**.
+Chat with other players, find games and get help on our **[Discord](https://discord.gg/DdydM9xSZB)**.
 
 <p align="center">
-  <a href="https://discord.gg/zyjndTeGp"><img src="https://img.shields.io/discord/1576359673190154441?label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2" alt="Discord: people online"></a>
+  <a href="https://discord.gg/DdydM9xSZB"><img src="https://img.shields.io/discord/1576359673190154441?label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2" alt="Discord: people online"></a>
   <a href="https://halo3online.net"><img src="https://img.shields.io/badge/website-halo3online.net-608cac" alt="Website: halo3online.net"></a>
 </p>
 
