@@ -36,6 +36,17 @@ find "$build/CMakeFiles/halo3_game.dir" "$build/CMakeFiles/halo3_runtime.dir" "$
       }
       { print }' "$port/build/sdk-replaced-units.txt" - \
   | sort > "$out/objects.txt"
+# An object whose source file was deleted stays in the build tree; keep only the objects the build still makes.
+if [ -f "$build/build.ninja" ] && command -v ninja > /dev/null; then
+  ninja -C "$build" -t targets all 2>/dev/null | sed -n 's/^\(CMakeFiles\/[^:]*\.\(obj\|o\)\): .*/\1/p' \
+    | sed "s|^|$build/|" | sort > "$out/current-objects.txt"
+  if [ -s "$out/current-objects.txt" ]; then
+    stale=$(comm -23 "$out/objects.txt" "$out/current-objects.txt" | wc -l)
+    [ "$stale" -eq 0 ] || echo "link-stage1: leaving out $stale objects of deleted sources"
+    comm -12 "$out/objects.txt" "$out/current-objects.txt" > "$out/objects.txt.new"
+    mv "$out/objects.txt.new" "$out/objects.txt"
+  fi
+fi
 echo "link-stage1: $(wc -l < "$out/objects.txt") objects ($target/$arch;" \
   "$(grep -c '^tu/' "$port/build/sdk-replaced-units.txt") SDK units replaced by the port left out)"
 
