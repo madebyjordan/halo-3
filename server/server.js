@@ -8,7 +8,8 @@
 //   API        HTTP /xlive/v1/...      API_PORT (default 8080); put HTTPS in front of it (Caddy), because the game
 //                                      only uses the relay with an https:// server
 //   relay      UDP                     RELAY_PORT (default 3075); must be on the same public IPv4 as the API's name
-//   storage    plain HTTP/1.0 over TCP STORAGE_PORT (default 8000); serves STORAGE_DIR/default_hoppers/...
+//   storage    plain HTTP/1.0 over TCP STORAGE_PORT (default 8000); serves STORAGE_DIR/default_hoppers/... (the
+//              weekend playlists' dates in matchmaking_hopper_011.bin carried on to the current weekend)
 //
 // Environment:
 //   PUBLIC_IP     the server's public IPv4, given to the game as the title-storage address (default: resolved from
@@ -21,7 +22,7 @@
 //   MONTHLY_MB    outgoing data allowed a calendar month (0 = no limit). Past it the relay stops carrying game
 //                 traffic (only players who cannot connect directly need that); everything else keeps working.
 //   RANKED_SKILL_MATCH_DELTA  minimum ranked maximum_skill_level_match_delta served in matchmaking_hopper_011.bin
-//                 (default 50; 0 keeps the file on disk untouched)
+//                 (default 50; 0 leaves the deltas as they are on disk)
 //   LOG           1 = log every API request
 //   TLS_CERT, TLS_KEY  PEM files: serve the API over HTTPS itself (local testing; production uses Caddy)
 'use strict';
@@ -3025,6 +3026,7 @@ function routeOdstResult(body, ip) {
 const TITLE_PREFIX = /^\/storage\/title\/tracked\/(\d+)\/[^/]+\/(.+)$/;
 const storageCache = new Map(); // storage root + relative path -> Buffer | null
 const hopperFilePatched = new Map(); // storage root -> whether its matchmaking_hopper_011.bin was patched
+const storageExpiry = new Map(); // cache key -> ms after which the cached copy is built again
 
 // The title storage a game of this build is served: Title Update 2 games (12070) their own tree once there is one.
 function storageRoot(build) {
@@ -3066,13 +3068,24 @@ function blfLocateChunk(buf, targetType, targetMajor) {
     return found && eofAuth !== -1 ? { le, ...found, eofAuth } : null;
 }
 
-// Widen ranked hoppers' maximum_skill_level_match_delta[0..49] in matchmaking_hopper_011.bin ('mhcf' v11 bitstream,
-// exact layout of multiplayer_game_hopper_decode in tu/blamlibxbox/multiplayer_game_hopper.cpp). Only modifies the
-// copy if the whole table parses and passes every validation check, so a corrupt or unknown file stays untouched.
-function widenHopperSkillDelta(buf, targetDelta) {
+// Patch matchmaking_hopper_011.bin ('mhcf' v11 bitstream, exact layout of multiplayer_game_hopper_decode in
+// tu/blamlibxbox/multiplayer_game_hopper.cpp) as it is served:
+//  - ranked hoppers' maximum_skill_level_match_delta[0..49] widened to at least targetDelta (0 leaves them);
+//  - Bungie's weekend rotation carried on. Bungie ran the weekend playlists by date: each has a start and end time in
+//    the file (Thursday 18:00 to Monday 09:00 UTC, Double EXP), and the game hides and refuses a playlist outside
+//    its window by the player's own clock. Their last file dates twelve weekends in turn (2 Sep to 22 Nov 2010). Once
+//    every dated window in the file has passed, the same order repeats: each window moves on by whole turns of the
+//    rotation (from the first start to the last start, plus a week) to its current or next turn. A file with any
+//    window still to come is served as it is.
+// Only modifies the copy if the whole table parses and passes every validation check, so a corrupt or unknown file
+// stays untouched. nextChangeMs is when the served copy next changes (a window ends and moves on), else 0.
+const FILETIME_UNIX_EPOCH = 116444736000000000n; // 1601-01-01 to 1970-01-01 in 100 ns units
+const FILETIME_WEEK = 7n * 24n * 3600n * 10000000n;
+function patchHopperFile(buf, targetDelta, nowMs = Date.now()) {
+    const unchanged = { data: buf, changed: false, widened: 0, rolled: 0, nextChangeMs: 0 };
     const loc = blfLocateChunk(buf, 'mhcf', 11);
     if (!loc || loc.eofAuth !== 0)
-        return { data: buf, changed: false };
+        return unchanged;
     const payload = buf.subarray(loc.payloadStart, loc.payloadEnd);
     const totalBits = payload.length * 8;
     let bitPos = 0, valid = true;
@@ -3105,7 +3118,11 @@ function widenHopperSkillDelta(buf, targetDelta) {
     }
     const hopperCount = readBits(6);
     valid = valid && hopperCount >= 0 && hopperCount <= 32;
-    const patches = [];
+    const patches = [], windows = [];
+    const readTime = () => {
+        const hi = readBits(32), lo = readBits(32);
+        return (BigInt(hi) << 32n) | BigInt(lo);
+    };
     for (let h = 0; valid && h < hopperCount; h++) {
         skipString(32);
         skipBits(160 + 16 + 16);
@@ -3113,7 +3130,12 @@ function widenHopperSkillDelta(buf, targetDelta) {
         valid = valid && hopperType >= 0 && hopperType < 4;
         const isFfa = hopperType === 0 || hopperType === 1;
         const isRanked = hopperType === 1 || hopperType === 3;
-        skipBits(6 + 5 + 16 + 64 + 64 + 32 + 17 + 17 + 17 + 17 + 4 + 4);
+        skipBits(6 + 5 + 16);
+        const timeBit = bitPos, startTime = readTime(), endTime = readTime();
+        if (startTime && endTime)
+            windows.push({ timeBit, startTime, endTime });
+        valid = valid && (!startTime || !endTime || startTime < endTime);
+        skipBits(32 + 17 + 17 + 17 + 17 + 4 + 4);
         const accessBit = readBits(4) - 1;
         const accountAccess = readBits(2);
         valid = valid && (accessBit === -1 || (accessBit >= 0 && accessBit < 8));
@@ -3137,7 +3159,7 @@ function widenHopperSkillDelta(buf, targetDelta) {
             const atBit = bitPos;
             const cur = readBits(6);
             if (isRanked && cur < targetDelta)
-                patches.push(atBit);
+                patches.push({ atBit, value: BigInt(targetDelta), bits: 6 });
         }
         skipBits(32 + 32 + 32 + 1);
         for (let w = 0; valid && w < 16; w++)
@@ -3159,22 +3181,42 @@ function widenHopperSkillDelta(buf, targetDelta) {
                 teams * maxT <= 16;
         }
     }
-    if (!valid || !patches.length)
-        return { data: buf, changed: false };
+    if (!valid)
+        return unchanged;
+    const widened = patches.length;
+    const now = BigInt(Math.floor(nowMs)) * 10000n + FILETIME_UNIX_EPOCH;
+    let rolled = 0, nextChange = 0n;
+    if (windows.length && windows.every((w) => w.endTime <= now)) {
+        const starts = windows.map((w) => w.startTime);
+        const first = starts.reduce((a, b) => (a < b ? a : b)), last = starts.reduce((a, b) => (a > b ? a : b));
+        const cycle = ((last - first) / FILETIME_WEEK + 1n) * FILETIME_WEEK;
+        for (const w of windows) {
+            const turns = (now - w.endTime) / cycle + 1n; // to the first turn that ends after now
+            const start = w.startTime + turns * cycle, end = w.endTime + turns * cycle;
+            patches.push({ atBit: w.timeBit, value: start, bits: 64 }, { atBit: w.timeBit + 64, value: end, bits: 64 });
+            rolled++;
+            if (!nextChange || end < nextChange)
+                nextChange = end;
+        }
+    }
+    if (!patches.length)
+        return unchanged;
     const out = Buffer.from(buf);
     const outPayload = out.subarray(loc.payloadStart, loc.payloadEnd);
-    for (const atBit of patches) {
-        for (let i = 0; i < 6; i++) {
-            const b = atBit + i, bit = (targetDelta >> (5 - i)) & 1;
+    for (const { atBit, value, bits } of patches) {
+        for (let i = 0; i < bits; i++) {
+            const b = atBit + i, bit = (value >> BigInt(bits - 1 - i)) & 1n;
             const mask = 1 << (7 - (b & 7));
             outPayload[b >> 3] = bit ? (outPayload[b >> 3] | mask) : (outPayload[b >> 3] & ~mask);
         }
     }
-    return { data: out, changed: true };
+    const nextChangeMs = nextChange ? Number((nextChange - FILETIME_UNIX_EPOCH) / 10000n) : 0;
+    return { data: out, changed: true, widened, rolled, nextChangeMs };
 }
 
 // When matchmaking_hopper_011.bin is patched in memory, remove its entry from manifest_001.bin ('onfm' v1) so clients
-// do not reject the widened file against the old salted SHA-1 hash; untracked files are still cached normally.
+// do not reject the patched file against the old salted SHA-1 hash; untracked files are still cached normally (the
+// game fetches the playlist file again every 10 minutes, s_hopper_http_url).
 function stripManifestEntry(buf, suffix) {
     const loc = blfLocateChunk(buf, 'onfm', 1);
     if (!loc || loc.eofAuth !== 0)
@@ -3210,7 +3252,7 @@ function stripManifestEntry(buf, suffix) {
 
 function storageFile(rel, root = STORAGE_DIR) {
     const key = root + '|' + rel;
-    if (storageCache.has(key))
+    if (storageCache.has(key) && !(storageExpiry.get(key) <= Date.now()))
         return storageCache.get(key);
     let data = null;
     if (!rel.split('/').some((part) => part === '..' || part === '' || part.startsWith('.'))) {
@@ -3218,14 +3260,21 @@ function storageFile(rel, root = STORAGE_DIR) {
             data = fs.readFileSync(path.join(root, 'default_hoppers', ...rel.split('/')));
         } catch { /* 404 */ }
     }
-    if (data && RANKED_SKILL_MATCH_DELTA > 0) {
+    if (data) {
         const lowerRel = rel.toLowerCase();
         if (lowerRel === 'matchmaking_hopper_011.bin') {
-            const patched = widenHopperSkillDelta(data, RANKED_SKILL_MATCH_DELTA);
+            const patched = patchHopperFile(data, RANKED_SKILL_MATCH_DELTA);
             data = patched.data;
             hopperFilePatched.set(root, patched.changed);
-            if (patched.changed)
+            if (patched.widened)
                 log('title storage: widened ranked skill match delta in', rel, 'to', RANKED_SKILL_MATCH_DELTA);
+            if (patched.rolled)
+                log(`title storage: weekend rotation: ${patched.rolled} dated playlists moved to their current or next ` +
+                    `turn; next change ${new Date(patched.nextChangeMs).toISOString()}`);
+            if (patched.nextChangeMs)
+                storageExpiry.set(key, patched.nextChangeMs);
+            else
+                storageExpiry.delete(key);
         } else if (lowerRel === 'manifest_001.bin') {
             storageFile('matchmaking_hopper_011.bin', root);
             if (hopperFilePatched.get(root))

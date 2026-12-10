@@ -23,12 +23,13 @@ fs.writeFileSync(path.join(storageDir, 'default_hoppers', '00109', 'game_set_006
 
 // Build minimal BLF matchmaking_hopper_011.bin (1 ranked team hopper + 1 unranked team hopper, retail delta=10)
 // and manifest_001.bin referencing it, to verify server-side ranked skill delta widening and manifest stripping.
-function buildTestHopperBlf(rankedDelta, socialDelta) {
+// windows: [start, end] FILETIMEs (BigInt) for each hopper, as Bungie dated their weekend playlists.
+function buildTestHopperBlf(rankedDelta, socialDelta, windows) {
     const bits = [];
     const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
     const pushStr = (s) => { for (let i = 0; i < s.length; i++) pushBits(s.charCodeAt(i), 8); pushBits(0, 8); };
     const pushZeroBits = (n) => { for (let i = 0; i < n; i++) bits.push(0); };
-    const pushHopper = (name, id, hopperType, delta) => {
+    const pushHopper = (name, id, hopperType, delta, [start, end]) => {
         pushStr(name);
         pushZeroBits(160); // game_set_hash
         pushBits(id, 16);  // hopper_identifier
@@ -37,7 +38,8 @@ function buildTestHopperBlf(rankedDelta, socialDelta) {
         pushBits(1, 6);    // sort_key
         pushBits(1, 5);    // image_index
         pushBits(1, 16);   // xlast_index
-        pushZeroBits(64 + 64 + 32 + 17 * 4);
+        for (const t of [start, end]) { pushBits(Number(t >> 32n), 32); pushBits(Number(t & 0xffffffffn), 32); }
+        pushZeroBits(32 + 17 * 4);
         pushBits(0, 4); pushBits(3, 4); // party size 1..4
         pushBits(0, 4);    // hopper_access_bit = -1
         pushBits(2, 2);    // account_type_access
@@ -66,8 +68,8 @@ function buildTestHopperBlf(rankedDelta, socialDelta) {
     pushBits(1, 3); // 1 category
     pushBits(1, 16); pushBits(0, 6); pushStr('Ranked');
     pushBits(2, 6); // 2 hoppers
-    pushHopper('Team Slayer', 101, 3, rankedDelta);
-    pushHopper('Social Slayer', 201, 2, socialDelta);
+    pushHopper('Team Slayer', 101, 3, rankedDelta, windows[0]);
+    pushHopper('Social Slayer', 201, 2, socialDelta, windows[1]);
     const payload = Buffer.alloc(Math.ceil(bits.length / 8));
     for (let i = 0; i < bits.length; i++)
         if (bits[i]) payload[i >> 3] |= 1 << (7 - (i & 7));
@@ -102,7 +104,11 @@ function buildTestManifestBlf(paths) {
     return Buffer.concat([blf, onfm, eof]);
 }
 
-fs.writeFileSync(path.join(storageDir, 'default_hoppers', 'matchmaking_hopper_011.bin'), buildTestHopperBlf(10, 10));
+// Bungie's last two weekends in the test file: Thursday 18:00 to Monday 09:00 UTC, 2 and 9 September 2010
+const filetime = (iso) => BigInt(Date.parse(iso)) * 10000n + 116444736000000000n;
+const testWindows = [[filetime('2010-09-02T18:00:00Z'), filetime('2010-09-06T09:00:00Z')],
+    [filetime('2010-09-09T18:00:00Z'), filetime('2010-09-13T09:00:00Z')]];
+fs.writeFileSync(path.join(storageDir, 'default_hoppers', 'matchmaking_hopper_011.bin'), buildTestHopperBlf(10, 10, testWindows));
 fs.writeFileSync(path.join(storageDir, 'default_hoppers', 'manifest_001.bin'),
     buildTestManifestBlf(['/default_hoppers/matchmaking_hopper_011.bin', '/default_hoppers/network_configuration_125.bin']));
 
@@ -1188,7 +1194,8 @@ async function main() {
     assert.strictEqual(st, 413, 'rejects recording over 1.5 MB');
 
     // high-skill matchmaking: title storage widens ranked maximum_skill_level_match_delta from 10 to 50 and strips
-    // matchmaking_hopper_011.bin from manifest_001.bin so clients do not reject the widened file against the old hash
+    // matchmaking_hopper_011.bin from manifest_001.bin so clients do not reject the widened file against the old hash;
+    // the weekend rotation moves each dated playlist on by whole two-week turns to its current or next weekend
     {
         const rawStorageBytes = (req) => new Promise((resolve, reject) => {
             const s = net.connect(STORAGE, '127.0.0.1', () => s.write(req));
@@ -1211,8 +1218,16 @@ async function main() {
 
         const hop = await rawStorageBytes('GET /storage/title/tracked/11855/default_hoppers/matchmaking_hopper_011.bin HTTP/1.0\r\n\r\n');
         assert.ok(hop.head.startsWith('HTTP/1.1 200'), hop.head);
-        const expected = buildTestHopperBlf(50, 10);
-        assert.deepStrictEqual(hop.body, expected, 'ranked hopper deltas widened to 50; social hopper & all other bits untouched');
+        const now = filetime(new Date().toISOString()), turn = 2n * 7n * 24n * 3600n * 10000000n;
+        const rolled = testWindows.map(([s, e]) => [s + ((now - e) / turn + 1n) * turn, e + ((now - e) / turn + 1n) * turn]);
+        for (const [s, e] of rolled) {
+            assert.ok(e > now && e - turn <= now, 'each window is its current or next turn');
+            assert.strictEqual(new Date(Number((s - 116444736000000000n) / 10000n)).toISOString().slice(11, 16), '18:00');
+        }
+        assert.ok(rolled[0][0] !== rolled[1][0] && (rolled[1][0] - rolled[0][0] === turn / 2n || rolled[0][0] - rolled[1][0] === turn / 2n),
+            'the two playlists keep alternating weekends');
+        const expected = buildTestHopperBlf(50, 10, rolled);
+        assert.deepStrictEqual(hop.body, expected, 'ranked hopper deltas widened to 50, windows rolled on; all other bits untouched');
     }
 
     // high-skill matchmaking search: a skill 48 player searching against lower-skill and equal-skill sessions prefers
