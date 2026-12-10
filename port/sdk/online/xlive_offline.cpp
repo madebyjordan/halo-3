@@ -1713,9 +1713,22 @@ PORT_MS_ABI int port_spa_image_get(unsigned int image_id, const void **out_data,
     return 1;
 }
 
-// Each achievement newly earned is recorded with the time; those already earned stay as they were. Ids the SPA does
-// not have are refused (ERROR_INVALID_PARAMETER), as XAM refuses them; nothing is recorded then. A guest earns none: it
-// has no profile to keep them in.
+// Each achievement newly earned is recorded with the time; those already earned stay as they were. An id is kept when
+// the SPA has it or the game knows it (online_achievement_id_is_known): Title Update 2 grants 79, and without the ODST
+// disc-2 SPA the list here has the disc's 49, so Lightswitch and 7 on 7 (no map pack needed) were refused, and with
+// them every other achievement of the same write (a rank achievement granted in the same frame was then lost for
+// good). An id neither knows is skipped on its own; ERROR_INVALID_PARAMETER only when nothing could be kept. A guest
+// earns none: it has no profile to keep them in.
+extern "C" bool online_achievement_id_is_known(unsigned long id); // tu/networkinglibxbox/online_achievements.cpp
+
+namespace {
+// Under the lock: whether an achievement id may be recorded (see XUserWriteAchievements).
+bool achievement_id_usable(bool known_ids, DWORD id)
+{
+    return !known_ids || spa_has_achievement(id) || online_achievement_id_is_known(id);
+}
+} // namespace
+
 DWORD XUserWriteAchievements(DWORD dwNumAchievements, const XUSER_ACHIEVEMENT *pAchievements, PXOVERLAPPED pOverlapped)
 {
     if (dwNumAchievements == 0 || pAchievements == 0)
@@ -1723,12 +1736,15 @@ DWORD XUserWriteAchievements(DWORD dwNumAchievements, const XUSER_ACHIEVEMENT *p
     DWORD result = ERROR_SUCCESS;
     lock_enter(&g_lock);
     const bool known_ids = spa_get().achievement_count != 0;
+    DWORD usable = 0;
     for (DWORD i = 0; i < dwNumAchievements && result == ERROR_SUCCESS; i++) {
         if (pAchievements[i].dwUserIndex >= XUSER_MAX_COUNT || !port_profile_signed_in(pAchievements[i].dwUserIndex))
             result = ERROR_NOT_LOGGED_ON;
-        else if (known_ids && !spa_has_achievement(pAchievements[i].dwAchievementId))
-            result = ERROR_INVALID_PARAMETER;
+        else if (achievement_id_usable(known_ids, pAchievements[i].dwAchievementId))
+            usable++;
     }
+    if (result == ERROR_SUCCESS && usable == 0)
+        result = ERROR_INVALID_PARAMETER;
     DWORD earned_by = 0; // a bit per user who earned one
     // the achievements newly earned, in order: one Achievement Unlocked toast each (guide_ingame.h), as the console
     // shows every one of a write, posted once the lock is released (Halo 3 writes one user's at a time: all those it
@@ -1739,6 +1755,14 @@ DWORD XUserWriteAchievements(DWORD dwNumAchievements, const XUSER_ACHIEVEMENT *p
     GetSystemTimeAsFileTime(&now);
     for (DWORD i = 0; i < dwNumAchievements && result == ERROR_SUCCESS; i++) {
         const DWORD user_index = pAchievements[i].dwUserIndex, id = pAchievements[i].dwAchievementId;
+        if (!achievement_id_usable(known_ids, id)) {
+            if (trace_on()) {
+                s_trace_line line;
+                line.add("achievements: user ").number(user_index).add(" skipped unknown ").hex(id);
+                line.write();
+            }
+            continue;
+        }
         s_achievements *table = achievements_load(user_index);
         if (table->store == _store_guest || achievement_record_find(table, id) != 0)
             continue; // a guest earns none (it has no profile); one earned already stays as it was

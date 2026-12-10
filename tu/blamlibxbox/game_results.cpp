@@ -1628,7 +1628,10 @@ static __forceinline e_achievement operator++(e_achievement &achievement, int)
 
 static __forceinline void game_results_apply_achievement_update(long player_index, const s_game_results_statistic *update)
 {
-    for (e_achievement achievement = _achievement_landfall; achievement < k_number_of_achievements; achievement++)
+    // TU2 still sends the 49 original achievements in a results update (statistics_49; 0x82257768 compares with
+    // 0x31). Running to k_number_of_achievements (79 since TU2) read 30 entries past it, into the damage statistics,
+    // and granted map-pack and Vidmaster achievements to players who joined a match but never earned them.
+    for (e_achievement achievement = _achievement_landfall; achievement < 49; achievement++)
     {
         if (update[achievement].flag && update[achievement].value)
             game_results_grant_achievement_to_owner(player_index, achievement);
