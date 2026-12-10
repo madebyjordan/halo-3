@@ -25,6 +25,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_TAG: ${{ inputs.tag }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
         run: |
           python3 - <<'PY'
           import json
@@ -45,18 +46,28 @@ jobs:
           token = os.environ["GITHUB_TOKEN"]
           event_name = os.environ["EVENT_NAME"]
           tag = (os.environ.get("INPUT_TAG") or "").strip()
+          public_repo = (os.environ.get("REPO_PRIVATE") or "").lower() != "true"
+
+          # Announced: a finished release (vX.Y.Z), and a public beta build (pre-release vX.Y.Z-beta.N)
+          # published in a public repository. Never a draft, nor a build of any other line.
+          RELEASE_TAG = r"v?[0-9]+\.[0-9]+\.[0-9]+"
+          BETA_TAG = r"v?[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+"
+
+          def kind_of(rel, tag):
+              if rel.get("draft"):
+                  return None
+              if not rel.get("prerelease") and re.fullmatch(RELEASE_TAG, tag or ""):
+                  return "release"
+              if rel.get("prerelease") and public_repo and re.fullmatch(BETA_TAG, tag or ""):
+                  return "beta"
+              return None
 
           if event_name == "release":
               with open(os.environ["GITHUB_EVENT_PATH"], "r", encoding="utf-8") as f:
                   rel = json.load(f).get("release") or {}
-              if rel.get("draft"):
-                  print("Draft release; skipping.")
-                  sys.exit(0)
               tag = rel.get("tag_name") or tag
-              # Only a finished release is announced: never a pre-release, and never a beta build
-              # (tagged vX.Y.Z-<line>.N), whatever repository it was published in.
-              if rel.get("prerelease") or not re.fullmatch(r"v?[0-9]+\.[0-9]+\.[0-9]+", tag or ""):
-                  print(f"{tag or 'untagged'} is not a release for everyone; skipping.")
+              if not kind_of(rel, tag):
+                  print(f"{tag or 'untagged'} is not a release or a public beta build; skipping.")
                   sys.exit(0)
 
           api_url = (
@@ -73,13 +84,16 @@ jobs:
           )
           with urllib.request.urlopen(req, timeout=20) as resp:
               rel = json.loads(resp.read().decode("utf-8"))
-          if rel.get("draft") or rel.get("prerelease") or not re.fullmatch(
-                  r"v?[0-9]+\.[0-9]+\.[0-9]+", rel.get("tag_name") or ""):
-              print(f"{rel.get('tag_name') or 'untagged'} is not a release for everyone; skipping.")
+          kind = kind_of(rel, rel.get("tag_name"))
+          if not kind:
+              print(f"{rel.get('tag_name') or 'untagged'} is not a release or a public beta build; skipping.")
               sys.exit(0)
+          beta = kind == "beta"
 
           tag_name = rel.get("tag_name") or tag or "release"
           title = (rel.get("name") or f"Halo 3 Reloaded {tag_name}").strip()
+          if beta:
+              title = f"Halo 3 Reloaded beta {tag_name}"
           html_url = rel.get("html_url") or f"https://github.com/{repo}/releases"
           body = (rel.get("body") or "").replace("\r\n", "\n").strip()
 
@@ -100,6 +114,12 @@ jobs:
 
           if not body:
               body = f"New release **{tag_name}** is now available on GitHub."
+
+          if beta:
+              body = ("**New beta build.** To play it, choose **Beta** in the launcher: in the Version box "
+                      "on Windows, or the Release | Beta switch on Linux. Beta players match with other "
+                      "beta players only.\n\n"
+                      "**What's new**\n" + body)
 
           if len(body) > 3900:
               body = body[:3850].rstrip() + f"\n\n… [Read full release notes]({html_url})"
@@ -126,7 +146,7 @@ jobs:
               "title": title,
               "url": html_url,
               "description": body,
-              "color": 0x4CAF50,
+              "color": 0xFF9800 if beta else 0x4CAF50,
               "fields": fields,
               "footer": {"text": f"{repo} • {tag_name}"},
           }
@@ -134,7 +154,7 @@ jobs:
               embed["timestamp"] = rel["published_at"]
 
           payload = {
-              "username": "Halo 3 Releases",
+              "username": "Halo 3 Reloaded Beta" if beta else "Halo 3 Releases",
               "embeds": [embed],
           }
 
