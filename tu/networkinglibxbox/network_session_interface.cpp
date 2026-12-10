@@ -2687,7 +2687,7 @@ static __forceinline bool nsi_game_variant_has_teams(const c_game_variant *game_
 static __forceinline void nsi_get_build_identifiers(long *executable_type, long *executable_version, long *compatible_version)
 {
   *executable_type = 5;
-  *executable_version = 0x2e4f;
+  *executable_version = 12070; // TU2 (11855 was TU0: a TU2 lobby then looked incompatible to TU2 friends)
   *compatible_version = k_network_compatible_version;
 }
 static __forceinline void nsi_game_engine_get_timer(long *timer_type, long *timer_seconds)

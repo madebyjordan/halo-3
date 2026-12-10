@@ -1999,7 +1999,7 @@ void c_network_session::check_to_send_peer_join_request(void)
         memset(&message, 0, sizeof(message));
         message.message_type = 7;
         message.compatible_version = k_network_compatible_version;
-        message.unknown = 0x2e4f;
+        message.unknown = 12070; // current_network_version: TU2 is 12070 (11855 here was TU0 and made every TU2 host refuse the join)
         managed_session_get_id(m_managed_session_index, &message.identifier);
         message.join_request = m_local_state_data.peer_joining.join_request;
         m_message_gateway->send_message_directed(
