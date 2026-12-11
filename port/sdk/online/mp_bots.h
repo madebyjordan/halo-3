@@ -12,6 +12,8 @@ bool port_is_virtual_bot_address(const void *secure_address);
 bool port_is_virtual_bot_machine_id(const void *machine_identifier);
 bool port_is_virtual_bot_player_id(const void *player_identifier);
 bool port_is_virtual_bot_xuid(unsigned __int64 xuid);
+// The gamertag the lobby or the match names `xuid` with (people and bots), UTF-8 into out; false when neither does.
+bool port_session_player_gamertag(unsigned __int64 xuid, char *out, unsigned int size);
 
 // Session helpers (called from tu/networkinglibxbox/).
 bool port_session_has_virtual_bots(const void *network_session);

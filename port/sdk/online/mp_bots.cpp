@@ -145,6 +145,7 @@ extern __declspec(thread) chud_scripting_globals_tls *g_chud_scripting_globals;
 #include "networking/session/network_session_membership.h"
 #include "networking/session/network_session_parameters.h"
 #include "networking/session/network_session.h"
+#include "networking/logic/life_cycle/life_cycle_globals_types.h"
 #include "networking/network_time_types.h"
 #include "scenario/scenario_access.h"
 #include "structures/structure_bsp_tag.h"
@@ -6697,6 +6698,59 @@ extern "C" bool port_is_virtual_bot_player_id(const void *player_identifier)
 extern "C" bool port_is_virtual_bot_xuid(unsigned __int64 xuid)
 {
     return (xuid & k_bot_xuid_mask) == k_bot_xuid_base && (xuid & 0xFFFFULL) != 0;
+}
+
+// The gamer card's name for a player who is not on this console (guide_ui.cpp, XShowGamerCardUI): this console holds
+// only its own players' profiles, but the lobby and the match's group session name every player in them, people and
+// bots alike, so a bot's card reads like anyone else's. UTF-8 into out (at most size bytes, ended); false when the
+// player is in neither session. Run on the game's thread, as the title's call is.
+static bool session_player_gamertag(const c_network_session *session, unsigned __int64 xuid, char *out,
+                                    unsigned int size)
+{
+    if (!session || session->disconnected())
+        return false;
+    const c_network_session_membership *membership = session->get_session_membership();
+    if (!membership || !membership->has_membership())
+        return false;
+    for (long p = membership->get_first_player(); p != -1; p = membership->get_next_player(p)) {
+        const s_network_session_player *pl = membership->get_player(p);
+        if (!pl || membership->get_player_xuid(p) != xuid)
+            continue;
+        const wchar_t *name = pl->configuration.host.name[0] != 0 ? pl->configuration.host.name
+                                                                   : pl->configuration.client.name;
+        unsigned int n = 0;
+        for (int i = 0; i < 16 && name[i] != 0; i++) {
+            const unsigned int c = (unsigned int)(unsigned short)name[i];
+            const unsigned int len = c < 0x80 ? 1 : c < 0x800 ? 2 : 3;
+            if (n + len >= size)
+                break;
+            if (len == 1) {
+                out[n++] = (char)c;
+            } else if (len == 2) {
+                out[n++] = (char)(0xC0 | (c >> 6));
+                out[n++] = (char)(0x80 | (c & 0x3F));
+            } else {
+                out[n++] = (char)(0xE0 | (c >> 12));
+                out[n++] = (char)(0x80 | ((c >> 6) & 0x3F));
+                out[n++] = (char)(0x80 | (c & 0x3F));
+            }
+        }
+        out[n] = 0;
+        return n != 0;
+    }
+    return false;
+}
+
+extern "C" bool port_session_player_gamertag(unsigned __int64 xuid, char *out, unsigned int size)
+{
+    if (!out || size == 0 || xuid == 0)
+        return false;
+    out[0] = 0;
+    const s_life_cycle_globals *life_cycle = network_life_cycle_globals_get();
+    if (!life_cycle->initialized)
+        return false;
+    return session_player_gamertag(life_cycle->manager.m_group_session, xuid, out, size) ||
+           session_player_gamertag(life_cycle->manager.m_active_squad_session, xuid, out, size);
 }
 
 extern "C" bool port_session_has_virtual_bots(const void *network_session)

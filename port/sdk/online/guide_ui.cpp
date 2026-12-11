@@ -18,6 +18,7 @@
 #include "../xam/guide.h"
 #include "../xam/xam_profile.h"
 #include "../xam/xam_ui.h"
+#include "mp_bots.h"
 
 // The message box's flags and result (xbox.h; the clean-room headers declare only what the game calls, which is not
 // this, and the XDK's declare it).
@@ -157,7 +158,7 @@ DWORD wait_for(XOVERLAPPED *overlapped)
     return (DWORD)overlapped->InternalLow;
 }
 
-DWORD show_blade(DWORD user_index, int blade, XUID xuid)
+DWORD show_blade(DWORD user_index, int blade, XUID xuid, const char *name = 0)
 {
     const DWORD user = call_user(user_index);
     if (user == XUSER_MAX_COUNT)
@@ -170,6 +171,8 @@ DWORD show_blade(DWORD user_index, int blade, XUID xuid)
     request.user = user;
     request.blade = blade;
     request.xuid = xuid;
+    if (name)
+        strncpy(request.text, name, sizeof(request.text) - 1);
     return guide_open(&request);
 }
 
@@ -373,7 +376,10 @@ DWORD XShowGamerCardUI(DWORD dwUserIndex, XUID XuidPlayer)
     const unsigned int high = (unsigned int)(XuidPlayer >> 48);
     if ((high & 0xf) == 9 && (high & 0xc0) != 0)
         return ERROR_INVALID_PARAMETER;
-    return show_blade(dwUserIndex, GUIDE_BLADE_GAMERCARD, XuidPlayer);
+    // A player not on this console is named as the lobby or the match names them (guide.c shows request.text)
+    char name[GUIDE_LABEL];
+    return show_blade(dwUserIndex, GUIDE_BLADE_GAMERCARD, XuidPlayer,
+                      port_session_player_gamertag(XuidPlayer, name, sizeof(name)) ? name : 0);
 }
 
 DWORD XShowPlayerReviewUI(DWORD dwUserIndex, XUID XuidFeedbackTarget)

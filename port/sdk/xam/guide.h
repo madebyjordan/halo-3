@@ -186,7 +186,8 @@ struct guide_request {
     void (PORT_MS_ABI *done)(guide_request *request, int result, unsigned int value);
     void *context;                    // the caller's
     guide_device devices[GUIDE_DEVICES];
-    // GUIDE_KIND_MESSAGE_BOX (UTF-8), and the title of any request
+    // GUIDE_KIND_MESSAGE_BOX (UTF-8), and the title of any request; GUIDE_BLADE_GAMERCARD's text: the player's
+    // gamertag when they are not on this console and a session names them (or empty)
     char title[GUIDE_LABEL];
     char text[GUIDE_TEXT];
     char buttons[GUIDE_BUTTONS][GUIDE_LABEL];

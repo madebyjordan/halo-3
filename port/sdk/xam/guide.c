@@ -1339,6 +1339,8 @@ static void blade_text(int pane_index, int blade, guide_view_pane *view)
         char name[GUIDE_LABEL] = "Unknown gamer";
         if (user >= 0)
             user_name((unsigned long)user, name);
+        else if (blade == GUIDE_BLADE_GAMERCARD && request->text[0] != 0)
+            copy(name, GUIDE_LABEL, request->text);
         copy(view->body, GUIDE_TEXT, "Gamertag: ");
         append(view->body, GUIDE_TEXT, name);
         append(view->body, GUIDE_TEXT, "\nXUID: ");
