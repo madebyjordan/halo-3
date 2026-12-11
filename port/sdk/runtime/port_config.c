@@ -62,6 +62,7 @@ static const char *const k_renderers[] = { "auto", "vulkan", "d3d12", 0 };
 static const char *const k_draw_distances[] = { "1", "2", "4", 0 };
 static const char *const k_anisotropies[] = { "0", "4", "8", "16", 0 };
 static const char *const k_antialiasings[] = { "off", "fxaa", "smaa", 0 };
+static const char *const k_aspect_ratios[] = { "auto", "16:9", "16:10", "21:9", 0 };
 static const char *const k_shadow_resolutions[] = { "512", "1024", "2048", 0 };
 static const char *const k_bot_backfill_modes[] = { "normal", "delay", "off", 0 };
 static const char *const k_bot_telemetry_modes[] = { "off", "summary", "full", 0 };
@@ -82,6 +83,9 @@ typedef struct {
 static const config_setting k_settings[PORT_SETTING_COUNT] = {
     { k_section_display, "window_mode", "HALO3_WINDOW_MODE", k_kind_choice, 1, 0, 0, k_window_modes, "fullscreen",
       "windowed, borderless (no frame, filling the screen's work area) or fullscreen" },
+    { k_section_display, "aspect_ratio", "HALO3_ASPECT_RATIO", k_kind_choice, 1, 0, 0, k_aspect_ratios, "auto",
+      "the shape of the Resolution presets in the Settings menu: auto (match your display), 16:9, 16:10, or 21:9\n"
+      "(ultrawide). The game draws at whatever resolution is set" },
     { k_section_display, "resolution", "HALO3_RESOLUTION", k_kind_resolution, 1, 0, 0, 0, "native",
       "native (the game's own 1152x640, shown 16:9; res_scale applies) or the size the game renders at:\n"
       "1280x720, 1920x1080, 2560x1440, 3840x2160, ultrawide 2560x1080 or 3440x1440, ... (res_scale is then 1)" },
@@ -199,7 +203,7 @@ static int exported(int setting)
 {
     return k_settings[setting].section < k_section_input && setting != PORT_SETTING_HD_TEXT &&
            setting != PORT_SETTING_DRAW_DISTANCE && setting != PORT_SETTING_ANISOTROPY &&
-           setting != PORT_SETTING_ANTIALIASING &&
+           setting != PORT_SETTING_ANTIALIASING && setting != PORT_SETTING_ASPECT_RATIO &&
            setting != PORT_SETTING_SHADOW_RES && setting != PORT_SETTING_SPLITSCREEN_QUALITY &&
            setting != PORT_SETTING_SPLITSCREEN_SYMMETRIC_HUD && setting != PORT_SETTING_FIELD_OF_VIEW &&
            setting != PORT_SETTING_CROSSHAIR_POSITION && setting != PORT_SETTING_MIC_DEVICE &&

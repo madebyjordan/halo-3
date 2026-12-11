@@ -9,13 +9,16 @@
 static xhv_voice_device g_mic_devices[XHV_VOICE_MAX_DEVICES];
 static unsigned g_mic_device_count;
 
-static const port_setting_descriptor k_display_rows[] = {
+// The Resolution row (k_display_rows[k_resolution_row]) lists presets of the shape Aspect Ratio picks (from Summer's
+// halo-3 port, v0.10.0): refresh_resolutions fills it when the Display card opens and when Aspect Ratio changes.
+enum { k_resolution_row = 2 };
+static port_setting_descriptor k_display_rows[] = {
     { PORT_SETTING_WINDOW_MODE, "Window Mode", "Windowed, borderless (no frame, over the work area) or fullscreen.",
       { "windowed", "borderless", "fullscreen" }, { "Windowed", "Borderless", "Fullscreen" } },
-    { PORT_SETTING_RESOLUTION, "Resolution", "The size the game renders at. 21:9 widens the view; menus and HUD stay 16:9.",
-      { "native", "1280x720", "1920x1080", "2560x1440", "3840x2160", "2560x1080", "3440x1440" },
-      { "Native (1152x640)", "720p (1280x720)", "1080p (1920x1080)", "1440p (2560x1440)", "4K (3840x2160)",
-        "21:9 (2560x1080)", "21:9 (3440x1440)" } },
+    { PORT_SETTING_ASPECT_RATIO, "Aspect Ratio", "The shape of the Resolution presets: Auto matches your display, or choose 16:9, 16:10 or 21:9 ultrawide.",
+      { "auto", "16:9", "16:10", "21:9" }, { "Auto (Display)", "16:9", "16:10", "21:9 (Ultrawide)" } },
+    { PORT_SETTING_RESOLUTION, "Resolution", "The size the game renders at. Wider than 16:9 widens the view; menus and HUD stay 16:9.",
+      { "native" }, { "Original (1152x640)" } },
     { PORT_SETTING_FPS_CAP, "FPS Cap", "Frames a second. Above 30 the frames between the game's ticks are blended.",
       { "30", "60", "120", "144", "240", "0" }, { "30", "60", "120", "144", "240", "Uncapped" } },
     { PORT_SETTING_VSYNC, "VSync", "Waits for the display's refresh. Auto: on at 30 FPS, off above.",
@@ -132,6 +135,127 @@ static const port_settings_category k_categories[] = {
     // Not in the Settings list: Game Controls' Keyboard & Mouse view (LB / RB, or Q / E, switch the views).
     { "Game Controls", "Mouse look, crouch behavior and key bindings.", k_kbm_rows, ROW_COUNT(k_kbm_rows), 1 },
 };
+
+static int resolution_supported(unsigned long w, unsigned long h)
+{
+    // custom render targets are halved by MSAA and split-screen and must fit the game's address space
+    return w >= 640 && w <= 7680 && h >= 360 && h <= 4320 && !(w & 1) && !(h & 1) && w * h <= 5120ul * 2160;
+}
+
+// The even width of a `tier`-pixel-high frame of shape w:h.
+static unsigned resolution_tier_width(unsigned w, unsigned h, unsigned tier)
+{
+    if (!w || !h) { w = 16; h = 9; }
+    unsigned long long pairs = ((unsigned long long)tier * w + h) / (2ull * h);
+    return pairs <= 3840 ? (unsigned)pairs * 2 : 0;
+}
+
+static unsigned aspect_ratio_width(unsigned display_w, unsigned display_h, const char *aspect, unsigned tier)
+{
+    if (same_text(aspect, "16:9")) return resolution_tier_width(16, 9, tier);
+    if (same_text(aspect, "16:10")) return resolution_tier_width(16, 10, tier);
+    if (same_text(aspect, "21:9")) return tier == 1440 ? 3440 : resolution_tier_width(64, 27, tier);
+    return resolution_tier_width(display_w, display_h, tier);
+}
+
+static unsigned resolution_height(const char *value)
+{
+    while (*value && *value != 'x') value++;
+    if (*value != 'x') return 0;
+    unsigned h = 0;
+    for (value++; *value >= '0' && *value <= '9'; value++) h = h * 10 + (unsigned)(*value - '0');
+    return h;
+}
+
+static char g_resolution_values[PORT_SETTING_VALUES][24];
+static char g_resolution_names[PORT_SETTING_VALUES][48];
+
+// One more Resolution preset, w x h, unless unsupported or listed already. exact: the display's own size.
+static void add_resolution(int *count, unsigned w, unsigned h, int exact)
+{
+    if (*count >= PORT_SETTING_VALUES - 1 || !resolution_supported(w, h)) return; // (room kept for a custom one)
+    char *value = g_resolution_values[*count], *name = g_resolution_names[*count];
+    value[0] = 0;
+    append_number(value, sizeof(g_resolution_values[0]), w);
+    append(value, sizeof(g_resolution_values[0]), "x");
+    append_number(value, sizeof(g_resolution_values[0]), h);
+    for (int i = 0; i < *count; ++i)
+        if (same_text(g_resolution_values[i], value)) return;
+    name[0] = 0;
+    if (exact) append(name, sizeof(g_resolution_names[0]), "Native Display");
+    else if (w == 3840 && h == 2160) append(name, sizeof(g_resolution_names[0]), "4K");
+    else {
+        append_number(name, sizeof(g_resolution_names[0]), h);
+        append(name, sizeof(g_resolution_names[0]), "p");
+    }
+    append(name, sizeof(g_resolution_names[0]), " (");
+    append(name, sizeof(g_resolution_names[0]), value);
+    append(name, sizeof(g_resolution_names[0]), ")");
+    ++*count;
+}
+
+static void refresh_resolutions(void)
+{
+    static const unsigned tiers[] = { 540, 720, 900, 1080, 1440, 2160 };
+    port_setting_descriptor *row = &k_display_rows[k_resolution_row];
+    port_display_mode mode = { 0, 0, 0 };
+    port_config_host_display_mode(&mode);
+    char aspect[PORT_CONFIG_VALUE], current[PORT_CONFIG_VALUE];
+    port_config_value(PORT_SETTING_ASPECT_RATIO, aspect, sizeof(aspect));
+    port_config_value(PORT_SETTING_RESOLUTION, current, sizeof(current));
+    const int is_auto = !aspect[0] || same_text(aspect, "auto");
+    copy(g_resolution_values[0], sizeof(g_resolution_values[0]), "native");
+    copy(g_resolution_names[0], sizeof(g_resolution_names[0]), "Original (1152x640)");
+    int count = 1;
+    for (unsigned i = 0; i < sizeof(tiers) / sizeof(tiers[0]); ++i) {
+        if (same_text(aspect, "16:10") && tiers[i] == 900)
+            add_resolution(&count, 1280, 800, 0);
+        add_resolution(&count, aspect_ratio_width(mode.width, mode.height, aspect, tiers[i]), tiers[i], 0);
+    }
+    if (is_auto)
+        add_resolution(&count, mode.width, mode.height, 1);
+    int listed = 0;
+    for (int i = 0; i < count; ++i)
+        listed |= same_text(g_resolution_values[i], current);
+    if (!listed && current[0] && text_length(current) < sizeof(g_resolution_values[0])) {
+        copy(g_resolution_values[count], sizeof(g_resolution_values[0]), current);
+        copy(g_resolution_names[count], sizeof(g_resolution_names[0]), "Custom (");
+        append(g_resolution_names[count], sizeof(g_resolution_names[0]), current);
+        append(g_resolution_names[count], sizeof(g_resolution_names[0]), ")");
+        ++count;
+    }
+    for (int i = 0; i < count; ++i) {
+        row->values[i] = g_resolution_values[i];
+        row->names[i] = g_resolution_names[i];
+    }
+    row->values[count] = 0;
+}
+
+// Aspect Ratio: the new shape, and the resolution of that shape at the same height when there is one.
+static int aspect_ratio_step(const char *next_aspect)
+{
+    int changed = port_config_set(PORT_SETTING_ASPECT_RATIO, next_aspect) > 0;
+    if (!port_config_locked(PORT_SETTING_RESOLUTION)) {
+        char current[PORT_CONFIG_VALUE];
+        port_config_value(PORT_SETTING_RESOLUTION, current, sizeof(current));
+        port_display_mode mode = { 0, 0, 0 };
+        port_config_host_display_mode(&mode);
+        unsigned height = resolution_height(current);
+        if (height != 0) { // (the game's own 1152x640 stays as it is)
+            const unsigned width = aspect_ratio_width(mode.width, mode.height, next_aspect, height);
+            if (resolution_supported(width, height)) {
+                char next[24];
+                next[0] = 0;
+                append_number(next, sizeof(next), width);
+                append(next, sizeof(next), "x");
+                append_number(next, sizeof(next), height);
+                changed |= port_config_set(PORT_SETTING_RESOLUTION, next) > 0;
+            }
+        }
+    }
+    refresh_resolutions();
+    return changed;
+}
 
 PORT_MS_ABI const port_settings_category *port_settings_categories(int *count)
 {
@@ -346,7 +470,12 @@ static int setting_step(const port_setting_descriptor *row, int step)
     const int next = index < 0 ? (step > 0 ? 0 : count - 1) : ((index + step) % count + count) % count;
     if (setting == PORT_SETTING_KBM_PRESET)
         return port_config_apply_kbm_preset(port_kbm_preset_of(row->values[next], text_length(row->values[next])));
-    return port_config_set(setting, row->values[next]) > 0;
+    if (setting == PORT_SETTING_ASPECT_RATIO)
+        return aspect_ratio_step(row->values[next]);
+    const int changed = port_config_set(setting, row->values[next]) > 0;
+    if (setting == PORT_SETTING_RESOLUTION)
+        refresh_resolutions(); // (a custom size stepped away from leaves the list)
+    return changed;
 }
 
 // A setting's row: its value, whether it can change and why not, what it does.
@@ -435,6 +564,8 @@ PORT_MS_ABI int port_settings_row_count(int category)
 PORT_MS_ABI void port_settings_prepare(int category)
 {
     const port_settings_category *c = &k_categories[category];
+    if (c->rows == k_display_rows)
+        refresh_resolutions();
     for (int i = 0; i < c->row_count; ++i)
         if (c->rows[i].setting == PORT_SETTING_MIC_DEVICE)
             g_mic_device_count = xhv_voice_devices(g_mic_devices, XHV_VOICE_MAX_DEVICES);
@@ -504,6 +635,7 @@ PORT_MS_ABI void port_settings_reset_defaults(void)
             }
         }
     }
+    refresh_resolutions();
     if (changed) port_config_save();
 }
 

@@ -59,6 +59,9 @@ enum { k_number_of_users = 4 };
 #include "text/font_cache_types.h"
 #include "text/draw_string_types.h"
 #include "text/rasterizer_draw_string_types.h"
+#if !defined(_XBOX) || defined(__clang__)
+#include "port_cui_canvas.h"
+#endif
 #include "interface/user_interface_text_types.h"
 #include "interface/controller_inline.h"
 #include "interface/user_interface_text_character_types.h"
@@ -1147,6 +1150,9 @@ static const wchar_t *rebrand_xbox_live_text(const wchar_t *src, wchar_t *dst, l
 // @address 0x4a9f00 user_interface_text_render
 extern "C" void user_interface_text_render(const s_user_interface_text_render_data *data, const rectangle2d *viewport)
 {
+#if !defined(_XBOX) || defined(__clang__)
+    port_cui_widget_scissor scissor(*viewport, port_cui_canvas(*viewport));
+#endif
     const wchar_t *raw_text = static_cast<const s_gui_text_widget_extra_large_render_data *>(data)->text;
     wchar_t rebranded_text[1024];
     const wchar_t *text = rebrand_xbox_live_text(raw_text, rebranded_text, 1024);

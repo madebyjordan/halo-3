@@ -11,7 +11,7 @@ extern "C" {
 #define PORT_SETTINGS_RESET_LABEL "Reset PC Defaults"
 #define PORT_SETTINGS_RESET_HINT "Restore PC options to their defaults. Keyboard & Mouse, in Game Controls, has its own reset."
 
-#define PORT_SETTING_VALUES 7
+#define PORT_SETTING_VALUES 12
 
 typedef struct {
     int setting;   // port_setting

@@ -4762,6 +4762,18 @@ void WINAPI D3DDevice_GetViewport(D3DDevice *pDevice, D3DVIEWPORT9 *pViewport)
     pViewport->MaxZ = v[5];
 }
 
+// The scissor rectangle and whether the test is on, for port_cui_canvas.h's port_cui_widget_scissor (from Summer's
+// halo-3 port, v0.10.0): menus clip to their canvas on a window wider than it.
+extern "C" bool port_d3d_get_scissor(D3DDevice *device, rectangle2d *rect)
+{
+    const s_device_state &state = port_of(device)->state;
+    rect->x0 = (short)state.scissor.left;
+    rect->y0 = (short)state.scissor.top;
+    rect->x1 = (short)state.scissor.right;
+    rect->y1 = (short)state.scissor.bottom;
+    return state.render_states[D3DRS_SCISSORTESTENABLE / 4] != 0;
+}
+
 void WINAPI D3DDevice_SetScissorRect(D3DDevice *pDevice, CONST RECT *pRect)
 {
     s_port_device *pd = port_of(pDevice);

@@ -37,6 +37,7 @@ extern "C" {
 // The settings: [section] key, variable, values.
 enum port_setting {
     PORT_SETTING_WINDOW_MODE,   // [display] window_mode    HALO3_WINDOW_MODE    windowed | borderless | fullscreen  (live)
+    PORT_SETTING_ASPECT_RATIO,  // [display] aspect_ratio   HALO3_ASPECT_RATIO   auto | 16:9 | 16:10 | 21:9 (the Resolution presets)
     PORT_SETTING_RESOLUTION,    // [display] resolution     HALO3_RESOLUTION     native | WxH (1920x1080, 3440x1440, ...)
     PORT_SETTING_RES_SCALE,     // [display] res_scale      HALO3_RES_SCALE      1 | 2 | 3
     PORT_SETTING_FPS_CAP,       // [display] fps_cap        HALO3_FPS            0 (uncapped) | 30..1000          (live)
