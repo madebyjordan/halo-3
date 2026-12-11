@@ -53,6 +53,7 @@ enum port_setting {
     PORT_SETTING_FIELD_OF_VIEW, // [display] field_of_view  HALO3_FOV            70 (Halo 3's own) .. 90 degrees  (live)
     PORT_SETTING_CROSSHAIR_POSITION, // [display] crosshair_position HALO3_CROSSHAIR_POSITION lowered | centered  (live)
     PORT_SETTING_AUDIO_BACKEND, // [audio]   backend        HALO3_AUDIO_BACKEND  auto | null | pulse | alsa | pipe | wasapi | winmm
+    PORT_SETTING_AUDIO_CHANNELS, // [audio]  speakers       HALO3_AUDIO_CHANNELS 2 (stereo) | 6 (5.1 surround)
     PORT_SETTING_MIC_DEVICE,    // [audio]   microphone     HALO3_MIC_DEVICE     off | default | <device id>      (live)
     PORT_SETTING_VOLUME_MASTER, // [audio]   master_volume  HALO3_VOLUME         0 (off) .. 100 (percent)         (live)
     PORT_SETTING_VOLUME_MUSIC,  // [audio]   music_volume   HALO3_MUSIC_VOLUME   0 .. 100                         (live)

@@ -69,6 +69,7 @@ static const char *const k_bot_telemetry_modes[] = { "off", "summary", "full", 0
 static const char *const k_kbm_presets[] = { "modern", "classic", 0 }; // port_kbm_preset's order
 static const char *const k_controller_aimings[] = { "original", "modern", 0 };
 static const char *const k_crosshair_positions[] = { "lowered", "centered", 0 };
+static const char *const k_audio_channels[] = { "2", "6", 0 };
 
 typedef struct {
     int section;
@@ -118,6 +119,8 @@ static const config_setting k_settings[PORT_SETTING_COUNT] = {
       "first-person crosshair position: lowered (Halo 3's own) or centered" },
     { k_section_audio, "backend", "HALO3_AUDIO_BACKEND", k_kind_text, 0, 0, 0, 0, "auto",
       "auto (the system's sound), null (no sound), pulse, alsa or pipe (Linux), wasapi or winmm (Windows)" },
+    { k_section_audio, "speakers", "HALO3_AUDIO_CHANNELS", k_kind_choice, 0, 0, 0, k_audio_channels, "2",
+      "2: stereo; 6: 5.1 surround (front, center, subwoofer and rear speakers, as the Xbox 360 mixed it)" },
     { k_section_audio, "microphone", "HALO3_MIC_DEVICE", k_kind_text, 1, 0, 0, 0, "off",
       "voice chat microphone: off (disabled), default (system default microphone), or a capture device name/ID" },
     { k_section_audio, "master_volume", "HALO3_VOLUME", k_kind_number, 1, 0, 100, 0, "100",

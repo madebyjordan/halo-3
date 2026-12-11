@@ -63,6 +63,9 @@ static const port_setting_descriptor k_gameplay_rows[] = {
 
 // The volumes have no list: they step ten percent at a time (volume_step).
 static const port_setting_descriptor k_audio_rows[] = {
+    { PORT_SETTING_AUDIO_CHANNELS, "Speakers",
+      "Stereo, or 5.1 Surround: sound from the center, subwoofer and rear speakers too, as Halo 3 mixed it on the Xbox 360.",
+      { "2", "6" }, { "Stereo", "5.1 Surround" } },
     { PORT_SETTING_VOLUME_MASTER, "Master Volume", "All of the game's sound. The volumes below are parts of it.",
       { 0 }, { 0 } },
     { PORT_SETTING_VOLUME_MUSIC, "Music", "The soundtrack.", { 0 }, { 0 } },
@@ -133,7 +136,7 @@ static const port_settings_category k_categories[] = {
     { "Display", "Window mode, output resolution and frame pacing.", k_display_rows, ROW_COUNT(k_display_rows), 0 },
     { "Graphics", "Image quality, draw distance and split-screen detail.", k_graphics_rows, ROW_COUNT(k_graphics_rows), 0 },
     { "Gameplay / HUD", "Field of view, crosshair position, controller aiming and vibration, co-op and split-screen HUD.", k_gameplay_rows, ROW_COUNT(k_gameplay_rows), 0 },
-    { "Audio", "Volume of music, dialogue, sound effects, menus and voice chat, and the microphone.", k_audio_rows, ROW_COUNT(k_audio_rows), 0 },
+    { "Audio", "Stereo or 5.1 speakers, the volume of music, dialogue, sound effects, menus and voice chat, and the microphone.", k_audio_rows, ROW_COUNT(k_audio_rows), 0 },
     { "Network", "System Link, bots and multiplayer connectivity.", k_network_rows, ROW_COUNT(k_network_rows), 0 },
     // Not in the Settings list: Game Controls' Keyboard & Mouse view (LB / RB, or Q / E, switch the views).
     { "Game Controls", "Mouse look, crouch behavior and key bindings.", k_kbm_rows, ROW_COUNT(k_kbm_rows), 1 },
