@@ -45,6 +45,7 @@ enum port_setting {
     PORT_SETTING_HD_TEXT,       // [display] hd_text        HALO3_HD_TEXT        0 | 1                            (live)
     PORT_SETTING_DRAW_DISTANCE, // [display] draw_distance  HALO3_DRAW_DISTANCE  1 | 2 | 4                        (live)
     PORT_SETTING_ANISOTROPY,    // [display] anisotropy     HALO3_ANISOTROPY     0 | 4 | 8 | 16                   (live)
+    PORT_SETTING_ANTIALIASING,  // [display] antialiasing   HALO3_AA             off | fxaa | smaa                (live)
     PORT_SETTING_SHADOW_RES,    // [display] shadow_resolution HALO3_SHADOW_RES  512 | 1024 | 2048
     PORT_SETTING_SPLITSCREEN_QUALITY, // [display] splitscreen_quality HALO3_SPLITSCREEN_QUALITY 0 | 1            (live)
     PORT_SETTING_SPLITSCREEN_SYMMETRIC_HUD, // [display] splitscreen_symmetric_hud HALO3_SPLITSCREEN_SYMMETRIC_HUD (live)
@@ -145,6 +146,7 @@ int port_config_vsync(void);        // -1 auto (on at 30 FPS, off above), 0 off,
 PORT_MS_ABI int port_config_hd_text(void);     // 0 original fonts, 1 HD fonts
 PORT_MS_ABI float port_config_draw_distance(void); // 1 original, 2 high, 4 ultra
 PORT_MS_ABI unsigned int port_config_anisotropy(void); // 0 original, 4, 8, 16
+PORT_MS_ABI unsigned int port_config_antialiasing(void); // 0 off (Halo 3's own), 1 fxaa, 2 smaa: pre-HUD, Vulkan only
 PORT_MS_ABI unsigned int port_config_shadow_resolution(void); // 512 original, 1024 high, 2048 ultra (restart)
 PORT_MS_ABI int port_config_splitscreen_full_quality(void); // 0 original console reductions, 1 full quality
 PORT_MS_ABI int port_config_splitscreen_symmetric_hud(void); // 0 retail TV overscan, 1 symmetric per viewport

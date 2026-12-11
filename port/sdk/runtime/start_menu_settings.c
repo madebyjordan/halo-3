@@ -31,6 +31,8 @@ static const port_setting_descriptor k_graphics_rows[] = {
       { "1", "2", "4" }, { "Original", "High (2x)", "Ultra (4x)" } },
     { PORT_SETTING_ANISOTROPY, "Anisotropic Filtering", "Sharpens textures viewed at oblique angles.",
       { "0", "4", "8", "16" }, { "Original", "4x", "8x", "16x" } },
+    { PORT_SETTING_ANTIALIASING, "Anti-Aliasing", "Smooths jagged 3D edges before the HUD and text are drawn.",
+      { "off", "fxaa", "smaa" }, { "Off (Original)", "FXAA", "SMAA" } },
     { PORT_SETTING_SHADOW_RES, "Shadow Resolution", "Increases dynamic shadow map resolution.",
       { "512", "1024", "2048" }, { "Original (512)", "High (1024)", "Ultra (2048)" } },
     { PORT_SETTING_SPLITSCREEN_QUALITY, "Split-Screen Quality", "Keeps full single-player graphics detail in split-screen instead of console reductions.",

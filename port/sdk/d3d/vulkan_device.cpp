@@ -2192,6 +2192,7 @@ struct s_scratch_image {
     uint32_t width, height, format;
 };
 s_scratch_image g_resolve_scratch[8];
+s_scratch_image g_aa_scratch, g_aa_edges, g_aa_weights; // port_vk_apply_antialiasing's result, SMAA edges and weights
 uint32_t g_display_gamma[4u * 257u]; // GPU_DISPLAY_GAMMA_RAMP_SIZE: header (.x the mode), table[256]
 
 // caches
@@ -6909,6 +6910,12 @@ void PORT_MS_ABI port_vulkan_device_shutdown(void)
         gpu_image_destroy(g_gpu, scratch.image);
         scratch = s_scratch_image();
     }
+    s_scratch_image *aa_slots[3] = { &g_aa_scratch, &g_aa_edges, &g_aa_weights };
+    for (int i = 0; i < 3; i++) {
+        if (aa_slots[i]->image != 0)
+            gpu_image_destroy(g_gpu, aa_slots[i]->image);
+        *aa_slots[i] = s_scratch_image();
+    }
     for (s_display_target &display : g_display_targets) {
         if (display.target != 0)
             gpu_render_target_destroy(g_gpu, display.target);
@@ -7285,6 +7292,12 @@ void PORT_MS_ABI port_vk_resize_back_buffer(unsigned int width, unsigned int hei
         if (scratch.image != 0)
             gpu_image_destroy(g_gpu, scratch.image);
         scratch = s_scratch_image();
+    }
+    s_scratch_image *aa_slots[3] = { &g_aa_scratch, &g_aa_edges, &g_aa_weights };
+    for (int i = 0; i < 3; i++) {
+        if (aa_slots[i]->image != 0)
+            gpu_image_destroy(g_gpu, aa_slots[i]->image);
+        *aa_slots[i] = s_scratch_image();
     }
     if (g_gather_scratch != 0) {
         gpu_image_destroy(g_gpu, g_gather_scratch);
@@ -16889,6 +16902,125 @@ int PORT_MS_ABI port_vulkan_dispatch_explicit_compute(const s_port_vk_compute_di
     }
     return record_compute(shader_index, dispatch->groups_x, dispatch->groups_y, dispatch->groups_z, 0, {}, 0, 0, 0,
                           dispatch) ? 1 : 0;
+}
+
+// Pre-HUD anti-aliasing (FXAA / SMAA), from Summer's port (summers-aaron/halo-3 v0.10.0).
+static s_gpu_image *ensure_aa_image(s_scratch_image *slot, uint32_t width, uint32_t height, uint32_t format,
+                                    uint32_t target_usage = 0)
+{
+    if (slot->image != 0 && slot->width == width && slot->height == height && slot->format == format)
+        return slot->image;
+    if (slot->image != 0) {
+        gpu_image_retire(g_gpu, slot->image);
+        *slot = s_scratch_image();
+    }
+    s_gpu_image_desc desc = {};
+    desc.view_type = k_gpu_view_2d;
+    desc.format = format;
+    desc.width = width;
+    desc.height = height;
+    desc.depth = 1;
+    desc.mip_levels = 1;
+    desc.array_layers = 1;
+    desc.usage = k_gpu_image_sampled | k_gpu_image_storage | k_gpu_image_transfer_src;
+    if (target_usage && (target_usage & desc.usage) == desc.usage) {
+        s_gpu_image_desc attachment = desc;
+        attachment.usage = target_usage;
+        slot->image = gpu_image_create(g_gpu, &attachment);
+    }
+    if (!slot->image)
+        slot->image = gpu_image_create(g_gpu, &desc);
+    if (slot->image == 0)
+        return 0;
+    slot->width = width;
+    slot->height = height;
+    slot->format = format;
+    return slot->image;
+}
+
+void PORT_MS_ABI port_vk_apply_antialiasing(int x0, int y0, int x1, int y1)
+{
+    const uint32_t mode = port_config_antialiasing();
+    if (mode == 0u)
+        return;
+    if (record_remote()) {
+        return record_dispatch([=] { port_vk_apply_antialiasing(x0, y0, x1, y1); });
+    }
+    if (g_started <= 0 || g_vk == 0 || !g_frame_open)
+        return;
+    s_target_entry *target = g_bound_color[0];
+    if (target == 0 || target->image == 0 || target->msaa != 0)
+        return;
+    if (target->host_format != k_gpu_format_r16g16b16a16_sfloat &&
+        target->host_format != k_gpu_format_r8g8b8a8_unorm)
+        return;
+    const uint32_t ss = target->scale != 0 ? target->scale : g_res_scale;
+    int rx0 = x0 * (int)ss;
+    int ry0 = y0 * (int)ss;
+    int rx1 = x1 * (int)ss;
+    int ry1 = y1 * (int)ss;
+    if (rx0 < 0) rx0 = 0;
+    if (ry0 < 0) ry0 = 0;
+    if (rx1 > (int)target->host_width) rx1 = (int)target->host_width;
+    if (ry1 > (int)target->host_height) ry1 = (int)target->host_height;
+    const int rw = rx1 - rx0;
+    const int rh = ry1 - ry0;
+    if (rw <= 0 || rh <= 0)
+        return;
+
+    const bool full_target = rw == (int)target->host_width && rh == (int)target->host_height;
+    const bool can_exchange = full_target && !target->back_buffer && !target->snapshot_texture &&
+        !target->pending_clear_flags && !logical_needs_sync(target) && g_present_resolve < 0 && !resolve_dumping();
+    s_gpu_image_desc current = {};
+    if (can_exchange)
+        gpu_image_get_desc(g_gpu, target->image, &current);
+    s_gpu_image *dst = ensure_aa_image(&g_aa_scratch, target->host_width, target->host_height, target->host_format,
+                                      current.usage);
+    if (dst == 0)
+        return;
+    s_gpu_image *edges = 0;
+    s_gpu_image *weights = 0;
+    if (mode == 2u) {
+        edges = ensure_aa_image(&g_aa_edges, target->host_width, target->host_height, k_gpu_format_r8g8b8a8_unorm);
+        weights = ensure_aa_image(&g_aa_weights, target->host_width, target->host_height, k_gpu_format_r8g8b8a8_unorm);
+        if (edges == 0 || weights == 0)
+            return;
+    }
+
+    uint32_t params_offset = 0;
+    int32_t *params = (int32_t *)ring_alloc(16u, 256u, &params_offset);
+    if (params == 0)
+        return;
+    params[0] = rx0;
+    params[1] = ry0;
+    params[2] = rw;
+    params[3] = rh;
+
+    if (can_exchange)
+        materialize_pending_7e3_for_owner(target);
+    end_pass();
+    bool ok = false;
+    if (mode == 1u) {
+        ok = gpu_fp_fxaa(g_vk, target->image, dst, ring_buffer(), params_offset, (uint32_t)rw, (uint32_t)rh);
+    } else if (mode == 2u) {
+        ok = gpu_fp_smaa(g_vk, target->image, edges, weights, dst, ring_buffer(), params_offset, (uint32_t)rw,
+                         (uint32_t)rh);
+    }
+    if (ok) {
+        s_gpu_image_desc result = {};
+        if (can_exchange)
+            gpu_image_get_desc(g_gpu, dst, &result);
+        if (can_exchange && !memcmp(&current, &result, sizeof(current))) {
+            // A whole-image AA pass produced every pixel. The HUD can load that backing directly.
+            g_aa_scratch.image = target->image;
+            target->image = dst;
+            clear_pass_attachments();
+        } else {
+            gpu_cmd_copy_image(g_gpu, dst, rx0, ry0, (uint32_t)rw, (uint32_t)rh, target->image, 0, 0, rx0, ry0,
+                               (uint32_t)rw, (uint32_t)rh);
+        }
+        target->content = ++g_logical_serial;
+    }
 }
 
 void PORT_MS_ABI port_vk_begin_export(uint32_t index, const void *base, uint32_t size, uint32_t xbox_stride)

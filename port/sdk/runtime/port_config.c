@@ -61,6 +61,7 @@ static const char *const k_vsync_modes[] = { "auto", "1", "0", 0 };
 static const char *const k_renderers[] = { "auto", "vulkan", "d3d12", 0 };
 static const char *const k_draw_distances[] = { "1", "2", "4", 0 };
 static const char *const k_anisotropies[] = { "0", "4", "8", "16", 0 };
+static const char *const k_antialiasings[] = { "off", "fxaa", "smaa", 0 };
 static const char *const k_shadow_resolutions[] = { "512", "1024", "2048", 0 };
 static const char *const k_bot_backfill_modes[] = { "normal", "delay", "off", 0 };
 static const char *const k_bot_telemetry_modes[] = { "off", "summary", "full", 0 };
@@ -98,6 +99,8 @@ static const config_setting k_settings[PORT_SETTING_COUNT] = {
       "object and decorator draw distance: 1 (original), 2 (high), or 4 (ultra)" },
     { k_section_display, "anisotropy", "HALO3_ANISOTROPY", k_kind_choice, 1, 0, 0, k_anisotropies, "16",
       "anisotropic texture filtering: 0 (original), 4 (4x), 8 (8x), or 16 (16x)" },
+    { k_section_display, "antialiasing", "HALO3_AA", k_kind_choice, 1, 0, 0, k_antialiasings, "off",
+      "anti-aliasing of the 3D scene before the HUD is drawn: off (original), fxaa, or smaa (Vulkan)" },
     { k_section_display, "shadow_resolution", "HALO3_SHADOW_RES", k_kind_choice, 0, 0, 0, k_shadow_resolutions, "1024",
       "shadow map resolution: 512 (original), 1024 (high), or 2048 (ultra)" },
     { k_section_display, "splitscreen_quality", "HALO3_SPLITSCREEN_QUALITY", k_kind_flag, 1, 0, 0, 0, "1",
@@ -196,6 +199,7 @@ static int exported(int setting)
 {
     return k_settings[setting].section < k_section_input && setting != PORT_SETTING_HD_TEXT &&
            setting != PORT_SETTING_DRAW_DISTANCE && setting != PORT_SETTING_ANISOTROPY &&
+           setting != PORT_SETTING_ANTIALIASING &&
            setting != PORT_SETTING_SHADOW_RES && setting != PORT_SETTING_SPLITSCREEN_QUALITY &&
            setting != PORT_SETTING_SPLITSCREEN_SYMMETRIC_HUD && setting != PORT_SETTING_FIELD_OF_VIEW &&
            setting != PORT_SETTING_CROSSHAIR_POSITION && setting != PORT_SETTING_MIC_DEVICE &&
@@ -1472,6 +1476,15 @@ PORT_MS_ABI unsigned int port_config_anisotropy(void)
     current(PORT_SETTING_ANISOTROPY, value);
     config_unlock();
     return same(value, "0") ? 0u : same(value, "4") ? 4u : same(value, "8") ? 8u : 16u;
+}
+
+PORT_MS_ABI unsigned int port_config_antialiasing(void)
+{
+    char value[PORT_CONFIG_VALUE];
+    config_lock();
+    current(PORT_SETTING_ANTIALIASING, value);
+    config_unlock();
+    return same(value, "fxaa") ? 1u : same(value, "smaa") ? 2u : 0u;
 }
 
 PORT_MS_ABI unsigned int port_config_shadow_resolution(void)

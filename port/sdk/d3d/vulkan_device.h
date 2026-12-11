@@ -484,6 +484,8 @@ int PORT_MS_ABI port_vulkan_dispatch_explicit_compute(const struct s_port_vk_com
  * explicit slot's DX11 update) writing a storage buffer kept for that memory, which later draws reading the memory as
  * a vertex stream get as their StructuredBuffer t16. xbox_stride: the stride of the stream bound to the same buffer
  * when the export begins (the Xbox record size), 0 if none. Only export slot 0 is modelled. */
+/* Pre-HUD post-tonemap anti-aliasing (FXAA / SMAA) on the currently bound color render target 0 over [x0,y0,x1,y1). */
+void PORT_MS_ABI port_vk_apply_antialiasing(int x0, int y0, int x1, int y1);
 void PORT_MS_ABI port_vk_begin_export(uint32_t index, const void *base, uint32_t size, uint32_t xbox_stride);
 /* D3DDevice_BeginExport of a texture (the tiled screenshot: rasterizer_export_screenshot_tile exports each tile's pixels
  * from its pixel shader into the screenshot buffer, which a LIN_A8R8G8B8 header describes): port_vk_begin_export over

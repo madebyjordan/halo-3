@@ -84,5 +84,10 @@ bool gpu_fp_cropped_depth_dispatch(s_gpu_fastpath *fp, s_gpu_image *src_image, s
                                    s_gpu_buffer *ring_buffer, uint32_t params_offset, uint32_t params_size,
                                    uint32_t width, uint32_t height, uint32_t dest_x, uint32_t dest_y);
 bool gpu_fp_decode_7e3(s_gpu_fastpath *fp, s_gpu_image *source, s_gpu_image *destination);
+bool gpu_fp_fxaa(s_gpu_fastpath *fp, s_gpu_image *source, s_gpu_image *destination, s_gpu_buffer *parameters,
+                 uint32_t parameters_offset, uint32_t width, uint32_t height);
+bool gpu_fp_smaa(s_gpu_fastpath *fp, s_gpu_image *source, s_gpu_image *edges, s_gpu_image *weights,
+                 s_gpu_image *destination, s_gpu_buffer *parameters, uint32_t parameters_offset, uint32_t width,
+                 uint32_t height);
 
 #endif

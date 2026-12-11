@@ -6202,6 +6202,7 @@ extern "C" VkResult vulkan_buffer_download(s_vulkan_backend *backend, s_vulkan_b
 #ifdef HALO3_64BIT
 #include "depth_gather_spirv.h"
 #endif
+#include "aa_spirv.h"
 
 extern "C" uint32_t vulkan_format_storage(s_vulkan_backend *backend, uint32_t format)
 {
@@ -6247,16 +6248,16 @@ static bool image_pass_pipeline(s_vulkan_backend *backend, const char *name, s_v
 }
 
 static VkDescriptorSet image_pass_descriptor_set(s_vulkan_backend *backend, s_vulkan_image_pass &state,
-                                                 VkImageView src_view, VkImageView dst_view, VkBuffer ubuf,
-                                                 uint32_t uoff, VkDeviceSize urange, bool *out_write)
+                                                 VkImageView src_view, VkImageView src2_view, VkImageView dst_view,
+                                                 VkBuffer ubuf, uint32_t uoff, VkDeviceSize urange, bool *out_write)
 {
     // A set can be rebound while its descriptors are in flight. Rewriting it must
     // wait for the fence of the last recording that used it.
     s_vulkan_image_pass_slot *slot = nullptr;
     for (auto &cached : state.cache) {
         if (cached.set != VK_NULL_HANDLE && cached.epoch == backend->image_pass_epoch &&
-            cached.src_view == src_view && cached.dst_view == dst_view && cached.buf == ubuf &&
-            cached.offset == uoff && cached.range == urange) {
+            cached.src_view == src_view && cached.src2_view == src2_view && cached.dst_view == dst_view &&
+            cached.buf == ubuf && cached.offset == uoff && cached.range == urange) {
             cached.last_use = backend->bindless_serial;
             *out_write = false;
             return cached.set;
@@ -6270,7 +6271,8 @@ static VkDescriptorSet image_pass_descriptor_set(s_vulkan_backend *backend, s_vu
         if (set == VK_NULL_HANDLE)
             set = vulkan_descriptor_set_allocate(backend, set_layout, 0);
         if (set != VK_NULL_HANDLE) {
-            *slot = { set, src_view, dst_view, ubuf, urange, uoff, backend->image_pass_epoch, backend->bindless_serial };
+            *slot = { set, src_view, src2_view, dst_view, ubuf, urange, uoff, backend->image_pass_epoch,
+                      backend->bindless_serial };
             *out_write = true;
             return set;
         }
@@ -6303,7 +6305,8 @@ static void image_pass(s_vulkan_backend *backend, const char *name, uint32_t pas
     VkDeviceSize urange = uniforms != 0 ? (uniform_size != 0 ? (VkDeviceSize)uniform_size : VK_WHOLE_SIZE) : 0ull;
     bool need_write = true;
     VkDescriptorSet set =
-        image_pass_descriptor_set(backend, state, source->view, destination->view, ubuf, uoff, urange, &need_write);
+        image_pass_descriptor_set(backend, state, source->view, VK_NULL_HANDLE, destination->view, ubuf, uoff, urange,
+                                  &need_write);
     if (set == VK_NULL_HANDLE)
         return;
     if (need_write) {
@@ -6358,6 +6361,140 @@ static void image_pass(s_vulkan_backend *backend, const char *name, uint32_t pas
     else
         record_dispatch(backend, command_buffer, (width + 7u) / 8u, (height + 7u) / 8u, 1);
     pass_trace_end(backend, command_buffer, span);
+}
+
+// Pre-HUD post-tonemap anti-aliasing (FXAA / SMAA), from Summer's port (summers-aaron/halo-3 v0.10.0).
+static void image_pass2(s_vulkan_backend *backend, const char *name, uint32_t pass, const uint32_t *spirv,
+                        size_t spirv_size, s_vulkan_image *source, s_vulkan_image *source2,
+                        s_vulkan_image *destination, s_vulkan_buffer *uniforms, uint32_t uniform_offset,
+                        uint32_t uniform_size, uint32_t width, uint32_t height)
+{
+    VkCommandBuffer command_buffer = recording_command_buffer(backend, name);
+    if (command_buffer == 0 || source == 0 || source2 == 0 || destination == 0 || uniforms == 0)
+        return;
+    if ((destination->desc.usage & VK_IMAGE_USAGE_STORAGE_BIT) == 0) {
+        vulkan_log(backend, "vulkan: %s into an image without storage use", name);
+        return;
+    }
+    const s_vulkan_layout_binding bindings[4] = {
+        { 0, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 1, VK_SHADER_STAGE_COMPUTE_BIT },
+        { 1, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 1, VK_SHADER_STAGE_COMPUTE_BIT },
+        { 2, VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 1, VK_SHADER_STAGE_COMPUTE_BIT },
+        { 3, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT },
+    };
+    s_vulkan_image_pass &state = backend->image_passes[pass];
+    if (!image_pass_pipeline(backend, name, &state, spirv, spirv_size, bindings, 4u))
+        return;
+    const VkDeviceSize urange = uniform_size != 0 ? (VkDeviceSize)uniform_size : VK_WHOLE_SIZE;
+    bool need_write = true;
+    VkDescriptorSet set =
+        image_pass_descriptor_set(backend, state, source->view, source2->view, destination->view, uniforms->buffer,
+                                  uniform_offset, urange, &need_write);
+    if (set == VK_NULL_HANDLE)
+        return;
+    if (need_write) {
+        VkDescriptorImageInfo img_infos[3] = {};
+        img_infos[0].imageView = source->view;
+        img_infos[0].imageLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+        img_infos[1].imageView = source2->view;
+        img_infos[1].imageLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+        img_infos[2].imageView = destination->view;
+        img_infos[2].imageLayout = VK_IMAGE_LAYOUT_GENERAL;
+        VkDescriptorBufferInfo buf_info = {};
+        buf_info.buffer = uniforms->buffer;
+        buf_info.offset = uniform_offset;
+        buf_info.range = urange;
+        VkWriteDescriptorSet writes[4] = {};
+        for (uint32_t i = 0; i < 4; i++) {
+            writes[i].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+            writes[i].dstSet = set;
+            writes[i].dstBinding = i;
+            writes[i].descriptorCount = 1;
+        }
+        writes[0].descriptorType = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
+        writes[0].pImageInfo = &img_infos[0];
+        writes[1].descriptorType = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
+        writes[1].pImageInfo = &img_infos[1];
+        writes[2].descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE;
+        writes[2].pImageInfo = &img_infos[2];
+        writes[3].descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+        writes[3].pBufferInfo = &buf_info;
+        backend->vk.vkUpdateDescriptorSets(backend->device, 4, writes, 0, 0);
+    }
+    if (backend->rendering)
+        vulkan_cmd_end_rendering(backend);
+    vulkan_cmd_flush_memexports(backend);
+    const uint32_t span = pass_trace_begin(backend, command_buffer, name, width, height, destination->desc.format);
+    cmd_transition(backend, command_buffer, source, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+    cmd_transition_pair(backend, command_buffer, source2, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, destination,
+                        VK_IMAGE_LAYOUT_GENERAL, width == destination->desc.width && height == destination->desc.height);
+    cmd_bind_pipeline(backend, command_buffer, state.pipeline, 1);
+    record_descriptor_sets(backend, command_buffer, VK_PIPELINE_BIND_POINT_COMPUTE, state.pipeline->layout, 0, 1, &set,
+                           0, 0);
+    record_dispatch(backend, command_buffer, (width + 7u) / 8u, (height + 7u) / 8u, 1);
+    pass_trace_end(backend, command_buffer, span);
+}
+
+extern "C" uint32_t vulkan_cmd_fxaa(s_vulkan_backend *backend, s_vulkan_image *source, s_vulkan_image *destination,
+                                    s_vulkan_buffer *parameters, uint32_t parameters_offset, uint32_t width,
+                                    uint32_t height)
+{
+    if (source == 0 || destination == 0 || parameters == 0 ||
+        (destination->desc.usage & VK_IMAGE_USAGE_STORAGE_BIT) == 0)
+        return 0;
+    uint32_t pass;
+    const uint32_t *spirv;
+    size_t spirv_size;
+    if (destination->desc.format == VK_FORMAT_R16G16B16A16_SFLOAT) {
+        pass = k_vulkan_image_pass_fxaa_f16;
+        spirv = k_aa_fxaa_f16_spirv;
+        spirv_size = sizeof(k_aa_fxaa_f16_spirv);
+    } else if (destination->desc.format == VK_FORMAT_R8G8B8A8_UNORM) {
+        pass = k_vulkan_image_pass_fxaa_u8;
+        spirv = k_aa_fxaa_u8_spirv;
+        spirv_size = sizeof(k_aa_fxaa_u8_spirv);
+    } else {
+        return 0;
+    }
+    image_pass(backend, "vulkan_cmd_fxaa", pass, spirv, spirv_size, source, destination, parameters, parameters_offset,
+               k_vulkan_aa_parameters_size, width, height);
+    return backend->image_passes[pass].failed == 0 ? 1u : 0u;
+}
+
+extern "C" uint32_t vulkan_cmd_smaa(s_vulkan_backend *backend, s_vulkan_image *source, s_vulkan_image *edges,
+                                    s_vulkan_image *weights, s_vulkan_image *destination, s_vulkan_buffer *parameters,
+                                    uint32_t parameters_offset, uint32_t width, uint32_t height)
+{
+    if (source == 0 || edges == 0 || weights == 0 || destination == 0 || parameters == 0 ||
+        (destination->desc.usage & VK_IMAGE_USAGE_STORAGE_BIT) == 0)
+        return 0;
+    uint32_t blend_pass;
+    const uint32_t *blend_spirv;
+    size_t blend_spirv_size;
+    if (destination->desc.format == VK_FORMAT_R16G16B16A16_SFLOAT) {
+        blend_pass = k_vulkan_image_pass_smaa_blend_f16;
+        blend_spirv = k_aa_smaa_blend_f16_spirv;
+        blend_spirv_size = sizeof(k_aa_smaa_blend_f16_spirv);
+    } else if (destination->desc.format == VK_FORMAT_R8G8B8A8_UNORM) {
+        blend_pass = k_vulkan_image_pass_smaa_blend_u8;
+        blend_spirv = k_aa_smaa_blend_u8_spirv;
+        blend_spirv_size = sizeof(k_aa_smaa_blend_u8_spirv);
+    } else {
+        return 0;
+    }
+    image_pass(backend, "vulkan_cmd_smaa_edge", k_vulkan_image_pass_smaa_edge, k_aa_smaa_edge_spirv,
+               sizeof(k_aa_smaa_edge_spirv), source, edges, parameters, parameters_offset, k_vulkan_aa_parameters_size,
+               width, height);
+    if (backend->image_passes[k_vulkan_image_pass_smaa_edge].failed != 0)
+        return 0;
+    image_pass(backend, "vulkan_cmd_smaa_weight", k_vulkan_image_pass_smaa_weight, k_aa_smaa_weight_spirv,
+               sizeof(k_aa_smaa_weight_spirv), edges, weights, parameters, parameters_offset,
+               k_vulkan_aa_parameters_size, width, height);
+    if (backend->image_passes[k_vulkan_image_pass_smaa_weight].failed != 0)
+        return 0;
+    image_pass2(backend, "vulkan_cmd_smaa_blend", blend_pass, blend_spirv, blend_spirv_size, source, weights,
+                destination, parameters, parameters_offset, k_vulkan_aa_parameters_size, width, height);
+    return backend->image_passes[blend_pass].failed == 0 ? 1u : 0u;
 }
 
 extern "C" void vulkan_cmd_reinterpret_7e3(s_vulkan_backend *backend, s_vulkan_image *source,

@@ -253,6 +253,12 @@ enum e_vulkan_image_pass {
 #ifdef HALO3_64BIT
     k_vulkan_image_pass_depth_gather,
 #endif
+    k_vulkan_image_pass_fxaa_f16,       /* vulkan_cmd_fxaa (aa_post.hlsl) */
+    k_vulkan_image_pass_fxaa_u8,
+    k_vulkan_image_pass_smaa_edge,      /* vulkan_cmd_smaa */
+    k_vulkan_image_pass_smaa_weight,
+    k_vulkan_image_pass_smaa_blend_f16,
+    k_vulkan_image_pass_smaa_blend_u8,
     k_vulkan_image_pass_count
 };
 
@@ -260,7 +266,7 @@ enum e_vulkan_image_pass {
 
 struct s_vulkan_image_pass_slot {
     VkDescriptorSet set;
-    VkImageView src_view, dst_view;
+    VkImageView src_view, src2_view, dst_view; /* src2_view: image_pass2's second source (else VK_NULL_HANDLE) */
     VkBuffer buf;
     VkDeviceSize range;
     uint32_t offset;

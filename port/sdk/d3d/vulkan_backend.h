@@ -694,6 +694,14 @@ void vulkan_cmd_apply_display_gamma(s_vulkan_backend *backend, s_vulkan_image *s
 uint32_t vulkan_cmd_scale_image_rect(s_vulkan_backend *backend, s_vulkan_image *source, s_vulkan_image *destination,
                                      s_vulkan_buffer *parameters, uint32_t parameters_offset, uint32_t width,
                                      uint32_t height);
+/* Pre-HUD post-tonemap anti-aliasing (aa_post.hlsl): FXAA 3.11 (1-pass) and SMAA 1x (3-pass).
+ * parameters is a 16-byte uniform buffer: int4 { x0, y0, width, height }. */
+#define k_vulkan_aa_parameters_size 16u
+uint32_t vulkan_cmd_fxaa(s_vulkan_backend *backend, s_vulkan_image *source, s_vulkan_image *destination,
+                         s_vulkan_buffer *parameters, uint32_t parameters_offset, uint32_t width, uint32_t height);
+uint32_t vulkan_cmd_smaa(s_vulkan_backend *backend, s_vulkan_image *source, s_vulkan_image *edges,
+                         s_vulkan_image *weights, s_vulkan_image *destination, s_vulkan_buffer *parameters,
+                         uint32_t parameters_offset, uint32_t width, uint32_t height);
 /* Diagnostics: with HALO3_VULKAN_CHECKPOINTS=1 on a device with VK_NV_device_diagnostic_checkpoints, a checkpoint
  * marks the commands recorded after it, and on a device loss the backend logs the last checkpoints the queue
  * reached, each described through `describe` (the marker is the caller's). Without it these do nothing. */
