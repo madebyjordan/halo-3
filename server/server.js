@@ -2493,7 +2493,9 @@ function routeWeb(p, url) {
         }
         rows.sort((a, b) => (b.exp - b.expPenalty) - (a.exp - a.expPenalty) || b.highestSkill - a.highestSkill ||
             b.played - a.played || a.gamertag.localeCompare(b.gamertag));
-        return [200, { players: rows.slice(0, 100), total: rows.length }];
+        // every player who has played (the website sorts them itself, by other columns too); the cap only keeps the
+        // reply sane, and total is always the true count
+        return [200, { players: rows.slice(0, 2000), total: rows.length }];
     }
     throw new HttpError(404, 'not_found', 'No such route.');
 }
