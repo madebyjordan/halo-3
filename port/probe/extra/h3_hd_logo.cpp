@@ -232,9 +232,24 @@ bool ensure_logo_texture_uploaded(hd_logo_slot &slot, const bitmap_data *orig_bi
 bool port_h3_hd_logo_get_texture(long tag_index, long index, const bitmap_data *orig_bitmap,
     c_rasterizer_texture_ref *out_element, const bitmap_data **out_entry, __int64 *out_datum)
 {
-    if (!port_config_hd_text())
+    if (index != 0 || tag_index == -1)
         return false;
-    if (index != 0)
+    // Fast path, no locks: this runs on every bitmap lookup (thousands per
+    // frame, several threads). Once the current map is scanned, any tag that
+    // is not one of the two logo tags is rejected here.
+    if (const auto *header = cache_files_get_header()) {
+        const unsigned long scanned = __atomic_load_n(&g_logo_scanned_checksum, __ATOMIC_ACQUIRE);
+        if (header->checksum != 0 && header->checksum == scanned) {
+            bool candidate = false;
+            for (int s = 0; s < k_logo_slot_count; ++s) {
+                if (__atomic_load_n(&g_logo_slots[s].tag_index, __ATOMIC_RELAXED) == tag_index)
+                    candidate = true;
+            }
+            if (!candidate)
+                return false;
+        }
+    }
+    if (!port_config_hd_text())
         return false;
     s_logo_lock_guard guard;
     if (!scan_mainmenu_for_logo_tags())
