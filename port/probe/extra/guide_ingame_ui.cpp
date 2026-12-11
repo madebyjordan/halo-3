@@ -2612,9 +2612,10 @@ float mouse_half_width(float t)
     return half * sqrtf(1.0f - d * d > 0.0f ? 1.0f - d * d : 0.0f);
 }
 
-// The Controller view's drawing: under the hint, centred as the keyboard map is, this tall (authored pixels: at 1280,
-// 1920, 2560 and 3840 wide, 197, 299, 398 and 597 pixels, a whisker under one of its sizes, so it is drawn 1:1).
-const float k_pad_dy = 284.0f, k_pad_height = 177.0f;
+// The Controller view's drawing: under the list (the view has no hint line: the labels take the room), centred as the
+// keyboard map is, this tall (authored pixels: at 1280, 1920, 2560, 3840 and 5760 wide, 209, 317, 423, 635 and 940
+// pixels, one of its sizes, so it is drawn 1:1), its top labels over it.
+const float k_pad_dy = 272.0f, k_pad_height = 188.0f, k_pad_label_scale = 0.85f;
 
 // Size `index` of the drawing, decoded and uploaded once per device.
 IDirect3DTexture9 *controller_art_texture(int index)
@@ -2661,9 +2662,115 @@ IDirect3DTexture9 *controller_art_texture(int index)
     return uploaded[index] ? textures[index] : NULL;
 }
 
+// What each button does in the profile's Button Layout, as Halo 3's own Button Layout screen names it (plus the Guide
+// button), placed as the mockup has them: Game Menu and Guide over the middle, the triggers' over their corners, the rest
+// in a column either side; each label underlined, its line run level and then turned to its button (a dot on it).
+enum e_pad_button { k_pad_lt, k_pad_lb, k_pad_back, k_pad_ls, k_pad_dpad, k_pad_start, k_pad_guide,
+    k_pad_rt, k_pad_rb, k_pad_x, k_pad_y, k_pad_b, k_pad_a, k_pad_rs, k_pad_button_count };
+enum { k_pad_left, k_pad_centre, k_pad_right };
+// In the drawing's units (659 x 519): the label's side, where its text ends (left: its right end; right: its start;
+// centre: its middle), its underline's height, where its line turns (k_pad_none: straight on), and the button.
+const float k_pad_none = -10000.0f;
+struct s_pad_place
+{
+    int side;
+    float text_x, line_y, turn_x, turn_y, x, y;
+};
+const s_pad_place k_pad_places[k_pad_button_count] = {
+    { k_pad_left, 110.0f, -10.0f, k_pad_none, k_pad_none, 154.0f, 28.0f },       // LT
+    { k_pad_left, -40.0f, 52.0f, 90.0f, 52.0f, 112.0f, 92.0f },                  // LB
+    { k_pad_left, -40.0f, 118.0f, 279.8f, 118.0f, 279.8f, 181.7f },              // Back
+    { k_pad_left, -40.0f, 180.7f, k_pad_none, k_pad_none, 157.7f, 180.7f },      // left stick
+    { k_pad_left, -40.0f, 290.9f, k_pad_none, k_pad_none, 238.5f, 290.9f },      // D-pad
+    { k_pad_centre, 376.4f, -10.0f, 376.4f, -10.0f, 376.4f, 181.7f },            // Start
+    { k_pad_centre, 296.0f, 52.0f, 328.7f, 52.0f, 328.7f, 114.7f },              // Guide
+    { k_pad_right, 555.0f, -10.0f, k_pad_none, k_pad_none, 539.0f, 28.0f },      // RT
+    { k_pad_right, 700.0f, 52.0f, 575.0f, 52.0f, 548.0f, 92.0f },                // RB
+    { k_pad_right, 700.0f, 110.0f, 462.0f, 110.0f, 455.0f, 183.0f },             // X
+    { k_pad_right, 700.0f, 168.0f, 530.0f, 168.0f, 500.1f, 137.9f },             // Y
+    { k_pad_right, 700.0f, 226.0f, 575.0f, 226.0f, 546.4f, 184.3f },             // B
+    { k_pad_right, 700.0f, 284.0f, 530.0f, 284.0f, 500.1f, 225.5f },             // A
+    { k_pad_right, 700.0f, 342.0f, 450.0f, 342.0f, 416.3f, 282.2f },             // right stick
+};
+const char *const k_pad_default[k_pad_button_count] = {
+    "Use Left Weapon", "Reload/Swap Left Weapon", "Multiplayer Score", "Crouch", "Team Chat", "Game Menu", "Guide",
+    "Use Right Weapon", "Action/Reload Right Weapon", "Use Equipment", "Swap Weapons", "Melee Attack", "Jump",
+    "Zoom View",
+};
+// The layouts' differences from Default (e_button_presets order: Default, Southpaw, Boxer, Green Thumb, Bumper Jumper,
+// Walkie Talkie).
+struct s_pad_label
+{
+    int preset, button;
+    const char *label;
+};
+const s_pad_label k_pad_layouts[] = {
+    { 1, k_pad_lt, "Use Right Weapon" }, { 1, k_pad_rt, "Use Left Weapon" },
+    { 2, k_pad_lt, "Melee/Use Left Weapon" }, { 2, k_pad_b, "Throw Grenade" },
+    { 3, k_pad_b, "Zoom View" }, { 3, k_pad_rs, "Melee Attack" },
+    { 4, k_pad_lb, "Jump" }, { 4, k_pad_rb, "Melee Attack" }, { 4, k_pad_b, "Action/Reload Right" },
+    { 4, k_pad_a, "Reload/Swap Left" },
+    { 5, k_pad_lb, "Team Chat" }, { 5, k_pad_rb, "Melee Attack" }, { 5, k_pad_x, "Reload/Swap Left Weapon" },
+    { 5, k_pad_b, "Action/Reload Right" }, { 5, k_pad_dpad, "Use Equipment" },
+};
+
+const char *pad_label(int preset, int button)
+{
+    for (size_t i = 0; i < sizeof(k_pad_layouts) / sizeof(k_pad_layouts[0]); i++)
+        if (k_pad_layouts[i].preset == preset && k_pad_layouts[i].button == button)
+            return k_pad_layouts[i].label;
+    return k_pad_default[button];
+}
+
+void map_line(const s_frame *frame, float x0, float y0, float x1, float y1, float width, unsigned long color);
+
+// The labels and their lines for the controller drawn at (left, top), `scale` authored pixels to its unit.
+void map_controller_labels(s_frame *frame, int preset, float left, float top, float scale)
+{
+    const unsigned long line = 0xffb8c6e6, ink = 0xffd8d8d8;
+    const float text_scale = frame->text_scale;
+    frame->text_scale *= k_pad_label_scale;
+    const float line_height = k_line_small * k_pad_label_scale;
+    for (int button = 0; button < k_pad_button_count; button++) {
+        const s_pad_place &place = k_pad_places[button];
+        wchar_t wide[64];
+        to_wide(pad_label(preset, button), wide, 64, false);
+        const float width = text_width(frame, wide, k_font_small);
+        const float tx = left + place.text_x * scale, ly = top + place.line_y * scale;
+        float x0 = tx - width * 0.5f, x1 = tx + width * 0.5f; // the text's extent
+        if (place.side == k_pad_left) {
+            x0 = tx - width;
+            x1 = tx;
+        } else if (place.side == k_pad_right) {
+            x0 = tx;
+            x1 = tx + width;
+        }
+        text(frame, wide, k_font_small, x0 - 4.0f, ly - line_height - 2.0f, x1 + 4.0f, ly + 2.0f, ink,
+             _text_justification_center, false);
+        // the underline, run on to where the line turns (or the button), then on to the button
+        const float bx = left + place.x * scale, by = top + place.y * scale;
+        const bool turns = place.turn_x != k_pad_none;
+        const float turn_x = turns ? left + place.turn_x * scale : bx, turn_y = turns ? top + place.turn_y * scale : by;
+        if (place.side == k_pad_centre) {
+            map_line(frame, x0, ly, x1, ly, 1.4f, line);
+        } else {
+            const float from = place.side == k_pad_left ? x0 : x1, to = place.side == k_pad_left ? x1 : x0;
+            map_line(frame, from, ly, to, ly, 1.4f, line);
+            if (turns)
+                map_line(frame, to, ly, turn_x, ly, 1.4f, line);
+            else
+                map_line(frame, to, ly, bx, by, 1.4f, line);
+        }
+        if (turns)
+            map_line(frame, turn_x, turn_y, bx, by, 1.4f, line);
+        diamond(frame, bx, by, 3.0f, line);
+    }
+    frame->text_scale = text_scale;
+}
+
 // The controller, from the size as tall as it shows (or the next taller), at its own pixels when that is within a few
-// percent: sharp at any resolution.
-void map_controller(s_frame *frame, float ax, float ay)
+// percent: sharp at any resolution; then its labels.
+void map_controller(s_frame *frame, float ax, float ay, int preset)
 {
     if (!frame->white.valid())
         return;
@@ -2671,7 +2778,7 @@ void map_controller(s_frame *frame, float ax, float ay)
     const float shown = k_pad_height * frame->scale;
     int index = count - 1;
     for (int i = 0; i < count; i++)
-        if ((float)k_controls_controller_art[i].height >= shown - 0.5f) {
+        if ((float)k_controls_controller_art[i].height >= shown - 1.5f) {
             index = i;
             break;
         }
@@ -2680,7 +2787,7 @@ void map_controller(s_frame *frame, float ax, float ay)
         return;
     const s_controls_controller_art &art = k_controls_controller_art[index];
     float h = (float)art.height, w = (float)art.width;
-    if (h > shown * 1.04f || h < shown) {
+    if (h > shown * 1.04f || h < shown - 1.5f) {
         w = (float)floor(w * shown / h + 0.5f);
         h = (float)floor(shown + 0.5f);
     }
@@ -2692,6 +2799,8 @@ void map_controller(s_frame *frame, float ax, float ay)
     const unsigned long colors[] = { 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff };
     screen_quad(frame, c_rasterizer_texture_ref(texture), xs, ys, us, vs, colors);
     c_rasterizer::set_sampler_texture(0, frame->white);
+    map_controller_labels(frame, preset, (left - frame->x) / frame->scale, (top - frame->y) / frame->scale,
+                          h / frame->scale / 519.0f);
 }
 
 // The actions an input presses (a bit each).
@@ -3079,8 +3188,7 @@ void draw_controls_map(s_frame *frame, const controls_map_view &view, int hover)
     }
 
     if (view.view == k_controls_view_controller) {
-        map_hint(frame, view, ax, ay);
-        map_controller(frame, ax, ay);
+        map_controller(frame, ax, ay, view.button_preset);
     } else if (view.view == k_controls_view_kbm) {
         map_hint(frame, view, ax, ay);
         const float x0 = ax + k_map_dx - k_map_units * k_key * 0.5f, y0 = ay + k_map_dy;

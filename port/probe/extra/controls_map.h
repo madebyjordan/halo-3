@@ -32,6 +32,7 @@ struct controls_map_view
     int capture_action;    // the action without an input that the next key pressed is for (-1: none)
     unsigned char codes[k_controls_map_actions][2];
     char hint[256];        // what the row in focus does, or what the page says now (the list's own hint is hidden)
+    int button_preset;     // the Controller view: the profile's Button Layout (e_button_presets), for its labels
 };
 
 struct controls_map_hit

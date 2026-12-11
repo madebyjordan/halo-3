@@ -18,6 +18,8 @@
 #include "interface/group_widget_definition.h"
 #include "interface/c_gui_bitmap_widget.h"
 #include "interface/c_gui_widget.h"
+#include "interface/c_player_profile.h"
+#include "interface/controller_inline.h"
 #include "interface/bitmap_widget_definition.h"
 #include "text/ascii_wchar_conversion.h"
 #include "text/unicode.h"
@@ -530,27 +532,15 @@ void controls_map_update()
         view.alpha = (float)(data.color >> 24) / 255.0f;
         if (page->get_name() == k_controls_pane) {
             view.view = k_controls_view_controller;
-            // Halo 3's own hint, on one line over the controller drawing (which takes its room), as Keyboard & Mouse's
+            const long controller = page->get_any_responding_controller();
+            if (controller >= 0 && controller <= 3 && controller_get((e_controller_index)controller)->in_use())
+                view.button_preset =
+                    controller_get((e_controller_index)controller)->get_player_profile_interface()->get_button_preset();
+            // Halo 3's own hint gives its room to the controller and its labels (the mockup's page has none)
             c_gui_group_widget *group = page->m_current_display_group_widgets[c_gui_screen_widget::_display_group_type_group];
             auto *help = group ? static_cast<c_gui_text_widget *>(gui_widget_find_child_by_name(group, _gui_text_widget))
                                : nullptr;
             if (help) {
-                const wchar_t *text = help->get_text();
-                unsigned long n = 0;
-                for (; text && *text && n + 4 < sizeof(view.hint); text++) {
-                    const unsigned long c = (unsigned long)*text;
-                    if (c < 0x80) {
-                        view.hint[n++] = (char)c;
-                    } else if (c < 0x800) {
-                        view.hint[n++] = (char)(0xc0 | c >> 6);
-                        view.hint[n++] = (char)(0x80 | (c & 0x3f));
-                    } else {
-                        view.hint[n++] = (char)(0xe0 | c >> 12);
-                        view.hint[n++] = (char)(0x80 | (c >> 6 & 0x3f));
-                        view.hint[n++] = (char)(0x80 | (c & 0x3f));
-                    }
-                }
-                view.hint[n] = 0;
                 if (help->get_visible())
                     help->set_visible(false);
             }
