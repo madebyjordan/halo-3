@@ -250,7 +250,11 @@ void c_main_menu_screen_widget::update_main_menu()
                     menu->set_disabled_element(_main_menu_string_name, _main_menu_string_campaign);
                     menu->set_disabled_element(_main_menu_string_name, _main_menu_string_mapeditor);
                 } else {
+#if defined(_XBOX) && !defined(__clang__)
                     menu->set_disabled_element(_main_menu_string_name, _main_menu_string_leave_game);
+#endif
+                    // PC: the menu's own Quit (the beta's leave_game: fade out, then XLaunchNewImage, which ends the
+                    // process) stays, as players asked for a way out besides the Guide's Quit Game
                 }
                 if (get_alpha_custom_games_disabled())
                     menu->set_disabled_element(_main_menu_string_name, _main_menu_string_multiplayer);
@@ -474,6 +478,19 @@ static __forceinline bool gui_screen_main_menu_check_blocked()
     gui_screen_campaign_select_difficulty_check_blocked(&blocked);
     return blocked;
 }
+
+#if !defined(_XBOX) || defined(__clang__)
+// The beta's leave_game item reads "Quit to Xbox Dashboard"; on PC it closes the game, so it reads "Quit".
+bool c_main_menu_screen_widget::get_string_by_string_id(long string_identifier, c_static_wchar_string<1024> *buffer)
+{
+    if (string_identifier == _main_menu_string_leave_game)
+    {
+        buffer->set(L"QUIT");
+        return true;
+    }
+    return c_gui_screen_widget::get_string_by_string_id(string_identifier, buffer);
+}
+#endif
 
 // @address 0x4c0d48 ?handle_list_item_chosen@c_main_menu_screen_widget@@UAA_NPBVc_controller_input_message@@JPAVc_gui_list_item_widget@@PAVc_gui_data@@@Z
 bool c_main_menu_screen_widget::handle_list_item_chosen(
