@@ -27,6 +27,14 @@ static int prepared_version_current(void) {
     return setup_cmp(version, SETUP_VERSION) == 0;
 }
 
+// --play: a setup.ready that Easy Setup (--prepare) wrote for an older SETUP_VERSION. A game set up in the launcher's
+// window writes no marker, and --play then trusts check_setup_ready alone.
+static int prepared_version_stale(void) {
+    setup_char path[PATH_CAP];
+    if (!join_path(path, PATH_CAP, g_cfg.data_dir, SETUP_TEXT("setup.ready"))) return 0;
+    return file_exists(path) && !prepared_version_current();
+}
+
 static int set_setup_dlc_root(const setup_char *path) {
 #ifdef _WIN32
     return SetEnvironmentVariableW(L"HALO3_DLC", path);

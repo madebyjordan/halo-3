@@ -3451,7 +3451,7 @@ int main(int argc, char **argv) {
 
     if (direct_play) {
         char reason[256];
-        if (!prepared_version_current()) snprintf(reason, sizeof(reason), "Run Easy Setup to prepare Halo 3.");
+        if (prepared_version_stale()) snprintf(reason, sizeof(reason), "Run Easy Setup to prepare Halo 3.");
         else if (check_setup_ready(reason, sizeof(reason))) return launch_game();
         fprintf(stderr, "halo3: %s\n", reason);
         return 78;

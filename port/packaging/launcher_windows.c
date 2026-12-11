@@ -2114,7 +2114,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nCmdSh
     }
     if (direct_play) {
         wchar_t reason[256];
-        if (!prepared_version_current()) wcscpy(reason, L"Run Easy Setup to prepare Halo 3.");
+        if (prepared_version_stale()) wcscpy(reason, L"Run Easy Setup to prepare Halo 3.");
         else if (check_setup_ready(reason, 256)) return launch_game();
         launcher_error(reason, L"Halo 3 Setup Required");
         return 78;
