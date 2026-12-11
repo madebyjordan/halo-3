@@ -4,8 +4,9 @@
 # The two secrets live in /etc/halo3-issuebot.env (readable by root only), never in the repo:
 #   DISCORD_TOKEN=...
 #   ANTHROPIC_API_KEY=...
-# Optional there too (defaults shown): MONTHLY_BUDGET_USD=5 DAILY_LIMIT=100 USER_DAILY_LIMIT=8
-#   USER_COOLDOWN_S=60 MIN_ACCOUNT_AGE_DAYS=7 CHANNELS=<id>,<id> (only answer in these channels)
+# Optional there too (defaults shown): MONTHLY_BUDGET_USD=5 DAILY_LIMIT=100 USER_DAILY_LIMIT=8 USER_HOURLY_LIMIT=3
+#   USER_COOLDOWN_S=60 MIN_ACCOUNT_AGE_DAYS=7 CHANNELS=<id>,<id> (only answer in these channels; default the
+#   Discord's support channel, CHANNELS= with nothing after it for any channel)
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)

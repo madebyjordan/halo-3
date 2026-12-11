@@ -27,9 +27,11 @@ const DATA_DIR = process.env.DATA_DIR || path.join(here, "data");
 const MONTHLY_BUDGET_USD = Number(process.env.MONTHLY_BUDGET_USD || 5);  // stop answering for the month past this
 const DAILY_LIMIT = Number(process.env.DAILY_LIMIT || 100);              // answers a day, everyone together
 const USER_DAILY_LIMIT = Number(process.env.USER_DAILY_LIMIT || 8);      // answers a day for one person
+const USER_HOURLY_LIMIT = Number(process.env.USER_HOURLY_LIMIT || 3);    // answers in any 60 minutes for one person
 const USER_COOLDOWN_MS = Number(process.env.USER_COOLDOWN_S || 60) * 1000;
 const MIN_ACCOUNT_AGE_MS = Number(process.env.MIN_ACCOUNT_AGE_DAYS || 7) * 86400000; // brand-new Discord accounts are ignored
-const CHANNELS = (process.env.CHANNELS || "").split(",").map((s) => s.trim()).filter(Boolean); // empty = any
+// only answers in these channels and threads in them (the Discord's support channel); empty = any
+const CHANNELS = (process.env.CHANNELS ?? "1580663673574260746").split(",").map((s) => s.trim()).filter(Boolean);
 // Claude Haiku 5.5 prices in $ per million tokens (prompts under 100K tokens), for the monthly budget.
 // Change these with ISSUEBOT_MODEL. The 5-minute cache write is 1.25x input, a cache read 0.1x.
 const PRICE = { input: 0.10, output: 0.50, cacheWrite: 0.125, cacheRead: 0.01 };
@@ -442,13 +444,20 @@ async function converse(blocks) {
 // ---------------------------------------------------------------------------------------------
 // Spending and answer counters, saved to disk.
 const LIMITS_FILE = path.join(DATA_DIR, "limits.json");
-let limits = { month: "", spentUsd: 0, day: "", answered: 0, users: {}, toldOverLimit: {} };
+let limits = { month: "", spentUsd: 0, day: "", answered: 0, users: {}, recent: {}, toldOverLimit: {} };
 try { limits = { ...limits, ...JSON.parse(fs.readFileSync(LIMITS_FILE, "utf8")) }; } catch { /* first run */ }
 
 function rollLimits() {
   const now = new Date().toISOString();
   if (limits.month !== now.slice(0, 7)) { limits.month = now.slice(0, 7); limits.spentUsd = 0; }
   if (limits.day !== now.slice(0, 10)) { limits.day = now.slice(0, 10); limits.answered = 0; limits.users = {}; limits.toldOverLimit = {}; }
+  // each person's answers in the last hour
+  const hourAgo = Date.now() - 3600000;
+  limits.recent ||= {};
+  for (const [uid, times] of Object.entries(limits.recent)) {
+    const kept = times.filter((t) => t > hourAgo);
+    if (kept.length) limits.recent[uid] = kept; else delete limits.recent[uid];
+  }
 }
 function saveLimits() {
   fs.writeFile(LIMITS_FILE, JSON.stringify(limits), () => {});
@@ -551,25 +560,31 @@ async function discordMode() {
       if (msg.author.bot || !msg.guild) return;
       const repliesToMe = msg.reference?.messageId && msg.mentions.repliedUser?.id === client.user.id;
       if (!isForMe(msg) && !repliesToMe) return;
-      if (CHANNELS.length && !CHANNELS.includes(msg.channelId) && !CHANNELS.includes(msg.channel.parentId)) return;
-
       const now = Date.now();
       const uid = msg.author.id;
       // moderators (Manage Messages) skip the per-person limits, never the daily or monthly ones
       const isMod = msg.member?.permissions.has(PermissionFlagsBits.ManageMessages) ?? false;
       rollLimits();
-      // says why once a day per person, then only reacts, so the bot can't be made to spam the channel
-      const refuse = async (why) => {
-        if (limits.toldOverLimit[uid]) { await msg.react("⏳").catch(() => {}); return; }
-        limits.toldOverLimit[uid] = true;
+      // says why once a day per person (per reason), then only reacts, so the bot can't be made to spam a channel
+      const refuse = async (why, reason = "limit") => {
+        const key = `${uid}:${reason}`;
+        if (limits.toldOverLimit[key]) { await msg.react("⏳").catch(() => {}); return; }
+        limits.toldOverLimit[key] = true;
         saveLimits();
         await msg.reply(why).catch(() => {});
       };
-      if (busy.has(uid)) return;
       if (!isMod && now - msg.author.createdTimestamp < MIN_ACCOUNT_AGE_MS) return;
+      if (CHANNELS.length && !CHANNELS.includes(msg.channelId) && !CHANNELS.includes(msg.channel.parentId))
+        return refuse(`i only answer in <#${CHANNELS[0]}>, ask there`, "channel");
+      if (busy.has(uid)) return;
       if (limits.spentUsd >= MONTHLY_BUDGET_USD) return refuse("i'm out of answers for this month, a dev will take a look");
       if (limits.answered >= DAILY_LIMIT) return refuse("i'm out of answers for today, a dev will take a look");
       if (!isMod && (limits.users[uid] || 0) >= USER_DAILY_LIMIT) return refuse("that's all the answers i can give you today, a dev will take a look");
+      const lastHour = limits.recent[uid] || [];
+      if (!isMod && lastHour.length >= USER_HOURLY_LIMIT) {
+        const mins = Math.max(1, Math.ceil((lastHour[0] + 3600000 - now) / 60000));
+        return refuse(`that's ${USER_HOURLY_LIMIT} answers this hour, ask again in ${mins} min`, `hour${lastHour[0]}`);
+      }
       if (inFlight >= MAX_IN_FLIGHT || (!isMod && now - (lastAsked.get(uid) || 0) < USER_COOLDOWN_MS)) {
         await msg.react("⏳").catch(() => {});
         return;
@@ -579,6 +594,7 @@ async function discordMode() {
       inFlight++;
       limits.answered++;
       limits.users[uid] = (limits.users[uid] || 0) + 1;
+      limits.recent[uid] = [...lastHour, now];
       saveLimits();
 
       await msg.channel.sendTyping().catch(() => {});
