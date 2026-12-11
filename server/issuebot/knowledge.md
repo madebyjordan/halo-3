@@ -291,6 +291,11 @@ Run `Halo3.exe --help` for the full list. Useful ones:
   - **Quit Game**
   - profiles (**Create Profile**, **Sign in as Guest**, **Sign Out**)
 - **Main menu:** there is also a **Guide** shortcut next to Settings. On a controller, press B. It has **Quit Game**, so controller players can quit without a keyboard (since v0.16.0).
+- **In the beta (not in a release yet):**
+  - The main menu has a **Quit** item below Theater that closes the game.
+  - **Lower your weapon** in any game, online too: press **D-pad down** (or the **Down arrow** key). Press it again, or fire, to raise it. D-pad down no longer starts team voice chat; D-pad up, left and right still do.
+  - F1, Home and ` can be changed like any other key, on Game Controls' keyboard map.
+  - **Game Controls** has two views, **Controller** and **Keyboard & Mouse** (switch with LB / RB, Q / E or the arrows). The keyboard view is a clickable keyboard map: click a key, then press the key you want the action on.
 - **Default keyboard keys (Modern preset):**
 
 | Action | Key |
@@ -332,6 +337,10 @@ Defaults are listed first. The `halo3.ini` key is given in brackets.
   - 21:9 widens the view; menus and the HUD stay 16:9.
 - **FPS Cap:** 60 (default), 30, 120, 144, 240, Uncapped. Above 30, the frames between the game's ticks are blended. [`fps_cap`]
 - **VSync:** Auto (default; on at 30 FPS, off above), On, Off. [`vsync`]
+- **In the beta (not in a release yet):**
+  - **Aspect Ratio:** Auto (Display) (default), 16:9, 16:10, 21:9 (Ultrawide). It picks the shape of the Resolution presets; the game draws at whatever resolution is set. [`aspect_ratio`]
+  - **Resolution** then lists Original (1152x640), 540p to 4K in that shape, and Native Display (your screen's own size).
+  - **Anti-Aliasing:** Off (Original) (default), FXAA, SMAA. Smooths jagged 3D edges; the HUD and text stay sharp. Vulkan only. [`antialiasing`]
 
 **Graphics**
 
@@ -978,6 +987,11 @@ The bot can read attached `.log`, `.txt` and `.ini` files and screenshots.
 ## 8. Release history (what changed and what was fixed)
 
 Use this to tell players which version fixes their problem.
+
+- **Beta (next release), being tested now** (players get it by choosing Beta in the launcher's Version box)
+  - Weapon lowering on D-pad down / Down arrow, a Quit item on the main menu, Game Controls' Controller and Keyboard & Mouse views.
+  - Anti-Aliasing and Aspect Ratio settings (Display).
+  - From Summer's port: no white flash when the window opens, no bloom flashes in level loads, sharper main menu logos, cutscene cuts clean at high refresh rates, rumble on its own thread (Bluetooth and 4-player stutter), smoother online co-op at high FPS, a graphics memory leak fixed, and a Linux bug after 25 days of uptime (false "controller disconnected", blank names) fixed.
 
 - **v0.20.2 (2026-12-09)**
   - Fixed: updating could reset your profile and settings. The updater added `portable.txt`. See section 5 for how to get the old profile back.
