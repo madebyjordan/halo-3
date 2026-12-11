@@ -1254,7 +1254,12 @@ void c_voice_observer::update_local_player_push_to_talk_timers(long player_index
         c_abstract_button *button = &input_state->buttons[input_state->abstract_buttons[26]];
         unsigned long time = network_time_get();
         bool push_to_talk_active = m_player_push_to_talk_start_time[player_index] != 0;
+#if !defined(_XBOX) || defined(__clang__)
+        // D-pad down lowers the weapon (player_control.cpp), so it no longer talks: up, left and right still do
+        bool dpad_down = gamepad->button_frames[4] > 0 || gamepad->button_frames[5] > 0;
+#else
         bool dpad_down = gamepad->button_frames[3] > 0 || gamepad->button_frames[4] > 0 || gamepad->button_frames[5] > 0;
+#endif
         bool dpad_side_down = gamepad->button_frames[4] > 0 || gamepad->button_frames[5] > 0;
         bool dead = player_ever_alive(player_index) && game_engine_in_round() && !player_is_alive_or_wounded(player_index);
         bool allowed = true;
