@@ -62,7 +62,21 @@ typedef struct {
     long x, y;
     unsigned long private_;
 } w_message;
+// PAINTSTRUCT (winuser.h), 32-bit and 64-bit.
+typedef struct {
+    void *hdc;
+    int fErase;
+    w_rect rcPaint;
+    int fRestore, fIncUpdate;
+    unsigned char rgbReserved[32];
+} w_paint;
 
+#define W_WM_PAINT 0x000F
+#define W_WM_ERASEBKGND 0x0014
+#define W_BLACK_BRUSH 4
+#define W_DWMWA_USE_IMMERSIVE_DARK_MODE 20
+#define W_DWMWA_BORDER_COLOR 34
+#define W_DWMWA_CAPTION_COLOR 35
 #define W_WM_CLOSE 0x0010
 #define W_WM_DESTROY 0x0002
 #define W_WM_SIZE 0x0005
@@ -177,6 +191,14 @@ static struct {
     unsigned short(__stdcall *RegisterClassExA)(const w_class *);
     void *(__stdcall *CreateWindowExA)(unsigned long, const char *, const char *, unsigned long, int, int, int, int,
                                        void *, void *, void *, void *);
+    // the window paints black (and its title bar is dark) until the renderer draws into it: no white flash at startup
+    void *(__stdcall *BeginPaint)(void *, w_paint *);
+    int(__stdcall *EndPaint)(void *, const w_paint *);
+    int(__stdcall *FillRect)(void *, const w_rect *, void *);
+    int(__stdcall *UpdateWindow)(void *);
+    long(__stdcall *DwmSetWindowAttribute)(void *, unsigned long, const void *, unsigned long);
+    void *black_brush;
+    int painting_startup; // window thread only, until the renderer receives the window
     int(__stdcall *ShowWindow)(void *, int);
     int(__stdcall *GetMessageA)(w_message *, void *, unsigned int, unsigned int);
     int(__stdcall *PostMessageA)(void *, unsigned int, w_wparam, w_lparam);
@@ -723,6 +745,20 @@ static void *create_halo3_cursor(void)
 // The window's procedure, on the window thread.
 static w_lresult __stdcall procedure(void *window, unsigned int message, w_wparam w, w_lparam l)
 {
+    if (message == W_WM_ERASEBKGND && g_w.black_brush != 0) {
+        w_rect client;
+        if (g_w.painting_startup && g_w.GetClientRect != 0 && g_w.GetClientRect(window, &client))
+            g_w.FillRect((void *)w, &client, g_w.black_brush);
+        return 1;
+    }
+    if (message == W_WM_PAINT && g_w.black_brush != 0) {
+        w_paint paint;
+        void *dc = g_w.BeginPaint(window, &paint);
+        if (g_w.painting_startup)
+            g_w.FillRect(dc, &paint.rcPaint, g_w.black_brush);
+        g_w.EndPaint(window, &paint);
+        return 0;
+    }
     if (message == W_WM_CLOSE) {
         __atomic_store_n(&g_w.close_requested, 1, __ATOMIC_RELEASE);
         return 0;
@@ -824,6 +860,10 @@ static int load(void)
     LOAD(RegisterClassExA);
     LOAD(CreateWindowExA);
     LOAD(ShowWindow);
+    LOAD(UpdateWindow);
+    LOAD(BeginPaint);
+    LOAD(EndPaint);
+    LOAD(FillRect);
     LOAD(GetMessageA);
     LOAD(PostMessageA);
     LOAD(PostQuitMessage);
@@ -861,7 +901,14 @@ static int load(void)
         *(void **)&g_w.CreateDIBSection = host_GetProcAddress(gdi32, "CreateDIBSection");
         *(void **)&g_w.CreateBitmap = host_GetProcAddress(gdi32, "CreateBitmap");
         *(void **)&g_w.DeleteObject = host_GetProcAddress(gdi32, "DeleteObject");
+        typedef void *(__stdcall *stock_object_fn)(int);
+        stock_object_fn stock = (stock_object_fn)host_GetProcAddress(gdi32, "GetStockObject");
+        if (stock != 0)
+            g_w.black_brush = stock(W_BLACK_BRUSH);
     }
+    void *dwm = host_LoadLibraryA("dwmapi.dll");
+    if (dwm != 0)
+        *(void **)&g_w.DwmSetWindowAttribute = host_GetProcAddress(dwm, "DwmSetWindowAttribute");
     void *kernel32 = host_GetModuleHandleA("kernel32.dll");
     if (kernel32 != 0)
         *(void **)&g_w.SetThreadExecutionState = host_GetProcAddress(kernel32, "SetThreadExecutionState");
@@ -902,12 +949,14 @@ static void window_mode_apply(int mode)
     void *handle = g_w.MonitorFromWindow(g_w.window, W_MONITOR_DEFAULTTONEAREST);
     const int has_monitor = handle != 0 && g_w.GetMonitorInfoA(handle, &monitor);
     w_rect place = g_w.windowed;
-    unsigned long style = W_WS_OVERLAPPEDWINDOW | W_WS_VISIBLE;
+    // At startup the window is still hidden; finish sizing it before its first visible paint.
+    unsigned long visible = (unsigned long)g_w.GetWindowLongA(g_w.window, W_GWL_STYLE) & W_WS_VISIBLE;
+    unsigned long style = W_WS_OVERLAPPEDWINDOW | visible;
     if (mode != PORT_WINDOW_MODE_WINDOWED) {
         if (!has_monitor)
             return;
         place = mode == PORT_WINDOW_MODE_FULLSCREEN ? monitor.rcMonitor : monitor.rcWork;
-        style = W_WS_POPUP | W_WS_VISIBLE;
+        style = W_WS_POPUP | visible;
     } else if (has_monitor) {
         const long work_w = monitor.rcWork.right - monitor.rcWork.left;
         const long work_h = monitor.rcWork.bottom - monitor.rcWork.top;
@@ -940,8 +989,7 @@ static void window_mode_apply(int mode)
     }
     g_w.SetWindowLongA(g_w.window, W_GWL_STYLE, (long)style);
     g_w.SetWindowPos(g_w.window, 0, (int)place.left, (int)place.top, (int)(place.right - place.left),
-                     (int)(place.bottom - place.top), W_SWP_NOZORDER | W_SWP_NOOWNERZORDER | W_SWP_FRAMECHANGED |
-                     W_SWP_SHOWWINDOW);
+                     (int)(place.bottom - place.top), W_SWP_NOZORDER | W_SWP_NOOWNERZORDER | W_SWP_FRAMECHANGED);
     g_w.mode = mode;
 }
 
@@ -980,6 +1028,7 @@ static unsigned long __stdcall window_thread(void *parameter)
         wc.lpfnWndProc = procedure;
         wc.hInstance = g_w.instance;
         wc.hCursor = visible_cursor(); // shown over menus and the guide (and wherever the pointer is not captured)
+        wc.hbrBackground = g_w.black_brush;
         wc.lpszClassName = "halo3_port_window";
         if (g_w.RegisterClassExA(&wc) == 0) {
             port_write_error("window: RegisterClassExA failed\n");
@@ -990,6 +1039,7 @@ static unsigned long __stdcall window_thread(void *parameter)
     }
     w_rect rect = { 0, 0, (long)request->width, (long)request->height };
     g_w.AdjustWindowRect(&rect, W_WS_OVERLAPPEDWINDOW, 0);
+    g_w.painting_startup = 1;
     void *window = g_w.CreateWindowExA(0, "halo3_port_window", request->title != 0 ? request->title : "halo3",
                                       W_WS_OVERLAPPEDWINDOW, W_CW_USEDEFAULT, W_CW_USEDEFAULT, rect.right - rect.left,
                                       rect.bottom - rect.top, 0, 0, g_w.instance, 0);
@@ -999,7 +1049,20 @@ static unsigned long __stdcall window_thread(void *parameter)
         return 1;
     }
     __atomic_store_n(&g_w.window, window, __ATOMIC_RELEASE);
+    if (g_w.DwmSetWindowAttribute != 0) {
+        const int dark = 1;
+        const unsigned long black = 0;
+        if (g_w.DwmSetWindowAttribute(window, W_DWMWA_USE_IMMERSIVE_DARK_MODE, &dark, sizeof(dark)) < 0)
+            g_w.DwmSetWindowAttribute(window, 19, &dark, sizeof(dark)); // earlier Windows 10 builds
+        g_w.DwmSetWindowAttribute(window, W_DWMWA_BORDER_COLOR, &black, sizeof(black));
+        g_w.DwmSetWindowAttribute(window, W_DWMWA_CAPTION_COLOR, &black, sizeof(black));
+    }
+    // the window mode it opens in (halo3.ini's window_mode, HALO3_WINDOW_MODE), then whatever the Guide makes it
+    // (W_WM_APP_MODE): sized while still hidden, so its first visible paint is already the right shape
+    g_w.mode = PORT_WINDOW_MODE_WINDOWED;
+    window_mode_apply(request->mode);
     g_w.ShowWindow(g_w.window, W_SW_SHOW);
+    g_w.UpdateWindow(g_w.window);
     // Keep the display and system awake while the game window is open (gamepad input alone does not reset idle timers).
     if (g_w.SetThreadExecutionState != 0)
         g_w.SetThreadExecutionState(W_ES_CONTINUOUS | W_ES_DISPLAY_REQUIRED | W_ES_SYSTEM_REQUIRED);
@@ -1007,10 +1070,6 @@ static unsigned long __stdcall window_thread(void *parameter)
     const w_raw_input_device mouse = { 1, 2, 0, g_w.window }; // HID generic desktop: mouse
     if (g_w.RegisterRawInputDevices == 0 || !g_w.RegisterRawInputDevices(&mouse, 1, sizeof(mouse)))
         port_write_error("window: no Raw Input mouse: mouse look reads the pointer's motion\n");
-    // the window mode it opens in (halo3.ini's window_mode, HALO3_WINDOW_MODE), then whatever the Guide makes it
-    // (W_WM_APP_MODE); SetWindowPos sends WM_SIZE (the client area's new size), queued for the first pump
-    g_w.mode = PORT_WINDOW_MODE_WINDOWED;
-    window_mode_apply(request->mode);
     if (g_w.GetClientRect != 0) {
         w_rect client;
         if (g_w.GetClientRect(g_w.window, &client) && client.right > client.left && client.bottom > client.top) {
@@ -1020,6 +1079,7 @@ static unsigned long __stdcall window_thread(void *parameter)
         }
     }
     __atomic_store_n(&g_w.focused, g_w.GetFocus() == g_w.window ? 1 : 0, __ATOMIC_RELEASE);
+    g_w.painting_startup = 0; // later GDI paints leave the swapchain's picture alone
     request->ok = 1;
     host_SetEvent(request->ready); // `request` is the opener's: not touched past here
     w_message message;
