@@ -366,16 +366,24 @@ void render_player_view_setup_albedo_targets(bool unused)
     c_rasterizer::set_render_target(3, (c_rasterizer::e_surface)0);
 
     unsigned long clear_target = 16;
+    unsigned long clear_color = 0x8d1b3c8d;
     if (rasterizer_tiling_get_state()->enabled) clear_target = 17;
 #ifdef HALO3_64BIT
     // Decorators replace only stencil bit 5. Clear the previous frame's object and
     // first-person bits too, before the scope reads them as heat from surface 54.
+    // Also clear TARGET0 (albedo, logical target 13) to black (from Summer's halo-3 port, v0.10.0): Vulkan then
+    // uses a fast LOAD_OP_CLEAR instead of copying the prior frame's accum_ldr snapshot into albedo, and uncovered
+    // pixels are not the 0x8d1b3c8d debug blue, which leaks into bloom and skews auto-exposure in fades/void views.
+    if (!(clear_target & 1)) {
+        clear_target |= 1;
+        clear_color = 0x00000000;
+    }
     clear_target |= 32;
 #endif
     c_rasterizer::refresh_tiling_render_targets();
     c_rasterizer::set_viewport(g_rasterizer_last_rectangles.viewport, 0.0f, 1.0f);
     c_rasterizer::set_scissor_rect(&g_rasterizer_last_rectangles.scissor);
-    c_rasterizer::clear(clear_target, 0x8d1b3c8d, 1.0f, 0);
+    c_rasterizer::clear(clear_target, clear_color, 1.0f, 0);
     c_rasterizer::clear(2, 0x8080ff, 1.0f, 0);
 }
 
