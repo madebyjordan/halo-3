@@ -63,6 +63,10 @@ thread_local __attribute__((tls_model("local-exec"))) s_bitmap_format_cache g_bi
 __declspec(thread) s_bitmap_format_cache g_bitmap_format_cache;
 #endif
 }
+
+// port/probe/extra/h3_hd_logo.cpp: the main menu's logos at high resolution
+bool port_h3_hd_logo_get_texture(long tag_index, long index, const bitmap_data *orig_bitmap,
+    class c_rasterizer_texture_ref *out_element, struct bitmap_data const **out_entry, __int64 *out_datum);
 #endif
 
 // @address 0x177810 ?bitmap_group_get_xenon_hardware_format@@YAEJJPAVc_rasterizer_texture_ref@@PAPBUbitmap_data@@PA_J@Z
@@ -72,6 +76,13 @@ inline unsigned char bitmap_group_get_xenon_hardware_format(long tag_index, long
 {
     const auto *definition = TAG_GET('bitm', bitmap_group, tag_index);
     const auto *bitmaps = (const bitmap_data *)definition->bitmaps.address;
+#ifdef HALO3_64BIT
+    if (index == 0 && definition->bitmaps.count > 0 &&
+        port_h3_hd_logo_get_texture(tag_index, index, &bitmaps[index], out_element, out_entry, out_datum))
+    {
+        return true;
+    }
+#endif
     const long thread_index = get_current_thread_index();
     const auto &resource_cache = g_geometry_globals.manager->m_resource_cache;
     const auto *render_cache = resource_cache.m_render_access.m_per_thread_access_cache[thread_index];
