@@ -993,6 +993,48 @@ async function main() {
     assert.ok(quitMu[a.xuid] > 3 && quitMu[c.xuid] < 3 && quitMu[b.xuid] <= quitMu[c.xuid],
         JSON.stringify(quitMu));
 
+    // a player who did nothing all match (no kill, assist, score or medal in the game result) earns nothing from it:
+    // a's team wins a ranked match on XLAST index 4 (view 7, rating 0xFFFF0005), then the game result shows a sat it
+    // out. a's EXP and ranked win go back, a keeps no rating from it, and with a left out the match has one team, so c
+    // is not rated either. Another machine's copy of the closing write after that still gives a nothing.
+    {
+        const idleWrite = (token, xuid, team, place, done, won) => call('POST', `${T}/sessions/${ssid}/stats`, { xuid,
+            flush: false, views: [
+                { viewId: 4294901760, properties: [int('1000800A', place), int('1000800B', team), int('1000800D', 100)] },
+                { viewId: 7, properties: [int('10000016', 1), int('10000003', 1), int('10000004', done), int('10000005', won)] },
+                { viewId: 1, properties: [int('10000006', won), int('10000009', 1), int('1000000A', done),
+                    int('1000000B', won)] }] }, token);
+        const look = async (xuid) => {
+            const [, out] = await call('POST', `${T}/stats/read`, { xuids: [xuid], specs: [
+                { viewId: 1, columnIds: [4, 10, 11] }, { viewId: 0xFFFF0005, columnIds: [63, 64] }] }, a.token);
+            return out.views.map((v) => v.rows.length ? Object.fromEntries(v.rows[0].columns.map((x) => [x.id, x.value])) : null);
+        };
+        const [aBefore] = await look(a.xuid);
+        for (const t of [a.token, c.token]) {
+            await idleWrite(t, a.xuid, 0, 0, 0, 0);
+            await idleWrite(t, c.xuid, 1, 0, 0, 0);
+        }
+        await idleWrite(a.token, a.xuid, 0, 1, 1, 1);
+        await idleWrite(a.token, c.xuid, 1, 0, 1, 0);
+        let [aGlobal, aRating] = await look(a.xuid);
+        assert.ok(aGlobal[4] === (aBefore[4] || 0) + 1 && aGlobal[11] === (aBefore[11] || 0) + 1 && aRating[63] > 3,
+            'rated and paid before the game result: ' + JSON.stringify([aBefore, aGlobal, aRating]));
+        // sent from a's machine (signed in again here: the tests above moved a); c was renamed, so only a is named
+        assert.strictEqual((await call('POST', '/xlive/v1/players', { xuid: a.xuid, gamertag: a.name,
+            machineId: a.machineId, macAddress: a.macHex, hostAddress: '127.0.0.1', port: 3074 }, a.token))[0], 200);
+        const idleGame = [{ name: a.name, xuid: a.xuid, won: true, kills: 0, deaths: 6, doubles: 0 }];
+        assert.ok((await upload(report(0x1D1En, idleGame))).endsWith('DONE'));
+        await new Promise((r) => setTimeout(r, 100));
+        [aGlobal, aRating] = await look(a.xuid);
+        assert.deepStrictEqual([aGlobal[4], aGlobal[11], aGlobal[10], aRating],
+            [aBefore[4], aBefore[11], (aBefore[10] || 0) + 1, null], 'nothing earned, the game still played');
+        assert.strictEqual((await look(c.xuid))[1], null, 'one team left: nobody rated');
+        await idleWrite(c.token, a.xuid, 0, 1, 1, 1); // c's machine's copy, late
+        await idleWrite(c.token, c.xuid, 1, 0, 1, 0);
+        [aGlobal, aRating] = await look(a.xuid);
+        assert.deepStrictEqual([aGlobal[4], aGlobal[11], aRating], [aBefore[4], aBefore[11], null], 'still nothing');
+    }
+
     // File Share: a uploads a game type and a screenshot to its share (the game's own compressed BLF files), b looks
     // through a's share and downloads them, nobody but a can change it, and what isn't a sound file is turned down
     {

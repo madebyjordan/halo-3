@@ -147,7 +147,7 @@ try {
 // counts once. Kept on disk and apart from the sessions themselves: a result still counts when it arrives after its
 // session is gone (the host left first, or this server was restarted in the middle of the match).
 // session id -> { players: Set of xuids that were in it, hosts: Set of xuids that hosted it (their machine runs its
-// bots), stats: Map xuid -> { before, closed, matchNo, skill }, matchNo: the match being played (each one numbered
+// bots), stats: Map xuid -> { before, closed, matchNo, skill, idle }, matchNo: the match being played (each one numbered
 // when its opening results come), opened: when they last came, ended: its closing results have come, skillSettings: the playlist's TrueSkill settings,
 // touched: time }
 const MATCHES_FILE = path.join(DATA_DIR, 'matches.json');
@@ -903,12 +903,57 @@ function writeStats(session, xuid, body) {
         }
         mine[v.viewId] = columns;
     }
+    if (match.idle) // another machine's copy of a match this player sat out: still nothing earned from it
+        withholdCredit(match, mine);
     noteSkillResult(session, xuid, match, mine, body, views, opening);
     saveStats();
     if (JSON.stringify(mine) !== was) // every machine sends the same numbers: say it once
         log('stats', accounts.has(xuid) ? JSON.stringify(accounts.get(xuid).gamertag) : 'bot ' + xuid,
             opening ? 'started a match:' : 'finished a match:',
             'exp', (mine[1] || {})[4] || 0, 'penalty', (mine[1] || {})[5] || 0);
+}
+
+// A matchmaking player who did nothing all match (no kill, assist, score or medal: left idle, or losing on purpose to
+// push their skill down) earns nothing from it and moves nobody's rating: their EXP and wins for it go back to what
+// they were before it, they keep their rating from before it, and the match is rated as if they were not in it, so
+// their teammates are rated as the player short they were. Games played, completed and the quit penalty still count.
+// Known only from the game result (the carnage report), which comes just after the closing writes: the match is then
+// rated again. Columns: global EXP earned, ranked won, social won; the playlist's won and EXP.
+const NO_CREDIT = new Map([[GLOBAL_STATS, [4, 11, 14]], [PLAYLIST_STATS, [3, 5]]]);
+const IDLE_RESULT_MS = 10 * 60000; // a game result belongs to the match whose closing writes came this recently
+function withholdCredit(match, mine) {
+    for (const [viewId, before] of Object.entries(match.before)) {
+        const columns = NO_CREDIT.get(statRules(Number(viewId)));
+        if (!columns || !mine[viewId])
+            continue;
+        for (const column of columns)
+            if (before[column] === undefined)
+                delete mine[viewId][column];
+            else
+                mine[viewId][column] = before[column];
+    }
+}
+
+const didNothing = (p) => !p.kills && !p.assists && p.score <= 0 && !Object.keys(p.medals).length;
+function noteIdlePlayers(players, t) {
+    for (const p of players) {
+        if (!didNothing(p))
+            continue;
+        for (const m of matches.values()) {
+            const rec = m.stats && m.stats.get(p.xuid);
+            if (!rec || rec.idle || !rec.skill || !rec.skill.finished || rec.matchNo !== m.matchNo || !rec.closed ||
+                t - rec.closed > IDLE_RESULT_MS)
+                continue; // not a matchmaking match this player has just finished
+            rec.idle = true;
+            const mine = stats.get(p.xuid);
+            if (mine)
+                withholdCredit(rec, mine);
+            rateMatch(m, p.xuid);
+            saveStats();
+            log('idle:', JSON.stringify(accounts.get(p.xuid).gamertag),
+                'did nothing all match (no kill, assist, score or medal): no EXP, win or rating from it');
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1139,8 +1184,46 @@ function rateMatch(session, xuid) {
             const mu = typeof before[MU_COLUMN] === 'number' ? before[MU_COLUMN] : SKILL_START.mu;
             const sigma = typeof before[SIGMA_COLUMN] === 'number' ? before[SIGMA_COLUMN] : SKILL_START.sigma;
             players.push({ xuid: x, mu, sigma, weight: rec.skill.weight, team: rec.skill.team,
-                place: rec.skill.score === null ? 0 : rec.skill.score, left: !rec.skill.finished });
+                place: rec.skill.score === null ? 0 : rec.skill.score, left: !rec.skill.finished, idle: !!rec.idle,
+                unrated: typeof before[MU_COLUMN] !== 'number' });
         }
+    // a player who sat the match out (noteIdlePlayers) keeps their rating from before it and is left out of it
+    const counted = players.filter((pl) => !pl.idle);
+    for (const pl of players)
+        [pl.newMu, pl.newSigma] = [pl.mu, pl.sigma];
+    if (rateCounted(counted, session.skillSettings || SKILL_DEFAULTS) || players.some((pl) => pl.idle))
+        keepRatings(view, players);
+}
+
+// the ratings rateMatch worked out, kept (a player with no rating before who is left as they were keeps none)
+function keepRatings(view, players) {
+    let changed = false;
+    for (const pl of players) {
+        let theirs = stats.get(pl.xuid);
+        if (!theirs)
+            stats.set(pl.xuid, theirs = {});
+        const was = theirs[view];
+        if (pl.unrated && pl.newMu === pl.mu && pl.newSigma === pl.sigma) {
+            changed = changed || !!was;
+            delete theirs[view];
+            continue;
+        }
+        if (!was || was[MU_COLUMN] !== pl.newMu || was[SIGMA_COLUMN] !== pl.newSigma)
+            changed = true;
+        theirs[view] = { [MU_COLUMN]: pl.newMu, [SIGMA_COLUMN]: pl.newSigma };
+    }
+    if (!changed) // the same result again (another machine's copy): already said
+        return;
+    saveStats();
+    log('skill', (view >>> 16 === 0xFFFF ? 'ranked' : 'social') + ' view ' + view.toString(16).toUpperCase() + ':',
+        players.sort((a, b) => b.place - a.place).map((pl) =>
+            (accounts.has(pl.xuid) ? JSON.stringify(accounts.get(pl.xuid).gamertag) : 'bot ' + pl.xuid.slice(-2)) +
+            ' ' + pl.mu.toFixed(2) + '>' + pl.newMu.toFixed(2) + '/' + pl.newSigma.toFixed(2) + ' w' + pl.weight +
+            (pl.left ? ' left' : '') + (pl.idle ? ' idle' : '')).join(', '));
+}
+
+// Rates the players of one match (newMu, newSigma); false when it cannot be rated (one team, or nobody stayed).
+function rateCounted(players, settings) {
     // Quitting is a loss, as the game warns when a player goes to leave: the sides are the teams (each player its own
     // in free-for-all), placed by where their players who stayed finished; a side that everyone left comes below all
     // of them. Quitters still count towards their team's strength, so the players who stayed are rated for the match
@@ -1153,14 +1236,13 @@ function rateMatch(session, xuid) {
         byTeam.get(pl.team).push(pl);
     }
     if (byTeam.size < 2 || !players.some((pl) => !pl.left))
-        return;
+        return false;
     const placeOf = new Map(), stayed = players.filter((pl) => !pl.left).map((pl) => pl.place);
     const bottom = Math.min(...stayed) - 1;
     for (const [team, members] of byTeam) {
         const finished = members.filter((pl) => !pl.left);
         placeOf.set(team, finished.length ? Math.max(...finished.map((pl) => pl.place)) : bottom);
     }
-    const settings = session.skillSettings || SKILL_DEFAULTS;
     const rateTeams = (place) => {
         const copies = new Map(players.map((pl) => [pl, { mu: pl.mu, sigma: pl.sigma, weight: pl.weight }]));
         rateSides([...byTeam].map(([team, members]) => ({ place: place(team), players: members.map((pl) => copies.get(pl)) })),
@@ -1178,24 +1260,7 @@ function rateMatch(session, xuid) {
             if (pl.left)
                 [pl.newMu, pl.newSigma] = [lost.get(pl).newMu, lost.get(pl).newSigma];
     }
-    let changed = false;
-    for (const pl of players) {
-        let theirs = stats.get(pl.xuid);
-        if (!theirs)
-            stats.set(pl.xuid, theirs = {});
-        const was = theirs[view];
-        if (!was || was[MU_COLUMN] !== pl.newMu || was[SIGMA_COLUMN] !== pl.newSigma)
-            changed = true;
-        theirs[view] = { [MU_COLUMN]: pl.newMu, [SIGMA_COLUMN]: pl.newSigma };
-    }
-    if (!changed) // the same result again (another machine's copy): already said
-        return;
-    saveStats();
-    log('skill', (view >>> 16 === 0xFFFF ? 'ranked' : 'social') + ' view ' + view.toString(16).toUpperCase() + ':',
-        players.sort((a, b) => b.place - a.place).map((pl) =>
-            (accounts.has(pl.xuid) ? JSON.stringify(accounts.get(pl.xuid).gamertag) : 'bot ' + pl.xuid.slice(-2)) +
-            ' ' + pl.mu.toFixed(2) + '>' + pl.newMu.toFixed(2) + '/' + pl.newSigma.toFixed(2) + ' w' + pl.weight +
-            (pl.left ? ' left' : '')).join(', '));
+    return true;
 }
 
 // a result that could not be kept, once per session and reason (the journal is how a lost result gets explained)
@@ -2874,6 +2939,7 @@ function routeGameResult(body, ip) {
     saveCareers();
     log('game result:', JSON.stringify(game.map), JSON.stringify(game.playlist || 'custom game'), 'for',
         known.map((p) => JSON.stringify(accounts.get(p.xuid).gamertag)).join(', '));
+    noteIdlePlayers(known, t);
     return null;
 }
 
