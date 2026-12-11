@@ -81,6 +81,7 @@ enum port_setting {
     PORT_SETTING_MOUSE_VEHICLE_SENSITIVITY, // [input] mouse_vehicle_sensitivity HALO3_MOUSE_VEHICLE_SENS 0.1 .. 3.0 (live)
     PORT_SETTING_INVERT_MOUSE_Y, // [input]  invert_mouse_y HALO3_INVERT_MOUSE_Y 0 | 1                            (live)
     PORT_SETTING_CROUCH_HOLD,   // [input]   crouch_hold    HALO3_CROUCH_HOLD    1 (hold) | 0 (toggle)            (live)
+    PORT_SETTING_DUAL_WIELD_BY_HAND, // [input] dual_wield_by_hand HALO3_DUAL_WIELD_BY_HAND 0 | 1                 (live)
     PORT_SETTING_KBM_PRESET,    // [input]   kbm_preset     HALO3_KBM_PRESET     modern | classic                 (live)
     PORT_SETTING_VIBRATION,     // [input]   vibration      HALO3_VIBRATION      0 (off) .. 100 (percent)         (live)
     PORT_SETTING_CONTROLLER_AIMING, // [input] controller_aiming HALO3_CONTROLLER_AIMING original | modern         (live)
@@ -184,6 +185,7 @@ float port_config_mouse_zoom_sensitivity(void);  // 0.1 .. 3.0
 float port_config_mouse_vehicle_sensitivity(void); // 0.1 .. 3.0
 int port_config_invert_mouse_y(void);            // 1: moving the mouse forward looks down
 int port_config_crouch_hold(void);          // 1 hold to crouch, 0 a press toggles it
+int port_config_dual_wield_by_hand(void);   // 1 dual wielding: Fire the left hand's weapon, Fire Left the right's
 int port_config_controller_aiming(void);    // 0 original (Halo 3's own stick response), 1 modern
 int port_config_kbm_preset(void);           // port_kbm_preset: what the bindings started from
 // [bindings]: every action's inputs as they are now (a binding halo3.ini leaves out has kbm_preset's).

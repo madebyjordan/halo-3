@@ -178,6 +178,9 @@ static const config_setting k_settings[PORT_SETTING_COUNT] = {
       "1: moving the mouse forward looks down (the controller's inversion is the profile's)" },
     { k_section_input, "crouch_hold", "HALO3_CROUCH_HOLD", k_kind_flag, 1, 0, 0, 0, "1",
       "1: hold the crouch key to crouch; 0: a press crouches and the next stands" },
+    { k_section_input, "dual_wield_by_hand", "HALO3_DUAL_WIELD_BY_HAND", k_kind_flag, 1, 0, 0, 0, "0",
+      "1: dual wielding, each mouse button fires the weapon in that hand (left click the left one,\n"
+      "as on MCC); 0: Fire (left click) fires the right hand's, as the right trigger does" },
     { k_section_input, "kbm_preset", "HALO3_KBM_PRESET", k_kind_choice, 1, 0, 0, k_kbm_presets, "modern",
       "the keyboard layout the bindings start from: modern or classic (grenade on the\n"
       "right mouse button, zoom on the middle one); a binding left out below takes this preset's" },
@@ -1683,6 +1686,7 @@ PORT_MS_ABI unsigned int port_config_mic_device(char *out, unsigned int capacity
 int port_config_raw_mouse(void) { return flag_now(PORT_SETTING_RAW_MOUSE, 1); }
 int port_config_invert_mouse_y(void) { return flag_now(PORT_SETTING_INVERT_MOUSE_Y, 0); }
 int port_config_crouch_hold(void) { return flag_now(PORT_SETTING_CROUCH_HOLD, 1); }
+int port_config_dual_wield_by_hand(void) { return flag_now(PORT_SETTING_DUAL_WIELD_BY_HAND, 0); }
 
 int port_config_controller_aiming(void)
 {

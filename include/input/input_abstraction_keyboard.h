@@ -46,6 +46,8 @@ public:
         return larger(m_pad.get_down_frames(), m_keys ? m_keys->get_down_frames() : 0);
     }
     unsigned char down_frames() const { return larger(m_pad.down_frames(), m_keys ? m_keys->down_frames() : 0); }
+    // The keyboard's button alone (0 for controllers 1..3).
+    unsigned char keyboard_down_frames() const { return m_keys ? m_keys->down_frames() : 0; }
     unsigned short get_down_msec() const
     {
         const unsigned short pad = m_pad.get_down_msec(), keys = m_keys ? m_keys->get_down_msec() : 0;
@@ -109,10 +111,15 @@ public:
     // the Southpaw preset swaps on the controller only (player_control.cpp, player_control_trigger): the keyboard's Fire
     // is always the right hand's and Fire Left the left's.
     c_input_action get_button(long action, long keyboard_action);
+    // Dual Wield Buttons By Hand (port_input_dual_wield_by_hand): a dual wielder's keyboard triggers swapped, which
+    // player_control_trigger reads.
+    void swap_keyboard_triggers(bool swap) { m_swap_keyboard_triggers = swap; }
+    bool keyboard_triggers_swapped() const { return m_swap_keyboard_triggers; }
 
 private:
     long m_controller_index;
     s_game_input_state *m_input_state;
+    bool m_swap_keyboard_triggers = false;
 };
 
 // The input frames (input_abstraction_button_down_input_frames) the action has been down: the larger of the

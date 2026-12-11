@@ -133,6 +133,10 @@ PORT_MS_ABI int port_input_mouse_aiming(unsigned int user);
 // how far the stick is pushed, not from each axis on its own (tu/blamlibxbox/player_control.cpp). The top turn
 // speeds, the profile's look sensitivity and the aim assist are the same in both.
 PORT_MS_ABI int port_input_modern_aiming(void);
+// Dual Wield Buttons ([input] dual_wield_by_hand, HALO3_DUAL_WIELD_BY_HAND; live, Settings > Game Controls): 1 By
+// Hand, a dual wielder's keyboard Fire (left click) fires the left hand's weapon and Fire Left (right click) the
+// right's, as on MCC; 0 Triggers, Fire the right hand's as the controller's right trigger does. Controllers unchanged.
+PORT_MS_ABI int port_input_dual_wield_by_hand(void);
 // Taps between two polls. The game polls a controller once a main-loop pass (60 times a second at HALO3_FPS=30);
 // a key, button or scripted press that goes down and up again between two polls would never be seen. The keyboard,
 // mouse buttons, input script and Linux gamepads report the events that change their state, so a "poll" (the title's

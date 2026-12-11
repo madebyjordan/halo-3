@@ -124,6 +124,9 @@ static const port_setting_descriptor k_kbm_rows[] = {
     { PORT_SETTING_CROUCH_HOLD, "Crouch Mode",
       "Hold: crouch while the key is down. Toggle: a press crouches, the next (or a jump) stands.",
       { "1", "0" }, { "Hold", "Toggle" } },
+    { PORT_SETTING_DUAL_WIELD_BY_HAND, "Dual Wield Buttons",
+      "By Hand: left click fires the left weapon, right click the right one (as on MCC). Triggers: left click fires the right weapon, as the right trigger does.",
+      { "0", "1" }, { "Triggers", "By Hand" } },
 };
 #define ROW_COUNT(rows) (int)(sizeof(rows) / sizeof((rows)[0]))
 static const port_settings_category k_categories[] = {

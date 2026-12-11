@@ -56,6 +56,7 @@ static int g_actions_valid;
 
 static volatile unsigned long g_settings_revision = ~0ul;
 static volatile int g_setting_raw, g_setting_invert, g_setting_crouch_hold, g_setting_modern_aiming;
+static volatile int g_setting_dual_wield_by_hand;
 static volatile int g_setting_sensitivity;         // hundredths
 static volatile int g_setting_acceleration;        // hundredths (0 = off)
 static volatile int g_setting_zoom_sensitivity;    // hundredths
@@ -84,6 +85,7 @@ static void settings_refresh(void)
     __atomic_store_n(&g_setting_invert, port_config_invert_mouse_y(), __ATOMIC_RELAXED);
     __atomic_store_n(&g_setting_crouch_hold, port_config_crouch_hold(), __ATOMIC_RELAXED);
     __atomic_store_n(&g_setting_modern_aiming, port_config_controller_aiming(), __ATOMIC_RELAXED);
+    __atomic_store_n(&g_setting_dual_wield_by_hand, port_config_dual_wield_by_hand(), __ATOMIC_RELAXED);
     __atomic_store_n(&g_setting_sensitivity, (int)(port_config_mouse_sensitivity() * 100.0f + 0.5f), __ATOMIC_RELAXED);
     __atomic_store_n(&g_setting_acceleration, (int)(port_config_mouse_acceleration() * 100.0f + 0.5f),
                      __ATOMIC_RELAXED);
@@ -406,6 +408,12 @@ PORT_MS_ABI int port_input_modern_aiming(void)
 {
     settings_refresh();
     return __atomic_load_n(&g_setting_modern_aiming, __ATOMIC_RELAXED);
+}
+
+PORT_MS_ABI int port_input_dual_wield_by_hand(void)
+{
+    settings_refresh();
+    return __atomic_load_n(&g_setting_dual_wield_by_hand, __ATOMIC_RELAXED);
 }
 
 static int script_active(void);

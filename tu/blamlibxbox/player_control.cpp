@@ -983,11 +983,12 @@ unsigned player_control_keyboard_context(long unit_index)
 
 // The trigger action `trigger` (_input_action_right_trigger: the right hand's, or the left's) of a player whose
 // controller's triggers the Southpaw preset swaps (`swap_triggers`, dual wielding): the controller's other trigger, but
-// the keyboard's own binding (Fire, Fire Left), which no button preset changes.
+// the keyboard's own binding (Fire, Fire Left), which no button preset changes. Dual wielding with Dual Wield Buttons
+// By Hand (port_input_dual_wield_by_hand), the keyboard's are swapped instead: Fire (left click) the left hand's.
 static player_control_action player_control_trigger(c_input_actions &actions, bool swap_triggers, long trigger)
 {
     const long other = trigger == _input_action_right_trigger ? _input_action_left_trigger : _input_action_right_trigger;
-    return actions.get_button(swap_triggers ? other : trigger, trigger);
+    return actions.get_button(swap_triggers ? other : trigger, actions.keyboard_triggers_swapped() ? other : trigger);
 }
 #else
 typedef c_abstract_button &player_control_action;
@@ -1375,6 +1376,13 @@ void player_control_get_controller_input(long input_user_index, e_controller_ind
                     18) &
                 1;
     }
+#if !defined(_XBOX) || defined(__clang__)
+    // GAME-CHANGES "Keyboard and mouse": a crouch starts only with the move stick under half way, which a stick eases
+    // to but keys never do (their throttle is always full); a press of the keyboard's Crouch counts as eased.
+    const bool keyboard_crouch = actions->get_button(_input_action_crouch).keyboard_down_frames() == 1;
+#else
+    const bool keyboard_crouch = false;
+#endif
     if (!crouch_input_suppressed)
     {
         if (weapon_prevents_crouching)
@@ -1384,7 +1392,7 @@ void player_control_get_controller_input(long input_user_index, e_controller_ind
         else if (!crouch_lock_enabled || airborne)
         {
             if (actions->get_button(_input_action_crouch).down_frames() == 1 &&
-                (airborne || input->throttle.y * input->throttle.y + input->throttle.x * input->throttle.x < 0.25f))
+                (airborne || keyboard_crouch || input->throttle.y * input->throttle.y + input->throttle.x * input->throttle.x < 0.25f))
                 state->crouch_locked = true;
             if (!actions->get_button(_input_action_crouch).down_frames())
                 state->crouch_locked = false;
@@ -1392,7 +1400,8 @@ void player_control_get_controller_input(long input_user_index, e_controller_ind
         else
         {
             if (actions->get_button(_input_action_crouch).down_frames() == 1 &&
-                (state->crouch_locked || input->throttle.y * input->throttle.y + input->throttle.x * input->throttle.x < 0.25f))
+                (state->crouch_locked || keyboard_crouch ||
+                 input->throttle.y * input->throttle.y + input->throttle.x * input->throttle.x < 0.25f))
                 state->crouch_locked = !state->crouch_locked;
             if (!actions->get_button(_input_action_crouch).down_frames() && state->crouch_frames >= 15)
                 state->crouch_locked = false;
@@ -1450,6 +1459,9 @@ void player_control_get_controller_input(long input_user_index, e_controller_ind
         c_player_profile_interface *profile = g_controller_globals.controllers[controller_index].get_player_profile_interface();
         if (profile && profile->get_button_preset() == 1)
             swap_triggers = true;
+#if !defined(_XBOX) || defined(__clang__)
+        actions.swap_keyboard_triggers(controller_index == _controller0 && port_input_dual_wield_by_hand());
+#endif
     }
     input->primary_trigger = player_control_trigger(actions, swap_triggers, _input_action_right_trigger).get_down_amount();
     input->secondary_trigger = player_control_trigger(actions, swap_triggers, _input_action_left_trigger).get_down_amount();
