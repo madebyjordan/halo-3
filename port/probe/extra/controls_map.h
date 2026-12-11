@@ -16,24 +16,11 @@
 
 #include "input/kbm_bindings.h"
 
-enum { k_controls_map_actions = 24, k_controls_map_hits = 160 };
+enum { k_controls_map_actions = 26, k_controls_map_hits = 160 };
 enum e_controls_view { k_controls_view_none, k_controls_view_controller, k_controls_view_kbm };
 // What a place on the map is: an input (port/sdk/input/kbm_bindings.h's port_kbm_code), the header's arrows, or an
 // action no input presses (the footer's "Not bound" chips: k_controls_target_action + its port_kbm_action).
 enum { k_controls_target_previous = -1, k_controls_target_next = -2, k_controls_target_action = 1000 };
-
-// The keys gameplay keeps whatever the bindings say (port/sdk/input/kbm_context.c's fixed keys; Escape is the Pause
-// binding, which cannot change either): lit on the map with what they do, never rebound.
-struct controls_map_fixed
-{
-    int code;
-    const char *label;
-};
-static const controls_map_fixed k_controls_map_fixed[] = {
-    { k_port_key_f1, "Settings (Start Menu)" },
-    { k_port_key_home, "Xbox Guide" },
-    { k_port_key_grave, "Xbox Guide" },
-};
 
 struct controls_map_view
 {

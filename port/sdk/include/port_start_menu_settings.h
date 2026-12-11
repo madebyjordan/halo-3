@@ -56,7 +56,7 @@ PORT_MS_ABI int port_settings_kbm_category(void);
 PORT_MS_ABI int port_settings_listed_count(void);
 // The keyboard map's view of the bindings (port/sdk/input/kbm_bindings.h codes): every action's two inputs
 // (`out`: PORT_SETTINGS_ACTIONS x 2), an input's and an action's names, and whether an action is fixed (Pause).
-#define PORT_SETTINGS_ACTIONS 24
+#define PORT_SETTINGS_ACTIONS 26
 PORT_MS_ABI void port_settings_binding_codes(unsigned char *out);
 PORT_MS_ABI const char *port_settings_code_label(int code);
 PORT_MS_ABI const char *port_settings_action_label(int action);
@@ -66,7 +66,7 @@ PORT_MS_ABI int port_settings_codes_overlap(int a, int b);
 // Moves everything input `from` presses onto input `to` (Delete: unbinds them). Returns the bindings changed, 0 when
 // none could be (nothing on `from`, a fixed action), -1 when `to` is reserved (Escape).
 PORT_MS_ABI int port_settings_rebind_input(int from, int to);
-// An input no binding can take: Escape (pause), F1 (Settings), Home and ` (the Guide).
+// An input no binding can take: Escape (the pause menu, and what cancels a capture).
 PORT_MS_ABI int port_settings_input_fixed(int code);
 // Binds an action that has no input to input `to` (its primary). Returns 1, 0 when it cannot, -1 when `to` is reserved.
 PORT_MS_ABI int port_settings_bind_action(int action, int to);

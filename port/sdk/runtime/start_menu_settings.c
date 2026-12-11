@@ -556,11 +556,10 @@ PORT_MS_ABI const char *port_settings_action_label(int action) { return port_kbm
 PORT_MS_ABI int port_settings_action_fixed(int action) { return port_kbm_action_fixed(action); }
 PORT_MS_ABI int port_settings_codes_overlap(int a, int b) { return port_kbm_codes_overlap(a, b); }
 
-// The keys whatever the bindings say: Escape (the pause menu), F1 (the Start Menu's Settings), Home and ` (the Guide)
-// (port/sdk/input/kbm_context.c's fixed keys of gameplay).
+// The key no binding takes: Escape (the pause menu, and what cancels a capture).
 PORT_MS_ABI int port_settings_input_fixed(int code)
 {
-    return code == k_port_key_escape || code == k_port_key_f1 || code == k_port_key_home || code == k_port_key_grave;
+    return code == k_port_key_escape;
 }
 
 PORT_MS_ABI int port_settings_bind_action(int action, int to)

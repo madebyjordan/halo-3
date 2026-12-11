@@ -1,4 +1,5 @@
 #include "port_input.h"
+#include "../runtime/port_config.h"
 
 #define ROLE(c) (1u << k_kbm_##c)
 #define PLAY (ROLE(gameplay) | ROLE(vehicle) | ROLE(forge_player))
@@ -17,10 +18,7 @@ static const struct {
     int code;
     unsigned controls, actions;
 } fixed[] = {
-    { WORLD | NAV | FIELD, k_port_key_home, PORT_XINPUT_GUIDE, 0 },
-    { WORLD | NAV, k_port_key_grave, PORT_XINPUT_GUIDE, 0 },
     { ROLE(main_menu) | EDIT | ROLE(theater), k_port_key_escape, PORT_XINPUT_START, 0 },
-    { WORLD | UI, k_port_key_f1, PORT_XINPUT_START, 0 },
     { EDIT | ROLE(theater) | UI, k_port_key_tab, PORT_XINPUT_BACK, 0 },
     { ROLE(menu) | ROLE(scoreboard) | ROLE(guide) | FIELD, k_port_key_escape, PORT_XINPUT_B, 0 },
     { FIELD, k_port_key_backspace, PORT_XINPUT_X, 0 },
@@ -79,9 +77,47 @@ static const struct {
     { ROLE(theater), k_port_key_h, PORT_XINPUT_B, 0 },
 };
 
+// The Start and Guide buttons' bindings (Start Menu: F1, Xbox Guide: Home and `, by default) press them outside
+// gameplay too: the Guide's everywhere, as the controller's Guide button is; Start where a key of the screen's own does
+// not already mean something else (a menu keeps its keys).
+static const struct {
+    unsigned roles;
+    int action;
+    unsigned controls;
+} k_system[] = {
+    { WORLD | NAV | FIELD, PORT_KBM_GUIDE, PORT_XINPUT_GUIDE },
+    { WORLD | UI, PORT_KBM_START_MENU, PORT_XINPUT_START },
+};
+
+// A key that types in the Guide's text field: never a button there.
+static int types_text(int code)
+{
+    return (code >= k_port_key_a && code <= k_port_key_9) || code == k_port_key_space ||
+           (code >= k_port_key_grave && code <= k_port_key_slash);
+}
+
+// System row `i`'s input in `slot` as `context` takes it (PORT_KBM_NONE: none there).
+static int system_code(enum e_kbm_context context, unsigned i, int slot, const port_kbm_bindings *bindings)
+{
+    if (!(k_system[i].roles & (1u << context)))
+        return PORT_KBM_NONE;
+    const int code = bindings->codes[k_system[i].action][slot];
+    if (code <= PORT_KBM_NONE || code >= PORT_KBM_CODE_COUNT || (context == k_kbm_guide_text && types_text(code)))
+        return PORT_KBM_NONE;
+    return code;
+}
+
 unsigned port_kbm_guide_button(enum e_kbm_context context, int code)
 {
     if (!port_kbm_guide_context(context)) return 0;
+    port_kbm_bindings bindings; // (the Guide's key events can come before the first poll: halo3.ini's as they are now)
+    port_config_kbm_bindings(&bindings);
+    for (unsigned i = 0; i < sizeof(k_system) / sizeof(k_system[0]); ++i)
+        for (int slot = 0; slot < PORT_KBM_BINDS; ++slot) {
+            const int bound = system_code(context, i, slot, &bindings);
+            if (bound && port_kbm_codes_overlap(bound, code))
+                return k_system[i].controls;
+        }
     for (unsigned i = 0; i < sizeof(fixed) / sizeof(fixed[0]); ++i)
         if ((fixed[i].roles & (1u << context)) && fixed[i].code == code)
             return fixed[i].controls;
@@ -91,6 +127,14 @@ unsigned port_kbm_guide_button(enum e_kbm_context context, int code)
 int port_kbm_guide_key(enum e_kbm_context context, unsigned button)
 {
     if (!port_kbm_guide_context(context)) return PORT_KBM_NONE;
+    port_kbm_bindings bindings;
+    port_config_kbm_bindings(&bindings);
+    for (unsigned i = 0; i < sizeof(k_system) / sizeof(k_system[0]); ++i)
+        for (int slot = 0; slot < PORT_KBM_BINDS && k_system[i].controls == button; ++slot) {
+            const int code = system_code(context, i, slot, &bindings);
+            if (code)
+                return code;
+        }
     for (unsigned i = 0; i < sizeof(fixed) / sizeof(fixed[0]); ++i)
         if ((fixed[i].roles & (1u << context)) && fixed[i].controls == button)
             return fixed[i].code;
@@ -178,6 +222,12 @@ int port_kbm_context_button_key(enum e_kbm_context context, unsigned control,
         if ((fixed[i].roles & (1u << context)) && prompt_controls(context, &layout[code]) == control)
             return code;
     }
+    for (unsigned i = 0; i < sizeof(k_system) / sizeof(k_system[0]); ++i)
+        for (int slot = 0; slot < PORT_KBM_BINDS; ++slot) {
+            code = system_code(context, i, slot, bindings);
+            if (code && key_matches_control(context, code, control, layout))
+                return code;
+        }
     return PORT_KBM_NONE;
 }
 
@@ -228,4 +278,18 @@ void port_kbm_build_layout(enum e_kbm_context context, unsigned weapon_context, 
             map->actions = map->hold = fixed[i].actions;
         }
     }
+    if (port_kbm_uses_bindings(context))
+        return; // (gameplay took them with the rest)
+    for (unsigned i = 0; i < sizeof(k_system) / sizeof(k_system[0]); ++i)
+        for (int slot = 0; slot < PORT_KBM_BINDS; ++slot) {
+            const int code = system_code(context, i, slot, bindings);
+            for (int c = code == PORT_KBM_WHEEL ? PORT_KBM_WHEEL_UP : code; code && c <= (code == PORT_KBM_WHEEL ?
+                     PORT_KBM_WHEEL_DOWN : code); ++c) {
+                port_kbm_mapping *map = &layout[c];
+                if (k_system[i].controls == PORT_XINPUT_GUIDE || (!map->controls && !map->actions)) {
+                    map->controls |= k_system[i].controls;
+                    map->bindings |= 1u << k_system[i].action;
+                }
+            }
+        }
 }

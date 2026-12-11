@@ -2622,15 +2622,6 @@ unsigned long map_actions(const controls_map_view &view, int code)
     return actions;
 }
 
-// What a key gameplay keeps does (F1, Home, `), or null.
-const char *map_fixed(int code)
-{
-    for (size_t i = 0; i < sizeof(k_controls_map_fixed) / sizeof(k_controls_map_fixed[0]); i++)
-        if (k_controls_map_fixed[i].code == code)
-            return k_controls_map_fixed[i].label;
-    return 0;
-}
-
 struct s_map_drawn
 {
     controls_map_hit hits[k_controls_map_hits];
@@ -2687,7 +2678,7 @@ s_key_style map_style(const s_frame *frame, const controls_map_view &view, int h
         style.fill = mix(0x99e38b4f, 0x40e38b4f, map_pulse(frame));
         style.border = k_amber;
         style.ink = k_white;
-    } else if (actions || map_fixed(code)) {
+    } else if (actions) {
         style.fill = k_lit_fill;
         style.border = k_lit_border;
         style.ink = k_white;
@@ -2881,21 +2872,15 @@ void map_tooltip(s_frame *frame, const s_map_drawn &drawn, const controls_map_vi
         return;
     }
     const unsigned long actions = map_actions(view, code);
-    const char *fixed = map_fixed(code);
     to_wide(port_settings_code_label(code), lines[count], 64, true);
     colors[count++] = k_amber;
     bool changeable = false;
-    if (fixed) {
-        to_wide(fixed, lines[count], 64, false);
+    for (int action = 0; action < k_controls_map_actions && count < 5; action++) {
+        if (!(actions >> action & 1))
+            continue;
+        to_wide(port_settings_action_label(action), lines[count], 64, false);
         colors[count++] = k_white;
-    } else {
-        for (int action = 0; action < k_controls_map_actions && count < 5; action++) {
-            if (!(actions >> action & 1))
-                continue;
-            to_wide(port_settings_action_label(action), lines[count], 64, false);
-            colors[count++] = k_white;
-            changeable = changeable || !port_settings_action_fixed(action);
-        }
+        changeable = changeable || !port_settings_action_fixed(action);
     }
     if (count == 1) {
         to_wide("Not bound", lines[count], 64, false);

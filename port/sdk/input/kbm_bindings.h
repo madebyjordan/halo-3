@@ -109,7 +109,9 @@ int port_kbm_codes_overlap(int a, int b);
     X(DPAD_LEFT, "dpad_left", "D-Pad Left", "left", "left")                                                         \
     X(DPAD_RIGHT, "dpad_right", "D-Pad Right", "right", "right")                                                    \
     X(SCOREBOARD, "scoreboard", "Scoreboard", "tab", "tab")                                                         \
-    X(PAUSE, "pause", "Pause Menu", "escape", "escape")
+    X(PAUSE, "pause", "Pause Menu", "escape", "escape")                                                             \
+    X(START_MENU, "start_menu", "Start Menu", "f1", "f1")                                                           \
+    X(GUIDE, "guide", "Xbox Guide", "home, grave", "home, grave")
 
 enum port_kbm_action {
 #define PORT_KBM_ENUM(id, key, label, modern, classic) PORT_KBM_##id,
@@ -181,8 +183,10 @@ enum port_kbm_role {
     PORT_KBM_ROLE_TAP,     // down while held, but never held long: Reload is the action button's tap (reload), never
                            // its hold (pick up a weapon, enter a vehicle), which Action is
     PORT_KBM_ROLE_AXIS,    // a movement direction (the left stick's): no game action
-    PORT_KBM_ROLE_CONTROLLER, // a controller button the game's menus read (Pause: Start, Scoreboard: Back), pressed on
-                              // the keyboard's controller (port_kbm_action_controller_button)
+    PORT_KBM_ROLE_CONTROLLER, // a controller button the game's menus read (Pause and Start Menu: Start, Scoreboard:
+                              // Back, Xbox Guide: the Guide button), pressed on the keyboard's controller
+                              // (port_kbm_action_controller_button); Start Menu and Xbox Guide press theirs outside
+                              // gameplay too (kbm_context.c)
 };
 
 // Halo 3's actions the binding presses (a bit per port_halo_action), the contexts it applies in, its role, and (for

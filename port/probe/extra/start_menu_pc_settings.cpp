@@ -357,17 +357,6 @@ public:
             port_settings_listen(get_screen_index());
             return;
         }
-        for (const controls_map_fixed &fixed : k_controls_map_fixed) {
-            if (fixed.code == code) {
-                strcpy(notice_text, port_settings_code_label(code));
-                strncat(notice_text, " always opens ", sizeof(notice_text) - strlen(notice_text) - 1);
-                strncat(notice_text, fixed.label, sizeof(notice_text) - strlen(notice_text) - 1);
-                strncat(notice_text, ". It cannot change.", sizeof(notice_text) - strlen(notice_text) - 1);
-                rows->notice = notice_text;
-                rows->selected = list->get_focused_element_handle();
-                return;
-            }
-        }
         unsigned char codes[PORT_SETTINGS_ACTIONS][PORT_KBM_BINDS];
         port_settings_binding_codes(&codes[0][0]);
         char names[96] = "";
