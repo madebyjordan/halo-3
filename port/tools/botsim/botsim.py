@@ -50,7 +50,7 @@ def run_one(args, tag):
     env.update({
         "HALO3_DATA": sim_data,
         "HALO3_DISC": os.path.join(main_data, "disc"),
-        "HALO3_SHADER_PACK": os.path.join(main_data, "shaders", "halo3_shaders.pack"),
+        "HALO3_SHADER_PACK": args.shader_pack or os.path.join(main_data, "shaders", "halo3_shaders.pack"),
         "PORT_STUB_CONTINUE": "1",
         "HALO3_SKIP_INTRO": "1",
         "HALO3_AUDIO_BACKEND": "null",
@@ -93,7 +93,7 @@ def run_one(args, tag):
         env["HALO3_VULKAN"] = "1"
         env["HALO3_WINDOW_MODE"] = "windowed"
         env["HALO3_RESOLUTION"] = args.resolution
-        env["HALO3_FPS"] = "60"
+        env["HALO3_FPS"] = str(args.fps)
         if args.frames > 0:
             env["HALO3_DUMP_FRAMES"] = out.replace("\\", "/")
             env["HALO3_DUMP_EVERY"] = str(args.frames)
@@ -156,6 +156,8 @@ def main():
     ap.add_argument("--out", default=paths.runs(), help="where runs are kept (see paths.py)")
     ap.add_argument("--frames", type=int, default=0, help="save a screenshot every N frames (0 = none)")
     ap.add_argument("--resolution", default="1280x720")
+    ap.add_argument("--shader-pack", default="", help="shader pack to use (default: the installed one)")
+    ap.add_argument("--fps", type=int, default=60, help="frame rate cap (HALO3_FPS); 0 = uncapped")
     ap.add_argument("--headless", action="store_true", help="no window and no graphics card (HALO3_VULKAN=0)")
     ap.add_argument("--fast", action="store_true", help="with --headless: run as fast as the machine allows")
     ap.add_argument("--script", default="", help="extra scripted button presses (HALO3_INPUT_SCRIPT syntax)")
