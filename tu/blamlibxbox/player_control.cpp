@@ -1547,6 +1547,19 @@ void player_control_get_controller_input(long input_user_index, e_controller_ind
             input->control_flags |= 0x200;
 #endif
     }
+#if !defined(_XBOX) || defined(__clang__)
+    // D-pad down (the keyboard's Down arrow) lowers or raises the weapon in one press, in every game: Bungie's toggle
+    // above wants the debug combo held 3 seconds and is off over Live. Not while that combo is held, or it would toggle
+    // twice.
+    else
+    {
+        static bool lower_weapon_held[k_number_of_controllers];
+        const bool held = input_abstraction_action_down_input_frames(controller_index, _input_action_unknown20) != 0;
+        if (held && !lower_weapon_held[controller_index])
+            input->control_flags |= 0x400;
+        lower_weapon_held[controller_index] = held;
+    }
+#endif
 
     bool switch_grenade = actions->get_button(_input_action_switch_grenade).get_down_frames() > 0;
     PLAYER_CONTROL_SET_FLAG(input->control_flags, 1, !switch_grenade && state->switch_grenade_held);
@@ -1985,6 +1998,28 @@ static void player_control_latch_taps(long input_user_index, control *action, fl
 #endif
 
 // @address 0x225170 player_control_update_player
+#if !defined(_XBOX) || defined(__clang__)
+// D-pad down's lowered weapon (control flag 10, set above): the state and action flag Bungie's debug toggle uses
+// (user->hud_toggled -> action flag 14, the unit's lowered weapon), in every game. Firing, melee, a grenade, the action
+// button and the like raise it again, as they end Bungie's.
+static void player_control_lower_weapon_toggle(s_player_control_user_state *user, s_player_control_input *input)
+{
+    if (PLAYER_CONTROL_TEST_BIT(input->control_flags, 10))
+        user->hud_toggled = !user->hud_toggled;
+    if (PLAYER_CONTROL_TEST_BIT(input->action_flags, 5) || PLAYER_CONTROL_TEST_BIT(input->action_flags, 6) ||
+        PLAYER_CONTROL_TEST_BIT(input->action_flags, 9) || PLAYER_CONTROL_TEST_BIT(input->action_flags, 18) ||
+        PLAYER_CONTROL_TEST_BIT(input->action_flags, 19) || PLAYER_CONTROL_TEST_BIT(input->action_flags, 23) ||
+        PLAYER_CONTROL_TEST_BIT(input->action_flags, 24) || PLAYER_CONTROL_TEST_BIT(input->action_flags, 28))
+    {
+        user->hud_toggled = false;
+    }
+    if (user->hud_toggled)
+        input->action_flags |= 0x4000;
+    else
+        input->action_flags &= ~0x4000;
+}
+#endif
+
 extern "C" void player_control_update_player(
     long player_index, long input_user_index, long controller_index, float world_seconds_elapsed, float game_seconds_elapsed)
 {
@@ -2156,6 +2191,9 @@ extern "C" void player_control_update_player(
             if (user->hud_toggled)
                 input.action_flags |= 0x4000;
         }
+#if !defined(_XBOX) || defined(__clang__)
+        player_control_lower_weapon_toggle(user, &input);
+#endif
     }
     else
     {

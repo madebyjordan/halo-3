@@ -105,7 +105,7 @@ int port_kbm_codes_overlap(int a, int b);
     X(FLASHLIGHT, "flashlight", "Flashlight", "v", "v")                                                             \
     X(VEHICLE_BOOST, "vehicle_boost", "Vehicle Boost", "lshift", "lshift")                                          \
     X(DPAD_UP, "dpad_up", "D-Pad Up", "up", "up")                                                                   \
-    X(DPAD_DOWN, "dpad_down", "D-Pad Down", "down", "down")                                                         \
+    X(DPAD_DOWN, "dpad_down", "Lower Weapon (D-Pad Down)", "down", "down")                                          \
     X(DPAD_LEFT, "dpad_left", "D-Pad Left", "left", "left")                                                         \
     X(DPAD_RIGHT, "dpad_right", "D-Pad Right", "right", "right")                                                    \
     X(SCOREBOARD, "scoreboard", "Scoreboard", "tab", "tab")                                                         \
