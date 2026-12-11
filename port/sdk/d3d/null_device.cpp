@@ -2840,6 +2840,32 @@ ULONG WINAPI D3DResource_Release(D3DResource *pThis)
                 bound = true;
         }
         if (!bound) {
+            if (gpu())
+                port_vk_release_surface(pThis);
+            pThis->Common &= ~D3DCOMMON_D3DCREATED;
+            RtlFreeHeap(GetProcessHeap(), 0, pThis);
+        }
+    } else if ((pThis->Common & D3DCOMMON_TYPE_MASK) == D3DCOMMON_TYPE_TEXTURE &&
+               (pThis->Common & D3DCOMMON_D3DCREATED) != 0) {
+        // a texture D3DDevice_CreateTexture made (from Summer's halo-3 port, v0.10.1): its image and its memory go
+        // back, or every runtime texture the game makes and releases leaks
+        bool bound = false;
+        for (DWORD i = 0; i < PORT_VK_SAMPLER_COUNT; i++) {
+            if (g_hal.state.textures[i] == (D3DBaseTexture *)pThis) {
+                bound = true;
+                break;
+            }
+        }
+        if (!bound) {
+            if (gpu())
+                port_vk_release_texture(pThis);
+            for (DWORD i = 0; i < PORT_VK_SAMPLER_COUNT; i++) {
+                if (g_texture_headers[i].texture == (const D3DBaseTexture *)pThis)
+                    g_texture_headers[i].texture = 0;
+            }
+            D3DBaseTexture *tex = (D3DBaseTexture *)pThis;
+            if (tex->Format.BaseAddress != 0)
+                XPhysicalFree((void *)(size_t)((DWORD)tex->Format.BaseAddress << 12));
             pThis->Common &= ~D3DCOMMON_D3DCREATED;
             RtlFreeHeap(GetProcessHeap(), 0, pThis);
         }

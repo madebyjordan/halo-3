@@ -7401,6 +7401,116 @@ void PORT_MS_ABI port_vk_set_render_target(uint32_t index, const s_port_vk_surfa
     }
 }
 
+// A surface or texture the game released (D3DResource_Release): its images go back, so runtime textures and
+// surfaces do not leak GPU memory (from Summer's halo-3 port, v0.10.1).
+void PORT_MS_ABI port_vk_release_surface(const void *key)
+{
+    if (record_remote()) {
+        return record_sync([&] { port_vk_release_surface(key); });
+    }
+    if (g_started <= 0 || key == 0)
+        return;
+    uint32_t index = 0;
+    if (!map_find(&g_target_index, key_of(key), &index) || index >= g_targets.count)
+        return;
+    s_target_entry *entry = &g_targets.items[index];
+    if (entry->back_buffer)
+        return;
+    bool was_bound = false;
+    for (uint32_t i = 0; i < 4; i++) {
+        if (g_bound_color[i] == entry) {
+            g_bound_color[i] = 0;
+            ++g_rt_bias_epoch;
+            was_bound = true;
+        }
+        if (entry->image != 0 && g_pass_color[i] == entry->image)
+            was_bound = true;
+    }
+    if (g_bound_depth == entry || (entry->image != 0 && g_pass_depth == entry->image)) {
+        if (g_bound_depth == entry)
+            g_bound_depth = 0;
+        was_bound = true;
+    }
+    if (was_bound) {
+        end_pass();
+        clear_pass_attachments();
+        pass_format_changed();
+    }
+    materialize_pending_7e3_for_owner(entry);
+    unlink_color_snapshot(entry);
+    if (entry->logical_target != 0 && entry->logical_target != 0xffffffffu) {
+        uint32_t owner_idx = 0;
+        if (map_find(&g_logical_owner, logical_key(entry->logical_target), &owner_idx) && owner_idx == index + 1u)
+            map_set(&g_logical_owner, logical_key(entry->logical_target), 0u);
+    }
+    if (entry->image != 0) {
+        gpu_image_retire(g_gpu, entry->image);
+        entry->image = 0;
+    }
+    if (entry->shell_image != 0) {
+        gpu_image_retire(g_gpu, entry->shell_image);
+        entry->shell_image = 0;
+    }
+    entry->width = 0;
+    entry->height = 0;
+    entry->host_width = 0;
+    entry->host_height = 0;
+    entry->scale = 0;
+    entry->logical_target = 0;
+    entry->content = 0;
+    entry->restored_texture = 0;
+    entry->restored_content = 0;
+    entry->shell_height = 0;
+    entry->strip_height = 0;
+    entry->pending_clear_flags = 0;
+}
+
+void PORT_MS_ABI port_vk_release_texture(const void *key)
+{
+    if (record_remote()) {
+        return record_sync([&] { port_vk_release_texture(key); });
+    }
+    if (g_started <= 0 || key == 0)
+        return;
+    auto release_one = [&](s_map &map) {
+        uint32_t index = 0;
+        if (!map_find(&map, key_of(key), &index) || index >= g_textures.count)
+            return;
+        s_texture_entry *entry = &g_textures.items[index];
+        if (entry->resolved) {
+            record_resolved(entry->key, entry->base, false);
+            if (entry->base != 0) {
+                s_memory_records_lock lock;
+                uint32_t cur = 0;
+                if (map_find(&g_resolved_memory, key_of(entry->base), &cur) && cur == index + 1u)
+                    map_set(&g_resolved_memory, key_of(entry->base), 0u);
+            }
+            entry->resolved = 0;
+            entry->resolve_serial = 0;
+            resolve_state_changed();
+        }
+        release_texture_image(entry);
+        if (entry->readback != 0) {
+            gpu_buffer_retire(g_gpu, entry->readback);
+            entry->readback = 0;
+            entry->readback_size = 0;
+            entry->readback_serial = 0;
+        }
+        if (entry->readback_image != 0) {
+            gpu_image_retire(g_gpu, entry->readback_image);
+            entry->readback_image = 0;
+            entry->readback_image_w = 0;
+            entry->readback_image_h = 0;
+        }
+        entry->base = 0;
+        entry->mip = 0;
+        entry->width = 0;
+        entry->height = 0;
+        entry->generation = 0;
+    };
+    release_one(g_texture_index);
+}
+
 #ifdef HALO3_64BIT
 void PORT_MS_ABI port_vk_shell_analyze_shader(const void *object, const uint32_t *code, uint32_t words, int host, int dynamic_loops)
 {
