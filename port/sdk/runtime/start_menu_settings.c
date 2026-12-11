@@ -96,28 +96,28 @@ static const port_setting_descriptor k_network_rows[] = {
 // bindings start from. The mouse decimal rows have no list: they step by tenths (decimal_setting_step).
 static const port_setting_descriptor k_kbm_rows[] = {
     { PORT_SETTING_KBM_PRESET, "Preset",
-      "Modern, or Classic (grenade on the right mouse button, zoom on the middle one). Sets every binding.",
+      "Modern, or Classic (grenade on the right mouse button, zoom on the middle). Sets every binding.",
       { "modern", "classic" }, { "Modern", "Classic" } },
     { PORT_SETTING_MOUSE_SENSITIVITY, "Mouse Sensitivity",
-      "How far the view turns for the mouse's motion: 0.1 to 10.0 (raw mouse: 1.0 is 0.022 degrees a count).",
+      "How far the view turns as the mouse moves: 0.1 to 10.0 (1.0 is 0.022 degrees a count).",
       { 0 }, { 0 } },
     { PORT_SETTING_MOUSE_ACCELERATION, "Mouse Acceleration",
       "Scales mouse look speed up with faster movement: Off (0.0) to 2.0.",
       { 0 }, { 0 } },
     { PORT_SETTING_MOUSE_ZOOM_SENSITIVITY, "Zoom Sensitivity",
-      "Mouse look sensitivity multiplier while zoomed or scoped: 0.1x to 3.0x (1.0x: unchanged).",
+      "Look speed while zoomed or scoped: 0.1x to 3.0x (1.0x: unchanged).",
       { 0 }, { 0 } },
     { PORT_SETTING_MOUSE_VEHICLE_SENSITIVITY, "Vehicle Sensitivity",
-      "Mouse look sensitivity multiplier while in a vehicle seat: 0.1x to 3.0x (1.0x: unchanged).",
+      "Look speed in a vehicle seat: 0.1x to 3.0x (1.0x: unchanged).",
       { 0 }, { 0 } },
     { PORT_SETTING_RAW_MOUSE, "Raw Mouse",
-      "On: the mouse turns the view by its own motion, with no acceleration or dead zone. Off: it moves a right stick.",
+      "On: the view follows the mouse exactly. Off: the mouse moves a right stick.",
       { "1", "0" }, { "On", "Off" } },
     { PORT_SETTING_INVERT_MOUSE_Y, "Invert Mouse Y",
-      "On: moving the mouse forward looks down. A controller keeps its profile's own setting.", { "0", "1" },
+      "On: moving the mouse forward looks down. A controller keeps its own setting.", { "0", "1" },
       { "Off", "On" } },
     { PORT_SETTING_CROUCH_HOLD, "Crouch Mode",
-      "Hold: crouch while the key is down. Toggle: a press crouches and the next stands (so does a jump).",
+      "Hold: crouch while the key is down. Toggle: a press crouches, the next (or a jump) stands.",
       { "1", "0" }, { "Hold", "Toggle" } },
 };
 #define ROW_COUNT(rows) (int)(sizeof(rows) / sizeof((rows)[0]))
@@ -426,7 +426,8 @@ PORT_MS_ABI int port_settings_row_count(int category)
     if ((unsigned)category >= ROW_COUNT(k_categories))
         return 0;
     const port_settings_category *c = &k_categories[category];
-    return c->row_count + (c->has_bindings ? PORT_KBM_ACTION_COUNT + 1 : 0);
+    // the bindings themselves are Game Controls' keyboard map (start_menu_pc_settings.cpp), not rows
+    return c->row_count + (c->has_bindings ? 1 : 0);
 }
 
 PORT_MS_ABI void port_settings_prepare(int category)
@@ -445,42 +446,24 @@ PORT_MS_ABI int port_settings_read(int category, int index, int focused, int slo
     const port_settings_category *c = &k_categories[category];
     if (index < c->row_count) {
         setting_item(&c->rows[index], row);
+        // Game Controls' hint is one line under its list (the map takes the rest) and all of it applies at once
+        static const char k_live[] = " Applies now.";
+        const int length = (int)text_length(row->hint), live = (int)sizeof(k_live) - 1;
+        if (c->has_bindings && length >= live && same_text(row->hint + length - live, k_live))
+            row->hint[length - live] = 0;
         return 1;
     }
-    const int action = index - c->row_count;
-    if (action == PORT_KBM_ACTION_COUNT) {
+    if (c->has_bindings && index == c->row_count) {
         row->id = PORT_ROW_RESET;
         row->enabled = 1;
         copy(row->text, sizeof(row->text), "Reset KBM Defaults");
         copy(row->hint, sizeof(row->hint), "Restore mouse settings and all bindings for the selected preset.");
         return 1;
     }
-    row->id = PORT_ROW_BINDING;
-    row->arg = action;
-    row->enabled = !port_kbm_action_fixed(action);
-    copy(row->text, sizeof(row->text), port_kbm_action_label(action));
-    port_kbm_bindings bindings;
-    port_config_kbm_bindings(&bindings);
-    const unsigned char *codes = bindings.codes[action];
-    if (capturing) {
-        copy(row->detail, sizeof(row->detail), "Press a key...");
-        copy(row->hint, sizeof(row->hint), "Press a key or mouse button. Delete clears this binding. Esc cancels.");
-    } else {
-        if (focused && row->enabled) {
-            for (int i = 0; i < PORT_KBM_BINDS; ++i) {
-                if (i) append(row->detail, sizeof(row->detail), " / ");
-                if (i == slot) append(row->detail, sizeof(row->detail), "[");
-                append(row->detail, sizeof(row->detail), codes[i] ? port_kbm_code_label(codes[i]) : "-");
-                if (i == slot) append(row->detail, sizeof(row->detail), "]");
-            }
-        } else {
-            port_kbm_format_label(codes, row->detail, sizeof(row->detail));
-        }
-        copy(row->hint, sizeof(row->hint), row->enabled ?
-            "Choose the primary or alternate with Left / Right. Select to change the binding." :
-            "Escape always opens the pause menu and cancels binding capture.");
-    }
-    return 1;
+    (void)focused;
+    (void)slot;
+    (void)capturing;
+    return 0;
 }
 
 PORT_MS_ABI int port_settings_change(int category, int index, int step)
@@ -573,11 +556,27 @@ PORT_MS_ABI const char *port_settings_action_label(int action) { return port_kbm
 PORT_MS_ABI int port_settings_action_fixed(int action) { return port_kbm_action_fixed(action); }
 PORT_MS_ABI int port_settings_codes_overlap(int a, int b) { return port_kbm_codes_overlap(a, b); }
 
+// The keys whatever the bindings say: Escape (the pause menu), F1 (the Start Menu's Settings), Home and ` (the Guide)
+// (port/sdk/input/kbm_context.c's fixed keys of gameplay).
+PORT_MS_ABI int port_settings_input_fixed(int code)
+{
+    return code == k_port_key_escape || code == k_port_key_f1 || code == k_port_key_home || code == k_port_key_grave;
+}
+
+PORT_MS_ABI int port_settings_bind_action(int action, int to)
+{
+    if (action < 0 || action >= PORT_KBM_ACTION_COUNT || to <= PORT_KBM_NONE || to == k_port_key_delete)
+        return 0;
+    if (port_settings_input_fixed(to))
+        return -1;
+    return port_settings_bind(action, 0, to);
+}
+
 PORT_MS_ABI int port_settings_rebind_input(int from, int to)
 {
     if (from <= PORT_KBM_NONE || to <= PORT_KBM_NONE)
         return 0;
-    if (to == k_port_key_escape)
+    if (port_settings_input_fixed(to))
         return -1;
     port_kbm_bindings bindings;
     port_config_kbm_bindings(&bindings);

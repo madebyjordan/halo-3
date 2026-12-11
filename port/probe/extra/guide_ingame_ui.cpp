@@ -2525,14 +2525,19 @@ D3DTexture *port_ui_hd_keycap_glyph(unsigned int character, unsigned int width, 
 
 namespace {
 
-// From the page's title text (its top left): the switch's middle, and the map's top middle (under the list's hint),
-// in authored pixels.
+// From the page's title text (its top left), in authored pixels: the switch's middle; the hint's line under the list
+// (the list's own hint is hidden: the map takes its room); the map's top middle; the footer's "Not bound" chips (their
+// right end, clear of the footer's prompts).
 const float k_switch_dx = 424.0f, k_switch_dy = 16.0f;
-const float k_map_dx = 364.0f, k_map_dy = 312.0f;
-const float k_key = 23.5f;        // a key's unit
-const float k_key_gap = 2.0f;     // between two keys
-const float k_map_units = 21.45f; // the map's width in keys: the keyboard, the arrows and the mouse
-const float k_legend_scale = 0.78f;
+const float k_hint_dx = 0.0f, k_hint_dy = 251.0f, k_hint_width = 740.0f;
+const float k_map_dx = 364.0f, k_map_dy = 284.0f;
+const float k_chips_right = 740.0f, k_chips_dy = 470.0f;
+const float k_key = 29.5f;        // a key's unit
+const float k_key_gap = 3.0f;     // between two keys
+const float k_map_units = 22.1f;  // the map's width in keys: the keyboard, the arrows and the mouse
+const float k_legend_scale = 0.9f;
+const unsigned long k_lit_fill = 0x993d6a99, k_lit_border = 0xd0a3c3dc;
+const unsigned long k_line_art = 0xb08fb2dc; // the mouse's outline, as the keys' lit border
 
 struct s_map_key
 {
@@ -2586,25 +2591,27 @@ const s_map_key k_map_keys[] = {
 };
 #undef ROW
 
-// The mouse, right of the arrows: its body (in keys), its buttons, the wheel's two notches and its side buttons.
-const float k_mouse_x0 = 18.85f, k_mouse_x1 = 21.45f, k_mouse_y0 = 0.95f, k_mouse_y1 = 5.95f;
-struct s_map_button
-{
-    unsigned char code;
-    float x0, y0, x1, y1;
-    const char *legend;
-};
-const s_map_button k_map_mouse[] = {
-    { PORT_KBM_MOUSE(k_port_mouse_left), 18.85f, 0.95f, 19.80f, 2.85f, "L" },
-    { PORT_KBM_MOUSE(k_port_mouse_right), 20.50f, 0.95f, 21.45f, 2.85f, "R" },
-    { PORT_KBM_MOUSE(k_port_mouse_middle), 19.86f, 1.05f, 20.44f, 1.55f, "M" },
-    { PORT_KBM_WHEEL_UP, 19.86f, 1.62f, 20.44f, 2.17f, "" },
-    { PORT_KBM_WHEEL_DOWN, 19.86f, 2.22f, 20.44f, 2.77f, "" },
-    { PORT_KBM_MOUSE(k_port_mouse_5), 18.85f, 3.20f, 19.50f, 3.90f, "M5" },
-    { PORT_KBM_MOUSE(k_port_mouse_4), 18.85f, 3.95f, 19.50f, 4.65f, "M4" },
-};
+// The mouse, right of the arrows (in keys): a body rounder at the bottom than the top, the two buttons over its top
+// split by a line, the wheel between them (a notch up, its click, a notch down) and the two side buttons on its left.
+const float k_mouse_x = 18.9f, k_mouse_y = 0.95f, k_mouse_w = 3.2f, k_mouse_h = 5.0f;
+const float k_mouse_split = 0.4f;  // of its height: the buttons' bottom
+const float k_wheel_top = 0.07f, k_wheel_bottom = 0.33f, k_wheel_w = 0.5f;
 
-// The actions an input presses (a bit each), and whether any of them can be rebound.
+// The body's half width `t` of its height down (0 top, 1 bottom), in keys.
+float mouse_half_width(float t)
+{
+    const float half = k_mouse_w * 0.5f;
+    if (t < 0.3f) {
+        const float d = (0.3f - t) / 0.3f;
+        return half * 0.9f * sqrtf(1.0f - d * d > 0.0f ? 1.0f - d * d : 0.0f);
+    }
+    if (t < 0.62f)
+        return half * (0.9f + 0.1f * (t - 0.3f) / 0.32f);
+    const float d = (t - 0.62f) / 0.38f;
+    return half * sqrtf(1.0f - d * d > 0.0f ? 1.0f - d * d : 0.0f);
+}
+
+// The actions an input presses (a bit each).
 unsigned long map_actions(const controls_map_view &view, int code)
 {
     unsigned long actions = 0;
@@ -2615,11 +2622,21 @@ unsigned long map_actions(const controls_map_view &view, int code)
     return actions;
 }
 
+// What a key gameplay keeps does (F1, Home, `), or null.
+const char *map_fixed(int code)
+{
+    for (size_t i = 0; i < sizeof(k_controls_map_fixed) / sizeof(k_controls_map_fixed[0]); i++)
+        if (k_controls_map_fixed[i].code == code)
+            return k_controls_map_fixed[i].label;
+    return 0;
+}
+
 struct s_map_drawn
 {
     controls_map_hit hits[k_controls_map_hits];
     int count;
-    float hover_x0, hover_y0, hover_x1, hover_y1; // the hovered key, authored
+    float hover_x0, hover_y0, hover_x1, hover_y1; // the hovered place, authored
+    bool hovered;                                 // drawn this frame (a chip just bound is gone)
 };
 
 void map_hit(const s_frame *frame, s_map_drawn *drawn, float x0, float y0, float x1, float y1, int target)
@@ -2634,100 +2651,199 @@ void map_hit(const s_frame *frame, s_map_drawn *drawn, float x0, float y0, float
     hit.target = target;
 }
 
-// One key: lit when bound (Halo 3's ice blue), amber for the binding in focus, pulsing while it is being changed.
+void map_hovered(s_map_drawn *drawn, float x0, float y0, float x1, float y1)
+{
+    drawn->hover_x0 = x0;
+    drawn->hover_y0 = y0;
+    drawn->hover_x1 = x1;
+    drawn->hover_y1 = y1;
+    drawn->hovered = true;
+}
+
+float map_pulse(const s_frame *frame)
+{
+    return 0.5f + 0.5f * cosf((float)(frame->now % 900u) / 900.0f * 6.2831853f);
+}
+
+struct s_key_style
+{
+    unsigned long fill, border, ink;
+};
+
+// An input's look: lit when something uses it (Halo 3's ice blue), pulsing amber while it is being changed,
+// brighter under the mouse.
+s_key_style map_style(const s_frame *frame, const controls_map_view &view, int hover, int code)
+{
+    s_key_style style = { 0x40101a2a, 0x40698cbc, k_disabled };
+    if (!code) {
+        style.fill = 0x200a1220;
+        style.border = 0x24698cbc;
+        style.ink = 0;
+        return style;
+    }
+    const unsigned long actions = map_actions(view, code);
+    const bool capture = view.capture_code && port_settings_codes_overlap(view.capture_code, code);
+    if (capture) {
+        style.fill = mix(0x99e38b4f, 0x40e38b4f, map_pulse(frame));
+        style.border = k_amber;
+        style.ink = k_white;
+    } else if (actions || map_fixed(code)) {
+        style.fill = k_lit_fill;
+        style.border = k_lit_border;
+        style.ink = k_white;
+    }
+    if (hover == code) {
+        style.border = k_hilite;
+        const unsigned long alpha = (style.fill >> 24) + 0x30;
+        style.fill = (style.fill & 0x00ffffff) | ((alpha > 0xff ? 0xff : alpha) << 24);
+    }
+    return style;
+}
+
+void map_legend(s_frame *frame, const char *legend, float x0, float y0, float x1, float y1, unsigned long ink)
+{
+    if (!legend[0] || !ink)
+        return;
+    wchar_t wide[16];
+    to_wide(legend, wide, 16, false);
+    const float text_scale = frame->text_scale;
+    frame->text_scale *= k_legend_scale;
+    // a long legend ("PgUp") shrinks to fit its key
+    const float width = text_width(frame, wide, k_font_small), room = x1 - x0 - 4.0f;
+    float scale = k_legend_scale;
+    if (width > room && width > 0.0f) {
+        scale *= room / width;
+        scale = scale < 0.5f ? 0.5f : scale;
+        frame->text_scale = text_scale * scale;
+    }
+    const float line = k_line_small * scale, cy = (y0 + y1) * 0.5f;
+    text(frame, wide, k_font_small, x0 - 8.0f, cy - line * 0.5f - 1.0f, x1 + 8.0f, cy + line, ink,
+         _text_justification_center, false);
+    frame->text_scale = text_scale;
+}
+
+// One key (or one of the wheel's or the side buttons' boxes).
 void map_key(s_frame *frame, s_map_drawn *drawn, const controls_map_view &view, int hover, int code, float x0, float y0,
     float x1, float y1, const char *legend)
 {
-    const unsigned long actions = code ? map_actions(view, code) : 0;
-    const bool focus = view.focused_action >= 0 && (actions >> view.focused_action & 1);
-    const bool capture = code && ((view.capture_code && port_settings_codes_overlap(view.capture_code, code)) ||
-                                  (view.capture_action >= 0 && (actions >> view.capture_action & 1)));
-    const bool hovered = code && hover == code;
-    unsigned long fill_color = 0x40101a2a, border = 0x40698cbc, ink = k_disabled;
-    if (!code) {
-        fill_color = 0x200a1220;
-        border = 0x24698cbc;
-        ink = 0;
-    } else if (capture) {
-        const float pulse = 0.5f + 0.5f * cosf((float)(frame->now % 900u) / 900.0f * 6.2831853f);
-        fill_color = mix(0x99e38b4f, 0x40e38b4f, pulse);
-        border = k_amber;
-        ink = k_white;
-    } else if (focus) {
-        fill_color = 0x99a8682f;
-        border = k_amber;
-        ink = k_white;
-    } else if (actions) {
-        fill_color = 0x993d6a99;
-        border = 0xc0a3c3dc;
-        ink = k_white;
-    }
-    if (hovered) {
-        border = k_hilite;
-        fill_color = (fill_color & 0x00ffffff) | (((fill_color >> 24) + 0x30 > 0xff ? 0xff : (fill_color >> 24) + 0x30) << 24);
-        drawn->hover_x0 = x0;
-        drawn->hover_y0 = y0;
-        drawn->hover_x1 = x1;
-        drawn->hover_y1 = y1;
-    }
-    fill(frame, x0, y0, x1, y1, fill_color);
-    outline(frame, x0, y0, x1, y1, border);
+    const s_key_style style = map_style(frame, view, hover, code);
+    if (code && hover == code)
+        map_hovered(drawn, x0, y0, x1, y1);
+    fill(frame, x0, y0, x1, y1, style.fill);
+    outline(frame, x0, y0, x1, y1, style.border);
     if (code)
         map_hit(frame, drawn, x0, y0, x1, y1, code);
     const float cx = (x0 + x1) * 0.5f, cy = (y0 + y1) * 0.5f;
     if (code == k_port_key_up || code == k_port_key_down)
-        arrow(frame, cx, cy, 4.0f, code == k_port_key_up, ink);
+        arrow(frame, cx, cy, 5.0f, code == k_port_key_up, style.ink);
     else if (code == k_port_key_left || code == k_port_key_right)
-        side_arrow(frame, cx, cy, 4.0f, code == k_port_key_left, ink);
+        side_arrow(frame, cx, cy, 5.0f, code == k_port_key_left, style.ink);
     else if (code == PORT_KBM_WHEEL_UP || code == PORT_KBM_WHEEL_DOWN)
-        arrow(frame, cx, cy, 3.5f, code == PORT_KBM_WHEEL_UP, ink);
-    else if (legend[0] && ink) {
-        wchar_t wide[16];
-        to_wide(legend, wide, 16, false);
-        const float text_scale = frame->text_scale;
-        frame->text_scale *= k_legend_scale;
-        // a long legend ("PgUp") shrinks to fit its key
-        const float width = text_width(frame, wide, k_font_small), room = x1 - x0 - 3.0f;
-        float scale = k_legend_scale;
-        if (width > room && width > 0.0f) {
-            scale *= room / width;
-            scale = scale < 0.5f ? 0.5f : scale;
-            frame->text_scale = text_scale * scale;
-        }
-        const float line = k_line_small * scale;
-        text(frame, wide, k_font_small, x0 - 8.0f, cy - line * 0.5f - 1.0f, x1 + 8.0f, cy + line, ink,
-             _text_justification_center, false);
-        frame->text_scale = text_scale;
-    }
+        arrow(frame, cx, cy, 2.5f, code == PORT_KBM_WHEEL_UP, style.ink);
+    else
+        map_legend(frame, legend, x0, y0, x1, y1, style.ink);
 }
 
-// What the hovered input does, in a box over it.
-void map_tooltip(s_frame *frame, const s_map_drawn &drawn, const controls_map_view &view, int code)
+// A quad in authored pixels, its corners in order round it.
+void map_quad(const s_frame *frame, const float (&x)[4], const float (&y)[4], unsigned long top, unsigned long bottom)
 {
-    const unsigned long actions = map_actions(view, code);
-    wchar_t lines[6][64];
-    unsigned long colors[6];
-    long count = 0;
-    to_wide(port_settings_code_label(code), lines[count], 64, true);
-    colors[count++] = k_amber;
-    bool changeable = false;
-    for (int action = 0; action < k_controls_map_actions && count < 5; action++) {
-        if (!(actions >> action & 1))
-            continue;
-        to_wide(port_settings_action_label(action), lines[count], 64, false);
-        colors[count++] = k_white;
-        changeable = changeable || !port_settings_action_fixed(action);
+    const float xs[4] = { fx(frame, x[0]), fx(frame, x[1]), fx(frame, x[2]), fx(frame, x[3]) };
+    const float ys[4] = { fy(frame, y[0]), fy(frame, y[1]), fy(frame, y[2]), fy(frame, y[3]) };
+    const float uvs[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
+    const unsigned long colors[4] = { top, top, bottom, bottom };
+    white_quad(frame, xs, ys, uvs, uvs, colors);
+}
+
+// A line `width` frame pixels thick.
+void map_line(const s_frame *frame, float x0, float y0, float x1, float y1, float width, unsigned long color)
+{
+    const float dx = x1 - x0, dy = y1 - y0, length = sqrtf(dx * dx + dy * dy);
+    if (length <= 0.0f)
+        return;
+    const float half = width * 0.5f / frame->scale;
+    const float nx = -dy / length * half, ny = dx / length * half;
+    const float x[4] = { x0 + nx, x1 + nx, x1 - nx, x0 - nx };
+    const float y[4] = { y0 + ny, y1 + ny, y1 - ny, y0 - ny };
+    map_quad(frame, x, y, color, color);
+}
+
+// The mouse: its outline, the two buttons over its top (filled as keys are), the wheel and the side buttons.
+void map_mouse(s_frame *frame, s_map_drawn *drawn, const controls_map_view &view, int hover, float x0, float y0)
+{
+    const float cx = x0 + (k_mouse_x + k_mouse_w * 0.5f) * k_key, top = y0 + k_mouse_y * k_key;
+    const float height = k_mouse_h * k_key, gap = 1.5f;
+    const int left = PORT_KBM_MOUSE(k_port_mouse_left), right = PORT_KBM_MOUSE(k_port_mouse_right);
+    const s_key_style left_style = map_style(frame, view, hover, left);
+    const s_key_style right_style = map_style(frame, view, hover, right);
+    const int steps = 40;
+
+    // the body in strips: the buttons' halves above the split, the palm below
+    for (int i = 0; i < steps; i++) {
+        const float t0 = (float)i / steps, t1 = (float)(i + 1) / steps;
+        const float w0 = mouse_half_width(t0) * k_key, w1 = mouse_half_width(t1) * k_key;
+        const float ya = top + t0 * height, yb = top + t1 * height;
+        if (t1 <= k_mouse_split + 0.001f) {
+            const float lx[4] = { cx - w0, cx - gap, cx - gap, cx - w1 };
+            const float rx[4] = { cx + gap, cx + w0, cx + w1, cx + gap };
+            const float ys[4] = { ya, ya, yb, yb };
+            map_quad(frame, lx, ys, left_style.fill, left_style.fill);
+            map_quad(frame, rx, ys, right_style.fill, right_style.fill);
+        } else {
+            const float xs[4] = { cx - w0, cx + w0, cx + w1, cx - w1 };
+            const float ys[4] = { ya, ya, yb, yb };
+            map_quad(frame, xs, ys, 0x30101a2a, 0x30101a2a);
+        }
     }
-    if (count == 1) {
-        to_wide("Not bound", lines[count], 64, false);
-        colors[count++] = k_dim;
-    } else if (view.capture_code == code) {
-        to_wide("Press the new key or button", lines[count], 64, false);
-        colors[count++] = k_amber;
-    } else if (changeable) {
-        to_wide("Click to change", lines[count], 64, false);
-        colors[count++] = k_dim;
+    // the outline, then the split and the line between the buttons (broken by the wheel)
+    for (int i = 0; i < steps; i++) {
+        const float t0 = (float)i / steps, t1 = (float)(i + 1) / steps;
+        const float w0 = mouse_half_width(t0) * k_key, w1 = mouse_half_width(t1) * k_key;
+        const float ya = top + t0 * height, yb = top + t1 * height;
+        const bool upper = t1 <= k_mouse_split + 0.001f;
+        map_line(frame, cx - w0, ya, cx - w1, yb, 1.6f, upper ? left_style.border | 0xff000000 : k_line_art);
+        map_line(frame, cx + w0, ya, cx + w1, yb, 1.6f, upper ? right_style.border | 0xff000000 : k_line_art);
     }
+    const float split = top + k_mouse_split * height, split_half = mouse_half_width(k_mouse_split) * k_key;
+    map_line(frame, cx - split_half, split, cx + split_half, split, 1.6f, k_line_art);
+    map_line(frame, cx, top, cx, top + k_wheel_top * height - 2.0f, 1.6f, k_line_art);
+    map_line(frame, cx, top + k_wheel_bottom * height + 2.0f, cx, split, 1.6f, k_line_art);
+
+    // the wheel: a notch up, its click, a notch down
+    const float wx0 = cx - k_wheel_w * 0.5f * k_key, wx1 = cx + k_wheel_w * 0.5f * k_key;
+    const float wy0 = top + k_wheel_top * height, third = (k_wheel_bottom - k_wheel_top) * height / 3.0f;
+    map_key(frame, drawn, view, hover, PORT_KBM_WHEEL_UP, wx0, wy0, wx1, wy0 + third - 1.0f, "");
+    map_key(frame, drawn, view, hover, PORT_KBM_MOUSE(k_port_mouse_middle), wx0, wy0 + third, wx1,
+            wy0 + third * 2.0f - 1.0f, "");
+    map_key(frame, drawn, view, hover, PORT_KBM_WHEEL_DOWN, wx0, wy0 + third * 2.0f, wx1, wy0 + third * 3.0f, "");
+
+    // the side buttons, on the left edge: forward (M5) above back (M4)
+    const struct {
+        int code;
+        float t0, t1;
+    } sides[] = { { PORT_KBM_MOUSE(k_port_mouse_5), 0.43f, 0.55f }, { PORT_KBM_MOUSE(k_port_mouse_4), 0.57f, 0.69f } };
+    for (size_t i = 0; i < sizeof(sides) / sizeof(sides[0]); i++) {
+        const float edge = cx - mouse_half_width((sides[i].t0 + sides[i].t1) * 0.5f) * k_key;
+        map_key(frame, drawn, view, hover, sides[i].code, edge - 0.08f * k_key, top + sides[i].t0 * height,
+                edge + 0.3f * k_key, top + sides[i].t1 * height, "");
+    }
+
+    // the buttons take the rest of the top
+    const float bx = mouse_half_width(k_mouse_split) * k_key;
+    map_hit(frame, drawn, cx - bx, top, cx, split, left);
+    map_hit(frame, drawn, cx, top, cx + bx, split, right);
+    if (hover == left)
+        map_hovered(drawn, cx - bx, top, cx, split);
+    else if (hover == right)
+        map_hovered(drawn, cx, top, cx + bx, split);
+    const float legend_y = top + 0.2f * height;
+    map_legend(frame, "L", cx - bx, legend_y - 10.0f, cx - k_wheel_w * k_key * 0.5f, legend_y + 10.0f, left_style.ink);
+    map_legend(frame, "R", cx + k_wheel_w * k_key * 0.5f, legend_y - 10.0f, cx + bx, legend_y + 10.0f, right_style.ink);
+}
+
+// A box of lines over the hovered place.
+void map_tooltip_box(s_frame *frame, const s_map_drawn &drawn, const wchar_t (*lines)[64], const unsigned long *colors,
+    long count)
+{
     float width = 0.0f;
     for (long i = 0; i < count; i++) {
         const float w = text_width(frame, lines[i], k_font_small);
@@ -2749,12 +2865,134 @@ void map_tooltip(s_frame *frame, const s_map_drawn &drawn, const controls_map_vi
              y0 + 6.0f + (float)(i + 1) * k_line_small + 4.0f, colors[i], _text_justification_left, false);
 }
 
+// What the hovered input does.
+void map_tooltip(s_frame *frame, const s_map_drawn &drawn, const controls_map_view &view, int code)
+{
+    wchar_t lines[6][64];
+    unsigned long colors[6];
+    long count = 0;
+    if (code >= k_controls_target_action) {
+        to_wide(port_settings_action_label(code - k_controls_target_action), lines[count], 64, false);
+        colors[count++] = k_amber;
+        to_wide(view.capture_action == code - k_controls_target_action ? "Press a key or mouse button" : "Click to bind",
+                lines[count], 64, false);
+        colors[count++] = k_dim;
+        map_tooltip_box(frame, drawn, lines, colors, count);
+        return;
+    }
+    const unsigned long actions = map_actions(view, code);
+    const char *fixed = map_fixed(code);
+    to_wide(port_settings_code_label(code), lines[count], 64, true);
+    colors[count++] = k_amber;
+    bool changeable = false;
+    if (fixed) {
+        to_wide(fixed, lines[count], 64, false);
+        colors[count++] = k_white;
+    } else {
+        for (int action = 0; action < k_controls_map_actions && count < 5; action++) {
+            if (!(actions >> action & 1))
+                continue;
+            to_wide(port_settings_action_label(action), lines[count], 64, false);
+            colors[count++] = k_white;
+            changeable = changeable || !port_settings_action_fixed(action);
+        }
+    }
+    if (count == 1) {
+        to_wide("Not bound", lines[count], 64, false);
+        colors[count++] = k_dim;
+    } else if (view.capture_code == code) {
+        to_wide("Press the new key or button", lines[count], 64, false);
+        colors[count++] = k_amber;
+    } else if (changeable) {
+        to_wide("Click to change", lines[count], 64, false);
+        colors[count++] = k_dim;
+    } else {
+        to_wide("Cannot change", lines[count], 64, false);
+        colors[count++] = k_dim;
+    }
+    map_tooltip_box(frame, drawn, lines, colors, count);
+}
+
+// The row in focus's hint (or what the page says now), on one line under the list when it fits.
+void map_hint(s_frame *frame, const controls_map_view &view, float ax, float ay)
+{
+    if (!view.hint[0])
+        return;
+    wchar_t wide[256];
+    to_wide(view.hint, wide, 256, false);
+    const float x0 = ax + k_hint_dx, y0 = ay + k_hint_dy, x1 = x0 + k_hint_width;
+    const unsigned long color = 0xffb8c6e6;
+    if (text_width(frame, wide, k_font_body) <= k_hint_width) {
+        text(frame, wide, k_font_body, x0, y0, x1, y0 + k_line_body + 4.0f, color, _text_justification_left, false);
+        return;
+    }
+    // a longer one in the small font, a little smaller still if that fits it on the line; else two lines
+    const float width = text_width(frame, wide, k_font_small), text_scale = frame->text_scale;
+    if (width <= k_hint_width / 0.85f) {
+        if (width > k_hint_width)
+            frame->text_scale *= k_hint_width / width;
+        text(frame, wide, k_font_small, x0, y0 + 2.0f, x1, y0 + k_line_small + 6.0f, color, _text_justification_left,
+             false);
+        frame->text_scale = text_scale;
+        return;
+    }
+    frame->text_scale *= 0.85f;
+    text(frame, wide, k_font_small, x0, y0 - 4.0f, x1, y0 - 4.0f + k_line_small * 1.7f + 4.0f, color,
+         _text_justification_left, true);
+    frame->text_scale = text_scale;
+}
+
+// The actions nothing presses, as chips that take the next key pressed, at the footer's right.
+void map_unbound(s_frame *frame, s_map_drawn *drawn, const controls_map_view &view, int hover, float ax, float ay)
+{
+    wchar_t names[k_controls_map_actions][64];
+    float widths[k_controls_map_actions];
+    int actions[k_controls_map_actions], count = 0;
+    float total = 0.0f;
+    for (int action = 0; action < k_controls_map_actions; action++) {
+        if (view.codes[action][0] || view.codes[action][1] || port_settings_action_fixed(action))
+            continue;
+        to_wide(port_settings_action_label(action), names[count], 64, false);
+        widths[count] = text_width(frame, names[count], k_font_small) + 16.0f;
+        total += widths[count] + 6.0f;
+        actions[count++] = action;
+    }
+    if (!count)
+        return;
+    wchar_t label[32];
+    to_wide("Not bound:", label, 32, true);
+    const float label_width = text_width(frame, label, k_font_small);
+    const float y0 = ay + k_chips_dy, y1 = y0 + k_line_small + 6.0f;
+    float x = ax + k_chips_right - total - label_width - 4.0f;
+    text(frame, label, k_font_small, x, y0 + 2.0f, x + label_width + 8.0f, y1, k_dim, _text_justification_left, false);
+    x += label_width + 10.0f;
+    for (int i = 0; i < count; i++) {
+        const float width = widths[i];
+        const int target = k_controls_target_action + actions[i];
+        const bool capture = view.capture_action == actions[i], hovered = hover == target;
+        unsigned long fill_color = 0x40101a2a, border = 0xb0e38b4f;
+        if (capture)
+            fill_color = mix(0x99e38b4f, 0x40e38b4f, map_pulse(frame));
+        if (hovered) {
+            border = k_hilite;
+            fill_color = capture ? fill_color : 0x70101a2a;
+            map_hovered(drawn, x, y0, x + width, y1);
+        }
+        fill(frame, x, y0, x + width, y1, fill_color);
+        outline(frame, x, y0, x + width, y1, border);
+        text(frame, names[i], k_font_small, x, y0 + 2.0f, x + width, y1, k_white, _text_justification_center, false);
+        map_hit(frame, drawn, x, y0, x + width, y1, target);
+        x += width + 6.0f;
+    }
+}
+
 void draw_controls_map(s_frame *frame, const controls_map_view &view, int hover)
 {
     const float frame_alpha = frame->alpha;
     frame->alpha = view.alpha;
     s_map_drawn drawn;
     drawn.count = 0;
+    drawn.hovered = false;
     const float ax = (view.x - frame->x) / frame->scale, ay = (view.y - frame->y) / frame->scale;
 
     // the switch: < CONTROLLER > / < KEYBOARD & MOUSE >
@@ -2773,6 +3011,7 @@ void draw_controls_map(s_frame *frame, const controls_map_view &view, int hover)
     }
 
     if (view.view == k_controls_view_kbm) {
+        map_hint(frame, view, ax, ay);
         const float x0 = ax + k_map_dx - k_map_units * k_key * 0.5f, y0 = ay + k_map_dy;
         const float gap = k_key_gap * 0.5f;
         for (size_t i = 0; i < sizeof(k_map_keys) / sizeof(k_map_keys[0]); i++) {
@@ -2781,17 +3020,9 @@ void draw_controls_map(s_frame *frame, const controls_map_view &view, int hover)
             map_key(frame, &drawn, view, hover, key.code, x0 + key.x * k_key + gap, y0 + key.y * k_key + gap,
                     x0 + (key.x + key.w) * k_key - gap, y0 + (key.y + h) * k_key - gap, key.legend);
         }
-        // the mouse: its body under its buttons
-        const float mx0 = x0 + k_mouse_x0 * k_key, mx1 = x0 + k_mouse_x1 * k_key;
-        const float my0 = y0 + k_mouse_y0 * k_key, my1 = y0 + k_mouse_y1 * k_key;
-        fill_vertical(frame, mx0, my0, mx1, my1, 0x40101a2a, 0x18101a2a);
-        outline(frame, mx0, my0, mx1, my1, 0x59698cbc);
-        for (size_t i = 0; i < sizeof(k_map_mouse) / sizeof(k_map_mouse[0]); i++) {
-            const s_map_button &button = k_map_mouse[i];
-            map_key(frame, &drawn, view, hover, button.code, x0 + button.x0 * k_key + gap, y0 + button.y0 * k_key + gap,
-                    x0 + button.x1 * k_key - gap, y0 + button.y1 * k_key - gap, button.legend);
-        }
-        if (hover > 0)
+        map_mouse(frame, &drawn, view, hover, x0, y0);
+        map_unbound(frame, &drawn, view, hover, ax, ay);
+        if (hover > 0 && drawn.hovered)
             map_tooltip(frame, drawn, view, hover);
     }
     controls_map_set_hits(drawn.hits, drawn.count);

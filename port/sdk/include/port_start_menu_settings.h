@@ -66,6 +66,10 @@ PORT_MS_ABI int port_settings_codes_overlap(int a, int b);
 // Moves everything input `from` presses onto input `to` (Delete: unbinds them). Returns the bindings changed, 0 when
 // none could be (nothing on `from`, a fixed action), -1 when `to` is reserved (Escape).
 PORT_MS_ABI int port_settings_rebind_input(int from, int to);
+// An input no binding can take: Escape (pause), F1 (Settings), Home and ` (the Guide).
+PORT_MS_ABI int port_settings_input_fixed(int code);
+// Binds an action that has no input to input `to` (its primary). Returns 1, 0 when it cannot, -1 when `to` is reserved.
+PORT_MS_ABI int port_settings_bind_action(int action, int to);
 
 #ifdef __cplusplus
 }

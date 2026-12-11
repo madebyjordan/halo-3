@@ -237,6 +237,9 @@ public:
                 help->definition.string_id = k_items;
                 help->definition.string_list = k_hint;
                 help->definition.core.flags = (help->definition.core.flags & ~0x100) | 0x80;
+                // Keyboard & Mouse: the hint is one line over the keyboard map (controls_map.h), which takes its room
+                if (is_kbm() && help->get_visible())
+                    help->set_visible(false);
             }
         }
         // Dim the text on recycled rows. The item and its focus bar need both focus transitions.
@@ -323,22 +326,48 @@ public:
     // The keyboard map's state for controls_map_update.
     void publish(controls_map_view *view)
     {
-        view->focused_action = view->capture_action = -1;
-        view->capture_code = map_capture;
+        view->focused_action = -1;
+        view->capture_code = map_capture > 0 ? map_capture : 0;
+        view->capture_action = map_capture < 0 ? -map_capture - 1 : -1;
+        view->hint[0] = 0;
         if (!rows || !list)
             return;
         port_settings_row row;
-        if (rows->read(list->get_focused_element_handle(), row) && row.id == PORT_ROW_BINDING)
-            view->focused_action = row.arg;
-        if (rows->capturing != NONE && rows->read(rows->capturing, row) && row.id == PORT_ROW_BINDING)
-            view->capture_action = row.arg;
+        const long focused = list->get_focused_element_handle();
+        const char *hint = rows->notice && focused == rows->selected ? rows->notice :
+            rows->read(focused, row) ? row.hint : "";
+        strncpy(view->hint, hint, sizeof(view->hint) - 1);
+        view->hint[sizeof(view->hint) - 1] = 0;
     }
 
-    // A key of the map clicked: the next key or button pressed takes what it does.
+    // A key of the map clicked: the next key or button pressed takes what it does. Or a "Not bound" chip: the next key
+    // or button pressed is the action's.
     void map_click(int code)
     {
         if (!rows || rows->capturing != NONE || map_capture || transitioning_out())
             return;
+        if (code >= k_controls_target_action) {
+            const int action = code - k_controls_target_action;
+            strcpy(notice_text, "Press a key or mouse button for ");
+            strncat(notice_text, port_settings_action_label(action), sizeof(notice_text) - strlen(notice_text) - 1);
+            strncat(notice_text, ". Esc cancels.", sizeof(notice_text) - strlen(notice_text) - 1);
+            rows->notice = notice_text;
+            rows->selected = list->get_focused_element_handle();
+            map_capture = -action - 1;
+            port_settings_listen(get_screen_index());
+            return;
+        }
+        for (const controls_map_fixed &fixed : k_controls_map_fixed) {
+            if (fixed.code == code) {
+                strcpy(notice_text, port_settings_code_label(code));
+                strncat(notice_text, " always opens ", sizeof(notice_text) - strlen(notice_text) - 1);
+                strncat(notice_text, fixed.label, sizeof(notice_text) - strlen(notice_text) - 1);
+                strncat(notice_text, ". It cannot change.", sizeof(notice_text) - strlen(notice_text) - 1);
+                rows->notice = notice_text;
+                rows->selected = list->get_focused_element_handle();
+                return;
+            }
+        }
         unsigned char codes[PORT_SETTINGS_ACTIONS][PORT_KBM_BINDS];
         port_settings_binding_codes(&codes[0][0]);
         char names[96] = "";
@@ -360,9 +389,10 @@ public:
                 strncat(names, port_settings_action_label(action), sizeof(names) - strlen(names) - 1);
             }
         }
+        rows->selected = list->get_focused_element_handle();
         if (count == 0) {
-            rows->notice = fixed ? "Escape always opens the pause menu." :
-                "Nothing uses this key. To give it a binding, choose the binding's row and press A.";
+            rows->notice = fixed ? "Esc always opens the pause menu. It cannot change." :
+                "Nothing uses this key. Click a lit key, then press this one to move it here.";
             return;
         }
         strcpy(notice_text, "Press the new key or mouse button for ");
@@ -381,6 +411,11 @@ private:
         port_settings_cancel(get_screen_index());
         if (code == k_port_key_escape) {
             rows->notice = "Not changed.";
+            return;
+        }
+        if (from < 0) { // a "Not bound" chip's action
+            const int bound = port_settings_bind_action(-from - 1, code);
+            rows->notice = bound < 0 ? "That key is reserved." : bound == 0 ? "Not changed." : nullptr;
             return;
         }
         const int moved = port_settings_rebind_input(from, code);
@@ -402,7 +437,7 @@ private:
     int category;
     c_pc_settings_data *rows = nullptr;
     c_gui_list_widget *list = nullptr;
-    int map_capture = 0; // the input the keyboard map is moving (port_kbm_code), 0 none
+    int map_capture = 0; // the input the keyboard map is moving (port_kbm_code), or -1 - the action a chip binds; 0 none
     char notice_text[192];
 };
 }

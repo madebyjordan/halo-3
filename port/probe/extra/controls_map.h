@@ -5,17 +5,35 @@
 // start_menu_pc_settings.cpp, on the main thread once per UI update (controls_map_update, from port_ui_mouse_tick),
 // finds Game Controls on top of the Start Menu and publishes what the views show: where the page's title is (the
 // header's view switch and the map are placed from it, so they move and fade with the page), the bindings, the row in
-// focus and a capture in progress. guide_ingame_ui.cpp draws them over the frame (guide_ingame_ui_render, before the
+// focus's hint and a capture in progress. guide_ingame_ui.cpp draws them over the frame (guide_ingame_ui_render, before the
 // Guide) with the Guide's own drawing, and publishes where it drew the keys and the switch's arrows; the mouse
 // (ui_mouse.cpp) asks controls_map_pointer about those first: hovering a key shows what it does, clicking one records
-// the next key or button pressed and moves the key's actions onto it, the arrows switch the view.
+// the next key or button pressed and moves the key's actions onto it, the arrows switch the view. The bindings have
+// no rows of their own: the map is how they change (an action left with no input shows as a "Not bound" chip in the
+// footer, which takes the next key pressed).
 #ifndef PORT_PROBE_EXTRA_CONTROLS_MAP_H
 #define PORT_PROBE_EXTRA_CONTROLS_MAP_H
 
-enum { k_controls_map_actions = 24, k_controls_map_hits = 128 };
+#include "input/kbm_bindings.h"
+
+enum { k_controls_map_actions = 24, k_controls_map_hits = 160 };
 enum e_controls_view { k_controls_view_none, k_controls_view_controller, k_controls_view_kbm };
-// What a place on the map is: an input (port/sdk/input/kbm_bindings.h's port_kbm_code), or the header's arrows.
-enum { k_controls_target_previous = -1, k_controls_target_next = -2 };
+// What a place on the map is: an input (port/sdk/input/kbm_bindings.h's port_kbm_code), the header's arrows, or an
+// action no input presses (the footer's "Not bound" chips: k_controls_target_action + its port_kbm_action).
+enum { k_controls_target_previous = -1, k_controls_target_next = -2, k_controls_target_action = 1000 };
+
+// The keys gameplay keeps whatever the bindings say (port/sdk/input/kbm_context.c's fixed keys; Escape is the Pause
+// binding, which cannot change either): lit on the map with what they do, never rebound.
+struct controls_map_fixed
+{
+    int code;
+    const char *label;
+};
+static const controls_map_fixed k_controls_map_fixed[] = {
+    { k_port_key_f1, "Settings (Start Menu)" },
+    { k_port_key_home, "Xbox Guide" },
+    { k_port_key_grave, "Xbox Guide" },
+};
 
 struct controls_map_view
 {
@@ -24,8 +42,9 @@ struct controls_map_view
     float alpha;           // the title's
     int focused_action;    // the row in focus is this action's binding (-1: not a binding)
     int capture_code;      // the input the map is moving to the next key pressed (0: none)
-    int capture_action;    // the binding row capturing a key (-1: none)
+    int capture_action;    // the action without an input that the next key pressed is for (-1: none)
     unsigned char codes[k_controls_map_actions][2];
+    char hint[256];        // what the row in focus does, or what the page says now (the list's own hint is hidden)
 };
 
 struct controls_map_hit
