@@ -3313,6 +3313,12 @@ PORT_MS_ABI int port_live_startup(void)
     if (!port_live_enabled())
         return 0;
     live_host_lock();
+    if (g_live.signin_running && g_live.signin_failures != 0 && !on_live_worker()) {
+        // A retry is signing in on the Live worker. The game does not wait for it: with the server out of reach it can
+        // take seconds (the address lookup's timeout), and the game calls this every frame (XUserGetSigninState).
+        live_host_unlock();
+        return -1;
+    }
     while (g_live.signin_running)
         live_host_wait(LIVE_HOST_FOREVER);
     live_user *primary = &g_live.users[0];
