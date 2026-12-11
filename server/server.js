@@ -2832,8 +2832,14 @@ function parseGameResult(body) {
     const id = description && description.readBigUInt64LE(13) !== 0n
         ? description.subarray(13, 21).toString('hex')
         : crypto.createHash('sha256').update(statistics).digest('hex').slice(0, 16);
+    // the game's own clock (game_results.cpp): Unix seconds when it started (its "end_reason" field, 366, set once the
+    // game starts) and finished (371, after a valid flag at 370); null when either is missing or makes no sense
+    const i32 = (b, at) => (le ? b.readInt32LE(at) : b.readInt32BE(at));
+    const started = description && description[365] ? i32(description, 366) : 0;
+    const finished = description && description[370] ? i32(description, 371) : 0;
     const game = {
         id,
+        seconds: started > 0 && finished >= started && finished - started < 6 * 3600 ? finished - started : null,
         map: blfText(description, 285, 32, le),
         playlist: blfText(options, 14, 32, le),
         ranked: !!(options && options[78]),
@@ -2870,6 +2876,25 @@ function parseGameResult(body) {
         });
     }
     return game;
+}
+
+// Each matchmaking game's result file as it came (the whole carnage report: its game type, every player's numbers and
+// the game's events), kept a while in DATA_DIR/results to check matches against their game type's rules. At most
+// RESULT_FILES_KEPT files (about 40 KB each), none older than GAME_KEEP_MS.
+const RESULTS_DIR = path.join(DATA_DIR, 'results');
+const RESULT_FILES_KEPT = 1500;
+function keepResultFile(game, body, t) {
+    try {
+        fs.mkdirSync(RESULTS_DIR, { recursive: true });
+        fs.writeFileSync(path.join(RESULTS_DIR, `${t}_${game.id}.bin`), body, { mode: 0o600 });
+        const files = fs.readdirSync(RESULTS_DIR).filter((f) => /^\d+_[0-9a-f]+\.bin$/.test(f)).sort();
+        files.forEach((f, i) => {
+            if (i < files.length - RESULT_FILES_KEPT || t - Number(f.split('_')[0]) > GAME_KEEP_MS)
+                fs.unlinkSync(path.join(RESULTS_DIR, f));
+        });
+    } catch (e) {
+        log('game result file not kept:', e.message);
+    }
 }
 
 // A game result counts once, for the players in it who have an account here, and only when it comes from the machine
@@ -2938,7 +2963,10 @@ function routeGameResult(body, ip) {
     }
     saveCareers();
     log('game result:', JSON.stringify(game.map), JSON.stringify(game.playlist || 'custom game'), 'for',
-        known.map((p) => JSON.stringify(accounts.get(p.xuid).gamertag)).join(', '));
+        known.map((p) => JSON.stringify(accounts.get(p.xuid).gamertag)).join(', '),
+        ...(game.seconds === null ? [] : ['(' + game.seconds + ' s)']));
+    if (game.playlist)
+        keepResultFile(game, body, t);
     noteIdlePlayers(known, t);
     return null;
 }

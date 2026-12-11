@@ -1029,6 +1029,8 @@ async function main() {
         assert.deepStrictEqual([aGlobal[4], aGlobal[11], aGlobal[10], aRating],
             [aBefore[4], aBefore[11], (aBefore[10] || 0) + 1, null], 'nothing earned, the game still played');
         assert.strictEqual((await look(c.xuid))[1], null, 'one team left: nobody rated');
+        assert.ok(fs.readdirSync(path.join(dir, 'data', 'results')).some((f) => f.endsWith('.bin')),
+            'a matchmaking game result file is kept');
         await idleWrite(c.token, a.xuid, 0, 1, 1, 1); // c's machine's copy, late
         await idleWrite(c.token, c.xuid, 1, 0, 1, 0);
         [aGlobal, aRating] = await look(a.xuid);
