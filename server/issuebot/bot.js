@@ -86,6 +86,15 @@ async function download(url, maxBytes) {
   return buf;
 }
 
+// an image's real type from its first bytes, or null for anything the API cannot take
+function imageTypeOf(buf) {
+  if (buf.length >= 8 && buf.readUInt32BE(0) === 0x89504e47) return "image/png";
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
+  if (buf.length >= 6 && buf.toString("latin1", 0, 4) === "GIF8") return "image/gif";
+  if (buf.length >= 12 && buf.toString("latin1", 0, 4) === "RIFF" && buf.toString("latin1", 8, 12) === "WEBP") return "image/webp";
+  return null;
+}
+
 // att: { name, url, size, contentType } -> a content block, or a note saying why it was skipped
 async function attachmentBlock(att, budget) {
   const type = (att.contentType || "").split(";")[0].trim().toLowerCase();
@@ -93,8 +102,12 @@ async function attachmentBlock(att, budget) {
     if (budget.images >= MAX_IMAGES) return { note: `${att.name} (image, not looked at: too many images)` };
     if (att.size > MAX_IMAGE_BYTES) return { note: `${att.name} (image, too big to look at)` };
     const buf = await download(att.url, MAX_IMAGE_BYTES);
+    // the type Discord gives can be wrong (a PNG labelled image/webp, 2026-12-11), and the API refuses an image
+    // whose bytes don't match its type: the bytes say what it is
+    const real = imageTypeOf(buf);
+    if (!real) return { note: `${att.name} (image, could not be opened)` };
     budget.images++;
-    return { block: { type: "image", source: { type: "base64", media_type: type, data: buf.toString("base64") } } };
+    return { block: { type: "image", source: { type: "base64", media_type: real, data: buf.toString("base64") } } };
   }
   if (type.startsWith("text/") || TEXT_EXT.test(att.name)) {
     if (budget.files >= MAX_FILES) return { note: `${att.name} (file, not read: too many files)` };
