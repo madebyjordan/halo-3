@@ -112,7 +112,7 @@ typedef struct {
 enum { CHANNEL_UNSET, CHANNEL_RELEASE, CHANNEL_BETA };
 
 static LauncherConfig g_cfg;
-static int prepare_only, direct_play;
+static int prepare_only, direct_play, repair_mode;
 static int g_main_argc;
 static char **g_main_argv;
 
@@ -122,6 +122,7 @@ enum {
     BTN_ISO,
     BTN_FOLDER,
     BTN_REBUILD,
+    BTN_REPAIR,
     BTN_DATA,
     BTN_ODST,
     BTN_CANCEL,
@@ -923,7 +924,8 @@ static int prepare_setup_file(SetupFile *file, const char *dir, const char *name
         return 0;
     }
     // A killed publisher can leave a backup of a generated file it kept in place.
-    if (prepare_only && file_exists(file->path) && !remove_setup_file(file->backup)) return 0;
+    if ((prepare_only || (repair_mode && strcmp(name, "launcher.ini"))) &&
+        file_exists(file->path) && !remove_setup_file(file->backup)) return 0;
     return remove_setup_file(file->tmp);
 }
 
@@ -1055,10 +1057,11 @@ finish:
 }
 
 #include "launcher_prepare.h"
+#include "launcher_repair.h"
 
 static void *setup_worker_proc(void *arg) {
     (void)arg;
-    SetupFile files[6] = {0};
+    SetupFile files[7] = {0};
     size_t count = 0;
     char publish_dir[PATH_CAP], staged_dir[PATH_CAP] = {0}, backup_dir[PATH_CAP] = {0};
     char pack_manifest[PATH_CAP] = {0}, last_err[512] = {0};
@@ -1087,6 +1090,7 @@ static void *setup_worker_proc(void *arg) {
         goto finish;
     }
 
+    if (repair_mode == REPAIR_SCAN && !repair_recover_disc(publish_dir)) goto staging_failed;
     int has_base = select_setup_disc();
     int need_extract = g_cfg.iso_path[0] != 0;
     int did_odst = 0;
@@ -1098,6 +1102,14 @@ static void *setup_worker_proc(void *arg) {
     } else if (!join_path(dlc_root, PATH_CAP, g_cfg.data_dir, "dlc")) {
         goto staging_failed;
     }
+
+    if (repair_mode == REPAIR_SCAN && !repair_check_dlc(dlc_root)) {
+        if (setup_cancelled()) goto cancelled;
+        repair_media_error(1);
+        goto finish;
+    }
+    if (repair_mode == REPAIR_DLC &&
+        !repair_stage_dlc(dlc_root, publish_dir, staged_dir, backup_dir)) goto staging_failed;
 
     if (prepare_only) {
         char intro[PATH_CAP];
@@ -1124,8 +1136,9 @@ static void *setup_worker_proc(void *arg) {
         if (!join_path(dlc_out, PATH_CAP, dlc_root, "odst_mythic") ||
             !join_path(odst_tool, PATH_CAP, g_cfg.bin_dir, "extract-odst-dlc"))
             goto staging_failed;
+        if (repair_mode == REPAIR_DLC) setup_copy(dlc_out, staged_dir);
         ensure_dir_recursive(dlc_out);
-        int odst_hi = (has_base || need_extract) ? 38 : 99;
+        int odst_hi = (has_base || need_extract || repair_mode) ? 38 : 99;
         const char *label = "Extracting Halo 3: ODST Disc 2 DLC";
         ui_set_status(2, 0, label, "Reading Mythic disc maps and achievements...");
         const char *argv[] = { odst_tool, g_cfg.odst_dlc_src, dlc_out, NULL };
@@ -1134,6 +1147,16 @@ static void *setup_worker_proc(void *arg) {
         if (rc != 0) {
             ui_set_status(0, 1, "ODST DLC Extraction Failed",
                           last_err[0] ? last_err : "Select a retail Halo 3: ODST Disc 2 (Halo 3: Mythic) ISO.");
+            goto finish;
+        }
+        if (repair_mode == REPAIR_DLC) {
+            if (!repair_maps(staged_dir, 1, 38, 45)) {
+                if (setup_cancelled()) goto cancelled;
+                repair_media_error(1);
+                goto finish;
+            }
+            if (!repair_publish_dlc(publish_dir, staged_dir, backup_dir)) goto staging_failed;
+            ok = 1;
             goto finish;
         }
         g_cfg.odst_dlc_src[0] = 0;
@@ -1171,9 +1194,15 @@ static void *setup_worker_proc(void *arg) {
                           rc != 0 && last_err[0] ? last_err : "Select a retail Halo 3 Xbox 360 ISO with default.xex and maps/mainmenu.map.");
             goto finish;
         }
-    } else if (!has_base) {
+    } else if (!has_base && !repair_mode) {
         ui_set_status(0, 1, "Invalid Halo 3 Disc",
                       "Select an extracted disc folder with default.xex and maps/mainmenu.map.");
+        goto finish;
+    }
+
+    if (repair_mode && ((!need_extract && !has_base) || !repair_check_disc(disc, need_extract))) {
+        if (setup_cancelled()) goto cancelled;
+        repair_media_error(0);
         goto finish;
     }
 
@@ -1185,6 +1214,11 @@ static void *setup_worker_proc(void *arg) {
         goto staging_failed;
     const char *pe = active_pe;
     int need_pe = need_extract || disc_changed || !valid_pe(pe) || file_is_newer(xex, pe);
+    if (repair_mode && !need_pe) {
+        ui_set_status(60, 0, "Checking game files", "Checking the game program and shaders...");
+        need_pe = g_cfg.custom_shader_pack || !repair_fingerprints(pe, g_cfg.shader_pack, NULL);
+        if (setup_cancelled()) goto cancelled;
+    }
     if (need_pe) {
         char xex2pe[PATH_CAP];
         SetupFile *output = &files[count++];
@@ -1193,13 +1227,17 @@ static void *setup_worker_proc(void *arg) {
             goto staging_failed;
         pe = output->tmp;
         const char *label = "Unpacking default.xex";
-        int unpack_start = need_extract ? 56 : (did_odst ? 38 : 2);
+        int unpack_start = repair_mode ? 61 : need_extract ? 56 : (did_odst ? 38 : 2);
         ui_set_status(unpack_start, 0, label, "Preparing the retail executable...");
         const char *argv[] = { xex2pe, xex, pe, NULL };
         last_err[0] = 0;
         rc = run_tool_with_progress(argv, log_file, unpack_start, unpack_start + 2, label, last_err, 512);
         if (setup_cancelled()) goto cancelled;
         if (rc != 0 || !valid_pe(pe)) {
+            if (repair_mode && file_exists(xex2pe) && rc >= 0) {
+                repair_media_error(0);
+                goto finish;
+            }
             ui_set_status(0, 1, "XEX Unpack Failed",
                           rc != 0 && last_err[0] ? last_err : "Failed to unpack a valid retail executable. See setup.log for details.");
             goto finish;
@@ -1229,7 +1267,7 @@ static void *setup_worker_proc(void *arg) {
             argv[15] = dlc_root;
         }
         const char *label = "Compiling Vulkan Shaders";
-        int shader_start = need_extract ? 58 : (did_odst ? 40 : 5);
+        int shader_start = repair_mode ? 64 : need_extract ? 58 : (did_odst ? 40 : 5);
         ui_set_status(shader_start, 0, label, "Reading Halo 3 and DLC map files...");
         last_err[0] = 0;
         rc = run_tool_with_progress(argv, log_file, shader_start, 99, label, last_err, 512);
@@ -1239,6 +1277,7 @@ static void *setup_worker_proc(void *arg) {
                           rc != 0 && last_err[0] ? last_err : "The helper did not produce a valid ABI 5 shader pack. See setup.log for details.");
             goto finish;
         }
+        if (!repair_fingerprints(pe, output->tmp, &files[count++])) goto staging_failed;
         if (g_cfg.shader_abi[0]) {
             SetupFile *stamp = &files[count++];
             if (!prepare_setup_file(stamp, pack_dir, "abi.txt") ||
@@ -1262,6 +1301,12 @@ static void *setup_worker_proc(void *arg) {
         if (!prepare_setup_file(marker, g_cfg.data_dir, "setup.ready") ||
             !write_small_text_file(marker->tmp, SETUP_VERSION)) goto staging_failed;
     }
+    if (repair_mode && !count && !staged_dir[0]) {
+        if (setup_cancelled()) goto cancelled;
+        repair_complete(0);
+        ok = 1;
+        goto finish;
+    }
     if (!publish_setup(files, count, publish_dir, staged_dir, backup_dir)) goto staging_failed;
     if (pack_manifest[0]) {
         char manifest[PATH_CAP];
@@ -1275,7 +1320,8 @@ static void *setup_worker_proc(void *arg) {
     }
     if (disc_changed) strcpy(g_cfg.saved_disc_path, external);
     g_cfg.rebuild_shaders = 0;
-    ui_set_status(prepare_only ? 100 : 0, 0, "Ready to Play",
+    if (repair_mode) repair_complete(1);
+    else ui_set_status(prepare_only ? 100 : 0, 0, "Ready to Play",
                   did_odst ? "ODST Disc 2 DLC and Vulkan shaders ready." : "Retail disc and Vulkan shaders ready.");
     ok = 1;
     goto finish;
@@ -1891,6 +1937,7 @@ static int pick_via_portal(Window xwin, int pick_dir, char *out_path, size_t out
     const char *parent_ptr = parent_str;
     const char *title = pick_dir
         ? "Select extracted Halo 3 disc folder (containing default.xex)"
+        : repair_mode == REPAIR_DLC ? "Select your Halo 3: ODST Disc 2 ISO"
         : "Select your retail Halo 3 Xbox 360 .ISO";
 
     DBusMessageIter iter, dict;
@@ -2033,10 +2080,11 @@ static int pick_path_native(Window xwin, int pick_dir, char *out, size_t cap,
         const char *zn[] = { "zenity", "--file-selection", "--directory", "--title=Select extracted Halo 3 disc folder", NULL };
         return run_picker_cmd(zn, out, cap);
     } else {
-        const char *kd[] = { "kdialog", "--title", "Select your retail Halo 3 Xbox 360 ISO", "--getopenfilename", home, "*.iso *.ISO|Xbox 360 ISO", NULL };
+        const char *title = repair_mode == REPAIR_DLC ? "Select your Halo 3: ODST Disc 2 ISO" : "Select your retail Halo 3 Xbox 360 ISO";
+        const char *kd[] = { "kdialog", "--title", title, "--getopenfilename", home, "*.iso *.ISO|Xbox 360 ISO", NULL };
         r = run_picker_cmd(kd, out, cap);
         if (r >= 0) return r;
-        const char *zn[] = { "zenity", "--file-selection", "--title=Select your retail Halo 3 Xbox 360 ISO",
+        const char *zn[] = { "zenity", "--file-selection", "--title", title,
                              "--file-filter=Xbox 360 ISO (*.iso) | *.iso *.ISO", "--file-filter=All files | *", NULL };
         return run_picker_cmd(zn, out, cap);
     }
@@ -2260,6 +2308,7 @@ static void xgui_layout_buttons(XGui *g) {
         g->btns[g->nbtns++] = (UiButton){ BTN_REBUILD, c3, y1, bw, bh, 0, 1, 1, "Rebuild Shaders" };
     g->btns[g->nbtns++] = (UiButton){ BTN_DATA,   c0, y2, bw, bh, 0, 1,    1, "Open Data Folder" };
     g->btns[g->nbtns++] = (UiButton){ BTN_ODST,   c1, y2, bw, bh, 0, idle, 1, "Add ODST Disc 2 DLC" };
+    g->btns[g->nbtns++] = (UiButton){ BTN_REPAIR, c2, y2, bw, bh, 0, idle, 1, "Repair Game Files" };
     g->btns[g->nbtns++] = (UiButton){ BTN_CANCEL, c3, y2, bw, bh, 0, 1,    1, idle ? "Close" : "Cancel" };
 }
 
@@ -2489,9 +2538,25 @@ static void start_setup_worker(void) {
     if (pthread_create(&g_ui.worker, NULL, setup_worker_proc, NULL) == 0) {
         g_ui.worker_started = 1;
     } else {
-        g_ui.busy = 0;
+        g_ui.busy = repair_mode = 0;
         ui_set_status(0, 1, "Setup Could Not Start", "Try selecting your Halo 3 media again.");
     }
+}
+
+static void start_repair(void) {
+    // AppImage and Flatpak own these binaries. The launcher can only replace
+    // the writable game data, so identify an incomplete package up front.
+    static const char *const tools[] = { "halo3", "xiso", "xex2pe", "shaderpack", "extract-odst-dlc" };
+    for (size_t i = 0; i < sizeof(tools) / sizeof(*tools); ++i) {
+        char path[PATH_CAP];
+        if (!join_path(path, PATH_CAP, g_cfg.bin_dir, tools[i]) || !file_exists(path) || access(path, X_OK)) {
+            ui_set_status(0, 1, "Missing program files",
+                          "Reinstall the Halo 3 application, then run Repair Game Files again.");
+            return;
+        }
+    }
+    begin_repair(REPAIR_SCAN);
+    start_setup_worker();
 }
 
 static void cancel_setup_worker(void) {
@@ -2674,7 +2739,26 @@ static int run_setup_gui(int auto_start, int error_only, const char *err_title, 
                 if (g_ui.switch_relaunch) running = 0;  // the window closes and the new build starts
             } else {
                 g_ui.dlc_loaded = check_odst_dlc_installed();
-                g_ui.ready_to_play = ok && check_setup_ready(NULL, 0);
+                if (repair_mode) {
+                    int next = repair_request;
+                    begin_repair(REPAIR_NONE);
+                    g_ui.ready_to_play = check_setup_ready(NULL, 0);
+                    if (next == REPAIR_SCAN) {
+                        begin_repair(next);
+                        start_setup_worker();
+                    } else if (next) {
+                        // Paint the reason and the disc name before opening the picker.
+                        xgui_render(&g);
+                        char picked[PATH_CAP];
+                        begin_repair(next);
+                        if (pick_path_native(g.win, 0, picked, sizeof(picked), xgui_pump_expose, &g) == 1) {
+                            strcpy(next == REPAIR_DLC ? g_cfg.odst_dlc_src : g_cfg.iso_path, picked);
+                            start_setup_worker();
+                        } else begin_repair(REPAIR_NONE);
+                    }
+                } else {
+                    g_ui.ready_to_play = ok && check_setup_ready(NULL, 0);
+                }
             }
             need_draw = 1;
         }
@@ -2870,6 +2954,8 @@ static int run_setup_gui(int auto_start, int error_only, const char *err_title, 
                             ui_set_status(0, 1, "No Folder Picker Found",
                                           "Drop your disc folder onto this window or pass --disc PATH.");
                         }
+                    } else if (clicked == BTN_REPAIR) {
+                        start_repair();
                     } else if (clicked == BTN_REBUILD) {
                         g_cfg.rebuild_shaders = 1;
                         g_ui.odst_only_job = 0;

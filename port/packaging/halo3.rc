@@ -17,6 +17,10 @@
 #define HALO3_RC_INTERNAL "halo3"
 #define HALO3_RC_ORIGINAL "halo3.exe"
 #else
+#ifdef HALO3_RC_REPAIR
+102 RCDATA "update-windows.ps1"
+103 RCDATA "repair-version.txt"
+#endif
 #define HALO3_RC_DESCRIPTION "Halo 3 Reloaded Launcher"
 #define HALO3_RC_INTERNAL "Halo3"
 #define HALO3_RC_ORIGINAL "Halo3.exe"

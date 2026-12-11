@@ -596,6 +596,8 @@ EOF
       mkdir -p "$rcdir" "$WIN_STAGE/bin"
 
       cp "$ICON_DIR/halo3.ico" /src/port/packaging/halo3.rc /src/port/packaging/halo3.manifest "$rcdir/"
+      cp /src/port/packaging/update-windows.ps1 "$rcdir/"
+      printf "%s" "$version" > "$rcdir/repair-version.txt"
       # the release as the four numbers of a Windows file version (v0.14.0 is 0,14,0,0; a beta build
       # v0.20.0-bots.3 is 0,20,0,3; anything else 0,0,0,0)
       local vernum="0,0,0,0"
@@ -603,7 +605,7 @@ EOF
         vernum="${BASH_REMATCH[1]},${BASH_REMATCH[2]},${BASH_REMATCH[3]},${BASH_REMATCH[5]:-0}"
       fi
       llvm-rc -I /opt/mingw64/include -I "$rcdir" -DHALO3_RC_VER_STR="\"$version\"" -DHALO3_RC_VER_NUM="$vernum" \
-        /FO "$rcdir/halo3_launcher.res" "$rcdir/halo3.rc"
+        -DHALO3_RC_REPAIR /FO "$rcdir/halo3_launcher.res" "$rcdir/halo3.rc"
       llvm-rc -I /opt/mingw64/include -I "$rcdir" -DHALO3_RC_VER_STR="\"$version\"" -DHALO3_RC_VER_NUM="$vernum" \
         -DHALO3_RC_GAME /FO "$rcdir/halo3_game.res" "$rcdir/halo3.rc"
 
@@ -628,6 +630,13 @@ EOF
       printf "%s\n" "$shader_abi"                 > "$WIN_STAGE/SHADER_ABI"
       cp /etc/halo3-build-manifest                "$WIN_STAGE/BUILD_MANIFEST.txt"
       install -m644 /src/recomplauncher.json "$WIN_STAGE/recomplauncher.json"
+      # Both Windows distributions install these files. Leave portable.txt and
+      # all player-created files out of the repair manifest.
+      (cd "$WIN_STAGE" && {
+        sha256sum Halo3.exe VERSION SHADER_ABI BUILD_MANIFEST.txt recomplauncher.json
+        find bin -type f ! -name files.sha256 -print0 | LC_ALL=C sort -z | xargs -0 sha256sum
+        echo END
+      } > bin/files.sha256)
 
       chmod 0755 "$WIN_STAGE" "$WIN_STAGE/bin" "$WIN_STAGE/Halo3.exe" \
                  "$WIN_STAGE/bin/halo3.exe" "$WIN_STAGE/bin/xiso.exe" \

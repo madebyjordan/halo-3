@@ -52,6 +52,7 @@ __declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
 #define IDC_LNK_NOTES     1014
 #define IDC_SEL_VERSION   1015
 #define IDC_LNK_IMPORT    1021
+#define IDC_BTN_REPAIR    1022
 #define IDM_PROF_BASE     2000
 #define IDM_PROF_NEW      2100
 #define IDM_CHAN_RELEASE  2200  // the Version box's list: "Release", then "Beta"
@@ -173,7 +174,7 @@ typedef struct {
 } UiState;
 
 static LauncherConfig g_cfg;
-static int prepare_only, direct_play;
+static int prepare_only, direct_play, repair_mode;
 static UiState        g_ui;
 
 static void trim_ws(wchar_t *s) {
@@ -1111,7 +1112,8 @@ static int prepare_setup_file(SetupFile *file, const wchar_t *dir, const wchar_t
         return 0;
     }
     // A killed publisher can leave a backup of a generated file it kept in place.
-    if (prepare_only && file_exists(file->path) && !remove_setup_file(file->backup)) return 0;
+    if ((prepare_only || (repair_mode && wcscmp(name, L"launcher.ini"))) &&
+        file_exists(file->path) && !remove_setup_file(file->backup)) return 0;
     return remove_setup_file(file->tmp);
 }
 
@@ -1222,10 +1224,11 @@ finish:
 }
 
 #include "launcher_prepare.h"
+#include "launcher_repair.h"
 
 static DWORD WINAPI setup_worker_proc(LPVOID param) {
     (void)param;
-    SetupFile files[6] = {0};
+    SetupFile files[7] = {0};
     size_t count = 0;
     wchar_t publish_dir[PATH_CAP], staged_dir[PATH_CAP] = {0}, backup_dir[PATH_CAP] = {0};
     wchar_t pack_manifest[PATH_CAP] = {0}, last_err[512] = {0};
@@ -1254,6 +1257,7 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
         goto finish;
     }
 
+    if (repair_mode == REPAIR_SCAN && !repair_recover_disc(publish_dir)) goto staging_failed;
     int has_base = select_setup_disc();
     int need_extract = g_cfg.iso_path[0] != 0;
     if (has_base && !need_extract && !game_path_supported(g_cfg.disc_path, sizeof("\\maps\\mainmenu.map") - 1)) {
@@ -1266,6 +1270,14 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
     DWORD dlc_len = GetEnvironmentVariableW(L"HALO3_DLC", dlc_root, PATH_CAP);
     if (dlc_len >= PATH_CAP) goto staging_failed;
     if (!dlc_len && !join_path(dlc_root, PATH_CAP, g_cfg.data_dir, L"dlc")) goto staging_failed;
+
+    if (repair_mode == REPAIR_SCAN && !repair_check_dlc(dlc_root)) {
+        if (setup_cancelled()) goto cancelled;
+        repair_media_error(1);
+        goto finish;
+    }
+    if (repair_mode == REPAIR_DLC &&
+        !repair_stage_dlc(dlc_root, publish_dir, staged_dir, backup_dir)) goto staging_failed;
 
     if (prepare_only) {
         wchar_t intro[PATH_CAP];
@@ -1292,8 +1304,9 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
         if (!join_path(dlc_out, PATH_CAP, dlc_root, L"odst_mythic") ||
             !join_path(odst_tool, PATH_CAP, g_cfg.bin_dir, L"extract-odst-dlc.exe"))
             goto staging_failed;
+        if (repair_mode == REPAIR_DLC) setup_copy(dlc_out, staged_dir);
         ensure_dir_recursive(dlc_out);
-        int odst_hi = (has_base || need_extract) ? 38 : 99;
+        int odst_hi = (has_base || need_extract || repair_mode) ? 38 : 99;
         const wchar_t *label = L"Adding the extra maps";
         ui_set_status(2, 0, label, L"Reading the Halo 3: ODST Disc 2 disc image...");
         const wchar_t *argv[] = { odst_tool, g_cfg.odst_dlc_src, dlc_out, NULL };
@@ -1302,6 +1315,16 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
         if (rc != 0) {
             ui_set_status(0, 1, L"The extra maps could not be added",
                           last_err[0] ? last_err : L"Choose the disc image of Halo 3: ODST Disc 2 (Halo 3: Mythic).");
+            goto finish;
+        }
+        if (repair_mode == REPAIR_DLC) {
+            if (!repair_maps(staged_dir, 1, 38, 45)) {
+                if (setup_cancelled()) goto cancelled;
+                repair_media_error(1);
+                goto finish;
+            }
+            if (!repair_publish_dlc(publish_dir, staged_dir, backup_dir)) goto staging_failed;
+            ok = 1;
             goto finish;
         }
         g_cfg.odst_dlc_src[0] = 0;
@@ -1339,8 +1362,14 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
                           rc != 0 && last_err[0] ? last_err : L"Choose the .iso of a retail Halo 3 disc for Xbox 360.");
             goto finish;
         }
-    } else if (!has_base) {
+    } else if (!has_base && !repair_mode) {
         ui_set_status(0, 1, L"There is no Halo 3 disc yet", L"Add your Halo 3 disc image first.");
+        goto finish;
+    }
+
+    if (repair_mode && ((!need_extract && !has_base) || !repair_check_disc(disc, need_extract))) {
+        if (setup_cancelled()) goto cancelled;
+        repair_media_error(0);
         goto finish;
     }
 
@@ -1352,6 +1381,11 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
         goto staging_failed;
     const wchar_t *pe = active_pe;
     int need_pe = need_extract || disc_changed || !valid_pe(pe) || file_is_newer(xex, pe);
+    if (repair_mode && !need_pe) {
+        ui_set_status(60, 0, L"Checking game files", L"Checking the game program and shaders...");
+        need_pe = g_cfg.custom_shader_pack || !repair_fingerprints(pe, g_cfg.shader_pack, NULL);
+        if (setup_cancelled()) goto cancelled;
+    }
     if (need_pe) {
         wchar_t xex2pe[PATH_CAP];
         SetupFile *output = &files[count++];
@@ -1360,13 +1394,17 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
             goto staging_failed;
         pe = output->tmp;
         const wchar_t *label = L"Preparing the game";
-        int unpack_start = need_extract ? 56 : (did_odst ? 38 : 2);
+        int unpack_start = repair_mode ? 61 : need_extract ? 56 : (did_odst ? 38 : 2);
         ui_set_status(unpack_start, 0, label, L"Unpacking the game's program...");
         const wchar_t *argv[] = { xex2pe, xex, pe, NULL };
         last_err[0] = 0;
         rc = run_tool_with_progress(argv, log_file, unpack_start, unpack_start + 2, label, last_err, 512);
         if (setup_cancelled()) goto cancelled;
         if (rc != 0 || !valid_pe(pe)) {
+            if (repair_mode && file_exists(xex2pe) && rc >= 0) {
+                repair_media_error(0);
+                goto finish;
+            }
             ui_set_status(0, 1, L"The game could not be prepared",
                           rc != 0 && last_err[0] ? last_err : L"The game's program could not be unpacked. setup.log in the data folder has the details.");
             goto finish;
@@ -1396,7 +1434,7 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
             argv[15] = dlc_root;
         }
         const wchar_t *label = L"Building shaders";
-        int shader_start = need_extract ? 58 : (did_odst ? 40 : 5);
+        int shader_start = repair_mode ? 64 : need_extract ? 58 : (did_odst ? 40 : 5);
         ui_set_status(shader_start, 0, label, L"Reading the game's maps...");
         last_err[0] = 0;
         rc = run_tool_with_progress(argv, log_file, shader_start, 99, label, last_err, 512);
@@ -1406,6 +1444,7 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
                           rc != 0 && last_err[0] ? last_err : L"setup.log in the data folder has the details.");
             goto finish;
         }
+        if (!repair_fingerprints(pe, output->tmp, &files[count++])) goto staging_failed;
         if (g_cfg.shader_abi[0]) {
             SetupFile *stamp = &files[count++];
             if (!prepare_setup_file(stamp, pack_dir, L"abi.txt") ||
@@ -1429,6 +1468,12 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
         if (!prepare_setup_file(marker, g_cfg.data_dir, L"setup.ready") ||
             !write_small_text_file(marker->tmp, SETUP_VERSION)) goto staging_failed;
     }
+    if (repair_mode && !count && !staged_dir[0]) {
+        if (setup_cancelled()) goto cancelled;
+        repair_complete(0);
+        ok = 1;
+        goto finish;
+    }
     if (!publish_setup(files, count, publish_dir, staged_dir, backup_dir)) goto staging_failed;
     if (pack_manifest[0]) {
         wchar_t manifest[PATH_CAP];
@@ -1442,7 +1487,8 @@ static DWORD WINAPI setup_worker_proc(LPVOID param) {
     }
     if (disc_changed) wcscpy(g_cfg.saved_disc_path, external);
     g_cfg.rebuild_shaders = 0;
-    ui_set_status(prepare_only ? 100 : 0, 0, L"Ready to Play",
+    if (repair_mode) repair_complete(1);
+    else ui_set_status(prepare_only ? 100 : 0, 0, L"Ready to Play",
                   did_odst ? L"The extra maps are added." : L"");
     ok = 1;
     goto finish;
@@ -1484,7 +1530,7 @@ static void start_setup_worker(void) {
     ui_refresh();
     g_ui.worker_thread = CreateThread(NULL, 0, setup_worker_proc, NULL, 0, NULL);
     if (!g_ui.worker_thread) {
-        g_ui.busy = 0;
+        g_ui.busy = repair_mode = 0;
         ui_set_status(0, 1, L"Setup could not start", L"Try adding your Halo 3 disc image again.");
         ui_refresh();
     }
@@ -1528,10 +1574,43 @@ static void pick_odst_dlc_file(HWND hwnd) {
 }
 
 // The updater is a script beside the game. It is absent from copies that something else keeps up to date.
-static int updater_path(wchar_t ps1[PATH_CAP]) {
+static int externally_managed(void) {
     wchar_t managed[2];
-    if (GetEnvironmentVariableW(L"RECOMPLAUNCHER", managed, 2) == 1 && managed[0] == L'1') return 0;
-    return join_path(ps1, PATH_CAP, g_cfg.bin_dir, L"update.ps1") && file_exists(ps1);
+    return GetEnvironmentVariableW(L"RECOMPLAUNCHER", managed, 2) == 1 && managed[0] == L'1';
+}
+
+static int game_binary_present(void) {
+    wchar_t path[PATH_CAP];
+    return join_path(path, PATH_CAP, g_cfg.bin_dir, L"halo3.exe") && file_exists(path);
+}
+
+static int updater_path(wchar_t ps1[PATH_CAP]) {
+    return !externally_managed() && join_path(ps1, PATH_CAP, g_cfg.bin_dir, L"update.ps1") && file_exists(ps1);
+}
+
+// Release launchers carry their own repair script and tag. Even a missing bin
+// directory or VERSION can be repaired without trusting the damaged copy.
+static const void *repair_resource(int id, DWORD *size) {
+    HRSRC resource = FindResourceW(NULL, MAKEINTRESOURCEW(id), RT_RCDATA);
+    if (!resource || !(*size = SizeofResource(NULL, resource))) return NULL;
+    HGLOBAL data = LoadResource(NULL, resource);
+    return data ? LockResource(data) : NULL;
+}
+
+static int write_repair_script(wchar_t path[PATH_CAP], wchar_t version[128]) {
+    DWORD size, written;
+    const char *tag = repair_resource(103, &size);
+    if (!tag || size >= 128 || !MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, tag, (int)size, version, 127))
+        return 0;
+    const void *script = repair_resource(102, &size);
+    if (!script || !format_wide(path, PATH_CAP, L"%ls\\.halo3-repair-%lu.ps1", g_cfg.here_dir, GetCurrentProcessId()))
+        return 0;
+    HANDLE file = CreateFileW(path, GENERIC_WRITE, 0, NULL, CREATE_NEW, FILE_ATTRIBUTE_TEMPORARY, NULL);
+    if (file == INVALID_HANDLE_VALUE) return 0;
+    int ok = WriteFile(file, script, size, &written, NULL) && written == size;
+    CloseHandle(file);
+    if (!ok) DeleteFileW(path);
+    return ok;
 }
 
 // Whether this copy follows the beta.
@@ -1603,11 +1682,12 @@ static void update_install_said(const char *line, void *ctx) {
 // newer version is there to install. `said` is given each line the script prints. `cancel_event` names the
 // event that asks the script to stop, or is NULL. A copy that follows the beta is told so (-Channel beta).
 #define UPDATE_LINE_CAP (64 * 1024)
-static int run_update_script(int force, int report, int check_only, const wchar_t *cancel_event,
+static int run_update_script(int force, int report, int check_only, const wchar_t *repair_script,
+                             const wchar_t *version, const wchar_t *cancel_event,
                              void (*said)(const char *line, void *ctx), void *ctx) {
     int failed = report ? 11 : 0;
     wchar_t ps1[PATH_CAP];
-    if (!updater_path(ps1)) return failed;
+    if (!repair_script && !updater_path(ps1)) return failed;
 
     wchar_t system_dir[PATH_CAP], powershell[PATH_CAP];
     UINT system_len = GetSystemDirectoryW(system_dir, PATH_CAP);
@@ -1625,14 +1705,15 @@ static int run_update_script(int force, int report, int check_only, const wchar_
     argv[n++] = L"-ExecutionPolicy";
     argv[n++] = L"Bypass";
     argv[n++] = L"-File";
-    argv[n++] = ps1;
+    argv[n++] = repair_script ? repair_script : ps1;
     argv[n++] = L"-InstallDir";
     argv[n++] = g_cfg.here_dir;
     argv[n++] = L"-CurrentVersion";
-    argv[n++] = g_cfg.local_version;
+    argv[n++] = version;
     if (force) argv[n++] = L"-Force";
     if (report) argv[n++] = L"-Report";
     if (check_only) argv[n++] = L"-CheckOnly";
+    if (repair_script) argv[n++] = L"-Repair";
     if (follows_beta()) {
         argv[n++] = L"-Channel";
         argv[n++] = L"beta";
@@ -1757,7 +1838,8 @@ static void maybe_auto_update(int window_will_open) {
         g_cfg.offer_update = 1;
         return;
     }
-    if (run_update_script(g_cfg.do_update > 0, 0, 0, NULL, NULL, NULL) == 10) relaunch_after_update(NULL);
+    if (run_update_script(g_cfg.do_update > 0, 0, 0, NULL, g_cfg.local_version, NULL, NULL, NULL) == 10)
+        relaunch_after_update(NULL);
 }
 
 #include "launcher_windows_ui.h"
@@ -2121,7 +2203,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nCmdSh
     }
 
     // Hold Shift on launch to reopen launcher even when "Skip launcher" is checked
-    if (!g_cfg.headless && (GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0) {
+    if (!g_cfg.headless && ((GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0 || !game_binary_present())) {
         g_cfg.force_setup = 1;
     }
 

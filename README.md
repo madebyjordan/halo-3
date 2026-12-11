@@ -71,6 +71,12 @@ You can invite friends into your party too. You don't need to set up your router
 
 ### Help
 
+**Choose Repair game files** at the bottom of the launcher if the game won't start or a map won't load. On Windows, hold **Shift** while opening Halo 3 if you normally skip the launcher.
+
+Repair checks the game maps, installed ODST maps, and generated game data. It asks for your own Halo 3 or ODST Disc 2 ISO if it needs to replace disc files. The first check on an older install can take a few minutes while it rebuilds shaders. Your saves, profiles and settings stay in place.
+
+Windows releases also check the installed program and tools. If any need replacing, the launcher downloads the same release and verifies it before installing. On Linux, reinstall the AppImage or Flatpak if the application itself is damaged.
+
 | Problem | What to try |
 | --- | --- |
 | The game won't start or shows a graphics error | Update your graphics drivers. Your card must support Vulkan 1.3. |
