@@ -701,6 +701,7 @@ First steps that fix a lot:
   4. Start the game, pick the same profile and gamertag, and sign in.
 - **Don't make a new lookalike account to get around it.** It will have separate stats and friends.
 - If the old files are truly lost, the account can't be recovered by the player. Say a dev will take a look.
+- **Ended up on a different name after an update** (e.g. their name with spaces was taken, so they made one without): their old sign-in was lost, so the game made a second account and the old name is still on the first one. Look both names up. A dev can move the name to the account they play on now: say a dev will take a look and tell them not to make any more accounts meanwhile.
 
 **"This profile already has a saved Live account. Use its gamertag or choose another profile."**
 - Cause: this game profile is already linked to a different online gamertag.
