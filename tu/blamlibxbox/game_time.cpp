@@ -532,6 +532,77 @@ bool game_time_update(float world_seconds_elapsed, float *game_seconds_elapsed_o
         game_ticks_target = (long)game_ticks;
         if (match_remote_time)
         {
+#if !defined(_XBOX) || defined(__clang__)
+            // A client in a synchronous (co-op) game follows the host's clock smoothly (from Summer's halo-3 port,
+            // v0.10.2): it keeps a small buffer of the host's updates and runs slightly faster or slower to hold it,
+            // instead of the retail catch-up that stutters at high frame rates.
+            static long s_pll_last_time = -1;
+            static float s_pll_smooth_buf = 0.45f;
+            static float s_pll_target_buf = 0.45f;
+
+            const float raw_ticks = game_seconds_elapsed * (float)globals->ticks_per_second;
+            const float dt_sec = world_seconds_elapsed > 0.0f
+                ? (world_seconds_elapsed < 0.25f ? world_seconds_elapsed : 0.25f) : 0.0f;
+            const float inst_buf = (float)game_ticks_limit - globals->leftover_ticks;
+
+            if (s_pll_last_time < 0 || globals->time < s_pll_last_time || globals->time - s_pll_last_time > 8)
+            {
+                s_pll_smooth_buf = inst_buf;
+                s_pll_target_buf = 0.45f;
+            }
+            else
+            {
+                float alpha = dt_sec * 5.0f;
+                if (alpha > 1.0f) alpha = 1.0f;
+                s_pll_smooth_buf += alpha * (inst_buf - s_pll_smooth_buf);
+
+                s_pll_target_buf -= dt_sec * 0.15f;
+                if (s_pll_target_buf < 0.35f) s_pll_target_buf = 0.35f;
+                if (game_ticks_limit == 0 && globals->leftover_ticks > 0.70f)
+                {
+                    s_pll_target_buf += dt_sec * 1.2f;
+                    if (s_pll_target_buf > 0.90f) s_pll_target_buf = 0.90f;
+                }
+            }
+
+            const float err = s_pll_smooth_buf - s_pll_target_buf;
+            float rate_adjust = err * 0.14f;
+            const float max_speedup = game_ticks_limit >= 3 ? 0.25f : 0.12f;
+            if (rate_adjust < -0.04f) rate_adjust = -0.04f;
+            else if (rate_adjust > max_speedup) rate_adjust = max_speedup;
+
+            const float scaled_ticks = raw_ticks * (1.0f + rate_adjust);
+            game_ticks = scaled_ticks + globals->leftover_ticks;
+            game_ticks_target = (long)game_ticks;
+
+            if (game_ticks_limit > 7)
+            {
+                game_ticks_elapsed = game_ticks_limit - 1;
+                game_ticks_leftover = 0.0f;
+                game_seconds_elapsed = (float)game_ticks_elapsed * globals->tick_length;
+                s_pll_smooth_buf = 1.0f;
+            }
+            else if (game_ticks_target > game_ticks_limit)
+            {
+                game_ticks_elapsed = game_ticks_limit;
+                game_ticks_leftover = 0.9999f;
+                game_seconds_elapsed = (float)game_ticks_elapsed * globals->tick_length;
+                s_pll_target_buf += 0.25f;
+                if (s_pll_target_buf > 0.90f) s_pll_target_buf = 0.90f;
+            }
+            else
+            {
+                game_ticks_elapsed = game_ticks_target;
+                game_ticks_leftover = game_ticks - (float)game_ticks_elapsed;
+                game_seconds_elapsed = scaled_ticks * globals->tick_length;
+            }
+            s_pll_last_time = globals->time + game_ticks_elapsed;
+            result = true;
+            game_time_globals->leftover_ticks = game_ticks_leftover;
+            if (game_seconds_elapsed_out) *game_seconds_elapsed_out = game_seconds_elapsed;
+            if (game_ticks_elapsed_out) *game_ticks_elapsed_out = game_ticks_elapsed;
+            return result;
+#else
             if (game_ticks_target > game_ticks_limit)
             {
                 game_ticks_elapsed = game_ticks_limit - 1 < 0 ? 0 : game_ticks_limit - 1;
@@ -554,6 +625,7 @@ bool game_time_update(float world_seconds_elapsed, float *game_seconds_elapsed_o
             }
             else
                 game_ticks_elapsed = game_ticks_target;
+#endif
         }
         else if (game_ticks_target > game_ticks_limit)
         {
