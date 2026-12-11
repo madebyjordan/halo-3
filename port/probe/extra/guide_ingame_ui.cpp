@@ -74,6 +74,7 @@
 #include "hd_text_atlas.h"
 #include "guide_controller_icon.h"
 #include "slopbox_live_logo.h"
+#include "controls_controller_art.h"
 #include "input/kbm_glyph.h"
 #include "xam/guide_ingame.h"
 #include "input/kbm_bindings.h"
@@ -2611,6 +2612,88 @@ float mouse_half_width(float t)
     return half * sqrtf(1.0f - d * d > 0.0f ? 1.0f - d * d : 0.0f);
 }
 
+// The Controller view's drawing: under the hint, centred as the keyboard map is, this tall (authored pixels: at 1280,
+// 1920, 2560 and 3840 wide, 197, 299, 398 and 597 pixels, a whisker under one of its sizes, so it is drawn 1:1).
+const float k_pad_dy = 284.0f, k_pad_height = 177.0f;
+
+// Size `index` of the drawing, decoded and uploaded once per device.
+IDirect3DTexture9 *controller_art_texture(int index)
+{
+    const int count = (int)(sizeof(k_controls_controller_art) / sizeof(k_controls_controller_art[0]));
+    static IDirect3DDevice9 *devices[8];
+    static IDirect3DTexture9 *textures[8];
+    static bool uploaded[8];
+    IDirect3DDevice9 *device = c_rasterizer::get_device();
+    if (!device || index < 0 || index >= count || index >= 8)
+        return NULL;
+    if (devices[index] != device) {
+        devices[index] = device;
+        uploaded[index] = false;
+    }
+    if (uploaded[index])
+        return textures[index];
+    const s_controls_controller_art &art = k_controls_controller_art[index];
+    s_port_image_info info = {};
+    uint32_t *source = NULL;
+    if (!port_image_decode(art.png, art.size, &info, &source))
+        return NULL;
+    if (info.width > 0 && info.height > 0) {
+        if (!textures[index])
+            textures[index] = static_cast<IDirect3DTexture9 *>(D3DDevice_CreateTexture(
+                info.width, info.height, 1, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DRTYPE_TEXTURE));
+        if (textures[index]) {
+            D3DLOCKED_RECT lock = {};
+            textures[index]->LockRect(0, &lock, NULL, 0);
+            if (lock.pBits != NULL && lock.Pitch >= (int)(info.width * sizeof(uint32_t))) {
+                uint32_t *dest = static_cast<uint32_t *>(lock.pBits);
+                const unsigned int pitch = (unsigned int)lock.Pitch / sizeof(*dest);
+                for (unsigned int y = 0; y < info.height; y++) {
+                    const uint32_t *row = source + y * info.width;
+                    for (unsigned int x = 0; x < info.width; x++)
+                        dest[XGAddress2DTiledOffset(x, y, pitch, sizeof(*dest))] = ui_fill_color_dithered(row[x], x, y);
+                }
+                uploaded[index] = true;
+            }
+            textures[index]->UnlockRect(0);
+        }
+    }
+    free(source);
+    return uploaded[index] ? textures[index] : NULL;
+}
+
+// The controller, from the size as tall as it shows (or the next taller), at its own pixels when that is within a few
+// percent: sharp at any resolution.
+void map_controller(s_frame *frame, float ax, float ay)
+{
+    if (!frame->white.valid())
+        return;
+    const int count = (int)(sizeof(k_controls_controller_art) / sizeof(k_controls_controller_art[0]));
+    const float shown = k_pad_height * frame->scale;
+    int index = count - 1;
+    for (int i = 0; i < count; i++)
+        if ((float)k_controls_controller_art[i].height >= shown - 0.5f) {
+            index = i;
+            break;
+        }
+    IDirect3DTexture9 *texture = controller_art_texture(index);
+    if (!texture)
+        return;
+    const s_controls_controller_art &art = k_controls_controller_art[index];
+    float h = (float)art.height, w = (float)art.width;
+    if (h > shown * 1.04f || h < shown) {
+        w = (float)floor(w * shown / h + 0.5f);
+        h = (float)floor(shown + 0.5f);
+    }
+    const float left = (float)floor(fx(frame, ax + k_map_dx) - w * 0.5f + 0.5f), right = left + w;
+    const float top = (float)floor(fy(frame, ay + k_pad_dy) + 0.5f), bottom = top + h;
+    const float xs[] = { left, right, right, left };
+    const float ys[] = { top, top, bottom, bottom };
+    const float us[] = { 0.0f, 1.0f, 1.0f, 0.0f }, vs[] = { 0.0f, 0.0f, 1.0f, 1.0f };
+    const unsigned long colors[] = { 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff };
+    screen_quad(frame, c_rasterizer_texture_ref(texture), xs, ys, us, vs, colors);
+    c_rasterizer::set_sampler_texture(0, frame->white);
+}
+
 // The actions an input presses (a bit each).
 unsigned long map_actions(const controls_map_view &view, int code)
 {
@@ -2995,7 +3078,10 @@ void draw_controls_map(s_frame *frame, const controls_map_view &view, int hover)
         map_hit(frame, &drawn, rx - 12.0f, cy - 14.0f, rx + 14.0f, cy + 14.0f, k_controls_target_next);
     }
 
-    if (view.view == k_controls_view_kbm) {
+    if (view.view == k_controls_view_controller) {
+        map_hint(frame, view, ax, ay);
+        map_controller(frame, ax, ay);
+    } else if (view.view == k_controls_view_kbm) {
         map_hint(frame, view, ax, ay);
         const float x0 = ax + k_map_dx - k_map_units * k_key * 0.5f, y0 = ay + k_map_dy;
         const float gap = k_key_gap * 0.5f;
