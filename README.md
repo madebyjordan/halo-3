@@ -47,6 +47,8 @@ When a new version is out, an **Update available** button appears under the vers
 
 Prefer a normal installer with a Start menu shortcut? Download **[Halo3-Setup.exe](https://github.com/madebyjordan/halo-3-reloaded/releases/latest/download/Halo3-Setup.exe)** instead and run it.
 
+**DualSense on Windows** works through Windows Raw Input over USB or Bluetooth. Cross, Circle, Square and Triangle correspond to A, B, X and Y in the game. Options opens the pause menu, Create acts as Back, and the PS button opens the Guide. Native input doesn't provide vibration. If Steam Input or another mapper supplies an Xbox controller, the game uses XInput first for that player slot.
+
 ### Install on Linux
 
 1. **[Download the AppImage](https://github.com/madebyjordan/halo-3-reloaded/releases/latest/download/Halo3-x86_64.AppImage)** (`Halo3-x86_64.AppImage`).

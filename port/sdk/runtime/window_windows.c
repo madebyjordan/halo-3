@@ -13,6 +13,7 @@
 #include "port_runtime.h"
 #include "halo3_cursor_icon.h"
 #include "../input/port_input.h"
+#include "../input/dualsense.h"
 #include "../xam/guide_host.h"
 #include "../xam/guide_ingame.h"
 #include "../kernel/win32_host.h"
@@ -120,6 +121,10 @@ typedef struct {
 #define W_WM_EXITSIZEMOVE 0x0232
 #define W_WM_SETCURSOR 0x0020
 #define W_WM_INPUT 0x00FF
+#define W_WM_INPUT_DEVICE_CHANGE 0x00FE
+#define W_RIDEV_DEVNOTIFY 0x2000u
+#define W_RIDI_DEVICEINFO 0x2000000bu
+#define W_RIM_TYPEHID 2u
 #define W_WM_SYSCOMMAND 0x0112u
 #define W_SC_SCREENSAVE 0xF140u
 #define W_SC_MONITORPOWER 0xF170u
@@ -157,6 +162,21 @@ typedef struct {
     long last_x, last_y;
     unsigned long extra;
 } w_raw_mouse_input;
+typedef struct {
+    unsigned long type, size;
+    void *device;
+    w_wparam wparam;
+    unsigned long report_size, count;
+    unsigned char reports[8 * 78];
+} w_raw_hid_input;
+// RID_DEVICE_INFO's union is as large as its keyboard member.
+typedef struct {
+    unsigned long size, type, vendor, product, version;
+    unsigned short page, usage;
+    unsigned long reserved[2];
+} w_raw_device_info;
+typedef char w_raw_hid_layout[sizeof(w_raw_device_info) == 32 &&
+    __builtin_offsetof(w_raw_hid_input, reports) == (sizeof(void *) == 8 ? 32 : 24) ? 1 : -1];
 typedef char w_raw_input_device_size[sizeof(w_raw_input_device) == (sizeof(void *) == 8 ? 16 : 12) ? 1 : -1];
 typedef char w_raw_mouse_input_layout[
     sizeof(w_raw_mouse_input) == (sizeof(void *) == 8 ? 48 : 40) &&
@@ -222,6 +242,7 @@ static struct {
     // raw mouse look (raw_input, mouse_capture_follow): optional, the pointer's own motion stands in without them
     int(__stdcall *RegisterRawInputDevices)(const w_raw_input_device *, unsigned int, unsigned int);
     unsigned int(__stdcall *GetRawInputData)(void *, unsigned int, void *, unsigned int *, unsigned int);
+    unsigned int(__stdcall *GetRawInputDeviceInfoW)(void *, unsigned int, void *, unsigned int *);
     int(__stdcall *ClipCursor)(const w_rect *);
     void *(__stdcall *SetCursor)(void *);
     int(__stdcall *GetClientRect)(void *, w_rect *);
@@ -587,20 +608,49 @@ static void enqueue(unsigned int message, w_wparam w, w_lparam l, int shift, int
 static void window_mode_apply(int mode);
 static void window_mode_toggle(void);
 
+// Cache both positive and negative device lookups. Never query the device
+// manager per packet or interpret a generic Xbox HID report as a DualSense.
+static struct { void *device; int sony; } g_hid_cache[8];
+static unsigned g_hid_next;
+
+static int raw_dualsense(void *device)
+{
+    if (!device || !g_w.GetRawInputDeviceInfoW) return 0;
+    for (unsigned i = 0; i < 8; ++i)
+        if (g_hid_cache[i].device == device) return g_hid_cache[i].sony;
+    w_raw_device_info info = {0};
+    unsigned size = info.size = sizeof(info);
+    if (g_w.GetRawInputDeviceInfoW(device, W_RIDI_DEVICEINFO, &info, &size) != sizeof(info)) return 0;
+    const unsigned i = g_hid_next++ % 8;
+    g_hid_cache[i].device = device;
+    g_hid_cache[i].sony = info.type == W_RIM_TYPEHID && info.page == 1 && info.usage == 5 &&
+                          port_dualsense_device(info.vendor, info.product);
+    return g_hid_cache[i].sony;
+}
+
 // Window thread: accumulate the relative WM_INPUT counts for the next input drain. An absolute device (a pen, a
 // remote desktop) has none: its pointer motion stands in.
 static void raw_input(w_lparam handle)
 {
-    if (!__atomic_load_n(&g_w.focused, __ATOMIC_RELAXED) ||
-        __atomic_load_n(&g_w.frame_held, __ATOMIC_RELAXED) ||
+    if (!__atomic_load_n(&g_w.focused, __ATOMIC_RELAXED) || !g_w.GetRawInputData) return;
+    static union { w_raw_mouse_input mouse; w_raw_hid_input hid; } packet;
+    unsigned int size = sizeof(packet);
+    const unsigned int header_size = sizeof(void *) == 8 ? 24u : 16u; // sizeof(RAWINPUTHEADER)
+    unsigned bytes = g_w.GetRawInputData((void *)handle, W_RID_INPUT, &packet, &size, header_size);
+    if (bytes < header_size || bytes > sizeof(packet)) return;
+    if (packet.hid.type == W_RIM_TYPEHID) {
+        const w_raw_hid_input *hid = &packet.hid;
+        const unsigned prefix = __builtin_offsetof(w_raw_hid_input, reports);
+        if (bytes < prefix || !hid->report_size || hid->count > (bytes - prefix) / hid->report_size ||
+            !raw_dualsense(hid->device)) return;
+        for (unsigned i = 0; i < hid->count; ++i)
+            port_input_dualsense_report(hid->device, hid->reports + i * hid->report_size, hid->report_size);
+        return;
+    }
+    if (bytes != sizeof(w_raw_mouse_input) || __atomic_load_n(&g_w.frame_held, __ATOMIC_RELAXED) ||
         __atomic_load_n(&g_w.guide, __ATOMIC_ACQUIRE))
         return;
-    w_raw_mouse_input input;
-    unsigned int size = sizeof(input);
-    const unsigned int header_size = sizeof(void *) == 8 ? 24u : 16u; // sizeof(RAWINPUTHEADER)
-    if (g_w.GetRawInputData == 0 ||
-        g_w.GetRawInputData((void *)handle, W_RID_INPUT, &input, &size, header_size) != sizeof(input))
-        return;
+    const w_raw_mouse_input input = packet.mouse;
     if (input.type != W_RIM_TYPEMOUSE || (input.flags & W_MOUSE_MOVE_ABSOLUTE) ||
         (input.last_x == 0 && input.last_y == 0))
         return;
@@ -799,6 +849,7 @@ static w_lresult __stdcall procedure(void *window, unsigned int message, w_wpara
     }
     if (message == W_WM_KILLFOCUS || message == W_WM_MOVE || message == W_WM_SIZE) {
         if (message == W_WM_KILLFOCUS) {
+            port_input_dualsense_blur();
             __atomic_exchange_n(&g_w.raw_delta, 0, __ATOMIC_RELAXED);
             if (g_w.ClipCursor != 0)
                 g_w.ClipCursor(0); // at once: the pointer is the next window's
@@ -821,6 +872,12 @@ static w_lresult __stdcall procedure(void *window, unsigned int message, w_wpara
         __atomic_store_n(&g_w.frame_held, 0, __ATOMIC_RELEASE);
         __atomic_store_n(&g_w.clip_stale, 1, __ATOMIC_RELEASE); // confined again where the window now is
         return result;
+    }
+    if (message == W_WM_INPUT_DEVICE_CHANGE) {
+        for (unsigned i = 0; i < 8; ++i)
+            if (g_hid_cache[i].device == (void *)l) g_hid_cache[i].device = 0;
+        if (w == 2 && l) port_input_dualsense_remove((void *)l); // GIDC_REMOVAL
+        return 0;
     }
     if (message == W_WM_INPUT) {
         raw_input(l);
@@ -902,6 +959,7 @@ static int load(void)
     *(void **)&g_w.GetMessageTime = host_GetProcAddress(user32, "GetMessageTime");
     *(void **)&g_w.RegisterRawInputDevices = host_GetProcAddress(user32, "RegisterRawInputDevices");
     *(void **)&g_w.GetRawInputData = host_GetProcAddress(user32, "GetRawInputData");
+    *(void **)&g_w.GetRawInputDeviceInfoW = host_GetProcAddress(user32, "GetRawInputDeviceInfoW");
     *(void **)&g_w.ClipCursor = host_GetProcAddress(user32, "ClipCursor");
     *(void **)&g_w.SetCursor = host_GetProcAddress(user32, "SetCursor");
     *(void **)&g_w.GetClientRect = host_GetProcAddress(user32, "GetClientRect");
@@ -1098,6 +1156,10 @@ static unsigned long __stdcall window_thread(void *parameter)
     const w_raw_input_device mouse = { 1, 2, 0, g_w.window }; // HID generic desktop: mouse
     if (g_w.RegisterRawInputDevices == 0 || !g_w.RegisterRawInputDevices(&mouse, 1, sizeof(mouse)))
         port_write_error("window: no Raw Input mouse: mouse look reads the pointer's motion\n");
+    const w_raw_input_device pad = { 1, 5, W_RIDEV_DEVNOTIFY, g_w.window }; // generic desktop: gamepad
+    if (!g_w.RegisterRawInputDevices || !g_w.GetRawInputDeviceInfoW || !g_w.GetRawInputData ||
+        !g_w.RegisterRawInputDevices(&pad, 1, sizeof(pad)))
+        port_write_error("port: input: DualSense Raw Input registration unavailable\n");
     if (g_w.GetClientRect != 0) {
         w_rect client;
         if (g_w.GetClientRect(g_w.window, &client) && client.right > client.left && client.bottom > client.top) {
@@ -1115,6 +1177,8 @@ static unsigned long __stdcall window_thread(void *parameter)
         g_w.TranslateMessage(&message);
         g_w.DispatchMessageA(&message);
     }
+    port_input_dualsense_remove(0);
+    __builtin_memset(g_hid_cache, 0, sizeof(g_hid_cache));
     if (g_w.SetThreadExecutionState != 0)
         g_w.SetThreadExecutionState(W_ES_CONTINUOUS);
     return 0;

@@ -3,8 +3,8 @@
 //
 // Two kinds of device feed controller 0:
 //   - a hardware gamepad (controllers 0..3): /dev/input/js<n> on Linux (port/sdk/runtime/input_linux.c), the host's
-//     XInput on Windows (port/sdk/runtime/input_windows.c), merged by XamInputGetState (port/sdk/xam/xam.c). Halo 3
-//     maps its buttons onto its game actions through the profile's button preset (Default, Bumper Jumper, ...) and
+//     XInput or DualSense Raw Input on Windows (port/sdk/runtime/input_windows.c), merged by XamInputGetState
+//     (port/sdk/xam/xam.c). Halo 3 maps its buttons onto game actions through the profile's button preset and
 //     its sticks through the joystick preset, as on the console;
 //   - the keyboard and mouse of the game window (HALO3_WINDOW=1): window_linux.c / window_windows.c report key, button
 //     and wheel changes and pointer motion here (keyboard_mouse.c). In play they drive Halo 3's game actions directly,
@@ -139,7 +139,7 @@ PORT_MS_ABI int port_input_modern_aiming(void);
 PORT_MS_ABI int port_input_dual_wield_by_hand(void);
 // Taps between two polls. The game polls a controller once a main-loop pass (60 times a second at HALO3_FPS=30);
 // a key, button or scripted press that goes down and up again between two polls would never be seen. The keyboard,
-// mouse buttons, input script and Linux gamepads report the events that change their state, so a "poll" (the title's
+// mouse buttons, input script, Linux gamepads and Windows Raw Input report state changes, so a poll (the title's
 // own XamInputGetState) reports a press that went down since the previous poll as down even when it is up again by
 // now: once, as a press of one poll (no added latency: a held press and a release are reported as they are). Hosts'
 // XInput gamepads (Windows) report state only; a press shorter than the poll interval cannot be seen there.
@@ -213,8 +213,16 @@ PORT_MS_ABI unsigned port_input_keyboard_context(void);
 
 // ---- hardware gamepads (port/sdk/runtime/input_<host>.c) ----
 
+#ifdef _WIN32
+// The window thread delivers verified Sony gamepad reports. Losing focus
+// releases held controls without disconnecting the controller.
+void port_input_dualsense_report(void *device, const unsigned char *report, unsigned size);
+void port_input_dualsense_remove(void *device);
+void port_input_dualsense_blur(void);
+#endif
+
 // The state of controller `user`; 0 when none is connected. `poll`: the game's poll, which also reports the buttons and
-// trigger pulls that went down since the previous poll and are up again (taps above; Linux); otherwise (0) the state
+// trigger pulls that went down since the previous poll and are up again (Linux and DualSense); otherwise (0) the state
 // now, the taps kept for the next poll.
 int port_input_hardware_state(unsigned long user, port_input_gamepad *out, int poll);
 // Rumble of controller `user`: the speeds of its left (low-frequency, strong) and right (high-frequency, weak) motors,
