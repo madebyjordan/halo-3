@@ -53,6 +53,7 @@ __declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
 #define IDC_SEL_VERSION   1015
 #define IDC_LNK_IMPORT    1021
 #define IDC_BTN_REPAIR    1022
+#define IDC_LNK_REPORT    1023
 #define IDM_PROF_BASE     2000
 #define IDM_PROF_NEW      2100
 #define IDM_CHAN_RELEASE  2200  // the Version box's list: "Release", then "Beta"
@@ -154,6 +155,7 @@ typedef struct {
     HANDLE   update_cancel; // set to ask the updater to stop
     int      switching;    // another version was chosen: what the look for it finds is installed at once
     int      look_again;   // a version was chosen while a look was under way: look again when it is over
+    int      repair_waiting;
 
     int      busy;
     int      publishing;
@@ -530,15 +532,18 @@ static int write_launcher_prefs(const wchar_t *path, const wchar_t *disc) {
     return fclose(f) == 0 && ok;
 }
 
-static void save_launcher_prefs(void) {
+static int save_launcher_prefs(void) {
     ensure_dir_recursive(g_cfg.data_dir);
     wchar_t ini_path[PATH_CAP], tmp[PATH_CAP];
     if (!join_path(ini_path, PATH_CAP, g_cfg.data_dir, L"launcher.ini") ||
         !format_wide(tmp, PATH_CAP, L"%ls.%lu.tmp", ini_path, GetCurrentProcessId()))
-        return;
+        return 0;
     if (!write_launcher_prefs(tmp, g_cfg.saved_disc_path) ||
-        !MoveFileExW(tmp, ini_path, MOVEFILE_REPLACE_EXISTING))
+        !MoveFileExW(tmp, ini_path, MOVEFILE_REPLACE_EXISTING)) {
         DeleteFileW(tmp);
+        return 0;
+    }
+    return 1;
 }
 
 static void saved_gamertag_spelling(char *tag);
@@ -1594,13 +1599,43 @@ static const void *repair_resource(int id, DWORD *size) {
     return data ? LockResource(data) : NULL;
 }
 
+static int embedded_version(wchar_t version[128]) {
+    DWORD size;
+    const char *tag = repair_resource(103, &size);
+    int n = tag && size < 128 ? MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, tag, (int)size, version, 127) : 0;
+    version[n] = 0;
+    return n != 0;
+}
+
+// A release should never ask a stale or partially written script to update itself.
+static int updater_matches_launcher(const wchar_t *installed) {
+    DWORD size, got;
+    const unsigned char *expected = repair_resource(102, &size);
+    if (!expected || externally_managed()) return 1;
+    wchar_t path[PATH_CAP], version[128];
+    if (!embedded_version(version) || wcscmp(version, installed) || !updater_path(path)) return 0;
+    HANDLE f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+    if (f == INVALID_HANDLE_VALUE) return 0;
+    LARGE_INTEGER length;
+    int ok = GetFileSizeEx(f, &length) && length.QuadPart == size;
+    unsigned char chunk[4096];
+    for (DWORD at = 0; ok && at < size; at += got) {
+        DWORD n = size - at > sizeof(chunk) ? sizeof(chunk) : size - at;
+        if (!ReadFile(f, chunk, n, &got, NULL) || got != n || memcmp(chunk, expected + at, n)) {
+            ok = 0;
+            break;
+        }
+    }
+    CloseHandle(f);
+    return ok;
+}
+
 static int write_repair_script(wchar_t path[PATH_CAP], wchar_t version[128]) {
     DWORD size, written;
-    const char *tag = repair_resource(103, &size);
-    if (!tag || size >= 128 || !MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, tag, (int)size, version, 127))
-        return 0;
+    if (!embedded_version(version)) return 0;
     const void *script = repair_resource(102, &size);
-    if (!script || !format_wide(path, PATH_CAP, L"%ls\\.halo3-repair-%lu.ps1", g_cfg.here_dir, GetCurrentProcessId()))
+    if (!script || !format_wide(path, PATH_CAP, L"%ls\\.halo3-repair-%lu-%lu.ps1", g_cfg.here_dir,
+                                GetCurrentProcessId(), GetTickCount()))
         return 0;
     HANDLE file = CreateFileW(path, GENERIC_WRITE, 0, NULL, CREATE_NEW, FILE_ATTRIBUTE_TEMPORARY, NULL);
     if (file == INVALID_HANDLE_VALUE) return 0;
@@ -1613,13 +1648,17 @@ static int write_repair_script(wchar_t path[PATH_CAP], wchar_t version[128]) {
 // Whether this copy follows the beta.
 static int follows_beta(void) {
     if (g_cfg.channel != CHANNEL_UNSET) return g_cfg.channel == CHANNEL_BETA;
+    wchar_t version[128];
+    if (embedded_version(version)) return wcsstr(version, L"-beta.") != NULL;
     return wcsstr(g_cfg.local_version, L"-beta.") != NULL;
 }
 
 // What a look for a newer release found: its version and, in plain text, what its release notes say.
 typedef struct {
     wchar_t version[64];
+    wchar_t current[64];
     wchar_t beta[64];
+    int beta_failed;
     int beta_unavailable;
     wchar_t *notes;  // from malloc, or NULL
 } UpdateFound;
@@ -1629,10 +1668,14 @@ static void update_check_said(const char *line, void *ctx) {
     UpdateFound *found = ctx;
     if (strncmp(line, "LATEST ", 7) == 0) {
         MultiByteToWideChar(CP_UTF8, 0, line + 7, -1, found->version, 63);
+    } else if (strncmp(line, "CURRENT ", 8) == 0) {
+        MultiByteToWideChar(CP_UTF8, 0, line + 8, -1, found->current, 63);
     } else if (strncmp(line, "BETA ", 5) == 0) {
         MultiByteToWideChar(CP_UTF8, 0, line + 5, -1, found->beta, 63);
     } else if (strcmp(line, "BETA_UNAVAILABLE") == 0) {
         found->beta_unavailable = 1;
+    } else if (strcmp(line, "ISSUE beta") == 0) {
+        found->beta_failed = 1;
     } else if (strncmp(line, "NOTES ", 6) == 0 && !found->notes) {
         static const char digits[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
         const char *in = line + 6;
@@ -1660,10 +1703,32 @@ static void update_check_said(const char *line, void *ctx) {
     }
 }
 
+typedef struct {
+    char issue[24];
+    const wchar_t *damage;
+    int fixed_version, fixed_updater;
+} InstallResult;
+
+static InstallResult install_result;
+
 // One line the updater printed while the window waits on it to download and install.
 static void update_install_said(const char *line, void *ctx) {
-    (void)ctx;
-    if (strncmp(line, "LATEST ", 7) == 0) {
+    InstallResult *result = ctx;
+    if (strncmp(line, "ISSUE ", 6) == 0) {
+        snprintf(result->issue, sizeof(result->issue), "%.23s", line + 6);
+    } else if (strncmp(line, "DAMAGE ", 7) == 0) {
+        const char *kind = line + 7;
+        result->damage = !strcmp(kind, "manifest") ? L"file manifest" :
+                         !strcmp(kind, "version") ? L"version marker" :
+                         !strcmp(kind, "updater") ? L"updater" :
+                         !strcmp(kind, "launcher") ? L"launcher" :
+                         !strcmp(kind, "game") ? L"game executable" :
+                         !strcmp(kind, "write") ? L"file permissions" : L"support files";
+    } else if (!strcmp(line, "FIXED version")) {
+        result->fixed_version = 1;
+    } else if (!strcmp(line, "FIXED updater")) {
+        result->fixed_updater = 1;
+    } else if (strncmp(line, "LATEST ", 7) == 0) {
         g_ui.updating = UPDATE_DOWNLOADING;
         if (g_ui.hwnd) PostMessageW(g_ui.hwnd, WM_APP_LAYOUT, 0, 0);
     } else if (strncmp(line, "PROGRESS ", 9) == 0) {
@@ -1690,6 +1755,7 @@ static int run_update_script(int force, int report, int check_only, const wchar_
                              void (*said)(const char *line, void *ctx), void *ctx) {
     int failed = report ? 11 : 0;
     wchar_t ps1[PATH_CAP];
+    if (!repair_script && !updater_matches_launcher(version)) return report ? 15 : 0;
     if (!repair_script && !updater_path(ps1)) return failed;
 
     wchar_t system_dir[PATH_CAP], powershell[PATH_CAP];
@@ -1757,7 +1823,7 @@ static int run_update_script(int force, int report, int check_only, const wchar_
             CloseHandle(write_pipe);
             free(line);
         }
-        return failed;
+        return report ? 16 : failed;
     }
     if (said) {
         CloseHandle(write_pipe);
@@ -1845,6 +1911,7 @@ static void maybe_auto_update(int window_will_open) {
         relaunch_after_update(NULL);
 }
 
+#include "launcher_health_windows.h"
 #include "launcher_windows_ui.h"
 
 static int launch_game(void) {
@@ -2198,7 +2265,8 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nCmdSh
     }
 
     // Hold Shift on launch to reopen launcher even when "Skip launcher" is checked
-    if (!g_cfg.headless && ((GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0 || !game_binary_present())) {
+    if (!g_cfg.headless && ((GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0 || !game_binary_present() ||
+                            !updater_matches_launcher(g_cfg.local_version))) {
         g_cfg.force_setup = 1;
     }
 

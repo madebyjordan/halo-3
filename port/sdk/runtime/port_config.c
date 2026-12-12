@@ -1295,6 +1295,17 @@ void port_config_init(void)
                                     : "scripted or headless launch (HALO3_WINDOW set, or no display): no halo3.ini");
     }
     port_write_error(window ? "; window and renderer on\n" : "\n");
+    if (g_config.interactive || g_config.active) {
+        port_write_error("port: launch: build ");
+        port_write_error(g_release_version[0] ? g_release_version : "unknown");
+        port_write_error(", window mode ");
+        port_write_error(g_config.launch[PORT_SETTING_WINDOW_MODE]);
+        port_write_error(", FPS cap ");
+        port_write_error(g_config.launch[PORT_SETTING_FPS_CAP]);
+        port_write_error(", vsync ");
+        port_write_error(g_config.launch[PORT_SETTING_VSYNC]);
+        port_write_error("\n");
+    }
 }
 
 // ---- the settings, at run time ----

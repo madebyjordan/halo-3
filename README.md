@@ -89,7 +89,11 @@ Restore the original maps, turn off **Modded Maps** and restart to play online a
 
 Repair checks the game maps, installed ODST maps, and generated game data. It asks for your own Halo 3 or ODST Disc 2 ISO if it needs to replace disc files. The first check on an older install can take a few minutes while it rebuilds shaders. Your saves, profiles and settings stay in place.
 
-Windows releases also check the installed program and tools. If any need replacing, the launcher downloads the same release and verifies it before installing. On Linux, reinstall the AppImage or Flatpak if the application itself is damaged.
+On Windows, **Repair game files** also checks the launcher, updater and setup tools. It can restore the updater and version file offline when they match the launcher's built-in copies. Other damaged program files need a verified download of the same release. Repair checks the selected update channel separately. A failed update check won't stop the game data scan. You choose whether to install an offered update.
+
+If you still need help, select **Repair report** below the version number in the same window. Review the results and choose **Yes** to copy them for support. The report includes the build, update channel, folder permissions, available space and any signs of a second installation or interrupted update. It leaves out personal paths and profile names. Nothing is sent automatically.
+
+On Linux, reinstall the AppImage or Flatpak if the application itself is damaged.
 
 | Problem | What to try |
 | --- | --- |

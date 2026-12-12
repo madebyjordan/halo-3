@@ -10,8 +10,9 @@
 #   PROGRESS <0..100> <text>   how far along it is
 #   INSTALLING                 files are being replaced; from here on a cancel is ignored
 # -CancelEvent names a Windows event the launcher sets when the person cancels.
-# -Repair checks installed files offline (21 = intact). Only a mismatch
-# downloads the exact installed release, even if the channel has moved on.
+# -Repair checks installed files offline (21 = intact, 10 = repaired).
+# Only damage beyond the launcher's embedded files needs a release download.
+# ISSUE codes, FIXED and CURRENT are machine-readable launcher diagnostics.
 # -CheckOnly (with -Report) only looks: when a newer release that this copy could install exists it prints
 # LATEST and "NOTES <the release notes as plain text, UTF-8, in base64>", and exits with 20.
 #
@@ -89,30 +90,90 @@ function Test-Ahead($A, $B) {
     return $A.Line -eq ''
 }
 
-function Test-ProgramFiles([string]$Root) {
+function Open-UpdateLock {
     try {
-        $Lines = @(Get-Content -LiteralPath (Join-Path $Root 'bin/files.sha256') -Encoding UTF8)
-        if ($Lines[-1] -cne 'END') { return $false }
-        $Seen = @{}
-        foreach ($Line in $Lines[0..($Lines.Count - 2)]) {
-            if ($Line -cnotmatch '^([a-f0-9]{64})  (Halo3\.exe|VERSION|SHADER_ABI|BUILD_MANIFEST\.txt|recomplauncher\.json|bin/(?:[\w.-]+/)*[\w.-]+)$') { return $false }
-            $Name = $Matches[2]
-            $Expected = $Matches[1]
-            if ($Name.Contains('..') -or $Seen[$Name]) { return $false }
-            $Seen[$Name] = $true
-            if ((Get-FileHash -LiteralPath (Join-Path $Root $Name) -Algorithm SHA256).Hash -ne $Expected) { return $false }
-        }
-        foreach ($Required in 'Halo3.exe','VERSION','SHADER_ABI','bin/halo3.exe','bin/update.ps1',
-                 'bin/xiso.exe','bin/xex2pe.exe','bin/shaderpack.exe','bin/extract-odst-dlc.exe') {
-            if (-not $Seen[$Required]) { return $false }
-        }
-        return $true
-    } catch { return $false }
+        return [IO.FileStream]::new((Join-Path $InstallDir ".halo3-update.lock"), [IO.FileMode]::OpenOrCreate,
+            [IO.FileAccess]::ReadWrite, [IO.FileShare]::None, 1, [IO.FileOptions]::DeleteOnClose)
+    } catch {
+        if (($_.Exception.GetBaseException().HResult -band 65535) -in 32,33) { Send-Report "ISSUE busy" }
+        else { Send-Report "ISSUE write" }
+        exit $InstallFailed
+    }
 }
 
+function Test-ProgramFiles([string]$Root, [switch]$Recover) {
+    $Fixes = @{}
+    $Problem = 'manifest'
+    try {
+        $Lines = @(Get-Content -LiteralPath (Join-Path $Root 'bin/files.sha256') -Encoding UTF8)
+        if ($Lines.Count -lt 2 -or $Lines[-1] -cne 'END') { throw 'Incomplete manifest' }
+        $Seen = @{}
+        foreach ($Line in $Lines[0..($Lines.Count - 2)]) {
+            $Problem = 'manifest'
+            if ($Line -cnotmatch '^([a-f0-9]{64})  (Halo3\.exe|VERSION|SHADER_ABI|BUILD_MANIFEST\.txt|recomplauncher\.json|bin/(?:[\w.-]+/)*[\w.-]+)$') { throw 'Invalid manifest' }
+            $Name = $Matches[2]
+            $Expected = $Matches[1]
+            if ($Name.Contains('..') -or $Seen[$Name]) { throw 'Duplicate or unsafe file' }
+            $Seen[$Name] = $true
+            $Path = Join-Path $Root $Name
+            $Problem = switch ($Name) {
+                'Halo3.exe' { 'launcher' }
+                'VERSION' { 'version' }
+                'bin/update.ps1' { 'updater' }
+                'bin/halo3.exe' { 'game' }
+                default { 'tools' }
+            }
+            if ([IO.File]::Exists($Path) -and (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -eq $Expected) {
+                if ($Recover -and $Name -eq 'VERSION' -and [IO.File]::ReadAllText($Path).Trim() -cne $CurrentVersion) {
+                    throw 'Mixed versions'
+                }
+                continue
+            }
+            # The running launcher supplies both candidates. Only restore the exact
+            # bytes named in this install's manifest, after checking all other files.
+            if (-not $Recover -or $Name -notin 'VERSION','bin/update.ps1') { throw 'File mismatch' }
+            if ($Name -eq 'VERSION') { $Bytes = [Text.Encoding]::UTF8.GetBytes($CurrentVersion + [char]10) }
+            else { $Bytes = [IO.File]::ReadAllBytes($PSCommandPath) }
+            $Hash = [Security.Cryptography.SHA256]::Create()
+            try { $Actual = [BitConverter]::ToString($Hash.ComputeHash([byte[]]$Bytes)).Replace('-', '') }
+            finally { $Hash.Dispose() }
+            if ($Actual -ne $Expected) { throw 'Different release' }
+            $Fixes[$Path] = @{ Bytes = [byte[]]$Bytes; Kind = $Problem; Hash = $Expected }
+        }
+        $Problem = 'manifest'
+        foreach ($Required in 'Halo3.exe','VERSION','SHADER_ABI','bin/halo3.exe','bin/update.ps1',
+                 'bin/xiso.exe','bin/xex2pe.exe','bin/shaderpack.exe','bin/extract-odst-dlc.exe') {
+            if (-not $Seen[$Required]) { throw 'Required file missing from manifest' }
+        }
+        foreach ($Path in $Fixes.Keys) {
+            $Problem = 'write'
+            $Temp = $Path + '.' + [guid]::NewGuid().ToString('N') + '.tmp'
+            try {
+                [IO.File]::WriteAllBytes($Temp, $Fixes[$Path].Bytes)
+                if ([IO.File]::Exists($Path)) { [IO.File]::Replace($Temp, $Path, [NullString]::Value) }
+                else { [IO.File]::Move($Temp, $Path) }
+                if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $Fixes[$Path].Hash) { throw 'Write failed' }
+                Send-Report "FIXED $($Fixes[$Path].Kind)"
+                $script:RestoredLocal = $true
+            } finally { [IO.File]::Delete($Temp) }
+        }
+        return $true
+    } catch {
+        if ($Recover) { Send-Report "DAMAGE $Problem" }
+        else { Send-Report "ISSUE verify" }
+        return $false
+    }
+}
+
+$Lock = $null
 if ($Repair) {
-    if (Test-ProgramFiles $InstallDir) { exit 21 }
     if ($CurrentVersion -cnotmatch '^v?\d+\.\d+\.\d+(-beta\.\d+)?$') { exit 13 }
+    $Lock = Open-UpdateLock
+    if (Test-ProgramFiles $InstallDir -Recover) {
+        $Lock.Dispose()
+        if ($RestoredLocal) { exit 10 }
+        exit 21
+    }
     Send-Report "PROGRESS 0 Restoring damaged program files"
 }
 $LocalVersion = Get-BuildVersion $CurrentVersion
@@ -307,7 +368,10 @@ function Get-WebBeta {
             $BestVersion = $Version
         }
     }
-    if (-not $Tag) { return $false }
+    if (-not $Tag) {
+        if ($Page.Text -notmatch '<feed[\s>]' -or $Page.Text -notmatch '</feed>') { return $null }
+        return $false
+    }
     $Assets = foreach ($Name in @("Halo3-Setup.exe", "Halo3-Setup.exe.sha256",
             "Halo3-Windows-Portable.zip", "Halo3-Windows-Portable.zip.sha256")) {
         [pscustomobject]@{ name = $Name; browser_download_url = "$WebUrl/releases/download/$Tag/$Name"; size = 0 }
@@ -340,7 +404,11 @@ if (-not $Repair -and ($null -eq $LatestVersion -or $LatestVersion.Line -ne '' -
 if ($Channel -and -not $Repair) {
     $Beta = Get-ApiBeta
     if ($null -eq $Beta) { $Beta = Get-WebBeta }
-    if ($null -eq $Beta) { exit $CheckFailed }
+    if ($null -eq $Beta -or (-not $Beta -and $LocalVersion.Line -eq 'beta' -and
+            ($null -eq $LatestVersion -or -not (Test-Ahead $LatestVersion $LocalVersion)))) {
+        Send-Report 'ISSUE beta'
+        exit $CheckFailed
+    }
     if ($Beta -and ($null -eq $LatestVersion -or (Test-Ahead $Beta.Version $LatestVersion))) {
         $Release = $Beta.Release
         $LatestVersion = $Beta.Version
@@ -348,12 +416,13 @@ if ($Channel -and -not $Repair) {
         $AllowHttp = $Beta.Http
     }
 }
-if (-not $Release) { exit $CheckFailed }
+if (-not $Release) { Send-Report 'ISSUE feed'; exit $CheckFailed }
 
 # Only a release, or a build of the line this copy follows, is ever installed.
 if ($Repair) {
     if ($Release.tag_name -cne $CurrentVersion) { exit $CheckFailed }
 } elseif (-not (Test-Replaces $LocalVersion $LatestVersion)) {
+    Send-Report "CURRENT $($Release.tag_name)"
     # An explicit check can advertise a newer beta. Only a channel change
     # authorizes installing it. Startup checks still use the selected feed alone.
     if ($Report -and $Force -and $CheckOnly -and -not $Channel) {
@@ -384,9 +453,9 @@ if (-not $Repair -and (Test-Path -LiteralPath (Join-Path $InstallDir "Uninstall.
 }
 if (-not $Package) { $Package = Get-ReleaseAsset "Halo3-Windows-Portable.zip" }
 if (-not $Package) { $Package = Get-ReleaseAsset "Halo3-Windows.zip" }
-if (-not $Package) { exit $InstallFailed }
+if (-not $Package) { Send-Report 'ISSUE package'; exit $InstallFailed }
 $Checksum = Get-ReleaseAsset "$($Package.name).sha256"
-if (-not $Checksum) { exit $InstallFailed }
+if (-not $Checksum) { Send-Report 'ISSUE package'; exit $InstallFailed }
 $IsInstaller = $Package.name -ceq "Halo3-Setup.exe"
 
 # Release notes are written in Markdown. The launcher shows plain text, so the marks are taken out.
@@ -477,7 +546,6 @@ function Save-ReleaseAsset($Asset, [string]$Destination, [int]$Timeout, [switch]
     }
 }
 
-$Lock = $null
 $TempDir = $null
 $Backups = [ordered]@{}
 $Targets = [Collections.Generic.List[string]]::new()
@@ -487,34 +555,37 @@ $VersionPath = Join-Path $InstallDir "VERSION"
 
 try {
     # The install directory also keeps staged moves on the same volume.
-    $LockPath = Join-Path $InstallDir ".halo3-update.lock"
-    try {
-        $Lock = [IO.FileStream]::new($LockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite,
-            [IO.FileShare]::None, 1, [IO.FileOptions]::DeleteOnClose)
-    } catch {
-        exit $InstallFailed
-    }
+    if (-not $Lock) { $Lock = Open-UpdateLock }
 
+    $FailureStage = 'version'
     if (-not $Repair) {
         $InstalledVersion = Get-BuildVersion (Get-Content -LiteralPath $VersionPath -Raw).Trim()
-        if ($null -eq $InstalledVersion -or -not (Test-Replaces $InstalledVersion $LatestVersion)) { exit 0 }
+        if ($null -eq $InstalledVersion) { Send-Report "ISSUE version"; exit $InstallFailed }
+        if (-not (Test-Replaces $InstalledVersion $LatestVersion)) { exit 0 }
+        # A forward update must not silently drop an existing verification
+        # manifest. Explicitly switching back to a legacy release remains possible.
+        $RequireManifest = (Test-Ahead $LatestVersion $InstalledVersion) -and
+            [IO.File]::Exists((Join-Path $InstallDir 'bin/files.sha256'))
     }
 
+    $FailureStage = 'write'
     $TempDir = Join-Path $InstallDir (".halo3-update-" + [guid]::NewGuid().ToString("N"))
     [IO.Directory]::CreateDirectory($TempDir) | Out-Null
     $ShaPath = Join-Path $TempDir $Checksum.name
+    $FailureStage = 'download'
     Save-ReleaseAsset $Checksum $ShaPath 5
-    if ((Get-Item -LiteralPath $ShaPath).Length -gt 4096) { exit $InstallFailed }
+    if ((Get-Item -LiteralPath $ShaPath).Length -gt 4096) { Send-Report 'ISSUE checksum'; exit $InstallFailed }
     $Digest = [regex]::Match((Get-Content -LiteralPath $ShaPath -Raw).Trim(), '\A([0-9a-fA-F]{64})(?:[ \t]+[^\r\n]*)?\z')
-    if (-not $Digest.Success) { exit $InstallFailed }
+    if (-not $Digest.Success) { Send-Report 'ISSUE checksum'; exit $InstallFailed }
 
     $PackagePath = Join-Path $TempDir $Package.name
     Save-ReleaseAsset $Package $PackagePath 120 -Progress
     Stop-IfCancelled
     Send-Report "PROGRESS 90 Checking the download"
     $Actual = (Get-FileHash -LiteralPath $PackagePath -Algorithm SHA256).Hash
-    if ($Actual -ne $Digest.Groups[1].Value) { exit $InstallFailed }
+    if ($Actual -ne $Digest.Groups[1].Value) { Send-Report 'ISSUE checksum'; exit $InstallFailed }
 
+    $FailureStage = 'unpack'
     $Stage = Join-Path $TempDir "stage"
     $BackupDir = Join-Path $TempDir "backup"
     [IO.Directory]::CreateDirectory($Stage) | Out-Null
@@ -539,23 +610,31 @@ try {
         }
         if (-not (Test-Path -LiteralPath (Join-Path $SourceRoot "Halo3.exe") -PathType Leaf) -or
             -not (Test-Path -LiteralPath (Join-Path $SourceRoot "bin/halo3.exe") -PathType Leaf)) {
-            exit $InstallFailed
+            throw 'Missing program files'
         }
         # The package must be the build that was announced, or a later one of the same line.
         $PackageVersion = Get-BuildVersion (Get-Content -LiteralPath (Join-Path $SourceRoot "VERSION") -Raw).Trim()
         if ($null -eq $PackageVersion -or $PackageVersion.Line -ne $LatestVersion.Line -or
             (Test-Replaces $PackageVersion $LatestVersion)) {
+            Send-Report 'ISSUE version'
             exit $InstallFailed
         }
-        if ($Repair -and ((Get-Content -LiteralPath (Join-Path $SourceRoot "VERSION") -Raw).Trim() -cne $CurrentVersion -or
-            -not (Test-ProgramFiles $SourceRoot))) { exit $InstallFailed }
+        if ($Repair -and (Get-Content -LiteralPath (Join-Path $SourceRoot "VERSION") -Raw).Trim() -cne $CurrentVersion) {
+            Send-Report 'ISSUE version'
+            exit $InstallFailed
+        }
+        # Older releases predate the manifest. Check it whenever supplied and
+        # always require it for a same-version restoration.
+        $VerifyFiles = $Repair -or $RequireManifest -or [IO.File]::Exists((Join-Path $SourceRoot 'bin/files.sha256'))
+        if ($VerifyFiles -and -not (Test-ProgramFiles $SourceRoot)) { exit $InstallFailed }
 
         # The zip carries portable.txt, which makes a folder portable (.\data, .\data\profiles). A folder without it
         # uses the installed defaults (%LOCALAPPDATA%\halo3): it keeps them, or the update would start it over with a
         # new Player 1 and default settings.
         $KeepInstalledDefaults = -not (Test-Path -LiteralPath (Join-Path $InstallDir "portable.txt") -PathType Leaf)
         $Entries = Get-ChildItem -LiteralPath $SourceRoot |
-            Where-Object { -not $Repair -or $_.Name -in 'Halo3.exe','bin','VERSION','SHADER_ABI','BUILD_MANIFEST.txt','recomplauncher.json' } |
+            Where-Object { $_.Name -in 'Halo3.exe','bin','VERSION','SHADER_ABI','BUILD_MANIFEST.txt','recomplauncher.json','portable.txt' } |
+            Where-Object { -not $Repair -or $_.Name -ne 'portable.txt' } |
             Where-Object { -not ($KeepInstalledDefaults -and $_.Name -eq "portable.txt") } |
             Sort-Object { $_.Name -eq "VERSION" }
         $Names = @($Entries.Name)
@@ -568,8 +647,15 @@ try {
         }
     }
 
+    # A previous manifest must never stand in for the incoming installer's,
+    # especially when switching back to a release that predates verification.
+    $OldManifest = Join-Path $Stage 'bin/files.sha256'
+    if (($IsInstaller -or -not $VerifyFiles) -and [IO.File]::Exists($OldManifest)) {
+        [IO.File]::Delete($OldManifest)
+    }
     # The last moment the update can be cancelled: after this, files are replaced.
     Stop-IfCancelled
+    $FailureStage = 'replace'
     Send-Report "INSTALLING"
     Send-Report "PROGRESS 96 Installing"
 
@@ -592,7 +678,8 @@ try {
     }
     if ($IsInstaller) {
         # NSIS requires /D to be the last argument and its path to be unquoted.
-        $Setup = Start-Process -FilePath $PackagePath -ArgumentList "/S /D=$InstallDir" -Wait -PassThru
+        $FailureStage = 'installer'
+        $Setup = Start-Process -FilePath $PackagePath -ArgumentList "/S /D=$InstallDir" -WindowStyle Hidden -Wait -PassThru
         $InstalledVersion = Get-BuildVersion (Get-Content -LiteralPath $VersionPath -Raw).Trim()
         if ($Setup.ExitCode -ne 0 -or $null -eq $InstalledVersion -or $InstalledVersion.Line -ne $LatestVersion.Line -or
             (Test-Replaces $InstalledVersion $LatestVersion) -or
@@ -601,11 +688,14 @@ try {
             throw "Installer did not complete the update"
         }
     }
-    if ($Repair -and -not (Test-ProgramFiles $InstallDir)) { throw "Repair verification failed" }
+    $FailureStage = 'verify'
+    if ($IsInstaller) { $VerifyFiles = $RequireManifest -or [IO.File]::Exists((Join-Path $InstallDir 'bin/files.sha256')) }
+    if ($VerifyFiles -and -not (Test-ProgramFiles $InstallDir)) { throw "Installation verification failed" }
     Write-Host "==> Updated to $($Release.tag_name)!"
     exit 10
 } catch {
     $Cancelled = $_.Exception -is [OperationCanceledException]
+    if (-not $Cancelled) { Send-Report "ISSUE $FailureStage" }
     foreach ($Path in $Targets) {
         try {
             if (Test-Path -LiteralPath $Path) { Remove-Item -LiteralPath $Path -Recurse -Force }
@@ -615,6 +705,7 @@ try {
         }
     }
     if ($RestoreFailed) {
+        Send-Report 'ISSUE rollback'
         Write-Warning "halo3: could not restore all update files. Backups remain in '$TempDir'."
     } elseif ($Cancelled) {
         Write-Host "halo3: update cancelled"

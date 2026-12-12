@@ -451,7 +451,12 @@ static void ui_layout(void) {
     }
     if (screen != SCREEN_NOTES)
         links[count++] = (Widget){ IDC_BTN_REPAIR, WIDGET_LINK, 0, 0, 0, 0, L"Repair game files",
-            L"Check the installation and fix damaged files. You may need your .iso. Saves and settings are kept.", 0, 0, 0 };
+            L"Check the launcher, updates and game files. Your saves and settings are kept.", 0, 0, 0 };
+    if (health.available && screen != SCREEN_NOTES) {
+        const wchar_t *label = L"Repair report";
+        add_widget(IDC_LNK_REPORT, WIDGET_LINK, UI_RIGHT - text_width(g_ui.font_small, label), 111, UI_RIGHT, 139,
+                   label, L"View and copy the last repair results for support. Nothing is sent automatically.");
+    }
     if (count) add_link_row(links, count);
     if (screen == SCREEN_READY) {
         double w = text_width(g_ui.font_small, L"Skip this screen");
@@ -852,6 +857,7 @@ typedef struct {
 static DWORD WINAPI update_check_proc(LPVOID param) {
     UpdateLook *look = param;
     int code = run_update_script(look->manual, 1, 1, NULL, g_cfg.local_version, NULL, update_check_said, &look->found);
+    if (!code && !look->found.current[0]) code = 15;
     if (!PostMessageW(look->window, WM_APP_CHECKED, (WPARAM)code, (LPARAM)look)) {
         free(look->found.notes);
         free(look);
@@ -901,8 +907,14 @@ static void show_version_menu(HWND hwnd) {
 static void choose_version(int beta) {
     if (g_ui.busy || follows_beta() == beta) return;
     end_name_edit(0);
+    int previous = g_cfg.channel;
     g_cfg.channel = beta ? CHANNEL_BETA : CHANNEL_RELEASE;
-    save_launcher_prefs();
+    if (!save_launcher_prefs()) {
+        g_cfg.channel = previous;
+        ui_set_status(-1, 1, L"Channel unchanged", L"Cannot save launcher settings. Check data folder permissions.");
+        ui_refresh();
+        return;
+    }
     // Whatever was on offer belonged to the version followed until now.
     g_ui.update_version[0] = 0;
     free(g_ui.update_notes);
@@ -925,11 +937,17 @@ static DWORD WINAPI update_install_proc(LPVOID param) {
     wchar_t name[64];
     format_wide(name, 64, L"Local\\Halo3UpdateCancel-%lu", GetCurrentProcessId());
     wchar_t script[PATH_CAP], version[128] = {0};
-    int code = 12;
+    int code = 17;
     if (!repair_mode || write_repair_script(script, version)) {
         code = run_update_script(1, 1, 0, repair_mode ? script : NULL, repair_mode ? version : g_cfg.local_version,
-                                 g_ui.update_cancel ? name : NULL, update_install_said, NULL);
-        if (repair_mode) DeleteFileW(script);
+                                 g_ui.update_cancel ? name : NULL, update_install_said, &install_result);
+        if (repair_mode) {
+            DeleteFileW(script);
+            if (code == 10 || code == 21) {
+                if (!updater_matches_launcher(version)) code = 15;
+                else health_check_feed(version);
+            }
+        }
     }
     PostMessageW(g_ui.hwnd, WM_APP_UPDATED, (WPARAM)code, 0);
     return 0;
@@ -938,6 +956,7 @@ static DWORD WINAPI update_install_proc(LPVOID param) {
 static void start_update_install(void) {
     if (g_ui.busy || (!repair_mode && !g_ui.update_version[0])) return;
     end_name_edit(0);
+    ZeroMemory(&install_result, sizeof(install_result));
     wchar_t name[64], stage[128];
     format_wide(name, 64, L"Local\\Halo3UpdateCancel-%lu", GetCurrentProcessId());
     if (repair_mode) wcscpy(stage, L"Repair game files");
@@ -1282,6 +1301,12 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             return 0;
         case IDC_BTN_REPAIR:
             end_name_edit(0);
+            if (g_ui.update_check) {
+                g_ui.repair_waiting = 1;
+                ui_set_status(0, 0, L"", L"Repair will start when the current update check finishes.");
+                return 0;
+            }
+            health_start();
             begin_repair(REPAIR_SCAN);
             if (!externally_managed() && FindResourceW(NULL, MAKEINTRESOURCEW(102), RT_RCDATA)) {
                 start_update_install();
@@ -1290,6 +1315,9 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
                 ui_set_status(0, 1, L"Missing program files", L"Reinstall the Halo 3 application, then run Repair game files again.");
                 ui_refresh();
             } else start_setup_worker();
+            return 0;
+        case IDC_LNK_REPORT:
+            health_show(hwnd);
             return 0;
         case IDC_BTN_REBUILD:
             // On the start screen this finishes a setup that stopped part-way; nothing needs forcing there.
@@ -1328,6 +1356,13 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         int asked = g_ui.update_check == 2, switching = g_ui.switching;
         g_ui.update_check = 0;
         g_ui.switching = 0;
+        if (g_ui.repair_waiting) {
+            g_ui.repair_waiting = g_ui.look_again = 0;
+            if (found) free(found->notes);
+            free(look);
+            SendMessageW(hwnd, WM_COMMAND, IDC_BTN_REPAIR, 0);
+            return 0;
+        }
         if (g_ui.look_again) {
             // Another version was chosen meanwhile: what this look found is about the old one.
             g_ui.look_again = 0;
@@ -1348,9 +1383,14 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
                           wp == 0  ? (follows_beta() ? L"You're up to date on the Beta channel."
                                                     : L"You're up to date on the Release channel.") :
                           wp == 13 ? L"This is a test build, so it does not update itself." :
+                          wp == 15 ? L"The updater did not verify this copy. Choose Repair game files." :
+                          wp == 16 ? L"PowerShell could not start. Check application restrictions." :
+                          wp == 12 ? L"The release is missing Windows files. Try again later." :
                           wp == 11 ? L"Could not check for an update. Is this PC connected to the internet?" :
                                      L"The update check did not work. Try again later.";
-            if (wp == 0 && found && found->beta[0]) {
+            if (found && found->beta_failed) {
+                said = L"Could not verify the Beta feed. Try Check for update again later.";
+            } else if (wp == 0 && found && found->beta[0]) {
                 format_wide(preview, 192, L"Release is up to date. Choose Beta to install %ls.", found->beta);
                 said = preview;
             } else if (wp == 0 && found && found->beta_unavailable)
@@ -1378,24 +1418,21 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         if (g_ui.update_cancel) CloseHandle(g_ui.update_cancel);
         g_ui.update_cancel = NULL;
         if (repair_mode) {
+            health_programs_done((int)wp);
             if (wp == 10 || wp == 21) {
-                // The same release is still running. Re-read any restored ABI stamp.
-                if (wp == 10) {
-                    repair_program_restored = 1;
-                    wchar_t path[PATH_CAP];
-                    if (join_path(path, PATH_CAP, g_cfg.here_dir, L"SHADER_ABI"))
-                        read_small_text_file(path, g_cfg.shader_abi, 64);
-                    if (join_path(path, PATH_CAP, g_cfg.here_dir, L"VERSION"))
-                        read_small_text_file(path, g_cfg.local_version, 128);
-                    g_ui.can_update = updater_path(path);
-                }
+                // The same release is still running. Refresh even if another
+                // launcher finished restoring the files just before our scan.
+                if (wp == 10) repair_program_restored = 1;
+                wchar_t path[PATH_CAP];
+                if (join_path(path, PATH_CAP, g_cfg.here_dir, L"SHADER_ABI"))
+                    read_small_text_file(path, g_cfg.shader_abi, 64);
+                if (join_path(path, PATH_CAP, g_cfg.here_dir, L"VERSION"))
+                    read_small_text_file(path, g_cfg.local_version, 128);
+                g_ui.can_update = updater_path(path) && updater_matches_launcher(g_cfg.local_version);
                 start_setup_worker();
             } else {
                 repair_mode = REPAIR_NONE;
-                ui_set_status(0, wp != 14, L"Repair could not finish",
-                    wp == 14 ? L"Repair cancelled." :
-                    wp == 11 ? L"Could not download replacement files. Check your connection and try again." :
-                               L"Could not restore the program files. Close the game and try again.");
+                ui_set_status(0, wp != 14, L"Repair could not finish", install_error((int)wp, &install_result));
                 ui_refresh();
             }
             return 0;
@@ -1403,16 +1440,15 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         // A newer version is in place: start it, with this window showing again. That call only comes back
         // if the new launcher could not be started.
         if (wp == 10) relaunch_after_update(L"--setup");
+        if (wp != 0 && wp != 10 && wp != 14)
+            format_wide(last_update_failure, 256, L"\r\nLast update error (%d): %ls",
+                        (int)wp, install_error((int)wp, &install_result));
         // Nothing newer after all (it was installed some other way meanwhile): the offer goes.
         if (wp == 0 || wp == 10) g_ui.update_version[0] = 0;
         ui_set_status(0, 0, L"",
                       wp == 10 ? L"The update is installed. Close this window and start Halo 3 again." :
-                      wp == 11 ? L"The update could not be downloaded. Is this PC connected to the internet?" :
-                      wp == 12 ? L"The update could not be installed. Nothing was changed. Try again later." :
-                      wp == 13 ? L"This is a test build, so it does not update itself." :
-                      wp == 14 ? L"The update was cancelled. Nothing was changed." :
                       wp == 0  ? L"You're up to date on the selected channel." :
-                                 L"The update did not work. Try again later.");
+                                 install_error((int)wp, &install_result));
         ui_refresh();
         return 0;
 
@@ -1436,6 +1472,18 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         g_ui.ready_to_play = check_setup_ready(NULL, 0);
         if (repair_mode) {
             int next = repair_request;
+            wcscpy(health.files, wp ? L"Verified" : next == REPAIR_DLC ? L"Needs ODST Disc 2" :
+                   next == REPAIR_DISC ? L"Needs Halo 3 disc" : L"Check incomplete");
+            if (wp && !next) {
+                const wchar_t *note = !health.data_writable ? L"Files checked. Check settings permissions in Repair report." :
+                    health.feed_code == 20 ? L"Files checked. Choose Update available for the new version." :
+                    health.feed_code ? L"Files checked. Could not verify updates. See Repair report." :
+                    health.found.beta[0] ? L"Release checked. A newer Beta is available. See Repair report." :
+                    health.other_copy || health.interrupted || health.found.beta_unavailable || health.auto_off ||
+                    (health.uninstaller && g_cfg.portable_mode) ?
+                        L"Files checked. See Repair report for additional findings." : NULL;
+                if (note) ui_set_status(100, 0, NULL, note);
+            }
             begin_repair(REPAIR_NONE);
             if (next == REPAIR_SCAN) {
                 begin_repair(next);
@@ -1693,12 +1741,14 @@ static int run_setup_gui(HINSTANCE hInst, int auto_start) {
     }
 
     wchar_t updater[PATH_CAP];
-    g_ui.can_update = updater_path(updater) && g_cfg.local_version[0] && wcscmp(g_cfg.local_version, L"unknown") != 0;
+    int updater_ok = updater_matches_launcher(g_cfg.local_version);
+    g_ui.can_update = updater_ok && updater_path(updater) && g_cfg.local_version[0] && wcscmp(g_cfg.local_version, L"unknown") != 0;
 
     g_ui.ready_to_play = check_setup_ready(NULL, 0);
     g_ui.dlc_loaded = check_odst_dlc_installed();
     wchar_t note[192] = {0};
     if (!game_binary_present()) wcscpy(note, L"The game program is missing. Choose Repair game files below.");
+    else if (!updater_ok) wcscpy(note, L"The updater or version file is damaged. Choose Repair game files below.");
     else if (g_cfg.just_updated) format_wide(note, 192, L"Halo 3 Reloaded was updated to %ls.", g_cfg.local_version);
     ui_set_status(0, 0, L"", note);
     ui_refresh();

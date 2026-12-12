@@ -8,28 +8,75 @@
 #define _GNU_SOURCE
 #include "port_runtime.h"
 
+#include <link.h>
 #include <pthread.h>
 #include <signal.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/mman.h>
+#include <sys/syscall.h>
+#include <sys/uio.h>
 #include <ucontext.h>
 #include <unistd.h>
 
 static void port_write_hex(unsigned long value)
 {
-    char text[11] = "0x00000000";
-    for (int i = 9; i >= 2; i--, value >>= 4)
+    char text[2 * sizeof(value) + 3] = "0x";
+    for (int i = (int)sizeof(text) - 2; i >= 2; i--, value >>= 4)
         text[i] = "0123456789abcdef"[value & 15];
     port_write_error(text);
 }
 
-// A frame is followed only while its two words are mapped: mincore fails with ENOMEM on an unmapped page.
-static int port_readable(const void *address)
+// Record the executable range at startup. Never take the loader lock in a signal handler.
+static unsigned long port_code_begin, port_code_end;
+
+static int port_find_code(struct dl_phdr_info *info, size_t size, void *unused)
 {
-    unsigned char resident;
-    void *page = (void *)((unsigned long)address & ~0xffful);
-    return mincore(page, 4096, &resident) == 0;
+    (void)size;
+    (void)unused;
+    if (info->dlpi_name && info->dlpi_name[0])
+        return 0;
+    for (unsigned i = 0; i < info->dlpi_phnum; ++i) {
+        const ElfW(Phdr) *segment = &info->dlpi_phdr[i];
+        if (segment->p_type == PT_LOAD && (segment->p_flags & PF_X)) {
+            port_code_begin = info->dlpi_addr + segment->p_vaddr;
+            port_code_end = port_code_begin + segment->p_memsz;
+            break;
+        }
+    }
+    return 1;
+}
+
+// A page can be mapped but unreadable (e.g. a stack guard). Let the kernel
+// copy what it can without risking a second fault inside the signal handler.
+static size_t port_read_words(const unsigned long *address, unsigned long *words, size_t count)
+{
+    struct iovec local = {words, count * sizeof(*words)}, remote = {(void *)address, local.iov_len};
+    ssize_t bytes = process_vm_readv(getpid(), &local, 1, &remote, 1, 0);
+    return bytes > 0 ? (size_t)bytes / sizeof(*words) : 0;
+}
+
+// A bad return can destroy the frame chain. Report possible callers separately
+// from confirmed frames, without dumping the rest of the thread's stack.
+static void port_write_stack(const unsigned long *stack)
+{
+    unsigned long words[512];
+    size_t count = port_read_words(stack, words, sizeof(words) / sizeof(*words));
+    port_write_error("port: stack:");
+    for (size_t i = 0; i < count && i < 16; ++i) {
+        port_write_error(" ");
+        port_write_hex(words[i]);
+    }
+    port_write_error(count ? "\n" : " unavailable\n");
+    unsigned found = 0;
+    for (size_t i = 0; i < count && found < 16; ++i) {
+        if (words[i] < port_code_begin || words[i] >= port_code_end)
+            continue;
+        port_write_error(found++ ? " " : "port: possible game callers: ");
+        port_write_hex(words[i]);
+    }
+    if (found)
+        port_write_error("\n");
 }
 
 static void port_write_frames(unsigned long eip, unsigned long ebp)
@@ -37,12 +84,14 @@ static void port_write_frames(unsigned long eip, unsigned long ebp)
     port_write_error("port: at ");
     port_write_hex(eip);
     port_write_error(", frames:");
-    unsigned long *frame = (unsigned long *)ebp;
-    for (int depth = 0; depth < 24 && frame != 0 && ((unsigned long)frame & 3) == 0 && port_readable(frame)
-         && port_readable(frame + 1); depth++) {
+    unsigned long frame[2];
+    for (int depth = 0; depth < 24 && ebp && !(ebp & 3) &&
+         port_read_words((const unsigned long *)ebp, frame, 2) == 2; ++depth) {
         port_write_error(" ");
         port_write_hex(frame[1]);
-        frame = (unsigned long *)frame[0];
+        if (frame[0] <= ebp)
+            break;
+        ebp = frame[0];
     }
     port_write_error("\n");
 }
@@ -68,16 +117,11 @@ static void port_crash_handler(int signal_number, siginfo_t *info, void *context
     port_write_error(" at address ");
     port_write_hex((unsigned long)info->si_addr);
     port_write_error("\n");
+    port_write_error(syscall(SYS_gettid) == getpid() ? "port: main thread\n" : "port: worker thread\n");
     port_write_frames((unsigned long)uc->uc_mcontext.gregs[PORT_REG_IP], (unsigned long)uc->uc_mcontext.gregs[PORT_REG_BP]);
     // the words at the stack pointer: a call through a bad pointer leaves its caller's return address on top, where
     // the frame chain (EBP/RBP) has nothing to show
-    unsigned long *stack = (unsigned long *)uc->uc_mcontext.gregs[PORT_REG_SP];
-    port_write_error("port: stack:");
-    for (int i = 0; i < 16 && port_readable(stack + i); i++) {
-        port_write_error(" ");
-        port_write_hex(stack[i]);
-    }
-    port_write_error("\n");
+    port_write_stack((const unsigned long *)uc->uc_mcontext.gregs[PORT_REG_SP]);
     port_exit(6);
 }
 
@@ -117,6 +161,7 @@ static void port_on_signal(int signal_number, void (*handler)(int, siginfo_t *, 
 
 void port_install_crash_handler(void)
 {
+    dl_iterate_phdr(port_find_code, 0);
     // An alternate signal stack, so a stack overflow is reported too.
     static unsigned char alternate_stack[64 * 1024];
     stack_t stack = {alternate_stack, 0, sizeof(alternate_stack)};

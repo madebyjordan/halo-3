@@ -51,6 +51,9 @@ extern "C" {
 
 }
 namespace {
+#if !defined(_XBOX) || defined(__clang__)
+enum { k_tracker_session_capacity = 100 };
+#endif
 #pragma pack(push, 1)
 struct s_xnaddr_secure_address {
     in_addr ina;
@@ -142,7 +145,12 @@ bool c_session_tracker::allocate_storage(long sort_method, long qos_status_data_
                       ? g_network_configuration.session_qos_target_limit
                       : 2)
             : 10);
+#if !defined(_XBOX) || defined(__clang__)
+    // The pointer in s_transport_qos_result widens each slot on 64-bit hosts.
+    m_session_storage_size = k_tracker_session_capacity * sizeof(*m_sessions);
+#else
     m_session_storage_size = 0x7f8a0;
+#endif
     m_sessions = (s_session_tracker_session_data *)network_shared_memory_globals.heap->allocate(m_session_storage_size);
     m_unsuitable_session_maximum = g_network_configuration.unsuitable_count;
     m_unsuitable_session_storage_size = m_unsuitable_session_maximum * sizeof(s_transport_secure_identifier);
@@ -160,13 +168,21 @@ void c_session_tracker::release_storage()
 {
     // match: 0x419fc0: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
+#if !defined(_XBOX) || defined(__clang__)
+    // Retire probes before returning either allocation. Rockall stores its
+    // free-list links in the returned payload, so clear() must never follow free.
+    for (long i = 0; i < m_qos_attempts.get_count(); ++i)
+        release_qos_attempt(i);
+#endif
     if (m_sessions) {
         ::network_heap_free_block((void *)(m_sessions));
     }
     if (m_unsuitable_sessions) {
         ::network_heap_free_block((void *)(m_unsuitable_sessions));
     }
+#if defined(_XBOX) && !defined(__clang__)
     clear();
+#endif
     initialize(true);
 }
 
@@ -249,6 +265,10 @@ void c_session_tracker::clear()
         release_qos_attempt(qos_attempt_index);
     }
     m_session_count = 0;
+#if !defined(_XBOX) || defined(__clang__)
+    if (!m_sessions)
+        return;
+#endif
     memset(m_sessions, 0, m_session_storage_size);
 }
 
@@ -257,7 +277,11 @@ bool c_session_tracker::add_session(const char *name, const s_transport_session_
     // match: 0x41a348: pins this to session_tracker_globals for direct global addressing
     __assume(this == (c_session_tracker *)&session_tracker_globals);
     bool result = false;
+#if !defined(_XBOX) || defined(__clang__)
+    if (m_sessions && m_session_count < k_tracker_session_capacity) {
+#else
     if (m_session_count < 100) {
+#endif
         s_session_tracker_session_data *tracked_session = &m_sessions[m_session_count];
         memset(tracked_session, 0, sizeof(*tracked_session));
         csstrnzcpy(tracked_session->name, name, sizeof(tracked_session->name));
