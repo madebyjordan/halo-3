@@ -2,7 +2,7 @@
 // game's input abstraction (its game actions).
 //
 // Two kinds of device feed controller 0:
-//   - a hardware gamepad (controllers 0..3): /dev/input/js<n> on Linux (port/sdk/runtime/input_linux.c), the host's
+//   - a hardware gamepad (controllers 0..3): SDL3 with a joydev fallback on Linux (port/sdk/runtime/input_linux.c), the host's
 //     XInput or DualSense Raw Input on Windows (port/sdk/runtime/input_windows.c), merged by XamInputGetState
 //     (port/sdk/xam/xam.c). Halo 3 maps its buttons onto game actions through the profile's button preset and
 //     its sticks through the joystick preset, as on the console;

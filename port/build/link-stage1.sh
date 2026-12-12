@@ -152,10 +152,12 @@ linux)
     mkdir -p "$out/lto-cache-host"
     lto_link_flags=(-Wl,--thinlto-jobs="$jobs",--thinlto-cache-dir="$out/lto-cache-host",--lto-O"$opt_level",--undefined=port_stub_called)
   fi
+  sdl3=()
+  if [[ -s "$build/sdl3-archive.txt" ]]; then sdl3=("$(<"$build/sdl3-archive.txt")"); fi
   link() {  # link OUTPUT EXTRA...: glibc (libdl: the Vulkan loader, port/sdk/runtime/vulkan_host_linux.c); the
             # wrapped main is port/sdk/runtime/entry_linux.c
     local output=$1; shift
-    clang --target="$stub_target" -fuse-ld=lld -no-pie -o "$output" @"$objects" "$@" -lpthread -lm -ldl \
+    clang --target="$stub_target" -fuse-ld=lld -no-pie -o "$output" @"$objects" "$@" "${sdl3[@]}" -lpthread -lm -ldl \
       -Wl,--allow-multiple-definition,--no-dependent-libraries,--wrap=main \
       "${lto_link_flags[@]}" -Wl,--version-script="$out/hide.ver"
   }

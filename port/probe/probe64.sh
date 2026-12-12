@@ -225,8 +225,10 @@ clang --target=x86_64-linux-gnu -c "$out/no_stubs.c" -I"$repo/port/sdk" -o "$out
 printf 'kind\tname\n' > "$out/stubs.tsv"
 
 # Direct 0-filler, 0-stub final link.
+sdl3=()
+if [[ -s "$build/sdl3-archive.txt" ]]; then sdl3=("$(<"$build/sdl3-archive.txt")"); fi
 clang++ --target=x86_64-linux-gnu -fuse-ld=lld -no-pie -o "$probe/halo3_probe" @"$objects" "$out/stubs.o" \
-  "${stdcxx[@]}" -lpthread -lm -ldl \
+  "${sdl3[@]}" "${stdcxx[@]}" -lpthread -lm -ldl \
   -Wl,--allow-multiple-definition,--no-dependent-libraries,--wrap=main,--build-id="${PROBE64_BUILD_ID:-sha1}" \
   "${lto_link_flags[@]}" -Wl,--version-script="$out/hide.ver" -Wl,-Map="$out/halo3.map" > "$out/link.log" 2>&1 \
   || { tail -40 "$out/link.log"; exit 1; }

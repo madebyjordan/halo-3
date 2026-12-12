@@ -1,4 +1,4 @@
-// port/sdk/runtime (Linux host): hardware gamepads through the kernel joystick API (/dev/input/js0..3, linux/joystick.h),
+// Linux host: packaged builds try SDL3 first. The fallback uses the kernel joystick API (linux/joystick.h),
 // read without blocking on each poll. A device that is missing or unplugged is looked for again every two seconds.
 // Interface: port/sdk/input/port_input.h.
 //
@@ -21,6 +21,9 @@
 // ends; port_input_hardware_shutdown stops them first on an orderly exit.
 #include "../input/port_input.h"
 #include "../input/linux_pad.h"
+#ifdef HALO3_SDL3_GAMEPAD
+#include "gamepad_sdl_linux.h"
+#endif
 #include "../input/rumble_filter.h"
 #include "port_runtime.h"
 
@@ -689,8 +692,6 @@ static int hardware_gamepad_disabled(void)
 // Drains pending events. Returns 0 if the device is gone.
 static int update_pad(unsigned long user)
 {
-    if (hardware_gamepad_disabled())
-        return 0;
     if (!g_pads_initialized) {
         for (unsigned long i = 0; i < PORT_INPUT_USER_COUNT; i++) {
             g_pads[i].fd = -1;
@@ -711,6 +712,8 @@ static int update_pad(unsigned long user)
             return 0;
         int chosen_fd = -1, chosen_js = -1;
         int fallback_fd = -1, fallback_js = -1;
+        // Steam Input may have exclusively grabbed the physical controller.
+        const int steam = getenv("SteamAppId") || getenv("SteamGameId");
         for (int js = 0; js < PORT_JS_SCAN_MAX; js++) {
             if (js_already_open(js))
                 continue;
@@ -720,12 +723,12 @@ static int update_pad(unsigned long user)
             if (fd < 0)
                 continue;
             const int rank = classify_gamepad(fd, js);
-            if (rank >= 2) {
+            if (rank == (steam ? 1 : 2)) {
                 chosen_fd = fd;
                 chosen_js = js;
                 break;
             }
-            if (rank == 1 && fallback_fd < 0) {
+            if (rank && fallback_fd < 0) {
                 fallback_fd = fd;
                 fallback_js = js;
             } else {
@@ -800,7 +803,18 @@ static unsigned char trigger(short value)
 int port_input_hardware_state(unsigned long user, port_input_gamepad *out, int poll)
 {
     __builtin_memset(out, 0, sizeof(*out));
-    if (user >= PORT_INPUT_USER_COUNT || !update_pad(user))
+    if (user >= PORT_INPUT_USER_COUNT || hardware_gamepad_disabled())
+        return 0;
+#ifdef HALO3_SDL3_GAMEPAD
+    const int mapped = port_sdl_gamepad_state(user, out, poll);
+    if (mapped >= 0) {
+        // SDL may have gained access after joydev (hotplug or udev ACLs).
+        if (g_pads_initialized && g_pads[user].fd >= 0)
+            close_pad(user);
+        return mapped;
+    }
+#endif
+    if (!update_pad(user))
         return 0;
     short a[k_axis_role_count];
     __builtin_memcpy(a, g_pads[user].axes, sizeof(a));
@@ -834,6 +848,13 @@ int port_input_hardware_state(unsigned long user, port_input_gamepad *out, int p
 
 int port_input_hardware_vibration(unsigned long user, unsigned short left, unsigned short right)
 {
+#ifdef HALO3_SDL3_GAMEPAD
+    if (user < PORT_INPUT_USER_COUNT) {
+        const int mapped = port_sdl_gamepad_vibration(user, left, right);
+        if (mapped >= 0)
+            return mapped;
+    }
+#endif
     if (user >= PORT_INPUT_USER_COUNT || !g_pads_initialized || g_pads[user].fd < 0)
         return 0;
     pthread_mutex_lock(&g_rumble_mutex);
