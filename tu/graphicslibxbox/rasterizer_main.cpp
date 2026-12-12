@@ -29,7 +29,6 @@
 #include "camera/director.h"
 #include "main/main.h"
 #include "main/main_render.h"
-#include "../../port/probe/extra/hd_text_atlas.h"
 #include "rasterizer/rasterizer_implicit_geometry.h"
 #include "rasterizer/rasterizer_implicit_geometry_types.h"
 #include "rasterizer/rasterizer_main.h"
@@ -2857,7 +2856,6 @@ void c_rasterizer::shell_initialize(bool, bool)
                 rasterizer_main_initialize_memory();
                 rasterizer_main_lens_flares_reset();
                 g_lens_flare_globals.frame = 0;
-                port_ui_hd_text_reserve_atlases(); // port: before maps take the memory below 4 GB
             }
             g_rasterizer_main_initialized = true;
         }

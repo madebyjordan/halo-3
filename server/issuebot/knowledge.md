@@ -347,7 +347,7 @@ Defaults are listed first. The `halo3.ini` key is given in brackets.
 - **Resolution Scale:** 1x (Native), 2x (1440p), 3x (4K). [`res_scale`]
   - It only works when Resolution is Native. Otherwise it is greyed out with "Resolution Scale applies when Resolution is set to Native."
   - It takes effect when Halo 3 starts.
-- **HD Text:** On (default) or Off. On uses high-resolution fonts in menus and the Guide. [`hd_text`]
+- Menus, the HUD and the Guide use native-resolution text automatically. Older `hd_text` settings are ignored.
 - **Draw Distance:** High (2x) (default), Original, Ultra (4x). [`draw_distance`]
 - **Anisotropic Filtering:** 16x (default), Original, 4x, 8x. [`anisotropy`]
 - **Shadow Resolution:** High (1024) (default), Original (512), Ultra (2048). Takes effect when Halo 3 starts. [`shadow_resolution`]

@@ -66,19 +66,22 @@ while IFS= read -r rel <&3; do
 done 3< "$out/units.txt"
 echo "probe: $(wc -l < "$out/subst.txt") overrides ($(cut -f1 "$out/header-units.tsv" | sort -u | wc -l) through header overrides)"
 
-# Probe-only objects, compiled like a game unit (particle_system.cpp's flags). The Guide renderer comes from the
-# checkout so it uses the same toast layout as the SDK. Other extras come from tmp/probe/extra.
+# Keep the Guide and the shared text atlas in sync with the SDK. Other extras come from tmp/probe/extra.
 guide_src=$repo/port/probe/extra/guide_ingame_ui.cpp
+atlas_src=$repo/port/probe/extra/hd_text_atlas.cpp
 ref=CMakeFiles/halo3_game.dir$repo/tu/blamlibxbox/particle_system.cpp.o
 block=$(awk -v key="build $ref:" 'index($0, key) == 1 { on = 1; next } on && /^build / { exit } on { print }' build.ninja)
 get() { printf '%s\n' "$block" | sed -n "s/^  $1 = //p"; }
 : > "$out/extra.txt"
-for src in "$guide_src" "$probe"/extra/*.cpp; do
+for src in "$guide_src" "$atlas_src" "$probe"/extra/*.cpp; do
   [ -e "$src" ] || continue
   [ "$src" != "$probe/extra/guide_ingame_ui.cpp" ] || continue
+  [ "$src" != "$probe/extra/hd_text_atlas.cpp" ] || continue
   obj=$probe/obj/extra_$(basename "$src").o
   if [ ! "$obj" -nt "$src" ] || [ "$repo/port/sdk/runtime/port_abi.h" -nt "$obj" ] ||
      [ "$repo/port/sdk/runtime/hd_font.h" -nt "$obj" ] ||
+     [ "$repo/port/sdk/d3d/ui_atlas.h" -nt "$obj" ] ||
+     [ "$repo/port/probe/extra/hd_text_atlas.h" -nt "$obj" ] ||
      [ "$repo/port/sdk/xam/guide_ingame.h" -nt "$obj" ]; then
     echo "probe: compile extra $(basename "$src")"
     eval "clang++ --target=i686-linux-gnu $(get DEFINES) $(get INCLUDES) $(get FLAGS) -include '$repo/port/sdk/runtime/port_abi.h' -iquote '$repo/port/sdk' -c '$src' -o '$obj'"

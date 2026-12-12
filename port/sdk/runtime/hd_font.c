@@ -1,14 +1,8 @@
 // The HD fonts (port/data/fonts), rasterized by stb_truetype on every platform: the outlines unhinted at any size and
 // sub-pixel position, with the fonts' own advances and kerning, so text lays out and draws the same on Windows and Linux.
 #include "hd_font.h"
-#include "port_config.h"
 #include <stddef.h>
 
-#ifdef _WIN32
-__declspec(dllimport) char *__cdecl getenv(const char *name);
-#else
-extern char *getenv(const char *name);
-#endif
 extern void *malloc(size_t size);
 extern void free(void *pointer);
 extern double floor(double x);
@@ -57,10 +51,11 @@ static struct {
 
 PORT_MS_ABI int port_hd_font_available(void)
 {
-    const char *guide = getenv("HALO3_GUIDE_HD_TEXT");
-    if (!port_config_hd_text() && !(guide && guide[0] == '1' && !guide[1]))
-        return 0;
-    if (!g_fonts.initialized) {
+    // Layout and render threads can both be the first to request a face.
+    if (__atomic_load_n(&g_fonts.initialized, __ATOMIC_ACQUIRE) == 2)
+        return g_fonts.available;
+    int idle = 0;
+    if (__atomic_compare_exchange_n(&g_fonts.initialized, &idle, 1, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
         static const uint8_t *const data[PORT_HD_FONT_FAMILY_COUNT] = { conduit, tvnord };
         for (int i = 0; i < PORT_HD_FONT_FAMILY_COUNT; i++) {
             stbtt_fontinfo *face = &g_fonts.faces[i];
@@ -69,7 +64,10 @@ PORT_MS_ABI int port_hd_font_available(void)
                 g_fonts.available = 1;
             }
         }
-        g_fonts.initialized = 1;
+        __atomic_store_n(&g_fonts.initialized, 2, __ATOMIC_RELEASE);
+    } else {
+        while (__atomic_load_n(&g_fonts.initialized, __ATOMIC_ACQUIRE) != 2)
+            __builtin_ia32_pause();
     }
     return g_fonts.available;
 }
@@ -82,6 +80,13 @@ static const stbtt_fontinfo *face_of(e_port_hd_font_family family, float *units_
     return &g_fonts.faces[family];
 }
 
+static float glyph_advance(const stbtt_fontinfo *face, int glyph, float units_to_em)
+{
+    int advance, left_bearing;
+    stbtt_GetGlyphHMetrics(face, glyph, &advance, &left_bearing);
+    return advance * units_to_em;
+}
+
 PORT_MS_ABI int port_hd_font_advance(e_port_hd_font_family family, uint32_t codepoint, float *out_advance)
 {
     float units_to_em;
@@ -89,9 +94,7 @@ PORT_MS_ABI int port_hd_font_advance(e_port_hd_font_family family, uint32_t code
     const int glyph = face ? stbtt_FindGlyphIndex(face, (int)codepoint) : 0;
     if (!glyph)
         return 0;
-    int advance, left_bearing;
-    stbtt_GetGlyphHMetrics(face, glyph, &advance, &left_bearing);
-    *out_advance = advance * units_to_em;
+    *out_advance = glyph_advance(face, glyph, units_to_em);
     return 1;
 }
 
@@ -101,7 +104,51 @@ PORT_MS_ABI float port_hd_font_kerning(e_port_hd_font_family family, uint32_t fi
     const stbtt_fontinfo *face = face_of(family, &units_to_em);
     if (!face || !first || !second || (!face->kern && !face->gpos))
         return 0.0f;
-    return stbtt_GetCodepointKernAdvance(face, (int)first, (int)second) * units_to_em;
+    // Measurement and drawing visit the same pairs at multiple sizes. Cache the
+    // unscaled result (including zero) per thread, independently of the atlas.
+    if (first > 0xffffu || second > 0xffffu)
+        return stbtt_GetCodepointKernAdvance(face, (int)first, (int)second) * units_to_em;
+    struct pair_entry {
+        uint32_t pair;
+        e_port_hd_font_family family;
+        float adjustment;
+    };
+    static _Thread_local struct pair_entry pairs[256];
+    const uint32_t pair = (first << 16) | second;
+    struct pair_entry *entry = &pairs[((pair * 0x9e3779b9u) >> 24) ^ (unsigned)family];
+    if (entry->pair != pair || entry->family != family) {
+        entry->pair = pair;
+        entry->family = family;
+        entry->adjustment = stbtt_GetCodepointKernAdvance(face, (int)first, (int)second) * units_to_em;
+    }
+    return entry->adjustment;
+}
+
+static void glyph_bounds(const stbtt_fontinfo *face, int glyph, float scale_x, float scale_y, float shift_x,
+                         s_port_hd_glyph *out)
+{
+    int x0, y0, x1, y1;
+    stbtt_GetGlyphBitmapBoxSubpixel(face, glyph, scale_x, scale_y, shift_x, 0.0f, &x0, &y0, &x1, &y1);
+    if (x1 <= x0 || y1 <= y0)
+        x0 = y0 = x1 = y1 = 0;
+    out->width = x1 - x0;
+    out->height = y1 - y0;
+    out->bearing_x = x0;
+    out->bearing_y = -y0;
+}
+
+PORT_MS_ABI int port_hd_font_measure(e_port_hd_font_family family, uint32_t codepoint, float ppem,
+                                    s_port_hd_glyph *out, float *out_advance)
+{
+    float units_to_em;
+    const stbtt_fontinfo *face = face_of(family, &units_to_em);
+    const int glyph = face && ppem > 0.0f ? stbtt_FindGlyphIndex(face, (int)codepoint) : 0;
+    if (!glyph)
+        return 0;
+    const float scale = ppem * units_to_em;
+    glyph_bounds(face, glyph, scale, scale, 0.0f, out);
+    *out_advance = glyph_advance(face, glyph, units_to_em);
+    return 1;
 }
 
 PORT_MS_ABI int port_hd_font_render(e_port_hd_font_family family, float ppem_x, float ppem_y, float shift_x,
@@ -113,19 +160,12 @@ PORT_MS_ABI int port_hd_font_render(e_port_hd_font_family family, float ppem_x, 
     if (!glyph)
         return 0;
     const float scale_x = ppem_x * units_to_em, scale_y = ppem_y * units_to_em;
-    int x0, y0, x1, y1;
-    stbtt_GetGlyphBitmapBoxSubpixel(face, glyph, scale_x, scale_y, shift_x, 0.0f, &x0, &y0, &x1, &y1);
-    int width = x1 - x0, height = y1 - y0;
-    if (width > 0 && height > 0) {
-        if (!alpha || (uint64_t)width * (uint64_t)height > alpha_size)
+    glyph_bounds(face, glyph, scale_x, scale_y, shift_x, out);
+    if (alpha && out->width && out->height) {
+        if ((uint64_t)out->width * (uint64_t)out->height > alpha_size)
             return 0;
-        stbtt_MakeGlyphBitmapSubpixel(face, alpha, width, height, width, scale_x, scale_y, shift_x, 0.0f, glyph);
-    } else {
-        width = height = x0 = y0 = 0;
+        stbtt_MakeGlyphBitmapSubpixel(face, alpha, out->width, out->height, out->width, scale_x, scale_y,
+                                      shift_x, 0.0f, glyph);
     }
-    out->width = width;
-    out->height = height;
-    out->bearing_x = x0;
-    out->bearing_y = -y0;
     return 1;
 }

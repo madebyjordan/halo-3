@@ -22,10 +22,8 @@
 //     conduit-23 headings (4), conduit-18 items and hints (6) and conduit-16 small text (1); the controller buttons are
 //     the font's glyphs U+E100 (A) and U+E101 (B), as the game's own "(A) Select (B) Back" footers. Text is measured
 //     with c_user_interface_draw_string, the UI's measuring draw string.
-//     HD Text in Settings (or HALO3_HD_TEXT=1) substitutes FreeType glyphs in the UI renderer.
-//     HALO3_GUIDE_HD_TEXT=0 or 1 overrides that choice for the Guide.
-//     HALO3_GUIDE_HD_TEXT=sdf (or 2) uses distance fields from the disc's conduit-32 glyphs.
-//     Both modes use a native-pixel atlas for lettering and retain the game's controller glyphs.
+//     Fonts and key prompts use native-resolution tiles in a persistent GPU atlas.
+//     The game supplies its original controller symbols.
 // The colours are the game's UI palette (the user interface globals' text colours: white D8D8D8, hilite D1DAEF, ice
 // 698CBC, dim AFBCEB) with Halo 3's amber selection bar.
 //
@@ -61,17 +59,13 @@
 #include "text/draw_string.h"
 #include "text/draw_string_types.h"
 #include "text/font_cache_types.h"
-#include "text/font_character_types.h"
-#include "text/font_package_types.h"
 #include "game/game_globals.h"
 #include "tag_files/tag_groups.h"
 #include "cache/cache_file_tag_resource_runtime_interface.h"
 #include "cache/tag_resource_cache_thread_lock.h"
 #include "multithreading/thread_tls.h"
 #include "d3d/d3dx_decode.h"
-#include "runtime/hd_font.h"
 #include "runtime/port_config.h"
-#include "hd_text_atlas.h"
 #include "guide_controller_icon.h"
 #include "slopbox_live_logo.h"
 #include "controls_controller_art.h"
@@ -80,10 +74,6 @@
 #include "input/kbm_bindings.h"
 #include "port_start_menu_settings.h"
 #include "controls_map.h"
-
-extern "C" void port_write_error(const char *text);
-
-extern "C" char *getenv(const char *name);
 
 namespace {
 
@@ -187,7 +177,6 @@ struct s_frame
     float scale, x, y;            // authored -> frame pixels: x + a * scale
     float text_scale;             // the draw strings' scale for that: scale over their own display glyph scale
                                   // (draw_string: the UI's authored -> render scale at a custom resolution)
-    bool sdf_text;
     float alpha;                  // the fade
     unsigned long now;            // GetTickCount
     c_rasterizer_texture_ref white;
@@ -240,8 +229,7 @@ static void add_hit(const s_frame *frame, float x0, float y0, float x1, float y1
 // (display sRGB, faded and converted here). The parameters start zeroed, as the
 // game's own callers start them (rasterizer_quad_screenspace_explicit, c_gui_bitmap_widget_render).
 static void screen_quad(const s_frame *frame, const c_rasterizer_texture_ref &texture, const float (&xs)[4],
-    const float (&ys)[4], const float (&us)[4], const float (&vs)[4], const unsigned long (&colors)[4],
-    bool native_text = false)
+    const float (&ys)[4], const float (&us)[4], const float (&vs)[4], const unsigned long (&colors)[4])
 {
     if (!texture.valid())
         return;
@@ -252,15 +240,13 @@ static void screen_quad(const s_frame *frame, const c_rasterizer_texture_ref &te
     parameters.textures[0] = texture;
     parameters.explicit_shader_index = NONE;
     parameters.alpha_blend_mode = c_rasterizer::_alpha_blend_alpha_blend;
-    parameters.point_sampled = native_text;
     rasterizer_vertex_screen vertices[4];
     for (long i = 0; i < 4; i++) {
         vertices[i].x = xs[i];
         vertices[i].y = ys[i];
         vertices[i].u = us[i];
         vertices[i].v = vs[i];
-        // Text colors are already in the game's UI color space. Sample the native coverage once at 1:1.
-        vertices[i].color = faded(frame, native_text ? colors[i] : ui_fill_color(colors[i]));
+        vertices[i].color = faded(frame, ui_fill_color(colors[i]));
     }
     rasterizer_draw_dynamic_screen_quad(&parameters, vertices);
 }
@@ -381,7 +367,7 @@ static void wide_copy(wchar_t *out, long capacity, const wchar_t *text)
 }
 
 // The text's size in authored pixels (with wrapping when `wrap_width` > 0), measured by the UI's measuring draw string.
-static void measure_bitmap(const s_frame *frame, const wchar_t *text, long font, float wrap_width, float *width,
+static void measure(const s_frame *frame, const wchar_t *text, long font, float wrap_width, float *width,
     float *height)
 {
     *width = *height = 0.0f;
@@ -405,20 +391,6 @@ static void measure_bitmap(const s_frame *frame, const wchar_t *text, long font,
         *width = (float)(measured.x1 - measured.x0) / frame->scale;
         *height = (float)(measured.y1 - measured.y0) / frame->scale;
     }
-}
-
-static bool layout_sdf_text(const s_frame *frame, const wchar_t *string, long font, float wrap_width,
-    float *width, float *height, const real_rectangle2d *bounds, unsigned long color, long justification);
-
-static void measure(const s_frame *frame, const wchar_t *text, long font, float wrap_width, float *width, float *height)
-{
-    if (frame->sdf_text && layout_sdf_text(frame, text, font, wrap_width * frame->scale, width, height, NULL, 0,
-                                         _text_justification_left)) {
-        *width /= frame->scale;
-        *height /= frame->scale;
-        return;
-    }
-    measure_bitmap(frame, text, font, wrap_width, width, height);
 }
 
 static float text_width(const s_frame *frame, const wchar_t *text, long font)
@@ -458,27 +430,8 @@ static void fit(const s_frame *frame, const wchar_t *text, long font, float widt
     out[low + 3] = 0;
 }
 
-enum e_guide_text_mode { k_guide_text_setting, k_guide_text_original, k_guide_text_hd, k_guide_text_sdf };
-
-static e_guide_text_mode guide_text_mode()
-{
-    static const e_guide_text_mode mode = [] {
-        const char *setting = getenv("HALO3_GUIDE_HD_TEXT");
-        if (setting && !strcmp(setting, "0"))
-            return k_guide_text_original;
-        if (setting && !strcmp(setting, "1"))
-            return k_guide_text_hd;
-        if (setting && (!strcmp(setting, "sdf") || !strcmp(setting, "2")))
-            return k_guide_text_sdf;
-        return k_guide_text_setting;
-    }();
-    return mode;
-}
-
-static bool g_guide_text_scope;
-
 // Text in the box (authored pixels), as a text widget draws it: user_interface_text_render.
-static void text_bitmap(const s_frame *frame, const wchar_t *string, long font, float x0, float y0, float x1, float y1,
+static void text(const s_frame *frame, const wchar_t *string, long font, float x0, float y0, float x1, float y1,
     unsigned long color, long justification, bool wrap)
 {
     if (string[0] == 0)
@@ -506,669 +459,7 @@ static void text_bitmap(const s_frame *frame, const wchar_t *string, long font, 
     viewport.y0 = 0;
     viewport.x1 = (short)frame->width;
     viewport.y1 = (short)frame->height;
-    g_guide_text_scope = guide_text_mode() != k_guide_text_setting;
     user_interface_text_render(&data, &viewport);
-    g_guide_text_scope = false;
-}
-
-const int k_hd_atlas_width = 2048;
-const int k_hd_atlas_height = 2048;
-const int k_hd_atlas_entries = 8192;
-const int k_hd_max_pixel_height = 192;
-
-static const s_font_header *sdf_font_header()
-{
-    const s_font_header *header = font_get_header(k_font_title);
-    return header && !strcmp(header->name, "conduit-32") ? header : NULL;
-}
-
-const float k_sdf_nominal_height = 32.0f; // Conduit-32's size label. Its ascent and descent total 45 pixels.
-const int k_sdf_subpixels = 4;
-const int k_sdf_padding = 2;
-const int k_sdf_source_width = 256, k_sdf_source_height = 64; // font cache limits
-const int k_sdf_grid_width = (k_sdf_source_width + 2 * k_sdf_padding) * k_sdf_subpixels;
-const int k_sdf_grid_height = (k_sdf_source_height + 2 * k_sdf_padding) * k_sdf_subpixels;
-const float k_sdf_far = 1.0e9f;
-
-static float clamp(float value, float low, float high);
-
-static float bilinear(float a, float b, float c, float d, float x, float y)
-{
-    const float top = a + (b - a) * x, bottom = c + (d - c) * x;
-    return top + (bottom - top) * y;
-}
-
-static float sdf_source_alpha(const unsigned short *pixels, int width, int height, int x, int y)
-{
-    return x >= 0 && x < width && y >= 0 && y < height ? (pixels[y * width + x] >> 12) / 15.0f : 0.0f;
-}
-
-// Find the nearest 0.5-alpha crossing along a grid line. Interpolating between coverage samples
-// places each site at a fractional coordinate even on the 4x grid.
-static void sdf_seed_line(const float *alpha, float *distance, int count, int stride)
-{
-    for (int step = 1; step >= -1; step -= 2) {
-        float site = -k_sdf_far;
-        for (int i = step > 0 ? 0 : count - 1; i >= 0 && i < count; i += step) {
-            const int j = i - step;
-            const float a = alpha[i * stride];
-            if (j >= 0 && j < count) {
-                const float b = alpha[j * stride];
-                if ((a >= 0.5f) != (b >= 0.5f))
-                    site = j + step * (0.5f - b) / (a - b);
-            }
-            const float delta = i - site;
-            const float squared = site == -k_sdf_far ? k_sdf_far : delta * delta;
-            float &value = distance[i * stride];
-            if (step > 0 || squared < value)
-                value = squared;
-        }
-    }
-}
-
-// Felzenszwalb-Huttenlocher squared EDT. Each input supplies the squared distance along the first
-// axis, and the lower envelope adds the squared distance along the perpendicular axis.
-static void sdf_transform_line(float *distance, int count, int stride)
-{
-    float cost[k_sdf_grid_width], boundary[k_sdf_grid_width];
-    int site[k_sdf_grid_width];
-    int last = -1;
-    for (int i = 0; i < count; i++) {
-        const float value = distance[i * stride];
-        if (value == k_sdf_far)
-            continue;
-        float cut = -k_sdf_far;
-        while (last >= 0) {
-            const int previous = site[last];
-            cut = (value - cost[last]) / (2 * (i - previous)) + (i + previous) * 0.5f;
-            if (cut > boundary[last])
-                break;
-            last--;
-        }
-        last++;
-        site[last] = i;
-        cost[last] = value;
-        boundary[last] = last == 0 ? -k_sdf_far : cut;
-    }
-    if (last < 0)
-        return;
-    for (int i = 0, nearest = 0; i < count; i++) {
-        while (nearest < last && boundary[nearest + 1] < i)
-            nearest++;
-        const int delta = i - site[nearest];
-        distance[i * stride] = cost[nearest] + delta * delta;
-    }
-}
-
-// Smooth out the disc bitmap's quantized diagonals over one source pixel. Filtering the field
-// before rasterization keeps the final antialiasing width independent of the output size.
-static void sdf_smooth_line(const float *source, float *dest, int count, int stride)
-{
-    for (int i = 0; i < count; i++) {
-        float total = 0.0f;
-        for (int k = -k_sdf_subpixels; k <= k_sdf_subpixels; k++) {
-            const int sample = i + k < 0 ? 0 : i + k >= count ? count - 1 : i + k;
-            const int weight = k_sdf_subpixels + 1 - abs(k);
-            total += source[sample * stride] * weight;
-        }
-        dest[i * stride] = total / ((k_sdf_subpixels + 1) * (k_sdf_subpixels + 1));
-    }
-}
-
-static bool sdf_glyph(uint32_t pixel_height, uint32_t codepoint, s_port_hd_glyph *glyph,
-    float *advance, uint8_t *coverage, size_t capacity)
-{
-    static unsigned short pixels[k_sdf_source_width * k_sdf_source_height];
-    int width, height, origin_x, origin_y;
-    const float scale = pixel_height / k_sdf_nominal_height;
-    {
-        // The cache owns the packed bytes. Decode into scratch space while its lock is held.
-        c_font_cache cache;
-        const utf32 character = { (long)codepoint };
-        const e_font_id font = (e_font_id)k_font_title;
-        const s_font_character *source = NULL;
-        if (!cache.get_character(font, character, true, NULL, NULL, &source) || !source)
-            return false;
-        width = source->width;
-        height = source->height;
-        if (width <= 0 || width > k_sdf_source_width || height <= 0 || height > k_sdf_source_height ||
-            !cache.get_pixels(font, character, source, pixels))
-            return false;
-        origin_x = source->bearing;
-        origin_y = source->top;
-        // The disc's stored advance starts at the bitmap origin.
-        *advance = (source->advance + origin_x) * scale;
-    }
-    *glyph = {};
-    int left = width, top = height, right = 0, bottom = 0;
-    for (int y = 0; y < height; y++)
-        for (int x = 0; x < width; x++) {
-            if (!(pixels[y * width + x] >> 12))
-                continue;
-            if (x < left) left = x;
-            if (y < top) top = y;
-            if (x >= right) right = x + 1;
-            if (y >= bottom) bottom = y + 1;
-        }
-    if (left >= right)
-        return true; // A space has an advance and no atlas tile.
-    left -= k_sdf_padding;
-    top -= k_sdf_padding;
-    right += k_sdf_padding;
-    bottom += k_sdf_padding;
-
-    const int grid_width = (right - left) * k_sdf_subpixels;
-    const int grid_height = (bottom - top) * k_sdf_subpixels;
-    static float alpha[k_sdf_grid_width * k_sdf_grid_height];
-    static float horizontal[k_sdf_grid_width * k_sdf_grid_height];
-    static float vertical[k_sdf_grid_width * k_sdf_grid_height];
-    for (int y = 0; y < grid_height; y++) {
-        const float sy = top + (y + 0.5f) / k_sdf_subpixels - 0.5f;
-        const int iy = (int)floorf(sy);
-        for (int x = 0; x < grid_width; x++) {
-            const float sx = left + (x + 0.5f) / k_sdf_subpixels - 0.5f;
-            const int ix = (int)floorf(sx);
-            alpha[y * grid_width + x] = bilinear(sdf_source_alpha(pixels, width, height, ix, iy),
-                sdf_source_alpha(pixels, width, height, ix + 1, iy),
-                sdf_source_alpha(pixels, width, height, ix, iy + 1),
-                sdf_source_alpha(pixels, width, height, ix + 1, iy + 1), sx - ix, sy - iy);
-        }
-    }
-    for (int y = 0; y < grid_height; y++)
-        sdf_seed_line(alpha + y * grid_width, horizontal + y * grid_width, grid_width, 1);
-    for (int x = 0; x < grid_width; x++)
-        sdf_seed_line(alpha + x, vertical + x, grid_height, grid_width);
-    for (int x = 0; x < grid_width; x++)
-        sdf_transform_line(horizontal + x, grid_height, grid_width);
-    for (int y = 0; y < grid_height; y++)
-        sdf_transform_line(vertical + y * grid_width, grid_width, 1);
-    const bool has_contour = horizontal[0] < k_sdf_far || vertical[0] < k_sdf_far;
-    const float screen_distance = scale / k_sdf_subpixels;
-    if (has_contour) {
-        for (int i = 0; i < grid_width * grid_height; i++) {
-            const float squared = horizontal[i] < vertical[i] ? horizontal[i] : vertical[i];
-            const float distance = sqrtf(squared) * screen_distance;
-            alpha[i] = alpha[i] >= 0.5f ? distance : -distance;
-        }
-        for (int y = 0; y < grid_height; y++)
-            sdf_smooth_line(alpha + y * grid_width, horizontal + y * grid_width, grid_width, 1);
-        for (int x = 0; x < grid_width; x++)
-            sdf_smooth_line(horizontal + x, alpha + x, grid_height, grid_width);
-    }
-
-    const int x0 = (int)floorf((left + origin_x) * scale), x1 = (int)ceilf((right + origin_x) * scale);
-    const int y0 = (int)floorf((top - origin_y) * scale), y1 = (int)ceilf((bottom - origin_y) * scale);
-    glyph->width = x1 - x0;
-    glyph->height = y1 - y0;
-    glyph->bearing_x = x0;
-    glyph->bearing_y = -y0;
-    if ((size_t)glyph->width * glyph->height > capacity)
-        return false;
-    for (int y = 0; y < glyph->height; y++) {
-        const float sy = clamp((y0 + y + 0.5f) / screen_distance + (origin_y - top) * k_sdf_subpixels - 0.5f,
-            0.0f, (float)(grid_height - 2));
-        const int iy = (int)sy;
-        for (int x = 0; x < glyph->width; x++) {
-            const float sx = clamp((x0 + x + 0.5f) / screen_distance - (left + origin_x) * k_sdf_subpixels - 0.5f,
-                0.0f, (float)(grid_width - 2));
-            const int ix = (int)sx;
-            const float *cell = alpha + iy * grid_width + ix;
-            const float sample = bilinear(cell[0], cell[1], cell[grid_width], cell[grid_width + 1], sx - ix, sy - iy);
-            // Offset by a fraction of a source pixel to retain thin strokes after smoothing.
-            const float opacity = has_contour ? clamp(0.5f + (sample + 0.10f * scale) / 1.2f, 0.0f, 1.0f) : sample;
-            coverage[y * glyph->width + x] = (uint8_t)(opacity * 255.0f + 0.5f);
-        }
-    }
-    return true;
-}
-
-struct s_hd_atlas_glyph
-{
-    uint64_t key;
-    s_port_hd_glyph glyph;
-    float advance; // an SDF glyph's, for the Guide's own text
-    int x, y;
-    bool missing;
-};
-
-struct s_hd_atlas
-{
-    IDirect3DDevice9 *device;
-    IDirect3DTexture9 *texture;
-    int x, y, row_height;
-    bool full;
-    bool reported_failure;
-    unsigned long failed_at; // GetTickCount of the last failed allocation; 0 when none
-    s_hd_atlas_glyph entries[k_hd_atlas_entries];
-};
-
-static s_hd_atlas g_hd_atlas, g_sdf_atlas;
-
-// A failed atlas allocation waits this long before the next try. Texture memory has to sit below 4 GB (the fetch
-// constants hold 32-bit addresses), and finding no 16 MB gap there walks the whole range with VirtualQuery: retried
-// for every glyph, that cost whole frames.
-const unsigned long k_hd_atlas_retry_milliseconds = 10000;
-
-// The HD atlas holds coverage the way the game's own glyph cache does (_bitmap_format_a4r4g4b4_font, every channel
-// GPUSIGN_GAMMA): fetching degammas it, so text blends into the gamma render target as the game's own text does. The SDF
-// atlas holds distances, read as they are.
-const D3DFORMAT k_hd_atlas_format = (D3DFORMAT)(D3DFMT_A8R8G8B8 | 0x1fe00);
-
-static bool create_hd_atlas_texture(s_hd_atlas &atlas, const char *name)
-{
-    if (atlas.texture)
-        return true;
-    const unsigned long now = GetTickCount();
-    if (atlas.failed_at != 0 && now - atlas.failed_at < k_hd_atlas_retry_milliseconds)
-        return false;
-    atlas.texture = static_cast<IDirect3DTexture9 *>(D3DDevice_CreateTexture(k_hd_atlas_width, k_hd_atlas_height,
-        1, 1, 0, &atlas == &g_hd_atlas ? k_hd_atlas_format : D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DRTYPE_TEXTURE));
-    if (atlas.texture) {
-        atlas.failed_at = 0;
-        return true;
-    }
-    atlas.failed_at = now ? now : 1;
-    if (!atlas.reported_failure) {
-        atlas.reported_failure = true;
-        port_write_error(name[0] == 'S'
-            ? "port: HD text: no room below 4 GB for the 16 MB SDF glyph atlas; the Guide uses the game's font\n"
-            : "port: HD text: no room below 4 GB for the 16 MB HD glyph atlas; menus use the game's font\n");
-    }
-    return false;
-}
-
-static bool prepare_hd_atlas(s_hd_atlas &atlas)
-{
-    IDirect3DDevice9 *device = c_rasterizer::get_device();
-    if (!create_hd_atlas_texture(atlas, &atlas == &g_sdf_atlas ? "SDF" : "HD"))
-        return false;
-    if (atlas.device != device || atlas.full) {
-        // The port's texture allocation is device-independent. Reset packing and upload fresh
-        // tiles on demand, including after the backend device changes.
-        atlas.device = device;
-        atlas.x = atlas.y = atlas.row_height = 0;
-        atlas.full = false;
-        memset(atlas.entries, 0, sizeof(atlas.entries));
-    }
-    return true;
-}
-
-// The cache entry for `key`: *found says it already holds the key, otherwise it is a free entry to fill. NULL when
-// the atlas is full.
-static s_hd_atlas_glyph *hd_atlas_entry(s_hd_atlas &atlas, uint64_t key, bool *found)
-{
-    const uint32_t start = (uint32_t)((key * 0x9e3779b97f4a7c15ull) >> 40);
-    s_hd_atlas_glyph *entry = NULL;
-    *found = false;
-    for (uint32_t i = 0; i < k_hd_atlas_entries; i++) {
-        s_hd_atlas_glyph &candidate = atlas.entries[(start + i) % k_hd_atlas_entries];
-        if (candidate.key == key) {
-            *found = true;
-            return &candidate;
-        }
-        if (candidate.key == 0) {
-            entry = &candidate;
-            break;
-        }
-    }
-    if (!entry)
-        atlas.full = true;
-    return atlas.full ? NULL : entry;
-}
-
-// Packs a width x height tile, which includes its one texel transparent border, and locks the atlas to fill it.
-// Returns the locked texels with *x, *y at the tile's corner; NULL when it does not fit. The caller unlocks.
-static uint32_t *hd_atlas_place(s_hd_atlas &atlas, int width, int height, int *x, int *y, unsigned int *pitch)
-{
-    if (width > k_hd_atlas_width || height > k_hd_atlas_height)
-        return NULL;
-    if (atlas.x + width > k_hd_atlas_width) {
-        atlas.x = 0;
-        atlas.y += atlas.row_height;
-        atlas.row_height = 0;
-    }
-    if (atlas.y + height > k_hd_atlas_height) {
-        // Keep cached entries valid until this frame finishes.
-        atlas.full = true;
-        return NULL;
-    }
-    D3DLOCKED_RECT lock = {};
-    atlas.texture->LockRect(0, &lock, NULL, 0);
-    if (!lock.pBits || lock.Pitch < k_hd_atlas_width * (int)sizeof(uint32_t)) {
-        atlas.texture->UnlockRect(0);
-        return NULL;
-    }
-    *x = atlas.x;
-    *y = atlas.y;
-    *pitch = lock.Pitch / sizeof(uint32_t);
-    atlas.x += width;
-    if (height > atlas.row_height)
-        atlas.row_height = height;
-    return static_cast<uint32_t *>(lock.pBits);
-}
-
-// A text glyph's key: its family, codepoint, size in 64ths of a pixel per em and pen phase.
-static uint64_t hd_glyph_key(e_port_hd_font_family family, uint32_t ppem_x64, uint32_t ppem_y64, uint32_t phase,
-    uint32_t codepoint)
-{
-    return (uint64_t)(family + 1) << 56 | (uint64_t)phase << 48 | (uint64_t)ppem_x64 << 32 | (uint64_t)ppem_y64 << 16 |
-        codepoint;
-}
-
-static const s_hd_atlas_glyph *hd_atlas_glyph(s_hd_atlas &atlas, bool sdf, e_port_hd_font_family family,
-    uint32_t ppem_x64, uint32_t ppem_y64, uint32_t phase, uint32_t codepoint)
-{
-    // Sizes up to 192 pixels per em and BMP codepoints.
-    const uint64_t key = hd_glyph_key(family, ppem_x64, ppem_y64, phase, codepoint);
-    bool found;
-    s_hd_atlas_glyph *entry = hd_atlas_entry(atlas, key, &found);
-    if (!entry || found)
-        return entry && !entry->missing ? entry : NULL;
-
-    static uint8_t coverage[4 * k_hd_max_pixel_height * k_hd_max_pixel_height];
-    s_port_hd_glyph glyph;
-    float advance = 0.0f;
-    if (sdf ? !sdf_glyph(ppem_y64 / 64, codepoint, &glyph, &advance, coverage, sizeof(coverage))
-            : !port_hd_font_render(family, ppem_x64 / 64.0f, ppem_y64 / 64.0f, (float)phase / k_port_hd_pen_phases,
-                  codepoint, &glyph, coverage, sizeof(coverage))) {
-        entry->key = key;
-        entry->missing = true;
-        return NULL;
-    }
-    if (glyph.width > 0 && glyph.height > 0) {
-        const int width = glyph.width + 2, height = glyph.height + 2;
-        int tile_x, tile_y;
-        unsigned int pitch;
-        uint32_t *dest = hd_atlas_place(atlas, width, height, &tile_x, &tile_y, &pitch);
-        if (!dest)
-            return NULL;
-        for (int y = 0; y < height; y++)
-            for (int x = 0; x < width; x++) {
-                const uint32_t alpha = x > 0 && x < width - 1 && y > 0 && y < height - 1
-                    ? coverage[(y - 1) * glyph.width + x - 1] : 0;
-                dest[XGAddress2DTiledOffset(tile_x + x, tile_y + y, pitch, sizeof(*dest))] = (alpha << 24) | 0x00ffffffu;
-            }
-        atlas.texture->UnlockRect(0);
-        entry->x = tile_x + 1;
-        entry->y = tile_y + 1;
-    }
-    entry->key = key;
-    entry->glyph = glyph;
-    entry->advance = advance;
-    return entry;
-}
-
-// A keyboard and mouse prompt (keycap.h) at an exact pixel size: port/tools/keycaps/generate_keycap.py's design drawn
-// at the screen's resolution, a frame in the menus' blue over a faint fill of it with the key's name in capitals in
-// Conduit (ODST Reloaded's keys, in Halo 3's colour).
-const int k_keycap_max_width = 1023;
-const int k_keycap_max_legend = 16;
-// Halo 3's menu blue: it shows as the menu items' (147, 175, 211) on screen, through the text's tint (measured on a
-// 1280x720 frame). generate_keycap.py's COLOR is the nearest the baked fallback's 4-bit channels hold.
-const float k_keycap_color[3] = { 0xa3 / 255.0f, 0xc3 / 255.0f, 0xdc / 255.0f };
-const float k_keycap_cap_height = 0.5f;    // of the key's height (14 of 28)
-const float k_keycap_frame = 0.025f;       // of the key's height, at least a pixel
-const float k_keycap_fill_opacity = 0.2f;
-const float k_conduit_cap_height = 0.849f; // of an em (halo3.otf's OS/2 cap height)
-
-static unsigned int keycap_legend_character(char c)
-{
-    return (unsigned char)(c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c);
-}
-
-// The coverage of a legend glyph whose pen is at `pen` pixels, and its left edge's whole pixel.
-static bool keycap_legend_glyph(float ppem, float pen, unsigned int character, s_port_hd_glyph *glyph, int *left,
-    uint8_t *coverage, uint32_t capacity)
-{
-    const float whole = floorf(pen);
-    const int phase = (int)((pen - whole) * k_port_hd_pen_phases + 0.5f);
-    if (!port_hd_font_render(PORT_HD_FONT_CONDUIT, ppem, ppem, (float)phase / k_port_hd_pen_phases, character, glyph,
-            coverage, capacity))
-        return false;
-    *left = (int)whole + glyph->bearing_x;
-    return glyph->width > 0 && glyph->height > 0;
-}
-
-static const s_hd_atlas_glyph *hd_atlas_keycap(s_hd_atlas &atlas, unsigned int character, int width, int height)
-{
-    const char *label = port_keycap_label(character);
-    if (!label || width <= 0 || width > k_keycap_max_width || height <= 0 || height > k_hd_max_pixel_height)
-        return NULL;
-    // Text glyph keys keep their family, from 1, in the top byte. Every color of a key looks the same.
-    const uint64_t key = 0xffull << 56 | ((uint64_t)height << 20) | ((uint64_t)width << 10) |
-        ((character - k_keycap_first) % k_keycap_stride);
-    bool found;
-    s_hd_atlas_glyph *entry = hd_atlas_entry(atlas, key, &found);
-    if (!entry || found)
-        return entry;
-
-    // The legend spaced as the menus' text is, its ink centered on the key and its cap height centered on the key.
-    static uint8_t legend[k_keycap_max_width * k_hd_max_pixel_height];
-    static uint8_t coverage[4 * k_hd_max_pixel_height * k_hd_max_pixel_height];
-    memset(legend, 0, (size_t)width * height);
-    const float cap = height * k_keycap_cap_height;
-    const float ppem = cap / k_conduit_cap_height;
-    float pens[k_keycap_max_legend];
-    int count = 0, left = width, right = 0;
-    float pen = 0.0f;
-    for (const char *c = label; *c && count < k_keycap_max_legend; c++, count++) {
-        const unsigned int code = keycap_legend_character(*c);
-        if (count > 0)
-            pen += port_hd_font_kerning(PORT_HD_FONT_CONDUIT, keycap_legend_character(c[-1]), code) * ppem;
-        pens[count] = pen;
-        float advance = 0.0f;
-        port_hd_font_advance(PORT_HD_FONT_CONDUIT, code, &advance);
-        pen += (advance + k_port_hd_conduit_tracking) * ppem;
-        s_port_hd_glyph glyph;
-        int x;
-        if (keycap_legend_glyph(ppem, pens[count], code, &glyph, &x, coverage, sizeof(coverage))) {
-            left = MIN(left, x);
-            right = MAX(right, x + glyph.width);
-        }
-    }
-    // Whole pixels, so each glyph keeps the phase it was measured at.
-    const int origin = (width - (right - left)) / 2 - left;
-    const int baseline = (int)((height + cap) * 0.5f + 0.5f);
-    for (int i = 0; i < count && left < right; i++) {
-        s_port_hd_glyph glyph;
-        int x;
-        if (!keycap_legend_glyph(ppem, pens[i], keycap_legend_character(label[i]), &glyph, &x, coverage, sizeof(coverage)))
-            continue;
-        for (int y = 0; y < glyph.height; y++) {
-            const int ty = baseline - glyph.bearing_y + y;
-            for (int gx = 0; gx < glyph.width && ty >= 0 && ty < height; gx++) {
-                const int tx = origin + x + gx;
-                if (tx >= 0 && tx < width)
-                    legend[ty * width + tx] = MAX(legend[ty * width + tx], coverage[y * glyph.width + gx]);
-            }
-        }
-    }
-
-    int tile_x, tile_y;
-    unsigned int pitch;
-    uint32_t *dest = hd_atlas_place(atlas, width + 2, height + 2, &tile_x, &tile_y, &pitch);
-    if (!dest)
-        return NULL;
-    const float frame = MAX(1.0f, height * k_keycap_frame);
-    const uint32_t color = (uint32_t)(k_keycap_color[0] * 255.0f + 0.5f) << 16 |
-        (uint32_t)(k_keycap_color[1] * 255.0f + 0.5f) << 8 | (uint32_t)(k_keycap_color[2] * 255.0f + 0.5f);
-    for (int y = 0; y < height + 2; y++)
-        for (int x = 0; x < width + 2; x++) {
-            float alpha = 0.0f;
-            if (x > 0 && x <= width && y > 0 && y <= height) {
-                // The share of the texel inside the frame, then the frame over the fill under the legend.
-                const float fill_x = MIN(x - frame, width - frame - (x - 1));
-                const float fill_y = MIN(y - frame, height - frame - (y - 1));
-                const float fill = clamp(fill_x, 0.0f, 1.0f) * clamp(fill_y, 0.0f, 1.0f);
-                const float ink = legend[(y - 1) * width + x - 1] / 255.0f;
-                alpha = ink + (1.0f - ink) * (1.0f - fill + fill * k_keycap_fill_opacity);
-            }
-            // The transparent border keeps the key's color, so filtering never darkens its edge.
-            dest[XGAddress2DTiledOffset(tile_x + x, tile_y + y, pitch, sizeof(*dest))] =
-                ((uint32_t)(alpha * 255.0f + 0.5f) << 24) | color;
-        }
-    atlas.texture->UnlockRect(0);
-    entry->key = key;
-    entry->x = tile_x + 1;
-    entry->y = tile_y + 1;
-    entry->glyph.width = width;
-    entry->glyph.height = height;
-    return entry;
-}
-
-static void draw_sdf_glyph(const s_frame *frame, const s_hd_atlas_glyph &entry, float x, float baseline,
-    const real_rectangle2d &bounds, unsigned long color)
-{
-    const float left = x + entry.glyph.bearing_x, top = baseline - entry.glyph.bearing_y;
-    const float right = left + entry.glyph.width, bottom = top + entry.glyph.height;
-    const float x0 = left < bounds.x0 ? bounds.x0 : left, x1 = right > bounds.x1 ? bounds.x1 : right;
-    const float y0 = top < bounds.y0 ? bounds.y0 : top, y1 = bottom > bounds.y1 ? bounds.y1 : bottom;
-    if (x0 >= x1 || y0 >= y1)
-        return;
-    const float u0 = (entry.x + x0 - left) / k_hd_atlas_width, u1 = (entry.x + x1 - left) / k_hd_atlas_width;
-    const float v0 = (entry.y + y0 - top) / k_hd_atlas_height, v1 = (entry.y + y1 - top) / k_hd_atlas_height;
-    const float xs[] = { x0, x1, x1, x0 }, ys[] = { y0, y0, y1, y1 };
-    const float us[] = { u0, u1, u1, u0 }, vs[] = { v0, v0, v1, v1 };
-    const unsigned long colors[] = { color, color, color, color };
-    screen_quad(frame, c_rasterizer_texture_ref(g_sdf_atlas.texture), xs, ys, us, vs, colors, true);
-}
-
-struct s_hd_character
-{
-    wchar_t code;
-    float advance;
-    const s_hd_atlas_glyph *entry;
-};
-
-static bool layout_sdf_text(const s_frame *frame, const wchar_t *string, long font, float wrap_width,
-    float *width, float *height, const real_rectangle2d *bounds, unsigned long color, long justification)
-{
-    *width = *height = 0.0f;
-    const int authored_px = font == k_font_title ? 32 : font == k_font_heading ? 23 : font == k_font_body ? 18 : 16;
-    const float scaled_px = authored_px * frame->scale + 0.5f;
-    const uint32_t pixel_height = scaled_px < 1.0f ? 1u
-        : scaled_px > k_hd_max_pixel_height ? k_hd_max_pixel_height : (uint32_t)scaled_px;
-    const s_font_header *header = sdf_font_header();
-    if (!header)
-        return false;
-    const float scale = pixel_height / k_sdf_nominal_height;
-    const float ascender = header->ascending_height * scale;
-    const float descender = -header->descending_height * scale;
-    const float line_height = ascender - descender + header->leading_height * scale;
-    // Keep the line spacing used by the Guide's body and hint boxes, with the face's baseline metrics.
-    const float line = font == k_font_body ? k_line_body * frame->scale
-        : font == k_font_small ? k_line_small * frame->scale : line_height;
-    const float baseline = (line + ascender + descender) * 0.5f;
-    static s_hd_character characters[GUIDE_TEXT];
-    int count = 0;
-    for (; *string && count < GUIDE_TEXT - 1; string++) {
-        const wchar_t code = *string;
-        if (code == '|' && string[1] == '|')
-            string++; // to_wide escapes literal pipes for the bitmap path.
-        s_hd_character &character = characters[count++];
-        character = { code, 0.0f, NULL };
-        if (code == '\r' || code == '\n')
-            continue;
-        if ((code >= 0xe100 && code <= 0xe1ff) ||
-            (code >= k_keycap_first && code < k_keycap_first + k_keycap_stride * k_keycap_color_count)) {
-            const wchar_t button[] = { code, 0 };
-            float button_height;
-            measure_bitmap(frame, button, font, 0.0f, &character.advance, &button_height);
-            character.advance *= frame->scale;
-        } else {
-            character.entry = hd_atlas_glyph(g_sdf_atlas, true, PORT_HD_FONT_CONDUIT, pixel_height * 64,
-                pixel_height * 64, 0, code);
-            if (!character.entry)
-                return false;
-            character.advance = character.entry->advance;
-        }
-    }
-
-    const float shadow = (float)floor(0.65f * frame->scale + 0.5f);
-    const unsigned long shadow_color = (((k_text_shadow >> 24) * (color >> 24)) / 255) << 24;
-    int start = 0;
-    while (start < count) {
-        int end = start, next = start, space = -1;
-        float advance = 0.0f, space_advance = 0.0f;
-        for (; end < count; end++) {
-            const s_hd_character &character = characters[end];
-            if (character.code == '\r' || character.code == '\n')
-                break;
-            if (character.code == ' ' && (end == start || characters[end - 1].code != ' ')) {
-                space = end;
-                space_advance = advance;
-            }
-            if (wrap_width > 0 && end > start && advance + character.advance > wrap_width)
-                break;
-            advance += character.advance;
-        }
-        next = end;
-        if (end < count) {
-            if (characters[end].code == '\r' || characters[end].code == '\n') {
-                next++;
-            } else {
-                if (space > start) {
-                    end = next = space;
-                    advance = space_advance;
-                }
-                while (next < count && characters[next].code == ' ')
-                    next++;
-            }
-        }
-        if (advance > *width)
-            *width = advance;
-
-        if (bounds && bounds->y0 + *height < bounds->y1) {
-            const float top = bounds->y0 + *height;
-            const float y = (float)floor(top + baseline + 0.5f);
-            float left = bounds->x0;
-            if (justification == _text_justification_right)
-                left = bounds->x1 - advance;
-            else if (justification == _text_justification_center)
-                left = (bounds->x0 + bounds->x1 - advance) * 0.5f;
-            left = (float)floor(left + 0.5f);
-            for (int pass = 0; pass < 2; pass++) {
-                float x = left;
-                for (int i = start; i < end; i++) {
-                    const s_hd_character &character = characters[i];
-                    if (character.entry) {
-                        const float glyph_x = floorf(x + 0.5f);
-                        draw_sdf_glyph(frame, *character.entry, glyph_x + (pass == 0 ? shadow : 0.0f),
-                            y + (pass == 0 ? shadow : 0.0f), *bounds, pass == 0 ? shadow_color : color);
-                    } else if (pass == 1 && character.advance > 0.0f) {
-                        const wchar_t button[] = { character.code, 0 };
-                        const float x0 = (x - frame->x) / frame->scale;
-                        const float y0 = (top - frame->y) / frame->scale;
-                        const float right = x + character.advance + frame->scale;
-                        text_bitmap(frame, button, font, x0, y0,
-                            ((right < bounds->x1 ? right : bounds->x1) - frame->x) / frame->scale,
-                            (bounds->y1 - frame->y) / frame->scale, color, _text_justification_left, false);
-                    }
-                    x += character.advance;
-                }
-            }
-        }
-        *height += line;
-        start = next;
-    }
-    return true;
-}
-
-static void text(const s_frame *frame, const wchar_t *string, long font, float x0, float y0, float x1, float y1,
-    unsigned long color, long justification, bool wrap)
-{
-    if (frame->sdf_text && x1 > x0 && y1 > y0) {
-        real_rectangle2d bounds;
-        bounds.x0 = fx(frame, x0);
-        bounds.y0 = fy(frame, y0);
-        bounds.x1 = fx(frame, x1);
-        bounds.y1 = fy(frame, y1);
-        float width, height;
-        if (layout_sdf_text(frame, string, font, wrap ? bounds.x1 - bounds.x0 : 0.0f, &width, &height,
-                           &bounds, color, justification))
-            return;
-    }
-    text_bitmap(frame, string, font, x0, y0, x1, y1, color, justification, wrap);
 }
 
 // One line, cut with "..." to fit; returns the width drawn.
@@ -2448,80 +1739,6 @@ static bool tag_resources_render_ready()
 
 } // namespace
 
-bool port_menu_hd_text_enabled()
-{
-    return port_config_hd_text() != 0;
-}
-
-bool port_ui_hd_text_enabled()
-{
-    if (g_guide_text_scope)
-        return guide_text_mode() == k_guide_text_hd;
-    return port_menu_hd_text_enabled();
-}
-
-bool port_ui_hd_text_prepare_atlas()
-{
-    return port_hd_font_available() && prepare_hd_atlas(g_hd_atlas);
-}
-
-void port_ui_hd_text_reserve_atlases()
-{
-    // At shell start, before maps fill the memory below 4 GB; drawing packs glyphs in later.
-    create_hd_atlas_texture(g_hd_atlas, "HD");
-    create_hd_atlas_texture(g_sdf_atlas, "SDF");
-}
-
-unsigned int port_ui_hd_text_codepoint(e_port_hd_font_family family, int strike_size, unsigned int codepoint)
-{
-    (void)family;
-    (void)strike_size;
-    return codepoint;
-}
-
-D3DTexture *port_ui_hd_text_glyph(e_port_hd_font_family family, int strike_size, float ppem_x, float ppem_y, int phase,
-    unsigned int codepoint, s_port_ui_hd_glyph *out_glyph, real_rectangle2d *uv)
-{
-    const uint32_t ppem_x64 = (uint32_t)(ppem_x * 64.0f + 0.5f), ppem_y64 = (uint32_t)(ppem_y * 64.0f + 0.5f);
-    if (!g_hd_atlas.texture || !ppem_x64 || !ppem_y64 || ppem_x64 > k_hd_max_pixel_height * 64 ||
-        ppem_y64 > k_hd_max_pixel_height * 64 || codepoint > 0xffffu || phase < 0 || phase >= k_port_hd_pen_phases)
-        return NULL;
-    const s_hd_atlas_glyph *entry = hd_atlas_glyph(g_hd_atlas, false, family, ppem_x64, ppem_y64, (uint32_t)phase,
-        port_ui_hd_text_codepoint(family, strike_size, codepoint));
-    if (!entry || !entry->glyph.width || !entry->glyph.height)
-        return NULL;
-
-    out_glyph->width = entry->glyph.width;
-    out_glyph->height = entry->glyph.height;
-    out_glyph->bearing_x = entry->glyph.bearing_x;
-    out_glyph->bearing_y = entry->glyph.bearing_y;
-    uv->x0 = (float)entry->x / k_hd_atlas_width;
-    uv->x1 = (float)(entry->x + entry->glyph.width) / k_hd_atlas_width;
-    uv->y0 = (float)entry->y / k_hd_atlas_height;
-    uv->y1 = (float)(entry->y + entry->glyph.height) / k_hd_atlas_height;
-    return g_hd_atlas.texture;
-}
-
-void port_ui_hd_atlas_texels(const real_rectangle2d *uv, float *width, float *height)
-{
-    *width = (uv->x1 - uv->x0) * k_hd_atlas_width;
-    *height = (uv->y1 - uv->y0) * k_hd_atlas_height;
-}
-
-D3DTexture *port_ui_hd_keycap_glyph(unsigned int character, unsigned int width, unsigned int height, real_rectangle2d *uv)
-{
-    if (!g_hd_atlas.texture)
-        return NULL;
-    const s_hd_atlas_glyph *entry = hd_atlas_keycap(g_hd_atlas, character, (int)width, (int)height);
-    if (!entry)
-        return NULL;
-    uv->x0 = (float)entry->x / k_hd_atlas_width;
-    uv->x1 = (float)(entry->x + entry->glyph.width) / k_hd_atlas_width;
-    uv->y0 = (float)entry->y / k_hd_atlas_height;
-    uv->y1 = (float)(entry->y + entry->glyph.height) / k_hd_atlas_height;
-    return g_hd_atlas.texture;
-}
-
 // ---- Game Controls' view switch and keyboard map (controls_map.h) ----
 
 namespace {
@@ -3260,7 +2477,6 @@ extern "C" void guide_ingame_ui_render(void)
     frame.scale = scale_x < scale_y ? scale_x : scale_y;
     frame.x = (frame.width - k_authored_width * frame.scale) * 0.5f;
     frame.y = (frame.height - k_authored_height * frame.scale) * 0.5f;
-    frame.sdf_text = guide_text_mode() == k_guide_text_sdf && sdf_font_header() && prepare_hd_atlas(g_sdf_atlas);
     {
         // a draw string scales its glyphs by the display's glyph scale itself (1 at 1152x640; at a custom resolution the
         // UI's own authored -> render scale, the same fit as frame.scale): text takes the rest of frame.scale

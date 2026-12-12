@@ -24,8 +24,8 @@
 //           --dry-run          check everything and say what would happen; publish nothing
 // Environment: HALO3_BETA_REPO (where the beta builds go; default the public repository),
 //              HALO3_PUBLIC_REPO (default madebyjordan/halo-3-reloaded),
-//              HALO3_OLD_BETA_REPO (default madebyjordan/halo-3-reloaded-beta: the private repository the betas went
-//              to while they needed an access code; its builds still count when the next number is chosen)
+//              HALO3_OLD_BETA_REPO (default none: another repository whose builds also count when the next number
+//              is chosen; the old private beta repository is no longer read since 2026-12-11)
 //
 // Versions: a beta build is vX.Y.Z-<line>.N. A launcher that follows the line takes every newer N; it goes back to
 // the releases when release vX.Y.Z (or a later one) is out, because the beta has become that release by then.
@@ -40,7 +40,7 @@ const { spawnSync } = require('child_process');
 
 const PUBLIC_REPO = process.env.HALO3_PUBLIC_REPO || 'madebyjordan/halo-3-reloaded';
 const BETA_REPO = process.env.HALO3_BETA_REPO || PUBLIC_REPO;
-const OLD_BETA_REPO = process.env.HALO3_OLD_BETA_REPO ?? 'madebyjordan/halo-3-reloaded-beta';
+const OLD_BETA_REPO = process.env.HALO3_OLD_BETA_REPO ?? '';
 // Windows (installer and portable zip) and Linux (the AppImage, which updates itself; the .tar.gz is for people who
 // unpack it by hand). The Flatpak is left out: its copies are updated by their store, never to a beta.
 const FILES = ['Halo3-Setup.exe', 'Halo3-Setup.exe.sha256', 'Halo3-Windows-Portable.zip', 'Halo3-Windows-Portable.zip.sha256',

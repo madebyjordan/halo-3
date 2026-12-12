@@ -20,6 +20,7 @@
 // The kernel stops and erases a file's effects when it is closed, so the motors stop when the process ends however it
 // ends; port_input_hardware_shutdown stops them first on an orderly exit.
 #include "../input/port_input.h"
+#include "../input/linux_pad.h"
 #include "../input/rumble_filter.h"
 #include "port_runtime.h"
 
@@ -43,16 +44,17 @@ enum {
     k_axis_lx, k_axis_ly, k_axis_lt, k_axis_rx, k_axis_ry, k_axis_rt, k_axis_hat_x, k_axis_hat_y,
     k_axis_role_count
 };
-// Digital triggers (BTN_TL2 / BTN_TR2) set the trigger axis instead of a button bit.
-#define PORT_JS_DIGITAL_LT 0x10000u
-#define PORT_JS_DIGITAL_RT 0x20000u
-
 // xpad's Xbox 360 order, for a driver that does not answer the map queries.
 static const unsigned short k_xpad_buttons[15] = {
     BTN_SOUTH, BTN_EAST, BTN_NORTH, BTN_WEST, BTN_TL, BTN_TR, BTN_SELECT, BTN_START, BTN_MODE, BTN_THUMBL, BTN_THUMBR,
     BTN_TRIGGER_HAPPY1, BTN_TRIGGER_HAPPY2, BTN_TRIGGER_HAPPY3, BTN_TRIGGER_HAPPY4,
 };
 static const unsigned char k_xpad_axes[8] = { ABS_X, ABS_Y, ABS_Z, ABS_RX, ABS_RY, ABS_RZ, ABS_HAT0X, ABS_HAT0Y };
+// joydev orders the two digital trigger buttons before Create / Options.
+static const unsigned short k_playstation_buttons[] = {
+    BTN_SOUTH, BTN_EAST, BTN_NORTH, BTN_WEST, BTN_TL, BTN_TR, BTN_TL2, BTN_TR2,
+    BTN_SELECT, BTN_START, BTN_MODE, BTN_THUMBL, BTN_THUMBR,
+};
 
 static struct {
     int fd;               // -1: not open
@@ -272,34 +274,46 @@ static int classify_gamepad(int fd, int js_index)
 static void build_maps(unsigned long user)
 {
     const int fd = g_pads[user].fd;
+    char vendor[16] = "", product[16] = "", name[128] = "";
+    read_sysfs_id(g_pads[user].js_index, "vendor", vendor, sizeof(vendor));
+    read_sysfs_id(g_pads[user].js_index, "product", product, sizeof(product));
+    ioctl(fd, JSIOCGNAME(sizeof(name)), name);
+    name[sizeof(name) - 1] = 0;
+    const int playstation = port_linux_playstation(vendor, product, name);
     unsigned char axis_count = 0, button_count = 0;
     unsigned char axis_codes[ABS_CNT];
     unsigned short button_codes[KEY_MAX - BTN_MISC + 1];
-    if (ioctl(fd, JSIOCGAXES, &axis_count) < 0 || ioctl(fd, JSIOCGBUTTONS, &button_count) < 0
-        || ioctl(fd, JSIOCGAXMAP, axis_codes) < 0 || ioctl(fd, JSIOCGBTNMAP, button_codes) < 0) {
+    if (ioctl(fd, JSIOCGAXES, &axis_count) < 0 || ioctl(fd, JSIOCGAXMAP, axis_codes) < 0) {
         axis_count = sizeof(k_xpad_axes);
-        button_count = sizeof(k_xpad_buttons) / sizeof(k_xpad_buttons[0]);
         for (unsigned i = 0; i < axis_count; i++)
             axis_codes[i] = k_xpad_axes[i];
+    }
+    if (ioctl(fd, JSIOCGBUTTONS, &button_count) < 0 || ioctl(fd, JSIOCGBTNMAP, button_codes) < 0) {
+        const unsigned short *fallback = playstation ? k_playstation_buttons : k_xpad_buttons;
+        button_count = (playstation ? sizeof(k_playstation_buttons) : sizeof(k_xpad_buttons)) / sizeof(*fallback);
         for (unsigned i = 0; i < button_count; i++)
-            button_codes[i] = k_xpad_buttons[i];
+            button_codes[i] = fallback[i];
     }
     int has_pedals = 0;
     for (unsigned i = 0; i < axis_count && i < ABS_CNT; i++)
         has_pedals |= axis_codes[i] == ABS_GAS || axis_codes[i] == ABS_BRAKE;
-    for (unsigned i = 0; i < ABS_CNT; i++)
+    int analog_lt = 0, analog_rt = 0;
+    for (unsigned i = 0; i < ABS_CNT; i++) {
         g_pads[user].axis_roles[i] = i < axis_count ? axis_role(axis_codes[i], has_pedals) : k_axis_none;
-    for (unsigned i = 0; i < PORT_JS_BUTTON_MAX; i++)
-        g_pads[user].button_bits[i] = i < button_count ? button_bit(button_codes[i]) : 0;
-    char name[128] = "";
-    ioctl(fd, JSIOCGNAME(sizeof(name)), name);
-    name[sizeof(name) - 1] = 0;
+        analog_lt |= g_pads[user].axis_roles[i] == k_axis_lt;
+        analog_rt |= g_pads[user].axis_roles[i] == k_axis_rt;
+    }
+    for (unsigned i = 0; i < PORT_JS_BUTTON_MAX; i++) {
+        const unsigned bit = i < button_count ? button_bit(button_codes[i]) : 0;
+        g_pads[user].button_bits[i] = playstation ? port_linux_playstation_button(bit, analog_lt, analog_rt) : bit;
+    }
     char line[224] = "port: input: controller ";
     append_uint(line, sizeof(line), (unsigned)user);
     append(line, sizeof(line), " (/dev/input/js");
     append_uint(line, sizeof(line), (unsigned)g_pads[user].js_index);
     append(line, sizeof(line), "): ");
     append(line, sizeof(line), name);
+    if (playstation) append(line, sizeof(line), " (PlayStation layout)");
     append(line, sizeof(line), "\n");
     port_write_error(line);
 }

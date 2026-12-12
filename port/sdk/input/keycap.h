@@ -1,9 +1,9 @@
 // Keyboard and mouse prompt keys ("keycaps"), ported from ODST Reloaded: a menu prompt's key drawn as a square frame
 // in Halo 3's menu blue over a faint fill of it, with the key's name in capitals in Conduit. The text formatter
 // (tu/interfacelibxbox/user_interface_text.cpp) writes one private-use character per key; the font cache
-// (tu/blamlibxbox/font_cache.cpp) lays it out from the baked strikes (keycaps_pack.h, port/tools/keycaps), and with
-// HD Text on the renderer (tu/graphicslibxbox/rasterizer_text.cpp) draws it at the screen's resolution
-// (port_ui_hd_keycap_glyph, port/probe/extra/guide_ingame_ui.cpp).
+// (tu/blamlibxbox/font_cache.cpp) lays it out from the baked strikes (keycaps_pack.h, port/tools/keycaps), and
+// the renderer (tu/graphicslibxbox/rasterizer_text.cpp) draws it at the screen's resolution
+// (port_ui_hd_keycap_glyph, port/probe/extra/hd_text_atlas.cpp).
 #pragma once
 #include "../runtime/port_abi.h"
 
@@ -23,7 +23,7 @@ enum { k_keycap_first = 0xe800, k_keycap_stride = 128 };
 // pack has no key for it (the caller writes the label as text instead).
 PORT_MS_ABI unsigned port_keycap_character(const char *label, enum e_port_keycap_color color);
 // Native s_font_cache_character_metrics immediately followed by packed ARGB4444 pixels: the baked strike nearest
-// `line_height`, which lays the key out and draws it when HD Text is off.
+// `line_height`, used for layout and as a fallback if the font atlas is unavailable.
 PORT_MS_ABI const void *port_keycap_record(unsigned character, int line_height);
 // The binding a keycap character names (0 for any other character). Its key is drawn with the label in capitals.
 PORT_MS_ABI const char *port_keycap_label(unsigned character);

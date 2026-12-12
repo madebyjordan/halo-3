@@ -27,6 +27,9 @@
 #include <string.h>
 #include "game/hopper_configuration.h"
 #include "networking/logic/life_cycle/life_cycle_state_transition_types.h"
+#if !defined(_XBOX) || defined(__clang__)
+#include "networking/logic/port_matchmaking_search.h"
+#endif
 #include "networking/logic/logic_matchmaking_composition.h"
 #include "networking/logic/logic_matchmaking_composition_data_types.h"
 #include "networking/logic/logic_matchmaking_seeker_search_types.h"
@@ -147,6 +150,10 @@ void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::update_leav
         if (flags.test(6) && !flags.test(4)) {
             long seconds = find_assemble_network_time_since(leaving_start_time) / 1000;
             if (seconds >= g_network_configuration.stream_period) {
+#if !defined(_XBOX) || defined(__clang__)
+                if (port_bots_matchmaking_fill_pending(m_manager->m_group_session))
+                    return;
+#endif
                 network_session_request_parameter_set_value(
                     &m_manager->m_active_squad_session->get_session_parameters()->m_parameters.matchmaking_messaging, 1);
                 squad_session_host_abort_matchmaking();
@@ -221,7 +228,8 @@ void c_life_cycle_state_handler_matchmaking_find_and_assemble_match::update_gath
         join->join_queue_mode = _network_join_process_queued_group_joins;
     }
 #if !defined(_XBOX) || defined(__clang__)
-    port_bots_matchmaking_find_update(group, squad, find_assemble_network_time_since(m_time));
+    if (!flags.test(4) && !flags.test(5) && !join->join_queue_entry_count)
+        port_bots_matchmaking_find_update(group, squad, port_matchmaking_search_elapsed_ms());
 #endif
     if (group_membership->get_established_peer_count() > squad->get_session_membership()->get_peer_count() ||
         (group_membership->all_peers_established() && session_has_minimum_player_count_to_start_game_in_hopper(group))) {

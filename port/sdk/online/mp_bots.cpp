@@ -27,6 +27,10 @@
 //        grenades, equipment use, reloads, weapon swaps, weapon pickups, teammate support, and full objective play
 //        (CTF, Oddball, KOTH, Territories, Assault, Infection, VIP, Juggernaut, Slayer).
 #include "mp_bots.h"
+#include "networking/logic/port_matchmaking_search.h"
+#include "networking/logic/logic_matchmaking_composition_types.h"
+#include "networking/logic/logic_matchmaking_composition_data_types.h"
+#include "networking/logic/logic_matchmaking_composition.h"
 
 #include <math.h>
 #include <string.h>
@@ -6979,113 +6983,110 @@ extern "C" void port_bots_session_idle(void *network_session)
     }
 }
 
-extern "C" void port_bots_matchmaking_find_update(void *group_session, void *squad_session, long elapsed_ms)
+static const c_network_session_membership *matchmaking_fill_candidates(c_network_session *group,
+    const c_hopper_configuration *hopper)
 {
-    if (!group_session || !squad_session)
-        return;
-    int backfill = port_config_bot_backfill();
-    if (backfill == 2) // Humans Only
-        return;
-
-    c_network_session *group = (c_network_session *)group_session;
-    c_network_session *squad = (c_network_session *)squad_session;
-    if (!group->is_host() || !group->established() || !squad->is_host())
-        return;
-
-    // Wait for real humans first: 8 seconds in Normal mode, 45 seconds in Delay 45s mode.
-    long wait_ms = (backfill == 1) ? 45000 : 8000;
-    if (elapsed_ms < wait_ms)
-        return;
-
-    const c_hopper_configuration *hopper = multiplayer_game_hoppers_get_current_hopper_configuration();
-    if (!hopper)
-        return;
-
+    if (!hopper || !group || !group->is_host() || !group->established())
+        return 0;
     const c_network_session_membership *membership = group->get_session_membership();
-    if (!membership || !membership->has_membership() || !membership->all_peers_established())
+    if (!membership || !membership->has_membership() || !membership->all_peers_established() ||
+        membership->get_peer_count() >= 16)
+        return 0;
+    long target = compute_matchmaking_target_players(hopper, count_human_players(membership));
+    return membership->get_player_count() < target ? membership : 0;
+}
+
+extern "C" bool port_bots_matchmaking_fill_pending(void *group_session)
+{
+    if (!port_matchmaking_within_fill_window(port_config_bot_backfill(), port_matchmaking_search_elapsed_ms()))
+        return false;
+    const c_network_session_membership *membership = matchmaking_fill_candidates(
+        (c_network_session *)group_session, multiplayer_game_hoppers_get_current_hopper_configuration());
+    // A pending cross-play lookup may finish during the grace period. A known
+    // mixed lobby must follow the human-only playlist rules immediately.
+    return membership && lobby_has_other_port_player(membership) != 1;
+}
+
+static void matchmaking_fill(c_network_session *group, long elapsed_ms, bool finding)
+{
+    if (!group || !group->is_host() || !group->established())
+        return;
+    const int backfill = port_config_bot_backfill();
+    if (backfill == 2) {
+        if (!finding)
+            remove_all_virtual_bot_peers(group);
+        return;
+    }
+    const c_hopper_configuration *hopper = multiplayer_game_hoppers_get_current_hopper_configuration();
+    const c_network_session_membership *membership = matchmaking_fill_candidates(group, hopper);
+    if (!membership)
+        return;
+    const int bots = count_virtual_bot_peers(membership);
+    if (!port_matchmaking_backfill_due(backfill, finding, bots != 0, elapsed_ms))
         return;
 
-    long humans = count_human_players(membership);
-    long target = compute_matchmaking_target_players(hopper, humans);
-    if (membership->get_player_count() >= target)
+    const int other_port = lobby_has_other_port_player(membership);
+    if (other_port != 0) {
+        if (other_port == 1 && bots)
+            remove_all_virtual_bot_peers(group);
         return;
-    if (lobby_has_other_port_player(membership) != 0)
-        return; // cross-play: real players only (port_bots_session_idle takes out any bots already in)
-
-    unsigned long now_ms = bot_time_ms();
-    if (now_ms - g_last_backfill_add_ms < 600)
+    }
+    const unsigned long now_ms = bot_time_ms();
+    if (now_ms - g_last_backfill_add_ms < (finding ? 600ul : 750ul))
         return;
     g_last_backfill_add_ms = now_ms;
-
-    // Bump generation when starting a fresh matchmaking lobby so bot IDs are fresh.
-    if (count_virtual_bot_peers(membership) == 0)
+    if (!bots)
         g_bot_generation = (unsigned char)((g_bot_generation % 250) + 1);
 
-    // Add first bot(s) to move the group session into Assemble Match cleanly.
-    add_virtual_bot_peer(group, 0, false);
+    // The retail validator rejects a singleton in a big-squads-only search.
+    // Add the complete opposing party before the next validation, using the
+    // size of the actual party, not the total number of humans in the lobby.
+    long party_size = MAX(1L, hopper->get_minimum_party_size());
+    if (hopper->get_hopper_type() == 3) {
+        s_network_session_matchmaking_composition composition;
+        if (network_session_build_matchmaking_composition(group, &composition) !=
+            _network_session_matchmaking_composition_build_result_success)
+            return;
+        if (composition.big_squad_count > 0 && composition.big_squad_count < hopper->get_team_count())
+            for (long i = 0; i < composition.party_count; ++i)
+                party_size = MAX(party_size, composition.parties[i].player_count);
+    }
+    if (party_size == 1) {
+        add_virtual_bot_peer(group, 0, false);
+        return;
+    }
+    if (party_size > hopper->get_maximum_party_size() ||
+        party_size > hopper->get_maximum_player_count() - membership->get_player_count() ||
+        party_size > 16 - membership->get_peer_count())
+        return;
+
+    unsigned long original_peers = 0;
+    for (long p = membership->get_first_peer(); p != -1; p = membership->get_next_peer(p))
+        original_peers |= 1ul << p;
+    const unsigned __int64 party = 0xB075483300000000ULL | bot_rand();
+    for (long i = 0; i < party_size; ++i) {
+        if (!add_virtual_bot_peer(group, party, false)) {
+            // Never leave half a party for the next composition check.
+            for (long p = 0; p < 16; ++p)
+                if (!(original_peers & (1ul << p)) && membership->is_peer_valid(p) &&
+                    port_is_virtual_bot_address(membership->get_peer_address(p)))
+                    group->get_session_membership_for_update()->remove_peer(p);
+            sync_virtual_bot_peer_properties(group);
+            break;
+        }
+    }
+}
+
+extern "C" void port_bots_matchmaking_find_update(void *group_session, void *squad_session, long elapsed_ms)
+{
+    c_network_session *squad = (c_network_session *)squad_session;
+    if (squad && squad->is_host())
+        matchmaking_fill((c_network_session *)group_session, elapsed_ms, true);
 }
 
 extern "C" void port_bots_matchmaking_assemble_update(void *group_session, long elapsed_ms)
 {
-    if (!group_session)
-        return;
-    int backfill = port_config_bot_backfill();
-    c_network_session *group = (c_network_session *)group_session;
-    if (!group->is_host() || !group->established())
-        return;
-
-    if (backfill == 2) {
-        remove_all_virtual_bot_peers(group);
-        return;
-    }
-
-    const c_hopper_configuration *hopper = multiplayer_game_hoppers_get_current_hopper_configuration();
-    if (!hopper)
-        return;
-
-    const c_network_session_membership *membership = group->get_session_membership();
-    if (!membership || !membership->has_membership() || !membership->all_peers_established())
-        return;
-
-    // In Delay 45s mode, hold open slots for humans for 45 seconds before adding more bots.
-    if (backfill == 1 && elapsed_ms < 45000)
-        return;
-
-    // In Normal mode, wait 3 seconds in Assemble Match before topping up so any humans joining together arrive first.
-    if (backfill == 0 && count_virtual_bot_peers(membership) == 0 && elapsed_ms < 3000)
-        return;
-
-    long humans = count_human_players(membership);
-    long target = compute_matchmaking_target_players(hopper, humans);
-
-    if (membership->get_player_count() >= target)
-        return;
-    const int other_port = lobby_has_other_port_player(membership);
-    if (other_port == 1) {
-        remove_all_virtual_bot_peers(group); // cross-play: real players only
-        return;
-    }
-    if (other_port == -1)
-        return; // not known yet: no bot until it is
-
-    unsigned long now_ms = bot_time_ms();
-    if (now_ms - g_last_backfill_add_ms < 750)
-        return;
-    g_last_backfill_add_ms = now_ms;
-
-    // Handle ranked big-party matching: if a human party meets big_squad_size_threshold, group matching bots
-    // under one party_nonce so logic_matchmaking_composition's big-squad check succeeds cleanly.
-    unsigned __int64 forced_party = 0;
-    if (hopper->get_hopper_type() == 3) {
-        long threshold = hopper->m_configuration.team_configuration.configuration.ranked.big_squad_size_threshold;
-        if (threshold > 1 && threshold < 16 && humans >= threshold) {
-            int bots_so_far = count_virtual_bot_peers(membership);
-            if (bots_so_far < humans)
-                forced_party = 0xB07548330000BEEFULL;
-        }
-    }
-
-    add_virtual_bot_peer(group, forced_party, false);
+    matchmaking_fill((c_network_session *)group_session, elapsed_ms, false);
 }
 
 // ============================================================================================================

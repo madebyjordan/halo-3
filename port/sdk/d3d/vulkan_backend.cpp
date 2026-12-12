@@ -261,6 +261,11 @@ static bool load_instance_functions(s_vulkan_backend *backend)
 }
 
 static void report_device_loss(s_vulkan_backend *backend);
+static bool device_lost(const s_vulkan_backend *backend)
+{
+    return __atomic_load_n(&backend->loss_reported, __ATOMIC_ACQUIRE) != 0;
+}
+
 static void destroy_retired(s_vulkan_backend *backend, s_vulkan_frame &frame);
 static void buffer_pool_trim(s_vulkan_backend *backend, bool all);
 
@@ -1208,6 +1213,8 @@ static void cmd_transition_pair(s_vulkan_backend *backend, VkCommandBuffer comma
 static VkResult queue_submit(s_vulkan_backend *backend, VkCommandBuffer command_buffer, VkSemaphore wait,
                              VkSemaphore signal, VkFence fence, VkCommandBuffer first = 0)
 {
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
     const VkCommandBuffer buffers[2] = { first != 0 ? first : command_buffer, command_buffer };
     const uint32_t buffer_count = first != 0 ? 2u : 1u;
     if (backend->synchronization2) {
@@ -1245,15 +1252,23 @@ static VkResult queue_submit(s_vulkan_backend *backend, VkCommandBuffer command_
     return backend->vk.vkQueueSubmit(backend->queue, 1, &submit, fence);
 }
 
-static VkCommandBuffer immediate_begin(s_vulkan_backend *backend, const char *caller)
+static VkResult immediate_begin(s_vulkan_backend *backend, const char *caller, VkCommandBuffer &commands)
 {
-    backend->vk.vkResetCommandPool(backend->device, backend->immediate_pool, 0);
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
+    VkResult result = backend->vk.vkResetCommandPool(backend->device, backend->immediate_pool, 0);
     VkCommandBufferBeginInfo begin = {};
     begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
     begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
-    backend->vk.vkBeginCommandBuffer(backend->immediate_command_buffer, &begin);
-    command_checkpoint(backend, backend->immediate_command_buffer, caller);
-    return backend->immediate_command_buffer;
+    if (result == VK_SUCCESS)
+        result = backend->vk.vkBeginCommandBuffer(backend->immediate_command_buffer, &begin);
+    if (result == VK_ERROR_DEVICE_LOST)
+        report_device_loss(backend);
+    if (result == VK_SUCCESS) {
+        commands = backend->immediate_command_buffer;
+        command_checkpoint(backend, commands, caller);
+    }
+    return result;
 }
 
 // Ends the immediate command buffer (making its transfer writes visible to all later commands), submits it and waits.
@@ -1269,7 +1284,8 @@ static VkResult immediate_submit(s_vulkan_backend *backend)
                               backend->immediate_fence);
     if (result == VK_SUCCESS)
         result = vk.vkWaitForFences(backend->device, 1, &backend->immediate_fence, VK_TRUE, ~0ull);
-    vk.vkResetFences(backend->device, 1, &backend->immediate_fence);
+    if (result == VK_SUCCESS)
+        result = vk.vkResetFences(backend->device, 1, &backend->immediate_fence);
     backend->immediate_submits++;
     if (result != VK_SUCCESS) {
         vulkan_log(backend, "vulkan: upload submission failed: %s", vulkan_result_string(result));
@@ -1295,7 +1311,10 @@ static VkCommandBuffer upload_begin(s_vulkan_backend *backend, const char *calle
         VkCommandBufferBeginInfo begin = {};
         begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
         begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
-        if (backend->vk.vkBeginCommandBuffer(frame.upload_command_buffer, &begin) != VK_SUCCESS)
+        const VkResult result = backend->vk.vkBeginCommandBuffer(frame.upload_command_buffer, &begin);
+        if (result == VK_ERROR_DEVICE_LOST)
+            report_device_loss(backend);
+        if (result != VK_SUCCESS)
             return 0;
         frame.upload_recording = 1;
     }
@@ -1304,21 +1323,22 @@ static VkCommandBuffer upload_begin(s_vulkan_backend *backend, const char *calle
     return frame.upload_command_buffer;
 }
 
-// Ends the frame's upload command buffer (its transfer writes made visible to every later command); NULL when the
-// frame recorded no upload.
-static VkCommandBuffer upload_end(s_vulkan_backend *backend, s_vulkan_frame &frame)
+// A failed upload must also cancel the commands that would consume its contents.
+static VkResult upload_end(s_vulkan_backend *backend, s_vulkan_frame &frame, VkCommandBuffer &uploads)
 {
     if (!frame.upload_recording)
-        return 0;
+        return VK_SUCCESS;
     frame.upload_recording = 0;
     cmd_memory_barrier(backend, frame.upload_command_buffer, VK_PIPELINE_STAGE_2_TRANSFER_BIT,
                        VK_ACCESS_2_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT,
                        VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT);
-    if (backend->vk.vkEndCommandBuffer(frame.upload_command_buffer) != VK_SUCCESS) {
+    const VkResult result = backend->vk.vkEndCommandBuffer(frame.upload_command_buffer);
+    if (result != VK_SUCCESS) {
         vulkan_log(backend, "vulkan: ending the frame's upload commands failed");
-        return 0;
+        return result;
     }
-    return frame.upload_command_buffer;
+    uploads = frame.upload_command_buffer;
+    return VK_SUCCESS;
 }
 
 // ---- creation and destruction ----
@@ -1511,10 +1531,15 @@ extern "C" VkResult vulkan_backend_create(const s_vulkan_backend_create_info *in
     }
     // Pre-allocate each frame slot's staging ring up front so the first streaming burst on the draw thread does not
     // stall on vkAllocateMemory (staging_ring_alloc still falls back to lazy creation if allocation fails here).
-    for (uint32_t i = 0; i < backend->frame_count; i++)
-        backend->frames[i].staging_ring =
-            vulkan_buffer_create(backend, VULKAN_STAGING_RING_BYTES, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-                                 k_vulkan_memory_upload);
+    for (uint32_t i = 0; i < backend->frame_count; i++) {
+        auto &ring = backend->frames[i].staging_ring;
+        ring.buffer = vulkan_buffer_create(backend, VULKAN_STAGING_RING_BYTES, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+                                           k_vulkan_memory_upload);
+        // A successful map can still leave every page to be faulted in by the
+        // first texture upload. Pay that cost once during device startup.
+        if (ring.buffer)
+            memset(ring.buffer->mapped, 0, VULKAN_STAGING_RING_BYTES);
+    }
     const VkPhysicalDeviceProperties &properties = backend->properties;
     vulkan_log(backend, "vulkan: using %s (%s, Vulkan %u.%u.%u)%s%s", properties.deviceName,
                device_type_name(properties.deviceType), VK_API_VERSION_MAJOR(properties.apiVersion),
@@ -1557,7 +1582,9 @@ extern "C" void vulkan_backend_destroy(s_vulkan_backend *backend)
         for (uint32_t i = 0; i < backend->frame_count; i++) {
             s_vulkan_frame &frame = backend->frames[i];
             destroy_retired(backend, frame);
-            vulkan_buffer_destroy(backend, frame.staging_ring);
+            vulkan_buffer_destroy(backend, frame.staging_ring.buffer);
+            for (auto &page : frame.staging_overflow)
+                vulkan_buffer_destroy(backend, page.buffer);
             free(frame.retired.items);
             destroy_descriptor_pools(backend, &frame.transient_pools);
             destroy_descriptor_pools(backend, &frame.texture_pools);
@@ -1578,11 +1605,14 @@ extern "C" void vulkan_backend_destroy(s_vulkan_backend *backend)
         vk.vkDestroyPipelineCache(backend->device, backend->pipeline_cache, 0);
         vk.vkDestroyDevice(backend->device, 0);
 #ifdef HALO3_64BIT
-        // Device destruction also releases any images the client left alive.
-        while (backend->texture_memory) {
-            s_vulkan_texture_memory *block = backend->texture_memory;
-            backend->texture_memory = block->next;
-            free(block);
+        // Device destruction releases the memory of any resources the client left alive.
+        s_vulkan_memory_block *lists[] = {backend->texture_memory, backend->buffer_memory};
+        for (auto *list : lists) {
+            while (list) {
+                auto *next = list->next;
+                free(list);
+                list = next;
+            }
         }
 #endif
     }
@@ -1628,7 +1658,10 @@ extern "C" void vulkan_backend_get_device_info(const s_vulkan_backend *backend, 
 
 extern "C" VkResult vulkan_backend_wait_idle(s_vulkan_backend *backend)
 {
-    return backend->vk.vkDeviceWaitIdle(backend->device);
+    const VkResult result = backend->vk.vkDeviceWaitIdle(backend->device);
+    if (result == VK_ERROR_DEVICE_LOST)
+        report_device_loss(backend);
+    return result;
 }
 
 extern "C" VkResult vulkan_backend_get_pipeline_cache(s_vulkan_backend *backend, void *data, size_t *size)
@@ -1708,6 +1741,7 @@ static VkDeviceMemory allocate_memory(s_vulkan_backend *backend, const VkMemoryR
 #endif
     VkMemoryAllocateFlagsInfo allocate_flags = {};
     if (device_address && backend->device_address) {
+        allocate_flags.pNext = allocate.pNext;
         allocate_flags.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO;
         allocate_flags.flags = VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT;
         allocate.pNext = &allocate_flags;
@@ -1738,10 +1772,82 @@ static void free_memory(s_vulkan_backend *backend, VkDeviceMemory memory)
 }
 
 #ifdef HALO3_64BIT
-// Turning into an unseen room can create hundreds of textures on the draw thread.
-// Share small, optimal sampled-image allocations instead of asking the driver for
-// a new device allocation per texture. Pages become reusable only at image_destroy_now,
-// after the same frame fence that already protects image/view destruction.
+// A first view of a room can create hundreds of small resources in a frame.
+// Pool only unmapped device-local resources, keeping each buffer's own VkBuffer,
+// size and device address. The existing frame fences still govern destruction.
+constexpr uint32_t k_texture_page = 64u << 10;
+constexpr uint32_t k_buffer_page = 16u << 10;
+constexpr uint32_t k_block_pages = sizeof(s_vulkan_memory_block::used) * 8;
+
+static VkDeviceMemory allocate_slice(s_vulkan_backend *backend, VkMemoryRequirements requirements,
+                                     s_vulkan_memory_block *&list, s_vulkan_memory_slice &slice,
+                                     uint32_t page_size, bool device_address, uint32_t *flags)
+{
+    if (!requirements.size || requirements.size > page_size * (k_block_pages / 8) ||
+        !requirements.alignment || page_size % requirements.alignment)
+        return VK_NULL_HANDLE;
+    const uint32_t type = vulkan_find_memory_type(backend, requirements.memoryTypeBits,
+        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+    if (type == VULKAN_NO_MEMORY_TYPE)
+        return VK_NULL_HANDLE;
+    const uint32_t pages = (uint32_t)((requirements.size + page_size - 1) / page_size);
+    for (auto *block = list; block; block = block->next) {
+        if (block->type != type)
+            continue;
+        uint32_t run = 0;
+        for (uint32_t page = 0; page < k_block_pages; ++page) {
+            run = (block->used[page / 32u] & (1u << (page % 32u))) ? 0u : run + 1u;
+            if (run != pages)
+                continue;
+            slice = {block, page + 1 - pages, pages};
+            for (uint32_t p = slice.page; p <= page; ++p)
+                block->used[p / 32u] |= 1u << (p % 32u);
+            ++block->live;
+            *flags = backend->memory_properties.memoryTypes[type].propertyFlags;
+            return block->memory;
+        }
+    }
+    auto *block = (s_vulkan_memory_block *)calloc(1, sizeof(s_vulkan_memory_block));
+    if (!block)
+        return VK_NULL_HANDLE;
+    requirements.size = page_size * k_block_pages;
+    requirements.memoryTypeBits = 1u << type;
+    block->memory = allocate_memory(backend, requirements, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
+                                    VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, flags, device_address);
+    if (block->memory == VK_NULL_HANDLE) {
+        free(block);
+        return VK_NULL_HANDLE;
+    }
+    block->type = type;
+    block->live = 1;
+    for (uint32_t p = 0; p < pages; ++p)
+        block->used[p / 32u] |= 1u << (p % 32u);
+    block->next = list;
+    list = block;
+    slice = {block, 0, pages};
+    return block->memory;
+}
+
+static void release_slice(s_vulkan_backend *backend, s_vulkan_memory_block *&list,
+                          const s_vulkan_memory_slice &slice, VkDeviceMemory memory)
+{
+    auto *block = slice.block;
+    if (!block) {
+        free_memory(backend, memory);
+        return;
+    }
+    for (uint32_t p = slice.page; p < slice.page + slice.pages; ++p)
+        block->used[p / 32u] &= ~(1u << (p % 32u));
+    if (--block->live == 0) {
+        auto **link = &list;
+        while (*link != block)
+            link = &(*link)->next;
+        *link = block->next;
+        free_memory(backend, block->memory);
+        free(block);
+    }
+}
+
 static VkDeviceMemory allocate_texture_memory(s_vulkan_backend *backend, s_vulkan_image *image,
                                                VkMemoryRequirements requirements)
 {
@@ -1761,49 +1867,11 @@ static VkDeviceMemory allocate_texture_memory(s_vulkan_backend *backend, s_vulka
     }
     const uint32_t sampled_usage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
     if (get_requirements && !dedicated.requiresDedicatedAllocation && !dedicated.prefersDedicatedAllocation &&
-        image->desc.usage == sampled_usage && requirements.size <= (4u << 20) && requirements.alignment <= 65536u) {
-        const uint32_t type = vulkan_find_memory_type(backend, requirements.memoryTypeBits,
-                                                     VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
-        if (type != VULKAN_NO_MEMORY_TYPE) {
-            const uint32_t pages = (uint32_t)((requirements.size + 65535u) / 65536u);
-            for (s_vulkan_texture_memory *block = backend->texture_memory; block; block = block->next) {
-                if (block->type != type)
-                    continue;
-                uint32_t run = 0;
-                for (uint32_t page = 0; page < 512u; ++page) {
-                    run = (block->used[page / 32u] & (1u << (page % 32u))) ? 0u : run + 1u;
-                    if (run != pages)
-                        continue;
-                    image->memory_page = page + 1u - pages;
-                    image->memory_pages = pages;
-                    image->texture_memory = block;
-                    for (uint32_t p = image->memory_page; p <= page; ++p)
-                        block->used[p / 32u] |= 1u << (p % 32u);
-                    ++block->live;
-                    return block->memory;
-                }
-            }
-            s_vulkan_texture_memory *block = (s_vulkan_texture_memory *)calloc(1, sizeof(*block));
-            if (block) {
-                VkMemoryRequirements slab = requirements;
-                slab.size = 32u << 20;
-                slab.memoryTypeBits = 1u << type;
-                block->memory = allocate_memory(backend, slab, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
-                                                 VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, &flags);
-                if (block->memory != VK_NULL_HANDLE) {
-                    block->type = type;
-                    block->live = 1;
-                    for (uint32_t p = 0; p < pages; ++p)
-                        block->used[p / 32u] |= 1u << (p % 32u);
-                    block->next = backend->texture_memory;
-                    backend->texture_memory = block;
-                    image->texture_memory = block;
-                    image->memory_pages = pages;
-                    return block->memory;
-                }
-                free(block);
-            }
-        }
+        image->desc.usage == sampled_usage) {
+        VkDeviceMemory memory = allocate_slice(backend, requirements, backend->texture_memory, image->slice,
+                                                k_texture_page, false, &flags);
+        if (memory != VK_NULL_HANDLE)
+            return memory;
     }
     VkMemoryDedicatedAllocateInfo allocation = {};
     allocation.sType = VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO;
@@ -1813,23 +1881,36 @@ static VkDeviceMemory allocate_texture_memory(s_vulkan_backend *backend, s_vulka
                            dedicated.requiresDedicatedAllocation || dedicated.prefersDedicatedAllocation ? &allocation : 0);
 }
 
-static void release_texture_memory(s_vulkan_backend *backend, s_vulkan_image *image)
+static VkDeviceMemory allocate_buffer_memory(s_vulkan_backend *backend, s_vulkan_buffer *buffer,
+                                              uint32_t *flags)
 {
-    s_vulkan_texture_memory *block = image->texture_memory;
-    if (!block) {
-        free_memory(backend, image->memory);
-        return;
+    VkMemoryRequirements requirements;
+    VkMemoryDedicatedRequirements dedicated = {};
+    dedicated.sType = VK_STRUCTURE_TYPE_MEMORY_DEDICATED_REQUIREMENTS;
+    if (backend->vk.vkGetBufferMemoryRequirements2) {
+        VkBufferMemoryRequirementsInfo2 query = {};
+        query.sType = VK_STRUCTURE_TYPE_BUFFER_MEMORY_REQUIREMENTS_INFO_2;
+        query.buffer = buffer->buffer;
+        VkMemoryRequirements2 result = {};
+        result.sType = VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2;
+        result.pNext = &dedicated;
+        backend->vk.vkGetBufferMemoryRequirements2(backend->device, &query, &result);
+        requirements = result.memoryRequirements;
+        if (!dedicated.requiresDedicatedAllocation && !dedicated.prefersDedicatedAllocation) {
+            VkDeviceMemory memory = allocate_slice(backend, requirements, backend->buffer_memory, buffer->slice,
+                                                    k_buffer_page, true, flags);
+            if (memory != VK_NULL_HANDLE)
+                return memory;
+        }
+    } else {
+        backend->vk.vkGetBufferMemoryRequirements(backend->device, buffer->buffer, &requirements);
     }
-    for (uint32_t p = image->memory_page; p < image->memory_page + image->memory_pages; ++p)
-        block->used[p / 32u] &= ~(1u << (p % 32u));
-    if (--block->live == 0) {
-        s_vulkan_texture_memory **link = &backend->texture_memory;
-        while (*link != block)
-            link = &(*link)->next;
-        *link = block->next;
-        free_memory(backend, block->memory);
-        free(block);
-    }
+    VkMemoryDedicatedAllocateInfo allocation = {};
+    allocation.sType = VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO;
+    allocation.buffer = buffer->buffer;
+    return allocate_memory(backend, requirements, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
+                           VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, flags, true,
+                           dedicated.requiresDedicatedAllocation || dedicated.prefersDedicatedAllocation ? &allocation : 0);
 }
 #endif
 
@@ -1920,8 +2001,6 @@ extern "C" s_vulkan_buffer *vulkan_buffer_create(s_vulkan_backend *backend, uint
         free(buffer);
         return 0;
     }
-    VkMemoryRequirements requirements;
-    vk.vkGetBufferMemoryRequirements(backend->device, buffer->buffer, &requirements);
     uint32_t required, preferred, avoid = 0;
     switch (memory_usage) {
     case k_vulkan_memory_upload:
@@ -1950,16 +2029,29 @@ extern "C" s_vulkan_buffer *vulkan_buffer_create(s_vulkan_backend *backend, uint
     }
     uint32_t flags = 0;
 #ifdef HALO3_64BIT
-    buffer->memory = allocate_memory(backend, requirements, required, preferred, &flags, true, 0, avoid);
-#else
-    buffer->memory = allocate_memory(backend, requirements, required, preferred, &flags, true, avoid);
+    if (memory_usage == k_vulkan_memory_gpu)
+        buffer->memory = allocate_buffer_memory(backend, buffer, &flags);
+    else
 #endif
+    {
+        VkMemoryRequirements requirements;
+        vk.vkGetBufferMemoryRequirements(backend->device, buffer->buffer, &requirements);
+#ifdef HALO3_64BIT
+        buffer->memory = allocate_memory(backend, requirements, required, preferred, &flags, true, 0, avoid);
+#else
+        buffer->memory = allocate_memory(backend, requirements, required, preferred, &flags, true, avoid);
+#endif
+    }
     if (buffer->memory == VK_NULL_HANDLE) {
         vulkan_buffer_destroy(backend, buffer);
         return 0;
     }
     buffer->coherent = (flags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) != 0;
-    result = vk.vkBindBufferMemory(backend->device, buffer->buffer, buffer->memory, 0);
+    VkDeviceSize offset = 0;
+#ifdef HALO3_64BIT
+    offset = (VkDeviceSize)buffer->slice.page * k_buffer_page;
+#endif
+    result = vk.vkBindBufferMemory(backend->device, buffer->buffer, buffer->memory, offset);
     if (result == VK_SUCCESS && memory_usage != k_vulkan_memory_gpu)
         result = vk.vkMapMemory(backend->device, buffer->memory, 0, VK_WHOLE_SIZE, 0, &buffer->mapped);
     if (result != VK_SUCCESS) {
@@ -2000,7 +2092,11 @@ extern "C" void vulkan_buffer_destroy(s_vulkan_backend *backend, s_vulkan_buffer
     if (backend->buffer_addresses)
         vulkan_log(backend, "vulkan: buffer %p destroyed", buffer);
     backend->vk.vkDestroyBuffer(backend->device, buffer->buffer, 0);
+#ifdef HALO3_64BIT
+    release_slice(backend, backend->buffer_memory, buffer->slice, buffer->memory);
+#else
     free_memory(backend, buffer->memory);
+#endif
     free(buffer);
 }
 
@@ -2104,31 +2200,45 @@ extern "C" void vulkan_buffer_invalidate(s_vulkan_backend *backend, s_vulkan_buf
     backend->vk.vkInvalidateMappedMemoryRanges(backend->device, 1, &range);
 }
 
-// `size` bytes at a multiple of `alignment` in the recording frame's staging ring (VULKAN_STAGING_RING_BYTES), for an
-// upload recorded into the frame's upload command buffer (upload_begin); NULL when the ring has no room left.
+// Deferred copies share mapped memory until the recording slot's fence signals.
+// After a large first view or respawn, keep packing small uploads into any spare
+// space. Oversize requests and allocation failures retain the standalone path.
 static s_vulkan_buffer *staging_ring_alloc(s_vulkan_backend *backend, uint32_t size, uint32_t alignment,
                                            uint32_t *out_offset)
 {
+    if (!backend->recording || size > VULKAN_STAGING_RING_BYTES || !alignment)
+        return 0;
     s_vulkan_frame &frame = backend->frames[backend->frame_index];
-    if (!backend->recording || size > VULKAN_STAGING_RING_BYTES)
-        return 0;
-    if (frame.staging_ring == 0) {
-        frame.staging_ring = vulkan_buffer_create(backend, VULKAN_STAGING_RING_BYTES, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-                                                  k_vulkan_memory_upload);
-        if (frame.staging_ring == 0)
+    auto reserve = [&](s_vulkan_staging_page &page, uint32_t capacity) -> s_vulkan_buffer * {
+        const uint64_t start = ((uint64_t)page.used + alignment - 1u) / alignment * alignment;
+        if (start + size > capacity)
             return 0;
-    }
-    const uint32_t start = (frame.staging_used + alignment - 1u) / alignment * alignment;
-    if (start > VULKAN_STAGING_RING_BYTES || size > VULKAN_STAGING_RING_BYTES - start)
+        if (!page.buffer)
+            page.buffer = vulkan_buffer_create(backend, capacity, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, k_vulkan_memory_upload);
+        if (!page.buffer)
+            return 0;
+        *out_offset = (uint32_t)start;
+        page.used = (uint32_t)start + size;
+        return page.buffer;
+    };
+    if (auto *buffer = reserve(frame.staging_ring, VULKAN_STAGING_RING_BYTES))
+        return buffer;
+    if (!frame.staging_ring.buffer || size > VULKAN_STAGING_OVERFLOW_BYTES)
         return 0;
-    frame.staging_used = start + size;
-    *out_offset = start;
-    return frame.staging_ring;
+    for (auto &page : frame.staging_overflow) {
+        if (auto *buffer = reserve(page, VULKAN_STAGING_OVERFLOW_BYTES))
+            return buffer;
+        if (!page.buffer)
+            break;
+    }
+    return 0;
 }
 
 extern "C" VkResult vulkan_buffer_upload(s_vulkan_backend *backend, s_vulkan_buffer *buffer, uint32_t offset,
                                          const void *data, uint32_t size)
 {
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
     if (offset > buffer->size || size > buffer->size - offset) {
         vulkan_log(backend, "vulkan: buffer upload of %u bytes at %u overruns the %u-byte buffer", size, offset,
                    buffer->size);
@@ -2146,6 +2256,8 @@ extern "C" VkResult vulkan_buffer_upload(s_vulkan_backend *backend, s_vulkan_buf
     // a buffer's first upload: no command can have read it yet, so it may run ahead of the frame (upload_begin), its
     // bytes staged in the frame's staging ring when they fit
     VkCommandBuffer deferred = buffer->uploads++ == 0 ? upload_begin(backend, "vulkan_buffer_upload") : 0;
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
     uint32_t ring_offset = 0;
     if (s_vulkan_buffer *ring = deferred != 0 ? staging_ring_alloc(backend, size, 4u, &ring_offset) : 0) {
         memcpy((uint8_t *)ring->mapped + ring_offset, data, size);
@@ -2162,9 +2274,12 @@ extern "C" VkResult vulkan_buffer_upload(s_vulkan_backend *backend, s_vulkan_buf
         retire(backend, staging, 0);
         return VK_SUCCESS;
     }
-    VkCommandBuffer command_buffer = immediate_begin(backend, "vulkan_buffer_upload");
-    backend->vk.vkCmdCopyBuffer(command_buffer, staging->buffer, buffer->buffer, 1, &copy);
-    VkResult result = immediate_submit(backend);
+    VkCommandBuffer command_buffer;
+    VkResult result = immediate_begin(backend, "vulkan_buffer_upload", command_buffer);
+    if (result == VK_SUCCESS) {
+        backend->vk.vkCmdCopyBuffer(command_buffer, staging->buffer, buffer->buffer, 1, &copy);
+        result = immediate_submit(backend);
+    }
     if (result == VK_SUCCESS)
         buffer_release(backend, staging);
     else
@@ -2307,7 +2422,7 @@ extern "C" s_vulkan_image *vulkan_image_create(s_vulkan_backend *backend, const 
     }
     VkDeviceSize memory_offset = 0;
 #ifdef HALO3_64BIT
-    memory_offset = (VkDeviceSize)image->memory_page * 65536u;
+    memory_offset = (VkDeviceSize)image->slice.page * k_texture_page;
 #endif
     result = vk.vkBindImageMemory(backend->device, image->image, image->memory, memory_offset);
     // Transfer-only scratch images are addressed directly by copy commands.
@@ -2369,7 +2484,7 @@ static void image_destroy_now(s_vulkan_backend *backend, s_vulkan_image *image)
     }
     backend->vk.vkDestroyImage(backend->device, image->image, 0);
 #ifdef HALO3_64BIT
-    release_texture_memory(backend, image);
+    release_slice(backend, backend->texture_memory, image->slice, image->memory);
 #else
     free_memory(backend, image->memory);
 #endif
@@ -2471,6 +2586,8 @@ extern "C" VkResult vulkan_image_upload(s_vulkan_backend *backend, s_vulkan_imag
                                         const s_vulkan_image_region *regions, uint32_t region_count, const void *data,
                                         uint32_t size)
 {
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
     uint32_t block_width, block_height, block_bytes;
     if (!vulkan_format_block_info(image->desc.format, &block_width, &block_height, &block_bytes)) {
         vulkan_log(backend, "vulkan: image upload: unknown block size of format %u", image->desc.format);
@@ -2564,6 +2681,13 @@ extern "C" VkResult vulkan_image_upload(s_vulkan_backend *backend, s_vulkan_imag
     // staged in the frame's staging ring when they fit
     VkCommandBuffer deferred =
         image->layout == VK_IMAGE_LAYOUT_UNDEFINED ? upload_begin(backend, "vulkan_image_upload") : 0;
+    if (device_lost(backend)) {
+        if (copies != local_copies)
+            free(copies);
+        if (ends != local_ends)
+            free(ends);
+        return VK_ERROR_DEVICE_LOST;
+    }
     uint32_t staging_base = 0;
     s_vulkan_buffer *ring = deferred != 0 ? staging_ring_alloc(backend, staging_size, alignment, &staging_base) : 0;
     s_vulkan_buffer *staging = ring != 0 ? ring
@@ -2593,7 +2717,16 @@ extern "C" VkResult vulkan_image_upload(s_vulkan_backend *backend, s_vulkan_imag
     }
     if (ends != local_ends)
         free(ends);
-    VkCommandBuffer command_buffer = deferred != 0 ? deferred : immediate_begin(backend, "vulkan_image_upload");
+    VkCommandBuffer command_buffer = deferred;
+    if (!deferred) {
+        const VkResult begin = immediate_begin(backend, "vulkan_image_upload", command_buffer);
+        if (begin != VK_SUCCESS) {
+            if (copies != local_copies)
+                free(copies);
+            vulkan_buffer_destroy(backend, staging);
+            return begin;
+        }
+    }
     cmd_transition(backend, command_buffer, image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
     backend->vk.vkCmdCopyBufferToImage(command_buffer, staging->buffer, image->image,
                                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, region_count, copies);
@@ -4453,6 +4586,8 @@ extern "C" int vulkan_occlusion_result(s_vulkan_backend *backend, uint32_t seria
 
 extern "C" VkResult vulkan_frame_begin(s_vulkan_backend *backend)
 {
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
     s_vulkan_functions &vk = backend->vk;
     if (backend->recording) {
         vulkan_log(backend, "vulkan: vulkan_frame_begin inside a frame");
@@ -4566,10 +4701,19 @@ extern "C" VkResult vulkan_frame_begin(s_vulkan_backend *backend)
         }
         frame.timestamps_written = 0;
     }
-    vk.vkResetFences(backend->device, 1, &frame.fence);
-    vk.vkResetCommandPool(backend->device, frame.command_pool, 0);
+    result = vk.vkResetCommandPool(backend->device, frame.command_pool, 0);
+    if (result != VK_SUCCESS) {
+        if (result == VK_ERROR_DEVICE_LOST)
+            report_device_loss(backend);
+        return result;
+    }
     frame.upload_recording = 0;
-    frame.staging_used = 0; // the slot's fence has signalled: its uploads have run
+    // The slot's fence has signalled. Keep the main ring, return burst capacity to the pool.
+    frame.staging_ring.used = 0;
+    for (auto &page : frame.staging_overflow) {
+        buffer_release(backend, page.buffer);
+        page = {};
+    }
     for (uint32_t i = 0; i < frame.transient_pools.count; i++)
         vk.vkResetDescriptorPool(backend->device, frame.transient_pools.pools[i], 0);
     frame.transient_pools.current = 0;
@@ -4583,6 +4727,8 @@ extern "C" VkResult vulkan_frame_begin(s_vulkan_backend *backend)
     begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
     result = vk.vkBeginCommandBuffer(frame.command_buffer, &begin);
     if (result != VK_SUCCESS) {
+        if (result == VK_ERROR_DEVICE_LOST)
+            report_device_loss(backend);
         vulkan_log(backend, "vulkan: vkBeginCommandBuffer failed: %s", vulkan_result_string(result));
         return result;
     }
@@ -4620,6 +4766,11 @@ extern "C" VkResult vulkan_frame_begin(s_vulkan_backend *backend)
 
 extern "C" VkResult vulkan_frame_end(s_vulkan_backend *backend, uint32_t wait)
 {
+    if (device_lost(backend)) {
+        backend->recording = 0;
+        backend->command_buffer = 0;
+        return VK_ERROR_DEVICE_LOST;
+    }
     s_vulkan_functions &vk = backend->vk;
     if (!backend->recording) {
         vulkan_log(backend, "vulkan: vulkan_frame_end outside a frame");
@@ -4641,13 +4792,20 @@ extern "C" VkResult vulkan_frame_end(s_vulkan_backend *backend, uint32_t wait)
         wait_semaphore = frame.acquire_semaphore;
         signal_semaphore = backend->present_semaphores[frame.acquired_image];
     }
-    const VkCommandBuffer uploads = upload_end(backend, frame);
+    VkCommandBuffer uploads = VK_NULL_HANDLE;
+    if (result == VK_SUCCESS)
+        result = upload_end(backend, frame, uploads);
+    // A failed frame begin must leave a signalled fence for the next use of this slot.
+    if (result == VK_SUCCESS)
+        result = vk.vkResetFences(backend->device, 1, &frame.fence);
     if (result == VK_SUCCESS)
         result = queue_submit(backend, frame.command_buffer, wait_semaphore, signal_semaphore, frame.fence, uploads);
     if (result != VK_SUCCESS) {
         vulkan_log(backend, "vulkan: frame submission failed: %s", vulkan_result_string(result));
-        if (result == VK_ERROR_DEVICE_LOST)
+        if (result == VK_ERROR_DEVICE_LOST) {
             report_device_loss(backend);
+            return result;
+        }
         // Leave the fence signaled so the slot can be begun again.
         VkFenceCreateInfo create = {};
         create.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
@@ -4660,6 +4818,8 @@ extern "C" VkResult vulkan_frame_end(s_vulkan_backend *backend, uint32_t wait)
     backend->present_image = frame.acquired_image;
     if (wait) {
         result = vk.vkWaitForFences(backend->device, 1, &frame.fence, VK_TRUE, ~0ull);
+        if (result == VK_ERROR_DEVICE_LOST)
+            report_device_loss(backend);
         if (result != VK_SUCCESS)
             vulkan_log(backend, "vulkan: waiting for the frame failed: %s", vulkan_result_string(result));
         else
@@ -4707,12 +4867,14 @@ extern "C" void vulkan_backend_set_checkpoint_describe(s_vulkan_backend *backend
     backend->checkpoint_context = context;
 }
 
-// After a device loss (once): the last checkpoints the queue reached, per pipeline stage.
+// Device loss is terminal even on drivers without NV checkpoint diagnostics.
 static void report_device_loss(s_vulkan_backend *backend)
 {
-    if (!backend->checkpoints || backend->loss_reported)
+    if (__atomic_exchange_n(&backend->loss_reported, 1u, __ATOMIC_ACQ_REL))
         return;
-    backend->loss_reported = 1;
+    vulkan_log(backend, "vulkan: device lost, stopping further submissions");
+    if (!backend->checkpoints)
+        return;
     uint32_t count = 0;
     backend->vk.vkGetQueueCheckpointDataNV(backend->queue, &count, 0);
     VkCheckpointDataNV *data = (VkCheckpointDataNV *)calloc(count + 1, sizeof(VkCheckpointDataNV));
@@ -5286,7 +5448,7 @@ extern "C" void vulkan_cmd_copy_buffer(s_vulkan_backend *backend, s_vulkan_buffe
 
 extern "C" void vulkan_cmd_copy_buffer_to_image(s_vulkan_backend *backend, s_vulkan_buffer *buffer, uint32_t offset,
                                                 uint32_t row_length, s_vulkan_image *image, uint32_t width,
-                                                uint32_t height)
+                                                uint32_t height, uint32_t x, uint32_t y)
 {
     VkCommandBuffer command_buffer = recording_command_buffer(backend, "vulkan_cmd_copy_buffer_to_image");
     if (command_buffer == 0 || buffer == 0 || image == 0 || width == 0 || height == 0)
@@ -5297,7 +5459,7 @@ extern "C" void vulkan_cmd_copy_buffer_to_image(s_vulkan_backend *backend, s_vul
                                            image->desc.format);
     // Combine prior shader/transfer writes to `buffer` with the image transition into TRANSFER_DST.
     [[clang::uninitialized]] s_image_barrier pre_img;
-    const bool whole_image = covers_whole_2d_image(image, width, height);
+    const bool whole_image = x == 0 && y == 0 && covers_whole_2d_image(image, width, height);
     const bool has_pre = transition_barrier(backend, image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, whole_image, &pre_img);
     cmd_memory_and_image_barrier(backend, command_buffer, backend->shader_stages | VK_PIPELINE_STAGE_2_TRANSFER_BIT,
                                  VK_ACCESS_2_SHADER_WRITE_BIT | VK_ACCESS_2_TRANSFER_WRITE_BIT,
@@ -5311,6 +5473,8 @@ extern "C" void vulkan_cmd_copy_buffer_to_image(s_vulkan_backend *backend, s_vul
     copy.bufferRowLength = row_length;
     copy.imageSubresource.aspectMask = image->aspect;
     copy.imageSubresource.layerCount = 1;
+    copy.imageOffset.x = (int32_t)x;
+    copy.imageOffset.y = (int32_t)y;
     copy.imageExtent.width = width;
     copy.imageExtent.height = height;
     copy.imageExtent.depth = 1;
@@ -5616,6 +5780,8 @@ extern "C" void vulkan_swapchain_destroy(s_vulkan_backend *backend)
 
 extern "C" VkResult vulkan_swapchain_acquire(s_vulkan_backend *backend, uint32_t *out_image_index)
 {
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
     if (!backend->recording || backend->swapchain == VK_NULL_HANDLE) {
         vulkan_log(backend, "vulkan: vulkan_swapchain_acquire needs a swapchain and a frame being recorded");
         return VK_ERROR_UNKNOWN;
@@ -5629,6 +5795,8 @@ extern "C" VkResult vulkan_swapchain_acquire(s_vulkan_backend *backend, uint32_t
     uint32_t image = 0;
     VkResult result = backend->vk.vkAcquireNextImageKHR(backend->device, backend->swapchain, ~0ull,
                                                         frame.acquire_semaphore, VK_NULL_HANDLE, &image);
+    if (result == VK_ERROR_DEVICE_LOST)
+        report_device_loss(backend);
     if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
         return result;
     frame.acquired_image = image;
@@ -5735,6 +5903,8 @@ extern "C" void vulkan_cmd_blit_to_swapchain(s_vulkan_backend *backend, s_vulkan
 
 extern "C" VkResult vulkan_swapchain_present(s_vulkan_backend *backend)
 {
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
     uint32_t image = backend->present_image;
     if (image == VULKAN_NO_IMAGE || backend->swapchain == VK_NULL_HANDLE) {
         vulkan_log(backend, "vulkan: vulkan_swapchain_present without an acquired image in the last frame");
@@ -5748,7 +5918,10 @@ extern "C" VkResult vulkan_swapchain_present(s_vulkan_backend *backend)
     present.swapchainCount = 1;
     present.pSwapchains = &backend->swapchain;
     present.pImageIndices = &image;
-    return backend->vk.vkQueuePresentKHR(backend->queue, &present);
+    const VkResult result = backend->vk.vkQueuePresentKHR(backend->queue, &present);
+    if (result == VK_ERROR_DEVICE_LOST)
+        report_device_loss(backend);
+    return result;
 }
 
 // ---- generic attachments and image copies (the D3D device's render targets and resolves) ----
@@ -5973,6 +6146,23 @@ extern "C" void vulkan_cmd_clear_attachments(s_vulkan_backend *backend, const s_
         backend->vk.vkCmdClearAttachments(command_buffer, count, attachments, n, local_rects);
 }
 
+// Copying a texture leaves existing descriptor sets pointing at the source.
+// Return sampled sources to their declared layout along with the destination.
+static void finish_image_copy(s_vulkan_backend *backend, VkCommandBuffer command_buffer, s_vulkan_image *source,
+                              s_vulkan_image *destination)
+{
+    const uint32_t sampled = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT;
+    if (source->desc.usage & sampled) {
+        if (destination->desc.usage & sampled)
+            cmd_transition_pair(backend, command_buffer, source, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+                                destination, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+        else
+            cmd_transition(backend, command_buffer, source, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+    } else if (destination->desc.usage & sampled) {
+        cmd_transition(backend, command_buffer, destination, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+    }
+}
+
 extern "C" void vulkan_cmd_copy_image(s_vulkan_backend *backend, s_vulkan_image *source, int32_t source_x,
                                       int32_t source_y, uint32_t width, uint32_t height, s_vulkan_image *destination,
                                       uint32_t destination_level, uint32_t destination_layer, int32_t destination_x,
@@ -6043,8 +6233,7 @@ extern "C" void vulkan_cmd_copy_image(s_vulkan_backend *backend, s_vulkan_image 
                                    destination->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit,
                                    VK_FILTER_NEAREST);
     }
-    if ((destination->desc.usage & (VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT)) != 0)
-        cmd_transition(backend, command_buffer, destination, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+    finish_image_copy(backend, command_buffer, source, destination);
     pass_trace_end(backend, command_buffer, span);
 }
 
@@ -6088,8 +6277,7 @@ extern "C" void vulkan_cmd_copy_depth(s_vulkan_backend *backend, s_vulkan_image 
     }
     backend->vk.vkCmdCopyImage(command_buffer, source->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, destination->image,
                                VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, count, copies);
-    if ((destination->desc.usage & (VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT)) != 0)
-        cmd_transition(backend, command_buffer, destination, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+    finish_image_copy(backend, command_buffer, source, destination);
     pass_trace_end(backend, command_buffer, span);
 }
 
@@ -6145,9 +6333,7 @@ extern "C" void vulkan_cmd_copy_rects(s_vulkan_backend *backend, s_vulkan_image 
                             VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
         backend->vk.vkCmdCopyImage(command_buffer, source->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
                                    destination->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, n, copies);
-        // a texture is left for sampling; an attachment or a scratch image as it is (its next use moves it)
-        if ((destination->desc.usage & VK_IMAGE_USAGE_SAMPLED_BIT) != 0)
-            cmd_transition(backend, command_buffer, destination, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+        finish_image_copy(backend, command_buffer, source, destination);
     }
     if (copies != local_copies)
         free(copies);
@@ -6156,6 +6342,8 @@ extern "C" void vulkan_cmd_copy_rects(s_vulkan_backend *backend, s_vulkan_image 
 extern "C" VkResult vulkan_buffer_download(s_vulkan_backend *backend, s_vulkan_buffer *buffer, uint32_t offset,
                                            void *data, uint32_t size)
 {
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
     if (offset > buffer->size || size > buffer->size - offset) {
         vulkan_log(backend, "vulkan: buffer download of %u bytes at %u overruns the %u-byte buffer", size, offset,
                    buffer->size);
@@ -6172,12 +6360,17 @@ extern "C" VkResult vulkan_buffer_download(s_vulkan_backend *backend, s_vulkan_b
                                                     k_vulkan_memory_readback);
     if (staging == 0)
         return VK_ERROR_OUT_OF_DEVICE_MEMORY;
-    VkCommandBuffer command_buffer = immediate_begin(backend, "vulkan_buffer_download");
+    VkCommandBuffer command_buffer;
+    VkResult result = immediate_begin(backend, "vulkan_buffer_download", command_buffer);
+    if (result != VK_SUCCESS) {
+        vulkan_buffer_destroy(backend, staging);
+        return result;
+    }
     VkBufferCopy copy = {};
     copy.srcOffset = offset;
     copy.size = size;
     backend->vk.vkCmdCopyBuffer(command_buffer, buffer->buffer, staging->buffer, 1, &copy);
-    VkResult result = immediate_submit(backend);
+    result = immediate_submit(backend);
     if (result == VK_SUCCESS) {
         vulkan_buffer_invalidate(backend, staging);
         memcpy(data, staging->mapped, size);
@@ -6829,6 +7022,8 @@ extern "C" void vulkan_cmd_copy_image_to_buffer(s_vulkan_backend *backend, s_vul
 
 extern "C" VkResult vulkan_frame_wait(s_vulkan_backend *backend, uint32_t slot)
 {
+    if (device_lost(backend))
+        return VK_ERROR_DEVICE_LOST;
     if (slot >= backend->frame_count)
         return VK_ERROR_UNKNOWN;
     if (backend->recording && slot == backend->frame_index)

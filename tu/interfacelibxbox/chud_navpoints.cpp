@@ -246,6 +246,9 @@ extern "C" bool chud_compute_text_geometry(chud_navpoints_widget_geometry *geome
     }
     if (draw.precache_wchar_string_for_font(&cache, string, (e_font_id)font_index)) {
         rectangle2d text_bounds;
+#if !defined(_XBOX) || defined(__clang__)
+        draw.m_flags.set(c_draw_string::_text_flag_hud_line_bounds, true);
+#endif
         draw.compute_wchar_string_bounds(&cache, string, &bounds, &text_bounds);
         draw.c_draw_string::draw(&cache, string);
         geometry->bounds.x0 = (float)(double)bounds.x0;

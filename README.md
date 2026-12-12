@@ -55,6 +55,12 @@ Prefer a normal installer with a Start menu shortcut? Download **[Halo3-Setup.ex
 
 The AppImage updates itself too. A Flatpak and a plain `.tar.gz` are also on the [release page](https://github.com/madebyjordan/halo-3-reloaded/releases/latest). Linux needs glibc 2.31 or newer (Ubuntu 20.04, Debian 11, Fedora 32 or later).
 
+### Check for updates
+
+Windows and the Linux AppImage follow the channel shown at the top of the launcher. **Release** gets stable versions. A version tagged `-beta.` on [GitHub Releases](https://github.com/madebyjordan/halo-3-reloaded/releases) belongs to **Beta**.
+
+Use **Check for update** on Windows or **Check for updates** in the AppImage. If your stable release is current, the launcher also tells you when a newer beta is available. Choose **Beta** to install it and follow future betas. Choose **Release** to return to the latest stable version, which can be older.
+
 ### Play online
 
 1. Open the **Guide**: the Guide button on your controller, or the **Home** key on the keyboard.

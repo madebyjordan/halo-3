@@ -1647,6 +1647,7 @@ typedef struct VkBufferDeviceAddressInfo {
 // Vulkan 1.1 dedicated-allocation queries (allocate_texture_memory in vulkan_backend.cpp, both builds).
 #define VK_STRUCTURE_TYPE_MEMORY_DEDICATED_REQUIREMENTS ((VkStructureType)1000127000)
 #define VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO ((VkStructureType)1000127001)
+#define VK_STRUCTURE_TYPE_BUFFER_MEMORY_REQUIREMENTS_INFO_2 ((VkStructureType)1000146000)
 #define VK_STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2 ((VkStructureType)1000146001)
 #define VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2 ((VkStructureType)1000146003)
 typedef struct VkMemoryDedicatedRequirements {
@@ -1661,6 +1662,11 @@ typedef struct VkMemoryDedicatedAllocateInfo {
     VkImage image;
     VkBuffer buffer;
 } VkMemoryDedicatedAllocateInfo;
+typedef struct VkBufferMemoryRequirementsInfo2 {
+    VkStructureType sType;
+    const void *pNext;
+    VkBuffer buffer;
+} VkBufferMemoryRequirementsInfo2;
 typedef struct VkImageMemoryRequirementsInfo2 {
     VkStructureType sType;
     const void *pNext;
@@ -1677,6 +1683,8 @@ typedef struct VkMemoryRequirements2 {
     void *pNext;
     VkMemoryRequirements memoryRequirements;
 } VkMemoryRequirements2;
+typedef void (VKAPI_PTR *PFN_vkGetBufferMemoryRequirements2)(VkDevice, const VkBufferMemoryRequirementsInfo2 *,
+                                                          VkMemoryRequirements2 *);
 typedef void (VKAPI_PTR *PFN_vkGetImageMemoryRequirements2)(VkDevice, const VkImageMemoryRequirementsInfo2 *,
                                                          VkMemoryRequirements2 *);
 
@@ -2697,6 +2705,7 @@ typedef VkResult (VKAPI_PTR *PFN_vkQueuePresentKHR)(VkQueue queue, const VkPrese
     X(vkCmdBeginQuery) \
     X(vkCmdEndQuery) \
     X(vkCmdWriteTimestamp) \
+    X(vkGetBufferMemoryRequirements2) \
     X(vkGetImageMemoryRequirements2)
 
 #define VULKAN_MINI_DECLARE_FUNCTION(name) PFN_##name name;

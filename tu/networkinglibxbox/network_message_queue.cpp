@@ -38,6 +38,13 @@
 #define NETWORK_MESSAGE_QUEUE_HEAP (*(c_rockall_heap **)(network_shared_memory_storage + 36))
 #else
 #define NETWORK_MESSAGE_QUEUE_HEAP (network_shared_memory_globals.heap)
+extern "C" void port_write_error(const char *text);
+static void network_message_queue_missing_fragment(c_network_message_queue *queue)
+{
+    if (!queue->m_connection_lost)
+        port_write_error("port: network: outgoing fragment missing, closing channel\n");
+    queue->m_connection_lost = true;
+}
 #endif
 
 __forceinline void c_network_message_queue::free_first_incoming_fragment()
@@ -85,6 +92,18 @@ s_network_message_queue_buffer g_network_message_receive_buffer;
 // @address 0x11cd7d0 ?g_network_message_decode_buffer@@3Us_network_message_queue_buffer@@A
 
 void c_network_message_queue::reset() {
+#if !defined(_XBOX) || defined(__clang__)
+    // A failed channel can have fewer records than its sequence window. Release
+    // the records we actually own, even when recycling the channel for a retry.
+    if (m_initialized) {
+        while (m_first_outgoing_fragment)
+            free_first_outgoing_fragment();
+        while (m_first_incoming_fragment)
+            free_first_incoming_fragment();
+    }
+    m_first_outgoing_fragment = m_last_outgoing_fragment = 0;
+    m_first_incoming_fragment = m_last_incoming_fragment = 0;
+#else
     if (m_initialized) {
         if (!m_outgoing_window.empty()) {
             for (long sequence = m_outgoing_window.oldest_sequence_number();
@@ -99,6 +118,7 @@ void c_network_message_queue::reset() {
             }
         }
     }
+#endif
     m_connection_lost = false;
     m_connect_establish_pending = false;
     m_message_sent = false;
@@ -203,6 +223,14 @@ bool c_network_message_queue::has_data_to_transmit(bool *urgent) const {
         const s_outgoing_fragment_record *fragment = get_first_outgoing_fragment();
         for (long sequence = m_outgoing_window.oldest_sequence_number();
              sequence <= m_outgoing_window.newest_sequence_number(); ++sequence) {
+#if !defined(_XBOX) || defined(__clang__)
+            // Never acknowledge or skip a gap in a reliable stream. Retire the
+            // channel via the same path as a failed fragment allocation.
+            if (!fragment) {
+                network_message_queue_missing_fragment(const_cast<c_network_message_queue *>(this));
+                return false;
+            }
+#endif
             if ((fragment->flags & 4) != 0 && (m_connected || sequence == 1)) {
                 result = true;
                 break;
@@ -220,6 +248,12 @@ void c_network_message_queue::notify_packet_retired(long identifier, bool acknow
         c_network_message_queue::s_outgoing_fragment_record *fragment = m_first_outgoing_fragment;
         for (long sequence = m_outgoing_window.oldest_sequence_number();
              sequence <= m_outgoing_window.newest_sequence_number(); ++sequence) {
+#if !defined(_XBOX) || defined(__clang__)
+            if (!fragment) {
+                network_message_queue_missing_fragment(this);
+                return;
+            }
+#endif
             if (fragment->identifier == identifier) {
                 fragment->identifier = -1;
                 if (acknowledged)
@@ -255,7 +289,11 @@ void c_network_message_queue::notify_packet_retired(long identifier, bool acknow
 }
 // @address 0x42c808 network_message_queue_send_connect_establish
 void network_message_queue_send_connect_establish(c_network_message_queue *queue, long a, long b, const void *args) {
-    if (queue->m_connect_establish_pending) {
+    if (queue->m_connect_establish_pending
+#if !defined(_XBOX) || defined(__clang__)
+        && queue->m_first_outgoing_fragment
+#endif
+    ) {
         c_network_message_queue::s_outgoing_fragment_record *fragment = queue->m_first_outgoing_fragment;
         c_bitstream packet;
         bitstream_construct(&packet, g_network_connect_establish_buffer.data, sizeof(g_network_connect_establish_buffer.data));
@@ -308,8 +346,10 @@ void c_network_message_queue::send_message(e_network_message_type network_messag
                 }
                 s_outgoing_fragment_record *fragment = network_message_queue_allocate_outgoing_fragment(this, fragment_bytes);
                 if (fragment != 0) {
+#if defined(_XBOX) && !defined(__clang__)
                     m_outgoing_window.open(m_outgoing_window.newest_sequence_number() + 1);
                     memset(fragment, 0, sizeof(*fragment));
+#endif
                     fragment->flags = 4;
                     if (last)
                         fragment->flags |= 8;
@@ -319,6 +359,10 @@ void c_network_message_queue::send_message(e_network_message_type network_messag
                     fragment->size = (unsigned char)fragment_bytes;
                     fragment->identifier = -1;
                     memcpy(fragment->data, buffer, fragment_bytes);
+#if !defined(_XBOX) || defined(__clang__)
+                    // Allocation owns the list links. Publish only the initialized payload.
+                    m_outgoing_window.open(m_outgoing_window.newest_sequence_number() + 1);
+#endif
                     remaining_bits -= 256;
                     buffer += 32;
                     if (last)
@@ -499,11 +543,20 @@ bool c_network_message_queue::handle_fragment(
                     break;
                 } else {
                     long sequence_number = m_incoming_window.newest_sequence_number() + 1;
+#if defined(_XBOX) && !defined(__clang__)
                     m_incoming_window.open(sequence_number);
+#endif
                     fragment_record = network_message_queue_allocate_last_incoming_fragment(this, 32);
                     if (fragment_record == 0) {
+#if !defined(_XBOX) || defined(__clang__)
+                        m_connection_lost = true;
+#endif
                         break;
                     } else {
+#if !defined(_XBOX) || defined(__clang__)
+                        // Publish a sequence only once its storage exists.
+                        m_incoming_window.open(sequence_number);
+#endif
                         memset(fragment_record, 0, offsetof(s_incoming_fragment_record, data));
                     }
                 }
@@ -547,6 +600,12 @@ bool c_network_message_queue::write_to_packet(long packet_sequence_number, c_bit
                  sequence <= m_outgoing_window.newest_sequence_number(); ++sequence) {
                 if (!m_connected && sequence != 1)
                     break;
+#if !defined(_XBOX) || defined(__clang__)
+                if (!fragment) {
+                    network_message_queue_missing_fragment(this);
+                    break;
+                }
+#endif
                 if ((fragment->flags & 4) != 0) {
                     long sequence_offset = sequence - previous_sequence;
                     packet->push_position();

@@ -303,10 +303,18 @@ private:
     s_font_character m_character;
 };
 
+#if !defined(_XBOX) || defined(__clang__)
+static const s_font_character *native_character(long font, unsigned long character);
+#endif
+
 // The chud and rasterizer draw strings predict characters identically; the
 // linker folded both virtuals onto one body at 0x18a118.
 static __forceinline bool glyph_cache_predict_character(c_font_cache *font_cache, e_font_id font, utf32 character)
 {
+#if !defined(_XBOX) || defined(__clang__)
+    if (native_character(font, character.character))
+        return true;
+#endif
     bool result = false;
     if (g_rasterizer_text_glyph_cache.initialized)
     {
@@ -463,6 +471,15 @@ class c_interlocked_long;
 // @address 0x46bd38 rasterizer_text_try_and_get_glyph
 extern "C" bool rasterizer_text_try_and_get_glyph(c_font_cache *font_cache, e_font_id font, utf32 character, bool precache, long *out_value, long *out_index)
 {
+#if !defined(_XBOX) || defined(__clang__)
+    // Measuring native text never decodes or uploads a fallback bitmap.
+    if (out_value && !out_index)
+        if (const s_font_character *metrics = native_character(font, character.character))
+        {
+            *(const s_font_character **)out_value = metrics;
+            return true;
+        }
+#endif
 #ifdef HALO3_64BIT
     const s_font_character *value_ptr = 0;
 #else
@@ -551,12 +568,21 @@ void c_chud_draw_string::draw_character(c_font_cache *font_cache, e_font_id font
     float y, float tx, float ty, float width, float height)
 {
     long index;
+#if !defined(_XBOX) || defined(__clang__)
+    const bool native = native_character(font, character.character) != NULL;
+    if (native || rasterizer_text_try_and_get_glyph(font_cache, font, character, true, 0, &index))
+    {
+        real_rectangle2d texture;
+        texture.x0 = native ? tx : (float)g_rasterizer_text_glyph_cache.entries[index].x + tx;
+        texture.y0 = native ? ty : (float)g_rasterizer_text_glyph_cache.entries[index].y + ty;
+#else
     if (rasterizer_text_try_and_get_glyph(font_cache, font, character, true, 0, &index))
     {
         const s_hardware_character *hardware = &g_rasterizer_text_glyph_cache.entries[index];
         real_rectangle2d texture;
         texture.x0 = (float)hardware->x + tx;
         texture.y0 = (float)hardware->y + ty;
+#endif
         texture.x1 = texture.x0 + width;
         texture.y1 = texture.y0 + height;
         real_rectangle2d position;
@@ -590,6 +616,13 @@ void c_chud_draw_string::draw_character(c_font_cache *font_cache, e_font_id font
             position.x0 + fraction.x1 * (position.x1 - position.x0),
             position.y0 + fraction.y0 * (position.y1 - position.y0),
             position.y0 + fraction.y1 * (position.y1 - position.y0));
+#if !defined(_XBOX) || defined(__clang__)
+        if (native)
+        {
+            port_hud_queue_character(m_geometry, font, character.character, &texture, &position, m_scale);
+            return;
+        }
+#endif
         chud_widget_geometry_add_character(m_geometry, &texture, &position, m_scale);
     }
 }
@@ -1075,16 +1108,6 @@ static __forceinline void rasterizer_text_texture_unlock(long handle)
 }
 
 #if !defined(_XBOX) || defined(__clang__)
-struct s_rasterizer_text_hd_slot
-{
-    e_port_hd_font_family family;
-    int strike_size;
-    short width, height, bearing, top;
-    unsigned short keycap; // a keyboard and mouse prompt (keycap.h), drawn whole at the screen's resolution
-};
-
-static s_rasterizer_text_hd_slot g_hd_glyph_slots[512];
-
 static int rasterizer_text_hd_strike(const s_font_header *header, e_port_hd_font_family *family)
 {
     const char *name = header->name;
@@ -1120,66 +1143,148 @@ static float rasterizer_text_hd_tracking(e_port_hd_font_family family)
     return family == PORT_HD_FONT_CONDUIT ? k_port_hd_conduit_tracking : 0.0f;
 }
 
+// The fonts are immutable. Cache strike metrics by value on each layout thread so a
+// queued string never depends on a pointer into the game's evictable character cache.
+struct s_native_character
+{
+    s_font_character metrics;
+    e_port_hd_font_family family;
+    float advance;
+    unsigned short strike, codepoint;
+    short ascent;
+    bool keycap, missing;
+};
+
+static const s_native_character *native_glyph(const s_font_header *header, unsigned long character)
+{
+    if (!header || character > 0xffff)
+        return NULL;
+    e_port_hd_font_family family = PORT_HD_FONT_CONDUIT;
+    const bool keycap = character >= k_keycap_first && character < k_keycap_first + k_keycap_color_count * k_keycap_stride;
+    if (!keycap && !rasterizer_text_hd_character(character))
+        return NULL;
+    const int strike = keycap ? header->ascending_height + header->descending_height :
+        rasterizer_text_hd_strike(header, &family);
+    if (strike <= 0 || strike > 192)
+        return NULL;
+    static __declspec(thread) s_native_character cache[256];
+    s_native_character &entry = cache[(character + strike * 37 + family * 11) & 255];
+    // Keycaps also use the strike's baseline. Different fonts can share a line height.
+    if (entry.strike == strike && entry.family == family && entry.codepoint == character &&
+        (!keycap || entry.ascent == header->ascending_height))
+        return entry.missing ? NULL : &entry;
+    s_font_character metrics = {};
+    float advance = 0;
+    if (keycap)
+    {
+        const void *record = port_keycap_record(character, strike);
+        if (!record)
+            return NULL;
+        memcpy(&metrics, record, sizeof(metrics));
+        metrics.packed_size = 0;
+        const int asc = header->ascending_height;
+        metrics.top = (short)MIN(asc, MAX(metrics.height - header->descending_height,
+            (5 * metrics.height + 4 * asc + 5) / 10));
+    }
+    else
+    {
+        s_port_hd_glyph bounds;
+        if (!port_hd_font_measure(family, character, (float)strike, &bounds, &advance))
+        {
+            // A missing outline will continue to use the game's bitmap for this face.
+            entry.strike = (unsigned short)strike;
+            entry.family = family;
+            entry.codepoint = (unsigned short)character;
+            entry.missing = true;
+            return NULL;
+        }
+        metrics.width = (short)bounds.width;
+        metrics.height = (short)bounds.height;
+        metrics.bearing = (short)bounds.bearing_x;
+        metrics.top = (short)bounds.bearing_y;
+        advance = (advance + rasterizer_text_hd_tracking(family)) * strike;
+        metrics.advance = (short)(advance + 0.5f) - metrics.bearing;
+    }
+    entry.metrics = metrics;
+    entry.advance = advance;
+    entry.family = family;
+    entry.strike = (unsigned short)strike;
+    entry.codepoint = (unsigned short)character;
+    entry.ascent = header->ascending_height;
+    entry.keycap = keycap;
+    entry.missing = false;
+    return &entry;
+}
+
+static const s_font_character *native_character(long font, unsigned long character)
+{
+    const s_native_character *glyph = native_glyph(font_get_header(font), character);
+    return glyph ? &glyph->metrics : NULL;
+}
+
 bool port_hd_text_spacing(const s_font_header *header, unsigned long previous, unsigned long character,
     s_port_hd_text_spacing *spacing)
 {
-    e_port_hd_font_family family;
-    int strike;
-    float advance;
-    if (!header || !rasterizer_text_hd_character(character) || !port_ui_hd_text_enabled() || !port_hd_font_available() ||
-        !(strike = rasterizer_text_hd_strike(header, &family)))
+    const s_native_character *glyph = native_glyph(header, character);
+    if (!glyph || glyph->keycap)
         return false;
-    const unsigned int codepoint = port_ui_hd_text_codepoint(family, strike, character);
-    if (!port_hd_font_advance(family, codepoint, &advance))
-        return false;
-    spacing->advance = (advance + rasterizer_text_hd_tracking(family)) * strike;
+    const e_port_hd_font_family family = glyph->family;
+    const int strike = glyph->strike;
+    spacing->advance = glyph->advance;
     spacing->kerning = rasterizer_text_hd_character(previous)
-        ? port_hd_font_kerning(family, port_ui_hd_text_codepoint(family, strike, previous), codepoint) * strike
+        ? port_hd_font_kerning(family, previous, character) * strike
         : 0.0f;
     return true;
 }
 
-int port_hd_hud_slot(const real_rectangle2d &texels)
+// A fallback tile can be a different size. Preserve the clipped fraction of each
+// axis so a native measurement never samples outside the bitmap's bounds.
+void port_text_bitmap_texels(long font, unsigned long character, long index, real_rectangle2d *texels)
 {
-    const s_hardware_character_cache_globals &cache = g_rasterizer_text_glyph_cache;
-    // Clipping can move the UVs inside the tile. Use the dimensions saved at
-    // upload so drawing queued HUD geometry never dereferences CPU glyph data.
-    for (long i = cache.head_index; i != cache.tail_index; i = (i + 1) & 511)
+    const s_hardware_character &tile = g_rasterizer_text_glyph_cache.entries[index];
+    const s_font_character *metrics = native_character(font, character);
+    const s_font_character *bitmap = tile.font_character_pointer;
+    if (metrics && bitmap && metrics->width > 0 && metrics->height > 0)
     {
-        const s_hardware_character &tile = cache.entries[i];
-        const s_rasterizer_text_hd_slot &hd = g_hd_glyph_slots[i];
-        if (hd.strike_size && tile.key != 0xffffffff &&
-            texels.x0 >= tile.x && texels.y0 >= tile.y &&
-            texels.x1 <= tile.x + hd.width && texels.y1 <= tile.y + hd.height)
-            return i;
+        const float sx = (float)bitmap->width / metrics->width;
+        const float sy = (float)bitmap->height / metrics->height;
+        texels->x0 = MAX(0.0f, texels->x0 * sx);
+        texels->x1 = MIN((float)bitmap->width, texels->x1 * sx);
+        texels->y0 = MAX(0.0f, texels->y0 * sy);
+        texels->y1 = MIN((float)bitmap->height, texels->y1 * sy);
     }
-    return -1;
+    texels->x0 += tile.x;
+    texels->x1 += tile.x;
+    texels->y0 += tile.y;
+    texels->y1 += tile.y;
 }
 
-D3DTexture *port_hd_place_glyph(int slot, float pixels_x, float pixels_y, bool pixel_grid, real_rectangle2d *position,
-    const real_rectangle2d *retail_texels, real_rectangle2d *uv)
+D3DTexture *port_hd_place_glyph(long font, unsigned long character, float pixels_x, float pixels_y, bool pixel_grid,
+    real_rectangle2d *position, const real_rectangle2d *texels, real_rectangle2d *uv)
 {
-    const s_rasterizer_text_hd_slot &retail = g_hd_glyph_slots[slot];
-    const s_hardware_character &tile = g_rasterizer_text_glyph_cache.entries[slot];
-    const float texel_width = retail_texels->x1 - retail_texels->x0;
-    const float texel_height = retail_texels->y1 - retail_texels->y0;
-    if (!retail.strike_size || pixels_x <= 0 || pixels_y <= 0 || texel_width <= 0 || texel_height <= 0)
+    const s_native_character *glyph = native_glyph(font_get_header(font), character);
+    if (!glyph)
         return NULL;
-    // The caller's units to a retail texel, and where the whole tile is (the layout may have clipped it).
+    const s_font_character &metrics = glyph->metrics;
+    const float texel_width = texels->x1 - texels->x0;
+    const float texel_height = texels->y1 - texels->y0;
+    if (pixels_x <= 0 || pixels_y <= 0 || texel_width <= 0 || texel_height <= 0)
+        return NULL;
+    // The caller's units to a layout texel, and where the whole tile is (the layout may have clipped it).
     const float sx = (position->x1 - position->x0) / texel_width;
     const float sy = (position->y1 - position->y0) / texel_height;
-    const float tile_x = position->x0 + (tile.x - retail_texels->x0) * sx;
-    const float tile_y = position->y0 + (tile.y - retail_texels->y0) * sy;
+    const float tile_x = position->x0 - texels->x0 * sx;
+    const float tile_y = position->y0 - texels->y0 * sy;
     // The HD glyph in render target pixels.
     float x, y, w, h;
     D3DTexture *texture;
-    if (retail.keycap)
+    if (glyph->keycap)
     {
         // The whole key at the pixel size of its baked tile on screen, drawn over that tile.
-        const float px = retail.height * sy * pixels_y;
+        const float px = metrics.height * sy * pixels_y;
         const unsigned int height = px >= 192.0f ? 192 : (unsigned int)(px + 0.5f);
-        const unsigned int width = (unsigned int)(retail.width * sx * pixels_x * height / px + 0.5f);
-        texture = height ? port_ui_hd_keycap_glyph(retail.keycap, width, height, uv) : NULL;
+        const unsigned int width = (unsigned int)(metrics.width * sx * pixels_x * height / px + 0.5f);
+        texture = height ? port_ui_hd_keycap_glyph(character, width, height, uv) : NULL;
         if (!texture)
             return NULL;
         x = tile_x * pixels_x;
@@ -1194,9 +1299,9 @@ D3DTexture *port_hd_place_glyph(int slot, float pixels_x, float pixels_y, bool p
     }
     else
     {
-        // The layout's pen and baseline: the retail bitmap sits its bearing right of the pen, its top above the baseline.
-        float pen = (tile_x - retail.bearing * sx) * pixels_x;
-        float baseline = (tile_y + retail.top * sy) * pixels_y;
+        // The layout's pen and baseline: the glyph sits its bearing right of the pen, its top above the baseline.
+        float pen = (tile_x - metrics.bearing * sx) * pixels_x;
+        float baseline = (tile_y + metrics.top * sy) * pixels_y;
         int phase = 0;
         if (pixel_grid)
         {
@@ -1209,8 +1314,8 @@ D3DTexture *port_hd_place_glyph(int slot, float pixels_x, float pixels_y, bool p
             baseline = floorf(baseline + 0.5f);
         }
         s_port_ui_hd_glyph hd;
-        texture = port_ui_hd_text_glyph(retail.family, retail.strike_size, retail.strike_size * sx * pixels_x,
-            retail.strike_size * sy * pixels_y, phase, tile.key & 0xffff, &hd, uv);
+        texture = port_ui_hd_text_glyph(glyph->family, glyph->strike * sx * pixels_x,
+            glyph->strike * sy * pixels_y, phase, character, &hd, uv);
         if (!texture)
             return NULL;
         x = pen + hd.bearing_x;
@@ -1222,14 +1327,14 @@ D3DTexture *port_hd_place_glyph(int slot, float pixels_x, float pixels_y, bool p
     y /= pixels_y;
     w /= pixels_x;
     h /= pixels_y;
-    // Clip only the sides the layout clipped (a scrolling list, a text box); an outline may reach past its retail bitmap.
-    const float tile_x1 = tile.x + retail.width, tile_y1 = tile.y + retail.height;
+    // Clip only the sides the layout clipped (a scrolling list, a text box); an outline may reach past its layout bounds.
+    const float tile_x1 = metrics.width, tile_y1 = metrics.height;
     real_rectangle2d clipped;
     set_rectangle2d_corners(&clipped,
-        retail_texels->x0 > tile.x ? MAX(position->x0, x) : x,
-        retail_texels->x1 < tile_x1 ? MIN(position->x1, x + w) : x + w,
-        retail_texels->y0 > tile.y ? MAX(position->y0, y) : y,
-        retail_texels->y1 < tile_y1 ? MIN(position->y1, y + h) : y + h);
+        texels->x0 > 0 ? MAX(position->x0, x) : x,
+        texels->x1 < tile_x1 ? MIN(position->x1, x + w) : x + w,
+        texels->y0 > 0 ? MAX(position->y0, y) : y,
+        texels->y1 < tile_y1 ? MIN(position->y1, y + h) : y + h);
     if (clipped.x1 <= clipped.x0 || clipped.y1 <= clipped.y0)
         return NULL;
     const float du = (uv->x1 - uv->x0) / w, dv = (uv->y1 - uv->y0) / h;
@@ -1306,15 +1411,6 @@ extern "C" long rasterizer_text_allocate_and_upload_glyph(
     }
     s_hardware_character *hardware_character = &g_rasterizer_text_glyph_cache.entries[g_rasterizer_text_glyph_cache.tail_index];
     long hardware_character_index = g_rasterizer_text_glyph_cache.tail_index;
-#if !defined(_XBOX) || defined(__clang__)
-    s_rasterizer_text_hd_slot &hd_slot = g_hd_glyph_slots[hardware_character_index];
-    hd_slot.strike_size = 0;
-    hd_slot.keycap = 0;
-    hd_slot.width = font_character->width;
-    hd_slot.height = font_character->height;
-    hd_slot.bearing = font_character->bearing;
-    hd_slot.top = font_character->top;
-#endif
     if (!g_font_globals.disabled)
         font_cache->character_data_set_hardware_block_index((e_character_data_index)data_index, g_rasterizer_text_glyph_cache.tail_index);
     hardware_character->key = key;
@@ -1326,22 +1422,6 @@ extern "C" long rasterizer_text_allocate_and_upload_glyph(
     unsigned short pixels[16384];
     if (font_cache->get_pixels((e_font_id)key, rasterizer_text_make_utf32(data_index), font_character, pixels))
     {
-#if !defined(_XBOX) || defined(__clang__)
-        const s_font_package *package = g_font_globals.package;
-        const unsigned long physical_font = key >> 16;
-        const unsigned int codepoint = key & 0xffff;
-        if (package && physical_font < (unsigned long)package->font_count && rasterizer_text_hd_character(codepoint))
-        {
-            // The cache key identifies the actual strike, including language and fallback selection.
-            const s_font_header *header = (const s_font_header *)((const char *)package + package->fonts[physical_font].header_offset);
-            hd_slot.strike_size = rasterizer_text_hd_strike(header, &hd_slot.family);
-        }
-        else if (port_keycap_label(codepoint) && font_character->width > 0 && font_character->height > 0)
-        {
-            hd_slot.strike_size = font_character->height;
-            hd_slot.keycap = (unsigned short)codepoint;
-        }
-#endif
         c_rasterizer_texture_ref texture_ref(-1);
         reinterpret_cast<rasterizer_sampler_texture_reference_call>(&c_rasterizer::set_sampler_texture)(0, texture_ref);
         long flags = 0;
@@ -1438,9 +1518,7 @@ bool c_rasterizer_draw_string::render_glyphs_with_color_and_offset(c_font_cache 
         float cosine_rotation = m_cosine;
         real_vector2d render_scale = rasterizer_text_get_aspect_ratio_scaling();
 #if !defined(_XBOX) || defined(__clang__)
-        // Keyboard and mouse prompts follow the HD Text setting even where the Guide draws its text another way.
-        const bool hd_text = port_ui_hd_text_enabled();
-        const bool hd_enabled = (hd_text || port_menu_hd_text_enabled()) && port_ui_hd_text_prepare_atlas();
+        const bool hd_enabled = port_ui_hd_text_prepare_atlas();
 #endif
         rectangle2d bounds;
         if (c_player_view::get_current())
@@ -1462,12 +1540,14 @@ bool c_rasterizer_draw_string::render_glyphs_with_color_and_offset(c_font_cache 
             long hardware_index;
             utf32 character;
             character.character = m_glyph_group_render_data.glyphs[i].character;
+#if defined(_XBOX) && !defined(__clang__)
             if (!rasterizer_text_try_and_get_glyph(font_cache, (e_font_id)texture_index, character, true, 0, &hardware_index))
             {
                 success = false;
                 break;
             }
             s_hardware_character *hardware_character = &g_rasterizer_text_glyph_cache.entries[hardware_index];
+#endif
             float x = m_glyph_group_render_data.glyphs[i].x;
             float y = m_glyph_group_render_data.glyphs[i].y;
             float left = offset->i * scale + x;
@@ -1476,8 +1556,12 @@ bool c_rasterizer_draw_string::render_glyphs_with_color_and_offset(c_font_cache 
             float ty = m_glyph_group_render_data.glyphs[i].ty;
             float width = m_glyph_group_render_data.glyphs[i].width;
             float height = m_glyph_group_render_data.glyphs[i].height;
+#if !defined(_XBOX) || defined(__clang__)
+            float u_base = tx, v_base = ty;
+#else
             float u_base = (float)(double)hardware_character->x + tx;
             float v_base = (float)(double)hardware_character->y + ty;
+#endif
             corners[0].color = corners[1].color = corners[2].color = corners[3].color = color;
             corners[0].x = corners[3].x = left;
             corners[1].x = corners[2].x = width * scale + left;
@@ -1491,9 +1575,8 @@ bool c_rasterizer_draw_string::render_glyphs_with_color_and_offset(c_font_cache 
                 real_rectangle2d position, texels;
                 set_rectangle2d_corners(&position, left, width * scale + left, top, height * scale + top);
                 set_rectangle2d_corners(&texels, u_base, u_base + width, v_base, v_base + height);
-                if (hd_text || g_hd_glyph_slots[hardware_index].keycap)
-                    hd_texture = port_hd_place_glyph(hardware_index, render_scale.i, render_scale.j,
-                        sine_rotation == k_rasterizer_text_zero, &position, &texels, &hd_uv);
+                hd_texture = port_hd_place_glyph(texture_index, character.character, render_scale.i, render_scale.j,
+                    sine_rotation == k_rasterizer_text_zero, &position, &texels, &hd_uv);
                 if (hd_texture)
                 {
                     corners[0].x = corners[3].x = position.x0;
@@ -1503,6 +1586,20 @@ bool c_rasterizer_draw_string::render_glyphs_with_color_and_offset(c_font_cache 
                     has_hd_glyphs = true;
                 }
                 hd_textures[triangle_count / 2] = hd_texture;
+            }
+            if (!hd_texture)
+            {
+                if (!rasterizer_text_try_and_get_glyph(font_cache, (e_font_id)texture_index, character, true, 0, &hardware_index))
+                {
+                    success = false;
+                    break;
+                }
+                real_rectangle2d bitmap = {tx, tx + width, ty, ty + height};
+                port_text_bitmap_texels(texture_index, character.character, hardware_index, &bitmap);
+                u_base = bitmap.x0;
+                v_base = bitmap.y0;
+                width = bitmap.x1 - bitmap.x0;
+                height = bitmap.y1 - bitmap.y0;
             }
 #endif
             if (sine_rotation != k_rasterizer_text_zero)

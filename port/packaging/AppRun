@@ -13,6 +13,7 @@
 # release. "AppRun --follow beta|release" is how the launcher window switches: it looks and installs at once,
 # without starting anything, and exits 10 when it installed a build, 0 when there was nothing to install,
 # 1 when it could not look or the download failed, 2 when this copy cannot update itself.
+# --check-channel beta|release reports availability without installing or changing the channel.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -69,15 +70,18 @@ followed_channel() {
 UPDATED_TAG=""
 check_and_apply_update() {
   local mode="$1" follow="$2"
-  [[ "${RECOMPLAUNCHER:-}" == "1" ]] && return 0
+  [[ "${RECOMPLAUNCHER:-}" == "1" ]] && return 2
   [[ "$mode" == "no" ]] && return 0
-  [[ "${HALO3_NO_UPDATE:-0}" == "1" && "$mode" != "force" ]] && return 0
-  [[ "${HALO3_WINDOW:-1}" == "0" && "$mode" != "force" ]] && return 0
+  [[ "${HALO3_NO_UPDATE:-0}" == "1" && "$mode" == "auto" ]] && return 0
+  [[ "${HALO3_WINDOW:-1}" == "0" && "$mode" == "auto" ]] && return 0
   [[ -n "${FLATPAK_ID:-}" || -e /.flatpak-info ]] && return 2
   local version_pattern='v?([0-9]+)\.([0-9]+)\.([0-9]+)(-([0-9]+)-g[0-9a-fA-F]+)?(-dirty)?'
   local beta_pattern='v?([0-9]+)\.([0-9]+)\.([0-9]+)-beta\.([0-9]{1,5})'
   [[ "$LOCAL_VERSION" =~ ^$version_pattern$ || "$LOCAL_VERSION" =~ ^$beta_pattern$ ]] || return 2
-  command -v curl python3 sha256sum flock >/dev/null 2>&1 || return 2
+  command -v curl >/dev/null && command -v python3 >/dev/null || return 2
+  if [[ "$mode" != "check" ]]; then
+    command -v sha256sum >/dev/null && command -v flock >/dev/null || return 2
+  fi
 
   local dir original_id
   dir="$(dirname -- "${APPIMAGE:-.}")"
@@ -136,17 +140,19 @@ print(json.dumps({"tag_name": tag, "assets": assets, "from_web": True}))
 ' "$web_url" "$tag" 2>/dev/null)" || return 1
   fi
 
-  # A copy that follows the beta also reads the list of releases, which has the pre-releases (or, when the API
+  # Beta followers and manual checks also read the list of releases, which has the pre-releases (or, when the API
   # does not answer, the website's feed of releases). When the betas cannot be read nothing is done, or a copy
   # on a beta build would be taken back to the release. HALO3_UPDATE_BETA_API_URL names another list, for tests.
   local list_file=""
-  if [[ "$follow" == "beta" ]]; then
+  if [[ "$follow" == "beta" || "$mode" == "check" ]]; then
     list_file="$(mktemp)" || return 1
     local list_url="${HALO3_UPDATE_BETA_API_URL:-}" list_protocols="$protocols" atom
     [[ -z "$list_url" && -z "${HALO3_UPDATE_API_URL:-}" ]] && list_url="https://api.github.com/repos/${repo}/releases?per_page=20"
     [[ "$list_url" == http://* ]] && list_protocols='=http,https'
+    local list_auth=()
+    if [[ "$list_url" == https://api.github.com/* ]]; then list_auth=("${curl_auth[@]}"); fi
     if [[ -z "$list_url" ]] || ! curl "${curl_base[@]}" -L --proto "$list_protocols" --proto-redir "$list_protocols" \
-        "${curl_auth[@]}" --max-time 8 --max-filesize 8388608 -H "Accept: application/vnd.github+json" \
+        "${list_auth[@]}" --max-time 8 --max-filesize 8388608 -H "Accept: application/vnd.github+json" \
         -o "$list_file" -- "$list_url" 2>/dev/null; then
       if [[ "$web_url" == https://* || "$web_url" == http://* ]] &&
           atom="$(curl "${web_opts[@]}" --max-time 8 --max-filesize 8388608 -- "$web_url/releases.atom" 2>/dev/null)"; then
@@ -162,9 +168,12 @@ print(json.dumps([{"tag_name": tag, "prerelease": True, "from_web": True,
                    "assets": [{"name": name, "browser_download_url": f"{base}/releases/download/{tag}/{name}"}
                               for name in names]} for tag in tags]))
 ' "$web_url" <<< "$atom" > "$list_file" 2>/dev/null || { rm -f -- "$list_file"; return 1; }
-      else
+      elif [[ "$follow" == "beta" ]]; then
         rm -f -- "$list_file"
         return 1
+      else
+        # Optional beta information must not block a Release update.
+        : > "$list_file"
       fi
     fi
   fi
@@ -183,6 +192,8 @@ local, url_key, release_pattern, beta_pattern, follow, list_file = sys.argv[1:7]
 names = ("Halo3-x86_64.AppImage", "Halo3-x86_64.AppImage.sha256")
 
 def version(text):
+    if not isinstance(text, str) or len(text) > 60:
+        return None, None
     match = re.fullmatch(release_pattern, text or "")
     if match:
         major, minor, patch, _, distance, _ = match.groups()
@@ -209,14 +220,19 @@ if isinstance(latest, dict) and not latest.get("prerelease"):
     assets = files(latest)
     if key is not None and line == "" and assets:
         best = (key, latest, assets)
-if follow == "beta":
+stable = best
+preview_failed = False
+if list_file:
     try:
         with open(list_file, encoding="utf-8") as f:
             candidates = json.load(f)
+        if not isinstance(candidates, list):
+            raise ValueError()
     except (OSError, ValueError):
-        sys.exit(3)
-    if not isinstance(candidates, list):
-        sys.exit(3)
+        if follow == "beta":
+            sys.exit(3)
+        candidates = []
+        preview_failed = True
     for release in candidates:
         if not isinstance(release, dict) or not release.get("prerelease"):
             continue
@@ -224,6 +240,9 @@ if follow == "beta":
         assets = files(release)
         if key is not None and line == "beta" and assets and (best is None or key > best[0]):
             best = (key, release, assets)
+preview = best if follow == "release" and best is not stable else None
+if follow == "release":
+    best = stable
 if best is None:
     sys.exit(3)
 
@@ -231,8 +250,16 @@ key, release, assets = best
 tag = release["tag_name"]
 current, current_line = version(local)
 _, line = version(tag)
-if current is None or tag.lstrip("v") == local.lstrip("v") or (line == current_line and key <= current):
-    sys.exit(1)
+if current is None:
+    sys.exit(3)
+if line == current_line and key <= current:
+    if preview and preview[0] > current:
+        print(preview[1]["tag_name"])
+        sys.exit(22)
+    if preview_failed:
+        sys.exit(23)
+    # Leave exit 1 for interpreter errors. Only this explicit result means current.
+    sys.exit(4)
 
 key_name = "browser_download_url" if release.get("from_web") else url_key
 urls = [assets[name].get(key_name) or "" for name in names]
@@ -242,10 +269,18 @@ for url in urls:
     if key_name == "url" and not url.startswith("https://api.github.com/"):
         sys.exit(3)
 print(tag, *urls, "web" if release.get("from_web") else "api", sep="\n")
-' "$LOCAL_VERSION" "$asset_url_key" "$version_pattern" "$beta_pattern" "$follow" "${list_file:-/nonexistent}" \
+' "$LOCAL_VERSION" "$asset_url_key" "$version_pattern" "$beta_pattern" "$follow" "$list_file" \
     <<< "$json" 2>/dev/null)" || rc=$?
   [[ -n "$list_file" ]] && rm -f -- "$list_file"
-  [[ $rc -eq 1 ]] && return 0
+  [[ $rc -eq 4 ]] && return 0
+  if [[ "$mode" == "check" ]]; then
+    case "$rc" in
+      0) printf '%s\n' "${parsed%%$'\n'*}"; return 20 ;;
+      22) printf '%s\n' "$parsed"; return 22 ;;
+      23) return 23 ;;
+      *) return 1 ;;
+    esac
+  fi
   [[ $rc -eq 0 ]] || return 1
   local release=()
   mapfile -t release <<< "$parsed"
@@ -283,11 +318,14 @@ print(tag, *urls, "web" if release.get("from_web") else "api", sep="\n")
   return 10
 }
 
-# The launcher window's Release / Beta switch: look and install now, start nothing.
-if [[ "${1:-}" == "--follow" ]]; then
-  case "${2:-}" in beta|release) ;; *) echo "halo3: --follow beta|release" >&2; exit 2 ;; esac
+# --check-channel only reports a tag. 20 offers an update, 22 advertises an
+# optional beta, 23 means Release is current but the beta feed was unavailable.
+if [[ "${1:-}" == "--follow" || "${1:-}" == "--check-channel" ]]; then
+  case "${2:-}" in beta|release) ;; *) echo "halo3: $1 beta|release" >&2; exit 2 ;; esac
   rc=0
-  check_and_apply_update force "$2" || rc=$?
+  mode=force
+  [[ "$1" == "--check-channel" ]] && mode=check
+  check_and_apply_update "$mode" "$2" || rc=$?
   exit "$rc"
 fi
 

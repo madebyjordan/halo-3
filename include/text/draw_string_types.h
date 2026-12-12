@@ -38,7 +38,12 @@ public:
         _text_flag_compute_bounds = 4,
         _text_flag_precache = 5,
         _text_flag_draw_more = 6,
+#if !defined(_XBOX) || defined(__clang__)
+        _text_flag_hud_line_bounds = 7,
+        k_text_flags_count = 8
+#else
         k_text_flags_count = 7
+#endif
     };
 
     c_draw_string();

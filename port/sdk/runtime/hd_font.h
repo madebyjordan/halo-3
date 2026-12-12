@@ -23,14 +23,18 @@ typedef struct s_port_hd_glyph {
     int32_t width, height, bearing_x, bearing_y;
 } s_port_hd_glyph;
 
-// Zero when HD text is disabled or no HD font loaded.
+// Zero when no font could be loaded.
 PORT_MS_ABI int port_hd_font_available(void);
 // The font's own spacing, in ems: a glyph's advance (zero when the font has no glyph for the codepoint) and the kerning
 // between a pair.
 PORT_MS_ABI int port_hd_font_advance(e_port_hd_font_family family, uint32_t codepoint, float *out_advance);
 PORT_MS_ABI float port_hd_font_kerning(e_port_hd_font_family family, uint32_t first, uint32_t second);
+// Layout needs bounds in strike pixels and advance in ems, without rasterizing a bitmap.
+PORT_MS_ABI int port_hd_font_measure(e_port_hd_font_family family, uint32_t codepoint, float ppem,
+                                    s_port_hd_glyph *out, float *out_advance);
 // The glyph's coverage at ppem_x by ppem_y pixels per em, its pen shift_x of a pixel right of a whole pixel. Coverage is
-// tightly packed, top row first. Zero when the font has no glyph or the coverage does not fit alpha_size.
+// tightly packed, top row first. Pass a null alpha pointer for metrics only.
+// Zero when the font has no glyph or the coverage does not fit alpha_size.
 PORT_MS_ABI int port_hd_font_render(e_port_hd_font_family family, float ppem_x, float ppem_y, float shift_x,
                                     uint32_t codepoint, s_port_hd_glyph *out, uint8_t *alpha, uint32_t alpha_size);
 

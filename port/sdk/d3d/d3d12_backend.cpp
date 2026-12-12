@@ -3232,7 +3232,7 @@ void copy_buffer(s_d3d12 *d, s_buffer *source, uint32_t source_offset, s_buffer 
 }
 
 void copy_buffer_to_image(s_d3d12 *d, s_buffer *buffer, uint32_t offset, uint32_t row_length, s_image *image,
-                          uint32_t width, uint32_t height)
+                          uint32_t width, uint32_t height, uint32_t dst_x, uint32_t dst_y)
 {
     ID3D12GraphicsCommandList *list = recording_list(d, "gpu_cmd_copy_buffer_to_image");
     if (list == 0 || buffer == 0 || image == 0 || width == 0 || height == 0)
@@ -3257,7 +3257,7 @@ void copy_buffer_to_image(s_d3d12 *d, s_buffer *buffer, uint32_t offset, uint32_
         buffer_state(d, buffer, k_list_frame, D3D12_RESOURCE_STATE_COPY_SOURCE);
         flush_barriers(d, list);
         const D3D12_TEXTURE_COPY_LOCATION source = buffer_location(buffer, offset, format, copy_width, copy_height, pitch);
-        list->lpVtbl->CopyTextureRegion(list, &destination, 0, 0, 0, &source, 0);
+        list->lpVtbl->CopyTextureRegion(list, &destination, dst_x, dst_y, 0, &source, 0);
     } else {
         // the rows moved to a footprint Direct3D 12 can copy from (256-byte row pitch at offset 0)
         const uint32_t aligned = align_up(pitch, D3D12_TEXTURE_DATA_PITCH_ALIGNMENT);
@@ -3274,7 +3274,7 @@ void copy_buffer_to_image(s_d3d12 *d, s_buffer *buffer, uint32_t offset, uint32_
         buffer_state(d, scratch, k_list_frame, D3D12_RESOURCE_STATE_COPY_SOURCE);
         flush_barriers(d, list);
         const D3D12_TEXTURE_COPY_LOCATION source = buffer_location(scratch, 0, format, copy_width, copy_height, aligned);
-        list->lpVtbl->CopyTextureRegion(list, &destination, 0, 0, 0, &source, 0);
+        list->lpVtbl->CopyTextureRegion(list, &destination, dst_x, dst_y, 0, &source, 0);
         retire(d, k_retired_buffer, scratch);
     }
     image_state(d, image, k_state_shader_read);
@@ -4848,9 +4848,9 @@ void op_cmd_copy_buffer(s_gpu_backend *gpu, s_gpu_buffer *source, uint32_t sourc
 }
 
 void op_cmd_copy_buffer_to_image(s_gpu_backend *gpu, s_gpu_buffer *buffer, uint32_t offset, uint32_t row_length,
-                                 s_gpu_image *image, uint32_t width, uint32_t height)
+                                 s_gpu_image *image, uint32_t width, uint32_t height, uint32_t x, uint32_t y)
 {
-    copy_buffer_to_image(self_of(gpu), buffer_of(buffer), offset, row_length, image_of(image), width, height);
+    copy_buffer_to_image(self_of(gpu), buffer_of(buffer), offset, row_length, image_of(image), width, height, x, y);
 }
 
 void op_cmd_copy_image_to_buffer(s_gpu_backend *gpu, s_gpu_image *image, uint32_t level, uint32_t layer, int32_t x,

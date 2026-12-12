@@ -155,6 +155,9 @@
 #include "physics/havok_component_class.h"
 #include "animations/animation_manager.h"
 #include "animations/mixing_board/mixing_board_definition.h"
+#if !defined(_XBOX) || defined(__clang__)
+#include "animations/animation_manager_mixing_board_inline.h"
+#endif
 template<long k_bits> class t_short_fixed;
 struct unit_passenger_iterator;
 struct euler_axis_plan;
@@ -5944,6 +5947,21 @@ bool unit_update_weapons(long unit_index)
             }
             else if (!unit_animation_weapon_raised(unit_index))
             {
+#if !defined(_XBOX) || defined(__clang__)
+                // The slider takes several ticks to rise. Use the change of target, before
+                // raise_weapon moves it, so playback is independent of the local camera.
+                if (unit->unit.player_index != NONE && unit->object.parent_object_index == NONE)
+                {
+                    c_animation_manager *manager = (c_animation_manager *)object_header_block_get(
+                        object_get(unit_index), &unit->object.animation);
+                    if (manager->get_mixing_board_slider(3)->get_target() != _slider_target_position_one)
+                    {
+                        long held = unit_inventory_try_get_weapon(unit_index, unit->unit.current_weapon_index);
+                        if (held != NONE)
+                            weapon_redraw_lowered_sword(held);
+                    }
+                }
+#endif
                 unit_animation_raise_weapon(unit_index, 0.5f);
                 long user_index = units_weapon_update_find_user(unit_index);
                 if (user_index >= 0 && user_index < 4)

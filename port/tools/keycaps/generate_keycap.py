@@ -3,8 +3,8 @@
 
 The keycap matches the menus (ODST Reloaded's design, in Halo 3's menu blue): a square-cornered frame over a faint fill
 of the same blue, with the key's name in capitals in the menus' Conduit face, spaced as the menus space it.
-port_ui_hd_keycap_glyph (port/probe/extra/guide_ingame_ui.cpp) draws the same design at the screen's resolution when
-HD Text is on; these baked strikes (pack_keycaps.py) are the fallback, and their widths lay out both.
+port_ui_hd_keycap_glyph (port/probe/extra/guide_ingame_ui.cpp) draws the same design at the screen's resolution.
+These baked strikes (pack_keycaps.py) are the fallback, and their widths lay out both.
 """
 import argparse
 from functools import lru_cache
@@ -22,7 +22,7 @@ FONT = Path(__file__).resolve().parents[2] / "data/fonts/halo3.otf"
 # The color is Halo 3's menu item blue, (147, 175, 211) on a 1280x720 frame, through the game's text tint. The HD keys
 # take #a3c3dc (k_keycap_color), which shows as exactly that. The baked strikes hold 4 bits a channel (ARGB4444), so
 # COLOR is a color they hold exactly, the nearest to it: #aaccdd shows as (150, 186, 209) (measured on a 2560x1440
-# frame with HD Text off); #aabbdd, the other side of green, shows as (150, 164, 209).
+# frame with a baked keycap); #aabbdd, the other side of green, shows as (150, 164, 209).
 HEIGHT = 28
 CAP = 14
 PADDING = 6

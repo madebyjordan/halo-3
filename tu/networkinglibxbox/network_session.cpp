@@ -76,10 +76,10 @@ enum e_transport_platform;
 // @address 0x3e3e40 ?set_default_session_parameters@c_network_session@@QAAXXZ
 // @address 0x3e4f98 ?get_secure_key@c_network_session@@QBA_NPAUs_transport_secure_identifier@@PAUs_transport_secure_key@@PAW4e_transport_platform@@@Z
 #if !defined(_XBOX) || defined(__clang__)
+#include "networking/logic/port_matchmaking_search.h"
 extern "C" {
 char *getenv(const char *name);
 void port_write_error(const char *text);
-int port_config_bot_backfill(void);
 int port_bot_is_known(const unsigned short *gamertag);
 int port_bot_learn(const unsigned short *gamertag);
 bool port_is_virtual_bot_address(const void *secure_address);
@@ -103,8 +103,6 @@ struct s_seen_peer_endpoint {
 static s_seen_peer_endpoint g_seen_peer_endpoints[32];
 static unsigned long g_bot_cluster_ips[8];
 static long g_bot_cluster_ip_count = 0;
-static unsigned long g_gather_window_start_ms = 0;
-static bool g_gather_window_active = false;
 
 static unsigned long extract_peer_ip(const s_transport_secure_address *addr)
 {
@@ -1923,11 +1921,7 @@ e_network_join_refuse_reason c_network_session::can_accept_join_request(const s_
                 if (backfill == 2) {
                     result = _network_join_refuse_reason_squad_full;
                 } else if (backfill == 1) {
-                    if (!g_gather_window_active) {
-                        g_gather_window_active = true;
-                        g_gather_window_start_ms = now_ms;
-                    }
-                    if ((now_ms - g_gather_window_start_ms) < 45000ul) {
+                    if (port_matchmaking_search_elapsed_ms() < k_port_backfill_delay_ms) {
                         long max_players = network_session_get_maximum_player_count(this);
                         long reserve = max_players > 4 ? 2 : 1;
                         long cur_players = m_session_membership.get_player_count();
@@ -2699,16 +2693,12 @@ __forceinline void c_network_session::idle()
                 learn_bots_from_membership(&m_session_membership);
             }
         }
-        // Track matchmaking gather window & enforce Humans Only (bot_backfill = off) for any initial bots
+        // Enforce Humans Only (bot_backfill = off) for any initial bots
         // that slipped in before the 3rd distinct MAC on their IP triggered cluster detection.
         if (m_session_class == _network_session_class_xbox_live && m_session_type == _network_session_type_group) {
             long cur_mode = (*(c_network_session_parameters *)m_session_parameters).m_parameters.session_mode.get();
             if (is_host() && cur_mode == _network_session_mode_matchmaking_gathering) {
                 unsigned long now_ms = network_time_get();
-                if (!g_gather_window_active) {
-                    g_gather_window_active = true;
-                    g_gather_window_start_ms = now_ms;
-                }
                 for (long p = m_session_membership.get_first_peer(); p != -1; p = m_session_membership.get_next_peer(p)) {
                     if (p != m_session_membership.local_peer_index() &&
                         !port_is_virtual_bot_address(&m_session_membership.get_peer(p)->secure_address))
@@ -2725,8 +2715,6 @@ __forceinline void c_network_session::idle()
                         p = next_p;
                     }
                 }
-            } else {
-                g_gather_window_active = false;
             }
         }
 #endif

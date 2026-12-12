@@ -28,8 +28,6 @@ static port_setting_descriptor k_display_rows[] = {
 static const port_setting_descriptor k_graphics_rows[] = {
     { PORT_SETTING_RES_SCALE, "Resolution Scale", "Draws the game at 1, 2 or 3 times its own resolution.",
       { "1", "2", "3" }, { "1x (Native)", "2x (1440p)", "3x (4K)" } },
-    { PORT_SETTING_HD_TEXT, "HD Text", "Use high-resolution fonts and key prompts in menus and the Guide when available.",
-      { "0", "1" }, { "Off", "On" } },
     { PORT_SETTING_DRAW_DISTANCE, "Draw Distance", "Extends object and decorator visibility and keeps higher object detail farther away.",
       { "1", "2", "4" }, { "Original", "High (2x)", "Ultra (4x)" } },
     { PORT_SETTING_ANISOTROPY, "Anisotropic Filtering", "Sharpens textures viewed at oblique angles.",

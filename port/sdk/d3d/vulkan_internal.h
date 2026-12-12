@@ -49,9 +49,14 @@ struct s_vulkan_retire_list {
 
 /* Each frame slot's staging ring: the staging memory of the uploads the frame records ahead of its commands (a new
  * texture's levels, a buffer's first contents), reused once the slot's fence has signalled. A texture the game first
- * draws mid-frame then costs no staging allocation (a driver call and fresh pages to fault in for every texture); an
- * upload larger than the space left gets its own staging buffer, as before. */
+ * draws mid-frame then costs no staging allocation (a driver call and fresh pages to fault in for every texture). An
+ * occasional streaming burst borrows up to four extra pages from the buffer pool until the slot's fence signals. */
 #define VULKAN_STAGING_RING_BYTES (32u << 20)
+#define VULKAN_STAGING_OVERFLOW_BYTES (16u << 20)
+struct s_vulkan_staging_page {
+    struct s_vulkan_buffer *buffer;
+    uint32_t used;
+};
 struct s_vulkan_pooled_buffer {
     struct s_vulkan_buffer *buffer;
     uint32_t serial; /* backend->frame_serial when it was pooled */
@@ -103,9 +108,8 @@ struct s_vulkan_frame {
     uint32_t pass_trace_next_query;      /* next timestamp query index when HALO3_GPU_PASS_TRACE is on */
     uint32_t pass_trace_span_count;
     struct s_vulkan_gpu_pass_span *pass_trace_spans; /* allocated only when HALO3_GPU_PASS_TRACE is on */
-    struct s_vulkan_buffer *staging_ring; /* VULKAN_STAGING_RING_BYTES of mapped upload memory for the uploads recorded
-                                            in upload_command_buffer (made on first use, kept) */
-    uint32_t staging_used;               /* its bytes taken this frame */
+    struct s_vulkan_staging_page staging_ring;
+    struct s_vulkan_staging_page staging_overflow[4];
 };
 
 #define VULKAN_NO_IMAGE 0xffffffffu
@@ -151,9 +155,26 @@ struct s_vulkan_cache_index {
     uint32_t slot_count;  /* a power of two, at least twice the entry count */
 };
 
+#ifdef HALO3_64BIT
+// Linear buffers and optimal images have separate lists and never share a device allocation.
+struct s_vulkan_memory_block {
+    VkDeviceMemory memory;
+    uint32_t type, live;
+    uint32_t used[16];
+    s_vulkan_memory_block *next;
+};
+struct s_vulkan_memory_slice {
+    s_vulkan_memory_block *block;
+    uint32_t page, pages;
+};
+#endif
+
 struct s_vulkan_buffer {
     VkBuffer buffer;
     VkDeviceMemory memory;
+#ifdef HALO3_64BIT
+    s_vulkan_memory_slice slice;
+#endif
     uint32_t size;
     uint32_t memory_usage;   /* e_vulkan_memory_usage */
     uint32_t coherent;
@@ -162,15 +183,6 @@ struct s_vulkan_buffer {
     uint32_t usage;          /* the VkBufferUsageFlags it was created with (buffer pool matching) */
 };
 
-#ifdef HALO3_64BIT
-// Only optimal sampled images share these pages; buffers and attachments never alias them.
-struct s_vulkan_texture_memory {
-    VkDeviceMemory memory;
-    uint32_t type, live;
-    uint32_t used[16]; // 512 pages of 64 KiB (32 MiB)
-    s_vulkan_texture_memory *next;
-};
-#endif
 struct s_vulkan_bindless_token {
     uint32_t slot, epoch;
 };
@@ -179,8 +191,7 @@ struct s_vulkan_image {
     VkImage image;
     VkDeviceMemory memory;
 #ifdef HALO3_64BIT
-    s_vulkan_texture_memory *texture_memory;
-    uint32_t memory_page, memory_pages;
+    s_vulkan_memory_slice slice;
 #endif
     VkImageView view;
     VkImageView sampled_view; /* depth/stencil formats with SAMPLED usage: the depth aspect alone (a sampled view
@@ -394,7 +405,7 @@ struct s_vulkan_backend {
     struct s_vulkan_image_pass image_passes[k_vulkan_image_pass_count]; /* the backend's own compute passes */
 #ifdef HALO3_64BIT
     struct s_vulkan_buffer *depth_gather_buffer;
-    s_vulkan_texture_memory *texture_memory;
+    s_vulkan_memory_block *texture_memory, *buffer_memory;
 #endif
     vulkan_checkpoint_describe_function checkpoint_describe;
     void *checkpoint_context;

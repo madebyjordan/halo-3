@@ -60,6 +60,10 @@
 #include "networking/online/online_constants.h"
 #include "networking/logic/life_cycle_manager_services.h"
 #include "networking/network_time_types.h"
+#if !defined(_XBOX) || defined(__clang__)
+#include "networking/network_time_access.h"
+#include "networking/logic/port_matchmaking_search.h"
+#endif
 #include "main/levels_globals.h"
 #include "memory/tls_globals.h"
 #include "networking/logic/logic_matchmaking_composition.h"
@@ -365,6 +369,13 @@ long c_hopper_configuration::get_maximum_team_size() const
 }
 
 #if !defined(_XBOX) || defined(__clang__)
+static s_port_matchmaking_search_clock g_search_clock;
+
+unsigned int port_matchmaking_search_elapsed_ms()
+{
+    return g_search_clock.elapsed(network_time_get());
+}
+
 // The port's log (halo3.log) keeps every change of the network life cycle state, and why a matchmaking group was
 // broken up: "it found players and then restarted the search" can then be read off a player's log.
 extern "C" void port_write_error(const char *text);
@@ -390,6 +401,8 @@ void c_life_cycle_state_manager::set_current_state(e_life_cycle_state state, lon
         {
             char text[160];
             long from = (long)get_current_state();
+            g_search_clock.transition(state >= _life_cycle_state_matchmaking_start &&
+                state <= _life_cycle_state_matchmaking_assemble_match, network_time_get());
             csnzprintf(text, sizeof(text), "port: life cycle: %s -> %s\n",
                 (from >= 0 && from < k_life_cycle_state_count) ? k_port_life_cycle_state_names[from] : "?",
                 ((long)state >= 0 && (long)state < k_life_cycle_state_count) ? k_port_life_cycle_state_names[state] : "?");

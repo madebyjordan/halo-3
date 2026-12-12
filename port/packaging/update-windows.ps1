@@ -5,6 +5,8 @@
 # a numbered release (a test build), which is never updated, 14 when the person cancelled the download.
 # -Report also prints what is happening, one line at a time, for the launcher to show:
 #   LATEST <version>           a newer release was found and is about to be downloaded
+#   BETA <version>             optional preview for a manual Release check, never an install request
+#   BETA_UNAVAILABLE           Release is current, but the beta feed could not be checked
 #   PROGRESS <0..100> <text>   how far along it is
 #   INSTALLING                 files are being replaced; from here on a cancel is ignored
 # -CancelEvent names a Windows event the launcher sets when the person cancels.
@@ -271,7 +273,7 @@ function Get-ApiBeta {
     if (-not $BetaApiUri) { return $null }
     $BetaToken = if ($BetaApiUri.Scheme -eq 'https' -and $BetaApiUri.Host -eq 'api.github.com' -and $BetaApiUri.IsDefaultPort) { $Token }
     $Page = Get-Page $BetaApiUri 'application/vnd.github+json' $BetaToken -Follow
-    if (-not $Page -or -not $Page.Ok) { return $null }
+    if (-not $Page -or -not $Page.Ok -or -not ([string]$Page.Text).TrimStart().StartsWith('[')) { return $null }
     $List = $null
     # Windows PowerShell gives a list read from JSON as one object: foreach goes through its items.
     try { $List = $Page.Text | ConvertFrom-Json } catch { return $null }
@@ -327,6 +329,11 @@ if ((-not $Release -or -not $Release.tag_name) -and $WebUri) {
 # Plain http is for a test server only: never for a release found over https.
 $AllowHttp = if (-not $Release) { $false } elseif ($Release.from_web) { $WebUri.Scheme -eq 'http' } else { $ApiUri.Scheme -eq 'http' }
 $LatestVersion = if ($Release) { Get-BuildVersion $Release.tag_name } else { $null }
+if (-not $Repair -and ($null -eq $LatestVersion -or $LatestVersion.Line -ne '' -or
+        $Release.draft -or $Release.prerelease)) {
+    $Release = $null
+    $LatestVersion = $null
+}
 
 # A copy that follows the beta: its newest build, unless the release has gone past it. When the betas could
 # not be read nothing is done, or a copy on a beta build would be taken back to the release.
@@ -346,9 +353,18 @@ if (-not $Release) { exit $CheckFailed }
 # Only a release, or a build of the line this copy follows, is ever installed.
 if ($Repair) {
     if ($Release.tag_name -cne $CurrentVersion) { exit $CheckFailed }
-} elseif ($null -eq $LatestVersion -or ($LatestVersion.Line -ne '' -and $LatestVersion.Line -ne $Channel) -or
-    -not (Test-Replaces $LocalVersion $LatestVersion)) {
-    if ($Force -and $null -ne $LatestVersion -and $LatestVersion.Line -eq $LocalVersion.Line -and
+} elseif (-not (Test-Replaces $LocalVersion $LatestVersion)) {
+    # An explicit check can advertise a newer beta. Only a channel change
+    # authorizes installing it. Startup checks still use the selected feed alone.
+    if ($Report -and $Force -and $CheckOnly -and -not $Channel) {
+        $Preview = Get-ApiBeta
+        if ($null -eq $Preview) { $Preview = Get-WebBeta }
+        if ($null -eq $Preview) { Send-Report "BETA_UNAVAILABLE" }
+        elseif ($Preview -and (Test-Ahead $Preview.Version $LocalVersion)) {
+            Send-Report "BETA $($Preview.Release.tag_name)"
+        }
+    }
+    if ($Force -and -not $CheckOnly -and $null -ne $LatestVersion -and $LatestVersion.Line -eq $LocalVersion.Line -and
         $LatestVersion.Number -eq $LocalVersion.Number -and $LatestVersion.Build -eq $LocalVersion.Build) {
         Write-Host "halo3: already up to date ($CurrentVersion)"
     }

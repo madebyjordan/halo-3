@@ -44,6 +44,9 @@ void weapon_fire_barrels(long weapon_index, const s_predicted_weapon_fire_data *
     bool force, long forced_barrel_index);
 void weapon_barrel_add_fire_error(long weapon_index, long barrel_index);
 void weapon_ready(long weapon_index, bool skip_effects, bool instant);
+#if !defined(_XBOX) || defined(__clang__)
+void weapon_redraw_lowered_sword(long weapon_index);
+#endif
 bool weapon_put_away(long weapon_index, bool unused, bool force);
 bool weapon_can_be_fired(long weapon_index);
 bool weapon_reload(long weapon_index, long magazine_index);

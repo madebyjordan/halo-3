@@ -717,22 +717,22 @@ c_draw_string::s_line_results c_draw_string::build_one_line_of_text_to_draw(
             const s_font_character *character = 0;
             if (precache_character(font_cache, m_font_id, parse_state->character, &character))
             {
+#if !defined(_XBOX) || defined(__clang__)
+                s_port_hd_text_spacing hd;
+                const bool native = port_hd_text_spacing(m_font_header, parse_state->previous_character.character,
+                    parse_state->character.character, &hd);
+                float kerning = scale * (native ? hd.kerning : font_get_kerning_pair_offset(
+                    m_font_header, parse_state->previous_character.character, parse_state->character.character));
+                float bearing = scale * character->bearing;
+                float advance = native ? scale * hd.advance - bearing : scale * character->advance;
+                float width = advance;
+#else
                 float kerning = scale *
                     font_get_kerning_pair_offset(
                         m_font_header, parse_state->previous_character.character, parse_state->character.character);
                 float bearing = scale * character->bearing;
                 float advance = scale * character->advance;
                 float width = scale * character->advance;
-#if !defined(_XBOX) || defined(__clang__)
-                // HD text is spaced by the HD font's own advance and kerning. The strike's advance runs from its
-                // bitmap, which sits its bearing right of the pen.
-                s_port_hd_text_spacing hd;
-                if (port_hd_text_spacing(m_font_header, parse_state->previous_character.character,
-                        parse_state->character.character, &hd))
-                {
-                    kerning = scale * hd.kerning;
-                    advance = width = scale * hd.advance - bearing;
-                }
 #endif
                 if (parse_state->can_break_line)
                 {
@@ -932,21 +932,31 @@ void c_draw_string::draw_partial(c_font_cache *font_cache, s_parse_string_state 
                     float width = (float)font_character->width;
                     float height = (float)font_character->height;
                     long glyph_code = parse_state->character.character;
+#if !defined(_XBOX) || defined(__clang__)
+                    s_port_hd_text_spacing hd;
+                    const bool native = port_hd_text_spacing(m_font_header, parse_state->previous_character.character,
+                        glyph_code, &hd);
+                    float kerning = get_scale_internal() * (native ? hd.kerning : (float)font_get_kerning_pair_offset(
+                        m_font_header, parse_state->previous_character.character, glyph_code));
+                    float bearing = get_scale_internal() * (float)font_character->bearing;
+                    float pen_advance = native ? get_scale_internal() * hd.advance
+                        : get_scale_internal() * (float)font_character->advance + bearing;
+#else
                     float kerning = get_scale_internal() *
                         (float)font_get_kerning_pair_offset(m_font_header, parse_state->previous_character.character, glyph_code);
                     float bearing = get_scale_internal() * (float)font_character->bearing;
-#if !defined(_XBOX) || defined(__clang__)
-                    // From this pen to the next; HD text is spaced by the HD font's own advance and kerning.
-                    float pen_advance = get_scale_internal() * (float)font_character->advance + bearing;
-                    s_port_hd_text_spacing hd;
-                    if (port_hd_text_spacing(m_font_header, parse_state->previous_character.character, glyph_code, &hd))
-                    {
-                        kerning = get_scale_internal() * hd.kerning;
-                        pen_advance = get_scale_internal() * hd.advance;
-                    }
 #endif
                     float x = m_cursor.x + bearing + kerning;
                     float y = m_cursor.y - get_scale_internal() * (float)font_character->top;
+#if !defined(_XBOX) || defined(__clang__)
+                    // HUD anchors use full font cells, including the last row below the
+                    // descent. Keep the tighter outline rectangle for the actual draw.
+                    if (native && m_flags.test(_text_flag_compute_bounds) && m_flags.test(_text_flag_hud_line_bounds))
+                    {
+                        y = m_cursor.y - get_scale_internal() * m_font_header->ascending_height;
+                        height = (float)(m_font_header->ascending_height + m_font_header->descending_height + 1);
+                    }
+#endif
                     if ((x + width) * scale > visible.x1)
                         width = visible.x1 - x;
                     if (x < visible.x0)

@@ -4,6 +4,7 @@
 // fetch, memexport, pipelines from the shader pack, presentation) and owns the frontend caches. The GPU seam selects
 // Vulkan or Direct3D 12. Vulkan supplies the native graphics bind and cropped depth resolve paths.
 #include "vulkan_device.h"
+#include "ui_atlas_upload.h"
 
 #include "gpu_backend.h"
 #include "gpu_fastpath.h"
@@ -477,7 +478,6 @@ s_port_vk_shadows g_shadows;
 uint32_t g_frame_open;
 uint32_t g_frame_serial;     // frames begun
 uint32_t g_frame_thread;     // GetCurrentThreadId of the thread that began the last frame: the one recording them
-uint32_t g_ring_splits;     // frames submitted early to free the upload ring (ring_ensure_headroom)
 uint32_t g_presented;
 s_ring g_rings[GPU_FRAMES_MAX];
 uint32_t g_uniform_alignment = 256;
@@ -743,6 +743,7 @@ struct s_frame_trace {
     double texture_ms, texture_convert_ms, texture_upload_ms; // conversions: all, source extent + convert, upload
     s_gpu_stats base;               // the backend's counters when the frame began (submits, allocations, binds)
     uint32_t texture_sets;          // texture descriptor sets written (xe_texture_set: made, not found cached)
+    uint32_t atlas_copies, atlas_bytes, ring_splits;
     uint32_t readbacks;             // exports read back for a CPU lock of their memory (xe_buffer_lock, xe_export_lock)
 };
 s_frame_trace g_frame_trace;
@@ -2069,7 +2070,7 @@ void frame_trace_present(long long now)
         snprintf(text, sizeof(text),
                  "ftrace: frame %u interval %.2f span %.2f begin %.2f gpu %.2f pso %u %.2f sync %u alloc %u "
                  "tex %u %.2f exports %u draws %u reused %u texparts %.2f %.2f cpu %.2f binds pipe %u %u dyn %u "
-                 "sets %u %u index %u %u barriers %u %u texsets %u readbacks %u\n",
+                 "sets %u %u index %u %u barriers %u %u texsets %u readbacks %u atlas %u %u ring_splits %u\n",
                  g_presented, interval, t.frame_begun != 0 ? frame_stats_ms(t.frame_begun, now) : 0.0, t.begin_ms,
                  (double)b.gpu_frame_ms, t.pipelines, t.pipeline_ms,
                  b.immediate_submits - a.immediate_submits, b.memory_allocations - a.memory_allocations,
@@ -2078,13 +2079,14 @@ void frame_trace_present(long long now)
                  b.pipelines - a.pipelines, b.pipelines_skipped - a.pipelines_skipped, b.dynamic_states - a.dynamic_states,
                  b.sets - a.sets, b.sets_skipped - a.sets_skipped, b.index_buffers - a.index_buffers,
                  b.index_buffers_skipped - a.index_buffers_skipped, b.barriers - a.barriers,
-                 b.transitions_skipped - a.transitions_skipped, t.texture_sets, t.readbacks);
+                 b.transitions_skipped - a.transitions_skipped, t.texture_sets, t.readbacks, t.atlas_copies, t.atlas_bytes,
+                 t.ring_splits);
         port_write_error(text);
     }
     t.frame_begun = 0;
     t.begin_ms = t.pipeline_ms = t.texture_ms = t.texture_convert_ms = t.texture_upload_ms = 0.0;
     t.pipelines = t.textures = t.exports = t.draws = 0;
-    t.texture_sets = t.readbacks = 0;
+    t.texture_sets = t.readbacks = t.atlas_copies = t.atlas_bytes = t.ring_splits = 0;
     t.base = b;
 }
 
@@ -2574,10 +2576,44 @@ void ring_ensure_headroom()
     end_pass();
     gpu_frame_end(g_gpu, 0u);
     g_frame_open = 0;
-    g_ring_splits++;
+    ++g_frame_trace.ring_splits;
     report(0x72737074u, "a frame filled most of the upload ring (the tiled screenshot): submitted, continued in the next "
                         "frame slot");
     begin_frame();
+}
+
+// Only the recording thread touches the pending coverage masks and GPU images.
+struct s_ui_atlas {
+    const void *key;
+    s_gpu_image *image;
+    s_ui_atlas_upload upload;
+};
+s_ui_atlas g_ui_atlas;
+
+bool ui_atlas_flush()
+{
+    if (!begin_frame())
+        return false;
+    end_pass();
+    auto &upload = g_ui_atlas.upload;
+    while (upload.first < upload.count) {
+        const auto &r = upload.tiles[upload.first];
+        uint32_t w, h;
+        const uint32_t end = upload.shelf_end(w, h);
+        // D3D12 footprints require a 256-byte pitch and 512-byte placement.
+        const uint32_t pitch = g_vk ? w : ((w + 63u) & ~63u);
+        uint32_t offset;
+        auto *dst = (uint32_t *)ring_alloc(pitch * h * 4u, g_vk ? 4u : 512u, &offset);
+        if (!dst)
+            return false; // resume at the first unsubmitted shelf on the next draw
+        upload.expand(dst, pitch, h, end);
+        gpu_cmd_copy_buffer_to_image(g_gpu, ring_buffer(), offset, pitch, g_ui_atlas.image, w, h, r.x, r.y);
+        upload.first = end;
+        ++g_frame_trace.atlas_copies;
+        g_frame_trace.atlas_bytes += w * h * 4u;
+    }
+    upload.reset();
+    return true;
 }
 
 // ---- render targets ----
@@ -4086,6 +4122,9 @@ gpu_view texture_view_resolved(const s_port_vk_texture *texture, uint32_t image_
         return image_dim == k_shader_pack_image_2d_array ? gpu_image_array_view(g_gpu, img)
                                                          : gpu_image_view(g_gpu, img);
     };
+    // Header-only UI textures never pass through the guest texture converter or its eviction cache.
+    if (!texture->source.base && !texture->source.mip && texture->key && texture->key == g_ui_atlas.key)
+        return view_of(g_ui_atlas.image);
     // memory a texture export wrote (version 3 pack): sampled from the export's copy, where the GPU's writes are
     gpu_view exported = GPU_NULL_HANDLE;
     if (g_xe_texture_exports != 0 && xe_exported_texture_view(texture, image_dim, &exported, out_image))
@@ -6448,6 +6487,52 @@ bool shell_pixel_coordinates(s_shader_entry &entry, const s_shader_pack_xenos &p
 
 extern "C" {
 
+int PORT_MS_ABI port_ui_atlas_prepare(const void *key)
+{
+    if (!key || !port_vulkan_device_active())
+        return PORT_UI_ATLAS_UNAVAILABLE;
+    auto &a = g_ui_atlas;
+    if (__atomic_load_n(&a.key, __ATOMIC_ACQUIRE) == key)
+        return PORT_UI_ATLAS_READY;
+    if (record_remote())
+        return record_result([=] { return port_ui_atlas_prepare(key); });
+    if (a.image)
+        return PORT_UI_ATLAS_UNAVAILABLE;
+    s_gpu_image_desc desc = {};
+    desc.view_type = k_gpu_view_2d;
+    desc.format = k_gpu_format_b8g8r8a8_unorm;
+    desc.width = desc.height = PORT_UI_ATLAS_SIZE;
+    desc.depth = desc.mip_levels = desc.array_layers = 1;
+    desc.usage = k_gpu_image_sampled | k_gpu_image_transfer_dst;
+    a.upload.masks = (uint8_t *)malloc(s_ui_atlas_upload::capacity);
+    if (!a.upload.masks)
+        return PORT_UI_ATLAS_UNAVAILABLE;
+    a.image = gpu_image_create(g_gpu, &desc);
+    if (!a.image) {
+        free(a.upload.masks);
+        a.upload.masks = nullptr;
+        return PORT_UI_ATLAS_UNAVAILABLE;
+    }
+    __atomic_store_n(&a.key, key, __ATOMIC_RELEASE);
+    return PORT_UI_ATLAS_CREATED;
+}
+
+void PORT_MS_ABI port_ui_atlas_write(unsigned x, unsigned y, unsigned width, unsigned height,
+                                     unsigned rgb, const unsigned char *coverage)
+{
+    if (!coverage || !width || !height ||
+        x >= PORT_UI_ATLAS_SIZE || y >= PORT_UI_ATLAS_SIZE ||
+        width > PORT_UI_ATLAS_SIZE - x || height > PORT_UI_ATLAS_SIZE - y)
+        return;
+    auto write = [=](const unsigned char *tile) {
+        if (!g_ui_atlas.upload.append(x, y, width, height, rgb, tile))
+            report(0x75696174u, "invalid text atlas upload");
+    };
+    if (record_remote())
+        return record_array(coverage, width * height, write);
+    write(coverage);
+}
+
 int PORT_MS_ABI port_vulkan_device_startup(unsigned int back_buffer_width, unsigned int back_buffer_height)
 {
     if (g_started)
@@ -6715,7 +6800,8 @@ int PORT_MS_ABI port_vulkan_device_startup(unsigned int back_buffer_width, unsig
     if (alignment > g_uniform_alignment && alignment <= 4096u)
         g_uniform_alignment = alignment;
     for (uint32_t i = 0; i < g_gpu->caps.frames_in_flight; i++) {
-        const uint32_t usage = k_gpu_buffer_vertex | k_gpu_buffer_index | k_gpu_buffer_uniform | k_gpu_buffer_storage;
+        const uint32_t usage = k_gpu_buffer_vertex | k_gpu_buffer_index | k_gpu_buffer_uniform | k_gpu_buffer_storage |
+                               k_gpu_buffer_transfer_src;
         if (g_xenos) {
             g_rings[i].buffer = gpu_buffer_create(g_gpu, k_ring_size + k_vertex_cache_bytes, usage, k_gpu_memory_upload);
             if (g_rings[i].buffer)
@@ -6846,8 +6932,16 @@ void PORT_MS_ABI port_vulkan_device_shutdown(void)
     if (g_vk)
         gpu_fp_cropped_depth_destroy_pipeline(g_vk);
 #endif
-    pipeline_cache_save(true);
+    if (!gpu_fp_device_lost(g_vk))
+        pipeline_cache_save(true);
     xenos_shutdown();
+    __atomic_store_n(&g_ui_atlas.key, nullptr, __ATOMIC_RELEASE);
+    if (g_ui_atlas.image)
+        gpu_image_destroy(g_gpu, g_ui_atlas.image);
+    free(g_ui_atlas.upload.masks);
+    g_ui_atlas.upload.masks = nullptr;
+    g_ui_atlas.image = nullptr;
+    g_ui_atlas.upload.reset();
     for (uint32_t i = 0; i < g_pipelines.count; i++)
         gpu_pipeline_destroy(g_gpu, g_pipelines.items[i].pipeline);
     for (uint32_t i = 0; i < g_compute_pipelines.count; i++)
@@ -8357,6 +8451,8 @@ void PORT_MS_ABI port_vk_draw(const s_port_vk_draw *packet, uint64_t dirty_mask,
     g_frame_trace.draws++;
     g_half_pixel_offset = draw->pixel_center_offset != 0.0f;
     ring_ensure_headroom(); // before the draw records anything
+    if (g_ui_atlas.upload.count && !ui_atlas_flush())
+        return;
     s_shader_entry *vs = shader_entry(draw->vertex_shader);
     if (tracing()) {
         char text[640];
@@ -9755,7 +9851,7 @@ void PORT_MS_ABI port_vk_set_display_gamma(uint32_t mode, const uint16_t *words)
     memcpy(g_display_gamma, table, sizeof(table));
 }
 
-static void window_close_and_exit(const char *message)
+static void window_close_and_exit(const char *message, int exit_code = 0)
 {
     if (__atomic_exchange_n(&g_window_closed, 1, __ATOMIC_ACQ_REL) != 0)
         return;
@@ -9763,7 +9859,7 @@ static void window_close_and_exit(const char *message)
         device_log_text(message);
     port_exit_flush();
     port_vulkan_device_shutdown();
-    port_exit(0);
+    port_exit(exit_code);
 }
 
 static void pump_present_window()
@@ -9842,6 +9938,13 @@ static void evict_stale_gpu_resources()
 
 void PORT_MS_ABI port_vk_present(const void *front_buffer)
 {
+    // Only the producer can drain and join the recording worker. Use the normal
+    // shutdown path on its next present, even if frame begin can no longer succeed.
+    if (gpu_fp_device_lost(g_vk)) {
+        if (!g_record_worker && g_window)
+            window_close_and_exit("Vulkan device lost, closing the game.\n", 1);
+        return;
+    }
     if (record_remote()) {
         pump_present_window();
         if (record_owner()) {
@@ -9960,14 +10063,19 @@ void PORT_MS_ABI port_vk_present(const void *front_buffer)
     const long long submit_start = g_frame_stats_window != 0 ? frame_stats_now() : 0;
 #ifdef HALO3_64BIT
     xe_readback_prefetch();
-    if (gpu_frame_end(g_gpu, capture || g_resolve_dump_count != 0 ? 1u : 0u) != k_gpu_ok)
-        xe_readback_prefetch_failed();
-#else
-    gpu_frame_end(g_gpu, capture || g_resolve_dump_count != 0 ? 1u : 0u);
 #endif
+    const gpu_result submitted = gpu_frame_end(g_gpu, capture || g_resolve_dump_count != 0 ? 1u : 0u);
     g_frame_open = 0;
+    if (submitted != k_gpu_ok) {
+#ifdef HALO3_64BIT
+        xe_readback_prefetch_failed();
+#endif
+        return;
+    }
     if (acquired) {
         gpu_result result = gpu_swapchain_present(g_gpu);
+        if (result == k_gpu_device_lost)
+            return;
         if (result == k_gpu_out_of_date || result == k_gpu_suboptimal)
             create_swapchain();
     }
@@ -13106,7 +13214,7 @@ bool xe_exported_texture_view(const s_port_vk_texture *texture, uint32_t image_d
     }
     if (view->written != e->written) {
         gpu_cmd_copy_buffer_to_image(g_gpu, e->buffer, (uint32_t)(memory - export_base),
-                                     level.row_pitch_bytes / 4u, view->image, desc.width, desc.height);
+                                     level.row_pitch_bytes / 4u, view->image, desc.width, desc.height, 0, 0);
         if (!gpu_rendering(g_gpu, 0, 0))
             clear_pass_attachments();
         view->written = e->written;
@@ -15079,8 +15187,7 @@ s_gpu_pipeline *xe_replay_build(const s_xe_replay &job);
 
 struct s_prewarm {
     uint32_t replay_head, replay_built, replay_used;
-    uint32_t seed_count, seed_pending;
-    bool first_seeded_scene;
+    uint32_t seed_count;
     s_xe_replay *replay_urgent;
     s_xe_key_file_header *key_save;
     uint32_t key_saved;
@@ -15245,8 +15352,6 @@ void prewarm_worker(void *)
             job.pipeline = pipeline;
             job.status = k_xe_replay_done;
             p.replay_built += pipeline != 0 ? 1u : 0u;
-            if ((uint32_t)(&job - g_xe_replay.items) < p.seed_count)
-                p.seed_pending--;
             port_gpu_monitor_broadcast(p.monitor);
             continue;
         }
@@ -15763,6 +15868,35 @@ bool xe_key_resolve_formats(s_gpu_graphics_state &state)
     return true;
 }
 
+// Both exact-pack files and the portable seed go through the same device, state
+// and shader checks. Only a successful lookup of the entire key can serve a draw.
+void xe_queue_replay(s_xe_pipeline_key key, bool monolithic)
+{
+    if ((!g_xe_libraries_on && !monolithic) || !xe_key_resolve_formats(key.state))
+        return;
+    if (g_xe_libraries_on && monolithic)
+        gpu_graphics_state_static_key(g_gpu, &key.state, &key.state);
+    s_shader_pack_xenos vs, ps;
+    if (!xe_replay_shaders(key, &vs, &ps))
+        return;
+    const uint32_t hash = xe_hash_words(&key, sizeof(key));
+    const uint32_t map_key = hash != 0 ? hash : 1u;
+    if (xe_replay_find(key, map_key) != 0)
+        return;
+    uint32_t *head = map_slot(&g_xe_replay_index, map_key, true);
+    s_xe_replay *job = head != 0 ? g_xe_replay.push() : 0;
+    if (job == 0)
+        return;
+    *job = {};
+    job->key = key;
+    job->next = *head;
+    *head = g_xe_replay.count;
+    job->vertex_module = vs.module_index;
+    job->pixel_module = key.pixel != SHADER_PACK_NOT_FOUND ? ps.module_index : SHADER_PACK_NOT_FOUND;
+    if (g_xe_libraries_on)
+        xe_pipeline_parts(key.kind, job->vertex_module, job->pixel_module, key.extra, key.state, job->parts);
+}
+
 bool xe_key_cache_add(const s_xe_key_file_header &file, uint32_t size, bool seed)
 {
     const auto *keys = (const s_xe_pipeline_key *)(&file + 1);
@@ -15784,41 +15918,74 @@ bool xe_key_cache_add(const s_xe_key_file_header &file, uint32_t size, bool seed
                 break;
             *remembered = keys[i];
         }
-        if ((!g_xe_libraries_on && !monolithic) || !xe_key_resolve_formats(key.state))
-            continue;
-        if (g_xe_libraries_on && monolithic)
-            gpu_graphics_state_static_key(g_gpu, &key.state, &key.state);
-        s_shader_pack_xenos vs, ps;
-        if (!xe_replay_shaders(key, &vs, &ps))
-            continue;
-        const uint32_t hash = xe_hash_words(&key, sizeof(key));
-        const uint32_t map_key = hash != 0 ? hash : 1u;
-        if (xe_replay_find(key, map_key) != 0)
-            continue;
-        uint32_t *head = map_slot(&g_xe_replay_index, map_key, true);
-        s_xe_replay *job = head != 0 ? g_xe_replay.push() : 0;
-        if (job == 0)
-            break;
-        *job = {};
-        job->key = key;
-        job->next = *head;
-        *head = g_xe_replay.count;
-        job->vertex_module = vs.module_index;
-        job->pixel_module = key.pixel != SHADER_PACK_NOT_FOUND ? ps.module_index : SHADER_PACK_NOT_FOUND;
-        if (g_xe_libraries_on)
-            xe_pipeline_parts(key.kind, job->vertex_module, job->pixel_module, key.extra, key.state, job->parts);
+        xe_queue_replay(key, monolithic);
     }
     return true;
+}
+
+// Generated by port/tools/shaderpack/pipeline_seed.py. The table consists of
+// counts, shader hash pairs with a kind and state index, then shared states.
+// No shader bytes, pack-local indices, module IDs or driver data are embedded.
+void xe_queue_portable_seed()
+{
+    if (shader_pack_xenos_abi_version(g_pack) != 5)
+        return;
+    // The port uses Clang's C23 embed support for binary resources in C++ as well.
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wc23-extensions"
+#endif
+    static const uint8_t seed[] = {
+#embed "../../data/pipeline_seed.bin"
+    };
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+    struct s_entry {
+        uint32_t vs_lo, vs_hi, ps_lo, ps_hi, kind, state;
+    };
+    uint32_t counts[2];
+    memcpy(counts, seed, sizeof(counts));
+    if (counts[0] > k_xe_key_capacity || counts[1] > counts[0] ||
+        sizeof(seed) != sizeof(counts) + counts[0] * sizeof(s_entry) + counts[1] * sizeof(s_gpu_graphics_state))
+        return;
+    const uint8_t *entries = seed + sizeof(counts);
+    const uint8_t *states = entries + counts[0] * sizeof(s_entry);
+    for (uint32_t i = 0; i < counts[0] && g_xe_replay.count < k_xe_key_capacity; ++i) {
+        s_entry e;
+        memcpy(&e, entries + i * sizeof(e), sizeof(e));
+        const bool monolithic = (e.kind & k_xe_key_monolithic) != 0;
+        if ((!g_xe_libraries_on && !monolithic) || e.state >= counts[1])
+            continue;
+        s_xe_pipeline_key key = {};
+        key.kind = e.kind & ~k_xe_key_monolithic;
+        s_shader_pack_xenos vs;
+        key.vertex = shader_pack_find_xenos(g_pack, k_shader_pack_stage_vertex, e.vs_lo, e.vs_hi, &vs);
+        if (key.vertex == SHADER_PACK_NOT_FOUND)
+            continue;
+        key.pixel = SHADER_PACK_NOT_FOUND;
+        if (e.ps_lo || e.ps_hi) {
+            key.pixel = shader_pack_find_xenos(g_pack, k_shader_pack_stage_pixel, e.ps_lo, e.ps_hi, 0);
+            if (key.pixel == SHADER_PACK_NOT_FOUND)
+                continue;
+        }
+        if (xe_kind_has_geometry(key.kind))
+            key.extra = key.kind == k_xe_pipeline_rectangles ? shader_pack_xenos_rect_gs(g_pack, vs.vs_outputs)
+                                                             : shader_pack_xenos_point_gs(g_pack);
+        memcpy(&key.state, states + e.state * sizeof(key.state), sizeof(key.state));
+        xe_queue_replay(key, monolithic);
+    }
 }
 
 void xe_key_cache_load()
 {
     g_xe_key_pack = xe_key_pack_signature();
-    if (g_xe_abi6)
-        snprintf(g_xe_key_file, sizeof(g_xe_key_file), "pipeline_keys.abi6.%08x.bin", shader_pack_table_crc(g_pack));
-    else
-        memcpy(g_xe_key_file, k_xe_legacy_key_file, sizeof(k_xe_legacy_key_file));
-    const size_t key_name_bytes = strlen(g_xe_key_file) + 1u;
+    snprintf(g_xe_key_file, sizeof(g_xe_key_file), "pipeline_keys.abi%u.%08x.bin",
+             shader_pack_xenos_abi_version(g_pack), shader_pack_table_crc(g_pack));
+    // Keep looking for the original shipped filename. Store learned ABI 5 keys
+    // separately for each pack so changing DLC cannot overwrite prior observations.
+    const char *shipped = g_xe_abi6 ? g_xe_key_file : k_xe_legacy_key_file;
+    const size_t key_name_bytes = strlen(shipped) + 1u;
     const uint32_t capacity = sizeof(s_xe_key_file_header) + k_xe_key_capacity * sizeof(s_xe_pipeline_key);
     auto *file = (s_xe_key_file_header *)malloc(capacity);
     if (file == 0)
@@ -15834,12 +16001,12 @@ void xe_key_cache_load()
         const size_t prefix = (size_t)(name - pack);
         if (prefix + key_name_bytes <= sizeof(beside_pack)) {
             memcpy(beside_pack, pack, prefix);
-            memcpy(beside_pack + prefix, g_xe_key_file, key_name_bytes);
+            memcpy(beside_pack + prefix, shipped, key_name_bytes);
         }
     }
     if (port_host_executable_directory(exe, sizeof(exe)) &&
         strlen(exe) + 1 + key_name_bytes <= sizeof(beside_exe))
-        snprintf(beside_exe, sizeof(beside_exe), "%s/%s", exe, g_xe_key_file);
+        snprintf(beside_exe, sizeof(beside_exe), "%s/%s", exe, shipped);
     const char *paths[] = { beside_pack, beside_exe, g_xe_abi6 ? "" : "play/pipeline_keys.bin",
                             g_xe_abi6 ? "" : "shaders/pipeline_keys.bin", g_xe_abi6 ? "" : "port/data/pipeline_keys.bin" };
     for (const char *path : paths) {
@@ -15853,20 +16020,29 @@ void xe_key_cache_load()
             break;
         }
     }
-    g_prewarm.seed_count = g_prewarm.seed_pending = g_xe_replay.count;
-    if (g_prewarm.seed_count != 0) {
-        // The first scene also dispatches memexports. These few compute pipelines never defer and can be
-        // warming before the map registers its shaders, alongside the graphics replay.
-        for (uint32_t i = 0; i < shader_pack_xenos_count(g_pack); i++) {
-            s_shader_pack_xenos shader;
-            if (shader_pack_get_xenos(g_pack, i, &shader) && shader.model == k_shader_pack_xenos_compute)
-                xe_prewarm_shader(i);
-        }
-    }
+    g_prewarm.seed_count = g_xe_replay.count;
     uint32_t size = 0;
-    if (port_storage_data_read(g_xe_key_file, file, capacity, &size) == 0)
+    bool loaded = port_storage_data_read(g_xe_key_file, file, capacity, &size) == 0 &&
+                  xe_key_cache_add(*file, size, false);
+    if (!loaded && !g_xe_abi6 && port_storage_data_read(k_xe_legacy_key_file, file, capacity, &size) == 0)
         xe_key_cache_add(*file, size, false);
-    g_prewarm.key_saved = g_xe_keys.count;
+    // A matching legacy file will migrate on the next cache save. Queue local
+    // observations first, then fill gaps without extending the startup wait.
+    g_prewarm.key_saved = loaded ? g_xe_keys.count : 0;
+    const uint32_t before = g_xe_replay.count;
+    if (!g_prewarm.seed_count)
+        xe_queue_portable_seed();
+    char summary[160];
+    snprintf(summary, sizeof(summary), "pipeline pack %08x: %u shipped, %u learned, %u portable keys queued (%s)\n",
+             g_xe_key_pack, g_prewarm.seed_count, before - g_prewarm.seed_count, g_xe_replay.count - before,
+             g_xe_libraries_on ? "GPL" : "monolithic");
+    device_log_text(summary);
+    // First-use compute exports must never be skipped, even without matching keys.
+    for (uint32_t i = 0; i < shader_pack_xenos_count(g_pack); i++) {
+        s_shader_pack_xenos shader;
+        if (shader_pack_get_xenos(g_pack, i, &shader) && shader.model == k_shader_pack_xenos_compute)
+            xe_prewarm_shader(i);
+    }
     free(file);
 }
 
@@ -15933,33 +16109,8 @@ void xe_replay_pump()
     Sleep(1);
 }
 
-// Keep the last intro/loading frame visible while the startup queue gets a short head start at the first 3D scene.
-// Exact keys still get demand priority after this budget, so a slow driver cannot hold up startup for other maps.
-void xe_replay_prepare_scene(s_xe_replay *job)
-{
-    s_prewarm &p = g_prewarm;
-    if (p.first_seeded_scene || g_xe_async || job->key.state.depth_format == k_gpu_format_undefined ||
-        (uint32_t)(job - g_xe_replay.items) >= p.seed_count)
-        return;
-    p.first_seeded_scene = true;
-    const long long started = xe_ticks();
-    prewarm_lock();
-    const uint32_t pending = p.seed_pending;
-    while (p.seed_pending != 0 && xe_ticks_ms(started, xe_ticks()) < 2000.0) {
-        prewarm_unlock();
-        xe_replay_pump();
-        prewarm_lock();
-    }
-    const uint32_t remaining = p.seed_pending;
-    prewarm_unlock();
-    if (pending != 0) {
-        char text[144];
-        snprintf(text, sizeof(text), "pipeline seed at first 3D scene: %.1f ms, %u of %u pending keys finished\n",
-                 xe_ticks_ms(started, xe_ticks()), pending - remaining, pending);
-        device_log_text(text);
-    }
-}
-
+// Prioritize the exact pipeline a draw needs. Other startup keys can keep compiling
+// independently, including when the first 3D scene becomes visible.
 s_gpu_pipeline *xe_replay_take(s_xe_replay *job, bool allow_defer, bool *pending, long long stats_started)
 {
     prewarm_lock();
@@ -16094,8 +16245,6 @@ s_gpu_pipeline *xe_pipeline(uint32_t kind, const s_shader_pack_xenos *vs, const 
         }
     }
     s_xe_replay *replay = g_prewarm.monitor != 0 ? xe_replay_find(key, hash) : 0;
-    if (replay != 0)
-        xe_replay_prepare_scene(replay);
     const long long started = pipeline_stats_begin();
     bool pending = false;
     s_gpu_pipeline *pipeline = 0;

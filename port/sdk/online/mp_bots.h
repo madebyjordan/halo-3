@@ -25,6 +25,7 @@ void port_bots_host_leaving(void *network_session);
 long port_squad_session_human_peer_count(void);
 
 // Matchmaking backfill hooks.
+bool port_bots_matchmaking_fill_pending(void *group_session);
 void port_bots_matchmaking_find_update(void *group_session, void *squad_session, long elapsed_ms);
 void port_bots_matchmaking_assemble_update(void *group_session, long elapsed_ms);
 

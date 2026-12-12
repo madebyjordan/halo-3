@@ -756,7 +756,7 @@ struct s_gpu_backend_ops {
     void (*cmd_copy_buffer)(s_gpu_backend *gpu, s_gpu_buffer *source, uint32_t source_offset, s_gpu_buffer *destination,
                             uint32_t destination_offset, uint32_t size);
     void (*cmd_copy_buffer_to_image)(s_gpu_backend *gpu, s_gpu_buffer *buffer, uint32_t offset, uint32_t row_length,
-                                     s_gpu_image *image, uint32_t width, uint32_t height);
+                                     s_gpu_image *image, uint32_t width, uint32_t height, uint32_t x, uint32_t y);
     void (*cmd_copy_image_to_buffer)(s_gpu_backend *gpu, s_gpu_image *image, uint32_t level, uint32_t layer, int32_t x,
                                      int32_t y, uint32_t width, uint32_t height, s_gpu_buffer *buffer, uint32_t offset);
     void (*cmd_readback)(s_gpu_backend *gpu, s_gpu_render_target *target);
@@ -1138,8 +1138,9 @@ GPU_INLINE void gpu_cmd_copy_buffer(s_gpu_backend *gpu, s_gpu_buffer *source, ui
                                     s_gpu_buffer *destination, uint32_t destination_offset, uint32_t size)
 { gpu->ops->cmd_copy_buffer(gpu, source, source_offset, destination, destination_offset, size); }
 GPU_INLINE void gpu_cmd_copy_buffer_to_image(s_gpu_backend *gpu, s_gpu_buffer *buffer, uint32_t offset,
-                                             uint32_t row_length, s_gpu_image *image, uint32_t width, uint32_t height)
-{ gpu->ops->cmd_copy_buffer_to_image(gpu, buffer, offset, row_length, image, width, height); }
+                                             uint32_t row_length, s_gpu_image *image, uint32_t width, uint32_t height,
+                                             uint32_t x, uint32_t y)
+{ gpu->ops->cmd_copy_buffer_to_image(gpu, buffer, offset, row_length, image, width, height, x, y); }
 GPU_INLINE void gpu_cmd_copy_image_to_buffer(s_gpu_backend *gpu, s_gpu_image *image, uint32_t level, uint32_t layer,
                                              int32_t x, int32_t y, uint32_t width, uint32_t height, s_gpu_buffer *buffer,
                                              uint32_t offset)

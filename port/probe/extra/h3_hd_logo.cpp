@@ -1,5 +1,5 @@
 // The main menu's Halo 3 and Bungie logos drawn sharp at any resolution (from Summer's halo-3 port, v0.10.0):
-// while HD text is on, the bitmaps ui\halox\main_menu\halo3_logo_ui and bungielogo are swapped for textures
+// the bitmaps ui\halox\main_menu\halo3_logo_ui and bungielogo are swapped for textures
 // decoded from his own vector redraws (halo-3-menu-press.svg, bungie-halo-3-menu.svg), framed like the retail
 // textures and rendered to the PNGs embedded here by port/probe/render-menu-logos.sh.
 #include <xtl.h>
@@ -18,7 +18,6 @@
 #include "game/game_globals_inline.h"
 #include "rasterizer/rasterizer.h"
 #include "rasterizer/rasterizer_textures_cache.h"
-#include "runtime/port_config.h"
 #include "tag_files/file_reference.h"
 #include "tag_files/files.h"
 #include "tag_files/files_windows.h"
@@ -249,8 +248,6 @@ bool port_h3_hd_logo_get_texture(long tag_index, long index, const bitmap_data *
                 return false;
         }
     }
-    if (!port_config_hd_text())
-        return false;
     s_logo_lock_guard guard;
     if (!scan_mainmenu_for_logo_tags())
         return false;

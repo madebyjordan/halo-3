@@ -27,6 +27,7 @@ struct s_gpu_fp_memexport_range {
 };
 
 s_gpu_fastpath *gpu_fp_from_device(s_gpu_backend *device);
+bool gpu_fp_device_lost(const s_gpu_fastpath *fp);
 bool gpu_fp_supports_xenos_abi6(s_gpu_fastpath *fp);
 uint32_t gpu_fp_frame_count(const s_gpu_fastpath *fp);
 uint32_t gpu_fp_frame_index(const s_gpu_fastpath *fp);

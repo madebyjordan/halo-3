@@ -720,7 +720,8 @@ void vulkan_cmd_copy_buffer(s_vulkan_backend *backend, s_vulkan_buffer *source, 
  * barriers: what earlier commands wrote into the buffer is copied, later commands see the image (left in
  * SHADER_READ_ONLY_OPTIMAL) and may write the buffer again. */
 void vulkan_cmd_copy_buffer_to_image(s_vulkan_backend *backend, s_vulkan_buffer *buffer, uint32_t offset,
-                                     uint32_t row_length, s_vulkan_image *image, uint32_t width, uint32_t height);
+                                     uint32_t row_length, s_vulkan_image *image, uint32_t width, uint32_t height,
+                                     uint32_t x, uint32_t y);
 /* Copies a rectangle of one level and layer of an image into a buffer (tightly packed rows, from offset), made visible to
  * the host once the frame has finished; the image keeps its layout. */
 void vulkan_cmd_copy_image_to_buffer(s_vulkan_backend *backend, s_vulkan_image *image, uint32_t level, uint32_t layer,

@@ -845,12 +845,13 @@ static void show_profile_menu(HWND hwnd) {
 // window opens, and when "Check for update" is clicked. Nothing is installed by it.
 typedef struct {
     HWND window;
+    int manual;
     UpdateFound found;
 } UpdateLook;
 
 static DWORD WINAPI update_check_proc(LPVOID param) {
     UpdateLook *look = param;
-    int code = run_update_script(0, 1, 1, NULL, g_cfg.local_version, NULL, update_check_said, &look->found);
+    int code = run_update_script(look->manual, 1, 1, NULL, g_cfg.local_version, NULL, update_check_said, &look->found);
     if (!PostMessageW(look->window, WM_APP_CHECKED, (WPARAM)code, (LPARAM)look)) {
         free(look->found.notes);
         free(look);
@@ -866,6 +867,7 @@ static void start_update_check(int asked) {
     HANDLE thread = NULL;
     if (look) {
         look->window = g_ui.hwnd;
+        look->manual = asked && !g_ui.switching;
         thread = CreateThread(NULL, 0, update_check_proc, look, 0, NULL);
     }
     if (thread) {
@@ -1341,12 +1343,19 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             g_ui.update_notes = found->notes;
             found->notes = NULL;
         } else if (asked && !g_ui.busy) {
+            wchar_t preview[192];
             const wchar_t *said =
-                          wp == 0  ? L"You have the latest version." :
+                          wp == 0  ? (follows_beta() ? L"You're up to date on the Beta channel."
+                                                    : L"You're up to date on the Release channel.") :
                           wp == 13 ? L"This is a test build, so it does not update itself." :
                           wp == 11 ? L"Could not check for an update. Is this PC connected to the internet?" :
                                      L"The update check did not work. Try again later.";
-            if (switching && wp == 0)
+            if (wp == 0 && found && found->beta[0]) {
+                format_wide(preview, 192, L"Release is up to date. Choose Beta to install %ls.", found->beta);
+                said = preview;
+            } else if (wp == 0 && found && found->beta_unavailable)
+                said = L"Release is up to date. Could not check the Beta channel.";
+            else if (switching && wp == 0)
                 said = follows_beta() ? L"This PC follows the beta now. It gets the next beta build as soon as there is one."
                                       : L"This PC follows the releases now.";
             else if (switching && wp == 11)
@@ -1402,7 +1411,7 @@ static LRESULT CALLBACK setup_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
                       wp == 12 ? L"The update could not be installed. Nothing was changed. Try again later." :
                       wp == 13 ? L"This is a test build, so it does not update itself." :
                       wp == 14 ? L"The update was cancelled. Nothing was changed." :
-                      wp == 0  ? L"You have the latest version." :
+                      wp == 0  ? L"You're up to date on the selected channel." :
                                  L"The update did not work. Try again later.");
         ui_refresh();
         return 0;

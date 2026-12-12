@@ -214,7 +214,7 @@ void c_life_cycle_state_handler_matchmaking_assemble_match::handle_missing_requi
 }
 
 #if !defined(_XBOX) || defined(__clang__)
-extern "C" int port_config_bot_backfill(void);
+#include "networking/logic/port_matchmaking_search.h"
 extern "C" bool network_session_group_has_bot_cluster_peers(const c_network_session *session);
 extern "C" void port_bots_matchmaking_assemble_update(void *group_session, long elapsed_ms);
 #endif
@@ -236,7 +236,7 @@ bool c_life_cycle_state_handler_matchmaking_assemble_match::ready_to_lockdown()
         // In Delay 45s mode, hold open human-reserved slots for 45s when bots are in the lobby
         // so other humans searching the playlist have a real window to find and join before lockdown.
         if (port_config_bot_backfill() == 1 && network_session_group_has_bot_cluster_peers(group) &&
-            network_time_since(m_start_time) < 45000)
+            port_matchmaking_search_elapsed_ms() < k_port_backfill_delay_ms)
             return false;
 #endif
         long start_early_seconds = hopper->get_gather_start_game_early_seconds();
@@ -392,7 +392,24 @@ void c_life_cycle_state_handler_matchmaking_assemble_match::update()
     if (group->is_host())
     {
         if (!continue_assembling())
+        {
+#if !defined(_XBOX) || defined(__clang__)
+            // Establishing the party channel and receiving player statistics
+            // are separate updates. Don't reject a party between those updates.
+            s_network_session_matchmaking_composition composition;
+            long status = network_session_build_matchmaking_composition(group, &composition);
+            long assembling_ms = network_time_since(m_start_time);
+            if (status == _network_session_matchmaking_composition_build_result_player_not_ready &&
+                assembling_ms < 5000)
+                return;
+            char text[192];
+            csnzprintf(text, sizeof(text), "port: matchmaking: assembly ended, composition=%ld players=%ld "
+                "established=%d assembly=%ldms search=%ums\n", status, group->get_session_membership()->get_player_count(),
+                (int)group->get_session_membership()->all_peers_established(), assembling_ms, port_matchmaking_search_elapsed_ms());
+            port_write_error(text);
+#endif
             PORT_NOTE_DISBAND("assemble match") this->disband_group_session();
+        }
         else
         {
             life_cycle_update_session_qos_address((c_life_cycle_state_handler *)this, &m_address_state);
@@ -413,7 +430,9 @@ void c_life_cycle_state_handler_matchmaking_assemble_match::update()
             if (!(m_flag_bits.test(5)))
             {
 #if !defined(_XBOX) || defined(__clang__)
-                port_bots_matchmaking_assemble_update(group, network_time_since(m_start_time));
+                long elapsed = port_config_bot_backfill() == 1 ?
+                    (long)port_matchmaking_search_elapsed_ms() : network_time_since(m_start_time);
+                port_bots_matchmaking_assemble_update(group, elapsed);
 #endif
                 s_matchmaking_gather_party_properties properties;
                 if (get_gather_party_properties(&properties) &&
@@ -671,8 +690,15 @@ bool c_life_cycle_state_handler_matchmaking_assemble_match::continue_assembling(
     bool result = (*(c_hopper_configuration * *)&g_multiplayer_game_hopper_globals) != 0;
     if (result && group->get_session_membership()->all_peers_established() &&
         !c_life_cycle_state_handler::session_has_minimum_player_count_to_start_game_in_hopper(group))
+    {
         result = group->get_session_membership()->m_current_membership.peer_count >
             manager->get_active_squad_session()->get_session_membership()->m_current_membership.peer_count;
+#if !defined(_XBOX) || defined(__clang__)
+        // A party can be alone again if another group leaves during assembly.
+        if (!result && port_bots_matchmaking_fill_pending(group))
+            result = true;
+#endif
+    }
     if (result && group->get_session_membership()->all_peers_established()) {
         if (!life_cycle_handler_matchmaking_assemble_match_composition_valid(group))
             result = false;
@@ -682,6 +708,12 @@ bool c_life_cycle_state_handler_matchmaking_assemble_match::continue_assembling(
     {
         const c_hopper_configuration *hopper = (*(c_hopper_configuration * *)&g_multiplayer_game_hopper_globals);
         if (network_time_since(m_start_time) / 1000 > hopper->get_gather_give_up_seconds()) {
+#if !defined(_XBOX) || defined(__clang__)
+            // Some playlists give up before the human-only window ends. Don't
+            // evict a party for team imbalance while its opponents can still join.
+            if (port_bots_matchmaking_fill_pending(group))
+                return true;
+#endif
             m_flag_bits.set(6, true);
             if (!group->get_session_membership()->all_peers_established())
                 return false;

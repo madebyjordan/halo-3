@@ -8,7 +8,7 @@
 // port_config_init runs first thing in the process (entry_linux.c, entry_windows.c), before any subsystem reads its
 // variables: it sets each variable the launch left unset from halo3.ini, so every subsystem reads its settings as it
 // always has (getenv); the settings that apply at once (port_config_live) are read through port_config_* below
-// instead, and follow the Start Menu's Settings page (port/sdk/xam/guide.c) as it changes them. HD text, draw distance
+// instead, and follow the Start Menu's Settings page (port/sdk/xam/guide.c) as it changes them. Draw distance
 // and the keyboard and mouse settings are only read that way: halo3.ini sets no variable for them (a launch's
 // variable still wins and locks the row), and the [bindings] have no variable at all.
 //
@@ -43,7 +43,6 @@ enum port_setting {
     PORT_SETTING_FPS_CAP,       // [display] fps_cap        HALO3_FPS            0 (uncapped) | 30..1000          (live)
     PORT_SETTING_VSYNC,         // [display] vsync          HALO3_VSYNC          auto | 1 | 0                     (live)
     PORT_SETTING_RENDERER,      // [display] renderer       HALO3_RENDERER       auto | vulkan | d3d12
-    PORT_SETTING_HD_TEXT,       // [display] hd_text        HALO3_HD_TEXT        0 | 1                            (live)
     PORT_SETTING_DRAW_DISTANCE, // [display] draw_distance  HALO3_DRAW_DISTANCE  1 | 2 | 4                        (live)
     PORT_SETTING_ANISOTROPY,    // [display] anisotropy     HALO3_ANISOTROPY     0 | 4 | 8 | 16                   (live)
     PORT_SETTING_ANTIALIASING,  // [display] antialiasing   HALO3_AA             off | fxaa | smaa                (live)
@@ -146,7 +145,6 @@ unsigned long port_config_revision(void);
 int port_config_window_mode(void);  // port_window_mode
 unsigned long port_config_fps_cap(void); // 0 uncapped, 30..1000
 int port_config_vsync(void);        // -1 auto (on at 30 FPS, off above), 0 off, 1 on
-PORT_MS_ABI int port_config_hd_text(void);     // 0 original fonts, 1 HD fonts
 PORT_MS_ABI float port_config_draw_distance(void); // 1 original, 2 high, 4 ultra
 PORT_MS_ABI unsigned int port_config_anisotropy(void); // 0 original, 4, 8, 16
 PORT_MS_ABI unsigned int port_config_antialiasing(void); // 0 off (Halo 3's own), 1 fxaa, 2 smaa: pre-HUD, Vulkan only

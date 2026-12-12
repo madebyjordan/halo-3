@@ -3049,6 +3049,23 @@ bool weapon_handle_potential_inventory_item(long weapon_index, long item_index, 
     return result;
 }
 
+#if !defined(_XBOX) || defined(__clang__)
+void weapon_redraw_lowered_sword(long weapon_index)
+{
+    weapon_datum *weapon = weapon_get(weapon_index);
+    const weapon_definition *definition = weapon_definition_get(weapon->definition_index);
+    if (definition->animation_weapon_class != _string_id_sword || weapon->item.owner_relation != 1 ||
+        !weapon->weapon_flags.test(5) || weapon_get_age(weapon_index) >= 1.0f)
+        return;
+
+    // Normal equip wakes the object through weapon_set_state. A lowered sword can
+    // be asleep, which skips both the turn-on countdown and attachment updates.
+    object_wake(weapon_index);
+    weapon->weapon_flags.set(5, false);
+    weapon->turn_on_timer = (unsigned char)PIN(game_seconds_to_ticks_round(definition->ready_duration), 0, 255);
+}
+#endif
+
 void weapon_ready(long weapon_index, bool skip_effects, bool instant)
 {
     weapon_datum *weapon = weapon_get(weapon_index);

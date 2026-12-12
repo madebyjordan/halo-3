@@ -7,7 +7,7 @@ Thanks for wanting to help improve Halo 3 Reloaded! Because this project combine
 ## Core Philosophy
 
 * **Faithful 2007 defaults:** Retail Halo 3 gameplay, visuals, and feel are always the default.
-* **Opt-in PC quality of life:** Modern PC ergonomics (FOV, crosshair position, modern controller aiming, raw mouse, HD text, etc.) should be **opt-in settings** in `port/sdk/runtime/port_config.{h,c}` and `port/sdk/runtime/start_menu_settings.c`, defaulting to retail behavior.
+* **Opt-in PC quality of life:** Modern PC ergonomics (FOV, crosshair position, modern controller aiming, raw mouse, etc.) should be **opt-in settings** in `port/sdk/runtime/port_config.{h,c}` and `port/sdk/runtime/start_menu_settings.c`, defaulting to retail behavior.
 * **Cleanroom only:** Never commit copyrighted assets or proprietary files — no `.iso`, `.xex`, `.pe`, `.map`, `.pack`, `.bik`, Xbox 360 XDK headers, or MCC files. Everything in this repo must be cleanroom source and build tooling.
 
 ---
@@ -84,5 +84,5 @@ node server/test/smoke.js
 ## Pull Request Checklist
 
 * Explain **what** changed, **why**, and **how you tested it** (platforms, input method, single-player / split-screen / online).
-* For UI or rendering changes, include before/after screenshots (ideally checking 1080p/4K, 21:9, and HD Text on/off where relevant).
+* For UI or rendering changes, include before/after screenshots (ideally checking 1080p/4K, 21:9, and split-screen where relevant).
 * Link any related issue (`Fixes #123`).

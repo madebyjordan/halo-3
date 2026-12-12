@@ -731,11 +731,8 @@ static void print_help(void) {
 #ifndef HALO3_RELEASE_BUILD
         "  --gamma N               Display gamma curve (0..3)\r\n"
         "  --gpu N                 Select Vulkan GPU index\r\n"
-        "  --hd-text MODE          HD UI text mode (0=off, 1=native-resolution font, sdf=Guide SDF)\r\n"
         "  --raw-mouse             Enable raw mouse-look\r\n"
         "  --mouse-capture         Capture cursor to window\r\n"
-#else
-        "  --hd-text 0|1           Enable or disable HD UI text (default: 1)\r\n"
 #endif
         "  --mouse-sens FLOAT      Mouse sensitivity multiplier\r\n"
 #ifndef HALO3_RELEASE_BUILD
@@ -1622,6 +1619,8 @@ static int follows_beta(void) {
 // What a look for a newer release found: its version and, in plain text, what its release notes say.
 typedef struct {
     wchar_t version[64];
+    wchar_t beta[64];
+    int beta_unavailable;
     wchar_t *notes;  // from malloc, or NULL
 } UpdateFound;
 
@@ -1630,6 +1629,10 @@ static void update_check_said(const char *line, void *ctx) {
     UpdateFound *found = ctx;
     if (strncmp(line, "LATEST ", 7) == 0) {
         MultiByteToWideChar(CP_UTF8, 0, line + 7, -1, found->version, 63);
+    } else if (strncmp(line, "BETA ", 5) == 0) {
+        MultiByteToWideChar(CP_UTF8, 0, line + 5, -1, found->beta, 63);
+    } else if (strcmp(line, "BETA_UNAVAILABLE") == 0) {
+        found->beta_unavailable = 1;
     } else if (strncmp(line, "NOTES ", 6) == 0 && !found->notes) {
         static const char digits[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
         const char *in = line + 6;
@@ -2056,15 +2059,7 @@ static int parse_args(int argc, wchar_t **argv) {
         } else if (_wcsicmp(a, L"--gpu") == 0 && v) { SetEnvironmentVariableW(L"HALO3_VULKAN_DEVICE", v); i++;
 #endif
         } else if (_wcsicmp(a, L"--hd-text") == 0 && v) {
-#ifndef HALO3_RELEASE_BUILD
-            if (_wcsicmp(v, L"sdf") == 0) {
-                SetEnvironmentVariableW(L"HALO3_GUIDE_HD_TEXT", L"sdf");
-            } else
-#endif
-            {
-                SetEnvironmentVariableW(L"HALO3_HD_TEXT", v);
-                SetEnvironmentVariableW(L"HALO3_GUIDE_HD_TEXT", v);
-            }
+            // Consume the obsolete option so saved shortcuts keep working.
             i++;
 #ifndef HALO3_RELEASE_BUILD
         } else if (_wcsicmp(a, L"--raw-mouse") == 0) { SetEnvironmentVariableW(L"HALO3_RAW_MOUSE", L"1");

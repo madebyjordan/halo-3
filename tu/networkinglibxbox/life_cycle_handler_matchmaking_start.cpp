@@ -79,6 +79,9 @@ const long k_achievement_name_ids[k_number_of_achievements] = {
 }
 // @rdata-end
 
+#if !defined(_XBOX) || defined(__clang__)
+#include "networking/logic/port_matchmaking_search.h"
+#endif
 enum e_life_cycle_matchmaking_find_match_role { _life_cycle_matchmaking_find_match_role_none = 1, _life_cycle_matchmaking_find_match_role_gather = 2 };
 
 namespace {
@@ -193,6 +196,12 @@ e_life_cycle_matchmaking_find_match_role c_life_cycle_state_handler_matchmaking_
     e_life_cycle_matchmaking_find_match_role role = _life_cycle_matchmaking_find_match_role_none;
     if (online_get_nat_type() != _online_nat_type_strict)
     {
+#if !defined(_XBOX) || defined(__clang__)
+        // The combined role still seeks other groups, but can also host and
+        // backfill without first exhausting a join-only search and restarting.
+        if (port_config_bot_backfill() != 2)
+            force_gather = true;
+#endif
         if (force_gather)
         {
             role = _life_cycle_matchmaking_find_match_role_gather;

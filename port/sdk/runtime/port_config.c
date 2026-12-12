@@ -98,8 +98,6 @@ static const config_setting k_settings[PORT_SETTING_COUNT] = {
       "vertical sync: auto (on at 30 frames a second, off above), 1 (on) or 0 (off)" },
     { k_section_display, "renderer", "HALO3_RENDERER", k_kind_choice, 0, 0, 0, k_renderers, "auto",
       "the graphics API: auto (Vulkan), vulkan, or d3d12 (Direct3D 12, Windows; Vulkan when it cannot start)" },
-    { k_section_display, "hd_text", "HALO3_HD_TEXT", k_kind_flag, 1, 0, 0, 0, "1",
-      "1: use high-resolution menu and Guide fonts and key prompts where available; 0: use the original fonts" },
     { k_section_display, "draw_distance", "HALO3_DRAW_DISTANCE", k_kind_choice, 1, 0, 0, k_draw_distances, "2",
       "object and decorator draw distance: 1 (original), 2 (high), or 4 (ultra)" },
     { k_section_display, "anisotropy", "HALO3_ANISOTROPY", k_kind_choice, 1, 0, 0, k_anisotropies, "16",
@@ -207,7 +205,7 @@ static int binding_setting(int setting)
 // These settings still have subsystem readers that take their start-up values from the environment.
 static int exported(int setting)
 {
-    return k_settings[setting].section < k_section_input && setting != PORT_SETTING_HD_TEXT &&
+    return k_settings[setting].section < k_section_input &&
            setting != PORT_SETTING_DRAW_DISTANCE && setting != PORT_SETTING_ANISOTROPY &&
            setting != PORT_SETTING_ANTIALIASING && setting != PORT_SETTING_ASPECT_RATIO &&
            setting != PORT_SETTING_SHADOW_RES && setting != PORT_SETTING_SPLITSCREEN_QUALITY &&
@@ -716,6 +714,9 @@ static void parse(const char *text, config_size size)
                     warn(g_config.path, line_number, "key outside a section", name, name_length);
                 break; // (an unknown section's keys: the section was reported)
             }
+            // Previous PC builds exposed font quality. Accept older INIs until their next save.
+            if (section == k_section_display && equals_word(name, name_length, "hd_text"))
+                break;
             const int setting = setting_of(section, name, name_length);
             char normal[PORT_CONFIG_VALUE];
             if (setting < 0)
@@ -871,6 +872,8 @@ static void render(config_out *out, const char *old, config_size old_size, int h
                 if (section >= 0)
                     seen[section] = 1;
                 put_line(out, line, length);
+            } else if (kind == 2 && section == k_section_display && equals_word(name, name_length, "hd_text")) {
+                continue;
             } else if (kind == 2 && section >= 0 && setting_of(section, name, name_length) >= 0) {
                 const int setting = setting_of(section, name, name_length);
                 put_setting_over(out, line, length, value, value_length, values[setting]);
@@ -1467,8 +1470,6 @@ static int flag_now(int setting, int fallback)
     const int on = flag_of(value, length_of(value));
     return on >= 0 ? on : fallback;
 }
-
-PORT_MS_ABI int port_config_hd_text(void) { return flag_now(PORT_SETTING_HD_TEXT, 1); }
 
 PORT_MS_ABI float port_config_draw_distance(void)
 {

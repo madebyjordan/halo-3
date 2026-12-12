@@ -1,0 +1,66 @@
+"""Synthetic metadata only. Run with python -m unittest discover port/tools/shaderpack."""
+
+from pathlib import Path
+import struct
+from tempfile import TemporaryDirectory
+import unittest
+import zlib
+
+from pipeline_seed import build, fnv
+
+
+def capture(directory, name, extra=False):
+    # Inserting an unrelated shader moves both table indices and module IDs.
+    shaders = [(21, 0, 0), (42, 1, 4)]
+    if extra:
+        shaders.insert(0, (7, 1, 4))
+    count = len(shaders)
+    table = bytearray()
+    mapping = bytearray(struct.pack("<6I", 3, 5, count, count, 0, 0))
+    for i, (identity, stage, model) in enumerate(shaders):
+        table.extend(struct.pack("<IIIBBBBIIIII24x", identity, 1, i, stage, model, 0, 0, 0, 0, 0, 4, 0))
+        mapping.extend(struct.pack("<7I", i, stage, model, 0, 0, 0, 4) + b"test\0")
+    header = [0] * 26
+    header[:9] = [0x50533348, 3, 104, 104 + len(table) + 5, 5, count, 0, count, 104]
+    header[17:19] = [5, 104 + len(table)]
+    table.extend(b"test\0")
+    header[20:22] = [header[3], zlib.crc32(table)]
+    pack, keys = directory / (name + ".pack.tmp"), directory / (name + ".keys")
+    pack.write_bytes(struct.pack("<26I", *header) + table)
+    # The same geometry helper and no-pixel-shader variant on the two packs.
+    entries = b"".join(struct.pack("<4I308x", count - 2, pixel, 0x80000001, count + 11)
+                       for pixel in (count - 1, 0xffffffff))
+    keys.write_bytes(struct.pack("<6I", 0x4b503348, 2, 324, fnv(mapping), 2, fnv(entries)) + entries)
+    return pack, keys
+
+
+class PipelineSeedTest(unittest.TestCase):
+    def test_remaps_and_deduplicates(self):
+        with TemporaryDirectory() as tmp:
+            a = capture(Path(tmp), "base")
+            b = capture(Path(tmp), "extended", extra=True)
+            seed = build([a, b])
+            self.assertEqual(seed, build([b]))
+            self.assertEqual(struct.unpack_from("<2I", seed), (2, 1))
+            self.assertEqual(struct.unpack_from("<6I", seed, 8), (21, 1, 42, 1, 0x80000001, 0))
+            self.assertEqual(struct.unpack_from("<6I", seed, 32), (21, 1, 0, 0, 0x80000001, 0))
+            self.assertEqual(len(seed), 8 + 48 + 308)
+            previous = Path(tmp) / "previous.bin"
+            previous.write_bytes(seed)
+            self.assertEqual(build([a, b], previous), seed)
+            previous.write_bytes(seed[:-1])
+            with self.assertRaisesRegex(ValueError, "invalid seed size"):
+                build([b], previous)
+
+    def test_rejects_mismatched_and_damaged_inputs(self):
+        with TemporaryDirectory() as tmp:
+            pack, keys = capture(Path(tmp), "base")
+            other, _ = capture(Path(tmp), "extended", extra=True)
+            with self.assertRaisesRegex(ValueError, "requires pack"):
+                build([(other, keys)])
+            keys.write_bytes(keys.read_bytes()[:-1] + b"x")
+            with self.assertRaisesRegex(ValueError, "invalid observed keys"):
+                build([(pack, keys)])
+            pack.write_bytes(pack.read_bytes()[:-1])
+            with self.assertRaisesRegex(ValueError, "corrupt shader table"):
+                build([(pack, keys)])

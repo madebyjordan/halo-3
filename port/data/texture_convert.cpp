@@ -293,7 +293,7 @@ static s_level_addressing level_addressing(const s_xenos_texture_desc *desc, con
 // The largest tiled 2D offset (xenos_tiled_offset_2d) over the blocks [x0, x1] x [y0, y1], found without visiting
 // them all. The offset is ((tile * 64 + inner) << log2 >> 8) * 4096 plus bank, pipe and low address bits below 4096,
 // so it grows with the tile index but for those low bits: the tiles are visited from the largest index down, each
-// one's blocks in full, until a tile's largest possible offset is below the largest found. The answer is the full
+// one's extreme blocks, until a tile's largest possible offset is below the largest found. The answer is the full
 // scan's (xenos_texture_get_source_extent compares them for every retail bitmap: tmp/perf_hitch/tests). Returns 0
 // when the rows of tiles are narrower than the rectangle (not a layout D3D makes): the caller then scans every block.
 static int tiled_2d_max_offset(uint32_t x0, uint32_t x1, uint32_t y0, uint32_t y1, uint32_t pitch_blocks, uint32_t log2,
@@ -310,12 +310,25 @@ static int tiled_2d_max_offset(uint32_t x0, uint32_t x1, uint32_t y0, uint32_t y
         if (found && bound <= best) break;
         const uint32_t xa = max_u32(x0, tx << 5), xb = min_u32(x1, (tx << 5) | 31u);
         const uint32_t ya = max_u32(y0, ty << 5), yb = min_u32(y1, (ty << 5) | 31u);
-        for (uint32_t y = ya; y <= yb; ++y)
-            for (uint32_t x = xa; x <= xb; ++x) {
-                const uint32_t o = xenos_tiled_offset_2d(x, y, pitch_blocks, log2);
-                if (!found || o > best) best = o;
-                found = true;
+        // All the fields of tiled_combine can reach their maximum together
+        // on a whole tile (local x=15, y=31). This is the common large mip.
+        if (xb - xa == 31 && yb - ya == 31) {
+            best = max_u32(best, tiled_combine(((t << 6) | 63u) << log2, 1, 3, 1));
+        } else {
+            // Each 8x8 group has a fixed bank and pipe. The remaining byte
+            // bits increase with x and with y of the same parity. The low
+            // bit of y is interleaved separately, so test both parities.
+            for (uint32_t y = ya; y <= yb; y = (y | 7u) + 1u) {
+                const uint32_t last_y = min_u32(y | 7u, yb);
+                for (uint32_t x = xa; x <= xb; x = (x | 7u) + 1u) {
+                    const uint32_t last_x = min_u32(x | 7u, xb);
+                    best = max_u32(best, xenos_tiled_offset_2d(last_x, last_y, pitch_blocks, log2));
+                    if (last_y > y)
+                        best = max_u32(best, xenos_tiled_offset_2d(last_x, last_y - 1u, pitch_blocks, log2));
+                }
             }
+        }
+        found = true;
     }
     *out = best;
     return found ? 1 : 0;

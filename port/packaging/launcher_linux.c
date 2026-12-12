@@ -159,6 +159,8 @@ typedef struct {
     int             done_ok;
     int             switching;        // the Release / Beta switch is fetching what was chosen
     int             switch_relaunch;  // it installed a build: start it once the window is closed
+    int             check_only;       // ask AppRun for a tag without changing this copy
+    int             update_offered;   // the next click installs the selected channel's update
 } UiState;
 
 static UiState g_ui;
@@ -2123,7 +2125,7 @@ typedef struct {
     int       chk_hover;
     int       drop_btn_hover;
     int       can_switch;   // the Release / Beta switch is shown: this copy is an AppImage that updates itself
-    int       chan_hover;   // CHANNEL_RELEASE or CHANNEL_BETA under the pointer, else 0
+    int       chan_hover;   // update action or channel under the pointer, else 0
     char      profile_err[96];
 } XGui;
 
@@ -2139,14 +2141,16 @@ static int pt_in(int mx, int my, int x, int y, int w, int h) {
 
 // The Release / Beta switch, at the right of the title: two halves of one box.
 static const int UI_CHAN_Y = 31, UI_CHAN_H = 28, UI_CHAN_W = 76, UI_CHAN_X = 660 - 28 - 2 * 76;
+enum { UI_CHECK_UPDATE = 3, UI_UPDATE_W = 130 };
 
 static int follows_beta(void) {
     if (g_cfg.channel != CHANNEL_UNSET) return g_cfg.channel == CHANNEL_BETA;
     return strstr(g_cfg.local_version, "-beta.") != NULL;
 }
 
-// The half of the switch under a point: CHANNEL_RELEASE, CHANNEL_BETA, or 0.
+// The update button or half of the channel switch under a point.
 static int channel_at(int mx, int my) {
+    if (pt_in(mx, my, UI_CHAN_X - UI_UPDATE_W - 8, UI_CHAN_Y, UI_UPDATE_W, UI_CHAN_H)) return UI_CHECK_UPDATE;
     if (!pt_in(mx, my, UI_CHAN_X, UI_CHAN_Y, 2 * UI_CHAN_W, UI_CHAN_H)) return 0;
     return mx < UI_CHAN_X + UI_CHAN_W ? CHANNEL_RELEASE : CHANNEL_BETA;
 }
@@ -2161,36 +2165,61 @@ static int find_apprun(char *out, size_t cap) {
     return access(out, X_OK) == 0 && access(appimage, F_OK) == 0;
 }
 
-// Fetching what was chosen in the switch, on a thread of its own: AppRun --follow looks and installs at once.
+// Only --follow installs. A check returns one short version tag on stdout.
 static void *channel_switch_proc(void *arg) {
     const char *follow = (const char *)arg;
-    char apprun[PATH_CAP];
+    const int check = g_ui.check_only;
+    char apprun[PATH_CAP], tag[64] = "", detail[256];
+    int reply[2] = {-1, -1};
     int rc = 1;
-    if (find_apprun(apprun, sizeof(apprun))) {
+    if (find_apprun(apprun, sizeof(apprun)) && (!check || pipe(reply) == 0)) {
         pid_t pid = fork();
         if (pid == 0) {
+            if (check) {
+                close(reply[0]);
+                if (dup2(reply[1], STDOUT_FILENO) < 0) _exit(1);
+                if (reply[1] != STDOUT_FILENO) close(reply[1]);
+            }
             setenv("HALO3_DATA", g_cfg.data_dir, 1);
-            char *const argv[] = { apprun, "--follow", (char *)follow, NULL };
+            char *const argv[] = { apprun, check ? "--check-channel" : "--follow", (char *)follow, NULL };
             execv(apprun, argv);
             _exit(1);
         }
+        if (check) close(reply[1]);
         if (pid > 0) {
             pthread_mutex_lock(&g_ui.lock);
             g_ui.active_child = pid;
             pthread_mutex_unlock(&g_ui.lock);
             int status = 0;
-            while (waitpid(pid, &status, 0) < 0 && errno == EINTR) {}
+            pid_t waited;
+            do { waited = waitpid(pid, &status, 0); } while (waited < 0 && errno == EINTR);
             pthread_mutex_lock(&g_ui.lock);
             g_ui.active_child = 0;
             pthread_mutex_unlock(&g_ui.lock);
-            rc = WIFEXITED(status) ? WEXITSTATUS(status) : 1;
+            rc = waited == pid && WIFEXITED(status) ? WEXITSTATUS(status) : 1;
+            if (check && (rc == 20 || rc == 22)) {
+                ssize_t n;
+                do { n = read(reply[0], tag, sizeof(tag) - 1); } while (n < 0 && errno == EINTR);
+                tag[strcspn(tag, "\r\n")] = 0;
+                if (n <= 0 || !tag[0]) rc = 1;
+            }
         }
+        if (check) close(reply[0]);
     }
     int beta = strcmp(follow, "beta") == 0;
     if (rc == 10) {
         ui_set_status(100, 0, beta ? "Beta installed" : "Release installed", "Starting it...");
     } else if (g_ui.cancel_requested) {
-        ui_set_status(0, 0, "Switch cancelled", "Nothing was changed. The new choice is tried again next time Halo 3 starts.");
+        ui_set_status(0, 0, check ? "Update check cancelled" : "Download cancelled", "No update was installed.");
+    } else if (check && rc == 20) {
+        snprintf(detail, sizeof(detail), "Choose Install update to get %s.", tag);
+        ui_set_status(0, 0, "Update available", detail);
+    } else if (check && rc == 22) {
+        snprintf(detail, sizeof(detail), "Choose Beta to install %s.", tag);
+        ui_set_status(0, 0, "Release is up to date", detail);
+    } else if (check && (rc == 0 || rc == 23)) {
+        ui_set_status(0, 0, beta ? "Beta is up to date" : "Release is up to date",
+                      rc == 23 ? "Could not check the Beta channel." : "No newer build on this channel.");
     } else if (rc == 0) {
         ui_set_status(0, 0, beta ? "This PC follows the beta now" : "This PC follows the releases now",
                       beta ? "It gets the next beta build as soon as there is one."
@@ -2199,10 +2228,11 @@ static void *channel_switch_proc(void *arg) {
         ui_set_status(0, 1, "This copy cannot update itself",
                       "Move the AppImage to a folder you can write to, then choose again.");
     } else {
-        ui_set_status(0, 1, "The new version could not be reached",
-                      "Is this PC connected to the internet? It is tried again next time Halo 3 starts.");
+        ui_set_status(0, 1, check ? "Could not check for updates" : "Could not install the update",
+                      "Check your internet connection and try again.");
     }
     pthread_mutex_lock(&g_ui.lock);
+    g_ui.update_offered = check && rc == 20 && !g_ui.cancel_requested;
     g_ui.switch_relaunch = rc == 10;
     g_ui.done_flag = 1;
     g_ui.done_ok = 1;
@@ -2213,10 +2243,19 @@ static void *channel_switch_proc(void *arg) {
 
 // Another choice in the switch: kept in launcher.ini (AppRun reads it at every start) and fetched at once.
 static void choose_channel(int channel) {
-    if (g_ui.busy || follows_beta() == (channel == CHANNEL_BETA)) return;
-    g_cfg.channel = channel;
-    save_launcher_prefs();
+    if (g_ui.busy) return;
+    const int action = channel == UI_CHECK_UPDATE;
+    const int check = action && !g_ui.update_offered;
+    if (action) {
+        channel = follows_beta() ? CHANNEL_BETA : CHANNEL_RELEASE;
+    } else {
+        if (follows_beta() == (channel == CHANNEL_BETA)) return;
+        g_cfg.channel = channel;
+        save_launcher_prefs();
+    }
     pthread_mutex_lock(&g_ui.lock);
+    g_ui.check_only = check;
+    g_ui.update_offered = 0;
     g_ui.cancel_requested = 0;
     g_ui.busy = 1;
     g_ui.switching = 1;
@@ -2226,14 +2265,17 @@ static void choose_channel(int channel) {
     g_ui.switch_relaunch = 0;
     pthread_mutex_unlock(&g_ui.lock);
     int beta = channel == CHANNEL_BETA;
-    ui_set_status(35, 0, beta ? "Switching to the beta" : "Switching to the release",
-                  "Downloading it and checking its SHA-256 checksum...");
+    if (check)
+        ui_set_status(0, 0, "Checking for updates", beta ? "Checking the Beta channel..." : "Checking Release and Beta...");
+    else
+        ui_set_status(35, 0, action ? "Installing update" : beta ? "Switching to the beta" : "Switching to the release",
+                      "Downloading it and checking its SHA-256 checksum...");
     if (pthread_create(&g_ui.worker, NULL, channel_switch_proc, (void *)(beta ? "beta" : "release")) == 0) {
         g_ui.worker_started = 1;
     } else {
         g_ui.busy = 0;
         g_ui.switching = 0;
-        ui_set_status(0, 1, "The switch could not start", "The new choice is tried next time Halo 3 starts.");
+        ui_set_status(0, 1, "The updater could not start", "Please try again.");
     }
 }
 
@@ -2332,6 +2374,12 @@ static void xgui_render(XGui *g) {
 
     if (g->can_switch) {
         int on = follows_beta() ? CHANNEL_BETA : CHANNEL_RELEASE, idle = !g_ui.busy;
+        int ux = UI_CHAN_X - UI_UPDATE_W - 8, hover = idle && g->chan_hover == UI_CHECK_UPDATE;
+        const char *action = idle && g_ui.update_offered ? "Install update" : "Check for updates";
+        surf_round_rect(s, ux, UI_CHAN_Y, UI_UPDATE_W, UI_CHAN_H, 6,
+                        hover ? COL_BTN_HI : COL_BAR_BG, hover ? COL_ACCENT : COL_CARD_BORDER);
+        surf_draw_text(s, ux + (UI_UPDATE_W - text_width_px(action, 12)) / 2, UI_CHAN_Y + 8, 12,
+                       idle ? COL_TEXT : COL_TEXT_DIS, action, UI_UPDATE_W - 4);
         surf_round_rect(s, UI_CHAN_X, UI_CHAN_Y, 2 * UI_CHAN_W, UI_CHAN_H, 6, COL_BAR_BG, COL_CARD_BORDER);
         for (int c = CHANNEL_RELEASE; c <= CHANNEL_BETA; ++c) {
             int x = UI_CHAN_X + (c == CHANNEL_BETA ? UI_CHAN_W : 0);
@@ -2348,7 +2396,7 @@ static void xgui_render(XGui *g) {
             int tw = text_width_px(label, 12);
             surf_draw_text(s, x + (UI_CHAN_W - tw) / 2, UI_CHAN_Y + 8, 12, fg, label, UI_CHAN_W - 8);
         }
-        if (g->chan_hover && idle) {
+        if (g->chan_hover && g->chan_hover != UI_CHECK_UPDATE && idle) {
             const char *hint = follows_beta() ? "This PC follows the beta. Choose Release to go back."
                                               : "Choose Beta to try what comes next, before it is released. Anyone can.";
             int hw = text_width_px(hint, 11);
@@ -3140,11 +3188,8 @@ static void print_help(void) {
 #ifndef HALO3_RELEASE_BUILD
         "  --gamma N               Display gamma curve (0..3)\n"
         "  --gpu N                 Select Vulkan GPU device index\n"
-        "  --hd-text MODE          HD UI text mode (0=off, 1=native-resolution font, sdf=Guide SDF)\n"
         "  --raw-mouse             Enable raw mouse-look\n"
         "  --mouse-capture         Capture/lock cursor to window\n"
-#else
-        "  --hd-text 0|1           Enable or disable HD UI text (default: 1)\n"
 #endif
         "  --mouse-sens FLOAT      Mouse sensitivity multiplier\n"
 #ifndef HALO3_RELEASE_BUILD
@@ -3299,15 +3344,7 @@ static int parse_args(int argc, char **argv) {
         } else if (strcmp(a, "--gpu") == 0 && v) { setenv("HALO3_VULKAN_DEVICE", v, 1); i++;
 #endif
         } else if (strcmp(a, "--hd-text") == 0 && v) {
-#ifndef HALO3_RELEASE_BUILD
-            if (strcmp(v, "sdf") == 0) {
-                setenv("HALO3_GUIDE_HD_TEXT", "sdf", 1);
-            } else
-#endif
-            {
-                setenv("HALO3_HD_TEXT", v, 1);
-                setenv("HALO3_GUIDE_HD_TEXT", v, 1);
-            }
+            // Consume the obsolete option so saved shortcuts keep working.
             i++;
 #ifndef HALO3_RELEASE_BUILD
         } else if (strcmp(a, "--raw-mouse") == 0) { setenv("HALO3_RAW_MOUSE", "1", 1);

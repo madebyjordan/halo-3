@@ -103,6 +103,7 @@
 #include "memory/datum_index.h"
 #if !defined(_XBOX) || defined(__clang__)
 #include "rasterizer/rasterizer_text_glyph_cache_types.h"
+#include "text/draw_string_globals.h"
 #include "../../port/probe/extra/hd_text_atlas.h"
 #include "camera/camera_crosshair_setting.h"
 #include "game/game_globals.h"
@@ -1849,6 +1850,19 @@ void chud_geometry_build_transform(s_widget_geometry *geometry, real_matrix4x3 *
 
 #if !defined(_XBOX) || defined(__clang__)
 
+// Keep the character identity with the queued quad, even when a widget is copied.
+// Corners 0 and 2 carry the clipped local rectangle. The redundant UV at corner 1
+// carries a negative font ID and the codepoint until we know the final screen scale.
+// Bitmap fallback UVs are nonnegative. Never submit the encoded corner to the GPU.
+void port_hud_queue_character(s_widget_geometry *geometry, long font, unsigned long character,
+    const real_rectangle2d *texels, const real_rectangle2d *position, float scale)
+{
+    const long index = geometry->character_count;
+    chud_widget_geometry_add_character(geometry, texels, position, scale);
+    if (geometry->character_count > index)
+        set_real_point2d(&geometry->characters[index].vertices[1].texcoord, -(float)(font + 1), (float)character);
+}
+
 static void chud_draw_hd_characters(D3DDevice *device, const s_widget_geometry *geometry, float screen_scale)
 {
     s_widget_geometry_character quads[96];
@@ -1857,30 +1871,44 @@ static void chud_draw_hd_characters(D3DDevice *device, const s_widget_geometry *
         quads[i] = geometry->characters[i];
         textures[i] = 0;
         s_widget_geometry_vertex *vertices = quads[i].vertices;
+        if (vertices[1].texcoord.x >= 0.0f)
+            continue;
+        const long font = -(long)vertices[1].texcoord.x - 1;
+        const long character = (long)vertices[1].texcoord.y;
         const real_rectangle2d texels = {
             vertices[0].texcoord.x * 512.0f, vertices[2].texcoord.x * 512.0f,
             vertices[0].texcoord.y * 512.0f, vertices[2].texcoord.y * 512.0f
         };
-        if (texels.x1 <= texels.x0 || texels.y1 <= texels.y0)
-            continue;
-        int slot = port_hd_hud_slot(texels);
-        if (slot < 0)
-            continue;
         real_rectangle2d position = { vertices[0].position.x, vertices[2].position.x,
                                       vertices[0].position.y, vertices[2].position.y };
-        // HUD text is drawn through its widget's transform, off the pixel grid.
         real_rectangle2d uv;
-        textures[i] = port_hd_place_glyph(slot, screen_scale, screen_scale, false, &position, &texels, &uv);
-        if (textures[i]) {
+        if (screen_scale > 0.0f)
+            textures[i] = port_hd_place_glyph(font, character, screen_scale, screen_scale, false, &position, &texels, &uv);
+        if (!textures[i]) {
+            // Atlas rollover, an unavailable device or an unsupported output size.
+            c_font_cache cache;
+            long index;
+            utf32 code = { character };
+            if (!rasterizer_text_try_and_get_glyph(&cache, (e_font_id)font, code, true, 0, &index)) {
+                quads[i] = {};
+                continue;
+            }
+            uv = texels;
+            port_text_bitmap_texels(font, character, index, &uv);
+            uv.x0 /= 512.0f;
+            uv.x1 /= 512.0f;
+            uv.y0 /= 512.0f;
+            uv.y1 /= 512.0f;
+        } else {
             vertices[0].position.x = vertices[3].position.x = position.x0;
             vertices[1].position.x = vertices[2].position.x = position.x1;
             vertices[0].position.y = vertices[1].position.y = position.y0;
             vertices[2].position.y = vertices[3].position.y = position.y1;
-            vertices[0].texcoord.x = vertices[3].texcoord.x = uv.x0;
-            vertices[1].texcoord.x = vertices[2].texcoord.x = uv.x1;
-            vertices[0].texcoord.y = vertices[1].texcoord.y = uv.y0;
-            vertices[2].texcoord.y = vertices[3].texcoord.y = uv.y1;
         }
+        vertices[0].texcoord.x = vertices[3].texcoord.x = uv.x0;
+        vertices[1].texcoord.x = vertices[2].texcoord.x = uv.x1;
+        vertices[0].texcoord.y = vertices[1].texcoord.y = uv.y0;
+        vertices[2].texcoord.y = vertices[3].texcoord.y = uv.y1;
     }
     const c_rasterizer_texture_ref retail(geometry->texture_handle);
     for (long first = 0; first < geometry->character_count;) {
@@ -1952,9 +1980,8 @@ void chud_draw_widget_geometry(s_widget_geometry *widget_geometry, real_matrix4x
 #if !defined(_XBOX) || defined(__clang__)
     bool hd_text = has_texture && g_rasterizer_text_glyph_cache.initialized &&
         widget_geometry->texture_handle == g_rasterizer_text_glyph_cache.handle &&
-        widget_geometry->character_count > 0 && widget_geometry->character_count <= 96 &&
-        g_chud_draw_globals.height > 0.0f && port_ui_hd_text_enabled() && port_ui_hd_text_prepare_atlas();
-    float screen_scale = hd_text ? magnitude3d(&matrix.left) *
+        widget_geometry->character_count > 0 && widget_geometry->character_count <= 96;
+    float screen_scale = hd_text && g_chud_draw_globals.height > 0.0f && port_ui_hd_text_prepare_atlas() ? magnitude3d(&matrix.left) *
         (g_chud_draw_globals.display_window_bounds.y1 - g_chud_draw_globals.display_window_bounds.y0) /
         g_chud_draw_globals.height : 0.0f;
 #endif
