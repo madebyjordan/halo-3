@@ -29,4 +29,26 @@ static inline unsigned port_linux_playstation_button(unsigned bit, int analog_lt
     return bit;
 }
 
+// hid-generic passes the USB button usages through in report order. These are
+// already the physical controls, so don't apply the hid-playstation X/Y swap.
+static inline unsigned port_linux_playstation_hid_button(unsigned usage, int analog_lt, int analog_rt)
+{
+    switch (usage) {
+    case 1: return PORT_XINPUT_X; // Square
+    case 2: return PORT_XINPUT_A; // Cross
+    case 3: return PORT_XINPUT_B; // Circle
+    case 4: return PORT_XINPUT_Y; // Triangle
+    case 5: return PORT_XINPUT_LEFT_SHOULDER;
+    case 6: return PORT_XINPUT_RIGHT_SHOULDER;
+    case 7: return analog_lt ? 0 : PORT_JS_DIGITAL_LT;
+    case 8: return analog_rt ? 0 : PORT_JS_DIGITAL_RT;
+    case 9: return PORT_XINPUT_BACK;
+    case 10: return PORT_XINPUT_START;
+    case 11: return PORT_XINPUT_LEFT_THUMB;
+    case 12: return PORT_XINPUT_RIGHT_THUMB;
+    case 13: return PORT_XINPUT_GUIDE;
+    default: return 0; // touchpad, mute and additional buttons
+    }
+}
+
 #endif

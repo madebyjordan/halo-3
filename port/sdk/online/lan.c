@@ -22,6 +22,7 @@
 #include "lan_host.h"
 #include "live.h"
 #include "../kernel/storage.h"
+#include "../runtime/port_config.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -463,7 +464,7 @@ static void configure(int live_enabled)
     if (g_lan.configured)
         return;
     g_lan.live_enabled = live_enabled;
-    g_lan.enabled = env_flag("HALO3_LAN") || live_enabled;
+    g_lan.enabled = !port_config_modded_maps() && (env_flag("HALO3_LAN") || live_enabled);
     g_lan.log = env_flag("HALO3_LAN_LOG");
     g_lan.trace = env_flag("HALO3_LAN_TRACE");
     g_lan.base_port = LAN_DEFAULT_PORT;

@@ -7,7 +7,7 @@
 // LX LY LT RX RY RT HatX HatY, but hid-generic / hid-microsoft (an Xbox Wireless Controller over Bluetooth) leaves gaps
 // in the button numbers (A=0 B=1 X=3 Y=4 LB=6 RB=7 View=10 Menu=11) and reports the right stick on Z/RZ and the
 // triggers on BRAKE/GAS, and an Elite pad's paddles follow the D-pad buttons. Without the maps the fixed xpad order is
-// used.
+// used. Sony controllers may use either hid-playstation or the generic HID button and axis order.
 //
 // Rumble: the joystick API has no force feedback, so it goes through the event device of the same input device
 // (evdev force feedback), found beside the joystick in sysfs (/sys/class/input/js<n>/device/event<m>) and opened for
@@ -270,6 +270,69 @@ static int classify_gamepad(int fd, int js_index)
     return 2;
 }
 
+enum pad_layout { k_pad_default, k_pad_ps, k_pad_ps_hid };
+
+// A driver can change without the USB IDs changing. hid-generic exposes all
+// consecutive gamepad usages, including BTN_C (Circle) and BTN_Z (R1).
+// hid-playstation skips both codes and reports buttons by physical position.
+static enum pad_layout pad_layout_for(const char *vendor, const char *product, const char *name,
+                                      const unsigned short *codes, unsigned count)
+{
+    unsigned mask = 0;
+    for (unsigned i = 0; i < count; ++i)
+        if (codes[i] >= BTN_GAMEPAD && codes[i] <= BTN_THUMBR)
+            mask |= 1u << (codes[i] - BTN_GAMEPAD);
+    const unsigned usages = (1u << 13) - 1;
+    const unsigned native = ((1u << 15) - 1) & ~((1u << (BTN_C - BTN_GAMEPAD)) | (1u << (BTN_Z - BTN_GAMEPAD)));
+    const int generic = (mask & usages) == usages;
+    if (!port_linux_playstation(vendor, product, name)) {
+        // With sysfs hidden, require both a matching name and a distinctive button map.
+        const int wireless = !__builtin_strcmp(name, "Wireless Controller") ||
+            !__builtin_strcmp(name, "Sony Interactive Entertainment Wireless Controller") ||
+            !__builtin_strcmp(name, "Sony Computer Entertainment Wireless Controller");
+        if (*vendor || !wireless || (!generic && mask != native))
+            return k_pad_default;
+    }
+    return generic ? k_pad_ps_hid : k_pad_ps;
+}
+
+static void map_controls(unsigned long user, enum pad_layout layout,
+                         const unsigned char *axis_codes, unsigned axis_count,
+                         const unsigned short *button_codes, unsigned button_count)
+{
+    int has_pedals = 0;
+    for (unsigned i = 0; i < axis_count && i < ABS_CNT; i++)
+        has_pedals |= axis_codes[i] == ABS_GAS || axis_codes[i] == ABS_BRAKE;
+    int analog_lt = 0, analog_rt = 0;
+    for (unsigned i = 0; i < ABS_CNT; i++) {
+        signed char role = k_axis_none;
+        if (i < axis_count) {
+            const unsigned char code = axis_codes[i];
+            // Generic Sony reports put the right stick on Z/RZ and L2/R2 on RX/RY.
+            if (layout == k_pad_ps_hid && code == ABS_RX) role = k_axis_lt;
+            else if (layout == k_pad_ps_hid && code == ABS_RY) role = k_axis_rt;
+            else role = axis_role(code, has_pedals || layout == k_pad_ps_hid);
+        }
+        g_pads[user].axis_roles[i] = role;
+        analog_lt |= role == k_axis_lt;
+        analog_rt |= role == k_axis_rt;
+    }
+    for (unsigned i = 0; i < PORT_JS_BUTTON_MAX; i++) {
+        unsigned bit = 0;
+        if (i < button_count) {
+            const unsigned code = button_codes[i];
+            if (layout == k_pad_ps_hid && code >= BTN_GAMEPAD && code <= BTN_THUMBR)
+                bit = port_linux_playstation_hid_button(code - BTN_GAMEPAD + 1, analog_lt, analog_rt);
+            else {
+                bit = button_bit(code);
+                if (layout == k_pad_ps)
+                    bit = port_linux_playstation_button(bit, analog_lt, analog_rt);
+            }
+        }
+        g_pads[user].button_bits[i] = bit;
+    }
+}
+
 // Builds the index maps of a freshly opened device from the codes the driver reports.
 static void build_maps(unsigned long user)
 {
@@ -279,7 +342,6 @@ static void build_maps(unsigned long user)
     read_sysfs_id(g_pads[user].js_index, "product", product, sizeof(product));
     ioctl(fd, JSIOCGNAME(sizeof(name)), name);
     name[sizeof(name) - 1] = 0;
-    const int playstation = port_linux_playstation(vendor, product, name);
     unsigned char axis_count = 0, button_count = 0;
     unsigned char axis_codes[ABS_CNT];
     unsigned short button_codes[KEY_MAX - BTN_MISC + 1];
@@ -289,31 +351,27 @@ static void build_maps(unsigned long user)
             axis_codes[i] = k_xpad_axes[i];
     }
     if (ioctl(fd, JSIOCGBUTTONS, &button_count) < 0 || ioctl(fd, JSIOCGBTNMAP, button_codes) < 0) {
-        const unsigned short *fallback = playstation ? k_playstation_buttons : k_xpad_buttons;
-        button_count = (playstation ? sizeof(k_playstation_buttons) : sizeof(k_xpad_buttons)) / sizeof(*fallback);
-        for (unsigned i = 0; i < button_count; i++)
-            button_codes[i] = fallback[i];
+        const int playstation = port_linux_playstation(vendor, product, name);
+        if (playstation && button_count >= 14) {
+            for (unsigned i = 0; i < button_count; ++i)
+                button_codes[i] = BTN_GAMEPAD + i;
+        } else {
+            const unsigned short *fallback = playstation ? k_playstation_buttons : k_xpad_buttons;
+            button_count = (playstation ? sizeof(k_playstation_buttons) : sizeof(k_xpad_buttons)) / sizeof(*fallback);
+            for (unsigned i = 0; i < button_count; i++)
+                button_codes[i] = fallback[i];
+        }
     }
-    int has_pedals = 0;
-    for (unsigned i = 0; i < axis_count && i < ABS_CNT; i++)
-        has_pedals |= axis_codes[i] == ABS_GAS || axis_codes[i] == ABS_BRAKE;
-    int analog_lt = 0, analog_rt = 0;
-    for (unsigned i = 0; i < ABS_CNT; i++) {
-        g_pads[user].axis_roles[i] = i < axis_count ? axis_role(axis_codes[i], has_pedals) : k_axis_none;
-        analog_lt |= g_pads[user].axis_roles[i] == k_axis_lt;
-        analog_rt |= g_pads[user].axis_roles[i] == k_axis_rt;
-    }
-    for (unsigned i = 0; i < PORT_JS_BUTTON_MAX; i++) {
-        const unsigned bit = i < button_count ? button_bit(button_codes[i]) : 0;
-        g_pads[user].button_bits[i] = playstation ? port_linux_playstation_button(bit, analog_lt, analog_rt) : bit;
-    }
+    const enum pad_layout layout = pad_layout_for(vendor, product, name, button_codes, button_count);
+    map_controls(user, layout, axis_codes, axis_count, button_codes, button_count);
     char line[224] = "port: input: controller ";
     append_uint(line, sizeof(line), (unsigned)user);
     append(line, sizeof(line), " (/dev/input/js");
     append_uint(line, sizeof(line), (unsigned)g_pads[user].js_index);
     append(line, sizeof(line), "): ");
     append(line, sizeof(line), name);
-    if (playstation) append(line, sizeof(line), " (PlayStation layout)");
+    if (layout == k_pad_ps) append(line, sizeof(line), " (PlayStation layout)");
+    if (layout == k_pad_ps_hid) append(line, sizeof(line), " (PlayStation generic HID layout)");
     append(line, sizeof(line), "\n");
     port_write_error(line);
 }

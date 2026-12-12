@@ -26,6 +26,7 @@
 #include "multithreading/threads.h"
 #include "cache/cache_file_runtime_globals.h"
 #include "cache/cache_file_byte_swap.h"
+#include "cache/cache_file_mods.h"
 #include "cseries/async_block.h"
 #include "cseries/xdk_memory.h"
 #include "cseries/pointer_utilities.h"
@@ -528,6 +529,10 @@ extern "C" unsigned char cache_file_header_verify_signature(const s_cache_file_h
         const s_cache_file_digest *expected = &header->digest;
         if (text_group_verify_digest(&copy, sizeof(copy), true, &expected->hashes[0], 0))
         {
+#if !defined(_XBOX) || defined(__clang__)
+            if (port_config_modded_maps())
+                return cache_file_mod_layout_valid(*header);
+#endif
             s_network_http_request_hash hash;
             security_calculate_hash((const char *)expected, 60, true, &hash);
             unsigned char signature[256];
@@ -827,6 +832,9 @@ bool scenario_tags_load(const char *scenario_path)
                     security->section_bases[1] = g_cache_file_globals.tag_cache_base_address;
                     security->section_bases[2] = (char *)g_cache_file_globals.tag_cache_base_address + security->section_sizes[1];
                     XHASH_STATE *hash_state = (XHASH_STATE *)security->hash_state;
+#if !defined(_XBOX) || defined(__clang__)
+                    bool sections_hashed = true;
+#endif
                     for (long section_index = 0; section_index < 3; section_index++)
                     {
                         const char *data = (const char *)security->section_bases[section_index];
@@ -843,12 +851,22 @@ bool scenario_tags_load(const char *scenario_path)
                             }
                             XHashMemoryEnd(hash_state, security->section_hashes[section_index].hash);
                         }
+#if !defined(_XBOX) || defined(__clang__)
+                        else
+                            sections_hashed = false;
+#endif
                     }
                     security_calculate_hash((const char *)security->section_hashes, sizeof(security->section_hashes), true, &security->hash);
                     memcpy(security->signature, cache_file_globals_get_header()->signature, sizeof(security->signature));
                     main_update_idle_tasks();
                     s_cache_file_security_globals *verified = cache_file_get_security_globals();
+#if !defined(_XBOX) || defined(__clang__)
+                    // Films and saves still need the digest of the actual edited bytes.
+                    success = sections_hashed && (port_config_modded_maps() ||
+                        security_verify_signature(&verified->hash, verified->signature));
+#else
                     success = security_verify_signature(&verified->hash, verified->signature);
+#endif
                     if (success)
                         verified->valid = true;
                 }

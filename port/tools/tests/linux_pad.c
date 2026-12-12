@@ -22,5 +22,15 @@ int main(void)
     CHECK(port_linux_playstation_button(PORT_JS_DIGITAL_RT, 0, 1) == 0);
     CHECK(port_linux_playstation_button(PORT_JS_DIGITAL_LT, 0, 1) == PORT_JS_DIGITAL_LT);
     CHECK(port_linux_playstation_button(PORT_JS_DIGITAL_RT, 1, 0) == PORT_JS_DIGITAL_RT);
+    CHECK(port_linux_playstation_hid_button(1, 1, 1) == PORT_XINPUT_X);
+    CHECK(port_linux_playstation_hid_button(2, 1, 1) == PORT_XINPUT_A);
+    CHECK(port_linux_playstation_hid_button(3, 1, 1) == PORT_XINPUT_B);
+    CHECK(port_linux_playstation_hid_button(4, 1, 1) == PORT_XINPUT_Y);
+    CHECK(port_linux_playstation_hid_button(7, 1, 0) == 0);
+    CHECK(port_linux_playstation_hid_button(8, 0, 1) == 0);
+    CHECK(port_linux_playstation_hid_button(7, 0, 1) == PORT_JS_DIGITAL_LT);
+    CHECK(port_linux_playstation_hid_button(8, 1, 0) == PORT_JS_DIGITAL_RT);
+    CHECK(port_linux_playstation_hid_button(14, 1, 1) == 0);
+    CHECK(port_linux_playstation_hid_button(15, 1, 1) == 0);
     return 0;
 }

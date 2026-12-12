@@ -96,6 +96,9 @@ static const port_setting_descriptor k_network_rows[] = {
     { PORT_SETTING_LOBBY_FRIENDS, "Friends in Lobbies",
       "Lists your friends online under the players in a lobby, with what they are doing and an Invite.",
       { "0", "1" }, { "Off", "On" } },
+    { PORT_SETTING_MODDED_MAPS, "Modded Maps",
+      "Load unsigned maps from trusted sources. Disables Halo 3 Online and System Link until turned off and restarted.",
+      { "0", "1" }, { "Off", "On" } },
 };
 
 // The Keyboard & Mouse page's settings ([input]): what the mouse does, the crouch key's mode and the preset the
@@ -523,6 +526,11 @@ static void setting_item(const port_setting_descriptor *row, port_settings_row *
     append(locked_why, why_capacity, port_config_variable(row->setting));
     append(locked_why, why_capacity, ": a launch option wins over the settings.");
 
+    if (row->setting == PORT_SETTING_LAN && port_config_modded_maps()) {
+        copy(item->detail, sizeof(item->detail), "Off");
+        item->enabled = 0;
+        copy(locked_why, why_capacity, "Turn off Modded Maps and restart Halo 3 to use System Link.");
+    }
     if (row->setting == PORT_SETTING_MIC_DEVICE) {
         if (mic_voice_disabled()) {
             copy(item->detail, sizeof(item->detail), "Off");

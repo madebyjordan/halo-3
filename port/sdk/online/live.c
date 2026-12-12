@@ -7,6 +7,7 @@
 #include "live_host.h"
 #include "../kernel/storage.h"
 #include "../kernel/storage_host.h"
+#include "../runtime/port_config.h"
 #include "../xam/guide_ingame.h"
 #include "../xam/xam_profile.h"
 
@@ -821,8 +822,9 @@ static void live_configure(void)
         return;
     const char *log = lan_host_getenv("HALO3_LIVE_LOG");
     g_live.log_enabled = (log != 0 && log[0] != 0 && log[0] != '0');
-    g_live.enabled = parse_origin(lan_host_getenv("HALO3_LIVE_SERVER"), g_live.server_host, &g_live.server_port,
-        &g_live.use_tls, g_live.server_origin);
+    g_live.enabled = !port_config_modded_maps() &&
+        parse_origin(lan_host_getenv("HALO3_LIVE_SERVER"), g_live.server_host, &g_live.server_port,
+            &g_live.use_tls, g_live.server_origin);
     g_live.relay_port = live_relay_port();
 
     const char *data = lan_host_getenv("HALO3_DATA");

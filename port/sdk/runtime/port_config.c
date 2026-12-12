@@ -153,6 +153,8 @@ static const config_setting k_settings[PORT_SETTING_COUNT] = {
       "ask the router (UPnP IGD or NAT-PMP) to forward the online UDP port so peers connect directly: 1 on, 0 off" },
     { k_section_network, "lobby_friends", "HALO3_LOBBY_FRIENDS", k_kind_flag, 1, 0, 0, 0, "0",
       "the lobbies list your friends online under the players, with what they are doing and an Invite: 1 on, 0 off" },
+    { k_section_network, "modded_maps", "HALO3_MODDED_MAPS", k_kind_flag, 0, 0, 0, 0, "0",
+      "allow unsigned maps offline and disable Halo 3 Online and System Link for this launch" },
     { k_section_paths, "maps_dir", "HALO3_DISC", k_kind_path, 0, 0, 0, 0, "",
       "the game folder (with maps/ and bink/ in it), or its maps folder" },
     { k_section_paths, "shaders_pack", "HALO3_SHADER_PACK", k_kind_path, 0, 0, 0, 0, "",
@@ -214,7 +216,8 @@ static int exported(int setting)
            (setting < PORT_SETTING_VOLUME_MASTER || setting > PORT_SETTING_VOLUME_VOICE_CHAT) &&
            setting != PORT_SETTING_COOP_4P && setting != PORT_SETTING_BOT_BACKFILL &&
            setting != PORT_SETTING_CUSTOM_BOTS && setting != PORT_SETTING_BOT_TELEMETRY &&
-           setting != PORT_SETTING_UPNP && setting != PORT_SETTING_LOBBY_FRIENDS;
+           setting != PORT_SETTING_UPNP && setting != PORT_SETTING_LOBBY_FRIENDS &&
+           setting != PORT_SETTING_MODDED_MAPS;
 }
 
 static const char k_file_comment[] =
@@ -1244,6 +1247,8 @@ void port_config_init(void)
         if (g_config.active && exported(i) && variable_value(i, g_config.value[i], variable))
             applied += default_variable(k_settings[i].variable, variable);
     }
+    if (port_config_modded_maps())
+        port_write_error("port: modded maps enabled for offline play\n");
     // a custom resolution renders at 1x (res_scale multiplies the game's own 1152x640 only: 3840x2160 at 3x would ask
     // for an 11520x6480 frame), whichever of the two the launch or halo3.ini set
     unsigned int width, height;
@@ -1630,6 +1635,12 @@ PORT_MS_ABI float port_config_voice_chat_gain(void)
 {
     const float *gain = volume_gains();
     return gain[0] * gain[PORT_SETTING_VOLUME_VOICE_CHAT - PORT_SETTING_VOLUME_MASTER];
+}
+
+// Map loading and both network transports must agree for the entire process lifetime.
+PORT_MS_ABI int port_config_modded_maps(void)
+{
+    return same(g_config.launch[PORT_SETTING_MODDED_MAPS], "1");
 }
 
 PORT_MS_ABI int port_config_bot_backfill(void)

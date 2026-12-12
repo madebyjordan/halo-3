@@ -75,6 +75,14 @@ You can invite friends into your party too. You don't need to set up your router
 - **Keyboard and mouse** are fully supported, and every key can be changed.
 - **Settings:** press **F1** (or Start) and open **Settings** for graphics, controls and audio.
 
+### Offline map mods
+
+Open **Start Menu → Settings → Network → Modded Maps**, turn it on, then restart the game. You can also set `HALO3_MODDED_MAPS=1` for a single launch. Halo 3 Online and System Link stay disabled for that session.
+
+This supports edits to existing `.map` tag data without a retail RSA signature. The game still checks the map format, header digest and tag layout. If you edit the header, update its digest with your map editor. Use only trusted mods and keep your originals separate. **Repair game files** can replace edited maps.
+
+Restore the original maps, turn off **Modded Maps** and restart to play online again.
+
 ### Help
 
 **Choose Repair game files** at the bottom of the launcher if the game won't start or a map won't load. On Windows, hold **Shift** while opening Halo 3 if you normally skip the launcher.
